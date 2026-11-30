@@ -222,7 +222,7 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
     return;
   }
   const ozni_node *d = node(pr, file, decl);
-  ozni_package pkg = {d->text, 0, file, decl, prefix, prefix_len, is_std, false};
+  ozni_package pkg = {d->text, 0, file, decl, prefix, prefix_len, is_std, false, false};
   if (!is_std && str_eq(str_of(c, d->text), "std")) {
     ozni_str arg = str_of(c, d->text);
     diag_node(pr, OZNI_D_PKG_stdReserved, file, d, &arg, 1);
@@ -240,6 +240,15 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
       }
     } else if (f->kind == OZNI_N_Field && (str_eq(name, "requires") || str_eq(name, "license"))) {
       continue;
+    } else if (f->kind == OZNI_N_Field && str_eq(name, "record")) {
+      const ozni_node *v = f->first != 0 ? node(pr, file, f->first) : nullptr;
+      ozni_str word = v != nullptr && v->kind == OZNI_N_Name ? str_of(c, v->text) : (ozni_str){"", 0};
+      if (str_eq(word, "on") || str_eq(word, "off")) {
+        pkg.record = str_eq(word, "on");
+      } else {
+        ozni_str args[2] = {{"record", 6}, {"value", 5}};
+        diag_node(pr, OZNI_D_TYP_recordMark, file, v != nullptr ? v : f, args, 2);
+      }
     } else {
       diag_node(pr, OZNI_D_PKG_unknownPackageField, file, f, &name, 1);
     }
@@ -304,7 +313,7 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
         if (!ok) {
           diag_node(pr, OZNI_D_PKG_badVersion, file, f, &ver, 1);
         }
-        ozni_package pkg = {f->text, ok ? f->text2 : 0, file, k, bundle_prefix, sizeof bundle_prefix - 1, false, true};
+        ozni_package pkg = {f->text, ok ? f->text2 : 0, file, k, bundle_prefix, sizeof bundle_prefix - 1, false, true, false};
         if (!ozni_table_push(pr->packages, &pkg, nullptr)) {
           c->oom = true;
         }

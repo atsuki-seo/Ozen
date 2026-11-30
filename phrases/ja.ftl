@@ -323,6 +323,19 @@ diag-lightly-cooked-egg = { $arg1 }は半熟です。生で食べられる新鮮
 diag-until-time = { $arg1 }を { $arg2 } までする時間が分からないので、時間も書いてください
 diag-until-target = { $arg1 }では { $arg2 } まで進められません
 diag-contains-mismatch = { $arg1 } の結果が { $arg2 } に合いません（{ $arg3 }）
+diag-record-mark = { $arg2 ->
+    [kind] @{ $arg1 } の種類が無いか、知らない種類です
+    [reason] @{ $arg1 } には理由が要ります
+    [target] @{ $arg1 } はここには書けません
+    [duplicate] @{ $arg1 } が 2 回書かれています
+    [amount] @{ $arg1 } には量を数か範囲で書いてください
+    [split] @{ $arg1 }(split) には、同じ位置を持つ材料の行がもう 1 つ要ります
+    [part] @{ $arg1 } が出典の知らない部分を指しています
+    [number] @{ $arg1 } の行番号が正しくありません
+    [range] @{ $arg1 } の範囲の始めが終わりより大きくなっています
+   *[value] { $arg1 } の値は on か off です
+}
+diag-servings-missing = { $arg1 } に人数がありません。人数か servings: [unstated] を書いてください
 
 ## 文章の部品
 heading-ingredients = 材料

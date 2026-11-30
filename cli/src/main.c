@@ -55,7 +55,7 @@ static int usage(void) {
         "       ozen debug annotations\n"
         "       ozen --version\n"
         "options: -k/--kitchen NAME|FILE --options NAME|FILE --entry NAME -s/--servings N -c/--cooks N\n"
-        "         -t/--serve-at TIME --cleanup MODE --prefer A,B --strict --allow NAME --warn NAME --deny NAME\n"
+        "         -t/--serve-at TIME --cleanup MODE --prefer A,B --strict --record --allow NAME --warn NAME --deny NAME\n"
         "         --format text|json|sarif --emit LIST --fixes --max-input-bytes N --max-depth N --max-nodes N\n"
         "         --max-steps N --fail-alloc-at N\n"
         "render:  --kind recipe|schedule|shopping|html|settings --lang ja|en --dialect NAME --stage NAME -o/--output FILE\n",
@@ -260,6 +260,10 @@ static int take_options(int argc, char **argv, heap *h) {
     if (strcmp(a, "--strict") == 0) {
       opt.strict = true;
       settings.strict = true;
+      continue;
+    }
+    if (strcmp(a, "--record") == 0) {
+      settings.record = true;
       continue;
     }
     if (strcmp(a, "--fixes") == 0) {
@@ -700,6 +704,7 @@ static char *api_build(const project *p, const api_inputs *in, const char *entry
   }
   cfg->entry = entry;
   cfg->emit = emit;
+  cfg->record = settings.record;
   cfg->max_steps = (unsigned long)limits.steps;
   cfg->max_depth = limits.depth;
   cfg->max_nodes = limits.nodes;

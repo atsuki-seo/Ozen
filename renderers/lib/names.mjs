@@ -146,6 +146,7 @@ const ARG_KINDS = {
   lightlyCookedEgg: ['ingredient'],
   untilTime: ['action'],
   untilTarget: ['action'],
+  servingsMissing: ['name'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

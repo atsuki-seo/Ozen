@@ -34,6 +34,7 @@ typedef struct ozni_package {
   size_t prefix_len;
   bool is_std;
   bool bundle;
+  bool record;
 } ozni_package;
 
 typedef struct ozni_project {

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 114 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 116 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -688,3 +688,15 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The result of <arg1> does not match <arg2> (<arg3>)
+
+## TYP025 `recordMark`
+
+- Category: TYP
+- Severity: error
+- Message: The value of <arg1> must be on or off
+
+## REC003 `servingsMissing`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> has no servings; write the servings, or servings: [unstated]

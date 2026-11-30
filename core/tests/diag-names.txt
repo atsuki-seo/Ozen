@@ -112,3 +112,5 @@ SAF:lightlyCookedEgg
 TYP:untilTime
 TYP:untilTarget
 TYP:containsMismatch
+TYP:recordMark
+REC:servingsMissing

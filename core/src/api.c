@@ -35,7 +35,8 @@ char *recipe_build(const recipe_config *cfg, const recipe_source *sources, size_
   }
   ozni_settings set = {.kitchen = kitchen != NULL ? "<kitchen>" : NULL,
                        .options = options != NULL ? "<options>" : NULL,
-                       .entry = cfg->entry};
+                       .entry = cfg->entry,
+                       .record = cfg->record != 0};
   int has_errors = 0;
   char *out = ozni_run_json(&a, &lim, &set, srcs, total, cfg->emit, &has_errors);
   a.release(a.ctx, srcs, (total + 1) * sizeof *srcs);

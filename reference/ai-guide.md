@@ -217,6 +217,8 @@ recipe salad(servings: 2) {
 | TYP022 | `untilTime` | The time to <arg1> until <arg2> is not known; write the time as well |
 | TYP023 | `untilTarget` | <arg1> cannot go on until <arg2> |
 | TYP026 | `containsMismatch` | The result of <arg1> does not match <arg2> (<arg3>) |
+| TYP025 | `recordMark` | The value of <arg1> must be on or off |
+| REC003 | `servingsMissing` | <arg1> has no servings; write the servings, or servings: [unstated] |
 
 ## Work loop
 

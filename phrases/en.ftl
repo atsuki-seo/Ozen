@@ -312,6 +312,19 @@ diag-lightly-cooked-egg = { $arg1 } is lightly cooked; use fresh eggs that are s
 diag-until-time = The time to { $arg1 } until { $arg2 } is not known; write the time as well
 diag-until-target = { $arg1 } cannot go on until { $arg2 }
 diag-contains-mismatch = The result of { $arg1 } does not match { $arg2 } ({ $arg3 })
+diag-record-mark = { $arg2 ->
+    [kind] The kind of @{ $arg1 } is missing or unknown
+    [reason] @{ $arg1 } needs a reason
+    [target] @{ $arg1 } cannot be written here
+    [duplicate] @{ $arg1 } is written twice
+    [amount] @{ $arg1 } needs a written number or range as the amount
+    [split] @{ $arg1 }(split) needs another ingredient line with the same position
+    [part] @{ $arg1 } names an unknown part of the source
+    [number] @{ $arg1 } has a line number that is not valid
+    [range] @{ $arg1 } has a range whose first number is larger than its second
+   *[value] The value of { $arg1 } must be on or off
+}
+diag-servings-missing = { $arg1 } has no servings; write the servings, or servings: [unstated]
 
 ## Text parts
 heading-ingredients = Ingredients

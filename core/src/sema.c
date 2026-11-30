@@ -9925,6 +9925,27 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
   ozni_buf_discard(&b);
 }
 
+static bool record_on(const sema *s, const ozni_module *m) {
+  const ozni_project *pr = s->pr;
+  if (m->is_std || m->pkg != pr->root_pkg) {
+    return false;
+  }
+  return s->c->set.record ||
+         (pr->root_pkg != NONE && ((const ozni_package *)ozni_table_get(pr->packages, pr->root_pkg))->record);
+}
+
+static void servings_missing(sema *s, ozni_index file, const ozni_node *rec) {
+  for (ozni_index c = rec->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Param && str_is(S(s, nd(s, file, c)->text), "servings")) {
+      return;
+    }
+  }
+  uint32_t start, end;
+  ozni_str name = S(s, rec->text);
+  name_span(rec, name, &start, &end);
+  diag(s, OZNI_D_REC_servingsMissing, file, start, end, &name, 1);
+}
+
 static void check_recipe_output(sema *s, ozni_index file, const ozni_node *rec) {
   ozni_index output = 0;
   for (ozni_index c = rec->first; c != 0; c = nd(s, file, c)->next) {
@@ -10019,6 +10040,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   if (n->kind == OZNI_N_Recipe) {
     check_recipe_output(s, m->file, n);
+  }
+  if (n->kind == OZNI_N_Recipe && record_on(s, m)) {
+    servings_missing(s, m->file, n);
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     wrap_plate(s, m->file, d->node);

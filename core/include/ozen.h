@@ -33,6 +33,7 @@ typedef struct recipe_config {
   void *(*alloc)(void *ctx, size_t size);
   void (*release)(void *ctx, void *ptr, size_t size);
   void *alloc_ctx;
+  unsigned record;
 } recipe_config;
 
 recipe_config recipe_default_config(void);

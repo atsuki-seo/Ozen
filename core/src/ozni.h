@@ -20,6 +20,7 @@ typedef struct ozni_limits {
 
 typedef struct ozni_settings {
   bool strict;
+  bool record;
   const char *kitchen;
   const char *options;
   const char *entry;
