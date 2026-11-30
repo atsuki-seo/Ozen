@@ -44,6 +44,7 @@ PLAN_FB=plans/ozen-cooking-feedback.md
 DS=ds-start..ds-end
 PLAN_DS=plans/ozen-dev-setup.md
 RC=rc-start..HEAD
+MIX=mixture-start..mixture-end
 PLAN_RC=plans/ozen-record-checks.md
 DOCS_RD="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 
@@ -1940,10 +1941,11 @@ goal_G_RC_GOLDEN() {
 }
 
 goal_G_RC_GOLDEN_SAME() {
+  want_ok "tag mixture-end" git rev-parse -q --verify refs/tags/mixture-end
   want_eq "existing test files changed or removed" 0 \
-    "$(git diff --name-only --diff-filter=MDR rc-start -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l)"
+    "$(git diff --name-only --diff-filter=MDR mixture-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l)"
   want_eq "lines deleted from local-not-listed.out" 0 \
-    "$(git diff --numstat rc-start -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}')"
+    "$(git diff --numstat mixture-end -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}')"
 }
 
 goal_G_RC_STD_SAME() {
@@ -1969,8 +1971,8 @@ goal_G_RC_REND() {
 
 goal_G_RC_DIAG() {
   local g
-  want_eq "new lines after TYP023" "" \
-    "$(diff <(sed -n '/TYP023/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') \
+  want_eq "new lines after TYP026" "" \
+    "$(diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') \
             <(printf 'OZNI_DIAG(%s)\n' REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR \
                 REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR REC007,REC,uncoveredLine,ERROR \
                 REC008,REC,inlineIngredient,ERROR NAM022,NAM,unknownAnnotation,ERROR TYP024,TYP,unstatedPlace,ERROR TYP025,TYP,recordMark,ERROR \
@@ -2041,8 +2043,10 @@ goal_G_RC_NO_THIRD_PARTY() {
 goal_G_RC_SCOPE() {
   local c
   want_ok "tag rc-start" git rev-parse -q --verify refs/tags/rc-start
+  want_ok "tag mixture-start" git rev-parse -q --verify refs/tags/mixture-start
+  want_ok "tag mixture-end" git rev-parse -q --verify refs/tags/mixture-end
   want_eq "files outside scope" 0 \
-    "$(for c in $(git rev-list --no-merges $RC); do git diff-tree --no-commit-id --name-only -r "$c"; done | sort -u |
+    "$(for c in $(git rev-list --no-merges $RC | grep -vxFf <(git rev-list $MIX)); do git diff-tree --no-commit-id --name-only -r "$c"; done | sort -u |
        grep -vxEf scripts/rc-scope.txt | wc -l)"
   want_eq "lines that match every path" 0 "$(grep -cxE '\.\*|\.\+' scripts/rc-scope.txt)"
   want_eq "empty lines" 0 "$(grep -c '^$' scripts/rc-scope.txt)"

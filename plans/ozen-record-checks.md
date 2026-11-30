@@ -321,7 +321,7 @@ From §3.5 of the quantity plan, §3.4 of the feedback plan and the commit `5d99
 
 - `core/src/diag_codes.def` (append; `G-CORE-DIAG-APPEND`), `core/tests/diag-names.txt` (`G-CORE-DIAG-REGISTRY`), `diag-<kebab>` in `phrases/en.ftl` and `phrases/ja.ftl` (`G-STD-PHRASES`), `ARG_KINDS` in `renderers/lib/names.mjs`, the table in `docs/concept.md` §6.1 and `core/tests/severity-examples.txt` (`G-TYPE-SEVERITY-TABLE`), `reference/diagnostics.md` and `reference/ai-guide.md` (generated; `G-DS-REFGEN`).
 - A new category also needs the default list in `scripts/check-diag-registry.sh:10` (`categories="SYN NAM ... ASM"`) and the category table in `docs/concept.md` §6.1.
-- One existing golden lists every diagnostic: `tests/golden/api/local-not-listed.out` (`check --format json --emit definitions`; one line per code, `TYP023` is line 373). It gains one line per new diagnostic. No other golden expectation contains a diagnostic that a file does not produce.
+- One existing golden lists every diagnostic: `tests/golden/api/local-not-listed.out` (`check --format json --emit definitions`; one line per code, `TYP023` is line 373). It gains one line per new diagnostic. Since `mixture-end` (§9), `TYP026 containsMismatch` follows `TYP023` in the registry and in this golden, so this plan's twelve diagnostics come after `TYP026`. No other golden expectation contains a diagnostic that a file does not produce.
 
 ### 3.6 Running the goals on this machine
 
@@ -572,7 +572,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 
 ### 4.15 Invariants
 
-- **S1213** Every golden expectation that exists at `rc-start` is byte-identical at the end, except `tests/golden/api/local-not-listed.out`, which only gains lines.
+- **S1213** Every golden expectation that exists at `mixture-end` is byte-identical at the end, except `tests/golden/api/local-not-listed.out`, which only gains lines. The comparison starts at `mixture-end`, not at `rc-start`, because the mixture work between them changed existing expectations (§9).
 - **S1214** No file under `stdlib/` changes, except the `version` line of `stdlib/package.ozen` that the version bump of D154 rewrites.
 - **S1215** No test or document of this plan contains material from the trial transcriptions (names of its source, its recipes or its vocabulary file).
 - **S1216** The version files hold the version that D154 decides.
@@ -599,6 +599,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 When a goal fails, report which goal and which check failed. A failing test is not loosened; its cause is found, and a difference from the spec is reported to the user.
 
 - `RC=rc-start..HEAD`, `PLAN_RC=plans/ozen-record-checks.md`, `OZ=build/core-gcc-release/ozen`.
+- `MIX=mixture-start..mixture-end`: the commits of the mixture work, which landed inside `RC` but are not part of this plan (§9). The goals that judge this plan's own changes leave them out.
 - P0-3 turns the code block below into `goal_G_RC_*` functions in `scripts/goals.sh`.
 
 ### 5.1 Structure and data
@@ -610,18 +611,18 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-PLAN-NAMES` | test names in the coverage table exist | `plan-tests: <n> names, 0 missing` |
 | `G-RC-PLAN-TESTS` | one mutation record per row with a way to break it | `mutations: <m> rows, <m> recorded` |
 | `G-RC-GOLDEN` | the record goldens pass | `golden: <n> passed, 0 failed, 0 timed out` with n at least the number of `cgolden/record/` names in §5.3 |
-| `G-RC-GOLDEN-SAME` | S1213 | 0 existing test files changed or removed (goldens with their inputs, CLI cases, renderer tests); the one exception has 0 deleted lines |
+| `G-RC-GOLDEN-SAME` | S1213 | 0 test files of `mixture-end` changed or removed (goldens with their inputs, CLI cases, renderer tests); the one exception has 0 deleted lines |
 | `G-RC-STD-SAME` | S1214 | empty diff; 0 changed lines in `stdlib/package.ozen` other than `version` |
 | `G-RC-CLI` | the `record-*` CLI cases pass | `cli: 5 cases, 0 failed` |
 | `G-RC-REND` | the renderer tests of §5.2 pass | `# fail 0` |
-| `G-RC-DIAG` | S1189–S1192 | the 12 new lines after `TYP023` equal the expected list (code, category, name, severity, in order); 0 deleted lines; `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE` exit 0; 12 `ARG_KINDS` entries |
+| `G-RC-DIAG` | S1189–S1192 | the 12 new lines after `TYP026` equal the expected list (code, category, name, severity, in order); 0 deleted lines; `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE` exit 0; 12 `ARG_KINDS` entries |
 | `G-RC-ORIGINS` | S1184, S1186, S1187 | `record-origins: <n> outputs, 0 problems, 0 enumeration values unseen` with n at least 20; the schema's enumerations equal §4.14 (empty output); self-test ends with `0 failed` |
 | `G-RC-ANNOTATIONS` | S1149, S1150 | `record-annotations: <n> files, <n> checked, 0 with NAM022`, n equal to the number of tracked `.ozen` files outside `tests/golden/record/`; the list of §4.14 equals `ozen debug annotations`; self-test ends with `0 failed` |
 | `G-RC-GRAMMAR` | S1212 | `G-CORE-GRAMMAR` exits 0; the fuzz dictionary has `unstated` |
 | `G-RC-SYNTAX-LIST` | S1208 | every item of §4.14 (except the diagnostics, phrases and grammar rows) appears in backticks inside the records section of `reference/language.md`: 0 missing |
 | `G-RC-DOCS` | S1209–S1211 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; each count at least 1 |
 | `G-RC-NO-THIRD-PARTY` | S1215 | at least 20 patterns; 0 matches |
-| `G-RC-SCOPE` | only files of §4.16, the documents of §4.14 and the tests change | 0 files outside `scripts/rc-scope.txt`; the file has no line that matches every path |
+| `G-RC-SCOPE` | only files of §4.16, the documents of §4.14 and the tests change | 0 files outside `scripts/rc-scope.txt` in the commits of `RC` that are not in `MIX`; the file has no line that matches every path |
 | `G-RC-SELFTESTS` | new checkers have self-tests | each count 1; `G-REPO-SELFTESTS` exits 0 |
 | `G-RC-RANGES` | D139 | `ds-end` exists; `G-DS-SCOPE` exits 0 |
 | `G-RC-VERSION` | S1216 | `G-REPO-VERSION` exits 0; `VERSION` holds D154's value |
@@ -646,8 +647,8 @@ scripts/check-plan-tests.sh --mutations $PLAN_RC
 scripts/run-golden.sh $OZ tests/golden/record
 
 # G-RC-GOLDEN-SAME (0, 0)
-git diff --name-only --diff-filter=MDR rc-start -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l
-git diff --numstat rc-start -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}'
+git diff --name-only --diff-filter=MDR mixture-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l
+git diff --numstat mixture-end -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}'
 
 # G-RC-STD-SAME (empty, 0)
 git diff --stat rc-start -- stdlib ':!stdlib/package.ozen'
@@ -660,7 +661,7 @@ d=$(mktemp -d); cp tests/cli/lib.sh tests/cli/record-*.sh "$d"; scripts/run-cli-
 node --test --test-reporter=tap 'renderers/test/record-*.test.mjs' 2>&1 | grep -E '^# (pass|fail)'
 
 # G-RC-DIAG
-diff <(sed -n '/TYP023/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') <(printf 'OZNI_DIAG(%s)\n' REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR REC007,REC,uncoveredLine,ERROR REC008,REC,inlineIngredient,ERROR NAM022,NAM,unknownAnnotation,ERROR TYP024,TYP,unstatedPlace,ERROR TYP025,TYP,recordMark,ERROR SCH012,SCH,durationUnknown,WARNING)
+diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') <(printf 'OZNI_DIAG(%s)\n' REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR REC007,REC,uncoveredLine,ERROR REC008,REC,inlineIngredient,ERROR NAM022,NAM,unknownAnnotation,ERROR TYP024,TYP,unstatedPlace,ERROR TYP025,TYP,recordMark,ERROR SCH012,SCH,durationUnknown,WARNING)
 git diff rc-start -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG'
 for g in G-CORE-DIAG-REGISTRY G-STD-PHRASES G-TYPE-SEVERITY-TABLE; do scripts/goals.sh $g > /dev/null 2>&1; echo "$g exit $?"; done
 grep -cE '^  (amountMissing|defaultArgument|servingsMissing|positionMissing|sourceMissing|unknownPosition|uncoveredLine|inlineIngredient|unknownAnnotation|unstatedPlace|recordMark|durationUnknown):' renderers/lib/names.mjs
@@ -699,7 +700,7 @@ grep -c . scripts/rc-third-party.txt
 git grep -nEi -f scripts/rc-third-party.txt -- . ':!scripts/rc-third-party.txt' | wc -l
 
 # G-RC-SCOPE (0, 0)
-for c in $(git rev-list --no-merges $RC); do git diff-tree --no-commit-id --name-only -r $c; done | sort -u |
+for c in $(git rev-list --no-merges $RC | grep -vxFf <(git rev-list $MIX)); do git diff-tree --no-commit-id --name-only -r $c; done | sort -u |
   grep -vxEf scripts/rc-scope.txt | wc -l
 grep -cxE '\.\*|\.\+' scripts/rc-scope.txt
 
@@ -1077,6 +1078,7 @@ Claude covers the machine-checked goals. The user checks these:
 
 - Base values at `rc-start` (P0-2): the build command, the goals that pass and fail on this machine, the golden count
 - Tags (P0-2, 2026-11-24): `ds-end` is `f124e84`; `rc-start` is `9541403`, the commit that closes `DS`. `G-DS-SCOPE` passes again
+- Mixture work inside `RC` (2026-11-30): six commits outside this plan, `5310edf`–`f7be859`, landed on `main` after P0-3. They check a recipe's declared result type, show a mixture's ingredients in its type (`contains`), and add `TYP026 containsMismatch` after `TYP023`. They changed 24 golden expectations at `rc-start` (23 by the added `contains`, and `api/local-not-listed.out` by the line of `TYP026` and the comma before it). Tags: `mixture-start` is `c2868f5` and `mixture-end` is `f7be859`. `G-RC-GOLDEN-SAME` now compares with `mixture-end`, `G-RC-DIAG` reads the lines after `TYP026`, and `G-RC-SCOPE` leaves out the commits of `MIX`. `G-DS-GOLDEN-SAME` failed for the same golden and now compares with `ds-end` (recorded in the setup plan's §9). `TYP024` and `TYP025` stay reserved for this plan, so they will follow `TYP026` in the registry
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
