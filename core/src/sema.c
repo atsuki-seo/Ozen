@@ -2330,7 +2330,46 @@ static bool type_matches(sema *s, const food *f, ozni_index name) {
   return find_def(s, name, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait && food_has(s, f, name);
 }
 
-static bool satisfies_alt(sema *s, const food *f, ozni_index afile, ozni_index alt) {
+static bool value_args_match(sema *s, ozni_index have, ozni_index afile, const ozni_node *v) {
+  if (v->kind != OZNI_N_Call || v->first == 0 || nd(s, afile, v->first)->next == 0) {
+    return true;
+  }
+  ozni_buf b = {.a = s->c->allocator};
+  ozni_buf_puts(&b, "(");
+  bool first = true;
+  for (ozni_index arg = nd(s, afile, v->first)->next; arg != 0; arg = nd(s, afile, arg)->next) {
+    const ozni_node *argn = nd(s, afile, arg);
+    ozni_index vnode = argn->kind == OZNI_N_NamedArg ? argn->first : arg;
+    if (vnode == 0) {
+      continue;
+    }
+    const ozni_node *vn = nd(s, afile, vnode);
+    ozni_buf_puts(&b, first ? "" : ", ");
+    first = false;
+    if (vn->kind == OZNI_N_Name) {
+      ozni_str t = S(s, vn->text);
+      ozni_buf_put(&b, t.p, t.len);
+      continue;
+    }
+    value q = eval_in(s, afile, vnode, nullptr, nullptr, 0);
+    if (q.kind == V_QTY && q.q.known) {
+      put_qty(s, &b, q.q);
+    } else {
+      ozni_str t = src_text(s, afile, vn);
+      ozni_buf_put(&b, t.p, t.len);
+    }
+  }
+  ozni_str h = S(s, have);
+  bool ok = !b.failed && h.len >= b.len && memcmp(h.p, b.p, b.len) == 0 &&
+            (h.len == b.len + 1 ? h.p[b.len] == ')' : h.len > b.len + 1 && h.p[b.len] == ',');
+  if (b.failed) {
+    s->c->oom = true;
+  }
+  ozni_buf_discard(&b);
+  return ok;
+}
+
+static bool satisfies_alt(sema *s, const food *f, ozni_index afile, ozni_index alt, bool args) {
   for (ozni_index a = nd(s, afile, alt)->first; a != 0; a = nd(s, afile, a)->next) {
     const ozni_node *an = nd(s, afile, a);
     if (an->kind == OZNI_N_BareArg) {
@@ -2365,13 +2404,14 @@ static bool satisfies_alt(sema *s, const food *f, ozni_index afile, ozni_index a
     } else if (str_is(op, "has")) {
       bool found = false;
       for (ozni_index i = 0; st->set != nullptr && i < ozni_table_count(st->set); i++) {
-        found = found || ((const set_item *)ozni_table_get(st->set, i))->item == want;
+        const set_item *it = ozni_table_get(st->set, i);
+        found = found || (it->item == want && (!args || value_args_match(s, it->args, afile, v)));
       }
       if (!found) {
         return false;
       }
     } else if (str_is(op, ":")) {
-      if (st->kind == AX_SET || st->value != want) {
+      if (st->kind == AX_SET || st->value != want || (args && !value_args_match(s, st->args, afile, v))) {
         return false;
       }
     } else {
@@ -2397,7 +2437,30 @@ static bool satisfies(sema *s, const food *f, ozni_index afile, ozni_index type)
       continue;
     }
     for (ozni_index alt = nd(s, afile, ta)->first; alt != 0; alt = nd(s, afile, alt)->next) {
-      if (satisfies_alt(s, f, afile, alt)) {
+      if (satisfies_alt(s, f, afile, alt, false)) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return true;
+}
+
+static bool output_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type) {
+  const ozni_node *t = nd(s, afile, type);
+  if (t->kind != OZNI_N_TypeRef) {
+    return true;
+  }
+  ozni_index df, dn;
+  if (S(s, t->text).len > 1 && find_from(s, afile, t->text, &df, &dn) && !type_matches(s, f, t->text)) {
+    return false;
+  }
+  for (ozni_index ta = t->first; ta != 0; ta = nd(s, afile, ta)->next) {
+    if (nd(s, afile, ta)->kind != OZNI_N_TypeArgs) {
+      continue;
+    }
+    for (ozni_index alt = nd(s, afile, ta)->first; alt != 0; alt = nd(s, afile, alt)->next) {
+      if (satisfies_alt(s, f, afile, alt, true)) {
         return true;
       }
     }
@@ -9766,6 +9829,45 @@ static void level_assumptions(sema *s, ozni_index file, const ozni_node *dish) {
   }
 }
 
+static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni_index type, const food *f) {
+  if (f == nullptr || f->file == NONE || output_satisfies(s, f, file, type)) {
+    return;
+  }
+  ozni_buf b = {.a = s->c->allocator};
+  put_food_type(s, &b, f);
+  if (b.failed) {
+    s->c->oom = true;
+  } else {
+    ozni_str args[2] = {S(s, rec->text), {b.p, (uint32_t)b.len}};
+    diag_node(s, OZNI_D_TYP_outputMismatch, file, nd(s, file, type), args, 2);
+  }
+  ozni_buf_discard(&b);
+}
+
+static void check_recipe_output(sema *s, ozni_index file, const ozni_node *rec) {
+  ozni_index output = 0;
+  for (ozni_index c = rec->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Output) {
+      output = nd(s, file, c)->first;
+    }
+  }
+  if (output == 0) {
+    return;
+  }
+  const ozni_node *on = nd(s, file, output);
+  if (on->kind == OZNI_N_TypeRef && s->last.kind == V_FOOD) {
+    output_mismatch(s, file, rec, output, s->last.f);
+  } else if (on->kind == OZNI_N_TupleType && s->last.kind == V_TUPLE && s->last.items != nullptr) {
+    ozni_index t = on->first;
+    for (ozni_index k = 0; t != 0 && k < ozni_table_count(s->last.items); k++, t = nd(s, file, t)->next) {
+      const value *item = ozni_table_get(s->last.items, k);
+      if (item->kind == V_FOOD) {
+        output_mismatch(s, file, rec, t, item->f);
+      }
+    }
+  }
+}
+
 static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
@@ -9833,6 +9935,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     if (nd(s, m->file, c)->kind == OZNI_N_Block) {
       eval_block(s, c, true);
     }
+  }
+  if (n->kind == OZNI_N_Recipe) {
+    check_recipe_output(s, m->file, n);
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     wrap_plate(s, m->file, d->node);

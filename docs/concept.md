@@ -705,6 +705,7 @@ macro marinate(x, minutes) {
 - **A recipe is a function with a typed output**: it returns the recipe's result as a value, which becomes an ingredient of another recipe or a menu. Passing along the parts of a butchered fish or animal (§4.1) uses the same mechanism.
   - **The output has the same type as an ingredient**: there is no special type like `Dish<...>`. By §4.1's "mixing makes a new value", curry becomes a value of the ingredient "curry".
   - **The output type is explicit if written, otherwise the recipe name's type**: if `-> Curry` is left out, a type named after the recipe with its first letter uppercased (`Curry` for `curry`) is created automatically. A recipe can also have several outputs.
+  - **A declared output type is checked against the last step**: when the name is a defined type (`-> Naan`, `-> CookedRice`), the result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. A new name (`-> Curry`) only names the result. A value with arguments matches the arguments that are written (`shape: cut` accepts any cut).
 
     ```
     recipe curry(servings: 4) -> Curry { ... }              // 出力の型を明示

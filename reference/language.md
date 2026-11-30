@@ -160,6 +160,32 @@ recipe scrambled(servings: 1) {
 Every value is used exactly once. A value that no step uses is reported as `unusedValue`;
 using a value twice is an error, because the first step already consumed it.
 
+## Result types
+
+`recipe name -> Type` declares the type of the recipe's result, the value of its last
+step. When `Type` is a defined type, such as `CookedRice` or `Mixture`, the result must
+be of that type; a new name, such as `-> Curry`, only names the result for the menus that
+make it. The states written in `<...>` must hold for the result. A value with arguments,
+such as `shape: cut(dice, 3 mm)`, matches the arguments that are written, so `shape: cut`
+accepts any cut and `shape: cut(dice)` any size of dice. A result that does not match is
+`outputMismatch`:
+
+<!-- file: gohan.ozen -->
+```ozen
+recipe gohan -> CookedRice {
+  ingredients {
+    rice: 300 g
+  }
+  let soaked = soak(rice)
+}
+```
+
+<!-- run: ozen check gohan.ozen -->
+```text
+error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<prep has soaked(1800 s)>"]: output mismatch
+result error errors=1 warnings=0 infos=0
+```
+
 ## Menus and serving
 
 A menu makes recipes and plates the results. `serve` names a course, and each `plate`
