@@ -1,0 +1,56 @@
+recipe cookedGohan -> CookedRice {
+  ingredients { rice: 300 g }
+  let cooked = rice |> soak |> cookRice
+}
+recipe soakedOnly -> CookedRice {
+  ingredients { rice: 300 g }
+  let soaked = soak(rice)
+}
+recipe wrongName -> Water {
+  ingredients { rice: 300 g }
+  let cooked = rice |> soak |> cookRice
+}
+recipe dicedTomato -> Tomato<shape: cut(dice, 3 mm)> {
+  ingredients { tomato: 2 pcs }
+  let diced = cut(tomato, style: dice)
+}
+recipe anyCut -> Tomato<shape: cut> {
+  ingredients { tomato: 2 pcs }
+  let diced = cut(tomato, style: dice)
+}
+recipe styleOnly -> Tomato<shape: cut(dice)> {
+  ingredients { tomato: 2 pcs }
+  let diced = cut(tomato, style: dice)
+}
+recipe otherSize -> Tomato<shape: cut(dice, 5 mm)> {
+  ingredients { tomato: 2 pcs }
+  let diced = cut(tomato, style: dice)
+}
+recipe otherStyle -> Tomato<shape: cut(slice)> {
+  ingredients { tomato: 2 pcs }
+  let diced = cut(tomato, style: dice)
+}
+recipe uncutTomato -> Tomato<shape: cut> {
+  ingredients { tomato: 2 pcs }
+  let washed = wash(tomato)
+}
+recipe tomatoSoup -> Soup<doneness: done> {
+  ingredients {
+    tomato: 2 pcs
+    water: 300 ml
+  }
+  let diced = cut(tomato, style: dice)
+  let soup = simmer([diced, water], 10 min)
+}
+recipe rawSoup -> Soup<doneness: done> {
+  ingredients {
+    tomato: 2 pcs
+    water: 300 ml
+  }
+  let diced = cut(tomato, style: dice)
+  let mixed = mix([diced, water])
+}
+action fillet3(fish: T) -> (T<back>, T<collar>, T<frame>)
+recipe swappedParts(fish: Buri) -> (Buri<collar>, Buri<back>, Buri<frame>) {
+  let (back, collar, frame) = fillet3(fish)
+}
