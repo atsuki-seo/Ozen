@@ -1973,8 +1973,8 @@ goal_G_RC_DIAG() {
   local g
   want_eq "new lines after TYP026" "" \
     "$(diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') \
-            <(printf 'OZNI_DIAG(%s)\n' TYP025,TYP,recordMark,ERROR TYP024,TYP,unstatedPlace,ERROR REC001,REC,amountMissing,ERROR \
-                REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR REC008,REC,inlineIngredient,ERROR SCH012,SCH,durationUnknown,WARNING \
+            <(printf 'OZNI_DIAG(%s)\n' TYP025,TYP,recordMark,ERROR REC003,REC,servingsMissing,ERROR TYP024,TYP,unstatedPlace,ERROR \
+                REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC008,REC,inlineIngredient,ERROR SCH012,SCH,durationUnknown,WARNING \
                 REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR NAM022,NAM,unknownAnnotation,ERROR \
                 REC007,REC,uncoveredLine,ERROR) 2>&1)"
   want_eq "deleted lines" 0 "$(git diff rc-start -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG')"

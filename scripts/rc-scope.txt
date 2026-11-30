@@ -6,6 +6,7 @@ AGENTS\.md
 VERSION
 stdlib/package\.ozen
 core/src/[^/]*
+core/include/ozen\.h
 core/grammar\.ebnf
 core/fuzz/ozen\.dict
 core/tests/diag-names\.txt
