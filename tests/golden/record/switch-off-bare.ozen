@@ -1,0 +1,9 @@
+recipe onionSoup {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+    salt: Salt
+  }
+  let sliced = cut(peel(onion), slice) @source(nowhere, step: 1)
+  let soup = simmer([water, sliced, salt, buy Pepper 1 g], 15 min)
+}

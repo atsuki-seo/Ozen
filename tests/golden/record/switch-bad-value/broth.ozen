@@ -1,0 +1,6 @@
+recipe broth {
+  ingredients {
+    water: 200 ml
+  }
+  let warmed = warm(water)
+}

@@ -1,0 +1,3 @@
+error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: record mark
+result error errors=1 warnings=0 infos=0
+exit 1

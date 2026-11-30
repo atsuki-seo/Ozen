@@ -1,0 +1,4 @@
+error REC003 servingsMissing servings-missing.ozen:2:8-2:13 args=["broth"]: servings missing
+error REC003 servingsMissing servings-missing.ozen:16:8-16:12 args=["rice"]: servings missing
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,4 @@
+package notebook {
+  version: "0.1.0"
+  record: yes
+}
