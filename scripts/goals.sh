@@ -1945,7 +1945,7 @@ goal_G_RC_GOLDEN_SAME() {
   want_eq "existing test files changed or removed" 0 \
     "$(git diff --name-only --diff-filter=MDR mixture-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l)"
   want_eq "lines deleted from local-not-listed.out" 0 \
-    "$(git diff --numstat mixture-end -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}')"
+    "$(diff <(git show mixture-end:tests/golden/api/local-not-listed.out | sed 's/,$//') <(sed 's/,$//' tests/golden/api/local-not-listed.out) | grep -c '^<')"
 }
 
 goal_G_RC_STD_SAME() {

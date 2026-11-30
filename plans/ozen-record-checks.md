@@ -572,7 +572,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 
 ### 4.15 Invariants
 
-- **S1213** Every golden expectation that exists at `mixture-end` is byte-identical at the end, except `tests/golden/api/local-not-listed.out`, which only gains lines. The comparison starts at `mixture-end`, not at `rc-start`, because the mixture work between them changed existing expectations (§9).
+- **S1213** Every golden expectation that exists at `mixture-end` is byte-identical at the end, except `tests/golden/api/local-not-listed.out`, which only gains lines; a comma added at the end of a line, which the JSON list needs before a new entry, does not count as a change. The comparison starts at `mixture-end`, not at `rc-start`, because the mixture work between them changed existing expectations (§9).
 - **S1214** No file under `stdlib/` changes, except the `version` line of `stdlib/package.ozen` that the version bump of D154 rewrites.
 - **S1215** No test or document of this plan contains material from the trial transcriptions (names of its source, its recipes or its vocabulary file).
 - **S1216** The version files hold the version that D154 decides.
@@ -613,7 +613,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-PLAN-NAMES` | test names in the coverage table exist | `plan-tests: <n> names, 0 missing` |
 | `G-RC-PLAN-TESTS` | one mutation record per row with a way to break it | `mutations: <m> rows, <m> recorded` |
 | `G-RC-GOLDEN` | the record goldens pass | `golden: <n> passed, 0 failed, 0 timed out` with n at least the number of `cgolden/record/` names in §5.3 |
-| `G-RC-GOLDEN-SAME` | S1213 | 0 test files of `mixture-end` changed or removed (goldens with their inputs, CLI cases, renderer tests); the one exception has 0 deleted lines |
+| `G-RC-GOLDEN-SAME` | S1213 | 0 test files of `mixture-end` changed or removed (goldens with their inputs, CLI cases, renderer tests); the one exception has 0 deleted lines when commas at line ends are ignored |
 | `G-RC-STD-SAME` | S1214 | empty diff; 0 changed lines in `stdlib/package.ozen` other than `version` |
 | `G-RC-CLI` | the `record-*` CLI cases pass | `cli: 5 cases, 0 failed` |
 | `G-RC-REND` | the renderer tests of §5.2 pass | `# fail 0` |
@@ -650,7 +650,7 @@ scripts/run-golden.sh $OZ tests/golden/record
 
 # G-RC-GOLDEN-SAME (0, 0)
 git diff --name-only --diff-filter=MDR mixture-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l
-git diff --numstat mixture-end -- tests/golden/api/local-not-listed.out | awk '{d=$2} END{print d+0}'
+diff <(git show mixture-end:tests/golden/api/local-not-listed.out | sed 's/,$//') <(sed 's/,$//' tests/golden/api/local-not-listed.out) | grep -c '^<'
 
 # G-RC-STD-SAME (empty, 0)
 git diff --stat rc-start -- stdlib ':!stdlib/package.ozen'
