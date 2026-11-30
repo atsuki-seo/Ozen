@@ -34,9 +34,10 @@ commit() {
 
 expect() {
   local name=$1 repo=$2 want_last=$3 want_status=$4 got got_status
+  shift 4
   cases=$((cases + 1))
   set +e
-  got=$(cd "$repo" && "$checker" base..HEAD '^spec/fixtures/' '^tools/vocabcheck/' 2>/dev/null | tail -n 1)
+  got=$(cd "$repo" && "$checker" base..HEAD '^spec/fixtures/' '^tools/vocabcheck/' "$@" 2>/dev/null | tail -n 1)
   got_status=$?
   set -e
   if [ "$got" != "$want_last" ] || [ "$got_status" -ne "$want_status" ]; then
@@ -57,6 +58,17 @@ expect no-expectations "$r" "separation: 0 commits, 0 mixed" 1
 
 r=$(new_repo); commit "$r" spec/fixtures/a.yaml README.md; commit "$r" spec/fixtures/b.yaml
 expect other-files-allowed "$r" "separation: 2 commits, 0 mixed" 0
+
+r=$(new_repo); git -C "$r" tag skip-start; commit "$r" spec/fixtures/a.yaml tools/vocabcheck/v.py; git -C "$r" tag skip-end
+commit "$r" spec/fixtures/b.yaml
+expect excluded-range "$r" "separation: 1 commits, 0 mixed" 0 skip-start..skip-end
+
+r=$(new_repo); commit "$r" spec/fixtures/a.yaml tools/vocabcheck/v.py; git -C "$r" tag skip-start
+commit "$r" spec/fixtures/b.yaml; git -C "$r" tag skip-end
+expect mixed-outside-excluded-range "$r" "separation: 1 commits, 1 mixed" 1 skip-start..skip-end
+
+r=$(new_repo)
+expect unknown-excluded-range "$r" "" 2 no-such-tag..HEAD
 
 echo "test-check-commit-separation: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
