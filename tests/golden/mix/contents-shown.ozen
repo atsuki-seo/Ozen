@@ -1,0 +1,28 @@
+// args: debug steps
+recipe onionSoup {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (half, rest) = split(onion, 1 pcs)
+  let sliced = half |> peel |> cut(style: slice)
+  let diced = rest |> peel |> cut(style: dice)
+  let base = mix([sliced, water])
+  let soup = simmer([base, diced], 10 min)
+}
+recipe twoSlices {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (half, rest) = split(onion, 1 pcs)
+  let first = half |> peel |> cut(style: slice)
+  let second = rest |> peel |> cut(style: slice)
+  let soup = simmer([first, second, water], 10 min)
+}
+menu lunch {
+  let soup = make onionSoup
+  let other = make twoSlices
+  store(soup)
+  store(other)
+}
