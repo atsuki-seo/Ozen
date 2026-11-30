@@ -8,6 +8,8 @@ stdlib/package\.ozen
 core/src/[^/]*
 core/grammar\.ebnf
 core/fuzz/ozen\.dict
+core/tests/diag-names\.txt
+core/tests/severity-examples\.txt
 cli/src/[^/]*
 cli/README\.md
 renderers/lib/[^/]*
@@ -24,5 +26,6 @@ plans/ozen-dev-setup\.md
 scripts/goals\.sh
 scripts/rc-scope\.txt
 scripts/rc-third-party\.txt
+scripts/check-diag-registry\.sh
 scripts/selftests\.txt
 scripts/(test-)?check-record-(origins|annotations)\.(py|sh)
