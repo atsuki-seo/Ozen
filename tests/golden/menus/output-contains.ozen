@@ -1,0 +1,101 @@
+recipe onionSoup -> Mixture<doneness: done, contains Onion<shape: cut(slice, 3 mm)>, contains Water> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let sliced = onion |> peel |> cut(style: slice)
+  let soup = simmer([sliced, water], 10 min)
+}
+recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<shape: cut(slice, 3 mm)>> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let peeled = onion |> peel
+  let soup = simmer([peeled, water], 10 min)
+}
+recipe partOnly -> Soup<contains Onion<shape: cut>> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let sliced = onion |> peel |> cut(style: slice)
+  let soup = simmer([sliced, water], 10 min)
+}
+recipe nestedSoup -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>, contains Water> {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    water: 400 ml
+  }
+  let sliced = onion |> peel |> cut(style: slice)
+  let base = mix([sliced, water])
+  let diced = carrot |> peel |> cut(style: dice)
+  let soup = simmer([base, diced], 10 min)
+}
+recipe nestedUncut -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>> {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    water: 400 ml
+  }
+  let sliced = onion |> peel |> cut(style: slice)
+  let base = mix([sliced, water])
+  let peeled = carrot |> peel
+  let soup = simmer([base, peeled], 10 min)
+}
+recipe halfCut -> Soup<contains Onion<shape: cut>> {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (half, rest) = split(onion, 1 pcs)
+  let sliced = half |> peel |> cut(style: slice)
+  let peeled = rest |> peel
+  let soup = simmer([sliced, peeled, water], 10 min)
+}
+recipe noCarrot -> Soup<contains Carrot> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let peeled = onion |> peel
+  let soup = simmer([peeled, water], 10 min)
+}
+recipe eitherVegetable -> Soup<contains Carrot | contains Cabbage> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let peeled = onion |> peel
+  let soup = simmer([peeled, water], 10 min)
+}
+recipe misspelled -> Soup<contains Onoin> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let peeled = onion |> peel
+  let soup = simmer([peeled, water], 10 min)
+}
+action pourSoup(soup: Mixture<contains Water>) -> T {
+  steps {
+    let warmed = warm(soup)
+  }
+}
+recipe brothPoured {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let broth = simmer([onion, water], 10 min)
+  let poured = pourSoup(broth)
+}
+recipe milkPoured {
+  ingredients {
+    onion: 1 pcs
+    milk: 400 ml
+  }
+  let broth = simmer([onion, milk], 10 min)
+  let poured = pourSoup(broth)
+}
