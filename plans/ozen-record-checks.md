@@ -437,7 +437,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 - **S1147** With the record checks on, a position outside the declared lines is `REC006 unknownPosition` with the arguments `[part, line, <declared count>]`.
 - **S1148** With the record checks on, an annotation whose name is neither built in nor the name of a definition in scope is `NAM022 unknownAnnotation` with the argument `[name]`.
 - **S1149** Every annotation that an existing golden, sample or standard library file uses is free of `NAM022` with the record checks on.
-- **S1150** The built-in annotation names are those the core reads by name; §4.14 lists them, and P1-1 checks the list against the source.
+- **S1150** The built-in annotation names are those the core reads by name, the four that this plan adds, and `info`, which the standard library writes on a rule; §4.14 lists them, and P1-1 checks the list against the source.
 - **S1225** A position in a source other than the default is output with its source name; it is not checked against `@lines` and does not count in the coverage.
 - **S1227** With the record checks on, `@lines` or `@notRecorded` anywhere but a recipe header, `@supplied` on a menu, a plate item or a definition, and `@cue` on anything but an `enum` are each `TYP025` with the problem `target`.
 - **S1230** A statement inside `if`, `for`, `repeat` or a `branch` of `parallel` is a statement of the recipe body for all these rules; its diagnostics appear once per evaluation, as other diagnostics do today.
@@ -511,7 +511,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `TYP025` | `recordMark` | error | record checks; always for the package field `record` | `[annotation or field, problem]` |
 | `SCH012` | `durationUnknown` | warning | always | `[action]` |
 
-- **S1189** The twelve diagnostics are appended to `core/src/diag_codes.def` in this order, and no existing line changes.
+- **S1189** Each of the twelve diagnostics is appended to `core/src/diag_codes.def` by the task that first produces it, so the file gains them in the order `TYP025` (P1-2), `TYP024` (P1-3), `REC001`, `REC002`, `REC003`, `REC008` (P2-1), `SCH012` (P2-4), `REC004`, `REC005`, `REC006` (P3-3), `NAM022` (P3-4), `REC007` (P4-2); the codes and names are those of the table, and no existing line changes. The same task adds its names line, phrases, `ARG_KINDS` entry and line of `api/local-not-listed.out` (§3.5), because `G-CORE-DIAG-REGISTRY` needs a golden that produces every registered diagnostic.
 - **S1190** `REC` is a category: `--allow REC`, `--warn REC` and `@allow(amountMissing)` change the severity of the record diagnostics as for any category.
 - **S1191** Every new diagnostic has a phrase in `phrases/en.ftl` and `phrases/ja.ftl`, and the renderer formats it with its arguments in both languages.
 - **S1192** `docs/concept.md` §6.1 names the category `REC` and the twelve diagnostics, and `core/tests/severity-examples.txt` has an example for the new category.
@@ -551,7 +551,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | Package field | `record: on` / `record: off` |
 | Literal | `[unstated]` |
 | Annotations read | `@supplied`, `@lines`, `@notRecorded`, `@cue`, and `@source` on recipe headers, ingredient lines and statements |
-| Built-in annotation names (for `NAM022`) | `allow`, `warn`, `deny`, `expect`, `unattended`, `source`, `deprecated`, `needs`, `group`, `useWithin`, `serveWithin`, `vessel`, `sameVessel`, `newVessel`, `fixed`, `info`, `supplied`, `lines`, `notRecorded`, `cue` (P1-1 checks this list against `core/src`) |
+| Built-in annotation names (for `NAM022`) | `allow`, `warn`, `deny`, `expect`, `unattended`, `source`, `deprecated`, `needs`, `group`, `useWithin`, `serveWithin`, `vessel`, `sameVessel`, `newVessel`, `fixed`, `info`, `chilled`, `frozen`, `keepWarm`, `supplied`, `lines`, `notRecorded`, `cue` (P1-1 checks this list against `core/src`; §9) |
 | Supplied kinds | `ingredient`, `amount`, `split`, `servings`, `impliedStep`, `other` |
 | Not-recorded kinds | `toolPreparation`, `pictureCaption`, `purpose`, `advice`, `alternative`, `crossReference`, `parallelAction`, `other` |
 | Parts | `heading`, `ingredient`, `step`, `note` |
@@ -615,7 +615,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-STD-SAME` | S1214 | empty diff; 0 changed lines in `stdlib/package.ozen` other than `version` |
 | `G-RC-CLI` | the `record-*` CLI cases pass | `cli: 5 cases, 0 failed` |
 | `G-RC-REND` | the renderer tests of §5.2 pass | `# fail 0` |
-| `G-RC-DIAG` | S1189–S1192 | the 12 new lines after `TYP026` equal the expected list (code, category, name, severity, in order); 0 deleted lines; `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE` exit 0; 12 `ARG_KINDS` entries |
+| `G-RC-DIAG` | S1189–S1192 | the 12 new lines after `TYP026` equal the expected list (code, category, name, severity, in the order of S1189); 0 deleted lines; `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE` exit 0; 12 `ARG_KINDS` entries |
 | `G-RC-ORIGINS` | S1184, S1186, S1187 | `record-origins: <n> outputs, 0 problems, 0 enumeration values unseen` with n at least 20; the schema's enumerations equal §4.14 (empty output); self-test ends with `0 failed` |
 | `G-RC-ANNOTATIONS` | S1149, S1150 | `record-annotations: <n> files, <n> checked, 0 with NAM022`, n equal to the number of tracked `.ozen` files outside `tests/golden/record/`; the list of §4.14 equals `ozen debug annotations`; self-test ends with `0 failed` |
 | `G-RC-GRAMMAR` | S1212 | `G-CORE-GRAMMAR` exits 0; the fuzz dictionary has `unstated` |
@@ -661,7 +661,7 @@ d=$(mktemp -d); cp tests/cli/lib.sh tests/cli/record-*.sh "$d"; scripts/run-cli-
 node --test --test-reporter=tap 'renderers/test/record-*.test.mjs' 2>&1 | grep -E '^# (pass|fail)'
 
 # G-RC-DIAG
-diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') <(printf 'OZNI_DIAG(%s)\n' REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR REC007,REC,uncoveredLine,ERROR REC008,REC,inlineIngredient,ERROR NAM022,NAM,unknownAnnotation,ERROR TYP024,TYP,unstatedPlace,ERROR TYP025,TYP,recordMark,ERROR SCH012,SCH,durationUnknown,WARNING)
+diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') <(printf 'OZNI_DIAG(%s)\n' TYP025,TYP,recordMark,ERROR TYP024,TYP,unstatedPlace,ERROR REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC003,REC,servingsMissing,ERROR REC008,REC,inlineIngredient,ERROR SCH012,SCH,durationUnknown,WARNING REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR NAM022,NAM,unknownAnnotation,ERROR REC007,REC,uncoveredLine,ERROR)
 git diff rc-start -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG'
 for g in G-CORE-DIAG-REGISTRY G-STD-PHRASES G-TYPE-SEVERITY-TABLE; do scripts/goals.sh $g > /dev/null 2>&1; echo "$g exit $?"; done
 grep -cE '^  (amountMissing|defaultArgument|servingsMissing|positionMissing|sourceMissing|unknownPosition|uncoveredLine|inlineIngredient|unknownAnnotation|unstatedPlace|recordMark|durationUnknown):' renderers/lib/names.mjs
@@ -898,7 +898,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1186 | Fixed premise | `G-RC-ORIGINS` (every JSON record output against the schema) | add a key the schema lacks | P4-3 |
 | S1187 | Data completeness | `G-RC-ORIGINS` (the lists against §4.14; every enumeration value appears in some output), `sh/test-check-record-origins.sh` | drop `parallelAction` from the schema | P4-3 |
 | S1188 | No-effect condition | `cli/record-emit` | add the section to SARIF | P4-2 |
-| S1189 | Data completeness | `G-RC-DIAG` | insert a code in the middle | P1-1 |
+| S1189 | Data completeness | `G-RC-DIAG` | insert a code in the middle | P4-2 |
 | S1190 | Normal | `cgolden/record/category-allow` (`--allow REC`, `--warn REC`, `@allow(amountMissing)`) | leave `REC` out of the category match | P2-1 |
 | S1191 | Data completeness | `rtest/record-diag-text` (every diagnostic; `TYP025` with each problem of S1226), `G-RC-DIAG` | drop one `ja` phrase | P5-1 |
 | S1226 | Data completeness | `cgolden/record/mark-problems` (one case per problem), `G-RC-ORIGINS` (the lists) | print free text as the problem | P3-1 |
@@ -969,8 +969,8 @@ Notation:
 
 | ID | Task | Completion condition |
 | --- | --- | --- |
-| P1-1 | Register the twelve diagnostics and the category `REC` (codes, names file, phrases in both languages, `ARG_KINDS`, the category list of the registry check). Add `ozen debug annotations` | `G-RC-DIAG` (except the concept table), `G-RC-ANNOTATIONS` (second line) |
-| P1-2 | `--record`, the package field, and the scope of the switch | the `switch-option`, `switch-debug`, `switch-bad-value`, `switch-off-bare` goldens, `cli/record-package`, `cli/record-dependency`, `cli/record-modes`, `cli/record-usage` |
+| P1-1 | Add the category `REC` to the category list of the registry check. Check the built-in annotation names of §4.14 against `core/src` and add `ozen debug annotations`. The twelve diagnostics are registered later, each by the task that first produces it (S1189) | `G-CORE-DIAG-REGISTRY`; `G-RC-ANNOTATIONS` (the list of §4.14 equals `ozen debug annotations`) |
+| P1-2 | `--record`, the package field, and the scope of the switch; registers `TYP025` | the `switch-option`, `switch-debug`, `switch-bad-value`, `switch-off-bare` goldens, `cli/record-package`, `cli/record-dependency`, `cli/record-modes`, `cli/record-usage` |
 | P1-3 | `[unstated]`: grammar, the three places, `TYP024`, the text and JSON `ir` | the `unstated-*` goldens, `G-RC-GRAMMAR` |
 | P1-4 | `[any amount]` as an argument under the record checks, and `TYP003` under them (D147) | the `vague-*` goldens |
 | P1-5 | Annotations on continuation lines (D151) | the `continuation*` goldens, `G-RC-GRAMMAR` |
@@ -1029,11 +1029,11 @@ Notation:
 ## 7. Dependencies between phases
 
 - Phase 0 comes first. P0-3 must come before any `G-RC-*` goal is run.
-- P1-1 comes before every task that produces a diagnostic. P1-2 comes before every task whose behavior depends on the switch.
+- P1-1 comes before every task that produces a diagnostic. Each task that first produces a diagnostic of §4.11 registers it (S1189); its completion condition then includes `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES` and `G-CORE-DIAG-APPEND`. `G-RC-DIAG` passes in full from P4-2 on. P1-2 comes before every task whose behavior depends on the switch.
 - P1-3 comes before P1-4, P2-1 and P2-4 (they read the unstated value). P1-5 is independent of the rest of Phase 1.
 - Phase 2 and Phase 3 are independent of each other after Phase 1. Both edit `core/src/sema.c`, so they are done one task at a time, not in parallel.
 - Phase 4 needs Phases 2 and 3 (the slot table reads the marks and the checks' results).
-- P5-1 needs P1-1 only. P5-2 needs P2-4. P5-3 needs Phase 4.
+- P5-1 needs P4-2, the last task that registers a diagnostic. P5-2 needs P2-4. P5-3 needs Phase 4.
 
 ### 7.1 What the final report holds
 
@@ -1079,6 +1079,8 @@ Claude covers the machine-checked goals. The user checks these:
 - Base values at `rc-start` (P0-2): the build command, the goals that pass and fail on this machine, the golden count
 - Tags (P0-2, 2026-11-24): `ds-end` is `f124e84`; `rc-start` is `9541403`, the commit that closes `DS`. `G-DS-SCOPE` passes again
 - Mixture work inside `RC` (2026-11-30): six commits outside this plan, `5310edf`–`f7be859`, landed on `main` after P0-3. They check a recipe's declared result type, show a mixture's ingredients in its type (`contains`), and add `TYP026 containsMismatch` after `TYP023`. They changed 24 golden expectations at `rc-start` (23 by the added `contains`, and `api/local-not-listed.out` by the line of `TYP026` and the comma before it). Tags: `mixture-start` is `c2868f5` and `mixture-end` is `f7be859`. `G-RC-GOLDEN-SAME` now compares with `mixture-end`, `G-RC-DIAG` reads the lines after `TYP026`, and `G-RC-SCOPE` leaves out the commits of `MIX`. `G-DS-GOLDEN-SAME` failed for the same golden and now compares with `ds-end` (recorded in the setup plan's §9). `TYP024` and `TYP025` stay reserved for this plan, so they will follow `TYP026` in the registry
+- Diagnostics registered by the task that produces them (P1-1, 2026-11-30, confirmed by the user): `G-CORE-DIAG-REGISTRY` counts a registered diagnostic as unused when no golden output has `CODE name`, so registering all twelve in P1-1 would have kept it failing until P4-2 and blocked the phase gates. Each diagnostic is now registered by the task that first produces it; S1189, P1-1, P1-2, §7, the expected order of `G-RC-DIAG` and the task of the S1189 row (now P4-2) changed. The codes and names of D146 stay
+- Built-in annotation names against `core/src` (P1-1, 2026-11-30): the core reads `allow`, `warn`, `deny`, `expect` (`levels.c`), `unattended`, `source`, `deprecated`, `needs`, `group`, `useWithin`, `serveWithin`, `vessel`, `sameVessel`, `newVessel`, `fixed`, `chilled`, `frozen` and `keepWarm` (`sema.c`). The list of §4.14 lacked `chilled`, `frozen` and `keepWarm`, which goldens and samples use (`serve/chilled-frozen`, `samples/menuD`), so they were added. `info` is read by no code; it stays because `stdlib/prelude.ozen` writes it on the rule `afterStaining`, and S1149 needs that file free of `NAM022`
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
