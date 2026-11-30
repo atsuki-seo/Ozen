@@ -1105,6 +1105,32 @@ static void put_food_type(sema *s, ozni_buf *b, const food *f) {
       ozni_buf_put(b, a.p, a.len);
     }
   }
+  ozni_index shown[64];
+  uint32_t nshown = 0;
+  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+    ozni_buf cb = {.a = s->c->allocator};
+    put_food_type(s, &cb, *(food *const *)ozni_table_get(f->comps, i));
+    ozni_index text = cb.failed ? 0 : intern(s, cb.p, cb.len);
+    ozni_buf_discard(&cb);
+    if (text == 0) {
+      s->c->oom = true;
+      continue;
+    }
+    bool seen = false;
+    for (uint32_t k = 0; k < nshown; k++) {
+      seen = seen || shown[k] == text;
+    }
+    if (seen) {
+      continue;
+    }
+    if (nshown < 64) {
+      shown[nshown++] = text;
+    }
+    ozni_buf_puts(b, open ? ", contains " : "<contains ");
+    open = true;
+    ozni_str ct = S(s, text);
+    ozni_buf_put(b, ct.p, ct.len);
+  }
   if (open) {
     ozni_buf_puts(b, ">");
   }

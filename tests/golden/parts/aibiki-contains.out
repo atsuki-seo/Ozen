@@ -1,7 +1,7 @@
 recipe hamburgSteak
   mince : Aibiki 100 ml with Hazard
   leanMince : Aibiki37 100 ml with Hazard
-  %1 = combine([mince, leanMince]) : Mixture 184.5..211 g with Hazard
-  %2 = fry(%1, 300 s) : Mixture<doneness: done> 184.5..211 g with Hazard
+  %1 = combine([mince, leanMince]) : Mixture<contains Aibiki, contains Aibiki37> 184.5..211 g with Hazard
+  %2 = fry(%1, 300 s) : Mixture<doneness: done, contains Aibiki<doneness: done>, contains Aibiki37<doneness: done>> 184.5..211 g with Hazard
 result ok errors=0 warnings=0 infos=0
 exit 0

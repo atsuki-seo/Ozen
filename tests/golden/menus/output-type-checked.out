@@ -3,7 +3,7 @@ error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName"
 error TYP019 outputMismatch output-type-checked.ozen:25:21-25:51 args=["otherSize", "Tomato<shape: cut(dice, 3 mm)>"]: output mismatch
 error TYP019 outputMismatch output-type-checked.ozen:29:22-29:47 args=["otherStyle", "Tomato<shape: cut(dice, 3 mm)>"]: output mismatch
 error TYP019 outputMismatch output-type-checked.ozen:33:23-33:41 args=["uncutTomato", "Tomato<prep has washed>"]: output mismatch
-error TYP019 outputMismatch output-type-checked.ozen:45:19-45:39 args=["rawSoup", "Mixture"]: output mismatch
+error TYP019 outputMismatch output-type-checked.ozen:45:19-45:39 args=["rawSoup", "Mixture<contains Tomato<shape: cut(dice, 3 mm)>, contains Water>"]: output mismatch
 error TYP019 outputMismatch output-type-checked.ozen:54:37-54:49 args=["swappedParts", "Buri<back>"]: output mismatch
 error TYP019 outputMismatch output-type-checked.ozen:54:51-54:61 args=["swappedParts", "Buri<collar>"]: output mismatch
 result error errors=8 warnings=0 infos=0
