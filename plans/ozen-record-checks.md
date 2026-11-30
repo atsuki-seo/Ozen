@@ -735,7 +735,7 @@ grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_RC
 | --- | --- | --- |
 | `cgolden/record/*` (the names in §5.3) | one behaviour each, by the diagnostics, `debug record`, `debug ir`, `debug schedule` or JSON output | P1–P4 |
 | `cli/record-package` | S1077, S1078: `record: on` and `off` in `package`, with and without `--record` | P1-2 |
-| `cli/record-dependency` | S1081, S1231: a dependency with unmarked recipes gives no `REC`, with the entry on, and with the dependency on and the entry off | P1-2 |
+| `cli/record-dependency` | S1081, S1231: a dependency with unmarked recipes gives no `REC`, with the entry on, and with the dependency on and the entry off; from P4-2 it also reads the record output, because the core hides a dependency's diagnostics (§9) | P1-2, P4-2 |
 | `cli/record-modes` | S1076: `--record` with `build`, `render`, `debug ir` and `debug schedule` | P1-2 |
 | `cli/record-usage` | S1082 | P1-2 |
 | `cli/record-emit` | S1169, S1170, S1188: the JSON with and without `--emit record`, and SARIF | P4-2 |
@@ -766,8 +766,8 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1079 | Boundary | `cgolden/record/switch-bad-value` | accept any value as on | P1-2 |
 | S1080 | No-effect condition | `cgolden/record/switch-off-bare` (no marks: nothing for `REC001`–`REC003`, `REC005`, `REC008`) | produce `REC001` without the switch | P1-2 |
 | S1080 | Boundary | `cgolden/record/switch-off-marked` (a position outside the lines, an uncovered line, an unknown annotation, an undefined source name, a line without a position: no diagnostic) | produce `REC007` without the switch | P3-3 |
-| S1081 | No-effect condition | `cli/record-dependency` | apply the switch to every module | P1-2 |
-| S1231 | No-effect condition | `cli/record-dependency` | check a dependency by its own field | P1-2 |
+| S1081 | No-effect condition | `cli/record-dependency` | apply the switch to every module | P4-2 |
+| S1231 | No-effect condition | `cli/record-dependency` | check a dependency by its own field | P4-2 |
 | S1082 | Docs match | `cli/record-usage` | drop the option from the usage text | P1-2 |
 | S1083 | Normal | `cgolden/record/unstated-ast` | parse it as a list | P1-3 |
 | S1084 | Normal | `cgolden/record/unstated-amount` | reject it in `ingredients` | P1-3 |
@@ -1005,7 +1005,7 @@ Notation:
 | ID | Task | Completion condition |
 | --- | --- | --- |
 | P4-1 | The slot table and `ozen debug record` | the `origin-*`, `origins-text`, `origins-off`, `origins-scale`, `until-no-time-record`, `category-allow-record`, `switch-debug` goldens |
-| P4-2 | Coverage, `REC007`, `--emit record` and the schema | the `coverage*`, `origins-json`, `not-recorded-and-referred-record`, `position-plate-coverage`, `position-other-source-coverage` goldens, `cli/record-emit` |
+| P4-2 | Coverage, `REC007`, `--emit record` and the schema | the `coverage*`, `origins-json`, `not-recorded-and-referred-record`, `position-plate-coverage`, `position-other-source-coverage` goldens, `cli/record-emit`, `cli/record-dependency` with the record output |
 | P4-3 | `scripts/check-record-origins.py` and its self-test | `G-RC-ORIGINS`, `G-RC-SELFTESTS` |
 | P4-4 | The whole record and its bare form | `cgolden/record/whole`, `cgolden/record/whole-bare` |
 | P4-5 | Phase gate | as P1-6, and `G-API-SCHEMA` |
@@ -1090,6 +1090,18 @@ Claude covers the machine-checked goals. The user checks these:
 - How `--record` reaches the core (P1-2, 2026-12-01): `check --format json`, `build` and `render` go through the public API, which takes settings only from `recipe_config` and the options text. D145 rules out the options text (a field of `type Options` changes `--emit types`), so `recipe_config` gains a last field `record`; `recipe_default_config` leaves it 0, so the Android, Swift and WebAssembly bindings keep the checks off unless a package says `record: on`. `core/include/ozen.h` and `core/src/api.c` were added to §4.16 and `scripts/rc-scope.txt`
 - Confirmed in P1-2 (2026-12-01): the core reads `package` fields in `load_manifest` (`core/src/resolve.c`), for `package.ozen` at the root, `std/package.ozen` and `deps/<name>/package.ozen`. The WebAssembly bridge (`bindings/wasm/bridge.c`) passes every file to `recipe_build` unchanged, so it reads the field as the CLI does. An unknown field there is `PKG004 unknownPackageField` (error), not ignored: the row of §3.4 was run on a file not named `package.ozen`, which the core does not read as a manifest. `record` is now a known field
 - `G-RC-SCOPE` after P1-1 (2026-11-30): `scripts/rc-scope.txt` and §4.16 lacked the files of §3.5 outside `core/src`: `scripts/check-diag-registry.sh`, which P1-1 changes, and `core/tests/diag-names.txt` and `core/tests/severity-examples.txt`, which the tasks that register diagnostics and P5-3 change. They were added
+- P1-2 (2026-12-01): `--record` sets `ozni_settings.record` in the CLI and `recipe_config.record` for the API; `load_manifest` reads `record: on` and `record: off` into `ozni_package.record` and gives `TYP025` with `["record", "value"]` at any other value; `record_on` in `core/src/sema.c` turns the checks on for a module of the entry's package (or of no package when there is no `package.ozen`) when either is set; `REC003` is given at the recipe's name. `TYP025` and `REC003` follow `TYP026` in the registry, with names lines, phrases (the `TYP025` phrase selects on all ten problems of S1226), `servingsMissing` in `ARG_KINDS` (`recordMark` has no argument to translate) and the two lines of `api/local-not-listed.out`; `reference/` was regenerated. `docs/concept.md` §6.1 and `core/tests/severity-examples.txt` wait for P5-3 (S1192). Pass: the four goldens and four CLI cases of P1-2, `G-CORE-DIAG-REGISTRY`, `G-CORE-DIAG-APPEND`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE`, `G-RC-SCOPE`, `G-RC-GOLDEN-SAME`, `G-RC-STD-SAME`, `G-DS-REFGEN`, `G-DS-INIT`, and in the four build configurations `G-CORE-GOLDEN`, `G-CLI-TESTS`, `G-CORE-FLAGS`, `G-CORE-NOGLOBAL`, `G-CORE-PURE`, `G-CORE-UNIT`, `G-CORE-OOM`, `G-API-EXPORTS`, `G-API-HEADER`, `G-REND-TESTS`. `G-RC-DIAG` passes its first lines only (two of twelve), as planned
+- `G-RC-GOLDEN-SAME` in P1-2 (2026-12-01): a new entry of the JSON list in `api/local-not-listed.out` adds a comma to the line before it, which the goal counted as a deleted line. S1213, §5.1 and the goal now ignore commas at line ends; deleting the line of `TYP023` still fails the goal
+- Dependencies in P1-2 (2026-12-01): the core hides every diagnostic of a dependency except a `SAF` error (`dependency_at` in `core/src/levels.c`), so no diagnostic shows whether a dependency's recipes are checked as records. Applying the switch to every module, or checking a dependency by its own field, left `cli/record-dependency` passing. The rows of S1081 and S1231 moved to P4-2, where `cli/record-dependency` also reads the record output; to confirm in P4-2: which key of that output shows that a recipe was checked as a record
+- Mutation check: S1076, Normal, `cgolden/record/switch-option` (P1-2, 2026-12-01). The CLI ignored `--record`: the golden failed. Restored: pass
+- Mutation check: S1076, Real path, `cli/record-modes` (P1-2, 2026-12-01). `recipe_config.record` was always 0, so only text `check` and `debug` saw the option: `build status: got '0', want '1'`. Restored: pass
+- Mutation check: S1077, Normal, `cli/record-package` (P1-2, 2026-12-01). `record: on` was read as off: `record: on: got '0', want '1'`. Restored: pass
+- Mutation check: S1077, Platform path, `cli/record-package` (P1-2, 2026-12-01). The core ignored the package field on the API path: `record: on through the API: got '0', want '1'`. Restored: pass
+- Mutation check: S1078, No-effect condition, `cli/record-package` (P1-2, 2026-12-01). `record: off` was read as on: `record: off: got '1', want '0'`. Restored: pass
+- Mutation check: S1079, Boundary, `cgolden/record/switch-bad-value` (P1-2, 2026-12-01). Any other value turned the checks on without `TYP025`: the golden failed. Restored: pass
+- Mutation check: S1080, No-effect condition, `cgolden/record/switch-off-bare` (P1-2, 2026-12-01). The checks were on for every user module without the switch (`REC003`, as `REC001` does not exist yet): the golden failed. Restored: pass
+- Mutation check: S1082, Docs match, `cli/record-usage` (P1-2, 2026-12-01). `--record` was dropped from the usage text: `usage lacks --record`. Restored: pass
+- Mutation check: S1165, Normal, `cgolden/record/servings-missing` (P1-2, 2026-12-01). `REC003` was never given: the golden failed. Restored: pass
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
