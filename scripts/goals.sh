@@ -1880,7 +1880,7 @@ goal_G_DS_GOLDEN_SAME() {
   ds_tag
   want_eq "changed expectations" 0 \
     "$(ds_files | sort -u | grep -E '^tests/golden/.*\.out$' | grep -vE '^tests/golden/(bundle/std-version-check|packages/requires-newer-minor/)' |
-       while read -r f; do cmp -s <(git show ds-start:"$f" 2>/dev/null | sed -E "$norm") <(sed -E "$norm" "$f" 2>/dev/null) || echo "$f"; done |
+       while read -r f; do cmp -s <(git show ds-start:"$f" 2>/dev/null | sed -E "$norm") <(git show ds-end:"$f" 2>/dev/null | sed -E "$norm") || echo "$f"; done |
        wc -l)"
 }
 

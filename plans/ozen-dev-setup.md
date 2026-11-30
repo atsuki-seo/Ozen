@@ -782,7 +782,7 @@ gh run list --workflow pages.yml --limit 20 --json headSha,conclusion --jq '.[] 
 norm() { sed -E 's/"ozenVersion":"[^"]*"/"ozenVersion":"V"/g; s/"name":"ozen","version":"[^"]*"/"name":"ozen","version":"V"/g; s/\{\{STD_VERSION\}\}/V/g'; }
 for c in $(ds_commits); do git diff-tree --no-commit-id --name-only -r $c; done | sort -u |
   grep -E '^tests/golden/.*\.out$' | grep -vE '^tests/golden/(bundle/std-version-check|packages/requires-newer-minor/)' |
-  while read -r f; do cmp -s <(git show ds-start:"$f" 2>/dev/null | norm) <(norm < "$f") || echo "$f"; done | wc -l
+  while read -r f; do cmp -s <(git show ds-start:"$f" 2>/dev/null | norm) <(git show ds-end:"$f" 2>/dev/null | norm) || echo "$f"; done | wc -l
 
 # G-DS-SCOPE (0, 0, empty)
 for c in $(ds_commits); do git diff-tree --no-commit-id --name-only -r $c; done | sort -u |
@@ -1269,6 +1269,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: `G-DS-RELEASE-PUBLISHED` — S1065, a failing macOS job: this happened for real; until the third run, the run for the tag's commit had the conclusion `failure` and `publish` was skipped. Restored: pass (`success`)
 - Mutation check: `G-DS-RELEASE-PUBLISHED` — S1066, a tag on a commit without `reference/`: the same request at `ds-start` returned HTTP 404 instead of the path. Restored: pass
 - Closed the range (2026-11-24): following D139 of the later plan `plans/ozen-record-checks.md`, put the tag `ds-end` on `f124e84`, the last commit of this plan, and changed `DS=` in `scripts/goals.sh` to `ds-start..ds-end`. `docs/record-requirements.md` was committed after the final gate (`eb7e24f`) and made `G-DS-SCOPE` fail; closing the range keeps it and the commits of later plans out of the ranges of this plan's goals
+- `G-DS-GOLDEN-SAME` reads `ds-end` (2026-11-30): it compared `ds-start` with the working copy, so the later mixture work, which adds the line of `TYP026` to `tests/golden/api/local-not-listed.out`, made it fail. It now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
 
 ---
 
