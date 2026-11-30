@@ -146,7 +146,11 @@ static void type(const jw *w, ozni_index i) {
           const ozni_node *an = nd(w, a);
           ozni_buf_puts(w->b, fx ? "" : ",");
           fx = false;
-          if (an->kind == OZNI_N_BareArg) {
+          if (an->kind == OZNI_N_ContainsArg && an->first != 0) {
+            ozni_buf_puts(w->b, "{\"contains\":");
+            type(w, an->first);
+            ozni_buf_puts(w->b, "}");
+          } else if (an->kind == OZNI_N_BareArg) {
             ozni_buf_puts(w->b, "{\"bare\":");
             jid(w, an->text);
             ozni_buf_puts(w->b, "}");

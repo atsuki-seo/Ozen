@@ -1783,6 +1783,18 @@
                 {
                   "additionalProperties": false,
                   "properties": {
+                    "contains": {
+                      "$ref": "#/$defs/type"
+                    }
+                  },
+                  "required": [
+                    "contains"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
                     "bare": {
                       "type": "string"
                     }

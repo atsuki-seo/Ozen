@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 113 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 114 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -682,3 +682,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> cannot go on until <arg2>
+
+## TYP026 `containsMismatch`
+
+- Category: TYP
+- Severity: error
+- Message: The result of <arg1> does not match <arg2> (<arg3>)

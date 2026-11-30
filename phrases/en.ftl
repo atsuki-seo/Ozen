@@ -311,6 +311,7 @@ diag-non-positive-amount = The amount { $arg2 } of { $arg1 } must be more than z
 diag-lightly-cooked-egg = { $arg1 } is lightly cooked; use fresh eggs that are safe to eat raw
 diag-until-time = The time to { $arg1 } until { $arg2 } is not known; write the time as well
 diag-until-target = { $arg1 } cannot go on until { $arg2 }
+diag-contains-mismatch = The result of { $arg1 } does not match { $arg2 } ({ $arg3 })
 
 ## Text parts
 heading-ingredients = Ingredients

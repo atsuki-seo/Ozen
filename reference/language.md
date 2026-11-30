@@ -186,6 +186,30 @@ error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<prep has s
 result error errors=1 warnings=0 infos=0
 ```
 
+The type of a mixture lists the ingredients in it, each with its state, as in
+`Mixture<doneness: done, contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`.
+A result type can ask for some of them: `contains Onion<shape: cut>` holds when the
+mixture has at least one onion and every onion in it is cut. The other ingredients are not
+checked. A `contains` that does not hold is `containsMismatch`:
+
+<!-- file: soup.ozen -->
+```ozen
+recipe onionSoup -> Soup<contains Onion<shape: cut>> {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let peeled = onion |> peel
+  let soup = simmer([peeled, water], 10 min)
+}
+```
+
+<!-- run: ozen check soup.ozen -->
+```text
+error TYP026 containsMismatch soup.ozen:1:26-1:52 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<doneness: done, contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
+result error errors=1 warnings=0 infos=0
+```
+
 ## Menus and serving
 
 A menu makes recipes and plates the results. `serve` names a course, and each `plate`

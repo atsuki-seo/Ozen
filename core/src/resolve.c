@@ -997,7 +997,7 @@ static found resolve_name(walker *w, ozni_index name, ozni_index file, const ozn
   return f;
 }
 
-static void resolve_type_ref(walker *w, ozni_index file, ozni_index i) {
+static void resolve_type_name(walker *w, ozni_index file, ozni_index i) {
   const ozni_node *t = node(w->pr, file, i);
   ozni_str q = str_of(w->pr->c, t->text);
   const char *dot = ozni_memchr(q.p, '.', q.len);
@@ -1022,6 +1022,29 @@ static void resolve_type_ref(walker *w, ozni_index file, ozni_index i) {
   if (f.kind == F_NONE && !(w->in_action && q.len == 1)) {
     report_undefined(w, t->text, file, t, false);
   }
+}
+
+static void resolve_type_ref(walker *w, ozni_index file, ozni_index i);
+
+static void resolve_contains(walker *w, ozni_index file, ozni_index i) {
+  for (ozni_index ta = node(w->pr, file, i)->first; ta != 0; ta = node(w->pr, file, ta)->next) {
+    if (node(w->pr, file, ta)->kind != OZNI_N_TypeArgs) {
+      continue;
+    }
+    for (ozni_index alt = node(w->pr, file, ta)->first; alt != 0; alt = node(w->pr, file, alt)->next) {
+      for (ozni_index a = node(w->pr, file, alt)->first; a != 0; a = node(w->pr, file, a)->next) {
+        const ozni_node *an = node(w->pr, file, a);
+        if (an->kind == OZNI_N_ContainsArg && an->first != 0) {
+          resolve_type_ref(w, file, an->first);
+        }
+      }
+    }
+  }
+}
+
+static void resolve_type_ref(walker *w, ozni_index file, ozni_index i) {
+  resolve_type_name(w, file, i);
+  resolve_contains(w, file, i);
 }
 
 static void resolve_types(walker *w, ozni_index file, ozni_index i) {
@@ -1375,7 +1398,9 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
       for (ozni_index t = cn->first; t != 0; t = node(w->pr, file, t)->next) {
         bool names_output =
             k == OZNI_N_Output && n->kind == OZNI_N_Recipe && node(w->pr, file, t)->kind == OZNI_N_TypeRef;
-        if (node(w->pr, file, t)->kind != OZNI_N_Default && !names_output) {
+        if (names_output) {
+          resolve_contains(w, file, t);
+        } else if (node(w->pr, file, t)->kind != OZNI_N_Default) {
           resolve_types(w, file, t);
         }
       }

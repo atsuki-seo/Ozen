@@ -981,6 +981,18 @@ static ozni_index type_args(parser *p, ozni_index parent) {
         unexpected(p);
         break;
       }
+      if (text_is(p, cur(p), "contains") && kind_at(p, 1) == OZNI_T_IDENT && !text_is(p, tok_at(p, 1), "has")) {
+        mark(p, OZNI_R_contains_arg);
+        ozni_index c = node_here(p, OZNI_N_ContainsArg);
+        advance(p);
+        add(p, c, type_ref(p));
+        add(p, alt, finish(p, c));
+        if (p->failed || !at(p, OZNI_T_COMMA)) {
+          break;
+        }
+        advance(p);
+        continue;
+      }
       ozni_index name = cur(p)->text;
       uint32_t start = cur(p)->start;
       const char *op = nullptr;

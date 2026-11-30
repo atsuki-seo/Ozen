@@ -370,6 +370,7 @@
 {"code":"TYP021","name":"nonPositiveAmount"},
 {"code":"SAF005","name":"lightlyCookedEgg"},
 {"code":"TYP022","name":"untilTime"},
-{"code":"TYP023","name":"untilTarget"}
+{"code":"TYP023","name":"untilTarget"},
+{"code":"TYP026","name":"containsMismatch"}
 ]}}
 exit 0

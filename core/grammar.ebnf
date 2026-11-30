@@ -20,7 +20,7 @@
      word may be a field name or a named argument (word ':').
    - The declaration words (action alias axis bundle dimension dirt enum extend ingredient kind
      kitchen menu property recipe resource rule source tool trait type unit vessel) and the words
-     after amount any as base before from on ordered plate set use are matched by their text only where
+     after amount any as base before contains from on ordered plate set use are matched by their text only where
      the rules below name them, so they can also be names (kitchen.floor).
 *)
 
@@ -107,7 +107,8 @@ tuple_type    := '(' type ',' type { ',' type } ')' ;
 type_ref      := qual_name [ '(' args ')' ] [ '<' type_args '>' ] ;
 type_args     := type_alt { '|' type_alt } ;
 type_alt      := type_arg { ',' type_arg } ;
-type_arg      := state_arg | bare_arg ;
+type_arg      := contains_arg | state_arg | bare_arg ;
+contains_arg  := 'contains' type_ref ;
 state_arg     := IDENT ( ':' | '>=' | '<=' | '!=' | 'has' ) sum ;
 bare_arg      := IDENT ;
 
