@@ -10522,3 +10522,15 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   pr->c->level = s.level;
   return !pr->c->oom;
 }
+
+static const char *const builtin_annotations[] = {
+    "allow", "warn", "deny", "expect", "unattended", "source", "deprecated", "needs", "group", "useWithin",
+    "serveWithin", "vessel", "sameVessel", "newVessel", "fixed", "info", "chilled", "frozen", "keepWarm",
+    "supplied", "lines", "notRecorded", "cue"};
+
+void ozni_annotation_names(ozni_buf *out) {
+  for (size_t k = 0; k < sizeof builtin_annotations / sizeof builtin_annotations[0]; k++) {
+    ozni_buf_puts(out, builtin_annotations[k]);
+    ozni_buf_puts(out, "\n");
+  }
+}

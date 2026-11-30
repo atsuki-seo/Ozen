@@ -38,6 +38,10 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
     embedded_std(&b);
     return ozni_buf_finish(&b);
   }
+  if (mode == OZNI_MODE_ANNOTATIONS) {
+    ozni_annotation_names(&b);
+    return ozni_buf_finish(&b);
+  }
   ozni_ctx c;
   if (!ozni_ctx_init(&c, a, lim, srcs, n)) {
     return nullptr;

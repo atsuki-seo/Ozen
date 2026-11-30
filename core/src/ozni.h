@@ -71,6 +71,7 @@ typedef enum ozni_mode : uint8_t {
   OZNI_MODE_REQUIRES,
   OZNI_MODE_IR,
   OZNI_MODE_SCHEDULE,
+  OZNI_MODE_ANNOTATIONS,
 } ozni_mode;
 
 char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_settings *set,
