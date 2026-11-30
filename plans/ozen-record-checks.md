@@ -591,6 +591,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/check-record-annotations.sh` (new) | S1149 over every existing `.ozen` file |
 | `scripts/check-record-origins.py` (new) | S1184 over every JSON record output of the tests |
 | `scripts/check-diag-registry.sh`, `core/tests/diag-names.txt`, `core/tests/severity-examples.txt` | the category `REC` and each diagnostic as it is registered (§3.5) |
+| `scripts/check-commit-separation.sh`, `scripts/test-check-commit-separation.sh`, `plans/ozen-syntax-refresh.md` | a range of commits that `G-RF-SEPARATION` leaves out, for the mixture work (§9) |
 
 ---
 
@@ -1102,6 +1103,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1080, No-effect condition, `cgolden/record/switch-off-bare` (P1-2, 2026-12-01). The checks were on for every user module without the switch (`REC003`, as `REC001` does not exist yet): the golden failed. Restored: pass
 - Mutation check: S1082, Docs match, `cli/record-usage` (P1-2, 2026-12-01). `--record` was dropped from the usage text: `usage lacks --record`. Restored: pass
 - Mutation check: S1165, Normal, `cgolden/record/servings-missing` (P1-2, 2026-12-01). `REC003` was never given: the golden failed. Restored: pass
+- `G-RF-SEPARATION` and the mixture work (2026-12-01, chosen by the user): the goal failed with "2 mixed" because `3047e83` and `f7be859` changed golden expectations together with `core/src/sema.c`. They were already pushed, so the goal now leaves out `MIX`, as `G-RC-SCOPE` does, through a fourth argument of `scripts/check-commit-separation.sh` (with three new self-test cases). The reason is recorded in the syntax plan's §9; §4.16 and `scripts/rc-scope.txt` list the three files this touches
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh

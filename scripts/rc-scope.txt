@@ -28,5 +28,7 @@ scripts/goals\.sh
 scripts/rc-scope\.txt
 scripts/rc-third-party\.txt
 scripts/check-diag-registry\.sh
+scripts/(test-)?check-commit-separation\.sh
+plans/ozen-syntax-refresh\.md
 scripts/selftests\.txt
 scripts/(test-)?check-record-(origins|annotations)\.(py|sh)

@@ -692,7 +692,7 @@ goal_G_RF_TYPEARGS_STABLE() {
 
 goal_G_RF_SEPARATION() {
   want_re "separation" '^separation: [1-9][0-9]* commits, 0 mixed$' \
-    "$(scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/' 2>&1 | tail -n 1)"
+    "$(scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/' "$MIX" 2>&1 | tail -n 1)"
 }
 
 rewrite_head() {

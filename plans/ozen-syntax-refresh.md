@@ -536,6 +536,7 @@ On failure, report which part (which goal, which build configuration, which test
 
 - The diff range of this plan is `RF=refresh-start..HEAD`.
 - `PLAN_RF=plans/ozen-syntax-refresh.md`.
+- `MIX=mixture-start..mixture-end`: the commits of the mixture work, which `G-RF-SEPARATION` leaves out (§9).
 - A count that is expected to be 0 is judged by the number in the output, not by the exit code.
 - In P0-3, the code block below becomes the functions `goal_G_RF_*` in `scripts/goals.sh`. For goals that use a new script, the task that creates that script fills in the body.
 
@@ -560,7 +561,7 @@ On failure, report which part (which goal, which build configuration, which test
 | `G-RF-NAMES` | S540, S541 | `names: <n> declarations, <b> bindings, 0 one-letter, 0 unlisted exceptions` |
 | `G-RF-PATHS` | S537 | 0 |
 | `G-RF-TYPEARGS-STABLE` | S515 | No diff |
-| `G-RF-SEPARATION` | S542 | `separation: <c> commits, 0 mixed`, c ≥ 1 |
+| `G-RF-SEPARATION` | S542 | `separation: <c> commits, 0 mixed`, c ≥ 1, counting the commits of `RF` that are not in `MIX` |
 | `G-RF-EQUIVALENCE` | S538, S539 | `equivalence: <n> rewritten, 0 changed results, <k> changed steps; records: <r> roadmap rows, 0 missing` (r is the number of rows in roadmap §5.3 that point to rewritten tests and have "How to break it") |
 | `G-RF-SAMPLES-PIPE` | S616 | `samples-pipe: <n> samples, 0 without pipe, 0 unlisted exceptions` |
 | `G-RF-SAMPLES-SAME` | S617, S618, S620 | `samples-same: <n> samples, 0 changed ir, 0 changed schedules, 0 changed renders` |
@@ -618,7 +619,7 @@ git diff --name-status --no-renames rewrite-start..rewrite-end -- tests/golden |
 # G-RF-TYPEARGS-STABLE (from P5-0)
 git diff --exit-code refresh-start rewrite-start -- tests/golden/typeargs tests/golden/decl/alias.out   # → no diff
 # G-RF-SEPARATION
-scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/'
+scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/' "$MIX"
 # G-RF-EQUIVALENCE (added in P5-0; --head HEAD during Phase 5, --head rewrite-end from P5-9)
 python3 scripts/check-rewrite-equivalence.py --base rewrite-start --head rewrite-end --records $PLAN_RF tests/golden
 # G-RF-SAMPLES-PIPE (added in P5-8)
@@ -1462,6 +1463,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
   - The number of grammar rules in roadmap §4.20.1 (it says 130, but the measured number is 131)
   - The gap where `:`, `has` and unknown entries in kitchen requirements count as satisfied, and the spelling of `modes` of `HeatSource` not being checked (B7)
 - A fix to the form of `G-RF-GOLDEN-COUNT` (D80 of the quantity check plan `plans/ozen-quantity-checks.md`, 2026-11-02): the form that checks that the current number of golden tests is exactly N0 + 85 fails as soon as a later plan adds a single golden test (it was failing at 464 on 2026-11-02). To keep what this plan wanted to check (that the added golden tests have not disappeared), it was changed into 2 checks: "all golden tests that existed at the tag `readme-start` still exist" and "the number at `readme-start` is N0 + 85"
+- `G-RF-SEPARATION` leaves out the mixture work (2026-12-01, chosen by the user): two commits of that work, `3047e83` and `f7be859`, changed golden expectations in the same commits as `core/src/sema.c`, so the goal failed with "2 mixed". They were already pushed, so the history stays as it is. The goal now leaves out `MIX=mixture-start..mixture-end`, as `G-RC-SCOPE` of the record plan does, through a fourth argument of `scripts/check-commit-separation.sh`. Commits after `mixture-end` are checked as before. The record plan's §9 has the details of the mixture work
 
 ---
 
