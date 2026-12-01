@@ -1,0 +1,13 @@
+// args: check --record
+action warmUntil(x: T, time: Time = 5 min, heat: Heat) -> T<doneness: done> {
+  uses HeatSource<stovetop>, Pot for time
+}
+recipe warmed(servings: 2) {
+  ingredients {
+    pork: 200 g
+    milk: 200 ml
+  }
+  let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+  let warm = warmUntil(milk, heat: low, until: doneness >= done)
+  let dish = mix([stewed, warm])
+}

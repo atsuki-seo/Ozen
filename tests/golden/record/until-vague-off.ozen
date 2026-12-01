@@ -1,0 +1,10 @@
+// args: check
+recipe stewedPork(servings: 2) {
+  ingredients {
+    pork: 200 g
+    beef: 200 g
+  }
+  let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: [any amount])
+  let timed = simmer(cut(beef, slice, size: 3 mm), 20 min, heat: low, until: [any amount])
+  let dish = mix([stewed, timed])
+}

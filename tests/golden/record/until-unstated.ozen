@@ -1,0 +1,5 @@
+// args: check --record
+recipe stewedPork(servings: 2) {
+  ingredients { pork: 200 g }
+  let stewed = simmer(cut(pork, slice, size: 3 mm), 20 min, heat: low, until: [unstated])
+}

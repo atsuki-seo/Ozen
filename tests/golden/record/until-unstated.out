@@ -1,0 +1,3 @@
+error TYP024 unstatedPlace until-unstated.ozen:4:79-4:89: unstated place
+result error errors=1 warnings=0 infos=0
+exit 1
