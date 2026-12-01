@@ -340,6 +340,7 @@ diag-unstated-place = [unstated] を書けるのは、材料の量、レシピ�
 diag-amount-missing = { $arg1 } に量がありません。量か [any amount] か [unstated] を書いてください
 diag-default-argument = { $arg1 } の { $arg2 } が定義の既定値（{ $arg3 }）になっています。値か [any amount] か [unstated] を書いてください
 diag-inline-ingredient = { $arg1 } を手順の中で買っています。ingredients に書いてください
+diag-duration-unknown = { $arg1 } の時間が分からないため、この料理の段取りは作りません
 
 ## 文章の部品
 heading-ingredients = 材料

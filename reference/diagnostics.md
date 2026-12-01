@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 120 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 121 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -724,3 +724,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: REC
 - Severity: error
 - Message: <arg1> is bought inside the steps; declare it in ingredients
+
+## SCH012 `durationUnknown`
+
+- Category: SCH
+- Severity: warning
+- Message: the time of <arg1> is not known, so this dish has no schedule

@@ -118,3 +118,4 @@ TYP:unstatedPlace
 REC:amountMissing
 REC:defaultArgument
 REC:inlineIngredient
+SCH:durationUnknown

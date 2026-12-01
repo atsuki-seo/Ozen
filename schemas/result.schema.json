@@ -634,7 +634,17 @@
           "type": "array"
         },
         "time": {
-          "$ref": "#/$defs/range"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timeUnknown": {
+          "const": true
         },
         "type": {
           "oneOf": [

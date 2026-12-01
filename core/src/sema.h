@@ -47,7 +47,7 @@ typedef struct ozni_ir_node {
   ozni_ir_kind kind;
   bool unattended;
   bool provisional;
-  uint8_t reserved[1];
+  bool time_unknown;
 } ozni_ir_node;
 
 typedef struct ozni_ir_input {

@@ -217,6 +217,8 @@ typedef struct sema {
   ozni_index group_key;
   bool attend;
   bool until_timed;
+  bool until_unknown;
+  bool step_time_unknown;
   ozni_rat until_lo;
   ozni_rat until_hi;
   ozni_index until_axis;
@@ -1892,7 +1894,11 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
     shown.d.e[tdim] = 1;
   }
   ozni_buf_puts(b, first ? "" : "; ");
-  put_qty(s, b, shown);
+  if (s->step_time_unknown) {
+    ozni_buf_puts(b, "?");
+  } else {
+    put_qty(s, b, shown);
+  }
   if (*unattended) {
     ozni_buf_puts(b, "; unattended");
   }
@@ -3931,6 +3937,7 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   act_ref vars[32];
   uint32_t nv = variant_list(s, afile, anode, vars, 32);
   ozni_ir_node node = {.kind = nv > 0 ? OZNI_IR_CHOOSE : OZNI_IR_OP, .label = act->text,
+                       .time_unknown = s->step_time_unknown,
                        .first_input = ozni_table_count(s->ir.inputs), .first_req = ozni_table_count(s->ir.reqs),
                        .first_variant = ozni_table_count(s->ir.variants), .nvariants = nv};
   ozni_buf b = {.a = s->c->allocator};
@@ -4557,6 +4564,7 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     if (v->kind == OZNI_N_Vague && !timed && !record) {
       diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
     }
+    s->until_unknown = v->kind == OZNI_N_Vague && !timed && record;
     return;
   }
   if (axis == 0 && v != nullptr && v->kind == OZNI_N_Name && is_cue(s, v->text)) {
@@ -4567,6 +4575,7 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     if (!timed && !record) {
       diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
     }
+    s->until_unknown = !timed && record;
     return;
   }
   axis_state *ost = nullptr;
@@ -4637,6 +4646,7 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     if (!record) {
       diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
     }
+    s->until_unknown = record;
     return;
   }
   s->until_timed = true;
@@ -4666,6 +4676,41 @@ static ozni_index holding_kind(sema *s, ozni_index afile, ozni_index anode) {
 static bool quantity_param(sema *s, ozni_index afile, ozni_index pnode);
 
 static bool in_recipe_body(const sema *s) { return s->frame == nullptr && s->cframe == nullptr; }
+
+static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const value *params,
+                              const ozni_index *pnames, uint32_t np) {
+  for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
+    const ozni_node *cn = nd(s, afile, c);
+    for (ozni_index u = cn->kind == OZNI_N_Uses ? cn->first : 0; u != 0; u = nd(s, afile, u)->next) {
+      ozni_qty q;
+      if (nd(s, afile, u)->kind == OZNI_N_For && nd(s, afile, u)->first != 0 &&
+          qty_of(s, mod_at_node(s, afile, nd(s, afile, u)->first), afile, nd(s, afile, u)->first, &q, false)) {
+        return false;
+      }
+    }
+    if (cn->kind == OZNI_N_Takes && cn->first != 0) {
+      value v = eval_in(s, afile, cn->first, params, pnames, np);
+      if (v.kind == V_QTY && v.q.known) {
+        return false;
+      }
+    }
+  }
+  bool unstated = false, vague = false;
+  for (uint32_t k = 0; k < np; k++) {
+    if (!str_is(S(s, pnames[k]), "time")) {
+      continue;
+    }
+    if (params[k].kind == V_QTY && params[k].q.known) {
+      return false;
+    }
+    unstated = unstated || params[k].unstated;
+    vague = vague || params[k].vague;
+  }
+  if (s->until_timed) {
+    return false;
+  }
+  return unstated || (record_on(s, mod_at(s, s->mod)) && (vague || s->until_unknown));
+}
 
 static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode) {
   const ozni_node *call = nd(s, file, callnode);
@@ -4978,7 +5023,13 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   }
   s->ir_call_file = file;
   s->ir_call_node = callnode;
+  s->step_time_unknown = step_time_unknown(s, afile, anode, params, pnames, np);
+  if (s->step_time_unknown) {
+    ozni_str arg = S(s, act->text);
+    diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
+  }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
+  s->step_time_unknown = false;
   if (irn != 0 && hk != 0) {
     if (s->cont_marks == nullptr) {
       s->cont_marks = ozni_table_new(s->c->arena, sizeof(cont_mark));
@@ -4995,6 +5046,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   }
   s->attend = false;
   s->until_timed = false;
+  s->until_unknown = false;
   s->until_axis = 0;
   s->until_value = 0;
   s->until_text = 0;
@@ -7676,7 +7728,11 @@ static void ir_json(sema *s, ozni_index name) {
     ozni_buf_puts(b, "],\"requires\":");
     put_json_reqs(s, b, node->first_req, node->kind == OZNI_IR_CHOOSE ? 0 : node->nreqs);
     ozni_buf_puts(b, ",\"time\":");
-    put_json_range(b, node->time_lo, node->time_hi);
+    if (node->time_unknown) {
+      ozni_buf_puts(b, "null,\"timeUnknown\":true");
+    } else {
+      put_json_range(b, node->time_lo, node->time_hi);
+    }
     const until_mark *um = nullptr;
     for (ozni_index m = 0; s->until_marks != nullptr && m < ozni_table_count(s->until_marks); m++) {
       const until_mark *mm = ozni_table_get(s->until_marks, m);
@@ -9236,6 +9292,11 @@ static void sched_fuel_diag(sema *s) {
 
 static void schedule_dish(sema *s, ozni_index name) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
+  for (uint32_t k = 0; k < total; k++) {
+    if (((const ozni_ir_node *)ozni_table_get(s->ir.nodes, s->ir_base + k))->time_unknown) {
+      return;
+    }
+  }
   ozni_sched_task *tasks = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *tasks);
   uint32_t *task_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *task_of);
   uint32_t *node_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *node_of);

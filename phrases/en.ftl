@@ -329,6 +329,7 @@ diag-unstated-place = [unstated] can only be an ingredient amount, a quantity ar
 diag-amount-missing = { $arg1 } has no amount; write the amount, [any amount] or [unstated]
 diag-default-argument = { $arg1 } takes { $arg2 } from its definition ({ $arg3 }); write the value, [any amount] or [unstated]
 diag-inline-ingredient = { $arg1 } is bought inside the steps; declare it in ingredients
+diag-duration-unknown = the time of { $arg1 } is not known, so this dish has no schedule
 
 ## Text parts
 heading-ingredients = Ingredients
