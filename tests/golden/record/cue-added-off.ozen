@@ -1,0 +1,11 @@
+// args: check
+enum TrialCue { sticky } @cue
+recipe riceCake(servings: 2) {
+  ingredients {
+    rice: 300 g
+    mochi: Rice 300 g
+  }
+  let pounded = simmer(wash(rice), heat: low, until: sticky)
+  let timed = simmer(wash(mochi), 10 min, heat: low, until: sticky)
+  let dish = mix([pounded, timed])
+}
