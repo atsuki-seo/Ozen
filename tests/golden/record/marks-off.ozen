@@ -1,0 +1,20 @@
+// args: check
+enum Texture { sticky } @cue
+recipe broth(servings: 1)
+  @source(missingNotes, stage: 1)
+  @lines(steps: 1, note: 1.5)
+  @lines(note: 1)
+  @notRecorded(note: 1)
+  @supplied(ingredient, reason: "r") {
+  ingredients {
+    water: 200 ml @source(ingredient: 0) @supplied(guess, reason: "r")
+    salt: Salt 1 g @supplied(ingredient) @supplied(amount, reason: "r")
+    pepper: Pepper [unstated] @supplied(amount, reason: "r")
+    sugar: Sugar 1 g @supplied(split, reason: "r")
+  }
+  let warmed = simmer(mix([water, salt, pepper, sugar]), 5 min, heat: low) @source(step: 3..1) @lines(step: 1) @cue
+  let wait = 3 min @supplied(impliedStep, reason: "r")
+}
+menu supper @supplied(other, reason: "r") {
+  let bowl = make broth
+}

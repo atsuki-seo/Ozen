@@ -1,0 +1,4 @@
+error TYP025 recordMark supplied-no-reason.ozen:8:20-8:41 args=["supplied", "reason"]: record mark
+error TYP025 recordMark supplied-no-reason.ozen:9:24-9:57 args=["supplied", "reason"]: record mark
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,3 @@
+error TYP025 recordMark supplied-bad-kind.ozen:8:20-8:75 args=["supplied", "kind"]: record mark
+result error errors=1 warnings=0 infos=0
+exit 1

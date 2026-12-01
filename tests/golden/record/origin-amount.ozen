@@ -1,0 +1,14 @@
+// args: debug record
+recipe broth(servings: 1) {
+  ingredients {
+    water: 200 ml
+    salt: Salt [unstated]
+    pepper: Pepper [any amount]
+    miso: Miso 20 g @supplied(ingredient, reason: "not listed")
+    sugar: Sugar 5 g @supplied(amount, reason: "a pinch")
+    soy: Dashi 10 ml @supplied(split, reason: "half of the stock")
+    oil: Oil 5 ml @supplied(other, reason: "to taste")
+    tofu: Tofu
+  }
+  let warmed = simmer(mix([water, salt, pepper, miso, sugar, soy, oil, tofu]), 5 min, heat: low)
+}

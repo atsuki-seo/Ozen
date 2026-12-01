@@ -1,0 +1,14 @@
+source homeNotes {
+  kind: "notebook"
+}
+recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 4, step: 2) {
+  ingredients {
+    water: 200 ml @source(ingredient: 1) @supplied(guess, reason: "kind")
+    salt: Salt 1 g @source(ingredient: 2) @supplied(ingredient)
+    pepper: Pepper 1 g @source(ingredient: 2) @supplied(ingredient, reason: "r") @supplied(other, reason: "duplicate")
+    sugar: Sugar [unstated] @source(ingredient: 3) @supplied(amount, reason: "amount")
+    oil: Oil 1 tbsp @source(ingredient: 4) @supplied(split, reason: "split")
+  }
+  let mixed = mix([water, salt, pepper, sugar, oil]) @source(step: 1) @supplied(servings, reason: "target")
+  let warmed = simmer(mixed, 5 min, heat: low) @source(step: 2) @source(stage: 1) @source(step: 0) @source(step: 2..1)
+}

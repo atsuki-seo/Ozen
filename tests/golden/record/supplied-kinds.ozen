@@ -1,0 +1,20 @@
+// args: debug record --record
+source homeNotes {
+  kind: "notebook"
+}
+recipe omelet(servings: 2)
+  @source(homeNotes)
+  @lines(ingredient: 2, step: 2)
+  @supplied(servings, reason: "the source does not say") {
+  ingredients {
+    egg: 3 pcs @source(ingredient: 1)
+    oil: Oil 1 tbsp @supplied(ingredient, reason: "step 2 oils the pan")
+    milk: Milk 50 ml @source(ingredient: 2) @supplied(amount, reason: "a splash")
+    sugar: Sugar 10 g @source(ingredient: 2) @supplied(split, reason: "sweetened milk")
+    salt: Salt 1 g @supplied(other, reason: "seasoning to taste")
+  }
+  let cracked = crack(egg) @supplied(impliedStep, reason: "the source beats the eggs without cracking them")
+  let beaten = mix([cracked, milk, sugar, salt]) @source(step: 1)
+  let fried = fry(season(beaten, with: oil), 2 min, heat: medium) @source(step: 2)
+  let rested = rest(fried, 1 min) @source(step: 2) @supplied(other, reason: "a short rest")
+}

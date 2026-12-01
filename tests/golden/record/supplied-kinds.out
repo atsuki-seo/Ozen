@@ -1,0 +1,29 @@
+record omelet checks=on
+  source homeNotes
+  lines heading=0 ingredient=2 step=2 note=0
+  servings supplied kind=servings reason="the source does not say"
+  ingredient egg stated at ingredient:1
+  amount egg stated at ingredient:1
+  ingredient oil supplied kind=ingredient reason="step 2 oils the pan"
+  amount oil supplied kind=ingredient reason="step 2 oils the pan"
+  ingredient milk stated at ingredient:2
+  amount milk supplied kind=amount reason="a splash" at ingredient:2
+  ingredient sugar stated at ingredient:2
+  amount sugar supplied kind=split reason="sweetened milk" at ingredient:2
+  ingredient salt supplied kind=other reason="seasoning to taste"
+  amount salt supplied kind=other reason="seasoning to taste"
+  step %2 crack supplied kind=impliedStep reason="the source beats the eggs without cracking them"
+  duration %2 definition
+  step %7 mix stated at step:1
+  duration %7 definition
+  step %9 season stated at step:2
+  duration %9 definition
+  step %10 fry stated at step:2
+  argument %10 time stated at step:2
+  argument %10 heat stated at step:2
+  duration %10 stated
+  step %11 rest supplied kind=other reason="a short rest" at step:2
+  argument %11 time stated at step:2
+  duration %11 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

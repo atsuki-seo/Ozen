@@ -1,0 +1,52 @@
+record one checks=off
+  source -
+  lines -
+  servings stated
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+record two checks=off
+  source -
+  lines -
+  servings stated
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+record three checks=off
+  source -
+  lines -
+  servings supplied kind=servings reason="the source does not say"
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+record four checks=off
+  source -
+  lines -
+  servings unstated
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+record five checks=off
+  source -
+  lines -
+  servings null
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

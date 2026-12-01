@@ -1,0 +1,14 @@
+record crackedEgg checks=off
+  source -
+  lines -
+  servings stated
+  ingredient egg stated
+  amount egg stated
+  step %2 crack supplied kind=impliedStep reason="the source only says fry an egg"
+  duration %2 definition
+  step %3 fry supplied kind=impliedStep reason="the source only says fry an egg"
+  argument %3 time stated
+  argument %3 heat stated
+  duration %3 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

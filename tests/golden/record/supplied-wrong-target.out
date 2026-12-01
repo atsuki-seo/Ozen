@@ -1,0 +1,13 @@
+error TYP025 recordMark supplied-wrong-target.ozen:5:99-5:133 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:9:99-9:129 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:13:101-13:130 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:17:100-17:135 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:23:42-23:74 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:24:43-24:78 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:26:51-26:85 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:27:65-27:95 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:28:66-28:95 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:29:53-29:85 args=["supplied", "target"]: record mark
+error TYP025 recordMark supplied-wrong-target.ozen:30:20-30:55 args=["supplied", "target"]: record mark
+result error errors=11 warnings=0 infos=0
+exit 1

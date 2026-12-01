@@ -1,0 +1,9 @@
+// args: debug record
+recipe broth(servings: 1) {
+  ingredients {
+    water: 200 ml
+    salt: Salt 1 g @supplied(ingredient, reason: "the source salts the broth without listing salt")
+    pepper: Pepper 1 g @supplied(other, reason: "pepper to taste")
+  }
+  let warmed = simmer(mix([water, salt, pepper]), 5 min, heat: low)
+}

@@ -1,0 +1,21 @@
+// args: debug record
+recipe one(servings: 2) {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}
+recipe two(servings: 2..4) {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}
+recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}
+recipe four(servings: [unstated]) {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}
+recipe five {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}

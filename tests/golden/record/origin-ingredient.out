@@ -1,0 +1,18 @@
+record broth checks=off
+  source -
+  lines -
+  servings stated
+  ingredient water stated
+  amount water stated
+  ingredient salt supplied kind=ingredient reason="the source salts the broth without listing salt"
+  amount salt supplied kind=ingredient reason="the source salts the broth without listing salt"
+  ingredient pepper supplied kind=other reason="pepper to taste"
+  amount pepper supplied kind=other reason="pepper to taste"
+  step %5 mix stated
+  duration %5 definition
+  step %6 simmer stated
+  argument %6 time stated
+  argument %6 heat stated
+  duration %6 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

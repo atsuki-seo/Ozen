@@ -1,0 +1,5 @@
+// args: debug record
+recipe crackedEgg(servings: 1) {
+  ingredients { egg: 1 pcs }
+  let fried = egg |> crack |> fry(2 min, heat: high) @supplied(impliedStep, reason: "the source only says fry an egg")
+}
