@@ -13,8 +13,14 @@ ozen build [OPTIONS] [ENTRY|FILE...]    # every entry into out/
 ozen render [OPTIONS] [ENTRY|FILE]      # text or HTML through the renderer
 ozen bundle [ENTRY|DIR] [-o FILE]       # one shareable file
 ozen unbundle FILE [-o DIR]             # back to module files
-ozen debug ast|modules|definitions|steps|requires|ir|schedule|entry|options
+ozen debug ast|modules|definitions|steps|requires|ir|schedule|record|entry|options|annotations
 ```
+
+A cookbook written from a source can be checked as a record: `--record` (or `record: on` in
+`package.ozen`) turns on the record checks, which ask every ingredient line and step for its
+position in the source (see [Records](../reference/language.md#records)). `ozen debug record`
+prints each slot of a recipe with its origin and positions, and `ozen check --format json
+--emit record` adds the same as the `record` section of the result JSON.
 
 `ozen init` starts a cookbook in `DIR` (created if missing) or in the current folder. The
 package name is the folder's name, or `NAME`. It writes `package.ozen` and an `AGENTS.md`

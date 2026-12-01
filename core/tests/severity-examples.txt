@@ -36,3 +36,5 @@ category	燃料切れ	MAC:fuelExhausted	-	D
 category	版の混在	PKG:twoVersions	-	D
 category	依存の循環	PKG:importCycle	-	D
 category	設備は無制限の仮定	ASM:unlimitedEquipment	-	E
+severity	出典の位置が無い行	REC:positionMissing	error	E
+category	記録の印が無い場所	REC:amountMissing	-	E

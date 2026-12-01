@@ -222,6 +222,7 @@ let fish = teriyaki(x: Amberjack<fillet>, ...)   // どちらを買っても通�
 - **Tracking use (linear types)**: unused cuts do not silently disappear. Without a declaration, "300 g of fish bones and trimmings remain" is reported as **info** (often they are left on purpose, so it is not a warning). If the intent is written with `store(ara)` (keep) or `discard(...)` (throw away), it only appears in the schedule table and gives no diagnostic. On a day that aims to "use everything up", a setting can raise it to a warning (§6.1).
 - **Unused values (`unusedValue`)**: an ingredient value that is made but never used (a bound value, the value of an expression statement that is not bound, an ingredient that is only declared) is reported as the **warning** `LIN005 unusedValue` at the end of evaluating the dish, because throwing away a whole batch of cooked rice is almost always a writing mistake. It is not given for the last value (the dish's output) and its tuple, served values, cuts (leftover cuts are the info `LIN003` above), intermediate ingredients from which a part was taken by division, or values passed to `store(x)` / `discard(x)`. Dishes called with `make` and the `steps` of composed actions are also excluded (it appears when that dish is evaluated on its own). `@allow(unusedValue)` hides it.
 - **Passing outputs around within a menu**: sashimi uses the fillet, grilled collar uses the collar, and buri daikon uses the bones and trimmings; the outputs of butchering are passed as ingredients to other recipes. If the whole menu is compiled as one, types track which cut is used where.
+- **Unstated and vague values**: `[any amount]` is a value the source states vaguely ("to taste", "a little"); `[unstated]` is a value the source does not state at all. Both are unknown to the checks, but they mean different things in a record: an ingredient amount, a quantity argument of an action written in a recipe, and the servings take either. A step whose time is `[unstated]` has no known time, and its dish gets no schedule (`SCH012`) instead of a schedule with a silent 0.
 
 ### 4.2 Concurrency, parallelism and resource constraints
 
@@ -687,6 +688,16 @@ macro marinate(x, minutes) {
 }
 ```
 
+**Record annotations**: a recipe written down from a source carries where each value comes from. `@source(NAME, location: "page 12")` on the header names the default source and `@lines(heading: 1, ingredient: 3, step: 4)` the lines of each part; `@source(step: 3..4)` on an ingredient line or a statement gives its positions; `@supplied(KIND, reason: "...")` marks what the writer added; `@notRecorded(note: 1, kind: advice)` declares a source line that the record leaves out. An `enum` marked `@cue` adds end conditions for `until:`. A record puts several annotations on one item, so a line that starts with `@` is a continuation line: it continues the annotations of the item before it.
+
+```
+recipe sweetOmelet(servings: [unstated])
+  @source(homeNotes, location: "page 12", heading: 1)
+  @lines(heading: 1, ingredient: 3, step: 4, note: 1) {
+  ...
+}
+```
+
 ### 4.5 Menus (one meal) and how dishes work together
 
 **The menu is at the center of the compiler.** Competition for the kitchen, washing up, the number of vessels and using things up matter most when several dishes are made together. A single recipe is treated as "a menu with only one dish", with no special handling. The scope is **one meal** only (meal plans over several days are outside scheduling).
@@ -1092,6 +1103,7 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # 複数を指定
 - **Diagnostics**: the core returns only **an error code + span + arguments**, and the Japanese/English text is made in the display layer (this also helps localization).
 - **No display information mixed into the IR** (ingredient order, headings and so on belong to the AST / metadata side). Example: serving waves go into the IR (they are scheduling constraints), but wave names go on the metadata side (§4.5).
 - **Numbers**: avoid floating point and keep **rational or fixed-point** numbers (so results match across environments).
+- **The record section**: `ozen check --format json --emit record` adds a top-level `record` array, one entry per recipe: the source, the declared lines, the slots (servings, ingredient lines, amounts, steps, quantity arguments and durations) with their origin (`stated`, `statedVague`, `unstated`, `supplied`, `definition`) and positions, and a coverage entry for each declared source line. `ozen debug record` prints the same as text. The `ir` gains only optional keys (`unstated`, `vague`, `timeUnknown`), so `schemaVersion` stays 1.
 
 ### 6.1 Diagnostic design (errors, warnings, information)
 
@@ -1132,7 +1144,9 @@ The rule when unsure: **would the cook be in trouble if they went on as is?** If
 | `MAC` | Evaluation, macros | Out of fuel, expansion limit |
 | `PKG` | Packages, files | Mixed versions, dependency cycles |
 | `ASM` | Assumptions | Equipment assumed unlimited |
+| `REC` | Records (only with the record checks on) | An ingredient line without a position, an uncovered source line |
 
+- The record checks add the category `REC`: `REC001 amountMissing`, `REC002 defaultArgument`, `REC003 servingsMissing`, `REC004 positionMissing`, `REC005 sourceMissing`, `REC006 unknownPosition`, `REC007 uncoveredLine` and `REC008 inlineIngredient`, all errors given only with the record checks on, together with `NAM022 unknownAnnotation` and `TYP025 recordMark` (record checks), `TYP024 unstatedPlace` (always, for `[unstated]` in a place that does not take it) and the warning `SCH012 durationUnknown` (always, for a step whose time is not known).
 - Every diagnostic has a code such as `TYP012` (a category prefix + a 3-digit number, the same form as Flake8 and Ruff) and a name such as `peelMissing`. Both are shown in the output, and settings use the readable name.
 - The severity is not part of the code (because the severity changes with settings).
 - A code and name once used are never reused, even after being retired.

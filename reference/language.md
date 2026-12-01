@@ -265,6 +265,80 @@ kitchen home {
 }
 ```
 
+## Records
+
+A record is a recipe written down from a source (a book, a note, a person) so that every value
+can be traced. The option `--record`, or the package field `record: on` (`record: off` turns it
+off), turns on the record checks for the recipes of the entry package. They are errors of the
+category `REC`, and they ask that every place of the recipe says where it comes from. The
+annotations `@source`, `@lines`, `@supplied`, `@notRecorded` and `@cue` carry this information;
+`debug annotations` lists the annotation names the core reads.
+
+- **Values the source does not state**: `[unstated]` stands for an ingredient amount, a
+  quantity argument of an action written in a recipe, or the servings
+  (`servings: [unstated]`). `[any amount]` is a value the source states vaguely ("to taste",
+  "a little"). A step whose time is `[unstated]` has no known time, so its dish gets no
+  schedule (`SCH012`); with the record checks on, a vague time and `until:` without a time do
+  the same.
+- **Sources and positions**: `@source(NAME, location: "page 12")` on the recipe header names
+  the default source, a `source` declaration. `@lines(heading: 1, ingredient: 3, step: 4,
+  note: 1)` declares how many lines each part of the source has; the parts are `heading`,
+  `ingredient`, `step` and `note`. `@source(step: 3..4)` on an ingredient line or a statement
+  gives its positions; a first name (`@source(otherNotes, step: 2)`) uses another source.
+- **Supplied values**: `@supplied(KIND, reason: "...")` marks what the writer added: `ingredient`,
+  `amount` and `split` on an ingredient line, `servings` on the header, `impliedStep` on a
+  statement, and `other` on any of them. A supplied place needs no position.
+- **Lines not recorded**: `@notRecorded(note: 1, kind: advice, reason: "...")` on the header
+  declares a source line that the record leaves out. The kinds are `toolPreparation`,
+  `pictureCaption`, `purpose`, `advice`, `alternative`, `crossReference`, `parallelAction` and
+  `other` (which needs a reason).
+- **End conditions**: an `enum` marked `@cue` adds its values as cues for `until:`.
+- A line that starts with `@` continues the annotations of the item before it.
+
+A mark with a problem is `TYP025` (`recordMark`), whose second argument names the problem: `kind`,
+`reason`, `target`, `duplicate`, `amount`, `split`, `part`, `number`, `range` or `value`. An
+annotation that is neither built in nor a definition is `NAM022`.
+
+`debug record` (`ozen debug record FILE`) prints, for each recipe, the source, the declared lines, one line per
+slot and one line per source line. The slots are `servings`, `ingredient`, `amount`, `step`,
+`argument` and `duration`; each has an origin: `stated`, `statedVague`, `unstated`, `supplied`
+or `definition` (`null` when nothing gives it). A source line is `referred`, `notRecorded` or
+`uncovered`. The value `record` of `--emit` (`ozen check --format json --emit record`) adds the same content as the top-level
+array `record` of the result JSON. In the `ir` of the result JSON, a node may have the keys
+`unstated` and `vague` (the names of such arguments) and `timeUnknown`, and its `time` may be
+`null`.
+
+<!-- file: sweetOmelet.ozen -->
+```ozen
+source homeNotes {
+  kind: "notebook"
+  title: "Example notebook"
+}
+
+recipe sweetOmelet(servings: [unstated])
+  @source(homeNotes, location: "page 12", heading: 1)
+  @lines(heading: 1, ingredient: 3, step: 4, note: 1)
+  @notRecorded(note: 1, kind: advice, reason: "serving suggestion") {
+  ingredients {
+    egg: Egg 3 pcs                 @source(ingredient: 1)
+    sugar: Sugar 2 tbsp 1 tsp      @source(ingredient: 2)
+    salt: Salt [any amount]        @source(ingredient: 3)
+    oil: Oil [unstated]            @supplied(ingredient, reason: "step 3 oils the pan; the list has no oil")
+  }
+  let cracked = egg |> crack       @supplied(impliedStep, reason: "the source beats the eggs without cracking them")
+  let beaten = cracked |> beat     @source(step: 1)
+  let mixed = mix([beaten, sugar, salt])  @source(step: 2)
+  let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+    @source(step: 3..4)
+}
+```
+
+<!-- run: ozen check --record sweetOmelet.ozen -->
+```text
+warning SCH012 durationUnknown sweetOmelet.ozen:19:15-19:101 args=["fry"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+```
+
 ## Checking
 
 `ozen check FILE` prints one line per diagnostic and a result line, and exits 1 when there
