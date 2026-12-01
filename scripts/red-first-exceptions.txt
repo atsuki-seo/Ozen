@@ -62,3 +62,4 @@ e7d70aa the position-no-step, servings-ways and switch-off-marked goldens expect
 46fefce the annotation-defined golden expects no NAM022 for an annotation named by a property, which was so before NAM022 existed; the S1148 mutation (built-in names only) makes it fail
 454ed9f the not-recorded-and-referred golden expects no diagnostic for a line both referred to and not recorded, which was so before @notRecorded was read; the S1155 mutation (reporting a conflict) makes it fail
 0cec3c5 the origin-argument-order golden was added after the slot table it tests, because no earlier golden wrote arguments out of parameter order; the S1173 mutation (arguments from the last parameter) makes it fail
+068fd7c the whole and whole-bare goldens test the finished record checks as a whole and pass when added; the S1167 mutation (a supplied step asked for a position) and the S1168 mutation (two diagnostics for one place) make them fail
