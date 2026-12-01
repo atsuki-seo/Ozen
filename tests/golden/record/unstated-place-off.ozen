@@ -19,13 +19,13 @@ recipe dinner(servings: 2) {
     oil: Oil [unstated] per serving
     water: 1 L
   }
-  let a = fry(crack(egg), 2 * [unstated], heat: medium)
-  let b = simmer([water, [unstated]], 1 min, heat: low)
-  let c = [unstated]
-  let d = fry([unstated], 1 min, heat: medium)
-  let e = make side(size: [unstated])
-  repeat [unstated] { let f = warmFor(oil, 1 min) }
-  let g = cut(peel(onion), slice, size: 1 mm..[unstated])
+  let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
+  let boiled = simmer([water, [unstated]], 1 min, heat: low)
+  let bare = [unstated]
+  let fried = fry([unstated], 1 min, heat: medium)
+  let sideDish = make side(size: [unstated])
+  repeat [unstated] { let warmed = warmFor(oil, 1 min) }
+  let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
   serve meal {
     plate main { [unstated] }
   }

@@ -4,16 +4,16 @@ error TYP024 unstatedPlace unstated-place.ozen:12:24-12:34: unstated place
 warning LIN005 unusedValue unstated-place.ozen:19:5-19:8 args=["oil", "Oil"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:19:14-19:24: unstated place
 warning LIN005 unusedValue unstated-place.ozen:20:5-20:10 args=["water", "Water"]: unused value
-warning LIN005 unusedValue unstated-place.ozen:22:7-22:8 args=["a", "Egg<doneness: done, shape: cracked>"]: unused value
-error TYP024 unstatedPlace unstated-place.ozen:22:31-22:41: unstated place
-error TYP024 unstatedPlace unstated-place.ozen:23:26-23:36: unstated place
-error TYP024 unstatedPlace unstated-place.ozen:24:11-24:21: unstated place
-error TYP024 unstatedPlace unstated-place.ozen:25:15-25:25: unstated place
-warning LIN005 unusedValue unstated-place.ozen:26:7-26:8 args=["e", "Side<doneness: done, prep has washed>"]: unused value
-error TYP024 unstatedPlace unstated-place.ozen:26:27-26:37: unstated place
+warning LIN005 unusedValue unstated-place.ozen:22:7-22:14 args=["cracked", "Egg<doneness: done, shape: cracked>"]: unused value
+error TYP024 unstatedPlace unstated-place.ozen:22:37-22:47: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:23:31-23:41: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:24:14-24:24: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:25:19-25:29: unstated place
+warning LIN005 unusedValue unstated-place.ozen:26:7-26:15 args=["sideDish", "Side<doneness: done, prep has washed>"]: unused value
+error TYP024 unstatedPlace unstated-place.ozen:26:34-26:44: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:27:10-27:20: unstated place
-warning LIN005 unusedValue unstated-place.ozen:28:7-28:8 args=["g", "Onion<shape: cut(slice, ?)>"]: unused value
-error TYP024 unstatedPlace unstated-place.ozen:28:47-28:57: unstated place
+warning LIN005 unusedValue unstated-place.ozen:28:7-28:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
+error TYP024 unstatedPlace unstated-place.ozen:28:52-28:62: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:30:18-30:28: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:33:32-33:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:38:32-38:42: unstated place

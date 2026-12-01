@@ -19,7 +19,7 @@ File continuation-menu.ozen
     Annotation warn
       Name vagueAmount
     Block
-      Let r
+      Let made
         Make
           Name rice
 exit 0

@@ -5,5 +5,5 @@ recipe rice(servings: Count = 2) {
 }
 menu dinner
   @warn(vagueAmount) {
-  let r = make rice
+  let made = make rice
 }
