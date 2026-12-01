@@ -1,0 +1,23 @@
+record broth checks=on
+  source homeNotes
+  lines heading=1 ingredient=1 step=1 note=8
+  servings stated at heading:1
+  ingredient water stated at ingredient:1
+  amount water stated at ingredient:1
+  step %2 simmer stated at step:1
+  argument %2 time stated at step:1
+  argument %2 heat stated at step:1
+  duration %2 stated
+  coverage heading 1 referred refs=1
+  coverage ingredient 1 referred refs=1
+  coverage step 1 referred refs=1
+  coverage note 1 notRecorded refs=0 toolPreparation
+  coverage note 2 notRecorded refs=0 pictureCaption
+  coverage note 3 notRecorded refs=0 purpose
+  coverage note 4 notRecorded refs=0 advice
+  coverage note 5 notRecorded refs=0 alternative
+  coverage note 6 notRecorded refs=0 crossReference
+  coverage note 7 notRecorded refs=0 parallelAction
+  coverage note 8 notRecorded refs=0 other reason="a story about the dish"
+result ok errors=0 warnings=0 infos=0
+exit 0

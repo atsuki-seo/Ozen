@@ -1,3 +1,4 @@
+error REC007 uncoveredLine position-plate.ozen:5:8-5:13 args=["step", "3"]: uncovered line
 error REC004 positionMissing position-plate.ozen:13:5-13:24 args=["plate"]: position missing
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1

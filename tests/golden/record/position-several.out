@@ -12,5 +12,11 @@ record broth checks=off
   argument %5 time stated at step:1,step:3,note:1
   argument %5 heat stated at step:1,step:3,note:1
   duration %5 stated
+  coverage ingredient 1 referred refs=1
+  coverage ingredient 2 referred refs=1
+  coverage step 1 referred refs=1
+  coverage step 2 uncovered refs=0
+  coverage step 3 referred refs=1
+  coverage note 1 referred refs=2
 result ok errors=0 warnings=0 infos=0
 exit 0

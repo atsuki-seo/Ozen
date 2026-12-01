@@ -1,0 +1,5 @@
+error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["heading", "1"]: uncovered line
+error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["ingredient", "2"]: uncovered line
+error REC007 uncoveredLine coverage-parts.ozen:5:8-5:13 args=["note", "1"]: uncovered line
+result error errors=3 warnings=0 infos=0
+exit 1

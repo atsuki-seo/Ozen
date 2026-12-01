@@ -382,6 +382,7 @@
 {"code":"REC004","name":"positionMissing"},
 {"code":"REC005","name":"sourceMissing"},
 {"code":"REC006","name":"unknownPosition"},
-{"code":"NAM022","name":"unknownAnnotation"}
+{"code":"NAM022","name":"unknownAnnotation"},
+{"code":"REC007","name":"uncoveredLine"}
 ]}}
 exit 0

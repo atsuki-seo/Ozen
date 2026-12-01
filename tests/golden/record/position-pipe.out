@@ -10,5 +10,7 @@ record crackedEgg checks=off
   argument %3 time stated at step:1
   argument %3 heat stated at step:1
   duration %3 stated
+  coverage ingredient 1 referred refs=1
+  coverage step 1 referred refs=1
 result ok errors=0 warnings=0 infos=0
 exit 0

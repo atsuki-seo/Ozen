@@ -1,0 +1,37 @@
+record sweetOmelet checks=on
+  source homeNotes location="page 12"
+  lines heading=1 ingredient=3 step=4 note=1
+  servings unstated at heading:1
+  ingredient egg stated at ingredient:1
+  amount egg stated at ingredient:1
+  ingredient sugar stated at ingredient:2
+  amount sugar stated at ingredient:2
+  ingredient salt stated at ingredient:3
+  amount salt statedVague at ingredient:3
+  ingredient oil supplied kind=ingredient reason="step 3 oils the pan; the list has no oil"
+  amount oil unstated
+  step %2 crack supplied kind=impliedStep reason="the source beats the eggs without cracking them"
+  duration %2 definition
+  step %3 beat stated at step:1
+  duration %3 definition
+  step %7 mix stated at step:2
+  duration %7 definition
+  step %9 season stated at step:3..4
+  duration %9 definition
+  step %10 fry stated at step:3..4
+  argument %10 time unstated at step:3..4
+  argument %10 heat statedVague at step:3..4
+  argument %10 until stated at step:3..4
+  duration %10 unstated
+  coverage heading 1 referred refs=1
+  coverage ingredient 1 referred refs=1
+  coverage ingredient 2 referred refs=1
+  coverage ingredient 3 referred refs=1
+  coverage step 1 referred refs=1
+  coverage step 2 referred refs=1
+  coverage step 3 referred refs=1
+  coverage step 4 referred refs=1
+  coverage note 1 notRecorded refs=0 advice reason="serving suggestion"
+warning SCH012 durationUnknown origins-scale.ozen:20:15-20:101 args=["fry"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0

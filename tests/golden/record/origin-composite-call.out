@@ -14,5 +14,7 @@ record crispPotato checks=off
   argument %5 time definition at step:1
   argument %5 heat stated at step:1
   duration %5 definition
+  coverage ingredient 1 referred refs=1
+  coverage step 1 referred refs=1
 result ok errors=0 warnings=0 infos=0
 exit 0

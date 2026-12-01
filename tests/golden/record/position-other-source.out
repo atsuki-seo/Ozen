@@ -8,5 +8,7 @@ record broth checks=off
   argument %2 time stated at step:1,otherNotes.step:3
   argument %2 heat stated at step:1,otherNotes.step:3
   duration %2 stated
+  coverage ingredient 1 referred refs=1
+  coverage step 1 referred refs=1
 result ok errors=0 warnings=0 infos=0
 exit 0

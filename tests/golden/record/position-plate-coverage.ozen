@@ -1,0 +1,11 @@
+// args: debug record --record
+source homeNotes {
+  kind: "notebook"
+}
+recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) {
+  ingredients { lettuce: 1 pcs @source(ingredient: 1) }
+  let torn = tear(lettuce) @source(step: 1)
+  serve meal {
+    plate main { torn } @source(step: 2)
+  }
+}

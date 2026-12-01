@@ -1,0 +1,26 @@
+record broth checks=on
+  source homeNotes
+  lines heading=1 ingredient=1 step=2 note=0
+  servings stated at heading:1
+  ingredient water stated at ingredient:1
+  amount water stated at ingredient:1
+  ingredient salt stated at ingredient:1
+  amount salt stated at ingredient:1
+  step %4 mix stated at step:1
+  duration %4 definition
+  step %5 simmer stated at step:1
+  argument %5 time stated at step:1
+  argument %5 heat stated at step:1
+  duration %5 stated
+  step %6 rest stated at step:2
+  argument %6 time stated at step:2
+  duration %6 stated
+  step %7 rest stated at step:2
+  argument %7 time stated at step:2
+  duration %7 stated
+  coverage heading 1 referred refs=1
+  coverage ingredient 1 referred refs=2
+  coverage step 1 referred refs=1
+  coverage step 2 referred refs=2
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,13 @@
+// args: debug record --record
+source homeNotes {
+  kind: "notebook"
+}
+recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) {
+  ingredients {
+    water: 200 ml @source(ingredient: 1)
+    salt: Salt 1 g @source(ingredient: 1)
+  }
+  let warmed = mix([water, salt]) |> simmer(5 min, heat: low) @source(step: 1)
+  let rested = rest(warmed, 1 min) @source(step: 2)
+  let cooled = rest(rested, 1 min) @source(step: 2)
+}

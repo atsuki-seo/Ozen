@@ -1,0 +1,5 @@
+error TYP025 recordMark not-recorded-bad.ozen:8:3-8:40 args=["notRecorded", "kind"]: record mark
+error TYP025 recordMark not-recorded-bad.ozen:9:3-9:24 args=["notRecorded", "kind"]: record mark
+error TYP025 recordMark not-recorded-bad.ozen:10:3-10:37 args=["notRecorded", "reason"]: record mark
+result error errors=3 warnings=0 infos=0
+exit 1

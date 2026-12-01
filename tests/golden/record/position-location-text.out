@@ -8,5 +8,7 @@ record broth checks=off
   argument %2 time stated at step:1 location="under the photo"
   argument %2 heat stated at step:1 location="under the photo"
   duration %2 stated
+  coverage ingredient 1 uncovered refs=0
+  coverage step 1 referred refs=1
 result ok errors=0 warnings=0 infos=0
 exit 0

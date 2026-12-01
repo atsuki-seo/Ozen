@@ -1,0 +1,4 @@
+error REC007 uncoveredLine coverage-uncovered.ozen:5:8-5:13 args=["step", "2"]: uncovered line
+error REC007 uncoveredLine coverage-uncovered.ozen:5:8-5:13 args=["step", "4"]: uncovered line
+result error errors=2 warnings=0 infos=0
+exit 1

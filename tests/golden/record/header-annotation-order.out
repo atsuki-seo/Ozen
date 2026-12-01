@@ -1,0 +1,29 @@
+record broth checks=on
+  source homeNotes
+  lines heading=1 ingredient=2 step=3 note=2
+  servings stated at heading:1
+  ingredient salt stated at ingredient:2
+  amount salt stated at ingredient:2
+  ingredient water stated at ingredient:1
+  amount water stated at ingredient:1
+  step %4 mix stated at step:3
+  duration %4 definition
+  step %5 simmer stated at step:3
+  argument %5 time stated at step:3
+  argument %5 heat stated at step:3
+  duration %5 stated
+  step %6 rest stated at step:1
+  argument %6 time stated at step:1
+  duration %6 stated
+  coverage heading 1 referred refs=1
+  coverage ingredient 1 referred refs=1
+  coverage ingredient 2 referred refs=1
+  coverage step 1 referred refs=1
+  coverage step 2 uncovered refs=0
+  coverage step 3 referred refs=1
+  coverage note 1 uncovered refs=0
+  coverage note 2 notRecorded refs=0 advice reason="serving suggestion"
+error REC007 uncoveredLine header-annotation-order.ozen:5:8-5:13 args=["note", "1"]: uncovered line
+error REC007 uncoveredLine header-annotation-order.ozen:5:8-5:13 args=["step", "2"]: uncovered line
+result error errors=2 warnings=0 infos=0
+exit 1
