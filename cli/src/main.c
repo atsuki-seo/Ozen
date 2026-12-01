@@ -48,7 +48,7 @@ static int usage(void) {
         "       ozen debug ast [--no-spans] [--rules] FILE\n"
         "       ozen debug modules\n"
         "       ozen debug definitions [FILE]\n"
-        "       ozen debug steps|requires|ir|schedule [FILE]\n"
+        "       ozen debug steps|requires|ir|schedule|record [FILE]\n"
         "       ozen debug entry [--entry NAME] [FILE]\n"
         "       ozen debug options [OPTIONS]\n"
         "       ozen debug embedded-std\n"
@@ -1776,6 +1776,7 @@ int main(int argc, char **argv) {
                {"requires", OZNI_MODE_REQUIRES},
                {"ir", OZNI_MODE_IR},
                {"schedule", OZNI_MODE_SCHEDULE},
+               {"record", OZNI_MODE_RECORD},
                {"entry", OZNI_MODE_ENTRY}};
   for (size_t k = 0; k < sizeof modes / sizeof modes[0]; k++) {
     if (strcmp(sub, modes[k].name) == 0 && nargs <= 1) {

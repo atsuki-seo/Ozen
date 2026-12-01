@@ -89,7 +89,8 @@ typedef enum ozni_sema_out : uint8_t {
   OZNI_OUT_STEPS,
   OZNI_OUT_REQUIRES,
   OZNI_OUT_IR,
-  OZNI_OUT_SCHEDULE
+  OZNI_OUT_SCHEDULE,
+  OZNI_OUT_RECORD
 } ozni_sema_out;
 
 [[nodiscard]] bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir);

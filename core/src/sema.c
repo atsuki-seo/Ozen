@@ -132,6 +132,20 @@ typedef struct tracked {
   ozni_index trail;
 } tracked;
 
+typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_DURATION } rslot_kind;
+
+typedef enum { RO_NULL, RO_STATED, RO_VAGUE, RO_UNSTATED, RO_SUPPLIED, RO_DEFINITION } rorigin;
+
+typedef struct rslot {
+  uint8_t slot;
+  uint8_t origin;
+  ozni_index label;
+  ozni_index name;
+  uint32_t node;
+  ozni_index file;
+  ozni_index src;
+} rslot;
+
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
@@ -181,6 +195,9 @@ typedef struct sema {
   int level;
   bool ir_print;
   bool schedule;
+  bool record_print;
+  bool rec_dish;
+  ozni_table *rslots;
   ozni_ir *ir_keep;
   ozni_ir ir;
   ozni_index ir_base;
@@ -4677,23 +4694,115 @@ static bool quantity_param(sema *s, ozni_index afile, ozni_index pnode);
 
 static bool in_recipe_body(const sema *s) { return s->frame == nullptr && s->cframe == nullptr; }
 
-static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const value *params,
-                              const ozni_index *pnames, uint32_t np) {
+static void rslot_add(sema *s, rslot r) {
+  if (s->rslots == nullptr || !s->rec_dish || s->make_depth > 0 || s->cframe != nullptr) {
+    return;
+  }
+  if (!ozni_table_push(s->rslots, &r, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static uint32_t ir_number(const sema *s, ozni_index irn) {
+  return irn != 0 && irn <= ozni_table_count(s->ir.nodes) ? ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, irn - 1))->number
+                                                           : 0;
+}
+
+static bool param_has_default(sema *s, ozni_index afile, ozni_index pnode) {
+  for (ozni_index c = nd(s, afile, pnode)->first; c != 0; c = nd(s, afile, c)->next) {
+    if (nd(s, afile, c)->kind == OZNI_N_Default && nd(s, afile, c)->first != 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static uint8_t arg_origin(sema *s, ozni_index file, bool set, ozni_index argnode, const value *v, bool has_default,
+                          bool until_time) {
+  if (!set) {
+    return has_default ? RO_DEFINITION : until_time ? RO_UNSTATED : RO_NULL;
+  }
+  if (v->unstated) {
+    return RO_UNSTATED;
+  }
+  if (v->vague) {
+    return RO_VAGUE;
+  }
+  if (argnode != 0 && nd(s, file, argnode)->kind == OZNI_N_Splice) {
+    return RO_STATED;
+  }
+  return s->frame != nullptr ? RO_DEFINITION : RO_STATED;
+}
+
+static bool def_time(sema *s, ozni_index afile, ozni_index anode, const value *params, const ozni_index *pnames,
+                     uint32_t np);
+
+static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, ozni_index anode,
+                       const value *params, const ozni_index *pnames, const ozni_index *pnodes,
+                       const ozni_index *argnodes, const bool *set, uint32_t np, const ozni_node *until, ozni_index irn,
+                       bool composite, bool variants) {
+  if (s->rslots == nullptr || !s->rec_dish || s->make_depth > 0 || s->cframe != nullptr) {
+    return;
+  }
+  uint32_t number = ir_number(s, irn);
+  ozni_index src = s->ir_call_node;
+  rslot_add(s, (rslot){RS_STEP, RO_STATED, act->text, 0, number, file, src});
+  uint8_t time_origin = RO_NULL;
+  bool has_time = false;
+  for (uint32_t k = 0; k < np; k++) {
+    if (!quantity_param(s, afile, pnodes[k])) {
+      continue;
+    }
+    bool is_time = str_is(S(s, pnames[k]), "time");
+    uint8_t o = arg_origin(s, file, set[k], argnodes[k], &params[k], param_has_default(s, afile, pnodes[k]),
+                           is_time && until != nullptr);
+    rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, pnames[k], number, file, src});
+    if (is_time) {
+      has_time = true;
+      time_origin = o;
+    }
+  }
+  if (until != nullptr) {
+    const ozni_node *uv = until->first != 0 ? nd(s, file, until->first) : nullptr;
+    uint8_t o = uv == nullptr                   ? RO_NULL
+                : uv->kind == OZNI_N_Vague      ? RO_VAGUE
+                : uv->kind == OZNI_N_Unstated   ? RO_UNSTATED
+                : s->frame != nullptr && uv->kind != OZNI_N_Splice ? RO_DEFINITION
+                                                : RO_STATED;
+    rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, until->text, number, file, src});
+  }
+  uint8_t d = RO_DEFINITION;
+  if (!composite && !variants && !def_time(s, afile, anode, params, pnames, np) && has_time) {
+    d = time_origin == RO_UNSTATED && s->until_timed ? RO_DEFINITION : time_origin;
+  }
+  rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, file, src});
+}
+
+static bool def_time(sema *s, ozni_index afile, ozni_index anode, const value *params, const ozni_index *pnames,
+                     uint32_t np) {
   for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
     const ozni_node *cn = nd(s, afile, c);
     for (ozni_index u = cn->kind == OZNI_N_Uses ? cn->first : 0; u != 0; u = nd(s, afile, u)->next) {
       ozni_qty q;
       if (nd(s, afile, u)->kind == OZNI_N_For && nd(s, afile, u)->first != 0 &&
           qty_of(s, mod_at_node(s, afile, nd(s, afile, u)->first), afile, nd(s, afile, u)->first, &q, false)) {
-        return false;
+        return true;
       }
     }
     if (cn->kind == OZNI_N_Takes && cn->first != 0) {
       value v = eval_in(s, afile, cn->first, params, pnames, np);
       if (v.kind == V_QTY && v.q.known) {
-        return false;
+        return true;
       }
     }
+  }
+  return false;
+}
+
+static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const value *params,
+                              const ozni_index *pnames, uint32_t np) {
+  if (def_time(s, afile, anode, params, pnames, np)) {
+    return false;
   }
   bool unstated = false, vague = false;
   for (uint32_t k = 0; k < np; k++) {
@@ -4937,6 +5046,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       s->cframe = &cf;
       value out = call_composite(s, file, call, afile, anode, nd(s, afile, c)->first, params, pnames, np);
       s->cframe = saved_cframe;
+      s->ir_call_file = file;
+      s->ir_call_node = callnode;
+      rslot_call(s, file, act, afile, anode, params, pnames, pnodes, argnodes, set, np, until,
+                 out.kind == V_FOOD && out.f != nullptr ? out.f->irn : 0, true, false);
       return out;
     }
   }
@@ -5029,6 +5142,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
   }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
+  rslot_call(s, file, act, afile, anode, params, pnames, pnodes, argnodes, set, np, until, irn, false,
+             irn != 0 && ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, irn - 1))->kind == OZNI_IR_CHOOSE);
   s->step_time_unknown = false;
   if (irn != 0 && hk != 0) {
     if (s->cont_marks == nullptr) {
@@ -5895,6 +6010,7 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     bool per = amount != 0 && nd(s, s->file, amount)->kind == OZNI_N_PerServing;
     ozni_index expr = per ? nd(s, s->file, amount)->first : amount;
     bool stated = expr != 0 && nd(s, s->file, expr)->kind == OZNI_N_Vague;
+    uint8_t amount_origin = stated ? RO_VAGUE : RO_NULL;
     if (stated) {
       f->vague = true;
       if (!record_on(s, mod_at(s, s->mod))) {
@@ -5905,6 +6021,7 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
       value v = eval(s, expr);
       f->unstated = v.unstated && !per;
       stated = v.kind == V_QTY || v.unstated;
+      amount_origin = v.unstated ? RO_UNSTATED : v.kind == V_QTY ? RO_STATED : RO_NULL;
       if (v.kind == V_QTY && v.q.known && amount_dims(s, v.q.d) && ozni_rat_cmp(v.q.v.lo, ozni_rat_int(0)) <= 0) {
         ozni_str args[2] = {S(s, item->text), src_text(s, s->file, nd(s, s->file, amount))};
         diag_node(s, OZNI_D_TYP_nonPositiveAmount, s->file, nd(s, s->file, amount), args, 2);
@@ -5925,6 +6042,8 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
         f->amount = v.q;
       }
     }
+    rslot_add(s, (rslot){RS_INGREDIENT, RO_STATED, item->text, 0, 0, s->file, it});
+    rslot_add(s, (rslot){RS_AMOUNT, amount_origin, item->text, 0, 0, s->file, it});
     if (!stated && record_on(s, mod_at(s, s->mod))) {
       ozni_str arg = S(s, item->text);
       diag_node(s, OZNI_D_REC_amountMissing, s->file, item, &arg, 1);
@@ -6696,7 +6815,16 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   }
   ozni_buf_puts(&b, "]");
   node.text = ir_text(s, &b);
-  return ir_add(s, node);
+  ozni_index irn = ir_add(s, node);
+  bool seen = false;
+  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
+    const rslot *r = ozni_table_get(s->rslots, k);
+    seen = seen || (r->slot == RS_STEP && r->file == s->file && r->src == pidx);
+  }
+  if (!seen) {
+    rslot_add(s, (rslot){RS_STEP, RO_STATED, intern(s, "plate", 5), 0, ir_number(s, irn), s->file, pidx});
+  }
+  return irn;
 }
 
 static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_index pn, ozni_index name,
@@ -10172,6 +10300,52 @@ static void check_recipe_output(sema *s, ozni_index file, const ozni_node *rec) 
   }
 }
 
+static uint8_t servings_origin(sema *s, ozni_index file, const ozni_node *rec) {
+  for (ozni_index c = rec->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind != OZNI_N_Param || !str_is(S(s, nd(s, file, c)->text), "servings")) {
+      continue;
+    }
+    for (ozni_index v = nd(s, file, c)->first; v != 0; v = nd(s, file, v)->next) {
+      if (nd(s, file, v)->kind == OZNI_N_Default && nd(s, file, v)->first != 0) {
+        return nd(s, file, nd(s, file, v)->first)->kind == OZNI_N_Unstated ? RO_UNSTATED : RO_STATED;
+      }
+    }
+  }
+  return RO_NULL;
+}
+
+static const char *const origin_names[] = {"null", "stated", "statedVague", "unstated", "supplied", "definition"};
+static const char *const slot_names[] = {"servings", "ingredient", "amount", "step", "argument", "duration"};
+
+static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
+  ozni_buf *b = s->out;
+  ozni_str name = S(s, n->text);
+  ozni_buf_puts(b, "record ");
+  ozni_buf_put(b, name.p, name.len);
+  ozni_buf_puts(b, record_on(s, m) ? " checks=on\n" : " checks=off\n");
+  ozni_buf_puts(b, "  source -\n  lines -\n");
+  for (ozni_index k = 0; k < ozni_table_count(s->rslots); k++) {
+    const rslot *r = ozni_table_get(s->rslots, k);
+    ozni_buf_puts(b, "  ");
+    ozni_buf_puts(b, slot_names[r->slot]);
+    if (r->slot == RS_STEP || r->slot == RS_ARGUMENT || r->slot == RS_DURATION) {
+      ozni_buf_puts(b, " %");
+      ozni_buf_putu(b, r->node);
+    }
+    ozni_str label = S(s, r->label), pname = S(s, r->name);
+    if (r->slot == RS_STEP || r->slot == RS_INGREDIENT || r->slot == RS_AMOUNT) {
+      ozni_buf_puts(b, " ");
+      ozni_buf_put(b, label.p, label.len);
+    } else if (r->slot == RS_ARGUMENT) {
+      ozni_buf_puts(b, " ");
+      ozni_buf_put(b, pname.p, pname.len);
+    }
+    ozni_buf_puts(b, " ");
+    ozni_buf_puts(b, origin_names[r->origin]);
+    ozni_buf_puts(b, "\n");
+  }
+}
+
 static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
@@ -10209,6 +10383,11 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->in_branch = false;
   s->branch_last = 0;
   s->ir_base = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+  s->rec_dish = n->kind == OZNI_N_Recipe;
+  if (s->rslots != nullptr) {
+    ozni_table_truncate(s->rslots, 0);
+    rslot_add(s, (rslot){RS_SERVINGS, servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
+  }
   if (s->wave_names == nullptr) {
     s->c->oom = true;
     return;
@@ -10254,6 +10433,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
     ir_dump(s, n->text);
+  }
+  if (s->record_print && s->rec_dish && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+    record_dump(s, m, n);
   }
   if (s->c->ir_json != nullptr && ir_on(s) && (s->c->set.entry == nullptr || s->entry_dish)) {
     ir_json(s, n->text);
@@ -10781,13 +10963,20 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
             .requires = what == OZNI_OUT_REQUIRES,
             .ir_print = what == OZNI_OUT_IR,
             .schedule = what == OZNI_OUT_SCHEDULE,
+            .record_print = what == OZNI_OUT_RECORD,
             .ir_keep = ir};
   s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
   s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
   if (s.dims == nullptr || s.units == nullptr) {
     return false;
   }
-  if (s.ir_print || s.schedule || s.ir_keep != nullptr || pr->c->ir_json != nullptr) {
+  if (s.record_print) {
+    s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
+    if (s.rslots == nullptr) {
+      return false;
+    }
+  }
+  if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr) {
     s.ir = (ozni_ir){ozni_table_new(pr->c->arena, sizeof(ozni_ir_node)),
                      ozni_table_new(pr->c->arena, sizeof(ozni_ir_input)),
                      ozni_table_new(pr->c->arena, sizeof(ozni_ir_req)),
