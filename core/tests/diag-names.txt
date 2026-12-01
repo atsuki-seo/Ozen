@@ -123,3 +123,4 @@ REC:positionMissing
 REC:sourceMissing
 REC:unknownPosition
 NAM:unknownAnnotation
+REC:uncoveredLine

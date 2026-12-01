@@ -157,6 +157,7 @@ const ARG_KINDS = {
   sourceMissing: ['name'],
   unknownPosition: [],
   unknownAnnotation: [],
+  uncoveredLine: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {
