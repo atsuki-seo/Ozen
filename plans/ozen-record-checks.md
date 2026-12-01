@@ -792,7 +792,8 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1095 | Data completeness | `cgolden/record/unstated-ir-json` | list the names in written order | P1-3 |
 | S1096 | Boundary | `cgolden/record/unstated-name` | read `[unstated, x]` as the literal | P1-3 |
 | S1097 | Normal | `cgolden/record/vague-argument-off` (a time, a size, a temperature and a heat) | give `TYP003` for an argument | P1-4 |
-| S1098 | Data completeness | `cgolden/record/vague-argument` | print the key with the checks off | P1-4 |
+| S1098 | Data completeness | `cgolden/record/vague-argument` | list only the first name | P1-4 |
+| S1098 | No-effect condition | `cgolden/record/vague-argument-off` | print the key with the checks off | P1-4 |
 | S1099 | No-effect condition | `cgolden/record/vague-amount-quiet` | keep `TYP003` in record mode | P1-4 |
 | S1100 | Boundary | `cgolden/record/vague-amount-strict` | let `--strict` win | P1-4 |
 | S1101 | Fixed premise | `G-RC-GOLDEN-SAME` (the existing `TYP003` goldens) | drop `TYP003` in every mode | P1-4 |
