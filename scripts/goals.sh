@@ -1758,7 +1758,7 @@ goal_G_DS_ENTRY_DOCS() {
 
 goal_G_DS_TRANSLATION() {
   want_re "translation" '^translation: 6 files, 0 problems$' \
-    "$(python3 -B scripts/check-translation.py --base ds-start docs/concept.md docs/prototype-report.md \
+    "$(python3 -B scripts/check-translation.py --base ds-start --head ds-end docs/concept.md docs/prototype-report.md \
          plans/ozen-roadmap.md plans/ozen-syntax-refresh.md plans/ozen-readme-compact.md plans/ozen-quantity-checks.md 2>/dev/null | tail -n 1)"
   want_tail_failed0 "test-check-translation" check-translation scripts/test-check-translation.sh
 }

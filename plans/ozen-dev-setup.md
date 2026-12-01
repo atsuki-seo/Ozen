@@ -693,7 +693,7 @@ grep -cF 'reference/' README.md
 grep -cF 'plans/ozen-dev-setup.md' plans/ozen-dev-environment.md
 
 # G-DS-TRANSLATION
-python3 -B scripts/check-translation.py --base ds-start docs/concept.md docs/prototype-report.md \
+python3 -B scripts/check-translation.py --base ds-start --head ds-end docs/concept.md docs/prototype-report.md \
   plans/ozen-roadmap.md plans/ozen-syntax-refresh.md plans/ozen-readme-compact.md plans/ozen-quantity-checks.md | tail -n 1
                                                                  # translation: 6 files, 0 problems
 bash scripts/test-check-translation.sh | tail -n 1               # check-translation: <k> cases, 0 failed
@@ -1270,6 +1270,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: `G-DS-RELEASE-PUBLISHED` — S1066, a tag on a commit without `reference/`: the same request at `ds-start` returned HTTP 404 instead of the path. Restored: pass
 - Closed the range (2026-11-24): following D139 of the later plan `plans/ozen-record-checks.md`, put the tag `ds-end` on `f124e84`, the last commit of this plan, and changed `DS=` in `scripts/goals.sh` to `ds-start..ds-end`. `docs/record-requirements.md` was committed after the final gate (`eb7e24f`) and made `G-DS-SCOPE` fail; closing the range keeps it and the commits of later plans out of the ranges of this plan's goals
 - `G-DS-GOLDEN-SAME` reads `ds-end` (2026-11-30): it compared `ds-start` with the working copy, so the later mixture work, which adds the line of `TYP026` to `tests/golden/api/local-not-listed.out`, made it fail. It now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
+- `G-DS-TRANSLATION` reads `ds-end` (2026-12-01): it compared `ds-start` with the working tree, so later edits to the translated files failed it: the mixture work added inline code to `docs/concept.md` (§8, §12, §19), and the record plan's change to `G-RF-SEPARATION` added `MIX` to `plans/ozen-syntax-refresh.md`. `scripts/check-translation.py` gained `--head REV`, which reads the translated files at `REV` (two new self-test cases), and the goal now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
 
 ---
 

@@ -593,6 +593,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/check-diag-registry.sh`, `core/tests/diag-names.txt`, `core/tests/severity-examples.txt` | the category `REC` and each diagnostic as it is registered (§3.5) |
 | `scripts/check-commit-separation.sh`, `scripts/test-check-commit-separation.sh`, `plans/ozen-syntax-refresh.md` | a range of commits that `G-RF-SEPARATION` leaves out, for the mixture work (§9) |
 | `scripts/red-first-exceptions.txt` | the commits whose goldens pass before the implementation, with the reason (§9) |
+| `scripts/check-translation.py`, `scripts/test-check-translation.sh`, `plans/ozen-dev-setup.md` | `--head`, through which `G-DS-TRANSLATION` reads `ds-end` (§9) |
 
 ---
 
@@ -1154,6 +1155,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1205, Normal, `cgolden/record/continuation-ast` (P1-5, 2026-12-01). An annotation on a continuation line was read and dropped instead of attached to the item before it (attaching it to the next item would need a parser that holds the annotation for later; dropping it tests the same thing, that `debug ast` shows where it goes): the golden failed. Restored: pass
 - Mutation check: S1206, No-effect condition, `cgolden/record/continuation-alone` (P1-5, 2026-12-01). The file accepted annotations before its first item: the golden failed. A block that accepted annotations before its first statement failed `continuation-block-first`. Restored: pass
 - `G-REPO-RED-FIRST` after P1-5 (2026-12-01): `51f1eef` holds three goldens that pass before their implementation: `continuation-alone` and `continuation-block-first` (a leading `@` was already `SYN003`) and `continuation-one-line` (the one-line form). They are in `scripts/red-first-exceptions.txt` with the reason (S1206, S1205)
+- `G-DS-TRANSLATION` at the P1-6 gate (2026-12-01): it passed at `rc-start` and failed at the gate with 9 problems, from the mixture work's edits to `docs/concept.md` and from `MIX` in `plans/ozen-syntax-refresh.md`. As the P0-2 note above says, its comparison moved to `ds-end`: `scripts/check-translation.py --head ds-end` (recorded in the setup plan's §9). §4.16 and `scripts/rc-scope.txt` list the files
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
