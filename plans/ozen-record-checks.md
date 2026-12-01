@@ -354,7 +354,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 - **S1084** `[unstated]` is accepted as an ingredient amount (`oil: Oil [unstated]`), in any mode.
 - **S1085** `[unstated]` is accepted as a quantity argument (D143) of an action call written in a recipe body, positional or named, in any mode.
 - **S1086** `[unstated]` is accepted as the `servings` parameter of a recipe header (`recipe a(servings: [unstated])`), in any mode.
-- **S1087** Anywhere else, `[unstated]` is `TYP024 unstatedPlace` (error) at the literal: inside arithmetic (`2 * [unstated]`), as a list element, as the value of a `let`, as an ingredient or tool argument, with `per serving`, as an argument of `make`, as a field of a kitchen or of options, as a parameter's default, as the count of `repeat`, as an end of a range (`1..[unstated] min`), as a header parameter other than `servings`, as an item of a `plate`, and inside the `steps` of a composite action or a macro body.
+- **S1087** Anywhere else, `[unstated]` is `TYP024 unstatedPlace` (error) at the literal: inside arithmetic (`2 * [unstated]`), as a list element, as the value of a `let`, as an ingredient or tool argument, with `per serving`, as an argument of `make`, as a field of a kitchen or of options, as a parameter's default, as the count of `repeat`, as an end of a range (`1 min..[unstated]`), as a header parameter other than `servings`, as an item of a `plate`, and inside the `steps` of a composite action or a macro body. An `[unstated]` that a recipe passes to a macro counts at the place where the macro splices it, and `TYP024` is then given at the literal in the recipe.
 - **S1088** An ingredient with an unstated amount has no amount: it gives neither `TYP003` nor `TYP021`, and it is not counted in shortage checks, the same as a vague amount today.
 - **S1089** An ingredient with an unstated amount is still checked for use: unused is `LIN005`, used twice is `LIN001`.
 - **S1090** An unstated argument is an unknown value: the dimension and range checks (`TYP001`, `TYP012`) are not applied to it.
@@ -775,8 +775,9 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1085 | Normal | `cgolden/record/unstated-argument` | reject it as a positional argument | P1-3 |
 | S1085 | Boundary | `cgolden/record/unstated-named-argument` | reject it as a named argument | P1-3 |
 | S1086 | Normal | `cgolden/record/unstated-servings` | keep `param` as it is | P1-3 |
-| S1087 | No-effect condition | `cgolden/record/unstated-place` (one line per place of the item, all fourteen), `cgolden/record/unstated-place-off` (the same with the checks off) | accept it in arithmetic | P1-3 |
+| S1087 | No-effect condition | `cgolden/record/unstated-place` (one line per place of the item, fifteen when kitchens and options, and composite actions and macro bodies, are counted apart), `cgolden/record/unstated-place-off` (the same with the checks off) | accept it in arithmetic | P1-3 |
 | S1087 | Boundary | `cgolden/record/unstated-place-food` | accept it for an ingredient parameter | P1-3 |
+| S1087 | Real path | `cgolden/record/unstated-macro` (a macro splices the caller's `[unstated]` into a quantity argument, and another into arithmetic) | accept it wherever a macro splices it | P1-3 |
 | S1088 | Side effects | `cgolden/record/unstated-amount` | give `TYP003` for it | P1-3 |
 | S1089 | Side effects | `cgolden/record/unstated-unused` | skip the use check for it | P1-3 |
 | S1090 | No-effect condition | `cgolden/record/unstated-no-range` | apply `TYP012` to an unknown value | P1-3 |
