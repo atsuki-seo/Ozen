@@ -2025,6 +2025,8 @@ goal_G_RC_DOCS() {
   done
   want_ge1 "durationUnknown in diagnostics.md" "$(grep -c 'durationUnknown' reference/diagnostics.md)"
   want_ge1 "REC008 in ai-guide.md" "$(grep -c 'REC008' reference/ai-guide.md)"
+  want_ge1 "REC in the category table of concept.md" "$(grep -c '^| `REC` |' docs/concept.md)"
+  want_ge1 "REC example in severity-examples.txt" "$(grep -c 'REC:' core/tests/severity-examples.txt)"
   for w in '--record' 'debug record' '--emit record'; do
     want_ge1 "cli/README.md: $w" "$(grep -cF -- "$w" cli/README.md)"
   done

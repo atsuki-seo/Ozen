@@ -595,6 +595,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/red-first-exceptions.txt` | the commits whose goldens pass before the implementation, with the reason (§9) |
 | `scripts/check-translation.py`, `scripts/test-check-translation.sh`, `plans/ozen-dev-setup.md` | `--head`, through which `G-DS-TRANSLATION` reads `ds-end` (§9) |
 | `scripts/empty-parens-exceptions.txt` | `servings-missing`, which keeps `recipe rice()` on purpose (§9) |
+| `renderers/test/inputs/record.ozen` | the input of the record renderer tests (P5-2) |
 
 ---
 
@@ -626,7 +627,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-ANNOTATIONS` | S1149, S1150 | `record-annotations: <n> files, <n> checked, 0 with NAM022`, n equal to the number of tracked `.ozen` files outside `tests/golden/record/`; the list of §4.14 equals `ozen debug annotations`; self-test ends with `0 failed` |
 | `G-RC-GRAMMAR` | S1212 | `G-CORE-GRAMMAR` exits 0; the fuzz dictionary has `unstated` |
 | `G-RC-SYNTAX-LIST` | S1208 | every item of §4.14 (except the diagnostics, phrases and grammar rows) appears in backticks inside the records section of `reference/language.md`: 0 missing |
-| `G-RC-DOCS` | S1209–S1211 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; each count at least 1 |
+| `G-RC-DOCS` | S1192, S1209–S1211 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; each count at least 1 |
 | `G-RC-NO-THIRD-PARTY` | S1215 | at least 20 patterns; 0 matches |
 | `G-RC-SCOPE` | only files of §4.16, the documents of §4.14 and the tests change | 0 files outside `scripts/rc-scope.txt` in the commits of `RC` that are not in `MIX`; the file has no line that matches every path |
 | `G-RC-SELFTESTS` | new checkers have self-tests | each count 1; `G-REPO-SELFTESTS` exits 0 |
@@ -700,6 +701,8 @@ grep -c 'debug record' cli/README.md
 for w in '[unstated]' '`REC`' '@supplied' '@notRecorded' '@lines' '@cue' '--emit record' 'continuation'; do grep -cF -- "$w" docs/concept.md; done
 grep -cF -- '--emit record' cli/README.md
 grep -c 'REC008' reference/ai-guide.md
+grep -c '^| `REC` |' docs/concept.md                 # the category table of §6.1 (S1192)
+grep -c 'REC:' core/tests/severity-examples.txt
 
 # G-RC-NO-THIRD-PARTY (at least 20, then 0)
 grep -c . scripts/rc-third-party.txt
@@ -1354,6 +1357,9 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1223, Real path, `rtest/record-html` (P5-2, 2026-12-02). An empty chart section was drawn: the test failed. Restored: pass
 - Mutation check: S1233, Real path, `rtest/record-text` (P5-2, 2026-12-02). The about part was kept with 0: the test failed. Restored: pass
 - `G-REPO-RED-FIRST` after P5-1 (P5-1, 2026-12-02): `eed671a` holds `record-diag-text`, which passes when added because the phrases came with their diagnostics. It is in `scripts/red-first-exceptions.txt` with the mutation that makes it fail (S1191)
+- Documents (P5-3, 2026-12-02): `reference/language.md` has a section `## Records` with every item of §4.14 (except the rows the goal leaves out) and the record of §1 as an example that `scripts/check-readme-example.sh` runs (`check --record` prints only `SCH012`); `docs/concept.md` gained the unstated and vague values in §4.1, the record annotations, continuation lines and `@cue` in §4.4, the record section in §6, and the category `REC` with the twelve diagnostics in §6.1; `cli/README.md` describes `--record`, `debug record` and `--emit record`; `core/tests/severity-examples.txt` has a severity and a category example for `REC`. `G-RC-DOCS`, `G-RC-SYNTAX-LIST`, `G-RC-DIAG`, `G-DS-REFGEN`, `G-DS-REFERENCE` and now `G-DS-CONCEPT-GOALS` pass
+- `G-RC-DOCS` and S1192 (P5-3, 2026-12-02): the mutation of S1192 (`REC` left out of the table) passed every listed goal, because `G-RC-DOCS` counted `` `REC` `` anywhere in `docs/concept.md` (the new bullet of §6.1 has it too) and `G-TYPE-SEVERITY-TABLE` does not ask for an example per category. `G-RC-DOCS` now also counts the table row `| `REC` |` of `docs/concept.md` and the `REC:` examples of `core/tests/severity-examples.txt` (§5 and `scripts/goals.sh`)
+- Mutation check: S1192, Docs match, `G-RC-DOCS` (P5-3, 2026-12-02). The `REC` row was removed from the table of §6.1: the goal failed on the new count. Removing the `REC:` lines of `core/tests/severity-examples.txt` failed it too. Restored: pass
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
