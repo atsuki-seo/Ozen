@@ -1,0 +1,17 @@
+// args: check --record
+source homeNotes {
+  kind: "notebook"
+  title: "Example notebook"
+}
+recipe sweetOmelet(servings: [unstated]) {
+  ingredients {
+    egg: Egg 3 pcs
+    sugar: Sugar 2 tbsp 1 tsp
+    salt: Salt [any amount]
+    oil: Oil [unstated]
+  }
+  let cracked = egg |> crack
+  let beaten = cracked |> beat
+  let mixed = mix([beaten, sugar, salt])
+  let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+}
