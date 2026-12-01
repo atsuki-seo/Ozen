@@ -10,6 +10,8 @@
    - STRING is "..." with the escapes \" \\ \n. MLSTRING is """...""" and keeps its content as written.
    - Comments are // to the end of the line and /* ... */.
    - SEP is a newline or ';'. Newlines inside ( ) and [ ] are not separators.
+   - Where a rule allows annotations, newlines (with blank lines and comment lines) before an '@' are
+     not separators: a line that starts with '@' continues the annotations of the item before it.
    - In a unit, '/' is written without spaces (g/ml); with spaces it is division. A unit taken from an
      imported module is written module.unit without spaces (jp.cup).
    - A construct (IDENT record) is not read in the expression after 'if', 'for ... in' and 'repeat',

@@ -326,8 +326,20 @@ static void call_args(parser *p, ozni_index parent) {
   leave(p);
 }
 
+static ozni_index newlines_before_at(const parser *p) {
+  const char *s = p->c->srcs[p->file].text;
+  ozni_index k = 0;
+  while (kind_at(p, k) == OZNI_T_SEP && s[tok_at(p, k)->start] == '\n') {
+    k++;
+  }
+  return kind_at(p, k) == OZNI_T_AT ? k : 0;
+}
+
 static void annotations(parser *p, ozni_index target) {
   mark(p, OZNI_R_annotations);
+  for (ozni_index k = newlines_before_at(p); k > 0; k--) {
+    advance(p);
+  }
   while (at(p, OZNI_T_AT) && !p->failed) {
     mark(p, OZNI_R_annotation);
     ozni_index n = node_here(p, OZNI_N_Annotation);
@@ -338,6 +350,9 @@ static void annotations(parser *p, ozni_index target) {
     }
     add(p, target, finish(p, n));
     finish(p, target);
+    for (ozni_index k = newlines_before_at(p); k > 0; k--) {
+      advance(p);
+    }
   }
 }
 
