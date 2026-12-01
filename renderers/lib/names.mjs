@@ -149,6 +149,9 @@ const ARG_KINDS = {
   recordMark: [],
   servingsMissing: ['name'],
   unstatedPlace: [],
+  amountMissing: ['name'],
+  defaultArgument: ['action'],
+  inlineIngredient: ['ingredient'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

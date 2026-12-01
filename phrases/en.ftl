@@ -326,6 +326,9 @@ diag-record-mark = { $arg2 ->
 }
 diag-servings-missing = { $arg1 } has no servings; write the servings, or servings: [unstated]
 diag-unstated-place = [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
+diag-amount-missing = { $arg1 } has no amount; write the amount, [any amount] or [unstated]
+diag-default-argument = { $arg1 } takes { $arg2 } from its definition ({ $arg3 }); write the value, [any amount] or [unstated]
+diag-inline-ingredient = { $arg1 } is bought inside the steps; declare it in ingredients
 
 ## Text parts
 heading-ingredients = Ingredients

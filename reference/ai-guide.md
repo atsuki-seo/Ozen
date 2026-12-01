@@ -220,6 +220,9 @@ recipe salad(servings: 2) {
 | TYP025 | `recordMark` | The value of <arg1> must be on or off |
 | REC003 | `servingsMissing` | <arg1> has no servings; write the servings, or servings: [unstated] |
 | TYP024 | `unstatedPlace` | [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe |
+| REC001 | `amountMissing` | <arg1> has no amount; write the amount, [any amount] or [unstated] |
+| REC002 | `defaultArgument` | <arg1> takes <arg2> from its definition (<arg3>); write the value, [any amount] or [unstated] |
+| REC008 | `inlineIngredient` | <arg1> is bought inside the steps; declare it in ingredients |
 
 ## Work loop
 

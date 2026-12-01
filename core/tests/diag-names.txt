@@ -115,3 +115,6 @@ TYP:containsMismatch
 TYP:recordMark
 REC:servingsMissing
 TYP:unstatedPlace
+REC:amountMissing
+REC:defaultArgument
+REC:inlineIngredient

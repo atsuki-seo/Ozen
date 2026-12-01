@@ -4629,6 +4629,10 @@ static ozni_index holding_kind(sema *s, ozni_index afile, ozni_index anode) {
   return 0;
 }
 
+static bool quantity_param(sema *s, ozni_index afile, ozni_index pnode);
+
+static bool in_recipe_body(const sema *s) { return s->frame == nullptr && s->cframe == nullptr; }
+
 static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode) {
   const ozni_node *call = nd(s, file, callnode);
   const ozni_node *act = nd(s, afile, anode);
@@ -4727,6 +4731,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         s->file = afile;
         params[k] = eval(s, nd(s, afile, c)->first);
         s->file = saved_file;
+        if (in_recipe_body(s) && record_on(s, mod_at(s, s->mod)) && quantity_param(s, afile, pnodes[k])) {
+          ozni_str args[3] = {S(s, act->text), S(s, pnames[k]), src_text(s, afile, nd(s, afile, nd(s, afile, c)->first))};
+          diag_node(s, OZNI_D_REC_defaultArgument, file, call, args, 3);
+        }
       }
     }
     if (!has_default && !(until != nullptr && str_is(S(s, pnames[k]), "time"))) {
@@ -5800,7 +5808,8 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     collect_allergens(s, f);
     bool per = amount != 0 && nd(s, s->file, amount)->kind == OZNI_N_PerServing;
     ozni_index expr = per ? nd(s, s->file, amount)->first : amount;
-    if (expr != 0 && nd(s, s->file, expr)->kind == OZNI_N_Vague) {
+    bool stated = expr != 0 && nd(s, s->file, expr)->kind == OZNI_N_Vague;
+    if (stated) {
       f->vague = true;
       if (!record_on(s, mod_at(s, s->mod))) {
         ozni_str arg = S(s, item->text);
@@ -5809,6 +5818,7 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     } else if (expr != 0) {
       value v = eval(s, expr);
       f->unstated = v.unstated && !per;
+      stated = v.kind == V_QTY || v.unstated;
       if (v.kind == V_QTY && v.q.known && amount_dims(s, v.q.d) && ozni_rat_cmp(v.q.v.lo, ozni_rat_int(0)) <= 0) {
         ozni_str args[2] = {S(s, item->text), src_text(s, s->file, nd(s, s->file, amount))};
         diag_node(s, OZNI_D_TYP_nonPositiveAmount, s->file, nd(s, s->file, amount), args, 2);
@@ -5828,6 +5838,10 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
       } else if (v.kind == V_QTY && v.q.known) {
         f->amount = v.q;
       }
+    }
+    if (!stated && record_on(s, mod_at(s, s->mod))) {
+      ozni_str arg = S(s, item->text);
+      diag_node(s, OZNI_D_REC_amountMissing, s->file, item, &arg, 1);
     }
     f->in_label = item->text;
     value fv = {.kind = V_FOOD, .f = f, .ref = item->text};
@@ -7345,6 +7359,10 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
 
 static value eval_buy(sema *s, const ozni_node *n) {
   ozni_index tnode = n->first, qnode = tnode != 0 ? nd(s, s->file, tnode)->next : 0;
+  if (tnode != 0 && in_recipe_body(s) && record_on(s, mod_at(s, s->mod))) {
+    ozni_str arg = src_text(s, s->file, nd(s, s->file, tnode));
+    diag_node(s, OZNI_D_REC_inlineIngredient, s->file, n, &arg, 1);
+  }
   food *f = tnode != 0 ? food_typed(s, s->file, tnode, true, 0) : nullptr;
   if (f == nullptr) {
     return unknown();

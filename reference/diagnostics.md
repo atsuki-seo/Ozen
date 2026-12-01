@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 117 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 120 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -706,3 +706,21 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
+
+## REC001 `amountMissing`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> has no amount; write the amount, [any amount] or [unstated]
+
+## REC002 `defaultArgument`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> takes <arg2> from its definition (<arg3>); write the value, [any amount] or [unstated]
+
+## REC008 `inlineIngredient`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> is bought inside the steps; declare it in ingredients
