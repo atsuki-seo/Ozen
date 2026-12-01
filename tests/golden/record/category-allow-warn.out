@@ -1,0 +1,3 @@
+warning REC001 amountMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: amount missing
+result ok errors=0 warnings=1 infos=0
+exit 0

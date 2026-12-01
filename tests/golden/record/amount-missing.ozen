@@ -1,0 +1,11 @@
+// args: check --record
+recipe stirFry(servings: 2) {
+  ingredients {
+    cabbage: 200 g
+    salt: Salt
+    pepper: Pepper [any amount]
+    oil: Oil [unstated]
+    sugar: Sugar
+  }
+  let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt, pepper, oil, sugar]), 3 min, heat: high)
+}

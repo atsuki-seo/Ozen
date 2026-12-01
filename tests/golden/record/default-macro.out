@@ -1,0 +1,4 @@
+warning LIN005 unusedValue default-macro.ozen:4:9-4:14 args=["fried", "Egg<doneness: done, shape: cracked>"] via default-macro.ozen:12:3-12:30: unused value
+error REC002 defaultArgument default-macro.ozen:13:16-13:40 args=["fry", "heat", "medium"]: default argument
+result error errors=1 warnings=1 infos=0
+exit 1

@@ -1,0 +1,10 @@
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "count", "2"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "firmness", "3 fm"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "flame", "weak"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "length", "1 cm"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "temp", "60 degC"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "time", "1 min"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "volume", "50 ml"]: default argument
+error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "weight", "10 g"]: default argument
+result error errors=8 warnings=0 infos=0
+exit 1

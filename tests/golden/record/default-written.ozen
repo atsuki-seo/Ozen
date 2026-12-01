@@ -1,0 +1,14 @@
+// args: check --record
+recipe eggs(servings: 4) {
+  ingredients {
+    first: Egg 1 pcs
+    second: Egg 1 pcs
+    third: Egg 1 pcs
+    fourth: Egg 1 pcs
+  }
+  let one = fry(crack(first), 3 min, heat: medium)
+  let two = fry(crack(second), 3 min, heat: [any amount])
+  let three = fry(crack(third), 3 min, heat: [unstated])
+  let four = fry(crack(fourth), 3 min)
+  let together = mix([one, two, three, four])
+}

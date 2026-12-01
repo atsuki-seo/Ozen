@@ -1,0 +1,5 @@
+// args: check --record
+recipe friedEgg(servings: 1) {
+  ingredients { egg: 1 pcs }
+  let fried = fry(crack(egg), 3 min)
+}

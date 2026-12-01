@@ -1,0 +1,4 @@
+error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
+error REC008 inlineIngredient buy-inline.ozen:7:28-7:42 args=["Wakame"]: inline ingredient
+result error errors=2 warnings=0 infos=0
+exit 1

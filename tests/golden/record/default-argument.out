@@ -1,0 +1,3 @@
+error REC002 defaultArgument default-argument.ozen:4:15-4:37 args=["fry", "heat", "medium"]: default argument
+result error errors=1 warnings=0 infos=0
+exit 1

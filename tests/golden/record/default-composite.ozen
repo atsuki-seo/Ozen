@@ -1,0 +1,11 @@
+// args: check --record
+action fryTwice(x: T<shape != inShell>, time: Time = 2 min) -> T<doneness: done, browning: light> {
+  steps {
+    let once = fry(x, time)
+    let twice = fry(once, time)
+  }
+}
+recipe crispPotato(servings: 1) {
+  ingredients { potato: 1 pcs }
+  let fried = fryTwice(cut(peel(potato), slice, size: 5 mm))
+}

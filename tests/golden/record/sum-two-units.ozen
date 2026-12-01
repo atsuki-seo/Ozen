@@ -1,0 +1,8 @@
+// args: debug ir --record
+recipe syrup(servings: 1) {
+  ingredients {
+    water: 200 ml
+    sugar: Sugar 2 tbsp 1 tsp
+  }
+  let boiled = simmer([water, sugar], 5 min, heat: low)
+}

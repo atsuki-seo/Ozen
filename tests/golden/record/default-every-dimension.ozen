@@ -1,0 +1,12 @@
+// args: check --record
+dimension Firmness
+unit fm : Firmness = base
+enum Flame { weak, strong }
+action prepare(x: T, weight: Mass = 10 g, volume: Volume = 50 ml, length: Length = 1 cm, time: Time = 1 min,
+               temp: Temperature = 60 degC, count: Count = 2, firmness: Firmness = 3 fm, flame: Flame = weak) -> T {
+  uses hands for 1 min
+}
+recipe prepared(servings: 1) {
+  ingredients { carrot: 1 pcs }
+  let done = prepare(carrot)
+}

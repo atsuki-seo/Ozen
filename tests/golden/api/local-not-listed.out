@@ -374,6 +374,9 @@
 {"code":"TYP026","name":"containsMismatch"},
 {"code":"TYP025","name":"recordMark"},
 {"code":"REC003","name":"servingsMissing"},
-{"code":"TYP024","name":"unstatedPlace"}
+{"code":"TYP024","name":"unstatedPlace"},
+{"code":"REC001","name":"amountMissing"},
+{"code":"REC002","name":"defaultArgument"},
+{"code":"REC008","name":"inlineIngredient"}
 ]}}
 exit 0

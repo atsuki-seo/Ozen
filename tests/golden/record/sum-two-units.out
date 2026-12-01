@@ -1,0 +1,7 @@
+ir syrup
+  %1 = in water : Water 200 ml
+  %2 = in sugar : Sugar 35 ml
+  %3 = op combine %1, %2 : Water, Sugar -> Mixture<contains Water, contains Sugar> 221.88..231.494 g [0 s]
+  %4 = op simmer %3 time=300 s heat=low : Mixture<contains Water, contains Sugar> -> Mixture<doneness: done, contains Water<doneness: done>, contains Sugar> 221.88..231.494 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

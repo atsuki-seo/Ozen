@@ -1,0 +1,4 @@
+error REC001 amountMissing amount-missing.ozen:5:5-5:15 args=["salt"]: amount missing
+error REC001 amountMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: amount missing
+result error errors=2 warnings=0 infos=0
+exit 1
