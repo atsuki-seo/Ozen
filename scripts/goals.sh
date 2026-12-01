@@ -955,7 +955,8 @@ EOF
 )"
   want_eq "cli outputs differ from the old README" "" \
     "$(for r in 'ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen' 'ozen bundle --entry soup'; do
-         diff <($OLD | rd_blk "<!-- run: $r -->") <(rd_blk "<!-- run: $r -->" < cli/README.md)
+         diff <($OLD | rd_blk "<!-- run: $r -->" | sed -E 's/std: "[0-9.]+"/std: "X"/') \
+              <(rd_blk "<!-- run: $r -->" < cli/README.md | sed -E 's/std: "[0-9.]+"/std: "X"/')
        done)"
 }
 
@@ -1958,7 +1959,7 @@ goal_G_RC_CLI() {
   local d
   d=$(mktemp -d)
   cp tests/cli/lib.sh tests/cli/record-*.sh "$d" 2>/dev/null
-  want_eq "cli" "cli: 5 cases, 0 failed" "$(scripts/run-cli-tests.sh $OZ "$d" 2>&1 | tail -n 1)"
+  want_eq "cli" "cli: 6 cases, 0 failed" "$(scripts/run-cli-tests.sh $OZ "$d" 2>&1 | tail -n 1)"
   rm -rf "$d"
 }
 

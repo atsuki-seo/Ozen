@@ -457,8 +457,9 @@ cli/README.md|ozen bundle --entry soup
 renderers/README.md|ozen render --kind recipe --lang en soup.ozen
 EOF
 for r in 'ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen' 'ozen bundle --entry soup'; do
-  diff <($OLD | blk "<!-- run: $r -->") <(blk "<!-- run: $r -->" < cli/README.md)
-done                                               # → empty (S693)
+  diff <($OLD | blk "<!-- run: $r -->" | sed -E 's/std: "[0-9.]+"/std: "X"/') \
+       <(blk "<!-- run: $r -->" < cli/README.md | sed -E 's/std: "[0-9.]+"/std: "X"/')
+done                                               # → empty (S693); the std version is replaced (§9)
 # G-RD-DOC-CONTENT (pairs of file and term; counts the pairs not found; each P1 task counts only the pairs of its own files)
 while IFS='|' read -r f t; do grep -sqF -- "$t" "$f" || echo "$f: $t"; done <<'EOF' | wc -l   # → 0
 cli/README.md|`-k`
@@ -878,3 +879,4 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 - **R3. Sharing the same `main` and the same working tree with other work**: as of 2026-11-01, `stdlib/`, `tests/golden/` and `spec/` have uncommitted changes from other work (§3.7). `ozen` is built from this working tree, so the example output may be affected by those changes. P0-2 confirms they are cleared, and if not, asks the user. Look at `git log` and `git status` at the start of each phase and before commits. `G-RD-SCOPE` fails when other work's commits enter the range, so when it fails, check whether the cause is our own change before reporting to the user.
 - **R4. Links to README sections are used elsewhere**: links pointing to the old README's headings (such as `#bundles`) may exist outside the repository. There are none inside (`git grep 'README.md#'` gives 0 hits, 2026-11-01). Outside links cannot be checked, but the repository was published recently, so the impact is expected to be small.
 - **R5. Goals that rely on the GitHub API**: `G-RD-GFM` and `G-RD-GH-READMES` need `gh` authentication and the network. When they are unavailable, treat the goal as failed and report the reason (do not treat it as passed).
+- The std version in the old-README comparison (2026-12-02): the record plan raised the version to 0.2.0 (its D154), so the `bundle` example of `cli/README.md` now prints `std: "0.2.0"` and the comparison with the old README failed on that line only. The comparison of `G-RD-DOC-EXAMPLES` now replaces the `std` version on both sides; the example itself still runs against the built `ozen`

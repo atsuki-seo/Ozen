@@ -596,6 +596,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/check-translation.py`, `scripts/test-check-translation.sh`, `plans/ozen-dev-setup.md` | `--head`, through which `G-DS-TRANSLATION` reads `ds-end` (§9) |
 | `scripts/empty-parens-exceptions.txt` | `servings-missing`, which keeps `recipe rice()` on purpose (§9) |
 | `renderers/test/inputs/record.ozen` | the input of the record renderer tests (P5-2) |
+| `plans/ozen-readme-compact.md` | the std version in the comparison of `G-RD-DOC-EXAMPLES` (§9) |
 
 ---
 
@@ -620,7 +621,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-GOLDEN` | the record goldens pass | `golden: <n> passed, 0 failed, 0 timed out` with n at least the number of `cgolden/record/` names in §5.3 |
 | `G-RC-GOLDEN-SAME` | S1213 | 0 test files of `mixture-end` changed or removed (goldens with their inputs, CLI cases, renderer tests); the one exception has 0 deleted lines when commas at line ends are ignored |
 | `G-RC-STD-SAME` | S1214 | empty diff; 0 changed lines in `stdlib/package.ozen` other than `version` |
-| `G-RC-CLI` | the `record-*` CLI cases pass | `cli: 5 cases, 0 failed` |
+| `G-RC-CLI` | the `record-*` CLI cases pass | `cli: 6 cases, 0 failed` |
 | `G-RC-REND` | the renderer tests of §5.2 pass | `# fail 0` |
 | `G-RC-DIAG` | S1189–S1192 | the 12 new lines after `TYP026` equal the expected list (code, category, name, severity, in the order of S1189); 0 deleted lines; `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-TYPE-SEVERITY-TABLE` exit 0; 12 `ARG_KINDS` entries |
 | `G-RC-ORIGINS` | S1184, S1186, S1187 | `record-origins: <n> outputs, 0 problems, 0 enumeration values unseen` with n at least 20; the schema's enumerations equal §4.14 (empty output); self-test ends with `0 failed` |
@@ -1379,6 +1380,8 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1215, Data completeness, `G-RC-NO-THIRD-PARTY` (P6-3, 2026-12-02). A test recipe was named after a recipe of the trial: the goal failed. Restored: pass
 - Mutation check: S1216, Docs match, `G-RC-VERSION` (P6-3, 2026-12-02). Only `VERSION` was raised: the goal failed. Restored: pass
 - Coverage audit: 23 findings, 18 taken (P6-3, 2026-12-02). An independent subagent read §1, §4, §8, the coverage table and the test sources. Taken: new goldens `until-vague-record`, `default-ranged`, `default-time-with-until-record`, `marks-off-record`, `until-no-time-off-record`, `plate-supplied`, `supplied-position`, `position-location-json`, `not-recorded-json`, `unstated-place-tool`, `origin-duration-takes`, `supplied-amount-range`; `position-other-source-coverage` rewritten so the other source is the only position; `cli/record-switch-same` (slots equal with and without the switch) and the SARIF rules in `cli/record-emit`; a vague size and heat in the renderer input; `TYP025` for other annotations in `record-diag-text`; a sentence on intermediate quantities in `reference/language.md` (S1182); S1140 and S1208 reworded to match S1183 and `G-RC-SYNTAX-LIST`; and S1230 implemented as written: the earlier audit kept diagnostics once per evaluation, so `REC004` now counts the evaluations of a statement (`repeat 2` gives two), replacing the P3-3 note that it gave one. Not taken, with reasons at the end of §5.3: five. §8 has no item that a command can decide
+- Final gate fixes (P6-4, 2026-12-02): three goals failed at the first run of the final gate. `G-RD-DOC-EXAMPLES`: the `bundle` example of `cli/README.md` prints the std version, so 0.2.0 changed it; D154 said the bump changes no expectation and missed this example. The example now shows 0.2.0, and the goal's comparison with the old README replaces the std version on both sides (recorded in the README plan's §9). `G-RD-FACTS`: the line `ozen debug ast|modules|...|options` of `cli/README.md` is a fact the README plan keeps word for word; P5-3 had added `record` to it, so it is restored and `ozen debug record|annotations [FILE]` is a line of its own. `G-RC-CLI`: the audit added `cli/record-switch-same`, so the goal and §5.1 expect 6 cases. `G-RC-SELFTESTS` fails only through `G-REPO-SELFTESTS`, whose 18 failures are the missing Python modules and platforms of P0-2 (the two record self-tests pass); it is read from CI
+- Not done, to hand over (P6-4, 2026-12-02): `scripts/bump-version.sh` does not rewrite the std version in the `bundle` example of `cli/README.md`, so the next bump fails `G-RD-DOC-EXAMPLES` again until the example is edited by hand
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh

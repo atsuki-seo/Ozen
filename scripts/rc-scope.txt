@@ -36,3 +36,4 @@ scripts/(test-)?check-record-(origins|annotations)\.(py|sh)
 scripts/(test-)?check-translation\.(py|sh)
 scripts/empty-parens-exceptions\.txt
 renderers/test/inputs/record\.ozen
+plans/ozen-readme-compact\.md
