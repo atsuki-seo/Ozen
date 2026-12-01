@@ -1144,6 +1144,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1099, No-effect condition, `cgolden/record/vague-amount-quiet` (P1-4, 2026-12-01). `TYP003` was kept with the checks on: the golden failed. Restored: pass
 - Mutation check: S1100, Boundary, `cgolden/record/vague-amount-strict` (P1-4, 2026-12-01). `--strict` brought `TYP003` back with the checks on: the golden failed. Restored: pass
 - Mutation check: S1101, Fixed premise, `G-RC-GOLDEN-SAME` (P1-4, 2026-12-01). `TYP003` was dropped in every mode: the existing golden `dim/any-amount-warn` failed (`G-CORE-GOLDEN`), and `G-RC-GOLDEN-SAME` keeps its expectation from being changed. Restored: pass
+- `G-REPO-RED-FIRST` after P1-4 (P1-4, 2026-12-01): `vague-argument-off` in `9084edd` passes before its implementation because it pins the output with the checks off. It is in `scripts/red-first-exceptions.txt` with the mutations that make it fail (S1097, S1098)
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
