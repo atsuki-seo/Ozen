@@ -1197,6 +1197,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1117, No-effect condition, `cgolden/record/cue-not-marked` (P2-3, 2026-12-01). Any enum value was a cue: the golden failed. Restored: pass
 - Mutation check: S1118, Boundary, `cgolden/record/cue-added-off` (P2-3, 2026-12-01). Only standard cues needed a time: the golden failed. Restored: pass
 - Mutation check: S1119, Data completeness, `cgolden/record/cue-json` (P2-3, 2026-12-01). The cue was printed as an axis: the golden failed. Restored: pass
+- `G-REPO-RED-FIRST` after P2-3 (2026-12-01): `985aaab` holds `cue-not-marked`, which passes before its implementation (an enum value was already `TYP023`). It is in `scripts/red-first-exceptions.txt` with the mutation that makes it fail (S1117)
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
