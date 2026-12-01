@@ -227,6 +227,7 @@ recipe salad(servings: 2) {
 | REC004 | `positionMissing` | <arg1> has no position in the source; write @source, or @supplied when the source does not have it |
 | REC005 | `sourceMissing` | <arg1> has no source or no declared lines; write @source with the source and @lines on the header |
 | REC006 | `unknownPosition` | <arg1> line <arg2> is outside the <arg3> lines that @lines declares |
+| NAM022 | `unknownAnnotation` | @<arg1> is neither a built-in annotation nor a definition |
 
 ## Work loop
 

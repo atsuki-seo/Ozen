@@ -122,3 +122,4 @@ SCH:durationUnknown
 REC:positionMissing
 REC:sourceMissing
 REC:unknownPosition
+NAM:unknownAnnotation

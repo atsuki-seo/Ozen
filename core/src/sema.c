@@ -11411,6 +11411,20 @@ static void check_unstated(sema *s, ozni_index file, ozni_index node, ozni_index
   }
 }
 
+static bool builtin_annotation(ozni_str name);
+
+static void check_annotation_names(sema *s, ozni_index file, ozni_index node, uint32_t depth) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_index df, dn;
+  if (n->kind == OZNI_N_Annotation && !builtin_annotation(S(s, n->text)) && !find_def(s, n->text, &df, &dn)) {
+    ozni_str arg = S(s, n->text);
+    diag_node(s, OZNI_D_NAM_unknownAnnotation, file, n, &arg, 1);
+  }
+  for (ozni_index c = n->first; depth < 256 && c != 0; c = nd(s, file, c)->next) {
+    check_annotation_names(s, file, c, depth + 1);
+  }
+}
+
 static void check_definitions(sema *s) {
   check_codes(s);
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
@@ -11420,6 +11434,9 @@ static void check_definitions(sema *s) {
     }
     s->mod = mi;
     check_unstated(s, m->file, m->root, 0, 0, false, false, 0);
+    if (record_on(s, m)) {
+      check_annotation_names(s, m->file, m->root, 0);
+    }
     for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
       ozni_node_kind k = nd(s, m->file, c)->kind;
       if (k == OZNI_N_Action || k == OZNI_N_Extend) {
@@ -11587,6 +11604,15 @@ static const char *const builtin_annotations[] = {
     "allow", "warn", "deny", "expect", "unattended", "source", "deprecated", "needs", "group", "useWithin",
     "serveWithin", "vessel", "sameVessel", "newVessel", "fixed", "info", "chilled", "frozen", "keepWarm",
     "supplied", "lines", "notRecorded", "cue"};
+
+static bool builtin_annotation(ozni_str name) {
+  for (size_t k = 0; k < sizeof builtin_annotations / sizeof builtin_annotations[0]; k++) {
+    if (name.len == strlen(builtin_annotations[k]) && memcmp(name.p, builtin_annotations[k], name.len) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
 
 void ozni_annotation_names(ozni_buf *out) {
   for (size_t k = 0; k < sizeof builtin_annotations / sizeof builtin_annotations[0]; k++) {

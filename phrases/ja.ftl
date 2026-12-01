@@ -344,6 +344,7 @@ diag-duration-unknown = { $arg1 } の時間が分からないため、この料�
 diag-position-missing = { $arg1 } に出典の位置がありません。@source を書くか、出典に無いときは @supplied を書いてください
 diag-source-missing = { $arg1 } に出典か行の宣言がありません。見出しに出典を指す @source と @lines を書いてください
 diag-unknown-position = { $arg1 } の { $arg2 } 行目は、@lines で宣言した { $arg3 } 行の外です
+diag-unknown-annotation = @{ $arg1 } は組み込みの注釈でも定義でもありません
 
 ## 文章の部品
 heading-ingredients = 材料

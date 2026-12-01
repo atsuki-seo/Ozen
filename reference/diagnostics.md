@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 124 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 125 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -748,3 +748,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: REC
 - Severity: error
 - Message: <arg1> line <arg2> is outside the <arg3> lines that @lines declares
+
+## NAM022 `unknownAnnotation`
+
+- Category: NAM
+- Severity: error
+- Message: @<arg1> is neither a built-in annotation nor a definition
