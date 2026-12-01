@@ -192,8 +192,12 @@ def read_allow(path, problems):
     return allow
 
 
-def check_file(path, base, rules, allow, problems):
-    new = open(path, encoding="utf-8").read()
+def read_new(path, head):
+    return git_show(head, path) if head else open(path, encoding="utf-8").read()
+
+
+def check_file(path, base, head, rules, allow, problems):
+    new = read_new(path, head)
     old = git_show(base, path)
     old = drop_sections(old, REMOVED_SECTIONS.get(path, []))
     before = len(problems)
@@ -249,6 +253,7 @@ def check_file(path, base, rules, allow, problems):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True)
+    ap.add_argument("--head", help="read the translated files at this revision instead of the working tree")
     ap.add_argument("--allow", default=os.path.join(HERE, "translation-allow.txt"))
     ap.add_argument("files", nargs="+")
     a = ap.parse_args()
@@ -257,8 +262,8 @@ def main():
     rules = label_rules(read_labels())
     texts = []
     for f in a.files:
-        check_file(f, a.base, rules, allow, problems)
-        texts.append(open(f, encoding="utf-8").read())
+        check_file(f, a.base, a.head, rules, allow, problems)
+        texts.append(read_new(f, a.head))
     for entry in allow:
         if not any(entry in t for t in texts):
             problems.append(f"{a.allow}: {entry!r} occurs in no file")

@@ -86,5 +86,26 @@ expect deleted-row "${good/| Column | Value |
 expect allow-without-reason "${good/Crack the eggs./Crack the eggs (卵).}" "$bad" $'卵\n'
 expect allow-unused "$good" "$bad" $'鶏\tnot used\n'
 
+head_case() {
+  local name=$1 committed=$2 want=$3 got
+  cases=$((cases + 1))
+  printf '%s\n' "$committed" > "$work/doc.md"
+  : > "$work/allow.txt"
+  git -C "$work" add doc.md
+  git -C "$work" -c user.name=t -c user.email=t@example.org commit -q --allow-empty -m "$name"
+  git -C "$work" tag "$name"
+  printf '%s\n' "${good/Crack the eggs./Crack the eggs. 卵を割る。}" > "$work/doc.md"
+  set +e
+  got=$(cd "$work" && python3 -B "$checker" --base base --head "$name" --allow allow.txt doc.md 2>/dev/null | tail -n 1)
+  set -e
+  if ! [[ $got =~ $want ]]; then
+    echo "FAIL $name: got '$got', want '$want'" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+head_case head-good "$good" "$ok"
+head_case head-bad "${good/\*\*S1\*\* /}" "$bad"
+
 echo "check-translation: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
