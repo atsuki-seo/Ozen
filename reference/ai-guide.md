@@ -224,6 +224,9 @@ recipe salad(servings: 2) {
 | REC002 | `defaultArgument` | <arg1> takes <arg2> from its definition (<arg3>); write the value, [any amount] or [unstated] |
 | REC008 | `inlineIngredient` | <arg1> is bought inside the steps; declare it in ingredients |
 | SCH012 | `durationUnknown` | the time of <arg1> is not known, so this dish has no schedule |
+| REC004 | `positionMissing` | <arg1> has no position in the source; write @source, or @supplied when the source does not have it |
+| REC005 | `sourceMissing` | <arg1> has no source or no declared lines; write @source with the source and @lines on the header |
+| REC006 | `unknownPosition` | <arg1> line <arg2> is outside the <arg3> lines that @lines declares |
 
 ## Work loop
 

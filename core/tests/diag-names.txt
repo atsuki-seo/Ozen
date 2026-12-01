@@ -119,3 +119,6 @@ REC:amountMissing
 REC:defaultArgument
 REC:inlineIngredient
 SCH:durationUnknown
+REC:positionMissing
+REC:sourceMissing
+REC:unknownPosition

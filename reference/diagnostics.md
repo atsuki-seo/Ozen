@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 121 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 124 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -730,3 +730,21 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: SCH
 - Severity: warning
 - Message: the time of <arg1> is not known, so this dish has no schedule
+
+## REC004 `positionMissing`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> has no position in the source; write @source, or @supplied when the source does not have it
+
+## REC005 `sourceMissing`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> has no source or no declared lines; write @source with the source and @lines on the header
+
+## REC006 `unknownPosition`
+
+- Category: REC
+- Severity: error
+- Message: <arg1> line <arg2> is outside the <arg3> lines that @lines declares

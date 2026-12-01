@@ -153,6 +153,9 @@ const ARG_KINDS = {
   defaultArgument: ['action'],
   inlineIngredient: ['ingredient'],
   durationUnknown: ['action'],
+  positionMissing: [],
+  sourceMissing: ['name'],
+  unknownPosition: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

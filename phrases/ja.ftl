@@ -341,6 +341,9 @@ diag-amount-missing = { $arg1 } に量がありません。量か [any amount] �
 diag-default-argument = { $arg1 } の { $arg2 } が定義の既定値（{ $arg3 }）になっています。値か [any amount] か [unstated] を書いてください
 diag-inline-ingredient = { $arg1 } を手順の中で買っています。ingredients に書いてください
 diag-duration-unknown = { $arg1 } の時間が分からないため、この料理の段取りは作りません
+diag-position-missing = { $arg1 } に出典の位置がありません。@source を書くか、出典に無いときは @supplied を書いてください
+diag-source-missing = { $arg1 } に出典か行の宣言がありません。見出しに出典を指す @source と @lines を書いてください
+diag-unknown-position = { $arg1 } の { $arg2 } 行目は、@lines で宣言した { $arg3 } 行の外です
 
 ## 文章の部品
 heading-ingredients = 材料

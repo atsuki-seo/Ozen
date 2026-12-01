@@ -330,6 +330,9 @@ diag-amount-missing = { $arg1 } has no amount; write the amount, [any amount] or
 diag-default-argument = { $arg1 } takes { $arg2 } from its definition ({ $arg3 }); write the value, [any amount] or [unstated]
 diag-inline-ingredient = { $arg1 } is bought inside the steps; declare it in ingredients
 diag-duration-unknown = the time of { $arg1 } is not known, so this dish has no schedule
+diag-position-missing = { $arg1 } has no position in the source; write @source, or @supplied when the source does not have it
+diag-source-missing = { $arg1 } has no source or no declared lines; write @source with the source and @lines on the header
+diag-unknown-position = { $arg1 } line { $arg2 } is outside the { $arg3 } lines that @lines declares
 
 ## Text parts
 heading-ingredients = Ingredients
