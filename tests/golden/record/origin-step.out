@@ -1,0 +1,30 @@
+record salad checks=on
+  source -
+  lines -
+  servings stated
+  ingredient lettuce stated
+  amount lettuce stated
+  ingredient tomato stated
+  amount tomato stated
+  ingredient potato stated
+  amount potato stated
+  step %2 tear stated
+  duration %2 definition
+  step %4 cut stated
+  argument %4 style stated
+  argument %4 size stated
+  duration %4 definition
+  step %6 mix stated
+  duration %6 definition
+  step %8 peel stated
+  duration %8 definition
+  step %9 cut stated
+  argument %9 style stated
+  argument %9 size stated
+  duration %9 definition
+  step %11 fryTwice stated
+  argument %11 time stated
+  duration %11 definition
+warning LIN005 unusedValue origin-step.ozen:14:7-14:12 args=["mixed", "Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(slice, 5 mm)>>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

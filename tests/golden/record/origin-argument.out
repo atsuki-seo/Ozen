@@ -1,0 +1,59 @@
+record eggs checks=on
+  source -
+  lines -
+  servings stated
+  ingredient first stated
+  amount first stated
+  ingredient second stated
+  amount second stated
+  ingredient third stated
+  amount third stated
+  ingredient fourth stated
+  amount fourth stated
+  ingredient fifth stated
+  amount fifth stated
+  ingredient pork stated
+  amount pork stated
+  step %2 crack stated
+  duration %2 definition
+  step %3 fry stated
+  argument %3 time stated
+  argument %3 heat stated
+  duration %3 stated
+  step %5 crack stated
+  duration %5 definition
+  step %6 fry stated
+  argument %6 time statedVague
+  argument %6 heat stated
+  duration %6 statedVague
+  step %8 crack stated
+  duration %8 definition
+  step %9 fry stated
+  argument %9 time unstated
+  argument %9 heat stated
+  duration %9 unstated
+  step %11 crack stated
+  duration %11 definition
+  step %12 fry stated
+  argument %12 time stated
+  argument %12 heat definition
+  duration %12 stated
+  step %14 crack stated
+  duration %14 definition
+  step %15 simmer stated
+  argument %15 time unstated
+  argument %15 heat stated
+  argument %15 until stated
+  duration %15 definition
+  step %17 fry stated
+  argument %17 time definition
+  argument %17 heat definition
+  duration %17 definition
+  step %19 mix stated
+  duration %19 definition
+warning LIN005 unusedValue origin-argument.ozen:4:9-4:14 args=["fried", "Pork<doneness: done, browning: light>"] via origin-argument.ozen:21:3-21:18: unused value
+warning SCH012 durationUnknown origin-argument.ozen:17:13-17:57 args=["fry"]: duration unknown
+warning SCH012 durationUnknown origin-argument.ozen:18:15-18:56 args=["fry"]: duration unknown
+error REC002 defaultArgument origin-argument.ozen:19:14-19:39 args=["fry", "heat", "medium"]: default argument
+result error errors=1 warnings=3 infos=0
+exit 1

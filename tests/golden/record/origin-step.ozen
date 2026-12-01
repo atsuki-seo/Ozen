@@ -1,0 +1,16 @@
+// args: debug record --record
+action fryTwice(x: T<shape != inShell>, time: Time) -> T<doneness: done, browning: light> {
+  steps {
+    let once = fry(x, time, heat: medium)
+    let twice = fry(once, time, heat: medium)
+  }
+}
+recipe salad(servings: 1) {
+  ingredients {
+    lettuce: 1 pcs
+    tomato: 1 pcs
+    potato: 1 pcs
+  }
+  let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
+  let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
+}

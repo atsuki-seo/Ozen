@@ -1,0 +1,14 @@
+// args: debug record --record
+recipe onions(servings: 4) {
+  ingredients {
+    first: Onion 1 pcs
+    second: Onion 1 pcs
+    third: Onion 1 pcs
+    pork: 100 g
+  }
+  let one = fry(cut(peel(first), slice, size: 3 mm), 2 min, heat: high)
+  let two = fry(cut(peel(second), slice, size: 3 mm), heat: high, until: doneness >= done)
+  let three = fry(cut(peel(third), slice, size: 3 mm), [unstated], heat: high)
+  let four = simmer(pork, heat: low, until: doneness >= done)
+  let all = mix([one, two, three, four])
+}

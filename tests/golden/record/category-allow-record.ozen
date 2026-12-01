@@ -1,0 +1,8 @@
+// args: debug record --record --allow REC
+recipe stirFry {
+  ingredients {
+    cabbage: 200 g
+    salt: Salt
+  }
+  let cooked = fry(mix([cut(cabbage, slice, size: 1 cm), salt]), 3 min)
+}

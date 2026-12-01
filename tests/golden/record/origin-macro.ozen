@@ -1,0 +1,15 @@
+// args: debug record --record
+macro fryFor(x, t, h) {
+  quote {
+    let fried = fry($x, $t, heat: $h)
+    let again = fry(fried, 1 min, heat: low)
+  }
+}
+recipe eggs(servings: 2) {
+  ingredients {
+    first: Egg 1 pcs
+    second: Egg 1 pcs
+  }
+  fryFor(crack(first), 2 min, high)
+  fryFor(crack(second), [any amount], [unstated])
+}

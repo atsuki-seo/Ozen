@@ -1,0 +1,23 @@
+// args: debug record --record
+macro gentleFry(x) {
+  quote {
+    let fried = fry($x, 1 min, heat: low)
+  }
+}
+recipe eggs(servings: 6) {
+  ingredients {
+    first: Egg 1 pcs
+    second: Egg 1 pcs
+    third: Egg 1 pcs
+    fourth: Egg 1 pcs
+    fifth: Egg 1 pcs
+    pork: 100 g
+  }
+  let one = fry(crack(first), 2 min, heat: high)
+  let two = fry(crack(second), [any amount], heat: high)
+  let three = fry(crack(third), [unstated], heat: high)
+  let four = fry(crack(fourth), 2 min)
+  let five = simmer(crack(fifth), heat: low, until: doneness >= done)
+  gentleFry(pork)
+  let all = mix([one, two, three, four, five])
+}

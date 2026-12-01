@@ -1,0 +1,15 @@
+record rice checks=on
+  source -
+  lines -
+  servings stated
+  ingredient rice stated
+  amount rice stated
+  step %2 wash stated
+  duration %2 definition
+  step %3 soak stated
+  argument %3 time stated
+  duration %3 stated
+  step %4 cookRice stated
+  duration %4 definition
+result ok errors=0 warnings=0 infos=0
+exit 0

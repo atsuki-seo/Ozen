@@ -1,0 +1,9 @@
+// args: debug record --record
+recipe dressing(servings: 1) {
+  ingredients {
+    oil: Oil 2 tbsp
+    salt: Salt 1 g
+  }
+  let mixed = mix([oil, salt])
+  let shaken = mix(mixed)
+}

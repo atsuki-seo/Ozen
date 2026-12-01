@@ -1,0 +1,12 @@
+record broth checks=on
+  source -
+  lines -
+  servings stated
+  ingredient water stated
+  amount water stated
+  step %2 simmer stated
+  argument %2 time stated
+  argument %2 heat stated
+  duration %2 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

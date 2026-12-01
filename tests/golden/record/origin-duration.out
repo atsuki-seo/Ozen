@@ -1,0 +1,54 @@
+record onions checks=on
+  source -
+  lines -
+  servings stated
+  ingredient first stated
+  amount first stated
+  ingredient second stated
+  amount second stated
+  ingredient third stated
+  amount third stated
+  ingredient pork stated
+  amount pork stated
+  step %2 peel stated
+  duration %2 definition
+  step %3 cut stated
+  argument %3 style stated
+  argument %3 size stated
+  duration %3 definition
+  step %4 fry stated
+  argument %4 time stated
+  argument %4 heat stated
+  duration %4 stated
+  step %6 peel stated
+  duration %6 definition
+  step %7 cut stated
+  argument %7 style stated
+  argument %7 size stated
+  duration %7 definition
+  step %8 fry stated
+  argument %8 time unstated
+  argument %8 heat stated
+  argument %8 until stated
+  duration %8 definition
+  step %10 peel stated
+  duration %10 definition
+  step %11 cut stated
+  argument %11 style stated
+  argument %11 size stated
+  duration %11 definition
+  step %12 fry stated
+  argument %12 time unstated
+  argument %12 heat stated
+  duration %12 unstated
+  step %14 simmer stated
+  argument %14 time unstated
+  argument %14 heat stated
+  argument %14 until stated
+  duration %14 unstated
+  step %16 mix stated
+  duration %16 definition
+warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: duration unknown
+warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0

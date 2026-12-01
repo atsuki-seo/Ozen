@@ -1,0 +1,20 @@
+record stirFry checks=on
+  source -
+  lines -
+  servings null
+  ingredient cabbage stated
+  amount cabbage stated
+  ingredient salt stated
+  amount salt null
+  step %2 cut stated
+  argument %2 style stated
+  argument %2 size stated
+  duration %2 definition
+  step %5 mix stated
+  duration %5 definition
+  step %6 fry stated
+  argument %6 time stated
+  argument %6 heat definition
+  duration %6 stated
+result ok errors=0 warnings=0 infos=0
+exit 0
