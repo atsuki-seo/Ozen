@@ -82,9 +82,9 @@ export function numberText(ph, value) {
   return number(value);
 }
 
-export function quantityText(ph, quantity, type) {
+export function quantityText(ph, quantity, type, unstated = false) {
   if (!quantity) {
-    return ph.format('amount-any');
+    return ph.format(unstated ? 'amount-unstated' : 'amount-any');
   }
   const n = numberText(ph, quantity.value);
   if (quantity.unit === 'pcs' || quantity.unit === '1') {

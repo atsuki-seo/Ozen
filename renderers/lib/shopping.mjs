@@ -32,7 +32,7 @@ export function shoppingItems(result) {
     if (prev && prev.quantity && node.quantity) {
       prev.quantity = { value: sum(prev.quantity.value, node.quantity.value), unit };
     } else if (!prev) {
-      items.set(key, { type: node.type, part: node.part, quantity: node.quantity, bought: node.kind === 'buy' });
+      items.set(key, { type: node.type, part: node.part, quantity: node.quantity, bought: node.kind === 'buy', unstated: node.unstated === true });
     }
   }
   return [...items.values()];
@@ -42,7 +42,7 @@ export function renderShopping(result, ph, opts = {}) {
   const lines = [`# ${ph.format('heading-shopping')}`];
   for (const item of shoppingItems(result)) {
     const name = foodName(ph, item, opts);
-    lines.push(`- ${ph.format('ingredient-line', { name, amount: quantityText(ph, item.quantity, item.type) })}`);
+    lines.push(`- ${ph.format('ingredient-line', { name, amount: quantityText(ph, item.quantity, item.type, item.unstated) })}`);
   }
   return `${lines.join('\n')}\n`;
 }

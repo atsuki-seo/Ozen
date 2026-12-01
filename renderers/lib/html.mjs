@@ -31,7 +31,7 @@ export function dishSections(result, ph, opts = {}) {
     const node = ing.node !== null ? nodes.get(ing.node) : null;
     const food = node ?? ing;
     const name = food.type ? foodName(ph, { type: food.type, part: food.part }, opts) : ing.label;
-    return ph.format('ingredient-line', { name, amount: quantityText(ph, food.quantity ?? null, food.type) });
+    return ph.format('ingredient-line', { name, amount: quantityText(ph, food.quantity ?? null, food.type, food.unstated === true) });
   });
   out.push(`<section class="ingredients"><h2>${escapeXml(ph.format('heading-ingredients'))}</h2>${list(ingredients)}</section>`);
   out.push(`<section class="steps"><h2>${escapeXml(ph.format('heading-steps'))}</h2>${list(steps(ph, defs, dish, opts).map((s) => s.text), 'ol')}</section>`);
@@ -61,7 +61,7 @@ export function dishSections(result, ph, opts = {}) {
     out.push(`<section class="gantt"><h2>${escapeXml(ph.format('heading-gantt'))}</h2>${renderGantt(ph, sched)}</section>`);
   }
   const shopping = shoppingItems(result).map((item) =>
-    ph.format('ingredient-line', { name: foodName(ph, item, opts), amount: quantityText(ph, item.quantity, item.type) }));
+    ph.format('ingredient-line', { name: foodName(ph, item, opts), amount: quantityText(ph, item.quantity, item.type, item.unstated) }));
   out.push(`<section class="shopping"><h2>${escapeXml(ph.format('heading-shopping'))}</h2>${list(shopping)}</section>`);
   const unit = sched ? (id) => unitName(ph, sched, id) : undefined;
   const notes = (result.diagnostics || []).map((d) => diagText(ph, d, { ...opts, unit }));

@@ -19,7 +19,8 @@ export function clock(t) {
 
 export function entrySchedule(result) {
   const list = result.schedules || [];
-  return (list.find((s) => s.name === result.entry) ?? list[list.length - 1])?.schedule ?? null;
+  const name = result.entry ?? (result.ir || [])[(result.ir || []).length - 1]?.name;
+  return (name !== undefined ? list.find((s) => s.name === name) : list[list.length - 1])?.schedule ?? null;
 }
 
 export function unitName(ph, sched, id) {
@@ -113,6 +114,9 @@ export function renderSchedule(result, ph, opts = {}) {
   const nodes = new Map(dish.nodes.map((n) => [n.id, n]));
   const lines = [`# ${ph.format('schedule-title', { dish: dishTitle(ph, dish.name) })}`];
   if (!sched) {
+    for (const d of (result.diagnostics || []).filter((x) => x.name === 'durationUnknown')) {
+      lines.push('', diagText(ph, d, opts));
+    }
     return `${lines.join('\n')}\n`;
   }
   const prepBefore = opts.prepBefore ?? 1800;

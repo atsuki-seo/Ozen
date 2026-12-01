@@ -3,6 +3,22 @@ import { keyFor } from './phrases.mjs';
 import { foodName, quantityText, durationText, joinList, kindOf, words } from './names.mjs';
 
 const STRUCTURAL = new Set(['combine']);
+const OMIT = '\u0001';
+const OMIT_EN = /\s*(?:over\s+\u0001\s+heat|(?:for|at|into|in)\s+\u0001|\(\u0001\))/g;
+const OMIT_JA = /\u0001(?:で|の)?/g;
+
+function withTimeNote(ph, node, text) {
+  const unstated = Array.isArray(node.unstated) && node.unstated.includes('time');
+  return unstated ? ph.format('step-with-notes', { text, notes: ph.format('time-unstated') }) : text;
+}
+
+export function dropOmitted(ph, text) {
+  if (!text.includes(OMIT)) {
+    return text;
+  }
+  const out = ph.lang === 'ja' ? text.replace(OMIT_JA, '').replace(/（）/g, '') : text.replace(OMIT_EN, '');
+  return out.replaceAll(OMIT, '').replace(/ {2,}/g, ' ');
+}
 
 export function entryIr(result) {
   return result.ir.find((d) => d.name === result.entry) ?? result.ir[result.ir.length - 1];
@@ -63,6 +79,12 @@ function stepValues(ph, defs, nodes, node, opts) {
     values[arg.name] = argValue(ph, arg);
     shown.push(values[arg.name]);
   }
+  for (const name of [...(Array.isArray(node.unstated) ? node.unstated : []), ...(node.vague || [])]) {
+    values[name] = OMIT;
+  }
+  if (node.timeUnknown && values.time === undefined) {
+    values.time = OMIT;
+  }
   return { values, mechanical: `${node.label}(${shown.join(', ')})` };
 }
 
@@ -92,7 +114,7 @@ export function stepText(ph, defs, nodes, node, opts) {
   }
   const { values, mechanical } = stepValues(ph, defs, nodes, node, opts);
   const until = node.until ? untilText(ph, nodes, node, values, opts) : null;
-  return until ?? ph.format(keyFor('action', node.label), values, mechanical);
+  return withTimeNote(ph, node, dropOmitted(ph, until ?? ph.format(keyFor('action', node.label), values, mechanical)));
 }
 
 function rangeText(range) {
@@ -107,14 +129,16 @@ function untilText(ph, nodes, node, values, opts, single = false) {
   }
   if (node.until.cue) {
     const cue = ph.format(keyFor('until-cue', node.until.cue), {}, words(node.until.cue));
-    return ph.format('step-until-cue', { x: values.x, cue, act, time: durationText(ph, rangeText(node.time)) });
+    const cueArgs = { x: values.x, cue, act, time: node.time ? durationText(ph, rangeText(node.time)) : '' };
+    return ph.format(node.time ? 'step-until-cue' : 'step-until-cue-untimed', cueArgs);
   }
   const input = node.inputs.length > 0 ? nodes.get(node.inputs[0].node) : null;
   const mixed = !single && input && input.kind === 'op' && STRUCTURAL.has(input.label);
   const subject = node.until.food ? foodName(ph, { type: node.until.food }, opts) : values.x;
   const stage = ph.format(keyFor(`until-${node.until.axis}`, node.until.value), {}, words(node.until.value));
-  const args = { x: values.x, subject, stage, act, time: durationText(ph, rangeText(node.time)) };
-  return ph.format(mixed ? 'step-until-mixed' : 'step-until', args);
+  const args = { x: values.x, subject, stage, act, time: node.time ? durationText(ph, rangeText(node.time)) : '' };
+  const key = mixed ? 'step-until-mixed' : 'step-until';
+  return ph.format(node.time ? key : `${key}-untimed`, args);
 }
 
 function reaches(nodes, id, target) {
@@ -144,9 +168,9 @@ function continuedText(ph, defs, nodes, head, numberOf, opts) {
   }
   const { values, mechanical } = stepValues(ph, defs, nodes, head, opts);
   const plain = { ...values, x: ph.format('continued-object') };
-  const full = (head.until ? untilText(ph, nodes, head, plain, opts, true) : null) ??
-    ph.format(keyFor('action', head.label), plain, mechanical);
-  const next = head.until ? full : ph.formatAttr(keyFor('action', head.label), 'next', values) ?? full;
+  const full = dropOmitted(ph, (head.until ? untilText(ph, nodes, head, plain, opts, true) : null) ??
+    ph.format(keyFor('action', head.label), plain, mechanical));
+  const next = head.until ? full : dropOmitted(ph, ph.formatAttr(keyFor('action', head.label), 'next', values) ?? full);
   if (items.length === 0) {
     return ph.format('step-as-is', { next, full });
   }
@@ -158,7 +182,8 @@ function nextText(ph, defs, nodes, node, opts) {
     return null;
   }
   const { values } = stepValues(ph, defs, nodes, node, opts);
-  return ph.formatAttr(keyFor('action', node.label), 'next', values);
+  const text = ph.formatAttr(keyFor('action', node.label), 'next', values);
+  return text === null ? null : withTimeNote(ph, node, dropOmitted(ph, text));
 }
 
 export function steps(ph, defs, dish, opts = {}) {
@@ -202,7 +227,8 @@ export function steps(ph, defs, dish, opts = {}) {
     const chain = merged.get(n.id) ?? [n];
     let text = stepText(ph, defs, nodes, chain[0], opts);
     if (chain.length > 1) {
-      text = ph.formatAttr(keyFor('action', chain[0].label), 'cont', stepValues(ph, defs, nodes, chain[0], opts).values) ?? text;
+      const cont = ph.formatAttr(keyFor('action', chain[0].label), 'cont', stepValues(ph, defs, nodes, chain[0], opts).values);
+      text = cont === null ? text : withTimeNote(ph, chain[0], dropOmitted(ph, cont));
     }
     for (const b of chain.slice(1)) {
       text = ph.format('steps-joined', { first: text, then: nextText(ph, defs, nodes, b, opts) });
@@ -242,7 +268,7 @@ export function renderRecipe(result, ph, opts = {}) {
     const node = ing.node !== null ? nodes.get(ing.node) : null;
     const food = node ?? ing;
     const name = food.type ? foodName(ph, { type: food.type, part: food.part }, opts) : ing.label;
-    const amount = quantityText(ph, food.quantity ?? null, food.type);
+    const amount = quantityText(ph, food.quantity ?? null, food.type, food.unstated === true);
     lines.push(`- ${ph.format('ingredient-line', { name, amount })}`);
     listed.add(ing.node);
   }
