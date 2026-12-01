@@ -11082,7 +11082,7 @@ static void json_not_recorded(sema *s, ozni_buf *b, ozni_index file, ozni_index 
   for (ozni_index a = nd(s, file, ann)->first; a != 0; a = nd(s, file, a)->next) {
     const ozni_node *an = nd(s, file, a);
     if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "kind") && an->first != 0 &&
-        nd(s, file, an->first)->kind == OZNI_N_Name) {
+        nd(s, file, an->first)->kind == OZNI_N_Name && not_recorded_kind(S(s, nd(s, file, an->first)->text)) >= 0) {
       kind = nd(s, file, an->first)->text;
     } else if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "reason") && an->first != 0) {
       reason = an->first;
