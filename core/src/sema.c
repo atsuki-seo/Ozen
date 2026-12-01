@@ -146,6 +146,12 @@ typedef struct rslot {
   ozni_index src;
 } rslot;
 
+typedef struct stmt_count {
+  ozni_index file;
+  ozni_index node;
+  uint32_t n;
+} stmt_count;
+
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
@@ -200,6 +206,7 @@ typedef struct sema {
   ozni_table *rslots;
   ozni_index stmt_file;
   ozni_index stmt_node;
+  ozni_table *stmt_counts;
   ozni_ir *ir_keep;
   ozni_ir ir;
   ozni_index ir_base;
@@ -6267,6 +6274,33 @@ static void use_within(sema *s, ozni_index holder, ozni_index name, const value 
   }
 }
 
+static void count_statement(sema *s, ozni_index file, ozni_index node) {
+  if (s->stmt_counts == nullptr || !s->rec_dish) {
+    return;
+  }
+  for (ozni_index k = 0; k < ozni_table_count(s->stmt_counts); k++) {
+    stmt_count *c = ozni_table_at(s->stmt_counts, k);
+    if (c->file == file && c->node == node) {
+      c->n++;
+      return;
+    }
+  }
+  stmt_count c = {file, node, 1};
+  if (!ozni_table_push(s->stmt_counts, &c, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static uint32_t statement_count(const sema *s, ozni_index file, ozni_index node) {
+  for (ozni_index k = 0; s->stmt_counts != nullptr && k < ozni_table_count(s->stmt_counts); k++) {
+    const stmt_count *c = ozni_table_get(s->stmt_counts, k);
+    if (c->file == file && c->node == node) {
+      return c->n;
+    }
+  }
+  return 1;
+}
+
 static void eval_block(sema *s, ozni_index block, bool top) {
   const ozni_node *bn = nd(s, s->file, block);
   if (!enter(s, s->file, bn) || !tick(s, s->file, bn)) {
@@ -6279,6 +6313,7 @@ static void eval_block(sema *s, ozni_index block, bool top) {
     if (s->frame == nullptr && s->cframe == nullptr && s->make_depth == 0) {
       s->stmt_file = s->file;
       s->stmt_node = st;
+      count_statement(s, s->file, st);
     }
     if (n->kind == OZNI_N_Ingredients) {
       if (tick(s, s->file, n)) {
@@ -10677,7 +10712,9 @@ static void missing_positions(sema *s, ozni_index file, ozni_index node, bool st
   } else if (statement && n->kind != OZNI_N_Plate && !positioned && first_step_label(s, file, node) != 0 &&
              !supplied_as(s, file, node, ST_STEP, SK_IMPLIED, SK_OTHER)) {
     ozni_str arg = S(s, first_step_label(s, file, node));
-    diag_node(s, OZNI_D_REC_positionMissing, file, n, &arg, 1);
+    for (uint32_t k = statement_count(s, file, node); k > 0; k--) {
+      diag_node(s, OZNI_D_REC_positionMissing, file, n, &arg, 1);
+    }
   }
   for (ozni_index c = n->first; depth < 64 && c != 0; c = nd(s, file, c)->next) {
     if (nd(s, file, c)->kind != OZNI_N_Annotation) {
@@ -11248,6 +11285,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->branch_last = 0;
   s->ir_base = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
   s->rec_dish = n->kind == OZNI_N_Recipe;
+  if (s->stmt_counts != nullptr) {
+    ozni_table_truncate(s->stmt_counts, 0);
+  }
   if (s->rslots != nullptr) {
     ozni_table_truncate(s->rslots, 0);
     rslot_add(s, (rslot){RS_SERVINGS, servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
@@ -11870,7 +11910,8 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     return false;
   }
   s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
-  if (s.rslots == nullptr) {
+  s.stmt_counts = ozni_table_new(pr->c->arena, sizeof(stmt_count));
+  if (s.rslots == nullptr || s.stmt_counts == nullptr) {
     return false;
   }
   if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr ||
