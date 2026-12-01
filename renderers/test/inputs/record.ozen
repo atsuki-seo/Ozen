@@ -8,6 +8,8 @@ recipe notes(servings: 1) {
     rice: 150 g
     potato: 1 pcs
     milk: 200 ml
+    carrot: 1 pcs
+    beef: 100 g
   }
   let fried = fry(crack(egg), [unstated], heat: high)
   let sliced = cut(peel(onion), slice, size: [unstated])
@@ -16,6 +18,8 @@ recipe notes(servings: 1) {
   let glossy = fry(wash(rice), heat: medium, until: translucent)
   let mashed = simmer(cut(peel(potato), dice, size: 1 cm), heat: low, until: sticky)
   let warmed = simmer(milk, heat: low, until: [any amount])
+  let diced = cut(peel(carrot), dice, size: [any amount])
+  let seared = fry(beef, 2 min, heat: [any amount])
 }
 recipe stock(servings: 1) {
   ingredients {

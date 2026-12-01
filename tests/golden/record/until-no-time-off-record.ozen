@@ -1,0 +1,11 @@
+// args: debug record
+recipe stewedPork(servings: 2) {
+  ingredients {
+    pork: 200 g
+    onion: 1 pcs
+  }
+  let sliced = cut(pork, slice, size: 3 mm)
+  let stewed = simmer(sliced, heat: low, until: doneness >= done)
+  let browned = fry(cut(peel(onion), slice, size: 2 mm), heat: medium, until: translucent)
+  let dish = mix([stewed, browned])
+}

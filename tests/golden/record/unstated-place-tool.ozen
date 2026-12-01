@@ -1,0 +1,8 @@
+// args: check --record
+action warmIn(x: T, pot: Pot, time: Time) -> T<doneness: done> {
+  uses HeatSource<stovetop> for 1 min
+}
+recipe broth(servings: 1) {
+  ingredients { water: 200 ml }
+  let warmed = warmIn(water, [unstated], 1 min)
+}

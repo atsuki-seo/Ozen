@@ -1,0 +1,34 @@
+record stewedPork checks=off
+  source -
+  lines -
+  servings stated
+  ingredient pork stated
+  amount pork stated
+  ingredient onion stated
+  amount onion stated
+  step %2 cut stated
+  argument %2 style stated
+  argument %2 size stated
+  duration %2 definition
+  step %3 simmer stated
+  argument %3 time unstated
+  argument %3 heat stated
+  argument %3 until stated
+  duration %3 unstated
+  step %5 peel stated
+  duration %5 definition
+  step %6 cut stated
+  argument %6 style stated
+  argument %6 size stated
+  duration %6 definition
+  step %7 fry stated
+  argument %7 time unstated
+  argument %7 heat stated
+  argument %7 until stated
+  duration %7 unstated
+  step %9 mix stated
+  duration %9 definition
+error TYP022 untilTime until-no-time-off-record.ozen:8:49-8:65 args=["simmer", "doneness >= done"]: until time
+error TYP022 untilTime until-no-time-off-record.ozen:9:79-9:90 args=["fry", "translucent"]: until time
+result error errors=2 warnings=0 infos=0
+exit 1

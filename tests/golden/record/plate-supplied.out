@@ -1,0 +1,14 @@
+record salad checks=on
+  source homeNotes
+  lines heading=1 ingredient=1 step=1 note=0
+  servings stated at heading:1
+  ingredient lettuce stated at ingredient:1
+  amount lettuce stated at ingredient:1
+  step %2 tear stated at step:1
+  duration %2 definition
+  step %3 plate supplied kind=other reason="the source does not say how to serve"
+  coverage heading 1 referred refs=1
+  coverage ingredient 1 referred refs=1
+  coverage step 1 referred refs=1
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,11 @@
+record tea checks=off
+  source -
+  lines -
+  servings stated
+  ingredient water stated
+  amount water stated
+  step %2 steep stated
+  argument %2 cups stated
+  duration %2 definition
+result ok errors=0 warnings=0 infos=0
+exit 0

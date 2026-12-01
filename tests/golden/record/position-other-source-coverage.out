@@ -4,12 +4,13 @@ record broth checks=on
   servings stated at heading:1
   ingredient water stated at ingredient:1
   amount water stated at ingredient:1
-  step %2 simmer stated at step:1,otherNotes.step:9
-  argument %2 time stated at step:1,otherNotes.step:9
-  argument %2 heat stated at step:1,otherNotes.step:9
+  step %2 simmer stated at otherNotes.step:1
+  argument %2 time stated at otherNotes.step:1
+  argument %2 heat stated at otherNotes.step:1
   duration %2 stated
   coverage heading 1 referred refs=1
   coverage ingredient 1 referred refs=1
-  coverage step 1 referred refs=1
-result ok errors=0 warnings=0 infos=0
-exit 0
+  coverage step 1 uncovered refs=0
+error REC007 uncoveredLine position-other-source-coverage.ozen:8:8-8:13 args=["step", "1"]: uncovered line
+result error errors=1 warnings=0 infos=0
+exit 1

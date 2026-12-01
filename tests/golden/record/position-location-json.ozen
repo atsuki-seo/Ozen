@@ -1,0 +1,5 @@
+// args: check --format json --emit record
+recipe broth(servings: 1) @lines(ingredient: 1, step: 1) {
+  ingredients { water: 200 ml @source(location: "top of page 3") }
+  let warmed = simmer(water, 5 min, heat: low) @source(step: 1, location: "under the photo")
+}

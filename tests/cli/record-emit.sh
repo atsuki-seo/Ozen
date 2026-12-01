@@ -22,3 +22,5 @@ want "$keys" "False" "record without --emit record"
 plain=$("$ozen" check --record --format sarif meal.ozen)
 emitted=$("$ozen" check --record --format sarif --emit record meal.ozen)
 want "$emitted" "$plain" "sarif with --emit record"
+rules=$(python3 -c 'import json,sys; print(" ".join(r["id"] for r in json.load(sys.stdin)["runs"][0]["tool"]["driver"]["rules"]))' <<< "$emitted")
+want "$rules" "REC004 REC005" "sarif rules"

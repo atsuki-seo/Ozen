@@ -1,0 +1,11 @@
+error REC004 positionMissing default-ranged.ozen:5:8-5:14 args=["servings"]: position missing
+error REC005 sourceMissing default-ranged.ozen:5:8-5:14 args=["sliced"]: source missing
+error REC004 positionMissing default-ranged.ozen:7:5-7:17 args=["onion"]: position missing
+error REC004 positionMissing default-ranged.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-ranged.ozen:10:3-10:36 args=["peel"]: position missing
+warning LIN005 unusedValue default-ranged.ozen:10:7-10:10 args=["cut", "Onion<shape: cut(slice, 3 mm)>"]: unused value
+error REC002 defaultArgument default-ranged.ozen:10:13-10:36 args=["cut", "size", "3 mm"]: default argument
+error REC004 positionMissing default-ranged.ozen:11:3-11:29 args=["warmMaybe"]: position missing
+error REC002 defaultArgument default-ranged.ozen:11:14-11:29 args=["warmMaybe", "time", "1 min"]: default argument
+result error errors=8 warnings=1 infos=0
+exit 1

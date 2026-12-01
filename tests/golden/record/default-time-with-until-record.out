@@ -1,0 +1,35 @@
+record warmed checks=on
+  source -
+  lines -
+  servings stated
+  ingredient pork stated
+  amount pork stated
+  ingredient milk stated
+  amount milk stated
+  step %2 cut stated
+  argument %2 style stated
+  argument %2 size stated
+  duration %2 definition
+  step %3 simmer stated
+  argument %3 time unstated
+  argument %3 heat stated
+  argument %3 until stated
+  duration %3 unstated
+  step %5 warmUntil stated
+  argument %5 time definition
+  argument %5 heat stated
+  argument %5 until stated
+  duration %5 definition
+  step %7 mix stated
+  duration %7 definition
+error REC004 positionMissing default-time-with-until-record.ozen:5:8-5:14 args=["servings"]: position missing
+error REC005 sourceMissing default-time-with-until-record.ozen:5:8-5:14 args=["warmed"]: source missing
+error REC004 positionMissing default-time-with-until-record.ozen:7:5-7:16 args=["pork"]: position missing
+error REC004 positionMissing default-time-with-until-record.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-time-with-until-record.ozen:10:3-10:88 args=["cut"]: position missing
+warning SCH012 durationUnknown default-time-with-until-record.ozen:10:16-10:88 args=["simmer"]: duration unknown
+error REC004 positionMissing default-time-with-until-record.ozen:11:3-11:65 args=["warmUntil"]: position missing
+error REC002 defaultArgument default-time-with-until-record.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: default argument
+error REC004 positionMissing default-time-with-until-record.ozen:12:3-12:33 args=["mix"]: position missing
+result error errors=8 warnings=1 infos=0
+exit 1

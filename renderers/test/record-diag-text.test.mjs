@@ -91,3 +91,12 @@ for (const lang of ['ja', 'en']) {
     assert.equal(new Set(texts).size, problems.length);
   });
 }
+
+test('TYP025 names the annotation that has the problem', () => {
+  const ja = new Phrases([stdPhrases()], { lang: 'ja' });
+  const en = new Phrases([stdPhrases()], { lang: 'en' });
+  const mark = (args) => ({ code: 'TYP025', name: 'recordMark', args });
+  assert.equal(diagText(ja, mark(['lines', 'part'])), '@lines が出典の知らない部分を指しています');
+  assert.equal(diagText(en, mark(['source', 'range'])), '@source has a range whose first number is larger than its second');
+  assert.equal(diagText(en, mark(['cue', 'target'])), '@cue cannot be written here');
+});

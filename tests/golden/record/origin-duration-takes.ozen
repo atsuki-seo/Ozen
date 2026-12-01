@@ -1,0 +1,9 @@
+// args: debug record
+action steep(x: T, cups: Count) -> T<doneness: done> {
+  uses Pot
+  takes cups * 1 min
+}
+recipe tea(servings: 1) {
+  ingredients { water: 200 ml }
+  let steeped = steep(water, 2)
+}

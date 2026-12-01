@@ -43,3 +43,10 @@ test('an end condition with an unknown time has no about part', () => {
   assert.match(en, /^10\. Simmer milk over low heat\.$/m);
   assert.doesNotMatch(en, /about/);
 });
+
+test('a vague size and a vague heat leave their words out', () => {
+  assert.match(recipe('ja'), /^11\. にんじんの皮をむく、角切りにする。$/m);
+  assert.match(recipe('ja'), /^12\. 牛肉を2 分炒める。$/m);
+  assert.match(recipe('en'), /^11\. Peel carrot, then cut into dice\.$/m);
+  assert.match(recipe('en'), /^12\. Fry beef for 2 min\.$/m);
+});

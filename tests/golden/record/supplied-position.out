@@ -1,0 +1,5 @@
+error REC004 positionMissing supplied-position.ozen:8:5-8:56 args=["salt"]: position missing
+error REC004 positionMissing supplied-position.ozen:9:5-9:73 args=["pepper"]: position missing
+error TYP025 recordMark supplied-position.ozen:9:24-9:73 args=["supplied", "split"]: record mark
+result error errors=3 warnings=0 infos=0
+exit 1

@@ -7,5 +7,5 @@ source otherNotes {
 }
 recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
   ingredients { water: 200 ml @source(ingredient: 1) }
-  let warmed = simmer(water, 5 min, heat: low) @source(step: 1) @source(otherNotes, step: 9)
+  let warmed = simmer(water, 5 min, heat: low) @source(otherNotes, step: 1)
 }

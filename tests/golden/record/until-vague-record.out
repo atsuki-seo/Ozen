@@ -1,0 +1,22 @@
+record stewedPork checks=on
+  source -
+  lines -
+  servings stated
+  ingredient pork stated
+  amount pork stated
+  step %2 cut stated
+  argument %2 style stated
+  argument %2 size stated
+  duration %2 definition
+  step %3 simmer stated
+  argument %3 time unstated
+  argument %3 heat stated
+  argument %3 until statedVague
+  duration %3 unstated
+error REC004 positionMissing until-vague-record.ozen:2:8-2:18 args=["servings"]: position missing
+error REC005 sourceMissing until-vague-record.ozen:2:8-2:18 args=["stewedPork"]: source missing
+error REC004 positionMissing until-vague-record.ozen:3:17-3:28 args=["pork"]: position missing
+error REC004 positionMissing until-vague-record.ozen:4:3-4:84 args=["cut"]: position missing
+warning SCH012 durationUnknown until-vague-record.ozen:4:16-4:84 args=["simmer"]: duration unknown
+result error errors=4 warnings=1 infos=0
+exit 1

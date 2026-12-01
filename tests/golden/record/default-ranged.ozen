@@ -1,0 +1,12 @@
+// args: check --record
+action warmMaybe(x: T, time: Time? = 1 min) -> T<doneness: done> {
+  uses HeatSource<stovetop>, Pot for 1 min
+}
+recipe sliced(servings: 2) {
+  ingredients {
+    onion: 1 pcs
+    milk: 200 ml
+  }
+  let cut = cut(peel(onion), slice)
+  let warm = warmMaybe(milk)
+}
