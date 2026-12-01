@@ -51,3 +51,4 @@ scripts/check-translation.py scripts/test-check-translation.sh
 scripts/bump-version.sh scripts/test-bump-version.sh
 scripts/make-release.sh scripts/test-make-release.sh
 scripts/check-release-tag.sh scripts/test-check-release-tag.sh
+scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh
