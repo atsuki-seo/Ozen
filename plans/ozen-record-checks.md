@@ -427,7 +427,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 - **S1137** A range whose first number is larger than its second, a line number below 1, and an unknown part name in `@source` are each `TYP025`.
 - **S1138** `location: "text"` on a line's `@source` is kept in the output and does not count as a position.
 - **S1139** A statement's positions belong to every action step it creates (each step of a pipe).
-- **S1140** On a recipe header, part arguments in `@source` (`@source(homeNotes, heading: 1)`) are positions of the header: they count for coverage, and the servings slot carries them when the servings are a number or a range.
+- **S1140** On a recipe header, part arguments in `@source` (`@source(homeNotes, heading: 1)`) are positions of the header: they count for coverage, and the servings slot carries them (S1183).
 - **S1141** With the record checks on, a recipe header without a default source or without `@lines` is `REC005 sourceMissing`, once per recipe, with the argument `[recipe]`.
 - **S1142** With the record checks on, an ingredient line that has no position and is not `@supplied(ingredient)` or `@supplied(other)` is `REC004 positionMissing` with the argument `[label]`.
 - **S1143** With the record checks on, a statement that creates at least one action step, has no position and is not `@supplied(impliedStep)` or `@supplied(other)` is `REC004` with the name of the first action that the statement calls.
@@ -564,7 +564,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | Grammar | rule `unstated_value`; `annotations` skips newlines before `@`; `param` accepts `unstated_value` |
 | JSON | `record` (top level); optional `unstated`, `vague`, `timeUnknown` in `ir`; `time` may be `null` |
 
-- **S1208** `reference/language.md` has a section on records that lists every row of this table except the diagnostics, and its examples pass the reference's example check.
+- **S1208** `reference/language.md` has a section on records that lists the items of every row of this table except the rows of diagnostics, phrases, grammar and built-in annotation names, and its examples pass the reference's example check.
 - **S1209** `reference/diagnostics.md` and `reference/ai-guide.md` are regenerated and contain the twelve diagnostics.
 - **S1210** `docs/concept.md` §4.1 separates unstated from vague, §4.4 describes the record annotations, continuation lines and `@cue`, and §6 describes the `record` section.
 - **S1211** `cli/README.md` describes `--record`, `debug record` and `--emit record`.
@@ -844,7 +844,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1134 | Boundary | `cgolden/record/position-range` (`3..3`, first and last line) | exclude the upper end | P3-2 |
 | S1135 | Normal | `cgolden/record/position-several` | keep the last annotation only | P3-2 |
 | S1136 | Normal | `cgolden/record/position-other-source` | use the default always | P3-2 |
-| S1225 | No-effect condition | `cgolden/record/position-other-source-coverage` (line 9 of another source, 3 declared lines: no `REC006`, `refs` 0) | count it for the default source | P4-2 |
+| S1225 | No-effect condition | `cgolden/record/position-other-source-coverage` (a statement whose only position is line 1 of another source: the default step 1 is `uncovered`, `refs` 0, `REC007`) | count it for the default source | P4-2 |
 | S1137 | Boundary | `cgolden/record/position-bad` (`3..1`, `0`, unknown part) | swap a reversed range silently | P3-2 |
 | S1138 | No-effect condition | `cgolden/record/position-location-text` | count `location` as a position | P3-2 |
 | S1139 | Normal | `cgolden/record/position-pipe` | give positions to the last step only | P3-2 |
@@ -957,6 +957,14 @@ Findings of the independent audit that were not taken, with reasons:
 - A WebAssembly test for the package field — not taken as a new test: the bridge is expected to have no code of its own for package files (to confirm in P1-2, §9); if it has, a case is added there.
 - Run the 48 trial records with `--record` and compare the diagnostics with the trial's comment marks, as a goal — not taken as a goal: the records are outside the repository and must stay there. It is noted in §9 as an optional check by hand after P4.
 - Report `REC004` once per statement inside `repeat` instead of once per evaluation — not taken: existing diagnostics repeat per evaluation, and changing that belongs to the design of diagnostics as a whole (S1230 fixes the behaviour).
+
+Findings of the P6-3 audit that were not taken, with reasons:
+
+- S1232, a schedule diagnostic that the dish would get with a 0 s schedule — not taken as a new input: `schedule_dish` returns before planning for such a dish, so every diagnostic of the schedule is skipped by one branch; the mutation that schedules the dish with 0 s changes `schedule-none-serve-within` (`ASM007` and `SCH010` come back) and `schedule-none` (`SCH009`).
+- S1088, an unstated amount left out of the shortage check — not taken: the shortage check reads only known amounts, and an unstated amount never sets one, the same branch as `[any amount]`; no standard action takes a part of an ingredient by amount, so an input would need a new action only for this.
+- S1192 and S1210, the words of `docs/concept.md` by section — not taken: `G-RC-DOCS` counts the table row of §6.1 and the words in the file; where in the file they stand is part of the reading the user does (§8).
+- S1184, the checker's skip on every `NAM001` and on allowed diagnostics — not taken: the result JSON does not say whether a `NAM001` is a source name, so the checker skips every output with one (it checks less, never more), and allowed diagnostics are not in the JSON, so `--allow REC` outputs are skipped only when another record diagnostic remains; `category-allow-record` shows their `null` origins.
+- S1226, a closed list of `TYP025` problems checked by a goal — not taken as a goal: `mark-problems` gives each problem once, the core writes the problem from fixed strings, and the renderer test now formats `TYP025` for `lines`, `source` and `cue` as well.
 
 ---
 
@@ -1370,6 +1378,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1214, Fixed premise, `G-RC-STD-SAME` (P6-3, 2026-12-02). A cue was added to `prelude.ozen`: the goal failed. Restored: pass
 - Mutation check: S1215, Data completeness, `G-RC-NO-THIRD-PARTY` (P6-3, 2026-12-02). A test recipe was named after a recipe of the trial: the goal failed. Restored: pass
 - Mutation check: S1216, Docs match, `G-RC-VERSION` (P6-3, 2026-12-02). Only `VERSION` was raised: the goal failed. Restored: pass
+- Coverage audit: 23 findings, 18 taken (P6-3, 2026-12-02). An independent subagent read §1, §4, §8, the coverage table and the test sources. Taken: new goldens `until-vague-record`, `default-ranged`, `default-time-with-until-record`, `marks-off-record`, `until-no-time-off-record`, `plate-supplied`, `supplied-position`, `position-location-json`, `not-recorded-json`, `unstated-place-tool`, `origin-duration-takes`, `supplied-amount-range`; `position-other-source-coverage` rewritten so the other source is the only position; `cli/record-switch-same` (slots equal with and without the switch) and the SARIF rules in `cli/record-emit`; a vague size and heat in the renderer input; `TYP025` for other annotations in `record-diag-text`; a sentence on intermediate quantities in `reference/language.md` (S1182); S1140 and S1208 reworded to match S1183 and `G-RC-SYNTAX-LIST`; and S1230 implemented as written: the earlier audit kept diagnostics once per evaluation, so `REC004` now counts the evaluations of a statement (`repeat 2` gives two), replacing the P3-3 note that it gave one. Not taken, with reasons at the end of §5.3: five. §8 has no item that a command can decide
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
