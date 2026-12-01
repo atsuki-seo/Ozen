@@ -378,6 +378,9 @@
 {"code":"REC001","name":"amountMissing"},
 {"code":"REC002","name":"defaultArgument"},
 {"code":"REC008","name":"inlineIngredient"},
-{"code":"SCH012","name":"durationUnknown"}
+{"code":"SCH012","name":"durationUnknown"},
+{"code":"REC004","name":"positionMissing"},
+{"code":"REC005","name":"sourceMissing"},
+{"code":"REC006","name":"unknownPosition"}
 ]}}
 exit 0

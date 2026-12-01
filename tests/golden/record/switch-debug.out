@@ -8,5 +8,9 @@ record broth checks=on
   argument %2 time stated
   argument %2 heat stated
   duration %2 stated
-result ok errors=0 warnings=0 infos=0
-exit 0
+error REC004 positionMissing switch-debug.ozen:2:8-2:13 args=["servings"]: position missing
+error REC005 sourceMissing switch-debug.ozen:2:8-2:13 args=["broth"]: source missing
+error REC004 positionMissing switch-debug.ozen:3:17-3:30 args=["water"]: position missing
+error REC004 positionMissing switch-debug.ozen:4:3-4:47 args=["simmer"]: position missing
+result error errors=4 warnings=0 infos=0
+exit 1

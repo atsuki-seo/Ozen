@@ -11,5 +11,9 @@ record rice checks=on
   duration %3 stated
   step %4 cookRice stated
   duration %4 definition
-result ok errors=0 warnings=0 infos=0
-exit 0
+error REC004 positionMissing origin-choose.ozen:2:8-2:12 args=["servings"]: position missing
+error REC005 sourceMissing origin-choose.ozen:2:8-2:12 args=["rice"]: source missing
+error REC004 positionMissing origin-choose.ozen:3:17-3:28 args=["rice"]: position missing
+error REC004 positionMissing origin-choose.ozen:4:3-4:50 args=["wash"]: position missing
+result error errors=4 warnings=0 infos=0
+exit 1

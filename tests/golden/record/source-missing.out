@@ -1,0 +1,4 @@
+error REC005 sourceMissing source-missing.ozen:5:8-5:16 args=["noSource"]: source missing
+error REC005 sourceMissing source-missing.ozen:9:8-9:15 args=["noLines"]: source missing
+result error errors=2 warnings=0 infos=0
+exit 1

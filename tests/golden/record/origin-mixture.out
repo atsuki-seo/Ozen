@@ -10,5 +10,11 @@ record dressing checks=on
   duration %4 definition
   step %5 mix stated
   duration %5 definition
-result ok errors=0 warnings=0 infos=0
-exit 0
+error REC004 positionMissing origin-mixture.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing origin-mixture.ozen:2:8-2:16 args=["dressing"]: source missing
+error REC004 positionMissing origin-mixture.ozen:4:5-4:20 args=["oil"]: position missing
+error REC004 positionMissing origin-mixture.ozen:5:5-5:19 args=["salt"]: position missing
+error REC004 positionMissing origin-mixture.ozen:7:3-7:31 args=["mix"]: position missing
+error REC004 positionMissing origin-mixture.ozen:8:3-8:26 args=["mix"]: position missing
+result error errors=6 warnings=0 infos=0
+exit 1

@@ -1,3 +1,4 @@
+error REC004 positionMissing supplied-twice.ozen:8:5-8:100 args=["salt"]: position missing
 error TYP025 recordMark supplied-twice.ozen:8:64-8:100 args=["supplied", "duplicate"]: record mark
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1

@@ -1,3 +1,7 @@
+error REC004 positionMissing cue-not-marked.ozen:3:8-3:16 args=["servings"]: position missing
+error REC005 sourceMissing cue-not-marked.ozen:3:8-3:16 args=["riceCake"]: source missing
+error REC004 positionMissing cue-not-marked.ozen:4:17-4:28 args=["rice"]: position missing
+error REC004 positionMissing cue-not-marked.ozen:5:3-5:61 args=["wash"]: position missing
 error TYP023 untilTarget cue-not-marked.ozen:5:54-5:60 args=["simmer", "sticky"]: until target
-result error errors=1 warnings=0 infos=0
+result error errors=5 warnings=0 infos=0
 exit 1

@@ -1,4 +1,11 @@
+error REC004 positionMissing default-time-with-until.ozen:5:8-5:14 args=["servings"]: position missing
+error REC005 sourceMissing default-time-with-until.ozen:5:8-5:14 args=["warmed"]: source missing
+error REC004 positionMissing default-time-with-until.ozen:7:5-7:16 args=["pork"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:10:3-10:88 args=["cut"]: position missing
 warning SCH012 durationUnknown default-time-with-until.ozen:10:16-10:88 args=["simmer"]: duration unknown
+error REC004 positionMissing default-time-with-until.ozen:11:3-11:65 args=["warmUntil"]: position missing
 error REC002 defaultArgument default-time-with-until.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: default argument
-result error errors=1 warnings=1 infos=0
+error REC004 positionMissing default-time-with-until.ozen:12:3-12:33 args=["mix"]: position missing
+result error errors=8 warnings=1 infos=0
 exit 1

@@ -2,6 +2,10 @@ recipe riceCake
   rice : Rice 300 g
   %1 = wash(rice) : Rice<prep has washed> 300 g
   %2 = warmGently(%1, until: sticky) : Rice<doneness: par, prep has washed> 300 g
+error REC004 positionMissing cue-added-steps.ozen:6:8-6:16 args=["servings"]: position missing
+error REC005 sourceMissing cue-added-steps.ozen:6:8-6:16 args=["riceCake"]: source missing
+error REC004 positionMissing cue-added-steps.ozen:7:17-7:28 args=["rice"]: position missing
+error REC004 positionMissing cue-added-steps.ozen:8:3-8:53 args=["wash"]: position missing
 warning SCH012 durationUnknown cue-added-steps.ozen:8:16-8:53 args=["warmGently"]: duration unknown
-result ok errors=0 warnings=1 infos=0
-exit 0
+result error errors=4 warnings=1 infos=0
+exit 1

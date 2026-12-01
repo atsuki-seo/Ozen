@@ -1,4 +1,8 @@
+error REC004 positionMissing default-two.ozen:5:8-5:16 args=["servings"]: position missing
+error REC005 sourceMissing default-two.ozen:5:8-5:16 args=["warmMilk"]: source missing
+error REC004 positionMissing default-two.ozen:6:17-6:29 args=["milk"]: position missing
+error REC004 positionMissing default-two.ozen:7:3-7:26 args=["warmUp"]: position missing
 error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "heat", "low"]: default argument
 error REC002 defaultArgument default-two.ozen:7:14-7:26 args=["warmUp", "time", "1 min"]: default argument
-result error errors=2 warnings=0 infos=0
+result error errors=6 warnings=0 infos=0
 exit 1

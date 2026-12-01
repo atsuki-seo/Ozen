@@ -25,6 +25,13 @@ record salad checks=on
   step %11 fryTwice stated
   argument %11 time stated
   duration %11 definition
+error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: position missing
+error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: source missing
+error REC004 positionMissing origin-step.ozen:10:5-10:19 args=["lettuce"]: position missing
+error REC004 positionMissing origin-step.ozen:11:5-11:18 args=["tomato"]: position missing
+error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: position missing
+error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: position missing
 warning LIN005 unusedValue origin-step.ozen:14:7-14:12 args=["mixed", "Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(slice, 5 mm)>>"]: unused value
-result ok errors=0 warnings=1 infos=0
-exit 0
+error REC004 positionMissing origin-step.ozen:15:3-15:68 args=["peel"]: position missing
+result error errors=7 warnings=1 infos=0
+exit 1

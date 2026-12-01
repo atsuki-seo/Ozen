@@ -1,0 +1,9 @@
+warning LIN005 unusedValue position-nested-blocks.ozen:13:5-13:23 args=["rest(water, 1 min)", "Water"]: unused value
+error REC004 positionMissing position-nested-blocks.ozen:13:5-13:23 args=["rest"]: position missing
+error REC004 positionMissing position-nested-blocks.ozen:16:5-16:33 args=["cut"]: position missing
+error REC004 positionMissing position-nested-blocks.ozen:19:5-19:22 args=["rest"]: position missing
+error LIN001 doubleUse position-nested-blocks.ozen:19:10-19:14 args=["milk"]: double use
+warning LIN005 unusedValue position-nested-blocks.ozen:23:7-23:25 args=["rest(dashi, 1 min)", "Dashi"]: unused value
+error REC004 positionMissing position-nested-blocks.ozen:23:7-23:25 args=["rest"]: position missing
+result error errors=5 warnings=2 infos=0
+exit 1

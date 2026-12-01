@@ -1,3 +1,7 @@
+error REC004 positionMissing default-food.ozen:5:8-5:13 args=["servings"]: position missing
+error REC005 sourceMissing default-food.ozen:5:8-5:13 args=["salad"]: source missing
+error REC004 positionMissing default-food.ozen:6:17-6:31 args=["lettuce"]: position missing
+error REC004 positionMissing default-food.ozen:7:3-7:38 args=["tear"]: position missing
 error REC002 defaultArgument default-food.ozen:7:16-7:38 args=["plateUp", "time", "1 min"]: default argument
-result error errors=1 warnings=0 infos=0
+result error errors=5 warnings=0 infos=0
 exit 1

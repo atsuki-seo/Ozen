@@ -1,3 +1,14 @@
+error REC004 positionMissing default-written.ozen:2:8-2:12 args=["servings"]: position missing
+error REC005 sourceMissing default-written.ozen:2:8-2:12 args=["eggs"]: source missing
+error REC004 positionMissing default-written.ozen:4:5-4:21 args=["first"]: position missing
+error REC004 positionMissing default-written.ozen:5:5-5:22 args=["second"]: position missing
+error REC004 positionMissing default-written.ozen:6:5-6:21 args=["third"]: position missing
+error REC004 positionMissing default-written.ozen:7:5-7:22 args=["fourth"]: position missing
+error REC004 positionMissing default-written.ozen:9:3-9:51 args=["crack"]: position missing
+error REC004 positionMissing default-written.ozen:10:3-10:58 args=["crack"]: position missing
+error REC004 positionMissing default-written.ozen:11:3-11:57 args=["crack"]: position missing
+error REC004 positionMissing default-written.ozen:12:3-12:39 args=["crack"]: position missing
 error REC002 defaultArgument default-written.ozen:12:14-12:39 args=["fry", "heat", "medium"]: default argument
-result error errors=1 warnings=0 infos=0
+error REC004 positionMissing default-written.ozen:13:3-13:46 args=["mix"]: position missing
+result error errors=12 warnings=0 infos=0
 exit 1

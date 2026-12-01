@@ -1,5 +1,13 @@
+error REC004 positionMissing schedule-menu.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing schedule-menu.ozen:2:8-2:16 args=["friedEgg"]: source missing
+error REC004 positionMissing schedule-menu.ozen:3:17-3:27 args=["egg"]: position missing
+error REC004 positionMissing schedule-menu.ozen:4:3-4:56 args=["crack"]: position missing
 warning SCH012 durationUnknown schedule-menu.ozen:4:15-4:56 args=["fry"]: duration unknown
+error REC004 positionMissing schedule-menu.ozen:6:8-6:12 args=["servings"]: position missing
+error REC005 sourceMissing schedule-menu.ozen:6:8-6:12 args=["soup"]: source missing
+error REC004 positionMissing schedule-menu.ozen:7:17-7:30 args=["dashi"]: position missing
+error REC004 positionMissing schedule-menu.ozen:8:3-8:48 args=["simmer"]: position missing
 info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
 warning LIN005 unusedValue schedule-menu.ozen:11:7-11:10 args=["egg", "FriedEgg<doneness: done, shape: cracked>"]: unused value
-result ok errors=0 warnings=2 infos=1
-exit 0
+result error errors=8 warnings=2 infos=1
+exit 1

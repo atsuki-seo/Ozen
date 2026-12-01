@@ -1,3 +1,8 @@
+warning REC004 positionMissing category-allow-warn.ozen:2:8-2:15 args=["servings"]: position missing
+warning REC005 sourceMissing category-allow-warn.ozen:2:8-2:15 args=["stirFry"]: source missing
+warning REC004 positionMissing category-allow-warn.ozen:4:5-4:19 args=["cabbage"]: position missing
 warning REC001 amountMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: amount missing
-result ok errors=0 warnings=1 infos=0
+warning REC004 positionMissing category-allow-warn.ozen:5:5-5:15 args=["salt"]: position missing
+warning REC004 positionMissing category-allow-warn.ozen:7:3-7:84 args=["cut"]: position missing
+result ok errors=0 warnings=6 infos=0
 exit 0

@@ -1,4 +1,10 @@
+error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: source missing
+error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: position missing
+error REC004 positionMissing buy-inline.ozen:4:3-4:40 args=["wash"]: position missing
+error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: position missing
 error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
+error REC004 positionMissing buy-inline.ozen:7:5-7:44 args=["plate"]: position missing
 error REC008 inlineIngredient buy-inline.ozen:7:28-7:42 args=["Wakame"]: inline ingredient
-result error errors=2 warnings=0 infos=0
+result error errors=8 warnings=0 infos=0
 exit 1

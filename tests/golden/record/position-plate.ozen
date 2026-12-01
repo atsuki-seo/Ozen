@@ -1,0 +1,16 @@
+// args: check --record
+source homeNotes {
+  kind: "notebook"
+}
+recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 3) {
+  ingredients {
+    lettuce: 1 pcs @source(ingredient: 1)
+    tomato: 1 pcs @source(ingredient: 2)
+  }
+  let torn = tear(lettuce) @source(step: 1)
+  let sliced = cut(tomato, slice, size: 5 mm) @source(step: 2)
+  serve meal {
+    plate main { torn }
+    plate side { sliced } @source(step: 3)
+  }
+}

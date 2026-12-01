@@ -1,22 +1,37 @@
 error TYP024 unstatedPlace unstated-place.ozen:2:35-2:45: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:7:23-7:33: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:12:24-12:34: unstated place
+error REC004 positionMissing unstated-place.ozen:15:8-15:14 args=["servings"]: position missing
+error REC005 sourceMissing unstated-place.ozen:15:8-15:14 args=["dinner"]: source missing
+error REC004 positionMissing unstated-place.ozen:17:5-17:15 args=["egg"]: position missing
+error REC004 positionMissing unstated-place.ozen:18:5-18:17 args=["onion"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:19:5-19:8 args=["oil", "Oil"]: unused value
+error REC004 positionMissing unstated-place.ozen:19:5-19:36 args=["oil"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:19:14-19:24: unstated place
 warning LIN005 unusedValue unstated-place.ozen:20:5-20:10 args=["water", "Water"]: unused value
+error REC004 positionMissing unstated-place.ozen:20:5-20:15 args=["water"]: position missing
+error REC004 positionMissing unstated-place.ozen:22:3-22:62 args=["crack"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:22:7-22:14 args=["cracked", "Egg<doneness: done, shape: cracked>"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:22:37-22:47: unstated place
+error REC004 positionMissing unstated-place.ozen:23:3-23:61 args=["simmer"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:23:31-23:41: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:24:14-24:24: unstated place
+error REC004 positionMissing unstated-place.ozen:25:3-25:51 args=["fry"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:25:19-25:29: unstated place
 warning LIN005 unusedValue unstated-place.ozen:26:7-26:15 args=["sideDish", "Side<doneness: done, prep has washed>"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:26:34-26:44: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:27:10-27:20: unstated place
+error REC004 positionMissing unstated-place.ozen:28:3-28:63 args=["peel"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:28:7-28:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:28:52-28:62: unstated place
+error REC004 positionMissing unstated-place.ozen:30:5-30:30 args=["plate"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:30:18-30:28: unstated place
+error REC004 positionMissing unstated-place.ozen:33:8-33:12 args=["servings"]: position missing
+error REC005 sourceMissing unstated-place.ozen:33:8-33:12 args=["side"]: source missing
 error TYP024 unstatedPlace unstated-place.ozen:33:32-33:42: unstated place
+error REC004 positionMissing unstated-place.ozen:34:17-34:28 args=["rice"]: position missing
+error REC004 positionMissing unstated-place.ozen:35:3-35:40 args=["wash"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:38:32-38:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:41:10-41:20: unstated place
-result error errors=15 warnings=5 infos=0
+result error errors=30 warnings=5 infos=0
 exit 1

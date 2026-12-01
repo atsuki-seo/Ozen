@@ -1,4 +1,12 @@
+error REC004 positionMissing amount-missing.ozen:2:8-2:15 args=["servings"]: position missing
+error REC005 sourceMissing amount-missing.ozen:2:8-2:15 args=["stirFry"]: source missing
+error REC004 positionMissing amount-missing.ozen:4:5-4:19 args=["cabbage"]: position missing
 error REC001 amountMissing amount-missing.ozen:5:5-5:15 args=["salt"]: amount missing
+error REC004 positionMissing amount-missing.ozen:5:5-5:15 args=["salt"]: position missing
+error REC004 positionMissing amount-missing.ozen:6:5-6:32 args=["pepper"]: position missing
+error REC004 positionMissing amount-missing.ozen:7:5-7:24 args=["oil"]: position missing
 error REC001 amountMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: amount missing
-result error errors=2 warnings=0 infos=0
+error REC004 positionMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: position missing
+error REC004 positionMissing amount-missing.ozen:10:3-10:104 args=["cut"]: position missing
+result error errors=10 warnings=0 infos=0
 exit 1

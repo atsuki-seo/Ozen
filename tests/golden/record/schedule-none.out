@@ -1,3 +1,8 @@
+error REC004 positionMissing schedule-none.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing schedule-none.ozen:2:8-2:16 args=["friedEgg"]: source missing
+error REC004 positionMissing schedule-none.ozen:3:17-3:27 args=["egg"]: position missing
+error REC004 positionMissing schedule-none.ozen:4:3-4:27 args=["crack"]: position missing
+error REC004 positionMissing schedule-none.ozen:5:3-5:53 args=["fry"]: position missing
 warning SCH012 durationUnknown schedule-none.ozen:5:15-5:53 args=["fry"]: duration unknown
-result ok errors=0 warnings=1 infos=0
-exit 0
+result error errors=5 warnings=1 infos=0
+exit 1

@@ -1,4 +1,8 @@
+error REC004 positionMissing schedule-none-serve-within.ozen:5:8-5:15 args=["servings"]: position missing
+error REC005 sourceMissing schedule-none-serve-within.ozen:5:8-5:15 args=["dessert"]: source missing
+error REC004 positionMissing schedule-none-serve-within.ozen:7:5-7:26 args=["ice"]: position missing
+error REC004 positionMissing schedule-none-serve-within.ozen:9:3-9:38 args=["topIt"]: position missing
 warning SCH012 durationUnknown schedule-none-serve-within.ozen:9:16-9:38 args=["topIt"]: duration unknown
 info ASM004 unlimitedEquipment schedule-none-serve-within.ozen:11:6-11:12: unlimited equipment
-result ok errors=0 warnings=1 infos=1
-exit 0
+result error errors=4 warnings=1 infos=1
+exit 1

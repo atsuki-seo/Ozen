@@ -1,2 +1,7 @@
-result ok errors=0 warnings=0 infos=0
-exit 0
+error REC004 positionMissing category-allow-annotation.ozen:2:8-2:15 args=["servings"]: position missing
+error REC005 sourceMissing category-allow-annotation.ozen:2:8-2:15 args=["stirFry"]: source missing
+error REC004 positionMissing category-allow-annotation.ozen:4:5-4:19 args=["cabbage"]: position missing
+error REC004 positionMissing category-allow-annotation.ozen:5:5-5:15 args=["salt"]: position missing
+error REC004 positionMissing category-allow-annotation.ozen:7:3-7:84 args=["cut"]: position missing
+result error errors=5 warnings=0 infos=0
+exit 1

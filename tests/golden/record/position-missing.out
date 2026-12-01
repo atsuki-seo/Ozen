@@ -1,0 +1,4 @@
+error REC004 positionMissing position-missing.ozen:8:5-8:19 args=["salt"]: position missing
+error REC004 positionMissing position-missing.ozen:11:3-11:67 args=["simmer"]: position missing
+result error errors=2 warnings=0 infos=0
+exit 1

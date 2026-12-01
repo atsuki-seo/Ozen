@@ -1,3 +1,7 @@
+error REC004 positionMissing default-composite.ozen:8:8-8:19 args=["servings"]: position missing
+error REC005 sourceMissing default-composite.ozen:8:8-8:19 args=["crispPotato"]: source missing
+error REC004 positionMissing default-composite.ozen:9:17-9:30 args=["potato"]: position missing
+error REC004 positionMissing default-composite.ozen:10:3-10:61 args=["peel"]: position missing
 error REC002 defaultArgument default-composite.ozen:10:15-10:61 args=["fryTwice", "time", "2 min"]: default argument
-result error errors=1 warnings=0 infos=0
+result error errors=5 warnings=0 infos=0
 exit 1

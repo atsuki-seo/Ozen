@@ -28,5 +28,11 @@ record eggs checks=on
   duration %8 definition
 warning SCH012 durationUnknown origin-macro.ozen:4:17-4:38 args=["fry"] via origin-macro.ozen:14:3-14:50: duration unknown
 warning LIN005 unusedValue origin-macro.ozen:5:9-5:14 args=["again", "Egg<doneness: done, shape: cracked>"] via origin-macro.ozen:13:3-13:36: unused value
-result ok errors=0 warnings=2 infos=0
-exit 0
+error REC004 positionMissing origin-macro.ozen:8:8-8:12 args=["servings"]: position missing
+error REC005 sourceMissing origin-macro.ozen:8:8-8:12 args=["eggs"]: source missing
+error REC004 positionMissing origin-macro.ozen:10:5-10:21 args=["first"]: position missing
+error REC004 positionMissing origin-macro.ozen:11:5-11:22 args=["second"]: position missing
+error REC004 positionMissing origin-macro.ozen:13:3-13:36 args=["crack"]: position missing
+error REC004 positionMissing origin-macro.ozen:14:3-14:50 args=["crack"]: position missing
+result error errors=6 warnings=2 infos=0
+exit 1
