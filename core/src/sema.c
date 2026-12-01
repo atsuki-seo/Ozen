@@ -4502,14 +4502,38 @@ static const ozni_node *ordered_output_arg(sema *s, ozni_index afile, ozni_index
   return nullptr;
 }
 
-static bool is_cue(sema *s, ozni_index name) {
-  ozni_index ef, en;
-  if (!find_def(s, intern(s, "Cue", 3), &ef, &en) || nd(s, ef, en)->kind != OZNI_N_Enum) {
-    return false;
-  }
+static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
   for (ozni_index v = nd(s, ef, en)->first; v != 0; v = nd(s, ef, v)->next) {
     if (nd(s, ef, v)->kind == OZNI_N_Value && nd(s, ef, v)->text == name) {
       return true;
+    }
+  }
+  return false;
+}
+
+static bool cue_enum(sema *s, ozni_index ef, ozni_index en) {
+  for (ozni_index c = nd(s, ef, en)->first; c != 0; c = nd(s, ef, c)->next) {
+    if (nd(s, ef, c)->kind == OZNI_N_Annotation && str_is(S(s, nd(s, ef, c)->text), "cue")) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool is_cue(sema *s, ozni_index name) {
+  ozni_index ef, en;
+  if (find_def(s, intern(s, "Cue", 3), &ef, &en) && nd(s, ef, en)->kind == OZNI_N_Enum && enum_has(s, ef, en, name)) {
+    return true;
+  }
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    for (ozni_index d = 0; m->defs != nullptr && d < ozni_table_count(m->defs); d++) {
+      ozni_index node = def_at(s, mi, d)->node;
+      const ozni_node *dn = nd(s, m->file, node);
+      if (dn->kind == OZNI_N_Enum && cue_enum(s, m->file, node) && enum_has(s, m->file, node, name) &&
+          find_def(s, dn->text, &ef, &en) && ef == m->file && en == node) {
+        return true;
+      }
     }
   }
   return false;
