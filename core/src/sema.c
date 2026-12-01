@@ -4527,12 +4527,20 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     axis = nd(s, file, v->first)->text;
     want = nd(s, file, nd(s, file, v->first)->next)->text;
   }
+  bool record = record_on(s, mod_at(s, s->mod));
+  if (v != nullptr && (v->kind == OZNI_N_Vague || v->kind == OZNI_N_Unstated)) {
+    s->attend = true;
+    if (v->kind == OZNI_N_Vague && !timed && !record) {
+      diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
+    }
+    return;
+  }
   if (axis == 0 && v != nullptr && v->kind == OZNI_N_Name && is_cue(s, v->text)) {
     s->attend = true;
     s->until_axis = 0;
     s->until_value = v->text;
     s->until_text = v->text;
-    if (!timed) {
+    if (!timed && !record) {
       diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
     }
     return;
@@ -4602,7 +4610,9 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     return;
   }
   if (!found) {
-    diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
+    if (!record) {
+      diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
+    }
     return;
   }
   s->until_timed = true;
