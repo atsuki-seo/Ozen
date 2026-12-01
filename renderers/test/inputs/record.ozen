@@ -1,0 +1,36 @@
+enum TrialCue { sticky } @cue
+recipe notes(servings: 1) {
+  ingredients {
+    egg: 1 pcs
+    oil: Oil [unstated]
+    onion: 1 pcs
+    pork: 200 g
+    rice: 150 g
+    potato: 1 pcs
+    milk: 200 ml
+  }
+  let fried = fry(crack(egg), [unstated], heat: high)
+  let sliced = cut(peel(onion), slice, size: [unstated])
+  let browned = fry(season(sliced, with: oil), [any amount], heat: [unstated])
+  let stewed = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+  let glossy = fry(wash(rice), heat: medium, until: translucent)
+  let mashed = simmer(cut(peel(potato), dice, size: 1 cm), heat: low, until: sticky)
+  let warmed = simmer(milk, heat: low, until: [any amount])
+}
+recipe stock(servings: 1) {
+  ingredients {
+    water: 400 ml
+    salt: Salt [unstated]
+  }
+  let warmed = simmer(mix([water, salt]), [unstated], heat: low)
+}
+recipe tea(servings: 1) {
+  ingredients { water: 200 ml }
+  let boiled = boil(water, 3 min)
+  serve meal {
+    plate main { boiled }
+  }
+}
+kitchen today : Options {
+  cooks: 1
+}
