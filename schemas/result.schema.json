@@ -706,6 +706,13 @@
             }
           ]
         },
+        "vague": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
         "variants": {
           "items": {
             "additionalProperties": false,

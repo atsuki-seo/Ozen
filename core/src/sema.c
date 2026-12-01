@@ -103,6 +103,7 @@ typedef struct value {
   vkind kind;
   bool b;
   bool unstated;
+  bool vague;
   ozni_qty q;
   food *f;
   ozni_index name;
@@ -1647,6 +1648,7 @@ typedef struct ir_meta {
   ozni_index part;
   bool unstated_amount;
   uint32_t nunstated;
+  uint32_t nvague;
 } ir_meta;
 
 typedef struct decl_ing {
@@ -1681,6 +1683,7 @@ typedef struct ir_arg {
 } ir_arg;
 
 static void put_value(sema *s, ozni_buf *b, const value *v);
+static bool record_on(const sema *s, const ozni_module *m);
 
 static void meta_push(sema *s, ozni_index irn, const food *out, const value *params, const ozni_index *pnames,
                       uint32_t np) {
@@ -1722,6 +1725,14 @@ static void meta_push(sema *s, ozni_index irn, const food *out, const value *par
       s->c->oom = true;
     }
     m.nunstated += params[k].unstated ? 1 : 0;
+  }
+  bool record = record_on(s, mod_at(s, s->mod));
+  for (uint32_t k = 0; record && k < np; k++) {
+    ir_arg a = {pnames[k], 0};
+    if (params[k].vague && !ozni_table_push(s->ir_args, &a, nullptr)) {
+      s->c->oom = true;
+    }
+    m.nvague += params[k].vague ? 1 : 0;
   }
   if (!ozni_table_push(s->ir_meta, &m, nullptr)) {
     s->c->oom = true;
@@ -5561,6 +5572,9 @@ static value eval_inner(sema *s, ozni_index node) {
   if (n->kind == OZNI_N_Unstated) {
     return (value){.kind = V_UNKNOWN, .unstated = true};
   }
+  if (n->kind == OZNI_N_Vague) {
+    return (value){.kind = V_UNKNOWN, .vague = true};
+  }
   if (n->kind == OZNI_N_Splice) {
     return eval_splice(s, node, n);
   }
@@ -5788,8 +5802,10 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     ozni_index expr = per ? nd(s, s->file, amount)->first : amount;
     if (expr != 0 && nd(s, s->file, expr)->kind == OZNI_N_Vague) {
       f->vague = true;
-      ozni_str arg = S(s, item->text);
-      diag_node(s, OZNI_D_TYP_vagueAmount, s->file, nd(s, s->file, expr), &arg, 1);
+      if (!record_on(s, mod_at(s, s->mod))) {
+        ozni_str arg = S(s, item->text);
+        diag_node(s, OZNI_D_TYP_vagueAmount, s->file, nd(s, s->file, expr), &arg, 1);
+      }
     } else if (expr != 0) {
       value v = eval(s, expr);
       f->unstated = v.unstated && !per;
@@ -7683,6 +7699,13 @@ static void ir_json(sema *s, ozni_index name) {
       ozni_buf_puts(b, a == 0 ? ",\"unstated\":[" : ",");
       ozni_buf_json(b, an.p, an.len);
       ozni_buf_puts(b, a + 1 == meta->nunstated ? "]" : "");
+    }
+    for (uint32_t a = 0; meta != nullptr && a < meta->nvague; a++) {
+      const ir_arg *arg = ozni_table_get(s->ir_args, meta->first_arg + meta->nargs + meta->nunstated + a);
+      ozni_str an = S(s, arg->name);
+      ozni_buf_puts(b, a == 0 ? ",\"vague\":[" : ",");
+      ozni_buf_json(b, an.p, an.len);
+      ozni_buf_puts(b, a + 1 == meta->nvague ? "]" : "");
     }
     ozni_buf_puts(b, ",\"allergens\":[");
     for (uint32_t a = 0; meta != nullptr && a < meta->nallergens; a++) {
