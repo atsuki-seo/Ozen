@@ -34,3 +34,4 @@ plans/ozen-syntax-refresh\.md
 scripts/selftests\.txt
 scripts/(test-)?check-record-(origins|annotations)\.(py|sh)
 scripts/(test-)?check-translation\.(py|sh)
+scripts/empty-parens-exceptions\.txt

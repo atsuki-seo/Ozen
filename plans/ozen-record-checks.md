@@ -594,6 +594,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/check-commit-separation.sh`, `scripts/test-check-commit-separation.sh`, `plans/ozen-syntax-refresh.md` | a range of commits that `G-RF-SEPARATION` leaves out, for the mixture work (§9) |
 | `scripts/red-first-exceptions.txt` | the commits whose goldens pass before the implementation, with the reason (§9) |
 | `scripts/check-translation.py`, `scripts/test-check-translation.sh`, `plans/ozen-dev-setup.md` | `--head`, through which `G-DS-TRANSLATION` reads `ds-end` (§9) |
+| `scripts/empty-parens-exceptions.txt` | `servings-missing`, which keeps `recipe rice()` on purpose (§9) |
 
 ---
 
@@ -1156,6 +1157,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1206, No-effect condition, `cgolden/record/continuation-alone` (P1-5, 2026-12-01). The file accepted annotations before its first item: the golden failed. A block that accepted annotations before its first statement failed `continuation-block-first`. Restored: pass
 - `G-REPO-RED-FIRST` after P1-5 (2026-12-01): `51f1eef` holds three goldens that pass before their implementation: `continuation-alone` and `continuation-block-first` (a leading `@` was already `SYN003`) and `continuation-one-line` (the one-line form). They are in `scripts/red-first-exceptions.txt` with the reason (S1206, S1205)
 - `G-DS-TRANSLATION` at the P1-6 gate (2026-12-01): it passed at `rc-start` and failed at the gate with 9 problems, from the mixture work's edits to `docs/concept.md` and from `MIX` in `plans/ozen-syntax-refresh.md`. As the P0-2 note above says, its comparison moved to `ds-end`: `scripts/check-translation.py --head ds-end` (recorded in the setup plan's §9). §4.16 and `scripts/rc-scope.txt` list the files
+- `G-RF-NAMES` and `G-RF-NO-EMPTY-PARENS` at the P1-6 gate (2026-12-01): both passed at `rc-start` and failed at the gate on goldens of this plan. `unstated-place`, `unstated-place-off` and `continuation-menu` named bindings with one letter; they now have longer names, and only the names and the columns of their expectations changed. `servings-missing` keeps `recipe rice()` because S1165 asks that an empty parameter list lacks `servings` too, so it is in `scripts/empty-parens-exceptions.txt` with that reason
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh

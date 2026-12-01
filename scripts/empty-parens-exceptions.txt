@@ -1,2 +1,3 @@
 # Sources that keep empty parentheses on a recipe, a menu or make, with the reason.
 tests/golden/syntax/omit-parens.ozen compares declarations and make written with and without empty parentheses (S522)
+tests/golden/record/servings-missing.ozen checks that a recipe with an empty parameter list lacks servings as one without a list does (S1165)
