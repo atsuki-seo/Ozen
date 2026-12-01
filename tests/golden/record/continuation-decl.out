@@ -1,0 +1,16 @@
+File continuation-decl.ozen
+  Enum TrialCue
+    Value sticky
+    Value glossy
+    Annotation cue
+  Action press
+    Param x
+      TypeRef T
+    Output
+      TypeRef T
+    Annotation deprecated
+    Uses
+      TypeRef hands
+      For
+        Quantity 1 min
+exit 0

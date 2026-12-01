@@ -1,0 +1,46 @@
+File continuation.ozen
+  Recipe trialBowl
+    Param servings
+      TypeRef Count
+      Default
+        Number 2
+    Annotation warn
+      Name vagueAmount
+    Annotation info
+      Name vagueAmount
+    Block
+      Ingredients
+        Item rice
+          Quantity 300 g
+          Annotation group
+            Name base
+        Item egg
+          Quantity 2 pcs
+      Let soaked
+        Call
+          Name soak
+          Call
+            Name wash
+            Name rice
+          Quantity 30 min
+        Annotation unattended
+      Let cracked
+        Call
+          Name fry
+          Call
+            Name crack
+            Name egg
+          Quantity 3 min
+      Serve main
+        Plate perPerson
+          On
+            TypeRef Donburi
+          Name soaked
+            Annotation group
+              Name base
+          Name cracked
+          Annotation serveWithin
+            Quantity 5 min
+        Annotation group
+          Name serving
+exit 0

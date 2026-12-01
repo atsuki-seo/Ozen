@@ -1,0 +1,17 @@
+File continuation-blank-comment.ozen
+  Recipe soup
+    Param servings
+      TypeRef Count
+      Default
+        Number 2
+    Block
+      Ingredients
+        Item water
+          Quantity 200 ml
+      Let warm
+        Call
+          Name simmer
+          Name water
+          Quantity 5 min
+        Annotation unattended
+exit 0

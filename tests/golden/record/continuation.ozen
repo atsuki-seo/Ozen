@@ -1,0 +1,22 @@
+// args: debug ast --no-spans
+recipe trialBowl(servings: Count = 2)
+  @warn(vagueAmount)
+  @info(vagueAmount) {
+  ingredients {
+    rice: 300 g
+      @group(base)
+    egg: 2 pcs
+  }
+  let soaked = soak(wash(rice), 30 min)
+    @unattended
+  let cracked = fry(crack(egg), 3 min)
+  serve main {
+    plate perPerson on Donburi {
+      soaked
+        @group(base)
+      cracked
+    }
+      @serveWithin(5 min)
+  }
+    @group(serving)
+}

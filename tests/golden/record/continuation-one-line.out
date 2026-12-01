@@ -1,0 +1,23 @@
+File continuation-one-line.ozen
+  Recipe trialBowl
+    Param servings
+      TypeRef Count
+      Default
+        Number 2
+    Annotation warn
+      Name vagueAmount
+    Block
+      Ingredients
+        Item rice
+          Quantity 300 g
+          Annotation group
+            Name base
+      Let soaked
+        Call
+          Name soak
+          Call
+            Name wash
+            Name rice
+          Quantity 30 min
+        Annotation unattended
+exit 0

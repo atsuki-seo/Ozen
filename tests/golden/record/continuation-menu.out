@@ -1,0 +1,25 @@
+File continuation-menu.ozen
+  Recipe rice
+    Param servings
+      TypeRef Count
+      Default
+        Number 2
+    Block
+      Ingredients
+        Item rice
+          Quantity 300 g
+      Let cooked
+        Call
+          Name soak
+          Call
+            Name wash
+            Name rice
+          Quantity 30 min
+  Menu dinner
+    Annotation warn
+      Name vagueAmount
+    Block
+      Let r
+        Make
+          Name rice
+exit 0

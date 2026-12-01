@@ -1,0 +1,5 @@
+@unattended
+recipe soup(servings: Count = 2) {
+  ingredients { water: 200 ml }
+  let warm = simmer(water, 5 min)
+}

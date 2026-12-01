@@ -1,0 +1,9 @@
+// args: debug ast --no-spans
+recipe soup(servings: Count = 2) {
+  ingredients { water: 200 ml }
+  let warm = simmer(water, 5 min)
+
+  // the source says to keep the lid on
+
+  @unattended
+}

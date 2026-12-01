@@ -1,0 +1,10 @@
+// args: debug ast --no-spans
+recipe trialBowl(servings: Count = 2)
+  @warn(vagueAmount) {
+  ingredients {
+    rice: 300 g
+      @group(base)
+  }
+  let soaked = soak(wash(rice), 30 min)
+    @unattended
+}
