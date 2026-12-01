@@ -146,6 +146,7 @@ const ARG_KINDS = {
   lightlyCookedEgg: ['ingredient'],
   untilTime: ['action'],
   untilTarget: ['action'],
+  recordMark: [],
   servingsMissing: ['name'],
 };
 
