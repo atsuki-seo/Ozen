@@ -1,0 +1,15 @@
+record friedEgg checks=off
+  source -
+  lines -
+  servings stated
+  ingredient egg stated
+  amount egg stated
+  step %2 crack stated
+  duration %2 definition
+  step %3 fry stated
+  argument %3 time stated
+  argument %3 heat stated
+  argument %3 until stated
+  duration %3 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

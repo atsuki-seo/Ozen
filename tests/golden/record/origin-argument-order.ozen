@@ -1,0 +1,5 @@
+// args: debug record
+recipe friedEgg(servings: 1) {
+  ingredients { egg: 1 pcs }
+  let fried = fry(crack(egg), heat: high, until: doneness >= done, time: 2 min)
+}
