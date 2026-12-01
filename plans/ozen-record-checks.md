@@ -592,6 +592,7 @@ Each checkable claim is one item with one claim, and starts with `**S<n>**`. "Re
 | `scripts/check-record-origins.py` (new) | S1184 over every JSON record output of the tests |
 | `scripts/check-diag-registry.sh`, `core/tests/diag-names.txt`, `core/tests/severity-examples.txt` | the category `REC` and each diagnostic as it is registered (§3.5) |
 | `scripts/check-commit-separation.sh`, `scripts/test-check-commit-separation.sh`, `plans/ozen-syntax-refresh.md` | a range of commits that `G-RF-SEPARATION` leaves out, for the mixture work (§9) |
+| `scripts/red-first-exceptions.txt` | the commits whose goldens pass before the implementation, with the reason (§9) |
 
 ---
 
@@ -1132,6 +1133,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Mutation check: S1095, Data completeness, `cgolden/record/unstated-ir-json` (P1-3, 2026-12-01). The names were listed in written order: the golden failed. Restored: pass
 - Mutation check: S1096, Boundary, `cgolden/record/unstated-name` (P1-3, 2026-12-01). `[unstated` was read as the literal without its `]`: the golden failed. Restored: pass
 - Mutation check: S1212, Data completeness, `G-RC-GRAMMAR` (P1-3, 2026-12-01). The parser no longer marked `unstated_value`, so only the EBNF had it: `G-RC-GRAMMAR` failed through `G-CORE-GRAMMAR`. Restored: pass
+- `G-REPO-RED-FIRST` after P1-3 (2026-12-01): two test commits hold a golden that passes before its implementation: `switch-off-bare` in `7804985` (the checks are off) and `unstated-name` in `f0484a8` (`[unstated, x]` was already a list). Both are in `scripts/red-first-exceptions.txt` with the mutation that makes them fail (S1080, S1096). The goal took about 8 minutes
 - Build command (P0-2, 2026-11-24): this machine has no cmake, so `build/core-gcc-release/ozen` is built by the script below, kept as `build/manual-build.sh` (`build/` is ignored). It writes the two generated files as `core/gen/embed-std.cmake` and `cli/src/embed-template.cmake` do, and compiles with the flags of `core/CMakeLists.txt` for a release build. gcc 16.2.1, about 6 s. Its `std_embedded.c` equals the earlier hand build's except for the first comment line. Run it again after every change to `core/`, `cli/`, `stdlib/`, `reference/agents-template.md` or `VERSION`
 
   ```sh
