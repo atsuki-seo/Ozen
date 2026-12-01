@@ -1,0 +1,8 @@
+// args: debug record
+source homeNotes {
+  kind: "notebook"
+}
+recipe broth(servings: 1) @source(homeNotes, location: "page 12") {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}

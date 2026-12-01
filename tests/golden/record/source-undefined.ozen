@@ -1,0 +1,10 @@
+// args: check --record
+source homeNotes {
+  kind: "notebook"
+}
+recipe broth(servings: 1)
+  @source(missingNotes, heading: 1)
+  @lines(heading: 1, ingredient: 1, step: 1) {
+  ingredients { water: 200 ml @source(otherMissing, ingredient: 1) @source(ingredient: 1) }
+  let warmed = simmer(water, 5 min, heat: low) @source(lostNotes, step: 1) @source(step: 1)
+}

@@ -1,0 +1,5 @@
+// args: debug record
+recipe crackedEgg(servings: 1) @lines(ingredient: 1, step: 1) {
+  ingredients { egg: 1 pcs @source(ingredient: 1) }
+  let fried = egg |> crack |> fry(2 min, heat: high) @source(step: 1)
+}

@@ -1,0 +1,5 @@
+error TYP025 recordMark position-bad.ozen:8:74-8:75 args=["source", "number"]: record mark
+error TYP025 recordMark position-bad.ozen:9:79-9:83 args=["source", "range"]: record mark
+error TYP025 recordMark position-bad.ozen:9:93-9:101 args=["source", "part"]: record mark
+result error errors=3 warnings=0 infos=0
+exit 1

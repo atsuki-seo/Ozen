@@ -1,0 +1,14 @@
+record crackedEgg checks=off
+  source -
+  lines heading=0 ingredient=1 step=1 note=0
+  servings stated
+  ingredient egg stated at ingredient:1
+  amount egg stated at ingredient:1
+  step %2 crack stated at step:1
+  duration %2 definition
+  step %3 fry stated at step:1
+  argument %3 time stated at step:1
+  argument %3 heat stated at step:1
+  duration %3 stated
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,5 @@
+// args: debug record
+recipe broth(servings: 1) @lines(heading: 1, step: 2) {
+  ingredients { water: 200 ml }
+  let warmed = simmer(water, 5 min, heat: low)
+}
