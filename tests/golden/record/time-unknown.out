@@ -1,0 +1,5 @@
+warning SCH012 durationUnknown time-unknown.ozen:8:15-8:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown.ozen:9:16-9:61 args=["fry"]: duration unknown
+warning SCH012 durationUnknown time-unknown.ozen:10:15-10:87 args=["simmer"]: duration unknown
+result ok errors=0 warnings=3 infos=0
+exit 0

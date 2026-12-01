@@ -1,0 +1,10 @@
+// args: debug schedule --record
+recipe twoEggs(servings: 2) {
+  ingredients {
+    egg: 1 pcs
+    other: Egg 1 pcs
+  }
+  let first = fry(crack(egg), [unstated], heat: medium)
+  let second = fry(crack(other), [any amount], heat: medium)
+  let dish = mix([first, second])
+}

@@ -1,0 +1,2 @@
+{"schemaVersion":1,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["schedule-none-json.ozen"],"outcome":{"status":"ok","errors":0,"warnings":1,"infos":0},"diagnostics":[{"code":"SCH012","name":"durationUnknown","category":"SCH","severity":"warning","defaultSeverity":"warning","span":{"file":0,"start":{"line":5,"column":15},"end":{"line":5,"column":53}},"args":["fry"],"related":[],"fixes":[]}],"schedules":[]}
+exit 0

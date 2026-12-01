@@ -1,0 +1,8 @@
+schedule friedOnion level=0
+  0..120 (60) %2 peel
+  120..300 (180) %3 cut
+  300..1020 (600) %4 fry
+  total 1020
+info SCH009 criticalPath schedule-estimate.ozen:2:8-2:18 args=["1020 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

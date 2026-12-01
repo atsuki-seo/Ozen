@@ -1,0 +1,19 @@
+// args: debug schedule --record --entry dinner --options today
+action topIt(x: T, time: Time) -> T {
+  uses hands for time
+}
+recipe dessert(servings: 1) {
+  ingredients {
+    ice: VanillaIce 100 g
+  }
+  let topped = topIt(ice, [unstated])
+}
+menu dinner {
+  let topped = make dessert
+  serve main {
+    plate perPerson on Glass { topped } @serveWithin(30 s)
+  }
+}
+kitchen today : Options {
+  cooks: 1
+}

@@ -377,6 +377,7 @@
 {"code":"TYP024","name":"unstatedPlace"},
 {"code":"REC001","name":"amountMissing"},
 {"code":"REC002","name":"defaultArgument"},
-{"code":"REC008","name":"inlineIngredient"}
+{"code":"REC008","name":"inlineIngredient"},
+{"code":"SCH012","name":"durationUnknown"}
 ]}}
 exit 0

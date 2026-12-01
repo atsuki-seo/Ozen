@@ -1,0 +1,4 @@
+warning SCH012 durationUnknown schedule-none-two.ozen:7:15-7:56 args=["fry"]: duration unknown
+warning SCH012 durationUnknown schedule-none-two.ozen:8:16-8:61 args=["fry"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0

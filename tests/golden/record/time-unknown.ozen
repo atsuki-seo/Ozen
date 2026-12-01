@@ -1,0 +1,12 @@
+// args: check --record
+recipe threeWays(servings: 3) {
+  ingredients {
+    egg: 1 pcs
+    other: Egg 1 pcs
+    pork: 200 g
+  }
+  let first = fry(crack(egg), [unstated], heat: medium)
+  let second = fry(crack(other), [any amount], heat: medium)
+  let third = simmer(cut(pork, slice, size: 3 mm), heat: low, until: doneness >= done)
+  let dish = mix([first, second, third])
+}

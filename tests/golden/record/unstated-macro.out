@@ -1,3 +1,4 @@
+warning SCH012 durationUnknown unstated-macro.ozen:3:17-3:28 args=["fry"] via unstated-macro.ozen:13:3-13:35: duration unknown
 error TYP024 unstatedPlace unstated-macro.ozen:17:25-17:35: unstated place
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=1 infos=0
 exit 1

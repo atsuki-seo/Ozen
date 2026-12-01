@@ -1,0 +1,8 @@
+// args: debug schedule
+recipe karaage(servings: 2) {
+  ingredients {
+    chicken: 300 g
+    oil: Oil 500 ml
+  }
+  let fried = deepFry(chicken, oil, [any amount], temp: [any amount])
+}

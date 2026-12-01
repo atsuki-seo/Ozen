@@ -1,0 +1,6 @@
+schedule karaage level=0
+  0..0 (0) %3 deepFry
+  total 0
+info SCH009 criticalPath vague-argument-off-schedule.ozen:2:8-2:15 args=["0 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

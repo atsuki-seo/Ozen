@@ -1,0 +1,5 @@
+warning SCH012 durationUnknown schedule-menu.ozen:4:15-4:56 args=["fry"]: duration unknown
+info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
+warning LIN005 unusedValue schedule-menu.ozen:11:7-11:10 args=["egg", "FriedEgg<doneness: done, shape: cracked>"]: unused value
+result ok errors=0 warnings=2 infos=1
+exit 0

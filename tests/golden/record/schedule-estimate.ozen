@@ -1,0 +1,6 @@
+// args: debug schedule --record
+recipe friedOnion(servings: 1) {
+  ingredients { onion: 1 pcs }
+  let sliced = cut(peel(onion), slice, size: 3 mm)
+  let fried = fry(sliced, heat: medium, until: doneness >= done)
+}
