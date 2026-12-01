@@ -64,4 +64,4 @@ e7d70aa the position-no-step, servings-ways and switch-off-marked goldens expect
 0cec3c5 the origin-argument-order golden was added after the slot table it tests, because no earlier golden wrote arguments out of parameter order; the S1173 mutation (arguments from the last parameter) makes it fail
 068fd7c the whole and whole-bare goldens test the finished record checks as a whole and pass when added; the S1167 mutation (a supplied step asked for a position) and the S1168 mutation (two diagnostics for one place) make them fail
 eed671a the record-diag-text renderer test passes when added because each phrase came with its diagnostic in an earlier task; the S1191 mutation (dropping a ja phrase) makes it fail
-16c4617 the goldens and tests that the P6-3 coverage audit asked for were added after the behavior they pin; the audit and §9 name each, and every one changes when the behavior it names is broken
+16c4617 the goldens and tests that the P6-3 coverage audit asked for were added after the behavior they pin, so they pass when added; §9 names each, and they were not each run against a mutation
