@@ -294,7 +294,7 @@ static int take_options(int argc, char **argv, heap *h) {
       continue;
     }
     if (strcmp(a, "--emit") == 0) {
-      static const char *const kinds[] = {"ir", "schedule", "steps", "signatures", "definitions", "types"};
+      static const char *const kinds[] = {"ir", "schedule", "steps", "signatures", "definitions", "types", "record"};
       if (i + 1 >= argc) {
         return -1;
       }
@@ -302,7 +302,7 @@ static int take_options(int argc, char **argv, heap *h) {
       snprintf(list, sizeof list, "%s", argv[++i]);
       for (char *rest = nullptr, *tok = strtok_r(list, ",", &rest); tok != nullptr; tok = strtok_r(nullptr, ",", &rest)) {
         bool known = false;
-        for (unsigned k = 0; k < 6; k++) {
+        for (unsigned k = 0; k < 7; k++) {
           if (strcmp(tok, kinds[k]) == 0) {
             opt.emit |= 1u << k;
             known = true;

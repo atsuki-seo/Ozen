@@ -114,9 +114,10 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   c.set.json = true;
   c.set.api = true;
   ozni_project pr;
-  ozni_buf sched = {.a = a}, ir = {.a = a}, steps = {.a = a};
+  ozni_buf sched = {.a = a}, ir = {.a = a}, steps = {.a = a}, record = {.a = a};
   c.ir_json = (emit & 1u) != 0 ? &ir : nullptr;
   c.steps_json = (emit & 4u) != 0 ? &steps : nullptr;
+  c.record_json = (emit & 64u) != 0 ? &record : nullptr;
   bool loaded = ozni_project_load(&c, srcs, n, &pr);
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit) {
     loaded = ozni_sema_run(&pr, (emit & 6u) != 0 ? OZNI_OUT_SCHEDULE : OZNI_OUT_NONE, &sched, nullptr);
@@ -132,10 +133,10 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   bool errors = false;
   char *out = nullptr;
   if (ozni_render_result_head(&c, &b, &errors)) {
-    const ozni_buf *parts[3] = {&ir, &sched, &steps};
-    static const char *const keys[3] = {",\"ir\":[", ",\"schedules\":[", ",\"steps\":["};
-    static const unsigned bits[3] = {1u, 2u, 4u};
-    for (int k = 0; k < 3; k++) {
+    const ozni_buf *parts[4] = {&ir, &sched, &steps, &record};
+    static const char *const keys[4] = {",\"ir\":[", ",\"schedules\":[", ",\"steps\":[", ",\"record\":["};
+    static const unsigned bits[4] = {1u, 2u, 4u, 64u};
+    for (int k = 0; k < 4; k++) {
       if ((emit & bits[k]) != 0) {
         ozni_buf_puts(&b, keys[k]);
         bool ok = !c.oom && !parts[k]->failed && parts[k]->p != nullptr;
@@ -154,6 +155,7 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   ozni_buf_discard(&sched);
   ozni_buf_discard(&ir);
   ozni_buf_discard(&steps);
+  ozni_buf_discard(&record);
   *has_errors = errors;
   ozni_ctx_free(&c);
   return out;

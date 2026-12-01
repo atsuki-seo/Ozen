@@ -1,5 +1,73 @@
 {
   "$defs": {
+    "coverageEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "notRecorded": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "toolPreparation",
+                  "pictureCaption",
+                  "purpose",
+                  "advice",
+                  "alternative",
+                  "crossReference",
+                  "parallelAction",
+                  "other",
+                  null
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "part": {
+          "enum": [
+            "heading",
+            "ingredient",
+            "step",
+            "note"
+          ]
+        },
+        "refs": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "referred",
+            "notRecorded",
+            "uncovered"
+          ]
+        }
+      },
+      "required": [
+        "part",
+        "line",
+        "refs",
+        "status",
+        "notRecorded"
+      ],
+      "type": "object"
+    },
     "definition": {
       "additionalProperties": false,
       "properties": {
@@ -1086,6 +1154,202 @@
       "required": [
         "den",
         "num"
+      ],
+      "type": "object"
+    },
+    "recordEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": "boolean"
+        },
+        "coverage": {
+          "items": {
+            "$ref": "#/$defs/coverageEntry"
+          },
+          "type": "array"
+        },
+        "dish": {
+          "type": "string"
+        },
+        "lines": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "heading": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "ingredient": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "note": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "step": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "heading",
+                "ingredient",
+                "step",
+                "note"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "slots": {
+          "items": {
+            "$ref": "#/$defs/recordSlot"
+          },
+          "type": "array"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "location"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "dish",
+        "checks",
+        "source",
+        "lines",
+        "slots",
+        "coverage"
+      ],
+      "type": "object"
+    },
+    "recordPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "part": {
+          "enum": [
+            "heading",
+            "ingredient",
+            "step",
+            "note"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source",
+        "part",
+        "from",
+        "to"
+      ],
+      "type": "object"
+    },
+    "recordSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "ingredient",
+            "amount",
+            "split",
+            "servings",
+            "impliedStep",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "node": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "origin": {
+          "enum": [
+            "stated",
+            "statedVague",
+            "unstated",
+            "supplied",
+            "definition",
+            null
+          ]
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/recordPosition"
+          },
+          "type": "array"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "slot": {
+          "enum": [
+            "servings",
+            "ingredient",
+            "amount",
+            "step",
+            "argument",
+            "duration"
+          ]
+        }
+      },
+      "required": [
+        "slot",
+        "origin",
+        "positions"
       ],
       "type": "object"
     },
@@ -2269,6 +2533,12 @@
     },
     "ozenVersion": {
       "type": "string"
+    },
+    "record": {
+      "items": {
+        "$ref": "#/$defs/recordEntry"
+      },
+      "type": "array"
     },
     "schedules": {
       "items": {

@@ -11046,6 +11046,170 @@ static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
   check_coverage(s, m->file, s->dish_node, b);
 }
 
+static void json_name(sema *s, ozni_buf *b, ozni_index name) {
+  if (name == 0) {
+    ozni_buf_puts(b, "null");
+    return;
+  }
+  ozni_str v = S(s, name);
+  ozni_buf_json(b, v.p, v.len);
+}
+
+static void json_string_node(sema *s, ozni_buf *b, ozni_index file, ozni_index node) {
+  if (node == 0 || nd(s, file, node)->kind != OZNI_N_String) {
+    ozni_buf_puts(b, "null");
+    return;
+  }
+  ozni_str v = S(s, nd(s, file, node)->text);
+  ozni_buf_json(b, v.p, v.len);
+}
+
+static ozni_index line_location(sema *s, ozni_index file, ozni_index node) {
+  ozni_index loc = 0;
+  for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
+    for (ozni_index a = is_annotation(s, file, c, "source") ? nd(s, file, c)->first : 0; a != 0;
+         a = nd(s, file, a)->next) {
+      if (nd(s, file, a)->kind == OZNI_N_NamedArg && str_is(S(s, nd(s, file, a)->text), "location") && loc == 0) {
+        loc = nd(s, file, a)->first;
+      }
+    }
+  }
+  return loc;
+}
+
+static void json_not_recorded(sema *s, ozni_buf *b, ozni_index file, ozni_index ann) {
+  ozni_index kind = 0, reason = 0;
+  for (ozni_index a = nd(s, file, ann)->first; a != 0; a = nd(s, file, a)->next) {
+    const ozni_node *an = nd(s, file, a);
+    if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "kind") && an->first != 0 &&
+        nd(s, file, an->first)->kind == OZNI_N_Name) {
+      kind = nd(s, file, an->first)->text;
+    } else if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "reason") && an->first != 0) {
+      reason = an->first;
+    }
+  }
+  ozni_buf_puts(b, "{\"kind\":");
+  json_name(s, b, kind);
+  ozni_buf_puts(b, ",\"reason\":");
+  json_string_node(s, b, file, reason);
+  ozni_buf_puts(b, "}");
+}
+
+static void record_json(sema *s, const ozni_module *m, const ozni_node *n) {
+  ozni_buf *b = s->c->record_json;
+  if (b->len > 0) {
+    ozni_buf_puts(b, ",");
+  }
+  ozni_index file = m->file;
+  ozni_buf_puts(b, "{\"dish\":");
+  json_name(s, b, n->text);
+  ozni_buf_puts(b, record_on(s, m) ? ",\"checks\":true,\"source\":" : ",\"checks\":false,\"source\":");
+  ozni_index dsrc = 0, dloc = 0;
+  default_source(s, file, n, &dsrc, &dloc);
+  if (dsrc == 0) {
+    ozni_buf_puts(b, "null");
+  } else {
+    ozni_buf_puts(b, "{\"name\":");
+    json_name(s, b, dsrc);
+    ozni_buf_puts(b, ",\"location\":");
+    json_string_node(s, b, file, dloc);
+    ozni_buf_puts(b, "}");
+  }
+  ozni_buf_puts(b, ",\"lines\":");
+  uint64_t counts[4];
+  bool lines = declared_lines(s, file, n, counts);
+  for (int k = 0; k < 4; k++) {
+    ozni_buf_puts(b, !lines ? (k == 0 ? "null" : "") : k == 0 ? "{\"" : ",\"");
+    if (lines) {
+      ozni_buf_puts(b, part_names[k]);
+      ozni_buf_puts(b, "\":");
+      ozni_buf_putu(b, counts[k]);
+    }
+  }
+  ozni_buf_puts(b, lines ? "},\"slots\":[" : ",\"slots\":[");
+  for (ozni_index k = 0; k < ozni_table_count(s->rslots); k++) {
+    const rslot *r = ozni_table_get(s->rslots, k);
+    ozni_index ann;
+    int kind = 0;
+    uint8_t origin = slot_origin(s, r, &ann, &kind);
+    ozni_buf_puts(b, k == 0 ? "{\"slot\":\"" : ",{\"slot\":\"");
+    ozni_buf_puts(b, slot_names[r->slot]);
+    ozni_buf_puts(b, "\",\"origin\":");
+    if (origin == RO_NULL) {
+      ozni_buf_puts(b, "null");
+    } else {
+      ozni_buf_puts(b, "\"");
+      ozni_buf_puts(b, origin_names[origin]);
+      ozni_buf_puts(b, "\"");
+    }
+    ozni_buf_puts(b, ",\"positions\":[");
+    position ps[64];
+    uint32_t np = r->slot != RS_DURATION && r->src != 0 ? positions_of(s, r->file, r->src, ps, 64) : 0;
+    for (uint32_t i = 0; i < np; i++) {
+      ozni_buf_puts(b, i == 0 ? "{\"source\":" : ",{\"source\":");
+      json_name(s, b, ps[i].src != 0 ? ps[i].src : dsrc);
+      ozni_buf_puts(b, ",\"part\":\"");
+      ozni_buf_puts(b, part_names[ps[i].part]);
+      ozni_buf_puts(b, "\",\"from\":");
+      ozni_buf_putu(b, ps[i].lo);
+      ozni_buf_puts(b, ",\"to\":");
+      ozni_buf_putu(b, ps[i].hi);
+      ozni_buf_puts(b, "}");
+    }
+    ozni_buf_puts(b, "]");
+    if (r->slot != RS_SERVINGS) {
+      ozni_buf_puts(b, ",\"label\":");
+      json_name(s, b, r->label);
+    }
+    if (r->slot == RS_STEP || r->slot == RS_ARGUMENT || r->slot == RS_DURATION) {
+      ozni_buf_puts(b, ",\"node\":");
+      ozni_buf_putu(b, r->node);
+    }
+    if (r->slot == RS_ARGUMENT) {
+      ozni_buf_puts(b, ",\"name\":");
+      json_name(s, b, r->name);
+    }
+    if (ann != 0) {
+      ozni_buf_puts(b, ",\"kind\":\"");
+      ozni_buf_puts(b, supplied_kinds[kind]);
+      ozni_buf_puts(b, "\",\"reason\":");
+      json_string_node(s, b, r->file, supplied_reason(s, r->file, nd(s, r->file, ann)));
+    }
+    ozni_index loc = r->slot != RS_DURATION && r->slot != RS_SERVINGS && r->src != 0 ? line_location(s, r->file, r->src) : 0;
+    if (loc != 0) {
+      ozni_buf_puts(b, ",\"location\":");
+      json_string_node(s, b, r->file, loc);
+    }
+    ozni_buf_puts(b, "}");
+  }
+  ozni_buf_puts(b, "],\"coverage\":[");
+  cover_line clines[512];
+  uint32_t nlines = lines ? cover_lines(s, file, s->dish_node, clines, 512) : 0;
+  bool first = true;
+  for (int part = 0; lines && part < 4; part++) {
+    for (uint64_t line = 1; line <= counts[part] && line <= 10000; line++) {
+      uint32_t refs = line_refs(s, clines, nlines, dsrc, part, line);
+      ozni_index anns[16];
+      uint32_t nann = not_recorded_at(s, file, n, part, line, anns, 16);
+      ozni_buf_puts(b, first ? "{\"part\":\"" : ",{\"part\":\"");
+      first = false;
+      ozni_buf_puts(b, part_names[part]);
+      ozni_buf_puts(b, "\",\"line\":");
+      ozni_buf_putu(b, line);
+      ozni_buf_puts(b, ",\"refs\":");
+      ozni_buf_putu(b, refs);
+      ozni_buf_puts(b, refs > 0 ? ",\"status\":\"referred\"" : nann > 0 ? ",\"status\":\"notRecorded\"" : ",\"status\":\"uncovered\"");
+      ozni_buf_puts(b, ",\"notRecorded\":[");
+      for (uint32_t i = 0; i < nann; i++) {
+        ozni_buf_puts(b, i == 0 ? "" : ",");
+        json_not_recorded(s, b, file, anns[i]);
+      }
+      ozni_buf_puts(b, "]}");
+    }
+  }
+  ozni_buf_puts(b, "]}");
+}
+
 static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
@@ -11141,6 +11305,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   if (s->record_print && s->rec_dish && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
     record_dump(s, m, n);
+  }
+  if (s->c->record_json != nullptr && s->rec_dish && (s->c->set.entry == nullptr || s->entry_dish)) {
+    record_json(s, m, n);
   }
   if (s->c->ir_json != nullptr && ir_on(s) && (s->c->set.entry == nullptr || s->entry_dish)) {
     ir_json(s, n->text);
@@ -11706,7 +11873,8 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (s.rslots == nullptr) {
     return false;
   }
-  if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr) {
+  if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr ||
+      pr->c->record_json != nullptr) {
     s.ir = (ozni_ir){ozni_table_new(pr->c->arena, sizeof(ozni_ir_node)),
                      ozni_table_new(pr->c->arena, sizeof(ozni_ir_input)),
                      ozni_table_new(pr->c->arena, sizeof(ozni_ir_req)),
