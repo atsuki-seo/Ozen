@@ -336,6 +336,7 @@ diag-record-mark = { $arg2 ->
    *[value] { $arg1 } の値は on か off です
 }
 diag-servings-missing = { $arg1 } に人数がありません。人数か servings: [unstated] を書いてください
+diag-unstated-place = [unstated] を書けるのは、材料の量、レシピの中で呼ぶ動作の量の引数、レシピの人数だけです
 
 ## 文章の部品
 heading-ingredients = 材料

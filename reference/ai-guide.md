@@ -219,6 +219,7 @@ recipe salad(servings: 2) {
 | TYP026 | `containsMismatch` | The result of <arg1> does not match <arg2> (<arg3>) |
 | TYP025 | `recordMark` | The value of <arg1> must be on or off |
 | REC003 | `servingsMissing` | <arg1> has no servings; write the servings, or servings: [unstated] |
+| TYP024 | `unstatedPlace` | [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe |
 
 ## Work loop
 

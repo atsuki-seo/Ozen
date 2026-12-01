@@ -1261,7 +1261,7 @@ static void resolve_expr_inner(walker *w, ozni_index file, ozni_index i) {
     return;
   } else if (k == OZNI_N_Annotation || k == OZNI_N_Quote || k == OZNI_N_Splice || k == OZNI_N_Quantity ||
              k == OZNI_N_Number || k == OZNI_N_NumberRange || k == OZNI_N_String || k == OZNI_N_MlString ||
-             k == OZNI_N_Bool || k == OZNI_N_Vague) {
+             k == OZNI_N_Bool || k == OZNI_N_Vague || k == OZNI_N_Unstated) {
     return;
   } else {
     resolve_children(w, file, i);

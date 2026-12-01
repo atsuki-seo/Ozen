@@ -649,6 +649,20 @@
         "unattended": {
           "type": "boolean"
         },
+        "unstated": {
+          "oneOf": [
+            {
+              "const": true
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ]
+        },
         "until": {
           "oneOf": [
             {

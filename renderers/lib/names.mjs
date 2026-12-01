@@ -148,6 +148,7 @@ const ARG_KINDS = {
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],
+  unstatedPlace: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

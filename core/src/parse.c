@@ -346,6 +346,11 @@ static bool is_amount_start(const parser *p, ozni_index k) {
   return t == OZNI_T_NUMBER || t == OZNI_T_FRACTION;
 }
 
+static bool unstated_at(const parser *p) {
+  return kind_at(p, 0) == OZNI_T_LBRACKET && kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "unstated") &&
+         kind_at(p, 2) == OZNI_T_RBRACKET;
+}
+
 static bool is_unit_start(const parser *p, ozni_index k) {
   return kind_at(p, k) == OZNI_T_IDENT || kind_at(p, k) == OZNI_T_PERCENT;
 }
@@ -500,6 +505,14 @@ static ozni_index primary(parser *p) {
       mark(p, OZNI_R_vague_amount);
       ozni_index n = node_here(p, OZNI_N_Vague);
       advance(p);
+      advance(p);
+      advance(p);
+      advance(p);
+      return finish(p, n);
+    }
+    if (unstated_at(p)) {
+      mark(p, OZNI_R_unstated_value);
+      ozni_index n = node_here(p, OZNI_N_Unstated);
       advance(p);
       advance(p);
       advance(p);
@@ -1227,7 +1240,7 @@ static ozni_index param(parser *p) {
     return 0;
   }
   if (is_amount_start(p, 0) || at(p, OZNI_T_STRING) || at(p, OZNI_T_MLSTRING) || at_kw(p, "true") ||
-      at_kw(p, "false")) {
+      at_kw(p, "false") || unstated_at(p)) {
     ozni_index d = node_here(p, OZNI_N_Default);
     add(p, d, primary(p));
     add(p, n, finish(p, d));

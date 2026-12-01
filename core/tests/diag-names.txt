@@ -114,3 +114,4 @@ TYP:untilTarget
 TYP:containsMismatch
 TYP:recordMark
 REC:servingsMissing
+TYP:unstatedPlace

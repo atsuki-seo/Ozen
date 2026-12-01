@@ -325,6 +325,7 @@ diag-record-mark = { $arg2 ->
    *[value] The value of { $arg1 } must be on or off
 }
 diag-servings-missing = { $arg1 } has no servings; write the servings, or servings: [unstated]
+diag-unstated-place = [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe
 
 ## Text parts
 heading-ingredients = Ingredients

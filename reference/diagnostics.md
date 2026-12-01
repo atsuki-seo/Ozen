@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 116 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 117 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -700,3 +700,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: REC
 - Severity: error
 - Message: <arg1> has no servings; write the servings, or servings: [unstated]
+
+## TYP024 `unstatedPlace`
+
+- Category: TYP
+- Severity: error
+- Message: [unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe

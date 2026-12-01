@@ -58,7 +58,7 @@ extend        := 'extend' 'action' qual_name decl_body ;
 where         := 'where' where_item { ',' where_item } ;
 where_item    := IDENT ':' type_ref ;
 params        := param { ',' param } ;
-param         := IDENT ':' ( quantity | literal | type [ '=' expr ] ) ;
+param         := IDENT ':' ( quantity | literal | unstated_value | type [ '=' expr ] ) ;
 
 recipe        := 'recipe' IDENT [ '(' [ params ] ')' ] [ '->' type ] [ requires ] annotations block ;
 requires      := 'requires' type_list ;
@@ -150,7 +150,7 @@ call          := '(' args ')' ;
 member_access := '.' IDENT ;
 args          := [ expr { ',' expr } ] [ named_arg { ',' named_arg } ] ;
 named_arg     := word ':' expr ;
-primary       := quantity | literal | splice | vague_amount | list | record | construct | name
+primary       := quantity | literal | splice | vague_amount | unstated_value | list | record | construct | name
                | paren | quote | make | buy | choose | assemble ;
 quantity      := amount unit_expr { amount unit_expr } ;
 amount        := number [ '..' number ] ;
@@ -159,6 +159,7 @@ unit_expr     := '%' | IDENT [ '.' IDENT ] { '/' IDENT [ '.' IDENT ] } ;
 literal       := amount | STRING | MLSTRING | 'true' | 'false' ;
 splice        := '$' IDENT ;
 vague_amount  := '[' 'any' 'amount' ']' ;
+unstated_value := '[' 'unstated' ']' ;
 list          := '[' [ item_expr { ',' item_expr } ] ']' ;
 record        := '{' { SEP } [ record_entry { list_sep record_entry } ] { SEP } '}' ;
 record_entry  := word ':' expr ;
