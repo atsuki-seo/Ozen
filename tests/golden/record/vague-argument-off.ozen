@@ -1,0 +1,11 @@
+// args: check --format json --emit ir
+recipe karaage(servings: Count = 2) {
+  ingredients {
+    chicken: 300 g
+    onion: 1 pcs
+    oil: Oil 500 ml
+  }
+  let sliced = cut(peel(onion), slice, size: [any amount])
+  let fried = deepFry(chicken, oil, [any amount], temp: [any amount])
+  let cooked = fry(mix([sliced, fried]), 3 min, heat: [any amount])
+}

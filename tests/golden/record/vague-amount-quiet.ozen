@@ -1,0 +1,8 @@
+// args: check --record
+recipe salad(servings: Count = 2) {
+  ingredients {
+    lettuce: 1 pcs
+    salt: [any amount]
+  }
+  let seasoned = mix([tear(lettuce), salt])
+}
