@@ -6276,7 +6276,7 @@ static void eval_block(sema *s, ozni_index block, bool top) {
   for (ozni_index st = bn->first; st != 0 && !s->c->oom && !s->c->limit_hit; st = nd(s, s->file, st)->next) {
     const ozni_node *n = nd(s, s->file, st);
     s->top = top;
-    if (s->frame == nullptr && s->make_depth == 0) {
+    if (s->frame == nullptr && s->cframe == nullptr && s->make_depth == 0) {
       s->stmt_file = s->file;
       s->stmt_node = st;
     }
@@ -10414,9 +10414,15 @@ static void put_location(sema *s, ozni_buf *b, ozni_index file, ozni_index loc) 
   }
 }
 
-static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node, ozni_index dsrc, bool header) {
-  bool first = true;
-  ozni_buf locs = {.a = s->c->allocator};
+typedef struct position {
+  ozni_index src;
+  int part;
+  uint64_t lo;
+  uint64_t hi;
+} position;
+
+static uint32_t positions_of(sema *s, ozni_index file, ozni_index node, position *out, uint32_t cap) {
+  uint32_t n = 0;
   for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
     if (!is_annotation(s, file, c, "source")) {
       continue;
@@ -10428,45 +10434,242 @@ static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node
         src = an->text;
         continue;
       }
-      if (an->kind != OZNI_N_NamedArg || an->first == 0) {
-        continue;
-      }
-      if (str_is(S(s, an->text), "location")) {
-        if (!header) {
-          put_location(s, &locs, file, an->first);
-        }
-        continue;
-      }
       uint64_t lo, hi;
-      int k = part_index(S(s, an->text));
+      int k = an->kind == OZNI_N_NamedArg && an->first != 0 ? part_index(S(s, an->text)) : -1;
       if (k < 0 || !line_range(s, file, nd(s, file, an->first), &lo, &hi) || lo < 1 || lo > hi) {
         continue;
       }
-      ozni_buf_puts(b, first ? " at " : ",");
-      first = false;
-      if (src != 0 && src != dsrc) {
-        ozni_str sn = S(s, src);
-        ozni_buf_put(b, sn.p, sn.len);
-        ozni_buf_puts(b, ".");
-      }
-      ozni_buf_puts(b, part_names[k]);
-      ozni_buf_puts(b, ":");
-      ozni_buf_putu(b, lo);
-      if (hi != lo) {
-        ozni_buf_puts(b, "..");
-        ozni_buf_putu(b, hi);
+      if (n < cap) {
+        out[n++] = (position){src, k, lo, hi};
       }
     }
   }
-  if (locs.len > 0) {
-    ozni_buf_put(b, locs.p, locs.len);
+  return n;
+}
+
+static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node, ozni_index dsrc, bool header) {
+  position ps[64];
+  uint32_t n = positions_of(s, file, node, ps, 64);
+  for (uint32_t i = 0; i < n; i++) {
+    ozni_buf_puts(b, i == 0 ? " at " : ",");
+    if (ps[i].src != 0 && ps[i].src != dsrc) {
+      ozni_str sn = S(s, ps[i].src);
+      ozni_buf_put(b, sn.p, sn.len);
+      ozni_buf_puts(b, ".");
+    }
+    ozni_buf_puts(b, part_names[ps[i].part]);
+    ozni_buf_puts(b, ":");
+    ozni_buf_putu(b, ps[i].lo);
+    if (ps[i].hi != ps[i].lo) {
+      ozni_buf_puts(b, "..");
+      ozni_buf_putu(b, ps[i].hi);
+    }
   }
-  ozni_buf_discard(&locs);
+  for (ozni_index c = header ? 0 : nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
+    for (ozni_index a = is_annotation(s, file, c, "source") ? nd(s, file, c)->first : 0; a != 0;
+         a = nd(s, file, a)->next) {
+      if (nd(s, file, a)->kind == OZNI_N_NamedArg && str_is(S(s, nd(s, file, a)->text), "location")) {
+        put_location(s, b, file, nd(s, file, a)->first);
+      }
+    }
+  }
+}
+
+static const char *const supplied_kinds[] = {"ingredient", "amount", "split", "servings", "impliedStep", "other"};
+
+enum { SK_INGREDIENT, SK_AMOUNT, SK_SPLIT, SK_SERVINGS, SK_IMPLIED, SK_OTHER };
+
+typedef enum { ST_HEADER, ST_LINE, ST_STEP, ST_OTHER } supply_target;
+
+static bool supplied_fits(int kind, supply_target target) {
+  switch (kind) {
+  case SK_INGREDIENT:
+  case SK_AMOUNT:
+  case SK_SPLIT:
+    return target == ST_LINE;
+  case SK_SERVINGS:
+    return target == ST_HEADER;
+  case SK_IMPLIED:
+    return target == ST_STEP;
+  default:
+    return target != ST_OTHER;
+  }
+}
+
+static bool written_amount(sema *s, ozni_index file, const ozni_node *item) {
+  for (ozni_index c = item->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    if (cn->kind == OZNI_N_PerServing && cn->first != 0) {
+      cn = nd(s, file, cn->first);
+    }
+    if (cn->kind == OZNI_N_Quantity || cn->kind == OZNI_N_Number || cn->kind == OZNI_N_NumberRange) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static int supplied_kind(sema *s, ozni_index file, const ozni_node *ann) {
+  if (ann->first == 0 || nd(s, file, ann->first)->kind != OZNI_N_Name) {
+    return -1;
+  }
+  ozni_str name = S(s, nd(s, file, ann->first)->text);
+  for (int k = 0; k < 6; k++) {
+    if (name.len == strlen(supplied_kinds[k]) && memcmp(name.p, supplied_kinds[k], name.len) == 0) {
+      return k;
+    }
+  }
+  return -1;
+}
+
+static ozni_index supplied_reason(sema *s, ozni_index file, const ozni_node *ann) {
+  for (ozni_index a = ann->first; a != 0; a = nd(s, file, a)->next) {
+    const ozni_node *an = nd(s, file, a);
+    if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "reason") && an->first != 0 &&
+        nd(s, file, an->first)->kind == OZNI_N_String && S(s, nd(s, file, an->first)->text).len > 0) {
+      return an->first;
+    }
+  }
+  return 0;
+}
+
+static const char *supplied_problem(sema *s, ozni_index file, const ozni_node *ann, const ozni_node *target_node,
+                                    supply_target target) {
+  int kind = supplied_kind(s, file, ann);
+  if (kind < 0) {
+    return "kind";
+  }
+  if (supplied_reason(s, file, ann) == 0) {
+    return "reason";
+  }
+  if (!supplied_fits(kind, target)) {
+    return "target";
+  }
+  if ((kind == SK_AMOUNT || kind == SK_SPLIT) && !written_amount(s, file, target_node)) {
+    return "amount";
+  }
+  return nullptr;
+}
+
+static ozni_index supplied_mark(sema *s, ozni_index file, ozni_index node, supply_target target, int *kind) {
+  ozni_index found = 0;
+  uint32_t count = 0;
+  for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
+    if (is_annotation(s, file, c, "supplied")) {
+      found = c;
+      count++;
+    }
+  }
+  if (count != 1 || supplied_problem(s, file, nd(s, file, found), nd(s, file, node), target) != nullptr) {
+    return 0;
+  }
+  *kind = supplied_kind(s, file, nd(s, file, found));
+  return found;
 }
 
 static void mark_problem(sema *s, ozni_index file, const ozni_node *at, const char *annotation, const char *problem) {
   ozni_str args[2] = {{annotation, (uint32_t)strlen(annotation)}, {problem, (uint32_t)strlen(problem)}};
   diag_node(s, OZNI_D_TYP_recordMark, file, at, args, 2);
+}
+
+static uint8_t slot_origin(sema *s, const rslot *r, ozni_index *ann, int *kind) {
+  *ann = 0;
+  if (r->src == 0) {
+    return r->origin;
+  }
+  bool allowed = false;
+  ozni_index found = 0;
+  if (r->slot == RS_SERVINGS) {
+    found = supplied_mark(s, r->file, r->src, ST_HEADER, kind);
+    allowed = found != 0 && *kind == SK_SERVINGS && r->origin == RO_STATED;
+  } else if (r->slot == RS_INGREDIENT) {
+    found = supplied_mark(s, r->file, r->src, ST_LINE, kind);
+    allowed = found != 0 && (*kind == SK_INGREDIENT || *kind == SK_OTHER);
+  } else if (r->slot == RS_AMOUNT) {
+    found = supplied_mark(s, r->file, r->src, ST_LINE, kind);
+    allowed = found != 0 && r->origin == RO_STATED;
+  } else if (r->slot == RS_STEP) {
+    found = supplied_mark(s, r->file, r->src, ST_STEP, kind);
+    allowed = found != 0 && (*kind == SK_IMPLIED || *kind == SK_OTHER);
+  }
+  if (!allowed) {
+    return r->origin;
+  }
+  *ann = found;
+  return RO_SUPPLIED;
+}
+
+static bool makes_step(const sema *s, ozni_index file, ozni_index node) {
+  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
+    const rslot *r = ozni_table_get(s->rslots, k);
+    if (r->slot == RS_STEP && r->file == file && r->src == node) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool shares_position(sema *s, ozni_index file, ozni_index root, ozni_index item, const position *mine,
+                            uint32_t nmine, uint32_t depth) {
+  const ozni_node *n = nd(s, file, root);
+  if (n->kind == OZNI_N_Item && root != item) {
+    position other[64];
+    uint32_t no = positions_of(s, file, root, other, 64);
+    for (uint32_t i = 0; i < nmine; i++) {
+      for (uint32_t j = 0; j < no; j++) {
+        if (mine[i].src == other[j].src && mine[i].part == other[j].part && mine[i].lo <= other[j].hi &&
+            other[j].lo <= mine[i].hi) {
+          return true;
+        }
+      }
+    }
+  }
+  for (ozni_index c = n->first; depth < 64 && c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind != OZNI_N_Annotation && shares_position(s, file, c, item, mine, nmine, depth + 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void check_supplied_marks(sema *s, ozni_index file, ozni_index recnode, ozni_index node, bool statement,
+                                 uint32_t depth) {
+  const ozni_node *n = nd(s, file, node);
+  supply_target target = node == recnode               ? ST_HEADER
+                         : n->kind == OZNI_N_Item      ? ST_LINE
+                         : n->kind == OZNI_N_Plate || statement ? ST_STEP
+                                                        : ST_OTHER;
+  uint32_t count = 0;
+  for (ozni_index c = n->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *an = nd(s, file, c);
+    if (!is_annotation(s, file, c, "supplied")) {
+      continue;
+    }
+    if (++count > 1) {
+      mark_problem(s, file, an, "supplied", "duplicate");
+      continue;
+    }
+    const char *problem = supplied_problem(s, file, an, n, target);
+    int kind = supplied_kind(s, file, an);
+    if (problem == nullptr && kind == SK_IMPLIED && n->kind != OZNI_N_Plate && !makes_step(s, file, node)) {
+      problem = "target";
+    }
+    if (problem == nullptr && kind == SK_SPLIT) {
+      position mine[64];
+      uint32_t nmine = positions_of(s, file, node, mine, 64);
+      if (!shares_position(s, file, recnode, node, mine, nmine, 0)) {
+        problem = "split";
+      }
+    }
+    if (problem != nullptr) {
+      mark_problem(s, file, an, "supplied", problem);
+    }
+  }
+  for (ozni_index c = n->first; depth < 64 && c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind != OZNI_N_Annotation) {
+      check_supplied_marks(s, file, recnode, c, n->kind == OZNI_N_Block, depth + 1);
+    }
+  }
 }
 
 static void check_source_marks(sema *s, ozni_index file, ozni_index node, bool header, uint32_t *nlines) {
@@ -10563,8 +10766,18 @@ static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
       ozni_buf_puts(b, " ");
       ozni_buf_put(b, pname.p, pname.len);
     }
+    ozni_index ann;
+    int kind = 0;
+    uint8_t origin = slot_origin(s, r, &ann, &kind);
     ozni_buf_puts(b, " ");
-    ozni_buf_puts(b, origin_names[r->origin]);
+    ozni_buf_puts(b, origin_names[origin]);
+    if (ann != 0) {
+      ozni_buf_puts(b, " kind=");
+      ozni_buf_puts(b, supplied_kinds[kind]);
+      ozni_str reason = src_text(s, r->file, nd(s, r->file, supplied_reason(s, r->file, nd(s, r->file, ann))));
+      ozni_buf_puts(b, " reason=");
+      ozni_buf_put(b, reason.p, reason.len);
+    }
     if (r->slot != RS_DURATION && r->src != 0) {
       put_positions(s, b, r->file, r->src, dsrc, r->slot == RS_SERVINGS);
     }
@@ -10652,6 +10865,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     servings_missing(s, m->file, n);
     uint32_t nlines = 0;
     check_source_marks(s, m->file, d->node, true, &nlines);
+    check_supplied_marks(s, m->file, d->node, d->node, false, 0);
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     wrap_plate(s, m->file, d->node);
@@ -11198,11 +11412,9 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (s.dims == nullptr || s.units == nullptr) {
     return false;
   }
-  if (s.record_print) {
-    s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
-    if (s.rslots == nullptr) {
-      return false;
-    }
+  s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
+  if (s.rslots == nullptr) {
+    return false;
   }
   if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr) {
     s.ir = (ozni_ir){ozni_table_new(pr->c->arena, sizeof(ozni_ir_node)),
