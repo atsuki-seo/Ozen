@@ -13,7 +13,8 @@ ozen build [OPTIONS] [ENTRY|FILE...]    # every entry into out/
 ozen render [OPTIONS] [ENTRY|FILE]      # text or HTML through the renderer
 ozen bundle [ENTRY|DIR] [-o FILE]       # one shareable file
 ozen unbundle FILE [-o DIR]             # back to module files
-ozen debug ast|modules|definitions|steps|requires|ir|schedule|record|entry|options|annotations
+ozen debug ast|modules|definitions|steps|requires|ir|schedule|entry|options
+ozen debug record|annotations [FILE]
 ```
 
 A cookbook written from a source can be checked as a record: `--record` (or `record: on` in
@@ -132,7 +133,7 @@ recipe tea {
 <!-- run: ozen bundle --entry soup -->
 ```text
 bundle {
-  std: "0.1.0"
+  std: "0.2.0"
   entry: soup
   from: kitchenBook "0.1.0"
 }
