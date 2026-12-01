@@ -1,0 +1,22 @@
+// args: check --record --format json --emit record
+source homeNotes {
+  kind: "notebook"
+  title: "Example notebook"
+}
+
+recipe sweetOmelet(servings: [unstated])
+  @source(homeNotes, location: "page 12", heading: 1)
+  @lines(heading: 1, ingredient: 3, step: 4, note: 1)
+  @notRecorded(note: 1, kind: advice, reason: "serving suggestion") {
+  ingredients {
+    egg: Egg 3 pcs                 @source(ingredient: 1)
+    sugar: Sugar 2 tbsp 1 tsp      @source(ingredient: 2)
+    salt: Salt [any amount]        @source(ingredient: 3)
+    oil: Oil [unstated]            @supplied(ingredient, reason: "step 3 oils the pan; the list has no oil")
+  }
+  let cracked = egg |> crack       @supplied(impliedStep, reason: "the source beats the eggs without cracking them")
+  let beaten = cracked |> beat     @source(step: 1)
+  let mixed = mix([beaten, sugar, salt])  @source(step: 2)
+  let fried = fry(season(mixed, with: oil), [unstated], heat: [any amount], until: doneness >= done)
+    @source(step: 3..4)
+}

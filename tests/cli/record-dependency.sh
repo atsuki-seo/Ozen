@@ -38,10 +38,14 @@ recipe soup {
 }
 OZEN
 missing() { "$ozen" check "$@" 2>&1 | grep 'REC003 servingsMissing' | sed -E 's/.*args=\["([^"]*)"\].*/\1/' | tr '\n' ' '; }
+checks() { "$ozen" debug record "$@" 2>/dev/null | grep '^record ' | sed 's/^record //' | tr '\n' ' '; }
 entry "  record: on"
 dependency ""
 want "$(missing)" "soup " "entry on"
+want "$(checks)" "stockBase checks=off soup checks=on " "record output, entry on"
 entry ""
 want "$(missing --record)" "soup " "entry with --record"
+want "$(checks --record)" "stockBase checks=off soup checks=on " "record output, entry with --record"
 dependency "  record: on"
 want "$(missing)" "" "dependency on, entry off"
+want "$(checks)" "stockBase checks=off soup checks=off " "record output, dependency on, entry off"

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT OR Apache-2.0
+. "$(dirname "$0")/lib.sh"
+file meal.ozen <<'OZEN'
+recipe soup(servings: 1) {
+  ingredients {
+    water: 200 ml
+  }
+  let warmed = simmer(water, 5 min, heat: low)
+}
+recipe rice(servings: 1) {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+OZEN
+dishes=$("$ozen" check --record --format json --emit record meal.ozen | python3 -c 'import json,sys; print(" ".join(r["dish"] for r in json.load(sys.stdin)["record"]))')
+want "$dishes" "soup rice" "record entries"
+keys=$("$ozen" check --record --format json meal.ozen | python3 -c 'import json,sys; print("record" in json.load(sys.stdin))')
+want "$keys" "False" "record without --emit record"
+plain=$("$ozen" check --record --format sarif meal.ozen)
+emitted=$("$ozen" check --record --format sarif --emit record meal.ozen)
+want "$emitted" "$plain" "sarif with --emit record"
