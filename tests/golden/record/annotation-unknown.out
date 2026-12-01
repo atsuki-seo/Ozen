@@ -1,0 +1,5 @@
+error NAM022 unknownAnnotation annotation-unknown.ozen:5:101-5:107 args=["fancy"]: unknown annotation
+error NAM022 unknownAnnotation annotation-unknown.ozen:6:54-6:76 args=["sourse"]: unknown annotation
+error NAM022 unknownAnnotation annotation-unknown.ozen:7:65-7:75 args=["unatended"]: unknown annotation
+result error errors=3 warnings=0 infos=0
+exit 1

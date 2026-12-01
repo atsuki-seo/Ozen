@@ -381,6 +381,7 @@
 {"code":"SCH012","name":"durationUnknown"},
 {"code":"REC004","name":"positionMissing"},
 {"code":"REC005","name":"sourceMissing"},
-{"code":"REC006","name":"unknownPosition"}
+{"code":"REC006","name":"unknownPosition"},
+{"code":"NAM022","name":"unknownAnnotation"}
 ]}}
 exit 0
