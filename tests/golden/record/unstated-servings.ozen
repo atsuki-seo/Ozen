@@ -1,0 +1,4 @@
+recipe friedEgg(servings: [unstated]) {
+  ingredients { egg: 1 pcs }
+  let fried = fry(crack(egg), 2 min)
+}

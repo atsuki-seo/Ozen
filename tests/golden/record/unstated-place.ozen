@@ -1,0 +1,42 @@
+// args: check --record
+action warmFor(x: T, time: Time = [unstated]) -> T<doneness: done> {
+  uses HeatSource<stovetop>, Pot for 1 min
+}
+action fryInside(x: T<shape != inShell>) -> T<doneness: done, browning: light> {
+  steps {
+    let done = fry(x, [unstated], heat: medium)
+  }
+}
+macro fryLong(x) {
+  quote {
+    let long = fry($x, [unstated], heat: medium)
+  }
+}
+recipe dinner(servings: 2) {
+  ingredients {
+    egg: 4 pcs
+    onion: 1 pcs
+    oil: Oil [unstated] per serving
+    water: 1 L
+  }
+  let a = fry(crack(egg), 2 * [unstated], heat: medium)
+  let b = simmer([water, [unstated]], 1 min, heat: low)
+  let c = [unstated]
+  let d = fry([unstated], 1 min, heat: medium)
+  let e = make side(size: [unstated])
+  repeat [unstated] { let f = warmFor(oil, 1 min) }
+  let g = cut(peel(onion), slice, size: 1 mm..[unstated])
+  serve meal {
+    plate main { [unstated] }
+  }
+}
+recipe side(servings: 1, size: [unstated]) {
+  ingredients { rice: 150 g }
+  let cooked = boil(wash(rice), 10 min)
+}
+kitchen home {
+  tools { pot: Pot { capacity: [unstated] } }
+}
+kitchen today : Options {
+  cooks: [unstated]
+}

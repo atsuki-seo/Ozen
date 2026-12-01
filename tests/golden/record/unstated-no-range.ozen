@@ -1,0 +1,9 @@
+action warmWithin(x: T, time: Time in 1 min..2 min) -> T<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+}
+recipe warmOnion {
+  ingredients { onion: 1 pcs }
+  let sliced = cut(peel(onion), slice, [unstated])
+  let fried = fry(sliced, [unstated])
+  let warmed = warmWithin(fried, [unstated])
+}

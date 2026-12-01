@@ -1,0 +1,9 @@
+recipe sweetWater {
+  ingredients {
+    water: 200 ml
+    salt: [unstated]
+    sugar: [unstated]
+  }
+  let sweet = mix([water, sugar])
+  let again = mix([sweet, sugar])
+}

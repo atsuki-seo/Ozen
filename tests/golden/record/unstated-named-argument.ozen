@@ -1,0 +1,4 @@
+recipe slicedOnion {
+  ingredients { onion: 1 pcs }
+  let sliced = cut(peel(onion), slice, size: [unstated])
+}

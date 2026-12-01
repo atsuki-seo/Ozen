@@ -1,0 +1,18 @@
+macro fryFor(x, t) {
+  quote {
+    let fried = fry($x, $t)
+  }
+}
+macro doubled(x, t) {
+  quote {
+    let fried = fry($x, 2 * $t)
+  }
+}
+recipe tamagoyaki {
+  ingredients { egg: Egg 1 pcs }
+  fryFor(egg |> crack, [unstated])
+}
+recipe other {
+  ingredients { egg: Egg 1 pcs }
+  doubled(egg |> crack, [unstated])
+}

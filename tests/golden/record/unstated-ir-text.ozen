@@ -1,0 +1,8 @@
+// args: debug ir
+recipe friedEgg {
+  ingredients {
+    egg: 1 pcs
+    oil: Oil [unstated]
+  }
+  let fried = fry(mix([crack(egg), oil]), [unstated], heat: [unstated])
+}

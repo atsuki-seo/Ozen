@@ -373,6 +373,7 @@
 {"code":"TYP023","name":"untilTarget"},
 {"code":"TYP026","name":"containsMismatch"},
 {"code":"TYP025","name":"recordMark"},
-{"code":"REC003","name":"servingsMissing"}
+{"code":"REC003","name":"servingsMissing"},
+{"code":"TYP024","name":"unstatedPlace"}
 ]}}
 exit 0

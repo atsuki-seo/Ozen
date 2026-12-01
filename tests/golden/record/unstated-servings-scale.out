@@ -1,0 +1,8 @@
+recipe plainRice
+  rice : Rice 300 g
+  water : Water 400 ml
+  %1 = wash(rice) : Rice<prep has washed> 300 g
+  %2 = combine([%1, water]) : Mixture<contains Rice<prep has washed>, contains Water> 698.26..699.988 g
+  %3 = boil(%2, 1200 s) : Mixture<doneness: done, contains Rice<doneness: done, prep has washed>, contains Water<doneness: done>> 698.26..699.988 g
+result ok errors=0 warnings=0 infos=0
+exit 0

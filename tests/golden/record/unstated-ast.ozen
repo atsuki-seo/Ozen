@@ -1,0 +1,5 @@
+// args: debug ast --rules
+recipe friedEgg {
+  ingredients { egg: 1 pcs }
+  let fried = fry(crack(egg), [unstated])
+}

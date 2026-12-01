@@ -1,0 +1,8 @@
+action stir(x: T, heat: Heat) -> T {
+  uses hands, HeatSource<stovetop>, Pot
+}
+recipe friedEgg {
+  ingredients { egg: 1 pcs }
+  let fried = fry(crack(egg), 2 min, heat: [unstated])
+  let stirred = stir(fried, [unstated])
+}

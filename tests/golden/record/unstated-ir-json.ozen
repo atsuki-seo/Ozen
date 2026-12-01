@@ -1,0 +1,8 @@
+// args: check --format json --emit ir
+recipe friedEgg {
+  ingredients {
+    egg: 1 pcs
+    oil: Oil [unstated]
+  }
+  let fried = fry(mix([crack(egg), oil]), heat: [unstated], time: [unstated])
+}

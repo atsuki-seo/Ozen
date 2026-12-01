@@ -1,0 +1,4 @@
+warning LIN005 unusedValue unstated-unused.ozen:4:5-4:9 args=["salt", "Salt"]: unused value
+error LIN001 doubleUse unstated-unused.ozen:8:27-8:32 args=["sugar"]: double use
+result error errors=1 warnings=1 infos=0
+exit 1

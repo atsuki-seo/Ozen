@@ -1,0 +1,11 @@
+recipe seasoning {
+  ingredients {
+    unstated: Salt 1 g
+    pepper: Pepper 1 g
+  }
+  let both = mix([unstated, pepper])
+}
+recipe salted {
+  ingredients { unstated: Salt 1 g }
+  let mixed = mix((unstated))
+}

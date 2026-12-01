@@ -1,0 +1,8 @@
+// args: debug steps -s 4
+recipe plainRice(servings: [unstated]) {
+  ingredients {
+    rice: 75 g per serving
+    water: 400 ml
+  }
+  let cooked = boil([wash(rice), water], 20 min)
+}
