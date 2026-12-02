@@ -11,4 +11,7 @@ fi
 printf '%s\n' "$1" > "$root/VERSION"
 sed -i.bak -E "s/^( *version: *)\"[^\"]*\"/\\1\"$1\"/" "$root/stdlib/package.ozen"
 rm -f "$root/stdlib/package.ozen.bak"
+# The bundle example in cli/README.md shows the std version that `ozen bundle` prints.
+sed -i.bak -E "s/^(  std: )\"[^\"]*\"/\\1\"$1\"/" "$root/cli/README.md"
+rm -f "$root/cli/README.md.bak"
 echo "version: $1"

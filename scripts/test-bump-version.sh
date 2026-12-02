@@ -32,15 +32,16 @@ for bad in 1.2 v1.2.3 1.2.3.4 1.2.x ""; do
 done
 
 "$wt/scripts/bump-version.sh" 0.9.9 > /dev/null
-check changed-files "[ \"\$(git -C '$wt' status --porcelain | sort | tr '\n' ' ')\" = ' M VERSION  M stdlib/package.ozen ' ]"
+check changed-files "[ \"\$(git -C '$wt' status --porcelain | LC_ALL=C sort | tr '\n' ' ')\" = ' M VERSION  M cli/README.md  M stdlib/package.ozen ' ]"
 check version-file "[ \"\$(cat '$wt/VERSION')\" = 0.9.9 ]"
 check stdlib-version "grep -qx '  version: \"0.9.9\"' '$wt/stdlib/package.ozen'"
+check readme-std-version "grep -qx '  std: \"0.9.9\"' '$wt/cli/README.md'"
 check std-version-check "grep -q 'std: \"0.99.0\"' '$wt/tests/golden/bundle/std-version-check.ozen'"
 git -C "$wt" -c user.name=t -c user.email=146819854+atsuki-seo@users.noreply.github.com -c core.hooksPath=/dev/null \
   commit -q -am "bump to 0.9.9"
 
 (cd "$wt" && scripts/build-core.sh > /dev/null 2>&1)
-for g in G-CORE-GOLDEN G-CLI-TESTS G-REPO-VERSION G-RD-VERSION G-QC-VERSION G-FB-VERSION; do
+for g in G-CORE-GOLDEN G-CLI-TESTS G-REPO-VERSION G-RD-VERSION G-QC-VERSION G-FB-VERSION G-RD-DOC-EXAMPLES; do
   check "bumped $g" "'$wt/scripts/goals.sh' --root '$wt' $g > /dev/null 2>&1"
 done
 
