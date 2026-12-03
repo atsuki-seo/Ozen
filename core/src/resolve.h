@@ -50,6 +50,35 @@ typedef struct ozni_project {
   bool syntax_errors;
 } ozni_project;
 
+#define OZNI_REF_PLACES(X)                                                                                  \
+  X(INGREDIENT_PARENT, "trait", OZNI_N_Trait)                                                               \
+  X(TRAIT_PARENT, "trait", OZNI_N_Trait)                                                                    \
+  X(KIND_PARENT, "trait, kind", OZNI_N_Trait, OZNI_N_Kind)                                                  \
+  X(VESSEL_PARENT, "trait, vessel", OZNI_N_Trait, OZNI_N_Vessel)                                            \
+  X(DIRT_PARENT, "trait", OZNI_N_Trait)                                                                     \
+  X(AXES, "axis", OZNI_N_Axis)                                                                              \
+  X(FOOD, "ingredient, alias", OZNI_N_Ingredient, OZNI_N_Alias)                                             \
+  X(PARAM, "dimension, enum, ingredient, alias, trait, kind", OZNI_N_Name, OZNI_N_Enum, OZNI_N_Ingredient,  \
+    OZNI_N_Alias, OZNI_N_Trait, OZNI_N_Kind)                                                                \
+  X(USES, "trait, kind, hands", OZNI_N_Trait, OZNI_N_Kind)                                                  \
+  X(LEAVES, "dirt", OZNI_N_Dirt)                                                                            \
+  X(LEAVES_WHAT, "dirt, a food parameter", OZNI_N_Dirt)                                                     \
+  X(LEAVES_ON, "trait, kind", OZNI_N_Trait, OZNI_N_Kind)                                                    \
+  X(PLATE_ON, "vessel, a property made with vesselOrder", OZNI_N_Vessel)                                    \
+  X(KITCHEN_PLACE, "kind", OZNI_N_Kind)                                                                     \
+  X(KITCHEN_TABLEWARE, "vessel", OZNI_N_Vessel)                                                             \
+  X(UNIT, "dimension", OZNI_N_Name)                                                                         \
+  X(RULE_AFTER, "trait", OZNI_N_Trait)                                                                      \
+  X(PART_TRAITS, "trait", OZNI_N_Trait)                                                                     \
+  X(PART_EXTENDS, "a part of the same ingredient", OZNI_N_Error)                                            \
+  X(VALUE_PARAM, "dimension, enum, trait, ingredient", OZNI_N_Name, OZNI_N_Enum, OZNI_N_Trait, OZNI_N_Ingredient)
+
+typedef enum ozni_ref_place : uint8_t {
+#define OZNI_REF_ENUM(place, ...) OZNI_REF_##place,
+  OZNI_REF_PLACES(OZNI_REF_ENUM)
+#undef OZNI_REF_ENUM
+} ozni_ref_place;
+
 typedef struct ozni_resolver {
   ozni_project *pr;
   ozni_index mod;
@@ -76,6 +105,10 @@ bool ozni_resolve_name(ozni_resolver *r, ozni_index name, uint32_t start, uint32
 void ozni_resolve_expr(ozni_resolver *r, ozni_index expr);
 void ozni_resolve_type(ozni_resolver *r, ozni_index type);
 void ozni_resolve_undefined(ozni_resolver *r, ozni_index name, uint32_t start, uint32_t end);
+bool ozni_ref_allowed(const ozni_project *pr, ozni_index mod, ozni_ref_place place, ozni_index name);
+const char *ozni_ref_words(ozni_ref_place place);
+void ozni_resolve_kind(ozni_resolver *r, ozni_ref_place place, ozni_index name, uint32_t start, uint32_t end);
+bool ozni_uses_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index entry);
 bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl);
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);
 bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b);

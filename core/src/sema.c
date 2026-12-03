@@ -795,6 +795,14 @@ static bool unit_resolve(sema *s, unit_info *u) {
     ozni_qty q;
     if (qty_of(s, u->mod, u->file, valnode, &q, false)) {
       u->d = q.d;
+      if (dim >= 0) {
+        memset(&u->d, 0, sizeof u->d);
+        u->d.e[dim] = 1;
+      }
+      if (!dims_equal(q.d, u->d)) {
+        ozni_str args[2] = {S(s, dim_name_text(s, q.d)), S(s, dim_name_text(s, u->d))};
+        diag_node(s, OZNI_D_TYP_dimension, u->file, nd(s, u->file, valnode), args, 2);
+      }
       u->f = q.v;
       ok = true;
     }
@@ -2113,11 +2121,9 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
   for (uint32_t k = 0; k < n && ok; k++) {
     ozni_qty m;
     if (!to_mass(s, items[k].f, &m)) {
-      if (!same) {
+      if (!same && ozni_ref_allowed(s->pr, mod_of_file(s, file), OZNI_REF_FOOD, items[k].f->type)) {
         ozni_str arg = S(s, items[k].f->type);
         diag_node(s, OZNI_D_TYP_densityMissing, file, at, &arg, 1);
-        ok = false;
-        break;
       }
       ok = false;
       break;
@@ -3607,7 +3613,7 @@ static value eval_in(sema *s, ozni_index file, ozni_index node, const value *par
 static bool req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                     uint32_t np) {
   const ozni_node *req = nd(s, rfile, rnode);
-  if (str_is(S(s, req->text), LANG(hands))) {
+  if (str_is(S(s, req->text), LANG(hands)) || !ozni_uses_sound(s->pr, mod_at_node(s, rfile, rnode), rfile, rnode)) {
     return true;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
@@ -6423,7 +6429,9 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
   uint32_t nn = 0;
   if (on != 0) {
     for (ozni_index v = nd(s, s->file, on)->first; v != 0; v = nd(s, s->file, v)->next) {
-      nn = vessel_names(s, s->file, v, names, nn, 16);
+      if (ozni_ref_allowed(s->pr, s->mod, OZNI_REF_PLATE_ON, nd(s, s->file, v)->text)) {
+        nn = vessel_names(s, s->file, v, names, nn, 16);
+      }
     }
   } else if (dish != nullptr && dish->made_node != 0) {
     for (ozni_index c = nd(s, dish->made_file, dish->made_node)->first; c != 0;
@@ -6730,7 +6738,8 @@ static void eval_serve(sema *s, const ozni_node *serve) {
       for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
         const ozni_node *vn = nd(s, s->file, vs);
         ozni_index df, dn;
-        if (vn->kind != OZNI_N_TypeRef || !find_def(s, vn->text, &df, &dn)) {
+        if (vn->kind != OZNI_N_TypeRef || !find_def(s, vn->text, &df, &dn) ||
+            !ozni_ref_allowed(s->pr, s->mod, OZNI_REF_PLATE_ON, vn->text)) {
           continue;
         }
         if (liquid && vn->text != hold && nd(s, df, dn)->kind == OZNI_N_Property) {

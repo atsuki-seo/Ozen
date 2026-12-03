@@ -1079,6 +1079,56 @@ static void resolve_type_ref(walker *w, ozni_index file, ozni_index i) {
   resolve_contains(w, file, i);
 }
 
+static const struct {
+  const char *words;
+  ozni_node_kind kinds[7];
+} ref_places[] = {
+#define OZNI_REF_ROW(place, text, ...) [OZNI_REF_##place] = {text, {__VA_ARGS__}},
+    OZNI_REF_PLACES(OZNI_REF_ROW)
+#undef OZNI_REF_ROW
+};
+
+static ozni_node_kind kind_refused(const ozni_project *pr, ozni_index mod, ozni_ref_place place, ozni_index name) {
+  ozni_index m, d;
+  if (!ozni_project_find(pr, mod, name, &m, &d)) {
+    return OZNI_N_Error;
+  }
+  const ozni_module *dm = ozni_table_get(pr->modules, m);
+  const ozni_node *decl = node(pr, dm->file, def_at(dm, d)->node);
+  for (size_t k = 0; k < sizeof ref_places[place].kinds / sizeof ref_places[place].kinds[0]; k++) {
+    if (ref_places[place].kinds[k] != OZNI_N_Error && ref_places[place].kinds[k] == decl->kind) {
+      return OZNI_N_Error;
+    }
+  }
+  const ozni_node *made = decl->kind == OZNI_N_Property && decl->first != 0 ? node(pr, dm->file, decl->first) : nullptr;
+  if (place == OZNI_REF_PLATE_ON && made != nullptr && made->kind == OZNI_N_Call && made->first != 0 &&
+      str_eq(str_of(pr->c, node(pr, dm->file, made->first)->text), "vesselOrder")) {
+    return OZNI_N_Error;
+  }
+  return decl->kind;
+}
+
+bool ozni_ref_allowed(const ozni_project *pr, ozni_index mod, ozni_ref_place place, ozni_index name) {
+  return kind_refused(pr, mod, place, name) == OZNI_N_Error;
+}
+
+const char *ozni_ref_words(ozni_ref_place place) { return ref_places[place].words; }
+
+void ozni_resolve_kind(ozni_resolver *r, ozni_ref_place place, ozni_index name, uint32_t start, uint32_t end) {
+  ozni_node_kind refused = kind_refused(r->pr, r->mod, place, name);
+  if (refused != OZNI_N_Error) {
+    const char *allowed = ref_places[place].words, *word = ozni_decl_word(refused);
+    ozni_str args[3] = {str_of(r->pr->c, name), {allowed, (uint32_t)strlen(allowed)}, {word, (uint32_t)strlen(word)}};
+    diag(r->pr, OZNI_D_TYP_declarationKind, M(r->pr, r->mod)->file, start, end, args, 3);
+  }
+}
+
+static void resolve_ref(walker *w, ozni_index file, ozni_index i, ozni_ref_place place) {
+  const ozni_node *t = node(w->pr, file, i);
+  resolve_type_ref(w, file, i);
+  ozni_resolve_kind(w, place, t->text, t->span.start, t->span.start + str_of(w->pr->c, t->text).len);
+}
+
 static void resolve_types(walker *w, ozni_index file, ozni_index i) {
   const ozni_node *n = node(w->pr, file, i);
   if (n->kind == OZNI_N_TypeRef) {
@@ -1203,6 +1253,14 @@ static void resolve_expr_inner(walker *w, ozni_index file, ozni_index i) {
     resolve_member(w, file, i);
   } else if (k == OZNI_N_TypeRef) {
     resolve_type_ref(w, file, i);
+  } else if (k == OZNI_N_Buy) {
+    for (ozni_index c = n->first; c != 0; c = node(w->pr, file, c)->next) {
+      if (node(w->pr, file, c)->kind == OZNI_N_TypeRef) {
+        resolve_ref(w, file, c, OZNI_REF_FOOD);
+      } else {
+        resolve_expr(w, file, c);
+      }
+    }
   } else if (k == OZNI_N_Construct) {
     resolve_name(w, n->text, file, n);
     resolve_children(w, file, i);
@@ -1224,7 +1282,7 @@ static void resolve_ingredients(walker *w, ozni_index file, const ozni_node *n) 
     for (ozni_index c = item->first; c != 0; c = node(w->pr, file, c)->next) {
       if (node(w->pr, file, c)->kind == OZNI_N_TypeRef) {
         typed = true;
-        resolve_type_ref(w, file, c);
+        resolve_ref(w, file, c, OZNI_REF_FOOD);
       } else {
         resolve_expr(w, file, c);
       }
@@ -1240,6 +1298,7 @@ static void resolve_ingredients(walker *w, ozni_index file, const ozni_node *n) 
       if (lookup_global(w, tname, file, item).kind == F_NONE) {
         report_undefined(w, tname, file, item, true);
       }
+      ozni_resolve_kind(w, OZNI_REF_FOOD, tname, item->name_start, item->name_end);
     }
     bind(w, item->text, file, item, true);
   }
@@ -1259,7 +1318,7 @@ static void resolve_serve(walker *w, ozni_index file, const ozni_node *n) {
       const ozni_node *pn = node(w->pr, file, pc);
       if (pn->kind == OZNI_N_On) {
         for (ozni_index t = pn->first; t != 0; t = node(w->pr, file, t)->next) {
-          resolve_type_ref(w, file, t);
+          resolve_ref(w, file, t, OZNI_REF_PLATE_ON);
         }
       } else {
         resolve_expr(w, file, pc);
