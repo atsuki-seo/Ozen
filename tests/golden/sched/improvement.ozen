@@ -37,6 +37,6 @@ kitchen home {
     pot: Pot { count: 1 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

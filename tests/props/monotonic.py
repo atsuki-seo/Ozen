@@ -7,7 +7,7 @@ import sys
 import tempfile
 
 OPTIONS = """
-kitchen propsOptions : Options {
+options propsOptions {
   cooks: 1
 }
 """

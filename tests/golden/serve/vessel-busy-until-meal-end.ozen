@@ -11,6 +11,6 @@ kitchen home {
     bowl: SmallBowl
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

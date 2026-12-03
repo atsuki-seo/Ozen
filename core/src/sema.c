@@ -3271,14 +3271,18 @@ static void load_kitchen(sema *s) {
   }
 }
 
+static ozni_index config_decl(const sema *s, ozni_index file, ozni_index item, ozni_node_kind kind) {
+  return ozni_config_decl(s->c, &s->pr->asts[file], item, kind);
+}
+
 static ozni_index options_value(const sema *s, ozni_index id) {
   ozni_index found = 0;
   bool merge = s->c->set.options != nullptr && s->c->set.options[0] == '<';
   for (ozni_index d = merge ? nd(s, s->ofile, ozni_project_module(s->pr, mod_of_file(s, s->ofile))->root)->first
                             : s->onode;
        s->onode != 0 && d != 0; d = merge ? nd(s, s->ofile, d)->next : 0) {
-    for (ozni_index c = nd(s, s->ofile, d)->kind == OZNI_N_Kitchen ? nd(s, s->ofile, d)->first : 0; c != 0;
-         c = nd(s, s->ofile, c)->next) {
+    ozni_index decl = config_decl(s, s->ofile, d, OZNI_N_Options);
+    for (ozni_index c = decl != 0 ? nd(s, s->ofile, decl)->first : 0; c != 0; c = nd(s, s->ofile, c)->next) {
       if (nd(s, s->ofile, c)->kind == OZNI_N_Field && nd(s, s->ofile, c)->text == id) {
         found = nd(s, s->ofile, c)->first;
       }
@@ -3420,43 +3424,33 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
   }
 }
 
-static ozni_index find_config(sema *s, const char *name) {
+static ozni_index find_config(sema *s, const char *name, ozni_node_kind kind) {
   if (name == nullptr) {
     return 0;
   }
-  if (name[0] == '<') {
-    ozni_index found = 0;
-    for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
-      const ozni_module *m = mod_at(s, mi);
-      if (m->is_std || ozni_strcmp(s->c->srcs[m->file].path, name) != 0) {
-        continue;
-      }
-      for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
-        if (nd(s, m->file, c)->kind == OZNI_N_Kitchen && (found == 0 || name[1] == 'o')) {
-          s->mod = mi;
-          found = c;
-        }
-      }
-    }
-    if (found == 0) {
-      ozni_str arg = {name, (uint32_t)strlen(name)};
-      diag(s, OZNI_D_NAM_undefined, 0, 0, 0, &arg, 1);
-    }
-    return found;
-  }
-  ozni_index id = intern(s, name, strlen(name));
+  bool by_file = name[0] == '<';
+  ozni_index id = intern(s, name, strlen(name)), found = 0;
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
-    for (ozni_index c = m->is_std ? 0 : nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
-      if (nd(s, m->file, c)->kind == OZNI_N_Kitchen && nd(s, m->file, c)->text == id) {
+    if (m->is_std || (by_file && ozni_strcmp(s->c->srcs[m->file].path, name) != 0)) {
+      continue;
+    }
+    for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
+      ozni_index decl = config_decl(s, m->file, c, kind);
+      if (decl == 0 || (!by_file && nd(s, m->file, decl)->text != id)) {
+        continue;
+      }
+      if (found == 0 || (by_file && kind == OZNI_N_Options)) {
         s->mod = mi;
-        return c;
+        found = decl;
       }
     }
   }
-  ozni_str arg = S(s, id);
-  diag(s, OZNI_D_NAM_undefined, 0, 0, 0, &arg, 1);
-  return 0;
+  if (found == 0) {
+    ozni_str arg = {name, (uint32_t)strlen(name)};
+    diag(s, OZNI_D_NAM_undefined, 0, 0, 0, &arg, 1);
+  }
+  return found;
 }
 
 static void options_levels(sema *s) {
@@ -3513,13 +3507,13 @@ static void setup_configs(sema *s) {
     s->c->oom = true;
     return;
   }
-  s->knode = find_config(s, s->c->set.kitchen);
+  s->knode = find_config(s, s->c->set.kitchen, OZNI_N_Kitchen);
   s->kfile = mod_at(s, s->mod)->file;
   if (s->knode != 0) {
     load_kitchen(s);
     s->level = 2;
   }
-  s->onode = find_config(s, s->c->set.options);
+  s->onode = find_config(s, s->c->set.options, OZNI_N_Options);
   s->ofile = mod_at(s, s->mod)->file;
   ozni_index tf, tn;
   ozni_index annot = s->onode != 0 ? nd(s, s->ofile, s->onode)->first : 0;
@@ -3534,8 +3528,8 @@ static void setup_configs(sema *s) {
   bool merge = s->c->set.options != nullptr && s->c->set.options[0] == '<';
   ozni_index first_decl = merge ? nd(s, s->ofile, mod_at(s, mod_of_file(s, s->ofile))->root)->first : s->onode;
   for (ozni_index d = first_decl; d != 0; d = merge ? nd(s, s->ofile, d)->next : 0) {
-  for (ozni_index c = nd(s, s->ofile, d)->kind == OZNI_N_Kitchen ? nd(s, s->ofile, d)->first : 0; c != 0;
-       c = nd(s, s->ofile, c)->next) {
+  ozni_index decl = config_decl(s, s->ofile, d, OZNI_N_Options);
+  for (ozni_index c = decl != 0 ? nd(s, s->ofile, decl)->first : 0; c != 0; c = nd(s, s->ofile, c)->next) {
     const ozni_node *cn = nd(s, s->ofile, c);
     ozni_index ff, fn;
     if (cn->kind == OZNI_N_Field && !type_field(s, tf, tn, cn->text, &ff, &fn, 0)) {
@@ -7451,7 +7445,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
   if (k == 0) {
     return unknown();
   }
-  ozni_index people = s->onode != 0 ? options_value(s, intern(s, "people", 6)) : 0;
+  ozni_index people = s->onode != 0 ? options_value(s, intern(s, "diners", 6)) : 0;
   if (people != 0 && nd(s, s->ofile, people)->kind == OZNI_N_List && nd(s, s->ofile, people)->first != 0) {
     uint32_t who = 0;
     uint64_t reported[16] = {0};
@@ -9250,7 +9244,7 @@ static void schedule_dish(sema *s, ozni_index name) {
     ozni_index cv = s->onode != 0 ? options_value(s, intern(s, "cooks", 5)) : 0;
     cooks = cv != 0 && value_qty(s, s->ofile, cv, &q) && q.v.lo.den == 1 && q.v.lo.num > 0 ? (uint32_t)q.v.lo.num : 1;
   }
-  ozni_index people = s->onode != 0 ? options_value(s, intern(s, "people", 6)) : 0;
+  ozni_index people = s->onode != 0 ? options_value(s, intern(s, "diners", 6)) : 0;
   ozni_index cleanup = s->onode != 0 ? options_value(s, intern(s, "cleanup", 7)) : 0;
   ozni_str cleanup_text = cleanup != 0 ? S(s, nd(s, s->ofile, cleanup)->text) : (ozni_str){"", 0};
   uint32_t ntasks = 0, last_number = 0;

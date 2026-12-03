@@ -14,6 +14,6 @@ recipe gohan {
   let soaked = soak(rice)
   let cooked = cookRice(soaked)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

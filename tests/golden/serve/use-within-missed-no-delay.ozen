@@ -24,6 +24,6 @@ recipe bananaCream {
   let topped = top(sliced, whipped / 3)
   let served = rest([layered, topped], 1 min)
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

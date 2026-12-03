@@ -21,6 +21,6 @@ recipe kakiage {
   let coated = coat([onionCut, carrotCut], batter)
   let fried = coated |> deepFry
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

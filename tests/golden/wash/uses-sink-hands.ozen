@@ -28,6 +28,6 @@ recipe prepBoard {
   let touchedAgain = touch(c2, markedSugar)
   let filled = fill(water)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

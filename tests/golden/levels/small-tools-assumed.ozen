@@ -10,6 +10,6 @@ kitchen home {
     stove: IHStove
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

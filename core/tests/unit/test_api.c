@@ -15,14 +15,14 @@ static const char kitchen_text[] = "kitchen home {\n"
                                    "    stove: IHStove\n"
                                    "  }\n"
                                    "}\n";
-static const char options_text[] = "kitchen today : Options {\n"
+static const char options_text[] = "options today {\n"
                                    "  servings: 2\n"
                                    "}\n";
-static const char merged_text[] = "kitchen first : Options {\n"
+static const char merged_text[] = "options first {\n"
                                   "  cooks: 1\n"
                                   "  servings: 2\n"
                                   "}\n"
-                                  "kitchen second : Options {\n"
+                                  "options second {\n"
                                   "  cooks: 2\n"
                                   "}\n";
 
@@ -76,5 +76,42 @@ void test_api_options_merge(void) {
   CHECK(out != nullptr && strstr(out, "\"cooks\":2,") != nullptr);
   CHECK(out != nullptr && strstr(out, "\"level\":1,") != nullptr);
   recipe_free_string(&cfg, out);
+  CHECK(t.live == 0);
+}
+
+static const char lookup_text[] = "// kitchen ghost {\n"
+                                  "phrases ja \"\"\"\n"
+                                  "options ghost {\n"
+                                  "\"\"\"\n"
+                                  "kitchen first { }; local kitchen second { }\n"
+                                  "local options today {\n"
+                                  "  cooks: 2\n"
+                                  "}\n";
+
+void test_config_lookup(void) {
+  test_alloc t = {0};
+  ozni_allocator a = test_allocator(&t);
+  ozni_limits lim = ozni_default_limits();
+  ozni_source srcs[2] = {{"a.ozen", lookup_text, sizeof lookup_text - 1}, {"b.ozen", "kitchen first { }\n", 18}};
+  ozni_config_ref ref;
+  char *second = ozni_config_text(&a, &lim, srcs, 2, false, "second", &ref);
+  CHECK(ref.count == 1 && ref.file == 0 && !ref.unread);
+  CHECK(second != nullptr && strcmp(second, "\n\n\n\n                         kitchen second { }") == 0);
+  CHECK(second != nullptr && ref.len == strlen(second));
+  ozni_free_text(&a, second);
+  char *today = ozni_config_text(&a, &lim, srcs, 2, true, "today", &ref);
+  CHECK(ref.count == 1 && today != nullptr && strstr(today, "options today {\n  cooks: 2\n}") != nullptr);
+  ozni_free_text(&a, today);
+  ozni_free_text(&a, ozni_config_text(&a, &lim, srcs, 2, false, "first", &ref));
+  CHECK(ref.count == 2 && ref.file == 0 && ref.other == 1);
+  ozni_free_text(&a, ozni_config_text(&a, &lim, srcs, 2, false, "ghost", &ref));
+  CHECK(ref.count == 0 && !ref.unread);
+  ozni_free_text(&a, ozni_config_text(&a, &lim, srcs, 2, true, "ghost", &ref));
+  CHECK(ref.count == 0 && !ref.unread);
+  ozni_free_text(&a, ozni_config_text(&a, &lim, srcs, 2, false, "today", &ref));
+  CHECK(ref.count == 0);
+  lim.input_bytes = 20;
+  ozni_free_text(&a, ozni_config_text(&a, &lim, srcs, 2, false, "second", &ref));
+  CHECK(ref.count == 0 && ref.unread);
   CHECK(t.live == 0);
 }

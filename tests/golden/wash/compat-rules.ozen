@@ -61,6 +61,6 @@ recipe prepBoard {
   let a11 = mark(c10, b10)
   let b11 = touch(p3, a11)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

@@ -7,6 +7,6 @@ recipe vegetablePrep {
   let peeledCarrot = peel(carrot)
   let peeledOnion = peel(onion)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

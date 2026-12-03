@@ -433,106 +433,30 @@ static bool word_at(const char *t, size_t n, size_t i, const char *w) {
   return i + k <= n && memcmp(t + i, w, k) == 0 && (i + k == n || !ident_char(t[i + k]));
 }
 
-typedef struct decl_slice {
-  size_t file;
-  size_t start;
-  size_t end;
-  int found;
-  size_t other;
-} decl_slice;
-
-static void find_kitchen(const ozni_source *srcs, size_t n, const char *name, bool options, decl_slice *out) {
-  for (size_t f = 0; f < n; f++) {
-    const char *t = srcs[f].text;
-    size_t len = srcs[f].len, i = 0, depth = 0;
-    while (i < len) {
-      if (t[i] == '"') {
-        for (i++; i < len && t[i] != '"'; i++) {
-          i += t[i] == '\\' ? 1 : 0;
-        }
-        i++;
-        continue;
-      }
-      if (i + 1 < len && t[i] == '/' && t[i + 1] == '/') {
-        while (i < len && t[i] != '\n') {
-          i++;
-        }
-        continue;
-      }
-      if (t[i] == '{') {
-        depth++;
-      } else if (t[i] == '}' && depth > 0) {
-        depth--;
-      }
-      bool line_start = i == 0 || t[i - 1] == '\n';
-      if (depth != 0 || !line_start || !word_at(t, len, i, "kitchen")) {
-        i++;
-        continue;
-      }
-      size_t start = i, j = skip_space(t, len, i + 7);
-      bool named = name == nullptr || word_at(t, len, j, name);
-      while (j < len && ident_char(t[j])) {
-        j++;
-      }
-      j = skip_space(t, len, j);
-      bool typed = j < len && t[j] == ':';
-      while (j < len && t[j] != '{') {
-        j++;
-      }
-      size_t d = 0, k = j;
-      for (; k < len; k++) {
-        d += t[k] == '{' ? 1 : 0;
-        if (t[k] == '}' && --d == 0) {
-          break;
-        }
-      }
-      if (named && typed == options && k < len) {
-        out->found++;
-        if (out->found == 1) {
-          out->file = f;
-          out->start = start;
-          out->end = k + 1;
-        } else if (out->found == 2) {
-          out->other = f;
-        }
-      }
-      i = k < len ? k + 1 : len;
-    }
-  }
-}
-
-static char *padded_slice(const ozni_source *src, const decl_slice *s, size_t *len) {
-  size_t pad = 0;
-  for (size_t i = 0; i < s->start; i++) {
-    pad += src->text[i] == '\n' ? 1 : 0;
-  }
-  size_t col = 0;
-  for (size_t i = s->start; i > 0 && src->text[i - 1] != '\n'; i--) {
-    col++;
-  }
-  *len = pad + col + (s->end - s->start);
-  char *out = malloc(*len + 1);
-  if (out == nullptr) {
-    return nullptr;
-  }
-  memset(out, '\n', pad);
-  memset(out + pad, ' ', col);
-  memcpy(out + pad + col, src->text + s->start, s->end - s->start);
-  out[*len] = '\0';
-  return out;
-}
-
 typedef struct config_text {
   char *text;
   size_t len;
   bool by_name;
 } config_text;
 
+static void *plain_alloc(void *ctx, size_t size) {
+  (void)ctx;
+  return malloc(size);
+}
+
+static void plain_release(void *ctx, void *ptr, size_t size) {
+  (void)ctx;
+  (void)size;
+  free(ptr);
+}
+
 static int resolve_config(const project *p, const char *value, bool options, config_text *out) {
   *out = (config_text){0};
   if (value == nullptr) {
     return 0;
   }
+  const ozni_allocator plain = {plain_alloc, plain_release, nullptr};
+  ozni_config_ref ref;
   if (stat_file(value)) {
     size_t len = 0;
     char *text = read_file(value, &len);
@@ -540,37 +464,49 @@ static int resolve_config(const project *p, const char *value, bool options, con
       fprintf(stderr, "ozen: cannot read %s\n", value);
       return 2;
     }
-    if (options) {
+    ozni_source src = {value, text, len};
+    ozni_limits whole = limits;
+    whole.input_bytes = len;
+    char *slice = options ? nullptr : ozni_config_text(&plain, &whole, &src, 1, false, nullptr, &ref);
+    if (options || (slice != nullptr && ref.unread)) {
+      free(slice);
       out->text = text;
       out->len = len;
       return 0;
     }
-    ozni_source src = {value, text, len};
-    decl_slice s = {0};
-    find_kitchen(&src, 1, nullptr, false, &s);
-    if (s.found != 1) {
+    free(text);
+    if (slice != nullptr && ref.count != 1) {
       fprintf(stderr, "cli: kitchen not found in %s\n", value);
-      free(text);
+      free(slice);
       return 2;
     }
-    out->text = padded_slice(&src, &s, &out->len);
-    free(text);
-    return out->text == nullptr ? 2 : 0;
+    out->text = slice;
+    out->len = ref.len;
+    return slice == nullptr ? 2 : 0;
   }
-  decl_slice s = {0};
-  find_kitchen(p->srcs, p->n, value, options, &s);
-  if (s.found == 0) {
+  char *slice = ozni_config_text(&plain, &limits, p->srcs, p->n, options, value, &ref);
+  if (slice == nullptr) {
+    return 2;
+  }
+  if (ref.count == 0 && !ref.unread) {
     fprintf(stderr, options ? "cli: options not found: %s\n" : "cli: kitchen not found: %s\n", value);
+    free(slice);
     return 2;
   }
-  if (s.found > 1) {
+  if (ref.count > 1) {
     fprintf(stderr, options ? "cli: options are ambiguous: %s (%s, %s)\n" : "cli: kitchen is ambiguous: %s (%s, %s)\n",
-            value, p->srcs[s.file].path, p->srcs[s.other].path);
+            value, p->srcs[ref.file].path, p->srcs[ref.other].path);
+    free(slice);
     return 2;
   }
-  out->text = padded_slice(&p->srcs[s.file], &s, &out->len);
   out->by_name = true;
-  return out->text == nullptr ? 2 : 0;
+  if (ref.count == 0) {
+    free(slice);
+    return 0;
+  }
+  out->text = slice;
+  out->len = ref.len;
+  return 0;
 }
 
 static void append(char **buf, size_t *len, size_t *cap, const char *s, size_t n) {
@@ -603,7 +539,7 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
   bool any_level = levels && (opt.strict || opt.levels[0].n + opt.levels[1].n + opt.levels[2].n > 0);
   if (condition_flags() || any_level) {
     char line[512];
-    appends(&buf, &len, &cap, "kitchen cli : Options {\n");
+    appends(&buf, &len, &cap, "options cli {\n");
     const char *fields[4] = {opt.servings, opt.cooks, opt.serve_at, opt.cleanup};
     static const char *const names[4] = {"servings", "cooks", "serveAt", "cleanup"};
     for (int k = 0; k < 4; k++) {
@@ -648,17 +584,6 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
 
 /* Building through the public API */
 
-static void *api_alloc(void *ctx, size_t size) {
-  (void)ctx;
-  return malloc(size);
-}
-
-static void api_release(void *ctx, void *ptr, size_t size) {
-  (void)ctx;
-  (void)size;
-  free(ptr);
-}
-
 typedef struct api_inputs {
   config_text kitchen;
   char *options;
@@ -694,8 +619,8 @@ static void api_free(api_inputs *in) {
 static char *api_build(const project *p, const api_inputs *in, const char *entry, unsigned emit, recipe_config *cfg) {
   recipe_source *rs = calloc(p->n + 1, sizeof *rs);
   *cfg = recipe_default_config();
-  cfg->alloc = api_alloc;
-  cfg->release = api_release;
+  cfg->alloc = plain_alloc;
+  cfg->release = plain_release;
   if (rs == nullptr) {
     return nullptr;
   }

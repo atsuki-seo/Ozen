@@ -16,6 +16,6 @@ recipe roastedVegetables {
   let roastedOnion = roast(onion)
   let rested = rest([roastedPotato, roastedOnion], 5 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

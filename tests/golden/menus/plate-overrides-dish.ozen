@@ -20,6 +20,6 @@ kitchen home {
     don: Donburi { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

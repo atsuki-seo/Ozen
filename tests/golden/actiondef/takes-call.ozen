@@ -9,6 +9,6 @@ recipe r {
   }
   let s = rice |> stand(1 min) |> stand(5 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

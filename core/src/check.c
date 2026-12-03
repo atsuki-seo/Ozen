@@ -198,6 +198,76 @@ char *ozni_debug_ast_text(const ozni_allocator *a, const ozni_limits *lim, const
   return out;
 }
 
+char *ozni_config_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *srcs, size_t n,
+                       bool options, const char *name, ozni_config_ref *ref) {
+  *ref = (ozni_config_ref){0};
+  ozni_ctx c;
+  if (!ozni_ctx_init(&c, a, lim, srcs, n)) {
+    return nullptr;
+  }
+  ozni_node_kind kind = options ? OZNI_N_Options : OZNI_N_Kitchen;
+  size_t want = name != nullptr ? strlen(name) : 0;
+  ozni_span span = {0};
+  bool partial = false;
+  for (ozni_index f = 0; f < n && !c.oom; f++) {
+    ozni_ast ast = {0};
+    size_t bad = 0;
+    if (srcs[f].len > lim->input_bytes || !ozni_check_utf8(srcs[f].text, srcs[f].len, &bad)) {
+      partial = true;
+      continue;
+    }
+    if (!ozni_parse(&c, f, &ast)) {
+      break;
+    }
+    for (ozni_index i = ast.root != 0 ? ozni_node_get(&ast, ast.root)->first : 0; i != 0;
+         i = ozni_node_get(&ast, i)->next) {
+      ozni_index decl = ozni_config_decl(&c, &ast, i, kind);
+      if (decl == 0) {
+        continue;
+      }
+      const ozni_node *d = ozni_node_get(&ast, decl);
+      ozni_str text = ozni_intern_get(c.names, d->text);
+      if (name != nullptr && (text.len != want || memcmp(text.p, name, want) != 0)) {
+        continue;
+      }
+      if (ref->count == 0) {
+        ref->file = f;
+        span = d->span;
+      } else if (ref->count == 1) {
+        ref->other = f;
+      }
+      ref->count++;
+    }
+  }
+  partial = partial || c.limit_hit || ozni_table_count(c.diags) > 0;
+  ref->unread = ref->count == 0 && partial;
+  ozni_buf b = {.a = a};
+  if (!c.oom && ref->count == 1) {
+    const char *t = srcs[ref->file].text;
+    size_t line = span.start;
+    while (line > 0 && t[line - 1] != '\n') {
+      line--;
+    }
+    for (size_t i = 0; i < line; i++) {
+      if (t[i] == '\n') {
+        ozni_buf_put(&b, "\n", 1);
+      }
+    }
+    for (size_t i = line; i < span.start; i++) {
+      ozni_buf_put(&b, " ", 1);
+    }
+    ozni_buf_put(&b, t + span.start, span.end - span.start);
+    ref->len = b.len;
+  }
+  bool failed = c.oom;
+  ozni_ctx_free(&c);
+  if (failed) {
+    ozni_buf_discard(&b);
+    return nullptr;
+  }
+  return ozni_buf_finish(&b);
+}
+
 void ozni_free_text(const ozni_allocator *a, char *text) {
   if (text != nullptr) {
     a->release(a->ctx, text, strlen(text) + 1);

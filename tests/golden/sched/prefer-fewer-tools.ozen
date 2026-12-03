@@ -39,7 +39,7 @@ kitchen home {
     pot: Pot { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
   prefer: [fewerTools]
 }

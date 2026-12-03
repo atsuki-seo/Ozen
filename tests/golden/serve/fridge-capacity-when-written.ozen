@@ -38,6 +38,6 @@ kitchen home {
     fridge: Fridge { capacity: 1 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

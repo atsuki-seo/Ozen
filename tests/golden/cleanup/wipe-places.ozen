@@ -23,6 +23,6 @@ recipe porkSaute {
   let trimmed = trim(pork)
   let seared = sear(trimmed)
 }
-kitchen today : Options {
+options today {
   cleanup: beforeMeal
 }

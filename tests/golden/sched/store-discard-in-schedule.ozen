@@ -10,6 +10,6 @@ recipe teishoku {
   let (carrotPortion, carrotRest) = split(carrot, 1 pcs)
   discard(carrotRest)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

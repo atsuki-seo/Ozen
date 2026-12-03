@@ -17,7 +17,7 @@ recipe roastedPotato {
   let roasted = roast(potato)
   let baked = bake(roasted)
 }
-kitchen today : Options {
+options today {
   cooks: 1
   serveAt: 90 min
 }

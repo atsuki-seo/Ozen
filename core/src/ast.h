@@ -7,8 +7,9 @@
 #define OZNI_NODE_KINDS(X)                                                                              \
   X(Error) X(File) X(Local) X(Dimension) X(Unit) X(Base) X(Axis) X(Enum) X(Value) X(Finer) X(Trait)     \
   X(Ingredient) X(Kind) X(Vessel) X(Dirt) X(Alias) X(Rule) X(RuleCase) X(Property) X(Source) X(Action)  \
-  X(Extend) X(Param) X(Default) X(Output) X(Recipe) X(Menu) X(Kitchen) X(Type) X(TypeField) X(Check)    \
-  X(Package) X(Module) X(Bundle) X(BundleFrom) X(Phrases) X(Import) X(ImportName) X(ImportAlias)        \
+  X(Extend) X(Param) X(Default) X(Output) X(Recipe) X(Menu) X(Kitchen) X(Options) X(Type) X(TypeField)  \
+  X(Check) X(Package) X(Module) X(Bundle) X(BundleFrom) X(Phrases) X(Import) X(ImportName)              \
+  X(ImportAlias)                                                                                        \
   X(Uses) X(Takes) X(Variant) X(Steps) X(Field) X(On) X(Section) X(Marker) X(TypeRef)                   \
   X(CallArgs) X(TypeArgs) X(Alt) X(StateArg) X(BareArg) X(UnionType) X(OptionalType) X(ListType)        \
   X(RecordType) X(TupleType) X(RangedType) X(Block) X(Let) X(LetTuple) X(BindName) X(If) X(Repeat)      \

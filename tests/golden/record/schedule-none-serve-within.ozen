@@ -14,6 +14,6 @@ menu dinner {
     plate perPerson on Glass { topped } @serveWithin(30 s)
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

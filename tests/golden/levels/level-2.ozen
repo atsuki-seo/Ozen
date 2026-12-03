@@ -11,6 +11,6 @@ kitchen home {
     pan: FryingPan
   }
 }
-kitchen today : Options {
+options today {
   servings: 2
 }

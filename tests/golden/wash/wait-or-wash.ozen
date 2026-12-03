@@ -40,6 +40,6 @@ recipe washes {
   let touched = touch(c1, marked)
   let finished = slower(c2)
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

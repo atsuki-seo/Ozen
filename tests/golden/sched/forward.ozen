@@ -7,6 +7,6 @@ recipe teishoku {
   let washed = wash(rice)
   let peeled = peel(onion)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

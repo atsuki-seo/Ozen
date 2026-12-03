@@ -11,6 +11,6 @@ recipe riceBall {
   }
   let shaped = rice |> knead |> proof
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

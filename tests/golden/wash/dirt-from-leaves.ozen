@@ -26,6 +26,6 @@ recipe porkAndCabbage {
   let choppedCabbage = chop(cabbage)
   let warmed = warmUp(choppedCabbage)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

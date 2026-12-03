@@ -20,6 +20,6 @@ recipe prepBoard {
   let marked = mark(pork)
   let touched = touch(c1, marked)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

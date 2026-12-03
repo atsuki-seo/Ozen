@@ -24,6 +24,6 @@ menu bananaCream(people: 2) {
     plate perPerson on DeepPlate { topped }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

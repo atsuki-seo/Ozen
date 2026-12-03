@@ -4,6 +4,6 @@ kitchen home {
     floor: Floor { capacity: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

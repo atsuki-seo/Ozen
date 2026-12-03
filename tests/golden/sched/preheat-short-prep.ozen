@@ -17,6 +17,6 @@ recipe potatoGratin {
   let prepared = prepare(potato)
   let baked = bake(prepared)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

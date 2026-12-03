@@ -418,7 +418,7 @@ static bool names_decl(ozni_node_kind k) {
   static const ozni_node_kind kinds[] = {
       OZNI_N_Unit,   OZNI_N_Axis, OZNI_N_Enum,    OZNI_N_Trait,    OZNI_N_Ingredient, OZNI_N_Kind,
       OZNI_N_Vessel, OZNI_N_Dirt, OZNI_N_Alias,   OZNI_N_Property, OZNI_N_Source,     OZNI_N_Action,
-      OZNI_N_Recipe, OZNI_N_Menu, OZNI_N_Kitchen, OZNI_N_Type,     OZNI_N_Rule,
+      OZNI_N_Recipe, OZNI_N_Menu, OZNI_N_Kitchen, OZNI_N_Options,  OZNI_N_Type,       OZNI_N_Rule,
   };
   for (size_t i = 0; i < sizeof kinds / sizeof kinds[0]; i++) {
     if (kinds[i] == k) {
@@ -1008,7 +1008,8 @@ static found resolve_name(walker *w, ozni_index name, ozni_index file, const ozn
     report_undefined(w, name, file, at, false);
   } else if (f.kind == F_DEF && w->in_dish) {
     const ozni_def *d = def_at(M(w->pr, f.module), f.def);
-    if (node(w->pr, M(w->pr, f.module)->file, d->node)->kind == OZNI_N_Kitchen) {
+    ozni_node_kind k = node(w->pr, M(w->pr, f.module)->file, d->node)->kind;
+    if (k == OZNI_N_Kitchen || k == OZNI_N_Options) {
       ozni_str arg = str_of(w->pr->c, name);
       diag_node(w->pr, OZNI_D_NAM_kitchenReference, file, at, &arg, 1);
     }
@@ -1674,6 +1675,18 @@ ozni_index ozni_project_import_target(const ozni_project *pr, ozni_index mod, oz
     }
   }
   return NONE;
+}
+
+ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind) {
+  const ozni_node *n = ozni_node_get(ast, item);
+  if (n->kind == OZNI_N_Local && n->first != 0) {
+    item = n->first;
+    n = ozni_node_get(ast, item);
+  }
+  const ozni_node *type = n->kind == OZNI_N_Kitchen && n->first != 0 ? ozni_node_get(ast, n->first) : nullptr;
+  bool typed = type != nullptr && type->kind == OZNI_N_TypeRef && !str_eq(str_of(c, type->text), "Kitchen");
+  ozni_node_kind is = typed ? OZNI_N_Options : n->kind;
+  return is == kind ? item : 0;
 }
 
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i) {

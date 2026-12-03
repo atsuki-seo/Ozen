@@ -23,6 +23,6 @@ recipe prepBoard {
   let markedChicken = mark(ch, secondPork)
   c1
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

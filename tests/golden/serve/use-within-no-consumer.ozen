@@ -9,6 +9,6 @@ recipe whippedCream {
   }
   let whipped = whisk([cream, sugar]) @useWithin(10 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

@@ -10,6 +10,6 @@ kitchen home {
     dishwasher: Dishwasher
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

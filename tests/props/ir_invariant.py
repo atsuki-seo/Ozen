@@ -21,7 +21,7 @@ KITCHENS = {
 def extras():
     text = ""
     for k in (1, 2, 3):
-        text += f"\nkitchen propsCooks{k} : Options {{\n  cooks: {k}\n}}\n"
+        text += f"\noptions propsCooks{k} {{\n  cooks: {k}\n}}\n"
     for name, body in KITCHENS.items():
         text += f"\nkitchen {name} {{\n  {body}\n}}\n"
     return text

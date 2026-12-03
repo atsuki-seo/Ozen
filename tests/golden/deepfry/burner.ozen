@@ -16,6 +16,6 @@ recipe potatoAndSoup {
   let boiled = water |> boilWater
   let fried = potato |> deepFry(oil, 5 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

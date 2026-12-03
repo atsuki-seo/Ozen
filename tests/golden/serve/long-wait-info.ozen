@@ -30,6 +30,6 @@ menu dinner {
     plate perPerson on SoupBowl { waterGlass }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

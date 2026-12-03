@@ -56,6 +56,7 @@ bool ozni_render_modules(const ozni_project *pr, ozni_buf *b);
 bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                        ozni_index *out_def);
 ozni_index ozni_project_find_module(const ozni_project *pr, ozni_index name);
+ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind);
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,
                                ozni_index *defs, size_t cap);
 ozni_index ozni_project_import_target(const ozni_project *pr, ozni_index mod, ozni_index import);

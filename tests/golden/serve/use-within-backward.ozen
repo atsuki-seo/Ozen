@@ -22,7 +22,7 @@ recipe potatoTempura {
   let coated = coat(sliced, batter)
   let fried = fryBattered(coated)
 }
-kitchen today : Options {
+options today {
   cooks: 1
   serveAt: 60 min
 }

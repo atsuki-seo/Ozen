@@ -16,6 +16,6 @@ recipe porkAndCabbage {
   let trimmedPork = trim(pork, style: dice)
   let trimmedCabbage = trim(c1, prev: trimmedPork)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

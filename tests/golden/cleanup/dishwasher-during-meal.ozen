@@ -33,7 +33,7 @@ kitchen home {
     board: CuttingBoard
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
   cleanup: afterMeal
 }

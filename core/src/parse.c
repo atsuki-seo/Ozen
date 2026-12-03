@@ -2039,6 +2039,15 @@ static ozni_index decl(parser *p) {
     body_into(p, n, BODY_PLAIN);
     return p->failed ? 0 : finish(p, n);
   }
+  if (text_is(p, t, "options")) {
+    mark(p, OZNI_R_options);
+    ozni_index n = node_here(p, OZNI_N_Options);
+    advance(p);
+    set_text(p, n, name_of(p, n));
+    annotations(p, n);
+    body_into(p, n, BODY_PLAIN);
+    return p->failed ? 0 : finish(p, n);
+  }
   if (text_is(p, t, "type")) {
     return type_decl(p);
   }
@@ -2049,7 +2058,7 @@ static ozni_index decl(parser *p) {
 static bool is_decl_word(const parser *p) {
   static const char *const words[] = {"dimension", "unit",   "axis",   "trait",  "ingredient", "alias",    "kind",
                                       "vessel",    "dirt",   "rule",   "action", "extend",     "recipe",   "menu",
-                                      "kitchen",   "enum",   "type",   "property", "source"};
+                                      "kitchen",   "options", "enum",  "type",   "property", "source"};
   if (!at(p, OZNI_T_IDENT)) {
     return false;
   }
@@ -2081,6 +2090,16 @@ static bool item(parser *p, ozni_index parent) {
       removed_block(p, gone[k].word, gone[k].instead);
       return false;
     }
+  }
+  ozni_index skip = local ? 1 : 0;
+  const ozni_token *word = tok_at(p, skip), *colon = tok_at(p, skip + 2), *type = tok_at(p, skip + 3);
+  if (word->kind == OZNI_T_IDENT && text_is(p, word, "kitchen") && colon->kind == OZNI_T_COLON &&
+      type->kind == OZNI_T_IDENT && text_is(p, type, "Options")) {
+    if (local) {
+      advance(p);
+    }
+    removed_block(p, "kitchen : Options", "options");
+    return false;
   }
   if (local) {
     mark(p, OZNI_R_local_decl);

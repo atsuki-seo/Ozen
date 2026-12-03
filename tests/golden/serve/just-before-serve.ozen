@@ -26,6 +26,6 @@ menu dinner {
     plate perPerson on Glass { topped } @justBeforeServe
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

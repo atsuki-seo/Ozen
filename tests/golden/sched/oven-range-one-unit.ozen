@@ -18,6 +18,6 @@ recipe sideDishes {
   let baked = bake(potato)
   let zapped = zap(carrot)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

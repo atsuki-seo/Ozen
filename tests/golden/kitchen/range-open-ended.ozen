@@ -8,6 +8,6 @@ kitchen home {
     steamer: Steamer { tiers: 4 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 0
 }

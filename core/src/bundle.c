@@ -61,7 +61,8 @@ static ozni_node_kind item_kind(const bundler *b, ozni_index file, ozni_index i)
 
 static void take(bundler *b, ozni_index mi, ozni_index top) {
   ozni_index file = mod(b, mi)->file;
-  if (top == 0 || !user_module(b, mi) || b->marked[file][top] || item_kind(b, file, top) == OZNI_N_Kitchen) {
+  if (top == 0 || !user_module(b, mi) || b->marked[file][top] || item_kind(b, file, top) == OZNI_N_Kitchen ||
+      item_kind(b, file, top) == OZNI_N_Options) {
     return;
   }
   b->marked[file][top] = true;

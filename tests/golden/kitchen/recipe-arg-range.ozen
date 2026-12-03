@@ -3,6 +3,6 @@ recipe curry(servings: Count in 1..20 = 4) {
   ingredients { onion: 1 pcs }
   let peeled = peel(onion)
 }
-kitchen today : Options {
+options today {
   servings: 30
 }

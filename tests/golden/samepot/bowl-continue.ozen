@@ -8,7 +8,7 @@ kitchen home {
     bowl: MixingBowl { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }
 recipe sweetEgg {

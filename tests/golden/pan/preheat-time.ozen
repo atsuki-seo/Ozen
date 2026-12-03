@@ -11,6 +11,6 @@ recipe friedPork {
   ingredients { pork: 200 g }
   let fried = pork |> fry(5 min, heat: high)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

@@ -34,6 +34,6 @@ kitchen home {
     stove: IHStove { burners: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

@@ -28,6 +28,6 @@ recipe vegetableTempura {
   let coatedOnion = coat(slicedOnion, batter / 2)
   let fried = fryBattered([coatedPotato, coatedOnion])
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

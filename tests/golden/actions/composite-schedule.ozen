@@ -9,6 +9,6 @@ recipe dicedOnion {
   ingredients { onion: 1 pcs }
   let diced = prepOnion(onion)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

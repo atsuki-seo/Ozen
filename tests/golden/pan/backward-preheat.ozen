@@ -16,7 +16,7 @@ recipe porkAndSoup {
   let boiled = water |> boilWater
   let fried = pork |> fry(5 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
   serveAt: 3600 s
 }

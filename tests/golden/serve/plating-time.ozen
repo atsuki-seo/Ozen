@@ -14,7 +14,7 @@ menu dinner {
     plate perPerson on DeepPlate { stewBowl }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
   serveAt: 60 min
 }

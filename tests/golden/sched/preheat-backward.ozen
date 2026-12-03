@@ -17,7 +17,7 @@ recipe potatoGratin {
   let prepared = potato |> prepare
   let baked = prepared |> bake
 }
-kitchen today : Options {
+options today {
   cooks: 1
   serveAt: 3600 s
 }

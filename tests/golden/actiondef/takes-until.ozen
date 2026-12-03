@@ -19,6 +19,6 @@ recipe r {
   }
   let t = bun |> toast(until: doneness >= done)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

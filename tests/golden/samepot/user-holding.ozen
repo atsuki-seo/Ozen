@@ -17,7 +17,7 @@ kitchen home {
     wok: Wok { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }
 recipe porkAndOnion {

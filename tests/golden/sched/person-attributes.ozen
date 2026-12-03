@@ -8,7 +8,7 @@ recipe teishoku {
   let sliced = cut(peeled, style: slice)
   let washed = wash(rice)
 }
-kitchen today : Options {
+options today {
   cooks: 2
-  people: [Person { avoids: [Knife] }, Person {}]
+  diners: [Diner { avoids: [Knife] }, Diner {}]
 }

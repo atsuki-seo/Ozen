@@ -18,6 +18,6 @@ recipe friedAndBoiled {
   let later = potato / 2 |> rest(60 min)
   let second = deepFry(later, oil / 2, 3 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

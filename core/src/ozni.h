@@ -84,6 +84,17 @@ char *ozni_bundle_text(const ozni_allocator *a, const ozni_limits *lim, const oz
                        const ozni_source *srcs, size_t n, const ozni_source *phrases, size_t nphrases, int *has_errors);
 char *ozni_unbundle_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *src, int *has_errors);
 void ozni_free_text(const ozni_allocator *a, char *text);
+
+typedef struct ozni_config_ref {
+  size_t count;
+  size_t file;
+  size_t other;
+  size_t len;
+  bool unread;
+} ozni_config_ref;
+
+char *ozni_config_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_source *srcs, size_t n,
+                       bool options, const char *name, ozni_config_ref *ref);
 char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_settings *set,
                     const ozni_source *srcs, size_t n, unsigned emit, int *has_errors);
 

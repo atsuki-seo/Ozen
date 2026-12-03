@@ -16,6 +16,6 @@ recipe porkStirFry {
   let trimmedPork = trim(pork)
   let trimmedCabbage = trim(cabbage)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

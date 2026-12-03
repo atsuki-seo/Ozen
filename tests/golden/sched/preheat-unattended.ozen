@@ -19,6 +19,6 @@ recipe roastPotatoSalad {
   let shredded = shred(cabbage)
   let rested = rest([roasted, shredded], 5 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

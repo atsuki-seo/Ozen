@@ -28,6 +28,6 @@ recipe gratinAndNaan {
   let crisped = crisp(brushed)
   let rested = rest([baked, crisped], 1 min)
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

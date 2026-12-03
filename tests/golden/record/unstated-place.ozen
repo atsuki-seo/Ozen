@@ -32,6 +32,6 @@ recipe side(servings: 1, size: [unstated]) {
 kitchen home {
   tools { pot: Pot { capacity: [unstated] } }
 }
-kitchen today : Options {
+options today {
   cooks: [unstated]
 }

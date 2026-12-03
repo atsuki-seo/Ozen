@@ -7,6 +7,6 @@ recipe bibimbapPrep {
   let washedRice = wash(rice)
   let washedSprouts = wash(beans)
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

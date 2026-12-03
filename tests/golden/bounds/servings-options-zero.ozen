@@ -5,6 +5,6 @@ recipe soup {
   }
   let warmed = warm(water)
 }
-kitchen today : Options {
+options today {
   servings: 0
 }

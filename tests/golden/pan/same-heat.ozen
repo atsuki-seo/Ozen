@@ -12,6 +12,6 @@ recipe friedPork {
   let first = fry(pork / 2, 3 min, heat: medium)
   let second = fry(pork / 2, 3 min, heat: medium)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

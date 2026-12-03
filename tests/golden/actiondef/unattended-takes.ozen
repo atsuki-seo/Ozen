@@ -9,6 +9,6 @@ recipe r {
   }
   let p = rice |> proof
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

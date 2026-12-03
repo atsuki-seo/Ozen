@@ -21,6 +21,6 @@ recipe roastedPotato {
   let crisped = crisp(roasted)
   let baked = bake(crisped)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

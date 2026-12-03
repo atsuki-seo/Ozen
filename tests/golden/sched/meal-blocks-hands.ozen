@@ -28,6 +28,6 @@ menu dinner {
     plate perPerson on Glass { sweetPlate }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

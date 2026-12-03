@@ -21,7 +21,7 @@
      serve steps takes true uses variant where. They cannot be identifiers, but a reserved
      word may be a field name or a named argument (word ':').
    - The declaration words (action alias axis bundle dimension dirt enum extend ingredient kind
-     kitchen menu property recipe rule source trait type unit vessel) and the words
+     kitchen menu options property recipe rule source trait type unit vessel) and the words
      after amount any as base before contains from on ordered plate set are matched by their text only where
      the rules below name them, so they can also be names (kitchen.floor).
 *)
@@ -30,7 +30,7 @@ file          := { SEP } [ item { SEP { SEP } item } ] { SEP } ;
 item          := local_decl | decl | import | module | bundle | phrases | package ;
 local_decl    := 'local' decl ;
 decl          := dimension | unit | axis | trait | ingredient | alias | kind | vessel | dirt | rule
-               | action | extend | recipe | menu | kitchen | enum | type_decl | property | source ;
+               | action | extend | recipe | menu | kitchen | options | enum | type_decl | property | source ;
 
 dimension     := 'dimension' IDENT { ',' IDENT } annotations ;
 unit          := 'unit' IDENT [ ':' type_ref ] '=' ( 'base' | expr ) annotations ;
@@ -60,6 +60,7 @@ param         := IDENT ':' ( quantity | literal | unstated_value | type [ '=' ex
 recipe        := 'recipe' IDENT [ '(' [ params ] ')' ] [ '->' type ] annotations block ;
 menu          := 'menu' IDENT [ '(' [ params ] ')' ] annotations block ;
 kitchen       := 'kitchen' IDENT [ ':' type_ref ] annotations decl_body ;
+options       := 'options' IDENT annotations decl_body ;
 type_decl     := 'type' IDENT [ ':' type_list ] annotations type_body ;
 type_body     := '{' { SEP } [ type_member { list_sep type_member } ] { SEP } '}' ;
 type_member   := check | type_field ;

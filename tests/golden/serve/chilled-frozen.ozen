@@ -40,6 +40,6 @@ kitchen home {
     freezer: Freezer
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

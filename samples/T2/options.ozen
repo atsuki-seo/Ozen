@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC-BY-4.0
-kitchen family : Options {
-  people: [Person { picks: [Oyakodon] }, Person { picks: [Oyakodon] }, Person { picks: [Oyakodon] },
-    Person { picks: [ToriDon], allergies: [egg] }]
+options family {
+  diners: [Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] },
+    Diner { picks: [ToriDon], allergies: [egg] }]
 }
-kitchen mixedUp : Options {
-  people: [Person { picks: [Oyakodon] }, Person { picks: [Oyakodon] }, Person { picks: [ToriDon] },
-    Person { picks: [Oyakodon], allergies: [egg] }]
+options mixedUp {
+  diners: [Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] }, Diner { picks: [ToriDon] },
+    Diner { picks: [Oyakodon], allergies: [egg] }]
 }

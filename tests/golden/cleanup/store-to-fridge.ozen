@@ -15,6 +15,6 @@ recipe gohan {
   store(rest)
   let steeped = steep(portion)
 }
-kitchen today : Options {
+options today {
   cleanup: afterMeal
 }

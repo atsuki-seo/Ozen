@@ -35,6 +35,6 @@ recipe tea(servings: 1) {
     plate main { boiled }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

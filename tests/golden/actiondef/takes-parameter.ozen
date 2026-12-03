@@ -9,6 +9,6 @@ recipe r {
   }
   let h = rice |> hold(4 min)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

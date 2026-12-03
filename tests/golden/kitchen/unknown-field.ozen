@@ -4,7 +4,7 @@ kitchen home {
     stove: IHStove { capacity: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cookz: 2
-  people: [Person { pickz: [Naan] }]
+  diners: [Diner { pickz: [Naan] }]
 }

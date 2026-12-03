@@ -20,6 +20,6 @@ recipe gohan {
   ingredients { potato: 1 pcs }
   let soaked = steam(potato)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

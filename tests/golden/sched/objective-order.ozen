@@ -35,6 +35,6 @@ menu dinner {
     plate perPerson on DeepPlate { c1 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
 }

@@ -9,7 +9,7 @@ kitchen home {
     pan: FryingPan { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }
 recipe porkSoup {

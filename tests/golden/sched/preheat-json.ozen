@@ -13,6 +13,6 @@ recipe roastPotato {
   }
   let roasted = roast(potato, 220 degC)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

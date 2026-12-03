@@ -14,6 +14,6 @@ recipe roastedPotato {
   let roasted = roast(potato)
   let browned = roast(roasted)
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

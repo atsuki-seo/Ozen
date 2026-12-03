@@ -26,7 +26,7 @@ menu dinner {
     plate perPerson on FlatPlate { saladPlate }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 2
   cleanup: afterMeal
 }

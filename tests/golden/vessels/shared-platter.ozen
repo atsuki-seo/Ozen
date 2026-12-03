@@ -19,6 +19,6 @@ kitchen home {
     platter: Platter { count: 2 }
   }
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

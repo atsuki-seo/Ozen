@@ -16,6 +16,6 @@ recipe teishoku {
   let trimmedPork = trim(pork)
   let trimmedLettuce = trim(lettuce, trimmedPork)
 }
-kitchen today : Options {
+options today {
   cleanup: none
 }

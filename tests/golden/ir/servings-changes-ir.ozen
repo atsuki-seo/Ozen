@@ -5,6 +5,6 @@ recipe gohan(servings: Count = 2) {
     let washed = wash(rice / servings)
   }
 }
-kitchen today : Options {
+options today {
   servings: 3
 }

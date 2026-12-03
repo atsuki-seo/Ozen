@@ -9,6 +9,6 @@ recipe r {
   }
   let k = rice |> knead
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

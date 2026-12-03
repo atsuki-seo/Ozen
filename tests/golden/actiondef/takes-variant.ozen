@@ -23,6 +23,6 @@ recipe r {
   }
   let c = rice |> cook
 }
-kitchen today : Options {
+options today {
   cooks: 1
 }

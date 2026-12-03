@@ -855,7 +855,7 @@ type Kitchen {
 enum StrictMode { off, on }
 type DiagnosticName {
 }
-type Person {
+type Diner {
   picks: [Dish] = []
   allergies: [AllergenKind] = []
   avoids: [Tool] = []
@@ -866,7 +866,7 @@ type Options {
   cleanup: Cleanup = none @needs(kitchen)
   serveAt: Time?
   prefer: [Preference] = []
-  people: [Person] = []
+  diners: [Diner] = []
   strict: StrictMode = off
   allow: [DiagnosticName] = []
   warn: [DiagnosticName] = []

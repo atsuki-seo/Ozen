@@ -98,7 +98,7 @@ export function settingsText(spec, values) {
     }
   }
   kitchen += '}\n';
-  let options = 'kitchen today : Options {\n';
+  let options = 'options today {\n';
   for (const f of spec.options) {
     const text = written(f);
     if (text !== null) {
