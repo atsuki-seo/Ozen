@@ -2,12 +2,12 @@
 action wait(x: Food, minutes: Time) -> x {
   uses hands
 }
-action rest(x: Food, time: Time) -> x {
+action pause(x: Food, time: Time) -> x {
   uses hands
 }
 recipe r {
   ingredients {
     rice: 300 g
   }
-  let w = rice |> wait(7 min) |> rest(3 min)
+  let w = rice |> wait(7 min) |> pause(3 min)
 }
