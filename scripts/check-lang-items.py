@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import argparse
+import glob
+import os
+import re
+import sys
+
+KINDS = ("builtin", "dimension", "unit", "axis", "enum", "trait", "ingredient", "kind", "vessel", "dirt",
+         "alias", "rule", "property", "source", "action", "type", "value")
+WHOLE = ("cleaning", "Cleanup", "Preference")
+ROW = re.compile(r'^OZNI_LANG\(\s*([A-Za-z_]\w*)\s*,\s*([a-z]+)\s*,\s*([A-Za-z_]\w*)\s*,\s*"[^"]+"\s*\)\s*$')
+DECL = re.compile(r"^(?:local[ \t]+)?(dimension|unit|axis|enum|trait|ingredient|kind|vessel|dirt|alias|rule|property|"
+                  r"source|action|type)[ \t]+([^\n]*)", re.M)
+NAME = re.compile(r"[A-Za-z_]\w*")
+VALUE_SEP = re.compile(r"\s*,\s*(?![^()]*\))")
+
+
+def fail(message):
+    sys.stderr.write(f"check-lang-items: {message}\n")
+    sys.exit(2)
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError as e:
+        fail(f"cannot read {path}: {e.strerror}")
+
+
+def rows_of(path):
+    rows = []
+    for n, line in enumerate(read(path).splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("//"):
+            continue
+        m = ROW.match(line)
+        if not m:
+            fail(f'{path}:{n}: not a row OZNI_LANG(name, kind, owner, "use")')
+        name, kind, owner = m.groups()
+        if kind not in KINDS:
+            fail(f"{path}:{n}: unknown kind {kind}")
+        if (kind == "value") == (owner == "_"):
+            fail(f"{path}:{n}: a value names its axis or enum, and any other row has the owner _")
+        if (name, kind, owner) in rows or (kind != "value" and any(name == n and k != "value" for n, k, _ in rows)):
+            fail(f"{path}:{n}: {name} is listed twice")
+        rows.append((name, kind, owner))
+    return rows
+
+
+def blank(text, strings):
+    """The text with comments (and strings, when asked) replaced by spaces, at the same length."""
+    out, i = [], 0
+    while i < len(text):
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+        elif strings and text.startswith('"""', i):
+            end = text.find('"""', i + 3)
+            end = len(text) if end < 0 else end + 3
+        elif strings and text[i] == '"':
+            end = text.find('"', i + 1)
+            end = len(text) if end < 0 else end + 1
+        else:
+            out.append(text[i])
+            i += 1
+            continue
+        out.append(re.sub(r"[^\n]", " ", text[i:end]))
+        i = end
+    return "".join(out)
+
+
+def library(folder):
+    """The declarations of the library as {(kind, name)}, and the values of each axis and enum."""
+    decls, values = set(), {}
+    paths = sorted(glob.glob(os.path.join(folder, "**", "*.ozen"), recursive=True))
+    if not paths:
+        fail(f"no .ozen file in {folder}")
+    for path in paths:
+        text = blank(read(path), True)
+        for m in DECL.finditer(text):
+            kind, rest = m.groups()
+            if kind == "dimension":
+                for name in NAME.findall(rest.split("@")[0]):
+                    decls.add((kind, name))
+                continue
+            first = NAME.match(rest)
+            if not first:
+                continue
+            decls.add((kind, first.group(0)))
+            if kind not in ("axis", "enum"):
+                continue
+            head = text.find("\n", m.start())
+            brace = text.find("{", m.start(), len(text) if head < 0 else head)
+            if brace < 0:
+                continue
+            depth, end = 0, brace
+            for end in range(brace, len(text)):
+                depth += {"{": 1, "(": 1, "}": -1, ")": -1}.get(text[end], 0)
+                if depth == 0:
+                    break
+            found, depth, line = [], 0, ""
+            for ch in text[brace + 1:end] + "\n":
+                if ch in "({":
+                    depth += 1
+                elif ch in ")}":
+                    depth -= 1
+                if depth == 0 and ch == "\n":
+                    if line.split()[:1] != ["finer"]:
+                        found += [w.group(0) for w in map(NAME.match, VALUE_SEP.split(line.strip())) if w]
+                    line = ""
+                else:
+                    line += ch
+            values[first.group(0)] = found
+    return decls, values
+
+
+def literals(path):
+    """The string literals of a C file as (line, text), without comments, characters and includes."""
+    text, out, i, line = read(path), [], 0, 1
+    while i < len(text):
+        ch = text[i]
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = len(text) if end < 0 else end + 2
+            line += text.count("\n", i, end)
+            i = end
+        elif ch == "#" and re.match(r"#[ \t]*include\b", text[i:i + 40]):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+        elif ch in "\"'":
+            j = i + 1
+            while j < len(text) and text[j] != ch and text[j] != "\n":
+                j += 2 if text[j] == "\\" else 1
+            if ch == '"':
+                out.append((line, text[i + 1:j]))
+            i = j + 1
+        else:
+            line += ch == "\n"
+            i += 1
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--table", required=True)
+    ap.add_argument("--std", required=True)
+    ap.add_argument("--core", required=True)
+    ap.add_argument("--allow", required=True)
+    args = ap.parse_args()
+
+    rows = rows_of(args.table)
+    decls, values = library(args.std)
+    allowed = {line.split()[0] for line in read(args.allow).splitlines() if line.split()}
+
+    missing = []
+    for name, kind, owner in rows:
+        if kind == "builtin":
+            continue
+        if kind == "value":
+            if name not in values.get(owner, []):
+                missing.append(f"not declared: {name} (a value of {owner})")
+        elif (kind, name) not in decls:
+            missing.append(f"not declared: {name} ({kind})")
+    for owner in WHOLE:
+        listed = {name for name, kind, o in rows if kind == "value" and o == owner}
+        for value in values.get(owner, []):
+            if value not in listed:
+                missing.append(f"not declared: the value {value} of {owner} has no row")
+
+    names = {name for _, name in decls}
+    for found in values.values():
+        names.update(found)
+    outside = []
+    files = sorted(glob.glob(os.path.join(args.core, "*.c")) + glob.glob(os.path.join(args.core, "*.h")))
+    if not files:
+        fail(f"no C file in {args.core}")
+    for path in files:
+        for line, text in literals(path):
+            if text in names and text not in allowed:
+                outside.append(f'literal: {path}:{line}: "{text}"')
+
+    for message in missing + outside:
+        sys.stderr.write(message + "\n")
+    print(f"lang-items: {len(rows)} rows, {len(missing)} not declared, "
+          f"{len(outside)} literals outside the table and the allow list")
+    return 1 if missing or outside else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

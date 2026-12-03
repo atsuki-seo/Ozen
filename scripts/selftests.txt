@@ -58,3 +58,4 @@ scripts/check-sample-schedules.py scripts/test-check-sample-schedules.sh
 scripts/check-std-same.py scripts/test-check-std-same.sh
 scripts/plan-tables.py scripts/test-plan-tables.sh
 scripts/check-removed.sh scripts/test-check-removed.sh
+scripts/check-lang-items.py scripts/test-check-lang-items.sh
