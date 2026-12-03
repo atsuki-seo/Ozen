@@ -28,6 +28,7 @@ Each plan names its goals in its §5; the commands in the §5 code blocks are au
 - `plans/ozen-cooking-feedback.md`: the cooking feedback (cracking eggs, `until:` and subject-first calls); goals `G-FB-*`, from the tag `fb-start`.
 - `plans/ozen-dev-setup.md`: agent rules, the development setup, English documents, the reference and releases; goals `G-DS-*`, from the tag `ds-start`.
 - `plans/ozen-record-checks.md`: using Ozen as a checkable record (unstated and supplied values, sources, positions and the record checks); goals `G-RC-*`, from the tag `rc-start`.
+- `plans/ozen-language-restructure.md`: restructuring the language (removed syntax, the definition stage, general rules for arguments, composites and effects, menus and people, one path for the outputs); goals `G-LR-*`, from the tag `lr-start`.
 
 ## Publishing
 
