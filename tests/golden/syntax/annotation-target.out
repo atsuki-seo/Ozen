@@ -1,3 +1,4 @@
 error TYP017 annotationTarget annotation-target.ozen:3:24-3:35 args=["unattended"]: annotation target
-result error errors=1 warnings=0 infos=0
+error TYP017 annotationTarget annotation-target.ozen:4:27-4:38 args=["unattended"]: annotation target
+result error errors=2 warnings=0 infos=0
 exit 1
