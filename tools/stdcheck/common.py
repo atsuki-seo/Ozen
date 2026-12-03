@@ -93,6 +93,10 @@ def walk_values(defn):
                 v = dict(m["for"])
                 v["annotations"] = v.get("annotations", []) + m.get("annotations", [])
                 yield path + ["time"], v
+            elif m.get("takes") is not None:
+                v = dict(m["takes"])
+                v["annotations"] = v.get("annotations", []) + m.get("annotations", [])
+                yield path + ["time"], v
 
     variants = [m for m in defn["members"] if "variant" in m]
     yield from members([m for m in defn["members"] if "variant" not in m], base)
