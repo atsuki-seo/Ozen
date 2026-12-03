@@ -135,6 +135,123 @@ if ! grep -q '^FAIL  local user.email' <<< "$got"; then
 fi
 rm -rf "$r"
 
+ci_repo() {
+  local r
+  r=$(new_repo); licenses "$r"
+  mkdir -p "$r/ci"
+  printf 'linux\nwasm\n' > "$r/ci/jobs.txt"
+  printf 'linux G-REPO-LICENSE-TEXT\n' > "$r/ci/goals.txt"
+  git -C "$r" add -A
+  git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -m base
+  printf '%s\n' "$r"
+}
+
+fake_gh() {
+  local bin
+  bin=$(mktemp -d)
+  cat > "$bin/gh" <<'SH'
+#!/usr/bin/env bash
+case "$1 $2" in
+  "run list") [ -n "${FAKE_SHA:-}" ] && echo "$FAKE_SHA 42" ;;
+  "run view") echo "${FAKE_JOBS:-linux success}" ;;
+  "run download")
+    while [ $# -gt 0 ]; do [ "$1" = -D ] && dir=$2; shift; done
+    mkdir -p "$dir" && printf '%s\n' "$FAKE_RESULTS" > "$dir/linux.txt" ;;
+esac
+SH
+  chmod +x "$bin/gh"
+  printf '%s\n' "$bin"
+}
+
+ci_expect() {
+  local name=$1 repo=$2 want_last=$3 want_status=$4 got got_status
+  shift 4
+  cases=$((cases + 1))
+  set +e
+  got=$(env -u GITHUB_ACTIONS PATH="$gh_bin:$PATH" FAKE_SHA="$(git -C "$repo" rev-parse HEAD)" "$@" \
+    "$goals" --root "$repo" G-REPO-LICENSE-TEXT 2>/dev/null | tail -n 1)
+  got_status=$?
+  set -e
+  if [ "$got" != "$want_last" ] || [ "$got_status" -ne "$want_status" ]; then
+    echo "FAIL $name: got '$got' (status $got_status), want '$want_last' (status $want_status)" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$repo"
+}
+
+gh_bin=$(fake_gh)
+
+r=$(ci_repo)
+ci_expect ci-goal-reads-ci "$r" "goal G-REPO-LICENSE-TEXT: pass (1 checks)" 0 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass"
+
+r=$(ci_repo)
+ci_expect ci-goal-failed-in-ci "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT fail"
+
+r=$(ci_repo)
+ci_expect ci-goal-job-failed "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" FAKE_JOBS="linux failure"
+
+r=$(ci_repo)
+ci_expect ci-goal-no-run "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" FAKE_SHA=
+
+r=$(ci_repo)
+printf 'changed\n' >> "$r/LICENSE-APACHE"
+git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -am later
+cases=$((cases + 1))
+set +e
+got=$(env -u GITHUB_ACTIONS PATH="$gh_bin:$PATH" FAKE_SHA="$(git -C "$r" rev-parse HEAD~1)" FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  "$goals" --root "$r" G-REPO-LICENSE-TEXT 2>/dev/null | tail -n 1)
+set -e
+[ "$got" = "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" ] || { echo "FAIL ci-goal-run-behind-head: got '$got'" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
+r=$(ci_repo)
+cases=$((cases + 1))
+set +e
+got=$(env -u GITHUB_ACTIONS PATH="$gh_bin:$PATH" "$goals" --root "$r" --local G-REPO-LICENSE-TEXT 2>/dev/null | tail -n 1)
+set -e
+[ "$got" = "goal G-REPO-LICENSE-TEXT: pass (5 checks)" ] || { echo "FAIL ci-goal-local: got '$got'" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
+r=$(ci_repo)
+cases=$((cases + 1))
+set +e
+got=$(GITHUB_ACTIONS=true "$goals" --root "$r" G-REPO-LICENSE-TEXT 2>/dev/null | tail -n 1)
+set -e
+[ "$got" = "goal G-REPO-LICENSE-TEXT: pass (5 checks)" ] || { echo "FAIL ci-goal-in-actions: got '$got'" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
+r=$(ci_repo)
+cases=$((cases + 1))
+set +e
+"$goals" --root "$r" --job linux >/dev/null 2>&1
+got_status=$?
+set -e
+got=$(cat "$r/out/goals/linux.txt" 2>/dev/null || true)
+[ "$got" = "G-REPO-LICENSE-TEXT pass" ] && [ "$got_status" -eq 0 ] ||
+  { echo "FAIL ci-job-results: got '$got' (status $got_status)" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
+r=$(ci_repo)
+printf 'Copyright (c) <year> <copyright holders>\n' >> "$r/LICENSE-MIT"
+cases=$((cases + 1))
+set +e
+"$goals" --root "$r" --job linux >/dev/null 2>&1
+got_status=$?
+set -e
+got=$(cat "$r/out/goals/linux.txt" 2>/dev/null || true)
+[ "$got" = "G-REPO-LICENSE-TEXT fail" ] && [ "$got_status" -eq 1 ] ||
+  { echo "FAIL ci-job-results-fail: got '$got' (status $got_status)" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
+r=$(ci_repo)
+cases=$((cases + 1))
+set +e
+"$goals" --root "$r" --job nojob >/dev/null 2>&1
+got_status=$?
+set -e
+[ "$got_status" -eq 2 ] || { echo "FAIL ci-job-unknown: status $got_status" >&2; failed=$((failed + 1)); }
+rm -rf "$r" "$gh_bin"
+
 r=$(new_repo)
 expect unknown-goal "$r" G-NO-SUCH-GOAL "" 2
 
