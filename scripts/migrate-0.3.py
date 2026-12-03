@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """Rewrite .ozen files from the forms of 0.2.0 to the forms of 0.3.
 
-usage: migrate-0.3.py --step STEP [--std FILE] [--skip PREFIX]... [--check] FILE...
+usage: migrate-0.3.py --step STEP [--style STYLE] [--std FILE] [--skip PREFIX]... [--check] FILE...
 
 Steps:
   actions  x: T<...> becomes x: Food<...>, and an output -> T<...> names the parameter.
@@ -10,6 +10,8 @@ Steps:
            (when it has a parameter time: Time) or takes 0 s.
            --style same keeps every line where it is (for tests whose outputs show positions);
            --style lines puts takes on a line of its own.
+  options  kitchen NAME : Options { ... } becomes options NAME { ... }, its field people becomes diners,
+           and the type Person becomes Diner.
 """
 
 import argparse
@@ -342,9 +344,67 @@ def step_takes(text, style, std_times):
     return out + text[pos:]
 
 
+def mask(text):
+    """Return the text with the insides of strings and comments replaced by spaces, at the same length."""
+    out, i = [], 0
+    while i < len(text):
+        if text.startswith('"""', i):
+            end = text.find('"""', i + 3)
+            end = len(text) if end < 0 else end + 3
+        elif text[i] == '"':
+            end = text.find('"', i + 1)
+            line = text.find("\n", i)
+            end = (len(text) if line < 0 else line) if end < 0 or 0 <= line < end else end + 1
+        elif text.startswith("//", i):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+        else:
+            out.append(text[i])
+            i += 1
+            continue
+        out.append(re.sub(r"[^\n]", " ", text[i:end]))
+        i = end
+    return "".join(out)
+
+
+OPTIONS_HEAD = re.compile(r"^((?:local[ \t]+)?)kitchen([ \t]+[A-Za-z_]\w*)[ \t]*:[ \t]*Options\b(?=\s*\{)", re.M)
+OPTIONS_TYPE = re.compile(r"^type[ \t]+Options\b(?=\s*\{)", re.M)
+PEOPLE_FIELD = re.compile(r"(?<![\w.])people(?=[ \t]*:)")
+
+
+def step_options(text):
+    masked = mask(text)
+    edits = []
+    for head in (OPTIONS_HEAD, OPTIONS_TYPE):
+        for m in head.finditer(masked):
+            brace = masked.index("{", m.end())
+            end = brace_end(masked, brace)
+            if end < 0:
+                continue
+            if head is OPTIONS_HEAD:
+                edits.append((m.start(), m.end(), f"{m.group(1)}options{m.group(2)}"))
+            depth = 0
+            for i in range(brace + 1, end):
+                if masked[i] in "{([":
+                    depth += 1
+                elif masked[i] in "})]":
+                    depth -= 1
+                elif depth == 0:
+                    f = PEOPLE_FIELD.match(masked, i)
+                    if f:
+                        edits.append((f.start(), f.end(), "diners"))
+    for m in re.finditer(r"(?<![\w.])Person\b", masked):
+        edits.append((m.start(), m.end(), "Diner"))
+    out, pos = "", 0
+    for start, end, new in sorted(edits):
+        out += text[pos:start] + new
+        pos = end
+    return out + text[pos:]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", required=True, choices=["actions", "takes"])
+    ap.add_argument("--step", required=True, choices=["actions", "takes", "options"])
     ap.add_argument("--style", default="same", choices=["same", "lines"])
     ap.add_argument("--std", default="stdlib/prelude.ozen")
     ap.add_argument("--skip", action="append", default=[])
@@ -361,8 +421,10 @@ def main():
         text = open(path, encoding="utf-8", errors="surrogateescape").read()
         if args.step == "actions":
             new = step_actions(text, food_traits([std, text]))
-        else:
+        elif args.step == "takes":
             new = step_takes(text, args.style, std_times)
+        else:
+            new = step_options(text)
         if new == text:
             continue
         changed += 1
