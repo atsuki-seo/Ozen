@@ -73,6 +73,10 @@ static const char prelude[] = "dimension Time\n"
                               "}\n"
                               "action peel(food: Food<donenes: done>, other: Food<doneness: rare>) -> food {\n"
                               "  takes 1 min\n"
+                              "}\n"
+                              "enum Heat { low, high }\n"
+                              "action sear(food: Food, h: Heat = done, t: Time = 5 g, l: Heat = 3 min) -> food {\n"
+                              "  takes 1 min\n"
                               "}\n";
 
 static const char expected[] =
@@ -94,7 +98,10 @@ static const char expected[] =
     "error TYP028 effectForm std/prelude.ozen:59:39-59:55 args=[\"steam\", \"<doneness: done>\"]: effect form\n"
     "error NAM001 undefined std/prelude.ozen:62:24-62:31 args=[\"donenes\"]: undefined\n"
     "error TYP013 axisValue std/prelude.ozen:62:62-62:66 args=[\"doneness\", \"rare\"]: axis value\n"
-    "result error errors=17 warnings=0 infos=0\n";
+    "error TYP013 axisValue std/prelude.ozen:66:35-66:39 args=[\"Heat\", \"done\"]: axis value\n"
+    "error TYP001 dimension std/prelude.ozen:66:51-66:54 args=[\"Mass\", \"Time\"]: dimension\n"
+    "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
+    "result error errors=20 warnings=0 infos=0\n";
 
 // A linker takes the embedded std out of the static library only to resolve a name that is still missing, so
 // defining both of its names here makes the core read this std.
