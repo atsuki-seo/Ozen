@@ -767,21 +767,6 @@ Each checkable claim has one item ID. Where an item says "the table", a test nam
 | `lines`, `notRecorded` | a recipe |
 | `cue` | an `enum` |
 
-**Compiler-known names** (`core/src/lang_items.def`; P2-1 completes the list from the code and records it in §9):
-
-| Kind | Names |
-| --- | --- |
-| built in, no declaration | `Food`, `hands`, `sameFoodSameState`, `sameTool`, `allergicPerson` |
-| dimensions | `Mass`, `Volume`, `Length`, `Time`, `Temperature`, `Count` |
-| traits | `Hazard`, `Allergen`, `RawEdible`, `Liquid`, `Staining`, `HoldsLiquid`, `Holding`, `HeatSource`, `CuttingSurface`, `Tool`, `Place`, `Chilling`, `Freezing`, `Washing`, `Vessel` |
-| kinds | `Sink`, `Dishwasher` |
-| axes and enums | `doneness`, `cleaning`, `Heat`, `Hardness`, `Cue`, `Cleanup`, `Preference`, `AllergenKind` |
-| ingredients | `Mixture`, `Assembly` |
-| actions | `combine`, `plate`, `layer`, `store`, `clean`, `wipe` |
-| types | `Kitchen`, `Options`, `Diner`, and every `type` of `std` whose name ends in `Spec` |
-| values | `done` (of `doneness`), `cut` (of `shape`), `soft` and `hard` (of `Hardness`), and the values of `cleaning`, `Cleanup` and `Preference` |
-| properties | `strict`, `longWait`, `soakTime`, `tablewareWashTime`, `smallTools`, `nominalCutSize` |
-
 **Built-in functions and constructors** (known names in the expressions of S1258):
 
 | Kind | Names |
@@ -789,6 +774,23 @@ Each checkable claim has one item ID. Where an item says "the table", a test nam
 | functions | `ceil`, `floor`, `min`, `max`, `len`, `volume`, `heating`, `split`, `fct` |
 | constructors of a `property` | `serveWithin`, `keepWarm`, `chilled`, `frozen`, `vessel`, `vesselOrder`, `diagnostics` |
 | kitchen values | `kitchen.NAME.FIELD`, `kitchen.has(KIND)` |
+
+**Compiler-known names** (`core/src/lang_items.def`; the list as P2-1 completed it from the code, recorded in §9. Every name in backticks in the second column is a row of the file, and `G-LR-LANG-ITEMS` compares the two):
+
+| Kind | Names |
+| --- | --- |
+| built in, no declaration | `Food`, `hands`, `sameFoodSameState`, `sameTool`, `allergicPerson` |
+| dimensions | `Mass`, `Volume`, `Time`, `Temperature`, `Count` |
+| traits | `Hazard`, `Allergen`, `RawEdible`, `Liquid`, `Staining`, `HoldsLiquid`, `Holding`, `HeatSource`, `CuttingSurface`, `Tool`, `Place`, `Chilling`, `Freezing`, `Vessel` |
+| kinds | `Sink`, `Dishwasher` |
+| axes | `doneness`, `shape`, `cleaning` |
+| enums | `Cue`, `Hardness`, `Cleanup`, `Preference`, `StrictMode` |
+| ingredients | `Mixture`, `Assembly` |
+| actions | `combine`, `plate`, `layer`, `store`, `clean`, `wipe` |
+| types | `Kitchen`, `Options`, and the types of the entries of a kitchen: `EquipmentSpec`, `VesselSpec`, `FloorSpec`, `CounterSpec`, `StoveSpec`, `OvenSpec`, `ContainerSpec`, `FryingPanSpec`, `RiceCookingSpec`, `FridgeSpec`, `FreezerSpec` |
+| values | `done` (of `doneness`); `cut` (of `shape`); `soft`, `hard` (of `Hardness`); `none`, `rinse`, `wash`, `soakThenWash` (of `cleaning`); `none`, `beforeMeal`, `afterMeal` (of `Cleanup`); `fewerWashes`, `lessWaiting`, `fewerTools`, `steadyPace` (of `Preference`); `on` (of `StrictMode`) |
+| properties | `strict`, `longWait`, `soakTime`, `tablewareWashTime`, `smallTools`, `nominalCutSize` |
+| sources | `provisional` |
 
 ### 4.16 Invariants
 
@@ -1643,6 +1645,26 @@ Decisions that wait for the user (not checks of this plan's work):
   - `G-LR-NO-OLD-FORMS` for `.ozen` files: `cgolden/actiondef/no-typevar` wrote the example of S1244, `x: T<shape: peeled>`, which the goal counts as an old form outside `removed/` and `silent/`. The golden uses the one-letter name `Q` (the same commit); `T` as a name that is not defined stays in `cgolden/silent/output-unbound`. The core has no rule for a letter, so the two inputs take the same path.
   - `G-FB-SITE`: five examples of `site/index.html` used `kitchen twoCooks : Options`, `x: T` and `uses ... for`, and the checker runs them. They are in the new forms (commit `aadbff7`), ahead of P6-3, which rewrites the rest of the page's text.
   - `info: true` of `afterStaining` is back in `spec/vocab/dirt.yaml` (commit `0407399`): §4.17 changes only the rows of `FatLevel` and of the case for `dessert` there, and no goal reads the key. `std` has no `@info`.
+- P2-1 (2026-12-04): `core/src/lang_items.def` holds 78 rows `OZNI_LANG(name, kind, owner, "use")`, and the core names a definition or a value of `std` only by the identifier that the table generates (`core/src/lang.h`, `core/src/lang.c`). `scripts/check-lang-items.py` (self-test: 35 cases, 0 failed) prints `lang-items: 78 rows, 0 not declared, 0 literals outside the table and the allow list`; `scripts/lang-items-allow.txt` has 9 words. `NAM024 reservedName` is registered after `SYN018`. `std` declares `ingredient Assembly` as a structural ingredient. The goldens number 830 (`langitems/` 3, `silent/std-replaced`). `G-LR-LANG-ITEMS` passes.
+  - The completed list (the table of §4.15 is rewritten from the file): built in `Food`, `hands`, `sameFoodSameState`, `sameTool`, `allergicPerson`; 5 dimensions; 14 traits; the kinds `Sink`, `Dishwasher`; the axes `doneness`, `shape`, `cleaning`; the enums `Cue`, `Hardness`, `Cleanup`, `Preference`, `StrictMode`; the ingredients `Mixture`, `Assembly`; 6 actions; 13 types; 16 values; 6 properties; the source `provisional`.
+  - Changes of the list against the plan as written. Added, because the code names them: the axis `shape` (the thickness of a cut), the enum `StrictMode` with its value `on` (the option `strict`), the source `provisional` (the mark of a provisional value), and each `...Spec` type of `std` as a row of its own (the core finds the type of a kitchen entry by the suffix `Spec`). Removed, because no code names them: `Length`, `Washing`, `Heat`, `AllergenKind`, `Diner`. The values of `cleaning`, `Cleanup` and `Preference` are 11 rows.
+  - The table of built-in functions and constructors stands before the table of compiler-known names in §4.15, because the third command of `G-LR-LANG-ITEMS` reads every table from that heading to §4.16 and those functions are not rows.
+  - Beyond S1282, the checker also asks that the value rows of `cleaning`, `Cleanup` and `Preference` stand in the order of their declarations (the core takes the order of the cleaning levels from the rows), and that every `type` of `std` whose name ends in `Spec` has a row. The core fails to compile when the rows of one of the three change in number or order without the code that reads them.
+- How S1280 is read (2026-12-04, to report to the user):
+  - Every declaration that enters the names of a module is a definition here, a `recipe`, a `menu`, a `kitchen` and an `options` block included: at `lr-start` each of them replaced a name of `std` with the info `NAM006`, and `recipe plate` took the place of the action `plate`.
+  - A row that is a value reserves nothing: `enum Finish { done, wash, none }` gives no diagnostic, because a value is not a definition.
+  - The definition that gets `NAM024` is left out of the names of its module, and its body is not checked. `std`, or the built-in meaning, stays in effect, so a later use of the name is read as the name of `std`.
+  - `property strict = diagnostics(...)` outside `std` gives no `NAM024`: it adds diagnostics to the group `strict` (the roadmap's S191, `cgolden/dim/strict-group-extended`) and replaces nothing, like `extend action`. Any other compiler-known property written with `diagnostics(...)` is `NAM024`.
+  - `-k NAME` and `--options NAME` still find a kitchen or an options block whose name is reserved, so that the run shows `NAM024` instead of the CLI's "not found".
+  - Five existing goldens of `tests/golden/decl/` declare names of `std` to test the syntax through `debug ast`; they pass, and `check` on them would give `NAM024`.
+- "Read `cleaning`, `Cleanup` and `Preference` from their declarations" (P2-1) is met by the rows and the checker: the meaning of each value is code, so the core cannot take a new value from a declaration, and the goal fails when `std` and the table differ. An options field is already checked against the declared enum (`config/options-bad-value`). A level of a rule case that is not a value of `cleaning` is still read as the default without a diagnostic; P2-2 makes it `NAM001` (`cgolden/silent/rule-unknown`).
+- Mutation check: `G-LR-LANG-ITEMS` — S1278, `str_is(name, "Hazard")` is added in `core/src/sema.c`: `lang-items: 78 rows, 0 not declared, 1 literals outside the table and the allow list`. Restored: pass
+- Mutation check: `G-LR-LANG-ITEMS` — S1279, `Assembly` is removed from `stdlib/prelude.ozen`: `not declared: Assembly (ingredient)`, `lang-items: 78 rows, 1 not declared, 0 literals outside the table and the allow list`. Restored: pass
+- Mutation check: `cgolden/silent/std-replaced`, `cgolden/langitems/reserved-each-kind` — S1280, a reserved name keeps the info `NAM006`: both goldens failed. Restored: pass
+- Mutation check: `cgolden/langitems/non-definition-names` — S1280, the word is reserved everywhere, tried as four changes (a `let` and a parameter; `extend action`; a kitchen entry; a value of an enum): the golden failed with each, and with the first `cgolden/linear/unused-non-food` and `cgolden/menus/make-buy-swap` failed too. Reserving `strict` for a property made with `diagnostics(...)` made it and `cgolden/dim/strict-group-extended` fail; freeing every such property made `cgolden/langitems/reserved-each-kind` fail. Restored: pass
+- Mutation check: `cgolden/langitems/other-name-override` — S1280, every name of `std` is reserved: the golden failed, with five others that override a name of `std` (`modules/import-shadows-axis`, `modules/local-overrides-import`, `safety/allergen-bowl`, `safety/allergen-in-portion`, `serve/use-within-kakiage`). Restored: pass
+- Mutation check: `G-LR-LANG-ITEMS` — S1281, `Assembly` is left undeclared in `std` (the same change as for S1279): the row is reported as not declared. `cgolden/composite/assembly-type` of the same row is added in P3-4. Restored: pass
+- Mutation check: `G-LR-LANG-ITEMS` — S1282, `enum Preference` gains the value `quietKitchen` in `std` only: `not declared: the value quietKitchen of Preference has no row`. Restored: pass
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
