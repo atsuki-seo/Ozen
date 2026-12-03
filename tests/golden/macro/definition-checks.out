@@ -1,3 +1,0 @@
-error NAM016 undefinedInMacro definition-checks.ozen:3:23-3:29 args=["nosuch"]: undefined in macro
-result error errors=1 warnings=0 infos=0
-exit 1

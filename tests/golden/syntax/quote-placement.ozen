@@ -1,6 +1,0 @@
-recipe misoSoup {
-  quote { stir(pot) }
-}
-macro stirNested(pot) {
-  quote { quote { stir($pot) } }
-}

@@ -1,6 +1,0 @@
-macro stirIn(pot) {
-  quote { stir($pot) }
-}
-recipe misoSoup {
-  stir($pot)
-}

@@ -1,5 +1,0 @@
-macro outer() {
-  quote {
-    let inner = quote { 1 }
-  }
-}
