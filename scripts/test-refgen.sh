@@ -12,9 +12,9 @@ cases=0
 failed=0
 
 action() {
-  printf '{"kind":"action","name":"%s","module":"%s","local":%s,"params":[%s],"output":{"text":"T<shape: peeled>"},"members":[{"uses":[{"text":"Peeler"}],"for":{"text":"1..2 min"}}]}' "$@"
+  printf '{"kind":"action","name":"%s","module":"%s","local":%s,"params":[%s],"output":{"text":"x<shape: peeled>"},"members":[{"uses":[{"text":"Peeler"}],"annotations":[]},{"takes":{"text":"1..2 min","annotations":[]},"annotations":[]},{"variant":"byHand","members":[{"uses":[{"text":"hands"}],"annotations":[]},{"takes":{"text":"time","annotations":[]},"annotations":[]}],"annotations":[]}]}' "$@"
 }
-x_param='{"name":"x","type":{"text":"T<shape: whole | shape: inShell, doneness >= done>","alts":[[{"axis":"shape","op":":","value":"whole"}],[{"axis":"shape","op":":","value":"inShell"},{"axis":"doneness","op":">=","value":"done"}]]},"default":null},{"name":"size","type":{"text":"Length in 0 mm<.."},"default":{"text":"3 mm"}}'
+x_param='{"name":"x","type":{"text":"Food<shape: whole | shape: inShell, doneness >= done>","alts":[[{"axis":"shape","op":":","value":"whole"}],[{"axis":"shape","op":":","value":"inShell"},{"axis":"doneness","op":">=","value":"done"}]]},"default":null},{"name":"size","type":{"text":"Length in 0 mm<.."},"default":{"text":"3 mm"}}'
 defs() {
   printf '{"schemaVersion":1,"definitions":[%s,%s,%s,%s%s]}\n' \
     "$(action zest std.prelude false "$x_param")" "$(action grate std.prelude false "$x_param")" \
@@ -55,6 +55,8 @@ diag="$work/a/diagnostics.md"
 check std-only-public "grep -q '^## \`zest\`' $std && ! grep -q secretPeel $std && ! grep -q userPeel $std"
 check params-and-state "grep -qF '\`size\`: \`Length in 0 mm<..\`, default \`3 mm\`' $std &&
   grep -qF '\`x\` is \`shape: whole\` or \`shape: inShell, doneness >= done\`' $std"
+check uses-and-takes "grep -qx -- '- Uses \`Peeler\`' $std && grep -qx -- '- Takes \`1..2 min\`' $std &&
+  grep -qx -- '  - Uses \`hands\`' $std && grep -qx -- '  - Takes \`time\`' $std"
 check phrase-text "grep -qF 'Recipe text: \"Zest <x> finely\"' $std"
 check every-diagnostic "grep -q '^## SYN001 \`invalidUtf8\`' $diag && grep -q '^## SAF009 \`rawFishOnBoard\`' $diag &&
   grep -qx -- '- Severity: warning' $diag"
