@@ -1,0 +1,12 @@
+// args: check
+unit cup : Volume = 200 ml @cue
+enum Glaze { sticky, glossy } @lines(heading: 1)
+recipe soup(servings: Count = 2) {
+  ingredients {
+    water: Water 400 ml @lines(heading: 1, step: 1)
+  }
+  let boiled = boil(water, 5 min) @cue @source(step: 3) @notRecorded(note: 1)
+  serve main {
+    plate perPerson on SoupBowl { boiled @supplied(impliedStep, reason: "not written") }
+  }
+}
