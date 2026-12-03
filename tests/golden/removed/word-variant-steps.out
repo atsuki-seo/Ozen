@@ -1,0 +1,4 @@
+error SYN018 removedSyntax word-variant-steps.ozen:5:5-5:10 args=["steps in variant", "takes"]: removed syntax
+error SYN003 unexpectedToken word-variant-steps.ozen:12:7-12:8 args=["="]: unexpected token
+result error errors=2 warnings=0 infos=0
+exit 1

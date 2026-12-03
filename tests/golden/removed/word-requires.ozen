@@ -1,0 +1,7 @@
+// args: check
+recipe onionGratin requires Oven {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}

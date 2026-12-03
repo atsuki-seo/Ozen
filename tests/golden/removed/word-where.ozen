@@ -1,0 +1,10 @@
+// args: check
+action stew(x: T) -> T<doneness: done> where T: Vegetable {
+  uses hands, Pot for 10 min
+}
+recipe a {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}

@@ -1,0 +1,6 @@
+schedule riceBall level=1 cooks=1
+  0..120 (120) %2 knead by cook1
+  120..1920 (1920) %3 proof unattended
+  total 1920
+result ok errors=0 warnings=0 infos=0
+exit 0

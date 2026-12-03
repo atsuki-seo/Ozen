@@ -1,0 +1,4 @@
+error SYN018 removedSyntax word-any-use.ozen:2:35-2:41 args=["before any use", "wash"]: removed syntax
+error SYN003 unexpectedToken word-any-use.ozen:7:7-7:8 args=["="]: unexpected token
+result error errors=2 warnings=0 infos=0
+exit 1

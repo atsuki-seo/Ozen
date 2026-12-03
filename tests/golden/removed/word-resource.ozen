@@ -1,0 +1,9 @@
+// args: check
+resource stove
+resource sink : Washing
+recipe a {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}

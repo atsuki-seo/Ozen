@@ -1,0 +1,13 @@
+// args: check
+action cook(x: T) -> T<doneness: done> {
+  variant pot {
+    uses hands, Pot for 25 min
+    steps { boil; simmer }
+  }
+}
+recipe a {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}
