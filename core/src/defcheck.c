@@ -92,26 +92,6 @@ static void parents(checker *k, ozni_index decl, ozni_ref_place place) {
   }
 }
 
-static void types(checker *k, ozni_index type, ozni_ref_place place) {
-  ozni_node_kind kind = own(k, type)->kind;
-  if (kind == OZNI_N_TypeRef) {
-    kind_at(k, place, type);
-  } else if (kind == OZNI_N_ListType || kind == OZNI_N_OptionalType || kind == OZNI_N_UnionType ||
-             kind == OZNI_N_RangedType) {
-    for (ozni_index c = own(k, type)->first; c != 0; c = own(k, c)->next) {
-      types(k, c, place);
-    }
-  }
-}
-
-static void params(checker *k, ozni_index holder, ozni_ref_place place) {
-  for (ozni_index p = own(k, holder)->first; p != 0; p = own(k, p)->next) {
-    if (own(k, p)->kind == OZNI_N_Param && own(k, p)->first != 0) {
-      types(k, own(k, p)->first, place);
-    }
-  }
-}
-
 static bool axis_has(const checker *k, decl_ref axis, ozni_index value) {
   for (ozni_index v = nd(k, axis.file, axis.node)->first; v != 0; v = nd(k, axis.file, v)->next) {
     if (nd(k, axis.file, v)->kind == OZNI_N_Value && nd(k, axis.file, v)->text == value) {
@@ -243,6 +223,77 @@ static void parts(checker *k, ozni_index decl) {
       kind_at(k, OZNI_REF_PART_EXTENDS, own(k, extends)->first);
     } else {
       ozni_resolve_undefined(&k->r, base->text, base->span.start, base->span.end);
+    }
+  }
+}
+
+static bool part_declared(const checker *k, ozni_index name) {
+  for (ozni_index mi = 0; mi < ozni_table_count(k->pr->modules); mi++) {
+    const ozni_module *m = ozni_project_module(k->pr, mi);
+    for (ozni_index d = 0; m->defs != nullptr && d < ozni_table_count(m->defs); d++) {
+      decl_ref decl = {mi, m->file, ((const ozni_def *)ozni_table_get(m->defs, d))->node};
+      ozni_node_kind kind = nd(k, decl.file, decl.node)->kind;
+      if ((kind == OZNI_N_Ingredient || kind == OZNI_N_Trait) && has_part(k, decl, name, 0)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+static void requirement(checker *k, ozni_index type, uint32_t depth) {
+  for (ozni_index ta = own(k, type)->first; ta != 0; ta = own(k, ta)->next) {
+    for (ozni_index alt = own(k, ta)->kind == OZNI_N_TypeArgs ? own(k, ta)->first : 0; alt != 0;
+         alt = own(k, alt)->next) {
+      for (ozni_index a = own(k, alt)->first; a != 0; a = own(k, a)->next) {
+        const ozni_node *an = own(k, a);
+        uint32_t end = an->span.start + text(k, an->text).len;
+        decl_ref named;
+        if (an->kind == OZNI_N_ContainsArg) {
+          if (an->first != 0 && depth < 32) {
+            requirement(k, an->first, depth + 1);
+          }
+        } else if (an->kind == OZNI_N_BareArg) {
+          if (!find_decl(k, k->mod, an->text, &named) && !part_declared(k, an->text)) {
+            ozni_resolve_undefined(&k->r, an->text, an->span.start, end);
+          }
+        } else if (an->kind == OZNI_N_StateArg && ozni_resolve_name(&k->r, an->text, an->span.start, end) &&
+                   find_decl(k, k->mod, an->text, &named)) {
+          const ozni_node *v = an->first != 0 ? own(k, an->first) : nullptr;
+          if (v != nullptr && v->kind == OZNI_N_Call && v->first != 0) {
+            v = own(k, v->first);
+          }
+          if (nd(k, named.file, named.node)->kind != OZNI_N_Axis) {
+            ozni_resolve_kind(&k->r, OZNI_REF_AXES, an->text, an->span.start, end);
+          } else if (v != nullptr && v->kind == OZNI_N_Name && !axis_has(k, named, v->text)) {
+            ozni_str args[2] = {text(k, an->text), text(k, v->text)};
+            report(k, OZNI_D_TYP_axisValue, v, args, 2);
+          }
+        }
+      }
+    }
+  }
+}
+
+static void types(checker *k, ozni_index type, ozni_ref_place place) {
+  ozni_node_kind kind = own(k, type)->kind;
+  if (kind == OZNI_N_TypeRef) {
+    kind_at(k, place, type);
+    if (food_type(k, (decl_ref){k->mod, k->file, 0}, type)) {
+      requirement(k, type, 0);
+    }
+  } else if (kind == OZNI_N_ListType || kind == OZNI_N_OptionalType || kind == OZNI_N_UnionType ||
+             kind == OZNI_N_RangedType) {
+    for (ozni_index c = own(k, type)->first; c != 0; c = own(k, c)->next) {
+      types(k, c, place);
+    }
+  }
+}
+
+static void params(checker *k, ozni_index holder, ozni_ref_place place) {
+  for (ozni_index p = own(k, holder)->first; p != 0; p = own(k, p)->next) {
+    if (own(k, p)->kind == OZNI_N_Param && own(k, p)->first != 0) {
+      types(k, own(k, p)->first, place);
     }
   }
 }
