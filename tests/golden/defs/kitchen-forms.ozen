@@ -1,0 +1,42 @@
+// args: check
+type Base : Options {
+  check bigCrew: cooks <= 2 else warn
+}
+type Mine : Base {
+}
+kitchen today : Mine {
+  cooks: 1
+}
+kitchen home {
+  plcaes {
+    stove: Nosuch { nosuch: 3 }
+  }
+  places {
+    bare
+    inner { }
+    counter: 3
+    shelf: lib.Pot
+  }
+  tools: [Pot]
+  calibration {
+    stovetop
+    oven: scale(1)
+    ovne: 3 g
+    microwave: 110 %
+  }
+}
+kitchen cabin : Nosuch {
+  places {
+    stove: Nosuch
+  }
+}
+kitchen tent : Onion {
+  places {
+    oven: Oven { nosuch: 3 }
+  }
+}
+kitchen hut {
+  places {
+    oven: Oven { nosuch: 3 }
+  }
+}
