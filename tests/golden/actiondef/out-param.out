@@ -1,5 +1,6 @@
 recipe cured
   pork : Pork 200 g
   %1 = cure(pork) : Pork<doneness: done, prep has salted> 200 g
+  %2 = torch(10 s, %1) : Pork<doneness: done, browning: light, prep has salted> 200 g
 result ok errors=0 warnings=0 infos=0
 exit 0

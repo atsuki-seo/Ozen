@@ -2,9 +2,13 @@
 action cure(x: Food) -> x<doneness: done, prep has salted> {
   uses hands for 1 min
 }
+action torch(time: Time, x: Food) -> x<browning: light> {
+  uses hands for 1 min
+}
 recipe cured {
   ingredients {
     pork: 200 g
   }
   let c = pork |> cure
+  let t = torch(10 s, c)
 }
