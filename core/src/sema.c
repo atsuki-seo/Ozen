@@ -2247,6 +2247,17 @@ static ozni_index axis_value_node(const sema *s, const axis_state *st, ozni_inde
   return 0;
 }
 
+static bool find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *xf, ozni_index *xn) {
+  if (find_from(s, file, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis) {
+    return true;
+  }
+  ozni_index saved = s->mod;
+  s->mod = s->pr->prelude;
+  bool found = s->mod != NONE && find_def(s, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis;
+  s->mod = saved;
+  return found;
+}
+
 static bool finer_enum(sema *s, const axis_state *st, ozni_index val, ozni_index *efile, ozni_index *enode) {
   ozni_index vn = axis_value_node(s, st, val);
   if (vn == 0) {
@@ -2587,6 +2598,11 @@ static void apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_
       ozni_qty size = {0};
       if (v->kind == OZNI_N_Name) {
         name = v->text;
+        for (uint32_t k = 0; k < np; k++) {
+          if (pnames[k] == v->text) {
+            name = params[k].kind == V_ENUM ? params[k].name : 0;
+          }
+        }
       } else if (v->kind == OZNI_N_Call && v->first != 0) {
         name = nd(s, afile, v->first)->text;
         ozni_index first_arg = nd(s, afile, v->first)->next;
@@ -4184,6 +4200,41 @@ static ozni_index output_part(const sema *s, ozni_index afile, ozni_index item) 
   return part;
 }
 
+static bool effect_values_ok(sema *s, ozni_index afile, ozni_index output, const value *params,
+                             const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
+                             const ozni_node *call) {
+  bool ok = true;
+  for (ozni_index ta = nd(s, afile, output)->first; ta != 0; ta = nd(s, afile, ta)->next) {
+    ozni_index alt = nd(s, afile, ta)->kind == OZNI_N_TypeArgs ? nd(s, afile, ta)->first : 0;
+    for (ozni_index a = alt != 0 ? nd(s, afile, alt)->first : 0; a != 0; a = nd(s, afile, a)->next) {
+      const ozni_node *an = nd(s, afile, a);
+      ozni_index xf, xn;
+      if (an->kind != OZNI_N_StateArg || an->first == 0 || nd(s, afile, an->first)->kind != OZNI_N_Name ||
+          !find_axis(s, afile, an->text, &xf, &xn)) {
+        continue;
+      }
+      axis_state st = {.file = xf, .node = xn};
+      for (uint32_t k = 0; k < np; k++) {
+        if (pnames[k] != nd(s, afile, an->first)->text ||
+            (params[k].kind == V_ENUM && axis_value_node(s, &st, params[k].name) != 0)) {
+          continue;
+        }
+        ok = false;
+        ozni_buf b = {.a = s->c->allocator};
+        put_value(s, &b, &params[k]);
+        if (b.failed) {
+          s->c->oom = true;
+        } else if (params[k].kind != V_UNKNOWN) {
+          ozni_str args[2] = {S(s, an->text), {b.p, (uint32_t)b.len}};
+          diag_node(s, OZNI_D_TYP_axisValue, file, argnodes[k] != 0 ? nd(s, file, argnodes[k]) : call, args, 2);
+        }
+        ozni_buf_discard(&b);
+      }
+    }
+  }
+  return ok;
+}
+
 static value butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode, ozni_index output,
                      const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np,
                      const value *shown, uint32_t nshown, const ozni_index *shown_names, ozni_index file,
@@ -5012,6 +5063,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     }
   }
   food *out = nullptr;
+  bool no_value = false;
   ozni_index output = 0;
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Output) {
@@ -5037,7 +5089,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         out = params[k].kind == V_FOOD && food_param(s, afile, pnodes[k]) ? food_copy(s, params[k].f) : nullptr;
       }
     }
-    if (out != nullptr) {
+    if (out != nullptr && !effect_values_ok(s, afile, output, params, pnames, argnodes, np, file, call)) {
+      out = nullptr;
+      no_value = true;
+    } else if (out != nullptr) {
       apply_effects(s, out, afile, output, params, pnames, np, file, call);
     } else if (!named && find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {
@@ -5115,7 +5170,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   if (out != nullptr) {
     out->irn = irn;
   }
-  value result = out != nullptr ? (value){.kind = V_FOOD, .f = out} : (value){.kind = V_NONE};
+  value result = out != nullptr ? (value){.kind = V_FOOD, .f = out} : no_value ? unknown() : (value){.kind = V_NONE};
   result.ref = record_step(s, act->text, shown, nshown, shown_names, out, nullptr, 0);
   return result;
 }
@@ -11038,7 +11093,8 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->entry_dish = false;
 }
 
-static bool effect_reaches(sema *s, ozni_index file, ozni_index type, ozni_index axis, ozni_index wanted) {
+static bool effect_reaches(sema *s, ozni_index file, ozni_index action, ozni_index type, ozni_index axis,
+                           ozni_index wanted) {
   const ozni_node *t = nd(s, file, type);
   for (ozni_index ta = t->kind == OZNI_N_TypeRef ? t->first : 0; ta != 0; ta = nd(s, file, ta)->next) {
     if (nd(s, file, ta)->kind != OZNI_N_TypeArgs) {
@@ -11055,6 +11111,11 @@ static bool effect_reaches(sema *s, ozni_index file, ozni_index type, ozni_index
         if (name == wanted) {
           return true;
         }
+        for (ozni_index c = nd(s, file, action)->first; v->kind == OZNI_N_Name && c != 0; c = nd(s, file, c)->next) {
+          if (nd(s, file, c)->kind == OZNI_N_Param && nd(s, file, c)->text == v->text) {
+            return true;
+          }
+        }
       }
     }
   }
@@ -11069,7 +11130,7 @@ static bool value_reachable(sema *s, ozni_index axis, ozni_index wanted) {
       if (n->kind == OZNI_N_Action) {
         for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
           if (nd(s, m->file, c)->kind == OZNI_N_Output && nd(s, m->file, c)->first != 0 &&
-              effect_reaches(s, m->file, nd(s, m->file, c)->first, axis, wanted)) {
+              effect_reaches(s, m->file, def_at(s, mi, d)->node, nd(s, m->file, c)->first, axis, wanted)) {
             return true;
           }
         }
@@ -11200,17 +11261,6 @@ static void check_uses_time(sema *s, ozni_index file, ozni_index node) {
 static void effect_form(sema *s, ozni_index file, ozni_index anode, uint32_t start, uint32_t end) {
   ozni_str args[2] = {S(s, nd(s, file, anode)->text), {s->c->srcs[file].text + start, end - start}};
   diag(s, OZNI_D_TYP_effectForm, file, start, end, args, 2);
-}
-
-static bool find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *xf, ozni_index *xn) {
-  if (find_from(s, file, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis) {
-    return true;
-  }
-  ozni_index saved = s->mod;
-  s->mod = s->pr->prelude;
-  bool found = s->mod != NONE && find_def(s, name, xf, xn) && nd(s, *xf, *xn)->kind == OZNI_N_Axis;
-  s->mod = saved;
-  return found;
 }
 
 static void check_effect_value(sema *s, ozni_index file, ozni_index anode, const ozni_node *an) {
