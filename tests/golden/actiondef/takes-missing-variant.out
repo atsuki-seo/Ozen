@@ -1,0 +1,4 @@
+error TYP032 durationMissing takes-missing-variant.ozen:7:11-7:14 args=["cook/pot"]: duration missing
+error TYP032 durationMissing takes-missing-variant.ozen:11:8-11:12 args=["idle"]: duration missing
+result error errors=2 warnings=0 infos=0
+exit 1

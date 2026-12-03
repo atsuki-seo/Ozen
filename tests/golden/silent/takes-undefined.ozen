@@ -1,0 +1,15 @@
+// args: check
+action a(x: Food) -> x {
+  uses hands
+  takes Nope
+}
+action b(x: Food) -> x {
+  uses hands
+  takes 3 g
+}
+recipe r {
+  ingredients {
+    rice: 300 g
+  }
+  let w = rice |> wash
+}

@@ -1,0 +1,12 @@
+schedule gohan level=0
+  0..180 (120) %2 knead
+  180..240 (240) %3 press
+  240..300 (258) %4 plate perPerson
+  serve main at 300
+  total 300
+info ASM004 unlimitedEquipment source-takes.ozen:10:8-10:13: unlimited equipment
+info SCH009 criticalPath source-takes.ozen:10:8-10:13 args=["300 s"]: critical path
+info ASM007 provisionalValue source-takes.ozen:10:14-10:27 args=["plate"]: provisional value
+info ASM007 provisionalValue source-takes.ozen:12:16-12:29 args=["knead"]: provisional value
+result ok errors=0 warnings=0 infos=4
+exit 0

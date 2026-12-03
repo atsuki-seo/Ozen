@@ -1,0 +1,17 @@
+// args: check
+action cook(x: Food) -> x<doneness: done> {
+  variant oven {
+    uses Oven
+    takes 30 min
+  }
+  variant pot {
+    uses hands, Pot
+  }
+}
+action idle(x: Food) -> x
+recipe r {
+  ingredients {
+    rice: 300 g
+  }
+  let w = rice |> wash
+}

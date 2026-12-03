@@ -1,0 +1,4 @@
+error NAM001 undefined takes-undefined.ozen:4:9-4:13 args=["Nope"]: undefined
+error TYP001 dimension takes-undefined.ozen:8:9-8:12 args=["Mass", "Time"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1

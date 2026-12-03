@@ -1,0 +1,10 @@
+// args: check
+action knead(x: Food) -> x {
+  uses hands for 2 min
+}
+recipe a {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}

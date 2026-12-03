@@ -1,0 +1,24 @@
+// args: debug schedule --options today
+ingredient Bun : Vegetable {
+  axes: doneness
+  props {
+    heating {
+      toast {
+        done: 2..3 min
+      }
+    }
+  }
+}
+action toast(x: Food, minutes: Time) -> x<doneness: done> {
+  uses hands, HeatSource<stovetop>, FryingPan
+  takes minutes
+}
+recipe r {
+  ingredients {
+    bun: Bun 1 pcs
+  }
+  let t = bun |> toast(until: doneness >= done)
+}
+kitchen today : Options {
+  cooks: 1
+}
