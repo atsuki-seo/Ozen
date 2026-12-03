@@ -24,6 +24,6 @@ ingredient Taro : Vegetable {
 kind Steamer : Tool {
   props {
     washTime: 6 g
-    preheatTime: 1..2 l
+    preheatTime: 1..2 L
   }
 }
