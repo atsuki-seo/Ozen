@@ -8,9 +8,9 @@ action scrub(x: Food) -> x<prep has scrubbed> {
 action shave(x: Food) -> x<shape: shaved> {
   uses hands; takes 1 min
 }
-recipe r {
+recipe dish {
   ingredients {
     carrot: 1 pcs
   }
-  let g = carrot |> scrub |> peel |> grate
+  let shredded = carrot |> scrub |> peel |> grate
 }

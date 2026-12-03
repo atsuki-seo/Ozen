@@ -1,8 +1,8 @@
 // args: check
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }
-  let x = 1 <-> 2
+  let linked = 1 <-> 2
   let = onion
 }

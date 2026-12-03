@@ -9,6 +9,6 @@ recipe cured {
   ingredients {
     pork: 200 g
   }
-  let c = pork |> cure
-  let t = torch(10 s, c)
+  let salted = pork |> cure
+  let torched = torch(10 s, salted)
 }

@@ -2,7 +2,7 @@
 tool cuttingBoard : CuttingSurface {
   props { washTime: 2 min }
 }
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

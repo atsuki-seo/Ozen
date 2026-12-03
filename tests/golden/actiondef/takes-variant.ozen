@@ -17,11 +17,11 @@ action cook(x: Food) -> x<doneness: done> {
     takes 10 min
   }
 }
-recipe r {
+recipe dish {
   ingredients {
     rice: 300 g
   }
-  let c = rice |> cook
+  let cooked = rice |> cook
 }
 options today {
   cooks: 1

@@ -2,7 +2,7 @@
 kitchen today : Options {
   cooks: 1
 }
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

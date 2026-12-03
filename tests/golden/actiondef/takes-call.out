@@ -1,4 +1,4 @@
-schedule r level=1 cooks=1
+schedule dish level=1 cooks=1
   0..120 (120) %2 stand by cook1
   120..420 (420) %3 stand by cook1
   total 420

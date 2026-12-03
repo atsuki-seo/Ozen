@@ -1,5 +1,5 @@
 // args: check
-action steam(x: T<shape: peeled>) -> x<doneness: done> {
+action steam(x: Q<shape: peeled>) -> x<doneness: done> {
   uses hands, Pot; takes 2 min
 }
 ingredient U : Vegetable {
@@ -8,7 +8,7 @@ ingredient U : Vegetable {
 action blanch(x: U) -> x<doneness: par> {
   uses hands, Pot; takes 1 min
 }
-recipe r @allow(unusedValue) {
+recipe dish @allow(unusedValue) {
   ingredients {
     u: U 1 pcs
     onion: 1 pcs

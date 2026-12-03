@@ -1,7 +1,7 @@
 // args: check
 resource stove
 resource sink : Washing
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

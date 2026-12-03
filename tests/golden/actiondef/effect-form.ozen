@@ -17,9 +17,9 @@ action a5(x: Food) -> x<contains Onion> {
 action a6(x: Food) -> x<Vegetable> {
   uses hands; takes 1 min
 }
-recipe r {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }
-  let p = onion |> peel
+  let peeled = onion |> peel
 }

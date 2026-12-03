@@ -9,9 +9,9 @@ action cook(x: Food) -> x<doneness: done> {
   }
 }
 action idle(x: Food) -> x
-recipe r {
+recipe dish {
   ingredients {
     rice: 300 g
   }
-  let w = rice |> wash
+  let washed = rice |> wash
 }

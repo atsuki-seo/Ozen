@@ -13,11 +13,11 @@ action toast(x: Food, minutes: Time) -> x<doneness: done> {
   uses hands, HeatSource<stovetop>, FryingPan
   takes minutes
 }
-recipe r {
+recipe dish {
   ingredients {
     bun: Bun 1 pcs
   }
-  let t = bun |> toast(until: doneness >= done)
+  let toasted = bun |> toast(until: doneness >= done)
 }
 options today {
   cooks: 1

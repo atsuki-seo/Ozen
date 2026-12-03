@@ -6,5 +6,5 @@ recipe aired {
   ingredients {
     onion: 1 pcs
   }
-  let a = onion |> peel |> air
+  let onionAired = onion |> peel |> air
 }

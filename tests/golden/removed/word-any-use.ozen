@@ -1,6 +1,6 @@
 // args: check
 rule afterMeat after Hazard: wash before any use, none before sameFoodSameState
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

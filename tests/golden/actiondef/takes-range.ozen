@@ -3,11 +3,11 @@ action knead(x: Food) -> x {
   uses hands
   takes 2..3 min
 }
-recipe r {
+recipe dish {
   ingredients {
     rice: 300 g
   }
-  let k = rice |> knead
+  let kneaded = rice |> knead
 }
 options today {
   cooks: 1

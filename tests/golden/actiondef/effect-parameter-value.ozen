@@ -15,7 +15,7 @@ recipe chopped {
     potato: 1 pcs
     carrot: 1 pcs
   }
-  let c = onion |> peel |> chop(dice, 5 mm) |> steep(10 min)
-  let m = potato |> mash(pureed)
-  let n = carrot |> mash(lumpy)
+  let diced = onion |> peel |> chop(dice, 5 mm) |> steep(10 min)
+  let smooth = potato |> mash(pureed)
+  let chunky = carrot |> mash(lumpy)
 }

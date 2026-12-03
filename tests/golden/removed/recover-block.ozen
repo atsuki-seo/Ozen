@@ -1,22 +1,22 @@
 // args: check
-recipe a {
+recipe first {
   ingredients {
     rice: 300 g
   }
   parallel {
     branch one {
-      if true { let x = wash(rice) } else { let y = }
+      if true { let washed = wash(rice) } else { let other = }
     }
   }
   let = 1
 }
 local macro m(x) {
-  quote { let w = wash($x) }
+  quote { let rinsed = wash($x) }
 }
-recipe b {
+recipe second {
   ingredients {
     rice: 300 g
   }
-  for k in [1, 2] { let z = { } } let = 2
+  for k in [1, 2] { let empty = { } } let = 2
   let = 3
 }

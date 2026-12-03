@@ -8,9 +8,9 @@ action b(x: Food) -> Nothing {
 action c(x: Food, n: Count) -> n {
   uses hands; takes 1 min
 }
-recipe r {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }
-  let p = onion |> peel
+  let peeled = onion |> peel
 }

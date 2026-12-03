@@ -7,7 +7,7 @@ recipe chopped
   %3 = steep(%2, 600 s) : Onion<shape: cut(dice, 5 mm), prep has soaked(600 s)> 1 pcs
   %4 = mash(potato, pureed) : Potato<shape: pureed> 1 pcs
   %5 = mash(carrot, lumpy)
-warning LIN005 unusedValue effect-parameter-value.ozen:18:7-18:8 args=["c", "Onion<shape: cut(dice, 5 mm), prep has soaked(600 s)>"]: unused value
-error TYP013 axisValue effect-parameter-value.ozen:20:26-20:31 args=["shape", "lumpy"]: axis value
+warning LIN005 unusedValue effect-parameter-value.ozen:18:7-18:12 args=["diced", "Onion<shape: cut(dice, 5 mm), prep has soaked(600 s)>"]: unused value
+error TYP013 axisValue effect-parameter-value.ozen:20:31-20:36 args=["shape", "lumpy"]: axis value
 result error errors=1 warnings=1 infos=0
 exit 1

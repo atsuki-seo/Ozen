@@ -5,7 +5,7 @@ action cook(x: T) -> T<doneness: done> {
     steps { boil; simmer }
   }
 }
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

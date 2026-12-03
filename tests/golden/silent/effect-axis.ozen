@@ -2,9 +2,9 @@
 action mill(x: Food) -> x<texture: fine> {
   uses hands; takes 2 min
 }
-recipe r {
+recipe dish {
   ingredients {
     carrot: 1 pcs
   }
-  let p = carrot |> peel
+  let peeled = carrot |> peel
 }

@@ -1,4 +1,4 @@
-error SYN018 removedSyntax word-link.ozen:6:13-6:16 args=["<->", "none"]: removed syntax
+error SYN018 removedSyntax word-link.ozen:6:18-6:21 args=["<->", "none"]: removed syntax
 error SYN003 unexpectedToken word-link.ozen:7:7-7:8 args=["="]: unexpected token
 result error errors=2 warnings=0 infos=0
 exit 1

@@ -1,4 +1,4 @@
-schedule r level=1 cooks=1
+schedule dish level=1 cooks=1
   0..1800 (1800) %2 proof/bench unattended
   total 1800
 result ok errors=0 warnings=0 infos=0

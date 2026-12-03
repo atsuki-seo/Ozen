@@ -7,5 +7,5 @@ recipe glazed {
     salt: 2 g
     onion: 1 pcs
   }
-  let g = glaze(salt, onion)
+  let shiny = glaze(salt, onion)
 }

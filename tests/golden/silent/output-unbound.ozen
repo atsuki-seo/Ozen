@@ -2,9 +2,9 @@
 action stew(x: Onion) -> T<doneness: done> {
   uses hands, Pot; takes 10 min
 }
-recipe r {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }
-  let s = stew(onion)
+  let stewed = stew(onion)
 }

@@ -1,4 +1,4 @@
-schedule r level=1 cooks=1
+schedule dish level=1 cooks=1
   0..180 (120) %2 knead by cook1
   total 180
 result ok errors=0 warnings=0 infos=0

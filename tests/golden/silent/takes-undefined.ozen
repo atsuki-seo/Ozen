@@ -7,9 +7,9 @@ action b(x: Food) -> x {
   uses hands
   takes 3 g
 }
-recipe r {
+recipe dish {
   ingredients {
     rice: 300 g
   }
-  let w = rice |> wash
+  let washed = rice |> wash
 }

@@ -8,7 +8,7 @@ action scour(p: Pot) -> p {
 action wipeDown(t: Tool, p: Place) {
   uses hands; takes 1 min
 }
-recipe r {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }

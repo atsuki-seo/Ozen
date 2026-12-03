@@ -1,9 +1,9 @@
 // args: check --options today
-recipe r {
+recipe dish {
   ingredients {
     rice: 300 g
   }
-  let w = rice |> wash
+  let washed = rice |> wash
 }
 options today {
   cokes: 1

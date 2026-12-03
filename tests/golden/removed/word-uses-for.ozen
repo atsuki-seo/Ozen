@@ -2,7 +2,7 @@
 action knead(x: Food) -> x {
   uses hands for 2 min
 }
-recipe a {
+recipe dish {
   ingredients {
     onion: 1 pcs
   }
