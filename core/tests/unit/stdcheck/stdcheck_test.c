@@ -70,6 +70,9 @@ static const char prelude[] = "dimension Time\n"
                               "property loose = diagnostics(TYP, nosuchMember)\n"
                               "action steam(potato: Potato) -> Potato<doneness: done> {\n"
                               "  takes 1 min\n"
+                              "}\n"
+                              "action peel(food: Food<donenes: done>, other: Food<doneness: rare>) -> food {\n"
+                              "  takes 1 min\n"
                               "}\n";
 
 static const char expected[] =
@@ -89,7 +92,9 @@ static const char expected[] =
     "error NAM017 unknownDiagnostic std/prelude.ozen:55:40-55:50 args=[\"nosuchName\"]: unknown diagnostic\n"
     "error NAM017 unknownDiagnostic std/prelude.ozen:58:35-58:47 args=[\"nosuchMember\"]: unknown diagnostic\n"
     "error TYP028 effectForm std/prelude.ozen:59:39-59:55 args=[\"steam\", \"<doneness: done>\"]: effect form\n"
-    "result error errors=15 warnings=0 infos=0\n";
+    "error NAM001 undefined std/prelude.ozen:62:24-62:31 args=[\"donenes\"]: undefined\n"
+    "error TYP013 axisValue std/prelude.ozen:62:62-62:66 args=[\"doneness\", \"rare\"]: axis value\n"
+    "result error errors=17 warnings=0 infos=0\n";
 
 // A linker takes the embedded std out of the static library only to resolve a name that is still missing, so
 // defining both of its names here makes the core read this std.

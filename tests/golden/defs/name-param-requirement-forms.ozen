@@ -1,0 +1,29 @@
+// args: check
+local action hidden(x: Food<doneness: dne>) -> x {
+  uses hands
+  takes 1 min
+}
+action sliced(x: Food<shape: style>, style: CutStyle) -> x {
+  uses hands
+  takes 1 min
+}
+action each(xs: [Food<doneness: don>]) -> Mixture {
+  combine: true
+}
+action labelled(x: Food<Onion: done>, y: Food<peel: done>) -> x {
+  uses hands
+  takes 1 min
+}
+action kinds(x: Food<shape: cutt(slice, 3 mm)>, y: Food<shape: cut(slice, 3 mm)>, z: Food<shape: cut>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe porridge(rice: Rice<doneness: dun>) {
+  let soaked = rice |> soak
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
