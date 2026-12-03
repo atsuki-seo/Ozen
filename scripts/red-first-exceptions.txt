@@ -72,3 +72,4 @@ dd22e2e the selectors of retired names are accepted by the existing lookup, beca
 6f09f32 defs/uses-args-known pins the arguments of uses that are read today (a mode, heated, a comparison of a capacity); the boundary row of S1388 passes before the check exists
 80cb258 five goldens of S1265, S1268 and S1387 expect no diagnostic or a syntax error that is given today (defs/fields-known, defs/marker-in-parts, defs/meta-ignored, defs/meta-ignored-schedule, defs/meta-syntax-error); the checks they bound do not exist yet
 6226234 two goldens of S1270 and S1271 expect no diagnostic and pass before the checks exist (defs/annotation-property, defs/annotation-record-off)
+0aeaedd config/calibration-known pins the keys of calibration that are read today; the boundary row of S1401 passes before the check exists
