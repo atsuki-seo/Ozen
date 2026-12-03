@@ -948,6 +948,12 @@ static ozni_index field_first(const sema *s, ozni_index file, ozni_index decl, c
   return 0;
 }
 
+static bool field_on(const sema *s, ozni_index file, ozni_index decl, const char *name) {
+  ozni_index f = field_first(s, file, decl, name);
+  ozni_index v = f != 0 ? nd(s, file, f)->first : 0;
+  return v != 0 && !(nd(s, file, v)->kind == OZNI_N_Bool && str_is(S(s, nd(s, file, v)->text), "false"));
+}
+
 static ozni_index section_field(const sema *s, ozni_index file, ozni_index decl, const char *section,
                                 const char *name) {
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
@@ -1311,15 +1317,17 @@ static bool part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfil
          part_is(s, ofile, odecl, ef, en, name, depth + 1);
 }
 
-static bool part_discard(sema *s, ozni_index pfile, ozni_index pnode) {
-  ozni_index f = field_first(s, pfile, pnode, "discard");
-  return f != 0 && nd(s, pfile, f)->first != 0 && str_is(S(s, nd(s, pfile, nd(s, pfile, f)->first)->text), "true");
-}
-
 /* Amounts */
 
 static bool prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out) {
-  if (field == 0 || nd(s, file, field)->first == 0 || nd(s, file, nd(s, file, field)->first)->kind != OZNI_N_Quantity) {
+  const ozni_node *v = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
+  if (v != nullptr && (v->kind == OZNI_N_Number || v->kind == OZNI_N_NumberRange)) {
+    ozni_str digits = S(s, v->text);
+    *out = (ozni_qty){0};
+    out->known = ival_parse(digits.p, digits.len, &out->v);
+    return out->known;
+  }
+  if (v == nullptr || v->kind != OZNI_N_Quantity) {
     return false;
   }
   return qty_of(s, mod_at_node(s, file, field), file, nd(s, file, field)->first, out, false);
@@ -2895,7 +2903,7 @@ static food *food_typed(sema *s, ozni_index file, ozni_index tnode, bool report,
     f->part = cs[0].part;
     f->pfile = cs[0].pfile;
     f->pnode = cs[0].pnode;
-    f->discard = part_discard(s, f->pfile, f->pnode);
+    f->discard = field_on(s, f->pfile, f->pnode, "discard");
   } else if (n > 0 && set_cands(s, f, cs, n)) {
     f->part = nalts == 1 && nbare == 1 ? nd(s, file, single)->text : 0;
   }
@@ -4321,7 +4329,7 @@ static value butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_index
     if (part != 0 && in->file != NONE && part_lookup(s, in->file, in->node, part, &pf, &pn, 0)) {
       o->pfile = pf;
       o->pnode = pn;
-      o->discard = part_discard(s, pf, pn);
+      o->discard = field_on(s, pf, pn, "discard");
     }
     cand c = self_cand(o);
     if (amounts && o->pnode != 0 && part_prop(s, &c, o->pfile, o->pnode, "yield", &y, 0) && dimensionless(y.d)) {
@@ -4987,7 +4995,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         }
       }
       bool combining = ptype != 0 && nd(s, afile, ptype)->kind == OZNI_N_ListType &&
-                       field_first(s, afile, anode, "combine") != 0;
+                       field_on(s, afile, anode, "combine");
       if (foods && ptype != 0 && (nd(s, afile, ptype)->kind == OZNI_N_TypeRef || combining)) {
         const ozni_node *argn = nullptr;
         for (ozni_index arg = nd(s, file, call->first)->next; arg != 0; arg = nd(s, file, arg)->next) {
@@ -5086,7 +5094,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       output = nd(s, afile, c)->first;
     }
   }
-  if (field_first(s, afile, anode, "combine") != 0) {
+  if (field_on(s, afile, anode, "combine")) {
     for (uint32_t k = 0; k < np; k++) {
       if (params[k].kind == V_FOOD) {
         return params[k];
@@ -11404,7 +11412,7 @@ static void check_takes(sema *s, ozni_index file, ozni_index holder, ozni_index 
 static void check_duration(sema *s, ozni_index file, ozni_index anode) {
   const ozni_node *an = nd(s, file, anode);
   ozni_str name = S(s, an->text);
-  bool needed = takes_in(s, file, anode) == 0 && field_first(s, file, anode, "combine") == 0 &&
+  bool needed = takes_in(s, file, anode) == 0 && !field_on(s, file, anode, "combine") &&
                 !str_is(name, LANG(clean)) && !str_is(name, LANG(wipe));
   for (ozni_index c = an->first; c != 0; c = nd(s, file, c)->next) {
     needed = needed && nd(s, file, c)->kind != OZNI_N_Steps;

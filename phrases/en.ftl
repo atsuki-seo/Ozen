@@ -340,6 +340,7 @@ diag-removed-syntax = { $arg2 ->
     [none] { $arg1 } is no longer part of the language, and nothing replaces it
    *[other] { $arg1 } is no longer part of the language; use { $arg2 } instead
 }
+diag-unknown-field = { $arg2 } is not a field or a section of { $arg1 }
 diag-reserved-name = { $arg1 } is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
 diag-declaration-kind = { $arg1 } ({ $arg3 }) cannot be written here; this position takes: { $arg2 }

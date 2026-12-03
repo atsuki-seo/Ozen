@@ -159,6 +159,7 @@ const ARG_KINDS = {
   unknownAnnotation: [],
   uncoveredLine: [],
   removedSyntax: [],
+  unknownField: [],
   reservedName: [],
   effectForm: [],
   declarationKind: [],

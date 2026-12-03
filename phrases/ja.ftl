@@ -351,6 +351,7 @@ diag-removed-syntax = { $arg2 ->
     [none] { $arg1 } は言語から削除されました。代わりになる書き方はありません
    *[other] { $arg1 } は言語から削除されました。代わりに { $arg2 } を使ってください
 }
+diag-unknown-field = { $arg1 } に { $arg2 } という項目はありません
 diag-reserved-name = { $arg1 } はコンパイラが意味を知っている名前なので、std の外では定義できません。別の名前を付けてください
 diag-effect-form = { $arg1 } の出力に { $arg2 } は書けません。出力は、食材の引数の名前と効果（axis: value、axis has item、部位の名前）か、引数なしの食材の名前で書きます
 diag-declaration-kind = { $arg1 }（{ $arg3 }）はここに書けません。ここに書けるのは { $arg2 } です

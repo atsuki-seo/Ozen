@@ -741,7 +741,9 @@ static bool is_abstract(const jw *w, ozni_index node) {
     const ozni_node *cn = nd(w, c);
     ozni_str nm = ozni_intern_get(w->pr->c->names, cn->text);
     if (cn->kind == OZNI_N_Field && nm.len == 8 && memcmp(nm.p, "abstract", 8) == 0) {
-      return true;
+      ozni_str value = cn->first != 0 ? ozni_intern_get(w->pr->c->names, nd(w, cn->first)->text) : (ozni_str){"", 0};
+      return !(cn->first != 0 && nd(w, cn->first)->kind == OZNI_N_Bool && value.len == 5 &&
+               memcmp(value.p, "false", 5) == 0);
     }
   }
   return false;
