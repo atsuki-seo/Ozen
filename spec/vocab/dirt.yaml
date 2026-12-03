@@ -29,12 +29,12 @@ rules:
   afterSmelly:
     after: Smelly
     level: none
-    cases: [{when: RawEdible, level: rinse}, {when: dessert, level: rinse}]
+    cases: [{when: RawEdible, level: rinse}]
   afterGreasy:
     after: Greasy
     level: wash
     cases: [{when: sameTool, level: none}]
   afterSticky: {after: Sticky, level: soakThenWash}
   afterBurnt: {after: Burnt, level: soakThenWash}
-  afterStaining: {after: Staining, level: none, info: true}
+  afterStaining: {after: Staining, level: none}
   afterLight: {after: Light, level: none}

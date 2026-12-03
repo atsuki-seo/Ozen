@@ -34,7 +34,6 @@ enum CutStyle {
 enum Heat : ordered { low, medium, high }
 enum Cue { fragrant, translucent, boiling, thickened }
 enum Hardness { soft, medium, hard }
-enum FatLevel { low, medium, high }
 trait Vegetable
 trait Root : Vegetable
 trait LeafyVegetable : Vegetable
@@ -268,11 +267,11 @@ dirt allergen : Allergen
 rule afterHazard after Hazard: wash, none before sameFoodSameState @fixed
 rule afterAllergen after Allergen: none, wash before allergicPerson @fixed
 rule afterSoiled after Soiled: rinse, wash before RawEdible
-rule afterSmelly after Smelly: none, rinse before RawEdible, rinse before dessert
+rule afterSmelly after Smelly: none, rinse before RawEdible
 rule afterGreasy after Greasy: wash, none before sameTool
 rule afterSticky after Sticky: soakThenWash
 rule afterBurnt after Burnt: soakThenWash
-rule afterStaining after Staining: none @info
+rule afterStaining after Staining: none
 rule afterLight after Light: none
 ingredient Rice : Grain {
   axes: doneness, prep
@@ -521,7 +520,7 @@ ingredient Dashi : Seasoning, Liquid {
   }
 }
 ingredient Tofu : SkinEdible, RawEdible, Refrigerated {
-  axes: doneness, shape
+  axes: doneness, shape, prep
   leaves: light
   props {
     unitWeight: 300..400 g/pcs @source(provisional)
@@ -594,7 +593,7 @@ ingredient Strawberry : Fruit, RawEdible, SkinEdible {
   }
 }
 ingredient Banana : Fruit, Peelable, RawEdible {
-  axes: shape
+  axes: shape, prep
   leaves: starch
   props {
     refuse: fct(mextFct2023, food: "07107", field: refuse)

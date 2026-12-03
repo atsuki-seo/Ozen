@@ -35,7 +35,7 @@ relations:
   - {kind: ruleLevel, rule: afterHazard, after: Hazard, level: wash, cases: [{when: sameFoodSameState, level: none}]}
   - {kind: ruleLevel, rule: afterAllergen, after: Allergen, level: none, cases: [{when: allergicPerson, level: wash}]}
   - {kind: ruleLevel, rule: afterSoiled, after: Soiled, level: rinse, cases: [{when: RawEdible, level: wash}]}
-  - {kind: ruleLevel, rule: afterSmelly, after: Smelly, level: none, cases: [{when: RawEdible, level: rinse}, {when: dessert, level: rinse}]}
+  - {kind: ruleLevel, rule: afterSmelly, after: Smelly, level: none, cases: [{when: RawEdible, level: rinse}]}
   - {kind: ruleLevel, rule: afterGreasy, after: Greasy, level: wash, cases: [{when: sameTool, level: none}]}
   - {kind: ruleLevel, rule: afterSticky, after: Sticky, level: soakThenWash, cases: []}
   - {kind: ruleLevel, rule: afterBurnt, after: Burnt, level: soakThenWash, cases: []}

@@ -23,4 +23,3 @@ enums:
       rollCut: [biteSize]
   Heat: {values: [low, medium, high]}
   Hardness: {values: [soft, medium, hard]}
-  FatLevel: {values: [low, medium, high]}
