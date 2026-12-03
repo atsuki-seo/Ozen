@@ -65,3 +65,4 @@ e7d70aa the position-no-step, servings-ways and switch-off-marked goldens expect
 068fd7c the whole and whole-bare goldens test the finished record checks as a whole and pass when added; the S1167 mutation (a supplied step asked for a position) and the S1168 mutation (two diagnostics for one place) make them fail
 eed671a the record-diag-text renderer test passes when added because each phrase came with its diagnostic in an earlier task; the S1191 mutation (dropping a ja phrase) makes it fail
 16c4617 the goldens and tests that the P6-3 coverage audit asked for were added after the behavior they pin, so they pass when added; §9 names each, and they were not each run against a mutation
+dd22e2e the selectors of retired names are accepted by the existing lookup, because a retired diagnostic keeps its registry line; the S1362 mutation (skipping the seven names in known) shows that both tests detect a rejected name
