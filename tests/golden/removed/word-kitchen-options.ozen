@@ -1,0 +1,10 @@
+// args: check
+kitchen today : Options {
+  cooks: 1
+}
+recipe a {
+  ingredients {
+    onion: 1 pcs
+  }
+  let = onion
+}

@@ -10,7 +10,7 @@ kitchen home {
   }
 }
 OZEN
-want "$("$ozen" debug options -c 2 -s 3 -t "60 min")" "$(printf 'kitchen cli : Options {\n  servings: 3\n  cooks: 2\n  serveAt: 60 min\n}')" "options"
+want "$("$ozen" debug options -c 2 -s 3 -t "60 min")" "$(printf 'options cli {\n  servings: 3\n  cooks: 2\n  serveAt: 60 min\n}')" "options"
 want "$("$ozen" check --format json -k home -c 2 2>/dev/null | grep -o '"level":[0-9]')" '"level":2' "-k"
 msg=$("$ozen" check -e gohan 2>&1)
 want "$?" 2 "unknown short option status"

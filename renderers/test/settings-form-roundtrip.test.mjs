@@ -25,6 +25,7 @@ test('text written from the form values passes the core type check', () => {
   const text = settingsText(spec, values);
   assert.match(text.kitchen, /diameter: 24 cm/);
   assert.match(text.options, /serveAt: 90 min/);
+  assert.match(text.options, /^options today \{\n/);
   const dir = mkdtempSync(join(tmpdir(), 'ozen-settings-'));
   writeFileSync(join(dir, 'kitchen.ozen'), text.kitchen);
   writeFileSync(join(dir, 'options.ozen'), text.options);
