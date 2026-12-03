@@ -1,12 +1,12 @@
 // args: check
 action stew(v: Vegetable) -> v<doneness: done> {
-  uses hands, Pot for 2 min
+  uses hands, Pot; takes 2 min
 }
 action scour(p: Pot) -> p {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action wipeDown(t: Tool, p: Place) {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe r {
   ingredients {

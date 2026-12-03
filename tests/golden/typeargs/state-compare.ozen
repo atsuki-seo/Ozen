@@ -1,2 +1,2 @@
 // args: debug ast --no-spans
-action a(x: Food<doneness >= done>, y: Food<browning <= light>)
+action a(x: Food<doneness >= done>, y: Food<browning <= light>) { takes 0 s }

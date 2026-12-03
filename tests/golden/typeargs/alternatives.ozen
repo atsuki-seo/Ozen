@@ -1,2 +1,2 @@
 // args: debug ast --no-spans
-action cut(x: Food<shape: peeled | SkinEdible, shape: whole>)
+action cut(x: Food<shape: peeled | SkinEdible, shape: whole>) { takes 0 s }

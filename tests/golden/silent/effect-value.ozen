@@ -1,12 +1,12 @@
 // args: check
 action grate(x: Food<shape: peeled>) -> x<shape: grated> {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 action scrub(x: Food) -> x<prep has scrubbed> {
-  uses hands, Washing for 1 min
+  uses hands, Washing; takes 1 min
 }
 action shave(x: Food) -> x<shape: shaved> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe r {
   ingredients {

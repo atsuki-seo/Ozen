@@ -126,3 +126,4 @@ NAM:unknownAnnotation
 REC:uncoveredLine
 SYN:removedSyntax
 TYP:effectForm
+TYP:durationMissing

@@ -1,9 +1,9 @@
 // args: debug steps
 action polish(x: Rice) -> x<prep has washed> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action sear(x: Karubi) -> x<browning: light> {
-  uses hands, FryingPan for 2 min
+  uses hands, FryingPan; takes 2 min
 }
 recipe bowl @allow(unusedValue) {
   ingredients {

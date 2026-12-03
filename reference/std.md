@@ -23,7 +23,8 @@ Requires:
 
 - `x` is `shape: cracked`
 
-- Uses `hands`, `MixingBowl` for `0.5..1 min`
+- Uses `hands`, `MixingBowl`
+- Takes `0.5..1 min`
 
 ## `blend`
 
@@ -41,7 +42,8 @@ Requires:
 
 - `x` is `shape != inShell`
 
-- Uses `Blending` for `0.5..1.5 min`
+- Uses `Blending`
+- Takes `0.5..1.5 min`
 
 ## `boil`
 
@@ -57,6 +59,7 @@ Parameters:
 - `time`: `Time in 0 s<..`
 
 - Uses `HeatSource<stovetop>`, `Pot`
+- Takes `time`
 
 ## `boilWater`
 
@@ -70,7 +73,8 @@ Parameters:
 
 - `x`: `Water`
 
-- Uses `HeatSource<stovetop>`, `Pot` for `5..10 min`
+- Uses `HeatSource<stovetop>`, `Pot`
+- Takes `5..10 min`
 
 ## `chill`
 
@@ -86,6 +90,7 @@ Parameters:
 - `time`: `Time in 0 s<..`
 
 - Uses `Chilling`
+- Takes `time`
 
 ## `clean`
 
@@ -130,11 +135,14 @@ Requires:
 - `x` is `prep has soaked`
 
 - Variant `cooker`:
-  - Uses `RiceCooking` for `42..54 min`
+  - Uses `RiceCooking`
+  - Takes `42..54 min`
 - Variant `pot`:
-  - Uses `hands`, `HeatSource<stovetop>`, `Pot` for `25..35 min`
+  - Uses `hands`, `HeatSource<stovetop>`, `Pot`
+  - Takes `25..35 min`
 - Variant `microwave`:
-  - Uses `HeatSource<microwave>`, `Container` for `15..20 min`
+  - Uses `HeatSource<microwave>`, `Container`
+  - Takes `15..20 min`
 
 ## `crack`
 
@@ -152,7 +160,8 @@ Requires:
 
 - `x` is `shape: inShell, doneness: raw`
 
-- Uses `hands`, `MixingBowl` for `0.2..0.5 min`
+- Uses `hands`, `MixingBowl`
+- Takes `0.2..0.5 min`
 
 ## `cut`
 
@@ -172,7 +181,8 @@ Requires:
 
 - `x` is `shape: peeled` or `shape: cut` or `SkinEdible, shape: whole`
 
-- Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife` for `1..3 min`
+- Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife`
+- Takes `1..3 min`
 
 ## `deepFry`
 
@@ -194,6 +204,7 @@ Requires:
 - `x` is `shape != inShell`
 
 - Uses `hands`, `HeatSource<stovetop>`, `Pot<heated: temp>`
+- Takes `time`
 
 ## `discard`
 
@@ -207,7 +218,8 @@ Parameters:
 
 - `x`: `Food`
 
-- Uses `hands` for `0.1..0.5 min`
+- Uses `hands`
+- Takes `0.1..0.5 min`
 
 ## `dissolve`
 
@@ -225,7 +237,8 @@ Requires:
 
 - `x` is `shape != inShell`
 
-- Uses `hands`, `HeatSource<stovetop>`, `Ladle` for `1..3 min`
+- Uses `hands`, `HeatSource<stovetop>`, `Ladle`
+- Takes `1..3 min`
 
 ## `drain`
 
@@ -243,7 +256,8 @@ Requires:
 
 - `x` is `prep has washed` or `prep has soaked`
 
-- Uses `hands`, `Colander` for `0.5..1 min`
+- Uses `hands`, `Colander`
+- Takes `0.5..1 min`
 
 ## `fillet`
 
@@ -261,7 +275,8 @@ Requires:
 
 - `x` is `RoundFish`
 
-- Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife` for `15..30 min`
+- Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife`
+- Takes `15..30 min`
 
 ## `fry`
 
@@ -282,6 +297,7 @@ Requires:
 - `x` is `shape != inShell`
 
 - Uses `hands`, `HeatSource<stovetop>`, `FryingPan<heated: heat>`
+- Takes `time`
 
 ## `layer`
 
@@ -299,7 +315,8 @@ Requires:
 
 - `x` is `shape != inShell`
 
-- Uses `hands`, `Vessel` for `1..3 min`
+- Uses `hands`, `Vessel`
+- Takes `1..3 min`
 
 ## `loosen`
 
@@ -317,7 +334,8 @@ Requires:
 
 - `x` is `Noodle`
 
-- Uses `hands` for `0.5..1 min`
+- Uses `hands`
+- Takes `0.5..1 min`
 
 ## `mix`
 
@@ -335,7 +353,8 @@ Requires:
 
 - `x` is `shape != inShell`
 
-- Uses `hands`, `MixingBowl` for `0.5..2 min`
+- Uses `hands`, `MixingBowl`
+- Takes `0.5..2 min`
 
 ## `parboil`
 
@@ -351,6 +370,7 @@ Parameters:
 - `time`: `Time in 0 s<..`
 
 - Uses `HeatSource<stovetop>`, `Pot`
+- Takes `time`
 
 ## `peel`
 
@@ -368,7 +388,8 @@ Requires:
 
 - `x` is `Peelable, shape: whole` or `shape: inShell, doneness >= done`
 
-- Uses `hands`, `WorkSurface` for `1..2 min`
+- Uses `hands`, `WorkSurface`
+- Takes `1..2 min`
 
 ## `plate`
 
@@ -382,7 +403,8 @@ Parameters:
 
 - `x`: `Food`
 
-- Uses `hands`, `Vessel` for `0.3..1 min`
+- Uses `hands`, `Vessel`
+- Takes `0.3..1 min`
 
 ## `rest`
 
@@ -396,6 +418,8 @@ Parameters:
 
 - `x`: `Food`
 - `time`: `Time in 0 s<..`
+
+- Takes `time`
 
 ## `season`
 
@@ -415,7 +439,8 @@ Requires:
 - `x` is `shape != inShell`
 - `with` is `Seasoning`
 
-- Uses `hands` for `0.2..0.5 min`
+- Uses `hands`
+- Takes `0.2..0.5 min`
 
 ## `simmer`
 
@@ -432,6 +457,7 @@ Parameters:
 - `heat`: `Heat`, default `low`
 
 - Uses `HeatSource<stovetop>`, `Pot`
+- Takes `time`
 
 ## `soak`
 
@@ -447,6 +473,7 @@ Parameters:
 - `time`: `Time in 0 s<..`, default `30 min`
 
 - Uses `Container`
+- Takes `time`
 
 ## `store`
 
@@ -460,7 +487,8 @@ Parameters:
 
 - `x`: `Food`
 
-- Uses `hands`, `Chilling` for `0.3..1 min`
+- Uses `hands`, `Chilling`
+- Takes `0.3..1 min`
 
 ## `tear`
 
@@ -478,7 +506,8 @@ Requires:
 
 - `x` is `LeafyVegetable`
 
-- Uses `hands` for `0.5..2 min`
+- Uses `hands`
+- Takes `0.5..2 min`
 
 ## `toss`
 
@@ -496,7 +525,8 @@ Requires:
 
 - `x` is `shape != inShell`
 
-- Uses `hands`, `MixingBowl` for `0.5..1 min`
+- Uses `hands`, `MixingBowl`
+- Takes `0.5..1 min`
 
 ## `warm`
 
@@ -511,11 +541,14 @@ Parameters:
 - `x`: `Food`
 
 - Variant `microwave`:
-  - Uses `HeatSource<microwave>` for `0.5..1 min`
+  - Uses `HeatSource<microwave>`
+  - Takes `0.5..1 min`
 - Variant `toaster`:
-  - Uses `HeatSource<toaster>` for `2..3 min`
+  - Uses `HeatSource<toaster>`
+  - Takes `2..3 min`
 - Variant `pan`:
-  - Uses `hands`, `HeatSource<stovetop>`, `FryingPan` for `2..4 min`
+  - Uses `hands`, `HeatSource<stovetop>`, `FryingPan`
+  - Takes `2..4 min`
 
 ## `wash`
 
@@ -529,7 +562,8 @@ Parameters:
 
 - `x`: `Food`
 
-- Uses `hands`, `Washing` for `1..3 min`
+- Uses `hands`, `Washing`
+- Takes `1..3 min`
 
 ## `whip`
 
@@ -547,7 +581,8 @@ Requires:
 
 - `x` is `Liquid, shape != inShell`
 
-- Uses `hands`, `Whisk`, `MixingBowl` for `3..6 min`
+- Uses `hands`, `Whisk`, `MixingBowl`
+- Takes `3..6 min`
 
 ## `wipe`
 

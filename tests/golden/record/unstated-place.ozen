@@ -1,6 +1,6 @@
 // args: check --record
 action warmFor(x: Food, time: Time = [unstated]) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Pot for 1 min
+  uses HeatSource<stovetop>, Pot; takes 1 min
 }
 action fryInside(x: Food<shape != inShell>) -> x<doneness: done, browning: light> {
   steps {

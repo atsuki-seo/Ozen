@@ -1,5 +1,5 @@
 action sear(x: Food) -> x<doneness: surface> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe rawEggBowl {
   ingredients { egg: 1 pcs }

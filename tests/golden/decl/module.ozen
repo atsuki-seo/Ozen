@@ -3,5 +3,5 @@ module ourCookbook.recipes.curry {
   recipe curry(servings: 4) {
     stir(pot)
   }
-  local action tasteBase(x: Curry)
+  local action tasteBase(x: Curry) { takes 0 s }
 }

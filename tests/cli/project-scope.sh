@@ -4,7 +4,7 @@
 package
 file pantry/defs.ozen <<'OZEN'
 action rinseTwice(x: Food) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 OZEN
 recipe recipes/aemono.ozen aemono

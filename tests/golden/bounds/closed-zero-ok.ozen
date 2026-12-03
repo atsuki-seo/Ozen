@@ -1,5 +1,5 @@
 action steam(x: Food, time: Time in 0 s..) -> x {
-  uses hands
+  uses hands; takes time
 }
 recipe hiyayakko {
   ingredients {

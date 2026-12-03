@@ -1,6 +1,6 @@
 // args: check --record
 action warmUntil(x: Food, time: Time = 5 min, heat: Heat) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Pot for time
+  uses HeatSource<stovetop>, Pot; takes time
 }
 recipe warmed(servings: 2) {
   ingredients {

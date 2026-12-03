@@ -1,13 +1,13 @@
 // args: debug steps
 enum Mash { pureed, lumpy }
 action chop(x: Food<shape: peeled>, style: CutStyle, size: Length = 3 mm) -> x<shape: cut(style, size)> {
-  uses hands, CuttingSurface for 1 min
+  uses hands, CuttingSurface; takes 1 min
 }
 action steep(x: Food, time: Time) -> x<prep has soaked(time)> {
-  uses Container for 1 min
+  uses Container; takes 1 min
 }
 action mash(x: Food, to: Mash) -> x<shape: to> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe chopped {
   ingredients {

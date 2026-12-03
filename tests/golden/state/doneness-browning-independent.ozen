@@ -1,5 +1,5 @@
 // args: debug steps
-action sear(x: Food) -> x<browning: golden>
+action sear(x: Food) -> x<browning: golden> { takes 0 s }
 recipe searedOnion {
   ingredients { onion: 1 pcs }
   let seared = onion |> sear

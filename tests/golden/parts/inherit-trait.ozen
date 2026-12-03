@@ -1,6 +1,6 @@
 // args: debug steps
-action roastLoin(roasted: Food<loin>) -> roasted<doneness: done>
-action braise(roasted: Food<Fatty>) -> roasted<doneness: done>
+action roastLoin(roasted: Food<loin>) -> roasted<doneness: done> { takes 0 s }
+action braise(roasted: Food<Fatty>) -> roasted<doneness: done> { takes 0 s }
 recipe porkRoast {
   ingredients {
     roastCut: Pork<shoulderLoin> 300 g

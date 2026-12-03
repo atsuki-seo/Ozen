@@ -7,5 +7,5 @@ recipe whippedCream {
   let whipped = whisk([fresh, sugar])
 }
 action whisk(x: Food) -> x {
-  uses hands for 5 min
+  uses hands; takes 5 min
 }

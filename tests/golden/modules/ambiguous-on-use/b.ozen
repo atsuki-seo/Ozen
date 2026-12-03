@@ -1,1 +1,1 @@
-action stir(x: Food) -> x
+action stir(x: Food) -> x { takes 0 s }

@@ -89,10 +89,6 @@ def walk_values(defn):
                     yield path + [m["field"]], merged
             elif "section" in m:
                 yield from members(m["members"], path + [m["section"]])
-            elif "uses" in m and m.get("for") is not None:
-                v = dict(m["for"])
-                v["annotations"] = v.get("annotations", []) + m.get("annotations", [])
-                yield path + ["time"], v
             elif m.get("takes") is not None:
                 v = dict(m["takes"])
                 v["annotations"] = v.get("annotations", []) + m.get("annotations", [])

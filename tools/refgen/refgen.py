@@ -108,8 +108,7 @@ def uses_lines(members, indent=""):
     for m in members:
         if "uses" in m:
             names = ", ".join(f"`{type_text(u)}`" for u in m["uses"])
-            when = f" for `{type_text(m['for'])}`" if m.get("for") else ""
-            out.append(f"{indent}- Uses {names}{when}")
+            out.append(f"{indent}- Uses {names}")
         elif m.get("takes") is not None:
             out.append(f"{indent}- Takes `{type_text(m['takes'])}`")
         elif "variant" in m:

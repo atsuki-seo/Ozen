@@ -1,9 +1,9 @@
 // args: check --format json --emit schedule --options today
 action whisk(x: Food) -> x {
-  uses hands for 5 min
+  uses hands; takes 5 min
 }
 action fold(x: Food) -> x {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 recipe layeredCream {
   ingredients {

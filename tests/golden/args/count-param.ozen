@@ -1,5 +1,5 @@
 action stack(x: Food, layers: Count) -> x {
-  uses hands
+  uses hands; takes 0 s
 }
 recipe hiyayakko {
   ingredients {

@@ -340,6 +340,7 @@ diag-removed-syntax = { $arg2 ->
    *[other] { $arg1 } is no longer part of the language; use { $arg2 } instead
 }
 diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
+diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
 
 ## Text parts
 heading-ingredients = Ingredients

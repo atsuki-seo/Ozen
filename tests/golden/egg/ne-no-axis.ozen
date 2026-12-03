@@ -1,6 +1,6 @@
 // args: debug steps
 action fill(x: Food<shape != peeled>) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe waterCup {
   ingredients { water: 200 ml }

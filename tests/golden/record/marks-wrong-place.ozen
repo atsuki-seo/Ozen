@@ -4,7 +4,7 @@ source homeNotes {
 }
 enum Texture { sticky }
 action press(x: Food) -> x @supplied(other, reason: "r") @cue {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {
   ingredients { water: 200 ml @source(ingredient: 1) @notRecorded(ingredient: 1, kind: advice) }

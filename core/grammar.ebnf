@@ -79,7 +79,7 @@ qual_name     := IDENT { '.' IDENT } ;
 
 decl_body     := '{' { SEP } [ member { list_sep member } ] { SEP } '}' ;
 member        := uses | takes | variant | steps | field | section | marker ;
-uses          := 'uses' type_list [ 'for' expr ] annotations ;
+uses          := 'uses' type_list annotations ;
 takes         := 'takes' expr annotations ;
 variant       := 'variant' IDENT decl_body annotations ;
 steps         := 'steps' block ;

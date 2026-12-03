@@ -1,5 +1,5 @@
 // args: debug steps
-action braise(x: Food<Fatty>) -> x<doneness: done>
+action braise(x: Food<Fatty>) -> x<doneness: done> { takes 0 s }
 recipe yakiniku {
   ingredients { karubi: Karubi 300 g }
   let braised = braise(karubi)

@@ -1,6 +1,6 @@
 // args: debug steps --kitchen home
 action roast(x: Food) -> x<doneness: done> {
-  uses HeatSource<oven>
+  uses HeatSource<oven>; takes 0 s
 }
 kitchen home {
   places {

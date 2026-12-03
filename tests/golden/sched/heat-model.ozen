@@ -1,11 +1,11 @@
 // args: debug ir
 action stew(smallStew: Food) -> smallStew<doneness: done> {
-  uses HeatSource<stovetop>, Pot @unattended
-  takes heating(smallStew, simmer, 2)
+  uses HeatSource<stovetop>, Pot
+  takes heating(smallStew, simmer, 2) @unattended
 }
 action stewWide(smallStew: Food) -> smallStew<doneness: done> {
-  uses HeatSource<stovetop>, Pot @unattended
-  takes heating(smallStew, simmer, 1..2)
+  uses HeatSource<stovetop>, Pot
+  takes heating(smallStew, simmer, 1..2) @unattended
 }
 recipe stewTrial {
   ingredients {

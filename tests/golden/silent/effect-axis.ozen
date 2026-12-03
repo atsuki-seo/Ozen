@@ -1,6 +1,6 @@
 // args: check
 action mill(x: Food) -> x<texture: fine> {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 recipe r {
   ingredients {

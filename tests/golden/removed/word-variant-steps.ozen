@@ -1,7 +1,7 @@
 // args: check
 action cook(x: T) -> T<doneness: done> {
   variant pot {
-    uses hands, Pot for 25 min
+    uses hands, Pot; takes 25 min
     steps { boil; simmer }
   }
 }

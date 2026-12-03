@@ -1,9 +1,9 @@
 // args: check
 action finish(x: Food) -> x<doneness >= done> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action brown(x: Food) -> x<doneness: done | browning: light> {
-  uses hands, FryingPan for 2 min
+  uses hands, FryingPan; takes 2 min
 }
 recipe r {
   ingredients {

@@ -8,7 +8,7 @@ kitchen home {
   }
 }
 action stew(x: Food) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>
+  uses HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>; takes 0 s
 }
 recipe smallStew {
   ingredients { water: 2 L }

@@ -1,5 +1,5 @@
 action marinate(x: Food) -> x<prep has salted> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe gohan {
   ingredients { rice: 300 g }

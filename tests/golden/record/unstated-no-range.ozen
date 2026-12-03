@@ -1,5 +1,5 @@
 action warmWithin(x: Food, time: Time in 1 min..2 min) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Pot
+  uses HeatSource<stovetop>, Pot; takes time
 }
 recipe warmOnion {
   ingredients { onion: 1 pcs }

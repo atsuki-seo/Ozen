@@ -1,1 +1,1 @@
-local action helper(x: Food) -> x
+local action helper(x: Food) -> x { takes 0 s }

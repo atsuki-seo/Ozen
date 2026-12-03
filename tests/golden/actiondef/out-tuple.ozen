@@ -1,6 +1,6 @@
 // args: debug steps
 action halve(x: Food<RoundFish>) -> (x<head>, x<collar>) {
-  uses hands, CuttingSurface for 3 min
+  uses hands, CuttingSurface; takes 3 min
 }
 recipe halves {
   ingredients {

@@ -1,7 +1,7 @@
 // args: debug requires
 extend action warm {
   variant oven {
-    uses HeatSource<oven> for 5..8 min
+    uses HeatSource<oven>; takes 5..8 min
   }
 }
 recipe naanPlate {

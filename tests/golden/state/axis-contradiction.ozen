@@ -2,5 +2,5 @@ axis ripeness : ordered { green, ripe }
 ingredient Mango : Fruit {
   axes: ripeness
 }
-action ripen(x: Food) -> x<ripeness: ripe>
-action unripen(x: Food<ripeness >= ripe>) -> x<ripeness: green>
+action ripen(x: Food) -> x<ripeness: ripe> { takes 0 s }
+action unripen(x: Food<ripeness >= ripe>) -> x<ripeness: green> { takes 0 s }

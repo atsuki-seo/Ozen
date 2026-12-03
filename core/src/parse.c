@@ -1559,10 +1559,7 @@ static ozni_index member(parser *p, body_kind kind) {
       advance(p);
       type_list(p, n);
       if (at_kw(p, "for") && !p->failed) {
-        ozni_index f = node_here(p, OZNI_N_For);
-        advance(p);
-        add(p, f, expr(p));
-        add(p, n, finish(p, f));
+        removed_block(p, "uses for", "takes");
       }
       annotations(p, n);
     } else if (at_kw(p, "takes")) {

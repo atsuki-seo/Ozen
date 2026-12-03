@@ -1800,9 +1800,31 @@ static void heat_of(sema *s, ozni_index file, ozni_index holder, ozni_index type
   }
 }
 
-static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder, const value *params,
-                        const ozni_index *pnames, uint32_t np, ozni_rat *lo, ozni_rat *hi, bool *unattended,
-                        uint32_t *nreqs, bool *provisional) {
+static ozni_index takes_in(const sema *s, ozni_index file, ozni_index holder) {
+  for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Takes) {
+      return c;
+    }
+  }
+  return 0;
+}
+
+static bool takes_time(sema *s, ozni_index file, ozni_index expr, const value *params, const ozni_index *pnames,
+                       uint32_t np, ozni_rat *lo, ozni_rat *hi) {
+  s->quiet++;
+  value v = eval_in(s, file, expr, params, pnames, np);
+  s->quiet--;
+  if (v.kind != V_QTY || !v.q.known) {
+    return false;
+  }
+  *lo = v.q.v.lo;
+  *hi = v.q.v.hi;
+  return true;
+}
+
+static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder, ozni_index ofile, ozni_index outer,
+                        const value *params, const ozni_index *pnames, uint32_t np, ozni_rat *lo, ozni_rat *hi,
+                        bool *unattended, uint32_t *nreqs, bool *provisional) {
   bool first = true, timed = false;
   *lo = *hi = ozni_rat_int(0);
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
@@ -1826,36 +1848,23 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
           s->c->oom = true;
         }
         (*nreqs)++;
-      } else if (un->kind == OZNI_N_For && un->first != 0) {
-        ozni_qty q;
-        if (qty_of(s, mod_at_node(s, file, un->first), file, un->first, &q, false)) {
-          *lo = q.v.lo;
-          *hi = q.v.hi;
-          timed = true;
-        }
-      } else if (un->kind == OZNI_N_Annotation && str_is(S(s, un->text), "unattended")) {
-        *unattended = true;
-      } else if (un->kind == OZNI_N_Annotation && str_is(S(s, un->text), "source") && un->first != 0 &&
-                 str_is(S(s, nd(s, file, un->first)->text), "provisional")) {
-        *provisional = true;
       }
     }
   }
-  for (ozni_index c = nd(s, file, holder)->first; !timed && c != 0; c = nd(s, file, c)->next) {
-    if (nd(s, file, c)->kind == OZNI_N_Takes && nd(s, file, c)->first != 0) {
-      value v = eval_in(s, file, nd(s, file, c)->first, params, pnames, np);
-      if (v.kind == V_QTY && v.q.known) {
-        *lo = v.q.v.lo;
-        *hi = v.q.v.hi;
-        timed = true;
-      }
-    }
+  ozni_index tfile = file, takes = takes_in(s, file, holder);
+  if (takes == 0 && outer != 0) {
+    tfile = ofile;
+    takes = takes_in(s, ofile, outer);
   }
-  for (uint32_t k = 0; !timed && k < np; k++) {
-    if (str_is(S(s, pnames[k]), "time") && params[k].kind == V_QTY && params[k].q.known) {
-      *lo = params[k].q.v.lo;
-      *hi = params[k].q.v.hi;
-      timed = true;
+  for (ozni_index t = takes != 0 ? nd(s, tfile, takes)->first : 0; t != 0; t = nd(s, tfile, t)->next) {
+    const ozni_node *tn = nd(s, tfile, t);
+    if (tn->kind != OZNI_N_Annotation) {
+      timed = takes_time(s, tfile, t, params, pnames, np, lo, hi);
+    } else if (str_is(S(s, tn->text), "unattended")) {
+      *unattended = true;
+    } else if (str_is(S(s, tn->text), "source") && tn->first != 0 &&
+               str_is(S(s, nd(s, tfile, tn->first)->text), "provisional")) {
+      *provisional = true;
     }
   }
   if (!timed && s->until_timed) {
@@ -3721,6 +3730,20 @@ static uint32_t variant_list(sema *s, ozni_index afile, ozni_index anode, act_re
   return n;
 }
 
+static uint32_t duration_params(sema *s, ozni_index afile, ozni_index anode, const ozni_index *pnames, uint32_t np) {
+  act_ref holders[33] = {{afile, anode, 0}};
+  uint32_t mask = 0, nh = 1 + variant_list(s, afile, anode, holders + 1, 32);
+  for (uint32_t h = 0; h < nh; h++) {
+    ozni_index t = takes_in(s, holders[h].file, holders[h].node);
+    ozni_index expr = t != 0 ? nd(s, holders[h].file, t)->first : 0;
+    const ozni_node *e = expr != 0 ? nd(s, holders[h].file, expr) : nullptr;
+    for (uint32_t k = 0; e != nullptr && e->kind == OZNI_N_Name && k < np && k < 32; k++) {
+      mask |= pnames[k] == e->text ? UINT32_C(1) << k : 0;
+    }
+  }
+  return mask;
+}
+
 typedef struct wrule {
   ozni_index file;
   ozni_index node;
@@ -4003,7 +4026,7 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   }
   if (nv == 0) {
     ozni_buf_puts(&b, " [");
-    ir_put_uses(s, &b, afile, anode, params, pnames, np, &node.time_lo, &node.time_hi, &node.unattended,
+    ir_put_uses(s, &b, afile, anode, 0, 0, params, pnames, np, &node.time_lo, &node.time_hi, &node.unattended,
                 &node.nreqs, &node.provisional);
     ozni_buf_puts(&b, "]");
   } else {
@@ -4014,8 +4037,8 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
       ozni_buf_puts(&b, k == 0 ? "" : " | ");
       ozni_buf_put(&b, vn.p, vn.len);
       ozni_buf_puts(&b, " [");
-      ir_put_uses(s, &b, vars[k].file, vars[k].node, params, pnames, np, &v.time_lo, &v.time_hi, &v.unattended,
-                  &v.nreqs, &v.provisional);
+      ir_put_uses(s, &b, vars[k].file, vars[k].node, afile, anode, params, pnames, np, &v.time_lo, &v.time_hi,
+                  &v.unattended, &v.nreqs, &v.provisional);
       ozni_buf_puts(&b, "]");
       if (!ozni_table_push(s->ir.variants, &v, nullptr)) {
         s->c->oom = true;
@@ -4598,7 +4621,7 @@ static bool is_cue(sema *s, ozni_index name) {
 }
 
 static void apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
-                        ozni_index anode, const food *in, food *out, const ozni_index *pnames, uint32_t np, bool timed) {
+                        ozni_index anode, const food *in, food *out, bool has_time, bool timed) {
   const ozni_node *v = until->first != 0 ? nd(s, file, until->first) : nullptr;
   ozni_str text = v != nullptr ? src_text(s, file, v) : (ozni_str){"", 0};
   ozni_str args[2] = {S(s, act->text), text};
@@ -4663,10 +4686,6 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
   s->until_food = in->comps != nullptr && ozni_table_count(in->comps) > 0
                       ? (*(food *const *)ozni_table_get(in->comps, 0))->type
                       : in->type;
-  bool has_time = false;
-  for (uint32_t k = 0; k < np; k++) {
-    has_time = has_time || str_is(S(s, pnames[k]), "time");
-  }
   if (!has_time) {
     return;
   }
@@ -4758,12 +4777,9 @@ static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until
   return v->unstated ? RO_UNSTATED : v->vague ? RO_VAGUE : RO_STATED;
 }
 
-static bool def_time(sema *s, ozni_index afile, ozni_index anode, const value *params, const ozni_index *pnames,
-                     uint32_t np);
-
-static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, ozni_index anode,
-                       const value *params, const ozni_index *pnames, const ozni_index *pnodes, const bool *set,
-                       uint32_t np, const ozni_node *until, ozni_index irn, bool composite, bool variants) {
+static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
+                       const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
+                       uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants) {
   if (s->rslots == nullptr || !s->rec_dish || s->make_depth > 0 || s->cframe != nullptr) {
     return;
   }
@@ -4776,7 +4792,7 @@ static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_inde
     if (!quantity_param(s, afile, pnodes[k])) {
       continue;
     }
-    bool is_time = str_is(S(s, pnames[k]), "time");
+    bool is_time = (dur >> k & 1) != 0;
     uint8_t o = arg_origin(set[k], &params[k], param_has_default(s, afile, pnodes[k]), is_time && until != nullptr);
     rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, pnames[k], number, sfile, src});
     if (is_time) {
@@ -4793,41 +4809,23 @@ static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_inde
     rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, until->text, number, sfile, src});
   }
   uint8_t d = RO_DEFINITION;
-  if (!composite && !variants && !def_time(s, afile, anode, params, pnames, np) && has_time) {
+  if (!composite && !variants && has_time) {
     d = time_origin == RO_UNSTATED && s->until_timed ? RO_DEFINITION : time_origin;
   }
   rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, 0, 0});
 }
 
-static bool def_time(sema *s, ozni_index afile, ozni_index anode, const value *params, const ozni_index *pnames,
-                     uint32_t np) {
-  for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
-    const ozni_node *cn = nd(s, afile, c);
-    for (ozni_index u = cn->kind == OZNI_N_Uses ? cn->first : 0; u != 0; u = nd(s, afile, u)->next) {
-      ozni_qty q;
-      if (nd(s, afile, u)->kind == OZNI_N_For && nd(s, afile, u)->first != 0 &&
-          qty_of(s, mod_at_node(s, afile, nd(s, afile, u)->first), afile, nd(s, afile, u)->first, &q, false)) {
-        return true;
-      }
-    }
-    if (cn->kind == OZNI_N_Takes && cn->first != 0) {
-      value v = eval_in(s, afile, cn->first, params, pnames, np);
-      if (v.kind == V_QTY && v.q.known) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
 static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const value *params,
-                              const ozni_index *pnames, uint32_t np) {
-  if (def_time(s, afile, anode, params, pnames, np)) {
+                              const ozni_index *pnames, uint32_t np, uint32_t dur) {
+  ozni_index takes = takes_in(s, afile, anode);
+  ozni_rat lo, hi;
+  if (takes != 0 && nd(s, afile, takes)->first != 0 &&
+      takes_time(s, afile, nd(s, afile, takes)->first, params, pnames, np, &lo, &hi)) {
     return false;
   }
   bool unstated = false, vague = false;
   for (uint32_t k = 0; k < np; k++) {
-    if (!str_is(S(s, pnames[k]), "time")) {
+    if ((dur >> k & 1) == 0) {
       continue;
     }
     if (params[k].kind == V_QTY && params[k].q.known) {
@@ -4858,7 +4856,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       params[np++] = unknown();
     }
   }
-  uint32_t pos = 0;
+  uint32_t pos = 0, dur = duration_params(s, afile, anode, pnames, np);
   value shown[32];
   ozni_index shown_names[32];
   uint32_t shown_of[32];
@@ -4946,7 +4944,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         }
       }
     }
-    if (!has_default && !(until != nullptr && str_is(S(s, pnames[k]), "time"))) {
+    if (!has_default && !(until != nullptr && (dur >> k & 1) != 0)) {
       ozni_str args[2] = {S(s, act->text), S(s, pnames[k])};
       diag_node(s, OZNI_D_NAM_arity, file, call, args, 2);
     }
@@ -5052,7 +5050,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       s->cframe = saved_cframe;
       s->ir_call_file = file;
       s->ir_call_node = callnode;
-      rslot_call(s, file, act, afile, anode, params, pnames, pnodes, set, np, until,
+      rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until,
                  out.kind == V_FOOD && out.f != nullptr ? out.f->irn : 0, true, false);
       return out;
     }
@@ -5113,9 +5111,9 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     bool timed = false;
     for (uint32_t k = 0; k < np; k++) {
       in = in == nullptr && params[k].kind == V_FOOD ? params[k].f : in;
-      timed = timed || (str_is(S(s, pnames[k]), "time") && set[k]);
+      timed = timed || ((dur >> k & 1) != 0 && set[k]);
     }
-    apply_until(s, file, until, act, afile, anode, in, out, pnames, np, timed);
+    apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed);
   }
   ozni_index hk = holding_kind(s, afile, anode);
   ozni_index prev = 0;
@@ -5137,13 +5135,13 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   }
   s->ir_call_file = file;
   s->ir_call_node = callnode;
-  s->step_time_unknown = step_time_unknown(s, afile, anode, params, pnames, np);
+  s->step_time_unknown = step_time_unknown(s, afile, anode, params, pnames, np, dur);
   if (s->step_time_unknown) {
     ozni_str arg = S(s, act->text);
     diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
   }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
-  rslot_call(s, file, act, afile, anode, params, pnames, pnodes, set, np, until, irn, false,
+  rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
              irn != 0 && ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, irn - 1))->kind == OZNI_IR_CHOOSE);
   s->step_time_unknown = false;
   if (irn != 0 && hk != 0) {
@@ -6602,8 +6600,8 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   ozni_index pf, pd;
   ozni_buf_puts(&b, " [");
   if (find_def(s, intern(s, "plate", 5), &pf, &pd) && nd(s, pf, pd)->kind == OZNI_N_Action) {
-    ir_put_uses(s, &b, pf, pd, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended, &node.nreqs,
-                &node.provisional);
+    ir_put_uses(s, &b, pf, pd, 0, 0, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended,
+                &node.nreqs, &node.provisional);
   }
   ozni_buf_puts(&b, "]");
   node.text = ir_text(s, &b);
@@ -7339,8 +7337,8 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
     ozni_index lf, ld;
     ozni_buf_puts(&b, " [");
     if (find_def(s, intern(s, "layer", 5), &lf, &ld) && nd(s, lf, ld)->kind == OZNI_N_Action) {
-      ir_put_uses(s, &b, lf, ld, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended, &node.nreqs,
-                  &node.provisional);
+      ir_put_uses(s, &b, lf, ld, 0, 0, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended,
+                  &node.nreqs, &node.provisional);
     }
     ozni_buf_puts(&b, "]");
     node.text = ir_text(s, &b);
@@ -11231,28 +11229,184 @@ static void check_axes(sema *s) {
   }
 }
 
-static void check_uses_time(sema *s, ozni_index file, ozni_index node) {
-  int time = dim_named(s, "Time");
-  for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
-    const ozni_node *cn = nd(s, file, c);
-    if (cn->kind == OZNI_N_Variant) {
-      check_uses_time(s, file, c);
-    }
-    if (cn->kind != OZNI_N_Uses || time < 0) {
-      continue;
-    }
-    for (ozni_index u = cn->first; u != 0; u = nd(s, file, u)->next) {
-      const ozni_node *un = nd(s, file, u);
-      ozni_qty q;
-      if (un->kind != OZNI_N_For || un->first == 0 || nd(s, file, un->first)->kind != OZNI_N_Quantity ||
-          !qty_of(s, mod_at_node(s, file, un->first), file, un->first, &q, true)) {
+typedef enum takes_kind { TT_DIM, TT_OTHER, TT_SILENT } takes_kind;
+
+typedef struct takes_type {
+  takes_kind kind;
+  ozni_dimvec d;
+  ozni_str other;
+} takes_type;
+
+static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_index afile, ozni_index anode);
+
+static takes_type takes_same(sema *s, ozni_index file, ozni_index a0, ozni_index a1, ozni_index afile,
+                             ozni_index anode) {
+  takes_type l = takes_type_of(s, file, a0, afile, anode), r = takes_type_of(s, file, a1, afile, anode);
+  if (l.kind != TT_DIM || r.kind != TT_DIM) {
+    return l.kind != TT_DIM ? l : r;
+  }
+  if (!dims_equal(l.d, r.d)) {
+    ozni_str args[2] = {S(s, dim_name_text(s, l.d)), S(s, dim_name_text(s, r.d))};
+    diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, a1), args, 2);
+    l.kind = TT_SILENT;
+  }
+  return l;
+}
+
+static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_index afile, ozni_index anode) {
+  const ozni_node *n = nd(s, file, e);
+  takes_type out = {TT_OTHER, {{0}}, src_text(s, file, n)};
+  ozni_index a0 = n->first, a1 = a0 != 0 ? nd(s, file, a0)->next : 0;
+  ozni_str op = S(s, n->text);
+  if (n->kind == OZNI_N_Quantity) {
+    ozni_qty q;
+    out.kind = qty_of(s, mod_at_node(s, file, e), file, e, &q, true) ? TT_DIM : TT_SILENT;
+    out.d = q.d;
+  } else if (n->kind == OZNI_N_Number || n->kind == OZNI_N_NumberRange) {
+    out.kind = TT_DIM;
+  } else if (n->kind == OZNI_N_Name) {
+    for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
+      if (nd(s, afile, c)->kind != OZNI_N_Param || nd(s, afile, c)->text != n->text) {
         continue;
       }
-      ozni_dimvec want = {{0}};
-      want.e[time] = 1;
-      if (!dims_equal(q.d, want)) {
-        ozni_str args[2] = {S(s, dim_name_text(s, q.d)), S(s, dim_name_text(s, want))};
-        diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, un->first), args, 2);
+      ozni_index range, ptype = field_type_node(s, afile, c);
+      const ozni_node *bn = ptype != 0 ? nd(s, afile, base_type(s, afile, ptype, &range)) : nullptr;
+      int dim = bn != nullptr && bn->kind == OZNI_N_TypeRef ? dim_index(s, bn->text) : -1;
+      if (dim >= 0) {
+        out.kind = TT_DIM;
+        out.d.e[dim] = 1;
+      } else if (ptype != 0) {
+        out.other = src_text(s, afile, nd(s, afile, ptype));
+      }
+      break;
+    }
+  } else if (n->kind == OZNI_N_Unary && str_is(op, "-") && a0 != 0) {
+    return takes_type_of(s, file, a0, afile, anode);
+  } else if (a1 != 0 && (n->kind == OZNI_N_Range || (n->kind == OZNI_N_Binary && (str_is(op, "+") || str_is(op, "-"))))) {
+    return takes_same(s, file, a0, a1, afile, anode);
+  } else if (a1 != 0 && n->kind == OZNI_N_Binary && (str_is(op, "*") || str_is(op, "/"))) {
+    takes_type l = takes_type_of(s, file, a0, afile, anode), r = takes_type_of(s, file, a1, afile, anode);
+    if (l.kind != TT_DIM || r.kind != TT_DIM) {
+      return l.kind != TT_DIM ? l : r;
+    }
+    out.kind = TT_DIM;
+    out.d = dims_combine(l.d, r.d, str_is(op, "*") ? 1 : -1);
+  } else if (n->kind == OZNI_N_Call && a1 != 0 && nd(s, file, a0)->kind == OZNI_N_Name) {
+    ozni_str fn = S(s, nd(s, file, a0)->text);
+    ozni_index a2 = nd(s, file, a1)->next;
+    if ((str_is(fn, "min") || str_is(fn, "max")) && a2 != 0) {
+      return takes_same(s, file, a1, a2, afile, anode);
+    }
+    if (str_is(fn, "ceil") || str_is(fn, "floor")) {
+      return takes_type_of(s, file, a1, afile, anode);
+    }
+    int made = str_is(fn, "heating") ? dim_named(s, "Time") : str_is(fn, "volume") ? dim_named(s, "Volume") : -1;
+    if (str_is(fn, "len")) {
+      out.kind = TT_DIM;
+    } else if (made >= 0) {
+      out.kind = TT_DIM;
+      out.d.e[made] = 1;
+    }
+  }
+  return out;
+}
+
+static bool diag_inside(const sema *s, ozni_index file, const ozni_node *n) {
+  for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
+    const ozni_diag *d = ozni_table_get(s->c->diags, k);
+    if (d->span.file == file && d->span.start >= n->span.start && d->span.end <= n->span.end) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void check_takes(sema *s, ozni_index file, ozni_index holder, ozni_index afile, ozni_index anode) {
+  int time = dim_named(s, "Time"), count = dim_named(s, "Count");
+  for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    if (cn->kind == OZNI_N_Variant) {
+      check_takes(s, file, c, afile, anode);
+    }
+    for (ozni_index u = cn->kind == OZNI_N_Uses ? cn->first : 0; u != 0; u = nd(s, file, u)->next) {
+      const ozni_node *un = nd(s, file, u);
+      ozni_str arg = S(s, un->text);
+      if (un->kind == OZNI_N_Annotation && (str_is(arg, "unattended") || str_is(arg, "source"))) {
+        diag_node(s, OZNI_D_TYP_annotationTarget, file, un, &arg, 1);
+      }
+    }
+    ozni_index e = cn->kind == OZNI_N_Takes ? cn->first : 0;
+    if (e == 0 || nd(s, file, e)->kind == OZNI_N_Annotation || time < 0) {
+      continue;
+    }
+    takes_type t = takes_type_of(s, file, e, afile, anode);
+    ozni_dimvec want = {{0}}, got = t.d;
+    want.e[time] = 1;
+    if (count >= 0) {
+      got.e[count] = 0;
+    }
+    if (t.kind == TT_SILENT || (t.kind == TT_DIM && dims_equal(got, want)) || diag_inside(s, file, nd(s, file, e))) {
+      continue;
+    }
+    ozni_str args[2] = {t.kind == TT_DIM ? S(s, dim_name_text(s, t.d)) : t.other, S(s, dim_name_text(s, want))};
+    diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, e), args, 2);
+  }
+}
+
+static void check_duration(sema *s, ozni_index file, ozni_index anode) {
+  const ozni_node *an = nd(s, file, anode);
+  ozni_str name = S(s, an->text);
+  bool needed = takes_in(s, file, anode) == 0 && field_first(s, file, anode, "combine") == 0 &&
+                !str_is(name, "clean") && !str_is(name, "wipe");
+  for (ozni_index c = an->first; c != 0; c = nd(s, file, c)->next) {
+    needed = needed && nd(s, file, c)->kind != OZNI_N_Steps;
+  }
+  if (!needed) {
+    return;
+  }
+  act_ref vars[32];
+  uint32_t start, end, nv = variant_list(s, file, anode, vars, 32);
+  if (nv == 0) {
+    name_span(an, name, &start, &end);
+    diag(s, OZNI_D_TYP_durationMissing, file, start, end, &name, 1);
+  }
+  for (uint32_t k = 0; k < nv; k++) {
+    const ozni_node *vn = nd(s, vars[k].file, vars[k].node);
+    if (takes_in(s, vars[k].file, vars[k].node) != 0) {
+      continue;
+    }
+    ozni_str vname = S(s, vn->text);
+    ozni_buf b = {.a = s->c->allocator};
+    ozni_buf_put(&b, name.p, name.len);
+    ozni_buf_puts(&b, "/");
+    ozni_buf_put(&b, vname.p, vname.len);
+    if (b.failed) {
+      s->c->oom = true;
+    } else {
+      ozni_str arg = S(s, intern(s, b.p, b.len));
+      name_span(vn, vname, &start, &end);
+      diag(s, OZNI_D_TYP_durationMissing, vars[k].file, start, end, &arg, 1);
+    }
+    ozni_buf_discard(&b);
+  }
+}
+
+static void check_durations(sema *s) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    s->mod = mi;
+    for (ozni_index d = 0; m->defs != nullptr && d < ozni_table_count(m->defs); d++) {
+      ozni_index an = def_at(s, mi, d)->node;
+      if (nd(s, m->file, an)->kind == OZNI_N_Action) {
+        check_takes(s, m->file, an, m->file, an);
+        check_duration(s, m->file, an);
+      }
+    }
+    for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
+      ozni_index tf, tn;
+      if (nd(s, m->file, c)->kind == OZNI_N_Extend && find_from(s, m->file, nd(s, m->file, c)->text, &tf, &tn) &&
+          nd(s, tf, tn)->kind == OZNI_N_Action) {
+        check_takes(s, m->file, c, tf, tn);
       }
     }
   }
@@ -11563,6 +11717,7 @@ static void check_annotation_names(sema *s, ozni_index file, ozni_index node, oz
 
 static void check_definitions(sema *s) {
   check_codes(s);
+  check_durations(s);
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
     if (m->is_std) {
@@ -11575,9 +11730,7 @@ static void check_definitions(sema *s) {
     }
     for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
       ozni_node_kind k = nd(s, m->file, c)->kind;
-      if (k == OZNI_N_Action || k == OZNI_N_Extend) {
-        check_uses_time(s, m->file, c);
-      } else if (k == OZNI_N_Ingredient || k == OZNI_N_Trait) {
+      if (k == OZNI_N_Ingredient || k == OZNI_N_Trait) {
         check_part_names(s, m->file, c);
       }
     }

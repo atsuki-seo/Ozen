@@ -1,5 +1,5 @@
 action mash(x: Food) -> x<doneness: done, shape: pureed> {
-  uses hands for 5 min
+  uses hands; takes 5 min
 }
 recipe mashedPotato {
   ingredients { potato: 1 pcs }

@@ -5,7 +5,7 @@ kitchen home {
   }
 }
 action gratinate(x: Food) -> x<doneness: done> {
-  uses Oven for 10 min
+  uses Oven; takes 10 min
 }
 recipe onionGratin {
   ingredients { onion: 1 pcs }

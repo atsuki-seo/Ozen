@@ -1,15 +1,15 @@
 // args: debug schedule --options today
 action whisk(x: Food) -> x {
-  uses hands for 5 min
+  uses hands; takes 5 min
 }
 action slice(x: Food) -> x {
-  uses hands for 20 min
+  uses hands; takes 20 min
 }
 action coat(x: Food, batter: Food) -> x {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 action fryBattered(x: Food) -> x<doneness: done> {
-  uses hands for 10 min
+  uses hands; takes 10 min
 }
 recipe potatoTempura {
   ingredients {

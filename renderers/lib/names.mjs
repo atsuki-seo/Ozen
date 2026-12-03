@@ -160,6 +160,7 @@ const ARG_KINDS = {
   uncoveredLine: [],
   removedSyntax: [],
   effectForm: [],
+  durationMissing: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

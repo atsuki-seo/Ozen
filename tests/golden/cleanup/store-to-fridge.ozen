@@ -1,6 +1,6 @@
 // args: debug schedule --kitchen home --options today
 action steep(x: Food) -> x {
-  uses Washing for 10 min @unattended
+  uses Washing; takes 10 min @unattended
 }
 kitchen home {
   places {

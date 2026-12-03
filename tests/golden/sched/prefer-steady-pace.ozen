@@ -1,17 +1,17 @@
 // args: debug schedule --kitchen home --options today
 action trim(x: Food) -> x {
-  uses hands, CuttingSurface for 2 min
+  uses hands, CuttingSurface; takes 2 min
   leaves: x on CuttingSurface
 }
 action sear(x: Food) -> x<doneness: done> {
-  uses hands, HeatSource<stovetop>, FryingPan for 3 min
+  uses hands, HeatSource<stovetop>, FryingPan; takes 3 min
   leaves: oil on FryingPan
 }
 action stew(x: Food) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Pot for 10 min @unattended
+  uses HeatSource<stovetop>, Pot; takes 10 min @unattended
 }
 action fold(x: Food) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe teishoku {
   ingredients {

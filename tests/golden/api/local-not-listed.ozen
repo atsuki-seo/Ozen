@@ -1,9 +1,9 @@
 // args: check --format json --emit definitions
 local action secret(x: Food) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action shown(x: Food) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe gohanPrep {
   ingredients {

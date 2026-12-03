@@ -1,7 +1,7 @@
 // args: debug schedule --kitchen home --options today
 kind BrickOven : Place, HeatSource<oven>
 action roast(x: Food) -> x<doneness: done> {
-  uses HeatSource<oven, heated: 200 degC> for 30 min @unattended
+  uses HeatSource<oven, heated: 200 degC>; takes 30 min @unattended
 }
 kitchen home {
   places {

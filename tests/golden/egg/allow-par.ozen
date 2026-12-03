@@ -1,5 +1,5 @@
 action coddle(x: Food) -> x<doneness: par> {
-  uses hands for 3 min
+  uses hands; takes 3 min
 }
 recipe coddledEgg {
   ingredients { egg: 1 pcs }

@@ -216,28 +216,29 @@ static void member(const jw *w, ozni_index i, bool *first_out) {
     key(w, "uses", &first);
     ozni_buf_puts(w->b, "[");
     bool f2 = true;
-    ozni_index for_node = 0;
     for (ozni_index c = n->first; c != 0; c = nd(w, c)->next) {
       if (nd(w, c)->kind == OZNI_N_TypeRef) {
         ozni_buf_puts(w->b, f2 ? "" : ",");
         f2 = false;
         type(w, c);
-      } else if (nd(w, c)->kind == OZNI_N_For) {
-        for_node = c;
       }
     }
     ozni_buf_puts(w->b, "]");
-    key(w, "for", &first);
-    if (for_node != 0 && nd(w, for_node)->first != 0) {
-      expr(w, nd(w, for_node)->first);
+    key(w, "annotations", &first);
+    annotations(w, i);
+  } else if (n->kind == OZNI_N_Takes) {
+    ozni_buf_puts(w->b, *first_out ? "{" : ",{");
+    key(w, "takes", &first);
+    if (n->first != 0 && nd(w, n->first)->kind != OZNI_N_Annotation) {
+      expr(w, n->first);
     } else {
       ozni_buf_puts(w->b, "null");
     }
     key(w, "annotations", &first);
     annotations(w, i);
-  } else if (n->kind == OZNI_N_Takes || n->kind == OZNI_N_Steps) {
+  } else if (n->kind == OZNI_N_Steps) {
     ozni_buf_puts(w->b, *first_out ? "{" : ",{");
-    key(w, n->kind == OZNI_N_Takes ? "takes" : "steps", &first);
+    key(w, "steps", &first);
     if (n->first != 0) {
       jtext(w, nd(w, n->first));
     } else {
@@ -469,7 +470,7 @@ static void definitions_body(const ozni_project *pr, ozni_buf *b, bool public) {
 static bool provisional_in(const jw *w, ozni_index holder) {
   for (ozni_index c = nd(w, holder)->first; c != 0; c = nd(w, c)->next) {
     const ozni_node *cn = nd(w, c);
-    for (ozni_index a = cn->kind == OZNI_N_Uses ? cn->first : 0; a != 0; a = nd(w, a)->next) {
+    for (ozni_index a = cn->kind == OZNI_N_Takes ? cn->first : 0; a != 0; a = nd(w, a)->next) {
       const ozni_node *an = nd(w, a);
       ozni_str nm = ozni_intern_get(w->pr->c->names, an->text);
       ozni_str arg = an->first != 0 ? ozni_intern_get(w->pr->c->names, nd(w, an->first)->text) : (ozni_str){"", 0};

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 128 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 129 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -772,3 +772,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg2> cannot be written in the output of <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
+
+## TYP032 `durationMissing`
+
+- Category: TYP
+- Severity: error
+- Message: <arg1> has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)

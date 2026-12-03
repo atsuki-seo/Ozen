@@ -1,2 +1,2 @@
-action stir(x: Food<Vegetable>) -> x
-action stir(x: Food<Meat>) -> x
+action stir(x: Food<Vegetable>) -> x { takes 0 s }
+action stir(x: Food<Meat>) -> x { takes 0 s }

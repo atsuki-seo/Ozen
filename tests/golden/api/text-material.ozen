@@ -1,6 +1,6 @@
 // args: check --format json --emit steps --kitchen home --options today
 action trim(x: Food, style: CutStyle = slice, prev: Food? = none) -> x {
-  uses hands, WorkSurface, CuttingSurface for 1 min
+  uses hands, WorkSurface, CuttingSurface; takes 1 min
   leaves: x on CuttingSurface
 }
 kitchen home {

@@ -1,9 +1,9 @@
 // args: debug schedule --entry dinner --options today
 action chopA(x: Food) -> x {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 action whipC(x: Food) -> x {
-  uses hands for 3 min
+  uses hands; takes 3 min
 }
 recipe salad {
   ingredients {

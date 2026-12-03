@@ -1,6 +1,6 @@
 // args: debug ast --no-spans
 action cut(x: Food<shape: peeled>, style: CutStyle, size: Length = 3 mm) -> x<shape: cut(style, size)> {
-  uses hands, CuttingSurface for 1..3 min
+  uses hands, CuttingSurface; takes 1..3 min
   leaves: x on CuttingSurface
 }
 action simmer(x: Food) -> x<doneness: done> {
@@ -8,12 +8,12 @@ action simmer(x: Food) -> x<doneness: done> {
 }
 action cookRice(x: Rice<prep has soaked>) -> CookedRice {
   variant cooker {
-    uses RiceCooking for 42..54 min @unattended
+    uses RiceCooking; takes 42..54 min @unattended
   }
   variant pot {
-    uses hands, HeatSource<stovetop>, Pot for 25..35 min
+    uses hands, HeatSource<stovetop>, Pot; takes 25..35 min
   }
 }
 extend action cookRice {
-  variant autoCooker { uses AutoCooking for 50 min @unattended }
+  variant autoCooker { uses AutoCooking; takes 50 min @unattended }
 }

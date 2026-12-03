@@ -1,6 +1,6 @@
 // args: check --record
 action plateUp(x: Food, extras: [Food] = [], tools: [Tool] = [], time: Time = 1 min) -> x {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe salad(servings: 1) {
   ingredients { lettuce: 1 pcs }

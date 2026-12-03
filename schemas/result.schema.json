@@ -1019,16 +1019,6 @@
               },
               "type": "array"
             },
-            "for": {
-              "oneOf": [
-                {
-                  "$ref": "#/$defs/expr"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
             "uses": {
               "items": {
                 "$ref": "#/$defs/type"
@@ -1038,7 +1028,6 @@
           },
           "required": [
             "annotations",
-            "for",
             "uses"
           ],
           "type": "object"
@@ -1046,10 +1035,32 @@
         {
           "additionalProperties": false,
           "properties": {
+            "annotations": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "args",
+                  "name"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
             "takes": {
               "oneOf": [
                 {
-                  "type": "string"
+                  "$ref": "#/$defs/expr"
                 },
                 {
                   "type": "null"
@@ -1058,6 +1069,7 @@
             }
           },
           "required": [
+            "annotations",
             "takes"
           ],
           "type": "object"

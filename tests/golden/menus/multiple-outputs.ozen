@@ -1,5 +1,5 @@
 // args: debug steps
-action fillet3(x: Food) -> (x<back>, x<collar>, x<frame>)
+action fillet3(x: Food) -> (x<back>, x<collar>, x<frame>) { takes 0 s }
 recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>) {
   let (back, collar, frame) = fillet3(fish)
 }

@@ -1,6 +1,6 @@
 // args: debug schedule --entry dinner --kitchen home --options today
 action trim(x: Food) -> x {
-  uses hands, WorkSurface, CuttingSurface for 1 min
+  uses hands, WorkSurface, CuttingSurface; takes 1 min
   leaves: x on CuttingSurface
 }
 recipe salad {

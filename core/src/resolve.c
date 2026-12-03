@@ -1389,6 +1389,8 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
           resolve_type_ref(w, file, t);
         }
       }
+    } else if (k == OZNI_N_Takes && cn->first != 0) {
+      resolve_expr(w, file, cn->first);
     } else if (k == OZNI_N_Steps && cn->first != 0) {
       resolve_block(w, file, cn->first, true);
     }
@@ -1400,6 +1402,30 @@ static void bind_params(walker *w, ozni_index file, ozni_index d) {
     const ozni_node *cn = node(w->pr, file, c);
     if (cn->kind == OZNI_N_Param) {
       bind(w, cn->text, file, cn, true);
+    }
+  }
+}
+
+static void bind_extended(walker *w, ozni_index name) {
+  ozni_project *pr = w->pr;
+  ozni_str q = str_of(pr->c, name);
+  const char *dot = ozni_memchr(q.p, '.', q.len);
+  ozni_index other, d = NONE;
+  found f = find_global(w, dot != nullptr ? intern(pr->c, q.p, (size_t)(dot - q.p)) : name, &other);
+  if (dot != nullptr && f.kind == F_MODULE) {
+    d = defs_find(M(pr, f.module), intern(pr->c, dot + 1, q.len - (size_t)(dot - q.p) - 1));
+  } else if (dot == nullptr && f.kind == F_DEF) {
+    d = f.def;
+  }
+  if (d == NONE) {
+    return;
+  }
+  const ozni_module *tm = M(pr, f.module);
+  ozni_index target = def_at(tm, d)->node;
+  for (ozni_index c = node(pr, tm->file, target)->first; c != 0; c = node(pr, tm->file, c)->next) {
+    const ozni_node *cn = node(pr, tm->file, c);
+    if (cn->kind == OZNI_N_Param && !scope_has(w, cn->text)) {
+      bind(w, cn->text, tm->file, cn, true);
     }
   }
 }
@@ -1435,6 +1461,9 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
         return;
       }
       w.in_dish = false;
+      if (n->kind == OZNI_N_Extend) {
+        bind_extended(&w, n->text);
+      }
       resolve_decl_types(&w, m->file, i);
     }
   }

@@ -1,6 +1,6 @@
 // args: check --record
 action warmIn(x: Food, pot: Pot, time: Time) -> x<doneness: done> {
-  uses HeatSource<stovetop> for 1 min
+  uses HeatSource<stovetop>; takes 1 min
 }
 recipe broth(servings: 1) {
   ingredients { water: 200 ml }

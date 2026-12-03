@@ -1,6 +1,6 @@
 // args: debug schedule --kitchen home
 action twoPots(x: Food) -> x<doneness: done> {
-  uses HeatSource<stovetop>, Pot, Pot for 10 min @unattended
+  uses HeatSource<stovetop>, Pot, Pot; takes 10 min @unattended
 }
 kitchen home {
   places {

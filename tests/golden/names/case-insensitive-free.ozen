@@ -1,5 +1,5 @@
 ingredient onion : Vegetable
-action Chop(x: Food) -> x
+action Chop(x: Food) -> x { takes 0 s }
 recipe saute {
   ingredients { shallot: onion 1 pcs }
   let chopped = Chop(shallot)

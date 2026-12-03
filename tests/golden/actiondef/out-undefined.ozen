@@ -1,12 +1,12 @@
 // args: check
 action a(x: Food) -> y<doneness: done> {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action b(x: Food) -> Nothing {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 action c(x: Food, n: Count) -> n {
-  uses hands for 1 min
+  uses hands; takes 1 min
 }
 recipe r {
   ingredients {

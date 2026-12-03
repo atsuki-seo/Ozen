@@ -2,8 +2,8 @@ axis firmness : ordered { soft, firm }
 ingredient Kinugoshi : Vegetable {
   axes: firmness
 }
-action press(x: Food) -> x<firmness: firm>
-action slab(x: Food<firmness >= firm>) -> x
+action press(x: Food) -> x<firmness: firm> { takes 0 s }
+action slab(x: Food<firmness >= firm>) -> x { takes 0 s }
 recipe hiyayakko {
   ingredients {
     softTofu: Kinugoshi 1 pcs

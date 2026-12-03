@@ -1,6 +1,6 @@
 // args: debug schedule --entry dinner --kitchen home --options today
 action tossIt(x: Food) -> x {
-  uses hands for 2 min
+  uses hands; takes 2 min
 }
 recipe salad {
   ingredients {
@@ -15,7 +15,7 @@ recipe slaw {
   let tossed = tossIt(cabbage)
 }
 action stewB(x: Food) -> x<doneness: done> {
-  uses hands for 30 min
+  uses hands; takes 30 min
 }
 recipe stew {
   ingredients {

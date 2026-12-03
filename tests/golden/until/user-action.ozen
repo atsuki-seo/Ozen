@@ -1,6 +1,6 @@
 // args: debug steps
 action parCook(x: Food) -> x<doneness: par> {
-  uses hands for 3 min
+  uses hands; takes 3 min
 }
 recipe cookedEgg {
   ingredients { egg: 1 pcs }
