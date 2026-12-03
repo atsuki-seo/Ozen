@@ -6,19 +6,13 @@ recipe curryRice(servings: Count in 1..20 = 4) -> Curry requires Oven<maxTemp >=
     salt: [any amount]
     onion: Onion 1/4 pcs @group(onionPrep)
   }
-  parallel {
-    branch riceLine {
-      let soaked = soak(wash(rice), 30 min) @unattended
-    }
-    branch curryLine {
-      let fried = fry(cut(peel(onion), style: slice), 1 h 30 min, heat: medium)
-      let curry = simmer([fried, roux], 20 min)
-    }
-  }
+  let soaked = soak(wash(rice), 30 min) @unattended
+  let fried = fry(cut(peel(onion), style: slice), 1 h 30 min, heat: medium)
+  let curry = simmer([fried, roux], 20 min)
   if servings > 4 and not small {
     repeat ceil(servings / 4) { stir(curry) }
   } else if servings == 4 or -servings < 0 {
-    for dish in [rice, curry] { taste(dish) }
+    taste(curry)
   } else {
     rest(curry, 5 min)
   }

@@ -30,39 +30,34 @@ File recipe.ozen
           Quantity 1/4 pcs
           Annotation group
             Name onionPrep
-      Parallel
-        Branch riceLine
-          Block
-            Let soaked
-              Call
-                Name soak
-                Call
-                  Name wash
-                  Name rice
-                Quantity 30 min
-              Annotation unattended
-        Branch curryLine
-          Block
-            Let fried
-              Call
-                Name fry
-                Call
-                  Name cut
-                  Call
-                    Name peel
-                    Name onion
-                  NamedArg style
-                    Name slice
-                Quantity 1 h 30 min
-                NamedArg heat
-                  Name medium
-            Let curry
-              Call
-                Name simmer
-                List
-                  Name fried
-                  Name roux
-                Quantity 20 min
+      Let soaked
+        Call
+          Name soak
+          Call
+            Name wash
+            Name rice
+          Quantity 30 min
+        Annotation unattended
+      Let fried
+        Call
+          Name fry
+          Call
+            Name cut
+            Call
+              Name peel
+              Name onion
+            NamedArg style
+              Name slice
+          Quantity 1 h 30 min
+          NamedArg heat
+            Name medium
+      Let curry
+        Call
+          Name simmer
+          List
+            Name fried
+            Name roux
+          Quantity 20 min
       If
         Binary and
           Binary >
@@ -91,14 +86,9 @@ File recipe.ozen
                 Name servings
               Number 0
           Block
-            For dish
-              List
-                Name rice
-                Name curry
-              Block
-                Call
-                  Name taste
-                  Name dish
+            Call
+              Name taste
+              Name curry
           Block
             Call
               Name rest

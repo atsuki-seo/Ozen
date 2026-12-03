@@ -7,11 +7,6 @@ action fryInside(x: T<shape != inShell>) -> T<doneness: done, browning: light> {
     let done = fry(x, [unstated], heat: medium)
   }
 }
-macro fryLong(x) {
-  quote {
-    let long = fry($x, [unstated], heat: medium)
-  }
-}
 recipe dinner(servings: 2) {
   ingredients {
     egg: 4 pcs

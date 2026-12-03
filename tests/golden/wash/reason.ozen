@@ -1,9 +1,9 @@
 // args: debug schedule --kitchen home --options today
-action mark(x: T) -> T {
+action mark(x: T, prev: T? = none) -> T {
   uses hands, CuttingSurface for 1 min
   leaves: x on CuttingSurface
 }
-action touch(x: T) -> T {
+action touch(x: T, prev: T? = none) -> T {
   uses hands, CuttingSurface for 1 min
 }
 kitchen home {
@@ -17,13 +17,9 @@ recipe prepBoard {
     pork: 200 g
     c1: Cabbage 50 g
   }
-  parallel {
-    branch markedOnion {
-      let markedOnion = mark(onion)
-      let markedPork = mark(pork)
-      let touched = touch(c1)
-    }
-  }
+  let markedOnion = mark(onion)
+  let markedPork = mark(pork, markedOnion)
+  let touched = touch(c1, markedPork)
 }
 kitchen today : Options {
   cooks: 1

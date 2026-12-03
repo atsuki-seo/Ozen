@@ -12,15 +12,17 @@ recipe soup(servings: 2) @source(homeNotes, heading: 1) @lines(heading: 1, ingre
   if servings > 1 {
     rest(water, 1 min)
   }
-  for piece in [tofu] {
-    cut(piece, dice, size: 1 cm)
+  repeat 1 {
+    if servings > 1 {
+      cut(tofu, dice, size: 1 cm)
+    }
+  }
+  if servings > 1 {
+    if servings < 3 {
+      rest(dashi, 1 min)
+    }
   }
   repeat 2 {
     rest(milk, 1 min)
-  }
-  parallel {
-    branch one {
-      rest(dashi, 1 min)
-    }
   }
 }

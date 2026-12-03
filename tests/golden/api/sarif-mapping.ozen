@@ -1,14 +1,9 @@
 // args: check --format sarif --entry onionSalad
-macro inner(v) {
-  quote {
-    let total = $v + 1 min
-  }
-}
 recipe onionSalad {
   ingredients {
     onion: 1 pcs
     salt: [any amount]
   }
-  inner(1 g)
+  let total = 1 g + 1 min
   let sliced = cut(onion, style: slice)
 }

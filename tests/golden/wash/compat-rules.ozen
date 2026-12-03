@@ -1,13 +1,13 @@
 // args: debug schedule --kitchen home --options today
-action mark(x: T) -> T {
+action mark(x: T, prev: T? = none) -> T {
   uses hands, CuttingSurface for 1 min
   leaves: x on CuttingSurface
 }
-action scorchIt(x: T) -> T {
+action scorchIt(x: T, prev: T? = none) -> T {
   uses hands, CuttingSurface for 1 min
   leaves: scorch on CuttingSurface
 }
-action touch(x: T) -> T {
+action touch(x: T, prev: T? = none) -> T {
   uses hands, CuttingSurface for 1 min
 }
 kitchen home {
@@ -39,31 +39,27 @@ recipe prepBoard {
     p2: Potato 1 pcs
     p3: Potato 1 pcs
   }
-  parallel {
-    branch a {
-      let a1 = mark(pork)
-      let b1 = touch(c1)
-      let a2 = mark(naan)
-      let b2 = touch(c2)
-      let a3 = mark(k1)
-      let b3 = touch(c3)
-      let a4 = mark(k2)
-      let b4 = touch(p1)
-      let a5 = mark(onion)
-      let b5 = touch(p2)
-      let b6 = touch(c4)
-      let a7 = mark(dressing)
-      let b7 = touch(c5)
-      let a8 = mark(sugar)
-      let b8 = touch(c6)
-      let a9 = scorchIt(c7)
-      let b9 = touch(c8)
-      let a10 = mark(tomato)
-      let b10 = touch(c9)
-      let a11 = mark(c10)
-      let b11 = touch(p3)
-    }
-  }
+  let a1 = mark(pork)
+  let b1 = touch(c1, a1)
+  let a2 = mark(naan, b1)
+  let b2 = touch(c2, a2)
+  let a3 = mark(k1, b2)
+  let b3 = touch(c3, a3)
+  let a4 = mark(k2, b3)
+  let b4 = touch(p1, a4)
+  let a5 = mark(onion, b4)
+  let b5 = touch(p2, a5)
+  let b6 = touch(c4, b5)
+  let a7 = mark(dressing, b6)
+  let b7 = touch(c5, a7)
+  let a8 = mark(sugar, b7)
+  let b8 = touch(c6, a8)
+  let a9 = scorchIt(c7, b8)
+  let b9 = touch(c8, a9)
+  let a10 = mark(tomato, b9)
+  let b10 = touch(c9, a10)
+  let a11 = mark(c10, b10)
+  let b11 = touch(p3, a11)
 }
 kitchen today : Options {
   cooks: 1

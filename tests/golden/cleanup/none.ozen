@@ -1,5 +1,5 @@
 // args: debug schedule --kitchen home --options today
-action trim(x: T) -> T {
+action trim(x: T, prev: T? = none) -> T {
   uses hands, WorkSurface, CuttingSurface for 1 min
   leaves: x on CuttingSurface
 }
@@ -13,12 +13,8 @@ recipe teishoku {
     pork: 200 g
     lettuce: 100 g
   }
-  parallel {
-    branch trimmedPork {
-      let trimmedPork = trim(pork)
-      let trimmedLettuce = trim(lettuce)
-    }
-  }
+  let trimmedPork = trim(pork)
+  let trimmedLettuce = trim(lettuce, trimmedPork)
 }
 kitchen today : Options {
   cleanup: none

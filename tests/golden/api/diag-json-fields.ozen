@@ -1,18 +1,8 @@
 // args: check --format json
-macro inner(v) {
-  quote {
-    let total = $v + 1 min
-  }
-}
-macro outer(v) {
-  quote {
-    inner($v)
-  }
-}
 recipe onionSalad {
   ingredients {
     onion: 1 pcs
   }
-  outer(1 g)
+  let total = 1 g + 1 min
   let sliced = cut(onion, style: slice)
 }

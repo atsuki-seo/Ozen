@@ -1,22 +1,21 @@
 error TYP024 unstatedPlace unstated-place-off.ozen:2:35-2:45: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:7:23-7:33: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:12:24-12:34: unstated place
-warning LIN005 unusedValue unstated-place-off.ozen:19:5-19:8 args=["oil", "Oil"]: unused value
+warning LIN005 unusedValue unstated-place-off.ozen:14:5-14:8 args=["oil", "Oil"]: unused value
+error TYP024 unstatedPlace unstated-place-off.ozen:14:14-14:24: unstated place
+warning LIN005 unusedValue unstated-place-off.ozen:15:5-15:10 args=["water", "Water"]: unused value
+warning LIN005 unusedValue unstated-place-off.ozen:17:7-17:14 args=["cracked", "Egg<doneness: done, shape: cracked>"]: unused value
+error TYP024 unstatedPlace unstated-place-off.ozen:17:37-17:47: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:18:31-18:41: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:19:14-19:24: unstated place
-warning LIN005 unusedValue unstated-place-off.ozen:20:5-20:10 args=["water", "Water"]: unused value
-warning LIN005 unusedValue unstated-place-off.ozen:22:7-22:14 args=["cracked", "Egg<doneness: done, shape: cracked>"]: unused value
-error TYP024 unstatedPlace unstated-place-off.ozen:22:37-22:47: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:23:31-23:41: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:24:14-24:24: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:25:19-25:29: unstated place
-warning LIN005 unusedValue unstated-place-off.ozen:26:7-26:15 args=["sideDish", "Side<doneness: done, prep has washed>"]: unused value
-error TYP024 unstatedPlace unstated-place-off.ozen:26:34-26:44: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:27:10-27:20: unstated place
-warning LIN005 unusedValue unstated-place-off.ozen:28:7-28:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
-error TYP024 unstatedPlace unstated-place-off.ozen:28:52-28:62: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:30:18-30:28: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:20:19-20:29: unstated place
+warning LIN005 unusedValue unstated-place-off.ozen:21:7-21:15 args=["sideDish", "Side<doneness: done, prep has washed>"]: unused value
+error TYP024 unstatedPlace unstated-place-off.ozen:21:34-21:44: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:22:10-22:20: unstated place
+warning LIN005 unusedValue unstated-place-off.ozen:23:7-23:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
+error TYP024 unstatedPlace unstated-place-off.ozen:23:52-23:62: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:25:18-25:28: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:28:32-28:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:33:32-33:42: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:38:32-38:42: unstated place
-error TYP024 unstatedPlace unstated-place-off.ozen:41:10-41:20: unstated place
-result error errors=15 warnings=5 infos=0
+error TYP024 unstatedPlace unstated-place-off.ozen:36:10-36:20: unstated place
+result error errors=14 warnings=5 infos=0
 exit 1
