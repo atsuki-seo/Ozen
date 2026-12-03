@@ -1,0 +1,14 @@
+// args: check
+kitchen home {
+  plcaes {
+    stove: IHStove
+  }
+  nosuchfield: 3
+  spacious
+  tools {
+    pot: Pot
+  }
+  meta {
+    floor: 2
+  }
+}

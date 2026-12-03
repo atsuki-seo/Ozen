@@ -1,0 +1,5 @@
+error TYP015 type kitchen-annotation.ozen:10:17-10:24 args=["Kitchen", "Cleanup"]: type
+error TYP015 type kitchen-annotation.ozen:15:16-15:20 args=["Kitchen", "Trip"]: type
+error TYP015 type kitchen-annotation.ozen:18:15-18:20 args=["Kitchen", "Onion"]: type
+result error errors=3 warnings=0 infos=0
+exit 1

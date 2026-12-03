@@ -1,0 +1,22 @@
+// args: check
+kitchen home {
+  places {
+    thing: Onion
+    other: Nosuchkind
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+    pot: Pot { count: 2 }
+    stove: FryingPan
+  }
+  tableware {
+    bowl: Bowl
+    pot: SoupBowl
+  }
+}
+kitchen cabin {
+  tools {
+    pot: Pot
+  }
+}

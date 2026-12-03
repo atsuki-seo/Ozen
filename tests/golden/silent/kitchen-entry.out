@@ -1,0 +1,7 @@
+error TYP029 declarationKind kitchen-entry.ozen:4:12-4:17 args=["Onion", "kind", "ingredient"]: declaration kind
+error NAM001 undefined kitchen-entry.ozen:5:12-5:22 args=["Nosuchkind"]: undefined
+error NAM004 duplicateDefinition kitchen-entry.ozen:10:5-10:8 args=["pot"]: duplicate definition
+error NAM004 duplicateDefinition kitchen-entry.ozen:11:5-11:10 args=["stove"]: duplicate definition
+error NAM004 duplicateDefinition kitchen-entry.ozen:15:5-15:8 args=["pot"]: duplicate definition
+result error errors=5 warnings=0 infos=0
+exit 1

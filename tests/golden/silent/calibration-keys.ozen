@@ -1,0 +1,11 @@
+// args: check
+kitchen home {
+  places {
+    oven: Oven
+  }
+  calibration {
+    ovne: 1.1
+    oven: 3 g
+    stovetop: 0.9
+  }
+}

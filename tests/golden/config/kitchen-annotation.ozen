@@ -1,0 +1,22 @@
+// args: check
+type Trip {
+  nights: Count = 1
+}
+kitchen home : Kitchen {
+  places {
+    stove: IHStove
+  }
+}
+kitchen cabin : Cleanup {
+  places {
+    stove: IHStove
+  }
+}
+kitchen tent : Trip {
+  nights: 2
+}
+kitchen hut : Onion {
+  places {
+    stove: IHStove
+  }
+}
