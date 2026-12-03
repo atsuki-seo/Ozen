@@ -1,0 +1,19 @@
+// args: check
+recipe slicedCarrot {
+  ingredients {
+    carrot: Carrot 1 pcs
+  }
+  cut(carrot, low, 3 mm)
+}
+recipe friedPork {
+  ingredients {
+    pork: Pork 200 g
+  }
+  fry(pork, 3 min, heat: hard)
+}
+recipe friedCabbage {
+  ingredients {
+    cabbage: Cabbage 100 g
+  }
+  fry(cabbage, 3 min, heat: medium)
+}

@@ -1,0 +1,10 @@
+// args: check
+recipe stirFry -> Mixture {
+  ingredients {
+    cabbage: Cabbage 100 g
+    carrot: Carrot 1 pcs
+    pork: Pork 200 g
+  }
+  combine(pork)
+  let fried = fry([cabbage, carrot], 3 min)
+}

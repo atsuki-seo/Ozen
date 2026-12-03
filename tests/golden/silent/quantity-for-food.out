@@ -1,0 +1,3 @@
+error TYP015 type quantity-for-food.ozen:6:8-6:13 args=["Food", "Quantity"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

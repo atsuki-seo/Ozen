@@ -1,0 +1,10 @@
+// args: check
+recipe salad {
+  ingredients {
+    lettuce: Lettuce 100 g
+  }
+  let x = lettuce |> wash |> tear
+  serve main {
+    plate banana on Bowl { x }
+  }
+}

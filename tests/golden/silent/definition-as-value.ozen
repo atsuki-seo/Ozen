@@ -1,0 +1,8 @@
+// args: check
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let k = Cabbage
+  let peeled = onion |> peel
+}

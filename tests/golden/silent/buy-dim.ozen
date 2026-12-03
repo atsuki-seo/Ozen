@@ -1,0 +1,7 @@
+// args: check
+recipe fish {
+  buy Buri 4000 mm
+}
+recipe fruit {
+  buy Strawberry 4 min
+}

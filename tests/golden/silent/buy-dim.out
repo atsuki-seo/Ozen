@@ -1,0 +1,4 @@
+error TYP001 dimension buy-dim.ozen:3:12-3:19 args=["Length", "Mass"]: dimension
+error TYP001 dimension buy-dim.ozen:6:18-6:23 args=["Time", "Mass"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1

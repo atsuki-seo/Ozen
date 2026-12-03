@@ -1,0 +1,4 @@
+error TYP001 dimension assemble-amount.ozen:12:37-12:42 args=["Time", "Mass"]: dimension
+error TYP001 dimension assemble-amount.ozen:12:53-12:59 args=["Temperature", "Mass"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1

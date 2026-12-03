@@ -1,0 +1,19 @@
+// args: check
+recipe misoSoup(servings: Count = 2) {
+  ingredients {
+    dashi: 150 ml * servings
+  }
+  let soup = boil(dashi, 5 min)
+}
+recipe naanPlate(bread: Naan) {
+  let toasted = warm(bread)
+}
+menu breakfast {
+  let soup = make misoSoup(servings: "four")
+}
+menu lunch {
+  let bread = make naanPlate(bread: 5 min)
+}
+menu dinner {
+  let soup = make misoSoup(servings: 4)
+}

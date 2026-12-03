@@ -1,0 +1,4 @@
+error NAM001 undefined error-once.ozen:6:15-6:21 args=["nosuch"]: undefined
+error TYP015 type error-once.ozen:9:21-9:26 args=["Food", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

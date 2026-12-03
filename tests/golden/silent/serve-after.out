@@ -1,0 +1,5 @@
+error NAM001 undefined serve-after.ozen:6:17-6:23 args=["nosuch"]: undefined
+error TYP001 dimension serve-after.ozen:9:21-9:26 args=["Volume", "Time"]: dimension
+error NAM001 undefined serve-after.ozen:12:17-12:18 args=["e"]: undefined
+result error errors=3 warnings=0 infos=0
+exit 1

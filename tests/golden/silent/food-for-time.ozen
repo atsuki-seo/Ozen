@@ -1,0 +1,8 @@
+// args: check
+recipe stirFry {
+  ingredients {
+    cabbage: Cabbage 100 g
+    onion: 1 pcs
+  }
+  fry(cabbage, onion)
+}

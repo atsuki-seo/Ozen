@@ -1,0 +1,9 @@
+// args: check
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let up = ceil("abc")
+  let least = min(onion)
+  let count = len(5 min)
+}

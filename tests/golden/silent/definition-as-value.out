@@ -1,0 +1,3 @@
+error TYP015 type definition-as-value.ozen:6:11-6:18 args=["Value", "Definition"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

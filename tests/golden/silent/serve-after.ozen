@@ -1,0 +1,18 @@
+// args: check
+menu dinner {
+  serve a {
+    plate perPerson on Bowl { buy Strawberry 2 pcs }
+  }
+  serve b after nosuch + 10 min {
+    plate perPerson on Bowl { buy Banana 1 pcs }
+  }
+  serve c after a + 40 ml {
+    plate perPerson on Bowl { buy Tomato 1 pcs }
+  }
+  serve d after e + 10 min {
+    plate perPerson on Bowl { buy Cucumber 1 pcs }
+  }
+  serve e after a + 10 min {
+    plate perPerson on Bowl { buy Lettuce 50 g }
+  }
+}

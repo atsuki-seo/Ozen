@@ -1,0 +1,7 @@
+// args: check
+recipe stirFry {
+  ingredients {
+    pork: Pork 200 g
+  }
+  fry(pork, 3 min, heat: charred)
+}

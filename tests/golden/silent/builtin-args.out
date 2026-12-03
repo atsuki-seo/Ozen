@@ -1,0 +1,5 @@
+error TYP015 type builtin-args.ozen:6:17-6:22 args=["Quantity", "String"]: type
+error TYP015 type builtin-args.ozen:7:19-7:24 args=["Quantity", "Food"]: type
+error TYP015 type builtin-args.ozen:8:19-8:24 args=["List", "Quantity"]: type
+result error errors=3 warnings=0 infos=0
+exit 1

@@ -1,0 +1,4 @@
+error TYP015 type make-sort.ozen:12:38-12:44 args=["Quantity", "String"]: type
+error TYP015 type make-sort.ozen:15:37-15:42 args=["Food", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

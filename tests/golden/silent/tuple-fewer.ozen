@@ -1,0 +1,7 @@
+// args: check
+recipe sashimi {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let (h, c) = fish |> fillet
+}

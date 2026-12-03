@@ -1,0 +1,15 @@
+error TYP015 type sorts.ozen:13:8-13:11 args=["Food", "Quantity"]: type
+error TYP015 type sorts.ozen:14:8-14:12 args=["Food", "Value"]: type
+error TYP015 type sorts.ozen:15:8-15:13 args=["Food", "Equipment"]: type
+error TYP015 type sorts.ozen:16:8-16:15 args=["Food", "Definition"]: type
+error TYP015 type sorts.ozen:17:19-17:24 args=["Quantity", "Food"]: type
+error TYP015 type sorts.ozen:18:19-18:23 args=["Quantity", "Value"]: type
+error TYP015 type sorts.ozen:19:19-19:25 args=["Quantity", "Equipment"]: type
+error TYP015 type sorts.ozen:20:26-20:32 args=["Heat", "Food"]: type
+error TYP015 type sorts.ozen:21:26-21:29 args=["Heat", "Quantity"]: type
+error TYP015 type sorts.ozen:22:26-22:32 args=["Heat", "Equipment"]: type
+error TYP015 type sorts.ozen:23:12-23:18 args=["Equipment", "Food"]: type
+error TYP015 type sorts.ozen:24:12-24:17 args=["Equipment", "Quantity"]: type
+error TYP015 type sorts.ozen:25:12-25:16 args=["Equipment", "Value"]: type
+result error errors=13 warnings=0 infos=0
+exit 1

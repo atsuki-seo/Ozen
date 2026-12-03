@@ -1,0 +1,14 @@
+// args: check
+recipe sub {
+  ingredients {
+    water: Water 100 ml
+  }
+  let boiled = boil(water, 3 min)
+}
+menu otherMenu {
+  let s = make sub
+}
+menu dinner {
+  let t = make peel
+  let u = make otherMenu
+}

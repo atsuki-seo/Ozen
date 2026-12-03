@@ -1,0 +1,4 @@
+error TYP015 type positional-swap.ozen:6:13-6:17 args=["Quantity", "Value"]: type
+error TYP015 type positional-swap.ozen:6:19-6:24 args=["Heat", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

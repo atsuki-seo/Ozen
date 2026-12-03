@@ -1,0 +1,4 @@
+error TYP013 axisValue choose-word.ozen:9:22-9:28 args=["choose", "shared"]: axis value
+error TYP013 axisValue choose-word.ozen:10:23-10:29 args=["choose", "banana"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

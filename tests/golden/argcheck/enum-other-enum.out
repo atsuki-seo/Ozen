@@ -1,0 +1,4 @@
+error TYP013 axisValue enum-other-enum.ozen:6:15-6:18 args=["CutStyle", "low"]: axis value
+error TYP013 axisValue enum-other-enum.ozen:12:26-12:30 args=["Heat", "hard"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

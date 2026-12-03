@@ -1,0 +1,3 @@
+error TYP001 dimension default-dim.ozen:2:46-2:49 args=["Mass", "Time"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

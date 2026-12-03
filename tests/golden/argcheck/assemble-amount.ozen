@@ -1,0 +1,13 @@
+// args: check
+recipe parfait {
+  ingredients {
+    flakes: Cornflakes 30 g
+  }
+  assemble { flakes, buy VanillaIce 100 g, buy Milk 50 ml, buy Strawberry 2 pcs }
+}
+recipe wrongParfait {
+  ingredients {
+    flakes: Cornflakes 30 g
+  }
+  assemble { flakes, buy Strawberry 4 min, buy Milk 5 degC }
+}

@@ -1,0 +1,10 @@
+// args: check
+recipe sub(servings: Count = 2, minutes: Time = 3 min) {
+  ingredients {
+    water: Water 100 ml * servings
+  }
+  let boiled = boil(water, minutes)
+}
+menu dinner {
+  let s = make sub(1, 2 min, 3, 4, servngs: 4)
+}

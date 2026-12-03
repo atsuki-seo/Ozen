@@ -1,0 +1,28 @@
+// args: check
+action warmTool(t: Tool, time: Time in 0 s<.., heat: Heat = medium) {
+  uses hands
+  takes time
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    potato: 1 pcs
+    lettuce: Lettuce 100 g
+  }
+  wash(5 g)
+  wash(high)
+  wash(Knife)
+  wash(Cabbage)
+  warmTool(Knife, onion, low)
+  warmTool(Knife, high, low)
+  warmTool(Knife, Peeler, low)
+  warmTool(Knife, 1 min, carrot)
+  warmTool(Knife, 2 min, 5 g)
+  warmTool(Knife, 3 min, Peeler)
+  warmTool(potato, 4 min, low)
+  warmTool(6 min, 5 min, low)
+  warmTool(high, 7 min, low)
+  warmTool(Knife, 8 min, low)
+  wash(lettuce)
+}

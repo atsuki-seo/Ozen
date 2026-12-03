@@ -1,0 +1,3 @@
+error TYP013 axisValue enum-other.ozen:6:26-6:33 args=["Heat", "charred"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

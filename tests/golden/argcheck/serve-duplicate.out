@@ -1,0 +1,3 @@
+error NAM004 duplicateDefinition serve-duplicate.ozen:14:9-14:13 args=["main"]: duplicate definition
+result error errors=1 warnings=0 infos=0
+exit 1

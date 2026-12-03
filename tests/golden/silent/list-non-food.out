@@ -1,0 +1,3 @@
+error TYP015 type list-non-food.ozen:6:17-6:21 args=["Food", "Value"]: type
+result error errors=1 warnings=0 infos=0
+exit 1
