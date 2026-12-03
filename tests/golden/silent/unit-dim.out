@@ -1,0 +1,4 @@
+error TYP001 dimension unit-dim.ozen:2:18-2:24 args=["Mass", "Time"]: dimension
+error TYP029 declarationKind unit-dim.ozen:3:14-3:19 args=["Onion", "dimension", "ingredient"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

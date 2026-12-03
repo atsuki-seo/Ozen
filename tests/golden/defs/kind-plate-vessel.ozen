@@ -1,0 +1,19 @@
+// args: check
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
+menu lunch {
+  let first = make salad
+  let second = make salad
+  let third = make salad
+  let fourth = make salad
+  serve main {
+    plate shared on FlatPlate { first }
+    plate shared on deepPlate { second }
+    plate shared on Onion { third }
+    plate shared on whileWarm { fourth }
+  }
+}

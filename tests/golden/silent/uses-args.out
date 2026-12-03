@@ -1,0 +1,4 @@
+error NAM001 undefined uses-args.ozen:3:26-3:34 args=["stovetpo"]: undefined
+error NAM013 unknownArgument uses-args.ozen:3:41-3:52 args=["Pot", "heatd"]: unknown argument
+result error errors=2 warnings=0 infos=0
+exit 1

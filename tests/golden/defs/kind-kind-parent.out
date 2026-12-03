@@ -1,0 +1,4 @@
+error TYP029 declarationKind kind-kind-parent.ozen:4:15-4:20 args=["Onion", "trait, kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-kind-parent.ozen:5:15-5:19 args=["Bowl", "trait, kind", "vessel"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

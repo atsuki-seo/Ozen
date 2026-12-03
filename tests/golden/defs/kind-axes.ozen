@@ -1,0 +1,10 @@
+// args: check
+ingredient Nori : Vegetable {
+  axes: shape, Heat, Mass, Vegetable
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

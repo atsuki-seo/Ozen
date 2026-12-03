@@ -1,0 +1,11 @@
+// args: check
+action sear(x: Food, heat: Heat) -> x<browning: light> {
+  uses hands, HeatSource<stovetpo>, Pot<heatd: heat>
+  takes 2 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

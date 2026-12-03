@@ -1,0 +1,10 @@
+// args: check
+unit handful : Mass = 30 g
+unit sprig : Onion = 1 pcs
+unit glug : Heat = 10 ml
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

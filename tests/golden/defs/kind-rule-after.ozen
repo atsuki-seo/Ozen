@@ -1,0 +1,11 @@
+// args: check
+rule afterMuddy after Soiled: wash
+rule afterOnion after Onion: rinse
+rule afterPot after Pot: rinse
+rule afterStarch after starch: rinse
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

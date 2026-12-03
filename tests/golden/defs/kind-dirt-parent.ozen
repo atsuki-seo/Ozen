@@ -1,0 +1,10 @@
+// args: check
+dirt soot : Sticky
+dirt grime : starch
+dirt rust : Pot
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

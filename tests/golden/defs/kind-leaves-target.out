@@ -1,0 +1,4 @@
+error TYP029 declarationKind kind-leaves-target.ozen:15:21-15:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-leaves-target.ozen:20:21-20:25 args=["Bowl", "trait, kind", "vessel"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

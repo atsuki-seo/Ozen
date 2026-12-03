@@ -1,0 +1,9 @@
+// args: check
+unit k4 : Time = 1000 g
+unit weird : Onion = base
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

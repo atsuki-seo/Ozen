@@ -1,0 +1,11 @@
+// args: check
+vessel Tray : HoldsLiquid
+vessel Cup : Bowl
+vessel Pan : Pot
+vessel Sack : Onion
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

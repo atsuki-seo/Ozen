@@ -1,0 +1,21 @@
+// args: check
+ingredient Shallot : Vegetable {
+  axes: shape
+  parts {
+    bulb {
+      traits: RawEdible
+    }
+    stem {
+      traits: Pot
+    }
+    root {
+      traits: Onion
+    }
+  }
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

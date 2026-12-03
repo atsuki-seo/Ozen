@@ -1,0 +1,4 @@
+error TYP029 declarationKind kind-leaves-dirt.ozen:8:11-8:14 args=["Pot", "dirt", "kind"]: declaration kind
+error TYP029 declarationKind kind-leaves-dirt.ozen:23:11-23:16 args=["Onion", "dirt, a food parameter", "ingredient"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

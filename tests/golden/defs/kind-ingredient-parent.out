@@ -1,0 +1,6 @@
+error TYP029 declarationKind kind-ingredient-parent.ozen:5:30-5:33 args=["Pot", "trait", "kind"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:5:35-5:41 args=["starch", "trait", "dirt"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:5:43-5:47 args=["Mass", "trait", "dimension"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:5:49-5:53 args=["Heat", "trait", "enum"]: declaration kind
+result error errors=4 warnings=0 infos=0
+exit 1

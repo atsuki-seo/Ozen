@@ -1,0 +1,15 @@
+// args: check
+action sear(x: Food, heat: Heat, style: CutStyle) -> x<browning: light> {
+  uses hands, FryingPan
+  takes 2 min
+}
+action char(x: Food, level: doneness, mark: starch) -> x<browning: dark> {
+  uses hands, FryingPan
+  takes 2 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

@@ -1,0 +1,10 @@
+// args: check
+trait Crisp : Vegetable
+trait Heavy : Pot
+trait Round : Onion
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

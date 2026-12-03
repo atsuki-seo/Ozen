@@ -1,0 +1,4 @@
+error TYP029 declarationKind kind-plate-vessel.ozen:16:21-16:26 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-plate-vessel.ozen:17:21-17:30 args=["whileWarm", "vessel, a property made with vesselOrder", "property"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

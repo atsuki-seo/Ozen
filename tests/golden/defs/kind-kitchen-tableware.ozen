@@ -1,0 +1,17 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    sink: Sink
+  }
+  tableware {
+    bowl: Bowl
+    pan: Pot
+    cup: HoldsLiquid
+  }
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

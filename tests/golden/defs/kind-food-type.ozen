@@ -1,0 +1,17 @@
+// args: check
+action rub(x: Onion, with: Komagire, on: Food) -> x {
+  uses hands
+  takes 1 min
+}
+recipe stew @allow(unusedValue) {
+  ingredients {
+    onion: Onion 1 pcs
+    pork: Komagire 100 g
+    greens: Vegetable 100 g
+    spice: Heat 1 g
+    board: Pot 1 pcs
+  }
+  let peeled = onion |> peel
+  let extra = buy Fatty 100 g
+  let more = buy Onion 1 pcs
+}

@@ -1,0 +1,4 @@
+error TYP029 declarationKind kind-enum-param.ozen:6:29-6:37 args=["doneness", "dimension, enum, ingredient, alias, trait, kind", "axis"]: declaration kind
+error TYP029 declarationKind kind-enum-param.ozen:6:45-6:51 args=["starch", "dimension, enum, ingredient, alias, trait, kind", "dirt"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

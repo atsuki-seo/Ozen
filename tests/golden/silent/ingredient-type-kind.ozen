@@ -1,0 +1,8 @@
+// args: check
+recipe stew @allow(unusedValue) {
+  ingredients {
+    greens: Vegetable 100 g
+    spice: Heat 1 g
+  }
+  let washed = greens |> wash
+}

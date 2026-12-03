@@ -1,0 +1,27 @@
+// args: check
+action grind(x: Food) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: starch on Pot
+}
+action mill(x: Food) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: starch on Tool
+}
+action pound(x: Food) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: starch on Onion
+}
+action crush(x: Food) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: starch on Bowl
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
