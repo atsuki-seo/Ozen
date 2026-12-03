@@ -1,0 +1,30 @@
+// args: debug schedule --kitchen home --options today
+action bake(x: Food) -> x<doneness: done> {
+  uses HeatSource<oven>
+  takes 20 min @unattended
+}
+action reheat(x: Food) -> x {
+  uses HeatSource<microwave>
+  takes 2 min @unattended
+}
+kitchen home {
+  places {
+    oven: Oven
+    microwave: Microwave
+    stove: IHStove
+  }
+  calibration {
+    oven: 1.1
+    microwave: 1.5
+    stovetop: 1
+    toaster: 0.9
+  }
+}
+recipe bakedPotato {
+  ingredients { potato: 1 pcs }
+  let baked = bake(potato)
+  let warmed = reheat(baked)
+}
+options today {
+  cooks: 1
+}
