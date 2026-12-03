@@ -56,7 +56,7 @@ Locally the goals need only gcc, node and Python. The goals listed in
 Emscripten, Chrome), so they run in the CI job named there. Elsewhere `scripts/goals.sh`
 reads their result from the newest successful run of that job that covers `HEAD`, and
 `--local` runs them on this machine instead. In the same way, a self-test whose line in
-`scripts/selftests.txt` names a job (`@linux`, `@wasm`) runs only in that job.
+`scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
 
 ## CI
 
@@ -67,7 +67,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs these jobs:
 - `wasm`: the native and WebAssembly cores, compared with each other, and the renderer in a browser
 - `ios`: the XCFramework, called from Swift on macOS and on the iOS simulator
 - `android`: the libraries, called through JNI on the Android emulator
-- `history`: the goals that compare fixed tags of finished plans
+- `gate`: the slower checks that seldom change: the determinism of the four configurations, the version bump, the goals that compare fixed tags of finished plans, and the self-tests of the platform checks
 
 A push to `main` runs only the `linux` job, and not at all when it changes only the
 paths in `paths-ignore`. The other jobs run when the workflow is started by hand, at a
