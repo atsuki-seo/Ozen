@@ -17,3 +17,4 @@ tests/golden/wash/same-food-same-state.out input-changed
 tests/golden/wash/staining-info.out input-changed
 tests/golden/wash/uses-sink-hands.out input-changed
 tests/golden/wash/wait-or-wash.out input-changed
+tests/golden/api/local-not-listed.out registry-list

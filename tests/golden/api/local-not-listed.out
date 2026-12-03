@@ -383,6 +383,7 @@
 {"code":"REC005","name":"sourceMissing"},
 {"code":"REC006","name":"unknownPosition"},
 {"code":"NAM022","name":"unknownAnnotation"},
-{"code":"REC007","name":"uncoveredLine"}
+{"code":"REC007","name":"uncoveredLine"},
+{"code":"SYN018","name":"removedSyntax"}
 ]}}
 exit 0
