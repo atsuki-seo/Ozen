@@ -57,3 +57,4 @@ scripts/check-golden-accounted.py scripts/test-check-golden-accounted.sh
 scripts/check-sample-schedules.py scripts/test-check-sample-schedules.sh
 scripts/check-std-same.py scripts/test-check-std-same.sh
 scripts/plan-tables.py scripts/test-plan-tables.sh
+scripts/check-removed.sh scripts/test-check-removed.sh

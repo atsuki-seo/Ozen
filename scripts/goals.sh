@@ -2135,8 +2135,10 @@ goal_G_LR_SILENT() {
 }
 
 goal_G_LR_REMOVED() {
-  want_re "removed" '^removed: 14 words, 14 goldens, [1-9][0-9]* files checked, 0 with SYN018$' \
-    "$(scripts/check-removed.sh $OZ --plan $PLAN_LR 2>/dev/null | tail -n 1)"
+  local out
+  out=$(scripts/check-removed.sh $OZ --plan $PLAN_LR 2>/dev/null; echo "exit $?")
+  want_re "removed" '^removed: 14 words, 14 goldens, [1-9][0-9]* files checked, 0 with SYN018$' "$(tail -n 2 <<< "$out" | head -n 1)"
+  want_eq "check-removed" "exit 0" "$(tail -n 1 <<< "$out")"
   lr_selftest test-check-removed.sh
 }
 
