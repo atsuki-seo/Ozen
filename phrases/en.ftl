@@ -140,6 +140,7 @@ ingredient-ice = ice
 ingredient-water = water
 ingredient-cooked-rice = cooked rice
 ingredient-mixture = mixture
+ingredient-assembly = layered dish
 
 ## Parts
 name-with-part = { $ingredient } { $part }
@@ -339,6 +340,7 @@ diag-removed-syntax = { $arg2 ->
     [none] { $arg1 } is no longer part of the language, and nothing replaces it
    *[other] { $arg1 } is no longer part of the language; use { $arg2 } instead
 }
+diag-reserved-name = { $arg1 } is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
 diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
 

@@ -39,6 +39,7 @@ OZNI_LANG(Preference, enum, _, "The enum of the option that orders the schedules
 OZNI_LANG(StrictMode, enum, _, "The enum of the option that turns the strict diagnostics into errors.")
 
 OZNI_LANG(Mixture, ingredient, _, "The type of the food that combining foods makes.")
+OZNI_LANG(Assembly, ingredient, _, "The type of the food that assembling layers makes.")
 
 OZNI_LANG(combine, action, _, "The step and the IR node that a list of foods becomes.")
 OZNI_LANG(plate, action, _, "The requirements and the duration of a plate statement, and the name of its step.")

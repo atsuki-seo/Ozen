@@ -641,6 +641,9 @@ ingredient Mixture {
   structural: true
   axes: doneness, prep
 }
+ingredient Assembly {
+  structural: true
+}
 alias Komagire = Pork<shoulder, shape: cut(style: biteSize) | shoulderLoin, shape: cut(style: biteSize) | loin, shape: cut(style: biteSize) | belly, shape: cut(style: biteSize) | leg, shape: cut(style: biteSize)>
 alias Karubi = Beef<belly | Fatty>
 action wash(x: Food) -> x<prep has washed> {

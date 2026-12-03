@@ -60,6 +60,7 @@ ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index i
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,
                                ozni_index *defs, size_t cap);
 ozni_index ozni_project_import_target(const ozni_project *pr, ozni_index mod, ozni_index import);
+bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl);
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);
 bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b);
 const char *ozni_decl_word(ozni_node_kind k);

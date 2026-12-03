@@ -125,5 +125,6 @@ REC:unknownPosition
 NAM:unknownAnnotation
 REC:uncoveredLine
 SYN:removedSyntax
+NAM:reservedName
 TYP:effectForm
 TYP:durationMissing

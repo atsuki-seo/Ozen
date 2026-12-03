@@ -7316,7 +7316,7 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
     }
     k++;
   }
-  food *out = food_new(s, intern(s, "Assembly", 8));
+  food *out = food_new(s, named(s, LANG(Assembly)));
   if (out == nullptr) {
     return unknown();
   }
@@ -7932,11 +7932,15 @@ typedef struct sched_out {
   uint32_t last_number;
 } sched_out;
 
-static const char *clean_word(uint8_t level) {
-  static const ozni_lang words[] = {OZNI_LANG_ID(none, cleaning), OZNI_LANG_ID(rinse, cleaning),
-                                    OZNI_LANG_ID(wash, cleaning), OZNI_LANG_ID(soakThenWash, cleaning)};
-  return ozni_lang_name(words[level]);
-}
+static_assert(OZNI_LANG_N_cleaning == 4 && OZNI_CLEAN_NONE == 0 &&
+              LANG_INDEX(cleaning, none, rinse) == OZNI_CLEAN_RINSE &&
+              LANG_INDEX(cleaning, none, wash) == OZNI_CLEAN_WASH &&
+              LANG_INDEX(cleaning, none, soakThenWash) == OZNI_CLEAN_SOAK_WASH);
+static_assert(OZNI_LANG_N_Cleanup == 3 && OZNI_CLEANUP_NONE == 0 &&
+              LANG_INDEX(Cleanup, none, beforeMeal) == OZNI_CLEANUP_BEFORE_MEAL &&
+              LANG_INDEX(Cleanup, none, afterMeal) == OZNI_CLEANUP_AFTER_MEAL);
+
+static const char *clean_word(uint8_t level) { return LANG_NTH(cleaning, none, level); }
 
 static const char *extra_word(uint8_t kind) {
   return kind == OZNI_EXTRA_WASH    ? clean_word(OZNI_CLEAN_WASH)
@@ -8114,7 +8118,7 @@ static void dirt_cases(sema *s, const sched_dirt *d, ozni_table *cases, ozni_tab
           continue;
         }
         ozni_sched_case k = {.rule = r, .when = OZNI_WHEN_DEFAULT};
-        for (uint8_t l = 0; l < 4; l++) {
+        for (uint8_t l = 0; l < OZNI_LANG_N_cleaning; l++) {
           k.level = str_is(S(s, rc->text), clean_word(l)) ? l : k.level;
         }
         const ozni_node *target = rc->first != 0 ? nd(s, w->file, rc->first) : nullptr;
@@ -8302,13 +8306,11 @@ static ozni_str dirt_text(sema *s, const sched_out *o, uint32_t dirt) {
 static void schedule_json(sema *s, const sched_out *o) {
   ozni_buf *b = s->out;
   const ozni_sched *p = &o->plan;
-  static const ozni_lang cleanups[] = {OZNI_LANG_ID(none, Cleanup), OZNI_LANG_ID(beforeMeal, Cleanup),
-                                       OZNI_LANG_ID(afterMeal, Cleanup)};
   static const char *const categories[] = {"other", "tool", "place", "vessel"};
   ozni_buf_puts(b, "{\"schemaVersion\":1,\"cooks\":");
   ozni_buf_putu(b, o->cooks);
   ozni_buf_puts(b, ",\"cleanup\":\"");
-  ozni_buf_puts(b, ozni_lang_name(cleanups[p->cleanup]));
+  ozni_buf_puts(b, LANG_NTH(Cleanup, none, p->cleanup));
   ozni_buf_puts(b, "\",\"rules\":[");
   for (ozni_index d = 0; d < ozni_table_count(o->dirts); d++) {
     const ozni_sched_dirt *sd = &p->dirts[d];
@@ -8862,11 +8864,18 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
   ozni_buf_puts(b, "\n");
 }
 
+enum { PREFER_FEWER_WASHES, PREFER_LESS_WAITING, PREFER_FEWER_TOOLS, PREFER_STEADY_PACE, PREFER_COUNT };
+
+static_assert((int)OZNI_LANG_N_Preference == PREFER_COUNT && PREFER_FEWER_WASHES == 0 &&
+              LANG_INDEX(Preference, fewerWashes, lessWaiting) == PREFER_LESS_WAITING &&
+              LANG_INDEX(Preference, fewerWashes, fewerTools) == PREFER_FEWER_TOOLS &&
+              LANG_INDEX(Preference, fewerWashes, steadyPace) == PREFER_STEADY_PACE);
+
 typedef struct sched_score {
   bool feasible;
   ozni_rat total;
-  ozni_rat metric[4];
-  uint8_t order[4];
+  ozni_rat metric[PREFER_COUNT];
+  uint8_t order[PREFER_COUNT];
   uint32_t norder;
 } sched_score;
 
@@ -8979,11 +8988,9 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
   }
   (void)enforce;
   for (ozni_index v = prefer != 0 && nd(s, s->ofile, prefer)->kind == OZNI_N_List ? nd(s, s->ofile, prefer)->first : 0;
-       v != 0 && sc.norder < 4; v = nd(s, s->ofile, v)->next) {
-    static const ozni_lang names[] = {OZNI_LANG_ID(fewerWashes, Preference), OZNI_LANG_ID(lessWaiting, Preference),
-                                       OZNI_LANG_ID(fewerTools, Preference), OZNI_LANG_ID(steadyPace, Preference)};
-    for (uint8_t k = 0; k < 4; k++) {
-      if (str_is(S(s, nd(s, s->ofile, v)->text), ozni_lang_name(names[k]))) {
+       v != 0 && sc.norder < PREFER_COUNT; v = nd(s, s->ofile, v)->next) {
+    for (uint8_t k = 0; k < PREFER_COUNT; k++) {
+      if (str_is(S(s, nd(s, s->ofile, v)->text), LANG_NTH(Preference, fewerWashes, k))) {
         sc.order[sc.norder++] = k;
       }
     }
@@ -8995,7 +9002,7 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
                   ? 1
                   : 0;
   }
-  sc.metric[0] = ozni_rat_int(washes);
+  sc.metric[PREFER_FEWER_WASHES] = ozni_rat_int(washes);
   ozni_rat idle = ozni_rat_int(0);
   for (uint32_t c = 1; c <= p->cooks; c++) {
     bool any = false;
@@ -9016,7 +9023,7 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
       idle = sum;
     }
   }
-  sc.metric[1] = idle;
+  sc.metric[PREFER_LESS_WAITING] = idle;
   for (ozni_index u = 0; u < ozni_table_count(units); u++) {
     bool used = false;
     for (uint32_t i = 0; i < p->ntasks && !used && p->unit_info != nullptr; i++) {
@@ -9027,8 +9034,8 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
     }
     tools += used && p->unit_info[u].category == OZNI_UNIT_TOOL ? 1 : 0;
   }
-  sc.metric[2] = ozni_rat_int(tools);
-  sc.metric[3] = busy_overlap(s, p, 0, false);
+  sc.metric[PREFER_FEWER_TOOLS] = ozni_rat_int(tools);
+  sc.metric[PREFER_STEADY_PACE] = busy_overlap(s, p, 0, false);
   return sc;
 }
 
@@ -9280,7 +9287,10 @@ static void schedule_dish(sema *s, ozni_index name) {
   }
   ozni_index people = s->onode != 0 ? options_value(s, intern(s, "diners", 6)) : 0;
   ozni_index cleanup = s->onode != 0 ? options_value(s, intern(s, "cleanup", 7)) : 0;
-  ozni_str cleanup_text = cleanup != 0 ? S(s, nd(s, s->ofile, cleanup)->text) : (ozni_str){"", 0};
+  uint8_t cleanup_kind = OZNI_CLEANUP_NONE;
+  for (uint8_t k = 0; cleanup != 0 && k < OZNI_LANG_N_Cleanup; k++) {
+    cleanup_kind = str_is(S(s, nd(s, s->ofile, cleanup)->text), LANG_NTH(Cleanup, none, k)) ? k : cleanup_kind;
+  }
   uint32_t ntasks = 0, last_number = 0;
   for (uint32_t k = 0; k < total; k++) {
     const ozni_ir_node *node = ozni_table_get(s->ir.nodes, s->ir_base + k);
@@ -9565,9 +9575,7 @@ static void schedule_dish(sema *s, ozni_index name) {
                           .unit_info = s->level == 2 ? unit_array : nullptr,
                           .soak_lo = has_soak ? soak.v.lo : ozni_rat_int(0),
                           .soak_hi = has_soak ? soak.v.hi : ozni_rat_int(0),
-                          .cleanup = str_is(cleanup_text, LANG_OF(Cleanup, beforeMeal))  ? OZNI_CLEANUP_BEFORE_MEAL
-                                     : str_is(cleanup_text, LANG_OF(Cleanup, afterMeal)) ? OZNI_CLEANUP_AFTER_MEAL
-                                                                         : OZNI_CLEANUP_NONE,
+                          .cleanup = cleanup_kind,
                           .steps_used = s->dish_file < s->c->nuser ? &s->c->steps_used : nullptr,
                           .max_steps = s->c->lim.steps},
                  .node_of = node_of,
@@ -11548,7 +11556,7 @@ static void load_rules(sema *s) {
       }
       for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
         const ozni_node *dn = nd(s, m->file, d);
-        ozni_index after = dn->kind == OZNI_N_Rule ? dn->first : 0;
+        ozni_index after = dn->kind == OZNI_N_Rule && !ozni_project_reserved(s->pr, m, dn) ? dn->first : 0;
         if (after == 0 || nd(s, m->file, after)->kind != OZNI_N_TypeRef) {
           continue;
         }
@@ -11593,7 +11601,7 @@ static void check_codes(sema *s) {
       continue;
     }
     for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
-      if (nd(s, m->file, d)->kind != OZNI_N_Type) {
+      if (nd(s, m->file, d)->kind != OZNI_N_Type || ozni_project_reserved(s->pr, m, nd(s, m->file, d))) {
         continue;
       }
       for (ozni_index c = nd(s, m->file, d)->first; c != 0; c = nd(s, m->file, c)->next) {

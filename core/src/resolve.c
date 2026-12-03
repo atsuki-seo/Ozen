@@ -429,6 +429,12 @@ static bool names_decl(ozni_node_kind k) {
   return false;
 }
 
+static bool extends_group(const ozni_project *pr, ozni_index file, const ozni_node *decl) {
+  const ozni_node *value = decl->kind == OZNI_N_Property && decl->first != 0 ? node(pr, file, decl->first) : nullptr;
+  return value != nullptr && value->kind == OZNI_N_Call && value->first != 0 &&
+         str_eq(str_of(pr->c, node(pr, file, value->first)->text), "diagnostics");
+}
+
 static void add_def(ozni_project *pr, ozni_index mi, ozni_index name, ozni_index at, bool local) {
   ozni_module *m = M(pr, mi);
   ozni_index prev = defs_find(m, name);
@@ -442,6 +448,22 @@ static void add_def(ozni_project *pr, ozni_index mi, ozni_index name, ozni_index
   if (!ozni_table_push(m->defs, &d, &di) || !defs_insert(pr, M(pr, mi), name, di)) {
     pr->c->oom = true;
   }
+}
+
+static bool reserved_name(const ozni_project *pr, const ozni_module *m, ozni_index name) {
+  return !m->is_std && ozni_lang_reserved(str_of(pr->c, name));
+}
+
+bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl) {
+  if (!names_decl(decl->kind) || decl->text == 0 || !reserved_name(pr, m, decl->text)) {
+    return false;
+  }
+  return !str_eq(str_of(pr->c, decl->text), LANG(strict)) || !extends_group(pr, m->file, decl);
+}
+
+static void report_reserved(ozni_project *pr, ozni_index file, const ozni_node *n) {
+  ozni_str name = str_of(pr->c, n->text);
+  diag_node(pr, OZNI_D_NAM_reservedName, file, n, &name, 1);
 }
 
 static void collect_values(ozni_project *pr, ozni_index file, const ozni_node *decl) {
@@ -479,10 +501,17 @@ static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_
   }
   if (n->kind == OZNI_N_Dimension) {
     for (ozni_index c = n->first; c != 0; c = node(pr, file, c)->next) {
-      if (node(pr, file, c)->kind == OZNI_N_Name) {
-        add_def(pr, mi, node(pr, file, c)->text, c, local);
+      const ozni_node *cn = node(pr, file, c);
+      if (cn->kind == OZNI_N_Name && reserved_name(pr, M(pr, mi), cn->text)) {
+        report_reserved(pr, file, cn);
+      } else if (cn->kind == OZNI_N_Name) {
+        add_def(pr, mi, cn->text, c, local);
       }
     }
+    return;
+  }
+  if (ozni_project_reserved(pr, M(pr, mi), n)) {
+    report_reserved(pr, file, n);
     return;
   }
   if (n->kind == OZNI_N_Recipe) {
@@ -604,11 +633,7 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
     if (from == NONE && prelude != nullptr && defs_find(prelude, e->name) != NONE) {
       from = pr->prelude;
     }
-    const ozni_node *dn = node(pr, m->file, e->node);
-    const ozni_node *value = dn->kind == OZNI_N_Property && dn->first != 0 ? node(pr, m->file, dn->first) : nullptr;
-    bool group = value != nullptr && value->kind == OZNI_N_Call && value->first != 0 &&
-                 str_eq(str_of(pr->c, node(pr, m->file, value->first)->text), "diagnostics");
-    if (from != NONE && !group) {
+    if (from != NONE && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
       ozni_str args[2] = {str_of(pr->c, e->name), str_of(pr->c, M(pr, from)->name)};
       diag_node(pr, OZNI_D_NAM_localOverride, m->file, node(pr, m->file, e->node), args, 2);
     }
