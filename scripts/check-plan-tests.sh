@@ -4,17 +4,19 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: $0 [--root DIR] [--mutations] PLAN" >&2
+  echo "usage: $0 [--root DIR] [--tree TAG] [--mutations] PLAN" >&2
   exit 2
 }
 
 here=$(cd "$(dirname "$0")" && pwd)
 root=""
+tree=""
 mode=names
 plan=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) [ $# -ge 2 ] || usage; root="$2"; shift 2 ;;
+    --tree) [ $# -ge 2 ] || usage; tree="$2"; shift 2 ;;
     --mutations) mode=mutations; shift ;;
     -*) usage ;;
     *) [ -z "$plan" ] || usage; plan="$1"; shift ;;
@@ -32,11 +34,21 @@ cd "$root"
 ctest_names() {
   local dir=$1
   [ -d "$dir" ] || return 0
+  command -v ctest >/dev/null 2>&1 || return 0
   ctest --test-dir "$dir" -N 2>/dev/null | sed -nE 's/^ *Test +#[0-9]+: +//p'
 }
 cunit_names=$(ctest_names build/core-gcc-debug-san)
 
-PLAN_LABELS="$here/plan-labels.tsv" PLAN_LABELS="$labels" CUNIT_NAMES="$cunit_names" exec python3 -B - "$plan" "$mode" <<'PY'
+work=""
+if [ -n "$tree" ]; then
+  git rev-parse -q --verify "$tree^{commit}" >/dev/null || { echo "no such tag: $tree" >&2; exit 2; }
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  git archive "$tree" | tar -x -C "$work"
+  cd "$work"
+fi
+
+PLAN_LABELS="$here/plan-labels.tsv" PLAN_LABELS="$labels" CUNIT_NAMES="$cunit_names" python3 -B - "$plan" "$mode" <<'PY'
 import fnmatch
 import glob
 import os

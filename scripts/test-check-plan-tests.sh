@@ -182,5 +182,56 @@ case "$got" in
 esac
 rm -rf "$r"
 
+# --tree TAG: the names are looked for in the tree of the tag.
+commit_all() {
+  git -C "$1" -c user.name=t -c user.email=t@example.invalid add -A
+  git -C "$1" -c user.name=t -c user.email=t@example.invalid commit -q -m "$2"
+}
+
+r=$(new_repo)
+plan_en "$r" '| S1 | Normal | `cgolden/decl/a` | break | P1 |'
+put "$r" tests/golden/decl/a.ozen
+put "$r" tests/golden/decl/a.out
+commit_all "$r" first
+git -C "$r" tag base
+rm "$r/tests/golden/decl/a.ozen" "$r/tests/golden/decl/a.out"
+expect tree-deleted-later "$r" "--tree base" "plan-tests: 1 names, 0 missing" 0
+
+r=$(new_repo)
+plan_en "$r" '| S1 | Normal | `cgolden/decl/a` | break | P1 |'
+put "$r" tests/golden/decl/a.ozen
+put "$r" tests/golden/decl/a.out
+commit_all "$r" first
+git -C "$r" tag base
+rm "$r/tests/golden/decl/a.ozen" "$r/tests/golden/decl/a.out"
+expect no-tree-deleted-later "$r" "" "plan-tests: 1 names, 1 missing" 1
+
+r=$(new_repo)
+plan_en "$r" '| S1 | Normal | `cgolden/decl/a` | break | P1 |'
+put "$r" README.md
+commit_all "$r" first
+git -C "$r" tag base
+put "$r" tests/golden/decl/a.ozen
+put "$r" tests/golden/decl/a.out
+expect tree-added-later "$r" "--tree base" "plan-tests: 1 names, 1 missing" 1
+
+r=$(new_repo)
+plan_en "$r" '| S1 | Normal | `cgolden/decl/*` (2 cases) | break | P1 |'
+put "$r" tests/golden/decl/a.ozen
+put "$r" tests/golden/decl/a.out
+put "$r" tests/golden/decl/b/expected.out
+commit_all "$r" first
+git -C "$r" tag base
+put "$r" tests/golden/decl/c.ozen
+put "$r" tests/golden/decl/c.out
+expect tree-count-fixed "$r" "--tree base" "plan-tests: 1 names, 0 missing" 0
+
+r=$(new_repo)
+plan_en "$r" '| S1 | Normal | `cgolden/decl/a` | break | P1 |'
+put "$r" README.md
+commit_all "$r" first
+expect tree-unknown-tag "$r" "--tree nosuch" "" 2
+
+
 echo "test-check-plan-tests: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
