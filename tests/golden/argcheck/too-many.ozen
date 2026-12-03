@@ -1,0 +1,25 @@
+// args: check
+recipe friedPork {
+  ingredients {
+    pork: Pork 200 g
+  }
+  fry(pork, 3 min, high, 4, 5)
+}
+recipe peeledOnion {
+  ingredients {
+    onion: 1 pcs
+  }
+  peel(onion, 6)
+}
+recipe boiledCarrot {
+  ingredients {
+    carrot: Carrot 1 pcs
+  }
+  carrot |> boil(3 min, 7)
+}
+recipe friedCabbage {
+  ingredients {
+    cabbage: Cabbage 100 g
+  }
+  fry(cabbage, 3 min, high)
+}

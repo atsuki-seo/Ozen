@@ -1,0 +1,6 @@
+error NAM012 arity too-many.ozen:6:26-6:27 args=["fry"]: arity
+error NAM012 arity too-many.ozen:6:29-6:30 args=["fry"]: arity
+error NAM012 arity too-many.ozen:12:15-12:16 args=["peel"]: arity
+error NAM012 arity too-many.ozen:18:25-18:26 args=["boil"]: arity
+result error errors=4 warnings=0 infos=0
+exit 1
