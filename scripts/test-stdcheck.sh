@@ -48,7 +48,7 @@ elif what == "no-source":
 elif what == "quote":
     rice = find("action", "cookRice")
     cooker = next(m for m in rice["members"] if m.get("variant") == "cooker")
-    next(m for m in cooker["members"] if "uses" in m)["for"]["text"] = "42..55 min"
+    next(m.get("takes") or m["for"] for m in cooker["members"] if m.get("takes") or m.get("for"))["text"] = "42..55 min"
 json.dump(d, open(dst, "w", encoding="utf-8"))
 PY
 }
