@@ -8,10 +8,9 @@ File module.ozen
         Call
           Name stir
           Name pot
-    Local
-      Action tasteBase
-        Param x
-          TypeRef Curry
-        Takes
-          Quantity 0 s
+    local Action tasteBase
+      Param x
+        TypeRef Curry
+      Takes
+        Quantity 0 s
 exit 0

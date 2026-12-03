@@ -1,17 +1,15 @@
 File local.ozen
-  Local
-    Action marinateBase
-      Param x
-        TypeRef Food
-          TypeArgs
-            Alt
-              BareArg Meat
-      Output
-        TypeRef x
-      Takes
-        Quantity 0 s
-  Local
-    Unit pinch
-      TypeRef Mass
-      Quantity 0.3..0.5 g
+  local Action marinateBase
+    Param x
+      TypeRef Food
+        TypeArgs
+          Alt
+            BareArg Meat
+    Output
+      TypeRef x
+    Takes
+      Quantity 0 s
+  local Unit pinch
+    TypeRef Mass
+    Quantity 0.3..0.5 g
 exit 0
