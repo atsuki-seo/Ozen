@@ -1924,9 +1924,8 @@ goal_G_DS_SCOPE() {
 goal_G_DS_SELFTESTS() {
   local s
   for s in rulesync.sh setup.sh check-translation.py bump-version.sh check-release-tag.sh make-release.sh; do
-    want_eq "selftest $s" 1 "$(grep -cx "scripts/$s scripts/test-${s%.*}.sh" scripts/selftests.txt)"
+    want_eq "selftest $s" 1 "$(grep -cxE "scripts/$s (@[a-z]+ )?scripts/test-${s%.*}.sh" scripts/selftests.txt)"
   done
-  want_ok "G-REPO-SELFTESTS" scripts/goals.sh G-REPO-SELFTESTS
   want_eq "dist/ ignored" 1 "$(grep -cx 'dist/' .gitignore)"
 }
 
@@ -2086,7 +2085,6 @@ goal_G_RC_SELFTESTS() {
     "$(grep -cx 'scripts/check-record-origins.py scripts/test-check-record-origins.sh' scripts/selftests.txt)"
   want_eq "selftest check-record-annotations" 1 \
     "$(grep -cx 'scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh' scripts/selftests.txt)"
-  want_ok "G-REPO-SELFTESTS" scripts/goals.sh G-REPO-SELFTESTS
 }
 
 goal_G_RC_RANGES() {
