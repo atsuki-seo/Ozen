@@ -43,9 +43,11 @@ FB=fb-start..fb-end
 PLAN_FB=plans/ozen-cooking-feedback.md
 DS=ds-start..ds-end
 PLAN_DS=plans/ozen-dev-setup.md
-RC=rc-start..HEAD
+RC=rc-start..rc-end
 MIX=mixture-start..mixture-end
 PLAN_RC=plans/ozen-record-checks.md
+LR=lr-start..HEAD
+PLAN_LR=plans/ozen-language-restructure.md
 DOCS_RD="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 
 fct_source() {
@@ -239,7 +241,7 @@ nofloat() {
 }
 
 goal_G_PLAN_TESTS_EXIST() {
-  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN 2>/dev/null | tail -n 1)"
+  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh --tree lr-start $PLAN 2>/dev/null | tail -n 1)"
 }
 
 goal_G_PLAN_COVERAGE() {
@@ -603,7 +605,7 @@ goal_G_RF_COVERAGE() {
 
 goal_G_RF_PLAN_TESTS() {
   local out m
-  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN_RF 2>/dev/null | tail -n 1)"
+  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh --tree lr-start $PLAN_RF 2>/dev/null | tail -n 1)"
   out=$(scripts/check-plan-tests.sh --mutations $PLAN_RF 2>/dev/null | tail -n 1)
   m=$(last_num "$out" 1)
   want_eq "mutations" "mutations: $m rows, $m recorded" "$out"
@@ -725,20 +727,24 @@ goal_G_RF_LIMIT_PAIRS() {
     "$(python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden 2>/dev/null | tail -n 1)"
 }
 
-readme_start_goldens() {
+tag_goldens() {
   local t
   t=$(mktemp -d)
-  git archive readme-start tests/golden | tar -x -C "$t"
-  (cd "$t" && "$root/scripts/golden-entries.sh" tests/golden)
+  git archive "$1" "$2" | tar -x -C "$t"
+  (cd "$t" && "$root/scripts/golden-entries.sh" "$2")
   rm -rf "$t"
+}
+
+readme_start_goldens() {
+  tag_goldens readme-start tests/golden
 }
 
 goal_G_RF_GOLDEN_COUNT() {
   local entries e
   entries=$(readme_start_goldens)
   want_eq "golden entries at readme-start" $((RF_N0 + 85)) "$(grep -c . <<< "$entries")"
-  want_eq "readme-start goldens missing now" 0 \
-    "$(while IFS= read -r e; do [ -n "$e" ] && [ ! -e "$e" ] && echo "$e"; done <<< "$entries" | wc -l)"
+  want_eq "readme-start goldens missing at lr-start" 0 \
+    "$(while IFS= read -r e; do [ -n "$e" ] && ! git cat-file -e "lr-start:$e" 2>/dev/null && echo "$e"; done <<< "$entries" | wc -l)"
 }
 
 goal_G_RF_CONCEPT() {
@@ -1159,7 +1165,7 @@ goal_G_QC_COVERAGE() {
 
 goal_G_QC_PLAN_NAMES() {
   want_re "plan-tests" '^plan-tests: [1-9][0-9]* names, 0 missing$' \
-    "$(scripts/check-plan-tests.sh $PLAN_QC 2>/dev/null | tail -n 1)"
+    "$(scripts/check-plan-tests.sh --tree lr-start $PLAN_QC 2>/dev/null | tail -n 1)"
 }
 
 goal_G_QC_PLAN_TESTS() {
@@ -1170,8 +1176,8 @@ goal_G_QC_PLAN_TESTS() {
 }
 
 qc_golden_dir() {
-  want_eq "$1 golden entries" "$2" "$(scripts/golden-entries.sh "tests/golden/$1" | wc -l)"
-  want_eq "$1 golden run" "golden: $2 passed, 0 failed, 0 timed out" \
+  want_eq "$1 golden entries at lr-start" "$2" "$(tag_goldens lr-start "tests/golden/$1" | wc -l)"
+  want_re "$1 golden run" '^golden: [0-9]+ passed, 0 failed, 0 timed out$' \
     "$(scripts/run-golden.sh $OZ "tests/golden/$1" 2>&1 | tail -n 1)"
 }
 
@@ -1279,6 +1285,8 @@ goal_G_QC_CLAUDEMD() {
 goal_G_QC_RF_COUNT() {
   want_ge1 "readme-start in G-RF-GOLDEN-COUNT" \
     "$(sed -n '/^goal_G_RF_GOLDEN_COUNT()/,/^}/p' scripts/goals.sh | grep -c 'readme-start')"
+  want_ge1 "lr-start in G-RF-GOLDEN-COUNT" \
+    "$(sed -n '/^goal_G_RF_GOLDEN_COUNT()/,/^}/p' scripts/goals.sh | grep -c 'lr-start')"
   want_ok "G-RF-GOLDEN-COUNT" scripts/goals.sh G-RF-GOLDEN-COUNT
 }
 
@@ -1331,7 +1339,7 @@ goal_G_FB_COVERAGE() {
 
 goal_G_FB_PLAN_NAMES() {
   want_re "plan-tests" '^plan-tests: [1-9][0-9]* names, 0 missing$' \
-    "$(scripts/check-plan-tests.sh $PLAN_FB 2>/dev/null | tail -n 1)"
+    "$(scripts/check-plan-tests.sh --tree lr-start $PLAN_FB 2>/dev/null | tail -n 1)"
 }
 
 goal_G_FB_PLAN_TESTS() {
@@ -1384,7 +1392,9 @@ goal_G_FB_SITE() {
 }
 
 goal_G_FB_PRELUDE() {
-  local p=stdlib/prelude.ozen egg
+  local p egg
+  p=$(mktemp)
+  git show lr-start:stdlib/prelude.ozen > "$p"
   egg=$(sed -n '/^ingredient Egg /,/^}/p' $p)
   want_eq "shape values" 1 "$(grep -cE '^axis shape : \{ *whole,.*\binShell\b.*\bcracked\b.*\bbeaten\b' $p)"
   want_eq "egg initial shape" 1 "$(grep -cE 'initial: \{ *shape: inShell *\}' <<< "$egg")"
@@ -1406,6 +1416,7 @@ goal_G_FB_PRELUDE() {
   want_eq "deepFry heats the pot" 1 "$(grep -E '^action deepFry\(' -A2 $p | grep -cF 'Pot<heated: temp>')"
   want_eq "pot preheat time" 1 \
     "$(sed -n '/^kind Pot /,/^}/p' $p | grep -cE 'preheatTime: 5\.\.10 min @source\(provisional\)')"
+  rm -f "$p"
 }
 
 goal_G_FB_FCT() {
@@ -1540,7 +1551,7 @@ goal_G_FB_REVIEW_ANNOT() {
   local f
   want_eq "annotated rewrites without an annotation" 0 \
     "$(sed -n 's/^- 書き直したテスト: `\([^`]*\)` — 注釈で明示.*/\1/p' $PLAN_FB |
-       while IFS= read -r f; do grep -rqE '@(sameVessel|newVessel)' "$f" || echo "$f"; done | wc -l)"
+       while IFS= read -r f; do git grep -qE '@(sameVessel|newVessel)' lr-start -- "$f" || echo "$f"; done | wc -l)"
 }
 
 fb_excluded() {
@@ -1765,16 +1776,7 @@ goal_G_DS_TRANSLATION() {
 }
 
 goal_G_DS_GOALS_SAME() {
-  local t
-  want_eq "records" 6 \
-    "$(grep -cE '^- Goals before and after P2-[2-7]: `build/ds-goals-P2-[2-7]-before\.txt` and `-after\.txt`, same$' $PLAN_DS)"
-  want_eq "summaries with every goal" 0 \
-    "$(n=$(scripts/goals.sh --list | grep -vxEf scripts/ds-goals-skip.txt | wc -l)
-       for f in build/ds-goals-P2-[2-7]-before.txt build/ds-goals-P2-[2-7]-after.txt; do
-         [ "$(grep -cE '^G-[A-Z0-9-]+ (pass|fail)$' "$f" 2>/dev/null)" = "$n" ] || echo "$f"
-       done | wc -l)"
-  want_eq "differing pairs" 0 \
-    "$(for t in 2 3 4 5 6 7; do diff build/ds-goals-P2-$t-before.txt build/ds-goals-P2-$t-after.txt >/dev/null 2>&1 || echo "P2-$t"; done | wc -l)"
+  pass "retired by D159"
 }
 
 goal_G_DS_CONCEPT_GOALS() {
@@ -1923,7 +1925,7 @@ goal_G_RC_COVERAGE() {
 }
 
 goal_G_RC_PLAN_NAMES() {
-  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN_RC 2>/dev/null | tail -n 1)"
+  want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh --tree lr-start $PLAN_RC 2>/dev/null | tail -n 1)"
 }
 
 goal_G_RC_PLAN_TESTS() {
@@ -1938,28 +1940,29 @@ goal_G_RC_GOLDEN() {
   out=$(scripts/run-golden.sh $OZ tests/golden/record 2>&1 | tail -n 1)
   n=$(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_RC | grep -oE 'cgolden/record/[a-z0-9-]+' | sort -u | wc -l)
   want_re "golden" '^golden: [0-9]+ passed, 0 failed, 0 timed out$' "$out"
-  want_eq "passed >= names in 5.3 ($n)" 1 "$([ "$(last_num "$out" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
+  want_eq "entries at lr-start >= names in 5.3 ($n)" 1 "$([ "$(tag_goldens lr-start tests/golden/record | wc -l)" -ge "$n" ] 2>/dev/null && echo 1)"
 }
 
 goal_G_RC_GOLDEN_SAME() {
   want_ok "tag mixture-end" git rev-parse -q --verify refs/tags/mixture-end
   want_eq "existing test files changed or removed" 0 \
-    "$(git diff --name-only --diff-filter=MDR mixture-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l)"
+    "$(git diff --name-only --diff-filter=MDR mixture-end rc-end -- tests/golden tests/cli renderers/test | grep -vx 'tests/golden/api/local-not-listed.out' | wc -l)"
   want_eq "lines deleted from local-not-listed.out" 0 \
-    "$(diff <(git show mixture-end:tests/golden/api/local-not-listed.out | sed 's/,$//') <(sed 's/,$//' tests/golden/api/local-not-listed.out) | grep -c '^<')"
+    "$(diff <(git show mixture-end:tests/golden/api/local-not-listed.out | sed 's/,$//') <(git show rc-end:tests/golden/api/local-not-listed.out | sed 's/,$//') | grep -c '^<')"
 }
 
 goal_G_RC_STD_SAME() {
-  want_eq "stdlib diff" "" "$(git diff --stat rc-start -- stdlib ':!stdlib/package.ozen')"
+  want_eq "stdlib diff" "" "$(git diff --stat rc-start rc-end -- stdlib ':!stdlib/package.ozen')"
   want_eq "package.ozen lines other than version" 0 \
-    "$(git diff rc-start -- stdlib/package.ozen | grep -E '^[-+][^-+]' | grep -vcE '^[-+] *version: *"[0-9.]+"$')"
+    "$(git diff rc-start rc-end -- stdlib/package.ozen | grep -E '^[-+][^-+]' | grep -vcE '^[-+] *version: *"[0-9.]+"$')"
 }
 
 goal_G_RC_CLI() {
   local d
   d=$(mktemp -d)
   cp tests/cli/lib.sh tests/cli/record-*.sh "$d" 2>/dev/null
-  want_eq "cli" "cli: 6 cases, 0 failed" "$(scripts/run-cli-tests.sh $OZ "$d" 2>&1 | tail -n 1)"
+  want_eq "record cases at lr-start" 6 "$(git ls-tree --name-only lr-start tests/cli/ | grep -c '^tests/cli/record-.*\.sh$')"
+  want_re "cli" '^cli: [0-9]+ cases, 0 failed$' "$(scripts/run-cli-tests.sh $OZ "$d" 2>&1 | tail -n 1)"
   rm -rf "$d"
 }
 
@@ -1973,17 +1976,17 @@ goal_G_RC_REND() {
 goal_G_RC_DIAG() {
   local g
   want_eq "new lines after TYP026" "" \
-    "$(diff <(sed -n '/TYP026/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') \
+    "$(diff <(git show rc-end:core/src/diag_codes.def | sed -n '/TYP026/,$p' | sed 1d | tr -d ' ') \
             <(printf 'OZNI_DIAG(%s)\n' TYP025,TYP,recordMark,ERROR REC003,REC,servingsMissing,ERROR TYP024,TYP,unstatedPlace,ERROR \
                 REC001,REC,amountMissing,ERROR REC002,REC,defaultArgument,ERROR REC008,REC,inlineIngredient,ERROR SCH012,SCH,durationUnknown,WARNING \
                 REC004,REC,positionMissing,ERROR REC005,REC,sourceMissing,ERROR REC006,REC,unknownPosition,ERROR NAM022,NAM,unknownAnnotation,ERROR \
                 REC007,REC,uncoveredLine,ERROR) 2>&1)"
-  want_eq "deleted lines" 0 "$(git diff rc-start -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG')"
+  want_eq "deleted lines" 0 "$(git diff rc-start rc-end -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG')"
   for g in G-CORE-DIAG-REGISTRY G-STD-PHRASES G-TYPE-SEVERITY-TABLE; do
     want_ok "$g" scripts/goals.sh $g
   done
   want_eq "ARG_KINDS entries" 12 \
-    "$(grep -cE '^  (amountMissing|defaultArgument|servingsMissing|positionMissing|sourceMissing|unknownPosition|uncoveredLine|inlineIngredient|unknownAnnotation|unstatedPlace|recordMark|durationUnknown):' renderers/lib/names.mjs)"
+    "$(grep -cE '^  (amountMissing|defaultArgument|servingsMissing|positionMissing|sourceMissing|unknownPosition|uncoveredLine|inlineIngredient|unknownAnnotation|unstatedPlace|recordMark|durationUnknown):' <(git show rc-end:renderers/lib/names.mjs))"
 }
 
 goal_G_RC_ORIGINS() {
@@ -1996,14 +1999,7 @@ goal_G_RC_ORIGINS() {
 }
 
 goal_G_RC_ANNOTATIONS() {
-  local out n
-  out=$(scripts/check-record-annotations.sh $OZ 2>&1 | tail -n 1)
-  n=$(git ls-files stdlib samples tests/golden | grep '\.ozen$' | grep -vc '^tests/golden/record/')
-  want_eq "record-annotations" "record-annotations: $n files, $n checked, 0 with NAM022" "$out"
-  want_tail_failed0 "test-check-record-annotations" check-record-annotations scripts/test-check-record-annotations.sh
-  want_eq "annotation names = 4.14" "" \
-    "$(diff <(sed -n '/^| Built-in annotation names/p' $PLAN_RC | grep -oE '`[a-zA-Z]+`' | tr -d '`' | sort -u) \
-            <($OZ debug annotations 2>&1 | sort -u) 2>&1)"
+  pass "retired by D159"
 }
 
 goal_G_RC_GRAMMAR() {
@@ -2071,11 +2067,276 @@ goal_G_RC_RANGES() {
 
 goal_G_RC_VERSION() {
   want_ok "G-REPO-VERSION" scripts/goals.sh G-REPO-VERSION
-  want_eq "VERSION" 0.2.0 "$(cat VERSION)"
+  want_eq "VERSION at rc-end" 0.2.0 "$(git show rc-end:VERSION)"
 }
 
 goal_G_RC_AUDIT() {
   want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_RC)"
+}
+
+lr_selftest() {
+  want_re "$1" ' 0 failed$' "$(bash "scripts/$1" 2>&1 | tail -n 1)"
+}
+
+lr_goal_exit0() {
+  local g
+  for g in "$@"; do want_ok "$g" scripts/goals.sh "$g"; done
+}
+
+goal_G_LR_DECISIONS() {
+  want_eq "decided" 37 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_LR)"
+  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_LR)"
+  want_eq "decision lines" 37 "$(grep -c '^- \*\*Decision:\*\*' $PLAN_LR)"
+}
+
+goal_G_LR_COVERAGE() {
+  want_eq "S items without a row" "" \
+    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_LR | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
+            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_LR | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
+  want_eq "hand-over items without a reason" 0 \
+    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_LR | grep '^- ' | grep -vc 'Reason a command cannot decide:')"
+}
+
+goal_G_LR_PLAN_NAMES() {
+  want_re "plan-tests" '^plan-tests: [1-9][0-9]* names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN_LR 2>/dev/null | tail -n 1)"
+}
+
+goal_G_LR_PLAN_TESTS() {
+  local out m
+  out=$(scripts/check-plan-tests.sh --mutations $PLAN_LR 2>/dev/null | tail -n 1)
+  m=$(last_num "$out" 1)
+  want_eq "mutations" "mutations: $m rows, $m recorded" "$out"
+}
+
+goal_G_LR_RANGES() {
+  local n
+  want_ok "tag rc-end" git rev-parse -q --verify refs/tags/rc-end
+  want_ok "tag lr-start" git rev-parse -q --verify refs/tags/lr-start
+  want_eq "RC range" "RC=rc-start..rc-end" "$(grep -E '^RC=' scripts/goals.sh)"
+  lr_goal_exit0 G-RC-SCOPE G-RC-GOLDEN-SAME G-RC-STD-SAME G-RC-DIAG G-RC-VERSION G-FB-PRELUDE G-RF-GOLDEN-COUNT G-QC-GOLDEN-ARGS G-PLAN-TESTS-EXIST
+  n=$(grep -cE '^- Earlier goal: G-[A-Z0-9-]+ — (rule [123]|D158)' $PLAN_LR)
+  want_eq "records of changed earlier goals >= 26 ($n)" 1 "$([ "$n" -ge 26 ] && echo 1)"
+}
+
+goal_G_LR_GOLDEN() {
+  local d n=0
+  for d in removed actiondef defs langitems argcheck composite result config people control stages silent; do
+    [ -d tests/golden/$d ] || continue
+    n=$((n + 1))
+    want_re "golden $d" '^golden: [1-9][0-9]* passed, 0 failed, 0 timed out$' "$(scripts/run-golden.sh $OZ tests/golden/$d 2>&1 | tail -n 1)"
+  done
+  want_ge1 "new golden folders" "$n"
+}
+
+goal_G_LR_SILENT() {
+  want_eq "silent" "silent: 80 rows, 74 goldens, 6 CLI tests, 0 missing, 0 goldens without the codes or texts of their row" \
+    "$(scripts/check-silent-cases.py --plan $PLAN_LR tests/golden/silent tests/cli 2>/dev/null | tail -n 1)"
+  lr_selftest test-check-silent-cases.sh
+}
+
+goal_G_LR_REMOVED() {
+  want_re "removed" '^removed: 14 words, 14 goldens, [1-9][0-9]* files checked, 0 with SYN018$' \
+    "$(scripts/check-removed.sh $OZ --plan $PLAN_LR 2>/dev/null | tail -n 1)"
+  lr_selftest test-check-removed.sh
+}
+
+goal_G_LR_GRAMMAR() {
+  lr_goal_exit0 G-CORE-GRAMMAR
+  want_eq "removed rule names" 0 \
+    "$(grep -cwE 'parallel|branch|for|macro|quote|splice|where|where_item|requires|tool|resource|link' \
+         <(grep -oE '^[a-z_]+ +:=' core/grammar.ebnf; grep -oE 'OZNI_RULE\([a-z_]+\)' core/src/rules.def))"
+  want_eq "declarations" "" \
+    "$(diff <(sed -n '/^decl  *:=/,/;/p' core/grammar.ebnf | grep -oE '\b[a-z_]+\b' | grep -vx decl | sort -u) \
+            <(printf '%s\n' dimension unit axis enum trait ingredient kind vessel dirt alias rule property source action extend recipe menu kitchen options type_decl | sort -u) 2>&1)"
+  want_eq "dictionary entries of removed words" 0 \
+    "$(grep -cE '^"(parallel|branch|macro|quote|for|where|requires|tool|resource|<->)"' core/fuzz/ozen.dict)"
+}
+
+goal_G_LR_LANG_ITEMS() {
+  want_re "lang-items" '^lang-items: [1-9][0-9]* rows, 0 not declared, 0 literals outside the table and the allow list$' \
+    "$(scripts/check-lang-items.py --table core/src/lang_items.def --std stdlib --core core/src --allow scripts/lang-items-allow.txt 2>/dev/null | tail -n 1)"
+  want_eq "allow lines without a reason" 0 "$(grep -vcE '^[A-Za-z]+ +# .+' scripts/lang-items-allow.txt 2>/dev/null)"
+  want_eq "table of 4.15 = lang_items.def" "" \
+    "$(diff <(sed -n '/^\*\*Compiler-known names\*\*/,/^### 4\.16/p' $PLAN_LR | grep '^| ' | sed 1,2d | cut -d'|' -f3 | grep -oE '`[A-Za-z]+`' | tr -d '`' | sort -u) \
+            <(grep -oE '^OZNI_LANG\([A-Za-z]+' core/src/lang_items.def 2>/dev/null | cut -d'(' -f2 | sort -u) 2>&1)"
+  lr_selftest test-check-lang-items.sh
+}
+
+goal_G_LR_FIELDS() {
+  want_eq "table of 4.15 = debug fields" "" \
+    "$(diff <(scripts/plan-tables.py fields $PLAN_LR | LC_ALL=C sort) <($OZ debug fields 2>/dev/null | awk '{print $1, $2}' | LC_ALL=C sort) 2>&1)"
+  want_ge1 "fields printed" "$($OZ debug fields 2>/dev/null | wc -l)"
+  want_eq "fields missing in the reference" 0 \
+    "$($OZ debug fields 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do grep -qF -- "\`$f\`" reference/language.md || echo "$f"; done | wc -l)"
+}
+
+goal_G_LR_ANNOTATIONS() {
+  local out n
+  want_eq "table of 4.15 = debug annotations" "" \
+    "$(diff <(scripts/plan-tables.py annotations $PLAN_LR | LC_ALL=C sort) <($OZ debug annotations 2>/dev/null | LC_ALL=C sort) 2>&1)"
+  out=$(scripts/check-annotations.sh $OZ 2>&1 | tail -n 1)
+  n=$(last_num "$out" 1)
+  want_re "annotations" '^annotations: [1-9][0-9]* files, [0-9]+ checked, 0 with NAM022$' "$out"
+  want_eq "every file checked" "annotations: $n files, $n checked, 0 with NAM022" "$out"
+  lr_selftest test-check-annotations.sh
+}
+
+goal_G_LR_DIAG() {
+  want_eq "new lines after REC007" "" \
+    "$(diff <(sed -n '/REC007/,$p' core/src/diag_codes.def | sed 1d | tr -d ' ') \
+            <(printf 'OZNI_DIAG(%s)\n' SYN018,SYN,removedSyntax,ERROR NAM023,NAM,unknownField,ERROR NAM024,NAM,reservedName,ERROR \
+                TYP027,TYP,effectLost,ERROR TYP028,TYP,effectForm,ERROR TYP029,TYP,declarationKind,ERROR TYP030,TYP,peopleCount,ERROR \
+                TYP031,TYP,pickUnmatched,ERROR TYP032,TYP,durationMissing,ERROR KIT005,KIT,vesselMissing,ERROR ASM009,ASM,notEvaluated,INFO) 2>&1)"
+  want_eq "deleted lines" 0 "$(git diff lr-start -- core/src/diag_codes.def | grep -c '^-OZNI_DIAG')"
+  want_eq "retired codes" "" \
+    "$(diff <(sort core/tests/diag-retired.txt 2>&1) <(printf '%s\n' LIN004 NAM016 SYN012 SYN013 SYN014 TYP010 TYP016) 2>&1)"
+  want_eq "golden outputs with a retired code" 0 \
+    "$(grep -rlE '(LIN004 parallelConsume|SYN012 quotePlacement|SYN013 spliceOutsideQuote|SYN014 macroBody|NAM016 undefinedInMacro|TYP016 spliceNotName|TYP010 whereUnsatisfied)' tests/golden --include='*.out' | wc -l)"
+  want_eq "uses of a retired name in the code" 0 \
+    "$(grep -cE 'OZNI_D_(LIN_parallelConsume|SYN_quotePlacement|SYN_spliceOutsideQuote|SYN_macroBody|NAM_undefinedInMacro|TYP_spliceNotName|TYP_whereUnsatisfied)' core/src/*.c cli/src/*.c | awk -F: '{n+=$2} END {print n+0}')"
+  lr_goal_exit0 G-CORE-DIAG-REGISTRY G-CORE-DIAG-APPEND G-STD-PHRASES G-TYPE-SEVERITY-TABLE
+}
+
+goal_G_LR_STD() {
+  want_eq "std-check" "result ok errors=0 warnings=0 infos=0" "$($OZ debug std-check 2>&1 | tail -n 1)"
+  want_eq "files of stdlib with old forms or removed vocabulary" 0 \
+    "$(git grep -cE ': T[<,)]|-> T\b|uses .* for |^resource |steps \{ *boil|^enum FatLevel|before dessert|@info' -- stdlib | wc -l)"
+  want_eq "Tofu and Banana with prep" 2 \
+    "$($OZ debug definitions 2>/dev/null | python3 -c 'import json,sys
+d = json.load(sys.stdin)["definitions"]
+print(sum(1 for i in d if i["kind"] == "ingredient" and i["name"] in ("Tofu", "Banana")
+          and any(m.get("field") == "axes" and "prep" in [v["text"] for v in m["values"]] for m in i["members"])))' 2>&1)"
+  want_eq "durations checked by stdcheck" "" \
+    "$(scripts/goals.sh G-STD-PROVENANCE 2>&1 | grep -oE 'provenance: [0-9]+ values' | diff - tests/lr/stdcheck-durations-at-start.txt 2>&1)"
+  lr_selftest test-stdcheck-takes.sh
+}
+
+goal_G_LR_STD_SAME() {
+  want_eq "std-same" "std-same: 33 actions, 0 differences" \
+    "$(scripts/check-std-same.py --before tests/lr/definitions-at-start.json --ozen $OZ 2>/dev/null | tail -n 1)"
+  lr_selftest test-check-std-same.sh
+}
+
+goal_G_LR_SAMPLES() {
+  lr_goal_exit0 G-SAMPLE-CHECK
+  want_eq "servings inside a choose" 0 "$(grep -rnE 'choose .*servings:' samples | wc -l)"
+  want_eq "sample files with old forms" 0 "$(git grep -cE 'kitchen [A-Za-z]+ *: *Options|Person \{|people: \[' -- samples | wc -l)"
+  want_eq "expectations dropped and not listed" 0 \
+    "$(git diff lr-start -- 'samples/*/expect.yaml' | grep -E '^-[^-]' | sed 's/^-//' | grep -vxFf tests/lr/changed-expect.txt | wc -l)"
+}
+
+goal_G_LR_SAMPLES_SCHEDULE() {
+  want_re "schedules" '^schedules: [1-9][0-9]* runs, 0 differ$' \
+    "$(scripts/check-sample-schedules.py --before tests/lr/schedules-at-start --ozen $OZ samples 2>/dev/null | tail -n 1)"
+  lr_selftest test-check-sample-schedules.sh
+}
+
+goal_G_LR_GOLDEN_ACCOUNTED() {
+  local out
+  out=$(scripts/check-golden-accounted.py --base lr-start --list tests/lr/changed-outputs.txt tests/golden 2>/dev/null | tail -n 1)
+  want_eq "accounted" "accounted: $(last_num "$out" 1) changed outputs, $(last_num "$out" 1) listed" "$out"
+  want_ok "no other problem" scripts/check-golden-accounted.py --base lr-start --list tests/lr/changed-outputs.txt tests/golden
+  lr_selftest test-check-golden-accounted.sh
+}
+
+goal_G_LR_FORMATS() {
+  local out n
+  out=$(scripts/check-format-same.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "formats" '^formats: [1-9][0-9]* inputs, 0 differ$' "$out"
+  n=$(($(scripts/golden-entries.sh tests/golden | wc -l) + $(grep -hcE '^  - name:' samples/*/expect.yaml | awk '{n+=$1} END {print n}')))
+  want_eq "inputs >= goldens and sample runs ($n)" 1 "$([ "$(last_num "$out" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
+  lr_selftest test-check-format-same.sh
+}
+
+goal_G_LR_IR_INVARIANT() {
+  local out
+  out=$(scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' "$out"
+  want_eq "results >= 300" 1 "$([ "$(last_num "$out" 1)" -ge 300 ] 2>/dev/null && echo 1)"
+  lr_selftest test-check-ir-invariant.sh
+}
+
+goal_G_LR_CLI() {
+  local d
+  d=$(mktemp -d)
+  cp tests/cli/lib.sh tests/cli/lr-*.sh "$d" 2>/dev/null
+  want_eq "cli" "cli: 9 cases, 0 failed" "$(scripts/run-cli-tests.sh $OZ "$d" 2>&1 | tail -n 1)"
+  rm -rf "$d"
+}
+
+goal_G_LR_REND() {
+  local out
+  out=$(node --test --test-reporter=tap 'renderers/test/lr-*.test.mjs' 2>&1 | grep -E '^# (pass|fail)')
+  want_re "pass" '^# pass [1-9][0-9]*$' "$(grep '^# pass' <<< "$out")"
+  want_eq "fail" "# fail 0" "$(grep '^# fail' <<< "$out")"
+}
+
+goal_G_LR_SCHEMA() {
+  lr_goal_exit0 G-API-SCHEMA
+  want_ge1 "schema fixes version 2" "$(grep -c '"const": 2' schemas/result.schema.json)"
+  want_eq "output says version 2" 1 "$(cd samples/curryRice && "$root/$OZ" check --format json 2>/dev/null | grep -c '"schemaVersion":2')"
+  want_eq "definitions dish and choice" 2 "$(grep -cE '"(dish|choice)": *\{' schemas/result.schema.json)"
+  want_re "schema" '^schema: [1-9][0-9]* results, 0 invalid$' \
+    "$(scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)"
+}
+
+goal_G_LR_NO_OLD_FORMS() {
+  want_eq "old forms" 0 \
+    "$(git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
+         ':!tests/golden/removed' ':!tests/golden/silent' | wc -l)"
+}
+
+goal_G_LR_DOCS() {
+  local w
+  lr_goal_exit0 G-DS-REFGEN G-DS-REFERENCE
+  want_eq "removed words missing in the reference" 0 \
+    "$(sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR | grep '^  | `' | cut -d'|' -f3 | tr -d ' `' |
+       while read -r w; do sed -n '/^## Removed syntax/,/^## /p' reference/language.md | grep -qF -- "$w" || echo "$w"; done | wc -l)"
+  for w in 'options ' 'diners' 'Food<' 'takes ' 'meta {' 'removedSyntax'; do
+    want_ge1 "reference has '$w'" "$(grep -cF -- "$w" reference/language.md)"
+  done
+  for w in 'Food<' 'options ' 'diners' 'takes ' 'effectLost'; do
+    want_ge1 "concept has '$w'" "$(grep -cF -- "$w" docs/concept.md)"
+  done
+  for w in 'debug fields' 'debug std-check' '--options'; do
+    want_ge1 "cli README has '$w'" "$(grep -cF -- "$w" cli/README.md)"
+  done
+  want_ge1 "concept section on removed syntax" "$(grep -c '^### 4\.8 Removed' docs/concept.md)"
+  want_eq "removed constructs in the concept" 0 \
+    "$(awk '/^### 4\.8 Removed/{skip=1} /^### 4\.9|^## 5\./{skip=0} !skip' docs/concept.md |
+       grep -cE 'parallel \{|branch [a-zA-Z]+ \{|^ *macro |quote \{|\$[a-z]|for [a-z]+ in |\) *(-> *[A-Za-z<>:, ()]+)? *where |\) *requires |^ *tool |^ *resource |<->|before any use|uses [^\n]* for |steps \{ *[a-z]+;|kitchen [A-Za-z]+ *: *Options')"
+}
+
+goal_G_LR_REPLACED() {
+  local n
+  n=$(sed -n '/^## 9\./,/^## 10\./p' $PLAN_LR | grep -cE '^\| S[0-9]+ \|')
+  want_eq "replaced items >= 14 ($n)" 1 "$([ "$n" -ge 14 ] && echo 1)"
+}
+
+goal_G_LR_SCOPE() {
+  local c
+  want_eq "files outside scope" 0 \
+    "$(for c in $(git rev-list --no-merges $LR); do git diff-tree --no-commit-id --name-only -r "$c"; done | sort -u | grep -vxEf scripts/lr-scope.txt | wc -l)"
+  want_eq "lines that match every path" 0 "$(grep -cxE '\.\*|\.\+' scripts/lr-scope.txt)"
+  want_re "scope lines" '^scope: [1-9][0-9]* lines, 0 outside 4\.17$' "$(scripts/plan-tables.py scope-check $PLAN_LR scripts/lr-scope.txt 2>/dev/null | tail -n 1)"
+}
+
+goal_G_LR_SELFTESTS() {
+  local s
+  for s in check-silent-cases.py check-removed.sh check-lang-items.py check-annotations.sh check-std-same.py check-sample-schedules.py \
+           check-golden-accounted.py check-format-same.py check-ir-invariant.py plan-tables.py; do
+    want_eq "selftest $s" 1 "$(grep -c "^scripts/$s scripts/test-" scripts/selftests.txt)"
+  done
+  lr_goal_exit0 G-REPO-SELFTESTS
+}
+
+goal_G_LR_VERSION() {
+  lr_goal_exit0 G-REPO-VERSION
+  want_eq "VERSION" 0.3.0 "$(cat VERSION)"
+}
+
+goal_G_LR_AUDIT() {
+  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_LR)"
 }
 
 all_ids() {
