@@ -1271,6 +1271,8 @@ Claude covers the machine-checked goals. The user checks these:
 - Closed the range (2026-11-24): following D139 of the later plan `plans/ozen-record-checks.md`, put the tag `ds-end` on `f124e84`, the last commit of this plan, and changed `DS=` in `scripts/goals.sh` to `ds-start..ds-end`. `docs/record-requirements.md` was committed after the final gate (`eb7e24f`) and made `G-DS-SCOPE` fail; closing the range keeps it and the commits of later plans out of the ranges of this plan's goals
 - `G-DS-GOLDEN-SAME` reads `ds-end` (2026-11-30): it compared `ds-start` with the working copy, so the later mixture work, which adds the line of `TYP026` to `tests/golden/api/local-not-listed.out`, made it fail. It now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
 - `G-DS-TRANSLATION` reads `ds-end` (2026-12-01): it compared `ds-start` with the working tree, so later edits to the translated files failed it: the mixture work added inline code to `docs/concept.md` (§8, §12, §19), and the record plan's change to `G-RF-SEPARATION` added `MIX` to `plans/ozen-syntax-refresh.md`. `scripts/check-translation.py` gained `--head REV`, which reads the translated files at `REV` (two new self-test cases), and the goal now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
+- Retired (2026-12-04): following D159 of the later plan `plans/ozen-language-restructure.md`, `G-DS-GOALS-SAME` prints `retired by D159` and passes. It read untracked files under `build/` and could not pass in a fresh clone.
+
 
 ---
 

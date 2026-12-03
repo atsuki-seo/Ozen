@@ -1464,6 +1464,8 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
   - The gap where `:`, `has` and unknown entries in kitchen requirements count as satisfied, and the spelling of `modes` of `HeatSource` not being checked (B7)
 - A fix to the form of `G-RF-GOLDEN-COUNT` (D80 of the quantity check plan `plans/ozen-quantity-checks.md`, 2026-11-02): the form that checks that the current number of golden tests is exactly N0 + 85 fails as soon as a later plan adds a single golden test (it was failing at 464 on 2026-11-02). To keep what this plan wanted to check (that the added golden tests have not disappeared), it was changed into 2 checks: "all golden tests that existed at the tag `readme-start` still exist" and "the number at `readme-start` is N0 + 85"
 - `G-RF-SEPARATION` leaves out the mixture work (2026-12-01, chosen by the user): two commits of that work, `3047e83` and `f7be859`, changed golden expectations in the same commits as `core/src/sema.c`, so the goal failed with "2 mixed". They were already pushed, so the history stays as it is. The goal now leaves out `MIX=mixture-start..mixture-end`, as `G-RC-SCOPE` of the record plan does, through a fourth argument of `scripts/check-commit-separation.sh`. Commits after `mixture-end` are checked as before. The record plan's §9 has the details of the mixture work
+- Read on a tag (2026-12-04): following D159 of the later plan `plans/ozen-language-restructure.md`, `G-RF-GOLDEN-COUNT` looks for each golden of `readme-start` in the tree of the tag `lr-start`, and `G-RF-PLAN-TESTS` resolves the test names of this plan's coverage table in that tree, because the later plan deletes the tests of removed constructs.
+
 
 ---
 

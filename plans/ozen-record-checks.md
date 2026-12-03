@@ -1436,6 +1436,8 @@ Claude covers the machine-checked goals. The user checks these:
 - Coverage audit (P6-3): `- Coverage audit: N findings, M taken`
 - Plan audit before P0 (2026-11-24, an independent subagent): 32 findings; 28 taken in full, 4 in part (the parts not taken are at the end of §5.3)
 - Optional check by hand after P4: run the trial records (outside the repository) with `--record` and compare the counts of diagnostics with the trial's comment marks
+- Closed the range (2026-12-04): following D158 of the later plan `plans/ozen-language-restructure.md`, put the tag `rc-end` on `05c6825`, the last commit of this plan, and changed `RC=` in `scripts/goals.sh` to `rc-start..rc-end`. `G-RC-GOLDEN-SAME`, `G-RC-STD-SAME`, `G-RC-DIAG` and `G-RC-VERSION` read the tree of `rc-end` instead of the working tree, because the later plan changes the goldens, the standard library, the registry and the version; `G-RC-SCOPE` passes again, since `a9b997e` is outside the closed range. Following D159 of the same plan, `G-RC-GOLDEN`, `G-RC-CLI` and `G-RC-PLAN-NAMES` read the tree of the tag `lr-start`, and `G-RC-ANNOTATIONS` is retired (`G-LR-ANNOTATIONS` replaces it).
+
 
 ---
 

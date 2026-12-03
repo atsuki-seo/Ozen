@@ -809,6 +809,7 @@ Each checkable claim has one item ID. Where an item says "the table", a test nam
 | `core/src/sema.c` | sorts of arguments; leaves and composites; effects; conversions; labels; choices; diners; the trail of `make`; values that are not known |
 | `core/src/levels.c` | the order of severities; retired names |
 | `core/src/check.c`, `core/src/api.c` | one path for text and JSON; the same dishes for both |
+| `core/src/`, `core/include/ozen.h`, `cli/src/` | the other files of the core and of the CLI that a change of the rows of this table reaches: `defs.c` prints `takes` and its annotations in `debug definitions`, and the header and the CLI follow the lookup of kitchens and options |
 | `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `core/tests/severity-examples.txt`, `core/tests/diag-retired.txt` (new), `scripts/check-diag-registry.sh` | the new and retired diagnostics |
 | `cli/src/main.c` | no text scan for kitchens; `--options`; `debug fields` |
 | `stdlib/`, `tools/stdcheck/`, `tools/refgen/` | the standard library in the new forms, and the tools that read it (`common.py` reads durations, `lists.py` the first parameter and the output, `static.py` the kinds of declaration, `refgen.py` the durations and the explanation of `T<...>`). `spec/vocab/` holds no Ozen syntax and does not change |
@@ -816,10 +817,10 @@ Each checkable claim has one item ID. Where an item says "the table", a test nam
 | `renderers/lib/`, `renderers/test/`, `phrases/` | the label of a dish in place of its type name; choices; the new diagnostics; `settings.mjs` writes `options` |
 | `schemas/result.schema.json` | `dish`, the choice, the version of D185 |
 | `tests/golden/`, `tests/cli/`, `renderers/test/`, `samples/` | migrated and new tests |
-| `reference/`, `docs/concept.md`, the README files, `site/` | the documents |
+| `reference/`, `docs/concept.md`, the README files (`README.md`, `cli/README.md`; `stdlib/README.md` is under `stdlib/`), `site/` | the documents |
 | `spec/vocab/`, `spec/coverage/` | only the rows of `FatLevel` and of `before dessert` (D187) |
 | `scripts/`, `tests/lr/`, `tests/samples/` | the goals, the checkers with their self-tests, the records of `lr-start`, the sample checker if `expect.yaml` gains a key |
-| `.rulesync/` and the generated agent files, `VERSION` and the files that repeat it, `plans/` | this plan's line in the rules, the version, the plans' §9 notes |
+| `.rulesync/` and the generated agent files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/overview.mdc`, `.github/copilot-instructions.md`), `VERSION` and the files that repeat it (`stdlib/package.ozen`, `cli/README.md`), `plans/` | this plan's line in the rules, the version, the plans' §9 notes |
 
 ### 4.18 The silent cases found by the review
 
@@ -1486,7 +1487,53 @@ Decisions that wait for the user (not checks of this plan's work):
 (Append results here with dates.)
 
 - Base values at `lr-start` (P0-2): the build command, the goals that pass and fail on this machine, the golden count
+- Tags (P0-2, 2026-12-03): `rc-end` is `05c6825`; `lr-start` is `ea6b099`, the commit that adds this plan. `a9b997e`, the fix to `scripts/bump-version.sh` that made `G-RC-SCOPE` fail, lies between the two and belongs to neither range
+- Build (P0-2, 2026-12-03): `sh build/manual-build.sh`, a hand build of the gcc release configuration (gcc 16.2.1). It writes `build/core-gcc-release/gen/std_embedded.c` from `stdlib/` and `build/core-gcc-release/cli/gen/agents_template.h` from `reference/agents-template.md`, then runs `gcc -std=c23 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Wstrict-prototypes -Wswitch-enum -Werror -DOZEN_VERSION="\"$(head -n 1 VERSION)\"" -Icore/src -Ibuild/core-gcc-release/cli/gen core/src/*.c build/core-gcc-release/gen/std_embedded.c cli/src/main.c cli/src/sarif.c -o build/core-gcc-release/ozen`. The binary says `ozen 0.2.0`. The goals run with `~/.local/opt/ozen-venv/bin` (PyYAML 6.0.1, jsonschema 4.10.3; D191) and node 22 first in `PATH`
+- Golden count at `lr-start` (P0-2, 2026-12-03): 796 entries (`scripts/golden-entries.sh tests/golden | wc -l`; 879 `.ozen` files and 796 `.out` files), all passing with the gcc release build
+- Records of `lr-start` (P0-2, 2026-12-03): `tests/lr/definitions-at-start.json` (the bytes of `ozen debug definitions`; 33 actions of `std`), `tests/lr/schedules-at-start/` (26 files `<sample>--<run>.json`, one for each run of each `expect.yaml`; each holds the `entry`, the `level` and the `schedules` of `ozen check --format json --emit schedule` with the run's kitchen, options, cooks and entry, run in the sample's folder as `tests/samples/check.py` runs it, with sorted keys), and `tests/lr/stdcheck-durations-at-start.txt` (`provenance: 119 values`)
+- Goals at `lr-start` on this machine (P0-2, 2026-12-04; `scripts/goals.sh --summary <goal>` for each of the 230 goals, 300 s each, results in `build/lr-goals-start.txt`): 186 pass, 41 fail, 3 time out. Every failure is a limit of this machine or one of the two failures that §3.7 names; none is a failure of the tree:
+  - No `cmake`, `ctest` or clang, so only the gcc release configuration exists: `G-CORE-BUILD`, `G-CORE-UNIT`, `G-CORE-GOLDEN` (the gcc release run passes 796 of 796; the other three configurations are missing), `G-CORE-OOM`, `G-CORE-FLAGS`, `G-CORE-NOGLOBAL`, `G-CORE-DETERMINISM`, `G-CORE-FUZZ`, `G-API-EXPORTS`, `G-RD-BUILD-RUN`; `G-CLI-TESTS` and `G-DS-INIT` (38 of 39 cases pass; `init-rebuild` calls `cmake`); `G-DS-VERSION` (its self-test builds with `scripts/build-core.sh`); `G-RF-EQUIVALENCE`, `G-RF-SAMPLES-SAME`, `G-FB-REVIEW-SAME`, `G-FB-SAMPLES-SAME` (they build earlier commits with `scripts/build-core.sh`)
+  - No `emcc`, `swift`, JNI build or Chrome: `G-PLAT-LINUX`, `G-PLAT-WASM`, `G-DS-RELEASE-LOCAL`, `G-REND-BROWSER-SAFE`
+  - Tool versions differ from `toolchain.txt` (7 of 9): `G-REPO-TOOLS`, `G-DS-TOOLCHAIN`
+  - `scripts/check-plan-tests.sh` stops without output when `ctest` is missing: `G-PLAN-TESTS-EXIST`, `G-RF-PLAN-TESTS`, `G-RD-PLAN-TESTS`, `G-QC-PLAN-NAMES`, `G-QC-PLAN-TESTS`, `G-FB-PLAN-NAMES`, `G-FB-PLAN-TESTS`, `G-DS-PLAN-NAMES`, `G-DS-PLAN-TESTS`, `G-RC-PLAN-NAMES`, `G-RC-PLAN-TESTS`, and `G-DS-LABELS`, which runs the feedback plan's goals
+  - No `openpyxl`: `G-VOCAB-FCT`, `G-VOCAB-FCT-STABLE`, `G-VOCAB-TESTS`
+  - The Japanese locale: `G-DS-RELEASE-PUBLISHED` counts lines of `sha256sum -c` that end in `: OK`; its other three checks pass, and `v0.2.0` is published
+  - Named in §3.7: `G-RC-SCOPE` (3 files of `a9b997e`), `G-DS-GOALS-SAME` (untracked files under `build/`)
+  - Time out: `G-REPO-SELFTESTS`, `G-DS-SELFTESTS`, `G-RC-SELFTESTS`. They run every self-test, among them the bridge and browser builds that this machine lacks (the limit that the record plan's §9 accepts for `G-RC-SELFTESTS`)
+  - `G-REND-PHRASES-RENDER` and `G-REND-SELFCONTAINED` failed in the first pass and pass when run after the goals that write `build/results/json` (the order dependence that §3.6 of the record plan notes); they are counted as passing
 - Earlier goals changed by D159 (P0-3), one line each: `- Earlier goal: <goal> — rule <1|2|3>: <reason>`
+- Earlier goal: G-RC-SCOPE — D158: `RC` is `rc-start..rc-end`, so the commits of this plan and `a9b997e` are outside the record plan's range
+- Earlier goal: G-RC-GOLDEN-SAME — D158: compares `mixture-end` with `rc-end` instead of the working tree; this plan rewrites and deletes goldens
+- Earlier goal: G-RC-STD-SAME — D158: compares `rc-start` with `rc-end`; this plan rewrites `stdlib/`
+- Earlier goal: G-RC-DIAG — D158: reads the registry and `renderers/lib/names.mjs` of `rc-end`; this plan adds eleven lines after `REC007`
+- Earlier goal: G-RC-VERSION — D158: reads `VERSION` of `rc-end`; this plan raises it to `0.3.0`
+- Earlier goal: G-QC-GOLDEN-ARGS — rule 1: the 22 entries of `tests/golden/args` are counted in the tree of `lr-start`, where two of them are macro tests; the run of the folder as it is now must still pass
+- Earlier goal: G-QC-GOLDEN-BOUNDS — rule 1: the number of entries of `tests/golden/bounds` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-EGG — rule 1: the number of entries of `tests/golden/egg` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-UNTIL — rule 1: the number of entries of `tests/golden/until` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-PAN — rule 1: the number of entries of `tests/golden/pan` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-SAMEPOT — rule 1: the number of entries of `tests/golden/samepot` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-CUE — rule 1: the number of entries of `tests/golden/cue` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-FB-GOLDEN-DEEPFRY — rule 1: the number of entries of `tests/golden/deepfry` is counted in the tree of `lr-start`; the run of the folder as it is now must still pass
+- Earlier goal: G-RC-GOLDEN — rule 1: the entries of `tests/golden/record` are counted in the tree of `lr-start` against the names of the record plan's §5.3; the run of the folder as it is now must still pass
+- Earlier goal: G-RC-CLI — rule 1: the six `tests/cli/record-*.sh` are counted in the tree of `lr-start`; the cases that exist now must still pass
+- Earlier goal: G-RF-GOLDEN-COUNT — rule 1: each golden of `readme-start` is looked for in the tree of `lr-start`; 38 of them use a removed construct and are deleted by this plan
+- Earlier goal: G-QC-RF-COUNT — rule 1: it checks that `G-RF-GOLDEN-COUNT` reads `lr-start`, in place of counting the same goldens in the working tree
+- Earlier goal: G-PLAN-TESTS-EXIST — rule 1: the test names of the roadmap's coverage table resolve in the tree of `lr-start` (`scripts/check-plan-tests.sh --tree lr-start`)
+- Earlier goal: G-RF-PLAN-TESTS — rule 1: the test names of the refresh plan's coverage table resolve in the tree of `lr-start`; the mutation records are read as before
+- Earlier goal: G-QC-PLAN-NAMES — rule 1: the test names of the quantity plan's coverage table resolve in the tree of `lr-start`
+- Earlier goal: G-FB-PLAN-NAMES — rule 1: the test names of the feedback plan's coverage table resolve in the tree of `lr-start`
+- Earlier goal: G-RC-PLAN-NAMES — rule 1: the test names of the record plan's coverage table resolve in the tree of `lr-start`
+- Earlier goal: G-FB-REVIEW-ANNOT — rule 1: the goldens that the review named are searched for `@sameVessel` and `@newVessel` in the tree of `lr-start`
+- Earlier goal: G-FB-PRELUDE — rule 1: the literal lines are read in `stdlib/prelude.ozen` of `lr-start`; this plan rewrites `uses ... for` and `T<...>` in the prelude
+- Earlier goal: G-RC-ANNOTATIONS — rule 3: it compared `ozen debug annotations` with the list of the record plan, which this plan changes on purpose; `G-LR-ANNOTATIONS` replaces it, and `scripts/check-record-annotations.sh` stays until P2-5 writes `scripts/check-annotations.sh`
+- Earlier goal: G-DS-GOALS-SAME — rule 3: it read untracked files under `build/` and failed already at `a9b997e`
+- P0-3 (2026-12-04): the 26 records above. Every other goal of the earlier plans is under rule 2 and is unchanged. `scripts/check-plan-tests.sh` gains `--tree TAG` (it reads the plan from the working tree and looks for the names in `git archive TAG`; its self-test has five new cases, 21 in all) and no longer stops when `ctest` is missing: the names of unit tests are then reported as missing, so on this machine `G-PLAN-TESTS-EXIST` (8 `cunit` names) and `G-RF-PLAN-TESTS` (1) still fail, and `G-LR-RANGES`, which lists `G-PLAN-TESTS-EXIST`, passes only where `ctest` runs
+- Differences from the text of the plan, found in P0-3 (2026-12-04, to report to the user):
+  - `G-LR-STD-SAME` cannot pass at `lr-start` as §5.1 words it, because `Mixture` declares axes until P3-2 and `Assembly` is declared in P2-1. `scripts/check-std-same.py` checks the two composites only with `--composite-axes`, and the goal adds the flag in P3-2 (the task whose completion condition names it)
+  - `G-LR-GOLDEN` asks that each folder that exists pass with at least one golden; the number of names of §5.3 per task is checked by `G-LR-PLAN-NAMES`
+  - §4.17 gained the row of `core/src/`, `core/include/ozen.h` and `cli/src/`, and names the README files, the generated agent files and the files that repeat the version, because `scripts/plan-tables.py scope-check` accepts a line of `scripts/lr-scope.txt` only when it starts with a path that the table names in backticks. `core/src/defs.c`, which prints `debug definitions`, was in no row
+  - `scripts/check-sample-schedules.py` compares, per task, `kind`, `op`, `start`, `endLo`, `endHi`, `cook`, `unattended`, `wave`, `uses` and the dependencies by position, and per schedule the cooks and the waves; it leaves out the ids, the food and dish names, the leaves and the resources, which later phases change on purpose (D168, D175). It skips the samples whose files contain `choose` (`T2`, `menuD`): 22 of the 26 runs are compared
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
