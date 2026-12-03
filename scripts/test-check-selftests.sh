@@ -24,9 +24,10 @@ script() {
 
 expect() {
   local name=$1 repo=$2 want_last=$3 want_status=$4 got got_status
+  shift 4
   cases=$((cases + 1))
   set +e
-  got=$("$checker" --root "$repo" 2>/dev/null | tail -n 1)
+  got=$("$checker" --root "$repo" "$@" 2>/dev/null | tail -n 1)
   got_status=$?
   set -e
   if [ "$got" != "$want_last" ] || [ "$got_status" -ne "$want_status" ]; then
@@ -61,6 +62,44 @@ mkdir -p "$r/tools/schedcheck"
 script "$r" tools/schedcheck/schedcheck.py 0; script "$r" scripts/build-all.sh 0
 printf 'tools/schedcheck/schedcheck.py true\n' > "$r/scripts/selftests.txt"
 expect command-test-and-build-excluded "$r" "selftests: 1 scripts, 0 without test, 0 failed" 0
+
+ci_repo() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/ci" "$r/.github/workflows"
+  printf 'linux\nwasm\n' > "$r/ci/jobs.txt"
+  printf 'jobs:\n  linux:\n    steps:\n      - run: bash scripts/check-selftests.sh --job linux\n' > "$r/.github/workflows/ci.yml"
+  script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
+  script "$r" scripts/check-b.sh 0; script "$r" scripts/test-check-b.sh 1
+  printf '%s\n' "$r"
+}
+
+r=$(ci_repo)
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect ci-tagged-not-run-locally "$r" "selftests: 2 scripts, 0 without test, 0 failed" 0
+
+r=$(ci_repo)
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect ci-job-runs-only-its-tests "$r" "selftests: 1 scripts, 0 without test, 1 failed" 1 --job linux
+
+r=$(ci_repo)
+script "$r" scripts/test-check-b.sh 0
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect ci-job-passes "$r" "selftests: 1 scripts, 0 without test, 0 failed" 0 --job linux
+
+r=$(ci_repo)
+script "$r" scripts/test-check-b.sh 0
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @nojob scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect ci-unknown-job "$r" "selftests: 2 scripts, 0 without test, 1 failed" 1
+
+r=$(ci_repo)
+script "$r" scripts/test-check-b.sh 0
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @wasm scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect ci-job-without-step "$r" "selftests: 2 scripts, 0 without test, 1 failed" 1
+
+r=$(ci_repo)
+printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
+expect ci-unknown-job-option "$r" "selftests: 0 scripts, 0 without test, 1 failed" 1 --job nojob
 
 echo "test-check-selftests: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
