@@ -579,11 +579,11 @@ static ozni_str dimension_text(const dimension *d, ozni_buf *b) {
   return b->len > 0 && !b->failed ? (ozni_str){b->p, (uint32_t)b->len} : word("Dimensionless");
 }
 
-static void quantity(checker *k, const char *type, ozni_index value) {
+static void quantity(checker *k, const char *type, ozni_index value, bool computed) {
   const ozni_node *v = own(k, value);
   ozni_str unit = {"", 0}, bad = {"", 0};
   dimension found, want;
-  if (v->kind == OZNI_N_Call) {
+  if (computed && v->kind == OZNI_N_Call) {
     return;
   }
   if (v->kind != OZNI_N_Quantity && v->kind != OZNI_N_Number && v->kind != OZNI_N_NumberRange) {
@@ -630,7 +630,7 @@ static void field_value(checker *k, field_sort sort, const char *type, ozni_inde
     bool text_value = v->kind == OZNI_N_String || v->kind == OZNI_N_MlString;
     bool names = v->kind == OZNI_N_Name || (v->kind == OZNI_N_List && v->first == 0);
     if (sort == FIELD_QUANTITY) {
-      quantity(k, type, c);
+      quantity(k, type, c, true);
     } else if (sort == FIELD_VALUE) {
       one_of(k, type, c);
     } else if ((sort == FIELD_BOOL && v->kind != OZNI_N_Bool) || (sort == FIELD_STRING && !text_value) ||
@@ -706,6 +706,251 @@ static void members(checker *k, ozni_index holder, const char *owner, const decl
   }
 }
 
+typedef enum annotation_target : uint8_t {
+  ON_NOTHING,
+#define OZNI_TARGET(name, words) ON_##name,
+#define OZNI_ANNOTATION(...)
+#include "annotations.def"
+#undef OZNI_TARGET
+#undef OZNI_ANNOTATION
+} annotation_target;
+
+typedef enum annotation_use : uint8_t { USE_PLAIN, USE_SERVING, USE_RECORD, USE_POSITION } annotation_use;
+
+typedef enum arg_form : uint8_t { TAKES_ONE, TAKES_SOME, TAKES_NAMED, TAKES_OPTION } arg_form;
+
+typedef enum arg_sort : uint8_t {
+  ARG_LEVEL,
+  ARG_QUANTITY,
+  ARG_DECLARED,
+  ARG_CHOICE,
+  ARG_LABEL,
+  ARG_WORD
+} arg_sort;
+
+typedef struct annotation_arg {
+  const char *name;
+  arg_form form;
+  arg_sort sort;
+  const char *type;
+} annotation_arg;
+
+constexpr size_t ANNOTATION_ARGS = 2;
+constexpr size_t ANNOTATION_TARGETS = 10;
+
+typedef struct annotation_row {
+  const char *name;
+  annotation_use use;
+  annotation_arg args[ANNOTATION_ARGS];
+  annotation_target on[ANNOTATION_TARGETS];
+} annotation_row;
+
+static const char *const target_words[] = {
+    "",
+#define OZNI_TARGET(name, words) words,
+#define OZNI_ANNOTATION(...)
+#include "annotations.def"
+#undef OZNI_TARGET
+#undef OZNI_ANNOTATION
+};
+
+static const annotation_row annotation_rows[] = {
+#define OZNI_TARGET(name, words)
+#define OZNI_ARGS(...) {__VA_ARGS__}
+#define OZNI_ONE(name, sort, type) {name, TAKES_ONE, ARG_##sort, type}
+#define OZNI_SOME(name, sort, type) {name, TAKES_SOME, ARG_##sort, type}
+#define OZNI_NAMED(name, sort, type) {name, TAKES_NAMED, ARG_##sort, type}
+#define OZNI_OPTION(name, sort, type) {name, TAKES_OPTION, ARG_##sort, type}
+#define OZNI_ANNOTATION(name, use, args, ...) {name, USE_##use, args, {__VA_ARGS__}},
+#include "annotations.def"
+#undef OZNI_TARGET
+#undef OZNI_ARGS
+#undef OZNI_ONE
+#undef OZNI_SOME
+#undef OZNI_NAMED
+#undef OZNI_OPTION
+#undef OZNI_ANNOTATION
+};
+
+void ozni_annotation_lines(ozni_buf *out) {
+  for (size_t i = 0; i < sizeof annotation_rows / sizeof annotation_rows[0]; i++) {
+    ozni_buf_puts(out, annotation_rows[i].name);
+    for (size_t t = 0; t < ANNOTATION_TARGETS && annotation_rows[i].on[t] != ON_NOTHING; t++) {
+      ozni_buf_puts(out, t == 0 ? ": " : ", ");
+      ozni_buf_puts(out, target_words[annotation_rows[i].on[t]]);
+    }
+    ozni_buf_puts(out, "\n");
+  }
+}
+
+static const annotation_row *annotation_named(ozni_str name) {
+  for (size_t i = 0; i < sizeof annotation_rows / sizeof annotation_rows[0]; i++) {
+    if (is(name, annotation_rows[i].name)) {
+      return &annotation_rows[i];
+    }
+  }
+  return nullptr;
+}
+
+static annotation_target target_of(const checker *k, ozni_index holder, ozni_index parent, bool props) {
+  ozni_node_kind h = own(k, holder)->kind, p = parent != 0 ? own(k, parent)->kind : OZNI_N_File;
+  return h == OZNI_N_Action                          ? ON_ACTION
+         : h == OZNI_N_Variant                       ? ON_VARIANT
+         : h == OZNI_N_Takes                         ? ON_TAKES
+         : h == OZNI_N_Field                         ? (props ? ON_PROPS_FIELD : ON_NOTHING)
+         : h == OZNI_N_Property                      ? ON_PROPERTY
+         : h == OZNI_N_Recipe                        ? ON_RECIPE
+         : h == OZNI_N_Item                          ? ON_INGREDIENT
+         : h == OZNI_N_Serve                         ? ON_STATEMENT
+         : h == OZNI_N_Plate                         ? ON_PLATE
+         : h == OZNI_N_Unit                          ? ON_UNIT
+         : h == OZNI_N_TypeField                     ? ON_TYPE_FIELD
+         : h == OZNI_N_Let || h == OZNI_N_LetTuple   ? ON_LET
+         : h == OZNI_N_Rule                          ? ON_RULE
+         : h == OZNI_N_Enum                          ? ON_ENUM
+         : p == OZNI_N_Plate || p == OZNI_N_Assemble ? ON_DISH_ITEM
+         : p == OZNI_N_Block                         ? ON_EXPRESSION
+                                                     : ON_NOTHING;
+}
+
+static bool allows(const annotation_row *row, annotation_target at) {
+  for (size_t t = 0; t < ANNOTATION_TARGETS && row->on[t] != ON_NOTHING; t++) {
+    annotation_target on = row->on[t];
+    if (on == ON_ANY || on == at || (on == ON_STATEMENT && (at == ON_LET || at == ON_EXPRESSION))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool std_declares(const checker *k, ozni_index name, const char *type) {
+  for (ozni_index mi = 0; mi < ozni_table_count(k->pr->modules); mi++) {
+    const ozni_module *m = ozni_project_module(k->pr, mi);
+    for (ozni_index d = 0; m->is_std && d < ozni_table_count(m->defs); d++) {
+      const ozni_def *def = ozni_table_get(m->defs, d);
+      if (def->name == name && ozni_strcmp(ozni_decl_word(nd(k, m->file, def->node)->kind), type) == 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+static void declared(checker *k, const char *type, ozni_index value, bool choice) {
+  const ozni_node *v = own(k, value);
+  decl_ref d;
+  if (choice && v->kind == OZNI_N_Binary && is(text(k, v->text), "or")) {
+    for (ozni_index c = v->first; c != 0; c = own(k, c)->next) {
+      declared(k, type, c, choice);
+    }
+  } else if (v->kind != OZNI_N_Name) {
+    mistyped(k, "Name", v);
+  } else if (type[0] == '\0' ? !find_decl(k, k->mod, v->text, &d)
+                             : !(find_decl(k, k->mod, v->text, &d) &&
+                                 ozni_strcmp(ozni_decl_word(nd(k, d.file, d.node)->kind), type) == 0) &&
+                                   !std_declares(k, v->text, type)) {
+    ozni_resolve_undefined(&k->r, v->text, v->span.start, v->span.end);
+  }
+}
+
+static void argument(checker *k, const annotation_arg *arg, ozni_index value, bool names) {
+  const ozni_node *v = own(k, value);
+  decl_ref d;
+  if (arg->sort == ARG_QUANTITY && v->kind == OZNI_N_Name && !find_decl(k, k->mod, v->text, &d)) {
+    if (names) {
+      ozni_resolve_undefined(&k->r, v->text, v->span.start, v->span.end);
+    }
+  } else if (arg->sort == ARG_QUANTITY) {
+    quantity(k, arg->type, value, false);
+  } else if ((arg->sort == ARG_DECLARED || arg->sort == ARG_CHOICE) && names) {
+    declared(k, arg->type, value, arg->sort == ARG_CHOICE);
+  } else if (arg->sort == ARG_WORD && v->kind != OZNI_N_Name) {
+    mistyped(k, "Name", v);
+  } else if (arg->sort == ARG_WORD && !is(text(k, v->text), arg->type)) {
+    ozni_resolve_undefined(&k->r, v->text, v->span.start, v->span.end);
+  }
+}
+
+static void arguments(checker *k, ozni_str name, const annotation_arg *args, const ozni_node *at, ozni_index first,
+                      bool names) {
+  bool given[ANNOTATION_ARGS] = {false};
+  for (ozni_index a = first; a != 0; a = own(k, a)->next) {
+    const ozni_node *an = own(k, a);
+    bool named = an->kind == OZNI_N_NamedArg;
+    size_t i = 0;
+    while (i < ANNOTATION_ARGS && args[i].name != nullptr &&
+           (named != (args[i].form == TAKES_NAMED || args[i].form == TAKES_OPTION) ||
+            (named && !is(text(k, an->text), args[i].name)))) {
+      i++;
+    }
+    bool known = i < ANNOTATION_ARGS && args[i].name != nullptr;
+    if (!known || (given[i] && args[i].form != TAKES_SOME)) {
+      ozni_str told[2] = {name, named ? text(k, an->text) : word("")};
+      report(k, !named ? OZNI_D_NAM_arity : known ? OZNI_D_NAM_duplicateArgument : OZNI_D_NAM_unknownArgument, an,
+             told, named ? 2 : 1);
+      continue;
+    }
+    given[i] = true;
+    if (!named || an->first != 0) {
+      argument(k, &args[i], named ? an->first : a, names);
+    }
+  }
+  for (size_t i = 0; i < ANNOTATION_ARGS && args[i].name != nullptr; i++) {
+    if (!given[i] && args[i].form != TAKES_OPTION) {
+      ozni_str told[2] = {name, word(args[i].name)};
+      report(k, OZNI_D_NAM_arity, at, told, 2);
+    }
+  }
+}
+
+static void annotation(checker *k, ozni_index at, annotation_target on, bool record, uint32_t *serving) {
+  static const annotation_arg none[ANNOTATION_ARGS] = {};
+  const ozni_node *n = own(k, at);
+  ozni_str name = text(k, n->text);
+  const annotation_row *row = annotation_named(name);
+  bool renamed = row == nullptr, position = false;
+  decl_ref made;
+  if (renamed && find_decl(k, k->mod, n->text, &made) && nd(k, made.file, made.node)->kind == OZNI_N_Property) {
+    ozni_index value = nd(k, made.file, made.node)->first;
+    const ozni_node *v = value != 0 ? nd(k, made.file, value) : nullptr;
+    const annotation_row *named = v != nullptr && v->kind == OZNI_N_Call && v->first != 0
+                                      ? annotation_named(text(k, nd(k, made.file, v->first)->text))
+                                      : nullptr;
+    row = named != nullptr && named->use == USE_SERVING ? named : nullptr;
+  }
+  if (row == nullptr) {
+    report(k, OZNI_D_NAM_unknownAnnotation, n, &name, 1);
+    return;
+  }
+  for (ozni_index a = n->first; a != 0; a = own(k, a)->next) {
+    position = position || own(k, a)->kind == OZNI_N_NamedArg;
+  }
+  position = position && row->use == USE_POSITION;
+  if (row->use == USE_RECORD || (position && !record)) {
+    return;
+  }
+  if (!allows(row, on) || (row->use == USE_SERVING && *serving > 0)) {
+    report(k, OZNI_D_TYP_annotationTarget, n, &name, 1);
+  }
+  *serving += row->use == USE_SERVING;
+  if (!position) {
+    arguments(k, name, renamed ? none : row->args, n, n->first, true);
+  }
+}
+
+static void annotated(checker *k, ozni_index node, ozni_index parent, bool props, bool record, uint32_t depth) {
+  uint32_t serving = 0;
+  for (ozni_index c = own(k, node)->first; c != 0; c = own(k, c)->next) {
+    const ozni_node *cn = own(k, c);
+    ozni_str name = text(k, cn->text);
+    if (cn->kind == OZNI_N_Annotation) {
+      annotation(k, c, target_of(k, node, parent, props), record, &serving);
+    } else if (depth < 256 && !(cn->kind == OZNI_N_Section && is(name, "meta"))) {
+      annotated(k, c, node, props || (cn->kind == OZNI_N_Section && is(name, "props")), record, depth + 1);
+    }
+  }
+}
+
 static void property(checker *k, ozni_index decl) {
   static const char *const constructors[] = {"serveWithin", "keepWarm",    "chilled",    "frozen",
                                              "vessel",      "vesselOrder", "diagnostics"};
@@ -718,22 +963,28 @@ static void property(checker *k, ozni_index decl) {
     if (cn->kind != OZNI_N_Annotation && !codes) {
       ozni_resolve_expr(&k->r, c);
     }
+    ozni_str made = cn->kind == OZNI_N_Call && cn->first != 0 ? text(k, own(k, cn->first)->text) : word("");
+    const annotation_row *row = annotation_named(made);
+    if (row != nullptr && (row->use == USE_PLAIN || row->use == USE_SERVING)) {
+      arguments(k, made, row->args, cn, own(k, cn->first)->next, false);
+    }
   }
 }
 
-// A kitchen chosen by name reaches the API as one more source that holds a copy of its declaration without the
-// imports of its file, so the copy is left to the check of the original.
+// A kitchen or options chosen by name reach the API as one more source that holds a copy of the declaration
+// without the imports of its file, so the copy is left to the check of the original.
 static bool copied(const checker *k, ozni_index decl) {
-  const char *chosen = k->pr->c->set.kitchen;
-  if (chosen == nullptr || chosen[0] != '<' || ozni_strcmp(chosen, k->pr->c->srcs[k->file].path) != 0) {
-    return false;
-  }
-  for (ozni_index mi = 0; mi < ozni_table_count(k->pr->modules); mi++) {
+  const ozni_settings *set = &k->pr->c->set;
+  const char *path = k->pr->c->srcs[k->file].path;
+  bool kitchen = set->kitchen != nullptr && set->kitchen[0] == '<' && ozni_strcmp(set->kitchen, path) == 0;
+  bool options = set->options != nullptr && set->options[0] == '<' && ozni_strcmp(set->options, path) == 0;
+  for (ozni_index mi = 0; (kitchen || options) && mi < ozni_table_count(k->pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(k->pr, mi);
     for (ozni_index d = 0; !m->is_std && m->file != k->file && d < ozni_table_count(m->defs); d++) {
       const ozni_def *def = ozni_table_get(m->defs, d);
       if (def->name == own(k, decl)->text &&
-          ozni_config_decl(k->pr->c, &k->pr->asts[m->file], def->node, OZNI_N_Kitchen) != 0) {
+          ozni_config_decl(k->pr->c, &k->pr->asts[m->file], def->node, kitchen ? OZNI_N_Kitchen : OZNI_N_Options) !=
+              0) {
         return true;
       }
     }
@@ -813,10 +1064,17 @@ void ozni_defcheck(ozni_project *pr, bool std) {
     if (m->is_std != std || !ozni_resolver_init(pr, mi, &k.r)) {
       continue;
     }
+    bool packaged = pr->root_pkg != UINT32_MAX;
+    bool record = !m->is_std && m->pkg == pr->root_pkg &&
+                  (pr->c->set.record ||
+                   (packaged && ((const ozni_package *)ozni_table_get(pr->packages, pr->root_pkg))->record));
     for (ozni_index d = own(&k, m->root)->first; d != 0 && !pr->c->oom; d = own(&k, d)->next) {
       if (!ozni_project_reserved(pr, m, own(&k, d))) {
         ozni_resolver_forget(&k.r);
         declaration(&k, d);
+        if (!copied(&k, d)) {
+          annotated(&k, d, m->root, false, record, 0);
+        }
       }
     }
   }

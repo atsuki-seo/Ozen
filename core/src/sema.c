@@ -5933,7 +5933,6 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     }
     f->in_label = item->text;
     value fv = {.kind = V_FOOD, .f = f, .ref = item->text};
-    use_within(s, it, item->text, &fv);
     bind(s, item->text, fv);
     uint32_t name_end = item->name_end > item->name_start ? item->name_end : item->span.start + S(s, item->text).len;
     uint32_t name_start = item->name_end > item->name_start ? item->name_start : item->span.start;
@@ -5968,26 +5967,6 @@ static const char *kind_word(vkind k) {
 static void type_error(sema *s, const ozni_node *at, const char *want, vkind got) {
   ozni_str args[2] = {{want, (uint32_t)strlen(want)}, {kind_word(got), (uint32_t)strlen(kind_word(got))}};
   diag_node(s, OZNI_D_TYP_type, s->file, at, args, 2);
-}
-
-static bool action_call(sema *s, ozni_index node) {
-  const ozni_node *n = nd(s, s->file, node);
-  ozni_index df, dn;
-  if (n->kind == OZNI_N_Make) {
-    return true;
-  }
-  ozni_index cname = n->kind == OZNI_N_Call && n->first != 0 ? callee_name(s, s->file, n->first) : 0;
-  return cname != 0 && find_def(s, cname, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Action;
-}
-
-static void check_targets(sema *s, const ozni_node *holder, ozni_index expr) {
-  for (ozni_index c = holder->first; c != 0; c = nd(s, s->file, c)->next) {
-    const ozni_node *an = nd(s, s->file, c);
-    if (an->kind == OZNI_N_Annotation && str_is(S(s, an->text), "unattended") && (expr == 0 || !action_call(s, expr))) {
-      ozni_str arg = S(s, an->text);
-      diag_node(s, OZNI_D_TYP_annotationTarget, s->file, an, &arg, 1);
-    }
-  }
 }
 
 static void tick_annotations(sema *s, const ozni_node *n) {
@@ -6076,12 +6055,7 @@ static void use_within(sema *s, ozni_index holder, ozni_index name, const value 
     if (dim >= 0) {
       time.e[dim] = 1;
     }
-    if (!dims_equal(q.d, time)) {
-      ozni_str args[2] = {S(s, dim_name_text(s, q.d)), S(s, named(s, LANG(Time)))};
-      diag_node(s, OZNI_D_TYP_dimension, s->file, nd(s, s->file, an->first), args, 2);
-      continue;
-    }
-    if (v->kind != V_FOOD || v->f == nullptr) {
+    if (!dims_equal(q.d, time) || v->kind != V_FOOD || v->f == nullptr) {
       continue;
     }
     if (v->f->in_label != 0) {
@@ -6145,7 +6119,6 @@ static void eval_block(sema *s, ozni_index block) {
         break;
       }
       tick_annotations(s, n);
-      check_targets(s, n, n->first);
       ozni_index outer_group = s->group_key;
       s->group_key = group_of(s, n, outer_group);
       ozni_index vessel_ann = 0;
@@ -6222,9 +6195,6 @@ static void eval_block(sema *s, ozni_index block) {
     } else if (n->kind == OZNI_N_Repeat) {
       eval_repeat(s, n);
     } else {
-      if (n->kind == OZNI_N_Call) {
-        check_targets(s, n, st);
-      }
       value v = eval(s, st);
       use_within(s, st, 0, &v);
       track(s, &v, (ozni_span){s->file, n->span.start, n->span.end}, 0);
@@ -6329,23 +6299,6 @@ typedef struct plate_unit {
   uint32_t number;
 } plate_unit;
 
-static bool within_of(sema *s, ozni_index file, ozni_index call, ozni_rat *limit) {
-  const ozni_node *cn = nd(s, file, call);
-  ozni_qty q;
-  if (cn->kind != OZNI_N_Call || cn->first == 0 || !str_is(S(s, nd(s, file, cn->first)->text), "serveWithin")) {
-    return false;
-  }
-  ozni_index arg = nd(s, file, cn->first)->next;
-  while (arg != 0 && nd(s, file, arg)->kind == OZNI_N_CallArgs) {
-    arg = nd(s, file, arg)->first;
-  }
-  if (arg == 0 || !qty_of(s, mod_at_node(s, file, arg), file, arg, &q, false)) {
-    return false;
-  }
-  *limit = q.v.hi;
-  return true;
-}
-
 static uint8_t timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on) {
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *an = nd(s, file, c);
@@ -6353,34 +6306,44 @@ static uint8_t timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *
       continue;
     }
     ozni_str name = S(s, an->text);
+    ozni_index af = file, first = an->first, pf, pn;
+    bool direct = str_is(name, "chilled") || str_is(name, "frozen") || str_is(name, "serveWithin") ||
+                  str_is(name, "keepWarm");
+    const ozni_node *made = !direct && find_from(s, file, an->text, &pf, &pn) &&
+                                    nd(s, pf, pn)->kind == OZNI_N_Property && nd(s, pf, pn)->first != 0
+                                ? nd(s, pf, nd(s, pf, pn)->first)
+                                : nullptr;
+    if (made != nullptr && made->kind == OZNI_N_Call && made->first != 0) {
+      name = S(s, nd(s, pf, made->first)->text);
+      af = pf;
+      first = nd(s, pf, made->first)->next;
+      while (first != 0 && nd(s, af, first)->kind == OZNI_N_CallArgs) {
+        first = nd(s, af, first)->first;
+      }
+    }
     ozni_qty q;
-    ozni_index pf, pn;
     if (str_is(name, "chilled")) {
       return TIMING_CHILLED;
     }
     if (str_is(name, "frozen")) {
       return TIMING_FROZEN;
     }
-    if (str_is(name, "serveWithin") && an->first != 0 && qty_of(s, mod_at_node(s, file, an->first), file, an->first, &q, false)) {
+    if (str_is(name, "serveWithin") && first != 0 && qty_of(s, mod_at_node(s, af, first), af, first, &q, false)) {
       *limit = q.v.hi;
       return TIMING_WITHIN;
     }
     if (str_is(name, "keepWarm")) {
       *limit = ozni_rat_int(0);
-      for (ozni_index a = an->first; a != 0; a = nd(s, file, a)->next) {
-        const ozni_node *na = nd(s, file, a);
+      for (ozni_index a = first; a != 0; a = nd(s, af, a)->next) {
+        const ozni_node *na = nd(s, af, a);
         if (na->kind == OZNI_N_NamedArg && na->first != 0 && str_is(S(s, na->text), "on")) {
-          *on = nd(s, file, na->first)->text;
+          *on = nd(s, af, na->first)->text;
         } else if (na->kind == OZNI_N_NamedArg && na->first != 0 && str_is(S(s, na->text), "max") &&
-                   qty_of(s, mod_at_node(s, file, na->first), file, na->first, &q, false)) {
+                   qty_of(s, mod_at_node(s, af, na->first), af, na->first, &q, false)) {
           *limit = q.v.hi;
         }
       }
       return TIMING_WARM;
-    }
-    if (find_from(s, file, an->text, &pf, &pn) && nd(s, pf, pn)->kind == OZNI_N_Property && nd(s, pf, pn)->first != 0 &&
-        within_of(s, pf, nd(s, pf, pn)->first, limit)) {
-      return TIMING_WITHIN;
     }
   }
   return TIMING_NONE;
@@ -10777,11 +10740,15 @@ static void check_source_marks(sema *s, ozni_index file, ozni_index node, bool h
       mark_problem(s, file, n, "notRecorded", "reason");
     }
   } else if (n->kind == OZNI_N_Annotation && str_is(S(s, n->text), "source")) {
+    bool placed = false;
+    for (ozni_index a = n->first; a != 0; a = nd(s, file, a)->next) {
+      placed = placed || nd(s, file, a)->kind == OZNI_N_NamedArg;
+    }
     for (ozni_index a = n->first; a != 0; a = nd(s, file, a)->next) {
       const ozni_node *an = nd(s, file, a);
       ozni_index sf, sn;
       if (an->kind == OZNI_N_Name && a == n->first) {
-        if (!find_def(s, an->text, &sf, &sn) || nd(s, sf, sn)->kind != OZNI_N_Source) {
+        if (placed && (!find_def(s, an->text, &sf, &sn) || nd(s, sf, sn)->kind != OZNI_N_Source)) {
           ozni_str arg = S(s, an->text);
           diag_node(s, OZNI_D_NAM_undefined, file, an, &arg, 1);
         }
@@ -11384,13 +11351,6 @@ static void check_takes(sema *s, ozni_index file, ozni_index holder, ozni_index 
     if (cn->kind == OZNI_N_Variant) {
       check_takes(s, file, c, afile, anode);
     }
-    for (ozni_index u = cn->kind == OZNI_N_Uses ? cn->first : 0; u != 0; u = nd(s, file, u)->next) {
-      const ozni_node *un = nd(s, file, u);
-      ozni_str arg = S(s, un->text);
-      if (un->kind == OZNI_N_Annotation && (str_is(arg, "unattended") || str_is(arg, "source"))) {
-        diag_node(s, OZNI_D_TYP_annotationTarget, file, un, &arg, 1);
-      }
-    }
     ozni_index e = cn->kind == OZNI_N_Takes ? cn->first : 0;
     if (e == 0 || nd(s, file, e)->kind == OZNI_N_Annotation || time < 0) {
       continue;
@@ -11747,16 +11707,9 @@ static void check_unstated(sema *s, ozni_index file, ozni_index node, ozni_index
   }
 }
 
-static bool builtin_annotation(ozni_str name);
-
-static void check_annotation_names(sema *s, ozni_index file, ozni_index node, ozni_index parent, bool in_recipe,
-                                   uint32_t depth) {
+static void check_mark_targets(sema *s, ozni_index file, ozni_index node, ozni_index parent, bool in_recipe,
+                               uint32_t depth) {
   const ozni_node *n = nd(s, file, node);
-  ozni_index df, dn;
-  if (n->kind == OZNI_N_Annotation && !builtin_annotation(S(s, n->text)) && !find_def(s, n->text, &df, &dn)) {
-    ozni_str arg = S(s, n->text);
-    diag_node(s, OZNI_D_NAM_unknownAnnotation, file, n, &arg, 1);
-  }
   ozni_node_kind pk = parent != 0 ? nd(s, file, parent)->kind : OZNI_N_File;
   if (n->kind == OZNI_N_Annotation && (str_is(S(s, n->text), "lines") || str_is(S(s, n->text), "notRecorded")) &&
       pk != OZNI_N_Recipe) {
@@ -11767,7 +11720,7 @@ static void check_annotation_names(sema *s, ozni_index file, ozni_index node, oz
     mark_problem(s, file, n, "cue", "target");
   }
   for (ozni_index c = n->first; depth < 256 && c != 0; c = nd(s, file, c)->next) {
-    check_annotation_names(s, file, c, node, in_recipe || n->kind == OZNI_N_Recipe, depth + 1);
+    check_mark_targets(s, file, c, node, in_recipe || n->kind == OZNI_N_Recipe, depth + 1);
   }
 }
 
@@ -11782,7 +11735,7 @@ static void check_definitions(sema *s) {
     s->mod = mi;
     check_unstated(s, m->file, m->root, 0, 0, false, 0);
     if (record_on(s, m)) {
-      check_annotation_names(s, m->file, m->root, 0, false, 0);
+      check_mark_targets(s, m->file, m->root, 0, false, 0);
     }
     for (ozni_index c = nd(s, m->file, m->root)->first; c != 0; c = nd(s, m->file, c)->next) {
       ozni_node_kind k = nd(s, m->file, c)->kind;
@@ -11950,25 +11903,4 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   }
   pr->c->level = s.level;
   return !pr->c->oom;
-}
-
-static const char *const builtin_annotations[] = {
-    "allow", "warn", "deny", "expect", "unattended", "source", "deprecated", "needs", "group", "useWithin",
-    "serveWithin", "vessel", "sameVessel", "newVessel", "fixed", "info", "chilled", "frozen", "keepWarm",
-    "supplied", "lines", "notRecorded", "cue"};
-
-static bool builtin_annotation(ozni_str name) {
-  for (size_t k = 0; k < sizeof builtin_annotations / sizeof builtin_annotations[0]; k++) {
-    if (name.len == strlen(builtin_annotations[k]) && memcmp(name.p, builtin_annotations[k], name.len) == 0) {
-      return true;
-    }
-  }
-  return false;
-}
-
-void ozni_annotation_names(ozni_buf *out) {
-  for (size_t k = 0; k < sizeof builtin_annotations / sizeof builtin_annotations[0]; k++) {
-    ozni_buf_puts(out, builtin_annotations[k]);
-    ozni_buf_puts(out, "\n");
-  }
 }

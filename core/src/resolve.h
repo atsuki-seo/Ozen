@@ -109,6 +109,7 @@ bool ozni_ref_allowed(const ozni_project *pr, ozni_index mod, ozni_ref_place pla
 const char *ozni_ref_words(ozni_ref_place place);
 void ozni_resolve_kind(ozni_resolver *r, ozni_ref_place place, ozni_index name, uint32_t start, uint32_t end);
 void ozni_field_lines(ozni_buf *out);
+void ozni_annotation_lines(ozni_buf *out);
 bool ozni_uses_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index entry);
 bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl);
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);

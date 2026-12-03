@@ -21,7 +21,14 @@ typedef struct note {
 typedef struct member {
   ozni_index group;
   ozni_index name;
+  ozni_span at;
+  bool checked;
 } member;
+
+typedef struct check {
+  ozni_index name;
+  ozni_index code;
+} check;
 
 typedef struct levels {
   ozni_project *pr;
@@ -77,22 +84,10 @@ static bool is_category(ozni_str s) {
   return true;
 }
 
-static bool in_group(const levels *l, ozni_str group, ozni_str name) {
-  for (ozni_index k = 0; k < ozni_table_count(l->groups); k++) {
-    const member *m = ozni_table_get(l->groups, k);
-    if (str_equal(text_of(l->c, m->group), group) && str_equal(text_of(l->c, m->name), name)) {
-      return true;
-    }
-  }
-  return false;
-}
-
 static bool known(const levels *l, ozni_str sel) {
-  if (is_category(sel)) {
-    return true;
-  }
   for (int id = 0; id < OZNI_D_COUNT; id++) {
-    if (same(sel, ozni_diag_name((ozni_diag_id)id))) {
+    if (same(sel, ozni_diag_name((ozni_diag_id)id)) ||
+        (is_category(sel) && ozni_strncmp(ozni_diag_code((ozni_diag_id)id), sel.p, 3) == 0)) {
       return true;
     }
   }
@@ -102,21 +97,32 @@ static bool known(const levels *l, ozni_str sel) {
     }
   }
   for (ozni_index k = 0; k < ozni_table_count(l->checks); k++) {
-    if (str_equal(text_of(l->c, *(const ozni_index *)ozni_table_get(l->checks, k)), sel)) {
+    const check *e = ozni_table_get(l->checks, k);
+    ozni_str code = e->code != 0 ? text_of(l->c, e->code) : (ozni_str){"", 0};
+    if (str_equal(text_of(l->c, e->name), sel) ||
+        (is_category(sel) && code.len >= 3 && ozni_strncmp(code.p, sel.p, 3) == 0)) {
       return true;
     }
   }
   return false;
 }
 
-static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) {
-  ozni_str name = diag_name(l, d);
-  if (str_equal(sel, name) || in_group(l, sel, name)) {
+static bool matches_within(const levels *l, ozni_str sel, const ozni_diag *d, uint32_t depth) {
+  ozni_str code = diag_code(l, d);
+  if (str_equal(sel, diag_name(l, d)) ||
+      (is_category(sel) && code.len >= 3 && ozni_strncmp(code.p, sel.p, 3) == 0)) {
     return true;
   }
-  ozni_str code = diag_code(l, d);
-  return is_category(sel) && code.len >= 3 && ozni_strncmp(code.p, sel.p, 3) == 0;
+  for (ozni_index k = 0; depth < 8 && k < ozni_table_count(l->groups); k++) {
+    const member *m = ozni_table_get(l->groups, k);
+    if (str_equal(text_of(l->c, m->group), sel) && matches_within(l, text_of(l->c, m->name), d, depth + 1)) {
+      return true;
+    }
+  }
+  return false;
 }
+
+static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) { return matches_within(l, sel, d, 0); }
 
 static void collect_groups(levels *l) {
   for (ozni_index mi = 0; mi < ozni_table_count(l->pr->modules); mi++) {
@@ -125,7 +131,8 @@ static void collect_groups(levels *l) {
       const ozni_node *n = nd(l, m->file, c);
       if (n->kind == OZNI_N_Type) {
         for (ozni_index k = n->first; k != 0; k = nd(l, m->file, k)->next) {
-          if (nd(l, m->file, k)->kind == OZNI_N_Check && !ozni_table_push(l->checks, &nd(l, m->file, k)->text, nullptr)) {
+          check e = {nd(l, m->file, k)->text, nd(l, m->file, k)->text2};
+          if (nd(l, m->file, k)->kind == OZNI_N_Check && !ozni_table_push(l->checks, &e, nullptr)) {
             l->c->oom = true;
           }
         }
@@ -136,7 +143,7 @@ static void collect_groups(levels *l) {
         continue;
       }
       for (ozni_index a = nd(l, m->file, v->first)->next; a != 0; a = nd(l, m->file, a)->next) {
-        member e = {n->text, nd(l, m->file, a)->text};
+        member e = {n->text, nd(l, m->file, a)->text, nd(l, m->file, a)->span, !m->is_std};
         if (nd(l, m->file, a)->kind == OZNI_N_Name && !ozni_table_push(l->groups, &e, nullptr)) {
           l->c->oom = true;
         }
@@ -160,11 +167,12 @@ static void collect_notes(levels *l, ozni_index file, ozni_index node, ozni_inde
     const ozni_node *pn = nd(l, file, parent);
     for (ozni_index a = n->first; level >= 0 && a != 0; a = nd(l, file, a)->next) {
       const ozni_node *an = nd(l, file, a);
-      if (an->kind != OZNI_N_Name) {
+      ozni_str written = {l->c->srcs[file].text + an->span.start, an->span.end - an->span.start};
+      if (an->kind == OZNI_N_NamedArg) {
         continue;
       }
-      if (!known(l, text_of(l->c, an->text))) {
-        add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, an->span.start, an->span.end, text_of(l->c, an->text));
+      if (an->kind != OZNI_N_Name || !known(l, written)) {
+        add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, an->span.start, an->span.end, written);
         continue;
       }
       note e = {file, pn->span.start, pn->span.end, (uint8_t)level, an->text, node, false, false};
@@ -213,7 +221,7 @@ bool ozni_apply_levels(ozni_project *pr) {
   levels l = {pr, pr->c, nullptr, nullptr, nullptr};
   l.groups = ozni_table_new(pr->c->arena, sizeof(member));
   l.notes = ozni_table_new(pr->c->arena, sizeof(note));
-  l.checks = ozni_table_new(pr->c->arena, sizeof(ozni_index));
+  l.checks = ozni_table_new(pr->c->arena, sizeof(check));
   if (l.groups == nullptr || l.notes == nullptr || l.checks == nullptr) {
     return false;
   }
@@ -223,6 +231,12 @@ bool ozni_apply_levels(ozni_project *pr) {
     const ozni_module *m = ozni_project_module(pr, mi);
     if (!m->is_std) {
       collect_notes(&l, m->file, m->root, 0);
+    }
+  }
+  for (ozni_index k = 0; k < ozni_table_count(l.groups); k++) {
+    const member *e = ozni_table_get(l.groups, k);
+    if (e->checked && !known(&l, text_of(pr->c, e->name))) {
+      add_diag(&l, OZNI_D_NAM_unknownDiagnostic, e->at.file, e->at.start, e->at.end, text_of(pr->c, e->name));
     }
   }
   const ozni_settings *set = &pr->c->set;
