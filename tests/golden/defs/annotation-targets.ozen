@@ -1,0 +1,66 @@
+// args: check
+source kitchenNotes {
+  kind: primary
+  title: "Notes taken in the kitchen"
+}
+ingredient Taro : Vegetable {
+  axes: doneness
+  props {
+    density: 0.9..1.1 g/ml @source(kitchenNotes)
+  }
+}
+unit cup : Volume = 200 ml @deprecated @allow(deprecated)
+unit ladle : Volume = 90 ml @source(kitchenNotes) @fixed
+enum Glaze { sticky, glossy } @deprecated
+type Trip {
+  nights: Count = 1 @needs(kitchen)
+}
+property whileHot = serveWithin(0..5 min) @source(kitchenNotes)
+rule afterSap after Staining: wash @fixed
+rule afterGlaze after Sticky: wash @unattended
+action steam(x: Food, time: Time) -> x<doneness: done> @unattended @source(kitchenNotes) {
+  uses HeatSource<stovetop>, Pot
+  takes time
+}
+action settle(x: Food) -> x {
+  variant covered {
+    uses Pot
+    takes 5 min
+  } @unattended @source(kitchenNotes)
+  variant open {
+    uses hands
+    takes 1..2 min @unattended @source(kitchenNotes)
+  }
+}
+recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
+  ingredients {
+    taro: Taro 300 g @group(prep) @source(kitchenNotes)
+    water: Water 200 ml @warn(unusedValue)
+  }
+  let steamed = steam(taro, 15 min) @group(prep) @useWithin(10 min) @newVessel @source(kitchenNotes)
+  let soup = simmer([steamed, water], 5 min) @sameVessel
+  let ice = buy VanillaIce 100 g
+  let cream = buy Cream 50 ml
+  let dressed = assemble { soup @serveWithin(5 min), ice @frozen, cream @chilled }
+  settle(buy Water 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unusedValue)
+  serve main {
+    plate perPerson on Bowl { dressed @keepWarm(on: Stove, max: 30 min) } @chilled @source(kitchenNotes) @deny(deprecated)
+  }
+}
+recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWarm(on: Stove, max: 30 min) {
+  ingredients {
+    taro: Taro 300 g @sameVessel @chilled
+    water: Water 200 ml
+  }
+  let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
+  let hot = steam(water, 1 min) @keepWarm(on: Stove, max: 30 min)
+  let both = combine([steamed, hot])
+  serve main {
+    plate perPerson on Bowl { both } @vessel(Bowl) @group(prep) @useWithin(5 min) @frozen
+  }
+}
+recipe plainWater {
+  ingredients {
+    water: Water 200 ml @expect(unusedValue)
+  }
+}

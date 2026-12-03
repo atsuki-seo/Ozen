@@ -1,0 +1,4 @@
+error TYP017 annotationTarget annotation-two-timings.ozen:9:52-9:71 args=["serveWithin"]: annotation target
+error TYP017 annotationTarget annotation-two-timings.ozen:10:50-10:57 args=["frozen"]: annotation target
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,16 @@
+error TYP017 annotationTarget annotation-targets.ozen:13:29-13:50 args=["source"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:13:51-13:57 args=["fixed"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:14:31-14:42 args=["deprecated"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:20:36-20:47 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:50:46-50:61 args=["needs"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:50:62-50:72 args=["newVessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:52:22-52:33 args=["sameVessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:52:34-52:42 args=["chilled"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:55:37-55:56 args=["serveWithin"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:55:57-55:64 args=["frozen"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:56:33-56:66 args=["keepWarm"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:59:38-59:51 args=["vessel"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:59:52-59:64 args=["group"]: annotation target
+error TYP017 annotationTarget annotation-targets.ozen:59:65-59:82 args=["useWithin"]: annotation target
+result error errors=14 warnings=0 infos=0
+exit 1

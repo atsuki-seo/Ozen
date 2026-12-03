@@ -1,0 +1,7 @@
+// args: check
+recipe soup(servings: Count = 2) @info {
+  ingredients {
+    water: Water 400 ml @info(unusedValue)
+  }
+  let boiled = boil(water, 5 min)
+}

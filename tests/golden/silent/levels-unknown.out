@@ -1,0 +1,6 @@
+error NAM017 unknownDiagnostic levels-unknown.ozen:1:1-1:1 args=["QQQ"]: unknown diagnostic
+error NAM017 unknownDiagnostic levels-unknown.ozen:2:20-2:23 args=["XYZ"]: unknown diagnostic
+error NAM012 arity levels-unknown.ozen:2:25-2:33 args=["allow", "name"]: arity
+error NAM017 unknownDiagnostic levels-unknown.ozen:4:25-4:28 args=["QQQ"]: unknown diagnostic
+result error errors=4 warnings=0 infos=0
+exit 1

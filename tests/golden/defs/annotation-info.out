@@ -1,0 +1,4 @@
+error NAM022 unknownAnnotation annotation-info.ozen:2:34-2:39 args=["info"]: unknown annotation
+error NAM022 unknownAnnotation annotation-info.ozen:4:25-4:43 args=["info"]: unknown annotation
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,9 @@
+error NAM001 undefined annotation-args.ozen:4:23-4:34 args=["nosuchNotes"]: undefined
+error TYP001 dimension annotation-args.ozen:11:41-11:45 args=["Mass", "Time"]: dimension
+error NAM012 arity annotation-args.ozen:12:35-12:45 args=["useWithin", "time"]: arity
+error NAM013 unknownArgument annotation-args.ozen:15:61-15:74 args=["keepWarm", "until"]: unknown argument
+error TYP001 dimension annotation-args.ozen:15:91-15:95 args=["Volume", "Time"]: dimension
+error NAM012 arity annotation-args.ozen:24:42-24:64 args=["keepWarm", "on"]: arity
+error TYP001 dimension annotation-args.ozen:33:70-33:74 args=["Mass", "Time"]: dimension
+result error errors=7 warnings=0 infos=0
+exit 1

@@ -1,0 +1,10 @@
+// args: check
+recipe soup(servings: Count = 2) {
+  ingredients {
+    water: Water 400 ml
+  }
+  let boiled = boil(water, 5 min)
+  serve main {
+    plate perPerson on SoupBowl { boiled } @serveWithin(60 g)
+  }
+}

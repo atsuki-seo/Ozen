@@ -1,0 +1,5 @@
+error NAM022 unknownAnnotation annotation-typo.ozen:4:15-4:25 args=["unatended"]: unknown annotation
+error NAM022 unknownAnnotation annotation-typo.ozen:6:34-6:50 args=["vesel"]: unknown annotation
+error NAM022 unknownAnnotation annotation-typo.ozen:10:30-10:46 args=["useWithn"]: unknown annotation
+result error errors=3 warnings=0 infos=0
+exit 1

@@ -1,0 +1,12 @@
+// args: check
+property whileHot = serveWithin(0..5 min)
+recipe salad(servings: Count = 2) {
+  ingredients {
+    water: Water 400 ml
+    juice: Water 100 ml
+  }
+  serve main {
+    plate perPerson on SoupBowl { water } @chilled @serveWithin(5 min)
+    plate perPerson on Glass { juice } @whileHot @frozen
+  }
+}

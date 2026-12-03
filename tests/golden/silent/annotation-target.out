@@ -1,0 +1,4 @@
+error TYP017 annotationTarget annotation-target.ozen:6:35-6:48 args=["vessel"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:7:35-7:46 args=["unattended"]: annotation target
+result error errors=2 warnings=0 infos=0
+exit 1
