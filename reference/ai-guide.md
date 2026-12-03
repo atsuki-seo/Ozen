@@ -230,6 +230,7 @@ recipe salad(servings: 2) {
 | NAM022 | `unknownAnnotation` | @<arg1> is neither a built-in annotation nor a definition |
 | REC007 | `uncoveredLine` | <arg1> line <arg2> is neither referred to nor declared with @notRecorded |
 | SYN018 | `removedSyntax` | <arg1> is no longer part of the language; use <arg2> instead |
+| NAM023 | `unknownField` | <arg2> is not a field or a section of <arg1> |
 | NAM024 | `reservedName` | <arg1> is a name that the compiler knows, so a definition outside std cannot take it; choose another name |
 | TYP028 | `effectForm` | <arg2> cannot be written in the output of <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments |
 | TYP029 | `declarationKind` | <arg1> (<arg3>) cannot be written here; this position takes: <arg2> |

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 131 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 132 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -766,6 +766,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: SYN
 - Severity: error
 - Message: <arg1> is no longer part of the language; use <arg2> instead
+
+## NAM023 `unknownField`
+
+- Category: NAM
+- Severity: error
+- Message: <arg2> is not a field or a section of <arg1>
 
 ## NAM024 `reservedName`
 
