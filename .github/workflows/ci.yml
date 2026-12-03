@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 name: ci
 
+# A push runs only the linux job. The other jobs run when the workflow is started by hand
+# (gh workflow run ci.yml), at a plan's phase gate or before a release.
 on:
   push:
     branches: [main]
@@ -22,6 +24,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install the pinned clang (Swift toolchain) and CMake
         run: |
           swift=6.2.3
@@ -31,15 +35,36 @@ jobs:
           want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
           pipx install "cmake==$want"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
         run: |
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
 
-      - name: Build the four configurations and run the tests
-        run: bash scripts/goals.sh G-CORE-BUILD G-CORE-UNIT G-CORE-GOLDEN G-CORE-OOM G-CLI-TESTS G-PLAT-LINUX
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job linux
 
+      - name: Run the self-tests of this job
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-selftests.sh --job linux
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-linux
+          path: out/goals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,6 +72,7 @@ jobs:
           path: out/tools
 
   fuzz:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -83,6 +109,7 @@ jobs:
           path: out/tools
 
   wasm:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -104,17 +131,38 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
       - name: Record the tool versions
         run: |
           mkdir -p out/tools
-          bash scripts/check-tools.sh --print | grep -E '^(emcc|node|cmake) ' | tee out/tools/tools.txt
+          bash scripts/check-tools.sh --print | grep -E '^(node|cmake) ' | tee out/tools/tools.txt
+          source "$EMSDK/emsdk_env.sh" > /dev/null 2>&1
+          echo "emcc $(emcc --version | sed -nE '1s/.*\) ([0-9][0-9.]*) .*/\1/p')" | tee -a out/tools/tools.txt
 
-      - name: Build the native and WebAssembly cores and compare them
+      - name: Build the native and WebAssembly cores and the sample results
         run: |
           bash scripts/build-core.sh --only core-gcc-release
           bash scripts/build-wasm.sh
-          bash scripts/goals.sh G-PLAT-WASM
+          python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples
 
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job wasm
+
+      - name: Run the self-tests of this job
+        if: ${{ !cancelled() }}
+        run: bash scripts/check-selftests.sh --job wasm
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-wasm
+          path: out/goals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -122,6 +170,7 @@ jobs:
           path: out/tools
 
   ios:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -250,6 +299,7 @@ jobs:
           path: out/tools
 
   android:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -372,4 +422,52 @@ jobs:
         if: always()
         with:
           name: tools-android
+          path: out/tools
+
+  history:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install the pinned CMake
+        run: |
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|cmake|node|python3) ' | tee out/tools/tools.txt
+
+      - name: Run the goals of this job (ci/goals.txt)
+        run: |
+          bash scripts/build-core.sh --only core-gcc-release
+          bash scripts/goals.sh --job history
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-history
+          path: out/goals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-history
           path: out/tools
