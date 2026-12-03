@@ -6,4 +6,6 @@ File state-has.ozen
           Alt
             StateArg prep has
               Name washed
+    Takes
+      Quantity 0 s
 exit 0

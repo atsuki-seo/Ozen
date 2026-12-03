@@ -11,6 +11,6 @@ File continuation-decl.ozen
     Annotation deprecated
     Uses
       TypeRef hands
-      For
-        Quantity 1 min
+    Takes
+      Quantity 1 min
 exit 0

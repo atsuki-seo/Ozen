@@ -12,4 +12,6 @@ File state-compare.ozen
           Alt
             StateArg browning <=
               Name light
+    Takes
+      Quantity 0 s
 exit 0

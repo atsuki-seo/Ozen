@@ -1,3 +1,4 @@
+tests/golden/actions/error-in-unused-variant.out input-changed
 tests/golden/actions/no-overload.out input-changed
 tests/golden/actions/requires-auto.out input-changed
 tests/golden/api/diag-json-fields.out input-changed
@@ -8,9 +9,11 @@ tests/golden/api/signatures-json.out syntax-dump
 tests/golden/api/text-material.out input-changed
 tests/golden/bounds/exclusive-range-lower.out input-changed
 tests/golden/bounds/exclusive-space.out input-changed
+tests/golden/bundle/global-effects/expected.out input-changed
 tests/golden/cleanup/none.out input-changed
 tests/golden/decl/action.out input-changed
 tests/golden/decl/local.out syntax-dump
+tests/golden/decl/module.out syntax-dump
 tests/golden/decl/recipe.out input-changed
 tests/golden/decl/rule.out input-changed
 tests/golden/kitchen/requires-unmet.out input-changed
@@ -26,6 +29,8 @@ tests/golden/record/unstated-place.out input-changed
 tests/golden/state/axis-contradiction.out input-changed
 tests/golden/typeargs/alternatives.out syntax-dump
 tests/golden/typeargs/state-compare.out syntax-dump
+tests/golden/typeargs/state-exact.out syntax-dump
+tests/golden/typeargs/state-has.out syntax-dump
 tests/golden/wash/compat-rules.out input-changed
 tests/golden/wash/hazard-not-relaxed.out input-changed
 tests/golden/wash/no-drying.out input-changed

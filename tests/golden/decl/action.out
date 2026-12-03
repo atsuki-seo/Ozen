@@ -24,8 +24,8 @@ File action.ozen
     Uses
       TypeRef hands
       TypeRef CuttingSurface
-      For
-        Quantity 1..3 min
+    Takes
+      Quantity 1..3 min
     Field leaves
       On
         Name x
@@ -62,8 +62,8 @@ File action.ozen
     Variant cooker
       Uses
         TypeRef RiceCooking
-        For
-          Quantity 42..54 min
+      Takes
+        Quantity 42..54 min
         Annotation unattended
     Variant pot
       Uses
@@ -73,13 +73,13 @@ File action.ozen
             Alt
               BareArg stovetop
         TypeRef Pot
-        For
-          Quantity 25..35 min
+      Takes
+        Quantity 25..35 min
   Extend cookRice
     Variant autoCooker
       Uses
         TypeRef AutoCooking
-        For
-          Quantity 50 min
+      Takes
+        Quantity 50 min
         Annotation unattended
 exit 0

@@ -8,7 +8,7 @@ module book.pantry.ovens {
 // An oven warms naan too.
 extend action warm {
   variant oven {
-    uses HeatSource<oven> for 5..8 min
+    uses HeatSource<oven>; takes 5..8 min
   }
 }
 }

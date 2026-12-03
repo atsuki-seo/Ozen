@@ -8,6 +8,8 @@ File local.ozen
               BareArg Meat
       Output
         TypeRef x
+      Takes
+        Quantity 0 s
   Local
     Unit pinch
       TypeRef Mass

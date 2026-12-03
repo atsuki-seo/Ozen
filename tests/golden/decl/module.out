@@ -12,4 +12,6 @@ File module.ozen
       Action tasteBase
         Param x
           TypeRef Curry
+        Takes
+          Quantity 0 s
 exit 0

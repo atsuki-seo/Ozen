@@ -10,4 +10,6 @@ File alternatives.ozen
             BareArg SkinEdible
             StateArg shape :
               Name whole
+    Takes
+      Quantity 0 s
 exit 0
