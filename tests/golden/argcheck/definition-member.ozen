@@ -1,0 +1,7 @@
+// args: check
+import std.units.jp
+import std.units.jp as japan
+recipe gohan {
+  let jpCup = jp.cup
+  let japanCup = japan.cup
+}

@@ -1,0 +1,11 @@
+error TYP015 type builtin-forms.ozen:7:22-7:25 args=["Food", "Quantity"]: type
+error TYP015 type builtin-forms.ozen:8:29-8:35 args=["Quantity", "Food"]: type
+error TYP015 type builtin-forms.ozen:11:18-11:21 args=["Food", "Quantity"]: type
+error TYP015 type builtin-forms.ozen:12:19-12:24 args=["Food", "Quantity"]: type
+error NAM012 arity builtin-forms.ozen:18:11-18:17 args=["ceil"]: arity
+error NAM012 arity builtin-forms.ozen:19:24-19:25 args=["len"]: arity
+error NAM012 arity builtin-forms.ozen:20:11-20:19 args=["min"]: arity
+error NAM013 unknownArgument builtin-forms.ozen:21:16-21:22 args=["ceil", "x"]: unknown argument
+error TYP001 dimension builtin-forms.ozen:22:20-22:25 args=["Time", "Mass"]: dimension
+result error errors=9 warnings=0 infos=0
+exit 1

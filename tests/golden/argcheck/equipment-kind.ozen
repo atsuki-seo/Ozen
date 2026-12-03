@@ -1,0 +1,13 @@
+// args: check
+action scour(p: Pot, t: Tool) {
+  uses hands
+  takes 1 min
+}
+recipe wrong {
+  scour(Bowl, Vegetable)
+  scour(Knife, Stove)
+}
+recipe right {
+  scour(Pot, Knife)
+  scour(Pot, Pot)
+}
