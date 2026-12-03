@@ -1,0 +1,17 @@
+// args: check
+action gather(xs: [Food]) -> Mixture {
+  structural: true
+  combine: true
+}
+action washTwice(x: Food) -> x {
+  steps {
+    let once = x |> wash
+    once |> wash
+  }
+}
+recipe r {
+  ingredients {
+    rice: 300 g
+  }
+  let w = rice |> washTwice
+}

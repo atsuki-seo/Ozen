@@ -1,0 +1,6 @@
+schedule r level=2 cooks=1
+  0..600 (600) %2 cook/pot by cook1 [stove#1, pot#1]
+  total 600
+info SCH003 variantChosen takes-variant.ozen:24:11-24:23 args=["cook", "pot", "oven", "unavailable"]: variant chosen
+result ok errors=0 warnings=0 infos=1
+exit 0

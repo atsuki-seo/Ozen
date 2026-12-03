@@ -1,0 +1,14 @@
+// args: debug schedule --options today
+action mark(x: Food) -> x {
+  uses hands
+  takes 0 s
+}
+recipe r {
+  ingredients {
+    rice: 300 g
+  }
+  let m = rice |> mark
+}
+kitchen today : Options {
+  cooks: 1
+}
