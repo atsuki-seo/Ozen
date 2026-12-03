@@ -1,0 +1,5 @@
+info NAM006 localOverride other-name-override.ozen:2:1-4:2 args=["Onion", "std.prelude"]: local override
+info NAM006 localOverride other-name-override.ozen:5:1-8:2 args=["peel", "std.prelude"]: local override
+info NAM006 localOverride other-name-override.ozen:9:1-9:12 args=["Fatty", "std.prelude"]: local override
+result ok errors=0 warnings=0 infos=3
+exit 0

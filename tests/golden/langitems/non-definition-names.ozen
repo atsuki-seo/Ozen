@@ -1,0 +1,27 @@
+// args: check --kitchen home
+action rinseOff(plate: Food, hands: Time = 1 min) -> plate {
+  uses Sink
+  takes hands
+}
+extend action layer {
+  variant spoon {
+    uses hands; takes 1 min
+  }
+}
+property strict = diagnostics(leftoverPart)
+enum Finish { done, wash, none }
+kitchen home {
+  places {
+    sink: Sink
+  }
+  tableware {
+    plate: FlatPlate
+  }
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let combine = onion |> peel
+  let done = combine |> rinseOff
+}
