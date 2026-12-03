@@ -36,5 +36,5 @@ rules:
     cases: [{when: sameTool, level: none}]
   afterSticky: {after: Sticky, level: soakThenWash}
   afterBurnt: {after: Burnt, level: soakThenWash}
-  afterStaining: {after: Staining, level: none}
+  afterStaining: {after: Staining, level: none, info: true}
   afterLight: {after: Light, level: none}
