@@ -1466,6 +1466,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 - `G-RF-SEPARATION` leaves out the mixture work (2026-12-01, chosen by the user): two commits of that work, `3047e83` and `f7be859`, changed golden expectations in the same commits as `core/src/sema.c`, so the goal failed with "2 mixed". They were already pushed, so the history stays as it is. The goal now leaves out `MIX=mixture-start..mixture-end`, as `G-RC-SCOPE` of the record plan does, through a fourth argument of `scripts/check-commit-separation.sh`. Commits after `mixture-end` are checked as before. The record plan's §9 has the details of the mixture work
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RF-PLAN-TESTS` runs in the CI job `linux`. `G-RF-EQUIVALENCE` and `G-RF-SAMPLES-SAME` compare fixed tags, so they run only in the CI job `history`, which is started by hand.
 
 ## 10. Risks
 

@@ -1437,6 +1437,7 @@ Claude covers the machine-checked goals. The user checks these:
 - Optional check by hand after P4: run the trial records (outside the repository) with `--record` and compare the counts of diagnostics with the trial's comment marks
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RC-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, which still runs every self-test.
 
 ## 10. Risks
 

@@ -1272,6 +1272,7 @@ Claude covers the machine-checked goals. The user checks these:
 - `G-DS-TRANSLATION` reads `ds-end` (2026-12-01): it compared `ds-start` with the working tree, so later edits to the translated files failed it: the mixture work added inline code to `docs/concept.md` (§8, §12, §19), and the record plan's change to `G-RF-SEPARATION` added `MIX` to `plans/ozen-syntax-refresh.md`. `scripts/check-translation.py` gained `--head REV`, which reads the translated files at `REV` (two new self-test cases), and the goal now compares `ds-start` with `ds-end`, as `plans/ozen-record-checks.md` §9 says for these goals
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-DS-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, and its `grep` accepts a CI job between the script and its test (`scripts/bump-version.sh @linux ...`, `scripts/make-release.sh @wasm ...`). `G-DS-INIT`, `G-DS-VERSION` (linux) and `G-DS-RELEASE-LOCAL` (wasm) run in CI, and `G-DS-TOOLCHAIN` reads `G-REPO-TOOLS` from CI.
 
 ## 10. Risks
 
