@@ -59,11 +59,13 @@ for _ in $(seq 50); do
   curl -s -o /dev/null "http://127.0.0.1:$port/worker-test.html" && break
   sleep 0.1
 done
+command -v google-chrome >/dev/null || echo "google-chrome not found" >&2
 setsid google-chrome --headless=new --disable-gpu --no-first-run --no-default-browser-check \
   --user-data-dir="$work/profile" "http://127.0.0.1:$port/worker-test.html" >/dev/null 2>&1 &
 chrome=$!
 for _ in $(seq 600); do
   [ -s "$work/worker.json" ] && break
+  kill -0 "$chrome" 2>/dev/null || break
   sleep 0.1
 done
 python3 -B - "$work" "${#inputs[@]}" <<'PY'
