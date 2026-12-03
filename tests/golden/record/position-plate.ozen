@@ -10,7 +10,7 @@ recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingr
   let torn = tear(lettuce) @source(step: 1)
   let sliced = cut(tomato, slice, size: 5 mm) @source(step: 2)
   serve meal {
-    plate main { torn }
-    plate side { sliced } @source(step: 3)
+    plate perPerson { torn }
+    plate perPerson { sliced } @source(step: 3)
   }
 }

@@ -4,6 +4,6 @@ recipe riceBall(servings: 1) {
   let cooked = boil(wash(rice), 10 min)
   let seasoned = mix([cooked, buy Salt 1 g])
   serve meal {
-    plate main { seasoned, buy Wakame 2 g }
+    plate perPerson { seasoned, buy Wakame 2 g }
   }
 }

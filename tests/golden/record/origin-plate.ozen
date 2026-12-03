@@ -3,6 +3,6 @@ recipe salad(servings: 1) {
   ingredients { lettuce: 1 pcs }
   let torn = tear(lettuce)
   serve meal {
-    plate main { torn }
+    plate perPerson { torn }
   }
 }

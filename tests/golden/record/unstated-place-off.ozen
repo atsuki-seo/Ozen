@@ -22,7 +22,7 @@ recipe dinner(servings: 2) {
   repeat [unstated] { let warmed = warmFor(oil, 1 min) }
   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
   serve meal {
-    plate main { [unstated] }
+    plate perPerson { [unstated] }
   }
 }
 recipe side(servings: 1, size: [unstated]) {

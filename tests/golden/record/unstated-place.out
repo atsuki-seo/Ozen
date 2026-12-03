@@ -7,7 +7,6 @@ error REC004 positionMissing unstated-place.ozen:13:5-13:17 args=["onion"]: posi
 warning LIN005 unusedValue unstated-place.ozen:14:5-14:8 args=["oil", "Oil"]: unused value
 error REC004 positionMissing unstated-place.ozen:14:5-14:36 args=["oil"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:14:14-14:24: unstated place
-warning LIN005 unusedValue unstated-place.ozen:15:5-15:10 args=["water", "Water"]: unused value
 error REC004 positionMissing unstated-place.ozen:15:5-15:15 args=["water"]: position missing
 error REC004 positionMissing unstated-place.ozen:17:3-17:62 args=["crack"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:17:7-17:14 args=["cracked", "Egg<doneness: done, shape: cracked>"]: unused value
@@ -23,8 +22,8 @@ error TYP024 unstatedPlace unstated-place.ozen:22:10-22:20: unstated place
 error REC004 positionMissing unstated-place.ozen:23:3-23:63 args=["peel"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:23:7-23:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:23:52-23:62: unstated place
-error REC004 positionMissing unstated-place.ozen:25:5-25:30 args=["plate"]: position missing
-error TYP024 unstatedPlace unstated-place.ozen:25:18-25:28: unstated place
+error REC004 positionMissing unstated-place.ozen:25:5-25:35 args=["plate"]: position missing
+error TYP024 unstatedPlace unstated-place.ozen:25:23-25:33: unstated place
 error REC004 positionMissing unstated-place.ozen:28:8-28:12 args=["servings"]: position missing
 error REC005 sourceMissing unstated-place.ozen:28:8-28:12 args=["side"]: source missing
 error TYP024 unstatedPlace unstated-place.ozen:28:32-28:42: unstated place
@@ -32,5 +31,5 @@ error REC004 positionMissing unstated-place.ozen:29:17-29:28 args=["rice"]: posi
 error REC004 positionMissing unstated-place.ozen:30:3-30:40 args=["wash"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:33:32-33:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:36:10-36:20: unstated place
-result error errors=29 warnings=5 infos=0
+result error errors=29 warnings=4 infos=0
 exit 1

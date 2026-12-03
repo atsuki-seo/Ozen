@@ -2,7 +2,7 @@ import std.units.jp
 import std.units.us.{cup}
 import std.units.jp as japan
 recipe gohan {
-  let jpCup = jp.cup
-  let usCup = cup
-  let japanCup = japan.cup
+  let jpCup = 1 jp.cup
+  let usCup = 1 cup
+  let japanCup = 1 japan.cup
 }

@@ -6,6 +6,6 @@ recipe salad(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingr
   ingredients { lettuce: 1 pcs @source(ingredient: 1) }
   let torn = tear(lettuce) @source(step: 1)
   serve meal {
-    plate main { torn } @source(step: 2)
+    plate perPerson { torn } @source(step: 2)
   }
 }

@@ -25,11 +25,14 @@ tests/golden/kitchen/unknown-field.out input-changed
 tests/golden/names/duplicate-definition.out input-changed
 tests/golden/pipe/ast-rules.out syntax-dump
 tests/golden/pipe/unattended.out new-diagnostic
+tests/golden/record/buy-inline.out input-changed
 tests/golden/record/continuation-decl.out syntax-dump
 tests/golden/record/continuation.out input-changed
 tests/golden/record/marks-wrong-place.out input-changed
 tests/golden/record/origin-argument.out input-changed
+tests/golden/record/origin-plate.out input-changed
 tests/golden/record/position-nested-blocks.out input-changed
+tests/golden/record/position-plate.out input-changed
 tests/golden/record/switch-off-marked.out new-diagnostic
 tests/golden/record/unstated-ast.out syntax-dump
 tests/golden/record/unstated-place-off.out input-changed
