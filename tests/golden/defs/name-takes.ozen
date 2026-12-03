@@ -1,0 +1,17 @@
+// args: check
+action grind(x: Food) -> x {
+  uses hands
+  takes grindTime
+}
+action press(x: Food, minutes: Time) -> x {
+  variant byHand {
+    uses hands
+    takes minutes + pressTime
+  }
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

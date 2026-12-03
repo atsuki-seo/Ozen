@@ -1,0 +1,8 @@
+// args: check
+rule afterSooty after Sooty: wash
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

@@ -1,0 +1,11 @@
+// args: check
+action grind(x: Shallot, how: Fineness, to: Mortar) -> x {
+  uses hands
+  takes 2 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

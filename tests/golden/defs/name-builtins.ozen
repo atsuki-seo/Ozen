@@ -1,0 +1,56 @@
+// args: check --kitchen home --options today
+ingredient Chestnut : Vegetable {
+  axes: doneness, shape
+  props {
+    refuse: fct(mextFct2023, food: "05010", field: refuse)
+    heating {
+      simmer {
+        done: 20..30 min
+      }
+    }
+  }
+}
+action steep(x: Food, wait: Time) -> x {
+  uses Container<capacity >= volume(x) * 1.2>
+  takes max(wait, 2 min) + min(wait, 5 min)
+}
+action stew(x: Food) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes heating(x, simmer, 2)
+}
+action halve(x: Food) -> x {
+  steps {
+    let (half, rest) = split(x, 100 g)
+    half
+  }
+}
+property soon = serveWithin(5 min)
+property keptWarm = keepWarm(on: Stove, max: 30 min)
+property cold = chilled
+property icy = frozen
+property inBowl = vessel(Bowl)
+property bowls = vesselOrder(Bowl, Donburi)
+property careful = diagnostics(vagueAmount)
+type PartyOptions : Options {
+  check SCH901 tooManyCooks: cooks <= kitchen.floor.capacity else warn
+  check SCH902 noOven: kitchen.has(Oven) else warn
+  check SCH903 crowded: ceil(servings / 2) <= floor(cooks * 4) else warn
+  check SCH904 manyDiners: len(diners) <= max(servings, 1) else warn
+}
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+  }
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
+options today {
+  cooks: 1
+}

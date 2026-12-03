@@ -1,0 +1,4 @@
+error NAM001 undefined name-value-param.ozen:2:36-2:41 args=["Syrup"]: undefined
+error NAM001 undefined name-value-param.ozen:2:50-2:59 args=["Thickness"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

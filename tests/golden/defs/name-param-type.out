@@ -1,0 +1,5 @@
+error NAM001 undefined name-param-type.ozen:2:17-2:24 args=["Shallot"]: undefined
+error NAM001 undefined name-param-type.ozen:2:31-2:39 args=["Fineness"]: undefined
+error NAM001 undefined name-param-type.ozen:2:45-2:51 args=["Mortar"]: undefined
+result error errors=3 warnings=0 infos=0
+exit 1

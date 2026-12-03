@@ -1,0 +1,13 @@
+// args: check
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
+menu lunch {
+  let made = make salad
+  serve main {
+    plate shared on Charger { made }
+  }
+}

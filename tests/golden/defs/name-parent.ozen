@@ -1,0 +1,14 @@
+// args: check
+ingredient Shallot : Vegetable, Bulbous {
+  axes: shape
+}
+trait Crisp : Texture
+kind Wok : Pot, Cookware
+vessel Tray : Vessel, Flatware
+dirt soot : Residue
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

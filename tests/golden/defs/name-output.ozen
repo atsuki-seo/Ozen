@@ -1,0 +1,15 @@
+// args: check
+action grind(x: Food) -> y {
+  uses hands
+  takes 2 min
+}
+action churn(x: Food) -> Butter {
+  uses hands
+  takes 5 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

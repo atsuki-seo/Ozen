@@ -1,0 +1,4 @@
+error NAM001 undefined name-takes.ozen:4:9-4:18 args=["grindTime"]: undefined
+error NAM001 undefined name-takes.ozen:9:21-9:30 args=["pressTime"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

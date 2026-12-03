@@ -1,0 +1,12 @@
+// args: check
+axis glaze : { plain, coated(with: Syrup, depth: Thickness) }
+action coat(x: Food) -> x<glaze: coated> {
+  uses hands
+  takes 1 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
