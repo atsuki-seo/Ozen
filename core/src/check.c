@@ -46,15 +46,19 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
     ozni_field_lines(&b);
     return ozni_buf_finish(&b);
   }
+  size_t given = mode == OZNI_MODE_STD_CHECK ? 0 : n;
   ozni_ctx c;
-  if (!ozni_ctx_init(&c, a, lim, srcs, n)) {
+  if (!ozni_ctx_init(&c, a, lim, srcs, given)) {
     return nullptr;
   }
   if (set != nullptr) {
     c.set = *set;
   }
   ozni_project pr;
-  bool loaded = ozni_project_load(&c, srcs, n, &pr);
+  bool loaded = ozni_project_load(&c, srcs, given, &pr);
+  if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && mode == OZNI_MODE_STD_CHECK) {
+    ozni_defcheck(&pr, true);
+  }
   bool steps = mode == OZNI_MODE_STEPS || mode == OZNI_MODE_REQUIRES || mode == OZNI_MODE_IR ||
                mode == OZNI_MODE_SCHEDULE || mode == OZNI_MODE_RECORD;
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && (mode == OZNI_MODE_CHECK || steps)) {

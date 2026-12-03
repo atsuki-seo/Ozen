@@ -418,6 +418,8 @@ typedef enum field_sort : uint8_t {
   FIELD_SECTION,
   FIELD_PARTS,
   FIELD_HEATING,
+  FIELD_ENTRIES,
+  FIELD_FACTORS,
   FIELD_LINE,
   FIELD_OTHER
 } field_sort;
@@ -684,7 +686,8 @@ static void members(checker *k, ozni_index holder, const char *owner, const decl
     ozni_str name = line != nullptr ? word(line) : text(k, n->text);
     const field_row *row = n->kind == OZNI_N_Marker ? nullptr : row_of(owner, name, line != nullptr);
     field_sort sort = row != nullptr ? row->sort : FIELD_OTHER;
-    bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING;
+    bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES ||
+                 sort == FIELD_FACTORS;
     if (row == nullptr && n->kind == OZNI_N_Field && keys != nullptr && axis_has(k, *keys, n->text)) {
       field_value(k, FIELD_QUANTITY, LANG(Time), c);
     } else if (row == nullptr) {
@@ -973,18 +976,18 @@ static void property(checker *k, ozni_index decl) {
 
 // A kitchen or options chosen by name reach the API as one more source that holds a copy of the declaration
 // without the imports of its file, so the copy is left to the check of the original.
-static bool copied(const checker *k, ozni_index decl) {
-  const ozni_settings *set = &k->pr->c->set;
-  const char *path = k->pr->c->srcs[k->file].path;
+bool ozni_config_copied(const ozni_project *pr, ozni_index file, ozni_index decl) {
+  const ozni_settings *set = &pr->c->set;
+  const char *path = pr->c->srcs[file].path;
   bool kitchen = set->kitchen != nullptr && set->kitchen[0] == '<' && ozni_strcmp(set->kitchen, path) == 0;
   bool options = set->options != nullptr && set->options[0] == '<' && ozni_strcmp(set->options, path) == 0;
-  for (ozni_index mi = 0; (kitchen || options) && mi < ozni_table_count(k->pr->modules); mi++) {
-    const ozni_module *m = ozni_project_module(k->pr, mi);
-    for (ozni_index d = 0; !m->is_std && m->file != k->file && d < ozni_table_count(m->defs); d++) {
-      const ozni_def *def = ozni_table_get(m->defs, d);
-      if (def->name == own(k, decl)->text &&
-          ozni_config_decl(k->pr->c, &k->pr->asts[m->file], def->node, kitchen ? OZNI_N_Kitchen : OZNI_N_Options) !=
-              0) {
+  for (ozni_index mi = 0; (kitchen || options) && mi < ozni_table_count(pr->modules); mi++) {
+    const ozni_module *m = ozni_project_module(pr, mi);
+    bool other = !m->is_std && m->file != file;
+    for (ozni_index d = other ? ozni_project_node(pr, m->file, m->root)->first : 0; d != 0;
+         d = ozni_project_node(pr, m->file, d)->next) {
+      if (ozni_project_node(pr, m->file, d)->text == ozni_project_node(pr, file, decl)->text &&
+          ozni_config_decl(pr->c, &pr->asts[m->file], d, kitchen ? OZNI_N_Kitchen : OZNI_N_Options) != 0) {
         return true;
       }
     }
@@ -992,24 +995,120 @@ static bool copied(const checker *k, ozni_index decl) {
   return false;
 }
 
+static bool copied(const checker *k, ozni_index decl) { return ozni_config_copied(k->pr, k->file, decl); }
+
+static bool descends(const checker *k, decl_ref type, const char *root, uint32_t depth) {
+  for (ozni_index c = depth < 32 ? nd(k, type.file, type.node)->first : 0; c != 0; c = nd(k, type.file, c)->next) {
+    const ozni_node *cn = nd(k, type.file, c);
+    decl_ref parent;
+    if (cn->kind == OZNI_N_TypeRef &&
+        (is(text(k, cn->text), root) ||
+         (find_decl(k, type.mod, cn->text, &parent) && nd(k, parent.file, parent.node)->kind == OZNI_N_Type &&
+          descends(k, parent, root, depth + 1)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static const field_row *kitchen_section(const checker *k, ozni_index at) {
+  return own(k, at)->kind == OZNI_N_Section ? row_of("kitchen", text(k, own(k, at)->text), false) : nullptr;
+}
+
+static bool entered(const checker *k, ozni_index decl, ozni_index entry) {
+  for (ozni_index s = own(k, decl)->first; s != 0; s = own(k, s)->next) {
+    const field_row *row = kitchen_section(k, s);
+    for (ozni_index f = row != nullptr && row->sort == FIELD_ENTRIES ? own(k, s)->first : 0; f != 0;
+         f = own(k, f)->next) {
+      if (f == entry) {
+        return false;
+      }
+      if (own(k, f)->kind == OZNI_N_Field && own(k, f)->text == own(k, entry)->text) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+static void misplaced(checker *k, const char *want, const ozni_node *at) {
+  ozni_str args[2] = {word(want), word(at->kind == OZNI_N_Section ? "Section" : "Name")};
+  report_at(k, OZNI_D_TYP_type, at->span.start, at->span.start + text(k, at->text).len, args, 2);
+}
+
+static void entries(checker *k, ozni_index decl, ozni_index section, ozni_ref_place place) {
+  for (ozni_index f = own(k, section)->first; f != 0; f = own(k, f)->next) {
+    const ozni_node *n = own(k, f);
+    ozni_str name = text(k, n->text);
+    if (n->kind == OZNI_N_Marker || n->kind == OZNI_N_Section) {
+      misplaced(k, "Entry", n);
+    }
+    if (n->kind != OZNI_N_Field) {
+      continue;
+    }
+    if (entered(k, decl, f)) {
+      report_at(k, OZNI_D_NAM_duplicateDefinition, n->span.start, n->span.start + name.len, &name, 1);
+    }
+    const ozni_node *v = n->first != 0 ? own(k, n->first) : nullptr;
+    if (v != nullptr && v->kind == OZNI_N_Construct) {
+      (void)ozni_resolve_name(&k->r, v->text, v->span.start, v->span.start + text(k, v->text).len);
+    } else if (v != nullptr && v->kind == OZNI_N_Name) {
+      ozni_resolve_expr(&k->r, n->first);
+    } else if (v != nullptr) {
+      mistyped(k, "Name", v);
+    }
+    if (v != nullptr && (v->kind == OZNI_N_Construct || v->kind == OZNI_N_Name)) {
+      kind_at(k, place, n->first);
+    }
+  }
+}
+
+static void factors(checker *k, ozni_index section) {
+  decl_ref heat;
+  bool known = find_decl(k, k->mod, intern(k, LANG(HeatSource)), &heat) &&
+               nd(k, heat.file, heat.node)->kind == OZNI_N_Trait;
+  for (ozni_index f = own(k, section)->first; f != 0; f = own(k, f)->next) {
+    const ozni_node *n = own(k, f);
+    if (n->kind != OZNI_N_Field && n->kind != OZNI_N_Marker && n->kind != OZNI_N_Section) {
+      continue;
+    }
+    bool mode = !known || declares_mode(k, heat, n->text);
+    if (!mode) {
+      ozni_resolve_undefined(&k->r, n->text, n->span.start, n->span.start + text(k, n->text).len);
+    } else if (n->kind != OZNI_N_Field) {
+      misplaced(k, "Quantity", n);
+    }
+    for (ozni_index v = mode && n->kind == OZNI_N_Field ? n->first : 0; v != 0; v = own(k, v)->next) {
+      if (own(k, v)->kind != OZNI_N_Annotation) {
+        quantity(k, "Dimensionless", v, false);
+      }
+    }
+  }
+}
+
 static void kitchen(checker *k, ozni_index decl) {
+  ozni_index first = own(k, decl)->first;
+  const ozni_node *type = first != 0 && own(k, first)->kind == OZNI_N_TypeRef ? own(k, first) : nullptr;
+  decl_ref named;
   if (copied(k, decl)) {
     return;
   }
+  if (type != nullptr && !is(text(k, type->text), LANG(Kitchen))) {
+    if (find_decl(k, k->mod, type->text, &named) &&
+        !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), 0))) {
+      ozni_str args[2] = {word(LANG(Kitchen)), text(k, type->text)};
+      report(k, OZNI_D_TYP_type, type, args, 2);
+    }
+    return;
+  }
+  members(k, decl, "kitchen", nullptr);
   for (ozni_index s = own(k, decl)->first; s != 0; s = own(k, s)->next) {
-    ozni_str section = text(k, own(k, s)->text);
-    bool vessels = is(section, "tableware"), kinds = is(section, "places") || is(section, "tools");
-    for (ozni_index f = own(k, s)->kind == OZNI_N_Section ? own(k, s)->first : 0; f != 0; f = own(k, f)->next) {
-      ozni_index value = own(k, f)->kind == OZNI_N_Field ? own(k, f)->first : 0;
-      const ozni_node *v = value != 0 ? own(k, value) : nullptr;
-      if (v != nullptr && v->kind == OZNI_N_Construct) {
-        (void)ozni_resolve_name(&k->r, v->text, v->span.start, v->span.start + text(k, v->text).len);
-      } else if (v != nullptr && (v->kind == OZNI_N_Name || v->kind == OZNI_N_Member)) {
-        ozni_resolve_expr(&k->r, value);
-      }
-      if (v != nullptr && (v->kind == OZNI_N_Construct || v->kind == OZNI_N_Name) && (vessels || kinds)) {
-        kind_at(k, vessels ? OZNI_REF_KITCHEN_TABLEWARE : OZNI_REF_KITCHEN_PLACE, value);
-      }
+    const field_row *row = kitchen_section(k, s);
+    bool vessels = is(text(k, own(k, s)->text), "tableware");
+    if (row != nullptr && row->sort == FIELD_ENTRIES) {
+      entries(k, decl, s, vessels ? OZNI_REF_KITCHEN_TABLEWARE : OZNI_REF_KITCHEN_PLACE);
+    } else if (row != nullptr && row->sort == FIELD_FACTORS) {
+      factors(k, s);
     }
   }
 }
@@ -1052,7 +1151,7 @@ static void declaration(checker *k, ozni_index decl) {
   } else if (kind == OZNI_N_Recipe || kind == OZNI_N_Menu) {
     params(k, decl, OZNI_REF_PARAM);
     defaults(k, decl);
-  } else if (ozni_config_decl(k->pr->c, k->r.ast, decl, OZNI_N_Kitchen) != 0) {
+  } else if (kind == OZNI_N_Kitchen) {
     kitchen(k, decl);
   }
 }

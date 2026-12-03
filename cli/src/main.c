@@ -54,6 +54,7 @@ static int usage(void) {
         "       ozen debug embedded-std\n"
         "       ozen debug annotations\n"
         "       ozen debug fields\n"
+        "       ozen debug std-check\n"
         "       ozen --version\n"
         "options: -k/--kitchen NAME|FILE --options NAME|FILE --entry NAME -s/--servings N -c/--cooks N\n"
         "         -t/--serve-at TIME --cleanup MODE --prefer A,B --strict --record --allow NAME --warn NAME --deny NAME\n"
@@ -1720,6 +1721,11 @@ int main(int argc, char **argv) {
   if (strcmp(sub, "fields") == 0 && nargs == 0) {
     int has_errors = 0;
     return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_FIELDS, nullptr, &has_errors),
+                     has_errors);
+  }
+  if (strcmp(sub, "std-check") == 0 && nargs == 0) {
+    int has_errors = 0;
+    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_STD_CHECK, nullptr, &has_errors),
                      has_errors);
   }
   if (strcmp(sub, "embedded-std") == 0 && nargs == 0) {

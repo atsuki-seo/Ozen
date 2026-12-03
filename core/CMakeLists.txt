@@ -80,6 +80,10 @@ endforeach()
 add_executable(ozen_oom_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/oom/oom_test.c)
 target_link_libraries(ozen_oom_test PRIVATE ozen_lib)
 
+add_executable(ozen_stdcheck_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/unit/stdcheck/stdcheck_test.c)
+target_link_libraries(ozen_stdcheck_test PRIVATE ozen_lib)
+add_test(NAME std_check_other_std COMMAND ozen_stdcheck_test)
+
 if(OZN_FUZZ)
   add_executable(fuzz_parse ${CMAKE_CURRENT_SOURCE_DIR}/fuzz/fuzz_parse.c)
   target_compile_options(fuzz_parse PRIVATE -fsanitize=fuzzer)

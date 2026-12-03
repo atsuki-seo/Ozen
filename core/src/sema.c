@@ -3242,26 +3242,64 @@ static bool entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *o
   return def != 0 && typed_qty(s, ff, def, ff, field_type_node(s, ff, fn), out);
 }
 
+static bool entry_kind(sema *s, ozni_index vfile, ozni_index kind_name, ozni_index *kf, ozni_index *kn) {
+  return find_from(s, vfile, kind_name, kf, kn) &&
+         (nd(s, *kf, *kn)->kind == OZNI_N_Kind || nd(s, *kf, *kn)->kind == OZNI_N_Vessel);
+}
+
+static void check_entry(sema *s, ozni_index vfile, ozni_index vnode) {
+  ozni_index kf, kn, sf, sn;
+  if (nd(s, vfile, vnode)->kind != OZNI_N_Construct || !entry_kind(s, vfile, nd(s, vfile, vnode)->text, &kf, &kn)) {
+    return;
+  }
+  spec_for(s, kf, kn, &sf, &sn);
+  for (ozni_index c = sn != 0 ? nd(s, vfile, vnode)->first : 0; c != 0; c = nd(s, vfile, c)->next) {
+    const ozni_node *cn = nd(s, vfile, c);
+    ozni_index ff, fn;
+    if (cn->kind == OZNI_N_Entry && !type_field(s, sf, sn, cn->text, &ff, &fn, 0)) {
+      ozni_str args[2] = {S(s, nd(s, vfile, vnode)->text), S(s, cn->text)};
+      diag_node(s, OZNI_D_NAM_unknownArgument, vfile, cn, args, 2);
+    } else if (cn->kind == OZNI_N_Entry && cn->first != 0 && field_type_node(s, ff, fn) != 0) {
+      check_value(s, vfile, cn->first, ff, field_type_node(s, ff, fn), cn->text);
+    }
+  }
+}
+
+static bool entry_section(const sema *s, ozni_index file, ozni_index section) {
+  ozni_str name = S(s, nd(s, file, section)->text);
+  return nd(s, file, section)->kind == OZNI_N_Section &&
+         (str_is(name, "places") || str_is(name, "tools") || str_is(name, "tableware"));
+}
+
+static void check_kitchens(sema *s) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    if (m->is_std) {
+      continue;
+    }
+    s->mod = mi;
+    for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
+      bool own = ozni_config_decl(s->c, &s->pr->asts[m->file], d, OZNI_N_Kitchen) != 0 &&
+                 !ozni_config_copied(s->pr, m->file, d);
+      for (ozni_index sec = own ? nd(s, m->file, d)->first : 0; sec != 0; sec = nd(s, m->file, sec)->next) {
+        for (ozni_index f = entry_section(s, m->file, sec) ? nd(s, m->file, sec)->first : 0; f != 0;
+             f = nd(s, m->file, f)->next) {
+          if (nd(s, m->file, f)->kind == OZNI_N_Field && nd(s, m->file, f)->first != 0) {
+            check_entry(s, m->file, nd(s, m->file, f)->first);
+          }
+        }
+      }
+    }
+  }
+}
+
 static void add_entry(sema *s, ozni_index name, ozni_index vfile, ozni_index vnode, ozni_index kind_name) {
   ozni_index kf, kn;
-  if (!find_from(s, vfile, kind_name, &kf, &kn) ||
-      (nd(s, kf, kn)->kind != OZNI_N_Kind && nd(s, kf, kn)->kind != OZNI_N_Vessel)) {
+  if (!entry_kind(s, vfile, kind_name, &kf, &kn)) {
     return;
   }
   kentry e = {name, kf, kn, vfile, vnode, 0, 0};
   spec_for(s, kf, kn, &e.sfile, &e.snode);
-  if (vnode != 0 && e.snode != 0) {
-    for (ozni_index c = nd(s, vfile, vnode)->first; c != 0; c = nd(s, vfile, c)->next) {
-      const ozni_node *cn = nd(s, vfile, c);
-      ozni_index ff, fn;
-      if (cn->kind == OZNI_N_Entry && !type_field(s, e.sfile, e.snode, cn->text, &ff, &fn, 0)) {
-        ozni_str args[2] = {S(s, kind_name), S(s, cn->text)};
-        diag_node(s, OZNI_D_NAM_unknownArgument, vfile, cn, args, 2);
-      } else if (cn->kind == OZNI_N_Entry && cn->first != 0 && field_type_node(s, ff, fn) != 0) {
-        check_value(s, vfile, cn->first, ff, field_type_node(s, ff, fn), cn->text);
-      }
-    }
-  }
   if (!ozni_table_push(s->kentries, &e, nullptr)) {
     s->c->oom = true;
   }
@@ -3270,7 +3308,7 @@ static void add_entry(sema *s, ozni_index name, ozni_index vfile, ozni_index vno
 static void load_kitchen(sema *s) {
   ozni_index kf = s->kfile, kn = s->knode;
   for (ozni_index sec = nd(s, kf, kn)->first; sec != 0; sec = nd(s, kf, sec)->next) {
-    if (nd(s, kf, sec)->kind != OZNI_N_Section) {
+    if (!entry_section(s, kf, sec)) {
       continue;
     }
     for (ozni_index f = nd(s, kf, sec)->first; f != 0; f = nd(s, kf, f)->next) {
@@ -11852,6 +11890,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   build_units(&s);
   check_axes(&s);
   check_definitions(&s);
+  check_kitchens(&s);
   setup_configs(&s);
   load_rules(&s);
   if (pr->c->ir_json != nullptr || pr->c->steps_json != nullptr) {
