@@ -54,3 +54,4 @@ scripts/check-release-tag.sh scripts/test-check-release-tag.sh
 scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh
 scripts/check-record-origins.py scripts/test-check-record-origins.sh
 scripts/check-golden-accounted.py scripts/test-check-golden-accounted.sh
+scripts/check-sample-schedules.py scripts/test-check-sample-schedules.sh
