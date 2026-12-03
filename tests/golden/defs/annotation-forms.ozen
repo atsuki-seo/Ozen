@@ -1,0 +1,47 @@
+// args: check
+property inBowl = vessel(Bowl)
+property soon = serveWithin(5 g)
+property mine = diagnostics(nosuch, strict, LIN)
+property whileHot = serveWithin(0..5 min)
+ingredient Taro : Vegetable {
+  axes: doneness @source(provisional)
+  meta {
+    note: 1 @nosuch
+  }
+}
+type Trip {
+  nights: Count = 1 @needs(kitcen)
+}
+action fluff(x: Food) -> x {
+  uses hands @source(step: 1)
+  takes 2 min
+}
+recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
+  ingredients {
+    water: Water 400 ml @allow("unusedValue")
+    taro: Taro 300 g @allow(mine)
+  }
+  let boiled = boil(water, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
+  let (half, rest) = split(boil(taro, 5 min), 2) @group(prep)
+  serve main {
+    plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove or Oven)
+    plate perPerson on SmallBowl { half } @keepWarm(on: Stove, on: Oven)
+    plate perPerson on Bowl { rest } @whileHot(3 min)
+  } @source(provisional)
+}
+recipe salad(servings: Count = 2) @chilled {
+  ingredients {
+    water: Water 100 ml
+  }
+  serve main {
+    plate perPerson on Glass { water } @frozen(3)
+  }
+}
+recipe ice(servings: Count = 2) @frozen {
+  ingredients {
+    water: Water 100 ml
+  }
+  serve main {
+    plate perPerson on Glass { water }
+  }
+}

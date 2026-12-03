@@ -1,0 +1,16 @@
+error TYP001 dimension annotation-forms.ozen:3:29-3:32 args=["Mass", "Time"]: dimension
+error NAM017 unknownDiagnostic annotation-forms.ozen:4:29-4:35 args=["nosuch"]: unknown diagnostic
+error TYP017 annotationTarget annotation-forms.ozen:7:18-7:38 args=["source"]: annotation target
+error NAM001 undefined annotation-forms.ozen:13:28-13:34 args=["kitcen"]: undefined
+error NAM022 unknownAnnotation annotation-forms.ozen:19:34-19:41 args=["inBowl"]: unknown annotation
+error NAM001 undefined annotation-forms.ozen:19:50-19:54 args=["Nope"]: undefined
+error TYP015 type annotation-forms.ozen:19:64-19:78 args=["Name", "Value"]: type
+error NAM017 unknownDiagnostic annotation-forms.ozen:21:32-21:45 args=["\"unusedValue\""]: unknown diagnostic
+error NAM001 undefined annotation-forms.ozen:24:46-24:52 args=["nosuch"]: undefined
+error NAM012 arity annotation-forms.ozen:24:72-24:77 args=["useWithin"]: arity
+error TYP015 type annotation-forms.ozen:27:58-27:71 args=["Name", "Value"]: type
+error NAM014 duplicateArgument annotation-forms.ozen:28:64-28:72 args=["keepWarm", "on"]: duplicate argument
+error NAM012 arity annotation-forms.ozen:29:48-29:53 args=["whileHot"]: arity
+error NAM012 arity annotation-forms.ozen:37:48-37:49 args=["frozen"]: arity
+result error errors=14 warnings=0 infos=0
+exit 1
