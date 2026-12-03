@@ -1334,6 +1334,7 @@ static ozni_index let_stmt(parser *p) {
   if (at(p, OZNI_T_LPAREN)) {
     mark(p, OZNI_R_tuple_binding);
     n = node(p, OZNI_N_LetTuple, start);
+    uint32_t lparen = cur(p)->start;
     advance(p);
     for (int k = 0; !p->failed; k++) {
       ozni_index b = node_here(p, OZNI_N_BindName);
@@ -1346,6 +1347,10 @@ static ozni_index let_stmt(parser *p) {
         break;
       }
       advance(p);
+    }
+    if (n != 0 && !p->failed && at(p, OZNI_T_RPAREN)) {
+      N(p, n)->name_start = lparen;
+      N(p, n)->name_end = cur(p)->end;
     }
     expect(p, OZNI_T_RPAREN);
   } else {

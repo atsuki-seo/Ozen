@@ -2237,16 +2237,17 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
   return out;
 }
 
-static bool food_param(sema *s, ozni_index afile, ozni_index param) {
-  ozni_index type = field_type_node(s, afile, param);
-  if (type == 0 || nd(s, afile, type)->kind != OZNI_N_TypeRef) {
-    return false;
-  }
+static bool food_ref(sema *s, ozni_index file, ozni_index name) {
   ozni_index df, dn;
-  if (find_from(s, afile, nd(s, afile, type)->text, &df, &dn)) {
+  if (find_from(s, file, name, &df, &dn)) {
     return nd(s, df, dn)->kind == OZNI_N_Ingredient || nd(s, df, dn)->kind == OZNI_N_Alias;
   }
-  return str_is(S(s, nd(s, afile, type)->text), LANG(Food));
+  return str_is(S(s, name), LANG(Food));
+}
+
+static bool food_param(sema *s, ozni_index afile, ozni_index param) {
+  ozni_index type = field_type_node(s, afile, param);
+  return type != 0 && nd(s, afile, type)->kind == OZNI_N_TypeRef && food_ref(s, afile, nd(s, afile, type)->text);
 }
 
 static ozni_index output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output) {
@@ -4904,6 +4905,178 @@ static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const
   return unstated || (record_on(s, mod_at(s, s->mod)) && (vague || s->until_unknown));
 }
 
+typedef enum sort_kind : uint8_t {
+  SORT_NONE,
+  SORT_FOOD,
+  SORT_QTY,
+  SORT_ENUM,
+  SORT_EQUIPMENT,
+  SORT_FOODS,
+  SORT_LIST,
+  SORT_VALUE
+} sort_kind;
+
+typedef struct sort {
+  sort_kind kind;
+  ozni_index efile, enode;
+  bool optional;
+} sort;
+
+static sort type_sort(sema *s, ozni_index tfile, ozni_index type, bool dish) {
+  sort out = {SORT_NONE, 0, 0, false};
+  if (type == 0) {
+    return out;
+  }
+  const ozni_node *tn = nd(s, tfile, type);
+  out.optional = tn->kind == OZNI_N_OptionalType;
+  if (tn->kind == OZNI_N_ListType) {
+    const ozni_node *el = tn->first != 0 ? nd(s, tfile, tn->first) : nullptr;
+    out.kind = el != nullptr && el->kind == OZNI_N_TypeRef && food_ref(s, tfile, el->text) ? SORT_FOODS : SORT_NONE;
+    return out;
+  }
+  ozni_index range, df, dn;
+  const ozni_node *bn = nd(s, tfile, base_type(s, tfile, type, &range));
+  if (bn->kind != OZNI_N_TypeRef) {
+    return out;
+  }
+  if (dim_index(s, bn->text) >= 0) {
+    out.kind = SORT_QTY;
+  } else if (food_ref(s, tfile, bn->text)) {
+    out.kind = SORT_FOOD;
+  } else if (find_from(s, tfile, bn->text, &df, &dn)) {
+    ozni_node_kind k = nd(s, df, dn)->kind;
+    out.kind = k == OZNI_N_Enum ? SORT_ENUM : k == OZNI_N_Trait && dish ? SORT_FOOD
+             : k == OZNI_N_Trait || k == OZNI_N_Kind ? SORT_EQUIPMENT : SORT_NONE;
+    out.efile = df;
+    out.enode = dn;
+  }
+  return out;
+}
+
+static ozni_str word(const char *z) { return (ozni_str){z, (uint32_t)strlen(z)}; }
+
+static ozni_str sort_word(sema *s, sort want) {
+  return want.kind == SORT_FOOD ? word(LANG(Food)) : want.kind == SORT_QTY ? word("Quantity")
+       : want.kind == SORT_ENUM ? S(s, nd(s, want.efile, want.enode)->text)
+       : want.kind == SORT_EQUIPMENT ? word("Equipment") : want.kind == SORT_VALUE ? word("Value") : word("List");
+}
+
+static const char *kind_word(vkind k) {
+  return k == V_QTY ? "Quantity" : k == V_FOOD ? LANG(Food) : k == V_STR ? "String" : k == V_LIST ? "List"
+       : k == V_UNDECIDED ? "Range" : k == V_BOOL ? "Bool" : k == V_TUPLE ? "Tuple" : k == V_NONE ? "Nothing"
+       : "Value";
+}
+
+static void type_error(sema *s, const ozni_node *at, const char *want, vkind got) {
+  ozni_str args[2] = {word(want), word(kind_word(got))};
+  diag_node(s, OZNI_D_TYP_type, s->file, at, args, 2);
+}
+
+static bool value_name(const sema *s, ozni_index name) {
+  for (ozni_index v = 0; v < ozni_table_count(s->pr->values); v++) {
+    if (*(const ozni_index *)ozni_table_get(s->pr->values, v) == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool definition_name(sema *s, ozni_index file, const ozni_node *n, bool *equipment) {
+  value local;
+  ozni_index df, dn;
+  if (n->kind != OZNI_N_Name || (s->scope != nullptr && lookup_local(s, n->text, &local)) ||
+      !find_from(s, file, n->text, &df, &dn)) {
+    return false;
+  }
+  ozni_node_kind k = nd(s, df, dn)->kind;
+  *equipment = k == OZNI_N_Kind || k == OZNI_N_Trait || k == OZNI_N_Vessel;
+  return true;
+}
+
+static const char *found_word(sema *s, ozni_index file, ozni_index node, const value *v) {
+  const ozni_node *n = nd(s, file, node);
+  bool equipment;
+  if (n->kind == OZNI_N_Construct || n->kind == OZNI_N_Record) {
+    return "Record";
+  }
+  if (definition_name(s, file, n, &equipment)) {
+    return equipment ? "Equipment" : "Definition";
+  }
+  return v->kind == V_UNKNOWN || (v->kind == V_ENUM && !value_name(s, v->name)) ? nullptr : kind_word(v->kind);
+}
+
+static void use_foods(sema *s, const value *v, ozni_index file, ozni_index node) {
+  if (v->kind != V_LIST || v->items == nullptr) {
+    consume(s, v, file, node);
+    return;
+  }
+  ozni_index item = nd(s, file, node)->kind == OZNI_N_List ? nd(s, file, node)->first : 0;
+  for (ozni_index i = 0; i < ozni_table_count(v->items); i++) {
+    while (item != 0 && nd(s, file, item)->kind == OZNI_N_Annotation) {
+      item = nd(s, file, item)->next;
+    }
+    consume(s, ozni_table_get(v->items, i), file, item != 0 ? item : node);
+    item = item != 0 ? nd(s, file, item)->next : 0;
+  }
+}
+
+static bool diag_inside(const sema *s, ozni_index file, const ozni_node *n);
+
+static void sort_error(sema *s, sort want, ozni_index file, ozni_index node, const char *found) {
+  const ozni_node *n = nd(s, file, node);
+  if (found != nullptr && !(n->kind == OZNI_N_Name && diag_inside(s, file, n))) {
+    ozni_str args[2] = {sort_word(s, want), word(found)};
+    diag_node(s, OZNI_D_TYP_type, file, n, args, 2);
+  }
+}
+
+static bool foods_fit(sema *s, ozni_index file, ozni_index node, const value *v) {
+  bool all = true;
+  ozni_index item = nd(s, file, node)->kind == OZNI_N_List ? nd(s, file, node)->first : 0;
+  for (ozni_index i = 0; v->items != nullptr && i < ozni_table_count(v->items); i++) {
+    while (item != 0 && nd(s, file, item)->kind == OZNI_N_Annotation) {
+      item = nd(s, file, item)->next;
+    }
+    const value *iv = ozni_table_get(v->items, i);
+    if (iv->kind != V_FOOD) {
+      all = false;
+      if (item != 0) {
+        sort_error(s, (sort){.kind = SORT_FOOD}, file, item, found_word(s, file, item, iv));
+      }
+    }
+    item = item != 0 ? nd(s, file, item)->next : 0;
+  }
+  return all;
+}
+
+static bool sort_fits(sema *s, sort want, ozni_index file, ozni_index node, const value *v) {
+  if (want.kind == SORT_NONE || v->unstated || v->vague ||
+      (want.optional && v->kind == V_ENUM && str_is(S(s, v->name), "none"))) {
+    return true;
+  }
+  bool foods = want.kind == SORT_FOOD || want.kind == SORT_FOODS;
+  if ((want.kind == SORT_FOOD && v->kind == V_FOOD) || (want.kind == SORT_QTY && v->kind == V_QTY) ||
+      (want.kind == SORT_LIST && v->kind == V_LIST) ||
+      (want.kind == SORT_ENUM && v->kind == V_ENUM && enum_has(s, want.efile, want.enode, v->name)) ||
+      (foods && v->kind == V_LIST && foods_fit(s, file, node, v))) {
+    return true;
+  }
+  const char *found = foods && v->kind == V_LIST ? nullptr : found_word(s, file, node, v);
+  bool equipment = false;
+  if (found == nullptr ? !foods
+                       : want.kind == SORT_EQUIPMENT && definition_name(s, file, nd(s, file, node), &equipment) &&
+                             equipment) {
+    return true;
+  }
+  if (want.kind == SORT_ENUM && v->kind == V_ENUM && found != nullptr) {
+    ozni_str args[2] = {sort_word(s, want), S(s, v->name)};
+    diag_node(s, OZNI_D_TYP_axisValue, file, nd(s, file, node), args, 2);
+  } else {
+    sort_error(s, want, file, node, found);
+  }
+  return false;
+}
+
 static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode) {
   const ozni_node *call = nd(s, file, callnode);
   const ozni_node *act = nd(s, afile, anode);
@@ -5002,6 +5175,12 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         s->file = afile;
         params[k] = eval(s, nd(s, afile, c)->first);
         s->file = saved_file;
+        s->quiet++;
+        if (!sort_fits(s, type_sort(s, afile, field_type_node(s, afile, pnodes[k]), false), afile,
+                       nd(s, afile, c)->first, &params[k])) {
+          params[k] = unknown();
+        }
+        s->quiet--;
         if (in_recipe_body(s) && record_on(s, mod_at(s, s->mod)) && quantity_param(s, afile, pnodes[k])) {
           ozni_str args[3] = {S(s, act->text), S(s, pnames[k]), src_text(s, afile, nd(s, afile, nd(s, afile, c)->first))};
           diag_node(s, OZNI_D_REC_defaultArgument, file, call, args, 3);
@@ -5011,6 +5190,17 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     if (!has_default && !(until != nullptr && (dur >> k & 1) != 0)) {
       ozni_str args[2] = {S(s, act->text), S(s, pnames[k])};
       diag_node(s, OZNI_D_NAM_arity, file, call, args, 2);
+    }
+  }
+  value refused[32];
+  bool bad = false;
+  for (uint32_t k = 0; k < np; k++) {
+    refused[k] = unknown();
+    if (argnodes[k] != 0 && !sort_fits(s, type_sort(s, afile, field_type_node(s, afile, pnodes[k]), false), file,
+                                       argnodes[k], &params[k])) {
+      refused[k] = params[k];
+      params[k] = unknown();
+      bad = true;
     }
   }
   const ozni_table *litems[32];
@@ -5112,17 +5302,21 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       s->cframe = &cf;
       value out = call_composite(s, file, call, afile, anode, nd(s, afile, c)->first, params, pnames, np);
       s->cframe = saved_cframe;
+      for (uint32_t k = 0; k < np; k++) {
+        use_foods(s, &refused[k], file, argnodes[k]);
+      }
       s->ir_call_file = file;
       s->ir_call_node = callnode;
       rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until,
                  out.kind == V_FOOD && out.f != nullptr ? out.f->irn : 0, true, false);
-      return out;
+      return bad ? unknown() : out;
     }
   }
   for (uint32_t k = 0; k < np; k++) {
     if (params[k].kind == V_FOOD && argnodes[k] != 0 && nd(s, file, argnodes[k])->kind != OZNI_N_List) {
       consume(s, &params[k], file, argnodes[k]);
     }
+    use_foods(s, &refused[k], file, argnodes[k]);
   }
   food *out = nullptr;
   bool no_value = false;
@@ -5135,12 +5329,14 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   if (field_on(s, afile, anode, "combine")) {
     for (uint32_t k = 0; k < np; k++) {
       if (params[k].kind == V_FOOD) {
-        return params[k];
+        return bad ? unknown() : params[k];
       }
     }
   }
   if (output != 0 && nd(s, afile, output)->kind == OZNI_N_TupleType) {
-    return butcher(s, act, afile, anode, output, params, pnames, pnodes, np, shown, nshown, shown_names, file, call);
+    value parts = butcher(s, act, afile, anode, output, params, pnames, pnodes, np, shown, nshown, shown_names, file,
+                          call);
+    return bad ? unknown() : parts;
   }
   if (output != 0 && nd(s, afile, output)->kind == OZNI_N_TypeRef) {
     ozni_index df, dn;
@@ -5232,9 +5428,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   if (out != nullptr) {
     out->irn = irn;
   }
-  value result = out != nullptr ? (value){.kind = V_FOOD, .f = out} : no_value ? unknown() : (value){.kind = V_NONE};
+  value result = out != nullptr ? (value){.kind = V_FOOD, .f = out}
+               : no_value || output != 0 ? unknown() : (value){.kind = V_NONE};
   result.ref = record_step(s, act->text, shown, nshown, shown_names, out, nullptr, 0);
-  return result;
+  return bad ? unknown() : result;
 }
 
 static value compare(sema *s, const ozni_node *n, ozni_str op, value l, value r) {
@@ -5649,8 +5846,22 @@ static value eval_member(sema *s, const ozni_node *n) {
 static value eval_builtin(sema *s, const ozni_node *call, ozni_str name) {
   ozni_index a0 = nd(s, s->file, call->first)->next;
   ozni_index a1 = a0 != 0 ? nd(s, s->file, a0)->next : 0;
+  sort want = {.kind = str_is(name, "len") ? SORT_LIST : SORT_QTY};
+  bool two = str_is(name, "min") || str_is(name, "max"), fits = true;
+  value l = a0 != 0 ? eval(s, a0) : unknown(), r = two && a1 != 0 ? eval(s, a1) : unknown();
+  if (a0 != 0 && !s->in_decl && !sort_fits(s, want, s->file, a0, &l)) {
+    use_foods(s, &l, s->file, a0);
+    fits = false;
+  }
+  if (two && a1 != 0 && !s->in_decl && !sort_fits(s, want, s->file, a1, &r)) {
+    use_foods(s, &r, s->file, a1);
+    fits = false;
+  }
+  if (!fits) {
+    return unknown();
+  }
   if (str_is(name, "ceil") || str_is(name, "floor")) {
-    value v = a0 != 0 ? eval(s, a0) : unknown();
+    value v = l;
     if (v.kind != V_QTY || !v.q.known) {
       return unknown();
     }
@@ -5659,8 +5870,7 @@ static value eval_builtin(sema *s, const ozni_node *call, ozni_str name) {
     v.q.v.hi = up ? ozni_rat_ceil(v.q.v.hi) : ozni_rat_floor(v.q.v.hi);
     return v;
   }
-  if ((str_is(name, "min") || str_is(name, "max")) && a1 != 0) {
-    value l = eval(s, a0), r = eval(s, a1);
+  if (two && a1 != 0) {
     if (l.kind != V_QTY || r.kind != V_QTY || !l.q.known || !r.q.known || !dims_equal(l.q.d, r.q.d)) {
       return unknown();
     }
@@ -5671,7 +5881,6 @@ static value eval_builtin(sema *s, const ozni_node *call, ozni_str name) {
     return out;
   }
   if (str_is(name, "len") && a0 != 0) {
-    value l = eval(s, a0);
     if (l.kind != V_LIST || l.items == nullptr) {
       return unknown();
     }
@@ -5997,16 +6206,6 @@ static void label(food *f, ozni_index name, ozni_span span) {
   }
 }
 
-static const char *kind_word(vkind k) {
-  return k == V_QTY ? "Quantity" : k == V_FOOD ? LANG(Food) : k == V_STR ? "String" : k == V_LIST ? "List"
-       : k == V_UNDECIDED ? "Range" : k == V_BOOL ? "Bool" : "Value";
-}
-
-static void type_error(sema *s, const ozni_node *at, const char *want, vkind got) {
-  ozni_str args[2] = {{want, (uint32_t)strlen(want)}, {kind_word(got), (uint32_t)strlen(kind_word(got))}};
-  diag_node(s, OZNI_D_TYP_type, s->file, at, args, 2);
-}
-
 static void tick_annotations(sema *s, const ozni_node *n) {
   for (ozni_index c = n->first; c != 0; c = nd(s, s->file, c)->next) {
     if (nd(s, s->file, c)->kind == OZNI_N_Annotation) {
@@ -6135,6 +6334,33 @@ static uint32_t statement_count(const sema *s, ozni_index file, ozni_index node)
   return 1;
 }
 
+static bool value_fits(sema *s, ozni_index node, const value *v, bool bound) {
+  if (v->kind == V_LIST) {
+    return foods_fit(s, s->file, node, v);
+  }
+  if (v->kind == V_FOOD || v->kind == V_QTY || v->kind == V_BOOL || v->kind == V_TUPLE || v->kind == V_UNDECIDED ||
+      (v->kind == V_NONE && !bound)) {
+    return true;
+  }
+  const char *found = found_word(s, s->file, node, v);
+  sort_error(s, (sort){.kind = SORT_VALUE}, s->file, node, found);
+  return found == nullptr;
+}
+
+static void count_error(sema *s, const ozni_node *at, uint32_t given, uint32_t named) {
+  ozni_buf gb = {.a = s->c->allocator}, nb = {.a = s->c->allocator};
+  ozni_buf_putu(&gb, given);
+  ozni_buf_putu(&nb, named);
+  if (gb.failed || nb.failed) {
+    s->c->oom = true;
+  } else {
+    ozni_str args[2] = {{gb.p, (uint32_t)gb.len}, {nb.p, (uint32_t)nb.len}};
+    diag(s, OZNI_D_TYP_type, s->file, at->name_start, at->name_end, args, 2);
+  }
+  ozni_buf_discard(&gb);
+  ozni_buf_discard(&nb);
+}
+
 static void eval_block(sema *s, ozni_index block) {
   const ozni_node *bn = nd(s, s->file, block);
   if (!enter(s, s->file, bn) || !tick(s, s->file, bn)) {
@@ -6171,6 +6397,9 @@ static void eval_block(sema *s, ozni_index block) {
       s->vessel_node = vessel_ann != 0 ? n->first : 0;
       s->vessel_ok = false;
       value v = n->first != 0 ? eval(s, n->first) : unknown();
+      if (n->first != 0 && !value_fits(s, n->first, &v, true)) {
+        v = unknown();
+      }
       if (vessel_ann != 0 && s->vessel_note == 1 && !s->vessel_ok) {
         ozni_str arg = S(s, nd(s, s->file, vessel_ann)->text);
         diag_node(s, OZNI_D_TYP_annotationTarget, s->file, nd(s, s->file, vessel_ann), &arg, 1);
@@ -6203,10 +6432,21 @@ static void eval_block(sema *s, ozni_index block) {
       if (expr != 0) {
         v = eval(s, expr);
       }
+      if (expr != 0 && !value_fits(s, expr, &v, true)) {
+        v = unknown();
+      }
       s->group_key = outer_group;
       if (v.kind == V_TUPLE) {
         s->last = v;
         s->last_node = expr;
+      }
+      uint32_t names = 0, given = v.kind == V_TUPLE && v.items != nullptr ? ozni_table_count(v.items) : 1;
+      for (ozni_index c = n->first; c != 0; c = nd(s, s->file, c)->next) {
+        names += nd(s, s->file, c)->kind == OZNI_N_BindName ? 1 : 0;
+      }
+      bool matched = v.kind == V_UNKNOWN || v.kind == V_ENUM || v.kind == V_UNDECIDED || names == given;
+      if (!matched) {
+        count_error(s, n, given, names);
       }
       ozni_index k = 0;
       for (ozni_index c = n->first; c != 0; c = nd(s, s->file, c)->next) {
@@ -6215,7 +6455,7 @@ static void eval_block(sema *s, ozni_index block) {
           continue;
         }
         value item = unknown();
-        if (v.kind == V_TUPLE && v.items != nullptr && k < ozni_table_count(v.items)) {
+        if (matched && v.kind == V_TUPLE && v.items != nullptr && k < ozni_table_count(v.items)) {
           item = *(const value *)ozni_table_get(v.items, k);
         }
         if (item.kind == V_FOOD) {
@@ -6234,6 +6474,9 @@ static void eval_block(sema *s, ozni_index block) {
       eval_repeat(s, n);
     } else {
       value v = eval(s, st);
+      if (!value_fits(s, st, &v, false)) {
+        v = unknown();
+      }
       use_within(s, st, 0, &v);
       track(s, &v, (ozni_span){s->file, n->span.start, n->span.end}, 0);
       if (v.kind == V_FOOD) {
@@ -7001,6 +7244,41 @@ static ozni_index servings_type(sema *s, ozni_index file, ozni_index type, ozni_
   return type;
 }
 
+static value literal_value(sema *s, ozni_index file, ozni_index node, bool items) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_node_kind k = n->kind, inner = k == OZNI_N_Unary && n->first != 0 ? nd(s, file, n->first)->kind : k;
+  bool equipment, number = inner == OZNI_N_Quantity || inner == OZNI_N_Number || inner == OZNI_N_NumberRange;
+  value v = {.kind = number ? V_QTY : k == OZNI_N_String || k == OZNI_N_MlString ? V_STR : k == OZNI_N_Bool ? V_BOOL
+                   : k == OZNI_N_List ? V_LIST
+                   : k == OZNI_N_Name && !definition_name(s, file, n, &equipment) ? V_ENUM : V_UNKNOWN,
+             .name = k == OZNI_N_Name ? n->text : 0};
+  if (v.kind != V_LIST || !items) {
+    return v;
+  }
+  v.items = ozni_table_new(s->c->arena, sizeof(value));
+  for (ozni_index c = n->first; v.items != nullptr && c != 0; c = nd(s, file, c)->next) {
+    value item = literal_value(s, file, c, false);
+    if (nd(s, file, c)->kind != OZNI_N_Annotation && !ozni_table_push(v.items, &item, nullptr)) {
+      s->c->oom = true;
+    }
+  }
+  return v;
+}
+
+static bool default_fits(sema *s, ozni_index file, ozni_index param, bool dish) {
+  const ozni_node *pn = nd(s, file, param);
+  ozni_index tfile = file, type = field_type_node(s, file, param), def = field_default(s, file, param);
+  if (dish && str_is(S(s, pn->text), "servings")) {
+    type = servings_type(s, file, type, &tfile);
+  }
+  if (type == 0 || def == 0 || nd(s, file, def)->kind == OZNI_N_Unstated) {
+    return true;
+  }
+  value v = literal_value(s, file, def, true);
+  return sort_fits(s, type_sort(s, tfile, type, dish), file, def, &v) &&
+         check_value(s, file, def, tfile, type, pn->text);
+}
+
 static void eval_param(sema *s, ozni_index file, ozni_index param) {
   const ozni_node *pn = nd(s, file, param);
   ozni_index type = field_type_node(s, file, param), def = field_default(s, file, param);
@@ -7040,11 +7318,12 @@ static void eval_param(sema *s, ozni_index file, ozni_index param) {
   bool ok = true;
   if (servings && over != 0) {
     ok = !s->options_servings_bad && (!own_range(s, file, type) || check_value(s, vfile, vnode, file, type, pn->text));
-  } else if (servings) {
-    ozni_index tf = file, st = servings_type(s, file, type, &tf);
-    ok = st == 0 || check_value(s, vfile, vnode, tf, st, pn->text);
-  } else if (type != 0) {
-    ok = check_value(s, vfile, vnode, file, type, pn->text);
+  } else if (over != 0) {
+    ok = type == 0 || check_value(s, vfile, vnode, file, type, pn->text);
+  } else {
+    s->quiet++;
+    ok = default_fits(s, file, param, true);
+    s->quiet--;
   }
   if (type != 0) {
     typed_qty(s, vfile, vnode, file, type, &q);
@@ -7133,15 +7412,28 @@ static value eval_make(sema *s, const ozni_node *mk) {
   const ozni_node *call = mk->first != 0 ? nd(s, s->file, mk->first) : nullptr;
   ozni_index callee = call == nullptr ? 0 : call->kind == OZNI_N_Call ? call->first : mk->first;
   ozni_index rfile, rnode, cname = callee != 0 ? callee_name(s, s->file, callee) : 0;
-  if (cname == 0 || s->make_depth > 16 || !find_def(s, cname, &rfile, &rnode) ||
-      nd(s, rfile, rnode)->kind != OZNI_N_Recipe) {
+  if (cname == 0 || s->make_depth > 16 || !find_def(s, cname, &rfile, &rnode)) {
+    return unknown();
+  }
+  if (nd(s, rfile, rnode)->kind != OZNI_N_Recipe) {
+    ozni_str args[2] = {S(s, cname), word(ozni_decl_word(nd(s, rfile, rnode)->kind))};
+    diag_node(s, OZNI_D_NAM_notCallable, s->file, nd(s, s->file, callee), args, 2);
+    for (ozni_index arg = call->kind == OZNI_N_Call ? nd(s, s->file, callee)->next : 0; arg != 0;
+         arg = nd(s, s->file, arg)->next) {
+      const ozni_node *an = nd(s, s->file, arg);
+      ozni_index vnode = an->kind == OZNI_N_NamedArg ? an->first : an->kind == OZNI_N_Annotation ? 0 : arg;
+      if (vnode != 0) {
+        value v = eval(s, vnode);
+        use_foods(s, &v, s->file, vnode);
+      }
+    }
     return unknown();
   }
   const ozni_node *rec = nd(s, rfile, rnode);
   ozni_index pnames[32], pnodes[32];
   value vals[32], shown[32];
   ozni_index shown_names[32];
-  bool set[32];
+  bool set[32], bad = false;
   uint32_t np = 0, nshown = 0, pos = 0;
   for (ozni_index c = rec->first; c != 0 && np < 32; c = nd(s, rfile, c)->next) {
     if (nd(s, rfile, c)->kind == OZNI_N_Param) {
@@ -7161,20 +7453,43 @@ static value eval_make(sema *s, const ozni_node *mk) {
     value v = vnode != 0 ? eval(s, vnode) : unknown();
     uint32_t k = np;
     if (named) {
+      bool known = false;
       for (uint32_t j = 0; j < np; j++) {
+        known = known || pnames[j] == an->text;
         k = pnames[j] == an->text && !set[j] ? j : k;
+      }
+      if (k == np) {
+        ozni_str args[2] = {S(s, rec->text), S(s, an->text)};
+        diag_node(s, known ? OZNI_D_NAM_duplicateArgument : OZNI_D_NAM_unknownArgument, s->file, an, args, 2);
       }
     } else {
       while (pos < np && set[pos]) {
         pos++;
       }
       k = pos;
+      if (k == np) {
+        ozni_str arg_name = S(s, rec->text);
+        diag_node(s, OZNI_D_NAM_arity, s->file, an, &arg_name, 1);
+      }
     }
     if (nshown < 32) {
       shown_names[nshown] = named ? an->text : 0;
       shown[nshown++] = v;
     }
     if (k == np) {
+      if (vnode != 0) {
+        use_foods(s, &v, s->file, vnode);
+      }
+      continue;
+    }
+    ozni_index sfile = rfile, stype = field_type_node(s, rfile, pnodes[k]);
+    if (str_is(S(s, pnames[k]), "servings")) {
+      stype = servings_type(s, rfile, stype, &sfile);
+    }
+    if (vnode != 0 && !sort_fits(s, type_sort(s, sfile, stype, true), s->file, vnode, &v)) {
+      use_foods(s, &v, s->file, vnode);
+      bad = true;
+      set[k] = true;
       continue;
     }
     if (v.kind == V_FOOD) {
@@ -7214,6 +7529,9 @@ static value eval_make(sema *s, const ozni_node *mk) {
     }
     vals[k] = v;
     set[k] = true;
+  }
+  if (bad) {
+    return unknown();
   }
   saved_dish saved = save_dish(s);
   ozni_table *outer_allergens = s->allergens;
@@ -7399,7 +7717,10 @@ static value eval_buy(sema *s, const ozni_node *n) {
   }
   if (qnode != 0) {
     value q = eval(s, qnode);
-    if (q.kind == V_QTY && q.q.known) {
+    if (q.kind == V_QTY && q.q.known && !amount_dims(s, q.q.d)) {
+      ozni_str args[2] = {S(s, dim_name_text(s, q.q.d)), S(s, named(s, LANG(Mass)))};
+      diag_node(s, OZNI_D_TYP_dimension, s->file, nd(s, s->file, qnode), args, 2);
+    } else if (q.kind == V_QTY && q.q.known) {
       f->amount = q.q;
     }
   }
@@ -11762,6 +12083,67 @@ static void check_mark_targets(sema *s, ozni_index file, ozni_index node, ozni_i
   }
 }
 
+static void check_defaults(sema *s, ozni_index file, ozni_index decl, bool dish) {
+  for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Param) {
+      default_fits(s, file, c, dish);
+    }
+  }
+}
+
+static bool serve_listed(const ozni_table *serves, ozni_index name) {
+  for (ozni_index k = 0; k < ozni_table_count(serves); k++) {
+    if (*(const ozni_index *)ozni_table_get(serves, k) == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void check_serve(sema *s, ozni_index file, const ozni_node *serve, ozni_table *serves) {
+  ozni_str name = S(s, serve->text);
+  for (ozni_index c = serve->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *an = nd(s, file, c);
+    if (an->kind != OZNI_N_After) {
+      continue;
+    }
+    if (!serve_listed(serves, an->text)) {
+      ozni_str arg = S(s, an->text);
+      diag(s, OZNI_D_NAM_undefined, file, an->name_start, an->name_end, &arg, 1);
+    }
+    ozni_qty gap;
+    ozni_dimvec time = {{0}};
+    int dim = dim_named(s, LANG(Time));
+    if (dim >= 0) {
+      time.e[dim] = 1;
+    }
+    if (an->first != 0 && value_qty(s, file, an->first, &gap) && gap.known && !dims_equal(gap.d, time)) {
+      ozni_str args[2] = {S(s, dim_name_text(s, gap.d)), S(s, named(s, LANG(Time)))};
+      diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, an->first), args, 2);
+    }
+  }
+  if (serve_listed(serves, serve->text)) {
+    diag(s, OZNI_D_NAM_duplicateDefinition, file, serve->name_start, serve->name_end, &name, 1);
+  } else if (!ozni_table_push(serves, &serve->text, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static void check_serving(sema *s, ozni_index file, ozni_index node, ozni_table *serves, uint32_t depth) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_str written = S(s, n->text);
+  bool plate = n->kind == OZNI_N_Plate, choose = n->kind == OZNI_N_Choose;
+  if (n->kind == OZNI_N_Serve) {
+    check_serve(s, file, n, serves);
+  } else if ((plate || choose) && !str_is(written, "perPerson") && !(plate && str_is(written, "shared"))) {
+    ozni_str args[2] = {word(plate ? "plate" : "choose"), written};
+    diag(s, OZNI_D_TYP_axisValue, file, n->name_start, n->name_end, args, 2);
+  }
+  for (ozni_index c = n->first; depth < 256 && c != 0; c = nd(s, file, c)->next) {
+    check_serving(s, file, c, serves, depth + 1);
+  }
+}
+
 static void check_definitions(sema *s, bool std) {
   if (!std) {
     check_codes(s);
@@ -11785,11 +12167,19 @@ static void check_definitions(sema *s, bool std) {
     }
     for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
       ozni_index an = def_at(s, mi, d)->node;
-      for (ozni_index c = nd(s, m->file, an)->kind == OZNI_N_Action ? nd(s, m->file, an)->first : 0; c != 0;
-           c = nd(s, m->file, c)->next) {
+      ozni_node_kind k = nd(s, m->file, an)->kind;
+      for (ozni_index c = k == OZNI_N_Action ? nd(s, m->file, an)->first : 0; c != 0; c = nd(s, m->file, c)->next) {
         if (nd(s, m->file, c)->kind == OZNI_N_Output && nd(s, m->file, c)->first != 0) {
           check_output(s, m->file, an, nd(s, m->file, c)->first);
         }
+      }
+      bool dish = k == OZNI_N_Recipe || k == OZNI_N_Menu;
+      if (k == OZNI_N_Action || dish) {
+        check_defaults(s, m->file, an, dish);
+      }
+      ozni_table *serves = dish ? ozni_table_new(s->c->arena, sizeof(ozni_index)) : nullptr;
+      if (serves != nullptr) {
+        check_serving(s, m->file, an, serves, 0);
       }
     }
   }
