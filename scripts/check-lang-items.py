@@ -167,10 +167,17 @@ def main():
         elif (kind, name) not in decls:
             missing.append(f"not declared: {name} ({kind})")
     for owner in WHOLE:
-        listed = {name for name, kind, o in rows if kind == "value" and o == owner}
-        for value in values.get(owner, []):
+        listed = [name for name, kind, o in rows if kind == "value" and o == owner]
+        declared = values.get(owner, [])
+        for value in declared:
             if value not in listed:
                 missing.append(f"not declared: the value {value} of {owner} has no row")
+        if sorted(listed) == sorted(declared) and listed != declared:
+            missing.append(f"not declared: the rows of {owner} are not in the order of its declaration")
+    typed = {name for name, kind, _ in rows if kind == "type"}
+    for kind, name in sorted(decls):
+        if kind == "type" and name.endswith("Spec") and name not in typed:
+            missing.append(f"not declared: the type {name} has no row")
 
     names = {name for _, name in decls}
     for found in values.values():

@@ -185,6 +185,25 @@ check "a value of Cleanup without a row" 1 \
   "not declared: the value afterMeal of Cleanup has no row"
 
 fresh
+sed -i 's/^axis cleaning : ordered { none, rinse, wash }/axis cleaning : ordered { none, wash, rinse }/' \
+  "$work/case/std/prelude.ozen"
+check "the values of cleaning in another order" 1 \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "not declared: the rows of cleaning are not in the order of its declaration"
+
+fresh
+printf 'type StoveSpec {\n  burners: Count\n}\n' >> "$work/case/std/prelude.ozen"
+check "a type of the library named Spec without a row" 1 \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "not declared: the type StoveSpec has no row"
+
+fresh
+printf 'type StoveSpec {\n  burners: Count\n}\n' >> "$work/case/std/prelude.ozen"
+echo 'OZNI_LANG(StoveSpec, type, _, "the fields of a stove")' >> "$work/case/table.def"
+check "a type of the library named Spec with a row" 0 \
+  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+
+fresh
 sed -i 's/^axis doneness : ordered { raw, done }/axis doneness : ordered { raw, par, done }/' "$work/case/std/prelude.ozen"
 check "a value of an axis that the core does not read whole" 0 "$ok"
 
