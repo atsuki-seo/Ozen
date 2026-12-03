@@ -1,5 +1,0 @@
-action stew(x: T) -> T<doneness: done> where T: Vegetable
-recipe porkStew {
-  ingredients { pork: 300 g }
-  let stewed = stew(pork)
-}

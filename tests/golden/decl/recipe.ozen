@@ -1,5 +1,5 @@
 // args: debug ast --no-spans
-recipe curryRice(servings: Count in 1..20 = 4) -> Curry requires Oven<maxTemp >= 250 degC> @warn(staining) {
+recipe curryRice(servings: Count in 1..20 = 4) -> Curry @warn(staining) {
   ingredients {
     rice: 600 g
     roux: CurryRoux 100 g

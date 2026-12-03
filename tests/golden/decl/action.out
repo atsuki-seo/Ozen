@@ -21,8 +21,6 @@ File action.ozen
                 Name cut
                 Name style
                 Name size
-    Where T
-      TypeRef Food
     Uses
       TypeRef hands
       TypeRef CuttingSurface
@@ -75,16 +73,8 @@ File action.ozen
             Alt
               BareArg stovetop
         TypeRef Pot
-      Steps
-        Block
-          Call
-            Name boil
-            Name x
-          Call
-            Name rest
-            Name x
-            Quantity 10 min
-            Annotation unattended
+        For
+          Quantity 25..35 min
   Extend cookRice
     Variant autoCooker
       Uses

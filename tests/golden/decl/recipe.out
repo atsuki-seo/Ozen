@@ -8,12 +8,6 @@ File recipe.ozen
         Number 4
     Output
       TypeRef Curry
-    Requires
-      TypeRef Oven
-        TypeArgs
-          Alt
-            StateArg maxTemp >=
-              Quantity 250 degC
     Annotation warn
       Name staining
     Block

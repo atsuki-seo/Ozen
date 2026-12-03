@@ -2,7 +2,6 @@ File rule.ozen
   Rule afterHazard
     TypeRef Hazard
     RuleCase wash
-      AnyUse
     RuleCase none
       TypeRef sameFoodSameState
     Annotation fixed

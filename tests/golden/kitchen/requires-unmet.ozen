@@ -4,7 +4,10 @@ kitchen home {
     stove: IHStove
   }
 }
-recipe onionGratin requires Oven {
+action gratinate(x: T) -> T<doneness: done> {
+  uses Oven for 10 min
+}
+recipe onionGratin {
   ingredients { onion: 1 pcs }
-  let peeled = peel(onion)
+  let baked = onion |> peel |> gratinate
 }

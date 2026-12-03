@@ -223,3 +223,6 @@ cgolden/sched/parallel-join D161 parallel removed
 cgolden/syntax/macro-body D162 macros removed
 cgolden/syntax/quote-placement D162 macros removed
 cgolden/syntax/splice-outside-quote D162 macros removed
+cgolden/actions/where-constraint D164 where removed
+cgolden/decl/resource D172 resource removed
+cgolden/decl/tool D164 tool removed

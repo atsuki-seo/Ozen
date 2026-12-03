@@ -1,5 +1,5 @@
 // args: debug requires
-recipe onionSaute requires Oven {
+recipe onionSaute {
   ingredients { onion: 1 pcs }
   let fried = onion |> peel |> cut(style: slice) |> fry(5 min)
 }
