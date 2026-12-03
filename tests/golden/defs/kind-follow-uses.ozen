@@ -1,0 +1,28 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    stove: GasStove
+    counter: Counter
+    sink: Sink
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: Bowl { count: 4 }
+  }
+}
+action grind(x: Food) -> x {
+  uses Onion, Pot
+  takes 2 min
+}
+action sear(x: Food) -> x<browning: light> {
+  uses HeatSource<stovetpo>, Pot<heatd: medium>
+  takes 2 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let ground = onion |> peel |> grind |> sear
+}

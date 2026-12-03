@@ -1,0 +1,29 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    stove: GasStove
+    counter: Counter
+    sink: Sink
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: Bowl { count: 4 }
+  }
+}
+recipe soup {
+  ingredients {
+    water: Water 400 ml
+    pot: 2 pcs
+  }
+  let boiled = boil(water, 5 min)
+  let all = combine([boiled, pot])
+  all
+}
+menu lunch {
+  let made = make soup
+  serve main {
+    plate perPerson on Onion { made }
+  }
+}

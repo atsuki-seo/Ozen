@@ -1,0 +1,10 @@
+// args: check
+unit scoop : Time = 15 g
+recipe tea {
+  ingredients {
+    water: Water 300 ml
+    sugar: Sugar 2 scoop
+  }
+  let boiled = boil(water, 2 scoop)
+  let sweet = combine([boiled, sugar])
+}

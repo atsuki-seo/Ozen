@@ -1,0 +1,13 @@
+// args: check
+action grind(x: Food, heat: Heat) -> x {
+  variant byHand {
+    uses Onion
+    takes 2 min
+    leaves: starch on Carrot
+  }
+  variant onStove {
+    uses HeatSource<stovetop>, Pot
+    takes 3 min
+    leaves: heat on Pot
+  }
+}

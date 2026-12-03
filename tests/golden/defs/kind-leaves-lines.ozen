@@ -1,0 +1,8 @@
+// args: check
+action toast(x: Food, heat: Heat) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: starch on Pot
+  leaves: starch on Onion
+  leaves: heat on Pot
+}

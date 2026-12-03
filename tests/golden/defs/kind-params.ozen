@@ -1,0 +1,12 @@
+// args: check
+trait Sized(size: soil)
+action stack(xs: [starch], tool: Pot?) -> Mixture {
+  uses hands
+  takes 1 min
+}
+recipe stew(servings: Count = 2, pot: prep) {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

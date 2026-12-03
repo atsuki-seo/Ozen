@@ -1,0 +1,4 @@
+error TYP001 dimension kind-follow-unit.ozen:2:21-2:25 args=["Mass", "Time"]: dimension
+error TYP001 dimension kind-follow-unit.ozen:6:18-6:25 args=["Time", "Mass"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1
