@@ -229,7 +229,7 @@
 {"kind":"type","name":"Kitchen","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"enum","name":"StrictMode","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["off","on"],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"DiagnosticName","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
-{"kind":"type","name":"Person","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
+{"kind":"type","name":"Diner","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Options","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"property","name":"whileWarm","module":"std.prelude","file":2,"local":false,"supers":[],"value":{"text":"serveWithin(5..15 min)","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"property","name":"piping","module":"std.prelude","file":2,"local":false,"supers":[],"value":{"text":"serveWithin(0..3 min)","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[]},

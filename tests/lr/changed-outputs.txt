@@ -7,8 +7,10 @@ tests/golden/api/sarif-mapping.out input-changed
 tests/golden/api/schedule-diags-json.out input-changed
 tests/golden/api/signatures-json.out syntax-dump
 tests/golden/api/text-material.out input-changed
+tests/golden/api/types-json.out registry-list
 tests/golden/bounds/exclusive-range-lower.out input-changed
 tests/golden/bounds/exclusive-space.out input-changed
+tests/golden/bounds/types-json-exclusive.out registry-list
 tests/golden/bundle/global-effects/expected.out input-changed
 tests/golden/cleanup/none.out input-changed
 tests/golden/decl/action.out input-changed
@@ -17,6 +19,7 @@ tests/golden/decl/module.out syntax-dump
 tests/golden/decl/recipe.out input-changed
 tests/golden/decl/rule.out input-changed
 tests/golden/kitchen/requires-unmet.out input-changed
+tests/golden/kitchen/unknown-field.out input-changed
 tests/golden/names/duplicate-definition.out input-changed
 tests/golden/pipe/ast-rules.out syntax-dump
 tests/golden/record/continuation-decl.out syntax-dump
