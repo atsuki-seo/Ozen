@@ -1,7 +1,7 @@
 File action.ozen
   Action cut
     Param x
-      TypeRef T
+      TypeRef Food
         TypeArgs
           Alt
             StateArg shape :
@@ -13,7 +13,7 @@ File action.ozen
       Default
         Quantity 3 mm
     Output
-      TypeRef T
+      TypeRef x
         TypeArgs
           Alt
             StateArg shape :
@@ -32,9 +32,9 @@ File action.ozen
         TypeRef CuttingSurface
   Action simmer
     Param x
-      TypeRef T
+      TypeRef Food
     Output
-      TypeRef T
+      TypeRef x
         TypeArgs
           Alt
             StateArg doneness :
@@ -44,12 +44,12 @@ File action.ozen
         Call
           Name heatUp
           Member simmer
-            Name T
+            Name x
           Member size
             Name x
         Member soften
           Member simmer
-            Name T
+            Name x
   Action cookRice
     Param x
       TypeRef Rice

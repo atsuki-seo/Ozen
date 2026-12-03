@@ -1,7 +1,7 @@
 File alternatives.ozen
   Action cut
     Param x
-      TypeRef T
+      TypeRef Food
         TypeArgs
           Alt
             StateArg shape :

@@ -5,9 +5,9 @@ File continuation-decl.ozen
     Annotation cue
   Action press
     Param x
-      TypeRef T
+      TypeRef Food
     Output
-      TypeRef T
+      TypeRef x
     Annotation deprecated
     Uses
       TypeRef hands

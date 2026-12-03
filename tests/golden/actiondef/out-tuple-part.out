@@ -1,4 +1,4 @@
-error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "head"]: partless
 error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "collar"]: partless
+error TYP009 partless out-tuple-part.ozen:9:24-9:36 args=["Onion", "head"]: partless
 result error errors=2 warnings=0 infos=0
 exit 1

@@ -1,4 +1,4 @@
-error TYP024 unstatedPlace unstated-place.ozen:2:35-2:45: unstated place
+error TYP024 unstatedPlace unstated-place.ozen:2:38-2:48: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:7:23-7:33: unstated place
 error REC004 positionMissing unstated-place.ozen:10:8-10:14 args=["servings"]: position missing
 error REC005 sourceMissing unstated-place.ozen:10:8-10:14 args=["dinner"]: source missing

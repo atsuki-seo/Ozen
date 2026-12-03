@@ -1,4 +1,4 @@
-error TYP024 unstatedPlace unstated-place-off.ozen:2:35-2:45: unstated place
+error TYP024 unstatedPlace unstated-place-off.ozen:2:38-2:48: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:7:23-7:33: unstated place
 warning LIN005 unusedValue unstated-place-off.ozen:14:5-14:8 args=["oil", "Oil"]: unused value
 error TYP024 unstatedPlace unstated-place-off.ozen:14:14-14:24: unstated place
