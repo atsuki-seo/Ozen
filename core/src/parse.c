@@ -2104,14 +2104,16 @@ static bool item(parser *p, ozni_index parent) {
   }
   if (local) {
     mark(p, OZNI_R_local_decl);
-    n = node_here(p, OZNI_N_Local);
     advance(p);
     if (is_decl_word(p)) {
-      add(p, n, decl(p));
+      n = decl(p);
     } else {
       unexpected(p);
     }
-    n = p->failed ? 0 : finish(p, n);
+    n = p->failed ? 0 : n;
+    if (n != 0) {
+      N(p, n)->local = true;
+    }
   } else if (is_decl_word(p)) {
     n = decl(p);
   } else if (at_kw(p, "import")) {

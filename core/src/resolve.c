@@ -19,14 +19,7 @@ typedef struct scope_entry {
   ozni_index name;
 } scope_entry;
 
-typedef struct walker {
-  ozni_project *pr;
-  ozni_index mod;
-  ozni_ast *ast;
-  ozni_table *scope;
-  bool in_dish;
-  uint32_t depth;
-} walker;
+typedef ozni_resolver walker;
 
 static ozni_str str_of(const ozni_ctx *c, ozni_index id) { return ozni_intern_get(c->names, id); }
 
@@ -477,14 +470,8 @@ static void collect_values(ozni_project *pr, ozni_index file, const ozni_node *d
 
 static void collect_items(ozni_project *pr, ozni_index mi, ozni_index file, ozni_index root);
 
-static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_index item, bool local) {
+static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_index item) {
   const ozni_node *n = node(pr, file, item);
-  if (n->kind == OZNI_N_Local) {
-    if (n->first != 0) {
-      collect_item(pr, mi, file, n->first, true);
-    }
-    return;
-  }
   if (n->kind == OZNI_N_Module) {
     ozni_str name = str_of(pr->c, n->text);
     if (name.len >= 3 && memcmp(name.p, "std", 3) == 0 && (name.len == 3 || name.p[3] == '.') &&
@@ -505,7 +492,7 @@ static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_
       if (cn->kind == OZNI_N_Name && reserved_name(pr, M(pr, mi), cn->text)) {
         report_reserved(pr, file, cn);
       } else if (cn->kind == OZNI_N_Name) {
-        add_def(pr, mi, cn->text, c, local);
+        add_def(pr, mi, cn->text, c, n->local);
       }
     }
     return;
@@ -523,13 +510,13 @@ static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_
     collect_values(pr, file, n);
   }
   if (names_decl(n->kind) && n->text != 0) {
-    add_def(pr, mi, n->text, item, local);
+    add_def(pr, mi, n->text, item, n->local);
   }
 }
 
 static void collect_items(ozni_project *pr, ozni_index mi, ozni_index file, ozni_index root) {
   for (ozni_index i = node(pr, file, root)->first; i != 0; i = node(pr, file, i)->next) {
-    collect_item(pr, mi, file, i, false);
+    collect_item(pr, mi, file, i);
   }
 }
 
@@ -1495,6 +1482,39 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
   }
 }
 
+bool ozni_resolver_init(ozni_project *pr, ozni_index mod, ozni_resolver *r) {
+  ozni_table *scope = ozni_table_new(pr->c->arena, sizeof(scope_entry));
+  *r = (ozni_resolver){pr, mod, &pr->asts[M(pr, mod)->file], scope, false, 0};
+  if (scope == nullptr) {
+    pr->c->oom = true;
+  }
+  return scope != nullptr;
+}
+
+void ozni_resolver_forget(ozni_resolver *r) { ozni_table_truncate(r->scope, 0); }
+
+void ozni_resolver_know(ozni_resolver *r, ozni_index name) {
+  scope_entry e = {name};
+  if (!scope_has(r, name) && !ozni_table_push(r->scope, &e, nullptr)) {
+    r->pr->c->oom = true;
+  }
+}
+
+bool ozni_resolve_name(ozni_resolver *r, ozni_index name, uint32_t start, uint32_t end) {
+  ozni_index file = M(r->pr, r->mod)->file;
+  const ozni_node at = {.span = {file, start, end}};
+  return resolve_name(r, name, file, &at).kind != F_NONE;
+}
+
+void ozni_resolve_expr(ozni_resolver *r, ozni_index expr) { resolve_expr(r, M(r->pr, r->mod)->file, expr); }
+
+void ozni_resolve_type(ozni_resolver *r, ozni_index type) { resolve_types(r, M(r->pr, r->mod)->file, type); }
+
+void ozni_resolve_undefined(ozni_resolver *r, ozni_index name, uint32_t start, uint32_t end) {
+  ozni_str arg = str_of(r->pr->c, name);
+  diag(r->pr, OZNI_D_NAM_undefined, M(r->pr, r->mod)->file, start, end, &arg, 1);
+}
+
 /* Loading */
 
 bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_project *pr) {
@@ -1596,6 +1616,9 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   }
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !c->oom; mi++) {
     resolve_bodies(pr, mi);
+  }
+  if (!c->oom) {
+    ozni_defcheck(pr, false);
   }
   return !c->oom;
 }
@@ -1704,10 +1727,6 @@ ozni_index ozni_project_import_target(const ozni_project *pr, ozni_index mod, oz
 
 ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind) {
   const ozni_node *n = ozni_node_get(ast, item);
-  if (n->kind == OZNI_N_Local && n->first != 0) {
-    item = n->first;
-    n = ozni_node_get(ast, item);
-  }
   const ozni_node *type = n->kind == OZNI_N_Kitchen && n->first != 0 ? ozni_node_get(ast, n->first) : nullptr;
   bool typed = type != nullptr && type->kind == OZNI_N_TypeRef && !str_eq(str_of(c, type->text), LANG(Kitchen));
   ozni_node_kind is = typed ? OZNI_N_Options : n->kind;

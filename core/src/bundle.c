@@ -54,15 +54,10 @@ static ozni_index top_item(const bundler *b, ozni_index mi, ozni_index at) {
   return 0;
 }
 
-static ozni_node_kind item_kind(const bundler *b, ozni_index file, ozni_index i) {
-  const ozni_node *n = nd(b, file, i);
-  return n->kind == OZNI_N_Local && n->first != 0 ? nd(b, file, n->first)->kind : n->kind;
-}
-
 static void take(bundler *b, ozni_index mi, ozni_index top) {
   ozni_index file = mod(b, mi)->file;
-  if (top == 0 || !user_module(b, mi) || b->marked[file][top] || item_kind(b, file, top) == OZNI_N_Kitchen ||
-      item_kind(b, file, top) == OZNI_N_Options) {
+  if (top == 0 || !user_module(b, mi) || b->marked[file][top] || nd(b, file, top)->kind == OZNI_N_Kitchen ||
+      nd(b, file, top)->kind == OZNI_N_Options) {
     return;
   }
   b->marked[file][top] = true;
@@ -118,7 +113,7 @@ static void take_global(bundler *b) {
       continue;
     }
     for (ozni_index i = nd(b, m->file, m->root)->first; i != 0; i = nd(b, m->file, i)->next) {
-      ozni_node_kind k = item_kind(b, m->file, i);
+      ozni_node_kind k = nd(b, m->file, i)->kind;
       if (k == OZNI_N_Extend || k == OZNI_N_Rule || k == OZNI_N_Check) {
         take(b, mi, i);
       }
@@ -223,16 +218,45 @@ static uint32_t leading_comments(const char *t, uint32_t start) {
   return ls;
 }
 
+static bool word_char(char ch) {
+  return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '_' ||
+         (unsigned char)ch >= 0x80;
+}
+
+static uint32_t local_word(const char *t, uint32_t from, uint32_t to) {
+  uint32_t at = to;
+  for (uint32_t k = from; k < to; k++) {
+    if (to - k >= 2 && t[k] == '/' && t[k + 1] == '/') {
+      while (k < to && t[k] != '\n') {
+        k++;
+      }
+    } else if (to - k >= 2 && t[k] == '/' && t[k + 1] == '*') {
+      k += 2;
+      while (k + 1 < to && (t[k] != '*' || t[k + 1] != '/')) {
+        k++;
+      }
+      k++;
+    } else if (to - k >= 5 && memcmp(t + k, "local", 5) == 0 && (k == 0 || !word_char(t[k - 1])) &&
+               (k + 5 == to || !word_char(t[k + 5]))) {
+      at = k;
+    }
+  }
+  return at;
+}
+
 static void put_items(bundler *b, ozni_buf *out, ozni_index mi) {
   const ozni_module *m = mod(b, mi);
   const char *t = b->c->srcs[m->file].text;
   bool first = true;
+  uint32_t after = nd(b, m->file, m->root)->span.start;
   for (ozni_index i = nd(b, m->file, m->root)->first; i != 0; i = nd(b, m->file, i)->next) {
+    const ozni_node *n = nd(b, m->file, i);
+    uint32_t start = n->local ? local_word(t, after, n->span.start) : n->span.start;
+    after = n->span.end;
     if (!b->marked[m->file][i]) {
       continue;
     }
-    const ozni_node *n = nd(b, m->file, i);
-    uint32_t from = leading_comments(t, n->span.start);
+    uint32_t from = leading_comments(t, start);
     ozni_buf_puts(out, first ? "" : "\n");
     ozni_buf_put(out, t + from, n->span.end - from);
     ozni_buf_puts(out, "\n");

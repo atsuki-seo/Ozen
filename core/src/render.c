@@ -340,6 +340,7 @@ static void dump(const ozni_ctx *c, const ozni_ast *ast, ozni_index i, unsigned 
   for (unsigned k = 0; k < depth; k++) {
     ozni_buf_puts(b, "  ");
   }
+  ozni_buf_puts(b, n->local ? "local " : "");
   ozni_buf_puts(b, ozni_node_kind_name(n->kind));
   ozni_index child = n->first;
   if (n->kind == OZNI_N_String || n->kind == OZNI_N_MlString) {

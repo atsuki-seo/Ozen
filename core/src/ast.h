@@ -5,7 +5,7 @@
 #include "ctx.h"
 
 #define OZNI_NODE_KINDS(X)                                                                              \
-  X(Error) X(File) X(Local) X(Dimension) X(Unit) X(Base) X(Axis) X(Enum) X(Value) X(Finer) X(Trait)     \
+  X(Error) X(File) X(Dimension) X(Unit) X(Base) X(Axis) X(Enum) X(Value) X(Finer) X(Trait)              \
   X(Ingredient) X(Kind) X(Vessel) X(Dirt) X(Alias) X(Rule) X(RuleCase) X(Property) X(Source) X(Action)  \
   X(Extend) X(Param) X(Default) X(Output) X(Recipe) X(Menu) X(Kitchen) X(Options) X(Type) X(TypeField)  \
   X(Check) X(Package) X(Module) X(Bundle) X(BundleFrom) X(Phrases) X(Import) X(ImportName)              \
@@ -27,6 +27,7 @@ typedef enum ozni_node_kind : uint8_t {
 
 typedef struct ozni_node {
   ozni_node_kind kind;
+  bool local;
   ozni_span span;
   ozni_index text;
   ozni_index text2;
