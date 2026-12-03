@@ -91,5 +91,6 @@ typedef enum ozni_sema_out : uint8_t {
 } ozni_sema_out;
 
 [[nodiscard]] bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir);
+[[nodiscard]] bool ozni_sema_std(ozni_project *pr);
 
 #endif

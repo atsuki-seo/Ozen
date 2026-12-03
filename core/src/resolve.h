@@ -119,6 +119,7 @@ const char *ozni_decl_word(ozni_node_kind k);
 bool ozni_render_public(const ozni_project *pr, ozni_buf *b, unsigned emit);
 bool ozni_render_entry(ozni_project *pr, const char *entry, ozni_buf *b, bool *ok);
 [[nodiscard]] bool ozni_apply_levels(ozni_project *pr);
+[[nodiscard]] bool ozni_level_names_std(ozni_project *pr);
 void ozni_defcheck(ozni_project *pr, bool std);
 
 #endif

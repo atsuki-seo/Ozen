@@ -124,7 +124,7 @@ static bool matches_within(const levels *l, ozni_str sel, const ozni_diag *d, ui
 
 static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) { return matches_within(l, sel, d, 0); }
 
-static void collect_groups(levels *l) {
+static void collect_groups(levels *l, bool std) {
   for (ozni_index mi = 0; mi < ozni_table_count(l->pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(l->pr, mi);
     for (ozni_index c = nd(l, m->file, m->root)->first; c != 0; c = nd(l, m->file, c)->next) {
@@ -143,7 +143,7 @@ static void collect_groups(levels *l) {
         continue;
       }
       for (ozni_index a = nd(l, m->file, v->first)->next; a != 0; a = nd(l, m->file, a)->next) {
-        member e = {n->text, nd(l, m->file, a)->text, nd(l, m->file, a)->span, !m->is_std};
+        member e = {n->text, nd(l, m->file, a)->text, nd(l, m->file, a)->span, m->is_std == std};
         if (nd(l, m->file, a)->kind == OZNI_N_Name && !ozni_table_push(l->groups, &e, nullptr)) {
           l->c->oom = true;
         }
@@ -217,27 +217,40 @@ static int apply_level(int level, ozni_severity *sev) {
   return level == OZNI_LEVEL_ALLOW || level == OZNI_LEVEL_EXPECT;
 }
 
-bool ozni_apply_levels(ozni_project *pr) {
-  levels l = {pr, pr->c, nullptr, nullptr, nullptr};
-  l.groups = ozni_table_new(pr->c->arena, sizeof(member));
-  l.notes = ozni_table_new(pr->c->arena, sizeof(note));
-  l.checks = ozni_table_new(pr->c->arena, sizeof(check));
-  if (l.groups == nullptr || l.notes == nullptr || l.checks == nullptr) {
+static bool collect(levels *l, bool std) {
+  ozni_project *pr = l->pr;
+  l->groups = ozni_table_new(pr->c->arena, sizeof(member));
+  l->notes = ozni_table_new(pr->c->arena, sizeof(note));
+  l->checks = ozni_table_new(pr->c->arena, sizeof(check));
+  if (l->groups == nullptr || l->notes == nullptr || l->checks == nullptr) {
     return false;
   }
-  ozni_index total = ozni_table_count(pr->c->diags);
-  collect_groups(&l);
+  collect_groups(l, std);
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
-    if (!m->is_std) {
-      collect_notes(&l, m->file, m->root, 0);
+    if (m->is_std == std) {
+      collect_notes(l, m->file, m->root, 0);
     }
   }
-  for (ozni_index k = 0; k < ozni_table_count(l.groups); k++) {
-    const member *e = ozni_table_get(l.groups, k);
-    if (e->checked && !known(&l, text_of(pr->c, e->name))) {
-      add_diag(&l, OZNI_D_NAM_unknownDiagnostic, e->at.file, e->at.start, e->at.end, text_of(pr->c, e->name));
+  for (ozni_index k = 0; k < ozni_table_count(l->groups); k++) {
+    const member *e = ozni_table_get(l->groups, k);
+    if (e->checked && !known(l, text_of(pr->c, e->name))) {
+      add_diag(l, OZNI_D_NAM_unknownDiagnostic, e->at.file, e->at.start, e->at.end, text_of(pr->c, e->name));
     }
+  }
+  return true;
+}
+
+bool ozni_level_names_std(ozni_project *pr) {
+  levels l = {pr, pr->c, nullptr, nullptr, nullptr};
+  return collect(&l, true) && !pr->c->oom;
+}
+
+bool ozni_apply_levels(ozni_project *pr) {
+  levels l = {pr, pr->c, nullptr, nullptr, nullptr};
+  ozni_index total = ozni_table_count(pr->c->diags);
+  if (!collect(&l, false)) {
+    return false;
   }
   const ozni_settings *set = &pr->c->set;
   for (size_t k = 0; k < set->nlevels; k++) {

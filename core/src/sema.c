@@ -11762,12 +11762,14 @@ static void check_mark_targets(sema *s, ozni_index file, ozni_index node, ozni_i
   }
 }
 
-static void check_definitions(sema *s) {
-  check_codes(s);
+static void check_definitions(sema *s, bool std) {
+  if (!std) {
+    check_codes(s);
+  }
   check_durations(s);
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
-    if (m->is_std) {
+    if (m->is_std != std) {
       continue;
     }
     s->mod = mi;
@@ -11857,6 +11859,18 @@ static ozni_table *entry_dishes(sema *s) {
   return refs;
 }
 
+bool ozni_sema_std(ozni_project *pr) {
+  sema s = {.pr = pr, .c = pr->c};
+  s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
+  s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
+  if (s.dims == nullptr || s.units == nullptr) {
+    return false;
+  }
+  build_units(&s);
+  check_definitions(&s, true);
+  return !pr->c->oom;
+}
+
 bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir) {
   sema s = {.pr = pr,
             .c = pr->c,
@@ -11889,7 +11903,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   }
   build_units(&s);
   check_axes(&s);
-  check_definitions(&s);
+  check_definitions(&s, false);
   check_kitchens(&s);
   setup_configs(&s);
   load_rules(&s);

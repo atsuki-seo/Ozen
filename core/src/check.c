@@ -58,6 +58,7 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   bool loaded = ozni_project_load(&c, srcs, given, &pr);
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit && mode == OZNI_MODE_STD_CHECK) {
     ozni_defcheck(&pr, true);
+    loaded = ozni_sema_std(&pr) && ozni_level_names_std(&pr);
   }
   bool steps = mode == OZNI_MODE_STEPS || mode == OZNI_MODE_REQUIRES || mode == OZNI_MODE_IR ||
                mode == OZNI_MODE_SCHEDULE || mode == OZNI_MODE_RECORD;
