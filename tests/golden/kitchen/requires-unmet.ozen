@@ -4,7 +4,7 @@ kitchen home {
     stove: IHStove
   }
 }
-action gratinate(x: T) -> T<doneness: done> {
+action gratinate(x: Food) -> x<doneness: done> {
   uses Oven for 10 min
 }
 recipe onionGratin {

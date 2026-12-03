@@ -1,5 +1,5 @@
 // args: debug schedule --entry dinner --kitchen home --options today
-action stewB(x: T) -> T<doneness: done> {
+action stewB(x: Food) -> x<doneness: done> {
   uses hands for 30 min
 }
 recipe stew {

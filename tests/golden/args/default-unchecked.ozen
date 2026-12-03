@@ -1,7 +1,7 @@
-action slowChill(x: T, time: Time = 3 ml) -> T {
+action slowChill(x: Food, time: Time = 3 ml) -> x {
   uses hands
 }
-action quickChill(x: T, time: Time = 3 ml) -> T {
+action quickChill(x: Food, time: Time = 3 ml) -> x {
   steps {
     let chilled = chill(x, time)
   }

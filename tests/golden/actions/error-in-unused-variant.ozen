@@ -1,4 +1,4 @@
-action steam(x: T) -> T<doneness: done> {
+action steam(x: Food) -> x<doneness: done> {
   variant pot {
     uses HeatSource<stovetop>, Pot for 10 min
   }

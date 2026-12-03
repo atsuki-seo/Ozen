@@ -1,2 +1,2 @@
 // args: debug entry
-action stir(x: T) -> T
+action stir(x: Food) -> x

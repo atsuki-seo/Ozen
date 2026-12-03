@@ -1,4 +1,4 @@
-action stir(x: T, heat: Heat) -> T {
+action stir(x: Food, heat: Heat) -> x {
   uses hands, HeatSource<stovetop>, Pot
 }
 recipe friedEgg {

@@ -1,9 +1,9 @@
-action quickA(x: T, t: Time) -> T {
+action quickA(x: Food, t: Time) -> x {
   steps {
     let fried = fry(x, 1 min)
   }
 }
-action quickB(x: T, t: Time) -> T {
+action quickB(x: Food, t: Time) -> x {
   steps {
     let fried = fry(x, t)
   }

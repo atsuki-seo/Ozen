@@ -1,5 +1,5 @@
 // args: check --record
-action warmMaybe(x: T, time: Time? = 1 min) -> T<doneness: done> {
+action warmMaybe(x: Food, time: Time? = 1 min) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot for 1 min
 }
 recipe sliced(servings: 2) {

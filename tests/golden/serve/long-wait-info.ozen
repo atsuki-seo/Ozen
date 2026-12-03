@@ -1,5 +1,5 @@
 // args: debug schedule --entry dinner --options today
-action stewY(soupBowl: T) -> T<doneness: done> {
+action stewY(soupBowl: Food) -> soupBowl<doneness: done> {
   uses hands for 40 min
 }
 recipe clearSoup {

@@ -1,9 +1,9 @@
-action quick(x: T, t: Time) -> T {
+action quick(x: Food, t: Time) -> x {
   steps {
     let fried = fry(x, t)
   }
 }
-action twice(x: T, t: Time) -> T {
+action twice(x: Food, t: Time) -> x {
   steps {
     let fried = fry(x, t)
     let rested = rest(fried, t)

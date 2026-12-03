@@ -1,4 +1,4 @@
-action plateHot(x: T<doneness >= done>) -> T
+action plateHot(x: Food<doneness >= done>) -> x
 recipe vegetablePlate {
   ingredients {
     onion: 1 pcs

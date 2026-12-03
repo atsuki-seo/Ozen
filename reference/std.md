@@ -4,20 +4,20 @@
 
 `std` defines 33 actions. Each entry gives the call, the sentence a recipe text uses,
 the parameters with their types, the state each input must be in, and the equipment it uses.
-A type such as `T<shape: peeled>` means any ingredient `T` in that state; `|` separates
+A type such as `Food<shape: peeled>` means any ingredient in that state; `|` separates
 alternatives.
 
 ## `beat`
 
 ```
-beat(x: T<shape: cracked>) -> T<shape: beaten>
+beat(x: Food<shape: cracked>) -> x<shape: beaten>
 ```
 
 Recipe text: "Beat <x>"
 
 Parameters:
 
-- `x`: `T<shape: cracked>`
+- `x`: `Food<shape: cracked>`
 
 Requires:
 
@@ -28,14 +28,14 @@ Requires:
 ## `blend`
 
 ```
-blend(x: T<shape != inShell>) -> T<shape: pureed>
+blend(x: Food<shape != inShell>) -> x<shape: pureed>
 ```
 
 Recipe text: "Blend <x>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 
 Requires:
 
@@ -46,14 +46,14 @@ Requires:
 ## `boil`
 
 ```
-boil(x: T, time: Time in 0 s<..) -> T<doneness: done>
+boil(x: Food, time: Time in 0 s<..) -> x<doneness: done>
 ```
 
 Recipe text: "Boil <x> for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`
 
 - Uses `HeatSource<stovetop>`, `Pot`
@@ -61,7 +61,7 @@ Parameters:
 ## `boilWater`
 
 ```
-boilWater(x: Water) -> Water<doneness: done>
+boilWater(x: Water) -> x<doneness: done>
 ```
 
 Recipe text: "Bring <x> to a boil"
@@ -75,14 +75,14 @@ Parameters:
 ## `chill`
 
 ```
-chill(x: T, time: Time in 0 s<..) -> T
+chill(x: Food, time: Time in 0 s<..) -> x
 ```
 
 Recipe text: "Chill <x> for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`
 
 - Uses `Chilling`
@@ -104,14 +104,14 @@ Parameters:
 ## `combine`
 
 ```
-combine(xs: [T]) -> Mixture
+combine(xs: [Food]) -> Mixture
 ```
 
 Recipe text: "Combine <xs>"
 
 Parameters:
 
-- `xs`: `[T]`
+- `xs`: `[Food]`
 
 ## `cookRice`
 
@@ -139,14 +139,14 @@ Requires:
 ## `crack`
 
 ```
-crack(x: T<shape: inShell, doneness: raw>) -> T<shape: cracked>
+crack(x: Food<shape: inShell, doneness: raw>) -> x<shape: cracked>
 ```
 
 Recipe text: "Crack <x> into a bowl"
 
 Parameters:
 
-- `x`: `T<shape: inShell, doneness: raw>`
+- `x`: `Food<shape: inShell, doneness: raw>`
 
 Requires:
 
@@ -157,14 +157,14 @@ Requires:
 ## `cut`
 
 ```
-cut(x: T<shape: peeled | shape: cut | SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> T<shape: cut(style, size)>
+cut(x: Food<shape: peeled | shape: cut | SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> x<shape: cut(style, size)>
 ```
 
 Recipe text: "Cut <x> into <style> (<size>)"
 
 Parameters:
 
-- `x`: `T<shape: peeled | shape: cut | SkinEdible, shape: whole>`
+- `x`: `Food<shape: peeled | shape: cut | SkinEdible, shape: whole>`
 - `style`: `CutStyle`
 - `size`: `Length in 0 mm<..`, default `3 mm`
 
@@ -177,14 +177,14 @@ Requires:
 ## `deepFry`
 
 ```
-deepFry(x: T<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> T<doneness: done, browning: golden>
+deepFry(x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden>
 ```
 
 Recipe text: "Deep-fry <x> in oil at <temp> for <time>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 - `oil`: `Oil`
 - `time`: `Time in 0 s<..`
 - `temp`: `Temperature`, default `170 degC`
@@ -198,28 +198,28 @@ Requires:
 ## `discard`
 
 ```
-discard(x: T)
+discard(x: Food)
 ```
 
 Recipe text: "Discard <x>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 
 - Uses `hands` for `0.1..0.5 min`
 
 ## `dissolve`
 
 ```
-dissolve(x: T<shape != inShell>) -> T
+dissolve(x: Food<shape != inShell>) -> x
 ```
 
 Recipe text: "Dissolve <x>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 
 Requires:
 
@@ -230,14 +230,14 @@ Requires:
 ## `drain`
 
 ```
-drain(x: T<prep has washed | prep has soaked>) -> T
+drain(x: Food<prep has washed | prep has soaked>) -> x
 ```
 
 Recipe text: "Drain <x>"
 
 Parameters:
 
-- `x`: `T<prep has washed | prep has soaked>`
+- `x`: `Food<prep has washed | prep has soaked>`
 
 Requires:
 
@@ -248,14 +248,14 @@ Requires:
 ## `fillet`
 
 ```
-fillet(x: T<RoundFish>) -> (T<head>, T<collar>, T<back>, T<belly>, T<frame>, T<skin>, T<guts>, T<scales>)
+fillet(x: Food<RoundFish>) -> (x<head>, x<collar>, x<back>, x<belly>, x<frame>, x<skin>, x<guts>, x<scales>)
 ```
 
 Recipe text: "Fillet <x>"
 
 Parameters:
 
-- `x`: `T<RoundFish>`
+- `x`: `Food<RoundFish>`
 
 Requires:
 
@@ -266,14 +266,14 @@ Requires:
 ## `fry`
 
 ```
-fry(x: T<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> T<doneness: done, browning: light>
+fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light>
 ```
 
 Recipe text: "Fry <x> over <heat> heat for <time>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `medium`
 
@@ -286,14 +286,14 @@ Requires:
 ## `layer`
 
 ```
-layer(x: T<shape != inShell>) -> T
+layer(x: Food<shape != inShell>) -> x
 ```
 
 Recipe text: "Layer <x>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 
 Requires:
 
@@ -304,14 +304,14 @@ Requires:
 ## `loosen`
 
 ```
-loosen(x: T<Noodle>) -> T
+loosen(x: Food<Noodle>) -> x
 ```
 
 Recipe text: "Loosen <x>"
 
 Parameters:
 
-- `x`: `T<Noodle>`
+- `x`: `Food<Noodle>`
 
 Requires:
 
@@ -322,14 +322,14 @@ Requires:
 ## `mix`
 
 ```
-mix(x: T<shape != inShell>) -> T
+mix(x: Food<shape != inShell>) -> x
 ```
 
 Recipe text: "Mix <x>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 
 Requires:
 
@@ -340,14 +340,14 @@ Requires:
 ## `parboil`
 
 ```
-parboil(x: T, time: Time in 0 s<..) -> T<doneness: par>
+parboil(x: Food, time: Time in 0 s<..) -> x<doneness: par>
 ```
 
 Recipe text: "Parboil <x> for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`
 
 - Uses `HeatSource<stovetop>`, `Pot`
@@ -355,14 +355,14 @@ Parameters:
 ## `peel`
 
 ```
-peel(x: T<Peelable, shape: whole | shape: inShell, doneness >= done>) -> T<shape: peeled>
+peel(x: Food<Peelable, shape: whole | shape: inShell, doneness >= done>) -> x<shape: peeled>
 ```
 
 Recipe text: "Peel <x>"
 
 Parameters:
 
-- `x`: `T<Peelable, shape: whole | shape: inShell, doneness >= done>`
+- `x`: `Food<Peelable, shape: whole | shape: inShell, doneness >= done>`
 
 Requires:
 
@@ -373,42 +373,42 @@ Requires:
 ## `plate`
 
 ```
-plate(x: T)
+plate(x: Food)
 ```
 
 Recipe text: "Plate <x>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 
 - Uses `hands`, `Vessel` for `0.3..1 min`
 
 ## `rest`
 
 ```
-rest(x: T, time: Time in 0 s<..) -> T
+rest(x: Food, time: Time in 0 s<..) -> x
 ```
 
 Recipe text: "Let <x> rest for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`
 
 ## `season`
 
 ```
-season(x: T<shape != inShell>, with: T<Seasoning>) -> T
+season(x: Food<shape != inShell>, with: Food<Seasoning>) -> x
 ```
 
 Recipe text: "Season <x> with <with>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
-- `with`: `T<Seasoning>`
+- `x`: `Food<shape != inShell>`
+- `with`: `Food<Seasoning>`
 
 Requires:
 
@@ -420,14 +420,14 @@ Requires:
 ## `simmer`
 
 ```
-simmer(x: T, time: Time in 0 s<.., heat: Heat = low) -> T<doneness: done>
+simmer(x: Food, time: Time in 0 s<.., heat: Heat = low) -> x<doneness: done>
 ```
 
 Recipe text: "Simmer <x> over <heat> heat for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `low`
 
@@ -436,14 +436,14 @@ Parameters:
 ## `soak`
 
 ```
-soak(x: T, time: Time in 0 s<.. = 30 min) -> T<prep has soaked(time)>
+soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<prep has soaked(time)>
 ```
 
 Recipe text: "Soak <x> for <time>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 - `time`: `Time in 0 s<..`, default `30 min`
 
 - Uses `Container`
@@ -451,28 +451,28 @@ Parameters:
 ## `store`
 
 ```
-store(x: T)
+store(x: Food)
 ```
 
 Recipe text: "Put <x> in the fridge"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 
 - Uses `hands`, `Chilling` for `0.3..1 min`
 
 ## `tear`
 
 ```
-tear(x: T<LeafyVegetable>) -> T<shape: cut(biteSize)>
+tear(x: Food<LeafyVegetable>) -> x<shape: cut(biteSize)>
 ```
 
 Recipe text: "Tear <x> by hand"
 
 Parameters:
 
-- `x`: `T<LeafyVegetable>`
+- `x`: `Food<LeafyVegetable>`
 
 Requires:
 
@@ -483,14 +483,14 @@ Requires:
 ## `toss`
 
 ```
-toss(x: T<shape != inShell>) -> T
+toss(x: Food<shape != inShell>) -> x
 ```
 
 Recipe text: "Toss <x>"
 
 Parameters:
 
-- `x`: `T<shape != inShell>`
+- `x`: `Food<shape != inShell>`
 
 Requires:
 
@@ -501,14 +501,14 @@ Requires:
 ## `warm`
 
 ```
-warm(x: T) -> T
+warm(x: Food) -> x
 ```
 
 Recipe text: "Warm <x>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 
 - Variant `microwave`:
   - Uses `HeatSource<microwave>` for `0.5..1 min`
@@ -520,28 +520,28 @@ Parameters:
 ## `wash`
 
 ```
-wash(x: T) -> T<prep has washed>
+wash(x: Food) -> x<prep has washed>
 ```
 
 Recipe text: "Wash <x>"
 
 Parameters:
 
-- `x`: `T`
+- `x`: `Food`
 
 - Uses `hands`, `Washing` for `1..3 min`
 
 ## `whip`
 
 ```
-whip(x: T<Liquid, shape != inShell>) -> WhippedCream
+whip(x: Food<Liquid, shape != inShell>) -> WhippedCream
 ```
 
 Recipe text: "Whip <x>"
 
 Parameters:
 
-- `x`: `T<Liquid, shape != inShell>`
+- `x`: `Food<Liquid, shape != inShell>`
 
 Requires:
 

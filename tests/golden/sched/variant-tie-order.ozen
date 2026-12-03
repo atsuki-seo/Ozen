@@ -1,5 +1,5 @@
 // args: debug schedule --kitchen home --options today
-action steam(x: T) -> T<doneness: done> {
+action steam(x: Food) -> x<doneness: done> {
   variant basket {
     uses HeatSource<stovetop>, Pot for 10 min @unattended
   }

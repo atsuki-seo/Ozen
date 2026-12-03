@@ -1,8 +1,8 @@
 // args: debug schedule --options today
-action knead(x: T) -> T {
+action knead(x: Food) -> x {
   uses hands for 2 min
 }
-action proof(x: T) -> T {
+action proof(x: Food) -> x {
   uses WorkSurface for 30 min
 }
 recipe riceBall {

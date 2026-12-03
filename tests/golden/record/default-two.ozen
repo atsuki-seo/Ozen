@@ -1,5 +1,5 @@
 // args: check --record
-action warmUp(x: T, time: Time = 1 min, heat: Heat = low) -> T<doneness: done> {
+action warmUp(x: Food, time: Time = 1 min, heat: Heat = low) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot for 1 min
 }
 recipe warmMilk(servings: 1) {

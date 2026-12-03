@@ -1,6 +1,6 @@
 dimension Angle
 unit deg : Angle = base
-action tilt(x: T, by: Angle) -> T {
+action tilt(x: Food, by: Angle) -> x {
   uses hands
 }
 recipe hiyayakko {

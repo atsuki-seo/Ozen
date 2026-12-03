@@ -15,7 +15,7 @@ ingredient Saba : Fish, Hazard, RawEdible, SkinEdible {
     frame
   }
 }
-action fillet3(x: T) -> (T<fillet>, T<head>, T<frame>)
+action fillet3(x: Food) -> (x<fillet>, x<head>, x<frame>)
 recipe simesaba {
   ingredients { saba: 1000 g }
   let (body, head, bones) = fillet3(saba)

@@ -1,6 +1,6 @@
 // args: debug steps --record
 enum TrialCue { sticky } @cue
-action warmGently(x: T, time: Time) -> T<doneness: par> {
+action warmGently(x: Food, time: Time) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot for time
 }
 recipe riceCake(servings: 2) {

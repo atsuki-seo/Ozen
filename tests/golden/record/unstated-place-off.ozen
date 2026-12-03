@@ -1,8 +1,8 @@
 // args: check
-action warmFor(x: T, time: Time = [unstated]) -> T<doneness: done> {
+action warmFor(x: Food, time: Time = [unstated]) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot for 1 min
 }
-action fryInside(x: T<shape != inShell>) -> T<doneness: done, browning: light> {
+action fryInside(x: Food<shape != inShell>) -> x<doneness: done, browning: light> {
   steps {
     let done = fry(x, [unstated], heat: medium)
   }

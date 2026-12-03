@@ -1,9 +1,9 @@
 // args: debug ir
-action stew(smallStew: T) -> T<doneness: done> {
+action stew(smallStew: Food) -> smallStew<doneness: done> {
   uses HeatSource<stovetop>, Pot @unattended
   takes heating(smallStew, simmer, 2)
 }
-action stewWide(smallStew: T) -> T<doneness: done> {
+action stewWide(smallStew: Food) -> smallStew<doneness: done> {
   uses HeatSource<stovetop>, Pot @unattended
   takes heating(smallStew, simmer, 1..2)
 }

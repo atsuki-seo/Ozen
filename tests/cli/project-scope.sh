@@ -3,7 +3,7 @@
 . "$(dirname "$0")/lib.sh"
 package
 file pantry/defs.ozen <<'OZEN'
-action rinseTwice(x: T) -> T {
+action rinseTwice(x: Food) -> x {
   uses hands for 1 min
 }
 OZEN

@@ -1,5 +1,5 @@
 // args: debug steps
-action softCook(x: T) -> T {
+action softCook(x: Food) -> x {
   steps {
     let cooked = simmer(x, until: doneness >= par)
   }

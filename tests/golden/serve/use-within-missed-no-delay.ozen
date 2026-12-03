@@ -1,14 +1,14 @@
 // args: debug schedule --options today
-action whisk(x: T) -> T {
+action whisk(x: Food) -> x {
   uses hands for 5 min
 }
-action slice(x: T) -> T {
+action slice(x: Food) -> x {
   uses hands for 20 min
 }
-action fold(x: T) -> T {
+action fold(x: Food) -> x {
   uses hands for 2 min
 }
-action top(x: T, with: U) -> T {
+action top(x: Food, with: Food) -> x {
   uses hands for 2 min
 }
 recipe bananaCream {

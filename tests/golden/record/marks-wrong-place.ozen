@@ -3,7 +3,7 @@ source homeNotes {
   kind: "notebook"
 }
 enum Texture { sticky }
-action press(x: T) -> T @supplied(other, reason: "r") @cue {
+action press(x: Food) -> x @supplied(other, reason: "r") @cue {
   uses hands for 1 min
 }
 recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 1) {

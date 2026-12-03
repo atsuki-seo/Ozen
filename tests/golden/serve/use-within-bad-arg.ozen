@@ -1,4 +1,4 @@
-action whisk(x: T) -> T {
+action whisk(x: Food) -> x {
   uses hands for 5 min
 }
 recipe whippedCream {

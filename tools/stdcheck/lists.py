@@ -127,7 +127,7 @@ class Lists:
             if x is None or not x["params"]:
                 return False
             p = x["params"][0]["type"] or {}
-            want_type = next((alt["type"] for alt in r["requires"] if "type" in alt), "T")
+            want_type = next((alt["type"] for alt in r["requires"] if "type" in alt), "Food")
             variants = [m["variant"] for m in x["members"] if "variant" in m]
             return p.get("name") == want_type and self.alts(p) == self.expected_alts(r["requires"]) and \
                 (x.get("output") or {}).get("name") == r["output"] and variants == r["variants"]

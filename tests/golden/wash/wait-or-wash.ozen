@@ -1,15 +1,15 @@
 // args: debug schedule --kitchen home --options today
-action mark(x: T) -> T {
+action mark(x: Food) -> x {
   uses hands, CuttingSurface for 1 min
   leaves: x on CuttingSurface
 }
-action touch(x: T, prev: T? = none) -> T {
+action touch(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface for 1 min
 }
-action slow(x: T) -> T {
+action slow(x: Food) -> x {
   uses hands, CuttingSurface for 2.5 min
 }
-action slower(x: T) -> T {
+action slower(x: Food) -> x {
   uses hands, CuttingSurface for 5 min
 }
 kitchen home {

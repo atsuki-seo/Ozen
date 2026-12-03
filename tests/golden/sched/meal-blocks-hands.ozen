@@ -1,8 +1,8 @@
 // args: debug schedule --entry dinner --options today
-action chopA(x: T) -> T {
+action chopA(x: Food) -> x {
   uses hands for 2 min
 }
-action whipC(x: T) -> T {
+action whipC(x: Food) -> x {
   uses hands for 3 min
 }
 recipe salad {

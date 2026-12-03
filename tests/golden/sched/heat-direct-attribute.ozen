@@ -1,5 +1,5 @@
 // args: debug ir
-action stew(stewed: T) -> T<doneness: done> {
+action stew(stewed: Food) -> stewed<doneness: done> {
   uses HeatSource<stovetop>, Pot @unattended
   takes heating(stewed, simmer, 2)
 }

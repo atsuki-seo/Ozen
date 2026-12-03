@@ -23,7 +23,6 @@ typedef struct walker {
   ozni_index mod;
   ozni_ast *ast;
   ozni_table *scope;
-  bool in_action;
   bool in_dish;
   uint32_t depth;
 } walker;
@@ -907,6 +906,50 @@ static bool scope_has(const walker *w, ozni_index name) {
   return false;
 }
 
+static found find_global(const walker *w, ozni_index name, ozni_index *other_mod) {
+  const ozni_project *pr = w->pr;
+  const ozni_module *m = ozni_table_get(pr->modules, w->mod);
+  *other_mod = NONE;
+  ozni_index d = defs_find(m, name);
+  if (d != NONE) {
+    return (found){F_DEF, w->mod, d};
+  }
+  found hit = {F_NONE, NONE, NONE};
+  for (ozni_index b = 0; b < ozni_table_count(m->bindings); b++) {
+    const binding *bd = ozni_table_get(m->bindings, b);
+    if (bd->name != name) {
+      continue;
+    }
+    found f = bd->def == NONE ? (found){F_MODULE, bd->module, NONE} : (found){F_DEF, bd->module, bd->def};
+    if (hit.kind == F_NONE) {
+      hit = f;
+    } else if (hit.module != f.module || hit.def != f.def) {
+      *other_mod = f.module;
+    }
+  }
+  if (*other_mod != NONE) {
+    return (found){F_AMBIGUOUS, hit.module, NONE};
+  }
+  if (hit.kind != F_NONE) {
+    return hit;
+  }
+  if (pr->prelude != NONE && w->mod != pr->prelude) {
+    d = defs_find(ozni_table_get(pr->modules, pr->prelude), name);
+    if (d != NONE) {
+      return (found){F_DEF, pr->prelude, d};
+    }
+  }
+  if (is_builtin(str_of(pr->c, name))) {
+    return (found){F_OTHER, NONE, NONE};
+  }
+  for (ozni_index v = 0; v < ozni_table_count(pr->values); v++) {
+    if (*(const ozni_index *)ozni_table_get(pr->values, v) == name) {
+      return (found){F_OTHER, NONE, NONE};
+    }
+  }
+  return (found){F_NONE, NONE, NONE};
+}
+
 static found lookup_global(walker *w, ozni_index name, ozni_index file, const ozni_node *at) {
   ozni_project *pr = w->pr;
   ozni_module *m = M(pr, w->mod);
@@ -931,26 +974,10 @@ static found lookup_global(walker *w, ozni_index name, ozni_index file, const oz
       return (found){F_OTHER, NONE, NONE};
     }
   }
-  ozni_index d = defs_find(m, name);
-  if (d != NONE) {
-    return (found){F_DEF, w->mod, d};
-  }
-  found hit = {F_NONE, NONE, NONE};
-  ozni_index other_mod = NONE;
-  for (ozni_index b = 0; b < ozni_table_count(m->bindings); b++) {
-    const binding *bd = ozni_table_get(m->bindings, b);
-    if (bd->name != name) {
-      continue;
-    }
-    found f = bd->def == NONE ? (found){F_MODULE, bd->module, NONE} : (found){F_DEF, bd->module, bd->def};
-    if (hit.kind == F_NONE) {
-      hit = f;
-    } else if (hit.module != f.module || hit.def != f.def) {
-      other_mod = f.module;
-    }
-  }
-  if (other_mod != NONE) {
-    ozni_index a = hit.module, b = other_mod;
+  ozni_index other_mod;
+  found f = find_global(w, name, &other_mod);
+  if (f.kind == F_AMBIGUOUS) {
+    ozni_index a = f.module, b = other_mod;
     if (name_cmp(pr, a, b) > 0) {
       ozni_index t = a;
       a = b;
@@ -960,24 +987,7 @@ static found lookup_global(walker *w, ozni_index name, ozni_index file, const oz
     diag_node(pr, OZNI_D_NAM_ambiguous, file, at, args, 3);
     return (found){F_AMBIGUOUS, NONE, NONE};
   }
-  if (hit.kind != F_NONE) {
-    return hit;
-  }
-  if (pr->prelude != NONE && w->mod != pr->prelude) {
-    d = defs_find(M(pr, pr->prelude), name);
-    if (d != NONE) {
-      return (found){F_DEF, pr->prelude, d};
-    }
-  }
-  if (is_builtin(str_of(pr->c, name))) {
-    return (found){F_OTHER, NONE, NONE};
-  }
-  for (ozni_index v = 0; v < ozni_table_count(pr->values); v++) {
-    if (*(const ozni_index *)ozni_table_get(pr->values, v) == name) {
-      return (found){F_OTHER, NONE, NONE};
-    }
-  }
-  return (found){F_NONE, NONE, NONE};
+  return f;
 }
 
 static void report_undefined(walker *w, ozni_index name, ozni_index file, const ozni_node *at, bool use_name_span) {
@@ -1028,7 +1038,7 @@ static void resolve_type_name(walker *w, ozni_index file, ozni_index i) {
     return;
   }
   found f = lookup_global(w, t->text, file, t);
-  if (f.kind == F_NONE && !(w->in_action && q.len == 1)) {
+  if (f.kind == F_NONE && !str_eq(q, "Food")) {
     report_undefined(w, t->text, file, t, false);
   }
 }
@@ -1293,6 +1303,58 @@ static void resolve_block(walker *w, ozni_index file, ozni_index block, bool new
   w->scope = saved;
 }
 
+static bool food_param_type(const walker *w, ozni_index file, ozni_index type) {
+  const ozni_project *pr = w->pr;
+  const ozni_node *t = node(pr, file, type);
+  if (t->kind != OZNI_N_TypeRef) {
+    return false;
+  }
+  ozni_index m, d, other;
+  if (ozni_project_find(pr, w->mod, t->text, &m, &d)) {
+    const ozni_module *dm = ozni_table_get(pr->modules, m);
+    ozni_node_kind k = node(pr, dm->file, def_at(dm, d)->node)->kind;
+    return k == OZNI_N_Ingredient || k == OZNI_N_Alias;
+  }
+  found_kind fk = find_global(w, t->text, &other).kind;
+  return fk == F_NONE || fk == F_AMBIGUOUS;
+}
+
+static void resolve_action_output(walker *w, ozni_index file, ozni_index action, ozni_index out) {
+  ozni_project *pr = w->pr;
+  const ozni_node *on = node(pr, file, out);
+  if (on->kind == OZNI_N_TupleType) {
+    for (ozni_index c = on->first; c != 0; c = node(pr, file, c)->next) {
+      resolve_action_output(w, file, action, c);
+    }
+    return;
+  }
+  if (on->kind != OZNI_N_TypeRef) {
+    resolve_types(w, file, out);
+    return;
+  }
+  for (ozni_index c = node(pr, file, action)->first; c != 0; c = node(pr, file, c)->next) {
+    const ozni_node *cn = node(pr, file, c);
+    if (cn->kind != OZNI_N_Param || cn->text != on->text) {
+      continue;
+    }
+    if (cn->first == 0 || !food_param_type(w, file, cn->first)) {
+      report_undefined(w, on->text, file, on, false);
+    }
+    resolve_contains(w, file, out);
+    return;
+  }
+  uint32_t before = ozni_table_count(pr->c->diags);
+  resolve_type_ref(w, file, out);
+  ozni_index m, d;
+  if (ozni_table_count(pr->c->diags) != before || pr->c->limit_hit) {
+    return;
+  }
+  const ozni_module *dm = ozni_project_find(pr, w->mod, on->text, &m, &d) ? ozni_table_get(pr->modules, m) : nullptr;
+  if (dm == nullptr || node(pr, dm->file, def_at(dm, d)->node)->kind != OZNI_N_Ingredient) {
+    report_undefined(w, on->text, file, on, false);
+  }
+}
+
 static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
   const ozni_node *n = node(w->pr, file, d);
   for (ozni_index c = n->first; c != 0; c = node(w->pr, file, c)->next) {
@@ -1301,6 +1363,10 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
     if (k == OZNI_N_TypeRef) {
       if (n->kind != OZNI_N_Rule || c == n->first) {
         resolve_type_ref(w, file, c);
+      }
+    } else if (k == OZNI_N_Output && n->kind == OZNI_N_Action) {
+      for (ozni_index t = cn->first; t != 0; t = node(w->pr, file, t)->next) {
+        resolve_action_output(w, file, d, t);
       }
     } else if (k == OZNI_N_Param || k == OZNI_N_Output || k == OZNI_N_TypeField) {
       for (ozni_index t = cn->first; t != 0; t = node(w->pr, file, t)->next) {
@@ -1340,7 +1406,7 @@ static void bind_params(walker *w, ozni_index file, ozni_index d) {
 
 static void resolve_bodies(ozni_project *pr, ozni_index mi) {
   ozni_module *m = M(pr, mi);
-  walker w = {pr, mi, &pr->asts[m->file], nullptr, false, false, 0};
+  walker w = {pr, mi, &pr->asts[m->file], nullptr, false, 0};
   for (ozni_index d = 0; d < ozni_table_count(m->defs) && !pr->c->oom; d++) {
     ozni_index dn = def_at(m, d)->node;
     const ozni_node *n = node(pr, m->file, dn);
@@ -1349,7 +1415,6 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
       pr->c->oom = true;
       return;
     }
-    w.in_action = n->kind == OZNI_N_Action;
     w.in_dish = n->kind == OZNI_N_Recipe || n->kind == OZNI_N_Menu;
     bind_params(&w, m->file, dn);
     resolve_decl_types(&w, m->file, dn);
@@ -1369,7 +1434,6 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
         pr->c->oom = true;
         return;
       }
-      w.in_action = n->kind == OZNI_N_Extend;
       w.in_dish = false;
       resolve_decl_types(&w, m->file, i);
     }

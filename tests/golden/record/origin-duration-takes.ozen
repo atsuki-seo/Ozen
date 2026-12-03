@@ -1,5 +1,5 @@
 // args: debug record
-action steep(x: T, cups: Count) -> T<doneness: done> {
+action steep(x: Food, cups: Count) -> x<doneness: done> {
   uses Pot
   takes cups * 1 min
 }

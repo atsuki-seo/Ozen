@@ -1,4 +1,4 @@
-action sear(x: T) -> T<doneness: surface> {
+action sear(x: Food) -> x<doneness: surface> {
   uses hands for 1 min
 }
 recipe rawEggBowl {

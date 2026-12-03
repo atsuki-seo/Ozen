@@ -1,4 +1,4 @@
-action mash(x: T) -> T<doneness: done, shape: pureed> {
+action mash(x: Food) -> x<doneness: done, shape: pureed> {
   uses hands for 5 min
 }
 recipe mashedPotato {

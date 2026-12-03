@@ -339,6 +339,7 @@ diag-removed-syntax = { $arg2 ->
     [none] { $arg1 } is no longer part of the language, and nothing replaces it
    *[other] { $arg1 } is no longer part of the language; use { $arg2 } instead
 }
+diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
 
 ## Text parts
 heading-ingredients = Ingredients

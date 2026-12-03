@@ -1,4 +1,4 @@
-action stir(x: T) -> T {
+action stir(x: Food) -> x {
   steps {
     let mixed = mix(x)
   }

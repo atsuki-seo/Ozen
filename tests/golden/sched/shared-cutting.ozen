@@ -1,5 +1,5 @@
 // args: debug schedule --entry dinner --options today
-action slice2(x: T) -> T {
+action slice2(x: Food) -> x {
   uses hands, CuttingSurface for 2 min
 }
 recipe ramen {

@@ -57,7 +57,7 @@ recipe salad(servings: 2) {
 - `[a, b]` passes several ingredients to one step; the step makes a mixture of them.
 - Amounts have units: `200 ml`, `0.5 pcs`, `1 tbsp`, `3 mm`, `15 min`, `170 degC`. A range is
   written `1..3 min`.
-- A type can name the state it needs: `T<shape: peeled>`. Calling a step on an ingredient in
+- A type can name the state it needs: `Food<shape: peeled>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
   with `serve` and `plate`.

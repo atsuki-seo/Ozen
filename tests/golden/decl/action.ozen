@@ -1,10 +1,10 @@
 // args: debug ast --no-spans
-action cut(x: T<shape: peeled>, style: CutStyle, size: Length = 3 mm) -> T<shape: cut(style, size)> {
+action cut(x: Food<shape: peeled>, style: CutStyle, size: Length = 3 mm) -> x<shape: cut(style, size)> {
   uses hands, CuttingSurface for 1..3 min
   leaves: x on CuttingSurface
 }
-action simmer(x: T) -> T<doneness: done> {
-  takes heatUp(T.simmer, x.size) + T.simmer.soften
+action simmer(x: Food) -> x<doneness: done> {
+  takes heatUp(x.simmer, x.size) + x.simmer.soften
 }
 action cookRice(x: Rice<prep has soaked>) -> CookedRice {
   variant cooker {

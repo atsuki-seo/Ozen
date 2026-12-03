@@ -1,8 +1,8 @@
 // args: debug schedule --entry dinner --options today
-action h1(x: T) -> T<doneness: done> {
+action h1(x: Food) -> x<doneness: done> {
   uses hands for 2 min
 }
-action h2(x: T) -> T<doneness: done> {
+action h2(x: Food) -> x<doneness: done> {
   uses hands for 5 min
 }
 recipe applePie {

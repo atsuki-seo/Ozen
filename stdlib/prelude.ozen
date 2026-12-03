@@ -644,38 +644,38 @@ ingredient Mixture {
 }
 alias Komagire = Pork<shoulder, shape: cut(style: biteSize) | shoulderLoin, shape: cut(style: biteSize) | loin, shape: cut(style: biteSize) | belly, shape: cut(style: biteSize) | leg, shape: cut(style: biteSize)>
 alias Karubi = Beef<belly | Fatty>
-action wash(x: T) -> T<prep has washed> {
+action wash(x: Food) -> x<prep has washed> {
   uses hands, Washing for 1..3 min @source(provisional)
 }
-action soak(x: T, time: Time in 0 s<.. = 30 min) -> T<prep has soaked(time)> {
+action soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<prep has soaked(time)> {
   uses Container @unattended
 }
-action peel(x: T<Peelable, shape: whole | shape: inShell, doneness >= done>) -> T<shape: peeled> {
+action peel(x: Food<Peelable, shape: whole | shape: inShell, doneness >= done>) -> x<shape: peeled> {
   uses hands, WorkSurface for 1..2 min @source(provisional)
 }
-action crack(x: T<shape: inShell, doneness: raw>) -> T<shape: cracked> {
+action crack(x: Food<shape: inShell, doneness: raw>) -> x<shape: cracked> {
   uses hands, MixingBowl for 0.2..0.5 min @source(provisional)
   leaves: x on MixingBowl
 }
-action beat(x: T<shape: cracked>) -> T<shape: beaten> {
+action beat(x: Food<shape: cracked>) -> x<shape: beaten> {
   uses hands, MixingBowl for 0.5..1 min @source(provisional)
   leaves: x on MixingBowl
 }
-action loosen(x: T<Noodle>) -> T {
+action loosen(x: Food<Noodle>) -> x {
   uses hands for 0.5..1 min @source(provisional)
 }
-action drain(x: T<prep has washed | prep has soaked>) -> T {
+action drain(x: Food<prep has washed | prep has soaked>) -> x {
   uses hands, Colander for 0.5..1 min @source(provisional)
 }
-action cut(x: T<shape: peeled | shape: cut | SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> T<shape: cut(style, size)> {
+action cut(x: Food<shape: peeled | shape: cut | SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> x<shape: cut(style, size)> {
   uses hands, WorkSurface, CuttingSurface, Knife for 1..3 min @source(provisional)
   leaves: x on CuttingSurface, x on Knife
 }
-action fillet(x: T<RoundFish>) -> (T<head>, T<collar>, T<back>, T<belly>, T<frame>, T<skin>, T<guts>, T<scales>) {
+action fillet(x: Food<RoundFish>) -> (x<head>, x<collar>, x<back>, x<belly>, x<frame>, x<skin>, x<guts>, x<scales>) {
   uses hands, WorkSurface, CuttingSurface, Knife for 15..30 min @source(provisional)
   leaves: x on CuttingSurface, x on Knife
 }
-action tear(x: T<LeafyVegetable>) -> T<shape: cut(biteSize)> {
+action tear(x: Food<LeafyVegetable>) -> x<shape: cut(biteSize)> {
   uses hands for 0.5..2 min @source(provisional)
 }
 action cookRice(x: Rice<prep has soaked>) -> CookedRice {
@@ -692,31 +692,31 @@ action cookRice(x: Rice<prep has soaked>) -> CookedRice {
     leaves: starch on Container
   }
 }
-action fry(x: T<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> T<doneness: done, browning: light> {
+action fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light> {
   uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
   leaves: oil on FryingPan
 }
-action simmer(x: T, time: Time in 0 s<.., heat: Heat = low) -> T<doneness: done> {
+action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot @unattended
   leaves: x on Pot
 }
-action deepFry(x: T<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> T<doneness: done, browning: golden> {
+action deepFry(x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden> {
   uses hands, HeatSource<stovetop>, Pot<heated: temp>
   leaves: oil on Pot
 }
-action boil(x: T, time: Time in 0 s<..) -> T<doneness: done> {
+action boil(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot @unattended
 }
-action parboil(x: T, time: Time in 0 s<..) -> T<doneness: par> {
+action parboil(x: Food, time: Time in 0 s<..) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot @unattended
 }
-action boilWater(x: Water) -> Water<doneness: done> {
+action boilWater(x: Water) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot for 5..10 min @unattended @source(provisional)
 }
-action dissolve(x: T<shape != inShell>) -> T {
+action dissolve(x: Food<shape != inShell>) -> x {
   uses hands, HeatSource<stovetop>, Ladle for 1..3 min @source(provisional)
 }
-action warm(x: T) -> T {
+action warm(x: Food) -> x {
   variant microwave {
     uses HeatSource<microwave> for 0.5..1 min @source(provisional)
   }
@@ -727,33 +727,33 @@ action warm(x: T) -> T {
     uses hands, HeatSource<stovetop>, FryingPan for 2..4 min @source(provisional)
   }
 }
-action mix(x: T<shape != inShell>) -> T {
+action mix(x: Food<shape != inShell>) -> x {
   uses hands, MixingBowl for 0.5..2 min @source(provisional)
   leaves: x on MixingBowl
 }
-action toss(x: T<shape != inShell>) -> T {
+action toss(x: Food<shape != inShell>) -> x {
   uses hands, MixingBowl for 0.5..1 min @source(provisional)
   leaves: x on MixingBowl
 }
-action whip(x: T<Liquid, shape != inShell>) -> WhippedCream {
+action whip(x: Food<Liquid, shape != inShell>) -> WhippedCream {
   uses hands, Whisk, MixingBowl for 3..6 min @source(provisional)
   leaves: x on Whisk, x on MixingBowl
 }
-action season(x: T<shape != inShell>, with: T<Seasoning>) -> T {
+action season(x: Food<shape != inShell>, with: Food<Seasoning>) -> x {
   uses hands for 0.2..0.5 min @source(provisional)
 }
-action blend(x: T<shape != inShell>) -> T<shape: pureed> {
+action blend(x: Food<shape != inShell>) -> x<shape: pureed> {
   uses Blending for 0.5..1.5 min @source(provisional)
   leaves: starch on Blender, x on Blender
 }
-action chill(x: T, time: Time in 0 s<..) -> T {
+action chill(x: Food, time: Time in 0 s<..) -> x {
   uses Chilling @unattended
 }
-action rest(x: T, time: Time in 0 s<..) -> T @unattended
-action plate(x: T) {
+action rest(x: Food, time: Time in 0 s<..) -> x @unattended
+action plate(x: Food) {
   uses hands, Vessel for 0.3..1 min @source(provisional)
 }
-action layer(x: T<shape != inShell>) -> T {
+action layer(x: Food<shape != inShell>) -> x {
   uses hands, Vessel for 1..3 min @source(provisional)
 }
 action clean(t: Tool) {
@@ -762,13 +762,13 @@ action clean(t: Tool) {
 action wipe(p: Place) {
   uses hands
 }
-action store(x: T) {
+action store(x: Food) {
   uses hands, Chilling for 0.3..1 min @source(provisional)
 }
-action discard(x: T) {
+action discard(x: Food) {
   uses hands for 0.1..0.5 min @source(provisional)
 }
-action combine(xs: [T]) -> Mixture {
+action combine(xs: [Food]) -> Mixture {
   structural: true
   combine: true
 }

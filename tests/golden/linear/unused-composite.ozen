@@ -1,4 +1,4 @@
-action blanch(x: T, water: Water) -> T<doneness: done> {
+action blanch(x: Food, water: Water) -> x<doneness: done> {
   steps {
     let boiled = boilWater(water)
     simmer(x, 1 min)

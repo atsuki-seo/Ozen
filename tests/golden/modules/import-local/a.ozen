@@ -1,1 +1,1 @@
-local action helper(x: T) -> T
+local action helper(x: Food) -> x

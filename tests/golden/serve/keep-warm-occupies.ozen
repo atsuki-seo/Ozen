@@ -1,11 +1,11 @@
 // args: debug schedule --entry dinner --kitchen home --options today
-action simmerIt(x: T) -> T<doneness: done> {
+action simmerIt(x: Food) -> x<doneness: done> {
   uses HeatSource<stovetop> for 10 min @unattended
 }
-action prepIt(x: T) -> T {
+action prepIt(x: Food) -> x {
   uses hands for 12 min
 }
-action boilIt(x: T) -> T<doneness: done> {
+action boilIt(x: Food) -> x<doneness: done> {
   uses hands, HeatSource<stovetop> for 5 min
 }
 recipe curry {

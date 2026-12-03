@@ -1,5 +1,5 @@
 // args: check --record
-action fryTwice(x: T<shape != inShell>, time: Time = 2 min) -> T<doneness: done, browning: light> {
+action fryTwice(x: Food<shape != inShell>, time: Time = 2 min) -> x<doneness: done, browning: light> {
   steps {
     let once = fry(x, time)
     let twice = fry(once, time)

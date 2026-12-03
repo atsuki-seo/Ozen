@@ -1,14 +1,14 @@
 // args: debug ir
-action whisk(x: T) -> T {
+action whisk(x: Food) -> x {
   uses hands for 5 min
 }
-action slice(x: T) -> T {
+action slice(x: Food) -> x {
   uses hands for 20 min
 }
-action coat(x: T, batter: U) -> T {
+action coat(x: Food, batter: Food) -> x {
   uses hands for 2 min
 }
-action fryBattered(x: T) -> T<doneness: done> {
+action fryBattered(x: Food) -> x<doneness: done> {
   uses hands for 10 min
 }
 recipe potatoTempura {

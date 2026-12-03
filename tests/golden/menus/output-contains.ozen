@@ -78,7 +78,7 @@ recipe misspelled -> Soup<contains Onoin> {
   let peeled = onion |> peel
   let soup = simmer([peeled, water], 10 min)
 }
-action pourSoup(soup: Mixture<contains Water>) -> T {
+action pourSoup(soup: Mixture<contains Water>) -> soup {
   steps {
     let warmed = warm(soup)
   }

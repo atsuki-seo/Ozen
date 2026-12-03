@@ -1,4 +1,4 @@
-action halfPrep(x: T<Peelable, shape: whole>) -> T<shape: cut(dice, 3 mm)> {
+action halfPrep(x: Food<Peelable, shape: whole>) -> x<shape: cut(dice, 3 mm)> {
   steps {
     let peeled = peel(x)
   }

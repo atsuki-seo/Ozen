@@ -1,14 +1,14 @@
 // args: debug schedule --kitchen home --options today
-action prepare(x: T) -> T {
+action prepare(x: Food) -> x {
   uses hands for 30 min
 }
-action brush(x: T) -> T {
+action brush(x: Food) -> x {
   uses hands for 5 min
 }
-action crisp(x: T) -> T {
+action crisp(x: Food) -> x {
   uses HeatSource<oven> for 10 min @unattended
 }
-action bake(x: T) -> T<doneness: done> {
+action bake(x: Food) -> x<doneness: done> {
   uses HeatSource<oven, heated: 180 degC> for 25 min @unattended
 }
 kitchen home {

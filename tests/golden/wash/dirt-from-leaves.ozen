@@ -1,13 +1,13 @@
 // args: debug schedule --kitchen home --options today
-action chop(x: T) -> T {
+action chop(x: Food) -> x {
   uses hands, CuttingSurface for 2 min
   leaves: x on CuttingSurface
 }
-action sear(x: T) -> T {
+action sear(x: Food) -> x {
   uses hands, FryingPan for 3 min
   leaves: oil on FryingPan
 }
-action warmUp(x: T) -> T {
+action warmUp(x: Food) -> x {
   uses hands, FryingPan for 1 min
 }
 kitchen home {

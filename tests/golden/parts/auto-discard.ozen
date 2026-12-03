@@ -1,5 +1,5 @@
 // args: debug steps
-action gut(x: T) -> (T<back>, T<guts>, T<scales>)
+action gut(x: Food) -> (x<back>, x<guts>, x<scales>)
 recipe buriSashimi {
   ingredients { buri: 2000 g }
   let (back, guts, scales) = gut(buri)

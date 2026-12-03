@@ -1,4 +1,4 @@
-action stack(x: T, layers: Count in 0<..) -> T {
+action stack(x: Food, layers: Count in 0<..) -> x {
   uses hands
 }
 recipe hiyayakko {

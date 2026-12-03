@@ -1,7 +1,7 @@
 // args: debug ast --no-spans
 enum TrialCue { sticky, glossy }
   @cue
-action press(x: T) -> T
+action press(x: Food) -> x
   @deprecated {
   uses hands for 1 min
 }

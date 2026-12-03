@@ -159,6 +159,7 @@ const ARG_KINDS = {
   unknownAnnotation: [],
   uncoveredLine: [],
   removedSyntax: [],
+  effectForm: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

@@ -1,5 +1,5 @@
 // args: debug schedule --entry dinner --options today
-action topIt(x: T) -> T {
+action topIt(x: Food) -> x {
   uses hands for 1 min
 }
 recipe dessert {

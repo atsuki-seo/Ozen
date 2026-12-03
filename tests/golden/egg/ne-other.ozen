@@ -1,5 +1,5 @@
 // args: debug steps
-action fill(x: T<shape != peeled>) -> T {
+action fill(x: Food<shape != peeled>) -> x {
   uses hands for 1 min
 }
 recipe onionCup {

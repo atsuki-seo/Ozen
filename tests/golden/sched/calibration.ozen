@@ -1,5 +1,5 @@
 // args: debug schedule --kitchen home --options today
-action bake(x: T) -> T<doneness: done> {
+action bake(x: Food) -> x<doneness: done> {
   uses HeatSource<oven> for 20 min @unattended
 }
 kitchen home {

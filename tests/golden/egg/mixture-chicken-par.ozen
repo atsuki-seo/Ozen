@@ -1,4 +1,4 @@
-action coddle(x: T) -> T<doneness: par> {
+action coddle(x: Food) -> x<doneness: par> {
   uses hands for 2 min
 }
 recipe rawChickenTopping {

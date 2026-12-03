@@ -1,11 +1,11 @@
 // args: debug schedule --options today
-action whisk(x: T) -> T {
+action whisk(x: Food) -> x {
   uses hands for 5 min
 }
-action coat(x: T, batter: U) -> T {
+action coat(x: Food, batter: Food) -> x {
   uses hands for 2 min
 }
-action deepFry(x: T) -> T<doneness: done> {
+action deepFry(x: Food) -> x<doneness: done> {
   uses hands for 10 min
 }
 recipe kakiage {

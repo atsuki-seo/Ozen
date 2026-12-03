@@ -1,5 +1,5 @@
 // args: debug record --record
-action warmUntil(x: T, time: Time = 5 min, heat: Heat) -> T<doneness: done> {
+action warmUntil(x: Food, time: Time = 5 min, heat: Heat) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot for time
 }
 recipe warmed(servings: 2) {

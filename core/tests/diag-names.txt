@@ -125,3 +125,4 @@ REC:unknownPosition
 NAM:unknownAnnotation
 REC:uncoveredLine
 SYN:removedSyntax
+TYP:effectForm

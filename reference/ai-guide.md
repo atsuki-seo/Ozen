@@ -53,7 +53,7 @@ recipe salad(servings: 2) {
 - `[a, b]` passes several ingredients to one step; the step makes a mixture of them.
 - Amounts have units: `200 ml`, `0.5 pcs`, `1 tbsp`, `3 mm`, `15 min`, `170 degC`. A range is
   written `1..3 min`.
-- A type can name the state it needs: `T<shape: peeled>`. Calling a step on an ingredient in
+- A type can name the state it needs: `Food<shape: peeled>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
   with `serve` and `plate`.
@@ -65,38 +65,38 @@ recipe salad(servings: 2) {
 
 | Action | Parameters | Required state |
 | --- | --- | --- |
-| `beat` | `x: T<shape: cracked>` | x: shape: cracked |
-| `blend` | `x: T<shape != inShell>` | x: shape != inShell |
-| `boil` | `x: T, time: Time in 0 s<..` | any |
+| `beat` | `x: Food<shape: cracked>` | x: shape: cracked |
+| `blend` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `boil` | `x: Food, time: Time in 0 s<..` | any |
 | `boilWater` | `x: Water` | any |
-| `chill` | `x: T, time: Time in 0 s<..` | any |
+| `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
-| `combine` | `xs: [T]` | any |
+| `combine` | `xs: [Food]` | any |
 | `cookRice` | `x: Rice<prep has soaked>` | x: prep has soaked |
-| `crack` | `x: T<shape: inShell, doneness: raw>` | x: shape: inShell, doneness: raw |
-| `cut` | `x: T<shape: peeled \| shape: cut \| SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: shape: peeled or shape: cut or SkinEdible, shape: whole |
-| `deepFry` | `x: T<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC` | x: shape != inShell |
-| `discard` | `x: T` | any |
-| `dissolve` | `x: T<shape != inShell>` | x: shape != inShell |
-| `drain` | `x: T<prep has washed \| prep has soaked>` | x: prep has washed or prep has soaked |
-| `fillet` | `x: T<RoundFish>` | x: RoundFish |
-| `fry` | `x: T<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium` | x: shape != inShell |
-| `layer` | `x: T<shape != inShell>` | x: shape != inShell |
-| `loosen` | `x: T<Noodle>` | x: Noodle |
-| `mix` | `x: T<shape != inShell>` | x: shape != inShell |
-| `parboil` | `x: T, time: Time in 0 s<..` | any |
-| `peel` | `x: T<Peelable, shape: whole \| shape: inShell, doneness >= done>` | x: Peelable, shape: whole or shape: inShell, doneness >= done |
-| `plate` | `x: T` | any |
-| `rest` | `x: T, time: Time in 0 s<..` | any |
-| `season` | `x: T<shape != inShell>, with: T<Seasoning>` | x: shape != inShell; with: Seasoning |
-| `simmer` | `x: T, time: Time in 0 s<.., heat: Heat = low` | any |
-| `soak` | `x: T, time: Time in 0 s<.. = 30 min` | any |
-| `store` | `x: T` | any |
-| `tear` | `x: T<LeafyVegetable>` | x: LeafyVegetable |
-| `toss` | `x: T<shape != inShell>` | x: shape != inShell |
-| `warm` | `x: T` | any |
-| `wash` | `x: T` | any |
-| `whip` | `x: T<Liquid, shape != inShell>` | x: Liquid, shape != inShell |
+| `crack` | `x: Food<shape: inShell, doneness: raw>` | x: shape: inShell, doneness: raw |
+| `cut` | `x: Food<shape: peeled \| shape: cut \| SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: shape: peeled or shape: cut or SkinEdible, shape: whole |
+| `deepFry` | `x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC` | x: shape != inShell |
+| `discard` | `x: Food` | any |
+| `dissolve` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `drain` | `x: Food<prep has washed \| prep has soaked>` | x: prep has washed or prep has soaked |
+| `fillet` | `x: Food<RoundFish>` | x: RoundFish |
+| `fry` | `x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium` | x: shape != inShell |
+| `layer` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `loosen` | `x: Food<Noodle>` | x: Noodle |
+| `mix` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `parboil` | `x: Food, time: Time in 0 s<..` | any |
+| `peel` | `x: Food<Peelable, shape: whole \| shape: inShell, doneness >= done>` | x: Peelable, shape: whole or shape: inShell, doneness >= done |
+| `plate` | `x: Food` | any |
+| `rest` | `x: Food, time: Time in 0 s<..` | any |
+| `season` | `x: Food<shape != inShell>, with: Food<Seasoning>` | x: shape != inShell; with: Seasoning |
+| `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low` | any |
+| `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
+| `store` | `x: Food` | any |
+| `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
+| `toss` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `warm` | `x: Food` | any |
+| `wash` | `x: Food` | any |
+| `whip` | `x: Food<Liquid, shape != inShell>` | x: Liquid, shape != inShell |
 | `wipe` | `p: Place` | any |
 
 ## Diagnostics
@@ -230,6 +230,7 @@ recipe salad(servings: 2) {
 | NAM022 | `unknownAnnotation` | @<arg1> is neither a built-in annotation nor a definition |
 | REC007 | `uncoveredLine` | <arg1> line <arg2> is neither referred to nor declared with @notRecorded |
 | SYN018 | `removedSyntax` | <arg1> is no longer part of the language; use <arg2> instead |
+| TYP028 | `effectForm` | <arg2> cannot be written in the output of <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments |
 
 ## Work loop
 

@@ -1,4 +1,4 @@
-action freeze(x: T, temp: Temperature) -> T {
+action freeze(x: Food, temp: Temperature) -> x {
   uses hands
 }
 recipe hiyayakko {

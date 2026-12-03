@@ -1,5 +1,5 @@
 // args: check --format json --emit signatures
-action press(x: T, time: Time = 2 min, heat: Heat = low) -> T<doneness: done> {
+action press(x: Food, time: Time = 2 min, heat: Heat = low) -> x<doneness: done> {
   variant pan {
     uses hands, HeatSource<stovetop>, FryingPan for 2 min
   }
@@ -7,7 +7,7 @@ action press(x: T, time: Time = 2 min, heat: Heat = low) -> T<doneness: done> {
     uses HeatSource<oven> for 10 min @unattended @source(provisional)
   }
 }
-local action hidden(x: T) -> T {
+local action hidden(x: Food) -> x {
   uses hands for 1 min
 }
 recipe pressedTofu {

@@ -1,5 +1,5 @@
 // args: check --record
-action plateUp(x: T, extras: [T] = [], tools: [Tool] = [], time: Time = 1 min) -> T {
+action plateUp(x: Food, extras: [Food] = [], tools: [Tool] = [], time: Time = 1 min) -> x {
   uses hands for 1 min
 }
 recipe salad(servings: 1) {

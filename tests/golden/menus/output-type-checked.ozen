@@ -50,7 +50,7 @@ recipe rawSoup -> Soup<doneness: done> {
   let diced = cut(tomato, style: dice)
   let mixed = mix([diced, water])
 }
-action fillet3(fish: T) -> (T<back>, T<collar>, T<frame>)
+action fillet3(fish: Food) -> (fish<back>, fish<collar>, fish<frame>)
 recipe swappedParts(fish: Buri) -> (Buri<collar>, Buri<back>, Buri<frame>) {
   let (back, collar, frame) = fillet3(fish)
 }
