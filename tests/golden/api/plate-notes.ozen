@@ -16,6 +16,6 @@ menu dinner {
   let saladPlate = make salad
   serve main {
     plate perPerson on SoupBowl { soupBowl } @whileWarm
-    plate perPerson on SmallBowl { saladPlate } @chilled @serveWithin(30 min)
+    plate perPerson on SmallBowl { saladPlate } @chilled
   }
 }

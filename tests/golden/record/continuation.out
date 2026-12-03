@@ -6,7 +6,7 @@ File continuation.ozen
         Number 2
     Annotation warn
       Name vagueAmount
-    Annotation info
+    Annotation deny
       Name vagueAmount
     Block
       Ingredients
