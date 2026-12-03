@@ -11,11 +11,11 @@ ingredient Fat : Meat, Hazard {
     density: 0.90..0.95 g/ml
   }
 }
-ingredient Aibiki : Mixture {
+ingredient Aibiki {
   axes: doneness
   contains: { Lean: 0..100 %, Fat: 0..100 % }
 }
-ingredient Aibiki37 : Mixture {
+ingredient Aibiki37 {
   axes: doneness
   contains: { Lean: 30..40 %, Fat: 60..70 % }
 }
