@@ -1,0 +1,25 @@
+// args: check
+action a1(x: Food) -> x<doneness >= done> {
+  uses hands for 1 min
+}
+action a2(x: Food) -> x<doneness <= done> {
+  uses hands for 1 min
+}
+action a3(x: Food) -> x<shape != inShell> {
+  uses hands for 1 min
+}
+action a4(x: Food) -> x<doneness: done | browning: light> {
+  uses hands for 1 min
+}
+action a5(x: Food) -> x<contains Onion> {
+  uses hands for 1 min
+}
+action a6(x: Food) -> x<Vegetable> {
+  uses hands for 1 min
+}
+recipe r {
+  ingredients {
+    onion: 1 pcs
+  }
+  let p = onion |> peel
+}

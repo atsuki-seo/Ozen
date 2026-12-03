@@ -1,0 +1,13 @@
+// args: debug steps
+action boilDown(x: Water) -> Water<doneness: done> {
+  uses hands, Pot for 5 min
+}
+action steamRice(x: Rice<prep has washed>) -> CookedRice {
+  uses RiceCooking for 40 min
+}
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let cooked = rice |> wash |> steamRice
+}

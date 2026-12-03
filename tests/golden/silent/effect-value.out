@@ -1,0 +1,4 @@
+error TYP013 axisValue effect-value.ozen:2:50-2:56 args=["shape", "grated"]: axis value
+error TYP013 axisValue effect-value.ozen:5:37-5:45 args=["prep", "scrubbed"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

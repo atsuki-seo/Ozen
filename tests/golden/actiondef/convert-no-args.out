@@ -1,0 +1,7 @@
+recipe gohan
+  rice : Rice 300 g
+  %1 = wash(rice) : Rice<prep has washed> 300 g
+  %2 = steamRice(%1) : CookedRice 300 g
+error TYP028 effectForm convert-no-args.ozen:2:35-2:51 args=["boilDown", "<doneness: done>"]: effect form
+result error errors=1 warnings=0 infos=0
+exit 1

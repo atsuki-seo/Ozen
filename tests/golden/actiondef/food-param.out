@@ -1,0 +1,14 @@
+recipe steamed
+  onion : Onion 1 pcs
+  carrot : Carrot 1 pcs
+  potato : Potato 1 pcs
+  %1 = peel(onion) : Onion<shape: peeled> 1 pcs
+  %2 = steam(%1) : Onion<doneness: done, shape: peeled> 1 pcs
+  %3 = peel(carrot) : Carrot<shape: peeled> 1 pcs
+  %4 = steam(%3) : Carrot<doneness: done, shape: peeled> 1 pcs
+  %5 = steam(potato) : Potato<doneness: done> 1 pcs
+  %6 = combine([%2, %4, %5]) : Mixture<doneness: done, contains Onion<doneness: done, shape: peeled>, contains Carrot<doneness: done, shape: peeled>, contains Potato<doneness: done>> 430..620 g
+  %7 = simmer(%6, 300 s) : Mixture<doneness: done, contains Onion<doneness: done, shape: peeled>, contains Carrot<doneness: done, shape: peeled>, contains Potato<doneness: done>> 430..620 g
+error TYP006 stateRequired food-param.ozen:13:18-13:24 args=["steam", "x", "potato"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

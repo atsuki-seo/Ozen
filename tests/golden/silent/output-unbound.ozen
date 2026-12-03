@@ -1,0 +1,10 @@
+// args: check
+action stew(x: Onion) -> T<doneness: done> {
+  uses hands, Pot for 10 min
+}
+recipe r {
+  ingredients {
+    onion: 1 pcs
+  }
+  let s = stew(onion)
+}

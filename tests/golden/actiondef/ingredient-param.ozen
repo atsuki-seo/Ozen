@@ -1,0 +1,19 @@
+// args: debug steps
+action polish(x: Rice) -> x<prep has washed> {
+  uses hands for 1 min
+}
+action sear(x: Karubi) -> x<browning: light> {
+  uses hands, FryingPan for 2 min
+}
+recipe bowl @allow(unusedValue) {
+  ingredients {
+    rice: 300 g
+    onion: 1 pcs
+    beef: Beef<belly> 200 g
+    pork: 200 g
+  }
+  let b1 = sear(beef)
+  let b2 = sear(pork)
+  let r2 = polish(onion)
+  let r1 = polish(rice)
+}

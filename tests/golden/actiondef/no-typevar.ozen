@@ -1,0 +1,18 @@
+// args: check
+action steam(x: T<shape: peeled>) -> x<doneness: done> {
+  uses hands, Pot for 2 min
+}
+ingredient U : Vegetable {
+  axes: doneness
+}
+action blanch(x: U) -> x<doneness: par> {
+  uses hands, Pot for 1 min
+}
+recipe r @allow(unusedValue) {
+  ingredients {
+    u: U 1 pcs
+    onion: 1 pcs
+  }
+  let b2 = blanch(onion)
+  let b1 = blanch(u)
+}

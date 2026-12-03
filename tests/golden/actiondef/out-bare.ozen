@@ -1,0 +1,10 @@
+// args: debug steps
+action air(x: Food) -> x {
+  uses hands for 1 min
+}
+recipe aired {
+  ingredients {
+    onion: 1 pcs
+  }
+  let a = onion |> peel |> air
+}

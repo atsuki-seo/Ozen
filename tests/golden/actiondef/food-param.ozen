@@ -1,0 +1,15 @@
+// args: debug steps
+action steam(x: Food<shape: peeled>) -> x<doneness: done> {
+  uses hands, Pot for 2 min
+}
+recipe steamed {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    potato: 1 pcs
+  }
+  let a1 = onion |> peel |> steam
+  let a2 = carrot |> peel |> steam
+  let a3 = steam(potato)
+  let all = simmer([a1, a2, a3], 5 min)
+}

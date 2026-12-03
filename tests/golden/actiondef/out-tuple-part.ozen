@@ -1,0 +1,10 @@
+// args: check
+action halve(x: Food) -> (x<head>, x<collar>) {
+  uses hands, CuttingSurface for 3 min
+}
+recipe halves @allow(unusedValue) {
+  ingredients {
+    onion: 1 pcs
+  }
+  let (head, collar) = halve(onion)
+}

@@ -1,0 +1,11 @@
+// args: debug steps
+action glaze(sauce: Food<Seasoning>, x: Food) -> x<browning: light> {
+  uses hands for 1 min
+}
+recipe glazed {
+  ingredients {
+    salt: 2 g
+    onion: 1 pcs
+  }
+  let g = glaze(salt, onion)
+}

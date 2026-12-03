@@ -1,0 +1,4 @@
+error NAM001 undefined equipment-param.ozen:2:30-2:47 args=["v"]: undefined
+error NAM001 undefined equipment-param.ozen:5:25-5:26 args=["p"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,10 @@
+// args: debug steps
+action cure(x: Food) -> x<doneness: done, prep has salted> {
+  uses hands for 1 min
+}
+recipe cured {
+  ingredients {
+    pork: 200 g
+  }
+  let c = pork |> cure
+}

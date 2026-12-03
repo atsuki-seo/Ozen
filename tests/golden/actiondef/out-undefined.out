@@ -1,0 +1,5 @@
+error NAM001 undefined out-undefined.ozen:2:22-2:39 args=["y"]: undefined
+error NAM001 undefined out-undefined.ozen:5:22-5:29 args=["Nothing"]: undefined
+error NAM001 undefined out-undefined.ozen:8:32-8:33 args=["n"]: undefined
+result error errors=3 warnings=0 infos=0
+exit 1

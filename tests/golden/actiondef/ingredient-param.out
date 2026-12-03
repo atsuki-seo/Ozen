@@ -1,0 +1,13 @@
+recipe bowl
+  rice : Rice 300 g
+  onion : Onion 1 pcs
+  beef : Beef<belly> 200 g
+  pork : Pork 200 g
+  %1 = sear(beef) : Beef<belly, browning: light> 200 g
+  %2 = sear(pork) : Pork<browning: light> 200 g
+  %3 = polish(onion) : Onion<prep has washed> 1 pcs
+  %4 = polish(rice) : Rice<prep has washed> 300 g
+error TYP006 stateRequired ingredient-param.ozen:16:17-16:21 args=["sear", "x", "pork"]: state required
+error TYP006 stateRequired ingredient-param.ozen:17:19-17:24 args=["polish", "x", "onion"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

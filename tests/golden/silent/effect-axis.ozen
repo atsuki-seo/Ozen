@@ -1,0 +1,10 @@
+// args: check
+action mill(x: Food) -> x<texture: fine> {
+  uses hands for 2 min
+}
+recipe r {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let p = carrot |> peel
+}

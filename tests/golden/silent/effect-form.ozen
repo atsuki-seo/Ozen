@@ -1,0 +1,13 @@
+// args: check
+action finish(x: Food) -> x<doneness >= done> {
+  uses hands for 1 min
+}
+action brown(x: Food) -> x<doneness: done | browning: light> {
+  uses hands, FryingPan for 2 min
+}
+recipe r {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let c = carrot |> peel |> finish |> brown
+}
