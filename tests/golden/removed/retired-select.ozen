@@ -1,0 +1,8 @@
+// args: check --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied
+recipe gohan @allow(spliceOutsideQuote) @warn(macroBody) @deny(undefinedInMacro) {
+  ingredients {
+    rice: 300 g @allow(spliceNotName)
+    salt: 1 g
+  }
+  let washed = wash(rice)
+}
