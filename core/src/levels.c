@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "lang.h"
 #include "resolve.h"
 #include "text.h"
 
@@ -238,7 +239,7 @@ bool ozni_apply_levels(ozni_project *pr) {
     }
     ozni_severity base = d->severity, sev = d->severity;
     bool hide = false;
-    if (set->strict && matches(&l, (ozni_str){"strict", 6}, d)) {
+    if (set->strict && matches(&l, LANG_STR(strict), d)) {
       sev = OZNI_SEV_ERROR;
     }
     for (size_t k = 0; k < set->nlevels; k++) {

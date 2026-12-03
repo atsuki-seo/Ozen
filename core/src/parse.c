@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "ast.h"
+#include "lang.h"
 #include "lex.h"
 
 typedef enum body_kind : uint8_t { BODY_PLAIN, BODY_ACTION, BODY_VARIANT } body_kind;
@@ -1970,7 +1971,7 @@ static ozni_index decl(parser *p) {
       if (at_word(p, "before") && !p->failed) {
         if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "any") && kind_at(p, 2) == OZNI_T_IDENT &&
             text_is(p, tok_at(p, 2), "use")) {
-          removed(p, "before any use", "wash");
+          removed(p, "before any use", LANG_OF(cleaning, wash));
           advance(p);
           advance(p);
           advance(p);
@@ -2094,7 +2095,7 @@ static bool item(parser *p, ozni_index parent) {
   ozni_index skip = local ? 1 : 0;
   const ozni_token *word = tok_at(p, skip), *colon = tok_at(p, skip + 2), *type = tok_at(p, skip + 3);
   if (word->kind == OZNI_T_IDENT && text_is(p, word, "kitchen") && colon->kind == OZNI_T_COLON &&
-      type->kind == OZNI_T_IDENT && text_is(p, type, "Options")) {
+      type->kind == OZNI_T_IDENT && text_is(p, type, LANG(Options))) {
     if (local) {
       advance(p);
     }

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "lang.h"
 #include "resolve.h"
 #include "stdembed.h"
 #include "text.h"
@@ -887,14 +888,13 @@ typedef struct found {
 } found;
 
 static bool is_builtin(ozni_str s) {
-  static const char *const names[] = {"ceil",  "floor",  "min",     "max",     "len",
-                                      "split", "volume", "kitchen", "heating", "hands"};
+  static const char *const names[] = {"ceil", "floor", "min", "max", "len", "split", "volume", "kitchen", "heating"};
   for (size_t k = 0; k < sizeof names / sizeof names[0]; k++) {
     if (str_eq(s, names[k])) {
       return true;
     }
   }
-  return false;
+  return str_eq(s, LANG(hands));
 }
 
 static bool scope_has(const walker *w, ozni_index name) {
@@ -1039,7 +1039,7 @@ static void resolve_type_name(walker *w, ozni_index file, ozni_index i) {
     return;
   }
   found f = lookup_global(w, t->text, file, t);
-  if (f.kind == F_NONE && !str_eq(q, "Food")) {
+  if (f.kind == F_NONE && !str_eq(q, LANG(Food))) {
     report_undefined(w, t->text, file, t, false);
   }
 }
@@ -1684,7 +1684,7 @@ ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index i
     n = ozni_node_get(ast, item);
   }
   const ozni_node *type = n->kind == OZNI_N_Kitchen && n->first != 0 ? ozni_node_get(ast, n->first) : nullptr;
-  bool typed = type != nullptr && type->kind == OZNI_N_TypeRef && !str_eq(str_of(c, type->text), "Kitchen");
+  bool typed = type != nullptr && type->kind == OZNI_N_TypeRef && !str_eq(str_of(c, type->text), LANG(Kitchen));
   ozni_node_kind is = typed ? OZNI_N_Options : n->kind;
   return is == kind ? item : 0;
 }

@@ -1,0 +1,9 @@
+combine # the field combine of an action, which says that the action mixes a list of foods; the action combine is reached through the table
+discard # the field discard of a part of an ingredient; the core does not name the action discard
+min # the built-in function min; the core does not name the unit min
+none # the text that SYN018 gives when nothing replaces a removed syntax; the values none of cleaning and of Cleanup are reached through the table
+off # the value off of the field record in a package manifest; the core does not name the value off of StrictMode
+on # the word on of a plate statement and of a kitchen entry, the argument on of keepWarm, and the value on of the field record in a package manifest; the value on of StrictMode is reached through the table
+plate # the word plate of a plate statement and the kind plate of an IR node; the action plate is reached through the table
+soak # the kind of the schedule task that soaks a tool; the core does not name the action soak, which soaks a food
+strict # the field strict of the type Options; the property strict is reached through the table

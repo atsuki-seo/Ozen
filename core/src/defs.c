@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "lang.h"
 #include "resolve.h"
 #include "text.h"
 
@@ -474,8 +475,9 @@ static bool provisional_in(const jw *w, ozni_index holder) {
       const ozni_node *an = nd(w, a);
       ozni_str nm = ozni_intern_get(w->pr->c->names, an->text);
       ozni_str arg = an->first != 0 ? ozni_intern_get(w->pr->c->names, nd(w, an->first)->text) : (ozni_str){"", 0};
-      if (an->kind == OZNI_N_Annotation && nm.len == 6 && memcmp(nm.p, "source", 6) == 0 && arg.len == 11 &&
-          memcmp(arg.p, "provisional", 11) == 0) {
+      ozni_str mark = LANG_STR(provisional);
+      if (an->kind == OZNI_N_Annotation && nm.len == 6 && memcmp(nm.p, "source", 6) == 0 && arg.len == mark.len &&
+          memcmp(arg.p, mark.p, mark.len) == 0) {
         return true;
       }
     }
@@ -746,13 +748,13 @@ static bool is_abstract(const jw *w, ozni_index node) {
 }
 
 static void types(const ozni_project *pr, ozni_buf *b) {
-  static const char *const tops[2] = {"Kitchen", "Options"};
+  static const ozni_lang tops[2] = {LANG_ID(Kitchen), LANG_ID(Options)};
   static const char *const keys[2] = {"\"types\":{\"kitchen\":[", "],\"options\":["};
   for (int k = 0; k < 2; k++) {
     ozni_buf_puts(b, keys[k]);
     ozni_index tf, tn;
     bool first = true;
-    if (find_decl(pr, pr->prelude, tops[k], OZNI_N_Type, &tf, &tn)) {
+    if (find_decl(pr, pr->prelude, ozni_lang_name(tops[k]), OZNI_N_Type, &tf, &tn)) {
       type_fields(pr, b, tf, tn, &first, 0);
     }
   }
@@ -772,14 +774,14 @@ static void types(const ozni_project *pr, ozni_buf *b) {
         first = false;
         jid(&w, def->name);
         if (!vessel) {
-          bool tool = kind_has_super(pr, m->file, def->node, "Tool", 0);
+          bool tool = kind_has_super(pr, m->file, def->node, LANG(Tool), 0);
           ozni_buf_puts(b, tool ? ",\"category\":\"tool\"" : ",\"category\":\"place\"");
         }
         ozni_buf_puts(b, ",\"fields\":[");
         ozni_index sf, sn;
         bool ff = true;
         if (spec_of(pr, m->file, def->node, &sf, &sn, 0) ||
-            find_decl(pr, pr->prelude, vessel ? "VesselSpec" : "EquipmentSpec", OZNI_N_Type, &sf, &sn)) {
+            find_decl(pr, pr->prelude, vessel ? LANG(VesselSpec) : LANG(EquipmentSpec), OZNI_N_Type, &sf, &sn)) {
           type_fields(pr, b, sf, sn, &ff, 0);
         }
         ozni_buf_puts(b, "]}");
