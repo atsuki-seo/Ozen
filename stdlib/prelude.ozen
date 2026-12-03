@@ -239,7 +239,6 @@ kind Blender : Tool, Blending, Holding {
     washTime: 2..4 min @source(provisional)
   }
 }
-resource hands
 vessel FlatPlate
 vessel LongPlate : FlatPlate
 vessel DeepPlate : HoldsLiquid
@@ -687,7 +686,6 @@ action cookRice(x: Rice<prep has soaked>) -> CookedRice {
   variant pot {
     uses hands, HeatSource<stovetop>, Pot for 25..35 min @source(provisional)
     leaves: starch on Pot
-    steps { boil; simmer; rest }
   }
   variant microwave {
     uses HeatSource<microwave>, Container for 15..20 min @unattended @source(provisional)

@@ -3541,8 +3541,7 @@ static value eval_in(sema *s, ozni_index file, ozni_index node, const value *par
 static bool req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                     uint32_t np) {
   const ozni_node *req = nd(s, rfile, rnode);
-  ozni_index df, dn;
-  if (find_from(s, rfile, req->text, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Resource) {
+  if (str_is(S(s, req->text), "hands")) {
     return true;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
@@ -3653,9 +3652,7 @@ static void push_req(sema *s, ozni_index text) {
 static void push_uses(sema *s, ozni_index file, ozni_index uses) {
   for (ozni_index c = nd(s, file, uses)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    ozni_index rf, rn;
-    if (cn->kind != OZNI_N_TypeRef ||
-        (find_from(s, file, cn->text, &rf, &rn) && nd(s, rf, rn)->kind == OZNI_N_Resource)) {
+    if (cn->kind != OZNI_N_TypeRef || str_is(S(s, cn->text), "hands")) {
       continue;
     }
     ozni_str text = src_text(s, file, cn);
@@ -4899,7 +4896,6 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     }
     const food *pf = params[k].f;
     const ozni_node *argn = nd(s, file, argnodes[k]);
-    ozni_str arg_text = src_text(s, file, argn);
     if (litems[k] != nullptr) {
       ozni_index item_node = argn->kind == OZNI_N_List ? argn->first : 0;
       for (ozni_index i = 0; i < ozni_table_count(litems[k]); i++) {
@@ -4917,18 +4913,6 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       }
     } else {
       check_food_arg(s, pf, afile, anode, ptype, pnames[k], file, argn);
-    }
-    ozni_index tv = ptype != 0 ? type_var_of(s, afile, ptype) : 0;
-    for (ozni_index w = act->first; tv != 0 && w != 0; w = nd(s, afile, w)->next) {
-      const ozni_node *wn = nd(s, afile, w);
-      if (wn->kind != OZNI_N_Where || wn->text != tv || wn->first == 0) {
-        continue;
-      }
-      ozni_index trait = nd(s, afile, wn->first)->text;
-      if (!food_has(s, pf, trait)) {
-        ozni_str args[4] = {S(s, act->text), S(s, pnames[k]), arg_text, S(s, trait)};
-        diag_node(s, OZNI_D_TYP_whereUnsatisfied, file, argn, args, 4);
-      }
     }
   }
   ozni_index qfiles[32], qnodes[32], qtrails[32];
@@ -10952,15 +10936,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->servings_bad = s->options_servings_bad;
   for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
     const ozni_node *cn = nd(s, m->file, c);
-    if (cn->kind == OZNI_N_Requires) {
-      push_uses(s, m->file, c);
-      for (ozni_index r = cn->first; s->knode != 0 && r != 0; r = nd(s, m->file, r)->next) {
-        if (nd(s, m->file, r)->kind == OZNI_N_TypeRef && !req_met(s, m->file, r, nullptr, nullptr, 0)) {
-          ozni_str arg = src_text(s, m->file, nd(s, m->file, r));
-          diag_node(s, OZNI_D_KIT_requiresUnmet, m->file, nd(s, m->file, r), &arg, 1);
-        }
-      }
-    } else if (cn->kind == OZNI_N_Param) {
+    if (cn->kind == OZNI_N_Param) {
       eval_param(s, m->file, c);
     }
   }

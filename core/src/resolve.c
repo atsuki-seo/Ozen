@@ -417,10 +417,9 @@ static ozni_index add_module(ozni_project *pr, ozni_index name, ozni_index file,
 
 static bool names_decl(ozni_node_kind k) {
   static const ozni_node_kind kinds[] = {
-      OZNI_N_Unit,     OZNI_N_Axis,     OZNI_N_Enum,   OZNI_N_Trait,    OZNI_N_Ingredient, OZNI_N_Kind,
-      OZNI_N_Vessel,   OZNI_N_Dirt,     OZNI_N_Resource, OZNI_N_Tool,   OZNI_N_Alias,      OZNI_N_Property,
-      OZNI_N_Source,   OZNI_N_Action,   OZNI_N_Recipe, OZNI_N_Menu,     OZNI_N_Kitchen,    OZNI_N_Type,
-      OZNI_N_Rule,
+      OZNI_N_Unit,   OZNI_N_Axis, OZNI_N_Enum,    OZNI_N_Trait,    OZNI_N_Ingredient, OZNI_N_Kind,
+      OZNI_N_Vessel, OZNI_N_Dirt, OZNI_N_Alias,   OZNI_N_Property, OZNI_N_Source,     OZNI_N_Action,
+      OZNI_N_Recipe, OZNI_N_Menu, OZNI_N_Kitchen, OZNI_N_Type,     OZNI_N_Rule,
   };
   for (size_t i = 0; i < sizeof kinds / sizeof kinds[0]; i++) {
     if (kinds[i] == k) {
@@ -889,7 +888,8 @@ typedef struct found {
 } found;
 
 static bool is_builtin(ozni_str s) {
-  static const char *const names[] = {"ceil", "floor", "min", "max", "len", "split", "volume", "kitchen", "heating"};
+  static const char *const names[] = {"ceil",  "floor",  "min",     "max",     "len",
+                                      "split", "volume", "kitchen", "heating", "hands"};
   for (size_t k = 0; k < sizeof names / sizeof names[0]; k++) {
     if (str_eq(s, names[k])) {
       return true;
@@ -1302,8 +1302,7 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
       if (n->kind != OZNI_N_Rule || c == n->first) {
         resolve_type_ref(w, file, c);
       }
-    } else if (k == OZNI_N_Param || k == OZNI_N_Output || k == OZNI_N_Where || k == OZNI_N_Requires ||
-               k == OZNI_N_TypeField) {
+    } else if (k == OZNI_N_Param || k == OZNI_N_Output || k == OZNI_N_TypeField) {
       for (ozni_index t = cn->first; t != 0; t = node(w->pr, file, t)->next) {
         bool names_output =
             k == OZNI_N_Output && n->kind == OZNI_N_Recipe && node(w->pr, file, t)->kind == OZNI_N_TypeRef;

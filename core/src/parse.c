@@ -234,7 +234,7 @@ static void removed(parser *p, const char *word, const char *instead) {
   diag_at(p, OZNI_D_SYN_removedSyntax, cur(p)->start, cur(p)->end, args, 2);
 }
 
-static void removed_block(parser *p, const char *word, const char *instead) {
+static void removed_until(parser *p, const char *word, const char *instead, bool block) {
   removed(p, word, instead);
   advance(p);
   int depth = 0;
@@ -242,7 +242,7 @@ static void removed_block(parser *p, const char *word, const char *instead) {
   while (!at(p, OZNI_T_EOF)) {
     ozni_tok_kind k = cur(p)->kind;
     bool closes = k == OZNI_T_RBRACE || k == OZNI_T_RPAREN || k == OZNI_T_RBRACKET;
-    if (depth == 0 && (k == OZNI_T_SEP || closes)) {
+    if (depth == 0 && (k == OZNI_T_SEP || closes || (!block && (k == OZNI_T_LBRACE || k == OZNI_T_AT)))) {
       return;
     }
     if (k == OZNI_T_LBRACE || k == OZNI_T_LPAREN || k == OZNI_T_LBRACKET) {
@@ -256,6 +256,14 @@ static void removed_block(parser *p, const char *word, const char *instead) {
       return;
     }
   }
+}
+
+static void removed_block(parser *p, const char *word, const char *instead) {
+  removed_until(p, word, instead, true);
+}
+
+static void removed_clause(parser *p, const char *word, const char *instead) {
+  removed_until(p, word, instead, false);
 }
 
 static void skip_seps(parser *p) {
@@ -896,21 +904,6 @@ static ozni_index logic(parser *p, const char *word, ozni_rule rule, ozni_index 
 static ozni_index and_expr(parser *p) { return logic(p, "and", OZNI_R_and_expr, not_expr); }
 static ozni_index or_expr(parser *p) { return logic(p, "or", OZNI_R_or_expr, and_expr); }
 
-static ozni_index link(parser *p) {
-  mark(p, OZNI_R_link);
-  uint32_t start = cur(p)->start;
-  ozni_index e = or_expr(p);
-  while (e != 0 && at(p, OZNI_T_LINK)) {
-    advance(p);
-    ozni_index r = or_expr(p);
-    if (r == 0) {
-      return 0;
-    }
-    e = binary(p, start, "<->", e, r);
-  }
-  return p->failed ? 0 : e;
-}
-
 static void unexpected_token(parser *p, ozni_token t) {
   const char *s = p->c->srcs[p->file].text;
   ozni_str arg = {s + t.start, t.end - t.start};
@@ -966,7 +959,12 @@ static ozni_index expr(parser *p) {
   mark(p, OZNI_R_expr);
   mark(p, OZNI_R_pipe);
   uint32_t start = cur(p)->start;
-  ozni_index e = link(p);
+  ozni_index e = or_expr(p);
+  while (e != 0 && !p->failed && at(p, OZNI_T_LINK)) {
+    removed(p, "<->", "none");
+    advance(p);
+    or_expr(p);
+  }
   while (e != 0 && at(p, OZNI_T_PIPE_GT)) {
     advance(p);
     e = pipe_into(p, start, e);
@@ -1595,6 +1593,9 @@ static ozni_index member(parser *p, body_kind kind) {
         }
         return 0;
       }
+    } else if (kind == BODY_VARIANT) {
+      removed_block(p, "steps in variant", "takes");
+      return 0;
     } else {
       word = "steps";
       mark(p, OZNI_R_steps);
@@ -1772,20 +1773,7 @@ static ozni_index action_decl(parser *p) {
     add(p, n, finish(p, o));
   }
   if (at_kw(p, "where") && !p->failed) {
-    mark(p, OZNI_R_where);
-    advance(p);
-    for (;;) {
-      mark(p, OZNI_R_where_item);
-      ozni_index w = node_here(p, OZNI_N_Where);
-      set_text(p, w, name_of(p, w));
-      expect(p, OZNI_T_COLON);
-      add(p, w, type_ref(p));
-      add(p, n, finish(p, w));
-      if (p->failed || !at(p, OZNI_T_COMMA)) {
-        break;
-      }
-      advance(p);
-    }
+    removed_clause(p, "where", "Food<Trait>");
   }
   annotations(p, n);
   if (at(p, OZNI_T_LBRACE) && !p->failed) {
@@ -1807,11 +1795,7 @@ static ozni_index recipe_or_menu(parser *p, bool recipe) {
     add(p, n, finish(p, o));
   }
   if (recipe && at_kw(p, "requires") && !p->failed) {
-    mark(p, OZNI_R_requires);
-    ozni_index r = node_here(p, OZNI_N_Requires);
-    advance(p);
-    type_list(p, r);
-    add(p, n, finish(p, r));
+    removed_clause(p, "requires", "uses");
   }
   annotations(p, n);
   add(p, n, block(p, recipe ? BLOCK_RECIPE : BLOCK_MENU));
@@ -1889,8 +1873,7 @@ static ozni_index decl(parser *p) {
   } simple[] = {
       {"trait", OZNI_N_Trait, OZNI_R_trait, true},          {"ingredient", OZNI_N_Ingredient, OZNI_R_ingredient, false},
       {"kind", OZNI_N_Kind, OZNI_R_kind, false},           {"vessel", OZNI_N_Vessel, OZNI_R_vessel, false},
-      {"dirt", OZNI_N_Dirt, OZNI_R_dirt, false},           {"resource", OZNI_N_Resource, OZNI_R_resource, false},
-      {"tool", OZNI_N_Tool, OZNI_R_tool, false},
+      {"dirt", OZNI_N_Dirt, OZNI_R_dirt, false},
   };
   for (size_t k = 0; k < sizeof simple / sizeof simple[0]; k++) {
     if (text_is(p, t, simple[k].word)) {
@@ -1988,14 +1971,15 @@ static ozni_index decl(parser *p) {
       ozni_index rc = node_here(p, OZNI_N_RuleCase);
       set_text(p, rc, name_of(p, rc));
       if (at_word(p, "before") && !p->failed) {
-        mark(p, OZNI_R_rule_target);
-        advance(p);
-        if (at_word(p, "any") && kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "use")) {
-          ozni_index a = node_here(p, OZNI_N_AnyUse);
+        if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "any") && kind_at(p, 2) == OZNI_T_IDENT &&
+            text_is(p, tok_at(p, 2), "use")) {
+          removed(p, "before any use", "wash");
           advance(p);
           advance(p);
-          add(p, rc, finish(p, a));
+          advance(p);
         } else {
+          mark(p, OZNI_R_rule_target);
+          advance(p);
           add(p, rc, type_ref(p));
         }
       }
@@ -2066,10 +2050,9 @@ static ozni_index decl(parser *p) {
 }
 
 static bool is_decl_word(const parser *p) {
-  static const char *const words[] = {"dimension", "unit",   "axis",     "trait",  "ingredient", "alias",
-                                      "kind",      "vessel", "dirt",     "rule",   "resource",   "tool",
-                                      "action",    "extend", "recipe",   "menu",   "kitchen",    "enum",
-                                      "type",      "property", "source"};
+  static const char *const words[] = {"dimension", "unit",   "axis",   "trait",  "ingredient", "alias",    "kind",
+                                      "vessel",    "dirt",   "rule",   "action", "extend",     "recipe",   "menu",
+                                      "kitchen",   "enum",   "type",   "property", "source"};
   if (!at(p, OZNI_T_IDENT)) {
     return false;
   }
@@ -2085,12 +2068,22 @@ static bool item(parser *p, ozni_index parent) {
   mark(p, OZNI_R_item);
   ozni_index n = 0;
   bool local = at_kw(p, "local");
-  if (kind_at(p, local ? 1 : 0) == OZNI_T_KEYWORD && text_is(p, tok_at(p, local ? 1 : 0), "macro")) {
-    if (local) {
-      advance(p);
+  static const struct {
+    ozni_tok_kind kind;
+    const char *word;
+    const char *instead;
+  } gone[] = {{OZNI_T_KEYWORD, "macro", "action with steps"},
+              {OZNI_T_IDENT, "tool", "kind"},
+              {OZNI_T_IDENT, "resource", "kind"}};
+  for (size_t k = 0; k < sizeof gone / sizeof gone[0]; k++) {
+    const ozni_token *t = tok_at(p, local ? 1 : 0);
+    if (t->kind == gone[k].kind && text_is(p, t, gone[k].word)) {
+      if (local) {
+        advance(p);
+      }
+      removed_block(p, gone[k].word, gone[k].instead);
+      return false;
     }
-    removed_block(p, "macro", "action with steps");
-    return false;
   }
   if (local) {
     mark(p, OZNI_R_local_decl);

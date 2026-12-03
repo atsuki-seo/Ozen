@@ -9,7 +9,7 @@ FCT_FIELDS = {"refuse", "weightChange"}
 def naming(defs):
     bad = []
     upper = {"dimension", "trait", "ingredient", "alias", "kind", "vessel", "enum"}
-    lower = {"action", "axis", "dirt", "rule", "property", "source", "resource"}
+    lower = {"action", "axis", "dirt", "rule", "property", "source"}
     for d in defs.all:
         if not d["module"].startswith("std."):
             continue

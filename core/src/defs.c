@@ -266,9 +266,9 @@ const char *ozni_decl_word(ozni_node_kind k) {
   } words[] = {
       {OZNI_N_Unit, "unit"},       {OZNI_N_Axis, "axis"},         {OZNI_N_Enum, "enum"},         {OZNI_N_Trait, "trait"},
       {OZNI_N_Ingredient, "ingredient"}, {OZNI_N_Kind, "kind"},   {OZNI_N_Vessel, "vessel"},     {OZNI_N_Dirt, "dirt"},
-      {OZNI_N_Resource, "resource"}, {OZNI_N_Tool, "tool"},       {OZNI_N_Alias, "alias"},       {OZNI_N_Property, "property"},
-      {OZNI_N_Source, "source"},   {OZNI_N_Action, "action"},     {OZNI_N_Recipe, "recipe"},     {OZNI_N_Menu, "menu"},
-      {OZNI_N_Kitchen, "kitchen"}, {OZNI_N_Type, "type"},         {OZNI_N_Rule, "rule"},         {OZNI_N_Name, "dimension"},
+      {OZNI_N_Alias, "alias"},     {OZNI_N_Property, "property"}, {OZNI_N_Source, "source"},     {OZNI_N_Action, "action"},
+      {OZNI_N_Recipe, "recipe"},   {OZNI_N_Menu, "menu"},         {OZNI_N_Kitchen, "kitchen"},   {OZNI_N_Type, "type"},
+      {OZNI_N_Rule, "rule"},       {OZNI_N_Name, "dimension"},
   };
   for (size_t i = 0; i < sizeof words / sizeof words[0]; i++) {
     if (words[i].k == k) {
@@ -357,8 +357,6 @@ static void definition(const jw *w, const ozni_module *m, const ozni_def *d) {
       ozni_buf_puts(b, ",\"when\":");
       if (rc->first == 0) {
         ozni_buf_puts(b, "null");
-      } else if (nd(w, rc->first)->kind == OZNI_N_AnyUse) {
-        ozni_buf_puts(b, "\"any use\"");
       } else {
         jid(w, nd(w, rc->first)->text);
       }
