@@ -1,0 +1,18 @@
+// args: check
+ingredient Taro : Vegetable {
+  props {
+    densty: 0.6 g/ml
+  }
+  parts {
+    skin {
+      props {
+        yeild: 10..15 %
+      }
+    }
+  }
+}
+kind Steamer : Tool {
+  props {
+    washTim: 1..2 min
+  }
+}

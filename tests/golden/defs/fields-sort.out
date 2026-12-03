@@ -1,0 +1,10 @@
+error TYP015 type fields-sort.ozen:4:10-4:11 args=["String", "Quantity"]: type
+error TYP015 type fields-sort.ozen:9:14-9:21 args=["Quantity", "String"]: type
+error TYP015 type fields-sort.ozen:10:15-10:18 args=["Hardness", "Quantity"]: type
+error TYP015 type fields-sort.ozen:11:19-11:24 args=["doneness", "Quantity"]: type
+error TYP015 type fields-sort.ozen:15:16-15:21 args=["Bool", "String"]: type
+error TYP015 type fields-sort.ozen:20:15-20:16 args=["Bool", "Quantity"]: type
+error TYP015 type fields-sort.ozen:23:13-23:18 args=["Bool", "Quantity"]: type
+error TYP015 type fields-sort.ozen:27:12-27:17 args=["Bool", "String"]: type
+result error errors=8 warnings=0 infos=0
+exit 1

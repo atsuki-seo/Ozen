@@ -1,0 +1,5 @@
+// args: check
+ingredient Taro : Vegetable {
+  axs: doneness
+  leeves: soil
+}

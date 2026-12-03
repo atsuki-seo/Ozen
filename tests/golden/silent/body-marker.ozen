@@ -1,0 +1,28 @@
+// args: check
+trait Tuberous {
+  hairy
+}
+ingredient Taro : Vegetable, Tuberous {
+  fragile
+  axes: doneness
+  props {
+    sticky
+  }
+  parts {
+    flesh
+    skin {
+      edible
+    }
+  }
+}
+kind Steamer : Tool {
+  stacked
+}
+vessel Basket {
+  woven
+}
+action scrub(x: Food<Tuberous>) -> x {
+  uses hands, Sink
+  takes 1..2 min
+  quick
+}

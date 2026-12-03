@@ -1,0 +1,28 @@
+// args: check
+source kitchenNotes {
+  kind: primary
+  title: 3
+}
+ingredient Taro : Vegetable {
+  axes: doneness
+  props {
+    density: "heavy"
+    hardness: 3 g
+    safeDoneness: 5 min
+  }
+  parts {
+    skin {
+      discard: "yes"
+    }
+  }
+}
+ingredient Paste {
+  structural: 1
+}
+kind Steamer : Tool {
+  abstract: 2 pcs
+}
+action mash(xs: [Food]) -> Paste {
+  structural: true
+  combine: "yes"
+}

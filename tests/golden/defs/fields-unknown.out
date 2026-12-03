@@ -1,0 +1,19 @@
+error NAM023 unknownField fields-unknown.ozen:4:3-4:9 args=["source", "author"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:7:3-7:9 args=["dirt", "colour"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:10:3-10:9 args=["trait", "season"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:14:3-14:9 args=["ingredient", "origin"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:15:3-15:12 args=["ingredient", "nutrition"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:19:5-19:15 args=["ingredient.props", "stickiness"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:20:5-20:9 args=["ingredient.props", "meta"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:25:9-25:13 args=["ingredient.heating", "rest"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:31:7-31:13 args=["part", "colour"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:32:7-32:11 args=["part", "meta"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:36:9-36:18 args=["part.props", "thickness"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:42:3-42:8 args=["kind", "maker"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:44:5-44:10 args=["kind.props", "tiers"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:48:3-48:11 args=["vessel", "material"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:53:3-53:9 args=["action", "effort"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:59:5-59:11 args=["variant", "effort"]: unknown field
+error NAM023 unknownField fields-unknown.ozen:60:5-60:9 args=["variant", "meta"]: unknown field
+result error errors=17 warnings=0 infos=0
+exit 1

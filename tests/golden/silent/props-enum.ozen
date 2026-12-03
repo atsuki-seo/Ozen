@@ -1,0 +1,8 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  props {
+    hardness: crunchy
+    safeDoneness: wellDone
+  }
+}

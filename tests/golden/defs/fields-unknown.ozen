@@ -1,0 +1,64 @@
+// args: check
+source kitchenNotes {
+  kind: primary
+  author: "The writer"
+}
+dirt sap {
+  colour: "white"
+}
+trait Tuberous {
+  season: 9
+}
+ingredient Taro : Vegetable, Tuberous {
+  axes: doneness
+  origin: "a wet field"
+  nutrition {
+    energy: 58
+  }
+  props {
+    stickiness: 3
+    meta {
+      note: "measured once"
+    }
+    heating {
+      simmer {
+        rest: 2 min
+      }
+    }
+  }
+  parts {
+    skin {
+      colour: "brown"
+      meta {
+        note: "thick"
+      }
+      props {
+        thickness: 1 mm
+      }
+    }
+  }
+}
+kind Steamer : Tool {
+  maker: "none"
+  props {
+    tiers: 2
+  }
+}
+vessel Basket {
+  material: "bamboo"
+}
+action scrub(x: Food<Tuberous>) -> x {
+  uses hands, Sink
+  takes 1..2 min
+  effort: 3
+}
+action steam(x: Food) -> x<doneness: done> {
+  variant basket {
+    uses HeatSource<stovetop>, Pot
+    takes 15..20 min
+    effort: 1
+    meta {
+      note: "the usual way"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  props {
+    heating {
+      simmr {
+        sofen: 5 min
+      }
+      simmer {
+        par: 2 min
+        wellDone: 3 min
+      }
+    }
+  }
+}

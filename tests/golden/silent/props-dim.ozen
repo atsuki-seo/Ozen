@@ -1,0 +1,29 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  props {
+    density: 5 g
+    unitWeight: 800 min
+    refuse: 3 ml
+    heating {
+      simmer {
+        heatUp: 3 g
+        at: 5 min
+        done: 2 mm
+      }
+    }
+  }
+  parts {
+    skin {
+      props {
+        yield: 4 min
+      }
+    }
+  }
+}
+kind Steamer : Tool {
+  props {
+    washTime: 6 g
+    preheatTime: 1..2 l
+  }
+}
