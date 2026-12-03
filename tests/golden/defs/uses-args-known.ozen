@@ -1,0 +1,19 @@
+// args: check
+action sear(x: Food, heat: Heat) -> x<browning: light> {
+  uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
+  takes 2 min
+}
+action roast(x: Food) -> x<doneness: done> {
+  uses HeatSource<oven, heated: 180 degC>
+  takes 25 min @unattended
+}
+action scald(x: Food) -> x<doneness: par> {
+  uses HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>
+  takes 5 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
