@@ -1,0 +1,61 @@
+// args: check
+source kitchenNotes {
+  kind: primary
+  title: "Notes taken in the kitchen"
+  publisher: 3
+  url: true
+}
+trait Hairy {
+  modes: 3
+}
+ingredient Taro : Vegetable {
+  axes: 3
+  initial: raw
+  leaves: "peel"
+  contains: 5 g
+  props: 3
+  props {
+    density: 1.0 g/zz
+    heating {
+      simmer {
+        soften: 3 g
+        direct: 2 cm
+      }
+      Onion {
+        heatUp: 3 min
+      }
+      fry: 3 min
+    }
+  }
+  parts {
+    skin: 3
+    core {
+      extends: 3
+      traits: [Hairy]
+      props {
+        refuse: 3 min
+        density: 2 min
+        unitWeight: 3 ml
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable {
+  axes { doneness }
+  structural
+}
+kind Steamer : Tool {
+  abstract
+  props {
+    runTime: 3 g
+    wipeTime: 2 cm
+  }
+}
+action mash(xs: [Food]) -> Mixture {
+  structural: 3
+  uses hands
+  takes 1 min
+}
+extend action boil {
+  effort: 3
+}
