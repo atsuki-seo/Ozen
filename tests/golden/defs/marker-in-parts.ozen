@@ -1,0 +1,15 @@
+// args: check
+trait Tuberous {
+  parts {
+    eye
+  }
+}
+ingredient Taro : Vegetable, Tuberous {
+  axes: doneness
+  parts {
+    flesh
+    skin {
+      discard: true
+    }
+  }
+}

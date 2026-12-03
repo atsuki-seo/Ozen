@@ -1,0 +1,59 @@
+// args: debug schedule --kitchen home --options today
+trait Tuberous {
+  meta {
+    note: "grows under the ground"
+  }
+}
+ingredient Taro : Vegetable, Tuberous {
+  axes: doneness
+  leaves: soil
+  meta {
+    origin: "a wet field"
+    season { from: 9, to: 12 }
+    names: satoimo, eddo
+  }
+}
+kind Steamer : Tool {
+  props {
+    washTime: 1..2 min
+  }
+  meta {
+    maker: "none"
+  }
+}
+vessel Basket {
+  meta {
+    material: "bamboo"
+    woven
+  }
+}
+action steam(x: Food, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Steamer
+  takes time @unattended
+  leaves: x on Steamer
+  meta {
+    tip: "keep the lid on"
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+    sink: Sink
+  }
+  tools {
+    steamer: Steamer
+  }
+  tableware {
+    basket: Basket { count: 2 }
+  }
+}
+options today {
+  cooks: 1
+}
+recipe steamedTaro(servings: Count = 2) {
+  ingredients { taro: Taro 300 g }
+  let steamed = steam(taro, 15 min)
+  serve main {
+    plate perPerson on Basket { steamed }
+  }
+}

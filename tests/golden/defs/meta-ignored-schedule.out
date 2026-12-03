@@ -1,0 +1,7 @@
+schedule steamedTaro level=2 cooks=1
+  0..900 (900) %2 steam unattended [stove#1, steamer#1]
+  900..960 (918) %3 plate perPerson by cook1 [basket#1, basket#2]
+  serve main at 960
+  total 960
+result ok errors=0 warnings=0 infos=0
+exit 0

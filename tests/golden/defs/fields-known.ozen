@@ -1,0 +1,122 @@
+// args: check
+source kitchenNotes {
+  kind: primary
+  title: "Notes taken in the kitchen"
+  publisher: "The writer"
+  url: "https://example.com/notes"
+}
+dirt sap
+trait Tuberous {
+  parts {
+    eye {
+      discard: true
+    }
+  }
+  meta {
+    note: "grows under the ground"
+  }
+}
+trait Burner : Capability {
+  modes: lowFlame, highFlame
+}
+ingredient Starch
+ingredient Fibre
+ingredient Taro : Vegetable, Tuberous {
+  axes: doneness, shape
+  initial: { doneness: raw }
+  leaves: sap
+  contains: { Starch: 10..20 %, Fibre: 80..90 % }
+  props {
+    density: 0.9..1.1 g/ml @source(kitchenNotes)
+    unitWeight: 40..60 g/pcs
+    hardness: hard
+    safeDoneness: done
+    refuse: 15 %
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+        par: 4..6 min
+        done: 10..14 min
+      }
+      fry {
+        direct: 4..6 min
+      }
+    }
+  }
+  parts {
+    flesh
+    core {
+      extends: flesh
+    }
+    skin {
+      traits: Staining
+      discard: true
+      props {
+        yield: 10..15 %
+        refuse: 100 %
+      }
+    }
+  }
+  meta {
+    origin: "a wet field"
+    season { from: 9, to: 12 }
+  }
+}
+ingredient Paste {
+  structural: true
+}
+kind Steamer : Tool {
+  abstract: true
+  props {
+    washTime: 1..2 min
+    wipeTime: 0.5..1 min
+    runTime: 20..30 min
+    preheatTime: 5..8 min
+  }
+  meta {
+    maker: "none"
+  }
+}
+vessel Basket {
+  meta {
+    material: "bamboo"
+  }
+}
+action scrub(x: Food<Tuberous>) -> x {
+  uses hands, Sink
+  takes 1..2 min @source(kitchenNotes)
+  leaves: sap on Sink
+  meta {
+    tip: "wear gloves"
+  }
+}
+action steam(x: Food) -> x<doneness: done> {
+  variant basket {
+    uses HeatSource<stovetop>, Pot
+    takes 15..20 min
+    leaves: x on Pot
+  }
+}
+action scrubAndSteam(x: Food<Tuberous>) -> x<doneness: done> {
+  steps {
+    x |> scrub |> steam
+  }
+}
+action mash(xs: [Food]) -> Paste {
+  structural: true
+  combine: true
+}
+kitchen cabin {
+  places {
+    sink: Sink
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: Bowl { count: 2 }
+  }
+  calibration { stovetop: 1.1 }
+}
