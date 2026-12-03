@@ -707,7 +707,7 @@ strong {
 }
 
 <span class="cm">// 今日の条件: 2 人で作り、60 分後に出す</span>
-<span class="kw">kitchen</span> twoCooks : <span class="ty">Options</span> {
+<span class="kw">options</span> twoCooks {
   cooks: <span class="nu">2</span>
   serveAt: <span class="nu">60 min</span>
 }</pre>
@@ -724,11 +724,13 @@ strong {
 <span class="kw">ingredient</span> <span class="ty">Mango</span> : <span class="ty">Fruit</span> {
   <span class="kw">axes</span>: ripeness, shape
 }
-<span class="kw">action</span> ripen(x: <span class="ty">T</span>, time: <span class="ty">Time</span>)
-  -&gt; <span class="ty">T&lt;ripeness: ripe&gt;</span> <span class="hl">@unattended</span>
-<span class="kw">action</span> scoop(x: <span class="ty">T&lt;ripeness &gt;= ripe&gt;</span>)
-  -&gt; <span class="ty">T&lt;shape: cut(biteSize)&gt;</span> {
-  <span class="kw">uses</span> hands <span class="kw">for</span> <span class="nu">2 min</span>
+<span class="kw">action</span> ripen(x: <span class="ty">Food</span>, time: <span class="ty">Time</span>)
+  -&gt; <span class="ty">x&lt;ripeness: ripe&gt;</span> <span class="hl">@unattended</span> {
+  <span class="kw">takes</span> time
+}
+<span class="kw">action</span> scoop(x: <span class="ty">Food&lt;ripeness &gt;= ripe&gt;</span>)
+  -&gt; <span class="ty">x&lt;shape: cut(biteSize)&gt;</span> {
+  <span class="kw">uses</span> hands; <span class="kw">takes</span> <span class="nu">2 min</span>
 }
 <span class="kw">recipe</span> mangoLassi {
   <span class="kw">ingredients</span> { mango: <span class="ty">Mango</span> <span class="nu">1 pcs</span> }
@@ -738,7 +740,7 @@ strong {
 				<div class="code">
 					<span class="file">ozen check mango.ozen</span>
 <pre class="out" style="border-top:0"><span class="er">error TYP006</span> stateRequired
-  11:17-11:22 args=["scoop", "x", "mango"]
+  13:17-13:22 args=["scoop", "x", "mango"]
 <span class="er">result error</span> errors=1</pre>
 					<span class="file" style="border-top:var(--p) solid #000">mango |&gt; ripen(48 h) |&gt; scoop にすると</span>
 <pre class="out" style="border-top:0">%1 = ripen(mango, 172800 s)
@@ -848,9 +850,9 @@ strong {
 					<p>オーブンを使う動作には温度を書きます。焼き始めに間に合うように、予熱を段取りに入れます。</p>
 				<div class="code">
 					<span class="file"><b class="dish">じゃがいものグラタン</b>preheat-backward.ozen（抜粋）</span>
-<pre><span class="kw">action</span> bake(x: <span class="ty">T</span>) -&gt; <span class="ty">T&lt;doneness: done&gt;</span> {
-  <span class="kw">uses</span> <span class="ty">HeatSource&lt;oven, heated: <span class="nu">180 degC</span>&gt;</span>
-    <span class="kw">for</span> <span class="nu">25 min</span> <span class="hl">@unattended</span>
+<pre><span class="kw">action</span> bake(x: <span class="ty">Food</span>) -&gt; <span class="ty">x&lt;doneness: done&gt;</span> {
+  <span class="kw">uses</span> <span class="ty">HeatSource&lt;oven, heated: <span class="nu">180 degC</span>&gt;</span>;
+    <span class="kw">takes</span> <span class="nu">25 min</span> <span class="hl">@unattended</span>
 }
 <span class="kw">recipe</span> potatoGratin {
   <span class="kw">ingredients</span> { potato: <span class="nu">2 pcs</span> }
