@@ -1,0 +1,13 @@
+// args: check
+recipe soup {
+  ingredients {
+    water: 500 ml
+    onion: 1 pcs
+  }
+  parallel {
+    branch a {
+      let onionCut = onion |> peel |> cut(slice, 3 mm)
+    }
+  }
+  let simmered = simmer([water, onionCut], 15 min)
+}

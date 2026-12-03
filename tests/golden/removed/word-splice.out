@@ -1,0 +1,4 @@
+error SYN018 removedSyntax word-splice.ozen:6:20-6:21 args=["$", "action with steps"]: removed syntax
+error SYN003 unexpectedToken word-splice.ozen:7:7-7:8 args=["="]: unexpected token
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,16 @@
+// args: check
+kind Shelf {
+  requires: 2
+}
+recipe a {
+  ingredients {
+    rice: 300 g
+  }
+  let branch = 1
+  let for = 1
+  let macro = 1
+  let parallel = 1
+  let quote = 1
+  let requires = 1
+  let where = 1
+}

@@ -1,0 +1,8 @@
+// args: check
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let clean = wash($rice)
+  let = rice
+}

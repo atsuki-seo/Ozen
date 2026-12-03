@@ -1,0 +1,12 @@
+// args: check
+macro washed(x) {
+  quote {
+    let clean = wash($x)
+  }
+}
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let = rice
+}

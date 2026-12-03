@@ -1,0 +1,16 @@
+// args: check
+recipe stew {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  parallel {
+    branch a {
+      let peeledOnion = onion |> peel
+    }
+    branch b {
+      let peeledCarrot = carrot |> peel
+    }
+  }
+  let = carrot
+}
