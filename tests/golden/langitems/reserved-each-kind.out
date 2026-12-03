@@ -13,5 +13,6 @@ error NAM024 reservedName reserved-each-kind.ozen:18:1-21:2 args=["provisional"]
 error NAM024 reservedName reserved-each-kind.ozen:22:1-27:2 args=["layer"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:28:1-32:2 args=["Vessel"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:33:1-35:2 args=["sameTool"]: reserved name
-result error errors=15 warnings=0 infos=0
+error NAM024 reservedName reserved-each-kind.ozen:42:1-42:46 args=["soakTime"]: reserved name
+result error errors=16 warnings=0 infos=0
 exit 1
