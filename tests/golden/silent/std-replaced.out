@@ -1,0 +1,3 @@
+error NAM024 reservedName std-replaced.ozen:2:1-2:14 args=["Mixture"]: reserved name
+result error errors=1 warnings=0 infos=0
+exit 1

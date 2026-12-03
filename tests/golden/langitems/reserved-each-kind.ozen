@@ -1,0 +1,41 @@
+// args: check
+trait Food
+kind hands : Tool
+dimension Mass
+trait Hazard
+kind Sink : Washing
+axis doneness : ordered { rare, done }
+enum Cleanup { never, always }
+ingredient Mixture : Vegetable
+action plate(x: Food) {
+  uses hands
+  takes 1 min
+}
+type Options {
+  cooks: Count
+}
+property longWait = 45 min
+source provisional {
+  kind: provisional
+  title: "A guess"
+}
+recipe layer {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let peeled = carrot |> peel
+}
+kitchen Vessel {
+  places {
+    sink: Sink
+  }
+}
+options sameTool {
+  cooks: 1
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

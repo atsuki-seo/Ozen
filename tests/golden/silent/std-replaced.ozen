@@ -1,0 +1,9 @@
+// args: check
+trait Mixture
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let mixed = combine([onion |> peel, carrot |> peel])
+}
