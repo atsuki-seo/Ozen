@@ -321,7 +321,7 @@ def step_takes(text, style, std_times):
             if depth == 0 and ch == "{":
                 brace = j
                 break
-            if depth == 0 and ch == "\n":
+            if depth == 0 and ch == "\n" and text[j:].lstrip()[:1] not in ("@", "{"):
                 stop = j
                 break
         if brace < 0:
