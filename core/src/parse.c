@@ -5,7 +5,7 @@
 #include "lex.h"
 
 typedef enum body_kind : uint8_t { BODY_PLAIN, BODY_ACTION, BODY_VARIANT } body_kind;
-typedef enum block_kind : uint8_t { BLOCK_PLAIN, BLOCK_RECIPE, BLOCK_MENU, BLOCK_MACRO } block_kind;
+typedef enum block_kind : uint8_t { BLOCK_PLAIN, BLOCK_RECIPE, BLOCK_MENU } block_kind;
 
 typedef struct parser {
   ozni_ctx *c;
@@ -19,7 +19,6 @@ typedef struct parser {
   bool failed;
   bool oom;
   bool no_construct;
-  int quote_depth;
 } parser;
 
 static const ozni_token *tok_at(const parser *p, ozni_index k) {
@@ -227,6 +226,35 @@ static void sync(parser *p) {
       depth--;
     }
     advance(p);
+  }
+}
+
+static void removed(parser *p, const char *word, const char *instead) {
+  ozni_str args[2] = {{word, (uint32_t)strlen(word)}, {instead, (uint32_t)strlen(instead)}};
+  diag_at(p, OZNI_D_SYN_removedSyntax, cur(p)->start, cur(p)->end, args, 2);
+}
+
+static void removed_block(parser *p, const char *word, const char *instead) {
+  removed(p, word, instead);
+  advance(p);
+  int depth = 0;
+  bool in_block = false;
+  while (!at(p, OZNI_T_EOF)) {
+    ozni_tok_kind k = cur(p)->kind;
+    bool closes = k == OZNI_T_RBRACE || k == OZNI_T_RPAREN || k == OZNI_T_RBRACKET;
+    if (depth == 0 && (k == OZNI_T_SEP || closes)) {
+      return;
+    }
+    if (k == OZNI_T_LBRACE || k == OZNI_T_LPAREN || k == OZNI_T_LBRACKET) {
+      in_block = in_block || (depth == 0 && k == OZNI_T_LBRACE);
+      depth++;
+    } else if (closes) {
+      depth--;
+    }
+    advance(p);
+    if (in_block && depth == 0) {
+      return;
+    }
   }
 }
 
@@ -495,6 +523,10 @@ static ozni_index primary(parser *p) {
     return 0;
   }
   mark(p, OZNI_R_primary);
+  while (at(p, OZNI_T_DOLLAR)) {
+    removed(p, "$", "action with steps");
+    advance(p);
+  }
   const ozni_token *t = cur(p);
   switch (t->kind) {
   case OZNI_T_NUMBER:
@@ -503,17 +535,6 @@ static ozni_index primary(parser *p) {
   case OZNI_T_STRING:
   case OZNI_T_MLSTRING:
     return string_node(p);
-  case OZNI_T_DOLLAR: {
-    mark(p, OZNI_R_splice);
-    ozni_index n = node_here(p, OZNI_N_Splice);
-    advance(p);
-    set_text(p, n, name_of(p, n));
-    finish(p, n);
-    if (p->quote_depth == 0 && !p->failed) {
-      diag_at(p, OZNI_D_SYN_spliceOutsideQuote, N(p, n)->span.start, N(p, n)->span.end, nullptr, 0);
-    }
-    return p->failed ? 0 : n;
-  }
   case OZNI_T_LBRACKET: {
     if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "any") && kind_at(p, 2) == OZNI_T_IDENT &&
         text_is(p, tok_at(p, 2), "amount") && kind_at(p, 3) == OZNI_T_RBRACKET) {
@@ -594,17 +615,8 @@ static ozni_index primary(parser *p) {
       return finish(p, n);
     }
     if (at_kw(p, "quote")) {
-      mark(p, OZNI_R_quote);
-      ozni_index n = node_here(p, OZNI_N_Quote);
-      if (p->quote_depth != -1) {
-        diag_at(p, OZNI_D_SYN_quotePlacement, t->start, t->end, nullptr, 0);
-      }
-      int saved = p->quote_depth;
-      p->quote_depth = saved < 0 ? 1 : saved + 1;
-      advance(p);
-      add(p, n, block(p, BLOCK_PLAIN));
-      p->quote_depth = saved;
-      return p->failed ? 0 : finish(p, n);
+      removed_block(p, "quote", "action with steps");
+      return 0;
     }
     if (at_kw(p, "make")) {
       mark(p, OZNI_R_make);
@@ -663,6 +675,7 @@ static ozni_index primary(parser *p) {
   case OZNI_T_QUESTION:
   case OZNI_T_PIPE:
   case OZNI_T_AT:
+  case OZNI_T_DOLLAR:
   case OZNI_T_PERCENT:
   case OZNI_T_ARROW:
   case OZNI_T_LINK:
@@ -1336,21 +1349,11 @@ static ozni_index let_stmt(parser *p) {
       advance(p);
     }
     expect(p, OZNI_T_RPAREN);
-  } else if (at(p, OZNI_T_DOLLAR)) {
-    n = node(p, OZNI_N_Let, start);
-    uint32_t s0 = cur(p)->start;
-    mark(p, OZNI_R_splice);
-    advance(p);
-    expect_ident(p);
-    if (!p->failed) {
-      ozni_index text = 0;
-      put_text(p, p->c->srcs[p->file].text + s0, p->prev_end - s0, &text);
-      set_text(p, n, text);
-      if (p->quote_depth == 0) {
-        diag_at(p, OZNI_D_SYN_spliceOutsideQuote, s0, p->prev_end, nullptr, 0);
-      }
-    }
   } else {
+    if (at(p, OZNI_T_DOLLAR)) {
+      removed(p, "$", "action with steps");
+      advance(p);
+    }
     n = node(p, OZNI_N_Let, start);
     set_text(p, n, name_of(p, n));
   }
@@ -1480,40 +1483,15 @@ static ozni_index stmt(parser *p, block_kind kind, bool top) {
     return let_stmt(p);
   }
   if (at_kw(p, "parallel")) {
-    mark(p, OZNI_R_parallel);
-    ozni_index n = node_here(p, OZNI_N_Parallel);
-    advance(p);
-    if (expect(p, OZNI_T_LBRACE) && enter(p)) {
-      skip_seps(p);
-      while (at_kw(p, "branch") && !p->failed) {
-        mark(p, OZNI_R_branch);
-        ozni_index b = node_here(p, OZNI_N_Branch);
-        advance(p);
-        set_text(p, b, name_of(p, b));
-        add(p, b, block(p, BLOCK_PLAIN));
-        add(p, n, finish(p, b));
-        skip_seps(p);
-      }
-      expect(p, OZNI_T_RBRACE);
-      leave(p);
-    }
-    return p->failed ? 0 : finish(p, n);
+    removed_block(p, "parallel", "data flow");
+    return 0;
   }
   if (at_kw(p, "if")) {
     return if_stmt(p);
   }
   if (at_kw(p, "for")) {
-    mark(p, OZNI_R_for);
-    ozni_index n = node_here(p, OZNI_N_ForIn);
-    advance(p);
-    set_text(p, n, name_of(p, n));
-    if (!p->failed && !at_kw(p, "in")) {
-      unexpected(p);
-    }
-    advance(p);
-    add(p, n, expr_no_construct(p));
-    add(p, n, block(p, BLOCK_PLAIN));
-    return p->failed ? 0 : finish(p, n);
+    removed_block(p, "for", "repeat");
+    return 0;
   }
   if (at_kw(p, "repeat")) {
     mark(p, OZNI_R_repeat);
@@ -1548,20 +1526,9 @@ static ozni_index block(parser *p, block_kind kind) {
   if (!expect(p, OZNI_T_LBRACE) || !enter(p)) {
     return 0;
   }
-  int saved_quote = p->quote_depth;
-  if (p->quote_depth == -1) {
-    p->quote_depth = 0;
-  }
   skip_seps(p);
-  bool top_quote = kind == BLOCK_MACRO;
   while (!at(p, OZNI_T_RBRACE) && !at(p, OZNI_T_EOF) && !p->oom && !p->c->limit_hit) {
-    if (top_quote) {
-      p->quote_depth = at_kw(p, "quote") ? -1 : 0;
-    }
     ozni_index s = stmt(p, kind, true);
-    if (top_quote) {
-      p->quote_depth = 0;
-    }
     if (s != 0 && block_end(p)) {
       add(p, n, s);
     }
@@ -1571,7 +1538,6 @@ static ozni_index block(parser *p, block_kind kind) {
     }
     skip_seps(p);
   }
-  p->quote_depth = saved_quote;
   expect(p, OZNI_T_RBRACE);
   leave(p);
   return p->failed ? 0 : finish(p, n);
@@ -2115,57 +2081,29 @@ static bool is_decl_word(const parser *p) {
   return false;
 }
 
-static ozni_index macro_decl(parser *p) {
-  mark(p, OZNI_R_macro);
-  ozni_index n = node_here(p, OZNI_N_Macro);
-  advance(p);
-  set_text(p, n, name_of(p, n));
-  if (expect(p, OZNI_T_LPAREN)) {
-    if (!at(p, OZNI_T_RPAREN)) {
-      for (;;) {
-        ozni_index mp = node_here(p, OZNI_N_MacroParam);
-        set_text(p, mp, name_of(p, mp));
-        add(p, n, finish(p, mp));
-        if (p->failed || !at(p, OZNI_T_COMMA)) {
-          break;
-        }
-        advance(p);
-      }
-    }
-    expect(p, OZNI_T_RPAREN);
-  }
-  ozni_index b = block(p, BLOCK_MACRO);
-  if (b != 0) {
-    ozni_node *bn = N(p, b);
-    bool ok = bn->first != 0 && bn->first == bn->last && N(p, bn->first)->kind == OZNI_N_Quote;
-    if (!ok) {
-      diag_at(p, OZNI_D_SYN_macroBody, bn->span.start, bn->span.end, nullptr, 0);
-    }
-  }
-  add(p, n, b);
-  return p->failed ? 0 : finish(p, n);
-}
-
 static bool item(parser *p, ozni_index parent) {
   mark(p, OZNI_R_item);
   ozni_index n = 0;
-  if (at_kw(p, "local")) {
+  bool local = at_kw(p, "local");
+  if (kind_at(p, local ? 1 : 0) == OZNI_T_KEYWORD && text_is(p, tok_at(p, local ? 1 : 0), "macro")) {
+    if (local) {
+      advance(p);
+    }
+    removed_block(p, "macro", "action with steps");
+    return false;
+  }
+  if (local) {
     mark(p, OZNI_R_local_decl);
     n = node_here(p, OZNI_N_Local);
     advance(p);
     if (is_decl_word(p)) {
       add(p, n, decl(p));
-    } else if (at_kw(p, "macro")) {
-      add(p, n, macro_decl(p));
     } else {
       unexpected(p);
     }
     n = p->failed ? 0 : finish(p, n);
   } else if (is_decl_word(p)) {
     n = decl(p);
-  } else if (at_kw(p, "macro")) {
-    mark(p, OZNI_R_decl);
-    n = macro_decl(p);
   } else if (at_kw(p, "import")) {
     mark(p, OZNI_R_import);
     n = node_here(p, OZNI_N_Import);
@@ -2346,9 +2284,6 @@ const char *ozni_node_kind_name(ozni_node_kind k) {
       OZNI_NODE_KINDS(OZNI_NODE_NAME)
 #undef OZNI_NODE_NAME
   };
-  if (k == OZNI_N_ForIn) {
-    return "For";
-  }
   return k < OZNI_N_COUNT ? names[k] : "?";
 }
 

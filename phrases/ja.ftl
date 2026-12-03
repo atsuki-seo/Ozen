@@ -346,6 +346,10 @@ diag-source-missing = { $arg1 } に出典か行の宣言がありません。見
 diag-unknown-position = { $arg1 } の { $arg2 } 行目は、@lines で宣言した { $arg3 } 行の外です
 diag-unknown-annotation = @{ $arg1 } は組み込みの注釈でも定義でもありません
 diag-uncovered-line = { $arg1 } の { $arg2 } 行目は、どこからも参照されず、@notRecorded もありません
+diag-removed-syntax = { $arg2 ->
+    [none] { $arg1 } は言語から削除されました。代わりになる書き方はありません
+   *[other] { $arg1 } は言語から削除されました。代わりに { $arg2 } を使ってください
+}
 
 ## 文章の部品
 heading-ingredients = 材料

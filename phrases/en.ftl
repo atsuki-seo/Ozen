@@ -335,6 +335,10 @@ diag-source-missing = { $arg1 } has no source or no declared lines; write @sourc
 diag-unknown-position = { $arg1 } line { $arg2 } is outside the { $arg3 } lines that @lines declares
 diag-unknown-annotation = @{ $arg1 } is neither a built-in annotation nor a definition
 diag-uncovered-line = { $arg1 } line { $arg2 } is neither referred to nor declared with @notRecorded
+diag-removed-syntax = { $arg2 ->
+    [none] { $arg1 } is no longer part of the language, and nothing replaces it
+   *[other] { $arg1 } is no longer part of the language; use { $arg2 } instead
+}
 
 ## Text parts
 heading-ingredients = Ingredients

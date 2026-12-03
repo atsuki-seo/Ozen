@@ -229,6 +229,7 @@ recipe salad(servings: 2) {
 | REC006 | `unknownPosition` | <arg1> line <arg2> is outside the <arg3> lines that @lines declares |
 | NAM022 | `unknownAnnotation` | @<arg1> is neither a built-in annotation nor a definition |
 | REC007 | `uncoveredLine` | <arg1> line <arg2> is neither referred to nor declared with @notRecorded |
+| SYN018 | `removedSyntax` | <arg1> is no longer part of the language; use <arg2> instead |
 
 ## Work loop
 

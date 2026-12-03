@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 126 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 127 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -760,3 +760,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: REC
 - Severity: error
 - Message: <arg1> line <arg2> is neither referred to nor declared with @notRecorded
+
+## SYN018 `removedSyntax`
+
+- Category: SYN
+- Severity: error
+- Message: <arg1> is no longer part of the language; use <arg2> instead

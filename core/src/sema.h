@@ -40,8 +40,6 @@ typedef struct ozni_ir_node {
   ozni_index first_variant;
   uint32_t nvariants;
   ozni_index wave;
-  ozni_index first_after;
-  uint32_t nafter;
   ozni_index file;
   ozni_index src;
   ozni_ir_kind kind;
@@ -81,7 +79,6 @@ typedef struct ozni_ir {
   ozni_table *inputs;
   ozni_table *reqs;
   ozni_table *variants;
-  ozni_table *afters;
 } ozni_ir;
 
 typedef enum ozni_sema_out : uint8_t {

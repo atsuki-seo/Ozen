@@ -14,7 +14,7 @@
      not separators: a line that starts with '@' continues the annotations of the item before it.
    - In a unit, '/' is written without spaces (g/ml); with spaces it is division. A unit taken from an
      imported module is written module.unit without spaces (jp.cup).
-   - A construct (IDENT record) is not read in the expression after 'if', 'for ... in' and 'repeat',
+   - A construct (IDENT record) is not read in the expression after 'if' and 'repeat',
      where '{' starts the block.
    - Reserved words: and assemble branch buy check choose else false finer for if import in
      ingredients let local macro make module not or package parallel phrases quote repeat requires
@@ -31,7 +31,7 @@ item          := local_decl | decl | import | module | bundle | phrases | packag
 local_decl    := 'local' decl ;
 decl          := dimension | unit | axis | trait | ingredient | alias | kind | vessel | dirt | rule
                | resource | tool | action | extend | recipe | menu | kitchen | enum | type_decl
-               | property | macro | source ;
+               | property | source ;
 
 dimension     := 'dimension' IDENT { ',' IDENT } annotations ;
 unit          := 'unit' IDENT [ ':' type_ref ] '=' ( 'base' | expr ) annotations ;
@@ -71,7 +71,6 @@ type_body     := '{' { SEP } [ type_member { list_sep type_member } ] { SEP } '}
 type_member   := check | type_field ;
 type_field    := word ':' type [ '=' expr ] annotations ;
 check         := 'check' [ IDENT ] IDENT ':' expr [ 'else' IDENT ] annotations ;
-macro         := 'macro' IDENT '(' [ IDENT { ',' IDENT } ] ')' block ;
 
 package       := 'package' IDENT decl_body ;
 module        := 'module' qual_name '{' { SEP } [ item { SEP { SEP } item } ] { SEP } '}' ;
@@ -115,14 +114,11 @@ state_arg     := IDENT ( ':' | '>=' | '<=' | '!=' | 'has' ) sum ;
 bare_arg      := IDENT ;
 
 block         := '{' { SEP } [ stmt { SEP { SEP } stmt } ] { SEP } '}' ;
-stmt          := let | parallel | if | for | repeat | serve | ingredients | expr_stmt ;
+stmt          := let | if | repeat | serve | ingredients | expr_stmt ;
 let           := 'let' binding '=' expr annotations ;
-binding       := IDENT | splice | tuple_binding ;
+binding       := IDENT | tuple_binding ;
 tuple_binding := '(' IDENT ',' IDENT { ',' IDENT } ')' ;
-parallel      := 'parallel' '{' { SEP } { branch { SEP } } '}' ;
-branch        := 'branch' IDENT block ;
 if            := 'if' expr block [ 'else' ( if | block ) ] ;
-for           := 'for' IDENT 'in' expr block ;
 repeat        := 'repeat' expr block ;
 serve         := 'serve' IDENT [ serve_after ] '{' { SEP } { plate { SEP } } '}' annotations ;
 serve_after   := 'after' IDENT [ '+' sum ] ;
@@ -152,14 +148,13 @@ call          := '(' args ')' ;
 member_access := '.' IDENT ;
 args          := [ expr { ',' expr } ] [ named_arg { ',' named_arg } ] ;
 named_arg     := word ':' expr ;
-primary       := quantity | literal | splice | vague_amount | unstated_value | list | record | construct | name
-               | paren | quote | make | buy | choose | assemble ;
+primary       := quantity | literal | vague_amount | unstated_value | list | record | construct | name
+               | paren | make | buy | choose | assemble ;
 quantity      := amount unit_expr { amount unit_expr } ;
 amount        := number [ '..' number ] ;
 number        := NUMBER | FRACTION ;
 unit_expr     := '%' | IDENT [ '.' IDENT ] { '/' IDENT [ '.' IDENT ] } ;
 literal       := amount | STRING | MLSTRING | 'true' | 'false' ;
-splice        := '$' IDENT ;
 vague_amount  := '[' 'any' 'amount' ']' ;
 unstated_value := '[' 'unstated' ']' ;
 list          := '[' [ item_expr { ',' item_expr } ] ']' ;
@@ -168,7 +163,6 @@ record_entry  := word ':' expr ;
 construct     := IDENT record ;
 name          := IDENT ;
 paren         := '(' expr ')' ;
-quote         := 'quote' block ;
 make          := 'make' postfix ;
 buy           := 'buy' type_ref [ quantity ] ;
 choose        := 'choose' IDENT 'from' '{' items '}' ;

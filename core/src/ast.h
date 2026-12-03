@@ -5,18 +5,18 @@
 #include "ctx.h"
 
 #define OZNI_NODE_KINDS(X)                                                                              \
-  X(Error) X(File) X(Local) X(Dimension) X(Unit) X(Base) X(Axis) X(Enum) X(Value) X(Finer) X(Trait)       \
-  X(Ingredient) X(Kind) X(Vessel) X(Dirt) X(Resource) X(Tool) X(Alias) X(Rule) X(RuleCase) X(AnyUse) X(Property)      \
-  X(Source) X(Action) X(Extend) X(Where) X(Param) X(Default) X(Output) X(Recipe) X(Requires) X(Menu)    \
-  X(Kitchen) X(Type) X(TypeField) X(Check) X(Macro) X(MacroParam) X(Package) X(Module) X(Bundle)        \
+  X(Error) X(File) X(Local) X(Dimension) X(Unit) X(Base) X(Axis) X(Enum) X(Value) X(Finer) X(Trait)     \
+  X(Ingredient) X(Kind) X(Vessel) X(Dirt) X(Resource) X(Tool) X(Alias) X(Rule) X(RuleCase) X(AnyUse)    \
+  X(Property) X(Source) X(Action) X(Extend) X(Where) X(Param) X(Default) X(Output) X(Recipe)            \
+  X(Requires) X(Menu) X(Kitchen) X(Type) X(TypeField) X(Check) X(Package) X(Module) X(Bundle)           \
   X(BundleFrom) X(Phrases) X(Import) X(ImportName) X(ImportAlias) X(Uses) X(For) X(Takes) X(Variant)    \
   X(Steps) X(Field) X(On) X(Section) X(Marker) X(TypeRef) X(CallArgs) X(TypeArgs) X(Alt) X(StateArg)    \
   X(BareArg) X(UnionType) X(OptionalType) X(ListType) X(RecordType) X(TupleType) X(RangedType) X(Block) \
-  X(Let) X(LetTuple) X(BindName) X(Parallel) X(Branch) X(If) X(ForIn) X(Repeat) X(Serve) X(After)       \
-  X(Plate) X(Ingredients) X(Item) X(Annotation) X(Binary) X(Unary) X(Not) X(Range) X(RangeFrom)        \
-  X(RangeTo) X(Call) X(NamedArg) X(Member) X(Quantity) X(QtyPart) X(Number) X(NumberRange) X(String)    \
-  X(MlString) X(Bool) X(Splice) X(Vague) X(List) X(Record) X(Entry) X(Construct) X(Name) X(Quote)       \
-  X(Make) X(Buy) X(Choose) X(Assemble) X(PerServing) X(RangeAbove) X(ContainsArg) X(Unstated)
+  X(Let) X(LetTuple) X(BindName) X(If) X(Repeat) X(Serve) X(After) X(Plate) X(Ingredients) X(Item)      \
+  X(Annotation) X(Binary) X(Unary) X(Not) X(Range) X(RangeFrom) X(RangeTo) X(Call) X(NamedArg)          \
+  X(Member) X(Quantity) X(QtyPart) X(Number) X(NumberRange) X(String) X(MlString) X(Bool) X(Vague)      \
+  X(List) X(Record) X(Entry) X(Construct) X(Name) X(Make) X(Buy) X(Choose) X(Assemble) X(PerServing)    \
+  X(RangeAbove) X(ContainsArg) X(Unstated)
 
 typedef enum ozni_node_kind : uint8_t {
 #define OZNI_NODE_ENUM(k) OZNI_N_##k,
