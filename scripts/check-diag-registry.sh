@@ -6,30 +6,34 @@ set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 registry="$root/core/src/diag_codes.def"
 names="$root/core/tests/diag-names.txt"
+retired="$root/core/tests/diag-retired.txt"
 outputs="$root/tests/golden"
 categories="SYN NAM TYP LIN SAF KIT SCH MAC PKG ASM REC"
 while [ $# -gt 0 ]; do
   case "$1" in
     --registry) registry="$2"; shift 2 ;;
     --names) names="$2"; shift 2 ;;
+    --retired) retired="$2"; shift 2 ;;
     --outputs) outputs="$2"; shift 2 ;;
     --categories) categories="$2"; shift 2 ;;
-    *) echo "usage: $0 [--registry FILE] [--names FILE] [--outputs DIR] [--categories LIST]" >&2; exit 2 ;;
+    *) echo "usage: $0 [--registry FILE] [--names FILE] [--retired FILE] [--outputs DIR] [--categories LIST]" >&2; exit 2 ;;
   esac
 done
 
-exec python3 -B - "$registry" "$names" "$outputs" "$categories" <<'PY'
+exec python3 -B - "$registry" "$names" "$outputs" "$categories" "$retired" <<'PY'
 import os
 import re
 import sys
 
-registry, names_path, outputs, categories = sys.argv[1:5]
+registry, names_path, outputs, categories, retired_path = sys.argv[1:6]
 cats = set(categories.split())
 entries = []
 for line in open(registry, encoding="utf-8"):
     m = re.match(r"^\s*OZ[PN]I_DIAG\(\s*([^,\s]+)\s*,\s*([^,\s]+)\s*,\s*([^,)\s]+)\s*(?:,\s*[A-Z]+\s*)?\)", line)
     if m:
         entries.append(m.groups())
+retired = [l.strip() for l in open(retired_path, encoding="utf-8") if l.strip() and not l.startswith("#")] \
+    if os.path.exists(retired_path) else []
 listed = [l.strip() for l in open(names_path, encoding="utf-8") if l.strip() and not l.startswith("#")] \
     if os.path.exists(names_path) else []
 texts = []
@@ -50,9 +54,18 @@ for code, cat, _ in entries:
 unlisted = sorted(set(full) ^ set(listed))
 for n in unlisted:
     print(f"unlisted: {n}", file=sys.stderr)
+for code in retired:
+    if retired.count(code) > 1 or code not in codes:
+        bad += 1
+        print(f"bad retired code: {code}", file=sys.stderr)
 unused = 0
 for code, cat, name in entries:
-    if not re.search(rf"\b{re.escape(code)} {re.escape(name)}\b", blob):
+    shown = re.search(rf"\b{re.escape(code)} {re.escape(name)}\b", blob)
+    if code in retired:
+        if shown:
+            bad += 1
+            print(f"retired but shown: {code} {cat}:{name}", file=sys.stderr)
+    elif not shown:
         unused += 1
         print(f"unused: {code} {cat}:{name}", file=sys.stderr)
 print(f"diag: {len(entries)} codes, {dup_codes} duplicate codes, {dup_names} duplicate names, "

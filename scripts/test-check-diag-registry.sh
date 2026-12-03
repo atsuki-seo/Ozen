@@ -14,13 +14,14 @@ setup() {
   printf 'OZPI_DIAG(SYN001, SYN, badEscape)\nOZPI_DIAG(TYP001, TYP, dimension)\n' > "$work/reg.def"
   printf 'SYN:badEscape\nTYP:dimension\n' > "$work/names.txt"
   printf 'error SYN001 badEscape 1:1-1:2\nerror TYP001 dimension 2:1-2:3\nexit 1\n' > "$work/out/a.out"
+  : > "$work/retired.txt"
 }
 
 expect() {
   local name=$1 want=$2 status=$3 got st
   cases=$((cases + 1))
   set +e
-  got=$("$here/check-diag-registry.sh" --registry "$work/reg.def" --names "$work/names.txt" --outputs "$work/out" 2>/dev/null | tail -n 1)
+  got=$("$here/check-diag-registry.sh" --registry "$work/reg.def" --names "$work/names.txt" --retired "$work/retired.txt" --outputs "$work/out" 2>/dev/null | tail -n 1)
   st=$?
   set -e
   if [ "$got" != "$want" ] || [ "$st" -ne "$status" ]; then
@@ -48,6 +49,19 @@ rm -f "$work/out/expected.out"
 setup; echo 'OZNI_DIAG(XYZ001, XYZ, other, ERROR)' >> "$work/reg.def"; echo 'XYZ:other' >> "$work/names.txt"
 printf 'error XYZ001 other a.ozen:1:1-1:2\n' >> "$work/out/a.out"
 expect unknown-category "diag: 3 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
+
+setup; sed -i '/TYP001/d' "$work/out/a.out"; echo TYP001 > "$work/retired.txt"
+expect retired-needs-no-golden "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused" 0
+setup; echo TYP001 > "$work/retired.txt"
+expect retired-but-shown "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
+setup; echo TYP009 > "$work/retired.txt"
+expect retired-not-registered "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
+setup; sed -i '/TYP001/d' "$work/out/a.out"; printf 'TYP001\nTYP001\n' > "$work/retired.txt"
+expect retired-twice "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 2 bad codes, 0 unlisted, 0 unused" 1
+setup; sed -i '/TYP001/d' "$work/out/a.out"; sed -i '/dimension/d' "$work/names.txt"; echo TYP001 > "$work/retired.txt"
+expect retired-keeps-its-name "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 1 unlisted, 0 unused" 1
+setup; sed -i '/TYP001/d' "$work/out/a.out"; rm -f "$work/retired.txt"
+expect no-retired-file "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 1 unused" 1
 
 echo "test-check-diag-registry: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
