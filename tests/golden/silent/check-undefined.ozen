@@ -1,0 +1,13 @@
+// args: check --options today
+type PartyOptions : Options {
+  check SCH901 tooManyGuests: guests <= limit else warn
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
+options today {
+  cooks: 1
+}

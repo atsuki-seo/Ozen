@@ -1,0 +1,3 @@
+error NAM001 undefined name-part-traits.ozen:6:15-6:22 args=["Pungent"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1

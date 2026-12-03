@@ -1,0 +1,17 @@
+// args: check
+action stew(x: Food) -> x<doneness: done> {
+  uses hands, Pot
+  takes 10 min
+  leaves: nothingHere on Pot
+}
+action braise(x: Food) -> x<doneness: done> {
+  uses hands, Pot
+  takes 20 min
+  leaves: x on Nowhere
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

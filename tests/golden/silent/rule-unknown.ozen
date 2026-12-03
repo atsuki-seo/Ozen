@@ -1,0 +1,8 @@
+// args: check
+rule after Greasy: scrubHard, polish before nosuchTarget
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

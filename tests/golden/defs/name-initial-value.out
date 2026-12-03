@@ -1,0 +1,3 @@
+error NAM001 undefined name-initial-value.ozen:4:24-4:30 args=["stewed"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1

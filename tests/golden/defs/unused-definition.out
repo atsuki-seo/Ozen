@@ -1,0 +1,4 @@
+error NAM001 undefined unused-definition.ozen:5:11-5:14 args=["ash"]: undefined
+error NAM001 undefined unused-definition.ozen:8:9-8:17 args=["ripeness"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

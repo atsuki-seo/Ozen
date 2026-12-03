@@ -1,0 +1,4 @@
+error NAM001 undefined name-default.ozen:2:39-2:48 args=["grindTime"]: undefined
+error NAM001 undefined name-default.ozen:2:65-2:74 args=["fullTurns"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

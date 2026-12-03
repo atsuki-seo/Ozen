@@ -1,0 +1,8 @@
+// args: check
+rule afterMuddy after Soiled: rinse, wash before nosuchTarget
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

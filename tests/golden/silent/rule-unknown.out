@@ -1,0 +1,5 @@
+error NAM001 undefined rule-unknown.ozen:2:20-2:29 args=["scrubHard"]: undefined
+error NAM001 undefined rule-unknown.ozen:2:31-2:37 args=["polish"]: undefined
+error NAM001 undefined rule-unknown.ozen:2:45-2:57 args=["nosuchTarget"]: undefined
+result error errors=3 warnings=0 infos=0
+exit 1

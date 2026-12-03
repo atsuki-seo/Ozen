@@ -1,0 +1,16 @@
+// args: check
+ingredient Beet : Vegetable {
+  axes: shape
+  leaves: dye
+}
+action grind(x: Food) -> x {
+  uses hands, Pot
+  takes 2 min
+  leaves: dust on Pot
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

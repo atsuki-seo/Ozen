@@ -1,0 +1,15 @@
+// args: check
+action blacken(x: Food) -> x<browning: dark> {
+  uses hands, FryingPan
+  takes 3 min
+  leaves: ash on FryingPan
+}
+ingredient Quince : Fruit {
+  axes: ripeness
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}

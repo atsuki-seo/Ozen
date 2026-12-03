@@ -1,0 +1,4 @@
+error NAM001 undefined leaves-undefined.ozen:5:11-5:22 args=["nothingHere"]: undefined
+error NAM001 undefined leaves-undefined.ozen:10:16-10:23 args=["Nowhere"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1
