@@ -384,6 +384,7 @@
 {"code":"NAM022","name":"unknownAnnotation"},
 {"code":"REC007","name":"uncoveredLine"},
 {"code":"SYN018","name":"removedSyntax"},
+{"code":"NAM023","name":"unknownField"},
 {"code":"NAM024","name":"reservedName"},
 {"code":"TYP028","name":"effectForm"},
 {"code":"TYP029","name":"declarationKind"},
