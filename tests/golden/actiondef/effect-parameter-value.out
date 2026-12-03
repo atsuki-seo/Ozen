@@ -8,7 +8,6 @@ recipe chopped
   %4 = mash(potato, pureed) : Potato<shape: pureed> 1 pcs
   %5 = mash(carrot, lumpy)
 warning LIN005 unusedValue effect-parameter-value.ozen:18:7-18:8 args=["c", "Onion<shape: cut(dice, 5 mm), prep has soaked(600 s)>"]: unused value
-warning LIN005 unusedValue effect-parameter-value.ozen:19:7-19:8 args=["m", "Potato<shape: pureed>"]: unused value
 error TYP013 axisValue effect-parameter-value.ozen:20:26-20:31 args=["shape", "lumpy"]: axis value
-result error errors=1 warnings=2 infos=0
+result error errors=1 warnings=1 infos=0
 exit 1
