@@ -1,0 +1,43 @@
+// args: check
+action char(x: Food<donenes: done>) -> x {
+  uses hands
+  takes 1 min
+}
+action rinseOff(x: Food<doneness: don>) -> x {
+  uses hands
+  takes 1 min
+}
+action shell(x: Food<shape != inShel>) -> x {
+  uses hands
+  takes 1 min
+}
+action skin(x: Food<SkinEdibel, shape: whole>) -> x {
+  uses hands
+  takes 1 min
+}
+action sweat(x: Food<doneness: raw | doneness: parr>, y: Onion<shape: peeld>) -> x {
+  uses hands
+  takes 1 min
+}
+action stew(x: Food<contains Onin<doneness: done>>, y: Food<contains Onion<doneness: dne>>) -> x {
+  uses hands
+  takes 1 min
+}
+action crisp(x: Food<doneness >= dun, browning <= none>) -> x {
+  uses hands
+  takes 1 min
+}
+action dry(x: Food<prep has washd>, y: Food<prep has washed>) -> x {
+  uses hands
+  takes 1 min
+}
+action fine(x: Food<doneness: raw | doneness: par, shape != inShell>, y: Food<SkinEdible, shape: whole>, z: Onion<shape: peeled>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeled = onion |> peel
+}
