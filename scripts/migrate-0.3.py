@@ -6,6 +6,10 @@ usage: migrate-0.3.py --step STEP [--std FILE] [--skip PREFIX]... [--check] FILE
 
 Steps:
   actions  x: T<...> becomes x: Food<...>, and an output -> T<...> names the parameter.
+  takes    uses ... for D becomes uses ... and takes D; an action without a duration gets takes time
+           (when it has a parameter time: Time) or takes 0 s.
+           --style same keeps every line where it is (for tests whose outputs show positions);
+           --style lines puts takes on a line of its own.
 """
 
 import argparse
@@ -149,9 +153,199 @@ def step_actions(text, traits):
     return out + text[pos:]
 
 
+HEADER = re.compile(r"^([ \t]*)(?:local[ \t]+)?(extend[ \t]+)?action[ \t]+(\w+)", re.M)
+NO_DURATION = ("clean", "wipe")
+
+
+def statements(block):
+    """Split the inside of a block into (text, separator) at depth 0; a nested block stays in its statement."""
+    out, last, depth = [], 0, 0
+    i = 0
+    while i < len(block):
+        ch = block[i]
+        if ch == '"':
+            end = block.find('"', i + 1)
+            i = len(block) if end < 0 else end + 1
+            continue
+        if ch == "/" and block.startswith("//", i):
+            end = block.find("\n", i)
+            i = len(block) if end < 0 else end
+            continue
+        if ch in "{([":
+            depth += 1
+        elif ch in "})]":
+            depth -= 1
+        elif depth == 0 and ch in ";\n":
+            out.append((block[last:i], ch))
+            last = i + 1
+        i += 1
+    out.append((block[last:], ""))
+    return out
+
+
+def brace_end(text, start):
+    depth = 0
+    i = start
+    while i < len(text):
+        ch = text[i]
+        if ch == '"':
+            end = text.find('"', i + 1)
+            i = len(text) if end < 0 else end + 1
+            continue
+        if ch == "/" and text.startswith("//", i):
+            end = text.find("\n", i)
+            i = len(text) if end < 0 else end
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return -1
+
+
+def split_annotations(text):
+    """Split 'EXPR @a @b(c)' into the expression and its annotations."""
+    for i, ch, depth in depths(text):
+        if ch == "@" and depth == 0:
+            return text[:i].rstrip(), " " + text[i:].strip()
+    return text.rstrip(), ""
+
+
+def for_at(stmt):
+    for i, ch, depth in depths(stmt):
+        if depth == 0 and stmt.startswith(" for ", i):
+            return i
+    return -1
+
+
+def fix_block(block, default, need, variant_need, style, indent):
+    """Rewrite the statements of an action or of a variant.
+
+    Returns the new block, whether it has a duration of its own, and whether it has variants that all have one.
+    """
+    parts = statements(block)
+    has = any(re.match(r"\s*takes\b", s) for s, _ in parts)
+    out, last_uses, variants, variants_have = [], -1, 0, True
+    for stmt, sep in parts:
+        v = re.match(r"(\s*variant[ \t]+\w+[^{\n]*)\{", stmt)
+        if v:
+            end = brace_end(stmt, v.end() - 1)
+            vindent = re.match(r"[ \t]*", stmt.lstrip("\n")).group(0)
+            inner, vhas, _, _ = fix_block(stmt[v.end():end], default, variant_need, False, style, vindent)
+            variants += 1
+            variants_have = variants_have and vhas
+            out.append([stmt[:v.end()] + inner + stmt[end:], sep])
+            continue
+        if not re.match(r"\s*uses\b", stmt):
+            out.append([stmt, sep])
+            continue
+        comment = ""
+        cut = stmt.find("//")
+        if cut >= 0:
+            stmt, comment = stmt[:cut].rstrip(), " " + stmt[cut:]
+        lead = re.match(r"\s*", stmt).group(0)
+        tail = stmt[len(stmt.rstrip()):] if not comment else ""
+        stmt = stmt.rstrip()
+        at = for_at(stmt)
+        if at >= 0:
+            expr, notes = split_annotations(stmt[at + 5:])
+            out.append([stmt[:at].rstrip(), None])
+            out.append([f"takes {expr.strip()}{notes}{comment}{tail}", sep, lead])
+            has = True
+        else:
+            body, notes = split_annotations(stmt)
+            if notes and not has:
+                out.append([body, None])
+                out.append([f"takes {default}{notes}{comment}{tail}", sep, lead])
+                has = True
+            else:
+                out.append([stmt + comment + tail, sep])
+        last_uses = len(out) - 1
+    if need and not has:
+        if last_uses >= 0:
+            lead = re.match(r"\s*", out[last_uses][0]).group(0)
+            sep = out[last_uses][1]
+            out[last_uses][1] = None
+            out.insert(last_uses + 1, [f"takes {default}", sep, lead])
+        elif "\n" in block:
+            out.insert(1, [f"takes {default}", "\n", indent + "  "])
+        elif block.strip():
+            out.insert(0, [f" takes {default}", None])
+        else:
+            out = [[f" takes {default} ", ""]]
+        has = True
+    text = ""
+    for k, item in enumerate(out):
+        stmt, sep = item[0], item[1]
+        own_line = style == "lines" and "\n" in block
+        if len(item) == 3 and (own_line or text.endswith("\n")):
+            stmt = item[2].lstrip("\n") + stmt
+        if sep is None:
+            sep = "\n" if own_line and len(out[k + 1]) == 3 else "; "
+        text += stmt + sep
+    return text, has, variants, variants > 0 and variants_have
+
+
+def has_time(head):
+    return bool(re.search(r"\btime\s*:\s*Time\b", head.split("->")[0]))
+
+
+def action_times(text):
+    times = {}
+    for m in HEADER.finditer(text):
+        if not m.group(2):
+            end = text.find("\n", m.end())
+            times[m.group(3)] = has_time(text[m.end(): end if end >= 0 else len(text)])
+    return times
+
+
+def step_takes(text, style, std_times):
+    times = dict(std_times)
+    times.update(action_times(text))
+    out, pos = "", 0
+    for m in HEADER.finditer(text):
+        if m.start() < pos:
+            continue
+        indent, name = m.group(1), m.group(3)
+        default = "time" if times.get(name) else "0 s"
+        i = m.end()
+        if text[i:].lstrip(" \t").startswith("("):
+            i = close_of(text, text.index("(", i)) + 1
+        stop, brace = len(text), -1
+        for j, ch, depth in depths(text, i):
+            if depth == 0 and ch == "{":
+                brace = j
+                break
+            if depth == 0 and ch == "\n":
+                stop = j
+                break
+        if brace < 0:
+            if m.group(2) or name in NO_DURATION:
+                continue
+            body = f" {{ takes {default} }}" if style == "same" else f" {{\n{indent}  takes {default}\n{indent}}}"
+            out += text[pos:stop].rstrip() + body
+            pos = stop
+            continue
+        end = brace_end(text, brace)
+        if end < 0:
+            continue
+        block = text[brace + 1:end]
+        exempt = name in NO_DURATION or bool(re.search(r"^\s*(combine\s*:\s*true|steps\s*\{)", block, re.M))
+        new, has, variants, variants_have = fix_block(block, default, False, False, style, indent)
+        if not exempt and not has and not variants_have:
+            new, _, _, _ = fix_block(block, default, variants == 0, variants > 0, style, indent)
+        out += text[pos:brace + 1] + new
+        pos = end
+    return out + text[pos:]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--step", required=True, choices=["actions"])
+    ap.add_argument("--step", required=True, choices=["actions", "takes"])
+    ap.add_argument("--style", default="same", choices=["same", "lines"])
     ap.add_argument("--std", default="stdlib/prelude.ozen")
     ap.add_argument("--skip", action="append", default=[])
     ap.add_argument("--check", action="store_true", help="print the files that would change, and write nothing")
@@ -159,12 +353,16 @@ def main():
     args = ap.parse_args()
 
     std = open(args.std, encoding="utf-8").read()
+    std_times = action_times(std)
     changed = 0
     for path in args.files:
         if any(path.startswith(prefix) for prefix in args.skip):
             continue
         text = open(path, encoding="utf-8", errors="surrogateescape").read()
-        new = step_actions(text, food_traits([std, text]))
+        if args.step == "actions":
+            new = step_actions(text, food_traits([std, text]))
+        else:
+            new = step_takes(text, args.style, std_times)
         if new == text:
             continue
         changed += 1
