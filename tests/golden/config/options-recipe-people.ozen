@@ -1,0 +1,10 @@
+// args: debug ir --options today
+recipe onigiri(people: Count = 2) {
+  ingredients {
+    rice: 100 g * people
+  }
+  let washed = wash(rice)
+}
+options today {
+  servings: 5
+}
