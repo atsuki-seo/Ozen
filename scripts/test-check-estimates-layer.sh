@@ -155,6 +155,20 @@ fresh
 printf 'ir a\n' > "$g/one.ir-off"
 expect ir-lines "$one" 1 'debug ir has 3 lines with the estimates on and 1 off'
 
+fresh
+sed -i '/ASM010/d; /^estimates /d; s/infos=2/infos=1/' "$g/one.on"
+expect hidden-estimate "$ok" 0 -
+
+fresh
+sed -i '/ASM010/d; /^estimates /d; s/infos=2/infos=1/' "$g/one.on"
+sed -i '/SCH012/d; s/warnings=1/warnings=0/' "$g/one.off"
+expect hidden-without-unknown "$one" 1 '1 steps lose their time with the estimates off, and 0 ASM010'
+
+fresh
+sed -i '/ASM010/d; /^estimates /d; s/infos=2/infos=1/' "$g/one.on"
+printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: duration unknown\n' >> "$g/one.off"
+expect hidden-twice "$one" 1 'only with the estimates off: warning SCH012 .*"fry"'
+
 # The comparison with the records of es-start: a repository whose tag es-start holds the goldens.
 base() {
   fresh
@@ -199,6 +213,86 @@ expect_base base-changed 'ir-base: 1 same, 0 differ, 1 changed inputs' 0 -
 base
 printf 'recipe c {}\n' > "$g/two.ozen"
 expect_base base-added 'ir-base: 2 same, 0 differ, 1 changed inputs' 0 -
+
+base
+printf 'ir a\n  %%1 = in pork : Pork 1 pcs\n  %%2 = op simmer %%1 heat=low : Pork -> Pork [HeatSource, Pot; 0 s]\nerror TYP022 untilTime one.ozen:3:16-3:70 args=["simmer", "[any amount]"]: until time\n' \
+  > "$work/base/tests%golden%one.ozen.ir"
+printf 'ir a\n  %%1 = in pork : Pork 1 pcs\n  %%2 = op simmer %%1 heat=low : Pork -> Pork [HeatSource, Pot; ?]\n' > "$g/one.ir-on"
+expect_base base-untimed 'ir-base: 2 same, 0 differ, 0 changed inputs' 0 -
+sed -i '/TYP022/d' "$work/base/tests%golden%one.ozen.ir"
+expect_base base-untimed-without-typ022 'ir-base: 1 same, 1 differ, 0 changed inputs' 1 'Pot; \?\]$'
+
+# The comparison of the until: estimates with the record of es-start: one row per step, and a package
+# whose nominal sizes the checker reads.
+until_base() {
+  base
+  mkdir -p "$work/pkg"
+  printf 'property nominalCutSize = { roughChop: 3 cm, rollCut: 25 mm } @source(provisional)\n' > "$work/pkg/prelude.ozen"
+  printf '# job\tspan\trange\tmode\ntests/golden/one.ozen\tone.ozen:3:16-3:70\t480..900\tplain\n' > "$work/until.tsv"
+}
+
+expect_until() {
+  local name=$1 last=$2 code=$3 pattern=$4
+  expect "$name" "$last" "$code" "$pattern" --until-base until.tsv --package pkg
+}
+
+cut_line='  %%3 = op cut %%1 style=%s size=%s : Onion -> Onion [hands; 60..180 s]\n'
+
+until_base
+expect_until until-same 'until-same: 1 same, 0 differ, 0 written-size, 0 changed inputs, 0 record checks' 0 -
+
+until_base
+sed -i 's/480\.\.900/480..899.2/' "$work/until.tsv"
+expect_until until-outward 'until-same: 1 same, 0 differ, 0 written-size, 0 changed inputs, 0 record checks' 0 -
+
+until_base
+sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
+expect_until until-differ 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
+  '^tests/golden/one\.ozen: one\.ozen:3:16-3:70: 480\.\.900 s, 60\.\.120 s at es-start$'
+
+until_base
+sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
+printf "$cut_line" roughChop '3 mm' >> "$g/one.ir-on"
+expect_until until-written 'until-same: 0 same, 0 differ, 1 written-size, 0 changed inputs, 0 record checks' 0 -
+
+until_base
+sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
+printf "$cut_line" roughChop '30 mm' >> "$g/one.ir-on"
+expect_until until-nominal-size 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 -
+
+until_base
+sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
+printf "$cut_line" dice '3 mm' >> "$g/one.ir-on"
+expect_until until-no-nominal 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 -
+
+until_base
+sed -i '/ASM010/d' "$g/one.on"
+expect_until until-missing 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 ': 0 ASM010$'
+
+until_base
+sed -i 's/plain$/record/' "$work/until.tsv"
+sed -i 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown/' "$g/one.on"
+expect_until until-record 'until-same: 0 same, 0 differ, 0 written-size, 0 changed inputs, 1 record checks' 0 -
+
+until_base
+sed -i 's/plain$/record/' "$work/until.tsv"
+expect_until until-record-estimated 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
+  'no SCH012, or an ASM010, with the record checks'
+
+until_base
+printf '\n' >> "$g/one.ozen"
+expect_until until-changed 'until-same: 0 same, 0 differ, 0 written-size, 1 changed inputs, 0 record checks' 0 -
+
+until_base
+printf 'tests/golden/pack\tmain.ozen:1:1-1:9\t60..120\tplain\n' >> "$work/until.tsv"
+printf 'info ASM010 estimatedDuration main.ozen:1:1-1:9 args=["fry", "60..120 s", "heating"]: estimated duration\n' > "$g/pack/run.on"
+printf 'other\n' > "$g/pack/expected.out"
+expect_until until-output-changed 'until-same: 2 same, 0 differ, 0 written-size, 0 changed inputs, 0 record checks' 0 -
+
+until_base
+printf 'tests/golden/gone.ozen\tgone.ozen:1:1-1:9\t60..120\tplain\n' >> "$work/until.tsv"
+expect_until until-gone 'until-same: 1 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
+  '^tests/golden/gone\.ozen: no such input$'
 
 echo "test-check-estimates-layer: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
