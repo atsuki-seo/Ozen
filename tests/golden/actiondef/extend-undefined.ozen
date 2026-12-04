@@ -1,0 +1,9 @@
+// args: check
+extend action nosuchAction {
+  uses hands
+}
+extend action warm {
+  variant oven {
+    uses HeatSource<oven>; takes 5..8 min
+  }
+}
