@@ -1,4 +1,4 @@
-{"schemaVersion":3,"ozenVersion":"0.3.0","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[]}
 exit 0
 result ok errors=0 warnings=0 infos=0
 exit 0
