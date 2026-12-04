@@ -965,8 +965,8 @@ goal_G_ES_DIAG() {
   want_eq "EST codes that are errors" 0 "$(grep -E '^OZNI_DIAG\([A-Z0-9]+, EST,' core/src/diag_codes.def | grep -cvE ', (WARNING|INFO)\)$')"
   want_ok "registry goals" scripts/goals.sh G-CORE-DIAG-APPEND G-CORE-DIAG-REGISTRY G-TYPE-SEVERITY-TABLE
   want_eq "retired codes" 9 "$(es_count core/tests/diag-retired.txt)"
-  want_eq "golden outputs with SCH004 or TYP022" 0 \
-    "$(git grep -lE '\b(SCH004|TYP022)\b' -- 'tests/golden/*.out' | grep -v '^tests/golden/api/local-not-listed.out$' | wc -l)"
+  want_eq "golden output lines with SCH004 or TYP022 outside a registry listing" 0 \
+    "$(git grep -hE '\b(SCH004|TYP022)\b' -- 'tests/golden/*.out' | grep -cvE '^\{"code":"(SCH004|TYP022)","name":"(softBeforeHard|untilTime)"\},?$')"
   want_eq "retired names in the severity table" 0 "$(grep -cE 'untilTime|softBeforeHard' core/tests/severity-examples.txt)"
 }
 
@@ -1016,7 +1016,8 @@ goal_G_ES_API() {
 goal_G_ES_REND() {
   local c
   want_ok "renderer goals" scripts/goals.sh G-REND-TESTS G-REND-PHRASES-RENDER
-  want_eq "codes in names.mjs" 3 "$(for c in ASM010 EST001 EST002; do grep -qw "$c" renderers/lib/names.mjs && echo "$c"; done | wc -l)"
+  want_eq "names of the codes in names.mjs" 3 \
+    "$(for c in estimatedDuration unevenAddition liquidOnDryVessel; do grep -qw "$c" renderers/lib/names.mjs && echo "$c"; done | wc -l)"
   want_eq "untilTime in names.mjs" 0 "$(grep -cw 'untilTime' renderers/lib/names.mjs)"
 }
 

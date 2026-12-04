@@ -522,7 +522,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-ES-TOOLS` | S1468 | each of the four tools and each of their three self-tests names `--estimates`; `G-REPO-SELFTESTS` passes |
 | `G-ES-CLI` | the CLI cases of §5.2 | as many `tests/cli/es-*.sh` as `cli/es-` names in §5.2; `G-CLI-TESTS` passes |
 | `G-ES-API` | S1497, S1498 | `api_estimates_off` in `core/tests/unit/tests.def`; `G-CORE-UNIT` passes; 2 lines in `bindings/inputs.txt` |
-| `G-ES-REND` | S1493–S1496 | `G-REND-TESTS` and `G-REND-PHRASES-RENDER` pass; the three codes in `names.mjs`, `untilTime` not |
+| `G-ES-REND` | S1493–S1496 | `G-REND-TESTS` and `G-REND-PHRASES-RENDER` pass; the names of the three codes in `names.mjs`, `untilTime` not |
 | `G-ES-ACCOUNTED` | D212 | `accounted: <n> changed outputs, <n> listed`; every changed test file listed; every reason in the list; self-test ends with `0 failed` |
 | `G-ES-SAMPLES` | S1486, the samples | `G-SAMPLE-CHECK` passes; every line removed from an `expect.yaml` since `es-start` is in `tests/es/changed-expect.txt`; 0 `EST002` in the samples' expectations |
 | `G-ES-FIELDS` | S1425, S1507 | the three lines printed, the four fields stay, the two gone; the count 64 in `lr-debug-fields.sh` |
@@ -585,7 +585,7 @@ diff <(sed -n '/^OZNI_DIAG(ASM009,/,$p' core/src/diag_codes.def | tail -n +2) \
 grep -E '^OZNI_DIAG\([A-Z0-9]+, EST,' core/src/diag_codes.def | grep -cvE ', (WARNING|INFO)\)$'   # 0
 scripts/goals.sh G-CORE-DIAG-APPEND G-CORE-DIAG-REGISTRY G-TYPE-SEVERITY-TABLE
 grep -cvE '^\s*(#|$)' core/tests/diag-retired.txt                  # 9
-git grep -lE '\b(SCH004|TYP022)\b' -- 'tests/golden/*.out' | grep -v '^tests/golden/api/local-not-listed.out$' | wc -l   # 0
+git grep -hE '\b(SCH004|TYP022)\b' -- 'tests/golden/*.out' | grep -cvE '^\{"code":"(SCH004|TYP022)","name":"(softBeforeHard|untilTime)"\},?$'   # 0
 grep -cE 'untilTime|softBeforeHard' core/tests/severity-examples.txt   # 0
 
 # G-ES-PHRASES (4, 4, empty, then 0)
@@ -622,7 +622,7 @@ grep -cxE 'tests/golden/estimates/(until-estimated|options-off)\.ozen' bindings/
 
 # G-ES-REND (pass, 3, 0)
 scripts/goals.sh G-REND-TESTS G-REND-PHRASES-RENDER
-for c in ASM010 EST001 EST002; do grep -qw "$c" renderers/lib/names.mjs && echo "$c"; done | wc -l
+for c in estimatedDuration unevenAddition liquidOnDryVessel; do grep -qw "$c" renderers/lib/names.mjs && echo "$c"; done | wc -l
 grep -cw 'untilTime' renderers/lib/names.mjs
 
 # G-ES-ACCOUNTED
