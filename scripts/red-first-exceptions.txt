@@ -82,3 +82,4 @@ a3b5f96d18642ec5fad417cee6dab787bff3bde8 the people/count-menu, count-recipe and
 d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and severity-same-list goldens pin the boundaries of S1328 and S1330, which hold before P4-1
 1a3b78f5d57ecf06f24b779ef3d39b525092daf2 the result/label-distinct golden pins S1319, which holds since P3-5 matched picks by label
 838662795c8fea4d67727f088edaa2041664c114 the config/severity-flag-json golden pins S1329 on the JSON path, added after P4-1 when a mutation check found it unpinned
+49cb855cc0dc37111d977f5cfd68029a815d3582 the people/plate-count, allergy-choice, plate-default-vessel and silent/vessels-with-diners goldens pin S1342, the choice side of S1343 and the boundary of S1346, which hold since P4-1
