@@ -771,7 +771,7 @@ annotations `@source`, `@lines`, `@supplied`, `@notRecorded` and `@cue` carry th
 
 A mark with a problem is `TYP025` (`recordMark`), whose second argument names the problem: `kind`,
 `reason`, `target`, `duplicate`, `amount`, `split`, `part`, `number`, `range` or `value`. An
-annotation that is neither built in nor a definition is `NAM022`.
+annotation that is neither built in nor a `property` that names a built-in annotation is `NAM022`.
 
 `debug record` (`ozen debug record FILE`) prints, for each recipe, the source, the declared lines, one line per
 slot and one line per source line. The slots are `servings`, `ingredient`, `amount`, `step`,

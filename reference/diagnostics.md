@@ -753,7 +753,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: NAM
 - Severity: error
-- Message: @<arg1> is neither a built-in annotation nor a definition
+- Message: @<arg1> is neither a built-in annotation nor a property that names one
 
 ## REC007 `uncoveredLine`
 
