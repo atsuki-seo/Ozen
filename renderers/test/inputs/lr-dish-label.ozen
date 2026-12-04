@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+recipe misoSoup {
+  ingredients {
+    water: 400 ml
+    onion: 1 pcs
+    miso: Miso 30 g
+  }
+  let sliced = cut(peel(onion), slice, 3 mm)
+  let simmered = simmer([water, sliced], 10 min)
+  let soup = mix([simmered, miso])
+}
+recipe tomatoSalad {
+  ingredients {
+    tomato: 2 pcs
+    lettuce: 100 g
+  }
+  let pieces = cut(tomato, biteSize)
+  let salad = mix([pieces, tear(lettuce)])
+}
+menu lunch(people: 2) {
+  let soup = make misoSoup
+  let salad = make tomatoSalad
+  serve main {
+    plate perPerson on SoupBowl { soup }
+    plate perPerson on FlatPlate { salad, buy Naan 1 pcs }
+  }
+}
+kitchen home {
+  places {
+    counter: Counter
+    sink: Sink
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+    bowl: MixingBowl
+  }
+}
