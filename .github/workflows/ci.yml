@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 name: ci
 
-# A push runs only the linux job. The other jobs run when the workflow is started by hand
-# (gh workflow run ci.yml), at a plan's phase gate or before a release.
+# A push to main runs only the linux job. Every job runs when a plan's end tag (*-end) or a release
+# tag (v*) is pushed, and when the workflow is started by hand (gh workflow run ci.yml).
 on:
   push:
     branches: [main]
+    tags: ['*-end', 'v*']
     # scripts/goals.sh parses this list, so keep one unquoted path pattern per line.
     paths-ignore:
       - site/**
@@ -53,6 +54,9 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
 
+      - name: Run the lint goals (scripts/lint.txt)
+        run: bash scripts/goals.sh --lint
+
       - name: Run the goals of this job (ci/goals.txt)
         run: bash scripts/goals.sh --job linux
 
@@ -68,7 +72,7 @@ jobs:
           path: out/tools
 
   fuzz:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -105,7 +109,7 @@ jobs:
           path: out/tools
 
   wasm:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -166,7 +170,7 @@ jobs:
           path: out/tools
 
   ios:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -295,7 +299,7 @@ jobs:
           path: out/tools
 
   android:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -421,7 +425,7 @@ jobs:
           path: out/tools
 
   gate:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
