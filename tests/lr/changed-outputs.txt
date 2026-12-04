@@ -88,6 +88,7 @@ tests/golden/record/vague-argument-off.out schema-version
 tests/golden/record/vague-argument.out schema-version
 tests/golden/samepot/different-kind.out schema-version
 tests/golden/samepot/ir-json-continues.out schema-version
+tests/golden/sched/person-attributes.out input-changed
 tests/golden/sched/preheat-json.out schema-version
 tests/golden/sched/shared-cutting.out dish-label
 tests/golden/serve/holds-json.out schema-version

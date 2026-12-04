@@ -10,5 +10,5 @@ recipe teishoku {
 }
 options today {
   cooks: 2
-  diners: [Diner { avoids: [Knife] }, Diner {}]
+  diners: [Diner { allergies: [wheat] }, Diner {}]
 }
