@@ -68,8 +68,9 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
                          : mode == OZNI_MODE_IR       ? OZNI_OUT_IR
                          : mode == OZNI_MODE_SCHEDULE ? OZNI_OUT_SCHEDULE
                          : mode == OZNI_MODE_RECORD   ? OZNI_OUT_RECORD
+                         : c.set.schedule             ? OZNI_OUT_SCHEDULE
                                                       : OZNI_OUT_NONE;
-    loaded = ozni_sema_run(&pr, what, steps ? &b : nullptr, nullptr);
+    loaded = ozni_sema_run(&pr, what, steps || c.set.schedule ? &b : nullptr, nullptr);
   }
   if (loaded && !c.oom && (mode == OZNI_MODE_CHECK || steps) && !ozni_apply_levels(&pr)) {
     c.oom = true;

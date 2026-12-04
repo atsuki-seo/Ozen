@@ -584,63 +584,6 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
   return buf;
 }
 
-/* Building through the public API */
-
-typedef struct api_inputs {
-  config_text kitchen;
-  char *options;
-  size_t options_len;
-} api_inputs;
-
-static int api_prepare(const project *p, api_inputs *in) {
-  *in = (api_inputs){0};
-  config_text base = {0};
-  int rc = resolve_config(p, opt.kitchen, false, &in->kitchen);
-  if (rc == 0) {
-    rc = resolve_config(p, opt.options, true, &base);
-  }
-  if (rc != 0) {
-    free(in->kitchen.text);
-    in->kitchen.text = nullptr;
-    return rc;
-  }
-  in->options = cli_options_text(base.text, base.len, true, &in->options_len);
-  if (in->options != nullptr && in->options_len == 0) {
-    free(in->options);
-    in->options = nullptr;
-  }
-  free(base.text);
-  return 0;
-}
-
-static void api_free(api_inputs *in) {
-  free(in->kitchen.text);
-  free(in->options);
-}
-
-static char *api_build(const project *p, const api_inputs *in, const char *entry, unsigned emit, recipe_config *cfg) {
-  recipe_source *rs = calloc(p->n + 1, sizeof *rs);
-  *cfg = recipe_default_config();
-  cfg->alloc = plain_alloc;
-  cfg->release = plain_release;
-  if (rs == nullptr) {
-    return nullptr;
-  }
-  for (size_t i = 0; i < p->n; i++) {
-    rs[i] = (recipe_source){p->srcs[i].path, p->srcs[i].text, p->srcs[i].len};
-  }
-  cfg->entry = entry;
-  cfg->emit = emit;
-  cfg->record = settings.record;
-  cfg->max_steps = (unsigned long)limits.steps;
-  cfg->max_depth = limits.depth;
-  cfg->max_nodes = limits.nodes;
-  cfg->max_input_bytes = (unsigned long)limits.input_bytes;
-  char *out = recipe_build(cfg, rs, p->n, in->kitchen.text, in->kitchen.len, in->options, in->options_len);
-  free(rs);
-  return out;
-}
-
 static bool result_failed(const char *json) { return strstr(json, "\"status\":\"error\"") != nullptr; }
 
 /* Text output through the core */
@@ -655,45 +598,85 @@ static int emit_text(const ozni_allocator *a, char *text, int has_errors) {
   return has_errors ? 1 : 0;
 }
 
-static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const char *entry, char **text_out,
-                    int *errors_out) {
-  ozni_settings set = settings;
-  set.entry = entry;
+typedef struct run_inputs {
+  ozni_settings set;
+  char *kitchen;
+  char *base;
+  char *options;
+  size_t extra;
+} run_inputs;
+
+static void run_free(run_inputs *in) {
+  free(in->kitchen);
+  free(in->base);
+  free(in->options);
+}
+
+static int run_prepare(project *p, const char *entry, run_inputs *in) {
+  *in = (run_inputs){.set = settings};
+  in->set.entry = entry;
   config_text kitchen = {0}, base = {0};
   int rc = 0;
-  size_t extra = 0;
   if (opt.kitchen != nullptr) {
     rc = resolve_config(p, opt.kitchen, false, &kitchen);
+    in->kitchen = kitchen.text;
     if (rc == 0 && kitchen.by_name) {
-      set.kitchen = opt.kitchen;
+      in->set.kitchen = opt.kitchen;
     } else if (rc == 0) {
-      set.kitchen = "<kitchen>";
-      p->srcs[p->n + extra++] = (ozni_source){"<kitchen>", kitchen.text, kitchen.len};
+      in->set.kitchen = "<kitchen>";
+      p->srcs[p->n + in->extra++] = (ozni_source){"<kitchen>", kitchen.text, kitchen.len};
     }
   }
-  char *options = nullptr;
   if (rc == 0 && opt.options != nullptr && !condition_flags() && !stat_file(opt.options)) {
     rc = resolve_config(p, opt.options, true, &base);
-    set.options = opt.options;
+    in->base = base.text;
+    in->set.options = opt.options;
   } else if (rc == 0 && (opt.options != nullptr || condition_flags())) {
     rc = resolve_config(p, opt.options, true, &base);
+    in->base = base.text;
     size_t len = 0;
-    options = rc == 0 ? cli_options_text(base.text, base.len, false, &len) : nullptr;
-    if (options != nullptr) {
-      set.options = "<options>";
-      p->srcs[p->n + extra++] = (ozni_source){"<options>", options, len};
+    if (rc == 0 && base.by_name) {
+      in->options = cli_options_text(nullptr, 0, false, &len);
+      in->set.options = opt.options;
+      in->set.flags = "<options>";
+    } else if (rc == 0) {
+      in->options = cli_options_text(base.text, base.len, false, &len);
+      in->set.options = "<options>";
+    }
+    if (in->options != nullptr) {
+      p->srcs[p->n + in->extra++] = (ozni_source){"<options>", in->options, len};
     }
   }
-  int has_errors = 0;
-  char *out = rc == 0 ? ozni_run_text(a, &limits, &set, p->srcs, p->n + extra, mode, entry, &has_errors) : nullptr;
-  free(kitchen.text);
-  free(base.text);
-  free(options);
+  if (rc != 0) {
+    run_free(in);
+  }
+  return rc;
+}
+
+static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const char *entry, char **text_out,
+                    int *errors_out) {
+  run_inputs in;
+  int rc = run_prepare(p, entry, &in);
   if (rc != 0) {
     return rc;
   }
-  *text_out = out;
+  in.set.schedule = mode == OZNI_MODE_CHECK && (opt.emit & (RECIPE_EMIT_SCHEDULE | RECIPE_EMIT_STEPS)) != 0;
+  int has_errors = 0;
+  *text_out = ozni_run_text(a, &limits, &in.set, p->srcs, p->n + in.extra, mode, entry, &has_errors);
   *errors_out = has_errors;
+  run_free(&in);
+  return -1;
+}
+
+static int json_run(const ozni_allocator *a, project *p, const char *entry, unsigned emit, char **json_out) {
+  run_inputs in;
+  int rc = run_prepare(p, entry, &in);
+  if (rc != 0) {
+    return rc;
+  }
+  int has_errors = 0;
+  *json_out = ozni_run_json(a, &limits, &in.set, p->srcs, p->n + in.extra, emit, &has_errors);
+  run_free(&in);
   return -1;
 }
 
@@ -919,8 +902,8 @@ static long long count_of(const char *json, const char *key) {
   return at != nullptr ? strtoll(at + strlen(pat), nullptr, 10) : 0;
 }
 
-static void build_one(const ozni_allocator *a, project *p, const api_inputs *in, const entry_ref *e, FILE *index,
-                      size_t *total, size_t *passed) {
+static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, FILE *index, size_t *total,
+                      size_t *passed) {
   char dir[4096], rel[2048];
   snprintf(rel, sizeof rel, "%s", e->module);
   for (char *s = rel; *s != '\0'; s++) {
@@ -932,9 +915,9 @@ static void build_one(const ozni_allocator *a, project *p, const api_inputs *in,
   }
   snprintf(dir, sizeof dir, "out/%s", rel);
   make_dirs(dir);
-  recipe_config cfg;
-  char *diags = api_build(p, in, e->name, 0, &cfg);
-  char *sched = api_build(p, in, e->name, RECIPE_EMIT_SCHEDULE, &cfg);
+  char *diags = nullptr, *sched = nullptr;
+  json_run(a, p, e->name, 0, &diags);
+  json_run(a, p, e->name, RECIPE_EMIT_SCHEDULE, &sched);
   char *ir = nullptr;
   int errors = 0;
   int trc = text_run(a, p, OZNI_MODE_IR, e->name, &ir, &errors);
@@ -968,8 +951,8 @@ static void build_one(const ozni_allocator *a, project *p, const api_inputs *in,
   }
   (*total)++;
   *passed += failed ? 0 : 1;
-  recipe_free_string(&cfg, diags);
-  recipe_free_string(&cfg, sched);
+  ozni_free_text(a, diags);
+  ozni_free_text(a, sched);
 }
 
 static int build(const ozni_allocator *a, int nargs, char **args) {
@@ -977,7 +960,6 @@ static int build(const ozni_allocator *a, int nargs, char **args) {
   int rc = load_project(&p, nargs == 1 && stat_file(args[0]) && !stat_file("package.ozen") ? args[0] : nullptr, false);
   entry_list all = {0};
   bool *chosen = nullptr;
-  api_inputs in = {0};
   if (rc == 0) {
     collect_entries(&p, &all);
     qsort(all.items, all.n, sizeof *all.items, cmp_entry);
@@ -985,7 +967,11 @@ static int build(const ozni_allocator *a, int nargs, char **args) {
     rc = chosen == nullptr ? 2 : select_entries(&p, &all, nargs, args, chosen);
   }
   if (rc == 0) {
-    rc = api_prepare(&p, &in);
+    run_inputs in;
+    rc = run_prepare(&p, nullptr, &in);
+    if (rc == 0) {
+      run_free(&in);
+    }
   }
   if (rc != 0) {
     free(chosen);
@@ -1002,7 +988,7 @@ static int build(const ozni_allocator *a, int nargs, char **args) {
   }
   for (size_t i = 0; i < all.n; i++) {
     if (chosen[i]) {
-      build_one(a, &p, &in, &all.items[i], index, &total, &passed);
+      build_one(a, &p, &all.items[i], index, &total, &passed);
     }
   }
   if (index != nullptr) {
@@ -1010,7 +996,6 @@ static int build(const ozni_allocator *a, int nargs, char **args) {
     fclose(index);
   }
   printf("build: %zu entries, %zu passed\n", total, passed);
-  api_free(&in);
   free(chosen);
   free_entries(&all);
   free_project(&p);
@@ -1149,16 +1134,11 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
     rc = pick_entry(a, &p, target != nullptr ? 0 : nargs, args, name, sizeof name);
   }
   const char *entry = name;
-  api_inputs in = {0};
-  if (rc == 0) {
-    rc = api_prepare(&p, &in);
-  }
   char *json = nullptr;
-  recipe_config cfg;
   if (rc == 0) {
     static const unsigned emit = 1u << 0 | 1u << 1 | 1u << 2 | 1u << 4 | 1u << 5;
-    json = api_build(&p, &in, entry, emit, &cfg);
-    rc = json == nullptr ? 2 : 0;
+    rc = json_run(a, &p, entry, emit, &json);
+    rc = rc != -1 ? rc : json == nullptr ? 2 : 0;
   }
   char *cmd = nullptr;
   size_t len = 0, cap = 0;
@@ -1215,10 +1195,7 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
     rc = 2;
   }
   free(cmd);
-  if (json != nullptr) {
-    recipe_free_string(&cfg, json);
-  }
-  api_free(&in);
+  ozni_free_text(a, json);
   free_project(&p);
   free(renderer);
   return rc;
@@ -1482,24 +1459,19 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
     return rc;
   }
   if (mode == OZNI_MODE_CHECK && (format_is("json") || format_is("sarif"))) {
-    api_inputs in;
-    rc = api_prepare(&p, &in);
-    if (rc == 0) {
-      recipe_config cfg;
-      char *out = api_build(&p, &in, entry, opt.emit, &cfg);
-      if (out == nullptr) {
-        fputs("ozen: out of memory\n", stderr);
-        rc = 2;
+    char *out = nullptr;
+    rc = json_run(a, &p, entry, opt.emit, &out);
+    if (rc == -1 && out == nullptr) {
+      fputs("ozen: out of memory\n", stderr);
+      rc = 2;
+    } else if (rc == -1) {
+      if (format_is("sarif")) {
+        ozen_write_sarif(stdout, out, strlen(out));
       } else {
-        if (format_is("sarif")) {
-          ozen_write_sarif(stdout, out, strlen(out));
-        } else {
-          fputs(out, stdout);
-        }
-        rc = result_failed(out) ? 1 : 0;
-        recipe_free_string(&cfg, out);
+        fputs(out, stdout);
       }
-      api_free(&in);
+      rc = result_failed(out) ? 1 : 0;
+      ozni_free_text(a, out);
     }
     free_project(&p);
     return rc;

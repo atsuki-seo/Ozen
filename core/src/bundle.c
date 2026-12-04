@@ -535,7 +535,6 @@ char *ozni_bundle_text(const ozni_allocator *a, const ozni_limits *lim, const oz
       ozni_copy(copy, e.p, e.len);
       copy[e.len] = '\0';
       c.set.entry = copy;
-      c.set.api = true;
     }
     loaded = copy != nullptr && ozni_sema_run(&pr, OZNI_OUT_NONE, nullptr, nullptr);
   }

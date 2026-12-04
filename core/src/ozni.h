@@ -23,6 +23,7 @@ typedef struct ozni_settings {
   bool record;
   const char *kitchen;
   const char *options;
+  const char *flags;
   const char *entry;
   const char *const *level_names;
   const uint8_t *level_kinds;
@@ -30,6 +31,7 @@ typedef struct ozni_settings {
   bool fixes;
   bool json;
   bool api;
+  bool schedule;
 } ozni_settings;
 
 enum { OZNI_LEVEL_ALLOW, OZNI_LEVEL_WARN, OZNI_LEVEL_DENY, OZNI_LEVEL_EXPECT };
