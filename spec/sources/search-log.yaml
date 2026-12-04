@@ -162,6 +162,17 @@ searches:
       - ingredients.Cabbage.estimates.heating.fry.direct
       - ingredients.Cabbage.estimates.heating.simmer.direct
       - ingredients.BeanSprouts.estimates.heating.fry.direct
+      - ingredients.Onion.props.heating.simmer.heatUp
+      - ingredients.Onion.props.heating.simmer.soften
+      - ingredients.Onion.props.heating.fry.heatUp
+      - ingredients.Onion.props.heating.fry.soften
+      - ingredients.Carrot.props.heating.simmer.heatUp
+      - ingredients.Carrot.props.heating.simmer.soften
+      - ingredients.Potato.props.heating.simmer.heatUp
+      - ingredients.Potato.props.heating.simmer.soften
+      - ingredients.Cabbage.props.heating.fry.direct
+      - ingredients.Cabbage.props.heating.simmer.direct
+      - ingredients.BeanSprouts.props.heating.fry.direct
   - date: "2026-10-26"
     queries:
       - "食器洗い乾燥機 標準コース 洗浄時間 約 分 仕様 パナソニック"
@@ -408,6 +419,17 @@ searches:
       - ingredients.Cabbage.estimates.heating.fry.direct
       - ingredients.Cabbage.estimates.heating.simmer.direct
       - ingredients.BeanSprouts.estimates.heating.fry.direct
+      - ingredients.Onion.props.heating.simmer.heatUp
+      - ingredients.Onion.props.heating.simmer.soften
+      - ingredients.Onion.props.heating.fry.heatUp
+      - ingredients.Onion.props.heating.fry.soften
+      - ingredients.Carrot.props.heating.simmer.heatUp
+      - ingredients.Carrot.props.heating.simmer.soften
+      - ingredients.Potato.props.heating.simmer.heatUp
+      - ingredients.Potato.props.heating.simmer.soften
+      - ingredients.Cabbage.props.heating.fry.direct
+      - ingredients.Cabbage.props.heating.simmer.direct
+      - ingredients.BeanSprouts.props.heating.fry.direct
   - date: "2026-11-01"
     queries:
       - "調理作業 所要時間 測定 下ごしらえ 切る 洗う 秒 家庭 調理 動作分析"
