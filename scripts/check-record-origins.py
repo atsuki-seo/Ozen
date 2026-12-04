@@ -96,11 +96,12 @@ def seen_values(result, seen):
                 seen["notRecorded"].add(nr.get("kind"))
 
 
-def run(ozen, path):
+def run(ozen, path, record=True):
+    flags = ["--record"] if record else []
     if os.path.isdir(path):
-        cmd, cwd = [ozen, "check", "--record", "--format", "json", "--emit", "ir,record"], path
+        cmd, cwd = [ozen, "check", *flags, "--format", "json", "--emit", "ir,record"], path
     else:
-        cmd = [ozen, "check", "--record", "--format", "json", "--emit", "ir,record", os.path.basename(path)]
+        cmd = [ozen, "check", *flags, "--format", "json", "--emit", "ir,record", os.path.basename(path)]
         cwd = os.path.dirname(path) or "."
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     return r.stdout
@@ -145,6 +146,10 @@ def main():
             problems.append(f"{path}: {err}")
         problems.extend(record_problems(result, path))
         seen_values(result, seen)
+        try:
+            seen_values(json.loads(run(ozen, path, record=False)), seen)
+        except json.JSONDecodeError:
+            problems.append(f"{path}: no JSON output without the record checks")
     unseen = []
     for key, values in enumerations(schema).items():
         unseen.extend(f"{key}: {v}" for v in values if v not in seen[key])

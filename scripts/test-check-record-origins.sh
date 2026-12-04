@@ -42,6 +42,29 @@ expect argument-without-position '{"slot":"argument","origin":"stated","position
 expect extra-key '{"slot":"servings","origin":"stated","positions":[{"source":null,"part":"heading","from":1,"to":1}],"color":"red"}' \
   '^record-origins: 1 outputs, 1 problems, '
 
+# Without --record, this ozen prints NAME.plain in place of NAME.ozen.
+printf '#!/usr/bin/env bash\nf=${!#}\ncase " $* " in *" --record "*) cat "$f" ;; *) cat "${f%%.ozen}.plain" ;; esac\n' > "$work/plain-ozen"
+chmod +x "$work/plain-ozen"
+estimated='{"slot":"duration","origin":"estimate","positions":[],"label":"simmer","node":2}'
+for name in estimate-without-record estimate-nowhere; do
+  cases=$((cases + 1))
+  mkdir -p "$work/$name"
+  result "$positioned" > "$work/$name/case.ozen"
+done
+result "$positioned,$estimated" | sed 's/"checks":true/"checks":false/' > "$work/estimate-without-record/case.plain"
+result "$positioned" > "$work/estimate-nowhere/case.plain"
+unseen() {
+  python3 -B "$checker" --ozen "$work/plain-ozen" --schema "$schema" "$work/$1" 2>&1 | grep -cx 'unseen origins: estimate' || true
+}
+if [ "$(unseen estimate-without-record)" != 0 ]; then
+  echo "FAIL estimate-without-record: the origin of the run without --record was not read" >&2
+  failed=$((failed + 1))
+fi
+if [ "$(unseen estimate-nowhere)" != 1 ]; then
+  echo "FAIL estimate-nowhere: an origin that no run shows was not reported unseen" >&2
+  failed=$((failed + 1))
+fi
+
 cases=$((cases + 1))
 python3 -B - "$schema" "$work/schema.json" <<'PY'
 import json, sys
