@@ -1,0 +1,10 @@
+// args: check --entry dinner
+recipe plainRice {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+menu dinner(people: 2) {
+  let staple = make plainRice
+}

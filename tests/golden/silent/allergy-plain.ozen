@@ -1,0 +1,10 @@
+// args: check --entry dinner --options today
+menu dinner(people: 2) {
+  let drink = buy Milk 400 ml
+  serve main {
+    plate perPerson on Glass { drink }
+  }
+}
+options today {
+  diners: [Diner { allergies: [milk] }, Diner {}]
+}

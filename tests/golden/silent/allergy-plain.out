@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment allergy-plain.ozen:2:6-2:12: unlimited equipment
+error SAF004 allergen allergy-plain.ozen:5:5-5:39 args=["milk", "drink"]: allergen
+result error errors=1 warnings=0 infos=1
+exit 1

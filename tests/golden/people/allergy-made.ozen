@@ -1,0 +1,17 @@
+// args: check --entry lunch --options today
+recipe bananaMilk {
+  ingredients {
+    banana: 1 pcs
+    milk: 200 ml
+  }
+  let blended = blend([banana, milk])
+}
+menu lunch(people: 2) {
+  let drink = make bananaMilk
+  serve main {
+    plate perPerson on Glass { drink }
+  }
+}
+options today {
+  diners: [Diner {}, Diner { allergies: [milk] }]
+}
