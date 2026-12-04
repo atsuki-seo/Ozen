@@ -1,0 +1,14 @@
+// args: check --entry dinner
+recipe don @vessel(Donburi) {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+menu dinner(people: 2) {
+  let bread = buy Naan 2 pcs
+  let staple = make don
+  serve main {
+    plate perPerson { bread, staple }
+  }
+}
