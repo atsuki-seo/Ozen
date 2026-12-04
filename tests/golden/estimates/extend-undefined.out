@@ -1,0 +1,4 @@
+error NAM001 undefined extend-undefined.ozen:2:19-2:26 args=["Nothing"]: undefined
+error NAM001 undefined extend-undefined.ozen:7:19-7:25 args=["simmer"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

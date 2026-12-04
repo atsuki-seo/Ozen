@@ -1,0 +1,12 @@
+// args: check
+extend ingredient Taro {
+  estimates {
+    hardness: hard
+  }
+}
+ingredient Taro : Vegetable {
+  axes: doneness
+  estimates {
+    hardness: soft
+  }
+}

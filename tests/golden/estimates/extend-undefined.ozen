@@ -1,0 +1,11 @@
+// args: check
+extend ingredient Nothing {
+  estimates {
+    hardness: soft
+  }
+}
+extend ingredient simmer {
+  estimates {
+    hardness: soft
+  }
+}

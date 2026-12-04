@@ -1,0 +1,9 @@
+ir taroStew
+  %1 = in taro : Taro 300 g
+  %2 = op simmer %1 heat=low until=doneness >= done : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Pot; 600..840 s]
+  %3 = in carrot : Carrot 1 pcs
+  %4 = op combine %2, %3 : Taro<doneness: done>, Carrot -> Mixture<contains Taro<doneness: done>, contains Carrot> 450..500 g [0 s]
+  %5 = op simmer %4 time=600 s heat=low : Mixture<contains Taro<doneness: done>, contains Carrot> -> Mixture<contains Taro<doneness: done>, contains Carrot<doneness: done>> 450..500 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+warning SCH004 softBeforeHard section-inline.ozen:19:14-19:46 args=["Taro", "Carrot"]: soft before hard
+result ok errors=0 warnings=1 infos=0
+exit 0

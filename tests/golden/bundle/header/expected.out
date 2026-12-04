@@ -1,5 +1,6 @@
 bundle {
   std: "{{STD_VERSION}}"
+  estimates: "0.1.0"
   entry: soup
   from: book "1.0.0"
 }

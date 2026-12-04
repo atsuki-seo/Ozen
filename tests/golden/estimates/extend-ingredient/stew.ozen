@@ -1,0 +1,7 @@
+import pantry.{Taro}
+recipe taroStew {
+  ingredients {
+    taro: Taro 300 g
+  }
+  let cooked = simmer(taro, until: doneness >= done)
+}

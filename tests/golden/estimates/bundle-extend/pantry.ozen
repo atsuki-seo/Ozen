@@ -1,0 +1,3 @@
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+}

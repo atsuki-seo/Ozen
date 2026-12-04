@@ -1,0 +1,18 @@
+// args: debug ir
+extend ingredient Onion {
+  estimates {
+    heating {
+      simmer {
+        heatUp: 1..2 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let cooked = simmer(onion, until: doneness >= done)
+}

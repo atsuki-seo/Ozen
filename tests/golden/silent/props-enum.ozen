@@ -2,7 +2,9 @@
 ingredient Taro : Vegetable {
   axes: doneness
   props {
-    hardness: crunchy
     safeDoneness: wellDone
+  }
+  estimates {
+    hardness: crunchy
   }
 }

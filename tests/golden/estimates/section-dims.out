@@ -1,0 +1,6 @@
+error TYP001 dimension section-dims.ozen:7:17-7:22 args=["Length", "Time"]: dimension
+error TYP001 dimension section-dims.ozen:8:13-8:18 args=["Time", "Length"]: dimension
+error TYP001 dimension section-dims.ozen:9:17-9:20 args=["Mass", "Time"]: dimension
+error TYP001 dimension section-dims.ozen:10:15-10:19 args=["Volume", "Time"]: dimension
+result error errors=4 warnings=0 infos=0
+exit 1

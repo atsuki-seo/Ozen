@@ -1,0 +1,3 @@
+error TYP013 axisValue section-hardness-value.ozen:5:15-5:22 args=["Hardness", "crunchy"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

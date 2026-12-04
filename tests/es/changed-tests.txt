@@ -1,0 +1,3 @@
+tests/cli/lr-debug-fields.sh	removed-syntax
+core/tests/unit/stdcheck/stdcheck_test.c	removed-syntax
+tests/props/bundle_roundtrip.py	input-changed

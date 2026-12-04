@@ -1,0 +1,14 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  estimates {
+    heating {
+      simmer {
+        heatUp: 10 mm
+        at: 5 min
+        soften: 3 g
+        done: 2 ml
+      }
+    }
+  }
+}

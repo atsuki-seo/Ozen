@@ -7,8 +7,10 @@ ingredient Taro : Vegetable {
   axes: doneness
   props {
     density: "heavy"
-    hardness: 3 g
     safeDoneness: 5 min
+  }
+  estimates {
+    hardness: 3 g
   }
   parts {
     skin {

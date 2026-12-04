@@ -1,4 +1,4 @@
-error TYP013 axisValue props-enum.ozen:5:15-5:22 args=["Hardness", "crunchy"]: axis value
-error TYP013 axisValue props-enum.ozen:6:19-6:27 args=["doneness", "wellDone"]: axis value
+error TYP013 axisValue props-enum.ozen:5:19-5:27 args=["doneness", "wellDone"]: axis value
+error TYP013 axisValue props-enum.ozen:8:15-8:22 args=["Hardness", "crunchy"]: axis value
 result error errors=2 warnings=0 infos=0
 exit 1

@@ -1,0 +1,39 @@
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "0.1.0"
+  entry: taroStew
+  from: book "1.0.0"
+}
+
+module book.notes {
+import pantry.{Taro}
+
+extend ingredient Taro {
+  estimates {
+    hardness: medium
+    heating {
+      simmer {
+        done: 10..14 min @source(provisional)
+      }
+    }
+  }
+}
+}
+
+module book.pantry {
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+}
+}
+
+module book.stew {
+import pantry.{Taro}
+
+recipe taroStew {
+  ingredients {
+    taro: Taro 300 g
+  }
+  let cooked = simmer(taro, until: doneness >= done)
+}
+}
+exit 0

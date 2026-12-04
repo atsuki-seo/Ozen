@@ -1,7 +1,7 @@
 // args: check
 ingredient Taro : Vegetable {
   axes: doneness
-  props {
+  estimates {
     heating {
       simmr {
         sofen: 5 min

@@ -27,7 +27,7 @@ static const char prelude[] = "dimension Time\n"
                               "ingredient Potato {\n"
                               "  axes: doneness\n"
                               "  colour: 3\n"
-                              "  props {\n"
+                              "  estimates {\n"
                               "    heating {\n"
                               "      simmer {\n"
                               "        heatUp: 4 min\n"
@@ -103,11 +103,13 @@ static const char expected[] =
     "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
     "result error errors=20 warnings=0 infos=0\n";
 
-// A linker takes the embedded std out of the static library only to resolve a name that is still missing, so
-// defining both of its names here makes the core read this std.
+// A linker takes an embedded table out of the static library only to resolve a name that is still missing, so
+// defining the names of both tables here makes the core read this std and no estimates package.
 const ozni_std_file ozni_std_files[] = {{"package.ozen", manifest, sizeof manifest - 1},
                                         {"prelude.ozen", prelude, sizeof prelude - 1}};
 const size_t ozni_std_file_count = sizeof ozni_std_files / sizeof ozni_std_files[0];
+const ozni_std_file ozni_estimates_files[] = {{"", "", 0}};
+const size_t ozni_estimates_file_count = 0;
 
 static void *heap_alloc(void *ctx, size_t size) {
   (void)ctx;

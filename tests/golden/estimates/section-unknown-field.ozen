@@ -1,0 +1,8 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  estimates {
+    color: red
+    hardness: soft
+  }
+}

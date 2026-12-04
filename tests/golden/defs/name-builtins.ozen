@@ -3,6 +3,8 @@ ingredient Chestnut : Vegetable {
   axes: doneness, shape
   props {
     refuse: fct(mextFct2023, food: "05010", field: refuse)
+  }
+  estimates {
     heating {
       simmer {
         done: 20..30 min

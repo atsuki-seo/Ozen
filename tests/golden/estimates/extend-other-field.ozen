@@ -1,0 +1,11 @@
+// args: check
+extend ingredient Onion {
+  props {
+    density: 0.5 g/ml
+  }
+  axes: doneness
+  structural
+  estimates {
+    hardness: soft
+  }
+}

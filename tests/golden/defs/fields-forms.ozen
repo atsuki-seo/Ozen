@@ -16,6 +16,8 @@ ingredient Taro : Vegetable {
   props: 3
   props {
     density: 1.0 g/zz
+  }
+  estimates {
     heating {
       simmer {
         soften: 3 g

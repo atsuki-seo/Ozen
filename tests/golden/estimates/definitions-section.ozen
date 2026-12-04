@@ -1,0 +1,16 @@
+// args: debug definitions
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+}
+
+extend ingredient Taro {
+  estimates {
+    hardness: medium @source(provisional)
+    heating {
+      simmer {
+        heatUp: 2..3 min @source(provisional)
+        done: 10..14 min @source(provisional)
+      }
+    }
+  }
+}

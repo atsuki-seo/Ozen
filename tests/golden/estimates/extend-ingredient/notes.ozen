@@ -1,0 +1,10 @@
+import pantry.{Taro}
+extend ingredient Taro {
+  estimates {
+    heating {
+      simmer {
+        done: 10..14 min @source(provisional)
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+ir taroStew
+  %1 = in taro : Taro 300 g
+  %2 = op simmer %1 heat=low until=doneness >= done : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Pot; 600..840 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

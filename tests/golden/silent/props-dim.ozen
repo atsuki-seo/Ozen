@@ -5,6 +5,8 @@ ingredient Taro : Vegetable {
     density: 5 g
     unitWeight: 800 min
     refuse: 3 ml
+  }
+  estimates {
     heating {
       simmer {
         heatUp: 3 g

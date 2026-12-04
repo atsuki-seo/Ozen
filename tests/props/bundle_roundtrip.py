@@ -21,12 +21,13 @@ def projects():
         entries = sorted(set(re.findall(r"^\s*(?:- )?entry: (\w+)", open(expect, encoding="utf-8").read(), re.M)))
         for entry in entries:
             yield d, entry
-    golden = os.path.join(root, "tests", "golden", "bundle")
-    for name in sorted(os.listdir(golden)):
-        d = os.path.join(golden, name)
-        args = os.path.join(d, "args")
-        if os.path.isfile(args) and open(args, encoding="utf-8").read().split() == ["bundle"]:
-            yield d, None
+    for folder in ("bundle", "estimates"):
+        golden = os.path.join(root, "tests", "golden", folder)
+        for name in sorted(os.listdir(golden)):
+            d = os.path.join(golden, name)
+            args = os.path.join(d, "args")
+            if os.path.isfile(args) and open(args, encoding="utf-8").read().split() == ["bundle"]:
+                yield d, None
 
 
 def run(ozen, cwd, *args):

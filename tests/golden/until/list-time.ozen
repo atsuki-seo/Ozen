@@ -1,7 +1,7 @@
 // args: debug ir
 ingredient QuailEgg : Hazard {
   axes: doneness, shape
-  props {
+  estimates {
     heating {
       simmer {
         par: 2..4 min @source(provisional)

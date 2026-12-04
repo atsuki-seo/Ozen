@@ -1,0 +1,6 @@
+info NAM006 localOverride extend-other-field.ozen:2:1-11:2 args=["Onion", "estimates.ingredients"]: local override
+error NAM023 unknownField extend-other-field.ozen:3:3-3:8 args=["extend ingredient", "props"]: unknown field
+error NAM023 unknownField extend-other-field.ozen:6:3-6:7 args=["extend ingredient", "axes"]: unknown field
+error NAM023 unknownField extend-other-field.ozen:7:3-7:13 args=["extend ingredient", "structural"]: unknown field
+result error errors=3 warnings=0 infos=1
+exit 1

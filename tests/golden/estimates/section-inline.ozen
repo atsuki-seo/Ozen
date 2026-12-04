@@ -1,0 +1,20 @@
+// args: debug ir
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+  estimates {
+    hardness: soft
+    heating {
+      simmer {
+        done: 10..14 min
+      }
+    }
+  }
+}
+recipe taroStew {
+  ingredients {
+    taro: Taro 300 g
+    carrot: 1 pcs
+  }
+  let cooked = simmer(taro, until: doneness >= done)
+  let stew = simmer([cooked, carrot], 10 min)
+}

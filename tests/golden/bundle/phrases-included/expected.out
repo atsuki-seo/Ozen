@@ -1,5 +1,6 @@
 bundle {
   std: "{{STD_VERSION}}"
+  estimates: "0.1.0"
   entry: dinner
   from: kitchenBook "0.3.0"
   from: dashi "1.2.5"
