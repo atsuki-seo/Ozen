@@ -401,6 +401,7 @@
 {"code":"TYP032","name":"durationMissing"},
 {"code":"KIT005","name":"vesselMissing"},
 {"code":"ASM009","name":"notEvaluated"},
-{"code":"ASM010","name":"estimatedDuration"}
+{"code":"ASM010","name":"estimatedDuration"},
+{"code":"EST001","name":"unevenAddition"}
 ]}}
 exit 0

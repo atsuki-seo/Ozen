@@ -86,3 +86,4 @@ tests/golden/until/pipe.out	estimated-duration
 tests/golden/until/schedule-range.out	estimated-duration
 tests/golden/until/simmer-par.out	estimated-duration
 tests/golden/until/time-from-data.out	estimated-duration
+tests/golden/sched/hardness-order-warn.out	uneven-addition

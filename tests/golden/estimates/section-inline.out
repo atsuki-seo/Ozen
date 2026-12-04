@@ -5,7 +5,7 @@ ir taroStew
   %4 = op combine %2, %3 : Taro<doneness: done>, Carrot -> Mixture<contains Taro<doneness: done>, contains Carrot> 450..500 g [0 s]
   %5 = op simmer %4 time=600 s heat=low : Mixture<contains Taro<doneness: done>, contains Carrot> -> Mixture<contains Taro<doneness: done>, contains Carrot<doneness: done>> 450..500 g [HeatSource<stovetop>, Pot; 600 s; unattended]
 info ASM010 estimatedDuration section-inline.ozen:18:16-18:53 args=["simmer", "600..840 s", "heating"]: estimated duration
-warning SCH004 softBeforeHard section-inline.ozen:19:14-19:46 args=["Taro", "Carrot"]: soft before hard
+warning EST001 unevenAddition section-inline.ozen:19:14-19:46 args=["Taro", "Carrot"]: uneven addition
 estimates version=0.1.0 sources=unsourced
 result ok errors=0 warnings=1 infos=1
 exit 0
