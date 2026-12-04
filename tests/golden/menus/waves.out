@@ -5,8 +5,8 @@ recipe dessert
   ice : VanillaIce 100 g
   %1 = layer(ice) : VanillaIce 100 g
 menu dinner
-  %1 = make salad() : Salad<shape: cut(biteSize)> 100 g
-  %2 = make dessert() : Dessert 100 g
+  %1 = make salad() : Lettuce<shape: cut(biteSize)> 100 g
+  %2 = make dessert() : VanillaIce 100 g
   serve main
     plate perPerson on FlatPlate { %1 }
   serve sweets after main + 2400 s

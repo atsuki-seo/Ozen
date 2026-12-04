@@ -21,8 +21,8 @@ recipe twoSlices
   %6 = combine([%3, %5, water]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
   %7 = simmer(%6, 600 s) : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>> 698.26..899.988 g
 menu lunch
-  %1 = make onionSoup() : OnionSoup<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(dice, 3 mm)>> 698.26..899.988 g
-  %2 = make twoSlices() : TwoSlices<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>> 698.26..899.988 g
+  %1 = make onionSoup() : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(dice, 3 mm)>> 698.26..899.988 g
+  %2 = make twoSlices() : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>> 698.26..899.988 g
   %3 = store(%1)
   %4 = store(%2)
 result ok errors=0 warnings=0 infos=0

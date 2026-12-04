@@ -5,7 +5,7 @@ error TYP006 stateRequired trait-as-type.ozen:36:28-36:30 args=["proteinOnly", "
 error TYP006 stateRequired trait-as-type.ozen:38:23-38:24 args=["proteinOnly", "x", "m"]: state required
 error SAF001 undercooked trait-as-type.ozen:39:11-39:31 args=["Beef", "raw"]: undercooked
 error SAF001 undercooked trait-as-type.ozen:39:11-39:31 args=["Pork", "raw"]: undercooked
-warning LIN005 unusedValue trait-as-type.ozen:43:7-43:8 args=["b", "Stew<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
+warning LIN005 unusedValue trait-as-type.ozen:43:7-43:8 args=["b", "Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
 error TYP006 stateRequired trait-as-type.ozen:43:27-43:28 args=["stew", "base", "a"]: state required
 result error errors=8 warnings=1 infos=0
 exit 1

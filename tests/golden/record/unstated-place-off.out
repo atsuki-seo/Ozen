@@ -7,7 +7,7 @@ error TYP024 unstatedPlace unstated-place-off.ozen:17:37-17:47: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:18:31-18:41: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:19:14-19:24: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:20:19-20:29: unstated place
-warning LIN005 unusedValue unstated-place-off.ozen:21:7-21:15 args=["sideDish", "Side<doneness: done, prep has washed>"]: unused value
+warning LIN005 unusedValue unstated-place-off.ozen:21:7-21:15 args=["sideDish", "Rice<doneness: done, prep has washed>"]: unused value
 error TYP024 unstatedPlace unstated-place-off.ozen:21:34-21:44: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:22:10-22:20: unstated place
 warning LIN005 unusedValue unstated-place-off.ozen:23:7-23:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value

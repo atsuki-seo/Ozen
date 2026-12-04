@@ -8,11 +8,11 @@ recipe friedRice
 menu lunch
   %1 = make chashu() : Pork<doneness: done> 400 g
   %2 = split(%1, 150 g) : (Pork<doneness: done> 150 g, Pork<doneness: done> 250 g)
-  %3 = make ramen(topping: %2.1) : Ramen<doneness: done, shape: cut(slice, 3 mm)> 150 g
-  %4 = make friedRice(topping: %2.2) : FriedRice<doneness: done, shape: cut(dice, 3 mm)> 250 g
-  %5 = make ramen(topping: %1) : Ramen<doneness: done, shape: cut(slice, 3 mm)> 400 g
-warning LIN005 unusedValue split-pass.ozen:15:7-15:16 args=["ramenBowl", "Ramen<doneness: done, shape: cut(slice, 3 mm)>"]: unused value
-warning LIN005 unusedValue split-pass.ozen:16:7-16:21 args=["friedRicePlate", "FriedRice<doneness: done, shape: cut(dice, 3 mm)>"]: unused value
+  %3 = make ramen(topping: %2.1) : Pork<doneness: done, shape: cut(slice, 3 mm)> 150 g
+  %4 = make friedRice(topping: %2.2) : Pork<doneness: done, shape: cut(dice, 3 mm)> 250 g
+  %5 = make ramen(topping: %1) : Pork<doneness: done, shape: cut(slice, 3 mm)> 400 g
+warning LIN005 unusedValue split-pass.ozen:15:7-15:16 args=["ramenBowl", "Pork<doneness: done, shape: cut(slice, 3 mm)>"]: unused value
+warning LIN005 unusedValue split-pass.ozen:16:7-16:21 args=["friedRicePlate", "Pork<doneness: done, shape: cut(dice, 3 mm)>"]: unused value
 error LIN001 doubleUse split-pass.ozen:17:35-17:46 args=["chashuBlock"]: double use
 result error errors=1 warnings=2 infos=0
 exit 1

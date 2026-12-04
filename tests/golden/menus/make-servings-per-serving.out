@@ -4,6 +4,6 @@ recipe gohan
   %2 = soak(%1) : Rice<prep has washed, prep has soaked(1800 s)> 300 g
   %3 = cookRice(%2) : CookedRice 300 g
 menu dinner
-  %1 = make gohan(servings: 2) : Gohan 150 g
+  %1 = make gohan(servings: 2) : CookedRice 150 g
 result ok errors=0 warnings=0 infos=0
 exit 0

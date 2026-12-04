@@ -5,8 +5,8 @@ error TYP015 type leaf-without-axis-outputs.ozen:27:12-27:13 args=["Equipment", 
 error SAF001 undercooked leaf-without-axis-outputs.ozen:29:3-29:9 args=["Pork", "raw"]: undercooked
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:41:12-41:13 args=["hasOnion", "x", "s"]: state required
 error TYP019 outputMismatch leaf-without-axis-outputs.ozen:82:20-82:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
-warning LIN005 unusedValue leaf-without-axis-outputs.ozen:92:7-92:9 args=["s1", "Food<contains Onion<doneness: done>, contains Water<doneness: done>>"]: unused value
-warning LIN005 unusedValue leaf-without-axis-outputs.ozen:94:7-94:9 args=["s2", "Food<contains Onion<doneness: done>, contains Sugar>"]: unused value
+warning LIN005 unusedValue leaf-without-axis-outputs.ozen:92:7-92:9 args=["s1", "Mixture<contains Onion<doneness: done>, contains Water<doneness: done>>"]: unused value
+warning LIN005 unusedValue leaf-without-axis-outputs.ozen:94:7-94:9 args=["s2", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: unused value
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:94:28-94:29 args=["soup", "base", "b"]: state required
 result error errors=8 warnings=2 infos=0
 exit 1

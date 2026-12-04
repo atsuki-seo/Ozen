@@ -3,7 +3,7 @@ recipe steamedRice
   %1 = soak(rice) : Rice<prep has soaked(1800 s)> 300 g
   %2 = cookRice(%1) : CookedRice 300 g
 menu dinner
-  %1 = make steamedRice() : SteamedRice 300 g
+  %1 = make steamedRice() : CookedRice 300 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
 info ASM004 unlimitedEquipment choose-default-even.ozen:7:6-7:12: unlimited equipment
