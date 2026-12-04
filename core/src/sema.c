@@ -2706,7 +2706,11 @@ static bool output_satisfies(sema *s, const food *f, ozni_index afile, ozni_inde
     return true;
   }
   ozni_index df, dn;
-  if (find_from(s, afile, t->text, &df, &dn) && !type_matches(s, f, t->text)) {
+  bool defined = find_from(s, afile, t->text, &df, &dn);
+  if (defined && nd(s, df, dn)->kind == OZNI_N_Alias) {
+    return type_fits(s, f, afile, type, 0) && alts_ok(s, f, f, afile, type, MATCH_ARGS | mode);
+  }
+  if (defined && !type_matches(s, f, t->text)) {
     return false;
   }
   return alts_ok(s, f, f, afile, type, MATCH_ARGS | mode);
