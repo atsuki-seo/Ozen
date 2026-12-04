@@ -2,6 +2,6 @@ recipe misoSoup
   dashi : Dashi 300 ml
   miso : Miso 40 g
   %1 = combine([dashi, miso]) : Mixture<contains Dashi, contains Miso> 340..343 g
-  %2 = simmer(%1, 180 s) : Mixture<doneness: done, contains Dashi<doneness: done>, contains Miso> 340..343 g
+  %2 = simmer(%1, 180 s) : Mixture<contains Dashi<doneness: done>, contains Miso> 340..343 g
 result ok errors=0 warnings=0 infos=0
 exit 0

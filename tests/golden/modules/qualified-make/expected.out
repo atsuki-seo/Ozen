@@ -6,8 +6,8 @@ ir dinner
   %5 = in chicken : Chicken 300 g
   %6 = op marinate %5 : Chicken -> Chicken<prep has salted> 300 g [hands; 60 s]
   %7 = op fry %6 time=300 s heat=medium : Chicken<prep has salted> -> Chicken<doneness: done, browning: light, prep has salted> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-  %8 = op combine %4, %7 : Gohan, Chicken<doneness: done, browning: light, prep has salted> -> Mixture<doneness: done, contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> 600 g with Hazard [0 s]
-  %9 = op layer %8 : Mixture<doneness: done, contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> -> Mixture<doneness: done, contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> 600 g with Hazard [hands, Vessel; 60..180 s]
+  %8 = op combine %4, %7 : Gohan, Chicken<doneness: done, browning: light, prep has salted> -> Mixture<contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> 600 g with Hazard [0 s]
+  %9 = op layer %8 : Mixture<contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> -> Mixture<contains Gohan, contains Chicken<doneness: done, browning: light, prep has salted>> 600 g with Hazard [hands, Vessel; 60..180 s]
 info ASM002 noPlating main.ozen:3:8-3:14 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment main.ozen:3:8-3:14: unlimited equipment
 result ok errors=0 warnings=0 infos=2
