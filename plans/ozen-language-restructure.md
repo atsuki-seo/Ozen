@@ -1978,6 +1978,25 @@ Decisions that wait for the user (not checks of this plan's work):
 - Mutation check: `rtest/lr-dish-label-text` — S1316, the type name read instead of the dish label: both tests failed. Restored: pass
 - Mutation check: `rtest/lr-diag-text`, `G-STD-PHRASES` — S1363, one phrase of the eleven left out: each of the 22 removals, in `ja` or `en`, failed the test of its language. Restored: pass
 - `G-LR-NO-OLD-FORMS` corrected (2026-12-04): its pattern `Person \{` matched every `plate perPerson {`, which P4-3 brought into 15 goldens, and `Person {}` stands on purpose in `people/diner-type` and `people/allergy-undefined-record-fields`, which check that `Person` is not defined (S1344). The pattern now asks for `Person` as a whole word, and those two goldens are left out, in §5.1, §5.2 and `scripts/goals.sh`; the other patterns are unchanged. The goal then counts the 4 lines of `docs/concept.md` that P6-3 rewrites. With `Person {` written in a copy of `README.md`, or `kitchen home : Options` in a copy of `cli/README.md`, it counts 1 more.
+- Replaced items (P7-1, 2026-12-04, D188): each item of an earlier plan whose claim no longer holds, and what replaces it.
+
+| S item of an earlier plan | Plan | Replaced by |
+| --- | --- | --- |
+| S210 | roadmap | S1296, S1303: a composite keeps its leaves with their states, and an effect reaches every leaf that has its axis |
+| S217 | roadmap | removed (S1237: `parallel` is `SYN018`; the order of the steps follows the data flow) |
+| S228 | roadmap | removed (S1237: `requires` is `SYN018`); a recipe's requirements come from the `uses` of its actions |
+| S242 | roadmap | S1314, S1315, S1316: the result type is the one written or the one the body gives, never one named after the recipe; the recipe's name is the dish label |
+| S245 | roadmap | S1335 to S1338: without `diners` the split is even (`ASM001`); with `diners` each diner's `picks` decides |
+| S253 | roadmap | S1237, S1347, S1351: `for` is `SYN018`; `if` takes a Bool and `repeat` a whole count |
+| S254 | roadmap | removed (S1237: `macro`, `quote` and `$` are `SYN018`; an action with `steps` takes their place) |
+| S255 | roadmap | removed (S1237) |
+| S256 | roadmap | removed (S1237) |
+| S257 | roadmap | removed (S1237); a diagnostic inside a made recipe carries the trail of its `make` (S1358) |
+| S258 | roadmap | removed (S1237); the evaluation of recipes and `repeat` still stops at the fuel limit |
+| S259 | roadmap | removed (S1237) |
+| S418 | roadmap | S1237, S1243: `where` is `SYN018`; a food parameter names its trait as `Food<Trait>` |
+| S1080 | record checks | S1270: an unknown annotation is `NAM022` whether the record checks are on or off; `REC` diagnostics stay limited to the record checks |
+
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
