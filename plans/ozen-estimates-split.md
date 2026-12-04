@@ -1000,6 +1000,46 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - `tests/es/counts-at-start.txt`: 1156 golden inputs, 26 sample runs, 19 estimated steps. `tests/es/ir-at-start/` holds 1182 files; `tests/es/data-at-start.txt` holds 27 values, 16 of which `tools/stdcheck/provenance.py` counts.
   - `until-at-start.txt` was made with a copy of `core/src/sema.c` that reported each estimated range on its step (the copy is not committed). 3 of the 19 steps run with `--record` (`record/origin-argument`, `record/origin-duration`, `record/schedule-estimate`): at `es-start` the record checks use the estimate when the ingredient has heating data, and report `SCH012` only without data or for a vague value or a cue. S1443 makes all of them `SCH012`; its "as today" holds only for the cases of F4. These 3 steps are the differences of the record checks that P1-3 reports (reported to the user on 2026-12-05, before any golden was rewritten).
 - P0-3 (2026-12-05): the goals of §5 are `goal_G_ES_*` in `scripts/goals.sh`. Two outputs that §5 left unnamed are fixed: the second command of `G-ES-LAYER` prints `ir-base: <n> same, 0 differ, <c> changed inputs` (it compares the IR with the estimates on, the times of the `until:` steps without a written time left out, since `G-ES-UNTIL-SAME` compares those), and `G-ES-UNTIL-SAME` counts the steps run with `--record` apart as `<r> record checks` (the 3 steps of P0-2, which S1443 leaves without an estimate). `scripts/check-golden-accounted.py` and its self-test are restored from `4c39109^` with `--reasons FILE` in place of the fixed reasons.
+- P1-1 (2026-12-05): commits `5269f06` (the tests, red) to `1d2132b`.
+  - The question of P1-1: `extend ingredient` is resolved like `extend action`, by `bind_extended` while the bodies are resolved; its section joins the project in `collect_sections` (`core/src/resolve.c`), after the bodies are resolved and before the definition stage checks them, so neither needed a stage of its own. Inline sections are collected first, then the `extend` declarations in module order.
+  - Reasons that D212 does not name: the line `estimates: "0.1.0"` that S1431 adds to the bundle header changes the 12 outputs of `tests/golden/bundle/`; they are listed with `estimates-line`, the reason of the other line that shows the version of the estimates. `api/local-not-listed.out` (the moved definitions of `std` and the entries of the package) is listed with `registry-list`. `tests/props/bundle_roundtrip.py` also reads the bundle goldens of `tests/golden/estimates/` (the round trip of S1431): `input-changed`. `tests/cli/lr-debug-fields.sh` and `core/tests/unit/stdcheck/stdcheck_test.c` change with `removed-syntax`; the unit test now defines an empty estimates table too, since the linker otherwise takes the real package, whose `extend` declarations name ingredients that the test's `std` lacks.
+  - Waiting for P1-2: the run of `cgolden/estimates/section-heating-keys` with the estimates off (the flag does not exist yet), and the last check of `G-ES-PACKAGE` (the version printed needs the JSON field and `json-unused`); its other five checks pass.
+  - Goals: `G-ES-FIELDS`, `G-ES-LANG-ITEMS`, `G-ES-ACCOUNTED` (18 changed outputs, 18 listed) and `G-ES-SCOPE` pass; `G-ES-MOVED`'s second check gives 0. `G-CORE-CURRENT-SYNTAX`, `G-STD-CHECK`, `G-STD-PROVENANCE`, `G-STD-SOURCES`, `G-CORE-STD-EMBED`, `G-CORE-GRAMMAR`, `G-CORE-PROPS`, `G-DOCS-REFERENCE`, `G-DOCS-EXAMPLES`, `G-REPO-SELFTESTS`, `G-REPO-SEPARATION` and the lint goals pass. `G-CORE-GOLDEN --local`: 1173 passed for `core-gcc-release`; the other three configurations need CMake, which this machine lacks, so a hand build with gcc and `-fsanitize=address,undefined` and one with clang `-O2` ran the 1173 goldens instead, all passed. `G-CLI-TESTS --local`: 49 cases, 1 failed, `init-rebuild`, which runs CMake. The unit tests, built by hand: 25 pass, and `std_check_other_std` passes when linked against a static library.
+  - Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-CORE-LANG-ITEMS` | `check-lang-items.py` reads `--std stdlib --std estimates` | `7fbfd3b` | S1432: names that the core reads are declared in the package |
+    | `G-REPO-SPDX` | `scripts/check-spdx.sh` gives `estimates/*.ozen` the code license | `e90c9bd` | S1504 |
+    | `G-DOCS-STRUCTURE`, `G-DOCS-LINKS`, `G-DOCS-ENGLISH` | `$DOCS` lists `estimates/README.md` | `1d2132b` | S1505 |
+
+  - Tests that pass when added: none.
+  - Mutation check: `cli/es-embedded`, `G-ES-PACKAGE` — S1411, `estimates/ingredients.ozen` left out of the embedding: the CLI test failed (the embedded package differs from `estimates/`) and `G-ES-PACKAGE` failed its embedding check. Restored: pass
+  - Mutation check: `G-ES-MOVED` — S1413, `enum Hardness` kept in `stdlib/prelude.ozen`: the check `model data in stdlib/` failed. Restored: pass
+  - Mutation check: `G-ES-PACKAGE` (`check-estimates-data.py`) — S1414, `Onion`'s `soften` changed to `5..11 min` and `direct` of `Cabbage`'s `simmer` dropped: `same: 27 values, 2 differ`. Restored: pass
+  - Mutation check: `cgolden/estimates/section-inline` — S1415, inline sections not collected: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/section-unknown-field` — S1415, any field accepted in the section: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/section-heating-keys` — S1416, the keys of `heating` not checked inside the section: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/section-dims`, `cgolden/estimates/section-hardness-value` — S1417, the field types not checked inside the section: each golden: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/section-source` — S1418, only `props` taken as a target of `@source`: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/extend-ingredient` — S1419, `extend ingredient` applied only in the package: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/extend-other-field` — S1420, `props` accepted in `extend ingredient`: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/extend-undefined` — S1421, an unknown target of `extend ingredient` accepted silently: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/extend-twice`, `cgolden/estimates/inline-and-extend` — S1422, the later section of the same side kept without `NAM004`: each golden: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/extend-override` — S1423, the package's section kept over the user's: golden: 0 passed, 1 failed (a first mutation that only skipped the replacement left the golden passing, since the user's section is collected first; the record is of the mutation that keeps the package's section in either order). Restored: pass
+  - Mutation check: `cgolden/removed/props-heating`, `cgolden/removed/props-hardness` — S1424, `SYN018` not reported and the fields skipped: each golden: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `G-ES-FIELDS` — S1425, `heating` kept in `fields.def` under `ingredient.props`: the check `props fields gone` failed. Restored: pass
+  - Mutation check: `cgolden/estimates/definitions-section` — S1426, `extend ingredient` left out of `debug definitions`: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `G-ES-PACKAGE` (provenance) — S1427, the `@source` of `Onion`'s `simmer` `heatUp` dropped: the check `provenance` failed. Restored: pass
+  - Mutation check: `G-ES-PACKAGE` (sources) — S1428, the old keys `ingredients.*.props.heating.*` kept in the search log: the check `sources` failed. Restored: pass
+  - Mutation check: `G-ES-PACKAGE` (std-check) — S1429, `hardness: crunchy` put in the package: the check `std-check` failed. Restored: pass
+  - Mutation check: `cgolden/estimates/package-name-reserved` — S1430, only `std` reserved: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `cgolden/estimates/bundle-extend` — S1431, the user's `extend ingredient` dropped from the bundle: golden: 0 passed, 1 failed. Restored: pass
+  - Mutation check: `G-ES-LANG-ITEMS` — S1432, `check-lang-items.py` given only `--std stdlib`: both checks failed (four names not declared). Restored: pass
+  - Mutation check: `G-ES-DOCS` — S1503, the section `Version` removed from `estimates/README.md`: the check `version in estimates/README.md` failed. Restored: pass
+  - Mutation check: `G-ES-DOCS` — S1504, `estimates/` left out of the license table: the check `license row` failed. Restored: pass
+  - Mutation check: `G-ES-DOCS` — S1505, `estimates/README.md` left out of `$DOCS`: the check `DOCS` failed. Restored: pass
+  - Mutation check: `cli/lr-debug-fields`, `G-ES-FIELDS` — S1507, the count 63 kept: the CLI test failed (`number of fields: got '64', want '63'`) and `G-ES-FIELDS` failed its check `field count`. Restored: pass
 
 ---
 
