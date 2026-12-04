@@ -148,13 +148,17 @@ def literals(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", required=True)
-    ap.add_argument("--std", required=True)
+    ap.add_argument("--std", required=True, action="append", help="a library folder; give it again for each folder")
     ap.add_argument("--core", required=True)
     ap.add_argument("--allow", required=True)
     args = ap.parse_args()
 
     rows = rows_of(args.table)
-    decls, values = library(args.std)
+    decls, values = set(), {}
+    for folder in args.std:
+        found, found_values = library(folder)
+        decls |= found
+        values.update(found_values)
     allowed = {line.split()[0] for line in read(args.allow).splitlines() if line.split()}
 
     missing = []

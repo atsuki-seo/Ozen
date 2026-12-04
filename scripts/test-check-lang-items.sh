@@ -12,6 +12,7 @@ cases=0
 failed=0
 
 fresh() {
+  libraries=(--std "$work/case/std")
   rm -rf "$work/case"
   mkdir -p "$work/case/std/units" "$work/case/core"
   cat > "$work/case/std/prelude.ozen" <<'EOF'
@@ -94,7 +95,7 @@ check() {
   local name=$1 want_exit=$2 want_line=$3 want_err=${4:-}
   cases=$((cases + 1))
   local out status=0
-  out=$(python3 -B "$checker" --table "$work/case/table.def" --std "$work/case/std" --core "$work/case/core" \
+  out=$(python3 -B "$checker" --table "$work/case/table.def" "${libraries[@]}" --core "$work/case/core" \
     --allow "$work/case/allow.txt" 2> "$work/err") || status=$?
   if [ "$status" != "$want_exit" ] || [ "$(tail -n 1 <<< "$out")" != "$want_line" ] ||
      { [ -n "$want_err" ] && ! grep -qF -- "$want_err" "$work/err"; }; then
@@ -136,6 +137,36 @@ fresh
 echo 'OZNI_LANG(gou, unit, _, "a unit of another file of the library")' >> "$work/case/table.def"
 check "a declaration in another file of the library" 0 \
   "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+
+second_library() {
+  mkdir -p "$work/case/estimates"
+  printf 'enum Hardness { soft, medium, hard }\nproperty nominalCutSize = { slice: 3 mm }\n' > "$work/case/estimates/prelude.ozen"
+  printf '%s\n' 'OZNI_LANG(Hardness, enum, _, "the hardness of an ingredient")' \
+    'OZNI_LANG(soft, value, Hardness, "a soft food")' 'OZNI_LANG(nominalCutSize, property, _, "the size of a style")' \
+    >> "$work/case/table.def"
+}
+
+fresh
+second_library
+libraries+=(--std "$work/case/estimates")
+check "declarations in a second library folder" 0 \
+  "lang-items: 20 rows, 0 not declared, 0 literals outside the table and the allow list"
+
+fresh
+second_library
+check "declarations in a library folder that is not given" 1 \
+  "lang-items: 20 rows, 3 not declared, 0 literals outside the table and the allow list" "not declared: soft (a value of Hardness)"
+
+fresh
+second_library
+libraries+=(--std "$work/case/estimates")
+echo 'static bool f(Str name) { return str_is(name, "medium"); }' >> "$work/case/core/sema.c"
+check "a literal that names a value of the second folder" 1 \
+  "lang-items: 20 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "medium"'
+
+fresh
+libraries+=(--std "$work/case/estimates")
+check "a second library folder without files" 2 "" "no .ozen file in $work/case/estimates"
 
 fresh
 echo 'OZNI_LANG(cut, value, shape, "a value with parameters")' >> "$work/case/table.def"
