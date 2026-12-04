@@ -79,3 +79,4 @@ ebc74e8 the composite/contains-leaves golden pins the fixed premise of S1302 (co
 df33291 the composite/effect-partial and effect-none-declared goldens pin the boundary of S1306 (no TYP027), which holds before TYP027 exists
 7335e91 the composite/convert-state, convert-cooked and part-exact goldens pin S1310 and the boundaries of S1312 and S1313, which hold before P3-4
 a3b5f96d18642ec5fad417cee6dab787bff3bde8 the people/count-menu, count-recipe and make-explicit goldens pin S1331 for a menu and a recipe and S1333, which hold before P4-1
+d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and severity-same-list goldens pin the boundaries of S1328 and S1330, which hold before P4-1
