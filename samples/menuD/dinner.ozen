@@ -6,7 +6,7 @@ import whippedCream.{whippedCream}
 
 menu dinner(people: 4) {
   let curryPot = make curry(servings: 4)
-  let staple = choose perPerson from { make cookedRice(servings: 4), buy Naan 2 pcs }
+  let staple = choose perPerson from { make cookedRice, buy Naan 2 pcs }
   let greens = make salad(servings: 4)
   let cream = make whippedCream(servings: 4)
   serve main {
