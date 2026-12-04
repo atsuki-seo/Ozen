@@ -171,9 +171,28 @@ def compare_layer(job, ozen, timeout):
     results = [l for l in got if RESULT.match(l)]
     if results and results[-1] != result_line(want):
         return f"{label}: the result line with the estimates off is not {result_line(want)}"
+    if errors(on) != errors(off):
+        return f"{label}: {errors(on)} errors with the estimates on and {errors(off)} off"
     want_status = (1 if result_line(want).startswith("result error") else 0) if on_status in (0, 1) else on_status
     if off_status != want_status:
         return f"{label}: exits {off_status} with the estimates off, not {want_status}"
+    return schedule_differs(label, ozen, rundir, base, timeout)
+
+
+def errors(text):
+    return sum(1 for m in map(DIAG.match, text.splitlines()) if m and m.group(1) == "error" and not own(m.group(2)))
+
+
+def schedule_differs(label, ozen, rundir, base, timeout):
+    on_status, on = run(ozen, rundir, ["debug", "schedule", *base[1:], "--estimates", "on"], timeout)
+    off_status, off = run(ozen, rundir, ["debug", "schedule", *base[1:], "--estimates", "off"], timeout)
+    if on is None or off is None:
+        return f"{label}: debug schedule timed out"
+    if errors(on) != errors(off):
+        return f"{label}: debug schedule has {errors(on)} errors with the estimates on and {errors(off)} off"
+    denied = any(m and m.group(1) == "error" and own(m.group(2)) for m in map(DIAG.match, on.splitlines()))
+    if not denied and on_status != off_status:
+        return f"{label}: debug schedule exits {on_status} with the estimates on and {off_status} off"
     return None
 
 

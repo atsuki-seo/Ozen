@@ -8,8 +8,9 @@ checker="$here/check-estimates-layer.py"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# A fake ozen: it logs its arguments, then prints KEY.MODE (check) or KEY.ir-MODE (debug ir) and exits
-# with KEY.status-MODE, where KEY is the .ozen file it was given or "run", and MODE is on or off.
+# A fake ozen: it logs its arguments, then prints KEY.MODE (check), KEY.ir-MODE (debug ir) or KEY.sched-MODE
+# (debug schedule) and exits with KEY.status-MODE, KEY.ir-status-MODE or KEY.sched-status-MODE (0 if missing),
+# where KEY is the .ozen file it was given or "run", and MODE is on or off.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env bash
 echo "$*" >> "$PWD/calls.log"
@@ -21,9 +22,10 @@ for ((k = 0; k < $#; k++)); do
     *.ozen) key=${args[$k]%.ozen} ;;
   esac
 done
-[ "$1" = debug ] && kind=ir-
+[ "$1 ${2:-}" = "debug ir" ] && kind=ir-
+[ "$1 ${2:-}" = "debug schedule" ] && kind=sched-
 [ -f "$key.$kind$mode" ] && cat "$key.$kind$mode"
-exit "$(cat "$key.status-$mode" 2>/dev/null || echo 0)"
+exit "$(cat "$key.${kind}status-$mode" 2>/dev/null || echo 0)"
 STUB
 chmod +x "$work/ozen"
 
@@ -91,6 +93,8 @@ cases=$((cases + 1))
 if ! grep -qxF 'check --kitchen home one.ozen --estimates on' "$g/calls.log" \
   || ! grep -qxF 'check --kitchen home one.ozen --estimates off' "$g/calls.log" \
   || ! grep -qxF 'debug ir --kitchen home one.ozen --estimates off' "$g/calls.log" \
+  || ! grep -qxF 'debug schedule --kitchen home one.ozen --estimates on' "$g/calls.log" \
+  || ! grep -qxF 'debug schedule --kitchen home one.ozen --estimates off' "$g/calls.log" \
   || ! grep -qxF 'check --estimates on' "$g/pack/calls.log"; then
   echo "FAIL commands"
   cat "$g/calls.log" "$g/pack/calls.log" | sed 's/^/  /'
@@ -136,6 +140,25 @@ sed -i 's/^error TYP014/warning TYP014/; s/^result .*/result ok errors=0 warning
 sed -i 's/^warning EST001/error EST001/; s/^result .*/result error errors=1 warnings=1 infos=2/' "$g/one.on"
 echo 0 > "$g/one.status-off"
 expect denied-estimate "$ok" 0 -
+
+fresh
+sed -i 's/^info SCH009 .*/error SCH005 capacityShortage one.ozen:2:8-2:11 args=["Fridge", "2", "1"]: capacity shortage/' "$g/one.on"
+sed -i 's/^result .*/result error errors=2 warnings=1 infos=1/' "$g/one.on"
+expect schedule-error "$one" 1 '^tests/golden/one\.ozen: 2 errors with the estimates on and 1 off$'
+
+fresh
+printf 'error SCH005 capacityShortage one.ozen:2:8-2:11 args=["Fridge", "2", "1"]: capacity shortage\n' > "$g/one.sched-on"
+echo 1 > "$g/one.sched-status-on"
+expect schedule-run-error "$one" 1 '^tests/golden/one\.ozen: debug schedule has 1 errors with the estimates on and 0 off$'
+
+fresh
+echo 1 > "$g/one.sched-status-on"
+expect schedule-run-status "$one" 1 '^tests/golden/one\.ozen: debug schedule exits 1 with the estimates on and 0 off$'
+
+fresh
+printf 'error EST001 unevenAddition one.ozen:6:3-6:20 args=["Cabbage", "Carrot"]: uneven addition\n' > "$g/one.sched-on"
+echo 1 > "$g/one.sched-status-on"
+expect schedule-run-denied "$ok" 0 -
 
 fresh
 sed -i 's/Pot; ?;/Pan; ?;/' "$g/one.ir-off"
