@@ -39,7 +39,7 @@ export function dishSections(result, ph, opts = {}) {
   if (sched && result.level >= 1) {
     const { sections, after } = scheduleSections(sched);
     const rows = [];
-    const row = (t) => rows.push(`<tr><td>${clock(seconds(t.start))}</td><td>${escapeXml(taskText(ph, defs, nodes, sched, t, opts))}</td>` +
+    const row = (t) => rows.push(`<tr><td>${clock(seconds(t.start))}</td><td>${escapeXml(taskText(ph, defs, nodes, sched, t, { ...opts, choices: dish.choices }))}</td>` +
       `<td>${escapeXml(t.cook !== null ? ph.format('cook-name', { n: t.cook }) : '')}</td></tr>`);
     for (const s of sections) {
       if (s.meal.length > 0) {

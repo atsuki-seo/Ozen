@@ -111,6 +111,10 @@ export function joinList(ph, items) {
   return items.reduce((acc, item) => (acc === null ? item : ph.format('list-join', { first: acc, rest: item })), null) ?? '';
 }
 
+export function orList(ph, items) {
+  return items.reduce((acc, item) => (acc === null ? item : ph.format('list-or', { first: acc, rest: item })), null) ?? '';
+}
+
 export function actionText(ph, defs, action, args, opts = {}) {
   const values = {};
   const shown = [];

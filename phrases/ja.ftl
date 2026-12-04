@@ -386,6 +386,7 @@ duration = { $n } { $unit ->
    *[h] 時間
 }
 list-join = { $first }、{ $rest }
+list-or = { $first }か{ $rest }
 steps-joined = { $first }、{ $then }
 step-until = { $subject }が{ $stage }になるまで{ $act }（約 { $time }）
 step-until-untimed = { $subject }が{ $stage }になるまで{ $act }

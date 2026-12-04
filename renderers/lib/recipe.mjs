@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 import { keyFor } from './phrases.mjs';
-import { foodName, quantityText, durationText, joinList, kindOf, words } from './names.mjs';
+import { foodName, quantityText, durationText, joinList, orList, kindOf, words } from './names.mjs';
 
 const STRUCTURAL = new Set(['combine']);
 const OMIT = '\u0001';
@@ -108,9 +108,16 @@ function platedName(ph, nodes, input, opts) {
   return valueName(ph, nodes, input.node, opts);
 }
 
+function choiceName(ph, nodes, choice, opts) {
+  const options = (choice?.options ?? []).map((o) =>
+    platedName(ph, nodes, { node: o.node, dish: nodes.get(o.node)?.kind === 'buy' ? undefined : o.label }, opts));
+  return orList(ph, options);
+}
+
 export function stepText(ph, defs, nodes, node, opts) {
   if (node.kind === 'plate') {
-    const items = joinList(ph, node.inputs.filter((i) => i.node !== undefined).map((i) => platedName(ph, nodes, i, opts)));
+    const items = joinList(ph, node.inputs.map((i) => (i.choice === undefined ? platedName(ph, nodes, i, opts)
+      : choiceName(ph, nodes, (opts.choices ?? [])[i.choice], opts))));
     const text = ph.format('action-plate', { x: items }, `plate(${items})`);
     const notes = (node.notes || []).map((n) => noteText(ph, n));
     return notes.length > 0 ? ph.format('step-with-notes', { text, notes: joinList(ph, notes) }) : text;
@@ -193,7 +200,8 @@ function nextText(ph, defs, nodes, node, opts) {
   return text === null ? null : withTimeNote(ph, node, dropOmitted(ph, text));
 }
 
-export function steps(ph, defs, dish, opts = {}) {
+export function steps(ph, defs, dish, stepOpts = {}) {
+  const opts = { ...stepOpts, choices: dish.choices };
   const nodes = new Map(dish.nodes.map((n) => [n.id, n]));
   const users = new Map();
   for (const n of dish.nodes) {

@@ -375,6 +375,7 @@ duration = { $n } { $unit ->
    *[h] h
 }
 list-join = { $first }, { $rest }
+list-or = { $first } or { $rest }
 steps-joined = { $first }, then { $then }
 step-until = { $act } until { $subject } is { $stage } (about { $time })
 step-until-untimed = { $act } until { $subject } is { $stage }

@@ -107,8 +107,9 @@ export function scheduleSections(sched) {
   return { sections, after };
 }
 
-export function renderSchedule(result, ph, opts = {}) {
+export function renderSchedule(result, ph, scheduleOpts = {}) {
   const dish = entryIr(result);
+  const opts = { ...scheduleOpts, choices: dish.choices };
   const sched = entrySchedule(result);
   const defs = result.definitions ?? { definitions: [] };
   const nodes = new Map(dish.nodes.map((n) => [n.id, n]));
