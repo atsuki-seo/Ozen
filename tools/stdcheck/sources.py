@@ -8,7 +8,7 @@ from fractions import Fraction
 
 import yaml
 
-from common import Defs, fmt, quantity, source_of, walk_values
+from common import Defs, fmt, quantity, source_of, take_module, walk_values
 
 REQUIRED = ("url", "title", "retrieved", "location", "quote")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -32,21 +32,22 @@ def sources(defs):
 
 
 def main(argv):
-    if len(argv) != 4:
-        print(f"usage: {argv[0]} DEFINITIONS SOURCES_OZEN SEARCH_LOG", file=sys.stderr)
+    module, args = take_module(argv)
+    if len(args) != 3:
+        print(f"usage: {argv[0]} [--module NAME] DEFINITIONS SOURCES_OZEN SEARCH_LOG", file=sys.stderr)
         return 2
-    defs = Defs(argv[1])
+    defs = Defs(args[0])
     table = sources(defs)
     covered = set()
-    if os.path.exists(argv[3]):
-        with open(argv[3], encoding="utf-8") as f:
+    if os.path.exists(args[2]):
+        with open(args[2], encoding="utf-8") as f:
             for entry in (yaml.safe_load(f) or {}).get("searches") or []:
                 if all(entry.get(k) for k in ("date", "queries", "consulted", "reason")):
                     covered.update(entry.get("covers") or [])
     primary = provisional = missing = mismatches = unsearched = 0
     checked = set()
     for d in defs.all:
-        if not d["module"].startswith("std."):
+        if not d["module"].startswith(module + "."):
             continue
         for path, value in walk_values(d):
             src = source_of(value)

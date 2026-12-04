@@ -77,7 +77,8 @@ def source_of(value):
 
 def walk_values(defn):
     """Yield (path, value) for every field value of a definition, with vocabulary-style paths."""
-    stem = {"action": "actions", "ingredient": "ingredients", "kind": "kinds", "trait": "traits"}.get(defn["kind"])
+    stem = {"action": "actions", "ingredient": "ingredients", "extend ingredient": "ingredients", "kind": "kinds",
+            "trait": "traits"}.get(defn["kind"])
     base = [stem, defn["name"]] if stem else [defn["kind"], defn["name"]]
 
     def members(ms, path):
@@ -98,6 +99,13 @@ def walk_values(defn):
     yield from members([m for m in defn["members"] if "variant" not in m], base)
     for i, v in enumerate(variants):
         yield from members(v["members"], base + [f"variants[{i}]"])
+
+
+def take_module(argv):
+    args = list(argv[1:])
+    if len(args) >= 2 and args[0] == "--module":
+        return args[1], args[2:]
+    return "std", args
 
 
 def fmt(path):

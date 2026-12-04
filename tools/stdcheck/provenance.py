@@ -1,17 +1,19 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 import sys
 
-from common import Defs, quantity, source_of, walk_values
+from common import Defs, quantity, source_of, take_module, walk_values
 
 
 def main(argv):
-    if len(argv) != 2:
-        print(f"usage: {argv[0]} DEFINITIONS", file=sys.stderr)
+    module, args = take_module(argv)
+    if len(args) != 1:
+        print(f"usage: {argv[0]} [--module NAME] DEFINITIONS", file=sys.stderr)
         return 2
-    defs = Defs(argv[1])
+    defs = Defs(args[0])
     values = missing = 0
     for d in defs.all:
-        if not d["module"].startswith("std.") or d["kind"] not in ("action", "ingredient", "kind", "trait"):
+        if not d["module"].startswith(module + ".") or \
+                d["kind"] not in ("action", "ingredient", "extend ingredient", "kind", "trait"):
             continue
         for path, value in walk_values(d):
             if quantity(value["text"]) is None and not value["text"].startswith("fct("):
