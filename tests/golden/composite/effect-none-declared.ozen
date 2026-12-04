@@ -1,0 +1,22 @@
+// args: check
+recipe seasonedOil {
+  ingredients {
+    oil: Oil 10 ml
+    pepper: Pepper 1 g
+  }
+  season(oil, pepper)
+}
+recipe saltedLettuce {
+  ingredients {
+    lettuce: Lettuce 100 g
+    salt: Salt 1 g
+  }
+  lettuce |> season(with: salt)
+}
+recipe saltInOil {
+  ingredients {
+    salt: Salt 2 g
+    oil: Oil 10 ml
+  }
+  mix([salt, oil])
+}

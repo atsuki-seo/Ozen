@@ -1,0 +1,14 @@
+// args: check
+recipe friedEgg {
+  ingredients {
+    egg: 1 pcs
+  }
+  egg |> crack |> fry(2 min)
+}
+recipe sweetOnion {
+  ingredients {
+    onion: 1 pcs
+    sugar: 10 g
+  }
+  simmer([onion, sugar], 10 min)
+}
