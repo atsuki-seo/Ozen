@@ -290,6 +290,21 @@ static void types(checker *k, ozni_index type, ozni_ref_place place) {
   }
 }
 
+static void results(checker *k, ozni_index decl) {
+  ozni_index output = 0;
+  for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
+    output = own(k, c)->kind == OZNI_N_Output ? own(k, c)->first : output;
+  }
+  bool tuple = output != 0 && own(k, output)->kind == OZNI_N_TupleType;
+  for (ozni_index t = tuple ? own(k, output)->first : output; t != 0; t = tuple ? own(k, t)->next : 0) {
+    decl_ref named;
+    if (own(k, t)->kind == OZNI_N_TypeRef && find_decl(k, k->mod, own(k, t)->text, &named) &&
+        nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
+      kind_at(k, OZNI_REF_FOOD, t);
+    }
+  }
+}
+
 static void params(checker *k, ozni_index holder, ozni_ref_place place) {
   for (ozni_index p = own(k, holder)->first; p != 0; p = own(k, p)->next) {
     if (own(k, p)->kind == OZNI_N_Param && own(k, p)->first != 0) {
@@ -1202,6 +1217,7 @@ static void declaration(checker *k, ozni_index decl) {
     defaults(k, decl);
   } else if (kind == OZNI_N_Recipe || kind == OZNI_N_Menu) {
     params(k, decl, OZNI_REF_PARAM);
+    results(k, decl);
     defaults(k, decl);
   } else if (kind == OZNI_N_Kitchen) {
     kitchen(k, decl);
