@@ -137,3 +137,4 @@ KIT:vesselMissing
 ASM:notEvaluated
 ASM:estimatedDuration
 EST:unevenAddition
+EST:liquidOnDryVessel

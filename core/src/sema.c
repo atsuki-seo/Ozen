@@ -66,7 +66,6 @@ typedef struct food {
   ozni_qty amount;
   bool vague;
   bool unstated;
-  bool liquid;
   bool converted;
   bool consumed;
   bool mentioned;
@@ -2215,7 +2214,6 @@ static void gather(sema *s, food *into, const value *items, uint32_t n) {
       continue;
     }
     inherit_traits(s, into, f);
-    into->liquid = into->liquid || f->liquid || food_has(s, f, named(s, LANG(Liquid)));
     for (ozni_index i = 0; into->comps != nullptr && i < (f->comps != nullptr ? ozni_table_count(f->comps) : 1); i++) {
       food *c = food_copy(s, f->comps != nullptr ? *(food *const *)ozni_table_get(f->comps, i) : f);
       if (c == nullptr || !ozni_table_push(into->comps, &c, nullptr)) {
@@ -7544,8 +7542,32 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   return irn;
 }
 
+static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *item, ozni_index vessel) {
+  ozni_index from = ozni_table_count(s->c->diags);
+  ozni_str args[2] = {src_text(s, s->file, item), S(s, vessel)};
+  diag_node(s, id, s->file, item, args, 2);
+  if (lower && ozni_table_count(s->c->diags) > from) {
+    ((ozni_diag *)ozni_table_at(s->c->diags, from))->lowered = true;
+  }
+}
+
+static ozni_est_flow flow_of(sema *s, const food *f) {
+  uint32_t n = leaves(f);
+  ozni_est_volume *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
+  if (parts == nullptr) {
+    s->c->oom = true;
+    return OZNI_EST_FLOW_NONE;
+  }
+  for (uint32_t k = 0; k < n; k++) {
+    ozni_qty q = {0};
+    bool known = to_volume(s, leaf(f, k), &q);
+    parts[k] = (ozni_est_volume){q.v, known, food_has(s, leaf(f, k), named(s, LANG(Liquid)))};
+  }
+  return ozni_estimate_flow(parts, n);
+}
+
 static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_index pn, ozni_index name,
-                         ozni_index hold) {
+                         ozni_index hold, ozni_diag_id id, bool lower) {
   const ozni_node *body = nd(s, pf, pn)->first != 0 ? nd(s, pf, nd(s, pf, pn)->first) : nullptr;
   if (body == nullptr || body->kind != OZNI_N_Call || body->first == 0 ||
       !str_is(S(s, nd(s, pf, body->first)->text), "vesselOrder")) {
@@ -7555,8 +7577,7 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
     const ozni_node *an = nd(s, pf, a);
     if (an->kind == OZNI_N_NamedArg && str_is(S(s, an->text), "dryOnly") && an->first != 0 &&
         str_is(S(s, nd(s, pf, an->first)->text), "true")) {
-      ozni_str args[2] = {src_text(s, s->file, item), S(s, name)};
-      diag_node(s, OZNI_D_TYP_vesselLiquid, s->file, item, args, 2);
+      liquid_diag(s, id, lower, item, name);
       return;
     }
   }
@@ -7565,8 +7586,7 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
     ozni_index vf, vd;
     if ((an->kind == OZNI_N_Name || an->kind == OZNI_N_TypeRef) && find_from(s, pf, an->text, &vf, &vd) &&
         !decl_has_trait(s, vf, vd, hold, 0)) {
-      ozni_str args[2] = {src_text(s, s->file, item), S(s, an->text)};
-      diag_node(s, OZNI_D_TYP_vesselLiquid, s->file, item, args, 2);
+      liquid_diag(s, id, lower, item, an->text);
     }
   }
 }
@@ -7687,7 +7707,15 @@ static void eval_serve(sema *s, const ozni_node *serve) {
           counts[nplated] = each ? member->count : 0;
           plated[nplated++] = one.f;
         }
-        bool liquid = one.f->liquid || food_has(s, one.f, named(s, LANG(Liquid)));
+        bool single = !composite(one.f);
+        ozni_est_flow flow = OZNI_EST_FLOW_NONE;
+        if (single && food_has(s, one.f, named(s, LANG(Liquid)))) {
+          flow = OZNI_EST_FLOW_SURE;
+        } else if (!single && s->c->est.on) {
+          flow = flow_of(s, one.f);
+        }
+        ozni_diag_id id = single ? OZNI_D_TYP_vesselLiquid : OZNI_D_EST_liquidOnDryVessel;
+        bool liquid = flow != OZNI_EST_FLOW_NONE, lower = flow == OZNI_EST_FLOW_MAY;
         bool first = true;
         for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
           const ozni_node *vn = nd(s, s->file, vs);
@@ -7697,10 +7725,9 @@ static void eval_serve(sema *s, const ozni_node *serve) {
             continue;
           }
           if (liquid && vn->text != hold && nd(s, df, dn)->kind == OZNI_N_Property) {
-            liquid_order(s, item, df, dn, vn->text, hold);
+            liquid_order(s, item, df, dn, vn->text, hold, id, lower);
           } else if (liquid && vn->text != hold && !decl_has_trait(s, df, dn, hold, 0)) {
-            ozni_str args[2] = {src_text(s, s->file, item), S(s, vn->text)};
-            diag_node(s, OZNI_D_TYP_vesselLiquid, s->file, item, args, 2);
+            liquid_diag(s, id, lower, item, vn->text);
           }
           if (first) {
             plate_capacity(s, item, one.f, vn->text);

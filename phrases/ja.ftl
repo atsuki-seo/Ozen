@@ -363,6 +363,7 @@ diag-vessel-missing = この plate には器がありません。on で器を書
 diag-not-evaluated = 台所が無いので { $arg1 } の値が決まらず、この文は評価していません
 diag-estimated-duration = { $arg1 } の時間は、{ $arg3 }で推定した { $arg2 } です
 diag-uneven-addition = 加熱した { $arg1 } の後から { $arg2 } を生のまま加えるので、火の通りにむらが出ます
+diag-liquid-on-dry-vessel = { $arg1 } は汁が多く、{ $arg2 } からこぼれるおそれがあります
 
 ## 文章の部品
 heading-ingredients = 材料

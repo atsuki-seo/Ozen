@@ -246,6 +246,7 @@ recipe salad(servings: 2) {
 | ASM009 | `notEvaluated` | Without a kitchen, <arg1> has no value, so this statement was not evaluated |
 | ASM010 | `estimatedDuration` | The time of <arg1> is estimated as <arg2> by <arg3> |
 | EST001 | `unevenAddition` | <arg2> is added raw after <arg1> is heated, so they cook unevenly |
+| EST002 | `liquidOnDryVessel` | <arg1> holds much liquid and may spill from <arg2> |
 
 ## Work loop
 

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 139 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 140 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -838,3 +838,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: <arg2> is added raw after <arg1> is heated, so they cook unevenly
+
+## EST002 `liquidOnDryVessel`
+
+- Category: EST
+- Severity: warning
+- Message: <arg1> holds much liquid and may spill from <arg2>

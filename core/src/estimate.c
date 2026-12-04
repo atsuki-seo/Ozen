@@ -349,3 +349,19 @@ uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str actio
   args[2] = (ozni_str){"heating", 7};
   return 3;
 }
+
+ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n) {
+  ozni_ival sum[2] = {{ozni_rat_int(0), ozni_rat_int(0)}, {ozni_rat_int(0), ozni_rat_int(0)}};
+  bool any = false;
+  for (uint32_t i = 0; i < n; i++) {
+    ozni_ival *into = &sum[leaves[i].liquid ? 1 : 0];
+    if (!leaves[i].known || ozni_ival_add(*into, leaves[i].v, into) != OZNI_OK) {
+      return OZNI_EST_FLOW_NONE;
+    }
+    any = any || leaves[i].liquid;
+  }
+  if (!any || ozni_rat_cmp(sum[1].hi, sum[0].lo) < 0) {
+    return OZNI_EST_FLOW_NONE;
+  }
+  return ozni_rat_cmp(sum[1].lo, sum[0].hi) >= 0 ? OZNI_EST_FLOW_SURE : OZNI_EST_FLOW_MAY;
+}
