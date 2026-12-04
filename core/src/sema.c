@@ -66,6 +66,7 @@ typedef struct food {
   bool unstated;
   bool liquid;
   bool consumed;
+  bool mentioned;
   bool portion;
   ozni_index label;
   ozni_span label_span;
@@ -1038,6 +1039,7 @@ static food *food_copy(sema *s, const food *src) {
   }
   *f = *src;
   f->consumed = false;
+  f->mentioned = false;
   f->portion = false;
   f->label = 0;
   f->irn = 0;
@@ -5005,18 +5007,12 @@ static const char *found_word(sema *s, ozni_index file, ozni_index node, const v
   return v->kind == V_UNKNOWN || (v->kind == V_ENUM && !value_name(s, v->name)) ? nullptr : kind_word(v->kind);
 }
 
-static void use_foods(sema *s, const value *v, ozni_index file, ozni_index node) {
-  if (v->kind != V_LIST || v->items == nullptr) {
-    consume(s, v, file, node);
-    return;
+static void mention(const value *v) {
+  if (v->kind == V_FOOD && v->f != nullptr) {
+    v->f->mentioned = true;
   }
-  ozni_index item = nd(s, file, node)->kind == OZNI_N_List ? nd(s, file, node)->first : 0;
-  for (ozni_index i = 0; i < ozni_table_count(v->items); i++) {
-    while (item != 0 && nd(s, file, item)->kind == OZNI_N_Annotation) {
-      item = nd(s, file, item)->next;
-    }
-    consume(s, ozni_table_get(v->items, i), file, item != 0 ? item : node);
-    item = item != 0 ? nd(s, file, item)->next : 0;
+  for (ozni_index i = 0; v->kind == V_LIST && v->items != nullptr && i < ozni_table_count(v->items); i++) {
+    mention(ozni_table_get(v->items, i));
   }
 }
 
@@ -5145,6 +5141,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         if (set[k]) {
           ozni_str args[2] = {S(s, act->text), S(s, name)};
           diag_node(s, OZNI_D_NAM_duplicateArgument, file, an, args, 2);
+          mention(&v);
           continue;
         }
         params[k] = v;
@@ -5155,6 +5152,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       if (!known) {
         ozni_str args[2] = {S(s, act->text), S(s, name)};
         diag_node(s, OZNI_D_NAM_unknownArgument, file, an, args, 2);
+        mention(&v);
       }
     } else {
       v = eval(s, arg);
@@ -5170,6 +5168,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       } else {
         ozni_str arg_name = S(s, act->text);
         diag_node(s, OZNI_D_NAM_arity, file, an, &arg_name, 1);
+        mention(&v);
       }
     }
     if (nshown < 32) {
@@ -5317,7 +5316,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       value out = call_composite(s, file, call, afile, anode, nd(s, afile, c)->first, params, pnames, np);
       s->cframe = saved_cframe;
       for (uint32_t k = 0; k < np; k++) {
-        use_foods(s, &refused[k], file, argnodes[k]);
+        mention(&refused[k]);
       }
       s->ir_call_file = file;
       s->ir_call_node = callnode;
@@ -5330,7 +5329,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     if (params[k].kind == V_FOOD && argnodes[k] != 0 && nd(s, file, argnodes[k])->kind != OZNI_N_List) {
       consume(s, &params[k], file, argnodes[k]);
     }
-    use_foods(s, &refused[k], file, argnodes[k]);
+    mention(&refused[k]);
   }
   food *out = nullptr;
   bool no_value = false;
@@ -5874,26 +5873,12 @@ static const builtin *builtin_named(ozni_str name) {
   return nullptr;
 }
 
-static bool builtin_fits(sema *s, const builtin *b, const ozni_index *at, const value *v, uint32_t given) {
-  bool fits = true;
-  for (uint32_t k = 0; k < given; k++) {
-    fits = one_fits(s, b->sorts[k], at[k], &v[k]) && fits;
-  }
-  return fits;
-}
-
-static void builtin_use(sema *s, const ozni_index *at, const value *v, uint32_t given) {
-  for (uint32_t k = 0; k < given; k++) {
-    use_foods(s, &v[k], s->file, at[k]);
-  }
-}
-
 static value eval_builtin(sema *s, const ozni_node *call, const builtin *b) {
   ozni_str name = word(b->name);
   ozni_index at[3] = {0, 0, 0};
   value v[3] = {unknown(), unknown(), unknown()};
   uint32_t given = 0, written = 0;
-  bool fits = true, used = s->in_decl;
+  bool fits = true, takes = str_is(name, "split");
   for (ozni_index arg = nd(s, s->file, call->first)->next; arg != 0; arg = nd(s, s->file, arg)->next) {
     const ozni_node *an = nd(s, s->file, arg);
     if (an->kind == OZNI_N_Annotation) {
@@ -5919,16 +5904,11 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b) {
     } else {
       diag_node(s, OZNI_D_NAM_arity, s->file, an, &name, 1);
     }
-    if (!used) {
-      builtin_fits(s, b, at, v, given);
-      builtin_use(s, at, v, given);
-      used = true;
-    }
-    use_foods(s, &extra, s->file, inner);
+    mention(&extra);
     fits = false;
   }
-  if (!used) {
-    fits = builtin_fits(s, b, at, v, given);
+  for (uint32_t k = 0; k < given && !s->in_decl; k++) {
+    fits = one_fits(s, b->sorts[k], at[k], &v[k]) && fits;
   }
   if (written < b->count) {
     if (fits && !s->in_decl) {
@@ -5944,13 +5924,17 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b) {
     fits = false;
   }
   if (!fits) {
-    if (!used) {
-      builtin_use(s, at, v, given);
+    for (uint32_t k = 0; k < given && !s->in_decl; k++) {
+      if (takes && b->sorts[k] == SORT_FOOD && v[k].kind == V_FOOD) {
+        consume(s, &v[k], s->file, at[k]);
+      } else {
+        mention(&v[k]);
+      }
     }
     return unknown();
   }
   value l = v[0], r = v[1];
-  if (str_is(name, "split")) {
+  if (takes) {
     return eval_split(s, call, at[0], l, r);
   }
   if (str_is(name, "heating")) {
@@ -7062,7 +7046,7 @@ static void eval_serve(sema *s, const ozni_node *serve) {
       }
       if (v.kind != V_FOOD) {
         if (!one_fits(s, SORT_FOOD, c, &v)) {
-          use_foods(s, &v, s->file, c);
+          mention(&v);
         }
         continue;
       }
@@ -7183,7 +7167,7 @@ static void report_unused(sema *s) {
   for (ozni_index k = 0; s->values != nullptr && k < ozni_table_count(s->values); k++) {
     const tracked *t = ozni_table_get(s->values, k);
     const food *f = t->f;
-    if (f->consumed || f->portion || f->divided || is_output(s, f)) {
+    if (f->consumed || f->mentioned || f->portion || f->divided || is_output(s, f)) {
       continue;
     }
     ozni_buf tb = {.a = s->c->allocator};
@@ -7212,7 +7196,7 @@ static void finish_dish(sema *s) {
   for (ozni_index k = 0; k < ozni_table_count(s->portions); k++) {
     food *f = *(food *const *)ozni_table_get(s->portions, k);
     bool output = is_output(s, f);
-    if (f->consumed || f->discard || output || f->label == 0) {
+    if (f->consumed || f->mentioned || f->discard || output || f->label == 0) {
       continue;
     }
     ozni_buf ab = {.a = s->c->allocator};
@@ -7514,7 +7498,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
       ozni_index vnode = an->kind == OZNI_N_NamedArg ? an->first : an->kind == OZNI_N_Annotation ? 0 : arg;
       if (vnode != 0) {
         value v = eval(s, vnode);
-        use_foods(s, &v, s->file, vnode);
+        mention(&v);
       }
     }
     return unknown();
@@ -7568,7 +7552,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
     }
     if (k == np) {
       if (vnode != 0) {
-        use_foods(s, &v, s->file, vnode);
+        mention(&v);
       }
       continue;
     }
@@ -7577,7 +7561,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
       stype = servings_type(s, rfile, stype, &sfile);
     }
     if (vnode != 0 && !sort_fits(s, type_sort(s, sfile, stype, true), s->file, vnode, &v)) {
-      use_foods(s, &v, s->file, vnode);
+      mention(&v);
       bad = true;
       set[k] = true;
       continue;
@@ -7740,7 +7724,7 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
       item_nodes[nin] = c;
       ins[nin++] = items[k].f;
     } else if (!one_fits(s, SORT_FOOD, c, &items[k])) {
-      use_foods(s, &items[k], s->file, c);
+      mention(&items[k]);
     }
     k++;
   }
@@ -7889,7 +7873,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
       opts[k] = eval(s, c);
       ir_to[k] = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
       if (opts[k].kind != V_FOOD && !one_fits(s, SORT_FOOD, c, &opts[k])) {
-        use_foods(s, &opts[k], s->file, c);
+        mention(&opts[k]);
       }
       k++;
     }
