@@ -1,0 +1,27 @@
+// args: check
+alias Red = Pork | Beef
+alias Greens = Cabbage<prep has washed> | Lettuce<prep has washed>
+recipe porkDish -> Red {
+  ingredients {
+    pork: 200 g
+  }
+  let stock = pork |> simmer(10 min)
+}
+recipe lettuceDish -> Greens {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}
+recipe carrotDish -> Red {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let washed = carrot |> wash
+}
+recipe soakedDish -> Greens {
+  ingredients {
+    lettuce: 100 g
+  }
+  let soaked = lettuce |> soak
+}

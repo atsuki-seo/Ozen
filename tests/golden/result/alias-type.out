@@ -1,0 +1,4 @@
+error TYP019 outputMismatch alias-type.ozen:16:22-16:25 args=["carrotDish", "Carrot<prep has washed>"]: output mismatch
+error TYP019 outputMismatch alias-type.ozen:22:22-22:28 args=["soakedDish", "Lettuce<prep has soaked(1800 s)>"]: output mismatch
+result error errors=2 warnings=0 infos=0
+exit 1

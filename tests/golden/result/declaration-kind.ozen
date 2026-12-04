@@ -1,0 +1,31 @@
+// args: check
+recipe heatDish -> Heat {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}
+recipe washDish -> wash {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}
+recipe massDish -> Mass {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}
+recipe potDish -> Pot {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}
+recipe greenDish -> Vegetable {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = lettuce |> wash
+}

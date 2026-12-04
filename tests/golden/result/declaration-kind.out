@@ -1,0 +1,6 @@
+error TYP029 declarationKind declaration-kind.ozen:2:20-2:24 args=["Heat", "ingredient, alias", "enum"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:8:20-8:24 args=["wash", "ingredient, alias", "action"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:14:20-14:24 args=["Mass", "ingredient, alias", "dimension"]: declaration kind
+error TYP029 declarationKind declaration-kind.ozen:20:19-20:22 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+result error errors=4 warnings=0 infos=0
+exit 1
