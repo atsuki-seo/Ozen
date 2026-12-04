@@ -633,6 +633,8 @@ ingredient Taro : Vegetable, Peelable {
   leaves: soil
   props {
     unitWeight: 40..60 g/pcs
+  }
+  estimates {
     hardness: hard
     heating {
       simmer {
@@ -699,16 +701,23 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 | `contains` | the share of each ingredient it is made of; a property it lacks is computed from them |
 | `structural` | `true` for an ingredient that only holds others, such as `Mixture` and `Assembly` |
 | `props` | the properties below |
+| `estimates` | the data of the estimates, below |
 | `parts` | its parts, below |
 | `meta` | free data |
 
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
-`hardness` (`soft` or `hard`, for the order in which ingredients go into a pot), `safeDoneness` (the
-`doneness` it must reach to be safe), `refuse` (the share thrown away) and `heating`.
-`heating` has a section for each action: `heatUp` is the time to heat through at the
-thickness `at`, and grows with the square of the thickness; `soften` is added whatever the
-size; `direct` is a time that does not depend on the size; a value of `doneness`, such as
-`done: 10..14 min`, is the time to reach it.
+`safeDoneness` (the `doneness` it must reach to be safe) and `refuse` (the share thrown away).
+
+The fields of `estimates`: `hardness` (`soft`, `medium` or `hard`, for the order in which
+ingredients go into a pot) and `heating`. `heating` has a section for each action: `heatUp` is
+the time to heat through at the thickness `at`, and grows with the square of the thickness;
+`soften` is added whatever the size; `direct` is a time that does not depend on the size; a
+value of `doneness`, such as `done: 10..14 min`, is the time to reach it. The package
+`estimates`, which comes with the compiler beside `std`, holds this data for the ingredients of
+`std`. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
+another module; it may hold nothing but `estimates`, and the data of the user's own project
+replaces that of the package (`localOverride`, an info). An ingredient has at most one
+`estimates` section in the project (`duplicateDefinition`).
 
 **A part** (in `parts` of an ingredient or a trait) is a name, with optional fields:
 `extends` (another part whose properties it shares), `traits` (traits the part adds),
@@ -816,7 +825,7 @@ result ok errors=0 warnings=1 infos=0
 
 ## Removed syntax
 
-Some syntax of Ozen 0.2.0 is gone. Each removed construct is the error `SYN018`
+Some syntax of earlier versions of Ozen is gone. Each removed construct is the error `SYN018`
 (`removedSyntax`), whose first argument is the word below and whose second is the
 replacement. The parser skips the construct and goes on, so one run reports every place
 to change. `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay
@@ -838,6 +847,8 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | a `uses` line that ends with `for 2 min` | `uses for` | `takes` | `takes 2 min` on its own line |
 | `steps { ... }` inside a `variant` | `steps in variant` | `takes` | the duration of the variant with `takes` |
 | a `kitchen` declared with the type `Options` | `kitchen : Options` | `options` | `options NAME { ... }` |
+| `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
+| `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter

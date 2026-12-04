@@ -52,6 +52,7 @@ versions of the tools are listed in [toolchain.txt](toolchain.txt).
 - [cli/README.md](cli/README.md): the `ozen` command, check levels, schedules, and bundles
 - [core/README.md](core/README.md): the compiler core and its public API
 - [stdlib/README.md](stdlib/README.md): the standard library `std`
+- [estimates/README.md](estimates/README.md): the package `estimates`, the data of the estimates
 - [renderers/README.md](renderers/README.md): recipe texts, schedules, HTML, and phrases
 - [bindings/README.md](bindings/README.md): Linux, WebAssembly, iOS, and Android
 - [spec/README.md](spec/README.md): the vocabulary table and its sources
@@ -64,7 +65,7 @@ versions of the tools are listed in [toolchain.txt](toolchain.txt).
 | Paths | License |
 | --- | --- |
 | `tools/`, `scripts/`, `spec/vocab/`, `spec/schema/`, `spec/coverage/`, `spec/fixtures/` | MIT OR Apache-2.0 |
-| `core/`, `cli/`, `stdlib/`, `bindings/`, `renderers/`, `schemas/`, `tests/`, `fuzz/` | MIT OR Apache-2.0 |
+| `core/`, `cli/`, `stdlib/`, `estimates/`, `bindings/`, `renderers/`, `schemas/`, `tests/`, `fuzz/` | MIT OR Apache-2.0 |
 | `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |
 | `samples/`, `phrases/`, `site/` | CC-BY-4.0 |
 | `data/mext-fct-2023/` | See its README (source data from MEXT, used under MEXT's terms) |

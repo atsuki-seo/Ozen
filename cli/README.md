@@ -118,9 +118,9 @@ block and the condition flags, each as an `options` block.
 
 ## Bundles
 
-`ozen bundle` puts the entry and everything it reaches, except `std`, into one file.
-Each module stays an inline `module` with its full name, and the header records the
-`std` version and the packages it came from. `ozen unbundle` writes the module files,
+`ozen bundle` puts the entry and everything it reaches, except `std` and the package
+`estimates`, into one file. Each module stays an inline `module` with its full name, and the
+header records the versions of `std` and `estimates` and the packages it came from. `ozen unbundle` writes the module files,
 manifests, and phrases back and never overwrites a file. With this manifest next to
 `soup.ozen`:
 
@@ -154,6 +154,7 @@ recipe tea {
 ```text
 bundle {
   std: "0.3.0"
+  estimates: "0.1.0"
   entry: soup
   from: kitchenBook "0.1.0"
 }

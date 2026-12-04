@@ -39,7 +39,7 @@ RF=refresh-start..HEAD
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
 OZ=build/core-gcc-release/ozen
 MIX=mixture-start..mixture-end
-DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
+DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 RD_RENDER='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
 
 fct_source() {
