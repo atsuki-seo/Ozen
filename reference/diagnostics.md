@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 133 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 135 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -796,6 +796,18 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> (<arg3>) cannot be written here; this position takes: <arg2>
+
+## TYP030 `peopleCount`
+
+- Category: TYP
+- Severity: error
+- Message: There are <arg1> diners, but the number of people is <arg2>
+
+## TYP031 `pickUnmatched`
+
+- Category: TYP
+- Severity: error
+- Message: The picks of diner <arg1> must name exactly one alternative of this choice
 
 ## TYP032 `durationMissing`
 
