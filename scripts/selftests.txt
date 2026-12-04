@@ -57,3 +57,4 @@ scripts/check-format-same.py scripts/test-check-format-same.sh
 scripts/check-golden-accounted.py scripts/test-check-golden-accounted.sh
 .githooks/pre-commit scripts/test-pre-commit.sh
 .githooks/pre-push scripts/test-pre-push.sh
+scripts/check-estimates-data.py scripts/test-check-estimates-data.sh
