@@ -1,0 +1,13 @@
+// args: debug ir --entry lunch
+recipe plainRice(servings: Count = 2) {
+  ingredients {
+    rice: 75 g per serving
+  }
+  let washed = wash(rice)
+}
+menu lunch(people: 3) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}

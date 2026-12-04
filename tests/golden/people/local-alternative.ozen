@@ -1,0 +1,17 @@
+// args: debug ir --entry lunch --options today
+recipe dicedTofu {
+  ingredients {
+    tofu: 200 g
+  }
+  let diced = cut(tofu, style: dice)
+}
+menu lunch(people: 2) {
+  let spare = make dicedTofu
+  let staple = choose perPerson from { spare, buy Naan 2 pcs }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}
+options today {
+  diners: [Diner { picks: [dicedTofu] }, Diner { picks: [Naan] }]
+}

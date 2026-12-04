@@ -1,0 +1,6 @@
+info ASM002 noPlating member-after-an-error.ozen:2:8-2:12 args=["bowl"]: no plating
+info ASM004 unlimitedEquipment member-after-an-error.ozen:2:8-2:12: unlimited equipment
+info ASM001 evenChoice member-after-an-error.ozen:8:16-8:62 args=["perPerson", "1"]: even choice
+error TYP015 type member-after-an-error.ozen:9:21-9:27 args=["Food", "Choice"]: type
+result error errors=1 warnings=0 infos=3
+exit 1

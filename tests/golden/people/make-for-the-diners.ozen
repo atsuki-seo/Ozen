@@ -1,0 +1,16 @@
+// args: debug ir --entry lunch --options today
+recipe plainRice(servings: Count = 2) {
+  ingredients {
+    rice: 75 g per serving
+  }
+  let washed = wash(rice)
+}
+menu lunch {
+  let rice = make plainRice
+  serve main {
+    plate perPerson on Donburi { rice }
+  }
+}
+options today {
+  diners: [Diner {}, Diner {}, Diner {}]
+}

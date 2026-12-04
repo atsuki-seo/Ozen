@@ -1,0 +1,10 @@
+schedule lunch level=2 cooks=1
+  0..180 (60) %2 wash by cook1 [sink#1]
+  180..240 (198) %3 plate perPerson by cook1 [bowls#1, bowls#2]
+  serve main at 240
+  total 240
+info ASM007 provisionalValue vessels-for-the-diners.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue vessels-for-the-diners.ozen:11:5-11:40 args=["plate"]: provisional value
+error KIT003 vesselShortage vessels-for-the-diners.ozen:11:5-11:40 args=["Donburi", "3", "2"]: vessel shortage
+result error errors=1 warnings=0 infos=2
+exit 1

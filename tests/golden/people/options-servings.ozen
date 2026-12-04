@@ -1,0 +1,11 @@
+// args: check --entry plain --options four
+menu plain {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+options four {
+  servings: 4
+  diners: [Diner {}, Diner {}, Diner {}]
+}

@@ -1,0 +1,8 @@
+ir lunch
+  %1 = buy Naan : Naan 2 pcs
+  wave 1
+  %2 = plate perPerson choice { %1: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment diner-without-picks.ozen:8:6-8:11: unlimited equipment
+error TYP031 pickUnmatched diner-without-picks.ozen:9:16-9:72 args=["1", "plainRice", "Naan"]: pick unmatched
+result error errors=1 warnings=0 infos=1
+exit 1

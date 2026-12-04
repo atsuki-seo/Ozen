@@ -1,0 +1,5 @@
+info ASM004 unlimitedEquipment plated-twice.ozen:8:6-8:11: unlimited equipment
+info ASM001 evenChoice plated-twice.ozen:9:16-9:72 args=["perPerson", "2"]: even choice
+error LIN001 doubleUse plated-twice.ozen:12:36-12:42 args=["staple"]: double use
+result error errors=1 warnings=0 infos=2
+exit 1

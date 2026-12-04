@@ -1,0 +1,10 @@
+// args: check --entry plainRice --options today
+recipe plainRice(servings: Count = 2) {
+  ingredients {
+    rice: 75 g per serving
+  }
+  let washed = wash(rice)
+}
+options today {
+  diners: [Diner {}, Diner {}, Diner {}]
+}

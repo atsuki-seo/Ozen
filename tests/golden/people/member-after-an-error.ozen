@@ -1,0 +1,11 @@
+// args: check --entry bowl
+recipe bowl {
+  ingredients {
+    lettuce: 50 g
+    rice: 150 g
+  }
+  let torn = toss(lettuce)
+  let staple = choose perPerson from { torn, buy Naan 2 pcs }
+  let tossed = toss(staple)
+  let washed = wash(rice)
+}
