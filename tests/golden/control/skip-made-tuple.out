@@ -1,11 +1,9 @@
-recipe reader
-  tofu : Tofu 200 g
 recipe halver
   egg : Egg 4 pcs
 recipe main
   rice : Rice 300 g
   %1 = make halver()
-info SCH002 kitchenDependent skip-made-tuple.ozen:15:11-15:32 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM009 notEvaluated skip-made-tuple.ozen:22:3-22:32 args=["kitchen.stove.burners"] via skip-made-tuple.ozen:29:16-29:27: not evaluated
 info SCH002 kitchenDependent skip-made-tuple.ozen:22:11-22:32 args=["kitchen.stove.burners"]: kitchen dependent
 info ASM002 noPlating skip-made-tuple.ozen:25:8-25:12 args=["main"]: no plating
 info ASM004 unlimitedEquipment skip-made-tuple.ozen:25:8-25:12: unlimited equipment

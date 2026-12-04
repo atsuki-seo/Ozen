@@ -4,7 +4,6 @@ error REC004 positionMissing position-nested-blocks.ozen:17:7-17:34 args=["cut"]
 warning LIN005 unusedValue position-nested-blocks.ozen:22:7-22:25 args=["rest(dashi, 1 min)", "Dashi"]: unused value
 error REC004 positionMissing position-nested-blocks.ozen:22:7-22:25 args=["rest"]: position missing
 error REC004 positionMissing position-nested-blocks.ozen:26:5-26:22 args=["rest"]: position missing
-error REC004 positionMissing position-nested-blocks.ozen:26:5-26:22 args=["rest"]: position missing
 error LIN001 doubleUse position-nested-blocks.ozen:26:10-26:14 args=["milk"]: double use
-result error errors=6 warnings=2 infos=0
+result error errors=5 warnings=2 infos=0
 exit 1

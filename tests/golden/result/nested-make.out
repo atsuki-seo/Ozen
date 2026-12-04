@@ -1,3 +1,3 @@
-error TYP019 outputMismatch nested-make.ozen:6:38-6:69 args=["inner", "Tomato<shape: cut(slice, 10 mm)>"]: output mismatch
+error TYP019 outputMismatch nested-make.ozen:6:38-6:69 args=["inner", "Tomato<shape: cut(slice, 10 mm)>"] via nested-make.ozen:3:14-3:36, nested-make.ozen:13:14-13:37: output mismatch
 result error errors=1 warnings=0 infos=0
 exit 1

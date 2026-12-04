@@ -12,11 +12,9 @@ info SCH002 kitchenDependent skip-places.ozen:12:13-12:30 args=["kitchen.has(Ove
 info ASM009 notEvaluated skip-places.ozen:17:3-17:47 args=["kitchen.pan.count"]: not evaluated
 info SCH002 kitchenDependent skip-places.ozen:17:29-17:46 args=["kitchen.pan.count"]: kitchen dependent
 info ASM009 notEvaluated skip-places.ozen:20:5-20:42 args=["kitchen.pan.count"]: not evaluated
-info ASM009 notEvaluated skip-places.ozen:20:5-20:42 args=["kitchen.pan.count"]: not evaluated
-info SCH002 kitchenDependent skip-places.ozen:20:24-20:41 args=["kitchen.pan.count"]: kitchen dependent
 info SCH002 kitchenDependent skip-places.ozen:20:24-20:41 args=["kitchen.pan.count"]: kitchen dependent
 info ASM009 notEvaluated skip-places.ozen:22:3-22:50 args=["kitchen.a.b"]: not evaluated
 info SCH002 kitchenDependent skip-places.ozen:22:25-22:36 args=["kitchen.a.b"]: kitchen dependent
 info SCH002 kitchenDependent skip-places.ozen:22:38-22:49 args=["kitchen.c.d"]: kitchen dependent
-result ok errors=0 warnings=0 infos=15
+result ok errors=0 warnings=0 infos=13
 exit 0
