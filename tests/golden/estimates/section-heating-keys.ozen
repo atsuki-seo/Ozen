@@ -1,4 +1,5 @@
 // args: check
+// args: check --estimates off
 ingredient Taro : Vegetable {
   axes: doneness
   estimates {

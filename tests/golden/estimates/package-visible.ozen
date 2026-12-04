@@ -1,0 +1,17 @@
+// args: check --estimates off
+// args: check
+type Texture {
+  firmness: Hardness = hard
+}
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+  estimates {
+    hardness: medium
+  }
+}
+recipe taroStew {
+  ingredients {
+    taro: Taro 300 g
+  }
+  let cooked = simmer(taro, 10 min)
+}

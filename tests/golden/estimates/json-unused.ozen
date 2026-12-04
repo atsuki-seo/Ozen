@@ -1,0 +1,8 @@
+// args: check --format json
+// args: check
+recipe plainRice {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}

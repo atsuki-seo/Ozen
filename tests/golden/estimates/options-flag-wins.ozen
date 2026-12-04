@@ -1,0 +1,14 @@
+// args: check --format json --options today --estimates on
+// args: check --format json --options other --estimates off
+options today {
+  estimates: off
+}
+options other {
+  estimates: on
+}
+recipe plainRice {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}

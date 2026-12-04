@@ -79,6 +79,23 @@ void test_api_options_merge(void) {
   CHECK(t.live == 0);
 }
 
+static const char estimates_off_text[] = "options today {\n"
+                                         "  estimates: off\n"
+                                         "}\n";
+
+void test_api_estimates_off(void) {
+  test_alloc t = {0};
+  recipe_config cfg = config(&t);
+  char *on = build(&cfg, nullptr, nullptr);
+  char *off = build(&cfg, nullptr, estimates_off_text);
+  CHECK(on != nullptr && strstr(on, "\"estimates\":{\"on\":true,") != nullptr);
+  CHECK(off != nullptr && strstr(off, "\"estimates\":{\"on\":false,") != nullptr);
+  CHECK(off != nullptr && strstr(off, "\"status\":\"ok\"") != nullptr);
+  recipe_free_string(&cfg, on);
+  recipe_free_string(&cfg, off);
+  CHECK(t.live == 0);
+}
+
 static const char lookup_text[] = "// kitchen ghost {\n"
                                   "phrases ja \"\"\"\n"
                                   "options ghost {\n"

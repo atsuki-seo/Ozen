@@ -1,3 +1,6 @@
 tests/cli/lr-debug-fields.sh	removed-syntax
 core/tests/unit/stdcheck/stdcheck_test.c	removed-syntax
 tests/props/bundle_roundtrip.py	input-changed
+tests/props/irprops.py	options-field
+core/tests/unit/test_api.c	options-field
+core/tests/unit/tests.def	options-field

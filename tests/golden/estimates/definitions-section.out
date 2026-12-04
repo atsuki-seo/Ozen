@@ -227,6 +227,7 @@
 {"kind":"type","name":"FreezerSpec","module":"std.prelude","file":2,"local":false,"supers":[{"text":"EquipmentSpec","name":"EquipmentSpec"}],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Kitchen","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"enum","name":"StrictMode","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["off","on"],"finer":[],"members":[],"annotations":[]},
+{"kind":"enum","name":"EstimatesMode","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["on","off"],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"DiagnosticName","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Diner","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Options","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
