@@ -11,6 +11,7 @@ failed=0
 
 cat > "$work/fake" <<'SH'
 #!/bin/sh
+[ "$2" = "--format" ] && { echo "{\"args\": \"$*\"}"; exit 0; }
 echo "args: $*"
 echo "cwd: $(basename "$PWD")"
 [ "$2" = "--entry" ] && echo "version 9.8.7"
@@ -76,6 +77,10 @@ printf 'args: check --estimates off\ncwd: pack\nexit 0\nargs: check\ncwd: pack\n
 expect runs "golden: 2 passed, 0 failed, 0 timed out" 0
 printf 'args: check --estimates on two.ozen\ncwd: runs\nexit 0\n' > "$g/runs/two.out"
 expect runs-all-compared "golden: 1 passed, 1 failed, 0 timed out" 1
+cases=$((cases + 1))
+"$here/run-golden.sh" "$work/fake" "$g" --std-version 9.8.7 --json "$work/json" --only runs/two > /dev/null 2>&1 || true
+grep -qF -- '--estimates on two.ozen' "$work/json/runs-two.result.json" 2>/dev/null \
+  || { echo "FAIL json-flags: the JSON run lacks --estimates" >&2; failed=$((failed + 1)); }
 
 echo "test-run-golden: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

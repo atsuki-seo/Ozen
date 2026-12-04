@@ -87,8 +87,8 @@ failed=0
 fresh() {
   rm -rf "$work/tests"
   mkdir -p "$work/tests/a" "$work/tests/pack/recipes"
-  printf '// args: debug schedule --entry dinner --cooks 2\nrecipe soup {}\n' > "$work/tests/a/soup.ozen"
-  printf 'check --format json --emit ir,signatures,definitions --entry dinner soup.ozen' > "$work/tests/a/soup.argv"
+  printf '// args: debug schedule --entry dinner --cooks 2 --estimates off\nrecipe soup {}\n' > "$work/tests/a/soup.ozen"
+  printf 'check --format json --emit ir,signatures,definitions --entry dinner --estimates off soup.ozen' > "$work/tests/a/soup.argv"
   gen > "$work/tests/a/soup.json"
   printf 'check --options today -k kitchen.ozen --level 2\n' > "$work/tests/pack/args"
   printf 'pack\n' > "$work/tests/pack/expected.out"

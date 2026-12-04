@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 FOOD_KINDS = ("ingredient", "trait", "alias")
-PASSED_FLAGS = ("--kitchen", "-k", "--options", "--entry")
+PASSED_FLAGS = ("--kitchen", "-k", "--options", "--entry", "--estimates")
 
 
 def entries(dirs):

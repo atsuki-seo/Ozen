@@ -71,7 +71,7 @@ fresh() {
   g=$work/tests/golden
   printf '// args: check --emit ir --strict\nrecipe a {}\n' > "$g/one.ozen"
   printf 'tjs TYP015 one.ozen:2:1-2:9 ["Food", "Value"]\ntjs NAM001 one.ozen:3:1-3:4 ["x"]\n' | python3 -B "$work/gen.py" "$g" one
-  printf '// args: debug schedule --kitchen home --no-spans -c 2 --lang en --options today\nrecipe b {}\n' > "$g/two.ozen"
+  printf '// args: debug schedule --kitchen home --no-spans -c 2 --lang en --options today --estimates off\nrecipe b {}\n' > "$g/two.ozen"
   printf 'tjs KIT001 two.ozen:4:2-4:8 ["cook", "a: b, [c]"]\n' | python3 -B "$work/gen.py" "$g" two
   printf 'check --record --fail-alloc-at 3 -s 4 --format json\n' > "$g/pack/args"
   printf 'package\n' > "$g/pack/expected.out"
@@ -107,7 +107,7 @@ fresh
 expect same "$ok" 0 -
 cases=$((cases + 1))
 if ! grep -qxF 'check --emit ir --strict one.ozen --format sarif' "$g/calls.log" \
-  || ! grep -qxF 'check --kitchen home -c 2 --options today two.ozen --format json' "$g/calls.log" \
+  || ! grep -qxF 'check --kitchen home -c 2 --options today --estimates off two.ozen --format json' "$g/calls.log" \
   || ! grep -qxF 'check --record -s 4 --format text' "$g/pack/calls.log" \
   || ! grep -qxF 'check --kitchen home --cooks 2 --entry dinner --cleanup afterMeal --format json' "$s/calls.log" \
   || ! grep -qE '^bundle dinner -o .*/out\.ozen$' "$s/calls.log" \

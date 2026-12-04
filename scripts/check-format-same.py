@@ -14,9 +14,9 @@ import tempfile
 VALUED = {"--entry", "--kitchen", "-k", "--options", "--allow", "--deny", "--warn", "-s", "--servings", "-c",
           "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--max-depth", "--max-input-bytes", "--max-nodes",
           "--max-steps", "--fail-alloc-at", "--emit", "--format", "-o", "--output", "--kind", "--lang", "--dialect",
-          "--stage"}
+          "--stage", "--estimates"}
 CHOOSING = {"--entry", "--kitchen", "-k", "--options", "--record", "--allow", "--deny", "--warn", "-s",
-            "--servings", "-c", "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--strict"}
+            "--servings", "-c", "--cooks", "-t", "--serve-at", "--cleanup", "--prefer", "--strict", "--estimates"}
 # An allocation count differs between the formats, so a failing allocation is not compared.
 DROPPED = {"--format", "-o", "--output", "--fail-alloc-at"}
 HEAD = re.compile(r"^(?:error|warning|info) (\S+) \S+ (\S+:\d+:\d+-\d+:\d+)")

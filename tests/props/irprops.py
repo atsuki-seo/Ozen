@@ -3,7 +3,7 @@ import os
 import re
 import subprocess
 
-FLAG_WITH_VALUE = {"--kitchen", "--options", "--entry"}
+FLAG_WITH_VALUE = {"--kitchen", "--options", "--entry", "--estimates"}
 
 
 def root_dir():

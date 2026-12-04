@@ -85,7 +85,7 @@ run_entry() {
     flags=()
     for ((k = 0; k < ${#args[@]}; k++)); do
       case "${args[$k]}" in
-        --kitchen|--options|--entry) flags+=("${args[$k]}" "${args[$((k + 1))]}"); k=$((k + 1)) ;;
+        --kitchen|--options|--entry|--estimates) flags+=("${args[$k]}" "${args[$((k + 1))]}"); k=$((k + 1)) ;;
       esac
     done
     name=$(printf '%s' "$rel" | sed 's#/#-#g')
