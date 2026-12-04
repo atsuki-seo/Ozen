@@ -1041,6 +1041,39 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Mutation check: `G-ES-DOCS` — S1505, `estimates/README.md` left out of `$DOCS`: the check `DOCS` failed. Restored: pass
   - Mutation check: `cli/lr-debug-fields`, `G-ES-FIELDS` — S1507, the count 63 kept: the CLI test failed (`number of fields: got '64', want '63'`) and `G-ES-FIELDS` failed its check `field count`. Restored: pass
 
+- P1-2 (2026-12-05): commits `d0e2203` to `9b1c109`; the tests, red, are `50d63e1`.
+  - The question of P1-2: no code is registered to the stage yet, so every golden and sample run gives the same output with the estimates on and off (`layer: 1206 inputs, 0 differ`), and no diagnostic outside the list of §0 can differ yet. The list is confirmed again in P1-3, when `ASM010` moves into the stage; a code outside it that differs then is reported to the user before the list grows.
+  - Choices that the plan leaves open: the flag goes into the settings, as `--strict` does, so it replaces the field without raising the level, and `ozen debug options` prints it in the block of the condition flags. The version of the package is read right after parsing, before a syntax error stops the load, so the JSON field always carries it. `scripts/run-golden.sh` runs each leading `// args:` line of a golden (each line of a folder's `args`), so that one golden compares the estimates on and off; the JSON and SARIF runs use the first line. `scripts/check-estimates-layer.py` removes every diagnostic of the schedule from a run that reports an `ASM010`, and takes the exit status with the estimates off from the output it expects (an `EST` diagnostic raised to an error by `--deny` no longer counts, S1405). The hook of the stage after each dish is left to P1-3, where it first does something.
+  - Reasons that D212 does not name: the SARIF outputs are listed with `schema-version`, since the run property follows the schema; `api/types-json.out` and `bounds/types-json-exclusive.out` with `options-field`. `tests/props/irprops.py`, `core/tests/unit/test_api.c` and `core/tests/unit/tests.def` are listed in `tests/es/changed-tests.txt` with `options-field`. The fixture of `scripts/test-check-record-origins.sh` moves to schema version 3 with the field `estimates`, as `1787fc6` did for version 2.
+  - Waiting for P1-3: `G-ES-SCHEMA`'s check of the origin `estimate`; `G-ES-API`'s second input of `bindings/inputs.txt` (`until-estimated.ozen`, 1 of 2 listed) and the part of `api_estimates_off` that expects `SCH012` and no `ASM010` (P1-2 checks `on` in the JSON with and without the options text); `G-ES-GOLDEN`'s count of the goldens of §5.2 and `G-ES-PHRASES`' three phrases of the codes.
+  - Goals: `G-ES-LAYER` (`layer: 1206 inputs, 0 differ`, `ir-base: 1160 same, 0 differ, 46 changed inputs`, the self-test 22 cases, 0 failed), `G-ES-FORMATS`, `G-ES-TOOLS`, `G-ES-ACCOUNTED` (63 changed outputs, 63 listed), `G-ES-SCOPE`, `G-API-SCHEMA`, `G-API-SARIF`, `G-API-FORMATS`, `G-REND-TESTS` (89 tests), `G-CORE-LANG-ITEMS`, `G-DOCS-REFERENCE`, `G-DOCS-EXAMPLES`, `G-REPO-SELFTESTS` and the lint goals pass; `G-ES-PACKAGE` now passes all six checks. `G-CORE-GOLDEN --local`: 1180 passed for `core-gcc-release`. `G-CLI-TESTS --local`: 53 cases, 1 failed, `init-rebuild`, which runs CMake. The unit tests, built by hand (CMake and ctest are missing): 26 pass, and with `-fsanitize=address,undefined` all pass but `arena_poison_detects`, which CMake marks `WILL_FAIL` under the sanitizers.
+  - Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-CORE-GOLDEN` | `run-golden.sh` runs each args line of a golden and prints each run's exit status | `d0e2203` | goldens that compare the estimates on and off; a golden with one args line gives the same output |
+    | `G-API-FORMATS`, `G-API-IR-INVARIANT`, `G-CORE-PROPS` | `check-format-same.py`, `check-ir-invariant.py` and `irprops.py` know `--estimates` as a flag with a value | `4eae418` | S1468 |
+    | `G-REPO-SELFTESTS` | `selftests.txt` lists `check-estimates-layer.py`; the fixture of `test-check-record-origins.sh` is at schema version 3 | `8a7efb7`, `dbbc7c1` | S1403, S1459 |
+
+  - Tests that pass when added: none. Each added golden, CLI test and renderer test failed against the code of `50d63e1`, built by hand (`check-red-first.sh` builds with CMake).
+  - `scripts/check-red-first.sh` runs a CLI test with `scripts/run-cli-tests.sh OZEN DIR --only NAME`, but the runner takes only two arguments and exits 2 with its usage, so `G-REPO-RED-FIRST` counts every CLI test as red. The four CLI tests of P1-2 were run directly against a build of `50d63e1`: each failed. The defect is older than this plan and is reported to the user, not fixed here.
+  - Mutation check: `G-ES-LAYER` — S1403, `TYP014` dropped in `ozni_diag_add` when the estimates are off: `layer: 1206 inputs, 5 differ`, each `missing with the estimates off: error TYP014`. Restored: pass
+  - Mutation check: `cgolden/estimates/package-visible` — S1412, the package embedded only when on: golden: 0 passed, 1 failed (`NAM001 undefined ["Hardness"]` with the estimates off). Restored: pass
+  - Mutation check: `cgolden/estimates/json-off`, `G-ES-SCHEMA` — S1458, the field written only when on: the golden failed (no field `estimates`) and `G-ES-SCHEMA` failed its check `schema goals`. Restored: pass
+  - Mutation check: `G-ES-SCHEMA` — S1459, `const: 2` kept in the schema: the checks `schema goals` and `schema version and required estimates` failed. Restored: pass
+  - Mutation check: `cgolden/estimates/sarif` — S1460, the object written only into JSON: golden: 0 passed, 1 failed (no `properties` in the run). Restored: pass
+  - Mutation check: `cli/es-flag-values` — S1461, on only when the flag says `on`: `no flag: got 'false', want 'true'`. Restored: pass
+  - Mutation check: `cli/es-flag-commands` — S1462, the flag honoured only in `check`: `build: got 'true', want 'false'`. Restored: pass
+  - Mutation check: `cgolden/estimates/options-flag-wins` — S1463, the field read over the flag: golden: 0 passed, 1 failed (each run followed the field instead of the flag). Restored: pass
+  - Mutation check: `cgolden/estimates/options-field-type` — S1464, the field typed `DiagnosticName?`, which takes any name (`std` has no string type): golden: 0 passed, 1 failed (`TYP015 type` in place of `TYP013 axisValue ["EstimatesMode", "maybe"]`). Restored: pass
+  - Mutation check: `cli/es-flag-values` — S1465, any value of the flag taken as on: `status of --estimates perhaps: got '0', want '2'`. Restored: pass
+  - Mutation check: `cli/es-debug-options` — S1466, the field left out of `debug options`: the block was printed without `estimates: off`. Restored: pass
+  - Mutation check: `cli/es-usage` — S1467, the flag left out of the usage text: `usage lacks --estimates on|off`. Restored: pass
+  - Mutation check: `G-ES-TOOLS` — S1468, `--estimates` left out of `VALUED`: `G-REPO-SELFTESTS` failed (`test-check-format-same.sh`, 13 cases, 1 failed, and `test-check-estimates-layer.sh`). Restored: pass
+  - Mutation check: `rtest/settings-form-estimates` — S1494, `field-estimates` left out of `ja.ftl`: the renderer test failed (`# fail 1`). Restored: pass
+  - Mutation check: `G-ES-API` (`api_estimates_off`) — S1497, the options field not read: `CHECK failed: off != nullptr && strstr(off, "\"estimates\":{\"on\":false,") != nullptr`. Restored: pass
+  - Mutation check: `G-ES-API` — S1498, `options-off` left out of `bindings/inputs.txt`: the check `bindings inputs` counted 0 (1 is listed until P1-3 adds `until-estimated`). Restored: pass
+
 ---
 
 ## 10. Risks
