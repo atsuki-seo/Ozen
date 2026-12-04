@@ -1,0 +1,4 @@
+error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: uneven addition
+estimates version=0.1.0 sources=unsourced
+result error errors=1 warnings=0 infos=0
+exit 1

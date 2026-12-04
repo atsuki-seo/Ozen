@@ -1,0 +1,12 @@
+// args: check
+recipe nimono {
+  ingredients {
+    cabbage: 200 g
+    carrot: 1 pcs
+    water: 400 ml
+  }
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let first = simmer([leaves, water], 5 min)
+  let second = simmer([first, carrots], 10 min)
+}

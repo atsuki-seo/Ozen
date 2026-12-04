@@ -1,0 +1,14 @@
+// args: check --options careful
+options careful {
+  deny: ["unevenAddition"]
+}
+recipe nimono {
+  ingredients {
+    cabbage: 200 g
+    carrot: 1 pcs
+  }
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let first = simmer(leaves, 5 min)
+  let second = simmer([first, carrots], 10 min)
+}

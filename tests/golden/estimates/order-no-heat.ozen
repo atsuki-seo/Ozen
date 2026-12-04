@@ -1,0 +1,11 @@
+// args: check
+recipe slaw {
+  ingredients {
+    cabbage: 200 g
+    carrot: 1 pcs
+  }
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let cookedCabbage = simmer(leaves, 5 min)
+  let mixed = mix([cookedCabbage, carrots])
+}

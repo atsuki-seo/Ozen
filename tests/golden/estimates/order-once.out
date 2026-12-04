@@ -1,0 +1,4 @@
+warning EST001 unevenAddition order-once.ozen:15:13-15:76 args=["Cabbage", "Carrot"]: uneven addition
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=1 infos=0
+exit 0

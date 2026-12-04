@@ -1,0 +1,16 @@
+// args: check
+recipe nimono {
+  ingredients {
+    cabbage: 200 g
+    onion: 1 pcs
+    carrot: 1 pcs
+    potato: 1 pcs
+  }
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let onions = onion |> peel |> cut(dice, 10 mm)
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let potatoes = potato |> peel |> cut(roughChop, 30 mm)
+  let cookedCabbage = simmer(leaves, 5 min)
+  let cookedOnion = simmer(onions, 5 min)
+  let all = simmer([cookedCabbage, cookedOnion, carrots, potatoes], 10 min)
+}
