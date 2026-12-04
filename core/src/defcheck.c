@@ -636,7 +636,7 @@ static bool dimension_of(checker *k, ozni_str path, bool units, dimension *out, 
   return true;
 }
 
-static ozni_str dimension_text(const dimension *d, ozni_buf *b) {
+static ozni_str dimension_text(checker *k, const dimension *d, ozni_buf *b) {
   for (int pass = 0; pass < 2; pass++) {
     for (uint32_t i = 0; i < d->n; i++) {
       if (pass == 0 ? d->power[i] > 0 : d->power[i] < 0) {
@@ -644,6 +644,9 @@ static ozni_str dimension_text(const dimension *d, ozni_buf *b) {
         ozni_buf_put(b, d->name[i].p, d->name[i].len);
       }
     }
+  }
+  if (b->failed) {
+    k->pr->c->oom = true;
   }
   return b->len > 0 && !b->failed ? (ozni_str){b->p, (uint32_t)b->len} : word("Dimensionless");
 }
@@ -670,7 +673,7 @@ static void quantity(checker *k, const char *type, ozni_index value, bool comput
     }
   } else if (dimension_of(k, word(type), false, &want, &bad) && !dimension_same(&found, &want)) {
     ozni_buf b = {.a = k->pr->c->allocator};
-    ozni_str args[2] = {dimension_text(&found, &b), word(type)};
+    ozni_str args[2] = {dimension_text(k, &found, &b), word(type)};
     report(k, OZNI_D_TYP_dimension, v, args, 2);
     ozni_buf_discard(&b);
   }
