@@ -1469,6 +1469,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 
 ---
 - Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RF-PLAN-TESTS` runs in the CI job `linux`. `G-RF-EQUIVALENCE` and `G-RF-SAMPLES-SAME` compare fixed tags, so they run only in the CI job `gate`, which is started by hand.
+- Retired goals (2026-12-04, after this plan; the roadmap's §9 has the whole change): 20 goals are removed from `scripts/goals.sh` in `04d6702`; to run one again, check out `04d6702^`. Their lasting rules moved: `G-RF-LIMIT-PAIRS` to `G-CORE-LIMIT-PAIRS`; `G-RF-SAMPLES-UNUSED` to `G-SAMPLE-UNUSED`; `G-RF-STD-PREHEAT` to `G-STD-PREHEAT`. Removed without a successor, because they check this plan's text, a fixed tag range, or that a change of this plan is present, which the golden tests and the standing goals cover: `G-RF-AUDIT`, `G-RF-CI-NO-PROTO`, `G-RF-CLAUDEMD`, `G-RF-CONCEPT-PARENS`, `G-RF-COVERAGE`, `G-RF-DECISIONS`, `G-RF-FUZZ-DICT`, `G-RF-NO-PROTO-GOALS`, `G-RF-PATHS`, `G-RF-PROTO-GONE`, `G-RF-README-EXAMPLE`, `G-RF-README-NO-PROTO`, `G-RF-README-PIPE`, `G-RF-SAMPLES-EXPECT`, `G-RF-SAMPLES-PIPE`, `G-RF-TAGS`, `G-RF-TYPEARGS-STABLE`. The other `G-RF-*` goals stay while `plans/ozen-language-restructure.md` names them.
 
 ## 10. Risks
 

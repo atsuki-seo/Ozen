@@ -3721,6 +3721,11 @@ Others:
   - A self-test whose line in `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job (`scripts/check-selftests.sh --job JOB`), and `G-REPO-SELFTESTS` checks that the job runs it.
   - A push to `main` runs only the `linux` job. `fuzz`, `wasm`, `ios`, `android` and `gate` run when CI is started by hand (`gh workflow run ci.yml`), at phase gates and before releases; `G-PLAT-IOS`, `G-PLAT-ANDROID`, `G-PLAT-CI` and `G-REPO-TOOLS-CI` read the newest run in which their jobs succeeded.
   - `emcc` is pinned for CI only (`toolchain.txt`), and the browser checks stop waiting as soon as Chrome is missing or has exited.
+- Lint goals and retired plan goals (2026-12-04, after this plan): every plan added its goals to `scripts/goals.sh` and none removed them, so 260 goals ran although 230 of them belonged to finished plans, and about 60 of those only compare fixed tags. The goals now have three kinds:
+  - Lint goals, listed in `scripts/lint.txt`, read only tracked files and need nothing but git, bash and python3 with its standard library (20 goals, about 4 s). The pre-commit hook in `.githooks/` runs `scripts/goals.sh --lint` and prints only the failing checks, and the `linux` job runs it on every push. `scripts/test-pre-commit.sh` and `scripts/test-pre-push.sh` are self-tests of the hooks.
+  - Standing goals are the tests of the product and the rules of the repository. The lasting rules of finished plans moved into them: `G-DOCS-STRUCTURE`, `G-DOCS-LINKS`, `G-DOCS-ENGLISH`, `G-DOCS-EMPTY-PARENS`, `G-REPO-NO-THIRD-PARTY`, `G-REPO-AGENT-SETTINGS`, `G-REPO-SETUP`, `G-REPO-WORKFLOWS`, `G-STD-PREHEAT`, `G-SAMPLE-UNUSED` and `G-CORE-LIMIT-PAIRS`.
+  - Plan goals belong to a plan in progress. When the plan ends, its §9 records the result, its lasting rules move to lint or standing goals, and the rest are removed. `04d6702` removed the 87 goals of finished plans that `plans/ozen-language-restructure.md` does not name; each of those plans lists them in its §9. The goals of finished plans that it names stay until it ends.
+  - Every CI job runs when a plan's end tag (`*-end`) or a release tag (`v*`) is pushed; a phase gate inside a plan still starts them by hand.
 
 ## 10. Risks
 

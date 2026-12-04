@@ -1440,6 +1440,7 @@ Claude covers the machine-checked goals. The user checks these:
 
 ---
 - Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RC-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, which still runs every self-test.
+- Retired goals (2026-12-04, after this plan; the roadmap's §9 has the whole change): 7 goals are removed from `scripts/goals.sh` in `04d6702`; to run one again, check out `04d6702^`. Their lasting rules moved: `G-RC-NO-THIRD-PARTY` to `G-REPO-NO-THIRD-PARTY`. Removed without a successor, because they check this plan's text, a fixed tag range, or that a change of this plan is present, which the golden tests and the standing goals cover: `G-RC-AUDIT`, `G-RC-COVERAGE`, `G-RC-DECISIONS`, `G-RC-GRAMMAR`, `G-RC-RANGES`, `G-RC-REND`. The other `G-RC-*` goals stay while `plans/ozen-language-restructure.md` names them.
 
 ## 10. Risks
 

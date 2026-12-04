@@ -1275,6 +1275,7 @@ Claude covers the machine-checked goals. The user checks these:
 
 ---
 - Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-DS-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, and its `grep` accepts a CI job between the script and its test (`scripts/bump-version.sh @gate ...`, `scripts/make-release.sh @wasm ...`). `G-DS-INIT` (linux), `G-DS-VERSION` (gate) and `G-DS-RELEASE-LOCAL` (wasm) run in CI, and `G-DS-TOOLCHAIN` reads `G-REPO-TOOLS` from CI.
+- Retired goals (2026-12-04, after this plan; the roadmap's §9 has the whole change): 15 goals are removed from `scripts/goals.sh` in `04d6702`; to run one again, check out `04d6702^`. Their lasting rules moved: `G-DS-AGENT-FILES` to `G-REPO-AGENT-SETTINGS` (the noreply address in the agent files and the allow list); `G-DS-CI-AGENTS` to `G-REPO-WORKFLOWS`; `G-DS-HOOK` to `G-REPO-SETUP` (the hooks are executable; scripts/test-pre-push.sh is now a self-test); `G-DS-RELEASE-WORKFLOW` to `G-REPO-WORKFLOWS`; `G-DS-SETUP` to `G-REPO-SETUP` (no install commands; scripts/test-setup.sh stays a self-test). Removed without a successor, because they check this plan's text, a fixed tag range, or that a change of this plan is present, which the golden tests and the standing goals cover: `G-DS-AUDIT`, `G-DS-CI-AGENTS-RUN`, `G-DS-COVERAGE`, `G-DS-DECISIONS`, `G-DS-ENTRY-DOCS`, `G-DS-JA-PLANS`, `G-DS-NOREPLY`, `G-DS-OWN-LABELS`, `G-DS-SCOPE`, `G-DS-TRANSLATION`. The other `G-DS-*` goals stay while `plans/ozen-language-restructure.md` names them.
 
 ## 10. Risks
 

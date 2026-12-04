@@ -1957,6 +1957,7 @@ Claude は機械的なゴールまでを担当する。以下はユーザーが�
 
 ---
 - Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-FB-REVIEW-SAME` and `G-FB-SAMPLES-SAME` compare fixed tags, so they run only in the CI job `gate`, which is started by hand.
+- Retired goals (2026-12-04, after this plan; the roadmap's §9 has the whole change): 11 goals are removed from `scripts/goals.sh` in `04d6702`; to run one again, check out `04d6702^`. Removed without a successor, because they check this plan's text, a fixed tag range, or that a change of this plan is present, which the golden tests and the standing goals cover: `G-FB-AUDIT`, `G-FB-CLAUDEMD`, `G-FB-DIAG`, `G-FB-FCT`, `G-FB-GOLDEN-CHANGED`, `G-FB-PHRASES`, `G-FB-REVIEW-FILES`, `G-FB-REVIEW-TARGETS`, `G-FB-SAMPLES-SUBJECT`, `G-FB-SCHEMA`, `G-FB-SYNTAX`. The other `G-FB-*` goals stay while `plans/ozen-language-restructure.md` names them.
 
 ## 10. リスク
 

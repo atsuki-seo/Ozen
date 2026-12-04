@@ -872,6 +872,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 
 ---
 - Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RD-BUILD-RUN` runs in the CI job `linux`.
+- Retired goals (2026-12-04, after this plan; the roadmap's §9 has the whole change): 24 goals are removed from `scripts/goals.sh` in `04d6702`; to run one again, check out `04d6702^`. Their lasting rules moved: `G-RD-BUILD` to `G-DOCS-STRUCTURE`; `G-RD-CI-JOBS` to `G-DOCS-STRUCTURE`; `G-RD-DOC-LINKS` to `G-DOCS-STRUCTURE`; `G-RD-DOC-TITLES` to `G-DOCS-STRUCTURE`; `G-RD-ENGLISH` to `G-DOCS-ENGLISH`; `G-RD-HEADINGS` to `G-DOCS-STRUCTURE`; `G-RD-LICENSE` to `G-DOCS-STRUCTURE` (the license links only; the README at readme-start is no longer compared); `G-RD-LINKS` to `G-DOCS-LINKS`; `G-RD-NO-EMPTY-PARENS` to `G-DOCS-EMPTY-PARENS`; `G-RD-NO-PLAN-LINKS` to `G-DOCS-STRUCTURE`; `G-RD-NOTICE` to `G-DOCS-STRUCTURE`. Removed without a successor, because they check this plan's text, a fixed tag range, or that a change of this plan is present, which the golden tests and the standing goals cover: `G-RD-ADD-ONLY`, `G-RD-AUDIT`, `G-RD-CLAUDEMD`, `G-RD-COVERAGE`, `G-RD-DECISIONS`, `G-RD-GFM`, `G-RD-GH-READMES`, `G-RD-INTRO`, `G-RD-NO-MOVED`, `G-RD-NO-OZENDATE`, `G-RD-PIPE-ALL`, `G-RD-SCOPE`, `G-RD-TERMS`. The other `G-RD-*` goals stay while `plans/ozen-language-restructure.md` names them.
 
 ## 10. Risks
 
