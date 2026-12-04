@@ -1,4 +1,4 @@
 warning SCH012 durationUnknown time-unknown-off.ozen:8:15-8:56 args=["fry"]: duration unknown
-error TYP022 untilTime time-unknown-off.ozen:10:70-10:86 args=["simmer", "doneness >= done"]: until time
-result error errors=1 warnings=1 infos=0
-exit 1
+warning SCH012 durationUnknown time-unknown-off.ozen:10:15-10:87 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0

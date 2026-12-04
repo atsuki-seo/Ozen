@@ -30,7 +30,7 @@ record onions checks=on
   argument %8 time unstated
   argument %8 heat stated
   argument %8 until stated
-  duration %8 definition
+  duration %8 unstated
   step %10 peel stated
   duration %10 definition
   step %11 cut stated
@@ -56,10 +56,11 @@ error REC004 positionMissing origin-duration.ozen:6:5-6:23 args=["third"]: posit
 error REC004 positionMissing origin-duration.ozen:7:5-7:16 args=["pork"]: position missing
 error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: position missing
 error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: position missing
+warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: position missing
 warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: position missing
 warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: position missing
-result error errors=11 warnings=2 infos=0
+result error errors=11 warnings=3 infos=0
 exit 1

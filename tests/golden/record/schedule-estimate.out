@@ -1,13 +1,8 @@
-schedule friedOnion level=0
-  0..120 (60) %2 peel
-  120..300 (180) %3 cut
-  300..1020 (600) %4 fry
-  total 1020
 error REC004 positionMissing schedule-estimate.ozen:2:8-2:18 args=["servings"]: position missing
 error REC005 sourceMissing schedule-estimate.ozen:2:8-2:18 args=["friedOnion"]: source missing
-info SCH009 criticalPath schedule-estimate.ozen:2:8-2:18 args=["1020 s"]: critical path
 error REC004 positionMissing schedule-estimate.ozen:3:17-3:29 args=["onion"]: position missing
 error REC004 positionMissing schedule-estimate.ozen:4:3-4:51 args=["peel"]: position missing
 error REC004 positionMissing schedule-estimate.ozen:5:3-5:65 args=["fry"]: position missing
-result error errors=5 warnings=0 infos=1
+warning SCH012 durationUnknown schedule-estimate.ozen:5:15-5:65 args=["fry"]: duration unknown
+result error errors=5 warnings=1 infos=0
 exit 1

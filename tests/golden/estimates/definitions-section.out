@@ -400,6 +400,7 @@
 {"code":"TYP031","name":"pickUnmatched"},
 {"code":"TYP032","name":"durationMissing"},
 {"code":"KIT005","name":"vesselMissing"},
-{"code":"ASM009","name":"notEvaluated"}
+{"code":"ASM009","name":"notEvaluated"},
+{"code":"ASM010","name":"estimatedDuration"}
 ]}
 exit 0

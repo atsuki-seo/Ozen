@@ -2,5 +2,7 @@ ir onionSoup
   %1 = in onion : Onion 1 pcs
   %2 = op simmer %1 heat=low until=doneness >= done : Onion -> Onion<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 120..240 s]
 info NAM006 localOverride extend-override.ozen:2:1-12:2 args=["Onion", "estimates.ingredients"]: local override
-result ok errors=0 warnings=0 infos=1
+info ASM010 estimatedDuration extend-override.ozen:17:16-17:54 args=["simmer", "120..240 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=0 infos=2
 exit 0

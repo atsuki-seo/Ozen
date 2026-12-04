@@ -1,5 +1,7 @@
 schedule dish level=1 cooks=1
   0..180 (120) %2 toast by cook1
   total 180
-result ok errors=0 warnings=0 infos=0
+info ASM010 estimatedDuration takes-until.ozen:20:17-20:54 args=["toast", "120..180 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=0 infos=1
 exit 0

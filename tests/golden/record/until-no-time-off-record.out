@@ -28,7 +28,7 @@ record stewedPork checks=off
   duration %7 unstated
   step %9 mix stated
   duration %9 definition
-error TYP022 untilTime until-no-time-off-record.ozen:8:49-8:65 args=["simmer", "doneness >= done"]: until time
-error TYP022 untilTime until-no-time-off-record.ozen:9:79-9:90 args=["fry", "translucent"]: until time
-result error errors=2 warnings=0 infos=0
-exit 1
+warning SCH012 durationUnknown until-no-time-off-record.ozen:8:16-8:66 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown until-no-time-off-record.ozen:9:17-9:91 args=["fry"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0

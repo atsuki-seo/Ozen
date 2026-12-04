@@ -25,7 +25,7 @@ record sweetOmelet checks=off
   argument %11 time unstated at step:3..4
   argument %11 heat statedVague at step:3..4
   argument %11 until stated at step:3..4
-  duration %11 definition
+  duration %11 estimate
   coverage heading 1 referred refs=1
   coverage ingredient 1 referred refs=1
   coverage ingredient 2 referred refs=1
@@ -36,5 +36,7 @@ record sweetOmelet checks=off
   coverage step 4 referred refs=1
   coverage note 1 notRecorded refs=0 advice reason="serving suggestion"
 warning TYP003 vagueAmount origins-off.ozen:14:16-14:28 args=["salt"]: vague amount
-result ok errors=0 warnings=1 infos=0
+info ASM010 estimatedDuration origins-off.ozen:21:15-21:90 args=["fry", "120..240 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional
+result ok errors=0 warnings=1 infos=1
 exit 0

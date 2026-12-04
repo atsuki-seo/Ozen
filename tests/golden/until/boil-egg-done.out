@@ -1,5 +1,7 @@
 ir boiledEgg
   %1 = in egg : Egg 1 pcs
   %2 = op boil %1 until=doneness >= done : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600..720 s]
-result ok errors=0 warnings=0 infos=0
+info ASM010 estimatedDuration boil-egg-done.ozen:4:16-4:52 args=["boil", "600..720 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional
+result ok errors=0 warnings=0 infos=1
 exit 0
