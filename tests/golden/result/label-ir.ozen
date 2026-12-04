@@ -1,0 +1,22 @@
+// args: debug ir --entry dinner
+recipe tomatoSalad {
+  ingredients {
+    tomato: 2 pcs
+  }
+  let diced = cut(tomato, style: dice)
+}
+recipe misoSoup(servings: Count = 2) {
+  ingredients {
+    dashi: 150 ml * servings
+  }
+  let soup = boil(dashi, 5 min)
+}
+menu dinner {
+  let salad = make tomatoSalad
+  let soup = make misoSoup(servings: 4)
+  let leaves = buy Lettuce 50 g
+  serve main {
+    plate perPerson on SoupBowl { soup }
+    plate shared on Bowl { salad, leaves }
+  }
+}

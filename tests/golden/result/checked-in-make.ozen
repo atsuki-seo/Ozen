@@ -1,0 +1,25 @@
+// args: check
+recipe slicedOnion(size: Length = 3 mm) -> Onion<shape: cut(slice, 3 mm)> {
+  ingredients {
+    onion: 1 pcs
+  }
+  let sliced = cut(peel(onion), slice, size)
+}
+recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<shape: cut(slice, 3 mm)>> {
+  ingredients {
+    onion: 1 pcs
+    water: 100 ml
+  }
+  let soaked = mix([cut(peel(onion), slice, size), water])
+}
+menu lunch {
+  let sliced = make slicedOnion
+  let soaked = make onionWater(size: 3 mm)
+  combine([sliced, soaked])
+}
+menu dinner {
+  make slicedOnion(size: 10 mm)
+}
+menu supper {
+  make onionWater(size: 10 mm)
+}

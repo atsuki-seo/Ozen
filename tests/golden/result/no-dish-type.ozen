@@ -1,0 +1,20 @@
+// args: debug ir --entry dinner
+recipe tomatoSalad {
+  ingredients {
+    tomato: 2 pcs
+  }
+  let diced = cut(tomato, style: dice)
+}
+recipe grilledBeef {
+  ingredients {
+    beef: Beef 200 g
+  }
+  let grilled = fry(beef, 5 min)
+}
+menu dinner {
+  let salad = make tomatoSalad
+  let tossed = toss(salad)
+  let beef = make grilledBeef
+  let seasoned = season(beef, buy Salt 1 g)
+  combine([tossed, seasoned])
+}

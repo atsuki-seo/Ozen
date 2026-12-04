@@ -1,0 +1,4 @@
+error TYP019 outputMismatch checked-in-make.ozen:2:44-2:74 args=["slicedOnion", "Onion<shape: cut(slice, 10 mm)>"]: output mismatch
+error TYP026 containsMismatch checked-in-make.ozen:8:51-8:90 args=["onionWater", "contains Onion<shape: cut(slice, 3 mm)>", "Mixture<contains Onion<shape: cut(slice, 10 mm)>, contains Water>"]: contains mismatch
+result error errors=2 warnings=0 infos=0
+exit 1

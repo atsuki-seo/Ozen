@@ -1,0 +1,5 @@
+error TYP019 outputMismatch shape.ozen:12:25-12:50 args=["tupleDeclared", "Buri<shape: cut(slice, 3 mm)>"]: output mismatch
+error TYP019 outputMismatch shape.ozen:18:26-18:36 args=["singleDeclared", "(Buri<back>, Buri<belly>)"]: output mismatch
+error TYP019 outputMismatch shape.ozen:24:23-24:33 args=["nothingMade", ""]: output mismatch
+result error errors=3 warnings=0 infos=0
+exit 1

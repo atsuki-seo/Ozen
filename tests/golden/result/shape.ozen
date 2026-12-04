@@ -1,0 +1,30 @@
+// args: check
+action halve(x: Food) -> (x<back>, x<belly>) {
+  uses hands, Knife
+  takes 2 min
+}
+recipe twoParts -> (Buri<back>, Buri<belly>) {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let (back, belly) = halve(fish)
+}
+recipe tupleDeclared -> (Buri<back>, Buri<belly>) {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let sliced = cut(fish, style: slice)
+}
+recipe singleDeclared -> Buri<back> {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let (back, belly) = halve(fish)
+}
+recipe nothingMade -> CookedRice {
+  ingredients {
+    rice: 300 g
+  }
+  let cooked = rice |> soak |> cookRice
+  store(cooked)
+}

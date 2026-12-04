@@ -1,0 +1,3 @@
+error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<shape: cut(slice, 3 mm)>"]: output mismatch
+result error errors=1 warnings=0 infos=0
+exit 1

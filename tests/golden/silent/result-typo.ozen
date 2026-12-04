@@ -1,0 +1,7 @@
+// args: check
+recipe gohan -> CookedRise {
+  ingredients {
+    rice: 300 g
+  }
+  let cooked = rice |> soak |> cookRice
+}

@@ -1,0 +1,33 @@
+// args: debug ir --entry dinner
+recipe tomatoSalad {
+  ingredients {
+    tomato: 2 pcs
+  }
+  let diced = cut(tomato, style: dice)
+}
+recipe slicedCarrot {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let sliced = cut(carrot, style: slice)
+}
+recipe soakedRice {
+  ingredients {
+    rice: 300 g
+  }
+  let soaked = soak(rice)
+}
+menu dinner {
+  let tossed = toss(make tomatoSalad)
+  let washed = wash(make slicedCarrot)
+  let both = combine([make tomatoSalad, make slicedCarrot])
+  let stacked = assemble { make tomatoSalad, make slicedCarrot }
+  let cooked = cookRice(make soakedRice)
+  serve main {
+    plate perPerson on SmallBowl { tossed }
+    plate perPerson on SmallBowl { washed }
+    plate perPerson on Bowl { both }
+    plate perPerson on Bowl { stacked }
+    plate perPerson on RiceBowl { cooked }
+  }
+}

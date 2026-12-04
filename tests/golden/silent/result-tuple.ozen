@@ -1,0 +1,7 @@
+// args: check
+recipe buriSlices -> (Buri<back>, Buri<belly>) {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let sliced = cut(fish, style: slice)
+}
