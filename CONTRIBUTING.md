@@ -6,7 +6,7 @@
 scripts/setup.sh
 ```
 
-checks the tools against [toolchain.txt](toolchain.txt), turns on the pre-push hook in
+checks the tools against [toolchain.txt](toolchain.txt), turns on the hooks in
 `.githooks/`, and generates the agent files. It installs nothing; each line says which
 tool is missing or has another version. Then build and run the goals:
 
@@ -48,8 +48,19 @@ The versions of the tools are listed in [toolchain.txt](toolchain.txt).
 scripts/run-golden.sh build/core-gcc-release/ozen tests/golden
 ```
 
-runs the golden tests. The plan goals, which check the repository as a whole, run with
-`scripts/goals.sh GOAL-ID...` (`scripts/goals.sh --list` lists them).
+runs the golden tests. The goals, which check the repository as a whole, run with
+`scripts/goals.sh GOAL-ID...` (`scripts/goals.sh --list` lists them). They are of three kinds:
+
+- Lint goals, listed in [scripts/lint.txt](scripts/lint.txt): rules the repository keeps,
+  such as the SPDX lines, the noreply address and dead links. They read only tracked files
+  and take a few seconds. The pre-commit hook runs them before every commit, and the
+  `linux` job on every push: `scripts/goals.sh --lint`.
+- Standing goals (`G-CORE-*`, `G-API-*`, `G-REPO-*`, `G-DOCS-*` and the like): the tests of
+  the compiler, the standard library, the renderers and the platforms.
+- Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5. When a
+  plan ends, its §9 records the result, the goals that keep a lasting rule become lint or
+  standing goals, and the rest are removed. The removal commit, named in §9, is where to
+  run them again.
 
 Locally the goals need only gcc, node and Python. The goals listed in
 [ci/goals.txt](ci/goals.txt) need the tools pinned for CI (CMake, clang, Swift, Java,
@@ -70,8 +81,8 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs these jobs:
 - `gate`: the slower checks that seldom change: the determinism of the four configurations, the version bump, the goals that compare fixed tags of finished plans, and the self-tests of the platform checks
 
 A push to `main` runs only the `linux` job, and not at all when it changes only the
-paths in `paths-ignore`. The other jobs run when the workflow is started by hand, at a
-plan's phase gate and before a release:
+paths in `paths-ignore`. Every job runs when a plan's end tag (`*-end`) or a release tag
+(`v*`) is pushed. At a phase gate inside a plan, start them by hand:
 
 ```bash
 gh workflow run ci.yml --ref main
