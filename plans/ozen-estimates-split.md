@@ -1122,6 +1122,35 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Mutation check: `cgolden/estimates/json-unused`, `cgolden/estimates/until-off`, `cgolden/estimates/line-allowed` — S1457, the line printed always: each golden failed (`estimates version=0.1.0 sources=` and, with `@allow`, `sources=provisional,unsourced`). Restored: pass
   - Mutation check: `rtest/schedule-estimated-note` — S1495, `estimatedDuration` left out of `NOTE_DIAGS`: the renderer test failed (`# fail 1`). Restored: pass
   - Mutation check: `G-ES-REND` (`G-REND-PHRASES-RENDER`) — S1496, `diag-estimated-duration` left out of `ja.ftl`: `render-phrases: 26 samples × 2 languages, 6 fallbacks, 0 fluent errors, 0 unresolved, 42 identifiers`. Restored: pass
+- P1-4 (2026-12-05): commits `bafd918` (the tests, red) to `5816061`.
+  - The question of P1-4: three actions of `std` heat without an effect on `doneness`: `cookRice` (`RiceCooking`, output `CookedRice`), `dissolve` (`HeatSource<stovetop>`, output `x`) and `warm` (`HeatSource<microwave>` and its other variants, output `x`). S1473 leaves their steps out of `EST001`; this is reported to the user, and no action is changed by this plan.
+  - Choices that the plan leaves open: the check runs where the values of a step are combined, as `SCH004` did, and only when the output type of the action sets the ordered axis `doneness`. The order of the values of `Hardness` is the order of the enum's declaration, so the core names no value of it; the language items `soft` and `hard` are removed, and `Hardness` says how its order is read. The sources of `estimates/` that a check reads are kept in one type for `until:` and the order (`ozni_est_sources`), and `ozni_estimates_note` adds them to the `estimates` line when a diagnostic is reported. `scripts/check-diag-registry.sh` accepts the category `EST` (``46b3c69``). The example of `core/tests/severity-examples.txt` keeps its words from the concept and names `EST:unevenAddition`.
+  - Goals: `G-ES-MOVED` (0, 0, 4), `G-ES-LAYER` (`layer: 1248 inputs, 0 differ`, `ir-base: 1156 same, 0 differ, 92 changed inputs`), `G-ES-UNTIL-SAME`, `G-ES-ORACLE`, `G-ES-ACCOUNTED` (89 changed outputs, 89 listed), `G-SAMPLE-CHECK` (no sample changes), `G-CORE-DIAG-REGISTRY`, `G-CORE-DIAG-APPEND`, `G-TYPE-SEVERITY-TABLE`, `G-CORE-LANG-ITEMS`, `G-DOCS-REFERENCE`, `G-DOCS-EXAMPLES`, `G-REPO-SELFTESTS`, `G-REND-TESTS`, `G-REND-PHRASES-RENDER`, `G-API-SCHEMA`, `G-API-SARIF`, `G-API-FORMATS`, `G-API-IR-INVARIANT`, `G-CORE-PROPS`, `G-ES-PACKAGE`, `G-ES-TOOLS`, `G-STD-CHECK`, `G-CORE-CURRENT-SYNTAX` and the lint goals pass; `G-ES-DIAG` passes all its checks but the line of `EST002`. The goldens: 1222 passed. The unit tests, built by hand: 26 pass.
+  - Waiting for P1-5: `G-ES-DIAG`'s line of `EST002`, `G-ES-PHRASES` (3 of 4 in each language) and `G-ES-REND`'s names (2 of 3).
+  - Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-CORE-DIAG-REGISTRY` | `check-diag-registry.sh` accepts the category `EST` | ``46b3c69`` | S1488 |
+
+  - Tests that pass when added: `estimates/order-equal` and `estimates/order-no-hardness` (`79cea81`) pin S1471 and S1472, which hold before the move; their line is in `scripts/red-first-exceptions.txt` (`5816061`). The other eleven goldens of `bafd918` failed against the code of `666d106`.
+  - Mutation check: `G-ES-MOVED` — S1402, `hardness_of` left in `sema.c`: `model words in sema.c: got '1', want '0'`. Restored: pass
+  - Mutation check: `G-ES-DIAG` — S1406, `EST001` registered as `ERROR`: the checks `EST codes that are errors` (1), `registry goals` and the lines after `ASM009` failed. Restored: pass (the line of `EST002` fails as before)
+  - Mutation check: `cgolden/estimates/order-off`, `G-ES-LAYER` — S1407, the order checked when off: the golden failed (`EST001 ["Cabbage", "Carrot"]` with the estimates off); `layer: 1248 inputs, 12 differ` (for example `estimates/order-once`, `section-inline` and `sched/hardness-order-warn`, each reported with the estimates off). `liquid-off` is P1-5's. Restored: pass
+  - Mutation check: `cgolden/estimates/json-on`, `cgolden/estimates/line-unsourced` — S1456, the source of the density of the leaf noted with its hardness: `json-on` passes (it reports no order); `line-unsourced` failed (`sources=provisional,unsourced`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-direct` — S1469, the arguments swapped: golden: 0 passed, 1 failed (`["Carrot", "Cabbage"]`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-medium` — S1470, only the softest and the hardest compared: golden: 0 passed, 1 failed (no `EST001` for the onion and the carrot). Restored: pass
+  - Mutation check: `cgolden/estimates/order-equal` — S1471, `>=` in place of `>`: golden: 0 passed, 1 failed (`EST001 ["Carrot", "Potato"]`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-no-hardness` — S1472, a missing hardness read as the softest: golden: 0 passed, 1 failed (`EST001 ["Tofu", "Carrot"]`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-no-heat` — S1473, every combining step checked: golden: 0 passed, 1 failed (`EST001` on a step whose output sets no `doneness`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-once` — S1474, every pair reported (the raw leaf marked heated and the order asked again): golden: 0 passed, 1 failed (a second `EST001 ["Cabbage", "Potato"]`); the last pair reported (the search not stopped at the first): golden: 0 passed, 1 failed (`["Onion", "Potato"]` and `sources=` with no source). Restored: pass
+  - Mutation check: `cgolden/estimates/order-leaves` — S1475, only the values passed compared, not their leaves: golden: 0 passed, 1 failed (no `EST001`). Restored: pass
+  - Mutation check: `cgolden/estimates/order-deny`, `cgolden/estimates/order-deny-options`, `cgolden/estimates/order-deny-flag` — S1476, the severity of `EST` codes fixed at their base: each golden failed (`warning EST001` in place of `error`, exit 0). Restored: pass
+  - Mutation check: `cgolden/estimates/order-deny-category` — S1477, `EST` left out of the known categories when off: golden: 0 passed, 1 failed (`NAM017 unknownDiagnostic ["EST"]`, exit 1). Restored: pass
+  - Mutation check: `G-ES-DIAG` — S1478, `SCH004` left out of the retired list: the checks `registry goals` and `retired codes` (8) failed. Restored: pass (the line of `EST002` fails as before)
+  - Mutation check: `G-ES-DIAG` (`G-CORE-DIAG-REGISTRY`) — S1488, `EST` left out of the categories of `check-diag-registry.sh`: the check `registry goals` failed. Restored: pass (the line of `EST002` fails as before)
+  - Mutation check: `G-ES-DIAG` — S1489, `sched/hardness-order-warn.out` left expecting `SCH004`: the checks `golden output lines with SCH004 or TYP022 outside a registry listing` (1) and `registry goals` failed. Restored: pass (the line of `EST002` fails as before)
+  - Mutation check: `G-ES-DIAG` (`G-TYPE-SEVERITY-TABLE`) — S1492, the row `TYP:untilTime` kept: the check `retired names in the severity table` (1) failed. Restored: pass (the line of `EST002` fails as before)
 
 ---
 
