@@ -90,3 +90,4 @@ d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and se
 64f9d01b00c3b4cd1a0d266cd87aea0b72d9dad3 the stages/make-once, no-entry-all and definitions-first goldens pin S1393, S1355 and S1353, which hold before P5-2
 3f32a240f355154cdde149de6c1110eb621eff82 the control/condition-on-an-unknown-name, kitchen-written-field, untaken-annotation and untaken-default-argument goldens pin boundaries of S1347, S1352 and S1350, which hold before P5-1
 cbd693b267765c3ead51cd049f578e0282b92acb the stages/made-lints-no-entry, make-no-result-value, people/unpicked-checked and config/level-flag-order-allow and -deny goldens pin boundaries of S1355, S1358, S1359 and S1356, which hold before P5-2
+82e3538fdf893eb837be52f8a87f54717fa5ad77 the control/untaken-buy golden pins a boundary of S1350 and S1359, an untaken buy that makes no step, which holds before P5-2
