@@ -631,7 +631,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-RC-DOCS` | S1192, S1209–S1211 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; each count at least 1 |
 | `G-RC-NO-THIRD-PARTY` | S1215 | at least 20 patterns; 0 matches |
 | `G-RC-SCOPE` | only files of §4.16, the documents of §4.14 and the tests change | 0 files outside `scripts/rc-scope.txt` in the commits of `RC` that are not in `MIX`; the file has no line that matches every path |
-| `G-RC-SELFTESTS` | new checkers have self-tests | each count 1; `G-REPO-SELFTESTS` exits 0 |
+| `G-RC-SELFTESTS` | new checkers have self-tests | each count 1 (the self-tests themselves run in `G-REPO-SELFTESTS`) |
 | `G-RC-RANGES` | D139 | `ds-end` exists; `G-DS-SCOPE` exits 0 |
 | `G-RC-VERSION` | S1216 | `G-REPO-VERSION` exits 0; `VERSION` holds D154's value |
 | `G-RC-AUDIT` | P6-3 | at least 1 audit record |
@@ -717,7 +717,6 @@ grep -cxE '\.\*|\.\+' scripts/rc-scope.txt
 # G-RC-SELFTESTS
 grep -cx 'scripts/check-record-origins.py scripts/test-check-record-origins.sh' scripts/selftests.txt
 grep -cx 'scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh' scripts/selftests.txt
-scripts/goals.sh G-REPO-SELFTESTS > /dev/null 2>&1; echo "exit $?"
 
 # G-RC-RANGES
 git rev-parse --verify ds-end
@@ -1440,6 +1439,7 @@ Claude covers the machine-checked goals. The user checks these:
 
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RC-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, which still runs every self-test.
 
 ## 10. Risks
 

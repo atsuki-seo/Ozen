@@ -590,7 +590,7 @@ When a goal fails, report which goal and which check failed.
 | `G-DS-SITE` | S1067, S1068 | both links; a positive count; `success` |
 | `G-DS-GOLDEN-SAME` | S1069 | 0 |
 | `G-DS-SCOPE` | S1070, S1071 | 0, 0, empty diff |
-| `G-DS-SELFTESTS` | S1072, S1073 | each count 1; `G-REPO-SELFTESTS` exits 0; `.gitignore` count 1 |
+| `G-DS-SELFTESTS` | S1072, S1073 | each count 1; `.gitignore` count 1 (the self-tests themselves run in `G-REPO-SELFTESTS`) |
 | `G-DS-AUDIT` | P5-3 | at least 1 audit record |
 
 ```bash
@@ -790,9 +790,8 @@ for c in $(ds_commits); do git diff-tree --no-commit-id --name-only -r $c; done 
 grep -c '^$' scripts/ds-scope.txt
 diff <(sed -n '/^### 4\.13/,/^### 4\.14/p' $PLAN_DS | grep -oE '`[^`]+`' | tr -d '`' | sort -u) <(cut -d' ' -f2- scripts/ds-scope.txt | sort -u)
 
-# G-DS-SELFTESTS (1 each, exit 0, 1)
-for s in rulesync.sh setup.sh check-translation.py bump-version.sh check-release-tag.sh make-release.sh; do grep -cx "scripts/$s scripts/test-${s%.*}.sh" scripts/selftests.txt; done
-scripts/goals.sh G-REPO-SELFTESTS > /dev/null 2>&1; echo "exit $?"
+# G-DS-SELFTESTS (1 each, 1)
+for s in rulesync.sh setup.sh check-translation.py bump-version.sh check-release-tag.sh make-release.sh; do grep -cxE "scripts/$s (@[a-z]+ )?scripts/test-${s%.*}.sh" scripts/selftests.txt; done
 grep -cx 'dist/' .gitignore
 
 # G-DS-AUDIT (at least 1)
@@ -1275,6 +1274,7 @@ Claude covers the machine-checked goals. The user checks these:
 
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-DS-SELFTESTS` no longer reruns `G-REPO-SELFTESTS`, and its `grep` accepts a CI job between the script and its test (`scripts/bump-version.sh @gate ...`, `scripts/make-release.sh @wasm ...`). `G-DS-INIT` (linux), `G-DS-VERSION` (gate) and `G-DS-RELEASE-LOCAL` (wasm) run in CI, and `G-DS-TOOLCHAIN` reads `G-REPO-TOOLS` from CI.
 
 ## 10. Risks
 

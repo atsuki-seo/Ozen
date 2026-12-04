@@ -51,15 +51,31 @@ scripts/run-golden.sh build/core-gcc-release/ozen tests/golden
 runs the golden tests. The plan goals, which check the repository as a whole, run with
 `scripts/goals.sh GOAL-ID...` (`scripts/goals.sh --list` lists them).
 
+Locally the goals need only gcc, node and Python. The goals listed in
+[ci/goals.txt](ci/goals.txt) need the tools pinned for CI (CMake, clang, Swift, Java,
+Emscripten, Chrome), so they run in the CI job named there. Elsewhere `scripts/goals.sh`
+reads their result from the newest successful run of that job that covers `HEAD`, and
+`--local` runs them on this machine instead. In the same way, a self-test whose line in
+`scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
+
 ## CI
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs these jobs:
 
-- `linux`: the four configurations and the tests on Linux
+- `linux`: the four configurations, the tests and the `linux` goals on Linux
 - `fuzz`: each fuzz target for 60 seconds
-- `wasm`: the native and WebAssembly cores, compared with each other
+- `wasm`: the native and WebAssembly cores, compared with each other, and the renderer in a browser
 - `ios`: the XCFramework, called from Swift on macOS and on the iOS simulator
 - `android`: the libraries, called through JNI on the Android emulator
+- `gate`: the slower checks that seldom change: the determinism of the four configurations, the version bump, the goals that compare fixed tags of finished plans, and the self-tests of the platform checks
+
+A push to `main` runs only the `linux` job, and not at all when it changes only the
+paths in `paths-ignore`. The other jobs run when the workflow is started by hand, at a
+plan's phase gate and before a release:
+
+```bash
+gh workflow run ci.yml --ref main
+```
 
 The [platform bindings](bindings/README.md) describe what each platform job checks.
 

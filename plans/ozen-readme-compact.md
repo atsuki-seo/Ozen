@@ -871,6 +871,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 - Closing the range (D87 of the quantity checks plan `plans/ozen-quantity-checks.md`, 2026-11-02): `RD=readme-start..HEAD` kept counting commits after this plan ended, and `G-RD-SCOPE` was failing due to later work (`2332ca6`, `8db17e6` and others). We set the tag `readme-end` on this plan's last commit `52a6ef1` and closed `RD` as `readme-start..readme-end`. What `G-RD-SCOPE` and `G-RD-ADD-ONLY` are meant to check does not change
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RD-BUILD-RUN` runs in the CI job `linux`.
 
 ## 10. Risks
 

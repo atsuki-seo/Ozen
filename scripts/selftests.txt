@@ -15,7 +15,7 @@ tools/vocabcheck/priorwork.py scripts/test-priorwork.sh
 scripts/check-pure.sh scripts/test-check-pure.sh
 scripts/check-noglobal.py scripts/test-check-noglobal.sh
 scripts/check-readme-example.sh scripts/test-check-readme-example.sh
-scripts/check-c23-subset.sh scripts/test-check-c23-subset.sh
+scripts/check-c23-subset.sh @gate scripts/test-check-c23-subset.sh
 scripts/run-golden.sh scripts/test-run-golden.sh
 scripts/digest.sh scripts/test-digest.sh
 scripts/check-grammar-coverage.py scripts/test-check-grammar-coverage.sh
@@ -29,16 +29,16 @@ scripts/collect-schedules.sh scripts/test-collect-schedules.sh
 tools/jsoncheck/validate.py scripts/test-validate.sh
 tools/vendorcheck.py scripts/test-vendorcheck.sh
 scripts/run-cli-tests.sh scripts/test-run-cli-tests.sh
-bindings/linux/swift-test.sh scripts/test-bridge-tests.sh
-bindings/android/jvm-test.sh scripts/test-bridge-tests.sh
-bindings/wasm/worker-test.sh scripts/test-worker-test.sh
-bindings/android/emulator-test.sh scripts/test-emulator-test.sh
+bindings/linux/swift-test.sh @gate scripts/test-bridge-tests.sh
+bindings/android/jvm-test.sh @gate scripts/test-bridge-tests.sh
+bindings/wasm/worker-test.sh @wasm scripts/test-worker-test.sh
+bindings/android/emulator-test.sh @gate scripts/test-emulator-test.sh
 scripts/check-ci-tools.py scripts/test-check-ci-tools.sh
 tests/samples/check.py tests/samples/test-check.sh
 renderers/tools/phrases-check.mjs renderers/tools/test-phrases-check.sh
 tools/htmlcheck/htmlcheck.py scripts/test-htmlcheck.sh
 tools/htmlcheck/selfcontained.py scripts/test-htmlcheck.sh
-renderers/tools/browser-test.sh scripts/test-browser-test.sh
+renderers/tools/browser-test.sh @wasm scripts/test-browser-test.sh
 scripts/check-test-names.py scripts/test-check-test-names.sh
 scripts/check-rewrite-equivalence.py scripts/test-check-rewrite-equivalence.sh
 scripts/check-limit-pairs.py scripts/test-check-limit-pairs.sh
@@ -48,8 +48,8 @@ scripts/rulesync.sh scripts/test-rulesync.sh
 scripts/setup.sh scripts/test-setup.sh
 tools/refgen/refgen.py scripts/test-refgen.sh
 scripts/check-translation.py scripts/test-check-translation.sh
-scripts/bump-version.sh scripts/test-bump-version.sh
-scripts/make-release.sh scripts/test-make-release.sh
+scripts/bump-version.sh @gate scripts/test-bump-version.sh
+scripts/make-release.sh @wasm scripts/test-make-release.sh
 scripts/check-release-tag.sh scripts/test-check-release-tag.sh
 scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh
 scripts/check-record-origins.py scripts/test-check-record-origins.sh

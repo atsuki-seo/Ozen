@@ -1956,6 +1956,7 @@ Claude は機械的なゴールまでを担当する。以下はユーザーが�
 - Read on a tag (2026-12-04): following D159 of the later plan `plans/ozen-language-restructure.md`, the six `G-FB-GOLDEN-*` goals count the entries of their folders in the tree of the tag `lr-start` and still run the folders as they are now, `G-FB-PLAN-NAMES` resolves the test names of this plan's coverage table in that tree, `G-FB-REVIEW-ANNOT` searches the goldens of that tree, and `G-FB-PRELUDE` reads `stdlib/prelude.ozen` of `lr-start`.
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-FB-REVIEW-SAME` and `G-FB-SAMPLES-SAME` compare fixed tags, so they run only in the CI job `gate`, which is started by hand.
 
 ## 10. リスク
 

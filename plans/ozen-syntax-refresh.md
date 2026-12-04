@@ -1468,6 +1468,7 @@ Claude is responsible up to the machine-checked goals. The user checks the follo
 
 
 ---
+- Where the goals run (2026-12-04, after this plan; the roadmap's §9 has the whole change): `G-RF-PLAN-TESTS` runs in the CI job `linux`. `G-RF-EQUIVALENCE` and `G-RF-SAMPLES-SAME` compare fixed tags, so they run only in the CI job `gate`, which is started by hand.
 
 ## 10. Risks
 

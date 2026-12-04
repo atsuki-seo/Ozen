@@ -4,7 +4,7 @@
 set -uo pipefail
 
 usage() {
-  echo "usage: $0 [--root DIR] [--summary] --list | GOAL-ID..." >&2
+  echo "usage: $0 [--root DIR] [--summary] [--local] --list | --job JOB | GOAL-ID..." >&2
   exit 2
 }
 
@@ -12,11 +12,15 @@ root=""
 ids=()
 list_only=0
 summary=0
+local_run=${OZEN_GOALS_LOCAL:-0}
+job=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) [ $# -ge 2 ] || usage; root="$2"; shift 2 ;;
     --list) list_only=1; shift ;;
     --summary) summary=1; shift ;;
+    --local) local_run=1; shift ;;
+    --job) [ $# -ge 2 ] || usage; job="$2"; shift 2 ;;
     -*) usage ;;
     *) ids+=("$1"); shift ;;
   esac
@@ -481,60 +485,82 @@ ci_ignored() {
     .github/workflows/ci.yml
 }
 
-ci_run_id() {
-  local base runs sha ignored
+ci_covering() {
+  local base ignored
   mapfile -t ignored < <(ci_ignored)
   base=$(git log -1 --format=%H HEAD -- . "${ignored[@]}")
-  runs=$(gh run list --workflow ci.yml -L 200 --json databaseId,headSha -q '.[] | .headSha + " " + (.databaseId | tostring)')
-  for sha in $(git rev-list "$base~1..HEAD"); do
-    awk -v s="$sha" '$1 == s { print $2; found = 1; exit } END { exit !found }' <<< "$runs" && return
+  git rev-list "$base..HEAD"
+  echo "$base"
+}
+
+ci_job_run() {
+  local runs sha id jobs j ok
+  runs=$(gh run list --workflow ci.yml -L 200 --json databaseId,headSha,status \
+    -q '.[] | select(.status == "completed") | .headSha + " " + (.databaseId | tostring)' 2>/dev/null)
+  for sha in $(ci_covering); do
+    for id in $(awk -v s="$sha" '$1 == s { print $2 }' <<< "$runs"); do
+      jobs=$(gh run view "$id" --json jobs -q '.jobs[] | .name + " " + .conclusion' 2>/dev/null)
+      ok=1
+      for j in "$@"; do
+        grep -qx "$j success" <<< "$jobs" || { ok=0; break; }
+      done
+      [ "$ok" -eq 1 ] && { echo "$id"; return; }
+    done
   done
 }
 
-ci_uncovered() {
-  local sha ignored
-  sha=$(gh run view "$1" --json headSha -q .headSha)
-  mapfile -t ignored < <(ci_ignored)
-  git diff --name-only "$sha" HEAD -- . "${ignored[@]}" 2>&1
+ci_artifact() {
+  local d=build/ci/$1/$2
+  [ -n "$1" ] || { echo build/ci/none; return; }
+  [ -d "$d" ] || gh run download "$1" -n "$2" -D "$d" >/dev/null 2>&1 || rm -rf "$d"
+  echo "$d"
 }
 
-ci_download() {
-  local id=$1
-  [ -d build/ci/.run-$id ] && return
-  rm -rf build/ci && gh run download "$id" -D build/ci && mkdir -p build/ci/.run-$id
+ci_goal_job() {
+  awk -v g="$1" '$2 == g { print $1; exit }' ci/goals.txt 2>/dev/null
+}
+
+ci_goal_result() {
+  local goal=$1 job=$2 id
+  id=$(ci_job_run "$job")
+  if [ -z "$id" ]; then
+    fail "$goal runs in CI job $job, and no successful run of it covers HEAD (gh workflow run ci.yml, or --local)"
+    return
+  fi
+  want_eq "$goal in CI job $job, run $id" "$goal pass" "$(grep -E "^$goal (pass|fail)$" "$(ci_artifact "$id" "goals-$job")/$job.txt" 2>/dev/null)"
 }
 
 goal_G_PLAT_IOS() {
   local id
-  id=$(ci_run_id)
-  want_eq "ci run" "success" "$(gh run view "$id" --json conclusion -q .conclusion)"
-  want_eq "ci covers HEAD" "" "$(ci_uncovered "$id")"
-  ci_download "$id"
-  want_eq "ios digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat build/ci/digest-ios/digest.txt 2>/dev/null)"
-  want_eq "xcframework slices" 3 "$(unzip -l build/ci/xcframework/Ozen.xcframework.zip | grep -oE '(ios-arm64-simulator|ios-arm64|macos-arm64_x86_64)/' | sort -u | wc -l)"
-  want_re "swift macos" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(cat build/ci/swift-macos/result.txt 2>/dev/null)"
+  id=$(ci_job_run ios)
+  want_ge1 "ios run covering HEAD" "${id:-none}"
+  want_eq "ios digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat "$(ci_artifact "$id" digest-ios)/digest.txt" 2>/dev/null)"
+  want_eq "xcframework slices" 3 "$(unzip -l "$(ci_artifact "$id" xcframework)/Ozen.xcframework.zip" | grep -oE '(ios-arm64-simulator|ios-arm64|macos-arm64_x86_64)/' | sort -u | wc -l)"
+  want_re "swift macos" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(cat "$(ci_artifact "$id" swift-macos)/result.txt" 2>/dev/null)"
 }
 
 goal_G_PLAT_ANDROID() {
   local id
-  id=$(ci_run_id)
-  want_eq "ci run" "success" "$(gh run view "$id" --json conclusion -q .conclusion)"
-  want_eq "ci covers HEAD" "" "$(ci_uncovered "$id")"
-  ci_download "$id"
-  want_eq "android digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat build/ci/digest-android/digest.txt 2>/dev/null)"
+  id=$(ci_job_run android)
+  want_ge1 "android run covering HEAD" "${id:-none}"
+  want_eq "android digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat "$(ci_artifact "$id" digest-android)/digest.txt" 2>/dev/null)"
   want_eq "android ABIs" "arm64-v8a armeabi-v7a x86 x86_64 " \
-    "$(find build/ci/android-libs -name libozen.so | sed 's#.*/android-libs/##; s#/libozen.so##' | sort | tr '\n' ' ')"
+    "$(find "$(ci_artifact "$id" android-libs)" -name libozen.so | sed 's#.*/android-libs/##; s#/libozen.so##' | sort | tr '\n' ' ')"
 }
 
 goal_G_PLAT_CI() {
   local id
-  id=$(ci_run_id)
+  id=$(ci_job_run $(cat ci/jobs.txt))
+  want_ge1 "run of every job covering HEAD" "${id:-none}"
   want_eq "ci jobs" "" "$(diff <(gh run view "$id" --json jobs -q '.jobs[] | .name + " " + .conclusion' | sort) <(sed 's/$/ success/' ci/jobs.txt | sort))"
 }
 
 goal_G_REPO_TOOLS_CI() {
-  ci_download "$(ci_run_id)"
-  want_re "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' "$(python3 -B scripts/check-ci-tools.py toolchain.txt build/ci/tools-*/tools.txt 2>&1 | tail -n 1)"
+  local id j
+  id=$(ci_job_run $(cat ci/jobs.txt))
+  want_ge1 "run of every job covering HEAD" "${id:-none}"
+  for j in $(cat ci/jobs.txt); do ci_artifact "$id" "tools-$j" >/dev/null; done
+  want_re "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' "$(python3 -B scripts/check-ci-tools.py toolchain.txt build/ci/$id/tools-*/tools.txt 2>&1 | tail -n 1)"
 }
 
 goal_G_SAMPLE_CHECK() {
@@ -1900,9 +1926,8 @@ goal_G_DS_SCOPE() {
 goal_G_DS_SELFTESTS() {
   local s
   for s in rulesync.sh setup.sh check-translation.py bump-version.sh check-release-tag.sh make-release.sh; do
-    want_eq "selftest $s" 1 "$(grep -cx "scripts/$s scripts/test-${s%.*}.sh" scripts/selftests.txt)"
+    want_eq "selftest $s" 1 "$(grep -cxE "scripts/$s (@[a-z]+ )?scripts/test-${s%.*}.sh" scripts/selftests.txt)"
   done
-  want_ok "G-REPO-SELFTESTS" scripts/goals.sh G-REPO-SELFTESTS
   want_eq "dist/ ignored" 1 "$(grep -cx 'dist/' .gitignore)"
 }
 
@@ -2056,7 +2081,6 @@ goal_G_RC_SELFTESTS() {
     "$(grep -cx 'scripts/check-record-origins.py scripts/test-check-record-origins.sh' scripts/selftests.txt)"
   want_eq "selftest check-record-annotations" 1 \
     "$(grep -cx 'scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh' scripts/selftests.txt)"
-  want_ok "G-REPO-SELFTESTS" scripts/goals.sh G-REPO-SELFTESTS
 }
 
 goal_G_RC_RANGES() {
@@ -2349,7 +2373,27 @@ if [ "$list_only" -eq 1 ]; then
   all_ids
   exit 0
 fi
+results=""
+if [ -n "$job" ]; then
+  grep -qx -- "$job" ci/jobs.txt 2>/dev/null || { echo "unknown CI job: $job" >&2; exit 2; }
+  mapfile -t ids < <(awk -v j="$job" '$1 == j { print $2 }' ci/goals.txt)
+  local_run=1
+  results=out/goals/$job.txt
+  mkdir -p out/goals
+  : > "$results"
+fi
 [ ${#ids[@]} -gt 0 ] || usage
+[ "$local_run" -eq 1 ] && export OZEN_GOALS_LOCAL=1
+
+run_goal() {
+  local on=""
+  [ "$local_run" -eq 1 ] || [ "${GITHUB_ACTIONS:-}" = true ] || on=$(ci_goal_job "$1")
+  if [ -n "$on" ]; then
+    ci_goal_result "$1" "$on"
+  else
+    "$2"
+  fi
+}
 
 status=0
 for id in "${ids[@]}"; do
@@ -2361,17 +2405,20 @@ for id in "${ids[@]}"; do
   checks=0
   fails=0
   if [ "$summary" -eq 1 ]; then
-    "$fn" >/dev/null 2>&1
+    run_goal "$id" "$fn" >/dev/null 2>&1
     if [ "$fails" -eq 0 ]; then echo "$id pass"; else echo "$id fail"; status=1; fi
-    continue
-  fi
-  echo "== $id"
-  "$fn"
-  if [ "$fails" -eq 0 ]; then
-    echo "goal $id: pass ($checks checks)"
   else
-    echo "goal $id: FAIL ($fails of $checks checks)"
-    status=1
+    echo "== $id"
+    run_goal "$id" "$fn"
+    if [ "$fails" -eq 0 ]; then
+      echo "goal $id: pass ($checks checks)"
+    else
+      echo "goal $id: FAIL ($fails of $checks checks)"
+      status=1
+    fi
+  fi
+  if [ -n "$results" ]; then
+    if [ "$fails" -eq 0 ]; then echo "$id pass"; else echo "$id fail"; fi >> "$results"
   fi
 done
 exit $status
