@@ -245,6 +245,7 @@ recipe salad(servings: 2) {
 | KIT005 | `vesselMissing` | This plate has no vessel; write on and a vessel, or give one of its dishes @vessel |
 | ASM009 | `notEvaluated` | Without a kitchen, <arg1> has no value, so this statement was not evaluated |
 | ASM010 | `estimatedDuration` | The time of <arg1> is estimated as <arg2> by <arg3> |
+| EST001 | `unevenAddition` | <arg2> is added raw after <arg1> is heated, so they cook unevenly |
 
 ## Work loop
 

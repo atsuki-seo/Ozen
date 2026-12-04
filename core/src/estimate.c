@@ -82,7 +82,7 @@ typedef struct reading {
   struct sema *s;
   ozni_ctx *c;
   const ozni_project *pr;
-  ozni_est_until *out;
+  ozni_est_sources *used;
 } reading;
 
 static const ozni_node *node_at(const reading *r, ozni_index file, ozni_index i) {
@@ -113,14 +113,14 @@ static ozni_index child_named(const reading *r, ozni_index file, ozni_index pare
   return 0;
 }
 
-static void add_source(ozni_est_until *out, ozni_index name) {
-  for (uint32_t k = 0; k < out->nsources; k++) {
-    if (out->sources[k] == name) {
+static void add_source(ozni_est_sources *used, ozni_index name) {
+  for (uint32_t k = 0; k < used->n; k++) {
+    if (used->names[k] == name) {
       return;
     }
   }
-  if (out->nsources < OZNI_EST_SOURCES) {
-    out->sources[out->nsources++] = name;
+  if (used->n < OZNI_EST_SOURCES) {
+    used->names[used->n++] = name;
   }
 }
 
@@ -128,7 +128,7 @@ static void note_source(const reading *r, ozni_index file, ozni_index owner) {
   ozni_index ann = child_named(r, file, owner, OZNI_N_Annotation, "source");
   ozni_index name = ann != 0 ? node_at(r, file, ann)->first : 0;
   if (name != 0 && node_at(r, file, name)->kind == OZNI_N_Name) {
-    add_source(r->out, node_at(r, file, name)->text);
+    add_source(r->used, node_at(r, file, name)->text);
     return;
   }
   ozni_index unsourced;
@@ -136,7 +136,7 @@ static void note_source(const reading *r, ozni_index file, ozni_index owner) {
     r->c->oom = true;
     return;
   }
-  add_source(r->out, unsourced);
+  add_source(r->used, unsourced);
 }
 
 static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_qty *out) {
@@ -218,7 +218,7 @@ static bool heating_model(const reading *r, ozni_index file, ozni_index m, const
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                          const ozni_est_part *parts, uint32_t n, ozni_est_until *out) {
   *out = (ozni_est_until){.first = UINT32_MAX};
-  reading r = {s, c, pr, out};
+  reading r = {s, c, pr, &out->used};
   for (uint32_t i = 0; i < n; i++) {
     ozni_index file, section;
     if (parts[i].file == UINT32_MAX || !ozni_project_estimates(pr, parts[i].file, parts[i].node, &file, &section)) {
@@ -229,18 +229,18 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
     if (m == 0) {
       continue;
     }
-    uint32_t kept = out->nsources;
+    uint32_t kept = out->used.n;
     ozni_qty at_stage;
     ozni_ival v;
     bool ok = field_qty(&r, file, child(&r, file, m, OZNI_N_Field, stage), &at_stage);
     if (ok) {
       v = at_stage.v;
     } else {
-      out->nsources = kept;
+      out->used.n = kept;
       ok = text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, m, &parts[i], &v);
     }
     if (!ok) {
-      out->nsources = kept;
+      out->used.n = kept;
       continue;
     }
     if (!out->found) {
@@ -254,6 +254,57 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
   }
 }
 
+static int hardness(const reading *r, const ozni_est_leaf *leaf) {
+  ozni_index file, section, ef, en;
+  if (!leaf->doneness || leaf->file == UINT32_MAX ||
+      !ozni_project_estimates(r->pr, leaf->file, leaf->node, &file, &section) ||
+      !ozni_sema_find(r->s, LANG(Hardness), &ef, &en)) {
+    return -1;
+  }
+  ozni_index field = child_named(r, file, section, OZNI_N_Field, "hardness");
+  ozni_index value = field != 0 ? node_at(r, file, field)->first : 0;
+  int rank = 0;
+  for (ozni_index v = node_at(r, ef, en)->first; value != 0 && v != 0; v = node_at(r, ef, v)->next) {
+    if (node_at(r, ef, v)->kind != OZNI_N_Value) {
+      continue;
+    }
+    if (node_at(r, ef, v)->text == node_at(r, file, value)->text) {
+      note_source(r, file, field);
+      return rank;
+    }
+    rank++;
+  }
+  return -1;
+}
+
+void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, const ozni_est_leaf *leaves, uint32_t n,
+                         ozni_est_order *out) {
+  *out = (ozni_est_order){0};
+  reading r = {s, c, pr, &out->used};
+  for (uint32_t a = 0; a < n; a++) {
+    if (!leaves[a].heated) {
+      continue;
+    }
+    ozni_est_sources kept = out->used;
+    int soft = hardness(&r, &leaves[a]);
+    for (uint32_t b = 0; soft >= 0 && b < n; b++) {
+      if (leaves[b].heated) {
+        continue;
+      }
+      ozni_est_sources before = out->used;
+      int hard = hardness(&r, &leaves[b]);
+      if (hard > soft) {
+        out->found = true;
+        out->heated = a;
+        out->raw = b;
+        return;
+      }
+      out->used = before;
+    }
+    out->used = kept;
+  }
+}
+
 static void put_whole(ozni_buf *b, ozni_rat r) {
   if (r.num < 0) {
     ozni_buf_puts(b, "-");
@@ -263,19 +314,23 @@ static void put_whole(ozni_buf *b, ozni_rat r) {
   }
 }
 
-uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
+void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used) {
   if (c->est.sources == nullptr) {
     c->est.sources = ozni_table_new(c->arena, sizeof(ozni_index));
   }
-  for (uint32_t k = 0; c->est.sources != nullptr && k < e->nsources; k++) {
+  for (uint32_t k = 0; c->est.sources != nullptr && k < used->n; k++) {
     bool listed = false;
     for (ozni_index i = 0; i < ozni_table_count(c->est.sources); i++) {
-      listed = listed || *(const ozni_index *)ozni_table_get(c->est.sources, i) == e->sources[k];
+      listed = listed || *(const ozni_index *)ozni_table_get(c->est.sources, i) == used->names[k];
     }
-    if (!listed && !ozni_table_push(c->est.sources, &e->sources[k], nullptr)) {
+    if (!listed && !ozni_table_push(c->est.sources, &used->names[k], nullptr)) {
       c->oom = true;
     }
   }
+}
+
+uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
+  ozni_estimates_note(c, &e->used);
   ozni_rat lo = ozni_rat_floor(e->range.lo), hi = ozni_rat_ceil(e->range.hi);
   ozni_buf b = {.a = c->allocator};
   put_whole(&b, lo);

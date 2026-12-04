@@ -362,6 +362,7 @@ diag-duration-missing = { $arg1 } に所要時間がありません。takes で�
 diag-vessel-missing = この plate には器がありません。on で器を書くか、盛る料理に @vessel を付けます
 diag-not-evaluated = 台所が無いので { $arg1 } の値が決まらず、この文は評価していません
 diag-estimated-duration = { $arg1 } の時間は、{ $arg3 }で推定した { $arg2 } です
+diag-uneven-addition = 加熱した { $arg1 } の後から { $arg2 } を生のまま加えるので、火の通りにむらが出ます
 
 ## 文章の部品
 heading-ingredients = 材料

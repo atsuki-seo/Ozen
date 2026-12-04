@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 138 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 139 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -832,3 +832,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: ASM
 - Severity: info
 - Message: The time of <arg1> is estimated as <arg2> by <arg3>
+
+## EST001 `unevenAddition`
+
+- Category: EST
+- Severity: warning
+- Message: <arg2> is added raw after <arg1> is heated, so they cook unevenly

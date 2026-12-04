@@ -173,6 +173,7 @@ const ARG_KINDS = {
   vesselMissing: [],
   notEvaluated: [],
   estimatedDuration: ['action', 'duration', 'model'],
+  unevenAddition: ['ingredient', 'ingredient'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

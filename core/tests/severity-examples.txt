@@ -13,7 +13,7 @@ severity	宣言した材料の状態が結果に無い	TYP:containsMismatch	erro
 severity	「適量」（通常モード）	TYP:vagueAmount	warning	E
 severity	半熟の卵を出す	SAF:lightlyCookedEgg	warning	E
 severity	器の容量超過	SCH:vesselOverflow	warning	E
-severity	硬い食材より先に柔らかい食材を入れる	SCH:softBeforeHard	warning	F
+severity	硬い食材より先に柔らかい食材を入れる	EST:unevenAddition	warning	F
 severity	立てる人数より作る人が多い	SCH:tooManyCooks	warning	E
 severity	レベルに合わないオプション	TYP:optionLevel	warning	E
 severity	残った部位（アラ 300 g）	LIN:leftoverPart	info	E

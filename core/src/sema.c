@@ -4903,42 +4903,6 @@ static bool qty_site(const sema *s, ozni_index file, ozni_index node, ozni_index
   return true;
 }
 
-static bool estimates_of(const sema *s, const food *f, ozni_index *file, ozni_index *section) {
-  return f->file != NONE && ozni_project_estimates(s->pr, f->file, f->node, file, section);
-}
-
-static ozni_index hardness_of(sema *s, const food *f) {
-  ozni_index file, section;
-  ozni_index field = estimates_of(s, f, &file, &section) ? field_first(s, file, section, "hardness") : 0;
-  return field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first)->text : 0;
-}
-
-static bool heated(sema *s, const food *f) {
-  for (uint32_t k = 0; k < f->naxes; k++) {
-    if (str_is(S(s, f->axes[k].axis), LANG(doneness))) {
-      return axis_value_index(s, &f->axes[k], f->axes[k].value) > 0;
-    }
-  }
-  return false;
-}
-
-static void soft_before_hard(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *call) {
-  for (uint32_t a = 0; a < n; a++) {
-    if (items[a].kind != V_FOOD || !heated(s, items[a].f) ||
-        !str_is(S(s, hardness_of(s, items[a].f)), LANG_OF(Hardness, soft))) {
-      continue;
-    }
-    for (uint32_t b = 0; b < n; b++) {
-      if (items[b].kind == V_FOOD && !heated(s, items[b].f) &&
-          str_is(S(s, hardness_of(s, items[b].f)), LANG_OF(Hardness, hard))) {
-        ozni_str args[2] = {S(s, items[a].f->type), S(s, items[b].f->type)};
-        diag_node(s, OZNI_D_SCH_softBeforeHard, file, call, args, 2);
-        return;
-      }
-    }
-  }
-}
-
 static bool check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                            ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
   if (ptype == 0 || pf->file == NONE || satisfies_at(s, whole, pf, afile, ptype, 0)) {
@@ -5053,6 +5017,37 @@ static const ozni_node *ordered_output_arg(sema *s, ozni_index afile, ozni_index
     }
   }
   return nullptr;
+}
+
+static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *call,
+                            ozni_index afile, ozni_index anode) {
+  if (!s->c->est.on || ordered_output_arg(s, afile, anode, named(s, LANG(doneness))) == nullptr) {
+    return;
+  }
+  ozni_est_leaf parts[64];
+  const food *of[64];
+  uint32_t m = 0;
+  for (uint32_t i = 0; i < n; i++) {
+    for (uint32_t k = 0; items[i].kind == V_FOOD && k < leaves(items[i].f) && m < 64; k++) {
+      const food *l = leaf(items[i].f, k);
+      ozni_est_leaf p = {.file = l->file, .node = l->node};
+      for (uint32_t x = 0; x < l->naxes; x++) {
+        if (str_is(S(s, l->axes[x].axis), LANG(doneness))) {
+          p.doneness = true;
+          p.heated = axis_value_index(s, &l->axes[x], l->axes[x].value) > 0;
+        }
+      }
+      of[m] = l;
+      parts[m++] = p;
+    }
+  }
+  ozni_est_order order;
+  ozni_estimate_order(s, s->c, s->pr, parts, m, &order);
+  if (order.found) {
+    ozni_estimates_note(s->c, &order.used);
+    ozni_str args[2] = {S(s, of[order.heated]->type), S(s, of[order.raw]->type)};
+    diag_node(s, OZNI_D_EST_unevenAddition, file, call, args, 2);
+  }
 }
 
 static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
@@ -5658,7 +5653,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
             argn = nd(s, file, arg);
           }
         }
-        soft_before_hard(s, items, n < 64 ? n : 64, file, call);
+        uneven_addition(s, items, n < 64 ? n : 64, file, call, afile, anode);
         litems[k] = params[k].items;
         params[k] = combine(s, items, n < 64 ? n : 64, file, argn != nullptr ? argn : call);
         if (shown_of[k] < nshown) {
