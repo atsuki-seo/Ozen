@@ -1,0 +1,4 @@
+error NAM004 duplicateDefinition options-kitchen-same-name.ozen:7:1-9:2 args=["today"]: duplicate definition
+error NAM008 kitchenReference options-kitchen-same-name.ozen:15:16-15:21 args=["today"]: kitchen reference
+result error errors=2 warnings=0 infos=0
+exit 1

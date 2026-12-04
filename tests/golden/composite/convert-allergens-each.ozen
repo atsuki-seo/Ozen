@@ -1,0 +1,17 @@
+// args: debug steps
+ingredient Batter {
+  axes: doneness
+}
+action mixBatter(x: Food, y: Food) -> Batter {
+  uses hands
+  takes 2 min
+}
+recipe pancake {
+  ingredients {
+    egg: 1 pcs
+    milk: 100 ml
+    sugar: 20 g
+  }
+  let batter = mixBatter(crack(egg), [milk, sugar])
+  let cooked = fry(batter, 3 min)
+}

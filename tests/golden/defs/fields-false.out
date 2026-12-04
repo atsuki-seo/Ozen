@@ -1,0 +1,3 @@
+error TYP032 durationMissing fields-false.ozen:2:8-2:14 args=["gather"]: duration missing
+result error errors=1 warnings=0 infos=0
+exit 1

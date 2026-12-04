@@ -1,0 +1,3 @@
+error NAM024 reservedName kitchen-reserved-name.ozen:2:1-6:2 args=["plate"]: reserved name
+result error errors=1 warnings=0 infos=0
+exit 1

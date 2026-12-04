@@ -1,0 +1,12 @@
+// args: check --options lax
+recipe dish {
+  ingredients {
+    pork: 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { pork }
+  }
+}
+options lax {
+  allow: ["undercooked", "SAF"]
+}

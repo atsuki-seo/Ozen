@@ -1,0 +1,13 @@
+// args: check
+action keepCool(x: Food<doneness <= par>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe below {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let mixed = combine([wash(carrot), sugar])
+  keepCool(mixed)
+}

@@ -1,0 +1,16 @@
+// args: check --options today
+kitchen today {
+  places {
+    sink: Sink
+  }
+}
+options today {
+  cooks: 1
+}
+recipe dish {
+  ingredients {
+    rice: 300 g
+  }
+  let options = rice |> wash
+  let picked = today
+}
