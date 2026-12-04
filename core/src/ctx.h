@@ -28,6 +28,12 @@ typedef struct ozni_diag {
   ozni_index name_text;
 } ozni_diag;
 
+typedef struct ozni_estimates {
+  ozni_table *sources;
+  ozni_index version;
+  bool on;
+} ozni_estimates;
+
 typedef struct ozni_ctx {
   const ozni_allocator *allocator;
   ozni_limits lim;
@@ -45,6 +51,7 @@ typedef struct ozni_ctx {
   bool limit_hit;
   bool oom;
   int level;
+  ozni_estimates est;
   struct ozni_buf *ir_json;
   struct ozni_buf *steps_json;
   struct ozni_buf *record_json;

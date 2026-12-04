@@ -2510,6 +2510,29 @@
         }
       ]
     },
+    "estimates": {
+      "additionalProperties": false,
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "sources": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "on",
+        "version",
+        "sources"
+      ],
+      "type": "object"
+    },
     "files": {
       "items": {
         "type": "string"
@@ -2588,7 +2611,7 @@
       "type": "array"
     },
     "schemaVersion": {
-      "const": 2
+      "const": 3
     },
     "signatures": {
       "items": {
@@ -2628,6 +2651,7 @@
     "level",
     "entry",
     "files",
+    "estimates",
     "outcome",
     "diagnostics"
   ],

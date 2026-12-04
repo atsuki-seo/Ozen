@@ -201,6 +201,19 @@ static ozni_index string_value(const ozni_project *pr, ozni_index file, ozni_ind
   return v != nullptr && v->kind == OZNI_N_String ? v->text : 0;
 }
 
+static ozni_index package_version(const ozni_project *pr, ozni_index file) {
+  const ozni_node *root = node(pr, file, pr->asts[file].root);
+  for (ozni_index i = root->first; i != 0; i = node(pr, file, i)->next) {
+    const ozni_node *d = node(pr, file, i);
+    for (ozni_index f = d->kind == OZNI_N_Package ? d->first : 0; f != 0; f = node(pr, file, f)->next) {
+      if (node(pr, file, f)->kind == OZNI_N_Field && str_eq(str_of(pr->c, node(pr, file, f)->text), "version")) {
+        return string_value(pr, file, f);
+      }
+    }
+  }
+  return 0;
+}
+
 static bool reserved_package(ozni_str name) {
   static const char *const names[] = {"std", "estimates"};
   for (size_t k = 0; k < sizeof names / sizeof names[0]; k++) {
@@ -1735,6 +1748,7 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   c->srcs = all;
   c->nsrcs = total;
   c->nuser = nuser;
+  c->est.on = c->set.estimates != OZNI_ESTIMATES_OFF;
   bool *parsed = ozni_arena_alloc(c->arena, total + 1);
   if (parsed == nullptr) {
     return false;
@@ -1745,6 +1759,11 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
         return false;
       }
       parsed[f] = true;
+    }
+  }
+  for (ozni_index f = (ozni_index)packaged_from; f < total; f++) {
+    if (parsed[f] && ozni_strcmp(all[f].path, "estimates/package.ozen") == 0) {
+      c->est.version = package_version(pr, f);
     }
   }
   if (ozni_table_count(c->diags) > 0) {

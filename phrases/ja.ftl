@@ -497,6 +497,7 @@ field-serve-at = 出す時刻（開始から）
 field-prefer = 優先すること
 field-diners = 一人ひとりの条件
 field-strict = 厳しい検査
+field-estimates = 推定
 field-allow = 許す診断
 field-warn = 警告にする診断
 field-deny = エラーにする診断

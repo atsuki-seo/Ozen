@@ -16,7 +16,7 @@ cases=0
 failed=0
 
 result() {
-  printf '{"schemaVersion":2,"ozenVersion":"0.1.0","level":0,"entry":null,"files":["a.ozen"],'
+  printf '{"schemaVersion":3,"ozenVersion":"0.1.0","level":0,"entry":null,"files":["a.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},'
   printf '"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[],'
   printf '"record":[{"dish":"soup","checks":true,"source":null,"lines":null,"slots":[%s],"coverage":[]}]}\n' "$1"
 }

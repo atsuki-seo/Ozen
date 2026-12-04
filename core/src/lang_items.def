@@ -37,6 +37,7 @@ OZNI_LANG(Hardness, enum, _, "The enum of the hardness of an ingredient, compare
 OZNI_LANG(Cleanup, enum, _, "The enum of the option that says when the tools are cleaned.")
 OZNI_LANG(Preference, enum, _, "The enum of the option that orders the schedules to prefer.")
 OZNI_LANG(StrictMode, enum, _, "The enum of the option that turns the strict diagnostics into errors.")
+OZNI_LANG(EstimatesMode, enum, _, "The enum of the option that turns the estimates on or off.")
 
 OZNI_LANG(Mixture, ingredient, _, "The type of the food that combining foods makes.")
 OZNI_LANG(Assembly, ingredient, _, "The type of the food that assembling layers makes.")
@@ -78,6 +79,7 @@ OZNI_LANG(lessWaiting, value, Preference, "The preference for a schedule in whic
 OZNI_LANG(fewerTools, value, Preference, "The preference for a schedule that uses fewer tools.")
 OZNI_LANG(steadyPace, value, Preference, "The preference for a schedule with an even load on the cooks.")
 OZNI_LANG(on, value, StrictMode, "The value of the option strict that turns the strict diagnostics into errors.")
+OZNI_LANG(off, value, EstimatesMode, "The value of the option estimates that skips the estimates.")
 
 OZNI_LANG(strict, property, _, "The diagnostics that become errors under the option strict.")
 OZNI_LANG(longWait, property, _, "The time a finished food may wait for its next step before the schedule reports the wait.")

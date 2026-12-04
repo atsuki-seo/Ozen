@@ -796,6 +796,7 @@ type Kitchen {
   tableware: [Vessel] = []
 }
 enum StrictMode { off, on }
+enum EstimatesMode { on, off }
 type DiagnosticName {
 }
 type Diner {
@@ -810,6 +811,7 @@ type Options {
   prefer: [Preference] = []
   diners: [Diner] = []
   strict: StrictMode = off
+  estimates: EstimatesMode = on
   allow: [DiagnosticName] = []
   warn: [DiagnosticName] = []
   deny: [DiagnosticName] = []

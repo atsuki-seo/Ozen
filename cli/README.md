@@ -112,9 +112,14 @@ options today {
 
 `--options today` reads the block of that name among the declarations of the target, and
 `--options options.ozen` reads it from a file; only the block named is read. `-s`, `-c`,
-`-t`, `--cleanup`, `--prefer`, and `--strict` replace the same field of the block, and
-`--allow`, `--warn`, and `--deny` apply after its lists. `ozen debug options` prints the
+`-t`, `--cleanup`, `--prefer`, `--strict`, and `--estimates` replace the same field of the block,
+and `--allow`, `--warn`, and `--deny` apply after its lists. `ozen debug options` prints the
 block and the condition flags, each as an `options` block.
+
+`--estimates on|off` (the field `estimates`, `on` by default) runs or skips the estimates
+stage, which reads the package `estimates`. With it off, the checks of the language report the
+same, and `check`, `build`, and `render` record `"on": false` in the `estimates` field of the
+result JSON.
 
 ## Bundles
 

@@ -59,8 +59,8 @@ static int usage(void) {
         "       ozen --version\n"
         "options: -k/--kitchen NAME|FILE --options NAME|FILE --entry NAME -s/--servings N -c/--cooks N\n"
         "         -t/--serve-at TIME --cleanup MODE --prefer A,B --strict --record --allow NAME --warn NAME --deny NAME\n"
-        "         --format text|json|sarif --emit LIST --fixes --max-input-bytes N --max-depth N --max-nodes N\n"
-        "         --max-steps N --fail-alloc-at N\n"
+        "         --format text|json|sarif --emit LIST --fixes --estimates on|off\n"
+        "         --max-input-bytes N --max-depth N --max-nodes N --max-steps N --fail-alloc-at N\n"
         "render:  --kind recipe|schedule|shopping|html|settings --lang ja|en --dialect NAME --stage NAME -o/--output FILE\n",
         stderr);
   return 2;
@@ -193,6 +193,7 @@ typedef struct cli_options {
   const char *cleanup;
   const char *prefer;
   const char *format;
+  const char *estimates;
   const char *kind;
   const char *lang;
   const char *dialect;
@@ -245,6 +246,7 @@ static int take_options(int argc, char **argv, heap *h) {
         {"--cleanup", nullptr, &opt.cleanup}, {"--prefer", nullptr, &opt.prefer}, {"--format", nullptr, &opt.format},
         {"--kind", nullptr, &opt.kind},       {"--lang", nullptr, &opt.lang},     {"--dialect", nullptr, &opt.dialect},
         {"--stage", nullptr, &opt.stage},     {"--output", "-o", &opt.output},
+        {"--estimates", nullptr, &opt.estimates},
     };
     bool done = false;
     for (size_t k = 0; k < sizeof with_value / sizeof with_value[0] && !done; k++) {
@@ -348,6 +350,12 @@ static int take_options(int argc, char **argv, heap *h) {
       strcmp(opt.format, "sarif") != 0) {
     return -1;
   }
+  if (opt.estimates != nullptr && strcmp(opt.estimates, "on") != 0 && strcmp(opt.estimates, "off") != 0) {
+    return -1;
+  }
+  settings.estimates = opt.estimates == nullptr               ? OZNI_ESTIMATES_FIELD
+                       : strcmp(opt.estimates, "on") == 0 ? OZNI_ESTIMATES_ON
+                                                          : OZNI_ESTIMATES_OFF;
   settings.json = opt.format != nullptr && strcmp(opt.format, "json") == 0;
   settings.entry = opt.entry;
   return out;
@@ -539,7 +547,8 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
       appends(&buf, &len, &cap, "\n");
     }
   }
-  bool any_level = levels && (opt.strict || opt.levels[0].n + opt.levels[1].n + opt.levels[2].n > 0);
+  bool any_level =
+      levels && (opt.strict || opt.estimates != nullptr || opt.levels[0].n + opt.levels[1].n + opt.levels[2].n > 0);
   if (condition_flags() || any_level) {
     char line[512];
     appends(&buf, &len, &cap, "options cli {\n");
@@ -565,6 +574,10 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
     }
     if (levels && opt.strict) {
       appends(&buf, &len, &cap, "  strict: on\n");
+    }
+    if (levels && opt.estimates != nullptr) {
+      snprintf(line, sizeof line, "  estimates: %s\n", opt.estimates);
+      appends(&buf, &len, &cap, line);
     }
     static const char *const lnames[3] = {"allow", "warn", "deny"};
     for (int k = 0; levels && k < 3; k++) {

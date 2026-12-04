@@ -3886,6 +3886,14 @@ static void options_levels(sema *s) {
   s->c->set.nlevels = n;
 }
 
+static void options_estimates(sema *s) {
+  ozni_index ef;
+  ozni_index mode = options_value(s, intern(s, "estimates", 9), &ef);
+  if (s->c->set.estimates == OZNI_ESTIMATES_FIELD && mode != 0 && nd(s, ef, mode)->kind == OZNI_N_Name) {
+    s->c->est.on = !str_is(S(s, nd(s, ef, mode)->text), LANG_OF(EstimatesMode, off));
+  }
+}
+
 static bool level_field(sema *s, ozni_index name) {
   ozni_str field = S(s, name);
   return str_is(field, "allow") || str_is(field, "warn") || str_is(field, "deny");
@@ -3986,6 +3994,7 @@ static void setup_configs(sema *s) {
   s->otfile = tf;
   s->otnode = tn;
   options_levels(s);
+  options_estimates(s);
   if (!only_flags(s) && s->level < 1) {
     s->level = 1;
   }

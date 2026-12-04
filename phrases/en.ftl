@@ -479,6 +479,7 @@ field-serve-at = Serve at (from the start)
 field-prefer = Preferences
 field-diners = Diners
 field-strict = Strict checks
+field-estimates = Estimates
 field-allow = Allowed diagnostics
 field-warn = Diagnostics as warnings
 field-deny = Diagnostics as errors

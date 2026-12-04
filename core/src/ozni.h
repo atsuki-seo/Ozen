@@ -32,7 +32,10 @@ typedef struct ozni_settings {
   bool json;
   bool api;
   bool schedule;
+  uint8_t estimates;
 } ozni_settings;
+
+enum { OZNI_ESTIMATES_FIELD, OZNI_ESTIMATES_ON, OZNI_ESTIMATES_OFF };
 
 enum { OZNI_LEVEL_ALLOW, OZNI_LEVEL_WARN, OZNI_LEVEL_DENY, OZNI_LEVEL_EXPECT };
 

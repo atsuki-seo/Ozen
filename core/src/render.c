@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "render.h"
 #include "text.h"
 
@@ -192,6 +193,7 @@ bool ozni_render_check(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     ozni_buf_puts(b, "\n");
   }
   *has_errors = counts[OZNI_SEV_ERROR] > 0;
+  ozni_estimates_line(c, b);
   ozni_buf_puts(b, *has_errors ? "result error errors=" : "result ok errors=");
   ozni_buf_putu(b, counts[OZNI_SEV_ERROR]);
   ozni_buf_puts(b, " warnings=");
@@ -244,7 +246,7 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     counts[v[i]->severity] += v[i]->hidden ? 0 : 1;
   }
   *has_errors = counts[OZNI_SEV_ERROR] > 0;
-  ozni_buf_puts(b, "{\"schemaVersion\":2,\"ozenVersion\":\"" OZEN_VERSION "\",\"level\":");
+  ozni_buf_puts(b, "{\"schemaVersion\":3,\"ozenVersion\":\"" OZEN_VERSION "\",\"level\":");
   ozni_buf_putu(b, (uint64_t)(c->level < 0 ? 0 : c->level));
   ozni_buf_puts(b, ",\"entry\":");
   if (c->set.entry != nullptr) {
@@ -257,7 +259,9 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     ozni_buf_puts(b, f == 0 ? "" : ",");
     ozni_buf_json(b, c->srcs[f].path, strlen(c->srcs[f].path));
   }
-  ozni_buf_puts(b, *has_errors ? "],\"outcome\":{\"status\":\"error\",\"errors\":" : "],\"outcome\":{\"status\":\"ok\",\"errors\":");
+  ozni_buf_puts(b, "],\"estimates\":");
+  ozni_estimates_json(c, b);
+  ozni_buf_puts(b, *has_errors ? ",\"outcome\":{\"status\":\"error\",\"errors\":" : ",\"outcome\":{\"status\":\"ok\",\"errors\":");
   ozni_buf_putu(b, counts[OZNI_SEV_ERROR]);
   ozni_buf_puts(b, ",\"warnings\":");
   ozni_buf_putu(b, counts[OZNI_SEV_WARNING]);

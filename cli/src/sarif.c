@@ -202,6 +202,29 @@ static void put_str(FILE *f, const char *s) {
   fputc('"', f);
 }
 
+static void put_value(FILE *f, const jv *v) {
+  if (v == nullptr || v->kind == J_NULL) {
+    fputs("null", f);
+  } else if (v->kind == J_BOOL) {
+    fputs(v->num != 0 ? "true" : "false", f);
+  } else if (v->kind == J_NUM) {
+    fprintf(f, "%lld", v->num);
+  } else if (v->kind == J_STR) {
+    put_str(f, v->str);
+  } else {
+    fputc(v->kind == J_OBJ ? '{' : '[', f);
+    for (size_t i = 0; i < v->n; i++) {
+      fputs(i == 0 ? "" : ",", f);
+      if (v->kind == J_OBJ) {
+        put_str(f, v->keys[i]);
+        fputc(':', f);
+      }
+      put_value(f, &v->items[i]);
+    }
+    fputc(v->kind == J_OBJ ? '}' : ']', f);
+  }
+}
+
 static void put_english(FILE *f, const char *name) {
   fputc('"', f);
   for (const char *s = name; *s != '\0'; s++) {
@@ -339,7 +362,9 @@ bool ozen_write_sarif(FILE *f, const char *json, size_t len) {
     }
     fputs("}", f);
   }
-  fputs("]}]}\n", f);
+  fputs("],\"properties\":{\"estimates\":", f);
+  put_value(f, get(&root, "estimates"));
+  fputs("}}]}\n", f);
   free(rules);
   release(&root);
   return true;
