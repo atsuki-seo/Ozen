@@ -49,28 +49,37 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 parse_entry() {
+  local line
   entry=$1
   rel=${entry#"$dir"/}
-  args=(check)
+  runs=()
   if [ -d "$entry" ]; then
     expected="$entry/expected.out"
-    [ -f "$entry/args" ] && read -r -a args < "$entry/args"
+    if [ -f "$entry/args" ]; then
+      while IFS= read -r line || [ -n "$line" ]; do
+        [ -n "$line" ] && runs+=("$line")
+      done < "$entry/args"
+    fi
     rundir=$entry
     target=()
   else
     rel=${rel%.ozen}
     expected="${entry%.ozen}.out"
-    first=$(head -n 1 "$entry")
-    case "$first" in
-      "// args: "*) read -r -a args <<< "${first#// args: }" ;;
-    esac
+    while IFS= read -r line; do
+      case "$line" in
+        "// args: "*) runs+=("${line#// args: }") ;;
+        *) break ;;
+      esac
+    done < "$entry"
     rundir=$(dirname "$entry")
     target=("$(basename "$entry")")
   fi
+  [ ${#runs[@]} -gt 0 ] || runs=(check)
+  read -r -a args <<< "${runs[0]}"
 }
 
 run_entry() {
-  local n=$1 status
+  local n=$1 status line
   parse_entry "$2"
   if [ -n "$json" ] || [ -n "$sarif" ]; then
     flags=()
@@ -95,11 +104,16 @@ run_entry() {
       fi
     fi
   fi
-  (cd "$rundir" && timeout "${OZP_RUN_TIMEOUT:-10}" "${runner[@]}" "${args[@]}" "${target[@]}") > "$work/$n.out" 2>/dev/null
-  status=$?
-  printf 'exit %s\n' "$status" >> "$work/$n.out"
+  : > "$work/$n.out"
+  echo 0 > "$work/$n.status"
+  for line in "${runs[@]}"; do
+    read -r -a args <<< "$line"
+    (cd "$rundir" && timeout "${OZP_RUN_TIMEOUT:-10}" "${runner[@]}" "${args[@]}" "${target[@]}") >> "$work/$n.out" 2>/dev/null
+    status=$?
+    printf 'exit %s\n' "$status" >> "$work/$n.out"
+    [ "$status" -eq 124 ] && echo 124 > "$work/$n.status"
+  done
   [ -n "$keep" ] && cp "$work/$n.out" "$keep/$(printf '%s' "$entry" | sed 's#/#%#g')"
-  echo "$status" > "$work/$n.status"
 }
 
 entries=()

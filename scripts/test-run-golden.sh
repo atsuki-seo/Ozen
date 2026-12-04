@@ -67,6 +67,15 @@ got=$(OZP_RUN_TIMEOUT=1 "$here/run-golden.sh" "$work/fake" "$g" --std-version 9.
 [ "$got" = "golden: 2 passed, 0 failed, 1 timed out" ] || { echo "FAIL jobs-timeout: got '$got'" >&2; failed=$((failed + 1)); }
 rm -rf "$g"/*
 expect empty "golden: 0 passed, 0 failed, 0 timed out" 1
+mkdir -p "$g/runs/pack"
+printf '// args: check --estimates on\n// args: fail --estimates off\nx\n' > "$g/runs/two.ozen"
+printf 'args: check --estimates on two.ozen\ncwd: runs\nexit 0\nargs: fail --estimates off two.ozen\ncwd: runs\nexit 1\n' \
+  > "$g/runs/two.out"
+printf 'check --estimates off\n\ncheck\n' > "$g/runs/pack/args"
+printf 'args: check --estimates off\ncwd: pack\nexit 0\nargs: check\ncwd: pack\nexit 0\n' > "$g/runs/pack/expected.out"
+expect runs "golden: 2 passed, 0 failed, 0 timed out" 0
+printf 'args: check --estimates on two.ozen\ncwd: runs\nexit 0\n' > "$g/runs/two.out"
+expect runs-all-compared "golden: 1 passed, 1 failed, 0 timed out" 1
 
 echo "test-run-golden: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
