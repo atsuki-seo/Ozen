@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 136 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 137 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -820,3 +820,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: KIT
 - Severity: error
 - Message: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
+
+## ASM009 `notEvaluated`
+
+- Category: ASM
+- Severity: info
+- Message: Without a kitchen, <arg1> has no value, so this statement was not evaluated
