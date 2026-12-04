@@ -27,6 +27,7 @@ tests/golden/menus/output-properties.out composite-type
 tests/golden/menus/single-recipe-ir.out composite-type
 tests/golden/menus/single-recipe-wrap.out composite-type
 tests/golden/mix/contents-shown.out composite-type
+tests/golden/mix/explicit-combine.out input-changed
 tests/golden/modules/qualified-call.out composite-type
 tests/golden/modules/qualified-make/expected.out composite-type
 tests/golden/names/duplicate-definition.out input-changed
@@ -38,6 +39,7 @@ tests/golden/quantity/fixed-amount.out composite-type
 tests/golden/record/buy-inline.out input-changed
 tests/golden/record/continuation-decl.out syntax-dump
 tests/golden/record/continuation.out input-changed
+tests/golden/record/cue-collision.out input-changed
 tests/golden/record/marks-wrong-place.out input-changed
 tests/golden/record/origin-argument.out input-changed
 tests/golden/record/origin-plate.out input-changed

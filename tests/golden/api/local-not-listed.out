@@ -386,6 +386,7 @@
 {"code":"SYN018","name":"removedSyntax"},
 {"code":"NAM023","name":"unknownField"},
 {"code":"NAM024","name":"reservedName"},
+{"code":"TYP027","name":"effectLost"},
 {"code":"TYP028","name":"effectForm"},
 {"code":"TYP029","name":"declarationKind"},
 {"code":"TYP032","name":"durationMissing"}

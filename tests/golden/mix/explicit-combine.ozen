@@ -1,11 +1,11 @@
 // args: debug ir
 recipe juice {
   ingredients {
-    milk1: Milk 300 ml
-    milk2: Milk 300 ml
+    berry1: Strawberry 150 g
+    berry2: Strawberry 150 g
   }
-  let blendedFirst = blend(milk1)
-  let blendedSecond = blend(milk2)
+  let blendedFirst = blend(berry1)
+  let blendedSecond = blend(berry2)
   let both = combine([blendedFirst, blendedSecond])
   let smoothie = blend(both)
 }

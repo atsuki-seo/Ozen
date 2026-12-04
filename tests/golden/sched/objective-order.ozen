@@ -20,9 +20,9 @@ recipe beefStew {
 }
 recipe carrotSalad {
   ingredients {
-    lettuce: 100 g
+    carrot: 100 g
   }
-  let s0 = rest(lettuce, 30 min)
+  let s0 = rest(carrot, 30 min)
   let s1 = h1(s0)
 }
 menu dinner {
