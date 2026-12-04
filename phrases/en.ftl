@@ -342,6 +342,7 @@ diag-removed-syntax = { $arg2 ->
 }
 diag-unknown-field = { $arg2 } is not a field or a section of { $arg1 }
 diag-reserved-name = { $arg1 } is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+diag-effect-lost = { $arg1 } changes nothing in { $arg2 }: no ingredient in it has an axis that { $arg1 } changes
 diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
 diag-declaration-kind = { $arg1 } ({ $arg3 }) cannot be written here; this position takes: { $arg2 }
 diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)

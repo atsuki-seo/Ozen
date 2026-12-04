@@ -127,6 +127,7 @@ REC:uncoveredLine
 SYN:removedSyntax
 NAM:unknownField
 NAM:reservedName
+TYP:effectLost
 TYP:effectForm
 TYP:declarationKind
 TYP:durationMissing

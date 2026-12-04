@@ -2788,6 +2788,33 @@ static void apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_
   }
 }
 
+static bool effects_lost(sema *s, const food *f, ozni_index afile, ozni_index output_type) {
+  bool any = false;
+  for (ozni_index ta = nd(s, afile, output_type)->first; ta != 0; ta = nd(s, afile, ta)->next) {
+    ozni_index alt = nd(s, afile, ta)->kind == OZNI_N_TypeArgs ? nd(s, afile, ta)->first : 0;
+    for (ozni_index a = alt != 0 ? nd(s, afile, alt)->first : 0; a != 0; a = nd(s, afile, a)->next) {
+      const ozni_node *an = nd(s, afile, a);
+      ozni_index xf, xn;
+      if (an->kind != OZNI_N_StateArg || an->first == 0 || !find_axis(s, afile, an->text, &xf, &xn)) {
+        continue;
+      }
+      any = true;
+      for (uint32_t i = 0; i < leaves(f); i++) {
+        const food *l = leaf(f, i);
+        for (uint32_t k = 0; k < l->naxes; k++) {
+          if (l->axes[k].axis == an->text) {
+            return false;
+          }
+        }
+        if (l->file == NONE) {
+          return false;
+        }
+      }
+    }
+  }
+  return any;
+}
+
 static food *food_new_in(sema *s, ozni_index file, ozni_index type) {
   ozni_index saved = s->mod;
   s->mod = mod_of_file(s, file);
@@ -4573,10 +4600,10 @@ static void soft_before_hard(sema *s, const value *items, uint32_t n, ozni_index
   }
 }
 
-static void check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
+static bool check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                            ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
   if (ptype == 0 || pf->file == NONE || satisfies_at(s, whole, pf, afile, ptype, 0)) {
-    return;
+    return true;
   }
   const ozni_node *act = nd(s, afile, anode);
   ozni_str arg_text = src_text(s, sfile, argn);
@@ -4609,6 +4636,7 @@ static void check_food_arg(sema *s, const food *whole, const food *pf, ozni_inde
       suggest_fix(s, pf, afile, anode, ptype, arg_text);
     }
   }
+  return false;
 }
 
 static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
@@ -5292,6 +5320,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     }
   }
   note_requirements(s, file, call, afile, anode, params, pnames, np);
+  bool unfit[32] = {false};
   for (uint32_t k = 0; k < np; k++) {
     if (params[k].kind != V_FOOD || argnodes[k] == 0) {
       continue;
@@ -5312,15 +5341,16 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         }
         const value *item = ozni_table_get(litems[k], i);
         if (item->kind == V_FOOD) {
-          check_food_arg(s, pf, item->f, afile, anode, ptype, pnames[k], file,
-                         item_node != 0 ? nd(s, file, item_node) : argn);
+          unfit[k] = !check_food_arg(s, pf, item->f, afile, anode, ptype, pnames[k], file,
+                                     item_node != 0 ? nd(s, file, item_node) : argn) ||
+                     unfit[k];
         }
         if (item_node != 0) {
           item_node = nd(s, file, item_node)->next;
         }
       }
     } else {
-      check_food_arg(s, pf, pf, afile, anode, ptype, pnames[k], file, argn);
+      unfit[k] = !check_food_arg(s, pf, pf, afile, anode, ptype, pnames[k], file, argn);
     }
   }
   ozni_index qfiles[32], qnodes[32], qtrails[32];
@@ -5370,7 +5400,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     mention(&refused[k]);
   }
   food *out = nullptr;
-  bool no_value = false;
+  bool no_value = false, lost = false;
   ozni_index output = 0;
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Output) {
@@ -5392,15 +5422,29 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   if (output != 0 && nd(s, afile, output)->kind == OZNI_N_TypeRef) {
     ozni_index df, dn;
     bool named = false;
+    uint32_t from = 0;
     for (uint32_t k = 0; k < np; k++) {
       if (pnames[k] == nd(s, afile, output)->text) {
         named = true;
         out = params[k].kind == V_FOOD && food_param(s, afile, pnodes[k]) ? food_copy(s, params[k].f) : nullptr;
+        from = k;
       }
     }
     if (out != nullptr && !effect_values_ok(s, afile, output, params, pnames, argnodes, np, file, call)) {
       out = nullptr;
       no_value = true;
+    } else if (out != nullptr && !unfit[from] && effects_lost(s, params[from].f, afile, output)) {
+      ozni_buf b = {.a = s->c->allocator};
+      put_food_type(s, &b, params[from].f);
+      if (b.failed) {
+        s->c->oom = true;
+      } else {
+        ozni_str args[2] = {S(s, act->text), {b.p != nullptr ? b.p : "", (uint32_t)b.len}};
+        diag_node(s, OZNI_D_TYP_effectLost, file, argnodes[from] != 0 ? nd(s, file, argnodes[from]) : call, args, 2);
+      }
+      ozni_buf_discard(&b);
+      bad = true;
+      lost = true;
     } else if (out != nullptr) {
       apply_effects(s, out, afile, output, params, pnames, np, file, call);
     } else if (!named && find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
@@ -5414,7 +5458,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       }
     }
   }
-  if (until != nullptr) {
+  if (until != nullptr && !lost) {
     const food *in = nullptr;
     bool timed = false;
     for (uint32_t k = 0; k < np; k++) {

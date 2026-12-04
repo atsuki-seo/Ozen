@@ -161,6 +161,7 @@ const ARG_KINDS = {
   removedSyntax: [],
   unknownField: [],
   reservedName: [],
+  effectLost: ['action'],
   effectForm: [],
   declarationKind: [],
   durationMissing: [],
