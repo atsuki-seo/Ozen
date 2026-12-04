@@ -1,0 +1,12 @@
+// args: debug steps
+recipe stew(servings: Count = 2) {
+  ingredients {
+    pork: 200 g
+  }
+  if servings > 9 {
+    let extra = buy Onion 1 pcs
+    let fried = fry(pork, extra)
+  } else {
+    let fried = fry(pork, 5 min)
+  }
+}
