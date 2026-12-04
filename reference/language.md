@@ -43,8 +43,8 @@ recipe salad(servings: 2) {
 4. Season cabbage, carrot with dressing.
 ```
 
-- A file holds declarations: `recipe`, `menu`, `kitchen`, `import`, and the declarations of
-  a library (`action`, `ingredient`, `unit` and others).
+- A file holds declarations: `recipe`, `menu`, `kitchen`, `options`, `import`, and the
+  declarations of a library (`action`, `ingredient`, `unit` and others).
 - `recipe NAME(servings: N) { ... }` declares a recipe. Parameters are written `name: value`
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
@@ -60,9 +60,13 @@ recipe salad(servings: 2) {
 - A type can name the state it needs: `Food<shape: peeled>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
-  with `serve` and `plate`.
+  with `serve` and `plate`. `choose perPerson from { make a, make b }` lets each diner pick.
 - `kitchen NAME { places {...} tools {...} tableware {...} }` describes the equipment, and
   `ozen debug schedule --entry MENU -k KITCHEN-FILE FILE` plans the work.
+- `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
+  with their `picks` and `allergies`; `--options NAME` selects the block.
+- `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
+  the state it gives, and in its body what it `uses` and how long it `takes`.
 - Comments are `// to the end of the line` and `/* ... */`.
 <!-- ai-guide:end -->
 
@@ -73,8 +77,16 @@ A file is a module named after its path. A folder with a `package.ozen` is a pac
 ```
 package kitchenBook {
   version: "0.1.0"
+  license: "CC-BY-4.0"
+  requires: {
+    std: "0.2"
+  }
 }
 ```
+
+The fields of `package` are `version`, `requires` (the packages it depends on, with their
+versions), `license` and `record` (`on` or `off`, see [Records](#records)). Another field is
+the error `PKG004`.
 
 `import soup.{soup}` makes the recipe `soup` of the module `soup` visible; `import jp` with
 `jp.cup` uses a unit from the module `jp`. The standard library `std` is always visible.
@@ -160,13 +172,38 @@ recipe scrambled(servings: 1) {
 Every value is used exactly once. A value that no step uses is reported as `unusedValue`;
 using a value twice is an error, because the first step already consumed it.
 
+Each argument must be of the sort of its parameter: a food, a quantity, a value of an enum or
+a piece of equipment. `fry(pork, high, 3 min)` puts a heat where a time is expected, and is
+`TYP015`.
+
+A mixture has no state of its own: a requirement is checked on each ingredient in it, and
+an effect changes each ingredient that has the axis of the effect. A step whose effects
+reach no ingredient is `effectLost`. Lettuce has no `doneness`, so frying it changes
+nothing:
+
+<!-- file: warmSalad.ozen -->
+```ozen
+recipe warmSalad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let fried = lettuce |> wash |> fry(1 min)
+}
+```
+
+<!-- run: ozen check warmSalad.ozen -->
+```text
+error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<prep has washed>"]: effect lost
+result error errors=1 warnings=0 infos=0
+```
+
 ## Result types
 
 `recipe name -> Type` declares the type of the recipe's result, the value of its last
 step. `Type` is a defined ingredient or alias, such as `CookedRice` or `Mixture`; another
-name is `undefined`. The result must be of that type, and the states written in `<...>`
-must hold for it. The check runs each time the recipe is made, with the arguments of that
-`make`. A value with arguments,
+name is `undefined`. The name of a recipe is not a type. The result must be of that type,
+and the states written in `<...>` must hold for it. The check runs each time the recipe is
+made, with the arguments of that `make`. A value with arguments,
 such as `shape: cut(dice, 3 mm)`, matches the arguments that are written, so `shape: cut`
 accepts any cut and `shape: cut(dice)` any size of dice. A result that does not match is
 `outputMismatch`:
@@ -214,7 +251,7 @@ result error errors=1 warnings=0 infos=0
 ## Menus and serving
 
 A menu makes recipes and plates the results. `serve` names a course, and each `plate`
-says how the dish is shared and on which tableware:
+says how the dish is shared (`perPerson` or `shared`) and on which tableware:
 
 <!-- file: lunch.ozen -->
 ```ozen
@@ -235,8 +272,17 @@ menu lunch(people: 2) {
 }
 ```
 
-<!-- run: ozen check --entry lunch lunch.ozen -->
+<!-- run: ozen debug ir --entry lunch lunch.ozen -->
 ```text
+ir lunch
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 400 ml
+  %5 = op combine %4, %3 : Water, Onion<shape: cut(slice, 3 mm)> -> Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> 548.26..649.988 g [0 s]
+  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
+  wave 1
+  %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM004 unlimitedEquipment lunch.ozen:10:6-10:11: unlimited equipment
 result ok errors=0 warnings=0 infos=1
 ```
@@ -244,27 +290,454 @@ result ok errors=0 warnings=0 infos=1
 The info `unlimitedEquipment` says that no kitchen was given, so the check assumed enough
 equipment.
 
+The menu's `people` is the number of people. `make soup` without `servings:` makes the
+recipe for that number; `make soup(servings: 4)` makes 4 servings. `plate perPerson` needs
+one vessel for each person.
+
+The result of `make soup` carries the label `soup`. The label is not part of the type: the
+plate shows it (`dish=soup` above, and the key `dish` of the plated input in the result
+JSON). It stays on the value through an action that returns its parameter, and a value made
+by `combine`, by `assemble` or by an action that gives another ingredient has no label.
+
 ## Kitchens and schedules
 
-A kitchen lists the places, tools and tableware. With a kitchen, `ozen` checks that the
-equipment is enough and plans the steps for each cook; [cli/README.md](../cli/README.md)
-shows a full schedule.
+A kitchen lists the equipment. With a kitchen, `ozen` checks that the equipment is enough
+and plans the steps for each cook; [cli/README.md](../cli/README.md) shows a full schedule.
 
-```
+<!-- file: home.ozen -->
+```ozen
+recipe greenTea(servings: 2) {
+  ingredients {
+    water: 150 ml per serving
+  }
+  let hot = boil(water, 3 min)
+}
+
 kitchen home {
   places {
     stove: IHStove { burners: 2 }
   }
   tools {
-    board: CuttingBoard
-    knife: Knife
     pot: Pot
+    kettle: Pot { capacity: 1 l }
   }
   tableware {
-    bowl: SoupBowl { count: 2 }
+    glass: Glass { count: 4 }
   }
+  calibration { stovetop: 1.2 }
 }
 ```
+
+<!-- run: ozen debug schedule -k home home.ozen -->
+```text
+schedule greenTea level=2 cooks=1
+  0..216 (216) %2 boil unattended [stove#1, pot#1]
+  total 216
+result ok errors=0 warnings=0 infos=0
+```
+
+A kitchen has four sections:
+
+| Section | What it holds |
+| --- | --- |
+| `places` | places to work: a stove, a counter, a sink |
+| `tools` | tools: pots, pans, knives, boards |
+| `tableware` | vessels to plate on |
+| `calibration` | a factor for each mode of `HeatSource` (`stovetop`, `oven`, `microwave`, `toaster`) that multiplies the times of the steps that use it; here the 3 min boil takes 216 s |
+
+An entry is `name: Kind` or `name: Kind { fields }`. An entry of `places` or `tools` names a
+`kind`, an entry of `tableware` a `vessel`. The fields come from the type of the kind's
+entry, such as `count`, `burners` and `capacity`. Another section, or a field written
+directly in the kitchen, is `unknownField`.
+
+`-k NAME` names a kitchen declared in the files that are checked; `-k FILE` reads one from a
+file. A schedule with a kitchen is level 2; one without a kitchen is level 0 or 1, and
+assumes enough equipment.
+
+## Options and diners
+
+An `options` block gives today's conditions. `--options NAME` selects one block; another
+block in the same file changes nothing.
+
+<!-- file: tea.ozen -->
+```ozen
+recipe greenTea(servings: 2) {
+  ingredients {
+    water: 150 ml per serving
+  }
+  let hot = boil(water, 3 min)
+}
+
+options today {
+  servings: 4
+  cooks: 2
+  serveAt: 3600 s
+  deny: ["unusedValue"]
+}
+```
+
+<!-- run: ozen debug schedule --options today tea.ozen -->
+```text
+schedule greenTea level=1 cooks=2
+  3420..3600 (3600) %2 boil unattended
+  total 3600
+result ok errors=0 warnings=0 infos=0
+```
+
+Its fields are the fields of `type Options` in `std`:
+
+| Field | Meaning | Flag that replaces it |
+| --- | --- | --- |
+| `servings` | the number of people, in place of the entry's `servings` or `people` | `-s` |
+| `cooks` | the number of cooks | `-c` |
+| `cleanup` | when to wash up: `none`, `beforeMeal`, `afterMeal` (needs a kitchen) | `--cleanup` |
+| `serveAt` | the time to serve; the schedule ends there | `-t` |
+| `prefer` | what the schedule favours: `fewerWashes`, `lessWaiting`, `fewerTools`, `steadyPace` | `--prefer` |
+| `diners` | the list of diners, each a `Diner { picks, allergies }` | |
+| `strict` | `on` turns the diagnostic group `strict` (vague amounts) into errors | `--strict` |
+| `allow`, `warn`, `deny` | lists of diagnostic names, as strings, whose severity to change | `--allow`, `--warn`, `--deny` |
+
+A flag replaces the same field of the block. A severity is decided in this order, later
+wins: its default, the block, the flags, the innermost annotation in the code. An options
+block or a condition flag makes the level 1 when there is no kitchen.
+
+`diners` lists the people at the table. Its length must be the number of people
+(`peopleCount` otherwise). Each `Diner` has `picks`, the names it chooses, and `allergies`,
+the allergens it must not get. Every `plate` is checked against the allergies of the diners
+who get it.
+
+`choose perPerson from { ... }` offers alternatives: `make r` is named by the recipe `r`,
+and `buy X amount` by the type `X`. Each diner's `picks` must name exactly one alternative
+of each `choose` (`pickUnmatched` otherwise). A `make` alternative is made for the diners
+who picked it, and a `plate perPerson` plates each diner's own alternative. Without
+`diners`, the people are split evenly and the info `evenChoice` says so.
+
+<!-- file: lunch.ozen -->
+```ozen
+recipe plainRice(servings: 1) {
+  ingredients {
+    rice: 150 g per serving
+  }
+  let washed = wash(rice)
+}
+
+menu lunch(people: 3) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}
+
+options today {
+  diners: [
+    Diner { picks: [Naan] },
+    Diner { picks: [plainRice], allergies: [wheat] },
+    Diner { picks: [Naan], allergies: [milk] }
+  ]
+}
+```
+
+<!-- run: ozen check --entry lunch --options today lunch.ozen -->
+```text
+info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
+error SAF004 allergen lunch.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
+result error errors=1 warnings=0 infos=1
+```
+
+Naan has milk in it. When the third diner picks the rice instead, the rice is made for two
+and the plate holds each diner's choice:
+
+<!-- file: lunch.ozen -->
+```ozen
+recipe plainRice(servings: 1) {
+  ingredients {
+    rice: 150 g per serving
+  }
+  let washed = wash(rice)
+}
+
+menu lunch(people: 3) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}
+
+options today {
+  diners: [
+    Diner { picks: [Naan] },
+    Diner { picks: [plainRice], allergies: [wheat] },
+    Diner { picks: [plainRice], allergies: [milk] }
+  ]
+}
+```
+
+<!-- run: ozen debug ir --entry lunch --options today lunch.ozen -->
+```text
+ir lunch
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %3 = buy Naan : Naan 2 pcs
+  wave 1
+  %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+```
+
+A `make r(servings: k)` alternative must have `k` equal to the number of diners who picked
+it (`peopleCount` otherwise). A choice can only be plated with `plate perPerson`.
+
+## Defining actions
+
+An action is a step that recipes call. Its definition says what each parameter must be,
+what the step changes, what it uses and how long it takes:
+
+<!-- file: blanch.ozen -->
+```ozen
+action blanch(x: Food<Vegetable, shape != inShell>, time: Time in 0 s<.. = 1 min) -> x<doneness: par> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  leaves: x on Pot
+  meta {
+    tip: "cool in cold water"
+  }
+}
+
+recipe greens(servings: 2) {
+  ingredients {
+    carrot: 1 pcs per serving
+  }
+  let pieces = carrot |> peel |> cut(rollCut)
+  let soft = blanch(pieces, 2 min)
+}
+```
+
+<!-- run: ozen debug ir blanch.ozen -->
+```text
+ir greens
+  %1 = in carrot : Carrot 2 pcs
+  %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=rollCut size=3 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op blanch %3 time=120 s : Carrot<shape: cut(rollCut, 3 mm)> -> Carrot<doneness: par, shape: cut(rollCut, 3 mm)> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
+result ok errors=0 warnings=0 infos=0
+```
+
+**Parameters.** A parameter's type gives its sort:
+
+- A food: `x: Food<...>` takes any ingredient, `x: Rice<...>` that ingredient or an alias
+  of it, and `xs: [Food]` a list. Inside `<...>` are the states and traits the value must
+  have: `axis: value`, `axis != value`, `axis >= value`, `axis has item`, alternatives
+  joined with `|`, and trait names such as `Vegetable`. A mixture is checked ingredient by
+  ingredient.
+- A quantity: `time: Time`, with an optional range (`in 0 s<..`) and a default (`= 1 min`).
+- A value of an enum: `heat: Heat = medium`.
+- A piece of equipment: a trait or a kind alone, such as `t: Tool`.
+
+The name of a parameter has no meaning of its own: `time` is a duration only because
+`takes time` says so.
+
+**Output.** `-> x<effects>` names a food parameter: the result of the call is the value
+passed for `x` with the effects applied. An effect is `axis: value`, `axis has item` or the
+name of a part, and its value may be a parameter (`shape: cut(style, size)`). On an ordered
+axis an effect raises the value and never lowers it. `-> x` returns the value unchanged.
+`-> CookedRice` turns the value into another ingredient, in its initial state; it keeps the
+allergens of what went in, and stays a hazard when something that went in was one.
+`-> (x<flesh>, x<skin>)` splits the value into its parts. An action without `->`, such as
+`plate` or `discard`, gives no value.
+
+**Body.** The fields of an action:
+
+| Field | Meaning |
+| --- | --- |
+| `uses` | the equipment and hands the step needs: traits and kinds such as `hands`, `Pot`, `HeatSource<stovetop>` (a mode), `FryingPan<heated: heat>` (preheated) |
+| `takes` | the duration: a time, a range, a parameter, or an expression such as `time / 2`; it is evaluated for each call |
+| `leaves` | dirt left on equipment: `leaves: oil on FryingPan`, or `leaves: x on Pot` for the dirt that the ingredient itself leaves |
+| `variant` | one way to do the step, with its own `uses`, `takes` and `leaves`; the scheduler picks one that the kitchen can do |
+| `steps` | a body of steps on the parameters, which the action stands for |
+| `combine` | `true` for an action that combines a list into one value, such as `combine` |
+| `structural` | `true` for an action that only regroups values and is not a step of its own |
+| `meta` | free data; it must parse, and nothing in it is read |
+
+An action needs a `takes`, in itself or in each variant, unless it has `steps` or
+`combine: true` (`durationMissing` otherwise); `clean` and `wipe` of `std` take their time
+from the equipment. `@unattended` on the `takes` line, on a
+variant or on the action says that the step needs no attention while it runs. `@source(NAME)`
+on the `takes` line names where the duration comes from.
+
+<!-- file: knead.ozen -->
+```ozen
+action knead(x: Food, minutes: Time) -> x {
+  uses hands, WorkSurface
+}
+```
+
+<!-- run: ozen check knead.ozen -->
+```text
+error TYP032 durationMissing knead.ozen:1:8-1:13 args=["knead"]: duration missing
+result error errors=1 warnings=0 infos=0
+```
+
+Variants and steps:
+
+<!-- file: steam.ozen -->
+```ozen
+action steam(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+  variant pot {
+    uses HeatSource<stovetop>, Pot
+    takes time
+  }
+  variant microwave {
+    uses HeatSource<microwave>, Container
+    takes time / 2 @unattended
+  }
+}
+
+action steamAndCool(x: Food<Vegetable>) -> x<doneness: done> {
+  steps {
+    x |> steam(10 min) |> chill(15 min)
+  }
+}
+
+recipe potatoes(servings: 2) {
+  ingredients {
+    potato: 1 pcs per serving
+  }
+  let cooled = potato |> wash |> steamAndCool
+}
+```
+
+<!-- run: ozen debug ir steam.ozen -->
+```text
+ir potatoes
+  %1 = in potato : Potato 2 pcs
+  %2 = op wash %1 : Potato -> Potato<prep has washed> 2 pcs [hands, Washing; 60..180 s]
+  %3 = choose steam %2 time=600 s : Potato<prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
+  %4 = op chill %3 time=900 s : Potato<doneness: done, prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs [Chilling; 900 s; unattended]
+result ok errors=0 warnings=0 infos=0
+```
+
+`extend action NAME { variant ... }` adds variants to an action of another module.
+
+## Definitions
+
+A library declares what recipes use: `dimension`, `unit`, `axis`, `enum`, `trait`,
+`ingredient`, `kind`, `vessel`, `dirt`, `alias`, `rule`, `property`, `source`, `action`,
+`type`. Each kind of declaration has a fixed list of fields; another field, or a bare word
+in the body, is `unknownField`. `ozen debug fields` prints the list with the type of each
+field. Every name in a definition must resolve, also in a definition that nothing uses.
+
+<!-- file: taro.ozen -->
+```ozen
+ingredient Taro : Vegetable, Peelable {
+  axes: doneness, shape, prep
+  leaves: soil
+  props {
+    unitWeight: 40..60 g/pcs
+    hardness: hard
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+  parts {
+    flesh {
+      traits: SkinEdible
+      props { yield: 80..90 % }
+    }
+    skin {
+      discard: true
+      props { yield: 10..20 % }
+    }
+  }
+  meta {
+    season { from: 9, to: 12 }
+  }
+}
+
+action skin(x: Taro) -> (x<flesh>, x<skin>) {
+  uses hands, WorkSurface
+  takes 1..2 min
+  leaves: soil on WorkSurface
+}
+
+recipe nimono(servings: 2) {
+  ingredients {
+    taro: Taro 3 pcs per serving
+  }
+  let (flesh, skinPart) = taro |> wash |> skin
+  let cooked = flesh |> cut(roughChop, 30 mm) |> simmer(until: doneness >= done)
+}
+```
+
+<!-- run: ozen debug ir taro.ozen -->
+```text
+ir nimono
+  %1 = in taro : Taro 6 pcs
+  %2 = op wash %1 : Taro -> Taro<prep has washed> 6 pcs [hands, Washing; 60..180 s]
+  %3 = op skin %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op simmer %4 heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2100..3420 s]
+result ok errors=0 warnings=0 infos=0
+```
+
+The simmer has no time, so `until:` estimates it from `heating`: the 30 mm pieces are three
+times as thick as `at`, so heating up takes 3² times `heatUp`, and then `soften`.
+
+The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
+traits and kinds for a `kind`, traits and vessels for a `vessel`.
+
+**`ingredient`**
+
+| Field | Meaning |
+| --- | --- |
+| `axes` | the axes whose state is tracked, such as `doneness, shape, prep` |
+| `initial` | the state at the start, such as `{ shape: inShell }` |
+| `leaves` | the dirt it leaves on what it touches |
+| `contains` | the share of each ingredient it is made of; a property it lacks is computed from them |
+| `structural` | `true` for an ingredient that only holds others, such as `Mixture` and `Assembly` |
+| `props` | the properties below |
+| `parts` | its parts, below |
+| `meta` | free data |
+
+The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
+`hardness` (`soft` or `hard`, for the order in which ingredients go into a pot), `safeDoneness` (the
+`doneness` it must reach to be safe), `refuse` (the share thrown away) and `heating`.
+`heating` has a section for each action: `heatUp` is the time to heat through at the
+thickness `at`, and grows with the square of the thickness; `soften` is added whatever the
+size; `direct` is a time that does not depend on the size; a value of `doneness`, such as
+`done: 10..14 min`, is the time to reach it.
+
+**A part** (in `parts` of an ingredient or a trait) is a name, with optional fields:
+`extends` (another part whose properties it shares), `traits` (traits the part adds),
+`discard` (`true` for a part that is thrown away) and `props` with `yield` (its share of the
+whole), `refuse`, `density` and `unitWeight`.
+
+**`trait`**: `parts` (parts that every ingredient with the trait has, as `RoundFish` gives a
+fish its cuts), `modes` (the modes of a capability, such as `stovetop` and `oven` of
+`HeatSource`) and `meta`.
+
+**`kind`**: a kind of equipment. `abstract` is `true` for a kind that only groups others
+(`Stove`), which tools do not offer as equipment. `props` holds the times the schedule adds:
+`washTime` (to wash a tool), `wipeTime` (to wipe a place), `runTime` (a dishwasher's run)
+and `preheatTime`. `meta` is free data.
+
+**`vessel`**: tableware to plate on, with `meta` only.
+
+**`dirt`**: what an ingredient or an action leaves on equipment. It has no fields; its
+parents say how it is cleaned, by the `rule` declarations.
+
+**`source`**: where values come from (see [Records](#records)): `kind`, `title`,
+`publisher`, `url`, `retrieved`, `location` and `quote`.
+
+`meta { ... }` is allowed in an `ingredient`, a `trait`, a `kind`, a `vessel` and an
+`action`. Its content must parse, and changing it changes neither the checks nor the
+schedule.
+
+A definition outside `std` must not take a name that the compiler knows, such as `Mixture`
+or `Food` (`reservedName`).
 
 ## Records
 
@@ -339,6 +812,85 @@ recipe sweetOmelet(servings: [unstated])
 ```text
 warning SCH012 durationUnknown sweetOmelet.ozen:19:15-19:101 args=["fry"]: duration unknown
 result ok errors=0 warnings=1 infos=0
+```
+
+## Removed syntax
+
+Some syntax of Ozen 0.2.0 is gone. Each removed construct is the error `SYN018`
+(`removedSyntax`), whose first argument is the word below and whose second is the
+replacement. The parser skips the construct and goes on, so one run reports every place
+to change. `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay
+reserved, and a name spelled like one of them is `reservedWord`.
+
+| Construct | Word | Replacement | Write instead |
+| --- | --- | --- | --- |
+| `parallel { branch a { ... } }` | `parallel` | `data flow` | the statements of each branch directly; the order of the steps comes from the values they use |
+| `macro m(x) { quote { ... } }` | `macro` | `action with steps` | an action with `steps`, or a recipe and `make` |
+| `quote { ... }` | `quote` | `action with steps` | the same |
+| `$x` | `$` | `action with steps` | the same |
+| `for x in xs { ... }` | `for` | `repeat` | `repeat N { ... }` |
+| `action a(x: Food) -> x where x: Trait` | `where` | `Food<Trait>` | the trait in the parameter's type: `x: Food<Trait>` |
+| `recipe r requires Oven { ... }` | `requires` | `uses` | nothing in the recipe; the `uses` of its actions give the equipment |
+| `tool t { ... }` | `tool` | `kind` | `kind T : Tool` |
+| `resource r` | `resource` | `kind` | a `kind`; `hands` is built in |
+| `a <-> b` | `<->` | `none` | nothing; the operator had no meaning |
+| `before any use` in a `rule` | `before any use` | `wash` | the case without a target: `rule r after Hazard: wash` |
+| a `uses` line that ends with `for 2 min` | `uses for` | `takes` | `takes 2 min` on its own line |
+| `steps { ... }` inside a `variant` | `steps in variant` | `takes` | the duration of the variant with `takes` |
+| a `kitchen` declared with the type `Options` | `kitchen : Options` | `options` | `options NAME { ... }` |
+
+The forms of action definitions changed too, without a diagnostic of their own: a food
+parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter
+(`-> x<...>`), and the duration is `takes`. A one-letter type that is not defined is
+`undefined`. In `options`, the list of people is `diners` with `Diner { picks, allergies }`.
+
+<!-- file: old.ozen -->
+```ozen
+action stew(x: Food) -> x<doneness: done> where x: Vegetable {
+  uses HeatSource<stovetop>, Pot
+  takes 10 min
+}
+
+recipe salad {
+  ingredients {
+    cabbage: 0.25 pcs
+    carrot: 0.5 pcs
+  }
+  parallel {
+    branch a { let cabbageCut = cabbage |> wash |> cut(julienne, 2 mm) }
+    branch b { let carrotCut = carrot |> peel |> cut(julienne, 2 mm) }
+  }
+}
+```
+
+<!-- run: ozen check old.ozen -->
+```text
+error SYN018 removedSyntax old.ozen:1:43-1:48 args=["where", "Food<Trait>"]: removed syntax
+error SYN018 removedSyntax old.ozen:11:3-11:11 args=["parallel", "data flow"]: removed syntax
+result error errors=2 warnings=0 infos=0
+```
+
+<!-- file: old.ozen -->
+```ozen
+action stew(x: Food<Vegetable>) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes 10 min
+}
+
+recipe salad {
+  ingredients {
+    cabbage: 0.25 pcs
+    carrot: 0.5 pcs
+  }
+  let cabbageCut = cabbage |> wash |> cut(julienne, 2 mm)
+  let carrotCut = carrot |> peel |> cut(julienne, 2 mm)
+  let mixed = toss([cabbageCut, carrotCut])
+}
+```
+
+<!-- run: ozen check old.ozen -->
+```text
+result ok errors=0 warnings=0 infos=0
 ```
 
 ## Checking

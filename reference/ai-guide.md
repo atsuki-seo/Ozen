@@ -39,8 +39,8 @@ recipe salad(servings: 2) {
 4. Season cabbage, carrot with dressing.
 ```
 
-- A file holds declarations: `recipe`, `menu`, `kitchen`, `import`, and the declarations of
-  a library (`action`, `ingredient`, `unit` and others).
+- A file holds declarations: `recipe`, `menu`, `kitchen`, `options`, `import`, and the
+  declarations of a library (`action`, `ingredient`, `unit` and others).
 - `recipe NAME(servings: N) { ... }` declares a recipe. Parameters are written `name: value`
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
@@ -56,9 +56,13 @@ recipe salad(servings: 2) {
 - A type can name the state it needs: `Food<shape: peeled>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
-  with `serve` and `plate`.
+  with `serve` and `plate`. `choose perPerson from { make a, make b }` lets each diner pick.
 - `kitchen NAME { places {...} tools {...} tableware {...} }` describes the equipment, and
   `ozen debug schedule --entry MENU -k KITCHEN-FILE FILE` plans the work.
+- `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
+  with their `picks` and `allergies`; `--options NAME` selects the block.
+- `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
+  the state it gives, and in its body what it `uses` and how long it `takes`.
 - Comments are `// to the end of the line` and `/* ... */`.
 
 ## Standard actions
