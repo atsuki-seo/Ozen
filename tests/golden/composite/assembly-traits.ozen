@@ -1,0 +1,39 @@
+// args: check
+recipe curry {
+  ingredients {
+    rice: CookedRice 200 g
+    milk: Milk 100 ml
+    pork: 100 g
+    buri: Buri 50 g
+    lettuce: Lettuce 30 g
+  }
+  let a = assemble { rice, milk }
+  let b = assemble { fry(pork, 10 min), lettuce }
+  let c = assemble { buri, a }
+  serve main {
+    plate perPerson on FlatPlate { c }
+    plate perPerson on FlatPlate { b }
+  }
+}
+recipe nested {
+  ingredients {
+    pork: 100 g
+    chicken: Chicken 100 g
+    egg: 2 pcs
+  }
+  let inner = assemble { pork, chicken }
+  let outer = assemble { inner, egg }
+  let fried = fry(outer, 10 min)
+  serve main {
+    plate perPerson on FlatPlate { fried }
+  }
+}
+recipe twice {
+  ingredients {
+    pork: 100 g
+    pork2: Pork 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { assemble { pork, pork2 } }
+  }
+}

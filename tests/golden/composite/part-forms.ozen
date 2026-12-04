@@ -1,0 +1,102 @@
+// args: debug steps
+recipe caseA {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+  store(rice / 2)
+  store(rice / 2)
+  wash(rice)
+}
+recipe caseB {
+  ingredients {
+    rice: 1200 g
+  }
+  wash(rice)
+  store(rice / 2)
+}
+recipe caseC {
+  ingredients {
+    rice: 1200 g
+  }
+  let (x, rest) = split(rice, 400 g)
+  store(x)
+  store(rest)
+  store(rice / 2)
+  let (y, z) = split(rice, 100 g)
+}
+recipe caseD {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 3)
+  let (x, rest) = split(rice, 800 g)
+  store(x)
+  store(rest)
+  wash(rice)
+}
+recipe caseE {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 3)
+  let (x, rest) = split(rice, 900 g)
+  store(rice / 3)
+}
+recipe caseF {
+  ingredients {
+    rice: 1200 g
+  }
+  let h = rice / 2
+  store(h / 2)
+  store(h / 2)
+  store(h / 2)
+  store(rice / 2)
+}
+recipe caseG {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+}
+recipe caseH {
+  ingredients {
+    rice: 1200 g
+    egg: 3 pcs
+  }
+  combine([rice / 2, rice])
+  store(egg / 3)
+  store(egg / 3)
+  store(egg / 3)
+  store(egg / 3)
+}
+recipe boundC {
+  ingredients {
+    rice: 1200 g
+  }
+  let xs = [rice / 2, rice / 3, rice / 4]
+  combine(xs)
+}
+recipe boundD {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+  serve main {
+    plate perPerson on RiceBowl { rice }
+  }
+}
+recipe boundE {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+  assemble { rice, rice / 2 }
+}
+recipe caseI {
+  ingredients {
+    tomato: 3 pcs
+  }
+  store(tomato / 2)
+  wash(tomato)
+}

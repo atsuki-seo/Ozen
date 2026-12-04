@@ -1,0 +1,75 @@
+// args: check
+ingredient Mayo : Sauce {
+  axes: []
+  contains: { Egg: 10..20 % }
+}
+ingredient Offal : Hazard {
+  axes: []
+}
+ingredient Paste {
+  axes: []
+}
+ingredient SafePaste : RawEdible {
+  axes: []
+}
+action grindPaste(x: Food) -> Paste {
+  uses hands
+  takes 2 min
+}
+action grindSafe(x: Food) -> SafePaste {
+  uses hands
+  takes 2 min
+}
+action grindTwo(x: Food, y: Food) -> Paste {
+  uses hands
+  takes 2 min
+}
+recipe a {
+  ingredients {
+    mayo: Mayo 10 g
+    offal: Offal 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { mayo, offal }
+  }
+}
+recipe cooked {
+  ingredients {
+    chicken: Chicken 100 g
+  }
+  let paste = grindPaste(fry(chicken, 10 min))
+  serve main {
+    plate perPerson on FlatPlate { paste }
+  }
+}
+recipe buri {
+  ingredients {
+    buri: Buri 100 g
+    lettuce: Lettuce 50 g
+  }
+  let paste = grindPaste(buri)
+  let green = grindPaste(lettuce)
+  serve main {
+    plate perPerson on FlatPlate { paste, green }
+  }
+}
+recipe safe {
+  ingredients {
+    chicken: Chicken 100 g
+  }
+  let paste = grindSafe(chicken)
+  serve main {
+    plate perPerson on FlatPlate { paste }
+  }
+}
+recipe two {
+  ingredients {
+    lettuce: Lettuce 100 g
+    egg: 1 pcs
+    milk: 50 ml
+  }
+  let paste = grindTwo(lettuce, [crack(egg), milk])
+  serve main {
+    plate perPerson on FlatPlate { paste }
+  }
+}

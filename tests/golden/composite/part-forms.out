@@ -1,0 +1,79 @@
+recipe caseA
+  rice : Rice 1200 g
+  %1 = store(rice/2)
+  %2 = store(rice/2)
+  %3 = store(rice/2)
+  %4 = wash(rice) : Rice<prep has washed> 1200 g
+recipe caseB
+  rice : Rice 1200 g
+  %1 = wash(rice) : Rice<prep has washed> 1200 g
+  %2 = store(rice/2)
+recipe caseC
+  rice : Rice 1200 g
+  %1 = split(rice, 400 g) : (Rice 400 g, Rice 800 g)
+  %2 = store(%1.1)
+  %3 = store(%1.2)
+  %4 = store(rice/2)
+  %5 = split(rice, 100 g) : (Rice 100 g, Rice 1100 g)
+recipe caseD
+  rice : Rice 1200 g
+  %1 = store(rice/3)
+  %2 = split(rice, 800 g) : (Rice 800 g, Rice 0 g)
+  %3 = store(%2.1)
+  %4 = store(%2.2)
+  %5 = wash(rice) : Rice<prep has washed> 1200 g
+recipe caseE
+  rice : Rice 1200 g
+  %1 = store(rice/3)
+  %2 = store(rice/3)
+recipe caseF
+  rice : Rice 1200 g
+  %1 = store(rice/2/2)
+  %2 = store(rice/2/2)
+  %3 = store(rice/2/2)
+  %4 = store(rice/2)
+recipe caseG
+  rice : Rice 1200 g
+  %1 = store(rice/2)
+recipe caseH
+  rice : Rice 1200 g
+  egg : Egg 3 pcs
+  %1 = combine([rice/2, rice]) : Mixture<contains Rice> 1800 g
+  %2 = store(egg/3)
+  %3 = store(egg/3)
+  %4 = store(egg/3)
+  %5 = store(egg/3)
+recipe boundC
+  rice : Rice 1200 g
+  %1 = combine([rice/2, rice/3, rice/4]) : Mixture<contains Rice> 1300 g
+recipe boundD
+  rice : Rice 1200 g
+  %1 = store(rice/2)
+  serve main
+    plate perPerson on RiceBowl { rice }
+recipe boundE
+  rice : Rice 1200 g
+  %1 = store(rice/2)
+  %2 = assemble(rice, rice/2) : Assembly<contains Rice> 1800 g
+recipe caseI
+  tomato : Tomato 3 pcs
+  %1 = store(tomato/2)
+  %2 = wash(tomato) : Tomato<prep has washed> 3 pcs
+error LIN002 insufficient part-forms.ozen:8:9-8:17 args=["rice", "600 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:9:8-9:12 args=["rice", "1200 g", "0 g"]: insufficient
+error LIN001 doubleUse part-forms.ozen:16:9-16:13 args=["rice"]: double use
+error LIN001 doubleUse part-forms.ozen:25:9-25:13 args=["rice"]: double use
+error LIN001 doubleUse part-forms.ozen:26:22-26:26 args=["rice"]: double use
+error LIN002 insufficient part-forms.ozen:36:8-36:12 args=["rice", "1200 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:43:19-43:37 args=["rice", "900 g", "800 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:44:9-44:17 args=["rice", "400 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:53:9-53:14 args=["h", "300 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:67:22-67:26 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:71:9-71:16 args=["egg", "1 pcs", "0 pcs"]: insufficient
+error LIN002 insufficient part-forms.ozen:77:33-77:41 args=["rice", "300 g", "200 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:86:35-86:39 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:94:14-94:18 args=["rice", "1200 g", "600 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:94:20-94:28 args=["rice", "600 g", "0 g"]: insufficient
+error LIN002 insufficient part-forms.ozen:101:8-101:14 args=["tomato", "3 pcs", "1.5 pcs"]: insufficient
+result error errors=16 warnings=0 infos=0
+exit 1

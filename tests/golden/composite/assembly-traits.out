@@ -1,0 +1,5 @@
+error TYP014 vesselLiquid assembly-traits.ozen:14:36-14:37 args=["c", "FlatPlate"]: vessel liquid
+error TYP006 stateRequired assembly-traits.ozen:26:19-26:24 args=["fry", "x", "outer"]: state required
+error SAF001 undercooked assembly-traits.ozen:37:36-37:60 args=["Pork", "raw"]: undercooked
+result error errors=3 warnings=0 infos=0
+exit 1

@@ -1,0 +1,24 @@
+// args: check
+ingredient Paste {
+  axes: doneness
+}
+action blendAll(xs: [Food]) -> Paste {
+  uses hands
+  takes 2 min
+}
+action blendTwo(x: Food, ys: [Food]) -> Paste {
+  uses hands
+  takes 2 min
+}
+recipe caseA {
+  ingredients {
+    pork: 100 g
+    milk: 50 ml
+    egg: 1 pcs
+  }
+  let paste = blendAll([pork, milk])
+  let other = blendTwo(crack(egg), [])
+  serve main {
+    plate perPerson on FlatPlate { paste, other }
+  }
+}

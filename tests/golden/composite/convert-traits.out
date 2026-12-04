@@ -1,0 +1,6 @@
+error TYP014 vesselLiquid convert-traits.ozen:33:36-33:40 args=["mayo", "FlatPlate"]: vessel liquid
+error SAF001 undercooked convert-traits.ozen:42:36-42:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-traits.ozen:53:36-53:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-traits.ozen:73:36-73:41 args=["Paste", "raw"]: undercooked
+result error errors=4 warnings=0 infos=0
+exit 1
