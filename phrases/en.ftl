@@ -348,6 +348,7 @@ diag-declaration-kind = { $arg1 } ({ $arg3 }) cannot be written here; this posit
 diag-people-count = There are { $arg1 } diners, but the number of people is { $arg2 }
 diag-pick-unmatched = The picks of diner { $arg1 } must name exactly one alternative of this choice
 diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
+diag-vessel-missing = This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 
 ## Text parts
 heading-ingredients = Ingredients

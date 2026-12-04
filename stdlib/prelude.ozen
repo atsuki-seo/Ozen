@@ -859,7 +859,6 @@ type DiagnosticName {
 type Diner {
   picks: [Dish] = []
   allergies: [AllergenKind] = []
-  avoids: [Tool] = []
 }
 type Options {
   servings: Count? in 1..

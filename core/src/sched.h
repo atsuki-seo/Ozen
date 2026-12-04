@@ -22,7 +22,6 @@ typedef struct ozni_sched_alt {
   uint32_t ngroups;
   uint32_t first_mark;
   uint32_t nmarks;
-  uint64_t banned;
   uint64_t hold_mask;
   bool hands;
 } ozni_sched_alt;

@@ -138,9 +138,6 @@ static bool fit(const ozni_sched *s, const state *st, uint32_t ti, const ozni_sc
     bool found = false;
     ozni_rat best = now;
     for (uint32_t c = 1; c <= s->cooks; c++) {
-      if (c <= 64 && (alt->banned >> (c - 1) & 1) != 0) {
-        continue;
-      }
       ozni_rat at = later(st->cook_free[c], now);
       for (uint32_t pass = 0; pass <= s->nblocks; pass++) {
         for (uint32_t k = 0; k < s->nblocks; k++) {

@@ -167,6 +167,7 @@ const ARG_KINDS = {
   peopleCount: [],
   pickUnmatched: [],
   durationMissing: [],
+  vesselMissing: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

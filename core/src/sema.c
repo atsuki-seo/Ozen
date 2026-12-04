@@ -3234,7 +3234,13 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
   ozni_index df, dn;
   if (nd(s, vfile, vnode)->kind == OZNI_N_Construct && find_from(s, tfile, bn->text, &df, &dn) &&
       nd(s, df, dn)->kind == OZNI_N_Type) {
-    for (ozni_index c = nd(s, vfile, vnode)->first; c != 0; c = nd(s, vfile, c)->next) {
+    const ozni_node *rec = nd(s, vfile, vnode);
+    if (!defined_anywhere(s, rec->text)) {
+      ozni_str arg = S(s, rec->text);
+      diag(s, OZNI_D_NAM_undefined, vfile, rec->span.start, rec->span.start + arg.len, &arg, 1);
+      return false;
+    }
+    for (ozni_index c = rec->first; c != 0; c = nd(s, vfile, c)->next) {
       const ozni_node *cn = nd(s, vfile, c);
       ozni_index ff, fn;
       if (cn->kind != OZNI_N_Entry) {
@@ -7281,6 +7287,34 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
 }
 
 static void check_cooked(sema *s, const food *f, ozni_index node);
+static bool person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
+
+static void plate_allergens(sema *s, const ozni_node *plate, const ozni_node *item, const food *f) {
+  uint32_t diners;
+  ozni_index list = diners_list(s, &diners), kinds[16];
+  uint32_t nk = list != 0 ? food_allergens(s, f, kinds, 16) : 0;
+  for (uint32_t a = 0; a < nk; a++) {
+    bool listed = false;
+    for (ozni_index p = nd(s, s->ofile, list)->first; !listed && p != 0; p = nd(s, s->ofile, p)->next) {
+      listed = person_allergic(s, s->ofile, p, kinds[a]);
+    }
+    if (listed) {
+      ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->file, item)};
+      diag_node(s, OZNI_D_SAF_allergen, s->file, plate, args, 2);
+    }
+  }
+}
+
+static bool dish_vessel(const sema *s, const food *f) {
+  for (ozni_index c = f->made_node != 0 ? nd(s, f->made_file, f->made_node)->first : 0; c != 0;
+       c = nd(s, f->made_file, c)->next) {
+    const ozni_node *an = nd(s, f->made_file, c);
+    if (an->kind == OZNI_N_Annotation && str_is(S(s, an->text), "vessel") && an->first != 0) {
+      return true;
+    }
+  }
+  return false;
+}
 
 static void eval_serve(sema *s, const ozni_node *serve) {
   ozni_index hold = named(s, LANG(HoldsLiquid));
@@ -7309,13 +7343,14 @@ static void eval_serve(sema *s, const ozni_node *serve) {
     ozni_buf_puts(&line, "    plate ");
     ozni_str pname = S(s, pn->text);
     ozni_buf_put(&line, pname.p, pname.len);
-    bool first_item = true;
+    bool first_item = true, bad = false;
     ozni_index on = 0;
     for (ozni_index c = pn->first; c != 0; c = nd(s, s->file, c)->next) {
       if (nd(s, s->file, c)->kind == OZNI_N_On) {
         on = c;
       }
     }
+    bool vessel = on != 0;
     if (on != 0) {
       bool first_vessel = true;
       ozni_buf_puts(&line, " on");
@@ -7340,8 +7375,10 @@ static void eval_serve(sema *s, const ozni_node *serve) {
       }
       bool each = v.kind == V_CHOICE && !str_is(S(s, pn->text), "shared");
       if (v.kind != V_FOOD && !each) {
+        bad = bad || failed(s, &v);
         if (!one_fits(s, SORT_FOOD, c, &v)) {
           mention(&v);
+          bad = true;
         }
         continue;
       }
@@ -7355,6 +7392,10 @@ static void eval_serve(sema *s, const ozni_node *serve) {
         if (one.f->made_node == 0) {
           check_cooked(s, one.f, c);
         }
+        if (!each) {
+          plate_allergens(s, pn, item, one.f);
+        }
+        vessel = vessel || dish_vessel(s, one.f);
         if (nplated < 16) {
           info.items[nplated] = c;
           choices[nplated] = each ? v.choice : 0;
@@ -7382,6 +7423,9 @@ static void eval_serve(sema *s, const ozni_node *serve) {
           }
         }
       }
+    }
+    if (!vessel && !bad) {
+      diag_node(s, OZNI_D_KIT_vesselMissing, s->file, pn, nullptr, 0);
     }
     info.nitems = nplated;
     info.timing = timing_of(s, s->file, p, &info.limit, &info.on);
@@ -7558,6 +7602,18 @@ static void put_vessels(sema *s, ozni_buf *b, ozni_index file, ozni_index node) 
   }
 }
 
+static bool has_serve(const sema *s, ozni_index file, const ozni_node *dish) {
+  for (ozni_index c = dish->first; c != 0; c = nd(s, file, c)->next) {
+    for (ozni_index st = nd(s, file, c)->kind == OZNI_N_Block ? nd(s, file, c)->first : 0; st != 0;
+         st = nd(s, file, st)->next) {
+      if (nd(s, file, st)->kind == OZNI_N_Serve) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 static void wrap_plate(sema *s, ozni_index file, ozni_index dish) {
   ozni_index ann = 0;
   for (ozni_index c = nd(s, file, dish)->first; c != 0; c = nd(s, file, c)->next) {
@@ -7587,6 +7643,13 @@ static void wrap_plate(sema *s, ozni_index file, ozni_index dish) {
   }
 }
 
+static void no_plating(sema *s, ozni_index file, const ozni_node *dish) {
+  ozni_str arg = S(s, dish->text);
+  uint32_t start, end;
+  name_span(dish, arg, &start, &end);
+  diag(s, OZNI_D_ASM_noPlating, file, start, end, &arg, 1);
+}
+
 static void wrap_entry(sema *s, ozni_index file, const ozni_node *dish) {
   ozni_index vessel = 0;
   for (ozni_index c = dish->first; c != 0; c = nd(s, file, c)->next) {
@@ -7596,10 +7659,7 @@ static void wrap_entry(sema *s, ozni_index file, const ozni_node *dish) {
     }
   }
   if (vessel == 0) {
-    ozni_str arg = S(s, dish->text);
-    uint32_t start, end;
-    name_span(dish, arg, &start, &end);
-    diag(s, OZNI_D_ASM_noPlating, file, start, end, &arg, 1);
+    no_plating(s, file, dish);
     return;
   }
   if (!printing(s)) {
@@ -9644,21 +9704,6 @@ static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
   return 0;
 }
 
-static bool person_avoids(sema *s, ozni_index file, ozni_index person, ozni_index text) {
-  for (ozni_index e = nd(s, file, person)->first; e != 0; e = nd(s, file, e)->next) {
-    const ozni_node *en = nd(s, file, e);
-    if (en->kind != OZNI_N_Entry || !str_is(S(s, en->text), "avoids") || en->first == 0) {
-      continue;
-    }
-    for (ozni_index v = nd(s, file, en->first)->first; v != 0; v = nd(s, file, v)->next) {
-      if (nd(s, file, v)->text == text) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
 static void put_count(char *buf, size_t *len, uint32_t x) {
   char rev[16];
   size_t n = 0;
@@ -10363,15 +10408,6 @@ static void schedule_dish(sema *s, ozni_index name) {
               ival_mul((ozni_ival){alt.lo, alt.hi}, factor.v, &scaled)) {
             alt.lo = scaled.lo;
             alt.hi = scaled.hi;
-          }
-          for (ozni_index pi = people != 0 && nd(s, s->ofile, people)->kind == OZNI_N_List
-                                   ? nd(s, s->ofile, people)->first
-                                   : 0,
-                          who = 0;
-               pi != 0; pi = nd(s, s->ofile, pi)->next, who++) {
-            if (who < 64 && person_avoids(s, s->ofile, pi, req->text)) {
-              alt.banned |= (uint64_t)1 << who;
-            }
           }
           if (s->level < 2) {
             continue;
@@ -12080,6 +12116,9 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     wrap_entry(s, m->file, n);
+  }
+  if (s->entry_dish && n->kind == OZNI_N_Menu && !has_serve(s, m->file, n)) {
+    no_plating(s, m->file, n);
   }
   if (s->entry_dish) {
     level_assumptions(s, m->file, n);
