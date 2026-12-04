@@ -14,7 +14,10 @@ ozen render [OPTIONS] [ENTRY|FILE]      # text or HTML through the renderer
 ozen bundle [ENTRY|DIR] [-o FILE]       # one shareable file
 ozen unbundle FILE [-o DIR]             # back to module files
 ozen debug ast|modules|definitions|steps|requires|ir|schedule|entry|options
-ozen debug record|annotations [FILE]
+ozen debug record [FILE]
+ozen debug annotations                  # each built-in annotation and its targets
+ozen debug fields                       # each field of each kind of declaration, with its type
+ozen debug std-check                    # the definition checks over the embedded std
 ```
 
 A cookbook written from a source can be checked as a record: `--record` (or `record: on` in
@@ -31,7 +34,8 @@ it never overwrites either file.
 ## Check levels
 
 A kitchen spec (`-k`) and today's conditions (`--options`, or `-s`, `-c`, `-t`) deepen
-the check from a recipe alone (level 0) to equipment (level 1) and a schedule (level 2).
+the check from a recipe alone (level 0) to today's conditions (level 1) and a kitchen with a
+full schedule (level 2).
 For example, with these two files:
 
 <!-- file: soup.ozen -->
@@ -95,6 +99,22 @@ result ok errors=0 warnings=0 infos=3
 
 Times are in seconds. Each step line shows start..end, the latest start in
 parentheses, the step, the cook (or `unattended`), and the equipment.
+
+Today's conditions are an `options` block, with the fields of `type Options` in `std`:
+
+<!-- file: options.ozen -->
+```ozen
+options today {
+  cleanup: afterMeal
+  diners: [Diner { allergies: [egg] }, Diner { }]
+}
+```
+
+`--options today` reads the block of that name among the declarations of the target, and
+`--options options.ozen` reads it from a file; only the block named is read. `-s`, `-c`,
+`-t`, `--cleanup`, `--prefer`, and `--strict` replace the same field of the block, and
+`--allow`, `--warn`, and `--deny` apply after its lists. `ozen debug options` prints the
+block and the condition flags, each as an `options` block.
 
 ## Bundles
 

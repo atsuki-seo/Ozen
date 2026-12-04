@@ -32,7 +32,7 @@ The core of the processor is written once in a C-family language and runs on Web
 | Users | People who love cooking + have programming background |
 | Types | **Dimension types** for quantities, **state types** for ingredients, **linear types** for consumed resources. Kitchen specs and build-time conditions are also type-checked |
 | Concurrency | The writer only declares "logically independent". Whether things really run in parallel is **decided by the scheduler from resource constraints** |
-| Extensibility | Units, ingredients, actions, resources and steps can be defined and extended inside the language. **Metaprogramming is planned up to level 3** (see below) |
+| Extensibility | Units, ingredients, actions, kinds of equipment and steps can be defined and extended inside the language. **Compile-time evaluation (`if`, `repeat`) is level 3** (§4.3) |
 | Compilation | No machine code. **Build an unambiguous, type-checked DAG (IR) and output it per target** |
 | Implementation | The core is written once in a **C-family language** (see §9) |
 | Platforms | **Web (WASM), iOS, Android, Linux** (macOS is supported in the same line) |
@@ -75,7 +75,7 @@ iOS and others do not allow JIT or dynamic code generation on the device, but th
    - **Counts share one dimension (count)**: counter words (the Japanese words for pieces, sticks, sheets, heads and so on) are a display matter, so phrase files add them (§7.1). Each ingredient holds a typical weight per piece as an attribute ("1 head of cabbage ≈ 1 kg"), so counts convert to weight. Fractions such as ¼ head are kept as rationals as they are.
 2. **State types (ingredient state)**
    - An action's signature declares the input state and the output state. An action declares only "which axes it changes and how", and does not touch the other axes (e.g. `fry` advances doneness and does not change shape).
-   - Example: `peel: Onion<shape: whole> -> Onion<shape: peeled>` / `slice: Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)>`
+   - Example: `peel(x: Onion<shape: whole>) -> x<shape: peeled>` / `slice(x: Onion<shape: peeled>) -> x<shape: cut(slice, 3 mm)>`
    - Calling `slice` after forgetting `peel` is a type error.
    - **State is a combination of independent axes** (not one single chain of transitions). With one chain, the number of states grows with every combination, and reverse-order cooking such as "boil, then peel (potatoes, eggs)" or "grill, then cut (steak)" cannot be written.
    - **Three kinds of axis types**:
@@ -97,11 +97,13 @@ iOS and others do not allow JIT or dynamic code generation on the device, but th
 
    - **Heating and browning are independent**: cooking that browns only the surface and cooks the inside at low heat (roast beef, etc.) is easy to write.
    - **Food safety check**: raw pork, chicken and the like (`Hazard`) are an error unless `doneness >= done` before serving (§6.1). Ingredients meant to be eaten raw, such as sashimi, are exempted in that ingredient's definition.
-   - **Mixing makes a new value**: once onion, meat and roux are simmered, they become a new value, "curry", and from then on the actions see the state as curry. Linear-type amounts are kept as a total. The mixture still lists the ingredients it contains, each with its own state, and its type shows them: `Mixture<doneness: done, contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`. Mixing mixtures joins their lists into one flat list, an action on the mixture raises each ingredient's doneness to the mixture's, and an ingredient shown with the same state twice is shown once.
-     - However, for the undercooking check, a mixture remembers doneness per ingredient. When a heating action raises the mixture's doneness, each ingredient becomes the larger of "the ingredient's current value" and "the mixture's new value", and serving checks each ingredient (so in an oyakodon topping, made by combining chicken cooked earlier with half-cooked egg, the chicken is not left undercooked).
-   - **Eggs start in the shell**: the initial shape of std `Egg` is `inShell` (in the shell). Actions that need the contents (`mix`, `fry`, etc.) require `T<shape != inShell>`, so mixing or frying without writing `egg |> crack` (crack) or `beat` (beat) is a type error. The shell is not a value; it is kept as a discarded part (waste ratio). Peeling a boiled egg is `peel` (`shape: inShell, doneness >= done`). A half-cooked (`par`) egg is not an undercooking error; it gives the warning `SAF005 lightlyCookedEgg` (`props { safeDoneness: par }`).
-   - **"Not" (`!=`)**: a state requirement can be written `T<shape != inShell>`. An ingredient without the axis (water) counts as satisfying it, and on a set-of-done-items axis it means "does not contain that item".
-   - **Lists are matched per element**: when a list is passed as an action's ingredient argument (`mix([egg, milk])`), the requirement is matched per element (each element must satisfy one of the alternatives, traits and axes together), not against the mixture.
+   - **Mixing makes a new value**: once onion, meat and roux are simmered, they become a new value, "curry", a composite (`Mixture`; an `assemble` gives an `Assembly`). Linear-type amounts are kept as a total. A composite has no state of its own: it lists the ingredients it contains (its leaves), each with its own state, and its type shows the leaves and nothing else: `Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`. Mixing mixtures joins their lists into one flat list, and an ingredient shown with the same state twice is shown once.
+     - **An effect goes to every leaf that has its axis**: an action on a mixture applies each of its effects to every leaf that has the axis of the effect, and leaves the others as they are (sugar in a simmered pot has no `doneness`). On an ordered axis it raises a leaf to the value and leaves a leaf that is already at or past it as it is. So the mixture keeps doneness per ingredient, and serving checks each ingredient (in an oyakodon topping, made by combining chicken cooked earlier with half-cooked egg, the chicken is not left undercooked).
+     - **An effect must reach something**: a call of an action with effects, where no leaf of the value has the axis of any of the effects, is `TYP027 effectLost` (`lettuce |> fry(1 min)`: lettuce has no `doneness` and no `browning`). When at least one effect reaches at least one leaf, there is no diagnostic.
+     - **A conversion keeps allergens and `Hazard`**: an action whose output is an ingredient type (`cookRice`, `whip`) gives a new value of that ingredient in its initial state. The new value keeps every allergen of what went in, and it is `Hazard` when something that went in was.
+   - **Eggs start in the shell**: the initial shape of std `Egg` is `inShell` (in the shell). Actions that need the contents (`mix`, `fry`, etc.) require `Food<shape != inShell>`, so mixing or frying without writing `egg |> crack` (crack) or `beat` (beat) is a type error. The shell is not a value; it is kept as a discarded part (waste ratio). Peeling a boiled egg is `peel` (`shape: inShell, doneness >= done`). A half-cooked (`par`) egg is not an undercooking error; it gives the warning `SAF005 lightlyCookedEgg` (`props { safeDoneness: par }`).
+   - **"Not" (`!=`)**: a state requirement can be written `Food<shape != inShell>`. An ingredient without the axis (water) counts as satisfying it, and on a set-of-done-items axis it means "does not contain that item".
+   - **Lists are matched per element**: when a list is passed as an action's ingredient argument (`mix([egg, milk])`), the requirement is matched per element (each element must satisfy one of the alternatives, traits and axes together). A mixture that was bound first is matched the same way, leaf by leaf, so `f([a, b])` and `let m = combine([a, b])` followed by `f(m)` give the same result.
    - Per-ingredient constraints (an onion cannot be cut until it is peeled; a carrot can be cut with its skin on) are expressed by action requirements and traits (`SkinEdible`, etc.).
 3. **Linear types (consumed resources)**
    - Once an ingredient is consumed, it cannot be reused. The total amount is preserved.
@@ -139,7 +141,7 @@ Making everything a type makes writing painful, so only "things that should be e
 - **Hardness is an attribute, not a type**: it is used for the "put harder things in first" check (e.g. a warning if cabbage goes into the pot before carrots).
 - **Heating time is kept as a range**: the actual time depends on the pot and the heat, so it is not fixed at compile time. This follows the "separate the timing of values" policy in §4.3.
 
-Syntax sketch (details not settled):
+Syntax sketch:
 
 ```
 trait Peelable
@@ -150,17 +152,23 @@ ingredient Carrot : Root, Peelable, SkinEdible {
   props {
     hardness: hard
     density:  0.6 g/ml
-    simmer {
-      heatUp: 4..6 min at 20 mm   // 中まで温まる時間（基準の厚さで）
-      soften:  8..12 min           // 柔らかくなる時間（大きさによらない）
+    heating {
+      simmer {
+        heatUp: 4..6 min   // 中まで温まる時間（基準の厚さで）
+        at: 20 mm
+        soften: 8..12 min  // 柔らかくなる時間（大きさによらない）
+      }
     }
   }
 }
 
-action simmer(x: T<shape: cut>, ...) -> T<doneness: done> where T: Vegetable {
-  takes heatUp(T.simmer, x.size, exponent: simmer.n) + T.simmer.soften
+action simmer(x: Food<Vegetable, shape: cut>, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
 }
 ```
+
+A call that gives `until: doneness >= done` and leaves out `time` gets its duration from `heating` and the heating model (§4.4).
 
 **Meat and fish cuts, names, and using everything up**
 
@@ -171,7 +179,7 @@ The criterion is "**does the difference matter for cooking**". Differences that 
 | Cut | loin, shoulder loin, belly, collar, fish belly, bones and trimmings | Type argument (`Pork<belly>`). Parent-child relations are inheritance, properties are traits |
 | Growth stage | hamachi → buri | Attribute (`stage`). The phrase file picks the name from the attribute |
 | Peak season | buri in winter, bonito in spring and autumn | Neither a type nor an attribute. Kept as meta information (`meta`) (below) |
-| Regional name | inada (Kanto) / hamachi (Kansai) | Phrase files only (`$dialect`). Unrelated to types |
+| Regional name | inada (Kanto) / hamachi (Kansai) | Phrase files only (the renderer's `dialect` setting). Unrelated to types |
 | Store name | karubi (usually belly, but some stores include other cuts) | A type alias that is the union of the candidate cuts (`alias`) |
 | A different kind that can substitute | kanpachi and buri (hamachi) | Define them as separate ingredients with a shared trait. Express the differences as attributes |
 
@@ -210,7 +218,7 @@ let fish = teriyaki(x: Amberjack<fillet>, ...)   // どちらを買っても通�
 
   - Makeup ratios can be ranges, because the ratio of store-bought mixed ground meat is often unknown. Attributes use the widest (safe-side) value over the whole range.
   - Even if the ratio is unknown, what is inside is known. **Safety checks and allergens treat it as having everything that is inside** (if either one is `Hazard`, the mixed ground meat is `Hazard`; if either one has an allergen, the mixed ground meat has it too).
-- **The language has no notion of seasons. Peak season is meta information**: type checks and schedules do not change with the season (a recipe can be made in any season, and seasonal differences such as fat content are included in attribute ranges). Peak season is meta information that can be written in an ingredient's `meta`, and is not used by type checks or scheduling. Renderers and search ("dishes in season now", etc.) use it.
+- **The language has no notion of seasons. Peak season is meta information**: type checks and schedules do not change with the season (a recipe can be made in any season, and seasonal differences such as fat content are included in attribute ranges). Peak season is meta information that can be written in an ingredient's `meta` section, and is not used by type checks or scheduling: the core parses `meta { ... }` and reads nothing in it. Renderers and search ("dishes in season now", etc.) use it.
 
   ```
   ingredient Buri : RoundFish {
@@ -226,20 +234,20 @@ let fish = teriyaki(x: Amberjack<fillet>, ...)   // どちらを買っても通�
 
 ### 4.2 Concurrency, parallelism and resource constraints
 
-- `parallel { branch ... }` is **fork-join**. Each `branch` runs in order inside, and nothing goes on until all branches finish.
+- **The order of steps comes from the flow of data only**: a step waits for the steps whose values it takes, and nothing else. The order in which statements are written does not reach the schedule, and there is no block that fixes an order: steps that do not take each other's values are concurrent.
 - **"Concurrent (independent)" and "parallel (actually running at the same time)" are different**. The writer declares only concurrency, and the scheduler decides parallelism from resources (one cook: nearly serial; two cooks: parallel).
 - **Effect annotations**:
   - `@unattended` (left alone; frees the hands; soaking, cooking rice, simmering, etc.)
   - Uses hands (the default)
   - Waiting for sensors (later, as external integration)
-- **Resources**: kinds such as stove, work spot, sink, cutting board, pot and rice cooker are declared as `resource`. The capacity (number of burners, number of units, etc.) comes from the **kitchen spec**, not from the recipe. The number of cooks comes from the **build-time conditions** (below).
+- **Resources**: kinds of equipment such as stove, work spot, sink, cutting board, pot and rice cooker are declared with `kind` (§12.3), and the cook's hands are the compiler-known name `hands`, which needs no declaration. The capacity (number of burners, number of units, etc.) comes from the **kitchen spec**, not from the recipe. The number of cooks comes from the **build-time conditions** (below).
 - **Data dependencies are implicit join points** (`plate ... { rice, curry }` waits for both outputs).
 - **How the serving time is set (there is no `goal`)**: serving things together is expressed by serving waves (§4.5). What remains is only "when to serve", which is today's circumstance, so it is a build-time condition.
   - With `--serve-at 19:00`, the schedule is worked back from that time and starts as late as possible.
   - Without it, start as early as possible and serve early.
   - Finer preferences (fewer washes, less waiting, etc.) are also passed as build-time conditions (`--prefer fewerWashes`, etc.).
   - This leaves only "what to make" in the recipe and menu code.
-- **What is detected at compile time**: concurrent branches that both consume the same ingredient, a resource capacity overflow that cannot be avoided, etc. Diagnostics point at the source location before expansion.
+- **What is detected at compile time**: two steps that both consume the same ingredient, a resource capacity overflow that cannot be avoided, etc. Diagnostics point at the location in the source; inside a composed action or a dish that a menu makes, they carry the call as their trail.
 - **Scheduler implementation**: no real threads are used; start and end times are computed by discrete-event simulation.
   - **The base is resource-constrained list scheduling**: work whose dependencies are done is assigned, in order of priority, to free resources (people, places, tools). Deterministic and fast.
   - **The direction switches on the serving time**: without `--serve-at`, pack forward (start as early as possible and serve early). With it, pack backward from the serving time (start as late as possible).
@@ -255,7 +263,7 @@ let fish = teriyaki(x: Amberjack<fillet>, ...)   // どちらを買っても通�
 
 **Split the input in three (requirements, equipment, today's conditions)**
 
-This is the pillar of the parallelism design. If equipment or the number of cooks is written into a recipe, the recipe only works correctly in the writer's kitchen on that day. So **the recipe writes only "what is needed"; "what is available" comes from the kitchen spec and "what to do today" from the build-time conditions, both passed in from outside**.
+This is the pillar of the parallelism design. If equipment or the number of cooks is written into a recipe, the recipe only works correctly in the writer's kitchen on that day. So **the recipe writes only "what is needed"; "what is available" comes from the kitchen spec (a `kitchen` declaration) and "what to do today" from the build-time conditions (an `options` declaration, or CLI flags), both passed in from outside**.
 
 | Input | What it says | Example | How often it changes |
 |---|---|---|---|
@@ -292,12 +300,14 @@ kitchen myHome {
 }
 ```
 
-- **The notation is "name: kind { attributes }"**: the kind is a type, so an IH stove is `IHStove` and a gas stove is `GasStove`, each a kind of `Stove`. Leaving out `count` means 1. Tableware is a kind of tool, but there is a lot of it and it hurts readability, so it is written separately under `tableware`. Without the `: Kitchen` type annotation, it is still `Kitchen`.
+- **The notation is "name: kind { attributes }"**: the kind is a type, so an IH stove is `IHStove` and a gas stove is `GasStove`, each a kind of `Stove`. Leaving out `count` means 1. Tableware is a kind of tool, but there is a lot of it and it hurts readability, so it is written separately under `tableware`. Without the `: Kitchen` type annotation, it is still `Kitchen`, and no other type may follow `kitchen NAME :`.
+- **The sections are fixed**: a kitchen has `places`, `tools`, `tableware` and `calibration`, and nothing else. Another section and a field written directly in the kitchen are `NAM023 unknownField`; an undefined kind is `NAM001`, a declaration of the wrong kind in an entry is `TYP029 declarationKind` (a `vessel` under `tools`), and two entries with the same name are `NAM004`.
 - **Actions require "place + tool + hands"**: this is declared with `uses` in the action signature. `fry` needs one burner + frying pan + hands; `slice` needs a counter + cutting board + hands.
 
   ```
-  action slice(x: T<shape: peeled>, t: Length = 3 mm) -> T<shape: cut(slice, t)> {
-    uses hands, Counter, CuttingSurface for 2 min
+  action slice(x: Food<shape: peeled>, t: Length = 3 mm) -> x<shape: cut(slice, t)> {
+    uses hands, Counter, CuttingSurface
+    takes 2 min
   }
   ```
 
@@ -311,31 +321,33 @@ kitchen myHome {
   kind Pot       : Container
 
   // 動作: 能力で要求する
-  action simmer(x: T, ...) -> T<doneness: done> {
-    uses hands, HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>
+  action simmer(x: Food, time: Time) -> x<doneness: done> {
+    uses HeatSource<stovetop>, Pot
+    takes time @unattended
   }
   ```
 
-  - **The amount sets the requirement**: like "pot capacity at least 1.2 times the contents", the needed size is computed automatically from the amount known through linear types. For 2 L of curry, the check requires a pot that holds it.
+  - **The amount is meant to set the requirement (not in the language yet)**: like "pot capacity at least 1.2 times the contents", the needed size would be computed from the amount known through linear types, so that 2 L of curry requires a pot that holds it. `uses K<...>` takes only a mode that `K` declares and the named argument `heated` (`NAM013` otherwise), so it has no notation today.
   - **One unit can have several capabilities**: a combination oven-microwave works as an oven and as a microwave. But while it is used for either one, the whole unit is taken. Capabilities are "different views of the same equipment", and contention is counted per unit of equipment.
   - **New appliances are added by declaring capabilities**: an appliance such as an automatic cooking pot works with the existing actions as soon as a writer defines its kind and capabilities.
   - The standard capabilities are in §12.3.
-- **Alternative methods (`variant`): fallbacks when equipment is missing**: one action lists alternatives that differ only in the equipment and steps they use. The input and output types are the same (this is not name overloading; §4.3).
+- **Alternative methods (`variant`): fallbacks when equipment is missing**: one action lists alternatives that differ only in the equipment they use, their duration and their dirt (`uses`, `takes`, `leaves`). The input and output types are the same (this is not name overloading; §4.3). A variant has no `steps`: an alternative that is a sequence of other actions is written as its own action with `steps` (§4.3).
 
   ```
   action cookRice(x: Rice<prep has soaked>) -> CookedRice {
     variant cooker {                       // 炊飯器
-      uses RiceCooking for 40 min @unattended
+      uses RiceCooking
+      takes 42..54 min @unattended
     }
     variant pot {                          // 鍋で炊く
       uses hands, HeatSource<stovetop>, Pot
-      steps { boil(...); simmer(..., 12 min); rest(..., 10 min) @unattended }
+      takes 25..35 min
     }
     variant microwave { ... }              // 電子レンジ
   }
 
   extend action cookRice {                // 他のモジュールから候補を足す
-    variant autoCooker { uses AutoCooking for 50 min @unattended }
+    variant autoCooker { uses AutoCooking; takes 50 min @unattended }
   }
   ```
 
@@ -347,17 +359,18 @@ kitchen myHome {
   - **The chosen alternative is reported as info**: it appears in the schedule table, like "There is no rice cooker, so the rice is cooked in a pot".
   - **Without a kitchen (levels 0 and 1), the first alternative is used**: equipment is assumed to be unlimited, and the author's standard method (the first alternative written) gives the estimate. The assumption list says something like "Cooking rice assumes the first alternative (rice cooker). There are also pot and microwave alternatives".
   - **Order of added alternatives**: alternatives added with `extend action` go after the original definition's alternatives, in package name order. The first alternative is always one from the original definition. The assumption list shows which alternatives were added.
-- **Requirements (`requires`) are basically derived from the actions automatically**: a recipe's requirements are known by collecting the `uses` of the actions it uses. A writer writes `requires` only for extra conditions that the actions do not reveal. The syntax is the same as the type `< >` (§4.4).
+- **A recipe's requirements are derived from its actions**: a recipe's requirements are known by collecting the `uses` of the actions it uses (`ozen debug requires` prints them). A recipe has no requirements of its own. A condition on the equipment is written in the `uses` of an action, and a heated requirement checks the unit's `maxTemp` (`KIT002`):
 
   ```
-  recipe roastBeef(servings: 4)
-    requires Oven<maxTemp >= 250 °C>
-  { ... }
+  action roast(x: Food) -> x<doneness: done, browning: golden> {
+    uses HeatSource<oven, heated: 250 degC>
+    takes 40..60 min @unattended
+  }
   ```
 - **Only counts (capacities)**: positions, area, movement paths and distances are left out (the precision gained does not justify the burden of defining them).
 - **Defaults when omitted**: 1 sink, 1 work spot, etc. A kitchen spec can be short, and only those who care write the details.
 - **Corrections per cooking method can be written**: differences per kitchen, such as "my oven is slower than its display says", cannot be absorbed by the standard values, so the user writes a correction in the kitchen spec (`calibration { oven: 1.1 }`, etc.) and adjusts it from experience after cooking a few times. Corrections are part of the kitchen, so they are not in shared recipes (§4.6).
-- **Usable as compile-time values**: kitchen capacities are compile-time values (§4.3). A split count such as `ceil(meat / pan.capacity)` is decided by the home's equipment.
+- **Usable as compile-time values**: kitchen capacities are compile-time values (§4.3). A split count such as `ceil(meat / kitchen.pan.capacity)` is decided by the home's equipment.
 - **When equipment is missing**: a usable one is picked from the action's alternative methods (`variant`) (e.g. without a rice cooker, cook rice in a pot on the stove). If none is usable, a compile error says so (see "alternative methods" above).
 - **Planning a menu (several recipes) together**: several recipes can be poured into one kitchen and scheduled, including contention for the stove and the sink. This works because the kitchen is a separate input.
 - **Handled like any other source**: a kitchen spec is also text source and can be shared offline. Shared ones are treated as untrusted input (§10). In Ozendate, it is registered as "my kitchen" and passed in every time.
@@ -372,6 +385,8 @@ ozen build recipes.curry --servings 4            # 何を作るか（レシピ�
                              --cleanup beforeMeal # 片付けをいつまでに（後述）
 ```
 
+The same conditions can be written once as an `options` declaration and named with `--options` (§4.2, "Types of kitchen specs and conditions"); a flag replaces the same field of the block.
+
 | | How many servings (servings) | How many cooks (cooks) |
 |---|---|---|
 | What changes | The dish itself (ingredient amounts, number of batches, needed pot size) | Only the schedule |
@@ -381,7 +396,7 @@ ozen build recipes.curry --servings 4            # 何を作るか（レシピ�
 - **Invariant: changing cooks or the kitchen does not change the IR (DAG). Only the schedule changes.** This is because washing insertion and the choice of alternative methods both happen at the scheduling stage. Changing servings can change the IR (amounts, `repeat` counts). A test checks that "changing only cooks or the kitchen gives an identical text IR dump and only a different schedule".
 - To split work between people (e.g. two people cutting 4 onions), write independent tasks in the recipe and leave the assignment of who does what to the scheduler.
 - "How many people can stand at once" is a property of the kitchen, so it is on `floor`. It is a different constraint from "how many people cook today".
-- Per-person attributes (whether they can use a knife, etc.) belong to the build-time conditions.
+- Per-diner attributes belong to the build-time conditions: the `diners` of the options list one `Diner { picks, allergies }` for each person who eats (the dish each one picks, and their allergies; §4.5). Cooks are a number.
 - servings and cooks are both compile-time values, so they can be used in `if` / `repeat`.
 
 **Washing up and cleanup (part of the design from the start)**
@@ -391,7 +406,7 @@ Cooking is impossible without thinking about washing up, so **the mechanism and 
 - **Tools and places have state**: with the same mechanism as ingredient state types, they have `clean` and `dirty(汚れの種類)`. Tools and tableware go back to `clean` with `clean(t, level)` (`level` is the washing method), and places (counter, stove, etc.) with `wipe`. The name differs from `wash`, which washes ingredients (§4.3).
 - **Dirt is decided by ingredients and actions**: it is decided automatically from ingredient attributes (`leaves`) and actions (`fry` leaves oil in the pan). The recipe writer does not need to think about dirt.
 - **Dirt is a kind + a category (trait)**: the washing method and time are decided by the category. Food safety rules (`Hazard`) are constraints that cannot be relaxed.
-- **Compatibility rules are defined in the pantry**: "after raw meat, washing is needed before any use", "vegetables after vegetables can go as is", etc. The standard dirt kinds and compatibility rules are in §12.3.
+- **Compatibility rules are defined in the pantry**: "after raw meat, wash, unless the next use is the same food in the same state", "after something smelly, rinse before something eaten raw", etc. The standard dirt kinds and compatibility rules are in §12.3.
 - **Washing methods are an ordered enum**: nothing < rinse < wash with detergent < soak, then wash. Soaking is `@unattended` work.
 - **Washing is just work too**: it uses "sink + hands + time". The duration comes from the tool's attribute. Soaking is expressed as `@unattended` work.
 
@@ -404,17 +419,16 @@ dirt plain    : Light           // そのまま使える
 
 axis cleaning : ordered { none, rinse, wash, soakThenWash }   // 洗い方
 
-tool cuttingBoard {
-  states: clean <-> dirty(kind)
-  props { washTime: 2 min }
+kind CuttingBoard : Tool, CuttingSurface {
+  props { washTime: 1..2 min }
 }
 
-ingredient Chicken { props { leaves: rawMeat } }
-action fry(...) { leaves: oil on pan }
+ingredient Chicken : Meat, Hazard { leaves: rawMeat }
+action fry(...) { leaves: oil on FryingPan }
 
-rule after Hazard: wash before any use
-rule after Smelly: rinse before RawEdible
-rule after Light:  none
+rule afterHazard after Hazard: wash, none before sameFoodSameState @fixed
+rule afterSmelly after Smelly: none, rinse before RawEdible
+rule afterLight after Light: none
 ```
 
 - **Washing is inserted at the scheduling stage**: whether washing is needed depends on "the order in which tools are used", so it is not in the IR before scheduling (this keeps the cooks invariant). When assigning a tool, if no compatible clean tool is available, the scheduler chooses between "wait for another tool to become free" and "insert a wash". Priority tweaks also produce orders such as "on the same cutting board, vegetables first and meat later".
@@ -478,8 +492,8 @@ Injected settings (kitchen specs, build-time conditions) are handled by the same
 | Layer | Where | Content |
 |---|---|---|
 | Definition | Pantry | Declare the kinds of tableware, tools and places, and the "shape" of kitchen specs and conditions, as types |
-| Value | Kitchen spec, build-time conditions | Concrete settings written following the types |
-| Requirement | Recipe | Write "this kind of kitchen is needed" as a type constraint (`requires`) |
+| Value | Kitchen spec (`kitchen`), build-time conditions (`options`) | Concrete settings written following the types |
+| Requirement | Actions | What a recipe needs is collected from the `uses` of its actions |
 
 ```
 // パントリー: 形を定義する
@@ -491,6 +505,16 @@ type Options {
   cleanup:  Cleanup       = none
   serveAt: Time?                // 省略時はなるべく早く出す
   prefer:   [Preference]  = []  // 洗い物を減らす、待ち時間を減らす など
+  diners:   [Diner]       = []
+  strict:   StrictMode    = off
+  allow:    [DiagnosticName] = []
+  warn:     [DiagnosticName] = []
+  deny:     [DiagnosticName] = []
+}
+
+type Diner {
+  picks:     [Dish]         = []
+  allergies: [AllergenKind] = []
 }
 
 type Kitchen {
@@ -507,12 +531,17 @@ kitchen myHome {
   ...
 }
 
-// レシピ: 要求は使っている動作の uses から自動で決まる。
-// 動作から分からない追加の条件だけ requires で書く
-recipe roastBeef(servings: 4)
-  requires Oven<maxTemp >= 250 °C>
-{ ... }
+// Today's conditions: values written following type Options
+options tonight {
+  cooks:   2
+  cleanup: afterMeal
+  diners:  [Diner { picks: [oyakodon] }, Diner { picks: [toriDon], allergies: [egg] }]
+}
 ```
+
+- **Today's conditions are an `options` declaration**: `options NAME { ... }` is checked against `type Options`: an unknown field is `NAM013`, and a value of the wrong type is `TYP001`, `TYP012`, `TYP013` or `TYP015`. A name written in two of `allow`, `warn` and `deny` is `NAM014`.
+- **Only the block that is named is read**: `--options NAME` chooses a block among the declarations (a `local` one too), and `--options FILE` reads one from a file; another `options` block in the same file changes nothing, as an unnamed `kitchen` does. `-s`, `-c`, `-t`, `--cleanup`, `--prefer` and `--strict` replace the same field of the block, and `--allow`, `--warn` and `--deny` are applied after its lists.
+- **A field of the options does not reach a recipe's parameter of the same name**: the one link is `servings`, which replaces the number of people (§4.5).
 
 - **Setting mistakes are compile errors too**: a unitless `capacity: 500`, `count: -1`, and misspellings such as `cleanup: afterDinner` are diagnosed with a span. Dimension types work on kitchen specs as they are.
 - **Recipe-kitchen fit is checked first**: "an oven is needed, but this kitchen has none" is reported as a type mismatch before scheduling. If there is an alternative action, it is used instead.
@@ -523,7 +552,7 @@ recipe roastBeef(servings: 4)
   type FryingPan : Tool {
     diameter: Length in 10 cm..40 cm
   }
-  action boil(x: T, time: Time in 0 s<..) -> T<doneness: done> { ... }
+  action boil(x: Food, time: Time in 0 s<..) -> x<doneness: done> { ... }
   ```
 
 - **Checks across fields are written as named `check`s in the type definition**: these are rules over several values, such as "the number of cooks exceeds the number of people who can stand at once". Each `check` has a diagnostic name and a default severity, and the severity can be changed with the mechanism in §6.1. The writer decides the default severity (the standard library follows the criterion in §6.1: "a warning if it can continue, an error if it does not work as a dish").
@@ -543,29 +572,48 @@ recipe roastBeef(servings: 4)
 
 ### 4.3 Extensibility (metaprogramming)
 
-Units, ingredients, actions, resources and steps can be defined with the same syntax as the standard library. The standard library itself ships as source in this language.
+Units, ingredients, actions, kinds of equipment and steps can be defined with the same syntax as the standard library. The standard library itself ships as source in this language.
 
 | Level | Content | Status |
 |---|---|---|
-| 1. Declarations | Definitions of dimensions, units, ingredients (state transition graphs), actions and resources | In scope |
-| 2. Composition | New actions that combine actions (with arguments, expanded into the DAG where used) | In scope |
-| 3. Compile-time evaluation, macros | Evaluate `if` / `for` / `repeat` on compile-time values; generate steps with `macro` + `quote` | In scope (the implementation approach is decided by the evaluator prototype) |
+| 1. Declarations | Definitions of dimensions, units, axes, enums, traits, ingredients, kinds of equipment, vessels, dirt, rules and actions | In scope |
+| 2. Composition | New actions whose `steps` combine actions (with arguments, expanded into the DAG where used), and dishes reused with `make` | In scope |
+| 3. Compile-time evaluation | Evaluate `if` / `repeat` on compile-time values | In scope |
+
+**Level 2: an action with `steps`**
+
+Steps are reused as an action whose body is `steps { ... }`. Its parameters and its output are written as for any action (§4.4), and each call expands the steps into the DAG, so the steps are checked where it is used. Names bound inside the steps stay inside them; the caller sees only the output.
+
+```
+action prepOnion(x: Food<Peelable, shape: whole>) -> x<shape: cut(dice, 3 mm)> {
+  steps {
+    let peeled = peel(x)
+    let cubed = cut(peeled, style: dice)
+  }
+}
+```
 
 **Level 3 design policy (agreed)**
 
 - Compile-time code is written in **a subset of the same language as the recipe body**. No separate language is made.
-- Separate the "timing" of values: **compile-time values** (servings, ingredient amounts, resource capacities, lists) can be used in `if`/`for`. **Cooking-time values** (temperature sensors, etc.) cannot (type error).
-- Macros **work on syntax trees**, not on string substitution (built with `quote` / `$`). They are **hygienic**, to avoid name clashes.
-- **Implementing hygiene: mark each expansion**
-  - Each time a macro is expanded, it gets a unique number (the expansion mark).
-  - Names that the macro itself writes inside `quote` get that mark and are resolved in the namespace where the macro was defined. Argument names received through `$x` keep the caller's mark. Temporary names inside the macro (`tmp`, etc.) do not clash with the caller.
-  - **No macros that make macros** (the more general approach [scope sets] is needed mainly in this case, and generating cooking steps does not need it).
-  - **No escape hatch for capturing names on purpose**: to show a name to the caller, pass that name as an argument (e.g. `marinate(meat, into: marinated)`). A shared macro cannot silently overwrite the caller's names.
-  - The expansion marks are also used as they are in the expansion history of diagnostics (§10).
+- Separate the "timing" of values: **compile-time values** (servings, ingredient amounts, resource capacities, lists) can be used in `if` / `repeat`. **Cooking-time values** (temperature sensors, etc.) cannot (type error).
+- **Every branch is checked**: every branch of an `if` and the body of every `repeat` are checked for undefined names and for the number, names and sorts of arguments and the dimensions of literal quantities, whether or not they are evaluated. The checks that need the state of a value are made for the branch that is evaluated.
+- **A value that is not known is reported, not dropped**: the condition of an `if` must be a boolean known when the dish is evaluated (a range, an enum value or a definition is `TYP015`), and the count of a `repeat` a whole number of zero or more. A statement that reads the kitchen when none is given is skipped with the info `ASM009 notEvaluated`, and one that reads `servings` when the servings are not known is `TYP020 servingsUnknown`.
 - Evaluation is **pure and always terminates**: no files, time, random numbers or network. With a **fuel** system, there are limits on evaluation steps, recursion depth and the number of generated nodes. This is required because untrusted input (shared recipes) is handled.
-- Type checks run on the AST **after expansion**. When a macro is defined, only the minimum (number of arguments, undefined names) is checked.
-- Error locations carry the **expansion history** (an error inside a macro also points at the caller's line).
-- Value types are kept few: about 5 kinds, namely quantities, strings, lists, ingredient references and syntax trees.
+- Type checks run on the steps **after expansion**.
+- Error locations carry the **trail** of the calls that led to them (a diagnostic inside a composed action or inside a dish that a menu makes also points at the call).
+- Value types are kept few: quantities, booleans, strings, lists, and ingredient references.
+
+**Definitions are checked on their own**
+
+Before any dish is evaluated, every definition of the package is checked, also one that nothing uses and one marked `local`. Four rules hold everywhere:
+
+1. **Every name resolves** (`NAM001`), in a recipe and in the body of a definition: a parent, an axis, a key of `initial`, both sides of `leaves`, an entry of `uses`, the expression of `takes`, a parameter type, a default value, an output, a `rule`, a kitchen entry. A reference must also be to a declaration of a kind that the position allows, or it is `TYP029 declarationKind` (a `vessel` where a `kind` is wanted).
+2. **Every argument is checked against its parameter**: each parameter has a sort (food, quantity, enum value, or equipment) given by its type, and an argument of another sort is `TYP015`; a value that is not a value of the parameter's enum is `TYP013`. A default value is checked the same way, at the definition.
+3. **Every field, section and annotation has a form**: each kind of declaration has a fixed list of fields and sections, which `ozen debug fields` prints; another one is `NAM023 unknownField`. Data that the core does not read goes in a `meta { ... }` section, which is parsed and otherwise ignored. An annotation is either built in (`ozen debug annotations` prints each with its targets) or a `property` that names one with fixed arguments; another one is `NAM022 unknownAnnotation`, and one on a target it does not take is `TYP017`.
+4. **Nothing is dropped without a diagnostic**: a statement that is not evaluated, an effect that reaches nothing (`TYP027 effectLost`, §4.1) and a diagnostic inside a `make` are all reported.
+
+The names of `std` that the core gives a meaning to (`Food`, `hands`, `Hazard`, `doneness`, `Mixture`, `Options` and so on) are compiler-known names. A definition outside `std` with one of these names is `NAM024 reservedName`; a `let`, a parameter or a kitchen entry may still use the word. `ozen debug std-check` runs the same definition checks over the embedded `std`.
 
 **No name overloading**
 
@@ -589,7 +637,7 @@ Units, ingredients, actions, resources and steps can be defined with the same sy
 - **Binding**: `let name = ...`. A name is bound only once (SSA) and cannot be reassigned (§4.1).
 - **Arguments**: positional arguments first, then named arguments (`name: value`). Arguments with a default value can be left out. Example: `fry(sliced, 10 min, heat: medium)`
 - **Annotations**: put `@name` or `@name(引数)` **after** the expression or declaration it applies to. Examples: `let cooked = cook(soaked, cooker, 40 min) @unattended`, `serve main { ... } @serveWithin(5 min)`
-- **Pipe `|>`**: `x |> f(a)` is the same as `f(x, a)`. It puts the value on the left into the first argument of the call on the right. Only a name or a call can be on the right (a qualified name such as `p.cut` is also allowed), and `x |> f` is `f(x)`. It has the lowest precedence, so you can chain it as in `rice |> wash |> soak(30 min)`. An annotation attaches to the last step. The syntax tree rewrites it into calls, so the IR is the same as for nested calls. There is no way to call an action by putting `.` after a value (`negi.cut(slice, 2 mm)`); it is `NAM019 methodCall` (error), which points to `|>` as in `negi |> cut`. Only actions and macros can be called; calling an ingredient or a dish (`Onion(onion)`, `gohan()`) is `NAM020 notCallable` (error). A dish is made with `make gohan`. Values have no fields, and `sliced.size` is `NAM021 valueField` (error).
+- **Pipe `|>`**: `x |> f(a)` is the same as `f(x, a)`. It puts the value on the left into the first argument of the call on the right. Only a name or a call can be on the right (a qualified name such as `p.cut` is also allowed), and `x |> f` is `f(x)`. It has the lowest precedence, so you can chain it as in `rice |> wash |> soak(30 min)`. An annotation attaches to the last step. The syntax tree rewrites it into calls, so the IR is the same as for nested calls. There is no way to call an action by putting `.` after a value (`negi.cut(slice, 2 mm)`); it is `NAM019 methodCall` (error), which points to `|>` as in `negi |> cut`. Only actions can be called; calling an ingredient or a dish (`Onion(onion)`, `gohan()`) is `NAM020 notCallable` (error). A dish is made with `make gohan`. Values have no fields, and `sliced.size` is `NAM021 valueField` (error).
   - **`until:` written as an end state**: a heating action (an action that declares an ordered axis on its output) can give an end state instead of a time, as in `until: doneness >= par` (`simmer([simmered, beaten], until: doneness >= par)`). That axis of the output takes that value, and the task gets the cook. When the time is left out, it is estimated from the ingredient's `heating { <動作> { <値>: <範囲> } }` (for a mixture, it follows back to the ingredients and takes the widest range), and with `done` and no such field it uses the heating model. If neither exists and there is no `time` either, it is `TYP022 untilTime` (error). An undeclared axis, a value earlier than or equal to the input, or a value that is neither a comparison nor a cue is `TYP023 untilTarget` (error). A cue that a state axis cannot express is written as a value of `enum Cue { fragrant, translucent, boiling, thickened }`, as in `until: fragrant`; it does not change the state and needs a `time`. The text takes the form "Simmer over low heat until the egg is soft-set (about 1–2 min)" or "Stir-fry over medium heat until fragrant (about 1 min)".
   - **Write the ingredient first**: even for a call with only one step, the basic style is to write the ingredient first, as in `chicken |> cut(biteSize, 30 mm)` / `soaked |> cookRice`. This is because a cook thinks from the ingredient: "cut the chicken". Calls that take a list (`simmer([a, b], 10 min)`) and `make` are written as they are. The samples (`samples/`) and the examples on the introduction page also follow this style.
 - **Recipes and menus without arguments omit `()`**: `recipe gohan { ... }`, `make cookedRice`. Writing `()` means the same thing.
@@ -600,7 +648,7 @@ Units, ingredients, actions, resources and steps can be defined with the same sy
 - **Naming (camel case)**: values, actions, recipes, menus, fields, enum values, diagnostic names, modules (file names) and package names use camel case starting with a lowercase letter (`cookRice`, `perPerson`, `leftoverPart`, `katsuCurryNight`). Types, ingredients, traits, kinds of equipment and aliases use camel case starting with an uppercase letter (`Onion`, `Pork`, `DeepPlate`, `HeatSource`, `IHStove`). Cuts and axis values are values, so they start with a lowercase letter (`Pork<belly>`, `shape: peeled`). The language does not enforce this (name resolution does not rely on case), and the standard library follows this convention.
   - Exceptions: CLI options use kebab case (`--serve-at`), keys in phrase files (Fluent) use kebab case (`action-slice`), and the C public API uses snake case (`recipe_build`). Each follows the customs of its own world.
 - **Ingredient declarations**: `名前: 型 量` (`roux: CurryRoux 100 g`). If the name is the type name with its first letter lowercased, the type can be left out (`rice: 600 g` is `Rice`).
-- **Strings**: `"..."` (UTF-8). A multi-line string is `"""..."""` (for phrases in a bundled file and so on; §4.7). Identifiers are ASCII only, and the display names of ingredients are kept in phrase files or strings (§3).
+- **Strings**: `"..."` (UTF-8). A multi-line string is `"""..."""` (used by the phrases in a bundled file and so on; §4.7). Identifiers are ASCII only, and the display names of ingredients are kept in phrase files or strings (§3).
 
 **What goes inside a type's `< >`**
 
@@ -609,7 +657,7 @@ Pork<belly>                    // 部位
 Pork<Fatty>                    // 部位のトレイト（脂の多い部位なら何でも）
 Onion<shape: peeled>           // 状態（ちょうどその値）
 Onion<shape: cut>              // 状態（切ってあれば、切り方は問わない）
-T<doneness >= done>            // 順序つきの軸の比較
+Food<doneness >= done>         // 順序つきの軸の比較
 Rice<prep has washed>          // 実施済みの集合に含まれる
 Pork<belly, doneness: raw, shape: cut(slice, 3 mm)>   // 組み合わせ
 ```
@@ -617,12 +665,28 @@ Pork<belly, doneness: raw, shape: cut(slice, 3 mm)>   // 組み合わせ
 - **A cut is written bare, at the front**: something with only a name and no `:` or comparison is a cut (or a cut trait). It cannot be written for an ingredient that has no cuts.
 - **A state is "axis + operator + value"**: `:` means exactly that value (if the arguments are left out, as in `cut`, any arguments match), `>=` / `<=` compare on an ordered axis, and `has` tests whether something is in the set of done steps.
 - **Cuts and traits are told apart by name resolution**: cuts are declared inside the ingredient's definition and traits in a namespace, so the definitions tell them apart. If a cut and a trait have the same name, it is an error at definition time. There is a convention that cuts start lowercase and traits start uppercase (naming in §4.4), but the language does not rely on case.
-- **An axis you did not write matches anything**: in an input type it means "anything is fine"; in an action's output type it means "carried over from the input". If `fry`'s output only names `doneness`, the shape and the cut stay as they were.
+- **An axis you did not write matches anything**: in an input type it means "anything is fine"; in an action's output it means "carried over from the input". If `fry`'s output only names `doneness`, the shape and the cut stay as they were.
+
+**Action definitions**
+
+```
+action fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light> {
+  uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
+  takes time
+  leaves: oil on FryingPan
+}
+```
+
+- **A food parameter is `name: Food<...>` or `name: Ingredient<...>`**: `Food` is a compiler-known name for any ingredient; an ingredient name (or an alias) takes only that ingredient. A one-letter name has no special meaning: a parameter typed `T<shape: peeled>` with no definition named `T` is `NAM001`. A parameter typed with a trait or a kind alone (`t: Tool`) is an equipment parameter.
+- **The output names a food parameter**: `-> x<effects>` gives the value passed for `x` with the effects applied, and `-> x` returns it unchanged. An effect is `axis: value`, `axis has item` or the name of a part; a comparison, alternatives with `|`, `contains` and a trait are `TYP028 effectForm`, at the definition. The value of an effect may be a parameter or a call such as `shape: cut(style, size)`. A tuple output gives one value per element, each naming the parameter and one part: `-> (x<collar>, x<back>)`.
+- **A conversion names an ingredient type**: an output that is an ingredient type, as in `cookRice(x: Rice<prep has soaked>) -> CookedRice`, gives a new value of that ingredient (§4.1). It takes no `<...>`.
+- **`takes` is the one place of a duration**: `takes EXPR` gives the duration of the action or of the variant it stands in. `EXPR` is a time, a range of times, the name of a parameter, or a call of a built-in function, evaluated for each call; something that is not a time is `TYP001`. The name of a parameter gives it no meaning: an action lasts what its `takes` says. An action that a recipe can call and that has no `takes` and no `steps` is `TYP032 durationMissing` (the exceptions are an action with `combine: true`, and `clean` and `wipe`, whose time comes from the equipment). `uses` lists only what the action uses.
+- **`@unattended`** goes on the `takes` line, on a `variant` or on the action.
 
 **Literals: the forms are fixed, the vocabulary can be extended**
 
 - **The forms are fixed**: literal forms such as "number + unit", "range", "fraction" and "string" are only those the language defines. There is no way for authors to add new forms to the parser (nothing like reader macros).
-  - Reason: macros work on the syntax tree (§4.3). If even the forms could change, the parser, error positions and editor support would become unstable. A shared file must not be able to change the behavior of the reader's parser (§10).
+  - Reason: if the forms could change, the parser, error positions and editor support would become unstable. A shared file must not be able to change the behavior of the reader's parser (§10).
   - A form with the unit first, like the Japanese "1 tablespoon" written as "tablespoon 1", is not needed (identifiers are ASCII; the display word order is decided by the phrase files; §7.1).
 - **The vocabulary can be extended**:
   - Units: define `unit gou : Volume = 180 ml` and you can write `2 gou`.
@@ -643,10 +707,11 @@ ingredient Onion : Peelable {
   axes: doneness, browning, shape, prep
 }
 
-resource stove   // 種類だけ宣言。容量は台所スペック（§4.2）で与える
+kind IHStove : Place, Stove, HeatSource<stovetop>
 
-action slice(x: Onion<shape: peeled>, t: Length = 3 mm) -> Onion<shape: cut(slice, t)> {
-  uses hands, Counter, CuttingSurface for 2 min
+action slice(x: Onion<shape: peeled>, t: Length = 3 mm) -> x<shape: cut(slice, t)> {
+  uses hands, Counter, CuttingSurface
+  takes 2 min
 }
 
 recipe curryRice(servings: 4) {
@@ -657,17 +722,10 @@ recipe curryRice(servings: 4) {
     water: 800 ml
   }
 
-  parallel {
-    branch riceLine {
-      let soaked = soak(wash(rice), 30 min)      @unattended
-      let cooked = cook(soaked, cooker, 40 min)  @unattended
-    }
-    branch curryLine {
-      let sliced = slice(peel(onion), 3 mm)
-      let fried  = fry(sliced, 10 min, heat: medium)
-      let curry  = simmer([fried, water, roux], 20 min)
-    }
-  }
+  let cooked = rice |> wash |> soak(30 min) |> cookRice
+  let sliced = onion |> peel |> slice(3 mm)
+  let fried  = fry(sliced, 10 min, heat: medium)
+  let curry  = simmer([fried, water, roux], 20 min)
 
   serve main {
     plate perPerson on DeepPlate or Donburi { cooked, curry }
@@ -675,16 +733,21 @@ recipe curryRice(servings: 4) {
 }
 ```
 
-A picture of level 3:
+The rice and the curry take none of each other's values, so the scheduler can run the two lines at the same time.
+
+A picture of levels 2 and 3:
 
 ```
-let batches = ceil(meat / pan.capacity)     // コンパイル時に計算
+let batches = ceil(meat / kitchen.pan.capacity)     // コンパイル時に計算
 repeat batches {
-  fry(meat / batches, 8 min)
+  let fried = fry(meat / batches, 8 min)
 }
 
-macro marinate(x, minutes) {
-  quote { mix($x, marinade); rest($x, $minutes) @unattended }
+action marinate(x: Food, sauce: Food, minutes: Time) -> x {
+  steps {
+    let mixed = mix([x, sauce])
+    rest(mixed, minutes)
+  }
 }
 ```
 
@@ -715,17 +778,19 @@ recipe sweetOmelet(servings: [unstated])
 **Design pillars**
 - **A recipe is a function with a typed output**: it returns the recipe's result as a value, which becomes an ingredient of another recipe or a menu. Passing along the parts of a butchered fish or animal (§4.1) uses the same mechanism.
   - **The output has the same type as an ingredient**: there is no special type like `Dish<...>`. By §4.1's "mixing makes a new value", curry becomes a value of the ingredient "curry".
-  - **The output type is explicit if written, otherwise the recipe name's type**: if `-> Curry` is left out, a type named after the recipe with its first letter uppercased (`Curry` for `curry`) is created automatically. A recipe can also have several outputs.
-  - **A declared output type is checked against the last step**: when the name is a defined type (`-> Naan`, `-> CookedRice`), the result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. A new name (`-> Curry`) only names the result. A value with arguments matches the arguments that are written (`shape: cut` accepts any cut). The type can also ask for ingredients of a mixture: `-> Soup<contains Onion<shape: cut>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
+  - **The output type is what the body gives, or what `->` declares**: no type is made from the name of a recipe. The type of `make curry` is the type of the last step of `curry`'s body (a curry is a `Mixture`). A recipe can also have several outputs.
+  - **A declared output type is checked against the last step**: `-> X` takes a defined ingredient or alias only (`Mixture` and `Assembly` included); another name is `NAM001`. The result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. The check runs each time the recipe is evaluated, also when a menu makes it. A value with arguments matches the arguments that are written (`shape: cut` accepts any cut). The type can also ask for ingredients of a mixture: `-> Mixture<contains Onion<shape: cut>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
 
     ```
-    recipe curry(servings: 4) -> Curry { ... }              // 出力の型を明示
+    recipe curry(servings: 4) -> Mixture<contains Onion<doneness: done>> { ... }   // 出力の型を明示
     recipe homemadeNaan(pieces: 4) -> Naan { ... }          // 既存の食材の型（市販のナン）と同じ
-    recipe filletBuri(fish: Buri) -> (Buri<fillet>, Buri<kama>, Buri<ara>)   // 複数の出力
+    recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>)   // 複数の出力
     ```
+
+  - **The name of a dish is a label, not a type**: the result of `make curry` carries the label `curry`. The label stays through an action that returns its parameter (`-> x`); a value made by `combine`, by `assemble` or by a conversion has none. It is shown where the value is plated, it is the key `dish` of that input in the result JSON, and a diner's `picks` names it. Two recipes that both give a `Mixture` stay two dishes.
 
   - **Swapping make and buy works because the types are the same**: `make homemadeNaan` and `buy Naan` return the same `Naan` type, so they can be swapped in a menu.
-  - **The output's properties are decided automatically from the ingredients**: allergens are the union of the ingredients, safety (`Hazard`) is judged from the last doneness, and the state axes hold the result of the last action. Authors can also add traits.
+  - **The output's properties are decided automatically from the ingredients**: allergens are the union of the ingredients, safety (`Hazard`) is judged from the doneness of each ingredient, and the state axes hold the result of the last action.
   - **`Dish` is a trait**: it means "something that can be plated and served". It can hold defaults for the vessel (`@vessel`) and for serving-timing properties (`@serveWithin` and so on). It is not put on intermediate ingredients such as dashi.
 - **Make or buy can be swapped**: katsu, ice cream, naan and roux can be made from a recipe or bought ready-made. "Anything that satisfies the type is the same, whether made or bought" (this fits the strength of extensibility).
 - **Serving timing is a property of the dish**: "serve right away (ramen, freshly fried katsu)", "can wait while kept warm (curry, though it keeps one burner busy)", "keep chilled (salad)", "assemble just before (parfait)" and so on. The scheduler builds the schedule so that each dish's "window in which it may be served" is met. Serving freshly fried items one after another is also expressed with each dish's `@serveWithin`, not with courses.
@@ -741,7 +806,7 @@ recipe sweetOmelet(servings: [unstated])
 
   - **Where to write it**: as a default on the dish's type (the `Dish` trait); a menu's `plate` can override it.
   - **When nothing is written**: there is no constraint, and the dish is treated as able to wait at room temperature. A dish that waits a long time between being finished and served (say, more than 30 minutes) is reported as information ("The curry waits 40 minutes").
-  - **Keeping warm uses equipment**: while curry is kept warm, one burner is busy; while rice is kept warm, the rice cooker is busy. Competition for burners is computed correctly.
+  - **Keeping warm uses equipment**: while curry is kept warm, one burner is busy; while rice is kept warm, the rice cooker is busy. Contention over burners is computed correctly.
   - **Deadline from making to using, `@useWithin(t)`**: intermediate values also have freshness, like tempura batter or cut apples. Writing `let batter = whisk([egg, water]) @useWithin(10 min)` keeps the time from the end of the task that made the value to the start of **each** task that takes the value as input within t (as with `@serveWithin`, the making task is delayed and the schedule rebuilt). If this cannot be kept, it is the warning `SCH011 useWithinMissed`. Putting it on an ingredient itself is `TYP017`. Putting it on a value with no task that uses it gives no constraint and no diagnostic (`unusedValue` reports that it is unused). It also works on values made with `make`, and does not change the IR.
   - **Vague time expressions are defined in the standard library as named properties with a range**: expressions such as "while it is warm" or "piping hot" are allowed.
 
@@ -769,10 +834,10 @@ Courses within one meal are kept lightly, as "**waves of when to serve**". The s
 
 ```
 menu katsuCurryNight(people: 4) {
-  let rice  = make cookedRice(servings: 4)
-  let curry = make curry(servings: 4)
+  let rice  = make cookedRice
+  let curry = make curry
   let katsu = make tonkatsu(pieces: 4)        // buy Tonkatsu にもできる
-  let salad = make greenSalad(servings: 4)
+  let salad = make greenSalad
 
   serve main {
     plate perPerson on DeepPlate or Donburi { rice, curry, katsu }  @serveWithin(5 min)
@@ -791,9 +856,12 @@ menu katsuCurryNight(people: 4) {
 - **`plate` is an action, `serve` is a wave**: `plate` is the action of putting a dish on a vessel (it uses hands and vessels and takes time; it has a split, `perPerson` / `shared`, and a vessel requirement). `serve` is a wave of when to serve (it groups what was plated and holds the constraint on the serving time). `plate` statements go inside `serve`.
 - **Vessel fallback order**: `on A or B` means "prefer A, and use B if there are not enough". It uses a different symbol from an unordered union (`|` in `alias`).
 - **Make / buy**: `make レシピ(引数)` and `buy 品名`. If the types are the same, they can be swapped.
-- **Choice**: `choose perPerson from { make cookedRice, buy Naan }`. The breakdown of who chooses what is given as a build condition (per-person attributes). If left out, it is split evenly and shown in the list of assumptions (§5.1).
+- **The number of people has one source**: it is the menu's `people`, or the recipe's `servings` when the entry is a recipe; `servings` in the options (or `-s`) replaces it. `make r` without `servings:` makes `r` for that number. `make r(servings: k)` outside a `choose` makes `k` servings.
+- **Choice**: `choose perPerson from { make cookedRice, buy Naan }`. Who chooses what is given by the `diners` of the options (§4.2): each `Diner { picks: [...] }` names one alternative of each `choose`, a `make r` alternative by the recipe `r` and a `buy X` alternative by `X`. A diner whose `picks` name none or more than one of the alternatives is `TYP031 pickUnmatched`, and a `diners` list whose length is not the number of people is `TYP030 peopleCount`. A `make r` alternative is made for the number of diners who picked it (a written `servings:` that differs is `TYP030`), and an alternative that nobody picked is left out. Without `diners`, the choice is split evenly and the info `ASM001 evenChoice` says so (§5.1).
+- **A choice is plated per person**: `plate perPerson` plates, for each diner, that diner's alternative, and needs one vessel for each person. A choice passed to an action, to `assemble` or to `plate shared` is `TYP015`.
+- **Allergies are checked on every plate**: for each `plate` and each diner who gets it, an allergen of the plated value that the diner lists in `allergies` is `SAF004 allergen`. `perPerson` without a choice and `shared` reach every diner; a choice reaches the diners of each alternative.
 - **Assembly**: the order inside `assemble { ... }` is the layering order as is.
-- **Waves**: `serve 名前 { ... }`. The second and later waves get `after 前の波 + 間隔`. If no `serve` is written, everything is served in one wave.
+- **Waves**: `serve 名前 { ... }`. The second and later waves get `after 前の波 + 間隔`, where the earlier wave is a `serve` written before it in the same menu. A menu without a `serve` gives the info `ASM002 noPlating`.
 - **Serving time**: not written in the code. It is given as the build condition `--serve-at` (§4.2).
 - **A single recipe**: if the recipe has a default vessel (such as `@vessel(DeepPlate or Donburi)`), plating and a wave are filled in automatically as a one-dish menu. When used from a menu, the menu's `plate` takes priority.
 - **Sharing**: tasks that cut the same ingredient the same way are combined automatically by the scheduler, with no notation. When something made once is divided (chashu and so on), make it in the menu, divide it with `split`, and pass each part to a recipe as an argument. Recipes can take ingredients as arguments (`recipe ramen(chashu: Chashu<shape: cut>)`).
@@ -852,7 +920,7 @@ menu katsuCurryNight(people: 4) {
 1. **Any declaration can go in any file**: definitions, dishes, menus and kitchens may be mixed in one file. The kind of file does not limit which declarations can be written (there are many cases where you want to write a small action just for that dish in the dish's file).
 2. **Declaration order does not matter** (forward references are allowed): you can write in a readable order, such as the menu at the top with the dishes and definitions it uses below.
 3. **The entry is decided automatically, and chosen by name if there are several**: if a file has one menu, that is the entry. If there are several, choose by module name inside a project (`ozen build menus.dinners.katsuCurryNight`), or with `--entry` when handling a single file on its own (§5.2). If there is no menu and only dishes, it is treated as a one-dish menu (so a half-written dish can be run through `ozen check` on its own).
-4. **Kitchens can be written too, but are not injected automatically**: even if a shared file contains the author's kitchen, it must not be used for the receiver's schedule without them knowing. It is used only when chosen by name, as in `--kitchen myHome`. Referring to a kitchen by name from a dish or a menu is an error.
+4. **Kitchens can be written too, but are not injected automatically**: even if a shared file contains the author's kitchen, it must not be used for the receiver's schedule without them knowing. It is used only when chosen by name, as in `--kitchen myHome`. The same holds for an `options` block, chosen with `--options`. Referring to a kitchen by name from a dish or a menu is an error.
 5. **Splitting or combining does not change the meaning**: references are resolved by name, and `import` only brings names in. This makes it natural to start writing in one file, and when it grows, move dishes out into separate files and add `import`. Tests confirm that the IR is the same before and after moving them out.
 
 ```
@@ -975,13 +1043,36 @@ import dashi.pantry.fish as fish  // 別名
   - **It can be undone**: `ozen unbundle` turns it back into files and folders per module (the reverse of §4.6's "splitting or combining does not change the meaning").
   - **Where it stands**: the package declaration (`package.ozen`) is a manifest written in the language itself, like SPM's `Package.swift`. Making one file for distribution is close to SQLite's amalgamation (but it keeps the module boundaries, so it can be undone).
 
+### 4.8 Removed in 0.3
+
+Version 0.3 removed syntax that had no meaning of its own, or whose meaning another form already gave. A file that still uses one of these constructs gets `SYN018 removedSyntax`, with the word and its replacement; the parser skips the construct and goes on, so one run lists every place to change. The words `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay reserved. The reference lists the same table ([Removed syntax](../reference/language.md#removed-syntax)).
+
+| Construct | Word | Replacement | Why |
+| --- | --- | --- | --- |
+| `parallel { branch a { ... } }` | `parallel` | data flow | The schedule follows the flow of data only (§4.2); a `branch` only fixed the written order, and the names bound in it were lost after the block |
+| `macro m(x) { quote { ... } }` | `macro` | an action with `steps` | An action with `steps` reuses steps and is checked where it is defined (§4.3) |
+| `quote { ... }` outside a macro | `quote` | an action with `steps` | As for `macro` |
+| `$x` | `$` | an action with `steps` | As for `macro` |
+| `for x in xs { ... }` | `for` | `repeat` | `repeat` with a count covers the cases; `if` and `repeat` stay |
+| `action a(x: Food) -> x where x: Trait` | `where` | `Food<Trait>` | It did what a trait in `<...>` does, with another diagnostic |
+| `recipe r requires Oven { ... }` | `requires` | `uses` | A requirement is stated in the `uses` of an action (§4.2) |
+| `tool t { ... }` | `tool` | `kind` | It reached the syntax tree and nothing else; equipment is a `kind` |
+| `resource r` | `resource` | `kind` | A declared resource had no capacity; `hands` is compiler-known |
+| `a <-> b` | `<->` | none | It reached the syntax tree and nothing else |
+| `rule after T: wash before any use` | `before any use` | `wash` | A rule's default case says the same |
+| a duration after the `uses` list (`hands, Counter for 2 min`) | `uses for` | `takes` | `takes` is the one place of a duration (§4.4) |
+| `variant v { steps { ... } }` | `steps in variant` | `takes` | The core read `steps` only directly inside an action |
+| a `kitchen` with the type `Options` after its name | `kitchen : Options` | `options` | Today's conditions are their own declaration (§4.2) |
+
+The forms of action definitions changed too: a food parameter with a one-letter type (`T<...>`) is now written `x: Food<...>`, an output names the parameter (`-> x<...>`), and today's list of people is `diners: [Diner { picks, allergies }]` (`Person`, `people:` and `avoids:` are gone). The diagnostics of the removed syntax are retired: `LIN004 parallelConsume`, `SYN012 quotePlacement`, `SYN013 spliceOutsideQuote`, `SYN014 macroBody`, `NAM016 undefinedInMacro`, `TYP016 spliceNotName` and `TYP010 whereUnsatisfied` (§6.1).
+
 ## 5. Compile pipeline
 
 ```
 DSL テキスト
  → AST                     構文のみ。編集の正本
  → import 解決
- → 展開・評価              if / for / macro を実行し、純粋な手順の列にする
+ → 展開・評価              if / repeat / steps を実行し、純粋な手順の列にする
  → 型検査（展開後）         次元・状態・線形（量と資源）
  → IR                      動作 DAG + 資源要求 + 状態遷移（SSA、平らな構造体配列）
  → スケジュール             資源制約つき。波と出す時刻（--serve-at）に従って解く
@@ -990,14 +1081,16 @@ DSL テキスト
  → （外部連携）ロボット向け   CBOR / FlatBuffers / 機種別コード（コア外のプラグイン）
 ```
 
+The definitions are checked in a stage of their own, after `import` and before any dish is evaluated: every definition of each module of the entry's package, whatever the entry is (§4.3). With an entry, the dishes evaluated are the entry and the recipes it reaches through `make`; without one, every recipe and menu of the target. The text, JSON and SARIF outputs of the same command hold the same diagnostics, and `ozen bundle` reports what `ozen check` of the same entry reports.
+
 ### 5.1 Check levels (the depth changes with the inputs given)
 
 **The checks go as deep as the inputs given, and what is not given is stated explicitly as an "assumption".** One pipeline covers everything from checking just a recipe to a complete schedule table.
 
 | Level | What is given | What is checked | What is assumed | Output |
 |---|---|---|---|---|
-| 0: Recipe only | Recipe | Syntax, types for dimensions, states and linearity, how requirements (`requires`) are written | servings is the recipe's default. Unlimited people and equipment | IR and the shortest possible time (critical path) |
-| 1: With conditions | + servings, cooks | Re-expanding amounts, competition for hands | Unlimited equipment | A schedule that considers only hands |
+| 0: Recipe only | Recipe | Syntax, the definitions, types for dimensions, states and linearity | servings is the recipe's default. Unlimited people and equipment | IR and the shortest possible time (critical path) |
+| 1: With conditions | + an `options` block or a condition flag (servings, cooks, ...) | Re-expanding amounts, competition for hands | Unlimited equipment | A schedule that considers only hands |
 | 2: With kitchen | + kitchen spec | Matching requirements against the kitchen, numbers of equipment and vessels, inserting washing up, cleanup | None | Complete schedule table |
 
 ```
@@ -1008,7 +1101,7 @@ ozen build recipes.curry --kitchen myHome --cooks 2     # レベル 2
 
 - **The level is decided by the inputs**: the command does not ask you to choose a level; the inputs you pass decide it. Only `check` is separate, as a fast version that stops at the type check, used for checking on every keystroke in an editor (LSP is an external integration).
 - **Assumptions are included in the output**: the result has a list such as "No kitchen given, so equipment is assumed unlimited". Ozendate can see this and show "this time is the shortest estimate". Assumptions are returned in the same form as diagnostic "information" (category: assumption) (§6.1).
-- **Invariant: adding information only adds constraints and diagnostics (never removes them)**. An error found at level 0 is always found at level 2 too. Tests confirm this.
+- **Invariant: adding information only adds constraints and diagnostics (never removes them)**. An error found at level 0 is always found at level 2 too. The exceptions are the assumptions (`ASM`), which say that an input is missing, `TYP020 servingsUnknown`, which says the same, and `TYP030 peopleCount`, which compares two inputs. Tests confirm this.
 - **Options that do not fit the level are diagnosed**: for example, `--cleanup` means nothing without knowing the sink and the number of tools, so if it is given without a kitchen, it warns and ignores it. Which option assumes which input is written in the type definition of `Options` (§4.2).
 - **The API stays the same function**: passing NULL to `kitchen_utf8` / `options_utf8` of `recipe_build` means "not injected" (§8). The public API does not grow.
 
@@ -1040,7 +1133,7 @@ ozen build katsuCurry.ozen --entry katsuCurryNight   # 1 ファイルを単体�
 
 **Injecting the kitchen and so on**
 
-- `-k home` searches the kitchen declarations in the project by name (putting them in `kitchens/` is a convention, not enforced). A file path is also accepted. If the same name is found more than once, it is an ambiguity error.
+- `-k home` searches the kitchen declarations in the project by name (putting them in `kitchens/` is a convention, not enforced), and `--options tonight` searches the `options` declarations the same way. The core resolves the name among the declarations of that kind, so a `local` one is found and text that only looks like a declaration (in a comment or a string) is not. A file path is also accepted. If the same name is found more than once, it is an ambiguity error.
 - **There is no mechanism for defaults**: the kitchen and the like are injected every time. If left out, the check just runs at the level without a kitchen (§5.1).
 
 **Short forms of options**
@@ -1052,7 +1145,7 @@ ozen build katsuCurry.ozen --entry katsuCurryNight   # 1 ファイルを単体�
 | `--servings` | `-s` |
 | `--serve-at` | `-t` |
 
-- Options not used every time, such as `--entry`, `--cleanup` and `--prefer`, have only the long form.
+- Options not used every time, such as `--entry`, `--options`, `--cleanup` and `--prefer`, have only the long form.
 - Abbreviating a long form partway (`--kit` for `--kitchen`) is not supported (when options are added later, earlier abbreviations would become ambiguous and break).
 
 **Building a whole project**
@@ -1068,7 +1161,7 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # 複数を指定
 - **Targets**: all entries in the given scope. Menus are taken as they are, and dishes are treated as one-dish menus. Modules with only definitions (pantry) are only checked. If no entry is given, the whole project.
 - **Each is built independently**: one schedule table comes out per menu, and competition for the kitchen between menus is not considered (a menu is one meal; §4.5).
 - **Order**: run one after another in module name order. The order of the results is the same every time, which makes diffs easy.
-- **Do not stop on failure**: even if one has an error, the rest continue. At the end, a list of "how many passed out of how many" is shown, and if there is even one error, the exit code is failure (for use in CI).
+- **Do not stop on failure**: even if one has an error, the rest continue. At the end, a list of "how many passed out of how many" is shown, and if there is even one error, the exit code is failure (so that CI can rely on it).
 - **Output**: for each entry, the IR, schedule table and diagnostics are written to a folder that follows the module path.
 
   ```
@@ -1095,7 +1188,7 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # 複数を指定
   %o1 = slice  %onion : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)>  [hands, Counter, CuttingSurface 2m]
   %o2 = fry    %o1    : Onion<shape: cut> -> Onion<doneness: done>             [hands, HeatSource<stovetop>, FryingPan 10m]
   ```
-- **JSON**: a view for handing data to the UI and other programs. The DAG is a node array + references by integer ID (+ an edge table if needed). The node kind is the `"op"` tag. Quantities are `{value, unit}` (rational numbers are `{num, den}`). It includes `schemaVersion`.
+- **JSON**: a view for handing data to the UI and other programs. The DAG is a node array + references by integer ID (+ an edge table if needed). The node kind is the `"op"` tag. Quantities are `{value, unit}` (rational numbers are `{num, den}`). It includes `schemaVersion`, which is 2 since 0.3: a plated input carries the label of its dish as the key `dish`, a plate lists a choice among its inputs, and a composite's type shows its leaves only.
 - **For devices (external integration)**: added when work starts on integration with robots and cooking appliances. Until then, only the text IR dump and JSON.
   - The first choice is CBOR (RFC 8949): it can turn the same data shape as JSON directly into binary, with no schema compilation. The same structure as the JSON output can be written out almost as is.
   - FlatBuffers is added only if a device needs it (it has the advantage of no copying when reading, but adds schema management).
@@ -1103,7 +1196,7 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # 複数を指定
 - **Diagnostics**: the core returns only **an error code + span + arguments**, and the Japanese/English text is made in the display layer (this also helps localization).
 - **No display information mixed into the IR** (ingredient order, headings and so on belong to the AST / metadata side). Example: serving waves go into the IR (they are scheduling constraints), but wave names go on the metadata side (§4.5).
 - **Numbers**: avoid floating point and keep **rational or fixed-point** numbers (so results match across environments).
-- **The record section**: `ozen check --format json --emit record` adds a top-level `record` array, one entry per recipe: the source, the declared lines, the slots (servings, ingredient lines, amounts, steps, quantity arguments and durations) with their origin (`stated`, `statedVague`, `unstated`, `supplied`, `definition`) and positions, and a coverage entry for each declared source line. `ozen debug record` prints the same as text. The `ir` gains only optional keys (`unstated`, `vague`, `timeUnknown`), so `schemaVersion` stays 1.
+- **The record section**: `ozen check --format json --emit record` adds a top-level `record` array, one entry per recipe: the source, the declared lines, the slots (servings, ingredient lines, amounts, steps, quantity arguments and durations) with their origin (`stated`, `statedVague`, `unstated`, `supplied`, `definition`) and positions, and a coverage entry for each declared source line. `ozen debug record` prints the same as text. The record section adds only optional keys to the `ir` (`unstated`, `vague`, `timeUnknown`).
 
 ### 6.1 Diagnostic design (errors, warnings, information)
 
@@ -1111,9 +1204,9 @@ Diagnostics come from every stage (syntax, type check, matching against the kitc
 
 | Severity | Criterion | Example |
 |---|---|---|
-| Error | As it is, it does not work as cooking, or it is not safe | Missing state (cutting without peeling), not enough of an amount, consuming twice, unit mismatch, using something after raw meat without washing, undercooked raw pork or chicken, the kitchen does not meet the requirements, an amount per person when the number of people is not decided (`servingsUnknown`), an amount of 0 or less (`nonPositiveAmount`), the time for `until:` is unknown (`untilTime`), a state that `until:` cannot advance to (`untilTarget`), a recipe's result without the ingredients its type asks for (`containsMismatch`) |
+| Error | As it is, it does not work as cooking, or it is not safe | Missing state (cutting without peeling), not enough of an amount, consuming twice, unit mismatch, using something after raw meat without washing, undercooked raw pork or chicken, the kitchen does not meet the requirements, an amount per person when the number of people is not decided (`servingsUnknown`), an amount of 0 or less (`nonPositiveAmount`), the time for `until:` is unknown (`untilTime`), a state that `until:` cannot advance to (`untilTarget`), a recipe's result without the ingredients its type asks for (`containsMismatch`), an action whose effects reach nothing (`effectLost`), an action without a duration (`durationMissing`), a list of diners that does not match the number of people (`peopleCount`) or a pick that names no alternative (`pickUnmatched`), removed syntax (`removedSyntax`) |
 | Warning | Probably a mistake, but it can go on | "To taste" (normal mode), over a vessel's capacity, adding a soft ingredient before a hard one, more cooks than people who can stand in the kitchen, an option that does not fit the level, an unused value (`unusedValue`), a deadline from making to using that cannot be kept (`useWithinMissed`), serving a soft-boiled egg (`lightlyCookedEgg`; it tells the assumption that fresh eggs safe to eat raw are used) |
-| Information | Not a problem, but a useful fact to know | Leftover parts (fish trimmings 300 g), inserted washing, a vessel used instead (one donburi bowl), assumptions (unlimited equipment), the shortest time |
+| Information | Not a problem, but a useful fact to know | Leftover parts (fish trimmings 300 g), inserted washing, a vessel used instead (one donburi bowl), assumptions (unlimited equipment, a choice split evenly, a statement not evaluated without a kitchen), the shortest time |
 
 The rule when unsure: **would the cook be in trouble if they went on as is?** If so, it is an error or a warning; if not, it is information.
 
@@ -1127,8 +1220,8 @@ The rule when unsure: **would the cook be in trouble if they went on as is?** If
 **What a diagnostic contains**
 - Diagnostic code, severity (the default and the value after settings change it), category (assumption and so on)
 - Span and arguments (the text is made in the display layer)
-- Related locations (macro expansion history, other related lines)
-- Candidate fixes (in a machine-readable form): "add `peel`", "use a donburi bowl" and so on. Used for fix suggestions in editors and for buttons in Ozendate.
+- Related locations (the trail of `make` and composed actions that led to it, other related lines)
+- Candidate fixes (in a machine-readable form): "add `peel`", "use a donburi bowl" and so on. Editors offer them as fix suggestions, and Ozendate shows them as buttons.
 
 **Diagnostic codes: category + number, plus a name**
 
@@ -1141,7 +1234,7 @@ The rule when unsure: **would the cook be in trouble if they went on as is?** If
 | `SAF` | Safety | Undercooking, using something after raw meat without washing, allergens |
 | `KIT` | Matching against the kitchen | No equipment, not enough vessels |
 | `SCH` | Schedule | Over a vessel's capacity, more than the number of people who can stand |
-| `MAC` | Evaluation, macros | Out of fuel, expansion limit |
+| `MAC` | Evaluation | Out of fuel, expansion limit |
 | `PKG` | Packages, files | Mixed versions, dependency cycles |
 | `ASM` | Assumptions | Equipment assumed unlimited |
 | `REC` | Records (only with the record checks on) | An ingredient line without a position, an uncovered source line |
@@ -1149,7 +1242,7 @@ The rule when unsure: **would the cook be in trouble if they went on as is?** If
 - The record checks add the category `REC`: `REC001 amountMissing`, `REC002 defaultArgument`, `REC003 servingsMissing`, `REC004 positionMissing`, `REC005 sourceMissing`, `REC006 unknownPosition`, `REC007 uncoveredLine` and `REC008 inlineIngredient`, all errors given only with the record checks on, together with `NAM022 unknownAnnotation` and `TYP025 recordMark` (record checks), `TYP024 unstatedPlace` (always, for `[unstated]` in a place that does not take it) and the warning `SCH012 durationUnknown` (always, for a step whose time is not known).
 - Every diagnostic has a code such as `TYP012` (a category prefix + a 3-digit number, the same form as Flake8 and Ruff) and a name such as `peelMissing`. Both are shown in the output, and settings use the readable name.
 - The severity is not part of the code (because the severity changes with settings).
-- A code and name once used are never reused, even after being retired.
+- A code and name once used are never reused, even after being retired. A retired diagnostic (such as the seven retired with the syntax of §4.8) is produced by nothing, and its name is still accepted by the severity settings, where it has no effect.
 
 **Severity settings**
 
@@ -1164,10 +1257,11 @@ recipe tonjiru(...) @warn(staining) { ... }   // このレシピ全体
 let ara = ... @expect(leftoverPart)         // 出るはず。出なくなったら警告
 ```
 
-- **At build time** (`--allow` / `--warn` / `--deny`): changes the defaults for that whole build. Strict mode (`--strict`) is `--deny` on the diagnostic group `strict` (§4.1). Besides names, you can also set several at once by category prefix (`LIN` and so on) or by a named group (`strict` and so on).
+- **At build time** (`--allow` / `--warn` / `--deny`, and the lists `allow`, `warn` and `deny` of the `options` block): changes the defaults for that whole build. Strict mode (`--strict`) is `--deny` on the diagnostic group `strict` (§4.1). Besides names, you can also set several at once by category prefix (`LIN` and so on) or by a named group (`strict` and so on).
 - **In code** (`@allow` / `@warn` / `@deny` / `@expect`): changes only the scope of the declaration or expression it is put on.
 - **`@expect`**: suppresses the diagnostic, and warns if that diagnostic stops appearing (this prevents an old annotation from staying after the dish was fixed and no trimmings are left any more).
-- **Priority**: the narrower scope wins. Code annotations > build-time settings > standard defaults (because the intent at the place it is written is the most specific).
+- **Priority**: the narrower scope wins. In order, later wins: the standard default, the `options` block, the CLI flags, the innermost annotation in the code (because the intent at the place it is written is the most specific).
+- **An unknown name is an error**: a name in these settings that is neither a diagnostic, nor a category, nor a group is `NAM017 unknownDiagnostic`.
 - **`SAF` diagnostics cannot be lowered from anywhere**: even with `@allow`, they stay errors, and an extra piece of information "This diagnostic cannot be lowered" is given (the same idea as Rust's `forbid`).
 - **Diagnostics from packages brought in are hidden by default**: only the diagnostics of your own code are shown (the same idea as Cargo passing `--cap-lints allow` to dependencies). However, `SAF` errors are always shown, even from dependencies. Annotations inside a bundled shared file work only inside that module.
 
@@ -1256,7 +1350,7 @@ action-simmer = { $x }を{ $time }煮込む
 - **Translation-only contributions are possible**: you can add only phrase files without touching the code.
 - **Drift check**: provide a tool that compares the list of action signatures with the phrases and warns about "actions without phrases" and "arguments not in the signature".
 - **Fallback when there is no phrase**: the user's language → English → a display made mechanically from the identifiers (such as `slice(onion, 3 mm)`), in that order. Even without writing any phrases, the recipe can always be shown.
-- **Choose names by property, context and region**: the name is chosen by the growth stage of a fish that changes names as it grows (property), by whether it is for yakiniku or for simmering (the dish context), and by Kanto or Kansai (`$dialect`, a renderer setting).
+- **Choose names by property, context and region**: the name is chosen by the growth stage of a fish that changes names as it grows (property), by whether it is for yakiniku or for simmering (the dish context), and by Kanto or Kansai (the renderer's `dialect` setting).
 
 ```
 # phrases/ja.ftl
@@ -1367,7 +1461,7 @@ Shared recipes and extension libraries (via AirDrop or file sharing) are treated
    - Definitions can be shared as source (passed on like sharing food with neighbors), and knowledge spreads from person to person.
    - Safety devices for extension are already designed: checks at definition time (contradictory state transitions, circular units, unreachable states), compile-time evaluation that always stops (fuel), and diagnostics with expansion history (§4.3, §10).
 2. **A combination of static type systems for cooking**: the compiler checks dimension types, state types and linear types, and makes missing steps, too little quantity and double use errors. As far as we looked, this combination does not exist elsewhere. The same checks apply to extended vocabulary.
-3. **Separating requirements, equipment and today's conditions, and matching them by type**: in research, the kitchen was input data for an algorithm. A language design where a recipe declares its needs with `requires` and the kitchen spec is matched by type is new (§4.2). Writers can also extend the types of kitchen specs and conditions.
+3. **Separating requirements, equipment and today's conditions, and matching them by type**: in research, the kitchen was input data for an algorithm. A language design where a recipe's needs come from the `uses` of its actions and the kitchen spec is matched by type is new (§4.2). Writers can also extend the types of kitchen specs and conditions.
 4. **Verification levels and stating assumptions**: verification gets deeper with the amount of input, and diagnostics never decrease (monotonicity). This brings the thinking of compilers and build systems into cooking (§5.1).
 5. **A single core that runs offline and deterministically**: an engineering difference rather than novelty. A strength research prototypes do not have (§8).
 
@@ -1402,11 +1496,11 @@ Not split into stages. The whole of the language, the processor and the app outp
 
 ### In scope
 - Parser (hand-written recursive descent, brace syntax), AST, a span on every node
-- Extension: levels 1–3 (declarations, composition, compile-time evaluation and macros `macro` / `quote`)
+- Extension: levels 1–3 (declarations, composition with actions that have `steps`, compile-time evaluation with `if` / `repeat`)
 - Type check (dimension, state, linear, resource conflicts)
 - Scheduler with resource constraints (waves and serving times, fine-grained priority settings; §4.2)
-- Kitchen spec (places and tools) and build-time conditions (cooks, servings, cleanup, per-person properties)
-- Type check of the kitchen spec and conditions, and matching against the recipe's needs (`requires`)
+- Kitchen spec (places and tools) and build-time conditions (`options`: cooks, servings, cleanup, the diners with their picks and allergies)
+- Type check of the kitchen spec and conditions, and matching against the recipe's needs (the `uses` of its actions)
 - Verification levels (0: recipe only / 1: with conditions / 2: with kitchen) and output of the list of assumptions
 - Washing up: state of tools and places, classification of dirt, compatibility rules, inserting washing and wiping, competition for the sink, cleanup settings, dishwasher, check for allergen cross-contact
 - Plating and dishes: classification and count of dishes, required constraints and the fallback order of dishes, count check, `perPerson` / `shared`, dividing quantities
@@ -1657,7 +1751,7 @@ Sorted by when they must be decided (before which stage of the roadmap in §13).
 
 | Risk | Countermeasure |
 |---|---|
-| The level 3 evaluator becomes a breeding ground for bugs in a C-family language | Build a small prototype first. Write it with an arena and discipline, and run ASan / UBSan and fuzzing from the start. If needed, swap only the core for another language (the boundary is the C ABI) |
+| Written in a C-family language, the level 3 evaluator becomes a breeding ground for bugs | Build a small prototype first. Write it with an arena and discipline, and run ASan / UBSan and fuzzing from the start. If needed, swap only the core for another language (the boundary is the C ABI) |
 | Macro expansion makes errors hard to understand | Build in the design that gives spans an expansion history from the start |
 | State types are too fine-grained and make writing unpleasant | Make state a combination of independent axes to avoid a combinatorial explosion. Treat a mixture as a new value and do not track the state of each ingredient in it (§14.1) |
 | Floating point gives different results on different platforms | Rationals / fixed point |
