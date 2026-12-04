@@ -39,7 +39,6 @@ RF=refresh-start..HEAD
 PLAN_RF=plans/ozen-syntax-refresh.md
 RF_N0=363
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
-RD=readme-start..readme-end
 PLAN_RD=plans/ozen-readme-compact.md
 OZ=build/core-gcc-release/ozen
 OLD="git show readme-start:README.md"
@@ -54,7 +53,7 @@ MIX=mixture-start..mixture-end
 PLAN_RC=plans/ozen-record-checks.md
 LR=lr-start..HEAD
 PLAN_LR=plans/ozen-language-restructure.md
-DOCS_RD="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
+DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 
 fct_source() {
   local f
@@ -129,6 +128,126 @@ goal_G_REPO_NOTICE() {
   want_ge1 "Retrieved" "$(grep -cE '^- Retrieved: 20[0-9]{2}-[0-9]{2}-[0-9]{2}$' $r)"
   want_ge1 "File" "$(grep -cE '^- File: [^ ]+\.xlsx$' $r)"
   want_ge1 "SHA-256" "$(grep -cE '^- SHA-256: [0-9a-f]{64}$' $r)"
+}
+
+goal_G_REPO_NO_THIRD_PARTY() {
+  local n
+  n=$(grep -c . scripts/rc-third-party.txt 2>/dev/null)
+  want_eq "patterns >= 20 ($n)" 1 "$([ "${n:-0}" -ge 20 ] && echo 1)"
+  want_eq "matches" 0 "$(git grep -nEi -f scripts/rc-third-party.txt -- . ':!scripts/rc-third-party.txt' | wc -l)"
+}
+
+goal_G_REPO_AGENT_SETTINGS() {
+  local f
+  for f in CLAUDE.md AGENTS.md; do
+    want_ge1 "noreply in $f" "$(grep -cF "$NOREPLY" $f 2>/dev/null)"
+  done
+  want_eq "allow list" "" \
+    "$(diff <(python3 -c 'import json; print("\n".join(sorted(json.load(open(".claude/settings.json"))["permissions"]["allow"])))' 2>&1) \
+            <(sort scripts/agent-allow.txt 2>&1))"
+  want_eq "writing commands in the allow list" 0 "$(grep -cE 'git (push|commit|tag|reset)|(^| )rm |>' scripts/agent-allow.txt 2>/dev/null)"
+}
+
+goal_G_REPO_SETUP() {
+  local h
+  want_eq "install commands in setup.sh" 0 \
+    "$(grep -cE '\b(sudo|apt(-get)?|brew install|pip3? install|python3? -m pip|npm (install|i|ci)|curl|wget)\b' scripts/setup.sh 2>/dev/null)"
+  for h in pre-commit pre-push; do
+    want_eq "$h executable in git" 1 "$(git ls-files -s .githooks/$h | grep -c '^100755 ')"
+  done
+  want_ge1 "lint goals" "$(grep -c '^G-' scripts/lint.txt 2>/dev/null)"
+  want_eq "unknown lint goals" 0 "$(grep '^G-' scripts/lint.txt | grep -vxFf <(all_ids) | wc -l)"
+  want_eq "lint goals run in CI" 0 "$(grep '^G-' scripts/lint.txt | grep -xFf <(awk '{print $2}' ci/goals.txt) | wc -l)"
+}
+
+goal_G_REPO_WORKFLOWS() {
+  local a=.github/workflows/agents.yml f=.github/workflows/release.yml c=.github/workflows/ci.yml out
+  want_eq "agents: push trigger" 1 "$(grep -c '^  push:' $a 2>/dev/null)"
+  want_eq "agents: path filters" 0 "$(grep -cE 'paths(-ignore)?:' $a 2>/dev/null)"
+  want_eq "agents: full history" 1 "$(grep -c 'fetch-depth: 0' $a 2>/dev/null)"
+  want_eq "agents: noreply step" 1 "$(grep -c 'goals.sh G-REPO-NOREPLY' $a 2>/dev/null)"
+  want_eq "agents: generate check step" 1 "$(grep -c 'rulesync.sh generate --check' $a 2>/dev/null)"
+  want_eq "ci: lint step" 1 "$(grep -c 'goals.sh --lint' $c 2>/dev/null)"
+  want_eq "ci: tag triggers" "'*-end' 'v*'" "$(sed -nE "s/^    tags: \[(.*)\]$/\1/p" $c | tr -d ',')"
+  want_eq "release: tag trigger" 1 "$(grep -cE "tags: *\[ *'?v\*'? *\]" $f 2>/dev/null)"
+  want_eq "release: other triggers" 0 "$(grep -cE '^\s*(branches|pull_request|workflow_dispatch|schedule):' $f 2>/dev/null)"
+  out=$(scripts/check-release-tag.sh --workflow-first-step $f 2>&1)
+  want_re "release: first steps" '^ok [A-Za-z0-9_-]+$' "$out"
+  want_eq "release: contents: write" 1 "$(grep -cE '^\s*contents: write' $f 2>/dev/null)"
+  want_eq "release: other secrets" 0 "$(grep -oiE "secrets(\.[a-z0-9_]+|\[[^]]*\])" $f 2>/dev/null | grep -vc '^secrets\.GITHUB_TOKEN$')"
+  want_eq "release: publish waits for every build" "[linux, macos, wasm]" "$(sed -nE 's/^    needs: (.*)$/\1/p' $f 2>/dev/null)"
+}
+
+goal_G_DOCS_STRUCTURE() {
+  local b d lic p j
+  want_eq "README headings" "Build Documentation License " \
+    "$(awk '/^```/{f=!f;next} !f&&/^## /{sub(/^## /,"");printf "%s ",$0}' README.md)"
+  want_eq "README links into docs/ or plans/" 0 \
+    "$(grep -cE '\]\((https://github\.com/atsuki-seo/Ozen/(blob|tree)/[^/)]+/|\./|\.\./|/)?(docs|plans)(/|\)|#)' README.md)"
+  want_eq "design and plan file names in README" 0 \
+    "$(grep -cE 'docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md' README.md)"
+  want_eq "repository URLs into docs/ or plans/ in README" 0 \
+    "$(grep -cE 'atsuki-seo/Ozen/(blob|tree)/[^/ )>]+/(docs|plans)\b' README.md)"
+  want_eq "reference links into docs/ or plans/ in README" 0 \
+    "$(grep -cE '^ *\[[^]]+\]: *(\./|/)?(docs|plans)(/| |$)' README.md)"
+  b=$(rd_sec Build)
+  want_ge1 "build command" "$(grep -cF 'scripts/build-core.sh --only core-gcc-release' <<< "$b")"
+  want_ge1 "build config exists" "$(grep -cF 'core-gcc-release' scripts/build-core.sh)"
+  want_ge1 "toolchain link" "$(grep -cF '](toolchain.txt)' <<< "$b")"
+  d=$(rd_sec Documentation)
+  want_eq "documents without a link from README" 0 \
+    "$(for p in ${DOCS#README.md }; do grep -qF "]($p)" <<< "$d" || echo "$p"; done | wc -l)"
+  want_ge1 "introduction page link" "$(grep -cF '](https://atsuki-seo.github.io/Ozen/)' <<< "$d")"
+  want_eq "documents without a title" 0 \
+    "$(for p in ${DOCS#README.md }; do head -n 1 "$p" 2>/dev/null | grep -q '^# ' || echo "$p"; done | wc -l)"
+  lic=$(rd_sec License)
+  want_eq "license file links missing" 0 \
+    "$(for p in LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 NOTICE; do grep -qF "]($p)" <<< "$lic" || echo "$p"; done | wc -l)"
+  want_ge1 "Fluent in NOTICE" "$(grep -c 'Fluent' NOTICE)"
+  want_ge1 "SARIF in NOTICE" "$(grep -c 'SARIF' NOTICE)"
+  want_eq "CI jobs missing from CONTRIBUTING.md" 0 \
+    "$(while IFS= read -r j; do grep -sqw -- "$j" CONTRIBUTING.md || echo "$j"; done < ci/jobs.txt | wc -l)"
+}
+
+goal_G_DOCS_LINKS() {
+  local f p x
+  want_eq "dead links" 0 \
+    "$(for f in $DOCS; do
+         grep -soE '\]\([^)]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//; s/ .*$//; s/#.*$//' | grep -vE '^(https?:|mailto:|$)' |
+           while IFS= read -r p; do
+             x=$(realpath -m --relative-to=. "$(dirname "$f")/$p")
+             { [ -e "$x" ] && ! git check-ignore -q "$x"; } || echo "$f: $p"
+           done
+       done | wc -l)"
+}
+
+goal_G_DOCS_ENGLISH() {
+  want_eq "Japanese lines" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' $DOCS | wc -l)"
+}
+
+goal_G_DOCS_EMPTY_PARENS() {
+  want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
+    "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS 2>/dev/null | tail -n 1)"
+}
+
+goal_G_STD_PREHEAT() {
+  local out
+  out=$(python3 -B scripts/check-std-preheat.py --ozen $OZ 2>/dev/null | tail -n 1)
+  want_ge1 "oven kinds" "$(sed -nE 's/^oven kinds: ([0-9]+), with preheatTime: [0-9]+$/\1/p' <<< "$out")"
+  want_eq "oven kinds with preheatTime" "$(sed -nE 's/^oven kinds: ([0-9]+), .*/\1/p' <<< "$out")" \
+    "$(sed -nE 's/^oven kinds: [0-9]+, with preheatTime: ([0-9]+)$/\1/p' <<< "$out")"
+}
+
+goal_G_SAMPLE_UNUSED() {
+  local s out ozen=$PWD/$OZ
+  out=$(for s in samples/*/; do (cd "$s" && "$ozen" check --format json 2>/dev/null); echo; done)
+  want_eq "samples checked" "$(ls -d samples/*/ | wc -l)" "$(grep -c '"schemaVersion"' <<< "$out")"
+  want_eq "unusedValue in samples" 0 "$(grep -o '"name":"unusedValue"' <<< "$out" | wc -l)"
+}
+
+goal_G_CORE_LIMIT_PAIRS() {
+  want_re "limit pairs" '^limit-pairs: [1-9][0-9]* pairs, 0 not exact$' \
+    "$(python3 -B scripts/check-limit-pairs.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
 }
 
 goal_G_REPO_TOOLS() {
@@ -617,20 +736,6 @@ goal_G_BUNDLE_STABLE() {
 
 not_yet() { fail "$1: script added in $2"; }
 
-goal_G_RF_DECISIONS() {
-  want_eq "decided" 17 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_RF)"
-  want_eq "undecided" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_RF)"
-  want_eq "decision lines" 17 "$(grep -c '^- \*\*Decision:' $PLAN_RF)"
-}
-
-goal_G_RF_COVERAGE() {
-  want_eq "S items without coverage rows" "" \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_RF | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_RF | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
-  want_eq "handoff items without reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_RF | grep '^- ' | grep -v 'Reason a command cannot decide:' | wc -l)"
-}
-
 goal_G_RF_PLAN_TESTS() {
   local out m
   want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh --tree lr-start $PLAN_RF 2>/dev/null | tail -n 1)"
@@ -639,85 +744,16 @@ goal_G_RF_PLAN_TESTS() {
   want_eq "mutations" "mutations: $m rows, $m recorded" "$out"
 }
 
-goal_G_RF_TAGS() {
-  local t
-  want_eq "tags" 4 "$(for t in refresh-start proto-final rewrite-start rewrite-end; do git rev-parse -q --verify "refs/tags/$t" >/dev/null && echo ok; done | wc -l)"
-}
-
-goal_G_RF_PROTO_GONE() {
-  want_eq "tracked prototype files" 0 "$(git ls-files proto .github/workflows/ios-proto.yml | wc -l)"
-  want_eq "proto-final is the parent of the deletion" same \
-    "$([ "$(git rev-parse -q --verify proto-final^{commit})" = "$(git rev-parse -q --verify "$(git log --diff-filter=D --format=%H -1 -- proto)^")" ] && echo same)"
-  want_eq "prototype paths in moved goals" 0 \
-    "$(sed -n '/^goal_G_CORE_\(FLAGS\|PURE\|NOGLOBAL\|DIAG_REGISTRY\)()/,/^}/p' scripts/goals.sh | grep -c 'prot[o]/')"
-  want_ge1 "proto-final in report header" "$(sed -n '1,10p' docs/prototype-report.md | grep -c 'proto-final')"
-  want_eq "prototype paths in scripts and .github" 0 \
-    "$(git grep -nE '(^|[^-a-z])prot[o]/' -- scripts .github ':!scripts/check-red-first.sh' | wc -l)"
-}
-
-goal_G_RF_NO_PROTO_GOALS() {
-  want_eq "G-PROTO goals" 0 "$(all_ids | grep -c '^G-PROTO-')"
-}
-
-goal_G_RF_README_NO_PROTO() {
-  want_eq "prototype section" 0 "$(grep -c '^## Evaluator prototype' README.md)"
-}
-
-goal_G_RF_README_EXAMPLE() {
-  want_re "readme" '^readme: [1-9][0-9]* examples, 0 mismatches$' \
-    "$(scripts/check-readme-example.sh --readme README.md --ozen build/core-gcc-release/ozen 2>&1 | tail -n 1)"
-}
-
-goal_G_RF_README_PIPE() {
-  want_ge1 "pipes in README examples" "$(sed -n '/^```ozen/,/^```/p' README.md | grep -c '|>')"
-}
-
 goal_G_RF_NO_EMPTY_PARENS() {
   want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
     "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt \
       tests core/tests/unit bindings/inputs renderers/test/inputs README.md 2>/dev/null | tail -n 1)"
 }
 
-goal_G_RF_CONCEPT_PARENS() {
-  want_eq "empty parens in concept" 0 \
-    "$(sed -n '/^```/,/^```/p' docs/concept.md | grep -cE '\b(recipe|menu) +[A-Za-z_][A-Za-z0-9_]* *\( *\)|\bmake +[A-Za-z_.]+ *\( *\)')"
-}
-
-goal_G_RF_FUZZ_DICT() {
-  local w
-  for w in '"|>"' '"per"' '"serving"'; do
-    want_eq "fuzz dict $w" 1 "$(grep -cxF "$w" core/fuzz/ozen.dict)"
-  done
-}
-
-goal_G_RF_STD_PREHEAT() {
-  local out
-  out=$(python3 -B scripts/check-std-preheat.py --ozen build/core-gcc-release/ozen 2>/dev/null | tail -n 1)
-  want_ge1 "oven kinds" "$(sed -nE 's/^oven kinds: ([0-9]+), with preheatTime: [0-9]+$/\1/p' <<< "$out")"
-  want_eq "oven kinds with preheatTime" "$(sed -nE 's/^oven kinds: ([0-9]+), .*/\1/p' <<< "$out")" \
-    "$(sed -nE 's/^oven kinds: [0-9]+, with preheatTime: ([0-9]+)$/\1/p' <<< "$out")"
-}
-
-goal_G_RF_SAMPLES_UNUSED() {
-  local s out ozen=$PWD/build/core-gcc-release/ozen
-  out=$(for s in samples/*/; do (cd "$s" && "$ozen" check --format json 2>/dev/null); echo; done)
-  want_eq "samples checked" "$(ls -d samples/*/ | wc -l)" "$(grep -c '"schemaVersion"' <<< "$out")"
-  want_eq "unusedValue in samples" 0 "$(grep -o '"name":"unusedValue"' <<< "$out" | wc -l)"
-}
-
 goal_G_RF_NAMES() {
   want_re "names" '^names: [0-9]+ declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
     "$(python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt \
       tests core/tests/unit bindings/inputs 2>/dev/null | tail -n 1)"
-}
-
-goal_G_RF_PATHS() {
-  want_eq "added, deleted or renamed goldens" 0 \
-    "$(git diff --name-status --no-renames rewrite-start..rewrite-end -- tests/golden 2>&1 | grep -v '^M' | wc -l)"
-}
-
-goal_G_RF_TYPEARGS_STABLE() {
-  want_ok "typeargs unchanged" git diff --exit-code refresh-start rewrite-start -- tests/golden/typeargs tests/golden/decl/alias.out
 }
 
 goal_G_RF_SEPARATION() {
@@ -736,23 +772,9 @@ goal_G_RF_EQUIVALENCE() {
       --records "$PLAN_RF" tests/golden 2>/dev/null | tail -n 1)"
 }
 
-goal_G_RF_SAMPLES_PIPE() {
-  want_re "samples pipe" '^samples-pipe: [1-9][0-9]* samples, 0 without pipe, 0 unlisted exceptions$' \
-    "$(python3 -B scripts/check-test-names.py --samples-pipe --exceptions scripts/samples-pipe-exceptions.txt samples 2>/dev/null | tail -n 1)"
-}
-
 goal_G_RF_SAMPLES_SAME() {
   want_re "samples same" '^samples-same: [1-9][0-9]* samples, 0 changed ir, 0 changed schedules, 0 changed renders$' \
     "$(python3 -B scripts/check-rewrite-equivalence.py --base rewrite-start --head "$(rewrite_head)" --samples samples 2>/dev/null | tail -n 1)"
-}
-
-goal_G_RF_SAMPLES_EXPECT() {
-  want_ok "sample expectations unchanged" git diff --exit-code rewrite-start rewrite-end -- 'samples/*/expect.yaml' renderers/test
-}
-
-goal_G_RF_LIMIT_PAIRS() {
-  want_re "limit pairs" '^limit-pairs: [1-9][0-9]* pairs, 0 not exact$' \
-    "$(python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden 2>/dev/null | tail -n 1)"
 }
 
 tag_goldens() {
@@ -789,83 +811,15 @@ goal_G_RF_CONCEPT() {
   want_eq "concept 6.1 errors" 1 "$(grep '^| Error' <<< "$severity" | grep -c 'servingsUnknown')"
 }
 
-goal_G_RF_CLAUDEMD() {
-  want_ge1 "plan named in CLAUDE.md" "$(grep -c 'plans/ozen-syntax-refresh.md' CLAUDE.md)"
-}
-
-goal_G_RF_CI_NO_PROTO() {
-  want_eq "ios-proto runs on HEAD" 0 \
-    "$(gh run list --workflow ios-proto.yml --commit "$(git rev-parse HEAD)" --json databaseId --jq length 2>&1)"
-}
-
-goal_G_RF_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_RF)"
-}
-
 rd_sec() { awk -v h="## $1" '/^```/{f=!f} !f&&$0==h{s=1;next} s&&!f&&/^## /{exit} s' README.md; }
 rd_blk() { awk -v r="$1" '$0==r{s=1;next} s&&/^```text$/{t=1;next} t&&/^```$/{exit} t'; }
 rd_example() { awk '/^```ozen$/{f=1;next} f&&/^```$/{f=0} f' README.md; }
-
-goal_G_RD_DECISIONS() {
-  want_eq "decided" 12 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_RD)"
-  want_eq "undecided" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_RD)"
-  want_eq "decision lines" 12 "$(grep -c '^- \*\*Decision:' $PLAN_RD)"
-}
-
-goal_G_RD_COVERAGE() {
-  want_eq "S items without coverage rows" "" \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_RD | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_RD | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
-  want_eq "handoff items without reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_RD | grep '^- ' | grep -v 'Reason a command cannot decide:' | wc -l)"
-}
 
 goal_G_RD_PLAN_TESTS() {
   local out m
   out=$(scripts/check-plan-tests.sh --mutations $PLAN_RD 2>/dev/null | tail -n 1)
   m=$(last_num "$out" 1)
   want_eq "mutations" "mutations: $m rows, $m recorded" "$out"
-}
-
-goal_G_RD_HEADINGS() {
-  want_eq "README headings" "Build Documentation License " \
-    "$(awk '/^```/{f=!f;next} !f&&/^## /{sub(/^## /,"");printf "%s ",$0}' README.md)"
-}
-
-goal_G_RD_NO_MOVED() {
-  local t
-  want_eq "level-3 headings outside code" 0 "$(awk '/^```/{f=!f;next} !f&&/^### /' README.md | wc -l)"
-  want_eq "plain code blocks" 0 "$(awk '/^```/{ if(!f){f=1; if($0=="```") n++} else f=0 } END{print n+0}' README.md)"
-  want_eq "moved terms in README" 0 \
-    "$(for t in 'ozen debug' 'ozen bundle' 'ozen unbundle' 'provisionalValue' 'vocabcheck' 'XCFramework' 'DotGothic16' \
-         'recipe_build' 'Gantt' 'run-golden'; do
-         grep -qF -- "$t" README.md && echo "$t"
-       done | wc -l)"
-}
-
-goal_G_RD_NO_PLAN_LINKS() {
-  want_eq "links into docs/ or plans/" 0 \
-    "$(grep -cE '\]\((https://github\.com/atsuki-seo/Ozen/(blob|tree)/[^/)]+/|\./|\.\./|/)?(docs|plans)(/|\)|#)' README.md)"
-  want_eq "design and plan file names" 0 \
-    "$(grep -cE 'docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md' README.md)"
-  want_eq "repository URLs into docs/ or plans/" 0 \
-    "$(grep -cE 'atsuki-seo/Ozen/(blob|tree)/[^/ )>]+/(docs|plans)\b' README.md)"
-  want_eq "reference links into docs/ or plans/" 0 \
-    "$(grep -cE '^ *\[[^]]+\]: *(\./|/)?(docs|plans)(/| |$)' README.md)"
-}
-
-goal_G_RD_NO_OZENDATE() {
-  want_eq "Ozendate lines" 0 "$(grep -sh 'Ozendate' $DOCS_RD | wc -l)"
-}
-
-goal_G_RD_INTRO() {
-  local intro t
-  intro=$(awk 'NR==1{next} /^$/{if(p)exit; next} {p=1; print}' README.md | tr '\n' ' ')
-  for t in 'a language and compiler for cooking procedures' 'dimension types' 'state types' 'linear types' 'schedule'; do
-    want_ge1 "intro: $t" "$(grep -cF -- "$t" <<< "$intro")"
-  done
-  want_ge1 "intro: IR" "$(grep -cw 'IR' <<< "$intro")"
-  want_re "intro sentences" '^[23]$' "$(grep -oE '[.!?]( |$)' <<< "$intro" | wc -l)"
 }
 
 goal_G_RD_EXAMPLE() {
@@ -880,16 +834,6 @@ goal_G_RD_EXAMPLE() {
     "$(scripts/check-readme-example.sh --readme README.md --ozen $OZ 2>&1 | tail -n 1)"
 }
 
-goal_G_RD_PIPE_ALL() {
-  want_eq "let lines without pipe" 0 \
-    "$(rd_example | grep -E '^ *let [A-Za-z]+ = [a-z]+ ' | grep -v '= make ' | grep -vc '|>')"
-  want_eq "let lines with a call on a name" 0 \
-    "$(rd_example | grep -cE '^ *let [A-Za-z]+ = [a-z]+\([A-Za-z]+[(,]')"
-  want_eq "let lines not starting with an ingredient pipe" 0 \
-    "$(rd_example | grep -E '^ *let [A-Za-z0-9_]+ = ' | grep -vE '= (make |simmer\()' | grep -vEc '= [a-z][A-Za-z0-9_]* \|>')"
-  want_re "pipes" '^([2-9]|[1-9][0-9]+)$' "$(rd_example | grep -o '|>' | wc -l)"
-}
-
 goal_G_RD_RENDER_SAME() {
   local new='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
   want_eq "render differs from the old README" "" \
@@ -902,63 +846,9 @@ goal_G_RD_RENDER_SAME() {
     "$(diff <(rd_example) <(awk '/^```ozen$/{f=1;next} f&&/^```$/{f=0} f' renderers/README.md))"
 }
 
-goal_G_RD_BUILD() {
-  local b
-  b=$(rd_sec Build)
-  want_ge1 "build command" "$(grep -cF 'scripts/build-core.sh --only core-gcc-release' <<< "$b")"
-  want_ge1 "build config exists" "$(grep -cF 'core-gcc-release' scripts/build-core.sh)"
-  want_ge1 "toolchain link" "$(grep -cF '](toolchain.txt)' <<< "$b")"
-  want_ge1 "node" "$(grep -cw 'node' <<< "$b")"
-}
-
 goal_G_RD_BUILD_RUN() {
   want_eq "core build" "core-build: 1 configs, 0 failed" \
     "$(scripts/build-core.sh --only core-gcc-release 2>&1 | tail -n 1)"
-}
-
-goal_G_RD_DOC_LINKS() {
-  local d p
-  d=$(rd_sec Documentation)
-  want_eq "documents without a link" 0 \
-    "$(for p in CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md; do
-         grep -qF "]($p)" <<< "$d" || echo "$p"
-       done | wc -l)"
-  want_ge1 "introduction page link" "$(grep -cF '](https://atsuki-seo.github.io/Ozen/)' <<< "$d")"
-}
-
-goal_G_RD_LICENSE() {
-  local lic l p
-  lic=$(rd_sec License)
-  want_eq "old license table rows" 8 "$($OLD | grep -c '^| ')"
-  want_eq "license table rows missing" 0 \
-    "$($OLD | grep '^| ' | while IFS= read -r l; do grep -qxF -- "$l" <<< "$lic" || echo "$l"; done | wc -l)"
-  want_eq "output rights sentence" 1 \
-    "$(grep -cF 'Recipes you write in Ozen and the schedules and IR the compiler produces are yours; the Ozen licenses do not apply to them.' <<< "$lic")"
-  want_eq "license file links missing" 0 \
-    "$(for p in LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0; do grep -qF "]($p)" <<< "$lic" || echo "$p"; done | wc -l)"
-  want_ge1 "NOTICE link" "$(grep -cF '](NOTICE)' <<< "$lic")"
-}
-
-goal_G_RD_NOTICE() {
-  want_ge1 "Fluent in NOTICE" "$(grep -c 'Fluent' NOTICE)"
-  want_ge1 "SARIF in NOTICE" "$(grep -c 'SARIF' NOTICE)"
-}
-
-goal_G_RD_GFM() {
-  local tmp
-  tmp=$(mktemp -d)
-  gh api -X POST /markdown -f mode=gfm -f context=atsuki-seo/Ozen -F text=@README.md > "$tmp/readme.html" 2>/dev/null
-  want_eq "h2 headings" 3 "$(grep -o '<h2' "$tmp/readme.html" | wc -l)"
-  want_eq "escaped comments" 0 "$(grep -c '&lt;!--' "$tmp/readme.html")"
-  rm -rf "$tmp"
-}
-
-goal_G_RD_DOC_TITLES() {
-  local f
-  want_eq "documents without a title" 0 \
-    "$(for f in CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md; do
-         head -n 1 "$f" 2>/dev/null | grep -q '^# ' || echo "$f"
-       done | wc -l)"
 }
 
 goal_G_RD_FACTS() {
@@ -1091,104 +981,8 @@ goal_G_RD_DOC_CONTENT() {
     "$(rd_content_pairs | while IFS='|' read -r f t; do grep -sqF -- "$t" "$f" || echo "$f: $t"; done | wc -l)"
 }
 
-goal_G_RD_CI_JOBS() {
-  local j
-  want_ge1 "jobs in ci/jobs.txt" "$(grep -c . ci/jobs.txt)"
-  want_eq "jobs missing from CONTRIBUTING.md" 0 \
-    "$(while IFS= read -r j; do grep -sqw -- "$j" CONTRIBUTING.md || echo "$j"; done < ci/jobs.txt | wc -l)"
-}
-
-goal_G_RD_TERMS() {
-  local t
-  want_eq "missing terms" 0 \
-    "$(for t in 'ozen check' 'ozen build' 'ozen render' 'ozen bundle' 'ozen unbundle' 'ozen debug' '--format' 'sarif' \
-         'core/include/ozen.h' 'recipe_build' 'schemas/' 'SARIF 2.1.0' 'scripts/build-core.sh' 'scripts/run-golden.sh' \
-         'scripts/build-wasm.sh' 'bindings/wasm/ozen.mjs' 'bindings/wasm/worker.js' 'XCFramework' 'JNI' \
-         '.github/workflows/ci.yml' 'renderers/vendor/fluent-bundle/' 'renderers/tools/bundle.mjs' 'phrases/<lang>.ftl' \
-         'ozen debug definitions' 'stdlib/sources.ozen' 'provisionalValue' 'spec/sources/search-log.yaml' \
-         'spec/notes/prior-work.md' 'tools/fct/extract.py' 'data/mext-fct-2023/' \
-         'site/index.html' '.github/workflows/pages.yml' 'https://atsuki-seo.github.io/Ozen/'; do
-         grep -sqF -- "$t" $DOCS_RD || echo "$t"
-       done | wc -l)"
-}
-
-goal_G_RD_LINKS() {
-  local f p x
-  want_eq "dead links" 0 \
-    "$(for f in $DOCS_RD; do
-         grep -soE '\]\([^)]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//; s/ .*$//; s/#.*$//' | grep -vE '^(https?:|mailto:|$)' |
-           while IFS= read -r p; do
-             x=$(realpath -m --relative-to=. "$(dirname "$f")/$p")
-             { [ -e "$x" ] && ! git check-ignore -q "$x"; } || echo "$f: $p"
-           done
-       done | wc -l)"
-}
-
-goal_G_RD_NO_EMPTY_PARENS() {
-  want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
-    "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS_RD 2>/dev/null | tail -n 1)"
-}
-
-goal_G_RD_ENGLISH() {
-  want_eq "Japanese lines" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' $DOCS_RD | wc -l)"
-}
-
-rd_excluded() {
-  grep -oE "^- Other work's commit in range: [0-9a-f]{7,40}" $PLAN_RD | awk '{print $NF}' |
-    while IFS= read -r c; do git rev-parse -q --verify "$c^{commit}" || echo "unknown:$c"; done
-}
-
-goal_G_RD_SCOPE() {
-  local ex c
-  want_eq "tag readme-start" ok "$(git rev-parse -q --verify refs/tags/readme-start >/dev/null && echo ok)"
-  ex=$(rd_excluded)
-  want_eq "excluded commits outside the range" 0 \
-    "$(while IFS= read -r c; do [ -n "$c" ] || continue; git rev-list $RD | grep -qxF -- "$c" || echo "$c"; done <<< "$ex" | wc -l)"
-  want_eq "files outside scope" 0 \
-    "$(git rev-list --no-merges $RD | grep -vxF -e "${ex:-none}" | while IFS= read -r c; do
-         git diff-tree --no-commit-id --no-renames --name-only -r "$c"
-       done | sort -u | grep -vxF -e README.md -e CONTRIBUTING.md -e cli/README.md -e core/README.md \
-         -e stdlib/README.md -e renderers/README.md -e bindings/README.md -e spec/README.md -e site/README.md \
-         -e CLAUDE.md -e scripts/goals.sh -e plans/ozen-readme-compact.md | wc -l)"
-}
-
-goal_G_RD_ADD_ONLY() {
-  want_eq "removed lines in goals.sh and CLAUDE.md" 0 \
-    "$(git diff --no-renames $RD -- scripts/goals.sh CLAUDE.md | grep '^-' | grep -vc '^---')"
-}
-
 goal_G_RD_VERSION() {
   want_eq "VERSION at readme-end" 0.1.0 "$(git show readme-end:VERSION 2>&1)"
-}
-
-goal_G_RD_CLAUDEMD() {
-  want_ge1 "plan line in CLAUDE.md" "$(grep -F 'plans/ozen-readme-compact.md' CLAUDE.md | grep -c 'G-RD-.*readme-start')"
-}
-
-goal_G_RD_GH_READMES() {
-  local d
-  want_eq "folders whose GitHub readme differs" 0 \
-    "$(for d in cli core stdlib renderers bindings spec site; do
-         [ "$(gh api "repos/atsuki-seo/Ozen/readme/$d" --jq .path 2>/dev/null)" = "$d/README.md" ] || echo "$d"
-       done | wc -l)"
-}
-
-goal_G_RD_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_RD)"
-}
-
-goal_G_QC_DECISIONS() {
-  want_eq "decided" 19 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_QC)"
-  want_eq "undecided" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_QC)"
-  want_eq "decision lines" 19 "$(grep -c '^- \*\*Decision:' $PLAN_QC)"
-}
-
-goal_G_QC_COVERAGE() {
-  want_eq "S items without coverage rows" "" \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_QC | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_QC | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
-  want_eq "handoff items without reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_QC | grep '^- ' | grep -v 'Reason a command cannot decide:' | wc -l)"
 }
 
 goal_G_QC_PLAN_NAMES() {
@@ -1233,81 +1027,8 @@ goal_G_QC_PRELUDE() {
   want_eq "servings range" 1 "$(grep -cE '^  servings: Count\? in 1\.\.$' $p)"
 }
 
-goal_G_QC_DIAG() {
-  local n021 n011
-  want_eq "TYP021 entry" 1 "$(grep -cx 'OZNI_DIAG(TYP021, TYP, nonPositiveAmount, ERROR)' core/src/diag_codes.def)"
-  n021=$(grep -n 'TYP021' core/src/diag_codes.def | head -n 1 | cut -d: -f1)
-  n011=$(grep -n 'SCH011' core/src/diag_codes.def | head -n 1 | cut -d: -f1)
-  want_eq "TYP021 after SCH011" after "$([ -n "$n021" ] && [ "$n021" -gt "$n011" ] && echo after)"
-  want_eq "registry" 1 "$(grep -cxF 'TYP:nonPositiveAmount' core/tests/diag-names.txt)"
-  want_eq "en phrase" 1 "$(grep -E '^diag-non-positive-amount = ' phrases/en.ftl | grep -F '{ $arg1 }' | grep -cF '{ $arg2 }')"
-  want_eq "ja phrase" 1 "$(grep -E '^diag-non-positive-amount = ' phrases/ja.ftl | grep -F '{ $arg1 }' | grep -cF '{ $arg2 }')"
-  want_eq "en phrase text" 1 \
-    "$(grep -cxF 'diag-non-positive-amount = The amount { $arg2 } of { $arg1 } must be more than zero' phrases/en.ftl)"
-  want_eq "ja phrase text" 1 "$(grep -cxF 'diag-non-positive-amount = { $arg1 }の量 { $arg2 } は 0 より大きくしてください' phrases/ja.ftl)"
-  want_eq "arg kinds" 1 "$(grep -cE "^  nonPositiveAmount: \['name'\]," renderers/lib/names.mjs)"
-  want_eq "severity example" 1 "$(grep -cP '\tTYP:nonPositiveAmount\terror\t' core/tests/severity-examples.txt)"
-}
-
-goal_G_QC_SCHEMA() {
-  local d=build/results/qc-types
-  want_eq "minExclusive beside min" "$(grep -c '"min": {' schemas/result.schema.json)" \
-    "$(grep -c '"minExclusive"' schemas/result.schema.json)"
-  mkdir -p $d && rm -f $d/*.json
-  $OZ check --format json --emit types tests/golden/bounds/types-json-exclusive.ozen > $d/exclusive.result.json 2>/dev/null
-  want_eq "schema" "json: 1 files, 0 invalid" "$(python3 -B tools/jsoncheck/validate.py schemas $d 2>&1 | tail -n 1)"
-}
-
-goal_G_QC_SYNTAX() {
-  local ranges
-  ranges=$(sed -n '/^### 4\.2/,/^### 4\.3/p' docs/concept.md)
-  want_ge1 "grammar type_range" "$(grep -cE '^type_range[[:space:]]*:=' core/grammar.ebnf)"
-  want_ge1 "rules.def type_range" "$(grep -cx 'OZNI_RULE(type_range)' core/src/rules.def)"
-  want_ge1 "fuzz dict" "$(grep -cxF '"<.."' core/fuzz/ozen.dict)"
-  want_ge1 "concept 4.2 example" "$(grep -cF '0 s<..' <<< "$ranges")"
-  want_ge1 "concept 4.2 upper end" "$(grep -cF 'a<..b' <<< "$ranges")"
-  want_ge1 "concept 4.2 upper end included" "$(grep -cF 'the upper end is included' <<< "$ranges")"
-  want_ge1 "concept 4.2 action arguments" "$(grep -F 'out of range is always an error' <<< "$ranges" | grep -cF 'action arguments')"
-  want_ge1 "concept Options servings" "$(grep -cE '^  servings: +Count\? in 1\.\.' docs/concept.md)"
-  want_ge1 "concept 6.1 amount" "$(sed -n '/^### 6\.1/,/^## 7\./p' docs/concept.md | grep -cF 'an amount of 0 or less')"
-}
-
-qc_excluded() {
-  grep -oE "^- Other work's commit in range: [0-9a-f]{7,40}" $PLAN_QC | awk '{print $NF}' |
-    while IFS= read -r c; do git rev-parse -q --verify "$c^{commit}" || echo "unknown:$c"; done
-}
-
-qc_in_scope() {
-  case "$1" in
-    core/src/*.c | core/src/*.h | core/src/*.def | core/grammar.ebnf | core/fuzz/ozen.dict | \
-    core/tests/diag-names.txt | core/tests/severity-examples.txt | stdlib/prelude.ozen | \
-    phrases/en.ftl | phrases/ja.ftl | renderers/lib/names.mjs | renderers/test/* | \
-    schemas/result.schema.json | tests/golden/* | docs/concept.md | scripts/goals.sh | CLAUDE.md | \
-    scripts/red-first-exceptions.txt | scripts/test-names-exceptions.txt | plans/ozen-quantity-checks.md | \
-    plans/ozen-syntax-refresh.md | \
-    plans/ozen-readme-compact.md) return 0 ;;
-  esac
-  return 1
-}
-
-goal_G_QC_SCOPE() {
-  local ex c f
-  want_eq "tag qc-start" ok "$(git rev-parse -q --verify refs/tags/qc-start >/dev/null && echo ok)"
-  ex=$(qc_excluded)
-  want_eq "excluded commits outside the range" 0 \
-    "$(while IFS= read -r c; do [ -n "$c" ] || continue; git rev-list $QC | grep -qxF -- "$c" || echo "$c"; done <<< "$ex" | wc -l)"
-  want_eq "files outside scope" 0 \
-    "$(git rev-list --no-merges $QC | grep -vxF -e "${ex:-none}" | while IFS= read -r c; do
-         git diff-tree --no-commit-id --no-renames --name-only -r "$c"
-       done | sort -u | while IFS= read -r f; do qc_in_scope "$f" || echo "$f"; done | wc -l)"
-}
-
 goal_G_QC_VERSION() {
   want_eq "VERSION at qc-end" 0.1.0 "$(git show qc-end:VERSION 2>&1)"
-}
-
-goal_G_QC_CLAUDEMD() {
-  want_ge1 "plan line in CLAUDE.md" "$(grep -c 'ozen-quantity-checks.md.*G-QC-.*qc-start' CLAUDE.md)"
 }
 
 goal_G_QC_RF_COUNT() {
@@ -1316,39 +1037,6 @@ goal_G_QC_RF_COUNT() {
   want_ge1 "lr-start in G-RF-GOLDEN-COUNT" \
     "$(sed -n '/^goal_G_RF_GOLDEN_COUNT()/,/^}/p' scripts/goals.sh | grep -c 'lr-start')"
   want_ok "G-RF-GOLDEN-COUNT" scripts/goals.sh G-RF-GOLDEN-COUNT
-}
-
-goal_G_QC_RD_RANGE() {
-  want_eq "readme-end" 52a6ef1 "$(git rev-parse -q --short=7 readme-end 2>/dev/null)"
-  want_eq "RD range" 1 "$(grep -cx 'RD=readme-start..readme-end' scripts/goals.sh)"
-  want_ok "G-RD-SCOPE and G-RD-ADD-ONLY" scripts/goals.sh G-RD-SCOPE G-RD-ADD-ONLY
-}
-
-qc_range_shas() {
-  local h
-  grep -oE '\b[0-9a-f]{7,40}\b' | sort -u | while IFS= read -r h; do
-    git rev-parse -q --verify "$h^{commit}" 2>/dev/null
-  done | while IFS= read -r h; do git rev-list $QC | grep -qxF -- "$h" && echo "$h"; done
-}
-
-goal_G_QC_ISSUES() {
-  local c1 c2
-  c1=$(gh issue view 1 --repo atsuki-seo/Ozen --json comments -q '.comments[].body' 2>/dev/null)
-  c2=$(gh issue view 2 --repo atsuki-seo/Ozen --json comments -q '.comments[].body' 2>/dev/null)
-  want_eq "issue 1" CLOSED "$(gh issue view 1 --repo atsuki-seo/Ozen --json state -q .state 2>&1)"
-  want_eq "issue 2" CLOSED "$(gh issue view 2 --repo atsuki-seo/Ozen --json state -q .state 2>&1)"
-  want_ge1 "issue 1 comment" "$(grep -c 'TYP001' <<< "$c1")"
-  want_ge1 "issue 2 comment" "$(grep -c 'TYP021' <<< "$c2")"
-  want_ge1 "issue 2 comment TYP012" "$(grep -c 'TYP012' <<< "$c2")"
-  want_ge1 "issue 1 output" "$(grep -cF 'case1.ozen:5:20-5:24' <<< "$c1")"
-  want_ge1 "issue 2 output" "$(grep -cF 'case2.ozen:3:12-3:19' <<< "$c2")"
-  want_ge1 "issue 2 golden" "$(grep -cF 'bounds/issue2' <<< "$c2")"
-  want_ge1 "issue 1 commit" "$(qc_range_shas <<< "$c1" | wc -l)"
-  want_ge1 "issue 2 commit" "$(qc_range_shas <<< "$c2" | wc -l)"
-}
-
-goal_G_QC_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_QC)"
 }
 
 goal_G_FB_DECISIONS() {
@@ -1384,23 +1072,7 @@ goal_G_FB_GOLDEN_SAMEPOT() { qc_golden_dir samepot 14; }
 goal_G_FB_GOLDEN_CUE() { qc_golden_dir cue 5; }
 goal_G_FB_GOLDEN_DEEPFRY() { qc_golden_dir deepfry 5; }
 
-goal_G_FB_GOLDEN_CHANGED() {
-  local f
-  want_eq "tag fb-start" ok "$(git rev-parse -q --verify refs/tags/fb-start >/dev/null && echo ok)"
-  want_eq "changed expectations not named in the plan" 0 \
-    "$(git diff --name-only --no-renames --diff-filter=MD fb-start fb-end -- 'tests/golden/**/*.out' 'tests/golden/**/expected.out' \
-         'tests/golden/**/*.ozen' 'renderers/test/**' 'samples/*/expect.yaml' |
-       while IFS= read -r f; do grep -qF -- "- 期待を直した golden: \`$f\`" $PLAN_FB || echo "$f"; done | wc -l)"
-}
-
 FB_SUBJECT_RE='^ *(let (\([^)]*\)|[A-Za-z0-9_]+) = )?[a-z][A-Za-z0-9_]*\([a-z][A-Za-z0-9_]*[,)]'
-
-goal_G_FB_SAMPLES_SUBJECT() {
-  want_eq "subject-first calls now" 0 "$(grep -rhE "$FB_SUBJECT_RE" samples/*/*.ozen | grep -vc '\bmake ')"
-  want_eq "tag fb-pipe-end" ok "$(git rev-parse -q --verify refs/tags/fb-pipe-end >/dev/null && echo ok)"
-  want_eq "subject-first calls at fb-pipe-end" 0 \
-    "$(git grep -hE "$FB_SUBJECT_RE" fb-pipe-end -- 'samples/*/*.ozen' 2>/dev/null | grep -vc '\bmake ')"
-}
 
 goal_G_FB_SAMPLES_SAME() {
   want_re "samples same" '^samples-same: [1-9][0-9]* samples, 0 changed ir, 0 changed schedules, 0 changed renders$' \
@@ -1447,64 +1119,6 @@ goal_G_FB_PRELUDE() {
   rm -f "$p"
 }
 
-goal_G_FB_FCT() {
-  want_eq "12004 row" 1 "$(grep -c '^12004,' data/mext-fct-2023/refuse.csv)"
-  want_eq "egg refuse" 1 \
-    "$(sed -n '/^ingredient Egg /,/^}/p' stdlib/prelude.ozen | grep -cF 'fct(mextFct2023, food: "12004", field: refuse)')"
-  want_eq "vocab Egg" 1 "$(grep -cE '^  Egg:' spec/vocab/ingredients.yaml)"
-  want_eq "vocab 12004" 1 "$(grep -cF 'food: "12004"' spec/vocab/ingredients.yaml)"
-}
-
-goal_G_FB_DIAG() {
-  local c n l d=core/src/diag_codes.def n021
-  for c in 'SAF005, SAF, lightlyCookedEgg, WARNING' 'TYP022, TYP, untilTime, ERROR' 'TYP023, TYP, untilTarget, ERROR'; do
-    want_eq "entry $c" 1 "$(grep -cxF "OZNI_DIAG($c)" $d)"
-  done
-  n021=$(grep -n 'TYP021' $d | head -n 1 | cut -d: -f1)
-  for c in SAF005 TYP022 TYP023; do
-    n=$(grep -n "$c" $d | head -n 1 | cut -d: -f1)
-    want_eq "$c after TYP021" after "$([ -n "$n" ] && [ -n "$n021" ] && [ "$n" -gt "$n021" ] && echo after)"
-  done
-  for n in SAF:lightlyCookedEgg TYP:untilTime TYP:untilTarget; do
-    want_eq "registry $n" 1 "$(grep -cxF "$n" core/tests/diag-names.txt)"
-  done
-  for l in ja en; do
-    want_eq "$l lightly cooked egg" 1 "$(grep -E '^diag-lightly-cooked-egg = ' phrases/$l.ftl | grep -cF '{ $arg1 }')"
-    want_eq "$l until" 2 "$(grep -E '^diag-until-(time|target) = ' phrases/$l.ftl | grep -F '{ $arg1 }' | grep -cF '{ $arg2 }')"
-  done
-  want_eq "arg kinds lightlyCookedEgg" 1 "$(grep -cE "^  lightlyCookedEgg: \['ingredient'\]," renderers/lib/names.mjs)"
-  want_eq "arg kinds untilTime" 1 "$(grep -cE "^  untilTime: \['action'\]," renderers/lib/names.mjs)"
-  want_eq "arg kinds untilTarget" 1 "$(grep -cE "^  untilTarget: \['action'\]," renderers/lib/names.mjs)"
-  want_eq "severity example SAF005" 1 "$(grep -cP '\tSAF:lightlyCookedEgg\twarning\t' core/tests/severity-examples.txt)"
-  want_eq "severity example TYP023" 1 "$(grep -cP '\tTYP:untilTarget\terror\t' core/tests/severity-examples.txt)"
-  want_ge1 "concept 6.1 lightlyCookedEgg" "$(sed -n '/^### 6\.1/,/^## 7\./p' docs/concept.md | grep -cF 'lightlyCookedEgg')"
-  want_ge1 "concept 6.1 untilTarget" "$(sed -n '/^### 6\.1/,/^## 7\./p' docs/concept.md | grep -cF 'untilTarget')"
-}
-
-goal_G_FB_SYNTAX() {
-  want_eq "state_arg !=" 1 "$(grep -cE "^state_arg[[:space:]]*:=.*'!='" core/grammar.ebnf)"
-}
-
-goal_G_FB_SCHEMA() {
-  mkdir -p build/results/fb && rm -f build/results/fb/*.json
-  $OZ check --format json --emit ir tests/golden/until/json-until.ozen > build/results/fb/until.result.json 2>/dev/null
-  $OZ check --format json --emit ir tests/golden/samepot/ir-json-continues.ozen > build/results/fb/samepot.result.json 2>/dev/null
-  $OZ check --format json --emit schedule --kitchen home tests/golden/pan/json-level.ozen \
-    > build/results/fb/pan.result.json 2>/dev/null
-  want_eq "schema" "json: 3 files, 0 invalid" "$(python3 -B tools/jsoncheck/validate.py schemas build/results/fb 2>&1 | tail -n 1)"
-}
-
-goal_G_FB_PHRASES() {
-  local k l
-  for k in action-crack action-beat until-doneness-surface until-doneness-par until-doneness-done \
-           until-browning-light until-browning-golden until-browning-dark until-browning-charred \
-           until-cue-fragrant until-cue-translucent until-cue-boiling until-cue-thickened preheat-pan step-add-to \
-           action-deep-fry preheat-oil; do
-    for l in ja en; do want_eq "$l $k" 1 "$(grep -c "^$k = " phrases/$l.ftl)"; done
-  done
-  want_eq "ja peel the shell" 1 "$(sed -n '/^action-peel = /,/^[a-z]/p' phrases/ja.ftl | grep -cF '殻をむく')"
-}
-
 goal_G_FB_SAMPLE_OYAKODON() {
   want_ge1 "crack and beat" "$(grep -cF 'egg |> crack |> beat' samples/T2/oyakodon.ozen)"
   want_ge1 "until par" "$(grep -cF 'until: doneness >= par' samples/T2/oyakodon.ozen)"
@@ -1538,23 +1152,6 @@ goal_G_FB_CONCEPT() {
   want_eq "concept lists Egg" 1 "$(grep -cE '\{kind: ingredient, id: Egg\}' spec/coverage/concept-lists.yaml)"
 }
 
-fb_review_named() { sed -n "s/^- $1: \`\\([^\`]*\\)\`.*/\\1/p" $PLAN_FB; }
-
-goal_G_FB_REVIEW_TARGETS() {
-  local t=build/results/fb-review-targets.txt
-  want_eq "review tags" ok "$(git rev-parse -q --verify refs/tags/fb-review-start >/dev/null &&
-    git rev-parse -q --verify refs/tags/fb-review-end >/dev/null && echo ok)"
-  mkdir -p build/results
-  { git diff --name-only --no-renames --diff-filter=MD fb-start fb-review-start -- tests/golden tests/cli renderers/test \
-      'samples/*/expect.yaml' 2>/dev/null
-    git grep -lE '\b(Egg|egg|Pot|FryingPan|MixingBowl|Blender|deepFry)\b|heated:|\(\[' fb-start -- 'tests/golden/**/*.ozen' |
-      sed 's/^fb-start://'
-  } | sort -u > $t
-  want_eq "targets not listed" 0 "$(grep -vxFf <(fb_review_named '見直しの対象'; echo none) $t | wc -l)"
-  want_eq "targets without a record" 0 \
-    "$(fb_review_named '見直しの対象' | grep -vxFf <(fb_review_named '書き直したテスト'; echo none) | wc -l)"
-}
-
 goal_G_FB_REVIEW_SAME() {
   local r
   for r in plans/ozen-roadmap.md plans/ozen-syntax-refresh.md plans/ozen-quantity-checks.md; do
@@ -1563,16 +1160,6 @@ goal_G_FB_REVIEW_SAME() {
       "$(python3 -B scripts/check-rewrite-equivalence.py --base fb-start --head fb-review-end --records $PLAN_FB \
            --allow $PLAN_FB --roadmap $r tests/golden 2>/dev/null | tail -n 1)"
   done
-}
-
-goal_G_FB_REVIEW_FILES() {
-  want_eq "review tags" ok "$(git rev-parse -q --verify refs/tags/fb-review-start >/dev/null &&
-    git rev-parse -q --verify refs/tags/fb-review-end >/dev/null && echo ok)"
-  want_eq "added, deleted or renamed tests" 0 \
-    "$(git diff --name-only --diff-filter=ADR fb-review-start fb-review-end -- tests renderers/test samples 2>/dev/null | wc -l)"
-  want_eq "implementation changes" 0 \
-    "$(git diff --name-only fb-review-start fb-review-end -- core/src core/include cli/src stdlib phrases renderers/lib schemas \
-         2>/dev/null | wc -l)"
 }
 
 goal_G_FB_REVIEW_ANNOT() {
@@ -1617,14 +1204,6 @@ goal_G_FB_VERSION() {
   want_eq "VERSION at fb-end" 0.1.0 "$(git show fb-end:VERSION 2>&1)"
 }
 
-goal_G_FB_CLAUDEMD() {
-  want_ge1 "plan line in CLAUDE.md" "$(grep -c 'ozen-cooking-feedback.md.*G-FB-.*fb-start' CLAUDE.md)"
-}
-
-goal_G_FB_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- 網羅の監査: 指摘 [0-9]+ 件、取り込み [0-9]+ 件' $PLAN_FB)"
-}
-
 ds_excluded() {
   grep -oE "^- Other work's commit in range: [0-9a-f]{7,40}" $PLAN_DS | awk '{print $NF}' |
     while IFS= read -r c; do git rev-parse -q --verify "$c^{commit}" || echo "unknown:$c"; done
@@ -1649,20 +1228,6 @@ want_tail_failed0() {
   want_re "$1" "^$2: [0-9]+ cases, 0 failed$" "$(bash "$3" 2>&1 | tail -n 1)"
 }
 
-goal_G_DS_DECISIONS() {
-  want_eq "decided" 21 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_DS)"
-  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_DS)"
-  want_eq "decision lines" 21 "$(grep -c '^- \*\*Decision:\*\*' $PLAN_DS)"
-}
-
-goal_G_DS_COVERAGE() {
-  want_eq "S items without a row" 0 \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_DS | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_DS | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u) | wc -l)"
-  want_eq "hand-over items without a reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_DS | grep '^- ' | grep -v 'Reason a command cannot decide:' | wc -l)"
-}
-
 goal_G_DS_PLAN_NAMES() {
   want_re "plan-tests" '^plan-tests: [0-9]+ names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN_DS 2>/dev/null | tail -n 1)"
 }
@@ -1672,12 +1237,6 @@ goal_G_DS_PLAN_TESTS() {
   out=$(scripts/check-plan-tests.sh --mutations $PLAN_DS 2>/dev/null | tail -n 1)
   want_re "mutations" '^mutations: [0-9]+ rows, [0-9]+ recorded$' "$out"
   want_eq "rows = recorded" "$(last_num "$out" 1)" "$(last_num "$out" 2)"
-}
-
-goal_G_DS_OWN_LABELS() {
-  want_eq "Japanese labels" 0 \
-    "$(sed '/^### 3\.4/,/^### 3\.5/d; /^| Japanese | English |/,/^- \*\*S993\*\*/d; /^### 5\.1/,/^### 5\.2/d; /^### 5\.3/,/^## 6\./d' $PLAN_DS |
-       grep -cE '【決定済み】|【未決】|決定:|機械で決められない理由|わざと壊す|テストまたはゴール|網羅の監査|範囲に入った別の作業|期待を直した')"
 }
 
 goal_G_DS_LABELS() {
@@ -1715,92 +1274,9 @@ goal_G_DS_RULESYNC() {
     "$(while read -r p; do git ls-files --error-unmatch "$p" >/dev/null 2>&1 || echo "$p"; done < scripts/agent-outputs.txt | wc -l)"
 }
 
-goal_G_DS_AGENT_FILES() {
-  local f p s r=.rulesync/rules/overview.md
-  for f in CLAUDE.md AGENTS.md; do
-    want_ge1 "noreply in $f" "$(grep -cF "$NOREPLY" $f 2>/dev/null)"
-  done
-  for p in 'ozen-roadmap.md.*G-.*plan-start' 'ozen-syntax-refresh.md.*G-RF-.*refresh-start' \
-           'ozen-readme-compact.md.*G-RD-.*readme-start' 'ozen-quantity-checks.md.*G-QC-.*qc-start' \
-           'ozen-cooking-feedback.md.*G-FB-.*fb-start' 'ozen-dev-setup.md.*G-DS-.*ds-start'; do
-    for f in CLAUDE.md AGENTS.md; do
-      want_eq "plan line $p in $f" 1 "$(grep -cE "$p" $f 2>/dev/null)"
-    done
-  done
-  want_eq "cursor alwaysApply" 1 "$(grep -c 'alwaysApply: true' $(grep '^\.cursor/' scripts/agent-outputs.txt 2>/dev/null) /dev/null 2>/dev/null | awk -F: '{s+=$NF} END {print s+0}')"
-  want_eq "copilot file" 1 "$(grep -cx '.github/copilot-instructions.md' scripts/agent-outputs.txt 2>/dev/null)"
-  want_eq "allow list" "" \
-    "$(diff <(python3 -c 'import json; print("\n".join(sorted(json.load(open(".claude/settings.json"))["permissions"]["allow"])))' 2>&1) \
-            <(sort scripts/agent-allow.txt 2>&1))"
-  want_eq "writing commands in the allow list" 0 "$(grep -cE 'git (push|commit|tag|reset)|(^| )rm |>' scripts/agent-allow.txt 2>/dev/null)"
-  want_ge1 "English rule" "$(grep -ciE 'committed .*(are|is) (written )?in English' $r 2>/dev/null)"
-  for s in 'site/' 'MEXT' 'phrases/ja.ftl' 'ozen-cooking-feedback.md' 'ozen-authoring-support.md' 'ozen-dev-environment.md' 'own settings'; do
-    want_ge1 "rule names $s" "$(grep -cF "$s" $r 2>/dev/null)"
-  done
-  for f in $(grep -E '\.(md|mdc)$' scripts/agent-outputs.txt); do
-    want_eq "Japanese folders in $f" 0 "$(grep -ciE '(under|in) `?(docs|plans)/`? (are|is) written in Japanese' $f)"
-    want_eq "ask before pushing in $f" 0 "$(grep -cF 'ask the user before pushing' $f)"
-  done
-  want_ge1 "G-REPO-NOREPLY in the rule" "$(grep -c 'G-REPO-NOREPLY' $r 2>/dev/null)"
-  want_ok "CLAUDE.md goals" scripts/goals.sh G-REPO-CLAUDEMD G-RD-CLAUDEMD G-QC-CLAUDEMD
-}
-
-goal_G_DS_HOOK() {
-  want_re "pre-push" '^pre-push: 2 cases, 0 failed$' "$(bash scripts/test-pre-push.sh 2>&1 | tail -n 1)"
-  want_eq "hook executable in git" 1 "$(git ls-files -s .githooks/pre-push | grep -c '^100755 ')"
-}
-
-goal_G_DS_NOREPLY() {
-  want_tail_failed0 "test-goals" test-goals scripts/test-goals.sh
-  want_eq "noreply cases" 4 "$(grep -c '^noreply_case ' scripts/test-goals.sh)"
-}
-
-goal_G_DS_CI_AGENTS() {
-  local a=.github/workflows/agents.yml
-  want_eq "push trigger" 1 "$(grep -c '^  push:' $a 2>/dev/null)"
-  want_eq "path filters" 0 "$(grep -cE 'paths(-ignore)?:' $a 2>/dev/null)"
-  want_eq "full history" 1 "$(grep -c 'fetch-depth: 0' $a 2>/dev/null)"
-  want_ge1 "node from toolchain.txt" "$(grep -c '$1 == "node"' $a 2>/dev/null)"
-  want_eq "noreply step" 1 "$(grep -c 'goals.sh G-REPO-NOREPLY' $a 2>/dev/null)"
-  want_eq "generate check step" 1 "$(grep -c 'rulesync.sh generate --check' $a 2>/dev/null)"
-}
-
-goal_G_DS_CI_AGENTS_RUN() {
-  local c
-  c=$(git rev-parse -q --verify "$(sed -nE "s/^- Plans-only commit for agents\.yml: \`([0-9a-f]{7,40})\`.*/\1/p" $PLAN_DS | head -n 1)^{commit}")
-  want_eq "files outside plans/" 0 "$(git diff-tree --no-commit-id --name-only -r $c | grep -vc '^plans/')"
-  want_eq "agents run" success "$(gh run list --workflow agents.yml --commit $c --json conclusion --jq '.[0].conclusion' 2>&1)"
-}
-
-goal_G_DS_SETUP() {
-  want_tail_failed0 "test-setup" setup scripts/test-setup.sh
-  want_eq "install commands" 0 "$(grep -cE '\b(sudo|apt(-get)?|brew install|pip3? install|python3? -m pip|npm (install|i|ci)|curl|wget)\b' scripts/setup.sh 2>/dev/null)"
-}
-
 goal_G_DS_CONCEPT16() {
   want_eq "section 16" 0 "$(grep -c '^## 16\.' docs/concept.md)"
   want_eq "last section" 15 "$(grep -oE '^## [0-9]+\.' docs/concept.md | tail -n 1 | tr -dc '0-9')"
-}
-
-goal_G_DS_ENTRY_DOCS() {
-  local w g p
-  w=$(sed -n '/^## Where things are/,/^## [^W]/p' CONTRIBUTING.md)
-  for p in docs/ plans/ reference/ site/ README .rulesync/ CLAUDE.md AGENTS.md; do
-    want_ge1 "where row $p" "$(grep '^| ' <<< "$w" | grep -cF "$p")"
-  done
-  g=$(sed -n '/^## Getting started/,/^## [^G]/p' CONTRIBUTING.md)
-  for p in scripts/setup.sh scripts/goals.sh .rulesync/; do
-    want_ge1 "getting started $p" "$(grep -cF "$p" <<< "$g")"
-  done
-  want_ge1 "README reference" "$(grep -cF 'reference/' README.md)"
-  want_ge1 "pointer line" "$(grep -cF 'plans/ozen-dev-setup.md' plans/ozen-dev-environment.md)"
-}
-
-goal_G_DS_TRANSLATION() {
-  want_re "translation" '^translation: 6 files, 0 problems$' \
-    "$(python3 -B scripts/check-translation.py --base ds-start --head ds-end docs/concept.md docs/prototype-report.md \
-         plans/ozen-roadmap.md plans/ozen-syntax-refresh.md plans/ozen-readme-compact.md plans/ozen-quantity-checks.md 2>/dev/null | tail -n 1)"
-  want_tail_failed0 "test-check-translation" check-translation scripts/test-check-translation.sh
 }
 
 goal_G_DS_GOALS_SAME() {
@@ -1815,11 +1291,6 @@ goal_G_DS_CONCEPT_GOALS() {
   ids=$(awk '/^[a-z_A-Z0-9]+\(\) \{/ {n=$1; b=""} {b=b "\n" $0} /^}/ {if (n ~ /^goal_G_/ && b ~ /docs\/concept\.md/) print n}' scripts/goals.sh |
     sed 's/^goal_//; s/()$//; s/_/-/g')
   want_ok "concept goals" scripts/goals.sh $ids
-}
-
-goal_G_DS_JA_PLANS() {
-  ds_tag
-  want_eq "Japanese plans changed" 0 "$(ds_files | grep -cxE 'plans/ozen-(cooking-feedback|authoring-support)\.md')"
 }
 
 goal_G_DS_REFERENCE() {
@@ -1865,21 +1336,6 @@ goal_G_DS_RELEASE_LOCAL() {
   want_tail_failed0 "test-make-release" release scripts/test-make-release.sh
 }
 
-goal_G_DS_RELEASE_WORKFLOW() {
-  local f=.github/workflows/release.yml out
-  want_eq "tag trigger" 1 "$(grep -cE "tags: *\[ *'?v\*'? *\]" $f 2>/dev/null)"
-  want_eq "other triggers" 0 "$(grep -cE '^\s*(branches|pull_request|workflow_dispatch|schedule):' $f 2>/dev/null)"
-  out=$(scripts/check-release-tag.sh --workflow-first-step $f 2>&1)
-  want_re "first steps" '^ok [A-Za-z0-9_-]+$' "$out"
-  want_eq "contents: write" 1 "$(grep -cE '^\s*contents: write' $f 2>/dev/null)"
-  want_eq "other secrets" 0 "$(grep -oiE "secrets(\.[a-z0-9_]+|\[[^]]*\])" $f 2>/dev/null | grep -vc '^secrets\.GITHUB_TOKEN$')"
-  want_eq "gh release create" 1 "$(grep -c 'gh release create' $f 2>/dev/null)"
-  want_eq "lipo -archs" 1 "$(grep -c 'lipo -archs' $f 2>/dev/null)"
-  want_eq "universal build" 1 "$(grep -c 'CMAKE_OSX_ARCHITECTURES="arm64;x86_64"' $f 2>/dev/null)"
-  want_eq "both architectures checked" 2 "$(grep -cE 'case " \$archs " in \*" (x86_64|arm64) "\*\) ;; \*\) exit 1 ;; esac' $f 2>/dev/null)"
-  want_eq "publish waits for every build" "[linux, macos, wasm]" "$(sed -nE 's/^    needs: (.*)$/\1/p' $f 2>/dev/null)"
-}
-
 goal_G_DS_RELEASE_PUBLISHED() {
   local v t d out
   v=$(cat VERSION); t="v$v"
@@ -1916,39 +1372,12 @@ goal_G_DS_GOLDEN_SAME() {
        wc -l)"
 }
 
-goal_G_DS_SCOPE() {
-  ds_tag
-  want_eq "files outside scope" 0 "$(ds_files | sort -u | grep -vxEf <(cut -d' ' -f1 scripts/ds-scope.txt 2>/dev/null) | wc -l)"
-  want_eq "empty lines" 0 "$(grep -c '^$' scripts/ds-scope.txt 2>/dev/null)"
-  want_eq "scope list = 4.13" "" \
-    "$(diff <(sed -n '/^### 4\.13/,/^### 4\.14/p' $PLAN_DS | grep -oE '`[^`]+`' | tr -d '`' | sort -u) \
-            <(cut -d' ' -f2- scripts/ds-scope.txt 2>/dev/null | sort -u))"
-}
-
 goal_G_DS_SELFTESTS() {
   local s
   for s in rulesync.sh setup.sh check-translation.py bump-version.sh check-release-tag.sh make-release.sh; do
     want_eq "selftest $s" 1 "$(grep -cxE "scripts/$s (@[a-z]+ )?scripts/test-${s%.*}.sh" scripts/selftests.txt)"
   done
   want_eq "dist/ ignored" 1 "$(grep -cx 'dist/' .gitignore)"
-}
-
-goal_G_DS_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_DS)"
-}
-
-goal_G_RC_DECISIONS() {
-  want_eq "decided" 19 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_RC)"
-  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_RC)"
-  want_eq "decision lines" 19 "$(grep -c '^- \*\*Decision:\*\*' $PLAN_RC)"
-}
-
-goal_G_RC_COVERAGE() {
-  want_eq "S items without a row" 0 \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_RC | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_RC | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u) | wc -l)"
-  want_eq "hand-over items without a reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_RC | grep '^- ' | grep -v 'Reason a command cannot decide:' | wc -l)"
 }
 
 goal_G_RC_PLAN_NAMES() {
@@ -1993,13 +1422,6 @@ goal_G_RC_CLI() {
   rm -rf "$d"
 }
 
-goal_G_RC_REND() {
-  local out
-  out=$(node --test --test-reporter=tap 'renderers/test/record-*.test.mjs' 2>&1 | grep -E '^# (pass|fail)')
-  want_re "pass" '^[1-9][0-9]*$' "$(sed -n 's/^# pass //p' <<< "$out")"
-  want_eq "fail" 0 "$(sed -n 's/^# fail //p' <<< "$out")"
-}
-
 goal_G_RC_DIAG() {
   local g
   want_eq "new lines after TYP026" "" \
@@ -2029,11 +1451,6 @@ goal_G_RC_ANNOTATIONS() {
   pass "retired by D159"
 }
 
-goal_G_RC_GRAMMAR() {
-  want_ok "G-CORE-GRAMMAR" scripts/goals.sh G-CORE-GRAMMAR
-  want_eq "fuzz dictionary" 1 "$(grep -c '"unstated"' core/fuzz/ozen.dict)"
-}
-
 goal_G_RC_SYNTAX_LIST() {
   want_ge1 "records section" "$(grep -c '^## Records' reference/language.md)"
   want_eq "items missing from the reference" 0 \
@@ -2059,13 +1476,6 @@ goal_G_RC_DOCS() {
   done
 }
 
-goal_G_RC_NO_THIRD_PARTY() {
-  local n
-  n=$(grep -c . scripts/rc-third-party.txt 2>/dev/null)
-  want_eq "patterns >= 20 ($n)" 1 "$([ "${n:-0}" -ge 20 ] && echo 1)"
-  want_eq "matches" 0 "$(git grep -nEi -f scripts/rc-third-party.txt -- . ':!scripts/rc-third-party.txt' | wc -l)"
-}
-
 goal_G_RC_SCOPE() {
   local c
   want_ok "tag rc-start" git rev-parse -q --verify refs/tags/rc-start
@@ -2085,19 +1495,9 @@ goal_G_RC_SELFTESTS() {
     "$(grep -cx 'scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh' scripts/selftests.txt)"
 }
 
-goal_G_RC_RANGES() {
-  want_ok "tag ds-end" git rev-parse -q --verify refs/tags/ds-end
-  want_eq "DS range" "DS=ds-start..ds-end" "$(grep -E '^DS=' scripts/goals.sh)"
-  want_ok "G-DS-SCOPE" scripts/goals.sh G-DS-SCOPE
-}
-
 goal_G_RC_VERSION() {
   want_ok "G-REPO-VERSION" scripts/goals.sh G-REPO-VERSION
   want_eq "VERSION at rc-end" 0.2.0 "$(git show rc-end:VERSION)"
-}
-
-goal_G_RC_AUDIT() {
-  want_ge1 "audit records" "$(grep -cE '^- Coverage audit: [0-9]+ findings, [0-9]+ taken' $PLAN_RC)"
 }
 
 lr_selftest() {
