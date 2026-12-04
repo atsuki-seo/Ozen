@@ -2301,7 +2301,14 @@ goal_G_LR_SCHEMA() {
   lr_goal_exit0 G-API-SCHEMA
   want_ge1 "schema fixes version 2" "$(grep -c '"const": 2' schemas/result.schema.json)"
   want_eq "output says version 2" 1 "$(cd samples/curryRice && "$root/$OZ" check --format json 2>/dev/null | grep -c '"schemaVersion":2')"
-  want_eq "definitions dish and choice" 2 "$(grep -cE '"(dish|choice)": *\{' schemas/result.schema.json)"
+  want_eq "definitions dish and choice" 2 "$(python3 -c 'import json; p=json.load(open("schemas/result.schema.json"))["$defs"]["irnode"]["properties"]["inputs"]["items"]["properties"]; print(sum(k in p for k in ("dish", "choice")))')"
+  want_eq "inputs of a plate" "inputs: 6 checked, 0 wrong" "$(python3 -c '
+import json, jsonschema
+d = json.load(open("schemas/result.schema.json"))["$defs"]
+v = jsonschema.Draft202012Validator({"$defs": d, "$ref": "#/$defs/irnode/properties/inputs/items"})
+cases = [({"node": 1, "part": None}, True), ({"node": 1, "part": None, "dish": "rice"}, True), ({"choice": 0}, True),
+         ({"dish": "rice"}, False), ({"node": 1, "part": None, "choice": 0}, False), ({"choice": -1}, False)]
+print("inputs: %d checked, %d wrong" % (len(cases), sum(v.is_valid(i) != ok for i, ok in cases)))' 2>&1)"
   want_re "schema" '^schema: [1-9][0-9]* results, 0 invalid$' \
     "$(scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)"
 }

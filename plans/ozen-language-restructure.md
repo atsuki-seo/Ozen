@@ -949,7 +949,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-LR-IR-INVARIANT` | S1377, S1378 | `ir-invariant: <n> results, 0 problems`, n at least 300; self-test ends with `0 failed` |
 | `G-LR-CLI` | the CLI cases of §5.2 pass | `cli: 9 cases, 0 failed` |
 | `G-LR-REND` | the renderer tests of §5.2 pass | `# fail 0` |
-| `G-LR-SCHEMA` | S1399, S1400 | `G-API-SCHEMA` exits 0; the schema and an output both say version 2; the schema has the definitions `dish` and `choice`; `schema: <n> results, 0 invalid` over the goldens and samples that print JSON |
+| `G-LR-SCHEMA` | S1399, S1400 | `G-API-SCHEMA` exits 0; the schema and an output both say version 2; the input of a plate in the schema defines `dish` and `choice`, and needs `node` and `part` or `choice` (`inputs: 6 checked, 0 wrong`); `schema: <n> results, 0 invalid` over the goldens and samples that print JSON |
 | `G-LR-NO-OLD-FORMS` | S1369, S1373 | 0 matches of the old forms (`: T<`, `-> T`, `uses ... for`, `kitchen X : Options`, `Person {`, `people: [`) in tracked `.ozen` files and in the `ozen` code blocks of the documents, outside `tests/golden/removed/`, `tests/golden/silent/` and the plans |
 | `G-LR-DOCS` | S1370, S1371, S1372 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; every word of the table of S1237 is in the section of removed syntax of `reference/language.md` (0 missing); each count at least 1; 0 removed constructs in `docs/concept.md` outside its section on removed syntax |
 | `G-LR-REPLACED` | D188 | the table of replaced items in §9 has a row for each of the 14 items that D188 names |
@@ -1065,7 +1065,14 @@ node --test --test-reporter=tap 'renderers/test/lr-*.test.mjs' 2>&1 | grep -E '^
 scripts/goals.sh G-API-SCHEMA > /dev/null 2>&1; echo "exit $?"
 grep -c '"const": 2' schemas/result.schema.json
 (cd samples/curryRice && $OZ check --format json | grep -c '"schemaVersion":2')
-grep -cE '"(dish|choice)": *\{' schemas/result.schema.json        # 2
+python3 -c 'import json; p=json.load(open("schemas/result.schema.json"))["$defs"]["irnode"]["properties"]["inputs"]["items"]["properties"]; print(sum(k in p for k in ("dish", "choice")))'   # 2
+python3 -c '
+import json, jsonschema
+d = json.load(open("schemas/result.schema.json"))["$defs"]
+v = jsonschema.Draft202012Validator({"$defs": d, "$ref": "#/$defs/irnode/properties/inputs/items"})
+cases = [({"node": 1, "part": None}, True), ({"node": 1, "part": None, "dish": "rice"}, True), ({"choice": 0}, True),
+         ({"dish": "rice"}, False), ({"node": 1, "part": None, "choice": 0}, False), ({"choice": -1}, False)]
+print("inputs: %d checked, %d wrong" % (len(cases), sum(v.is_valid(i) != ok for i, ok in cases)))'
 scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples | tail -n 1
 
 # G-LR-NO-OLD-FORMS (0)
