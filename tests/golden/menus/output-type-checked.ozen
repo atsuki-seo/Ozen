@@ -34,7 +34,7 @@ recipe uncutTomato -> Tomato<shape: cut> {
   ingredients { tomato: 2 pcs }
   let washed = wash(tomato)
 }
-recipe tomatoSoup -> Soup<doneness: done> {
+recipe tomatoSoup -> Mixture<doneness: done> {
   ingredients {
     tomato: 2 pcs
     water: 300 ml
@@ -42,7 +42,7 @@ recipe tomatoSoup -> Soup<doneness: done> {
   let diced = cut(tomato, style: dice)
   let soup = simmer([diced, water], 10 min)
 }
-recipe rawSoup -> Soup<doneness: done> {
+recipe rawSoup -> Mixture<doneness: done> {
   ingredients {
     tomato: 2 pcs
     water: 300 ml

@@ -14,7 +14,7 @@ recipe uncutOnionSoup -> Mixture<doneness: done, contains Onion<shape: cut(slice
   let peeled = onion |> peel
   let soup = simmer([peeled, water], 10 min)
 }
-recipe partOnly -> Soup<contains Onion<shape: cut>> {
+recipe partOnly -> Mixture<contains Onion<shape: cut>> {
   ingredients {
     onion: 1 pcs
     water: 400 ml
@@ -22,7 +22,7 @@ recipe partOnly -> Soup<contains Onion<shape: cut>> {
   let sliced = onion |> peel |> cut(style: slice)
   let soup = simmer([sliced, water], 10 min)
 }
-recipe nestedSoup -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>, contains Water> {
+recipe nestedSoup -> Mixture<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>, contains Water> {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
@@ -33,7 +33,7 @@ recipe nestedSoup -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cut
   let diced = carrot |> peel |> cut(style: dice)
   let soup = simmer([base, diced], 10 min)
 }
-recipe nestedUncut -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>> {
+recipe nestedUncut -> Mixture<contains Onion<shape: cut>, contains Carrot<shape: cut(dice)>> {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
@@ -44,7 +44,7 @@ recipe nestedUncut -> Soup<contains Onion<shape: cut>, contains Carrot<shape: cu
   let peeled = carrot |> peel
   let soup = simmer([base, peeled], 10 min)
 }
-recipe halfCut -> Soup<contains Onion<shape: cut>> {
+recipe halfCut -> Mixture<contains Onion<shape: cut>> {
   ingredients {
     onion: 2 pcs
     water: 400 ml
@@ -54,7 +54,7 @@ recipe halfCut -> Soup<contains Onion<shape: cut>> {
   let peeled = rest |> peel
   let soup = simmer([sliced, peeled, water], 10 min)
 }
-recipe noCarrot -> Soup<contains Carrot> {
+recipe noCarrot -> Mixture<contains Carrot> {
   ingredients {
     onion: 1 pcs
     water: 400 ml
@@ -62,7 +62,7 @@ recipe noCarrot -> Soup<contains Carrot> {
   let peeled = onion |> peel
   let soup = simmer([peeled, water], 10 min)
 }
-recipe eitherVegetable -> Soup<contains Carrot | contains Cabbage> {
+recipe eitherVegetable -> Mixture<contains Carrot | contains Cabbage> {
   ingredients {
     onion: 1 pcs
     water: 400 ml
@@ -70,7 +70,7 @@ recipe eitherVegetable -> Soup<contains Carrot | contains Cabbage> {
   let peeled = onion |> peel
   let soup = simmer([peeled, water], 10 min)
 }
-recipe misspelled -> Soup<contains Onoin> {
+recipe misspelled -> Mixture<contains Onoin> {
   ingredients {
     onion: 1 pcs
     water: 400 ml

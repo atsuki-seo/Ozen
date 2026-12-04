@@ -1,9 +1,9 @@
 error TYP026 containsMismatch output-contains.ozen:9:50-9:89 args=["uncutOnionSoup", "contains Onion<shape: cut(slice, 3 mm)>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
-error TYP026 containsMismatch output-contains.ozen:36:56-36:89 args=["nestedUncut", "contains Carrot<shape: cut(dice)>", "Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>, contains Carrot<doneness: done, shape: peeled>>"]: contains mismatch
-error TYP026 containsMismatch output-contains.ozen:47:24-47:50 args=["halfCut", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
-error TYP026 containsMismatch output-contains.ozen:57:25-57:40 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
-error TYP019 outputMismatch output-contains.ozen:65:27-65:67 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: output mismatch
-error NAM001 undefined output-contains.ozen:73:36-73:41 args=["Onoin"]: undefined
+error TYP026 containsMismatch output-contains.ozen:36:59-36:92 args=["nestedUncut", "contains Carrot<shape: cut(dice)>", "Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>, contains Carrot<doneness: done, shape: peeled>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:47:27-47:53 args=["halfCut", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch output-contains.ozen:57:28-57:43 args=["noCarrot", "contains Carrot", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
+error TYP019 outputMismatch output-contains.ozen:65:27-65:70 args=["eitherVegetable", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: output mismatch
+error NAM001 undefined output-contains.ozen:73:39-73:44 args=["Onoin"]: undefined
 error TYP006 stateRequired output-contains.ozen:100:25-100:30 args=["pourSoup", "soup", "broth"]: state required
 result error errors=7 warnings=0 infos=0
 exit 1

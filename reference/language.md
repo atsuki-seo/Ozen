@@ -163,9 +163,10 @@ using a value twice is an error, because the first step already consumed it.
 ## Result types
 
 `recipe name -> Type` declares the type of the recipe's result, the value of its last
-step. When `Type` is a defined type, such as `CookedRice` or `Mixture`, the result must
-be of that type; a new name, such as `-> Curry`, only names the result for the menus that
-make it. The states written in `<...>` must hold for the result. A value with arguments,
+step. `Type` is a defined ingredient or alias, such as `CookedRice` or `Mixture`; another
+name is `undefined`. The result must be of that type, and the states written in `<...>`
+must hold for it. The check runs each time the recipe is made, with the arguments of that
+`make`. A value with arguments,
 such as `shape: cut(dice, 3 mm)`, matches the arguments that are written, so `shape: cut`
 accepts any cut and `shape: cut(dice)` any size of dice. A result that does not match is
 `outputMismatch`:
@@ -187,14 +188,14 @@ result error errors=1 warnings=0 infos=0
 ```
 
 The type of a mixture lists the ingredients in it, each with its state, as in
-`Mixture<doneness: done, contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`.
+`Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`.
 A result type can ask for some of them: `contains Onion<shape: cut>` holds when the
 mixture has at least one onion and every onion in it is cut. The other ingredients are not
 checked. A `contains` that does not hold is `containsMismatch`:
 
 <!-- file: soup.ozen -->
 ```ozen
-recipe onionSoup -> Soup<contains Onion<shape: cut>> {
+recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
   ingredients {
     onion: 1 pcs
     water: 400 ml
@@ -206,7 +207,7 @@ recipe onionSoup -> Soup<contains Onion<shape: cut>> {
 
 <!-- run: ozen check soup.ozen -->
 ```text
-error TYP026 containsMismatch soup.ozen:1:26-1:52 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<doneness: done, contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
 result error errors=1 warnings=0 infos=0
 ```
 

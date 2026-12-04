@@ -1,4 +1,4 @@
 // SPDX-License-Identifier: CC-BY-4.0
 options family {
-  diners: [Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [CookedRice] }, Diner { picks: [CookedRice] }]
+  diners: [Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [cookedRice] }, Diner { picks: [cookedRice] }]
 }

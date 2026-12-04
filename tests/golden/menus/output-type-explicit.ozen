@@ -1,5 +1,5 @@
 // args: debug steps
-recipe dressedSalad -> Salad {
+recipe dressedSalad -> Mixture {
   ingredients {
     lettuce: 200 g
     dressing: 30 ml

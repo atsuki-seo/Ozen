@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: CC-BY-4.0
 options family {
-  diners: [Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] },
-    Diner { picks: [ToriDon], allergies: [egg] }]
+  diners: [Diner { picks: [oyakodon] }, Diner { picks: [oyakodon] }, Diner { picks: [oyakodon] },
+    Diner { picks: [toriDon], allergies: [egg] }]
 }
 options mixedUp {
-  diners: [Diner { picks: [Oyakodon] }, Diner { picks: [Oyakodon] }, Diner { picks: [ToriDon] },
-    Diner { picks: [Oyakodon], allergies: [egg] }]
+  diners: [Diner { picks: [oyakodon] }, Diner { picks: [oyakodon] }, Diner { picks: [toriDon] },
+    Diner { picks: [oyakodon], allergies: [egg] }]
 }

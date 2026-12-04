@@ -25,6 +25,8 @@ tests/golden/kitchen/unknown-field.out input-changed
 tests/golden/menus/assemble-order.out composite-type
 tests/golden/menus/output-contains.out composite-type
 tests/golden/menus/output-properties.out composite-type
+tests/golden/menus/output-type-checked.out input-changed
+tests/golden/menus/output-type-explicit.out input-changed
 tests/golden/menus/single-recipe-ir.out composite-type
 tests/golden/menus/single-recipe-wrap.out composite-type
 tests/golden/mix/contents-shown.out composite-type

@@ -8,5 +8,5 @@ menu dinner(people: 4) {
   let staple = choose perPerson from { make steamedRice, buy Naan 2 pcs }
 }
 options today {
-  diners: [Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [SteamedRice] }]
+  diners: [Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [Naan] }, Diner { picks: [steamedRice] }]
 }

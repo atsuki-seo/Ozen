@@ -23,5 +23,5 @@ kitchen home {
   }
 }
 options today {
-  diners: [Diner { picks: [EggSalad] }, Diner { picks: [GreenSalad], allergies: [egg] }]
+  diners: [Diner { picks: [eggSalad] }, Diner { picks: [greenSalad], allergies: [egg] }]
 }
