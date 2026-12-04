@@ -1,0 +1,14 @@
+error NAM001 undefined unpicked-checked-options.ozen:13:5-13:10 args=["Flour"]: undefined
+warning LIN005 unusedValue unpicked-checked-options.ozen:19:7-19:11 args=["base", "Mixture<contains Flour, contains Water>"]: unused value
+error TYP015 type unpicked-checked-options.ozen:20:55-20:58 args=["Food", "Quantity"]: type
+error TYP015 type unpicked-checked-options.ozen:20:60-20:65 args=["Food", "Equipment"]: type
+error NAM001 undefined unpicked-checked-options.ozen:20:71-20:75 args=["Nann"]: undefined
+error NAM001 undefined unpicked-checked-options.ozen:20:83-20:90 args=["nothing"]: undefined
+error TYP015 type unpicked-checked-options.ozen:20:97-20:100 args=["Food", "Quantity"]: type
+error NAM001 undefined unpicked-checked-options.ozen:20:103-20:107 args=["bake"]: undefined
+error TYP001 dimension unpicked-checked-options.ozen:21:59-21:64 args=["Time", "Count"]: dimension
+error NAM001 undefined unpicked-checked-options.ozen:21:72-21:75 args=["sde"]: undefined
+error TYP001 dimension unpicked-checked-options.ozen:21:92-21:97 args=["Time", "Mass"]: dimension
+error NAM001 undefined unpicked-checked-options.ozen:23:24-23:29 args=["Plate"]: undefined
+result error errors=11 warnings=1 infos=0
+exit 1

@@ -1,0 +1,14 @@
+// args: check
+recipe plain {
+  ingredients {
+    egg: 2 pcs
+  }
+  discard(egg)
+}
+recipe main {
+  ingredients {
+    rice: 300 g
+  }
+  let r = make plain
+  let z = wash(r)
+}

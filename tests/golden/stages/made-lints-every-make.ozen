@@ -1,0 +1,66 @@
+// args: check --entry dinner
+recipe sliced(size: Length = 3 mm) {
+  ingredients {
+    onion: 1 pcs
+    egg: 1 pcs
+  }
+  let extra = cut(peel(onion), slice, size)
+  let out = wash(egg)
+}
+recipe parts(fish: Buri, servings: Count) {
+  let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+  let out = back |> cut(slice, 10 mm)
+}
+recipe twice(base: Egg, servings: Count) {
+  ingredients {
+    tofu: 100 g
+  }
+  let spare = wash(tofu)
+  let out = wash(base)
+}
+recipe outer(base: Egg, servings: Count) {
+  let out = make twice(base: base, servings: servings)
+}
+recipe reader(servings: Count) {
+  ingredients {
+    egg: 2 pcs
+  }
+  let n = kitchen.stove.burners
+  let w = wash(egg / n)
+}
+recipe sized(size: Length, servings: Count) {
+  ingredients {
+    onion: 1 pcs
+    tofu: 100 g
+  }
+  let spare = wash(tofu)
+  let out = cut(peel(onion), slice, size)
+}
+menu dinner(people: 2) {
+  let a = make sliced(size: 10 mm)
+  let fish = buy Buri 4000 g
+  let b = make parts(fish: fish, servings: 2)
+  let e1 = buy Egg 1 pcs
+  let e2 = buy Egg 1 pcs
+  let e3 = buy Egg 1 pcs
+  let e4 = buy Egg 1 pcs
+  let c = make twice(base: e1, servings: 2)
+  let d = make twice(base: e2, servings: 2)
+  let e = make outer(base: e3, servings: 2)
+  let f = make outer(base: e4, servings: 2)
+  let g = make sized(size: 2 min, servings: 2)
+  serve main {
+    plate perPerson on Bowl { a }
+    plate perPerson on Bowl { b }
+    plate perPerson on Bowl { c }
+    plate perPerson on Bowl { d }
+    plate perPerson on Bowl { e }
+    plate perPerson on Bowl { f }
+    plate perPerson on Bowl { g }
+  }
+}
+menu broken(people: 2) {
+  let rice = buy Rice 300 g
+  let r = make reader(servings: 2)
+  let y = wash(rice / r)
+}

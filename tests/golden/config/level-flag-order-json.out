@@ -1,0 +1,2 @@
+{"schemaVersion":2,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["level-flag-order-json.ozen"],"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[]}
+exit 0

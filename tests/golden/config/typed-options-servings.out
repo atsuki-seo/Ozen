@@ -1,0 +1,7 @@
+warning TYP900 lowest typed-options-servings.ozen:9:9-9:14: lowest
+error TYP030 peopleCount typed-options-servings.ozen:12:11-12:23 args=["2", "5"]: people count
+error NAM013 unknownArgument typed-options-servings.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+info ASM002 noPlating typed-options-servings.ozen:15:8-15:13 args=["gohan"]: no plating
+info ASM004 unlimitedEquipment typed-options-servings.ozen:15:8-15:13: unlimited equipment
+result error errors=2 warnings=1 infos=2
+exit 1

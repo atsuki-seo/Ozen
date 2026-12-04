@@ -1,0 +1,8 @@
+warning TYP900 lowest typed-options-cooks-zero.ozen:9:9-9:14: lowest
+error NAM013 unknownArgument typed-options-cooks-zero.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+info ASM002 noPlating typed-options-cooks-zero.ozen:15:8-15:13 args=["gohan"]: no plating
+info ASM004 unlimitedEquipment typed-options-cooks-zero.ozen:15:8-15:13: unlimited equipment
+info ASM005 defaultServings typed-options-cooks-zero.ozen:15:8-15:13 args=["2"]: default servings
+error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: range violation
+result error errors=2 warnings=1 infos=3
+exit 1

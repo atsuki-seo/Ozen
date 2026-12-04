@@ -1,0 +1,12 @@
+warning LIN005 unusedValue make-no-result.ozen:9:5-9:8 args=["egg", "Egg"]: unused value
+error TYP015 type make-no-result.ozen:20:23-20:24 args=["Quantity", "Nothing"]: type
+warning LIN005 unusedValue make-no-result.ozen:24:5-24:9 args=["rice", "Rice"]: unused value
+error NAM001 undefined make-no-result.ozen:26:23-26:27 args=["nope"]: undefined
+warning LIN005 unusedValue make-no-result.ozen:30:5-30:9 args=["rice", "Rice"]: unused value
+error TYP015 type make-no-result.ozen:33:16-33:17 args=["Food", "Nothing"]: type
+warning LIN005 unusedValue make-no-result.ozen:37:5-37:9 args=["rice", "Rice"]: unused value
+error TYP015 type make-no-result.ozen:39:11-39:15 args=["Value", "Definition"]: type
+warning LIN005 unusedValue make-no-result.ozen:44:5-44:9 args=["rice", "Rice"]: unused value
+error TYP024 unstatedPlace make-no-result.ozen:46:11-46:21: unstated place
+result error errors=5 warnings=5 infos=0
+exit 1

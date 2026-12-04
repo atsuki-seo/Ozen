@@ -1,0 +1,5 @@
+warning LIN005 unusedValue made-lints-entry.ozen:9:7-9:12 args=["extra", "Egg<prep has washed>"] via made-lints-entry.ozen:20:11-20:33: unused value
+warning LIN005 unusedValue made-lints-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unused value
+info ASM004 unlimitedEquipment made-lints-entry.ozen:19:6-19:12: unlimited equipment
+result ok errors=0 warnings=2 infos=1
+exit 0

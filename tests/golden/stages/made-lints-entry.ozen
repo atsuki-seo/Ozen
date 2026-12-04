@@ -1,0 +1,26 @@
+// args: check --entry dinner
+recipe side(servings: Count) {
+  ingredients {
+    rice: Rice 100 g per serving
+    egg: 1 pcs
+  }
+  let washed = wash(rice)
+  let rinsed = wash(washed)
+  let extra = wash(egg)
+  let out = rinsed
+}
+recipe plainSide(servings: Count = 2) {
+  ingredients {
+    rice: Rice 100 g per serving
+    egg: 1 pcs
+  }
+  let washed = wash(rice)
+}
+menu dinner(people: 2) {
+  let a = make side(servings: 2)
+  let b = make plainSide
+  serve main {
+    plate perPerson on Bowl { a }
+    plate perPerson on Bowl { b }
+  }
+}

@@ -1,0 +1,25 @@
+// args: check --options two
+options two {
+  diners: [Diner { picks: [Naan] }, Diner { picks: [Naan] }]
+}
+recipe side(servings: Count = 1) {
+  ingredients {
+    rice: Rice 100 g per serving
+  }
+  let washed = wash(rice)
+}
+recipe dough(servings: Count = 1) {
+  ingredients {
+    flour: 100 g
+    water: 50 ml
+  }
+  let mixed = mix([flour, water])
+}
+menu chosen {
+  let base = make dough
+  let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife, buy Nann 1 pcs, nothing, wash(5 g), bake(base, 5 g),
+                                      make side(servings: 5 min), make sde, base, buy Rice 1 min }
+  serve main {
+    plate perPerson on Plate { bread }
+  }
+}

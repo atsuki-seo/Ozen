@@ -1,0 +1,20 @@
+// args: check --entry gohan --options today -s 5
+type MyOptions : Options {
+  spice: Count = 1
+  check TYP900 lowest: cooks >= 2 else warn
+}
+type Kid : Diner {
+  avoid: [Egg]
+}
+kitchen today : MyOptions {
+  cooks: 1
+  spice: 2
+  diners: [Kid, Diner]
+  serving: 3
+}
+recipe gohan(servings: Count = 2) {
+  ingredients {
+    rice: Rice 150 g per serving
+  }
+  let washed = wash(rice)
+}

@@ -1,0 +1,19 @@
+// args: check --fixes --entry dinner
+recipe sliced(base: Onion, servings: Count) {
+  let cut = cut(base, slice, 3 mm)
+}
+recipe own(servings: Count = 2) {
+  ingredients {
+    onion: 1 pcs
+  }
+  let cut = cut(onion, slice, 3 mm)
+}
+menu dinner(people: 2) {
+  let onion = buy Onion 1 pcs
+  let a = make sliced(base: onion, servings: 2)
+  let b = make own
+  serve main {
+    plate perPerson on Bowl { a }
+    plate perPerson on Bowl { b }
+  }
+}
