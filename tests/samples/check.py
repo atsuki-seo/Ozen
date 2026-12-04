@@ -52,7 +52,7 @@ def check_ir(r, ir, spec):
         r.want(f"ir kind {kind}", got >= least, str(got))
     for label, want in spec.get("inputs", {}).items():
         node = next((n for n in nodes if n["label"] == label), None)
-        got = [by_id[i["node"]]["label"] for i in node["inputs"] if i["node"] in by_id] if node else None
+        got = [by_id[i["node"]]["label"] for i in node["inputs"] if i.get("node") in by_id] if node else None
         r.want(f"ir inputs of {label}", got == want, str(got))
     for label, want in spec.get("allergens", {}).items():
         found = [n for n in nodes if n["label"] == label]
@@ -62,7 +62,14 @@ def check_ir(r, ir, spec):
     for label, count in spec.get("choices", {}).items():
         got = [o["count"] for o in options if o["label"] == label]
         r.want(f"choice {label}", count in got, str(got))
-    parents = {n["id"]: [i["node"] for i in n["inputs"]] + list(n.get("after", [])) for n in nodes}
+    choices = ir.get("choices", []) if ir else []
+
+    def sources(i):
+        if "choice" in i:
+            return [o["node"] for o in choices[i["choice"]]["options"] if o["node"] is not None]
+        return [i["node"]]
+
+    parents = {n["id"]: [x for i in n["inputs"] for x in sources(i)] + list(n.get("after", [])) for n in nodes}
     for item in spec.get("reaches", []):
         seen, stack = set(), [n["id"] for n in nodes if matches(n, item["to"], "kind", "label")]
         while stack:
