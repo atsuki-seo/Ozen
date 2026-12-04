@@ -1,0 +1,8 @@
+recipe porkGinger
+  pork : Pork 600 g
+info ASM002 noPlating argument-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: no plating
+info ASM004 unlimitedEquipment argument-no-kitchen.ozen:2:8-2:18: unlimited equipment
+info ASM009 notEvaluated argument-no-kitchen.ozen:6:3-6:55 args=["kitchen.stove.burners"]: not evaluated
+info SCH002 kitchenDependent argument-no-kitchen.ozen:6:26-6:47 args=["kitchen.stove.burners"]: kitchen dependent
+result ok errors=0 warnings=0 infos=4
+exit 0

@@ -1,0 +1,17 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pan: FryingPan { capacity: 250 g }
+  }
+}
+recipe porkGinger {
+  ingredients {
+    pork: 600 g
+  }
+  repeat ceil(pork / kitchen.wok.capacity) {
+    let fried = fry(pork / 3, 8 min)
+  }
+}

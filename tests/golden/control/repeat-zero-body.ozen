@@ -1,0 +1,10 @@
+// args: check
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  repeat 0 {
+    let fried = fry(rice)
+  }
+  let washed = wash(rice)
+}

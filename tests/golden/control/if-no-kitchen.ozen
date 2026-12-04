@@ -1,0 +1,11 @@
+// args: debug steps --entry roastPork
+recipe roastPork {
+  ingredients {
+    pork: 200 g
+  }
+  if kitchen.has(Oven) {
+    let simmered = simmer(pork, 20 min)
+  } else {
+    let fried = fry(pork, 5 min)
+  }
+}

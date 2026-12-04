@@ -1,0 +1,9 @@
+// args: check
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  if wash {
+    let washed = wash(rice)
+  }
+}

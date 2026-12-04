@@ -1,0 +1,9 @@
+// args: check
+recipe gohan(servings: Count) {
+  ingredients {
+    rice: 300 g
+  }
+  repeat servings {
+    let washed = wash(rice / servings)
+  }
+}

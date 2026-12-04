@@ -1,0 +1,13 @@
+// args: check
+recipe friedRice {
+  ingredients {
+    rice: 300 g
+    pork: 100 g
+  }
+  if done {
+    let washed = wash(rice)
+  }
+  if high == low {
+    let fried = fry(pork, 5 min)
+  }
+}

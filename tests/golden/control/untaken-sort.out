@@ -1,0 +1,3 @@
+error TYP015 type untaken-sort.ozen:7:23-7:28 args=["Food", "Quantity"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

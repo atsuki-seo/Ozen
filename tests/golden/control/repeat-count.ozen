@@ -1,0 +1,25 @@
+// args: debug steps
+recipe vegetables {
+  ingredients {
+    onion: 1 pcs
+    carrot: 3 pcs
+    potato: 1 pcs
+    cabbage: 1 pcs
+    tomato: 1 pcs
+  }
+  repeat 0 {
+    let none = wash(onion)
+  }
+  repeat 3 {
+    let each = wash(carrot / 3)
+  }
+  repeat 2.5 {
+    let half = wash(potato)
+  }
+  repeat -1 {
+    let minus = wash(cabbage)
+  }
+  repeat 5 min {
+    let timed = wash(tomato)
+  }
+}

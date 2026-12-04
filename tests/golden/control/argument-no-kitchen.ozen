@@ -1,0 +1,7 @@
+// args: debug steps --entry porkGinger
+recipe porkGinger {
+  ingredients {
+    pork: 600 g
+  }
+  let fried = fry(pork / kitchen.stove.burners, 8 min)
+}

@@ -1,0 +1,8 @@
+recipe roastPork
+  pork : Pork 200 g
+info ASM002 noPlating if-no-kitchen.ozen:2:8-2:17 args=["roastPork"]: no plating
+info ASM004 unlimitedEquipment if-no-kitchen.ozen:2:8-2:17: unlimited equipment
+info ASM009 notEvaluated if-no-kitchen.ozen:6:3-10:4 args=["kitchen.has(Oven)"]: not evaluated
+info SCH002 kitchenDependent if-no-kitchen.ozen:6:6-6:23 args=["kitchen.has(Oven)"]: kitchen dependent
+result ok errors=0 warnings=0 infos=4
+exit 0
