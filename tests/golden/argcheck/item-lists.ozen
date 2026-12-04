@@ -1,0 +1,14 @@
+// args: check
+recipe plated {
+  ingredients {
+    lettuce: Lettuce 100 g
+    tomato: 1 pcs
+  }
+  let x = lettuce |> wash |> tear
+  serve main {
+    plate perPerson on Bowl { x, [tomato] }
+  }
+}
+menu chosen {
+  let bread = choose perPerson from { buy Naan 1 pcs, 5 g, Knife }
+}

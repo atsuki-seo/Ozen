@@ -1,0 +1,7 @@
+error NAM012 arity refused-use.ozen:8:21-8:26 args=["ceil"]: arity
+error NAM013 unknownArgument refused-use.ozen:9:17-9:26 args=["floor", "x"]: unknown argument
+error TYP015 type refused-use.ozen:10:22-10:28 args=["Food", "List"]: type
+error NAM012 arity refused-use.ozen:18:24-18:25 args=["volume"]: arity
+error TYP015 type refused-use.ozen:20:24-20:29 args=["Quantity", "Food"]: type
+result error errors=5 warnings=0 infos=0
+exit 1
