@@ -11,6 +11,7 @@ error REC004 positionMissing origin-plate.ozen:2:8-2:13 args=["servings"]: posit
 error REC005 sourceMissing origin-plate.ozen:2:8-2:13 args=["salad"]: source missing
 error REC004 positionMissing origin-plate.ozen:3:17-3:31 args=["lettuce"]: position missing
 error REC004 positionMissing origin-plate.ozen:4:3-4:27 args=["tear"]: position missing
+error KIT005 vesselMissing origin-plate.ozen:6:5-6:29: vessel missing
 error REC004 positionMissing origin-plate.ozen:6:5-6:29 args=["plate"]: position missing
-result error errors=5 warnings=0 infos=0
+result error errors=6 warnings=0 infos=0
 exit 1

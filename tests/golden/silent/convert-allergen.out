@@ -3,5 +3,6 @@ menu dessert
   %2 = whip(%1) : WhippedCream 200 ml with Allergen(milk)
   serve main
     plate perPerson on Glass { %2 }
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1

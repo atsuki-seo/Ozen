@@ -37,6 +37,7 @@ tests/golden/menus/choose-default-even.out dish-label
 tests/golden/menus/make-bare.out dish-label
 tests/golden/menus/make-buy-swap.out dish-label
 tests/golden/menus/make-servings-per-serving.out dish-label
+tests/golden/menus/make-servings.out new-diagnostic
 tests/golden/menus/output-contains.out composite-type
 tests/golden/menus/output-properties.out composite-type
 tests/golden/menus/output-type-checked.out input-changed
@@ -69,8 +70,10 @@ tests/golden/record/not-recorded-json.out schema-version
 tests/golden/record/origin-argument.out input-changed
 tests/golden/record/origin-plate.out input-changed
 tests/golden/record/origins-json.out schema-version
+tests/golden/record/plate-supplied.out new-diagnostic
 tests/golden/record/position-location-json.out schema-version
 tests/golden/record/position-nested-blocks.out input-changed
+tests/golden/record/position-plate-coverage.out new-diagnostic
 tests/golden/record/position-plate.out input-changed
 tests/golden/record/schedule-menu.out dish-label
 tests/golden/record/schedule-none-json.out schema-version
@@ -86,6 +89,8 @@ tests/golden/record/unstated-servings-scale.out composite-type
 tests/golden/record/unstated-steps-text.out composite-type
 tests/golden/record/vague-argument-off.out schema-version
 tests/golden/record/vague-argument.out schema-version
+tests/golden/safety/allergen-bowl.out new-diagnostic
+tests/golden/safety/allergen-in-portion.out new-diagnostic
 tests/golden/samepot/different-kind.out schema-version
 tests/golden/samepot/ir-json-continues.out schema-version
 tests/golden/sched/person-attributes.out input-changed

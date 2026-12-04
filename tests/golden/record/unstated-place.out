@@ -22,6 +22,7 @@ error TYP024 unstatedPlace unstated-place.ozen:22:10-22:20: unstated place
 error REC004 positionMissing unstated-place.ozen:23:3-23:63 args=["peel"]: position missing
 warning LIN005 unusedValue unstated-place.ozen:23:7-23:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
 error TYP024 unstatedPlace unstated-place.ozen:23:52-23:62: unstated place
+error KIT005 vesselMissing unstated-place.ozen:25:5-25:35: vessel missing
 error REC004 positionMissing unstated-place.ozen:25:5-25:35 args=["plate"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:25:23-25:33: unstated place
 error REC004 positionMissing unstated-place.ozen:28:8-28:12 args=["servings"]: position missing
@@ -31,5 +32,5 @@ error REC004 positionMissing unstated-place.ozen:29:17-29:28 args=["rice"]: posi
 error REC004 positionMissing unstated-place.ozen:30:3-30:40 args=["wash"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:33:32-33:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:36:10-36:20: unstated place
-result error errors=29 warnings=4 infos=0
+result error errors=30 warnings=4 infos=0
 exit 1

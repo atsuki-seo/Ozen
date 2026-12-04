@@ -10,5 +10,6 @@ record salad checks=on
   coverage heading 1 referred refs=1
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-result ok errors=0 warnings=0 infos=0
-exit 0
+error KIT005 vesselMissing plate-supplied.ozen:9:5-9:94: vessel missing
+result error errors=1 warnings=0 infos=0
+exit 1

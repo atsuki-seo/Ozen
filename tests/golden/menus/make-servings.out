@@ -4,5 +4,6 @@ schedule dinner level=2 cooks=1
   serve main at 360
   total 360
 info ASM007 provisionalValue make-servings.ozen:19:5-19:41 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=1
+info ASM002 noPlating make-servings.ozen:22:6-22:12 args=["dinner"]: no plating
+result ok errors=0 warnings=0 infos=2
 exit 0

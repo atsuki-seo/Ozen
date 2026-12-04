@@ -7,5 +7,6 @@ info NAM006 localOverride allergen-bowl.ozen:2:1-4:2 args=["Egg", "std.prelude"]
 info ASM007 provisionalValue allergen-bowl.ozen:9:15-9:23 args=["mix"]: provisional value
 info ASM007 provisionalValue allergen-bowl.ozen:15:16-15:29 args=["toss"]: provisional value
 info SCH006 washInserted allergen-bowl.ozen:15:16-15:29 args=["bowl#1", "allergen(egg)"]: wash inserted
-result ok errors=0 warnings=0 infos=4
+info ASM002 noPlating allergen-bowl.ozen:17:6-17:11 args=["lunch"]: no plating
+result ok errors=0 warnings=0 infos=5
 exit 0

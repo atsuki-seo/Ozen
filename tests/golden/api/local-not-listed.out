@@ -391,6 +391,7 @@
 {"code":"TYP029","name":"declarationKind"},
 {"code":"TYP030","name":"peopleCount"},
 {"code":"TYP031","name":"pickUnmatched"},
-{"code":"TYP032","name":"durationMissing"}
+{"code":"TYP032","name":"durationMissing"},
+{"code":"KIT005","name":"vesselMissing"}
 ]}}
 exit 0

@@ -12,9 +12,10 @@ error TYP024 unstatedPlace unstated-place-off.ozen:21:34-21:44: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:22:10-22:20: unstated place
 warning LIN005 unusedValue unstated-place-off.ozen:23:7-23:13 args=["sliced", "Onion<shape: cut(slice, ?)>"]: unused value
 error TYP024 unstatedPlace unstated-place-off.ozen:23:52-23:62: unstated place
+error KIT005 vesselMissing unstated-place-off.ozen:25:5-25:35: vessel missing
 error TYP024 unstatedPlace unstated-place-off.ozen:25:23-25:33: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:28:32-28:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:33:32-33:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:36:10-36:20: unstated place
-result error errors=14 warnings=4 infos=0
+result error errors=15 warnings=4 infos=0
 exit 1

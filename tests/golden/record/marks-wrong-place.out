@@ -2,9 +2,10 @@ error TYP025 recordMark marks-wrong-place.ozen:6:28-6:57 args=["supplied", "targ
 error TYP025 recordMark marks-wrong-place.ozen:6:58-6:62 args=["cue", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:10:54-10:95 args=["notRecorded", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:11:65-11:80 args=["lines", "target"]: record mark
+error KIT005 vesselMissing marks-wrong-place.ozen:13:5-13:78: vessel missing
 error TYP025 recordMark marks-wrong-place.ozen:13:30-13:59 args=["supplied", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:16:13-16:42 args=["supplied", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:16:43-16:61 args=["lines", "target"]: record mark
 error TYP025 recordMark marks-wrong-place.ozen:16:62-16:100 args=["notRecorded", "target"]: record mark
-result error errors=8 warnings=0 infos=0
+result error errors=9 warnings=0 infos=0
 exit 1

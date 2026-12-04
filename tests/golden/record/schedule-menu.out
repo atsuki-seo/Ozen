@@ -7,7 +7,8 @@ error REC004 positionMissing schedule-menu.ozen:6:8-6:12 args=["servings"]: posi
 error REC005 sourceMissing schedule-menu.ozen:6:8-6:12 args=["soup"]: source missing
 error REC004 positionMissing schedule-menu.ozen:7:17-7:30 args=["dashi"]: position missing
 error REC004 positionMissing schedule-menu.ozen:8:3-8:48 args=["simmer"]: position missing
+info ASM002 noPlating schedule-menu.ozen:10:6-10:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
 warning LIN005 unusedValue schedule-menu.ozen:11:7-11:10 args=["egg", "Egg<doneness: done, shape: cracked>"]: unused value
-result error errors=8 warnings=2 infos=1
+result error errors=8 warnings=2 infos=2
 exit 1
