@@ -1,0 +1,14 @@
+// args: check --format json --emit ir --entry dinner
+recipe tomatoSalad {
+  ingredients {
+    tomato: 2 pcs
+  }
+  let diced = cut(tomato, style: dice)
+}
+menu dinner(people: 2) {
+  let salad = make tomatoSalad
+  let tossed = toss(salad)
+  serve main {
+    plate perPerson on SmallBowl { tossed }
+  }
+}

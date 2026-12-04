@@ -1,0 +1,11 @@
+// args: check
+action halve(x: Food) -> (x<back>, x<belly>) {
+  uses hands, Knife
+  takes 2 min
+}
+recipe three -> (Buri<back>, Buri<belly>, Buri) {
+  ingredients {
+    fish: Buri 1200 g
+  }
+  let (back, belly) = halve(fish)
+}

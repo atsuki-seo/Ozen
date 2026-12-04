@@ -1,0 +1,17 @@
+// args: check
+recipe inner(size: Length = 3 mm) -> Tomato<shape: cut(slice, 3 mm)> {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let sliced = cut(tomato, style: slice, size: size)
+}
+recipe outer(size: Length = 3 mm) {
+  let made = make inner(size: size)
+  let washed = wash(made)
+}
+menu dinner(people: 2) {
+  let side = make outer(size: 10 mm)
+  serve main {
+    plate perPerson on SmallBowl { side }
+  }
+}
