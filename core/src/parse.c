@@ -695,6 +695,15 @@ static ozni_index primary(parser *p) {
   return 0;
 }
 
+static void removed_call(parser *p, ozni_index callee) {
+  const ozni_node *n = N(p, callee);
+  ozni_str w = ozni_intern_get(p->c->names, n->text);
+  if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {
+    ozni_str args[2] = {{"heating()", 9}, {"until:", 6}};
+    diag_at(p, OZNI_D_SYN_removedSyntax, n->span.start, n->span.end, args, 2);
+  }
+}
+
 static ozni_index postfix(parser *p) {
   mark(p, OZNI_R_postfix);
   uint32_t start = cur(p)->start;
@@ -702,6 +711,7 @@ static ozni_index postfix(parser *p) {
   while (e != 0 && !p->failed) {
     if (at(p, OZNI_T_LPAREN)) {
       mark(p, OZNI_R_call);
+      removed_call(p, e);
       ozni_index n = node(p, OZNI_N_Call, start);
       add(p, n, e);
       call_args(p, n);
@@ -927,6 +937,7 @@ static ozni_index pipe_into(parser *p, uint32_t start, ozni_index left) {
     return 0;
   }
   if (N(p, r)->kind == OZNI_N_Name) {
+    removed_call(p, r);
     ozni_index n = node(p, OZNI_N_Call, start);
     add(p, n, r);
     add(p, n, left);
