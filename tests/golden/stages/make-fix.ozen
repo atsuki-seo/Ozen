@@ -10,10 +10,10 @@ recipe own(servings: Count = 2) {
 }
 menu dinner(people: 2) {
   let onion = buy Onion 1 pcs
-  let a = make sliced(base: onion, servings: 2)
-  let b = make own
+  let apple = make sliced(base: onion, servings: 2)
+  let bean = make own
   serve main {
-    plate perPerson on Bowl { a }
-    plate perPerson on Bowl { b }
+    plate perPerson on Bowl { apple }
+    plate perPerson on Bowl { bean }
   }
 }

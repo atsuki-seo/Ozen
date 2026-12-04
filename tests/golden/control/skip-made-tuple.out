@@ -3,8 +3,8 @@ recipe halver
 recipe main
   rice : Rice 300 g
   %1 = make halver()
-info ASM009 notEvaluated skip-made-tuple.ozen:22:3-22:32 args=["kitchen.stove.burners"] via skip-made-tuple.ozen:29:16-29:27: not evaluated
-info SCH002 kitchenDependent skip-made-tuple.ozen:22:11-22:32 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM009 notEvaluated skip-made-tuple.ozen:22:3-22:37 args=["kitchen.stove.burners"] via skip-made-tuple.ozen:29:23-29:34: not evaluated
+info SCH002 kitchenDependent skip-made-tuple.ozen:22:16-22:37 args=["kitchen.stove.burners"]: kitchen dependent
 info ASM002 noPlating skip-made-tuple.ozen:25:8-25:12 args=["main"]: no plating
 info ASM004 unlimitedEquipment skip-made-tuple.ozen:25:8-25:12: unlimited equipment
 result ok errors=0 warnings=0 infos=4

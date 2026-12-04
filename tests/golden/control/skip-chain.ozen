@@ -20,6 +20,6 @@ recipe porkGinger {
   if more > 2 {
     let fried = fry(pork, 8 min)
   }
-  let (a, b) = split(onion, batches)
-  wash(a)
+  let (apple, bean) = split(onion, batches)
+  wash(apple)
 }

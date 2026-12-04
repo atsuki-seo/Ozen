@@ -17,10 +17,10 @@ recipe plainSide(servings: Count = 2) {
   let washed = wash(rice)
 }
 menu dinner(people: 2) {
-  let a = make side(servings: 2)
-  let b = make plainSide
+  let apple = make side(servings: 2)
+  let bean = make plainSide
   serve main {
-    plate perPerson on Bowl { a }
-    plate perPerson on Bowl { b }
+    plate perPerson on Bowl { apple }
+    plate perPerson on Bowl { bean }
   }
 }

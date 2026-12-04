@@ -12,13 +12,13 @@ recipe reader {
   ingredients {
     tofu: 200 g
   }
-  let n = kitchen.stove.burners
-  let w = wash(tofu / n)
+  let number = kitchen.stove.burners
+  let washed = wash(tofu / number)
 }
 recipe main {
   ingredients {
     pork: 600 g
   }
-  let p = wash(pork)
+  let pear = wash(pork)
   make reader
 }

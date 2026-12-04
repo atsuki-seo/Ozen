@@ -5,7 +5,7 @@ recipe sub {
 }
 recipe top {
   ingredients { rice: 300 g }
-  let s = make sub()
-  let both = mix([s, rice])
+  let stock = make sub
+  let both = mix([stock, rice])
   let washed = wash(rice)
 }

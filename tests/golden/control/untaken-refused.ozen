@@ -6,8 +6,8 @@ recipe main {
     egg: 2 pcs
   }
   if false {
-    let f = fry(pork, extra: 1)
-    let g = wash(egg, egg)
+    let fig = fry(pork, extra: 1)
+    let grape = wash(egg, egg)
   }
-  let w = wash(rice)
+  let washed = wash(rice)
 }

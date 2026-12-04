@@ -5,8 +5,8 @@ recipe gohan {
     pork: 100 g
   }
   let kitchen = wash(rice)
-  let x = kitchen.pan.capacity
+  let first = kitchen.pan.capacity
   if kitchen.has(Oven) {
-    let y = fry(pork, 5 min)
+    let second = fry(pork, 5 min)
   }
 }

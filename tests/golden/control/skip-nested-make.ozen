@@ -12,8 +12,8 @@ recipe reader {
   ingredients {
     tofu: 200 g
   }
-  let n = kitchen.stove.burners
-  let w = wash(tofu / n)
+  let number = kitchen.stove.burners
+  let washed = wash(tofu / number)
 }
 recipe middle {
   make reader
@@ -22,6 +22,6 @@ recipe main {
   ingredients {
     rice: 300 g
   }
-  let x = make middle
-  let y = wash(rice / x)
+  let first = make middle
+  let second = wash(rice / first)
 }

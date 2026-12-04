@@ -13,9 +13,9 @@ recipe main {
     rice: 300 g
   }
   if kitchen.pan.capacity > 3 g {
-    let a = wash(rice)
+    let apple = wash(rice)
   }
   if kitchen.pot.capacity > 3 l {
-    let b = wash(rice)
+    let bean = wash(rice)
   }
 }

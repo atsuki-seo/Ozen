@@ -1,4 +1,4 @@
-error TYP006 stateRequired make-fix.ozen:3:17-3:21 args=["cut", "x", "base"] via make-fix.ozen:13:11-13:48: state required
+error TYP006 stateRequired make-fix.ozen:3:17-3:21 args=["cut", "x", "base"] via make-fix.ozen:13:15-13:52: state required
 error TYP006 stateRequired make-fix.ozen:9:17-9:22 args=["cut", "x", "onion"] fixes=["peel(onion)"]: state required
 info ASM004 unlimitedEquipment make-fix.ozen:11:6-11:12: unlimited equipment
 result error errors=2 warnings=0 infos=1

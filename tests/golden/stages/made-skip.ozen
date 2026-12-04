@@ -25,8 +25,8 @@ recipe reader(servings: Count) {
   ingredients {
     egg: 2 pcs
   }
-  let n = kitchen.stove.burners
-  let w = wash(egg / n)
+  let number = kitchen.stove.burners
+  let washed = wash(egg / number)
 }
 recipe sized(size: Length, servings: Count) {
   ingredients {
@@ -37,30 +37,30 @@ recipe sized(size: Length, servings: Count) {
   let out = cut(peel(onion), slice, size)
 }
 menu dinner(people: 2) {
-  let a = make sliced(size: 10 mm)
+  let apple = make sliced(size: 10 mm)
   let fish = buy Buri 4000 g
-  let b = make parts(fish: fish, servings: 2)
+  let bean = make parts(fish: fish, servings: 2)
   let e1 = buy Egg 1 pcs
   let e2 = buy Egg 1 pcs
   let e3 = buy Egg 1 pcs
   let e4 = buy Egg 1 pcs
-  let c = make twice(base: e1, servings: 2)
-  let d = make twice(base: e2, servings: 2)
-  let e = make outer(base: e3, servings: 2)
-  let f = make outer(base: e4, servings: 2)
-  let g = make sized(size: 2 min, servings: 2)
+  let corn = make twice(base: e1, servings: 2)
+  let date = make twice(base: e2, servings: 2)
+  let eggplant = make outer(base: e3, servings: 2)
+  let fig = make outer(base: e4, servings: 2)
+  let grape = make sized(size: 2 min, servings: 2)
   serve main {
-    plate perPerson on Bowl { a }
-    plate perPerson on Bowl { b }
-    plate perPerson on Bowl { c }
-    plate perPerson on Bowl { d }
-    plate perPerson on Bowl { e }
-    plate perPerson on Bowl { f }
-    plate perPerson on Bowl { g }
+    plate perPerson on Bowl { apple }
+    plate perPerson on Bowl { bean }
+    plate perPerson on Bowl { corn }
+    plate perPerson on Bowl { date }
+    plate perPerson on Bowl { eggplant }
+    plate perPerson on Bowl { fig }
+    plate perPerson on Bowl { grape }
   }
 }
 menu broken(people: 2) {
   let rice = buy Rice 300 g
-  let r = make reader(servings: 2)
-  let y = wash(rice / r)
+  let result = make reader(servings: 2)
+  let second = wash(rice / result)
 }

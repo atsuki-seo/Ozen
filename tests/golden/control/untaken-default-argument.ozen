@@ -8,7 +8,7 @@ recipe main {
     rice: 300 g
   }
   if false {
-    let a = rest(rice)
+    let apple = rest(rice)
   }
-  let b = rest(rice)
+  let bean = rest(rice)
 }

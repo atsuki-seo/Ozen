@@ -12,9 +12,9 @@ recipe halves {
     onion: 2 pcs
     rice: 300 g
   }
-  let (a, b) = split(onion, 2)
+  let (apple, bean) = split(onion, 2)
   if kitchen.has(Oven) {
-    let w = wash(rice)
+    let washed = wash(rice)
   }
 }
 recipe typed(servings: Count) -> Rice<prep has washed> {
@@ -22,12 +22,12 @@ recipe typed(servings: Count) -> Rice<prep has washed> {
     rice: 300 g
   }
   if servings > 2 {
-    let w = wash(rice)
+    let washed = wash(rice)
   }
 }
 recipe typedKitchen -> Rice<prep has washed> {
   ingredients {
     rice: 300 g
   }
-  let w = wash(rice / kitchen.stove.burners)
+  let washed = wash(rice / kitchen.stove.burners)
 }

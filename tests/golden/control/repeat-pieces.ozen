@@ -5,17 +5,17 @@ recipe gohan {
     pork: 100 g
   }
   let bad = fry(pork, 5 foo)
-  repeat wash { let a = 1 }
-  repeat high == low { let a = 1 }
-  repeat nope { let a = 1 }
-  repeat 3 pcs { let a = 1 }
-  repeat 2 g { let a = 1 }
-  repeat [unstated] { let a = 1 }
-  repeat bad { let a = 1 }
-  repeat done { let a = 1 }
-  repeat rice { let a = 1 }
-  repeat 1..3 { let a = 1 }
-  repeat "x" { let a = 1 }
-  repeat 100001 { let a = 1 }
-  repeat 2 { let w = 1 }
+  repeat wash { let apple = 1 }
+  repeat high == low { let apple = 1 }
+  repeat nope { let apple = 1 }
+  repeat 3 pcs { let apple = 1 }
+  repeat 2 g { let apple = 1 }
+  repeat [unstated] { let apple = 1 }
+  repeat bad { let apple = 1 }
+  repeat done { let apple = 1 }
+  repeat rice { let apple = 1 }
+  repeat 1..3 { let apple = 1 }
+  repeat "x" { let apple = 1 }
+  repeat 100001 { let apple = 1 }
+  repeat 2 { let washed = 1 }
 }

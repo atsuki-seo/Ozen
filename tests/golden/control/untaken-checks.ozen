@@ -6,26 +6,26 @@ recipe gohan(servings: Count = 2) {
     onion: 1 pcs
   }
   if servings > 4 {
-    let a = fry(rice, 5 foo)
-    let b = ceil(1, 2)
-    let c = fry(pork, 5 min, heat: done)
-    let d = wash(servings)
-    let e = fry(rice, 0 min)
+    let apple = fry(rice, 5 foo)
+    let bean = ceil(1, 2)
+    let corn = fry(pork, 5 min, heat: done)
+    let date = wash(servings)
+    let eggplant = fry(rice, 0 min)
     let rice = wash(onion)
-    let f = fry(rice, 5 g, 3)
+    let fig = fry(rice, 5 g, 3)
     if true {
-      let g = wash(1 g, extra: 2)
+      let grape = wash(1 g, extra: 2)
     } else {
-      let h = fry(pork)
+      let herb = fry(pork)
     }
     repeat 2 {
-      let i = fry(onion, time: 5 min, time: 3 min)
+      let item = fry(onion, time: 5 min, time: 3 min)
     }
-    let j = make gohan(1, 2, 3)
-    let k = wash([rice, 3 g])
-    let l = rice |> fry(5 kg)
+    let jam = make gohan(1, 2, 3)
+    let kale = wash([rice, 3 g])
+    let leek = rice |> fry(5 kg)
   } else if servings > 3 {
-    let m = fry(pork)
+    let melon = fry(pork)
   } else {
     let washed = wash(rice)
     let fried = fry(pork, 5 min)

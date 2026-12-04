@@ -13,12 +13,12 @@ recipe porkGinger {
     pork: 600 g
     rice: 300 g
   }
-  if kitchen.wok.capacity > 3 g { let a = wash(rice) }
-  if kitchen.pan.capcity > 3 g { let a = wash(rice) }
-  if kitchen.pot.capacity > 3 g { let a = wash(rice) }
-  if kitchen.pan.capacity > 3 g { let b = wash(rice) } else { let c = fry(kitchen.wok.size) }
-  let n = kitchen.pan
-  let m = kitchen.pan.capacity.size
-  repeat kitchen.pot.count { let z = 1 }
-  let q = fry(pork, kitchen.stove.speed)
+  if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
+  if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
+  if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
+  if kitchen.pan.capacity > 3 g { let bean = wash(rice) } else { let corn = fry(kitchen.wok.size) }
+  let number = kitchen.pan
+  let melon = kitchen.pan.capacity.size
+  repeat kitchen.pot.count { let third = 1 }
+  let quince = fry(pork, kitchen.stove.speed)
 }

@@ -8,16 +8,16 @@ recipe porkGinger {
   }
   fry(pork / kitchen.stove.burners, 8 min)
   if false {
-    let a = 1
+    let apple = 1
   } else if kitchen.has(Oven) {
-    let b = wash(rice)
+    let bean = wash(rice)
   } else {
-    let c = fry(rice, 5 min)
+    let corn = fry(rice, 5 min)
   }
-  let (x, y) = split(onion, kitchen.pan.count)
-  let used = wash(x)
+  let (first, second) = split(onion, kitchen.pan.count)
+  let used = wash(first)
   repeat 2 {
-    let w = wash(egg / kitchen.pan.count)
+    let washed = wash(egg / kitchen.pan.count)
   }
-  let twice = fry(egg / kitchen.a.b, kitchen.c.d)
+  let twice = fry(egg / kitchen.apple.bean, kitchen.corn.d)
 }

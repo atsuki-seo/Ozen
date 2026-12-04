@@ -12,20 +12,20 @@ recipe reader {
   ingredients {
     tofu: 200 g
   }
-  let n = kitchen.stove.burners
-  let w = wash(tofu / n)
+  let number = kitchen.stove.burners
+  let washed = wash(tofu / number)
 }
 recipe halver {
   ingredients {
     egg: 4 pcs
   }
-  let n = kitchen.stove.burners
-  split(egg / n, 2)
+  let number = kitchen.stove.burners
+  split(egg / number, 2)
 }
 recipe main {
   ingredients {
     rice: 300 g
   }
-  let (a, b) = make halver
-  let y = mix([rice, a])
+  let (apple, bean) = make halver
+  let second = mix([rice, apple])
 }

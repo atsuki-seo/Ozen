@@ -1,15 +1,15 @@
 warning LIN005 unusedValue made-lints-every-make.ozen:7:7-7:12 args=["extra", "Onion<shape: cut(slice, 3 mm)>"]: unused value
 error SAF001 undercooked made-lints-every-make.ozen:8:13-8:22 args=["Egg", "raw"]: undercooked
-info LIN003 leftoverPart made-lints-every-make.ozen:11:8-11:12 args=["head", "600..800 g"] via made-lints-every-make.ozen:42:11-42:46: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:14-11:20 args=["collar", "200..320 g"] via made-lints-every-make.ozen:42:11-42:46: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:28-11:33 args=["belly", "600..800 g"] via made-lints-every-make.ozen:42:11-42:46: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:35-11:40 args=["frame", "400..600 g"] via made-lints-every-make.ozen:42:11-42:46: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:42-11:46 args=["skin", "120..200 g"] via made-lints-every-make.ozen:42:11-42:46: leftover part
-warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:47:11-47:44: unused value
-warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:48:11-48:44: unused value
-warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:11-49:44: unused value
-warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:11-50:44: unused value
+info LIN003 leftoverPart made-lints-every-make.ozen:11:8-11:12 args=["head", "600..800 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+info LIN003 leftoverPart made-lints-every-make.ozen:11:14-11:20 args=["collar", "200..320 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+info LIN003 leftoverPart made-lints-every-make.ozen:11:28-11:33 args=["belly", "600..800 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+info LIN003 leftoverPart made-lints-every-make.ozen:11:35-11:40 args=["frame", "400..600 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+info LIN003 leftoverPart made-lints-every-make.ozen:11:42-11:46 args=["skin", "120..200 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:47:14-47:47: unused value
+warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:48:14-48:47: unused value
+warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: unused value
+warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:13-50:46: unused value
 info ASM004 unlimitedEquipment made-lints-every-make.ozen:39:6-39:12: unlimited equipment
-error TYP001 dimension made-lints-every-make.ozen:51:28-51:33 args=["Time", "Length"]: dimension
+error TYP001 dimension made-lints-every-make.ozen:51:32-51:37 args=["Time", "Length"]: dimension
 result error errors=2 warnings=5 infos=6
 exit 1

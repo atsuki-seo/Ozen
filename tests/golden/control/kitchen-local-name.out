@@ -5,7 +5,7 @@ recipe gohan
 info ASM002 noPlating kitchen-local-name.ozen:2:8-2:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: unlimited equipment
 warning LIN005 unusedValue kitchen-local-name.ozen:5:5-5:9 args=["pork", "Pork"]: unused value
-error NAM021 valueField kitchen-local-name.ozen:8:11-8:22 args=["kitchen", "pan"]: value field
+error NAM021 valueField kitchen-local-name.ozen:8:15-8:26 args=["kitchen", "pan"]: value field
 error NAM019 methodCall kitchen-local-name.ozen:9:6-9:17 args=["kitchen", "has"]: method call
 result error errors=2 warnings=1 infos=2
 exit 1

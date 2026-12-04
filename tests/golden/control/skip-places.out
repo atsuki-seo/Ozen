@@ -9,12 +9,12 @@ info ASM009 notEvaluated skip-places.ozen:9:3-9:43 args=["kitchen.stove.burners"
 info SCH002 kitchenDependent skip-places.ozen:9:14-9:35 args=["kitchen.stove.burners"]: kitchen dependent
 info ASM009 notEvaluated skip-places.ozen:12:10-16:4 args=["kitchen.has(Oven)"]: not evaluated
 info SCH002 kitchenDependent skip-places.ozen:12:13-12:30 args=["kitchen.has(Oven)"]: kitchen dependent
-info ASM009 notEvaluated skip-places.ozen:17:3-17:47 args=["kitchen.pan.count"]: not evaluated
-info SCH002 kitchenDependent skip-places.ozen:17:29-17:46 args=["kitchen.pan.count"]: kitchen dependent
-info ASM009 notEvaluated skip-places.ozen:20:5-20:42 args=["kitchen.pan.count"]: not evaluated
-info SCH002 kitchenDependent skip-places.ozen:20:24-20:41 args=["kitchen.pan.count"]: kitchen dependent
-info ASM009 notEvaluated skip-places.ozen:22:3-22:50 args=["kitchen.a.b"]: not evaluated
-info SCH002 kitchenDependent skip-places.ozen:22:25-22:36 args=["kitchen.a.b"]: kitchen dependent
-info SCH002 kitchenDependent skip-places.ozen:22:38-22:49 args=["kitchen.c.d"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:17:3-17:56 args=["kitchen.pan.count"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:17:38-17:55 args=["kitchen.pan.count"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:20:5-20:47 args=["kitchen.pan.count"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:20:29-20:46 args=["kitchen.pan.count"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:22:3-22:60 args=["kitchen.apple.bean"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:22:25-22:43 args=["kitchen.apple.bean"]: kitchen dependent
+info SCH002 kitchenDependent skip-places.ozen:22:45-22:59 args=["kitchen.corn.d"]: kitchen dependent
 result ok errors=0 warnings=0 infos=13
 exit 0
