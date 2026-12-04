@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment make-unfit.ozen:8:6-8:12: unlimited equipment
+error TYP012 rangeViolation make-unfit.ozen:9:19-9:27 args=["servings", "misoSoup", "1.."]: range violation
+result error errors=1 warnings=0 infos=1
+exit 1

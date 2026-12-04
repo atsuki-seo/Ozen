@@ -13,6 +13,10 @@ options typo {
   cokes: 2
 }
 OZEN
+file conditions/none.ozen <<'OZEN'
+kitchen spare {
+}
+OZEN
 file conditions/pair.ozen <<'OZEN'
 options first {
   cooks: 2
@@ -45,3 +49,6 @@ grep -q '"cooks":3,' <<< "$json" || fail "two blocks, the second named, JSON: co
 msg=$("$ozen" check --options conditions/pair.ozen 2>&1)
 want "$?" 2 "a file with two blocks: status"
 want "$msg" "cli: options not found in conditions/pair.ozen" "a file with two blocks: message"
+msg=$("$ozen" check --options conditions/none.ozen 2>&1)
+want "$?" 2 "a file without a block: status"
+want "$msg" "cli: options not found in conditions/none.ozen" "a file without a block: message"

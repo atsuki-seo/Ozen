@@ -128,5 +128,8 @@ level() {
 want "$(level)" '"level":0' "no options and no flag"
 want "$(level --options empty)" '"level":1' "an empty block"
 want "$(level -c 2)" '"level":1' "a condition flag"
+want "$(level -t "30 min")" '"level":1' "-t alone"
+want "$(level --cleanup none)" '"level":1' "--cleanup alone"
+want "$(level --prefer fewerTools)" '"level":1' "--prefer alone"
 want "$(level --strict)" '"level":0' "a flag that is not a condition"
 want "$(level -k home)" '"level":2' "a kitchen"

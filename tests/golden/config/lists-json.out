@@ -1,0 +1,2 @@
+{"schemaVersion":1,"ozenVersion":"{{STD_VERSION}}","level":1,"entry":null,"files":["lists-json.ozen","<options>"],"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"TYP003","name":"vagueAmount","category":"TYP","severity":"error","defaultSeverity":"warning","span":{"file":0,"start":{"line":5,"column":11},"end":{"line":5,"column":23}},"args":["salt"],"related":[],"fixes":[]}]}
+exit 1
