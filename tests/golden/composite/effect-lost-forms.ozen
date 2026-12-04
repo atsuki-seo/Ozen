@@ -1,0 +1,82 @@
+// args: check
+action softCook(x: Food) -> x<doneness: done> {
+  steps {
+    let cooked = simmer(x, 5 min)
+  }
+}
+action glaze(x: Food) -> x<browning: light> {
+  uses hands
+  takes 1 min
+}
+action mark(x: Food) -> x<nosuch: done> {
+  uses hands
+  takes 1 min
+}
+recipe composite {
+  ingredients {
+    lettuce: Lettuce 100 g
+  }
+  let a = softCook(lettuce)
+  mix(a)
+}
+recipe chain {
+  ingredients {
+    lettuce: Lettuce 100 g
+    salt: Salt 1 g
+  }
+  let a = fry(lettuce, 1 min)
+  let b = simmer(a, 2 min)
+  let c = combine([b, salt])
+  drain(c)
+}
+recipe untils {
+  ingredients {
+    sugar: 10 g
+    salt: Salt 5 g
+    oil: Oil 10 ml
+  }
+  simmer(sugar, until: doneness >= par)
+  fry(salt, until: golden)
+  let x = fry(oil, 2 min, until: browning >= light)
+}
+recipe unknownType {
+  ingredients {
+    foo: Foo 10 g
+    onion: 1 pcs
+  }
+  fry(foo, 1 min)
+  let g = glaze(boil(onion, 3 min))
+  mark(g)
+}
+recipe variants {
+  ingredients {
+    rice: 300 g
+    milk: 100 ml
+  }
+  let c = cookRice(soak(rice, 30 min))
+  soak(milk, 10 min)
+}
+recipe parts {
+  ingredients {
+    fish: Buri 1 pcs
+  }
+  let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+  let w = wash(back)
+  boilWater(wash(belly))
+}
+action twice(x: Food, y: Food) -> y<doneness: done> {
+  uses hands
+  takes 1 min
+}
+recipe named {
+  ingredients {
+    lettuce: Lettuce 100 g
+    onion: 1 pcs
+    salt: Salt 1 g
+  }
+  let a = fry(x: lettuce, time: 1 min)
+  let b = twice(onion, salt)
+  repeat 2 {
+    wash(b)
+  }
+}
