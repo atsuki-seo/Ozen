@@ -1,0 +1,14 @@
+// args: check --entry dinner
+recipe onionSoup(servings: Count = 2, onion: Onion, stock: Dashi) {
+  let bare = peel(onion)
+  let soup = simmer([bare, stock], 20 min)
+}
+
+menu dinner {
+  let onion = buy Onion 1 pcs
+  let peeled = peel(onion)
+  let soup = make onionSoup(onion: peeled)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}

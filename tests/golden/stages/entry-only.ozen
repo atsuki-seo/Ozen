@@ -1,0 +1,15 @@
+// args: check --entry gohan
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}
+
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+  }
+  let bare = peel(onion)
+  let again = peel(bare)
+}

@@ -133,3 +133,15 @@ want "$(level --cleanup none)" '"level":1' "--cleanup alone"
 want "$(level --prefer fewerTools)" '"level":1' "--prefer alone"
 want "$(level --strict)" '"level":0' "a flag that is not a condition"
 want "$(level -k home)" '"level":2' "a kitchen"
+
+file conditions/typo.ozen <<'OZEN'
+options typo {
+  cooks: 2
+  serving: 3
+}
+OZEN
+unknown() {
+  "$ozen" check --entry gohan --options typo "$@" 2>&1 | grep '^error NAM013 unknownArgument .* args=\["Options", "serving"\]: '
+}
+want "$(unknown | grep -c conditions/typo.ozen:3:3-3:13)" 1 "an unknown field of the block"
+want "$(unknown -s 5)" "$(unknown)" "an unknown field of the block with -s"

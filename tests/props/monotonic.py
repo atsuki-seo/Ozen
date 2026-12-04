@@ -12,6 +12,14 @@ options propsOptions {
 }
 """
 
+PEOPLE = """
+options propsPeople {
+  cooks: 1
+  servings: %d
+  diners: [%s]
+}
+"""
+
 KITCHEN = """
 kitchen propsKitchen {
   places {
@@ -47,7 +55,10 @@ kitchen propsKitchen {
 }
 """
 
-LINE = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+?)(?: args=(\[.*?\]))?(?: via [^:]*:[^:]*)?: ")
+LINE = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+?)(?: args=(\[.*?\]))?(?: via \S+(?:, \S+)*)?: ")
+EXEMPT = ("ASM", "TYP020", "TYP030")
+DISH = re.compile(r"^(recipe|menu) \w+(?:\(([^)]*)\))?", re.M)
+STATED = r"\b%s: (?:Count (?:in \d+\.\.\d+ )?= )?(\d+)\b(?!\.\.)"
 
 
 def diagnostics(ozen, path, extra):
@@ -56,9 +67,27 @@ def diagnostics(ozen, path, extra):
     found = set()
     for line in out.splitlines():
         m = LINE.match(line)
-        if m and not m.group(2).startswith("ASM"):
+        if m and not m.group(2).startswith(EXEMPT):
             found.add((m.group(2), m.group(3), m.group(4), m.group(5) or ""))
     return found
+
+
+# The people of the options change the amounts and the number of plates of a dish, and each diagnostic that
+# names one of them. So they are added only when one number leaves every dish of the file as it is: the number
+# each dish states, and 1 for a dish that states none.
+def people_of(text):
+    counts = set()
+    for kind, params in DISH.findall(text):
+        name = "people" if kind == "menu" else "servings"
+        stated = re.search(STATED % name, params)
+        if stated:
+            counts.add(int(stated.group(1)))
+        elif kind == "menu" or not re.search(r"\bservings:", params):
+            counts.add(1)
+    if len(counts) > 1:
+        return None
+    count = counts.pop() if counts else 2
+    return count if 1 <= count <= 8 else None
 
 
 def candidates(root):
@@ -89,22 +118,31 @@ def main():
     a = ap.parse_args()
     ozen = os.path.abspath(a.ozen)
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    cases = decreases = 0
+    cases = peopled = decreases = 0
+    none, options, kitchen = (), ("--options", "propsOptions"), ("--kitchen", "propsKitchen")
     with tempfile.TemporaryDirectory() as tmp:
         for path, text in sorted(candidates(root)):
             work = os.path.join(tmp, os.path.basename(path))
+            count = people_of(text)
+            steps = [(none, options), (none, kitchen), (options, options + kitchen), (kitchen, options + kitchen)]
+            added = ""
+            if count is not None:
+                people = ("--options", "propsPeople")
+                steps += [(none, people), (people, people + kitchen), (kitchen, people + kitchen)]
+                added = PEOPLE % (count, ", ".join(["Diner {}"] * count))
+                peopled += 1
             with open(work, "w", encoding="utf-8") as f:
-                f.write(text + OPTIONS + KITCHEN)
-            levels = [diagnostics(ozen, work, []), diagnostics(ozen, work, ["--options", "propsOptions"]),
-                      diagnostics(ozen, work, ["--options", "propsOptions", "--kitchen", "propsKitchen"])]
+                f.write(text + OPTIONS + added + KITCHEN)
+            found = {flags: diagnostics(ozen, work, flags) for step in steps for flags in step}
             cases += 1
-            for lower, higher in zip(levels, levels[1:]):
-                missing = lower - higher
+            for lower, higher in steps:
+                missing = found[lower] - found[higher]
                 if missing:
                     decreases += 1
-                    print(f"decrease: {os.path.relpath(path, root)}: {sorted(missing)}", file=sys.stderr)
+                    print(f"decrease: {os.path.relpath(path, root)}: {' '.join(lower) or 'no flag'} -> "
+                          f"{' '.join(higher)}: {sorted(missing)}", file=sys.stderr)
     print(f"monotonic: {cases} cases, {decreases} decreases")
-    return 0 if decreases == 0 and cases > 0 else 1
+    return 0 if decreases == 0 and peopled > 0 else 1
 
 
 sys.exit(main())
