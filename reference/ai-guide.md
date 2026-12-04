@@ -238,6 +238,7 @@ recipe salad(servings: 2) {
 | TYP030 | `peopleCount` | There are <arg1> diners, but the number of people is <arg2> |
 | TYP031 | `pickUnmatched` | The picks of diner <arg1> must name exactly one alternative of this choice |
 | TYP032 | `durationMissing` | <arg1> has no duration; write it with takes (takes 5 min, or takes and the name of a parameter) |
+| KIT005 | `vesselMissing` | This plate has no vessel; write on and a vessel, or give one of its dishes @vessel |
 
 ## Work loop
 

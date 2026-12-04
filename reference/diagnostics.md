@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 135 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 136 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -814,3 +814,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
+
+## KIT005 `vesselMissing`
+
+- Category: KIT
+- Severity: error
+- Message: This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
