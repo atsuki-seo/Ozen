@@ -75,3 +75,4 @@ dd22e2e the selectors of retired names are accepted by the existing lookup, beca
 0aeaedd config/calibration-known pins the keys of calibration that are read today; the boundary row of S1401 passes before the check exists
 22ddd8e the argcheck/too-many golden expects NAM012 for each extra positional argument of an action, which the core gives before the argument checks of P3-1; S1286 keeps it
 3b2e20e the argcheck/default-once golden pins that a refused default is reported once at its definition, which the argument checks of P3-1 (1a5e83a) already do
+ebc74e8 the composite/contains-leaves golden pins the fixed premise of S1302 (contains reads every leaf of the type), which the core does before P3-2
