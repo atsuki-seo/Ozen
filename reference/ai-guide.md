@@ -244,6 +244,7 @@ recipe salad(servings: 2) {
 | TYP032 | `durationMissing` | <arg1> has no duration; write it with takes (takes 5 min, or takes and the name of a parameter) |
 | KIT005 | `vesselMissing` | This plate has no vessel; write on and a vessel, or give one of its dishes @vessel |
 | ASM009 | `notEvaluated` | Without a kitchen, <arg1> has no value, so this statement was not evaluated |
+| ASM010 | `estimatedDuration` | The time of <arg1> is estimated as <arg2> by <arg3> |
 
 ## Work loop
 

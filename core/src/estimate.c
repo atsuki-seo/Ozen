@@ -2,11 +2,14 @@
 #include <string.h>
 
 #include "estimate.h"
+#include "lang.h"
 
-static bool own_code(const ozni_diag *d) {
-  const char *code = ozni_diag_code(d->id);
-  return d->code_text == 0 && (strncmp(code, "EST", 3) == 0 || strcmp(code, "ASM010") == 0);
+bool ozni_estimates_code(ozni_diag_id id) {
+  const char *code = ozni_diag_code(id);
+  return strncmp(code, "EST", 3) == 0 || strcmp(code, "ASM010") == 0;
 }
+
+static bool own_code(const ozni_diag *d) { return d->code_text == 0 && ozni_estimates_code(d->id); }
 
 static bool reported(const ozni_ctx *c) {
   for (ozni_index i = 0; i < ozni_table_count(c->diags); i++) {
@@ -73,4 +76,221 @@ void ozni_estimates_json(const ozni_ctx *c, ozni_buf *b) {
     ozni_buf_json(b, names[i].p, names[i].len);
   }
   ozni_buf_puts(b, "]}");
+}
+
+typedef struct reading {
+  struct sema *s;
+  ozni_ctx *c;
+  const ozni_project *pr;
+  ozni_est_until *out;
+} reading;
+
+static const ozni_node *node_at(const reading *r, ozni_index file, ozni_index i) {
+  return ozni_project_node(r->pr, file, i);
+}
+
+static bool text_is(const reading *r, ozni_index id, const char *z) {
+  ozni_str t = ozni_intern_get(r->c->names, id);
+  return t.len == strlen(z) && memcmp(t.p, z, t.len) == 0;
+}
+
+static ozni_index child(const reading *r, ozni_index file, ozni_index parent, ozni_node_kind kind, ozni_index name) {
+  for (ozni_index k = node_at(r, file, parent)->first; k != 0; k = node_at(r, file, k)->next) {
+    if (node_at(r, file, k)->kind == kind && node_at(r, file, k)->text == name) {
+      return k;
+    }
+  }
+  return 0;
+}
+
+static ozni_index child_named(const reading *r, ozni_index file, ozni_index parent, ozni_node_kind kind,
+                              const char *name) {
+  for (ozni_index k = node_at(r, file, parent)->first; k != 0; k = node_at(r, file, k)->next) {
+    if (node_at(r, file, k)->kind == kind && text_is(r, node_at(r, file, k)->text, name)) {
+      return k;
+    }
+  }
+  return 0;
+}
+
+static void add_source(ozni_est_until *out, ozni_index name) {
+  for (uint32_t k = 0; k < out->nsources; k++) {
+    if (out->sources[k] == name) {
+      return;
+    }
+  }
+  if (out->nsources < OZNI_EST_SOURCES) {
+    out->sources[out->nsources++] = name;
+  }
+}
+
+static void note_source(const reading *r, ozni_index file, ozni_index owner) {
+  ozni_index ann = child_named(r, file, owner, OZNI_N_Annotation, "source");
+  ozni_index name = ann != 0 ? node_at(r, file, ann)->first : 0;
+  if (name != 0 && node_at(r, file, name)->kind == OZNI_N_Name) {
+    add_source(r->out, node_at(r, file, name)->text);
+    return;
+  }
+  ozni_index unsourced;
+  if (!ozni_intern_put(r->c->names, "unsourced", 9, &unsourced)) {
+    r->c->oom = true;
+    return;
+  }
+  add_source(r->out, unsourced);
+}
+
+static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_qty *out) {
+  if (field == 0 || !ozni_sema_quantity(r->s, file, field, out) || !out->known) {
+    return false;
+  }
+  note_source(r, file, field);
+  return true;
+}
+
+static bool nominal(const reading *r, ozni_index style, ozni_qty *out) {
+  ozni_index pf, pn;
+  if (!ozni_sema_find(r->s, LANG(nominalCutSize), &pf, &pn) || node_at(r, pf, pn)->first == 0 ||
+      node_at(r, pf, node_at(r, pf, pn)->first)->kind != OZNI_N_Record) {
+    return false;
+  }
+  for (ozni_index e = node_at(r, pf, node_at(r, pf, pn)->first)->first; e != 0; e = node_at(r, pf, e)->next) {
+    if (node_at(r, pf, e)->text == style && ozni_sema_quantity(r->s, pf, e, out) && out->known) {
+      note_source(r, pf, pn);
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool thickness(const reading *r, const ozni_est_part *p, ozni_qty *out) {
+  if (!p->cut) {
+    return false;
+  }
+  if (p->written && p->size.known) {
+    *out = p->size;
+    return true;
+  }
+  if (p->style != 0 && nominal(r, p->style, out)) {
+    return true;
+  }
+  *out = p->size;
+  return p->size.known;
+}
+
+static bool ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out) {
+  ozni_rat c[4];
+  if (ozni_rat_mul(a.lo, b.lo, &c[0]) != OZNI_OK || ozni_rat_mul(a.lo, b.hi, &c[1]) != OZNI_OK ||
+      ozni_rat_mul(a.hi, b.lo, &c[2]) != OZNI_OK || ozni_rat_mul(a.hi, b.hi, &c[3]) != OZNI_OK) {
+    return false;
+  }
+  *out = (ozni_ival){c[0], c[0]};
+  for (int k = 1; k < 4; k++) {
+    out->lo = ozni_rat_cmp(c[k], out->lo) < 0 ? c[k] : out->lo;
+    out->hi = ozni_rat_cmp(c[k], out->hi) > 0 ? c[k] : out->hi;
+  }
+  return true;
+}
+
+static bool ival_divide(ozni_ival a, ozni_ival b, ozni_ival *out) {
+  ozni_ival inv;
+  if (ozni_rat_cmp(b.lo, ozni_rat_int(0)) <= 0 || ozni_rat_div(ozni_rat_int(1), b.hi, &inv.lo) != OZNI_OK ||
+      ozni_rat_div(ozni_rat_int(1), b.lo, &inv.hi) != OZNI_OK) {
+    return false;
+  }
+  return ival_mul(a, inv, out);
+}
+
+static bool heating_model(const reading *r, ozni_index file, ozni_index m, const ozni_est_part *p, ozni_ival *out) {
+  ozni_qty up, at, soften, thick;
+  if (!field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "heatUp"), &up) ||
+      !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "at"), &at) ||
+      !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "soften"), &soften)) {
+    return false;
+  }
+  if (!thickness(r, p, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
+    thick = at;
+  }
+  ozni_ival ratio, square, scaled;
+  return ival_divide(thick.v, at.v, &ratio) && ival_mul(ratio, ratio, &square) && ival_mul(up.v, square, &scaled) &&
+         ozni_ival_add(scaled, soften.v, out) == OZNI_OK;
+}
+
+void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
+                         const ozni_est_part *parts, uint32_t n, ozni_est_until *out) {
+  *out = (ozni_est_until){.first = UINT32_MAX};
+  reading r = {s, c, pr, out};
+  for (uint32_t i = 0; i < n; i++) {
+    ozni_index file, section;
+    if (parts[i].file == UINT32_MAX || !ozni_project_estimates(pr, parts[i].file, parts[i].node, &file, &section)) {
+      continue;
+    }
+    ozni_index heat = child_named(&r, file, section, OZNI_N_Section, "heating");
+    ozni_index m = heat != 0 ? child(&r, file, heat, OZNI_N_Section, action) : 0;
+    if (m == 0) {
+      continue;
+    }
+    uint32_t kept = out->nsources;
+    ozni_qty at_stage;
+    ozni_ival v;
+    bool ok = field_qty(&r, file, child(&r, file, m, OZNI_N_Field, stage), &at_stage);
+    if (ok) {
+      v = at_stage.v;
+    } else {
+      out->nsources = kept;
+      ok = text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, m, &parts[i], &v);
+    }
+    if (!ok) {
+      out->nsources = kept;
+      continue;
+    }
+    if (!out->found) {
+      out->range = v;
+      out->first = i;
+      out->found = true;
+    } else {
+      out->range.lo = ozni_rat_cmp(v.lo, out->range.lo) < 0 ? v.lo : out->range.lo;
+      out->range.hi = ozni_rat_cmp(v.hi, out->range.hi) > 0 ? v.hi : out->range.hi;
+    }
+  }
+}
+
+static void put_whole(ozni_buf *b, ozni_rat r) {
+  if (r.num < 0) {
+    ozni_buf_puts(b, "-");
+    ozni_buf_putu(b, (uint64_t)-r.num);
+  } else {
+    ozni_buf_putu(b, (uint64_t)r.num);
+  }
+}
+
+uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
+  if (c->est.sources == nullptr) {
+    c->est.sources = ozni_table_new(c->arena, sizeof(ozni_index));
+  }
+  for (uint32_t k = 0; c->est.sources != nullptr && k < e->nsources; k++) {
+    bool listed = false;
+    for (ozni_index i = 0; i < ozni_table_count(c->est.sources); i++) {
+      listed = listed || *(const ozni_index *)ozni_table_get(c->est.sources, i) == e->sources[k];
+    }
+    if (!listed && !ozni_table_push(c->est.sources, &e->sources[k], nullptr)) {
+      c->oom = true;
+    }
+  }
+  ozni_rat lo = ozni_rat_floor(e->range.lo), hi = ozni_rat_ceil(e->range.hi);
+  ozni_buf b = {.a = c->allocator};
+  put_whole(&b, lo);
+  if (ozni_rat_cmp(lo, hi) != 0) {
+    ozni_buf_puts(&b, "..");
+    put_whole(&b, hi);
+  }
+  ozni_buf_puts(&b, " s");
+  ozni_index range = 0;
+  if (b.failed || !ozni_intern_put(c->names, b.p, b.len, &range)) {
+    c->oom = true;
+  }
+  ozni_buf_discard(&b);
+  args[0] = action;
+  args[1] = ozni_intern_get(c->names, range);
+  args[2] = (ozni_str){"heating", 7};
+  return 3;
 }

@@ -350,6 +350,7 @@ diag-pick-unmatched = The picks of diner { $arg1 } must name exactly one alterna
 diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
 diag-vessel-missing = This plate has no vessel; write on and a vessel, or give one of its dishes @vessel
 diag-not-evaluated = Without a kitchen, { $arg1 } has no value, so this statement was not evaluated
+diag-estimated-duration = The time of { $arg1 } is estimated as { $arg2 } by { $arg3 }
 
 ## Text parts
 heading-ingredients = Ingredients
@@ -419,6 +420,7 @@ value-mince = mince
 value-low = low
 value-medium = medium
 value-high = high
+model-heating = the heating model
 
 ## Equipment
 kind-floor = floor

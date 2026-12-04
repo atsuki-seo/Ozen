@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "sched.h"
 #include "sema.h"
@@ -38,6 +39,7 @@ typedef struct axis_state {
   ozni_index style;
   ozni_table *set;
   ozni_qty size;
+  bool written;
 } axis_state;
 
 typedef struct cand {
@@ -143,7 +145,7 @@ typedef struct tracked {
 
 typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_DURATION } rslot_kind;
 
-typedef enum { RO_NULL, RO_STATED, RO_VAGUE, RO_UNSTATED, RO_SUPPLIED, RO_DEFINITION } rorigin;
+typedef enum { RO_NULL, RO_STATED, RO_VAGUE, RO_UNSTATED, RO_SUPPLIED, RO_DEFINITION, RO_ESTIMATE } rorigin;
 
 typedef struct rslot {
   uint8_t slot;
@@ -255,6 +257,8 @@ typedef struct sema {
   bool step_time_unknown;
   ozni_rat until_lo;
   ozni_rat until_hi;
+  ozni_est_until until_est;
+  ozni_table *estimated_steps;
   ozni_index until_axis;
   ozni_index until_value;
   ozni_index until_text;
@@ -2738,8 +2742,8 @@ static void say_coarser(sema *s, coarser_said *said, ozni_index from, ozni_index
 }
 
 static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_type, const value *params,
-                         const ozni_index *pnames, uint32_t np, ozni_index cfile, const ozni_node *call,
-                         coarser_said *said) {
+                         const ozni_index *pnames, const bool *set, uint32_t np, ozni_index cfile,
+                         const ozni_node *call, coarser_said *said) {
   const ozni_node *t = nd(s, afile, output_type);
   for (ozni_index ta = t->first; ta != 0; ta = nd(s, afile, ta)->next) {
     if (nd(s, afile, ta)->kind != OZNI_N_TypeArgs) {
@@ -2763,6 +2767,7 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
       const ozni_node *v = nd(s, afile, an->first);
       ozni_index name = 0, args = 0, style = 0;
       ozni_qty size = {0};
+      bool written = false;
       if (v->kind == OZNI_N_Name) {
         name = v->text;
         for (uint32_t k = 0; k < np; k++) {
@@ -2795,6 +2800,7 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
               shown = true;
               if (params[k].kind == V_QTY && str_is(S(s, pnames[k]), "size")) {
                 size = params[k].q;
+                written = set != nullptr && set[k];
               }
             }
           }
@@ -2859,16 +2865,18 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
         st->args = args;
         st->style = style;
         st->size = size;
+        st->written = written;
       }
     }
   }
 }
 
 static void apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_type, const value *params,
-                          const ozni_index *pnames, uint32_t np, ozni_index cfile, const ozni_node *call) {
+                          const ozni_index *pnames, const bool *set, uint32_t np, ozni_index cfile,
+                          const ozni_node *call) {
   coarser_said said = {0};
   for (uint32_t i = 0; i < leaves(f); i++) {
-    leaf_effects(s, leaf_of(f, i), afile, output_type, params, pnames, np, cfile, call, &said);
+    leaf_effects(s, leaf_of(f, i), afile, output_type, params, pnames, set, np, cfile, call, &said);
   }
 }
 
@@ -3050,7 +3058,7 @@ static food *food_typed(sema *s, ozni_index file, ozni_index tnode, bool report,
     f->part = nalts == 1 && nbare == 1 ? nd(s, file, single)->text : 0;
   }
   if (states) {
-    apply_effects(s, f, file, tnode, nullptr, nullptr, 0, file, t);
+    apply_effects(s, f, file, tnode, nullptr, nullptr, nullptr, 0, file, t);
   }
   return f;
 }
@@ -4497,6 +4505,14 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   }
   node.text = ir_text(s, &b);
   ozni_index at = ir_add(s, node);
+  if (s->until_timed && !s->step_time_unknown) {
+    if (s->estimated_steps == nullptr) {
+      s->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_index));
+    }
+    if (s->estimated_steps == nullptr || !ozni_table_push(s->estimated_steps, &at, nullptr)) {
+      s->c->oom = true;
+    }
+  }
   if (s->until_marks == nullptr) {
     s->until_marks = ozni_table_new(s->c->arena, sizeof(until_mark));
   }
@@ -4827,7 +4843,7 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
     return false;
   }
   s->quiet++;
-  apply_effects(s, trial, file, output, nullptr, nullptr, 0, file, act);
+  apply_effects(s, trial, file, output, nullptr, nullptr, nullptr, 0, file, act);
   s->quiet--;
   return satisfies(s, trial, afile, ptype);
 }
@@ -5010,7 +5026,6 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   return result;
 }
 
-static bool until_time_of(sema *s, const food *f, ozni_index method, ozni_index stage, ozni_qty *out);
 
 static const ozni_node *ordered_output_arg(sema *s, ozni_index afile, ozni_index anode, ozni_index axis) {
   ozni_index output = 0;
@@ -5089,13 +5104,9 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     axis = nd(s, file, v->first)->text;
     want = nd(s, file, nd(s, file, v->first)->next)->text;
   }
-  bool record = record_on(s, mod_at(s, s->mod));
   if (v != nullptr && (v->kind == OZNI_N_Vague || v->kind == OZNI_N_Unstated)) {
     s->attend = true;
-    if (v->kind == OZNI_N_Vague && !timed && !record) {
-      diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
-    }
-    s->until_unknown = v->kind == OZNI_N_Vague && !timed && record;
+    s->until_unknown = v->kind == OZNI_N_Vague && !timed;
     return;
   }
   if (axis == 0 && v != nullptr && v->kind == OZNI_N_Name && is_cue(s, v->text)) {
@@ -5103,10 +5114,7 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     s->until_axis = 0;
     s->until_value = v->text;
     s->until_text = v->text;
-    if (!timed && !record) {
-      diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
-    }
-    s->until_unknown = !timed && record;
+    s->until_unknown = !timed;
     return;
   }
   bool paired = in != nullptr && out != nullptr && leaves(in) == leaves(out) && composite(in) == composite(out);
@@ -5145,39 +5153,39 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
   if (!has_time) {
     return;
   }
-  ozni_qty sum = {0};
-  bool found = false;
   uint32_t n = in->comps != nullptr ? ozni_table_count(in->comps) : 1;
+  ozni_est_part *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
+  if (parts == nullptr) {
+    s->c->oom = true;
+    return;
+  }
   for (uint32_t i = 0; i < n; i++) {
     const food *c = in->comps != nullptr ? *(food *const *)ozni_table_get(in->comps, i) : in;
-    ozni_qty q;
-    if (!until_time_of(s, c, act->text, want, &q)) {
-      continue;
+    parts[i] = (ozni_est_part){.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
+    for (uint32_t k = 0; k < c->naxes; k++) {
+      const axis_state *st = &c->axes[k];
+      if (str_is(S(s, st->axis), LANG(shape)) && str_is(S(s, st->value), LANG_OF(shape, cut))) {
+        parts[i].cut = true;
+        parts[i].style = st->style;
+        parts[i].size = st->size;
+        parts[i].written = st->written;
+      }
     }
-    if (!found && in->comps != nullptr) {
-      s->until_food = c->type;
-    }
-    if (!found) {
-      sum = q;
-      found = true;
-    } else {
-      sum.v.lo = ozni_rat_cmp(q.v.lo, sum.v.lo) < 0 ? q.v.lo : sum.v.lo;
-      sum.v.hi = ozni_rat_cmp(q.v.hi, sum.v.hi) > 0 ? q.v.hi : sum.v.hi;
-    }
+  }
+  ozni_estimate_until(s, s->c, s->pr, act->text, want, parts, n, &s->until_est);
+  if (s->until_est.found && in->comps != nullptr) {
+    s->until_food = (*(food *const *)ozni_table_get(in->comps, s->until_est.first))->type;
   }
   if (timed) {
     return;
   }
-  if (!found) {
-    if (!record) {
-      diag_node(s, OZNI_D_TYP_untilTime, file, v, args, 2);
-    }
-    s->until_unknown = record;
+  if (!s->until_est.found || !s->c->est.on || record_on(s, mod_at(s, s->mod))) {
+    s->until_unknown = true;
     return;
   }
   s->until_timed = true;
-  s->until_lo = sum.v.lo;
-  s->until_hi = sum.v.hi;
+  s->until_lo = s->until_est.range.lo;
+  s->until_hi = s->until_est.range.hi;
 }
 
 static bool kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);
@@ -5266,7 +5274,7 @@ static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_inde
   }
   uint8_t d = RO_DEFINITION;
   if (!composite && !variants && has_time) {
-    d = time_origin == RO_UNSTATED && s->until_timed ? RO_DEFINITION : time_origin;
+    d = time_origin == RO_UNSTATED && s->until_timed ? RO_ESTIMATE : time_origin;
   }
   rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, 0, 0});
 }
@@ -5293,7 +5301,7 @@ static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const
   if (s->until_timed) {
     return false;
   }
-  return unstated || (record_on(s, mod_at(s, s->mod)) && (vague || s->until_unknown));
+  return unstated || s->until_unknown || (record_on(s, mod_at(s, s->mod)) && vague);
 }
 
 typedef enum sort_kind : uint8_t {
@@ -5786,7 +5794,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       bad = true;
       lost = true;
     } else if (out != nullptr) {
-      apply_effects(s, out, afile, output, params, pnames, np, file, call);
+      apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
     } else if (!named && find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {
       out = food_new_in(s, afile, nd(s, afile, output)->text);
@@ -5846,6 +5854,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   if (s->step_time_unknown) {
     ozni_str arg = S(s, act->text);
     diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
+  } else if (s->until_timed) {
+    ozni_str args[3];
+    uint16_t nargs = ozni_estimate_used(s->c, &s->until_est, S(s, act->text), args);
+    diag_node(s, OZNI_D_ASM_estimatedDuration, file, call, args, nargs);
   }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
   rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
@@ -6138,119 +6150,12 @@ static value eval(sema *s, ozni_index node) {
   return v;
 }
 
-static bool rat_power(ozni_rat r, int64_t k, ozni_rat *out) {
-  *out = ozni_rat_int(1);
-  for (int64_t i = 0; i < k && i < 16; i++) {
-    if (ozni_rat_mul(*out, r, out) != OZNI_OK) {
-      return false;
-    }
-  }
-  return true;
+bool ozni_sema_quantity(sema *s, ozni_index file, ozni_index node, ozni_qty *out) {
+  return prop_at(s, file, node, out);
 }
 
-static bool heating_field(sema *s, ozni_index file, ozni_index section, const char *name, ozni_qty *out) {
-  return prop_at(s, file, field_first(s, file, section, name), out);
-}
-
-static bool cut_thickness(sema *s, const food *f, ozni_qty *out) {
-  for (uint32_t k = 0; k < f->naxes; k++) {
-    const axis_state *st = &f->axes[k];
-    if (!str_is(S(s, st->axis), LANG(shape)) || !str_is(S(s, st->value), LANG_OF(shape, cut))) {
-      continue;
-    }
-    ozni_index pf, pn;
-    if (st->style != 0 && find_def(s, named(s, LANG(nominalCutSize)), &pf, &pn) && nd(s, pf, pn)->first != 0 &&
-        nd(s, pf, nd(s, pf, pn)->first)->kind == OZNI_N_Record) {
-      for (ozni_index e = nd(s, pf, nd(s, pf, pn)->first)->first; e != 0; e = nd(s, pf, e)->next) {
-        if (nd(s, pf, e)->text == st->style && nd(s, pf, e)->first != 0 &&
-            qty_of(s, mod_at_node(s, pf, e), pf, nd(s, pf, e)->first, out, false)) {
-          return true;
-        }
-      }
-    }
-    if (st->size.known) {
-      *out = st->size;
-      return true;
-    }
-  }
-  return false;
-}
-
-static bool heating_model(sema *s, const food *f, ozni_index file, ozni_index m, int64_t kl, int64_t kh,
-                          ozni_qty *out) {
-  ozni_qty up, at, soften, thick;
-  if (!heating_field(s, file, m, "heatUp", &up) || !heating_field(s, file, m, "at", &at) ||
-      !heating_field(s, file, m, "soften", &soften)) {
-    return false;
-  }
-  if (!cut_thickness(s, f, &thick) || !dims_equal(thick.d, at.d)) {
-    thick = at;
-  }
-  ozni_ival ratio;
-  if (!ival_divide(thick.v, at.v, &ratio)) {
-    return false;
-  }
-  bool grows = ozni_rat_cmp(ratio.lo, ozni_rat_int(1)) >= 0;
-  ozni_rat pl, ph;
-  if (!rat_power(grows ? ratio.lo : ratio.hi, grows ? kl : kh, &pl) ||
-      !rat_power(grows ? ratio.hi : ratio.lo, grows ? kh : kl, &ph)) {
-    return false;
-  }
-  ozni_ival scaled;
-  if (!ival_mul(up.v, (ozni_ival){pl, ph}, &scaled) || ozni_ival_add(scaled, soften.v, &out->v) != OZNI_OK) {
-    return false;
-  }
-  out->d = up.d;
-  out->known = true;
-  return true;
-}
-
-static bool until_time_of(sema *s, const food *f, ozni_index method, ozni_index stage, ozni_qty *out) {
-  char mbuf[64], vbuf[64];
-  ozni_str ms = S(s, method), vs = S(s, stage);
-  if (f->file == NONE || ms.len >= sizeof mbuf || vs.len >= sizeof vbuf) {
-    return false;
-  }
-  ozni_copy(mbuf, ms.p, ms.len);
-  mbuf[ms.len] = '\0';
-  ozni_copy(vbuf, vs.p, vs.len);
-  vbuf[vs.len] = '\0';
-  ozni_index file, section;
-  ozni_index heat = estimates_of(s, f, &file, &section) ? child_section(s, file, section, "heating") : 0;
-  ozni_index m = heat != 0 ? child_section(s, file, heat, mbuf) : 0;
-  if (m == 0) {
-    return false;
-  }
-  if (heating_field(s, file, m, vbuf, out)) {
-    return true;
-  }
-  return str_is(vs, LANG_OF(doneness, done)) && heating_model(s, f, file, m, 2, 2, out);
-}
-
-static value eval_heating(sema *s, ozni_index a1, value fv, value nv) {
-  if (fv.kind != V_FOOD || fv.f->file == NONE || a1 == 0 || nv.kind != V_QTY || !nv.q.known) {
-    return unknown();
-  }
-  const food *f = fv.f;
-  ozni_index file, section;
-  ozni_index heat = estimates_of(s, f, &file, &section) ? child_section(s, file, section, "heating") : 0;
-  ozni_str method = S(s, nd(s, s->file, a1)->text);
-  char buf[64];
-  if (heat == 0 || method.len >= sizeof buf) {
-    return unknown();
-  }
-  ozni_copy(buf, method.p, method.len);
-  buf[method.len] = '\0';
-  ozni_index m = child_section(s, file, heat, buf);
-  value out = {.kind = V_QTY};
-  if (m == 0) {
-    return unknown();
-  }
-  if (heating_field(s, file, m, "direct", &out.q)) {
-    return out;
-  }
-  int64_t kl = ozni_rat_floor(nv.q.v.lo).num, kh = ozni_rat_ceil(nv.q.v.hi).num;
-  return heating_model(s, f, file, m, kl, kh, &out.q) ? out : unknown();
+bool ozni_sema_find(sema *s, const char *name, ozni_index *file, ozni_index *node) {
+  return find_def(s, named(s, name), file, node);
 }
 
 static bool kitchen_read(const sema *s, const ozni_node *n) {
@@ -6329,7 +6234,6 @@ static const builtin *builtin_named(ozni_str name) {
       {"max", 2, {SORT_QTY, SORT_QTY}},
       {"len", 1, {SORT_LIST}},
       {"volume", 1, {SORT_FOOD}},
-      {"heating", 3, {SORT_FOOD, SORT_NONE, SORT_QTY}},
       {"split", 2, {SORT_FOOD, SORT_QTY}},
   };
   for (size_t k = 0; k < sizeof all / sizeof all[0]; k++) {
@@ -6406,9 +6310,6 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b) {
   value l = v[0], r = v[1];
   if (takes) {
     return eval_split(s, call, at[0], l, r);
-  }
-  if (str_is(name, "heating")) {
-    return eval_heating(s, at[1], l, v[2]);
   }
   if (str_is(name, "volume")) {
     value out = {.kind = V_QTY};
@@ -10750,7 +10651,7 @@ static void sched_fuel_diag(sema *s) {
   limit_diag_at(s, OZNI_D_MAC_fuelExhausted, s->dish_file, start, end, s->c->lim.steps);
 }
 
-static void schedule_dish(sema *s, ozni_index name) {
+static void schedule_steps(sema *s, ozni_index name) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   for (uint32_t k = 0; k < total; k++) {
     if (((const ozni_ir_node *)ozni_table_get(s->ir.nodes, s->ir_base + k))->time_unknown) {
@@ -11521,6 +11422,19 @@ static void schedule_dish(sema *s, ozni_index name) {
   schedule_text(s, &o, name, s->out);
 }
 
+static void schedule_dish(sema *s, ozni_index name) {
+  ozni_index from = ozni_table_count(s->c->diags);
+  schedule_steps(s, name);
+  bool estimated = false;
+  for (ozni_index k = 0; s->estimated_steps != nullptr && k < ozni_table_count(s->estimated_steps); k++) {
+    estimated = estimated || *(const ozni_index *)ozni_table_get(s->estimated_steps, k) > s->ir_base;
+  }
+  for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
+    ozni_diag *d = ozni_table_at(s->c->diags, k);
+    d->lowered = strncmp(ozni_diag_code(d->id), "SCH", 3) == 0;
+  }
+}
+
 static void level_assumptions(sema *s, ozni_index file, const ozni_node *dish) {
   uint32_t start, end;
   name_span(dish, S(s, dish->text), &start, &end);
@@ -11574,7 +11488,8 @@ static uint8_t servings_origin(sema *s, ozni_index file, const ozni_node *rec) {
   return RO_NULL;
 }
 
-static const char *const origin_names[] = {"null", "stated", "statedVague", "unstated", "supplied", "definition"};
+static const char *const origin_names[] = {"null",     "stated",     "statedVague", "unstated",
+                                            "supplied", "definition", "estimate"};
 static const char *const part_names[] = {"heading", "ingredient", "step", "note"};
 static const char *const not_recorded_kinds[] = {"toolPreparation", "pictureCaption", "purpose",       "advice",
                                                  "alternative",     "crossReference", "parallelAction", "other"};
@@ -12794,9 +12709,7 @@ static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_ind
     if (str_is(fn, "ceil") || str_is(fn, "floor")) {
       return takes_type_of(s, file, a1, afile, anode);
     }
-    int made = str_is(fn, "heating")  ? dim_named(s, LANG(Time))
-               : str_is(fn, "volume") ? dim_named(s, LANG(Volume))
-                                      : -1;
+    int made = str_is(fn, "volume") ? dim_named(s, LANG(Volume)) : -1;
     if (str_is(fn, "len")) {
       out.kind = TT_DIM;
     } else if (made >= 0) {

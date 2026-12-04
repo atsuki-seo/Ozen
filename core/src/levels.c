@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "resolve.h"
 #include "text.h"
@@ -123,6 +124,16 @@ static bool matches_within(const levels *l, ozni_str sel, const ozni_diag *d, ui
 }
 
 static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) { return matches_within(l, sel, d, 0); }
+
+static bool names_estimate(const levels *l, ozni_str sel) {
+  for (int id = 0; id < OZNI_D_COUNT; id++) {
+    ozni_diag d = {.id = (ozni_diag_id)id};
+    if (ozni_estimates_code(d.id) && matches(l, sel, &d)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 static void collect_groups(levels *l, bool std) {
   for (ozni_index mi = 0; mi < ozni_table_count(l->pr->modules); mi++) {
@@ -299,6 +310,9 @@ bool ozni_apply_levels(ozni_project *pr) {
         d = ozni_table_at(pr->c->diags, i);
       }
     }
+    if (d->lowered) {
+      sev = sev == OZNI_SEV_ERROR ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
+    }
     if (dependency_at(&l, d->span) && !(saf && sev == OZNI_SEV_ERROR)) {
       hide = true;
     }
@@ -307,7 +321,7 @@ bool ozni_apply_levels(ozni_project *pr) {
   }
   for (ozni_index k = 0; k < ozni_table_count(l.notes); k++) {
     const note *e = ozni_table_get(l.notes, k);
-    if (e->level == OZNI_LEVEL_EXPECT && !e->used) {
+    if (e->level == OZNI_LEVEL_EXPECT && !e->used && (pr->c->est.on || !names_estimate(&l, text_of(pr->c, e->sel)))) {
       const ozni_node *an = nd(&l, e->file, e->node);
       add_diag(&l, OZNI_D_NAM_expectUnfulfilled, e->file, an->span.start, an->span.end, text_of(pr->c, e->sel));
     }

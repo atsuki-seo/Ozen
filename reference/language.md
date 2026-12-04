@@ -682,7 +682,9 @@ ir nimono
   %3 = op skin %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %5 = op simmer %4 heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2100..3420 s]
-result ok errors=0 warnings=0 infos=0
+info ASM010 estimatedDuration taro.ozen:43:16-43:81 args=["simmer", "2100..3420 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=0 infos=1
 ```
 
 The simmer has no time, so `until:` estimates it from `heating`: the 30 mm pieces are three

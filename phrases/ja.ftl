@@ -361,6 +361,7 @@ diag-pick-unmatched = { $arg1 } 番目の食べる人の picks は、この選�
 diag-duration-missing = { $arg1 } に所要時間がありません。takes で書きます（takes 5 min、または takes と引数の名前）
 diag-vessel-missing = この plate には器がありません。on で器を書くか、盛る料理に @vessel を付けます
 diag-not-evaluated = 台所が無いので { $arg1 } の値が決まらず、この文は評価していません
+diag-estimated-duration = { $arg1 } の時間は、{ $arg3 }で推定した { $arg2 } です
 
 ## 文章の部品
 heading-ingredients = 材料
@@ -437,6 +438,7 @@ value-mince = みじん切り
 value-low = 弱火
 value-medium = 中火
 value-high = 強火
+model-heating = 加熱の式
 
 ## 設備
 kind-floor = 床

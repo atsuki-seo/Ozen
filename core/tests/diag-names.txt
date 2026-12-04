@@ -135,3 +135,4 @@ TYP:pickUnmatched
 TYP:durationMissing
 KIT:vesselMissing
 ASM:notEvaluated
+ASM:estimatedDuration

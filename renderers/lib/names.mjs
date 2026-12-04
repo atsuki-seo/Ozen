@@ -148,7 +148,6 @@ const ARG_KINDS = {
   useWithinMissed: ['name', 'duration', 'duration'],
   nonPositiveAmount: ['name'],
   lightlyCookedEgg: ['ingredient'],
-  untilTime: ['action'],
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],
@@ -173,6 +172,7 @@ const ARG_KINDS = {
   durationMissing: [],
   vesselMissing: [],
   notEvaluated: [],
+  estimatedDuration: ['action', 'duration', 'model'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

@@ -6,7 +6,7 @@ import { entryIr, dishTitle, stepText } from './recipe.mjs';
 const CLEANS = new Set(['wash', 'rinse', 'soak', 'wipe', 'run']);
 const NOTE_DIAGS = new Set(['variantChosen', 'washInserted', 'stainLeft', 'longWait', 'serveWithinMissed',
   'evenChoice', 'unlimitedEquipment', 'defaultServings', 'firstVariant', 'smallToolsAssumed', 'vesselSubstituted',
-  'externalIngredient', 'noPlating', 'leftoverPart']);
+  'externalIngredient', 'noPlating', 'leftoverPart', 'estimatedDuration']);
 
 export function seconds(r) {
   return r.num / r.den;
