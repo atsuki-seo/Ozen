@@ -1,0 +1,9 @@
+info SCH002 kitchenDependent skip-make-after.ozen:15:11-15:32 args=["kitchen.stove.burners"]: kitchen dependent
+warning LIN005 unusedValue skip-make-after.ozen:20:5-20:8 args=["egg", "Egg"]: unused value
+info ASM002 noPlating skip-make-after.ozen:26:8-26:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment skip-make-after.ozen:26:8-26:12: unlimited equipment
+warning LIN005 unusedValue skip-make-after.ozen:28:5-28:9 args=["rice", "Rice"]: unused value
+info ASM009 notEvaluated skip-make-after.ozen:30:3-30:32 args=["kitchen.stove.burners"]: not evaluated
+info SCH002 kitchenDependent skip-make-after.ozen:30:11-30:32 args=["kitchen.stove.burners"]: kitchen dependent
+result ok errors=0 warnings=2 infos=5
+exit 0

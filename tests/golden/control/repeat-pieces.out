@@ -1,0 +1,19 @@
+recipe gohan
+  rice : Rice 300 g
+  pork : Pork 100 g
+  %1 = fry(pork, ?) : Pork<doneness: done, browning: light> 100 g
+warning LIN005 unusedValue repeat-pieces.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
+error NAM011 unknownUnit repeat-pieces.ozen:7:23-7:28 args=["foo"]: unknown unit
+error TYP015 type repeat-pieces.ozen:8:10-8:14 args=["Count", "Definition"]: type
+error TYP015 type repeat-pieces.ozen:9:10-9:21 args=["Count", "Value"]: type
+error NAM001 undefined repeat-pieces.ozen:10:10-10:14 args=["nope"]: undefined
+error TYP015 type repeat-pieces.ozen:12:10-12:13 args=["Count", "Range"]: type
+error TYP024 unstatedPlace repeat-pieces.ozen:13:10-13:20: unstated place
+error TYP015 type repeat-pieces.ozen:14:10-14:13 args=["Count", "Food"]: type
+error TYP015 type repeat-pieces.ozen:15:10-15:14 args=["Count", "Value"]: type
+error TYP015 type repeat-pieces.ozen:16:10-16:14 args=["Count", "Food"]: type
+error TYP015 type repeat-pieces.ozen:17:10-17:14 args=["Count", "Range"]: type
+error TYP015 type repeat-pieces.ozen:18:10-18:13 args=["Count", "String"]: type
+error TYP015 type repeat-pieces.ozen:19:10-19:16 args=["Count", "Range"]: type
+result error errors=12 warnings=1 infos=0
+exit 1

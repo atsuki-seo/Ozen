@@ -1,0 +1,33 @@
+// args: debug steps --entry porkGinger
+recipe porkGinger {
+  ingredients {
+    pork: 600 g
+    rice: 300 g
+  }
+  let v1 = wash(pork)
+  let v3 = wash(rice / kitchen.stove.burners)
+}
+recipe halves {
+  ingredients {
+    onion: 2 pcs
+    rice: 300 g
+  }
+  let (a, b) = split(onion, 2)
+  if kitchen.has(Oven) {
+    let w = wash(rice)
+  }
+}
+recipe typed(servings: Count) -> Rice<prep has washed> {
+  ingredients {
+    rice: 300 g
+  }
+  if servings > 2 {
+    let w = wash(rice)
+  }
+}
+recipe typedKitchen -> Rice<prep has washed> {
+  ingredients {
+    rice: 300 g
+  }
+  let w = wash(rice / kitchen.stove.burners)
+}

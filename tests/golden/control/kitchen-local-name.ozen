@@ -1,0 +1,12 @@
+// args: debug steps --entry gohan
+recipe gohan {
+  ingredients {
+    rice: 300 g
+    pork: 100 g
+  }
+  let kitchen = wash(rice)
+  let x = kitchen.pan.capacity
+  if kitchen.has(Oven) {
+    let y = fry(pork, 5 min)
+  }
+}

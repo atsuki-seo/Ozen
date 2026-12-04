@@ -1,0 +1,24 @@
+// args: check --entry porkGinger
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pan: FryingPan { capacity: 250 g }
+    pot: Pot
+  }
+}
+recipe porkGinger {
+  ingredients {
+    pork: 600 g
+    rice: 300 g
+  }
+  if kitchen.wok.capacity > 3 g { let a = wash(rice) }
+  if kitchen.pan.capcity > 3 g { let a = wash(rice) }
+  if kitchen.pot.capacity > 3 g { let a = wash(rice) }
+  if kitchen.pan.capacity > 3 g { let b = wash(rice) } else { let c = fry(kitchen.wok.size) }
+  let n = kitchen.pan
+  let m = kitchen.pan.capacity.size
+  repeat kitchen.pot.count { let z = 1 }
+  let q = fry(pork, kitchen.stove.speed)
+}

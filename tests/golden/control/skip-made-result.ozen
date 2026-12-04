@@ -1,0 +1,24 @@
+// args: check --entry main
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pan: FryingPan { capacity: 250 g }
+    pot: Pot
+  }
+}
+recipe reader {
+  ingredients {
+    tofu: 200 g
+  }
+  let n = kitchen.stove.burners
+  let w = wash(tofu / n)
+}
+recipe main {
+  ingredients {
+    pork: 600 g
+  }
+  let p = wash(pork)
+  make reader
+}

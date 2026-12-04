@@ -1,0 +1,28 @@
+// args: check
+options two {
+  servings: 3
+}
+recipe gohan(servings: Count) {
+  ingredients {
+    rice: 300 g
+    pork: 100 g
+  }
+  if servings > 2 {
+    let soaked = soak(rice)
+  } else if servings > 1 {
+    let washed = wash(rice)
+  } else {
+    let x = fry(rice)
+  }
+  if 1 > 2 {
+    let y = 1
+  } else if servings > 1 {
+    let z = fry(pork, 5 min)
+  }
+}
+recipe plain {
+  ingredients {
+    rice: 300 g
+  }
+  repeat servings { let a = wash(rice) }
+}

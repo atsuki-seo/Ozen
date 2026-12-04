@@ -1,0 +1,5 @@
+info SCH002 kitchenDependent skip-made-result.ozen:15:11-15:32 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM002 noPlating skip-made-result.ozen:18:8-18:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment skip-made-result.ozen:18:8-18:12: unlimited equipment
+result ok errors=0 warnings=0 infos=3
+exit 0

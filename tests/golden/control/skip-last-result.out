@@ -1,0 +1,21 @@
+recipe porkGinger
+  pork : Pork 600 g
+  rice : Rice 300 g
+  %1 = wash(pork) : Pork<prep has washed> 600 g
+recipe halves
+  onion : Onion 2 pcs
+  rice : Rice 300 g
+recipe typed
+  rice : Rice 300 g
+recipe typedKitchen
+  rice : Rice 300 g
+info ASM002 noPlating skip-last-result.ozen:2:8-2:18 args=["porkGinger"]: no plating
+info ASM004 unlimitedEquipment skip-last-result.ozen:2:8-2:18: unlimited equipment
+info ASM009 notEvaluated skip-last-result.ozen:8:3-8:46 args=["kitchen.stove.burners"]: not evaluated
+info SCH002 kitchenDependent skip-last-result.ozen:8:24-8:45 args=["kitchen.stove.burners"]: kitchen dependent
+warning LIN005 unusedValue skip-last-result.ozen:12:5-12:10 args=["onion", "Onion"]: unused value
+info SCH002 kitchenDependent skip-last-result.ozen:16:6-16:23 args=["kitchen.has(Oven)"]: kitchen dependent
+error TYP020 servingsUnknown skip-last-result.ozen:24:6-24:18: servings unknown
+info SCH002 kitchenDependent skip-last-result.ozen:32:23-32:44 args=["kitchen.stove.burners"]: kitchen dependent
+result error errors=1 warnings=1 infos=6
+exit 1

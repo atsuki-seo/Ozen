@@ -1,0 +1,8 @@
+recipe porkGinger
+  pork : Pork 600 g
+info ASM002 noPlating skip-later-statements.ozen:11:8-11:18 args=["porkGinger"]: no plating
+info ASM004 unlimitedEquipment skip-later-statements.ozen:11:8-11:18: unlimited equipment
+info ASM009 notEvaluated skip-later-statements.ozen:13:3-13:50 args=["kitchen.pan.capacity"]: not evaluated
+info SCH002 kitchenDependent skip-later-statements.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen dependent
+result ok errors=0 warnings=0 infos=4
+exit 0

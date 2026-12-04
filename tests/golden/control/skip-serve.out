@@ -1,0 +1,15 @@
+recipe stew
+  pork : Pork 300 g
+recipe salad
+  lettuce : Lettuce 100 g
+  %1 = wash(lettuce) : Lettuce<prep has washed> 100 g
+menu dinner
+  %1 = make stew()
+  %2 = make salad() : Lettuce<prep has washed> 100 g
+menu direct
+  %1 = make salad() : Lettuce<prep has washed> 100 g
+  %2 = make stew()
+info SCH002 kitchenDependent skip-serve.ozen:9:29-9:50 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM004 unlimitedEquipment skip-serve.ozen:17:6-17:12: unlimited equipment
+result ok errors=0 warnings=0 infos=2
+exit 0

@@ -1,0 +1,32 @@
+// args: debug steps --entry dinner
+action stewB(x: Food) -> x<doneness: done> {
+  uses hands; takes 30 min
+}
+recipe stew {
+  ingredients {
+    pork: 300 g
+  }
+  let stewed = stewB(pork / kitchen.stove.burners)
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let washed = wash(lettuce)
+}
+menu dinner {
+  let stewBowl = make stew
+  let saladBowl = make salad
+  serve main {
+    plate perPerson on DeepPlate { stewBowl }
+    plate perPerson on DeepPlate { saladBowl }
+  }
+}
+menu direct {
+  let saladBowl = make salad
+  let stewBowl = make stew
+  let both = mix([saladBowl, stewBowl])
+  serve main {
+    plate perPerson on DeepPlate { both }
+  }
+}

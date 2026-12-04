@@ -1,0 +1,13 @@
+// args: check --entry main
+recipe main {
+  ingredients {
+    rice: 300 g
+    pork: 600 g
+    egg: 2 pcs
+  }
+  if false {
+    let f = fry(pork, extra: 1)
+    let g = wash(egg, egg)
+  }
+  let w = wash(rice)
+}
