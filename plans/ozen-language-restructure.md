@@ -1995,6 +1995,9 @@ Decisions that wait for the user (not checks of this plan's work):
 - Mutation check: `G-LR-DOCS` — S1372, a `parallel` block written in §4.2 of the concept: `removed constructs in the concept` gave 2. Restored: pass
 - Mutation check: `G-LR-NO-OLD-FORMS` — S1373, `kitchen today : Options` left in an `ozen` block of `cli/README.md`: `old forms` gave 1; `G-RD-DOC-EXAMPLES` passed, as the block is not run. Restored: pass
 - Mutation check: `G-LR-DOCS` — S1398, `debug fields` left out of `cli/README.md`: `cli README has 'debug fields'` gave 0. Restored: pass
+- P7-1 (2026-12-04): `scripts/migrate-0.3.py` is deleted (`b15f63d`), and the table of replaced items is above (`a49adb6`). `G-LR-SCOPE` passes: every file changed since `lr-start` is in `scripts/lr-scope.txt` (45 lines, 0 outside §4.17).
+- P7-2 (2026-12-04): `scripts/bump-version.sh 0.3.0` set `VERSION`, `stdlib/package.ozen` and the `std:` line of `cli/README.md`; `ozen --version` prints `ozen 0.3.0`, and the goldens (1140), `G-SAMPLE-CHECK`, `G-RD-DOC-EXAMPLES` and `G-LR-STD-SAME` pass. Publishing the release is asked separately (D190).
+- Mutation check: `G-LR-VERSION` — S1376, `stdlib/package.ozen` left at `0.2.0`: `G-REPO-VERSION` failed inside it; `VERSION` left at `0.2.0`: both checks failed. Restored: pass
 - Mutation checks of the gate goals (P7-3, 2026-12-04): the rows of §5.3 whose goal runs at every gate had no line of their own; these were run at `b15f63d` in a separate worktree, with `--local`.
 - Mutation check: `G-CORE-GOLDEN` (`cgolden/actions/extend-order`) — S1242, `extend` not parsed (`core/src/parse.c`): `actions/extend-order` failed; `decl/local`, `modules/import-forms` and `actions/composite-expand` have no `extend` and passed. Restored: pass
 - Mutation check: `G-LR-DIAG` — S1360, a line added before `REC007`: `G-CORE-DIAG-REGISTRY` and `G-STD-PHRASES` failed inside it. Restored: pass
