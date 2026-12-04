@@ -2315,8 +2315,9 @@ print("inputs: %d checked, %d wrong" % (len(cases), sum(v.is_valid(i) != ok for 
 
 goal_G_LR_NO_OLD_FORMS() {
   want_eq "old forms" 0 \
-    "$(git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
-         ':!tests/golden/removed' ':!tests/golden/silent' | wc -l)"
+    "$(git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
+         ':!tests/golden/removed' ':!tests/golden/silent' ':!tests/golden/people/diner-type.ozen' \
+         ':!tests/golden/people/allergy-undefined-record-fields.ozen' | wc -l)"
 }
 
 goal_G_LR_DOCS() {

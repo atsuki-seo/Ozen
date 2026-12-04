@@ -950,7 +950,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-LR-CLI` | the CLI cases of §5.2 pass | `cli: 9 cases, 0 failed` |
 | `G-LR-REND` | the renderer tests of §5.2 pass | `# fail 0` |
 | `G-LR-SCHEMA` | S1399, S1400 | `G-API-SCHEMA` exits 0; the schema and an output both say version 2; the input of a plate in the schema defines `dish` and `choice`, and needs `node` and `part` or `choice` (`inputs: 6 checked, 0 wrong`); `schema: <n> results, 0 invalid` over the goldens and samples that print JSON |
-| `G-LR-NO-OLD-FORMS` | S1369, S1373 | 0 matches of the old forms (`: T<`, `-> T`, `uses ... for`, `kitchen X : Options`, `Person {`, `people: [`) in tracked `.ozen` files and in the `ozen` code blocks of the documents, outside `tests/golden/removed/`, `tests/golden/silent/` and the plans |
+| `G-LR-NO-OLD-FORMS` | S1369, S1373 | 0 matches of the old forms (`: T<`, `-> T`, `uses ... for`, `kitchen X : Options`, `Person {`, `people: [`) in tracked `.ozen` files and in the `ozen` code blocks of the documents, outside `tests/golden/removed/`, `tests/golden/silent/`, the two goldens that check that `Person` is not defined (`people/diner-type`, `people/allergy-undefined-record-fields`) and the plans; `Person {` counts only where `Person` is a whole word, not in `perPerson {` |
 | `G-LR-DOCS` | S1370, S1371, S1372 | `G-DS-REFGEN` and `G-DS-REFERENCE` exit 0; every word of the table of S1237 is in the section of removed syntax of `reference/language.md` (0 missing); each count at least 1; 0 removed constructs in `docs/concept.md` outside its section on removed syntax |
 | `G-LR-REPLACED` | D188 | the table of replaced items in §9 has a row for each of the 14 items that D188 names |
 | `G-LR-SCOPE` | only the files of §4.17 change | 0 files outside `scripts/lr-scope.txt` in the commits of `LR`; the file has no line that matches every path; every line of the file starts with a path that §4.17 names |
@@ -1076,8 +1076,9 @@ print("inputs: %d checked, %d wrong" % (len(cases), sum(v.is_valid(i) != ok for 
 scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples | tail -n 1
 
 # G-LR-NO-OLD-FORMS (0)
-git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
-  ':!tests/golden/removed' ':!tests/golden/silent' | wc -l
+git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
+  ':!tests/golden/removed' ':!tests/golden/silent' ':!tests/golden/people/diner-type.ozen' \
+  ':!tests/golden/people/allergy-undefined-record-fields.ozen' | wc -l
 
 # G-LR-DOCS
 for g in G-DS-REFGEN G-DS-REFERENCE; do scripts/goals.sh $g > /dev/null 2>&1; echo "$g exit $?"; done
@@ -1976,6 +1977,7 @@ Decisions that wait for the user (not checks of this plan's work):
 - Mutation check: `rtest/lr-choice-text` — S1341, the choice dropped (the code before P6-1): its eight tests failed; the first or the second alternative only: four failed; the choices not passed to the schedule, to the recipe text or to the HTML: the tests of that text failed; a made alternative named by its food: four failed; `list-or` missing in `ja` or `en`: the tests of that language failed; the alternatives joined by `list-join`: four failed, by the test added for it (`0444e58`) after the drafted tests let it pass, with the HTML case. Restored: pass
 - Mutation check: `rtest/lr-dish-label-text` — S1316, the type name read instead of the dish label: both tests failed. Restored: pass
 - Mutation check: `rtest/lr-diag-text`, `G-STD-PHRASES` — S1363, one phrase of the eleven left out: each of the 22 removals, in `ja` or `en`, failed the test of its language. Restored: pass
+- `G-LR-NO-OLD-FORMS` corrected (2026-12-04): its pattern `Person \{` matched every `plate perPerson {`, which P4-3 brought into 15 goldens, and `Person {}` stands on purpose in `people/diner-type` and `people/allergy-undefined-record-fields`, which check that `Person` is not defined (S1344). The pattern now asks for `Person` as a whole word, and those two goldens are left out, in §5.1, §5.2 and `scripts/goals.sh`; the other patterns are unchanged. The goal then counts the 4 lines of `docs/concept.md` that P6-3 rewrites. With `Person {` written in a copy of `README.md`, or `kitchen home : Options` in a copy of `cli/README.md`, it counts 1 more.
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
