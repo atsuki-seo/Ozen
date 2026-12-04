@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment missing-own-vessel.ozen:2:8-2:11: unlimited equipment
+error KIT005 vesselMissing missing-own-vessel.ozen:8:5-8:31: vessel missing
+result error errors=1 warnings=0 infos=1
+exit 1

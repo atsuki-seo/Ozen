@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment missing-plate-empty.ozen:2:6-2:12: unlimited equipment
+error KIT005 vesselMissing missing-plate-empty.ozen:4:5-4:24: vessel missing
+result error errors=1 warnings=0 infos=1
+exit 1
