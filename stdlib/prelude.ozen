@@ -639,7 +639,6 @@ ingredient CookedRice : Grain {
 }
 ingredient Mixture {
   structural: true
-  axes: doneness, prep
 }
 ingredient Assembly {
   structural: true
