@@ -1,0 +1,21 @@
+// args: check --entry main --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pan: FryingPan { capacity: [unstated] }
+    pot: Pot { capacity: 3 min }
+  }
+}
+recipe main {
+  ingredients {
+    rice: 300 g
+  }
+  if kitchen.pan.capacity > 3 g {
+    let a = wash(rice)
+  }
+  if kitchen.pot.capacity > 3 l {
+    let b = wash(rice)
+  }
+}

@@ -1,0 +1,6 @@
+info NAM006 localOverride untaken-default-argument.ozen:2:1-5:2 args=["rest", "std.prelude"]: local override
+error NAM011 unknownUnit untaken-default-argument.ozen:2:58-2:64 args=["nope"]: unknown unit
+info ASM002 noPlating untaken-default-argument.ozen:6:8-6:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment untaken-default-argument.ozen:6:8-6:12: unlimited equipment
+result error errors=1 warnings=0 infos=3
+exit 1

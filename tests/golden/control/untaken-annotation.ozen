@@ -1,0 +1,13 @@
+// args: check --entry main
+recipe main {
+  ingredients {
+    rice: 300 g
+  }
+  if false {
+    let w = wash(rice) @warn(unusedValue)
+    let f = simmer(w, 10 min) @group(prep) @useWithin(3 nope) @useWithin(nope) @vessel(Nope + 1) @source(step: 3..4)
+    let g = wash(f) @expect(nope(1), wash(3))
+  } else {
+    let w = wash(rice)
+  }
+}

@@ -1,0 +1,14 @@
+// args: check --entry main
+action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
+  uses hands
+  takes time
+}
+recipe main {
+  ingredients {
+    rice: 300 g
+  }
+  if false {
+    let a = rest(rice)
+  }
+  let b = rest(rice)
+}

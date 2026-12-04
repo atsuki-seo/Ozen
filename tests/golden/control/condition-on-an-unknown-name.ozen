@@ -1,0 +1,26 @@
+// args: check
+recipe gohan(servings: Count = 2) {
+  ingredients {
+    rice: 300 g
+    pork: 100 g
+    onion: 1 pcs
+  }
+  let n = ceil(1, 2)
+  if n > 2 {
+    let a = 1
+  }
+  repeat n {
+    let a = 1
+  }
+  if false {
+    let washed = wash(rice)
+    let fried = fry(washed, 5 min)
+    let (p, q) = split(onion, 2)
+    let both = mix([p, q])
+  }
+  repeat 0 {
+    let soaked = soak(rice)
+    let done2 = simmer(soaked, 10 min)
+  }
+  let w = wash(pork)
+}
