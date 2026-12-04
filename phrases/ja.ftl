@@ -360,6 +360,7 @@ diag-people-count = 食べる人は { $arg1 } 人ですが、人数は { $arg2 }
 diag-pick-unmatched = { $arg1 } 番目の食べる人の picks は、この選択の選択肢をちょうど 1 つ指す必要があります
 diag-duration-missing = { $arg1 } に所要時間がありません。takes で書きます（takes 5 min、または takes と引数の名前）
 diag-vessel-missing = この plate には器がありません。on で器を書くか、盛る料理に @vessel を付けます
+diag-not-evaluated = 台所が無いので { $arg1 } の値が決まらず、この文は評価していません
 
 ## 文章の部品
 heading-ingredients = 材料

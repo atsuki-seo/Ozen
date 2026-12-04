@@ -134,3 +134,4 @@ TYP:peopleCount
 TYP:pickUnmatched
 TYP:durationMissing
 KIT:vesselMissing
+ASM:notEvaluated

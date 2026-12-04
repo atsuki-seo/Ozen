@@ -168,6 +168,7 @@ const ARG_KINDS = {
   pickUnmatched: [],
   durationMissing: [],
   vesselMissing: [],
+  notEvaluated: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {
