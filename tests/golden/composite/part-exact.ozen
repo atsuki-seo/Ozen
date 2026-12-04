@@ -1,0 +1,26 @@
+// args: check
+recipe halves {
+  ingredients {
+    rice: 1200 g
+  }
+  combine([rice / 2, rice / 2])
+}
+recipe threeParts {
+  ingredients {
+    rice: 1200 g
+  }
+  combine([rice / 2, rice / 3, rice / 6])
+}
+recipe splitAll {
+  ingredients {
+    rice: 1200 g
+  }
+  let (most, rest) = split(rice, 700 g)
+  combine([most, rest])
+}
+recipe splitWhole {
+  ingredients {
+    rice: 1200 g
+  }
+  let (all, none) = split(rice, 1200 g)
+}

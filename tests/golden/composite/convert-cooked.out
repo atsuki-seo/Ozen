@@ -1,0 +1,14 @@
+recipe gohan
+  rice : Rice 300 g
+  %1 = soak(rice) : Rice<prep has soaked(1800 s)> 300 g
+  %2 = cookRice(%1) : CookedRice 300 g
+  serve main
+    plate perPerson on RiceBowl { %2 }
+recipe mochi
+  rice : Rice 300 g
+  %1 = soak(rice) : Rice<prep has soaked(1800 s)> 300 g
+  %2 = pound(%1) : RiceCake 300 g
+  serve main
+    plate perPerson on FlatPlate { %2 }
+result ok errors=0 warnings=0 infos=0
+exit 0

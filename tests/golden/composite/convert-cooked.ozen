@@ -1,0 +1,26 @@
+// args: debug steps
+ingredient RiceCake : Grain {
+  axes: doneness
+}
+action pound(x: Food) -> RiceCake {
+  uses hands
+  takes 5 min
+}
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let cooked = rice |> soak |> cookRice
+  serve main {
+    plate perPerson on RiceBowl { cooked }
+  }
+}
+recipe mochi {
+  ingredients {
+    rice: 300 g
+  }
+  let cake = rice |> soak |> pound
+  serve main {
+    plate perPerson on FlatPlate { cake }
+  }
+}
