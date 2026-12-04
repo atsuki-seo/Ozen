@@ -1,4 +1,4 @@
-{"schemaVersion":1,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["local-not-listed.ozen"],"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[],"definitions":{"definitions":[
+{"schemaVersion":2,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["local-not-listed.ozen"],"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[],"definitions":{"definitions":[
 {"kind":"action","name":"shown","module":"local-not-listed","file":0,"local":false,"supers":[],"output":{"text":"x","name":"x"},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"uses":[{"text":"hands","name":"hands"}],"annotations":[]},{"takes":{"text":"1 min","annotations":[]},"annotations":[]}],"annotations":[]},
 {"kind":"recipe","name":"gohanPrep","module":"local-not-listed","file":0,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"dimension","name":"Mass","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
@@ -389,6 +389,8 @@
 {"code":"TYP027","name":"effectLost"},
 {"code":"TYP028","name":"effectForm"},
 {"code":"TYP029","name":"declarationKind"},
+{"code":"TYP030","name":"peopleCount"},
+{"code":"TYP031","name":"pickUnmatched"},
 {"code":"TYP032","name":"durationMissing"}
 ]}}
 exit 0
