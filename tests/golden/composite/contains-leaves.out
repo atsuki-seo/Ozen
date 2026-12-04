@@ -1,0 +1,4 @@
+error TYP026 containsMismatch contains-leaves.ozen:16:27-16:53 args=["halfCut", "contains Onion<shape: cut>", "Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water>"]: contains mismatch
+error TYP006 stateRequired contains-leaves.ozen:46:13-46:17 args=["pourBroth", "soup", "soup"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,47 @@
+// args: check
+action pourBroth(soup: Mixture<contains Onion<shape: cut>>) -> soup {
+  uses hands
+  takes 1 min
+}
+recipe bothCut -> Mixture<contains Onion<shape: cut>> {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (first, second) = split(onion, 1 pcs)
+  let sliced = first |> peel |> cut(style: slice)
+  let diced = second |> peel |> cut(style: dice)
+  let soup = mix([sliced, diced, water])
+}
+recipe halfCut -> Mixture<contains Onion<shape: cut>> {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (first, second) = split(onion, 1 pcs)
+  let sliced = first |> peel |> cut(style: slice)
+  let peeled = second |> peel
+  let soup = mix([sliced, peeled, water])
+}
+recipe pouredBothCut {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (first, second) = split(onion, 1 pcs)
+  let sliced = first |> peel |> cut(style: slice)
+  let diced = second |> peel |> cut(style: dice)
+  let soup = mix([sliced, diced, water])
+  pourBroth(soup)
+}
+recipe pouredHalfCut {
+  ingredients {
+    onion: 2 pcs
+    water: 400 ml
+  }
+  let (first, second) = split(onion, 1 pcs)
+  let sliced = first |> peel |> cut(style: slice)
+  let peeled = second |> peel
+  let soup = mix([sliced, peeled, water])
+  pourBroth(soup)
+}
