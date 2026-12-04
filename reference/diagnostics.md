@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 132 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 133 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -778,6 +778,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: NAM
 - Severity: error
 - Message: <arg1> is a name that the compiler knows, so a definition outside std cannot take it; choose another name
+
+## TYP027 `effectLost`
+
+- Category: TYP
+- Severity: error
+- Message: <arg1> changes nothing in <arg2>: no ingredient in it has an axis that <arg1> changes
 
 ## TYP028 `effectForm`
 

@@ -232,6 +232,7 @@ recipe salad(servings: 2) {
 | SYN018 | `removedSyntax` | <arg1> is no longer part of the language; use <arg2> instead |
 | NAM023 | `unknownField` | <arg2> is not a field or a section of <arg1> |
 | NAM024 | `reservedName` | <arg1> is a name that the compiler knows, so a definition outside std cannot take it; choose another name |
+| TYP027 | `effectLost` | <arg1> changes nothing in <arg2>: no ingredient in it has an axis that <arg1> changes |
 | TYP028 | `effectForm` | <arg2> cannot be written in the output of <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments |
 | TYP029 | `declarationKind` | <arg1> (<arg3>) cannot be written here; this position takes: <arg2> |
 | TYP032 | `durationMissing` | <arg1> has no duration; write it with takes (takes 5 min, or takes and the name of a parameter) |
