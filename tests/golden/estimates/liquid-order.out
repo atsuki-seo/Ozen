@@ -1,0 +1,6 @@
+warning EST002 liquidOnDryVessel liquid-order.ozen:10:36-10:40 args=["soup", "FlatPlate"]: liquid on dry vessel
+warning EST002 liquidOnDryVessel liquid-order.ozen:10:36-10:40 args=["soup", "Platter"]: liquid on dry vessel
+warning EST002 liquidOnDryVessel liquid-order.ozen:21:36-21:40 args=["soup", "smallBowl"]: liquid on dry vessel
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=3 infos=0
+exit 0

@@ -1,0 +1,16 @@
+// args: check
+ingredient Syrup : Sauce {
+  axes: []
+  contains: { Sugar: 10..20 % }
+}
+recipe sweetWater {
+  ingredients {
+    syrup: Syrup 100 ml
+    water: 20 ml
+    sugar: 110 ml
+  }
+  let mixed = combine([syrup, water, sugar])
+  serve main {
+    plate perPerson on FlatPlate { mixed }
+  }
+}

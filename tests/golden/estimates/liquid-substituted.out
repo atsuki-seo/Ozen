@@ -1,0 +1,5 @@
+info KIT004 vesselSubstituted liquid-substituted.ozen:12:5-12:53 args=["FlatPlate", "1"]: vessel substituted
+warning EST002 liquidOnDryVessel liquid-substituted.ozen:12:48-12:51 args=["cup", "FlatPlate"]: liquid on dry vessel
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=1 infos=1
+exit 0

@@ -1,0 +1,20 @@
+// args: check --kitchen home
+recipe drink {
+  ingredients {
+    dashi: 300 ml
+    milk: 100 ml
+  }
+  let mixed = combine([dashi, milk])
+}
+menu dinner(people: 3) {
+  let cup = make drink
+  serve main {
+    plate perPerson on SoupBowl or FlatPlate { cup }
+  }
+}
+kitchen home {
+  tableware {
+    bowls: SoupBowl { count: 2 }
+    plates: FlatPlate { count: 4 }
+  }
+}

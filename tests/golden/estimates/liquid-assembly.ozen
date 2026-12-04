@@ -1,0 +1,11 @@
+// args: check
+recipe icedMilk {
+  ingredients {
+    ice: 100 g
+    milk: 300 ml
+  }
+  let layered = assemble { ice, milk }
+  serve main {
+    plate perPerson on FlatPlate { layered }
+  }
+}

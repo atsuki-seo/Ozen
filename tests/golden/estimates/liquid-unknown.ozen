@@ -1,0 +1,8 @@
+// args: check
+recipe stirFry(servings: 1) {
+  ingredients { cabbage: 200 g
+    oil: 10 ml }
+  let pieces = cabbage |> wash |> cut(roughChop, 30 mm)
+  let fried = fry([pieces, oil], 3 min)
+  serve main { plate perPerson on FlatPlate { fried } }
+}

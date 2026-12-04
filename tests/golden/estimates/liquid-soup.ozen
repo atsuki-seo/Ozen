@@ -1,0 +1,12 @@
+// args: check
+recipe onionSoup {
+  ingredients {
+    dashi: 600 ml
+    onion: 1 pcs
+  }
+  let onions = onion |> peel |> cut(slice, 2 mm)
+  let soup = simmer([dashi, onions], 10 min)
+  serve main {
+    plate perPerson on FlatPlate { soup }
+  }
+}

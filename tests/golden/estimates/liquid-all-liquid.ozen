@@ -1,0 +1,11 @@
+// args: check
+recipe milkDashi {
+  ingredients {
+    dashi: 300 ml
+    milk: 100 ml
+  }
+  let warmed = simmer([dashi, milk], 5 min)
+  serve main {
+    plate perPerson on FlatPlate { warmed }
+  }
+}
