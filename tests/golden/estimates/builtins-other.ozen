@@ -1,0 +1,16 @@
+// args: debug ir
+action steep(x: Food, wait: Time) -> x {
+  uses Container<capacity >= volume(x) * 1.2>
+  takes max(wait, 2 min) + min(wait, 5 min)
+}
+recipe measured {
+  ingredients {
+    rice: 300 g
+    onion: 2 pcs
+  }
+  let (most, rest) = split(rice, 100 g)
+  let pot = combine([most, rest])
+  let peeled = onion |> peel
+  let soaked = steep(pot, ceil(2.5) * 1 min)
+  let cooked = boil(soaked, floor(12.5) * 1 min + len([peeled]) * 1 min)
+}

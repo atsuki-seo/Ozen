@@ -1,0 +1,11 @@
+ir measured
+  %1 = in rice : Rice 300 g
+  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
+  %3 = op combine %2.1, %2.2 : Rice, Rice -> Mixture<contains Rice> 300 g [0 s]
+  %4 = in onion : Onion 2 pcs
+  %5 = op peel %4 : Onion -> Onion<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op steep %3 wait=180 s : Mixture<contains Rice> -> Mixture<contains Rice> 300 g [Container<capacity >= volume(x) * 1.2>; 360 s]
+  %7 = op boil %6 time=780 s : Mixture<contains Rice> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
+warning LIN005 unusedValue builtins-other.ozen:13:7-13:13 args=["peeled", "Onion<shape: peeled>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

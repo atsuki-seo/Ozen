@@ -1,0 +1,44 @@
+// args: debug schedule --entry dinner --kitchen home --options today
+action tossIt(x: Food) -> x {
+  uses hands; takes 2 min
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let tossed = tossIt(lettuce)
+}
+recipe slaw {
+  ingredients {
+    cabbage: 100 g
+  }
+  let tossed = tossIt(cabbage)
+}
+recipe stew {
+  ingredients {
+    onion: 1 pcs
+  }
+  let stewed = onion |> peel |> simmer(15 min, until: doneness >= done)
+}
+menu dinner {
+  let saladBowl = make salad
+  let slawBowl = make slaw
+  let stewBowl = make stew
+  serve main {
+    plate perPerson on SmallBowl { saladBowl } @chilled
+    plate perPerson on SmallBowl { slawBowl } @chilled
+    plate perPerson on DeepPlate { stewBowl } @serveWithin(30 s)
+  }
+}
+kitchen home {
+  places {
+    fridge: Fridge { capacity: 1 }
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+  }
+}
+options today {
+  cooks: 1
+}

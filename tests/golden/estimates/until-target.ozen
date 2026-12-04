@@ -1,0 +1,7 @@
+// args: check
+recipe twiceCooked {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soft = onion |> peel |> boil(5 min) |> simmer(until: doneness >= par)
+}
