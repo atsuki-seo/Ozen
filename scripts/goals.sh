@@ -2153,7 +2153,7 @@ goal_G_LR_GOLDEN() {
 }
 
 goal_G_LR_SILENT() {
-  want_eq "silent" "silent: 80 rows, 74 goldens, 6 CLI tests, 0 missing, 0 goldens without the codes or texts of their row" \
+  want_eq "silent" "silent: 80 rows, 75 goldens, 5 CLI tests, 0 missing, 0 goldens without the codes or texts of their row" \
     "$(scripts/check-silent-cases.py --plan $PLAN_LR tests/golden/silent tests/cli 2>/dev/null | tail -n 1)"
   lr_selftest test-check-silent-cases.sh
 }
