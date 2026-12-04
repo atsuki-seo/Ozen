@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 set -euo pipefail
+unset OZEN_GOALS_LOCAL
 
 here=$(cd "$(dirname "$0")" && pwd)
 goals="$here/goals.sh"
