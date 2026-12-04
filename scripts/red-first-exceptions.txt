@@ -88,3 +88,4 @@ d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and se
 71d0b747bd05b3e128d4366ca46bfb39537e7013 the vessels/missing-plate-item-in-error, missing-vessel-of-the-second-dish and missing-vessel-of-an-alternative goldens pin the boundaries of S1346, which hold before KIT005 exists
 667972ad4721ee0f5e056e2dbad456ae28de44f7 the control/if-else and untaken-undefined goldens pin S1241 and the names of S1350, which hold before P5-1
 64f9d01b00c3b4cd1a0d266cd87aea0b72d9dad3 the stages/make-once, no-entry-all and definitions-first goldens pin S1393, S1355 and S1353, which hold before P5-2
+3f32a240f355154cdde149de6c1110eb621eff82 the control/condition-on-an-unknown-name, kitchen-written-field, untaken-annotation and untaken-default-argument goldens pin boundaries of S1347, S1352 and S1350, which hold before P5-1
