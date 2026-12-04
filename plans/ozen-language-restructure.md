@@ -2048,6 +2048,7 @@ Decisions that wait for the user (not checks of this plan's work):
   - `allow`, `warn` and `deny` take strings only, as all the inputs did; a bare name is `TYP015`.
   - A `diners` list with an item of the wrong sort counts as no list of diners, so it gives no `TYP030` beside its `TYP015`.
   - A result type that is a trait (`-> Meat`) is still accepted; `extend action Onion` (a declaration of another kind) still passes silently.
+- Final gate (P7-4, 2026-12-04, `build/lr-gate-p7.txt`, at `2f598b9`): 210 goals pass and 6 do not, each because it reads the CI run or the Pages run of a pushed commit: `G-PLAT-CI`, `G-PLAT-IOS`, `G-PLAT-ANDROID`, `G-REPO-TOOLS-CI`, `G-DS-SITE` (its check `pages run`) and `G-LR-RANGES` (its `G-PLAN-TESTS-EXIST`, whose unit-test names need `ctest`). 29 of the 30 `G-LR-*` goals pass. `G-REPO-NOREPLY` passes. 270 commits wait for the push, which is asked of the user (D157); `G-DS-RELEASE-PUBLISHED` waits for the release of `v0.3.0` (D190).
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
