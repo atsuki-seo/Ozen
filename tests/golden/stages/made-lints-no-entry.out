@@ -1,0 +1,5 @@
+error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: servings unknown
+warning LIN005 unusedValue made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<prep has washed>"]: unused value
+warning LIN005 unusedValue made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unused value
+result error errors=1 warnings=2 infos=0
+exit 1

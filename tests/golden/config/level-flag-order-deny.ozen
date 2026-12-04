@@ -1,0 +1,14 @@
+// args: check --allow vagueAmount --deny TYP
+recipe onigiri {
+  ingredients {
+    rice: 300 g
+    salt: [any amount]
+  }
+  let seasoned = mix([rice, salt])
+}
+options today {
+  deny: ["vagueAmount"]
+}
+options plain {
+  cooks: 1
+}

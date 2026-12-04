@@ -1,0 +1,4 @@
+warning LIN005 unusedValue make-no-result-value.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
+error TYP015 type make-no-result-value.ozen:7:11-7:23 args=["Value", "Nothing"]: type
+result error errors=1 warnings=1 infos=0
+exit 1
