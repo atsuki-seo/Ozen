@@ -514,7 +514,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-ES-MOVED` | S1402, S1413 | 0 matches in `core/src/sema.c`; 0 files in `stdlib/`; `core/src/estimate.c` has each of the 4 words |
 | `G-ES-PACKAGE` | S1411, S1414, S1427–S1429 | embedded equals the folder; `same: <n> values, 0 differ`, n the lines of `data-at-start.txt`; provenance count equals the recorded one with 0 without source; sources 0 problems; std-check clean; the version printed equals the file |
 | `G-ES-ORACLE` | S1434, S1436, S1437, S1448–S1452 | `oracle: <n> cases, 0 differ`, n at least 36; self-test ends with `0 failed` |
-| `G-ES-UNTIL-SAME` | S1434 against `es-start` | `until-same: <n> same, 0 differ, <w> written-size, <c> changed inputs`, n + w + c the steps of `until-at-start.txt` |
+| `G-ES-UNTIL-SAME` | S1434 against `es-start` | `until-same: <n> same, 0 differ, <w> written-size, <c> changed inputs, <r> record checks`, n + w + c + r the steps of `until-at-start.txt` |
 | `G-ES-DIAG` | S1406, S1442, S1478, S1487–S1489, S1492 | the three lines after `ASM009`; `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY` and `G-TYPE-SEVERITY-TABLE` pass; 9 retired codes; 0 golden outputs with `SCH004` or `TYP022` outside the registry listing; 0 retired names in the severity table |
 | `G-ES-PHRASES` | S1490, S1491, S1494 | each new code and `field-estimates` in both phrase files; the English lines equal the spec; the same arguments in both languages |
 | `G-ES-SCHEMA` | S1445, S1458, S1459, S1460 | `G-API-SCHEMA` and `G-API-SARIF` pass; `const: 3`; `estimates` required; `estimate` an origin |
@@ -554,7 +554,7 @@ scripts/run-golden.sh $OZ tests/golden/estimates | tail -n 1      # golden: <m> 
 
 # G-ES-LAYER (n >= inputs + runs of counts-at-start.txt)
 python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden samples | tail -n 1      # layer: <n> inputs, 0 differ
-python3 -B scripts/check-estimates-layer.py --ozen $OZ --ir-base tests/es/ir-at-start tests/golden samples | tail -n 1
+python3 -B scripts/check-estimates-layer.py --ozen $OZ --ir-base tests/es/ir-at-start tests/golden samples | tail -n 1   # ir-base: <n> same, 0 differ, <c> changed inputs
 scripts/test-check-estimates-layer.sh | tail -n 1                  # ... 0 failed
 
 # G-ES-MOVED (0, 0, then 4)
@@ -577,7 +577,7 @@ python3 -B scripts/es-oracle.py --ozen $OZ estimates | tail -n 1   # oracle: <n>
 scripts/test-es-oracle.sh | tail -n 1
 
 # G-ES-UNTIL-SAME
-python3 -B scripts/check-estimates-layer.py --ozen $OZ --until-base tests/es/until-at-start.txt tests/golden samples | tail -n 1
+python3 -B scripts/check-estimates-layer.py --ozen $OZ --until-base tests/es/until-at-start.txt tests/golden samples | tail -n 1   # until-same: <n> same, 0 differ, <w> written-size, <c> changed inputs, <r> record checks
 
 # G-ES-DIAG
 diff <(sed -n '/^OZNI_DIAG(ASM009,/,$p' core/src/diag_codes.def | tail -n +2) \
@@ -999,6 +999,7 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Goals that fail at `es-start` (10): `G-CORE-DETERMINISM`, `G-PLAT-ANDROID`, `G-PLAT-CI`, `G-PLAT-IOS`, `G-PLAT-WASM`, `G-REND-BROWSER-SAFE` and `G-REPO-TOOLS-CI` (no successful CI run of their jobs covers `9c2ec78`); `G-CORE-FUZZ` (needs the fuzz build); `G-REPO-RELEASE-PUBLISHED` (`v0.3.0` is not published); `G-VOCAB-TESTS` (`Ran = fx + py`: got 122, want 17, as at the end of the restructure).
   - `tests/es/counts-at-start.txt`: 1156 golden inputs, 26 sample runs, 19 estimated steps. `tests/es/ir-at-start/` holds 1182 files; `tests/es/data-at-start.txt` holds 27 values, 16 of which `tools/stdcheck/provenance.py` counts.
   - `until-at-start.txt` was made with a copy of `core/src/sema.c` that reported each estimated range on its step (the copy is not committed). 3 of the 19 steps run with `--record` (`record/origin-argument`, `record/origin-duration`, `record/schedule-estimate`): at `es-start` the record checks use the estimate when the ingredient has heating data, and report `SCH012` only without data or for a vague value or a cue. S1443 makes all of them `SCH012`; its "as today" holds only for the cases of F4. These 3 steps are the differences of the record checks that P1-3 reports (reported to the user on 2026-12-05, before any golden was rewritten).
+- P0-3 (2026-12-05): the goals of §5 are `goal_G_ES_*` in `scripts/goals.sh`. Two outputs that §5 left unnamed are fixed: the second command of `G-ES-LAYER` prints `ir-base: <n> same, 0 differ, <c> changed inputs` (it compares the IR with the estimates on, the times of the `until:` steps without a written time left out, since `G-ES-UNTIL-SAME` compares those), and `G-ES-UNTIL-SAME` counts the steps run with `--record` apart as `<r> record checks` (the 3 steps of P0-2, which S1443 leaves without an estimate). `scripts/check-golden-accounted.py` and its self-test are restored from `4c39109^` with `--reasons FILE` in place of the fixed reasons.
 
 ---
 

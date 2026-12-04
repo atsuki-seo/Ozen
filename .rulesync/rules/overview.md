@@ -25,7 +25,7 @@ cursor:
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. Every plan below has ended, and none of their goals is left in `scripts/goals.sh`.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. Every plan below but the last has ended, and none of their goals is left in `scripts/goals.sh`; the last one is being carried out.
 
 - `plans/ozen-roadmap.md`: the implementation plan; its goals are the `G-*` goals of its §5, and its range starts at the tag `plan-start`.
 - `plans/ozen-syntax-refresh.md`: the syntax refresh, the test rewrite and the prototype removal; goals `G-RF-*`, from the tag `refresh-start`. The roadmap goals it lists in its §5 remain prerequisites.
@@ -35,6 +35,7 @@ Each plan names its goals in its §5; the commands in the §5 code blocks are au
 - `plans/ozen-dev-setup.md`: agent rules, the development setup, English documents, the reference and releases; goals `G-DS-*`, from the tag `ds-start`.
 - `plans/ozen-record-checks.md`: using Ozen as a checkable record (unstated and supplied values, sources, positions and the record checks); goals `G-RC-*`, from the tag `rc-start`.
 - `plans/ozen-language-restructure.md`: restructuring the language (removed syntax, the definition stage, general rules for arguments, composites and effects, menus and people, one path for the outputs); goals `G-LR-*`, from the tag `lr-start`.
+- `plans/ozen-estimates-split.md`: moving the approximate models out of the language (the estimates stage and its package, the estimate of `until:`, the order of adding and liquid composites); goals `G-ES-*`, from the tag `es-start`.
 
 ## Publishing
 

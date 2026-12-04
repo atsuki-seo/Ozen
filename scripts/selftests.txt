@@ -54,5 +54,6 @@ scripts/check-lang-items.py scripts/test-check-lang-items.sh
 scripts/check-annotations.sh scripts/test-check-annotations.sh
 scripts/check-ir-invariant.py scripts/test-check-ir-invariant.sh
 scripts/check-format-same.py scripts/test-check-format-same.sh
+scripts/check-golden-accounted.py scripts/test-check-golden-accounted.sh
 .githooks/pre-commit scripts/test-pre-commit.sh
 .githooks/pre-push scripts/test-pre-push.sh

@@ -871,6 +871,226 @@ goal_G_BUNDLE_STABLE() {
     "$(scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name 2>&1 | tail -n 1)"
 }
 
+ES=es-start..HEAD
+PLAN_ES=plans/ozen-estimates-split.md
+
+es_count() { grep -vcE '^[[:space:]]*(#|$)' "$1" 2>/dev/null; }
+
+goal_G_ES_DECISIONS() {
+  want_eq "decided" 23 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $PLAN_ES)"
+  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $PLAN_ES)"
+  want_eq "decision lines" 23 "$(grep -c '^- \*\*Decision:' $PLAN_ES)"
+}
+
+goal_G_ES_COVERAGE() {
+  want_eq "S items without a row" "" \
+    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $PLAN_ES | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
+            <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_ES | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u) 2>&1)"
+  want_eq "hand-over items without a reason" 0 \
+    "$(sed -n '/^## 8\./,/^## 9\./p' $PLAN_ES | grep '^- ' | grep -vc 'Reason a command cannot decide:')"
+}
+
+goal_G_ES_PLAN_TESTS() {
+  local out
+  want_re "plan-tests" '^plan-tests: [1-9][0-9]* names, 0 missing$' "$(scripts/check-plan-tests.sh $PLAN_ES 2>/dev/null | tail -n 1)"
+  out=$(scripts/check-plan-tests.sh --mutations $PLAN_ES 2>/dev/null | tail -n 1)
+  want_re "mutations" '^mutations: [1-9][0-9]* rows, [0-9]+ recorded$' "$out"
+  want_eq "mutations recorded = rows" "$(last_num "$out" 1)" "$(last_num "$out" 2)"
+}
+
+goal_G_ES_GOLDEN() {
+  local n out
+  n=$(sed -n '/^### 5\.2/,/^### 5\.3/p' $PLAN_ES | grep -c '^| `cgolden/estimates/')
+  out=$(scripts/run-golden.sh $OZ tests/golden/estimates 2>&1 | tail -n 1)
+  want_re "golden" '^golden: [0-9]+ passed, 0 failed, 0 timed out$' "$out"
+  want_eq "goldens >= names in 5.2 ($n)" 1 "$([ "$(last_num "$out" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
+}
+
+goal_G_ES_LAYER() {
+  local out least
+  least=$(($(sed -nE 's/^golden inputs: ([0-9]+)$/\1/p' tests/es/counts-at-start.txt) + $(sed -nE 's/^sample runs: ([0-9]+)$/\1/p' tests/es/counts-at-start.txt)))
+  out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "layer" '^layer: [0-9]+ inputs, 0 differ$' "$out"
+  want_eq "inputs >= golden inputs and sample runs at es-start ($least)" 1 "$([ "$(last_num "$out" 1)" -ge "$least" ] 2>/dev/null && echo 1)"
+  want_re "ir-base" '^ir-base: [0-9]+ same, 0 differ, [0-9]+ changed inputs$' \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ --ir-base tests/es/ir-at-start tests/golden samples 2>/dev/null | tail -n 1)"
+  want_re "self-test" ' 0 failed$' "$(scripts/test-check-estimates-layer.sh 2>&1 | tail -n 1)"
+}
+
+goal_G_ES_MOVED() {
+  want_eq "model words in sema.c" 0 "$(grep -cwE 'heating|hardness|Hardness|nominalCutSize' core/src/sema.c)"
+  want_eq "model data in stdlib/" 0 "$(git grep -lE '^\s*(heating \{|hardness:)|enum Hardness|nominalCutSize' -- stdlib | wc -l)"
+  want_eq "model words in estimate.c" 4 \
+    "$(for w in heating hardness Hardness nominalCutSize; do grep -qw "$w" core/src/estimate.c 2>/dev/null && echo "$w"; done | wc -l)"
+}
+
+goal_G_ES_PACKAGE() {
+  local n p
+  want_ok "embedded estimates = estimates/" cmp <($OZ debug embedded-estimates 2>/dev/null) <(scripts/concat-std.sh estimates 2>/dev/null)
+  n=$(es_count tests/es/data-at-start.txt)
+  want_eq "data" "same: $n values, 0 differ" \
+    "$(python3 -B scripts/check-estimates-data.py --base tests/es/data-at-start.txt estimates 2>/dev/null | tail -n 1)"
+  $OZ debug definitions > build/es-definitions.json 2>/dev/null
+  p=$(sed -nE 's/.*counted ([0-9]+) of them.*/\1/p' tests/es/data-at-start.txt)
+  want_eq "provenance" "provenance: $p values, 0 without source" \
+    "$(python3 -B tools/stdcheck/provenance.py --module estimates build/es-definitions.json 2>/dev/null | tail -n 1)"
+  want_re "sources" '^sources: .*0 missing fields, 0 quote mismatches, 0 provisional without search' \
+    "$(python3 -B tools/stdcheck/sources.py --module estimates build/es-definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
+  want_eq "std-check" "result ok errors=0 warnings=0 infos=0" "$($OZ debug std-check 2>&1 | tail -n 1)"
+  want_eq "version printed = estimates/package.ozen" "" \
+    "$(diff <(sed -nE 's/^ *version: *"([^"]+)".*/\1/p' estimates/package.ozen 2>/dev/null) \
+            <($OZ check --format json tests/golden/estimates/json-unused.ozen 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["estimates"]["version"])' 2>/dev/null) 2>&1)"
+}
+
+goal_G_ES_ORACLE() {
+  local out
+  out=$(python3 -B scripts/es-oracle.py --ozen $OZ estimates 2>/dev/null | tail -n 1)
+  want_re "oracle" '^oracle: [0-9]+ cases, 0 differ$' "$out"
+  want_eq "cases >= 36" 1 "$([ "$(last_num "$out" 1)" -ge 36 ] 2>/dev/null && echo 1)"
+  want_re "self-test" ' 0 failed$' "$(scripts/test-es-oracle.sh 2>&1 | tail -n 1)"
+}
+
+goal_G_ES_UNTIL_SAME() {
+  local out
+  out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ --until-base tests/es/until-at-start.txt tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "until-same" '^until-same: [0-9]+ same, 0 differ, [0-9]+ written-size, [0-9]+ changed inputs, [0-9]+ record checks$' "$out"
+  want_eq "steps of until-at-start.txt" "$(es_count tests/es/until-at-start.txt)" \
+    "$(($(last_num "$out" 1) + $(last_num "$out" 3) + $(last_num "$out" 4) + $(last_num "$out" 5)))"
+}
+
+goal_G_ES_DIAG() {
+  want_eq "lines after ASM009" "" \
+    "$(diff <(sed -n '/^OZNI_DIAG(ASM009,/,$p' core/src/diag_codes.def | tail -n +2) \
+            <(printf '%s\n' 'OZNI_DIAG(ASM010, ASM, estimatedDuration, INFO)' 'OZNI_DIAG(EST001, EST, unevenAddition, WARNING)' 'OZNI_DIAG(EST002, EST, liquidOnDryVessel, WARNING)') 2>&1)"
+  want_eq "EST codes that are errors" 0 "$(grep -E '^OZNI_DIAG\([A-Z0-9]+, EST,' core/src/diag_codes.def | grep -cvE ', (WARNING|INFO)\)$')"
+  want_ok "registry goals" scripts/goals.sh G-CORE-DIAG-APPEND G-CORE-DIAG-REGISTRY G-TYPE-SEVERITY-TABLE
+  want_eq "retired codes" 9 "$(es_count core/tests/diag-retired.txt)"
+  want_eq "golden outputs with SCH004 or TYP022" 0 \
+    "$(git grep -lE '\b(SCH004|TYP022)\b' -- 'tests/golden/*.out' | grep -v '^tests/golden/api/local-not-listed.out$' | wc -l)"
+  want_eq "retired names in the severity table" 0 "$(grep -cE 'untilTime|softBeforeHard' core/tests/severity-examples.txt)"
+}
+
+goal_G_ES_PHRASES() {
+  local k
+  want_eq "en" 4 "$(grep -cE '^(diag-(estimated-duration|uneven-addition|liquid-on-dry-vessel)|field-estimates) =' phrases/en.ftl)"
+  want_eq "ja" 4 "$(grep -cE '^(diag-(estimated-duration|uneven-addition|liquid-on-dry-vessel)|field-estimates) =' phrases/ja.ftl)"
+  want_eq "English lines" "" "$(diff <(grep -E '^diag-(estimated-duration|uneven-addition|liquid-on-dry-vessel) =' phrases/en.ftl) tests/es/phrases-en.txt 2>&1)"
+  want_eq "arguments differ between the languages" 0 \
+    "$(for k in estimated-duration uneven-addition liquid-on-dry-vessel; do
+         diff <(grep "^diag-$k =" phrases/en.ftl | grep -oE '\$arg[0-9]+' | sort -u) \
+              <(grep "^diag-$k =" phrases/ja.ftl | grep -oE '\$arg[0-9]+' | sort -u) >/dev/null || echo "$k"
+       done | wc -l)"
+}
+
+goal_G_ES_SCHEMA() {
+  want_ok "schema goals" scripts/goals.sh G-API-SCHEMA G-API-SARIF
+  want_eq "schema version and required estimates" "3 True" \
+    "$(python3 -c 'import json; s=json.load(open("schemas/result.schema.json")); print(s["properties"]["schemaVersion"]["const"], "estimates" in s["required"])' 2>&1)"
+  want_ge1 "origin estimate" "$(grep -c '"estimate"' schemas/result.schema.json)"
+}
+
+goal_G_ES_FORMATS() {
+  want_ok "format goals" scripts/goals.sh G-API-FORMATS G-API-IR-INVARIANT
+}
+
+goal_G_ES_TOOLS() {
+  local f
+  want_eq "tools that name --estimates" 7 \
+    "$(for f in scripts/run-golden.sh scripts/check-format-same.py scripts/check-ir-invariant.py tests/props/irprops.py \
+                scripts/test-run-golden.sh scripts/test-check-format-same.sh scripts/test-check-ir-invariant.sh; do
+         grep -qF -- '--estimates' "$f" && echo "$f"; done | wc -l)"
+  want_ok "self-tests" scripts/goals.sh G-REPO-SELFTESTS
+}
+
+goal_G_ES_CLI() {
+  want_eq "cli tests of 5.2" "$(sed -n '/^### 5\.2/,/^### 5\.3/p' $PLAN_ES | grep -c '^| `cli/es-')" "$(ls tests/cli/es-*.sh 2>/dev/null | wc -l)"
+  want_ok "cli tests" scripts/goals.sh G-CLI-TESTS
+}
+
+goal_G_ES_API() {
+  want_eq "unit test" 1 "$(grep -cx 'OZN_TEST(api_estimates_off)' core/tests/unit/tests.def)"
+  want_ok "unit tests" scripts/goals.sh G-CORE-UNIT
+  want_eq "bindings inputs" 2 "$(grep -cxE 'tests/golden/estimates/(until-estimated|options-off)\.ozen' bindings/inputs.txt)"
+}
+
+goal_G_ES_REND() {
+  local c
+  want_ok "renderer goals" scripts/goals.sh G-REND-TESTS G-REND-PHRASES-RENDER
+  want_eq "codes in names.mjs" 3 "$(for c in ASM010 EST001 EST002; do grep -qw "$c" renderers/lib/names.mjs && echo "$c"; done | wc -l)"
+  want_eq "untilTime in names.mjs" 0 "$(grep -cw 'untilTime' renderers/lib/names.mjs)"
+}
+
+goal_G_ES_ACCOUNTED() {
+  local out
+  out=$(python3 -B scripts/check-golden-accounted.py --base es-start --list tests/es/changed-outputs.txt --reasons tests/es/reasons.txt tests/golden 2>/dev/null | tail -n 1)
+  want_re "accounted" '^accounted: [0-9]+ changed outputs, [0-9]+ listed$' "$out"
+  want_eq "changed outputs listed" "$(last_num "$out" 1)" "$(last_num "$out" 2)"
+  want_eq "changed test files not listed" 0 \
+    "$(git diff --name-only --diff-filter=M es-start -- tests/cli core/tests tests/props renderers/test | grep -vxFf <(cut -f1 tests/es/changed-tests.txt) | wc -l)"
+  want_eq "reasons outside the list" 0 "$(cut -f2 tests/es/changed-tests.txt | grep -vxFf tests/es/reasons.txt | wc -l)"
+  want_re "self-test" ' 0 failed$' "$(scripts/test-check-golden-accounted.sh 2>&1 | tail -n 1)"
+}
+
+goal_G_ES_SAMPLES() {
+  want_ok "sample goal" scripts/goals.sh G-SAMPLE-CHECK
+  want_eq "removed expectation lines not listed" 0 \
+    "$(test -f tests/es/changed-expect.txt && git diff es-start -- 'samples/*/expect.yaml' | grep -E '^-[^-]' | sed 's/^-//' | grep -vxFf tests/es/changed-expect.txt | wc -l)"
+  want_eq "EST002 in the samples' expectations" 0 "$(git grep -l 'EST002' -- 'samples/*/expect.yaml' | wc -l)"
+}
+
+goal_G_ES_FIELDS() {
+  want_eq "new fields" 3 "$($OZ debug fields 2>/dev/null | grep -cxE 'ingredient estimates Section|ingredient\.estimates (heating Section|hardness Hardness)')"
+  want_eq "heating fields" 4 "$($OZ debug fields 2>/dev/null | grep -cE '^ingredient\.heating (heatUp|at|soften|direct) ')"
+  want_eq "props fields gone" 0 "$($OZ debug fields 2>/dev/null | grep -cE '^ingredient\.props (heating|hardness) ')"
+  want_eq "field count in lr-debug-fields.sh" 1 "$(grep -c '64 "number of fields"' tests/cli/lr-debug-fields.sh)"
+}
+
+goal_G_ES_LANG_ITEMS() {
+  want_ok "lang items" scripts/goals.sh G-CORE-LANG-ITEMS
+  want_ge1 "check-lang-items reads estimates/" "$(sed -n '/^goal_G_CORE_LANG_ITEMS()/,/^}/p' scripts/goals.sh | grep -c 'estimates')"
+}
+
+goal_G_ES_DOCS() {
+  local w f
+  want_ok "documentation goals" scripts/goals.sh G-DOCS-REFERENCE G-DOCS-EXAMPLES G-DOCS-STRUCTURE G-DOCS-ENGLISH G-DOCS-LINKS G-REPO-SPDX G-REPO-README-LICENSE
+  want_eq "words of the estimates reference" 11 \
+    "$(for w in ASM010 EST001 EST002 '--estimates' 'estimates:' 'extend ingredient' heatUp hardness nominalCutSize liquid 'one step below'; do
+         grep -qF -- "$w" reference/estimates.md 2>/dev/null && echo "$w"; done | wc -l)"
+  want_eq "old forms in examples" 0 \
+    "$(awk 'FNR==1{b=0} /^```/{if(b){if(t ~ /heating \{|hardness:|heating\(/ && t !~ /estimates \{/) n++; b=0} else {b=1; t=""}; next} b{t=t $0 "\n"} END{print n+0}' reference/language.md docs/concept.md)"
+  want_eq "names in Removed syntax" 3 \
+    "$(sed -n '/^## Removed syntax/,/^## [^R]/p' reference/language.md | grep -oE 'props\.heating|props\.hardness|heating\(\)' | sort -u | wc -l)"
+  want_eq "retired codes in the documents" 0 "$(cat docs/concept.md docs/record-requirements.md | grep -cwE 'TYP022|SCH004')"
+  want_eq "links to the estimates reference" 2 \
+    "$(for f in docs/concept.md docs/record-requirements.md; do grep -qF 'reference/estimates.md' "$f" && echo "$f"; done | wc -l)"
+  want_eq "schemaVersion 2 in the concept" 0 "$(grep -cE 'schemaVersion[^0-9]{0,4}2\b' docs/concept.md)"
+  want_ge1 "version in estimates/README.md" "$(grep -cF 'version' estimates/README.md 2>/dev/null)"
+  want_eq "license row" 1 "$(grep -E '^\|.*`stdlib/`' README.md | grep -cF '`estimates/`')"
+  want_eq "DOCS" 1 "$(sed -nE 's/^DOCS="(.*)"/\1/p' scripts/goals.sh | tr ' ' '\n' | grep -cx 'estimates/README.md')"
+}
+
+goal_G_ES_SCOPE() {
+  want_eq "files outside the scope" 0 "$(git diff --name-only $ES | grep -vEf <(sed -E 's/^/^/' scripts/es-scope.txt) | wc -l)"
+  want_eq "scope lines outside 4.13" 0 \
+    "$(grep -vE '^(core/|cli/|stdlib/|estimates/|phrases/|schemas/|renderers/(lib|test)/|bindings/inputs\.txt|tools/(refgen|stdcheck)/|spec/sources/search-log\.yaml|reference/|docs/(concept|record-requirements)\.md|README\.md|CONTRIBUTING\.md|tests/|samples/|scripts/|ci/goals\.txt|\.rulesync/rules/overview\.md|CLAUDE\.md|AGENTS\.md|\.cursor/rules/overview\.mdc|\.github/copilot-instructions\.md|plans/ozen-estimates-split\.md)' scripts/es-scope.txt | wc -l)"
+}
+
+goal_G_ES_VERSION() {
+  want_eq "VERSION as at es-start" "" "$(diff <(git show es-start:VERSION) VERSION 2>&1)"
+  want_ok "version goal" scripts/goals.sh G-REPO-VERSION
+}
+
+goal_G_ES_SELFTESTS() {
+  want_eq "checkers of this plan" 4 \
+    "$(grep -cE 'test-check-estimates-layer|test-es-oracle|test-check-estimates-data|test-check-golden-accounted' scripts/selftests.txt)"
+  want_ok "self-tests" scripts/goals.sh G-REPO-SELFTESTS
+}
+
+goal_G_ES_AUDIT() {
+  want_ge1 "audit records" "$(sed -n '/^## 9\./,/^## 10\./p' $PLAN_ES | grep -c '^- Coverage audit:')"
+}
+
+
 not_yet() { fail "$1: script added in $2"; }
 
 rd_sec() { awk -v h="## $1" '/^```/{f=!f} !f&&$0==h{s=1;next} s&&!f&&/^## /{exit} s' README.md; }
