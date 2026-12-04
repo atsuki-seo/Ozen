@@ -1,0 +1,26 @@
+// args: check --entry lunch --options today
+recipe eggRice -> Mixture {
+  ingredients {
+    egg: 1 pcs
+    rice: CookedRice 150 g
+  }
+  let scrambled = egg |> crack |> beat |> fry(2 min)
+  let bowl = mix([scrambled, rice])
+}
+recipe tomatoRice -> Mixture {
+  ingredients {
+    tomato: 1 pcs
+    rice: CookedRice 150 g
+  }
+  let diced = cut(tomato, style: dice)
+  let bowl = mix([diced, rice])
+}
+menu lunch(people: 2) {
+  let bowl = choose perPerson from { make eggRice, make tomatoRice }
+  serve main {
+    plate perPerson on Donburi { bowl }
+  }
+}
+options today {
+  diners: [Diner { picks: [eggRice] }, Diner { picks: [tomatoRice], allergies: [egg] }]
+}
