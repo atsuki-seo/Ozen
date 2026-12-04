@@ -1158,7 +1158,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1239 | No-effect condition | `cgolden/removed/reserved-words` (the seven words as names; `requires:` as a field) | free the words | P1-2 |
 | S1240 | Data completeness | `G-LR-GRAMMAR` | leave `macro` in `rules.def` | P1-2, P1-3 |
 | S1241 | Fixed premise | `cgolden/control/if-else`, `cgolden/control/repeat-count` | reject `else if` | P5-1 |
-| S1242 | Fixed premise | the existing `cgolden/decl/local`, `cgolden/modules/import-forms`, `cgolden/actions/extend-order`, `cgolden/actions/composite-expand` (`G-CORE-GOLDEN`) | remove `extend` | P1-8 |
+| S1242 | Fixed premise | the existing `cgolden/decl/local`, `cgolden/modules/import-forms`, `cgolden/actions/extend-order`, `cgolden/actions/composite-expand` (`G-CORE-GOLDEN`), `cgolden/actiondef/extend-undefined` (P7-3) | remove `extend` | P1-8 |
 | S1243 | Normal | `cgolden/actiondef/food-param`, `cgolden/actiondef/ingredient-param` | accept only `Food` | P1-4 |
 | S1244 | No-effect condition | `cgolden/actiondef/no-typevar` | keep the one-letter rule | P1-4 |
 | S1245 | Normal | `cgolden/actiondef/out-param` | apply the effects to the first argument | P1-4 |
@@ -1173,7 +1173,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1252 | Normal | `cgolden/actiondef/takes-range`, `cgolden/actiondef/takes-parameter`, `cgolden/actiondef/takes-call` | read only literal ranges | P1-5 |
 | S1252 | Time and order | `cgolden/actiondef/takes-variant` (each variant its own time, seen in `debug schedule`) | use the first variant's time for all | P1-5 |
 | S1253 | No-effect condition | `cgolden/silent/takes-undefined` | check at the call only | P1-5 |
-| S1254 | No-effect condition | `cgolden/silent/duration-name`, `cgolden/actiondef/takes-missing-variant` | default to 0 s | P1-5 |
+| S1254 | No-effect condition | `cgolden/silent/duration-name`, `cgolden/actiondef/takes-missing-variant`, `cgolden/defs/fields-false` (P7-3) | default to 0 s | P1-5 |
 | S1254 | Boundary | `cgolden/actiondef/takes-not-needed` (`combine: true`, `steps`, `clean`, `wipe`) | ask every action for `takes` | P1-5 |
 | S1255 | No-effect condition | `cgolden/actiondef/time-name` | keep reading a parameter named `time` | P1-5 |
 | S1256 | Normal | the existing `cgolden/until/*` (`G-CORE-GOLDEN`), `cgolden/actiondef/takes-until` | give 0 s when the argument is left out | P1-5 |
@@ -1190,7 +1190,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1258 | Normal | `cgolden/silent/leaves-undefined`, `cgolden/silent/takes-undefined`, `cgolden/silent/rule-unknown`, `cgolden/silent/check-undefined` | leave field expressions unresolved | P2-2 |
 | S1259 | No-effect condition | `cgolden/defs/unused-definition` | check a definition when it is called | P2-2 |
 | S1260 | No-effect condition | `cgolden/silent/local-unchecked`, `cgolden/defs/local-same` | skip the wrapped declaration | P2-2 |
-| S1261 | Data completeness | `cgolden/defs/kind-*` (20 files, one for each row, each with a wrong kind and, where a row allows several, each allowed kind) | match a parent by its text | P2-3 |
+| S1261 | Data completeness | `cgolden/defs/kind-*` (20 files, one for each row, each with a wrong kind and, where a row allows several, each allowed kind), `cgolden/defs/uses-args-inherited` (P7-3) | match a parent by its text | P2-3 |
 | S1261 | Normal | `cgolden/silent/parent-kind`, `cgolden/silent/uses-kind`, `cgolden/silent/ingredient-type-kind`, `cgolden/silent/plate-on-kind`, `cgolden/silent/unit-dim` | match a parent by its text | P2-3 |
 | S1262 | Data completeness | `G-LR-GRAMMAR` (the declaration rules of the grammar equal the list) | keep `tool` | P1-3 |
 | S1263 | Normal | `cgolden/defs/hands-builtin` (no `resource` in `std`; `uses hands` works) | look `hands` up as a definition | P1-3 |
@@ -1218,7 +1218,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1277 | No-effect condition | `cgolden/silent/levels-unknown`, `cli/lr-levels-unknown-flag` | accept any three capital letters | P2-5 |
 | S1278 | Fixed premise | `G-LR-LANG-ITEMS` | add `str_is(name, "Hazard")` in `sema.c` | P2-1 |
 | S1279 | Data completeness | `G-LR-LANG-ITEMS` | remove `Assembly` from `stdlib/` | P2-1 |
-| S1280 | No-effect condition | `cgolden/silent/std-replaced`, `cgolden/langitems/reserved-each-kind` | keep the info `NAM006` | P2-1 |
+| S1280 | No-effect condition | `cgolden/silent/std-replaced`, `cgolden/langitems/reserved-each-kind`, `cgolden/config/kitchen-reserved-name` (P7-3) | keep the info `NAM006` | P2-1 |
 | S1280 | Boundary | `cgolden/langitems/non-definition-names` (a `let`, a parameter and a kitchen entry named `plate`; `extend action plate`: no `NAM024`) | reserve the word everywhere | P2-1 |
 | S1280 | Boundary | `cgolden/langitems/other-name-override` (a name of `std` that is not in the table can still be overridden, with `NAM006`) | reserve every name of `std` | P2-1 |
 | S1281 | Normal | `G-LR-LANG-ITEMS` (the row `Assembly` is declared), `cgolden/composite/assembly-type` | leave `Assembly` undeclared | P2-1, P3-4 |
@@ -1243,7 +1243,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1297 | Fixed premise | `G-LR-STD-SAME` (the declared axes of `Mixture` and `Assembly` are empty) | keep `axes: doneness, prep` | P3-2 |
 | S1298 | Normal | `cgolden/composite/requirement-leaves` | read the mixture's own axes | P3-2 |
 | S1299 | Normal | `cgolden/silent/mixture-shell`, `cgolden/composite/bound-equals-list` (four requirements, each in both forms, the same output) | read the mixture's own axes for a bound value | P3-2 |
-| S1300 | Boundary | `cgolden/composite/leaf-without-axis` | let a missing axis satisfy `:` | P3-2 |
+| S1300 | Boundary | `cgolden/composite/leaf-without-axis`, `cgolden/composite/leaf-without-axis-below` (P7-3) | let a missing axis satisfy `:` | P3-2 |
 | S1301 | Data completeness | `cgolden/composite/traits` (a requirement `Food<Meat>` on two meats and on meat with a vegetable; `whip([cream, sugar])`; the safety, liquid and allergen checks on a composite with one such leaf) | test a required trait on any leaf | P3-2 |
 | S1302 | Fixed premise | `cgolden/composite/contains-leaves` (one leaf of the type that fails, among two) | match `contains` against one leaf | P3-2 |
 | S1303 | Normal | `cgolden/silent/mixture-effects`, `cgolden/composite/effect-each-axis` (`browning`, `shape`, `prep`) | raise `doneness` only | P3-2 |
@@ -1256,11 +1256,11 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1308 | Time and order | `cgolden/composite/assembly-order` (the leaves in the order written) | sort the leaves | P3-4 |
 | S1309 | No-effect condition | `cgolden/silent/assemble-raw` | skip the check for `Assembly` | P3-4 |
 | S1310 | Normal | `cgolden/composite/convert-state` | keep the input's state | P3-4 |
-| S1311 | Side effects | `cgolden/silent/convert-allergen` | start with no allergens | P3-4 |
+| S1311 | Side effects | `cgolden/silent/convert-allergen`, `cgolden/composite/convert-allergens-each` (P7-3) | start with no allergens | P3-4 |
 | S1312 | Side effects | `cgolden/silent/convert-hazard` | start without `Hazard` | P3-4 |
 | S1312 | Boundary | `cgolden/composite/convert-cooked` (rice cooked from soaked rice and served: no `SAF001`) | mark every conversion `Hazard` | P3-4 |
 | S1313 | Boundary | `cgolden/silent/part-over`, `cgolden/composite/part-exact` (parts that add to the whole: no diagnostic) | keep two counts | P3-4 |
-| S1314 | No-effect condition | `cgolden/silent/result-typo` | make a new name | P3-5 |
+| S1314 | No-effect condition | `cgolden/silent/result-typo`, `cgolden/result/alias-type`, `cgolden/result/declaration-kind` (P7-3) | make a new name | P3-5 |
 | S1315 | Normal | `cgolden/result/no-dish-type` (`debug ir` of a menu shows the body's type) | rename the result | P3-5 |
 | S1316 | Normal | `cgolden/result/label-ir`, `cgolden/result/label-json` | leave the label out | P3-5 |
 | S1389 | Normal | `cgolden/result/label-kept` (a made dish warmed and plated keeps its label; combined with another it has none) | drop the label at the first action | P3-5 |
@@ -1268,7 +1268,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1317 | Real path | `cgolden/result/checked-in-make` | check the standalone evaluation only | P3-5 |
 | S1318 | Boundary | `cgolden/silent/result-tuple`, `cgolden/result/shape` (the three shapes) | compare the first value only | P3-5 |
 | S1319 | Normal | `cgolden/result/label-distinct` (two `-> Mixture` recipes in a `choose`, no `SAF004` for the diner who picked the other) | match picks by type | P4-2 |
-| S1320 | Normal | `cgolden/config/options-decl`, `cgolden/config/options-bad-field`, `cgolden/config/options-bad-value` | skip the type check | P1-6 |
+| S1320 | Normal | `cgolden/config/options-decl`, `cgolden/config/options-bad-field`, `cgolden/config/options-bad-value`, `cgolden/config/options-sort-scalars`, `cgolden/config/options-sort-names`, `cgolden/config/options-sort-lists`, `cgolden/config/options-sort-diner-items`, `cgolden/config/options-kitchen-same-name` (P7-3) | skip the type check | P1-6 |
 | S1320 | Platform path | `cli/lr-config-options` (through `--options`, text and JSON) | read the block in the CLI | P1-6 |
 | S1321 | No-effect condition | `cgolden/silent/kitchen-section` | read any section | P2-6 |
 | S1322 | No-effect condition | `cgolden/silent/kitchen-entry` | drop an entry that is not a kind | P2-6 |
@@ -1279,7 +1279,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1326 | No-effect condition | `cli/lr-config-options` (two blocks in one file) | merge every block | P4-1 |
 | S1327 | Boundary | `cgolden/silent/level-diners`, `cgolden/config/level` (no options, an empty block, a flag, a kitchen) | ask for `servings` or `cooks` | P4-1 |
 | S1328 | No-effect condition | `cgolden/config/options-no-bind` (a recipe parameter named `cooks` keeps its default) | bind every same-named parameter | P4-1 |
-| S1329 | Time and order | `cgolden/config/severity-order` (the four sources set against each other in pairs), `cli/lr-config-flags` | let the block win over the flag | P4-1 |
+| S1329 | Time and order | `cgolden/config/severity-order` (the four sources set against each other in pairs), `cli/lr-config-flags`, `cgolden/config/severity-saf-block` (P7-3) | let the block win over the flag | P4-1 |
 | S1330 | No-effect condition | `cgolden/config/severity-conflict` | let `deny` win | P4-1 |
 | S1331 | Normal | `cgolden/people/count-menu`, `cgolden/people/count-recipe`, `cgolden/people/count-option` | read the options' list | P4-1 |
 | S1332 | Normal | `cgolden/people/make-default` | use the recipe's default | P4-1 |
@@ -1297,7 +1297,7 @@ Aspects: Normal, Boundary, No-effect condition, Side effects, Time and order, Pe
 | S1341 | Real path | `rtest/lr-choice-text` (the schedule text plates both alternatives) | drop the choice in the renderer | P6-1 |
 | S1342 | Boundary | `cgolden/silent/vessels-with-diners`, `cgolden/people/plate-count` | fall back to 1 | P4-3 |
 | S1343 | No-effect condition | `cgolden/silent/allergy-plain`, `cgolden/silent/convert-allergen`, `cgolden/people/allergy-shared`, `cgolden/people/allergy-choice` (the diner who picked the other alternative: no `SAF004`) | check the alternatives of a `choose` only | P4-3 |
-| S1344 | No-effect condition | `cgolden/people/diner-type` (`people:`, `avoids:`, `Person`) | keep `avoids` | P4-3 |
+| S1344 | No-effect condition | `cgolden/people/diner-type` (`people:`, `avoids:`, `Person`), `cgolden/people/diner-allergies-not-list`, `cgolden/people/diner-picks-sorts` (P7-3) | keep `avoids` | P4-3 |
 | S1345 | No-effect condition | `cgolden/silent/menu-no-serve` | say nothing | P4-3 |
 | S1346 | No-effect condition | `cgolden/silent/plate-no-vessel`, `cgolden/people/plate-default-vessel` (a dish with `@vessel`: no diagnostic) | plate without a vessel | P4-3 |
 | S1347 | No-effect condition | `cgolden/silent/if-enum`, the existing `cgolden/eval/runtime-value-in-if` | drop both branches | P5-1 |
@@ -1355,6 +1355,19 @@ Findings of the independent audit that were not taken, with reasons:
 The audit of the written plan (2026-12-03) had 33 findings. 32 were taken in full: new items S1382–S1401, four more rows in §4.18, the tables of §4.15 completed, the order of tasks and the pass conditions of §5.1 corrected, and the new decision D192.
 
 - `G-CORE-DETERMINISM` runs neither here nor in CI, so the row of S1381 should name a goal that runs — taken in part: the row now names `G-PLAT-CI`, which compares the digests of the outputs across four platforms on every push. Running `G-CORE-DETERMINISM` itself needs the four build configurations, which this machine cannot build (D191); adding a CI job for it is left to the user (§8).
+
+
+The coverage audit of P7-3 (2026-12-04) had 23 findings; 13 were taken (the tests are named in the rows above with "(P7-3)", and the phrase of `NAM022` changed). These were not taken:
+
+- S1238: after `SYN018`, a semantic error later in the file (`NAM023`, `NAM001`) is not reported in the same run — not taken: S1238 is about the parser's recovery, and its second error is a parse error, as the `removed/recover-*` goldens show; the semantic stages run only on a file that parses, as at `lr-start`. A writer of a 0.2.0 file sees the syntax to change first and the rest on the next run (reported to the user).
+- S1395: the row should name the unit test `std_check_other_std` — not taken: unit tests are listed with `ctest`, which needs `cmake`, so a `cunit/` name in the plan would keep `G-LR-PLAN-NAMES` from passing on a machine without it; §9 (P2-6) names the test.
+- S1281: nothing checks that `Assembly` is `structural` — not taken: the core reads `structural` nowhere, so a check would pin a field without effect (§9, P6-2).
+- P2-2: `ozen bundle` of a qualified `make` (the fixed segfault) has no test — not taken: `G-LR-FORMATS` runs `bundle` for every entry of the samples, none of which has a qualified `make`; a case belongs with the tests of `bundle` (reported to the user).
+- P1-5: a second `takes` line in one action is silently ignored — not taken: no item of §4 gives it a rule, and a new diagnostic is the user's decision (reported).
+- P2-4: `refuse: 0.2` read as dimensionless, and `abstract: false` — not taken: recorded in §9 as choices of P2-4; `combine: false` is pinned (`defs/fields-false`).
+- P2-5, P3-1: the behaviors that §9 records as not pinned by a golden stay so, with the reasons written there.
+- §8: an old and a new example for each of the 14 rows of the removed syntax — not taken: two rows cannot show the old form in the reference without failing `G-LR-NO-OLD-FORMS`; the reading stays a check of the user.
+- §8: diagnostics of the `lr-start` files on unchanged lines, and the goals that run nowhere — not taken: the first is a heuristic (a changed `std` definition rightly reports on an unchanged line), and the facts of the second are in §3.8; both stay with the user.
 
 ---
 
@@ -2029,6 +2042,12 @@ Decisions that wait for the user (not checks of this plan's work):
 | S418 | roadmap | S1237, S1243: `where` is `SYN018`; a food parameter names its trait as `Food<Trait>` |
 | S1080 | record checks | S1270: an unknown annotation is `NAM022` whether the record checks are on or off; `REC` diagnostics stay limited to the record checks |
 
+- Coverage audit: 23 findings, 13 taken (P7-3, 2026-12-04). An independent agent read §1, §4, §8, §5.3, §9 and the tests, and ran inputs on the compiler. Taken: the sorts of the values of an `options` block and of a `Diner` (S1320, S1344); a result type that names an alias or another kind of declaration (S1314); `extend action` on an undefined action; the text of `NAM022` (S1270); and seven goldens that pin what holds already (S1329, S1311, S1300, S1280 and the choices of P2-3, P2-4 and P1-6). The others are at the end of §5.3 with their reasons. Each item of §8 was read again; none became decidable by a command.
+- P7-3 changes (2026-12-04): an agent wrote the failing goldens first (`0a04515`, `22269f1`, `db6c004`) and then the core (`3194c19`, `b36345d`, `ee00c16`, `2ecf1cd`), and the outputs of `config/typed-options-cooks-zero` and `typed-options-servings` changed in a commit of their own (`3c9c359`); the pins are `a2be21d` (listed at `cab24cb`), the text of `NAM022` `0689cf7` and `86c4f6c`, and the reference `2e9ffcd`. A value of an `options` block or a `Diner` of the wrong sort is `TYP015 [expected, found]` at the value: `cooks: "two"`, `diners: 3`, `Diner { allergies: milk }`, `picks: [5 min]`, `deny: unusedValue`; before, each was dropped without a word, and `allergies: milk` turned the allergy check off. `deny: [unusedValue]` is now `TYP015 ["String", "Value"]` at the name, in place of the `NAM017` at `1:1` found in P6-2. `recipe r -> Red` with `alias Red = Pork | Beef` accepts a result of either member, where it was `TYP019`, and `-> Heat`, `-> wash`, `-> Mass` and `-> Pot` are `TYP029 [name, "ingredient, alias", kind]` at the name. `extend action nosuchAction` is `NAM001` at the name. The goldens number 1156, all passing. Mutation check over P7-3: each of the eleven changes of the core reverted in turn failed a new golden, and the pins of `a2be21d` failed under the change each names (run by the agent, read again here).
+- Choices in P7-3 that the spec leaves open (2026-12-04, to report to the user):
+  - `allow`, `warn` and `deny` take strings only, as all the inputs did; a bare name is `TYP015`.
+  - A `diners` list with an item of the wrong sort counts as no list of diners, so it gives no `TYP030` beside its `TYP015`.
+  - A result type that is a trait (`-> Meat`) is still accepted; `extend action Onion` (a declaration of another kind) still passes silently.
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
