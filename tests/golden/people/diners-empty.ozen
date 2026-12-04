@@ -1,0 +1,10 @@
+// args: check --options none
+menu forTwo(people: 2) {
+  let bread = buy Naan 2 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+options none {
+  diners: []
+}
