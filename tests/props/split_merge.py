@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import irprops  # noqa: E402
 
 PACKAGE = 'package book {\n  version: "1.0.0"\n}\n'
-IMPORTABLE = r"^(action|ingredient|alias|trait|kind|vessel|type|property|unit|axis|enum|dirt) (\w+)"
+IMPORTABLE = r"^(action|recipe|ingredient|alias|trait|kind|vessel|type|property|unit|axis|enum|dirt) (\w+)"
 
 
 def last_recipe(text):
