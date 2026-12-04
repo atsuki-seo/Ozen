@@ -53,7 +53,7 @@ property      := 'property' IDENT '=' expr annotations ;
 source        := 'source' IDENT decl_body ;
 
 action        := 'action' IDENT '(' [ params ] ')' [ '->' type ] annotations [ decl_body ] ;
-extend        := 'extend' 'action' qual_name decl_body ;
+extend        := 'extend' ( 'action' | 'ingredient' ) qual_name decl_body ;
 params        := param { ',' param } ;
 param         := IDENT ':' ( quantity | literal | unstated_value | type [ '=' expr ] ) ;
 

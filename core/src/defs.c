@@ -439,6 +439,30 @@ static void definition(const jw *w, const ozni_module *m, const ozni_def *d) {
   ozni_buf_puts(b, "}");
 }
 
+static void extension(const jw *w, const ozni_module *m, ozni_index at) {
+  const ozni_node *n = nd(w, at);
+  ozni_buf *b = w->b;
+  bool first = true;
+  ozni_buf_puts(b, "{");
+  key(w, "kind", &first);
+  ozni_buf_puts(b, "\"extend ");
+  ozni_str kw = ozni_intern_get(w->pr->c->names, n->text2);
+  ozni_buf_put(b, kw.p, kw.len);
+  ozni_buf_puts(b, "\"");
+  key(w, "name", &first);
+  jid(w, n->text);
+  key(w, "module", &first);
+  jid(w, m->name);
+  key(w, "file", &first);
+  ozni_buf_putu(b, m->file);
+  ozni_buf_puts(b, ",\"local\":false,\"supers\":[],\"params\":[],\"values\":[],\"finer\":[]");
+  key(w, "members", &first);
+  members(w, at);
+  key(w, "annotations", &first);
+  annotations(w, at);
+  ozni_buf_puts(b, "}");
+}
+
 static void definitions_body(const ozni_project *pr, ozni_buf *b, bool public) {
   ozni_index nm = ozni_table_count(pr->modules);
   ozni_buf_puts(b, "\"definitions\":[");
@@ -454,6 +478,13 @@ static void definitions_body(const ozni_project *pr, ozni_buf *b, bool public) {
       ozni_buf_puts(b, first ? "\n" : ",\n");
       first = false;
       definition(&w, m, def);
+    }
+    for (ozni_index i = nd(&w, m->root)->first; i != 0; i = nd(&w, i)->next) {
+      if (nd(&w, i)->kind == OZNI_N_Extend && nd(&w, i)->text2 != 0) {
+        ozni_buf_puts(b, first ? "\n" : ",\n");
+        first = false;
+        extension(&w, m, i);
+      }
     }
   }
   ozni_buf_puts(b, "\n],\"diagnostics\":[");

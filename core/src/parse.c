@@ -2020,9 +2020,13 @@ static ozni_index decl(parser *p) {
     mark(p, OZNI_R_extend);
     ozni_index n = node_here(p, OZNI_N_Extend);
     advance(p);
-    if (!at_word(p, "action")) {
+    bool ingredient = at_word(p, "ingredient");
+    if (!ingredient && !at_word(p, "action")) {
       unexpected(p);
       return 0;
+    }
+    if (ingredient && n != 0) {
+      N(p, n)->text2 = cur(p)->text;
     }
     advance(p);
     uint32_t start = cur(p)->start;
@@ -2031,7 +2035,7 @@ static ozni_index decl(parser *p) {
       N(p, n)->name_start = start;
       N(p, n)->name_end = p->prev_end;
     }
-    body_into(p, n, BODY_ACTION);
+    body_into(p, n, ingredient ? BODY_PLAIN : BODY_ACTION);
     return p->failed ? 0 : finish(p, n);
   }
   if (text_is(p, t, "recipe") || text_is(p, t, "menu")) {

@@ -201,6 +201,17 @@ static ozni_index string_value(const ozni_project *pr, ozni_index file, ozni_ind
   return v != nullptr && v->kind == OZNI_N_String ? v->text : 0;
 }
 
+static bool reserved_package(ozni_str name) {
+  static const char *const names[] = {"std", "estimates"};
+  for (size_t k = 0; k < sizeof names / sizeof names[0]; k++) {
+    size_t n = strlen(names[k]);
+    if (name.len >= n && memcmp(name.p, names[k], n) == 0 && (name.len == n || name.p[n] == '.')) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix, size_t prefix_len, bool is_std) {
   ozni_ctx *c = pr->c;
   const ozni_node *root = node(pr, file, pr->asts[file].root);
@@ -216,7 +227,7 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
   }
   const ozni_node *d = node(pr, file, decl);
   ozni_package pkg = {d->text, 0, file, decl, prefix, prefix_len, is_std, false, false};
-  if (!is_std && str_eq(str_of(c, d->text), "std")) {
+  if (!is_std && reserved_package(str_of(c, d->text))) {
     ozni_str arg = str_of(c, d->text);
     diag_node(pr, OZNI_D_PKG_stdReserved, file, d, &arg, 1);
   }
@@ -264,7 +275,8 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
 /* Packages named by a bundle's `from` own no folder, so their prefix starts with a byte no path has. */
 static const char bundle_prefix[] = "\x01bundle/";
 
-static void check_std_version(ozni_project *pr, ozni_index file, const ozni_node *at, ozni_index want_text) {
+static void check_std_version(ozni_project *pr, ozni_index file, const ozni_node *at, ozni_index want_text,
+                              ozni_index pkg) {
   ozni_ctx *c = pr->c;
   ozni_str want = str_of(c, want_text);
   version wv, hv;
@@ -272,15 +284,15 @@ static void check_std_version(ozni_project *pr, ozni_index file, const ozni_node
     diag_node(pr, OZNI_D_PKG_badVersion, file, at, &want, 1);
     return;
   }
-  if (pr->std_pkg == NONE) {
+  if (pkg == NONE) {
     return;
   }
-  const ozni_package *sp = ozni_table_get(pr->packages, pr->std_pkg);
+  const ozni_package *sp = ozni_table_get(pr->packages, pkg);
   ozni_str have = sp->version != 0 ? str_of(c, sp->version) : (ozni_str){"", 0};
   if (sp->version == 0 || !parse_version(have, &hv, 3, 3)) {
     return;
   }
-  ozni_str args[3] = {{"std", 3}, want, have};
+  ozni_str args[3] = {str_of(c, sp->name), want, have};
   if (wv.part[0] != hv.part[0]) {
     diag_node(pr, OZNI_D_PKG_requiresIncompatible, file, at, args, 3);
   } else if (version_cmp(&wv, &hv) > 0) {
@@ -310,13 +322,13 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
         if (!ozni_table_push(pr->packages, &pkg, nullptr)) {
           c->oom = true;
         }
-      } else if (f->kind == OZNI_N_Field && str_eq(name, "std")) {
+      } else if (f->kind == OZNI_N_Field && (str_eq(name, "std") || str_eq(name, "estimates"))) {
         ozni_index want = string_value(pr, file, k);
         if (want == 0) {
           ozni_str none = {"", 0};
           diag_node(pr, OZNI_D_PKG_badVersion, file, f, &none, 1);
         } else {
-          check_std_version(pr, file, f, want);
+          check_std_version(pr, file, f, want, str_eq(name, "std") ? pr->std_pkg : pr->estimates_pkg);
         }
       } else if (f->kind == OZNI_N_Field && str_eq(name, "entry")) {
         const ozni_node *v = f->first != 0 ? node(pr, file, f->first) : nullptr;
@@ -360,7 +372,8 @@ static ozni_index package_of(const ozni_project *pr, const char *path) {
   size_t best_len = 0;
   for (ozni_index i = 0; i < ozni_table_count(pr->packages); i++) {
     const ozni_package *p = ozni_table_get(pr->packages, i);
-    if (ozni_strncmp(path, p->prefix, p->prefix_len) == 0 && (best == NONE || p->prefix_len > best_len)) {
+    if (i != pr->estimates_pkg && ozni_strncmp(path, p->prefix, p->prefix_len) == 0 &&
+        (best == NONE || p->prefix_len > best_len)) {
       best = i;
       best_len = p->prefix_len;
     }
@@ -474,8 +487,7 @@ static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_
   const ozni_node *n = node(pr, file, item);
   if (n->kind == OZNI_N_Module) {
     ozni_str name = str_of(pr->c, n->text);
-    if (name.len >= 3 && memcmp(name.p, "std", 3) == 0 && (name.len == 3 || name.p[3] == '.') &&
-        !M(pr, mi)->is_std) {
+    if (reserved_package(name) && !M(pr, mi)->is_std) {
       diag_node(pr, OZNI_D_PKG_stdReserved, file, n, &name, 1);
       return;
     }
@@ -602,6 +614,17 @@ static void resolve_imports(ozni_project *pr, ozni_index mi) {
   }
 }
 
+static ozni_index packaged_def(const ozni_project *pr, ozni_index from_mod, ozni_index name, ozni_index *out_def) {
+  for (ozni_index e = pr->estimates_from; e != NONE && e < pr->estimates_to; e++) {
+    ozni_index d = e != from_mod ? defs_find(ozni_table_get(pr->modules, e), name) : NONE;
+    if (d != NONE) {
+      *out_def = d;
+      return e;
+    }
+  }
+  return NONE;
+}
+
 static void check_overrides(ozni_project *pr, ozni_index mi) {
   ozni_module *m = M(pr, mi);
   if (m->is_std) {
@@ -619,6 +642,10 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
     }
     if (from == NONE && prelude != nullptr && defs_find(prelude, e->name) != NONE) {
       from = pr->prelude;
+    }
+    ozni_index unused;
+    if (from == NONE) {
+      from = packaged_def(pr, mi, e->name, &unused);
     }
     if (from != NONE && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
       ozni_str args[2] = {str_of(pr->c, e->name), str_of(pr->c, M(pr, from)->name)};
@@ -950,6 +977,10 @@ static found find_global(const walker *w, ozni_index name, ozni_index *other_mod
     if (d != NONE) {
       return (found){F_DEF, pr->prelude, d};
     }
+  }
+  ozni_index em = packaged_def(pr, w->mod, name, &d);
+  if (em != NONE) {
+    return (found){F_DEF, em, d};
   }
   if (is_builtin(str_of(pr->c, name))) {
     return (found){F_OTHER, NONE, NONE};
@@ -1574,32 +1605,132 @@ void ozni_resolve_undefined(ozni_resolver *r, ozni_index name, uint32_t start, u
   diag(r->pr, OZNI_D_NAM_undefined, M(r->pr, r->mod)->file, start, end, &arg, 1);
 }
 
+static bool is_estimates(const ozni_project *pr, const ozni_node *n) {
+  return n->kind == OZNI_N_Section && str_eq(str_of(pr->c, n->text), "estimates");
+}
+
+static void add_section(ozni_project *pr, ozni_estimates_section s, ozni_index name) {
+  for (ozni_index k = 0; k < ozni_table_count(pr->sections); k++) {
+    ozni_estimates_section *e = ozni_table_at(pr->sections, k);
+    if (e->target_file != s.target_file || e->target_node != s.target_node) {
+      continue;
+    }
+    ozni_str arg = str_of(pr->c, name);
+    if (e->packaged == s.packaged) {
+      diag_node(pr, OZNI_D_NAM_duplicateDefinition, s.file, node(pr, s.file, s.holder), &arg, 1);
+      return;
+    }
+    const ozni_estimates_section *own = e->packaged ? &s : e, *packaged = e->packaged ? e : &s;
+    ozni_str args[2] = {arg, str_of(pr->c, M(pr, packaged->mod)->name)};
+    diag_node(pr, OZNI_D_NAM_localOverride, own->file, node(pr, own->file, own->holder), args, 2);
+    if (e->packaged) {
+      *e = s;
+    }
+    return;
+  }
+  if (!ozni_table_push(pr->sections, &s, nullptr)) {
+    pr->c->oom = true;
+  }
+}
+
+static void collect_sections(ozni_project *pr) {
+  for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
+    const ozni_module *m = M(pr, mi);
+    bool packaged = pr->estimates_pkg != NONE && m->pkg == pr->estimates_pkg;
+    for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
+      const ozni_def *def = def_at(m, d);
+      if (node(pr, m->file, def->node)->kind != OZNI_N_Ingredient) {
+        continue;
+      }
+      for (ozni_index c = node(pr, m->file, def->node)->first; c != 0; c = node(pr, m->file, c)->next) {
+        if (is_estimates(pr, node(pr, m->file, c))) {
+          add_section(pr, (ozni_estimates_section){m->file, def->node, m->file, c, mi, c, packaged}, def->name);
+        }
+      }
+    }
+  }
+  for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
+    const ozni_module *m = M(pr, mi);
+    bool packaged = pr->estimates_pkg != NONE && m->pkg == pr->estimates_pkg;
+    for (ozni_index i = node(pr, m->file, m->root)->first; i != 0; i = node(pr, m->file, i)->next) {
+      const ozni_node *n = node(pr, m->file, i);
+      ozni_index tm, td;
+      if (n->kind != OZNI_N_Extend || n->text2 == 0 || !ozni_project_find(pr, mi, n->text, &tm, &td)) {
+        continue;
+      }
+      const ozni_module *target = M(pr, tm);
+      ozni_index tn = def_at(target, td)->node;
+      if (node(pr, target->file, tn)->kind != OZNI_N_Ingredient) {
+        ozni_str arg = str_of(pr->c, n->text);
+        diag_name(pr, OZNI_D_NAM_undefined, m->file, n, &arg, 1);
+        continue;
+      }
+      for (ozni_index c = n->first; c != 0; c = node(pr, m->file, c)->next) {
+        if (is_estimates(pr, node(pr, m->file, c))) {
+          add_section(pr, (ozni_estimates_section){target->file, tn, m->file, c, mi, i, packaged}, n->text);
+        }
+      }
+    }
+  }
+}
+
+bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,
+                            ozni_index *out_node) {
+  for (ozni_index k = 0; pr->sections != nullptr && k < ozni_table_count(pr->sections); k++) {
+    const ozni_estimates_section *e = ozni_table_get(pr->sections, k);
+    if (e->target_file == file && e->target_node == node) {
+      *out_file = e->file;
+      *out_node = e->node;
+      return true;
+    }
+  }
+  return false;
+}
+
 /* Loading */
 
+static bool embed(ozni_ctx *c, ozni_source *to, const ozni_std_file *files, size_t n, const char *prefix) {
+  size_t np = strlen(prefix);
+  for (size_t k = 0; k < n; k++) {
+    size_t len = strlen(files[k].path);
+    char *path = ozni_arena_alloc(c->arena, np + len + 1);
+    if (path == nullptr) {
+      return false;
+    }
+    ozni_copy(path, prefix, np);
+    ozni_copy(path + np, files[k].path, len + 1);
+    to[k] = (ozni_source){path, files[k].text, files[k].len};
+  }
+  return true;
+}
+
 bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_project *pr) {
-  size_t total = nuser + ozni_std_file_count;
+  size_t packaged_from = nuser + ozni_std_file_count;
+  size_t total = packaged_from + ozni_estimates_file_count;
   ozni_source *all = ozni_arena_alloc(c->arena, (total + 1) * sizeof *all);
-  *pr = (ozni_project){.c = c, .nuser = nuser, .root_pkg = NONE, .std_pkg = NONE, .prelude = NONE};
+  *pr = (ozni_project){.c = c,
+                       .nuser = nuser,
+                       .root_pkg = NONE,
+                       .std_pkg = NONE,
+                       .estimates_pkg = NONE,
+                       .estimates_from = NONE,
+                       .estimates_to = NONE,
+                       .prelude = NONE};
   pr->asts = ozni_arena_alloc(c->arena, (total + 1) * sizeof *pr->asts);
   pr->modules = ozni_table_new(c->arena, sizeof(ozni_module));
   pr->packages = ozni_table_new(c->arena, sizeof(ozni_package));
   pr->values = ozni_table_new(c->arena, sizeof(ozni_index));
+  pr->sections = ozni_table_new(c->arena, sizeof(ozni_estimates_section));
   if (all == nullptr || pr->asts == nullptr || pr->modules == nullptr || pr->packages == nullptr ||
-      pr->values == nullptr) {
+      pr->values == nullptr || pr->sections == nullptr) {
     return false;
   }
   for (size_t i = 0; i < nuser; i++) {
     all[i] = user[i];
   }
-  for (size_t k = 0; k < ozni_std_file_count; k++) {
-    size_t n = strlen(ozni_std_files[k].path);
-    char *path = ozni_arena_alloc(c->arena, n + 5);
-    if (path == nullptr) {
-      return false;
-    }
-    ozni_copy(path, "std/", 4);
-    ozni_copy(path + 4, ozni_std_files[k].path, n + 1);
-    all[nuser + k] = (ozni_source){path, ozni_std_files[k].text, ozni_std_files[k].len};
+  if (!embed(c, all + nuser, ozni_std_files, ozni_std_file_count, "std/") ||
+      !embed(c, all + packaged_from, ozni_estimates_files, ozni_estimates_file_count, "estimates/")) {
+    return false;
   }
   c->srcs = all;
   c->nsrcs = total;
@@ -1631,6 +1762,12 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
     } else if (ozni_strcmp(path, "std/package.ozen") == 0) {
       pr->std_pkg = ozni_table_count(pr->packages);
       load_manifest(pr, f, "std/", 4, true);
+    } else if (f >= packaged_from && ozni_strcmp(path, "estimates/package.ozen") == 0) {
+      pr->estimates_pkg = ozni_table_count(pr->packages);
+      load_manifest(pr, f, "estimates/", 10, true);
+      if (pr->estimates_pkg == ozni_table_count(pr->packages)) {
+        pr->estimates_pkg = NONE;
+      }
     } else if (starts_with(path, "deps/")) {
       const char *slash = ozni_strchr(path + 5, '/');
       if (slash != nullptr && ozni_strcmp(slash, "/package.ozen") == 0) {
@@ -1651,17 +1788,24 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
     if (!parsed[f] || manifest) {
       continue;
     }
-    ozni_index pkg = package_of(pr, path);
-    bool is_std = starts_with(path, "std/");
+    bool packaged = f >= packaged_from;
+    ozni_index pkg = packaged ? pr->estimates_pkg : package_of(pr, path);
+    bool is_std = packaged || starts_with(path, "std/");
     ozni_index name = module_name_for(pr, f, pkg);
     ozni_index mi = add_module(pr, name, f, pkg, pr->asts[f].root, is_std);
     if (mi == NONE) {
       break;
     }
+    if (packaged && pr->estimates_from == NONE) {
+      pr->estimates_from = mi;
+    }
     if (is_std && str_eq(str_of(c, name), "std.prelude")) {
       pr->prelude = mi;
     }
     collect_items(pr, mi, f, pr->asts[f].root);
+  }
+  if (pr->estimates_from != NONE) {
+    pr->estimates_to = ozni_table_count(pr->modules);
   }
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !c->oom; mi++) {
     resolve_imports(pr, mi);
@@ -1675,6 +1819,9 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   }
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !c->oom; mi++) {
     resolve_bodies(pr, mi);
+  }
+  if (!c->oom) {
+    collect_sections(pr);
   }
   if (!c->oom) {
     ozni_defcheck(pr, false);
@@ -1746,6 +1893,12 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
       *out_def = d;
       return true;
     }
+  }
+  ozni_index em = packaged_def(pr, mod, name, &d);
+  if (em != NONE) {
+    *out_mod = em;
+    *out_def = d;
+    return true;
   }
   return false;
 }

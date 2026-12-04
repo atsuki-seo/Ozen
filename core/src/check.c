@@ -21,12 +21,12 @@ static bool any_error(const ozni_ctx *c) {
   return false;
 }
 
-static void embedded_std(ozni_buf *b) {
-  for (size_t k = 0; k < ozni_std_file_count; k++) {
+static void embedded(ozni_buf *b, const ozni_std_file *files, size_t n) {
+  for (size_t k = 0; k < n; k++) {
     ozni_buf_puts(b, "// file: ");
-    ozni_buf_puts(b, ozni_std_files[k].path);
+    ozni_buf_puts(b, files[k].path);
     ozni_buf_puts(b, "\n");
-    ozni_buf_put(b, ozni_std_files[k].text, ozni_std_files[k].len);
+    ozni_buf_put(b, files[k].text, files[k].len);
   }
 }
 
@@ -35,7 +35,11 @@ char *ozni_run_text(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   *has_errors = 0;
   ozni_buf b = {.a = a};
   if (mode == OZNI_MODE_EMBEDDED_STD) {
-    embedded_std(&b);
+    embedded(&b, ozni_std_files, ozni_std_file_count);
+    return ozni_buf_finish(&b);
+  }
+  if (mode == OZNI_MODE_EMBEDDED_ESTIMATES) {
+    embedded(&b, ozni_estimates_files, ozni_estimates_file_count);
     return ozni_buf_finish(&b);
   }
   if (mode == OZNI_MODE_ANNOTATIONS) {

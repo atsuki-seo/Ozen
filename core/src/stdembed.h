@@ -12,5 +12,7 @@ typedef struct ozni_std_file {
 
 extern const ozni_std_file ozni_std_files[];
 extern const size_t ozni_std_file_count;
+extern const ozni_std_file ozni_estimates_files[];
+extern const size_t ozni_estimates_file_count;
 
 #endif

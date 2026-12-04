@@ -4878,9 +4878,14 @@ static bool qty_site(const sema *s, ozni_index file, ozni_index node, ozni_index
   return true;
 }
 
+static bool estimates_of(const sema *s, const food *f, ozni_index *file, ozni_index *section) {
+  return f->file != NONE && ozni_project_estimates(s->pr, f->file, f->node, file, section);
+}
+
 static ozni_index hardness_of(sema *s, const food *f) {
-  ozni_index field = f->file != NONE ? section_field(s, f->file, f->node, "props", "hardness") : 0;
-  return field != 0 && nd(s, f->file, field)->first != 0 ? nd(s, f->file, nd(s, f->file, field)->first)->text : 0;
+  ozni_index file, section;
+  ozni_index field = estimates_of(s, f, &file, &section) ? field_first(s, file, section, "hardness") : 0;
+  return field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first)->text : 0;
 }
 
 static bool heated(sema *s, const food *f) {
@@ -6162,10 +6167,11 @@ static bool cut_thickness(sema *s, const food *f, ozni_qty *out) {
   return false;
 }
 
-static bool heating_model(sema *s, const food *f, ozni_index m, int64_t kl, int64_t kh, ozni_qty *out) {
+static bool heating_model(sema *s, const food *f, ozni_index file, ozni_index m, int64_t kl, int64_t kh,
+                          ozni_qty *out) {
   ozni_qty up, at, soften, thick;
-  if (!heating_field(s, f->file, m, "heatUp", &up) || !heating_field(s, f->file, m, "at", &at) ||
-      !heating_field(s, f->file, m, "soften", &soften)) {
+  if (!heating_field(s, file, m, "heatUp", &up) || !heating_field(s, file, m, "at", &at) ||
+      !heating_field(s, file, m, "soften", &soften)) {
     return false;
   }
   if (!cut_thickness(s, f, &thick) || !dims_equal(thick.d, at.d)) {
@@ -6200,16 +6206,16 @@ static bool until_time_of(sema *s, const food *f, ozni_index method, ozni_index 
   mbuf[ms.len] = '\0';
   ozni_copy(vbuf, vs.p, vs.len);
   vbuf[vs.len] = '\0';
-  ozni_index props = child_section(s, f->file, f->node, "props");
-  ozni_index heat = props != 0 ? child_section(s, f->file, props, "heating") : 0;
-  ozni_index m = heat != 0 ? child_section(s, f->file, heat, mbuf) : 0;
+  ozni_index file, section;
+  ozni_index heat = estimates_of(s, f, &file, &section) ? child_section(s, file, section, "heating") : 0;
+  ozni_index m = heat != 0 ? child_section(s, file, heat, mbuf) : 0;
   if (m == 0) {
     return false;
   }
-  if (heating_field(s, f->file, m, vbuf, out)) {
+  if (heating_field(s, file, m, vbuf, out)) {
     return true;
   }
-  return str_is(vs, LANG_OF(doneness, done)) && heating_model(s, f, m, 2, 2, out);
+  return str_is(vs, LANG_OF(doneness, done)) && heating_model(s, f, file, m, 2, 2, out);
 }
 
 static value eval_heating(sema *s, ozni_index a1, value fv, value nv) {
@@ -6217,8 +6223,8 @@ static value eval_heating(sema *s, ozni_index a1, value fv, value nv) {
     return unknown();
   }
   const food *f = fv.f;
-  ozni_index props = child_section(s, f->file, f->node, "props");
-  ozni_index heat = props != 0 ? child_section(s, f->file, props, "heating") : 0;
+  ozni_index file, section;
+  ozni_index heat = estimates_of(s, f, &file, &section) ? child_section(s, file, section, "heating") : 0;
   ozni_str method = S(s, nd(s, s->file, a1)->text);
   char buf[64];
   if (heat == 0 || method.len >= sizeof buf) {
@@ -6226,16 +6232,16 @@ static value eval_heating(sema *s, ozni_index a1, value fv, value nv) {
   }
   ozni_copy(buf, method.p, method.len);
   buf[method.len] = '\0';
-  ozni_index m = child_section(s, f->file, heat, buf);
+  ozni_index m = child_section(s, file, heat, buf);
   value out = {.kind = V_QTY};
   if (m == 0) {
     return unknown();
   }
-  if (heating_field(s, f->file, m, "direct", &out.q)) {
+  if (heating_field(s, file, m, "direct", &out.q)) {
     return out;
   }
   int64_t kl = ozni_rat_floor(nv.q.v.lo).num, kh = ozni_rat_ceil(nv.q.v.hi).num;
-  return heating_model(s, f, m, kl, kh, &out.q) ? out : unknown();
+  return heating_model(s, f, file, m, kl, kh, &out.q) ? out : unknown();
 }
 
 static bool kitchen_read(const sema *s, const ozni_node *n) {

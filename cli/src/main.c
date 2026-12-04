@@ -52,6 +52,7 @@ static int usage(void) {
         "       ozen debug entry [--entry NAME] [FILE]\n"
         "       ozen debug options [OPTIONS]\n"
         "       ozen debug embedded-std\n"
+        "       ozen debug embedded-estimates\n"
         "       ozen debug annotations\n"
         "       ozen debug fields\n"
         "       ozen debug std-check\n"
@@ -1532,7 +1533,7 @@ static bool is_package_name(const char *s) {
       return false;
     }
   }
-  return strcmp(s, "std") != 0;
+  return strcmp(s, "std") != 0 && strcmp(s, "estimates") != 0;
 }
 
 static int init(int n, char **args) {
@@ -1700,10 +1701,10 @@ int main(int argc, char **argv) {
     return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_STD_CHECK, nullptr, &has_errors),
                      has_errors);
   }
-  if (strcmp(sub, "embedded-std") == 0 && nargs == 0) {
+  if ((strcmp(sub, "embedded-std") == 0 || strcmp(sub, "embedded-estimates") == 0) && nargs == 0) {
     int has_errors = 0;
-    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, OZNI_MODE_EMBEDDED_STD, nullptr, &has_errors),
-                     has_errors);
+    ozni_mode mode = strcmp(sub, "embedded-std") == 0 ? OZNI_MODE_EMBEDDED_STD : OZNI_MODE_EMBEDDED_ESTIMATES;
+    return emit_text(&a, ozni_run_text(&a, &limits, &settings, nullptr, 0, mode, nullptr, &has_errors), has_errors);
   }
   return usage();
 }

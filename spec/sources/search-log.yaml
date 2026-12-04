@@ -151,17 +151,17 @@ searches:
       - "文部科学省 日本食品標準成分表（加熱時間の項目は無い）"
     reason: "食材と調理法ごとの中まで温まる時間・柔らかくなる時間を、この表の書き方（基準の厚さでの範囲）で示す一次情報は見つからなかった"
     covers:
-      - ingredients.Onion.props.heating.simmer.heatUp
-      - ingredients.Onion.props.heating.simmer.soften
-      - ingredients.Onion.props.heating.fry.heatUp
-      - ingredients.Onion.props.heating.fry.soften
-      - ingredients.Carrot.props.heating.simmer.heatUp
-      - ingredients.Carrot.props.heating.simmer.soften
-      - ingredients.Potato.props.heating.simmer.heatUp
-      - ingredients.Potato.props.heating.simmer.soften
-      - ingredients.Cabbage.props.heating.fry.direct
-      - ingredients.Cabbage.props.heating.simmer.direct
-      - ingredients.BeanSprouts.props.heating.fry.direct
+      - ingredients.Onion.estimates.heating.simmer.heatUp
+      - ingredients.Onion.estimates.heating.simmer.soften
+      - ingredients.Onion.estimates.heating.fry.heatUp
+      - ingredients.Onion.estimates.heating.fry.soften
+      - ingredients.Carrot.estimates.heating.simmer.heatUp
+      - ingredients.Carrot.estimates.heating.simmer.soften
+      - ingredients.Potato.estimates.heating.simmer.heatUp
+      - ingredients.Potato.estimates.heating.simmer.soften
+      - ingredients.Cabbage.estimates.heating.fry.direct
+      - ingredients.Cabbage.estimates.heating.simmer.direct
+      - ingredients.BeanSprouts.estimates.heating.fry.direct
   - date: "2026-10-26"
     queries:
       - "食器洗い乾燥機 標準コース 洗浄時間 約 分 仕様 パナソニック"
@@ -397,17 +397,17 @@ searches:
       - "堀江・平本 2009 日本調理科学会誌 42(3):194、遠藤ら 2013 同 46(1):31（抄録に柔らかくなる時間の数は無い）"
     reason: "野菜と調理法の組み合わせで、基準の厚さでの時間を示す研究は見つからなかった。近い値は切り方か加熱の方法が属性の意味とずれる"
     covers:
-      - ingredients.Onion.props.heating.simmer.heatUp
-      - ingredients.Onion.props.heating.simmer.soften
-      - ingredients.Onion.props.heating.fry.heatUp
-      - ingredients.Onion.props.heating.fry.soften
-      - ingredients.Carrot.props.heating.simmer.heatUp
-      - ingredients.Carrot.props.heating.simmer.soften
-      - ingredients.Potato.props.heating.simmer.heatUp
-      - ingredients.Potato.props.heating.simmer.soften
-      - ingredients.Cabbage.props.heating.fry.direct
-      - ingredients.Cabbage.props.heating.simmer.direct
-      - ingredients.BeanSprouts.props.heating.fry.direct
+      - ingredients.Onion.estimates.heating.simmer.heatUp
+      - ingredients.Onion.estimates.heating.simmer.soften
+      - ingredients.Onion.estimates.heating.fry.heatUp
+      - ingredients.Onion.estimates.heating.fry.soften
+      - ingredients.Carrot.estimates.heating.simmer.heatUp
+      - ingredients.Carrot.estimates.heating.simmer.soften
+      - ingredients.Potato.estimates.heating.simmer.heatUp
+      - ingredients.Potato.estimates.heating.simmer.soften
+      - ingredients.Cabbage.estimates.heating.fry.direct
+      - ingredients.Cabbage.estimates.heating.simmer.direct
+      - ingredients.BeanSprouts.estimates.heating.fry.direct
   - date: "2026-11-01"
     queries:
       - "調理作業 所要時間 測定 下ごしらえ 切る 洗う 秒 家庭 調理 動作分析"
@@ -502,11 +502,11 @@ searches:
       - "日立 電子レンジの親子丼のレシピ kadenfan.hitachi.co.jp（600 W で 4 分 20 秒〜5 分。電子レンジで具ごと温める時間で、鍋やフライパンで卵が半熟になるまでの時間ではない）"
     reason: "鍋やフライパンで溶き卵が半熟・中まで火が通るまでの時間、殻ごとゆでて固ゆでになるまでの時間を、火力と量によらない範囲で示す一次情報は見つからなかった。暫定の範囲のままにする"
     covers:
-      - ingredients.Egg.props.heating.simmer.par
-      - ingredients.Egg.props.heating.simmer.done
-      - ingredients.Egg.props.heating.fry.par
-      - ingredients.Egg.props.heating.fry.done
-      - ingredients.Egg.props.heating.boil.done
+      - ingredients.Egg.estimates.heating.simmer.par
+      - ingredients.Egg.estimates.heating.simmer.done
+      - ingredients.Egg.estimates.heating.fry.par
+      - ingredients.Egg.estimates.heating.fry.done
+      - ingredients.Egg.estimates.heating.boil.done
   - date: "2026-11-03"
     queries:
       - "フライパン 予熱 時間 中火 何分 メーカー 公式"

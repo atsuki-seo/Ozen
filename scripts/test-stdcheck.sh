@@ -45,6 +45,8 @@ elif what == "drop-vessel":
     defs.remove(find("vessel", "Platter"))
 elif what == "no-source":
     field(find("ingredient", "Rice")["members"], "density")["annotations"] = []
+elif what == "estimates-no-source":
+    field(find("extend ingredient", "Onion")["members"], "heatUp")["annotations"] = []
 elif what == "quote":
     rice = find("action", "cookRice")
     cooker = next(m for m in rice["members"] if m.get("variant") == "cooker")
@@ -80,10 +82,21 @@ expect static-unprovided ' 1 capability-unprovided$' python3 -B "$tools/static.p
 expect provenance-ok ' 0 without source$' python3 -B "$tools/provenance.py" "$work/defs.json"
 mutate no-source
 expect provenance-missing ' 1 without source$' python3 -B "$tools/provenance.py" "$work/m.json"
+expect provenance-estimates '^provenance: [1-9][0-9]* values, 0 without source$' \
+  python3 -B "$tools/provenance.py" --module estimates "$work/defs.json"
+mutate estimates-no-source
+expect provenance-estimates-missing ' 1 without source$' python3 -B "$tools/provenance.py" --module estimates "$work/m.json"
+expect provenance-std-only ' 0 without source$' python3 -B "$tools/provenance.py" "$work/m.json"
 S=(python3 -B "$tools/sources.py")
+expect sources-estimates ' [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search,' \
+  "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 expect sources-ok ' 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate quote
 expect sources-quote ' 1 quote mismatches,' "${S[@]}" "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+sed -i 's/ingredients\.Onion\.estimates\.heating\.simmer\.heatUp$/ingredients.Onion.props.heating.simmer.heatUp/' "$work/log.yaml"
+expect sources-estimates-old-key ' [1-9] provisional without search,' \
+  "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+cp "$root/spec/sources/search-log.yaml" "$work/log.yaml"
 sed -i '/ingredients\.ChocolateSauce\.props\.density/d' "$work/log.yaml"
 expect sources-unsearched ' 1 provisional without search,' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 

@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+extend ingredient Egg {
+  estimates {
+    heating {
+      simmer {
+        par: 1..2 min @source(provisional)
+        done: 3..5 min @source(provisional)
+      }
+      fry {
+        par: 1..2 min @source(provisional)
+        done: 2..4 min @source(provisional)
+      }
+      boil {
+        done: 10..12 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Onion {
+  estimates {
+    hardness: medium
+    heating {
+      simmer {
+        heatUp: 3..5 min @source(provisional)
+        at: 10 mm
+        soften: 5..10 min @source(provisional)
+      }
+      fry {
+        heatUp: 2..4 min @source(provisional)
+        at: 3 mm
+        soften: 3..8 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Carrot {
+  estimates {
+    hardness: hard
+    heating {
+      simmer {
+        heatUp: 4..6 min @source(provisional)
+        at: 20 mm
+        soften: 8..12 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Potato {
+  estimates {
+    hardness: hard
+    heating {
+      simmer {
+        heatUp: 4..6 min @source(provisional)
+        at: 20 mm
+        soften: 8..12 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient Cabbage {
+  estimates {
+    hardness: soft
+    heating {
+      fry {
+        direct: 2..4 min @source(provisional)
+      }
+      simmer {
+        direct: 3..6 min @source(provisional)
+      }
+    }
+  }
+}
+extend ingredient BeanSprouts {
+  estimates {
+    hardness: soft
+    heating {
+      fry {
+        direct: 1..2 min @source(provisional)
+      }
+    }
+  }
+}

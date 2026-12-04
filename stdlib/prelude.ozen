@@ -33,7 +33,6 @@ enum CutStyle {
 }
 enum Heat : ordered { low, medium, high }
 enum Cue { fragrant, translucent, boiling, thickened }
-enum Hardness { soft, medium, hard }
 trait Vegetable
 trait Root : Vegetable
 trait LeafyVegetable : Vegetable
@@ -376,19 +375,6 @@ ingredient Egg : Hazard, Refrigerated, Allergen(egg) {
     refuse: fct(mextFct2023, food: "12004", field: refuse)
     unitWeight: 58..64 g/pcs @source(provisional)
     safeDoneness: par
-    heating {
-      simmer {
-        par: 1..2 min @source(provisional)
-        done: 3..5 min @source(provisional)
-      }
-      fry {
-        par: 1..2 min @source(provisional)
-        done: 2..4 min @source(provisional)
-      }
-      boil {
-        done: 10..12 min @source(provisional)
-      }
-    }
   }
 }
 ingredient Buri : RoundFish, Hazard, RawEdible, SkinEdible {
@@ -405,19 +391,6 @@ ingredient Onion : Vegetable, Peelable {
     refuse: fct(mextFct2023, food: "06153", field: refuse)
     density: 0.50..0.70 g/ml @source(provisional)
     unitWeight: 150..250 g/pcs @source(provisional)
-    hardness: medium
-    heating {
-      simmer {
-        heatUp: 3..5 min @source(provisional)
-        at: 10 mm
-        soften: 5..10 min @source(provisional)
-      }
-      fry {
-        heatUp: 2..4 min @source(provisional)
-        at: 3 mm
-        soften: 3..8 min @source(provisional)
-      }
-    }
   }
 }
 ingredient Carrot : Root, Peelable, SkinEdible {
@@ -427,14 +400,6 @@ ingredient Carrot : Root, Peelable, SkinEdible {
     refuse: fct(mextFct2023, food: "06214", field: refuse)
     density: 0.55..0.75 g/ml @source(provisional)
     unitWeight: 150..200 g/pcs @source(provisional)
-    hardness: hard
-    heating {
-      simmer {
-        heatUp: 4..6 min @source(provisional)
-        at: 20 mm
-        soften: 8..12 min @source(provisional)
-      }
-    }
   }
 }
 ingredient Potato : Root, Peelable {
@@ -444,14 +409,6 @@ ingredient Potato : Root, Peelable {
     refuse: fct(mextFct2023, food: "02017", field: refuse)
     density: 0.60..0.80 g/ml @source(provisional)
     unitWeight: 130..170 g/pcs @source(provisional)
-    hardness: hard
-    heating {
-      simmer {
-        heatUp: 4..6 min @source(provisional)
-        at: 20 mm
-        soften: 8..12 min @source(provisional)
-      }
-    }
   }
 }
 ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
@@ -460,15 +417,6 @@ ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
   props {
     refuse: fct(mextFct2023, food: "06061", field: refuse)
     unitWeight: 1000..1300 g/pcs @source(provisional)
-    hardness: soft
-    heating {
-      fry {
-        direct: 2..4 min @source(provisional)
-      }
-      simmer {
-        direct: 3..6 min @source(provisional)
-      }
-    }
   }
 }
 ingredient BeanSprouts : Vegetable, SkinEdible {
@@ -476,12 +424,6 @@ ingredient BeanSprouts : Vegetable, SkinEdible {
   leaves: light
   props {
     refuse: fct(mextFct2023, food: "06291", field: refuse)
-    hardness: soft
-    heating {
-      fry {
-        direct: 1..2 min @source(provisional)
-      }
-    }
   }
 }
 ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
@@ -878,7 +820,6 @@ property piping = serveWithin(0..3 min)
 property beforeMelts = serveWithin(0..5 min)
 property justBeforeServe = serveWithin(2 min)
 property strict = diagnostics(vagueAmount)
-property nominalCutSize = { roughChop: 30 mm, rollCut: 25 mm, biteSize: 25 mm } @source(provisional)
 property smallTools = [Peeler, MixingBowl, Colander, CookingChopsticks, Ladle, Whisk, MeasuringSpoon]
 property soakTime = 10..30 min @source(provisional)
 property tablewareWashTime = 0.3..0.5 min @source(provisional)

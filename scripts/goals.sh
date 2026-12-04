@@ -266,7 +266,7 @@ goal_G_CORE_LIMIT_PAIRS() {
 
 goal_G_CORE_LANG_ITEMS() {
   want_re "lang-items" '^lang-items: [1-9][0-9]* rows, 0 not declared, 0 literals outside the table and the allow list$' \
-    "$(python3 -B scripts/check-lang-items.py --table core/src/lang_items.def --std stdlib --core core/src --allow scripts/lang-items-allow.txt 2>/dev/null | tail -n 1)"
+    "$(python3 -B scripts/check-lang-items.py --table core/src/lang_items.def --std stdlib --std estimates --core core/src --allow scripts/lang-items-allow.txt 2>/dev/null | tail -n 1)"
   want_eq "allow lines without a reason" 0 "$(grep -vcE '^[A-Za-z]+ +# .+' scripts/lang-items-allow.txt 2>/dev/null)"
 }
 

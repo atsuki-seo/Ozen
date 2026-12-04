@@ -37,6 +37,16 @@ typedef struct ozni_package {
   bool record;
 } ozni_package;
 
+typedef struct ozni_estimates_section {
+  ozni_index target_file;
+  ozni_index target_node;
+  ozni_index file;
+  ozni_index node;
+  ozni_index mod;
+  ozni_index holder;
+  bool packaged;
+} ozni_estimates_section;
+
 typedef struct ozni_project {
   ozni_ctx *c;
   size_t nuser;
@@ -44,8 +54,12 @@ typedef struct ozni_project {
   ozni_table *modules;
   ozni_table *packages;
   ozni_table *values;
+  ozni_table *sections;
   ozni_index root_pkg;
   ozni_index std_pkg;
+  ozni_index estimates_pkg;
+  ozni_index estimates_from;
+  ozni_index estimates_to;
   ozni_index prelude;
   bool syntax_errors;
 } ozni_project;
@@ -93,6 +107,8 @@ const ozni_module *ozni_project_module(const ozni_project *pr, ozni_index i);
 bool ozni_render_modules(const ozni_project *pr, ozni_buf *b);
 bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                        ozni_index *out_def);
+bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,
+                            ozni_index *out_node);
 ozni_index ozni_project_find_module(const ozni_project *pr, ozni_index name);
 ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind);
 bool ozni_config_copied(const ozni_project *pr, ozni_index file, ozni_index decl);

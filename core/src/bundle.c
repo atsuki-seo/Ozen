@@ -478,6 +478,12 @@ static bool build(bundler *b, ozni_index entry, ozni_buf *out, const ozni_source
     sv = str_of(c, ((const ozni_package *)ozni_table_get(pr->packages, pr->std_pkg))->version);
   }
   ozni_buf_quoted(out, sv.p, sv.len);
+  const ozni_package *estimates = pr->estimates_pkg != NONE ? ozni_table_get(pr->packages, pr->estimates_pkg) : nullptr;
+  if (estimates != nullptr && estimates->version != 0) {
+    ozni_str ev = str_of(c, estimates->version);
+    ozni_buf_puts(out, "\n  estimates: ");
+    ozni_buf_quoted(out, ev.p, ev.len);
+  }
   ozni_buf_puts(out, "\n  entry: ");
   put_str(out, str_of(c, entry));
   ozni_buf_puts(out, "\n");

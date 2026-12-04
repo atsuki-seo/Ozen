@@ -742,6 +742,27 @@ static void heating(checker *k, ozni_index at, const char *owner) {
   }
 }
 
+static const struct {
+  const char *owner;
+  const char *name;
+  const char *was;
+  const char *instead;
+} removed_fields[] = {
+    {"ingredient.props", "heating", "props.heating", "estimates"},
+    {"ingredient.props", "hardness", "props.hardness", "estimates"},
+};
+
+static bool removed_field(checker *k, const char *owner, const ozni_node *at, ozni_str name) {
+  for (size_t i = 0; i < sizeof removed_fields / sizeof removed_fields[0]; i++) {
+    if (ozni_strcmp(removed_fields[i].owner, owner) == 0 && is(name, removed_fields[i].name)) {
+      ozni_str args[2] = {word(removed_fields[i].was), word(removed_fields[i].instead)};
+      report_at(k, OZNI_D_SYN_removedSyntax, at->span.start, at->span.start + name.len, args, 2);
+      return true;
+    }
+  }
+  return false;
+}
+
 static void members(checker *k, ozni_index holder, const char *owner, const decl_ref *keys) {
   for (ozni_index c = own(k, holder)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *n = own(k, c);
@@ -761,7 +782,9 @@ static void members(checker *k, ozni_index holder, const char *owner, const decl
     if (row == nullptr && n->kind == OZNI_N_Field && keys != nullptr && axis_has(k, *keys, n->text)) {
       field_value(k, FIELD_QUANTITY, LANG(Time), c);
     } else if (row == nullptr) {
-      unknown_field(k, owner, n, name);
+      if (!removed_field(k, owner, n, name)) {
+        unknown_field(k, owner, n, name);
+      }
     } else if (n->kind == OZNI_N_Field && holds) {
       mistyped(k, "Section", own(k, n->first));
     } else if (n->kind == OZNI_N_Field) {
@@ -1019,7 +1042,8 @@ static void annotated(checker *k, ozni_index node, ozni_index parent, bool props
     if (cn->kind == OZNI_N_Annotation) {
       annotation(k, c, target_of(k, node, parent, props), record, &serving);
     } else if (depth < 256 && !(cn->kind == OZNI_N_Section && is(name, "meta"))) {
-      annotated(k, c, node, props || (cn->kind == OZNI_N_Section && is(name, "props")), record, depth + 1);
+      bool values = cn->kind == OZNI_N_Section && (is(name, "props") || is(name, "estimates"));
+      annotated(k, c, node, props || values, record, depth + 1);
     }
   }
 }
@@ -1183,8 +1207,30 @@ static void kitchen(checker *k, ozni_index decl) {
   }
 }
 
+static void extension(checker *k, ozni_index decl) {
+  const field_row *row = row_of("ingredient", word("estimates"), false);
+  for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
+    const ozni_node *n = own(k, c);
+    ozni_str name = text(k, n->text);
+    if (n->kind != OZNI_N_Field && n->kind != OZNI_N_Section && n->kind != OZNI_N_Marker) {
+      continue;
+    }
+    if (n->kind == OZNI_N_Marker || !is(name, row->name)) {
+      unknown_field(k, "extend ingredient", n, name);
+    } else if (n->kind == OZNI_N_Field) {
+      mistyped(k, "Section", own(k, n->first));
+    } else {
+      members(k, c, row->inside, nullptr);
+    }
+  }
+}
+
 static void declaration(checker *k, ozni_index decl) {
   ozni_node_kind kind = own(k, decl)->kind;
+  if (kind == OZNI_N_Extend && own(k, decl)->text2 != 0) {
+    extension(k, decl);
+    return;
+  }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait || kind == OZNI_N_Kind || kind == OZNI_N_Vessel ||
       kind == OZNI_N_Dirt || kind == OZNI_N_Source || kind == OZNI_N_Action || kind == OZNI_N_Extend) {
     members(k, decl, ozni_decl_word(kind == OZNI_N_Extend ? OZNI_N_Action : kind), nullptr);
