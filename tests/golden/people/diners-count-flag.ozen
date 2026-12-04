@@ -1,0 +1,10 @@
+// args: check --entry dinner --options today -s 4
+menu dinner(people: 3) {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+options today {
+  diners: [Diner {}, Diner {}, Diner {}]
+}

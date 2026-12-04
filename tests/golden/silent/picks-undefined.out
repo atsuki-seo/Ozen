@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment picks-undefined.ozen:8:6-8:11: unlimited equipment
+error NAM001 undefined picks-undefined.ozen:15:58-15:69 args=["Nonexistent"]: undefined
+result error errors=1 warnings=0 infos=1
+exit 1

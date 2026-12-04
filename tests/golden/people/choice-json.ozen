@@ -1,0 +1,16 @@
+// args: check --format json --emit ir --entry lunch --options today
+recipe plainRice {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+menu lunch(people: 3) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}
+options today {
+  diners: [Diner { picks: [plainRice] }, Diner { picks: [Naan] }, Diner { picks: [plainRice] }]
+}

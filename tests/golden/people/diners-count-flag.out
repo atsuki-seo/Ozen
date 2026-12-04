@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment diners-count-flag.ozen:2:6-2:12: unlimited equipment
+error TYP030 peopleCount diners-count-flag.ozen:9:11-9:41 args=["3", "4"]: people count
+result error errors=1 warnings=0 infos=1
+exit 1

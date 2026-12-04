@@ -1,0 +1,22 @@
+// args: check
+recipe plainRice {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+menu intoAction(people: 2) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  let tossed = toss(staple)
+}
+menu intoAssemble(people: 2) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  let lettuce = buy Lettuce 50 g
+  let plateful = assemble { staple, lettuce }
+}
+menu intoShared(people: 2) {
+  let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
+  serve main {
+    plate shared on Platter { staple }
+  }
+}

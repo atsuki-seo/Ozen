@@ -1,0 +1,5 @@
+error TYP015 type choice-use.ozen:10:21-10:27 args=["Food", "Choice"]: type
+error TYP015 type choice-use.ozen:15:29-15:35 args=["Food", "Choice"]: type
+error TYP015 type choice-use.ozen:20:31-20:37 args=["Food", "Choice"]: type
+result error errors=3 warnings=0 infos=0
+exit 1

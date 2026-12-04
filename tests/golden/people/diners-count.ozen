@@ -1,0 +1,22 @@
+// args: check --options today
+menu forTwo(people: 2) {
+  let bread = buy Naan 2 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+menu forThree(people: 3) {
+  let bread = buy Naan 3 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+menu forFour(people: 4) {
+  let bread = buy Naan 4 pcs
+  serve main {
+    plate shared on FlatPlate { bread }
+  }
+}
+options today {
+  diners: [Diner {}, Diner {}, Diner {}]
+}
