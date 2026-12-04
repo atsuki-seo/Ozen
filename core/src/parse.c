@@ -2025,7 +2025,12 @@ static ozni_index decl(parser *p) {
       return 0;
     }
     advance(p);
+    uint32_t start = cur(p)->start;
     set_text(p, n, qual_name(p));
+    if (n != 0 && !p->failed) {
+      N(p, n)->name_start = start;
+      N(p, n)->name_end = p->prev_end;
+    }
     body_into(p, n, BODY_ACTION);
     return p->failed ? 0 : finish(p, n);
   }

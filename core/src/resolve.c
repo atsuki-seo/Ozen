@@ -1474,7 +1474,8 @@ static void bind_params(walker *w, ozni_index file, ozni_index d) {
   }
 }
 
-static void bind_extended(walker *w, ozni_index name) {
+static void bind_extended(walker *w, const ozni_node *n) {
+  ozni_index name = n->text;
   ozni_project *pr = w->pr;
   ozni_str q = str_of(pr->c, name);
   const char *dot = ozni_memchr(q.p, '.', q.len);
@@ -1486,6 +1487,9 @@ static void bind_extended(walker *w, ozni_index name) {
     d = f.def;
   }
   if (d == NONE) {
+    if (dot != nullptr ? f.kind != F_AMBIGUOUS : f.kind == F_NONE) {
+      ozni_resolve_undefined(w, name, n->name_start, n->name_end);
+    }
     return;
   }
   const ozni_module *tm = M(pr, f.module);
@@ -1530,7 +1534,7 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
       }
       w.in_dish = false;
       if (n->kind == OZNI_N_Extend) {
-        bind_extended(&w, n->text);
+        bind_extended(&w, n);
       }
       resolve_decl_types(&w, m->file, i);
     }
