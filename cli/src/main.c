@@ -469,8 +469,8 @@ static int resolve_config(const project *p, const char *value, bool options, con
     ozni_source src = {value, text, len};
     ozni_limits whole = limits;
     whole.input_bytes = len;
-    char *slice = options ? nullptr : ozni_config_text(&plain, &whole, &src, 1, false, nullptr, &ref);
-    if (options || (slice != nullptr && ref.unread)) {
+    char *slice = ozni_config_text(&plain, &whole, &src, 1, options, nullptr, &ref);
+    if (slice != nullptr && (ref.unread || (options && ref.count == 1))) {
       free(slice);
       out->text = text;
       out->len = len;
@@ -478,7 +478,7 @@ static int resolve_config(const project *p, const char *value, bool options, con
     }
     free(text);
     if (slice != nullptr && ref.count != 1) {
-      fprintf(stderr, "cli: kitchen not found in %s\n", value);
+      fprintf(stderr, options ? "cli: options not found in %s\n" : "cli: kitchen not found in %s\n", value);
       free(slice);
       return 2;
     }
