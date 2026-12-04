@@ -1,0 +1,7 @@
+// args: check
+recipe coldMilk {
+  ingredients { milk: 150 ml }
+  serve main {
+    plate perPerson on smallBowl { milk }
+  }
+}

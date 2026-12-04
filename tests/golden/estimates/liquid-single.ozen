@@ -1,0 +1,9 @@
+// args: check
+// args: check --estimates off
+recipe hotWater {
+  ingredients { water: 200 ml }
+  let boiled = boilWater(water)
+  serve main {
+    plate perPerson on FlatPlate { boiled }
+  }
+}

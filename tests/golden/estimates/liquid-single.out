@@ -1,0 +1,6 @@
+error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: vessel liquid
+result error errors=1 warnings=0 infos=0
+exit 1
+error TYP014 vesselLiquid liquid-single.ozen:7:36-7:42 args=["boiled", "FlatPlate"]: vessel liquid
+result error errors=1 warnings=0 infos=0
+exit 1
