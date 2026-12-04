@@ -1,0 +1,18 @@
+// args: check --entry gohan --kitchen home
+recipe gohan(servings: Count = 4) {
+  ingredients {
+    rice: 75 g per serving
+  }
+  let washed = wash(rice)
+  serve main {
+    plate perPerson on RiceBowl { washed }
+  }
+}
+kitchen home {
+  places {
+    sink: Sink
+  }
+  tableware {
+    bowl: RiceBowl { count: 2 }
+  }
+}

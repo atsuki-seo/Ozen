@@ -1,0 +1,5 @@
+info ASM002 noPlating count-recipe.ozen:2:8-2:13 args=["gohan"]: no plating
+info ASM005 defaultServings count-recipe.ozen:2:8-2:13 args=["4"]: default servings
+error KIT003 vesselShortage count-recipe.ozen:8:5-8:43 args=["RiceBowl", "4", "2"]: vessel shortage
+result error errors=1 warnings=0 infos=2
+exit 1

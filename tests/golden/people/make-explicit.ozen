@@ -1,0 +1,13 @@
+// args: debug ir --entry dinner
+recipe misoSoup(servings: Count = 4) {
+  ingredients {
+    dashi: 150 ml per serving
+  }
+  let soup = boil(dashi, 3 min)
+}
+menu dinner(people: 3) {
+  let soup = make misoSoup(servings: 2)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
