@@ -1,0 +1,17 @@
+// args: check --entry dinner
+recipe misoSoup(servings: Count = 2) {
+  ingredients {
+    tofu: 50 g per serving
+    miso: [any amount]
+  }
+  let soup = simmer([tofu, miso], 5 min)
+}
+
+menu dinner(people: 2) {
+  let first = make misoSoup(servings: 2)
+  let second = make misoSoup(servings: 2)
+  serve main {
+    plate perPerson on SoupBowl { first }
+    plate perPerson on SoupBowl { second }
+  }
+}

@@ -1,0 +1,17 @@
+// args: check
+recipe gohan {
+  ingredients {
+    rice: 300 g
+    salt: [any amount]
+  }
+  let seasoned = season(wash(rice), salt)
+}
+
+menu lunch {
+  let onion = buy Onion 1 pcs
+  let bare = peel(onion)
+  let again = peel(bare)
+  serve main {
+    plate perPerson on SmallBowl { again }
+  }
+}

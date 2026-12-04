@@ -1,0 +1,6 @@
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}

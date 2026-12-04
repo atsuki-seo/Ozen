@@ -1,0 +1,4 @@
+warning TYP003 vagueAmount no-entry-all.ozen:5:11-5:23 args=["salt"]: vague amount
+error TYP006 stateRequired no-entry-all.ozen:13:20-13:24 args=["peel", "x", "bare"]: state required
+result error errors=1 warnings=1 infos=0
+exit 1
