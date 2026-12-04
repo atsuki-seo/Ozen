@@ -1,0 +1,4 @@
+error SAF001 undercooked convert-hazard.ozen:17:36-17:41 args=["Patty", "raw"]: undercooked
+error SAF001 undercooked convert-hazard.ozen:33:36-33:41 args=["Paste", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1

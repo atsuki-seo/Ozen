@@ -1,0 +1,7 @@
+menu dessert
+  %1 = buy Cream 200 ml : Cream 200 ml
+  %2 = whip(%1) : WhippedCream 200 ml with Allergen(milk)
+  serve main
+    plate perPerson on Glass { %2 }
+result ok errors=0 warnings=0 infos=0
+exit 0

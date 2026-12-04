@@ -1,0 +1,9 @@
+// args: debug steps
+recipe carrotRice {
+  ingredients {
+    rice: CookedRice 200 g
+    carrot: Carrot 100 g
+  }
+  let boiled = boil(carrot, 10 min)
+  assemble { rice, boiled }
+}

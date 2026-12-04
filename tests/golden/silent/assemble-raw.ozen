@@ -1,0 +1,6 @@
+// args: check
+menu dinner {
+  serve main {
+    plate perPerson on FlatPlate { assemble { buy Pork 100 g, buy Chicken 100 g } }
+  }
+}

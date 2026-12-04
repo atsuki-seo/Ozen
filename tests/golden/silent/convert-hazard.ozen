@@ -1,0 +1,35 @@
+// args: check
+ingredient Patty : Meat {
+  axes: doneness
+}
+action shapePatty(x: Food<shape != inShell>) -> Patty {
+  uses hands
+  takes 2 min
+}
+recipe hamburg {
+  ingredients {
+    egg: 1 pcs
+    pork: 200 g
+  }
+  let beaten = egg |> crack |> beat
+  let patty = shapePatty([beaten, pork])
+  serve main {
+    plate perPerson on FlatPlate { patty }
+  }
+}
+ingredient Paste {
+  axes: []
+}
+action grindPaste(x: Food) -> Paste {
+  uses hands
+  takes 2 min
+}
+recipe spread {
+  ingredients {
+    chicken: Chicken 100 g
+  }
+  let paste = grindPaste(chicken)
+  serve main {
+    plate perPerson on FlatPlate { paste }
+  }
+}

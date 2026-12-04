@@ -1,0 +1,10 @@
+// args: debug steps --options today
+menu dessert {
+  let cream = whip(buy Cream 200 ml)
+  serve main {
+    plate perPerson on Glass { cream }
+  }
+}
+options today {
+  diners: [Diner { allergies: [milk] }, Diner { }]
+}

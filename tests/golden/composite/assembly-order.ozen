@@ -1,0 +1,12 @@
+// args: debug steps
+recipe stacked {
+  ingredients {
+    tomato: Tomato 100 g
+    rice: CookedRice 200 g
+    carrot: Carrot 100 g
+    onion: Onion 50 g
+  }
+  let base = mix([onion, carrot])
+  let lower = assemble { tomato, base }
+  assemble { rice, lower }
+}

@@ -1,0 +1,5 @@
+error LIN002 insufficient part-over.ozen:6:32-6:40 args=["rice", "300 g", "200 g"]: insufficient
+error LIN002 insufficient part-over.ozen:13:22-13:40 args=["rice", "700 g", "600 g"]: insufficient
+error LIN002 insufficient part-over.ozen:20:8-20:12 args=["rice", "1200 g", "600 g"]: insufficient
+result error errors=3 warnings=0 infos=0
+exit 1

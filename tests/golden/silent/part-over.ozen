@@ -1,0 +1,21 @@
+// args: check
+recipe threeParts {
+  ingredients {
+    rice: 1200 g
+  }
+  combine([rice / 2, rice / 3, rice / 4])
+}
+recipe partThenSplit {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+  let (most, rest) = split(rice, 700 g)
+}
+recipe partThenWhole {
+  ingredients {
+    rice: 1200 g
+  }
+  store(rice / 2)
+  wash(rice)
+}

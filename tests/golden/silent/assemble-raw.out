@@ -1,0 +1,4 @@
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Chicken", "raw"]: undercooked
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Pork", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1
