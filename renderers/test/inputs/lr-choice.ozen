@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+recipe plainRice(servings: Count = 2) {
+  ingredients {
+    rice: 75 g per serving
+  }
+  let washed = wash(rice)
+  let cooked = cookRice(soak(washed, 30 min))
+}
+menu lunch(people: 3) {
+  let staple = choose perPerson from { make plainRice, buy Naan 1 pcs }
+  let leaves = buy Lettuce 50 g
+  serve main {
+    plate perPerson on FlatPlate { staple, leaves }
+  }
+}
+options today {
+  diners: [Diner { picks: [plainRice] }, Diner { picks: [Naan] }, Diner { picks: [plainRice] }]
+}
+kitchen home {
+  places {
+    counter: Counter
+    sink: Sink
+  }
+  tools {
+    bowl: MixingBowl
+    cooker: RiceCooker
+  }
+}
