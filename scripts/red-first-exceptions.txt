@@ -86,3 +86,4 @@ d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and se
 5ce7b3b3737d9eae21ff9caae3d569a3cb7752cd the people/diners-empty golden pins the boundary of S1334 for an empty list, which holds before P4-2
 90ef7ef3f9237d89c841c8ef7834ae79ad3b0533 the people/allergy-unmatched golden pins the diners of S1337 against S1343, added after P4-2 when a mutation check found it unpinned
 71d0b747bd05b3e128d4366ca46bfb39537e7013 the vessels/missing-plate-item-in-error, missing-vessel-of-the-second-dish and missing-vessel-of-an-alternative goldens pin the boundaries of S1346, which hold before KIT005 exists
+667972ad4721ee0f5e056e2dbad456ae28de44f7 the control/if-else and untaken-undefined goldens pin S1241 and the names of S1350, which hold before P5-1
