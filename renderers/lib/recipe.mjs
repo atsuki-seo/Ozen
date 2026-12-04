@@ -101,9 +101,16 @@ function noteText(ph, note) {
   return ph.format(keyFor('property', note.name), {}, words(note.name));
 }
 
+function platedName(ph, nodes, input, opts) {
+  if (input.dish && ph.has(keyFor('dish', input.dish))) {
+    return foodName(ph, { type: input.dish }, opts);
+  }
+  return valueName(ph, nodes, input.node, opts);
+}
+
 export function stepText(ph, defs, nodes, node, opts) {
   if (node.kind === 'plate') {
-    const items = joinList(ph, node.inputs.map((i) => valueName(ph, nodes, i.node, opts)));
+    const items = joinList(ph, node.inputs.map((i) => platedName(ph, nodes, i, opts)));
     const text = ph.format('action-plate', { x: items }, `plate(${items})`);
     const notes = (node.notes || []).map((n) => noteText(ph, n));
     return notes.length > 0 ? ph.format('step-with-notes', { text, notes: joinList(ph, notes) }) : text;
