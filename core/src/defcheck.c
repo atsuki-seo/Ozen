@@ -314,7 +314,8 @@ static void defaults(checker *k, ozni_index holder) {
       defaults(k, p);
     }
     if ((pn->kind != OZNI_N_Param && pn->kind != OZNI_N_TypeField) || pn->first == 0 ||
-        own(k, pn->first)->kind == OZNI_N_Default || !quantity_type(k, pn->first)) {
+        own(k, pn->first)->kind == OZNI_N_Default ||
+        !(quantity_type(k, pn->first) || food_type(k, (decl_ref){k->mod, k->file, holder}, pn->first))) {
       continue;
     }
     for (ozni_index c = pn->first; c != 0; c = own(k, c)->next) {
