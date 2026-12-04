@@ -1,0 +1,15 @@
+// args: check --entry dinner --kitchen home --options today
+menu dinner(people: 4) {
+  let soup = buy Dashi 600 ml
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+kitchen home {
+  tableware {
+    bowl: SoupBowl { count: 2 }
+  }
+}
+options today {
+  diners: [Diner {}, Diner {}, Diner {}, Diner {}]
+}

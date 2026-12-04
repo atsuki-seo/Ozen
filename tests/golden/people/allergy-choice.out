@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment allergy-choice.ozen:8:6-8:11: unlimited equipment
+error SAF004 allergen allergy-choice.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
+result error errors=1 warnings=0 infos=1
+exit 1
