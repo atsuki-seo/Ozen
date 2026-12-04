@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import argparse
+import concurrent.futures
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+spec = importlib.util.spec_from_file_location("format_same", os.path.join(HERE, "check-format-same.py"))
+fs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fs)
+
+DIAG = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+:\d+:\d+-\d+:\d+)(?: args=(\[.*?\]))?(?: |:)")
+RESULT = re.compile(r"^result (ok|error) errors=\d+ warnings=\d+ infos=\d+$")
+ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
+SCHEDULE = {"SCH003", "SCH005", "SCH006", "SCH007", "SCH008", "SCH009", "SCH010", "SCH011"}
+TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
+
+
+def own(code):
+    return code.startswith("EST") or code == "ASM010"
+
+
+def without_estimates(argv):
+    out, k = [], 0
+    while k < len(argv):
+        if argv[k] == "--estimates":
+            k += 2
+            continue
+        out.append(argv[k])
+        k += 1
+    return out
+
+
+def run(ozen, rundir, argv, timeout):
+    try:
+        proc = subprocess.run([ozen, *argv], cwd=rundir, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, None
+    return proc.returncode, proc.stdout.decode("utf-8", "replace") + proc.stderr.decode("utf-8", "replace")
+
+
+def result_line(lines):
+    counts = {"error": 0, "warning": 0, "info": 0}
+    for line in lines:
+        m = DIAG.match(line)
+        if m:
+            counts[m.group(1)] += 1
+    status = "error" if counts["error"] else "ok"
+    return f"result {status} errors={counts['error']} warnings={counts['warning']} infos={counts['info']}"
+
+
+def expected_off(text):
+    lines = text.splitlines()
+    estimated = [DIAG.match(l) for l in lines if DIAG.match(l) and DIAG.match(l).group(2) == "ASM010"]
+    out = []
+    for line in lines:
+        m = DIAG.match(line)
+        if ESTIMATES.match(line) or (m and own(m.group(2))):
+            continue
+        if m and estimated and m.group(2) in SCHEDULE:
+            continue
+        if RESULT.match(line):
+            continue
+        out.append(line)
+    for m in estimated:
+        action = json.loads(m.group(5))[0] if m.group(5) else "?"
+        out.append(f"warning SCH012 durationUnknown {m.group(4)} args={json.dumps([action])}: duration unknown")
+    return out, len(estimated)
+
+
+def counted(lines):
+    found = {}
+    for line in lines:
+        if DIAG.match(line):
+            found[line] = found.get(line, 0) + 1
+    return found
+
+
+def ir_lines(text):
+    return [l for l in text.splitlines() if l.startswith("ir ") or l.startswith("  ")]
+
+
+def time_parts(line):
+    open_at = line.rfind(" [")
+    if open_at < 0 or not line.endswith("]"):
+        return None, []
+    return open_at, line[open_at + 2:-1].split("; ")
+
+
+def masked(line):
+    open_at, parts = time_parts(line)
+    if open_at is None:
+        return line
+    return line[:open_at + 2] + "; ".join("*" if TIME.match(p) else p for p in parts) + "]"
+
+
+def unknown_time(line):
+    return "?" in time_parts(line)[1]
+
+
+def until_without_time(line):
+    return " op " in line and " until=" in line and " time=" not in line
+
+
+def compare_layer(job, ozen, timeout):
+    label, rundir, argv = job
+    base = without_estimates(argv)
+    on_status, on = run(ozen, rundir, [*base, "--estimates", "on"], timeout)
+    off_status, off = run(ozen, rundir, [*base, "--estimates", "off"], timeout)
+    if on is None or off is None:
+        return f"{label}: timed out"
+    for line in off.splitlines():
+        m = DIAG.match(line)
+        if (m and own(m.group(2))) or ESTIMATES.match(line):
+            return f"{label}: reported with the estimates off: {line}"
+    want, estimated = expected_off(on)
+    got = off.splitlines()
+    want_diags, got_diags = counted(want), counted(got)
+    for line in sorted(set(want_diags) | set(got_diags)):
+        if got_diags.get(line, 0) > want_diags.get(line, 0):
+            return f"{label}: only with the estimates off: {line}"
+        if got_diags.get(line, 0) < want_diags.get(line, 0):
+            return f"{label}: missing with the estimates off: {line}"
+    if [l for l in want if not DIAG.match(l)] != [l for l in got if not DIAG.match(l) and not RESULT.match(l)]:
+        return f"{label}: the lines other than diagnostics differ"
+    results = [l for l in got if RESULT.match(l)]
+    if results and results[-1] != result_line(want):
+        return f"{label}: the result line with the estimates off is not {result_line(want)}"
+    want_status = (1 if result_line(want).startswith("result error") else 0) if on_status in (0, 1) else on_status
+    if off_status != want_status:
+        return f"{label}: exits {off_status} with the estimates off, not {want_status}"
+    _, ir_on = run(ozen, rundir, ["debug", "ir", *base[1:], "--estimates", "on"], timeout)
+    _, ir_off = run(ozen, rundir, ["debug", "ir", *base[1:], "--estimates", "off"], timeout)
+    if ir_on is None or ir_off is None:
+        return f"{label}: debug ir timed out"
+    a, b = ir_lines(ir_on), ir_lines(ir_off)
+    if len(a) != len(b):
+        return f"{label}: debug ir has {len(a)} lines with the estimates on and {len(b)} off"
+    times = 0
+    for x, y in zip(a, b):
+        if x != y and masked(x) == masked(y) and unknown_time(y) and not unknown_time(x):
+            times += 1
+        elif x != y:
+            return f"{label}: debug ir differs: {y}"
+    if bool(times) != bool(estimated):
+        return f"{label}: {times} steps lose their time with the estimates off, and {estimated} ASM010 are reported on"
+    return None
+
+
+def changed_paths(since):
+    try:
+        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
+                              text=True, check=True).stdout.strip()
+        names = subprocess.run(["git", "diff", "--name-only", since, "--", "."], cwd=root, capture_output=True,
+                               text=True, check=True).stdout.split()
+        added = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=root,
+                               capture_output=True, text=True, check=True).stdout.split()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return set()
+    return {os.path.join(root, n) for n in names + added}
+
+
+def job_paths(job):
+    label, rundir, argv = job
+    if label.startswith("samples/") or os.path.isdir(label.split(" ")[0]):
+        return os.path.abspath(rundir), True
+    return os.path.abspath(label), False
+
+
+def compare_base(job, ozen, timeout, base_dir, changed):
+    label, rundir, argv = job
+    key = label.replace("/", "%").replace(" ", "@") + ".ir"
+    path, folder = job_paths(job)
+    touched = any(p == path or (folder and p.startswith(path + os.sep)) for p in changed)
+    record = os.path.join(base_dir, key)
+    if touched or not os.path.isfile(record):
+        return "changed", None
+    _, now = run(ozen, rundir, ["debug", "ir", *without_estimates(argv[1:]), "--estimates", "on"], timeout)
+    if now is None:
+        return "differ", f"{label}: timed out"
+    with open(record, encoding="utf-8") as f:
+        then = ir_lines(f.read())
+    now = ir_lines(now)
+    if len(then) != len(now):
+        return "differ", f"{label}: {len(now)} IR lines, {len(then)} at es-start"
+    for x, y in zip(then, now):
+        if x != y and not (until_without_time(x) and masked(x) == masked(y)):
+            return "differ", f"{label}: {y}"
+    return "same", None
+
+
+def jobs_of(dirs):
+    found = []
+    for top in dirs:
+        for entry in fs.entries(top):
+            if os.path.isdir(entry) and os.path.isfile(os.path.join(entry, "expect.yaml")):
+                runs, _ = fs.sample_inputs(entry)
+                found += runs
+                continue
+            g = fs.golden_input(entry)
+            if g:
+                found.append((g[0], g[1], g[2]))
+    return found
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ozen", required=True)
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
+    ap.add_argument("--timeout", type=float, default=30)
+    ap.add_argument("--ir-base")
+    ap.add_argument("--since", default="es-start")
+    ap.add_argument("dirs", nargs="+")
+    a = ap.parse_args()
+    ozen = os.path.abspath(a.ozen)
+    jobs = jobs_of(a.dirs)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+        if a.ir_base:
+            changed = changed_paths(a.since)
+            base_dir = os.path.abspath(a.ir_base)
+            counts = {"same": 0, "differ": 0, "changed": 0}
+            for kind, problem in pool.map(lambda j: compare_base(j, ozen, a.timeout, base_dir, changed), jobs):
+                counts[kind] += 1
+                if problem:
+                    print(problem, file=sys.stderr)
+            print(f"ir-base: {counts['same']} same, {counts['differ']} differ, {counts['changed']} changed inputs")
+            return 0 if counts["differ"] == 0 and counts["same"] > 0 else 1
+        problems = [p for p in pool.map(lambda j: compare_layer(j, ozen, a.timeout), jobs) if p]
+    for p in problems:
+        print(p, file=sys.stderr)
+    print(f"layer: {len(jobs)} inputs, {len(problems)} differ")
+    return 0 if not problems and jobs else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
