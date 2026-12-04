@@ -1,0 +1,8 @@
+ir crackedEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op crack %2 : Egg<shape: cracked> -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+error SAF001 undercooked crack-twice.ozen:4:15-4:31 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired crack-twice.ozen:4:15-4:22 args=["crack", "x", "cracked"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

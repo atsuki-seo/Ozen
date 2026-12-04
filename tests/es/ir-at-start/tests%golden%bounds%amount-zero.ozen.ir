@@ -1,0 +1,6 @@
+ir hiyayakko
+  %1 = in tofu : Tofu 0 pcs
+  %2 = op chill %1 time=600 s : Tofu -> Tofu 0 pcs [Chilling; 600 s; unattended]
+error TYP021 nonPositiveAmount amount-zero.ozen:3:16-3:21 args=["tofu", "0 pcs"]: non positive amount
+result error errors=1 warnings=0 infos=0
+exit 1

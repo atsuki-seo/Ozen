@@ -1,0 +1,11 @@
+ir rawEggBowl
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+ir searedEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op sear %2 : Egg<shape: cracked> -> Egg<doneness: surface, shape: cracked> 1 pcs [hands; 60 s]
+error SAF001 undercooked served-raw.ozen:6:17-6:29 args=["Egg", "raw"]: undercooked
+error SAF001 undercooked served-raw.ozen:10:16-10:36 args=["Egg", "surface"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1

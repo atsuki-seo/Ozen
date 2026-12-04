@@ -1,0 +1,7 @@
+ir salad
+  %1 = in potato : Potato 1 pcs
+  %2 = op peel %1 : Potato -> Potato<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 g : Potato<shape: peeled> -> Potato<shape: cut(slice, 3 g)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error TYP001 dimension mass-for-length.ozen:5:45-5:48 args=["Mass", "Length"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

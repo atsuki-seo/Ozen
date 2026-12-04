@@ -1,0 +1,13 @@
+ir dinner
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op tossIt %1 : Lettuce -> Lettuce 100 g [hands; 120 s]
+  %3 = in cabbage : Cabbage 100 g
+  %4 = op tossIt %3 : Cabbage -> Cabbage 100 g [hands; 120 s]
+  %5 = in pork : Pork 300 g
+  %6 = op stewB %5 : Pork -> Pork<doneness: done> 300 g [hands; 1800 s]
+  wave 1
+  %7 = plate perPerson %2 dish=salad on SmallBowl [hands, Vessel; 18..60 s]
+  %8 = plate perPerson %4 dish=slaw on SmallBowl [hands, Vessel; 18..60 s]
+  %9 = plate perPerson %6 dish=stew on DeepPlate [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

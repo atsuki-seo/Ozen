@@ -1,0 +1,15 @@
+ir warmNaan
+  %1 = in naan : Naan 2 pcs
+  %2 = choose warm %1 : Naan -> Naan 2 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir naanPlate
+  %1 = in bread : Naan
+  %2 = choose warm %1 : Naan -> Naan { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir madeAtHome
+  %1 = in naan : Naan 2 pcs
+  %2 = choose warm %1 : Naan -> Naan 2 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+  %3 = choose warm %2 : Naan -> Naan 2 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir bought
+  %1 = buy Naan : Naan 2 pcs
+  %2 = choose warm %1 : Naan -> Naan 2 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+result ok errors=0 warnings=0 infos=0
+exit 0

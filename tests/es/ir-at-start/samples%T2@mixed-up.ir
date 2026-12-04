@@ -1,0 +1,50 @@
+ir dinner
+  %1 = in rice : Rice 360 ml
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 360 ml [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 360 ml [Container; 1800 s; unattended]
+  %4 = choose cookRice %3 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 360 ml { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %5 = in chicken : Chicken<thigh> 300 g
+  %6 = op cut %5 style=biteSize size=30 mm : Chicken<thigh> -> Chicken<thigh, shape: cut(biteSize, 30 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = in onion : Onion 1 pcs
+  %8 = op peel %7 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %9 = op cut %8 style=slice size=5 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 5 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %10 = in water : Water 200 ml
+  %11 = in dashi : Dashi 5 ml
+  %12 = in sugar : Sugar 15 ml
+  %13 = op combine %6, %9, %10, %11, %12 : Chicken<thigh, shape: cut(biteSize, 30 mm)>, Onion<shape: cut(slice, 5 mm)>, Water, Dashi, Sugar -> Mixture<contains Chicken<thigh, shape: cut(biteSize, 30 mm)>, contains Onion<shape: cut(slice, 5 mm)>, contains Water, contains Dashi, contains Sugar> 663.88..768.544 g with Hazard [0 s]
+  %14 = op simmer %13 time=600 s heat=low : Mixture<contains Chicken<thigh, shape: cut(biteSize, 30 mm)>, contains Onion<shape: cut(slice, 5 mm)>, contains Water, contains Dashi, contains Sugar> -> Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar> 663.88..768.544 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %15 = in egg : Egg 3 pcs
+  %16 = op crack %15 : Egg -> Egg<shape: cracked> 3 pcs [hands, MixingBowl; 12..30 s]
+  %17 = op beat %16 : Egg<shape: cracked> -> Egg<shape: beaten> 3 pcs [hands, MixingBowl; 30..60 s]
+  %18 = op combine %14, %17 : Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar>, Egg<shape: beaten> -> Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar, contains Egg<shape: beaten>> 837.88..960.544 g with Allergen(egg), Hazard [0 s]
+  %19 = op simmer %18 heat=low until=doneness >= par : Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar, contains Egg<shape: beaten>> -> Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar, contains Egg<doneness: par, shape: beaten>> 837.88..960.544 g with Allergen(egg), Hazard [HeatSource<stovetop>, Pot; 60..120 s]
+  %20 = in chicken : Chicken<thigh> 100 g
+  %21 = op cut %20 style=biteSize size=30 mm : Chicken<thigh> -> Chicken<thigh, shape: cut(biteSize, 30 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %22 = in onion : Onion 0.5 pcs
+  %23 = op peel %22 : Onion -> Onion<shape: peeled> 0.5 pcs [hands, WorkSurface; 60..120 s]
+  %24 = op cut %23 style=slice size=5 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 5 mm)> 0.5 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %25 = in water : Water 70 ml
+  %26 = in dashi : Dashi 2.5 ml
+  %27 = in sugar : Sugar 5 ml
+  %28 = op combine %25, %26, %27 : Water, Dashi, Sugar -> Mixture<contains Water, contains Dashi, contains Sugar> 75.4455..77.0229 g [0 s]
+  %29 = op mix %28 : Mixture<contains Water, contains Dashi, contains Sugar> -> Mixture<contains Water, contains Dashi, contains Sugar> 75.4455..77.0229 g [hands, MixingBowl; 30..120 s]
+  %30 = op combine %21, %24, %29 : Chicken<thigh, shape: cut(biteSize, 30 mm)>, Onion<shape: cut(slice, 5 mm)>, Mixture<contains Water, contains Dashi, contains Sugar> -> Mixture<contains Chicken<thigh, shape: cut(biteSize, 30 mm)>, contains Onion<shape: cut(slice, 5 mm)>, contains Water, contains Dashi, contains Sugar> 250.4455..302.0229 g with Hazard [0 s]
+  %31 = op simmer %30 time=600 s heat=low : Mixture<contains Chicken<thigh, shape: cut(biteSize, 30 mm)>, contains Onion<shape: cut(slice, 5 mm)>, contains Water, contains Dashi, contains Sugar> -> Mixture<contains Chicken<thigh, doneness: done, shape: cut(biteSize, 30 mm)>, contains Onion<doneness: done, shape: cut(slice, 5 mm)>, contains Water<doneness: done>, contains Dashi<doneness: done>, contains Sugar> 250.4455..302.0229 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %32 = in tofu : Tofu 150 g
+  %33 = op cut %32 style=dice size=15 mm : Tofu -> Tofu<shape: cut(dice, 15 mm)> 150 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %34 = in water : Water 600 ml
+  %35 = op boilWater %34 : Water -> Water<doneness: done> 600 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %36 = in dashi : Dashi 5 ml
+  %37 = in wakame : Wakame 5 g
+  %38 = op combine %35, %36, %33, %37 : Water<doneness: done>, Dashi, Tofu<shape: cut(dice, 15 mm)>, Wakame -> Mixture<contains Water<doneness: done>, contains Dashi, contains Tofu<shape: cut(dice, 15 mm)>, contains Wakame> 757.39..760.032 g [0 s]
+  %39 = op simmer %38 time=180 s heat=low : Mixture<contains Water<doneness: done>, contains Dashi, contains Tofu<shape: cut(dice, 15 mm)>, contains Wakame> -> Mixture<contains Water<doneness: done>, contains Dashi<doneness: done>, contains Tofu<doneness: done, shape: cut(dice, 15 mm)>, contains Wakame> 757.39..760.032 g [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %40 = in miso : Miso 50 g
+  %41 = op combine %39, %40 : Mixture<contains Water<doneness: done>, contains Dashi<doneness: done>, contains Tofu<doneness: done, shape: cut(dice, 15 mm)>, contains Wakame>, Miso -> Mixture<contains Water<doneness: done>, contains Dashi<doneness: done>, contains Tofu<doneness: done, shape: cut(dice, 15 mm)>, contains Wakame, contains Miso> 807.39..810.032 g [0 s]
+  %42 = op dissolve %41 : Mixture<contains Water<doneness: done>, contains Dashi<doneness: done>, contains Tofu<doneness: done, shape: cut(dice, 15 mm)>, contains Wakame, contains Miso> -> Mixture<contains Water<doneness: done>, contains Dashi<doneness: done>, contains Tofu<doneness: done, shape: cut(dice, 15 mm)>, contains Wakame, contains Miso> 807.39..810.032 g [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+  wave 1
+  %43 = plate perPerson %4 dish=cookedRice, choice { %19 dish=oyakodon: 3, %31 dish=toriDon: 1 } on Donburi [hands, Vessel; 18..60 s]
+  %44 = plate perPerson %42 dish=misoSoup on SoupBowl [hands, Vessel; 18..60 s]
+error SAF004 allergen dinner.ozen:9:17-9:70 args=["egg", "make oyakodon"]: allergen
+warning SAF005 lightlyCookedEgg oyakodon.ozen:15:17-15:67 args=["Egg"]: lightly cooked egg
+result error errors=1 warnings=1 infos=0
+exit 1

@@ -1,0 +1,15 @@
+ir misoSoup
+  %1 = in dashi : Dashi 300 ml
+  %2 = op boil %1 time=300 s : Dashi -> Dashi<doneness: done> 300 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+ir naanPlate
+  %1 = in bread : Naan
+  %2 = choose warm %1 : Naan -> Naan { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir breakfast
+ir lunch
+ir dinner
+  %1 = in dashi : Dashi 600 ml
+  %2 = op boil %1 time=300 s : Dashi -> Dashi<doneness: done> 600 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+error TYP015 type make-sort.ozen:12:38-12:44 args=["Quantity", "String"]: type
+error TYP015 type make-sort.ozen:15:37-15:42 args=["Food", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

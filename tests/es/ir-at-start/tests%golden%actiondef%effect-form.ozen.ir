@@ -1,0 +1,11 @@
+ir dish
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error TYP028 effectForm effect-form.ozen:2:25-2:41 args=["a1", "doneness >= done"]: effect form
+error TYP028 effectForm effect-form.ozen:5:25-5:41 args=["a2", "doneness <= done"]: effect form
+error TYP028 effectForm effect-form.ozen:8:25-8:41 args=["a3", "shape != inShell"]: effect form
+error TYP028 effectForm effect-form.ozen:11:24-11:58 args=["a4", "<doneness: done | browning: light>"]: effect form
+error TYP028 effectForm effect-form.ozen:14:25-14:39 args=["a5", "contains Onion"]: effect form
+error TYP028 effectForm effect-form.ozen:17:25-17:34 args=["a6", "Vegetable"]: effect form
+result error errors=6 warnings=0 infos=0
+exit 1

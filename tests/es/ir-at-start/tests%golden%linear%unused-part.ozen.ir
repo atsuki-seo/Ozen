@@ -1,0 +1,8 @@
+ir gohan
+  %1 = in rice : Rice 450 g
+  %2 = op split %1 amount=300 g : Rice -> (Rice 300 g, Rice 150 g) [0 s]
+  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %4 = op soak %3 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+info LIN003 leftoverPart unused-part.ozen:3:17-3:22 args=["spare", "150 g"]: leftover part
+result ok errors=0 warnings=0 infos=1
+exit 0

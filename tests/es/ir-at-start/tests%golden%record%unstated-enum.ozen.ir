@@ -1,0 +1,7 @@
+ir friedEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op fry %2 time=120 s heat=[unstated] : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
+  %4 = op stir %3 heat=[unstated] : Egg<doneness: done, shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, HeatSource<stovetop>, Pot; 0 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

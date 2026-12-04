@@ -1,0 +1,11 @@
+ir dinner
+  %1 = buy Dashi : Dashi 450 ml
+  %2 = buy Milk : Milk 600 ml
+  %3 = buy Naan : Naan 3 pcs
+  wave 1
+  %4 = plate perPerson %1 on SoupBowl [hands, Vessel; 18..60 s]
+  %5 = plate perPerson %2 on Glass [hands, Vessel; 18..60 s]
+  %6 = plate shared %3 on Platter [hands, Vessel; 18..60 s]
+error KIT003 vesselShortage plate-count.ozen:8:5-8:39 args=["Glass", "3", "2"]: vessel shortage
+result error errors=1 warnings=0 infos=0
+exit 1

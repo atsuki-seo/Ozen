@@ -1,0 +1,12 @@
+ir oyakoTopping
+  %1 = in chicken : Chicken 100 g
+  %2 = op cut %1 style=biteSize size=30 mm : Chicken -> Chicken<shape: cut(biteSize, 30 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 time=600 s heat=low : Chicken<shape: cut(biteSize, 30 mm)> -> Chicken<doneness: done, shape: cut(biteSize, 30 mm)> 100 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %4 = in egg : Egg 1 pcs
+  %5 = op crack %4 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %6 = op beat %5 : Egg<shape: cracked> -> Egg<shape: beaten> 1 pcs [hands, MixingBowl; 30..60 s]
+  %7 = op combine %3, %6 : Chicken<doneness: done, shape: cut(biteSize, 30 mm)>, Egg<shape: beaten> -> Mixture<contains Chicken<doneness: done, shape: cut(biteSize, 30 mm)>, contains Egg<shape: beaten>> 158..164 g with Allergen(egg), Hazard [0 s]
+  %8 = op coddle %7 : Mixture<contains Chicken<doneness: done, shape: cut(biteSize, 30 mm)>, contains Egg<shape: beaten>> -> Mixture<contains Chicken<doneness: done, shape: cut(biteSize, 30 mm)>, contains Egg<doneness: par, shape: beaten>> 158..164 g with Allergen(egg), Hazard [hands; 120 s]
+warning SAF005 lightlyCookedEgg mixture-par.ozen:11:17-11:41 args=["Egg"]: lightly cooked egg
+result ok errors=0 warnings=1 infos=0
+exit 0

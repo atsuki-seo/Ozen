@@ -1,0 +1,14 @@
+ir vegetables
+  %1 = in carrot : Carrot 3 pcs
+  %2 = op wash %1/3 : Carrot -> Carrot<prep has washed> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op wash %1/3 : Carrot -> Carrot<prep has washed> 1 pcs [hands, Washing; 60..180 s]
+  %4 = op wash %1/3 : Carrot -> Carrot<prep has washed> 1 pcs [hands, Washing; 60..180 s]
+warning LIN005 unusedValue repeat-count.ozen:4:5-4:10 args=["onion", "Onion"]: unused value
+warning LIN005 unusedValue repeat-count.ozen:6:5-6:11 args=["potato", "Potato"]: unused value
+warning LIN005 unusedValue repeat-count.ozen:7:5-7:12 args=["cabbage", "Cabbage"]: unused value
+warning LIN005 unusedValue repeat-count.ozen:8:5-8:11 args=["tomato", "Tomato"]: unused value
+error TYP015 type repeat-count.ozen:16:10-16:13 args=["Count", "Range"]: type
+error TYP015 type repeat-count.ozen:19:10-19:12 args=["Count", "Range"]: type
+error TYP015 type repeat-count.ozen:22:10-22:15 args=["Count", "Range"]: type
+result error errors=3 warnings=4 infos=0
+exit 1

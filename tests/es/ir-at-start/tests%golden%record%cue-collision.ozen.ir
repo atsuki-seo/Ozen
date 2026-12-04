@@ -1,0 +1,27 @@
+ir riceCake
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %3 = op simmer %2 heat=low until=sticky : Rice<prep has washed> -> Rice<doneness: done, prep has washed> 300 g [HeatSource<stovetop>, Pot; ?]
+  %4 = in water : Water 200 ml
+  %5 = op simmer %4 heat=high until=boiling : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; ?]
+  %6 = in roux : CurryRoux 20 g
+  %7 = op simmer %6 heat=low until=glossy : CurryRoux -> CurryRoux 20 g [HeatSource<stovetop>, Pot; ?]
+  %8 = op simmer %3 heat=low until=done : Rice<doneness: done, prep has washed> -> Rice<doneness: done, prep has washed> 300 g [HeatSource<stovetop>, Pot; ?]
+  %9 = op combine %8, %5, %7 : Rice<doneness: done, prep has washed>, Water<doneness: done>, CurryRoux -> Mixture<contains Rice<doneness: done, prep has washed>, contains Water<doneness: done>, contains CurryRoux> 519.13..519.994 g with Allergen(milk), Allergen(wheat) [0 s]
+  %10 = op mix %9 : Mixture<contains Rice<doneness: done, prep has washed>, contains Water<doneness: done>, contains CurryRoux> -> Mixture<contains Rice<doneness: done, prep has washed>, contains Water<doneness: done>, contains CurryRoux> 519.13..519.994 g with Allergen(milk), Allergen(wheat) [hands, MixingBowl; 30..120 s]
+error REC004 positionMissing cue-collision.ozen:4:8-4:16 args=["servings"]: position missing
+error REC005 sourceMissing cue-collision.ozen:4:8-4:16 args=["riceCake"]: source missing
+error REC004 positionMissing cue-collision.ozen:6:5-6:16 args=["rice"]: position missing
+error REC004 positionMissing cue-collision.ozen:7:5-7:18 args=["water"]: position missing
+error REC004 positionMissing cue-collision.ozen:8:5-8:25 args=["roux"]: position missing
+error REC004 positionMissing cue-collision.ozen:10:3-10:61 args=["wash"]: position missing
+warning SCH012 durationUnknown cue-collision.ozen:10:17-10:61 args=["simmer"]: duration unknown
+error REC004 positionMissing cue-collision.ozen:11:3-11:57 args=["simmer"]: position missing
+warning SCH012 durationUnknown cue-collision.ozen:11:16-11:57 args=["simmer"]: duration unknown
+error REC004 positionMissing cue-collision.ozen:12:3-12:54 args=["simmer"]: position missing
+warning SCH012 durationUnknown cue-collision.ozen:12:16-12:54 args=["simmer"]: duration unknown
+error REC004 positionMissing cue-collision.ozen:13:3-13:53 args=["simmer"]: position missing
+warning SCH012 durationUnknown cue-collision.ozen:13:14-13:53 args=["simmer"]: duration unknown
+error REC004 positionMissing cue-collision.ozen:14:3-14:41 args=["mix"]: position missing
+result error errors=10 warnings=4 infos=0
+exit 1

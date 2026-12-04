@@ -1,0 +1,5 @@
+ir onionBowl
+  %1 = in onion : Onion 1 pcs
+  %2 = op mix %1 : Onion -> Onion 1 pcs [hands, MixingBowl; 30..120 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

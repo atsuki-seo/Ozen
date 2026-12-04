@@ -1,0 +1,20 @@
+ir dinner
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op fry %2 time=[unstated] heat=medium : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
+  %4 = in dashi : Dashi 300 ml
+  %5 = op simmer %4 time=600 s heat=low : Dashi -> Dashi<doneness: done> 300 ml [HeatSource<stovetop>, Pot; 600 s; unattended]
+error REC004 positionMissing schedule-menu.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing schedule-menu.ozen:2:8-2:16 args=["friedEgg"]: source missing
+error REC004 positionMissing schedule-menu.ozen:3:17-3:27 args=["egg"]: position missing
+error REC004 positionMissing schedule-menu.ozen:4:3-4:56 args=["crack"]: position missing
+warning SCH012 durationUnknown schedule-menu.ozen:4:15-4:56 args=["fry"]: duration unknown
+error REC004 positionMissing schedule-menu.ozen:6:8-6:12 args=["servings"]: position missing
+error REC005 sourceMissing schedule-menu.ozen:6:8-6:12 args=["soup"]: source missing
+error REC004 positionMissing schedule-menu.ozen:7:17-7:30 args=["dashi"]: position missing
+error REC004 positionMissing schedule-menu.ozen:8:3-8:48 args=["simmer"]: position missing
+info ASM002 noPlating schedule-menu.ozen:10:6-10:12 args=["dinner"]: no plating
+info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
+warning LIN005 unusedValue schedule-menu.ozen:11:7-11:10 args=["egg", "Egg<doneness: done, shape: cracked>"]: unused value
+result error errors=8 warnings=2 infos=2
+exit 1

@@ -1,0 +1,9 @@
+ir gohan
+  %1 = in pork : Pork 100 g
+  %2 = op wash %1 : Pork -> Pork<prep has washed> 100 g [hands, Washing; 60..180 s]
+warning LIN005 unusedValue condition-on-an-unknown-name.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
+warning LIN005 unusedValue condition-on-an-unknown-name.ozen:6:5-6:10 args=["onion", "Onion"]: unused value
+error NAM012 arity condition-on-an-unknown-name.ozen:8:24-8:25 args=["ceil"]: arity
+error SAF001 undercooked condition-on-an-unknown-name.ozen:25:16-25:26 args=["Pork", "raw"]: undercooked
+result error errors=2 warnings=2 infos=0
+exit 1

@@ -1,0 +1,7 @@
+ir dish
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+error NAM001 undefined takes-undefined.ozen:4:9-4:13 args=["Nope"]: undefined
+error TYP001 dimension takes-undefined.ozen:8:9-8:12 args=["Mass", "Time"]: dimension
+result error errors=2 warnings=0 infos=0
+exit 1

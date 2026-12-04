@@ -1,0 +1,19 @@
+ir yakisoba
+  %1 = in cabbage : Cabbage 150 g
+  %2 = op cut %1 style=roughChop size=30 mm : Cabbage -> Cabbage<shape: cut(roughChop, 30 mm)> 150 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in noodles : SteamedNoodles 2 pcs
+  %4 = op loosen %3 : SteamedNoodles -> SteamedNoodles 2 pcs [hands; 30..60 s]
+  %5 = in pork : Komagire<shape: cut()> 100 g
+  %6 = op fry %5 time=180 s heat=high : Komagire<shape: cut()> -> Komagire<doneness: done, browning: light, shape: cut()> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+  %7 = in sprouts : BeanSprouts 100 g
+  %8 = op combine %6, %2, %7 : Komagire<doneness: done, browning: light, shape: cut()>, Cabbage<shape: cut(roughChop, 30 mm)>, BeanSprouts -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<shape: cut(roughChop, 30 mm)>, contains BeanSprouts> 350 g with Hazard [0 s]
+  %9 = op fry %8 time=120 s heat=high : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<shape: cut(roughChop, 30 mm)>, contains BeanSprouts> -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>> 350 g with Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
+  %10 = op combine %9, %4 : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>>, SteamedNoodles -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>, contains SteamedNoodles> 630..670 g with Allergen(wheat), Hazard [0 s]
+  %11 = op fry %10 time=120 s heat=high : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>, contains SteamedNoodles> -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>, contains SteamedNoodles<browning: light>> 630..670 g with Allergen(wheat), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
+  %12 = in sauce : WorcesterSauce 45 ml
+  %13 = op season %11, %12 : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>, contains SteamedNoodles<browning: light>>, WorcesterSauce -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Cabbage<doneness: done, browning: light, shape: cut(roughChop, 30 mm)>, contains BeanSprouts<doneness: done>, contains SteamedNoodles<browning: light>> 630..670 g with Allergen(wheat), Hazard [hands; 12..30 s]
+  wave 1
+  %14 = plate perPerson %13 on FlatPlate [hands, Vessel; 18..60 s]
+info ASM005 defaultServings yakisoba.ozen:2:8-2:16 args=["2"]: default servings
+result ok errors=0 warnings=0 infos=1
+exit 0

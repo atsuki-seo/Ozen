@@ -1,0 +1,8 @@
+ir curry
+  %1 = in pork : Pork 200 g
+  %2 = op fry %1 time=300 s heat=medium : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  wave 1
+  %3 = plate perPerson %2 on DeepPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment level-1.ozen:2:8-2:13: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

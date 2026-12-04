@@ -1,0 +1,11 @@
+ir lunch
+  %1 = in banana : Banana 1 pcs
+  %2 = in milk : Milk 200 ml
+  %3 = op combine %1, %2 : Banana, Milk -> Mixture<contains Banana, contains Milk> 305.4..357 g with Allergen(milk), RawEdible [0 s]
+  %4 = op blend %3 : Mixture<contains Banana, contains Milk> -> Mixture<contains Banana<shape: pureed>, contains Milk> 305.4..357 g with Allergen(milk), RawEdible [Blending; 30..90 s]
+  wave 1
+  %5 = plate perPerson %4 dish=bananaMilk on Glass [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment allergy-made.ozen:9:6-9:11: unlimited equipment
+error SAF004 allergen allergy-made.ozen:12:5-12:39 args=["milk", "drink"]: allergen
+result error errors=1 warnings=0 infos=1
+exit 1

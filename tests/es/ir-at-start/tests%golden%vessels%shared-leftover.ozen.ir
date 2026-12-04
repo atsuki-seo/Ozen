@@ -1,0 +1,12 @@
+ir stew
+  %1 = in pork : Pork 300 g
+  %2 = op stewB %1 : Pork -> Pork<doneness: done> 300 g [hands; 1800 s]
+ir dinner
+  %1 = in pork : Pork 300 g
+  %2 = op stewB %1 : Pork -> Pork<doneness: done> 300 g [hands; 1800 s]
+  %3 = op split %2 amount=200 g : Pork<doneness: done> -> (Pork<doneness: done> 200 g, Pork<doneness: done> 100 g) [0 s]
+  wave 1
+  %4 = plate shared %3.1 dish=stew on Platter [hands, Vessel; 18..60 s]
+info LIN003 leftoverPart shared-leftover.ozen:13:16-13:24 args=["leftover", "100 g"]: leftover part
+result ok errors=0 warnings=0 infos=1
+exit 0

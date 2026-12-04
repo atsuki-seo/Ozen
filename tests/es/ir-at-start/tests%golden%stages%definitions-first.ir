@@ -1,0 +1,8 @@
+ir gohan
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+info ASM002 noPlating main.ozen:1:8-1:13 args=["gohan"]: no plating
+info ASM004 unlimitedEquipment main.ozen:1:8-1:13: unlimited equipment
+error TYP001 dimension pantry/house.ozen:1:38-1:42 args=["Volume", "Time"]: dimension
+result error errors=1 warnings=0 infos=2
+exit 1

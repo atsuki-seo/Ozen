@@ -1,0 +1,9 @@
+ir vegetableCup
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in carrot : Carrot 1 pcs
+  %4 = op combine %3, %2 : Carrot, Onion<shape: peeled> -> Mixture<contains Carrot, contains Onion<shape: peeled>> 300..450 g [0 s]
+  %5 = op fill %4 : Mixture<contains Carrot, contains Onion<shape: peeled>> -> Mixture<contains Carrot, contains Onion<shape: peeled>> 300..450 g [hands; 60 s]
+error TYP006 stateRequired list-fail.ozen:10:30-10:36 args=["fill", "x", "peeled"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

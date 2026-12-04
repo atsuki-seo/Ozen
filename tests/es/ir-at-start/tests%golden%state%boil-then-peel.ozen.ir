@@ -1,0 +1,6 @@
+ir potatoSalad
+  %1 = in potato : Potato 2 pcs
+  %2 = op boil %1 time=1200 s : Potato -> Potato<doneness: done> 2 pcs [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %3 = op peel %2 : Potato<doneness: done> -> Potato<doneness: done, shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,6 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM001 undefined name-default-food.ozen:2:39-2:45 args=["nosuch"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1

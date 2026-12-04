@@ -1,0 +1,11 @@
+ir sub
+  %1 = in water : Water 200 ml
+  %2 = op boil %1 time=180 s : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+ir dinner
+  %1 = in water : Water 100 ml
+  %2 = op boil %1 time=120 s : Water -> Water<doneness: done> 100 ml [HeatSource<stovetop>, Pot; 120 s; unattended]
+error NAM012 arity make-args.ozen:9:35-9:36 args=["sub"]: arity
+error NAM012 arity make-args.ozen:9:38-9:39 args=["sub"]: arity
+error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: unknown argument
+result error errors=3 warnings=0 infos=0
+exit 1

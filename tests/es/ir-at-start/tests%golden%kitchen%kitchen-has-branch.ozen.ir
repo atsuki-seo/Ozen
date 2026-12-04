@@ -1,0 +1,6 @@
+ir roastPork
+  %1 = in pork : Pork 200 g
+  %2 = op fry %1 time=300 s heat=medium : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+info SCH002 kitchenDependent kitchen-has-branch.ozen:15:6-15:23 args=["kitchen.has(Oven)"]: kitchen dependent
+result ok errors=0 warnings=0 infos=1
+exit 0

@@ -1,0 +1,33 @@
+ir curry
+  %1 = in rice : CookedRice 200 g
+  %2 = in milk : Milk 100 ml
+  %3 = op assemble %1, %2 : CookedRice, Milk -> Assembly<contains CookedRice, contains Milk> with Allergen(milk) [hands, Vessel; 60..180 s]
+  %4 = in pork : Pork 100 g
+  %5 = op fry %4 time=600 s heat=medium : Pork -> Pork<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 600 s]
+  %6 = in lettuce : Lettuce 30 g
+  %7 = op assemble %5, %6 : Pork<doneness: done, browning: light>, Lettuce -> Assembly<contains Pork<doneness: done, browning: light>, contains Lettuce> 130 g with Hazard [hands, Vessel; 60..180 s]
+  %8 = in buri : Buri 50 g
+  %9 = op assemble %8, %3 : Buri, Assembly<contains CookedRice, contains Milk> -> Assembly<contains Buri, contains CookedRice, contains Milk> with Allergen(milk), Hazard [hands, Vessel; 60..180 s]
+  wave 1
+  %10 = plate perPerson %9 on FlatPlate [hands, Vessel; 18..60 s]
+  %11 = plate perPerson %7 on FlatPlate [hands, Vessel; 18..60 s]
+ir nested
+  %1 = in pork : Pork 100 g
+  %2 = in chicken : Chicken 100 g
+  %3 = op assemble %1, %2 : Pork, Chicken -> Assembly<contains Pork, contains Chicken> 200 g with Hazard [hands, Vessel; 60..180 s]
+  %4 = in egg : Egg 2 pcs
+  %5 = op assemble %3, %4 : Assembly<contains Pork, contains Chicken>, Egg -> Assembly<contains Pork, contains Chicken, contains Egg> with Allergen(egg), Hazard [hands, Vessel; 60..180 s]
+  %6 = op fry %5 time=600 s heat=medium : Assembly<contains Pork, contains Chicken, contains Egg> -> Assembly<contains Pork<doneness: done, browning: light>, contains Chicken<doneness: done, browning: light>, contains Egg<doneness: done>> with Allergen(egg), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 600 s]
+  wave 1
+  %7 = plate perPerson %6 on FlatPlate [hands, Vessel; 18..60 s]
+ir twice
+  wave 1
+  %1 = in pork : Pork 100 g
+  %2 = in pork2 : Pork 100 g
+  %3 = op assemble %1, %2 : Pork, Pork -> Assembly<contains Pork> 200 g with Hazard [hands, Vessel; 60..180 s]
+  %4 = plate perPerson %3 on FlatPlate [hands, Vessel; 18..60 s]
+error TYP014 vesselLiquid assembly-traits.ozen:14:36-14:41 args=["third", "FlatPlate"]: vessel liquid
+error TYP006 stateRequired assembly-traits.ozen:26:19-26:24 args=["fry", "x", "outer"]: state required
+error SAF001 undercooked assembly-traits.ozen:37:36-37:60 args=["Pork", "raw"]: undercooked
+result error errors=3 warnings=0 infos=0
+exit 1

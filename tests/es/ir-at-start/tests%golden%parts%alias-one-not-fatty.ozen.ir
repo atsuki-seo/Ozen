@@ -1,0 +1,6 @@
+ir nikomi
+  %1 = in mixedPork : Mixed 300 g
+  %2 = op braise %1 : Mixed -> Mixed<doneness: done> 300 g [0 s]
+error TYP011 aliasCandidates alias-one-not-fatty.ozen:5:24-5:33 args=["braise", "x", "mixedPork", "leg"]: alias candidates
+result error errors=1 warnings=0 infos=0
+exit 1

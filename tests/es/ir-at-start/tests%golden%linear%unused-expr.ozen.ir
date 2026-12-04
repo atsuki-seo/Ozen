@@ -1,0 +1,11 @@
+ir misoSoup
+  %1 = in tofu : Tofu 150 g
+  %2 = op cut %1 style=dice size=15 mm : Tofu -> Tofu<shape: cut(dice, 15 mm)> 150 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in water : Water 600 ml
+  %4 = op boilWater %3 : Water -> Water<doneness: done> 600 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %5 = in miso : Miso 50 g
+  %6 = op combine %4, %5 : Water<doneness: done>, Miso -> Mixture<contains Water<doneness: done>, contains Miso> 647.39..649.982 g [0 s]
+  %7 = op dissolve %6 : Mixture<contains Water<doneness: done>, contains Miso> -> Mixture<contains Water<doneness: done>, contains Miso> 647.39..649.982 g [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+warning LIN005 unusedValue unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "Tofu<shape: cut(dice, 15 mm)>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

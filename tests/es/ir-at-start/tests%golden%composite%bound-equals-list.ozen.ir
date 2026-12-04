@@ -1,0 +1,58 @@
+ir notEqualList
+  %1 = in egg : Egg 1 pcs
+  %2 = op boil %1 time=600 s : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = in water : Water 100 ml
+  %4 = op combine %2, %3 : Egg<doneness: done>, Water -> Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard [0 s]
+  %5 = op mix %4 : Mixture<contains Egg<doneness: done>, contains Water> -> Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard [hands, MixingBowl; 30..120 s]
+ir notEqualBound
+  %1 = in egg : Egg 1 pcs
+  %2 = op boil %1 time=600 s : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = in water : Water 100 ml
+  %4 = op combine %2, %3 : Egg<doneness: done>, Water -> Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard [0 s]
+  %5 = op mix %4 : Mixture<contains Egg<doneness: done>, contains Water> -> Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard [hands, MixingBowl; 30..120 s]
+ir equalList
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in carrot : Carrot 1 pcs
+  %4 = op peel %3 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %5 = op combine %2, %4 : Onion<shape: peeled>, Carrot<shape: peeled> -> Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> 300..450 g [0 s]
+  %6 = op rinsePeeled %5 : Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> -> Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> 300..450 g [hands; 60 s]
+ir equalBound
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in carrot : Carrot 1 pcs
+  %4 = op peel %3 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %5 = op combine %2, %4 : Onion<shape: peeled>, Carrot<shape: peeled> -> Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> 300..450 g [0 s]
+  %6 = op rinsePeeled %5 : Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> -> Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> 300..450 g [hands; 60 s]
+ir hasList
+  %1 = in cucumber : Cucumber 1 pcs
+  %2 = op wash %1 : Cucumber -> Cucumber<prep has washed> 1 pcs [hands, Washing; 60..180 s]
+  %3 = in wakame : Wakame 10 g
+  %4 = op soak %3 time=600 s : Wakame -> Wakame<prep has soaked(600 s)> 10 g [Container; 600 s; unattended]
+  %5 = op combine %2, %4 : Cucumber<prep has washed>, Wakame<prep has soaked(600 s)> -> Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> 80..210 g with RawEdible [0 s]
+  %6 = op drain %5 : Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> -> Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> 80..210 g with RawEdible [hands, Colander; 30..60 s]
+ir hasBound
+  %1 = in cucumber : Cucumber 1 pcs
+  %2 = op wash %1 : Cucumber -> Cucumber<prep has washed> 1 pcs [hands, Washing; 60..180 s]
+  %3 = in wakame : Wakame 10 g
+  %4 = op soak %3 time=600 s : Wakame -> Wakame<prep has soaked(600 s)> 10 g [Container; 600 s; unattended]
+  %5 = op combine %2, %4 : Cucumber<prep has washed>, Wakame<prep has soaked(600 s)> -> Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> 80..210 g with RawEdible [0 s]
+  %6 = op drain %5 : Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> -> Mixture<contains Cucumber<prep has washed>, contains Wakame<prep has soaked(600 s)>> 80..210 g with RawEdible [hands, Colander; 30..60 s]
+ir orderedList
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op boil %1 time=600 s : Carrot -> Carrot<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = in sugar : Sugar 10 g
+  %4 = op combine %2, %3 : Carrot<doneness: done>, Sugar -> Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g [0 s]
+  %5 = op holdWarm %4 : Mixture<contains Carrot<doneness: done>, contains Sugar> -> Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g [hands; 60 s]
+ir orderedBound
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op boil %1 time=600 s : Carrot -> Carrot<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = in sugar : Sugar 10 g
+  %4 = op combine %2, %3 : Carrot<doneness: done>, Sugar -> Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g [0 s]
+  %5 = op holdWarm %4 : Mixture<contains Carrot<doneness: done>, contains Sugar> -> Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g [hands; 60 s]
+error TYP006 stateRequired bound-equals-list.ozen:16:8-16:14 args=["mix", "x", "boiled"]: state required
+error TYP006 stateRequired bound-equals-list.ozen:25:7-25:12 args=["mix", "x", "mixed"]: state required
+error TYP006 stateRequired bound-equals-list.ozen:63:21-63:26 args=["holdWarm", "x", "sugar"]: state required
+error TYP006 stateRequired bound-equals-list.ozen:72:12-72:17 args=["holdWarm", "x", "mixed"]: state required
+result error errors=4 warnings=0 infos=0
+exit 1

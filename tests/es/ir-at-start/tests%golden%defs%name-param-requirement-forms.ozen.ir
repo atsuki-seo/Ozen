@@ -1,0 +1,15 @@
+ir porridge
+  %1 = in rice : Rice
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> [Container; 1800 s; unattended]
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error TYP013 axisValue name-param-requirement-forms.ozen:2:39-2:42 args=["doneness", "dne"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:6:30-6:35 args=["shape", "style"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:10:33-10:36 args=["doneness", "don"]: axis value
+error TYP029 declarationKind name-param-requirement-forms.ozen:13:25-13:30 args=["Onion", "axis", "ingredient"]: declaration kind
+error TYP029 declarationKind name-param-requirement-forms.ozen:13:47-13:51 args=["peel", "axis", "action"]: declaration kind
+error TYP013 axisValue name-param-requirement-forms.ozen:17:29-17:33 args=["shape", "cutt"]: axis value
+error TYP013 axisValue name-param-requirement-forms.ozen:21:38-21:41 args=["doneness", "dun"]: axis value
+result error errors=7 warnings=0 infos=0
+exit 1

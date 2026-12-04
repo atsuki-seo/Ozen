@@ -1,0 +1,13 @@
+ir dinner
+  %1 = buy Onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op peel %2 : Onion<shape: peeled> -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = in stock : Dashi
+  %5 = op combine %3, %4 : Onion<shape: peeled>, Dashi -> Mixture<contains Onion<shape: peeled>, contains Dashi> [0 s]
+  %6 = op simmer %5 time=1200 s heat=low : Mixture<contains Onion<shape: peeled>, contains Dashi> -> Mixture<contains Onion<doneness: done, shape: peeled>, contains Dashi<doneness: done>> [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  wave 1
+  %7 = plate perPerson %6 dish=onionSoup on SoupBowl [hands, Vessel; 18..60 s]
+error TYP006 stateRequired make-entry-only.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-entry-only.ozen:10:14-10:43: state required
+info ASM004 unlimitedEquipment make-entry-only.ozen:7:6-7:12: unlimited equipment
+result error errors=1 warnings=0 infos=1
+exit 1

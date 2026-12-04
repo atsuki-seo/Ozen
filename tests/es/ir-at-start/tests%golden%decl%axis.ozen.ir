@@ -1,0 +1,5 @@
+error NAM024 reservedName axis.ozen:2:1-2:52 args=["doneness"]: reserved name
+error NAM024 reservedName axis.ozen:3:1-8:2 args=["shape"]: reserved name
+info NAM006 localOverride axis.ozen:9:1-9:47 args=["prep", "std.prelude"]: local override
+result error errors=2 warnings=0 infos=1
+exit 1

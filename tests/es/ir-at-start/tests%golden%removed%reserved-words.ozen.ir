@@ -1,0 +1,9 @@
+error SYN009 reservedWord reserved-words.ozen:9:7-9:13 args=["branch"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:10:7-10:10 args=["for"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:11:7-11:12 args=["macro"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:12:7-12:15 args=["parallel"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:13:7-13:12 args=["quote"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:14:7-14:15 args=["requires"]: reserved word
+error SYN009 reservedWord reserved-words.ozen:15:7-15:12 args=["where"]: reserved word
+result error errors=7 warnings=0 infos=0
+exit 1

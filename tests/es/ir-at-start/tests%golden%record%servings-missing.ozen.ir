@@ -1,0 +1,26 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir soup
+  %1 = in water : Water 200 ml
+  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir rice
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+ir supper
+  %1 = in water : Water 200 ml
+  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+error REC003 servingsMissing servings-missing.ozen:2:8-2:13 args=["broth"]: servings missing
+error REC005 sourceMissing servings-missing.ozen:2:8-2:13 args=["broth"]: source missing
+error REC004 positionMissing servings-missing.ozen:4:5-4:18 args=["water"]: position missing
+error REC004 positionMissing servings-missing.ozen:6:3-6:27 args=["warm"]: position missing
+error REC004 positionMissing servings-missing.ozen:9:8-9:12 args=["servings"]: position missing
+error REC005 sourceMissing servings-missing.ozen:9:8-9:12 args=["soup"]: source missing
+error REC004 positionMissing servings-missing.ozen:11:5-11:18 args=["water"]: position missing
+error REC004 positionMissing servings-missing.ozen:13:3-13:27 args=["warm"]: position missing
+error REC003 servingsMissing servings-missing.ozen:16:8-16:12 args=["rice"]: servings missing
+error REC005 sourceMissing servings-missing.ozen:16:8-16:12 args=["rice"]: source missing
+error REC004 positionMissing servings-missing.ozen:18:5-18:16 args=["rice"]: position missing
+error REC004 positionMissing servings-missing.ozen:20:3-20:26 args=["wash"]: position missing
+result error errors=12 warnings=0 infos=0
+exit 1

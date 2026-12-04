@@ -1,0 +1,13 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = in salt : Salt 1 g
+  %3 = in pepper : Pepper 1 g
+  %4 = op combine %1, %2, %3 : Water, Salt, Pepper -> Mixture<contains Water, contains Salt, contains Pepper> 201.13..201.994 g [0 s]
+  %5 = op mix %4 : Mixture<contains Water, contains Salt, contains Pepper> -> Mixture<contains Water, contains Salt, contains Pepper> 201.13..201.994 g [hands, MixingBowl; 30..120 s]
+  %6 = op simmer %5 time=300 s heat=low : Mixture<contains Water, contains Salt, contains Pepper> -> Mixture<contains Water<doneness: done>, contains Salt, contains Pepper> 201.13..201.994 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+error REC004 positionMissing supplied-no-reason.ozen:8:5-8:41 args=["salt"]: position missing
+error TYP025 recordMark supplied-no-reason.ozen:8:20-8:41 args=["supplied", "reason"]: record mark
+error REC004 positionMissing supplied-no-reason.ozen:9:5-9:57 args=["pepper"]: position missing
+error TYP025 recordMark supplied-no-reason.ozen:9:24-9:57 args=["supplied", "reason"]: record mark
+result error errors=4 warnings=0 infos=0
+exit 1

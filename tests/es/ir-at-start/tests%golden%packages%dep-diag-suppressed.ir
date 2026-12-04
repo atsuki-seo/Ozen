@@ -1,0 +1,5 @@
+ir stockBase
+ir soup
+warning LIN005 unusedValue soup.ozen:3:17-3:23 args=["bonito", "Katsuobushi"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

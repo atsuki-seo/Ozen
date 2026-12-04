@@ -1,0 +1,16 @@
+ir plated
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op wash %1 : Lettuce -> Lettuce<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %3 = op tear %2 : Lettuce<prep has washed> -> Lettuce<shape: cut(biteSize), prep has washed> 100 g [hands; 30..120 s]
+  wave 1
+  %4 = plate perPerson %3 on Bowl [hands, Vessel; 18..60 s]
+ir assembled
+  %1 = in flakes : Cornflakes 30 g
+  %2 = op assemble %1 : Cornflakes -> Assembly<contains Cornflakes> 30 g [hands, Vessel; 60..180 s]
+error TYP015 type item-sorts.ozen:8:37-8:40 args=["Food", "Quantity"]: type
+error TYP015 type item-sorts.ozen:8:42-8:46 args=["Food", "Value"]: type
+error TYP015 type item-sorts.ozen:8:48-8:53 args=["Food", "Equipment"]: type
+error TYP015 type item-sorts.ozen:15:22-15:25 args=["Food", "Quantity"]: type
+error TYP015 type item-sorts.ozen:15:27-15:33 args=["Food", "String"]: type
+result error errors=5 warnings=0 infos=0
+exit 1

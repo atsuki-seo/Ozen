@@ -1,0 +1,7 @@
+ir hiyayakko
+  %1 = in tofu : Tofu 1 pcs
+  %2 = op steam %1 time=0 s : Tofu -> Tofu 1 pcs [hands; 0 s]
+  %3 = op steam %2 time=1 s : Tofu -> Tofu 1 pcs [hands; 1 s]
+error TYP012 rangeViolation exclusive-from.ozen:8:27-8:30 args=["time", "0 s", "0 s<.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

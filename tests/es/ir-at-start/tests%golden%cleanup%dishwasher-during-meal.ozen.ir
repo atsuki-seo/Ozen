@@ -1,0 +1,11 @@
+ir dinner
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op trim %1 : Lettuce -> Lettuce 100 g [hands, WorkSurface, CuttingSurface; 60 s]
+  %3 = in ice : VanillaIce 100 g
+  %4 = op rest %3 time=300 s : VanillaIce -> VanillaIce 100 g [300 s; unattended]
+  wave 1
+  %5 = plate perPerson %2 dish=salad on FlatPlate [hands, Vessel; 18..60 s]
+  wave 2 after 1 + 1800 s
+  %6 = plate perPerson %4 dish=sweet on Glass [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,15 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = in salt : Salt [unstated]
+  %3 = in pepper : Pepper [any amount]
+  %4 = in miso : Miso 20 g
+  %5 = in sugar : Sugar 5 g
+  %6 = in soy : Dashi 10 ml
+  %7 = in oil : Oil 5 ml
+  %8 = in tofu : Tofu
+  %9 = op combine %1, %2, %3, %4, %5, %6, %7, %8 : Water, Salt, Pepper, Miso, Sugar, Dashi, Oil, Tofu -> Mixture<contains Water, contains Salt, contains Pepper, contains Miso, contains Sugar, contains Dashi, contains Oil, contains Tofu> [0 s]
+  %10 = op mix %9 : Mixture<contains Water, contains Salt, contains Pepper, contains Miso, contains Sugar, contains Dashi, contains Oil, contains Tofu> -> Mixture<contains Water, contains Salt, contains Pepper, contains Miso, contains Sugar, contains Dashi, contains Oil, contains Tofu> [hands, MixingBowl; 30..120 s]
+  %11 = op simmer %10 time=300 s heat=low : Mixture<contains Water, contains Salt, contains Pepper, contains Miso, contains Sugar, contains Dashi, contains Oil, contains Tofu> -> Mixture<contains Water<doneness: done>, contains Salt, contains Pepper, contains Miso, contains Sugar, contains Dashi<doneness: done>, contains Oil, contains Tofu<doneness: done>> [HeatSource<stovetop>, Pot; 300 s; unattended]
+warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: vague amount
+result ok errors=0 warnings=1 infos=0
+exit 0

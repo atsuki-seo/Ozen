@@ -1,0 +1,14 @@
+ir lunch
+  %1 = in rice : Rice 75 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 75 g [hands, Washing; 60..180 s]
+  %3 = in tofu : Tofu 200 g
+  %4 = op cut %3 style=dice size=3 mm : Tofu -> Tofu<shape: cut(dice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  wave 1
+  %5 = plate perPerson choice { %2 dish=plainRice: 1, %4 dish=dicedTofu: 1 } on Donburi [hands, Vessel; 18..60 s]
+  %6 = buy Naan : Naan 1 pcs
+  %7 = buy Lettuce : Lettuce 50 g
+  wave 2
+  %8 = plate perPerson choice { %6: 1, %7: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment choice-index-per-dish.ozen:20:6-20:11: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

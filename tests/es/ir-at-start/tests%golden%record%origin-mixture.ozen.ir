@@ -1,0 +1,14 @@
+ir dressing
+  %1 = in oil : Oil 30 ml
+  %2 = in salt : Salt 1 g
+  %3 = op combine %1, %2 : Oil, Salt -> Mixture<contains Oil, contains Salt> 28.3..28.6 g [0 s]
+  %4 = op mix %3 : Mixture<contains Oil, contains Salt> -> Mixture<contains Oil, contains Salt> 28.3..28.6 g [hands, MixingBowl; 30..120 s]
+  %5 = op mix %4 : Mixture<contains Oil, contains Salt> -> Mixture<contains Oil, contains Salt> 28.3..28.6 g [hands, MixingBowl; 30..120 s]
+error REC004 positionMissing origin-mixture.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing origin-mixture.ozen:2:8-2:16 args=["dressing"]: source missing
+error REC004 positionMissing origin-mixture.ozen:4:5-4:20 args=["oil"]: position missing
+error REC004 positionMissing origin-mixture.ozen:5:5-5:19 args=["salt"]: position missing
+error REC004 positionMissing origin-mixture.ozen:7:3-7:31 args=["mix"]: position missing
+error REC004 positionMissing origin-mixture.ozen:8:3-8:26 args=["mix"]: position missing
+result error errors=6 warnings=0 infos=0
+exit 1

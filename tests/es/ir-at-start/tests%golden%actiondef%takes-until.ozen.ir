@@ -1,0 +1,5 @@
+ir dish
+  %1 = in bun : Bun 1 pcs
+  %2 = op toast %1 until=doneness >= done : Bun -> Bun<doneness: done> 1 pcs [hands, HeatSource<stovetop>, FryingPan; 120..180 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

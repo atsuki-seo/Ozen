@@ -1,0 +1,5 @@
+ir waterBowl
+  %1 = in water : Water 200 ml
+  %2 = op mix %1 : Water -> Water 200 ml [hands, MixingBowl; 30..120 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

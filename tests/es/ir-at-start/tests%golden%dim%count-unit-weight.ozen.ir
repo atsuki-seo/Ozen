@@ -1,0 +1,7 @@
+ir glazedOnion
+  %1 = in onion : Onion 2 pcs
+  %2 = in sugar : Sugar 10 g
+  %3 = op combine %1, %2 : Onion, Sugar -> Mixture<contains Onion, contains Sugar> 310..510 g [0 s]
+  %4 = op mix %3 : Mixture<contains Onion, contains Sugar> -> Mixture<contains Onion, contains Sugar> 310..510 g [hands, MixingBowl; 30..120 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

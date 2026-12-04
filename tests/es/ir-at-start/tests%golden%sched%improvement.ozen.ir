@@ -1,0 +1,14 @@
+ir teishoku
+  %1 = in cabbage : Cabbage 100 g
+  %2 = op trim %1 : Cabbage -> Cabbage 100 g [hands, CuttingSurface; 240 s]
+  %3 = op stew %2 : Cabbage -> Cabbage<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %4 = in onion : Onion 1 pcs
+  %5 = op trim %4 : Onion -> Onion 1 pcs [hands, CuttingSurface; 240 s]
+  %6 = op fold %5 : Onion -> Onion 1 pcs [hands; 360 s]
+  %7 = in tofu : Tofu 100 g
+  %8 = op trim %7 : Tofu -> Tofu 100 g [hands, CuttingSurface; 240 s]
+  %9 = op sear %8 : Tofu -> Tofu<doneness: done> 100 g [hands, HeatSource<stovetop>, FryingPan; 300 s]
+warning LIN005 unusedValue improvement.ozen:23:7-23:15 args=["cabbage1", "Cabbage<doneness: done>"]: unused value
+warning LIN005 unusedValue improvement.ozen:25:7-25:13 args=["onion1", "Onion"]: unused value
+result ok errors=0 warnings=2 infos=0
+exit 0

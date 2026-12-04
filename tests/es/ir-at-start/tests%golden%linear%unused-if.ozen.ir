@@ -1,0 +1,13 @@
+ir vegetableSoup
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in carrot : Carrot 1 pcs
+  %5 = op peel %4 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op cut %5 style=rollCut size=20 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 20 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = in water : Water 400 ml
+  %8 = op combine %7, %3 : Water, Onion<shape: cut(slice, 3 mm)> -> Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> 548.26..649.988 g [0 s]
+  %9 = op simmer %8 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
+warning LIN005 unusedValue unused-if.ozen:9:9-9:18 args=["carrotCut", "Carrot<shape: cut(rollCut, 20 mm)>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

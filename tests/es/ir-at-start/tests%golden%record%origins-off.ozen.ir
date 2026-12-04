@@ -1,0 +1,15 @@
+ir sweetOmelet
+  %1 = in egg : Egg 3 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 3 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op beat %2 : Egg<shape: cracked> -> Egg<shape: beaten> 3 pcs [hands, MixingBowl; 30..60 s]
+  %4 = in sugar : Sugar 35 ml
+  %5 = in salt : Salt [any amount]
+  %6 = op combine %3, %4, %5 : Egg<shape: beaten>, Sugar, Salt -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [0 s]
+  %7 = op mix %6 : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands, MixingBowl; 30..120 s]
+  %8 = op rest %7 : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [0 s; unattended]
+  %9 = in oil : Oil [unstated]
+  %10 = op season %8, %9 : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt>, Oil -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands; 12..30 s]
+  %11 = op fry %10 until=doneness >= done : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> -> Mixture<contains Egg<doneness: done, shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120..240 s]
+warning TYP003 vagueAmount origins-off.ozen:14:16-14:28 args=["salt"]: vague amount
+result ok errors=0 warnings=1 infos=0
+exit 0

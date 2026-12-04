@@ -1,0 +1,9 @@
+ir potatoAndSoup
+  %1 = in water : Water 500 ml
+  %2 = op boilWater %1 : Water -> Water<doneness: done> 500 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = in potato : Potato 1 pcs
+  %4 = in oil : Oil 500 ml
+  %5 = op deepFry %3, %4 time=300 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 300 s]
+warning LIN005 unusedValue burner.ozen:16:7-16:13 args=["boiled", "Water<doneness: done>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

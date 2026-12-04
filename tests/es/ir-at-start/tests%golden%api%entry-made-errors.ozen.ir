@@ -1,0 +1,8 @@
+ir dinner
+  %1 = in onion : Onion 1 pcs
+  %2 = op cut %1 style=slice size=3 mm : Onion -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error TYP006 stateRequired entry-made-errors.ozen:4:20-4:25 args=["cut", "x", "onion"]: state required
+info ASM002 noPlating entry-made-errors.ozen:10:6-10:12 args=["dinner"]: no plating
+info ASM004 unlimitedEquipment entry-made-errors.ozen:10:6-10:12: unlimited equipment
+result error errors=1 warnings=0 infos=2
+exit 1

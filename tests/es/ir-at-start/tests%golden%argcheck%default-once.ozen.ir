@@ -1,0 +1,6 @@
+ir steak
+  %1 = in pork : Pork 100 g
+  %2 = op fry %1 time=180 s : Pork -> Pork<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error TYP015 type default-once.ozen:2:35-2:38 args=["Heat", "Quantity"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

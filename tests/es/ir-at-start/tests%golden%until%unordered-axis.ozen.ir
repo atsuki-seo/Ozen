@@ -1,0 +1,7 @@
+ir mashedPotato
+  %1 = in potato : Potato 1 pcs
+  %2 = op peel %1 : Potato -> Potato<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op mash %2 : Potato<shape: peeled> -> Potato<doneness: done, shape: pureed> 1 pcs [hands; 300 s]
+error TYP023 untilTarget unordered-axis.ozen:6:46-6:61 args=["mash", "shape >= pureed"]: until target
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,0 +1,8 @@
+ir plainRice
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %3 = in water : Water 400 ml
+  %4 = op combine %2, %3 : Rice<prep has washed>, Water -> Mixture<contains Rice<prep has washed>, contains Water> 698.26..699.988 g [0 s]
+  %5 = op boil %4 time=1200 s : Mixture<contains Rice<prep has washed>, contains Water> -> Mixture<contains Rice<doneness: done, prep has washed>, contains Water<doneness: done>> 698.26..699.988 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,7 @@
+ir prepBoard
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op mark %1 : Tomato -> Tomato 1 pcs [hands, CuttingSurface; 60 s]
+  %3 = in c1 : Cabbage 50 g
+  %4 = op touch %3, %2 : Cabbage, Tomato -> Cabbage 50 g [hands, CuttingSurface; 60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

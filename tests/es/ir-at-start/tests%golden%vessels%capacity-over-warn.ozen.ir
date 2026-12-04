@@ -1,0 +1,8 @@
+ir soup
+  %1 = in dashi : Dashi 600 ml
+  %2 = op boil %1 time=300 s : Dashi -> Dashi<doneness: done> 600 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+  wave 1
+  %3 = plate perPerson %2 on SoupBowl [hands, Vessel; 18..60 s]
+warning SCH001 vesselOverflow capacity-over-warn.ozen:17:35-17:41 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

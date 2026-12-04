@@ -1,0 +1,19 @@
+ir soup
+  %1 = in water : Water 400 ml
+  %2 = op rest %1 time=60 s : Water -> Water 400 ml [60 s; unattended]
+  %3 = in tofu : Tofu 100 g
+  %4 = op cut %3 style=dice size=10 mm : Tofu -> Tofu<shape: cut(dice, 10 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = in dashi : Dashi 100 ml
+  %6 = op rest %5 time=60 s : Dashi -> Dashi 100 ml [60 s; unattended]
+  %7 = in milk : Milk 100 ml
+  %8 = op rest %7 time=60 s : Milk -> Milk 100 ml [60 s; unattended]
+  %9 = op rest %7 time=60 s : Milk -> Milk 100 ml [60 s; unattended]
+warning LIN005 unusedValue position-nested-blocks.ozen:13:5-13:23 args=["rest(water, 1 min)", "Water"]: unused value
+error REC004 positionMissing position-nested-blocks.ozen:13:5-13:23 args=["rest"]: position missing
+error REC004 positionMissing position-nested-blocks.ozen:17:7-17:34 args=["cut"]: position missing
+warning LIN005 unusedValue position-nested-blocks.ozen:22:7-22:25 args=["rest(dashi, 1 min)", "Dashi"]: unused value
+error REC004 positionMissing position-nested-blocks.ozen:22:7-22:25 args=["rest"]: position missing
+error REC004 positionMissing position-nested-blocks.ozen:26:5-26:22 args=["rest"]: position missing
+error LIN001 doubleUse position-nested-blocks.ozen:26:10-26:14 args=["milk"]: double use
+result error errors=5 warnings=2 infos=0
+exit 1

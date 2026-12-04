@@ -1,0 +1,10 @@
+ir dinner
+  %1 = in negi : Cabbage 50 g
+  %2 = op slice2 %1 : Cabbage -> Cabbage 50 g [hands, CuttingSurface; 120 s]
+  %3 = in negi : Cabbage 50 g
+  %4 = op slice2 %3 : Cabbage -> Cabbage 50 g [hands, CuttingSurface; 120 s]
+info ASM002 noPlating shared-cutting.ozen:17:6-17:12 args=["dinner"]: no plating
+info ASM004 unlimitedEquipment shared-cutting.ozen:17:6-17:12: unlimited equipment
+warning LIN005 unusedValue shared-cutting.ozen:18:7-18:16 args=["ramenBowl", "Cabbage"]: unused value
+result ok errors=0 warnings=1 infos=2
+exit 0

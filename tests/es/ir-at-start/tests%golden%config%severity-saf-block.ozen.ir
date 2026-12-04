@@ -1,0 +1,7 @@
+ir dish
+  wave 1
+  %1 = in pork : Pork 100 g
+  %2 = plate perPerson %1 on FlatPlate [hands, Vessel; 18..60 s]
+error SAF001 undercooked severity-saf-block.ozen:7:36-7:40 args=["Pork", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
+exit 1

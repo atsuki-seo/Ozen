@@ -1,0 +1,6 @@
+ir seasoning
+  %1 = in salt : Salt [any amount]
+  %2 = op mix %1 : Salt -> Salt [any amount] [hands, MixingBowl; 30..120 s]
+warning TYP003 vagueAmount amount-any.ozen:3:11-3:23 args=["salt"]: vague amount
+result ok errors=0 warnings=1 infos=0
+exit 0

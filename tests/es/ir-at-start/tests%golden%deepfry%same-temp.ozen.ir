@@ -1,0 +1,8 @@
+ir friedPotato
+  %1 = in potato : Potato 2 pcs
+  %2 = in oil : Oil 500 ml
+  %3 = op deepFry %1/2, %2/2 time=180 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 180 s]
+  %4 = op deepFry %1/2, %2/2 time=180 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 180 s]
+warning LIN005 unusedValue same-temp.ozen:15:7-15:12 args=["first", "Potato<doneness: done, browning: golden>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

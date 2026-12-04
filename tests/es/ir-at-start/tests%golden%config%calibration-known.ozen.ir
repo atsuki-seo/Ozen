@@ -1,0 +1,6 @@
+ir bakedPotato
+  %1 = in potato : Potato 1 pcs
+  %2 = op bake %1 : Potato -> Potato<doneness: done> 1 pcs [HeatSource<oven>; 1200 s; unattended]
+  %3 = op reheat %2 : Potato<doneness: done> -> Potato<doneness: done> 1 pcs [HeatSource<microwave>; 120 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

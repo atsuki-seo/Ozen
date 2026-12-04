@@ -1,0 +1,11 @@
+ir stacked
+  %1 = in onion : Onion 50 g
+  %2 = in carrot : Carrot 100 g
+  %3 = op combine %1, %2 : Onion, Carrot -> Mixture<contains Onion, contains Carrot> 150 g [0 s]
+  %4 = op mix %3 : Mixture<contains Onion, contains Carrot> -> Mixture<contains Onion, contains Carrot> 150 g [hands, MixingBowl; 30..120 s]
+  %5 = in tomato : Tomato 100 g
+  %6 = op assemble %5, %4 : Tomato, Mixture<contains Onion, contains Carrot> -> Assembly<contains Tomato, contains Onion, contains Carrot> 250 g [hands, Vessel; 60..180 s]
+  %7 = in rice : CookedRice 200 g
+  %8 = op assemble %7, %6 : CookedRice, Assembly<contains Tomato, contains Onion, contains Carrot> -> Assembly<contains CookedRice, contains Tomato, contains Onion, contains Carrot> 450 g [hands, Vessel; 60..180 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

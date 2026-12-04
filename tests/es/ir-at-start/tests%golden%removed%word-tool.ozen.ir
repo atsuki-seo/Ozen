@@ -1,0 +1,4 @@
+error SYN018 removedSyntax word-tool.ozen:2:1-2:5 args=["tool", "kind"]: removed syntax
+error SYN003 unexpectedToken word-tool.ozen:9:7-9:8 args=["="]: unexpected token
+result error errors=2 warnings=0 infos=0
+exit 1

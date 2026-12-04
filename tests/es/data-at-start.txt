@@ -1,0 +1,28 @@
+# The moved values at es-start: key, value, annotations. Provenance (tools/stdcheck/provenance.py) counted 16 of them.
+enum Hardness	soft, medium, hard	
+ingredient Egg.heating.simmer.par	1..2 min	@source(provisional)
+ingredient Egg.heating.simmer.done	3..5 min	@source(provisional)
+ingredient Egg.heating.fry.par	1..2 min	@source(provisional)
+ingredient Egg.heating.fry.done	2..4 min	@source(provisional)
+ingredient Egg.heating.boil.done	10..12 min	@source(provisional)
+ingredient Onion.hardness	medium	
+ingredient Onion.heating.simmer.heatUp	3..5 min	@source(provisional)
+ingredient Onion.heating.simmer.at	10 mm	
+ingredient Onion.heating.simmer.soften	5..10 min	@source(provisional)
+ingredient Onion.heating.fry.heatUp	2..4 min	@source(provisional)
+ingredient Onion.heating.fry.at	3 mm	
+ingredient Onion.heating.fry.soften	3..8 min	@source(provisional)
+ingredient Carrot.hardness	hard	
+ingredient Carrot.heating.simmer.heatUp	4..6 min	@source(provisional)
+ingredient Carrot.heating.simmer.at	20 mm	
+ingredient Carrot.heating.simmer.soften	8..12 min	@source(provisional)
+ingredient Potato.hardness	hard	
+ingredient Potato.heating.simmer.heatUp	4..6 min	@source(provisional)
+ingredient Potato.heating.simmer.at	20 mm	
+ingredient Potato.heating.simmer.soften	8..12 min	@source(provisional)
+ingredient Cabbage.hardness	soft	
+ingredient Cabbage.heating.fry.direct	2..4 min	@source(provisional)
+ingredient Cabbage.heating.simmer.direct	3..6 min	@source(provisional)
+ingredient BeanSprouts.hardness	soft	
+ingredient BeanSprouts.heating.fry.direct	1..2 min	@source(provisional)
+property nominalCutSize	{ roughChop: 30 mm, rollCut: 25 mm, biteSize: 25 mm }	@source(provisional)

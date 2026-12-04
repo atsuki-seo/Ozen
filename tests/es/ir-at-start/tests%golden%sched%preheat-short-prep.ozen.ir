@@ -1,0 +1,6 @@
+ir potatoGratin
+  %1 = in potato : Potato 2 pcs
+  %2 = op prepare %1 : Potato -> Potato 2 pcs [hands; 300 s]
+  %3 = op bake %2 : Potato -> Potato<doneness: done> 2 pcs [HeatSource<oven, heated: 180 degC>; 1800 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

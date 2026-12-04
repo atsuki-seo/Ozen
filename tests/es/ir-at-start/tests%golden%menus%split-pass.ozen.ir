@@ -1,0 +1,21 @@
+ir chashu
+  %1 = in pork : Pork 400 g
+  %2 = op simmer %1 time=3600 s heat=low : Pork -> Pork<doneness: done> 400 g [HeatSource<stovetop>, Pot; 3600 s; unattended]
+ir ramen
+  %1 = in topping : Pork<doneness: done>
+  %2 = op cut %1 style=slice size=3 mm : Pork<doneness: done> -> Pork<doneness: done, shape: cut(slice, 3 mm)> [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+ir friedRice
+  %1 = in topping : Pork<doneness: done>
+  %2 = op cut %1 style=dice size=3 mm : Pork<doneness: done> -> Pork<doneness: done, shape: cut(dice, 3 mm)> [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+ir lunch
+  %1 = in pork : Pork 400 g
+  %2 = op simmer %1 time=3600 s heat=low : Pork -> Pork<doneness: done> 400 g [HeatSource<stovetop>, Pot; 3600 s; unattended]
+  %3 = op split %2 amount=150 g : Pork<doneness: done> -> (Pork<doneness: done> 150 g, Pork<doneness: done> 250 g) [0 s]
+  %4 = op cut %3.1 style=slice size=3 mm : Pork<doneness: done> -> Pork<doneness: done, shape: cut(slice, 3 mm)> 150 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op cut %3.2 style=dice size=3 mm : Pork<doneness: done> -> Pork<doneness: done, shape: cut(dice, 3 mm)> 250 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %6 = op cut %2 style=slice size=3 mm : Pork<doneness: done> -> Pork<doneness: done, shape: cut(slice, 3 mm)> 400 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+warning LIN005 unusedValue split-pass.ozen:15:7-15:16 args=["ramenBowl", "Pork<doneness: done, shape: cut(slice, 3 mm)>"]: unused value
+warning LIN005 unusedValue split-pass.ozen:16:7-16:21 args=["friedRicePlate", "Pork<doneness: done, shape: cut(dice, 3 mm)>"]: unused value
+error LIN001 doubleUse split-pass.ozen:17:35-17:46 args=["chashuBlock"]: double use
+result error errors=1 warnings=2 infos=0
+exit 1

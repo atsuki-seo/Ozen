@@ -1,0 +1,6 @@
+ir gohan
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+error NAM001 undefined untaken-undefined.ozen:7:18-7:22 args=["wahs"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,0 +1,7 @@
+ir greenSalad
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op toss %1 : Lettuce -> Lettuce 100 g [hands, MixingBowl; 30..60 s]
+info ASM002 noPlating small-tools-assumed.ozen:2:8-2:18 args=["greenSalad"]: no plating
+info ASM008 smallToolsAssumed small-tools-assumed.ozen:2:8-2:18 args=["MixingBowl"]: small tools assumed
+result ok errors=0 warnings=0 infos=2
+exit 0

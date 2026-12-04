@@ -1,0 +1,20 @@
+# Each until: step whose duration es-start estimates: job, span, range in seconds, mode.
+samples/T2 family	oyakodon.ozen:15:17-15:67	60..120	plain
+samples/T2 mixed-up	oyakodon.ozen:15:17-15:67	60..120	plain
+tests/golden/actiondef/takes-until.ozen	takes-until.ozen:20:17-20:54	120..180	plain
+tests/golden/record/origin-argument.ozen	origin-argument.ozen:14:14-14:70	180..300	record
+tests/golden/record/origin-duration.ozen	origin-duration.ozen:10:13-10:91	300..720	record
+tests/golden/record/origins-off.ozen	origins-off.ozen:21:15-21:90	120..240	plain
+tests/golden/record/schedule-estimate.ozen	schedule-estimate.ozen:5:15-5:65	300..720	record
+tests/golden/until/attended.ozen	attended.ozen:4:16-4:70	60..120	plain
+tests/golden/until/boil-egg-done.ozen	boil-egg-done.ozen:4:16-4:52	600..720	plain
+tests/golden/until/composite-until.ozen	composite-until.ozen:4:18-4:51	60..120	plain
+tests/golden/until/json-until.ozen	json-until.ozen:4:16-4:70	60..120	plain
+tests/golden/until/list-time.ozen	list-time.ozen:18:16-18:63	60..240	plain
+tests/golden/until/model-done.ozen	model-done.ozen:5:16-5:56	1020..1800	plain
+tests/golden/until/nested-list.ozen	nested-list.ozen:10:16-10:64	60..120	plain
+tests/golden/until/pipe.ozen	pipe.ozen:4:16-4:67	60..120	plain
+tests/golden/until/schedule-range.ozen	schedule-range.ozen:4:16-4:70	60..120	plain
+tests/golden/until/simmer-par.ozen	simmer-par.ozen:5:16-5:54	60..120	plain
+tests/golden/until/syntax-ast.ozen	syntax-ast.ozen:4:16-4:62	60..120	plain
+tests/golden/until/time-from-data.ozen	time-from-data.ozen:4:16-4:70	60..120	plain

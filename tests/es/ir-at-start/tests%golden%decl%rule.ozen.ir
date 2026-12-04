@@ -1,0 +1,4 @@
+info NAM006 localOverride rule.ozen:2:1-2:74 args=["afterHazard", "std.prelude"]: local override
+error SAF003 unwashedHazard rule.ozen:2:24-2:30 args=["Hazard"]: unwashed hazard
+result error errors=1 warnings=0 infos=1
+exit 1

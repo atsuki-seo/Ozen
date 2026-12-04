@@ -1,0 +1,7 @@
+ir stewedPork
+  %1 = in pork : Pork 200 g
+  %2 = op cut %1 style=slice size=3 mm : Pork -> Pork<shape: cut(slice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 heat=low until=doneness >= done : Pork<shape: cut(slice, 3 mm)> -> Pork<doneness: done, shape: cut(slice, 3 mm)> 200 g [HeatSource<stovetop>, Pot; 0 s]
+error TYP022 untilTime no-data.ozen:4:40-4:56 args=["simmer", "doneness >= done"]: until time
+result error errors=1 warnings=0 infos=0
+exit 1

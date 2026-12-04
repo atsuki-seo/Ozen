@@ -1,0 +1,9 @@
+ir top
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+info ASM009 notEvaluated skip-in-made.ozen:4:3-4:55 args=["kitchen.stove.burners"] via skip-in-made.ozen:8:15-8:23: not evaluated
+info SCH002 kitchenDependent skip-in-made.ozen:4:26-4:47 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM002 noPlating skip-in-made.ozen:6:8-6:11 args=["top"]: no plating
+info ASM004 unlimitedEquipment skip-in-made.ozen:6:8-6:11: unlimited equipment
+result ok errors=0 warnings=0 infos=4
+exit 0

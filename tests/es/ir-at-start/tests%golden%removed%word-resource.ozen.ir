@@ -1,0 +1,5 @@
+error SYN018 removedSyntax word-resource.ozen:2:1-2:9 args=["resource", "kind"]: removed syntax
+error SYN018 removedSyntax word-resource.ozen:3:1-3:9 args=["resource", "kind"]: removed syntax
+error SYN003 unexpectedToken word-resource.ozen:8:7-8:8 args=["="]: unexpected token
+result error errors=3 warnings=0 infos=0
+exit 1

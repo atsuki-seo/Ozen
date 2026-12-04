@@ -1,0 +1,12 @@
+ir wrong
+  %1 = op scour : [hands; 60 s]
+  %2 = op scour : [hands; 60 s]
+ir right
+  %1 = op scour : [hands; 60 s]
+  %2 = op scour : [hands; 60 s]
+error TYP015 type equipment-kind.ozen:7:9-7:13 args=["Pot", "Bowl"]: type
+error TYP015 type equipment-kind.ozen:7:15-7:24 args=["Tool", "Vegetable"]: type
+error TYP015 type equipment-kind.ozen:8:9-8:14 args=["Pot", "Knife"]: type
+error TYP015 type equipment-kind.ozen:8:16-8:21 args=["Tool", "Stove"]: type
+result error errors=4 warnings=0 infos=0
+exit 1

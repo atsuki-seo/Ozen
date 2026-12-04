@@ -1,0 +1,7 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+error REC007 uncoveredLine coverage-uncovered.ozen:5:8-5:13 args=["step", "2"]: uncovered line
+error REC007 uncoveredLine coverage-uncovered.ozen:5:8-5:13 args=["step", "4"]: uncovered line
+result error errors=2 warnings=0 infos=0
+exit 1

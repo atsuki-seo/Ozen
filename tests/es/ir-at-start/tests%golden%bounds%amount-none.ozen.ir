@@ -1,0 +1,5 @@
+ir salad
+  %1 = in wakame : Wakame
+  %2 = op mix %1 : Wakame -> Wakame [hands, MixingBowl; 30..120 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

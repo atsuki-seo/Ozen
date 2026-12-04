@@ -1,0 +1,21 @@
+ir steamedRice
+  %1 = in rice : Rice 300 g
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %3 = choose cookRice %2 : Rice<prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+ir dinner
+  %1 = in rice : Rice 300 g
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %3 = choose cookRice %2 : Rice<prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %4 = buy Naan : Naan 2 pcs
+  %5 = in rice : Rice 300 g
+  %6 = op soak %5 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %7 = choose cookRice %6 : Rice<prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %8 = buy Naan : Naan 2 pcs
+  %9 = in rice : Rice 300 g
+  %10 = op soak %9 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %11 = choose cookRice %10 : Rice<prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %12 = buy Naan : Naan 2 pcs
+error TYP013 axisValue choose-word.ozen:9:22-9:28 args=["choose", "shared"]: axis value
+error TYP013 axisValue choose-word.ozen:10:23-10:29 args=["choose", "banana"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

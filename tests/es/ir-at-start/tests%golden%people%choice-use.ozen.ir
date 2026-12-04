@@ -1,0 +1,25 @@
+ir plainRice
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+ir intoAction
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = buy Naan : Naan 2 pcs
+  %4 = op toss : [hands, MixingBowl; 30..60 s]
+ir intoAssemble
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = buy Naan : Naan 2 pcs
+  %4 = buy Lettuce : Lettuce 50 g
+  %5 = op assemble %4 : Lettuce -> Assembly<contains Lettuce> 50 g [hands, Vessel; 60..180 s]
+ir intoShared
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = buy Naan : Naan 2 pcs
+  wave 1
+  %4 = plate shared on Platter [hands, Vessel; 18..60 s]
+error TYP015 type choice-use.ozen:10:21-10:27 args=["Food", "Choice"]: type
+error TYP015 type choice-use.ozen:15:29-15:35 args=["Food", "Choice"]: type
+error TYP015 type choice-use.ozen:20:31-20:37 args=["Food", "Choice"]: type
+result error errors=3 warnings=0 infos=0
+exit 1

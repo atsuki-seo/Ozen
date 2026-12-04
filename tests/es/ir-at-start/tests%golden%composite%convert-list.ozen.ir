@@ -1,0 +1,13 @@
+ir caseA
+  %1 = op blendAll : -> Paste with Allergen(milk), Hazard [hands; 120 s]
+  %2 = in egg : Egg 1 pcs
+  %3 = op crack %2 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %4 = op blendTwo %3 : Egg<shape: cracked> -> Paste 1 pcs with Allergen(egg), Hazard [hands; 120 s]
+  wave 1
+  %5 = plate perPerson %1, %4 on FlatPlate [hands, Vessel; 18..60 s]
+warning LIN005 unusedValue convert-list.ozen:15:5-15:9 args=["pork", "Pork"]: unused value
+warning LIN005 unusedValue convert-list.ozen:16:5-16:9 args=["milk", "Milk"]: unused value
+error SAF001 undercooked convert-list.ozen:22:36-22:41 args=["Paste", "raw"]: undercooked
+error SAF001 undercooked convert-list.ozen:22:43-22:48 args=["Paste", "raw"]: undercooked
+result error errors=2 warnings=2 infos=0
+exit 1

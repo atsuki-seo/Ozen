@@ -1,0 +1,7 @@
+ir dish
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+error NAM004 duplicateDefinition options-kitchen-same-name.ozen:7:1-9:2 args=["today"]: duplicate definition
+error NAM008 kitchenReference options-kitchen-same-name.ozen:15:16-15:21 args=["today"]: kitchen reference
+result error errors=2 warnings=0 infos=0
+exit 1

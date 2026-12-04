@@ -1,0 +1,6 @@
+ir stirFry
+  %1 = in pork : Pork 200 g
+  %2 = op sear %1 time=180 s heat=high : Pork -> Pork<doneness: done> 200 g [hands, HeatSource<stovetop>, FryingPan; 180 s]
+error TYP013 axisValue default-enum.ozen:2:75-2:82 args=["Heat", "charred"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

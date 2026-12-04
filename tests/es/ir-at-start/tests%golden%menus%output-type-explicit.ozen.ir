@@ -1,0 +1,12 @@
+ir dressedSalad
+  %1 = in lettuce : Lettuce 200 g
+  %2 = in dressing : Dressing 30 ml
+  %3 = op combine %1, %2 : Lettuce, Dressing -> Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible [0 s]
+  %4 = op toss %3 : Mixture<contains Lettuce, contains Dressing> -> Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible [hands, MixingBowl; 30..60 s]
+ir dinner
+  %1 = in lettuce : Lettuce 200 g
+  %2 = in dressing : Dressing 30 ml
+  %3 = op combine %1, %2 : Lettuce, Dressing -> Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible [0 s]
+  %4 = op toss %3 : Mixture<contains Lettuce, contains Dressing> -> Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible [hands, MixingBowl; 30..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

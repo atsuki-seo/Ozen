@@ -1,0 +1,6 @@
+ir stirFry
+  %1 = in protein : TofuOrPork 200 g
+  %2 = op cut %1 style=dice size=3 mm : TofuOrPork -> TofuOrPork<shape: cut(dice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error SAF001 undercooked alias-hazard-any.ozen:4:15-4:40 args=["TofuOrPork", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
+exit 1

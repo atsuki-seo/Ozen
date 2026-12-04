@@ -1,0 +1,8 @@
+ir onigiri
+  %1 = in rice : Rice 300 g
+  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
+  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
+info LIN003 leftoverPart severity-conflict.ozen:6:17-6:21 args=["rest", "200 g"]: leftover part
+error NAM014 duplicateArgument severity-conflict.ozen:11:10-11:24 args=["Options", "leftoverPart"]: duplicate argument
+result error errors=1 warnings=0 infos=1
+exit 1

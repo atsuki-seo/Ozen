@@ -1,0 +1,10 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op grind %2 : Onion<shape: peeled> -> Onion<shape: peeled> 1 pcs [Onion, Pot; 120 s]
+  %4 = op sear %3 : Onion<shape: peeled> -> Onion<browning: light, shape: peeled> 1 pcs [HeatSource<stovetpo>, Pot<heatd: medium>; 120 s]
+error TYP029 declarationKind kind-follow-uses.ozen:16:8-16:13 args=["Onion", "trait, kind, hands", "ingredient"]: declaration kind
+error NAM001 undefined kind-follow-uses.ozen:20:19-20:27 args=["stovetpo"]: undefined
+error NAM013 unknownArgument kind-follow-uses.ozen:20:34-20:47 args=["Pot", "heatd"]: unknown argument
+result error errors=3 warnings=0 infos=0
+exit 1

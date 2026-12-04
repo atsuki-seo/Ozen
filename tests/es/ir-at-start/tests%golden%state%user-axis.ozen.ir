@@ -1,0 +1,10 @@
+ir hiyayakko
+  %1 = in softTofu : Kinugoshi 1 pcs
+  %2 = op slab %1 : Kinugoshi -> Kinugoshi 1 pcs [0 s]
+  %3 = in pressedTofu : Kinugoshi 1 pcs
+  %4 = op press %3 : Kinugoshi -> Kinugoshi<firmness: firm> 1 pcs [0 s]
+  %5 = op slab %4 : Kinugoshi<firmness: firm> -> Kinugoshi<firmness: firm> 1 pcs [0 s]
+warning LIN005 unusedValue user-axis.ozen:12:7-12:10 args=["bad", "Kinugoshi"]: unused value
+error TYP006 stateRequired user-axis.ozen:12:18-12:26 args=["slab", "x", "softTofu"]: state required
+result error errors=1 warnings=1 infos=0
+exit 1

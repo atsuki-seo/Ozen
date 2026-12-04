@@ -1,0 +1,9 @@
+ir dish
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+error TYP001 dimension options-bad-value.ozen:9:10-9:15 args=["Time", "Count"]: dimension
+error TYP012 rangeViolation options-bad-value.ozen:10:13-10:14 args=["servings", "0", "1.."]: range violation
+error TYP013 axisValue options-bad-value.ozen:11:11-11:12 args=["StrictMode", "3"]: axis value
+error TYP013 axisValue options-bad-value.ozen:12:25-12:30 args=["Preference", "speed"]: axis value
+result error errors=4 warnings=0 infos=0
+exit 1

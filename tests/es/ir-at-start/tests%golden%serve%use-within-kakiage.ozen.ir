@@ -1,0 +1,16 @@
+ir kakiage
+  %1 = in egg : Egg 1 pcs
+  %2 = in water : Water 200 ml
+  %3 = op combine %1, %2 : Egg, Water -> Mixture<contains Egg, contains Water> 257.13..263.994 g with Allergen(egg), Hazard [0 s]
+  %4 = op whisk %3 : Mixture<contains Egg, contains Water> -> Mixture<contains Egg, contains Water> 257.13..263.994 g with Allergen(egg), Hazard [hands; 300 s]
+  %5 = in onion : Onion 1 pcs
+  %6 = op peel %5 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %7 = op cut %6 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %8 = in carrot : Carrot 1 pcs
+  %9 = op cut %8 style=julienne size=3 mm : Carrot -> Carrot<shape: cut(julienne, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %10 = op combine %7, %9 : Onion<shape: cut(slice, 3 mm)>, Carrot<shape: cut(julienne, 3 mm)> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(julienne, 3 mm)>> 300..450 g [0 s]
+  %11 = op coat %10, %4 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(julienne, 3 mm)>>, Mixture<contains Egg, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(julienne, 3 mm)>> 300..450 g [hands; 120 s]
+  %12 = op deepFry %11 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(julienne, 3 mm)>> -> Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, shape: cut(julienne, 3 mm)>> 300..450 g [hands; 600 s]
+info NAM006 localOverride use-within-kakiage.ozen:8:1-10:2 args=["deepFry", "std.prelude"]: local override
+result ok errors=0 warnings=0 infos=1
+exit 0

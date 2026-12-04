@@ -1,0 +1,23 @@
+ir plain
+ir apple
+  %1 = op wash : [hands, Washing; 60..180 s]
+ir bean
+  %1 = op wash : [hands, Washing; 60..180 s]
+ir corn
+  %1 = op wash : [hands, Washing; 60..180 s]
+ir date
+  %1 = op wash : [hands, Washing; 60..180 s]
+ir eggplant
+  %1 = op wash : [hands, Washing; 60..180 s]
+warning LIN005 unusedValue make-no-result.ozen:9:5-9:8 args=["egg", "Egg"]: unused value
+error TYP015 type make-no-result.ozen:20:28-20:34 args=["Quantity", "Nothing"]: type
+warning LIN005 unusedValue make-no-result.ozen:24:5-24:9 args=["rice", "Rice"]: unused value
+error NAM001 undefined make-no-result.ozen:26:28-26:32 args=["nope"]: undefined
+warning LIN005 unusedValue make-no-result.ozen:30:5-30:9 args=["rice", "Rice"]: unused value
+error TYP015 type make-no-result.ozen:33:21-33:27 args=["Food", "Nothing"]: type
+warning LIN005 unusedValue make-no-result.ozen:37:5-37:9 args=["rice", "Rice"]: unused value
+error TYP015 type make-no-result.ozen:39:16-39:20 args=["Value", "Definition"]: type
+warning LIN005 unusedValue make-no-result.ozen:44:5-44:9 args=["rice", "Rice"]: unused value
+error TYP024 unstatedPlace make-no-result.ozen:46:16-46:26: unstated place
+result error errors=5 warnings=5 infos=0
+exit 1

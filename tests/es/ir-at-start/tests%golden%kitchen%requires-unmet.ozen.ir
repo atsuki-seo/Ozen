@@ -1,0 +1,7 @@
+ir onionGratin
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op gratinate %2 : Onion<shape: peeled> -> Onion<doneness: done, shape: peeled> 1 pcs [Oven; 600 s]
+error KIT002 requiresUnmet requires-unmet.ozen:12:15-12:41 args=["Oven"]: requires unmet
+result error errors=1 warnings=0 infos=0
+exit 1

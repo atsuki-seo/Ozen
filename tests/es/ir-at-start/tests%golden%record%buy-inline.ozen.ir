@@ -1,0 +1,21 @@
+ir riceBall
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = op boil %2 time=600 s : Rice<prep has washed> -> Rice<doneness: done, prep has washed> 150 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %4 = buy Salt : Salt 1 g
+  %5 = op combine %3, %4 : Rice<doneness: done, prep has washed>, Salt -> Mixture<contains Rice<doneness: done, prep has washed>, contains Salt> 151 g [0 s]
+  %6 = op mix %5 : Mixture<contains Rice<doneness: done, prep has washed>, contains Salt> -> Mixture<contains Rice<doneness: done, prep has washed>, contains Salt> 151 g [hands, MixingBowl; 30..120 s]
+  wave 1
+  %7 = buy Wakame : Wakame 2 g
+  %8 = plate perPerson %6, %7 [hands, Vessel; 18..60 s]
+error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: position missing
+error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: source missing
+error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: position missing
+error REC004 positionMissing buy-inline.ozen:4:3-4:40 args=["wash"]: position missing
+error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: position missing
+error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
+error KIT005 vesselMissing buy-inline.ozen:7:5-7:49: vessel missing
+error REC004 positionMissing buy-inline.ozen:7:5-7:49 args=["plate"]: position missing
+error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: inline ingredient
+result error errors=9 warnings=0 infos=0
+exit 1

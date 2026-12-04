@@ -1,0 +1,5 @@
+error NAM024 reservedName enum.ozen:2:1-2:45 args=["Cleanup"]: reserved name
+error NAM024 reservedName enum.ozen:3:1-3:47 args=["Hardness"]: reserved name
+info NAM006 localOverride enum.ozen:4:1-8:2 args=["CutStyle", "std.prelude"]: local override
+result error errors=2 warnings=0 infos=1
+exit 1

@@ -1,0 +1,5 @@
+ir stirFry
+  %1 = op fry time=180 s heat=medium : [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error TYP015 type list-non-food.ozen:6:17-6:21 args=["Food", "Value"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

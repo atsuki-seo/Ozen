@@ -1,0 +1,9 @@
+ir dish
+  %1 = in onion : Onion 1 pcs
+  %2 = op blanch %1 : Onion -> Onion<doneness: par> 1 pcs [hands, Pot; 60 s]
+  %3 = in u : U 1 pcs
+  %4 = op blanch %3 : U -> U<doneness: par> 1 pcs [hands, Pot; 60 s]
+error NAM001 undefined no-typevar.ozen:2:17-2:33 args=["Q"]: undefined
+error TYP006 stateRequired no-typevar.ozen:16:19-16:24 args=["blanch", "x", "onion"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,6 @@
+ir onionPrep
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error TYP019 outputMismatch composite-types.ozen:8:17-8:32 args=["halfPrep", "Onion<shape: peeled>"]: output mismatch
+result error errors=1 warnings=0 infos=0
+exit 1

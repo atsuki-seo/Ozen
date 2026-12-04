@@ -1,0 +1,23 @@
+ir bibimbap
+  %1 = in rice : Rice 300 g
+  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
+  %3 = in beans : BeanSprouts 300 g
+  %4 = op split %3 amount=100 g : BeanSprouts -> (BeanSprouts 100 g, BeanSprouts 200 g) [0 s]
+  %5 = op wash %2.1 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %6 = op wash %4.1 : BeanSprouts -> BeanSprouts<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %7 = in salt : Salt [any amount]
+  %8 = in oil : Oil [any amount]
+  %9 = in water : Water 100 ml
+  %10 = in dashi : Dashi 100 ml
+  %11 = op combine %7, %8, %9, %10 : Salt, Oil, Water, Dashi -> Mixture<contains Salt, contains Oil, contains Water, contains Dashi> [0 s]
+  %12 = op mix %11 : Mixture<contains Salt, contains Oil, contains Water, contains Dashi> -> Mixture<contains Salt, contains Oil, contains Water, contains Dashi> [hands, MixingBowl; 30..120 s]
+error TYP003 vagueAmount severity-order.ozen:6:11-6:23 args=["salt"]: vague amount
+warning TYP003 vagueAmount severity-order.ozen:7:10-7:22 args=["oil"]: vague amount
+warning PKG012 deprecated severity-order.ozen:8:12-8:18 args=["cc"]: deprecated
+error PKG012 deprecated severity-order.ozen:9:12-9:18 args=["cc"]: deprecated
+error LIN003 leftoverPart severity-order.ozen:11:18-11:27 args=["spareRice", "200 g"]: leftover part
+warning LIN003 leftoverPart severity-order.ozen:12:21-12:33 args=["spareSprouts", "200 g"]: leftover part
+error LIN005 unusedValue severity-order.ozen:13:7-13:17 args=["washedRice", "Rice<prep has washed>"]: unused value
+warning LIN005 unusedValue severity-order.ozen:14:7-14:20 args=["washedSprouts", "BeanSprouts<prep has washed>"]: unused value
+result error errors=4 warnings=4 infos=0
+exit 1

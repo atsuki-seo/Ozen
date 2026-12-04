@@ -1,0 +1,12 @@
+ir stirFry
+  %1 = op fry time=180 s heat=medium : [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+  %2 = op boil time=300 s : [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %3 = op cut style=slice size=3 mm : [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op peel : [hands, WorkSurface; 60..120 s]
+  %5 = op boil time=300 s : [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %6 = in cabbage : Cabbage 100 g
+  %7 = op fry %6 time=180 s heat=medium : Cabbage -> Cabbage<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error NAM001 undefined error-once.ozen:6:19-6:25 args=["nosuch"]: undefined
+error TYP015 type error-once.ozen:9:26-9:31 args=["Food", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

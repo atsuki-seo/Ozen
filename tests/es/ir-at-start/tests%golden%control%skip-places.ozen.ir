@@ -1,0 +1,16 @@
+ir porkGinger
+info ASM002 noPlating skip-places.ozen:2:8-2:18 args=["porkGinger"]: no plating
+info ASM004 unlimitedEquipment skip-places.ozen:2:8-2:18: unlimited equipment
+info ASM009 notEvaluated skip-places.ozen:9:3-9:43 args=["kitchen.stove.burners"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:9:14-9:35 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:12:10-16:4 args=["kitchen.has(Oven)"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:12:13-12:30 args=["kitchen.has(Oven)"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:17:3-17:56 args=["kitchen.pan.count"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:17:38-17:55 args=["kitchen.pan.count"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:20:5-20:47 args=["kitchen.pan.count"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:20:29-20:46 args=["kitchen.pan.count"]: kitchen dependent
+info ASM009 notEvaluated skip-places.ozen:22:3-22:60 args=["kitchen.apple.bean"]: not evaluated
+info SCH002 kitchenDependent skip-places.ozen:22:25-22:43 args=["kitchen.apple.bean"]: kitchen dependent
+info SCH002 kitchenDependent skip-places.ozen:22:45-22:59 args=["kitchen.corn.d"]: kitchen dependent
+result ok errors=0 warnings=0 infos=13
+exit 0

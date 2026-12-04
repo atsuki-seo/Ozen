@@ -1,0 +1,7 @@
+ir misoSoup
+  %1 = in dashi : Dashi 300 ml
+  %2 = in miso : Miso 40 g
+  %3 = op combine %1, %2 : Dashi, Miso -> Mixture<contains Dashi, contains Miso> 340..343 g [0 s]
+  %4 = op simmer %3 time=180 s heat=low : Mixture<contains Dashi, contains Miso> -> Mixture<contains Dashi<doneness: done>, contains Miso> 340..343 g [HeatSource<stovetop>, Pot; 180 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

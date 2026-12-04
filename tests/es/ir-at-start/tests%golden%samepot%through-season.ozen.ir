@@ -1,0 +1,10 @@
+ir porkSoup
+  %1 = in pork : Pork 200 g
+  %2 = op simmer %1 time=600 s heat=low : Pork -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = in salt : Salt 0.3..0.5 g
+  %4 = op season %2, %3 : Pork<doneness: done>, Salt -> Pork<doneness: done> 200 g [hands; 12..30 s]
+  %5 = in water : Water 300 ml
+  %6 = op combine %4, %5 : Pork<doneness: done>, Water -> Mixture<contains Pork<doneness: done>, contains Water> 498.695..499.991 g with Hazard [0 s]
+  %7 = op simmer %6 time=300 s heat=low : Mixture<contains Pork<doneness: done>, contains Water> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>> 498.695..499.991 g with Hazard [HeatSource<stovetop>, Pot; 300 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

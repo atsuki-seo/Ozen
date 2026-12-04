@@ -1,0 +1,5 @@
+ir searedOnion
+  %1 = in onion : Onion 1 pcs
+  %2 = op sear %1 : Onion -> Onion<browning: golden> 1 pcs [0 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

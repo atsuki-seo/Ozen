@@ -1,0 +1,16 @@
+ir dinner
+  %1 = in pork : Pork 200 g
+  %2 = op h1 %1 : Pork -> Pork<doneness: done> 200 g [hands; 120 s]
+  %3 = in dashi : Dashi 300 ml
+  %4 = op rest %3 time=600 s : Dashi -> Dashi 300 ml [600 s; unattended]
+  %5 = op h1 %4 : Dashi -> Dashi<doneness: done> 300 ml [hands; 120 s]
+  %6 = in carrot : Carrot 100 g
+  %7 = op rest %6 time=1800 s : Carrot -> Carrot 100 g [1800 s; unattended]
+  %8 = op h1 %7 : Carrot -> Carrot<doneness: done> 100 g [hands; 120 s]
+  wave 1
+  %9 = plate perPerson %2 dish=applePie on DeepPlate [hands, Vessel; 18..60 s]
+  %10 = plate perPerson %5 dish=beefStew on DeepPlate [hands, Vessel; 18..60 s]
+  %11 = plate perPerson %8 dish=carrotSalad on DeepPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment objective-order.ozen:28:6-28:12: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

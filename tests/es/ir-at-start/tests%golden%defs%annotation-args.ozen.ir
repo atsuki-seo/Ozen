@@ -1,0 +1,27 @@
+ir soup
+  %1 = in cream : Cream 100 ml
+  %2 = op fluff %1 : Cream -> Cream 100 ml [hands; 120 s]
+  %3 = in water : Water 400 ml
+  %4 = op boil %3 time=300 s : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %5 = op combine %4, %2 : Water<doneness: done>, Cream -> Mixture<contains Water<doneness: done>, contains Cream> 503.26..504.988 g with Allergen(milk), RawEdible [0 s]
+  wave 1
+  %6 = plate perPerson %5 on SoupBowl [hands, Vessel; 18..60 s]
+ir stew
+  %1 = in water : Water 400 ml
+  %2 = op boil %1 time=300 s : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+  wave 1
+  %3 = plate perPerson %2 on SoupBowl [hands, Vessel; 18..60 s]
+ir broth
+  %1 = in water : Water 400 ml
+  %2 = op boil %1 time=300 s : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+  wave 1
+  %3 = plate perPerson %2 on SoupBowl [hands, Vessel; 18..60 s]
+error NAM001 undefined annotation-args.ozen:4:23-4:34 args=["nosuchNotes"]: undefined
+error TYP001 dimension annotation-args.ozen:11:41-11:45 args=["Mass", "Time"]: dimension
+error NAM012 arity annotation-args.ozen:12:35-12:45 args=["useWithin", "time"]: arity
+error NAM013 unknownArgument annotation-args.ozen:15:61-15:74 args=["keepWarm", "until"]: unknown argument
+error TYP001 dimension annotation-args.ozen:15:91-15:95 args=["Volume", "Time"]: dimension
+error NAM012 arity annotation-args.ozen:24:42-24:64 args=["keepWarm", "on"]: arity
+error TYP001 dimension annotation-args.ozen:33:70-33:74 args=["Mass", "Time"]: dimension
+result error errors=7 warnings=0 infos=0
+exit 1

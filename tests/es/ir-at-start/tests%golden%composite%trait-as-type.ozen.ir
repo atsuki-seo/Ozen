@@ -1,0 +1,43 @@
+ir stew
+  %1 = in base : Meat
+  %2 = op simmer %1 time=600 s heat=low : Meat -> Meat [HeatSource<stovetop>, Pot; 600 s; unattended]
+ir mixed
+  %1 = in pork : Pork 100 g
+  %2 = in onion : Onion 1 pcs
+  %3 = op combine %1, %2 : Pork, Onion -> Mixture<contains Pork, contains Onion> 250..350 g with Hazard [0 s]
+ir meats
+  %1 = in pork : Pork 100 g
+  %2 = in beef : Beef 100 g
+  %3 = op combine %1, %2 : Pork, Beef -> Mixture<contains Pork, contains Beef> 200 g with Hazard [0 s]
+ir direct
+  %1 = in pork : Pork 100 g
+  %2 = op split %1 amount=50 g : Pork -> (Pork 50 g, Pork 50 g) [0 s]
+  %3 = in onion : Onion 1 pcs
+  %4 = op split %3 amount=50 g : Onion -> (Onion 50 g, Onion 100..200 g) [0 s]
+  %5 = op combine %2.1, %4.1 : Pork, Onion -> Mixture<contains Pork, contains Onion> 100 g with Hazard [0 s]
+  %6 = op proteinOnly %5 : Mixture<contains Pork, contains Onion> -> Mixture<contains Pork, contains Onion> 100 g with Hazard [hands; 60 s]
+  %7 = op combine %2.2, %4.2 : Pork, Onion -> Mixture<contains Pork, contains Onion> 150..250 g with Hazard [0 s]
+  %8 = op proteinOnly %7 : Mixture<contains Pork, contains Onion> -> Mixture<contains Pork, contains Onion> 150..250 g with Hazard [hands; 60 s]
+  %9 = in beef : Beef 100 g
+  %10 = op combine %9, %6, %8 : Beef, Mixture<contains Pork, contains Onion>, Mixture<contains Pork, contains Onion> -> Mixture<contains Beef, contains Pork, contains Onion> 350..450 g with Hazard [0 s]
+  %11 = op meatIn %10 : Mixture<contains Beef, contains Pork, contains Onion> -> Mixture<contains Beef, contains Pork, contains Onion> 350..450 g with Hazard [hands; 60 s]
+ir lunch
+  %1 = in pork : Pork 100 g
+  %2 = in onion : Onion 1 pcs
+  %3 = op combine %1, %2 : Pork, Onion -> Mixture<contains Pork, contains Onion> 250..350 g with Hazard [0 s]
+  %4 = op simmer %3 time=600 s heat=low : Mixture<contains Pork, contains Onion> -> Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>> 250..350 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %5 = in pork : Pork 100 g
+  %6 = in beef : Beef 100 g
+  %7 = op combine %5, %6 : Pork, Beef -> Mixture<contains Pork, contains Beef> 200 g with Hazard [0 s]
+  %8 = op simmer %7 time=600 s heat=low : Mixture<contains Pork, contains Beef> -> Mixture<contains Pork<doneness: done>, contains Beef<doneness: done>> 200 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+error SAF001 undercooked trait-as-type.ozen:19:16-19:38 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:26:16-26:37 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:26:16-26:37 args=["Pork", "raw"]: undercooked
+error TYP006 stateRequired trait-as-type.ozen:36:32-36:34 args=["proteinOnly", "x", "o1"]: state required
+error TYP006 stateRequired trait-as-type.ozen:38:28-38:34 args=["proteinOnly", "x", "mixedX"]: state required
+error SAF001 undercooked trait-as-type.ozen:39:15-39:44 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:39:15-39:44 args=["Pork", "raw"]: undercooked
+warning LIN005 unusedValue trait-as-type.ozen:43:7-43:13 args=["second", "Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
+error TYP006 stateRequired trait-as-type.ozen:43:32-43:37 args=["stew", "base", "first"]: state required
+result error errors=8 warnings=1 infos=0
+exit 1

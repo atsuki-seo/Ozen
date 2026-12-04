@@ -1,0 +1,6 @@
+ir porkGinger
+warning LIN005 unusedValue repeat-kitchen-typo.ozen:12:5-12:9 args=["pork", "Pork"]: unused value
+error NAM021 valueField repeat-kitchen-typo.ozen:14:22-14:41 args=["kitchen.pan", "capcity"]: value field
+info SCH002 kitchenDependent repeat-kitchen-typo.ozen:14:22-14:41 args=["kitchen.pan.capcity"]: kitchen dependent
+result error errors=1 warnings=1 infos=1
+exit 1

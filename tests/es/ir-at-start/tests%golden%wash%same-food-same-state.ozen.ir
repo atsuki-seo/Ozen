@@ -1,0 +1,10 @@
+ir prepBoard
+  %1 = in p1 : Pork 200 g
+  %2 = op mark %1 prev=none : Pork -> Pork 200 g [hands, CuttingSurface; 60 s]
+  %3 = in p2 : Pork 200 g
+  %4 = op mark %3, %2 : Pork, Pork -> Pork 200 g [hands, CuttingSurface; 60 s]
+  %5 = in ch : Chicken 200 g
+  %6 = op mark %5, %4 : Chicken, Pork -> Chicken 200 g [hands, CuttingSurface; 60 s]
+warning LIN005 unusedValue same-food-same-state.ozen:23:7-23:20 args=["markedChicken", "Chicken"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

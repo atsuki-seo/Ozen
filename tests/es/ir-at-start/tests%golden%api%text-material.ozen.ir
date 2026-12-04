@@ -1,0 +1,7 @@
+ir porkAndCabbage
+  %1 = in pork : Pork 200 g
+  %2 = op trim %1 style=dice prev=none : Pork -> Pork 200 g [hands, WorkSurface, CuttingSurface; 60 s]
+  %3 = in c1 : Cabbage 50 g
+  %4 = op trim %3, %2 style=slice : Cabbage, Pork -> Cabbage 50 g [hands, WorkSurface, CuttingSurface; 60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

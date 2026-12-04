@@ -1,0 +1,6 @@
+ir coldRice
+  %1 = in rice : Rice 300 g
+  %2 = op steep %1 time=1200 s : Rice -> Rice 300 g [hands; 1200 s]
+error TYP001 dimension default-dim.ozen:2:46-2:49 args=["Mass", "Time"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

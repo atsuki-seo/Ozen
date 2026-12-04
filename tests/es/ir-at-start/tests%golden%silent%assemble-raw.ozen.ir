@@ -1,0 +1,10 @@
+ir dinner
+  wave 1
+  %1 = buy Pork : Pork 100 g
+  %2 = buy Chicken : Chicken 100 g
+  %3 = op assemble %1, %2 : Pork, Chicken -> Assembly<contains Pork, contains Chicken> 200 g with Hazard [hands, Vessel; 60..180 s]
+  %4 = plate perPerson %3 on FlatPlate [hands, Vessel; 18..60 s]
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Chicken", "raw"]: undercooked
+error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Pork", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1

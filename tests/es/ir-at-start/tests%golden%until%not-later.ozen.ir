@@ -1,0 +1,8 @@
+ir boiledEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op boil %1 time=600 s : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = op peel %2 : Egg<doneness: done> -> Egg<doneness: done, shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op simmer %3 time=120 s heat=low : Egg<doneness: done, shape: peeled> -> Egg<doneness: done, shape: peeled> 1 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
+error TYP023 untilTarget not-later.ozen:4:47-4:62 args=["simmer", "doneness >= par"]: until target
+result error errors=1 warnings=0 infos=0
+exit 1

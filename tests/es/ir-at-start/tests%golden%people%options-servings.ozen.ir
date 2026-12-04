@@ -1,0 +1,8 @@
+ir plain
+  %1 = buy Naan : Naan 3 pcs
+  wave 1
+  %2 = plate shared %1 on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment options-servings.ozen:2:6-2:11: unlimited equipment
+error TYP030 peopleCount options-servings.ozen:10:11-10:41 args=["3", "4"]: people count
+result error errors=1 warnings=0 infos=1
+exit 1

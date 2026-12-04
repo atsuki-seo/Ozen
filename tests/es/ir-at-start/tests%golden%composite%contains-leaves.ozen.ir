@@ -1,0 +1,44 @@
+ir bothCut
+  %1 = in onion : Onion 2 pcs
+  %2 = op split %1 amount=1 pcs : Onion -> (Onion 1 pcs, Onion 1 pcs) [0 s]
+  %3 = op peel %2.1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op peel %2.2 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op cut %5 style=dice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = in water : Water 400 ml
+  %8 = op combine %4, %6, %7 : Onion<shape: cut(slice, 3 mm)>, Onion<shape: cut(dice, 3 mm)>, Water -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> 698.26..899.988 g [0 s]
+  %9 = op mix %8 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> 698.26..899.988 g [hands, MixingBowl; 30..120 s]
+ir halfCut
+  %1 = in onion : Onion 2 pcs
+  %2 = op split %1 amount=1 pcs : Onion -> (Onion 1 pcs, Onion 1 pcs) [0 s]
+  %3 = op peel %2.1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op peel %2.2 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = in water : Water 400 ml
+  %7 = op combine %4, %5, %6 : Onion<shape: cut(slice, 3 mm)>, Onion<shape: peeled>, Water -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> 698.26..899.988 g [0 s]
+  %8 = op mix %7 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> 698.26..899.988 g [hands, MixingBowl; 30..120 s]
+ir pouredBothCut
+  %1 = in onion : Onion 2 pcs
+  %2 = op split %1 amount=1 pcs : Onion -> (Onion 1 pcs, Onion 1 pcs) [0 s]
+  %3 = op peel %2.1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op peel %2.2 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op cut %5 style=dice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = in water : Water 400 ml
+  %8 = op combine %4, %6, %7 : Onion<shape: cut(slice, 3 mm)>, Onion<shape: cut(dice, 3 mm)>, Water -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> 698.26..899.988 g [0 s]
+  %9 = op mix %8 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> 698.26..899.988 g [hands, MixingBowl; 30..120 s]
+  %10 = op pourBroth %9 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(dice, 3 mm)>, contains Water> 698.26..899.988 g [hands; 60 s]
+ir pouredHalfCut
+  %1 = in onion : Onion 2 pcs
+  %2 = op split %1 amount=1 pcs : Onion -> (Onion 1 pcs, Onion 1 pcs) [0 s]
+  %3 = op peel %2.1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op peel %2.2 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = in water : Water 400 ml
+  %7 = op combine %4, %5, %6 : Onion<shape: cut(slice, 3 mm)>, Onion<shape: peeled>, Water -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> 698.26..899.988 g [0 s]
+  %8 = op mix %7 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> 698.26..899.988 g [hands, MixingBowl; 30..120 s]
+  %9 = op pourBroth %8 : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> -> Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water> 698.26..899.988 g [hands; 60 s]
+error TYP026 containsMismatch contains-leaves.ozen:16:27-16:53 args=["halfCut", "contains Onion<shape: cut>", "Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water>"]: contains mismatch
+error TYP006 stateRequired contains-leaves.ozen:46:13-46:17 args=["pourBroth", "soup", "soup"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

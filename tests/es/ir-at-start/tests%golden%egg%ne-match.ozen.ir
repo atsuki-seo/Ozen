@@ -1,0 +1,7 @@
+ir onionCup
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op fill %2 : Onion<shape: peeled> -> Onion<shape: peeled> 1 pcs [hands; 60 s]
+error TYP006 stateRequired ne-match.ozen:7:16-7:22 args=["fill", "x", "peeled"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

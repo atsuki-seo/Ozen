@@ -1,0 +1,7 @@
+ir steamedTaro
+  %1 = in taro : Taro 300 g
+  %2 = op steam %1 time=900 s : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Steamer; 900 s; unattended]
+  wave 1
+  %3 = plate perPerson %2 on Basket [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

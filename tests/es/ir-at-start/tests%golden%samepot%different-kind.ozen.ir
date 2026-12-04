@@ -1,0 +1,8 @@
+ir porkSoup
+  %1 = in pork : Pork 200 g
+  %2 = op fry %1 time=180 s heat=medium : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+  %3 = in water : Water 300 ml
+  %4 = op combine %2, %3 : Pork<doneness: done, browning: light>, Water -> Mixture<contains Pork<doneness: done, browning: light>, contains Water> 498.695..499.991 g with Hazard [0 s]
+  %5 = op simmer %4 time=300 s heat=low : Mixture<contains Pork<doneness: done, browning: light>, contains Water> -> Mixture<contains Pork<doneness: done, browning: light>, contains Water<doneness: done>> 498.695..499.991 g with Hazard [HeatSource<stovetop>, Pot; 300 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

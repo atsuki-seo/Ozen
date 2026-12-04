@@ -1,0 +1,45 @@
+ir dinner
+  %1 = in onion : Onion 2 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in carrot : Carrot 1 pcs
+  %5 = op peel %4 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op cut %5 style=rollCut size=20 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 20 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = in pork : Komagire<shape: cut()> 200 g
+  %8 = op combine %7, %3, %6 : Komagire<shape: cut()>, Onion<shape: cut(slice, 3 mm)>, Carrot<shape: cut(rollCut, 20 mm)> -> Mixture<contains Komagire<shape: cut()>, contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(rollCut, 20 mm)>> 650..900 g with Hazard [0 s]
+  %9 = op fry %8 time=300 s heat=medium : Mixture<contains Komagire<shape: cut()>, contains Onion<shape: cut(slice, 3 mm)>, contains Carrot<shape: cut(rollCut, 20 mm)>> -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>> 650..900 g with Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %10 = in water : Water 800 ml
+  %11 = op combine %9, %10 : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>>, Water -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water> 1446.52..1699.976 g with Hazard [0 s]
+  %12 = op simmer %11 time=900 s heat=low : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water> -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water<doneness: done>> 1446.52..1699.976 g with Hazard [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %13 = in roux : CurryRoux 100 g
+  %14 = op combine %12, %13 : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water<doneness: done>>, CurryRoux -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water<doneness: done>, contains CurryRoux> 1546.52..1799.976 g with Allergen(milk), Allergen(wheat), Hazard [0 s]
+  %15 = op dissolve %14 : Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water<doneness: done>, contains CurryRoux> -> Mixture<contains Komagire<doneness: done, browning: light, shape: cut()>, contains Onion<doneness: done, browning: light, shape: cut(slice, 3 mm)>, contains Carrot<doneness: done, browning: light, shape: cut(rollCut, 20 mm)>, contains Water<doneness: done>, contains CurryRoux> 1546.52..1799.976 g with Allergen(milk), Allergen(wheat), Hazard [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+  %16 = in rice : Rice 180 ml
+  %17 = op wash %16 : Rice -> Rice<prep has washed> 180 ml [hands, Washing; 60..180 s]
+  %18 = op soak %17 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 180 ml [Container; 1800 s; unattended]
+  %19 = choose cookRice %18 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 180 ml { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %20 = buy Naan : Naan 2 pcs
+  %21 = in lettuce : Lettuce 150 g
+  %22 = op tear %21 : Lettuce -> Lettuce<shape: cut(biteSize)> 150 g [hands; 30..120 s]
+  %23 = in tomato : Tomato 1 pcs
+  %24 = op cut %23 style=biteSize size=20 mm : Tomato -> Tomato<shape: cut(biteSize, 20 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %25 = in cucumber : Cucumber 1 pcs
+  %26 = op cut %25 style=slice size=3 mm : Cucumber -> Cucumber<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %27 = in dressing : Dressing 45 ml
+  %28 = op combine %22, %24, %26, %27 : Lettuce<shape: cut(biteSize)>, Tomato<shape: cut(biteSize, 20 mm)>, Cucumber<shape: cut(slice, 3 mm)>, Dressing -> Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(biteSize, 20 mm)>, contains Cucumber<shape: cut(slice, 3 mm)>, contains Dressing> 415..601 g with RawEdible [0 s]
+  %29 = op toss %28 : Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(biteSize, 20 mm)>, contains Cucumber<shape: cut(slice, 3 mm)>, contains Dressing> -> Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(biteSize, 20 mm)>, contains Cucumber<shape: cut(slice, 3 mm)>, contains Dressing> 415..601 g with RawEdible [hands, MixingBowl; 30..60 s]
+  %30 = in cream : Cream 200 ml
+  %31 = op whip %30 : Cream -> WhippedCream 200 ml with Allergen(milk) [hands, Whisk, MixingBowl; 180..360 s]
+  %32 = in sugar : Sugar 15 ml
+  %33 = op season %31, %32 : WhippedCream, Sugar -> WhippedCream 200 ml with Allergen(milk) [hands; 12..30 s]
+  wave 1
+  %34 = plate perPerson choice { %19 dish=cookedRice: 2, %20: 2 }, %15 dish=curry on deepPlate [hands, Vessel; 18..60 s]
+  %35 = plate perPerson %29 dish=salad on SmallBowl [hands, Vessel; 18..60 s]
+  wave 2 after 1 + 2400 s
+  %36 = buy Cornflakes : Cornflakes 30 g
+  %37 = buy VanillaIce : VanillaIce 100 g
+  %38 = buy Strawberry : Strawberry 4 pcs
+  %39 = op assemble %36, %37, %33, %38 : Cornflakes, VanillaIce, WhippedCream, Strawberry -> Assembly<contains Cornflakes, contains VanillaIce, contains WhippedCream, contains Strawberry> with Allergen(milk), RawEdible [hands, Vessel; 60..180 s]
+  %40 = plate perPerson %39 on Glass [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

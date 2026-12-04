@@ -1,0 +1,6 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+error REC006 unknownPosition not-recorded-outside.ozen:8:22-8:26 args=["note", "2", "1"]: unknown position
+result error errors=1 warnings=0 infos=0
+exit 1

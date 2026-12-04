@@ -1,0 +1,8 @@
+ir onigiri
+  %1 = in rice : Rice 300 g
+  %2 = in salt : Salt [any amount]
+  %3 = op combine %1, %2 : Rice, Salt -> Mixture<contains Rice, contains Salt> [0 s]
+  %4 = op mix %3 : Mixture<contains Rice, contains Salt> -> Mixture<contains Rice, contains Salt> [hands, MixingBowl; 30..120 s]
+error TYP003 vagueAmount level-flag-order-deny.ozen:5:11-5:23 args=["salt"]: vague amount
+result error errors=1 warnings=0 infos=0
+exit 1

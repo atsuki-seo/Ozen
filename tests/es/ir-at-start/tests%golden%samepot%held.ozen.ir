@@ -1,0 +1,15 @@
+ir porkSoup
+  %1 = in pork : Pork 200 g
+  %2 = in water : Water 300 ml
+  %3 = op combine %1, %2 : Pork, Water -> Mixture<contains Pork, contains Water> 498.695..499.991 g with Hazard [0 s]
+  %4 = op simmer %3 time=600 s heat=low : Mixture<contains Pork, contains Water> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>> 498.695..499.991 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %5 = in carrot : Carrot 1 pcs
+  %6 = op rest %5 time=600 s : Carrot -> Carrot 1 pcs [600 s; unattended]
+  %7 = op simmer %6 time=300 s heat=low : Carrot -> Carrot<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %8 = in onion : Onion 1 pcs
+  %9 = op rest %8 time=900 s : Onion -> Onion 1 pcs [900 s; unattended]
+  %10 = op combine %4, %9 : Mixture<contains Pork<doneness: done>, contains Water<doneness: done>>, Onion -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Onion> 648.695..749.991 g with Hazard [0 s]
+  %11 = op simmer %10 time=300 s heat=low : Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Onion> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Onion<doneness: done>> 648.695..749.991 g with Hazard [HeatSource<stovetop>, Pot; 300 s; unattended]
+warning LIN005 unusedValue held.ozen:21:7-21:13 args=["stewed", "Carrot<doneness: done>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

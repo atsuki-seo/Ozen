@@ -1,0 +1,5 @@
+error NAM023 unknownField props-typo.ozen:4:5-4:11 args=["ingredient.props", "densty"]: unknown field
+error NAM023 unknownField props-typo.ozen:9:9-9:14 args=["part.props", "yeild"]: unknown field
+error NAM023 unknownField props-typo.ozen:16:5-16:12 args=["kind.props", "washTim"]: unknown field
+result error errors=3 warnings=0 infos=0
+exit 1

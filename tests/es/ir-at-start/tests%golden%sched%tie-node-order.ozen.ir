@@ -1,0 +1,8 @@
+ir vegetablePrep
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in onion : Onion 1 pcs
+  %4 = op peel %3 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+warning LIN005 unusedValue tie-node-order.ozen:7:7-7:19 args=["peeledCarrot", "Carrot<shape: peeled>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

@@ -1,0 +1,13 @@
+ir twoStocks
+  %1 = in pork : Pork 200 g
+  %2 = in water : Water 300 ml
+  %3 = op combine %1, %2 : Pork, Water -> Mixture<contains Pork, contains Water> 498.695..499.991 g with Hazard [0 s]
+  %4 = op simmer %3 time=600 s heat=low : Mixture<contains Pork, contains Water> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>> 498.695..499.991 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %5 = in chicken : Chicken 200 g
+  %6 = in stock : Water 300 ml
+  %7 = op combine %5, %6 : Chicken, Water -> Mixture<contains Chicken, contains Water> 498.695..499.991 g with Hazard [0 s]
+  %8 = op simmer %7 time=1200 s heat=low : Mixture<contains Chicken, contains Water> -> Mixture<contains Chicken<doneness: done>, contains Water<doneness: done>> 498.695..499.991 g with Hazard [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %9 = op combine %4, %8 : Mixture<contains Pork<doneness: done>, contains Water<doneness: done>>, Mixture<contains Chicken<doneness: done>, contains Water<doneness: done>> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Chicken<doneness: done>> 997.39..999.982 g with Hazard [0 s]
+  %10 = op simmer %9 time=300 s heat=low : Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Chicken<doneness: done>> -> Mixture<contains Pork<doneness: done>, contains Water<doneness: done>, contains Chicken<doneness: done>> 997.39..999.982 g with Hazard [HeatSource<stovetop>, Pot; 300 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

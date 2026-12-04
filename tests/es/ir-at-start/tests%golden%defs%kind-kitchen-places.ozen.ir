@@ -1,0 +1,9 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error TYP029 declarationKind kind-kitchen-places.ozen:5:12-5:17 args=["Onion", "kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-kitchen-places.ozen:6:12-6:17 args=["Place", "kind", "trait"]: declaration kind
+error TYP029 declarationKind kind-kitchen-places.ozen:10:11-10:15 args=["Bowl", "kind", "vessel"]: declaration kind
+error TYP029 declarationKind kind-kitchen-places.ozen:11:12-11:16 args=["Tool", "kind", "trait"]: declaration kind
+result error errors=4 warnings=0 infos=0
+exit 1

@@ -1,0 +1,40 @@
+ir typedList
+  %1 = in pork : Pork 100 g
+  %2 = op boil %1 time=300 s : Pork -> Pork<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %3 = in more : Pork 100 g
+  %4 = op boil %3 time=300 s : Pork -> Pork<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %5 = op combine %2, %4 : Pork<doneness: done>, Pork<doneness: done> -> Mixture<contains Pork<doneness: done>> 200 g with Hazard [0 s]
+  %6 = op porkOnly %5 : Mixture<contains Pork<doneness: done>> -> Mixture<contains Pork<doneness: done>> 200 g with Hazard [hands; 60 s]
+ir typedBound
+  %1 = in pork : Pork 100 g
+  %2 = op boil %1 time=300 s : Pork -> Pork<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %3 = in more : Pork 100 g
+  %4 = op boil %3 time=300 s : Pork -> Pork<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %5 = op combine %2, %4 : Pork<doneness: done>, Pork<doneness: done> -> Mixture<contains Pork<doneness: done>> 200 g with Hazard [0 s]
+  %6 = op porkOnly %5 : Mixture<contains Pork<doneness: done>> -> Mixture<contains Pork<doneness: done>> 200 g with Hazard [hands; 60 s]
+ir aliasList
+  %1 = in pork : Pork 100 g
+  %2 = in beef : Beef 100 g
+  %3 = op combine %1, %2 : Pork, Beef -> Mixture<contains Pork, contains Beef> 200 g with Hazard [0 s]
+  %4 = op aibikiOnly %3 : Mixture<contains Pork, contains Beef> -> Mixture<contains Pork, contains Beef> 200 g with Hazard [hands; 60 s]
+ir aliasBound
+  %1 = in pork : Pork 100 g
+  %2 = in beef : Beef 100 g
+  %3 = op combine %1, %2 : Pork, Beef -> Mixture<contains Pork, contains Beef> 200 g with Hazard [0 s]
+  %4 = op aibikiOnly %3 : Mixture<contains Pork, contains Beef> -> Mixture<contains Pork, contains Beef> 200 g with Hazard [hands; 60 s]
+ir waterList
+  %1 = in water : Water 100 ml
+  %2 = in more : Water 100 ml
+  %3 = op combine %1, %2 : Water, Water -> Mixture<contains Water> 199.13..199.994 g with RawEdible [0 s]
+  %4 = op boilWater %3 : Mixture<contains Water> -> Mixture<contains Water<doneness: done>> 199.13..199.994 g with RawEdible [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+ir waterBound
+  %1 = in water : Water 100 ml
+  %2 = in more : Water 100 ml
+  %3 = op combine %1, %2 : Water, Water -> Mixture<contains Water> 199.13..199.994 g with RawEdible [0 s]
+  %4 = op boilWater %3 : Mixture<contains Water> -> Mixture<contains Water<doneness: done>> 199.13..199.994 g with RawEdible [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+error SAF001 undercooked types-by-leaf.ozen:31:3-31:27 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:31:3-31:27 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:39:3-39:20 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:39:3-39:20 args=["Pork", "raw"]: undercooked
+result error errors=4 warnings=0 infos=0
+exit 1

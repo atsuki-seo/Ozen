@@ -1,0 +1,5 @@
+ir misoSoup
+error NAM001 undefined spans.ozen:3:3-3:7 args=["stir"]: undefined
+error NAM001 undefined spans.ozen:3:8-3:11 args=["pot"]: undefined
+result error errors=2 warnings=0 infos=0
+exit 1

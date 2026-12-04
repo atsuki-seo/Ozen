@@ -1,0 +1,7 @@
+ir dinner
+  %1 = in pork : Pork 300 g
+  %2 = op stewB %1 : Pork -> Pork<doneness: done> 300 g [hands; 1800 s]
+  wave 1
+  %3 = plate shared %2 dish=stew on Platter [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

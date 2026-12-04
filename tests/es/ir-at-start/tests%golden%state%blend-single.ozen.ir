@@ -1,0 +1,5 @@
+ir bananaSmoothie
+  %1 = in banana : Banana 1 pcs
+  %2 = op blend %1 : Banana -> Banana<shape: pureed> 1 pcs [Blending; 30..90 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

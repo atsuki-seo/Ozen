@@ -1,0 +1,9 @@
+ir main
+  %1 = in pork : Pork 600 g
+  %2 = op wash %1 : Pork -> Pork<prep has washed> 600 g [hands, Washing; 60..180 s]
+info ASM009 notEvaluated skip-made-result.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-made-result.ozen:23:3-23:14: not evaluated
+info SCH002 kitchenDependent skip-made-result.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM002 noPlating skip-made-result.ozen:18:8-18:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment skip-made-result.ozen:18:8-18:12: unlimited equipment
+result ok errors=0 warnings=0 infos=4
+exit 0

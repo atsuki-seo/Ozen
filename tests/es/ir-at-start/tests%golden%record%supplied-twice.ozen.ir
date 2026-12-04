@@ -1,0 +1,10 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = in salt : Salt 1 g
+  %3 = op combine %1, %2 : Water, Salt -> Mixture<contains Water, contains Salt> 200.13..200.994 g [0 s]
+  %4 = op mix %3 : Mixture<contains Water, contains Salt> -> Mixture<contains Water, contains Salt> 200.13..200.994 g [hands, MixingBowl; 30..120 s]
+  %5 = op simmer %4 time=300 s heat=low : Mixture<contains Water, contains Salt> -> Mixture<contains Water<doneness: done>, contains Salt> 200.13..200.994 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+error REC004 positionMissing supplied-twice.ozen:8:5-8:100 args=["salt"]: position missing
+error TYP025 recordMark supplied-twice.ozen:8:64-8:100 args=["supplied", "duplicate"]: record mark
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,9 @@
+ir onionSalad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in carrot : Carrot 1 pcs
+  %4 = op peel %3 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %5 = op cut %2 style=slice size=2 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 2 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+warning LIN005 unusedValue unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<shape: peeled>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

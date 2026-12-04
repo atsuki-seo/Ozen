@@ -1,0 +1,13 @@
+ir main
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+info ASM002 noPlating untaken-annotation.ozen:2:8-2:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment untaken-annotation.ozen:2:8-2:12: unlimited equipment
+error NAM011 unknownUnit untaken-annotation.ozen:8:62-8:68 args=["nope"]: unknown unit
+error NAM001 undefined untaken-annotation.ozen:8:81-8:85 args=["nope"]: undefined
+error TYP017 annotationTarget untaken-annotation.ozen:8:87-8:104 args=["vessel"]: annotation target
+error TYP015 type untaken-annotation.ozen:8:95-8:103 args=["Name", "Value"]: type
+error NAM017 unknownDiagnostic untaken-annotation.ozen:9:35-9:42 args=["nope(1)"]: unknown diagnostic
+error NAM017 unknownDiagnostic untaken-annotation.ozen:9:44-9:51 args=["wash(3)"]: unknown diagnostic
+result error errors=6 warnings=0 infos=2
+exit 1

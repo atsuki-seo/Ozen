@@ -1,0 +1,9 @@
+ir dinner
+  %1 = buy Naan : Naan 2 pcs
+  %2 = in rice : Rice 150 g
+  %3 = op wash %2 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  wave 1
+  %4 = plate perPerson %1, %3 dish=don [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment missing-vessel-of-the-second-dish.ozen:8:6-8:12: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

@@ -1,0 +1,14 @@
+ir dinner
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1200 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1200 s)> 150 g [Container; 1200 s; unattended]
+  %4 = choose cookRice %3 : Rice<prep has washed, prep has soaked(1200 s)> -> CookedRice 150 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  wave 1
+  %5 = plate perPerson %4 dish=gohan on RiceBowl [hands, Vessel; 18..60 s]
+ir gohan
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1200 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1200 s)> 150 g [Container; 1200 s; unattended]
+  %4 = choose cookRice %3 : Rice<prep has washed, prep has soaked(1200 s)> -> CookedRice 150 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+result ok errors=0 warnings=0 infos=0
+exit 0

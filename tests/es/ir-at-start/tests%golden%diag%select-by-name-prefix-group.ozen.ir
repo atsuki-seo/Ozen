@@ -1,0 +1,9 @@
+ir onigiri
+  %1 = in rice : Rice 300 g
+  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
+  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
+warning LIN005 unusedValue select-by-name-prefix-group.ozen:5:5-5:9 args=["salt", "Salt"]: unused value
+error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"]: vague amount
+warning LIN003 leftoverPart select-by-name-prefix-group.ozen:7:17-7:21 args=["rest", "200 g"]: leftover part
+result error errors=1 warnings=2 infos=0
+exit 1

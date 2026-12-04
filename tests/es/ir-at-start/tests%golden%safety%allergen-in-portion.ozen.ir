@@ -1,0 +1,9 @@
+ir lunch
+  %1 = in egg : Egg 2 pcs
+  %2 = op mix %1 : Egg -> Egg 2 pcs [hands, MixingBowl; 30..120 s]
+info NAM006 localOverride allergen-in-portion.ozen:2:1-4:2 args=["Egg", "std.prelude"]: local override
+info ASM002 noPlating allergen-in-portion.ozen:17:6-17:11 args=["lunch"]: no plating
+info ASM004 unlimitedEquipment allergen-in-portion.ozen:17:6-17:11: unlimited equipment
+error SAF004 allergen allergen-in-portion.ozen:18:15-18:71 args=["egg", "make eggSalad"]: allergen
+result error errors=1 warnings=0 infos=3
+exit 1

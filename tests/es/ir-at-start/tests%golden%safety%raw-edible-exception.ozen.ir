@@ -1,0 +1,5 @@
+ir buriSashimi
+  %1 = in buri : Buri 300 g
+  %2 = op cut %1 style=slice size=3 mm : Buri -> Buri<shape: cut(slice, 3 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

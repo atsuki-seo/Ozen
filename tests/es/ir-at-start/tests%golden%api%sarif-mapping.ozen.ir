@@ -1,0 +1,11 @@
+ir onionSalad
+  %1 = in onion : Onion 1 pcs
+  %2 = op cut %1 style=slice size=3 mm : Onion -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+info ASM002 noPlating sarif-mapping.ozen:2:8-2:18 args=["onionSalad"]: no plating
+info ASM004 unlimitedEquipment sarif-mapping.ozen:2:8-2:18: unlimited equipment
+warning LIN005 unusedValue sarif-mapping.ozen:5:5-5:9 args=["salt", "Salt"]: unused value
+warning TYP003 vagueAmount sarif-mapping.ozen:5:11-5:23 args=["salt"]: vague amount
+error TYP001 dimension sarif-mapping.ozen:7:15-7:26 args=["Mass", "Time"]: dimension
+error TYP006 stateRequired sarif-mapping.ozen:8:20-8:25 args=["cut", "x", "onion"]: state required
+result error errors=2 warnings=2 infos=2
+exit 1

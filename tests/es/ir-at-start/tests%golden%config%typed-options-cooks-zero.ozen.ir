@@ -1,0 +1,13 @@
+ir gohan
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+warning TYP900 lowest typed-options-cooks-zero.ozen:9:9-9:14: lowest
+error TYP015 type typed-options-cooks-zero.ozen:12:12-12:15 args=["Record", "Definition"]: type
+error TYP015 type typed-options-cooks-zero.ozen:12:17-12:22 args=["Record", "Definition"]: type
+error NAM013 unknownArgument typed-options-cooks-zero.ozen:13:3-13:13 args=["MyOptions", "serving"]: unknown argument
+info ASM002 noPlating typed-options-cooks-zero.ozen:15:8-15:13 args=["gohan"]: no plating
+info ASM004 unlimitedEquipment typed-options-cooks-zero.ozen:15:8-15:13: unlimited equipment
+info ASM005 defaultServings typed-options-cooks-zero.ozen:15:8-15:13 args=["2"]: default servings
+error TYP012 rangeViolation <options>:2:10-2:11 args=["cooks", "0", "1.."]: range violation
+result error errors=4 warnings=1 infos=3
+exit 1

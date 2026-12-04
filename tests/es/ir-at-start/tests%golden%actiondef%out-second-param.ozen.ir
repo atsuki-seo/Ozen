@@ -1,0 +1,6 @@
+ir glazed
+  %1 = in salt : Salt 2 g
+  %2 = in onion : Onion 1 pcs
+  %3 = op glaze %1, %2 : Salt, Onion -> Onion<browning: light> 1 pcs [hands; 60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

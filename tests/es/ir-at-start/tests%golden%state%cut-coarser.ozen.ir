@@ -1,0 +1,7 @@
+ir kinpira
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op cut %1 style=dice size=3 mm : Carrot -> Carrot<shape: cut(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op cut %2 style=roughChop size=3 mm : Carrot<shape: cut(dice, 3 mm)> -> Carrot<shape: cut(roughChop, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error TYP007 cutCoarser cut-coarser.ozen:4:17-4:45 args=["dice", "roughChop"]: cut coarser
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,0 +1,9 @@
+ir lunch
+  %1 = in rice : Rice 75 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 75 g [hands, Washing; 60..180 s]
+  wave 1
+  %3 = plate perPerson choice { %2 dish=plainRice: 3 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment servings-mismatch.ozen:8:6-8:11: unlimited equipment
+error TYP030 peopleCount servings-mismatch.ozen:9:65-9:66 args=["3", "1"]: people count
+result error errors=1 warnings=0 infos=1
+exit 1

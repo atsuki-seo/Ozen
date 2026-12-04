@@ -1,0 +1,7 @@
+ir hiyayakko
+  %1 = in tofu : Tofu 1 pcs
+  %2 = op stack %1 layers=0 : Tofu -> Tofu 1 pcs [hands; 0 s]
+  %3 = op stack %2 layers=1 : Tofu -> Tofu 1 pcs [hands; 0 s]
+error TYP012 rangeViolation exclusive-count.ozen:8:27-8:28 args=["layers", "0", "0<.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

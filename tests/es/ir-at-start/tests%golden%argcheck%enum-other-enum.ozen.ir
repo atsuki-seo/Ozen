@@ -1,0 +1,13 @@
+ir slicedCarrot
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op cut %1 size=3 mm : Carrot -> Carrot<shape: cut(?, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+ir friedPork
+  %1 = in pork : Pork 200 g
+  %2 = op fry %1 time=180 s : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+ir friedCabbage
+  %1 = in cabbage : Cabbage 100 g
+  %2 = op fry %1 time=180 s heat=medium : Cabbage -> Cabbage<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error TYP013 axisValue enum-other-enum.ozen:6:15-6:18 args=["CutStyle", "low"]: axis value
+error TYP013 axisValue enum-other-enum.ozen:12:26-12:30 args=["Heat", "hard"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

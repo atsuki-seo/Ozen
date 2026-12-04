@@ -1,0 +1,14 @@
+ir steamed
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op steam %2 : Onion<shape: peeled> -> Onion<doneness: done, shape: peeled> 1 pcs [hands, Pot; 120 s]
+  %4 = in carrot : Carrot 1 pcs
+  %5 = op peel %4 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op steam %5 : Carrot<shape: peeled> -> Carrot<doneness: done, shape: peeled> 1 pcs [hands, Pot; 120 s]
+  %7 = in potato : Potato 1 pcs
+  %8 = op steam %7 : Potato -> Potato<doneness: done> 1 pcs [hands, Pot; 120 s]
+  %9 = op combine %3, %6, %8 : Onion<doneness: done, shape: peeled>, Carrot<doneness: done, shape: peeled>, Potato<doneness: done> -> Mixture<contains Onion<doneness: done, shape: peeled>, contains Carrot<doneness: done, shape: peeled>, contains Potato<doneness: done>> 430..620 g [0 s]
+  %10 = op simmer %9 time=300 s heat=low : Mixture<contains Onion<doneness: done, shape: peeled>, contains Carrot<doneness: done, shape: peeled>, contains Potato<doneness: done>> -> Mixture<contains Onion<doneness: done, shape: peeled>, contains Carrot<doneness: done, shape: peeled>, contains Potato<doneness: done>> 430..620 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+error TYP006 stateRequired food-param.ozen:13:18-13:24 args=["steam", "x", "potato"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

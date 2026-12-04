@@ -1,0 +1,8 @@
+ir porkStirFry
+  %1 = in pork : Pork 200 g
+  %2 = op trim %1 : Pork -> Pork 200 g [hands, WorkSurface, CuttingSurface; 60 s]
+  %3 = in cabbage : Cabbage 100 g
+  %4 = op trim %3 : Cabbage -> Cabbage 100 g [hands, WorkSurface, CuttingSurface; 60 s]
+warning LIN005 unusedValue veg-before-meat.ozen:16:7-16:18 args=["trimmedPork", "Pork"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

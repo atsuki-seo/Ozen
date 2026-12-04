@@ -1,0 +1,11 @@
+ir sub
+  %1 = in water : Water 100 ml
+  %2 = op boil %1 time=180 s : Water -> Water<doneness: done> 100 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+ir otherMenu
+  %1 = in water : Water 100 ml
+  %2 = op boil %1 time=180 s : Water -> Water<doneness: done> 100 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+ir dinner
+error NAM020 notCallable make-not-recipe.ozen:12:20-12:24 args=["peel", "action"]: not callable
+error NAM020 notCallable make-not-recipe.ozen:13:19-13:28 args=["otherMenu", "menu"]: not callable
+result error errors=2 warnings=0 infos=0
+exit 1

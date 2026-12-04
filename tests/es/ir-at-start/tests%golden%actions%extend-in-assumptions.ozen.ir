@@ -1,0 +1,9 @@
+ir naanPlate
+  %1 = in naan : Naan 1 pcs
+  %2 = choose warm %1 : Naan -> Naan 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] | oven [HeatSource<oven>; 300..480 s] }
+  wave 1
+  %3 = plate perPerson %2 on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment extend-in-assumptions.ozen:7:8-7:17: unlimited equipment
+info ASM006 firstVariant extend-in-assumptions.ozen:9:16-9:26 args=["warm", "microwave", "toaster, pan, oven"]: first variant
+result ok errors=0 warnings=0 infos=2
+exit 0

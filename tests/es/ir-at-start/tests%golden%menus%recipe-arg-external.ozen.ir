@@ -1,0 +1,8 @@
+ir ramenTopping
+  %1 = in pork : Pork<shape: cut>
+  %2 = op fry %1 time=180 s heat=medium : Pork<shape: cut> -> Pork<doneness: done, browning: light, shape: cut> [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+info ASM002 noPlating recipe-arg-external.ozen:2:8-2:20 args=["ramenTopping"]: no plating
+info ASM004 unlimitedEquipment recipe-arg-external.ozen:2:8-2:20: unlimited equipment
+info ASM003 externalIngredient recipe-arg-external.ozen:2:21-2:25 args=["pork", "Pork<shape: cut>"]: external ingredient
+result ok errors=0 warnings=0 infos=3
+exit 0

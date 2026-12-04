@@ -1,0 +1,8 @@
+ir soup
+  %1 = in water : Water 200 ml
+  %2 = op fry %1 time=3 ml heat=medium : Water -> Water<doneness: done> 200 ml [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 3 s]
+  %3 = op peel %2 : Water<doneness: done> -> Water<doneness: done> 200 ml [hands, WorkSurface; 60..120 s]
+error TYP001 dimension continues-after.ozen:5:26-5:30 args=["Volume", "Time"]: dimension
+error TYP006 stateRequired continues-after.ozen:6:21-6:26 args=["peel", "x", "fried"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

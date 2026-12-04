@@ -1,0 +1,8 @@
+ir dinner
+  %1 = in ice : VanillaIce 100 g
+  %2 = op topIt %1 : VanillaIce -> VanillaIce 100 g [hands; 60 s]
+  wave 1
+  %3 = plate perPerson %2 dish=dessert on Glass [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment missed-json.ozen:11:6-11:12: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

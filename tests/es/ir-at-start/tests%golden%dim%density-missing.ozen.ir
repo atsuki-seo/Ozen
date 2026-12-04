@@ -1,0 +1,8 @@
+ir pancakeTopping
+  %1 = in syrup : Syrup 30 ml
+  %2 = in sugar : Sugar 10 g
+  %3 = op combine %1, %2 : Syrup, Sugar -> Mixture<contains Syrup, contains Sugar> [0 s]
+  %4 = op mix %3 : Mixture<contains Syrup, contains Sugar> -> Mixture<contains Syrup, contains Sugar> [hands, MixingBowl; 30..120 s]
+error TYP002 densityMissing density-missing.ozen:7:21-7:35 args=["Syrup"]: density missing
+result error errors=1 warnings=0 infos=0
+exit 1

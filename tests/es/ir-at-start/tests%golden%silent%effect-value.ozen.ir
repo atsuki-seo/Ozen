@@ -1,0 +1,10 @@
+ir dish
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op scrub %1 : Carrot -> Carrot<prep has scrubbed> 1 pcs [hands, Washing; 60 s]
+  %3 = op peel %2 : Carrot<prep has scrubbed> -> Carrot<shape: peeled, prep has scrubbed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %4 = op grate %3 : Carrot<shape: peeled, prep has scrubbed> -> Carrot<shape: grated, prep has scrubbed> 1 pcs [hands; 120 s]
+error TYP013 axisValue effect-value.ozen:2:50-2:56 args=["shape", "grated"]: axis value
+error TYP013 axisValue effect-value.ozen:5:37-5:45 args=["prep", "scrubbed"]: axis value
+error TYP013 axisValue effect-value.ozen:8:35-8:41 args=["shape", "shaved"]: axis value
+result error errors=3 warnings=0 infos=0
+exit 1

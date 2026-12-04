@@ -1,0 +1,6 @@
+ir dish
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+error NAM024 reservedName kitchen-reserved-name.ozen:2:1-6:2 args=["plate"]: reserved name
+result error errors=1 warnings=0 infos=0
+exit 1

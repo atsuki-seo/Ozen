@@ -1,0 +1,6 @@
+ir friedLettuce
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op fry %1 time=60 s heat=medium : Lettuce -> Lettuce 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 60 s]
+error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: effect lost
+result error errors=1 warnings=0 infos=0
+exit 1

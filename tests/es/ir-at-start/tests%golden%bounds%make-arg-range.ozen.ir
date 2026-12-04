@@ -1,0 +1,9 @@
+ir soup
+  %1 = in dashi : Dashi 150 ml
+  %2 = op boil %1 time=300 s : Dashi -> Dashi<doneness: done> 150 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+ir dinner
+  %1 = in dashi : Dashi 150 ml
+  %2 = op boil %1 : Dashi -> Dashi<doneness: done> 150 ml [HeatSource<stovetop>, Pot; 0 s; unattended]
+error TYP012 rangeViolation make-arg-range.ozen:8:27-8:30 args=["t", "0 s", "0 s<.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

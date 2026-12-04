@@ -1,0 +1,8 @@
+ir prepBoard
+  %1 = in pork : Pork 200 g
+  %2 = op mark %1 : Pork -> Pork 200 g [hands, CuttingSurface; 60 s]
+  %3 = in c1 : Cabbage 50 g
+  %4 = op touch %3, %2 : Cabbage, Pork -> Cabbage 50 g [hands, CuttingSurface; 60 s]
+error SAF003 unwashedHazard hazard-not-relaxed.ozen:9:12-9:18 args=["Hazard"]: unwashed hazard
+result error errors=1 warnings=0 infos=0
+exit 1

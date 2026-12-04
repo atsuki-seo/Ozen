@@ -1,0 +1,11 @@
+ir buriSashimi
+  %1 = in buri : Buri 1000 g
+  %2 = op fillet %1 : Buri -> (Buri<head> 150..200 g, Buri<collar> 50..80 g, Buri<back> 250..300 g, Buri<belly> 150..200 g, Buri<frame> 100..150 g, Buri<skin> 30..50 g, Buri<guts> 80..120 g, Buri<scales> 10..20 g) [hands, WorkSurface, CuttingSurface, Knife; 900..1800 s]
+  %3 = op cut %2.3 style=slice size=10 mm : Buri<back> -> Buri<back, shape: cut(slice, 10 mm)> 250..300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op store %2.1 : Buri<head> [hands, Chilling; 18..60 s]
+  %5 = op store %2.2 : Buri<collar> [hands, Chilling; 18..60 s]
+  %6 = op store %2.4 : Buri<belly> [hands, Chilling; 18..60 s]
+  %7 = op store %2.5 : Buri<frame> [hands, Chilling; 18..60 s]
+  %8 = op store %2.6 : Buri<skin> [hands, Chilling; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

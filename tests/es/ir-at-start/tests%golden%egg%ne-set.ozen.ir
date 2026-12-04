@@ -1,0 +1,12 @@
+ir soakedOnly
+  %1 = in rice : Rice 300 g
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %3 = op dry %2 : Rice<prep has soaked(1800 s)> -> Rice<prep has soaked(1800 s)> 300 g [hands; 60 s]
+ir soakedThenWashed
+  %1 = in rice : Rice 300 g
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %3 = op wash %2 : Rice<prep has soaked(1800 s)> -> Rice<prep has soaked(1800 s), prep has washed> 300 g [hands, Washing; 60..180 s]
+  %4 = op dry %3 : Rice<prep has soaked(1800 s), prep has washed> -> Rice<prep has soaked(1800 s), prep has washed> 300 g [hands; 60 s]
+error TYP006 stateRequired ne-set.ozen:12:15-12:21 args=["dry", "x", "washed"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

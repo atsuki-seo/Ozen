@@ -1,0 +1,13 @@
+ir bananaCream
+  %1 = in cream : Cream 200 ml
+  %2 = in sugar : Sugar 20 g
+  %3 = op combine %1, %2 : Cream, Sugar -> Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk) [0 s]
+  %4 = op whisk %3 : Mixture<contains Cream, contains Sugar> -> Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk) [hands; 300 s]
+  %5 = buy Banana : Banana 2 pcs
+  %6 = op slice %5 : Banana -> Banana 2 pcs [hands; 1200 s]
+  %7 = op top %6, %4 : Banana, Mixture<contains Cream, contains Sugar> -> Banana 2 pcs [hands; 120 s]
+  wave 1
+  %8 = plate perPerson %7 on DeepPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment use-within-expr.ozen:18:6-18:17: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

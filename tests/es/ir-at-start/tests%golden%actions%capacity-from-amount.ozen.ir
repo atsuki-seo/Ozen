@@ -1,0 +1,9 @@
+ir smallStew
+  %1 = in water : Water 2000 ml
+  %2 = op stew %1 : Water -> Water<doneness: done> 2000 ml [HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>; 0 s]
+ir bigStew
+  %1 = in water : Water 2100 ml
+  %2 = op stew %1 : Water -> Water<doneness: done> 2100 ml [HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>; 0 s]
+error KIT002 requiresUnmet capacity-from-amount.ozen:19:16-19:27 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+result error errors=1 warnings=0 infos=0
+exit 1

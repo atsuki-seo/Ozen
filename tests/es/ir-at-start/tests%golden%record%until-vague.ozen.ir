@@ -1,0 +1,11 @@
+ir stewedPork
+  %1 = in pork : Pork 200 g
+  %2 = op cut %1 style=slice size=3 mm : Pork -> Pork<shape: cut(slice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 heat=low : Pork<shape: cut(slice, 3 mm)> -> Pork<doneness: done, shape: cut(slice, 3 mm)> 200 g [HeatSource<stovetop>, Pot; ?]
+error REC004 positionMissing until-vague.ozen:2:8-2:18 args=["servings"]: position missing
+error REC005 sourceMissing until-vague.ozen:2:8-2:18 args=["stewedPork"]: source missing
+error REC004 positionMissing until-vague.ozen:3:17-3:28 args=["pork"]: position missing
+error REC004 positionMissing until-vague.ozen:4:3-4:84 args=["cut"]: position missing
+warning SCH012 durationUnknown until-vague.ozen:4:16-4:84 args=["simmer"]: duration unknown
+result error errors=4 warnings=1 infos=0
+exit 1

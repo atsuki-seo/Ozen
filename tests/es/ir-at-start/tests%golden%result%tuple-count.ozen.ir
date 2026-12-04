@@ -1,0 +1,6 @@
+ir three
+  %1 = in fish : Buri 1200 g
+  %2 = op halve %1 : Buri -> (Buri<back> 300..360 g, Buri<belly> 180..240 g) [hands, Knife; 120 s]
+error TYP019 outputMismatch tuple-count.ozen:6:17-6:48 args=["three", "(Buri<back>, Buri<belly>)"]: output mismatch
+result error errors=1 warnings=0 infos=0
+exit 1

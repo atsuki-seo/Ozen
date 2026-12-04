@@ -1,0 +1,8 @@
+ir soup
+  %1 = in water : Water 400 ml
+  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+error PKG007 requiresIncompatible std-version-incompatible.ozen:2:3-2:15 args=["std", "1.0.0", "0.3.0"]: requires incompatible
+info ASM002 noPlating std-version-incompatible.ozen:8:8-8:12 args=["soup"]: no plating
+info ASM004 unlimitedEquipment std-version-incompatible.ozen:8:8-8:12: unlimited equipment
+result error errors=1 warnings=0 infos=2
+exit 1

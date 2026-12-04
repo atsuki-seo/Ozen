@@ -992,6 +992,14 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
 - To confirm in P1-3: that every `until:` estimate of `tests/es/until-at-start.txt` is reproduced except the `written-size` ones and those of changed inputs; each other difference is reported to the user before a golden is rewritten.
 - To confirm in P1-4: that every action of `std` that heats has an effect on `doneness`, so that S1473 leaves out only steps that do not heat; an action that heats without one is reported to the user.
 
+### Records
+
+- P0-2 (2026-12-05): `es-start` is `9c2ec78`. `ozen` was built by hand (`build/manual-build.sh`, gcc release; this machine has no CMake), and the goals that read CI read the run that covers `9c2ec78`.
+  - Goals that pass at `es-start` (81): every goal of `scripts/goals.sh --list` except the ten below.
+  - Goals that fail at `es-start` (10): `G-CORE-DETERMINISM`, `G-PLAT-ANDROID`, `G-PLAT-CI`, `G-PLAT-IOS`, `G-PLAT-WASM`, `G-REND-BROWSER-SAFE` and `G-REPO-TOOLS-CI` (no successful CI run of their jobs covers `9c2ec78`); `G-CORE-FUZZ` (needs the fuzz build); `G-REPO-RELEASE-PUBLISHED` (`v0.3.0` is not published); `G-VOCAB-TESTS` (`Ran = fx + py`: got 122, want 17, as at the end of the restructure).
+  - `tests/es/counts-at-start.txt`: 1156 golden inputs, 26 sample runs, 19 estimated steps. `tests/es/ir-at-start/` holds 1182 files; `tests/es/data-at-start.txt` holds 27 values, 16 of which `tools/stdcheck/provenance.py` counts.
+  - `until-at-start.txt` was made with a copy of `core/src/sema.c` that reported each estimated range on its step (the copy is not committed). 3 of the 19 steps run with `--record` (`record/origin-argument`, `record/origin-duration`, `record/schedule-estimate`): at `es-start` the record checks use the estimate when the ingredient has heating data, and report `SCH012` only without data or for a vague value or a cue. S1443 makes all of them `SCH012`; its "as today" holds only for the cases of F4. These 3 steps are the differences of the record checks that P1-3 reports (reported to the user on 2026-12-05, before any golden was rewritten).
+
 ---
 
 ## 10. Risks

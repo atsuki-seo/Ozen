@@ -1,0 +1,4 @@
+ir gohan
+error NAM008 kitchenReference recipe-names-kitchen.ozen:3:20-3:24 args=["home"]: kitchen reference
+result error errors=1 warnings=0 infos=0
+exit 1

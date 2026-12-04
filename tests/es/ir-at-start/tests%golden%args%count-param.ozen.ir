@@ -1,0 +1,8 @@
+ir hiyayakko
+  %1 = in tofu : Tofu 1 pcs
+  %2 = op stack %1 layers=2 pcs : Tofu -> Tofu 1 pcs [hands; 0 s]
+  %3 = op stack %2 layers=2 : Tofu -> Tofu 1 pcs [hands; 0 s]
+  %4 = op stack %3 layers=2 g : Tofu -> Tofu 1 pcs [hands; 0 s]
+error TYP001 dimension count-param.ozen:10:29-10:32 args=["Mass", "Count"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

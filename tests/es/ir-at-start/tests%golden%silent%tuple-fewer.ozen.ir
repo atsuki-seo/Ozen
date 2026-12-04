@@ -1,0 +1,6 @@
+ir sashimi
+  %1 = in fish : Buri 1200 g
+  %2 = op fillet %1 : Buri -> (Buri<head> 180..240 g, Buri<collar> 60..96 g, Buri<back> 300..360 g, Buri<belly> 180..240 g, Buri<frame> 120..180 g, Buri<skin> 36..60 g, Buri<guts> 96..144 g, Buri<scales> 12..24 g) [hands, WorkSurface, CuttingSurface, Knife; 900..1800 s]
+error TYP015 type tuple-fewer.ozen:6:7-6:24 args=["8", "2"]: type
+result error errors=1 warnings=0 infos=0
+exit 1

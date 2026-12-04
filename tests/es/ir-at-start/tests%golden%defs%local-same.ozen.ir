@@ -1,0 +1,9 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM001 undefined local-same.ozen:5:11-5:15 args=["lint"]: undefined
+error NAM001 undefined local-same.ozen:10:11-10:15 args=["lint"]: undefined
+error NAM001 undefined local-same.ozen:13:9-13:17 args=["ripeness"]: undefined
+error NAM001 undefined local-same.ozen:16:9-16:17 args=["ripeness"]: undefined
+result error errors=4 warnings=0 infos=0
+exit 1

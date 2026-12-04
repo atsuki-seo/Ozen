@@ -1,0 +1,9 @@
+ir lunch
+  %1 = in egg : Egg 2 pcs
+  %2 = op mix %1 : Egg -> Egg 2 pcs [hands, MixingBowl; 30..120 s]
+  %3 = in lettuce : Lettuce 100 g
+  %4 = op toss %3 : Lettuce -> Lettuce 100 g [hands, MixingBowl; 30..60 s]
+info NAM006 localOverride allergen-bowl.ozen:2:1-4:2 args=["Egg", "std.prelude"]: local override
+info ASM002 noPlating allergen-bowl.ozen:17:6-17:11 args=["lunch"]: no plating
+result ok errors=0 warnings=0 infos=2
+exit 0

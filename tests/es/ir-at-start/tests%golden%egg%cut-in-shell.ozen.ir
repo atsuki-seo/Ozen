@@ -1,0 +1,7 @@
+ir eggSlices
+  %1 = in egg : Egg 1 pcs
+  %2 = op cut %1 style=slice size=5 mm : Egg -> Egg<shape: cut(slice, 5 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+error SAF001 undercooked cut-in-shell.ozen:3:16-3:39 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired cut-in-shell.ozen:3:16-3:19 args=["cut", "x", "egg"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

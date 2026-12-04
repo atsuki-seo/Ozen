@@ -1,0 +1,6 @@
+ir soup
+  %1 = in water : Water 200 ml
+  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+error TYP017 annotationTarget continuation-blank-comment.ozen:8:3-8:14 args=["unattended"]: annotation target
+result error errors=1 warnings=0 infos=0
+exit 1

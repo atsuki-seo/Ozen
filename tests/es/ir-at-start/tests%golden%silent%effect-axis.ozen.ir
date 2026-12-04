@@ -1,0 +1,6 @@
+ir dish
+  %1 = in carrot : Carrot 1 pcs
+  %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM001 undefined effect-axis.ozen:2:27-2:40 args=["texture"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1

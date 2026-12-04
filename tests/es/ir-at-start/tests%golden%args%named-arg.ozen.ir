@@ -1,0 +1,7 @@
+ir tamagoyaki
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op fry %2 time=3 ml heat=medium : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 3 s]
+error TYP001 dimension named-arg.ozen:5:39-5:43 args=["Volume", "Time"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

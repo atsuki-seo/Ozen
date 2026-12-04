@@ -1,0 +1,8 @@
+ir porkAndOnion
+  %1 = in pork : Pork 200 g
+  %2 = op stirFry %1 : Pork -> Pork<doneness: done> 200 g [hands, HeatSource<stovetop>, Wok; 180 s]
+  %3 = in onion : Onion 1 pcs
+  %4 = op combine %2, %3 : Pork<doneness: done>, Onion -> Mixture<contains Pork<doneness: done>, contains Onion> 350..450 g with Hazard [0 s]
+  %5 = op stirFry %4 : Mixture<contains Pork<doneness: done>, contains Onion> -> Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>> 350..450 g with Hazard [hands, HeatSource<stovetop>, Wok; 180 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

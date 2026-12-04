@@ -1,0 +1,6 @@
+ir soup
+  %1 = in dashi : Dashi 150 ml
+  %2 = op boil %1 time=t : Dashi -> Dashi<doneness: done> 150 ml [HeatSource<stovetop>, Pot; 0 s; unattended]
+error TYP001 dimension recipe-default-once.ozen:1:23-1:27 args=["Volume", "Time"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

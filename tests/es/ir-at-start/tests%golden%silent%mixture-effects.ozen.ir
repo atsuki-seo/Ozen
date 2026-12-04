@@ -1,0 +1,8 @@
+ir vegetablePaste
+  %1 = in onion : Onion 1 pcs
+  %2 = in cabbage : Cabbage 100 g
+  %3 = op combine %1, %2 : Onion, Cabbage -> Mixture<contains Onion, contains Cabbage> 250..350 g [0 s]
+  %4 = op fry %3 time=180 s heat=medium : Mixture<contains Onion, contains Cabbage> -> Mixture<contains Onion<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>> 250..350 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+  %5 = op blend %4 : Mixture<contains Onion<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>> -> Mixture<contains Onion<doneness: done, browning: light, shape: pureed>, contains Cabbage<doneness: done, browning: light, shape: pureed>> 250..350 g [Blending; 30..90 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

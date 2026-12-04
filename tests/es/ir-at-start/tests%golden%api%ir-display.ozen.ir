@@ -1,0 +1,12 @@
+ir porkStew
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in pork : Pork<belly> 100 g
+  %5 = in water : Water 200 ml
+  %6 = op combine %4, %3, %5 : Pork<belly>, Onion<shape: cut(slice, 3 mm)>, Water -> Mixture<contains Pork<belly>, contains Onion<shape: cut(slice, 3 mm)>, contains Water> 449.13..549.994 g with Hazard [0 s]
+  %7 = op simmer %6 time=600 s heat=low : Mixture<contains Pork<belly>, contains Onion<shape: cut(slice, 3 mm)>, contains Water> -> Mixture<contains Pork<belly, doneness: done>, contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>> 449.13..549.994 g with Hazard [HeatSource<stovetop>, Pot; 600 s; unattended]
+info ASM002 noPlating ir-display.ozen:2:8-2:16 args=["porkStew"]: no plating
+info ASM004 unlimitedEquipment ir-display.ozen:2:8-2:16: unlimited equipment
+result ok errors=0 warnings=0 infos=2
+exit 0

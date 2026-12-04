@@ -1,0 +1,20 @@
+ir juiceTime
+  %1 = in banana1 : Banana 1 pcs
+  %2 = op peel %1 : Banana -> Banana<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in strawberry1 : Strawberry 100 g
+  %4 = in milk1 : Milk 300 ml
+  %5 = op combine %2, %3, %4 : Banana<shape: peeled>, Strawberry, Milk -> Mixture<contains Banana<shape: peeled>, contains Strawberry, contains Milk> 508.1..560.5 g with Allergen(milk), RawEdible [0 s]
+  %6 = op blend %5 : Mixture<contains Banana<shape: peeled>, contains Strawberry, contains Milk> -> Mixture<contains Banana<shape: pureed>, contains Strawberry<shape: pureed>, contains Milk> 508.1..560.5 g with Allergen(milk), RawEdible [Blending; 30..90 s]
+  %7 = in banana2 : Banana 1 pcs
+  %8 = op peel %7 : Banana -> Banana<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %9 = in strawberry2 : Strawberry 100 g
+  %10 = in milk2 : Milk 300 ml
+  %11 = op combine %8, %9, %10 : Banana<shape: peeled>, Strawberry, Milk -> Mixture<contains Banana<shape: peeled>, contains Strawberry, contains Milk> 508.1..560.5 g with Allergen(milk), RawEdible [0 s]
+  %12 = op blend %11 : Mixture<contains Banana<shape: peeled>, contains Strawberry, contains Milk> -> Mixture<contains Banana<shape: pureed>, contains Strawberry<shape: pureed>, contains Milk> 508.1..560.5 g with Allergen(milk), RawEdible [Blending; 30..90 s]
+  %13 = op combine %6, %12 : Mixture<contains Banana<shape: pureed>, contains Strawberry<shape: pureed>, contains Milk>, Mixture<contains Banana<shape: pureed>, contains Strawberry<shape: pureed>, contains Milk> -> Mixture<contains Banana<shape: pureed>, contains Strawberry<shape: pureed>, contains Milk> 1016.2..1121 g with Allergen(milk), RawEdible [0 s]
+  wave 1
+  %14 = buy Ice : Ice 200 g
+  %15 = plate perPerson %13 dish=mixJuice, %14 on Glass [hands, Vessel; 18..60 s]
+warning SCH101 tooManyCooks <options>:1:9-1:12: too many cooks
+result ok errors=0 warnings=1 infos=0
+exit 0

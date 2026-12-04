@@ -1,0 +1,14 @@
+ir dinner
+  %1 = in dashi : Dashi 300 ml
+  %2 = op rest %1 time=600 s : Dashi -> Dashi 300 ml [600 s; unattended]
+  %3 = in pork : Pork 300 g
+  %4 = op stewY %3 : Pork -> Pork<doneness: done> 300 g [hands; 2400 s]
+  %5 = in water : Water 300 ml
+  %6 = op rest %5 time=780 s : Water -> Water 300 ml [780 s; unattended]
+  wave 1
+  %7 = plate perPerson %2 dish=clearSoup on SoupBowl [hands, Vessel; 18..60 s]
+  %8 = plate perPerson %4 dish=porkStew on DeepPlate [hands, Vessel; 18..60 s]
+  %9 = plate perPerson %6 dish=hotWater on SoupBowl [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment long-wait-info.ozen:23:6-23:12: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

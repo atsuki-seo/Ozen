@@ -1,0 +1,15 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM001 undefined name-param-requirement.ozen:2:21-2:28 args=["donenes"]: undefined
+error TYP013 axisValue name-param-requirement.ozen:6:35-6:38 args=["doneness", "don"]: axis value
+error TYP013 axisValue name-param-requirement.ozen:10:31-10:37 args=["shape", "inShel"]: axis value
+error NAM001 undefined name-param-requirement.ozen:14:21-14:31 args=["SkinEdibel"]: undefined
+error TYP013 axisValue name-param-requirement.ozen:18:48-18:52 args=["doneness", "parr"]: axis value
+error TYP013 axisValue name-param-requirement.ozen:18:71-18:76 args=["shape", "peeld"]: axis value
+error NAM001 undefined name-param-requirement.ozen:22:30-22:50 args=["Onin"]: undefined
+error TYP013 axisValue name-param-requirement.ozen:22:86-22:89 args=["doneness", "dne"]: axis value
+error TYP013 axisValue name-param-requirement.ozen:26:34-26:37 args=["doneness", "dun"]: axis value
+error TYP013 axisValue name-param-requirement.ozen:30:29-30:34 args=["prep", "washd"]: axis value
+result error errors=10 warnings=0 infos=0
+exit 1

@@ -1,0 +1,9 @@
+ir lunch
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = buy Naan : Naan 2 pcs
+  wave 1
+  %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment choice-json.ozen:8:6-8:11: unlimited equipment
+result ok errors=0 warnings=0 infos=1
+exit 0

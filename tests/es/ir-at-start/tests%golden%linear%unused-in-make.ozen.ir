@@ -1,0 +1,19 @@
+ir cookedRice
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in rice : Rice 300 g
+  %4 = op wash %3 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %5 = op soak %4 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %6 = choose cookRice %5 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+ir dinner
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in rice : Rice 300 g
+  %4 = op wash %3 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %5 = op soak %4 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %6 = choose cookRice %5 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  wave 1
+  %7 = plate perPerson %6 dish=cookedRice on RiceBowl [hands, Vessel; 18..60 s]
+warning LIN005 unusedValue unused-in-make.ozen:6:7-6:13 args=["peeled", "Onion<shape: peeled>"]: unused value
+result ok errors=0 warnings=1 infos=0
+exit 0

@@ -1,0 +1,9 @@
+ir lunch
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  wave 1
+  %3 = plate perPerson choice { %2 dish=plainRice: 1 } on Donburi [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment picks-two.ozen:14:6-14:11: unlimited equipment
+error TYP031 pickUnmatched picks-two.ozen:15:16-15:72 args=["2", "plainRice", "dicedTofu"]: pick unmatched
+result error errors=1 warnings=0 infos=1
+exit 1

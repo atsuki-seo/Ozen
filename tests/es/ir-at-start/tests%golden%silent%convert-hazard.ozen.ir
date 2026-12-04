@@ -1,0 +1,18 @@
+ir hamburg
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op beat %2 : Egg<shape: cracked> -> Egg<shape: beaten> 1 pcs [hands, MixingBowl; 30..60 s]
+  %4 = in pork : Pork 200 g
+  %5 = op combine %3, %4 : Egg<shape: beaten>, Pork -> Mixture<contains Egg<shape: beaten>, contains Pork> 258..264 g with Allergen(egg), Hazard [0 s]
+  %6 = op shapePatty %5 : Mixture<contains Egg<shape: beaten>, contains Pork> -> Patty 258..264 g with Allergen(egg), Hazard [hands; 120 s]
+  wave 1
+  %7 = plate perPerson %6 on FlatPlate [hands, Vessel; 18..60 s]
+ir spread
+  %1 = in chicken : Chicken 100 g
+  %2 = op grindPaste %1 : Chicken -> Paste 100 g with Hazard [hands; 120 s]
+  wave 1
+  %3 = plate perPerson %2 on FlatPlate [hands, Vessel; 18..60 s]
+error SAF001 undercooked convert-hazard.ozen:17:36-17:41 args=["Patty", "raw"]: undercooked
+error SAF001 undercooked convert-hazard.ozen:33:36-33:41 args=["Paste", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1

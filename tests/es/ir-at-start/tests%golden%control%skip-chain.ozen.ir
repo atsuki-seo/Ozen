@@ -1,0 +1,9 @@
+ir porkGinger
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+info ASM002 noPlating skip-chain.ozen:11:8-11:18 args=["porkGinger"]: no plating
+info ASM004 unlimitedEquipment skip-chain.ozen:11:8-11:18: unlimited equipment
+info ASM009 notEvaluated skip-chain.ozen:17:3-17:50 args=["kitchen.pan.capacity"]: not evaluated
+info SCH002 kitchenDependent skip-chain.ozen:17:29-17:49 args=["kitchen.pan.capacity"]: kitchen dependent
+result ok errors=0 warnings=0 infos=4
+exit 0

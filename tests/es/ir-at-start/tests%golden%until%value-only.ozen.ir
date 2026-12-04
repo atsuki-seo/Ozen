@@ -1,0 +1,7 @@
+ir softEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op simmer %2 time=300 s heat=low : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [HeatSource<stovetop>, Pot; 300 s; unattended]
+error TYP023 untilTarget value-only.ozen:3:53-3:56 args=["simmer", "par"]: until target
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,0 +1,7 @@
+ir main
+info ASM009 notEvaluated skip-nested-make.ozen:15:3-15:37 args=["kitchen.stove.burners"] via skip-nested-make.ozen:19:3-19:14, skip-nested-make.ozen:25:15-25:26: not evaluated
+info SCH002 kitchenDependent skip-nested-make.ozen:15:16-15:37 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM002 noPlating skip-nested-make.ozen:21:8-21:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment skip-nested-make.ozen:21:8-21:12: unlimited equipment
+result ok errors=0 warnings=0 infos=4
+exit 0

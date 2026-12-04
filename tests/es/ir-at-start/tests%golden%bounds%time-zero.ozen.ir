@@ -1,0 +1,6 @@
+ir soup
+  %1 = in water : Water 200 ml
+  %2 = op simmer %1 time=0 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 0 s; unattended]
+error TYP012 rangeViolation time-zero.ozen:5:32-5:37 args=["time", "0 min", "0 s<.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

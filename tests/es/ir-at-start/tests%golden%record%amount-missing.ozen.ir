@@ -1,0 +1,22 @@
+ir stirFry
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op cut %1 style=slice size=10 mm : Cabbage -> Cabbage<shape: cut(slice, 10 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in salt : Salt
+  %4 = in pepper : Pepper [any amount]
+  %5 = in oil : Oil [unstated]
+  %6 = in sugar : Sugar
+  %7 = op combine %2, %3, %4, %5, %6 : Cabbage<shape: cut(slice, 10 mm)>, Salt, Pepper, Oil, Sugar -> Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt, contains Pepper, contains Oil, contains Sugar> [0 s]
+  %8 = op mix %7 : Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt, contains Pepper, contains Oil, contains Sugar> -> Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt, contains Pepper, contains Oil, contains Sugar> [hands, MixingBowl; 30..120 s]
+  %9 = op fry %8 time=180 s heat=high : Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt, contains Pepper, contains Oil, contains Sugar> -> Mixture<contains Cabbage<doneness: done, browning: light, shape: cut(slice, 10 mm)>, contains Salt, contains Pepper, contains Oil, contains Sugar> [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error REC004 positionMissing amount-missing.ozen:2:8-2:15 args=["servings"]: position missing
+error REC005 sourceMissing amount-missing.ozen:2:8-2:15 args=["stirFry"]: source missing
+error REC004 positionMissing amount-missing.ozen:4:5-4:19 args=["cabbage"]: position missing
+error REC001 amountMissing amount-missing.ozen:5:5-5:15 args=["salt"]: amount missing
+error REC004 positionMissing amount-missing.ozen:5:5-5:15 args=["salt"]: position missing
+error REC004 positionMissing amount-missing.ozen:6:5-6:32 args=["pepper"]: position missing
+error REC004 positionMissing amount-missing.ozen:7:5-7:24 args=["oil"]: position missing
+error REC001 amountMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: amount missing
+error REC004 positionMissing amount-missing.ozen:8:5-8:17 args=["sugar"]: position missing
+error REC004 positionMissing amount-missing.ozen:10:3-10:104 args=["cut"]: position missing
+result error errors=10 warnings=0 infos=0
+exit 1

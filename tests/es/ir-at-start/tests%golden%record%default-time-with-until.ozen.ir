@@ -1,0 +1,19 @@
+ir warmed
+  %1 = in pork : Pork 200 g
+  %2 = op cut %1 style=slice size=3 mm : Pork -> Pork<shape: cut(slice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 heat=low until=doneness >= done : Pork<shape: cut(slice, 3 mm)> -> Pork<doneness: done, shape: cut(slice, 3 mm)> 200 g [HeatSource<stovetop>, Pot; ?]
+  %4 = in milk : Milk 200 ml
+  %5 = op warmUntil %4 time=300 s heat=low until=doneness >= done : Milk -> Milk<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s]
+  %6 = op combine %3, %5 : Pork<doneness: done, shape: cut(slice, 3 mm)>, Milk<doneness: done> -> Mixture<contains Pork<doneness: done, shape: cut(slice, 3 mm)>, contains Milk<doneness: done>> 405.4..407 g with Allergen(milk), Hazard [0 s]
+  %7 = op mix %6 : Mixture<contains Pork<doneness: done, shape: cut(slice, 3 mm)>, contains Milk<doneness: done>> -> Mixture<contains Pork<doneness: done, shape: cut(slice, 3 mm)>, contains Milk<doneness: done>> 405.4..407 g with Allergen(milk), Hazard [hands, MixingBowl; 30..120 s]
+error REC004 positionMissing default-time-with-until.ozen:5:8-5:14 args=["servings"]: position missing
+error REC005 sourceMissing default-time-with-until.ozen:5:8-5:14 args=["warmed"]: source missing
+error REC004 positionMissing default-time-with-until.ozen:7:5-7:16 args=["pork"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:8:5-8:17 args=["milk"]: position missing
+error REC004 positionMissing default-time-with-until.ozen:10:3-10:88 args=["cut"]: position missing
+warning SCH012 durationUnknown default-time-with-until.ozen:10:16-10:88 args=["simmer"]: duration unknown
+error REC004 positionMissing default-time-with-until.ozen:11:3-11:65 args=["warmUntil"]: position missing
+error REC002 defaultArgument default-time-with-until.ozen:11:14-11:65 args=["warmUntil", "time", "5 min"]: default argument
+error REC004 positionMissing default-time-with-until.ozen:12:3-12:33 args=["mix"]: position missing
+result error errors=8 warnings=1 infos=0
+exit 1

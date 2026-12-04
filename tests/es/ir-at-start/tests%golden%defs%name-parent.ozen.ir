@@ -1,0 +1,10 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM001 undefined name-parent.ozen:2:33-2:40 args=["Bulbous"]: undefined
+error NAM001 undefined name-parent.ozen:5:15-5:22 args=["Texture"]: undefined
+error NAM001 undefined name-parent.ozen:6:17-6:25 args=["Cookware"]: undefined
+error NAM001 undefined name-parent.ozen:7:23-7:31 args=["Flatware"]: undefined
+error NAM001 undefined name-parent.ozen:8:13-8:20 args=["Residue"]: undefined
+result error errors=5 warnings=0 infos=0
+exit 1

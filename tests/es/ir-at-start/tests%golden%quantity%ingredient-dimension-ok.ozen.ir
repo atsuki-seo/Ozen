@@ -1,0 +1,14 @@
+ir onionMilkSoup
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %4 = choose cookRice %3 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %5 = in onion : Onion 2 pcs
+  %6 = op peel %5 : Onion -> Onion<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
+  %7 = op cut %6 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %8 = in milk : Milk 200 ml
+  %9 = op simmer %8 time=300 s heat=low : Milk -> Milk<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+warning LIN005 unusedValue ingredient-dimension-ok.ozen:10:7-10:13 args=["cooked", "CookedRice"]: unused value
+warning LIN005 unusedValue ingredient-dimension-ok.ozen:11:7-11:13 args=["sliced", "Onion<shape: cut(slice, 3 mm)>"]: unused value
+result ok errors=0 warnings=2 infos=0
+exit 0

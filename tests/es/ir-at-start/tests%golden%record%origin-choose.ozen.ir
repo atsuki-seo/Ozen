@@ -1,0 +1,11 @@
+ir rice
+  %1 = in rice : Rice 150 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 150 g [Container; 1800 s; unattended]
+  %4 = choose cookRice %3 : Rice<prep has washed, prep has soaked(1800 s)> -> CookedRice 150 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+error REC004 positionMissing origin-choose.ozen:2:8-2:12 args=["servings"]: position missing
+error REC005 sourceMissing origin-choose.ozen:2:8-2:12 args=["rice"]: source missing
+error REC004 positionMissing origin-choose.ozen:3:17-3:28 args=["rice"]: position missing
+error REC004 positionMissing origin-choose.ozen:4:3-4:50 args=["wash"]: position missing
+result error errors=4 warnings=0 infos=0
+exit 1

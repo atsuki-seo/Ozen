@@ -1,0 +1,11 @@
+ir bibimbap
+  %1 = in rice : Rice 300 g
+  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
+  %3 = in beans : BeanSprouts 300 g
+  %4 = op split %3 amount=100 g : BeanSprouts -> (BeanSprouts 100 g, BeanSprouts 200 g) [0 s]
+  %5 = op wash %2.1 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %6 = op wash %4.1 : BeanSprouts -> BeanSprouts<prep has washed> 100 g [hands, Washing; 60..180 s]
+info LIN003 leftoverPart annotation-scope.ozen:7:21-7:33 args=["spareSprouts", "200 g"]: leftover part
+warning LIN005 unusedValue annotation-scope.ozen:8:7-8:17 args=["washedRice", "Rice<prep has washed>"]: unused value
+result ok errors=0 warnings=1 infos=1
+exit 0

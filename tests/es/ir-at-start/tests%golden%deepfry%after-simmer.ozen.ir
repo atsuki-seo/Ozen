@@ -1,0 +1,13 @@
+ir friedAndBoiled
+  %1 = in potato : Potato 2 pcs
+  %2 = in oil : Oil 500 ml
+  %3 = op deepFry %1/2, %2/2 time=180 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 180 s]
+  %4 = in carrot : Carrot 1 pcs
+  %5 = op rest %4 time=2400 s : Carrot -> Carrot 1 pcs [2400 s; unattended]
+  %6 = op simmer %5 time=600 s heat=low : Carrot -> Carrot<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %7 = op rest %1/2 time=3600 s : Potato -> Potato 1 pcs [3600 s; unattended]
+  %8 = op deepFry %7, %2/2 time=180 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 180 s]
+warning LIN005 unusedValue after-simmer.ozen:16:7-16:12 args=["first", "Potato<doneness: done, browning: golden>"]: unused value
+warning LIN005 unusedValue after-simmer.ozen:17:7-17:13 args=["stewed", "Carrot<doneness: done>"]: unused value
+result ok errors=0 warnings=2 infos=0
+exit 0

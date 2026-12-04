@@ -1,0 +1,21 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+ir lunch
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in onion : Onion 1 pcs
+  %4 = op peel %3 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %5 = in onion : Onion 1 pcs
+  %6 = op peel %5 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %7 = in onion : Onion 1 pcs
+  %8 = op peel %7 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  wave 1
+  %9 = plate shared %2 dish=salad on FlatPlate [hands, Vessel; 18..60 s]
+  %10 = plate shared %4 dish=salad on deepPlate [hands, Vessel; 18..60 s]
+  %11 = plate shared %6 dish=salad on Onion [hands, Vessel; 18..60 s]
+  %12 = plate shared %8 dish=salad on whileWarm [hands, Vessel; 18..60 s]
+error TYP029 declarationKind kind-plate-vessel.ozen:16:21-16:26 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-plate-vessel.ozen:17:21-17:30 args=["whileWarm", "vessel, a property made with vesselOrder", "property"]: declaration kind
+result error errors=2 warnings=0 infos=0
+exit 1

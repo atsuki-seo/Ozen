@@ -1,0 +1,7 @@
+ir friedRice
+warning LIN005 unusedValue if-enum.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
+warning LIN005 unusedValue if-enum.ozen:5:5-5:9 args=["pork", "Pork"]: unused value
+error TYP015 type if-enum.ozen:7:6-7:10 args=["Bool", "Value"]: type
+error TYP015 type if-enum.ozen:10:6-10:17 args=["Bool", "Value"]: type
+result error errors=2 warnings=2 infos=0
+exit 1

@@ -1,0 +1,14 @@
+ir omelet
+  %1 = in egg : Egg 3 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 3 pcs [hands, MixingBowl; 12..30 s]
+  %3 = in milk : Milk 50 ml
+  %4 = in sugar : Sugar 10 g
+  %5 = in salt : Salt 1 g
+  %6 = op combine %2, %3, %4, %5 : Egg<shape: cracked>, Milk, Sugar, Salt -> Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt> 236.35..254.75 g with Allergen(egg), Allergen(milk), Hazard [0 s]
+  %7 = op mix %6 : Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt> -> Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt> 236.35..254.75 g with Allergen(egg), Allergen(milk), Hazard [hands, MixingBowl; 30..120 s]
+  %8 = in oil : Oil 15 ml
+  %9 = op season %7, %8 : Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt>, Oil -> Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt> 236.35..254.75 g with Allergen(egg), Allergen(milk), Hazard [hands; 12..30 s]
+  %10 = op fry %9 time=120 s heat=medium : Mixture<contains Egg<shape: cracked>, contains Milk, contains Sugar, contains Salt> -> Mixture<contains Egg<doneness: done, shape: cracked>, contains Milk<doneness: done>, contains Sugar, contains Salt> 236.35..254.75 g with Allergen(egg), Allergen(milk), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
+  %11 = op rest %10 time=60 s : Mixture<contains Egg<doneness: done, shape: cracked>, contains Milk<doneness: done>, contains Sugar, contains Salt> -> Mixture<contains Egg<doneness: done, shape: cracked>, contains Milk<doneness: done>, contains Sugar, contains Salt> 236.35..254.75 g with Allergen(egg), Allergen(milk), Hazard [60 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

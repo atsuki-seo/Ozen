@@ -1,0 +1,8 @@
+ir soup
+  %1 = in water : Water 400 ml
+  %2 = op boil %1 time=300 s : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
+  wave 1
+  %3 = plate perPerson %2 on SoupBowl [hands, Vessel; 18..60 s]
+error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: dimension
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,0 +1,10 @@
+ir rice
+  %1 = in rice : Rice 300 g
+  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %3 = choose cookRice %2 : Rice<prep has soaked(1800 s)> -> CookedRice 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  wave 1
+  %4 = plate perPerson %3 on RiceBowl [hands, Vessel; 18..60 s]
+info ASM004 unlimitedEquipment first-variant-assumed.ozen:2:8-2:12: unlimited equipment
+info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:32 args=["cookRice", "cooker", "pot, microwave"]: first variant
+result ok errors=0 warnings=0 infos=2
+exit 0

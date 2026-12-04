@@ -1,0 +1,9 @@
+ir gohan
+ir plain
+error TYP020 servingsUnknown servings-unknown-condition.ozen:10:6-10:18: servings unknown
+error NAM012 arity servings-unknown-condition.ozen:15:17-15:26 args=["fry", "time"]: arity
+error TYP020 servingsUnknown servings-unknown-condition.ozen:19:13-19:25: servings unknown
+warning LIN005 unusedValue servings-unknown-condition.ozen:25:5-25:9 args=["rice", "Rice"]: unused value
+error NAM001 undefined servings-unknown-condition.ozen:27:10-27:18 args=["servings"]: undefined
+result error errors=4 warnings=1 infos=0
+exit 1

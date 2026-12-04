@@ -1,0 +1,8 @@
+ir friedEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = in oil : Oil 10 ml
+  %3 = op combine %1, %2 : Egg, Oil -> Mixture<contains Egg, contains Oil> 67.1..73.2 g with Allergen(egg), Hazard [0 s]
+  %4 = op fry %3 time=180 s heat=medium : Mixture<contains Egg, contains Oil> -> Mixture<contains Egg<doneness: done>, contains Oil> 67.1..73.2 g with Allergen(egg), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
+error TYP006 stateRequired mixture-shell.ozen:7:7-7:26 args=["fry", "x", "combine([egg, oil])"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

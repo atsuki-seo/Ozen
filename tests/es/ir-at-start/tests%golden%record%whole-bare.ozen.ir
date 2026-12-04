@@ -1,0 +1,23 @@
+ir sweetOmelet
+  %1 = in egg : Egg 3 pcs
+  %2 = op crack %1 : Egg -> Egg<shape: cracked> 3 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op beat %2 : Egg<shape: cracked> -> Egg<shape: beaten> 3 pcs [hands, MixingBowl; 30..60 s]
+  %4 = in sugar : Sugar 35 ml
+  %5 = in salt : Salt [any amount]
+  %6 = op combine %3, %4, %5 : Egg<shape: beaten>, Sugar, Salt -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [0 s]
+  %7 = op mix %6 : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands, MixingBowl; 30..120 s]
+  %8 = in oil : Oil [unstated]
+  %9 = op season %7, %8 : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt>, Oil -> Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands; 12..30 s]
+  %10 = op fry %9 time=[unstated] until=doneness >= done : Mixture<contains Egg<shape: beaten>, contains Sugar, contains Salt> -> Mixture<contains Egg<doneness: done, shape: beaten>, contains Sugar, contains Salt> with Allergen(egg), Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
+error REC005 sourceMissing whole-bare.ozen:6:8-6:19 args=["sweetOmelet"]: source missing
+error REC004 positionMissing whole-bare.ozen:8:5-8:19 args=["egg"]: position missing
+error REC004 positionMissing whole-bare.ozen:9:5-9:30 args=["sugar"]: position missing
+error REC004 positionMissing whole-bare.ozen:10:5-10:28 args=["salt"]: position missing
+error REC004 positionMissing whole-bare.ozen:11:5-11:24 args=["oil"]: position missing
+error REC004 positionMissing whole-bare.ozen:13:3-13:29 args=["crack"]: position missing
+error REC004 positionMissing whole-bare.ozen:14:3-14:31 args=["beat"]: position missing
+error REC004 positionMissing whole-bare.ozen:15:3-15:41 args=["mix"]: position missing
+error REC004 positionMissing whole-bare.ozen:16:3-16:101 args=["season"]: position missing
+warning SCH012 durationUnknown whole-bare.ozen:16:15-16:101 args=["fry"]: duration unknown
+result error errors=9 warnings=1 infos=0
+exit 1

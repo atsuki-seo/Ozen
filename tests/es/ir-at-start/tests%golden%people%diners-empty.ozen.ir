@@ -1,0 +1,6 @@
+ir forTwo
+  %1 = buy Naan : Naan 2 pcs
+  wave 1
+  %2 = plate shared %1 on FlatPlate [hands, Vessel; 18..60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

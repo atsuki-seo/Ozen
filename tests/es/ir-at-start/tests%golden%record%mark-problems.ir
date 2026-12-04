@@ -1,0 +1,21 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = in salt : Salt 1 g
+  %3 = in pepper : Pepper 1 g
+  %4 = in sugar : Sugar [unstated]
+  %5 = in oil : Oil 15 ml
+  %6 = op combine %1, %2, %3, %4, %5 : Water, Salt, Pepper, Sugar, Oil -> Mixture<contains Water, contains Salt, contains Pepper, contains Sugar, contains Oil> [0 s]
+  %7 = op mix %6 : Mixture<contains Water, contains Salt, contains Pepper, contains Sugar, contains Oil> -> Mixture<contains Water, contains Salt, contains Pepper, contains Sugar, contains Oil> [hands, MixingBowl; 30..120 s]
+  %8 = op simmer %7 time=300 s heat=low : Mixture<contains Water, contains Salt, contains Pepper, contains Sugar, contains Oil> -> Mixture<contains Water<doneness: done>, contains Salt, contains Pepper, contains Sugar, contains Oil> [HeatSource<stovetop>, Pot; 300 s; unattended]
+error TYP025 recordMark broth.ozen:6:42-6:74 args=["supplied", "kind"]: record mark
+error TYP025 recordMark broth.ozen:7:43-7:64 args=["supplied", "reason"]: record mark
+error TYP025 recordMark broth.ozen:8:82-8:119 args=["supplied", "duplicate"]: record mark
+error TYP025 recordMark broth.ozen:9:52-9:87 args=["supplied", "amount"]: record mark
+error TYP025 recordMark broth.ozen:10:44-10:77 args=["supplied", "split"]: record mark
+error TYP025 recordMark broth.ozen:12:71-12:108 args=["supplied", "target"]: record mark
+error TYP025 recordMark broth.ozen:13:73-13:81 args=["source", "part"]: record mark
+error TYP025 recordMark broth.ozen:13:97-13:98 args=["source", "number"]: record mark
+error TYP025 recordMark broth.ozen:13:114-13:118 args=["source", "range"]: record mark
+error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: record mark
+result error errors=10 warnings=0 infos=0
+exit 1

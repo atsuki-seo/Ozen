@@ -1,0 +1,21 @@
+ir salad
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+error NAM024 reservedName reserved-each-kind.ozen:2:1-2:11 args=["Food"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:3:1-3:18 args=["hands"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:4:11-4:15 args=["Mass"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:5:1-5:13 args=["Hazard"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:6:1-6:20 args=["Sink"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:7:1-7:39 args=["doneness"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:8:1-8:31 args=["Cleanup"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:9:1-9:31 args=["Mixture"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:10:1-13:2 args=["plate"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:14:1-16:2 args=["Options"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:17:1-17:27 args=["longWait"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:18:1-21:2 args=["provisional"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:22:1-27:2 args=["layer"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:28:1-32:2 args=["Vessel"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:33:1-35:2 args=["sameTool"]: reserved name
+error NAM024 reservedName reserved-each-kind.ozen:42:1-42:46 args=["soakTime"]: reserved name
+result error errors=16 warnings=0 infos=0
+exit 1

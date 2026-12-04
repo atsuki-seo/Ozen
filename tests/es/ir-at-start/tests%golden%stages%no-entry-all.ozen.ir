@@ -1,0 +1,15 @@
+ir gohan
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %3 = in salt : Salt [any amount]
+  %4 = op season %2, %3 : Rice<prep has washed>, Salt -> Rice<prep has washed> 300 g [hands; 12..30 s]
+ir lunch
+  %1 = buy Onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op peel %2 : Onion<shape: peeled> -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  wave 1
+  %4 = plate perPerson %3 on SmallBowl [hands, Vessel; 18..60 s]
+warning TYP003 vagueAmount no-entry-all.ozen:5:11-5:23 args=["salt"]: vague amount
+error TYP006 stateRequired no-entry-all.ozen:13:20-13:24 args=["peel", "x", "bare"]: state required
+result error errors=1 warnings=1 infos=0
+exit 1

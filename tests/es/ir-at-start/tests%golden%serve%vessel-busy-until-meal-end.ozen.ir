@@ -1,0 +1,9 @@
+ir dinner
+  wave 1
+  %1 = buy Milk : Milk 200 ml
+  %2 = plate perPerson %1 on Glass [hands, Vessel; 18..60 s]
+  %3 = buy Water : Water 200 ml
+  %4 = plate perPerson %3 on Glass or SmallBowl [hands, Vessel; 18..60 s]
+info KIT004 vesselSubstituted vessel-busy-until-meal-end.ozen:5:5-5:63 args=["SmallBowl", "1"]: vessel substituted
+result ok errors=0 warnings=0 infos=1
+exit 0

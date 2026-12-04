@@ -1,0 +1,13 @@
+ir salad
+  %1 = in lettuce : Lettuce 1 pcs
+  %2 = op tear %1 : Lettuce -> Lettuce<shape: cut(biteSize)> 1 pcs [hands; 30..120 s]
+  %3 = in salt : Salt [any amount]
+  %4 = op combine %2, %3 : Lettuce<shape: cut(biteSize)>, Salt -> Mixture<contains Lettuce<shape: cut(biteSize)>, contains Salt> [0 s]
+  %5 = op mix %4 : Mixture<contains Lettuce<shape: cut(biteSize)>, contains Salt> -> Mixture<contains Lettuce<shape: cut(biteSize)>, contains Salt> [hands, MixingBowl; 30..120 s]
+error REC004 positionMissing vague-amount-quiet.ozen:2:8-2:13 args=["servings"]: position missing
+error REC005 sourceMissing vague-amount-quiet.ozen:2:8-2:13 args=["salad"]: source missing
+error REC004 positionMissing vague-amount-quiet.ozen:4:5-4:19 args=["lettuce"]: position missing
+error REC004 positionMissing vague-amount-quiet.ozen:5:5-5:23 args=["salt"]: position missing
+error REC004 positionMissing vague-amount-quiet.ozen:7:3-7:44 args=["tear"]: position missing
+result error errors=5 warnings=0 infos=0
+exit 1

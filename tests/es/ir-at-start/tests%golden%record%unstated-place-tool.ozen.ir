@@ -1,0 +1,10 @@
+ir broth
+  %1 = in water : Water 200 ml
+  %2 = op warmIn %1 pot=[unstated] time=60 s : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>; 60 s]
+error REC004 positionMissing unstated-place-tool.ozen:5:8-5:13 args=["servings"]: position missing
+error REC005 sourceMissing unstated-place-tool.ozen:5:8-5:13 args=["broth"]: source missing
+error REC004 positionMissing unstated-place-tool.ozen:6:17-6:30 args=["water"]: position missing
+error REC004 positionMissing unstated-place-tool.ozen:7:3-7:48 args=["warmIn"]: position missing
+error TYP024 unstatedPlace unstated-place-tool.ozen:7:30-7:40: unstated place
+result error errors=5 warnings=0 infos=0
+exit 1

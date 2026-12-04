@@ -1,0 +1,6 @@
+ir soup
+  %1 = in water : Water 200 ml
+  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+error TYP012 rangeViolation servings-options-zero.ozen:9:13-9:14 args=["servings", "0", "1.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

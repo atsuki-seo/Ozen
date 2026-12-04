@@ -1,0 +1,7 @@
+ir stirFry
+  %1 = in pork : Pork 200 g
+  %2 = op fry %1 : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 0 s]
+error TYP015 type positional-swap.ozen:6:13-6:17 args=["Quantity", "Value"]: type
+error TYP015 type positional-swap.ozen:6:19-6:24 args=["Heat", "Quantity"]: type
+result error errors=2 warnings=0 infos=0
+exit 1

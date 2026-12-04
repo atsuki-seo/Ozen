@@ -1,0 +1,6 @@
+ir pressedTofu
+  %1 = in tofu : Tofu 100 g
+  %2 = choose press %1 time=120 s heat=low : Tofu -> Tofu<doneness: done> 100 g { pan [hands, HeatSource<stovetop>, FryingPan; 120 s] | oven [HeatSource<oven>; 600 s; unattended] }
+  %3 = op hidden %2 : Tofu<doneness: done> -> Tofu<doneness: done> 100 g [hands; 60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

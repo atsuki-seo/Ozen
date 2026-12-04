@@ -1,0 +1,8 @@
+ir gohan
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = in rice : Rice 300 g
+  %4 = op wash %3 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %5 = op soak %4 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

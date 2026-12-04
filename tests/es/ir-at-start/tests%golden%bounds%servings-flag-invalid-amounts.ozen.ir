@@ -1,0 +1,7 @@
+ir seasoning
+  %1 = in sugar : Sugar
+  %2 = in water : Water
+  %3 = op combine %1, %2 : Sugar, Water -> Mixture<contains Sugar, contains Water> [0 s]
+error TYP012 rangeViolation <options>:2:13-2:14 args=["servings", "0", "1.."]: range violation
+result error errors=1 warnings=0 infos=0
+exit 1

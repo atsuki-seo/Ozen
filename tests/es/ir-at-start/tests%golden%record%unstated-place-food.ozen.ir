@@ -1,0 +1,5 @@
+ir friedNothing
+  %1 = op fry x=[unstated] time=120 s heat=medium : [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
+error TYP024 unstatedPlace unstated-place-food.ozen:2:19-2:29: unstated place
+result error errors=1 warnings=0 infos=0
+exit 1

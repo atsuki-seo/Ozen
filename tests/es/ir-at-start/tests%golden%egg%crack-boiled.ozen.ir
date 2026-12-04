@@ -1,0 +1,7 @@
+ir boiledEgg
+  %1 = in egg : Egg 1 pcs
+  %2 = op boil %1 time=600 s : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = op crack %2 : Egg<doneness: done> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
+error TYP006 stateRequired crack-boiled.ozen:4:17-4:23 args=["crack", "x", "boiled"]: state required
+result error errors=1 warnings=0 infos=0
+exit 1

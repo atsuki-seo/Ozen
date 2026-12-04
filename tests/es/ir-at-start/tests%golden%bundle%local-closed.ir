@@ -1,0 +1,7 @@
+ir soup
+  %1 = in water : Water 400 ml
+  %2 = in salt : HouseSalt 2 g
+  %3 = op combine %1, %2 : Water, HouseSalt -> Mixture<contains Water, contains HouseSalt> 400.26..401.988 g [0 s]
+  %4 = op simmer %3 time=300 s heat=low : Mixture<contains Water, contains HouseSalt> -> Mixture<contains Water<doneness: done>, contains HouseSalt> 400.26..401.988 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+result ok errors=0 warnings=0 infos=0
+exit 0

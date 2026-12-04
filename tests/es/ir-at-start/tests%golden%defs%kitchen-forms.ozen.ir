@@ -1,0 +1,14 @@
+error NAM023 unknownField kitchen-forms.ozen:11:3-11:9 args=["kitchen", "plcaes"]: unknown field
+error TYP015 type kitchen-forms.ozen:15:5-15:9 args=["Entry", "Name"]: type
+error TYP015 type kitchen-forms.ozen:16:5-16:10 args=["Entry", "Section"]: type
+error TYP015 type kitchen-forms.ozen:17:14-17:15 args=["Name", "Quantity"]: type
+error TYP015 type kitchen-forms.ozen:18:12-18:19 args=["Name", "Value"]: type
+error TYP015 type kitchen-forms.ozen:20:10-20:15 args=["Section", "List"]: type
+error TYP015 type kitchen-forms.ozen:22:5-22:13 args=["Quantity", "Name"]: type
+error TYP015 type kitchen-forms.ozen:23:11-23:19 args=["Quantity", "Value"]: type
+error NAM001 undefined kitchen-forms.ozen:24:5-24:9 args=["ovne"]: undefined
+error NAM001 undefined kitchen-forms.ozen:28:17-28:23 args=["Nosuch"]: undefined
+error TYP015 type kitchen-forms.ozen:33:16-33:21 args=["Kitchen", "Onion"]: type
+error NAM013 unknownArgument kitchen-forms.ozen:40:18-40:27 args=["Oven", "nosuch"]: unknown argument
+result error errors=12 warnings=0 infos=0
+exit 1

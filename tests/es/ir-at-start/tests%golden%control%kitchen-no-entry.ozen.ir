@@ -1,0 +1,6 @@
+ir porkGinger
+warning LIN005 unusedValue kitchen-no-entry.ozen:12:5-12:9 args=["pork", "Pork"]: unused value
+error NAM021 valueField kitchen-no-entry.ozen:14:22-14:33 args=["kitchen", "wok"]: value field
+info SCH002 kitchenDependent kitchen-no-entry.ozen:14:22-14:42 args=["kitchen.wok.capacity"]: kitchen dependent
+result error errors=1 warnings=1 infos=1
+exit 1

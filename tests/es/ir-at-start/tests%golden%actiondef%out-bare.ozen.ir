@@ -1,0 +1,6 @@
+ir aired
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op air %2 : Onion<shape: peeled> -> Onion<shape: peeled> 1 pcs [hands; 60 s]
+result ok errors=0 warnings=0 infos=0
+exit 0

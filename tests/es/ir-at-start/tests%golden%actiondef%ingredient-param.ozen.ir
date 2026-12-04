@@ -1,0 +1,13 @@
+ir bowl
+  %1 = in beef : Beef<belly> 200 g
+  %2 = op sear %1 : Beef<belly> -> Beef<belly, browning: light> 200 g [hands, FryingPan; 120 s]
+  %3 = in pork : Pork 200 g
+  %4 = op sear %3 : Pork -> Pork<browning: light> 200 g [hands, FryingPan; 120 s]
+  %5 = in onion : Onion 1 pcs
+  %6 = op polish %5 : Onion -> Onion<prep has washed> 1 pcs [hands; 60 s]
+  %7 = in rice : Rice 300 g
+  %8 = op polish %7 : Rice -> Rice<prep has washed> 300 g [hands; 60 s]
+error TYP006 stateRequired ingredient-param.ozen:16:17-16:21 args=["sear", "x", "pork"]: state required
+error TYP006 stateRequired ingredient-param.ozen:17:19-17:24 args=["polish", "x", "onion"]: state required
+result error errors=2 warnings=0 infos=0
+exit 1

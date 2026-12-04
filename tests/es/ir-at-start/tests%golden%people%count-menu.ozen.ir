@@ -1,0 +1,7 @@
+ir dinner
+  %1 = buy Dashi : Dashi 450 ml
+  wave 1
+  %2 = plate perPerson %1 on SoupBowl [hands, Vessel; 18..60 s]
+error KIT003 vesselShortage count-menu.ozen:5:5-5:41 args=["SoupBowl", "3", "2"]: vessel shortage
+result error errors=1 warnings=0 infos=0
+exit 1
