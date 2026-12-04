@@ -65,6 +65,7 @@ typedef struct food {
   bool vague;
   bool unstated;
   bool liquid;
+  bool converted;
   bool consumed;
   bool mentioned;
   bool portion;
@@ -1041,6 +1042,7 @@ static food *food_copy(sema *s, const food *src) {
   f->consumed = false;
   f->mentioned = false;
   f->portion = false;
+  f->divided = false;
   f->label = 0;
   f->irn = 0;
   f->irpart = 0;
@@ -2019,11 +2021,42 @@ static ozni_str src_text(const sema *s, ozni_index file, const ozni_node *n) {
   return (ozni_str){src->text + n->span.start, n->span.end - n->span.start};
 }
 
+static bool amount_left(const food *f, ozni_qty *out) {
+  ozni_rat left;
+  *out = f->amount;
+  return !f->divided || (ozni_rat_sub(ozni_rat_int(1), f->used, &left) == OZNI_OK &&
+                         ozni_ival_scale(f->amount.v, left, &out->v) == OZNI_OK);
+}
+
+static void insufficient(sema *s, ozni_str name, ozni_qty need, ozni_qty have, ozni_index file,
+                         const ozni_node *at) {
+  ozni_buf nb = {.a = s->c->allocator}, hb = {.a = s->c->allocator};
+  put_qty(s, &nb, need);
+  put_qty(s, &hb, have);
+  if (nb.failed || hb.failed) {
+    s->c->oom = true;
+  } else {
+    ozni_str args[3] = {name, {nb.p, (uint32_t)nb.len}, {hb.p, (uint32_t)hb.len}};
+    diag_node(s, OZNI_D_LIN_insufficient, file, at, args, 3);
+  }
+  ozni_buf_discard(&nb);
+  ozni_buf_discard(&hb);
+}
+
 static void consume(sema *s, const value *v, ozni_index file, ozni_index argnode) {
   if (v->kind != V_FOOD || v->f == nullptr) {
     return;
   }
   food *f = v->f;
+  if (f->divided) {
+    ozni_qty have;
+    if (argnode != 0 && amount_left(f, &have)) {
+      insufficient(s, src_text(s, file, nd(s, file, argnode)), f->amount, have, file, nd(s, file, argnode));
+    }
+    f->used = ozni_rat_int(1);
+    f->consumed = true;
+    return;
+  }
   if (f->consumed) {
     if (argnode == 0) {
       return;
@@ -2119,6 +2152,30 @@ static void add_contains_traits(sema *s, food *f, ozni_index file, ozni_index de
   }
 }
 
+static void gather(sema *s, food *into, const value *items, uint32_t n) {
+  ozni_index raw_edible = named(s, LANG(RawEdible));
+  bool all_raw = n > 0;
+  into->comps = ozni_table_new(s->c->arena, sizeof(food *));
+  for (uint32_t k = 0; k < n; k++) {
+    const food *f = items[k].kind == V_FOOD ? items[k].f : nullptr;
+    all_raw = all_raw && f != nullptr && food_has(s, f, raw_edible);
+    if (f == nullptr) {
+      continue;
+    }
+    inherit_traits(s, into, f);
+    into->liquid = into->liquid || f->liquid || food_has(s, f, named(s, LANG(Liquid)));
+    for (ozni_index i = 0; into->comps != nullptr && i < (f->comps != nullptr ? ozni_table_count(f->comps) : 1); i++) {
+      food *c = food_copy(s, f->comps != nullptr ? *(food *const *)ozni_table_get(f->comps, i) : f);
+      if (c == nullptr || !ozni_table_push(into->comps, &c, nullptr)) {
+        s->c->oom = true;
+      }
+    }
+  }
+  if (all_raw) {
+    add_derived(s, into, raw_edible);
+  }
+}
+
 static value combine(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at) {
   food *mix = food_new(s, named(s, LANG(Mixture)));
   if (mix == nullptr) {
@@ -2175,22 +2232,6 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
   if (ok && n > 0) {
     mix->amount = total;
   }
-  for (uint32_t k = 0; k < n; k++) {
-    const food *f = items[k].kind == V_FOOD ? items[k].f : nullptr;
-    if (f == nullptr) {
-      continue;
-    }
-    inherit_traits(s, mix, f);
-    mix->liquid = mix->liquid || f->liquid || food_has(s, f, named(s, LANG(Liquid)));
-  }
-  ozni_index raw_edible = named(s, LANG(RawEdible));
-  bool all_raw = n > 0;
-  for (uint32_t k = 0; k < n; k++) {
-    all_raw = all_raw && items[k].kind == V_FOOD && items[k].f != nullptr && food_has(s, items[k].f, raw_edible);
-  }
-  if (all_raw) {
-    add_derived(s, mix, raw_edible);
-  }
   ozni_index item_node = at->kind == OZNI_N_List ? at->first : 0;
   for (uint32_t k = 0; k < n; k++) {
     while (item_node != 0 && nd(s, file, item_node)->kind == OZNI_N_Annotation) {
@@ -2201,16 +2242,7 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
       item_node = nd(s, file, item_node)->next;
     }
   }
-  mix->comps = ozni_table_new(s->c->arena, sizeof(food *));
-  for (uint32_t k = 0; mix->comps != nullptr && k < n; k++) {
-    const food *f = items[k].kind == V_FOOD ? items[k].f : nullptr;
-    for (ozni_index i = 0; f != nullptr && i < (f->comps != nullptr ? ozni_table_count(f->comps) : 1); i++) {
-      food *c = food_copy(s, f->comps != nullptr ? *(food *const *)ozni_table_get(f->comps, i) : f);
-      if (c == nullptr || !ozni_table_push(mix->comps, &c, nullptr)) {
-        s->c->oom = true;
-      }
-    }
-  }
+  gather(s, mix, items, n);
   value out = {.kind = V_FOOD, .f = mix};
   value list = {.kind = V_LIST};
   list.items = ozni_table_new(s->c->arena, sizeof(value));
@@ -5450,10 +5482,25 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     } else if (!named && find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {
       out = food_new_in(s, afile, nd(s, afile, output)->text);
+      bool sized = false;
+      if (out != nullptr) {
+        out->converted = true;
+      }
       for (uint32_t k = 0; out != nullptr && k < np; k++) {
-        if (params[k].kind == V_FOOD && params[k].f->amount.known) {
+        const ozni_table *list = params[k].kind == V_LIST ? params[k].items : nullptr;
+        for (ozni_index i = 0; list != nullptr && i < ozni_table_count(list); i++) {
+          const value *item = ozni_table_get(list, i);
+          if (item->kind == V_FOOD) {
+            inherit_traits(s, out, item->f);
+          }
+        }
+        if (params[k].kind != V_FOOD) {
+          continue;
+        }
+        inherit_traits(s, out, params[k].f);
+        if (!sized && params[k].f->amount.known) {
           out->amount = params[k].f->amount;
-          break;
+          sized = true;
         }
       }
     }
@@ -5556,7 +5603,7 @@ static value compare(sema *s, const ozni_node *n, ozni_str op, value l, value r)
   return (value){.kind = V_BOOL, .b = yes};
 }
 
-static value divide_food(sema *s, value l, value r) {
+static value divide_food(sema *s, const ozni_node *n, value l, value r) {
   food *f = l.f;
   if (!f->amount.known || !r.q.known) {
     return unknown();
@@ -5581,15 +5628,26 @@ static value divide_food(sema *s, value l, value r) {
   if (ozni_rat_cmp(r.q.v.lo, r.q.v.hi) != 0 || ozni_rat_div(ozni_rat_int(1), r.q.v.lo, &share) != OZNI_OK) {
     return unknown();
   }
-  if (!f->divided) {
-    f->divided = true;
-    f->used = ozni_rat_int(0);
-  }
-  if (ozni_rat_add(f->used, share, &f->used) != OZNI_OK) {
-    return unknown();
-  }
-  if (ozni_rat_cmp(f->used, ozni_rat_int(1)) >= 0) {
-    f->consumed = true;
+  const ozni_node *whole = nd(s, s->file, n->first);
+  if (f->consumed && !f->divided) {
+    ozni_str arg = src_text(s, s->file, whole);
+    diag_node(s, OZNI_D_LIN_doubleUse, s->file, whole, &arg, 1);
+  } else {
+    if (!f->divided) {
+      f->divided = true;
+      f->used = ozni_rat_int(0);
+    }
+    ozni_rat used;
+    ozni_qty have;
+    if (ozni_rat_add(f->used, share, &used) != OZNI_OK) {
+      return unknown();
+    }
+    bool over = ozni_rat_cmp(used, ozni_rat_int(1)) > 0;
+    if (over && amount_left(f, &have)) {
+      insufficient(s, src_text(s, s->file, whole), part->amount, have, s->file, n);
+    }
+    f->used = over ? ozni_rat_int(1) : used;
+    f->consumed = ozni_rat_cmp(f->used, ozni_rat_int(1)) >= 0;
   }
   ozni_buf b = {.a = s->c->allocator};
   ozni_str src = S(s, l.ref);
@@ -5621,7 +5679,7 @@ static value eval_binary(sema *s, const ozni_node *n) {
   }
   value r = eval(s, nd(s, s->file, n->first)->next);
   if (l.kind == V_FOOD && r.kind == V_QTY && str_is(op, "/")) {
-    return divide_food(s, l, r);
+    return divide_food(s, n, l, r);
   }
   if (l.kind != V_QTY || r.kind != V_QTY || !l.q.known || !r.q.known) {
     return unknown();
@@ -5701,26 +5759,18 @@ static value eval_split(sema *s, const ozni_node *call, ozni_index fnode, value 
     return unknown();
   }
   ozni_qty have, need;
-  if (!amount_in(s, fv.f, qv.q, &have, &need)) {
+  food left = *fv.f;
+  if (!amount_left(fv.f, &left.amount) || !amount_in(s, &left, qv.q, &have, &need)) {
     return unknown();
   }
-  if (ozni_rat_cmp(need.v.hi, have.v.lo) > 0) {
-    ozni_buf nb = {.a = s->c->allocator}, hb = {.a = s->c->allocator};
-    put_qty(s, &nb, need);
-    put_qty(s, &hb, have);
-    if (nb.failed || hb.failed) {
-      s->c->oom = true;
-    } else {
-      ozni_str args[3] = {src_text(s, s->file, nd(s, s->file, fnode)), {nb.p, (uint32_t)nb.len},
-                          {hb.p, (uint32_t)hb.len}};
-      diag_node(s, OZNI_D_LIN_insufficient, s->file, call, args, 3);
-    }
-    ozni_buf_discard(&nb);
-    ozni_buf_discard(&hb);
-    consume(s, &fv, s->file, fnode);
+  bool enough = ozni_rat_cmp(need.v.hi, have.v.lo) <= 0;
+  if (!enough) {
+    insufficient(s, src_text(s, s->file, nd(s, s->file, fnode)), need, have, s->file, call);
+  }
+  consume(s, &fv, s->file, fv.f->divided ? 0 : fnode);
+  if (!enough) {
     return unknown();
   }
-  consume(s, &fv, s->file, fnode);
   food *portion = food_copy(s, fv.f), *rest = food_copy(s, fv.f);
   if (portion == nullptr || rest == nullptr) {
     return unknown();
@@ -7189,10 +7239,12 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
   ozni_index field = f->file != NONE ? section_field(s, f->file, f->node, "props", "safeDoneness") : 0;
   ozni_index safe_name = field != 0 && nd(s, f->file, field)->first != 0 ? nd(s, f->file, nd(s, f->file, field)->first)->text
                                                                          : done_name;
+  bool has = false;
   for (uint32_t k = 0; k < f->naxes; k++) {
     if (!str_is(S(s, f->axes[k].axis), LANG(doneness))) {
       continue;
     }
+    has = true;
     int cur = axis_value_index(s, &f->axes[k], f->axes[k].value);
     int done = axis_value_index(s, &f->axes[k], done_name);
     int safe = axis_value_index(s, &f->axes[k], safe_name);
@@ -7202,6 +7254,17 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
     } else if (cur >= 0 && done >= 0 && cur < done) {
       ozni_str arg = S(s, f->type);
       diag_node(s, OZNI_D_SAF_lightlyCookedEgg, s->file, nd(s, s->file, node), &arg, 1);
+    }
+  }
+  ozni_index xf, xn;
+  if (!has && f->converted && f->file != NONE && find_axis(s, f->file, named(s, LANG(doneness)), &xf, &xn)) {
+    ozni_index lowest = nd(s, xf, xn)->first;
+    while (lowest != 0 && nd(s, xf, lowest)->kind != OZNI_N_Value) {
+      lowest = nd(s, xf, lowest)->next;
+    }
+    if (lowest != 0) {
+      ozni_str args[2] = {S(s, f->type), S(s, nd(s, xf, lowest)->text)};
+      diag_node(s, OZNI_D_SAF_undercooked, s->file, nd(s, s->file, node), args, 2);
     }
   }
 }
@@ -7785,7 +7848,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
 }
 
 static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
-  value items[16];
+  value items[16] = {};
   food *ins[16];
   ozni_index item_nodes[16];
   uint32_t k = 0, nin = 0;
@@ -7811,6 +7874,7 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
   if (out == nullptr) {
     return unknown();
   }
+  gather(s, out, items, k);
   for (uint32_t i = 0; known && i < nin; i++) {
     ozni_ival sum;
     if (i == 0) {
