@@ -1,0 +1,10 @@
+// args: check
+recipe eggSoup {
+  ingredients {
+    egg: 1 pcs
+    onion: 1 pcs
+    carrot: Carrot 1 pcs
+  }
+  let vegetables = mix([onion |> peel |> cut(dice, 10 mm), carrot |> cut(dice, 20 mm)])
+  let soup = simmer([vegetables, egg |> crack], until: doneness >= done)
+}

@@ -1,0 +1,7 @@
+info ASM004 unlimitedEquipment cut-through-make.ozen:29:6-29:12: unlimited equipment
+info ASM010 estimatedDuration cut-through-make.ozen:32:14-32:53 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-through-make.ozen:33:14-33:53 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-through-make.ozen:35:16-35:55 args=["simmer", "180..360 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=4
+exit 0

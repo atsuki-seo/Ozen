@@ -1,0 +1,41 @@
+// args: check --entry dinner
+ingredient Hake : Fish, SkinEdible {
+  axes: doneness, shape
+  parts {
+    fillet
+    head
+  }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+action fillet2(x: Food) -> (x<fillet>, x<head>) { takes 0 s }
+recipe choppedOnion {
+  ingredients { onion: 1 pcs }
+  let chopped = onion |> peel |> cut(roughChop, 10 mm)
+}
+recipe hakePieces {
+  ingredients { hake: 600 g }
+  let (body, head) = fillet2(hake)
+  let pieces = body |> cut(roughChop, 10 mm)
+  discard(head)
+}
+menu dinner {
+  let chopped = make choppedOnion
+  let (half, rest) = split(chopped, 100 g)
+  let soup = half |> simmer(until: doneness >= done)
+  let side = rest |> simmer(until: doneness >= done)
+  let fish = make hakePieces
+  let stewed = fish |> simmer(until: doneness >= done)
+  serve main {
+    plate perPerson on DeepPlate { soup }
+    plate perPerson on SmallBowl { side }
+    plate perPerson on DeepPlate { stewed }
+  }
+}

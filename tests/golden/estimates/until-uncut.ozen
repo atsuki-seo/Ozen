@@ -1,0 +1,7 @@
+// args: check
+recipe wholeOnion {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soft = onion |> peel |> simmer(until: doneness >= done)
+}

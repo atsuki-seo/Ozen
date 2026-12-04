@@ -1,0 +1,8 @@
+// args: check
+// args: debug ir
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(dice, 7 mm) |> simmer(until: doneness >= done)
+}

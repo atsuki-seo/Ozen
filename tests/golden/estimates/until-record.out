@@ -1,0 +1,8 @@
+error REC004 positionMissing until-record.ozen:2:8-2:17 args=["servings"]: position missing
+error REC005 sourceMissing until-record.ozen:2:8-2:17 args=["onionSoup"]: source missing
+error REC004 positionMissing until-record.ozen:4:5-4:17 args=["onion"]: position missing
+error REC004 positionMissing until-record.ozen:6:3-6:82 args=["peel"]: position missing
+error REC002 defaultArgument until-record.ozen:6:14-6:82 args=["simmer", "heat", "low"]: default argument
+warning SCH012 durationUnknown until-record.ozen:6:14-6:82 args=["simmer"]: duration unknown
+result error errors=5 warnings=1 infos=0
+exit 1

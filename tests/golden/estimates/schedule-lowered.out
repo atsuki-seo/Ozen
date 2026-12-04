@@ -1,0 +1,20 @@
+schedule dinner level=2 cooks=1
+  0..120 (60) %6 peel by cook1 [counter#1]
+  120..1020 (600) %7 simmer by cook1 [stove#1, pot#1]
+  1020..1140 (1140) %2 tossIt by cook1
+  1140..1260 (1260) %4 tossIt by cook1
+  1140..1440 hold saladBowl [fridge#1]
+  1260..1320 (1278) %8 plate perPerson by cook1
+  1260..1440 hold slawBowl [fridge#1]
+  1320..1380 (1338) %9 plate perPerson by cook1
+  1380..1440 (1398) %10 plate perPerson by cook1
+  serve main at 1440
+  total 1440
+info ASM007 provisionalValue schedule-lowered.ozen:21:16-21:29 args=["peel"]: provisional value
+info ASM010 estimatedDuration schedule-lowered.ozen:21:16-21:64 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM007 provisionalValue schedule-lowered.ozen:28:5-28:56 args=["plate"]: provisional value
+warning SCH005 capacityShortage schedule-lowered.ozen:29:5-29:55 args=["Fridge", "2", "1"]: capacity shortage
+info SCH010 serveWithinMissed schedule-lowered.ozen:30:36-30:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=4
+exit 0

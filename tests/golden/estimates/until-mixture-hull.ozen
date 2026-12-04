@@ -1,0 +1,10 @@
+// args: check
+recipe vegetableSoup {
+  ingredients {
+    onion: 1 pcs
+    carrot: Carrot 1 pcs
+  }
+  let onions = onion |> peel |> cut(dice, 10 mm)
+  let carrots = carrot |> cut(dice, 20 mm)
+  let soup = simmer([onions, carrots], until: doneness >= done)
+}

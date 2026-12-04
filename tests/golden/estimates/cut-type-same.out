@@ -1,0 +1,9 @@
+ir onionSoup
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=rollCut size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(rollCut, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op simmer %3 heat=low until=doneness >= done : Onion<shape: cut(rollCut, 3 mm)> -> Onion<doneness: done, shape: cut(rollCut, 3 mm)> 1 pcs [HeatSource<stovetop>, Pot; 1425..2475 s]
+info ASM010 estimatedDuration cut-type-same.ozen:6:14-6:78 args=["simmer", "1425..2475 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=1
+exit 0

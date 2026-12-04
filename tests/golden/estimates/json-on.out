@@ -1,0 +1,2 @@
+{"schemaVersion":3,"ozenVersion":"0.3.0","level":0,"entry":null,"files":["json-on.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":["provisional"]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"ASM010","name":"estimatedDuration","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":6,"column":14},"end":{"line":6,"column":61}},"args":["simmer","180..300 s","heating"],"related":[],"fixes":[]}]}
+exit 0

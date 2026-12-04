@@ -1,0 +1,6 @@
+warning SCH012 durationUnknown until-cue-no-time.ozen:7:15-7:89 args=["fry"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0
+warning SCH012 durationUnknown until-cue-no-time.ozen:7:15-7:89 args=["fry"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0

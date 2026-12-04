@@ -83,6 +83,13 @@ static const char estimates_off_text[] = "options today {\n"
                                          "  estimates: off\n"
                                          "}\n";
 
+static const char soup_text[] = "recipe onionSoup {\n"
+                                "  ingredients {\n"
+                                "    onion: 1 pcs\n"
+                                "  }\n"
+                                "  let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)\n"
+                                "}\n";
+
 void test_api_estimates_off(void) {
   test_alloc t = {0};
   recipe_config cfg = config(&t);
@@ -93,6 +100,15 @@ void test_api_estimates_off(void) {
   CHECK(off != nullptr && strstr(off, "\"status\":\"ok\"") != nullptr);
   recipe_free_string(&cfg, on);
   recipe_free_string(&cfg, off);
+  recipe_source soup = {"soup.ozen", soup_text, sizeof soup_text - 1};
+  char *timed = recipe_build(&cfg, &soup, 1, nullptr, 0, nullptr, 0);
+  char *untimed = recipe_build(&cfg, &soup, 1, nullptr, 0, estimates_off_text, strlen(estimates_off_text));
+  CHECK(timed != nullptr && strstr(timed, "\"code\":\"ASM010\"") != nullptr);
+  CHECK(timed != nullptr && strstr(timed, "\"code\":\"SCH012\"") == nullptr);
+  CHECK(untimed != nullptr && strstr(untimed, "\"code\":\"ASM010\"") == nullptr);
+  CHECK(untimed != nullptr && strstr(untimed, "\"code\":\"SCH012\"") != nullptr);
+  recipe_free_string(&cfg, timed);
+  recipe_free_string(&cfg, untimed);
   CHECK(t.live == 0);
 }
 

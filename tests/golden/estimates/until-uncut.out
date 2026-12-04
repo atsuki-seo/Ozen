@@ -1,0 +1,4 @@
+info ASM010 estimatedDuration until-uncut.ozen:6:14-6:62 args=["simmer", "480..900 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=1
+exit 0

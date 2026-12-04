@@ -1,0 +1,7 @@
+// args: debug record
+recipe onionSoup(servings: 2) {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

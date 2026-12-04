@@ -1,0 +1,6 @@
+warning SCH012 durationUnknown until-vague-no-time.ozen:7:14-7:78 args=["simmer"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0
+warning SCH012 durationUnknown until-vague-no-time.ozen:7:14-7:78 args=["simmer"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0

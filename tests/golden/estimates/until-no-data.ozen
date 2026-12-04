@@ -1,0 +1,8 @@
+// args: debug schedule --estimates on
+// args: debug schedule --estimates off
+recipe simmeredTofu {
+  ingredients {
+    tofu: 300 g
+  }
+  let simmered = tofu |> cut(dice, 20 mm) |> simmer(until: doneness >= done)
+}

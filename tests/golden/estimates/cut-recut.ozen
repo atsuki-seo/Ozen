@@ -1,0 +1,7 @@
+// args: check
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(rollCut, 10 mm) |> cut(biteSize) |> simmer(until: doneness >= done)
+}

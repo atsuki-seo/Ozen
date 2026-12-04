@@ -1,0 +1,4 @@
+info ASM010 estimatedDuration until-nested.ozen:9:14-9:73 args=["simmer", "180..1080 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=1
+exit 0

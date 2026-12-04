@@ -1,0 +1,8 @@
+// args: check --estimates on
+// args: check --estimates off
+recipe friedOnion {
+  ingredients {
+    onion: 1 pcs
+  }
+  let fried = onion |> peel |> cut(slice, 2 mm) |> fry(heat: medium, until: translucent)
+}

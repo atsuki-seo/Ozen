@@ -12,3 +12,4 @@ tests/golden/parts/fillet-yield.ozen
 tests/golden/safety/undercooked-pork.ozen
 tests/golden/limits/depth-over.ozen
 tests/golden/estimates/options-off.ozen
+tests/golden/estimates/until-estimated.ozen
