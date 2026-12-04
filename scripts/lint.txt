@@ -1,0 +1,16 @@
+# Goals that the pre-commit hook and the linux CI job run with scripts/goals.sh --lint.
+# Each one reads only tracked files and needs no build, no network, and no tool but git, bash and python3
+# with its standard library, so that a commit does not depend on the Python packages pinned for CI.
+G-REPO-NOREPLY
+G-REPO-SPDX
+G-REPO-LICENSE-TEXT
+G-REPO-README-LICENSE
+G-REPO-NOTICE
+G-REPO-CLAUDEMD
+G-CORE-ARENA-ACCESS
+G-CORE-NOINT128
+G-CORE-DIAG-APPEND
+G-CORE-DIAG-REGISTRY
+G-SAMPLE-STD-ONLY
+G-TYPE-SEVERITY-TABLE
+G-REND-VENDOR

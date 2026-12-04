@@ -256,6 +256,33 @@ rm -rf "$r" "$gh_bin"
 r=$(new_repo)
 expect unknown-goal "$r" G-NO-SUCH-GOAL "" 2
 
+lint_expect() {
+  local name=$1 repo=$2 want=$3 want_status=$4 got got_status
+  cases=$((cases + 1))
+  set +e
+  got=$("$goals" --root "$repo" --summary --lint 2>/dev/null | tr '\n' ' ')
+  got_status=$?
+  set -e
+  if [ "$got" != "$want" ] || [ "$got_status" -ne "$want_status" ]; then
+    echo "FAIL $name: got '$got' (status $got_status), want '$want' (status $want_status)" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$repo"
+}
+
+r=$(new_repo); licenses "$r"; mkdir -p "$r/scripts"
+printf '# comment\nG-REPO-LICENSE-TEXT\n' > "$r/scripts/lint.txt"
+lint_expect lint-runs-listed "$r" "G-REPO-LICENSE-TEXT pass " 0
+
+r=$(new_repo); licenses "$r"; mkdir -p "$r/scripts"
+printf 'G-REPO-LICENSE-TEXT\n' > "$r/scripts/lint.txt"
+printf 'Copyright (c) <year> <copyright holders>\n' >> "$r/LICENSE-MIT"
+lint_expect lint-fails "$r" "G-REPO-LICENSE-TEXT fail " 1
+
+r=$(ci_repo); mkdir -p "$r/scripts"
+printf 'G-REPO-LICENSE-TEXT\n' > "$r/scripts/lint.txt"
+PATH="$(mktemp -d):$PATH" lint_expect lint-runs-locally "$r" "G-REPO-LICENSE-TEXT pass " 0
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-PLAN-COVERAGE'; then
   echo "FAIL list: G-PLAN-COVERAGE not listed" >&2

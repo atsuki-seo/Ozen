@@ -4,7 +4,7 @@
 set -uo pipefail
 
 usage() {
-  echo "usage: $0 [--root DIR] [--summary] [--local] --list | --job JOB | GOAL-ID..." >&2
+  echo "usage: $0 [--root DIR] [--summary] [--local] --list | --lint | --job JOB | GOAL-ID..." >&2
   exit 2
 }
 
@@ -14,6 +14,7 @@ list_only=0
 summary=0
 local_run=${OZEN_GOALS_LOCAL:-0}
 job=""
+lint=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) [ $# -ge 2 ] || usage; root="$2"; shift 2 ;;
@@ -21,6 +22,7 @@ while [ $# -gt 0 ]; do
     --summary) summary=1; shift ;;
     --local) local_run=1; shift ;;
     --job) [ $# -ge 2 ] || usage; job="$2"; shift 2 ;;
+    --lint) lint=1; shift ;;
     -*) usage ;;
     *) ids+=("$1"); shift ;;
   esac
@@ -2389,6 +2391,10 @@ if [ -n "$job" ]; then
   results=out/goals/$job.txt
   mkdir -p out/goals
   : > "$results"
+fi
+if [ "$lint" -eq 1 ]; then
+  mapfile -t ids < <(grep '^G-' scripts/lint.txt)
+  local_run=1
 fi
 [ ${#ids[@]} -gt 0 ] || usage
 [ "$local_run" -eq 1 ] && export OZEN_GOALS_LOCAL=1
