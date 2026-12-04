@@ -43,3 +43,4 @@ toolchain\.txt
 CONTRIBUTING\.md
 renderers/tools/browser-test\.sh
 bindings/wasm/worker-test\.sh
+\.githooks/pre-commit
