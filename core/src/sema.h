@@ -52,6 +52,7 @@ typedef struct ozni_ir_input {
   ozni_index node;
   uint32_t part;
   ozni_index divisor;
+  ozni_index dish;
 } ozni_ir_input;
 
 typedef struct ozni_ir_req {

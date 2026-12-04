@@ -617,6 +617,9 @@
           "items": {
             "additionalProperties": false,
             "properties": {
+              "dish": {
+                "type": "string"
+              },
               "node": {
                 "minimum": 0,
                 "type": "integer"
