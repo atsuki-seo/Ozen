@@ -13,6 +13,15 @@ options typo {
   cokes: 2
 }
 OZEN
+file conditions/pair.ozen <<'OZEN'
+options first {
+  cooks: 2
+}
+options second {
+  cooks: 3
+  serveAt: 30 min
+}
+OZEN
 want "$("$ozen" debug schedule --options today | head -n 1)" "schedule gohan level=1 cooks=2" "by name, text"
 want "$("$ozen" debug schedule --options conditions/today.ozen | head -n 1)" "schedule gohan level=1 cooks=2" "by path, text"
 json=$("$ozen" check --format json --emit schedule --options today)
@@ -25,3 +34,14 @@ grep -q "error NAM013 unknownArgument .*typo.ozen:2:3-2:11 args=\\[\"Options\", 
 msg=$("$ozen" check --options today --kitchen today 2>&1)
 want "$?" 2 "options are not a kitchen: status"
 want "$msg" "cli: kitchen not found: today" "options are not a kitchen: message"
+plan() {
+  "$ozen" debug schedule "$@" 2>/dev/null | grep -e '^schedule' -e '^  total'
+}
+want "$(plan --options first)" "$(printf 'schedule gohan level=1 cooks=2\n  total 180')" "two blocks, the first named"
+want "$(plan --options second)" "$(printf 'schedule gohan level=1 cooks=3\n  total 1800')" "two blocks, the second named"
+want "$(plan --options first -c 4)" "$(printf 'schedule gohan level=1 cooks=4\n  total 180')" "two blocks, the first named, with a flag"
+json=$("$ozen" check --format json --emit schedule --options second 2>/dev/null)
+grep -q '"cooks":3,' <<< "$json" || fail "two blocks, the second named, JSON: cooks"
+msg=$("$ozen" check --options conditions/pair.ozen 2>&1)
+want "$?" 2 "a file with two blocks: status"
+want "$msg" "cli: options not found in conditions/pair.ozen" "a file with two blocks: message"

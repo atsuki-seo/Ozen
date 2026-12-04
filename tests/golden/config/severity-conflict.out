@@ -1,0 +1,4 @@
+info LIN003 leftoverPart severity-conflict.ozen:6:17-6:21 args=["rest", "200 g"]: leftover part
+error NAM014 duplicateArgument severity-conflict.ozen:11:10-11:24 args=["Options", "leftoverPart"]: duplicate argument
+result error errors=1 warnings=0 infos=1
+exit 1

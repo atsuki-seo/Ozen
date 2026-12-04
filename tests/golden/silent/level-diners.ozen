@@ -1,0 +1,10 @@
+// args: debug schedule --options today
+recipe dish(servings: Count = 2) {
+  ingredients {
+    rice: 150 g per serving
+  }
+  let washed = wash(rice)
+}
+options today {
+  diners: [Diner {}, Diner {}]
+}
