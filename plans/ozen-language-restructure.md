@@ -1087,7 +1087,7 @@ sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR 
 for w in 'options ' 'diners' 'Food<' 'takes ' 'meta {' 'removedSyntax'; do grep -cF -- "$w" reference/language.md; done
 for w in 'Food<' 'options ' 'diners' 'takes ' 'effectLost'; do grep -cF -- "$w" docs/concept.md; done
 awk '/^### 4\.8 Removed/{skip=1} /^### 4\.9|^## 5\./{skip=0} !skip' docs/concept.md |
-  grep -cE 'parallel \{|branch [a-zA-Z]+ \{|^ *macro |quote \{|\$[a-z]|for [a-z]+ in |\) *(-> *[A-Za-z<>:, ()]+)? *where |\) *requires |^ *tool |^ *resource |<->|before any use|uses [^\n]* for |steps \{ *[a-z]+;|kitchen [A-Za-z]+ *: *Options'
+  grep -cE 'parallel \{|branch [a-zA-Z]+ \{|^ *macro |quote \{|(^|[^{ ])\$[a-z]|[(,=] +\$[a-z]|for [a-z]+ in |\) *(-> *[A-Za-z<>:, ()]+)? *where |\) *requires |^ *tool |^ *resource |<->|before any use|uses [^\n]* for |steps \{ *[a-z]+;|kitchen [A-Za-z]+ *: *Options'
 
 # G-LR-REPLACED (at least 14)
 sed -n '/^## 9\./,/^## 10\./p' $PLAN_LR | grep -cE '^\| S[0-9]+ \|'

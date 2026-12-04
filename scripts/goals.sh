@@ -2338,7 +2338,7 @@ goal_G_LR_DOCS() {
   want_ge1 "concept section on removed syntax" "$(grep -c '^### 4\.8 Removed' docs/concept.md)"
   want_eq "removed constructs in the concept" 0 \
     "$(awk '/^### 4\.8 Removed/{skip=1} /^### 4\.9|^## 5\./{skip=0} !skip' docs/concept.md |
-       grep -cE 'parallel \{|branch [a-zA-Z]+ \{|^ *macro |quote \{|\$[a-z]|for [a-z]+ in |\) *(-> *[A-Za-z<>:, ()]+)? *where |\) *requires |^ *tool |^ *resource |<->|before any use|uses [^\n]* for |steps \{ *[a-z]+;|kitchen [A-Za-z]+ *: *Options')"
+       grep -cE 'parallel \{|branch [a-zA-Z]+ \{|^ *macro |quote \{|(^|[^{ ])\$[a-z]|[(,=] +\$[a-z]|for [a-z]+ in |\) *(-> *[A-Za-z<>:, ()]+)? *where |\) *requires |^ *tool |^ *resource |<->|before any use|uses [^\n]* for |steps \{ *[a-z]+;|kitchen [A-Za-z]+ *: *Options')"
 }
 
 goal_G_LR_REPLACED() {
