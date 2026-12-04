@@ -41,6 +41,10 @@ expected_id() {
       echo "$code_id" ;;
     spec/samples/*)
       echo "$docs_id" ;;
+    estimates/*)
+      case "$base" in
+        *.ozen) echo "$code_id" ;;
+      esac ;;
     samples/*)
       case "$base" in
         *.ozen|*.yaml) echo "$docs_id" ;;

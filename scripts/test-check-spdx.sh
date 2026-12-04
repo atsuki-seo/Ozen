@@ -65,6 +65,10 @@ expect bindings "$r" "spdx: 3 files checked, 1 missing, 0 wrong" 1
 r=$(new_repo); put "$r" samples/a/main.ozen "// SPDX-License-Identifier: CC-BY-4.0"; put "$r" samples/a/expect.yaml "# $code"
 expect samples "$r" "spdx: 2 files checked, 0 missing, 1 wrong" 1
 
+r=$(new_repo); put "$r" estimates/package.ozen "// $code"; put "$r" estimates/ingredients.ozen "// $docs"
+put "$r" estimates/README.md "no header"; put "$r" estimates/data/more.ozen "no header"
+expect estimates "$r" "spdx: 3 files checked, 1 missing, 1 wrong" 1
+
 r=$(new_repo); put "$r" phrases/ja.ftl "# SPDX-License-Identifier: CC-BY-4.0"; put "$r" renderers/tools/x.mjs "no header"
 expect phrases-and-renderers "$r" "spdx: 2 files checked, 1 missing, 0 wrong" 1
 
