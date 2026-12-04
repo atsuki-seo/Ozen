@@ -1,0 +1,16 @@
+// args: check
+action doneOnly(x: Food<doneness: done>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe unknownItem {
+  ingredients {
+    onion: 1 pcs
+    foo: Foo 100 g
+    bar: 100 g
+  }
+  doneOnly([boil(onion, 5 min), foo])
+  let m = combine([foo, bar])
+  doneOnly(m)
+  doneOnly(bar)
+}

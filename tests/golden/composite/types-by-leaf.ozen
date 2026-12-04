@@ -1,0 +1,55 @@
+// args: check
+action porkOnly(x: Pork<doneness: done>) -> x {
+  uses hands
+  takes 1 min
+}
+alias Aibiki = Pork | Beef
+action aibikiOnly(x: Aibiki) -> x {
+  uses hands
+  takes 1 min
+}
+recipe typedList {
+  ingredients {
+    pork: 100 g
+    more: Pork 100 g
+  }
+  porkOnly([boil(pork, 5 min), boil(more, 5 min)])
+}
+recipe typedBound {
+  ingredients {
+    pork: 100 g
+    more: Pork 100 g
+  }
+  let m = combine([boil(pork, 5 min), boil(more, 5 min)])
+  porkOnly(m)
+}
+recipe aliasList {
+  ingredients {
+    pork: 100 g
+    beef: Beef 100 g
+  }
+  aibikiOnly([pork, beef])
+}
+recipe aliasBound {
+  ingredients {
+    pork: 100 g
+    beef: Beef 100 g
+  }
+  let m = combine([pork, beef])
+  aibikiOnly(m)
+}
+recipe waterList {
+  ingredients {
+    water: 100 ml
+    more: Water 100 ml
+  }
+  boilWater([water, more])
+}
+recipe waterBound {
+  ingredients {
+    water: 100 ml
+    more: Water 100 ml
+  }
+  let m = combine([water, more])
+  boilWater(m)
+}

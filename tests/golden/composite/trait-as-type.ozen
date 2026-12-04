@@ -1,0 +1,46 @@
+// args: check
+alias Protein = Meat | Egg
+action proteinOnly(x: Protein) -> x {
+  uses hands
+  takes 1 min
+}
+action meatIn(x: Food<contains Meat>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe stew(base: Meat) {
+  let s = simmer(base, 10 min)
+}
+recipe mixed {
+  ingredients {
+    pork: 100 g
+    onion: 1 pcs
+  }
+  let m = combine([pork, onion])
+}
+recipe meats -> Meat {
+  ingredients {
+    pork: 100 g
+    beef: Beef 100 g
+  }
+  let m = combine([pork, beef])
+}
+recipe direct {
+  ingredients {
+    pork: 100 g
+    onion: 1 pcs
+    beef: Beef 100 g
+  }
+  let (p1, p2) = split(pork, 50 g)
+  let (o1, o2) = split(onion, 50 g)
+  let a = proteinOnly([p1, o1])
+  let m = combine([p2, o2])
+  let b = proteinOnly(m)
+  let c = meatIn([beef, a, b])
+}
+menu lunch {
+  let a = make mixed
+  let b = make stew(base: a)
+  let c = make meats
+  let d = make stew(base: c)
+}

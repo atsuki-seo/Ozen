@@ -1,0 +1,4 @@
+error TYP007 cutCoarser coarser-once.ozen:8:3-8:16 args=["mince", "slice"]: cut coarser
+error TYP023 untilTarget coarser-once.ozen:15:60-15:75 args=["simmer", "doneness >= par"]: until target
+result error errors=2 warnings=0 infos=0
+exit 1

@@ -1,0 +1,13 @@
+error TYP006 stateRequired list-as-whole.ozen:26:14-26:27 args=["pourBroth", "soup", "onion |> peel"]: state required
+error TYP006 stateRequired list-as-whole.ozen:26:29-26:34 args=["pourBroth", "soup", "water"]: state required
+error TYP006 stateRequired list-as-whole.ozen:34:13-34:14 args=["pourBroth", "soup", "m"]: state required
+error SAF001 undercooked list-as-whole.ozen:42:3-42:40 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired list-as-whole.ozen:42:27-42:30 args=["withOnion", "x", "egg"]: state required
+error SAF001 undercooked list-as-whole.ozen:51:3-51:15 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired list-as-whole.ozen:51:13-51:14 args=["withOnion", "x", "m"]: state required
+error TYP006 stateRequired list-as-whole.ozen:58:14-58:20 args=["withOnion", "x", "carrot"]: state required
+error TYP006 stateRequired list-as-whole.ozen:58:22-58:27 args=["withOnion", "x", "water"]: state required
+error TYP006 stateRequired list-as-whole.ozen:66:13-66:14 args=["withOnion", "x", "m"]: state required
+error TYP006 stateRequired list-as-whole.ozen:82:13-82:18 args=["doneOnly", "x", "inner"]: state required
+result error errors=11 warnings=0 infos=0
+exit 1

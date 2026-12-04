@@ -1,0 +1,12 @@
+error TYP006 stateRequired empty-and-until.ozen:7:15-7:20 args=["cut", "x", "onion"]: state required
+error TYP007 cutCoarser empty-and-until.ozen:10:3-10:16 args=["mince", "slice"]: cut coarser
+error TYP006 stateRequired empty-and-until.ozen:17:15-17:20 args=["cut", "x", "onion"]: state required
+error TYP007 cutCoarser empty-and-until.ozen:19:3-19:21 args=["mince", "slice"]: cut coarser
+warning LIN005 unusedValue empty-and-until.ozen:36:3-36:19 args=["simmer(e, 5 min)", "Mixture"]: unused value
+warning LIN005 unusedValue empty-and-until.ozen:37:3-37:20 args=["simmer([], 5 min)", "Mixture"]: unused value
+warning LIN005 unusedValue empty-and-until.ozen:46:3-46:48 args=["simmer([sugar, salt], until: doneness >= par)", "Mixture<contains Sugar, contains Salt>"]: unused value
+error TYP023 untilTarget empty-and-until.ozen:46:32-46:47 args=["simmer", "doneness >= par"]: until target
+error LIN001 doubleUse empty-and-until.ozen:48:17-48:22 args=["sugar"]: double use
+error TYP023 untilTarget empty-and-until.ozen:48:32-48:47 args=["simmer", "doneness >= par"]: until target
+result error errors=7 warnings=3 infos=0
+exit 1

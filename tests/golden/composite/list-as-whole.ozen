@@ -1,0 +1,83 @@
+// args: check
+action pourBroth(soup: Mixture<contains Onion<shape: cut>>) -> soup {
+  uses hands
+  takes 1 min
+}
+action withOnion(x: Food<contains Onion<shape: peeled>, shape != inShell>) -> x {
+  uses hands
+  takes 1 min
+}
+action doneOnly(x: Food<doneness: done>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe listTyped {
+  ingredients {
+    onion: 1 pcs
+    water: 100 ml
+  }
+  pourBroth([onion |> peel |> cut(style: slice), water])
+}
+recipe listTypedBad {
+  ingredients {
+    onion: 1 pcs
+    water: 100 ml
+  }
+  pourBroth([onion |> peel, water])
+}
+recipe boundTypedBad {
+  ingredients {
+    onion: 1 pcs
+    water: 100 ml
+  }
+  let m = combine([onion |> peel, water])
+  pourBroth(m)
+}
+recipe listContains {
+  ingredients {
+    onion: 1 pcs
+    egg: 1 pcs
+    carrot: 1 pcs
+  }
+  withOnion([peel(onion), egg, carrot])
+}
+recipe boundContains {
+  ingredients {
+    onion: 1 pcs
+    egg: 1 pcs
+    carrot: 1 pcs
+  }
+  let m = combine([peel(onion), egg, carrot])
+  withOnion(m)
+}
+recipe noOnionList {
+  ingredients {
+    carrot: 1 pcs
+    water: 100 ml
+  }
+  withOnion([carrot, water])
+}
+recipe noOnionBound {
+  ingredients {
+    carrot: 1 pcs
+    water: 100 ml
+  }
+  let m = combine([carrot, water])
+  withOnion(m)
+}
+recipe emptyList {
+  doneOnly([])
+}
+recipe emptyBound {
+  let m = combine([])
+  doneOnly(m)
+}
+recipe nestedItem {
+  ingredients {
+    carrot: 1 pcs
+    onion: 1 pcs
+    water: 100 ml
+  }
+  let inner = combine([boil(carrot, 5 min), onion])
+  doneOnly([inner, boil(water, 3 min)])
+}

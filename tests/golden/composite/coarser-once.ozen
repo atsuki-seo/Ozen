@@ -1,0 +1,16 @@
+// args: check
+recipe coarserOnce {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let m = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+  cut(m, slice)
+}
+recipe allReached {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  simmer([boil(onion, 5 min), boil(carrot, 5 min)], until: doneness >= par)
+}

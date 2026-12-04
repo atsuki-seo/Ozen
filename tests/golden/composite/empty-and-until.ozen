@@ -1,0 +1,49 @@
+// args: check
+recipe coarser {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let a = cut(onion, mince)
+  let b = cut(carrot, mince)
+  let m = combine([a, b])
+  cut(m, slice)
+}
+recipe coarserList {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let a = cut(onion, mince)
+  let b = cut(carrot, mince)
+  cut([a, b], slice)
+}
+recipe nested {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    water: 100 ml
+  }
+  let inner = combine([onion, carrot])
+  let outer = combine([inner, water])
+  simmer(outer, 5 min)
+}
+recipe empty {
+  ingredients {
+    onion: 1 pcs
+  }
+  let e = combine([])
+  simmer(e, 5 min)
+  simmer([], 5 min)
+  simmer(onion, 3 min)
+}
+recipe untilNoAxis {
+  ingredients {
+    sugar: 10 g
+    salt: 5 g
+    onion: 1 pcs
+  }
+  simmer([sugar, salt], until: doneness >= par)
+  let done = boil(onion, 10 min)
+  simmer([done, sugar], until: doneness >= par)
+}

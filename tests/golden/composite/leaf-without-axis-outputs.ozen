@@ -1,0 +1,96 @@
+// args: check
+action meatOnly(x: Meat) -> x {
+  uses hands
+  takes 1 min
+}
+action meatArg(x: Food<Meat>) -> x {
+  uses hands
+  takes 1 min
+}
+action hasOnion(x: Food<contains Onion<shape: peeled>, doneness != done>) -> x {
+  uses hands
+  takes 1 min
+}
+action toRice(x: Food<doneness: done>) -> CookedRice {
+  uses hands
+  takes 1 min
+}
+recipe traitType {
+  ingredients {
+    pork: 100 g
+    beef: Beef 100 g
+    onion: 1 pcs
+  }
+  let a = meatOnly([pork / 2, beef / 2])
+  let b = meatArg([pork / 2, onion / 2])
+  let m = combine([beef / 2, onion / 2])
+  meatOnly(m)
+  meatArg(a)
+  mix(b)
+}
+recipe containsReq {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    water: 100 ml
+  }
+  let p = peel(onion)
+  let m = combine([p, carrot])
+  let h = hasOnion(m)
+  let s = simmer([h, water], 5 min)
+  hasOnion(s)
+}
+recipe halves {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let m = combine([peel(onion), peel(carrot)])
+  let a = simmer(m / 2, 5 min)
+  let b = cut(m / 2, slice)
+  combine([a, b])
+}
+recipe convert {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let m = boil([onion, carrot], 5 min)
+  toRice(m)
+}
+recipe stock {
+  ingredients {
+    onion: 1 pcs
+    water: 100 ml
+  }
+  let ok = simmer([onion, water], 5 min)
+}
+recipe sweet {
+  ingredients {
+    onion: 1 pcs
+    sugar: 5 g
+  }
+  let done = boil(onion, 5 min)
+  let bad = combine([done, sugar])
+}
+recipe soup(base: Food<doneness: done>) -> Food<doneness: done> {
+  ingredients {
+    salt: 2 g
+  }
+  season(base, salt)
+}
+recipe sweetOut -> Food<doneness: done> {
+  ingredients {
+    onion: 1 pcs
+    sugar: 5 g
+  }
+  let done = boil(onion, 5 min)
+  let bad = combine([done, sugar])
+}
+menu lunch {
+  let a = make stock
+  let s1 = make soup(base: a)
+  let b = make sweet
+  let s2 = make soup(base: b)
+  let c = make sweetOut
+}
