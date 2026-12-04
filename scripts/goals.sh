@@ -2324,7 +2324,7 @@ goal_G_LR_DOCS() {
   local w
   lr_goal_exit0 G-DS-REFGEN G-DS-REFERENCE
   want_eq "removed words missing in the reference" 0 \
-    "$(sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR | grep '^  | `' | cut -d'|' -f3 | tr -d ' `' |
+    "$(sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR | grep '^  | `' | cut -d'|' -f3 | sed 's/^ *`//; s/` *$//' |
        while read -r w; do sed -n '/^## Removed syntax/,/^## /p' reference/language.md | grep -qF -- "$w" || echo "$w"; done | wc -l)"
   for w in 'options ' 'diners' 'Food<' 'takes ' 'meta {' 'removedSyntax'; do
     want_ge1 "reference has '$w'" "$(grep -cF -- "$w" reference/language.md)"

@@ -1082,7 +1082,7 @@ git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|
 
 # G-LR-DOCS
 for g in G-DS-REFGEN G-DS-REFERENCE; do scripts/goals.sh $g > /dev/null 2>&1; echo "$g exit $?"; done
-sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR | grep '^  | `' | cut -d'|' -f3 | tr -d ' `' |
+sed -n '/^- \*\*S[0-9]*\*\* Each construct of this table/,/^- \*\*S/p' $PLAN_LR | grep '^  | `' | cut -d'|' -f3 | sed 's/^ *`//; s/` *$//' |
   while read -r w; do sed -n '/^## Removed syntax/,/^## /p' reference/language.md | grep -qF -- "$w" || echo "$w"; done | wc -l
 for w in 'options ' 'diners' 'Food<' 'takes ' 'meta {' 'removedSyntax'; do grep -cF -- "$w" reference/language.md; done
 for w in 'Food<' 'options ' 'diners' 'takes ' 'effectLost'; do grep -cF -- "$w" docs/concept.md; done
