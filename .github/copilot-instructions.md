@@ -14,7 +14,7 @@
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. The plans below that have ended keep only the goals that a plan in progress still names.
 
 - `plans/ozen-roadmap.md`: the implementation plan; its goals are the `G-*` goals of its §5, and its range starts at the tag `plan-start`.
 - `plans/ozen-syntax-refresh.md`: the syntax refresh, the test rewrite and the prototype removal; goals `G-RF-*`, from the tag `refresh-start`. The roadmap goals it lists in its §5 remain prerequisites.
@@ -29,3 +29,4 @@ Each plan names its goals in its §5; the commands in the §5 code blocks are au
 
 - The repository is public (`atsuki-seo/Ozen`). Never publish a personal email address: commits must use the GitHub noreply address `146819854+atsuki-seo@users.noreply.github.com` (set as this repository's `user.email`), and tracked files must not contain a personal address.
 - Run `scripts/goals.sh G-REPO-NOREPLY` before every push. The pre-push hook in `.githooks/` runs it too; `scripts/setup.sh` turns the hook on.
+- The pre-commit hook runs the lint goals (`scripts/goals.sh --lint`). Fix what it reports; do not skip it with `--no-verify`.
