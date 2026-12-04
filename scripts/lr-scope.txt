@@ -36,3 +36,10 @@ AGENTS\.md
 \.github/copilot-instructions\.md
 VERSION
 plans/.*
+\.github/workflows/ci\.yml
+ci/goals\.txt
+ci/jobs\.txt
+toolchain\.txt
+CONTRIBUTING\.md
+renderers/tools/browser-test\.sh
+bindings/wasm/worker-test\.sh

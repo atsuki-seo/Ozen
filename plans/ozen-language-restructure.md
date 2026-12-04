@@ -822,6 +822,7 @@ Each checkable claim has one item ID. Where an item says "the table", a test nam
 | `reference/`, `docs/concept.md`, the README files (`README.md`, `cli/README.md`; `stdlib/README.md` is under `stdlib/`), `site/` | the documents |
 | `spec/vocab/`, `spec/coverage/` | only the rows of `FatLevel` and of `before dessert` (D187) |
 | `scripts/`, `tests/lr/`, `tests/samples/` | the goals, the checkers with their self-tests, the records of `lr-start`, the sample checker if `expect.yaml` gains a key |
+| `.github/workflows/ci.yml`, `ci/goals.txt`, `ci/jobs.txt`, `toolchain.txt`, `CONTRIBUTING.md`, `renderers/tools/browser-test.sh`, `bindings/wasm/worker-test.sh` | merged from `origin/main` (2026-12-04): the CI jobs and where each goal runs, changed apart from this plan; this plan does not change them |
 | `.rulesync/` and the generated agent files (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/overview.mdc`, `.github/copilot-instructions.md`), `VERSION` and the files that repeat it (`stdlib/package.ozen`, `cli/README.md`), `plans/` | this plan's line in the rules, the version, the plans' §9 notes |
 
 ### 4.18 The silent cases found by the review
@@ -1805,6 +1806,7 @@ Decisions that wait for the user (not checks of this plan's work):
 - Mutation check: `cgolden/silent/mixture-effects`, `cgolden/composite/effect-each-axis` — S1303, only `doneness` is raised: both failed, with `effect-raise`; the effect given to the first leaf only: seven goldens failed. Restored: pass
 - Mutation check: `cgolden/composite/effect-raise` — S1304, every leaf is set to the value: the golden failed, with `egg/mixture-par` and `state/ordered-no-regress`; the same in `until:`: it failed with `until/list-time-and-until`. Restored: pass
 - Mutation check: the existing `cgolden/until/*` — S1307, `until:` raises the mixture only: `until/list-time-and-until` and `composite/effect-raise` failed. Restored: pass
+- The scope (2026-12-04): another session changed the CI and the goals that run in it, on `origin/main` (`a9b997e..06f0b44`), and `main` merged it at `5b76bb3`, as at `c4f3ac8`. The merge brings seven files that §4.17 did not name into `lr-start..HEAD`: `.github/workflows/ci.yml`, `ci/goals.txt`, `ci/jobs.txt`, `toolchain.txt`, `CONTRIBUTING.md`, `renderers/tools/browser-test.sh` and `bindings/wasm/worker-test.sh`. §4.17 gains a row for them and `scripts/lr-scope.txt` seven lines; this plan's own commits do not touch them. From the merge on, the goals listed in `ci/goals.txt` read the CI run of `HEAD` unless `--local` is given, and `G-REPO-SELFTESTS` runs the self-tests tagged with a CI job only in that job.
 - The completed list of compiler-known names (P2-1)
 - The files that each run of `scripts/migrate-0.3.py` rewrote, as a count per folder (P1-4, P1-5, P1-6)
 - Existing goldens rewritten by hand, as a count per task with the rule that made each wrong
