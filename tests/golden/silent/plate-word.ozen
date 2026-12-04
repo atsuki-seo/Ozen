@@ -3,8 +3,8 @@ recipe salad {
   ingredients {
     lettuce: Lettuce 100 g
   }
-  let x = lettuce |> wash |> tear
+  let item = lettuce |> wash |> tear
   serve main {
-    plate banana on Bowl { x }
+    plate banana on Bowl { item }
   }
 }

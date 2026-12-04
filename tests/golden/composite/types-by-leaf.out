@@ -1,6 +1,6 @@
 error SAF001 undercooked types-by-leaf.ozen:31:3-31:27 args=["Beef", "raw"]: undercooked
 error SAF001 undercooked types-by-leaf.ozen:31:3-31:27 args=["Pork", "raw"]: undercooked
-error SAF001 undercooked types-by-leaf.ozen:39:3-39:16 args=["Beef", "raw"]: undercooked
-error SAF001 undercooked types-by-leaf.ozen:39:3-39:16 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:39:3-39:20 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:39:3-39:20 args=["Pork", "raw"]: undercooked
 result error errors=4 warnings=0 infos=0
 exit 1

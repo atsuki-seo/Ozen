@@ -9,21 +9,21 @@ action meatIn(x: Food<contains Meat>) -> x {
   takes 1 min
 }
 recipe stew(base: Meat) {
-  let s = simmer(base, 10 min)
+  let stewed = simmer(base, 10 min)
 }
 recipe mixed {
   ingredients {
     pork: 100 g
     onion: 1 pcs
   }
-  let m = combine([pork, onion])
+  let mixedX = combine([pork, onion])
 }
 recipe meats -> Meat {
   ingredients {
     pork: 100 g
     beef: Beef 100 g
   }
-  let m = combine([pork, beef])
+  let mixedX = combine([pork, beef])
 }
 recipe direct {
   ingredients {
@@ -33,14 +33,14 @@ recipe direct {
   }
   let (p1, p2) = split(pork, 50 g)
   let (o1, o2) = split(onion, 50 g)
-  let a = proteinOnly([p1, o1])
-  let m = combine([p2, o2])
-  let b = proteinOnly(m)
-  let c = meatIn([beef, a, b])
+  let first = proteinOnly([p1, o1])
+  let mixedX = combine([p2, o2])
+  let second = proteinOnly(mixedX)
+  let third = meatIn([beef, first, second])
 }
 menu lunch {
-  let a = make mixed
-  let b = make stew(base: a)
-  let c = make meats
-  let d = make stew(base: c)
+  let first = make mixed
+  let second = make stew(base: first)
+  let third = make meats
+  let fourth = make stew(base: third)
 }

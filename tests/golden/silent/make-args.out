@@ -1,5 +1,5 @@
-error NAM012 arity make-args.ozen:9:30-9:31 args=["sub"]: arity
-error NAM012 arity make-args.ozen:9:33-9:34 args=["sub"]: arity
-error NAM013 unknownArgument make-args.ozen:9:36-9:46 args=["sub", "servngs"]: unknown argument
+error NAM012 arity make-args.ozen:9:35-9:36 args=["sub"]: arity
+error NAM012 arity make-args.ozen:9:38-9:39 args=["sub"]: arity
+error NAM013 unknownArgument make-args.ozen:9:41-9:51 args=["sub", "servngs"]: unknown argument
 result error errors=3 warnings=0 infos=0
 exit 1

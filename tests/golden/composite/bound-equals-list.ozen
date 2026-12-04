@@ -21,8 +21,8 @@ recipe notEqualBound {
     water: 100 ml
   }
   let boiled = boil(egg, 10 min)
-  let m = combine([boiled, water])
-  mix(m)
+  let mixed = combine([boiled, water])
+  mix(mixed)
 }
 recipe equalList {
   ingredients {
@@ -36,8 +36,8 @@ recipe equalBound {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let m = combine([peel(onion), peel(carrot)])
-  rinsePeeled(m)
+  let mixed = combine([peel(onion), peel(carrot)])
+  rinsePeeled(mixed)
 }
 recipe hasList {
   ingredients {
@@ -51,8 +51,8 @@ recipe hasBound {
     cucumber: 1 pcs
     wakame: Wakame 10 g
   }
-  let m = combine([wash(cucumber), soak(wakame, 10 min)])
-  drain(m)
+  let mixed = combine([wash(cucumber), soak(wakame, 10 min)])
+  drain(mixed)
 }
 recipe orderedList {
   ingredients {
@@ -68,6 +68,6 @@ recipe orderedBound {
     sugar: 10 g
   }
   let boiled = boil(carrot, 10 min)
-  let m = combine([boiled, sugar])
-  holdWarm(m)
+  let mixed = combine([boiled, sugar])
+  holdWarm(mixed)
 }

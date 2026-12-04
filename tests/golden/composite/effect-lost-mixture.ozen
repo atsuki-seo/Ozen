@@ -11,6 +11,6 @@ recipe friedSaltBound {
     salt: Salt 2 g
     oil: Oil 10 ml
   }
-  let m = combine([salt, oil])
-  fry(m, 3 min)
+  let mixed = combine([salt, oil])
+  fry(mixed, 3 min)
 }

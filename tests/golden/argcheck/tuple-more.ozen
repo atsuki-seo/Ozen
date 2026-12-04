@@ -15,5 +15,5 @@ recipe halves {
   ingredients {
     water: Water 100 ml
   }
-  let (x, y, z) = split(water, 50 ml)
+  let (item, otherItem, lastItem) = split(water, 50 ml)
 }

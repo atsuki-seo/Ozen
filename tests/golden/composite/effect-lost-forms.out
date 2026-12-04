@@ -1,9 +1,9 @@
 error TYP027 effectLost effect-lost-forms.ozen:4:25-4:26 args=["simmer", "Lettuce"]: effect lost
 error NAM001 undefined effect-lost-forms.ozen:11:27-11:39 args=["nosuch"]: undefined
-error TYP027 effectLost effect-lost-forms.ozen:27:15-27:22 args=["fry", "Lettuce"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:27:19-27:26 args=["fry", "Lettuce"]: effect lost
 error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Sugar"]: effect lost
 error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: effect lost
-error TYP027 effectLost effect-lost-forms.ozen:40:15-40:18 args=["fry", "Oil"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: effect lost
 error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: undefined
 warning LIN005 unusedValue effect-lost-forms.ozen:47:3-47:18 args=["fry(foo, 1 min)", "Foo"]: unused value
 error TYP027 effectLost effect-lost-forms.ozen:57:8-57:12 args=["soak", "Milk"]: effect lost
@@ -11,9 +11,9 @@ info LIN003 leftoverPart effect-lost-forms.ozen:63:8-63:12 args=["head", "0.15..
 info LIN003 leftoverPart effect-lost-forms.ozen:63:14-63:20 args=["collar", "0.05..0.08 pcs"]: leftover part
 info LIN003 leftoverPart effect-lost-forms.ozen:63:35-63:40 args=["frame", "0.1..0.15 pcs"]: leftover part
 info LIN003 leftoverPart effect-lost-forms.ozen:63:42-63:46 args=["skin", "0.03..0.05 pcs"]: leftover part
-warning LIN005 unusedValue effect-lost-forms.ozen:64:7-64:8 args=["w", "Buri<back, prep has washed>"]: unused value
+warning LIN005 unusedValue effect-lost-forms.ozen:64:7-64:13 args=["washed", "Buri<back, prep has washed>"]: unused value
 error TYP006 stateRequired effect-lost-forms.ozen:65:13-65:24 args=["boilWater", "x", "wash(belly)"]: state required
-error TYP027 effectLost effect-lost-forms.ozen:77:18-77:25 args=["fry", "Lettuce"]: effect lost
-error TYP027 effectLost effect-lost-forms.ozen:78:24-78:28 args=["twice", "Salt"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:77:22-77:29 args=["fry", "Lettuce"]: effect lost
+error TYP027 effectLost effect-lost-forms.ozen:78:29-78:33 args=["twice", "Salt"]: effect lost
 result error errors=11 warnings=2 infos=4
 exit 1

@@ -1,8 +1,8 @@
 error NAM001 undefined undefined-leaf.ozen:9:10-9:13 args=["Foo"]: undefined
 error NAM001 undefined undefined-leaf.ozen:10:5-10:8 args=["Bar"]: undefined
 warning LIN005 unusedValue undefined-leaf.ozen:12:3-12:38 args=["doneOnly([boil(onion, 5 min), foo])", "Mixture<contains Onion<doneness: done>, contains Foo>"]: unused value
-error LIN001 doubleUse undefined-leaf.ozen:13:20-13:23 args=["foo"]: double use
-warning LIN005 unusedValue undefined-leaf.ozen:14:3-14:14 args=["doneOnly(m)", "Mixture<contains Foo, contains Bar>"]: unused value
+error LIN001 doubleUse undefined-leaf.ozen:13:24-13:27 args=["foo"]: double use
+warning LIN005 unusedValue undefined-leaf.ozen:14:3-14:18 args=["doneOnly(mixed)", "Mixture<contains Foo, contains Bar>"]: unused value
 error LIN001 doubleUse undefined-leaf.ozen:15:12-15:15 args=["bar"]: double use
 result error errors=4 warnings=2 infos=0
 exit 1

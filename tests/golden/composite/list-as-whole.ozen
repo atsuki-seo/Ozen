@@ -30,8 +30,8 @@ recipe boundTypedBad {
     onion: 1 pcs
     water: 100 ml
   }
-  let m = combine([onion |> peel, water])
-  pourBroth(m)
+  let mixed = combine([onion |> peel, water])
+  pourBroth(mixed)
 }
 recipe listContains {
   ingredients {
@@ -47,8 +47,8 @@ recipe boundContains {
     egg: 1 pcs
     carrot: 1 pcs
   }
-  let m = combine([peel(onion), egg, carrot])
-  withOnion(m)
+  let mixed = combine([peel(onion), egg, carrot])
+  withOnion(mixed)
 }
 recipe noOnionList {
   ingredients {
@@ -62,15 +62,15 @@ recipe noOnionBound {
     carrot: 1 pcs
     water: 100 ml
   }
-  let m = combine([carrot, water])
-  withOnion(m)
+  let mixed = combine([carrot, water])
+  withOnion(mixed)
 }
 recipe emptyList {
   doneOnly([])
 }
 recipe emptyBound {
-  let m = combine([])
-  doneOnly(m)
+  let mixed = combine([])
+  doneOnly(mixed)
 }
 recipe nestedItem {
   ingredients {

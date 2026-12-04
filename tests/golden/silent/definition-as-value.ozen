@@ -3,6 +3,6 @@ recipe salad {
   ingredients {
     onion: 1 pcs
   }
-  let k = Cabbage
+  let kept = Cabbage
   let peeled = onion |> peel
 }

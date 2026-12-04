@@ -24,7 +24,7 @@ action grindTwo(x: Food, y: Food) -> Paste {
   uses hands
   takes 2 min
 }
-recipe a {
+recipe first {
   ingredients {
     mayo: Mayo 10 g
     offal: Offal 100 g

@@ -10,7 +10,7 @@ recipe unknownItem {
     bar: 100 g
   }
   doneOnly([boil(onion, 5 min), foo])
-  let m = combine([foo, bar])
-  doneOnly(m)
+  let mixed = combine([foo, bar])
+  doneOnly(mixed)
   doneOnly(bar)
 }

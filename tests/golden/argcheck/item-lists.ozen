@@ -4,9 +4,9 @@ recipe plated {
     lettuce: Lettuce 100 g
     tomato: 1 pcs
   }
-  let x = lettuce |> wash |> tear
+  let item = lettuce |> wash |> tear
   serve main {
-    plate perPerson on Bowl { x, [tomato] }
+    plate perPerson on Bowl { item, [tomato] }
   }
 }
 menu chosen {

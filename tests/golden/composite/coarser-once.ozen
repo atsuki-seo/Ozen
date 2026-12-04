@@ -4,8 +4,8 @@ recipe coarserOnce {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let m = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
-  cut(m, slice)
+  let mixed = combine([cut(peel(onion), mince), cut(peel(carrot), mince)])
+  cut(mixed, slice)
 }
 recipe allReached {
   ingredients {

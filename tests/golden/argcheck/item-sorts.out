@@ -1,7 +1,7 @@
-error TYP015 type item-sorts.ozen:8:34-8:37 args=["Food", "Quantity"]: type
-error TYP015 type item-sorts.ozen:8:39-8:43 args=["Food", "Value"]: type
-error TYP015 type item-sorts.ozen:8:45-8:50 args=["Food", "Equipment"]: type
+error TYP015 type item-sorts.ozen:8:37-8:40 args=["Food", "Quantity"]: type
+error TYP015 type item-sorts.ozen:8:42-8:46 args=["Food", "Value"]: type
+error TYP015 type item-sorts.ozen:8:48-8:53 args=["Food", "Equipment"]: type
 error TYP015 type item-sorts.ozen:15:22-15:25 args=["Food", "Quantity"]: type
-error TYP015 type item-sorts.ozen:15:27-15:30 args=["Food", "String"]: type
+error TYP015 type item-sorts.ozen:15:27-15:33 args=["Food", "String"]: type
 result error errors=5 warnings=0 infos=0
 exit 1

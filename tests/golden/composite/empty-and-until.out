@@ -1,8 +1,8 @@
-error TYP006 stateRequired empty-and-until.ozen:7:15-7:20 args=["cut", "x", "onion"]: state required
-error TYP007 cutCoarser empty-and-until.ozen:10:3-10:16 args=["mince", "slice"]: cut coarser
-error TYP006 stateRequired empty-and-until.ozen:17:15-17:20 args=["cut", "x", "onion"]: state required
-error TYP007 cutCoarser empty-and-until.ozen:19:3-19:21 args=["mince", "slice"]: cut coarser
-error TYP027 effectLost empty-and-until.ozen:36:10-36:11 args=["simmer", "Mixture"]: effect lost
+error TYP006 stateRequired empty-and-until.ozen:7:19-7:24 args=["cut", "x", "onion"]: state required
+error TYP007 cutCoarser empty-and-until.ozen:10:3-10:20 args=["mince", "slice"]: cut coarser
+error TYP006 stateRequired empty-and-until.ozen:17:19-17:24 args=["cut", "x", "onion"]: state required
+error TYP007 cutCoarser empty-and-until.ozen:19:3-19:30 args=["mince", "slice"]: cut coarser
+error TYP027 effectLost empty-and-until.ozen:36:10-36:15 args=["simmer", "Mixture"]: effect lost
 error TYP027 effectLost empty-and-until.ozen:37:10-37:12 args=["simmer", "Mixture"]: effect lost
 error TYP027 effectLost empty-and-until.ozen:46:10-46:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: effect lost
 error LIN001 doubleUse empty-and-until.ozen:48:17-48:22 args=["sugar"]: double use

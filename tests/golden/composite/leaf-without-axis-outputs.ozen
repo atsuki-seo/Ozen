@@ -21,12 +21,12 @@ recipe traitType {
     beef: Beef 100 g
     onion: 1 pcs
   }
-  let a = meatOnly([pork / 2, beef / 2])
-  let b = meatArg([pork / 2, onion / 2])
-  let m = combine([beef / 2, onion / 2])
-  meatOnly(m)
-  meatArg(a)
-  mix(b)
+  let first = meatOnly([pork / 2, beef / 2])
+  let second = meatArg([pork / 2, onion / 2])
+  let mixed = combine([beef / 2, onion / 2])
+  meatOnly(mixed)
+  meatArg(first)
+  mix(second)
 }
 recipe containsReq {
   ingredients {
@@ -34,29 +34,29 @@ recipe containsReq {
     carrot: 1 pcs
     water: 100 ml
   }
-  let p = peel(onion)
-  let m = combine([p, carrot])
-  let h = hasOnion(m)
-  let s = simmer([h, water], 5 min)
-  hasOnion(s)
+  let piece = peel(onion)
+  let mixed = combine([piece, carrot])
+  let halfPart = hasOnion(mixed)
+  let stewed = simmer([halfPart, water], 5 min)
+  hasOnion(stewed)
 }
 recipe halves {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let m = combine([peel(onion), peel(carrot)])
-  let a = simmer(m / 2, 5 min)
-  let b = cut(m / 2, slice)
-  combine([a, b])
+  let mixed = combine([peel(onion), peel(carrot)])
+  let first = simmer(mixed / 2, 5 min)
+  let second = cut(mixed / 2, slice)
+  combine([first, second])
 }
 recipe convert {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let m = boil([onion, carrot], 5 min)
-  toRice(m)
+  let mixed = boil([onion, carrot], 5 min)
+  toRice(mixed)
 }
 recipe stock {
   ingredients {
@@ -88,9 +88,9 @@ recipe sweetOut -> Food<doneness: done> {
   let bad = combine([done, sugar])
 }
 menu lunch {
-  let a = make stock
-  let s1 = make soup(base: a)
-  let b = make sweet
-  let s2 = make soup(base: b)
-  let c = make sweetOut
+  let first = make stock
+  let s1 = make soup(base: first)
+  let second = make sweet
+  let s2 = make soup(base: second)
+  let third = make sweetOut
 }

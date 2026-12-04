@@ -4,23 +4,23 @@ recipe splitSorts {
     onion: 1 pcs
     carrot: Carrot 1 pcs
   }
-  let (a, b) = split(5 g, 100 g)
-  let (c, d) = split(onion, carrot)
+  let (first, second) = split(5 g, 100 g)
+  let (third, fourth) = split(onion, carrot)
 }
 recipe readSorts {
-  let v = volume(5 g)
-  let h = heating(3 min, simmer, 2)
+  let valueOne = volume(5 g)
+  let halfPart = heating(3 min, simmer, 2)
 }
 recipe counts {
   ingredients {
     onion: 1 pcs
   }
-  let a = ceil()
-  let b = len([onion], 3)
-  let c = min(1 g)
-  let d = ceil(x: 1.5)
-  let e = min(1 g, 2 min)
-  let f = max(3, 2.5)
+  let first = ceil()
+  let second = len([onion], 3)
+  let third = min(1 g)
+  let fourth = ceil(x: 1.5)
+  let fifth = min(1 g, 2 min)
+  let sixth = max(3, 2.5)
 }
 recipe fine {
   ingredients {

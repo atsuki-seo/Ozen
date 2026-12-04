@@ -16,18 +16,18 @@ recipe composite {
   ingredients {
     lettuce: Lettuce 100 g
   }
-  let a = softCook(lettuce)
-  mix(a)
+  let first = softCook(lettuce)
+  mix(first)
 }
 recipe chain {
   ingredients {
     lettuce: Lettuce 100 g
     salt: Salt 1 g
   }
-  let a = fry(lettuce, 1 min)
-  let b = simmer(a, 2 min)
-  let c = combine([b, salt])
-  drain(c)
+  let first = fry(lettuce, 1 min)
+  let second = simmer(first, 2 min)
+  let third = combine([second, salt])
+  drain(third)
 }
 recipe untils {
   ingredients {
@@ -37,7 +37,7 @@ recipe untils {
   }
   simmer(sugar, until: doneness >= par)
   fry(salt, until: golden)
-  let x = fry(oil, 2 min, until: browning >= light)
+  let friedOil = fry(oil, 2 min, until: browning >= light)
 }
 recipe unknownType {
   ingredients {
@@ -45,15 +45,15 @@ recipe unknownType {
     onion: 1 pcs
   }
   fry(foo, 1 min)
-  let g = glaze(boil(onion, 3 min))
-  mark(g)
+  let seventh = glaze(boil(onion, 3 min))
+  mark(seventh)
 }
 recipe variants {
   ingredients {
     rice: 300 g
     milk: 100 ml
   }
-  let c = cookRice(soak(rice, 30 min))
+  let third = cookRice(soak(rice, 30 min))
   soak(milk, 10 min)
 }
 recipe parts {
@@ -61,7 +61,7 @@ recipe parts {
     fish: Buri 1 pcs
   }
   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
-  let w = wash(back)
+  let washed = wash(back)
   boilWater(wash(belly))
 }
 action twice(x: Food, y: Food) -> y<doneness: done> {
@@ -74,9 +74,9 @@ recipe named {
     onion: 1 pcs
     salt: Salt 1 g
   }
-  let a = fry(x: lettuce, time: 1 min)
-  let b = twice(onion, salt)
+  let first = fry(x: lettuce, time: 1 min)
+  let second = twice(onion, salt)
   repeat 2 {
-    wash(b)
+    wash(second)
   }
 }

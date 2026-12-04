@@ -1,4 +1,4 @@
-error TYP015 type item-lists.ozen:9:34-9:42 args=["Food", "List"]: type
+error TYP015 type item-lists.ozen:9:37-9:45 args=["Food", "List"]: type
 error TYP015 type item-lists.ozen:13:55-13:58 args=["Food", "Quantity"]: type
 error TYP015 type item-lists.ozen:13:60-13:65 args=["Food", "Equipment"]: type
 result error errors=3 warnings=0 infos=0

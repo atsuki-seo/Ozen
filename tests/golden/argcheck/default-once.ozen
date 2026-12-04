@@ -1,12 +1,12 @@
 // args: check
 action sear(x: Food, heat: Heat = 5 g) -> x<doneness: done> {
   steps {
-    let a = fry(x, 3 min, heat: heat)
+    let first = fry(x, 3 min, heat: heat)
   }
 }
 recipe steak {
   ingredients {
     pork: Pork 100 g
   }
-  let p = sear(pork)
+  let piece = sear(pork)
 }

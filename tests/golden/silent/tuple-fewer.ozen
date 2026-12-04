@@ -3,5 +3,5 @@ recipe sashimi {
   ingredients {
     fish: Buri 1200 g
   }
-  let (h, c) = fish |> fillet
+  let (halfPart, third) = fish |> fillet
 }

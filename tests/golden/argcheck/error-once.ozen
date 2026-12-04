@@ -3,9 +3,9 @@ recipe stirFry {
   ingredients {
     cabbage: Cabbage 100 g
   }
-  let a = fry(nosuch, 3 min)
-  let b = boil(a, 5 min)
-  let c = cut(b, slice)
-  let d = boil(peel(5 min), 5 min)
+  let first = fry(nosuch, 3 min)
+  let second = boil(first, 5 min)
+  let third = cut(second, slice)
+  let fourth = boil(peel(5 min), 5 min)
   let fried = fry(cabbage, 3 min)
 }

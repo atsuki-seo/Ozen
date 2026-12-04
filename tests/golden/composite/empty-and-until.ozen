@@ -4,19 +4,19 @@ recipe coarser {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let a = cut(onion, mince)
-  let b = cut(carrot, mince)
-  let m = combine([a, b])
-  cut(m, slice)
+  let first = cut(onion, mince)
+  let second = cut(carrot, mince)
+  let mixed = combine([first, second])
+  cut(mixed, slice)
 }
 recipe coarserList {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
   }
-  let a = cut(onion, mince)
-  let b = cut(carrot, mince)
-  cut([a, b], slice)
+  let first = cut(onion, mince)
+  let second = cut(carrot, mince)
+  cut([first, second], slice)
 }
 recipe nested {
   ingredients {
@@ -32,8 +32,8 @@ recipe empty {
   ingredients {
     onion: 1 pcs
   }
-  let e = combine([])
-  simmer(e, 5 min)
+  let fifth = combine([])
+  simmer(fifth, 5 min)
   simmer([], 5 min)
   simmer(onion, 3 min)
 }

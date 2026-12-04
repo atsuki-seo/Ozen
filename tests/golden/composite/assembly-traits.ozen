@@ -7,12 +7,12 @@ recipe curry {
     buri: Buri 50 g
     lettuce: Lettuce 30 g
   }
-  let a = assemble { rice, milk }
-  let b = assemble { fry(pork, 10 min), lettuce }
-  let c = assemble { buri, a }
+  let first = assemble { rice, milk }
+  let second = assemble { fry(pork, 10 min), lettuce }
+  let third = assemble { buri, first }
   serve main {
-    plate perPerson on FlatPlate { c }
-    plate perPerson on FlatPlate { b }
+    plate perPerson on FlatPlate { third }
+    plate perPerson on FlatPlate { second }
   }
 }
 recipe nested {

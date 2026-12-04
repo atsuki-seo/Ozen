@@ -3,14 +3,14 @@ recipe plated {
   ingredients {
     lettuce: Lettuce 100 g
   }
-  let x = lettuce |> wash |> tear
+  let item = lettuce |> wash |> tear
   serve main {
-    plate perPerson on Bowl { x, 5 g, high, Knife }
+    plate perPerson on Bowl { item, 5 g, high, Knife }
   }
 }
 recipe assembled {
   ingredients {
     flakes: Cornflakes 30 g
   }
-  assemble { flakes, 0 s, "x" }
+  assemble { flakes, 0 s, "item" }
 }

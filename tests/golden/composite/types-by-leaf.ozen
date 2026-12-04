@@ -20,8 +20,8 @@ recipe typedBound {
     pork: 100 g
     more: Pork 100 g
   }
-  let m = combine([boil(pork, 5 min), boil(more, 5 min)])
-  porkOnly(m)
+  let mixed = combine([boil(pork, 5 min), boil(more, 5 min)])
+  porkOnly(mixed)
 }
 recipe aliasList {
   ingredients {
@@ -35,8 +35,8 @@ recipe aliasBound {
     pork: 100 g
     beef: Beef 100 g
   }
-  let m = combine([pork, beef])
-  aibikiOnly(m)
+  let mixed = combine([pork, beef])
+  aibikiOnly(mixed)
 }
 recipe waterList {
   ingredients {
@@ -50,6 +50,6 @@ recipe waterBound {
     water: 100 ml
     more: Water 100 ml
   }
-  let m = combine([water, more])
-  boilWater(m)
+  let mixed = combine([water, more])
+  boilWater(mixed)
 }

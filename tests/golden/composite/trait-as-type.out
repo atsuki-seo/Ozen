@@ -1,11 +1,11 @@
-error SAF001 undercooked trait-as-type.ozen:19:11-19:33 args=["Pork", "raw"]: undercooked
-error SAF001 undercooked trait-as-type.ozen:26:11-26:32 args=["Beef", "raw"]: undercooked
-error SAF001 undercooked trait-as-type.ozen:26:11-26:32 args=["Pork", "raw"]: undercooked
-error TYP006 stateRequired trait-as-type.ozen:36:28-36:30 args=["proteinOnly", "x", "o1"]: state required
-error TYP006 stateRequired trait-as-type.ozen:38:23-38:24 args=["proteinOnly", "x", "m"]: state required
-error SAF001 undercooked trait-as-type.ozen:39:11-39:31 args=["Beef", "raw"]: undercooked
-error SAF001 undercooked trait-as-type.ozen:39:11-39:31 args=["Pork", "raw"]: undercooked
-warning LIN005 unusedValue trait-as-type.ozen:43:7-43:8 args=["b", "Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
-error TYP006 stateRequired trait-as-type.ozen:43:27-43:28 args=["stew", "base", "a"]: state required
+error SAF001 undercooked trait-as-type.ozen:19:16-19:38 args=["Pork", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:26:16-26:37 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:26:16-26:37 args=["Pork", "raw"]: undercooked
+error TYP006 stateRequired trait-as-type.ozen:36:32-36:34 args=["proteinOnly", "x", "o1"]: state required
+error TYP006 stateRequired trait-as-type.ozen:38:28-38:34 args=["proteinOnly", "x", "mixedX"]: state required
+error SAF001 undercooked trait-as-type.ozen:39:15-39:44 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked trait-as-type.ozen:39:15-39:44 args=["Pork", "raw"]: undercooked
+warning LIN005 unusedValue trait-as-type.ozen:43:7-43:13 args=["second", "Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
+error TYP006 stateRequired trait-as-type.ozen:43:32-43:37 args=["stew", "base", "first"]: state required
 result error errors=8 warnings=1 infos=0
 exit 1

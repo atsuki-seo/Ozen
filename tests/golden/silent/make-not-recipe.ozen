@@ -6,9 +6,9 @@ recipe sub {
   let boiled = boil(water, 3 min)
 }
 menu otherMenu {
-  let s = make sub
+  let stewed = make sub
 }
 menu dinner {
-  let t = make peel
-  let u = make otherMenu
+  let timed = make peel
+  let used = make otherMenu
 }
