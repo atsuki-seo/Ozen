@@ -110,7 +110,7 @@ function platedName(ph, nodes, input, opts) {
 
 export function stepText(ph, defs, nodes, node, opts) {
   if (node.kind === 'plate') {
-    const items = joinList(ph, node.inputs.map((i) => platedName(ph, nodes, i, opts)));
+    const items = joinList(ph, node.inputs.filter((i) => i.node !== undefined).map((i) => platedName(ph, nodes, i, opts)));
     const text = ph.format('action-plate', { x: items }, `plate(${items})`);
     const notes = (node.notes || []).map((n) => noteText(ph, n));
     return notes.length > 0 ? ph.format('step-with-notes', { text, notes: joinList(ph, notes) }) : text;

@@ -244,7 +244,7 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
     counts[v[i]->severity] += v[i]->hidden ? 0 : 1;
   }
   *has_errors = counts[OZNI_SEV_ERROR] > 0;
-  ozni_buf_puts(b, "{\"schemaVersion\":1,\"ozenVersion\":\"" OZEN_VERSION "\",\"level\":");
+  ozni_buf_puts(b, "{\"schemaVersion\":2,\"ozenVersion\":\"" OZEN_VERSION "\",\"level\":");
   ozni_buf_putu(b, (uint64_t)(c->level < 0 ? 0 : c->level));
   ozni_buf_puts(b, ",\"entry\":");
   if (c->set.entry != nullptr) {

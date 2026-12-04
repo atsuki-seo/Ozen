@@ -164,6 +164,8 @@ const ARG_KINDS = {
   effectLost: ['action'],
   effectForm: [],
   declarationKind: [],
+  peopleCount: [],
+  pickUnmatched: [],
   durationMissing: [],
 };
 

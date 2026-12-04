@@ -130,4 +130,6 @@ NAM:reservedName
 TYP:effectLost
 TYP:effectForm
 TYP:declarationKind
+TYP:peopleCount
+TYP:pickUnmatched
 TYP:durationMissing

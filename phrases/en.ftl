@@ -345,6 +345,8 @@ diag-reserved-name = { $arg1 } is a name that the compiler knows, so a definitio
 diag-effect-lost = { $arg1 } changes nothing in { $arg2 }: no ingredient in it has an axis that { $arg1 } changes
 diag-effect-form = { $arg2 } cannot be written in the output of { $arg1 }; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments
 diag-declaration-kind = { $arg1 } ({ $arg3 }) cannot be written here; this position takes: { $arg2 }
+diag-people-count = There are { $arg1 } diners, but the number of people is { $arg2 }
+diag-pick-unmatched = The picks of diner { $arg1 } must name exactly one alternative of this choice
 diag-duration-missing = { $arg1 } has no duration; write it with takes (takes 5 min, or takes and the name of a parameter)
 
 ## Text parts
