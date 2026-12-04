@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+
+VALUED = {"--entry", "--kitchen", "-k", "--options", "--allow", "--deny", "--warn", "-s",
+          "--servings", "-t", "--cooks", "--cleanup", "--prefer", "--max-depth", "--max-input-bytes",
+          "--max-nodes", "--max-steps", "--fail-alloc-at", "--emit", "--format", "-o"}
+CHOOSING = {"--entry", "--kitchen", "-k", "--options", "--record", "--allow", "--deny", "--warn", "-s",
+            "--servings", "--strict"}
+# An allocation count differs between the formats, so a failing allocation is not compared.
+DROPPED = {"--format", "-o", "--fail-alloc-at"}
+HEAD = re.compile(r"^(?:error|warning|info) (\S+) \S+ (\S+:\d+:\d+-\d+:\d+)")
+
+
+def entries(top):
+    found, packages = [], set()
+    for base, _dirs, names in os.walk(top):
+        if "expected.out" in names or "expect.yaml" in names:
+            packages.add(base)
+    for base, _dirs, names in os.walk(top):
+        if base in packages:
+            found.append(base)
+        if any(base == p or base.startswith(p + os.sep) for p in packages):
+            continue
+        found += [os.path.join(base, n) for n in names if n.endswith(".ozen")]
+    return sorted(set(found))
+
+
+def golden_input(entry):
+    if os.path.isdir(entry):
+        if os.path.isfile(os.path.join(entry, "expect.yaml")):
+            return None
+        rundir, target, line = entry, [], ""
+        path = os.path.join(entry, "args")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                line = f.readline()
+    else:
+        rundir, target = os.path.dirname(entry) or ".", [os.path.basename(entry)]
+        with open(entry, encoding="utf-8", errors="replace") as f:
+            first = f.readline()
+        line = first[len("// args: "):] if first.startswith("// args: ") else ""
+    words = shlex.split(line) if line else ["check"]
+    own = words[0] == "check"
+    flags, k = [], 1
+    while k < len(words):
+        word = words[k]
+        valued = word in VALUED and k + 1 < len(words)
+        if word.startswith("-") and (own or word in CHOOSING) and word not in DROPPED:
+            flags += words[k:k + 2] if valued else [word]
+        elif not word.startswith("-") and own and not target:
+            flags.append(word)
+        k += 2 if valued else 1
+    return entry, rundir, ["check", *flags, *target]
+
+
+def sample_inputs(sample):
+    import yaml
+    with open(os.path.join(sample, "expect.yaml"), encoding="utf-8") as f:
+        expect = yaml.safe_load(f) or {}
+    found, bundled = [], []
+    for run in expect.get("runs", []):
+        argv = ["check"]
+        if run.get("kitchen"):
+            argv += ["--kitchen", str(run["kitchen"])]
+        if run.get("options"):
+            argv += ["--options", str(run["options"])]
+        if run.get("cooks") is not None:
+            argv += ["--cooks", str(run["cooks"])]
+        entry = run.get("entry", expect.get("entry"))
+        if entry:
+            argv += ["--entry", str(entry)]
+            if entry not in bundled:
+                bundled.append(entry)
+        argv += [str(a) for a in run.get("args", [])]
+        found.append((f"{sample} {run.get('name', '?')}", sample, argv))
+    return found, [(f"{sample} bundle {e}", sample, str(e)) for e in bundled]
+
+
+def from_text(text):
+    found = []
+    for line in text.splitlines():
+        m = HEAD.match(line)
+        if not m:
+            continue
+        args, rest = [], line[m.end():]
+        if rest.startswith(" args=["):
+            try:
+                args, _ = json.JSONDecoder().raw_decode(rest[len(" args="):])
+            except ValueError:
+                args = ["<unreadable>"]
+        found.append((m.group(1), m.group(2), args))
+    return sorted(found, key=repr)
+
+
+def where(path, a, b):
+    return "%s:%d:%d-%d:%d" % (path, a["line"], a["column"], b["line"], b["column"])
+
+
+def from_json(text):
+    doc = json.loads(text)
+    files = doc.get("files") or []
+    found = []
+    for d in doc.get("diagnostics") or []:
+        span = d.get("span") or {}
+        f = span.get("file")
+        path = files[f] if isinstance(f, int) and 0 <= f < len(files) else "?"
+        place = where(path, span["start"], span["end"]) if "start" in span else "?"
+        found.append((d.get("code"), place, d.get("args") or []))
+    return sorted(found, key=repr)
+
+
+def from_sarif(text):
+    found = []
+    for r in json.loads(text)["runs"][0].get("results") or []:
+        locations = r.get("locations") or []
+        place = "?"
+        if locations:
+            p = locations[0]["physicalLocation"]
+            g = p["region"]
+            place = where(p["artifactLocation"]["uri"], {"line": g["startLine"], "column": g["startColumn"]},
+                          {"line": g["endLine"], "column": g["endColumn"]})
+        found.append((r.get("ruleId"), place, (r.get("message") or {}).get("arguments") or []))
+    return sorted(found, key=repr)
+
+
+def run(ozen, rundir, argv, timeout, both=False):
+    try:
+        proc = subprocess.run([ozen, *argv], cwd=rundir, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, None
+    out = proc.stdout.decode("utf-8", "replace")
+    if both:
+        out += proc.stderr.decode("utf-8", "replace")
+    return proc.returncode, out
+
+
+def first_difference(name, want, got):
+    for d in got:
+        if d not in want:
+            return f"only in {name}: {d[0]} {d[1]} {json.dumps(d[2], ensure_ascii=False)}"
+    for d in want:
+        if d not in got:
+            return f"missing in {name}: {d[0]} {d[1]} {json.dumps(d[2], ensure_ascii=False)}"
+    return f"{name} repeats a diagnostic a different number of times"
+
+
+def compare(job, ozen, timeout):
+    kind, label, rundir, argv = job
+    if kind == "bundle":
+        status, checked = run(ozen, rundir, ["check", "--entry", argv], timeout, both=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            bstatus, bundled = run(ozen, rundir, ["bundle", argv, "-o", os.path.join(tmp, "out.ozen")], timeout,
+                                   both=True)
+        if status is None or bstatus is None:
+            return f"{label}: timed out"
+        if (status == 0) != (bstatus == 0):
+            return f"{label}: check exits {status}, bundle exits {bstatus}"
+        if status != 0 and from_text(checked) != from_text(bundled):
+            return f"{label}: {first_difference('bundle', from_text(checked), from_text(bundled))}"
+        return None
+    _, text = run(ozen, rundir, [*argv, "--format", "text"], timeout, both=True)
+    _, as_json = run(ozen, rundir, [*argv, "--format", "json"], timeout)
+    _, as_sarif = run(ozen, rundir, [*argv, "--format", "sarif"], timeout)
+    if text is None or as_json is None or as_sarif is None:
+        return f"{label}: timed out"
+    want = from_text(text)
+    for name, out, read in (("json", as_json, from_json), ("sarif", as_sarif, from_sarif)):
+        try:
+            got = read(out)
+        except (ValueError, KeyError, IndexError, TypeError):
+            return f"{label}: the {name} output is not read"
+        if got != want:
+            return f"{label}: {first_difference(name, want, got)}"
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ozen", required=True)
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
+    ap.add_argument("--timeout", type=float, default=20)
+    ap.add_argument("dirs", nargs="+")
+    a = ap.parse_args()
+    ozen = os.path.abspath(a.ozen)
+    jobs = []
+    for top in a.dirs:
+        for entry in entries(top):
+            if os.path.isdir(entry) and os.path.isfile(os.path.join(entry, "expect.yaml")):
+                runs, bundles = sample_inputs(entry)
+                jobs += [("check", *r) for r in runs] + [("bundle", *b) for b in bundles]
+                continue
+            found = golden_input(entry)
+            if found:
+                jobs.append(("check", *found))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
+        problems = [p for p in pool.map(lambda j: compare(j, ozen, a.timeout), jobs) if p]
+    for p in problems:
+        print(p)
+    print(f"formats: {len(jobs)} inputs, {len(problems)} differ")
+    return 1 if problems or not jobs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

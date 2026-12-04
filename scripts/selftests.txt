@@ -62,3 +62,4 @@ scripts/check-lang-items.py scripts/test-check-lang-items.sh
 scripts/check-annotations.sh scripts/test-check-annotations.sh
 scripts/check-ir-invariant.py scripts/test-check-ir-invariant.sh
 scripts/check-silent-cases.py scripts/test-check-silent-cases.sh
+scripts/check-format-same.py scripts/test-check-format-same.sh
