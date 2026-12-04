@@ -54,6 +54,7 @@ PLAN_RC=plans/ozen-record-checks.md
 LR=lr-start..HEAD
 PLAN_LR=plans/ozen-language-restructure.md
 DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
+RD_RENDER='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
 
 fct_source() {
   local f
@@ -158,6 +159,7 @@ goal_G_REPO_SETUP() {
   want_ge1 "lint goals" "$(grep -c '^G-' scripts/lint.txt 2>/dev/null)"
   want_eq "unknown lint goals" 0 "$(grep '^G-' scripts/lint.txt | grep -vxFf <(all_ids) | wc -l)"
   want_eq "lint goals run in CI" 0 "$(grep '^G-' scripts/lint.txt | grep -xFf <(awk '{print $2}' ci/goals.txt) | wc -l)"
+  want_eq "unknown CI goals" 0 "$(awk '{print $2}' ci/goals.txt | grep -vxFf <(all_ids) | wc -l)"
 }
 
 goal_G_REPO_WORKFLOWS() {
@@ -179,7 +181,7 @@ goal_G_REPO_WORKFLOWS() {
 }
 
 goal_G_DOCS_STRUCTURE() {
-  local b d lic p j
+  local b d lic p j r ex build
   want_eq "README headings" "Build Documentation License " \
     "$(awk '/^```/{f=!f;next} !f&&/^## /{sub(/^## /,"");printf "%s ",$0}' README.md)"
   want_eq "README links into docs/ or plans/" 0 \
@@ -207,6 +209,31 @@ goal_G_DOCS_STRUCTURE() {
   want_ge1 "SARIF in NOTICE" "$(grep -c 'SARIF' NOTICE)"
   want_eq "CI jobs missing from CONTRIBUTING.md" 0 \
     "$(while IFS= read -r j; do grep -sqw -- "$j" CONTRIBUTING.md || echo "$j"; done < ci/jobs.txt | wc -l)"
+  want_eq "ozen blocks in README" 1 "$(grep -c '^```ozen$' README.md)"
+  want_eq "recipe soup in README" 1 "$(grep -c '^recipe soup' README.md)"
+  want_eq "render run line in README" 1 "$(grep -cxF "$RD_RENDER" README.md)"
+  ex=$(grep -n '^```ozen$' README.md | head -n 1 | cut -d: -f1)
+  build=$(grep -n '^## Build$' README.md | cut -d: -f1)
+  want_eq "example before Build" before "$([ "$ex" -lt "$build" ] 2>/dev/null && echo before)"
+  want_re "render lines" '^([5-9]|[1-9][0-9]+)$' "$(rd_blk "$RD_RENDER" < README.md | wc -l)"
+  want_eq "renderers example differs from the README" "" \
+    "$(diff <(rd_blk "$RD_RENDER" < README.md) <(rd_blk "$RD_RENDER" < renderers/README.md))"
+  want_eq "renderers recipe differs from the README" "" \
+    "$(diff <(rd_example) <(awk '/^```ozen$/{f=1;next} f&&/^```$/{f=0} f' renderers/README.md))"
+  want_eq "run lines missing" 0 \
+    "$(while IFS='|' read -r p r; do
+         [ "$(grep -cxF "<!-- run: $r -->" "$p")" = 1 ] && grep -qF "\`$r\`" "$p" || echo "$p: $r"
+       done <<'EOF' | wc -l
+cli/README.md|ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen
+cli/README.md|ozen bundle --entry soup
+renderers/README.md|ozen render --kind recipe --lang en soup.ozen
+EOF
+)"
+  want_eq "reference names" "README.md agents-template.md ai-guide.md diagnostics.md language.md std.md " "$(ls reference 2>/dev/null | sort | tr '\n' ' ')"
+  want_eq "guide markers" 2 "$(grep -cE '^<!-- ai-guide:(begin|end) -->$' reference/language.md 2>/dev/null)"
+  want_eq "site: reference link" 1 "$(grep -cF 'https://github.com/atsuki-seo/Ozen/tree/main/reference"' site/index.html)"
+  want_eq "site: releases link" 1 "$(grep -cF 'https://github.com/atsuki-seo/Ozen/releases' site/index.html)"
+  want_eq "site: link texts" 2 "$(grep -oE '>(Reference|Releases)</a>' site/index.html | sort -u | wc -l)"
 }
 
 goal_G_DOCS_LINKS() {
@@ -223,6 +250,7 @@ goal_G_DOCS_LINKS() {
 
 goal_G_DOCS_ENGLISH() {
   want_eq "Japanese lines" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' $DOCS | wc -l)"
+  want_eq "Japanese lines in reference/" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' reference/*.md | wc -l)"
 }
 
 goal_G_DOCS_EMPTY_PARENS() {
@@ -248,6 +276,126 @@ goal_G_SAMPLE_UNUSED() {
 goal_G_CORE_LIMIT_PAIRS() {
   want_re "limit pairs" '^limit-pairs: [1-9][0-9]* pairs, 0 not exact$' \
     "$(python3 -B scripts/check-limit-pairs.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
+}
+
+goal_G_CORE_LANG_ITEMS() {
+  want_re "lang-items" '^lang-items: [1-9][0-9]* rows, 0 not declared, 0 literals outside the table and the allow list$' \
+    "$(python3 -B scripts/check-lang-items.py --table core/src/lang_items.def --std stdlib --core core/src --allow scripts/lang-items-allow.txt 2>/dev/null | tail -n 1)"
+  want_eq "allow lines without a reason" 0 "$(grep -vcE '^[A-Za-z]+ +# .+' scripts/lang-items-allow.txt 2>/dev/null)"
+}
+
+goal_G_CORE_CURRENT_SYNTAX() {
+  local files out n
+  files=$(git ls-files '*.ozen' ':!tests/golden/removed' ':!tests/golden/silent')
+  want_ge1 "files outside the tests of removed syntax" "$(grep -c . <<< "$files")"
+  want_eq "files that give SYN018" 0 \
+    "$(tr '\n' '\0' <<< "$files" | xargs -0 -P 8 -I{} sh -c '"$0" check "$1" 2>&1 | grep -q " SYN018 " && echo "$1"' "$OZ" {} | wc -l)"
+  out=$(scripts/check-annotations.sh $OZ 2>&1 | tail -n 1)
+  n=$(last_num "$out" 1)
+  want_re "annotations" '^annotations: [1-9][0-9]* files, [0-9]+ checked, 0 with NAM022$' "$out"
+  want_eq "every file checked" "annotations: $n files, $n checked, 0 with NAM022" "$out"
+}
+
+goal_G_REPO_NO_OLD_FORMS() {
+  want_eq "old forms" 0 \
+    "$(git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
+         ':!tests/golden/removed' ':!tests/golden/silent' ':!tests/golden/people/diner-type.ozen' \
+         ':!tests/golden/people/allergy-undefined-record-fields.ozen' | wc -l)"
+}
+
+goal_G_REPO_TEST_NAMES() {
+  want_re "names" '^names: [0-9]+ declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
+    "$(python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt \
+      tests core/tests/unit bindings/inputs 2>/dev/null | tail -n 1)"
+  want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
+    "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt \
+      tests core/tests/unit bindings/inputs renderers/test/inputs 2>/dev/null | tail -n 1)"
+}
+
+goal_G_REPO_SEPARATION() {
+  want_re "separation" '^separation: [1-9][0-9]* commits, 0 mixed$' \
+    "$(scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/' "$MIX" 2>&1 | tail -n 1)"
+}
+
+goal_G_REPO_RULESYNC() {
+  want_ok "generate --check" scripts/rulesync.sh generate --check
+  want_eq "changes after generate" 0 \
+    "$(scripts/rulesync.sh generate >/dev/null 2>&1 && git status --porcelain --untracked-files=no | wc -l)"
+  want_eq "targets and features" "['agentsmd', 'claudecode', 'codexcli', 'copilot', 'cursor'] ['permissions', 'rules']" \
+    "$(python3 -c 'import json,re; c=json.loads(re.sub(r"(?m)^\s*//.*$","",open("rulesync.jsonc").read())); print(sorted(c["targets"]), sorted(c["features"]))' 2>&1)"
+  want_eq "rule files" 1 "$(ls .rulesync/rules 2>/dev/null | wc -l)"
+  want_eq "root rule" 1 "$(grep -c '^root: true' .rulesync/rules/overview.md 2>/dev/null)"
+  want_eq "untracked outputs" 0 \
+    "$(while read -r p; do git ls-files --error-unmatch "$p" >/dev/null 2>&1 || echo "$p"; done < scripts/agent-outputs.txt | wc -l)"
+  want_re "rulesync line in toolchain.txt" '^[0-9]+\.[0-9]+\.[0-9]+ npx$' "$(awk '$1 == "rulesync" { print $2, $3 }' toolchain.txt)"
+  want_eq "node >= 22.22 for rulesync" 1 "$(awk '$1 == "node" { split($2, v, "."); print (v[1] > 22 || (v[1] == 22 && v[2] >= 22)) }' toolchain.txt)"
+}
+
+goal_G_REPO_RELEASE_PUBLISHED() {
+  local v t d out
+  v=$(cat VERSION); t="v$v"
+  want_eq "assets" 4 "$(gh release view "$t" --json assets --jq '.assets[].name' 2>/dev/null |
+    grep -cxE "ozen-$v-(linux-x86_64\.tar\.gz|macos-universal\.tar\.gz|wasm\.zip)|SHA256SUMS")"
+  d=build/release-published; rm -rf $d; mkdir -p $d
+  out=$(gh release download "$t" -D $d 2>&1 &&
+    cd $d && LC_ALL=C sha256sum -c SHA256SUMS | grep -c ': OK$' && tar xzf ozen-$v-linux-x86_64.tar.gz && ozen-$v/bin/ozen --version)
+  want_eq "downloaded archives" "3
+ozen $v" "$out"
+  want_eq "release run" success \
+    "$(gh run list --workflow release.yml --commit "$(git rev-list -n 1 "$t" 2>/dev/null)" --json conclusion --jq '.[0].conclusion' 2>&1)"
+  want_eq "guide at the tag" reference/ai-guide.md \
+    "$(gh api "repos/atsuki-seo/Ozen/contents/reference/ai-guide.md?ref=$t" --jq .path 2>&1)"
+}
+
+goal_G_DOCS_EXAMPLES() {
+  want_eq "README.md" "readme: 1 examples, 0 mismatches" \
+    "$(scripts/check-readme-example.sh --readme README.md --ozen $OZ 2>&1 | tail -n 1)"
+  want_eq "cli/README.md" "readme: 2 examples, 0 mismatches" \
+    "$(scripts/check-readme-example.sh --readme cli/README.md --ozen $OZ 2>&1 | tail -n 1)"
+  want_eq "renderers/README.md" "readme: 1 examples, 0 mismatches" \
+    "$(scripts/check-readme-example.sh --readme renderers/README.md --ozen $OZ 2>&1 | tail -n 1)"
+  want_re "reference/language.md" '^readme: [1-9][0-9]* examples, 0 mismatches$' \
+    "$(scripts/check-readme-example.sh --readme reference/language.md --ozen $OZ 2>&1 | tail -n 1)"
+}
+
+goal_G_DOCS_REFERENCE() {
+  want_re "refgen" '^refgen: 3 files, 0 differ$' "$(python3 -B tools/refgen/refgen.py --check 2>&1 | tail -n 1)"
+  want_eq "std entries" "$($OZ debug definitions 2>/dev/null | python3 -c 'import json,sys; print(sum(1 for d in json.load(sys.stdin)["definitions"] if d["kind"] == "action" and d["module"].startswith("std.") and not d["local"]))')" \
+    "$(grep -c '^## `' reference/std.md)"
+  want_eq "diagnostic entries" "$(grep -c '^OZNI_DIAG(' core/src/diag_codes.def)" "$(grep -c '^## [A-Z]\{3\}[0-9]\{3\} ' reference/diagnostics.md)"
+  want_eq "guide size" ok "$([ "$(wc -c < reference/ai-guide.md)" -le 65536 ] 2>/dev/null && echo ok)"
+  want_ge1 "fields printed" "$($OZ debug fields 2>/dev/null | wc -l)"
+  want_eq "fields missing in the reference" 0 \
+    "$($OZ debug fields 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do grep -qF -- "\`$f\`" reference/language.md || echo "$f"; done | wc -l)"
+}
+
+goal_G_DOCS_SITE() {
+  want_re "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' \
+    "$(python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html 2>/dev/null | tail -n 1)"
+  want_ge1 "reference on GitHub" "$(gh api 'repos/atsuki-seo/Ozen/contents/reference?ref=main' --jq length 2>&1)"
+  want_eq "pages run" success \
+    "$(c=$(git log --format=%H -1 -- site/index.html)
+       gh run list --workflow pages.yml --limit 20 --json headSha,conclusion --jq '.[] | .headSha + " " + .conclusion' 2>/dev/null |
+         while read -r h r; do git merge-base --is-ancestor "$c" "$h" 2>/dev/null && { echo "$r"; break; }; done)"
+}
+
+goal_G_STD_CHECK() {
+  want_eq "std-check" "result ok errors=0 warnings=0 infos=0" "$($OZ debug std-check 2>&1 | tail -n 1)"
+}
+
+goal_G_API_FORMATS() {
+  local out n
+  out=$(python3 -B scripts/check-format-same.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "formats" '^formats: [1-9][0-9]* inputs, 0 differ$' "$out"
+  n=$(($(scripts/golden-entries.sh tests/golden | wc -l) + $(grep -hcE '^  - name:' samples/*/expect.yaml | awk '{n+=$1} END {print n}')))
+  want_eq "inputs >= goldens and sample runs ($n)" 1 "$([ "$(last_num "$out" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
+}
+
+goal_G_API_IR_INVARIANT() {
+  local out
+  out=$(python3 -B scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)
+  want_re "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' "$out"
+  want_eq "results >= 300" 1 "$([ "$(last_num "$out" 1)" -ge 300 ] 2>/dev/null && echo 1)"
 }
 
 goal_G_REPO_TOOLS() {
@@ -408,10 +556,14 @@ goal_G_REPO_VERSION() {
   v=$(cat VERSION)
   want_eq "ozen --version" "ozen $v" "$(build/core-gcc-release/ozen --version 2>&1)"
   want_ge1 "stdlib version" "$(grep -cE "^ *version: *\"$v\"" stdlib/package.ozen)"
+  want_eq "literal ozenVersion in golden outputs" 0 "$(grep -rlE '"ozenVersion":"[0-9]' tests/golden | wc -l)"
+  want_eq "SARIF placeholder" 1 "$(grep -c '{{STD_VERSION}}' tests/golden/api/sarif-mapping.out)"
 }
 
 goal_G_CORE_BUILD() {
   want_eq "core-build" "core-build: 4 configs, 0 failed" "$(scripts/build-core.sh 2>&1 | tail -n 1)"
+  want_eq "README build command" "core-build: 1 configs, 0 failed" \
+    "$(scripts/build-core.sh --only core-gcc-release 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_FLAGS() {
@@ -485,6 +637,11 @@ goal_G_CORE_DIAG_REGISTRY() {
   want_re "diag" '^diag: [0-9]+ codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' "$out"
   n=$(grep -cvE '^[[:space:]]*(#|$)' core/tests/diag-names.txt)
   want_eq "diag codes = names" "$n" "$(last_num "$out" 1)"
+  want_eq "retired codes named in the code" 0 \
+    "$(grep -vE '^[[:space:]]*(#|$)' core/tests/diag-retired.txt | while read -r c; do
+         n=$(sed -nE "s/^[[:space:]]*OZNI_DIAG\($c, *([A-Z]+), *([A-Za-z0-9_]+).*/OZNI_D_\1_\2/p" core/src/diag_codes.def)
+         [ -n "$n" ] && git grep -qw -- "$n" -- 'core/src/*.c' 'cli/src/*.c' && echo "$c"
+       done | wc -l)"
 }
 
 goal_G_CORE_DIAG_APPEND() {
@@ -574,8 +731,14 @@ goal_G_API_HEADER() {
 }
 
 goal_G_API_SCHEMA() {
+  local out
   scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --json build/results/json >/dev/null 2>&1
   want_re "json" '^json: [1-9][0-9]* files, 0 invalid$' "$(python3 -B tools/jsoncheck/validate.py schemas build/results/json 2>&1 | tail -n 1)"
+  want_re "schema of the goldens and samples" '^schema: [1-9][0-9]* results, 0 invalid$' \
+    "$(python3 -B scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)"
+  out=$(python3 -B scripts/check-record-origins.py --ozen $OZ --schema schemas/result.schema.json tests/golden/record 2>&1 | tail -n 1)
+  want_re "record-origins" '^record-origins: [0-9]+ outputs, 0 problems, 0 enumeration values unseen$' "$out"
+  want_eq "record outputs >= 20" 1 "$([ "$(last_num "$out" 1)" -ge 20 ] 2>/dev/null && echo 1)"
 }
 
 goal_G_API_SARIF() {
