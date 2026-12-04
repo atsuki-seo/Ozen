@@ -1,0 +1,11 @@
+// args: check
+recipe tofuStew {
+  ingredients {
+    tofu: 300 g
+    carrot: 1 pcs
+  }
+  let cubes = tofu |> cut(dice, 20 mm)
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let cooked = simmer(cubes, 5 min)
+  let both = simmer([cooked, carrots], 10 min)
+}
