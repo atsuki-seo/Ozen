@@ -402,6 +402,7 @@
 {"code":"KIT005","name":"vesselMissing"},
 {"code":"ASM009","name":"notEvaluated"},
 {"code":"ASM010","name":"estimatedDuration"},
-{"code":"EST001","name":"unevenAddition"}
+{"code":"EST001","name":"unevenAddition"},
+{"code":"EST002","name":"liquidOnDryVessel"}
 ]}}
 exit 0

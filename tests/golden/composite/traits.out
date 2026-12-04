@@ -34,6 +34,5 @@ recipe onionSalad
 error TYP006 stateRequired traits.ozen:20:13-20:18 args=["tenderize", "x", "mixed"]: state required
 error TYP006 stateRequired traits.ozen:27:16-27:21 args=["whip", "x", "sugar"]: state required
 error SAF001 undercooked traits.ozen:37:36-37:41 args=["Pork", "raw"]: undercooked
-error TYP014 vesselLiquid traits.ozen:37:36-37:41 args=["mixed", "FlatPlate"]: vessel liquid
-result error errors=4 warnings=0 infos=0
+result error errors=3 warnings=0 infos=0
 exit 1

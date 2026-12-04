@@ -87,3 +87,6 @@ tests/golden/until/schedule-range.out	estimated-duration
 tests/golden/until/simmer-par.out	estimated-duration
 tests/golden/until/time-from-data.out	estimated-duration
 tests/golden/sched/hardness-order-warn.out	uneven-addition
+tests/golden/composite/assembly-traits.out	liquid-by-volume
+tests/golden/composite/traits.out	liquid-by-volume
+tests/golden/vessels/soup-flat-plate.out	liquid-by-volume
