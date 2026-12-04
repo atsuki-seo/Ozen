@@ -1,0 +1,7 @@
+error TYP015 type options-sort-names.ozen:9:10-9:15 args=["Quantity", "Definition"]: type
+error TYP015 type options-sort-names.ozen:10:13-10:17 args=["Quantity", "Bool"]: type
+error TYP015 type options-sort-names.ozen:11:12-11:17 args=["Quantity", "Equipment"]: type
+error TYP015 type options-sort-names.ozen:12:11-12:14 args=["List", "String"]: type
+error TYP015 type options-sort-names.ozen:13:9-13:20 args=["List", "Value"]: type
+result error errors=5 warnings=0 infos=0
+exit 1

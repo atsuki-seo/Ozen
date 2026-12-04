@@ -1,0 +1,4 @@
+info ASM004 unlimitedEquipment options-sort-diner-items.ozen:2:6-2:12: unlimited equipment
+error TYP015 type options-sort-diner-items.ozen:9:22-9:23 args=["Record", "Quantity"]: type
+result error errors=1 warnings=0 infos=1
+exit 1

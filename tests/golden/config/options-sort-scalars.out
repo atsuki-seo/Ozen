@@ -1,0 +1,7 @@
+error TYP015 type options-sort-scalars.ozen:9:10-9:15 args=["Quantity", "String"]: type
+error TYP015 type options-sort-scalars.ozen:10:13-10:17 args=["Quantity", "Value"]: type
+error TYP015 type options-sort-scalars.ozen:11:12-11:18 args=["Quantity", "String"]: type
+error TYP015 type options-sort-scalars.ozen:12:11-12:12 args=["List", "Quantity"]: type
+error TYP015 type options-sort-scalars.ozen:13:9-13:22 args=["List", "String"]: type
+result error errors=5 warnings=0 infos=0
+exit 1

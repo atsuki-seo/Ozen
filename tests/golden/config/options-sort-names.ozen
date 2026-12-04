@@ -1,0 +1,14 @@
+// args: check --options today
+recipe dish {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = rice |> wash
+}
+options today {
+  cooks: Onion
+  servings: true
+  serveAt: Knife
+  diners: "x"
+  deny: unusedValue
+}

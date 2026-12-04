@@ -1,0 +1,6 @@
+info ASM004 unlimitedEquipment options-sort-lists.ozen:2:6-2:12: unlimited equipment
+error TYP015 type options-sort-lists.ozen:9:10-9:13 args=["Quantity", "List"]: type
+error TYP015 type options-sort-lists.ozen:10:12-10:17 args=["Record", "Definition"]: type
+error TYP015 type options-sort-lists.ozen:11:10-11:21 args=["String", "Value"]: type
+result error errors=3 warnings=0 infos=1
+exit 1
