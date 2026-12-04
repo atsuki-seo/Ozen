@@ -1,0 +1,22 @@
+// args: check --entry lunch --options today
+recipe plainRice {
+  ingredients {
+    rice: 150 g
+  }
+  let washed = wash(rice)
+}
+menu lunch(people: 2) {
+  let staple = choose perPerson from { buy Naan 2 pcs, make plainRice }
+  serve main {
+    plate perPerson on FlatPlate { staple }
+  }
+}
+options today {
+  diners: [Diner { picks: [Naan] }, Diner { picks: [riceBall], allergies: [wheat] }]
+}
+recipe riceBall {
+  ingredients {
+    rice: 100 g
+  }
+  let washed = wash(rice)
+}
