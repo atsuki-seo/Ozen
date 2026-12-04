@@ -91,4 +91,4 @@ d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and se
 3f32a240f355154cdde149de6c1110eb621eff82 the control/condition-on-an-unknown-name, kitchen-written-field, untaken-annotation and untaken-default-argument goldens pin boundaries of S1347, S1352 and S1350, which hold before P5-1
 cbd693b267765c3ead51cd049f578e0282b92acb the stages/made-lints-no-entry, make-no-result-value, people/unpicked-checked and config/level-flag-order-allow and -deny goldens pin boundaries of S1355, S1358, S1359 and S1356, which hold before P5-2
 82e3538fdf893eb837be52f8a87f54717fa5ad77 the control/untaken-buy golden pins a boundary of S1350 and S1359, an untaken buy that makes no step, which holds before P5-2
-e74d8c39ddadf456aaa5682c110a291d08db9633 the rtest/lr-diag-text and rtest/lr-dish-label-text tests pin S1360 and S1316, which hold before P6-1: the phrases came with each diagnostic and the plate reads the dish label since P3-5
+e74d8c39ddadf456aaa5682c110a291d08db9633 the rtest/lr-diag-text and rtest/lr-dish-label-text tests pin S1363 and S1316, which hold before P6-1: the phrases came with each diagnostic and the plate reads the dish label since P3-5
