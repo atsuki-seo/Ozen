@@ -1029,7 +1029,7 @@ scripts/goals.sh G-STD-PROVENANCE 2>&1 | grep -oE 'provenance: [0-9]+ values' | 
 scripts/test-stdcheck-takes.sh | tail -n 1
 
 # G-LR-STD-SAME
-scripts/check-std-same.py --before tests/lr/definitions-at-start.json --ozen $OZ
+scripts/check-std-same.py --before tests/lr/definitions-at-start.json --ozen $OZ --composite-axes
 scripts/test-check-std-same.sh | tail -n 1
 
 # G-LR-SAMPLES (exit 0, 0, 0)

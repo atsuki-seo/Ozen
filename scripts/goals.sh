@@ -2215,7 +2215,7 @@ print(sum(1 for i in d if i["kind"] == "ingredient" and i["name"] in ("Tofu", "B
 
 goal_G_LR_STD_SAME() {
   want_eq "std-same" "std-same: 33 actions, 0 differences" \
-    "$(scripts/check-std-same.py --before tests/lr/definitions-at-start.json --ozen $OZ 2>/dev/null | tail -n 1)"
+    "$(scripts/check-std-same.py --before tests/lr/definitions-at-start.json --ozen $OZ --composite-axes 2>/dev/null | tail -n 1)"
   lr_selftest test-check-std-same.sh
 }
 
