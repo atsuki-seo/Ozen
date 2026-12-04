@@ -1,5 +1,3 @@
-tests/golden/actiondef/food-param.out composite-type
-tests/golden/actiondef/out-tuple.out composite-type
 tests/golden/actions/error-in-unused-variant.out input-changed
 tests/golden/actions/no-overload.out input-changed
 tests/golden/actions/requires-auto.out input-changed
