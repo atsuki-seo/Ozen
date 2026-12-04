@@ -1,0 +1,4 @@
+error TYP027 effectLost effect-lost-mixture.ozen:7:7-7:18 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
+error TYP027 effectLost effect-lost-mixture.ozen:15:7-15:8 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
+result error errors=2 warnings=0 infos=0
+exit 1

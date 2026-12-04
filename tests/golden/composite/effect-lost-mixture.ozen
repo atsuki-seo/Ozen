@@ -1,0 +1,16 @@
+// args: check
+recipe friedSalt {
+  ingredients {
+    salt: Salt 2 g
+    oil: Oil 10 ml
+  }
+  fry([salt, oil], 3 min)
+}
+recipe friedSaltBound {
+  ingredients {
+    salt: Salt 2 g
+    oil: Oil 10 ml
+  }
+  let m = combine([salt, oil])
+  fry(m, 3 min)
+}

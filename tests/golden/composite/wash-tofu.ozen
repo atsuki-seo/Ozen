@@ -1,0 +1,13 @@
+// args: check
+recipe washedTofu {
+  ingredients {
+    tofu: Tofu 1 pcs
+  }
+  tofu |> wash
+}
+recipe washedMilk {
+  ingredients {
+    milk: 200 ml
+  }
+  milk |> wash
+}

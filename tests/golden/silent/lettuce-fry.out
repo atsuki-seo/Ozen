@@ -1,0 +1,3 @@
+error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: effect lost
+result error errors=1 warnings=0 infos=0
+exit 1

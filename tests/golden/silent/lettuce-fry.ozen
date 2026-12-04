@@ -1,0 +1,7 @@
+// args: check
+recipe friedLettuce {
+  ingredients {
+    lettuce: Lettuce 100 g
+  }
+  lettuce |> fry(1 min)
+}
