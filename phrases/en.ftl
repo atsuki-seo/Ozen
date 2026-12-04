@@ -334,7 +334,7 @@ diag-duration-unknown = the time of { $arg1 } is not known, so this dish has no 
 diag-position-missing = { $arg1 } has no position in the source; write @source, or @supplied when the source does not have it
 diag-source-missing = { $arg1 } has no source or no declared lines; write @source with the source and @lines on the header
 diag-unknown-position = { $arg1 } line { $arg2 } is outside the { $arg3 } lines that @lines declares
-diag-unknown-annotation = @{ $arg1 } is neither a built-in annotation nor a definition
+diag-unknown-annotation = @{ $arg1 } is neither a built-in annotation nor a property that names one
 diag-uncovered-line = { $arg1 } line { $arg2 } is neither referred to nor declared with @notRecorded
 diag-removed-syntax = { $arg2 ->
     [none] { $arg1 } is no longer part of the language, and nothing replaces it
