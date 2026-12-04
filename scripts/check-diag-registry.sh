@@ -8,7 +8,7 @@ registry="$root/core/src/diag_codes.def"
 names="$root/core/tests/diag-names.txt"
 retired="$root/core/tests/diag-retired.txt"
 outputs="$root/tests/golden"
-categories="SYN NAM TYP LIN SAF KIT SCH MAC PKG ASM REC"
+categories="SYN NAM TYP LIN SAF KIT SCH MAC PKG ASM REC EST"
 while [ $# -gt 0 ]; do
   case "$1" in
     --registry) registry="$2"; shift 2 ;;
