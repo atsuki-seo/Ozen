@@ -1,15 +1,11 @@
 // args: debug ir
-action stew(sliceStew: Food) -> sliceStew<doneness: done> {
-  uses HeatSource<stovetop>, Pot
-  takes heating(sliceStew, simmer, 2) @unattended
-}
 recipe stewTrial {
   ingredients {
     a: Carrot 1 pcs
     b: Carrot 1 pcs
     c: Carrot 1 pcs
   }
-  let sliceStew = stew(cut(a, style: slice, size: 10 mm))
-  let diceStew = stew(cut(b, style: dice, size: 10 mm))
-  let chunkStew = stew(cut(c, style: roughChop, size: 10 mm))
+  let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
+  let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
+  let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
 }

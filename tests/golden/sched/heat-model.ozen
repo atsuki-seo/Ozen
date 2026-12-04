@@ -1,19 +1,9 @@
 // args: debug ir
-action stew(smallStew: Food) -> smallStew<doneness: done> {
-  uses HeatSource<stovetop>, Pot
-  takes heating(smallStew, simmer, 2) @unattended
-}
-action stewWide(smallStew: Food) -> smallStew<doneness: done> {
-  uses HeatSource<stovetop>, Pot
-  takes heating(smallStew, simmer, 1..2) @unattended
-}
 recipe stewTrial {
   ingredients {
     a: Carrot 1 pcs
     b: Carrot 1 pcs
-    c: Carrot 1 pcs
   }
-  let smallStew = stew(cut(a, style: dice, size: 20 mm))
-  let largeStew = stew(cut(b, style: dice, size: 40 mm))
-  let wideStew = stewWide(cut(c, style: dice, size: 40 mm))
+  let smallStew = simmer(cut(a, style: dice, size: 20 mm), until: doneness >= done)
+  let largeStew = simmer(cut(b, style: dice, size: 40 mm), until: doneness >= done)
 }

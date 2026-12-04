@@ -1,14 +1,18 @@
 ir stewTrial
   %1 = in a : Carrot 1 pcs
   %2 = op cut %1 style=slice size=10 mm : Carrot -> Carrot<shape: cut(slice, 10 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op stew %2 : Carrot<shape: cut(slice, 10 mm)> -> Carrot<doneness: done, shape: cut(slice, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s; unattended]
+  %3 = op simmer %2 heat=low until=doneness >= done : Carrot<shape: cut(slice, 10 mm)> -> Carrot<doneness: done, shape: cut(slice, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s]
   %4 = in b : Carrot 1 pcs
   %5 = op cut %4 style=dice size=10 mm : Carrot -> Carrot<shape: cut(dice, 10 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %6 = op stew %5 : Carrot<shape: cut(dice, 10 mm)> -> Carrot<doneness: done, shape: cut(dice, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s; unattended]
+  %6 = op simmer %5 heat=low until=doneness >= done : Carrot<shape: cut(dice, 10 mm)> -> Carrot<doneness: done, shape: cut(dice, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s]
   %7 = in c : Carrot 1 pcs
   %8 = op cut %7 style=roughChop size=10 mm : Carrot -> Carrot<shape: cut(roughChop, 10 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %9 = op stew %8 : Carrot<shape: cut(roughChop, 10 mm)> -> Carrot<doneness: done, shape: cut(roughChop, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 1020..1530 s; unattended]
-warning LIN005 unusedValue heat-thickness-by-cut.ozen:12:7-12:16 args=["sliceStew", "Carrot<doneness: done, shape: cut(slice, 10 mm)>"]: unused value
-warning LIN005 unusedValue heat-thickness-by-cut.ozen:13:7-13:15 args=["diceStew", "Carrot<doneness: done, shape: cut(dice, 10 mm)>"]: unused value
-result ok errors=0 warnings=2 infos=0
+  %9 = op simmer %8 heat=low until=doneness >= done : Carrot<shape: cut(roughChop, 10 mm)> -> Carrot<doneness: done, shape: cut(roughChop, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 540..810 s]
+warning LIN005 unusedValue heat-thickness-by-cut.ozen:8:7-8:16 args=["sliceStew", "Carrot<doneness: done, shape: cut(slice, 10 mm)>"]: unused value
+info ASM010 estimatedDuration heat-thickness-by-cut.ozen:8:19-8:85 args=["simmer", "540..810 s", "heating"]: estimated duration
+warning LIN005 unusedValue heat-thickness-by-cut.ozen:9:7-9:15 args=["diceStew", "Carrot<doneness: done, shape: cut(dice, 10 mm)>"]: unused value
+info ASM010 estimatedDuration heat-thickness-by-cut.ozen:9:18-9:83 args=["simmer", "540..810 s", "heating"]: estimated duration
+info ASM010 estimatedDuration heat-thickness-by-cut.ozen:10:19-10:89 args=["simmer", "540..810 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=2 infos=3
 exit 0

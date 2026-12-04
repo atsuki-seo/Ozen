@@ -9,7 +9,6 @@ recipe splitSorts {
 }
 recipe readSorts {
   let valueOne = volume(5 g)
-  let halfPart = heating(3 min, simmer, 2)
 }
 recipe counts {
   ingredients {

@@ -18,7 +18,7 @@ action steep(x: Food, wait: Time) -> x {
 }
 action stew(x: Food) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
-  takes heating(x, simmer, 2)
+  takes 20..30 min
 }
 action halve(x: Food) -> x {
   steps {
