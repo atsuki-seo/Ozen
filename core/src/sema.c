@@ -3232,25 +3232,89 @@ static bool check_qty(sema *s, ozni_qty v, ozni_index tfile, ozni_index tnode, o
   return true;
 }
 
+static ozni_str word(const char *z) { return (ozni_str){z, (uint32_t)strlen(z)}; }
+
+static const char *written_sort(sema *s, ozni_index file, ozni_index node) {
+  const ozni_node *n = nd(s, file, node);
+  ozni_index df, dn;
+  if (n->kind == OZNI_N_Name && find_from(s, file, n->text, &df, &dn)) {
+    ozni_node_kind k = nd(s, df, dn)->kind;
+    return k == OZNI_N_Kind || k == OZNI_N_Trait || k == OZNI_N_Vessel ? "Equipment" : "Definition";
+  }
+  return n->kind == OZNI_N_Quantity || n->kind == OZNI_N_Number || n->kind == OZNI_N_NumberRange ? "Quantity"
+       : n->kind == OZNI_N_String || n->kind == OZNI_N_MlString                              ? "String"
+       : n->kind == OZNI_N_Bool                                                              ? "Bool"
+       : n->kind == OZNI_N_List                                                              ? "List"
+       : n->kind == OZNI_N_Construct || n->kind == OZNI_N_Record                             ? "Record"
+                                                                                             : "Value";
+}
+
+static bool diag_inside(const sema *s, ozni_index file, const ozni_node *n);
+
+static bool sort_mismatch(sema *s, const char *want, ozni_index vfile, ozni_index vnode) {
+  const ozni_node *n = nd(s, vfile, vnode);
+  if (!(n->kind == OZNI_N_Name && diag_inside(s, vfile, n))) {
+    ozni_str args[2] = {word(want), word(written_sort(s, vfile, vnode))};
+    diag_node(s, OZNI_D_TYP_type, vfile, n, args, 2);
+  }
+  return false;
+}
+
+static bool not_quantity(sema *s, ozni_index vfile, const ozni_node *v) {
+  ozni_index df, dn;
+  if (v->kind == OZNI_N_Name) {
+    return !find_from(s, vfile, v->text, &df, &dn) || nd(s, df, dn)->kind != OZNI_N_Property;
+  }
+  return v->kind == OZNI_N_String || v->kind == OZNI_N_MlString || v->kind == OZNI_N_Bool ||
+         v->kind == OZNI_N_List || v->kind == OZNI_N_Construct || v->kind == OZNI_N_Record;
+}
+
+static bool optional_type(const sema *s, ozni_index tfile, ozni_index tnode) {
+  for (int k = 0; k < 2; k++) {
+    const ozni_node *tn = nd(s, tfile, tnode);
+    if (tn->kind == OZNI_N_OptionalType) {
+      return true;
+    }
+    tnode = tn->kind == OZNI_N_RangedType ? tn->first : tnode;
+  }
+  return false;
+}
+
 static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index tfile, ozni_index tnode,
                         ozni_index name) {
-  const ozni_node *tn = nd(s, tfile, tnode);
-  if (tn->kind == OZNI_N_ListType) {
-    for (ozni_index c = nd(s, vfile, vnode)->first; nd(s, vfile, vnode)->kind == OZNI_N_List && c != 0;
-         c = nd(s, vfile, c)->next) {
-      check_value(s, vfile, c, tfile, tn->first, name);
-    }
+  const ozni_node *tn = nd(s, tfile, tnode), *vn = nd(s, vfile, vnode);
+  if (vn->kind == OZNI_N_Unstated || vn->kind == OZNI_N_Vague) {
     return true;
+  }
+  if (tn->kind == OZNI_N_ListType) {
+    if (vn->kind != OZNI_N_List) {
+      return sort_mismatch(s, "List", vfile, vnode);
+    }
+    bool all = true;
+    for (ozni_index c = vn->first; c != 0; c = nd(s, vfile, c)->next) {
+      all = check_value(s, vfile, c, tfile, tn->first, name) && all;
+    }
+    return all;
   }
   ozni_index range;
   ozni_index base = base_type(s, tfile, tnode, &range);
   const ozni_node *bn = nd(s, tfile, base);
-  if (bn->kind != OZNI_N_TypeRef) {
+  if (bn->kind != OZNI_N_TypeRef || (optional_type(s, tfile, tnode) && vn->kind == OZNI_N_Name &&
+                                      str_is(S(s, vn->text), "none"))) {
     return true;
   }
   ozni_index df, dn;
-  if (nd(s, vfile, vnode)->kind == OZNI_N_Construct && find_from(s, tfile, bn->text, &df, &dn) &&
-      nd(s, df, dn)->kind == OZNI_N_Type) {
+  bool declared = find_from(s, tfile, bn->text, &df, &dn);
+  if (declared && nd(s, df, dn)->kind == OZNI_N_Type && vn->kind != OZNI_N_Construct && vn->kind != OZNI_N_Record) {
+    return sort_mismatch(s, "Record", vfile, vnode);
+  }
+  if (declared && nd(s, df, dn)->kind == OZNI_N_Trait && vn->kind != OZNI_N_Name) {
+    return sort_mismatch(s, "Name", vfile, vnode);
+  }
+  if (dim_index(s, bn->text) >= 0 && not_quantity(s, vfile, vn)) {
+    return sort_mismatch(s, "Quantity", vfile, vnode);
+  }
+  if (vn->kind == OZNI_N_Construct && declared && nd(s, df, dn)->kind == OZNI_N_Type) {
     const ozni_node *rec = nd(s, vfile, vnode);
     if (!defined_anywhere(s, rec->text)) {
       ozni_str arg = S(s, rec->text);
@@ -3276,8 +3340,7 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
     ozni_qty v;
     return !value_qty(s, vfile, vnode, &v) || check_qty(s, v, tfile, tnode, name, vfile, vnode);
   }
-  if (find_from(s, tfile, bn->text, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Enum) {
-    const ozni_node *vn = nd(s, vfile, vnode);
+  if (declared && nd(s, df, dn)->kind == OZNI_N_Enum) {
     bool found = false;
     for (ozni_index c = nd(s, df, dn)->first; vn->kind == OZNI_N_Name && c != 0; c = nd(s, df, c)->next) {
       found = found || (nd(s, df, c)->kind == OZNI_N_Value && nd(s, df, c)->text == vn->text);
@@ -3533,6 +3596,11 @@ static ozni_index diners_list(sema *s, uint32_t *count) {
     return 0;
   }
   for (ozni_index p = nd(s, s->ofile, list)->first; p != 0; p = nd(s, s->ofile, p)->next) {
+    ozni_node_kind k = nd(s, s->ofile, p)->kind;
+    if (k != OZNI_N_Construct && k != OZNI_N_Record) {
+      *count = 0;
+      return 0;
+    }
     ++*count;
   }
   return *count != 0 ? list : 0;
@@ -3782,7 +3850,10 @@ static void options_levels(sema *s) {
   for (uint32_t k = 0; k < 6; k++) {
     ozni_index f = files[k / 3];
     for (ozni_index v = lists[k] != 0 ? nd(s, f, lists[k])->first : 0; v != 0; v = nd(s, f, v)->next) {
-      ozni_str text = nd(s, f, v)->kind == OZNI_N_String ? S(s, nd(s, f, v)->text) : S(s, 0);
+      if (nd(s, f, v)->kind != OZNI_N_String) {
+        continue;
+      }
+      ozni_str text = S(s, nd(s, f, v)->text);
       bool second = false;
       if (k < 3 && listed_twice(s, lists, k, v, &second)) {
         ozni_str args[2] = {S(s, nd(s, s->otfile, s->otnode)->text), text};
@@ -3811,6 +3882,23 @@ static void options_levels(sema *s) {
   s->c->set.nlevels = n;
 }
 
+static bool level_field(sema *s, ozni_index name) {
+  ozni_str field = S(s, name);
+  return str_is(field, "allow") || str_is(field, "warn") || str_is(field, "deny");
+}
+
+static void check_levels(sema *s, ozni_index file, ozni_index list) {
+  if (nd(s, file, list)->kind != OZNI_N_List) {
+    sort_mismatch(s, "List", file, list);
+    return;
+  }
+  for (ozni_index v = nd(s, file, list)->first; v != 0; v = nd(s, file, v)->next) {
+    if (nd(s, file, v)->kind != OZNI_N_String) {
+      sort_mismatch(s, "String", file, v);
+    }
+  }
+}
+
 static void check_options(sema *s, ozni_index file, ozni_index block) {
   ozni_index tf = s->otfile, tn = s->otnode;
   for (ozni_index c = block != 0 ? nd(s, file, block)->first : 0; c != 0; c = nd(s, file, c)->next) {
@@ -3820,8 +3908,10 @@ static void check_options(sema *s, ozni_index file, ozni_index block) {
       ozni_str args[2] = {S(s, nd(s, tf, tn)->text), S(s, cn->text)};
       diag_node(s, OZNI_D_NAM_unknownArgument, file, cn, args, 2);
     }
-    if (cn->kind == OZNI_N_Field && cn->first != 0 && type_field(s, tf, tn, cn->text, &ff, &fn, 0) &&
-        field_type_node(s, ff, fn) != 0) {
+    if (cn->kind == OZNI_N_Field && cn->first != 0 && level_field(s, cn->text)) {
+      check_levels(s, file, cn->first);
+    } else if (cn->kind == OZNI_N_Field && cn->first != 0 && type_field(s, tf, tn, cn->text, &ff, &fn, 0) &&
+               field_type_node(s, ff, fn) != 0) {
       if (!check_value(s, file, cn->first, ff, field_type_node(s, ff, fn), cn->text) &&
           str_is(S(s, cn->text), "servings")) {
         s->options_servings_bad = true;
@@ -5236,8 +5326,6 @@ static sort type_sort(sema *s, ozni_index tfile, ozni_index type, bool dish) {
   return out;
 }
 
-static ozni_str word(const char *z) { return (ozni_str){z, (uint32_t)strlen(z)}; }
-
 static ozni_str sort_word(sema *s, sort want) {
   return want.kind == SORT_FOOD ? word(LANG(Food)) : want.kind == SORT_QTY ? word("Quantity")
        : want.kind == SORT_ENUM ? S(s, nd(s, want.efile, want.enode)->text)
@@ -5300,8 +5388,6 @@ static void refuse(const sema *s, const value *v) {
     mention(v);
   }
 }
-
-static bool diag_inside(const sema *s, ozni_index file, const ozni_node *n);
 
 static void sort_error(sema *s, sort want, ozni_index file, ozni_index node, const char *found) {
   const ozni_node *n = nd(s, file, node);
