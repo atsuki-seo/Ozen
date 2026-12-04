@@ -488,8 +488,8 @@ goal_G_CORE_DIAG_REGISTRY() {
 }
 
 goal_G_CORE_DIAG_APPEND() {
-  want_eq "deleted registry lines" 0 "$(git log --format= -p "$R" -- core/src/diag_codes.def | grep -E '^-[^-]' | wc -l)"
-  want_ge1 "registry commits" "$(git rev-list --count "$R" -- core/src/diag_codes.def)"
+  want_eq "deleted registry lines" 0 "$(git log --format= -p HEAD -- core/src/diag_codes.def | grep -E '^-[^-]' | wc -l)"
+  want_ge1 "registry commits" "$(git rev-list --count HEAD -- core/src/diag_codes.def)"
 }
 
 goal_G_CORE_STD_EMBED() {

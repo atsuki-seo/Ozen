@@ -1806,8 +1806,8 @@ git grep -cF 'static_assert(sizeof(ozni_index) == 4' -- core/src/arena.h        
 build/core-gcc-debug-san/ozen_oom_test tests/golden/*/*.ozen
 # G-CORE-DIAG-REGISTRY, APPEND
 proto/scripts/check-diag-registry.sh --registry core/src/diag_codes.def --names core/tests/diag-names.txt --outputs tests/golden
-git log --format= -p "$R" -- core/src/diag_codes.def | grep -E '^-[^-]' | wc -l  # → 0
-git rev-list --count "$R" -- core/src/diag_codes.def                              # → 1 or more
+git log --format= -p HEAD -- core/src/diag_codes.def | grep -E '^-[^-]' | wc -l  # → 0
+git rev-list --count HEAD -- core/src/diag_codes.def                              # → 1 or more
 # G-CORE-STD-EMBED
 cmp <(build/core-gcc-release/ozen debug embedded-std) <(scripts/concat-std.sh stdlib)                # → exit code 0
 # G-CORE-PROPS
@@ -3726,6 +3726,7 @@ Others:
   - Standing goals are the tests of the product and the rules of the repository. The lasting rules of finished plans moved into them: `G-DOCS-STRUCTURE`, `G-DOCS-LINKS`, `G-DOCS-ENGLISH`, `G-DOCS-EMPTY-PARENS`, `G-REPO-NO-THIRD-PARTY`, `G-REPO-AGENT-SETTINGS`, `G-REPO-SETUP`, `G-REPO-WORKFLOWS`, `G-STD-PREHEAT`, `G-SAMPLE-UNUSED` and `G-CORE-LIMIT-PAIRS`.
   - Plan goals belong to a plan in progress. When the plan ends, its §9 records the result, its lasting rules move to lint or standing goals, and the rest are removed. `04d6702` removed the 87 goals of finished plans that `plans/ozen-language-restructure.md` does not name; each of those plans lists them in its §9. The goals of finished plans that it names stay until it ends.
   - Every CI job runs when a plan's end tag (`*-end`) or a release tag (`v*`) is pushed; a phase gate inside a plan still starts them by hand.
+  - `G-CORE-DIAG-APPEND` reads the whole history of `core/src/diag_codes.def` instead of `plan-start..HEAD`: the tag `plan-start` is not on `origin`, so the lint step of the linux CI job failed with `bad revision`. The file has no commit before `plan-start`, so the result is the same (0 deleted lines, 43 commits).
 
 ## 10. Risks
 
