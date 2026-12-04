@@ -44,41 +44,26 @@ expect license-good "$r" G-REPO-LICENSE-TEXT "goal G-REPO-LICENSE-TEXT: pass (5 
 r=$(new_repo); licenses "$r"; printf 'Copyright (c) <year> <copyright holders>\n' >> "$r/LICENSE-MIT"
 expect license-placeholder "$r" G-REPO-LICENSE-TEXT "goal G-REPO-LICENSE-TEXT: FAIL (1 of 5 checks)" 1
 
-coverage_plan() {
-  cat > "$1/plans/ozen-roadmap.md" <<EOF
-## 4. spec
-- **S1** one
-- **S2** two
-## 5. goals
-### 5.3 coverage
-| S 項目 | 観点 |
-| --- | --- |
-| S1 | 正常系 |
-$2
-## 6. phases
-## 8. handoff
-- item — Reason a command cannot decide: none
-$3
-## 9. records
-EOF
+claude_md() {
+  printf '%s\n' "$2" > "$1/CLAUDE.md"
 }
 
-r=$(new_repo); coverage_plan "$r" '| S2 | 正常系 |' ''
-expect coverage-good "$r" G-PLAN-COVERAGE "goal G-PLAN-COVERAGE: pass (2 checks)" 0
+r=$(new_repo); claude_md "$r" 'Documents under docs/ are written in English, not Japanese.'
+expect claudemd-good "$r" G-REPO-CLAUDEMD "goal G-REPO-CLAUDEMD: pass (2 checks)" 0
 
-r=$(new_repo); coverage_plan "$r" '' ''
-expect coverage-missing-row "$r" G-PLAN-COVERAGE "goal G-PLAN-COVERAGE: FAIL (1 of 2 checks)" 1
+r=$(new_repo); claude_md "$r" 'Documents are written in English, not Japanese.'
+expect claudemd-no-docs-rule "$r" G-REPO-CLAUDEMD "goal G-REPO-CLAUDEMD: FAIL (1 of 2 checks)" 1
 
-r=$(new_repo); coverage_plan "$r" '| S2 | 正常系 |' '- item without a reason'
-expect coverage-handoff-reason "$r" G-PLAN-COVERAGE "goal G-PLAN-COVERAGE: FAIL (1 of 2 checks)" 1
+r=$(new_repo)
+expect claudemd-missing "$r" G-REPO-CLAUDEMD "goal G-REPO-CLAUDEMD: FAIL (2 of 2 checks)" 1
 
-r=$(new_repo); coverage_plan "$r" '| S2 | 正常系 |' ''
+r=$(new_repo); claude_md "$r" 'Documents under docs/ are written in English, not Japanese.'
 cases=$((cases + 1))
 set +e
-got=$("$goals" --root "$r" --summary G-REPO-LICENSE-TEXT G-PLAN-COVERAGE 2>&1)
+got=$("$goals" --root "$r" --summary G-REPO-LICENSE-TEXT G-REPO-CLAUDEMD 2>&1)
 got_status=$?
 set -e
-if [ "$got" != "$(printf 'G-REPO-LICENSE-TEXT fail\nG-PLAN-COVERAGE pass')" ] || [ "$got_status" -ne 1 ]; then
+if [ "$got" != "$(printf 'G-REPO-LICENSE-TEXT fail\nG-REPO-CLAUDEMD pass')" ] || [ "$got_status" -ne 1 ]; then
   echo "FAIL summary: got '$got' (status $got_status)" >&2
   failed=$((failed + 1))
 fi
@@ -284,8 +269,8 @@ printf 'G-REPO-LICENSE-TEXT\n' > "$r/scripts/lint.txt"
 PATH="$(mktemp -d):$PATH" lint_expect lint-runs-locally "$r" "G-REPO-LICENSE-TEXT pass " 0
 
 cases=$((cases + 1))
-if ! "$goals" --list | grep -qx 'G-PLAN-COVERAGE'; then
-  echo "FAIL list: G-PLAN-COVERAGE not listed" >&2
+if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
+  echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2
   failed=$((failed + 1))
 fi
 

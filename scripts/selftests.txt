@@ -40,28 +40,19 @@ tools/htmlcheck/htmlcheck.py scripts/test-htmlcheck.sh
 tools/htmlcheck/selfcontained.py scripts/test-htmlcheck.sh
 renderers/tools/browser-test.sh @wasm scripts/test-browser-test.sh
 scripts/check-test-names.py scripts/test-check-test-names.sh
-scripts/check-rewrite-equivalence.py scripts/test-check-rewrite-equivalence.sh
 scripts/check-limit-pairs.py scripts/test-check-limit-pairs.sh
 scripts/check-std-preheat.py scripts/test-check-std-preheat.sh
 scripts/check-site-examples.py scripts/test-check-site-examples.sh
 scripts/rulesync.sh scripts/test-rulesync.sh
 scripts/setup.sh scripts/test-setup.sh
 tools/refgen/refgen.py scripts/test-refgen.sh
-scripts/check-translation.py scripts/test-check-translation.sh
 scripts/bump-version.sh @gate scripts/test-bump-version.sh
 scripts/make-release.sh @wasm scripts/test-make-release.sh
 scripts/check-release-tag.sh scripts/test-check-release-tag.sh
-scripts/check-record-annotations.sh scripts/test-check-record-annotations.sh
 scripts/check-record-origins.py scripts/test-check-record-origins.sh
-scripts/check-golden-accounted.py scripts/test-check-golden-accounted.sh
-scripts/check-sample-schedules.py scripts/test-check-sample-schedules.sh
-scripts/check-std-same.py scripts/test-check-std-same.sh
-scripts/plan-tables.py scripts/test-plan-tables.sh
-scripts/check-removed.sh scripts/test-check-removed.sh
 scripts/check-lang-items.py scripts/test-check-lang-items.sh
 scripts/check-annotations.sh scripts/test-check-annotations.sh
 scripts/check-ir-invariant.py scripts/test-check-ir-invariant.sh
-scripts/check-silent-cases.py scripts/test-check-silent-cases.sh
 scripts/check-format-same.py scripts/test-check-format-same.sh
 .githooks/pre-commit scripts/test-pre-commit.sh
 .githooks/pre-push scripts/test-pre-push.sh

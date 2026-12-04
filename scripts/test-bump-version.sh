@@ -41,7 +41,7 @@ git -C "$wt" -c user.name=t -c user.email=146819854+atsuki-seo@users.noreply.git
   commit -q -am "bump to 0.9.9"
 
 (cd "$wt" && scripts/build-core.sh > /dev/null 2>&1)
-for g in G-CORE-GOLDEN G-CLI-TESTS G-REPO-VERSION G-RD-VERSION G-QC-VERSION G-FB-VERSION G-RD-DOC-EXAMPLES; do
+for g in G-CORE-GOLDEN G-CLI-TESTS G-REPO-VERSION G-DOCS-EXAMPLES; do
   check "bumped $g" "'$wt/scripts/goals.sh' --root '$wt' $g > /dev/null 2>&1"
 done
 
