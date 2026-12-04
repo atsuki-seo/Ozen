@@ -84,3 +84,4 @@ d951f628ddbb3587df4b3e8d9a2e39ba6ead394e the config/options-recipe-people and se
 838662795c8fea4d67727f088edaa2041664c114 the config/severity-flag-json golden pins S1329 on the JSON path, added after P4-1 when a mutation check found it unpinned
 49cb855cc0dc37111d977f5cfd68029a815d3582 the people/plate-count, allergy-choice, plate-default-vessel and silent/vessels-with-diners goldens pin S1342, the choice side of S1343 and the boundary of S1346, which hold since P4-1
 5ce7b3b3737d9eae21ff9caae3d569a3cb7752cd the people/diners-empty golden pins the boundary of S1334 for an empty list, which holds before P4-2
+90ef7ef3f9237d89c841c8ef7834ae79ad3b0533 the people/allergy-unmatched golden pins the diners of S1337 against S1343, added after P4-2 when a mutation check found it unpinned
