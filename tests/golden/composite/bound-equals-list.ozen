@@ -1,0 +1,73 @@
+// args: debug steps
+action rinsePeeled(x: Food<shape: peeled>) -> x {
+  uses hands
+  takes 1 min
+}
+action holdWarm(x: Food<doneness >= par>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe notEqualList {
+  ingredients {
+    egg: 1 pcs
+    water: 100 ml
+  }
+  let boiled = boil(egg, 10 min)
+  mix([boiled, water])
+}
+recipe notEqualBound {
+  ingredients {
+    egg: 1 pcs
+    water: 100 ml
+  }
+  let boiled = boil(egg, 10 min)
+  let m = combine([boiled, water])
+  mix(m)
+}
+recipe equalList {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  rinsePeeled([peel(onion), peel(carrot)])
+}
+recipe equalBound {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let m = combine([peel(onion), peel(carrot)])
+  rinsePeeled(m)
+}
+recipe hasList {
+  ingredients {
+    cucumber: 1 pcs
+    wakame: Wakame 10 g
+  }
+  drain([wash(cucumber), soak(wakame, 10 min)])
+}
+recipe hasBound {
+  ingredients {
+    cucumber: 1 pcs
+    wakame: Wakame 10 g
+  }
+  let m = combine([wash(cucumber), soak(wakame, 10 min)])
+  drain(m)
+}
+recipe orderedList {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let boiled = boil(carrot, 10 min)
+  holdWarm([boiled, sugar])
+}
+recipe orderedBound {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let boiled = boil(carrot, 10 min)
+  let m = combine([boiled, sugar])
+  holdWarm(m)
+}

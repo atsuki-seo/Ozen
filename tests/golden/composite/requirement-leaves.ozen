@@ -1,0 +1,25 @@
+// args: check
+recipe allWashed {
+  ingredients {
+    lettuce: Lettuce 100 g
+    tomato: 1 pcs
+  }
+  let tossed = toss([wash(lettuce), wash(tomato)])
+  drain(tossed)
+}
+recipe washedAndSoaked {
+  ingredients {
+    cucumber: 1 pcs
+    wakame: Wakame 10 g
+  }
+  let tossed = toss([wash(cucumber), soak(wakame, 10 min)])
+  drain(tossed)
+}
+recipe oneUnwashed {
+  ingredients {
+    lettuce: Lettuce 100 g
+    tomato: 1 pcs
+  }
+  let tossed = toss([wash(lettuce), tomato])
+  drain(tossed)
+}

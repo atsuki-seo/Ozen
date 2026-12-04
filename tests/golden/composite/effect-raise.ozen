@@ -1,0 +1,26 @@
+// args: debug steps
+recipe untilPar {
+  ingredients {
+    carrot: 1 pcs
+    onion: 1 pcs
+  }
+  let boiled = boil(carrot, 10 min)
+  simmer([boiled, onion], 5 min, until: doneness >= par)
+}
+recipe parboiled {
+  ingredients {
+    carrot: 1 pcs
+    onion: 1 pcs
+  }
+  let boiled = boil(carrot, 10 min)
+  parboil([boiled, onion], 3 min)
+}
+recipe friedAgain {
+  ingredients {
+    pork: 200 g
+    oil: Oil 500 ml
+    cabbage: Cabbage 100 g
+  }
+  let golden = deepFry(pork, oil, 5 min)
+  fry([golden, cabbage], 2 min)
+}

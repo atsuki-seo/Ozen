@@ -1,0 +1,39 @@
+recipe twoMeats
+  pork : Pork 100 g
+  beef : Beef 100 g
+  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 100 g
+  %2 = fry(beef, 300 s) : Beef<doneness: done, browning: light> 100 g
+  %3 = combine([%1, %2]) : Mixture<contains Pork<doneness: done, browning: light>, contains Beef<doneness: done, browning: light>> 200 g with Hazard
+  %4 = tenderize(%3) : Mixture<contains Pork<doneness: done, browning: light>, contains Beef<doneness: done, browning: light>> 200 g with Hazard
+recipe meatAndOnion
+  pork : Pork 100 g
+  onion : Onion 1 pcs
+  %1 = fry(pork, 300 s) : Pork<doneness: done, browning: light> 100 g
+  %2 = combine([%1, onion]) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion> 250..350 g with Hazard
+  %3 = tenderize(%2) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion> 250..350 g with Hazard
+recipe sweetCream
+  cream : Cream 200 ml
+  sugar : Sugar 20 g
+  %1 = combine([cream, sugar]) : Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk)
+  %2 = whip(%1) : WhippedCream 230 g
+recipe porkInMilk
+  pork : Pork 100 g
+  milk : Milk 100 ml
+  cabbage : Cabbage 100 g
+  %1 = combine([pork, milk, cabbage]) : Mixture<contains Pork, contains Milk, contains Cabbage> 302.7..303.5 g with Allergen(milk), Hazard
+  serve main
+    plate perPerson on FlatPlate { %1 }
+recipe rawSalad
+  lettuce : Lettuce 100 g
+  tomato : Tomato 1 pcs
+  %1 = combine([lettuce, tomato]) : Mixture<contains Lettuce, contains Tomato> 250..300 g with RawEdible
+recipe onionSalad
+  lettuce : Lettuce 100 g
+  onion : Onion 1 pcs
+  %1 = combine([lettuce, onion]) : Mixture<contains Lettuce, contains Onion> 250..350 g
+error TYP006 stateRequired traits.ozen:20:13-20:14 args=["tenderize", "x", "m"]: state required
+error TYP006 stateRequired traits.ozen:27:16-27:21 args=["whip", "x", "sugar"]: state required
+error SAF001 undercooked traits.ozen:37:36-37:37 args=["Pork", "raw"]: undercooked
+error TYP014 vesselLiquid traits.ozen:37:36-37:37 args=["m", "FlatPlate"]: vessel liquid
+result error errors=4 warnings=0 infos=0
+exit 1

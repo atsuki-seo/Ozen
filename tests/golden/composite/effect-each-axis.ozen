@@ -1,0 +1,31 @@
+// args: debug steps
+recipe browned {
+  ingredients {
+    pork: 200 g
+    cabbage: Cabbage 100 g
+    salt: Salt 2 g
+  }
+  fry([pork, cabbage, salt], 3 min)
+}
+recipe shaped {
+  ingredients {
+    carrot: 1 pcs
+    cabbage: Cabbage 100 g
+  }
+  cut([carrot, cabbage], dice, 5 mm)
+}
+recipe smoothie {
+  ingredients {
+    strawberry: 100 g
+    milk: 200 ml
+  }
+  blend([strawberry, milk])
+}
+recipe prepped {
+  ingredients {
+    rice: 300 g
+    cabbage: Cabbage 100 g
+    salt: Salt 2 g
+  }
+  soak(wash([rice, cabbage, salt]), 20 min)
+}

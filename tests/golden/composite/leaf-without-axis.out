@@ -1,0 +1,5 @@
+error TYP006 stateRequired leaf-without-axis.ozen:24:11-24:12 args=["keepHot", "x", "m"]: state required
+error TYP006 stateRequired leaf-without-axis.ozen:32:12-32:13 args=["holdWarm", "x", "m"]: state required
+error TYP006 stateRequired leaf-without-axis.ozen:40:9-40:10 args=["drain", "x", "m"]: state required
+result error errors=3 warnings=0 infos=0
+exit 1

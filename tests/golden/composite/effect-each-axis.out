@@ -1,0 +1,25 @@
+recipe browned
+  pork : Pork 200 g
+  cabbage : Cabbage 100 g
+  salt : Salt 2 g
+  %1 = combine([pork, cabbage, salt]) : Mixture<contains Pork, contains Cabbage, contains Salt> 302 g with Hazard
+  %2 = fry(%1, 180 s) : Mixture<contains Pork<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>, contains Salt> 302 g with Hazard
+recipe shaped
+  carrot : Carrot 1 pcs
+  cabbage : Cabbage 100 g
+  %1 = combine([carrot, cabbage]) : Mixture<contains Carrot, contains Cabbage> 250..300 g
+  %2 = cut(%1, dice, 5 mm) : Mixture<contains Carrot<shape: cut(dice, 5 mm)>, contains Cabbage<shape: cut(dice, 5 mm)>> 250..300 g
+recipe smoothie
+  strawberry : Strawberry 100 g
+  milk : Milk 200 ml
+  %1 = combine([strawberry, milk]) : Mixture<contains Strawberry, contains Milk> 305.4..307 g with Allergen(milk), RawEdible
+  %2 = blend(%1) : Mixture<contains Strawberry<shape: pureed>, contains Milk> 305.4..307 g with Allergen(milk), RawEdible
+recipe prepped
+  rice : Rice 300 g
+  cabbage : Cabbage 100 g
+  salt : Salt 2 g
+  %1 = combine([rice, cabbage, salt]) : Mixture<contains Rice, contains Cabbage, contains Salt> 402 g
+  %2 = wash(%1) : Mixture<contains Rice<prep has washed>, contains Cabbage<prep has washed>, contains Salt> 402 g
+  %3 = soak(%2, 1200 s) : Mixture<contains Rice<prep has washed, prep has soaked(1200 s)>, contains Cabbage<prep has washed, prep has soaked(1200 s)>, contains Salt> 402 g
+result ok errors=0 warnings=0 infos=0
+exit 0

@@ -1,0 +1,25 @@
+recipe onionSoup
+  onion : Onion 1 pcs
+  water : Water 400 ml
+  %1 = peel(onion) : Onion<shape: peeled> 1 pcs
+  %2 = cut(%1, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
+  %3 = combine([%2, water]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 548.26..649.988 g
+  %4 = simmer(%3, 600 s) : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>> 548.26..649.988 g
+recipe threeOnions
+  onion : Onion 3 pcs
+  water : Water 400 ml
+  sugar : Sugar 10 g
+  %1 = split(onion, 1 pcs) : (Onion 1 pcs, Onion 2 pcs)
+  %2 = split(%1.2, 1 pcs) : (Onion 1 pcs, Onion 1 pcs)
+  %3 = peel(%1.1) : Onion<shape: peeled> 1 pcs
+  %4 = cut(%3, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
+  %5 = peel(%2.1) : Onion<shape: peeled> 1 pcs
+  %6 = cut(%5, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
+  %7 = peel(%2.2) : Onion<shape: peeled> 1 pcs
+  %8 = cut(%7, style: dice) : Onion<shape: cut(dice, 3 mm)> 1 pcs
+  %9 = combine([%4, %6, water]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
+  %10 = mix(%9) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
+  %11 = combine([%10, %8, sugar]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water, contains Onion<shape: cut(dice, 3 mm)>, contains Sugar> 858.26..1159.988 g
+  %12 = simmer(%11, 600 s) : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(dice, 3 mm)>, contains Sugar> 858.26..1159.988 g
+result ok errors=0 warnings=0 infos=0
+exit 0

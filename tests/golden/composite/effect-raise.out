@@ -1,0 +1,21 @@
+recipe untilPar
+  carrot : Carrot 1 pcs
+  onion : Onion 1 pcs
+  %1 = boil(carrot, 600 s) : Carrot<doneness: done> 1 pcs
+  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g
+  %3 = simmer(%2, 300 s, until: doneness >= par) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g
+recipe parboiled
+  carrot : Carrot 1 pcs
+  onion : Onion 1 pcs
+  %1 = boil(carrot, 600 s) : Carrot<doneness: done> 1 pcs
+  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g
+  %3 = parboil(%2, 180 s) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g
+recipe friedAgain
+  pork : Pork 200 g
+  oil : Oil 500 ml
+  cabbage : Cabbage 100 g
+  %1 = deepFry(pork, oil, 300 s) : Pork<doneness: done, browning: golden> 200 g
+  %2 = combine([%1, cabbage]) : Mixture<contains Pork<doneness: done, browning: golden>, contains Cabbage> 300 g with Hazard
+  %3 = fry(%2, 120 s) : Mixture<contains Pork<doneness: done, browning: golden>, contains Cabbage<doneness: done, browning: light>> 300 g with Hazard
+result ok errors=0 warnings=0 infos=0
+exit 0

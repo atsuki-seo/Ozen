@@ -1,0 +1,8 @@
+// args: check
+recipe friedEgg {
+  ingredients {
+    egg: 1 pcs
+    oil: Oil 10 ml
+  }
+  fry(combine([egg, oil]), 3 min)
+}

@@ -1,0 +1,53 @@
+// args: debug steps
+action tenderize(x: Food<Meat>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe twoMeats {
+  ingredients {
+    pork: 100 g
+    beef: Beef 100 g
+  }
+  let m = combine([fry(pork, 5 min), fry(beef, 5 min)])
+  tenderize(m)
+}
+recipe meatAndOnion {
+  ingredients {
+    pork: 100 g
+    onion: 1 pcs
+  }
+  let m = combine([fry(pork, 5 min), onion])
+  tenderize(m)
+}
+recipe sweetCream {
+  ingredients {
+    cream: 200 ml
+    sugar: 20 g
+  }
+  whip([cream, sugar])
+}
+recipe porkInMilk {
+  ingredients {
+    pork: 100 g
+    milk: 100 ml
+    cabbage: Cabbage 100 g
+  }
+  let m = combine([pork, milk, cabbage])
+  serve main {
+    plate perPerson on FlatPlate { m }
+  }
+}
+recipe rawSalad {
+  ingredients {
+    lettuce: Lettuce 100 g
+    tomato: 1 pcs
+  }
+  combine([lettuce, tomato])
+}
+recipe onionSalad {
+  ingredients {
+    lettuce: Lettuce 100 g
+    onion: 1 pcs
+  }
+  combine([lettuce, onion])
+}

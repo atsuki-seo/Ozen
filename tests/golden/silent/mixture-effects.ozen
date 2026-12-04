@@ -1,0 +1,8 @@
+// args: debug steps
+recipe vegetablePaste {
+  ingredients {
+    onion: 1 pcs
+    cabbage: Cabbage 100 g
+  }
+  [onion, cabbage] |> fry(3 min) |> blend
+}

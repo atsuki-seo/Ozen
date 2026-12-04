@@ -1,0 +1,41 @@
+// args: check
+action keepHot(x: Food<doneness: done>) -> x {
+  uses hands
+  takes 1 min
+}
+action holdWarm(x: Food<doneness >= par>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe notEqual {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let m = combine([boil(wash(carrot), 10 min), sugar])
+  mix(m)
+}
+recipe equal {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let m = combine([boil(wash(carrot), 10 min), sugar])
+  keepHot(m)
+}
+recipe ordered {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let m = combine([boil(wash(carrot), 10 min), sugar])
+  holdWarm(m)
+}
+recipe has {
+  ingredients {
+    carrot: 1 pcs
+    sugar: 10 g
+  }
+  let m = combine([boil(wash(carrot), 10 min), sugar])
+  drain(m)
+}
