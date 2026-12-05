@@ -283,8 +283,7 @@ goal_G_DOCS_LINKS() {
 }
 
 goal_G_DOCS_ENGLISH() {
-  want_eq "Japanese lines" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' $DOCS | wc -l)"
-  want_eq "Japanese lines in reference/" 0 "$(LC_ALL=C.UTF-8 grep -shP '[\p{Han}\p{Hiragana}\p{Katakana}]' reference/*.md | wc -l)"
+  want_re "english" '^english: [1-9][0-9]* files, [0-9]+ allowed, 0 findings$' "$(scripts/check-english.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_DOCS_EMPTY_PARENS() {
