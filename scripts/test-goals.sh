@@ -519,6 +519,9 @@ env_expect separate-listed-twice "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-EST
 r=$(new_repo); separate "$r"; sed -i 's/\tB\t/\tA\t/' "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-no-plan "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
+r=$(new_repo); separate "$r"; sed -i 's/\tB\t.*/\tB\t/' "$r/scripts/estimates-separate-exceptions.txt"
+env_expect separate-no-reason "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
 r=$(new_repo); separate "$r"; printf 'core/src/sema.c\tint x;\tB\n' >> "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-three-fields "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
