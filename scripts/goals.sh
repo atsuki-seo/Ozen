@@ -533,6 +533,7 @@ goal_G_REPO_VERSION() {
   want_eq "ozen --version" "ozen $v" "$(build/core-gcc-release/ozen --version 2>&1)"
   want_ge1 "stdlib version" "$(grep -cE "^ *version: *\"$v\"" stdlib/package.ozen)"
   want_eq "literal ozenVersion in golden outputs" 0 "$(grep -rlE '"ozenVersion":"[0-9]' tests/golden | wc -l)"
+  want_eq "literal SARIF tool version in golden outputs" 0 "$(grep -rlE '"name":"ozen","version":"[0-9]' tests/golden | wc -l)"
   want_eq "SARIF placeholder" 1 "$(grep -c '{{STD_VERSION}}' tests/golden/api/sarif-mapping.out)"
 }
 
