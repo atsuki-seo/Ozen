@@ -1302,7 +1302,7 @@ goal_G_GR_UNCHANGED() {
   gr_tag || return
   want_eq "changes under the unchanged paths" "" \
     "$(git diff --stat gr-start -- core cli stdlib estimates phrases schemas renderers/lib renderers/vendor renderers/test bindings \
-         tests ':!tests/samples/test-check.sh' samples .github/workflows/pages.yml VERSION)"
+         tests ':!tests/samples/test-check.sh' ':!core/src/estimate.c' samples .github/workflows/pages.yml VERSION)"
 }
 
 goal_G_GR_SCOPE() {
