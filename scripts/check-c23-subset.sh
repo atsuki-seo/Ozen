@@ -55,13 +55,16 @@ done
 
 banned='#[[:space:]]*embed|_BitInt|<stdckdint\.h>|<stdbit\.h>|\bckd_(add|sub|mul)\b|\bstdc_[a-z_]+\b|\b(memset_explicit|memalignment|strdup|strndup|strfrom[dfl]|free_sized|free_aligned_sized|timegm|gmtime_r|localtime_r)\b|"[^"]*%[-+ #0-9.]*b[^"]*"'
 uses=0
+sources=0
 for d in "${dirs[@]}"; do
   [ -d "$d" ] || continue
+  sources=$((sources + $(find "$d" -type f \( -name '*.c' -o -name '*.h' \) | wc -l)))
   while IFS= read -r hit; do
     echo "banned: $hit" >&2
     uses=$((uses + 1))
   done < <(grep -rnE --include='*.c' --include='*.h' "$banned" "$d")
 done
 
+[ "$sources" -gt 0 ] || echo "no .c or .h file in ${dirs[*]}" >&2
 echo "c23: $ok allowed probes ok on $ntool toolchains, $uses banned uses"
-[ "$ok" -eq "$nprobes" ] && [ "$nprobes" -ge 1 ] && [ "$uses" -eq 0 ]
+[ "$ok" -eq "$nprobes" ] && [ "$nprobes" -ge 1 ] && [ "$uses" -eq 0 ] && [ "$sources" -gt 0 ]
