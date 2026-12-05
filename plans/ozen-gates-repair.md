@@ -1218,6 +1218,10 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-goals.sh — S1593, accept any plan: `separate-no-plan` failed; accept an empty reason: `separate-no-reason` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1594, skip the `stdlib/` check: `separate-stdlib` failed (and the other `separate-*` cases, whose check count drops to 1). Restored: pass
 - Mutation check: sh/test-goals.sh — S1595, go back to `grep -w`: `structure-job-common-word` and `structure-job-without-class` failed; drop the class: `structure-job-without-class` failed. Restored: pass
+- P1-8 (2026-12-06): `scripts/test-pre-commit.sh` committed in `55c333c` and failing there (`9 cases, 3 failed`: `staged-violation`, `working-tree-violation`, `commit-path`), before the hook (`720ff1a`); `scripts/test-pre-push.sh` in `839aaaf` (`4 cases, 1 failed`: `third-party-push`) before `95b6f6a`. With the hooks: `pre-commit: 9 cases, 0 failed`, `pre-push: 4 cases, 0 failed`. The hook runs the lint goals with the `scripts/goals.sh` of the index copy. Three runs of `.githooks/pre-commit` after `95b6f6a`: 4302, 4093 and 4099 ms; median 4099 ms, within `LINT_BUDGET_MS=7500` (`G-GR-LINT-TIME` passes).
+- Mutation check: sh/test-pre-commit.sh — S1575, lint the working tree (the hook before `720ff1a`): `staged-violation`, `working-tree-violation` and `commit-path` failed; read `.git/index` whatever `GIT_INDEX_FILE` says: `commit-path` failed. Restored: pass
+- Mutation check: sh/test-pre-commit.sh — S1576, drop the removal of the temporary folder: `temporary-files` and `index-unchanged` failed. Restored: pass
+- Mutation check: sh/test-pre-push.sh — S1577, run `G-REPO-NOREPLY` alone (the hook before `95b6f6a`): `third-party-push` failed. Restored: pass
 
 ---
 
