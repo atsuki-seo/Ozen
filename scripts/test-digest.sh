@@ -53,6 +53,15 @@ printf 'k\n' > "$work/t/curry/kitchen.ozen"
 printf 'check --kitchen home\n' > "$work/t/curry/args"
 check sample-folder-one-entry '[ "$("$here/golden-entries.sh" "$work/t")" = "$work/t/curry" ]'
 check sample-args-used '[ "$(d "$work/a" "$work/t")" = "$(printf "%s\ncheck --kitchen home in curry\nexit 0\n" "$work/t/curry" | sha256sum | cut -d" " -f1)" ]'
+mkdir -p "$work/m" "$work/n/proj"
+printf '// args: check --estimates on\n// args: check --estimates off\nx\n' > "$work/m/three.ozen"
+check every-args-line '[ "$(d "$work/a" "$work/m")" = "$(printf "%s\ncheck --estimates on three.ozen in m\nexit 0\ncheck --estimates off three.ozen in m\nexit 0\n" "$work/m/three.ozen" | sha256sum | cut -d" " -f1)" ]'
+printf 'm\n' > "$work/n/proj/main.ozen"
+: > "$work/n/proj/expected.out"
+printf 'check --estimates on\ncheck --estimates off\n' > "$work/n/proj/args"
+check every-args-file-line '[ "$(d "$work/a" "$work/n")" = "$(printf "%s\ncheck --estimates on in proj\nexit 0\ncheck --estimates off in proj\nexit 0\n" "$work/n/proj" | sha256sum | cut -d" " -f1)" ]'
+"$here/run-golden.sh" "$work/a" "$work/m" --keep "$work/kept-m" >/dev/null 2>&1 || true
+check reuse-every-args-line '[ "$(d "$work/a" "$work/m")" = "$(d "$work/b" "$work/m" --reuse "$work/kept-m")" ]'
 
 echo "test-digest: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
