@@ -356,7 +356,7 @@ r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"; cp "$here/check-pure.sh" "$r
 env_expect pure-without-libraries "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 "" X=1
 
 r=$(new_repo); mkdir -p "$r/tests/golden/a/deep"; echo 'x' > "$r/tests/golden/a/one.ozen"; echo 'x' > "$r/tests/golden/a/deep/two.ozen"
-fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *deep/two.ozen*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
 env_expect oom-every-depth "$r" G-CORE-OOM "goal G-CORE-OOM: pass (3 checks)" 0 "" X=1
 
 no_node=$(path_without node)
