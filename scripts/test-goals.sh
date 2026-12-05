@@ -268,6 +268,106 @@ r=$(ci_repo); mkdir -p "$r/scripts"
 printf 'G-REPO-LICENSE-TEXT\n' > "$r/scripts/lint.txt"
 PATH="$(mktemp -d):$PATH" lint_expect lint-runs-locally "$r" "G-REPO-LICENSE-TEXT pass " 0
 
+# Zero counts, want_grep0 and the tool declarations (S1521-S1529, S1533, S1534).
+env_expect() {
+  local name=$1 repo=$2 id=$3 want_last=$4 want_status=$5 want_line=${6:-} got got_status
+  shift 6
+  cases=$((cases + 1))
+  git -C "$repo" add -A
+  set +e
+  got=$(env "$@" "$goals" --root "$repo" --local "$id" 2>/dev/null)
+  got_status=$?
+  set -e
+  if [ "$(tail -n 1 <<< "$got")" != "$want_last" ] || [ "$got_status" -ne "$want_status" ] ||
+     { [ -n "$want_line" ] && ! grep -qxF -- "$want_line" <<< "$got"; }; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status), want '$want_last' (status $want_status)${want_line:+ and the line '$want_line'}" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$repo"
+}
+
+fake() {
+  mkdir -p "$(dirname "$1/$2")"
+  printf '#!/bin/sh\n%s\n' "$3" > "$1/$2"
+  chmod +x "$1/$2"
+}
+
+# A PATH that holds every command of PATH but the ones named.
+path_without() {
+  local bin d f b
+  bin=$(mktemp -d)
+  for d in ${PATH//:/ }; do
+    for f in "$d"/*; do
+      b=${f##*/}
+      [ -x "$f" ] && [ ! -e "$bin/$b" ] || continue
+      case " $* " in *" $b "*) continue ;; esac
+      ln -s "$f" "$bin/$b"
+    done
+  done
+  printf '%s\n' "$bin"
+}
+
+r=$(new_repo); mkdir -p "$r/core" "$r/cli"; echo 'int a;' > "$r/core/a.c"; echo 'int b;' > "$r/cli/b.c"
+env_expect grep0-clean "$r" G-CORE-NOINT128 "goal G-CORE-NOINT128: pass (1 checks)" 0 "" X=1
+
+r=$(new_repo); mkdir -p "$r/core"; echo 'int a;' > "$r/core/a.c"
+env_expect grep0-unmatched-pathspec "$r" G-CORE-NOINT128 "goal G-CORE-NOINT128: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/core" "$r/cli"; echo '__int128 a;' > "$r/core/a.c"; echo 'int b;' > "$r/cli/b.c"
+env_expect grep0-match "$r" G-CORE-NOINT128 "goal G-CORE-NOINT128: FAIL (1 of 1 checks)" 1 "" X=1
+
+third_party() {
+  mkdir -p "$1/scripts"
+  for i in $(seq 1 19); do echo "vendor$i"; done > "$1/scripts/rc-third-party.txt"
+  echo "$2" >> "$1/scripts/rc-third-party.txt"
+  echo 'plain text' > "$1/notes.txt"
+}
+r=$(new_repo); third_party "$r" 'vendor20'
+env_expect grep0-patterns-clean "$r" G-REPO-NO-THIRD-PARTY "goal G-REPO-NO-THIRD-PARTY: pass (2 checks)" 0 "" X=1
+
+r=$(new_repo); third_party "$r" 'vendor20('
+env_expect grep0-broken-pattern "$r" G-REPO-NO-THIRD-PARTY "goal G-REPO-NO-THIRD-PARTY: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/tests/golden"
+fake "$r" scripts/golden-entries.sh 'exit 0'
+fake "$r" scripts/run-golden.sh 'echo "golden: 0 passed, 0 failed, 0 timed out"'
+env_expect golden-empty "$r" G-CORE-GOLDEN "goal G-CORE-GOLDEN: FAIL (1 of 5 checks)" 1 "" X=1
+
+r=$(new_repo)
+fake "$r" scripts/check-spdx.sh '[ "${1:-}" = --list ] && exit 0; echo "spdx: 0 files checked, 0 missing, 0 wrong"'
+env_expect spdx-empty "$r" G-REPO-SPDX "goal G-REPO-SPDX: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo)
+mkdir -p "$r/scripts"
+printf 'import sys\nprint("empty-parens: %%d sources, 0 found, 0 unlisted exceptions" %% (len([a for a in sys.argv[1:] if not a.startswith("-")]) - 2))\n' > "$r/scripts/check-test-names.py"
+env_expect empty-parens-short "$r" G-DOCS-EMPTY-PARENS "goal G-DOCS-EMPTY-PARENS: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo)
+mkdir -p "$r/scripts"
+printf 'import sys\nif "--empty-parens" in sys.argv:\n    print("empty-parens: 3 sources, 0 found, 0 unlisted exceptions")\nelse:\n    print("names: 0 declarations, 0 bindings, 0 one-letter, 0 unlisted exceptions")\n' > "$r/scripts/check-test-names.py"
+env_expect names-empty "$r" G-REPO-TEST-NAMES "goal G-REPO-TEST-NAMES: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo)
+mkdir -p "$r/scripts"
+printf 'print("severity: 0 examples, 0 mismatched; categories: 0 examples, 0 mismatched")\n' > "$r/scripts/check-severity-table.py"
+env_expect severity-empty "$r" G-TYPE-SEVERITY-TABLE "goal G-TYPE-SEVERITY-TABLE: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"; cp "$here/check-pure.sh" "$r/scripts/"; echo 'int f(void) { return 0; }' > "$r/core/src/a.c"
+env_expect pure-without-libraries "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/tests/golden/a/deep"; echo 'x' > "$r/tests/golden/a/one.ozen"; echo 'x' > "$r/tests/golden/a/deep/two.ozen"
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
+env_expect oom-every-depth "$r" G-CORE-OOM "goal G-CORE-OOM: pass (3 checks)" 0 "" X=1
+
+no_node=$(path_without node)
+r=$(new_repo)
+env_expect need-tool-missing "$r" G-STD-PHRASES "goal G-STD-PHRASES: FAIL (1 of 1 checks)" 1 "FAIL  need: node missing" PATH="$no_node"
+rm -rf "$no_node"
+
+r=$(new_repo); no_yaml=$(mktemp -d); printf 'raise ImportError("hidden")\n' > "$no_yaml/yaml.py"
+env_expect need-module-missing "$r" G-STD-LISTS "goal G-STD-LISTS: FAIL (1 of 1 checks)" 1 "FAIL  need: yaml missing" PYTHONPATH="$no_yaml"
+rm -rf "$no_yaml"
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2

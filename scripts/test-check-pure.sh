@@ -38,5 +38,15 @@ expect fopen-and-stdio "pure: 1 disallowed symbols, 1 disallowed includes" 1 "$w
 printf '#include <assert.h>\nint k(int x) { return x; }\n' > "$work/assert/d.c"
 expect assert-header "pure: 0 disallowed symbols, 1 disallowed includes" 1 "$work/assert" "$work/ok/lib.a"
 
+expect missing-library "pure: library missing or without symbols: $work/none.a" 1 "$work/ok" "$work/none.a"
+
+mkdir -p "$work/nosym"
+: > "$work/nosym/empty.c"
+gcc -c "$work/nosym/empty.c" -o "$work/nosym/empty.o" && ar rcs "$work/nosym/lib.a" "$work/nosym/empty.o"
+expect library-without-symbols "pure: library missing or without symbols: $work/nosym/lib.a" 1 "$work/ok" "$work/nosym/lib.a"
+
+mkdir -p "$work/empty"
+expect empty-input "pure: no C sources in $work/empty" 1 "$work/empty" "$work/ok/lib.a"
+
 echo "test-check-pure: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
