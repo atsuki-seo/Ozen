@@ -1297,6 +1297,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-check-english.sh — S1588, allow every README under `data/` for `mext` (the checker before `a8eafd9`): `mext-other-readme` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — `G-CORE-NOFLOAT` (found by the audit, no S item), drop the check of missing files: `nofloat-no-headers` failed (and the other `nofloat-*` cases, whose count drops). Restored: pass
 - Change of a plan goal (P2-5): `G-GR-PLAN-TESTS` and its command in §5 also want every S item of §5.3, but those of P2-7, in at least one `- Mutation check:` line; before the records above it listed the twelve items of the audit.
+- P2-3, the rest of the hand run `47542370666`: `fuzz` 51 min success (`G-CORE-FUZZ` passed, each target about 600 s, no crash, leak or timeout; at this commit the goal did not yet count the five targets); `tools` under 1 min success (`ci-tools: 8 jobs, 0 mismatched`, `ios`, `android` and `fuzz` included). Every clean-tree step printed `clean-tree: 0 changed`.
 
 ---
 
