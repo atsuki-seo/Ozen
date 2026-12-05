@@ -2,4 +2,4 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 root=$(git rev-parse --show-toplevel) || exit 1
-exec "$root/scripts/goals.sh" --root "$root" G-REPO-NOREPLY
+exec "$root/scripts/goals.sh" --root "$root" G-REPO-NOREPLY G-REPO-NO-THIRD-PARTY
