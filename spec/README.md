@@ -21,6 +21,18 @@ python3 tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml
 `sample` type-checks the curry-and-rice sample on the table (states, linear use, safety,
 vessels) and compares the result with the expectations in the sample.
 
+## Frozen
+
+The table is not part of the language, so it is frozen with what checks it:
+`spec/vocab/`, `spec/schema/`, `spec/fixtures/`, `spec/samples/`, `spec/notes/`,
+`tools/vocabcheck/`, `tools/fct/`, `tools/std-from-vocab/` and `data/mext-fct-2023/`.
+[`scripts/vocab-frozen.txt`](../scripts/vocab-frozen.txt) holds `git ls-files -s` of these
+folders after a first line `ran N skipped K`, the unit tests under `tools/` that run and
+that skip without the workbook. `G-VOCAB-FROZEN` compares the manifest with the tree on
+every commit, and `G-VOCAB-CHECK` runs the checks above and the unit tests in CI. A
+deliberate change to a frozen file updates `scripts/vocab-frozen.txt` in the same commit.
+`spec/coverage/` and `spec/sources/` are not frozen.
+
 ## Sources
 
 Refuse rates come from the Standard Tables of Food Composition in Japan
