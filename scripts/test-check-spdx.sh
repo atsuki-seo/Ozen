@@ -73,7 +73,10 @@ r=$(new_repo); put "$r" phrases/ja.ftl "# SPDX-License-Identifier: CC-BY-4.0"; p
 expect phrases-and-renderers "$r" "spdx: 2 files checked, 1 missing, 0 wrong" 1
 
 r=$(new_repo); put "$r" core/README.md "no header"; put "$r" docs/x.c "no header"; put "$r" tools/vendor/lib.py "no header"
-expect not-targets "$r" "spdx: 0 files checked, 0 missing, 0 wrong" 0
+expect not-targets "$r" "spdx: 0 files checked, 0 missing, 0 wrong" 1
+
+r=$(new_repo)
+expect empty-input "$r" "spdx: 0 files checked, 0 missing, 0 wrong" 1
 
 r=$(new_repo); put "$r" .gitignore "build/"; put "$r" core/build/gen.c "no header"; put "$r" core/src/b.c "no header"
 expect ignored-and-untracked "$r" "spdx: 1 files checked, 1 missing, 0 wrong" 1
