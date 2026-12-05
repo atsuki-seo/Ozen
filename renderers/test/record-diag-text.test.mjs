@@ -78,19 +78,21 @@ const expected = {
   },
 };
 
-for (const lang of ['ja', 'en']) {
-  test(`each record diagnostic has its own text in ${lang}`, () => {
+test('each record diagnostic has its own text in each language', () => {
+  for (const lang of ['ja', 'en']) {
     const ph = new Phrases([stdPhrases()], { lang });
     assert.deepEqual(diagnostics.map((d) => diagText(ph, d)), expected[lang].diagnostics);
-  });
+  }
+});
 
-  test(`TYP025 chooses its wording by the problem in ${lang}`, () => {
+test('TYP025 chooses its wording by the problem in each language', () => {
+  for (const lang of ['ja', 'en']) {
     const ph = new Phrases([stdPhrases()], { lang });
     const texts = problems.map((p) => diagText(ph, { code: 'TYP025', name: 'recordMark', args: [p === 'value' ? 'record' : 'supplied', p] }));
     assert.deepEqual(texts, expected[lang].problems);
     assert.equal(new Set(texts).size, problems.length);
-  });
-}
+  }
+});
 
 test('TYP025 names the annotation that has the problem', () => {
   const ja = new Phrases([stdPhrases()], { lang: 'ja' });
