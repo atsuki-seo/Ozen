@@ -1,4 +1,5 @@
 error SYN018 removedSyntax heating-forms.ozen:4:14-4:21 args=["heating()", "until:"]: removed syntax
 error SYN018 removedSyntax heating-forms.ozen:12:14-12:21 args=["heating()", "until:"]: removed syntax
-result error errors=2 warnings=0 infos=0
+error SYN018 removedSyntax heating-forms.ozen:13:26-13:33 args=["heating()", "until:"]: removed syntax
+result error errors=3 warnings=0 infos=0
 exit 1

@@ -10,4 +10,5 @@ recipe onionStew {
   }
   let stewed = onion |> peel |> stew
   let time = heating(stewed, simmer, 1)
+  let warmed = stewed |> heating
 }
