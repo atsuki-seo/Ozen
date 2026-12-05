@@ -73,7 +73,12 @@ run_entry() {
 
 entries=()
 for dir in "${dirs[@]}"; do
+  before=${#entries[@]}
   while IFS= read -r e; do entries+=("$e"); done < <("$here/golden-entries.sh" "$dir")
+  if [ ${#entries[@]} -eq "$before" ]; then
+    echo "no entries in $dir" >&2
+    exit 1
+  fi
 done
 for n in "${!entries[@]}"; do
   while [ "$(jobs -pr | wc -l)" -ge "$jobs" ]; do wait -n; done
