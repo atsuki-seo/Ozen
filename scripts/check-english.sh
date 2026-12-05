@@ -60,7 +60,7 @@ if [ -f "$list" ]; then
     while IFS= read -r f; do
       [ -n "$f" ] || continue
       case "$reason:$f" in
-        mext:data/*) ;;
+        mext:data/mext-fct-2023/README.md) ;;
         *:README.md|*/README.md|*:CONTRIBUTING.md|*:reference/*) finding "$list:$n: $spec matches $f, which must be English" ;;
       esac
       if [ "$f" = docs/concept.md ] && [ "$reason" != ja-example ]; then
