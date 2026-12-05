@@ -57,10 +57,14 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
   `agents` job on every push: `scripts/goals.sh --lint`.
 - Standing goals (`G-CORE-*`, `G-API-*`, `G-REPO-*`, `G-DOCS-*` and the like): the tests of
   the compiler, the standard library, the renderers and the platforms.
-- Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5. When a
-  plan ends, its §9 records the result, the goals that keep a lasting rule become lint or
-  standing goals, and the rest are removed. The removal commit, named in §9, is where to
-  run them again.
+- Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5 and
+  listed in [scripts/plan-goals.txt](scripts/plan-goals.txt). They run by hand at each task
+  and phase gate; no hook or CI job runs them. When a plan ends, its §9 records the result,
+  the goals that keep a lasting rule become lint or standing goals, and the rest are
+  removed. The removal commit, named in §9, is where to run them again.
+
+Every goal is listed in exactly one of `scripts/lint.txt`, `ci/goals.txt` and
+`scripts/plan-goals.txt`, and every CI job in `ci/jobs.txt`; `G-REPO-SETUP` checks both.
 
 Locally the goals need only gcc, node and Python. The goals listed in
 [ci/goals.txt](ci/goals.txt) need the tools pinned for CI (CMake, clang, Swift, Java,

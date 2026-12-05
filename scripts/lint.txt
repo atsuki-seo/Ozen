@@ -1,4 +1,4 @@
-# Goals that the pre-commit hook and the linux CI job run with scripts/goals.sh --lint.
+# Goals that the pre-commit hook and the agents job of agents.yml run with scripts/goals.sh --lint.
 # Each one reads only tracked files and needs no build, no network, and no tool but git, bash and python3
 # with its standard library, so that a commit does not depend on the Python packages pinned for CI.
 G-REPO-NOREPLY
