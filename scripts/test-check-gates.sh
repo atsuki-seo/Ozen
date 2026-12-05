@@ -249,6 +249,11 @@ r=$(new_repo); swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0
   "  want_re \"one \$t\" \"^\$t: [0-9]+ files, [0-9]+ skipped\\\$\" \"\$(scripts/one.sh)\""
 expect zero-first-count-double-quoted "$r" nonempty 1 '^G-AA-ONE: want_re "one \$t": the first count is \[0-9\]\+'
 
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
+  "  want_re \"one\" '^one: [0-9]+ files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\""
+printf 'G-AA-ONE\tone\t\n' > "$r/scripts/zero-count-exceptions.txt"
+expect zero-count-exception-no-reason "$r" nonempty 1 '^scripts/zero-count-exceptions.txt:1: want GOAL<TAB>LABEL<TAB>REASON'
+
 r=$(new_repo); printf 'G-AA-TWO\tone\tno such label\n' > "$r/scripts/zero-count-exceptions.txt"
 expect zero-count-exception-stale "$r" nonempty 1 '^scripts/zero-count-exceptions.txt:1: '
 
