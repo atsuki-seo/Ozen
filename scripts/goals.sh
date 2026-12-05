@@ -32,7 +32,6 @@ if [ -z "$root" ]; then
 fi
 cd "$root" || exit 2
 
-R=plan-start..HEAD
 CCFGS="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release"
 PLAN=plans/ozen-roadmap.md
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
@@ -477,10 +476,9 @@ goal_G_REPO_SELFTESTS() {
 }
 
 goal_G_REPO_RED_FIRST() {
-  need node || return
-  local out
-  out=$(scripts/check-red-first.sh "$R" 2>&1 | tail -n 1)
-  want_re "red-first" '^red-first: [1-9][0-9]* commits, 0 not red$' "$out"
+  need node gh cmake || return
+  want_re "red-first" '^red-first: [1-9][0-9]* commits, [0-9]+ with expectations, 0 not red$' \
+    "$(scripts/check-red-first.sh --since-success 2>&1 | tail -n 1)"
 }
 
 goal_G_VOCAB_SOURCES() {

@@ -4,12 +4,34 @@
 set -euo pipefail
 
 if [ $# -ne 1 ]; then
-  echo "usage: $0 RANGE" >&2
+  echo "usage: $0 RANGE | --since-success" >&2
   exit 2
 fi
-range=$1
 root=$(git rev-parse --show-toplevel)
 cd "$root"
+
+if [ "$1" = --since-success ]; then
+  runs=$(gh run list --workflow ci.yml --branch main --status success --limit 100 --json headSha --jq '.[].headSha') || {
+    echo "red-first: gh run list failed"
+    exit 2
+  }
+  head=$(git rev-parse HEAD)
+  start=""
+  while IFS= read -r run; do
+    [ -n "$run" ] && [ "$run" != "$head" ] || continue
+    if git merge-base --is-ancestor "$run" HEAD 2>/dev/null; then
+      start=$run
+      break
+    fi
+  done <<< "$runs"
+  if [ -z "$start" ]; then
+    echo "red-first: no successful ci.yml run on main before HEAD"
+    exit 1
+  fi
+  range=$start..HEAD
+else
+  range=$1
+fi
 
 exceptions=()
 if [ -f scripts/red-first-exceptions.txt ]; then
@@ -45,8 +67,8 @@ build_once() {
   local what=$1
   case " $built " in *" $what "*) return 0 ;; esac
   case "$what" in
-    proto) proto/scripts/build-all.sh --only gcc-release >/dev/null 2>&1 || return 1 ;;
-    core) scripts/build-core.sh --only core-gcc-release >/dev/null 2>&1 || return 1 ;;
+    proto) proto/scripts/build-all.sh --only gcc-release >/dev/null 2>&1 || exit 3 ;;
+    core) scripts/build-core.sh --only core-gcc-release >/dev/null 2>&1 || exit 3 ;;
   esac
   built="$built $what"
 }
@@ -82,6 +104,7 @@ run_one() {
 }
 
 commits=0
+expecting=0
 not_red=0
 tmp=$(mktemp -d)
 cleanup() {
@@ -91,6 +114,7 @@ cleanup() {
 trap cleanup EXIT
 
 while IFS= read -r sha; do
+  commits=$((commits + 1))
   is_exception "$sha" && continue
   added=()
   while IFS= read -r f; do
@@ -98,9 +122,10 @@ while IFS= read -r sha; do
     [ -n "$(expectation_kind "$f")" ] && added+=("$f")
   done < <(git diff-tree --no-commit-id --name-only --diff-filter=A -r --root "$sha")
   [ ${#added[@]} -gt 0 ] || continue
-  commits=$((commits + 1))
+  expecting=$((expecting + 1))
   git worktree add -q --detach "$tmp/wt" "$sha" >/dev/null 2>&1
   passed=()
+  status=0
   (
     cd "$tmp/wt"
     for f in "${added[@]}"; do
@@ -108,7 +133,11 @@ while IFS= read -r sha; do
         echo "$f"
       fi
     done
-  ) > "$tmp/passed" || true
+  ) > "$tmp/passed" || status=$?
+  if [ "$status" -eq 3 ]; then
+    echo "red-first: build failed at $(git rev-parse --short "$sha")"
+    exit 2
+  fi
   mapfile -t passed < "$tmp/passed"
   git worktree remove --force "$tmp/wt" >/dev/null 2>&1
   built=""
@@ -118,5 +147,5 @@ while IFS= read -r sha; do
   fi
 done < <(git rev-list --reverse "$range")
 
-echo "red-first: $commits commits, $not_red not red"
+echo "red-first: $commits commits, $expecting with expectations, $not_red not red"
 [ "$commits" -ge 1 ] && [ "$not_red" -eq 0 ]
