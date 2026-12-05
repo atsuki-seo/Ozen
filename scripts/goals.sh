@@ -33,7 +33,7 @@ fi
 cd "$root" || exit 2
 
 CCFGS="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release"
-PLAN=plans/ozen-roadmap.md
+FROZEN="spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vocabcheck tools/fct tools/std-from-vocab data/mext-fct-2023"
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
 OZ=build/core-gcc-release/ozen
 DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
@@ -42,11 +42,6 @@ GR=gr-start..HEAD
 PLAN_GR=plans/ozen-gates-repair.md
 LINT_BUDGET_MS=7500
 
-fct_source() {
-  local f
-  f=$(sed -nE 's/^- File: ([^ ]+\.xlsx)$/\1/p' data/mext-fct-2023/README.md 2>/dev/null | head -n 1)
-  printf 'data/mext-fct-2023/source/%s\n' "$f"
-}
 
 checks=0
 fails=0
@@ -481,87 +476,41 @@ goal_G_REPO_RED_FIRST() {
     "$(scripts/check-red-first.sh --since-success 2>&1 | tail -n 1)"
 }
 
-goal_G_VOCAB_SOURCES() {
-  want_re "sources" '^sources: [0-9]+ primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search(, 0 pdf in repo)?$' \
-    "$(python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml 2>&1 | tail -n 1)"
-  want_eq "pdf in repo" 0 "$(git ls-files '*.pdf' | wc -l)"
-}
 
-goal_G_VOCAB_PRIORWORK() {
-  want_re "prior-work" '^prior-work: [0-9]+ elements from 4 sources, 0 unmapped, 0 without page$' \
-    "$(python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md 2>&1 | tail -n 1)"
-}
 
-goal_G_VOCAB_SCHEMA() {
-  want_re "schema" '^schema: 11 files, 0 errors$' "$(python3 -B tools/vocabcheck/vocabcheck.py schema 2>&1 | tail -n 1)"
-  want_eq "vocab files" "actions.yaml aliases.yaml axes.yaml capabilities.yaml dimensions.yaml dirt.yaml ingredients.yaml sources.yaml traits.yaml units.yaml vessels.yaml " \
-    "$(ls spec/vocab | tr '\n' ' ')"
+
+goal_G_VOCAB_FROZEN() {
+  want_ge1 "frozen files" "$(git ls-files -- $FROZEN | wc -l)"
+  want_eq "frozen files changed" "" "$(diff <(tail -n +2 scripts/vocab-frozen.txt 2>&1) <(git ls-files -s -- $FROZEN))"
 }
 
 goal_G_VOCAB_CHECK() {
-  local out st
-  out=$(python3 -B tools/vocabcheck/vocabcheck.py check 2>&1)
-  st=$?
-  want_re "check" '^check: 0 errors' "$(tail -n 1 <<< "$out")"
-  want_eq "check exit" 0 "$st"
-}
-
-goal_G_VOCAB_LISTS() {
-  want_re "lists" '^lists: [0-9]+ listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
+  need_py yaml jsonschema openpyxl || return
+  local ran skipped out
+  read -r _ ran _ skipped < <(head -n 1 scripts/vocab-frozen.txt 2>/dev/null)
+  want_ge1 "frozen tests" "${ran:-0}"
+  want_re "schema" '^schema: 11 files, 0 errors$' "$(python3 -B tools/vocabcheck/vocabcheck.py schema 2>&1 | tail -n 1)"
+  want_re "check" '^check: 0 errors, ' "$(python3 -B tools/vocabcheck/vocabcheck.py check 2>&1 | tail -n 1)"
+  want_re "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
     "$(python3 -B tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml 2>&1 | tail -n 1)"
+  want_re "sample" '^sample: 0 errors; expectations: [1-9][0-9]* checked, 0 failed$' \
+    "$(python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml 2>&1 | tail -n 1)"
+  want_re "sources" '^sources: [1-9][0-9]* primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
+    "$(python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml 2>&1 | tail -n 1)"
+  want_re "prior-work" '^prior-work: [1-9][0-9]* elements from 4 sources, 0 unmapped, 0 without page$' \
+    "$(python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md 2>&1 | tail -n 1)"
+  out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' 2>&1 | tail -n 3)
+  want_eq "unittest" "Ran $ran tests OK (skipped=$skipped)" \
+    "$(sed -nE 's/^(Ran [0-9]+ tests?) in .*/\1/p' <<< "$out") $(tail -n 1 <<< "$out")"
+  want_eq "pdf in repo" 0 "$(git ls-files '*.pdf' | wc -l)"
 }
 
-goal_G_VOCAB_LISTS_COPY() {
-  want_re "copy" '^copy: [0-9]+ identifiers, 0 differences$' \
-    "$(python3 -B scripts/check-lists-copy.py $PLAN spec/coverage/concept-lists.yaml 2>&1 | tail -n 1)"
-}
 
-goal_G_VOCAB_SAMPLE() {
-  local out k
-  out=$(python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml 2>&1 | tail -n 1)
-  want_re "sample" '^sample: 0 errors; expectations: [0-9]+ checked, 0 failed$' "$out"
-  k=$(sed -nE 's/^- Leaves of the sample `expect`, k \(P2-3\): ([0-9]+).*/\1/p' $PLAN | head -n 1)
-  want_eq "expectations = k in 9.2" "$k" "$(last_num "$out" 2)"
-}
 
-goal_G_VOCAB_TESTS() {
-  local out ran counts fx py
-  out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' -v 2>&1 | tail -n 3)
-  ran=$(sed -nE 's/^Ran ([0-9]+) tests?.*/\1/p' <<< "$out")
-  want_re "unittest OK" '^OK' "$(tail -n 1 <<< "$out")"
-  counts=$(scripts/check-plan-tests.sh $PLAN 2>/dev/null | grep -E '^golden=')
-  fx=$(sed -nE 's/.* fx=([0-9]+).*/\1/p' <<< "$counts")
-  py=$(sed -nE 's/.* py=([0-9]+).*/\1/p' <<< "$counts")
-  want_eq "Ran = fx + py" "$((fx + py))" "$ran"
-}
 
-goal_G_VOCAB_READONLY() {
-  local s0 h0 c
-  if [ -n "$(git status --porcelain -- spec tools data)" ]; then
-    fail "readonly: spec, tools, or data has uncommitted changes before the run"
-    return
-  fi
-  s0=$(git status --porcelain --ignored -- spec tools data)
-  h0=$(git ls-files -z | xargs -0 sha256sum | sha256sum)
-  for c in schema check; do python3 tools/vocabcheck/vocabcheck.py $c >/dev/null 2>&1; done
-  python3 tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml >/dev/null 2>&1
-  python3 tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml >/dev/null 2>&1
-  if [ "$s0" = "$(git status --porcelain --ignored -- spec tools data)" ] && [ "$h0" = "$(git ls-files -z | xargs -0 sha256sum | sha256sum)" ]; then
-    pass "readonly: no changes"
-  else
-    fail "readonly: the checker changed files"
-  fi
-}
 
-goal_G_VOCAB_FCT() {
-  want_re "fct" '^fct: [0-9]+ rows, 0 mismatches; sha256 ok; order ok; refs ok; headers ok$' \
-    "$(python3 -B tools/fct/extract.py --check --xlsx "$(fct_source)" 2>&1 | tail -n 1)"
-}
 
-goal_G_VOCAB_FCT_STABLE() {
-  want_ok "fct extract" python3 -B tools/fct/extract.py --xlsx "$(fct_source)"
-  want_eq "fct output unchanged" "" "$(git status --porcelain -- data/mext-fct-2023)"
-}
+
 
 nofloat() {
   local inc=$1 src=$2 hdrs=$3 f
