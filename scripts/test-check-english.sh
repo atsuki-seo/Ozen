@@ -69,7 +69,10 @@ r=$(new_repo); mkdir -p "$r/reference"; printf '日本語\n' > "$r/reference/a.m
 expect reference-allowed "$r" "english: 3 files, 1 allowed, 1 findings" 1
 
 r=$(new_repo); mkdir -p "$r/data/x"; printf 'Source: 出典\n' > "$r/data/x/README.md"; allow "$r" 'data/x/README.md' mext
-expect mext-readme "$r" "english: 3 files, 1 allowed, 0 findings" 0
+expect mext-other-readme "$r" "english: 3 files, 1 allowed, 1 findings" 1
+
+r=$(new_repo); mkdir -p "$r/data/mext-fct-2023"; printf 'Source: 出典\n' > "$r/data/mext-fct-2023/README.md"; allow "$r" 'data/mext-fct-2023/README.md' mext
+expect mext-fct-readme "$r" "english: 3 files, 1 allowed, 0 findings" 0
 
 r=$(new_repo); mkdir -p "$r/docs"; printf '日本語\n' > "$r/docs/concept.md"; allow "$r" docs/concept.md test-data
 expect concept-not-example "$r" "english: 3 files, 1 allowed, 1 findings" 1
