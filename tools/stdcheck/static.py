@@ -84,8 +84,10 @@ def main(argv):
         for item in items:
             print(f"{label}: {item}", file=sys.stderr)
     n = sum(1 for d in defs.all if d["module"].startswith("std."))
+    if n == 0:
+        print("no definitions in module std", file=sys.stderr)
     print(f"std-static: {n} definitions, " + ", ".join(f"{len(items)} {label}" for label, items in checks))
-    return 1 if any(items for _, items in checks) else 0
+    return 1 if n == 0 or any(items for _, items in checks) else 0
 
 
 if __name__ == "__main__":

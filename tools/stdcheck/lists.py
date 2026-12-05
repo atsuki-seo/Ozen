@@ -186,9 +186,11 @@ def main(argv):
         if not lists.relation_ok(r):
             rel_bad += 1
             print(f"relation mismatch: [{i}] {json.dumps(r, ensure_ascii=False)}", file=sys.stderr)
+    if not entries:
+        print(f"no entries in {argv[1]}", file=sys.stderr)
     print(f"lists: {len(entries)} listed, {missing} missing; values: {values} checked, {mismatched} mismatched; "
           f"relations: {len(relations)} listed, {rel_bad} mismatched")
-    return 1 if missing or mismatched or rel_bad else 0
+    return 1 if missing or mismatched or rel_bad or not entries else 0
 
 
 if __name__ == "__main__":

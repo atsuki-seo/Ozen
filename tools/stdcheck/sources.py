@@ -37,6 +37,9 @@ def main(argv):
         print(f"usage: {argv[0]} [--module NAME] DEFINITIONS SOURCES_OZEN SEARCH_LOG", file=sys.stderr)
         return 2
     defs = Defs(args[0])
+    empty = not any(d["module"].startswith(module + ".") for d in defs.all)
+    if empty:
+        print(f"no definitions in module {module}", file=sys.stderr)
     table = sources(defs)
     covered = set()
     if os.path.exists(args[2]):
@@ -77,7 +80,7 @@ def main(argv):
     pdfs = subprocess.run(["git", "ls-files", "*.pdf"], capture_output=True, text=True, cwd=ROOT).stdout.split()
     print(f"sources: {primary} primary, {provisional} provisional, {missing} missing fields, "
           f"{mismatches} quote mismatches, {unsearched} provisional without search, {len(pdfs)} pdf in repo")
-    return 1 if missing or mismatches or unsearched or pdfs else 0
+    return 1 if missing or mismatches or unsearched or pdfs or empty else 0
 
 
 if __name__ == "__main__":

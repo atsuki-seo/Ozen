@@ -10,6 +10,9 @@ def main(argv):
         print(f"usage: {argv[0]} [--module NAME] DEFINITIONS", file=sys.stderr)
         return 2
     defs = Defs(args[0])
+    empty = not any(d["module"].startswith(module + ".") for d in defs.all)
+    if empty:
+        print(f"no definitions in module {module}", file=sys.stderr)
     values = missing = 0
     for d in defs.all:
         if not d["module"].startswith(module + ".") or \
@@ -25,7 +28,7 @@ def main(argv):
                 missing += 1
                 print(f"without source: {'.'.join(path)} = {value['text']}", file=sys.stderr)
     print(f"provenance: {values} values, {missing} without source")
-    return 1 if missing else 0
+    return 1 if missing or empty else 0
 
 
 if __name__ == "__main__":
