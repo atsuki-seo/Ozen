@@ -1,0 +1,24 @@
+# KIND PATH REASON [WORDS]: a runnable file that needs no self-test (coverage: library, helper, build or test),
+# or a self-test without an empty-input case (empty-input: no-input or frozen). WORDS say why.
+coverage bindings/android/adb-run.sh helper runs the instrumented tests on the emulator of the android job
+coverage bindings/apple/sim-run.sh helper runs the tests on the simulator of the ios job
+coverage bindings/wasm/node-run.mjs helper runs the WebAssembly CLI under node for worker-test.sh
+coverage bindings/wasm/ozen.mjs library the JavaScript module of the WebAssembly build
+coverage renderers/tools/browser-cases.mjs library the cases that browser-test.sh renders in the browser
+coverage renderers/tools/browser-run.mjs helper drives the browser for browser-test.sh
+coverage renderers/tools/bundle.mjs build bundles the renderers for the browser
+coverage renderers/tools/render-all.mjs helper renders the goldens and samples for the renderer goals
+coverage scripts/build-core.sh build
+coverage scripts/build-wasm.sh build
+coverage tests/props/bundle_roundtrip.py test
+coverage tests/props/display_only.py test
+coverage tests/props/ir_invariant.py test
+coverage tests/props/irprops.py library the helpers of the property tests
+coverage tests/props/meta_ignored.py test
+coverage tests/props/monotonic.py test
+coverage tests/props/reindent.py test
+coverage tests/props/split_merge.py test
+coverage tests/props/std_copy.py test
+coverage tools/std-from-vocab/convert.py helper converted the vocabulary table into std once; frozen
+coverage tools/stdcheck/common.py library the helpers of the std checks
+coverage tools/vocabcheck/qty.py library tested through tools/vocabcheck/test_qty.py
