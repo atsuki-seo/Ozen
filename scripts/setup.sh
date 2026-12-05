@@ -32,6 +32,10 @@ while read -r name want on _; do
     *" $name "*) [ "${line%% *}" = ok ] || status=1 ;;
   esac
 done < toolchain.txt
+if ! grep -qvE '^[[:space:]]*(#|$)' toolchain.txt; then
+  echo "setup.sh: toolchain.txt lists no tool" >&2
+  status=1
+fi
 
 hooks=$(git config --local core.hooksPath)
 if [ -z "$hooks" ] || [ "$hooks" = .githooks ]; then
