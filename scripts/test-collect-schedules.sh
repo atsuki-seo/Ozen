@@ -25,5 +25,13 @@ if ! python3 -B -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["t
   echo "FAIL json content" >&2
   failed=$((failed + 1))
 fi
+mkdir -p "$work/empty"
+out=$("$root/scripts/collect-schedules.sh" "$ozen" "$work/empty" "$work/out-empty" 2>/dev/null)
+status=$?
+cases=$((cases + 1))
+if [ "$out" != "collect-schedules: 0 schedules" ] || [ "$status" -ne 1 ]; then
+  echo "FAIL empty-input: got '$out' (status $status)" >&2
+  failed=$((failed + 1))
+fi
 echo "test-collect-schedules: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
