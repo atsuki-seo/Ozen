@@ -771,6 +771,7 @@ goal_G_CORE_FUZZ() {
   out=$(scripts/fuzz-core.sh 600 2>&1)
   st=$?
   want_eq "fuzz-core status" 0 "$st"
+  want_eq "fuzz targets" 5 "$(grep -c '^fuzz-' <<< "$out")"
   want_re "fuzz-core" '^fuzz-[a-z]+: [1-9][0-9]* execs in ([6-9][0-9]{2}|[0-9]{4,}) s, [1-9][0-9]* seeds, 0 crashes, 0 leaks, 0 timeouts$' \
     "$(grep -E '^fuzz-' <<< "$out")"
   want_eq "fuzz artifacts" 0 "$(ls build/fuzz-core/artifacts 2>/dev/null | wc -l)"
