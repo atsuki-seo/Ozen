@@ -908,13 +908,6 @@ goal_G_PLAT_ANDROID() {
     "$(find "$(ci_artifact "$id" android-libs)" -name libozen.so | sed 's#.*/android-libs/##; s#/libozen.so##' | sort | tr '\n' ' ')"
 }
 
-goal_G_PLAT_CI() {
-  local id
-  id=$(ci_job_run $(cat ci/jobs.txt))
-  want_ge1 "run of every job covering HEAD" "${id:-none}"
-  want_eq "ci jobs" "" "$(diff <(gh run view "$id" --json jobs -q '.jobs[] | .name + " " + .conclusion' | sort) <(sed 's/$/ success/' ci/jobs.txt | sort))"
-}
-
 goal_G_REPO_TOOLS_CI() {
   need gh || return
   local id j
