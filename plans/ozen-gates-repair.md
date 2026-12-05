@@ -613,7 +613,7 @@ The 28 rows of review g30 §1b (keep 7, fix 7, move 9, merge 2, remove 3).
 ### 4.13 The estimates in the core (D233)
 
 - **S1590** `G-CORE-ESTIMATES-SEPARATE` greps the words `heating`, `hardness`, `Hardness` and `nominalCutSize` in every tracked file of `core/src` and `cli/src` except `core/src/estimate.c` and `core/src/estimate.h`.
-- **S1591** It fails on a matching line that is not an exception of `scripts/estimates-separate-exceptions.txt`; at `gr-start` the list has the 17 lines of §3, F25.
+- **S1591** It fails on a matching line that is not an exception of `scripts/estimates-separate-exceptions.txt`; at `gr-start` the list has the 19 lines that §3, F25 names (F25 and D233 count them as 17; §9).
 - **S1592** It fails on an exception that matches no line of its file, or more than one.
 - **S1593** Each exception has four fields, the plan `B` or `C`, and a reason; a malformed line fails the goal (`G-CORE-ESTIMATES-SEPARATE`).
 - **S1594** It still fails when `stdlib/` holds a `heating` section, a `hardness` field, `enum Hardness` or `nominalCutSize`.
@@ -677,7 +677,7 @@ Goals of this plan:
 | `G-GR-WORKFLOWS` | the shape of the workflows and the hooks | the counts and sets of the code block |
 | `G-GR-VOCAB` | Q17 | 2 `G-VOCAB-*` goals; `G-VOCAB-FROZEN` passes; 0 readers of the workbook; the old checker gone; the manifest covers the nine folders |
 | `G-GR-ENGLISH` | Q18 | `G-DOCS-ENGLISH` passes; 0 unknown reasons; 0 forbidden files; `--prose` prints nothing for `docs/concept.md` |
-| `G-GR-SEPARATE` | D233 | `G-CORE-ESTIMATES-SEPARATE` passes; at most 17 exceptions; 0 malformed |
+| `G-GR-SEPARATE` | D233 | `G-CORE-ESTIMATES-SEPARATE` passes; at most 19 exceptions; 0 malformed |
 | `G-GR-LINT-TIME` | S1578 | the hook exits 0 three times; the median at most `LINT_BUDGET_MS` |
 | `G-GR-UNCHANGED` | S1599 | `gr-start` exists; empty diff |
 | `G-GR-SCOPE` | S1600 | `gr-start` exists; 0 files outside the paths of §4.16 |
@@ -813,9 +813,9 @@ grep -vE '^\s*(#|$)' scripts/japanese-allowed.txt | cut -f1 | while IFS= read -r
   grep -xFf <(printf '%s\n' $DOCS; git ls-files 'reference/*' '*README.md' ':!data/mext-fct-2023/README.md') | wc -l   # 0
 scripts/check-english.sh --prose docs/concept.md | wc -l           # 0
 
-# G-GR-SEPARATE (pass, <= 17, 0)
+# G-GR-SEPARATE (pass, <= 19, 0)
 scripts/goals.sh G-CORE-ESTIMATES-SEPARATE
-grep -vcE '^\s*(#|$)' scripts/estimates-separate-exceptions.txt   # <= 17
+grep -vcE '^\s*(#|$)' scripts/estimates-separate-exceptions.txt   # <= 19
 grep -vE '^\s*(#|$)' scripts/estimates-separate-exceptions.txt | awk -F'\t' 'NF != 4 || ($3 != "B" && $3 != "C") || $4 == ""' | wc -l   # 0
 
 # G-GR-LINT-TIME (0, then <= LINT_BUDGET_MS)
@@ -1204,6 +1204,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - P1-7: the Japanese lines left in `docs/concept.md` are inside examples: the Japanese phrases of the bundled module (line 1035), the schedule in Japanese (1311–1318) and the phrase files `phrases/ja.ftl` (1335–1369); 22 lines.
 - Mutation check: G-GR-ENGLISH — S1589, put one Japanese comment back in the indented fence of `package.ozen` (line 958): `Japanese prose in docs/concept.md: got '1'` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1585 at the goal, report one finding: `english-findings` failed; report no file: `english-no-files` failed. Restored: pass
+- Difference from the plan (P1-6): F25 and D233 count 17 lines, but the lines F25 names are 19: four in `defcheck.c`, six in `fields.def` (`:15-20`), six in `lang_items.def`, two in `parse.c` and one in `resolve.c`; the grep of D233 at `gr-start` gives the same 19. `scripts/estimates-separate-exceptions.txt` (`5815ed9`) lists the 19 (plan B: `defcheck.c`, `fields.def`, `lang_items.def`; plan C: `parse.c`, `resolve.c`), and the bound of `G-GR-SEPARATE`, S1591 and the §5 command are 19.
 
 ---
 

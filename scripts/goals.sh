@@ -1232,7 +1232,7 @@ goal_G_GR_ENGLISH() {
 goal_G_GR_SEPARATE() {
   local f=scripts/estimates-separate-exceptions.txt
   want_eq "G-CORE-ESTIMATES-SEPARATE" "G-CORE-ESTIMATES-SEPARATE pass" "$(scripts/goals.sh --summary G-CORE-ESTIMATES-SEPARATE 2>&1)"
-  want_eq "exceptions <= 17" 1 "$([ "$(grep -vcE '^\s*(#|$)' $f 2>/dev/null)" -le 17 ] 2>/dev/null && echo 1)"
+  want_eq "exceptions <= 19" 1 "$([ "$(grep -vcE '^\s*(#|$)' $f 2>/dev/null)" -le 19 ] 2>/dev/null && echo 1)"
   want_eq "malformed exceptions" 0 \
     "$(grep -vE '^\s*(#|$)' $f 2>/dev/null | awk -F'\t' 'NF != 4 || ($3 != "B" && $3 != "C") || $4 == ""' | wc -l)"
 }
