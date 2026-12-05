@@ -83,6 +83,15 @@ with open(sys.argv[2], "w") as f:
 PY
 
 cases=$((cases + 1))
+mkdir -p "$work/empty-input"
+status=0
+got=$(python3 -B "$checker" --ozen "$work/ozen" --schema "$schema" "$work/empty-input" 2>/dev/null | tail -n 1) || status=$?
+if ! [[ $got =~ ^record-origins:\ 0\ outputs,\ 0\ problems,\  ]] || [ "$status" -ne 1 ]; then
+  echo "FAIL empty-input: got '$got' (status $status), want 0 outputs and status 1" >&2
+  failed=$((failed + 1))
+fi
+
+cases=$((cases + 1))
 if ! python3 -B "$checker" --schema "$schema" --lists "$work/lists.md" > /dev/null; then
   echo "FAIL lists-equal: the lists written from the schema were reported different" >&2
   failed=$((failed + 1))

@@ -45,5 +45,16 @@ if git -C "$work/clone" push -q origin main >/dev/null 2>&1 ||
   failed=$((failed + 1))
 fi
 
+git init -q -b main "$work/empty"
+mkdir -p "$work/empty/scripts" "$work/empty/.githooks"
+cp "$here/goals.sh" "$work/empty/scripts/goals.sh"
+cp -p "$top/.githooks/pre-push" "$work/empty/.githooks/pre-push"
+git -C "$work/empty" config user.email "$nr"
+cases=$((cases + 1))
+if (cd "$work/empty" && .githooks/pre-push origin "$work/remote.git" < /dev/null >/dev/null 2>&1); then
+  echo "FAIL empty-input: the hook passed in a repository without commits" >&2
+  failed=$((failed + 1))
+fi
+
 echo "pre-push: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

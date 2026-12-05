@@ -40,5 +40,6 @@ expect version-differs "ci-tools: 1 jobs, 2 mismatched" 1 "$work/bad/tools-linux
 expect not-pinned "ci-tools: 1 jobs, 1 mismatched" 1 "$work/bad/tools-wasm/tools.txt"
 expect empty "ci-tools: 1 jobs, 1 mismatched" 1 "$work/bad/tools-empty/tools.txt"
 expect missing-file "ci-tools: 1 jobs, 1 mismatched" 1 "$work/bad/tools-none/tools.txt"
+expect empty-input "" 2
 echo "test-check-ci-tools: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

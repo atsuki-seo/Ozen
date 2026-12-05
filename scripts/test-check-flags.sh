@@ -33,6 +33,7 @@ db "/usr/bin/gcc $W -std=gnu2x -c a.c"; expect gnu-extension "flags: 1 files, 1 
 db "/usr/bin/clang $W -std=c2x -c a.c"; expect clang-wrong-std "flags: 1 files, 1 missing" 1
 db "/usr/bin/clang ${W/-Wshadow /} -std=c23 -c a.c"; expect missing-warning "flags: 1 files, 1 missing" 1
 db "/usr/bin/gcc $W -std=c2x -c a.c"; expect extra-missing "flags: 1 files, 1 missing" 1 --extra -Wswitch-enum
+echo '[]' > "$work/cc.json"; expect empty-input "flags: 0 files, 0 missing" 1
 
 echo "test-check-flags: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

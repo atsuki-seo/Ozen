@@ -35,6 +35,9 @@ expect rule-without-golden "grammar: 5 rules, 1 not covered" 1
 sed -i '$d' "$work/g.ebnf"
 printf 'mystery\n' >> "$work/golden/a/one.ozen"
 expect unknown-rule "grammar: 4 rules, 0 not covered, 1 unknown" 1
+: > "$work/g.ebnf"
+rm -rf "$work/golden"/*
+expect empty-input "grammar: 0 rules, 0 not covered" 1
 
 echo "test-check-grammar-coverage: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

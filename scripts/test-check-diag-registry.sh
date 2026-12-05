@@ -62,6 +62,8 @@ setup; sed -i '/TYP001/d' "$work/out/a.out"; sed -i '/dimension/d' "$work/names.
 expect retired-keeps-its-name "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 1 unlisted, 0 unused" 1
 setup; sed -i '/TYP001/d' "$work/out/a.out"; rm -f "$work/retired.txt"
 expect no-retired-file "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 1 unused" 1
+setup; : > "$work/reg.def"; : > "$work/names.txt"; rm -f "$work/out/a.out"
+expect empty-input "diag: 0 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused" 1
 
 echo "test-check-diag-registry: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

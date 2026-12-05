@@ -36,5 +36,8 @@ printf 'int counter = 5;\nint get(void) { return counter++; }\n' > "$work/data.c
 gcc -O2 -c "$work/data.c" -o "$work/data.o" && ar rcs "$work/data.a" "$work/data.o"
 expect initialized-global "noglobal: 1 objects, 1 writable sections" 1 "$work/data.a"
 
+ar rcs "$work/empty.a"
+expect empty-input "noglobal: 0 objects, 0 writable sections" 1 "$work/empty.a"
+
 echo "test-check-noglobal: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

@@ -26,6 +26,6 @@ expect node-api "browser: 1 inputs, 1 mismatches" BROWSER_BUNDLE="$work/node-api
 expect altered "browser: 1 inputs, 1 mismatches" BROWSER_BUNDLE="$work/altered.js"
 expect no-inputs "browser: 0 inputs, 0 mismatches" BROWSER_JSON="$work/empty"
 cases=$((cases + 1))
-BROWSER_JSON="$work/empty" "$root/renderers/tools/browser-test.sh" > /dev/null 2>&1 && { echo "FAIL no-inputs status" >&2; failed=$((failed + 1)); }
+BROWSER_JSON="$work/empty" "$root/renderers/tools/browser-test.sh" > /dev/null 2>&1 && { echo "FAIL empty-input: the checker passed without inputs" >&2; failed=$((failed + 1)); }
 echo "test-browser-test: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

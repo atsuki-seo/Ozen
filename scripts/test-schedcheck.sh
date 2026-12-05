@@ -27,5 +27,12 @@ for f in "$fixtures"/bad-*.json; do
     failed=$((failed + 1))
   fi
 done
+cases=$((cases + 1))
+out=$(python3 -B "$check" 2>&1)
+status=$?
+if [ "$(tail -n 1 <<< "$out")" != "schedcheck: 0 schedules, 0 violations" ] || [ "$status" -ne 1 ]; then
+  echo "FAIL empty-input: got '$out' ($status)" >&2
+  failed=$((failed + 1))
+fi
 echo "test-schedcheck: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

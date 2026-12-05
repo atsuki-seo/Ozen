@@ -30,6 +30,11 @@ for bad in 1.2 v1.2.3 1.2.3.4 1.2.x ""; do
   set -e
   check "bad-argument '$bad'" "[ $status -eq 2 ] && [ -z \"\$(git -C '$wt' status --porcelain)\" ]"
 done
+set +e
+"$wt/scripts/bump-version.sh" > /dev/null 2>&1
+status=$?
+set -e
+check empty-input "[ $status -eq 2 ] && [ -z \"\$(git -C '$wt' status --porcelain)\" ]"
 
 "$wt/scripts/bump-version.sh" 0.9.9 > /dev/null
 check changed-files "[ \"\$(git -C '$wt' status --porcelain | LC_ALL=C sort | tr '\n' ' ')\" = ' M VERSION  M cli/README.md  M stdlib/package.ozen ' ]"

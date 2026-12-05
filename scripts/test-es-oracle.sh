@@ -133,5 +133,9 @@ fresh
 rm "$work/pkg/ingredients.ozen"
 expect empty 'oracle: 0 cases, 0 differ' 1 -
 
+fresh
+rm "$work/pkg"/*
+expect empty-input 'oracle: 0 cases, 0 differ' 1 -
+
 echo "test-es-oracle: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

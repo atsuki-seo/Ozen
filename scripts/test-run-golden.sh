@@ -67,7 +67,7 @@ cases=$((cases + 1))
 got=$(OZP_RUN_TIMEOUT=1 "$here/run-golden.sh" "$work/fake" "$g" --std-version 9.8.7 --jobs 3 2>/dev/null | tail -n 1) || true
 [ "$got" = "golden: 2 passed, 0 failed, 1 timed out" ] || { echo "FAIL jobs-timeout: got '$got'" >&2; failed=$((failed + 1)); }
 rm -rf "$g"/*
-expect empty "golden: 0 passed, 0 failed, 0 timed out" 1
+expect empty-input "golden: 0 passed, 0 failed, 0 timed out" 1
 mkdir -p "$g/runs/pack"
 printf '// args: check --estimates on\n// args: fail --estimates off\nx\n' > "$g/runs/two.ozen"
 printf 'args: check --estimates on two.ozen\ncwd: runs\nexit 0\nargs: fail --estimates off two.ozen\ncwd: runs\nexit 1\n' \

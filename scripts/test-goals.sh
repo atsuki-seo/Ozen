@@ -238,6 +238,19 @@ set -e
 [ "$got_status" -eq 2 ] || { echo "FAIL ci-job-unknown: status $got_status" >&2; failed=$((failed + 1)); }
 rm -rf "$r" "$gh_bin"
 
+r=$(ci_repo); mkdir -p "$r/scripts"
+printf '# comment\n' > "$r/scripts/lint.txt"
+cases=$((cases + 1))
+set +e
+lint_out=$("$goals" --root "$r" --lint 2>/dev/null)
+lint_status=$?
+"$goals" --root "$r" --job wasm >/dev/null 2>&1
+job_status=$?
+set -e
+[ -z "$lint_out" ] && [ "$lint_status" -ne 0 ] && [ "$job_status" -ne 0 ] ||
+  { echo "FAIL empty-input: lint '$lint_out' (status $lint_status), job wasm (status $job_status)" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
 r=$(new_repo)
 expect unknown-goal "$r" G-NO-SUCH-GOAL "" 2
 

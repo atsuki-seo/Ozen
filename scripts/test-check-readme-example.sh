@@ -36,7 +36,7 @@ expect run-other-file "readme: 1 examples, 1 mismatches" 1
 printf '# x\n\n<!-- file: a.ozen -->\n```ozen\nabc\n```\n\n```text\nABC\n```\n\n<!-- run: ozen a.ozen -->\n```text\nABC\n```\n' > "$work/README.md"
 expect carried-files "readme: 2 examples, 0 mismatches" 0
 printf '# x\n\nno examples\n' > "$work/README.md"
-expect none "readme: 0 examples, 0 mismatches" 1
+expect empty-input "readme: 0 examples, 0 mismatches" 1
 printf '# x\n\n```ozen\nabc\n```\n\n```text\nABC\n```\n' > "$work/README.md"
 cases=$((cases + 1))
 got=$(cd "$work" && "$here/check-readme-example.sh" --readme README.md --ozen ./upper.sh 2>/dev/null | tail -n 1) || true

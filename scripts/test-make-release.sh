@@ -33,6 +33,9 @@ open(os.path.join(sys.argv[2], "want"), "w").write(m.group(3))
 PY
 run=$(cat "$work/soup/run")
 
+mkdir -p "$work/empty"
+check empty-input "! '$here/make-release.sh' sums --out '$work/empty' > /dev/null 2>&1"
+
 "$here/make-release.sh" linux --out "$work/dist" > /dev/null
 tgz="$work/dist/ozen-$v-linux-x86_64.tar.gz"
 check linux-name "[ -f '$tgz' ]"

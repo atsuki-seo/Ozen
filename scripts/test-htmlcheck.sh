@@ -28,6 +28,7 @@ page wide "$(svg "$(rect 10 20 cook1 0 60)" 1000)"
 page unlabelled '<form><input id="c"/></form>'
 page unitless '<form><label for="c">c</label><input id="c" data-type="Mass" data-quantity="false"/></form>'
 page cdn '<link rel="stylesheet" href="https://cdn.example.com/a.css"/><p>x</p>'
+mkdir -p "$work/empty-input"
 printf '{"definitions": [{"kind": "dimension", "name": "Mass"}, {"kind": "dimension", "name": "Count"}]}\n' > "$work/defs.json"
 cases=0
 failed=0
@@ -57,5 +58,7 @@ expect unlabelled htmlcheck.py 'html: 1 files, 0 not well-formed; gantt: 0 chart
 expect unitless htmlcheck.py 'html: 1 files, 0 not well-formed; gantt: 0 charts, 0 overlaps, 0 out of bounds; form: 1 inputs, 0 without label, 1 quantity without unit' 1
 expect ok selfcontained.py 'selfcontained: 1 files, 0 external references' 0
 expect cdn selfcontained.py 'selfcontained: 1 files, 1 external references' 1
+expect empty-input htmlcheck.py 'html: 0 files, 0 not well-formed; gantt: 0 charts, 0 overlaps, 0 out of bounds; form: 0 inputs, 0 without label, 0 quantity without unit' 1
+expect empty-input selfcontained.py 'selfcontained: 0 files, 0 external references' 1
 echo "test-htmlcheck: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

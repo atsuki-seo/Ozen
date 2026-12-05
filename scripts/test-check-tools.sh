@@ -43,5 +43,8 @@ expect unknown-tool "$work/unknown.txt" "tools: 1 checked, 1 mismatched" 1
 printf 'xcode 99.9 macos\n' >> "$work/host-lines.txt"
 expect other-host-skipped "$work/host-lines.txt" "tools: 1 checked, 0 mismatched" 0
 
+: > "$work/empty.txt"
+expect empty-input "$work/empty.txt" "tools: 0 checked, 0 mismatched" 1
+
 echo "test-check-tools: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

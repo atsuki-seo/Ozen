@@ -41,6 +41,7 @@ expect missing "oven kinds: 2, with preheatTime: 1" 1 \
 expect inherited "oven kinds: 2, with preheatTime: 2" 0 \
   "$(kind Oven "$OVEN" "$TIME"),$(kind ConvectionOven '{"name":"Oven"}' "$WIPE")"
 expect none "oven kinds: 0, with preheatTime: 0" 1 "$(kind IHStove "$STOVE" "$WIPE")"
+expect empty-input "oven kinds: 0, with preheatTime: 0" 1 ""
 expect stove-only-time "oven kinds: 1, with preheatTime: 0" 1 \
   "$(kind Oven "$OVEN" "$WIPE"),$(kind IHStove "$STOVE" "$TIME")"
 

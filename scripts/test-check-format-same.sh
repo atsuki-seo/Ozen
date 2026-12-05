@@ -165,7 +165,7 @@ expect bundle-diagnostics "$one" 1 '^samples/dinner bundle dinner: only in bundl
 fresh
 rm -rf "$work/tests/golden"/* "$work/samples"
 mkdir -p "$work/samples"
-expect empty 'formats: 0 inputs, 0 differ' 1 -
+expect empty-input 'formats: 0 inputs, 0 differ' 1 -
 
 echo "check-format-same: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

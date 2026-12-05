@@ -97,5 +97,7 @@ write_extended 2
 expect wrong-count "samples: 1 samples, 6 expectations, 1 failed" 1 "$ozen"
 rm "$work/samples/one/expect.yaml"
 expect no-samples "samples: 0 samples, 0 expectations, 0 failed" 1 "$ozen"
+rm -rf "$work/samples/one"
+expect empty-input "samples: 0 samples, 0 expectations, 0 failed" 1 "$ozen"
 echo "test-check: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

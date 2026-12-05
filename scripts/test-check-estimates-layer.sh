@@ -101,6 +101,10 @@ if ! grep -qxF 'check --kitchen home one.ozen --estimates on' "$g/calls.log" \
   failed=$((failed + 1))
 fi
 
+rm -rf "$work/tests"
+mkdir -p "$g"
+expect empty-input 'layer: 0 inputs, 0 differ' 1 -
+
 fresh
 grep -v TYP014 "$g/one.off" | sed 's/errors=1/errors=0/; s/result error/result ok/' > "$g/off" && mv "$g/off" "$g/one.off"
 echo 0 > "$g/one.status-off"

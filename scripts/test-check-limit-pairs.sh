@@ -68,6 +68,9 @@ expect no-limit-skipped "limit-pairs: 2 pairs, 0 not exact" 0
 reset
 rm "$work/golden/limits-shared/kitchen-exact/main.ozen" "$work/golden/limits-shared/kitchen-exact/args" "$work/golden/limits-shared/kitchen-exact/expected.out"
 expect fewer-pairs "limit-pairs: 2 pairs, 0 not exact" 0
+rm -rf "$work/golden"
+mkdir -p "$work/golden"
+expect empty-input "limit-pairs: 0 pairs, 0 not exact" 1
 
 echo "test-check-limit-pairs: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

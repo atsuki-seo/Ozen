@@ -71,5 +71,8 @@ expect output-of-unknown-file "site-examples: 2 examples, 0 mismatched, 1 unmapp
 printf '<p>no examples</p>\n' > "$work/page.html"
 expect none "site-examples: 0 examples, 0 mismatched, 0 unmapped" 1
 
+: > "$work/page.html"
+expect empty-input "site-examples: 0 examples, 0 mismatched, 0 unmapped" 1
+
 echo "test-check-site-examples: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

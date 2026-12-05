@@ -30,6 +30,7 @@ expect version-tag 0 "v$v"
 expect no-v 1 "$v"
 expect other-version 1 "v$v.1"
 expect plan-tag 1 qc-end
+expect empty-input 1 ""
 
 workflow() {
   cat > "$work/release.yml" <<YAML

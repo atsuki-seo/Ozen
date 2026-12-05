@@ -53,5 +53,14 @@ if ! grep -q '^FAIL  local user.email' <<< "$msg"; then
   failed=$((failed + 1))
 fi
 
+git -C "$work/clone" config user.email "$nr"
+: > "$work/clone/scripts/lint.txt"
+cases=$((cases + 1))
+if git -C "$work/clone" commit -q -m empty >/dev/null 2>&1 ||
+   [ "$(git -C "$work/clone" rev-parse -q --verify HEAD || true)" != "$before" ]; then
+  echo "FAIL empty-input: a commit went through although scripts/lint.txt lists no goal" >&2
+  failed=$((failed + 1))
+fi
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
