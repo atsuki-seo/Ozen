@@ -1274,6 +1274,19 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
     | --- | --- | --- | --- |
     | `G-REPO-VERSION` | rejects a literal version of the SARIF tool in `tests/golden` | `20f2986` | the job `gate` failed on it |
     | `G-PLAT-IOS`, `G-PLAT-ANDROID`, `G-PLAT-WASM`, `G-CORE-DETERMINISM` | the digest that they compare holds every args line of a golden (`scripts/digest.sh`) | `00bb7ef` | the iOS digest reused the golden runner's outputs |
+- Retired goals: 2026-12-05, `c307500`. The 26 `G-ES-*` goals are removed from `scripts/goals.sh`; to run one again, check out `c307500^`. Their lasting rules moved first, in `387657d` (D213):
+  - `G-ES-LAYER` to the standing goal `G-API-ESTIMATES-LAYER`: the checker over `tests/golden` gives `layer: <n> inputs, 0 differ` with n the expected outputs of `tests/golden`, over `samples` at least one run per sample, and its self-test ends with `0 failed`. The comparison with `tests/es/ir-at-start/` and the floor of `tests/es/counts-at-start.txt` are gone.
+  - The first two checks of `G-ES-MOVED` (S1402, S1413) to the lint goal `G-CORE-ESTIMATES-SEPARATE` (`scripts/lint.txt`): no word of the models in `core/src/sema.c`, no data of the models in `stdlib/`.
+  - `G-ES-PACKAGE`: its embedding check (S1411) to `G-CORE-STD-EMBED`, its provenance check (S1427) to `G-STD-PROVENANCE` (any number of values, 0 without source) and its sources check (S1428) to `G-STD-SOURCES`, each with `--module estimates`. Its comparison with `tests/es/data-at-start.txt` is gone; `G-STD-CHECK` runs `ozen debug std-check`.
+  - `G-ES-ORACLE` to the standing goal `G-EST-ORACLE`, unchanged.
+  - The severity rule of `G-ES-DIAG` (S1406, no `EST` code is an error) to `G-CORE-DIAG-REGISTRY`.
+  - `G-API-ESTIMATES-LAYER` and `G-EST-ORACLE` need a build and run here, as `G-API-IR-INVARIANT` and the other goals of their kind do; `ci/goals.txt` lists none of those, so it does not change.
+  - Covered by standing goals already (D213): `G-ES-SCHEMA` (`G-API-SCHEMA`), `G-ES-FORMATS` (`G-API-FORMATS`), `G-ES-REND` (`G-REND-TESTS`), `G-ES-API` (`G-CORE-UNIT`) and `G-ES-TOOLS` (`G-REPO-SELFTESTS`).
+  - Removed without a successor, because they check this plan's text, the range from `es-start`, the tree or the records of `es-start`, or that a change of this plan is present, which the tests and the standing goals cover: `G-ES-ACCOUNTED`, `G-ES-AUDIT`, `G-ES-CLI`, `G-ES-COVERAGE`, `G-ES-DECISIONS`, `G-ES-DOCS`, `G-ES-FIELDS`, `G-ES-GOLDEN`, `G-ES-LANG-ITEMS`, `G-ES-PHRASES`, `G-ES-PLAN-TESTS`, `G-ES-SAMPLES`, `G-ES-SCOPE`, `G-ES-SELFTESTS`, `G-ES-UNTIL-SAME`, `G-ES-VERSION`. `G-CORE-GOLDEN`, `G-CLI-TESTS`, `G-REND-TESTS` and `G-SAMPLE-CHECK` run the tests of this plan.
+  - Deleted: `scripts/check-golden-accounted.py` and `scripts/check-estimates-data.py` with their self-tests (only these goals ran them), `scripts/es-scope.txt` and the records of `tests/es/`. §5 keeps the goals as they were defined.
+  - `scripts/check-estimates-layer.py` keeps its options `--ir-base`, `--until-base` and `--since`, which compare with the records of a tag; no goal uses them now, and its self-test still covers them.
+  - `.rulesync/rules/overview.md` and the agent files generated from it say that every plan has ended (`52f893b`).
+  - The done check of P2-5: `grep -c '^goal_G_ES_' scripts/goals.sh` gives 0; `G-API-ESTIMATES-LAYER`, `G-CORE-ESTIMATES-SEPARATE`, `G-EST-ORACLE`, `G-CORE-STD-EMBED`, `G-STD-PROVENANCE`, `G-STD-SOURCES` and `G-CORE-DIAG-REGISTRY` pass; `scripts/lint.txt` lists `G-CORE-ESTIMATES-SEPARATE` once; `G-REPO-RULESYNC`, `G-REPO-SELFTESTS` and the lint goals pass. `scripts/goals.sh --list` names 94 goals.
 
 ---
 
