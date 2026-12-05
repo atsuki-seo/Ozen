@@ -471,7 +471,13 @@ goal_G_REPO_TOOLS() {
 goal_G_REPO_SELFTESTS() {
   need gcc clang cmake ctest nm objdump node || return
   need_py yaml jsonschema openpyxl || return
-  want_re "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 failed$' "$(scripts/check-selftests.sh 2>&1 | tail -n 1)"
+  want_re "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
+    "$(scripts/check-selftests.sh 2>&1 | tail -n 1)"
+}
+
+goal_G_REPO_SELFTEST_COVERAGE() {
+  want_re "coverage" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
+    "$(scripts/check-selftests.sh --no-run 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_RED_FIRST() {
