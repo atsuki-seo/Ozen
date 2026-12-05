@@ -87,11 +87,51 @@ want_ok() {
 
 last_num() { grep -oE '[0-9]+' <<< "$1" | sed -n "${2}p"; }
 
+need() {
+  local t miss=0
+  for t in "$@"; do
+    command -v "$t" >/dev/null 2>&1 || { fail "need: $t missing"; miss=1; }
+  done
+  return $miss
+}
+
+need_py() {
+  local m miss=0
+  for m in "$@"; do
+    python3 -c "import $m" >/dev/null 2>&1 || { fail "need: $m missing"; miss=1; }
+  done
+  return $miss
+}
+
+want_grep0() {
+  local label=$1 args=() paths=() p q out st
+  shift
+  while [ $# -gt 0 ] && [ "$1" != "--" ]; do args+=("$1"); shift; done
+  [ $# -gt 0 ] && shift
+  paths=("$@")
+  if [ ${#paths[@]} -eq 0 ]; then fail "$label: no pathspec"; return; fi
+  for p in "${paths[@]}"; do
+    case "$p" in
+      ':!'*) q=${p#:!} ;;
+      ':(exclude)'*) q=${p#:(exclude)} ;;
+      *) q=$p ;;
+    esac
+    if [ -z "$(git ls-files -- "$q" | head -n 1)" ]; then fail "$label: pathspec '$p' matches no tracked file"; return; fi
+  done
+  out=$(git grep "${args[@]}" -- "${paths[@]}" 2>&1)
+  st=$?
+  case $st in
+    1) pass "$label: 0 matches" ;;
+    0) fail "$label: $(grep -c . <<< "$out") matches: $(head -n 3 <<< "$out" | tr '\n' ';')" ;;
+    *) fail "$label: git grep exit $st: $(head -n 1 <<< "$out")" ;;
+  esac
+}
+
 
 goal_G_REPO_SPDX() {
   local out n
   out=$(scripts/check-spdx.sh 2>&1 | tail -n 1)
-  want_re "spdx" '^spdx: [0-9]+ files checked, 0 missing, 0 wrong$' "$out"
+  want_re "spdx" '^spdx: [1-9][0-9]* files checked, 0 missing, 0 wrong$' "$out"
   n=$(scripts/check-spdx.sh --list | wc -l)
   want_eq "spdx --list count" "$(last_num "$out" 1)" "$n"
 }
@@ -124,7 +164,7 @@ goal_G_REPO_NO_THIRD_PARTY() {
   local n
   n=$(grep -c . scripts/rc-third-party.txt 2>/dev/null)
   want_eq "patterns >= 20 ($n)" 1 "$([ "${n:-0}" -ge 20 ] && echo 1)"
-  want_eq "matches" 0 "$(git grep -nEi -f scripts/rc-third-party.txt -- . ':!scripts/rc-third-party.txt' | wc -l)"
+  want_grep0 "matches" -nEi -f scripts/rc-third-party.txt -- . ':!scripts/rc-third-party.txt'
 }
 
 goal_G_REPO_AGENT_SETTINGS() {
@@ -151,7 +191,16 @@ goal_G_REPO_SETUP() {
   want_eq "unknown CI goals" 0 "$(awk '{print $2}' ci/goals.txt | grep -vxFf <(all_ids) | wc -l)"
 }
 
+goal_G_REPO_GATES_NONEMPTY() {
+  want_re "nonempty" '^nonempty: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py nonempty 2>&1 | tail -n 1)"
+}
+
+goal_G_REPO_GATES_NEED() {
+  want_re "need" '^need: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py need 2>&1 | tail -n 1)"
+}
+
 goal_G_REPO_WORKFLOWS() {
+  need_py yaml || return
   local a=.github/workflows/agents.yml f=.github/workflows/release.yml c=.github/workflows/ci.yml out
   want_eq "agents: push trigger" 1 "$(grep -c '^  push:' $a 2>/dev/null)"
   want_eq "agents: path filters" 0 "$(grep -cE 'paths(-ignore)?:' $a 2>/dev/null)"
@@ -243,7 +292,7 @@ goal_G_DOCS_ENGLISH() {
 }
 
 goal_G_DOCS_EMPTY_PARENS() {
-  want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
+  want_eq "empty parens" "empty-parens: $(wc -w <<< "$DOCS") sources, 0 found, 0 unlisted exceptions" \
     "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS 2>/dev/null | tail -n 1)"
 }
 
@@ -258,6 +307,7 @@ goal_G_STD_PREHEAT() {
 goal_G_SAMPLE_UNUSED() {
   local s out ozen=$PWD/$OZ
   out=$(for s in samples/*/; do (cd "$s" && "$ozen" check --format json 2>/dev/null); echo; done)
+  want_ge1 "samples" "$(ls -d samples/*/ | wc -l)"
   want_eq "samples checked" "$(ls -d samples/*/ | wc -l)" "$(grep -c '"schemaVersion"' <<< "$out")"
   want_eq "unusedValue in samples" 0 "$(grep -o '"name":"unusedValue"' <<< "$out" | wc -l)"
 }
@@ -275,7 +325,7 @@ goal_G_CORE_LANG_ITEMS() {
 
 goal_G_CORE_ESTIMATES_SEPARATE() {
   want_eq "model words in sema.c" 0 "$(grep -cwE 'heating|hardness|Hardness|nominalCutSize' core/src/sema.c)"
-  want_eq "model data in stdlib/" 0 "$(git grep -lE '^\s*(heating \{|hardness:)|enum Hardness|nominalCutSize' -- stdlib | wc -l)"
+  want_grep0 "model data in stdlib/" -lE '^\s*(heating \{|hardness:)|enum Hardness|nominalCutSize' -- stdlib
 }
 
 goal_G_CORE_CURRENT_SYNTAX() {
@@ -291,17 +341,17 @@ goal_G_CORE_CURRENT_SYNTAX() {
 }
 
 goal_G_REPO_NO_OLD_FORMS() {
-  want_eq "old forms" 0 \
-    "$(git grep -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[' -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
-         ':!tests/golden/removed' ':!tests/golden/silent' ':!tests/golden/people/diner-type.ozen' \
-         ':!tests/golden/people/allergy-undefined-record-fields.ozen' | wc -l)"
+  want_grep0 "old forms" -nE ': T[<,)]|-> T\b|uses [^\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[' \
+    -- '*.ozen' 'README.md' 'cli/README.md' 'reference/*.md' 'docs/concept.md' 'site/index.html' \
+    ':!tests/golden/removed' ':!tests/golden/silent' ':!tests/golden/people/diner-type.ozen' \
+    ':!tests/golden/people/allergy-undefined-record-fields.ozen'
 }
 
 goal_G_REPO_TEST_NAMES() {
-  want_re "names" '^names: [0-9]+ declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
+  want_re "names" '^names: [1-9][0-9]* declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
     "$(python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt \
       tests core/tests/unit bindings/inputs 2>/dev/null | tail -n 1)"
-  want_re "empty parens" '^empty-parens: [0-9]+ sources, 0 found, 0 unlisted exceptions$' \
+  want_re "empty parens" '^empty-parens: [1-9][0-9]* sources, 0 found, 0 unlisted exceptions$' \
     "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt \
       tests core/tests/unit bindings/inputs renderers/test/inputs 2>/dev/null | tail -n 1)"
 }
@@ -312,6 +362,7 @@ goal_G_REPO_SEPARATION() {
 }
 
 goal_G_REPO_RULESYNC() {
+  need node npx || return
   want_ok "generate --check" scripts/rulesync.sh generate --check
   want_eq "changes after generate" 0 \
     "$(scripts/rulesync.sh generate >/dev/null 2>&1 && git status --porcelain --untracked-files=no | wc -l)"
@@ -326,6 +377,7 @@ goal_G_REPO_RULESYNC() {
 }
 
 goal_G_REPO_RELEASE_PUBLISHED() {
+  need gh || return
   local v t d out
   v=$(cat VERSION); t="v$v"
   want_eq "assets" 4 "$(gh release view "$t" --json assets --jq '.assets[].name' 2>/dev/null |
@@ -358,6 +410,7 @@ goal_G_DOCS_REFERENCE() {
   want_re "refgen" '^refgen: 3 files, 0 differ$' "$(python3 -B tools/refgen/refgen.py --check 2>&1 | tail -n 1)"
   want_eq "std entries" "$($OZ debug definitions 2>/dev/null | python3 -c 'import json,sys; print(sum(1 for d in json.load(sys.stdin)["definitions"] if d["kind"] == "action" and d["module"].startswith("std.") and not d["local"]))')" \
     "$(grep -c '^## `' reference/std.md)"
+  want_ge1 "diagnostic codes" "$(grep -c '^OZNI_DIAG(' core/src/diag_codes.def)"
   want_eq "diagnostic entries" "$(grep -c '^OZNI_DIAG(' core/src/diag_codes.def)" "$(grep -c '^## [A-Z]\{3\}[0-9]\{3\} ' reference/diagnostics.md)"
   want_eq "guide size" ok "$([ "$(wc -c < reference/ai-guide.md)" -le 65536 ] 2>/dev/null && echo ok)"
   want_ge1 "fields printed" "$($OZ debug fields 2>/dev/null | wc -l)"
@@ -366,6 +419,7 @@ goal_G_DOCS_REFERENCE() {
 }
 
 goal_G_DOCS_SITE() {
+  need gh || return
   want_re "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' \
     "$(python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html 2>/dev/null | tail -n 1)"
   want_ge1 "reference on GitHub" "$(gh api 'repos/atsuki-seo/Ozen/contents/reference?ref=main' --jq length 2>&1)"
@@ -380,6 +434,7 @@ goal_G_STD_CHECK() {
 }
 
 goal_G_API_FORMATS() {
+  need_py yaml || return
   local out n
   out=$(python3 -B scripts/check-format-same.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
   want_re "formats" '^formats: [1-9][0-9]* inputs, 0 differ$' "$out"
@@ -388,6 +443,7 @@ goal_G_API_FORMATS() {
 }
 
 goal_G_API_IR_INVARIANT() {
+  need_py jsonschema || return
   local out
   out=$(python3 -B scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)
   want_re "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' "$out"
@@ -395,28 +451,35 @@ goal_G_API_IR_INVARIANT() {
 }
 
 goal_G_API_ESTIMATES_LAYER() {
-  local out
-  want_eq "goldens" "layer: $(find tests/golden -name '*.out' | wc -l) inputs, 0 differ" \
+  local out n
+  need_py yaml || return
+  n=$(find tests/golden -name '*.out' | wc -l)
+  want_ge1 "golden outputs" "$n"
+  want_eq "goldens" "layer: $n inputs, 0 differ" \
     "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
   out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ samples 2>/dev/null | tail -n 1)
-  want_re "samples" '^layer: [0-9]+ inputs, 0 differ$' "$out"
+  want_re "samples" '^layer: [1-9][0-9]* inputs, 0 differ$' "$out"
   want_eq "sample runs >= samples" 1 "$([ "$(last_num "$out" 1)" -ge "$(find samples -name expect.yaml | wc -l)" ] 2>/dev/null && echo 1)"
   want_re "self-test" ' 0 failed$' "$(scripts/test-check-estimates-layer.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_TOOLS() {
+  need gcc clang cmake node || return
   local out n
   out=$(scripts/check-tools.sh 2>&1 | tail -n 1)
-  want_re "tools" '^tools: [0-9]+ checked, 0 mismatched$' "$out"
+  want_re "tools" '^tools: [1-9][0-9]* checked, 0 mismatched$' "$out"
   n=$(awk '$0 !~ /^[[:space:]]*(#|$)/ && ($3 == "" || $3 == "linux")' toolchain.txt | wc -l)
   want_eq "tools count" "$n" "$(last_num "$out" 1)"
 }
 
 goal_G_REPO_SELFTESTS() {
-  want_re "selftests" '^selftests: [0-9]+ scripts, 0 without test, 0 failed$' "$(scripts/check-selftests.sh 2>&1 | tail -n 1)"
+  need gcc clang cmake ctest nm objdump node || return
+  need_py yaml jsonschema openpyxl || return
+  want_re "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 failed$' "$(scripts/check-selftests.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_RED_FIRST() {
+  need node || return
   local out
   out=$(scripts/check-red-first.sh "$R" 2>&1 | tail -n 1)
   want_re "red-first" '^red-first: [1-9][0-9]* commits, 0 not red$' "$out"
@@ -534,7 +597,7 @@ goal_G_REPO_NOREPLY() {
   if [ -z "$global_email" ] || [ "$global_email" = "$NOREPLY" ]; then
     skip "personal email in tracked files: no other global address"
   else
-    want_eq "personal email in tracked files" 0 "$(git grep -nF "$global_email" -- . | wc -l)"
+    want_grep0 "personal email in tracked files" -nF -e "$global_email" -- .
   fi
 }
 
@@ -556,6 +619,7 @@ goal_G_REPO_VERSION() {
 }
 
 goal_G_CORE_BUILD() {
+  need cmake gcc clang || return
   want_eq "core-build" "core-build: 4 configs, 0 failed" "$(scripts/build-core.sh 2>&1 | tail -n 1)"
   want_eq "README build command" "core-build: 1 configs, 0 failed" \
     "$(scripts/build-core.sh --only core-gcc-release 2>&1 | tail -n 1)"
@@ -564,18 +628,20 @@ goal_G_CORE_BUILD() {
 goal_G_CORE_FLAGS() {
   local c
   for c in $CCFGS; do
-    want_re "flags $c" '^flags: [0-9]+ files, 0 missing$' \
+    want_re "flags $c" '^flags: [1-9][0-9]* files, 0 missing$' \
       "$(python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/$c/compile_commands.json 2>&1 | tail -n 1)"
   done
 }
 
 goal_G_CORE_C23_SUBSET() {
-  want_re "c23" '^c23: 12 allowed probes ok on [0-9]+ toolchains, 0 banned uses$' "$(scripts/check-c23-subset.sh core/src cli/src 2>&1 | tail -n 1)"
+  want_re "c23" '^c23: 12 allowed probes ok on [1-9][0-9]* toolchains, 0 banned uses$' "$(scripts/check-c23-subset.sh core/src cli/src 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_UNIT() {
   local c n
+  need ctest || return
   n=$(ctest --test-dir build/core-gcc-debug-san -N 2>/dev/null | sed -nE 's/^Total Tests: ([0-9]+)$/\1/p')
+  want_ge1 "unit tests" "${n:-0}"
   for c in $CCFGS; do
     want_eq "unit $c" "100% tests passed, 0 tests failed out of $n" \
       "$(ctest --test-dir build/$c --output-on-failure 2>&1 | grep -E '^[0-9]+% tests passed')"
@@ -589,47 +655,57 @@ golden_entries() {
 goal_G_CORE_GOLDEN() {
   local c n
   n=$(golden_entries)
+  want_ge1 "golden entries" "$n"
   for c in $CCFGS; do
     want_eq "golden $c" "golden: $n passed, 0 failed, 0 timed out" "$(scripts/run-golden.sh "build/$c/ozen" tests/golden 2>&1 | tail -n 1)"
   done
 }
 
 goal_G_CORE_GRAMMAR() {
-  want_re "grammar" '^grammar: [0-9]+ rules, 0 not covered$' \
+  want_re "grammar" '^grammar: [1-9][0-9]* rules, 0 not covered$' \
     "$(python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_PURE() {
+  need nm || return
   want_eq "pure" "pure: 0 disallowed symbols, 0 disallowed includes" \
     "$(scripts/check-pure.sh core/src build/core-gcc-release/libozen.a build/core-clang-release/libozen.a 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_NOGLOBAL() {
-  want_re "noglobal" '^noglobal: [0-9]+ objects, 0 writable sections$' \
+  need objdump || return
+  want_re "noglobal" '^noglobal: [1-9][0-9]* objects, 0 writable sections$' \
     "$(python3 -B scripts/check-noglobal.py build/core-gcc-release/libozen.a build/core-clang-release/libozen.a 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_NOFLOAT() {
+  need gcc || return
   nofloat "-Icore/include -Icore/src" core/src "core/src/*.c core/src/*.h core/include/*.h"
 }
 
 goal_G_CORE_NOINT128() {
-  want_eq "int128" 0 "$(git grep -nwE '__int128|__uint128_t|_BitInt' -- core cli | wc -l)"
+  want_grep0 "int128" -nwE '__int128|__uint128_t|_BitInt' -- core cli
 }
 
 goal_G_CORE_ARENA_ACCESS() {
-  want_eq "arena structs outside arena.c" 0 "$(git grep -nE 'struct ozni_arena[a-z_]*[[:space:]]*\{' -- core ':!core/src/arena.c' | wc -l)"
+  want_grep0 "arena structs outside arena.c" -nE 'struct ozni_arena[a-z_]*[[:space:]]*\{' -- core ':!core/src/arena.c'
   want_eq "index static_assert" 1 "$(git grep -cF 'static_assert(sizeof(ozni_index) == 4' -- core/src/arena.h | sed 's/.*://')"
 }
 
 goal_G_CORE_OOM() {
-  want_re "oom" '^oom: [0-9]+ files, [0-9]+ points, 0 failures$' "$(build/core-gcc-debug-san/ozen_oom_test tests/golden/*/*.ozen 2>&1 | tail -n 1)"
+  local files n out
+  mapfile -t files < <(find tests/golden -name '*.ozen' | sort)
+  n=${#files[@]}
+  want_ge1 "inputs" "$n"
+  out=$(build/core-gcc-debug-san/ozen_oom_test "${files[@]}" 2>&1 | tail -n 1)
+  want_re "oom" '^oom: [1-9][0-9]* files, [0-9]+ points, 0 failures$' "$out"
+  want_eq "files run" "$n" "$(last_num "$out" 1)"
 }
 
 goal_G_CORE_DIAG_REGISTRY() {
   local out n
   out=$(scripts/check-diag-registry.sh 2>&1 | tail -n 1)
-  want_re "diag" '^diag: [0-9]+ codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' "$out"
+  want_re "diag" '^diag: [1-9][0-9]* codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' "$out"
   want_eq "EST codes that are errors" 0 "$(grep -E '^OZNI_DIAG\([A-Z0-9]+, EST,' core/src/diag_codes.def | grep -cvE ', (WARNING|INFO)\)$')"
   n=$(grep -cvE '^[[:space:]]*(#|$)' core/tests/diag-names.txt)
   want_eq "diag codes = names" "$n" "$(last_num "$out" 1)"
@@ -663,6 +739,7 @@ goal_G_CORE_DETERMINISM() {
 }
 
 goal_G_CORE_FUZZ() {
+  need cmake clang || return
   local out
   out=$(scripts/fuzz-core.sh 600 2>&1 | grep -E '^fuzz-')
   want_re "fuzz-core" '^fuzz-[a-z]+: [1-9][0-9]* execs in ([6-9][0-9]{2}|[0-9]{4,}) s, 0 crashes, 0 leaks, 0 timeouts$' "$out"
@@ -670,7 +747,7 @@ goal_G_CORE_FUZZ() {
 }
 
 goal_G_TYPE_SEVERITY_TABLE() {
-  want_re "severity" '^severity: [0-9]+ examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched$' \
+  want_re "severity" '^severity: [1-9][0-9]* examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched$' \
     "$(python3 -B scripts/check-severity-table.py ${SEVERITY_PHASE:+--phase $SEVERITY_PHASE} core/tests/severity-examples.txt core/src/diag_codes.def stdlib 2>&1 | tail -n 1)"
 }
 
@@ -679,25 +756,27 @@ definitions() {
 }
 
 goal_G_STD_LISTS() {
+  need_py yaml || return
   definitions
-  want_re "lists" '^lists: [0-9]+ listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
+  want_re "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
     "$(python3 -B tools/stdcheck/lists.py spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml build/definitions.json 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_STATIC() {
   definitions
-  want_re "std-static" '^std-static: [0-9]+ definitions, 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$' \
+  want_re "std-static" '^std-static: [1-9][0-9]* definitions, 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$' \
     "$(python3 -B tools/stdcheck/static.py build/definitions.json 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_PROVENANCE() {
   definitions
-  want_re "provenance" '^provenance: [0-9]+ values, 0 without source$' "$(python3 -B tools/stdcheck/provenance.py build/definitions.json 2>&1 | tail -n 1)"
+  want_re "provenance" '^provenance: [1-9][0-9]* values, 0 without source$' "$(python3 -B tools/stdcheck/provenance.py build/definitions.json 2>&1 | tail -n 1)"
   want_re "provenance of estimates" '^provenance: [1-9][0-9]* values, 0 without source$' \
     "$(python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_SOURCES() {
+  need_py yaml || return
   definitions
   want_re "sources" '^sources: .*0 missing fields, 0 quote mismatches, 0 provisional without search' \
     "$(python3 -B tools/stdcheck/sources.py build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
@@ -708,14 +787,15 @@ goal_G_STD_SOURCES() {
 goal_G_EST_ORACLE() {
   local out
   out=$(python3 -B scripts/es-oracle.py --ozen $OZ estimates 2>/dev/null | tail -n 1)
-  want_re "oracle" '^oracle: [0-9]+ cases, 0 differ$' "$out"
+  want_re "oracle" '^oracle: [1-9][0-9]* cases, 0 differ$' "$out"
   want_eq "cases >= 36" 1 "$([ "$(last_num "$out" 1)" -ge 36 ] 2>/dev/null && echo 1)"
   want_re "self-test" ' 0 failed$' "$(scripts/test-es-oracle.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_PHRASES() {
+  need node || return
   definitions
-  want_re "phrases" '^phrases: [0-9]+ keys, 0 missing in ja, 0 missing in en, 0 unknown args$' \
+  want_re "phrases" '^phrases: [1-9][0-9]* keys, 0 missing in ja, 0 missing in en, 0 unknown args$' \
     "$(node renderers/tools/phrases-check.mjs build/definitions.json phrases 2>&1 | tail -n 1)"
 }
 
@@ -725,11 +805,13 @@ goal_G_SCHED_CHECK() {
 }
 
 goal_G_API_EXPORTS() {
+  need nm || return
   want_eq "exports" "recipe_build recipe_default_config recipe_free_string " \
     "$(nm -g --defined-only build/core-gcc-release/libozen.a | awk 'NF==3{print $3}' | grep -v '^ozni_' | sort -u | tr '\n' ' ')"
 }
 
 goal_G_API_HEADER() {
+  need gcc clang || return
   local cc std
   for cc in gcc clang; do
     for std in c17 c23; do
@@ -740,13 +822,14 @@ goal_G_API_HEADER() {
 }
 
 goal_G_API_SCHEMA() {
+  need_py jsonschema || return
   local out
   scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --json build/results/json >/dev/null 2>&1
   want_re "json" '^json: [1-9][0-9]* files, 0 invalid$' "$(python3 -B tools/jsoncheck/validate.py schemas build/results/json 2>&1 | tail -n 1)"
   want_re "schema of the goldens and samples" '^schema: [1-9][0-9]* results, 0 invalid$' \
     "$(python3 -B scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)"
   out=$(python3 -B scripts/check-record-origins.py --ozen $OZ --schema schemas/result.schema.json tests/golden/record 2>&1 | tail -n 1)
-  want_re "record-origins" '^record-origins: [0-9]+ outputs, 0 problems, 0 enumeration values unseen$' "$out"
+  want_re "record-origins" '^record-origins: [1-9][0-9]* outputs, 0 problems, 0 enumeration values unseen$' "$out"
   want_eq "record outputs >= 20" 1 "$([ "$(last_num "$out" 1)" -ge 20 ] 2>/dev/null && echo 1)"
 }
 
@@ -761,6 +844,7 @@ goal_G_CLI_TESTS() {
 }
 
 goal_G_PLAT_LINUX() {
+  need nm gcc swiftc java javac || return
   want_eq "dynamic symbols" "recipe_build recipe_default_config recipe_free_string " \
     "$(nm -D --defined-only build/core-gcc-release/libozen.so | awk 'NF==3{print $3}' | grep -vE '^(_init|_fini)$' | sort | tr '\n' ' ')"
   want_re "swift" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(bindings/linux/swift-test.sh build/core-gcc-release 2>&1 | tail -n 1)"
@@ -768,6 +852,8 @@ goal_G_PLAT_LINUX() {
 }
 
 goal_G_PLAT_WASM() {
+  need node google-chrome || return
+  want_ge1 "golden entries" "$(golden_entries)"
   want_eq "wasm golden" "golden: $(golden_entries) passed, 0 failed, 0 timed out" "$(scripts/run-golden.sh 'node build/core-wasm/ozen.js' tests/golden 2>&1 | tail -n 1)"
   want_re "worker" '^worker: [1-9][0-9]* inputs, 0 mismatches$' "$(bindings/wasm/worker-test.sh 2>&1 | tail -n 1)"
   want_eq "wasm digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(scripts/digest.sh 'node build/core-wasm/ozen.js' tests/golden samples)"
@@ -824,6 +910,7 @@ ci_goal_result() {
 }
 
 goal_G_PLAT_IOS() {
+  need gh unzip || return
   local id
   id=$(ci_job_run ios)
   want_ge1 "ios run covering HEAD" "${id:-none}"
@@ -833,6 +920,7 @@ goal_G_PLAT_IOS() {
 }
 
 goal_G_PLAT_ANDROID() {
+  need gh || return
   local id
   id=$(ci_job_run android)
   want_ge1 "android run covering HEAD" "${id:-none}"
@@ -849,6 +937,7 @@ goal_G_PLAT_CI() {
 }
 
 goal_G_REPO_TOOLS_CI() {
+  need gh || return
   local id j
   id=$(ci_job_run $(cat ci/jobs.txt))
   want_ge1 "run of every job covering HEAD" "${id:-none}"
@@ -857,11 +946,13 @@ goal_G_REPO_TOOLS_CI() {
 }
 
 goal_G_SAMPLE_CHECK() {
+  need_py yaml || return
   want_re "samples" '^samples: [1-9][0-9]* samples, [0-9]+ expectations, 0 failed$' \
     "$(python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples 2>&1 | tail -n 1)"
 }
 
 goal_G_REND_TESTS() {
+  need node ctest nm || return
   local out pass_n rtest
   out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (pass|fail)')
   want_eq "renderer failures" "# fail 0" "$(grep '^# fail' <<< "$out")"
@@ -875,8 +966,8 @@ goal_G_REND_SELFCONTAINED() {
 }
 
 goal_G_REND_BROWSER_SAFE() {
-  want_eq "node-only references" 0 \
-    "$(git grep -nE "from ['\"](node:[^'\"]*|fs|path|process|child_process|os)(/[^'\"]*)?['\"]|import\\(['\"](node:|fs|path|os)|require\\(|\\bprocess\\." -- renderers/lib | wc -l)"
+  need node google-chrome || return
+  want_grep0 "node-only references" -nE "from ['\"](node:[^'\"]*|fs|path|process|child_process|os)(/[^'\"]*)?['\"]|import\\(['\"](node:|fs|path|os)|require\\(|\\bprocess\\." -- renderers/lib
   want_re "browser" '^browser: [1-9][0-9]* inputs, 0 mismatches$' "$(renderers/tools/browser-test.sh 2>&1 | tail -n 1)"
 }
 
@@ -896,8 +987,7 @@ goal_G_REND_PHRASES_RENDER() {
 }
 
 goal_G_SAMPLE_STD_ONLY() {
-  want_eq "declarations in samples" 0 \
-    "$(git grep -nE '^[[:space:]]*(local[[:space:]]+)?(ingredient|action|unit|kind|vessel|dirt|trait)[[:space:]]' -- samples | wc -l)"
+  want_grep0 "declarations in samples" -nE '^[[:space:]]*(local[[:space:]]+)?(ingredient|action|unit|kind|vessel|dirt|trait)[[:space:]]' -- samples
 }
 
 goal_G_BUNDLE_STABLE() {

@@ -1,0 +1,10 @@
+# GOAL<TAB>TOOL<TAB>REASON: a tool that a script called by the goal names, but that the goal never runs.
+G-REPO-TOOLS	emcc	scripts/check-tools.sh probes only the tools of toolchain.txt for its host (linux: gcc, clang, cmake, node, python3 and its packages)
+G-REPO-TOOLS	java	scripts/check-tools.sh probes only the tools of toolchain.txt for its host (linux: gcc, clang, cmake, node, python3 and its packages)
+G-REPO-TOOLS	google-chrome	scripts/check-tools.sh probes only the tools of toolchain.txt for its host (linux: gcc, clang, cmake, node, python3 and its packages)
+G-REPO-TOOLS	xcodebuild	scripts/check-tools.sh probes only the tools of toolchain.txt for its host (linux: gcc, clang, cmake, node, python3 and its packages)
+G-REPO-SELFTESTS	emcc	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
+G-REPO-SELFTESTS	java	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
+G-REPO-SELFTESTS	google-chrome	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
+G-REPO-SELFTESTS	xcodebuild	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
+G-CORE-C23-SUBSET	emcc	scripts/check-c23-subset.sh adds the emcc toolchain only when emcc is present
