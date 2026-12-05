@@ -2,3 +2,4 @@ build/
 __pycache__/
 data/mext-fct-2023/source/
 dist/
+out/
