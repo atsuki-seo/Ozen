@@ -906,9 +906,73 @@ goal_G_SAMPLE_CHECK() {
 
 goal_G_REND_TESTS() {
   need node || return
-  local out calls
-  calls=$(cat renderers/test/*.test.mjs 2>/dev/null | grep -oE '(^|[^.[:alnum:]_])test\(' | wc -l)
+  local out counts calls
+  counts=$(python3 -B - renderers/test/*.test.mjs <<'PY'
+import re, sys
+
+CALL = re.compile(r"(?:^|[^.\w])test\(", re.M)
+
+
+def elements(text):
+    depth, n, last, quote, i = 0, 0, "", "", 0
+    while i < len(text):
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 1
+            elif ch == quote:
+                quote = ""
+        elif ch in "'\"`":
+            quote = ch
+        elif ch == "/" and last in ":,([":
+            quote = "/"
+        elif ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth == 0:
+                return n + (last not in ",[")
+        elif ch == "," and depth == 1:
+            n += 1
+        if not ch.isspace():
+            last = ch if not quote or ch == quote else last
+        i += 1
+    return None
+
+
+def size(expr, src):
+    if expr.startswith("["):
+        return elements(expr)
+    m = re.search(r"^const " + re.escape(expr) + r" = (\[.*?^\]);", src, re.M | re.S)
+    return elements(m.group(1)) if m and re.fullmatch(r"\w+", expr) else None
+
+
+calls = unknown = 0
+for path in sys.argv[1:]:
+    src = open(path, encoding="utf-8").read()
+    lines = src.split("\n")
+    i = 0
+    while i < len(lines):
+        m = re.fullmatch(r"for \(const .+ of (.+)\) \{", lines[i])
+        if m:
+            j = i + 1
+            while j < len(lines) and lines[j] != "}":
+                j += 1
+            k = len(CALL.findall("\n".join(lines[i + 1:j])))
+            n = size(m.group(1), src)
+            if k and n is None:
+                unknown += 1
+            calls += k * (n or 0)
+            i = j + 1
+            continue
+        calls += len(CALL.findall(lines[i]))
+        i += 1
+print(calls, unknown)
+PY
+)
+  calls=${counts% *}
   want_ge1 "test( calls" "$calls"
+  want_eq "top-level loops of unknown size" 0 "${counts#* }"
   out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (tests|fail|skipped|todo) ')
   want_eq "renderer tests" "# tests $calls" "$(grep '^# tests ' <<< "$out")"
   want_eq "renderer failures" "# fail 0" "$(grep '^# fail ' <<< "$out")"
