@@ -1108,6 +1108,18 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-goals.sh — S1533, run the other checks after a failed `need` (`need node` without `|| return` in `G-STD-PHRASES`): `need-tool-missing` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1534, make `need_py` a no-op: `need-module-missing` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1535, skip the commands of `scripts/selftests.txt`: `selftest-tool-undeclared` and `plan-path-in-selftest` failed. Restored: pass
+- P1-3 (2026-12-06): `scripts/test-check-commit-separation.sh` committed in `349feb0` and failing there (`21 cases, 21 failed`), before `scripts/check-commit-separation.sh` (`dfba351`); `scripts/test-check-red-first.sh` committed in `001319d` and failing there (`12 cases, 12 failed`), before `scripts/check-red-first.sh` (`a495f8a`). The separation check picks its mode itself when it gets no argument (the staged files when the index differs from `HEAD`, else `OZEN_PUSH_RANGE`, else `HEAD`), so its self-test covers S1541–S1543; the goal passes no mode. For the staged files, `e` counts the files with expectations and `mixed` is 0 or 1. `G-VOCAB-EXPECT-INDEPENDENT` was removed in `dfba351` rather than in P1-4, since its pair moved to `scripts/separation-rules.txt` there (S1540) and its old call no longer matched the checker. With the change of `dfba351` staged, `.githooks/pre-commit` exited 0 (`separation: staged: 3 files, 0 with expectations, 0 mixed`). `G-REPO-RED-FIRST` declares `node gh cmake` and fails here on `node` and `cmake`.
+- Confirmed in P1-3, in part: `gh run list --workflow ci.yml --branch main --status success --json headSha` works here with the user's token (newest head `ceaac5e`). The token of a job in `checks` is confirmed at the first run of P2-3.
+- Mutation check: sh/test-check-commit-separation.sh — S1540, read only the first pair: `second-pair-mixed` and `pairs-not-crossed` failed. Restored: pass
+- Mutation check: sh/test-check-commit-separation.sh — S1541, read the working tree (`git diff HEAD`) instead of the index: `staged-ignores-the-working-tree` failed. Restored: pass. The part of `sh/test-pre-commit.sh` comes with its index copy in P1-8 (S1575).
+- Mutation check: sh/test-check-commit-separation.sh — S1542, ignore `OZEN_PUSH_RANGE`: `auto-push-range` failed. Restored: pass
+- Mutation check: sh/test-check-commit-separation.sh — S1543, read the whole history for `HEAD`: `head-alone`, `head-mixed` and `auto-head` failed. Restored: pass
+- Mutation check: sh/test-check-commit-separation.sh — S1544, pass with `n` = 0 for the staged files: `empty-input` failed; for a range: `empty-range` failed. Restored: pass
+- Mutation check: sh/test-check-commit-separation.sh — S1606, fail on an unusable range: `range-from-zeros` and `range-from-unreachable` failed. Restored: pass
+- Mutation check: sh/test-check-red-first.sh — S1536, let a failed build count as red again: `build-failed` failed. Restored: pass
+- Mutation check: sh/test-check-red-first.sh — S1545, start from `HEAD~1`: `since-success` and `since-newest-proper-ancestor` failed. Restored: pass
+- Mutation check: sh/test-check-red-first.sh — S1546, accept the run at `HEAD`: `since-newest-proper-ancestor` and `run-at-head` failed. Restored: pass
+- Mutation check: sh/test-check-red-first.sh — S1547, require `e >= 1`: `no-expectations` failed; read the excepted commits: `exception-skipped` failed. Restored: pass
 
 ---
 
