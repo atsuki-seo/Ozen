@@ -1,8 +1,0 @@
-ir tomatoSalad
-  %1 = in tomato : Tomato 2 pcs
-  %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<shape: cut(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-ir dinner
-  %1 = in tomato : Tomato 2 pcs
-  %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<shape: cut(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

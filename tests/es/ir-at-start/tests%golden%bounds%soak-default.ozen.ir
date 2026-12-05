@@ -1,8 +1,0 @@
-ir lunch
-  %1 = in rice : Rice 300 g
-  %2 = op soak %1 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-  %3 = in cucumber : Cucumber 1 pcs
-  %4 = op cut %3 style=slice size=3 mm : Cucumber -> Cucumber<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op combine %2, %4 : Rice<prep has soaked(1800 s)>, Cucumber<shape: cut(slice, 3 mm)> -> Mixture<contains Rice<prep has soaked(1800 s)>, contains Cucumber<shape: cut(slice, 3 mm)>> 370..500 g [0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

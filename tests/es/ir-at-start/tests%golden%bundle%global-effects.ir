@@ -1,5 +1,0 @@
-ir naanPlate
-  %1 = in naan : Naan 1 pcs
-  %2 = choose warm %1 : Naan -> Naan 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] | oven [HeatSource<oven>; 300..480 s] }
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,5 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op hold %1 minutes=240 s : Rice -> Rice 300 g [Pot; 240 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,9 +1,0 @@
-ir broth
-  %1 = in water : Water 200 ml
-  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
-error REC003 servingsMissing switch-option.ozen:2:8-2:13 args=["broth"]: servings missing
-error REC005 sourceMissing switch-option.ozen:2:8-2:13 args=["broth"]: source missing
-error REC004 positionMissing switch-option.ozen:4:5-4:18 args=["water"]: position missing
-error REC004 positionMissing switch-option.ozen:6:3-6:27 args=["warm"]: position missing
-result error errors=4 warnings=0 infos=0
-exit 1

@@ -1,4 +1,0 @@
-ir curry
-warning LIN005 unusedValue recipes/curry.ozen:2:17-2:21 args=["rice", "Rice"]: unused value
-result ok errors=0 warnings=1 infos=0
-exit 0

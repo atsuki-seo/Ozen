@@ -1,9 +1,0 @@
-ir hiyayakko
-  %1 = in tofu : Tofu 1 pcs
-  %2 = op slowChill %1 time=3 ml : Tofu -> Tofu 1 pcs [hands; 3 s]
-  %3 = op chill %2 time=3 ml : Tofu -> Tofu 1 pcs [Chilling; 3 s; unattended]
-  %4 = op chill %3 time=3 ml : Tofu -> Tofu 1 pcs [Chilling; 3 s; unattended]
-error TYP001 dimension default-unchecked.ozen:1:40-1:44 args=["Volume", "Time"]: dimension
-error TYP001 dimension default-unchecked.ozen:4:41-4:45 args=["Volume", "Time"]: dimension
-result error errors=2 warnings=0 infos=0
-exit 1

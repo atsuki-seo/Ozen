@@ -1,7 +1,0 @@
-info NAM006 localOverride action.ozen:2:1-5:2 args=["cut", "std.prelude"]: local override
-info NAM006 localOverride action.ozen:6:1-8:2 args=["simmer", "std.prelude"]: local override
-error NAM001 undefined action.ozen:7:9-7:15 args=["heatUp"]: undefined
-info NAM006 localOverride action.ozen:9:1-16:2 args=["cookRice", "std.prelude"]: local override
-error NAM001 undefined action.ozen:18:29-18:40 args=["AutoCooking"]: undefined
-result error errors=2 warnings=0 infos=3
-exit 1

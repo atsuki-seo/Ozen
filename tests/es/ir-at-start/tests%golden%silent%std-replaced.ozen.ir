@@ -1,9 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = in carrot : Carrot 1 pcs
-  %4 = op peel %3 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %5 = op combine %2, %4 : Onion<shape: peeled>, Carrot<shape: peeled> -> Mixture<contains Onion<shape: peeled>, contains Carrot<shape: peeled>> 300..450 g [0 s]
-error NAM024 reservedName std-replaced.ozen:2:1-2:14 args=["Mixture"]: reserved name
-result error errors=1 warnings=0 infos=0
-exit 1

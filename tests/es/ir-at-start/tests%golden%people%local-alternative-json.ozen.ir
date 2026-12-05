@@ -1,9 +1,0 @@
-ir lunch
-  %1 = in tofu : Tofu 200 g
-  %2 = op cut %1 style=dice size=3 mm : Tofu -> Tofu<shape: cut(dice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = buy Naan : Naan 2 pcs
-  wave 1
-  %4 = plate perPerson choice { %2 dish=dicedTofu: 1, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment local-alternative-json.ozen:8:6-8:11: unlimited equipment
-result ok errors=0 warnings=0 infos=1
-exit 0

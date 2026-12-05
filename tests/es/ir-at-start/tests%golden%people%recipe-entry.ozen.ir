@@ -1,9 +1,0 @@
-ir plainRice
-  %1 = in rice : Rice 150 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
-info ASM002 noPlating recipe-entry.ozen:2:8-2:17 args=["plainRice"]: no plating
-info ASM004 unlimitedEquipment recipe-entry.ozen:2:8-2:17: unlimited equipment
-info ASM005 defaultServings recipe-entry.ozen:2:8-2:17 args=["2"]: default servings
-error TYP030 peopleCount recipe-entry.ozen:9:11-9:41 args=["3", "2"]: people count
-result error errors=1 warnings=0 infos=3
-exit 1

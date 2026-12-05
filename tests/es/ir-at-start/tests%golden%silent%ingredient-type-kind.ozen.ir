@@ -1,7 +1,0 @@
-ir stew
-  %1 = in greens : Vegetable 100 g
-  %2 = op wash %1 : Vegetable -> Vegetable 100 g [hands, Washing; 60..180 s]
-error TYP029 declarationKind ingredient-type-kind.ozen:4:13-4:22 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
-error TYP029 declarationKind ingredient-type-kind.ozen:5:12-5:16 args=["Heat", "ingredient, alias", "enum"]: declaration kind
-result error errors=2 warnings=0 infos=0
-exit 1

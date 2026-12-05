@@ -1,9 +1,0 @@
-ir porkGinger
-  %1 = in pork : Pork 600 g
-  %2 = op wash %1 : Pork -> Pork<prep has washed> 600 g [hands, Washing; 60..180 s]
-info ASM002 noPlating skip-last-result.ozen:2:8-2:18 args=["porkGinger"]: no plating
-info ASM004 unlimitedEquipment skip-last-result.ozen:2:8-2:18: unlimited equipment
-info ASM009 notEvaluated skip-last-result.ozen:8:3-8:46 args=["kitchen.stove.burners"]: not evaluated
-info SCH002 kitchenDependent skip-last-result.ozen:8:24-8:45 args=["kitchen.stove.burners"]: kitchen dependent
-result ok errors=0 warnings=0 infos=4
-exit 0

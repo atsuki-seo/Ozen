@@ -1,6 +1,0 @@
-ir tamanegiItame
-  %1 = in onion : Onion 1 pcs
-  %2 = op fry %1 heat=medium : Onion -> Onion<doneness: done, browning: light> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 0 s]
-error NAM012 arity arity-missing.ozen:3:15-3:25 args=["fry", "time"]: arity
-result error errors=1 warnings=0 infos=0
-exit 1

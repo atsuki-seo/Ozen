@@ -1,5 +1,0 @@
-ir soup
-  %1 = in water : Water 200 ml
-  %2 = choose warm %1 : Water -> Water 200 ml { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
-result ok errors=0 warnings=0 infos=0
-exit 0

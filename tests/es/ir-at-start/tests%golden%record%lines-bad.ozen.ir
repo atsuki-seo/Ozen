@@ -1,9 +1,0 @@
-ir broth
-  %1 = in water : Water 200 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-error TYP025 recordMark lines-bad.ozen:7:46-7:54 args=["lines", "part"]: record mark
-error TYP025 recordMark lines-bad.ozen:7:62-7:64 args=["lines", "number"]: record mark
-error TYP025 recordMark lines-bad.ozen:8:3-8:20 args=["lines", "duplicate"]: record mark
-error TYP025 recordMark lines-bad.ozen:8:16-8:19 args=["lines", "number"]: record mark
-result error errors=4 warnings=0 infos=0
-exit 1

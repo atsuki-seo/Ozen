@@ -1,4 +1,0 @@
-ir porkGinger
-info SCH002 kitchenDependent skip-without-entry.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen dependent
-result ok errors=0 warnings=0 infos=1
-exit 0

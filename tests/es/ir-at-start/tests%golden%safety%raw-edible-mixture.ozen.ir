@@ -1,8 +1,0 @@
-ir buriSalad
-  %1 = in buri : Buri 200 g
-  %2 = op cut %1 style=slice size=10 mm : Buri -> Buri<shape: cut(slice, 10 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = in cabbage : Cabbage 100 g
-  %4 = op cut %3 style=julienne size=1 mm : Cabbage -> Cabbage<shape: cut(julienne, 1 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op combine %2, %4 : Buri<shape: cut(slice, 10 mm)>, Cabbage<shape: cut(julienne, 1 mm)> -> Mixture<contains Buri<shape: cut(slice, 10 mm)>, contains Cabbage<shape: cut(julienne, 1 mm)>> 300 g with Hazard, RawEdible [0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,9 +1,0 @@
-ir washedTofu
-  %1 = in tofu : Tofu 1 pcs
-  %2 = op wash %1 : Tofu -> Tofu<prep has washed> 1 pcs [hands, Washing; 60..180 s]
-ir washedMilk
-  %1 = in milk : Milk 200 ml
-  %2 = op wash %1 : Milk -> Milk 200 ml [hands, Washing; 60..180 s]
-error TYP027 effectLost wash-tofu.ozen:12:3-12:7 args=["wash", "Milk"]: effect lost
-result error errors=1 warnings=0 infos=0
-exit 1

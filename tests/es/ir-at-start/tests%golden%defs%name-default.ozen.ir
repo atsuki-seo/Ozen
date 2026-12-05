@@ -1,7 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error NAM001 undefined name-default.ozen:2:39-2:48 args=["grindTime"]: undefined
-error NAM001 undefined name-default.ozen:2:65-2:74 args=["fullTurns"]: undefined
-result error errors=2 warnings=0 infos=0
-exit 1

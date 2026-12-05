@@ -1,7 +1,0 @@
-ir karaage
-  %1 = in chicken : Chicken 600 g
-  %2 = op fry %1 time=240 s heat=medium : Chicken -> Chicken<doneness: done, browning: light> 600 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 240 s]
-  %3 = op fry %2 time=60 s heat=medium : Chicken<doneness: done, browning: light> -> Chicken<doneness: done, browning: light> 600 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 60 s]
-info SCH002 kitchenDependent count-kitchen.ozen:14:6-14:27 args=["kitchen.stove.burners"]: kitchen dependent
-result ok errors=0 warnings=0 infos=1
-exit 0

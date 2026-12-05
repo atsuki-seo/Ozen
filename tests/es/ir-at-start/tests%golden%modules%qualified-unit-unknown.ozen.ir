@@ -1,6 +1,0 @@
-ir gohan
-  %1 = in rice : Rice
-  %2 = op wash %1 : Rice -> Rice<prep has washed> [hands, Washing; 60..180 s]
-error NAM011 unknownUnit qualified-unit-unknown.ozen:3:23-3:32 args=["jp.cupp"]: unknown unit
-result error errors=1 warnings=0 infos=0
-exit 1

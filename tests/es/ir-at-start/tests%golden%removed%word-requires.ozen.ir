@@ -1,4 +1,0 @@
-error SYN018 removedSyntax word-requires.ozen:2:20-2:28 args=["requires", "uses"]: removed syntax
-error SYN003 unexpectedToken word-requires.ozen:6:7-6:8 args=["="]: unexpected token
-result error errors=2 warnings=0 infos=0
-exit 1

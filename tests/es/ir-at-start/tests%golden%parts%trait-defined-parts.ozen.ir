@@ -1,5 +1,0 @@
-ir buriDaikon
-  %1 = in buriBelly : Buri<belly> 300 g
-  %2 = op braise %1 : Buri<belly> -> Buri<belly, doneness: done> 300 g [0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

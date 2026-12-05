@@ -1,7 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-info ASM002 noPlating entry-only.ozen:2:8-2:13 args=["gohan"]: no plating
-info ASM004 unlimitedEquipment entry-only.ozen:2:8-2:13: unlimited equipment
-result ok errors=0 warnings=0 infos=2
-exit 0

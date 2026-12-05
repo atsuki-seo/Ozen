@@ -1,7 +1,0 @@
-ir onionSalad
-  %1 = in onion : Onion 1 pcs
-  %2 = op cut %1 style=slice size=3 mm : Onion -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP001 dimension diag-json-fields.ozen:6:15-6:26 args=["Mass", "Time"]: dimension
-error TYP006 stateRequired diag-json-fields.ozen:7:20-7:25 args=["cut", "x", "onion"]: state required
-result error errors=2 warnings=0 infos=0
-exit 1

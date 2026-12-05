@@ -1,4 +1,0 @@
-error TYP029 declarationKind kind-leaves-lines.ozen:6:21-6:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
-error TYP029 declarationKind kind-leaves-lines.ozen:7:11-7:15 args=["heat", "dirt, a food parameter", "a parameter that is not a food"]: declaration kind
-result error errors=2 warnings=0 infos=0
-exit 1

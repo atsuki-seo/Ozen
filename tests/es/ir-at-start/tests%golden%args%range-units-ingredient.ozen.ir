@@ -1,5 +1,0 @@
-ir tea
-  %1 = in sugar : Sugar 0.5..2 ml
-  %2 = op mix %1 : Sugar -> Sugar 0.5..2 ml [hands, MixingBowl; 30..120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

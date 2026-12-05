@@ -1,6 +1,0 @@
-ir seasoning
-  %1 = in salt : Salt 0..2 g
-  %2 = op mix %1 : Salt -> Salt 0..2 g [hands, MixingBowl; 30..120 s]
-error TYP021 nonPositiveAmount amount-range-zero.ozen:3:11-3:17 args=["salt", "0..2 g"]: non positive amount
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,6 +1,0 @@
-ir curry
-error NAM001 undefined module.ozen:4:5-4:9 args=["stir"]: undefined
-error NAM001 undefined module.ozen:4:10-4:13 args=["pot"]: undefined
-error NAM001 undefined module.ozen:6:29-6:34 args=["Curry"]: undefined
-result error errors=3 warnings=0 infos=0
-exit 1

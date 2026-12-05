@@ -1,8 +1,0 @@
-ir strawberrySauce
-  %1 = in strawberry : Strawberry 100 g
-  %2 = op blend %1 : Strawberry -> Strawberry<shape: pureed> 100 g [Blending; 30..90 s]
-  %3 = op cut %2 style=slice size=3 mm : Strawberry<shape: pureed> -> Strawberry<shape: cut(slice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP007 cutCoarser blend-after-pureed.ozen:4:16-4:40 args=["pureed", "slice"]: cut coarser
-error TYP006 stateRequired blend-after-pureed.ozen:4:20-4:25 args=["cut", "x", "puree"]: state required
-result error errors=2 warnings=0 infos=0
-exit 1

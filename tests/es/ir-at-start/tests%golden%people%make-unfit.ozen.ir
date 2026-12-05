@@ -1,9 +1,0 @@
-ir dinner
-  %1 = in dashi : Dashi
-  %2 = op boil %1 time=180 s : Dashi -> Dashi<doneness: done> [HeatSource<stovetop>, Pot; 180 s; unattended]
-  wave 1
-  %3 = plate perPerson %2 dish=misoSoup on SoupBowl [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment make-unfit.ozen:8:6-8:12: unlimited equipment
-error TYP012 rangeViolation make-unfit.ozen:9:19-9:27 args=["servings", "misoSoup", "1.."]: range violation
-result error errors=1 warnings=0 infos=1
-exit 1

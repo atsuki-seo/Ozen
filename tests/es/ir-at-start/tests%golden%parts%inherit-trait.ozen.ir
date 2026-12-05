@@ -1,8 +1,0 @@
-ir porkRoast
-  %1 = in roastCut : Pork<shoulderLoin> 300 g
-  %2 = op roastLoin %1 : Pork<shoulderLoin> -> Pork<shoulderLoin, doneness: done> 300 g [0 s]
-  %3 = in braiseCut : Pork<shoulderLoin> 200 g
-  %4 = op braise %3 : Pork<shoulderLoin> -> Pork<shoulderLoin, doneness: done> 200 g [0 s]
-warning LIN005 unusedValue inherit-trait.ozen:9:7-9:14 args=["roasted", "Pork<shoulderLoin, doneness: done>"]: unused value
-result ok errors=0 warnings=1 infos=0
-exit 0

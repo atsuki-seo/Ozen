@@ -1,6 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op stand %1 wait=60 s : Rice -> Rice 300 g [hands; 120 s]
-  %3 = op stand %2 wait=300 s : Rice -> Rice 300 g [hands; 300 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

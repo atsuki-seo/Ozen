@@ -1,8 +1,0 @@
-ir salad
-  %1 = in carrot : Carrot 1 pcs
-  %2 = in onion : Onion 1 pcs
-  %3 = op combine %1, %2 : Carrot, Onion -> Mixture<contains Carrot, contains Onion> 300..450 g [0 s]
-  %4 = op cut %3 style=slice size=3 mm : Mixture<contains Carrot, contains Onion> -> Mixture<contains Carrot<shape: cut(slice, 3 mm)>, contains Onion<shape: cut(slice, 3 mm)>> 300..450 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP006 stateRequired list-alt-mixed.ozen:6:29-6:34 args=["cut", "x", "onion"]: state required
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,6 +1,0 @@
-ir tamanegiItame
-  %1 = in onion : Onion 1 pcs
-  %2 = op fry %1 time=300 s heat=low : Onion -> Onion<doneness: done, browning: light> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat"]: duplicate argument
-result error errors=1 warnings=0 infos=0
-exit 1

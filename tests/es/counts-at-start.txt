@@ -1,3 +1,0 @@
-golden inputs: 1156
-sample runs: 26
-estimated steps: 19

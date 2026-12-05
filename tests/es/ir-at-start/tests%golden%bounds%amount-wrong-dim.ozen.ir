@@ -1,6 +1,0 @@
-ir seasoning
-  %1 = in salt : Salt
-  %2 = op mix %1 : Salt -> Salt [hands, MixingBowl; 30..120 s]
-error TYP001 dimension amount-wrong-dim.ozen:3:11-3:17 args=["Time", "Mass"]: dimension
-result error errors=1 warnings=0 infos=0
-exit 1

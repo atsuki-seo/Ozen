@@ -1,8 +1,0 @@
-ir salad
-  %1 = in lettuce : Lettuce 1 pcs
-  %2 = op tear %1 : Lettuce -> Lettuce<shape: cut(biteSize)> 1 pcs [hands; 30..120 s]
-  wave 1
-  %3 = plate perPerson %2 [hands, Vessel; 18..60 s]
-error KIT005 vesselMissing position-plate-coverage.ozen:9:5-9:46: vessel missing
-result error errors=1 warnings=0 infos=0
-exit 1

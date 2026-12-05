@@ -1,8 +1,0 @@
-ir soup
-  %1 = in cream : Cream 100 ml
-  %2 = op fluff %1 : Cream -> Cream 100 ml [hands; 120 s]
-error NAM022 unknownAnnotation annotation-typo.ozen:4:15-4:25 args=["unatended"]: unknown annotation
-error NAM022 unknownAnnotation annotation-typo.ozen:6:34-6:50 args=["vesel"]: unknown annotation
-error NAM022 unknownAnnotation annotation-typo.ozen:10:30-10:46 args=["useWithn"]: unknown annotation
-result error errors=3 warnings=0 infos=0
-exit 1

@@ -1,8 +1,0 @@
-error SYN018 removedSyntax recover-block.ozen:6:3-6:11 args=["parallel", "data flow"]: removed syntax
-error SYN003 unexpectedToken recover-block.ozen:11:7-11:8 args=["="]: unexpected token
-error SYN018 removedSyntax recover-block.ozen:13:7-13:12 args=["macro", "action with steps"]: removed syntax
-error SYN018 removedSyntax recover-block.ozen:20:3-20:6 args=["for", "repeat"]: removed syntax
-error SYN003 unexpectedToken recover-block.ozen:20:43-20:44 args=["="]: unexpected token
-error SYN003 unexpectedToken recover-block.ozen:21:7-21:8 args=["="]: unexpected token
-result error errors=6 warnings=0 infos=0
-exit 1

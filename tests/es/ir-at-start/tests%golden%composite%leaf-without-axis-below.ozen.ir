@@ -1,9 +1,0 @@
-ir below
-  %1 = in carrot : Carrot 1 pcs
-  %2 = op wash %1 : Carrot -> Carrot<prep has washed> 1 pcs [hands, Washing; 60..180 s]
-  %3 = in sugar : Sugar 10 g
-  %4 = op combine %2, %3 : Carrot<prep has washed>, Sugar -> Mixture<contains Carrot<prep has washed>, contains Sugar> 160..210 g [0 s]
-  %5 = op keepCool %4 : Mixture<contains Carrot<prep has washed>, contains Sugar> -> Mixture<contains Carrot<prep has washed>, contains Sugar> 160..210 g [hands; 60 s]
-error TYP006 stateRequired leaf-without-axis-below.ozen:12:12-12:17 args=["keepCool", "x", "mixed"]: state required
-result error errors=1 warnings=0 infos=0
-exit 1

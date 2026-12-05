@@ -1,6 +1,0 @@
-error SYN018 removedSyntax recover-line.ozen:6:20-6:21 args=["$", "action with steps"]: removed syntax
-error SYN003 unexpectedToken recover-line.ozen:6:43-6:44 args=[")"]: unexpected token
-error SYN018 removedSyntax recover-line.ozen:7:7-7:8 args=["$", "action with steps"]: removed syntax
-error SYN003 unexpectedToken recover-line.ozen:8:7-8:8 args=["="]: unexpected token
-result error errors=4 warnings=0 infos=0
-exit 1

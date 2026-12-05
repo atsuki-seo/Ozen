@@ -1,6 +1,0 @@
-ir porkShabu
-  %1 = in pork : Pork 200 g
-  %2 = op cut %1 style=slice size=3 mm : Pork -> Pork<shape: cut(slice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error SAF001 undercooked cli-allow-saf.ozen:4:16-4:39 args=["Pork", "raw"]: undercooked
-result error errors=1 warnings=0 infos=0
-exit 1

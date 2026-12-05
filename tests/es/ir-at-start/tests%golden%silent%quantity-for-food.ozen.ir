@@ -1,7 +1,0 @@
-ir salad
-  %1 = op peel : [hands, WorkSurface; 60..120 s]
-  %2 = in onion : Onion 1 pcs
-  %3 = op peel %2 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error TYP015 type quantity-for-food.ozen:6:8-6:13 args=["Food", "Quantity"]: type
-result error errors=1 warnings=0 infos=0
-exit 1

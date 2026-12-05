@@ -1,9 +1,0 @@
-ir dish
-  %1 = in carrot : Carrot 1 pcs
-  %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op finish %2 : Carrot<shape: peeled> -> Carrot<shape: peeled> 1 pcs [hands; 60 s]
-  %4 = op brown %3 : Carrot<shape: peeled> -> Carrot<doneness: done, shape: peeled> 1 pcs [hands, FryingPan; 120 s]
-error TYP028 effectForm effect-form.ozen:2:29-2:45 args=["finish", "doneness >= done"]: effect form
-error TYP028 effectForm effect-form.ozen:5:27-5:61 args=["brown", "<doneness: done | browning: light>"]: effect form
-result error errors=2 warnings=0 infos=0
-exit 1

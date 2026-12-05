@@ -1,7 +1,0 @@
-ir hamburgSteak
-  %1 = in mince : Aibiki 100 ml with Hazard
-  %2 = in leanMince : Aibiki37 100 ml with Hazard
-  %3 = op combine %1, %2 : Aibiki, Aibiki37 -> Mixture<contains Aibiki, contains Aibiki37> 184.5..211 g with Hazard [0 s]
-  %4 = op fry %3 time=300 s heat=medium : Mixture<contains Aibiki, contains Aibiki37> -> Mixture<contains Aibiki<doneness: done>, contains Aibiki37<doneness: done>> 184.5..211 g with Hazard [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

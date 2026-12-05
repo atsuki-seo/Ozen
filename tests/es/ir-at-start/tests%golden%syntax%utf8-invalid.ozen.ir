@@ -1,3 +1,0 @@
-error SYN001 invalidUtf8 utf8-invalid.ozen:2:16-2:17: invalid utf8
-result error errors=1 warnings=0 infos=0
-exit 1

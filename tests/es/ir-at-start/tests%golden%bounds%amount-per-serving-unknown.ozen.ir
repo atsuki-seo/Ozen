@@ -1,7 +1,0 @@
-ir seasoning
-  %1 = in salt : Salt
-  %2 = op mix %1 : Salt -> Salt [hands, MixingBowl; 30..120 s]
-error TYP020 servingsUnknown amount-per-serving-unknown.ozen:3:11-3:26: servings unknown
-error TYP021 nonPositiveAmount amount-per-serving-unknown.ozen:3:11-3:26 args=["salt", "0 g per serving"]: non positive amount
-result error errors=2 warnings=0 infos=0
-exit 1

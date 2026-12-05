@@ -1,6 +1,0 @@
-ir friedPotato
-  %1 = in potato : Potato 1 pcs
-  %2 = in oil : Oil 500 ml
-  %3 = op deepFry %1, %2 time=300 s temp=170 degC : Potato, Oil -> Potato<doneness: done, browning: golden> 1 pcs [hands, HeatSource<stovetop>, Pot<heated: temp>; 300 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

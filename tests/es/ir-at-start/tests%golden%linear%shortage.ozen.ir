@@ -1,4 +1,0 @@
-ir gohan
-error LIN002 insufficient shortage.ozen:3:25-3:43 args=["rice", "400 g", "300 g"]: insufficient
-result error errors=1 warnings=0 infos=0
-exit 1

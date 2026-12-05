@@ -1,9 +1,0 @@
-ir nimono
-  %1 = in cabbage : Cabbage 200 g
-  %2 = op simmer %1 time=300 s heat=low : Cabbage -> Cabbage<doneness: done> 200 g [HeatSource<stovetop>, Pot; 300 s; unattended]
-  %3 = in carrot : Carrot 1 pcs
-  %4 = op combine %2, %3 : Cabbage<doneness: done>, Carrot -> Mixture<contains Cabbage<doneness: done>, contains Carrot> 350..400 g [0 s]
-  %5 = op simmer %4 time=600 s heat=low : Mixture<contains Cabbage<doneness: done>, contains Carrot> -> Mixture<contains Cabbage<doneness: done>, contains Carrot<doneness: done>> 350..400 g [HeatSource<stovetop>, Pot; 600 s; unattended]
-warning SCH004 softBeforeHard hardness-order-warn.ozen:7:18-7:59 args=["Cabbage", "Carrot"]: soft before hard
-result ok errors=0 warnings=1 infos=0
-exit 0

@@ -1,6 +1,0 @@
-ir stirFry
-  %1 = in cabbage : Cabbage 100 g
-  %2 = op fry %1 heat=medium : Cabbage -> Cabbage<doneness: done, browning: light> 100 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 0 s]
-error TYP015 type food-for-time.ozen:7:16-7:21 args=["Quantity", "Food"]: type
-result error errors=1 warnings=0 infos=0
-exit 1

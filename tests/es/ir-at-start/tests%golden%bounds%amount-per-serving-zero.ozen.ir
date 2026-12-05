@@ -1,7 +1,0 @@
-ir seasoning
-  %1 = in salt : Salt 0 g
-  %2 = in sugar : Sugar 200 g
-  %3 = op combine %1, %2 : Salt, Sugar -> Mixture<contains Salt, contains Sugar> 200 g [0 s]
-error TYP021 nonPositiveAmount amount-per-serving-zero.ozen:3:11-3:26 args=["salt", "0 g per serving"]: non positive amount
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,8 +1,0 @@
-ir glazedOnion
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = in sugar : Sugar 10 g
-  %4 = op combine %2, %3 : Onion<shape: peeled>, Sugar -> Mixture<contains Onion<shape: peeled>, contains Sugar> 160..260 g [0 s]
-  %5 = op mix %4 : Mixture<contains Onion<shape: peeled>, contains Sugar> -> Mixture<contains Onion<shape: peeled>, contains Sugar> 160..260 g [hands, MixingBowl; 30..120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

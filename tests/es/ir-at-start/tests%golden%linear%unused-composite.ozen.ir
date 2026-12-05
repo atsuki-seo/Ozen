@@ -1,8 +1,0 @@
-ir boiledCabbage
-  %1 = in cabbage : Cabbage 200 g
-  %2 = op wash %1 : Cabbage -> Cabbage<prep has washed> 200 g [hands, Washing; 60..180 s]
-  %3 = in water : Water 1000 ml
-  %4 = op boilWater %3 : Water -> Water<doneness: done> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
-  %5 = op simmer %2 time=60 s heat=low : Cabbage<prep has washed> -> Cabbage<doneness: done, prep has washed> 200 g [HeatSource<stovetop>, Pot; 60 s; unattended]
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,6 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-error NAM012 arity repeat-zero-body.ozen:7:17-7:26 args=["fry", "time"]: arity
-result error errors=1 warnings=0 infos=0
-exit 1

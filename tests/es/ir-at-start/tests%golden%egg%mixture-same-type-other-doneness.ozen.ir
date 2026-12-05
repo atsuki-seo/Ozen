@@ -1,8 +1,0 @@
-ir porkMix
-  %1 = in pork : Pork 200 g
-  %2 = op simmer %1/2 time=600 s heat=low : Pork -> Pork<doneness: done> 100 g [HeatSource<stovetop>, Pot; 600 s; unattended]
-  %3 = op combine %2, %1/2 : Pork<doneness: done>, Pork -> Mixture<contains Pork<doneness: done>, contains Pork> 200 g with Hazard [0 s]
-  %4 = op mix %3 : Mixture<contains Pork<doneness: done>, contains Pork> -> Mixture<contains Pork<doneness: done>, contains Pork> 200 g with Hazard [hands, MixingBowl; 30..120 s]
-error SAF001 undercooked mixture-same-type-other-doneness.ozen:4:15-4:38 args=["Pork", "raw"]: undercooked
-result error errors=1 warnings=0 infos=0
-exit 1

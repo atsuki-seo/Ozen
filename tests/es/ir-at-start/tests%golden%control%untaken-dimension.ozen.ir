@@ -1,6 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-error TYP001 dimension untaken-dimension.ozen:7:27-7:30 args=["Mass", "Time"]: dimension
-result error errors=1 warnings=0 infos=0
-exit 1

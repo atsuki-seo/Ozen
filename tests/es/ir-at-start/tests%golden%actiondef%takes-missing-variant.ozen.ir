@@ -1,7 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-error TYP032 durationMissing takes-missing-variant.ozen:7:11-7:14 args=["cook/pot"]: duration missing
-error TYP032 durationMissing takes-missing-variant.ozen:11:8-11:12 args=["idle"]: duration missing
-result error errors=2 warnings=0 infos=0
-exit 1

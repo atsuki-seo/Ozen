@@ -1,6 +1,0 @@
-ir porkSaute
-  %1 = in pork : Pork 200 g
-  %2 = op trim %1 : Pork -> Pork 200 g [hands, WorkSurface, CuttingSurface; 60 s]
-  %3 = op sear %2 : Pork -> Pork<doneness: done> 200 g [hands, HeatSource<stovetop>, FryingPan; 120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

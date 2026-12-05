@@ -1,8 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error TYP029 declarationKind kind-rule-after.ozen:3:23-3:28 args=["Onion", "trait", "ingredient"]: declaration kind
-error TYP029 declarationKind kind-rule-after.ozen:4:21-4:24 args=["Pot", "trait", "kind"]: declaration kind
-error TYP029 declarationKind kind-rule-after.ozen:5:24-5:30 args=["starch", "trait", "dirt"]: declaration kind
-result error errors=3 warnings=0 infos=0
-exit 1

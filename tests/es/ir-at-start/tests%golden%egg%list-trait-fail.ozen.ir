@@ -1,8 +1,0 @@
-ir sweetCream
-  %1 = in cream : Cream 200 ml
-  %2 = in sugar : Sugar 20 g
-  %3 = op combine %1, %2 : Cream, Sugar -> Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk) [0 s]
-  %4 = op whip %3 : Mixture<contains Cream, contains Sugar> -> WhippedCream 230 g with Allergen(milk) [hands, Whisk, MixingBowl; 180..360 s]
-error TYP006 stateRequired list-trait-fail.ozen:6:30-6:35 args=["whip", "x", "sugar"]: state required
-result error errors=1 warnings=0 infos=0
-exit 1

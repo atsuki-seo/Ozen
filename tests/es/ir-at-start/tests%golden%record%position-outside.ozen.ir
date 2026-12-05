@@ -1,8 +1,0 @@
-ir broth
-  %1 = in water : Water 200 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-  %3 = op rest %2 time=60 s : Water<doneness: done> -> Water<doneness: done> 200 ml [60 s; unattended]
-error REC006 unknownPosition position-outside.ozen:7:62-7:66 args=["step", "3", "2"]: unknown position
-error REC006 unknownPosition position-outside.ozen:8:59-8:60 args=["note", "1", "0"]: unknown position
-result error errors=2 warnings=0 infos=0
-exit 1

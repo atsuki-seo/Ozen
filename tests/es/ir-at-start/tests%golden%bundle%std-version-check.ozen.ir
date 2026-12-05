@@ -1,8 +1,0 @@
-ir soup
-  %1 = in water : Water 400 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-error PKG006 requiresNewer std-version-check.ozen:2:3-2:16 args=["std", "0.99.0", "0.3.0"]: requires newer
-info ASM002 noPlating std-version-check.ozen:8:8-8:12 args=["soup"]: no plating
-info ASM004 unlimitedEquipment std-version-check.ozen:8:8-8:12: unlimited equipment
-result error errors=1 warnings=0 infos=2
-exit 1

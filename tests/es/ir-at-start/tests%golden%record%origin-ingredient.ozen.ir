@@ -1,9 +1,0 @@
-ir broth
-  %1 = in water : Water 200 ml
-  %2 = in salt : Salt 1 g
-  %3 = in pepper : Pepper 1 g
-  %4 = op combine %1, %2, %3 : Water, Salt, Pepper -> Mixture<contains Water, contains Salt, contains Pepper> 201.13..201.994 g [0 s]
-  %5 = op mix %4 : Mixture<contains Water, contains Salt, contains Pepper> -> Mixture<contains Water, contains Salt, contains Pepper> 201.13..201.994 g [hands, MixingBowl; 30..120 s]
-  %6 = op simmer %5 time=300 s heat=low : Mixture<contains Water, contains Salt, contains Pepper> -> Mixture<contains Water<doneness: done>, contains Salt, contains Pepper> 201.13..201.994 g [HeatSource<stovetop>, Pot; 300 s; unattended]
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,5 +1,0 @@
-ir waterCup
-  %1 = in water : Water 200 ml
-  %2 = op fill %1 : Water -> Water 200 ml [hands; 60 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

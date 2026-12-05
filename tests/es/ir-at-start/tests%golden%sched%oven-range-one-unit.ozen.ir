@@ -1,8 +1,0 @@
-ir sideDishes
-  %1 = in potato : Potato 1 pcs
-  %2 = op bake %1 : Potato -> Potato<doneness: done> 1 pcs [HeatSource<oven>; 1200 s; unattended]
-  %3 = in carrot : Carrot 1 pcs
-  %4 = op zap %3 : Carrot -> Carrot<doneness: done> 1 pcs [HeatSource<microwave>; 300 s; unattended]
-warning LIN005 unusedValue oven-range-one-unit.ozen:18:7-18:12 args=["baked", "Potato<doneness: done>"]: unused value
-result ok errors=0 warnings=1 infos=0
-exit 0

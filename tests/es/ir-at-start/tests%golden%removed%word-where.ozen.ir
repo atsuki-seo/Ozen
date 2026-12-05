@@ -1,4 +1,0 @@
-error SYN018 removedSyntax word-where.ozen:2:40-2:45 args=["where", "Food<Trait>"]: removed syntax
-error SYN003 unexpectedToken word-where.ozen:9:7-9:8 args=["="]: unexpected token
-result error errors=2 warnings=0 infos=0
-exit 1

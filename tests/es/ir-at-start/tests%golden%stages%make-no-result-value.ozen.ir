@@ -1,9 +1,0 @@
-ir main
-  %1 = in egg : Egg 2 pcs
-  %2 = op discard %1 : Egg [hands; 6..30 s]
-  %3 = op wash : [hands, Washing; 60..180 s]
-  %4 = op wash : [hands, Washing; 60..180 s]
-warning LIN005 unusedValue make-no-result-value.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
-error TYP015 type make-no-result-value.ozen:7:16-7:28 args=["Value", "Nothing"]: type
-result error errors=1 warnings=1 infos=0
-exit 1

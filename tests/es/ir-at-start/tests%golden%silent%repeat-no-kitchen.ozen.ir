@@ -1,7 +1,0 @@
-ir porkGinger
-info ASM002 noPlating repeat-no-kitchen.ozen:2:8-2:18 args=["porkGinger"]: no plating
-info ASM004 unlimitedEquipment repeat-no-kitchen.ozen:2:8-2:18: unlimited equipment
-info ASM009 notEvaluated repeat-no-kitchen.ozen:6:3-8:4 args=["kitchen.pan.capcity"]: not evaluated
-info SCH002 kitchenDependent repeat-no-kitchen.ozen:6:22-6:41 args=["kitchen.pan.capcity"]: kitchen dependent
-result ok errors=0 warnings=0 infos=4
-exit 0

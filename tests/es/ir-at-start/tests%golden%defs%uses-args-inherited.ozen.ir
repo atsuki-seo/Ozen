@@ -1,6 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op heat %1 : Rice -> Rice 300 g [IHStove<stovetop>; 60 s]
-error NAM001 undefined uses-args-inherited.ozen:3:16-3:24 args=["stovetop"]: undefined
-result error errors=1 warnings=0 infos=0
-exit 1

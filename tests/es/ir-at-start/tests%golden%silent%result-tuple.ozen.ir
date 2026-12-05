@@ -1,6 +1,0 @@
-ir buriSlices
-  %1 = in fish : Buri 1200 g
-  %2 = op cut %1 style=slice size=3 mm : Buri -> Buri<shape: cut(slice, 3 mm)> 1200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<shape: cut(slice, 3 mm)>"]: output mismatch
-result error errors=1 warnings=0 infos=0
-exit 1

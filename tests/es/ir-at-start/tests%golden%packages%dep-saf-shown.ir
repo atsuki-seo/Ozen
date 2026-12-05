@@ -1,8 +1,0 @@
-ir rawPork
-  %1 = in pork : Pork 200 g
-  %2 = op cut %1 style=slice size=3 mm : Pork -> Pork<shape: cut(slice, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-ir soup
-error SAF001 undercooked deps/dashi/stock.ozen:4:16-4:39 args=["Pork", "raw"]: undercooked
-warning LIN005 unusedValue soup.ozen:3:17-3:23 args=["bonito", "Katsuobushi"]: unused value
-result error errors=1 warnings=1 infos=0
-exit 1

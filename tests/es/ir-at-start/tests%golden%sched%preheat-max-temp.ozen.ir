@@ -1,6 +1,0 @@
-ir roastPotato
-  %1 = in potato : Potato 1 pcs
-  %2 = op roast %1 : Potato -> Potato<doneness: done> 1 pcs [HeatSource<oven, heated: 200 degC>; 1800 s; unattended]
-error KIT002 requiresUnmet preheat-max-temp.ozen:14:17-14:30 args=["HeatSource<oven, heated: 200 degC>"]: requires unmet
-result error errors=1 warnings=0 infos=0
-exit 1

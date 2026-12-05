@@ -1,8 +1,0 @@
-ir dinner
-  %1 = buy Milk : Milk 400 ml
-  wave 1
-  %2 = plate perPerson %1 [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment plate-no-vessel.ozen:2:6-2:12: unlimited equipment
-error KIT005 vesselMissing plate-no-vessel.ozen:5:5-5:30: vessel missing
-result error errors=1 warnings=0 infos=1
-exit 1

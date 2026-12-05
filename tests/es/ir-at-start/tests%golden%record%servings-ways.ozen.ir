@@ -1,8 +1,0 @@
-ir unstated
-  %1 = in water : Water 200 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-ir supplied
-  %1 = in water : Water 400 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-result ok errors=0 warnings=0 infos=0
-exit 0

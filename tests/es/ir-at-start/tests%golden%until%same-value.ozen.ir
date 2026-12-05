@@ -1,7 +1,0 @@
-ir softEgg
-  %1 = in egg : Egg 1 pcs
-  %2 = op parboil %1 time=180 s : Egg -> Egg<doneness: par> 1 pcs [HeatSource<stovetop>, Pot; 180 s; unattended]
-  %3 = op simmer %2 time=120 s heat=low : Egg<doneness: par> -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
-error TYP023 untilTarget same-value.ozen:4:45-4:60 args=["simmer", "doneness >= par"]: until target
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,8 +1,0 @@
-ir porkGinger
-  %1 = in pork : Pork 450 g
-  %2 = op fry %1/3 time=480 s heat=medium : Pork -> Pork<doneness: done, browning: light> 150 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 480 s]
-  %3 = op fry %1/3 time=480 s heat=medium : Pork -> Pork<doneness: done, browning: light> 150 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 480 s]
-  %4 = op combine %2, %3 : Pork<doneness: done, browning: light>, Pork<doneness: done, browning: light> -> Mixture<contains Pork<doneness: done, browning: light>> 300 g with Hazard [0 s]
-  %5 = op mix %4 : Mixture<contains Pork<doneness: done, browning: light>> -> Mixture<contains Pork<doneness: done, browning: light>> 300 g with Hazard [hands, MixingBowl; 30..120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

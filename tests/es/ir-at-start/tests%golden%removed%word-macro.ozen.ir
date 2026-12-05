@@ -1,4 +1,0 @@
-error SYN018 removedSyntax word-macro.ozen:2:1-2:6 args=["macro", "action with steps"]: removed syntax
-error SYN003 unexpectedToken word-macro.ozen:11:7-11:8 args=["="]: unexpected token
-result error errors=2 warnings=0 infos=0
-exit 1

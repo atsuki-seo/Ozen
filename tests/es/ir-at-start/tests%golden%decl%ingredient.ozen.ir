@@ -1,7 +1,0 @@
-info NAM006 localOverride ingredient.ozen:2:1-15:2 args=["Pork", "std.prelude"]: local override
-error NAM023 unknownField ingredient.ozen:11:12-11:15 args=["part", "fat"]: unknown field
-error NAM023 unknownField ingredient.ozen:11:25-11:31 args=["part", "tender"]: unknown field
-error TYP015 type ingredient.ozen:12:19-12:37 args=["Section", "Value"]: type
-error TYP029 declarationKind ingredient.ozen:16:21-16:28 args=["Mixture", "trait", "ingredient"]: declaration kind
-result error errors=4 warnings=0 infos=1
-exit 1

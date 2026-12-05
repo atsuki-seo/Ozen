@@ -1,7 +1,0 @@
-ir soup
-  %1 = in water : Water 400 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-info ASM002 noPlating bundle-exact.ozen:9:8-9:12 args=["soup"]: no plating
-info ASM004 unlimitedEquipment bundle-exact.ozen:9:8-9:12: unlimited equipment
-result ok errors=0 warnings=0 infos=2
-exit 0

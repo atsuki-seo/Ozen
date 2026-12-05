@@ -1,6 +1,0 @@
-info NAM006 localOverride trait.ozen:2:1-2:15 args=["Peelable", "std.prelude"]: local override
-info NAM006 localOverride trait.ozen:3:1-3:23 args=["Root", "std.prelude"]: local override
-error NAM024 reservedName trait.ozen:4:1-4:35 args=["Allergen"]: reserved name
-error NAM024 reservedName trait.ozen:5:1-7:2 args=["HeatSource"]: reserved name
-result error errors=2 warnings=0 infos=2
-exit 1

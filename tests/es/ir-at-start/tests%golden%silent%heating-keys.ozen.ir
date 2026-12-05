@@ -1,5 +1,0 @@
-error NAM001 undefined heating-keys.ozen:6:7-6:12 args=["simmr"]: undefined
-error NAM023 unknownField heating-keys.ozen:7:9-7:14 args=["ingredient.heating", "sofen"]: unknown field
-error NAM023 unknownField heating-keys.ozen:11:9-11:17 args=["ingredient.heating", "wellDone"]: unknown field
-result error errors=3 warnings=0 infos=0
-exit 1

@@ -1,7 +1,0 @@
-ir softEgg
-  %1 = in egg : Egg 1 pcs
-  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
-  %3 = op simmer %2 heat=low : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [HeatSource<stovetop>, Pot; 0 s; unattended]
-error NAM012 arity missing-time.ozen:3:16-3:38 args=["simmer", "time"]: arity
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,9 +1,0 @@
-ir stirFry
-  %1 = op combine : -> Mixture [0 s]
-  %2 = in cabbage : Cabbage 100 g
-  %3 = in carrot : Carrot 1 pcs
-  %4 = op combine %2, %3 : Cabbage, Carrot -> Mixture<contains Cabbage, contains Carrot> 250..300 g [0 s]
-  %5 = op fry %4 time=180 s heat=medium : Mixture<contains Cabbage, contains Carrot> -> Mixture<contains Cabbage<doneness: done, browning: light>, contains Carrot<doneness: done, browning: light>> 250..300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-error TYP015 type list-for-food.ozen:8:11-8:15 args=["List", "Food"]: type
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,5 +1,0 @@
-ir hiyayakko
-  %1 = in tofu : Tofu 1 pcs
-  %2 = op freeze %1 temp=-18 degC : Tofu -> Tofu 1 pcs [hands; 0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

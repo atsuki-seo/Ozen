@@ -1,5 +1,0 @@
-ir tea
-  %1 = in water : Water 200 ml
-  %2 = op steep %1 cups=2 : Water -> Water<doneness: done> 200 ml [Pot; 120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

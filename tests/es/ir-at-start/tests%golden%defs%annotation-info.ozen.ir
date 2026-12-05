@@ -1,7 +1,0 @@
-ir soup
-  %1 = in water : Water 400 ml
-  %2 = op boil %1 time=300 s : Water -> Water<doneness: done> 400 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-error NAM022 unknownAnnotation annotation-info.ozen:2:34-2:39 args=["info"]: unknown annotation
-error NAM022 unknownAnnotation annotation-info.ozen:4:25-4:43 args=["info"]: unknown annotation
-result error errors=2 warnings=0 infos=0
-exit 1

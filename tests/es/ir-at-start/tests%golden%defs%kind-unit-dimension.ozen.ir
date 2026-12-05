@@ -1,7 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error TYP029 declarationKind kind-unit-dimension.ozen:3:14-3:19 args=["Onion", "dimension", "ingredient"]: declaration kind
-error TYP029 declarationKind kind-unit-dimension.ozen:4:13-4:17 args=["Heat", "dimension", "enum"]: declaration kind
-result error errors=2 warnings=0 infos=0
-exit 1

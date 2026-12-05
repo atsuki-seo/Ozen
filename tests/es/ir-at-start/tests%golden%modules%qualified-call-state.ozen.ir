@@ -1,6 +1,0 @@
-ir soup
-  %1 = in onion : Onion 1 pcs
-  %2 = op cut %1 style=slice size=3 mm : Onion -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP006 stateRequired qualified-call-state.ozen:4:22-4:27 args=["cut", "x", "onion"]: state required
-result error errors=1 warnings=0 infos=0
-exit 1

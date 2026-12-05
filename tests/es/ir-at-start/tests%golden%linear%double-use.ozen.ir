@@ -1,8 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-  %3 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-warning LIN005 unusedValue double-use.ozen:3:7-3:13 args=["washed", "Rice<prep has washed>"]: unused value
-error LIN001 doubleUse double-use.ozen:4:21-4:25 args=["rice"]: double use
-result error errors=1 warnings=1 infos=0
-exit 1

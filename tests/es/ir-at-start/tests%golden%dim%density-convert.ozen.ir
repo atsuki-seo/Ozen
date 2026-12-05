@@ -1,7 +1,0 @@
-ir simpleSyrup
-  %1 = in water : Water 100 ml
-  %2 = in sugar : Sugar 10 g
-  %3 = op combine %1, %2 : Water, Sugar -> Mixture<contains Water, contains Sugar> 109.565..109.997 g [0 s]
-  %4 = op mix %3 : Mixture<contains Water, contains Sugar> -> Mixture<contains Water, contains Sugar> 109.565..109.997 g [hands, MixingBowl; 30..120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

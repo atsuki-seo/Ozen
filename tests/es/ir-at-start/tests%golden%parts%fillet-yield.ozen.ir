@@ -1,8 +1,0 @@
-ir simesaba
-  %1 = in saba : Saba 1000 g
-  %2 = op fillet3 %1 : Saba -> (Saba<fillet> 500..600 g, Saba<head> 150..200 g, Saba<frame> 200..350 g) [0 s]
-  %3 = op cut %2.1 style=slice size=3 mm : Saba<fillet> -> Saba<fillet, shape: cut(slice, 3 mm)> 500..600 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op store %2.2 : Saba<head> [hands, Chilling; 18..60 s]
-  %5 = op discard %2.3 : Saba<frame> [hands; 6..30 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

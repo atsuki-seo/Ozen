@@ -1,9 +1,0 @@
-ir stirFry
-  %1 = in cabbage : Cabbage 200 g
-  %2 = op cut %1 style=slice size=10 mm : Cabbage -> Cabbage<shape: cut(slice, 10 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = in salt : Salt
-  %4 = op combine %2, %3 : Cabbage<shape: cut(slice, 10 mm)>, Salt -> Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt> [0 s]
-  %5 = op mix %4 : Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt> -> Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt> [hands, MixingBowl; 30..120 s]
-  %6 = op fry %5 time=180 s heat=high : Mixture<contains Cabbage<shape: cut(slice, 10 mm)>, contains Salt> -> Mixture<contains Cabbage<doneness: done, browning: light, shape: cut(slice, 10 mm)>, contains Salt> [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

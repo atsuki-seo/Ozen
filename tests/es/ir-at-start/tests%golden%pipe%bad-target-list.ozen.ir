@@ -1,3 +1,0 @@
-error SYN003 unexpectedToken bad-target-list.ozen:7:24-7:25 args=["["]: unexpected token
-result error errors=1 warnings=0 infos=0
-exit 1

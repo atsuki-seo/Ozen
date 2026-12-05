@@ -1,9 +1,0 @@
-ir dinner
-  %1 = in tomato : Tomato 2 pcs
-  %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<shape: cut(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op toss %2 : Tomato<shape: cut(dice, 3 mm)> -> Tomato<shape: cut(dice, 3 mm)> 2 pcs [hands, MixingBowl; 30..60 s]
-  wave 1
-  %4 = plate perPerson %3 dish=tomatoSalad on SmallBowl [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment label-op-input.ozen:8:6-8:12: unlimited equipment
-result ok errors=0 warnings=0 infos=1
-exit 0

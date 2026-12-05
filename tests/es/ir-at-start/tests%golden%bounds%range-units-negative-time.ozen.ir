@@ -1,6 +1,0 @@
-ir soup
-  %1 = in water : Water 200 ml
-  %2 = op simmer %1 time=-300..-60 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; -300..-60 s; unattended]
-error TYP012 rangeViolation range-units-negative-time.ozen:5:32-5:46 args=["time", "-5 min..-1 min", "0 s<.."]: range violation
-result error errors=1 warnings=0 infos=0
-exit 1

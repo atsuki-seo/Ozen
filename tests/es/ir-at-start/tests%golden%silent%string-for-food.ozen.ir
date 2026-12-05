@@ -1,7 +1,0 @@
-ir stirFry
-  %1 = op fry time=180 s heat=medium : [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-  %2 = in pork : Pork 200 g
-  %3 = op fry %2 time=180 s heat=medium : Pork -> Pork<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-error TYP015 type string-for-food.ozen:6:7-6:10 args=["Food", "String"]: type
-result error errors=1 warnings=0 infos=0
-exit 1

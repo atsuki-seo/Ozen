@@ -1,4 +1,0 @@
-error NAM024 reservedName type.ozen:2:1-11:2 args=["Options"]: reserved name
-info NAM006 localOverride type.ozen:12:1-14:2 args=["FryingPan", "std.prelude"]: local override
-result error errors=1 warnings=0 infos=1
-exit 1

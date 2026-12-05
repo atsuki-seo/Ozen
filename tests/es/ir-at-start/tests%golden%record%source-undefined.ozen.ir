@@ -1,8 +1,0 @@
-ir broth
-  %1 = in water : Water 200 ml
-  %2 = op simmer %1 time=300 s heat=low : Water -> Water<doneness: done> 200 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
-error NAM001 undefined source-undefined.ozen:6:11-6:23 args=["missingNotes"]: undefined
-error NAM001 undefined source-undefined.ozen:8:39-8:51 args=["otherMissing"]: undefined
-error NAM001 undefined source-undefined.ozen:9:56-9:65 args=["lostNotes"]: undefined
-result error errors=3 warnings=0 infos=0
-exit 1

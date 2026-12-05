@@ -1,5 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op mark %1 : Rice -> Rice 300 g [hands; 0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

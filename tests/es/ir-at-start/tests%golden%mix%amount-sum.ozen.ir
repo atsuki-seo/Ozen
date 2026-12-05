@@ -1,7 +1,0 @@
-ir riceForPot
-  %1 = in rice : Rice 300 g
-  %2 = in water : Water 450 ml
-  %3 = op combine %1, %2 : Rice, Water -> Mixture<contains Rice, contains Water> 748.0425..749.9865 g [0 s]
-  %4 = op mix %3 : Mixture<contains Rice, contains Water> -> Mixture<contains Rice, contains Water> 748.0425..749.9865 g [hands, MixingBowl; 30..120 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

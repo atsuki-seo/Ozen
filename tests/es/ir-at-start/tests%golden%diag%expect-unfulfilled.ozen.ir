@@ -1,8 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op split %1 amount=100 g : Rice -> (Rice 100 g, Rice 200 g) [0 s]
-  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
-  %4 = op store %2.2 : Rice [hands, Chilling; 18..60 s]
-warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:65 args=["leftoverPart"]: expect unfulfilled
-result ok errors=0 warnings=1 infos=0
-exit 0

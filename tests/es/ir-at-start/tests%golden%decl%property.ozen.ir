@@ -1,5 +1,0 @@
-info NAM006 localOverride property.ozen:2:1-2:44 args=["whileWarm", "std.prelude"]: local override
-info NAM006 localOverride property.ozen:3:1-3:52 args=["piping", "std.prelude"]: local override
-error TYP017 annotationTarget property.ozen:3:41-3:52 args=["deprecated"]: annotation target
-result error errors=1 warnings=0 infos=2
-exit 1

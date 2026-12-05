@@ -1,5 +1,0 @@
-ir buriFillet
-  %1 = in buri : Buri 1000 g
-  %2 = op fillet %1 : Buri -> (Buri<head> 150..200 g, Buri<collar> 50..80 g, Buri<back> 250..300 g, Buri<belly> 150..200 g, Buri<frame> 100..150 g, Buri<skin> 30..50 g, Buri<guts> 80..120 g, Buri<scales> 10..20 g) [hands, WorkSurface, CuttingSurface, Knife; 900..1800 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

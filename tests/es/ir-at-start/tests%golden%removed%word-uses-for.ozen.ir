@@ -1,4 +1,0 @@
-error SYN018 removedSyntax word-uses-for.ozen:3:14-3:17 args=["uses for", "takes"]: removed syntax
-error SYN003 unexpectedToken word-uses-for.ozen:9:7-9:8 args=["="]: unexpected token
-result error errors=2 warnings=0 infos=0
-exit 1

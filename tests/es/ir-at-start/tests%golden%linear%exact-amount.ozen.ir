@@ -1,7 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op split %1 amount=300 g : Rice -> (Rice 300 g, Rice 0 g) [0 s]
-  %3 = op discard %2.2 : Rice [hands; 6..30 s]
-  %4 = op wash %2.1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

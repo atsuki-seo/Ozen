@@ -1,6 +1,0 @@
-ir hiyayakko
-  %1 = in tofu : Tofu 1 pcs
-  %2 = op tilt %1 by=180 s : Tofu -> Tofu 1 pcs [hands; 0 s]
-error TYP001 dimension user-dimension.ozen:10:27-10:32 args=["Time", "Angle"]: dimension
-result error errors=1 warnings=0 infos=0
-exit 1

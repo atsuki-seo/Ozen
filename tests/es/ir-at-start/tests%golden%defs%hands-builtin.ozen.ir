@@ -1,6 +1,0 @@
-ir riceBall
-  %1 = in rice : Rice 300 g
-  %2 = op knead %1 : Rice -> Rice 300 g [hands; 120 s]
-  %3 = op proof %2 : Rice -> Rice 300 g [WorkSurface; 1800 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

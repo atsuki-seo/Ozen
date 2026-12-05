@@ -1,6 +1,0 @@
-ir karaage
-  %1 = in chicken : Chicken 300 g
-  %2 = in oil : Oil 500 ml
-  %3 = op deepFry %1, %2 : Chicken, Oil -> Chicken<doneness: done, browning: golden> 300 g [hands, HeatSource<stovetop>, Pot<heated: temp>; 0 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

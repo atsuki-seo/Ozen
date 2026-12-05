@@ -1,4 +1,0 @@
-error NAM023 unknownField field-typo.ozen:3:3-3:6 args=["ingredient", "axs"]: unknown field
-error NAM023 unknownField field-typo.ozen:4:3-4:9 args=["ingredient", "leeves"]: unknown field
-result error errors=2 warnings=0 infos=0
-exit 1

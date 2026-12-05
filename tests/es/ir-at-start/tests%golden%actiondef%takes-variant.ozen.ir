@@ -1,5 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = choose cook %1 : Rice -> Rice<doneness: done> 300 g { oven [Oven; 1800 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 600 s] }
-result ok errors=0 warnings=0 infos=0
-exit 0

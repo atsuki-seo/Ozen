@@ -1,3 +1,0 @@
-info NAM006 localOverride local.ozen:3:7-3:37 args=["pinch", "std.prelude"]: local override
-result ok errors=0 warnings=0 infos=1
-exit 0

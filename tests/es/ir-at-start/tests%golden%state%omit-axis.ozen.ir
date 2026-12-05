@@ -1,5 +1,0 @@
-ir hotWater
-  %1 = in water : Water 500 ml
-  %2 = op fry %1 time=60 s heat=medium : Water -> Water<doneness: done> 500 ml [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 60 s]
-result ok errors=0 warnings=0 infos=0
-exit 0

@@ -1,8 +1,0 @@
-ir dish
-  %1 = in rice : Rice 300 g
-  %2 = op wait %1 minutes=420 s : Rice -> Rice 300 g [hands; 0 s]
-  %3 = op pause %2 time=180 s : Rice -> Rice 300 g [hands; 0 s]
-error TYP032 durationMissing duration-name.ozen:2:8-2:12 args=["wait"]: duration missing
-error TYP032 durationMissing duration-name.ozen:5:8-5:13 args=["pause"]: duration missing
-result error errors=2 warnings=0 infos=0
-exit 1

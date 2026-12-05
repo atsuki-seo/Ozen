@@ -1,6 +1,0 @@
-ir salad
-  %1 = in cucumber : Cucumber 1 pcs
-  %2 = op cut %1 style=slice size=-3 mm : Cucumber -> Cucumber<shape: cut(slice, -3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-error TYP012 rangeViolation size-negative.ozen:5:39-5:44 args=["size", "-3 mm", "0 mm<.."]: range violation
-result error errors=1 warnings=0 infos=0
-exit 1

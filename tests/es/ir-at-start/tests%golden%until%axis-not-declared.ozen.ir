@@ -1,8 +1,0 @@
-ir stewedOnion
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op simmer %3 time=300 s heat=low : Onion<shape: cut(slice, 3 mm)> -> Onion<doneness: done, shape: cut(slice, 3 mm)> 1 pcs [HeatSource<stovetop>, Pot; 300 s; unattended]
-error TYP023 untilTarget axis-not-declared.ozen:4:47-4:65 args=["simmer", "browning >= golden"]: until target
-result error errors=1 warnings=0 infos=0
-exit 1

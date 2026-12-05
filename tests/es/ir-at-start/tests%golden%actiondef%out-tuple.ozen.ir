@@ -1,7 +1,0 @@
-ir halves
-  %1 = in buri : Buri 1 pcs
-  %2 = op halve %1 : Buri -> (Buri<head> 0.15..0.2 pcs, Buri<collar> 0.05..0.08 pcs) [hands, CuttingSurface; 180 s]
-  %3 = op combine %2.1, %2.2 : Buri<head>, Buri<collar> -> Mixture<contains Buri<head>, contains Buri<collar>> 0.2..0.28 pcs with Hazard, RawEdible [0 s]
-  %4 = op simmer %3 time=300 s heat=low : Mixture<contains Buri<head>, contains Buri<collar>> -> Mixture<contains Buri<head, doneness: done>, contains Buri<collar, doneness: done>> 0.2..0.28 pcs with Hazard, RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
-result ok errors=0 warnings=0 infos=0
-exit 0

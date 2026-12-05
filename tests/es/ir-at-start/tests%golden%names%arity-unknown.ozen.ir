@@ -1,6 +1,0 @@
-ir tamanegiItame
-  %1 = in onion : Onion 1 pcs
-  %2 = op fry %1 time=300 s heat=medium : Onion -> Onion<doneness: done, browning: light> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-error NAM013 unknownArgument arity-unknown.ozen:3:33-3:44 args=["fry", "power"]: unknown argument
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,9 +1,0 @@
-error NAM023 unknownField body-marker.ozen:3:3-3:8 args=["trait", "hairy"]: unknown field
-error NAM023 unknownField body-marker.ozen:6:3-6:10 args=["ingredient", "fragile"]: unknown field
-error NAM023 unknownField body-marker.ozen:9:5-9:11 args=["ingredient.props", "sticky"]: unknown field
-error NAM023 unknownField body-marker.ozen:14:7-14:13 args=["part", "edible"]: unknown field
-error NAM023 unknownField body-marker.ozen:19:3-19:10 args=["kind", "stacked"]: unknown field
-error NAM023 unknownField body-marker.ozen:22:3-22:8 args=["vessel", "woven"]: unknown field
-error NAM023 unknownField body-marker.ozen:27:3-27:8 args=["action", "quick"]: unknown field
-result error errors=7 warnings=0 infos=0
-exit 1

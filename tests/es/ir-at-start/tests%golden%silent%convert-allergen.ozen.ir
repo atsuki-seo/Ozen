@@ -1,8 +1,0 @@
-ir dessert
-  %1 = buy Cream : Cream 200 ml
-  %2 = op whip %1 : Cream -> WhippedCream 200 ml with Allergen(milk) [hands, Whisk, MixingBowl; 180..360 s]
-  wave 1
-  %3 = plate perPerson %2 on Glass [hands, Vessel; 18..60 s]
-error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: allergen
-result error errors=1 warnings=0 infos=0
-exit 1

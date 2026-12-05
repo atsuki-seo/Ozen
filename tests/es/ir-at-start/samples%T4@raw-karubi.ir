@@ -1,8 +1,0 @@
-ir rawKarubi
-  %1 = buy Karubi : Karubi 300 g
-  wave 1
-  %2 = plate perPerson %1 on FlatPlate [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment rawKarubi.ozen:2:6-2:15: unlimited equipment
-error SAF001 undercooked rawKarubi.ozen:5:36-5:40 args=["Karubi", "raw"]: undercooked
-result error errors=1 warnings=0 infos=1
-exit 1

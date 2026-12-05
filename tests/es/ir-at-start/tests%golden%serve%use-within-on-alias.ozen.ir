@@ -1,8 +1,0 @@
-ir whippedCream
-  %1 = in cream : Cream 200 ml
-  %2 = in sugar : Sugar 20 g
-  %3 = op combine %1, %2 : Cream, Sugar -> Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk) [0 s]
-  %4 = op whisk %3 : Mixture<contains Cream, contains Sugar> -> Mixture<contains Cream, contains Sugar> 230 g with Allergen(milk) [hands; 300 s]
-error TYP017 annotationTarget use-within-on-alias.ozen:6:21-6:39 args=["useWithin"]: annotation target
-result error errors=1 warnings=0 infos=0
-exit 1

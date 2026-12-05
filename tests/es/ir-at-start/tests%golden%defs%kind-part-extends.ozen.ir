@@ -1,7 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error TYP029 declarationKind kind-part-extends.ozen:10:16-10:25 args=["Vegetable", "a part of the same ingredient", "trait"]: declaration kind
-error TYP029 declarationKind kind-part-extends.ozen:13:16-13:21 args=["Onion", "a part of the same ingredient", "ingredient"]: declaration kind
-result error errors=2 warnings=0 infos=0
-exit 1

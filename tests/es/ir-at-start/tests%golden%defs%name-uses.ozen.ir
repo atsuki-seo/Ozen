@@ -1,7 +1,0 @@
-ir salad
-  %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-error NAM001 undefined name-uses.ozen:3:15-3:21 args=["Mortar"]: undefined
-error NAM001 undefined name-uses.ozen:8:17-8:24 args=["Presser"]: undefined
-result error errors=2 warnings=0 infos=0
-exit 1

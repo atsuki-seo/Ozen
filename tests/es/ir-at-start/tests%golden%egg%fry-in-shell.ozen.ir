@@ -1,6 +1,0 @@
-ir friedEgg
-  %1 = in egg : Egg 1 pcs
-  %2 = op fry %1 time=180 s heat=medium : Egg -> Egg<doneness: done> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-error TYP006 stateRequired fry-in-shell.ozen:3:15-3:18 args=["fry", "x", "egg"]: state required
-result error errors=1 warnings=0 infos=0
-exit 1

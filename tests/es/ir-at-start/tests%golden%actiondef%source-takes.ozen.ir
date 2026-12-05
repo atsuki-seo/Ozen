@@ -1,9 +1,0 @@
-ir gohan
-  %1 = in rice : Rice 300 g
-  %2 = op knead %1 : Rice -> Rice 300 g [hands; 120..180 s]
-  %3 = op press %2 : Rice -> Rice 300 g [hands; 60 s]
-  wave 1
-  %4 = plate perPerson %3 on Bowl [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment source-takes.ozen:10:8-10:13: unlimited equipment
-result ok errors=0 warnings=0 infos=1
-exit 0

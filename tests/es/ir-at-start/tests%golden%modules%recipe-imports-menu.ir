@@ -1,5 +1,0 @@
-ir dinner
-ir curry
-error PKG002 recipeImportsMenu recipes/curry.ozen:1:1-1:20 args=["book.recipes.curry", "book.menus.dinner"]: recipe imports menu
-result error errors=1 warnings=0 infos=0
-exit 1

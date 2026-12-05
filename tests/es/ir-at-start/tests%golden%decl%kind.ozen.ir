@@ -1,5 +1,0 @@
-info NAM006 localOverride kind.ozen:2:1-2:43 args=["IHStove", "std.prelude"]: local override
-info NAM006 localOverride kind.ozen:3:1-5:2 args=["OvenRange", "std.prelude"]: local override
-error NAM023 unknownField kind.ozen:4:3-4:10 args=["kind", "maxTemp"]: unknown field
-result error errors=1 warnings=0 infos=2
-exit 1

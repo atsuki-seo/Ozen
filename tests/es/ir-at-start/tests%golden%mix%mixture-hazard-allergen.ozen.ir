@@ -1,8 +1,0 @@
-ir porkCream
-  %1 = in pork : Pork 200 g
-  %2 = in milk : Milk 100 ml
-  %3 = op combine %1, %2 : Pork, Milk -> Mixture<contains Pork, contains Milk> 302.7..303.5 g with Allergen(milk), Hazard [0 s]
-  %4 = op mix %3 : Mixture<contains Pork, contains Milk> -> Mixture<contains Pork, contains Milk> 302.7..303.5 g with Allergen(milk), Hazard [hands, MixingBowl; 30..120 s]
-error SAF001 undercooked mixture-hazard-allergen.ozen:7:15-7:32 args=["Pork", "raw"]: undercooked
-result error errors=1 warnings=0 infos=0
-exit 1

@@ -1,8 +1,0 @@
-ir dinner
-  %1 = buy Milk : Milk 400 ml
-  wave 1
-  %2 = plate perPerson %1 on Glass [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment allergy-plain.ozen:2:6-2:12: unlimited equipment
-error SAF004 allergen allergy-plain.ozen:5:5-5:39 args=["milk", "drink"]: allergen
-result error errors=1 warnings=0 infos=1
-exit 1

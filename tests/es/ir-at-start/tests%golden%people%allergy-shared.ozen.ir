@@ -1,8 +1,0 @@
-ir dinner
-  %1 = buy Naan : Naan 2 pcs
-  wave 1
-  %2 = plate shared %1 on Platter [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment allergy-shared.ozen:2:6-2:12: unlimited equipment
-error SAF004 allergen allergy-shared.ozen:5:5-5:38 args=["wheat", "bread"]: allergen
-result error errors=1 warnings=0 infos=1
-exit 1

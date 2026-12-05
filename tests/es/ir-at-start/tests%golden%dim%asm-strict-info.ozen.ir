@@ -1,7 +1,0 @@
-ir stirFry
-  %1 = in cabbage : Cabbage 200 g
-  %2 = op fry %1 time=180 s heat=medium : Cabbage -> Cabbage<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 180 s]
-info ASM002 noPlating asm-strict-info.ozen:2:8-2:15 args=["stirFry"]: no plating
-info ASM004 unlimitedEquipment asm-strict-info.ozen:2:8-2:15: unlimited equipment
-result ok errors=0 warnings=0 infos=2
-exit 0
