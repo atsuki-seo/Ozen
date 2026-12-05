@@ -60,3 +60,4 @@ scripts/es-oracle.py scripts/test-es-oracle.sh
 scripts/check-gates.py scripts/test-check-gates.sh
 scripts/concat-std.sh scripts/test-concat-std.sh
 scripts/golden-entries.sh scripts/test-golden-entries.sh
+scripts/fuzz-core.sh scripts/test-fuzz-core.sh
