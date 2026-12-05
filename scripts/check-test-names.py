@@ -64,8 +64,10 @@ def samples_pipe(paths, listed, unlisted):
             print(f"{sample}: no pipe", file=sys.stderr)
     for path in unlisted:
         print(f"exception without a reason: {path}", file=sys.stderr)
+    if not samples:
+        print(f"no samples in {' '.join(paths)}", file=sys.stderr)
     print(f"samples-pipe: {len(samples)} samples, {missing} without pipe, {len(unlisted)} unlisted exceptions")
-    return 0 if missing == 0 and not unlisted else 1
+    return 0 if samples and missing == 0 and not unlisted else 1
 
 
 def names(files, listed, unlisted):
@@ -86,9 +88,11 @@ def names(files, listed, unlisted):
                 print(f"{path}: {name}", file=sys.stderr)
     for path in unlisted:
         print(f"exception without a reason: {path}", file=sys.stderr)
+    if not files:
+        print("no sources", file=sys.stderr)
     print(f"names: {declarations} declarations, {bindings} bindings, {short} one-letter, "
           f"{len(unlisted)} unlisted exceptions")
-    return 0 if short == 0 and not unlisted else 1
+    return 0 if files and short == 0 and not unlisted else 1
 
 
 def main():
@@ -117,8 +121,10 @@ def main():
             print(f"{path}: {m.group(0)}", file=sys.stderr)
     for path in unlisted:
         print(f"exception without a reason: {path}", file=sys.stderr)
+    if not files:
+        print("no sources", file=sys.stderr)
     print(f"empty-parens: {len(files)} sources, {found} found, {len(unlisted)} unlisted exceptions")
-    return 0 if found == 0 and not unlisted else 1
+    return 0 if files and found == 0 and not unlisted else 1
 
 
 sys.exit(main())
