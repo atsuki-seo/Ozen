@@ -701,6 +701,8 @@ sed -n '/^## 8\./,/^## 9\./p' $PLAN_GR | grep '^- ' | grep -vc 'Reason a command
 scripts/check-plan-tests.sh $PLAN_GR | tail -n 1                  # plan-tests: <n> names, 0 missing
 scripts/check-plan-tests.sh --mutations $PLAN_GR | tail -n 1      # mutations: <m> rows, <m - p> recorded
 sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_GR | grep -cE '^\| S[0-9]+ .*\| P2-7 \|$'   # p
+comm -23 <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_GR | grep -E '^\| S[0-9]+ ' | grep -vE '\| P2-7 \|$' | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u) \
+         <(grep -E '^- Mutation check: ' $PLAN_GR | grep -oE 'S1[0-9]{3}' | sort -u)   # empty (added in P2-5, §9)
 
 # G-GR-PLACED (101, 0, 0, then 86)
 rows=$(sed -n '/^### 4\.2/,/^### 4\.3/p' $PLAN_GR | grep -E '^\| `G-' |
@@ -1259,6 +1261,42 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-goals.sh — S1563, compare only the push-class jobs: `tools-ci-schedule-missing` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1564, accept 60 s (`fuzz-core.sh 60`): `fuzz-long` failed. Restored: pass
 - Mutation check: sh/test-check-schedule-age.sh — S1569, exit 1 on a stale schedule: `old` failed. Restored: pass
+- Found before the push (P2-3): `scripts/test-check-gates.sh` had been committed in P1-1 without its executable bit, so `scripts/check-selftests.sh`, which runs each self-test as a command, reported it failed; fixed in `be57edb`.
+- P2-3 (2026-12-06): the user allowed the push and the hand run. `be57edb` pushed; runs: `agents` push `47542360469` success (1 min; the lint took 8.6 s on the runner; `G-REPO-RULESYNC` passed; the schedule check warned `no successful scheduled run of ci.yml`); `ci` push `47542360410`: `linux` 11 min failure, `checks` 8 min failure, `wasm` 5 min, `determinism` 6 min, `gate` 6 min, `tools` under 1 min success (`ci-tools: 5 jobs, 0 mismatched`), the schedule class skipped; `ci` hand run `47542370666`: `linux` 8 min failure, `checks` 8 min failure, `wasm` 7 min, `determinism` 9 min, `gate` 5 min, `ios` 26 min, `android` 4 min, `platforms` skipped as `linux` failed.
+- P2-3: `checks` did not take longer than `linux` in either run, so it is not split (D219). `G-DOCS-EXAMPLES` and `G-DOCS-SITE` passed in `checks` with node.
+- P2-3, failure 1: `G-CORE-PURE` (`linux`), new in CI, found `pure: 2 disallowed symbols`: `core/src/estimate.c:9` called `strncmp` and `strcmp` from libc. The user's answer: fix `estimate.c`. It uses `ozni_strncmp` and `ozni_strcmp` (`7514118`, equalities only, so the behavior does not change), and S1599, `G-GR-UNCHANGED` and §4.16 name the file (`056b415`).
+- P2-3, failure 2: `G-REND-TESTS` (`checks`) gave `# fail 3`: three renderer tests read `build/definitions.json`, which only the `G-STD-*` goals wrote, and they run after `G-REND-TESTS` in `checks`; on this machine the file was left from earlier runs. The test committed in `a7b5a20`, failing there (6 cases), before the goal writes the definitions itself (`4e1f0a8`).
+- Confirmed in P2-1 (from the runs of P2-3): the clean-tree step of every job that ran printed `clean-tree: 0 changed`; no job writes outside `out/` and the ignored folders. Not confirmed: whether `ci.yml` without `permissions:` gives the token read access to actions (S1574 sets it).
+- Mutation check: sh/test-goals.sh — the definitions of G-REND-TESTS (P2-3), drop the call: the six `rend-tests-*` cases that want a pass or one failure failed. Restored: pass
+- Coverage audit: 9 findings, 8 taken in full and 1 in part. Taken: `G-CORE-PROPS` accepted 0 cases in a double-quoted pattern that `nonempty` did not read (S1520; `f3d69e0`, `dc94229`, `a3a2e17`); `G-STD-SOURCES` had no count and no end of line and passed empty sources (`c3d2eae`, `32a1745`); twelve rows of §5.3 had no mutation record, and `G-GR-PLAN-TESTS` counted the records only in total (records below; the goal now wants each row); S1532 had no case with fewer tests than calls (`25604ef`); S1537 missed a tag held in a variable alone (`1c34a23`, `463a853`); `G-CLI-TESTS`, `G-DOCS-EXAMPLES` and `G-DOCS-SITE` run node or cmake through the CLI without `need` (`1dd14a4`); S1603 had no case of an `agents` run at another commit or of several release runs (`4daa8c3`); S1527 and S1531 lacked a mutation record each (below). In part: of the minor gaps, taken are a zero-count exception without a reason (`76e3700`), the missing android digests (`746c7f5`), the five fuzz targets (`746c7f5`, `382aba2`), `git commit -a` in the pre-commit test (`512b6af`), the MEXT README alone for the reason `mext` (`c49a480`, `a8eafd9`), and a header pattern of `G-CORE-NOFLOAT` that matches nothing (`60a0791`, `1377b4b`).
+  - Not taken: S1519's second half (no goal wants every job of `ci/jobs.txt`) — `G-REPO-TOOLS-CI`, the only such reader, now reads the jobs that ran, and no check names a reader that does not exist.
+  - Not taken: `release.yml`'s `publish` outside `check-gates.py workflows` (S1574) — S1574 names `ci.yml` and `agents.yml`; `publish` sets `GH_TOKEN` from `secrets.GITHUB_TOKEN`, which `G-REPO-WORKFLOWS` accepts as the only secret.
+  - Not taken: the same-commit sentence of S1584, the warning of S1595 and the positive part of S1596 in `G-GR-DOCS` — the sentences are in the documents (`aab100a`, `e9d0b35`), and whether they read right is for a reader; `G-GR-DOCS` goes at the end of the plan.
+- Mutation check: G-GR-PLACED — S1516, move `G-STD-LISTS` to `linux` in `ci/goals.txt`: `misplaced goals` failed. Restored: pass
+- Mutation check: G-GR-PLACED — S1517, keep `G-REND-HTML` (a function before the goals run, and its line in `ci/goals.txt`): `misplaced goals` and `goals other than G-GR-*` (87) failed. Restored: pass
+- Mutation check: G-GR-PLACED — S1519, keep `G-PLAT-CI` in the same way: `misplaced goals` and `goals other than G-GR-*` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS — S1573, change the `macos` job of `release.yml` (its timeout): `release before publish:` failed. Restored: pass
+- Mutation check: G-GR-LINT-TIME — S1578, add a `sleep 1` to `G-REPO-SPDX` (staged): passed, as the median went from about 4.1 s to 5.6 s under the 7.5 s budget; with `sleep 4` the median was 8.7 s and `median <= 7500 ms` failed. Restored: pass
+- Mutation check: G-GR-DOCS — S1584, leave `spec/README.md` as it was before `aab100a`: `frozen in spec/README.md` failed. Restored: pass
+- Mutation check: G-GR-DOCS — S1596, a comment of `ci.yml` that names `*-end`: `*-end in ci.yml` failed. Restored: pass
+- Mutation check: S1597 — not run (CI only): removing node from `checks` takes a push; in the runs of P2-3 `checks` had node and both goals passed, and `G-DOCS-EXAMPLES` and `G-DOCS-SITE` now `need node` (`1dd14a4`), so without node they fail by name.
+- Mutation check: G-GR-DOCS — S1598, `CLAUDE.md` without the line of this plan (as if only `.rulesync/rules/overview.md` were edited): `this plan in CLAUDE.md` failed. Restored: pass
+- Mutation check: G-GR-UNCHANGED — S1599, change one byte of `core/src/sema.c`: `changes under the unchanged paths` failed. Restored: pass
+- Mutation check: G-GR-SCOPE — S1600, change `README.md` in a commit (then reset): `files outside the scope of 4.16` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1602, let `lists` ignore the order of a job: `build-not-first` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1527, keep `[0-9]+` for the examples of `G-TYPE-SEVERITY-TABLE`: `severity-empty` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1531, accept 0 samples in the phrase check of `G-REND-OUTPUTS`: `outputs-none` and `outputs-stale-results` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1520, read only single-quoted patterns (the checker before `a3a2e17`): `zero-first-count-double-quoted` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1520, the pattern of `G-STD-SOURCES` before `32a1745`: `std-sources-empty`, `std-sources-missing-field` and `std-sources-pdf` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1532, accept `# tests` up to the count of calls: `rend-tests-fewer` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1537, find a tag only next to a range or in a git command (the checker before `463a853`): `plan-variable-bare-tag` and `tag-variable-in-script` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1603, read an `agents` run at any commit: `ci-goal-agents-older-commit` failed; read the oldest successful release run: `ci-goal-publish-newest` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1562, drop the check that the linux digest is there from `G-PLAT-ANDROID`: `plat-android-digests-missing` passed the goal, so the case failed (and the other `plat-android-*` cases, whose count drops). Restored: pass
+- Mutation check: sh/test-goals.sh — S1564, drop the count of five targets: `fuzz-two-targets` failed (and the other `fuzz-*` cases, whose check count drops). Restored: pass
+- Mutation check: sh/test-pre-commit.sh — S1575, read `.git/index` whatever `GIT_INDEX_FILE` says: `commit-path` and `commit-all` failed. Restored: pass
+- Mutation check: sh/test-check-english.sh — S1588, allow every README under `data/` for `mext` (the checker before `a8eafd9`): `mext-other-readme` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — `G-CORE-NOFLOAT` (found by the audit, no S item), drop the check of missing files: `nofloat-no-headers` failed (and the other `nofloat-*` cases, whose count drops). Restored: pass
+- Change of a plan goal (P2-5): `G-GR-PLAN-TESTS` and its command in §5 also want every S item of §5.3, but those of P2-7, in at least one `- Mutation check:` line; before the records above it listed the twelve items of the audit.
 
 ---
 

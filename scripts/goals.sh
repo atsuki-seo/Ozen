@@ -1130,6 +1130,9 @@ goal_G_GR_PLAN_TESTS() {
   p=$(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_GR | grep -cE '^\| S[0-9]+ .*\| P2-7 \|$')
   want_eq "mutations recorded" 1 \
     "$(sed -nE 's/^mutations: ([0-9]+) rows, ([0-9]+) recorded$/\1 \2/p' <<< "$m" | awk -v p="$p" '$1 >= 1 && $2 >= $1 - p { print 1 }')"
+  want_eq "S items of 5.3 without a mutation record" "" \
+    "$(comm -23 <(sed -n '/^### 5\.3/,/^## 6\./p' $PLAN_GR | grep -E '^\| S[0-9]+ ' | grep -vE '\| P2-7 \|$' | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u) \
+                <(grep -E '^- Mutation check: ' $PLAN_GR | grep -oE 'S1[0-9]{3}' | sort -u) | tr '\n' ' ')"
 }
 
 gr_rows() {
