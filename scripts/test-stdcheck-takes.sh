@@ -68,5 +68,7 @@ check "takes of the action and of a variant" \
   "$(action warm "$(takes '1 min' "$provisional"),$(variant pan "$hands,$(takes '2..4 min' "$provisional")")")" \
   0 "provenance: 2 values, 0 without source"
 
+check empty-input "" 1 "provenance: 0 values, 0 without source" "no definitions in module std"
+
 echo "test-stdcheck-takes: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

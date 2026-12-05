@@ -100,5 +100,20 @@ cp "$root/spec/sources/search-log.yaml" "$work/log.yaml"
 sed -i '/ingredients\.ChocolateSauce\.props\.density/d' "$work/log.yaml"
 expect sources-unsearched ' 1 provisional without search,' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 
+printf '{"definitions":[]}\n' > "$work/none.json"
+: > "$work/none.yaml"
+cases=$((cases + 1))
+for run in "lists.py $work/none.yaml $work/none.yaml $work/none.json" "static.py $work/none.json" \
+    "provenance.py $work/none.json" "provenance.py --module estimates $work/none.json" \
+    "sources.py $work/none.json $root/stdlib/sources.ozen $work/log.yaml"; do
+  status=0
+  python3 -B "$tools/"$run > /dev/null 2>&1 || status=$?
+  if [ "$status" -ne 1 ]; then
+    echo "FAIL empty-input: $run ended with $status" >&2
+    failed=$((failed + 1))
+    break
+  fi
+done
+
 echo "test-stdcheck: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
