@@ -414,9 +414,10 @@ rend_tests() {
   mkdir -p "$r/renderers/test" "$r/bin"
   for i in $(seq 1 "$calls"); do echo "test('t$i', () => {});"; done > "$r/renderers/test/a.test.mjs"
   echo "import test from 'node:test';" >> "$r/renderers/test/a.test.mjs"
-  printf '#!/bin/sh\nprintf "# tests %s\\n# suites 0\\n# pass %s\\n# fail 0\\n# cancelled 0\\n# skipped %s\\n# todo 0\\n"\n' \
+  printf '#!/bin/sh\n[ -s build/definitions.json ] && f=0 || f=1\nprintf "# tests %s\\n# suites 0\\n# pass %s\\n# fail $f\\n# cancelled 0\\n# skipped %s\\n# todo 0\\n"\n' \
     "$tests" "$tests" "$skipped" > "$r/bin/node"
   chmod +x "$r/bin/node"
+  fake "$r" build/core-gcc-release/ozen "echo '{\"definitions\": []}'"
 }
 
 r=$(new_repo); rend_tests "$r" 2 2 0
@@ -424,6 +425,9 @@ env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks
 
 r=$(new_repo); rend_tests "$r" 2 3 0
 env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_tests "$r" 2 2 0; rm "$r/build/core-gcc-release/ozen"
+env_expect rend-tests-no-cli "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 0 0 0
 env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
