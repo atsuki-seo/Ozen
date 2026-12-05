@@ -83,7 +83,6 @@ class Goals:
         return self.functions[self.goals[goal]]
 
     def helpers(self, goal):
-        """The other functions of goals.sh that a goal calls, followed to the end."""
         seen = []
         todo = [self.goals[goal]]
         while todo:
