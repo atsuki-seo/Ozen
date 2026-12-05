@@ -46,6 +46,8 @@ def rows_of(path):
         if (name, kind, owner) in rows or (kind != "value" and any(name == n and k != "value" for n, k, _ in rows)):
             fail(f"{path}:{n}: {name} is listed twice")
         rows.append((name, kind, owner))
+    if not rows:
+        fail(f"no row in {path}")
     return rows
 
 
