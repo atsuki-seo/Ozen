@@ -1192,6 +1192,21 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Mutation check: `G-ES-LAYER`, `cli/es-sample-t2` — S1403, the samples skipped in the checker's input list: the check `sample runs` failed (`layer: 0 inputs, 0 differ`) while the floor held (`layer: 1236 inputs, 0 differ`, at least 1182); `cli/es-sample-t2` passes, since it runs `ozen` and not the checker. Restored: pass
   - Mutation check: `cli/es-sample-t2` — S1434, the estimate skipped inside `make`: the test failed (`schedule with the estimates on: got '0', want '1'`). Restored: pass
   - Mutation check: `G-ES-SAMPLES` — S1486, `samples/T2` plating its soup `on FlatPlate`: `G-SAMPLE-CHECK` failed (`T2/family: errors: 1`), but by `KIT003 vesselShortage ["FlatPlate", "4", "0"]` and not by `EST002`: `Tofu`, `Wakame` and `Miso` have no `density`, so the volume of the miso soup is unknown and the estimates say nothing (S1484); without the kitchen the change passes. Restored: pass
+- P2-2 (2026-12-05): commits `72ab015` to `aa97ca6`.
+  - `reference/estimates.md` describes the stage, the three diagnostics, `--estimates` and the field `estimates`, the `estimates` line of the output, the lower levels of D214, the package and its fields, and each model with its formula, and names the retired codes. `cli/README.md` and the folder and license tables of `README.md` already named the flag and the package (P1-2 and P1-1), so they did not change here.
+  - Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-DOCS-STRUCTURE` | its fixed list of the files of `reference/` holds `estimates.md` | `72ab015` | S1506 |
+
+  - Goals: `G-ES-DOCS`, `G-DOCS-REFERENCE`, `G-DOCS-EXAMPLES`, `G-DOCS-STRUCTURE`, `G-DOCS-ENGLISH`, `G-DOCS-LINKS`, `G-REPO-SPDX`, `G-REPO-README-LICENSE` and the lint goals pass.
+  - Mutation check: `G-ES-DOCS` — S1499, every line that names `EST002` dropped from `reference/estimates.md`: the check `words of the estimates reference` failed (10 of 11). Restored: pass
+  - Mutation check: `G-ES-DOCS`, `G-DOCS-EXAMPLES` — S1500, the Taro example's `hardness` and `heating` kept in `props`: the checks `old forms in examples` (1) and `documentation goals` failed, and `G-DOCS-EXAMPLES` failed (`reference/language.md: readme: 19 examples, 1 mismatches`). Restored: pass
+  - Mutation check: `G-ES-DOCS` — S1501, the row of `heating()` dropped from "Removed syntax": the check `names in Removed syntax` failed (2 of 3). Restored: pass
+  - Mutation check: `G-ES-DOCS` — S1502, `docs/concept.md` §4.4 left saying `TYP022 untilTime`: the check `retired codes in the documents` failed (1). Restored: pass
+  - Mutation check: `G-ES-DOCS` (`G-DOCS-STRUCTURE`) — S1506, `estimates.md` left out of the fixed list: `G-DOCS-STRUCTURE`'s `reference names` and `G-ES-DOCS`'s `documentation goals` failed. Restored: pass
+
 ---
 
 ## 10. Risks
