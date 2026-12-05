@@ -513,6 +513,9 @@ env_expect separate-stale "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-
 r=$(new_repo); separate "$r"; printf '  heating(k, c);\n' >> "$r/core/src/defcheck.c"
 env_expect separate-duplicated "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
+r=$(new_repo); separate "$r"; tail -n 1 "$r/scripts/estimates-separate-exceptions.txt" >> "$r/scripts/estimates-separate-exceptions.txt"
+env_expect separate-listed-twice "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
 r=$(new_repo); separate "$r"; sed -i 's/\tB\t/\tA\t/' "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-no-plan "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
