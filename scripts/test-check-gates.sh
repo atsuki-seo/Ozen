@@ -336,6 +336,17 @@ GR=gr-start..HEAD'
 swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(git rev-list --count "$GR")"'
 expect plan-variable "$r" plans 1 '^G-CORE-BUILD: variable GR'
 
+r=$(new_repo); swap_line "$r/scripts/goals.sh" 'NOREPLY=someone@example.invalid' 'NOREPLY=someone@example.invalid
+BASE=fb-start'
+swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(git rev-list --count "$BASE"..HEAD)"'
+expect plan-variable-bare-tag "$r" plans 1 '^G-CORE-BUILD: variable BASE'
+
+r=$(new_repo); printf '#!/bin/sh
+base=fb-start
+git rev-list "$base"..HEAD | wc -l
+' > "$r/scripts/one.sh"
+expect tag-variable-in-script "$r" plans 1 '^G-AA-ONE: .*fb-start \(scripts/one.sh\)'
+
 r=$(new_repo); printf '#!/bin/sh\ncat ../plans/p.md > /dev/null\necho "one: 1 cases, 0 failed"\n' > "$r/scripts/test-one.sh"
 expect plan-path-in-selftest "$r" plans 1 '^G-REPO-SELFTESTS: plans/ \(scripts/test-one.sh\)'
 
