@@ -423,6 +423,9 @@ rend_tests() {
 r=$(new_repo); rend_tests "$r" 2 2 0
 env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks)" 0 "" PATH="$r/bin:$PATH"
 
+r=$(new_repo); rend_tests "$r" 3 2 0
+env_expect rend-tests-fewer "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+
 r=$(new_repo); rend_tests "$r" 2 3 0
 env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
 
