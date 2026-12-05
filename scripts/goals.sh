@@ -605,6 +605,7 @@ nofloat() {
   else
     fail "nofloat compile"
   fi
+  want_eq "token files missing" 0 "$(for f in $hdrs; do [ -f "$f" ] || echo "$f"; done | wc -l)"
   want_eq "float/double tokens" 0 "$(for f in $hdrs; do gcc -x c -fpreprocessed -dD -E -P "$f" 2>/dev/null; done | grep -wE 'float|double' | wc -l)"
 }
 
