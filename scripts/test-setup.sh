@@ -129,5 +129,10 @@ r=$(new_root)
 FAKE_RULESYNC_FAIL=1 run "$r"
 check rulesync-fails "has 'agent files: skipped (rulesync failed)' && [ $status -eq 0 ]"
 
+r=$(new_root)
+: > "$r/toolchain.txt"
+run "$r"
+check empty-input "[ $status -eq 1 ]"
+
 echo "setup: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
