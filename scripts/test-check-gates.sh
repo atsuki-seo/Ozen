@@ -317,6 +317,9 @@ swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-
   "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
 expect python-names-not-calls "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
 
+r=$(new_repo); printf '#!/bin/sh\nchrome=${BROWSER:-google-chrome}\n"$chrome" --version\necho "one: 1 files, 0 skipped"\n' > "$r/scripts/one.sh"
+expect tool-as-default-value "$r" need 1 '^G-AA-ONE: uses google-chrome without need \(scripts/one.sh\)'
+
 # plans (S1537-S1539)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(grep -c ok plans/p.md)"'
 expect plan-path-in-goal "$r" plans 1 '^G-CORE-BUILD: plans/'
