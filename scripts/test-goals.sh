@@ -390,6 +390,67 @@ env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 ch
 r=$(new_repo); rend_tests "$r" 2 2 1
 env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
 
+frozen() {
+  local r=$1 d
+  for d in spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vocabcheck tools/fct tools/std-from-vocab data/mext-fct-2023; do
+    mkdir -p "$r/$d"
+    echo "$d" > "$r/$d/a.txt"
+  done
+  mkdir -p "$r/scripts"
+  git -C "$r" add -A
+  { echo 'ran 1 skipped 0'; git -C "$r" ls-files -s; } > "$r/scripts/vocab-frozen.txt"
+}
+
+r=$(new_repo); frozen "$r"
+env_expect frozen-same "$r" G-VOCAB-FROZEN "goal G-VOCAB-FROZEN: pass (2 checks)" 0 "" X=1
+
+r=$(new_repo); frozen "$r"; echo 'spec/vocaB' > "$r/spec/vocab/a.txt"
+env_expect frozen-byte-changed "$r" G-VOCAB-FROZEN "goal G-VOCAB-FROZEN: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/scripts"; echo 'ran 1 skipped 0' > "$r/scripts/vocab-frozen.txt"
+env_expect frozen-empty "$r" G-VOCAB-FROZEN "goal G-VOCAB-FROZEN: FAIL (1 of 2 checks)" 1 "" X=1
+
+stubs=$(mktemp -d)
+for m in yaml jsonschema openpyxl; do : > "$stubs/$m.py"; done
+
+vocab_check() {
+  local r=$1 ran=$2 skipped=$3 tests=$4 skips=$5 i
+  mkdir -p "$r/scripts" "$r/tools/vocabcheck" "$r/tools/one"
+  echo "ran $ran skipped $skipped" > "$r/scripts/vocab-frozen.txt"
+  cat > "$r/tools/vocabcheck/vocabcheck.py" <<'PY'
+import sys
+print({"schema": "schema: 11 files, 0 errors",
+       "check": "check: 0 errors, 2 warnings, 0 infos",
+       "lists": "lists: 5 listed, 0 missing; values: 3 checked, 0 mismatched; relations: 2 listed, 0 mismatched",
+       "sample": "sample: 0 errors; expectations: 4 checked, 0 failed"}[sys.argv[1]])
+PY
+  echo 'print("sources: 3 primary, 1 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo")' > "$r/tools/vocabcheck/sources.py"
+  echo 'print("prior-work: 9 elements from 4 sources, 0 unmapped, 0 without page")' > "$r/tools/vocabcheck/priorwork.py"
+  : > "$r/tools/__init__.py"
+  : > "$r/tools/one/__init__.py"
+  {
+    echo 'import unittest'
+    echo 'class One(unittest.TestCase):'
+    for i in $(seq 1 "$tests"); do
+      [ "$i" -gt "$skips" ] || echo '    @unittest.skip("absent")'
+      echo "    def test_$i(self): pass"
+    done
+  } > "$r/tools/one/test_one.py"
+}
+
+r=$(new_repo); vocab_check "$r" 3 1 3 1
+env_expect vocab-check-pass "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: pass (9 checks)" 0 "" PYTHONPATH="$stubs"
+
+r=$(new_repo); vocab_check "$r" 3 1 2 1
+env_expect vocab-check-ran-less "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
+
+r=$(new_repo); vocab_check "$r" 0 0 0 0
+env_expect vocab-check-ran-zero "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (2 of 9 checks)" 1 "" PYTHONPATH="$stubs"
+
+r=$(new_repo); vocab_check "$r" 3 1 3 2
+env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
+rm -rf "$stubs"
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2
