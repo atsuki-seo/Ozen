@@ -307,6 +307,16 @@ echo "one: 1 cases, 0 failed"
 SH
 expect selftest-fake-tool "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
 
+r=$(new_repo); printf 'import subprocess\nsubprocess.run(["objdump", "-h", "lib.a"])\n' > "$r/scripts/one.py"
+swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
+  "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
+expect python-call-undeclared "$r" need 1 '^G-AA-ONE: uses objdump without need \(scripts/one.py\)'
+
+r=$(new_repo); printf 'TOOLS = ["node", "gh"]\nprint(TOOLS)\n' > "$r/scripts/one.py"
+swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
+  "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
+expect python-names-not-calls "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
 # plans (S1537-S1539)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(grep -c ok plans/p.md)"'
 expect plan-path-in-goal "$r" plans 1 '^G-CORE-BUILD: plans/'
