@@ -139,8 +139,10 @@ if mode == "mutations":
     rows = sum(1 for r in body if len(r) > col and r[col] not in ("", "—", "-"))
     records = sum(1 for l in section(r"^## 9\.", r"^## 10\.")
                   if re.match(r"^\s*" + label_re("- Mutation check: "), l))
+    if rows == 0:
+        print("error: no rows to break", file=sys.stderr)
     print(f"mutations: {rows} rows, {records} recorded")
-    sys.exit(0 if rows == records else 1)
+    sys.exit(0 if rows == records and rows > 0 else 1)
 
 CATEGORIES = ["golden", "fx", "py", "c", "sh", "cgolden", "cunit", "prop",
               "cli", "sample", "rtest"]
@@ -252,6 +254,8 @@ for name in sorted(wanted):
         print(f"missing: {name} (found {len(hits)}, want {want})", file=sys.stderr)
 
 print(" ".join(f"{c}={len(found[c])}" for c in CATEGORIES))
+if total == 0:
+    print("error: no test names", file=sys.stderr)
 print(f"plan-tests: {total} names, {missing} missing")
-sys.exit(0 if missing == 0 and errors == 0 else 1)
+sys.exit(0 if missing == 0 and errors == 0 and total > 0 else 1)
 PY
