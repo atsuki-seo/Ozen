@@ -192,7 +192,7 @@ sed -i '/ASM010/d; /^estimates /d; s/infos=2/infos=1/' "$g/one.on"
 printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: duration unknown\n' >> "$g/one.off"
 expect hidden-twice "$one" 1 'only with the estimates off: warning SCH012 .*"fry"'
 
-# The comparison with the records of es-start: a repository whose tag es-start holds the goldens.
+# The comparison with the records: a repository whose tag `record` holds the goldens.
 base() {
   fresh
   rm -rf "$work/.git" "$work/base"
@@ -202,12 +202,12 @@ base() {
   printf 'result ok errors=0 warnings=0 infos=0\nexit 0\n' > "$work/base/tests%golden%pack.ir"
   printf 'calls.log\n' > "$work/.gitignore"
   (cd "$work" && git init -q && git add tests && git -c user.name=test -c user.email=test@example.invalid commit -qm start \
-    && git tag es-start)
+    && git tag record)
 }
 
 expect_base() {
   local name=$1 last=$2 code=$3 pattern=$4
-  expect "$name" "$last" "$code" "$pattern" --ir-base base
+  expect "$name" "$last" "$code" "$pattern" --ir-base base --since record
 }
 
 base
@@ -230,6 +230,12 @@ sed -i 's/Pot; 600 s/Pot; 480..900 s/' "$g/one.ir-on"
 expect_base base-written-time-differs 'ir-base: 1 same, 1 differ, 0 changed inputs' 1 -
 
 base
+expect base-without-since 'check-estimates-layer.py: error: --ir-base and --until-base want --since' 2 - --ir-base base
+
+base
+expect base-since-unknown 'estimates-layer: git diff --name-only nosuch failed' 2 - --ir-base base --since nosuch
+
+base
 printf '\n' >> "$g/one.ozen"
 expect_base base-changed 'ir-base: 1 same, 0 differ, 1 changed inputs' 0 -
 
@@ -245,7 +251,7 @@ expect_base base-untimed 'ir-base: 2 same, 0 differ, 0 changed inputs' 0 -
 sed -i '/TYP022/d' "$work/base/tests%golden%one.ozen.ir"
 expect_base base-untimed-without-typ022 'ir-base: 1 same, 1 differ, 0 changed inputs' 1 'Pot; \?\]$'
 
-# The comparison of the until: estimates with the record of es-start: one row per step, and a package
+# The comparison of the until: estimates with the record: one row per step, and a package
 # whose nominal sizes the checker reads.
 until_base() {
   base
@@ -256,10 +262,13 @@ until_base() {
 
 expect_until() {
   local name=$1 last=$2 code=$3 pattern=$4
-  expect "$name" "$last" "$code" "$pattern" --until-base until.tsv --package pkg
+  expect "$name" "$last" "$code" "$pattern" --until-base until.tsv --package pkg --since record
 }
 
 cut_line='  %%3 = op cut %%1 style=%s size=%s : Onion -> Onion [hands; 60..180 s]\n'
+
+until_base
+expect until-without-since 'check-estimates-layer.py: error: --ir-base and --until-base want --since' 2 - --until-base until.tsv --package pkg
 
 until_base
 expect_until until-same 'until-same: 1 same, 0 differ, 0 written-size, 0 changed inputs, 0 record checks' 0 -
@@ -271,7 +280,7 @@ expect_until until-outward 'until-same: 1 same, 0 differ, 0 written-size, 0 chan
 until_base
 sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
 expect_until until-differ 'until-same: 0 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
-  '^tests/golden/one\.ozen: one\.ozen:3:16-3:70: 480\.\.900 s, 60\.\.120 s at es-start$'
+  '^tests/golden/one\.ozen: one\.ozen:3:16-3:70: 480\.\.900 s, 60\.\.120 s in the record$'
 
 until_base
 sed -i 's/480\.\.900/60..120/' "$work/until.tsv"
