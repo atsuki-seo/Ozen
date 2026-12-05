@@ -676,6 +676,9 @@ env_expect plat-ios-digests-missing "$r" G-PLAT-IOS "goal G-PLAT-IOS: FAIL (1 of
 r=$(new_repo); artifacts "$r"
 env_expect plat-android-artifacts "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: pass (3 checks)" 0 "" OZEN_ARTIFACTS="$r/art"
 
+r=$(new_repo); artifacts "$r"; rm "$r/art/digest-linux/digest.txt" "$r/art/digest-android/digest.txt"
+env_expect plat-android-digests-missing "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: FAIL (1 of 3 checks)" 1 "" OZEN_ARTIFACTS="$r/art"
+
 r=$(new_repo); artifacts "$r"
 env_expect plat-android-unset "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: FAIL (1 of 1 checks)" 1 "" OZEN_ARTIFACTS=
 
@@ -715,17 +718,20 @@ fuzz() {
   local r=$1 line=$2
   fake "$r" bin/cmake "exit 0"
   fake "$r" bin/clang "exit 0"
-  fake "$r" scripts/fuzz-core.sh "for t in lex parse; do echo \"fuzz-\$t: $line\"; done"
+  fake "$r" scripts/fuzz-core.sh "for t in \${FAKE_TARGETS:-parse typecheck schedule bundle kitchen}; do echo \"fuzz-\$t: $line\"; done"
 }
 
 r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts'
-env_expect fuzz-long "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: pass (3 checks)" 0 "" PATH="$r/bin:$PATH"
+env_expect fuzz-long "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: pass (4 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts'
+env_expect fuzz-two-targets "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH" FAKE_TARGETS="parse bundle"
 
 r=$(new_repo); fuzz "$r" '900 execs in 60 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts'
-env_expect fuzz-short "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect fuzz-short "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts'
-env_expect fuzz-crash "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect fuzz-crash "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 std_sources() {
   local r=$1
