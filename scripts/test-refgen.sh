@@ -85,5 +85,17 @@ status=$?
 set -e
 check guide-limit "[ $status -eq 1 ] && grep -q 'larger than 65536 bytes' <<< \"\$out\" && [ ! -e $work/big ]"
 
+printf '{"schemaVersion":1,"definitions":[]}\n' > "$work/no-defs.json"
+: > "$work/no-diag.def"
+set +e
+python3 -B "$refgen" --definitions "$work/no-defs.json" --diag "$work/diag.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --out "$work/no-defs" > /dev/null 2>&1
+no_defs=$?
+python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/no-diag.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --out "$work/no-diag" > /dev/null 2>&1
+no_diag=$?
+set -e
+check empty-input "[ $no_defs -eq 1 ] && [ ! -e $work/no-defs ] && [ $no_diag -eq 1 ] && [ ! -e $work/no-diag ]"
+
 echo "refgen: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
