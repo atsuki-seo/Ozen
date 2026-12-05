@@ -1234,15 +1234,6 @@ goal_G_GR_CI() {
     "$(OZEN_GOALS_LOCAL=0 scripts/goals.sh --summary G-REPO-RULESYNC G-REPO-LINT-BUDGET 2>&1)"
 }
 
-goal_G_GR_SCHEDULE() {
-  local s
-  s=$(git log --reverse --format=%H -G'^  schedule:' -- .github/workflows/ci.yml | head -n 1)
-  want_ge1 "commit that added the schedule" "$([ -n "$s" ] && echo 1)"
-  want_ge1 "successful scheduled runs that contain it" \
-    "$(gh run list --workflow ci.yml --event schedule --status success --json headSha --jq '.[].headSha' 2>/dev/null |
-       while read -r x; do git merge-base --is-ancestor "$s" "$x" 2>/dev/null && echo "$x"; done | grep -c .)"
-}
-
 goal_G_GR_WORKFLOWS() {
   local c=.github/workflows/ci.yml a=.github/workflows/agents.yml k
   want_eq "ci: *-end" 0 "$(grep -cF '*-end' $c)"

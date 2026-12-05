@@ -276,7 +276,7 @@ $ scripts/goals.sh --list | grep -vxFf <(grep '^G-' scripts/lint.txt; awk '{prin
 
 ### D246. Proof that the schedule fires [decided]
 
-- **Decision:** As recommended: `G-GR-SCHEDULE` waits for the first scheduled run (at most a week) at P2-6. (2026-12-05, confirmed by the user)
+- **Decision:** The alternative: the plan ends without the first scheduled run, which §8 hands to the user; `G-GR-SCHEDULE` is removed. (2026-12-06, changed by the user at P2-6; decided as recommended on 2026-12-05)
 - **Recommendation**: `G-GR-SCHEDULE` wants a successful scheduled run of `ci.yml` whose head contains the commit that added the `schedule:` trigger; P2-6 waits for it (the first Monday 03:17 UTC after the push of P2-3, at most a week).
   - Reason: a hand start runs the same jobs, but only a scheduled run shows that the trigger fires and that the concurrency group lets it finish (S1557).
 - Alternative: hand the first scheduled run to the user in §8 and end the plan without it. Faster, but the warning of D236 would then be the first sign of a trigger that never fires.
@@ -673,7 +673,6 @@ Goals of this plan:
 | `G-GR-SELFTESTS` | the self-tests of this plan | each ends with `<n> cases, 0 failed`, `n` at least 1; 7 new lines in `scripts/selftests.txt` |
 | `G-GR-TEST-FIRST` | each self-test is committed before its checker | 0 pairs out of order |
 | `G-GR-CI` | S1554–S1574 run as written | the hand run of `HEAD`: every job of `ci.yml` in `ci/jobs.txt` `success`; the push run of `HEAD`: push class `success`, schedule class `skipped`; the goals of `agents` pass when read from CI |
-| `G-GR-SCHEDULE` | the trigger fires (D246) | at least 1 successful scheduled run that contains the trigger |
 | `G-GR-WORKFLOWS` | the shape of the workflows and the hooks | the counts and sets of the code block |
 | `G-GR-VOCAB` | Q17 | 2 `G-VOCAB-*` goals; `G-VOCAB-FROZEN` passes; 0 readers of the workbook; the old checker gone; the manifest covers the nine folders |
 | `G-GR-ENGLISH` | Q18 | `G-DOCS-ENGLISH` passes; 0 unknown reasons; 0 forbidden files; `--prose` prints nothing for `docs/concept.md` |
@@ -770,11 +769,6 @@ pid=$(gh run list --workflow ci.yml --event push -L 50 --json databaseId,headSha
 diff <(gh run view "$pid" --json jobs --jq '.jobs[] | .name + " " + .conclusion' | sort) \
      <(awk '$2 == "ci.yml" { print $1 " " ($3 == "push" ? "success" : "skipped") }' ci/jobs.txt | sort) | grep -c '^[<>]'   # 0
 scripts/goals.sh G-REPO-RULESYNC G-REPO-LINT-BUDGET                # pass, read from the agents run of HEAD (D244)
-
-# G-GR-SCHEDULE (>= 1)
-s=$(git log --reverse --format=%H -G'^  schedule:' -- .github/workflows/ci.yml | head -n 1)
-gh run list --workflow ci.yml --event schedule --status success --json headSha --jq '.[].headSha' |
-  while read -r x; do git merge-base --is-ancestor "$s" "$x" 2> /dev/null && echo "$x"; done | grep -c .
 
 # G-GR-WORKFLOWS
 c=.github/workflows/ci.yml a=.github/workflows/agents.yml
@@ -880,7 +874,7 @@ Conditions of the fixtures, so that each break of §5.3 fails for the reason it 
 | `sh/test-pre-commit.sh` | a staged violation fixed only in the working tree, a violation only in the working tree, `git commit PATH` with its temporary index, no temporary folder or file left, the index and the status unchanged (S1575, S1576) | P1-8 |
 | `sh/test-pre-push.sh` | a third-party pattern in a pushed file (S1577) | P1-8 |
 
-The machine checks cover every S item except the reading of the translated `docs/concept.md`, the acceptance of the CI time, and the warnings that people read (§8). The goals that only CI can decide (`G-GR-CI`, `G-GR-SCHEDULE`, S1570, S1597) read the runs after a push that the user allowed; D243 says how their rows are broken on purpose.
+The machine checks cover every S item except the reading of the translated `docs/concept.md`, the acceptance of the CI time, the warnings that people read and the first scheduled run (§8, D246). The goals that only CI can decide (`G-GR-CI`, S1570, S1597) read the runs after a push that the user allowed; D243 says how their rows are broken on purpose.
 
 ### 5.3 Coverage table
 
@@ -1030,7 +1024,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - **P2-3** First CI runs. Ask the user before the push (D217); run `G-REPO-NOREPLY`; push; start `gh workflow run ci.yml --ref main`; read the runs. Record in §9 the time of each job from `gh run view <id> --json jobs --jq '.jobs[] | [.name, .startedAt, .completedAt] | @tsv'`; if `checks` took longer than `linux`, split it (D219) and run again after asking. If `G-DOCS-EXAMPLES` or `G-DOCS-SITE` fails with node present, the mismatch is real: report it to the user before any document changes. When a job fails, the task stops; §9 records the cause and the user's answer before the next push. Done when: `G-GR-CI` passes.
 - **P2-4** Documents: `CONTRIBUTING.md` (the gate lists, `scripts/plan-goals.txt`, each job in backticks with its class, the schedule and its warning, `--local`), the header of `scripts/lint.txt`, the comment of `ci.yml`, `spec/README.md`. Done when: `G-GR-DOCS` passes; `scripts/goals.sh --lint` exits 0.
 - **P2-5** Coverage audit: compare §9's facts with the S items and the tables of §4.2 and §4.3; judge each §8 item again; ask an independent subagent the audit question of the verifiable-plan method with the sources of the tests; add tests or write the reason. Write the mutation records of D243 for the rows that only CI decides. Done when: `G-GR-COVERAGE` gives empty, 102 (or the new count, with the change recorded in §9) and 0; `G-GR-PLAN-TESTS` passes; `G-GR-AUDIT` passes.
-- **P2-6** Final gate and hand-over: ask the user before the push; push; start a hand run; wait for the first scheduled run (D246); run every goal; record the result in §9; present §8. Done when: every `G-GR-*` passes, `G-GR-SCHEDULE` and `G-GR-ALL` included, and §9 has the record.
+- **P2-6** Final gate and hand-over: ask the user before the push; push; start a hand run; run every goal; record the result in §9; present §8. Done when: every `G-GR-*` passes, `G-GR-ALL` included, and §9 has the record.
 - **P2-7** End of the plan (D241, `CLAUDE.md`): record the mutation check of S1601; remove every `goal_G_GR_*` and the variables `GR`, `PLAN_GR` and `LINT_BUDGET_MS`, `scripts/check-plan-tests.sh`, its self-test and `scripts/retired-tests.txt` (D239); leave `scripts/plan-goals.txt` with its header only; say in `.rulesync/rules/overview.md` that this plan has ended and copy it into the generated files (D240); record the change in §9; ask the user before the push. Done when: `grep -cE '^goal_G_GR_|^(GR|PLAN_GR|LINT_BUDGET_MS)=' scripts/goals.sh` gives 0; `grep -c '^G-' scripts/plan-goals.txt` gives 0; `test -e scripts/check-plan-tests.sh || test -e scripts/test-check-plan-tests.sh || test -e scripts/retired-tests.txt` exits 1; `scripts/goals.sh --list | wc -l` gives 86; `G-REPO-SETUP`, `G-REPO-NO-PLAN-DEPS` and `G-REPO-SELFTEST-COVERAGE` pass; `grep -c 'Every plan below has ended' CLAUDE.md` gives 1; `grep -c '^- Retired goals' plans/ozen-gates-repair.md` gives 1; `grep -c '^- Mutation check: .*S1601' plans/ozen-gates-repair.md` gives 1; after the push, `scripts/goals.sh G-REPO-RULESYNC` passes (read from the `agents` run, D244).
 
 ---
@@ -1044,7 +1038,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - P1-5, P1-6, P1-7 and P1-8 are independent of one another once P1-2 is done; they touch different goals of `scripts/goals.sh`, so they run one after another.
 - P1-4 and P1-6 before the zero-count and tool checks join the lint at the end of P1-6 (D245).
 - P2-1 needs Phase 1 (the goals it places must pass where they go) and places every goal and every job, so `G-GR-PLACED` and `G-GR-GATES` pass at its end; P2-2 needs P2-1; P2-3 needs P2-2 and the user's answer about the push.
-- P2-4 can start after P2-2; P2-5, P2-6 and P2-7 come last, in this order. P2-6 waits for the first scheduled run after the push of P2-3 (D246).
+- P2-4 can start after P2-2; P2-5, P2-6 and P2-7 come last, in this order.
 - The mutation records of the rows whose main task is P2-7 (S1601) are written in P2-7, before `scripts/check-plan-tests.sh` goes; `G-GR-PLAN-TESTS` in P2-5 counts the rows without them.
 
 ---
@@ -1055,6 +1049,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Whether the added CI time is acceptable (P2-3 measures it by command; about 23 runner minutes per push and a weekly run of about an hour are expected) — Reason a command cannot decide: the measurement is a fact, but its acceptance is a judgment of cost.
 - Whether the translated prose and comments of `docs/concept.md` read as the Japanese did — Reason a command cannot decide: whether a translation keeps the meaning is a judgment of a reader.
 - Whether the warning of a stalled schedule is noticed where the user looks — Reason a command cannot decide: it depends on how the user reads GitHub's notices.
+- Whether the first scheduled run of `ci.yml` (Monday 2026-12-07, 03:17 UTC) starts and succeeds, so that the trigger fires and the concurrency group lets it finish (S1557, D246) — Reason a command cannot decide: the plan ends before it, by the user's choice; if no scheduled run comes, the warning of `scripts/check-schedule-age.sh` in the `agents` job shows it.
 
 ---
 
@@ -1302,6 +1297,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - P2-3, the rest of the hand run `47542370666`: `fuzz` 51 min success (`G-CORE-FUZZ` passed, each target about 600 s, no crash, leak or timeout; at this commit the goal did not yet count the five targets); `tools` under 1 min success (`ci-tools: 8 jobs, 0 mismatched`, `ios`, `android` and `fuzz` included). Every clean-tree step printed `clean-tree: 0 changed`.
 - P2-3, second runs (2026-12-06; the user allowed the push and the hand run): `59636df` pushed. `agents` push `47547528243` success; `ci` push `47547528256` success: `linux` 9 min, `checks` 9 min, `wasm` 5 min, `determinism` 6 min, `gate` 5 min, `tools` under 1 min, the schedule class skipped; `ci` hand run `47547527928` success: `linux` 8 min, `checks` 8 min, `wasm` 5 min, `determinism` 7 min, `gate` 6 min, `ios` 21 min, `android` 5 min, `fuzz` 51 min, `platforms` and `tools` under 1 min each. `platforms` found the digests of `ios` and `android` equal to `digest-linux`. `checks` again took no longer than `linux`, so it stays one job. `G-GR-CI` passes.
 - Change of a plan goal (P2-6): `G-GR-CI` and its command in §5 take the push run from the newest push runs of `ci.yml` whose head is one of the commits that cover HEAD; before, they asked for a run of the last of them only, and a commit that touches only `plans/` starts no push run, so the goal found none while the run of 59636df covered HEAD.
+- Change of a decision (P2-6, 2026-12-06): the user chose the alternative of D246, since the schedule can be reviewed later and the warning of `scripts/check-schedule-age.sh` shows a schedule that never fires. `G-GR-SCHEDULE` is removed from `scripts/goals.sh`, `scripts/plan-goals.txt` and §5; P2-6 no longer waits for the first scheduled run, which §8 hands to the user.
 
 ---
 

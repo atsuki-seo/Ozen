@@ -9,7 +9,6 @@ G-GR-INTERIM plans/ozen-gates-repair.md
 G-GR-SELFTESTS plans/ozen-gates-repair.md
 G-GR-TEST-FIRST plans/ozen-gates-repair.md
 G-GR-CI plans/ozen-gates-repair.md
-G-GR-SCHEDULE plans/ozen-gates-repair.md
 G-GR-WORKFLOWS plans/ozen-gates-repair.md
 G-GR-VOCAB plans/ozen-gates-repair.md
 G-GR-ENGLISH plans/ozen-gates-repair.md
