@@ -278,7 +278,7 @@ def cmd_lists(repo):
         g, plan = parts
         where.setdefault(g, []).append("scripts/plan-goals.txt")
         if not plan.startswith(PLAN_PATH) or plan not in repo.tracked:
-            findings.append("%s: plan file %s is not a tracked file under plans/" % (g, plan))
+            findings.append("%s: plan file %s is not a tracked file under %s" % (g, plan, PLAN_PATH))
     for g in sorted(where):
         if g not in known:
             findings.append("%s: not a goal of scripts/goals.sh (%s)" % (g, ", ".join(where[g])))
@@ -426,7 +426,8 @@ def shell_uses(text, tool):
 
 
 def literal_uses(text, tool):
-    return re.search(r"[\"']" + re.escape(tool) + r"[\"'\s]", strip_comments(text)) is not None
+    call = r"(?:subprocess\.\w+|Popen|check_output|check_call|spawn\w*|exec\w*|which)\(\s*\[?\s*[\"']"
+    return re.search(call + re.escape(tool) + r"[\"'\s]", strip_comments(text)) is not None
 
 
 def uses_tool(origin, text, tool):
@@ -513,11 +514,11 @@ def plan_hits(text):
     hits = []
     for line in strip_comments(text).split("\n"):
         if PLAN_PATH in line:
-            hits.append(("plans/", line))
+            hits.append((PLAN_PATH, line))
         for m in PLAN_TAG.finditer(line):
             hits.append((m.group(1), line))
         for m in REVISION_TAG.finditer(line):
-            if m.group(1) in ("plan-start", "refresh-start", "es-start"):
+            if PLAN_TAG.fullmatch(m.group(1)):
                 continue
             near = line[max(0, m.start() - 2):m.start()] + line[m.end():m.end() + 2]
             if re.search(r"\.\.|\^|~|:", near) or re.search(r"(?<![\w-])git\s", line):
