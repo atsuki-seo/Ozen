@@ -904,33 +904,43 @@ ci_goal_result() {
   want_eq "$goal in CI job $job, run $id" "$goal pass" "$(grep -E "^$goal (pass|fail)$" "$(ci_artifact "$id" "goals-$job")/$job.txt" 2>/dev/null)"
 }
 
+need_artifacts() {
+  [ -n "${OZEN_ARTIFACTS:-}" ] && return
+  fail "OZEN_ARTIFACTS is unset: $1 runs in the $2 job of ci.yml, on the artifacts of its run"
+  return 1
+}
+
 goal_G_PLAT_IOS() {
-  need gh unzip || return
-  local id
-  id=$(ci_job_run ios)
-  want_ge1 "ios run covering HEAD" "${id:-none}"
-  want_eq "ios digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat "$(ci_artifact "$id" digest-ios)/digest.txt" 2>/dev/null)"
-  want_eq "xcframework slices" 3 "$(unzip -l "$(ci_artifact "$id" xcframework)/Ozen.xcframework.zip" | grep -oE '(ios-arm64-simulator|ios-arm64|macos-arm64_x86_64)/' | sort -u | wc -l)"
-  want_re "swift macos" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(cat "$(ci_artifact "$id" swift-macos)/result.txt" 2>/dev/null)"
+  need unzip || return
+  local a
+  need_artifacts G-PLAT-IOS platforms || return
+  a=$OZEN_ARTIFACTS
+  want_ge1 "linux digest" "$(grep -c . "$a/digest-linux/digest.txt" 2>/dev/null)"
+  want_eq "ios digest" "$(cat "$a/digest-linux/digest.txt" 2>/dev/null)" "$(cat "$a/digest-ios/digest.txt" 2>/dev/null)"
+  want_eq "xcframework slices" 3 "$(unzip -l "$a/xcframework/Ozen.xcframework.zip" 2>/dev/null | grep -oE '(ios-arm64-simulator|ios-arm64|macos-arm64_x86_64)/' | sort -u | wc -l)"
+  want_re "swift macos" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(cat "$a/swift-macos/result.txt" 2>/dev/null)"
 }
 
 goal_G_PLAT_ANDROID() {
-  need gh || return
-  local id
-  id=$(ci_job_run android)
-  want_ge1 "android run covering HEAD" "${id:-none}"
-  want_eq "android digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(cat "$(ci_artifact "$id" digest-android)/digest.txt" 2>/dev/null)"
+  local a
+  need_artifacts G-PLAT-ANDROID platforms || return
+  a=$OZEN_ARTIFACTS
+  want_ge1 "linux digest" "$(grep -c . "$a/digest-linux/digest.txt" 2>/dev/null)"
+  want_eq "android digest" "$(cat "$a/digest-linux/digest.txt" 2>/dev/null)" "$(cat "$a/digest-android/digest.txt" 2>/dev/null)"
   want_eq "android ABIs" "arm64-v8a armeabi-v7a x86 x86_64 " \
-    "$(find "$(ci_artifact "$id" android-libs)" -name libozen.so | sed 's#.*/android-libs/##; s#/libozen.so##' | sort | tr '\n' ' ')"
+    "$(find "$a/android-libs" -name libozen.so 2>/dev/null | sed 's#.*/android-libs/##; s#/libozen.so##' | sort | tr '\n' ' ')"
 }
 
 goal_G_REPO_TOOLS_CI() {
   need gh || return
-  local id j
-  id=$(ci_job_run $(cat ci/jobs.txt))
-  want_ge1 "run of every job covering HEAD" "${id:-none}"
-  for j in $(cat ci/jobs.txt); do ci_artifact "$id" "tools-$j" >/dev/null; done
-  want_re "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' "$(python3 -B scripts/check-ci-tools.py toolchain.txt build/ci/$id/tools-*/tools.txt 2>&1 | tail -n 1)"
+  local a ran j
+  need_artifacts G-REPO-TOOLS-CI tools || return
+  a=$OZEN_ARTIFACTS
+  ran=$(gh run view "${GITHUB_RUN_ID:-}" --json jobs -q '.jobs[] | select(.status == "completed" and .conclusion != "skipped") | .name' 2>/dev/null |
+    grep -xFf <(awk '$2 == "ci.yml" && $1 != "tools" { print $1 }' ci/jobs.txt))
+  want_ge1 "jobs of ci.yml that ran" "$(grep -c . <<< "$ran")"
+  want_eq "jobs that ran without tools-*" "" "$(for j in $ran; do [ -s "$a/tools-$j/tools.txt" ] || printf '%s ' "$j"; done)"
+  want_re "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' "$(python3 -B scripts/check-ci-tools.py toolchain.txt "$a"/tools-*/tools.txt 2>&1 | tail -n 1)"
 }
 
 goal_G_SAMPLE_CHECK() {
