@@ -52,7 +52,7 @@ run() {
   local r=$1
   shift
   set +e
-  (cd /tmp && PATH="$work/bin:$PATH" FAKE_LOG="$r/log" FAKE_WRITE="${FAKE_WRITE:-CLAUDE.md AGENTS.md}" \
+  (cd /tmp && PATH="$work/bin:$PATH" FAKE_LOG="$r/log" FAKE_WRITE="${FAKE_WRITE-CLAUDE.md AGENTS.md}" \
     "$r/scripts/rulesync.sh" "$@") > "$r/out" 2>&1
   status=$?
   set -e
@@ -87,6 +87,11 @@ check extra-output "[ $status -eq 1 ] && grep -q '.extra/rule.md' $r/out"
 r=$(new_root)
 FAKE_WRITE="CLAUDE.md" run "$r" generate
 check missing-output "[ $status -eq 1 ] && grep -q 'AGENTS.md' $r/out"
+
+r=$(new_root)
+: > "$r/scripts/agent-outputs.txt"
+FAKE_WRITE="" run "$r" generate
+check empty-input "[ $status -eq 1 ] && grep -q 'agent-outputs.txt' $r/out"
 
 echo "rulesync: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
