@@ -1193,7 +1193,7 @@ goal_G_GR_ENGLISH() {
        grep -vxE 'ja-phrases|site|mext|japanese-plan|source-quote|test-data|checker-literal|plan-record|ja-example' | wc -l)"
   want_eq "forbidden files allowed" 0 \
     "$(grep -vE '^\s*(#|$)' scripts/japanese-allowed.txt | cut -f1 | while IFS= read -r p; do git ls-files -- "$p"; done |
-       grep -xFf <(printf '%s\n' $DOCS; git ls-files 'reference/*' '*README.md') | wc -l)"
+       grep -xFf <(printf '%s\n' $DOCS; git ls-files 'reference/*' '*README.md' ':!data/mext-fct-2023/README.md') | wc -l)"
   want_eq "Japanese prose in docs/concept.md" 0 "$(scripts/check-english.sh --prose docs/concept.md 2>&1 | wc -l)"
 }
 

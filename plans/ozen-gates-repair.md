@@ -606,7 +606,7 @@ The 28 rows of review g30 §1b (keep 7, fix 7, move 9, merge 2, remove 3).
 - **S1585** `G-DOCS-ENGLISH` runs `scripts/check-english.sh`, which reads every tracked text file not matched by `scripts/japanese-allowed.txt` and fails on any line with a Japanese character as D232 defines it; binary files are skipped.
 - **S1586** Each line of `scripts/japanese-allowed.txt` is `PATHSPEC<TAB>REASON` with a reason of D232's list.
 - **S1587** Each pathspec of `scripts/japanese-allowed.txt`, evaluated with `git ls-files`, matches at least one tracked file that holds Japanese.
-- **S1588** No pathspec of `scripts/japanese-allowed.txt`, evaluated with `git ls-files`, matches a file of `$DOCS`, a file under `reference/` or a `README.md`, and `docs/concept.md` is matched only with `ja-example`.
+- **S1588** No pathspec of `scripts/japanese-allowed.txt`, evaluated with `git ls-files`, matches a file of `$DOCS`, a file under `reference/` or a `README.md` other than `data/mext-fct-2023/README.md` (§9), and `docs/concept.md` is matched only with `ja-example`.
 - **S1589** `scripts/check-english.sh --prose docs/concept.md` prints nothing.
 - **S1610** `scripts/check-english.sh --prose FILE` prints each Japanese line of FILE outside its fenced blocks and each Japanese comment line (after `//` or `#`) inside them; a fence is three backticks or three tildes after any indentation.
 
@@ -810,7 +810,7 @@ scripts/goals.sh G-DOCS-ENGLISH
 grep -vE '^\s*(#|$)' scripts/japanese-allowed.txt | cut -f2 | sort -u |
   grep -vxE 'ja-phrases|site|mext|japanese-plan|source-quote|test-data|checker-literal|plan-record|ja-example' | wc -l   # 0
 grep -vE '^\s*(#|$)' scripts/japanese-allowed.txt | cut -f1 | while IFS= read -r p; do git ls-files -- "$p"; done |
-  grep -xFf <(printf '%s\n' $DOCS; git ls-files 'reference/*' '*README.md') | wc -l   # 0
+  grep -xFf <(printf '%s\n' $DOCS; git ls-files 'reference/*' '*README.md' ':!data/mext-fct-2023/README.md') | wc -l   # 0
 scripts/check-english.sh --prose docs/concept.md | wc -l           # 0
 
 # G-GR-SEPARATE (pass, <= 17, 0)
@@ -1199,6 +1199,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-check-ci-tools.sh — empty input, accept no `TOOLS.txt`: `empty-input` failed. Restored: pass
 - Mutation check: renderers/tools/test-phrases-check.sh — empty input, drop `report.keys > 0 &&`: not run here (no node); decided in CI (D243).
 - Mutation check: sh/test-goals.sh — S1532 with loops, count each call in a loop once: `rend-tests-loops` and `rend-tests-loop-unknown` failed; ignore loops of unknown size: `rend-tests-loop-unknown` failed. Restored: pass
+- Difference from the plan (P1-7): `data/mext-fct-2023/README.md` holds the attribution that MEXT requires in Japanese (`出典: ...`) and the Japanese names of the columns it reads, and it is part of the frozen vocabulary (`G-VOCAB-FROZEN`), so it can be neither translated nor left out of `scripts/japanese-allowed.txt`. It is allowed as `mext`; `scripts/check-english.sh` accepts a README under `data/` only with that reason, S1588 names it, and the README check of `G-GR-ENGLISH` and of its §5 command leaves it out (`':!data/mext-fct-2023/README.md'`).
 
 ---
 
