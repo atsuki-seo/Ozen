@@ -395,6 +395,21 @@ swap_line "$r/.github/workflows/ci.yml" '      - name: Run the self-tests of thi
       - name: Run the self-tests of this job'
 expect run-id "$r" workflows 1 '^fuzz: passes run-id'
 
+r=$(new_repo)
+cat >> "$r/.github/workflows/ci.yml" <<'EOF'
+  platforms:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: digest-ios
+          run-id: 12345
+      - name: Check that the working tree is clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+EOF
+expect run-id-in-platforms "$r" workflows 1 '^platforms: passes run-id'
+
 r=$(new_repo); swap_line "$r/.github/workflows/ci.yml" '        run: bash scripts/check-selftests.sh --job fuzz' '        run: gh run list --limit 1'
 expect gh-without-token "$r" workflows 1 '^fuzz: runs gh without GH_TOKEN'
 
