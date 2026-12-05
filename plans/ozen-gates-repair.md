@@ -764,7 +764,9 @@ h=$(git rev-parse HEAD)
 id=$(gh run list --workflow ci.yml --commit "$h" --event workflow_dispatch --status success --json databaseId --jq '.[0].databaseId')
 diff <(gh run view "$id" --json jobs --jq '.jobs[] | .name + " " + .conclusion' | sort) \
      <(awk '$2 == "ci.yml" { print $1 " success" }' ci/jobs.txt | sort) | grep -c '^[<>]'   # 0
-pid=$(gh run list --workflow ci.yml --commit "$h" --event push --json databaseId --jq '.[0].databaseId')
+p=$(git log -1 --format=%H HEAD -- . ':(exclude,glob)plans/**')   # a push run of p or later covers HEAD (changed in P2-6, §9)
+pid=$(gh run list --workflow ci.yml --event push -L 50 --json databaseId,headSha --jq '.[] | .headSha + " " + (.databaseId | tostring)' |
+      grep -F -f <(git rev-list "$p^..HEAD") | head -n 1 | cut -d' ' -f2)
 diff <(gh run view "$pid" --json jobs --jq '.jobs[] | .name + " " + .conclusion' | sort) \
      <(awk '$2 == "ci.yml" { print $1 " " ($3 == "push" ? "success" : "skipped") }' ci/jobs.txt | sort) | grep -c '^[<>]'   # 0
 scripts/goals.sh G-REPO-RULESYNC G-REPO-LINT-BUDGET                # pass, read from the agents run of HEAD (D244)
@@ -1299,6 +1301,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Change of a plan goal (P2-5): `G-GR-PLAN-TESTS` and its command in §5 also want every S item of §5.3, but those of P2-7, in at least one `- Mutation check:` line; before the records above it listed the twelve items of the audit.
 - P2-3, the rest of the hand run `47542370666`: `fuzz` 51 min success (`G-CORE-FUZZ` passed, each target about 600 s, no crash, leak or timeout; at this commit the goal did not yet count the five targets); `tools` under 1 min success (`ci-tools: 8 jobs, 0 mismatched`, `ios`, `android` and `fuzz` included). Every clean-tree step printed `clean-tree: 0 changed`.
 - P2-3, second runs (2026-12-06; the user allowed the push and the hand run): `59636df` pushed. `agents` push `47547528243` success; `ci` push `47547528256` success: `linux` 9 min, `checks` 9 min, `wasm` 5 min, `determinism` 6 min, `gate` 5 min, `tools` under 1 min, the schedule class skipped; `ci` hand run `47547527928` success: `linux` 8 min, `checks` 8 min, `wasm` 5 min, `determinism` 7 min, `gate` 6 min, `ios` 21 min, `android` 5 min, `fuzz` 51 min, `platforms` and `tools` under 1 min each. `platforms` found the digests of `ios` and `android` equal to `digest-linux`. `checks` again took no longer than `linux`, so it stays one job. `G-GR-CI` passes.
+- Change of a plan goal (P2-6): `G-GR-CI` and its command in §5 take the push run from the newest push runs of `ci.yml` whose head is one of the commits that cover HEAD; before, they asked for a run of the last of them only, and a commit that touches only `plans/` starts no push run, so the goal found none while the run of 59636df covered HEAD.
 
 ---
 

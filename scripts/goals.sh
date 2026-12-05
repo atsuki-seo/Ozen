@@ -1226,8 +1226,9 @@ goal_G_GR_CI() {
   id=$(gh run list --workflow ci.yml --commit "$h" --event workflow_dispatch --status success --json databaseId --jq '.[0].databaseId' 2>/dev/null)
   want_ge1 "successful hand run of HEAD" "${id:-none}"
   want_eq "hand run: jobs not as ci/jobs.txt says" 0 "$(gr_jobs_diff "$id" workflow_dispatch)"
-  pid=$(gh run list --workflow ci.yml --commit "$h" --event push --json databaseId --jq '.[0].databaseId' 2>/dev/null)
-  want_ge1 "push run of HEAD" "${pid:-none}"
+  pid=$(gh run list --workflow ci.yml --event push -L 50 --json databaseId,headSha --jq '.[] | .headSha + " " + (.databaseId | tostring)' 2>/dev/null |
+    grep -F -f <(ci_covering) | head -n 1 | cut -d' ' -f2)
+  want_ge1 "push run that covers HEAD" "${pid:-none}"
   want_eq "push run: jobs not as ci/jobs.txt says" 0 "$(gr_jobs_diff "$pid" push)"
   want_eq "agents goals read from CI" "$(printf 'G-REPO-RULESYNC pass\nG-REPO-LINT-BUDGET pass')" \
     "$(OZEN_GOALS_LOCAL=0 scripts/goals.sh --summary G-REPO-RULESYNC G-REPO-LINT-BUDGET 2>&1)"
