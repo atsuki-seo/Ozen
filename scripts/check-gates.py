@@ -510,11 +510,17 @@ def cmd_need(repo):
 
 # ---------------------------------------------------------------- plans
 
+TAG_ASSIGNMENT = re.compile(r"^\s*(?:(?:local|export|readonly|declare)\s+)?\w+=([\"']?)([\w.-]+)\1\s*$")
+
+
 def plan_hits(text):
     hits = []
     for line in strip_comments(text).split("\n"):
         if PLAN_PATH in line:
             hits.append((PLAN_PATH, line))
+        m = TAG_ASSIGNMENT.match(line)
+        if m and REVISION_TAG.fullmatch(m.group(2)) and not PLAN_TAG.fullmatch(m.group(2)):
+            hits.append((m.group(2), line))
         for m in PLAN_TAG.finditer(line):
             hits.append((m.group(1), line))
         for m in REVISION_TAG.finditer(line):
@@ -547,7 +553,7 @@ def cmd_plans(repo):
         f = origin or "scripts/goals.sh"
         return any(f == ef and t in line for ef, t in exceptions)
 
-    plan_vars = {v for v, val in goals.assignments.items() if plan_hits(val)}
+    plan_vars = {v for v, val in goals.assignments.items() if plan_hits(val) or plan_hits(v + "=" + val)}
     names = standing(repo, goals)
     for g in names:
         seen = set()
