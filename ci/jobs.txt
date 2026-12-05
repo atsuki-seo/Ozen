@@ -1,6 +1,12 @@
-linux
-fuzz
-wasm
-ios
-android
-gate
+linux ci.yml push
+checks ci.yml push
+wasm ci.yml push
+determinism ci.yml push
+gate ci.yml push
+tools ci.yml push
+fuzz ci.yml schedule
+ios ci.yml schedule
+android ci.yml schedule
+platforms ci.yml schedule
+agents agents.yml push
+publish release.yml tag

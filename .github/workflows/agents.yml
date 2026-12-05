@@ -7,10 +7,14 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   agents:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,5 +26,19 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Check commit addresses
         run: bash scripts/goals.sh G-REPO-NOREPLY
-      - name: Check that the agent files match their source
-        run: bash scripts/rulesync.sh generate --check
+      - name: Run the lint goals (scripts/lint.txt) on the commits of the push
+        env:
+          OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}
+        run: bash scripts/goals.sh --lint
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job agents
+      - name: Warn when the last scheduled run of ci.yml is old
+        run: bash scripts/check-schedule-age.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-agents
+          path: out/goals
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh

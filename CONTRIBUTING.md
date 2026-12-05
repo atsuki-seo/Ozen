@@ -54,7 +54,7 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
 - Lint goals, listed in [scripts/lint.txt](scripts/lint.txt): rules the repository keeps,
   such as the SPDX lines, the noreply address and dead links. They read only tracked files
   and take a few seconds. The pre-commit hook runs them before every commit, and the
-  `linux` job on every push: `scripts/goals.sh --lint`.
+  `agents` job on every push: `scripts/goals.sh --lint`.
 - Standing goals (`G-CORE-*`, `G-API-*`, `G-REPO-*`, `G-DOCS-*` and the like): the tests of
   the compiler, the standard library, the renderers and the platforms.
 - Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5. When a
@@ -65,33 +65,48 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
 Locally the goals need only gcc, node and Python. The goals listed in
 [ci/goals.txt](ci/goals.txt) need the tools pinned for CI (CMake, clang, Swift, Java,
 Emscripten, Chrome), so they run in the CI job named there. Elsewhere `scripts/goals.sh`
-reads their result from the newest successful run of that job that covers `HEAD`, and
-`--local` runs them on this machine instead. In the same way, a self-test whose line in
+reads their result from CI: from the newest successful run of `ci.yml` that covers `HEAD`,
+from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--local`
+runs them on this machine instead. In the same way, a self-test whose line in
 `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
 
 ## CI
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs these jobs:
+[ci/jobs.txt](ci/jobs.txt) lists every CI job with its workflow and its class. A push to
+`main` runs the push-class jobs, unless it changes only `plans/`. The schedule-class jobs,
+which are slow, run every Monday, on a release tag (`v*`) and when the workflow is started
+by hand; the push-class jobs run then too. The tag-class job runs on a release tag.
 
-- `linux`: the four configurations, the tests and the `linux` goals on Linux
-- `fuzz`: each fuzz target for 60 seconds
-- `wasm`: the native and WebAssembly cores, compared with each other, and the renderer in a browser
-- `ios`: the XCFramework, called from Swift on macOS and on the iOS simulator
-- `android`: the libraries, called through JNI on the Android emulator
-- `gate`: the slower checks that seldom change: the determinism of the four configurations, the version bump, the goals that compare fixed tags of finished plans, and the self-tests of the platform checks
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 
-A push to `main` runs only the `linux` job, and not at all when it changes only the
-paths in `paths-ignore`. Every job runs when a plan's end tag (`*-end`) or a release tag
-(`v*`) is pushed. At a phase gate inside a plan, start them by hand:
+- `linux` (push): the four configurations, the tests and the `linux` goals on Linux, and the digest of the outputs
+- `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests
+- `wasm` (push): the native and WebAssembly cores, compared with each other, and the renderer in a browser
+- `determinism` (push): the same outputs from the four configurations
+- `gate` (push): the self-tests of the platform checks and of the release scripts
+- `tools` (push): the tool versions of every job that ran, against `toolchain.txt`
+- `fuzz` (schedule): each fuzz target for 600 seconds
+- `ios` (schedule): the XCFramework, called from Swift on macOS and on the iOS simulator
+- `android` (schedule): the libraries, called through JNI on the Android emulator
+- `platforms` (schedule): the digests of `ios` and `android` against that of `linux`, in the same run
+
+[`.github/workflows/agents.yml`](.github/workflows/agents.yml):
+
+- `agents` (push): the noreply address of every commit, the lint goals within 60 seconds, the agent files against `.rulesync/`, and a warning when the last scheduled run of `ci.yml` is more than 14 days old
+
+[`.github/workflows/release.yml`](.github/workflows/release.yml):
+
+- `publish` (tag): the release with its checksums, then `G-REPO-RELEASE-PUBLISHED` on it
+
+Every job of `ci.yml` and `agents.yml` ends with `scripts/check-clean-tree.sh`, which fails
+when the job changed a tracked file or left an untracked one outside `out/`. To run every
+job of `ci.yml`, the schedule class included, start it by hand:
 
 ```bash
 gh workflow run ci.yml --ref main
 ```
 
 The [platform bindings](bindings/README.md) describe what each platform job checks.
-
-`.github/workflows/agents.yml` checks on every push that every commit uses the noreply
-address and that the agent files match `.rulesync/`.
 
 ## Releases
 

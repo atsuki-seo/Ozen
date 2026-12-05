@@ -1,23 +1,26 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 name: ci
 
-# A push to main runs only the linux job. Every job runs when a plan's end tag (*-end) or a release
-# tag (v*) is pushed, and when the workflow is started by hand (gh workflow run ci.yml).
+# ci/jobs.txt gives the class of each job. A push to main runs the push class. The weekly schedule,
+# a release tag (v*) and a hand run (gh workflow run ci.yml) run the schedule class as well.
 on:
   push:
     branches: [main]
-    tags: ['*-end', 'v*']
+    tags: ['v*']
     # scripts/goals.sh parses this list, so keep one unquoted path pattern per line.
     paths-ignore:
-      - site/**
       - plans/**
-      - docs/**
-      - .github/workflows/pages.yml
+  schedule:
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   linux:
@@ -54,11 +57,14 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
 
-      - name: Run the lint goals (scripts/lint.txt)
-        run: bash scripts/goals.sh --lint
-
       - name: Run the goals of this job (ci/goals.txt)
         run: bash scripts/goals.sh --job linux
+
+      - name: Write the digest of the outputs
+        run: |
+          mkdir -p out/digest
+          bash scripts/digest.sh build/core-gcc-release/ozen tests/golden samples > out/digest/digest.txt
+          cat out/digest/digest.txt
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -70,13 +76,24 @@ jobs:
         with:
           name: tools-linux
           path: out/tools
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: digest-linux
+          path: out/digest
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
 
-  fuzz:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+  checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install the pinned clang (Swift toolchain) and CMake
         run: |
           swift=6.2.3
@@ -86,30 +103,47 @@ jobs:
           want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
           pipx install "cmake==$want"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
         run: |
           mkdir -p out/tools
-          bash scripts/check-tools.sh --print | grep -E '^(clang|cmake) ' | tee out/tools/tools.txt
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|node|python3) ' | tee out/tools/tools.txt
 
-      - name: Fuzz each target for 60 seconds
-        run: bash scripts/fuzz-core.sh 60
+      - name: Build the release configurations
+        run: |
+          bash scripts/build-core.sh --only core-gcc-release
+          bash scripts/build-core.sh --only core-clang-release
+
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job checks
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fuzz
-          path: |
-            build/fuzz-core/summary-*.txt
-            build/fuzz-core/artifacts
+          name: goals-checks
+          path: out/goals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tools-fuzz
+          name: tools-checks
           path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
 
   wasm:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -168,9 +202,184 @@ jobs:
         with:
           name: tools-wasm
           path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
+  determinism:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned clang (Swift toolchain) and CMake
+        run: |
+          swift=6.2.3
+          curl -fsSL "https://download.swift.org/swift-$swift-release/ubuntu2404/swift-$swift-RELEASE/swift-$swift-RELEASE-ubuntu24.04.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/swift-$swift-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
+
+      - name: Build the four configurations
+        run: bash scripts/build-core.sh
+
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job determinism
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-determinism
+          path: out/goals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-determinism
+          path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install the pinned clang (Swift toolchain) and CMake
+        run: |
+          swift=6.2.3
+          curl -fsSL "https://download.swift.org/swift-$swift-release/ubuntu2404/swift-$swift-RELEASE/swift-$swift-RELEASE-ubuntu24.04.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/swift-$swift-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install the pinned Python packages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|node|python3) ' | tee out/tools/tools.txt
+
+      - name: Run the self-tests of this job
+        run: |
+          bash scripts/build-core.sh --only core-gcc-release
+          bash scripts/check-selftests.sh --job gate
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-gate
+          path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
+  tools:
+    needs: [linux, checks, wasm, determinism, gate, fuzz, ios, android, platforms]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OZEN_ARTIFACTS: ${{ github.workspace }}/out/artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tools-*
+          path: out/artifacts
+
+      - name: Run the goals of this job (ci/goals.txt)
+        run: bash scripts/goals.sh --job tools
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-tools
+          path: out/goals
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
+  fuzz:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned clang (Swift toolchain) and CMake
+        run: |
+          swift=6.2.3
+          curl -fsSL "https://download.swift.org/swift-$swift-release/ubuntu2404/swift-$swift-RELEASE/swift-$swift-RELEASE-ubuntu24.04.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/swift-$swift-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(clang|cmake) ' | tee out/tools/tools.txt
+
+      - name: Fuzz each target for 600 seconds (ci/goals.txt)
+        run: bash scripts/goals.sh --job fuzz
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuzz
+          path: |
+            build/fuzz-core/summary-*.txt
+            build/fuzz-core/artifacts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-fuzz
+          path: out/goals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-fuzz
+          path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
 
   ios:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -297,9 +506,12 @@ jobs:
         with:
           name: tools-ios
           path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
 
   android:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -357,21 +569,22 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p out
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n ozen -p "$ANDROID_AVD_HOME/ozen.avd" \
             -k "system-images;android-34;default;x86_64" --force
           ls -l /dev/kvm "$ANDROID_AVD_HOME"
           nohup "$ANDROID_HOME/emulator/emulator" -avd ozen -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -accel on > emulator.log 2>&1 &
+            -gpu swiftshader_indirect -accel on > out/emulator.log 2>&1 &
           pid=$!
           booted=""
           for _ in $(seq 120); do
-            kill -0 "$pid" 2>/dev/null || { echo "the emulator exited" >&2; cat emulator.log; exit 1; }
+            kill -0 "$pid" 2>/dev/null || { echo "the emulator exited" >&2; cat out/emulator.log; exit 1; }
             booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             [ "$booted" = 1 ] && break
             sleep 5
           done
-          [ "$booted" = 1 ] || { echo "the emulator did not boot in 600 s" >&2; tail -n 100 emulator.log; exit 1; }
+          [ "$booted" = 1 ] || { echo "the emulator did not boot in 600 s" >&2; tail -n 100 out/emulator.log; exit 1; }
           adb shell getprop ro.build.version.sdk
 
       - name: Call the library through JNI on the emulator
@@ -401,7 +614,7 @@ jobs:
         if: failure()
         with:
           name: emulator-log
-          path: emulator.log
+          path: out/emulator.log
       - uses: actions/upload-artifact@v4
         with:
           name: digest-android
@@ -423,58 +636,54 @@ jobs:
         with:
           name: tools-android
           path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
 
-  gate:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+  platforms:
+    needs: [linux, ios, android]
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 15
+    env:
+      OZEN_ARTIFACTS: ${{ github.workspace }}/out/artifacts
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          fetch-depth: 0
-      - name: Install the pinned clang (Swift toolchain) and CMake
-        run: |
-          swift=6.2.3
-          curl -fsSL "https://download.swift.org/swift-$swift-release/ubuntu2404/swift-$swift-RELEASE/swift-$swift-RELEASE-ubuntu24.04.tar.gz" \
-            | tar xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/swift-$swift-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
-          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
-          pipx install "cmake==$want"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          echo "NODE_VERSION=$(awk '$1 == "node" { print $2 }' toolchain.txt)" >> "$GITHUB_ENV"
-
-      - uses: actions/setup-node@v4
+          pattern: digest-*
+          path: out/artifacts
+      - uses: actions/download-artifact@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
-
-      - name: Install the pinned Python packages
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
-          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          name: xcframework
+          path: out/artifacts/xcframework
+      - uses: actions/download-artifact@v4
+        with:
+          name: swift-macos
+          path: out/artifacts/swift-macos
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-libs
+          path: out/artifacts/android-libs
 
       - name: Record the tool versions
         run: |
           mkdir -p out/tools
-          bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|node|python3) ' | tee out/tools/tools.txt
+          bash scripts/check-tools.sh --print | grep -E '^(python3) ' | tee out/tools/tools.txt
 
       - name: Run the goals of this job (ci/goals.txt)
-        run: |
-          bash scripts/build-core.sh
-          bash scripts/goals.sh --job gate
-
-      - name: Run the self-tests of this job
-        if: ${{ !cancelled() }}
-        run: bash scripts/check-selftests.sh --job gate
+        run: bash scripts/goals.sh --job platforms
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: goals-gate
+          name: goals-platforms
           path: out/goals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tools-gate
+          name: tools-platforms
           path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
