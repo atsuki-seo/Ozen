@@ -503,6 +503,44 @@ echo 'print("layer: 1 inputs, 0 differ")' > "$r/scripts/check-estimates-layer.py
 fake "$r" scripts/test-check-estimates-layer.sh 'echo "test-check-estimates-layer: 47 cases, 1 failed"; exit 1'
 env_expect layer-selftest-fails "$r" G-API-ESTIMATES-LAYER "goal G-API-ESTIMATES-LAYER: pass (4 checks)" 0 "" PYTHONPATH="$stubs"
 
+rend_outputs() {
+  local r=$1 inputs=$2
+  mkdir -p "$r/tests/golden" "$r/samples" "$r/scripts" "$r/tests/samples" "$r/tools/htmlcheck" "$r/renderers/tools"
+  if [ "$inputs" = yes ]; then
+    mkdir -p "$r/tests/golden/a" "$r/samples/s"
+    : > "$r/tests/golden/a/a.ozen"; : > "$r/samples/s/expect.yaml"
+  fi
+  : > "$r/renderers/tools/render-all.mjs"
+  fake "$r" scripts/run-golden.sh 'out=$4; mkdir -p "$out"; for f in "$2"/*/*.ozen; do [ -f "$f" ] && : > "$out/$(basename "$f" .ozen).json"; done; exit 0'
+  cat > "$r/tests/samples/check.py" <<'PY'
+import os, sys
+out, root = sys.argv[sys.argv.index("--save") + 1], sys.argv[-1]
+os.makedirs(out, exist_ok=True)
+for name in os.listdir(root):
+    open(os.path.join(out, name + ".json"), "w").close()
+PY
+  cat > "$r/tools/htmlcheck/htmlcheck.py" <<'PY'
+import os, sys
+n = len([f for f in os.listdir(sys.argv[1]) if f.endswith(".html")]) if os.path.isdir(sys.argv[1]) else 0
+print(f"html: {n} files, 0 not well-formed; gantt: 0 charts, 0 overlaps, 0 out of bounds; form: 0 inputs, 0 without label, 0 quantity without unit")
+PY
+  sed 's/^print.*/print(f"selfcontained: {n} files, 0 external references")/' "$r/tools/htmlcheck/htmlcheck.py" > "$r/tools/htmlcheck/selfcontained.py"
+  fake "$r" bin/node 'while [ $# -gt 1 ]; do case $1 in --out) out=$2; shift ;; esac; shift; done
+mkdir -p "$out"; n=0
+for f in $(find "$1" -name "*.json"); do n=$((n + 1)); : > "$out/$(basename "$f" .json).ja.html"; done
+echo "render-phrases: $n samples × 2 languages, 0 fallbacks, 0 fluent errors, 0 unresolved, 0 identifiers"'
+}
+
+r=$(new_repo); rend_outputs "$r" yes
+env_expect outputs-own-inputs "$r" G-REND-OUTPUTS "goal G-REND-OUTPUTS: pass (3 checks)" 0 "" PATH="$r/bin:$PATH" PYTHONPATH="$stubs"
+
+r=$(new_repo); rend_outputs "$r" no
+mkdir -p "$r/build/results/json" "$r/build/results/html"; : > "$r/build/results/json/old.json"; : > "$r/build/results/html/old.ja.html"
+env_expect outputs-stale-results "$r" G-REND-OUTPUTS "goal G-REND-OUTPUTS: FAIL (3 of 3 checks)" 1 "" PATH="$r/bin:$PATH" PYTHONPATH="$stubs"
+
+r=$(new_repo); rend_outputs "$r" no
+env_expect outputs-none "$r" G-REND-OUTPUTS "goal G-REND-OUTPUTS: FAIL (3 of 3 checks)" 1 "" PATH="$r/bin:$PATH" PYTHONPATH="$stubs"
+
 rm -rf "$stubs"
 
 separate() {
