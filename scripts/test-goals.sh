@@ -712,6 +712,31 @@ env_expect fuzz-short "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 
 r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts'
 env_expect fuzz-crash "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 1 "" PATH="$r/bin:$PATH"
 
+std_sources() {
+  local r=$1
+  mkdir -p "$r/py"
+  : > "$r/py/yaml.py"
+  fake "$r" build/core-gcc-release/ozen "echo '{}'"
+  fake "$r" tools/stdcheck/sources.py 'import os; print(os.environ["FAKE_SOURCES"])'
+  sed -i '1s/.*/#!\/usr\/bin\/env python3/' "$r/tools/stdcheck/sources.py"
+}
+
+r=$(new_repo); std_sources "$r"
+env_expect std-sources-good "$r" G-STD-SOURCES "goal G-STD-SOURCES: pass (2 checks)" 0 "" PYTHONPATH="$r/py" \
+  FAKE_SOURCES="sources: 0 primary, 16 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+
+r=$(new_repo); std_sources "$r"
+env_expect std-sources-empty "$r" G-STD-SOURCES "goal G-STD-SOURCES: FAIL (2 of 2 checks)" 1 "" PYTHONPATH="$r/py" \
+  FAKE_SOURCES="sources: 0 primary, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+
+r=$(new_repo); std_sources "$r"
+env_expect std-sources-missing-field "$r" G-STD-SOURCES "goal G-STD-SOURCES: FAIL (2 of 2 checks)" 1 "" PYTHONPATH="$r/py" \
+  FAKE_SOURCES="sources: 5 primary, 1 provisional, 10 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+
+r=$(new_repo); std_sources "$r"
+env_expect std-sources-pdf "$r" G-STD-SOURCES "goal G-STD-SOURCES: FAIL (2 of 2 checks)" 1 "" PYTHONPATH="$r/py" \
+  FAKE_SOURCES="sources: 5 primary, 1 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 2 pdf in repo"
+
 lint_budget() {
   local r=$1 end=$2 status=$3
   fake "$r" scripts/goals.sh "exit $status"
