@@ -391,6 +391,14 @@ goal_G_REPO_SEPARATION() {
     "$(scripts/check-commit-separation.sh --rules scripts/separation-rules.txt 2>&1 | tail -n 1)"
 }
 
+goal_G_REPO_LINT_BUDGET() {
+  local s t
+  s=$(date +%s%N)
+  want_ok "lint goals" scripts/goals.sh --lint
+  t=$(( ($(date +%s%N) - s) / 1000000 ))
+  want_eq "lint time <= 60000 ms ($t ms)" 1 "$([ "$t" -le 60000 ] && echo 1)"
+}
+
 goal_G_REPO_RULESYNC() {
   need node npx || return
   want_ok "generate --check" scripts/rulesync.sh generate --check
@@ -852,18 +860,23 @@ ci_covering() {
 }
 
 ci_job_run() {
-  local runs sha id jobs j ok
-  runs=$(gh run list --workflow ci.yml -L 200 --json databaseId,headSha,status \
-    -q '.[] | select(.status == "completed") | .headSha + " " + (.databaseId | tostring)' 2>/dev/null)
-  for sha in $(ci_covering); do
-    for id in $(awk -v s="$sha" '$1 == s { print $2 }' <<< "$runs"); do
-      jobs=$(gh run view "$id" --json jobs -q '.jobs[] | .name + " " + .conclusion' 2>/dev/null)
-      ok=1
-      for j in "$@"; do
-        grep -qx "$j success" <<< "$jobs" || { ok=0; break; }
-      done
-      [ "$ok" -eq 1 ] && { echo "$id"; return; }
+  local wf runs ids id jobs j ok
+  wf=$(awk -v j="$1" '$1 == j { print $2; exit }' ci/jobs.txt 2>/dev/null)
+  [ -n "$wf" ] || return
+  runs=$(gh run list --workflow "$wf" -L 200 --json databaseId,headSha,status,conclusion,event \
+    -q '.[] | select(.status == "completed") | [.headSha, (.databaseId | tostring), .conclusion, .event] | join(" ")' 2>/dev/null)
+  case $wf in
+    agents.yml) ids=$(awk -v s="$(git rev-parse HEAD)" '$1 == s && $3 == "success" && $4 == "push" { print $2 }' <<< "$runs") ;;
+    release.yml) ids=$(awk '$3 == "success" { print $2; exit }' <<< "$runs") ;;
+    *) ids=$(for j in $(ci_covering); do awk -v s="$j" '$1 == s { print $2 }' <<< "$runs"; done) ;;
+  esac
+  for id in $ids; do
+    jobs=$(gh run view "$id" --json jobs -q '.jobs[] | .name + " " + .conclusion' 2>/dev/null)
+    ok=1
+    for j in "$@"; do
+      grep -qx "$j success" <<< "$jobs" || { ok=0; break; }
     done
+    [ "$ok" -eq 1 ] && { echo "$id"; return; }
   done
 }
 
@@ -1291,7 +1304,7 @@ if [ "$list_only" -eq 1 ]; then
 fi
 results=""
 if [ -n "$job" ]; then
-  grep -qx -- "$job" ci/jobs.txt 2>/dev/null || { echo "unknown CI job: $job" >&2; exit 2; }
+  awk -v j="$job" '$1 == j { f = 1 } END { exit !f }' ci/jobs.txt 2>/dev/null || { echo "unknown CI job: $job" >&2; exit 2; }
   mapfile -t ids < <(awk -v j="$job" '$1 == j { print $2 }' ci/goals.txt)
   local_run=1
   results=out/goals/$job.txt
