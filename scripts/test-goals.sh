@@ -487,6 +487,22 @@ env_expect vocab-check-ran-zero "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (2 
 
 r=$(new_repo); vocab_check "$r" 3 1 3 2
 env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
+r=$(new_repo); mkdir -p "$r/scripts"
+echo 'print("site-examples: 5 examples, 0 mismatched, 0 unmapped")' > "$r/scripts/check-site-examples.py"
+fake "$r" bin/gh 'exit 1'
+env_expect site-gh-fails "$r" G-DOCS-SITE "goal G-DOCS-SITE: pass (1 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); mkdir -p "$r/scripts"
+echo 'print("oracle: 36 cases, 0 differ")' > "$r/scripts/es-oracle.py"
+fake "$r" scripts/test-es-oracle.sh 'echo "test-es-oracle: 9 cases, 1 failed"; exit 1'
+env_expect oracle-selftest-fails "$r" G-EST-ORACLE "goal G-EST-ORACLE: pass (2 checks)" 0 "" X=1
+
+r=$(new_repo); mkdir -p "$r/scripts" "$r/tests/golden/a" "$r/samples/s"
+: > "$r/tests/golden/a/a.out"; : > "$r/samples/s/expect.yaml"
+echo 'print("layer: 1 inputs, 0 differ")' > "$r/scripts/check-estimates-layer.py"
+fake "$r" scripts/test-check-estimates-layer.sh 'echo "test-check-estimates-layer: 47 cases, 1 failed"; exit 1'
+env_expect layer-selftest-fails "$r" G-API-ESTIMATES-LAYER "goal G-API-ESTIMATES-LAYER: pass (4 checks)" 0 "" PYTHONPATH="$stubs"
+
 rm -rf "$stubs"
 
 separate() {
