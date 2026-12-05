@@ -47,4 +47,8 @@ while IFS= read -r p; do
     bad=1
   fi
 done < scripts/agent-outputs.txt
+if ! grep -q '[^[:space:]]' scripts/agent-outputs.txt; then
+  echo "rulesync.sh: scripts/agent-outputs.txt lists no file" >&2
+  bad=1
+fi
 exit "$bad"
