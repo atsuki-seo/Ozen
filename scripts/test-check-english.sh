@@ -86,7 +86,7 @@ expect empty-input "$r" "english: 0 files, 0 allowed, 0 findings" 1
 prose() {
   local name=$1 file=$2 want=$3 got
   cases=$((cases + 1))
-  got=$("$checker" --prose "$file" 2>/dev/null | wc -l)
+  got=$({ "$checker" --prose "$file" 2>/dev/null || true; } | wc -l)
   if [ "$got" != "$want" ]; then
     echo "FAIL $name: got $got lines, want $want" >&2
     "$checker" --prose "$file" >&2 || true
