@@ -55,8 +55,10 @@ def main():
             print(f"mismatch: {example}: {diag} is {got}, want {severity if kind == 'severity' else 'registered'}",
                   file=sys.stderr)
     s, c = counts["severity"], counts["category"]
+    if s[0] + c[0] == 0:
+        print(f"no examples in {a.examples}", file=sys.stderr)
     print(f"severity: {s[0]} examples, {s[1]} mismatched; categories: {c[0]} examples, {c[1]} mismatched")
-    return 0 if s[1] == 0 and c[1] == 0 else 1
+    return 0 if s[0] + c[0] > 0 and s[1] == 0 and c[1] == 0 else 1
 
 
 sys.exit(main())
