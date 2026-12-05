@@ -1006,8 +1006,20 @@ PY
   want_eq "renderer todos" "# todo 0" "$(grep '^# todo ' <<< "$out")"
 }
 
-goal_G_REND_SELFCONTAINED() {
-  want_re "selfcontained" '^selfcontained: [1-9][0-9]* files, 0 external references$' "$(python3 -B tools/htmlcheck/selfcontained.py build/results/html 2>&1 | tail -n 1)"
+goal_G_REND_OUTPUTS() {
+  need node || return
+  need_py yaml || return
+  local d=build/rend-outputs
+  rm -rf "$d"
+  mkdir -p "$d"
+  scripts/run-golden.sh $OZ tests/golden --json "$d/json" >/dev/null 2>&1
+  python3 -B tests/samples/check.py --ozen $OZ --save "$d/json/samples" samples >/dev/null 2>&1
+  want_re "render-phrases" '^render-phrases: [1-9][0-9]* samples × 2 languages, 0 fallbacks, 0 fluent errors, 0 unresolved, 0 identifiers$' \
+    "$(node renderers/tools/render-all.mjs --langs ja,en --out "$d/html" "$d/json" 2>&1 | tail -n 1)"
+  want_re "html" '^html: [1-9][0-9]* files, 0 not well-formed; gantt: [0-9]+ charts, 0 overlaps, 0 out of bounds; form: [0-9]+ inputs, 0 without label, 0 quantity without unit$' \
+    "$(python3 -B tools/htmlcheck/htmlcheck.py "$d/html" 2>&1 | tail -n 1)"
+  want_re "selfcontained" '^selfcontained: [1-9][0-9]* files, 0 external references$' \
+    "$(python3 -B tools/htmlcheck/selfcontained.py "$d/html" 2>&1 | tail -n 1)"
 }
 
 goal_G_REND_BROWSER_SAFE() {
@@ -1019,16 +1031,6 @@ goal_G_REND_BROWSER_SAFE() {
 goal_G_REND_VENDOR() {
   want_ok "fluent license" test -f renderers/vendor/fluent-bundle/LICENSE
   want_re "vendor" '^vendor: [1-9][0-9]* files, 0 mismatched$' "$(python3 -B tools/vendorcheck.py renderers/vendor/README.md schemas/vendor/README.md 2>&1 | tail -n 1)"
-}
-
-goal_G_REND_HTML() {
-  want_re "html" '^html: [0-9]+ files, 0 not well-formed; gantt: [0-9]+ charts, 0 overlaps, 0 out of bounds; form: [0-9]+ inputs, 0 without label, 0 quantity without unit$' \
-    "$(python3 -B tools/htmlcheck/htmlcheck.py build/results/html 2>&1 | tail -n 1)"
-}
-
-goal_G_REND_PHRASES_RENDER() {
-  want_re "render-phrases" '^render-phrases: [1-9][0-9]* samples × 2 languages, 0 fallbacks, 0 fluent errors, 0 unresolved, 0 identifiers$' \
-    "$(node renderers/tools/render-all.mjs --langs ja,en build/results/json 2>&1 | tail -n 1)"
 }
 
 goal_G_SAMPLE_STD_ONLY() {
