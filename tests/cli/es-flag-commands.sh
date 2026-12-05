@@ -31,3 +31,16 @@ for sub in ir schedule; do
   "$ozen" debug "$sub" rice.ozen > on.txt
   cmp -s on.txt off.txt || fail "debug $sub differs with the estimates off"
 done
+file soup.ozen <<'OZ'
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+OZ
+count() { echo "$(grep -c ' ASM010 ' <<<"$1") $(grep -c ' SCH012 ' <<<"$1")"; }
+for sub in ir schedule steps requires record; do
+  want "$(count "$("$ozen" debug "$sub" soup.ozen 2>&1)")" "1 0" "ASM010 and SCH012 of debug $sub"
+  want "$(count "$("$ozen" debug "$sub" --estimates off soup.ozen 2>&1)")" "0 1" "ASM010 and SCH012 of debug $sub with the estimates off"
+done
