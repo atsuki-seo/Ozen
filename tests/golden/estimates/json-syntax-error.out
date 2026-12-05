@@ -1,0 +1,4 @@
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-syntax-error.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":4,"column":7},"end":{"line":4,"column":8}},"args":["="],"related":[],"fixes":[]}]}
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-syntax-error.ozen"],"estimates":{"on":false,"version":"0.1.0","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":4,"column":7},"end":{"line":4,"column":8}},"args":["="],"related":[],"fixes":[]}]}
+exit 1

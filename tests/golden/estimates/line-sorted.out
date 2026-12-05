@@ -1,0 +1,4 @@
+info ASM010 estimatedDuration line-sorted.ozen:39:16-39:60 args=["simmer", "480..840 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=appleNotes,zebraNotes
+result ok errors=0 warnings=0 infos=1
+exit 0

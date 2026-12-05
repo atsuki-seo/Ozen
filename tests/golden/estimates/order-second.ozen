@@ -1,0 +1,14 @@
+// args: check
+recipe rootStew {
+  ingredients {
+    carrot: 1 pcs
+    cabbage: 200 g
+    potato: 1 pcs
+  }
+  let carrots = carrot |> cut(rollCut, 20 mm)
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let potatoes = potato |> peel |> cut(roughChop, 30 mm)
+  let cookedCarrot = simmer(carrots, 5 min)
+  let cookedCabbage = simmer(leaves, 5 min)
+  let all = simmer([cookedCarrot, cookedCabbage, potatoes], 10 min)
+}

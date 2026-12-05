@@ -1,0 +1,40 @@
+// args: check
+source zebraNotes {
+  kind: primary
+  title: "Z"
+}
+
+source appleNotes {
+  kind: primary
+  title: "A"
+}
+
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 10..14 min @source(zebraNotes)
+      }
+    }
+  }
+}
+
+ingredient Yam : Vegetable {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 8..9 min @source(appleNotes)
+      }
+    }
+  }
+}
+
+recipe stew {
+  ingredients {
+    taro: Taro 300 g
+    yam: Yam 200 g
+  }
+  let cooked = simmer([taro, yam], until: doneness >= done)
+}

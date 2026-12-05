@@ -1,0 +1,13 @@
+// args: check
+action stew(x: Food) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes x |> heating(simmer, 2)
+}
+
+recipe onionStew {
+  ingredients {
+    onion: 1 pcs
+  }
+  let stewed = onion |> peel |> stew
+  let time = heating(stewed, simmer, 1)
+}

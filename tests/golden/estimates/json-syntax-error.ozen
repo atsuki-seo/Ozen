@@ -1,0 +1,5 @@
+// args: check --format json
+// args: check --format json --estimates off
+recipe broken {
+  let = 
+}

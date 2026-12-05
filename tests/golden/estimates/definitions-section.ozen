@@ -14,3 +14,10 @@ extend ingredient Taro {
     }
   }
 }
+
+ingredient Yam : Vegetable {
+  axes: doneness, shape
+  estimates {
+    hardness: soft @source(provisional)
+  }
+}

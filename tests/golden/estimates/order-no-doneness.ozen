@@ -1,0 +1,17 @@
+// args: check
+ingredient Pebble : Vegetable {
+  axes: shape
+  estimates {
+    hardness: hard
+  }
+}
+
+recipe stoneSoup {
+  ingredients {
+    cabbage: 200 g
+    pebble: Pebble 100 g
+  }
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let cooked = simmer(leaves, 5 min)
+  let soup = simmer([cooked, pebble], 10 min)
+}

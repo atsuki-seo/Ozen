@@ -1,0 +1,31 @@
+schedule soupA level=0
+  0..120 (60) %2 peel
+  120..1020 (600) %3 simmer
+  1020..1080 (1038) %4 plate perPerson
+  serve main at 1080
+  total 1080
+schedule soupB level=0
+  0..120 (60) %2 peel
+  120..1020 (1020) %3 simmer
+  1020..1080 (1038) %4 plate perPerson
+  serve main at 1080
+  total 1080
+info SCH009 criticalPath schedule-per-dish.ozen:3:8-3:13 args=["1080 s"]: critical path
+info ASM010 estimatedDuration schedule-per-dish.ozen:7:14-7:62 args=["simmer", "480..900 s", "heating"]: estimated duration
+info SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: serve within missed
+info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: critical path
+warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: serve within missed
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=4
+exit 0
+schedule soupB level=0
+  0..120 (60) %2 peel
+  120..1020 (1020) %3 simmer
+  1020..1080 (1038) %4 plate perPerson
+  serve main at 1080
+  total 1080
+warning SCH012 durationUnknown schedule-per-dish.ozen:7:14-7:62 args=["simmer"]: duration unknown
+info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: critical path
+warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: serve within missed
+result ok errors=0 warnings=2 infos=1
+exit 0

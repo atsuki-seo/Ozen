@@ -1,0 +1,21 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 1 min
+        at: 10 mm
+        soften: 1 min
+        done: 10 min
+      }
+    }
+  }
+}
+
+recipe taroStew {
+  ingredients {
+    taro: Taro 300 g
+  }
+  let cooked = taro |> simmer(until: doneness >= done)
+}

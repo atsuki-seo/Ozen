@@ -1,0 +1,13 @@
+// args: check
+extend ingredient Onion {
+  estimates {
+    hardness: soft
+  }
+}
+
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

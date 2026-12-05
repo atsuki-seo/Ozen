@@ -1,0 +1,21 @@
+// args: debug schedule --estimates on
+// args: debug schedule --estimates off
+recipe soupA {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> simmer(until: doneness >= done)
+  serve main {
+    plate perPerson on DeepPlate { soup } @serveWithin(30 s)
+  }
+}
+
+recipe soupB {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> simmer(15 min)
+  serve main {
+    plate perPerson on DeepPlate { soup } @serveWithin(30 s)
+  }
+}

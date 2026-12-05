@@ -1,0 +1,11 @@
+// args: check
+recipe cabbageStew {
+  ingredients {
+    cabbage: 200 g
+    onion: 1 pcs
+  }
+  let leaves = cabbage |> cut(roughChop, 30 mm)
+  let onions = onion |> peel |> cut(dice, 10 mm)
+  let cooked = simmer(leaves, 5 min)
+  let stew = simmer([cooked, onions], 10 min)
+}
