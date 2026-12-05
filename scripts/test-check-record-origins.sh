@@ -65,6 +65,29 @@ if [ "$(unseen estimate-nowhere)" != 1 ]; then
   failed=$((failed + 1))
 fi
 
+python3 -B - "$schema" "$work/lists.md" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))["$defs"]
+slot, cover = d["recordSlot"]["properties"], d["coverageEntry"]["properties"]
+rows = {
+    "Supplied kinds": slot["kind"]["enum"],
+    "Not-recorded kinds": cover["notRecorded"]["items"]["properties"]["kind"]["enum"],
+    "Parts": d["recordPosition"]["properties"]["part"]["enum"],
+    "Origins": slot["origin"]["enum"],
+    "Coverage statuses": cover["status"]["enum"],
+    "Slots": slot["slot"]["enum"],
+}
+with open(sys.argv[2], "w") as f:
+    for row, values in rows.items():
+        f.write("| %s | %s |\n" % (row, ", ".join("`%s`" % v for v in values if v is not None)))
+PY
+
+cases=$((cases + 1))
+if ! python3 -B "$checker" --schema "$schema" --lists "$work/lists.md" > /dev/null; then
+  echo "FAIL lists-equal: the lists written from the schema were reported different" >&2
+  failed=$((failed + 1))
+fi
+
 cases=$((cases + 1))
 python3 -B - "$schema" "$work/schema.json" <<'PY'
 import json, sys
@@ -73,8 +96,8 @@ enum = d["$defs"]["coverageEntry"]["properties"]["notRecorded"]["items"]["proper
 enum.remove("parallelAction")
 json.dump(d, open(sys.argv[2], "w"))
 PY
-if python3 -B "$checker" --schema "$work/schema.json" --lists "$here/../plans/ozen-record-checks.md" > /dev/null; then
-  echo "FAIL dropped-kind: the lists of the plan and of the schema were reported equal" >&2
+if python3 -B "$checker" --schema "$work/schema.json" --lists "$work/lists.md" > /dev/null; then
+  echo "FAIL dropped-kind: the lists of the file and of the schema were reported equal" >&2
   failed=$((failed + 1))
 fi
 
