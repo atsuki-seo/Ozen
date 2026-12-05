@@ -80,5 +80,6 @@ done < <(git ls-files -z --cached --others --exclude-standard)
 if [ "$list_only" -eq 1 ]; then
   exit 0
 fi
+[ "$checked" -gt 0 ] || echo "no files to check in $root" >&2
 echo "spdx: $checked files checked, $missing missing, $wrong wrong"
-[ "$missing" -eq 0 ] && [ "$wrong" -eq 0 ]
+[ "$checked" -gt 0 ] && [ "$missing" -eq 0 ] && [ "$wrong" -eq 0 ]
