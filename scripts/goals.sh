@@ -471,6 +471,7 @@ ozen $v" "$out"
 }
 
 goal_G_DOCS_EXAMPLES() {
+  need node || return
   want_eq "README.md" "readme: 1 examples, 0 mismatches" \
     "$(scripts/check-readme-example.sh --readme README.md --ozen $OZ 2>&1 | tail -n 1)"
   want_eq "cli/README.md" "readme: 2 examples, 0 mismatches" \
@@ -496,6 +497,7 @@ goal_G_DOCS_REFERENCE() {
 }
 
 goal_G_DOCS_SITE() {
+  need node || return
   want_re "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' \
     "$(python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html 2>/dev/null | tail -n 1)"
 }
@@ -866,6 +868,7 @@ goal_G_API_SARIF() {
 }
 
 goal_G_CLI_TESTS() {
+  need node cmake || return
   want_re "cli" '^cli: [1-9][0-9]* cases, 0 failed$' "$(scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli 2>&1 | tail -n 1)"
 }
 
