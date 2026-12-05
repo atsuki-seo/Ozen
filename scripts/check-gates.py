@@ -421,7 +421,7 @@ def cmd_nonempty(repo):
 # ---------------------------------------------------------------- need
 
 def shell_uses(text, tool):
-    pat = r"(?<![\w./=-])" + re.escape(tool) + r"(?![\w.:/=-])"
+    pat = r"(?:(?<=:-)|(?<![\w./-]))" + re.escape(tool) + r"(?![\w.:/=-])"
     return re.search(pat, strip_comments(text)) is not None
 
 
