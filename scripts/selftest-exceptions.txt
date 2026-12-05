@@ -22,3 +22,10 @@ coverage tests/props/std_copy.py test
 coverage tools/std-from-vocab/convert.py helper converted the vocabulary table into std once; frozen
 coverage tools/stdcheck/common.py library the helpers of the std checks
 coverage tools/vocabcheck/qty.py library tested through tools/vocabcheck/test_qty.py
+empty-input tools/fct/test_extract.py frozen tools/fct is part of the frozen vocabulary (G-VOCAB-FROZEN)
+empty-input tools/vocabcheck/test_vocabcheck.py frozen tools/vocabcheck is part of the frozen vocabulary (G-VOCAB-FROZEN)
+empty-input tools/vocabcheck/test_qty.py frozen tools/vocabcheck is part of the frozen vocabulary (G-VOCAB-FROZEN)
+empty-input scripts/test-priorwork.sh frozen its checker tools/vocabcheck/priorwork.py is frozen
+empty-input scripts/test-bridge-tests.sh frozen bindings/linux/swift-test.sh and bindings/android/jvm-test.sh pass on no input and bindings/ does not change in the gates repair; the goals want one or more inputs
+empty-input scripts/test-emulator-test.sh frozen bindings/android/emulator-test.sh pass on no input and bindings/ does not change in the gates repair; the goals want one or more inputs
+empty-input scripts/test-worker-test.sh frozen bindings/wasm/worker-test.sh pass on no input and bindings/ does not change in the gates repair; the goals want one or more inputs
