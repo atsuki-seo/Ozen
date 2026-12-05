@@ -38,5 +38,6 @@ for f in "${files[@]}"; do
   fi
 done
 
+[ ${#files[@]} -gt 0 ] || echo "no .ozen file to check" >&2
 echo "annotations: ${#files[@]} files, $checked checked, $bad with NAM022"
-[ "$checked" -eq "${#files[@]}" ] && [ "$bad" -eq 0 ]
+[ ${#files[@]} -gt 0 ] && [ "$checked" -eq "${#files[@]}" ] && [ "$bad" -eq 0 ]
