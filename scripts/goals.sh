@@ -187,6 +187,10 @@ goal_G_REPO_GATES_NONEMPTY() {
   want_re "nonempty" '^nonempty: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py nonempty 2>&1 | tail -n 1)"
 }
 
+goal_G_REPO_NO_PLAN_DEPS() {
+  want_re "plans" '^plans: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py plans 2>&1 | tail -n 1)"
+}
+
 goal_G_REPO_GATES_NEED() {
   want_re "need" '^need: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py need 2>&1 | tail -n 1)"
 }
@@ -214,13 +218,13 @@ goal_G_DOCS_STRUCTURE() {
   local b d lic p j r ex build
   want_eq "README headings" "Build Documentation License " \
     "$(awk '/^```/{f=!f;next} !f&&/^## /{sub(/^## /,"");printf "%s ",$0}' README.md)"
-  want_eq "README links into docs/ or plans/" 0 \
+  want_eq "README links into the docs and plans folders" 0 \
     "$(grep -cE '\]\((https://github\.com/atsuki-seo/Ozen/(blob|tree)/[^/)]+/|\./|\.\./|/)?(docs|plans)(/|\)|#)' README.md)"
   want_eq "design and plan file names in README" 0 \
     "$(grep -cE 'docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md' README.md)"
-  want_eq "repository URLs into docs/ or plans/ in README" 0 \
+  want_eq "repository URLs into the docs and plans folders in README" 0 \
     "$(grep -cE 'atsuki-seo/Ozen/(blob|tree)/[^/ )>]+/(docs|plans)\b' README.md)"
-  want_eq "reference links into docs/ or plans/ in README" 0 \
+  want_eq "reference links into the docs and plans folders in README" 0 \
     "$(grep -cE '^ *\[[^]]+\]: *(\./|/)?(docs|plans)(/| |$)' README.md)"
   b=$(rd_sec Build)
   want_ge1 "build command" "$(grep -cF 'scripts/build-core.sh --only core-gcc-release' <<< "$b")"
