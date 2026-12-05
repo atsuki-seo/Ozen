@@ -1,21 +1,2 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
-G-GR-DECISIONS plans/ozen-gates-repair.md
-G-GR-COVERAGE plans/ozen-gates-repair.md
-G-GR-PLAN-TESTS plans/ozen-gates-repair.md
-G-GR-PLACED plans/ozen-gates-repair.md
-G-GR-GATES plans/ozen-gates-repair.md
-G-GR-INTERIM plans/ozen-gates-repair.md
-G-GR-SELFTESTS plans/ozen-gates-repair.md
-G-GR-TEST-FIRST plans/ozen-gates-repair.md
-G-GR-CI plans/ozen-gates-repair.md
-G-GR-WORKFLOWS plans/ozen-gates-repair.md
-G-GR-VOCAB plans/ozen-gates-repair.md
-G-GR-ENGLISH plans/ozen-gates-repair.md
-G-GR-SEPARATE plans/ozen-gates-repair.md
-G-GR-LINT-TIME plans/ozen-gates-repair.md
-G-GR-UNCHANGED plans/ozen-gates-repair.md
-G-GR-SCOPE plans/ozen-gates-repair.md
-G-GR-DOCS plans/ozen-gates-repair.md
-G-GR-ALL plans/ozen-gates-repair.md
-G-GR-AUDIT plans/ozen-gates-repair.md
