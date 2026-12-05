@@ -205,7 +205,8 @@ def changed_paths(since):
         added = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=root,
                                capture_output=True, text=True, check=True).stdout.split()
     except (subprocess.CalledProcessError, FileNotFoundError):
-        return set()
+        print(f"estimates-layer: git diff --name-only {since} failed")
+        sys.exit(2)
     return {os.path.join(root, n) for n in names + added}
 
 
@@ -232,7 +233,7 @@ def compare_base(job, ozen, timeout, base_dir, changed):
     then, now = ir_lines(text), ir_lines(now)
     untimed = sum(1 for m in map(DIAG.match, text.splitlines()) if m and m.group(2) == "TYP022")
     if len(then) != len(now):
-        return "differ", f"{label}: {len(now)} IR lines, {len(then)} at es-start"
+        return "differ", f"{label}: {len(now)} IR lines, {len(then)} in the record"
     for x, y in zip(then, now):
         if x == y or (until_without_time(x) and masked(x) == masked(y)):
             continue
@@ -304,7 +305,7 @@ def compare_until(row, job, ozen, timeout, changed, nominal):
     for m in (CUT.search(l) for l in ir_lines(ir or "")):
         if m and m.group(1) in nominal and nominal[m.group(1)] != millimetres(m.group(2), m.group(3)):
             return "written", None
-    return "differ", f"{label}: {span}: {got}, {want} at es-start"
+    return "differ", f"{label}: {span}: {got}, {want} in the record"
 
 
 def jobs_of(dirs):
@@ -329,9 +330,11 @@ def main():
     ap.add_argument("--ir-base")
     ap.add_argument("--until-base")
     ap.add_argument("--package", default=os.path.join(HERE, "..", "estimates"))
-    ap.add_argument("--since", default="es-start")
+    ap.add_argument("--since")
     ap.add_argument("dirs", nargs="+")
     a = ap.parse_args()
+    if (a.ir_base or a.until_base) and not a.since:
+        ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
     jobs = jobs_of(a.dirs)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
