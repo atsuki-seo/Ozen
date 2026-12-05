@@ -67,6 +67,7 @@ The data of the estimates is the package `estimates` in [`estimates/`](../estima
 which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
 `estimates` is reserved for it. An ingredient's data is its `estimates` section:
 
+<!-- file: taro.ozen -->
 ```ozen
 ingredient Taro : Vegetable, Peelable {
   axes: doneness, shape, prep
@@ -84,6 +85,11 @@ ingredient Taro : Vegetable, Peelable {
     }
   }
 }
+```
+
+<!-- run: ozen check taro.ozen -->
+```text
+result ok errors=0 warnings=0 infos=0
 ```
 
 - `hardness`: a value of `enum Hardness { soft, medium, hard }`, read in that order.
@@ -120,6 +126,23 @@ largest upper end over its ingredients. An onion cut `cut(roughChop, 10 mm)` and
 `until: doneness >= done` takes `3..5 min × (10 ÷ 10)² + 5..10 min`, so the step is reported as
 `ASM010` with the arguments `simmer`, `480..900 s` and `heating`. The range of the argument is
 in whole seconds, rounded outward; the step keeps the exact value.
+
+<!-- file: soup.ozen -->
+```ozen
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+  }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
+}
+```
+
+<!-- run: ozen check soup.ozen -->
+```text
+info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=1
+```
 
 A step whose ingredients have no such data, or whose `until:` names a vague value or a cue,
 has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a time estimated

@@ -342,6 +342,8 @@ goal_G_DOCS_EXAMPLES() {
     "$(scripts/check-readme-example.sh --readme renderers/README.md --ozen $OZ 2>&1 | tail -n 1)"
   want_re "reference/language.md" '^readme: [1-9][0-9]* examples, 0 mismatches$' \
     "$(scripts/check-readme-example.sh --readme reference/language.md --ozen $OZ 2>&1 | tail -n 1)"
+  want_eq "reference/estimates.md" "readme: 2 examples, 0 mismatches" \
+    "$(scripts/check-readme-example.sh --readme reference/estimates.md --ozen $OZ 2>&1 | tail -n 1)"
 }
 
 goal_G_DOCS_REFERENCE() {
