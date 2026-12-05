@@ -169,6 +169,10 @@ fresh
 gen 'N[1]["inputs"] = []' > "$work/tests/pack/result.json"
 expect folder 'ir-invariant: 2 results, 1 problems' 1 '^tests/pack: soup node 2 \(wash\): 0 inputs for 1 food parameters$'
 
+rm -rf "$work/tests"
+mkdir -p "$work/tests"
+expect empty-input 'ir-invariant: 0 results, 0 problems' 1 '^no entry in tests$'
+
 fresh
 expect valid 'schema: 2 results, 0 invalid' 0 - --validate-only
 fresh
