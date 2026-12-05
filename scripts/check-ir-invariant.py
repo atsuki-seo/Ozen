@@ -143,6 +143,8 @@ def main():
         import jsonschema
         validator = jsonschema.Draft202012Validator(schema)
     todo = entries(a.dirs)
+    if not todo:
+        print(f"no entry in {' '.join(a.dirs)}", file=sys.stderr)
     results = 0
     bad = 0
     lines = []
@@ -169,7 +171,7 @@ def main():
         print(f"schema: {results} results, {bad} invalid")
     else:
         print(f"ir-invariant: {results} results, {bad} problems")
-    return 1 if bad else 0
+    return 1 if bad or not todo else 0
 
 
 if __name__ == "__main__":
