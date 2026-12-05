@@ -489,6 +489,21 @@ r=$(new_repo); vocab_check "$r" 3 1 3 2
 env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
 rm -rf "$stubs"
 
+english() {
+  mkdir -p "$1/scripts"
+  printf '#!/bin/sh\n[ $# -eq 0 ] || exit 2\necho "english: %s"\n' "$2" > "$1/scripts/check-english.sh"
+  chmod +x "$1/scripts/check-english.sh"
+}
+
+r=$(new_repo); english "$r" "3995 files, 103 allowed, 0 findings"
+expect english-pass "$r" G-DOCS-ENGLISH "goal G-DOCS-ENGLISH: pass (1 checks)" 0
+
+r=$(new_repo); english "$r" "3995 files, 103 allowed, 1 findings"
+expect english-findings "$r" G-DOCS-ENGLISH "goal G-DOCS-ENGLISH: FAIL (1 of 1 checks)" 1
+
+r=$(new_repo); english "$r" "0 files, 0 allowed, 0 findings"
+expect english-no-files "$r" G-DOCS-ENGLISH "goal G-DOCS-ENGLISH: FAIL (1 of 1 checks)" 1
+
 selftest_coverage() {
   mkdir -p "$1/scripts"
   printf '#!/bin/sh\necho "selftests: %s"\n' "$2" > "$1/scripts/check-selftests.sh"
