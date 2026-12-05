@@ -242,7 +242,10 @@ goal_G_DOCS_STRUCTURE() {
   want_ge1 "Fluent in NOTICE" "$(grep -c 'Fluent' NOTICE)"
   want_ge1 "SARIF in NOTICE" "$(grep -c 'SARIF' NOTICE)"
   want_eq "CI jobs missing from CONTRIBUTING.md" 0 \
-    "$(while IFS= read -r j; do grep -sqw -- "$j" CONTRIBUTING.md || echo "$j"; done < ci/jobs.txt | wc -l)"
+    "$(while read -r j _ c; do
+         case "$j" in ''|'#'*) continue ;; esac
+         grep -sF -- "\`$j\`" CONTRIBUTING.md | grep -qw -- "$c" || echo "$j"
+       done < ci/jobs.txt | wc -l)"
   want_eq "ozen blocks in README" 1 "$(grep -c '^```ozen$' README.md)"
   want_eq "recipe soup in README" 1 "$(grep -c '^recipe soup' README.md)"
   want_eq "render run line in README" 1 "$(grep -cxF "$RD_RENDER" README.md)"
