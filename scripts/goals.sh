@@ -177,10 +177,8 @@ goal_G_REPO_SETUP() {
   for h in pre-commit pre-push; do
     want_eq "$h executable in git" 1 "$(git ls-files -s .githooks/$h | grep -c '^100755 ')"
   done
-  want_ge1 "lint goals" "$(grep -c '^G-' scripts/lint.txt 2>/dev/null)"
-  want_eq "unknown lint goals" 0 "$(grep '^G-' scripts/lint.txt | grep -vxFf <(all_ids) | wc -l)"
-  want_eq "lint goals run in CI" 0 "$(grep '^G-' scripts/lint.txt | grep -xFf <(awk '{print $2}' ci/goals.txt) | wc -l)"
-  want_eq "unknown CI goals" 0 "$(awk '{print $2}' ci/goals.txt | grep -vxFf <(all_ids) | wc -l)"
+  want_re "lists" '^lists: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py lists 2>&1 | tail -n 1)"
+  want_re "workflows" '^workflows: [1-9][0-9]* jobs, 0 findings$' "$(python3 -B scripts/check-gates.py workflows 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_GATES_NONEMPTY() {
