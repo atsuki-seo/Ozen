@@ -91,6 +91,11 @@ refused commit-path passed "git commit PATH, whose temporary index holds HEAD's 
 git -C "$work/clone" reset -q
 printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
 
+printf '%s\n' "$bad" > "$work/clone/CLAUDE.md"
+refused commit-all refused "git commit -a, whose temporary index holds the working tree's CLAUDE.md" -a
+git -C "$work/clone" reset -q
+printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
+
 cases=$((cases + 1))
 if [ -n "$(ls -A "$TMPDIR")" ]; then
   echo "FAIL temporary-files: the hook left $(ls -A "$TMPDIR" | tr '\n' ' ')" >&2
