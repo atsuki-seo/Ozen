@@ -61,3 +61,4 @@ scripts/check-gates.py scripts/test-check-gates.sh
 scripts/concat-std.sh scripts/test-concat-std.sh
 scripts/golden-entries.sh scripts/test-golden-entries.sh
 scripts/fuzz-core.sh scripts/test-fuzz-core.sh
+scripts/check-english.sh scripts/test-check-english.sh
