@@ -11,6 +11,17 @@ fi
 src=$1
 shift
 
+if ! compgen -G "$src/*.c" >/dev/null; then
+  echo "pure: no C sources in $src"
+  exit 1
+fi
+for lib in "$@"; do
+  if [ ! -f "$lib" ] || [ -z "$(nm --defined-only "$lib" 2>/dev/null | awk 'NF==3')" ]; then
+    echo "pure: library missing or without symbols: $lib"
+    exit 1
+  fi
+done
+
 allowed_headers=" stddef.h stdint.h stdbool.h string.h limits.h "
 # Compilers emit calls the core never makes: clang lowers memcmp() used only for equality to bcmp(), and
 # gcc turns the core's own length loop into strlen() (loop idiom recognition at -O2 and above).
