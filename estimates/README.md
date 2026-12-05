@@ -10,6 +10,9 @@ recipe does not write:
   given with `extend ingredient`: the `hardness` of an ingredient and its `heating` times for
   each action.
 
+What the estimates do with this data, and their diagnostics, are described in
+[reference/estimates.md](../reference/estimates.md).
+
 Its definitions are visible in every module, as those of `std` are, and the name `estimates`
 is reserved for it. A project gives the data of its own ingredients in an `estimates` section,
 or with `extend ingredient` for an ingredient of another module; the data of the project

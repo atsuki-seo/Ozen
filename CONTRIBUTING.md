@@ -26,7 +26,7 @@ scripts/goals.sh G-CORE-GOLDEN G-CLI-TESTS
 | `plans/` | The plans, each with its goals in §5, run by `scripts/goals.sh` |
 | `reference/` | The reference for writing Ozen, and the guide for AI agents |
 | `site/` | The introduction page |
-| The folder README files | One per folder: [core](core/README.md), [cli](cli/README.md), [stdlib](stdlib/README.md), [renderers](renderers/README.md), [bindings](bindings/README.md), [spec](spec/README.md), [site](site/README.md) |
+| The folder README files | One per folder: [core](core/README.md), [cli](cli/README.md), [stdlib](stdlib/README.md), [estimates](estimates/README.md), [renderers](renderers/README.md), [bindings](bindings/README.md), [spec](spec/README.md), [site](site/README.md) |
 | `.rulesync/` | The source of the instructions to AI agents |
 | `CLAUDE.md`, `AGENTS.md` | The instructions to AI agents, generated from `.rulesync/` |
 
@@ -105,7 +105,8 @@ git push origin main v0.2.0
 ```
 
 `scripts/bump-version.sh` changes `VERSION` and the version of `std` only; golden
-expectations write the version as `{{STD_VERSION}}`. A pushed `v*` tag runs
+expectations write the version as `{{STD_VERSION}}`. The package `estimates` has a version of
+its own, raised by hand when a model or a value changes ([estimates/README.md](estimates/README.md)). A pushed `v*` tag runs
 [`.github/workflows/release.yml`](.github/workflows/release.yml): it checks the tag
 against `VERSION`, packs the Linux, macOS and WebAssembly archives with
 `scripts/make-release.sh`, runs each of them, and publishes them with `SHA256SUMS` on
