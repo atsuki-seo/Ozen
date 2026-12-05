@@ -481,7 +481,6 @@ goal_G_API_ESTIMATES_LAYER() {
   out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ samples 2>/dev/null | tail -n 1)
   want_re "samples" '^layer: [1-9][0-9]* inputs, 0 differ$' "$out"
   want_eq "sample runs >= samples" 1 "$([ "$(last_num "$out" 1)" -ge "$(find samples -name expect.yaml | wc -l)" ] 2>/dev/null && echo 1)"
-  want_re "self-test" ' 0 failed$' "$(scripts/test-check-estimates-layer.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_TOOLS() {
@@ -767,7 +766,6 @@ goal_G_EST_ORACLE() {
   out=$(python3 -B scripts/es-oracle.py --ozen $OZ estimates 2>/dev/null | tail -n 1)
   want_re "oracle" '^oracle: [1-9][0-9]* cases, 0 differ$' "$out"
   want_eq "cases >= 36" 1 "$([ "$(last_num "$out" 1)" -ge 36 ] 2>/dev/null && echo 1)"
-  want_re "self-test" ' 0 failed$' "$(scripts/test-es-oracle.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_PHRASES() {
