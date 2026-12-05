@@ -628,6 +628,86 @@ env_expect structure-job-common-word "$r" G-DOCS-STRUCTURE "goal G-DOCS-STRUCTUR
 r=$(new_repo); structure "$r" "$(printf -- '- `sweep`: a sweep of every goal\n\nIt runs on a schedule.')"
 env_expect structure-job-without-class "$r" G-DOCS-STRUCTURE "goal G-DOCS-STRUCTURE: FAIL (1 of 28 checks)" 1 "" X=1
 
+artifacts() {
+  local a=$1/art
+  mkdir -p "$a/digest-linux" "$a/digest-ios" "$a/digest-android" "$a/swift-macos" "$a/xcframework"
+  printf 'digest: 12 outputs, abc\n' | tee "$a/digest-linux/digest.txt" "$a/digest-ios/digest.txt" > "$a/digest-android/digest.txt"
+  printf 'swift: 3 inputs, 0 mismatches\n' > "$a/swift-macos/result.txt"
+  python3 -c 'import sys, zipfile
+z = zipfile.ZipFile(sys.argv[1], "w")
+for s in ("ios-arm64", "ios-arm64-simulator", "macos-arm64_x86_64"):
+    z.writestr("Ozen.xcframework/%s/libozen.a" % s, "")' "$a/xcframework/Ozen.xcframework.zip"
+  for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+    mkdir -p "$a/android-libs/$abi" && : > "$a/android-libs/$abi/libozen.so"
+  done
+}
+
+r=$(new_repo); artifacts "$r"
+env_expect plat-ios-artifacts "$r" G-PLAT-IOS "goal G-PLAT-IOS: pass (4 checks)" 0 "" OZEN_ARTIFACTS="$r/art"
+
+r=$(new_repo); artifacts "$r"
+env_expect plat-ios-unset "$r" G-PLAT-IOS "goal G-PLAT-IOS: FAIL (1 of 1 checks)" 1 "" OZEN_ARTIFACTS=
+
+r=$(new_repo); artifacts "$r"; printf 'digest: 12 outputs, abd\n' > "$r/art/digest-ios/digest.txt"
+env_expect plat-ios-digest-differs "$r" G-PLAT-IOS "goal G-PLAT-IOS: FAIL (1 of 4 checks)" 1 "" OZEN_ARTIFACTS="$r/art"
+
+r=$(new_repo); artifacts "$r"; rm "$r/art/digest-linux/digest.txt" "$r/art/digest-ios/digest.txt"
+env_expect plat-ios-digests-missing "$r" G-PLAT-IOS "goal G-PLAT-IOS: FAIL (1 of 4 checks)" 1 "" OZEN_ARTIFACTS="$r/art"
+
+r=$(new_repo); artifacts "$r"
+env_expect plat-android-artifacts "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: pass (3 checks)" 0 "" OZEN_ARTIFACTS="$r/art"
+
+r=$(new_repo); artifacts "$r"
+env_expect plat-android-unset "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: FAIL (1 of 1 checks)" 1 "" OZEN_ARTIFACTS=
+
+r=$(new_repo); artifacts "$r"; printf 'digest: 12 outputs, abd\n' > "$r/art/digest-android/digest.txt"
+env_expect plat-android-digest-differs "$r" G-PLAT-ANDROID "goal G-PLAT-ANDROID: FAIL (1 of 3 checks)" 1 "" OZEN_ARTIFACTS="$r/art"
+
+tools_ci() {
+  local r=$1 j
+  mkdir -p "$r/scripts" "$r/ci" "$r/bin"
+  cp "$here/check-ci-tools.py" "$r/scripts/"
+  printf 'gcc 14.2.0\nxcode 26.0\nndk 27.0\n' > "$r/toolchain.txt"
+  printf 'linux ci.yml push\nios ci.yml schedule\nandroid ci.yml schedule\ntools ci.yml push\nagents agents.yml push\n' > "$r/ci/jobs.txt"
+  printf '#!/bin/sh\n[ "$1 $2 $3" = "run view 77" ] || exit 1\nprintf "%%s\\n" $FAKE_RAN\n' > "$r/bin/gh"
+  chmod +x "$r/bin/gh"
+  mkdir -p "$r/art/tools-linux" "$r/art/tools-ios"
+  echo 'gcc 14.2.0' > "$r/art/tools-linux/tools.txt"
+  echo 'xcode 26.0' > "$r/art/tools-ios/tools.txt"
+}
+
+r=$(new_repo); tools_ci "$r"
+env_expect tools-ci-ran "$r" G-REPO-TOOLS-CI "goal G-REPO-TOOLS-CI: pass (3 checks)" 0 "" \
+  PATH="$r/bin:$PATH" OZEN_ARTIFACTS="$r/art" GITHUB_RUN_ID=77 FAKE_RAN="linux ios agents"
+
+r=$(new_repo); tools_ci "$r"
+env_expect tools-ci-schedule-missing "$r" G-REPO-TOOLS-CI "goal G-REPO-TOOLS-CI: FAIL (1 of 3 checks)" 1 "" \
+  PATH="$r/bin:$PATH" OZEN_ARTIFACTS="$r/art" GITHUB_RUN_ID=77 FAKE_RAN="linux ios android"
+
+r=$(new_repo); tools_ci "$r"; echo 'gcc 14.1.0' > "$r/art/tools-linux/tools.txt"
+env_expect tools-ci-mismatch "$r" G-REPO-TOOLS-CI "goal G-REPO-TOOLS-CI: FAIL (1 of 3 checks)" 1 "" \
+  PATH="$r/bin:$PATH" OZEN_ARTIFACTS="$r/art" GITHUB_RUN_ID=77 FAKE_RAN="linux ios"
+
+r=$(new_repo); tools_ci "$r"
+env_expect tools-ci-unset "$r" G-REPO-TOOLS-CI "goal G-REPO-TOOLS-CI: FAIL (1 of 1 checks)" 1 "" \
+  PATH="$r/bin:$PATH" OZEN_ARTIFACTS= GITHUB_RUN_ID=77 FAKE_RAN="linux ios"
+
+fuzz() {
+  local r=$1 line=$2
+  fake "$r" bin/cmake "exit 0"
+  fake "$r" bin/clang "exit 0"
+  fake "$r" scripts/fuzz-core.sh "for t in lex parse; do echo \"fuzz-\$t: $line\"; done"
+}
+
+r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts'
+env_expect fuzz-long "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: pass (3 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); fuzz "$r" '900 execs in 60 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts'
+env_expect fuzz-short "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 1 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); fuzz "$r" '900 execs in $1 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts'
+env_expect fuzz-crash "$r" G-CORE-FUZZ "goal G-CORE-FUZZ: FAIL (1 of 3 checks)" 1 "" PATH="$r/bin:$PATH"
+
 lint_budget() {
   local r=$1 end=$2 status=$3
   fake "$r" scripts/goals.sh "exit $status"
