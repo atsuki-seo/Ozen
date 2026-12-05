@@ -464,6 +464,21 @@ r=$(new_repo); vocab_check "$r" 3 1 3 2
 env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
 rm -rf "$stubs"
 
+selftest_coverage() {
+  mkdir -p "$1/scripts"
+  printf '#!/bin/sh\necho "selftests: %s"\n' "$2" > "$1/scripts/check-selftests.sh"
+  chmod +x "$1/scripts/check-selftests.sh"
+}
+
+r=$(new_repo); selftest_coverage "$r" "64 scripts, 0 without test, 0 without empty-input, 0 failed"
+expect coverage-pass "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: pass (1 checks)" 0
+
+r=$(new_repo); selftest_coverage "$r" "64 scripts, 0 without test, 1 without empty-input, 0 failed"
+expect coverage-no-empty-input "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: FAIL (1 of 1 checks)" 1
+
+r=$(new_repo); selftest_coverage "$r" "0 scripts, 0 without test, 0 without empty-input, 0 failed"
+expect coverage-no-scripts "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: FAIL (1 of 1 checks)" 1
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2
