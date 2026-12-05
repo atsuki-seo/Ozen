@@ -1205,6 +1205,19 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: G-GR-ENGLISH — S1589, put one Japanese comment back in the indented fence of `package.ozen` (line 958): `Japanese prose in docs/concept.md: got '1'` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1585 at the goal, report one finding: `english-findings` failed; report no file: `english-no-files` failed. Restored: pass
 - Difference from the plan (P1-6): F25 and D233 count 17 lines, but the lines F25 names are 19: four in `defcheck.c`, six in `fields.def` (`:15-20`), six in `lang_items.def`, two in `parse.c` and one in `resolve.c`; the grep of D233 at `gr-start` gives the same 19. `scripts/estimates-separate-exceptions.txt` (`5815ed9`) lists the 19 (plan B: `defcheck.c`, `fields.def`, `lang_items.def`; plan C: `parse.c`, `resolve.c`), and the bound of `G-GR-SEPARATE`, S1591 and the §5 command are 19.
+- P1-6 (2026-12-06): each change after its cases of `scripts/test-goals.sh`, committed failing: `G-CORE-ESTIMATES-SEPARATE` (`017e186`, `57c11f4`, `4d876c8`; `scripts/estimates-separate-exceptions.txt` in `5815ed9`) before `eb8e30a`; `G-DOCS-SITE`, `G-EST-ORACLE` and `G-API-ESTIMATES-LAYER` (`7ee632b`, `73 cases, 3 failed`) before `775d00a` and `8ec42f6`; `G-DOCS-STRUCTURE` (`5a4602b`) before `510a3c3`; `G-REND-OUTPUTS` (`2d1bfa9`, `79 cases, 3 failed`) before `af9c9e7`, which removes `G-REND-HTML`, `G-REND-PHRASES-RENDER` and `G-REND-SELFCONTAINED`. `G-CORE-OOM` reads every depth since P1-2 (S1529). `G-REPO-GATES-NONEMPTY` (`nonempty: 86 goals, 0 findings`) and `G-REPO-GATES-NEED` (`need: 85 goals, 0 findings`) joined `scripts/lint.txt` in `5dc3a1b`. `G-REND-OUTPUTS` needs node and is decided in CI.
+- Difference from the plan (P1-6): `G-PLAT-CI` is removed here (`37bb0b8`), not in P2-1: it runs `gh` without `need`, so `G-REPO-GATES-NEED` could not pass in `scripts/lint.txt` while it stayed, and §4.2 removes it anyway (S1519).
+- P1-6: until P2-1 gives `ci/jobs.txt` its three fields, a line of one field has no class, and `G-DOCS-STRUCTURE` asks only that the job be named in backticks; `G-GR-DOCS` decides the class at P2-4.
+- Mutation check: sh/test-goals.sh — S1530, let the HTML check read `build/results/html` again: `outputs-own-inputs` and `outputs-stale-results` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1531, accept 0 HTML files: `outputs-stale-results` and `outputs-none` failed; accept 0 self-contained files: the same two failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1553, keep the self-test in `G-EST-ORACLE` and `G-API-ESTIMATES-LAYER` (the state before `8ec42f6`): `oracle-selftest-fails` and `layer-selftest-fails` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1571, keep the `gh` checks (the state before `775d00a`): `site-gh-fails` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1590, read `core/src` only: `separate-cli-match` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1591, accept every matching line: `separate-cli-match` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1592, accept a stale exception: `separate-stale` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1593, accept any plan: `separate-no-plan` failed; accept an empty reason: `separate-no-reason` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1594, the `stdlib/` check is unchanged: `separate-stdlib` passes only because of it (the goal fails on `enum Hardness`).
+- Mutation check: sh/test-goals.sh — S1595, go back to `grep -w`: `structure-job-common-word` and `structure-job-without-class` failed; drop the class: `structure-job-without-class` failed. Restored: pass
 
 ---
 
