@@ -270,6 +270,11 @@ goal_G_CORE_LANG_ITEMS() {
   want_eq "allow lines without a reason" 0 "$(grep -vcE '^[A-Za-z]+ +# .+' scripts/lang-items-allow.txt 2>/dev/null)"
 }
 
+goal_G_CORE_ESTIMATES_SEPARATE() {
+  want_eq "model words in sema.c" 0 "$(grep -cwE 'heating|hardness|Hardness|nominalCutSize' core/src/sema.c)"
+  want_eq "model data in stdlib/" 0 "$(git grep -lE '^\s*(heating \{|hardness:)|enum Hardness|nominalCutSize' -- stdlib | wc -l)"
+}
+
 goal_G_CORE_CURRENT_SYNTAX() {
   local files out n
   files=$(git ls-files '*.ozen' ':!tests/golden/removed' ':!tests/golden/silent')
@@ -384,6 +389,16 @@ goal_G_API_IR_INVARIANT() {
   out=$(python3 -B scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)
   want_re "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' "$out"
   want_eq "results >= 300" 1 "$([ "$(last_num "$out" 1)" -ge 300 ] 2>/dev/null && echo 1)"
+}
+
+goal_G_API_ESTIMATES_LAYER() {
+  local out
+  want_eq "goldens" "layer: $(find tests/golden -name '*.out' | wc -l) inputs, 0 differ" \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
+  out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ samples 2>/dev/null | tail -n 1)
+  want_re "samples" '^layer: [0-9]+ inputs, 0 differ$' "$out"
+  want_eq "sample runs >= samples" 1 "$([ "$(last_num "$out" 1)" -ge "$(find samples -name expect.yaml | wc -l)" ] 2>/dev/null && echo 1)"
+  want_re "self-test" ' 0 failed$' "$(scripts/test-check-estimates-layer.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_TOOLS() {
@@ -612,6 +627,7 @@ goal_G_CORE_DIAG_REGISTRY() {
   local out n
   out=$(scripts/check-diag-registry.sh 2>&1 | tail -n 1)
   want_re "diag" '^diag: [0-9]+ codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' "$out"
+  want_eq "EST codes that are errors" 0 "$(grep -E '^OZNI_DIAG\([A-Z0-9]+, EST,' core/src/diag_codes.def | grep -cvE ', (WARNING|INFO)\)$')"
   n=$(grep -cvE '^[[:space:]]*(#|$)' core/tests/diag-names.txt)
   want_eq "diag codes = names" "$n" "$(last_num "$out" 1)"
   want_eq "retired codes named in the code" 0 \
@@ -628,6 +644,7 @@ goal_G_CORE_DIAG_APPEND() {
 
 goal_G_CORE_STD_EMBED() {
   want_ok "embedded std = stdlib" cmp <(build/core-gcc-release/ozen debug embedded-std) <(scripts/concat-std.sh stdlib)
+  want_ok "embedded estimates = estimates" cmp <(build/core-gcc-release/ozen debug embedded-estimates) <(scripts/concat-std.sh estimates)
 }
 
 goal_G_CORE_PROPS() {
@@ -673,12 +690,24 @@ goal_G_STD_STATIC() {
 goal_G_STD_PROVENANCE() {
   definitions
   want_re "provenance" '^provenance: [0-9]+ values, 0 without source$' "$(python3 -B tools/stdcheck/provenance.py build/definitions.json 2>&1 | tail -n 1)"
+  want_re "provenance of estimates" '^provenance: [1-9][0-9]* values, 0 without source$' \
+    "$(python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_SOURCES() {
   definitions
   want_re "sources" '^sources: .*0 missing fields, 0 quote mismatches, 0 provisional without search' \
     "$(python3 -B tools/stdcheck/sources.py build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
+  want_re "sources of estimates" '^sources: .*0 missing fields, 0 quote mismatches, 0 provisional without search' \
+    "$(python3 -B tools/stdcheck/sources.py --module estimates build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
+}
+
+goal_G_EST_ORACLE() {
+  local out
+  out=$(python3 -B scripts/es-oracle.py --ozen $OZ estimates 2>/dev/null | tail -n 1)
+  want_re "oracle" '^oracle: [0-9]+ cases, 0 differ$' "$out"
+  want_eq "cases >= 36" 1 "$([ "$(last_num "$out" 1)" -ge 36 ] 2>/dev/null && echo 1)"
+  want_re "self-test" ' 0 failed$' "$(scripts/test-es-oracle.sh 2>&1 | tail -n 1)"
 }
 
 goal_G_STD_PHRASES() {
