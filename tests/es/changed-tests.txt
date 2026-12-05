@@ -7,3 +7,4 @@ core/tests/unit/tests.def	options-field
 core/tests/diag-retired.txt	retired-code
 core/tests/severity-examples.txt	retired-code
 core/tests/diag-names.txt	estimated-duration
+tests/cli/init-rebuild.sh	input-changed

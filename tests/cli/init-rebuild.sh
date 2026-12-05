@@ -3,7 +3,7 @@
 root=$(cd "$(dirname "$0")/../.." && pwd)
 . "$(dirname "$0")/lib.sh"
 mkdir src
-cp -r "$root/core" "$root/cli" "$root/stdlib" "$root/bindings" "$root/VERSION" src/
+cp -r "$root/core" "$root/cli" "$root/stdlib" "$root/estimates" "$root/bindings" "$root/VERSION" src/
 mkdir -p src/reference
 cp "$root/reference/agents-template.md" src/reference/
 cmake -S src/core -B build -DCMAKE_BUILD_TYPE=Release > build.log 2>&1 || fail "configure: $(tail -n 3 build.log)"
