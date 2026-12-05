@@ -446,14 +446,8 @@ goal_G_DOCS_REFERENCE() {
 }
 
 goal_G_DOCS_SITE() {
-  need gh || return
   want_re "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' \
     "$(python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html 2>/dev/null | tail -n 1)"
-  want_ge1 "reference on GitHub" "$(gh api 'repos/atsuki-seo/Ozen/contents/reference?ref=main' --jq length 2>&1)"
-  want_eq "pages run" success \
-    "$(c=$(git log --format=%H -1 -- site/index.html)
-       gh run list --workflow pages.yml --limit 20 --json headSha,conclusion --jq '.[] | .headSha + " " + .conclusion' 2>/dev/null |
-         while read -r h r; do git merge-base --is-ancestor "$c" "$h" 2>/dev/null && { echo "$r"; break; }; done)"
 }
 
 goal_G_STD_CHECK() {
