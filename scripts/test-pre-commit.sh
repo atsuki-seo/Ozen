@@ -10,8 +10,8 @@ work=$(mktemp -d "$top/build/test-pre-commit.XXXX")
 trap 'rm -rf "$work"' EXIT
 
 nr=146819854+atsuki-seo@users.noreply.github.com
-export HOME="$work/home" GIT_CONFIG_NOSYSTEM=1
-mkdir -p "$HOME"
+export HOME="$work/home" GIT_CONFIG_NOSYSTEM=1 TMPDIR="$work/tmp"
+mkdir -p "$HOME" "$TMPDIR"
 
 cases=0
 failed=0
@@ -19,7 +19,11 @@ failed=0
 git init -q -b main "$work/clone"
 mkdir -p "$work/clone/scripts" "$work/clone/.githooks"
 cp "$here/goals.sh" "$work/clone/scripts/goals.sh"
-printf 'G-REPO-NOREPLY\n' > "$work/clone/scripts/lint.txt"
+printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n' > "$work/clone/scripts/lint.txt"
+good='Documents under docs/ are written in English, not Japanese.'
+bad='Documents are written in English.'
+printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
+echo 1 > "$work/clone/y.txt"
 cp -p "$top/.githooks/pre-commit" "$work/clone/.githooks/pre-commit"
 git -C "$work/clone" config core.hooksPath .githooks
 git -C "$work/clone" config user.name t
@@ -27,7 +31,7 @@ git -C "$work/clone" config user.email "$nr"
 git -C "$work/clone" add -A
 git -C "$work/clone" -c core.hooksPath=/dev/null commit -q -m base
 
-echo y > "$work/clone/y.txt"
+echo 2 > "$work/clone/y.txt"
 git -C "$work/clone" add y.txt
 cases=$((cases + 1))
 if ! git -C "$work/clone" commit -q -m passing >/dev/null 2>&1; then
@@ -54,7 +58,62 @@ if ! grep -q '^FAIL  local user.email' <<< "$msg"; then
 fi
 
 git -C "$work/clone" config user.email "$nr"
+git -C "$work/clone" reset -q
+
+refused() {
+  local name=$1 want=$2 msg=$3 head
+  shift 3
+  cases=$((cases + 1))
+  head=$(git -C "$work/clone" rev-parse HEAD)
+  if git -C "$work/clone" commit -q -m "$name" "$@" >/dev/null 2>&1; then got=passed; else got=refused; fi
+  if [ "$got" != "$want" ]; then
+    echo "FAIL $name: the commit was $got: $msg" >&2
+    failed=$((failed + 1))
+  fi
+  [ "$got" = refused ] || git -C "$work/clone" reset -q --soft "$head"
+}
+
+printf '%s\n' "$bad" > "$work/clone/CLAUDE.md"
+git -C "$work/clone" add CLAUDE.md
+printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
+refused staged-violation refused "a staged violation fixed only in the working tree"
+git -C "$work/clone" reset -q
+
+printf '%s\n' "$bad" > "$work/clone/CLAUDE.md"
+echo 3 > "$work/clone/y.txt"
+git -C "$work/clone" add y.txt
+refused working-tree-violation passed "a violation only in the working tree"
+git -C "$work/clone" reset -q
+
+git -C "$work/clone" add CLAUDE.md
+echo 4 > "$work/clone/y.txt"
+refused commit-path passed "git commit PATH, whose temporary index holds HEAD's CLAUDE.md" y.txt
+git -C "$work/clone" reset -q
+printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
+
+cases=$((cases + 1))
+if [ -n "$(ls -A "$TMPDIR")" ]; then
+  echo "FAIL temporary-files: the hook left $(ls -A "$TMPDIR" | tr '\n' ' ')" >&2
+  failed=$((failed + 1))
+fi
+
+printf '%s\n' "$bad" > "$work/clone/CLAUDE.md"
+git -C "$work/clone" add CLAUDE.md
+echo 5 > "$work/clone/y.txt"
+cases=$((cases + 1))
+index_before=$(git -C "$work/clone" ls-files -s); status_before=$(git -C "$work/clone" status --porcelain)
+(cd "$work/clone" && .githooks/pre-commit >/dev/null 2>&1) || true
+if [ "$(git -C "$work/clone" ls-files -s)" != "$index_before" ] ||
+   [ "$(git -C "$work/clone" status --porcelain)" != "$status_before" ] || [ -n "$(ls -A "$TMPDIR")" ]; then
+  echo "FAIL index-unchanged: the hook changed the index or the status, or left a temporary file" >&2
+  failed=$((failed + 1))
+fi
+git -C "$work/clone" reset -q
+printf '%s\n' "$good" > "$work/clone/CLAUDE.md"
+git -C "$work/clone" checkout -q -- y.txt
+
 : > "$work/clone/scripts/lint.txt"
+git -C "$work/clone" add scripts/lint.txt
 cases=$((cases + 1))
 if git -C "$work/clone" commit -q -m empty >/dev/null 2>&1 ||
    [ "$(git -C "$work/clone" rev-parse -q --verify HEAD || true)" != "$before" ]; then
