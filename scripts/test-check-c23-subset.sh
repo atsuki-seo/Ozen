@@ -23,7 +23,7 @@ expect() {
   fi
 }
 
-mkdir -p "$work/clean" "$work/embed" "$work/ckd" "$work/probes"
+mkdir -p "$work/clean" "$work/embed" "$work/ckd" "$work/probes" "$work/empty"
 printf 'int f(void);\nint f(void) { return 0; }\n' > "$work/clean/a.c"
 printf 'static const char data[] = {\n#embed "x.bin"\n};\n' > "$work/embed/a.c"
 printf '#include <stdckdint.h>\n' > "$work/ckd/a.h"
@@ -40,6 +40,7 @@ expect failing-probe "c23: 1 allowed probes ok on 2 toolchains, 0 banned uses" 1
 expect ci-toolchain "c23: 12 allowed probes ok on 3 toolchains, 0 banned uses" 0 --ci "$work/ci-ok" "$work/clean"
 expect ci-probe-failed "c23: 11 allowed probes ok on 3 toolchains, 0 banned uses" 1 --ci "$work/ci-short" "$work/clean"
 expect one-toolchain "c23: 12 allowed probes ok on 1 toolchains, 0 banned uses" 0 --toolchains "gcc:-std=c2x" "$work/clean"
+expect empty-input "c23: 12 allowed probes ok on 2 toolchains, 0 banned uses" 1 "$work/empty"
 
 echo "test-check-c23-subset: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
