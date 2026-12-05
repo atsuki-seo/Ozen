@@ -232,6 +232,12 @@ put "$r" README.md
 commit_all "$r" first
 expect tree-unknown-tag "$r" "--tree nosuch" "" 2
 
+r=$(new_repo)
+plan_en "$r" ''
+expect empty-input "$r" "" "plan-tests: 0 names, 0 missing" 1
+r=$(new_repo)
+plan_en "$r" ''
+expect empty-input "$r" --mutations "mutations: 0 rows, 0 recorded" 1
 
 echo "test-check-plan-tests: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
