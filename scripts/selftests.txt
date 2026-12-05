@@ -63,3 +63,4 @@ scripts/golden-entries.sh scripts/test-golden-entries.sh
 scripts/fuzz-core.sh scripts/test-fuzz-core.sh
 scripts/check-english.sh scripts/test-check-english.sh
 scripts/check-clean-tree.sh scripts/test-check-clean-tree.sh
+scripts/check-schedule-age.sh scripts/test-check-schedule-age.sh
