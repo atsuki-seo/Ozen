@@ -1093,6 +1093,21 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-check-gates.sh — S1514, accept a push-class job in any workflow: `push-job-without-push` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1515, read the jobs of `ci.yml` only: `agents-job-unlisted` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1523 (found while writing P1-1), stop the search for `| wc -l` at the first `|`, as the first version did and so missed five of the eight goals of §3, F13: `bare-grep-count` (a pattern with `|`) failed. Restored: pass
+- P1-2 (2026-12-06): the cases of `scripts/test-goals.sh` and `scripts/test-check-pure.sh` committed in `40f784c` and failing there (`test-goals: 41 cases, 11 failed`; `test-check-pure: 6 cases, 3 failed`), before `scripts/check-pure.sh` (`e073000`) and `scripts/goals.sh` (`8286156`). Two changes of `scripts/check-gates.py` found while declaring the tools, each with its case first: a tool in Python or JavaScript counts only where it is called (`ff751d3`, then `8f83eb7`), and a tool named after `=` or `:-` counts (`9284281`, then `a92140c`). After P1-2: `G-GR-INTERIM` passes (0 findings outside the 17 `merge` and `removed` rows); `scripts/goals.sh --lint` exits 0; `scripts/zero-count-exceptions.txt` holds no line, since every count of a goal that stays starts at 1; `scripts/need-exceptions.txt` holds 9 lines (`G-REPO-TOOLS` and `G-REPO-SELFTESTS`: `emcc`, `java`, `google-chrome`, `xcodebuild`; `G-CORE-C23-SUBSET`: `emcc`). `G-CORE-PURE` now fails here, where the two libraries are missing.
+- Difference from the spec (P1-2): S1522 says `git grep` exits 2 on a broken pattern; it exits 128 (`fatal: ... ( または \( が不一致です`, git on this machine). `want_grep0` passes only when `git grep` exits 1, as S1522 wants, so it fails on 128 as on 2; the mutation of the row treats 128 as 0 matches.
+- Mutation check: sh/test-check-gates.sh — S1520, let `nonempty` accept `[0-9]+`: `zero-first-count` and `zero-first-count-excepted` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1521, check only that the pathspecs together match a file: `grep0-unmatched-pathspec` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1522, treat the exit of a broken pattern (128) as 0 matches: `grep0-broken-pattern` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1523, skip multi-line statements: `bare-grep-count` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1524, drop the `n >= 1` check of `G-CORE-GOLDEN`: `golden-empty` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1525, compare only the two counts (`[0-9]+ files checked` again): `spdx-empty` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1526, go back to `[0-9]+ sources`: `empty-parens-short` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1527, keep `[0-9]+` in the names count: `names-empty` failed. Restored: pass
+- Mutation check: sh/test-check-pure.sh — S1528, drop the existence check of the libraries: `missing-library` and `library-without-symbols` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1529, go back to `tests/golden/*/*.ozen`: `oom-every-depth` failed (the first version of the case did not decide it: its fake counted whatever it was given; `5469a9e` makes the fake fail without the nested input). Restored: pass
+- Mutation check: sh/test-goals.sh — S1533, run the other checks after a failed `need` (`need node` without `|| return` in `G-STD-PHRASES`): `need-tool-missing` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1534, make `need_py` a no-op: `need-module-missing` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1535, skip the commands of `scripts/selftests.txt`: `selftest-tool-undeclared` and `plan-path-in-selftest` failed. Restored: pass
 
 ---
 
