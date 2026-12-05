@@ -752,6 +752,22 @@ r=$(new_repo); std_sources "$r"
 env_expect std-sources-pdf "$r" G-STD-SOURCES "goal G-STD-SOURCES: FAIL (2 of 2 checks)" 1 "" PYTHONPATH="$r/py" \
   FAKE_SOURCES="sources: 5 primary, 1 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 2 pdf in repo"
 
+core_sources() {
+  mkdir -p "$1/core/src" "$1/core/include"
+  printf 'int add(int a, int b) { return a + b; }\n' > "$1/core/src/a.c"
+  printf 'int add(int a, int b);\n' > "$1/core/src/a.h"
+  printf 'int api(void);\n' > "$1/core/include/ozen.h"
+}
+
+r=$(new_repo); core_sources "$r"
+env_expect nofloat-clean "$r" G-CORE-NOFLOAT "goal G-CORE-NOFLOAT: pass (3 checks)" 0 "" X=1
+
+r=$(new_repo); core_sources "$r"; printf 'double api(void);\n' > "$r/core/include/ozen.h"
+env_expect nofloat-header "$r" G-CORE-NOFLOAT "goal G-CORE-NOFLOAT: FAIL (1 of 3 checks)" 1 "" X=1
+
+r=$(new_repo); core_sources "$r"; rm -r "$r/core/include"
+env_expect nofloat-no-headers "$r" G-CORE-NOFLOAT "goal G-CORE-NOFLOAT: FAIL (1 of 3 checks)" 1 "" X=1
+
 lint_budget() {
   local r=$1 end=$2 status=$3
   fake "$r" scripts/goals.sh "exit $status"
