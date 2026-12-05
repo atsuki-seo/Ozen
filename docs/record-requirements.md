@@ -35,7 +35,7 @@ A trial transcribed 48 published recipes with the current release. All 48 checke
 | 2 | A time or temperature written as `[any amount]` passes without a diagnostic and becomes 0 s. `TYP003` is reported for ingredient amounts only | 43 heating or resting steps in the trial had no time in the source; only 4 produced a diagnostic |
 | 3 | A default argument value (`cut` size `3 mm`, `fry` heat `medium`) cannot be told from a written value in the IR | A number that the source never states enters the record unmarked |
 | 4 | A trailing `@source(name, location: "...")` parses and is then dropped. An undefined source name and an unknown annotation give no diagnostic. The IR has neither the source nor a position | The link from the record to the source text is lost |
-| 5 | `until:` without a time is the error `TYP022` unless the ingredient has a heating-time property | "Until set", with no time, is how sources usually write; a record needs it to be valid |
+| 5 | `until:` without a time was an error unless the ingredient had a heating-time property; it is now estimated or is the warning `SCH012` ([reference/estimates.md](../reference/estimates.md)) | "Until set", with no time, is how sources usually write; a record needs it to be valid |
 | 6 | A recipe without `servings` checks without a diagnostic | A source that does not state servings cannot be recorded as such |
 | 7 | An ingredient that a step uses but the source list lacks must be declared like any other | 15 ingredients in the trial were added by the transcriber and look the same as listed ones |
 

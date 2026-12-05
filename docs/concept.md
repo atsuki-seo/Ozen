@@ -119,11 +119,11 @@ Making everything a type makes writing painful, so only "things that should be e
 | Kind | onion, carrot | Name (type) | Decides what an action applies to |
 | Category | peelable, root vegetable, leafy vegetable | Trait (set of properties) | Avoids writing actions per ingredient |
 | State | Combination of the doneness, browning, shape and prep axes | State type | Makes missing steps, wrong order and undercooking type errors |
-| Properties | Typical heating time, hardness, density, water content | Attribute values (`props`) | Time calculation, unit conversion, warnings |
+| Properties | Density, unit weight, water content; for the estimates, typical heating time and hardness | Attribute values (`props`); the data of the estimates in an `estimates` section | Unit conversion; the estimates of time, order and liquid ([reference/estimates.md](../reference/estimates.md)) |
 | Things known only while cooking | Actual heating time, doneness | Range (`15..20 min`) + value at cooking time | The schedule is built with ranges and fixed while cooking (waiting for sensors is external integration) |
 
 - **Categories are traits**: `peel` accepts any `Peelable` ingredient. Actions are not defined per vegetable.
-- **Cuts = the action's type + state arguments**: actions such as `slice` / `dice` change the state, and the size is kept in the state. Heating time is computed at compile time by the "heating time model" below (level 3 compile-time evaluation).
+- **Cuts = the action's type + state arguments**: actions such as `slice` / `dice` change the state, and the size is kept in the state. Heating time is estimated at compile time by the "heating time model" below, one of the estimates, which are kept apart from the language ([reference/estimates.md](../reference/estimates.md)).
 - **Heating time model: a sum of two parts**
   - **Time to heat through to the center**: proportional to (thickness ÷ reference thickness)ⁿ. The exponent n has a default per cooking method and can be a range (if the exponent is a range, the time is a range too, and the schedule is built on the safe side). The provisional values are below; they will be replaced following the source priority in §12.3.
 
@@ -138,7 +138,7 @@ Making everything a type makes writing painful, so only "things that should be e
   - How "thickness" is taken is decided per cut (slices: the thickness; dice: the side length; rolling cut and rough chop: the typical size). For things with irregular shapes, such as leafy vegetables, the formula is not used and the time is kept directly as an attribute.
   - Both are kept as ranges and can be overridden per ingredient.
   - Basis: the time for heat to reach the center is proportional to the square of the thickness (heat conduction, Fourier number). But when heat enters the surface poorly (small Biot number, grilling in air, etc.), the power is smaller than 2, and vegetable softening proceeds as a first-order reaction independent of size. References are in §11.4.
-- **Hardness is an attribute, not a type**: it is used for the "put harder things in first" check (e.g. a warning if cabbage goes into the pot before carrots).
+- **Hardness is an attribute, not a type**: the estimates use it for the "put harder things in first" check (`EST001`, e.g. a warning if heated cabbage goes into the pot before raw carrots).
 - **Heating time is kept as a range**: the actual time depends on the pot and the heat, so it is not fixed at compile time. This follows the "separate the timing of values" policy in §4.3.
 
 Syntax sketch:
@@ -148,15 +148,17 @@ trait Peelable
 trait Root
 
 ingredient Carrot : Root, Peelable, SkinEdible {
-  axes: doneness, shape, prep        // 使う軸（焼き色は使わない、など省ける）
+  axes: doneness, shape, prep        // the axes it uses (browning can be left out, and so on)
   props {
-    hardness: hard
     density:  0.6 g/ml
+  }
+  estimates {
+    hardness: hard
     heating {
       simmer {
-        heatUp: 4..6 min   // 中まで温まる時間（基準の厚さで）
+        heatUp: 4..6 min   // the time to heat through, at the reference thickness
         at: 20 mm
-        soften: 8..12 min  // 柔らかくなる時間（大きさによらない）
+        soften: 8..12 min  // the time to soften, whatever the size
       }
     }
   }
@@ -168,7 +170,7 @@ action simmer(x: Food<Vegetable, shape: cut>, time: Time) -> x<doneness: done> {
 }
 ```
 
-A call that gives `until: doneness >= done` and leaves out `time` gets its duration from `heating` and the heating model (§4.4).
+A call that gives `until: doneness >= done` and leaves out `time` gets its duration from `heating` and the heating model, when the estimates are on (§4.4).
 
 **Meat and fish cuts, names, and using everything up**
 
@@ -477,7 +479,7 @@ plate perPerson on DeepPlate or Donburi {
 }
 ```
 
-- **Separate "required" from "preference order"**: "soup must go in tableware that holds liquid" is a required constraint derived from the dish's state (liquid). "Curry is best in a deep plate, but a donburi is fine" is a **tableware preference order**, written `on DeepPlate or Donburi` (deep plates first, donburi if they run short). If tableware runs short, the preference order is used first; if that still does not work, it is a compile error.
+- **Separate "required" from "preference order"**: "soup must go in tableware that holds liquid" is a required constraint derived from the dish's state (liquid). For a single liquid food it is the error `TYP014`; whether a mixture is liquid is an estimate made from the volumes of its ingredients (`EST002`, a warning), until a dish can be declared liquid. "Curry is best in a deep plate, but a donburi is fine" is a **tableware preference order**, written `on DeepPlate or Donburi` (deep plates first, donburi if they run short). If tableware runs short, the preference order is used first; if that still does not work, it is a compile error.
 - **Count check**: plated tableware is in use until the meal ends (a linear resource). The check is "servings × pieces per person ≤ count", and it gives assignments and diagnostics such as "3 deep plates for 4 servings, so 1 donburi is used".
 - **Several dishes on one plate / sharing**: curry rice puts the rice and the curry on one plate. Side dishes may also go together on one platter. Two kinds express this: `perPerson` (one per person) and `shared` (shared from one dish).
 - **Dividing amounts**: plating is an action that "divides the total amount by servings into each piece of tableware". Linear types keep the total, so leftovers and over-plating can be checked, and going over a piece's capacity gives a warning.
@@ -638,7 +640,7 @@ The names of `std` that the core gives a meaning to (`Food`, `hands`, `Hazard`, 
 - **Arguments**: positional arguments first, then named arguments (`name: value`). Arguments with a default value can be left out. Example: `fry(sliced, 10 min, heat: medium)`
 - **Annotations**: put `@name` or `@name(引数)` **after** the expression or declaration it applies to. Examples: `let cooked = cook(soaked, cooker, 40 min) @unattended`, `serve main { ... } @serveWithin(5 min)`
 - **Pipe `|>`**: `x |> f(a)` is the same as `f(x, a)`. It puts the value on the left into the first argument of the call on the right. Only a name or a call can be on the right (a qualified name such as `p.cut` is also allowed), and `x |> f` is `f(x)`. It has the lowest precedence, so you can chain it as in `rice |> wash |> soak(30 min)`. An annotation attaches to the last step. The syntax tree rewrites it into calls, so the IR is the same as for nested calls. There is no way to call an action by putting `.` after a value (`negi.cut(slice, 2 mm)`); it is `NAM019 methodCall` (error), which points to `|>` as in `negi |> cut`. Only actions can be called; calling an ingredient or a dish (`Onion(onion)`, `gohan()`) is `NAM020 notCallable` (error). A dish is made with `make gohan`. Values have no fields, and `sliced.size` is `NAM021 valueField` (error).
-  - **`until:` written as an end state**: a heating action (an action that declares an ordered axis on its output) can give an end state instead of a time, as in `until: doneness >= par` (`simmer([simmered, beaten], until: doneness >= par)`). That axis of the output takes that value, and the task gets the cook. When the time is left out, it is estimated from the ingredient's `heating { <動作> { <値>: <範囲> } }` (for a mixture, it follows back to the ingredients and takes the widest range), and with `done` and no such field it uses the heating model. If neither exists and there is no `time` either, it is `TYP022 untilTime` (error). An undeclared axis, a value earlier than or equal to the input, or a value that is neither a comparison nor a cue is `TYP023 untilTarget` (error). A cue that a state axis cannot express is written as a value of `enum Cue { fragrant, translucent, boiling, thickened }`, as in `until: fragrant`; it does not change the state and needs a `time`. The text takes the form "Simmer over low heat until the egg is soft-set (about 1–2 min)" or "Stir-fry over medium heat until fragrant (about 1 min)".
+  - **`until:` written as an end state**: a heating action (an action that declares an ordered axis on its output) can give an end state instead of a time, as in `until: doneness >= par` (`simmer([simmered, beaten], until: doneness >= par)`). That axis of the output takes that value, and the task gets the cook. When the time is left out, the estimates give it from the `heating { <action> { <value>: <range> } }` of the ingredient's `estimates` section (for a mixture, it follows back to the ingredients and takes the widest range), and with `done` and no such field from the heating model; the step gets the info `ASM010 estimatedDuration` ([reference/estimates.md](../reference/estimates.md)). If there is no such data, or the estimates are off, and there is no `time` either, it is `SCH012 durationUnknown` (warning) and the dish has no schedule. An undeclared axis, a value earlier than or equal to the input, or a value that is neither a comparison nor a cue is `TYP023 untilTarget` (error). A cue that a state axis cannot express is written as a value of `enum Cue { fragrant, translucent, boiling, thickened }`, as in `until: fragrant`; it does not change the state and needs a `time`. The text takes the form "Simmer over low heat until the egg is soft-set (about 1–2 min)" or "Stir-fry over medium heat until fragrant (about 1 min)".
   - **Write the ingredient first**: even for a call with only one step, the basic style is to write the ingredient first, as in `chicken |> cut(biteSize, 30 mm)` / `soaked |> cookRice`. This is because a cook thinks from the ingredient: "cut the chicken". Calls that take a list (`simmer([a, b], 10 min)`) and `make` are written as they are. The samples (`samples/`) and the examples on the introduction page also follow this style.
 - **Recipes and menus without arguments omit `()`**: `recipe gohan { ... }`, `make cookedRice`. Writing `()` means the same thing.
 - **Amount per person `per serving`**: adding `per serving` to an ingredient's amount makes it scale with the number of people (`rice: 75 g per serving`). An amount without the mark is a total that does not change with the number of people. The number of people comes from the dish's argument `servings`, or else from the build condition `servings`; if neither exists, it is `TYP020 servingsUnknown` (error). `per` and `serving` are not reserved words; they are read as contextual words. The number of people (a `Count` value) has no dimension, so `150 g * servings` stays a mass.
@@ -1188,7 +1190,7 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # 複数を指定
   %o1 = slice  %onion : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)>  [hands, Counter, CuttingSurface 2m]
   %o2 = fry    %o1    : Onion<shape: cut> -> Onion<doneness: done>             [hands, HeatSource<stovetop>, FryingPan 10m]
   ```
-- **JSON**: a view for handing data to the UI and other programs. The DAG is a node array + references by integer ID (+ an edge table if needed). The node kind is the `"op"` tag. Quantities are `{value, unit}` (rational numbers are `{num, den}`). It includes `schemaVersion`, which is 2 since 0.3: a plated input carries the label of its dish as the key `dish`, a plate lists a choice among its inputs, and a composite's type shows its leaves only.
+- **JSON**: a view for handing data to the UI and other programs. The DAG is a node array + references by integer ID (+ an edge table if needed). The node kind is the `"op"` tag. Quantities are `{value, unit}` (rational numbers are `{num, den}`). It includes `schemaVersion`, which is 3 since 0.4: the result has the field `estimates` (whether the estimates are on, their version and the sources they used). Version 2 (0.3) gave a plated input the label of its dish as the key `dish`, let a plate list a choice among its inputs, and made a composite's type show its leaves only.
 - **For devices (external integration)**: added when work starts on integration with robots and cooking appliances. Until then, only the text IR dump and JSON.
   - The first choice is CBOR (RFC 8949): it can turn the same data shape as JSON directly into binary, with no schema compilation. The same structure as the JSON output can be written out almost as is.
   - FlatBuffers is added only if a device needs it (it has the advantage of no copying when reading, but adds schema management).
@@ -1204,7 +1206,7 @@ Diagnostics come from every stage (syntax, type check, matching against the kitc
 
 | Severity | Criterion | Example |
 |---|---|---|
-| Error | As it is, it does not work as cooking, or it is not safe | Missing state (cutting without peeling), not enough of an amount, consuming twice, unit mismatch, using something after raw meat without washing, undercooked raw pork or chicken, the kitchen does not meet the requirements, an amount per person when the number of people is not decided (`servingsUnknown`), an amount of 0 or less (`nonPositiveAmount`), the time for `until:` is unknown (`untilTime`), a state that `until:` cannot advance to (`untilTarget`), a recipe's result without the ingredients its type asks for (`containsMismatch`), an action whose effects reach nothing (`effectLost`), an action without a duration (`durationMissing`), a list of diners that does not match the number of people (`peopleCount`) or a pick that names no alternative (`pickUnmatched`), removed syntax (`removedSyntax`) |
+| Error | As it is, it does not work as cooking, or it is not safe | Missing state (cutting without peeling), not enough of an amount, consuming twice, unit mismatch, using something after raw meat without washing, undercooked raw pork or chicken, the kitchen does not meet the requirements, an amount per person when the number of people is not decided (`servingsUnknown`), an amount of 0 or less (`nonPositiveAmount`), a state that `until:` cannot advance to (`untilTarget`), a recipe's result without the ingredients its type asks for (`containsMismatch`), an action whose effects reach nothing (`effectLost`), an action without a duration (`durationMissing`), a list of diners that does not match the number of people (`peopleCount`) or a pick that names no alternative (`pickUnmatched`), removed syntax (`removedSyntax`) |
 | Warning | Probably a mistake, but it can go on | "To taste" (normal mode), over a vessel's capacity, adding a soft ingredient before a hard one, more cooks than people who can stand in the kitchen, an option that does not fit the level, an unused value (`unusedValue`), a deadline from making to using that cannot be kept (`useWithinMissed`), serving a soft-boiled egg (`lightlyCookedEgg`; it tells the assumption that fresh eggs safe to eat raw are used) |
 | Information | Not a problem, but a useful fact to know | Leftover parts (fish trimmings 300 g), inserted washing, a vessel used instead (one donburi bowl), assumptions (unlimited equipment, a choice split evenly, a statement not evaluated without a kitchen), the shortest time |
 
@@ -1236,7 +1238,8 @@ The rule when unsure: **would the cook be in trouble if they went on as is?** If
 | `SCH` | Schedule | Over a vessel's capacity, more than the number of people who can stand |
 | `MAC` | Evaluation | Out of fuel, expansion limit |
 | `PKG` | Packages, files | Mixed versions, dependency cycles |
-| `ASM` | Assumptions | Equipment assumed unlimited |
+| `ASM` | Assumptions | Equipment assumed unlimited, a time estimated for `until:` |
+| `EST` | The estimates ([reference/estimates.md](../reference/estimates.md)) | Adding a soft ingredient before a hard one, a liquid mixture on a flat plate |
 | `REC` | Records (only with the record checks on) | An ingredient line without a position, an uncovered source line |
 
 - The record checks add the category `REC`: `REC001 amountMissing`, `REC002 defaultArgument`, `REC003 servingsMissing`, `REC004 positionMissing`, `REC005 sourceMissing`, `REC006 unknownPosition`, `REC007 uncoveredLine` and `REC008 inlineIngredient`, all errors given only with the record checks on, together with `NAM022 unknownAnnotation` and `TYP025 recordMark` (record checks), `TYP024 unstatedPlace` (always, for `[unstated]` in a place that does not take it) and the warning `SCH012 durationUnknown` (always, for a step whose time is not known).
