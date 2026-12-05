@@ -1,0 +1,31 @@
+# PATHSPEC<TAB>REASON: tracked files that may hold Japanese (scripts/check-english.sh). Each pathspec is evaluated
+# with git ls-files; reasons: ja-phrases, site, mext, japanese-plan, source-quote, test-data, checker-literal,
+# plan-record, ja-example.
+NOTICE	mext
+data/mext-fct-2023/README.md	mext
+data/mext-fct-2023/refuse.csv	mext
+phrases/ja.ftl	ja-phrases
+samples/*/phrases/ja.ftl	ja-phrases
+renderers/lib/recipe.mjs	ja-phrases
+site/index.html	site
+stdlib/sources.ozen	source-quote
+spec/vocab/sources.yaml	source-quote
+spec/sources/search-log.yaml	source-quote
+spec/fixtures/*	test-data
+tests/golden/*	test-data
+tests/cli/*.sh	test-data
+core/tests/severity-examples.txt	test-data
+bindings/inputs/utf8.ozen	test-data
+renderers/test/*	test-data
+renderers/tools/test-phrases-check.sh	test-data
+scripts/test-*.sh	test-data
+tools/fct/test_extract.py	test-data
+scripts/check-site-examples.py	checker-literal
+scripts/goals.sh	checker-literal
+scripts/plan-labels.tsv	checker-literal
+tools/fct/extract.py	checker-literal
+plans/ozen-authoring-support.md	japanese-plan
+plans/ozen-cooking-feedback.md	japanese-plan
+plans/ozen-dev-environment.md	japanese-plan
+plans/*.md	plan-record
+docs/concept.md	ja-example
