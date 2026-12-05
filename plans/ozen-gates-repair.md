@@ -1216,7 +1216,7 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-goals.sh — S1591, accept every matching line: `separate-cli-match` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1592, accept a stale exception: `separate-stale` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1593, accept any plan: `separate-no-plan` failed; accept an empty reason: `separate-no-reason` failed. Restored: pass
-- Mutation check: sh/test-goals.sh — S1594, the `stdlib/` check is unchanged: `separate-stdlib` passes only because of it (the goal fails on `enum Hardness`).
+- Mutation check: sh/test-goals.sh — S1594, skip the `stdlib/` check: `separate-stdlib` failed (and the other `separate-*` cases, whose check count drops to 1). Restored: pass
 - Mutation check: sh/test-goals.sh — S1595, go back to `grep -w`: `structure-job-common-word` and `structure-job-without-class` failed; drop the class: `structure-job-without-class` failed. Restored: pass
 
 ---
