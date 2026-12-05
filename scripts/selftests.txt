@@ -58,3 +58,4 @@ scripts/check-format-same.py scripts/test-check-format-same.sh
 .githooks/pre-push scripts/test-pre-push.sh
 scripts/check-estimates-layer.py scripts/test-check-estimates-layer.sh
 scripts/es-oracle.py scripts/test-es-oracle.sh
+scripts/check-gates.py scripts/test-check-gates.sh
