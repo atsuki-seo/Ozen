@@ -86,5 +86,8 @@ echo 'recipe soup {} // unknown-mark' > "$work/other-code-expected/b.ozen"
 echo 'error NAM001 undefined b.ozen:1:1-1:2 args=["NAM022"]: undefined' > "$work/other-code-expected/b.out"
 tree other-code-expected 'annotations: 1 files, 1 checked, 1 with NAM022' 1
 
+repo empty-input
+tree empty-input 'annotations: 0 files, 0 checked, 0 with NAM022' 1
+
 echo "check-annotations: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
