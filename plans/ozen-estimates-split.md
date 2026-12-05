@@ -1259,6 +1259,22 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Audit mutation: `G-DOCS-EXAMPLES` — S1499, the range of the onion in `reference/estimates.md` changed to `480..600 s`: the check `reference/estimates.md` failed (`1 mismatches`). Restored: pass
   - `extend-replace-whole` has no mutation: merging the fields of a project's section with the package's would need a second lookup that the code does not have.
 - Coverage audit: 24 findings, 20 taken (P2-3, above; the four not taken are reported to the user)
+- P2-4 (2026-12-05): the final gate, at `20f2986` and then `00bb7ef`. Every goal of `scripts/goals.sh --list` (117) was run at `20f2986`: 95 passed and 22 failed, 19 of them because no run of their CI jobs covered `HEAD` yet. With the run of `20f2986` the 19 passed but `G-PLAT-IOS` (below); after `00bb7ef` the goals that read CI were run again with the run of `00bb7ef`.
+  - The jobs `wasm`, `ios`, `android`, `fuzz` and `gate` run only on `workflow_dispatch` and tags, so they were started with `gh workflow run ci.yml` (S1498, R6). The run of `f21237c` (`47465120458`) failed in the job `gate`; the run of `20f2986` (`47467760363`) succeeded in every job; the run of `00bb7ef` (`47470927235`) succeeded in every job.
+  - With the run of `00bb7ef`, every goal passes but three, which fail as at `es-start`: `G-CORE-FUZZ` (`fuzz-core: configure failed`: the goal builds the fuzz targets here, and this machine has no fuzz build; the CI job `fuzz` succeeds), `G-REPO-RELEASE-PUBLISHED` (`v0.3.0` is not published) and `G-VOCAB-TESTS` (`Ran = fx + py`: got 122, want 17). The seven goals that failed at `es-start` for want of a run of their jobs (`G-CORE-DETERMINISM`, `G-PLAT-ANDROID`, `G-PLAT-CI`, `G-PLAT-IOS`, `G-PLAT-WASM`, `G-REND-BROWSER-SAFE`, `G-REPO-TOOLS-CI`) pass.
+  - Two defects that only the platform jobs could show, both fixed:
+    - The job `gate` runs the self-test of `scripts/bump-version.sh`, which bumps the version and runs `G-CORE-GOLDEN`. `tests/golden/estimates/sarif.out` (P1-2) named the SARIF tool's version `0.3.0` in place of `{{STD_VERSION}}`, so the bumped goldens failed in the run of `f21237c`. `4e1e7e8` writes the placeholder, and `20f2986` lets `G-REPO-VERSION` reject a literal version of the SARIF tool in any golden output; before, it checked only `ozenVersion`, and the P1-6 record's fix of seven JSON outputs did not reach this one.
+    - `G-PLAT-IOS` failed in the run of `20f2986`: the iOS digest was `32e4dd6c…` and the local one `4985dfec…`, which Android's digest matched. Since `d0e2203` (P1-2) `scripts/run-golden.sh` runs every `// args:` line of a golden, but `scripts/digest.sh` ran only the first. The job `ios` builds its digest from the outputs that the golden runner kept (`--reuse`), so for the 15 goldens of `tests/golden/estimates` with two args lines its digest held both runs and the others held one. `00bb7ef` runs every line in the digest too (its test, red, is `28691b2`); the local digest is then `32e4dd6c…`, the iOS digest of the run of `20f2986`, so the outputs on iOS did not differ.
+  - `G-ES-REND` failed once in the `--summary` run at `f21237c` and was not reproduced: it passed alone, in the run of the `G-ES-*` goals, in the full run at `20f2986`, and in five runs each of `G-REND-TESTS` and `G-REND-PHRASES-RENDER`, which it runs. `--summary` does not print the failing check, so its cause is not known.
+  - `G-ES-*`: every goal passes, `G-ES-API` and `G-ES-CLI` with the run of `00bb7ef`.
+  - §8 presented to the user at the end of the work: the Japanese messages of `ASM010`, `EST001` and `EST002`, and the volume rule of D209 against a cook's idea of a soup (R3: the miso soup of `samples/T2` gets no `EST002`, since its volume is unknown), stay checks of a reader; the pushes were allowed.
+  - Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-REPO-VERSION` | rejects a literal version of the SARIF tool in `tests/golden` | `20f2986` | the job `gate` failed on it |
+    | `G-PLAT-IOS`, `G-PLAT-ANDROID`, `G-PLAT-WASM`, `G-CORE-DETERMINISM` | the digest that they compare holds every args line of a golden (`scripts/digest.sh`) | `00bb7ef` | the iOS digest reused the golden runner's outputs |
+
 ---
 
 ## 10. Risks
