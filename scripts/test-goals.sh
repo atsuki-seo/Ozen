@@ -525,6 +525,7 @@ env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1
 r=$(new_repo); mkdir -p "$r/scripts"
 echo 'print("site-examples: 5 examples, 0 mismatched, 0 unmapped")' > "$r/scripts/check-site-examples.py"
 fake "$r" bin/gh 'exit 1'
+fake "$r" bin/node 'exit 0'
 env_expect site-gh-fails "$r" G-DOCS-SITE "goal G-DOCS-SITE: pass (1 checks)" 0 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); mkdir -p "$r/scripts"
