@@ -8,10 +8,10 @@ import { root, result, stdPhrases, projectPhrases, expected } from './helpers.mj
 
 const dir = join(root, 'samples', 'curryRice');
 
-test('the curry and rice recipe in each language lists steps in dependency order', () => {
-  for (const lang of ['ja', 'en']) {
+for (const lang of ['ja', 'en']) {
+  test(`the curry and rice recipe in ${lang} lists steps in dependency order`, () => {
     const ph = new Phrases([stdPhrases(), projectPhrases(dir, 'curryRice')], { lang });
     assert.equal(renderRecipe(result(dir, ['--entry', 'curryRice']), ph), expected(`recipe-text.${lang}.txt`));
     assert.deepEqual(ph.stats, { fallbacks: 0, errors: 0, unresolved: 0 });
-  }
-});
+  });
+}

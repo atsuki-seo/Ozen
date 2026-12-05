@@ -51,13 +51,13 @@ const expected = {
   ],
 };
 
-test('each diagnostic of the restructure has its own text in each language', () => {
-  for (const lang of ['ja', 'en']) {
+for (const lang of ['ja', 'en']) {
+  test(`each diagnostic of the restructure has its own text in ${lang}`, () => {
     const ph = new Phrases([stdPhrases()], { lang });
     assert.deepEqual(diagnostics.map((diag) => diagText(ph, diag)), expected[lang]);
     assert.deepEqual(ph.stats, { fallbacks: 0, errors: 0, unresolved: 0 });
-  }
-});
+  });
+}
 
 test('the eleven diagnostics listed here are the ones the compiler knows', () => {
   const known = new Map(JSON.parse(ozen(['debug', 'definitions']).stdout).diagnostics.map((diag) => [diag.code, diag.name]));
