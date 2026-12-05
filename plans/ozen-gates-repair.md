@@ -1224,6 +1224,41 @@ Each task commits the self-test of its checker before the checker (D217), and re
 - Mutation check: sh/test-pre-push.sh — S1577, run `G-REPO-NOREPLY` alone (the hook before `95b6f6a`): `third-party-push` failed. Restored: pass
 - P1-9 gate (2026-12-06, at `5265791`): `scripts/goals.sh --lint` exits 0 (29 goals, 4237 ms). Pass: `G-GR-DECISIONS`, `G-GR-COVERAGE`, `G-GR-INTERIM`, `G-GR-VOCAB`, `G-GR-ENGLISH`, `G-GR-SEPARATE`, `G-GR-LINT-TIME`, `G-GR-UNCHANGED`, `G-GR-SCOPE`. Fail, for work of phase 2 only: `G-GR-SELFTESTS` (`scripts/test-check-clean-tree.sh` and `test-check-schedule-age.sh` do not exist yet, so 2 self-tests and 2 of the 7 lines are missing; the other 13 self-tests end with `<n> cases, 0 failed`), `G-GR-TEST-FIRST` (the same two pairs; the other 14 pairs are in order), `G-GR-PLAN-TESTS` (the same two names), `G-GR-PLACED` and `G-GR-GATES` (the placements of P2-1; 85 goals other than `G-GR-*` until `G-REPO-LINT-BUDGET` comes), `G-GR-DOCS` (P2-4) and `G-GR-WORKFLOWS` (P2-1, P2-2). `G-GR-CI`, `G-GR-SCHEDULE`, `G-GR-ALL` and `G-GR-AUDIT` need CI or the end of the plan.
 - Difference from the plan (P1-9): its condition names `G-GR-SELFTESTS` and `G-GR-TEST-FIRST`, whose lists include the self-tests of `check-clean-tree.sh` (P2-1) and `check-schedule-age.sh` (P2-2); they pass at P1-9 for every part that phase 1 owns and are decided again at P2-6.
+- P2-1 (2026-12-06): the cases of `scripts/test-goals.sh` for the three-field `ci/jobs.txt`, the workflow of each job (D244) and `G-REPO-LINT-BUDGET` committed in `d8b2087`, failing there (`test-goals: 87 cases, 8 failed`), before `goals.sh` read them (`96a8f0a`). The workflows, `ci/jobs.txt`, `ci/goals.txt` and the CI part of `CONTRIBUTING.md` in `e9d0b35`; `G-REPO-SETUP` runs `check-gates.py lists` and `workflows` (`853d0d9`); `G-REPO-WORKFLOWS` checks the new shape with pyyaml (`2d65619`). `checks` is one job; P2-3 records whether it needs the split of D219.
+- Difference from the spec (P2-1): `release.yml`'s `publish` job gets its own `permissions:` (`contents: write`, `actions: read`), because `G-REPO-RELEASE-PUBLISHED` reads the release runs with `gh run list` and the workflow grants only `contents: write`; nothing before `publish:` changes (S1573). `G-REPO-WORKFLOWS` counts only the workflow-level `contents: write`. The goal counts the release run it runs in as successful, since that run is still in progress inside `publish` (`ae49951`).
+- Difference from the spec (P2-1): `G-REPO-WORKFLOWS` names `gh release create` and `plans/**` only as text it looks for in the workflows, so `scripts/need-exceptions.txt` and `scripts/plan-deps-exceptions.txt` (both in §4.16) get one line each.
+- Difference from the spec (P2-1): `gate` builds only `core-gcc-release` before its self-tests (the bridge self-test reads it), and `determinism` builds the four configurations. `platforms` records its python3 as its tools, because `G-REPO-TOOLS-CI` wants a `tools-*` artifact from every job that ran.
+- Not confirmed in P2-1: whether `ci.yml` without `permissions:` gives the token read access to actions; S1574 sets `actions: read` either way. Where each job writes in the working tree shows in the clean-tree steps of the first run (P2-3).
+- Mutation check: sh/test-goals.sh — S1513, let `goals.sh --job` match the whole line again: `ci-job-results` and `ci-job-results-fail` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1579, let the goal pass on any time: `lint-budget-slow` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1603, ask only for runs of `ci.yml`: `ci-goal-agents`, `ci-goal-agents-ci-run` and `ci-goal-publish` failed. Restored: pass
+- Mutation check: G-REPO-SETUP — S1509, leave `G-CORE-PROPS` out of `ci/goals.txt`: `lists` failed with 1 finding. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1554, remove the `schedule:` trigger: `ci: schedule trigger` and `ci: triggers` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1555, keep `'*-end'`: `ci: *-end` and `ci: push to main and v* tags` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1556, keep `docs/**` in `paths-ignore`: `ci: paths-ignore lines` and `ci: paths-ignore` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1557, keep `ci-${{ github.ref }}`: `ci: concurrency group` failed in both. Restored: pass
+- Mutation check: G-GR-WORKFLOWS — S1558, mark `wasm` as schedule class in `ci/jobs.txt` and in its `if:`: `classes` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS — S1559, mark `android` as push class and drop its `if:`: `classes` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1560, keep the lint step in `linux`: `ci: lint step` failed in both. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1561, drop `fetch-depth: 0` from `checks`: `checks: full history` and `checks: history, builds and goals` failed. Restored: pass
+- Mutation check: G-REPO-SETUP — S1566, remove the clean-tree step of `gate`: `workflows` failed (`gate: 0 clean-tree steps, want 1`). Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1566, count the clean-tree steps over the whole file instead of per job: `clean-tree-twice-and-missing` and `clean-tree-missing` failed. Restored: pass
+- Mutation check: sh/test-check-clean-tree.sh — S1567, ignore untracked files: `untracked-files` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1568, drop `OZEN_PUSH_RANGE` from the lint step: `agents: push range` failed in both. Restored: pass
+- Mutation check: G-REPO-WORKFLOWS — S1570, leave the goal wanting `'*-end'`: `ci and release shape` failed. Run here with the pyyaml of a local venv instead of in CI only as D243 expected. Restored: pass
+- Mutation check: G-REPO-SETUP and G-GR-WORKFLOWS — S1572, put `publish` in the push class: `lists` and `classes` failed. Restored: pass
+- Mutation check: G-REPO-SETUP, G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1574, drop `actions: read` from `ci.yml`: `workflows`, `actions: read` and `ci and release shape` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1574, accept a job that runs `gh` without `GH_TOKEN`: `gh-without-token` failed. Restored: pass
+- Mutation check: G-GR-WORKFLOWS and G-REPO-WORKFLOWS — S1607, write the emulator log at the top of the tree again: `emulator log outside out/` and `ci and release shape` failed. Restored: pass
+- Mutation check: G-REPO-SETUP — S1552 and S1608, remove the self-test step of `gate`: `workflows` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1608, check only the `gate` job: `selftest-job-without-step` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1609, allow `run-id` in `platforms`: no case failed, as the only `run-id` case was in `fuzz`; the case `run-id-in-platforms` was added (`eb6bb8a`), and then it failed. Restored: pass
+- Mutation check: G-REPO-SETUP — S1609, pass `run-id` to a download of `platforms`: `workflows` failed. Restored: pass
+- P2-2 (2026-12-06): `scripts/test-check-schedule-age.sh` committed in `7a03839`, failing there (`test-check-schedule-age: 6 cases, 6 failed`), before `scripts/check-schedule-age.sh` (`aa0afc6`): `6 cases, 0 failed`. The artifact cases of `scripts/test-goals.sh` committed in `b6f8a8d`, failing there (`test-goals: 101 cases, 11 failed`), before the goals read `OZEN_ARTIFACTS` (`48eac40`): `101 cases, 0 failed`.
+- Mutation check: sh/test-goals.sh — S1562, pass when `OZEN_ARTIFACTS` is unset: `plat-ios-unset`, `plat-android-unset` and `tools-ci-unset` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1563, compare only the push-class jobs: `tools-ci-schedule-missing` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1564, accept 60 s (`fuzz-core.sh 60`): `fuzz-long` failed. Restored: pass
+- Mutation check: sh/test-check-schedule-age.sh — S1569, exit 1 on a stale schedule: `old` failed. Restored: pass
 
 ---
 
