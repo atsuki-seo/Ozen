@@ -56,7 +56,7 @@ extend ingredient Onion {
 ```
 $ ozen check soup.ozen                       # simmer(until: doneness >= done) without a time
 info ASM010 estimatedDuration soup.ozen:6:13-6:52 args=["simmer", "480..900 s", "heating"]: estimated duration
-estimates version=0.1.0 sources=provisional
+estimates version=0.1.0 sources=provisional,unsourced
 result ok errors=0 warnings=0 infos=1
 
 $ ozen check --estimates off soup.ozen
@@ -83,7 +83,7 @@ result ok errors=0 warnings=1 infos=0
 - **`dish` declarations**, which will let an author say that a dish is liquid: the fourth plan of the review. Between this plan and that one, a soup on a flat plate is a warning of the estimates, not an error (§10, R3).
 - **The version number**: D198 raises it at the end of the third plan of the review; this plan leaves `VERSION` at `0.3.0`.
 - **Publishing `v0.3.0`**: it belongs to the restructure plan, which has ended; the release waits for the user (`G-REPO-RELEASE-PUBLISHED`).
-- **The vocabulary table under `spec/vocab/` and `tools/vocabcheck/`**: it describes the vocabulary as it was before the core existed, and has its own liquid and hardness rules; it is not the language. Only the keys of `spec/sources/search-log.yaml` that name the moved values change (S1428).
+- **The vocabulary table under `spec/vocab/` and `tools/vocabcheck/`**: it describes the vocabulary as it was before the core existed, and has its own liquid and hardness rules; it is not the language. The keys of `spec/sources/search-log.yaml` that name the moved values are added beside the old ones, which the table still reads (S1428).
 - **The scheduler's algorithm** (`core/src/sched.c`): only its inputs change (a duration that is not known, or estimated) and the level of the diagnostics of the schedule (D214).
 - **Checks by people**: handed over in §8.
 
@@ -281,7 +281,7 @@ result ok errors=0 warnings=1 infos=0
   - a cue (`until: fragrant`).
 
   With the record checks on, each is `SCH012`. `TYP022` is expected by six goldens (`cue/no-time`, `record/cue-added-off`, `record/time-unknown-off`, `record/until-no-time-off-record`, `record/until-vague-off`, `until/no-data`).
-- **F5** The estimate takes, for each direct component of the step's input that is an ingredient with a heating section for the action, the value of the target stage if the section has one, and for the stage `done` only the formula; a component that is a composite has no section and is skipped; an uncut component counts as `at` thick; the result is the hull of the components' ranges. The written size loses to `nominalCutSize`: an onion `cut(roughChop, 10 mm)` then `simmer([o, water], until: doneness >= done)` is estimated at `1920..3300 s` (30 mm: `(3..5 min) × 3² + (5..10 min)`), and `cut(dice, 10 mm)` at `480..900 s`.
+- **F5** The estimate takes, for each direct component of the step's input that is an ingredient with a heating section for the action, the value of the target stage if the section has one, and for the stage `done` only the formula; a component that is a composite has no section and is skipped, but none reaches the estimate, since the input's components are flattened first, so a mixture inside the input counts through its leaves (found by the audit of P2-3); an uncut component counts as `at` thick; the result is the hull of the components' ranges. The written size loses to `nominalCutSize`: an onion `cut(roughChop, 10 mm)` then `simmer([o, water], until: doneness >= done)` is estimated at `1920..3300 s` (30 mm: `(3..5 min) × 3² + (5..10 min)`), and `cut(dice, 10 mm)` at `480..900 s`.
 - **F6** The order check compares only the values passed to one call:
 
   ```
@@ -369,23 +369,23 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 - **S1419** `extend ingredient NAME { estimates { ... } }` gives the ingredient `NAME` of another module that section.
 - **S1420** A field other than `estimates` in the body of an `extend ingredient` is `NAM023 unknownField`.
 - **S1421** `extend ingredient NAME` where no ingredient is named `NAME` is `NAM001`.
-- **S1422** A second `estimates` section for one ingredient outside the package (inline and by `extend`, or by two `extend`) is `NAM004 duplicateDefinition` at the second.
+- **S1422** A second `estimates` section for one ingredient outside the package (inline and by `extend`, or by two `extend`) is `NAM004 duplicateDefinition` at the one gathered second: inline sections are gathered first, then the `extend` declarations in module order.
 - **S1423** An `estimates` section outside the package for an ingredient that the package covers replaces the package's section for that ingredient, with `NAM006 localOverride` (info).
 - **S1424** `heating` inside `props` is `SYN018 removedSyntax` with the arguments `props.heating` and `estimates`; `hardness` inside `props` is the same with `props.hardness`.
 - **S1425** `ozen debug fields` prints the lines `ingredient estimates Section`, `ingredient.estimates heating Section` and `ingredient.estimates hardness Hardness`, still prints the four fields of `ingredient.heating` (`heatUp`, `at`, `soften`, `direct`), and prints no field `heating` or `hardness` under `ingredient.props`.
 - **S1426** `ozen debug definitions` lists the `estimates` section of each ingredient that has one, with each value and its source, under the module that wrote the section.
 - **S1427** `tools/stdcheck/provenance.py --module estimates` counts as many values as it counted for the moved values in `std` at `es-start`, and finds 0 without source.
-- **S1428** `tools/stdcheck/sources.py --module estimates` finds every provisional value of the package in `spec/sources/search-log.yaml`, whose keys name the new place (`ingredients.Onion.estimates.heating.simmer.heatUp`).
+- **S1428** `tools/stdcheck/sources.py --module estimates` finds every provisional value of the package in `spec/sources/search-log.yaml`, whose keys name the new place (`ingredients.Onion.estimates.heating.simmer.heatUp`); each search keeps the old keys too, which the vocabulary table under `spec/vocab/` still reads (`G-VOCAB-SOURCES`).
 - **S1429** `ozen debug std-check` checks `std` and the package together and gives `result ok errors=0 warnings=0 infos=0`.
 - **S1430** The package name `estimates` is reserved as `std` is: a project package of that name is the error that a package named `std` gives today.
 - **S1431** A bundle does not copy the package, records its version in the header beside that of `std`, and keeps the user's `extend ingredient`; unbundling and checking gives the same output as checking the sources.
-- **S1432** `scripts/check-lang-items.py` reads `stdlib/` and `estimates/`, and `G-CORE-LANG-ITEMS` passes with `Hardness`, `soft`, `hard` and `nominalCutSize` declared in the package.
+- **S1432** `scripts/check-lang-items.py` reads `stdlib/` and `estimates/`, and `G-CORE-LANG-ITEMS` passes with `Hardness` and `nominalCutSize` declared in the package; the language items `soft` and `hard` are removed, since the order of `Hardness` is the order of its declaration (S1470).
 
 ### 4.3 `until:` (D196, D207)
 
 - **S1433** A step with `until:` and a written time keeps its time, its IR and its diagnostics.
-- **S1434** A step with `until:` and no time gets with the estimates on the time of today's model (F5): for each direct component of its input that is an ingredient with a heating section for the action, the value of the target stage if the section has one, or for the stage `done` `heatUp × (thickness ÷ at)² + soften` with an uncut component counted as `at` thick; over the components, the smallest lower end and the largest upper end.
-- **S1435** A component that is a composite is skipped in S1434, as today.
+- **S1434** A step with `until:` and no time gets with the estimates on the time of today's model (F5): for each component of its input (S1435) that is an ingredient with a heating section for the action, the value of the target stage if the section has one, even when the section also has the fields of the formula, or for the stage `done` `heatUp × (thickness ÷ at)² + soften` with an uncut component counted as `at` thick; over the components, the smallest lower end and the largest upper end.
+- **S1435** A mixture inside the input of the step counts through its leaves in S1434, as today: the input's components are flattened (`gather`) before the estimate, so no composite reaches it.
 - **S1436** That step also gets the info `ASM010 estimatedDuration` with the arguments: the action, the range in whole seconds (`480..900 s`), `heating`.
 - **S1437** A range that is not whole seconds is rounded outward in the argument, and the step keeps the exact value: an onion `cut(dice, 7 mm)` simmered until `done` gives `388..747 s` (`388.2..747 s`).
 - **S1438** With the estimates off, that step has no time: `SCH012 durationUnknown` (warning) on the step, and its dish has no schedule.
@@ -393,13 +393,13 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 - **S1440** A step with `until:` on a vague value and no time is `SCH012` (warning) with the estimates on or off.
 - **S1441** A step with `until:` on a cue and no time is `SCH012` (warning) with the estimates on or off.
 - **S1442** `TYP022 untilTime` is never reported, and `core/tests/diag-retired.txt` lists it.
-- **S1443** With the record checks on, `until:` without a time is `SCH012` and no `ASM010` is reported, as today.
+- **S1443** With the record checks on, `until:` without a time is `SCH012` and no `ASM010` is reported. This is as today for a step without data, with a vague value or with a cue; a step whose ingredient has heating data, which `es-start` estimated with the record checks on, gets `SCH012` too (§9, P0-2).
 - **S1444** `TYP023 untilTarget` is reported where it is today.
 - **S1445** `ozen debug record` gives the duration of a step timed by `ASM010` the origin `estimate`, and `schemas/result.schema.json` lists `estimate` among the origins.
 
 ### 4.4 The built-in `heating()` (D210)
 
-- **S1446** A call of `heating`, wherever it is written, is `SYN018 removedSyntax` with the arguments `heating()` and `until:`, and the duration that contains it is not known.
+- **S1446** A call of `heating`, wherever it is written (a call in `takes`, a call in a recipe, a call or a bare name after `|>`), is `SYN018 removedSyntax` with the arguments `heating()` and `until:`. The file is not evaluated after it, as after any error of syntax.
 - **S1447** The other built-ins (`ceil`, `floor`, `min`, `max`, `len`, `volume`, `split`) behave as today.
 
 ### 4.5 The cut size of the estimate (D211)
@@ -409,13 +409,13 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 - **S1450** A size written as the named argument `size:` counts as written.
 - **S1451** When the size is not written, the estimate uses the `nominalCutSize` of the style if the property has one (`cut(roughChop)` is estimated as 30 mm), and the parameter's default otherwise.
 - **S1452** A second cut without a size after a cut with a size uses the nominal size of the second cut's style, or the default.
-- **S1453** Whether the size was written is kept through `make`, `choose`, `split` and parts.
+- **S1453** Whether the size was written is kept through `make` and `split`, and a part that is cut has the flag of its own cut. A `Choice` cannot be the input of a step (`TYP015`), so `choose` carries no size to an estimate.
 - **S1454** The type, the IR and the rendered text of a cut are as today: `cut(rollCut)` is shown as `cut(rollCut, 3 mm)`.
 
 ### 4.6 Version and sources in the outputs (D205, D206)
 
 - **S1455** With the estimates on and at least one `EST` diagnostic or `ASM010` reported after the levels, the text output of every command that prints a result line (`check`, `build`) has exactly one line `estimates version=<v> sources=<names>` just before the result line; `<v>` is the version of `estimates/package.ozen`.
-- **S1456** `<names>` is the names of the `source` declarations of the package's values used, sorted and joined with `,`; a used value without `@source` adds `unsourced`; values of `std` are not listed. An output with only `EST001` says `sources=unsourced`.
+- **S1456** `<names>` is the names of the `source` declarations of the values of the estimates used, the package's or a project's `estimates` section, sorted and joined with `,`; a used value without `@source` adds `unsourced`; values of `std` are not listed. An output with only `EST001` says `sources=unsourced`, and one with only `EST002` says `sources=`.
 - **S1457** Without such a diagnostic (none, or all of them allowed away), or with the estimates off, the text output has no `estimates` line.
 - **S1458** The result JSON has the field `estimates` with `on` (a boolean), `version` (a string) and `sources` (an array of names, empty when nothing was used), with the estimates on and off.
 - **S1459** The result JSON has `schemaVersion` 3, and `schemas/result.schema.json` has `const: 3` and defines `estimates` as required.
@@ -435,11 +435,11 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 ### 4.8 The order of adding (D207, D208)
 
 - **S1469** A step whose action has an effect on `doneness` and that combines values, where a leaf with `doneness` above `raw` has a lower `hardness` than a leaf with `doneness` `raw`, is `EST001 unevenAddition` (warning) with the arguments: the type of the heated leaf and the type of the unheated leaf.
-- **S1470** The order of `hardness` is `soft < medium < hard`.
+- **S1470** The order of `hardness` is `soft < medium < hard`, the order of the declaration of `enum Hardness`.
 - **S1471** Leaves of equal `hardness` are not reported.
 - **S1472** A leaf without `hardness`, or without the axis `doneness`, is compared with nothing.
 - **S1473** A step whose action has no effect on `doneness` (`mix`) gets no `EST001`.
-- **S1474** A step gets at most one `EST001`, for the first heated leaf in leaf order that has a harder raw leaf, with the first such raw leaf.
+- **S1474** A step gets at most one `EST001`, for the first heated leaf in leaf order that has a harder raw leaf, with the first such raw leaf; a heated leaf without a harder raw leaf is passed over. Only the first 64 leaves of a step are compared.
 - **S1475** The leaves of a composite passed to the step count, as the values passed directly do: §3 F6's second form gives `EST001 ["Cabbage", "Carrot"]`.
 - **S1476** `@deny(unevenAddition)`, `deny: [unevenAddition]` in the options and `--deny unevenAddition` make `EST001` an error; `@allow(unevenAddition)` removes it.
 - **S1477** `--deny EST` makes `EST001` an error, and `--deny EST` with the estimates off gives no `NAM017`.
@@ -453,7 +453,8 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 - **S1482** Through a `vesselOrder` property, the vessels it names are checked as in S1481, and `dryOnly: true` counts as a vessel without `HoldsLiquid`.
 - **S1483** A composite with `L.hi ≥ R.lo` but `L.lo < R.hi` gives `EST002` one step below its level: an info, or a warning under `deny`.
 - **S1484** When the volume of a leaf cannot be computed, the composite gets no `EST002`: §3 F7's stir-fry has no diagnostic.
-- **S1485** The vessel checked is the one that `TYP014` checks at `es-start` for the same plate, a vessel put in place by `KIT004` included.
+- **S1508** When every value of `L` is below every value of `R`, the composite gets no `EST002`: onions fried in a little oil, and 99 ml of water with 70 g of onion (100..140 ml), on a flat plate have no diagnostic.
+- **S1485** The vessels checked are those that `TYP014` checks at `es-start` for the same plate: each vessel written with `or`, so one that `KIT004` puts in place is checked too.
 - **S1486** No sample run gets `EST002`.
 
 ### 4.10 The registry and the phrases (D207)
@@ -469,7 +470,7 @@ Each checkable claim has one item ID. "Today" is the behavior at `60e52ad`. A di
 
 - **S1493** `renderers/lib/names.mjs` lists the argument kinds of `ASM010`, `EST001` and `EST002`, and no longer names `untilTime`.
 - **S1494** The settings form shows the field `estimates`, labelled by the phrase `field-estimates` in `phrases/en.ftl` and `phrases/ja.ftl`.
-- **S1495** The schedule view shows `ASM010` as a note on its step.
+- **S1495** The schedule view shows `ASM010` as a note, in its section of notes.
 - **S1496** The Japanese HTML of `T2` shows no raw identifier and no fallback text (`G-REND-PHRASES-RENDER`).
 - **S1497** `recipe_build` with the options text `estimates: off` gives no `ASM010` and gives `SCH012` for an estimated step (a unit test `api_estimates_off` in `core/tests/unit/test_api.c`).
 - **S1498** `bindings/inputs.txt` lists `tests/golden/estimates/until-estimated.ozen` and `tests/golden/estimates/options-off.ozen`.
@@ -524,7 +525,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-ES-API` | S1497, S1498 | `api_estimates_off` in `core/tests/unit/tests.def`; `G-CORE-UNIT` passes; 2 lines in `bindings/inputs.txt` |
 | `G-ES-REND` | S1493–S1496 | `G-REND-TESTS` and `G-REND-PHRASES-RENDER` pass; the names of the three codes in `names.mjs`, `untilTime` not |
 | `G-ES-ACCOUNTED` | D212 | `accounted: <n> changed outputs, <n> listed`; every changed test file listed; every reason in the list; self-test ends with `0 failed` |
-| `G-ES-SAMPLES` | S1486, the samples | `G-SAMPLE-CHECK` passes; every line removed from an `expect.yaml` since `es-start` is in `tests/es/changed-expect.txt`; 0 `EST002` in the samples' expectations; each sample run of an `expect.yaml` run with `ozen` prints 0 lines of `EST002` |
+| `G-ES-SAMPLES` | S1486, the samples | `G-SAMPLE-CHECK` passes; every line removed from an `expect.yaml` since `es-start` is in `tests/es/changed-expect.txt`; 0 `EST002` in the samples' expectations; each sample run of an `expect.yaml` run with `ozen` prints 0 lines of `EST002` (P2-3) |
 | `G-ES-FIELDS` | S1425, S1507 | the three lines printed, the four fields stay, the two gone; the count 64 in `lr-debug-fields.sh` |
 | `G-ES-LANG-ITEMS` | S1432 | `G-CORE-LANG-ITEMS` passes; `check-lang-items.py` reads `estimates/` |
 | `G-ES-DOCS` | S1499–S1506 | the documentation goals pass; the words of S1499; 0 old forms in examples; 3 names in "Removed syntax"; 0 retired codes in the documents; the links; the license row; `$DOCS` |
@@ -695,22 +696,24 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | `cgolden/estimates/extend-twice` | S1422 (two user `extend` with `estimates`: `NAM004` at the second) | P1-1 |
 | `cgolden/estimates/inline-and-extend` | S1422 (inline and `extend`: `NAM004`) | P1-1 |
 | `cgolden/estimates/extend-override` | S1423 (user data for `Onion`: `NAM006` info; the user's `heatUp` is used) | P1-1 |
+| `cgolden/estimates/extend-replace-whole` | S1423 (a section with only `hardness` for `Onion`: the package's `heating` is not used, `SCH012`) | P2-3 |
 | `cgolden/removed/props-heating` | S1424 (`props { heating { } }`: `SYN018 ["props.heating", "estimates"]`) | P1-1 |
 | `cgolden/removed/props-hardness` | S1424 (`props { hardness: soft }`: `SYN018 ["props.hardness", "estimates"]`) | P1-1 |
 | `cgolden/estimates/package-name-reserved` | S1430 (a project `package estimates`: the error of a package named `std`) | P1-1 |
 | `cgolden/estimates/bundle-extend` | S1431 (a bundle with an `extend ingredient`: header and round trip) | P1-1 |
-| `cgolden/estimates/definitions-section` | S1426 (`debug definitions` of an `extend ingredient` with sources) | P1-1 |
+| `cgolden/estimates/definitions-section` | S1426 (`debug definitions` of an `extend ingredient` with sources, and of an inline section) | P1-1 |
 | `cli/es-embedded` | S1411 (`debug embedded-estimates`) | P1-1 |
 | `cli/lr-debug-fields` | S1507 (64 fields; existing test, changed) | P1-1 |
 | `cgolden/estimates/package-visible` | S1412 (`Hardness` resolves in a user file with the estimates off) | P1-2 |
 | `cgolden/estimates/json-off` | S1458 (`on: false`, `sources: []`) | P1-2 |
+| `cgolden/estimates/json-syntax-error` | S1458 (a syntax error: the field with `version`, on and off) | P2-3 |
 | `cgolden/estimates/json-unused` | S1457, S1458 (on, nothing used: no text line, `sources: []`) | P1-2 |
 | `cgolden/estimates/sarif` | S1460 | P1-2 |
 | `cgolden/estimates/options-off` | S1463 (`options today { estimates: off }`) | P1-2 |
 | `cgolden/estimates/options-flag-wins` | S1463 (the field `off`, the flag `on`: on) | P1-2 |
 | `cgolden/estimates/options-field-type` | S1464 (`estimates: maybe`: the error of a wrong enum value) | P1-2 |
 | `cli/es-flag-values` | S1461, S1465 (no flag, `on`, `off`, `perhaps` and no value with exit 2) | P1-2 |
-| `cli/es-flag-commands` | S1462 (`check`, `build`, `bundle`, `render`, `debug ir`, `debug schedule` each honour `off`) | P1-2 |
+| `cli/es-flag-commands` | S1462 (`check`, `build`, `bundle`, `render`, `debug ir`, `schedule`, `steps`, `requires` and `record` each honour `off`; the `debug` commands on a dish with `until:`) | P1-2 |
 | `cli/es-debug-options` | S1466 | P1-2 |
 | `cli/es-usage` | S1467 (the usage text names `--estimates`) | P1-2 |
 | `rtest/settings-form-estimates` | S1494 (the field and its label in both languages) | P1-2 |
@@ -724,12 +727,14 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | `cgolden/estimates/until-target` | S1444 (`TYP023` as today) | P1-3 |
 | `cgolden/estimates/until-mixture-hull` | S1434 (two components with data: the hull) | P1-3 |
 | `cgolden/estimates/until-stage-value` | S1434 (Egg `simmer` `par`: the stage value; Onion `par`: no value, `SCH012`) | P1-3 |
+| `cgolden/estimates/until-stage-first` | S1434 (`done: 10 min` beside the fields of the formula: `600 s`) | P2-3 |
 | `cgolden/estimates/until-uncut` | S1434 (an uncut onion: `heatUp + soften`) | P1-3 |
-| `cgolden/estimates/until-nested` | S1435 (a mixture inside the input is skipped) | P1-3 |
+| `cgolden/estimates/until-nested` | S1435 (a mixture inside the input counts through its leaves: `180..1080 s`) | P1-3 |
 | `cgolden/estimates/until-fraction` | S1437 (`dice, 7 mm`: `388..747 s`; `debug ir` keeps the exact value) | P1-3 |
 | `cgolden/estimates/until-record-origin` | S1445 (`debug record`: origin `estimate`) | P1-3 |
 | `cgolden/estimates/schedule-lowered` | S1409 (a fridge shortage on an estimated schedule: `SCH005` warning; `SCH010` info) | P1-3 |
 | `cgolden/estimates/schedule-kept` | S1410 (the same with written times: `SCH005` error) | P1-3 |
+| `cgolden/estimates/schedule-per-dish` | S1409, S1410 (two dishes, one estimated: only its `SCH010` is an info; with the estimates off its schedule goes) | P2-3 |
 | `cgolden/estimates/expect-off` | S1408 (`@expect(estimatedDuration)` with the estimates off: no `NAM018`) | P1-3 |
 | `cgolden/estimates/json-on` | S1456, S1458 (`on: true`, the version and `["provisional"]`) | P1-3 |
 | `cgolden/estimates/line-allowed` | S1457 (`@allow(estimatedDuration)`: no line) | P1-3 |
@@ -739,25 +744,30 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | `cgolden/estimates/cut-named-size` | S1450 (`size: 10 mm`) | P1-3 |
 | `cgolden/estimates/cut-nominal` | S1451 (`cut(roughChop)`: `1920..3300 s`) | P1-3 |
 | `cgolden/estimates/cut-default` | S1451 (a style without a nominal size and no size: the default 3 mm) | P1-3 |
-| `cgolden/estimates/cut-recut` | S1452 (`cut(dice, 10 mm)` then `cut(roughChop)`: 30 mm) | P1-3 |
+| `cgolden/estimates/cut-recut` | S1452 (`cut(rollCut, 10 mm)` then `cut(biteSize)`: 25 mm) | P1-3 |
 | `cgolden/estimates/cut-through-make` | S1453 (a written size kept through `make`, `split` and a part) | P1-3 |
 | `cgolden/estimates/cut-type-same` | S1454 (`debug ir` shows `cut(rollCut, 3 mm)`) | P1-3 |
 | `cgolden/removed/heating-builtin` | S1446 (`takes heating(x, simmer, 2)`: `SYN018 ["heating()", "until:"]`) | P1-3 |
+| `cgolden/removed/heating-forms` | S1446 (`x |> heating(simmer, 2)`, a call in a recipe and a bare name after `|>`: `SYN018` each) | P2-3 |
 | `cgolden/estimates/builtins-other` | S1447 (`ceil`, `floor`, `min`, `max`, `len`, `volume`, `split` as today) | P1-3 |
 | `rtest/schedule-estimated-note` | S1495 (`ASM010` as a note of its step) | P1-3 |
 | `cgolden/estimates/order-direct` | S1469 (§3 F6 first form: `EST001 ["Cabbage", "Carrot"]`) | P1-4 |
 | `cgolden/estimates/order-leaves` | S1475 (§3 F6 second form: `EST001`) | P1-4 |
 | `cgolden/estimates/order-medium` | S1470 (heated onion, raw carrot: `EST001`; heated carrot, raw onion: none) | P1-4 |
+| `cgolden/estimates/order-soft-medium` | S1470 (heated cabbage, raw onion: `EST001`) | P2-3 |
 | `cgolden/estimates/order-equal` | S1471 (heated carrot, raw potato: none) | P1-4 |
 | `cgolden/estimates/order-no-hardness` | S1472 (heated tofu, raw carrot: none) | P1-4 |
+| `cgolden/estimates/order-no-doneness` | S1472 (heated cabbage, a hard ingredient without `doneness`: none) | P2-3 |
 | `cgolden/estimates/order-no-heat` | S1473 (`mix([cookedCabbage, carrot])`: none) | P1-4 |
 | `cgolden/estimates/order-once` | S1474 (two pairs in one step: one `EST001`, the first pair) | P1-4 |
+| `cgolden/estimates/order-second` | S1474 (heated carrot, heated cabbage, raw potato: `EST001 ["Cabbage", "Potato"]`) | P2-3 |
 | `cgolden/estimates/order-deny` | S1476 (`@deny`: an error; `@allow`: none) | P1-4 |
 | `cgolden/estimates/order-deny-options` | S1476 (`deny: [unevenAddition]`: an error) | P1-4 |
 | `cgolden/estimates/order-deny-flag` | S1476 (`--deny unevenAddition`: an error) | P1-4 |
 | `cgolden/estimates/order-deny-category` | S1477 (`--deny EST`: an error; with `--estimates off`: no `NAM017`) | P1-4 |
 | `cgolden/estimates/order-off` | S1407 (§3 F6 with `--estimates off`: none) | P1-4 |
 | `cgolden/estimates/line-unsourced` | S1456 (only `EST001`: `sources=unsourced`) | P1-4 |
+| `cgolden/estimates/line-sorted` | S1456 (a project's sources used as `zebraNotes`, `appleNotes`: `sources=appleNotes,zebraNotes`) | P2-3 |
 | `cgolden/estimates/liquid-single` | S1479 (water on `FlatPlate`: `TYP014`, on and off) | P1-5 |
 | `cgolden/estimates/liquid-single-order` | S1479 (milk through `smallBowl` with `dryOnly: true`: `TYP014`) | P1-5 |
 | `cgolden/estimates/liquid-soup` | S1480, S1481 (dashi 600 ml and onion on `FlatPlate`: `EST002` warning) | P1-5 |
@@ -768,6 +778,7 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | `cgolden/estimates/liquid-maybe` | S1483 (`L.hi = R.lo`: info) | P1-5 |
 | `cgolden/estimates/liquid-maybe-deny` | S1483 (the same with `@deny(liquidOnDryVessel)`: warning) | P1-5 |
 | `cgolden/estimates/liquid-unknown` | S1484 (§3 F7: no diagnostic) | P1-5 |
+| `cgolden/estimates/liquid-dry` | S1508 (fried onions with oil, and 99 ml of water with 70 g of onion: no diagnostic) | P2-3 |
 | `cgolden/estimates/liquid-assembly` | S1479, S1481 (an assembly with a liquid layer: `EST002`, no `TYP014`) | P1-5 |
 | `cgolden/estimates/liquid-contains` | S1480 (an ingredient with `contains` counts as one leaf) | P1-5 |
 | `cgolden/estimates/liquid-substituted` | S1485 (a plate whose vessel `KIT004` replaces) | P1-5 |
@@ -788,7 +799,7 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1407 | No-effect condition | `cgolden/estimates/order-off`, `cgolden/estimates/liquid-off`, `G-ES-LAYER` | run the order check when off | P1-4 |
 | S1408 | No-effect condition | `cgolden/estimates/expect-off` | check expectations of `EST` codes when off | P1-3 |
 | S1409 | Normal | `cgolden/estimates/schedule-lowered` | lower only `SCH005` | P1-3 |
-| S1410 | No-effect condition | `cgolden/estimates/schedule-kept` | lower every schedule diagnostic | P1-3 |
+| S1410 | No-effect condition | `cgolden/estimates/schedule-kept`, `cgolden/estimates/schedule-per-dish` | lower every schedule diagnostic; lower every dish when one is estimated | P1-3 |
 | S1411 | Data completeness | `cli/es-embedded`, `G-ES-PACKAGE` | leave a file of `estimates/` out of the embedding | P1-1 |
 | S1412 | No-effect condition | `cgolden/estimates/package-visible` | load the package only when on | P1-2 |
 | S1413 | Layer separation | `G-ES-MOVED` | keep `enum Hardness` in `stdlib/prelude.ozen` | P1-1 |
@@ -802,7 +813,7 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1420 | No-effect condition | `cgolden/estimates/extend-other-field` | accept `props` in `extend ingredient` | P1-1 |
 | S1421 | Boundary | `cgolden/estimates/extend-undefined` | accept an unknown target silently | P1-1 |
 | S1422 | Boundary | `cgolden/estimates/extend-twice`, `cgolden/estimates/inline-and-extend` | let the later section win | P1-1 |
-| S1423 | Normal | `cgolden/estimates/extend-override` | keep the package's section | P1-1 |
+| S1423 | Normal | `cgolden/estimates/extend-override`, `cgolden/estimates/extend-replace-whole` | keep the package's section | P1-1 |
 | S1424 | Normal | `cgolden/removed/props-heating`, `cgolden/removed/props-hardness` | accept the fields in `props` silently | P1-1 |
 | S1425 | Data completeness | `G-ES-FIELDS` | keep `heating` in `fields.def` under `ingredient.props` | P1-1 |
 | S1426 | Data completeness | `cgolden/estimates/definitions-section` | leave the sections out of `debug definitions` | P1-1 |
@@ -814,9 +825,9 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1432 | Data completeness | `G-ES-LANG-ITEMS` | read only `stdlib/` in `check-lang-items.py` | P1-1 |
 | S1433 | No-effect condition | `cgolden/estimates/until-timed` | estimate even with a written time | P1-3 |
 | S1434 | Normal | `cgolden/estimates/until-estimated`, `G-ES-ORACLE`, `G-ES-UNTIL-SAME` | use the exponent 1 | P1-3 |
-| S1434 | Boundary | `cgolden/estimates/until-mixture-hull`, `cgolden/estimates/until-stage-value`, `cgolden/estimates/until-uncut` | take the first component instead of the hull; use the formula for `par` | P1-3 |
+| S1434 | Boundary | `cgolden/estimates/until-mixture-hull`, `cgolden/estimates/until-stage-value`, `cgolden/estimates/until-uncut`, `cgolden/estimates/until-stage-first` | take the first component instead of the hull; use the formula for `par`; use the formula before the stage value for `done` | P1-3 |
 | S1434 | Real path (samples) | `cli/es-sample-t2` | skip the estimate inside `make` | P2-1 |
-| S1435 | Boundary | `cgolden/estimates/until-nested` | read the first leaf of a nested mixture | P1-3 |
+| S1435 | Boundary | `cgolden/estimates/until-nested` | keep a nested mixture as one component in `gather` | P1-3 |
 | S1436 | Normal | `cgolden/estimates/until-estimated` | report the range in minutes | P1-3 |
 | S1437 | Boundary | `cgolden/estimates/until-fraction`, `G-ES-ORACLE` | round both ends down | P1-3 |
 | S1438 | No-effect condition | `cgolden/estimates/until-off`, `cli/es-sample-t2` | estimate when off | P1-3 |
@@ -827,7 +838,7 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1443 | No-effect condition | `cgolden/estimates/until-record` | estimate in record mode | P1-3 |
 | S1444 | Fixed premise | `cgolden/estimates/until-target` | drop the target check with the move | P1-3 |
 | S1445 | Persistence | `cgolden/estimates/until-record-origin`, `G-ES-SCHEMA` | keep the origin `definition` | P1-3 |
-| S1446 | Normal | `cgolden/removed/heating-builtin` | keep `heating` in the built-in table | P1-3 |
+| S1446 | Normal | `cgolden/removed/heating-builtin`, `cgolden/removed/heating-forms` | keep `heating` in the built-in table; check only calls | P1-3 |
 | S1447 | Fixed premise | `cgolden/estimates/builtins-other` | remove the table entry after `heating` (`split`) too | P1-3 |
 | S1448 | Normal | `cgolden/estimates/cut-written`, `G-ES-ORACLE` | read `nominalCutSize` first, as today | P1-3 |
 | S1449 | Boundary | `cgolden/estimates/cut-explicit-default` | treat a size equal to the default as not written | P1-3 |
@@ -837,13 +848,13 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1453 | Persistence | `cgolden/estimates/cut-through-make` | lose the flag when a value is made | P1-3 |
 | S1454 | Side effects | `cgolden/estimates/cut-type-same` | show the nominal size in the type | P1-3 |
 | S1455 | Normal | `cgolden/estimates/until-estimated`, `cli/es-line-build` | print the line only in `check` | P1-3 |
-| S1456 | Normal | `cgolden/estimates/json-on`, `cgolden/estimates/line-unsourced` | list the sources of `std` densities | P1-4 |
+| S1456 | Normal | `cgolden/estimates/json-on`, `cgolden/estimates/line-unsourced`, `cgolden/estimates/line-sorted` | list the sources of `std` densities; leave the names unsorted | P1-4 |
 | S1457 | No-effect condition | `cgolden/estimates/json-unused`, `cgolden/estimates/until-off`, `cgolden/estimates/line-allowed` | print the line always | P1-3 |
-| S1458 | Normal | `cgolden/estimates/json-on`, `cgolden/estimates/json-off`, `G-ES-SCHEMA` | omit the field when off | P1-2 |
+| S1458 | Normal | `cgolden/estimates/json-on`, `cgolden/estimates/json-off`, `cgolden/estimates/json-syntax-error`, `G-ES-SCHEMA` | omit the field when off; read the version only without syntax errors | P1-2 |
 | S1459 | Data completeness | `G-ES-SCHEMA` | keep `const: 2` | P1-2 |
 | S1460 | Output format | `cgolden/estimates/sarif` | write the object only into JSON | P1-2 |
 | S1461 | Normal | `cli/es-flag-values` | default to off | P1-2 |
-| S1462 | Real path | `cli/es-flag-commands` | honour the flag only in `check` | P1-2 |
+| S1462 | Real path | `cli/es-flag-commands` | honour the flag only in `check`; ignore it in `debug` | P1-2 |
 | S1463 | Time and order | `cgolden/estimates/options-off`, `cgolden/estimates/options-flag-wins` | let the field win over the flag | P1-2 |
 | S1464 | Data completeness | `cgolden/estimates/options-field-type` | type the field as a string | P1-2 |
 | S1465 | Boundary | `cli/es-flag-values` | accept any value as on | P1-2 |
@@ -851,11 +862,11 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1467 | Docs match | `cli/es-usage`, `G-DOCS-EXAMPLES` | leave the flag out of the usage text | P1-2 |
 | S1468 | Real path (tools) | `G-ES-TOOLS` | leave `--estimates` out of `VALUED` | P1-2 |
 | S1469 | Normal | `cgolden/estimates/order-direct` | swap the arguments | P1-4 |
-| S1470 | Boundary | `cgolden/estimates/order-medium` | compare only `soft` and `hard` | P1-4 |
+| S1470 | Boundary | `cgolden/estimates/order-medium`, `cgolden/estimates/order-soft-medium` | compare only `soft` and `hard`; report only a raw `hard` leaf | P1-4 |
 | S1471 | Boundary | `cgolden/estimates/order-equal` | compare with `<=` | P1-4 |
-| S1472 | No-effect condition | `cgolden/estimates/order-no-hardness` | treat a missing hardness as `soft` | P1-4 |
+| S1472 | No-effect condition | `cgolden/estimates/order-no-hardness`, `cgolden/estimates/order-no-doneness` | treat a missing hardness as `soft`; compare a leaf without `doneness` | P1-4 |
 | S1473 | No-effect condition | `cgolden/estimates/order-no-heat` | check every combining step | P1-4 |
-| S1474 | Boundary | `cgolden/estimates/order-once` | report every pair; report the last pair | P1-4 |
+| S1474 | Boundary | `cgolden/estimates/order-once`, `cgolden/estimates/order-second` | report every pair; report the last pair; look only at the first heated leaf | P1-4 |
 | S1475 | Real path | `cgolden/estimates/order-leaves` | compare only the values passed | P1-4 |
 | S1476 | Normal | `cgolden/estimates/order-deny`, `cgolden/estimates/order-deny-options`, `cgolden/estimates/order-deny-flag` | make the severity of `EST` codes fixed | P1-4 |
 | S1477 | Boundary | `cgolden/estimates/order-deny-category` | leave `EST` out of the known categories when off | P1-4 |
@@ -868,8 +879,9 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1482 | Real path | `cgolden/estimates/liquid-order` | ignore `dryOnly` | P1-5 |
 | S1483 | Boundary | `cgolden/estimates/liquid-maybe`, `cgolden/estimates/liquid-maybe-deny` | report "may" as a warning; keep it an info under `deny` | P1-5 |
 | S1484 | No-effect condition | `cgolden/estimates/liquid-unknown` | take an unknown volume as 0 | P1-5 |
-| S1485 | Real path | `cgolden/estimates/liquid-substituted` | check the vessel written instead of the one put in place | P1-5 |
-| S1486 | Real path (samples) | `G-ES-SAMPLES` | let a sample plate misoSoup on a flat plate | P2-1 |
+| S1508 | No-effect condition | `cgolden/estimates/liquid-dry` | report a composite with any `Liquid` leaf | P2-3 |
+| S1485 | Real path | `cgolden/estimates/liquid-substituted` | check only the vessel written first | P1-5 |
+| S1486 | Real path (samples) | `G-ES-SAMPLES` | let a sample plate a mixture of known volumes on a flat plate | P2-1 |
 | S1487 | Data completeness | `G-ES-DIAG` | append the lines in another order | P1-5 |
 | S1488 | Data completeness | `G-ES-DIAG` (`G-CORE-DIAG-REGISTRY`) | leave `EST` out of the categories | P1-4 |
 | S1489 | Data completeness | `G-ES-DIAG` | leave one golden expecting `SCH004` | P1-4 |
@@ -881,8 +893,8 @@ New goldens live in `tests/golden/estimates/`, except the three that expect `SYN
 | S1495 | Real path (renderers) | `rtest/schedule-estimated-note` | leave `ASM010` out of `NOTE_DIAGS` | P1-3 |
 | S1496 | Docs match | `G-ES-REND` (`G-REND-PHRASES-RENDER`) | leave `diag-estimated-duration` out of `ja.ftl` | P1-3 |
 | S1497 | Platform path | `G-ES-API` | read the flag only in the CLI, not in the options text | P1-2 |
-| S1498 | Platform path | `G-ES-API` | leave `options-off` out of `bindings/inputs.txt` | P1-2 |
-| S1499 | Docs match | `G-ES-DOCS` | leave `EST002` out of the reference | P2-2 |
+| S1498 | Platform path | `G-ES-API`, `G-PLAT-LINUX` (the bridges run the inputs) | leave `options-off` out of `bindings/inputs.txt` | P1-2 |
+| S1499 | Docs match | `G-ES-DOCS`, `G-DOCS-EXAMPLES` (the examples of the reference run) | leave `EST002` out of the reference | P2-2 |
 | S1500 | Docs match | `G-ES-DOCS`, `G-DOCS-EXAMPLES` (the examples run) | keep the Taro example's `props.heating` | P2-2 |
 | S1501 | Docs match | `G-ES-DOCS` | leave `heating()` out of "Removed syntax" | P2-2 |
 | S1502 | Docs match | `G-ES-DOCS` | leave `TYP022` in `docs/concept.md` §4.4 | P2-2 |
@@ -975,7 +987,7 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
 
 - Whether the Japanese messages of `ASM010`, `EST001` and `EST002` read naturally to a cook (their arguments and their rendering are checked by S1491 and S1496) — Reason a command cannot decide: whether wording is natural is a judgment of a reader.
 - Whether the volume rule of D209 matches what a cook calls a soup for dishes that the goldens of S1481–S1484 do not cover — Reason a command cannot decide: the rule is a model; a command checks that it is applied, not that it is right about food that no test states.
-- Each push — Reason a command cannot decide: a push publishes, which the user decides each time (D200).
+- Each push — Reason a command cannot decide: a push publishes, which the user decides (D200). On 2026-12-05 the user allowed the pushes of this work without asking each time.
 
 ---
 
@@ -1214,7 +1226,7 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
 
 - **R1. Turning the estimates off changes more than their output**: `G-ES-LAYER` runs every golden and sample both ways and compares the outputs and the IR; its self-test feeds it a pair that differs in a language diagnostic.
 - **R2. The moved model gives other numbers**: `G-ES-ORACLE` recomputes the estimates from the text of the package with its own arithmetic, and `G-ES-UNTIL-SAME` compares them with the records of `es-start`.
-- **R3. A soup on a flat plate becomes a warning until `dish` exists** (D197, D209): the reference says so; the fourth plan of the review makes it an error again when the author declares the dish liquid.
+- **R3. A soup on a flat plate becomes a warning until `dish` exists** (D197, D209): the reference says so; the fourth plan of the review makes it an error again when the author declares the dish liquid. A soup whose volume cannot be computed gets nothing (S1484): the miso soup of `samples/T2` has tofu, wakame and miso, which have no `density`.
 - **R4. Authors lose `heating()` and `props.heating`**: `SYN018` names the replacement, and the reference's section of removed syntax lists them (S1501).
 - **R5. Other work lands inside the range of this plan**: P0-2 starts on a clean tree; `G-ES-SCOPE` fails on any changed file outside `scripts/es-scope.txt`, and the user is asked before the list grows.
 - **R6. Embedding a second package breaks a platform build**: the core's CMake builds every platform; `G-PLAT-CI` reads the CI run after the push at the gate.
