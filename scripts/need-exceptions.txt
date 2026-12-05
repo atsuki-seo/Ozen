@@ -8,3 +8,4 @@ G-REPO-SELFTESTS	java	scripts/test-check-tools.sh gives check-tools.sh a toolcha
 G-REPO-SELFTESTS	google-chrome	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
 G-REPO-SELFTESTS	xcodebuild	scripts/test-check-tools.sh gives check-tools.sh a toolchain file of gcc and python3 only
 G-CORE-C23-SUBSET	emcc	scripts/check-c23-subset.sh adds the emcc toolchain only when emcc is present
+G-REPO-WORKFLOWS	gh	the goal looks in release.yml for the step that runs gh release create; it never runs gh

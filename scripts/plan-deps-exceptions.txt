@@ -11,3 +11,4 @@ scripts/test-check-gates.sh	plan-path-in-selftest	the finding that this case exp
 scripts/test-check-gates.sh	| plans/ |	a text exception of the fixture repository
 scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
 scripts/test-check-gates.sh	gr-start..HEAD	a tag variable of the fixture repository
+scripts/goals.sh	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which the goal checks; it reads no plan

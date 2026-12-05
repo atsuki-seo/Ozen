@@ -200,14 +200,52 @@ goal_G_REPO_WORKFLOWS() {
   want_eq "agents: path filters" 0 "$(grep -cE 'paths(-ignore)?:' $a 2>/dev/null)"
   want_eq "agents: full history" 1 "$(grep -c 'fetch-depth: 0' $a 2>/dev/null)"
   want_eq "agents: noreply step" 1 "$(grep -c 'goals.sh G-REPO-NOREPLY' $a 2>/dev/null)"
-  want_eq "agents: generate check step" 1 "$(grep -c 'rulesync.sh generate --check' $a 2>/dev/null)"
-  want_eq "ci: lint step" 1 "$(grep -c 'goals.sh --lint' $c 2>/dev/null)"
-  want_eq "ci: tag triggers" "'*-end' 'v*'" "$(sed -nE "s/^    tags: \[(.*)\]$/\1/p" $c | tr -d ',')"
-  want_eq "release: tag trigger" 1 "$(grep -cE "tags: *\[ *'?v\*'? *\]" $f 2>/dev/null)"
-  want_eq "release: other triggers" 0 "$(grep -cE '^\s*(branches|pull_request|workflow_dispatch|schedule):' $f 2>/dev/null)"
+  want_eq "agents: lint, job and schedule steps" 3 "$(grep -cE 'goals\.sh --lint$|goals\.sh --job agents$|check-schedule-age\.sh$' $a 2>/dev/null)"
+  want_eq "agents: push range" 1 "$(grep -cF 'OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}' $a 2>/dev/null)"
+  want_eq "agents: generate check step" 0 "$(grep -c 'generate --check' $a 2>/dev/null)"
+  want_eq "ci: lint step" 0 "$(grep -c 'goals.sh --lint' $c 2>/dev/null)"
+  out=$(python3 -B - $c $f 2>&1 <<'PY'
+import sys, yaml
+bad = []
+def want(ok, what):
+    if not ok:
+        bad.append(what)
+def steps(jobs, j):
+    return [yaml.safe_dump(st) for st in (jobs.get(j) or {}).get("steps") or []]
+d = yaml.safe_load(open(sys.argv[1]))
+on = d.get("on", d.get(True)) or {}
+push = on.get("push") or {}
+want(set(on) == {"push", "schedule", "workflow_dispatch"}, "ci: triggers")
+want(push.get("branches") == ["main"] and push.get("tags") == ["v*"], "ci: push to main and v* tags")
+want(push.get("paths-ignore") == ["plans/**"], "ci: paths-ignore")
+want(on.get("schedule") == [{"cron": "17 3 * * 1"}], "ci: schedule")
+want((d.get("concurrency") or {}).get("group") == "ci-${{ github.ref }}-${{ github.event_name }}", "ci: concurrency group")
+want((d.get("permissions") or {}).get("actions") == "read", "ci: actions: read")
+jobs = d.get("jobs") or {}
+want(any("digest-linux" in s for s in steps(jobs, "linux")), "linux: digest-linux")
+chk = "".join(steps(jobs, "checks"))
+want(all(w in chk for w in ("fetch-depth: 0", "core-gcc-release", "core-clang-release", "goals.sh --job checks")), "checks: history, builds and goals")
+want((jobs.get("fuzz") or {}).get("timeout-minutes") == 90, "fuzz: timeout-minutes 90")
+want(set((jobs.get("platforms") or {}).get("needs") or []) == {"linux", "ios", "android"}, "platforms: needs")
+want(set((jobs.get("tools") or {}).get("needs") or []) == set(jobs) - {"tools"}, "tools: needs every other job")
+want((jobs.get("tools") or {}).get("if") == "${{ !cancelled() }}", "tools: if")
+for j in ("platforms", "tools"):
+    want("OZEN_ARTIFACTS" in ((jobs.get(j) or {}).get("env") or {}), j + ": OZEN_ARTIFACTS")
+want("emulator.log" not in "".join(steps(jobs, "android")).replace("out/emulator.log", ""), "android: emulator log under out/")
+r = yaml.safe_load(open(sys.argv[2]))
+want(r.get("on", r.get(True)) == {"push": {"tags": ["v*"]}}, "release: only v* tags")
+pub = steps(r.get("jobs") or {}, "publish")
+made = [i for i, s in enumerate(pub) if "gh release create" in s]
+ran = [i for i, s in enumerate(pub) if "goals.sh --job publish" in s]
+want(len(made) == 1 and len(ran) == 1 and made[0] < ran[0], "release: --job publish after the release")
+want(any("goals-publish" in s for s in pub[ran[0]:] if ran), "release: goals-publish")
+print("\n".join(bad))
+PY
+)
+  want_eq "ci and release shape" "" "$out"
   out=$(scripts/check-release-tag.sh --workflow-first-step $f 2>&1)
   want_re "release: first steps" '^ok [A-Za-z0-9_-]+$' "$out"
-  want_eq "release: contents: write" 1 "$(grep -cE '^\s*contents: write' $f 2>/dev/null)"
+  want_eq "release: contents: write" 1 "$(grep -cE '^  contents: write' $f 2>/dev/null)"
   want_eq "release: other secrets" 0 "$(grep -oiE "secrets(\.[a-z0-9_]+|\[[^]]*\])" $f 2>/dev/null | grep -vc '^secrets\.GITHUB_TOKEN$')"
   want_eq "release: publish waits for every build" "[linux, macos, wasm]" "$(sed -nE 's/^    needs: (.*)$/\1/p' $f 2>/dev/null)"
 }
