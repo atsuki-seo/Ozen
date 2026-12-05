@@ -4,7 +4,9 @@
 set -euo pipefail
 
 dir=${1:?usage: $0 STDLIB_DIR}
-(cd "$dir" && find . -name '*.ozen' | sed 's#^\./##' | LC_ALL=C sort) | while IFS= read -r f; do
+files=$(cd "$dir" && find . -name '*.ozen' | sed 's#^\./##' | LC_ALL=C sort)
+[ -n "$files" ] || { echo "concat-std: no .ozen file in $dir" >&2; exit 1; }
+while IFS= read -r f; do
   printf '// file: %s\n' "$f"
   cat "$dir/$f"
-done
+done <<< "$files"
