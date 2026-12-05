@@ -34,4 +34,6 @@ while IFS= read -r f; do
     esac
   done < <(cd "$(dirname "$f")" && "$ozen" debug schedule --format json "${args[@]}" "$(basename "$f")" 2>/dev/null)
 done < <(find "$dir" -name '*.ozen' | LC_ALL=C sort)
+[ "$count" -gt 0 ] || echo "no schedules in $dir" >&2
 echo "collect-schedules: $count schedules"
+[ "$count" -gt 0 ]
