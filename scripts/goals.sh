@@ -35,10 +35,8 @@ cd "$root" || exit 2
 R=plan-start..HEAD
 CCFGS="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release"
 PLAN=plans/ozen-roadmap.md
-RF=refresh-start..HEAD
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
 OZ=build/core-gcc-release/ozen
-MIX=mixture-start..mixture-end
 DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 RD_RENDER='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
 GR=gr-start..HEAD
@@ -357,8 +355,8 @@ goal_G_REPO_TEST_NAMES() {
 }
 
 goal_G_REPO_SEPARATION() {
-  want_re "separation" '^separation: [1-9][0-9]* commits, 0 mixed$' \
-    "$(scripts/check-commit-separation.sh "$RF" '^tests/golden/.*\.out$' '^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/' "$MIX" 2>&1 | tail -n 1)"
+  want_re "separation" '^separation: (staged: [1-9][0-9]* files|[1-9][0-9]* commits), [0-9]+ with expectations, 0 mixed$' \
+    "$(scripts/check-commit-separation.sh --rules scripts/separation-rules.txt 2>&1 | tail -n 1)"
 }
 
 goal_G_REPO_RULESYNC() {
@@ -565,11 +563,6 @@ goal_G_VOCAB_FCT() {
 goal_G_VOCAB_FCT_STABLE() {
   want_ok "fct extract" python3 -B tools/fct/extract.py --xlsx "$(fct_source)"
   want_eq "fct output unchanged" "" "$(git status --porcelain -- data/mext-fct-2023)"
-}
-
-goal_G_VOCAB_EXPECT_INDEPENDENT() {
-  want_re "separation" '^separation: [1-9][0-9]* commits, 0 mixed$' \
-    "$(scripts/check-commit-separation.sh "$R" '^spec/(fixtures|samples)/' '^tools/vocabcheck/' 2>&1 | tail -n 1)"
 }
 
 nofloat() {

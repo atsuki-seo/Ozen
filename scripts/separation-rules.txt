@@ -1,0 +1,3 @@
+# EXPECT-RE<TAB>IMPL-RE: a change that adds or edits a file of the first side must not touch a file of the second.
+^tests/golden/.*\.out$	^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/
+^spec/(fixtures|samples)/	^tools/vocabcheck/
