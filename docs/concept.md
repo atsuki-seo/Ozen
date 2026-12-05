@@ -895,7 +895,7 @@ Recommended layout (a convention; the language does not enforce it):
 ```
 myKitchen/
   pantry/      fish.ozen
-  recipes/     curry.ozen、tonkatsu.ozen、cookedRice.ozen
+  recipes/     curry.ozen, tonkatsu.ozen, cookedRice.ozen
   menus/       katsuCurryNight.ozen
   kitchens/    myHome.ozen
   phrases/     ja.ftl
@@ -1071,16 +1071,16 @@ The forms of action definitions changed too: a food parameter with a one-letter 
 ## 5. Compile pipeline
 
 ```
-DSL テキスト
- → AST                     構文のみ。編集の正本
- → import 解決
- → 展開・評価              if / repeat / steps を実行し、純粋な手順の列にする
- → 型検査（展開後）         次元・状態・線形（量と資源）
- → IR                      動作 DAG + 資源要求 + 状態遷移（SSA、平らな構造体配列）
- → スケジュール             資源制約つき。波と出す時刻（--serve-at）に従って解く
- ┌──────────────────────────────── ここまでがコア ────────────────────────────────┐
- → ビュー / レンダラー       HTML・ガント図・買い物リスト・テキスト IR ダンプ・JSON
- → （外部連携）ロボット向け   CBOR / FlatBuffers / 機種別コード（コア外のプラグイン）
+DSL text
+ → AST                     syntax only; the source of truth for editing
+ → import resolution
+ → expansion, evaluation   runs if / repeat / steps into a plain sequence of steps
+ → type check (expanded)   dimensions, states, linearity (amounts and resources)
+ → IR                      action DAG + resource needs + state transitions (SSA, flat struct arrays)
+ → schedule                with resource constraints; solved by the waves and the serving time (--serve-at)
+ ┌──────────────────────────────── the core ends here ────────────────────────────────┐
+ → views / renderers       HTML, Gantt chart, shopping list, text IR dump, JSON
+ → (external) for robots   CBOR / FlatBuffers / per-model code (plugins outside the core)
 ```
 
 The definitions are checked in a stage of their own, after `import` and before any dish is evaluated: every definition of each module of the entry's package, whatever the entry is (§4.3). With an entry, the dishes evaluated are the entry and the recipes it reaches through `make`; without one, every recipe and menu of the target. The text, JSON and SARIF outputs of the same command hold the same diagnostics, and `ozen bundle` reports what `ozen check` of the same entry reports.
@@ -1168,9 +1168,9 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # several at once
 
   ```
   out/
-    menus/katsuCurryNight/   schedule.json, ir.txt, diagnostics.json（--format sarif で SARIF も）
+    menus/katsuCurryNight/   schedule.json, ir.txt, diagnostics.json (and SARIF with --format sarif)
     recipes/curry/             ...
-    index.json                 全入口の一覧と結果（レンダラーが使う）
+    index.json                 every entry and its result (read by the renderers)
   ```
 
 **How responsibilities are split**
