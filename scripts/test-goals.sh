@@ -489,6 +489,39 @@ r=$(new_repo); vocab_check "$r" 3 1 3 2
 env_expect vocab-check-skip-more "$r" G-VOCAB-CHECK "goal G-VOCAB-CHECK: FAIL (1 of 9 checks)" 1 "" PYTHONPATH="$stubs"
 rm -rf "$stubs"
 
+separate() {
+  local r=$1
+  mkdir -p "$r/core/src" "$r/cli/src" "$r/stdlib" "$r/scripts"
+  printf 'int x;\n' > "$r/core/src/sema.c"
+  printf 'static void heating(void);\nint hardness;\n' > "$r/core/src/estimate.c"
+  printf 'int y;\n  heating(k, c);\n' > "$r/core/src/defcheck.c"
+  printf 'int main(void) { return 0; }\n' > "$r/cli/src/main.c"
+  printf 'ingredient Rice : Grain {}\n' > "$r/stdlib/a.ozen"
+  printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/defcheck.c\theating(k, c);\tB\tthe check of the section moves\n' \
+    > "$r/scripts/estimates-separate-exceptions.txt"
+}
+
+r=$(new_repo); separate "$r"
+env_expect separate-pass "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: pass (2 checks)" 0 "" X=1
+
+r=$(new_repo); separate "$r"; printf 'int nominalCutSize;\n' >> "$r/cli/src/main.c"
+env_expect separate-cli-match "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); separate "$r"; printf 'core/src/parse.c\theating\tC\tgone\n' >> "$r/scripts/estimates-separate-exceptions.txt"
+env_expect separate-stale "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); separate "$r"; printf '  heating(k, c);\n' >> "$r/core/src/defcheck.c"
+env_expect separate-duplicated "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); separate "$r"; sed -i 's/\tB\t/\tA\t/' "$r/scripts/estimates-separate-exceptions.txt"
+env_expect separate-no-plan "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); separate "$r"; printf 'core/src/sema.c\tint x;\tB\n' >> "$r/scripts/estimates-separate-exceptions.txt"
+env_expect separate-three-fields "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
+r=$(new_repo); separate "$r"; printf 'enum Hardness { soft, hard }\n' >> "$r/stdlib/a.ozen"
+env_expect separate-stdlib "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
+
 english() {
   mkdir -p "$1/scripts"
   printf '#!/bin/sh\n[ $# -eq 0 ] || exit 2\necho "english: %s"\n' "$2" > "$1/scripts/check-english.sh"
