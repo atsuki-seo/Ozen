@@ -11,10 +11,12 @@ failed=0
 
 expect() {
   local name=$1 want=$2 want_status=$3 got status
+  shift 3
+  [ $# -gt 0 ] || set -- tests README.md
   cases=$((cases + 1))
   set +e
   got=$(cd "$work" && python3 -B "$here/check-test-names.py" --empty-parens --exceptions exceptions.txt \
-    tests README.md 2>/dev/null | tail -n 1)
+    "$@" 2>/dev/null | tail -n 1)
   status=$?
   set -e
   if [ "$got" != "$want" ] || [ "$status" -ne "$want_status" ]; then
@@ -67,6 +69,9 @@ expect invalid-utf8 "empty-parens: 6 sources, 1 found, 0 unlisted exceptions" 1
 reset
 rm "$work/README.md"
 expect missing-path "" 2
+reset
+mkdir -p "$work/empty"
+expect empty-input "empty-parens: 0 sources, 0 found, 0 unlisted exceptions" 1 empty
 
 expect_names() {
   local name=$1 want=$2 want_status=$3 got status
@@ -96,6 +101,9 @@ expect_names shell-heredoc "names: 5 declarations, 3 bindings, 1 one-letter, 0 u
 reset
 printf 'tests/golden/soup.ozen\n' >> "$work/exceptions.txt"
 expect_names names-exception-without-reason "names: 5 declarations, 3 bindings, 0 one-letter, 1 unlisted exceptions" 1
+reset
+rm -rf "$work/tests"/*
+expect_names empty-input-names "names: 0 declarations, 0 bindings, 0 one-letter, 0 unlisted exceptions" 1
 
 expect_pipe() {
   local name=$1 want=$2 want_status=$3 got status
@@ -111,6 +119,8 @@ expect_pipe() {
 }
 
 reset
+mkdir -p "$work/samples"
+expect_pipe empty-input-samples "samples-pipe: 0 samples, 0 without pipe, 0 unlisted exceptions" 1
 mkdir -p "$work/samples/piped" "$work/samples/plain"
 printf 'recipe gohan {\n  let cooked = rice |> wash |> cookRice\n}\n' > "$work/samples/piped/gohan.ozen"
 printf 'package demo {\n}\n' > "$work/samples/piped/package.ozen"
