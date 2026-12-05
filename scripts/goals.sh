@@ -1102,7 +1102,7 @@ goal_G_GR_WORKFLOWS() {
 goal_G_GR_VOCAB() {
   want_eq "G-VOCAB-* goals" 2 "$(all_ids | grep -c '^G-VOCAB-')"
   want_eq "G-VOCAB-FROZEN" "G-VOCAB-FROZEN pass" "$(scripts/goals.sh --summary G-VOCAB-FROZEN 2>&1)"
-  want_eq "workbook readers" 0 "$(grep -cE 'fct_source|mext-fct-2023/source' scripts/goals.sh)"
+  want_eq "workbook readers" 0 "$(grep -cE 'fct[_]source|mext-fct-2023/[s]ource' scripts/goals.sh)"
   want_eq "lists-copy checker gone" 1 "$(test -e scripts/check-lists-copy.py || test -e scripts/test-check-lists-copy.sh; echo $?)"
   want_eq "manifest folders" "" \
     "$(diff <(tail -n +2 scripts/vocab-frozen.txt 2>/dev/null | cut -f2 | cut -d/ -f1-2 | LC_ALL=C sort -u) \
