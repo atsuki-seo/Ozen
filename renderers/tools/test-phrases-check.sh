@@ -24,9 +24,9 @@ full() {
 cases=0
 failed=0
 expect() {
-  local name=$1 want=$2 status=$3 dir=$4 got st
+  local name=$1 want=$2 status=$3 dir=$4 defs=${5:-$work/defs.json} got st
   cases=$((cases + 1))
-  got=$(node "$here/phrases-check.mjs" "$work/defs.json" "$dir" 2>/dev/null)
+  got=$(node "$here/phrases-check.mjs" "$defs" "$dir" 2>/dev/null)
   st=$?
   if [ "$got" != "$want" ] || [ "$st" -ne "$status" ]; then
     echo "FAIL $name: got '$got' ($st)" >&2
@@ -42,6 +42,8 @@ full "$work/unknown"
 sed -i 's/^action-cook-rice = .*/action-cook-rice = { $x }を{ $time }炊く/' "$work/unknown/ja.ftl"
 expect unknown-arg "phrases: 7 keys, 0 missing in ja, 0 missing in en, 1 unknown args" 1 "$work/unknown"
 expect no-files "phrases: 7 keys, 7 missing in ja, 7 missing in en, 0 unknown args" 1 "$work/none"
+echo '{"definitions": [], "diagnostics": []}' > "$work/empty.json"
+expect empty-input "phrases: 0 keys, 0 missing in ja, 0 missing in en, 0 unknown args" 1 "$work/ok" "$work/empty.json"
 cases=$((cases + 1))
 node "$here/phrases-check.mjs" >/dev/null 2>&1
 [ $? -eq 2 ] || { echo "FAIL usage" >&2; failed=$((failed + 1)); }
