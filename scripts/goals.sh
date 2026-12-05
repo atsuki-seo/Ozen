@@ -943,13 +943,15 @@ goal_G_SAMPLE_CHECK() {
 }
 
 goal_G_REND_TESTS() {
-  need node ctest nm || return
-  local out pass_n rtest
-  out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (pass|fail)')
-  want_eq "renderer failures" "# fail 0" "$(grep '^# fail' <<< "$out")"
-  pass_n=$(sed -nE 's/^# pass ([0-9]+)$/\1/p' <<< "$out")
-  rtest=$(scripts/check-plan-tests.sh $PLAN 2>/dev/null | sed -nE 's/.* rtest=([0-9]+).*/\1/p')
-  if [[ $pass_n =~ ^[0-9]+$ ]] && [ "$pass_n" -ge "${rtest:-0}" ]; then pass "renderer pass >= rtest: $pass_n"; else fail "renderer pass '$pass_n' < rtest '$rtest'"; fi
+  need node || return
+  local out calls
+  calls=$(cat renderers/test/*.test.mjs 2>/dev/null | grep -oE '(^|[^.[:alnum:]_])test\(' | wc -l)
+  want_ge1 "test( calls" "$calls"
+  out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (tests|fail|skipped|todo) ')
+  want_eq "renderer tests" "# tests $calls" "$(grep '^# tests ' <<< "$out")"
+  want_eq "renderer failures" "# fail 0" "$(grep '^# fail ' <<< "$out")"
+  want_eq "renderer skips" "# skipped 0" "$(grep '^# skipped ' <<< "$out")"
+  want_eq "renderer todos" "# todo 0" "$(grep '^# todo ' <<< "$out")"
 }
 
 goal_G_REND_SELFCONTAINED() {
