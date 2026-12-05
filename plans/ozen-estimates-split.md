@@ -1220,6 +1220,45 @@ Each task of Phase 1 rewrites the existing goldens and tests that its change mak
   - Mutation check: `G-ES-DOCS` — S1502, `docs/concept.md` §4.4 left saying `TYP022 untilTime`: the check `retired codes in the documents` failed (1). Restored: pass
   - Mutation check: `G-ES-DOCS` (`G-DOCS-STRUCTURE`) — S1506, `estimates.md` left out of the fixed list: `G-DOCS-STRUCTURE`'s `reference names` and `G-ES-DOCS`'s `documentation goals` failed. Restored: pass
 
+- P2-3 (2026-12-05): commits `45022d7` to `4caca6e`.
+  - §9 against the S items: the facts of P0-2 to P2-2 that the S items did not state are written into S1422, S1428, S1432, S1443, S1453, S1456, S1470, S1474, S1495, F5 and R3 (`4caca6e`). §8 again: the Japanese wording and the volume rule against a cook's idea of a soup stay checks of a reader; the line of the pushes says that the user allowed them without asking each time.
+  - Taken:
+    - Tests added (`45022d7`, `b97f0ea`): `estimates/schedule-per-dish` (S1409, S1410: the schedule of a dish is lowered only when that dish has an estimated step), `liquid-dry` (the new S1508: every value of `L` below every value of `R`), `order-soft-medium` (S1470: `soft` before `medium`), `order-second` (S1474: a heated leaf without a harder raw leaf is passed over), `order-no-doneness` (S1472: a leaf without `doneness`), `line-sorted` (S1456: the names sorted), `extend-replace-whole` (S1423: a project's section replaces the package's whole), `until-stage-first` (S1434: the stage value before the formula), `json-syntax-error` (S1458: the field after a syntax error), `removed/heating-forms` (S1446: a call after `|>`, a call in a recipe and a bare name after `|>`), and an inline section in `definitions-section` (S1426). Each of them passed when added; their line is in `scripts/red-first-exceptions.txt` (`9952e50`).
+    - `cli/es-flag-commands` runs `debug ir`, `schedule`, `steps`, `requires` and `record` on a dish with `until:` and wants `ASM010` on and `SCH012` off (`8010cd1`); before, it compared the outputs of a dish without an estimate, which a flag ignored by `debug` passes too.
+    - `G-ES-SAMPLES` runs every sample run and counts the lines of `EST002` (`52634c6`, §5.1 and §5); before, it read only the text of the expectations, and the mutation of P2-1 failed by `KIT003`, not by `EST002`.
+    - S1435 says what the code does: a mixture inside the input counts through its leaves, since the input is flattened before the estimate; its way to break it is now to keep the mixture as one component.
+    - S1446 no longer says that the duration around a call of `heating` is unknown: nothing is evaluated after the syntax error. S1453 no longer names `choose`: a `Choice` cannot be the input of a step (`TYP015`). S1485 says what `liquid-substituted` checks: each vessel written with `or`, so the one that `KIT004` puts in place.
+    - S1498 names `G-PLAT-LINUX`, whose bridges run `bindings/inputs.txt`. The platform jobs that R6 names (`wasm`, `ios`, `android`, `fuzz`, `gate`) run only by hand or on a tag, so P2-4 starts them with `gh workflow run ci.yml` and reads `G-PLAT-CI`.
+    - The examples of `reference/estimates.md` run in `G-DOCS-EXAMPLES` (`d87147b`): the Taro data is checked and the onion of the model of `until:` gives `480..900 s`.
+  - Not taken, each reported to the user, because each needs a decision of the design that the plan does not make:
+    - `@expect` with a category that holds both codes of the estimates and codes of the language, such as `@expect(ASM)` where no `ASM` code is reported: with the estimates off, `levels.c` drops its `NAM018 expectUnfulfilled` because the category holds `ASM010`, so the output with the estimates off lacks a diagnostic of the language that the output with them on has (S1403, S1408). Dropping it only when every code of the selector belongs to the estimates turns the difference around for a step whose only match is `ASM010`; either way one case differs.
+    - A level given to `SCH012`, the code that stands for `ASM010` with the estimates off: `--deny durationUnknown` gives an error only with the estimates off, and `@expect(durationUnknown)` gives `NAM018` only with them on, so the number of errors or the diagnostics differ (S1403, S1405). The layer checker leaves out the levels given to the codes of the estimates (P1-2), but not those given to `SCH012`.
+    - The bundle header's `estimates:` version is read as a requirement: a header that names a newer or an incompatible version of the estimates is `PKG006 requiresNewer` or `PKG007 requiresIncompatible`, with the estimates on or off, so a version of the estimates can decide an error (D193, D194, D206).
+    - A raw hard ingredient mixed with a heated soft one in a step that does not heat (`mix`), then heated as one value (`simmer(mixed, 10 min)`), gets no `EST001`: the first step does not heat and the second combines nothing (D208, S1473).
+  - Not taken for a reason of their own: comparing the text of each schedule in the layer checker, since `schedule-per-dish`, `until-off` and `cli/es-sample-t2` check the schedules on and off and the checker's comparison of errors stays (S1403); a test of the 64 leaves of S1474, which no dish reaches; and a list of the plates that the volume rule decides, since `G-ES-SAMPLES` now shows that no sample run gets `EST002` and R3 names the soup that it cannot decide.
+  - The JSON field `sources` lists the sources used also when every diagnostic of the estimates is allowed; the text line is left out then (S1455). This matches `reference/estimates.md` (`sources` is empty only when nothing was used), so it is kept.
+  - Goal changed: `G-ES-SAMPLES` (above). Standing goals changed:
+
+    | goal | change | commit | reason |
+    | --- | --- | --- | --- |
+    | `G-DOCS-EXAMPLES` | runs the examples of `reference/estimates.md` (`readme: 2 examples, 0 mismatches`) | `d87147b` | S1499 |
+
+  - Goals: `G-ES-COVERAGE`, `G-ES-PLAN-TESTS` (`mutations: 113 rows, 113 recorded`), `G-ES-AUDIT`, `G-ES-GOLDEN` (the goldens of `tests/golden/estimates`: 86 passed), `G-ES-SAMPLES` (`26 runs, 0 EST002`), `G-ES-DOCS`, `G-DOCS-EXAMPLES` and the lint goals pass.
+  - Mutation check: `cgolden/estimates/liquid-dry` — S1508, a composite with any `Liquid` leaf reported (`L.hi < R.lo` not checked): the golden failed (`info EST002` for `fried` and for `soup`). Restored: pass
+  - Audit mutation: `cgolden/estimates/order-soft-medium` — S1470, only a raw `hard` leaf reported: the golden failed (no `EST001`); `order-medium` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/line-sorted` — S1456, the names left in the order they were used: the golden failed (`sources=zebraNotes,appleNotes`); `line-unsourced` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/schedule-per-dish` — S1410, every dish lowered when one has an estimated step: the golden failed (`info SCH010` for `soupB`); `schedule-kept` and `schedule-lowered` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/order-second` — S1474, only the first heated leaf looked at: the golden failed (no `EST001`); `order-once` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/order-no-doneness` — S1472, a leaf without `doneness` compared: the golden failed (`EST001 ["Cabbage", "Pebble"]`); `order-no-hardness` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/until-nested` — S1435, a nested mixture kept as one component in `gather`: the golden failed (`180..300 s`, the egg alone). Restored: pass
+  - Audit mutation: `cgolden/estimates/until-stage-first` — S1434, the formula used before the stage value for `done`: the golden failed (`120 s`); `until-stage-value` passed. Restored: pass
+  - Audit mutation: `cgolden/estimates/json-syntax-error` — S1458, the version read only without syntax errors: the golden failed (`"version":""`, on and off); `json-on` passed. Restored: pass
+  - Audit mutation: `cgolden/removed/heating-forms` — S1446, the bare name after `|>` not checked: the golden failed (two `SYN018` of three); `heating-builtin` passed. Restored: pass
+  - Audit mutation: `cli/es-flag-commands` — S1462, the flag reset in `debug`: the test failed (`ASM010 and SCH012 of debug ir with the estimates off: got '1 0', want '0 1'`); its earlier version passed. Restored: pass
+  - Audit mutation: `G-ES-SAMPLES` — S1486, the miso soup of `samples/T2` written in millilitres and plated on `FlatPlate`: the check `EST002 in the sample runs` failed (`26 runs, 2 EST002`). Restored: pass
+  - Audit mutation: `G-DOCS-EXAMPLES` — S1499, the range of the onion in `reference/estimates.md` changed to `480..600 s`: the check `reference/estimates.md` failed (`1 mismatches`). Restored: pass
+  - `extend-replace-whole` has no mutation: merging the fields of a project's section with the package's would need a second lookup that the code does not have.
+- Coverage audit: 24 findings, 20 taken (P2-3, above; the four not taken are reported to the user)
 ---
 
 ## 10. Risks
