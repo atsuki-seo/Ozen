@@ -3,10 +3,11 @@
 
 #include "estimate.h"
 #include "lang.h"
+#include "text.h"
 
 bool ozni_estimates_code(ozni_diag_id id) {
   const char *code = ozni_diag_code(id);
-  return strncmp(code, "EST", 3) == 0 || strcmp(code, "ASM010") == 0;
+  return ozni_strncmp(code, "EST", 3) == 0 || ozni_strcmp(code, "ASM010") == 0;
 }
 
 static bool own_code(const ozni_diag *d) { return d->code_text == 0 && ozni_estimates_code(d->id); }
