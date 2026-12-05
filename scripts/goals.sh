@@ -1039,6 +1039,17 @@ goal_G_ES_SAMPLES() {
   want_eq "removed expectation lines not listed" 0 \
     "$(test -f tests/es/changed-expect.txt && git diff es-start -- 'samples/*/expect.yaml' | grep -E '^-[^-]' | sed 's/^-//' | grep -vxFf tests/es/changed-expect.txt | wc -l)"
   want_eq "EST002 in the samples' expectations" 0 "$(git grep -l 'EST002' -- 'samples/*/expect.yaml' | wc -l)"
+  want_re "EST002 in the sample runs" '^[1-9][0-9]* runs, 0 EST002$' "$(python3 -B -c '
+import importlib.util, os, subprocess, sys
+spec = importlib.util.spec_from_file_location("fs", "scripts/check-format-same.py")
+fs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fs)
+runs = est = 0
+for name in sorted(os.listdir("samples")):
+    for _, rundir, argv in fs.sample_inputs(os.path.join("samples", name))[0] if os.path.isfile(os.path.join("samples", name, "expect.yaml")) else []:
+        out = subprocess.run([os.path.abspath(sys.argv[1]), *argv], cwd=rundir, capture_output=True, text=True).stdout
+        runs, est = runs + 1, est + sum(" EST002 " in line for line in out.splitlines())
+print(f"{runs} runs, {est} EST002")' $OZ 2>&1 | tail -n 1)"
 }
 
 goal_G_ES_FIELDS() {

@@ -524,7 +524,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-ES-API` | S1497, S1498 | `api_estimates_off` in `core/tests/unit/tests.def`; `G-CORE-UNIT` passes; 2 lines in `bindings/inputs.txt` |
 | `G-ES-REND` | S1493–S1496 | `G-REND-TESTS` and `G-REND-PHRASES-RENDER` pass; the names of the three codes in `names.mjs`, `untilTime` not |
 | `G-ES-ACCOUNTED` | D212 | `accounted: <n> changed outputs, <n> listed`; every changed test file listed; every reason in the list; self-test ends with `0 failed` |
-| `G-ES-SAMPLES` | S1486, the samples | `G-SAMPLE-CHECK` passes; every line removed from an `expect.yaml` since `es-start` is in `tests/es/changed-expect.txt`; 0 `EST002` in the samples' expectations |
+| `G-ES-SAMPLES` | S1486, the samples | `G-SAMPLE-CHECK` passes; every line removed from an `expect.yaml` since `es-start` is in `tests/es/changed-expect.txt`; 0 `EST002` in the samples' expectations; each sample run of an `expect.yaml` run with `ozen` prints 0 lines of `EST002` |
 | `G-ES-FIELDS` | S1425, S1507 | the three lines printed, the four fields stay, the two gone; the count 64 in `lr-debug-fields.sh` |
 | `G-ES-LANG-ITEMS` | S1432 | `G-CORE-LANG-ITEMS` passes; `check-lang-items.py` reads `estimates/` |
 | `G-ES-DOCS` | S1499–S1506 | the documentation goals pass; the words of S1499; 0 old forms in examples; 3 names in "Removed syntax"; 0 retired codes in the documents; the links; the license row; `$DOCS` |
@@ -632,10 +632,11 @@ git diff --name-only --diff-filter=M es-start -- tests/cli core/tests tests/prop
 cut -f2 tests/es/changed-tests.txt | grep -vxFf tests/es/reasons.txt | wc -l   # 0
 scripts/test-check-golden-accounted.sh | tail -n 1
 
-# G-ES-SAMPLES (pass, 0, 0)
+# G-ES-SAMPLES (pass, 0, 0, then <runs> runs, 0 EST002)
 scripts/goals.sh G-SAMPLE-CHECK
 test -f tests/es/changed-expect.txt && git diff es-start -- 'samples/*/expect.yaml' | grep -E '^-[^-]' | sed 's/^-//' | grep -vxFf tests/es/changed-expect.txt | wc -l
 git grep -l 'EST002' -- 'samples/*/expect.yaml' | wc -l
+# each run of samples/*/expect.yaml (sample_inputs of scripts/check-format-same.py) run with $OZ; count the lines with " EST002 "
 
 # G-ES-FIELDS (3, 4, 0, then 1)
 $OZ debug fields | grep -cxE 'ingredient estimates Section|ingredient\.estimates (heating Section|hardness Hardness)'
