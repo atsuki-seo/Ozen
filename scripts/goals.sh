@@ -753,7 +753,7 @@ goal_G_CORE_STD_EMBED() {
 goal_G_CORE_PROPS() {
   local t
   for t in reindent split_merge meta_ignored monotonic display_only ir_invariant std_copy bundle_roundtrip; do
-    want_re "prop $t" "^$t: [0-9]+ cases, 0 (differences|decreases)$" "$(python3 -B tests/props/$t.py --ozen build/core-gcc-release/ozen 2>&1 | tail -n 1)"
+    want_re "prop $t" "^$t: [1-9][0-9]* cases, 0 (differences|decreases)$" "$(python3 -B tests/props/$t.py --ozen build/core-gcc-release/ozen 2>&1 | tail -n 1)"
   done
 }
 
