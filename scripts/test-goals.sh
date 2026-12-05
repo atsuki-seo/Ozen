@@ -141,10 +141,12 @@ case "$1 $2" in
   "run list")
     while [ $# -gt 0 ]; do [ "$1" = --workflow ] && wf=$2; shift; done
     [ "${wf:-}" = "${FAKE_WORKFLOW:-ci.yml}" ] && [ -n "${FAKE_SHA:-}" ] &&
-      echo "$FAKE_SHA 42 ${FAKE_CONCLUSION:-success} ${FAKE_EVENT:-push}" ;;
+      printf '%s\n' "${FAKE_RUNS:-$FAKE_SHA 42 ${FAKE_CONCLUSION:-success} ${FAKE_EVENT:-push}}" ;;
   "run view") echo "${FAKE_JOBS:-linux success}" ;;
   "run download")
+    id=$3
     while [ $# -gt 0 ]; do case $1 in -D) dir=$2 ;; -n) name=$2 ;; esac; shift; done
+    [ "$id" = "${FAKE_RESULT_ID:-$id}" ] || exit 1
     mkdir -p "$dir" && printf '%s\n' "$FAKE_RESULTS" > "$dir/${name#goals-}.txt" ;;
 esac
 SH
@@ -202,6 +204,15 @@ ci_expect ci-goal-agents-ci-run "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 che
 r=$(ci_repo); on_job "$r" publish
 ci_expect ci-goal-publish "$r" "goal G-REPO-LICENSE-TEXT: pass (1 checks)" 0 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
   FAKE_WORKFLOW=release.yml FAKE_JOBS="publish success" FAKE_SHA=0123456789abcdef0123456789abcdef01234567
+
+r=$(ci_repo); on_job "$r" agents
+ci_expect ci-goal-agents-older-commit "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=agents.yml FAKE_JOBS="agents success" FAKE_SHA="$(git -C "$r" rev-parse HEAD~1)"
+
+r=$(ci_repo); on_job "$r" publish
+ci_expect ci-goal-publish-newest "$r" "goal G-REPO-LICENSE-TEXT: pass (1 checks)" 0 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=release.yml FAKE_JOBS="publish success" FAKE_RESULT_ID=44 \
+  FAKE_RUNS="$(printf 'a 45 failure push\nb 44 success push\nc 43 success push')"
 
 r=$(ci_repo); on_job "$r" publish
 ci_expect ci-goal-publish-failed "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
