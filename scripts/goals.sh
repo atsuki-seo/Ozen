@@ -416,7 +416,7 @@ goal_G_REPO_RULESYNC() {
 
 goal_G_REPO_RELEASE_PUBLISHED() {
   need gh || return
-  local v t d out
+  local v t d out run
   v=$(cat VERSION); t="v$v"
   want_eq "assets" 4 "$(gh release view "$t" --json assets --jq '.assets[].name' 2>/dev/null |
     grep -cxE "ozen-$v-(linux-x86_64\.tar\.gz|macos-universal\.tar\.gz|wasm\.zip)|SHA256SUMS")"
@@ -425,8 +425,11 @@ goal_G_REPO_RELEASE_PUBLISHED() {
     cd $d && LC_ALL=C sha256sum -c SHA256SUMS | grep -c ': OK$' && tar xzf ozen-$v-linux-x86_64.tar.gz && ozen-$v/bin/ozen --version)
   want_eq "downloaded archives" "3
 ozen $v" "$out"
-  want_eq "release run" success \
-    "$(gh run list --workflow release.yml --commit "$(git rev-list -n 1 "$t" 2>/dev/null)" --json conclusion --jq '.[0].conclusion' 2>&1)"
+  run=$(gh run list --workflow release.yml --commit "$(git rev-list -n 1 "$t" 2>/dev/null)" --json databaseId,conclusion \
+    --jq '.[0] | (.databaseId | tostring) + " " + .conclusion' 2>&1)
+  # The publish job runs inside this release run, which is still in progress there.
+  [ -n "${GITHUB_RUN_ID:-}" ] && [ "${run%% *}" = "$GITHUB_RUN_ID" ] && run="$GITHUB_RUN_ID success"
+  want_eq "release run" success "${run#* }"
   want_eq "guide at the tag" reference/ai-guide.md \
     "$(gh api "repos/atsuki-seo/Ozen/contents/reference/ai-guide.md?ref=$t" --jq .path 2>&1)"
 }
