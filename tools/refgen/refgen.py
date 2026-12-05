@@ -226,6 +226,9 @@ def main():
     phrases = read_phrases(args.phrases)
     diags = read_diags(args.diag)
     defs = read_definitions(args)
+    if not std_actions(defs) or not diags:
+        print("refgen: no standard actions or no diagnostics in the input", file=sys.stderr)
+        return 1
     files = {
         "std.md": gen_std(defs, phrases),
         "diagnostics.md": gen_diagnostics(diags, phrases),
