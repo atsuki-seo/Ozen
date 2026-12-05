@@ -368,6 +368,28 @@ r=$(new_repo); no_yaml=$(mktemp -d); printf 'raise ImportError("hidden")\n' > "$
 env_expect need-module-missing "$r" G-STD-LISTS "goal G-STD-LISTS: FAIL (1 of 1 checks)" 1 "FAIL  need: yaml missing" PYTHONPATH="$no_yaml"
 rm -rf "$no_yaml"
 
+rend_tests() {
+  local r=$1 calls=$2 tests=$3 skipped=$4 i
+  mkdir -p "$r/renderers/test" "$r/bin"
+  for i in $(seq 1 "$calls"); do echo "test('t$i', () => {});"; done > "$r/renderers/test/a.test.mjs"
+  echo "import test from 'node:test';" >> "$r/renderers/test/a.test.mjs"
+  printf '#!/bin/sh\nprintf "# tests %s\\n# suites 0\\n# pass %s\\n# fail 0\\n# cancelled 0\\n# skipped %s\\n# todo 0\\n"\n' \
+    "$tests" "$tests" "$skipped" > "$r/bin/node"
+  chmod +x "$r/bin/node"
+}
+
+r=$(new_repo); rend_tests "$r" 2 2 0
+env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (5 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_tests "$r" 2 3 0
+env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_tests "$r" 0 0 0
+env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_tests "$r" 2 2 1
+env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2
