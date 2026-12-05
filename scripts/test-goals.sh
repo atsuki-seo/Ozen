@@ -392,16 +392,41 @@ rend_tests() {
 }
 
 r=$(new_repo); rend_tests "$r" 2 2 0
-env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (5 checks)" 0 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks)" 0 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 3 0
-env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 0 0 0
-env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+
+rend_loops() {
+  local r=$1 tests=$2
+  rend_tests "$r" 1 "$tests" 0
+  cat >> "$r/renderers/test/a.test.mjs" <<'JS'
+const cases = [
+  { lang: 'ja', either: /[a]|b,c/ },
+  { lang: 'en', either: 'x, y' },
+  { lang: 'fr', either: "[" },
+];
+for (const lang of ['ja', 'en']) {
+  test(`one in ${lang}`, () => {});
+  test(`two in ${lang}`, () => { for (const x of [1, 2, 3]) {} });
+}
+for (const { lang, either } of cases) {
+  test(`three in ${lang}`, () => {});
+}
+JS
+}
+
+r=$(new_repo); rend_loops "$r" 8
+env_expect rend-tests-loops "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_loops "$r" 8; printf 'for (const k of Object.keys({})) {\n  test(k, () => {});\n}\n' >> "$r/renderers/test/a.test.mjs"
+env_expect rend-tests-loop-unknown "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 2 1
-env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 5 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
 
 frozen() {
   local r=$1 d
