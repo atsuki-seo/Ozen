@@ -307,5 +307,10 @@ rm -r "$work/case/std"
 mkdir "$work/case/std"
 check "no file in the library" 2 "" "no .ozen file"
 
+fresh
+: > "$work/case/table.def"
+printf 'ingredient Mixture\n' > "$work/case/std/prelude.ozen"
+check "empty-input" 2 "" "no row in"
+
 echo "test-check-lang-items: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
