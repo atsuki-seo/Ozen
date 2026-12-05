@@ -94,6 +94,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   }
   const report = check(JSON.parse(readFileSync(defsPath, 'utf8')), phrasesDir);
   for (const line of report.lines) console.error(line);
+  if (report.keys === 0) console.error(`no keys in ${defsPath}`);
   console.log(`phrases: ${report.keys} keys, ${report.missing.ja} missing in ja, ${report.missing.en} missing in en, ${report.unknown} unknown args`);
-  process.exit(report.missing.ja + report.missing.en + report.unknown === 0 ? 0 : 1);
+  process.exit(report.keys > 0 && report.missing.ja + report.missing.en + report.unknown === 0 ? 0 : 1);
 }
