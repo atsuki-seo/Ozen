@@ -37,27 +37,38 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
 run_entry() {
-  local n=$1 entry=$2 kept
+  local n=$1 entry=$2 kept line
   kept="$reuse/$(printf '%s' "$entry" | sed 's#/#%#g')"
   if [ -n "$reuse" ] && [ -f "$kept" ]; then
     cp "$kept" "$work/$n.out"
     return
   fi
-  args=(check)
+  runs=()
   if [ -d "$entry" ]; then
-    [ -f "$entry/args" ] && read -r -a args < "$entry/args"
+    if [ -f "$entry/args" ]; then
+      while IFS= read -r line || [ -n "$line" ]; do
+        [ -n "$line" ] && runs+=("$line")
+      done < "$entry/args"
+    fi
     rundir=$entry
     target=()
   else
-    first=$(head -n 1 "$entry")
-    case "$first" in
-      "// args: "*) read -r -a args <<< "${first#// args: }" ;;
-    esac
+    while IFS= read -r line; do
+      case "$line" in
+        "// args: "*) runs+=("${line#// args: }") ;;
+        *) break ;;
+      esac
+    done < "$entry"
     rundir=$(dirname "$entry")
     target=("$(basename "$entry")")
   fi
-  (cd "$rundir" && timeout "${OZP_RUN_TIMEOUT:-10}" "${runner[@]}" "${args[@]}" "${target[@]}") > "$work/$n.out" 2>/dev/null
-  printf 'exit %s\n' "$?" >> "$work/$n.out"
+  [ ${#runs[@]} -gt 0 ] || runs=(check)
+  : > "$work/$n.out"
+  for line in "${runs[@]}"; do
+    read -r -a args <<< "$line"
+    (cd "$rundir" && timeout "${OZP_RUN_TIMEOUT:-10}" "${runner[@]}" "${args[@]}" "${target[@]}") >> "$work/$n.out" 2>/dev/null
+    printf 'exit %s\n' "$?" >> "$work/$n.out"
+  done
 }
 
 entries=()
