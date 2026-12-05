@@ -716,7 +716,7 @@ the time to heat through at the thickness `at`, and grows with the square of the
 `soften` is added whatever the size; `direct` is a time that does not depend on the size; a
 value of `doneness`, such as `done: 10..14 min`, is the time to reach it. The package
 `estimates`, which comes with the compiler beside `std`, holds this data for the ingredients of
-`std`. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
+`std`; [estimates.md](estimates.md) describes what the estimates do with it. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
 another module; it may hold nothing but `estimates`, and the data of the user's own project
 replaces that of the package (`localOverride`, an info). An ingredient has at most one
 `estimates` section in the project (`duplicateDefinition`).
@@ -851,6 +851,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | a `kitchen` declared with the type `Options` | `kitchen : Options` | `options` | `options NAME { ... }` |
 | `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
 | `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
+| `takes heating(x, simmer, 2)` | `heating()` | `until:` | `until:` on the heating step, whose time the estimates give |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter
