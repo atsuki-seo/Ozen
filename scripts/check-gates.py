@@ -402,8 +402,8 @@ def cmd_nonempty(repo):
     names = standing(repo, goals)
     for g in names:
         for st in statements(goals.body(g)):
-            for m in re.finditer(r"want_re\s+\"([^\"]*)\"\s+'([^']*)'", st):
-                label, pattern = m.group(1), m.group(2)
+            for m in re.finditer(r"want_re\s+\"([^\"]*)\"\s+(?:'([^']*)'|\"((?:[^\"\\]|\\.)*)\")", st):
+                label, pattern = m.group(1), m.group(2) if m.group(2) is not None else m.group(3)
                 if first_count(pattern) == "[0-9]+":
                     if (g, label) in exc:
                         used.add((g, label))
