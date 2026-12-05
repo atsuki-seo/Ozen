@@ -122,7 +122,7 @@ ci_repo() {
   local r
   r=$(new_repo)
   mkdir -p "$r/ci" "$r/.github/workflows"
-  printf 'linux\nwasm\n' > "$r/ci/jobs.txt"
+  printf 'linux ci.yml push\nwasm ci.yml push\n' > "$r/ci/jobs.txt"
   printf 'jobs:\n  linux:\n    steps:\n      - run: bash scripts/check-selftests.sh --job linux\n' > "$r/.github/workflows/ci.yml"
   script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
   script "$r" scripts/check-b.sh 0; script "$r" scripts/test-check-b.sh 1

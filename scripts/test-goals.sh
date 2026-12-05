@@ -125,7 +125,7 @@ ci_repo() {
   local r
   r=$(new_repo); licenses "$r"
   mkdir -p "$r/ci"
-  printf 'linux\nwasm\n' > "$r/ci/jobs.txt"
+  printf 'linux ci.yml push\nwasm ci.yml push\nagents agents.yml push\npublish release.yml tag\n' > "$r/ci/jobs.txt"
   printf 'linux G-REPO-LICENSE-TEXT\n' > "$r/ci/goals.txt"
   git -C "$r" add -A
   git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -m base
@@ -138,11 +138,14 @@ fake_gh() {
   cat > "$bin/gh" <<'SH'
 #!/usr/bin/env bash
 case "$1 $2" in
-  "run list") [ -n "${FAKE_SHA:-}" ] && echo "$FAKE_SHA 42" ;;
+  "run list")
+    while [ $# -gt 0 ]; do [ "$1" = --workflow ] && wf=$2; shift; done
+    [ "${wf:-}" = "${FAKE_WORKFLOW:-ci.yml}" ] && [ -n "${FAKE_SHA:-}" ] &&
+      echo "$FAKE_SHA 42 ${FAKE_CONCLUSION:-success} ${FAKE_EVENT:-push}" ;;
   "run view") echo "${FAKE_JOBS:-linux success}" ;;
   "run download")
-    while [ $# -gt 0 ]; do [ "$1" = -D ] && dir=$2; shift; done
-    mkdir -p "$dir" && printf '%s\n' "$FAKE_RESULTS" > "$dir/linux.txt" ;;
+    while [ $# -gt 0 ]; do case $1 in -D) dir=$2 ;; -n) name=$2 ;; esac; shift; done
+    mkdir -p "$dir" && printf '%s\n' "$FAKE_RESULTS" > "$dir/${name#goals-}.txt" ;;
 esac
 SH
   chmod +x "$bin/gh"
@@ -178,6 +181,31 @@ ci_expect ci-goal-job-failed "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks
 
 r=$(ci_repo)
 ci_expect ci-goal-no-run "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" FAKE_SHA=
+
+on_job() {
+  sed -i "s/^linux /$2 /" "$1/ci/goals.txt"
+  git -C "$1" -c user.name=t -c user.email=t@example.org commit -q -am "on $2"
+}
+
+r=$(ci_repo); on_job "$r" agents
+ci_expect ci-goal-agents "$r" "goal G-REPO-LICENSE-TEXT: pass (1 checks)" 0 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=agents.yml FAKE_JOBS="agents success"
+
+r=$(ci_repo); on_job "$r" agents
+ci_expect ci-goal-agents-not-push "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=agents.yml FAKE_JOBS="agents success" FAKE_EVENT=workflow_dispatch
+
+r=$(ci_repo); on_job "$r" agents
+ci_expect ci-goal-agents-ci-run "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_JOBS="agents success"
+
+r=$(ci_repo); on_job "$r" publish
+ci_expect ci-goal-publish "$r" "goal G-REPO-LICENSE-TEXT: pass (1 checks)" 0 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=release.yml FAKE_JOBS="publish success" FAKE_SHA=0123456789abcdef0123456789abcdef01234567
+
+r=$(ci_repo); on_job "$r" publish
+ci_expect ci-goal-publish-failed "$r" "goal G-REPO-LICENSE-TEXT: FAIL (1 of 1 checks)" 1 FAKE_RESULTS="G-REPO-LICENSE-TEXT pass" \
+  FAKE_WORKFLOW=release.yml FAKE_JOBS="publish success" FAKE_SHA=0123456789abcdef0123456789abcdef01234567 FAKE_CONCLUSION=failure
 
 r=$(ci_repo)
 printf 'changed\n' >> "$r/LICENSE-APACHE"
@@ -599,6 +627,23 @@ env_expect structure-job-common-word "$r" G-DOCS-STRUCTURE "goal G-DOCS-STRUCTUR
 
 r=$(new_repo); structure "$r" "$(printf -- '- `sweep`: a sweep of every goal\n\nIt runs on a schedule.')"
 env_expect structure-job-without-class "$r" G-DOCS-STRUCTURE "goal G-DOCS-STRUCTURE: FAIL (1 of 28 checks)" 1 "" X=1
+
+lint_budget() {
+  local r=$1 end=$2 status=$3
+  fake "$r" scripts/goals.sh "exit $status"
+  mkdir -p "$r/bin"
+  printf '#!/bin/sh\nif [ -e "%s/bin/started" ]; then echo %s; else : > "%s/bin/started"; echo 1000000000; fi\n' "$r" "$end" "$r" > "$r/bin/date"
+  chmod +x "$r/bin/date"
+}
+
+r=$(new_repo); lint_budget "$r" 59000000000 0
+env_expect lint-budget-within "$r" G-REPO-LINT-BUDGET "goal G-REPO-LINT-BUDGET: pass (2 checks)" 0 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); lint_budget "$r" 62000000000 0
+env_expect lint-budget-slow "$r" G-REPO-LINT-BUDGET "goal G-REPO-LINT-BUDGET: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$PATH"
+
+r=$(new_repo); lint_budget "$r" 2000000000 1
+env_expect lint-budget-lint-fails "$r" G-REPO-LINT-BUDGET "goal G-REPO-LINT-BUDGET: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$PATH"
 
 english() {
   mkdir -p "$1/scripts"
