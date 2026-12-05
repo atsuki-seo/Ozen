@@ -1054,6 +1054,7 @@ PY
   calls=${counts% *}
   want_ge1 "test( calls" "$calls"
   want_eq "top-level loops of unknown size" 0 "${counts#* }"
+  mkdir -p build && definitions
   out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (tests|fail|skipped|todo) ')
   want_eq "renderer tests" "# tests $calls" "$(grep '^# tests ' <<< "$out")"
   want_eq "renderer failures" "# fail 0" "$(grep '^# fail ' <<< "$out")"
