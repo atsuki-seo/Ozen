@@ -912,6 +912,8 @@ goal_G_ES_LAYER() {
   out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
   want_re "layer" '^layer: [0-9]+ inputs, 0 differ$' "$out"
   want_eq "inputs >= golden inputs and sample runs at es-start ($least)" 1 "$([ "$(last_num "$out" 1)" -ge "$least" ] 2>/dev/null && echo 1)"
+  want_eq "sample runs" "layer: $(sed -nE 's/^sample runs: ([0-9]+)$/\1/p' tests/es/counts-at-start.txt) inputs, 0 differ" \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ samples 2>/dev/null | tail -n 1)"
   want_re "ir-base" '^ir-base: [0-9]+ same, 0 differ, [0-9]+ changed inputs$' \
     "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ --ir-base tests/es/ir-at-start tests/golden samples 2>/dev/null | tail -n 1)"
   want_re "self-test" ' 0 failed$' "$(scripts/test-check-estimates-layer.sh 2>&1 | tail -n 1)"

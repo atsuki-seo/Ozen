@@ -510,7 +510,7 @@ When a goal fails, report which goal and which check failed. A failing test is n
 | `G-ES-COVERAGE` | every S item has a row; every §8 item has a reason | empty diff, then 0 |
 | `G-ES-PLAN-TESTS` | test names exist; one mutation record per row | `plan-tests: <n> names, 0 missing`; `mutations: <m> rows, <m> recorded` |
 | `G-ES-GOLDEN` | the goldens of this plan pass | `golden: <n> passed, 0 failed, 0 timed out` for `tests/golden/estimates`, n at least the number of its names in §5.2 |
-| `G-ES-LAYER` | S1403–S1405, S1407 | `layer: <n> inputs, 0 differ`, n at least the golden inputs and sample runs of `counts-at-start.txt`; self-test ends with `0 failed` |
+| `G-ES-LAYER` | S1403–S1405, S1407 | `layer: <n> inputs, 0 differ`, n at least the golden inputs and sample runs of `counts-at-start.txt`, and the samples alone give the sample runs of `counts-at-start.txt`; self-test ends with `0 failed` |
 | `G-ES-MOVED` | S1402, S1413 | 0 matches in `core/src/sema.c`; 0 files in `stdlib/`; `core/src/estimate.c` has each of the 4 words |
 | `G-ES-PACKAGE` | S1411, S1414, S1427–S1429 | embedded equals the folder; `same: <n> values, 0 differ`, n the lines of `data-at-start.txt`; provenance count equals the recorded one with 0 without source; sources 0 problems; std-check clean; the version printed equals the file |
 | `G-ES-ORACLE` | S1434, S1436, S1437, S1448–S1452 | `oracle: <n> cases, 0 differ`, n at least 36; self-test ends with `0 failed` |
@@ -554,6 +554,7 @@ scripts/run-golden.sh $OZ tests/golden/estimates | tail -n 1      # golden: <m> 
 
 # G-ES-LAYER (n >= inputs + runs of counts-at-start.txt)
 python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden samples | tail -n 1      # layer: <n> inputs, 0 differ
+python3 -B scripts/check-estimates-layer.py --ozen $OZ samples | tail -n 1      # layer: <sample runs of counts-at-start.txt> inputs, 0 differ
 python3 -B scripts/check-estimates-layer.py --ozen $OZ --ir-base tests/es/ir-at-start tests/golden samples | tail -n 1   # ir-base: <n> same, 0 differ, <c> changed inputs
 scripts/test-check-estimates-layer.sh | tail -n 1                  # ... 0 failed
 
