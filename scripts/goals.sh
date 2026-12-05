@@ -215,7 +215,7 @@ cli/README.md|ozen bundle --entry soup
 renderers/README.md|ozen render --kind recipe --lang en soup.ozen
 EOF
 )"
-  want_eq "reference names" "README.md agents-template.md ai-guide.md diagnostics.md language.md std.md " "$(ls reference 2>/dev/null | sort | tr '\n' ' ')"
+  want_eq "reference names" "README.md agents-template.md ai-guide.md diagnostics.md estimates.md language.md std.md " "$(ls reference 2>/dev/null | sort | tr '\n' ' ')"
   want_eq "guide markers" 2 "$(grep -cE '^<!-- ai-guide:(begin|end) -->$' reference/language.md 2>/dev/null)"
   want_eq "site: reference link" 1 "$(grep -cF 'https://github.com/atsuki-seo/Ozen/tree/main/reference"' site/index.html)"
   want_eq "site: releases link" 1 "$(grep -cF 'https://github.com/atsuki-seo/Ozen/releases' site/index.html)"

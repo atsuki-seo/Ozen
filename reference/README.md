@@ -6,6 +6,8 @@ The reference for writing Ozen recipes, menus and kitchens.
 - [std.md](std.md): every action of the standard library `std`, with its parameters, the
   state it needs, and its recipe text
 - [diagnostics.md](diagnostics.md): every diagnostic `ozen check` reports
+- [estimates.md](estimates.md): the estimates: the time of `until:`, the order of adding and
+  liquid mixtures, their diagnostics, how to turn them off, and their data
 - [ai-guide.md](ai-guide.md): one file for AI agents that write Ozen: the quick syntax, the
   actions, the diagnostics and the work loop
 - [agents-template.md](agents-template.md): the `AGENTS.md` that `ozen init` writes into a new

@@ -1,0 +1,161 @@
+# The estimates
+
+The language checks what a recipe writes. The estimates guess what it leaves out: the time of
+a heating step written with `until:` and no time, whether the ingredients added to a pot cook
+evenly, and whether a plated mixture holds enough liquid to spill. They are a stage of their
+own: it runs after each dish is checked and before its schedule, reads the values and the
+plates, and reports only its own diagnostics. Turning it off changes nothing else that `ozen`
+reports.
+
+## Diagnostics
+
+| Code | Name | Level | Reported when |
+| --- | --- | --- | --- |
+| `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
+| `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient that is harder than one already heated |
+| `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
+
+No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
+`--deny` raise them as they raise any code, and `--deny EST` names the whole category.
+
+## Turning them off
+
+The estimates are on unless they are turned off:
+
+- `--estimates off` (or `--estimates on`) on `check`, `build`, `bundle`, `render` and each
+  `debug` command that evaluates;
+- the field `estimates: off` of the options (`EstimatesMode`, `on` by default); the flag
+  replaces the field.
+
+With the estimates off:
+
+- no `EST` diagnostic and no `ASM010` is reported, and an `@expect` of one gives no
+  `expectUnfulfilled`;
+- a step with `until:` and no time is `SCH012 durationUnknown` (a warning), and its dish has
+  no schedule;
+- every other diagnostic, the number of errors and the exit status stay the same, and the
+  package `estimates` is still loaded and checked.
+
+## What the output says
+
+When at least one diagnostic of the estimates is reported, after `@allow` and the other
+levels, the text output of `check` and `build` has one line just before the result line:
+
+```text
+estimates version=0.1.0 sources=provisional,unsourced
+```
+
+`version` is the version of the package `estimates`. `sources` names the `source` of each value
+of the package that a reported diagnostic used, sorted; a value without `@source` adds
+`unsourced`. Values of `std`, such as densities, are not listed, so a line for `EST002` alone
+ends with `sources=`.
+
+The JSON result (`schemaVersion` 3) always has the field `estimates`, with `on`, `version` and
+`sources` (an empty array when nothing was used); SARIF has the same object in
+`runs[0].properties.estimates`.
+
+## Lower levels
+
+When the schedule of a dish or a menu uses a time of `ASM010`, each diagnostic of that
+schedule is reported one step below its level: an error becomes a warning, and a warning an
+info. Such a schedule rests on an estimate, so it does not decide an error. `EST002` follows
+the same rule when the volumes only overlap (below).
+
+## The data
+
+The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
+which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
+`estimates` is reserved for it. An ingredient's data is its `estimates` section:
+
+```ozen
+ingredient Taro : Vegetable, Peelable {
+  axes: doneness, shape, prep
+  props {
+    unitWeight: 40..60 g/pcs
+  }
+  estimates {
+    hardness: hard
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+```
+
+- `hardness`: a value of `enum Hardness { soft, medium, hard }`, read in that order.
+- `heating`: a section for each action. `heatUp` is the time to heat through at the thickness
+  `at`; `soften` is added whatever the size; `direct` is a time that does not depend on the
+  size, and no model reads it now. A value of `doneness`, such as `par: 1..2 min`, is the time
+  to reach it.
+- `property nominalCutSize` of the package gives the size of a cut style that a recipe writes
+  without a size, such as `roughChop: 30 mm`.
+
+`extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
+module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces
+that of the package for that ingredient (`localOverride`, an info), and an ingredient has at
+most one `estimates` section in a project (`duplicateDefinition`). Writing `heating` or
+`hardness` inside `props` is `removedSyntax`.
+
+The version of the package is raised whenever a model or a value changes; see
+[`estimates/README.md`](../estimates/README.md).
+
+## The models
+
+### The time of `until:` (`ASM010`)
+
+A heating step written with `until:` and no time gets its time from the ingredients it heats,
+those inside a mixture included, that have a `heating` section for its action:
+
+- if the section has a time for the target value, such as `par`, that time;
+- for the target `done` without one, `heatUp × (thickness ÷ at)² + soften`.
+
+The thickness is the size written in the last cut of the ingredient. A cut written without a
+size uses the `nominalCutSize` of its style, or else the default size of `cut`; an uncut
+ingredient counts as `at` thick. The time of the step goes from the smallest lower end to the
+largest upper end over its ingredients. An onion cut `cut(roughChop, 10 mm)` and simmered
+`until: doneness >= done` takes `3..5 min × (10 ÷ 10)² + 5..10 min`, so the step is reported as
+`ASM010` with the arguments `simmer`, `480..900 s` and `heating`. The range of the argument is
+in whole seconds, rounded outward; the step keeps the exact value.
+
+A step whose ingredients have no such data, or whose `until:` names a vague value or a cue,
+has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a time estimated
+this way the origin `estimate`; with the record checks on (`--record`), no time is estimated,
+and such a step is `SCH012`.
+
+### The order of adding (`EST001`)
+
+A step that sets `doneness` on its output and combines values compares the ingredients it
+combines, those inside the mixtures it is given included. If an ingredient that is already
+heated (its `doneness` is above `raw`) has a lower `hardness` than one that is still `raw`, the
+step is `EST001`, with the heated ingredient and the raw one: the softer one will be overcooked
+before the harder one is done. A step gets at most one, for the first such pair. Ingredients of
+equal hardness, and an ingredient without `hardness` or without `doneness`, are not compared.
+
+### Liquid mixtures (`EST002`)
+
+For a plated mixture, `L` is the volume of its `Liquid` ingredients and `R` the volume of the
+others. Each volume comes from the amount: a volume as written, a mass divided by the `density`
+of the ingredient, or a count through its `unitWeight` and `density`. An ingredient with
+`contains` counts as one ingredient.
+
+- If every value of `L` is at least every value of `R` (`L = R` and `R = 0` included), the
+  mixture is liquid: `EST002`, a warning, for each vessel without `HoldsLiquid` that the plate
+  may use.
+- If the ranges only overlap, `EST002` is reported one step below its level: an info, or a
+  warning under `deny`.
+- If a volume cannot be computed, nothing is said.
+
+The vessels checked are those that `TYP014` checks: each vessel written with `or`, the vessels
+named by a `vesselOrder` property, and a property with `dryOnly: true`. A single liquid food,
+such as water, on such a vessel is `TYP014 vesselLiquid`, an error of the language with the
+estimates on or off. Until a dish can be declared liquid, a soup on a flat plate is this
+warning, not an error.
+
+## Codes that are no longer reported
+
+`SCH004 softBeforeHard` and `TYP022 untilTime` are retired: the order of adding is `EST001`, and
+`until:` without a time is estimated or is `SCH012`.
