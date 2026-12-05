@@ -25,9 +25,10 @@ fi
 cd "$root" || exit 2
 
 list=scripts/selftests.txt
-dirs="scripts tools tests/samples tests/props renderers/tools bindings"
+exceptions=scripts/selftest-exceptions.txt
+dirs="scripts tools bindings renderers/tools tests/samples tests/props .githooks"
 
-declare -A test_of=() job_of=() known_jobs=()
+declare -A test_of=() job_of=() known_jobs=() mode_of=() cover_exc=() empty_exc=()
 if [ -f "$list" ]; then
   while read -r script cmd; do
     case "$script" in ''|'#'*) continue ;; esac
@@ -38,35 +39,86 @@ if [ -f "$list" ]; then
   done < "$list"
 fi
 if [ -f ci/jobs.txt ]; then
-  while read -r j; do
+  while read -r j _; do
     [ -n "$j" ] && known_jobs[$j]=1
   done < ci/jobs.txt
 fi
+while read -r mode _ _ path; do
+  mode_of[$path]=$mode
+done < <(git ls-files -s)
 
-is_checker() {
+failed=0
+if [ -z "$job" ] && [ -f "$exceptions" ]; then
+  n=0
+  while read -r kind path reason _; do
+    n=$((n + 1))
+    case "$kind" in ''|'#'*) continue ;; esac
+    if [ -z "${mode_of[$path]:-}" ]; then
+      echo "$exceptions:$n: $path is not a tracked file" >&2
+      failed=$((failed + 1))
+      continue
+    fi
+    case "$kind:$reason" in
+      coverage:library|coverage:helper|coverage:build|coverage:test) cover_exc[$path]=1 ;;
+      empty-input:no-input|empty-input:frozen) empty_exc[$path]=1 ;;
+      *) echo "$exceptions:$n: unknown kind or reason: $kind $reason" >&2; failed=$((failed + 1)) ;;
+    esac
+  done < "$exceptions"
+fi
+
+runnable() {
   local base=${1##*/}
   case "$base" in
-    test-*|test_*|__init__.py) return 1 ;;
-    check-*|run-*|digest.sh|goals.sh|*-test.sh|*check*.py|*check.mjs) return 0 ;;
+    test-*|test_*|*.test.mjs|__init__.py) return 1 ;;
   esac
-  return 1
+  case "$1" in
+    *.sh|*.py|*.mjs) return 0 ;;
+  esac
+  [ "${mode_of[$1]}" = 100755 ]
 }
 
-found=()
-for d in $dirs; do
-  [ -d "$d" ] || continue
-  while IFS= read -r f; do
-    is_checker "$f" && found+=("$f")
-  done < <(git ls-files --cached --others --exclude-standard -- "$d" | sort)
-done
-
 declare -A all=()
-for f in "${found[@]+"${found[@]}"}"; do all[$f]=1; done
+if [ -z "$job" ]; then
+  while IFS= read -r f; do
+    runnable "$f" && [ -z "${cover_exc[$f]:-}" ] && all[$f]=1
+  done < <(git ls-files -- $dirs)
+fi
 for f in "${!test_of[@]}"; do all[$f]=1; done
+
+test_files() {
+  local t p
+  for t in $1; do
+    if [ -n "${mode_of[$t]:-}" ]; then
+      echo "$t"
+    elif [[ "$t" =~ ^[A-Za-z_]+(\.[A-Za-z_0-9]+)+$ ]]; then
+      p=${t//./\/}
+      while :; do
+        [ -n "${mode_of[$p.py]:-}" ] && { echo "$p.py"; break; }
+        [ "$p" != "${p%/*}" ] || break
+        p=${p%/*}
+      done
+    fi
+  done
+}
+
+no_empty=0
+if [ -z "$job" ]; then
+  declare -A seen=()
+  for f in $(printf '%s\n' "${!test_of[@]}" | sort); do
+    for t in $(test_files "${test_of[$f]}"); do
+      [ -z "${seen[$t]:-}" ] || continue
+      seen[$t]=1
+      [ -z "${empty_exc[$t]:-}" ] || continue
+      if ! grep -qE '(^|[^[:alnum:]_-]|test_)empty[-_]input([^[:alnum:]_-]|$)' "$t"; then
+        echo "without empty-input: $t" >&2
+        no_empty=$((no_empty + 1))
+      fi
+    done
+  done
+fi
 
 scripts=0
 without=0
-failed=0
 if [ -n "$job" ] && [ -z "${known_jobs[$job]:-}" ]; then
   echo "unknown CI job: $job (not in ci/jobs.txt)" >&2
   failed=$((failed + 1))
@@ -112,5 +164,5 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
   fi
 done
 
-echo "selftests: $scripts scripts, $without without test, $failed failed"
-[ "$without" -eq 0 ] && [ "$failed" -eq 0 ]
+echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed"
+[ "$scripts" -ge 1 ] && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ]
