@@ -1,0 +1,224 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+set -uo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/.." && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cases=0
+failed=0
+
+ok() {
+  cases=$((cases + 1))
+  if ! "${@:2}"; then
+    echo "FAIL $1" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+fake() {
+  printf '#!/bin/bash\n%s\n' "$2" > "$work/$1"
+  chmod +x "$work/$1"
+}
+
+compare() {
+  local out=$1
+  shift
+  (cd "$work/in" && python3 -B "$here/compare-outputs.py" --jobs 4 "$@") > "$out" 2>&1
+  echo $? > "$out.status"
+}
+status_is() { [ "$(cat "$1.status")" = "$2" ]; }
+last_is() { tail -n 1 "$1" | grep -qE "$2"; }
+has() { grep -qF -- "$2" "$1"; }
+
+mkdir -p "$work/in/g" "$work/in/s/pkg/sub" "$work/in/empty" "$work/in/none"
+printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe a {}\n' > "$work/in/g/a.ozen"
+printf 'recipe b {}\n' > "$work/in/g/a.out"
+printf '// args: check --max-nodes 50\nrecipe b {}\n' > "$work/in/g/b.ozen"
+printf 'package pkg {\n  version: "0.1.0"\n}\n' > "$work/in/s/pkg/package.ozen"
+printf 'recipe dinner {}\n' > "$work/in/s/pkg/dinner.ozen"
+printf 'recipe side {}\n' > "$work/in/s/pkg/sub/side.ozen"
+printf 'check --format json --emit ir --options family --entry dinner\n' > "$work/in/s/pkg/args"
+printf 'entry: dinner\nruns:\n  - name: picks\n    kitchen: home\n    expect:\n      errors: 0\n' > "$work/in/s/pkg/expect.yaml"
+printf 'notes\n' > "$work/in/none/README.txt"
+
+fake ref 'echo "args: $*"'
+fake usage-new-debug '[ $# -eq 0 ] && { echo "usage: ozen debug newmode FILE" >&2; exit 2; }; echo "args: $*"'
+
+compare "$work/list.out" --list "$work/ref" "$work/ref" g s
+ok contexts-from-args has "$work/list.out" "g/a.ozen --kitchen home | check | check --kitchen home a.ozen | g"
+ok contexts-from-args-debug has "$work/list.out" "g/a.ozen | debug.ir | debug ir a.ozen | g"
+ok contexts-from-expect has "$work/list.out" "s/pkg --kitchen home --entry dinner | check.json | check --format json --kitchen home --entry dinner | s/pkg"
+ok contexts-from-expect-args has "$work/list.out" "s/pkg --options family --entry dinner | check | check --options family --entry dinner | s/pkg"
+ok ast-per-file has "$work/list.out" "s/pkg/sub/side.ozen | debug.ast | debug ast side.ozen | s/pkg/sub"
+ok ast-per-file-rules has "$work/list.out" "g/b.ozen | debug.ast.rules | debug ast --rules b.ozen | g"
+ok as-written has "$work/list.out" "g/a.ozen --kitchen home | as-written: check --format json --kitchen home | check --format json --kitchen home a.ozen | g"
+paths_count() {
+  local p
+  for p in check check.json check.sarif check.emit-ir check.emit-schedule check.emit-steps check.emit-signatures \
+           check.emit-definitions check.emit-types check.emit-record check.estimates-on check.estimates-off check.record \
+           check.strict check.fixes debug.steps debug.requires debug.ir debug.schedule debug.record debug.definitions \
+           debug.entry debug.modules debug.ast debug.ast.no-spans debug.ast.rules debug.fields debug.annotations \
+           debug.std-check debug.embedded-std debug.embedded-estimates debug.options build build.sarif bundle \
+           bundle.unbundle render init; do
+    grep -q " | $p | " "$work/list.out" || { echo "no path $p" >&2; return 1; }
+  done
+  grep -qF " | build.sarif | build --format sarif " "$work/list.out"
+}
+ok paths-count paths_count
+ok combined-masks-bindings has "$work/list.out" "--emit ir,schedule,steps,definitions --kitchen home a.ozen"
+ok combined-masks-types has "$work/list.out" "--emit ir,schedule,steps,definitions,types --kitchen home a.ozen"
+ok combined-masks-golden has "$work/list.out" "--emit ir,schedule,steps,signatures,definitions,types --kitchen home a.ozen"
+option_paths() {
+  local p
+  for p in "<global> | usage |  | " "<global> | version | --version | " "| check --bogus |" "| check --kitchen |" \
+           "| check --emit bogus |" "| check --format bogus |" " -k home" " -s 3 -c 2 -t 18:00" " -o out.ozen"; do
+    grep -qF -- "$p" "$work/list.out" || { echo "no option path '$p'" >&2; return 1; }
+  done
+}
+ok option-paths option_paths
+
+compare "$work/same.out" "$work/ref" "$work/ref" g s
+ok same-programs last_is "$work/same.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale$'
+ok same-programs-status status_is "$work/same.out" 0
+fake stdout 'echo "args: $* x"'
+compare "$work/stdout.out" "$work/ref" "$work/stdout" g s
+ok stdout-differs last_is "$work/stdout.out" ' [1-9][0-9]* differ, '
+ok stdout-differs-status status_is "$work/stdout.out" 1
+fake stderr 'echo "args: $*"; echo x >&2'
+compare "$work/stderr.out" "$work/ref" "$work/stderr" g s
+ok stderr-differs last_is "$work/stderr.out" ' [1-9][0-9]* differ, '
+ok stderr-differs-part has "$work/stderr.out" "  stderr:"
+fake status 'echo "args: $*"; exit 1'
+compare "$work/status.out" "$work/ref" "$work/status" g s
+ok status-differs last_is "$work/status.out" ' [1-9][0-9]* differ, '
+ok status-differs-part has "$work/status.out" "  status:"
+fake ref-file 'echo "args: $*"; [ "$1" = init ] && echo a > notes.txt; exit 0'
+fake file 'echo "args: $*"; [ "$1" = init ] && echo b > notes.txt; exit 0'
+fake nofile 'echo "args: $*"'
+compare "$work/file.out" "$work/ref-file" "$work/file" g s
+ok file-differs last_is "$work/file.out" ' 2 differ, '
+ok file-differs-part has "$work/file.out" "  file notes.txt:"
+compare "$work/nofile.out" "$work/ref-file" "$work/nofile" g s
+ok file-missing last_is "$work/nofile.out" ' 2 differ, '
+ok file-missing-part has "$work/nofile.out" "  file notes.txt:"
+
+fake render-ref 'if [ "$1" = render ]; then echo json-in; else echo "args: $*"; fi'
+fake render-node 'if [ "$1" = render ]; then echo json-in | "$OZEN_NODE" --kind x; else echo "args: $*"; fi'
+compare "$work/render.out" "$work/render-ref" "$work/render-node" g s
+ok render-stand-in last_is "$work/render.out" ' 0 differ, '
+fake init-ref 'if [ "$1" = init ]; then echo "files:"; else echo "args: $*"; fi'
+fake init-ls 'if [ "$1" = init ]; then echo "files:$(ls -A)"; else echo "args: $*"; fi'
+compare "$work/init.out" "$work/init-ref" "$work/init-ls" g s
+ok init-folder last_is "$work/init.out" ' 0 differ, '
+fake env-ref 'echo ok'
+fake env-probe "bad=0
+for a in \"\$@\"; do case \$a in /*) bad=1 ;; esac; done
+[ \"\$LC_ALL\" = C ] && [ \"\$TZ\" = UTC ] || bad=1
+case \$PWD in $work/in|$work/in/*) bad=1 ;; esac
+[ \"\$*\" = 'check --kitchen home a.ozen' ] && { [ -f a.ozen ] && [ -f b.ozen ] || bad=1; }
+[ \$bad = 0 ] && echo ok || echo bad"
+compare "$work/env.out" "$work/env-ref" "$work/env-probe" g s
+ok absolute-path last_is "$work/env.out" ' 0 differ, '
+fake hang 'if [ "$1" = --version ]; then sleep 5; fi; echo "args: $*"'
+compare "$work/hang.out" --timeout 1 "$work/ref" "$work/hang" g s
+ok hang last_is "$work/hang.out" ' 1 differ, '
+ok hang-shown has "$work/hang.out" "timeout"
+fake v1 'if [ "$1" = --version ]; then echo v1; else echo "args: $*"; fi'
+fake v2 'if [ "$1" = --version ]; then echo v2; else echo "args: $*"; fi'
+compare "$work/diff.out" "$work/v1" "$work/v2" g s
+diff_shown() { has "$work/diff.out" "differ: <global> | version" && has "$work/diff.out" "-v1" && has "$work/diff.out" "+v2"; }
+ok diff-shown diff_shown
+fake long1 'if [ "$1" = --version ]; then seq 1 100; else echo "args: $*"; fi'
+fake long2 'if [ "$1" = --version ]; then seq 101 200; else echo "args: $*"; fi'
+compare "$work/long.out" "$work/long1" "$work/long2" g s
+ok diff-shown-20 test "$(grep -c '^    ' "$work/long.out")" -le 20
+
+sed 's/RECIPE_EMIT_RECORD = 64/RECIPE_EMIT_RECORD = 64,\n  RECIPE_EMIT_FOO = 128/' "$root/core/include/ozen.h" > "$work/ozen.h"
+compare "$work/header.out" --header "$work/ozen.h" "$work/ref" "$work/ref" g s
+ok header-new-emit has "$work/header.out" "path table: check.emit-foo missing"
+ok header-new-emit-status status_is "$work/header.out" 1
+compare "$work/usage.out" "$work/ref" "$work/usage-new-debug" g s
+ok usage-new-debug has "$work/usage.out" "path table: debug.newmode missing"
+ok usage-new-debug-status status_is "$work/usage.out" 1
+
+compare "$work/empty.out" "$work/ref" "$work/ref" empty
+ok empty-input last_is "$work/empty.out" '^compare: 0 contexts, 0 runs, '
+ok empty-input-status status_is "$work/empty.out" 1
+compare "$work/none.out" "$work/ref" "$work/ref" none
+ok no-runs last_is "$work/none.out" '^compare: 0 contexts, 0 runs, '
+ok no-runs-status status_is "$work/none.out" 1
+fake entries 'bash '"$here"'/golden-entries.sh "$@"; echo g/extra.ozen'
+compare "$work/entries.out" --entries-script "$work/entries" "$work/ref" "$work/ref" g s
+ok entries-count has "$work/entries.out" "entries: 3 read, 4 from"
+ok entries-count-status status_is "$work/entries.out" 1
+
+fake alloc 'if [ "$*" = "check --format json --max-nodes 50 b.ozen" ]; then echo other; else echo "args: $*"; fi'
+printf 'g/b.ozen --max-nodes 50 | check.json | allocations\n' > "$work/changed"
+compare "$work/allowed.out" --changed "$work/changed" "$work/ref" "$work/alloc" g s
+ok changed-allowed last_is "$work/allowed.out" ' 0 differ, 1 allowed, 0 stale$'
+ok changed-allowed-status status_is "$work/allowed.out" 0
+compare "$work/stale.out" --changed "$work/changed" "$work/ref" "$work/ref" g s
+ok changed-stale last_is "$work/stale.out" ' 0 differ, 0 allowed, 1 stale$'
+ok changed-stale-status status_is "$work/stale.out" 1
+printf 'g/b.ozen --max-nodes 50 | check.json | \n' > "$work/noreason"
+compare "$work/noreason.out" --changed "$work/noreason" "$work/ref" "$work/alloc" g s
+ok changed-no-reason has "$work/noreason.out" "changed: line 1: want CONTEXT | PATH | REASON"
+ok changed-no-reason-status status_is "$work/noreason.out" 1
+printf 'g/a.ozen --kitchen home | check | allocations\n' > "$work/notalloc"
+compare "$work/notalloc.out" --changed "$work/notalloc" "$work/ref" "$work/ref" g s
+ok changed-not-alloc has "$work/notalloc.out" "changed: line 1: the context has neither --max- nor --fail-alloc-at"
+ok changed-not-alloc-status status_is "$work/notalloc.out" 1
+
+repo=$work/repo
+mkdir -p "$repo" "$work/clean" "$work/bin"
+git -C "$root" archive HEAD core cli stdlib estimates reference/agents-template.md VERSION | tar -x -C "$repo"
+git -C "$repo" init -q
+git -C "$repo" add -A
+git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -q -m snapshot
+git -C "$repo" archive HEAD stdlib estimates | tar -x -C "$work/clean"
+committed=$(head -n 1 "$repo/VERSION")
+echo 9.9.9 > "$repo/VERSION"
+first=$(cd "$repo/stdlib" && find . -name '*.ozen' | LC_ALL=C sort | head -n 1)
+echo '// changed in the working tree' >> "$repo/stdlib/$first"
+printf '#!/bin/sh\nprintf "%%s\\n" "$*" >> %s/cc.log\nexec gcc "$@"\n' "$work" > "$work/cc-log"
+chmod +x "$work/cc-log"
+(cd "$repo" && CC="$work/cc-log" bash "$here/build-plain.sh" HEAD "$work/b1") > "$work/b1.out" 2>&1
+(cd "$repo" && bash "$here/build-plain.sh" HEAD "$work/b2") > "$work/b2.out" 2>&1
+ok build-from-rev test "$("$work/b1/ozen" --version 2>/dev/null)" = "ozen $committed"
+embedded() {
+  "$work/b1/ozen" debug embedded-std 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/clean/stdlib") &&
+    "$work/b1/ozen" debug embedded-estimates 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/clean/estimates")
+}
+ok embedded-std embedded
+flags_from_cmake() {
+  local f n=0
+  local flags=(-O3 -DNDEBUG "-std=c$(sed -n 's/^set(CMAKE_C_STANDARD \([0-9]*\))$/\1/p' "$repo/core/CMakeLists.txt")")
+  read -r -a more <<< "$(sed -n 's/^add_compile_options(\(.*\))$/\1/p' "$repo/core/CMakeLists.txt" | head -n 1)"
+  flags+=("${more[@]}")
+  [ ${#more[@]} -ge 5 ] || return 1
+  while IFS= read -r line; do
+    case " $line " in *" -c "*) ;; *) continue ;; esac
+    n=$((n + 1))
+    for f in "${flags[@]}"; do
+      case " $line " in *" $f "*) ;; *) echo "missing $f: $line" >&2; return 1 ;; esac
+    done
+  done < "$work/cc.log"
+  [ "$n" -ge 10 ]
+}
+ok flags-from-cmake flags_from_cmake
+ok build-twice cmp -s "$work/b1/ozen" "$work/b2/ozen"
+printf '#!/bin/sh\necho clang >> %s/clang.log\nout=\nwhile [ $# -gt 0 ]; do [ "$1" = -o ] && out=$2; shift; done\nprintf "#!/bin/sh\\n" > "$out"\nchmod +x "$out"\n' "$work" > "$work/bin/clang"
+chmod +x "$work/bin/clang"
+(cd "$repo" && PATH="$work/bin:$PATH" CC=clang bash "$here/build-plain.sh" HEAD "$work/b3") > "$work/b3.out" 2>&1
+cc_clang() {
+  local want
+  want=$(( $(git -C "$repo" ls-files 'core/src/*.c' | wc -l) + 2 ))
+  [ -s "$work/clang.log" ] && [ -x "$work/b3/ozen" ] && [ "$(ls "$work"/b3/obj/core/*.o | wc -l)" -eq "$want" ]
+}
+ok cc-clang cc_clang
+
+echo "test-compare-outputs: $cases cases, $failed failed"
+[ "$failed" -eq 0 ]
