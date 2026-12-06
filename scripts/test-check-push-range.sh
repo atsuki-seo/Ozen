@@ -83,6 +83,27 @@ expect address-allowed "$r" 0 '^push-range: 1 commits, 1 added lines, 0 findings
 r=$(new_repo); commit "$r" notes.txt "write to t@example.org or noreply@github.com and wait" "ask t@example.org or me"
 expect address-in-text "$r" 0 '^push-range: 1 commits, 1 added lines, 0 findings$' HEAD~1..HEAD
 
+r=$(new_repo); commit "$r" notes.txt "write to t@example.org and $other"
+expect address-after-allowed "$r" 1 "^[0-9a-f]+ notes.txt: an address that no line allows: $other\$" HEAD~1..HEAD
+
+longer=t@example.org; longer=$longer.personal.test
+r=$(new_repo); commit "$r" notes.txt "write to $longer"
+expect address-allowed-prefix "$r" 1 "^[0-9a-f]+ notes.txt: an address that no line allows: $longer\$" HEAD~1..HEAD
+
+copy=$(mktemp -d "$work/copy.XXXX")
+cp "$here/check-push-range.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$copy/"
+printf '(broken\ta line that is no regular expression\n' >> "$copy/email-allowed.txt"
+r=$(new_repo); commit "$r" notes.txt "write to $other"
+cases=$((cases + 1))
+set +e
+out=$(cd "$r" && "$copy/check-push-range.sh" HEAD~1..HEAD 2>&1)
+st=$?
+set -e
+if [ "$st" -ne 2 ] || ! grep -qE 'email-allowed.txt:[0-9]+: not an extended regular expression$' <<< "$out"; then
+  echo "FAIL email-list-bad-regex: status $st (want 2) in: $out" >&2
+  failed=$((failed + 1))
+fi
+
 r=$(new_repo)
 git -C "$r" checkout -q -b side; commit "$r" side.txt "uses $name here"; side=$(git -C "$r" rev-parse HEAD)
 git -C "$r" checkout -q main; commit "$r" main.txt "main"
