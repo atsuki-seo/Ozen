@@ -393,7 +393,7 @@ jobs:
         run: |
           want=$(awk '$1 == "xcode" { print $2 }' toolchain.txt)
           sudo xcode-select -s "/Applications/Xcode_${want}.app"
-          got=$(xcodebuild -version | head -n 1)
+          got=$(xcodebuild -version | sed -n 1p)
           echo "runner image: ${ImageOS:-?} ${ImageVersion:-?}"
           echo "$got"
           [ "$got" = "Xcode $want" ] || { echo "Xcode is '$got', toolchain.txt pins $want" >&2; exit 1; }
@@ -525,7 +525,7 @@ jobs:
         run: |
           want=$(awk '$1 == "ndk" { print $2 }' toolchain.txt)
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$sdk" --licenses > /dev/null
+          "$sdk" --licenses < <(yes) > /dev/null
           "$sdk" "ndk;$want" platform-tools emulator "system-images;android-34;default;x86_64" > /dev/null
           ndk="$ANDROID_HOME/ndk/$want"
           got=$(sed -nE 's/^Pkg\.Revision *= *//p' "$ndk/source.properties")
