@@ -395,6 +395,7 @@ Its fields are the fields of `type Options` in `std`:
 | `prefer` | what the schedule favours: `fewerWashes`, `lessWaiting`, `fewerTools`, `steadyPace` | `--prefer` |
 | `diners` | the list of diners, each a `Diner { picks, allergies }` | |
 | `strict` | `on` turns the diagnostic group `strict` (vague amounts) into errors | `--strict` |
+| `estimates` | `off` turns the estimates off: no `EST` diagnostic and no `ASM010`, and a step whose time only they give has none ([estimates.md](estimates.md#turning-them-off)) | `--estimates` |
 | `allow`, `warn`, `deny` | lists of diagnostic names, as strings, whose severity to change | `--allow`, `--warn`, `--deny` |
 
 A flag replaces the same field of the block. A severity is decided in this order, later

@@ -1047,24 +1047,7 @@ import dashi.pantry.fish as fish  // an alias
 
 ### 4.8 Removed in 0.3
 
-Version 0.3 removed syntax that had no meaning of its own, or whose meaning another form already gave. A file that still uses one of these constructs gets `SYN018 removedSyntax`, with the word and its replacement; the parser skips the construct and goes on, so one run lists every place to change. The words `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay reserved. The reference lists the same table ([Removed syntax](../reference/language.md#removed-syntax)).
-
-| Construct | Word | Replacement | Why |
-| --- | --- | --- | --- |
-| `parallel { branch a { ... } }` | `parallel` | data flow | The schedule follows the flow of data only (§4.2); a `branch` only fixed the written order, and the names bound in it were lost after the block |
-| `macro m(x) { quote { ... } }` | `macro` | an action with `steps` | An action with `steps` reuses steps and is checked where it is defined (§4.3) |
-| `quote { ... }` outside a macro | `quote` | an action with `steps` | As for `macro` |
-| `$x` | `$` | an action with `steps` | As for `macro` |
-| `for x in xs { ... }` | `for` | `repeat` | `repeat` with a count covers the cases; `if` and `repeat` stay |
-| `action a(x: Food) -> x where x: Trait` | `where` | `Food<Trait>` | It did what a trait in `<...>` does, with another diagnostic |
-| `recipe r requires Oven { ... }` | `requires` | `uses` | A requirement is stated in the `uses` of an action (§4.2) |
-| `tool t { ... }` | `tool` | `kind` | It reached the syntax tree and nothing else; equipment is a `kind` |
-| `resource r` | `resource` | `kind` | A declared resource had no capacity; `hands` is compiler-known |
-| `a <-> b` | `<->` | none | It reached the syntax tree and nothing else |
-| `rule after T: wash before any use` | `before any use` | `wash` | A rule's default case says the same |
-| a duration after the `uses` list (`hands, Counter for 2 min`) | `uses for` | `takes` | `takes` is the one place of a duration (§4.4) |
-| `variant v { steps { ... } }` | `steps in variant` | `takes` | The core read `steps` only directly inside an action |
-| a `kitchen` with the type `Options` after its name | `kitchen : Options` | `options` | Today's conditions are their own declaration (§4.2) |
+Version 0.3 removed syntax that had no meaning of its own, or whose meaning another form already gave. A file that still uses one of these constructs gets `SYN018 removedSyntax`, with the word and its replacement; the parser skips the construct and goes on, so one run lists every place to change. The words `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay reserved. The reference lists each removed construct with its word and its replacement ([Removed syntax](../reference/language.md#removed-syntax)).
 
 The forms of action definitions changed too: a food parameter with a one-letter type (`T<...>`) is now written `x: Food<...>`, an output names the parameter (`-> x<...>`), and today's list of people is `diners: [Diner { picks, allergies }]` (`Person`, `people:` and `avoids:` are gone). The diagnostics of the removed syntax are retired: `LIN004 parallelConsume`, `SYN012 quotePlacement`, `SYN013 spliceOutsideQuote`, `SYN014 macroBody`, `NAM016 undefinedInMacro`, `TYP016 spliceNotName` and `TYP010 whereUnsatisfied` (§6.1).
 
