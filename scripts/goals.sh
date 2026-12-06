@@ -1242,19 +1242,24 @@ for id in "${ids[@]}"; do
   fails=0
   if [ "$summary" -eq 1 ]; then
     run_goal "$id" "$fn" >/dev/null 2>&1
-    if [ "$fails" -eq 0 ]; then echo "$id pass"; else echo "$id fail"; status=1; fi
   else
     echo "== $id"
     run_goal "$id" "$fn"
-    if [ "$fails" -eq 0 ]; then
-      echo "goal $id: pass ($checks checks)"
-    else
-      echo "goal $id: FAIL ($fails of $checks checks)"
-      status=1
-    fi
+  fi
+  ok=0
+  [ "$fails" -eq 0 ] && [ "$checks" -gt 0 ] && ok=1
+  [ "$ok" -eq 1 ] || status=1
+  if [ "$summary" -eq 1 ]; then
+    if [ "$ok" -eq 1 ]; then echo "$id pass"; else echo "$id fail"; fi
+  elif [ "$ok" -eq 1 ]; then
+    echo "goal $id: pass ($checks checks)"
+  elif [ "$checks" -eq 0 ]; then
+    echo "goal $id: FAIL (no checks)"
+  else
+    echo "goal $id: FAIL ($fails of $checks checks)"
   fi
   if [ -n "$results" ]; then
-    if [ "$fails" -eq 0 ]; then echo "$id pass"; else echo "$id fail"; fi >> "$results"
+    if [ "$ok" -eq 1 ]; then echo "$id pass"; else echo "$id fail"; fi >> "$results"
   fi
 done
 exit $status
