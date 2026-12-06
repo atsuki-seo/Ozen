@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import argparse
+import concurrent.futures
+import difflib
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+EMITS = ["ir", "schedule", "steps", "signatures", "definitions", "types", "record"]
+OUTPUT_VALUED = {"--format", "--emit", "--estimates", "-o", "--output", "--kind", "--lang", "--dialect", "--stage"}
+OUTPUT_BARE = {"--record", "--strict", "--fixes", "--no-spans", "--rules"}
+VALUED = {"--entry", "--kitchen", "-k", "--options", "--allow", "--deny", "--warn", "-s", "--servings", "-c", "--cooks",
+          "-t", "--serve-at", "--cleanup", "--prefer", "--max-depth", "--max-input-bytes", "--max-nodes", "--max-steps",
+          "--fail-alloc-at", "--name"} | OUTPUT_VALUED
+COMMANDS = {"check", "build", "render", "bundle", "unbundle", "init"}
+
+CONTEXT_PATHS = {
+    "check": ["check"],
+    "check.json": ["check", "--format", "json"],
+    "check.sarif": ["check", "--format", "sarif"],
+    **{f"check.emit-{e}": ["check", "--format", "json", "--emit", e] for e in EMITS},
+    "check.emit-all": ["check", "--format", "json", "--emit", ",".join(EMITS)],
+    "check.mask-bindings": ["check", "--format", "json", "--emit", "ir,schedule,steps,definitions"],
+    "check.mask-bindings-types": ["check", "--format", "json", "--emit", "ir,schedule,steps,definitions,types"],
+    "check.mask-golden-json": ["check", "--format", "json", "--emit", "ir,schedule,steps,signatures,definitions,types"],
+    "check.text.emit-schedule": ["check", "--emit", "schedule"],
+    "check.text.emit-steps": ["check", "--emit", "steps"],
+    "check.estimates-on": ["check", "--estimates", "on"],
+    "check.estimates-off": ["check", "--estimates", "off"],
+    "check.json.estimates-off": ["check", "--format", "json", "--estimates", "off", "--emit", "ir,schedule,steps"],
+    "check.record": ["check", "--record"],
+    "check.record.json": ["check", "--record", "--format", "json", "--emit", "record"],
+    "check.strict": ["check", "--strict"],
+    "check.strict.json": ["check", "--strict", "--format", "json"],
+    "check.fixes": ["check", "--fixes"],
+    "debug.steps": ["debug", "steps"],
+    "debug.requires": ["debug", "requires"],
+    "debug.ir": ["debug", "ir"],
+    "debug.schedule": ["debug", "schedule"],
+    "debug.schedule.json": ["debug", "schedule", "--format", "json"],
+    "debug.schedule.estimates-on": ["debug", "schedule", "--estimates", "on"],
+    "debug.schedule.estimates-off": ["debug", "schedule", "--estimates", "off"],
+    "debug.ir.estimates-off": ["debug", "ir", "--estimates", "off"],
+    "debug.record": ["debug", "record", "--record"],
+    "debug.definitions": ["debug", "definitions"],
+    "debug.entry": ["debug", "entry"],
+    "render": ["render", "--kind", "recipe", "--lang", "en"],
+    "build": ["build"],
+    "build.sarif": ["build", "--format", "sarif"],
+}
+PACKAGE_PATHS = {"debug.modules": ["debug", "modules"], "bundle": ["bundle"], "bundle.unbundle": None}
+FILE_PATHS = {"debug.ast": ["debug", "ast"], "debug.ast.no-spans": ["debug", "ast", "--no-spans"],
+              "debug.ast.rules": ["debug", "ast", "--rules"]}
+GLOBAL_PATHS = {
+    "usage": [],
+    "version": ["--version"],
+    "debug.fields": ["debug", "fields"],
+    "debug.annotations": ["debug", "annotations"],
+    "debug.std-check": ["debug", "std-check"],
+    "debug.embedded-std": ["debug", "embedded-std"],
+    "debug.embedded-estimates": ["debug", "embedded-estimates"],
+    "debug.options": ["debug", "options"],
+    "option.long-forms": ["debug", "options", "--servings", "3", "--cooks", "2", "--serve-at", "18:00", "--cleanup",
+                          "afterMeal", "--prefer", "a,b", "--strict", "--estimates", "off", "--allow", "x", "--warn",
+                          "y", "--deny", "z"],
+    "option.short-forms": ["debug", "options", "-s", "3", "-c", "2", "-t", "18:00"],
+    "option.short-kitchen": ["check", "-k", "home"],
+    "option.short-output": ["bundle", "-o", "out.ozen"],
+    "option.unknown": ["check", "--bogus"],
+    "option.missing-value": ["check", "--kitchen"],
+    "option.emit-unknown": ["check", "--emit", "bogus"],
+    "option.format-unknown": ["check", "--format", "bogus"],
+    "option.estimates-unknown": ["check", "--estimates", "maybe"],
+    "init": ["init"],
+    "init.dir": ["init", "kitchenNotes", "--name", "notes"],
+}
+WRITERS = {"build", "bundle", "unbundle", "init"}
+ARGV0 = "ozen"
+NODE_STAND_IN = "#!/bin/sh\nexec cat\n"
+
+
+def fail(message):
+    sys.stderr.write(f"compare-outputs: {message}\n")
+    sys.exit(2)
+
+
+def entries_of(top):
+    packages = set()
+    for base, _dirs, names in os.walk(top):
+        if "expected.out" in names or "expect.yaml" in names:
+            packages.add(base)
+    found = []
+    for base, dirs, names in os.walk(top):
+        dirs.sort()
+        if base in packages:
+            found.append(base)
+        if any(base == p or base.startswith(p + os.sep) for p in packages):
+            continue
+        found += [os.path.join(base, n) for n in names if n.endswith(".ozen")]
+    return sorted(set(found))
+
+
+def args_lines(entry):
+    lines = []
+    if os.path.isdir(entry):
+        path = os.path.join(entry, "args")
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8", errors="replace") as f:
+                lines = [line.rstrip("\n") for line in f if line.strip()]
+    else:
+        with open(entry, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if not line.startswith("// args: "):
+                    break
+                lines.append(line[len("// args: "):].rstrip("\n"))
+    return lines or ["check"]
+
+
+def context_of(line):
+    words = line.split()
+    k = 0
+    if words and words[0] == "debug":
+        k = 2
+    elif words and words[0] in COMMANDS:
+        k = 1
+    kept = []
+    while k < len(words):
+        w = words[k]
+        if w in OUTPUT_VALUED:
+            k += 2
+        elif w in OUTPUT_BARE:
+            k += 1
+        elif w in VALUED and k + 1 < len(words):
+            kept += words[k:k + 2]
+            k += 2
+        else:
+            kept.append(w)
+            k += 1
+    return tuple(kept)
+
+
+def sample_contexts(sample):
+    # Read without PyYAML, which the lint may not have: only the keys the samples use.
+    with open(os.path.join(sample, "expect.yaml"), encoding="utf-8") as f:
+        text = f.read()
+    top = re.search(r"^entry: *(\S+)", text, re.M)
+    out = []
+    for block in re.split(r"^  - name:", text, flags=re.M)[1:]:
+        argv = []
+        for key, flag in (("kitchen", "--kitchen"), ("options", "--options"), ("cooks", "--cooks")):
+            m = re.search(rf"^    {key}: *(\S+)", block, re.M)
+            if m:
+                argv += [flag, m.group(1)]
+        m = re.search(r"^    entry: *(\S+)", block, re.M)
+        entry = m.group(1) if m else (top.group(1) if top else None)
+        if entry:
+            argv += ["--entry", entry]
+        m = re.search(r"^    args: *\[(.*)\]", block, re.M)
+        if m:
+            argv += [a.strip() for a in m.group(1).split(",") if a.strip()]
+        out.append(tuple(argv))
+    return out
+
+
+class Run:
+    __slots__ = ("context", "path", "folder", "argv", "private", "unbundle")
+
+    def __init__(self, context, path, folder, argv, private=False, unbundle=False):
+        self.context, self.path, self.folder, self.argv = context, path, folder, argv
+        self.private, self.unbundle = private, unbundle
+
+
+def plan_runs(inputs, tree):
+    runs, read = [], 0
+    for top in inputs:
+        for entry in entries_of(os.path.join(tree, top)):
+            rel = os.path.relpath(entry, tree)
+            is_dir = os.path.isdir(entry)
+            folder = rel if is_dir else os.path.dirname(rel)
+            target = [] if is_dir else [os.path.basename(entry)]
+            lines = args_lines(entry)
+            read += 1
+            contexts = sample_contexts(entry) if is_dir and os.path.isfile(os.path.join(entry, "expect.yaml")) else []
+            contexts += [context_of(line) for line in lines]
+            seen = []
+            for c in contexts:
+                if c not in seen:
+                    seen.append(c)
+            for ctx in seen:
+                cid = " ".join([rel, *ctx])
+                for name, head in CONTEXT_PATHS.items():
+                    runs.append(Run(cid, name, folder, [*head, *ctx, *target], private=head[0] in WRITERS))
+            for line in lines:
+                words = line.split()
+                runs.append(Run(" ".join([rel, *context_of(line)]), "as-written: " + line, folder, [*words, *target],
+                                private=bool(set(words) & (WRITERS | {"-o", "--output"}))))
+            if is_dir and os.path.isfile(os.path.join(entry, "package.ozen")):
+                for name, head in PACKAGE_PATHS.items():
+                    runs.append(Run(rel, name, folder, head or [], private=True, unbundle=head is None))
+            files = [entry] if not is_dir else sorted(
+                os.path.join(b, n) for b, _d, ns in os.walk(entry) for n in ns if n.endswith(".ozen"))
+            for f in files:
+                frel = os.path.relpath(f, tree)
+                for name, head in FILE_PATHS.items():
+                    runs.append(Run(frel, name, os.path.dirname(frel), [*head, os.path.basename(f)]))
+    package = next((r.folder for r in runs if r.path == "bundle"), None)
+    for name, argv in GLOBAL_PATHS.items():
+        folder = package if argv[:1] in (["check"], ["bundle"]) and package else None
+        runs.append(Run("<global>", name, folder, argv, private=True))
+    return runs, read
+
+
+def files_of(folder):
+    out = {}
+    for base, _dirs, names in os.walk(folder):
+        for n in names:
+            p = os.path.join(base, n)
+            with open(p, "rb") as f:
+                out[os.path.relpath(p, folder)] = f.read()
+    return out
+
+
+def execute(program, run, tree, scratch, env, timeout):
+    shutil.rmtree(scratch, ignore_errors=True)
+    os.makedirs(scratch)
+    if run.private:
+        cwd = os.path.join(scratch, "w")
+        if run.folder is None:
+            os.makedirs(cwd)
+        else:
+            shutil.copytree(os.path.join(tree, run.folder), cwd)
+        before = files_of(cwd)
+    else:
+        cwd = os.path.join(tree, run.folder)
+    parts = {}
+    try:
+        if run.unbundle:
+            b = subprocess.run([ARGV0, "bundle"], executable=program, cwd=cwd, env=env, capture_output=True,
+                               timeout=timeout)
+            parts["bundle status"] = str(b.returncode).encode()
+            parts["bundle stderr"] = b.stderr
+            with open(os.path.join(scratch, "b.ozen"), "wb") as f:
+                f.write(b.stdout)
+            cwd = scratch
+            argv = [ARGV0, "unbundle", "b.ozen", "-o", "u"]
+            before = files_of(cwd)
+        else:
+            argv = [ARGV0, *run.argv]
+        proc = subprocess.run(argv, executable=program, cwd=cwd, env=env, capture_output=True, timeout=timeout)
+        parts["stdout"], parts["stderr"], parts["status"] = proc.stdout, proc.stderr, str(proc.returncode).encode()
+    except subprocess.TimeoutExpired:
+        return {"timeout": b"timeout"}
+    if run.private or run.unbundle:
+        after = files_of(cwd)
+        for name in sorted(after):
+            if before.get(name) != after[name]:
+                parts["file " + name] = after[name]
+        for name in sorted(set(before) - set(after)):
+            parts["file " + name] = b"(removed)"
+    return parts
+
+
+def show(data):
+    return data.decode("utf-8", "replace").splitlines()
+
+
+def compare(base, new, run):
+    if "timeout" in base or "timeout" in new:
+        return ["timeout"]
+    lines = []
+    for part in sorted(set(base) | set(new)):
+        if base.get(part) == new.get(part):
+            continue
+        a = show(base[part]) if part in base else ["(missing)"]
+        b = show(new[part]) if part in new else ["(missing)"]
+        lines.append(f"  {part}:")
+        lines += ["    " + x for x in list(difflib.unified_diff(a, b, "base", "new", lineterm=""))[:20]]
+    return lines
+
+
+def read_changed(path):
+    allowed, bad = {}, []
+    with open(path, encoding="utf-8") as f:
+        for n, line in enumerate(f, 1):
+            if not line.strip():
+                continue
+            parts = [p.strip() for p in line.rstrip("\n").split(" | ")]
+            if len(parts) != 3 or not all(parts):
+                bad.append(f"changed: line {n}: want CONTEXT | PATH | REASON")
+            elif "--max-" not in parts[0] and "--fail-alloc-at" not in parts[0]:
+                bad.append(f"changed: line {n}: the context has neither --max- nor --fail-alloc-at")
+            else:
+                allowed[(parts[0], parts[1])] = parts[2]
+    return allowed, bad
+
+
+def usage_modes(program, env):
+    proc = subprocess.run([ARGV0], executable=program, env=env, capture_output=True, timeout=60)
+    modes = []
+    for line in (proc.stdout + proc.stderr).decode("utf-8", "replace").splitlines():
+        m = re.match(r"^\s*(?:usage:)?\s*ozen debug (\S+)", line)
+        if m:
+            modes += m.group(1).split("|")
+    return modes
+
+
+def header_kinds(header):
+    try:
+        with open(header, encoding="utf-8") as f:
+            text = f.read()
+    except OSError as e:
+        fail(f"cannot read {header}: {e.strerror}")
+    return [k.lower() for k in re.findall(r"\bRECIPE_EMIT_([A-Z]+)\b", text)]
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
+    ap.add_argument("--timeout", type=float, default=60)
+    ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
+    ap.add_argument("--entries-script", default=os.path.join(here, "golden-entries.sh"))
+    ap.add_argument("--list", action="store_true", help="print the runs instead of running them")
+    ap.add_argument("base")
+    ap.add_argument("new")
+    ap.add_argument("inputs", nargs="+")
+    a = ap.parse_args()
+
+    programs = [os.path.abspath(a.base), os.path.abspath(a.new)]
+    for p in programs:
+        if not os.access(p, os.X_OK):
+            fail(f"not a program: {p}")
+    allowed, bad = read_changed(a.changed) if a.changed else ({}, [])
+    work = tempfile.mkdtemp(prefix="compare-")
+    try:
+        tree = os.path.join(work, "tree")
+        for top in a.inputs:
+            if os.path.isabs(top) or not os.path.isdir(top):
+                fail(f"not a folder relative to here: {top}")
+            shutil.copytree(top, os.path.join(tree, top), symlinks=True)
+        node = os.path.join(work, "node")
+        with open(node, "w", encoding="utf-8") as f:
+            f.write(NODE_STAND_IN)
+        os.chmod(node, 0o755)
+        renderer = os.path.join(work, "renderer.mjs")
+        open(renderer, "w").close()
+        env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "LC_ALL": "C", "TZ": "UTC", "HOME": work,
+               "OZEN_NODE": node, "OZEN_RENDERER": renderer}
+
+        runs, read = plan_runs(a.inputs, tree)
+        if read == 0:
+            print("compare: 0 contexts, 0 runs, 0 differ, 0 allowed, 0 stale")
+            return 1
+        listed = subprocess.run(["bash", a.entries_script, *a.inputs], capture_output=True, text=True)
+        expected = len([line for line in listed.stdout.splitlines() if line.strip()])
+        if listed.returncode != 0 or read != expected:
+            print(f"entries: {read} read, {expected} from {a.entries_script}")
+            return 1
+        names = set(CONTEXT_PATHS) | set(PACKAGE_PATHS) | set(FILE_PATHS) | set(GLOBAL_PATHS)
+        missing = [f"check.emit-{k}" for k in header_kinds(a.header) if f"check.emit-{k}" not in names]
+        missing += [f"debug.{m}" for m in usage_modes(programs[1], env) if f"debug.{m}" not in names]
+        for name in missing:
+            print(f"path table: {name} missing")
+        if missing:
+            return 1
+        if a.list:
+            for r in runs:
+                print(f"{r.context} | {r.path} | {' '.join(r.argv) if not r.unbundle else 'bundle; unbundle b.ozen -o u'}"
+                      f" | {r.folder if r.folder is not None else '(fresh folder)'}")
+            return 0
+
+        def one(item):
+            i, run = item
+            scratch = os.path.join(work, "runs", str(i))
+            out = [execute(p, run, tree, scratch, env, a.timeout) for p in programs]
+            shutil.rmtree(scratch, ignore_errors=True)
+            return run, compare(*out, run)
+
+        differ = allowed_n = 0
+        found = set()
+        with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
+            for run, lines in ex.map(one, enumerate(runs), chunksize=8):
+                if not lines:
+                    continue
+                key = (run.context, run.path)
+                found.add(key)
+                if key in allowed:
+                    allowed_n += 1
+                    continue
+                differ += 1
+                print(f"differ: {run.context} | {run.path}")
+                for line in lines:
+                    print(line)
+        stale = [k for k in allowed if k not in found]
+        for k in stale:
+            print(f"stale: {k[0]} | {k[1]}")
+        for line in bad:
+            print(line)
+        contexts = len({r.context for r in runs})
+        if not runs:
+            print("compare: no context or no run")
+        print(f"compare: {contexts} contexts, {len(runs)} runs, {differ} differ, {allowed_n} allowed, {len(stale)} stale")
+        return 1 if differ or stale or bad or not runs or not contexts else 0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
