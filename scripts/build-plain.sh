@@ -21,6 +21,8 @@ read -r -a warn <<< "$(awk '/^add_compile_options\(/ { sub(/^add_compile_options
 [ ${#warn[@]} -gt 0 ] || { echo "build-plain: no add_compile_options line in core/CMakeLists.txt" >&2; exit 1; }
 std=$(sed -n 's/^set(CMAKE_C_STANDARD \([0-9]*\))$/\1/p' core/CMakeLists.txt)
 [ -n "$std" ] || { echo "build-plain: no CMAKE_C_STANDARD in core/CMakeLists.txt" >&2; exit 1; }
+# gcc 13 knows C23 only as -std=c2x, the spelling CMake 3.28 passes it.
+if [ "$std" = 23 ] && ! "$cc" -std=c23 -E -x c /dev/null >/dev/null 2>&1; then std=2x; fi
 flags=("-std=c$std" -O3 -DNDEBUG "${warn[@]}")
 version=$(head -n 1 VERSION)
 
