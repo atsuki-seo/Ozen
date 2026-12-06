@@ -28,8 +28,24 @@ NOMINAL = re.compile(r"property nominalCutSize = \{([^}]*)\}")
 SIZE = re.compile(r"(\w+): *([0-9.]+) *(mm|cm)")
 
 
+LAYERS = {}
+
+
+def read_layers(path):
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError as e:
+        sys.exit(f"check-estimates-layer: cannot read {path}: {e.strerror}")
+    for m in re.finditer(r"^\s*OZNI_DIAG_LAYER\(\s*([A-Z]{3})\s*,\s*([A-Z]+)\s*\)", text, re.M):
+        LAYERS[m.group(1)] = m.group(2)
+    for m in re.finditer(r"^\s*OZNI_DIAG_CODE_LAYER\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]+)\s*\)", text, re.M):
+        LAYERS[m.group(1)] = m.group(2)
+    if "ANALYSIS" not in LAYERS.values():
+        sys.exit(f"check-estimates-layer: no diagnostic of the analysis layer in {path}")
+
+
 def own(code):
-    return code.startswith("EST") or code == "ASM010"
+    return LAYERS.get(code, LAYERS.get(code[:3])) == "ANALYSIS"
 
 
 def without_estimates(argv):
@@ -331,8 +347,10 @@ def main():
     ap.add_argument("--until-base")
     ap.add_argument("--package", default=os.path.join(HERE, "..", "estimates"))
     ap.add_argument("--since")
+    ap.add_argument("--layers", default=os.path.join(HERE, "..", "core", "src", "diag_layers.def"))
     ap.add_argument("dirs", nargs="+")
     a = ap.parse_args()
+    read_layers(a.layers)
     if (a.ir_base or a.until_base) and not a.since:
         ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
