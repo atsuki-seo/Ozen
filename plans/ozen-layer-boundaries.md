@@ -501,10 +501,10 @@ pairs="scripts/test-compare-outputs.sh:scripts/compare-outputs.py scripts/test-c
        scripts/test-check-estimates-separate.sh:scripts/check-estimates-separate.py
        scripts/test-check-estimates-layer.sh:scripts/check-estimates-layer.py
        scripts/test-check-diag-registry.sh:scripts/check-diag-registry.sh scripts/test-goals.sh:scripts/goals.sh"
-# body REV DROP SPARE: scripts/goals.sh at REV without LINT_BASE_MS and without the functions matching DROP but not SPARE
+# body REV DROP SPARE: scripts/goals.sh at REV without LINT_BASE_MS and without the functions matching DROP but not SPARE; same compares them with blank lines ignored, since a goal function added or removed leaves its blank line
 body() { git show "${1}:scripts/goals.sh" | awk -v drop="$2" -v spare="$3" \
   '/^LINT_BASE_MS=/ {next} $0 ~ drop && (spare == "" || $0 !~ spare) {s=1} !s {print} s && /^}/ {s=0}'; }
-same() { diff -q <(body "$1^" "$2" "$3") <(body "$1" "$2" "$3") >/dev/null; }
+same() { diff -qB <(body "$1^" "$2" "$3") <(body "$1" "$2" "$3") >/dev/null; }
 bad=0 commits=0; declare -A changed last
 for pair in $pairs; do last[${pair##*:}]=lb-start; done
 for c in $(git rev-list --reverse lb-start..HEAD); do
@@ -524,7 +524,7 @@ for c in $(git rev-list --reverse lb-start..HEAD); do
     [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; bad=1; continue; }
     w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" || { echo "cannot check out the parent of $c"; bad=1; continue; }
     out=$(cd "$w" && bash "$t" 2>/dev/null | tail -n 1)
-    [[ $out =~ ^[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$out'"; bad=1; }
+    [[ $out =~ ^([A-Za-z0-9-]+:\ )?[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$out'"; bad=1; }
     git worktree remove --force "$w"
   done
 done
@@ -821,3 +821,4 @@ Each task moves code only; its commit updates `scripts/layers.txt` and `scripts/
 - Mutation check: `test-check-estimates-separate.sh` — S1700, accept `C`: failed plan-c-malformed. Restored: pass
 - Mutation check: `test-check-estimates-separate.sh` — S1701, keep `\b`: failed upper-case-word, underscore-word. Restored: pass
 - Mutation check: `test-check-estimates-separate.sh` — S1702, skip only `estimate.c`: failed estimate-files-skipped. Restored: pass
+- Correction of §5 (`G-LB-TEST-FIRST`), 2026-12-06, found at P1-6: every self-test prints its name before `<n> cases, <k> failed` (`test-check-layers: 26 cases, 26 failed`), so the pattern anchored at `^[0-9]+` never matched; it now allows `<name>: ` before the count, as D264 says "ends with". `same` compares the two forms with `diff -qB`: adding `goal_G_CORE_LAYERS` left its blank line after `body` dropped the function, and the commit counted as a change of `scripts/goals.sh`. With both, the goal's only failures are the four checkers not changed yet (`check-tables.py`, `check-estimates-layer.py`, `check-diag-registry.sh`, `goals.sh`).

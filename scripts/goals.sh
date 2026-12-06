@@ -1255,7 +1255,7 @@ goal_G_LB_TEST_FIRST() {
   out=$(
     body() { git show "${1}:scripts/goals.sh" 2>/dev/null | awk -v drop="$2" -v spare="$3" \
       '/^LINT_BASE_MS=/ {next} $0 ~ drop && (spare == "" || $0 !~ spare) {s=1} !s {print} s && /^}/ {s=0}'; }
-    same() { diff -q <(body "$1^" "$2" "$3") <(body "$1" "$2" "$3") >/dev/null; }
+    same() { diff -qB <(body "$1^" "$2" "$3") <(body "$1" "$2" "$3") >/dev/null; }
     bad=0 commits=0; declare -A changed last
     for pair in $pairs; do last[${pair##*:}]=lb-start; done
     for c in $(git rev-list --reverse lb-start..HEAD); do
@@ -1275,7 +1275,7 @@ goal_G_LB_TEST_FIRST() {
         [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; bad=1; continue; }
         w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null || { echo "cannot check out the parent of $c"; bad=1; continue; }
         o=$(cd "$w" && bash "$t" 2>/dev/null | tail -n 1)
-        [[ $o =~ ^[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$o'"; bad=1; }
+        [[ $o =~ ^([A-Za-z0-9-]+:\ )?[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$o'"; bad=1; }
         git worktree remove --force "$w"
       done
     done
