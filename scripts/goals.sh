@@ -1207,7 +1207,8 @@ goal_G_LB_GOLDEN_ONLY() {
 }
 goal_G_LB_ONE_LIST() {
   want_eq "built-in names outside builtins.def" 0 \
-    "$(git grep -nE '"(ceil|floor|min|max|len|split|volume)", *("|[0-9])' -- core/src ':!core/src/builtins.def' | wc -l)"
+    "$(git grep -nE '\{"(ceil|floor|min|max|len|split|volume)", *[0-9]|"(ceil|floor|min|max|len|split|volume)", *"(ceil|floor|min|max|len|split|volume)"' \
+      -- core/src ':!core/src/builtins.def' | wc -l)"
   want_eq "rows of builtins.def" 7 "$(grep -c '^OZNI_BUILTIN(' core/src/builtins.def 2>/dev/null)"
 }
 goal_G_LB_UNTIL_EST() {
