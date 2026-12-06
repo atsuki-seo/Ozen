@@ -7,15 +7,12 @@ import re
 import subprocess
 import sys
 
-TOOLS = ["node", "npx", "cmake", "ctest", "gh", "gcc", "clang", "swiftc", "javac", "java", "emcc", "emcmake",
-         "nm", "objdump", "unzip", "google-chrome", "adb", "xcodebuild", "xcrun"]
+TOOLS = ["node", "npx", "cmake", "ctest", "gh", "gcc", "clang", "swiftc", "swift", "javac", "java", "emcc", "emcmake",
+         "nm", "objdump", "ar", "unzip", "google-chrome", "adb", "xcodebuild", "xcrun"]
 MODULES = ["yaml", "jsonschema", "openpyxl"]
 CLASSES = ("push", "schedule", "tag")
 SCHEDULE_IF = ("github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || "
                "startsWith(github.ref, 'refs/tags/v')")
-SCRIPT_PATH = r"((?:scripts|tools|bindings|renderers/tools|tests/samples|tests/props|\.githooks)/[\w./-]*\w)"
-CALLED = re.compile(r"(?:^|[;&|(`]|\$\(|\bthen\b|\bdo\b|\belse\b)\s*[\"']?(?:(?:bash|sh|python3|node|exec)(?:\s+-[A-Za-z]+)*\s+[\"']?)?"
-                    + SCRIPT_PATH + r"(?![\w./-])", re.M)
 PLAN_TAG = re.compile(r"(?<![\w-])(plan-start|refresh-start|es-start)(?![\w-])")
 REVISION_TAG = re.compile(r"(?<![\w./-])(rewrite-[\w-]+|mixture-[\w-]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:start|end))(?![\w-])")
 PLAN_PATH = "plans/"
@@ -24,6 +21,15 @@ IN_PROGRESS = "In progress: its goals are in scripts/plan-goals.txt."
 ENDED = "Every plan below has ended"
 PLAN_ITEM = re.compile(r"^- `(" + re.escape(PLAN_PATH) + r"[^`]+\.md)`:")
 PLAN_PREFIX = re.compile(r"`(G-[A-Z0-9]+-)\*`")
+BASE_TOOLS = "scripts/base-tools.txt"
+BUILT = "build/"
+PY_LIST = re.compile(r"(?:subprocess\.\w+|Popen|check_output|check_call)\(\s*\[\s*([\"'])([^\"']+)\1"
+                     r"(?:\s*,\s*([\"'])([^\"']+)\3)?")
+PY_STRING = re.compile(r"os\.system\(\s*([\"'])(.+?)\1|subprocess\.\w+\(\s*([\"'])(.+?)\3[^)\n]*shell\s*=\s*True")
+JS_CALL = re.compile(r"(?:(?<![.\w])|(?<=child_process\.))(spawn\w*|execFile\w*|execSync|exec)\(\s*([\"'`])([^\"'`]+)\2")
+PY_MODULE = re.compile(r"[\"']-m[\"']\s*,\s*[\"'](\w+(?:\.\w+)+)[\"']")
+HERE = re.compile(r"^\"?\$(?:here|\{here\})/([\w./-]*\w)\"?$")
+FAKE = re.compile(r"(?:>|ln\s+-s\S*\s+\S+)\s*[\"']?[^\s\"'<>]*/([\w.+-]+)[\"']?(?=\s|$)", re.M)
 
 
 class Repo:
@@ -122,27 +128,99 @@ def strip_comments(text):
     return "\n".join(line for line in text.split("\n") if not line.lstrip().startswith("#"))
 
 
-def called_scripts(repo, text, base=None):
-    found = []
-    for m in CALLED.finditer(strip_comments(text)):
-        p = m.group(1)
-        if repo.is_script(p) and p not in found:
-            found.append(p)
-    if base is not None:
-        for m in re.finditer(r"\$(?:here|\{here\})/([\w./-]*\w)", text):
-            p = os.path.normpath(os.path.join(base, m.group(1)))
-            if repo.is_script(p) and p not in found:
-                found.append(p)
-    for m in re.finditer(r"-m\s+(\w+(?:\.\w+)+)", text):
-        parts = m.group(1).split(".")
-        while len(parts) > 1:
-            p = "/".join(parts) + ".py"
-            if repo.is_script(p):
-                if p not in found:
-                    found.append(p)
-                break
-            parts.pop()
-    return found
+def source_kind(origin, text):
+    if origin is None or origin == "scripts/selftests.txt":
+        return "sh"
+    if origin.endswith(".py"):
+        return "py"
+    if origin.endswith((".mjs", ".js")):
+        return "js"
+    first = text.split("\n", 1)[0]
+    if first.startswith("#!") and "python" in first:
+        return "py"
+    if first.startswith("#!") and "node" in first:
+        return "js"
+    return "sh"
+
+
+class Source:
+    """The command words, the calls and the functions of one source of a goal."""
+
+    def __init__(self, origin, text):
+        self.origin = origin
+        self.text = text
+        self.words = []
+        self.calls = []
+        self.functions = set()
+        kind = source_kind(origin, text)
+        if kind == "sh":
+            self.add_shell(text)
+        elif kind == "py":
+            for m in PY_LIST.finditer(text):
+                self.words.append(repr_word(m.group(2)))
+                self.calls.append(("path", m.group(2)))
+                if m.group(4) and m.group(2) in INTERPRETERS:
+                    self.calls.append(("path", m.group(4)))
+            for m in PY_STRING.finditer(text):
+                self.add_shell(m.group(2) or m.group(4))
+            self.calls += [("module", m.group(1)) for m in PY_MODULE.finditer(text)]
+        else:
+            for m in JS_CALL.finditer(text):
+                if m.group(1).startswith(("spawn", "execFile")):
+                    self.words.append(repr_word(m.group(3)))
+                    self.calls.append(("path", m.group(3)))
+                else:
+                    self.add_shell(m.group(3))
+        self.fakes = set(FAKE.findall(text))
+
+    def add_shell(self, text):
+        scan = Scan(text)
+        self.words += scan.words
+        self.calls += scan.calls
+        self.functions |= scan.functions
+
+
+def repr_word(text):
+    return "'" + text.replace("'", "'\\''") + "'"
+
+
+def called(repo, source):
+    """The tracked scripts that a source calls."""
+    base = os.path.dirname(source.origin) if source.origin not in (None, "scripts/selftests.txt") else None
+    out = []
+    for kind, word in source.calls:
+        if kind == "module":
+            parts = word.split(".")
+            while len(parts) > 1 and not repo.is_script("/".join(parts) + ".py"):
+                parts.pop()
+            path = "/".join(parts) + ".py" if len(parts) > 1 else None
+        else:
+            m = HERE.match(word)
+            lit = literal(word)
+            if m and base is not None:
+                path = os.path.normpath(os.path.join(base, m.group(1)))
+            elif lit:
+                path = os.path.normpath(lit)
+            else:
+                path = None
+        if path and repo.is_script(path) and path not in out:
+            out.append(path)
+    return out
+
+
+def sources_from(repo, roots):
+    """The sources given and the scripts they call, to any depth; scripts/goals.sh itself is not one."""
+    todo = [Source(o, t) for o, t in roots]
+    out = []
+    seen = set()
+    while todo:
+        source = todo.pop(0)
+        out.append(source)
+        for path in called(repo, source):
+            if path not in seen and path != "scripts/goals.sh":
+                seen.add(path)
+                todo.append(Source(path, repo.read(path) or ""))
+    return out
 
 
 def selftest_commands(repo):
@@ -156,25 +234,10 @@ def selftest_commands(repo):
 
 
 def goal_sources(repo, goals, goal):
-    text = goals.text(goal)
-    sources = [(None, text)]
-    seen = set()
-
-    def add_scripts(t, base=None):
-        for p in called_scripts(repo, t, base):
-            if p not in seen and p != "scripts/goals.sh":
-                seen.add(p)
-                sources.append((p, repo.read(p) or ""))
-
-    add_scripts(text)
+    roots = [(None, goals.text(goal))]
     if goal == "G-REPO-SELFTESTS":
-        for cmd in selftest_commands(repo):
-            sources.append(("scripts/selftests.txt", cmd))
-            before = set(seen)
-            add_scripts(cmd)
-            for p in sorted(seen - before):
-                add_scripts(repo.read(p) or "", os.path.dirname(p))
-    return sources
+        roots += [("scripts/selftests.txt", cmd) for cmd in selftest_commands(repo)]
+    return [(src.origin, src.text) for src in sources_from(repo, roots)]
 
 
 # ---------------------------------------------------------------- workflows
@@ -1051,11 +1114,39 @@ def need_exceptions(repo, findings):
     return out
 
 
+def base_tools(repo, findings):
+    out = {}
+    for i, s in data_lines(repo, BASE_TOOLS):
+        parts = s.split("\t")
+        if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
+            findings.append("%s:%d: want TOOL<TAB>REASON" % (BASE_TOOLS, i))
+            continue
+        if parts[0] in TOOLS:
+            findings.append("%s:%d: %s is a tool of the fixed list" % (BASE_TOOLS, i, parts[0]))
+            continue
+        out[parts[0]] = i
+    return out
+
+
+def unknown_command(repo, word, functions, fakes, base):
+    """The command of a word when it is neither a builtin, a function, a tracked file, a tool nor a base tool."""
+    lit = literal(word)
+    if not lit or lit in SHELL_BUILTINS or lit in SHELL_KEYWORDS or lit in functions or lit in fakes:
+        return None
+    path = os.path.normpath(lit)
+    if lit in TOOLS or lit in base or path in repo.tracked or path.startswith(BUILT):
+        return None
+    return lit
+
+
 def cmd_need(repo):
     findings = []
     goals = Goals(repo)
     exc = need_exceptions(repo, findings)
+    base = base_tools(repo, findings)
+    helpers = Scan(repo.read("scripts/goals.sh") or "").functions
     used = set()
+    words = set()
     names = standing(repo, goals)
     for g in names:
         body = goals.body(g)
@@ -1063,8 +1154,21 @@ def cmd_need(repo):
         mods = declared(body, "need_py")
         missing_tools = {}
         missing_mods = {}
+        unknown = {}
         faked = set()
-        for origin, text in goal_sources(repo, goals, g):
+        roots = [(None, goals.text(g))]
+        if g == "G-REPO-SELFTESTS":
+            roots += [("scripts/selftests.txt", cmd) for cmd in selftest_commands(repo)]
+        for src in sources_from(repo, roots):
+            origin, text = src.origin, src.text
+            functions = src.functions | (helpers if origin is None else set())
+            for w in src.words:
+                lit = literal(w)
+                if lit:
+                    words.add(lit)
+                c = unknown_command(repo, w, functions, src.fakes, base)
+                if c is not None and c not in unknown:
+                    unknown[c] = origin or "scripts/goals.sh"
             if origin is None:
                 text = "\n".join(line for line in text.split("\n") if not re.match(r"^\s*need(_py)?\s", line))
             if origin is not None and os.path.basename(origin).startswith("test-"):
@@ -1083,9 +1187,14 @@ def cmd_need(repo):
                 continue
             verb = "imports %s without need_py" if what in MODULES else "uses %s without need"
             findings.append("%s: %s%s" % (g, verb % what, " (%s)" % origin if origin else ""))
+        for c, origin in sorted(unknown.items()):
+            findings.append("%s: uses %s, neither a base tool nor a declared tool (%s)" % (g, c, origin))
     for key, i in sorted(exc.items(), key=lambda kv: kv[1]):
         if key not in used:
             findings.append("scripts/need-exceptions.txt:%d: %s does not use %s without a declaration" % (i, key[0], key[1]))
+    for t, i in sorted(base.items(), key=lambda kv: kv[1]):
+        if t not in words:
+            findings.append("%s:%d: no source uses %s" % (BASE_TOOLS, i, t))
     return len(names), "goals", findings
 
 
@@ -1161,10 +1270,7 @@ def cmd_plans(repo):
 # ---------------------------------------------------------------- workflows
 
 def job_uses_gh(repo, goals, text):
-    if shell_uses(text, "gh"):
-        return True
-    scripts = called_scripts(repo, text)
-    if any(shell_uses(repo.read(p) or "", "gh") for p in scripts if p != "scripts/goals.sh"):
+    if any(uses_tool(src.origin, src.text, "gh") for src in sources_from(repo, [("scripts/selftests.txt", text)])):
         return True
     for m in re.finditer(r"scripts/goals\.sh --job ([\w-]+)", text):
         for _, s in data_lines(repo, "ci/goals.txt"):
@@ -1251,7 +1357,8 @@ def cmd_workflows(repo):
             text = "\n".join(w.jobs[job])
             if wf == "ci.yml" and "run-id" in text:
                 findings.append("%s: passes run-id; download only artifacts of the same run" % job)
-            if job_uses_gh(repo, goals, text) and "GH_TOKEN: ${{ github.token }}" not in text:
+            shell = "\n".join(line for _, _, line in w.run_lines(job))
+            if job_uses_gh(repo, goals, shell) and "GH_TOKEN: ${{ github.token }}" not in text:
                 findings.append("%s: runs gh without GH_TOKEN: ${{ github.token }}" % job)
     jobs_wf = {}
     for _, s in data_lines(repo, "ci/jobs.txt"):
