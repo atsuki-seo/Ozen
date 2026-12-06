@@ -299,7 +299,14 @@ static int take_options(int argc, char **argv, heap *h) {
       continue;
     }
     if (strcmp(a, "--emit") == 0) {
-      static const char *const kinds[] = {"ir", "schedule", "steps", "signatures", "definitions", "types", "record"};
+      static const struct {
+        const char *name;
+        unsigned bit;
+      } kinds[] = {
+#define OZNI_EMIT(name, bit, key) {#name, bit},
+#include "emit.def"
+#undef OZNI_EMIT
+      };
       if (i + 1 >= argc) {
         return -1;
       }
@@ -307,9 +314,9 @@ static int take_options(int argc, char **argv, heap *h) {
       snprintf(list, sizeof list, "%s", argv[++i]);
       for (char *rest = nullptr, *tok = strtok_r(list, ",", &rest); tok != nullptr; tok = strtok_r(nullptr, ",", &rest)) {
         bool known = false;
-        for (unsigned k = 0; k < 7; k++) {
-          if (strcmp(tok, kinds[k]) == 0) {
-            opt.emit |= 1u << k;
+        for (size_t k = 0; k < sizeof kinds / sizeof kinds[0]; k++) {
+          if (strcmp(tok, kinds[k].name) == 0) {
+            opt.emit |= kinds[k].bit;
             known = true;
           }
         }
@@ -674,7 +681,7 @@ static int text_run(const ozni_allocator *a, project *p, ozni_mode mode, const c
   if (rc != 0) {
     return rc;
   }
-  in.set.schedule = mode == OZNI_MODE_CHECK && (opt.emit & (RECIPE_EMIT_SCHEDULE | RECIPE_EMIT_STEPS)) != 0;
+  in.set.schedule = mode == OZNI_MODE_CHECK && (opt.emit & (OZNI_EMIT_schedule | OZNI_EMIT_steps)) != 0;
   int has_errors = 0;
   *text_out = ozni_run_text(a, &limits, &in.set, p->srcs, p->n + in.extra, mode, entry, &has_errors);
   *errors_out = has_errors;
@@ -931,7 +938,7 @@ static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, F
   make_dirs(dir);
   char *diags = nullptr, *sched = nullptr;
   json_run(a, p, e->name, 0, &diags);
-  json_run(a, p, e->name, RECIPE_EMIT_SCHEDULE, &sched);
+  json_run(a, p, e->name, OZNI_EMIT_schedule, &sched);
   char *ir = nullptr;
   int errors = 0;
   int trc = text_run(a, p, OZNI_MODE_IR, e->name, &ir, &errors);
@@ -1150,7 +1157,7 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
   const char *entry = name;
   char *json = nullptr;
   if (rc == 0) {
-    static const unsigned emit = 1u << 0 | 1u << 1 | 1u << 2 | 1u << 4 | 1u << 5;
+    static const unsigned emit = OZNI_EMIT_ir | OZNI_EMIT_schedule | OZNI_EMIT_steps | OZNI_EMIT_definitions | OZNI_EMIT_types;
     rc = json_run(a, &p, entry, emit, &json);
     rc = rc != -1 ? rc : json == nullptr ? 2 : 0;
   }

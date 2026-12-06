@@ -67,6 +67,12 @@ ozni_limits ozni_default_limits(void);
 
 enum { OZNI_AST_SPANS = 1, OZNI_AST_RULES = 2 };
 
+typedef enum ozni_emit : unsigned {
+#define OZNI_EMIT(name, bit, key) OZNI_EMIT_##name = bit,
+#include "emit.def"
+#undef OZNI_EMIT
+} ozni_emit;
+
 typedef enum ozni_mode : uint8_t {
   OZNI_MODE_CHECK,
   OZNI_MODE_MODULES,

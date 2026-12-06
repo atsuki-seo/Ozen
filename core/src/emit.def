@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+OZNI_EMIT(ir, 1, "ir")
+OZNI_EMIT(schedule, 2, "schedules")
+OZNI_EMIT(steps, 4, "steps")
+OZNI_EMIT(signatures, 8, "signatures")
+OZNI_EMIT(definitions, 16, "definitions")
+OZNI_EMIT(types, 32, "types")
+OZNI_EMIT(record, 64, "record")

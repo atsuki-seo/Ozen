@@ -125,12 +125,12 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   c.set.api = true;
   ozni_project pr;
   ozni_buf sched = {.a = a}, ir = {.a = a}, steps = {.a = a}, record = {.a = a};
-  c.ir_json = (emit & 1u) != 0 ? &ir : nullptr;
-  c.steps_json = (emit & 4u) != 0 ? &steps : nullptr;
-  c.record_json = (emit & 64u) != 0 ? &record : nullptr;
+  c.ir_json = (emit & OZNI_EMIT_ir) != 0 ? &ir : nullptr;
+  c.steps_json = (emit & OZNI_EMIT_steps) != 0 ? &steps : nullptr;
+  c.record_json = (emit & OZNI_EMIT_record) != 0 ? &record : nullptr;
   bool loaded = ozni_project_load(&c, srcs, n, &pr);
   if (loaded && !c.oom && !pr.syntax_errors && !c.limit_hit) {
-    loaded = ozni_sema_run(&pr, (emit & 6u) != 0 ? OZNI_OUT_SCHEDULE : OZNI_OUT_NONE, &sched, nullptr);
+    loaded = ozni_sema_run(&pr, (emit & (OZNI_EMIT_schedule | OZNI_EMIT_steps)) != 0 ? OZNI_OUT_SCHEDULE : OZNI_OUT_NONE, &sched, nullptr);
   }
   if (loaded && !c.oom && !ozni_apply_levels(&pr)) {
     c.oom = true;
@@ -143,18 +143,27 @@ char *ozni_run_json(const ozni_allocator *a, const ozni_limits *lim, const ozni_
   bool errors = false;
   char *out = nullptr;
   if (ozni_render_result_head(&c, &b, &errors)) {
-    const ozni_buf *parts[4] = {&ir, &sched, &steps, &record};
-    static const char *const keys[4] = {",\"ir\":[", ",\"schedules\":[", ",\"steps\":[", ",\"record\":["};
-    static const unsigned bits[4] = {1u, 2u, 4u, 64u};
-    for (int k = 0; k < 4; k++) {
-      if ((emit & bits[k]) != 0) {
-        ozni_buf_puts(&b, keys[k]);
+    static const struct {
+      ozni_emit bit;
+      const char *key;
+    } kinds[] = {
+#define OZNI_EMIT(name, bit, key) {OZNI_EMIT_##name, key},
+#include "emit.def"
+#undef OZNI_EMIT
+    };
+    const ozni_buf *parts[sizeof kinds / sizeof kinds[0]] = {&ir, &sched, &steps, nullptr, nullptr, nullptr, &record};
+    for (size_t k = 0; k < sizeof kinds / sizeof kinds[0]; k++) {
+      if (parts[k] != nullptr && (emit & kinds[k].bit) != 0) {
+        ozni_buf_puts(&b, ",\"");
+        ozni_buf_puts(&b, kinds[k].key);
+        ozni_buf_puts(&b, "\":[");
         bool ok = !c.oom && !parts[k]->failed && parts[k]->p != nullptr;
         ozni_buf_put(&b, ok ? parts[k]->p : "", ok ? parts[k]->len : 0);
         ozni_buf_puts(&b, "]");
       }
     }
-    if (loaded && !c.oom && !pr.syntax_errors && (emit & 56u) != 0 && !ozni_render_public(&pr, &b, emit)) {
+    if (loaded && !c.oom && !pr.syntax_errors && (emit & (OZNI_EMIT_signatures | OZNI_EMIT_definitions | OZNI_EMIT_types)) != 0 &&
+        !ozni_render_public(&pr, &b, emit)) {
       b.failed = true;
     }
     ozni_buf_puts(&b, "}\n");

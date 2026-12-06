@@ -806,16 +806,16 @@ static void types(const ozni_project *pr, ozni_buf *b) {
 }
 
 bool ozni_render_public(const ozni_project *pr, ozni_buf *b, unsigned emit) {
-  if ((emit & 8u) != 0) {
+  if ((emit & OZNI_EMIT_signatures) != 0) {
     ozni_buf_puts(b, ",");
     signatures(pr, b);
   }
-  if ((emit & 16u) != 0) {
+  if ((emit & OZNI_EMIT_definitions) != 0) {
     ozni_buf_puts(b, ",\"definitions\":{");
     definitions_body(pr, b, true);
     ozni_buf_puts(b, "}");
   }
-  if ((emit & 32u) != 0) {
+  if ((emit & OZNI_EMIT_types) != 0) {
     ozni_buf_puts(b, ",");
     types(pr, b);
   }
