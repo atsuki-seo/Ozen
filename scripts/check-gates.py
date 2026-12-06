@@ -179,11 +179,52 @@ def goal_sources(repo, goals, goal):
 
 # ---------------------------------------------------------------- workflows
 
+WORKFLOWS = ".github/workflows/"
+WORKFLOW_EXCEPTIONS = "scripts/workflow-exceptions.txt"
+SWALLOW = re.compile(r"\|\|\s*(?:true|:|exit\s+0|echo)(?![\w-])"
+                     r"|\bset\s+(?:\+[A-Za-z]*e[A-Za-z]*(?![\w-])|\+o\s+(?:pipefail|errexit)\b)")
+CONTINUE = re.compile(r"^(?:    |        |      - )continue-on-error:\s*(.*?)\s*$")
+SHELL_DEFAULT = re.compile(r"^defaults:\n(?:  .*\n)*?  run:\n(?:    .*\n)*?    shell:\s*bash\s*$", re.M)
+CALL_IF = ("${{ !cancelled() }}", "${{ always() }}")
+
+
+def strip_yaml_comment(line):
+    quote = None
+    for i, c in enumerate(line):
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in "'\"":
+            quote = c
+        elif c == "#" and (i == 0 or line[i - 1] in " \t"):
+            return line[:i].rstrip()
+    return line
+
+
+def workflow_names(repo):
+    return sorted(p[len(WORKFLOWS):] for p in repo.tracked
+                  if p.startswith(WORKFLOWS) and p.endswith((".yml", ".yaml")) and "/" not in p[len(WORKFLOWS):])
+
+
+def step_lines(step):
+    lines = step.split("\n")
+    lines[0] = "        " + lines[0][8:]
+    return lines
+
+
+def step_if(step):
+    for line in step_lines(step):
+        m = re.match(r"^        if:\s*(.*?)\s*$", line)
+        if m:
+            return m.group(1)
+    return None
+
+
 class Workflow:
     def __init__(self, repo, name):
         self.name = name
-        self.lines = repo.lines(".github/workflows/" + name)
-        self.exists = repo.read(".github/workflows/" + name) is not None
+        self.lines = [strip_yaml_comment(line) for line in repo.lines(WORKFLOWS + name)]
+        self.exists = repo.read(WORKFLOWS + name) is not None
         self.jobs = {}
         self.on = []
         self.top = []
@@ -236,6 +277,26 @@ class Workflow:
             elif steps and (line.startswith("        ") or not line.strip()):
                 steps[-1].append(line)
         return ["\n".join(s) for s in steps]
+
+    def run_lines(self, job):
+        """(step, line of the file, shell line) for each line of the run: texts of a job."""
+        out = []
+        for step in self.steps(job):
+            lines = step_lines(step)
+            k = 0
+            while k < len(lines):
+                m = re.match(r"^        run:\s*(.*)$", lines[k])
+                k += 1
+                if not m:
+                    continue
+                if re.fullmatch(r"[|>][-+]?", m.group(1)):
+                    while k < len(lines) and (lines[k].startswith("         ") or not lines[k].strip()):
+                        if lines[k].strip():
+                            out.append((step, lines[k].strip(), lines[k].strip()))
+                        k += 1
+                elif m.group(1):
+                    out.append((step, lines[k - 1].strip(), m.group(1)))
+        return out
 
 
 def read_jobs(repo, findings):
@@ -363,10 +424,22 @@ def cmd_lists(repo):
         elif cls == "tag":
             if not w.only_v_tags():
                 findings.append("%s: class tag, but %s starts on more than a push of v* tags" % (job, wf))
+        for script, required in (("scripts/goals.sh", job in ci_jobs), ("scripts/check-selftests.sh", False)):
+            call = "%s --job %s" % (script, job)
+            found = 0
+            for step, _, shell in w.run_lines(job):
+                if not re.search(re.escape(call) + r"(?![\w-])", shell):
+                    continue
+                found += 1
+                if not re.fullmatch(r"(?:bash\s+)?" + re.escape(call), shell.strip()):
+                    findings.append("%s: the call of %s is not a bare line: %s" % (job, call, shell.strip()))
+                cond = step_if(step)
+                if cond is not None and cond not in CALL_IF:
+                    findings.append("%s: the step of %s has if: %s" % (job, call, cond))
+            if required and not found:
+                findings.append("%s: no step runs %s" % (job, call))
         if job in ci_jobs:
             text = "\n".join(w.jobs[job])
-            if not re.search(r"scripts/goals\.sh --job %s(?![\w-])" % re.escape(job), text):
-                findings.append("%s: no step runs scripts/goals.sh --job %s" % (job, job))
             if not re.search(r"name:\s*goals-%s\s*$" % re.escape(job), text, re.M):
                 findings.append("%s: no artifact goals-%s" % (job, job))
     for wf in ("ci.yml", "agents.yml"):
@@ -374,6 +447,7 @@ def cmd_lists(repo):
         for job in w.jobs:
             if not any(j == job and f == wf for _, j, f, _ in jobs):
                 findings.append("%s: job %s is not in ci/jobs.txt" % (wf, job))
+    findings = list(dict.fromkeys(findings))
     return len(goals.goals), "goals", findings
 
 
@@ -1106,16 +1180,65 @@ def job_uses_gh(repo, goals, text):
     return False
 
 
+def workflow_exceptions(repo, findings):
+    out = []
+    for i, s in data_lines(repo, WORKFLOW_EXCEPTIONS):
+        parts = s.split("\t")
+        if len(parts) != 4 or not all(p.strip() for p in parts):
+            findings.append("%s:%d: want WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON" % (WORKFLOW_EXCEPTIONS, i))
+            continue
+        out.append((i, parts[0], parts[1], parts[2]))
+    return out
+
+
+def swallowed(repo, findings):
+    """The findings of continue-on-error and of swallowed failures in every workflow; returns the count of jobs."""
+    exceptions = workflow_exceptions(repo, findings)
+    used = set()
+    count = 0
+
+    def report(wf, job, line, message):
+        for i, ewf, ejob, text in exceptions:
+            if ewf == wf and ejob == job and text in line:
+                used.add(i)
+                return
+        findings.append(message)
+
+    for wf in workflow_names(repo):
+        w = Workflow(repo, wf)
+        for job in w.jobs:
+            count += 1
+            for line in w.jobs[job]:
+                m = CONTINUE.match(line)
+                if m and m.group(1) != "false":
+                    report(wf, job, line, "%s: %s: continue-on-error: %s" % (wf, job, m.group(1)))
+            for _, line, shell in w.run_lines(job):
+                if SWALLOW.search(shell):
+                    report(wf, job, line, "%s: %s: swallows a failure: %s" % (wf, job, line))
+    for i, _, _, _ in exceptions:
+        if i not in used:
+            findings.append("%s:%d: allows nothing" % (WORKFLOW_EXCEPTIONS, i))
+    return count
+
+
 def cmd_workflows(repo):
     findings = []
     goals = Goals(repo)
-    count = 0
+    count = swallowed(repo, findings)
+    listed = []
+    for _, s in data_lines(repo, "ci/jobs.txt"):
+        parts = s.split()
+        if len(parts) == 3 and parts[1] not in listed:
+            listed.append(parts[1])
+    for wf in listed:
+        w = Workflow(repo, wf)
+        if w.exists and not SHELL_DEFAULT.search("\n".join(w.lines)):
+            findings.append("%s: no defaults: run: shell: bash" % wf)
     flows = {wf: Workflow(repo, wf) for wf in ("ci.yml", "agents.yml")}
     for wf, w in flows.items():
         if w.exists and not re.search(r"^\s+actions:\s*read\s*$", "\n".join(w.top), re.M):
             findings.append("%s: no permission actions: read" % wf)
         for job in w.jobs:
-            count += 1
             steps = w.steps(job)
             clean = [i for i, s in enumerate(steps) if "scripts/check-clean-tree.sh" in s]
             if len(clean) != 1:

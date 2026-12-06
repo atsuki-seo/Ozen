@@ -1,0 +1,2 @@
+# WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON: allows continue-on-error or a swallowed failure in JOB of
+# .github/workflows/WORKFLOW on a line that contains TEXT. The reason says why the failure may pass.
