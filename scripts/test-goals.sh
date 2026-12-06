@@ -864,6 +864,27 @@ got=$(cat "$r/out/goals/linux.txt" 2>/dev/null || true)
   { echo "FAIL results-no-checks: got '$got' (status $got_status)" >&2; failed=$((failed + 1)); }
 rm -rf "$r"
 
+# want_none (S1621-S1623).
+none_case() {
+  local name=$1 call=$2 want_line=$3 want_status=$4 r got got_status
+  cases=$((cases + 1))
+  r=$(new_repo); copy_goals "$r" "goal_G_X_NONE() { $call; }"
+  set +e
+  got=$("$r/scripts/goals.sh" --root "$r" G-X-NONE 2>/dev/null)
+  got_status=$?
+  set -e
+  if ! grep -qxF -- "$want_line" <<< "$got" || [ "$got_status" -ne "$want_status" ]; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status), want the line '$want_line' (status $want_status)" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$r"
+}
+none_case want-none-pass 'want_none "dead links" 12 0' 'ok    dead links: 0 of 12' 0
+none_case want-none-examined-0 'want_none "dead links" 0 0' 'FAIL  dead links: examined nothing' 1
+none_case want-none-examined-empty 'want_none "dead links" "" 0' 'FAIL  dead links: examined nothing' 1
+none_case want-none-examined-text 'want_none "dead links" "no such file" 0' 'FAIL  dead links: examined nothing' 1
+none_case want-none-found 'want_none "dead links" 12 3' 'FAIL  dead links: 3 of 12' 1
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2

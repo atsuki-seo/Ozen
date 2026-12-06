@@ -22,7 +22,7 @@ goal_G_AA_ONE() {
 }
 goal_G_AA_TWO() {
   need node
-  want_eq "two" 0 "$(node x.mjs | wc -l)"
+  want_eq "two" 1 "$(node x.mjs | wc -l)"
 }
 goal_G_CORE_BUILD() {
   want_eq "build" ok "$(echo ok)"
@@ -264,16 +264,82 @@ expect version-not-a-count "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "old forms" 0 \
     "$(git grep -nE "old|older" -- "*.ozen" \
          ":!tests" | wc -l)"'
-expect bare-grep-count "$r" nonempty 1 '^G-CORE-BUILD: want_eq "old forms": git grep \| wc -l compared with 0'
+expect bare-grep-count "$r" nonempty 1 '^G-CORE-BUILD: want_eq "old forms": a count compared with 0; use want_grep0 or want_none$'
 
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "retired names" 0 \
     "$(for n in a b; do
          git grep -qw -- "$n" -- "*.c" && echo "$n"
        done | wc -l)"'
-expect grep-in-loop-not-counted "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+expect grep-in-loop-counted "$r" nonempty 1 '^G-CORE-BUILD: want_eq "retired names": a count compared with 0'
 
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_grep0 "old forms" -nE "old" -- "*.ozen"'
 expect grep0-allowed "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+
+# nonempty: helpers, hidden patterns and counts compared with 0 (S1616-S1620)
+ONE="  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\""
+BUILD='  want_eq "build" ok "$(echo ok)"'
+zero_case() {
+  local name=$1 want_status=$2 want_line=$3 r
+  r=$(new_repo); swap_line "$r/scripts/goals.sh" "$BUILD" "$4"
+  expect "$name" "$r" nonempty "$want_status" "$want_line"
+}
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$BUILD" '  count_x'
+cat >> "$r/scripts/goals.sh" <<'SH'
+count_x() {
+  want_eq "x files" 0 "$(find no/such -name x | wc -l)"
+}
+SH
+expect helper-wc "$r" nonempty 1 '^G-CORE-BUILD: want_eq "x files": a count compared with 0'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local re='^one: [0-9]+ files\$'
+  want_re \"one\" \"\$re\" \"\$(scripts/one.sh)\""
+expect escape-e2 "$r" nonempty 1 '^G-AA-ONE: want_re "one": the pattern is not a literal'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local re='^one: [0-9]+ files\$'
+  want_re \"one\" \$re \"\$(scripts/one.sh)\""
+expect pattern-unquoted "$r" nonempty 1 '^G-AA-ONE: want_re "one": the pattern is not a literal'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local t=one
+  want_re \"one \$t\" \"^\$t: [1-9][0-9]* files, [0-9]+ skipped\\\$\" \"\$(scripts/one.sh)\""
+expect pattern-partial-expansion "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local n='[0-9]+'
+  want_re \"one\" \"^one: \$n files\\\$\" \"\$(scripts/one.sh)\""
+expect pattern-expansion-hides-count "$r" nonempty 1 '^G-AA-ONE: want_re "one": the pattern is not a literal'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_re \"one\" \"^one: [1-9][0-9]* files\\\$\" \"\$(scripts/one.sh)\"
+  want_re \"two\" '^two: ok\$' \"\$(scripts/one.sh)\""
+expect literal-with-anchor "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  check_count \"one\" '^one: [1-9][0-9]* files\$' \"\$(scripts/one.sh)\""
+cat >> "$r/scripts/goals.sh" <<'SH'
+check_count() {
+  want_re "$1" "$2" "$3"
+}
+SH
+expect helper-wraps-want-re "$r" nonempty 1 '^G-AA-ONE: want_re "\$1": the pattern is not a literal'
+
+zero_case escape-e3 1 '^G-CORE-BUILD: want_eq "bad": a count compared with 0; use want_grep0 or want_none$' \
+  '  want_eq "bad" 0 "$(grep -rl FIXME no/such/dir 2>/dev/null | wc -l)"'
+zero_case wc-find 1 '^G-CORE-BUILD: want_eq "c files": a count compared with 0' \
+  "  want_eq \"c files\" 0 \"\$(find no/such -name '*.c' | wc -l)\""
+zero_case wc-loop 1 '^G-CORE-BUILD: want_eq "jobs missing": a count compared with 0' '  want_eq "jobs missing" 0 \
+    "$(while read -r j _ c; do
+         case "$j" in '"''"'|'"'#'"'*) continue ;; esac
+         grep -sF -- "$j" CONTRIBUTING.md | grep -qw -- "$c" || echo "$j"
+       done < ci/jobs.txt | wc -l)"'
+zero_case wc-variable 1 '^G-CORE-BUILD: want_eq "files": a count compared with 0' '  local n
+  n=$(ls no/such | wc -l)
+  want_eq "files" 0 "$n"'
+zero_case zero-quoted 1 '^G-CORE-BUILD: want_eq "files": a count compared with 0' \
+  '  want_eq "files" "0" "$(ls no/such | wc -l)"'
+zero_case zero-swapped 1 '^G-CORE-BUILD: want_eq "files": a count compared with 0' \
+  "  want_eq 'files' \"\$(ls no/such | wc -l)\" '0'"
+zero_case grep-c-pipe 1 '^G-CORE-BUILD: want_eq "errors": a count compared with 0' \
+  '  want_eq "errors" 0 "$(cat no/such.def | grep -cvE ", (WARNING|INFO)\)$")"'
+zero_case grep-c-file 0 '^nonempty: [0-9]+ goals, 0 findings$' \
+  '  want_eq "paths" 0 "$(grep -cE "paths(-ignore)?:" .github/workflows/agents.yml 2>/dev/null)"'
 
 # need (S1535)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  need node' ''
