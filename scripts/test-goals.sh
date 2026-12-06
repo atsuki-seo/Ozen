@@ -113,6 +113,10 @@ noreply_case email-list-no-reason "" "$nr" "" "notes" '^FAIL  lines of scripts/e
 noreply_case email-list-partial "" "$nr" "" "write to me@example.org" '^FAIL  address not allowed: notes.txt:1:me@example.org$' 1 \
   "$(printf 'example\\.org\ta part of an address')"
 noreply_case email-empty-list "" "$nr" "" "notes" '^FAIL  allowed addresses: ' 1 '# REGEX<TAB>REASON'
+bad_list=$(printf '(broken\ta line that is no regular expression\n[A-Za-z0-9._%%+-]+@example\\.org\texamples')
+noreply_case email-list-bad-regex "" "$nr" "" "notes" \
+  '^FAIL  lines of scripts/email-allowed.txt: got .*:1: not an extended regular expression' 1 "$bad_list"
+noreply_case email-list-bad-regex-addresses "" "$nr" "" "write to $other" '^FAIL  address' 1 "$bad_list"
 
 noreply_run() {
   local name=$1 r=$2 want=$3 want_status=$4 got got_status
@@ -957,6 +961,7 @@ none_case want-none-examined-0 'want_none "dead links" 0 0' 'FAIL  dead links: e
 none_case want-none-examined-empty 'want_none "dead links" "" 0' 'FAIL  dead links: examined nothing' 1
 none_case want-none-examined-text 'want_none "dead links" "no such file" 0' 'FAIL  dead links: examined nothing' 1
 none_case want-none-found 'want_none "dead links" 12 3' 'FAIL  dead links: 3 of 12' 1
+none_case want-none-found-empty 'want_none "dead links" 12 ""' 'FAIL  dead links:  of 12' 1
 
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
