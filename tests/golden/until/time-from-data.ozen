@@ -1,5 +1,6 @@
 // args: debug ir
 // args: check --format json --emit ir
+// args: check --estimates off
 recipe softEgg {
   ingredients { egg: 1 pcs }
   let cooked = egg |> crack |> beat |> simmer(until: doneness >= par)

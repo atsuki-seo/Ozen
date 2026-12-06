@@ -1,4 +1,5 @@
 // args: check
+// args: check --estimates off
 recipe onionSoup {
   ingredients {
     onion: 1 pcs

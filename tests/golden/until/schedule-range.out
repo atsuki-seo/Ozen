@@ -3,9 +3,13 @@ schedule softEgg level=0
   30..90 (60) %3 beat
   90..210 (150) %4 simmer
   total 210
-info SCH009 criticalPath schedule-range.ozen:2:8-2:15 args=["210 s"]: critical path
-info ASM010 estimatedDuration schedule-range.ozen:4:16-4:70 args=["simmer", "60..120 s", "heating"]: estimated duration
-warning SAF005 lightlyCookedEgg schedule-range.ozen:4:16-4:70 args=["Egg"]: lightly cooked egg
+info SCH009 criticalPath schedule-range.ozen:3:8-3:15 args=["210 s"]: critical path
+info ASM010 estimatedDuration schedule-range.ozen:5:16-5:70 args=["simmer", "60..120 s", "heating"]: estimated duration
+warning SAF005 lightlyCookedEgg schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked egg
 estimates version=0.1.0 sources=provisional
 result ok errors=0 warnings=1 infos=2
+exit 0
+warning SAF005 lightlyCookedEgg schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked egg
+warning SCH012 durationUnknown schedule-range.ozen:5:16-5:70 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=0
 exit 0
