@@ -1,5 +1,5 @@
 # RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON: a finding of scripts/check-layers.py that is allowed until the plan
-# PLAN (B, C1 or C2) removes it. RULE is dir, diag, ask or est; NAME is the name used, the file included, the
+# PLAN (C1 or C2) removes it. RULE is dir, diag, ask or est; NAME is the name used, the file included, the
 # function that reads an output request, or the diagnostic.
 ask	core/src/sema.c	printing	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	record_step	C2	Q26: the check builds the IR or writes text only when an output asks

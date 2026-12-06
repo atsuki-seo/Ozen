@@ -3,7 +3,7 @@
 
 import re, subprocess, sys
 
-PLANS = ("B", "C1", "C2")
+PLANS = ("C1", "C2")
 listed, malformed = [], 0
 with open(sys.argv[1], encoding="utf-8") as f:
     for n, line in enumerate(f, 1):
@@ -11,7 +11,7 @@ with open(sys.argv[1], encoding="utf-8") as f:
             continue
         fields = line.rstrip("\n").split("\t")
         if len(fields) != 4 or fields[2] not in PLANS or not fields[3].strip():
-            print(f"{sys.argv[1]}:{n}: want FILE<TAB>TEXT<TAB>B, C1 or C2<TAB>REASON", file=sys.stderr)
+            print(f"{sys.argv[1]}:{n}: want FILE<TAB>TEXT<TAB>C1 or C2<TAB>REASON", file=sys.stderr)
             malformed += 1
             continue
         listed.append((fields[0], fields[1]))

@@ -16,7 +16,7 @@ GENERATED = {
 }
 FOLDERS = ["core/src", "core/include", "cli/src"]
 RULES = ("dir", "diag", "ask", "est")
-PLANS = ("B", "C1", "C2")
+PLANS = ("C1", "C2")
 REQUESTS = {
     "printing": re.compile(r"\bprinting\b"),
     "ir_on": re.compile(r"\bir_on\b"),
