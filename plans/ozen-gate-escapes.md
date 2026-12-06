@@ -473,9 +473,9 @@ Each task commits the self-test cases of its checker before the checker (D247), 
 ## 8. Checks handed to the user
 
 - Each push and each hand start of a workflow — Reason a command cannot decide: a push publishes and a hand start spends CI time, which the user decides (D247).
-- Whether every tool of `scripts/base-tools.txt` is present on machines the user has not used yet for the gates — Reason a command cannot decide: S1648 checks every machine that runs a gate, but no command here can list the machines the user will use later.
-- Whether the five allowed address forms of `scripts/email-allowed.txt` are the only addresses the user wants in the repository — Reason a command cannot decide: which addresses may be published is the user's choice.
-- Whether the first run of `publish` after this plan passes with the rule of K1 — Reason a command cannot decide: `publish` runs only after a release, and making a release is the user's decision (the gates repair's out-of-scope item for `v0.3.0`).
+- Whether every tool of `scripts/base-tools.txt` is present on machines the user has not used yet for the gates — Reason a command cannot decide: S1648 checks every machine that runs a gate (`--lint`, `--job` and, after the coverage audit, the pre-push hook), but no command here can list the machines the user will use later.
+- Whether the five address forms of D256 are the only addresses the user wants in the repository — Reason a command cannot decide: a command can compare `scripts/email-allowed.txt` with the five forms of D256, and the pre-push hook checks a range with the list of the remote, but which addresses may be published is the user's choice.
+- Whether the first run of `publish` after this plan passes — Reason a command cannot decide: the rule of K1 is checked already (`G-REPO-RELEASE-PUBLISHED`, 4 checks at P0-2), but `publish` runs only after a release, and making a release is the user's decision (the gates repair's out-of-scope item for `v0.3.0`).
 
 ---
 
