@@ -38,34 +38,6 @@ static void heap_release(void *ctx, void *ptr, size_t size) {
   free(ptr);
 }
 
-static int usage(void) {
-  fputs("usage: ozen init [DIR] [--name NAME]\n"
-        "       ozen check [OPTIONS] [ENTRY|FILE]\n"
-        "       ozen build [OPTIONS] [ENTRY|FILE...]\n"
-        "       ozen render [OPTIONS] [ENTRY|FILE]\n"
-        "       ozen bundle [ENTRY] [-o FILE]\n"
-        "       ozen unbundle FILE [-o DIR]\n"
-        "       ozen debug ast [--no-spans] [--rules] FILE\n"
-        "       ozen debug modules\n"
-        "       ozen debug definitions [FILE]\n"
-        "       ozen debug steps|requires|ir|schedule|record [FILE]\n"
-        "       ozen debug entry [--entry NAME] [FILE]\n"
-        "       ozen debug options [OPTIONS]\n"
-        "       ozen debug embedded-std\n"
-        "       ozen debug embedded-estimates\n"
-        "       ozen debug annotations\n"
-        "       ozen debug fields\n"
-        "       ozen debug std-check\n"
-        "       ozen --version\n"
-        "options: -k/--kitchen NAME|FILE --options NAME|FILE --entry NAME -s/--servings N -c/--cooks N\n"
-        "         -t/--serve-at TIME --cleanup MODE --prefer A,B --strict --record --allow NAME --warn NAME --deny NAME\n"
-        "         --format text|json|sarif --emit LIST --fixes --estimates on|off\n"
-        "         --max-input-bytes N --max-depth N --max-nodes N --max-steps N --fail-alloc-at N\n"
-        "render:  --kind recipe|schedule|shopping|html|settings --lang ja|en --dialect NAME --stage NAME -o/--output FILE\n",
-        stderr);
-  return 2;
-}
-
 static char *read_file(const char *path, size_t *len) {
   FILE *f = fopen(path, "rb");
   if (f == nullptr) {
@@ -213,6 +185,100 @@ static const char *level_names[64];
 static uint8_t level_kinds[64];
 static size_t nlevels;
 
+typedef enum flag_kind : uint8_t {
+  FLAG_VALUE,
+  FLAG_STRICT,
+  FLAG_RECORD,
+  FLAG_FIXES,
+  FLAG_ALLOW,
+  FLAG_WARN,
+  FLAG_DENY,
+  FLAG_EMIT,
+  FLAG_MAX_INPUT_BYTES,
+  FLAG_MAX_DEPTH,
+  FLAG_MAX_NODES,
+  FLAG_MAX_STEPS,
+  FLAG_FAIL_ALLOC_AT,
+} flag_kind;
+
+static const struct flag_row {
+  const char *line;
+  const char *flag;
+  const char *short_name;
+  const char *value;
+  const char *field;
+  flag_kind kind;
+  const char **slot;
+} flag_rows[] = {
+    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},
+    {nullptr, "--options", nullptr, "NAME|FILE", nullptr, FLAG_VALUE, &opt.options},
+    {nullptr, "--entry", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.entry},
+    {nullptr, "--servings", "-s", "N", "servings", FLAG_VALUE, &opt.servings},
+    {nullptr, "--cooks", "-c", "N", "cooks", FLAG_VALUE, &opt.cooks},
+    {"         ", "--serve-at", "-t", "TIME", "serveAt", FLAG_VALUE, &opt.serve_at},
+    {nullptr, "--cleanup", nullptr, "MODE", "cleanup", FLAG_VALUE, &opt.cleanup},
+    {nullptr, "--prefer", nullptr, "A,B", "prefer", FLAG_VALUE, &opt.prefer},
+    {nullptr, "--strict", nullptr, nullptr, "strict", FLAG_STRICT, nullptr},
+    {nullptr, "--record", nullptr, nullptr, nullptr, FLAG_RECORD, nullptr},
+    {nullptr, "--allow", nullptr, "NAME", "allow", FLAG_ALLOW, nullptr},
+    {nullptr, "--warn", nullptr, "NAME", "warn", FLAG_WARN, nullptr},
+    {nullptr, "--deny", nullptr, "NAME", "deny", FLAG_DENY, nullptr},
+    {"         ", "--format", nullptr, "text|json|sarif", nullptr, FLAG_VALUE, &opt.format},
+    {nullptr, "--emit", nullptr, "LIST", nullptr, FLAG_EMIT, nullptr},
+    {nullptr, "--fixes", nullptr, nullptr, nullptr, FLAG_FIXES, nullptr},
+    {nullptr, "--estimates", nullptr, "on|off", "estimates", FLAG_VALUE, &opt.estimates},
+    {"         ", "--max-input-bytes", nullptr, "N", nullptr, FLAG_MAX_INPUT_BYTES, nullptr},
+    {nullptr, "--max-depth", nullptr, "N", nullptr, FLAG_MAX_DEPTH, nullptr},
+    {nullptr, "--max-nodes", nullptr, "N", nullptr, FLAG_MAX_NODES, nullptr},
+    {nullptr, "--max-steps", nullptr, "N", nullptr, FLAG_MAX_STEPS, nullptr},
+    {nullptr, "--fail-alloc-at", nullptr, "N", nullptr, FLAG_FAIL_ALLOC_AT, nullptr},
+    {"render:  ", "--kind", nullptr, "recipe|schedule|shopping|html|settings", nullptr, FLAG_VALUE, &opt.kind},
+    {nullptr, "--lang", nullptr, "ja|en", nullptr, FLAG_VALUE, &opt.lang},
+    {nullptr, "--dialect", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.dialect},
+    {nullptr, "--stage", nullptr, "NAME", nullptr, FLAG_VALUE, &opt.stage},
+    {nullptr, "--output", "-o", "FILE", nullptr, FLAG_VALUE, &opt.output},
+};
+
+static int usage(void) {
+  fputs("usage: ozen init [DIR] [--name NAME]\n"
+        "       ozen check [OPTIONS] [ENTRY|FILE]\n"
+        "       ozen build [OPTIONS] [ENTRY|FILE...]\n"
+        "       ozen render [OPTIONS] [ENTRY|FILE]\n"
+        "       ozen bundle [ENTRY] [-o FILE]\n"
+        "       ozen unbundle FILE [-o DIR]\n"
+        "       ozen debug ast [--no-spans] [--rules] FILE\n"
+        "       ozen debug modules\n"
+        "       ozen debug definitions [FILE]\n"
+        "       ozen debug steps|requires|ir|schedule|record [FILE]\n"
+        "       ozen debug entry [--entry NAME] [FILE]\n"
+        "       ozen debug options [OPTIONS]\n"
+        "       ozen debug embedded-std\n"
+        "       ozen debug embedded-estimates\n"
+        "       ozen debug annotations\n"
+        "       ozen debug fields\n"
+        "       ozen debug std-check\n"
+        "       ozen --version\n",
+        stderr);
+  for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
+    const struct flag_row *row = &flag_rows[k];
+    if (row->line != nullptr) {
+      fputs(k == 0 ? "" : "\n", stderr);
+      fputs(row->line, stderr);
+    } else {
+      fputs(" ", stderr);
+    }
+    if (row->short_name != nullptr) {
+      fprintf(stderr, "%s/", row->short_name);
+    }
+    fputs(row->flag, stderr);
+    if (row->value != nullptr) {
+      fprintf(stderr, " %s", row->value);
+    }
+  }
+  fputs("\n", stderr);
+  return 2;
+}
+
 static bool parse_number(const char *s, unsigned long long *out) {
   if (*s == '\0') {
     return false;
@@ -236,56 +302,44 @@ static int take_options(int argc, char **argv, heap *h) {
       argv[out++] = argv[i];
       continue;
     }
-    static const struct {
-      const char *name;
-      const char *short_name;
-      const char **slot;
-    } with_value[] = {
-        {"--kitchen", "-k", &opt.kitchen},   {"--options", nullptr, &opt.options}, {"--entry", nullptr, &opt.entry},
-        {"--servings", "-s", &opt.servings}, {"--cooks", "-c", &opt.cooks},        {"--serve-at", "-t", &opt.serve_at},
-        {"--cleanup", nullptr, &opt.cleanup}, {"--prefer", nullptr, &opt.prefer}, {"--format", nullptr, &opt.format},
-        {"--kind", nullptr, &opt.kind},       {"--lang", nullptr, &opt.lang},     {"--dialect", nullptr, &opt.dialect},
-        {"--stage", nullptr, &opt.stage},     {"--output", "-o", &opt.output},
-        {"--estimates", nullptr, &opt.estimates},
-    };
-    bool done = false;
-    for (size_t k = 0; k < sizeof with_value / sizeof with_value[0] && !done; k++) {
-      if (strcmp(a, with_value[k].name) == 0 ||
-          (with_value[k].short_name != nullptr && strcmp(a, with_value[k].short_name) == 0)) {
-        if (i + 1 >= argc) {
-          return -1;
-        }
-        *with_value[k].slot = argv[++i];
-        done = true;
+    const struct flag_row *row = nullptr;
+    for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0] && row == nullptr; k++) {
+      if (strcmp(a, flag_rows[k].flag) == 0 || (flag_rows[k].short_name != nullptr && strcmp(a, flag_rows[k].short_name) == 0)) {
+        row = &flag_rows[k];
       }
     }
-    if (done) {
-      continue;
-    }
-    if (strcmp(a, "--strict") == 0) {
-      opt.strict = true;
-      settings.strict = true;
-      continue;
-    }
-    if (strcmp(a, "--record") == 0) {
-      settings.record = true;
-      continue;
-    }
-    if (strcmp(a, "--fixes") == 0) {
-      settings.fixes = true;
-      continue;
-    }
-    if (strcmp(a, "--no-spans") == 0 || strcmp(a, "--rules") == 0) {
+    if (row == nullptr && (strcmp(a, "--no-spans") == 0 || strcmp(a, "--rules") == 0)) {
       opt.no_spans = opt.no_spans || a[2] == 'n';
       opt.rules = opt.rules || a[2] == 'r';
       continue;
     }
-    int level = strcmp(a, "--allow") == 0  ? OZNI_LEVEL_ALLOW
-                : strcmp(a, "--warn") == 0 ? OZNI_LEVEL_WARN
-                : strcmp(a, "--deny") == 0 ? OZNI_LEVEL_DENY
-                                           : -1;
-    if (level >= 0) {
-      if (i + 1 >= argc || nlevels >= sizeof level_names / sizeof level_names[0]) {
+    if (row == nullptr) {
+      fprintf(stderr, "cli: unknown option: %s\n", a);
+      return -2;
+    }
+    if (row->value != nullptr && i + 1 >= argc) {
+      return -1;
+    }
+    unsigned long long v = 0;
+    switch (row->kind) {
+    case FLAG_VALUE:
+      *row->slot = argv[++i];
+      break;
+    case FLAG_STRICT:
+      opt.strict = true;
+      settings.strict = true;
+      break;
+    case FLAG_RECORD:
+      settings.record = true;
+      break;
+    case FLAG_FIXES:
+      settings.fixes = true;
+      break;
+    case FLAG_ALLOW:
+    case FLAG_WARN:
+    case FLAG_DENY: {
+      int level = row->kind == FLAG_ALLOW ? OZNI_LEVEL_ALLOW : row->kind == FLAG_WARN ? OZNI_LEVEL_WARN : OZNI_LEVEL_DENY;
+      if (nlevels >= sizeof level_names / sizeof level_names[0]) {
         return -1;
       }
       level_names[nlevels] = argv[++i];
@@ -296,9 +350,9 @@ static int take_options(int argc, char **argv, heap *h) {
       settings.level_names = level_names;
       settings.level_kinds = level_kinds;
       settings.nlevels = nlevels;
-      continue;
+      break;
     }
-    if (strcmp(a, "--emit") == 0) {
+    case FLAG_EMIT: {
       static const struct {
         const char *name;
         unsigned bit;
@@ -307,9 +361,6 @@ static int take_options(int argc, char **argv, heap *h) {
 #include "emit.def"
 #undef OZNI_EMIT
       };
-      if (i + 1 >= argc) {
-        return -1;
-      }
       char list[256];
       snprintf(list, sizeof list, "%s", argv[++i]);
       for (char *rest = nullptr, *tok = strtok_r(list, ",", &rest); tok != nullptr; tok = strtok_r(nullptr, ",", &rest)) {
@@ -324,33 +375,29 @@ static int take_options(int argc, char **argv, heap *h) {
           return -1;
         }
       }
-      continue;
+      break;
     }
-    static const char *const numbers[] = {"--max-input-bytes", "--max-depth", "--max-nodes", "--max-steps",
-                                          "--fail-alloc-at"};
-    int which = -1;
-    for (int k = 0; k < 5; k++) {
-      which = strcmp(a, numbers[k]) == 0 ? k : which;
-    }
-    unsigned long long v = 0;
-    if (which < 0) {
-      fprintf(stderr, "cli: unknown option: %s\n", a);
-      return -2;
-    }
-    if (i + 1 >= argc || !parse_number(argv[i + 1], &v)) {
-      return -1;
-    }
-    i++;
-    if (which == 0) {
-      limits.input_bytes = (size_t)v;
-    } else if (which == 1) {
-      limits.depth = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
-    } else if (which == 2) {
-      limits.nodes = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
-    } else if (which == 3) {
-      limits.steps = v;
-    } else {
-      h->fail_at = (unsigned long)v;
+    case FLAG_MAX_INPUT_BYTES:
+    case FLAG_MAX_DEPTH:
+    case FLAG_MAX_NODES:
+    case FLAG_MAX_STEPS:
+    case FLAG_FAIL_ALLOC_AT:
+      if (!parse_number(argv[i + 1], &v)) {
+        return -1;
+      }
+      i++;
+      if (row->kind == FLAG_MAX_INPUT_BYTES) {
+        limits.input_bytes = (size_t)v;
+      } else if (row->kind == FLAG_MAX_DEPTH) {
+        limits.depth = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
+      } else if (row->kind == FLAG_MAX_NODES) {
+        limits.nodes = (uint32_t)(v > UINT32_MAX ? UINT32_MAX : v);
+      } else if (row->kind == FLAG_MAX_STEPS) {
+        limits.steps = v;
+      } else {
+        h->fail_at = (unsigned long)v;
+      }
+      break;
     }
   }
   if (opt.format != nullptr && strcmp(opt.format, "text") != 0 && strcmp(opt.format, "json") != 0 &&
