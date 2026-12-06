@@ -935,3 +935,32 @@ Each task moves code only; its commit updates `scripts/layers.txt` and `scripts/
 - Mutation check: `G-LB-TEST-FIRST` — S1755, commit a change of `scripts/check-layers.py` with no self-test commit before it (a scratch commit): `scripts/test-check-layers.sh at the parent of <commit>: 'test-check-layers: 27 cases, 0 failed'`, `10 checkers, 1`, the goal failed. Restored: pass
 - Mutation check: `G-LB-TEST-FIRST` — S1756, a commit `Plan goals: ...` that adds a goal function and also edits `scripts/check-layers.py` (a scratch commit): `plan goals commit <commit> changes other files`, the goal failed. Restored: pass
 - Mutation check: `G-LB-DOCS` — S1757, remove the line of the seven layers from `core/README.md`: `the layers in order in core/README.md: got '0'`, the goal failed. Restored: pass
+- P4-3: §9 against the S items and §5.3: `G-LB-COVERAGE` lacked the mutation records of S1750–S1753 and S1755–S1757, now above. The §8 items judged again: the pushes and hand starts stay with the user (their answers are in this section); the readability of the new files stays a reading, while their sizes and layers are recorded at P3-6 and P3-9 and checked by `scripts/layers.txt`. The independent audit (a subagent, with the plan, the lists of §4 and the sources of the self-tests and the goals) gave 27 findings; taken: 1 (in part), 2 (in part), 7, 9, 11, 12, 14, 15 and 22:
+  - 1: `G-LB-GOLDEN-ONLY` also wants no input under `tests/` or `samples/` removed, and each input of §4.2 that was there at `lb-start` to keep its body and its argument lines (S1690). Comparing the sets of contexts of `scripts/compare-outputs.py --list` is not taken: the contexts come from the argument lines and the inputs, which these checks and `G-LB-SURFACE` (for `samples/`) now hold.
+  - 2: `scripts/check-selftests.sh` fails a listed self-test that is tracked without the executable bit, also with `--no-run`, so the lint finds it (`6392d2dd` the cases `test-not-executable` and `test-run-by-bash`, red with the old checker; `d4440192` the check). A plan goal that runs the self-tests of the plan as CI does is not taken: the plan ends at P4-5, and the gates of this plan ran them by hand.
+  - 7, 9, 11: the new goal `G-LB-OWNERS` (S1745: `plan.c` names only `ozni_schedule_best` and `ozni_schedule_end`, and `sched.h` declares no other; S1740: no header defines an ordinary `static` function or table; S1746: only `estimate_stage.c` names `EST` codes and `ASM010`).
+  - 12: `G-LB-SURFACE` covers `tests/cli`, `core/tests`, `tests/props` and `tests/samples` (S1753, D260).
+  - 14: `G-LB-GOLDEN` checks the new input of §4.2: two schedule paths with `--warn washInserted`, and not there at `lb-start` (S1688).
+  - 15: the records above.
+  - 22: `G-LB-LAYERS-END` counts the lines of `scripts/layer-exceptions.txt` without its header.
+  The goal changes are the commit `6229dc64` (`Plan goals:`).
+  Not taken, with the reason:
+  - 3, a sanitizer run with `detect_stack_use_after_return`: the sanitizer builds belong to the CI configurations (the audit of the first draft), and the error of P3-4 found by hand shows the option is missing there; it is a change of `ci.yml` outside this plan, proposed to the user as a task of its own.
+  - 4, 5, 8, 20: limits of the rules of `scripts/check-layers.py` (data edges of `const char *const` tables, requests read under other names, text written through an argument, diagnostics emitted with a variable id). None of them has a finding today; the plans C1 and C2, which change these rules, take them.
+  - 6: the check of the model words skips `core/src/estimate*`, and `estimate_req.h` (check layer) now matches it. It has no model word today; the plan C1, which moves the remaining checks of the fields, revisits the exclusion.
+  - 10: no rule finds the read of `until.food` (P3-9); the plan C1 decides its mark.
+  - 13: a goal that pins the layer of each file to D267 is not taken: `scripts/layers.txt` is the list D265 made the source of the layers, and each change of it is a reviewed line. A path listed twice is a limit of the checker, left to C2.
+  - 16, 17, 18, 19, 21, 23, 24: low findings on cases and goals that pass today and end with the plan (16: the other uses of the removed words are the lexer's; 17: D264; 18, 19: further cases of the table and layer checks; 21: one field in `sema_int.h`; 23: the matching of `G-LB-COVERAGE`; 24: the table of `core/README.md` is a summary that names `scripts/layers.txt` as the source).
+  - 25: the unit tests and the flags of the release build run in CI by design (§5.1).
+  - 26: the plan C1 counts its exceptions again at its P0-2.
+  - 27: see the §8 items above.
+- Mutation check: `G-LB-GOLDEN-ONLY` — S1690, add a comment line to the body of `mix/contents-shown.ozen`: `inputs of 4.2 changed besides their argument lines`, the goal failed. Restored: pass
+- Mutation check: `G-LB-GOLDEN-ONLY` — S1690, drop the argument line `debug steps` that `mix/contents-shown.ozen` had at `lb-start`: the goal failed. Restored: pass
+- Mutation check: `G-LB-GOLDEN-ONLY` — S1690, remove `mix/amount-sum.ozen` and `.out` (a scratch commit): `inputs removed`, and the changed goldens, the goal failed. Restored: pass
+- Mutation check: `G-LB-GOLDEN` — S1688, drop the `debug schedule` line of `estimates/schedule-lowered-wash.ozen`: the goal failed (dropping `--warn washInserted` from one line only is not seen: the other line still names it, which is all the path check wants). Restored: pass
+- Mutation check: `G-LB-LAYERS-END` — S1714, leave only the header of `scripts/layer-exceptions.txt`: `layer exceptions: got '0'`, the goal failed. Restored: pass
+- Mutation check: `G-LB-OWNERS` — S1740, define `static const int lb_table[]` in `sema_int.h`: the goal failed. Restored: pass
+- Mutation check: `G-LB-OWNERS` — S1745, name `ozni_schedule_once` in `plan.c`: the goal failed; the gap that P3-8 recorded is closed. Restored: pass
+- Mutation check: `G-LB-OWNERS` — S1746, name `OZNI_D_EST_unevenAddition` in `sema.c`: the goal failed. Restored: pass
+- Mutation check: `G-LB-SURFACE` — S1753, add a line to `tests/cli/bundle-phrases-quote.sh` (a scratch commit): `changed: tests/cli`, the goal failed. Restored: pass
+- Coverage audit: 27 findings, 9 taken
