@@ -333,5 +333,10 @@ fresh
 printf 'static const char *n = "Onion";\n' > "$work/case/core/untracked.c"
 check untracked-ignored 0 "$ok"
 
+fresh
+grep '^OZNI_LANG(Hazard,' "$work/case/table.def" > "$work/case/more.def"
+sed -i 's/^OZNI_LANG(Hazard,.*/#include "more.def"/' "$work/case/table.def"
+check def-include 0 "$ok"
+
 echo "test-check-lang-items: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
