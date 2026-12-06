@@ -18,6 +18,31 @@ const char *ozni_diag_name(ozni_diag_id id) { return registry[id].name; }
 
 ozni_severity ozni_diag_default_severity(ozni_diag_id id) { return registry[id].severity; }
 
+ozni_layer ozni_diag_layer(ozni_diag_id id) {
+  static const struct {
+    const char *key;
+    ozni_layer layer;
+  } rows[] = {
+#define OZNI_DIAG_LAYER(cat, layer) {#cat, OZNI_LAYER_##layer},
+#define OZNI_DIAG_CODE_LAYER(code, layer) {#code, OZNI_LAYER_##layer},
+#include "diag_layers.def"
+#undef OZNI_DIAG_CODE_LAYER
+#undef OZNI_DIAG_LAYER
+  };
+  const char *code = registry[id].code;
+  for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
+    if (ozni_strcmp(code, rows[k].key) == 0) {
+      return rows[k].layer;
+    }
+  }
+  for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
+    if (rows[k].key[3] == '\0' && ozni_strncmp(code, rows[k].key, 3) == 0) {
+      return rows[k].layer;
+    }
+  }
+  return OZNI_LAYER_CHECK;
+}
+
 bool ozni_diag_lookup(const char *code, size_t len, ozni_diag_id *out) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     if (ozni_strncmp(registry[id].code, code, len) == 0 && registry[id].code[len] == '\0') {

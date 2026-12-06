@@ -61,6 +61,18 @@ typedef enum ozni_diag_id : uint16_t {
 const char *ozni_diag_code(ozni_diag_id id);
 const char *ozni_diag_name(ozni_diag_id id);
 ozni_severity ozni_diag_default_severity(ozni_diag_id id);
+
+typedef enum ozni_layer : uint8_t {
+  OZNI_LAYER_BASE,
+  OZNI_LAYER_CHECK,
+  OZNI_LAYER_ANALYSIS,
+  OZNI_LAYER_SCHEDULE,
+  OZNI_LAYER_OUTPUT,
+  OZNI_LAYER_DRIVER,
+  OZNI_LAYER_ENTRY,
+} ozni_layer;
+
+ozni_layer ozni_diag_layer(ozni_diag_id id);
 bool ozni_diag_lookup(const char *code, size_t len, ozni_diag_id *out);
 
 ozni_limits ozni_default_limits(void);

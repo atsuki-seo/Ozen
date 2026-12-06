@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
-#include "estimate.h"
 #include "lang.h"
 #include "resolve.h"
 #include "text.h"
@@ -128,7 +127,7 @@ static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) { return 
 static bool names_estimate(const levels *l, ozni_str sel) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     ozni_diag d = {.id = (ozni_diag_id)id};
-    if (ozni_estimates_code(d.id) && matches(l, sel, &d)) {
+    if (ozni_diag_layer(d.id) == OZNI_LAYER_ANALYSIS && matches(l, sel, &d)) {
       return true;
     }
   }
