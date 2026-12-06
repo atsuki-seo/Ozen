@@ -7,10 +7,6 @@
 #include "stdembed.h"
 #include "text.h"
 
-ozni_limits ozni_default_limits(void) {
-  return (ozni_limits){.steps = 1000000, .depth = 256, .nodes = 100000, .input_bytes = 1048576};
-}
-
 static bool any_error(const ozni_ctx *c) {
   for (ozni_index i = 0; i < ozni_table_count(c->diags); i++) {
     const ozni_diag *d = ozni_table_get(c->diags, i);

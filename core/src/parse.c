@@ -2324,6 +2324,25 @@ const char *ozni_node_kind_name(ozni_node_kind k) {
   return k < OZNI_N_COUNT ? names[k] : "?";
 }
 
+const char *ozni_decl_word(ozni_node_kind k) {
+  static const struct {
+    ozni_node_kind k;
+    const char *w;
+  } words[] = {
+      {OZNI_N_Unit, "unit"},       {OZNI_N_Axis, "axis"},         {OZNI_N_Enum, "enum"},         {OZNI_N_Trait, "trait"},
+      {OZNI_N_Ingredient, "ingredient"}, {OZNI_N_Kind, "kind"},   {OZNI_N_Vessel, "vessel"},     {OZNI_N_Dirt, "dirt"},
+      {OZNI_N_Alias, "alias"},     {OZNI_N_Property, "property"}, {OZNI_N_Source, "source"},     {OZNI_N_Action, "action"},
+      {OZNI_N_Recipe, "recipe"},   {OZNI_N_Menu, "menu"},         {OZNI_N_Kitchen, "kitchen"},   {OZNI_N_Type, "type"},
+      {OZNI_N_Rule, "rule"},       {OZNI_N_Name, "dimension"},    {OZNI_N_Options, "options"},
+  };
+  for (size_t i = 0; i < sizeof words / sizeof words[0]; i++) {
+    if (words[i].k == k) {
+      return words[i].w;
+    }
+  }
+  return "other";
+}
+
 const char *ozni_rule_name(ozni_rule r) {
   static const char *const names[] = {
 #define OZNI_RULE(n) #n,

@@ -1,6 +1,10 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "ctx.h"
 
+ozni_limits ozni_default_limits(void) {
+  return (ozni_limits){.steps = 1000000, .depth = 256, .nodes = 100000, .input_bytes = 1048576};
+}
+
 bool ozni_ctx_init(ozni_ctx *c, const ozni_allocator *a, const ozni_limits *lim, const ozni_source *srcs,
                    size_t n) {
   *c = (ozni_ctx){.allocator = a, .lim = *lim, .srcs = srcs, .nsrcs = n};

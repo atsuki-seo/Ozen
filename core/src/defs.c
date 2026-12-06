@@ -261,25 +261,6 @@ static void members(const jw *w, ozni_index parent) {
   ozni_buf_puts(w->b, "]");
 }
 
-const char *ozni_decl_word(ozni_node_kind k) {
-  static const struct {
-    ozni_node_kind k;
-    const char *w;
-  } words[] = {
-      {OZNI_N_Unit, "unit"},       {OZNI_N_Axis, "axis"},         {OZNI_N_Enum, "enum"},         {OZNI_N_Trait, "trait"},
-      {OZNI_N_Ingredient, "ingredient"}, {OZNI_N_Kind, "kind"},   {OZNI_N_Vessel, "vessel"},     {OZNI_N_Dirt, "dirt"},
-      {OZNI_N_Alias, "alias"},     {OZNI_N_Property, "property"}, {OZNI_N_Source, "source"},     {OZNI_N_Action, "action"},
-      {OZNI_N_Recipe, "recipe"},   {OZNI_N_Menu, "menu"},         {OZNI_N_Kitchen, "kitchen"},   {OZNI_N_Type, "type"},
-      {OZNI_N_Rule, "rule"},       {OZNI_N_Name, "dimension"},    {OZNI_N_Options, "options"},
-  };
-  for (size_t i = 0; i < sizeof words / sizeof words[0]; i++) {
-    if (words[i].k == k) {
-      return words[i].w;
-    }
-  }
-  return "other";
-}
-
 static void definition(const jw *w, const ozni_module *m, const ozni_def *d) {
   const ozni_node *n = nd(w, d->node);
   ozni_buf *b = w->b;

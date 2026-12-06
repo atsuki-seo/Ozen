@@ -53,6 +53,7 @@ typedef struct ozni_ast {
 } ozni_ast;
 
 const char *ozni_node_kind_name(ozni_node_kind k);
+const char *ozni_decl_word(ozni_node_kind k);
 const char *ozni_rule_name(ozni_rule r);
 const ozni_node *ozni_node_get(const ozni_ast *ast, ozni_index i);
 

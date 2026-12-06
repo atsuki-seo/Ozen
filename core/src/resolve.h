@@ -131,7 +131,6 @@ bool ozni_uses_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_ind
 bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl);
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);
 bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b);
-const char *ozni_decl_word(ozni_node_kind k);
 bool ozni_render_public(const ozni_project *pr, ozni_buf *b, unsigned emit);
 bool ozni_render_entry(ozni_project *pr, const char *entry, ozni_buf *b, bool *ok);
 [[nodiscard]] bool ozni_apply_levels(ozni_project *pr);
