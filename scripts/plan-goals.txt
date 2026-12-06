@@ -1,2 +1,18 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
+G-LB-DECISIONS plans/ozen-layer-boundaries.md
+G-LB-COVERAGE plans/ozen-layer-boundaries.md
+G-LB-SAME plans/ozen-layer-boundaries.md
+G-LB-LOCAL plans/ozen-layer-boundaries.md
+G-LB-GOLDEN plans/ozen-layer-boundaries.md
+G-LB-GOLDEN-ONLY plans/ozen-layer-boundaries.md
+G-LB-ONE-LIST plans/ozen-layer-boundaries.md
+G-LB-UNTIL-EST plans/ozen-layer-boundaries.md
+G-LB-TYP023 plans/ozen-layer-boundaries.md
+G-LB-LAYERS-END plans/ozen-layer-boundaries.md
+G-LB-SURFACE plans/ozen-layer-boundaries.md
+G-LB-TEST-FIRST plans/ozen-layer-boundaries.md
+G-LB-LINT-TIME plans/ozen-layer-boundaries.md
+G-LB-DOCS plans/ozen-layer-boundaries.md
+G-LB-CI plans/ozen-layer-boundaries.md
+G-LB-ALL plans/ozen-layer-boundaries.md
