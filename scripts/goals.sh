@@ -626,7 +626,7 @@ nofloat() {
 skip() { printf 'skip  %s\n' "$1"; }
 
 goal_G_REPO_NOREPLY() {
-  local local_email global_email
+  local local_email list=scripts/email-allowed.txt found n line
   want_eq "commit emails" "$NOREPLY " "$(git log --all --format='%ae%n%ce' | sort -u | tr '\n' ' ')"
   local_email=$(git config --local user.email)
   if [ -z "$local_email" ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
@@ -634,11 +634,19 @@ goal_G_REPO_NOREPLY() {
   else
     want_eq "local user.email" "$NOREPLY" "$local_email"
   fi
-  global_email=$(git config --global user.email)
-  if [ -z "$global_email" ] || [ "$global_email" = "$NOREPLY" ]; then
-    skip "personal email in tracked files: no other global address"
+  want_eq "annotated tags with another tagger" "" "$(git for-each-ref refs/tags --format='%(objecttype) %(refname:short) %(taggeremail)' |
+    awk -v nr="<$NOREPLY>" '$1 == "tag" && $3 != nr { printf "%s ", $2 }')"
+  want_ge1 "tracked files" "$(git ls-files | wc -l)"
+  want_ge1 "allowed addresses" "$(grep -cvE '^(#|$)' "$list" 2>/dev/null)"
+  want_eq "lines of $list" "" "$(awk -F '\t' '!/^#/ && NF && (NF != 2 || $1 == "" || $2 == "") { print FILENAME ":" FNR ": want REGEX<TAB>REASON" }' "$list" 2>/dev/null)"
+  found=$(git grep -nIoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . 2>/dev/null)
+  n=$(grep -c . <<< "$found")
+  found=$(awk -F '\t' 'NR == FNR { if (!/^#/ && NF == 2) re[++k] = $1; next }
+    { a = $0; sub(/^.*:/, "", a); ok = 0; for (i = 1; i <= k; i++) if (a ~ ("^(" re[i] ")$")) ok = 1; if (!ok) print }' "$list" - <<< "$found" 2>/dev/null)
+  if [ -n "$found" ]; then
+    while IFS= read -r line; do fail "address not allowed: $line"; done <<< "$found"
   else
-    want_grep0 "personal email in tracked files" -nF -e "$global_email" -- .
+    pass "addresses in tracked files: $n found, all allowed"
   fi
 }
 
