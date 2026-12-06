@@ -107,3 +107,4 @@ b0ea789f23060f8c565246a7676f1c95b00aa35f the control/untaken-checks, control/ski
 0e945ef14a36a2ad7f700d14658c4e493d8a5d13 the record/origin-servings, result/label-kept and menus/output-contains goldens add the debug requires path: golden of today's behaviour for the comparison of the layer boundaries
 2fb9b5fb269934e370d28efe153300d12ce7178f the until/time-from-data, until/schedule-range and estimates/cut-default goldens add the --estimates off path: golden of today's behaviour for the comparison of the layer boundaries
 2d6942e27a17a01c519bd9b7bc5b56ec1949e030 the estimates/schedule-lowered goldens add the lowered schedule diagnostic path: golden of today's behaviour for the comparison of the layer boundaries
+97df90c8754ae7286c3ceef353fd1d726f38f148 the estimates/schedule-lowered goldens go back to their content at lb-start: golden of today's behaviour, restored after 2d6942e2 replaced it
