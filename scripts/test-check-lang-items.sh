@@ -88,6 +88,7 @@ EOF
 #define OZNI_NAME "ozen"
 EOF
   printf 'min # the built-in function min, not the unit\n' > "$work/case/allow.txt"
+  git -C "$work/case" init -q
 }
 
 # check NAME EXIT LAST_LINE [STDERR_PATTERN]
@@ -95,6 +96,8 @@ check() {
   local name=$1 want_exit=$2 want_line=$3 want_err=${4:-}
   cases=$((cases + 1))
   local out status=0
+  git -C "$work/case" add -A
+  git -C "$work/case" rm -q --cached --ignore-unmatch core/untracked.c
   out=$(python3 -B "$checker" --table "$work/case/table.def" "${libraries[@]}" --core "$work/case/core" \
     --allow "$work/case/allow.txt" 2> "$work/err") || status=$?
   if [ "$status" != "$want_exit" ] || [ "$(tail -n 1 <<< "$out")" != "$want_line" ] ||
@@ -311,6 +314,24 @@ fresh
 : > "$work/case/table.def"
 printf 'ingredient Mixture\n' > "$work/case/std/prelude.ozen"
 check "empty-input" 2 "" "no row in"
+
+fresh
+printf 'OZNI_FIELD("ingredient", "kind", VALUE, "Vegetable", "")\n' > "$work/case/core/fields.def"
+check def-read 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" \
+  'fields.def:1: "Vegetable"'
+
+fresh
+printf 'OZNI_ANNOTATION("slicing", PLAIN, OZNI_ARGS(OZNI_ONE("style", DECLARED, "CutStyle")), ON_LET)\n' > "$work/case/core/annotations.def"
+check def-literal-undeclared 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" \
+  'annotations.def:1: "CutStyle"'
+
+fresh
+printf 'OZNI_FIELD("ingredient", "safe", VALUE, "doneness", "")\nOZNI_FIELD("ingredient", "unit", QUANTITY, "Mass", "")\n' > "$work/case/core/fields.def"
+check def-literal-declared 0 "$ok"
+
+fresh
+printf 'static const char *n = "Onion";\n' > "$work/case/core/untracked.c"
+check untracked-ignored 0 "$ok"
 
 echo "test-check-lang-items: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
