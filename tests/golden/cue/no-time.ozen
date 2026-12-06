@@ -1,3 +1,5 @@
+// args: check
+// args: check --format json --emit ir
 recipe fragrantOnion {
   ingredients { onion: 1 pcs }
   let minced = onion |> peel |> cut(mince, 2 mm)

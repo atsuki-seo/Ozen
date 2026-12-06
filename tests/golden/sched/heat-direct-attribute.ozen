@@ -1,4 +1,5 @@
 // args: debug ir
+// args: check --format json --emit ir
 recipe cabbageStew {
   ingredients { cabbage: 200 g }
   let stewed = simmer(cut(cabbage, style: roughChop, size: 40 mm), until: doneness >= done)

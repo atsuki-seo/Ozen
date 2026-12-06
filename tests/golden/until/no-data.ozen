@@ -1,3 +1,5 @@
+// args: check
+// args: check --format json --emit ir
 recipe stewedPork {
   ingredients { pork: 200 g }
   let sliced = pork |> cut(slice, 3 mm)
