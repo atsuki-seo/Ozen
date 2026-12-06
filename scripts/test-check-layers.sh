@@ -160,11 +160,12 @@ printf 'gen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_templ
 expect empty-input 1 '^layers: 0 files, '
 
 fresh
-for f in base.c base2.c chk.c est.c out.c; do printf 'int ozni_%s_alone(void) { return 0; }\n' "${f%.c}" > "$r/core/src/$f"; done
+for f in base.c base2.c chk.c est.c; do printf 'int ozni_%s_alone(void) { return 0; }\n' "${f%.c}" > "$r/core/src/$f"; done
+sed -i -e '/#include/d' -e 's/ + ozni_est()//' "$r/core/src/out.c"
 printf 'int main(void) { return 0; }\n' > "$r/cli/src/main.c"
 printf '' > "$r/core/src/base.h"
 printf '' > "$r/core/src/out.h"
-expect no-edges 1 '^layers: 11 files, 0 edges, '
+expect no-edges 1 '^layers: 11 files, 0 edges, 0 findings, 0 excepted, 0 stale, 0 malformed$'
 
 echo "test-check-layers: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
