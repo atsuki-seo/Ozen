@@ -446,13 +446,13 @@ goal_G_REPO_LINT_BUDGET() {
 goal_G_REPO_RULESYNC() {
   need node npx || return
   want_ok "generate --check" scripts/rulesync.sh generate --check
-  want_eq "changes after generate" 0 \
+  want_none "changes after generate" "$(grep -c . scripts/agent-outputs.txt 2>/dev/null)" \
     "$(scripts/rulesync.sh generate >/dev/null 2>&1 && git status --porcelain --untracked-files=no | wc -l)"
   want_eq "targets and features" "['agentsmd', 'claudecode', 'codexcli', 'copilot', 'cursor'] ['permissions', 'rules']" \
     "$(python3 -c 'import json,re; c=json.loads(re.sub(r"(?m)^\s*//.*$","",open("rulesync.jsonc").read())); print(sorted(c["targets"]), sorted(c["features"]))' 2>&1)"
   want_eq "rule files" 1 "$(ls .rulesync/rules 2>/dev/null | wc -l)"
   want_eq "root rule" 1 "$(grep -c '^root: true' .rulesync/rules/overview.md 2>/dev/null)"
-  want_eq "untracked outputs" 0 \
+  want_none "untracked outputs" "$(grep -c . scripts/agent-outputs.txt 2>/dev/null)" \
     "$(while read -r p; do git ls-files --error-unmatch "$p" >/dev/null 2>&1 || echo "$p"; done < scripts/agent-outputs.txt | wc -l)"
   want_re "rulesync line in toolchain.txt" '^[0-9]+\.[0-9]+\.[0-9]+ npx$' "$(awk '$1 == "rulesync" { print $2, $3 }' toolchain.txt)"
   want_eq "node >= 22.22 for rulesync" 1 "$(awk '$1 == "node" { split($2, v, "."); print (v[1] > 22 || (v[1] == 22 && v[2] >= 22)) }' toolchain.txt)"
