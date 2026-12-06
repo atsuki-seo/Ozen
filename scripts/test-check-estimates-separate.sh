@@ -63,5 +63,38 @@ rm "$work/repo/core/src/a.c" "$work/repo/cli/src/main.c"
 printf '' > "$work/repo/exceptions.txt"
 expect empty-input 1 "separate: 0 files, 0 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
 
+fresh
+printf 'core/src/a.c\tint other(void) { return 1; }\tC\ta plan that is not named\n' >> "$work/repo/exceptions.txt"
+expect plan-c-malformed 1 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 1 malformed"
+
+fresh
+printf 'int nominalCutSize;\n' >> "$work/repo/core/src/a.c"
+printf 'core/src/a.c\tint nominalCutSize;\tC1\tthe bare name goes with plan C1\n' >> "$work/repo/exceptions.txt"
+expect plan-c1-ok 0 "separate: 2 files, 2 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
+fresh
+printf 'int nominalCutSize;\n' >> "$work/repo/core/src/a.c"
+printf 'core/src/a.c\tint nominalCutSize;\tC2\tthe check goes with plan C2\n' >> "$work/repo/exceptions.txt"
+expect plan-c2-ok 0 "separate: 2 files, 2 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
+fresh
+printf 'int HEATING_LIMIT;\n' >> "$work/repo/cli/src/main.c"
+expect upper-case-word 1 "separate: 2 files, 2 lines, 1 not excepted, 0 stale, 0 ambiguous, 0 malformed" \
+  "not excepted: cli/src/main.c: int HEATING_LIMIT;"
+
+fresh
+printf 'case FIELD_HEATING: break;\n' >> "$work/repo/cli/src/main.c"
+expect underscore-word 1 "separate: 2 files, 2 lines, 1 not excepted, 0 stale, 0 ambiguous, 0 malformed" \
+  "not excepted: cli/src/main.c: case FIELD_HEATING: break;"
+
+fresh
+printf 'int preheating, hardnessless, heating2;\n' >> "$work/repo/cli/src/main.c"
+expect inside-word 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
+fresh
+printf 'int heating;\n' > "$work/repo/core/src/estimate_stage.c"
+printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "")\n' > "$work/repo/core/src/estimate_fields.def"
+expect estimate-files-skipped 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
 echo "test-check-estimates-separate: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
