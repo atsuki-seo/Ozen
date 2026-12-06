@@ -5,6 +5,7 @@ import argparse
 import glob
 import os
 import re
+import subprocess
 import sys
 
 KINDS = ("builtin", "dimension", "unit", "axis", "enum", "trait", "ingredient", "kind", "vessel", "dirt",
@@ -189,12 +190,20 @@ def main():
     for found in values.values():
         names.update(found)
     outside = []
-    files = sorted(glob.glob(os.path.join(args.core, "*.c")) + glob.glob(os.path.join(args.core, "*.h")))
-    if not files:
+    listed = subprocess.run(["git", "-C", args.core, "ls-files", "--", "*.c", "*.h", "*.def"],
+                            capture_output=True, text=True)
+    if listed.returncode != 0:
+        fail(f"git ls-files failed in {args.core}")
+    table = os.path.realpath(args.table)
+    files = sorted(p for p in (os.path.join(args.core, f) for f in listed.stdout.split("\n") if f and "/" not in f)
+                   if os.path.isfile(p) and os.path.realpath(p) != table)
+    if not any(p.endswith((".c", ".h")) for p in files):
         fail(f"no C file in {args.core}")
+    in_table = {name for name, _, _ in rows}
     for path in files:
         for line, text in literals(path):
-            if text in names and text not in allowed:
+            # A .def file gives the types of fields and arguments as text; a name of the table is read through it.
+            if text in names and text not in allowed and not (path.endswith(".def") and text in in_table):
                 outside.append(f'literal: {path}:{line}: "{text}"')
 
     for message in missing + outside:
