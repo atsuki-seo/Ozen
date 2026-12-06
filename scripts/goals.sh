@@ -258,7 +258,7 @@ PY
 }
 
 goal_G_DOCS_STRUCTURE() {
-  local b d lic p j r ex build
+  local b d lic p j r ex build docs lics runs
   want_eq "README headings" "Build Documentation License " \
     "$(awk '/^```/{f=!f;next} !f&&/^## /{sub(/^## /,"");printf "%s ",$0}' README.md)"
   want_eq "README links into the docs and plans folders" 0 \
@@ -274,17 +274,19 @@ goal_G_DOCS_STRUCTURE() {
   want_ge1 "build config exists" "$(grep -cF 'core-gcc-release' scripts/build-core.sh)"
   want_ge1 "toolchain link" "$(grep -cF '](toolchain.txt)' <<< "$b")"
   d=$(rd_sec Documentation)
-  want_eq "documents without a link from README" 0 \
-    "$(for p in ${DOCS#README.md }; do grep -qF "]($p)" <<< "$d" || echo "$p"; done | wc -l)"
+  docs=${DOCS#README.md }
+  want_none "documents without a link from README" "$(wc -w <<< "$docs")" \
+    "$(for p in $docs; do grep -qF "]($p)" <<< "$d" || echo "$p"; done | wc -l)"
   want_ge1 "introduction page link" "$(grep -cF '](https://atsuki-seo.github.io/Ozen/)' <<< "$d")"
-  want_eq "documents without a title" 0 \
-    "$(for p in ${DOCS#README.md }; do head -n 1 "$p" 2>/dev/null | grep -q '^# ' || echo "$p"; done | wc -l)"
+  want_none "documents without a title" "$(wc -w <<< "$docs")" \
+    "$(for p in $docs; do head -n 1 "$p" 2>/dev/null | grep -q '^# ' || echo "$p"; done | wc -l)"
   lic=$(rd_sec License)
-  want_eq "license file links missing" 0 \
-    "$(for p in LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 NOTICE; do grep -qF "]($p)" <<< "$lic" || echo "$p"; done | wc -l)"
+  lics="LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 NOTICE"
+  want_none "license file links missing" "$(wc -w <<< "$lics")" \
+    "$(for p in $lics; do grep -qF "]($p)" <<< "$lic" || echo "$p"; done | wc -l)"
   want_ge1 "Fluent in NOTICE" "$(grep -c 'Fluent' NOTICE)"
   want_ge1 "SARIF in NOTICE" "$(grep -c 'SARIF' NOTICE)"
-  want_eq "CI jobs missing from CONTRIBUTING.md" 0 \
+  want_none "CI jobs missing from CONTRIBUTING.md" "$(grep -cvE '^[[:space:]]*(#|$)' ci/jobs.txt)" \
     "$(while read -r j _ c; do
          case "$j" in ''|'#'*) continue ;; esac
          grep -sF -- "\`$j\`" CONTRIBUTING.md | grep -qw -- "$c" || echo "$j"
@@ -300,15 +302,13 @@ goal_G_DOCS_STRUCTURE() {
     "$(diff <(rd_blk "$RD_RENDER" < README.md) <(rd_blk "$RD_RENDER" < renderers/README.md))"
   want_eq "renderers recipe differs from the README" "" \
     "$(diff <(rd_example) <(awk '/^```ozen$/{f=1;next} f&&/^```$/{f=0} f' renderers/README.md))"
-  want_eq "run lines missing" 0 \
+  runs='cli/README.md|ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen
+cli/README.md|ozen bundle --entry soup
+renderers/README.md|ozen render --kind recipe --lang en soup.ozen'
+  want_none "run lines missing" "$(grep -c . <<< "$runs")" \
     "$(while IFS='|' read -r p r; do
          [ "$(grep -cxF "<!-- run: $r -->" "$p")" = 1 ] && grep -qF "\`$r\`" "$p" || echo "$p: $r"
-       done <<'EOF' | wc -l
-cli/README.md|ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen
-cli/README.md|ozen bundle --entry soup
-renderers/README.md|ozen render --kind recipe --lang en soup.ozen
-EOF
-)"
+       done <<< "$runs" | wc -l)"
   want_eq "reference names" "README.md agents-template.md ai-guide.md diagnostics.md estimates.md language.md std.md " "$(ls reference 2>/dev/null | sort | tr '\n' ' ')"
   want_eq "guide markers" 2 "$(grep -cE '^<!-- ai-guide:(begin|end) -->$' reference/language.md 2>/dev/null)"
   want_eq "site: reference link" 1 "$(grep -cF 'https://github.com/atsuki-seo/Ozen/tree/main/reference"' site/index.html)"
