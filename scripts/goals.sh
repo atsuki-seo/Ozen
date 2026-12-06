@@ -351,7 +351,7 @@ goal_G_SAMPLE_UNUSED() {
   out=$(for s in samples/*/; do (cd "$s" && "$ozen" check --format json 2>/dev/null); echo; done)
   want_ge1 "samples" "$(ls -d samples/*/ | wc -l)"
   want_eq "samples checked" "$(ls -d samples/*/ | wc -l)" "$(grep -c '"schemaVersion"' <<< "$out")"
-  want_eq "unusedValue in samples" 0 "$(grep -o '"name":"unusedValue"' <<< "$out" | wc -l)"
+  want_none "unusedValue in samples" "$(grep -c '"schemaVersion"' <<< "$out")" "$(grep -o '"name":"unusedValue"' <<< "$out" | wc -l)"
 }
 
 goal_G_CORE_LIMIT_PAIRS() {
