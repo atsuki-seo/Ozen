@@ -648,6 +648,34 @@ env_expect outputs-none "$r" G-REND-OUTPUTS "goal G-REND-OUTPUTS: FAIL (3 of 3 c
 
 rm -rf "$stubs"
 
+registry() {
+  local r=$1
+  mkdir -p "$r/core/src"
+  printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\n' > "$r/core/src/diag_codes.def"
+  git -C "$r" add -A && git -C "$r" -c user.name=t -c user.email=$nr commit -q -m codes
+  printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(TYP, CHECK)\n' > "$r/core/src/diag_layers.def"
+  git -C "$r" add -A && git -C "$r" -c user.name=t -c user.email=$nr commit -q -m layers
+}
+
+r=$(new_repo); registry "$r"
+env_expect diag-layers-first-commit "$r" G-CORE-DIAG-APPEND "goal G-CORE-DIAG-APPEND: pass (2 checks)" 0 \
+  "ok    deleted registry lines: 0 of 2" X=1
+
+r=$(new_repo); registry "$r"; sed -i '/(TYP,/d' "$r/core/src/diag_layers.def"
+git -C "$r" -c user.name=t -c user.email=$nr commit -qam "drop a row"
+env_expect diag-layers-deleted-line "$r" G-CORE-DIAG-APPEND "goal G-CORE-DIAG-APPEND: FAIL (1 of 2 checks)" 1 \
+  "FAIL  deleted registry lines: 1 of 3" X=1
+
+r=$(new_repo); registry "$r"; sed -i 's/ERROR/WARNING/' "$r/core/src/diag_codes.def"
+git -C "$r" -c user.name=t -c user.email=$nr commit -qam "change a row"
+env_expect diag-codes-changed-line "$r" G-CORE-DIAG-APPEND "goal G-CORE-DIAG-APPEND: FAIL (1 of 2 checks)" 1 \
+  "FAIL  deleted registry lines: 1 of 3" X=1
+
+r=$(new_repo); registry "$r"; printf 'OZNI_DIAG_LAYER(LIN, CHECK)\n' >> "$r/core/src/diag_layers.def"
+git -C "$r" -c user.name=t -c user.email=$nr commit -qam "add a row"
+env_expect diag-layers-appended "$r" G-CORE-DIAG-APPEND "goal G-CORE-DIAG-APPEND: pass (2 checks)" 0 \
+  "ok    deleted registry lines: 0 of 3" X=1
+
 separate() {
   local r=$1
   mkdir -p "$r/core/src" "$r/cli/src" "$r/stdlib" "$r/scripts"
