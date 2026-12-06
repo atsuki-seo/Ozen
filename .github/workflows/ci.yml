@@ -575,8 +575,8 @@ jobs:
           export ANDROID_AVD_HOME="$HOME/.android/avd"
           mkdir -p out
           mkdir -p "$ANDROID_AVD_HOME"
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n ozen -p "$ANDROID_AVD_HOME/ozen.avd" \
-            -k "system-images;android-34;default;x86_64" --force
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n ozen -p "$ANDROID_AVD_HOME/ozen.avd" \
+            -k "system-images;android-34;default;x86_64" --force <<< no
           ls -l /dev/kvm "$ANDROID_AVD_HOME"
           nohup "$ANDROID_HOME/emulator/emulator" -avd ozen -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -accel on > out/emulator.log 2>&1 &
@@ -584,8 +584,10 @@ jobs:
           booted=""
           for _ in $(seq 120); do
             kill -0 "$pid" 2>/dev/null || { echo "the emulator exited" >&2; cat out/emulator.log; exit 1; }
-            booted=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
-            [ "$booted" = 1 ] && break
+            if booted=$(adb shell getprop sys.boot_completed 2>/dev/null) && [ "${booted%$'\r'}" = 1 ]; then
+              booted=1
+              break
+            fi
             sleep 5
           done
           [ "$booted" = 1 ] || { echo "the emulator did not boot in 600 s" >&2; tail -n 100 out/emulator.log; exit 1; }
