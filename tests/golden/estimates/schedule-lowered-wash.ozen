@@ -1,0 +1,41 @@
+// args: debug schedule --kitchen home --options today --warn washInserted
+// args: check --format json --emit schedule --kitchen home --options today --warn washInserted
+action mark(x: Food, prev: Food? = none) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+}
+action touch(x: Food, prev: Food? = none) -> x {
+  uses hands, CuttingSurface; takes 1 min
+}
+ingredient Taro : Vegetable {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 10..14 min @source(provisional)
+      }
+    }
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    pot: Pot
+  }
+}
+recipe prepBoard {
+  ingredients {
+    pork: 200 g
+    c1: Cabbage 50 g
+    taro: Taro 300 g
+  }
+  let markedPork = mark(pork)
+  let touched = touch(c1, markedPork)
+  let cooked = simmer([taro, touched], until: doneness >= done)
+}
+options today {
+  cooks: 1
+}
