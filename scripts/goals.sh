@@ -27,6 +27,7 @@ while [ $# -gt 0 ]; do
     *) ids+=("$1"); shift ;;
   esac
 done
+here=$(cd "$(dirname "$0")" && pwd)
 if [ -z "$root" ]; then
   root=$(git rev-parse --show-toplevel)
 fi
@@ -555,7 +556,7 @@ goal_G_REPO_TOOLS() {
 }
 
 goal_G_REPO_SELFTESTS() {
-  need gcc clang cmake ctest nm objdump node || return
+  need gcc clang cmake ctest nm objdump ar node || return
   need_py yaml jsonschema openpyxl || return
   want_re "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
     "$(scripts/check-selftests.sh 2>&1 | tail -n 1)"
@@ -567,7 +568,8 @@ goal_G_REPO_SELFTEST_COVERAGE() {
 }
 
 goal_G_REPO_RED_FIRST() {
-  need node gh cmake || return
+  need node gh cmake gcc clang || return
+  need_py yaml jsonschema || return
   want_re "red-first" '^red-first: [1-9][0-9]* commits, [0-9]+ with expectations, 0 not red$' \
     "$(scripts/check-red-first.sh --since-success 2>&1 | tail -n 1)"
 }
@@ -1236,6 +1238,14 @@ if [ "$lint" -eq 1 ]; then
 fi
 [ ${#ids[@]} -gt 0 ] || usage
 [ "$local_run" -eq 1 ] && export OZEN_GOALS_LOCAL=1
+if [ -n "$job" ] || [ "$lint" -eq 1 ]; then
+  [ -f "$here/base-tools.txt" ] || { echo "need: $here/base-tools.txt missing"; exit 1; }
+  missing=0
+  for t in $(awk -F '\t' '!/^#/ && NF { print $1 }' "$here/base-tools.txt"); do
+    command -v "$t" >/dev/null 2>&1 || { echo "need: base tool $t missing"; missing=1; }
+  done
+  [ "$missing" -eq 0 ] || exit 1
+fi
 
 run_goal() {
   local on=""
