@@ -1,5 +1,6 @@
 // args: check
 // args: check --format json --emit schedule
+// args: debug requires
 recipe onionSoup -> Mixture<doneness: done, contains Onion<shape: cut(slice, 3 mm)>, contains Water> {
   ingredients {
     onion: 1 pcs

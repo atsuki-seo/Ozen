@@ -1,4 +1,5 @@
 // args: debug ir --entry dinner
+// args: debug requires --entry dinner
 recipe tomatoSalad {
   ingredients {
     tomato: 2 pcs

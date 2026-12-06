@@ -24,7 +24,20 @@ ir dinner
   %22 = plate perPerson %11 on Bowl [hands, Vessel; 18..60 s]
   %23 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
   %24 = plate perPerson %19 on RiceBowl [hands, Vessel; 18..60 s]
-info ASM004 unlimitedEquipment label-kept.ozen:20:6-20:12: unlimited equipment
-info ASM006 firstVariant label-kept.ozen:25:16-25:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
+info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
+result ok errors=0 warnings=0 infos=2
+exit 0
+recipe tomatoSalad
+  requires CuttingSurface, Knife, WorkSurface
+recipe slicedCarrot
+  requires CuttingSurface, Knife, WorkSurface
+recipe soakedRice
+  requires Container
+menu dinner
+  requires MixingBowl, Washing
+  variants cookRice: cooker | pot | microwave
+info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
 result ok errors=0 warnings=0 infos=2
 exit 0

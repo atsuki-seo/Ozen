@@ -50,3 +50,15 @@ record five checks=off
   duration %2 stated
 result ok errors=0 warnings=0 infos=0
 exit 0
+recipe one
+  requires HeatSource<stovetop>, Pot
+recipe two
+  requires HeatSource<stovetop>, Pot
+recipe three
+  requires HeatSource<stovetop>, Pot
+recipe four
+  requires HeatSource<stovetop>, Pot
+recipe five
+  requires HeatSource<stovetop>, Pot
+result ok errors=0 warnings=0 infos=0
+exit 0

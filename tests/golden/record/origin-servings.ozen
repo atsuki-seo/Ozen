@@ -1,4 +1,5 @@
 // args: debug record
+// args: debug requires
 recipe one(servings: 2) {
   ingredients { water: 200 ml }
   let warmed = simmer(water, 5 min, heat: low)
