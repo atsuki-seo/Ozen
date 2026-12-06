@@ -1,0 +1,44 @@
+# TOOL<TAB>REASON: a command that every machine running a gate has, so goals use it without need.
+# scripts/goals.sh --lint and --job stop when one is missing; a tool of the fixed list of
+# scripts/check-gates.py is declared with need instead.
+awk	a POSIX text tool, on every Linux runner and development machine
+basename	GNU coreutils, on every Linux runner and development machine
+bash	the shells that run the gates
+cat	GNU coreutils, on every Linux runner and development machine
+chmod	GNU coreutils, on every Linux runner and development machine
+cmp	GNU diffutils, on every Linux runner and development machine
+cp	GNU coreutils, on every Linux runner and development machine
+curl	the download of pinned toolchains, on every Linux runner and development machine
+cut	GNU coreutils, on every Linux runner and development machine
+date	GNU coreutils, on every Linux runner and development machine
+diff	GNU diffutils, on every Linux runner and development machine
+dirname	GNU coreutils, on every Linux runner and development machine
+env	GNU coreutils, on every Linux runner and development machine
+find	GNU findutils, on every Linux runner and development machine
+git	the repository itself is a git work tree
+grep	a POSIX text tool, on every Linux runner and development machine
+head	GNU coreutils, on every Linux runner and development machine
+ln	GNU coreutils, on every Linux runner and development machine
+ls	GNU coreutils, on every Linux runner and development machine
+mkdir	GNU coreutils, on every Linux runner and development machine
+mktemp	GNU coreutils, on every Linux runner and development machine
+mv	GNU coreutils, on every Linux runner and development machine
+nproc	GNU coreutils, on every Linux runner and development machine
+python3	the interpreter of check-gates.py and the Python checkers
+realpath	GNU coreutils, on every Linux runner and development machine
+rm	GNU coreutils, on every Linux runner and development machine
+sed	a POSIX text tool, on every Linux runner and development machine
+seq	GNU coreutils, on every Linux runner and development machine
+setsid	util-linux, on every Linux runner and development machine
+sh	the shells that run the gates
+sha256sum	GNU coreutils, on every Linux runner and development machine
+sleep	GNU coreutils, on every Linux runner and development machine
+sort	GNU coreutils, on every Linux runner and development machine
+tail	GNU coreutils, on every Linux runner and development machine
+tar	GNU tar, on every Linux runner and development machine
+tee	GNU coreutils, on every Linux runner and development machine
+timeout	GNU coreutils, on every Linux runner and development machine
+tr	GNU coreutils, on every Linux runner and development machine
+uname	GNU coreutils, on every Linux runner and development machine
+wc	GNU coreutils, on every Linux runner and development machine
+xargs	GNU findutils, on every Linux runner and development machine
