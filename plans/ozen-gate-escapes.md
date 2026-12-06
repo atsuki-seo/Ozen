@@ -512,3 +512,28 @@ Each task commits the self-test cases of its checker before the checker (D247), 
 - Mutation check: sh/test-goals.sh — S1612, count `skip` as a check: `only-skips` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1613, keep the old test in the `--summary` branch: `summary-no-checks` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1614, write `pass` to the results file for 0 checks: `results-no-checks` failed. Restored: pass
+- P1-2 (2026-12-06): the cases of S1616-S1623 committed in `adabb07` and failing there (`test-goals: 123 cases, 5 failed`; `test-check-gates: 82 cases, 14 failed`), before `scripts/goals.sh` (`want_none`, `af61706`) and `scripts/check-gates.py` (`fc7e4c5`). The 22 statements were rewritten between them, one goal per commit (`f7d373e` to `b9d5147`), so that the lint passed at each commit; `nonempty` of `fc7e4c5`, run on the `scripts/goals.sh` of `ge-start`, finds exactly the 22 (`nonempty: 86 goals, 22 findings`), and on `HEAD` 0. With the checker: `test-check-gates: 82 cases, 0 failed`, `test-goals: 123 cases, 0 failed`, `scripts/goals.sh --lint` exits 0.
+- Difference from the plan (P1-2): F5 counts 19 statements; the rule of S1620 finds 22, the three more being "CI jobs missing from CONTRIBUTING.md" of `G-DOCS-STRUCTURE` (a loop with `case` patterns, which the old statement splitter cut short) and the two `grep -c` of a pipe (`G-REPO-WORKFLOWS` "release: other secrets", `G-CORE-DIAG-REGISTRY` "EST codes that are errors"). All 22 were rewritten, as D250 wants no exception list. The two old cases of `git grep | wc -l` in `scripts/test-check-gates.sh` changed with the rule: `bare-grep-count` wants the new message, and the loop that counts names found by `git grep -q` (`grep-in-loop-not-counted`) is now a finding (`grep-in-loop-counted`).
+- Rewritten statements (P1-2), each `<goal>: <old form> → <new form>`, and where the goal passed after the change:
+  - `G-REPO-LICENSE-TEXT` "MIT placeholders": `want_eq 0 "$(grep -E … LICENSE-MIT | wc -l)"` → `want_grep0 -nE … -- LICENSE-MIT` (the fixture of `scripts/test-goals.sh` now tracks its license files). Here.
+  - `G-DOCS-STRUCTURE` "documents without a link from README", "documents without a title", "license file links missing", "CI jobs missing from CONTRIBUTING.md", "run lines missing": `want_eq 0 "$(… | wc -l)"` → `want_none` with the 9 documents, the 9 documents, the 4 license files, the 12 jobs of `ci/jobs.txt` and the 3 run lines (now a variable instead of a here-document). Here.
+  - `G-DOCS-LINKS` "dead links": → `want_none` with the 81 links read from the documents. Here; a dead link added to `README.md` by hand gave `FAIL  dead links: 1 of 82`.
+  - `G-SAMPLE-UNUSED` "unusedValue in samples": → `want_none` with the 11 results read. Here.
+  - `G-CORE-CURRENT-SYNTAX` "files that give SYN018": → `want_none` with the 1325 files checked. Here.
+  - `G-REPO-RULESYNC` "changes after generate", "untracked outputs": → `want_none` with the 9 outputs of `scripts/agent-outputs.txt`. Here.
+  - `G-DOCS-REFERENCE` "fields missing in the reference": → `want_none` with the 49 fields printed. Here.
+  - `G-VOCAB-CHECK` "pdf in repo": → `want_none` with the number of tracked files. In CI (P2-2): the goal needs the three modules.
+  - `G-CORE-NOFLOAT` (helper `nofloat`) "token files missing", "float/double tokens": → `want_none` with the 40 header files after the globs are expanded, and the 40 that exist. Here.
+  - `G-REPO-VERSION` "literal ozenVersion in golden outputs", "literal SARIF tool version in golden outputs": `grep -rlE … tests/golden | wc -l` → `want_grep0 -lE … -- tests/golden`. Here.
+  - `G-CORE-DIAG-REGISTRY` "EST codes that are errors": `grep -E … | grep -cvE …` → `want_grep0 -nE -e … --and --not -e … -- core/src/diag_codes.def` (an `ERROR` written into the two EST lines by hand gave `2 matches`); "retired codes named in the code": → `want_none` with the 9 retired codes. Here.
+  - `G-CORE-DIAG-APPEND` "deleted registry lines": → `want_none` with the 46 commits of the registry. Here.
+  - `G-CORE-FUZZ` "fuzz artifacts": → `want_none` with the fuzz targets that reported. In the hand run of CI (P2-2): the goal needs `cmake`.
+  - `G-REPO-WORKFLOWS` "release: other secrets": `grep -oiE … | grep -vc …` → `want_grep0 -niP 'secrets(?!(?-i:\.GITHUB_TOKEN)\b)(…)' -- release.yml`. In CI (P2-2): the goal needs pyyaml; the pattern alone was tried here on `secrets.GITHUB_TOKEN` (no match), `secrets.github_token`, `secrets.NPM`, `secrets["X"]` and `secrets.GITHUB_TOKENX` (a match each).
+- Mutation check: sh/test-check-gates.sh — S1616, read the bodies only: `helper-wc` and `helper-wraps-want-re` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1617, accept any double-quoted word as a literal: `escape-e2`, `pattern-unquoted` and `pattern-expansion-hides-count` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1618, treat any `$` as an expansion (also in single quotes): `literal-with-anchor` and `version-not-a-count` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1619, read only direct calls (no helpers): `helper-wraps-want-re` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1620, look only for a `wc -l` after a `grep`: `wc-find`, `wc-variable`, `zero-quoted`, `zero-swapped` and `helper-wc` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1621, print another text: `want-none-pass` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1622, treat an empty or non-numeric count as examined: `want-none-examined-empty` and `want-none-examined-text` failed. Restored: pass
+- Mutation check: sh/test-goals.sh — S1623, compare `FOUND` with `EXAMINED`: `want-none-found` failed. Restored: pass
