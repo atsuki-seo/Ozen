@@ -36,6 +36,7 @@ licenses() {
   printf 'Permission is hereby granted, free of charge\nCopyright (c) 2026 atsuki.seo\n' > "$1/LICENSE-MIT"
   printf 'Version 2.0, January 2004\n' > "$1/LICENSE-APACHE"
   printf 'Attribution 4.0 International\n' > "$1/LICENSE-CC-BY-4.0"
+  git -C "$1" add LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0
 }
 
 r=$(new_repo); licenses "$r"

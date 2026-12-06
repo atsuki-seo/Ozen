@@ -138,7 +138,7 @@ goal_G_REPO_SPDX() {
 goal_G_REPO_LICENSE_TEXT() {
   want_ge1 "MIT permission" "$(grep -c 'Permission is hereby granted, free of charge' LICENSE-MIT)"
   want_ge1 "MIT copyright" "$(grep -c 'Copyright (c) 2026 atsuki.seo' LICENSE-MIT)"
-  want_eq "MIT placeholders" 0 "$(grep -E '<year>|<copyright holders>' LICENSE-MIT | wc -l)"
+  want_grep0 "MIT placeholders" -nE '<year>|<copyright holders>' -- LICENSE-MIT
   want_ge1 "Apache version" "$(grep -c 'Version 2.0, January 2004' LICENSE-APACHE)"
   want_ge1 "CC BY title" "$(grep -c 'Attribution 4.0 International' LICENSE-CC-BY-4.0)"
 }
