@@ -103,3 +103,4 @@ bb514728269f0459970ee675c0b2ad2e6d116484 the mix/contents-shown and composite/pa
 02fcd518fcdef9c57f58617f54feae0da1cc91df the until/time-from-data, until/boil-egg-done and estimates/until-uncut goldens add the until.food in the IR path: golden of today's behaviour for the comparison of the layer boundaries
 7e12e2e7482c625a766d15d5aedeb6492ddb9087 the cue/no-time, until/no-data and sched/heat-direct-attribute goldens add the timeUnknown path: golden of today's behaviour for the comparison of the layer boundaries
 609cb3f8a996840dddf9136c708b00d4310fec3b the record/whole, record/origins-scale and record/supplied-kinds goldens add the record as JSON path: golden of today's behaviour for the comparison of the layer boundaries
+b0ea789f23060f8c565246a7676f1c95b00aa35f the control/untaken-checks, control/skip-in-made and api/diag-json-fields goldens add the SARIF path: golden of today's behaviour for the comparison of the layer boundaries
