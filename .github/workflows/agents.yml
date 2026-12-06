@@ -9,6 +9,10 @@ permissions:
   contents: read
   actions: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   agents:
     runs-on: ubuntu-24.04
