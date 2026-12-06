@@ -12024,43 +12024,71 @@ static void put_not_recorded(sema *s, ozni_buf *b, ozni_index file, ozni_index a
   }
 }
 
-static void check_coverage(sema *s, ozni_index file, ozni_index recnode, ozni_buf *out) {
-  const ozni_node *rec = nd(s, file, recnode);
-  ozni_index dsrc = 0, dloc = 0;
-  default_source(s, file, rec, &dsrc, &dloc);
+typedef struct coverage {
+  const ozni_node *rec;
+  ozni_index dsrc;
   uint64_t counts[4];
-  if (!declared_lines(s, file, rec, counts)) {
+  cover_line lines[512];
+  uint32_t nlines;
+} coverage;
+
+static bool coverage_of(sema *s, ozni_index file, ozni_index recnode, coverage *cv) {
+  cv->rec = nd(s, file, recnode);
+  ozni_index dloc = 0;
+  cv->dsrc = 0;
+  default_source(s, file, cv->rec, &cv->dsrc, &dloc);
+  if (!declared_lines(s, file, cv->rec, cv->counts)) {
+    return false;
+  }
+  cv->nlines = cover_lines(s, file, recnode, cv->lines, 512);
+  return true;
+}
+
+static void check_coverage(sema *s, ozni_index file, ozni_index recnode) {
+  coverage cv;
+  if (!coverage_of(s, file, recnode, &cv)) {
     return;
   }
-  cover_line lines[512];
-  uint32_t nlines = cover_lines(s, file, recnode, lines, 512);
   for (int part = 0; part < 4; part++) {
-    for (uint64_t line = 1; line <= counts[part] && line <= 10000; line++) {
-      uint32_t refs = line_refs(s, lines, nlines, dsrc, part, line);
+    for (uint64_t line = 1; line <= cv.counts[part] && line <= 10000; line++) {
+      uint32_t refs = line_refs(s, cv.lines, cv.nlines, cv.dsrc, part, line);
       ozni_index anns[16];
-      uint32_t nann = not_recorded_at(s, file, rec, part, line, anns, 16);
-      const char *status = refs > 0 ? "referred" : nann > 0 ? "notRecorded" : "uncovered";
-      if (out != nullptr) {
-        ozni_buf_puts(out, "  coverage ");
-        ozni_buf_puts(out, part_names[part]);
-        ozni_buf_puts(out, " ");
-        ozni_buf_putu(out, line);
-        ozni_buf_puts(out, " ");
-        ozni_buf_puts(out, status);
-        ozni_buf_puts(out, " refs=");
-        ozni_buf_putu(out, refs);
-        for (uint32_t i = 0; i < nann; i++) {
-          put_not_recorded(s, out, file, anns[i]);
-        }
-        ozni_buf_puts(out, "\n");
-      } else if (refs == 0 && nann == 0) {
-        ozni_buf lb = {.a = s->c->allocator};
-        ozni_buf_putu(&lb, line);
-        ozni_str args[2] = {{part_names[part], (uint32_t)strlen(part_names[part])},
-                            S(s, lb.failed ? 0 : intern(s, lb.p != nullptr ? lb.p : "", lb.len))};
-        ozni_buf_discard(&lb);
-        name_diag(s, OZNI_D_REC_uncoveredLine, file, rec, args, 2);
+      if (refs > 0 || not_recorded_at(s, file, cv.rec, part, line, anns, 16) > 0) {
+        continue;
       }
+      ozni_buf lb = {.a = s->c->allocator};
+      ozni_buf_putu(&lb, line);
+      ozni_str args[2] = {{part_names[part], (uint32_t)strlen(part_names[part])},
+                          S(s, lb.failed ? 0 : intern(s, lb.p != nullptr ? lb.p : "", lb.len))};
+      ozni_buf_discard(&lb);
+      name_diag(s, OZNI_D_REC_uncoveredLine, file, cv.rec, args, 2);
+    }
+  }
+}
+
+static void coverage_text(sema *s, ozni_index file, ozni_index recnode, ozni_buf *out) {
+  coverage cv;
+  if (!coverage_of(s, file, recnode, &cv)) {
+    return;
+  }
+  for (int part = 0; part < 4; part++) {
+    for (uint64_t line = 1; line <= cv.counts[part] && line <= 10000; line++) {
+      uint32_t refs = line_refs(s, cv.lines, cv.nlines, cv.dsrc, part, line);
+      ozni_index anns[16];
+      uint32_t nann = not_recorded_at(s, file, cv.rec, part, line, anns, 16);
+      const char *status = refs > 0 ? "referred" : nann > 0 ? "notRecorded" : "uncovered";
+      ozni_buf_puts(out, "  coverage ");
+      ozni_buf_puts(out, part_names[part]);
+      ozni_buf_puts(out, " ");
+      ozni_buf_putu(out, line);
+      ozni_buf_puts(out, " ");
+      ozni_buf_puts(out, status);
+      ozni_buf_puts(out, " refs=");
+      ozni_buf_putu(out, refs);
+      for (uint32_t i = 0; i < nann; i++) {
+        put_not_recorded(s, out, file, anns[i]);
+      }
+      ozni_buf_puts(out, "\n");
     }
   }
 }
@@ -12272,7 +12300,7 @@ static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
     }
     ozni_buf_puts(b, "\n");
   }
-  check_coverage(s, m->file, s->dish_node, b);
+  coverage_text(s, m->file, s->dish_node, b);
 }
 
 static void json_name(sema *s, ozni_buf *b, ozni_index name) {
@@ -12517,7 +12545,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     check_source_marks(s, m->file, d->node, true, &nlines);
     check_supplied_marks(s, m->file, d->node, d->node, false, 0);
     check_positions(s, m->file, d->node);
-    check_coverage(s, m->file, d->node, nullptr);
+    check_coverage(s, m->file, d->node);
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     wrap_plate(s, m->file, d->node);
