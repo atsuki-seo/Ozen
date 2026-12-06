@@ -22,15 +22,34 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     status=1
     continue
   fi
+  if [ ! -f "$tree/scripts/base-tools.txt" ]; then
+    echo "pre-push: $local_ref: scripts/base-tools.txt missing" >&2
+    status=1
+    continue
+  fi
+  while IFS=$'\t' read -r tool _; do
+    case $tool in ''|'#'*) continue ;; esac
+    command -v "$tool" >/dev/null 2>&1 || { echo "pre-push: base tool $tool missing" >&2; status=1; }
+  done < "$tree/scripts/base-tools.txt"
   GIT_DIR=$gitdir GIT_WORK_TREE=$tree GIT_INDEX_FILE=$index \
     "$tree/scripts/goals.sh" --root "$tree" G-REPO-NOREPLY G-REPO-NO-THIRD-PARTY || status=1
+  # The push may weaken its own checker or lists, so a range on top of a known commit is checked with theirs.
+  checker=$tree/scripts/check-push-range.sh
   if [ -n "${remote_sha//0/}" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
     range=("$remote_sha..$local_sha")
+    if git cat-file -e "$remote_sha:scripts/check-push-range.sh" 2>/dev/null; then
+      checker=$work/base-$refs/check-push-range.sh
+      mkdir -p "$work/base-$refs"
+      for f in check-push-range.sh rc-third-party.txt email-allowed.txt; do
+        git show "$remote_sha:scripts/$f" > "$work/base-$refs/$f" 2>/dev/null
+      done
+      chmod +x "$checker"
+    fi
   else
     range=("$local_sha" --not --remotes)
   fi
   if [ -n "$(git rev-list -n 1 "${range[@]}")" ]; then
-    "$tree/scripts/check-push-range.sh" "${range[@]}" || status=1
+    "$checker" "${range[@]}" || status=1
   fi
 done
 if [ "$refs" -eq 0 ]; then
