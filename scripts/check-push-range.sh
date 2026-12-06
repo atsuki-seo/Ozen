@@ -12,6 +12,20 @@ address='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}'
 for f in "$patterns" "$allowed"; do
   [ -s "$f" ] || { echo "push-range: $f missing or empty" >&2; exit 2; }
 done
+bad=$(awk -F '\t' '!/^#/ && NF { if (NF != 2 || $1 == "" || $2 == "") print FILENAME ":" FNR ": want REGEX<TAB>REASON"
+    else print FNR "\t" $1 }' "$allowed" |
+  while IFS=$'\t' read -r i re; do
+    case $i in
+      *:*) echo "$i" ;;
+      *) grep -qE -e "$re" <<< ""; [ $? -ne 2 ] || echo "$allowed:$i: not an extended regular expression" ;;
+    esac
+  done 2>/dev/null
+  n=0
+  while IFS= read -r re; do
+    n=$((n + 1))
+    grep -qE -e "$re" <<< ""; [ $? -ne 2 ] || echo "$patterns:$n: not an extended regular expression"
+  done < "$patterns" 2>/dev/null)
+[ -z "$bad" ] || { printf 'push-range: %s\n' "$bad" >&2; exit 2; }
 commits=$(git rev-list "$@" 2>/dev/null) || { echo "push-range: not a range: $*" >&2; exit 2; }
 n=$(grep -c . <<< "$commits")
 
@@ -26,8 +40,10 @@ m=$(grep -c . <<< "$added")
 
 messages=$(git log --format='%x01%h%n%B' "$@")
 
+hits=$(grep -nEi -f "$patterns" <(cut -f3- <<< "$added")); [ $? -le 1 ] || { echo "push-range: grep of $patterns failed" >&2; exit 2; }
 findings=$(
-  printf '%s\n' "$added" | awk -F '\t' -v hits="$(grep -nEi -f "$patterns" <(cut -f3- <<< "$added") | cut -d: -f1)" '
+  set -e
+  printf '%s\n' "$added" | awk -F '\t' -v hits="$(cut -d: -f1 <<< "$hits")" '
     BEGIN { split(hits, h, "\n"); for (i in h) hit[h[i]] = 1 }
     NR in hit { print $1 " " $2 ": a third-party name: " $3 }'
   { printf '%s\n' "$added" | awk -F '\t' '{ print $1 " " $2 "\t" $3 }'
@@ -40,7 +56,7 @@ findings=$(
         for (i = 1; i <= k; i++) if (a ~ ("^(" ok[i] ")$")) good = 1
         if (!good) print $1 ": an address that no line allows: " a
       } }' "$allowed" -
-)
+) || { echo "push-range: the address match failed" >&2; exit 2; }
 k=$(grep -c . <<< "$findings")
 [ "$k" -eq 0 ] || printf '%s\n' "$findings"
 echo "push-range: $n commits, $m added lines, $k findings"
