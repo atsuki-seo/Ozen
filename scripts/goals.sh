@@ -68,6 +68,16 @@ want_ge1() {
   if [[ $2 =~ ^[0-9]+$ ]] && [ "$2" -ge 1 ]; then pass "$1: $2"; else fail "$1: got '$2', want >= 1"; fi
 }
 
+want_none() {
+  if ! [[ $2 =~ ^[0-9]+$ ]] || [ "$2" -lt 1 ]; then
+    fail "$1: examined nothing"
+  elif [ "$3" = 0 ]; then
+    pass "$1: 0 of $2"
+  else
+    fail "$1: $3 of $2"
+  fi
+}
+
 want_ok() {
   local label=$1
   shift
