@@ -1,0 +1,224 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+#include <string.h>
+
+#include "lang.h"
+#include "sema.h"
+#include "sema_int.h"
+#include "text.h"
+
+static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
+  const ozni_module *m = mod_at(s, mi);
+  const ozni_node *n = nd(s, m->file, d->node);
+  s->mod = mi;
+  s->file = m->file;
+  s->step_no = 0;
+  s->entry_dish = s->c->set.entry != nullptr && str_is(S(s, n->text), s->c->set.entry);
+  s->entry_run = s->entry_dish;
+  if (s->decl_ings != nullptr) {
+    ozni_table_truncate(s->decl_ings, 0);
+  }
+  s->dish_file = m->file;
+  s->dish_node = d->node;
+  s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
+  s->scope = ozni_table_new(s->c->arena, sizeof(binding));
+  if (s->scope == nullptr) {
+    s->c->oom = true;
+    return;
+  }
+  if ((s->steps || s->requires) && s->out != nullptr) {
+    ozni_buf_puts(s->out, n->kind == OZNI_N_Menu ? "menu " : "recipe ");
+    ozni_str name = S(s, n->text);
+    ozni_buf_put(s->out, name.p, name.len);
+    ozni_buf_puts(s->out, "\n");
+  }
+  s->portions = ozni_table_new(s->c->arena, sizeof(food *));
+  s->values = ozni_table_new(s->c->arena, sizeof(tracked));
+  s->untracked = 0;
+  s->reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
+  s->wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->wave_no = 0;
+  s->choice_no = 0;
+  s->ir_count = 0;
+  s->ir_base = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+  s->rec_dish = n->kind == OZNI_N_Recipe;
+  if (s->stmt_counts != nullptr) {
+    ozni_table_truncate(s->stmt_counts, 0);
+  }
+  if (s->rslots != nullptr) {
+    ozni_table_truncate(s->rslots, 0);
+    ozni_sema_rslot_add(s, (rslot){RS_SERVINGS, ozni_sema_servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
+  }
+  if (s->wave_names == nullptr) {
+    s->c->oom = true;
+    return;
+  }
+  s->last = unknown();
+  s->last_node = 0;
+  s->broken = false;
+  if (s->portions == nullptr || s->reqs == nullptr || s->variant_acts == nullptr) {
+    s->c->oom = true;
+    return;
+  }
+  s->servings = (ozni_qty){0};
+  s->servings_bad = s->options_servings_bad;
+  for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
+    const ozni_node *cn = nd(s, m->file, c);
+    if (cn->kind == OZNI_N_Param) {
+      ozni_sema_eval_param(s, m->file, c);
+    }
+  }
+  ozni_sema_check_diners(s, n);
+  for (ozni_index c = n->first; c != 0; c = nd(s, m->file, c)->next) {
+    if (nd(s, m->file, c)->kind == OZNI_N_Block) {
+      ozni_sema_eval_block(s, c);
+    }
+  }
+  if (n->kind == OZNI_N_Recipe) {
+    ozni_sema_check_recipe_output(s, m->file, n, dish_result(s));
+  }
+  if (n->kind == OZNI_N_Recipe && ozni_sema_record_on(s, m)) {
+    ozni_sema_servings_missing(s, m->file, n);
+    uint32_t nlines = 0;
+    ozni_sema_check_source_marks(s, m->file, d->node, true, &nlines);
+    ozni_sema_check_supplied_marks(s, m->file, d->node, d->node, false, 0);
+    ozni_sema_check_positions(s, m->file, d->node);
+    ozni_sema_check_coverage(s, m->file, d->node);
+  }
+  if (s->entry_dish && n->kind == OZNI_N_Recipe) {
+    ozni_sema_wrap_plate(s, m->file, d->node);
+  }
+  if (s->requires && s->out != nullptr) {
+    ozni_sema_put_requirements(s);
+  }
+  if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+    ozni_sema_ir_dump(s, n->text);
+  }
+  if (s->record_print && s->rec_dish && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+    ozni_sema_record_dump(s, m, n);
+  }
+  if (s->c->record_json != nullptr && s->rec_dish && (s->c->set.entry == nullptr || s->entry_dish)) {
+    ozni_sema_record_json(s, m, n);
+  }
+  if (s->c->ir_json != nullptr && ir_on(s) && (s->c->set.entry == nullptr || s->entry_dish)) {
+    ozni_sema_ir_json(s, n->text);
+  }
+  if (s->schedule && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+    ozni_sema_schedule_dish(s, n->text);
+  }
+  if (s->entry_dish && n->kind == OZNI_N_Recipe) {
+    ozni_sema_wrap_entry(s, m->file, n);
+  }
+  if (s->entry_dish && n->kind == OZNI_N_Menu && !ozni_sema_has_serve(s, m->file, n)) {
+    ozni_sema_no_plating(s, m->file, n);
+  }
+  if (s->entry_dish) {
+    ozni_sema_level_assumptions(s, m->file, n);
+  }
+  ozni_sema_finish_dish(s);
+  s->entry_dish = false;
+  s->entry_run = false;
+}
+
+bool ozni_sema_std(ozni_project *pr) {
+  sema s = {.pr = pr, .c = pr->c};
+  s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
+  s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
+  if (s.dims == nullptr || s.units == nullptr) {
+    return false;
+  }
+  ozni_sema_build_units(&s);
+  ozni_sema_check_definitions(&s, true);
+  return !pr->c->oom;
+}
+
+bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir *ir) {
+  sema s = {.pr = pr,
+            .c = pr->c,
+            .out = out,
+            .steps = what == OZNI_OUT_STEPS,
+            .requires = what == OZNI_OUT_REQUIRES,
+            .ir_print = what == OZNI_OUT_IR,
+            .schedule = what == OZNI_OUT_SCHEDULE,
+            .record_print = what == OZNI_OUT_RECORD,
+            .ir_keep = ir};
+  s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
+  s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
+  if (s.dims == nullptr || s.units == nullptr) {
+    return false;
+  }
+  s.rslots = ozni_table_new(pr->c->arena, sizeof(rslot));
+  s.stmt_counts = ozni_table_new(pr->c->arena, sizeof(stmt_count));
+  if (s.rslots == nullptr || s.stmt_counts == nullptr) {
+    return false;
+  }
+  if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr ||
+      pr->c->record_json != nullptr) {
+    s.ir = (ozni_ir){ozni_table_new(pr->c->arena, sizeof(ozni_ir_node)),
+                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_input)),
+                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_req)),
+                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_variant))};
+    if (s.ir.nodes == nullptr || s.ir.inputs == nullptr || s.ir.reqs == nullptr || s.ir.variants == nullptr) {
+      return false;
+    }
+  }
+  ozni_sema_build_units(&s);
+  ozni_sema_check_axes(&s);
+  ozni_sema_check_definitions(&s, false);
+  ozni_sema_check_kitchens(&s);
+  ozni_sema_setup_configs(&s);
+  ozni_sema_load_rules(&s);
+  if (pr->c->ir_json != nullptr || pr->c->steps_json != nullptr) {
+    s.ir_meta = ozni_table_new(pr->c->arena, sizeof(ir_meta));
+    s.ir_args = ozni_table_new(pr->c->arena, sizeof(ir_arg));
+    s.choices = ozni_table_new(pr->c->arena, sizeof(choice));
+    s.ir_groups = ozni_table_new(pr->c->arena, sizeof(ir_group));
+    s.decl_ings = ozni_table_new(pr->c->arena, sizeof(decl_ing));
+    s.choice_opts = ozni_table_new(pr->c->arena, sizeof(choice_opt));
+    if (s.ir_meta == nullptr || s.ir_args == nullptr || s.choices == nullptr || s.choice_opts == nullptr ||
+        s.ir_groups == nullptr || s.decl_ings == nullptr) {
+      return false;
+    }
+  }
+  s.plate_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
+  s.use_limits = ozni_table_new(pr->c->arena, sizeof(use_limit));
+  s.assemble_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
+  s.plate_units = ozni_table_new(pr->c->arena, sizeof(plate_unit));
+  s.wave_infos = ozni_table_new(pr->c->arena, sizeof(wave_info));
+  s.vessel_used = ozni_table_new(pr->c->arena, sizeof(uint32_t));
+  if (s.plate_infos == nullptr || s.use_limits == nullptr || s.plate_units == nullptr || s.wave_infos == nullptr || s.vessel_used == nullptr ||
+      s.assemble_infos == nullptr) {
+    return false;
+  }
+  if (s.schedule) {
+    s.wmarks = ozni_table_new(pr->c->arena, sizeof(wmark));
+    s.wnodes = ozni_table_new(pr->c->arena, sizeof(wnode));
+    if (s.wmarks == nullptr || s.wnodes == nullptr) {
+      return false;
+    }
+  }
+  ozni_table *reached = pr->c->set.entry != nullptr ? ozni_sema_entry_dishes(&s) : nullptr;
+  for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
+    const ozni_module *m = mod_at(&s, mi);
+    if (m->is_std) {
+      continue;
+    }
+    for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
+      const ozni_def *e = ozni_table_get(m->defs, d);
+      ozni_node_kind k = nd(&s, m->file, e->node)->kind;
+      bool entry = reached == nullptr || str_is(ozni_intern_get(pr->c->names, e->name), pr->c->set.entry);
+      bool alone =
+          entry || (ozni_sema_dish_listed(reached, m->file, e->node) && ozni_sema_stands_alone(&s, m->file, e->node));
+      if ((k == OZNI_N_Recipe || k == OZNI_N_Menu) && alone) {
+        eval_dish(&s, mi, e);
+      }
+    }
+  }
+  if (s.ir_keep != nullptr) {
+    *s.ir_keep = s.ir;
+  }
+  pr->c->level = s.level;
+  ozni_sema_report_once(pr->c);
+  return !pr->c->oom;
+}

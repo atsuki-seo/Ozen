@@ -425,7 +425,67 @@ typedef struct coverage {
   uint32_t nlines;
 } coverage;
 
+typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_DURATION } rslot_kind;
+
 extern const char *const ozni_sema_part_names[4];
 extern const char *const ozni_sema_supplied_kinds[6];
+
+void ozni_sema_build_units(sema *s);
+void ozni_sema_check_kitchens(sema *s);
+void ozni_sema_setup_configs(sema *s);
+void ozni_sema_put_requirements(sema *s);
+void ozni_sema_rslot_add(sema *s, rslot r);
+void ozni_sema_eval_block(sema *s, ozni_index block);
+void ozni_sema_finish_dish(sema *s);
+bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);
+void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index dish);
+void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *dish);
+void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *dish);
+void ozni_sema_check_diners(sema *s, const ozni_node *dish);
+void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param);
+void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
+bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index dish);
+void ozni_sema_ir_json(sema *s, ozni_index name);
+void ozni_sema_ir_dump(sema *s, ozni_index name);
+void ozni_sema_schedule_dish(sema *s, ozni_index name);
+void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *dish);
+bool ozni_sema_record_on(const sema *s, const ozni_module *m);
+void ozni_sema_servings_missing(sema *s, ozni_index file, const ozni_node *rec);
+uint8_t ozni_sema_servings_origin(sema *s, ozni_index file, const ozni_node *rec);
+void ozni_sema_check_coverage(sema *s, ozni_index file, ozni_index recnode);
+void ozni_sema_check_positions(sema *s, ozni_index file, ozni_index recnode);
+void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode, ozni_index node, bool statement,
+                                    uint32_t depth);
+void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header, uint32_t *nlines);
+void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
+void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
+void ozni_sema_check_axes(sema *s);
+void ozni_sema_load_rules(sema *s);
+void ozni_sema_check_definitions(sema *s, bool std);
+bool ozni_sema_dish_listed(ozni_table *refs, ozni_index file, ozni_index node);
+ozni_table *ozni_sema_entry_dishes(sema *s);
+void ozni_sema_report_once(ozni_ctx *c);
+
+static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {
+  return ozni_project_node(s->pr, file, i);
+}
+
+static inline ozni_str S(const sema *s, ozni_index id) { return ozni_intern_get(s->c->names, id); }
+
+static inline bool str_is(ozni_str x, const char *z) {
+  size_t n = strlen(z);
+  return x.len == n && memcmp(x.p, z, n) == 0;
+}
+
+static inline value unknown(void) { return (value){.kind = V_UNKNOWN}; }
+
+static inline bool ir_on(const sema *s) { return s->ir.nodes != nullptr; }
+
+static inline value dish_result(const sema *s) {
+  bool used = s->last.kind == V_FOOD && (s->last.f == nullptr || s->last.f->consumed);
+  return used ? (value){.kind = V_NONE} : s->last;
+}
+
+static inline const ozni_module *mod_at(const sema *s, ozni_index m) { return ozni_project_module(s->pr, m); }
 
 #endif

@@ -49,6 +49,7 @@ core/src/render.c	output
 core/src/render.h	output
 core/src/bundle.c	driver
 core/src/check.c	driver
+core/src/dish.c	driver
 cli/src/embed-template.cmake	entry
 cli/src/main.c	entry
 cli/src/sarif.c	entry
