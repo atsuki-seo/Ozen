@@ -155,6 +155,13 @@ typedef struct stmt_count {
   uint32_t n;
 } stmt_count;
 
+typedef struct ir_slot {
+  ozni_index node;
+  uint32_t variant;
+  uint32_t at;
+  bool unknown;
+} ir_slot;
+
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
@@ -251,6 +258,7 @@ typedef struct sema {
   ozni_rat until_hi;
   ozni_est_until until_est;
   ozni_table *estimated_steps;
+  ozni_table *time_slots;
   ozni_index until_axis;
   ozni_index until_value;
   ozni_index until_text;

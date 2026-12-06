@@ -1347,6 +1347,13 @@ static ozni_index ir_add(sema *s, ozni_ir_node node) {
     s->c->oom = true;
     return 0;
   }
+  for (ozni_index k = s->time_slots != nullptr ? ozni_table_count(s->time_slots) : 0; k > 0; k--) {
+    ir_slot *t = ozni_table_at(s->time_slots, k - 1);
+    if (t->node != NONE) {
+      break;
+    }
+    t->node = at;
+  }
   ir_group g = {at + 1, s->group_key};
   if (s->group_key != 0 && s->ir_groups != nullptr && (node.kind == OZNI_IR_OP || node.kind == OZNI_IR_CHOOSE) &&
       !ozni_table_push(s->ir_groups, &g, nullptr)) {
@@ -1543,9 +1550,28 @@ static bool takes_time(sema *s, ozni_index file, ozni_index expr, const value *p
   return true;
 }
 
+static void put_time(sema *s, ozni_buf *b, ozni_rat lo, ozni_rat hi) {
+  int tdim = dim_named(s, LANG(Time));
+  ozni_qty shown = {{lo, hi}, {{0}}, true};
+  if (tdim >= 0) {
+    shown.d.e[tdim] = 1;
+  }
+  ozni_sema_put_qty(s, b, shown);
+}
+
+static void time_slot(sema *s, const ozni_buf *b, uint32_t variant) {
+  if (s->time_slots == nullptr) {
+    s->time_slots = ozni_table_new(s->c->arena, sizeof(ir_slot));
+  }
+  ir_slot t = {NONE, variant, (uint32_t)b->len, s->step_time_unknown};
+  if (s->time_slots == nullptr || !ozni_table_push(s->time_slots, &t, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
 static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder, ozni_index ofile, ozni_index outer,
-                        const value *params, const ozni_index *pnames, uint32_t np, ozni_rat *lo, ozni_rat *hi,
-                        bool *unattended, uint32_t *nreqs, bool *provisional) {
+                        const value *params, const ozni_index *pnames, uint32_t np, uint32_t variant, ozni_rat *lo,
+                        ozni_rat *hi, bool *unattended, uint32_t *nreqs, bool *provisional) {
   bool first = true, timed = false;
   *lo = *hi = ozni_rat_int(0);
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
@@ -1595,16 +1621,11 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
   if (s->attend) {
     *unattended = false;
   }
-  int tdim = dim_named(s, LANG(Time));
-  ozni_qty shown = {{*lo, *hi}, {{0}}, true};
-  if (tdim >= 0) {
-    shown.d.e[tdim] = 1;
-  }
   ozni_buf_puts(b, first ? "" : "; ");
-  if (s->step_time_unknown) {
-    ozni_buf_puts(b, "?");
+  if (s->step_time_unknown || (!timed && s->until_timed)) {
+    time_slot(s, b, variant);
   } else {
-    ozni_sema_put_qty(s, b, shown);
+    put_time(s, b, *lo, *hi);
   }
   if (*unattended) {
     ozni_buf_puts(b, "; unattended");
@@ -4049,7 +4070,7 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   }
   if (nv == 0) {
     ozni_buf_puts(&b, " [");
-    ir_put_uses(s, &b, afile, anode, 0, 0, params, pnames, np, &node.time_lo, &node.time_hi, &node.unattended,
+    ir_put_uses(s, &b, afile, anode, 0, 0, params, pnames, np, NONE, &node.time_lo, &node.time_hi, &node.unattended,
                 &node.nreqs, &node.provisional);
     ozni_buf_puts(&b, "]");
   } else {
@@ -4060,7 +4081,8 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
       ozni_buf_puts(&b, k == 0 ? "" : " | ");
       ozni_buf_put(&b, vn.p, vn.len);
       ozni_buf_puts(&b, " [");
-      ir_put_uses(s, &b, vars[k].file, vars[k].node, afile, anode, params, pnames, np, &v.time_lo, &v.time_hi,
+      ir_put_uses(s, &b, vars[k].file, vars[k].node, afile, anode, params, pnames, np,
+                  ozni_table_count(s->ir.variants), &v.time_lo, &v.time_hi,
                   &v.unattended, &v.nreqs, &v.provisional);
       ozni_buf_puts(&b, "]");
       if (!ozni_table_push(s->ir.variants, &v, nullptr)) {
@@ -7062,7 +7084,7 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   ozni_index pf, pd;
   ozni_buf_puts(&b, " [");
   if (ozni_sema_find_def(s, named(s, LANG(plate)), &pf, &pd) && nd(s, pf, pd)->kind == OZNI_N_Action) {
-    ir_put_uses(s, &b, pf, pd, 0, 0, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended,
+    ir_put_uses(s, &b, pf, pd, 0, 0, nullptr, nullptr, 0, NONE, &node.time_lo, &node.time_hi, &node.unattended,
                 &node.nreqs, &node.provisional);
   }
   ozni_buf_puts(&b, "]");
@@ -8197,7 +8219,7 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
     ozni_index lf, ld;
     ozni_buf_puts(&b, " [");
     if (ozni_sema_find_def(s, named(s, LANG(layer)), &lf, &ld) && nd(s, lf, ld)->kind == OZNI_N_Action) {
-      ir_put_uses(s, &b, lf, ld, 0, 0, nullptr, nullptr, 0, &node.time_lo, &node.time_hi, &node.unattended,
+      ir_put_uses(s, &b, lf, ld, 0, 0, nullptr, nullptr, 0, NONE, &node.time_lo, &node.time_hi, &node.unattended,
                   &node.nreqs, &node.provisional);
     }
     ozni_buf_puts(&b, "]");
@@ -8831,6 +8853,31 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
   ozni_buf_puts(b, "]}");
 }
 
+static void put_ir_text(sema *s, ozni_buf *b, ozni_index k, ozni_str text, ozni_index *j) {
+  uint32_t from = 0;
+  for (; s->time_slots != nullptr && *j < ozni_table_count(s->time_slots); (*j)++) {
+    const ir_slot *t = ozni_table_get(s->time_slots, *j);
+    if (t->node != NONE && t->node > k) {
+      break;
+    }
+    if (t->node != k) {
+      continue;
+    }
+    ozni_buf_put(b, text.p + from, t->at - from);
+    if (t->unknown) {
+      ozni_buf_puts(b, "?");
+    } else if (t->variant != NONE) {
+      const ozni_ir_variant *v = ozni_table_get(s->ir.variants, t->variant);
+      put_time(s, b, v->time_lo, v->time_hi);
+    } else {
+      const ozni_ir_node *node = ozni_table_get(s->ir.nodes, k);
+      put_time(s, b, node->time_lo, node->time_hi);
+    }
+    from = t->at;
+  }
+  ozni_buf_put(b, text.p + from, text.len - from);
+}
+
 void ozni_sema_ir_dump(sema *s, ozni_index name) {
   ozni_buf *b = s->out;
   static const char *const words[] = {"in", "buy", "op", "choose", "plate", "wave"};
@@ -8838,6 +8885,7 @@ void ozni_sema_ir_dump(sema *s, ozni_index name) {
   ozni_buf_puts(b, "ir ");
   ozni_buf_put(b, nm.p, nm.len);
   ozni_buf_puts(b, "\n");
+  ozni_index j = 0;
   for (ozni_index k = s->ir_base; k < ozni_table_count(s->ir.nodes); k++) {
     ozni_ir_node *node = ozni_table_at(s->ir.nodes, k);
     node->dish = name;
@@ -8852,7 +8900,7 @@ void ozni_sema_ir_dump(sema *s, ozni_index name) {
       ozni_buf_puts(b, " ");
       ozni_buf_put(b, label.p, label.len);
     }
-    ozni_buf_put(b, text.p, text.len);
+    put_ir_text(s, b, k, text, &j);
     ozni_buf_puts(b, "\n");
   }
 }
