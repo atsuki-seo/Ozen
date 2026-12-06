@@ -8493,17 +8493,6 @@ static value eval_choose(sema *s, const ozni_node *n) {
   return ozni_table_count(out.items) != 0 ? out : unknown();
 }
 
-void ozni_sema_put_json_rat(ozni_buf *b, ozni_rat r) {
-  ozni_buf_puts(b, "{\"num\":");
-  if (r.num < 0) {
-    ozni_buf_puts(b, "-");
-  }
-  ozni_buf_putu(b, (uint64_t)(r.num < 0 ? -r.num : r.num));
-  ozni_buf_puts(b, ",\"den\":");
-  ozni_buf_putu(b, r.den == 0 ? 1 : (uint64_t)r.den);
-  ozni_buf_puts(b, "}");
-}
-
 bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth) {
   if (depth > 16) {
     return false;

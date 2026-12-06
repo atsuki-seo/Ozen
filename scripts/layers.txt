@@ -49,6 +49,7 @@ core/src/plan.h	schedule
 core/src/defs.c	output
 core/src/ir_out.c	output
 core/src/record_out.c	output
+core/src/plan_out.c	output
 core/src/render.c	output
 core/src/render.h	output
 core/src/bundle.c	driver

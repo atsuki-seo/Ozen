@@ -38,9 +38,41 @@ typedef struct sched_out {
   ozni_rat end;
 } sched_out;
 
+typedef struct sched_unit {
+  ozni_index entry;
+  uint32_t number;
+  ozni_index kfile;
+  ozni_index knode;
+  ozni_index label;
+} sched_unit;
+
+typedef struct sched_dirt {
+  ozni_index name;
+  ozni_index dfile;
+  ozni_index dnode;
+  ozni_index allergy;
+  bool stain;
+} sched_dirt;
+
+const plate_info *ozni_sema_plate_info_for(const sema *s, ozni_index irn);
+bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer,
+                        ozni_rat *wait);
+bool ozni_sema_schedule_dish(sema *s, sched_out *o);
 void ozni_sema_schedule_json(sema *s, const sched_out *o);
 void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf *b);
 void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name);
-bool ozni_sema_schedule_dish(sema *s, sched_out *o);
+
+static inline const char *clean_word(uint8_t level) { return LANG_NTH(cleaning, none, level); }
+
+static inline const sched_unit *unit_at(const sched_out *o, uint32_t u) { return ozni_table_get(o->units, u); }
+
+static inline const ozni_ir_node *task_node(const sema *s, const sched_out *o, uint32_t i) {
+  return ozni_table_get(s->ir.nodes, s->ir_base + o->node_of[i]);
+}
+
+static inline ozni_str dirt_text(sema *s, const sched_out *o, uint32_t dirt) {
+  return dirt != UINT32_MAX ? S(s, ((const sched_dirt *)ozni_table_get(o->dirts, dirt))->name)
+                            : (ozni_str){"use", 3};
+}
 
 #endif

@@ -7,15 +7,6 @@
 #include "sema_int.h"
 #include "text.h"
 
-static void put_temp(sema *s, ozni_buf *b, ozni_rat temp) {
-  ozni_qty q = {.v = {temp, temp}, .known = true};
-  int dim = ozni_sema_dim_index(s, named(s, LANG(Temperature)));
-  if (dim >= 0) {
-    q.d.e[dim] = 1;
-  }
-  ozni_sema_put_qty(s, b, q);
-}
-
 static bool until_marked(const sema *s, ozni_index irn) {
   const until_mark *um = nullptr;
   for (ozni_index m = 0; s->until_marks != nullptr && m < ozni_table_count(s->until_marks); m++) {
@@ -38,22 +29,6 @@ static ozni_index capitalized(sema *s, ozni_index name) {
   return ozni_sema_intern(s, buf, nm.len);
 }
 
-typedef struct sched_unit {
-  ozni_index entry;
-  uint32_t number;
-  ozni_index kfile;
-  ozni_index knode;
-  ozni_index label;
-} sched_unit;
-
-typedef struct sched_dirt {
-  ozni_index name;
-  ozni_index dfile;
-  ozni_index dnode;
-  ozni_index allergy;
-  bool stain;
-} sched_dirt;
-
 static_assert(OZNI_LANG_N_cleaning == 4 && OZNI_CLEAN_NONE == 0 &&
               LANG_INDEX(cleaning, none, rinse) == OZNI_CLEAN_RINSE &&
               LANG_INDEX(cleaning, none, wash) == OZNI_CLEAN_WASH &&
@@ -62,23 +37,6 @@ static_assert(OZNI_LANG_N_cleaning == 4 && OZNI_CLEAN_NONE == 0 &&
 static_assert(OZNI_LANG_N_Cleanup == 3 && OZNI_CLEANUP_NONE == 0 &&
               LANG_INDEX(Cleanup, none, beforeMeal) == OZNI_CLEANUP_BEFORE_MEAL &&
               LANG_INDEX(Cleanup, none, afterMeal) == OZNI_CLEANUP_AFTER_MEAL);
-
-static const char *clean_word(uint8_t level) { return LANG_NTH(cleaning, none, level); }
-
-static const char *extra_word(uint8_t kind) {
-  return kind == OZNI_EXTRA_WASH    ? clean_word(OZNI_CLEAN_WASH)
-         : kind == OZNI_EXTRA_RINSE ? clean_word(OZNI_CLEAN_RINSE)
-         : kind == OZNI_EXTRA_SOAK  ? "soak"
-         : kind == OZNI_EXTRA_WIPE  ? LANG(wipe)
-         : kind == OZNI_EXTRA_RUN   ? "run"
-                                    : "preheat";
-}
-
-static void put_json_str(ozni_buf *b, ozni_str v) {
-  ozni_buf_puts(b, "\"");
-  ozni_buf_put(b, v.p, v.len);
-  ozni_buf_puts(b, "\"");
-}
 
 static ozni_index unit_label(sema *s, ozni_index entry, uint32_t number) {
   ozni_str en = S(s, entry);
@@ -100,8 +58,6 @@ static ozni_index unit_label(sema *s, ozni_index entry, uint32_t number) {
   }
   return ozni_sema_intern(s, buf, len);
 }
-
-static const sched_unit *unit_at(const sched_out *o, uint32_t u) { return ozni_table_get(o->units, u); }
 
 static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, const char *key, ozni_qty *out, uint32_t depth) {
   if (depth > 16) {
@@ -300,7 +256,7 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
   return out;
 }
 
-static const plate_info *plate_info_for(const sema *s, ozni_index irn) {
+const plate_info *ozni_sema_plate_info_for(const sema *s, ozni_index irn) {
   for (ozni_index k = 0; s->plate_infos != nullptr && k < ozni_table_count(s->plate_infos); k++) {
     const plate_info *pi = ozni_table_get(s->plate_infos, k);
     if (pi->irn == irn) {
@@ -346,10 +302,6 @@ static ozni_index cut_key(sema *s, const ozni_ir_node *node) {
   return len < sizeof buf ? ozni_sema_intern(s, buf, len) : 0;
 }
 
-static const ozni_ir_node *task_node(const sema *s, const sched_out *o, uint32_t i) {
-  return ozni_table_get(s->ir.nodes, s->ir_base + o->node_of[i]);
-}
-
 static ozni_str held_text(sema *s, ozni_index file, ozni_index holder) {
   const ozni_node *h = nd(s, file, holder);
   uint32_t end = h->span.end;
@@ -365,8 +317,8 @@ static ozni_str held_text(sema *s, ozni_index file, ozni_index holder) {
   return (ozni_str){text + h->span.start, end - h->span.start};
 }
 
-static bool use_wait(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer,
-                     ozni_rat *wait) {
+bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer,
+                        ozni_rat *wait) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   if (lim->irn <= s->ir_base || lim->irn - 1 - s->ir_base >= total) {
     return false;
@@ -383,313 +335,6 @@ static bool use_wait(const sema *s, const sched_out *o, const use_limit *lim, ui
     }
   }
   return false;
-}
-
-static ozni_str dirt_text(sema *s, const sched_out *o, uint32_t dirt) {
-  return dirt != UINT32_MAX ? S(s, ((const sched_dirt *)ozni_table_get(o->dirts, dirt))->name)
-                            : (ozni_str){"use", 3};
-}
-
-void ozni_sema_schedule_json(sema *s, const sched_out *o) {
-  ozni_buf *b = s->out;
-  const ozni_sched *p = &o->plan;
-  static const char *const categories[] = {"other", "tool", "place", "vessel"};
-  ozni_buf_puts(b, "{\"schemaVersion\":1,\"cooks\":");
-  ozni_buf_putu(b, o->cooks);
-  ozni_buf_puts(b, ",\"cleanup\":\"");
-  ozni_buf_puts(b, LANG_NTH(Cleanup, none, p->cleanup));
-  ozni_buf_puts(b, "\",\"rules\":[");
-  for (ozni_index d = 0; d < ozni_table_count(o->dirts); d++) {
-    const ozni_sched_dirt *sd = &p->dirts[d];
-    ozni_buf_puts(b, d == 0 ? "{\"dirt\":" : ",{\"dirt\":");
-    put_json_str(b, dirt_text(s, o, d));
-    ozni_buf_puts(b, ",\"cases\":[");
-    for (uint32_t c = 0; c < sd->ncases; c++) {
-      const ozni_sched_case *k = &p->cases[sd->first_case + c];
-      ozni_buf_puts(b, c == 0 ? "{\"rule\":" : ",{\"rule\":");
-      ozni_buf_putu(b, k->rule);
-      ozni_buf_puts(b, ",\"level\":\"");
-      ozni_buf_puts(b, clean_word(k->level));
-      ozni_buf_puts(b, "\",\"when\":");
-      if (k->when == OZNI_WHEN_DEFAULT) {
-        ozni_buf_puts(b, "null");
-      } else if (k->when == OZNI_WHEN_SAME_FOOD) {
-        put_json_str(b, LANG_STR(sameFoodSameState));
-      } else if (k->when == OZNI_WHEN_SAME_TOOL) {
-        put_json_str(b, LANG_STR(sameTool));
-      } else {
-        uint32_t bit = 0;
-        while (bit < 64 && (k->bits >> bit & 1) == 0) {
-          bit++;
-        }
-        put_json_str(b, bit < ozni_table_count(o->targets)
-                            ? S(s, *(const ozni_index *)ozni_table_get(o->targets, bit))
-                            : (ozni_str){"", 0});
-      }
-      ozni_buf_puts(b, "}");
-    }
-    ozni_buf_puts(b, "]}");
-  }
-  ozni_buf_puts(b, "],\"waves\":[");
-  for (uint32_t w = 0; w < o->nwaves; w++) {
-    ozni_buf_puts(b, w == 0 ? "{\"id\":" : ",{\"id\":");
-    ozni_buf_putu(b, w + 1);
-    ozni_buf_puts(b, ",\"serveAt\":");
-    ozni_sema_put_json_rat(b, o->serves[w]);
-    ozni_buf_puts(b, ",\"after\":");
-    if (w > 0) {
-      ozni_buf_putu(b, w);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, ",\"gap\":");
-    ozni_sema_put_json_rat(b, o->gaps[w]);
-    ozni_buf_puts(b, "}");
-  }
-  ozni_buf_puts(b, "],\"dishes\":[");
-  bool first_dish = true;
-  for (uint32_t i = 0; i < p->ntasks; i++) {
-    const ozni_ir_node *node = task_node(s, o, i);
-    const plate_info *pi = node->kind == OZNI_IR_PLATE ? plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
-    bool limited = pi != nullptr && (pi->timing == TIMING_WITHIN ||
-                                     (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0));
-    for (uint32_t j = 0; limited && j < node->ninputs; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? o->task_of[src - 1 - s->ir_base] : UINT32_MAX;
-      if (r == UINT32_MAX) {
-        continue;
-      }
-      ozni_buf_puts(b, first_dish ? "{\"id\":" : ",{\"id\":");
-      first_dish = false;
-      ozni_buf_putu(b, task_node(s, o, r)->number);
-      ozni_buf_puts(b, ",\"serveWithin\":");
-      ozni_sema_put_json_rat(b, pi->limit);
-      ozni_buf_puts(b, ",\"wave\":");
-      ozni_buf_putu(b, node->wave);
-      ozni_buf_puts(b, ",\"ready\":");
-      ozni_buf_putu(b, task_node(s, o, r)->number);
-      ozni_rat late;
-      bool missed = node->wave >= 1 && node->wave <= o->nwaves &&
-                    ozni_rat_sub(o->serves[node->wave - 1], p->tasks[r].end_hi, &late) == OZNI_OK &&
-                    ozni_rat_cmp(late, pi->limit) > 0;
-      ozni_buf_puts(b, missed ? ",\"missed\":true}" : ",\"missed\":false}");
-    }
-  }
-  ozni_buf_puts(b, "],\"resources\":[");
-  for (ozni_index u = 0; u < ozni_table_count(o->units); u++) {
-    const sched_unit *su = unit_at(o, u);
-    ozni_buf_puts(b, u == 0 ? "{\"id\":" : ",{\"id\":");
-    put_json_str(b, S(s, su->label));
-    ozni_buf_puts(b, ",\"kind\":");
-    put_json_str(b, S(s, nd(s, su->kfile, su->knode)->text));
-    const ozni_sched_unit *ui = &p->unit_info[u];
-    bool fixture = ui->category == OZNI_UNIT_PLACE && ozni_rat_cmp(ui->clean_hi, ozni_rat_int(0)) == 0;
-    ozni_buf_puts(b, ",\"capacity\":1,\"category\":\"");
-    ozni_buf_puts(b, fixture ? "fixture" : categories[ui->category]);
-    ozni_buf_puts(b, "\"}");
-  }
-  ozni_buf_puts(b, "],\"tasks\":[");
-  for (uint32_t i = 0; i < p->ntasks; i++) {
-    const ozni_sched_task *t = &p->tasks[i];
-    const ozni_ir_node *node = task_node(s, o, i);
-    const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
-    ozni_buf_puts(b, i == 0 ? "{\"id\":" : ",{\"id\":");
-    ozni_buf_putu(b, node->number);
-    ozni_buf_puts(b, node->kind == OZNI_IR_PLATE ? ",\"kind\":\"plate\",\"op\":" : ",\"kind\":\"op\",\"op\":");
-    put_json_str(b, S(s, node->label));
-    ozni_buf_puts(b, ",\"deps\":[");
-    for (uint32_t d = 0; d < t->ndeps; d++) {
-      ozni_buf_puts(b, d == 0 ? "" : ",");
-      ozni_buf_putu(b, task_node(s, o, p->deps[t->first_dep + d])->number);
-    }
-    ozni_buf_puts(b, "],\"start\":");
-    ozni_sema_put_json_rat(b, t->start);
-    ozni_buf_puts(b, ",\"endHi\":");
-    ozni_sema_put_json_rat(b, t->end_hi);
-    ozni_buf_puts(b, ",\"endLo\":");
-    ozni_sema_put_json_rat(b, t->end_lo);
-    ozni_buf_puts(b, ",\"cook\":");
-    if (t->cook != 0) {
-      ozni_buf_putu(b, t->cook);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, ",\"uses\":[");
-    bool needs = false;
-    for (uint32_t g = 0; g < alt->ngroups; g++) {
-      ozni_buf_puts(b, g == 0 ? "" : ",");
-      put_json_str(b, S(s, unit_at(o, p->groups[alt->first_group + g].pick)->label));
-      needs = needs || p->groups[alt->first_group + g].heated;
-    }
-    for (uint32_t g = 0, n = 0; needs && g < alt->ngroups; g++) {
-      const ozni_sched_group *grp = &p->groups[alt->first_group + g];
-      if (!grp->heated) {
-        continue;
-      }
-      ozni_buf_puts(b, n++ == 0 ? "],\"needs\":[{\"resource\":" : ",{\"resource\":");
-      put_json_str(b, S(s, unit_at(o, grp->pick)->label));
-      if (grp->level != 0) {
-        ozni_buf_puts(b, ",\"level\":");
-        put_json_str(b, S(s, grp->level));
-      } else {
-        ozni_buf_puts(b, ",\"temp\":");
-        ozni_sema_put_json_rat(b, grp->temp);
-      }
-      ozni_buf_puts(b, "}");
-    }
-    ozni_buf_puts(b, "],\"leaves\":[");
-    for (uint32_t m = 0; m < alt->nmarks; m++) {
-      const ozni_sched_mark *mk = &p->marks[alt->first_mark + m];
-      ozni_buf_puts(b, m == 0 ? "{\"resource\":" : ",{\"resource\":");
-      put_json_str(b, S(s, unit_at(o, p->groups[alt->first_group + mk->group].pick)->label));
-      ozni_buf_puts(b, ",\"dirt\":");
-      put_json_str(b, dirt_text(s, o, mk->dirt));
-      ozni_buf_puts(b, ",\"food\":");
-      if (mk->food != 0) {
-        put_json_str(b, S(s, mk->food));
-      } else {
-        ozni_buf_puts(b, "null");
-      }
-      ozni_buf_puts(b, "}");
-    }
-    ozni_buf_puts(b, "],\"food\":");
-    if (t->food != 0) {
-      put_json_str(b, S(s, t->food));
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, ",\"targets\":[");
-    bool first = true;
-    for (ozni_index k = 0; k < ozni_table_count(o->targets); k++) {
-      if ((t->targets >> k & 1) != 0) {
-        ozni_buf_puts(b, first ? "" : ",");
-        put_json_str(b, S(s, *(const ozni_index *)ozni_table_get(o->targets, k)));
-        first = false;
-      }
-    }
-    ozni_buf_puts(b, "]");
-    for (uint32_t g = 0; g < alt->ngroups; g++) {
-      const ozni_sched_group *grp = &p->groups[alt->first_group + g];
-      if (grp->cont_after && grp->partner != 0 && grp->partner <= p->ntasks) {
-        ozni_buf_puts(b, ",\"continues\":");
-        ozni_buf_putu(b, task_node(s, o, grp->partner - 1)->number);
-        break;
-      }
-    }
-    ozni_buf_puts(b, alt->hands ? ",\"unattended\":false,\"wave\":" : ",\"unattended\":true,\"wave\":");
-    if (node->kind == OZNI_IR_PLATE && node->wave != 0) {
-      ozni_buf_putu(b, node->wave);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, "}");
-  }
-  for (uint32_t k = 0; k < p->nextras; k++) {
-    const ozni_sched_extra *e = &p->extras[k];
-    ozni_buf_puts(b, p->ntasks + k == 0 ? "{\"id\":" : ",{\"id\":");
-    ozni_buf_putu(b, o->last_number + 1 + k);
-    ozni_buf_puts(b, ",\"kind\":\"");
-    ozni_buf_puts(b, extra_word(e->kind));
-    ozni_buf_puts(b, "\",\"op\":\"");
-    ozni_buf_puts(b, extra_word(e->kind));
-    ozni_buf_puts(b, "\",\"deps\":[],\"start\":");
-    ozni_sema_put_json_rat(b, e->start);
-    ozni_buf_puts(b, ",\"endHi\":");
-    ozni_sema_put_json_rat(b, e->end_hi);
-    ozni_buf_puts(b, ",\"endLo\":");
-    ozni_sema_put_json_rat(b, e->end_lo);
-    ozni_buf_puts(b, ",\"cook\":");
-    if (e->cook != 0) {
-      ozni_buf_putu(b, e->cook);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, ",\"uses\":[");
-    if (e->sink != UINT32_MAX) {
-      put_json_str(b, S(s, unit_at(o, e->sink)->label));
-      ozni_buf_puts(b, ",");
-    }
-    put_json_str(b, S(s, unit_at(o, e->unit)->label));
-    if (e->kind == OZNI_EXTRA_PREHEAT && e->burner != UINT32_MAX) {
-      ozni_buf_puts(b, ",");
-      put_json_str(b, S(s, unit_at(o, e->burner)->label));
-    }
-    for (uint32_t q = 0; e->kind == OZNI_EXTRA_RUN && q < e->ntools; q++) {
-      ozni_buf_puts(b, ",");
-      put_json_str(b, S(s, unit_at(o, p->tools[e->first_tool + q])->label));
-    }
-    ozni_buf_puts(b, "],\"leaves\":[],\"food\":null,\"targets\":[]");
-    if (e->kind == OZNI_EXTRA_RUN) {
-      ozni_buf_puts(b, ",\"cleans\":[");
-      for (uint32_t q = 0; q < e->ntools; q++) {
-        ozni_buf_puts(b, q == 0 ? "{\"resource\":" : ",{\"resource\":");
-        put_json_str(b, S(s, unit_at(o, p->tools[e->first_tool + q])->label));
-        ozni_buf_puts(b, ",\"level\":\"");
-        ozni_buf_puts(b, clean_word(OZNI_CLEAN_WASH));
-        ozni_buf_puts(b, "\"}");
-      }
-      ozni_buf_puts(b, "]");
-    } else if (e->kind == OZNI_EXTRA_PREHEAT) {
-      ozni_buf_puts(b, ",\"heats\":{\"resource\":");
-      put_json_str(b, S(s, unit_at(o, e->unit)->label));
-      if (e->heat_level != 0) {
-        ozni_buf_puts(b, ",\"level\":");
-        put_json_str(b, S(s, e->heat_level));
-      } else {
-        ozni_buf_puts(b, ",\"temp\":");
-        ozni_sema_put_json_rat(b, e->temp);
-      }
-      ozni_buf_puts(b, "}");
-    } else if (e->kind != OZNI_EXTRA_SOAK) {
-      ozni_buf_puts(b, ",\"cleans\":{\"resource\":");
-      put_json_str(b, S(s, unit_at(o, e->unit)->label));
-      ozni_buf_puts(b, ",\"level\":\"");
-      ozni_buf_puts(b, e->kind == OZNI_EXTRA_WIPE ? LANG(wipe) : clean_word(e->level));
-      ozni_buf_puts(b, "\"}");
-    }
-    ozni_buf_puts(b, e->cook != 0 ? ",\"unattended\":false,\"wave\":null}" : ",\"unattended\":true,\"wave\":null}");
-  }
-  ozni_buf_puts(b, "],\"holds\":[");
-  for (uint32_t h = 0; h < o->nholds; h++) {
-    const sched_hold *hd = &o->holds[h];
-    ozni_buf_puts(b, h == 0 ? "{\"start\":" : ",{\"start\":");
-    ozni_sema_put_json_rat(b, hd->start);
-    ozni_buf_puts(b, ",\"end\":");
-    ozni_sema_put_json_rat(b, hd->end);
-    ozni_buf_puts(b, ",\"item\":");
-    ozni_str item = src_text(s, hd->file, nd(s, hd->file, hd->item));
-    ozni_buf_json(b, item.p, item.len);
-    ozni_buf_puts(b, ",\"node\":");
-    if (hd->irn != 0) {
-      ozni_buf_putu(b, ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, hd->irn - 1))->number);
-    } else {
-      ozni_buf_puts(b, "null");
-    }
-    ozni_buf_puts(b, ",\"resource\":");
-    put_json_str(b, S(s, unit_at(o, hd->unit)->label));
-    ozni_buf_puts(b, "}");
-  }
-  ozni_buf_puts(b, "]");
-  bool any = false;
-  for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {
-    const use_limit *lim = ozni_table_get(s->use_limits, k);
-    for (uint32_t i = 0; i < p->ntasks; i++) {
-      uint32_t r;
-      ozni_rat wait;
-      if (!use_wait(s, o, lim, i, &r, &wait)) {
-        continue;
-      }
-      ozni_buf_puts(b, any ? ",{\"producer\":" : ",\"limits\":[{\"producer\":");
-      any = true;
-      ozni_buf_putu(b, task_node(s, o, r)->number);
-      ozni_buf_puts(b, ",\"consumer\":");
-      ozni_buf_putu(b, task_node(s, o, i)->number);
-      ozni_buf_puts(b, ",\"within\":");
-      ozni_sema_put_json_rat(b, lim->limit);
-      ozni_buf_puts(b, ozni_rat_cmp(wait, lim->limit) > 0 ? ",\"missed\":true}" : ",\"missed\":false}");
-    }
-  }
-  ozni_buf_puts(b, any ? "]}\n" : "}\n");
 }
 
 static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
@@ -829,145 +474,6 @@ static void schedule_checks(sema *s, const sched_out *o) {
   }
 }
 
-void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf *b) {
-  const ozni_sched *p = &o->plan;
-  ozni_str nm = S(s, name);
-  ozni_buf_puts(b, "schedule ");
-  ozni_buf_put(b, nm.p, nm.len);
-  ozni_buf_puts(b, " level=");
-  ozni_buf_putu(b, (uint64_t)s->level);
-  if (s->level >= 1) {
-    ozni_buf_puts(b, " cooks=");
-    ozni_buf_putu(b, o->cooks);
-  }
-  ozni_buf_puts(b, "\n");
-  if (o->order == nullptr) {
-    return;
-  }
-  uint32_t nt = p->ntasks, nx = p->ntasks + p->nextras;
-  for (uint32_t k = 0; k < o->norder; k++) {
-    uint32_t i = o->order[k];
-    if (i < nt && o->merged[i] != UINT32_MAX) {
-      continue;
-    }
-    ozni_buf_puts(b, "  ");
-    if (i >= nx) {
-      const sched_hold *h = &o->holds[i - nx];
-      ozni_sema_put_rat(b, h->start);
-      ozni_buf_puts(b, "..");
-      ozni_sema_put_rat(b, h->end);
-      ozni_buf_puts(b, " hold ");
-      ozni_str it = src_text(s, h->file, nd(s, h->file, h->item)), ul = S(s, unit_at(o, h->unit)->label);
-      ozni_buf_put(b, it.p, it.len);
-      ozni_buf_puts(b, " [");
-      ozni_buf_put(b, ul.p, ul.len);
-      ozni_buf_puts(b, "]\n");
-      continue;
-    }
-    if (i >= p->ntasks) {
-      const ozni_sched_extra *e = &p->extras[i - p->ntasks];
-      ozni_sema_put_rat(b, e->start);
-      ozni_buf_puts(b, "..");
-      ozni_sema_put_rat(b, e->end_hi);
-      ozni_buf_puts(b, " (");
-      ozni_sema_put_rat(b, e->end_lo);
-      ozni_buf_puts(b, ") ");
-      ozni_buf_puts(b, extra_word(e->kind));
-      ozni_buf_puts(b, " ");
-      ozni_str ul = S(s, unit_at(o, e->unit)->label), dt = dirt_text(s, o, e->dirt);
-      ozni_buf_put(b, ul.p, ul.len);
-      if (e->kind == OZNI_EXTRA_PREHEAT && e->heat_level != 0) {
-        ozni_str lv = S(s, e->heat_level);
-        ozni_buf_puts(b, " to ");
-        ozni_buf_put(b, lv.p, lv.len);
-      } else if (e->kind == OZNI_EXTRA_PREHEAT) {
-        ozni_buf_puts(b, " to ");
-        put_temp(s, b, e->temp);
-      } else {
-        ozni_buf_puts(b, " after ");
-        ozni_buf_put(b, dt.p, dt.len);
-      }
-      if (e->cook != 0) {
-        ozni_buf_puts(b, " by cook");
-        ozni_buf_putu(b, e->cook);
-      } else {
-        ozni_buf_puts(b, " unattended");
-      }
-      ozni_buf_puts(b, " [");
-      if (e->sink != UINT32_MAX) {
-        ozni_str sl = S(s, unit_at(o, e->sink)->label);
-        ozni_buf_put(b, sl.p, sl.len);
-        ozni_buf_puts(b, ", ");
-      }
-      ozni_buf_put(b, ul.p, ul.len);
-      if (e->kind == OZNI_EXTRA_PREHEAT && e->burner != UINT32_MAX) {
-        ozni_str bl = S(s, unit_at(o, e->burner)->label);
-        ozni_buf_puts(b, ", ");
-        ozni_buf_put(b, bl.p, bl.len);
-      }
-      for (uint32_t q = 0; e->kind == OZNI_EXTRA_RUN && q < e->ntools; q++) {
-        ozni_str tl = S(s, unit_at(o, p->tools[e->first_tool + q])->label);
-        ozni_buf_puts(b, ", ");
-        ozni_buf_put(b, tl.p, tl.len);
-      }
-      ozni_buf_puts(b, "]\n");
-      continue;
-    }
-    const ozni_sched_task *t = &p->tasks[i];
-    const ozni_ir_node *node = task_node(s, o, i);
-    ozni_str label = S(s, node->label);
-    ozni_sema_put_rat(b, t->start);
-    ozni_buf_puts(b, "..");
-    ozni_sema_put_rat(b, t->end_hi);
-    ozni_buf_puts(b, " (");
-    ozni_sema_put_rat(b, t->end_lo);
-    ozni_buf_puts(b, ") %");
-    ozni_buf_putu(b, node->number);
-    for (uint32_t m = 0; m < nt; m++) {
-      if (o->merged[m] == i) {
-        ozni_buf_puts(b, "+%");
-        ozni_buf_putu(b, task_node(s, o, m)->number);
-      }
-    }
-    ozni_buf_puts(b, node->kind == OZNI_IR_PLATE ? " plate " : " ");
-    ozni_buf_put(b, label.p, label.len);
-    const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
-    uint32_t vindex = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt + t->chosen);
-    const ozni_ir_variant *var =
-        vindex != UINT32_MAX ? ozni_table_get(s->ir.variants, node->first_variant + vindex) : nullptr;
-    if (var != nullptr) {
-      ozni_str vn = S(s, var->name);
-      ozni_buf_puts(b, "/");
-      ozni_buf_put(b, vn.p, vn.len);
-    }
-    if (s->level >= 1) {
-      if (t->cook != 0) {
-        ozni_buf_puts(b, " by cook");
-        ozni_buf_putu(b, t->cook);
-      } else {
-        ozni_buf_puts(b, " unattended");
-      }
-    }
-    for (uint32_t g = 0; g < alt->ngroups; g++) {
-      ozni_str ul = S(s, unit_at(o, p->groups[alt->first_group + g].pick)->label);
-      ozni_buf_puts(b, g == 0 ? " [" : ", ");
-      ozni_buf_put(b, ul.p, ul.len);
-    }
-    ozni_buf_puts(b, alt->ngroups > 0 ? "]\n" : "\n");
-  }
-  for (uint32_t w = 0; w < o->nwaves; w++) {
-    ozni_str wn = S(s, o->wave_names[w]);
-    ozni_buf_puts(b, "  serve ");
-    ozni_buf_put(b, wn.p, wn.len);
-    ozni_buf_puts(b, " at ");
-    ozni_sema_put_rat(b, o->serves[w]);
-    ozni_buf_puts(b, "\n");
-  }
-  ozni_buf_puts(b, "  total ");
-  ozni_sema_put_rat(b, o->end);
-  ozni_buf_puts(b, "\n");
-}
-
 enum { PREFER_FEWER_WASHES, PREFER_LESS_WAITING, PREFER_FEWER_TOOLS, PREFER_STEADY_PACE, PREFER_COUNT };
 
 static_assert((int)OZNI_LANG_N_Preference == PREFER_COUNT && PREFER_FEWER_WASHES == 0 &&
@@ -1067,7 +573,8 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
   }
   for (uint32_t i = 0; i < p->ntasks; i++) {
     const ozni_ir_node *node = task_node(s, o, i);
-    const plate_info *pi = node->kind == OZNI_IR_PLATE ? plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
+    const plate_info *pi =
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
     bool limited = pi != nullptr && (pi->timing == TIMING_WITHIN ||
                                      (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0));
     for (uint32_t j = 0; limited && node->wave >= 1 && node->wave <= nwaves && j < node->ninputs; j++) {
@@ -1085,7 +592,7 @@ static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table 
     for (uint32_t i = 0; i < p->ntasks; i++) {
       uint32_t r;
       ozni_rat wait;
-      if (use_wait(s, o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0) {
+      if (ozni_sema_use_wait(s, o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0) {
         sc.feasible = false;
       }
     }
@@ -1160,162 +667,6 @@ static bool better_score(const sched_score *a, const sched_score *b) {
     }
   }
   return false;
-}
-
-static ozni_index root_label(const sema *s, ozni_index irn) {
-  for (uint32_t guard = 0; irn != 0 && guard < 1000; guard++) {
-    const ozni_ir_node *node = ozni_table_get(s->ir.nodes, irn - 1);
-    if ((node->kind != OZNI_IR_OP && node->kind != OZNI_IR_CHOOSE) || node->ninputs == 0) {
-      return node->label;
-    }
-    irn = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input))->node;
-  }
-  return 0;
-}
-
-void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name) {
-  const ozni_sched *p = &o->plan;
-  ozni_buf *b = s->c->steps_json;
-  uint32_t nt = p->ntasks, nx = nt + p->nextras, total = nx + o->nholds;
-  uint32_t *order = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *order);
-  if (order == nullptr) {
-    s->c->oom = true;
-    return;
-  }
-  for (uint32_t i = 0; i < total; i++) {
-    ozni_rat si = i < nt ? p->tasks[i].start : i < nx ? p->extras[i - nt].start : o->holds[i - nx].start;
-    uint32_t ci = i < nt ? 0 : i < nx ? 1 : 2, j = i;
-    while (j > 0) {
-      uint32_t a = order[j - 1];
-      ozni_rat sa = a < nt ? p->tasks[a].start : a < nx ? p->extras[a - nt].start : o->holds[a - nx].start;
-      uint32_t ca = a < nt ? 0 : a < nx ? 1 : 2;
-      int r = ozni_rat_cmp(sa, si);
-      if (r < 0 || (r == 0 && ca < ci) || (r == 0 && ca == 0 && ci == 0 && p->tasks[a].order < p->tasks[i].order) ||
-          (r == 0 && ca == ci && ca != 0 && a < i)) {
-        break;
-      }
-      order[j] = a;
-      j--;
-    }
-    order[j] = i;
-  }
-  ozni_str nm = S(s, name);
-  ozni_buf_puts(b, b->len > 0 ? ",{\"name\":" : "{\"name\":");
-  ozni_buf_json(b, nm.p, nm.len);
-  ozni_buf_puts(b, ",\"steps\":[");
-  bool first = true;
-  for (uint32_t k = 0; k < total; k++) {
-    uint32_t i = order[k];
-    if (i < nt && o->merged[i] != UINT32_MAX) {
-      continue;
-    }
-    ozni_buf_puts(b, first ? "{\"start\":" : ",{\"start\":");
-    first = false;
-    if (i < nt) {
-      const ozni_sched_task *t = &p->tasks[i];
-      const ozni_ir_node *node = task_node(s, o, i);
-      const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
-      ozni_sema_put_json_rat(b, t->start);
-      ozni_buf_puts(b, ",\"end\":");
-      ozni_sema_put_json_rat(b, t->end_hi);
-      ozni_buf_puts(b, node->kind == OZNI_IR_PLATE ? ",\"kind\":\"plate\",\"action\":" : ",\"kind\":\"op\",\"action\":");
-      ozni_str label = S(s, node->kind == OZNI_IR_PLATE ? named(s, LANG(plate)) : node->label);
-      ozni_buf_json(b, label.p, label.len);
-      const ir_meta *meta = nullptr;
-      for (ozni_index m = 0; s->ir_meta != nullptr && m < ozni_table_count(s->ir_meta); m++) {
-        const ir_meta *mm = ozni_table_get(s->ir_meta, m);
-        meta = mm->irn == s->ir_base + o->node_of[i] + 1 ? mm : meta;
-      }
-      ozni_buf_puts(b, ",\"args\":[");
-      for (uint32_t a = 0; meta != nullptr && a < meta->nargs; a++) {
-        const ir_arg *arg = ozni_table_get(s->ir_args, meta->first_arg + a);
-        ozni_str an = S(s, arg->name), av = S(s, arg->value);
-        ozni_buf_puts(b, a == 0 ? "{\"name\":" : ",{\"name\":");
-        ozni_buf_json(b, an.p, an.len);
-        ozni_buf_puts(b, ",\"value\":");
-        ozni_buf_json(b, av.p, av.len);
-        ozni_buf_puts(b, "}");
-      }
-      ozni_buf_puts(b, "],\"foods\":[");
-      for (uint32_t f = 0; f < node->ninputs; f++) {
-        const ozni_ir_input *in = ozni_table_get(s->ir.inputs, node->first_input + f);
-        ozni_str fl = S(s, root_label(s, in->node));
-        ozni_buf_puts(b, f == 0 ? "" : ",");
-        ozni_buf_json(b, fl.p, fl.len);
-      }
-      ozni_buf_puts(b, "],\"resources\":[");
-      for (uint32_t g = 0; g < alt->ngroups; g++) {
-        ozni_str ul = S(s, unit_at(o, p->groups[alt->first_group + g].pick)->label);
-        ozni_buf_puts(b, g == 0 ? "" : ",");
-        ozni_buf_json(b, ul.p, ul.len);
-      }
-      ozni_buf_puts(b, "],\"reason\":null,\"cook\":");
-      if (t->cook != 0) {
-        ozni_buf_putu(b, t->cook);
-      } else {
-        ozni_buf_puts(b, "null");
-      }
-    } else if (i < nx) {
-      const ozni_sched_extra *e = &p->extras[i - nt];
-      ozni_sema_put_json_rat(b, e->start);
-      ozni_buf_puts(b, ",\"end\":");
-      ozni_sema_put_json_rat(b, e->end_hi);
-      ozni_buf_puts(b, ",\"kind\":\"");
-      ozni_buf_puts(b, extra_word(e->kind));
-      ozni_buf_puts(b, "\",\"action\":\"");
-      ozni_buf_puts(b, extra_word(e->kind));
-      if (e->kind == OZNI_EXTRA_PREHEAT) {
-        ozni_buf tb = {.a = s->c->allocator};
-        put_temp(s, &tb, e->temp);
-        ozni_buf_puts(b, "\",\"args\":[{\"name\":\"temp\",\"value\":");
-        ozni_buf_json(b, tb.p != nullptr ? tb.p : "", tb.len);
-        ozni_buf_puts(b, "}],\"foods\":[],\"resources\":[");
-        s->c->oom = s->c->oom || tb.failed;
-        ozni_buf_discard(&tb);
-      } else {
-        ozni_buf_puts(b, "\",\"args\":[],\"foods\":[],\"resources\":[");
-      }
-      if (e->sink != UINT32_MAX) {
-        ozni_str sl = S(s, unit_at(o, e->sink)->label);
-        ozni_buf_json(b, sl.p, sl.len);
-        ozni_buf_puts(b, ",");
-      }
-      ozni_str ul = S(s, unit_at(o, e->unit)->label);
-      ozni_buf_json(b, ul.p, ul.len);
-      for (uint32_t q = 0; e->kind == OZNI_EXTRA_RUN && q < e->ntools; q++) {
-        ozni_str tl = S(s, unit_at(o, p->tools[e->first_tool + q])->label);
-        ozni_buf_puts(b, ",");
-        ozni_buf_json(b, tl.p, tl.len);
-      }
-      ozni_buf_puts(b, "],\"reason\":");
-      ozni_str why = dirt_text(s, o, e->dirt);
-      if (e->kind == OZNI_EXTRA_PREHEAT) {
-        ozni_buf_puts(b, "null");
-      } else {
-        ozni_buf_json(b, why.p, why.len);
-      }
-      ozni_buf_puts(b, ",\"cook\":");
-      if (e->cook != 0) {
-        ozni_buf_putu(b, e->cook);
-      } else {
-        ozni_buf_puts(b, "null");
-      }
-    } else {
-      const sched_hold *h = &o->holds[i - nx];
-      ozni_sema_put_json_rat(b, h->start);
-      ozni_buf_puts(b, ",\"end\":");
-      ozni_sema_put_json_rat(b, h->end);
-      ozni_buf_puts(b, ",\"kind\":\"hold\",\"action\":\"hold\",\"args\":[],\"foods\":[");
-      ozni_str it = src_text(s, h->file, nd(s, h->file, h->item));
-      ozni_buf_json(b, it.p, it.len);
-      ozni_buf_puts(b, "],\"resources\":[");
-      ozni_str ul = S(s, unit_at(o, h->unit)->label);
-      ozni_buf_json(b, ul.p, ul.len);
-      ozni_buf_puts(b, "],\"reason\":null,\"cook\":null");
-    }
-    ozni_buf_puts(b, "}");
-  }
-  ozni_buf_puts(b, "]}");
 }
 
 static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
@@ -1462,7 +813,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
             same += ((const ozni_ir_req *)ozni_table_get(s->ir.reqs, first_req + r2))->text == req->text ? 1 : 0;
           }
           if (node->kind == OZNI_IR_PLATE && str_is(text, LANG(Vessel))) {
-            const plate_info *pi = plate_info_for(s, s->ir_base + k + 1);
+            const plate_info *pi = ozni_sema_plate_info_for(s, s->ir_base + k + 1);
             for (uint32_t a = 0; pi != nullptr && a < pi->nunits; a++) {
               const plate_unit *pu = ozni_table_get(s->plate_units, pi->first_unit + a);
               for (ozni_index u = 0; u < ozni_table_count(units); u++) {
@@ -1719,7 +1070,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   for (uint32_t i = 0; i < ntasks; i++) {
     const ozni_ir_node *node = task_node(s, &o, i);
-    const plate_info *pi = node->kind == OZNI_IR_PLATE ? plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
+    const plate_info *pi =
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
     for (uint32_t j = 0; pi != nullptr && pi->timing == TIMING_WARM && pi->on != 0 && j < node->ninputs; j++) {
       ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
       uint32_t r = src > s->ir_base ? task_of[src - 1 - s->ir_base] : UINT32_MAX;
@@ -1832,7 +1184,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
       nblocks = nb;
       for (uint32_t i = 0; i < ntasks; i++) {
         const ozni_ir_node *node = task_node(s, &o, i);
-        const plate_info *pi = node->kind == OZNI_IR_PLATE ? plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
+        const plate_info *pi =
+            node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
         if (pi == nullptr || node->wave == 0 || node->wave > nwaves) {
           continue;
         }
@@ -1866,8 +1219,9 @@ static bool schedule_steps(sema *s, sched_out *out) {
         for (uint32_t i = 0; i < ntasks; i++) {
           uint32_t r;
           ozni_rat wait, excess, rel;
-          if (use_wait(s, &o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0 &&
-              ozni_rat_sub(wait, lim->limit, &excess) == OZNI_OK && ozni_rat_add(tasks[r].start, excess, &rel) == OZNI_OK &&
+          if (ozni_sema_use_wait(s, &o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0 &&
+              ozni_rat_sub(wait, lim->limit, &excess) == OZNI_OK &&
+              ozni_rat_add(tasks[r].start, excess, &rel) == OZNI_OK &&
               (!tasks[r].has_release || ozni_rat_cmp(rel, tasks[r].release) > 0)) {
             tasks[r].release = rel;
             tasks[r].has_release = true;
@@ -1935,7 +1289,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
     for (uint32_t i = 0; i < ntasks; i++) {
       uint32_t r;
       ozni_rat wait;
-      if (!use_wait(s, &o, lim, i, &r, &wait) || ozni_rat_cmp(wait, lim->limit) <= 0) {
+      if (!ozni_sema_use_wait(s, &o, lim, i, &r, &wait) || ozni_rat_cmp(wait, lim->limit) <= 0) {
         continue;
       }
       ozni_buf wb = {.a = s->c->allocator}, lb = {.a = s->c->allocator};
@@ -1967,7 +1321,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
   bool has_long = std_qty(s, LANG(longWait), &long_wait);
   for (uint32_t i = 0; i < ntasks; i++) {
     const ozni_ir_node *node = task_node(s, &o, i);
-    const plate_info *pi = node->kind == OZNI_IR_PLATE ? plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
+    const plate_info *pi =
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
     const plate_info *ai = nullptr;
     for (ozni_index a = 0; node->kind == OZNI_IR_OP && s->assemble_infos != nullptr &&
                            a < ozni_table_count(s->assemble_infos);
