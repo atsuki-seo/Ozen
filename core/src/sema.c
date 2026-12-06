@@ -9379,6 +9379,9 @@ typedef struct sched_out {
   const ozni_table *targets;
   uint32_t cooks;
   uint32_t last_number;
+  const uint32_t *order;
+  uint32_t norder;
+  ozni_rat end;
 } sched_out;
 
 static_assert(OZNI_LANG_N_cleaning == 4 && OZNI_CLEAN_NONE == 0 &&
@@ -10086,27 +10089,13 @@ static void put_count(char *buf, size_t *len, uint32_t x) {
   }
 }
 
-static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf *b) {
+static void schedule_order(sema *s, sched_out *o) {
   const ozni_sched *p = &o->plan;
-  ozni_str nm = S(s, name);
-  ozni_buf_puts(b, "schedule ");
-  ozni_buf_put(b, nm.p, nm.len);
-  ozni_buf_puts(b, " level=");
-  ozni_buf_putu(b, (uint64_t)s->level);
-  if (s->level >= 1) {
-    ozni_buf_puts(b, " cooks=");
-    ozni_buf_putu(b, o->cooks);
-  }
-  ozni_buf_puts(b, "\n");
   uint32_t total = p->ntasks + p->nextras + o->nholds;
   uint32_t *order = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *order);
-  bool *stained = ozni_arena_alloc(s->c->arena, (ozni_table_count(o->units) + 1) * sizeof *stained);
-  if (order == nullptr || stained == nullptr) {
+  if (order == nullptr) {
     s->c->oom = true;
     return;
-  }
-  for (ozni_index u = 0; u < ozni_table_count(o->units); u++) {
-    stained[u] = false;
   }
   ozni_rat end = ozni_rat_int(0);
   uint32_t nt = p->ntasks, nx = p->ntasks + p->nextras;
@@ -10132,13 +10121,97 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
     order[j] = i;
     end = i == 0 || ozni_rat_cmp(ei, end) > 0 ? ei : end;
   }
+  o->order = order;
+  o->norder = total;
+  o->end = end;
+}
+
+static void schedule_checks(sema *s, const sched_out *o) {
+  const ozni_sched *p = &o->plan;
+  bool *stained = ozni_arena_alloc(s->c->arena, (ozni_table_count(o->units) + 1) * sizeof *stained);
   ozni_table *seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  if (seen == nullptr) {
+  if (stained == nullptr || seen == nullptr) {
     s->c->oom = true;
     return;
   }
-  for (uint32_t k = 0; k < total; k++) {
-    uint32_t i = order[k];
+  for (ozni_index u = 0; u < ozni_table_count(o->units); u++) {
+    stained[u] = false;
+  }
+  uint32_t nt = p->ntasks, nx = p->ntasks + p->nextras;
+  for (uint32_t k = 0; k < o->norder; k++) {
+    uint32_t i = o->order[k];
+    if ((i < nt && o->merged[i] != UINT32_MAX) || i >= nx) {
+      continue;
+    }
+    if (i >= nt) {
+      const ozni_sched_extra *e = &p->extras[i - nt];
+      if (e->task != UINT32_MAX && e->kind != OZNI_EXTRA_SOAK && e->kind != OZNI_EXTRA_WIPE &&
+          e->kind != OZNI_EXTRA_PREHEAT) {
+        const ozni_ir_node *served = task_node(s, o, e->task);
+        ozni_str args[2] = {S(s, unit_at(o, e->unit)->label), dirt_text(s, o, e->dirt)};
+        if (served->src != 0) {
+          diag_node(s, OZNI_D_SCH_washInserted, served->file, nd(s, served->file, served->src), args, 2);
+        }
+      }
+      continue;
+    }
+    const ozni_sched_task *t = &p->tasks[i];
+    const ozni_ir_node *node = task_node(s, o, i);
+    const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
+    uint32_t vindex = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt + t->chosen);
+    const ozni_ir_variant *var =
+        vindex != UINT32_MAX ? ozni_table_get(s->ir.variants, node->first_variant + vindex) : nullptr;
+    if (var != nullptr && vindex != 0 && node->src != 0) {
+      const ozni_ir_variant *first = ozni_table_get(s->ir.variants, node->first_variant);
+      bool first_usable = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt) == 0;
+      const char *why = first_usable ? "earlier" : "unavailable";
+      ozni_str args[4] = {S(s, node->label), S(s, var->name), S(s, first->name), {why, (uint32_t)strlen(why)}};
+      diag_node(s, OZNI_D_SCH_variantChosen, node->file, nd(s, node->file, node->src), args, 4);
+    }
+    for (uint32_t m = 0; m < alt->nmarks && node->src != 0; m++) {
+      const ozni_sched_mark *mk = &p->marks[alt->first_mark + m];
+      uint32_t unit = p->groups[alt->first_group + mk->group].pick;
+      if (((const sched_dirt *)ozni_table_get(o->dirts, mk->dirt))->stain && !stained[unit]) {
+        stained[unit] = true;
+        ozni_str args[2] = {S(s, unit_at(o, unit)->label), dirt_text(s, o, mk->dirt)};
+        diag_node(s, OZNI_D_SCH_stainLeft, node->file, nd(s, node->file, node->src), args, 2);
+      }
+    }
+    ozni_index what = node->kind == OZNI_IR_PLATE ? named(s, LANG(plate)) : node->label;
+    if (s->entry_dish && (node->provisional || (var != nullptr && var->provisional))) {
+      bool dup = false;
+      for (ozni_index q = 0; q < ozni_table_count(seen); q++) {
+        dup = dup || *(const ozni_index *)ozni_table_get(seen, q) == what;
+      }
+      if (!dup && node->src != 0) {
+        ozni_str arg = S(s, what);
+        diag_node(s, OZNI_D_ASM_provisionalValue, node->file, nd(s, node->file, node->src), &arg, 1);
+      }
+      if (!dup && !ozni_table_push(seen, &what, nullptr)) {
+        s->c->oom = true;
+      }
+    }
+  }
+}
+
+static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf *b) {
+  const ozni_sched *p = &o->plan;
+  ozni_str nm = S(s, name);
+  ozni_buf_puts(b, "schedule ");
+  ozni_buf_put(b, nm.p, nm.len);
+  ozni_buf_puts(b, " level=");
+  ozni_buf_putu(b, (uint64_t)s->level);
+  if (s->level >= 1) {
+    ozni_buf_puts(b, " cooks=");
+    ozni_buf_putu(b, o->cooks);
+  }
+  ozni_buf_puts(b, "\n");
+  if (o->order == nullptr) {
+    return;
+  }
+  uint32_t nt = p->ntasks, nx = p->ntasks + p->nextras;
+  for (uint32_t k = 0; k < o->norder; k++) {
+    uint32_t i = o->order[k];
     if (i < nt && o->merged[i] != UINT32_MAX) {
       continue;
     }
@@ -10203,14 +10276,6 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
         ozni_buf_put(b, tl.p, tl.len);
       }
       ozni_buf_puts(b, "]\n");
-      if (e->task != UINT32_MAX && e->kind != OZNI_EXTRA_SOAK && e->kind != OZNI_EXTRA_WIPE &&
-          e->kind != OZNI_EXTRA_PREHEAT) {
-        const ozni_ir_node *served = task_node(s, o, e->task);
-        ozni_str args[2] = {ul, dt};
-        if (served->src != 0) {
-          diag_node(s, OZNI_D_SCH_washInserted, served->file, nd(s, served->file, served->src), args, 2);
-        }
-      }
       continue;
     }
     const ozni_sched_task *t = &p->tasks[i];
@@ -10239,13 +10304,6 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
       ozni_str vn = S(s, var->name);
       ozni_buf_puts(b, "/");
       ozni_buf_put(b, vn.p, vn.len);
-      if (vindex != 0 && node->src != 0) {
-        const ozni_ir_variant *first = ozni_table_get(s->ir.variants, node->first_variant);
-        bool first_usable = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt) == 0;
-        const char *why = first_usable ? "earlier" : "unavailable";
-        ozni_str args[4] = {label, vn, S(s, first->name), {why, (uint32_t)strlen(why)}};
-        diag_node(s, OZNI_D_SCH_variantChosen, node->file, nd(s, node->file, node->src), args, 4);
-      }
     }
     if (s->level >= 1) {
       if (t->cook != 0) {
@@ -10261,29 +10319,6 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
       ozni_buf_put(b, ul.p, ul.len);
     }
     ozni_buf_puts(b, alt->ngroups > 0 ? "]\n" : "\n");
-    for (uint32_t m = 0; m < alt->nmarks && node->src != 0; m++) {
-      const ozni_sched_mark *mk = &p->marks[alt->first_mark + m];
-      uint32_t unit = p->groups[alt->first_group + mk->group].pick;
-      if (((const sched_dirt *)ozni_table_get(o->dirts, mk->dirt))->stain && !stained[unit]) {
-        stained[unit] = true;
-        ozni_str args[2] = {S(s, unit_at(o, unit)->label), dirt_text(s, o, mk->dirt)};
-        diag_node(s, OZNI_D_SCH_stainLeft, node->file, nd(s, node->file, node->src), args, 2);
-      }
-    }
-    ozni_index what = node->kind == OZNI_IR_PLATE ? named(s, LANG(plate)) : node->label;
-    if (s->entry_dish && (node->provisional || (var != nullptr && var->provisional))) {
-      bool dup = false;
-      for (ozni_index q = 0; q < ozni_table_count(seen); q++) {
-        dup = dup || *(const ozni_index *)ozni_table_get(seen, q) == what;
-      }
-      if (!dup && node->src != 0) {
-        ozni_str arg = S(s, what);
-        diag_node(s, OZNI_D_ASM_provisionalValue, node->file, nd(s, node->file, node->src), &arg, 1);
-      }
-      if (!dup && !ozni_table_push(seen, &what, nullptr)) {
-        s->c->oom = true;
-      }
-    }
   }
   for (uint32_t w = 0; w < o->nwaves; w++) {
     ozni_str wn = S(s, o->wave_names[w]);
@@ -10294,7 +10329,7 @@ static void schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_buf
     ozni_buf_puts(b, "\n");
   }
   ozni_buf_puts(b, "  total ");
-  put_rat(b, end);
+  put_rat(b, o->end);
   ozni_buf_puts(b, "\n");
 }
 
@@ -11418,13 +11453,14 @@ static void schedule_steps(sema *s, ozni_index name) {
     }
     ozni_buf_discard(&b);
   }
+  schedule_order(s, &o);
+  if (o.order != nullptr) {
+    schedule_checks(s, &o);
+  }
   if (s->c->steps_json != nullptr) {
     steps_json(s, &o, name);
   }
   if (s->c->set.json) {
-    ozni_buf scratch = {.a = s->c->allocator};
-    schedule_text(s, &o, name, &scratch);
-    ozni_buf_discard(&scratch);
     if (s->c->set.api) {
       ozni_str nm = S(s, name);
       ozni_buf_puts(s->out, s->out->len > 0 ? ",{\"name\":" : "{\"name\":");
