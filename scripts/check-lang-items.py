@@ -31,9 +31,23 @@ def read(path):
         fail(f"cannot read {path}: {e.strerror}")
 
 
-def rows_of(path):
-    rows = []
+INCLUDE = re.compile(r'^#include\s+"([\w.-]+\.def)"\s*$')
+
+
+def lines_of(path, seen=()):
+    if os.path.realpath(path) in seen:
+        fail(f"{path} includes itself")
     for n, line in enumerate(read(path).splitlines(), 1):
+        m = INCLUDE.match(line.strip())
+        if m:
+            yield from lines_of(os.path.join(os.path.dirname(path), m.group(1)), seen + (os.path.realpath(path),))
+        else:
+            yield path, n, line
+
+
+def rows_of(table):
+    rows = []
+    for path, n, line in lines_of(table):
         if not line.strip() or line.lstrip().startswith("//"):
             continue
         m = ROW.match(line)
@@ -48,7 +62,7 @@ def rows_of(path):
             fail(f"{path}:{n}: {name} is listed twice")
         rows.append((name, kind, owner))
     if not rows:
-        fail(f"no row in {path}")
+        fail(f"no row in {table}")
     return rows
 
 
