@@ -564,7 +564,7 @@ OPERATORS = [";;&", ";;", ";&", "||", "&&", "|&", "<<<", "<<-", "<<", "<>", "<&"
              "|", "&", ";", "(", ")", "<", ">"]
 REDIRECTS = {"<<<", "<>", "<&", ">&", ">>", ">|", "&>>", "&>", "<", ">", "<<", "<<-"}
 SEPARATORS = {"\n", ";", "&", "|", "||", "&&", "|&", "(", ")"}
-INTERPRETERS = {"bash", "sh", "python3", "node", "exec"}
+INTERPRETERS = {"bash", "sh", "python3", "node", "exec", ".", "source"}
 PREFIX_COMMANDS = {
     "command": set(), "time": set(), "nice": {"-n", "--adjustment"},
     "env": {"-u", "--unset", "-C", "--chdir", "-S", "--split-string"},
@@ -812,6 +812,8 @@ class Scan:
             k += 1
             if kind == "OP":
                 if w in REDIRECTS:
+                    if w == "<" and cur is not None and literal(cur[0]) in ("bash", "sh") and k < n and tokens[k][0] == "W":
+                        self.calls.append(("path", tokens[k][1]))
                     k += 1 if k < n and tokens[k][0] == "W" else 0
                 elif w in (";;", ";&", ";;&"):
                     state = "case_pat" if cases else "cmd"
@@ -946,6 +948,8 @@ class Scan:
 
 EXPANSION = re.compile(r"\$(?:\{[^}]*\}|\([^)]*\)|[A-Za-z_]\w*|[0-9@*#?$!-])|`[^`]*`")
 POSITIONAL = re.compile(r"\$(?:\{?[0-9@*]\}?)")
+COUNT_FILTERS = ("tr", "sed", "xargs")
+ZERO_PATTERN = re.compile(r"\^?\s*0\$?")
 
 
 def first_count(pattern):
@@ -1014,8 +1018,10 @@ def grep_reads_input(args):
 
 
 def ends_in_count(text):
-    """Whether a command text ends in wc -l, or in a grep -c that reads its input."""
+    """Whether a command text ends in wc -l, or in a grep -c that reads its input, before any tr, sed or xargs."""
     top = [c for c in Scan(text).commands if c[2]]
+    while top and literal(top[-1][0]) in COUNT_FILTERS:
+        top.pop()
     if not top:
         return False
     name, args, _ = top[-1]
@@ -1039,6 +1045,20 @@ def pattern_text(word):
     body = word[1:-1].replace("\\$", "\0")
     expanded = EXPANSION.search(body) is not None
     return EXPANSION.sub("", body).replace("\0", "$").replace('\\"', '"').replace("\\\\", "\\"), expanded
+
+
+def counts_before(word, count, scan):
+    """Whether a variable that the pattern expands before its first count is assigned a [0-9] class in the function."""
+    body = word[1:-1] if word[:1] == '"' else word
+    at = body.find(count)
+    for m in EXPANSION.finditer(body):
+        if at >= 0 and m.start() >= at:
+            break
+        name = re.match(r"\$\{?([A-Za-z_]\w*)", m.group(0))
+        if name and any(v.split("=", 1)[0].rstrip("+") == name.group(1) and "[0-9]" in v.split("=", 1)[1]
+                        for v in scan.assigned()):
+            return True
+    return False
 
 
 def parameters(scan):
@@ -1073,7 +1093,13 @@ def cmd_nonempty(repo):
                     if helper and (POSITIONAL.search(args[1]) or any(re.search(r"\$\{?%s\b" % re.escape(p), args[1]) for p in params)):
                         text = None
                     count = None if text is None else first_count(text)
-                    if text is None or (expanded and count is None):
+                    if text is not None and ZERO_PATTERN.fullmatch(text):
+                        if len(args) >= 3 and any(t is not None and ends_in_count(t) for t in [substitution(args[2])]):
+                            findings.append('%s: want_re "%s": a count matched with 0; use want_grep0 or want_none'
+                                            % (g, label))
+                        continue
+                    if text is None or (expanded and count is None) or \
+                            (count is not None and counts_before(args[1], count, scan)):
                         findings.append('%s: want_re "%s": the pattern is not a literal' % (g, label))
                     elif count == "[0-9]+":
                         if (g, label) in exc:
