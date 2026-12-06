@@ -559,6 +559,57 @@ printf '#!/bin/sh\npython3 -B scripts/mod-x.py\n' > "$r/scripts/one.sh"
 printf 'import yaml\n' > "$r/scripts/mod-x.py"
 expect module-two-levels "$r" need 1 '^G-AA-ONE: imports yaml without need_py \(scripts/mod-x.py\)$'
 
+# need and nonempty: the forms of the coverage audit (S1617-S1620, S1629, S1641-S1643)
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan; goals `G-REPO-*`, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.'
+expect escape-e4-lint-prefix "$r" lists 1 '^plans/p.md: the prefix G-REPO-\* is the prefix of the standing goal G-REPO-SELFTESTS$'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local p='^one: [0-9]+ files, '
+  want_re \"one\" \"\${p}[1-9][0-9]* skipped\\\$\" \"\$(scripts/one.sh)\""
+expect pattern-expansion-before-count "$r" nonempty 1 '^G-AA-ONE: want_re "one": the pattern is not a literal'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local p='^one: '
+  want_re \"one\" \"\${p}[1-9][0-9]* files, [0-9]+ skipped\\\$\" \"\$(scripts/one.sh)\""
+expect pattern-expansion-no-count "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+
+zero_case wc-tr 1 '^G-CORE-BUILD: want_eq "build": a count compared with 0' \
+  '  want_eq "build" 0 "$(grep -rl x no/such | wc -l | tr -d " ")"'
+zero_case want-re-zero 1 '^G-CORE-BUILD: want_re "build": a count matched with 0; use want_grep0 or want_none$' \
+  "  want_re \"build\" '^0\$' \"\$(grep -rl x no/such | wc -l)\""
+zero_case grep-c-e-file 0 '^nonempty: [0-9]+ goals, 0 findings$' \
+  '  want_eq "build" 0 "$(grep -c -e x .github/workflows/agents.yml)"'
+
+need_one() {
+  local name=$1 want_status=$2 want_line=$3 r
+  r=$(new_repo)
+  printf '#!/bin/sh\n%s\n' "$4" > "$r/scripts/one.sh"
+  [ -z "${5-}" ] || base "$r" $5
+  expect "$name" "$r" need "$want_status" "$want_line"
+}
+need_one words-nice 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'nice -n 5 jq .' nice
+need_one words-command 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'command jq .'
+need_one words-exec 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'exec jq .'
+need_one words-bang 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" '! jq .'
+need_one words-backtick 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'x=`jq .`'
+need_one words-and 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'true && jq .'
+need_one words-do 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'for f in a; do jq .; done'
+need_one words-else 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$" 'if false; then :; else jq .; fi'
+
+r=$(new_repo); base "$r" bash; mkdir -p "$r/scripts/sub"
+printf '#!/bin/sh\nhere=$(dirname "$0")\nbash "${here}/sub/x.sh"\n' > "$r/scripts/one.sh"; base "$r" dirname
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/sub/x.sh"
+expect here-braces "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/sub/x.sh\)$'
+
+for form in 'dot:. scripts/lib-x.sh' 'source:source scripts/lib-x.sh' 'stdin:bash < scripts/lib-x.sh'; do
+  r=$(new_repo); base "$r" bash
+  printf '#!/bin/sh\n%s\n' "${form#*:}" > "$r/scripts/one.sh"
+  printf 'node x.mjs\n' > "$r/scripts/lib-x.sh"
+  expect "sourced-${form%%:*}" "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/lib-x.sh\)$'
+done
+
+r=$(new_repo); base "$r" python3
+printf '#!/bin/sh\npython3 -m scripts.mod_x\n' > "$r/scripts/one.sh"
+printf 'import yaml\n' > "$r/scripts/mod_x.py"
+expect module-m "$r" need 1 '^G-AA-ONE: imports yaml without need_py \(scripts/mod_x.py\)$'
+
 # plans (S1537-S1539)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(grep -c ok plans/p.md)"'
 expect plan-path-in-goal "$r" plans 1 '^G-CORE-BUILD: plans/'
