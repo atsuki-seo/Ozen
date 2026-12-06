@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+LAYERS = ["base", "check", "analysis", "schedule", "output", "driver", "entry"]
+RANK = {name: i for i, name in enumerate(LAYERS)}
+GENERATED = {
+    "gen:std_embedded": ("std_embedded.c", ["ozni_std_files", "ozni_std_file_count"]),
+    "gen:estimates_embedded": ("estimates_embedded.c", ["ozni_estimates_files", "ozni_estimates_file_count"]),
+    "gen:agents_template": ("agents_template.h", ["agents_template"]),
+}
+FOLDERS = ["core/src", "core/include", "cli/src"]
+RULES = ("dir", "diag", "ask", "est")
+PLANS = ("B", "C1", "C2")
+REQUESTS = {
+    "printing": re.compile(r"\bprinting\b"),
+    "ir_on": re.compile(r"\bir_on\b"),
+    "steps_json": re.compile(r"\bsteps_json\b"),
+    "record_json": re.compile(r"\brecord_json\b"),
+    "out": re.compile(r"(?<![\w>.])s->out\b"),
+}
+DIAG = re.compile(r"\bOZNI_D_([A-Z]{3})_(\w+)")
+INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', re.M)
+DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?((?:[^\n]*\\\n)*[^\n]*)", re.M)
+DIRECTIVE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)
+FUNCTION = re.compile(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", re.M)
+EXTERNAL_FUNCTION = re.compile(r"^(?!static\b|typedef\b|extern\b|struct\b|enum\b|union\b)[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", re.M)
+EXTERNAL_DATA = re.compile(r"^(?!static\b|extern\b|typedef\b)(?:const\s+)?[A-Za-z_]\w*\s+(?:const\s+)?\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*=", re.M)
+DECLARATION = re.compile(r"^(?:extern\s+)?[A-Za-z_][\w \t*]*?\b[A-Za-z_]\w*\s*\([^;{}=]*\)\s*;", re.M)
+# Comments and literals become blanks of the same length, so that offsets keep their lines; the name of an
+# #include stays, because the rule dir reads it.
+TOKEN = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
+
+
+def blank(m):
+    s = m.group(0)
+    if s.startswith('"') and re.search(r"#[ \t]*include[ \t]*$", m.string[max(0, m.start() - 40):m.start()]):
+        return s
+    return re.sub(r"[^\n]", " ", s)
+
+
+def data_lines(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().split("\n")
+    except OSError as e:
+        sys.exit(f"check-layers: cannot read {path}: {e.strerror}")
+    for n, line in enumerate(lines, 1):
+        if line.strip() and not line.startswith("#"):
+            yield n, line
+
+
+def body_end(text, brace):
+    depth = 0
+    for i in range(brace, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return len(text)
+
+
+def functions(text):
+    out = []
+    for m in FUNCTION.finditer(text):
+        brace = m.end() - 1
+        out.append((brace, body_end(text, brace), m.group(1)))
+    return out
+
+
+def use_text(path, text):
+    pieces = [m.group(1) for m in DEFINE.finditer(text)]
+    rest = DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    if path.endswith(".c"):
+        pieces.append(DECLARATION.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), rest))
+    else:
+        pieces += [rest[s:e] for s, e, _ in functions(rest)]
+    return "\n".join(pieces)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Check that the files of the compiler use only their layer and those left of it.")
+    ap.add_argument("--layers", default="scripts/layers.txt")
+    ap.add_argument("--exceptions", default="scripts/layer-exceptions.txt")
+    ap.add_argument("--diag-codes", default="core/src/diag_codes.def")
+    ap.add_argument("--diag-layers", default="core/src/diag_layers.def")
+    a = ap.parse_args()
+
+    malformed = 0
+
+    def bad(message):
+        nonlocal malformed
+        malformed += 1
+        print(message)
+
+    tracked = subprocess.run(["git", "ls-files", "--", *FOLDERS], capture_output=True, text=True)
+    if tracked.returncode != 0:
+        sys.exit("check-layers: git ls-files failed")
+    files = [p for p in tracked.stdout.split("\n") if p]
+    layer, gen = {}, {}
+    for n, line in data_lines(a.layers):
+        parts = line.split("\t")
+        if len(parts) != 2 or parts[1] not in RANK:
+            bad(f"{a.layers}:{n}: want PATH<TAB>LAYER with a known layer" +
+                (f", unknown layer {parts[1]}" if len(parts) == 2 else ""))
+            continue
+        if parts[0].startswith("gen:"):
+            if parts[0] not in GENERATED:
+                bad(f"{a.layers}:{n}: {parts[0]} is not one of {', '.join(GENERATED)}")
+                continue
+            gen[parts[0]] = parts[1]
+        elif parts[0] not in files:
+            bad(f"{a.layers}:{n}: {parts[0]}: not a tracked file of {', '.join(FOLDERS)}")
+            continue
+        layer[parts[0]] = parts[1]
+    for g in GENERATED:
+        if g not in gen:
+            bad(f"{a.layers}: no line {g}")
+    for p in files:
+        if p not in layer:
+            bad(f"{p}: not in {a.layers}")
+
+    exceptions = {}
+    for n, line in data_lines(a.exceptions):
+        parts = line.split("\t")
+        if len(parts) != 5 or parts[0] not in RULES or parts[3] not in PLANS or not parts[4].strip() or not parts[2]:
+            bad(f"{a.exceptions}:{n}: want RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON, a rule of {', '.join(RULES)}"
+                f" and a plan of {', '.join(PLANS)}")
+            continue
+        exceptions[tuple(parts[:3])] = 0
+
+    sources = [p for p in files if p.endswith((".c", ".h", ".def")) and p in layer]
+    text = {}
+    for p in sources:
+        with open(p, encoding="utf-8", errors="replace") as f:
+            text[p] = TOKEN.sub(blank, f.read())
+
+    owner = {}
+    for p in sources:
+        if p.endswith(".c"):
+            plain = DIRECTIVE.sub("", text[p])
+            for m in EXTERNAL_FUNCTION.finditer(plain):
+                owner.setdefault(m.group(1), p)
+            for m in EXTERNAL_DATA.finditer(plain):
+                owner.setdefault(m.group(1), p)
+    for g, (_, names) in GENERATED.items():
+        for name in names:
+            owner.setdefault(name, g)
+    owner.pop("main", None)
+    by_include = {os.path.basename(p): p for p in sources if not p.endswith(".c")}
+    by_include.update({f: g for g, (f, _) in GENERATED.items()})
+    names = re.compile(r"\b(" + "|".join(sorted(map(re.escape, owner), key=len, reverse=True)) + r")\b") if owner else None
+
+    codes, diag_layer, code_layer = {}, {}, {}
+    if os.path.exists(a.diag_codes):
+        for _, line in data_lines(a.diag_codes):
+            m = re.match(r"^\s*OZNI_DIAG\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]{3})\s*,\s*(\w+)", line)
+            if m:
+                codes[(m.group(2), m.group(3))] = m.group(1)
+    if os.path.exists(a.diag_layers):
+        for _, line in data_lines(a.diag_layers):
+            m = re.match(r"^\s*OZNI_DIAG_LAYER\(\s*([A-Z]{3})\s*,\s*([A-Z]+)\s*\)", line)
+            if m:
+                diag_layer[m.group(1)] = m.group(2).lower()
+            m = re.match(r"^\s*OZNI_DIAG_CODE_LAYER\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]+)\s*\)", line)
+            if m:
+                code_layer[m.group(1)] = m.group(2).lower()
+
+    findings, edges = [], 0
+    seen_requests = set()
+
+    def hit(rule, p, name, what):
+        key = (rule, p, name)
+        if key in exceptions:
+            exceptions[key] += 1
+        elif key not in [f[:3] for f in findings]:
+            findings.append((rule, p, name, what))
+
+    for p in sources:
+        here = RANK[layer[p]]
+        t = text[p]
+        for m in INCLUDE.finditer(t):
+            target = by_include.get(os.path.basename(m.group(1)))
+            if target is None:
+                continue
+            edges += 1
+            there = layer.get(target) or gen.get(target)
+            if RANK[there] > here:
+                hit("dir", p, os.path.basename(m.group(1)), f"includes {m.group(1)} ({there})")
+        uses = use_text(p, t)
+        for m in names.finditer(uses) if names else ():
+            target = owner[m.group(1)]
+            if target == p:
+                continue
+            edges += 1
+            there = layer.get(target) or gen.get(target)
+            if RANK[there] > here:
+                hit("dir", p, m.group(1), f"uses {m.group(1)} of {target} ({there})")
+        plain = DIRECTIVE.sub(lambda m: m.group(0) if re.match(r"\s*#\s*define", m.group(0)) else "", t)
+        for name, pattern in REQUESTS.items():
+            if pattern.search(plain):
+                seen_requests.add(name)
+        if layer[p] == "output":
+            for m in DIAG.finditer(uses):
+                hit("diag", p, m.group(0), f"names the diagnostic {m.group(0)}")
+        if layer[p] == "analysis":
+            for m in DIAG.finditer(uses):
+                code = codes.get((m.group(1), m.group(2)))
+                if code_layer.get(code, diag_layer.get(m.group(1))) != "analysis":
+                    hit("est", p, m.group(0), f"emits {m.group(0)}, which is not a diagnostic of the analysis layer")
+        if layer[p] == "check":
+            for s, e, fn in functions(plain):
+                for name, pattern in REQUESTS.items():
+                    if pattern.search(plain, s, e):
+                        hit("ask", p, fn, f"{fn} reads the output request {name}")
+
+    if sources:
+        for name in REQUESTS:
+            if name not in seen_requests:
+                bad(f"ask: {name} is found nowhere in the sources; the list of output requests is out of date")
+    stale = [k for k, v in exceptions.items() if v == 0]
+    for rule, p, name, what in findings:
+        print(f"{rule}\t{p}\t{name}\t{what}")
+    for k in stale:
+        print(f"stale exception: {chr(9).join(k)}")
+    used = sum(1 for v in exceptions.values() if v)
+    count = len([p for p in layer if not p.startswith("gen:")])
+    print(f"layers: {count} files, {edges} edges, {len(findings)} findings, {used} excepted, {len(stale)} stale, "
+          f"{malformed} malformed")
+    return 0 if sources and edges and not (findings or stale or malformed) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

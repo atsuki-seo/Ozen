@@ -67,3 +67,4 @@ scripts/check-schedule-age.sh scripts/test-check-schedule-age.sh
 scripts/compare-outputs.py scripts/test-compare-outputs.sh
 scripts/build-plain.sh scripts/test-compare-outputs.sh
 scripts/check-estimates-separate.py scripts/test-check-estimates-separate.sh
+scripts/check-layers.py scripts/test-check-layers.sh

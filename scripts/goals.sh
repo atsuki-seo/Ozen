@@ -366,6 +366,11 @@ goal_G_CORE_LANG_ITEMS() {
   want_eq "allow lines without a reason" 0 "$(grep -vcE '^[A-Za-z]+ +# .+' scripts/lang-items-allow.txt 2>/dev/null)"
 }
 
+goal_G_CORE_LAYERS() {
+  want_re "layers" '^layers: [1-9][0-9]* files, [1-9][0-9]* edges, 0 findings, [0-9]+ excepted, 0 stale, 0 malformed$' \
+    "$(python3 -B scripts/check-layers.py 2>&1 | tail -n 1)"
+}
+
 goal_G_CORE_ESTIMATES_SEPARATE() {
   want_re "model words in core/src and cli/src" '^separate: [1-9][0-9]* files, [0-9]+ lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed$' \
     "$(python3 -B scripts/check-estimates-separate.py scripts/estimates-separate-exceptions.txt 2>&1 | tail -n 1)"

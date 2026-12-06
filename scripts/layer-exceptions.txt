@@ -1,0 +1,43 @@
+# RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON: a finding of scripts/check-layers.py that is allowed until the plan
+# PLAN (B, C1 or C2) removes it. RULE is dir, diag, ask or est; NAME is the name used, the file included, the
+# function that reads an output request, or the diagnostic.
+dir	core/src/defcheck.c	ozni_decl_word	B	the table of declaration words is used by the checks; move it beside ozni_node_kind_name (parse.c)
+dir	core/src/levels.c	estimate.h	B	the estimate stage runs after the check; the layer of each code comes from a table
+dir	core/src/levels.c	ozni_estimates_code	B	Q24: which layer gives a code is a table, not a call into estimate.c
+dir	core/src/parse.c	ozni_default_limits	B	the default limits are read by parse and resolve; move them to ctx.c (base)
+dir	core/src/resolve.c	ozni_decl_word	B	the table of declaration words is used by the checks; move it beside ozni_node_kind_name (parse.c)
+dir	core/src/resolve.c	ozni_default_limits	B	the default limits are read by parse and resolve; move them to ctx.c (base)
+dir	core/src/sema.c	estimate.h	B	the estimate stage runs after the check; the layer of each code comes from a table
+dir	core/src/sema.c	sched.h	B	the schedule part of sema.c moves to its own file
+dir	core/src/sema.c	ozni_estimate_order	B	the check only queues the request; the estimate stage judges and reports
+dir	core/src/sema.c	ozni_estimates_note	B	the check only queues the request; the estimate stage judges and reports
+dir	core/src/sema.c	ozni_estimate_until	B	the check only queues the request; the estimate stage judges and reports
+dir	core/src/sema.c	ozni_estimate_used	B	the check only queues the request; the estimate stage judges and reports
+dir	core/src/sema.c	ozni_decl_word	B	the table of declaration words is used by the checks; move it beside ozni_node_kind_name (parse.c)
+dir	core/src/sema.c	ozni_estimate_flow	B	the check only queues the request; the estimate stage judges and reports
+dir	core/src/sema.c	ozni_schedule	B	the schedule part of sema.c moves to its own file
+ask	core/src/sema.c	printing	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	record_step	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	ir_source	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	ir_simple	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	combine	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	ir_record_call	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	put_requirements	B	put_requirements is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	eval_split	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	eval_ingredients	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	use_within	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	put_serve_header	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	eval_serve	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	wrap_plate	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	wrap_entry	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	eval_assemble	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	eval_buy	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	eval_choose	C2	Q26: the check builds the IR or writes text only when an output asks
+ask	core/src/sema.c	ir_dump	B	ir_dump is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	schedule_json	B	schedule_json is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	steps_json	B	steps_json is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	schedule_steps	B	schedule_steps is the schedule, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	record_dump	B	record_dump is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	record_json	B	record_json is an output, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	eval_dish	B	eval_dish is the driver, not a check; it leaves sema.c in the split
+ask	core/src/sema.c	ozni_sema_run	B	ozni_sema_run is the driver, not a check; it leaves sema.c in the split
