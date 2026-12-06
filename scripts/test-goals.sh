@@ -651,6 +651,7 @@ rm -rf "$stubs"
 separate() {
   local r=$1
   mkdir -p "$r/core/src" "$r/cli/src" "$r/stdlib" "$r/scripts"
+  cp "$here/check-estimates-separate.py" "$r/scripts/"
   printf 'int x;\n' > "$r/core/src/sema.c"
   printf 'static void heating(void);\nint hardness;\n' > "$r/core/src/estimate.c"
   printf 'int y;\n  heating(k, c);\n' > "$r/core/src/defcheck.c"
@@ -666,7 +667,7 @@ env_expect separate-pass "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-S
 r=$(new_repo); separate "$r"; printf 'int nominalCutSize;\n' >> "$r/cli/src/main.c"
 env_expect separate-cli-match "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
-r=$(new_repo); separate "$r"; printf 'core/src/parse.c\theating\tC\tgone\n' >> "$r/scripts/estimates-separate-exceptions.txt"
+r=$(new_repo); separate "$r"; printf 'core/src/parse.c\theating\tC1\tgone\n' >> "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-stale "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
 r=$(new_repo); separate "$r"; printf '  heating(k, c);\n' >> "$r/core/src/defcheck.c"
