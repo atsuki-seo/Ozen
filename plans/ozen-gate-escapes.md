@@ -537,3 +537,11 @@ Each task commits the self-test cases of its checker before the checker (D247), 
 - Mutation check: sh/test-goals.sh — S1621, print another text: `want-none-pass` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1622, treat an empty or non-numeric count as examined: `want-none-examined-empty` and `want-none-examined-text` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1623, compare `FOUND` with `EXAMINED`: `want-none-found` failed. Restored: pass
+- P1-3 (2026-12-06): the cases of S1625-S1631 committed in `3e3d2c0` and failing there (`test-check-gates: 92 cases, 9 failed`), with one line of `scripts/plan-deps-exceptions.txt` for the ended plan `plans/q.md` of the fixture, before `scripts/check-gates.py` (`af78aa6d`). With it: `92 cases, 0 failed`; `lists: 95 goals, 0 findings` with the nine `G-GE-*` lines of `scripts/plan-goals.txt`; E4 tried on a worktree of `HEAD` (`G-CORE-NOINT128` moved under `plans/ozen-roadmap.md`) gives `G-CORE-NOINT128: plan plans/ozen-roadmap.md is not in progress`. The pre-commit hook refused the first version of the checker: its pattern of a plan item held the path of the plans folder, which `G-REPO-NO-PLAN-DEPS` found; the pattern is now built from `PLAN_PATH`.
+- Mutation check: sh/test-check-gates.sh — S1625, require another sentence: `plan-in-progress` (and the baseline) failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1626, accept any tracked plan file: `escape-e4` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1627, skip the prefix test: `plan-wrong-prefix` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1628, take the first of several prefixes: `plan-two-prefixes` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1629, allow any prefix: `escape-e4-standing-prefix` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1630, drop the test of the sentence when a plan is in progress: `ended-and-in-progress` failed; when none is: `none-and-not-ended` failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1631, pass when the overview is missing: `no-overview` failed. Restored: pass
