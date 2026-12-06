@@ -493,6 +493,7 @@ goal_G_DOCS_EXAMPLES() {
 }
 
 goal_G_DOCS_REFERENCE() {
+  local fields
   want_re "refgen" '^refgen: 3 files, 0 differ$' "$(python3 -B tools/refgen/refgen.py --check 2>&1 | tail -n 1)"
   want_eq "std entries" "$($OZ debug definitions 2>/dev/null | python3 -c 'import json,sys; print(sum(1 for d in json.load(sys.stdin)["definitions"] if d["kind"] == "action" and d["module"].startswith("std.") and not d["local"]))')" \
     "$(grep -c '^## `' reference/std.md)"
@@ -500,8 +501,9 @@ goal_G_DOCS_REFERENCE() {
   want_eq "diagnostic entries" "$(grep -c '^OZNI_DIAG(' core/src/diag_codes.def)" "$(grep -c '^## [A-Z]\{3\}[0-9]\{3\} ' reference/diagnostics.md)"
   want_eq "guide size" ok "$([ "$(wc -c < reference/ai-guide.md)" -le 65536 ] 2>/dev/null && echo ok)"
   want_ge1 "fields printed" "$($OZ debug fields 2>/dev/null | wc -l)"
-  want_eq "fields missing in the reference" 0 \
-    "$($OZ debug fields 2>/dev/null | awk '{print $2}' | sort -u | while read -r f; do grep -qF -- "\`$f\`" reference/language.md || echo "$f"; done | wc -l)"
+  fields=$($OZ debug fields 2>/dev/null | awk '{print $2}' | sort -u)
+  want_none "fields missing in the reference" "$(grep -c . <<< "$fields")" \
+    "$(while read -r f; do grep -qF -- "\`$f\`" reference/language.md || echo "$f"; done <<< "$fields" | wc -l)"
 }
 
 goal_G_DOCS_SITE() {
