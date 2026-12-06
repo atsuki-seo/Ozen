@@ -149,6 +149,47 @@ typedef struct ozni_sched {
   uint64_t max_steps;
 } ozni_sched;
 
-[[nodiscard]] bool ozni_schedule(ozni_arena *ar, ozni_sched *s);
+enum {
+  OZNI_PREFER_FEWER_WASHES,
+  OZNI_PREFER_LESS_WAITING,
+  OZNI_PREFER_FEWER_TOOLS,
+  OZNI_PREFER_STEADY_PACE,
+  OZNI_PREFER_COUNT
+};
+
+enum { OZNI_SCHED_PLANNED, OZNI_SCHED_OUT_OF_FUEL, OZNI_SCHED_FAILED };
+
+typedef struct ozni_sched_wait {
+  uint32_t producer;
+  uint32_t wave;
+  ozni_rat limit;
+  bool limited;
+  bool warm;
+} ozni_sched_wait;
+
+typedef struct ozni_sched_use {
+  uint32_t task;
+  uint32_t producer;
+  ozni_rat limit;
+} ozni_sched_use;
+
+typedef struct ozni_sched_policy {
+  const ozni_sched_task *tmpl;
+  const uint32_t *plate_wave;
+  const ozni_sched_wait *waits;
+  uint32_t nwaits;
+  const ozni_sched_use *uses;
+  uint32_t nuses;
+  const ozni_rat *gaps;
+  ozni_rat *serves;
+  uint32_t nwaves;
+  bool constrained;
+  uint8_t prefer[OZNI_PREFER_COUNT];
+  uint32_t nprefer;
+  bool *oom;
+} ozni_sched_policy;
+
+ozni_rat ozni_schedule_end(const ozni_sched *s);
+[[nodiscard]] int ozni_schedule_best(ozni_arena *ar, ozni_sched *s, const ozni_sched_policy *pol);
 
 #endif

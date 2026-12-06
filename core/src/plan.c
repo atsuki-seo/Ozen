@@ -82,8 +82,6 @@ static bool std_qty(sema *s, const char *name, ozni_qty *out) {
          ozni_sema_value_qty(s, pf, nd(s, pf, pn)->first, out);
 }
 
-static ozni_rat later_rat(ozni_rat a, ozni_rat b) { return ozni_rat_cmp(a, b) > 0 ? a : b; }
-
 static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
   ozni_sched_unit ui = {.clean_lo = ozni_rat_int(0),
                         .clean_hi = ozni_rat_int(0),
@@ -317,8 +315,7 @@ static ozni_str held_text(sema *s, ozni_index file, ozni_index holder) {
   return (ozni_str){text + h->span.start, end - h->span.start};
 }
 
-bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer,
-                        ozni_rat *wait) {
+static bool use_producer(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   if (lim->irn <= s->ir_base || lim->irn - 1 - s->ir_base >= total) {
     return false;
@@ -331,10 +328,60 @@ bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim,
   for (uint32_t j = 0; j < node->ninputs; j++) {
     if (((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node == lim->irn) {
       *producer = r;
-      return ozni_rat_sub(o->plan.tasks[i].start, o->plan.tasks[r].end_hi, wait) == OZNI_OK;
+      return true;
     }
   }
   return false;
+}
+
+bool ozni_sema_use_wait(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer,
+                        ozni_rat *wait) {
+  return use_producer(s, o, lim, i, producer) &&
+         ozni_rat_sub(o->plan.tasks[i].start, o->plan.tasks[*producer].end_hi, wait) == OZNI_OK;
+}
+
+static uint32_t use_pairs(const sema *s, const sched_out *o, ozni_sched_use *out) {
+  uint32_t n = 0;
+  for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {
+    const use_limit *lim = ozni_table_get(s->use_limits, k);
+    for (uint32_t i = 0; i < o->plan.ntasks; i++) {
+      uint32_t r;
+      if (use_producer(s, o, lim, i, &r)) {
+        if (out != nullptr) {
+          out[n] = (ozni_sched_use){i, r, lim->limit};
+        }
+        n++;
+      }
+    }
+  }
+  return n;
+}
+
+static uint32_t plate_waits(const sema *s, const sched_out *o, uint32_t nwaves, uint32_t *plate_wave,
+                            ozni_sched_wait *out) {
+  uint32_t n = 0;
+  for (uint32_t i = 0; i < o->plan.ntasks; i++) {
+    const ozni_ir_node *node = task_node(s, o, i);
+    if (plate_wave != nullptr) {
+      plate_wave[i] = node->kind == OZNI_IR_PLATE ? node->wave : 0;
+    }
+    const plate_info *pi =
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
+    if (pi == nullptr || node->wave == 0 || node->wave > nwaves) {
+      continue;
+    }
+    bool limited =
+        pi->timing == TIMING_WITHIN || (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0);
+    for (uint32_t j = 0; (limited || pi->timing == TIMING_WARM) && j < node->ninputs; j++) {
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
+      uint32_t r = src > s->ir_base ? o->task_of[src - 1 - s->ir_base] : UINT32_MAX;
+      if (r != UINT32_MAX && out != nullptr) {
+        out[n] = (ozni_sched_wait){r, node->wave, pi->limit, limited, pi->timing == TIMING_WARM};
+      }
+      n += r != UINT32_MAX ? 1 : 0;
+    }
+  }
+  return n;
 }
 
 static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
@@ -474,200 +521,10 @@ static void schedule_checks(sema *s, const sched_out *o) {
   }
 }
 
-enum { PREFER_FEWER_WASHES, PREFER_LESS_WAITING, PREFER_FEWER_TOOLS, PREFER_STEADY_PACE, PREFER_COUNT };
-
-static_assert((int)OZNI_LANG_N_Preference == PREFER_COUNT && PREFER_FEWER_WASHES == 0 &&
-              LANG_INDEX(Preference, fewerWashes, lessWaiting) == PREFER_LESS_WAITING &&
-              LANG_INDEX(Preference, fewerWashes, fewerTools) == PREFER_FEWER_TOOLS &&
-              LANG_INDEX(Preference, fewerWashes, steadyPace) == PREFER_STEADY_PACE);
-
-typedef struct sched_score {
-  bool feasible;
-  ozni_rat total;
-  ozni_rat metric[PREFER_COUNT];
-  uint8_t order[PREFER_COUNT];
-  uint32_t norder;
-} sched_score;
-
-static ozni_rat sched_total(const ozni_sched *p) {
-  ozni_rat end = ozni_rat_int(0);
-  for (uint32_t i = 0; i < p->ntasks; i++) {
-    end = later_rat(end, p->tasks[i].end_hi);
-  }
-  for (uint32_t k = 0; k < p->nextras; k++) {
-    end = later_rat(end, p->extras[k].end_hi);
-  }
-  return end;
-}
-
-static ozni_rat sched_start(const ozni_sched *p) {
-  ozni_rat start = p->ntasks > 0 ? p->tasks[0].start : ozni_rat_int(0);
-  for (uint32_t i = 0; i < p->ntasks; i++) {
-    start = ozni_rat_cmp(p->tasks[i].start, start) < 0 ? p->tasks[i].start : start;
-  }
-  for (uint32_t k = 0; k < p->nextras; k++) {
-    start = ozni_rat_cmp(p->extras[k].start, start) < 0 ? p->extras[k].start : start;
-  }
-  return start;
-}
-
-static ozni_rat busy_overlap(sema *s, const ozni_sched *p, uint32_t cook, bool waiting) {
-  uint32_t n = p->ntasks + p->nextras;
-  ozni_rat *pts = ozni_arena_alloc(s->c->arena, (2 * n + 1) * sizeof *pts);
-  ozni_rat sum = ozni_rat_int(0);
-  if (pts == nullptr) {
-    s->c->oom = true;
-    return sum;
-  }
-  uint32_t np = 0;
-  for (uint32_t i = 0; i < n; i++) {
-    bool task = i < p->ntasks;
-    uint32_t c = task ? p->tasks[i].cook : p->extras[i - p->ntasks].cook;
-    if (waiting && c != cook) {
-      continue;
-    }
-    pts[np++] = task ? p->tasks[i].start : p->extras[i - p->ntasks].start;
-    pts[np++] = task ? p->tasks[i].end_hi : p->extras[i - p->ntasks].end_hi;
-  }
-  for (uint32_t i = 1; i < np; i++) {
-    for (uint32_t j = i; j > 0 && ozni_rat_cmp(pts[j - 1], pts[j]) > 0; j--) {
-      ozni_rat x = pts[j - 1];
-      pts[j - 1] = pts[j];
-      pts[j] = x;
-    }
-  }
-  for (uint32_t k = 0; k + 1 < np; k++) {
-    ozni_rat mid, len;
-    if (ozni_rat_add(pts[k], pts[k + 1], &mid) != OZNI_OK || ozni_rat_cmp(pts[k], pts[k + 1]) == 0) {
-      continue;
-    }
-    uint32_t active = 0;
-    for (uint32_t i = 0; i < n; i++) {
-      bool task = i < p->ntasks;
-      uint32_t c = task ? p->tasks[i].cook : p->extras[i - p->ntasks].cook;
-      ozni_rat a = task ? p->tasks[i].start : p->extras[i - p->ntasks].start;
-      ozni_rat b = task ? p->tasks[i].end_hi : p->extras[i - p->ntasks].end_hi;
-      ozni_rat a2, b2;
-      if ((waiting && c != cook) || ozni_rat_add(a, a, &a2) != OZNI_OK || ozni_rat_add(b, b, &b2) != OZNI_OK) {
-        continue;
-      }
-      active += ozni_rat_cmp(a2, mid) < 0 && ozni_rat_cmp(mid, b2) < 0 ? 1 : 0;
-    }
-    if ((waiting ? active == 0 : active >= 2) && ozni_rat_sub(pts[k + 1], pts[k], &len) == OZNI_OK &&
-        ozni_rat_add(sum, len, &len) == OZNI_OK) {
-      sum = len;
-    }
-  }
-  return sum;
-}
-
-static sched_score score_schedule(sema *s, const sched_out *o, const ozni_table *units, const ozni_rat *serves,
-                                  uint32_t nwaves, bool enforce) {
-  const ozni_sched *p = &o->plan;
-  sched_score sc = {.feasible = true, .total = sched_total(p)};
-  if (p->backward) {
-    ozni_rat start = sched_start(p);
-    if (ozni_rat_sub(ozni_rat_int(0), start, &sc.total) != OZNI_OK) {
-      sc.total = ozni_rat_int(0);
-    }
-  }
-  for (uint32_t i = 0; i < p->ntasks; i++) {
-    const ozni_ir_node *node = task_node(s, o, i);
-    const plate_info *pi =
-        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
-    bool limited = pi != nullptr && (pi->timing == TIMING_WITHIN ||
-                                     (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0));
-    for (uint32_t j = 0; limited && node->wave >= 1 && node->wave <= nwaves && j < node->ninputs; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? o->task_of[src - 1 - s->ir_base] : UINT32_MAX;
-      ozni_rat wait;
-      if (r != UINT32_MAX && ozni_rat_sub(serves[node->wave - 1], p->tasks[r].end_hi, &wait) == OZNI_OK &&
-          ozni_rat_cmp(wait, pi->limit) > 0) {
-        sc.feasible = false;
-      }
-    }
-  }
-  for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {
-    const use_limit *lim = ozni_table_get(s->use_limits, k);
-    for (uint32_t i = 0; i < p->ntasks; i++) {
-      uint32_t r;
-      ozni_rat wait;
-      if (ozni_sema_use_wait(s, o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0) {
-        sc.feasible = false;
-      }
-    }
-  }
-  (void)enforce;
-  ozni_index pf = s->ofile;
-  ozni_index prefer = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
-  for (ozni_index v = prefer != 0 && nd(s, pf, prefer)->kind == OZNI_N_List ? nd(s, pf, prefer)->first : 0;
-       v != 0 && sc.norder < PREFER_COUNT; v = nd(s, pf, v)->next) {
-    for (uint8_t k = 0; k < PREFER_COUNT; k++) {
-      if (str_is(S(s, nd(s, pf, v)->text), LANG_NTH(Preference, fewerWashes, k))) {
-        sc.order[sc.norder++] = k;
-      }
-    }
-  }
-  uint32_t washes = 0, tools = 0;
-  for (uint32_t k = 0; k < p->nextras; k++) {
-    washes += p->extras[k].task != UINT32_MAX && p->extras[k].kind != OZNI_EXTRA_WIPE &&
-                      p->extras[k].kind != OZNI_EXTRA_PREHEAT
-                  ? 1
-                  : 0;
-  }
-  sc.metric[PREFER_FEWER_WASHES] = ozni_rat_int(washes);
-  ozni_rat idle = ozni_rat_int(0);
-  for (uint32_t c = 1; c <= p->cooks; c++) {
-    bool any = false;
-    ozni_rat first = ozni_rat_int(0), last = ozni_rat_int(0);
-    for (uint32_t i = 0; i < p->ntasks + p->nextras; i++) {
-      bool task = i < p->ntasks;
-      if ((task ? p->tasks[i].cook : p->extras[i - p->ntasks].cook) != c) {
-        continue;
-      }
-      ozni_rat a = task ? p->tasks[i].start : p->extras[i - p->ntasks].start;
-      ozni_rat b = task ? p->tasks[i].end_hi : p->extras[i - p->ntasks].end_hi;
-      first = !any || ozni_rat_cmp(a, first) < 0 ? a : first;
-      last = !any || ozni_rat_cmp(b, last) > 0 ? b : last;
-      any = true;
-    }
-    ozni_rat gap = busy_overlap(s, p, c, true), sum;
-    if (any && ozni_rat_cmp(first, last) < 0 && ozni_rat_add(idle, gap, &sum) == OZNI_OK) {
-      idle = sum;
-    }
-  }
-  sc.metric[PREFER_LESS_WAITING] = idle;
-  for (ozni_index u = 0; u < ozni_table_count(units); u++) {
-    bool used = false;
-    for (uint32_t i = 0; i < p->ntasks && !used && p->unit_info != nullptr; i++) {
-      const ozni_sched_alt *alt = &p->alts[p->tasks[i].first_alt + p->tasks[i].chosen];
-      for (uint32_t g = 0; g < alt->ngroups; g++) {
-        used = used || p->groups[alt->first_group + g].pick == u;
-      }
-    }
-    tools += used && p->unit_info[u].category == OZNI_UNIT_TOOL ? 1 : 0;
-  }
-  sc.metric[PREFER_FEWER_TOOLS] = ozni_rat_int(tools);
-  sc.metric[PREFER_STEADY_PACE] = busy_overlap(s, p, 0, false);
-  return sc;
-}
-
-static bool better_score(const sched_score *a, const sched_score *b) {
-  if (a->feasible != b->feasible) {
-    return a->feasible;
-  }
-  int r = ozni_rat_cmp(a->total, b->total);
-  if (r != 0) {
-    return r < 0;
-  }
-  for (uint32_t k = 0; k < a->norder; k++) {
-    int m = ozni_rat_cmp(a->metric[a->order[k]], b->metric[a->order[k]]);
-    if (m != 0) {
-      return m < 0;
-    }
-  }
-  return false;
-}
+static_assert((int)OZNI_LANG_N_Preference == OZNI_PREFER_COUNT && OZNI_PREFER_FEWER_WASHES == 0 &&
+              LANG_INDEX(Preference, fewerWashes, lessWaiting) == OZNI_PREFER_LESS_WAITING &&
+              LANG_INDEX(Preference, fewerWashes, fewerTools) == OZNI_PREFER_FEWER_TOOLS &&
+              LANG_INDEX(Preference, fewerWashes, steadyPace) == OZNI_PREFER_STEADY_PACE);
 
 static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
   for (ozni_index k = 0; req->heated && req->level == 0 && k < ozni_table_count(s->kentries); k++) {
@@ -1041,9 +898,9 @@ static bool schedule_steps(sema *s, sched_out *out) {
                  .last_number = last_number};
   o.merged = merged;
   o.task_of = task_of;
-  ozni_rat *gaps = o.gaps, *serves = o.serves, fresh[64], blocks[128];
+  ozni_rat *gaps = o.gaps, *serves = o.serves;
   ozni_index *wave_names = o.wave_names;
-  uint32_t nwaves = 0, nblocks = 0;
+  uint32_t nwaves = 0;
   for (uint32_t w = 0; w < 64; w++) {
     gaps[w] = serves[w] = ozni_rat_int(0);
     wave_names[w] = 0;
@@ -1089,200 +946,41 @@ static bool schedule_steps(sema *s, sched_out *out) {
     const plate_info *pi = ozni_table_get(s->plate_infos, k);
     constrained = constrained || (pi->irn > s->ir_base && pi->timing != TIMING_NONE);
   }
-  ozni_rat *rank = ozni_arena_alloc(s->c->arena, (ntasks + 1) * sizeof *rank);
-  ozni_rat *prev_rank = ozni_arena_alloc(s->c->arena, (ntasks + 1) * sizeof *prev_rank);
-  if (rank == nullptr || prev_rank == nullptr) {
+  uint32_t nwait = plate_waits(s, &o, nwaves, nullptr, nullptr), nuse = use_pairs(s, &o, nullptr);
+  uint32_t *plate_wave = ozni_arena_alloc(s->c->arena, (ntasks + 1) * sizeof *plate_wave);
+  ozni_sched_wait *waits = ozni_arena_alloc(s->c->arena, (nwait + 1) * sizeof *waits);
+  ozni_sched_use *uses = ozni_arena_alloc(s->c->arena, (nuse + 1) * sizeof *uses);
+  if (plate_wave == nullptr || waits == nullptr || uses == nullptr) {
     s->c->oom = true;
     return false;
   }
-  sched_score best_score = {0};
-  uint32_t best = 0;
-  for (uint32_t attempt = 0; attempt <= 6; attempt++) {
-    uint32_t pick = attempt == 6 ? best : attempt;
-    bool enforce = pick != 5;
-    o.plan.tie_reverse = pick == 1 || pick == 3;
-    o.plan.reuse_units = pick == 2 || pick == 3;
-    o.plan.rank = nullptr;
-    if (pick == 4 && (nwaves > 1 || constrained || o.plan.backward)) {
-      continue;
-    }
-    for (uint32_t i = 0; i < ntasks; i++) {
-      tasks[i] = tmpl[i];
-    }
-    nblocks = 0;
-    bool known = false;
-    bool rank_valid = false, prev_valid = false, reverting = false;
-    ozni_rat prev_total = ozni_rat_int(0);
-    for (uint32_t round = 0;; round++) {
-      o.plan.rank = rank_valid ? rank : nullptr;
-      for (uint32_t i = 0; i < ntasks; i++) {
-        tasks[i] = tmpl[i];
-      }
-      known = false;
-      nblocks = 0;
-    for (uint32_t iter = 0; iter < 8; iter++) {
-      for (uint32_t i = 0; i < ntasks; i++) {
-        ozni_sched_task keep = tasks[i];
-        tasks[i] = tmpl[i];
-        tasks[i].release = keep.release;
-        tasks[i].has_release = keep.has_release;
-        tasks[i].hold_until = keep.hold_until;
-        tasks[i].has_hold = keep.has_hold;
-      }
-      o.plan.blocks = blocks;
-      o.plan.nblocks = nblocks;
-      o.plan.serves_known = known && nwaves > 0;
-      o.plan.first_serve = serves[0];
-      o.plan.last_serve = nwaves > 0 ? serves[nwaves - 1] : ozni_rat_int(0);
-      if (!ozni_schedule(s->c->arena, &o.plan)) {
-        sched_fuel_diag(s);
-        return false;
-      }
-      bool changed = !known;
-      for (uint32_t w = 1; w <= nwaves; w++) {
-        bool any = false;
-        ozni_rat at = ozni_rat_int(0), after;
-        for (uint32_t i = 0; i < ntasks; i++) {
-          const ozni_ir_node *node = task_node(s, &o, i);
-          if (node->kind == OZNI_IR_PLATE && node->wave == w) {
-            at = any ? later_rat(at, tasks[i].end_hi) : tasks[i].end_hi;
-            any = true;
-          }
-        }
-        if (w > 1 && ozni_rat_add(fresh[w - 2], gaps[w - 1], &after) == OZNI_OK) {
-          at = any ? later_rat(at, after) : after;
-        }
-        if (o.plan.backward && w == nwaves) {
-          at = o.plan.serve_at;
-        }
-        fresh[w - 1] = at;
-      }
-      if (nwaves > 0 && o.plan.cleanup == OZNI_CLEANUP_BEFORE_MEAL) {
-        for (uint32_t e = 0; e < o.plan.nextras; e++) {
-          if (o.plan.extras[e].task == UINT32_MAX) {
-            fresh[nwaves - 1] = later_rat(fresh[nwaves - 1], o.plan.extras[e].end_hi);
-          }
-        }
-      }
-      for (uint32_t w = 0; w < nwaves; w++) {
-        changed = changed || ozni_rat_cmp(fresh[w], serves[w]) != 0;
-        serves[w] = fresh[w];
-      }
-      known = true;
-      uint32_t nb = 0;
-      for (uint32_t w = 0; !o.plan.backward && w + 1 < nwaves && nb < 64; w++) {
-        ozni_rat end;
-        if (ozni_rat_cmp(gaps[w + 1], ozni_rat_int(0)) > 0 && ozni_rat_add(serves[w], gaps[w + 1], &end) == OZNI_OK) {
-          changed = changed || nb >= nblocks || ozni_rat_cmp(blocks[2 * nb], serves[w]) != 0 ||
-                    ozni_rat_cmp(blocks[2 * nb + 1], end) != 0;
-          blocks[2 * nb] = serves[w];
-          blocks[2 * nb + 1] = end;
-          nb++;
-        }
-      }
-      changed = changed || nb != nblocks;
-      nblocks = nb;
-      for (uint32_t i = 0; i < ntasks; i++) {
-        const ozni_ir_node *node = task_node(s, &o, i);
-        const plate_info *pi =
-            node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
-        if (pi == nullptr || node->wave == 0 || node->wave > nwaves) {
-          continue;
-        }
-        ozni_rat at = serves[node->wave - 1];
-        for (uint32_t j = 0; j < node->ninputs; j++) {
-          ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-          uint32_t r = src > s->ir_base ? task_of[src - 1 - s->ir_base] : UINT32_MAX;
-          if (r == UINT32_MAX) {
-            continue;
-          }
-          ozni_rat wait, excess, rel;
-          bool limited = pi->timing == TIMING_WITHIN ||
-                         (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0);
-          if (enforce && limited && ozni_rat_sub(at, tasks[r].end_hi, &wait) == OZNI_OK && ozni_rat_cmp(wait, pi->limit) > 0 &&
-              ozni_rat_sub(wait, pi->limit, &excess) == OZNI_OK &&
-              ozni_rat_add(tasks[r].start, excess, &rel) == OZNI_OK &&
-              (!tasks[r].has_release || ozni_rat_cmp(rel, tasks[r].release) > 0)) {
-            tasks[r].release = rel;
-            tasks[r].has_release = true;
-            changed = true;
-          }
-          if (pi->timing == TIMING_WARM && (!tasks[r].has_hold || ozni_rat_cmp(tasks[r].hold_until, at) != 0)) {
-            tasks[r].hold_until = at;
-            tasks[r].has_hold = true;
-            changed = true;
-          }
-        }
-      }
-      for (ozni_index k = 0; enforce && k < ozni_table_count(s->use_limits); k++) {
-        const use_limit *lim = ozni_table_get(s->use_limits, k);
-        for (uint32_t i = 0; i < ntasks; i++) {
-          uint32_t r;
-          ozni_rat wait, excess, rel;
-          if (ozni_sema_use_wait(s, &o, lim, i, &r, &wait) && ozni_rat_cmp(wait, lim->limit) > 0 &&
-              ozni_rat_sub(wait, lim->limit, &excess) == OZNI_OK &&
-              ozni_rat_add(tasks[r].start, excess, &rel) == OZNI_OK &&
-              (!tasks[r].has_release || ozni_rat_cmp(rel, tasks[r].release) > 0)) {
-            tasks[r].release = rel;
-            tasks[r].has_release = true;
-            changed = true;
-          }
-        }
-      }
-      if (!changed) {
-        break;
+  ozni_sched_policy pol = {.tmpl = tmpl,
+                           .plate_wave = plate_wave,
+                           .waits = waits,
+                           .nwaits = plate_waits(s, &o, nwaves, plate_wave, waits),
+                           .uses = uses,
+                           .nuses = use_pairs(s, &o, uses),
+                           .gaps = gaps,
+                           .serves = serves,
+                           .nwaves = nwaves,
+                           .constrained = constrained,
+                           .oom = &s->c->oom};
+  ozni_index pf = s->ofile;
+  ozni_index prefer = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
+  for (ozni_index v = prefer != 0 && nd(s, pf, prefer)->kind == OZNI_N_List ? nd(s, pf, prefer)->first : 0;
+       v != 0 && pol.nprefer < OZNI_PREFER_COUNT; v = nd(s, pf, v)->next) {
+    for (uint8_t k = 0; k < OZNI_PREFER_COUNT; k++) {
+      if (str_is(S(s, nd(s, pf, v)->text), LANG_NTH(Preference, fewerWashes, k))) {
+        pol.prefer[pol.nprefer++] = k;
       }
     }
-      if (pick != 4 || reverting) {
-        break;
-      }
-      ozni_rat now_total = sched_total(&o.plan);
-      if (round > 0 && ozni_rat_cmp(now_total, prev_total) >= 0) {
-        rank_valid = prev_valid;
-        for (uint32_t i = 0; i < ntasks; i++) {
-          rank[i] = prev_rank[i];
-        }
-        reverting = true;
-        continue;
-      }
-      if (round == 8) {
-        break;
-      }
-      prev_total = now_total;
-      prev_valid = rank_valid;
-      for (uint32_t i = 0; i < ntasks; i++) {
-        prev_rank[i] = rank[i];
-        rank[i] = tasks[i].end_hi;
-      }
-      o.plan.rank = rank;
-      o.plan.backward = true;
-      o.plan.serve_at = now_total;
-      o.plan.nblocks = 0;
-      for (uint32_t i = 0; i < ntasks; i++) {
-        tasks[i] = tmpl[i];
-      }
-      bool ok = ozni_schedule(s->c->arena, &o.plan);
-      o.plan.backward = false;
-      o.plan.serve_at = ozni_rat_int(0);
-      if (!ok) {
-        sched_fuel_diag(s);
-        return false;
-      }
-      for (uint32_t i = 0; i < ntasks; i++) {
-        if (ozni_rat_sub(now_total, tasks[i].start, &rank[i]) != OZNI_OK) {
-          return false;
-        }
-      }
-      rank_valid = true;
-    }
-    if (attempt == 6) {
-      break;
-    }
-    sched_score sc = score_schedule(s, &o, units, serves, nwaves, enforce);
-    if (attempt == 0 || better_score(&sc, &best_score)) {
-      best_score = sc;
-      best = pick;
-    }
+  }
+  int status = ozni_schedule_best(s->c->arena, &o.plan, &pol);
+  if (status == OZNI_SCHED_OUT_OF_FUEL) {
+    sched_fuel_diag(s);
+  }
+  if (status != OZNI_SCHED_PLANNED) {
+    return false;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {
     const use_limit *lim = ozni_table_get(s->use_limits, k);
@@ -1434,7 +1132,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
     uint32_t start, end;
     name_span(dish, S(s, dish->text), &start, &end);
     ozni_buf b = {.a = s->c->allocator};
-    ozni_sema_put_rat(&b, sched_total(&o.plan));
+    ozni_sema_put_rat(&b, ozni_schedule_end(&o.plan));
     ozni_buf_puts(&b, " s");
     ozni_str arg = {b.p != nullptr ? b.p : "", (uint32_t)b.len};
     if (!b.failed) {
