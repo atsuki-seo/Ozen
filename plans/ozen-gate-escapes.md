@@ -563,7 +563,7 @@ Each task commits the self-test cases of its checker before the checker (D247), 
 - Mutation check: sh/test-check-gates.sh — S1641, count every mention of a path: `path-read-as-data` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1642 and S1647, stop at one level: `three-levels`, `here-relative` and `module-two-levels` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1643, read words inside quotes: `words-quoted`, `words-heredoc`, `words-dollar`, `goals-helper-ok`, `path-read-as-data` (and the baseline) failed. Restored: pass
-- Mutation check: sh/test-check-gates.sh — S1644, accept any command word: `escape-e8`, the nine `words-*` cases that expect a finding and the five Python and JavaScript cases failed. Restored: pass
+- Mutation check: sh/test-check-gates.sh — S1644, accept any command word: `escape-e8`, the seven `words-*` cases that expect a finding and the five Python and JavaScript cases failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1645, read shell sources only: the three `py-*` cases failed; read no JavaScript call: `mjs-spawn-jq` and `mjs-execsync-jq` failed. Restored: pass
 - Mutation check: sh/test-check-gates.sh — S1646, skip the unused test: `base-unused` failed; accept a line without a reason: `base-no-reason` failed; accept a fixed tool: `base-fixed-tool` failed. Restored: pass
 - Mutation check: sh/test-goals.sh — S1648, check the list only in `--lint`: `base-tool-missing-job` failed; pass when the list is missing: `base-tools-missing` failed. Restored: pass
