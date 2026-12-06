@@ -17,6 +17,11 @@ new_repo() {
   cat > "$dir/scripts/goals.sh" <<'EOF'
 #!/usr/bin/env bash
 NOREPLY=someone@example.invalid
+want_re() { :; }
+want_eq() { :; }
+want_ok() { :; }
+need() { :; }
+need_py() { :; }
 goal_G_AA_ONE() {
   want_re "one" '^one: [1-9][0-9]* files, [0-9]+ skipped$' "$(scripts/one.sh)"
 }
@@ -43,6 +48,7 @@ EOF
   printf 'linux G-CORE-BUILD\nlinux G-AA-TWO\n' > "$dir/ci/goals.txt"
   printf 'linux ci.yml push\nfuzz ci.yml schedule\nagents agents.yml push\npublish release.yml tag\n' > "$dir/ci/jobs.txt"
   printf '# GOAL PLAN-FILE\nG-PP-PLAN plans/p.md\n' > "$dir/scripts/plan-goals.txt"
+  printf '# TOOL<TAB>REASON\nwc\tcounts the lines of G-AA-TWO\n' > "$dir/scripts/base-tools.txt"
   printf '# A plan\nx\n' > "$dir/plans/p.md"
   printf '# An old plan\nx\n' > "$dir/plans/q.md"
   mkdir -p "$dir/.rulesync/rules"
@@ -400,6 +406,11 @@ zero_case grep-c-file 0 '^nonempty: [0-9]+ goals, 0 findings$' \
   '  want_eq "paths" 0 "$(grep -cE "paths(-ignore)?:" .github/workflows/agents.yml 2>/dev/null)"'
 
 # need (S1535)
+# Adds base tools to the list of a fixture repository: base REPO TOOL...
+base() { local r=$1; shift; printf '%s\tused by the case\n' "$@" >> "$r/scripts/base-tools.txt"; }
+ONE_RUN="  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\""
+PY_RUN="  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
+
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  need node' ''
 expect node-undeclared "$r" need 1 '^G-AA-TWO: uses node without need'
 
@@ -408,7 +419,7 @@ swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-
   "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
 expect yaml-undeclared "$r" need 1 '^G-AA-ONE: imports yaml without need_py \(scripts/one.py\)'
 
-r=$(new_repo); printf 'import yaml\n' > "$r/scripts/one.py"
+r=$(new_repo); printf 'import yaml\n' > "$r/scripts/one.py"; base "$r" python3
 swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
   "  need_py yaml
   want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
@@ -430,7 +441,7 @@ expect need-exception-stale "$r" need 1 '^scripts/need-exceptions.txt:1: G-AA-ON
 r=$(new_repo); printf 'G-AA-ONE\tnodejs\tnot a tool of the list\n' > "$r/scripts/need-exceptions.txt"
 expect need-exception-unknown-tool "$r" need 1 '^scripts/need-exceptions.txt:1: '
 
-r=$(new_repo)
+r=$(new_repo); base "$r" mktemp
 cat > "$r/scripts/test-one.sh" <<'SH'
 #!/bin/sh
 bin=$(mktemp -d)
@@ -445,13 +456,108 @@ swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-
   "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
 expect python-call-undeclared "$r" need 1 '^G-AA-ONE: uses objdump without need \(scripts/one.py\)'
 
-r=$(new_repo); printf 'TOOLS = ["node", "gh"]\nprint(TOOLS)\n' > "$r/scripts/one.py"
+r=$(new_repo); printf 'TOOLS = ["node", "gh"]\nprint(TOOLS)\n' > "$r/scripts/one.py"; base "$r" python3
 swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
   "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(python3 -B scripts/one.py)\""
 expect python-names-not-calls "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
 
 r=$(new_repo); printf '#!/bin/sh\nchrome=${BROWSER:-google-chrome}\n"$chrome" --version\necho "one: 1 files, 0 skipped"\n' > "$r/scripts/one.sh"
 expect tool-as-default-value "$r" need 1 '^G-AA-ONE: uses google-chrome without need \(scripts/one.sh\)'
+
+# need: calls to any depth and command words (S1641-S1647)
+WORD_JQ='neither a base tool nor a declared tool'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE_RUN" '  want_ok "outer" bash scripts/outer-x.sh'
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/outer-x.sh"
+expect escape-e9 "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/outer-x.sh\)$'
+
+r=$(new_repo); base "$r" grep
+printf '#!/bin/sh\ngrep -c x scripts/data-x.sh\n' > "$r/scripts/one.sh"
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/data-x.sh"
+expect path-read-as-data "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); base "$r" bash
+printf '#!/bin/sh\nbash scripts/two-x.sh\n' > "$r/scripts/one.sh"
+printf '#!/bin/sh\nscripts/three-x.sh --all\n' > "$r/scripts/two-x.sh"
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/three-x.sh"
+expect three-levels "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/three-x.sh\)$'
+
+r=$(new_repo); base "$r" dirname bash; mkdir -p "$r/scripts/sub"
+printf '#!/bin/sh\nhere=$(dirname "$0")\nbash "$here/sub/x.sh"\n' > "$r/scripts/one.sh"
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/sub/x.sh"
+expect here-relative "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/sub/x.sh\)$'
+
+r=$(new_repo); printf '#!/bin/sh\necho "run jq on it" '"'"'jq .'"'"'\n' > "$r/scripts/one.sh"
+expect words-quoted "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); base "$r" cat; printf '#!/bin/sh\ncat <<'"'"'EOF'"'"'\njq .\nEOF\n' > "$r/scripts/one.sh"
+expect words-heredoc "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); printf '#!/bin/sh\nLC_ALL=C jq .\n' > "$r/scripts/one.sh"
+expect words-assignment "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); printf '#!/bin/sh\nif true; then jq .; fi\n' > "$r/scripts/one.sh"
+expect words-after-then "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); base "$r" env; printf '#!/bin/sh\nenv -u HOME LC_ALL=C jq .\n' > "$r/scripts/one.sh"
+expect words-env "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); base "$r" timeout; printf '#!/bin/sh\ntimeout -k 1 5 jq .\n' > "$r/scripts/one.sh"
+expect words-timeout "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); base "$r" xargs; printf '#!/bin/sh\necho x | xargs -n 1 jq .\n' > "$r/scripts/one.sh"
+expect words-xargs "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); base "$r" sh; printf '#!/bin/sh\nsh -c '"'"'jq .'"'"'\n' > "$r/scripts/one.sh"
+expect words-sh-c "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.sh\\)\$"
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE_RUN" '  want_ok "jq" jq . x.json'
+expect words-want-ok "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/goals.sh\\)\$"
+
+r=$(new_repo); printf '#!/bin/sh\ntool=jq\n"$tool" .\n$tool .\n' > "$r/scripts/one.sh"
+expect words-dollar "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE_RUN" '  want_eq "jq" 1 "$(jq length x.json)"'
+expect escape-e8 "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/goals.sh\\)\$"
+
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE_RUN" '  want_eq "helper" 1 "$(count_x)"'
+printf 'count_x() {\n  echo 1\n}\n' >> "$r/scripts/goals.sh"
+expect goals-helper-ok "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+
+py_case() {
+  local name=$1 r
+  r=$(new_repo); base "$r" python3; swap_line "$r/scripts/goals.sh" "$ONE_RUN" "$PY_RUN"
+  printf '%s\n' "$2" > "$r/scripts/one.py"
+  expect "$name" "$r" need 1 "^G-AA-ONE: uses jq, $WORD_JQ \\(scripts/one.py\\)\$"
+}
+py_case py-subprocess-jq 'import subprocess
+subprocess.run(["jq", ".", "x.json"], check=True)'
+py_case py-os-system-jq 'import os
+os.system("jq . x.json")'
+py_case py-shell-true-jq 'import subprocess
+subprocess.run("jq . x.json", shell=True, check=True)'
+
+mjs_case() {
+  local name=$1 r
+  r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "two" 1 "$(node x.mjs | wc -l)"' '  want_eq "two" 1 "$(node scripts/two.mjs | wc -l)"'
+  printf '%s\n' "$2" > "$r/scripts/two.mjs"
+  expect "$name" "$r" need 1 "^G-AA-TWO: uses jq, $WORD_JQ \\(scripts/two.mjs\\)\$"
+}
+mjs_case mjs-spawn-jq 'import { spawnSync } from "node:child_process";
+spawnSync("jq", [".", "x.json"]);'
+mjs_case mjs-execsync-jq 'import { execSync } from "node:child_process";
+execSync("jq . x.json");'
+
+r=$(new_repo); printf '# TOOL<TAB>REASON\nwc\n' > "$r/scripts/base-tools.txt"
+expect base-no-reason "$r" need 1 '^scripts/base-tools.txt:2: want TOOL<TAB>REASON$'
+r=$(new_repo); printf 'node\ta tool of the fixed list\n' >> "$r/scripts/base-tools.txt"
+expect base-fixed-tool "$r" need 1 '^scripts/base-tools.txt:3: node is a tool of the fixed list$'
+r=$(new_repo); printf 'sed\tused by no goal\n' >> "$r/scripts/base-tools.txt"
+expect base-unused "$r" need 1 '^scripts/base-tools.txt:3: no source uses sed$'
+
+r=$(new_repo); base "$r" python3
+printf '#!/bin/sh\npython3 -B scripts/mod-x.py\n' > "$r/scripts/one.sh"
+printf 'import yaml\n' > "$r/scripts/mod-x.py"
+expect module-two-levels "$r" need 1 '^G-AA-ONE: imports yaml without need_py \(scripts/mod-x.py\)$'
 
 # plans (S1537-S1539)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" '  want_eq "build" ok "$(echo ok)"' '  want_eq "build" 1 "$(grep -c ok plans/p.md)"'

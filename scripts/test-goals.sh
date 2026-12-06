@@ -827,6 +827,7 @@ copy_goals() {
   mkdir -p "$1/scripts"
   awk -v f="$2" '/^all_ids\(\) \{/ { print f } { print }' "$goals" > "$1/scripts/goals.sh"
   chmod +x "$1/scripts/goals.sh"
+  cp "$here/base-tools.txt" "$1/scripts/base-tools.txt"
 }
 
 copy_expect() {
@@ -864,6 +865,24 @@ got=$(cat "$r/out/goals/linux.txt" 2>/dev/null || true)
 [ "$got" = "G-X-EMPTY fail" ] && [ "$got_status" -eq 1 ] ||
   { echo "FAIL results-no-checks: got '$got' (status $got_status)" >&2; failed=$((failed + 1)); }
 rm -rf "$r"
+
+# The base tools, checked before any goal of --lint and --job (S1648).
+r=$(new_repo); copy_goals "$r" 'goal_G_X_ONE() { pass one; }'; printf 'G-X-ONE\n' > "$r/scripts/lint.txt"
+printf 'no-such-tool-x\ta tool that no machine has\n' >> "$r/scripts/base-tools.txt"
+copy_expect base-tool-missing-lint "$r" "need: base tool no-such-tool-x missing" 1 --lint
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_ONE() { pass one; }'
+mkdir -p "$r/ci"; printf 'linux ci.yml push\n' > "$r/ci/jobs.txt"; printf 'linux G-X-ONE\n' > "$r/ci/goals.txt"
+printf 'no-such-tool-x\ta tool that no machine has\n' >> "$r/scripts/base-tools.txt"
+copy_expect base-tool-missing-job "$r" "need: base tool no-such-tool-x missing" 1 --job linux
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_ONE() { pass one; }'; printf 'G-X-ONE\n' > "$r/scripts/lint.txt"
+rm "$r/scripts/base-tools.txt"
+copy_expect base-tools-missing "$r" "need: $r/scripts/base-tools.txt missing" 1 --lint
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_ONE() { pass one; }'
+printf 'no-such-tool-x\ta tool that no machine has\n' >> "$r/scripts/base-tools.txt"
+copy_expect base-tool-missing-goal "$r" "goal G-X-ONE: pass (1 checks)" 0 G-X-ONE
 
 # want_none (S1621-S1623).
 none_case() {

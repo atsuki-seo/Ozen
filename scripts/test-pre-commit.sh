@@ -18,7 +18,7 @@ failed=0
 
 git init -q -b main "$work/clone"
 mkdir -p "$work/clone/scripts" "$work/clone/.githooks"
-cp "$here/goals.sh" "$work/clone/scripts/goals.sh"
+cp "$here/goals.sh" "$here/base-tools.txt" "$work/clone/scripts/"
 printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n' > "$work/clone/scripts/lint.txt"
 good='Documents under docs/ are written in English, not Japanese.'
 bad='Documents are written in English.'
