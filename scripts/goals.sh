@@ -598,7 +598,7 @@ goal_G_VOCAB_CHECK() {
   out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' 2>&1 | tail -n 3)
   want_eq "unittest" "Ran $ran tests OK (skipped=$skipped)" \
     "$(sed -nE 's/^(Ran [0-9]+ tests?) in .*/\1/p' <<< "$out") $(tail -n 1 <<< "$out")"
-  want_eq "pdf in repo" 0 "$(git ls-files '*.pdf' | wc -l)"
+  want_none "pdf in repo" "$(git ls-files | wc -l)" "$(git ls-files '*.pdf' | wc -l)"
 }
 
 
