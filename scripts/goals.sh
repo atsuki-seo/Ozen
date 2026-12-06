@@ -253,7 +253,7 @@ PY
   out=$(scripts/check-release-tag.sh --workflow-first-step $f 2>&1)
   want_re "release: first steps" '^ok [A-Za-z0-9_-]+$' "$out"
   want_eq "release: contents: write" 1 "$(grep -cE '^  contents: write' $f 2>/dev/null)"
-  want_eq "release: other secrets" 0 "$(grep -oiE "secrets(\.[a-z0-9_]+|\[[^]]*\])" $f 2>/dev/null | grep -vc '^secrets\.GITHUB_TOKEN$')"
+  want_grep0 "release: other secrets" -niP 'secrets(?!(?-i:\.GITHUB_TOKEN)\b)(\.[a-z0-9_]+|\[[^]]*\])' -- $f
   want_eq "release: publish waits for every build" "[linux, macos, wasm]" "$(sed -nE 's/^    needs: (.*)$/\1/p' $f 2>/dev/null)"
 }
 
