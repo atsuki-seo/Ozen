@@ -787,7 +787,7 @@ goal_G_CORE_FUZZ() {
   want_eq "fuzz targets" 5 "$(grep -c '^fuzz-' <<< "$out")"
   want_re "fuzz-core" '^fuzz-[a-z]+: [1-9][0-9]* execs in ([6-9][0-9]{2}|[0-9]{4,}) s, [1-9][0-9]* seeds, 0 crashes, 0 leaks, 0 timeouts$' \
     "$(grep -E '^fuzz-' <<< "$out")"
-  want_eq "fuzz artifacts" 0 "$(ls build/fuzz-core/artifacts 2>/dev/null | wc -l)"
+  want_none "fuzz artifacts" "$(grep -c '^fuzz-' <<< "$out")" "$(ls build/fuzz-core/artifacts 2>/dev/null | wc -l)"
 }
 
 goal_G_TYPE_SEVERITY_TABLE() {
