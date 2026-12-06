@@ -6,7 +6,7 @@ set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 patterns=$here/rc-third-party.txt
 allowed=$here/email-allowed.txt
-address='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+address='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}'
 
 [ $# -gt 0 ] || { echo "usage: $0 RANGE..." >&2; exit 2; }
 for f in "$patterns" "$allowed"; do
