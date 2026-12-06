@@ -6,6 +6,7 @@ scripts/check-gates.py	PLAN_TAG = re.compile(	the tags that this check looks for
 scripts/check-gates.py	PLAN_PATH = "plans/"	the path that this check looks for
 scripts/test-check-gates.sh	plans/p.md	a plan file of the fixture repository
 scripts/test-check-gates.sh	plans/missing.md	a missing plan file of the fixture repository
+scripts/test-check-gates.sh	plans/q.md	an ended plan of the fixture repository
 scripts/test-check-gates.sh	plan-path-in-goal	the finding that this case expects
 scripts/test-check-gates.sh	plan-path-in-selftest	the finding that this case expects
 scripts/test-check-gates.sh	| plans/ |	a text exception of the fixture repository

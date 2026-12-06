@@ -27,7 +27,7 @@ goal_G_AA_TWO() {
 goal_G_CORE_BUILD() {
   want_eq "build" ok "$(echo ok)"
 }
-goal_G_AA_PLAN() {
+goal_G_PP_PLAN() {
   want_eq "plan" 1 "$(grep -c x plans/p.md)"
 }
 goal_G_REPO_SELFTESTS() {
@@ -42,8 +42,20 @@ EOF
   printf '# Goals of the hook.\nG-AA-ONE\nG-REPO-SELFTESTS\n' > "$dir/scripts/lint.txt"
   printf 'linux G-CORE-BUILD\nlinux G-AA-TWO\n' > "$dir/ci/goals.txt"
   printf 'linux ci.yml push\nfuzz ci.yml schedule\nagents agents.yml push\npublish release.yml tag\n' > "$dir/ci/jobs.txt"
-  printf '# GOAL PLAN-FILE\nG-AA-PLAN plans/p.md\n' > "$dir/scripts/plan-goals.txt"
+  printf '# GOAL PLAN-FILE\nG-PP-PLAN plans/p.md\n' > "$dir/scripts/plan-goals.txt"
   printf '# A plan\nx\n' > "$dir/plans/p.md"
+  printf '# An old plan\nx\n' > "$dir/plans/q.md"
+  mkdir -p "$dir/.rulesync/rules"
+  cat > "$dir/.rulesync/rules/overview.md" <<'EOF'
+# Notes
+
+## Plans
+
+Each plan names its goals in its section 5. A plan in progress lists its goals in scripts/plan-goals.txt.
+
+- `plans/q.md`: an old plan; goals `G-QQ-*`, from the tag `q-start`.
+- `plans/p.md`: a plan; goals `G-PP-*`, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.
+EOF
   cat > "$dir/.github/workflows/ci.yml" <<'EOF'
 name: ci
 on:
@@ -166,10 +178,10 @@ expect no-list "$r" lists 1 '^G-AA-ONE: in no list'
 r=$(new_repo); printf 'G-AA-GONE\n' >> "$r/scripts/lint.txt"
 expect unknown-goal "$r" lists 1 '^G-AA-GONE: not a goal'
 
-r=$(new_repo); swap_line "$r/scripts/plan-goals.txt" 'G-AA-PLAN plans/p.md' 'G-AA-PLAN plans/missing.md'
-expect plan-file-missing "$r" lists 1 '^G-AA-PLAN: plan file plans/missing.md'
+r=$(new_repo); swap_line "$r/scripts/plan-goals.txt" 'G-PP-PLAN plans/p.md' 'G-PP-PLAN plans/missing.md'
+expect plan-file-missing "$r" lists 1 '^G-PP-PLAN: plan file plans/missing.md'
 
-r=$(new_repo); printf 'G-AA-PLAN\n' > "$r/scripts/plan-goals.txt"
+r=$(new_repo); printf 'G-PP-PLAN\n' > "$r/scripts/plan-goals.txt"
 expect plan-line-one-field "$r" lists 1 '^scripts/plan-goals.txt:1:'
 
 r=$(new_repo); printf 'wasm G-AA-TWO\n' > "$r/ci/goals.txt"; printf 'linux G-CORE-BUILD\n' >> "$r/ci/goals.txt"
@@ -234,6 +246,43 @@ expect agents-job-unlisted "$r" lists 1 '^agents.yml: job rules is not in ci/job
 
 r=$(new_repo); printf 'linux G-AA-TWO\nlinux G-CORE-BUILD\n' > "$r/ci/goals.txt"
 expect build-not-first "$r" lists 1 '^G-CORE-BUILD: not the first goal of job linux'
+
+# lists: plans in progress (S1625-S1631)
+OV=.rulesync/rules/overview.md
+P_ITEM='- `plans/p.md`: a plan; goals `G-PP-*`, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.'
+Q_ITEM='- `plans/q.md`: an old plan; goals `G-QQ-*`, from the tag `q-start`.'
+
+r=$(new_repo)
+expect plan-in-progress "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); swap_line "$r/scripts/lint.txt" G-AA-ONE ''; printf 'G-AA-ONE plans/q.md\n' >> "$r/scripts/plan-goals.txt"
+expect escape-e4 "$r" lists 1 '^G-AA-ONE: plan plans/q.md is not in progress$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan; goals `G-ZZ-*`, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.'
+expect plan-wrong-prefix "$r" lists 1 '^G-PP-PLAN: does not start with G-ZZ-, the prefix of plans/p.md$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.'
+expect plan-no-prefix "$r" lists 1 '^plans/p.md: in progress, names 0 goal prefixes, want 1$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan; goals `G-PP-*` and `G-PQ-*`. In progress: its goals are in scripts/plan-goals.txt.'
+expect plan-two-prefixes "$r" lists 1 '^plans/p.md: in progress, names 2 goal prefixes, want 1$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan; goals `G-CORE-*`, from the tag `p-start`. In progress: its goals are in scripts/plan-goals.txt.'
+expect escape-e4-standing-prefix "$r" lists 1 '^plans/p.md: the prefix G-CORE-\* is the prefix of the standing goal G-CORE-BUILD$'
+
+r=$(new_repo); swap_line "$r/$OV" 'Each plan names its goals in its section 5. A plan in progress lists its goals in scripts/plan-goals.txt.' \
+  'Each plan names its goals in its section 5. Every plan below has ended.'
+expect ended-and-in-progress "$r" lists 1 '^\.rulesync/rules/overview\.md: says "Every plan below has ended", but plans/p.md is in progress$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" '- `plans/p.md`: a plan; goals `G-PP-*`, from the tag `p-start`.'
+printf '# GOAL PLAN-FILE\n' > "$r/scripts/plan-goals.txt"; printf 'G-PP-PLAN\n' >> "$r/scripts/lint.txt"
+expect none-and-not-ended "$r" lists 1 '^\.rulesync/rules/overview\.md: no plan is in progress, and the sentence "Every plan below has ended" is missing$'
+
+r=$(new_repo); rm "$r/$OV"
+expect no-overview "$r" lists 1 '^\.rulesync/rules/overview\.md: missing$'
+
+r=$(new_repo); swap_line "$r/$OV" "$P_ITEM" ''; swap_line "$r/$OV" "$Q_ITEM" ''
+expect overview-no-list "$r" lists 1 '^\.rulesync/rules/overview\.md: no list of plans$'
 
 # nonempty (S1520, S1523)
 r=$(new_repo); swap_line "$r/scripts/goals.sh" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh)\"" \
