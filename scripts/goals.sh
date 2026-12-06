@@ -39,7 +39,6 @@ NOREPLY=146819854+atsuki-seo@users.noreply.github.com
 OZ=build/core-gcc-release/ozen
 DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 RD_RENDER='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
-LINT_BASE_MS=4432
 
 checks=0
 fails=0
@@ -1135,98 +1134,6 @@ goal_G_BUNDLE_STABLE() {
     "$(scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name 2>&1 | tail -n 1)"
 }
 
-goal_G_GE_DECISIONS() {
-  local GE=plans/ozen-gate-escapes.md
-  want_eq "decided" 13 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $GE)"
-  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $GE)"
-  want_eq "decision lines" 13 "$(grep -c '^- \*\*Decision:\*\*' $GE)"
-}
-goal_G_GE_COVERAGE() {
-  local GE=plans/ozen-gate-escapes.md
-  want_ge1 "S items" "$(sed -n '/^## 4\./,/^## 5\./p' $GE | grep -oE '\*\*S[0-9]+\*\*' | sort -u | wc -l)"
-  want_eq "S items and coverage rows differ" "" \
-    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $GE | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
-            <(sed -n '/^### 5\.3/,/^## 6\./p' $GE | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
-  want_ge1 "hand-over items" "$(sed -n '/^## 8\./,/^## 9\./p' $GE | grep -c '^- ')"
-  want_eq "hand-over items without a reason" 0 \
-    "$(sed -n '/^## 8\./,/^## 9\./p' $GE | grep '^- ' | grep -vc 'Reason a command cannot decide:')"
-}
-goal_G_GE_ESCAPES() {
-  local e t
-  for e in 1 2 3 4 5 6 7 8 9 10; do
-    want_eq "files with escape-e$e" 1 \
-      "$(git grep -lE "escape-e$e([^0-9]|\$)" -- scripts/test-goals.sh scripts/test-check-gates.sh scripts/test-pre-push.sh | wc -l)"
-  done
-  for t in test-goals test-check-gates test-pre-commit test-pre-push test-check-push-range; do
-    want_re "$t" ' [1-9][0-9]* cases, 0 failed$' "$(bash scripts/$t.sh 2>/dev/null | tail -n 1)"
-  done
-}
-goal_G_GE_TEST_FIRST() {
-  local pairs pair c subj t k prev w out n=0
-  git rev-parse -q --verify ge-start >/dev/null || { fail "ge-start: no such tag"; return; }
-  pairs="scripts/test-goals.sh:scripts/goals.sh scripts/test-check-gates.sh:scripts/check-gates.py
-         scripts/test-pre-push.sh:.githooks/pre-push scripts/test-check-push-range.sh:scripts/check-push-range.sh"
-  out=$(
-    strip() { git show "$1:scripts/goals.sh" | awk '/^goal_G_GE_/{s=1} !s && !/^LINT_BASE_MS=/{print} s && /^}/{s=0}'; }
-    for c in $(git rev-list --reverse ge-start..HEAD); do
-      subj=$(git log -1 --format=%s "$c")
-      case "$subj" in
-        "Plan goals:"*) diff -q <(strip "$c^") <(strip "$c") >/dev/null || echo "plan goals commit $c changes more"; continue ;;
-        "Rewrite the zero count of"*)
-          [ -z "$(git diff --name-only "$c^" "$c" -- . ':!scripts/goals.sh' ':!scripts/test-goals.sh')" ] || echo "rewrite commit $c changes more"
-          continue ;;
-      esac
-      for pair in $pairs; do
-        t=${pair%%:*} k=${pair##*:}
-        git diff --quiet "$c^" "$c" -- "$k" && continue
-        echo "checked $c $k" >&2
-        prev=$(git log -n 1 --format=%H "$c^" ^ge-start -- "$k"); prev=${prev:-ge-start}
-        [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; continue; }
-        w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null || { echo "cannot check out the parent of $c"; continue; }
-        (cd "$w" && bash "$t" >/dev/null 2>&1) && echo "$t passes at the parent of $c"
-        git worktree remove --force "$w"
-      done
-    done 2>"${TMPDIR:-/tmp}/ge-test-first.$$"
-  )
-  n=$(grep -c '^checked ' "${TMPDIR:-/tmp}/ge-test-first.$$")
-  rm -f "${TMPDIR:-/tmp}/ge-test-first.$$"
-  want_ge1 "checker changes since ge-start" "$n"
-  want_eq "commits out of order" "" "$out"
-}
-goal_G_GE_UNCHANGED() {
-  want_eq "product files changed since ge-start" 0 \
-    "$(git diff --quiet ge-start HEAD -- core cli stdlib estimates phrases schemas renderers/lib bindings tests samples; echo $?)"
-}
-goal_G_GE_LINT_TIME() {
-  local i s t
-  t=$(for i in 1 2 3; do s=$(date +%s%N); scripts/goals.sh --lint >/dev/null; echo $(( ($(date +%s%N) - s) / 1000000 )); done | sort -n | sed -n 2p)
-  want_eq "lint median <= $((LINT_BASE_MS + 2000)) ms ($t ms)" 1 "$([ "$t" -le $((LINT_BASE_MS + 2000)) ] 2>/dev/null && echo 1)"
-}
-goal_G_GE_DOCS() {
-  local w
-  for w in want_none scripts/base-tools.txt scripts/email-allowed.txt scripts/workflow-exceptions.txt \
-           scripts/check-push-range.sh 'In progress: its goals are in scripts/plan-goals.txt.'; do
-    want_ge1 "$w in CONTRIBUTING.md" "$(grep -cF "$w" CONTRIBUTING.md)"
-  done
-}
-goal_G_GE_CI() {
-  need gh || return
-  local spec sha r found
-  for spec in "ci.yml push" "agents.yml push" "ci.yml workflow_dispatch"; do
-    set -- $spec
-    found=""
-    for sha in $(git log --format=%H -n 30 HEAD); do
-      git diff --quiet "$sha" HEAD -- . ':!plans/' || continue
-      r=$(gh run list --workflow "$1" --event "$2" --commit "$sha" --limit 1 --json conclusion --jq '.[0].conclusion' 2>/dev/null)
-      [ -n "$r" ] && { found="$r"; break; }
-    done
-    want_eq "$1 $2" success "$found"
-  done
-}
-goal_G_GE_ALL() {
-  want_ok "lint" scripts/goals.sh --lint
-  want_ok "standing goals of 5.1 that run here" scripts/goals.sh --local G-REPO-SETUP G-REPO-GATES-NONEMPTY G-REPO-GATES-NEED G-REPO-NOREPLY
-}
 not_yet() { fail "$1: script added in $2"; }
 
 rd_sec() { awk -v h="## $1" '/^```/{f=!f} !f&&$0==h{s=1;next} s&&!f&&/^## /{exit} s' README.md; }

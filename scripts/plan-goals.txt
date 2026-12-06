@@ -1,11 +1,2 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
-G-GE-DECISIONS plans/ozen-gate-escapes.md
-G-GE-COVERAGE plans/ozen-gate-escapes.md
-G-GE-ESCAPES plans/ozen-gate-escapes.md
-G-GE-TEST-FIRST plans/ozen-gate-escapes.md
-G-GE-UNCHANGED plans/ozen-gate-escapes.md
-G-GE-LINT-TIME plans/ozen-gate-escapes.md
-G-GE-DOCS plans/ozen-gate-escapes.md
-G-GE-CI plans/ozen-gate-escapes.md
-G-GE-ALL plans/ozen-gate-escapes.md
