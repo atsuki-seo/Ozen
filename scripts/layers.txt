@@ -44,6 +44,8 @@ core/src/estimate.c	analysis
 core/src/estimate.h	analysis
 core/src/sched.c	schedule
 core/src/sched.h	schedule
+core/src/plan.c	schedule
+core/src/plan.h	schedule
 core/src/defs.c	output
 core/src/render.c	output
 core/src/render.h	output

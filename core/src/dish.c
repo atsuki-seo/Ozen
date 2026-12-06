@@ -2,9 +2,30 @@
 #include <string.h>
 
 #include "lang.h"
+#include "plan.h"
 #include "sema.h"
 #include "sema_int.h"
 #include "text.h"
+
+static void write_schedule(sema *s, const sched_out *o, ozni_index name) {
+  if (s->c->steps_json != nullptr) {
+    ozni_sema_steps_json(s, o, name);
+  }
+  if (s->c->set.json) {
+    if (s->c->set.api) {
+      ozni_str nm = S(s, name);
+      ozni_buf_puts(s->out, s->out->len > 0 ? ",{\"name\":" : "{\"name\":");
+      ozni_buf_json(s->out, nm.p, nm.len);
+      ozni_buf_puts(s->out, ",\"schedule\":");
+    }
+    ozni_sema_schedule_json(s, o);
+    if (s->c->set.api) {
+      ozni_buf_puts(s->out, "}");
+    }
+    return;
+  }
+  ozni_sema_schedule_text(s, o, name, s->out);
+}
 
 static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
@@ -105,7 +126,10 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_sema_ir_json(s, n->text);
   }
   if (s->schedule && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
-    ozni_sema_schedule_dish(s, n->text);
+    sched_out o;
+    if (ozni_sema_schedule_dish(s, &o)) {
+      write_schedule(s, &o, n->text);
+    }
   }
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     ozni_sema_wrap_entry(s, m->file, n);

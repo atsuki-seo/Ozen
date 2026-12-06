@@ -430,12 +430,40 @@ typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_D
 extern const char *const ozni_sema_part_names[4];
 extern const char *const ozni_sema_supplied_kinds[6];
 
+ozni_str ozni_sema_after_head(ozni_str x, const char *name, char open);
+ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
+void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
+                    uint16_t nargs);
+void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
+bool ozni_sema_ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out);
+int ozni_sema_dim_index(const sema *s, ozni_index name);
+void ozni_sema_put_rat(ozni_buf *b, ozni_rat r);
+void ozni_sema_put_qty(sema *s, ozni_buf *b, ozni_qty q);
 void ozni_sema_build_units(sema *s);
+bool ozni_sema_find_def(sema *s, ozni_index name, ozni_index *file, ozni_index *node);
+bool ozni_sema_find_from(sema *s, ozni_index from_file, ozni_index name, ozni_index *file, ozni_index *node);
+ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, const char *section,
+                                   const char *name);
+ozni_index ozni_sema_child_section(const sema *s, ozni_index file, ozni_index node, const char *name);
+bool ozni_sema_prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out);
+const cont_mark *ozni_sema_cont_of(const sema *s, ozni_index irn);
+bool ozni_sema_decl_has_trait(sema *s, ozni_index file, ozni_index decl, ozni_index name, uint32_t depth);
+bool ozni_sema_value_qty(sema *s, ozni_index file, ozni_index node, ozni_qty *out);
+bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
+                        uint32_t depth);
+bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
 void ozni_sema_check_kitchens(sema *s);
+ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index block, ozni_index id);
+ozni_index ozni_sema_diners_list(sema *s, uint32_t *count);
 void ozni_sema_setup_configs(sema *s);
+bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
+                       uint32_t np);
+ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text);
 void ozni_sema_put_requirements(sema *s);
 void ozni_sema_rslot_add(sema *s, rslot r);
+void ozni_sema_label(food *f, ozni_index name, ozni_span span);
 void ozni_sema_eval_block(sema *s, ozni_index block);
+uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
 void ozni_sema_finish_dish(sema *s);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);
 void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index dish);
@@ -445,9 +473,11 @@ void ozni_sema_check_diners(sema *s, const ozni_node *dish);
 void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param);
 void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
 bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index dish);
+bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
 void ozni_sema_ir_json(sema *s, ozni_index name);
 void ozni_sema_ir_dump(sema *s, ozni_index name);
-void ozni_sema_schedule_dish(sema *s, ozni_index name);
+void ozni_sema_put_json_rat(ozni_buf *b, ozni_rat r);
+bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);
 void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *dish);
 bool ozni_sema_record_on(const sema *s, const ozni_module *m);
 void ozni_sema_servings_missing(sema *s, ozni_index file, const ozni_node *rec);
@@ -487,5 +517,35 @@ static inline value dish_result(const sema *s) {
 }
 
 static inline const ozni_module *mod_at(const sema *s, ozni_index m) { return ozni_project_module(s->pr, m); }
+
+static inline bool str_starts(ozni_str x, const char *z) {
+  size_t n = strlen(z);
+  return x.len >= n && memcmp(x.p, z, n) == 0;
+}
+
+static inline ozni_index named(sema *s, const char *z) { return ozni_sema_intern(s, z, strlen(z)); }
+
+static inline void diag_node(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
+                             uint16_t nargs) {
+  ozni_sema_diag(s, id, file, n->span.start, n->span.end, args, nargs);
+}
+
+static inline ozni_str src_text(const sema *s, ozni_index file, const ozni_node *n) {
+  const ozni_source *src = &s->c->srcs[file];
+  return (ozni_str){src->text + n->span.start, n->span.end - n->span.start};
+}
+
+static inline bool only_flags(const sema *s) { return s->oflags == s->onode && s->offile == s->ofile; }
+
+static inline ozni_index options_value(const sema *s, ozni_index id, ozni_index *file) {
+  ozni_index flag = ozni_sema_block_value(s, s->offile, s->oflags, id);
+  *file = flag != 0 ? s->offile : s->ofile;
+  return flag != 0 || only_flags(s) ? flag : ozni_sema_block_value(s, s->ofile, s->onode, id);
+}
+
+static inline void name_span(const ozni_node *n, ozni_str name, uint32_t *start, uint32_t *end) {
+  *start = n->name_end > n->name_start ? n->name_start : n->span.start;
+  *end = n->name_end > n->name_start ? n->name_end : n->span.start + name.len;
+}
 
 #endif
