@@ -32,6 +32,11 @@ chmod +x "$work/ozen"
 cases=0
 failed=0
 g=$work/tests/golden
+layers() {
+  printf 'OZNI_DIAG_LAYER(TYP, CHECK)\nOZNI_DIAG_LAYER(SCH, SCHEDULE)\nOZNI_DIAG_LAYER(ASM, CHECK)\n' > "$work/layers.def"
+  printf 'OZNI_DIAG_LAYER(EST, ANALYSIS)\nOZNI_DIAG_CODE_LAYER(ASM010, ANALYSIS)\n' >> "$work/layers.def"
+}
+layers
 
 plain() {
   printf 'warning SCH012 durationUnknown one.ozen:4:16-4:70 args=["fry"]: duration unknown\n'
@@ -74,7 +79,7 @@ expect() {
   local name=$1 last=$2 code=$3 pattern=$4 out status
   shift 4
   cases=$((cases + 1))
-  out=$(cd "$work" && python3 -B "$checker" --ozen ./ozen --jobs 2 "$@" tests/golden 2>&1)
+  out=$(cd "$work" && python3 -B "$checker" --ozen ./ozen --jobs 2 --layers "$work/layers.def" "$@" tests/golden 2>&1)
   status=$?
   if [ "$(tail -n 1 <<< "$out")" != "$last" ] || [ "$status" -ne "$code" ] \
     || { [ "$pattern" != - ] && ! grep -qE -- "$pattern" <<< "$out"; }; then
@@ -137,6 +142,24 @@ expect result-line "$one" 1 'the result line with the estimates off is not resul
 fresh
 echo 0 > "$g/one.status-off"
 expect status "$one" 1 'exits 0 with the estimates off, not 1'
+
+fresh
+sed -i '/ASM010/d' "$work/layers.def"
+expect code-row-missing "$one" 1 'missing with the estimates off: info ASM010 '
+layers
+
+fresh
+grep -v TYP014 "$g/one.off" | sed 's/errors=1/errors=0/; s/result error/result ok/' > "$g/off" && mv "$g/off" "$g/one.off"
+echo 0 > "$g/one.status-off"
+expect code-of-check "$one" 1 'missing with the estimates off: error TYP014 '
+echo 'OZNI_DIAG_CODE_LAYER(TYP014, ANALYSIS)' >> "$work/layers.def"
+expect codes-from-table "$ok" 0 -
+layers
+
+fresh
+sed -i '/ANALYSIS/d' "$work/layers.def"
+expect no-analysis-rows 'check-estimates-layer: no diagnostic of the analysis layer in '"$work"'/layers.def' 1 -
+layers
 
 fresh
 sed -i 's/^error TYP014/warning TYP014/' "$g/one.on"
