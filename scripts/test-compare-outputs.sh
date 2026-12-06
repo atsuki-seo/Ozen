@@ -195,13 +195,16 @@ embedded() {
 ok embedded-std embedded
 flags_from_cmake() {
   local f n=0
-  local flags=(-O3 -DNDEBUG "-std=c$(sed -n 's/^set(CMAKE_C_STANDARD \([0-9]*\))$/\1/p' "$repo/core/CMakeLists.txt")")
+  local flags=(-O3 -DNDEBUG)
+  local std
+  std=$(sed -n 's/^set(CMAKE_C_STANDARD \([0-9]*\))$/\1/p' "$repo/core/CMakeLists.txt")
   read -r -a more <<< "$(sed -n 's/^add_compile_options(\(.*\))$/\1/p' "$repo/core/CMakeLists.txt" | head -n 1)"
   flags+=("${more[@]}")
   [ ${#more[@]} -ge 5 ] || return 1
   while IFS= read -r line; do
     case " $line " in *" -c "*) ;; *) continue ;; esac
     n=$((n + 1))
+    case " $line " in *" -std=c$std "* | *" -std=c2x "*) ;; *) echo "missing -std=c$std: $line" >&2; return 1 ;; esac
     for f in "${flags[@]}"; do
       case " $line " in *" $f "*) ;; *) echo "missing $f: $line" >&2; return 1 ;; esac
     done
@@ -219,6 +222,13 @@ cc_clang() {
   [ -s "$work/clang.log" ] && [ -x "$work/b3/ozen" ] && [ "$(ls "$work"/b3/obj/core/*.o | wc -l)" -eq "$want" ]
 }
 ok cc-clang cc_clang
+printf '#!/bin/sh\ncase " $* " in *" -std=c23 "*) echo "unrecognized option -std=c23" >&2; exit 1 ;; esac\nprintf "%%s\\n" "$*" >> %s/c2x.log\nexec gcc "$@"\n' "$work" > "$work/cc-c2x"
+chmod +x "$work/cc-c2x"
+(cd "$repo" && CC="$work/cc-c2x" bash "$here/build-plain.sh" HEAD "$work/b4") > "$work/b4.out" 2>&1
+std_c2x() {
+  [ -x "$work/b4/ozen" ] && grep -q -- ' -c ' "$work/c2x.log" && ! grep -- ' -c ' "$work/c2x.log" | grep -qv -- '-std=c2x'
+}
+ok std-c2x std_c2x
 
 echo "test-compare-outputs: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
