@@ -1,15 +1,20 @@
-schedule prepBoard level=2 cooks=1
-  0..60 (60) %2 mark by cook1 [board#1]
-  60..180 (120) wash board#1 after rawMeat by cook1 [sink#1, board#1]
-  180..240 (240) %4 touch by cook1 [board#1]
-  240..240 (240) %6 combine unattended
-  240..1080 (840) %7 simmer by cook1 [stove#1, pot#1]
-  total 1080
-info SCH006 washInserted schedule-lowered.ozen:36:17-36:38 args=["board#1", "rawMeat"]: wash inserted
-info ASM010 estimatedDuration schedule-lowered.ozen:37:16-37:64 args=["simmer", "600..840 s", "heating"]: estimated duration
-estimates version=0.1.0 sources=provisional
-result ok errors=0 warnings=0 infos=2
-exit 0
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":null,"files":["schedule-lowered.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":["provisional"]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":2},"diagnostics":[{"code":"SCH006","name":"washInserted","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":36,"column":17},"end":{"line":36,"column":38}},"args":["board#1","rawMeat"],"related":[],"fixes":[]},{"code":"ASM010","name":"estimatedDuration","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":37,"column":16},"end":{"line":37,"column":64}},"args":["simmer","600..840 s","heating"],"related":[],"fixes":[]}],"schedules":[{"name":"prepBoard","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[{"dirt":"rawMeat","cases":[{"rule":0,"level":"wash","when":null},{"rule":0,"level":"none","when":"sameFoodSameState"}]}],"waves":[],"dishes":[],"resources":[{"id":"stove#1","kind":"IHStove","capacity":1,"category":"place"},{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"pot#1","kind":"Pot","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"mark","deps":[],"start":{"num":0,"den":1},"endHi":{"num":60,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":["board#1"],"leaves":[{"resource":"board#1","dirt":"rawMeat","food":"Pork/raw"}],"food":"Pork/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"touch","deps":[2],"start":{"num":180,"den":1},"endHi":{"num":240,"den":1},"endLo":{"num":240,"den":1},"cook":1,"uses":["board#1"],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null},{"id":6,"kind":"op","op":"combine","deps":[4],"start":{"num":240,"den":1},"endHi":{"num":240,"den":1},"endLo":{"num":240,"den":1},"cook":null,"uses":[],"leaves":[],"food":null,"targets":[],"unattended":true,"wave":null},{"id":7,"kind":"op","op":"simmer","deps":[6],"start":{"num":240,"den":1},"endHi":{"num":1080,"den":1},"endLo":{"num":840,"den":1},"cook":1,"uses":["stove#1","pot#1"],"leaves":[],"food":"Mixture/raw","targets":[],"unattended":false,"wave":null},{"id":8,"kind":"wash","op":"wash","deps":[],"start":{"num":60,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":120,"den":1},"cook":1,"uses":["sink#1","board#1"],"leaves":[],"food":null,"targets":[],"cleans":{"resource":"board#1","level":"wash"},"unattended":false,"wave":null}],"holds":[]}
-}]}
+schedule dinner level=2 cooks=1
+  0..120 (60) %6 peel by cook1 [counter#1]
+  120..1020 (600) %7 simmer by cook1 [stove#1, pot#1]
+  1020..1140 (1140) %2 tossIt by cook1
+  1140..1260 (1260) %4 tossIt by cook1
+  1140..1440 hold saladBowl [fridge#1]
+  1260..1320 (1278) %8 plate perPerson by cook1
+  1260..1440 hold slawBowl [fridge#1]
+  1320..1380 (1338) %9 plate perPerson by cook1
+  1380..1440 (1398) %10 plate perPerson by cook1
+  serve main at 1440
+  total 1440
+info ASM007 provisionalValue schedule-lowered.ozen:21:16-21:29 args=["peel"]: provisional value
+info ASM010 estimatedDuration schedule-lowered.ozen:21:16-21:64 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM007 provisionalValue schedule-lowered.ozen:28:5-28:56 args=["plate"]: provisional value
+warning SCH005 capacityShortage schedule-lowered.ozen:29:5-29:55 args=["Fridge", "2", "1"]: capacity shortage
+info SCH010 serveWithinMissed schedule-lowered.ozen:30:36-30:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=4
 exit 0
