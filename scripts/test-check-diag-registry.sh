@@ -15,13 +15,15 @@ setup() {
   printf 'SYN:badEscape\nTYP:dimension\n' > "$work/names.txt"
   printf 'error SYN001 badEscape 1:1-1:2\nerror TYP001 dimension 2:1-2:3\nexit 1\n' > "$work/out/a.out"
   : > "$work/retired.txt"
+  printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(TYP, CHECK)\nOZNI_DIAG_LAYER(PKG, CHECK)\n' > "$work/layers.def"
 }
 
 expect() {
   local name=$1 want=$2 status=$3 got st
   cases=$((cases + 1))
   set +e
-  got=$("$here/check-diag-registry.sh" --registry "$work/reg.def" --names "$work/names.txt" --retired "$work/retired.txt" --outputs "$work/out" 2>/dev/null | tail -n 1)
+  got=$("$here/check-diag-registry.sh" --registry "$work/reg.def" --names "$work/names.txt" --retired "$work/retired.txt" --outputs "$work/out" \
+    --layers "$work/layers.def" 2>/dev/null | tail -n 1)
   st=$?
   set -e
   if [ "$got" != "$want" ] || [ "$st" -ne "$status" ]; then
@@ -49,6 +51,15 @@ rm -f "$work/out/expected.out"
 setup; echo 'OZNI_DIAG(XYZ001, XYZ, other, ERROR)' >> "$work/reg.def"; echo 'XYZ:other' >> "$work/names.txt"
 printf 'error XYZ001 other a.ozen:1:1-1:2\n' >> "$work/out/a.out"
 expect unknown-category "diag: 3 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
+
+setup; echo 'OZNI_DIAG_LAYER(NEW, ANALYSIS)' >> "$work/layers.def"
+echo 'OZNI_DIAG(NEW001, NEW, fresh, INFO)' >> "$work/reg.def"; echo 'NEW:fresh' >> "$work/names.txt"
+printf 'info NEW001 fresh a.ozen:1:1-1:2\n' >> "$work/out/a.out"
+expect category-from-layers "diag: 3 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused" 0
+setup; sed -i '/(TYP,/d' "$work/layers.def"
+expect category-not-in-layers "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
+setup; : > "$work/layers.def"
+expect layers-empty "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 2 bad codes, 0 unlisted, 0 unused" 1
 
 setup; sed -i '/TYP001/d' "$work/out/a.out"; echo TYP001 > "$work/retired.txt"
 expect retired-needs-no-golden "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused" 0
