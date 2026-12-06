@@ -406,7 +406,7 @@ goal_G_CORE_CURRENT_SYNTAX() {
   local files out n
   files=$(git ls-files '*.ozen' ':!tests/golden/removed' ':!tests/golden/silent')
   want_ge1 "files outside the tests of removed syntax" "$(grep -c . <<< "$files")"
-  want_eq "files that give SYN018" 0 \
+  want_none "files that give SYN018" "$(grep -c . <<< "$files")" \
     "$(tr '\n' '\0' <<< "$files" | xargs -0 -P 8 -I{} sh -c '"$0" check "$1" 2>&1 | grep -q " SYN018 " && echo "$1"' "$OZ" {} | wc -l)"
   out=$(scripts/check-annotations.sh $OZ 2>&1 | tail -n 1)
   n=$(last_num "$out" 1)
