@@ -10,6 +10,7 @@ G-LB-ONE-LIST plans/ozen-layer-boundaries.md
 G-LB-UNTIL-EST plans/ozen-layer-boundaries.md
 G-LB-TYP023 plans/ozen-layer-boundaries.md
 G-LB-LAYERS-END plans/ozen-layer-boundaries.md
+G-LB-OWNERS plans/ozen-layer-boundaries.md
 G-LB-SURFACE plans/ozen-layer-boundaries.md
 G-LB-TEST-FIRST plans/ozen-layer-boundaries.md
 G-LB-LINT-TIME plans/ozen-layer-boundaries.md

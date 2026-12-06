@@ -1169,7 +1169,7 @@ goal_G_LB_GOLDEN() {
   local f opt out
   git rev-parse -q --verify lb-start >/dev/null || { fail "lb-start: no such tag"; return; }
   out=$(while read -r f opt; do
-    git show "lb-start:tests/golden/$f.ozen" | grep -E '^// args: ' | grep -qF -- "$opt" && { echo "$f: already had $opt"; continue; }
+    git show "lb-start:tests/golden/$f.ozen" 2>/dev/null | grep -E '^// args: ' | grep -qF -- "$opt" && { echo "$f: already had $opt"; continue; }
     grep -E '^// args: ' "tests/golden/$f.ozen" | grep -qF -- "$opt" || echo "$f: no line with $opt"
   done <<'LIST'
 mix/contents-shown --emit steps
@@ -1194,9 +1194,14 @@ menus/output-contains debug requires
 until/time-from-data --estimates off
 until/schedule-range --estimates off
 estimates/cut-default --estimates off
+estimates/schedule-lowered-wash --warn washInserted
 LIST
   )
   want_eq "paths missing" "" "$out"
+  git cat-file -e lb-start:tests/golden/estimates/schedule-lowered-wash.ozen 2>/dev/null \
+    && fail "estimates/schedule-lowered-wash: not a new input"
+  want_eq "estimates/schedule-lowered-wash: schedule paths" 2 \
+    "$(grep -E '^// args: ' tests/golden/estimates/schedule-lowered-wash.ozen | grep -cE 'debug schedule|--emit schedule')"
   for f in menus/output-contains cue/no-time until/no-data; do
     want_eq "$f: // args: check" 1 "$(grep -cxF '// args: check' "tests/golden/$f.ozen")"
   done
@@ -1210,6 +1215,14 @@ goal_G_LB_GOLDEN_ONLY() {
   want_eq "goldens changed outside 4.2 and 9" "" \
     "$(git diff --name-only lb-start HEAD -- tests/golden | sed -E 's#^tests/golden/##; s#\.(ozen|out)$##' \
        | sort -u | grep -vxF -f <(printf '%s\n' $allowed $changed))"
+  want_eq "inputs removed" "" "$(git diff --diff-filter=D --name-only lb-start HEAD -- tests samples)"
+  want_eq "inputs of 4.2 changed besides their argument lines" "" "$(for f in $allowed; do
+    git cat-file -e "lb-start:tests/golden/$f.ozen" 2>/dev/null || continue
+    cmp -s <(git show "lb-start:tests/golden/$f.ozen" | grep -v '^// args: ') <(grep -v '^// args: ' "tests/golden/$f.ozen") \
+      || echo "$f: body changed"
+    comm -23 <(git show "lb-start:tests/golden/$f.ozen" | grep '^// args: ' | sort) \
+             <(grep '^// args: ' "tests/golden/$f.ozen" | sort) | sed "s#^#$f: lost #"
+  done)"
 }
 goal_G_LB_ONE_LIST() {
   want_eq "built-in names outside builtins.def" 0 \
@@ -1236,14 +1249,26 @@ goal_G_LB_TYP023() {
   want_eq "files of other layers" "" "$(grep '^bad: ' <<< "$out")"
 }
 goal_G_LB_LAYERS_END() {
-  want_ge1 "layer exceptions" "$(grep -c . scripts/layer-exceptions.txt 2>/dev/null)"
+  want_ge1 "layer exceptions" "$(grep -cvE '^(#|$)' scripts/layer-exceptions.txt 2>/dev/null)"
   want_eq "layer exceptions marked B" 0 "$(grep -cP '\tB\t' scripts/layer-exceptions.txt 2>/dev/null)"
   want_eq "estimates-separate exceptions marked B" 0 "$(grep -cP '\tB\t' scripts/estimates-separate-exceptions.txt)"
+}
+
+goal_G_LB_OWNERS() {
+  want_eq "ozni_schedule names in plan.c" "ozni_schedule_best ozni_schedule_end" \
+    "$(git grep -ohE '\bozni_schedule\w*' core/src/plan.c | sort -u | tr '\n' ' ' | sed 's/ $//')"
+  want_eq "ozni_schedule functions of sched.h" "ozni_schedule_best ozni_schedule_end" \
+    "$(git grep -ohE '\bozni_schedule\w*\s*\(' core/src/sched.h | tr -d ' (' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+  want_eq "static functions and tables in headers" "" \
+    "$(git grep -nE '^static [^(]*[(=]' -- 'core/src/*.h' | grep -v 'static inline')"
+  want_eq "files that emit EST and ASM010" "core/src/estimate_stage.c" \
+    "$(git grep -lE 'OZNI_D_EST_|OZNI_D_ASM_estimatedDuration' -- core/src cli/src)"
 }
 goal_G_LB_SURFACE() {
   local p out
   git rev-parse -q --verify lb-start >/dev/null || { fail "lb-start: no such tag"; return; }
-  out=$(for p in stdlib estimates schemas renderers bindings phrases samples core/include VERSION; do
+  out=$(for p in stdlib estimates schemas renderers bindings phrases samples core/include VERSION \
+                 tests/cli core/tests tests/props tests/samples; do
     [ -n "$(git ls-tree -r --name-only lb-start -- "$p" | head -n 1)" ] || echo "no tracked file: $p"
     git diff --quiet lb-start HEAD -- "$p" || echo "changed: $p"
   done)

@@ -279,7 +279,7 @@ Each checkable claim has one item ID. A checker "finds" something when it prints
 
   P0-2 records the exact argument line of each input (the kitchen, options and entry that its present line uses). The three inputs of F5 with no line first get `// args: check`.
 - **S1689** Each commit that adds these lines changes files under `tests/golden/` only, and has a line in `scripts/red-first-exceptions.txt` with its reason (`G-REPO-SEPARATION`, `G-REPO-RED-FIRST`).
-- **S1690** The files changed under `tests/golden/` in `lb-start..HEAD` are the inputs of the table above, their `.out` files, and the `.out` files of the contexts of the `- Changed output:` lines of §9 (`G-LB-GOLDEN-ONLY`).
+- **S1690** The files changed under `tests/golden/` in `lb-start..HEAD` are the inputs of the table above, their `.out` files, and the `.out` files of the contexts of the `- Changed output:` lines of §9; no input under `tests/` or `samples/` is removed, and an input of the table that was there at `lb-start` changes only by gaining argument lines (`G-LB-GOLDEN-ONLY`).
 
 ### 4.3 The gate holes (L3; D271, D272, Q37)
 
@@ -344,13 +344,13 @@ Each checkable claim has one item ID. A checker "finds" something when it prints
 - **S1737** `ozni_decl_word` is defined in `parse.c` and `ozni_default_limits` in `ctx.c`.
 - **S1738** No output-layer file emits a diagnostic: the four diagnostics of `schedule_text` are emitted by the schedule stage, before the text is written, inside the index window of `schedule_dish` (rule diag with no exception).
 - **S1739** The check of coverage and its text are two functions; the check writes no text.
-- **S1740** `sema_int.h` holds the types shared by the parts of `sema`; no header of `core/src` defines an ordinary `static` function or a `static` table.
+- **S1740** `sema_int.h` holds the types shared by the parts of `sema`; no header of `core/src` defines an ordinary `static` function or a `static` table (`G-LB-OWNERS`).
 - **S1741** `dish.c` defines `eval_dish`, `ozni_sema_run` and `ozni_sema_std`.
 - **S1742** `plan.c` holds the schedule part; no check-layer file includes `sched.h`.
 - **S1743** `ir_out.c`, `record_out.c` and `plan_out.c` hold the IR writer, the record writer, and the schedule and steps writers; `plan.c` calls none of them (the driver does).
 - **S1744** The names of the estimate of `until:` (`until_est`, `ozni_est_until`, `until_timed`, `until_lo`, `until_hi`, `step_time_unknown`, `estimated_steps`) appear only in files of the analysis, schedule and output layers, and in their declarations in `sema_int.h` (I15, F19).
-- **S1745** The policy of the schedule (its attempts and its iterations) and its scoring are in `sched.c`; `plan.c` passes the scoring inputs as data.
-- **S1746** No check-layer file calls an `ozni_estimate_*` function, except the C1 exceptions of D273; `EST001`, `EST002` and `ASM010` are emitted in `estimate_stage.c` (rule est).
+- **S1745** The policy of the schedule (its attempts and its iterations) and its scoring are in `sched.c`; `plan.c` passes the scoring inputs as data; `plan.c` names no `ozni_schedule*` but `ozni_schedule_best` and `ozni_schedule_end`, and `sched.h` declares no other (`G-LB-OWNERS`).
+- **S1746** No check-layer file calls an `ozni_estimate_*` function, except the C1 exceptions of D273; `EST001`, `EST002` and `ASM010` are emitted in `estimate_stage.c` (rule est), and in no other file of `core/src` or `cli/src` (`G-LB-OWNERS`).
 - **S1747** `TYP023` is emitted only by check-layer files.
 - **S1748** The six rows of the estimates fields are in `estimate_fields.def`, included by `fields.def` at their place, with a layer exception marked C1; the check of the heating section is in `estimate_stage.c`.
 - **S1749** `Hardness` and `nominalCutSize` are in `estimate_items.def`, included by `lang_items.def`, with a layer exception marked C1; no description of `lang_items.def` names `heating`.
@@ -360,7 +360,7 @@ Each checkable claim has one item ID. A checker "finds" something when it prints
 
 - **S1751** After each task of Phases 1–3, the comparison of `lb-start` and `HEAD` gives 0 differences besides the allowed ones (`G-LB-SAME`).
 - **S1752** At each phase gate, `CC=clang scripts/build-plain.sh HEAD` builds, and `core/tests/check-symbols.sh` passes on each object of the core of the gcc and the clang build (`G-LB-LOCAL`).
-- **S1753** Nothing under `stdlib/`, `estimates/`, `schemas/`, `renderers/`, `bindings/`, `phrases/`, `samples/` or `core/include/`, and not `VERSION`, changes in `lb-start..HEAD`; each of these paths names tracked files at `lb-start` (`G-LB-SURFACE`).
+- **S1753** Nothing under `stdlib/`, `estimates/`, `schemas/`, `renderers/`, `bindings/`, `phrases/`, `samples/` or `core/include/`, and not `VERSION`, changes in `lb-start..HEAD`, nor the expectations under `tests/cli/`, `core/tests/`, `tests/props/` and `tests/samples/` (D260); each of these paths names tracked files at `lb-start` (`G-LB-SURFACE`).
 - **S1754** The lint takes at most `LINT_BASE_MS` plus 2000 ms (Q32), where `LINT_BASE_MS` in `scripts/goals.sh` equals the median recorded in §9 at P0-2 (`G-LB-LINT-TIME`).
 - **S1755** Each commit that changes a checker of the ten pairs follows a commit that changed its self-test since the checker's previous change, and the self-test fails at the commit's parent with `<n> cases, <k> failed`, `k ≥ 1`. The pairs: `scripts/test-compare-outputs.sh` for `scripts/compare-outputs.py` and `scripts/build-plain.sh`; `scripts/test-check-layers.sh`, `scripts/test-check-tables.sh`, `scripts/test-check-severity-table.sh`, `scripts/test-check-lang-items.sh`, `scripts/test-check-estimates-separate.sh`, `scripts/test-check-estimates-layer.sh`, `scripts/test-check-diag-registry.sh` for the checker of the same name; `scripts/test-goals.sh` for `scripts/goals.sh` without its `goal_G_*` functions other than `goal_G_CORE_DIAG_APPEND` and without the line `LINT_BASE_MS=` (D264) (`G-LB-TEST-FIRST`).
 - **S1756** The commits `Plan goals:` change only what D264 allows them to; each checker of the pairs changes at least once in `lb-start..HEAD` (`G-LB-TEST-FIRST`).
@@ -432,7 +432,7 @@ rm -rf "$w"
 
 # G-LB-GOLDEN: each input of §4.2 gained the argument lines of its paths, naming their options (S1688)
 while read -r f opt; do
-  git show "lb-start:tests/golden/$f.ozen" | grep -E '^// args: ' | grep -qF -- "$opt" && { echo "$f: already had $opt"; continue; }
+  git show "lb-start:tests/golden/$f.ozen" 2>/dev/null | grep -E '^// args: ' | grep -qF -- "$opt" && { echo "$f: already had $opt"; continue; }
   grep -E '^// args: ' "tests/golden/$f.ozen" | grep -qF -- "$opt" || echo "$f: no line with $opt"
 done <<'EOF'
 mix/contents-shown --emit steps
@@ -457,15 +457,26 @@ menus/output-contains debug requires
 until/time-from-data --estimates off
 until/schedule-range --estimates off
 estimates/cut-default --estimates off
+estimates/schedule-lowered-wash --warn washInserted
 EOF
                                                 # empty
 for f in menus/output-contains cue/no-time until/no-data; do grep -cxF '// args: check' "tests/golden/$f.ozen"; done  # each 1
+git cat-file -e lb-start:tests/golden/estimates/schedule-lowered-wash.ozen; echo $?    # not 0 (a new input)
+grep -E '^// args: ' tests/golden/estimates/schedule-lowered-wash.ozen | grep -cE 'debug schedule|--emit schedule'  # 2
 
 # G-LB-GOLDEN-ONLY: the goldens changed are those of §4.2 and of the changed outputs of §9 (S1690)
 allowed=$(sed -n '/^### 4\.2/,/^### 4\.3/p' $LB | grep '^| ' | grep -oE '`[a-z-]+/[a-z0-9-]+`' | tr -d '`' | sort -u)
 changed=$(git show "HEAD:$LB" | sed -n 's#^- Changed output: tests/golden/\([^ ]*\)\.ozen .*#\1#p' | sort -u)
 git diff --name-only lb-start HEAD -- tests/golden | sed -E 's#^tests/golden/##; s#\.(ozen|out)$##' \
   | sort -u | grep -vxF -f <(printf '%s\n' $allowed $changed)    # empty
+git diff --diff-filter=D --name-only lb-start HEAD -- tests samples                  # empty
+for f in $allowed; do                           # an input of §4.2 gains argument lines only
+  git cat-file -e "lb-start:tests/golden/$f.ozen" 2>/dev/null || continue
+  cmp -s <(git show "lb-start:tests/golden/$f.ozen" | grep -v '^// args: ') <(grep -v '^// args: ' "tests/golden/$f.ozen") \
+    || echo "$f: body changed"
+  comm -23 <(git show "lb-start:tests/golden/$f.ozen" | grep '^// args: ' | sort) \
+           <(grep '^// args: ' "tests/golden/$f.ozen" | sort) | sed "s#^#$f: lost #"
+done                                            # empty
 
 # G-LB-ONE-LIST: the built-in functions are listed once (S1715)
 git grep -nE '\{"(ceil|floor|min|max|len|split|volume)", *[0-9]|"(ceil|floor|min|max|len|split|volume)", *"(ceil|floor|min|max|len|split|volume)"' \
@@ -485,12 +496,19 @@ for f in $(git grep -l OZNI_D_TYP_untilTarget -- core/src); do echo "$f $(layer_
                                                 # no "bad:" line, and files >= 1
 
 # G-LB-LAYERS-END: no exception of this plan is left (S1714, S1759; P3-11, P4-4)
-grep -c . scripts/layer-exceptions.txt          # >= 1 (the C1 and C2 lines)
+grep -cvE '^(#|$)' scripts/layer-exceptions.txt # >= 1 (the C1 and C2 lines)
 grep -cP '\tB\t' scripts/layer-exceptions.txt               # 0
 grep -cP '\tB\t' scripts/estimates-separate-exceptions.txt  # 0
 
+# G-LB-OWNERS: the moved pieces stay with their owners (S1740, S1745, S1746; P4-3, P4-4)
+git grep -ohE '\bozni_schedule\w*' core/src/plan.c | sort -u          # ozni_schedule_best, ozni_schedule_end
+git grep -ohE '\bozni_schedule\w*\s*\(' core/src/sched.h | sort -u   # the same two, each with "("
+git grep -nE '^static [^(]*[(=]' -- 'core/src/*.h' | grep -v 'static inline'   # empty
+git grep -lE 'OZNI_D_EST_|OZNI_D_ASM_estimatedDuration' -- core/src cli/src     # core/src/estimate_stage.c only
+
 # G-LB-SURFACE: no file outside the scope changed (S1753)
-for p in stdlib estimates schemas renderers bindings phrases samples core/include VERSION; do
+for p in stdlib estimates schemas renderers bindings phrases samples core/include VERSION \
+         tests/cli core/tests tests/props tests/samples; do
   [ -n "$(git ls-tree -r --name-only lb-start -- "$p" | head -n 1)" ] || echo "no tracked file: $p"
   git diff --quiet lb-start HEAD -- "$p" || echo "changed: $p"
 done                                            # empty
@@ -642,13 +660,13 @@ scripts/goals.sh --local G-CORE-LAYERS G-CORE-TABLES G-TYPE-SEVERITY-TABLE G-COR
 | S1737 | placement | `G-CORE-LAYERS` (the dir exceptions of the two names removed); `G-LB-SAME` | move the function back | P2-1 |
 | S1738 | placement, order | `G-CORE-LAYERS` (rule diag, no exception for output files); `G-LB-SAME` (the SCH levels of the estimated schedules) | emit after the window of `schedule_dish` | P3-1 |
 | S1739 | placement | `G-CORE-LAYERS` (rule ask on the check function); `G-LB-SAME` | write the text from the check function | P3-1 |
-| S1740 | compiler rule | `G-LB-LOCAL` (gcc and clang with `-Werror`); `G-CORE-FLAGS` in CI; P3-2 condition `git grep -nE '^static [^(]*[(=]' -- 'core/src/*.h'` gives only `static inline` lines | define a `static` table in `sema_int.h` | P3-2 |
+| S1740 | compiler rule | `G-LB-LOCAL` (gcc and clang with `-Werror`); `G-CORE-FLAGS` in CI; `G-LB-OWNERS`; P3-2 condition `git grep -nE '^static [^(]*[(=]' -- 'core/src/*.h'` gives only `static inline` lines | define a `static` table in `sema_int.h` | P3-2 |
 | S1741 | placement | `G-CORE-LAYERS` (`dish.c` in the driver layer); `G-CORE-UNIT` | leave `ozni_sema_run` in `sema.c` | P3-3 |
 | S1742 | placement | `G-CORE-LAYERS` (rule dir: no check file includes `sched.h`) | include `sched.h` in `sema.c` | P3-4 |
 | S1743 | placement | `G-CORE-LAYERS` (rule dir: `plan.c` → output is an edge to the right) | call `steps_json` from `plan.c` | P3-5 to P3-7 |
 | S1744 | placement (data) | `G-LB-UNTIL-EST`; `G-LB-SAME` (the IR text of the estimated nodes, `SCH012`, the record) | write the time at check time again | P3-5, P3-9 |
-| S1745 | placement | `G-CORE-LAYERS` (`plan.c` uses `ozni_schedule*` only); `G-LB-SAME` (all schedules) | keep the scoring in `plan.c` | P3-8 |
-| S1746 | placement | `G-CORE-LAYERS` (rules dir and est) | call `ozni_estimate_until` from the check part | P3-9 |
+| S1745 | placement | `G-CORE-LAYERS` (`plan.c` uses `ozni_schedule*` only); `G-LB-OWNERS`; `G-LB-SAME` (all schedules) | keep the scoring in `plan.c` | P3-8 |
+| S1746 | placement | `G-CORE-LAYERS` (rules dir and est); `G-LB-OWNERS` | call `ozni_estimate_until` from the check part | P3-9 |
 | S1747 | placement | `G-LB-TYP023`; `G-LB-SAME` (the goldens of `TYP023`) | move `TYP023` with the estimate | P3-9 |
 | S1748 | placement, order | `G-LB-SAME` (`debug fields`); `tests/cli/lr-debug-fields.sh` (`G-CLI-TESTS`); `G-CORE-LAYERS` (the C1 exception) | include the file at the end of `fields.def` | P3-10 |
 | S1749 | placement | `G-CORE-ESTIMATES-SEPARATE` (the B lines removed); `G-CORE-LANG-ITEMS` (S1697) | leave a description naming heating | P3-10 |
