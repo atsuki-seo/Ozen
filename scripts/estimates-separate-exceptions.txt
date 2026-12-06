@@ -1,10 +1,13 @@
 # FILE<TAB>TEXT<TAB>PLAN<TAB>REASON: a line of core/src or cli/src outside estimate.c and estimate.h that names
 # heating, hardness, Hardness or nominalCutSize (G-CORE-ESTIMATES-SEPARATE). TEXT is the whole line without its
-# surrounding blanks; PLAN is B or C, the plan that removes it.
+# surrounding blanks; PLAN is B, C1 or C2, the plan that removes it.
 core/src/defcheck.c	static void heating(checker *k, ozni_index at, const char *owner) {	B	the check of the heating section moves with the estimates fields to their own table
 core/src/defcheck.c	{"ingredient.props", "heating", "props.heating", "estimates"},	B	the hint for a heating field under props moves with the estimates fields
 core/src/defcheck.c	{"ingredient.props", "hardness", "props.hardness", "estimates"},	B	the hint for a hardness field under props moves with the estimates fields
 core/src/defcheck.c	heating(k, c, row->inside);	B	the call of the heating check moves with it
+core/src/defcheck.c	FIELD_HEATING,	B	the kind of the heating section moves with the estimates fields
+core/src/defcheck.c	bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES ||	B	the kind of the heating section moves with the estimates fields
+core/src/defcheck.c	} else if (sort == FIELD_HEATING) {	B	the check of the heating section moves with the estimates fields
 core/src/fields.def	OZNI_FIELD("ingredient.estimates", "heating", HEATING, "Section", "ingredient.heating")	B	the estimates fields move to their own table
 core/src/fields.def	OZNI_FIELD("ingredient.estimates", "hardness", VALUE, "Hardness", "")	B	the estimates fields move to their own table
 core/src/fields.def	OZNI_FIELD("ingredient.heating", "heatUp", QUANTITY, "Time", "")	B	the fields of the heating section move to their own table
@@ -17,6 +20,6 @@ core/src/lang_items.def	OZNI_LANG(Hardness, enum, _, "The enum of the hardness o
 core/src/lang_items.def	OZNI_LANG(done, value, doneness, "The state a hazardous food must reach, and the end of the heating model.")	B	a description that names the heating model
 core/src/lang_items.def	OZNI_LANG(cut, value, shape, "The state whose style and size give the thickness that heating depends on.")	B	a description that names the heating model
 core/src/lang_items.def	OZNI_LANG(nominalCutSize, property, _, "The size of a cut style that states no size.")	B	a language item that only the estimates read
-core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C	the message of the removed heating() goes with the removal
-core/src/parse.c	ozni_str args[2] = {{"heating()", 9}, {"until:", 6}};	C	the message of the removed heating() goes with the removal
-core/src/resolve.c	static const char *const names[] = {"ceil", "floor", "min", "max", "len", "split", "volume", "kitchen", "heating"};	C	the bare name heating passes as a built-in until it is removed
+core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C1	the message of the removed heating() goes with the removal
+core/src/parse.c	ozni_str args[2] = {{"heating()", 9}, {"until:", 6}};	C1	the message of the removed heating() goes with the removal
+core/src/resolve.c	static const char *const names[] = {"ceil", "floor", "min", "max", "len", "split", "volume", "kitchen", "heating"};	C1	the bare name heating passes as a built-in until it is removed

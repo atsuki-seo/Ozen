@@ -3,20 +3,22 @@
 
 import re, subprocess, sys
 
+PLANS = ("B", "C1", "C2")
 listed, malformed = [], 0
 with open(sys.argv[1], encoding="utf-8") as f:
     for n, line in enumerate(f, 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         fields = line.rstrip("\n").split("\t")
-        if len(fields) != 4 or fields[2] not in ("B", "C") or not fields[3].strip():
-            print(f"{sys.argv[1]}:{n}: want FILE<TAB>TEXT<TAB>B or C<TAB>REASON", file=sys.stderr)
+        if len(fields) != 4 or fields[2] not in PLANS or not fields[3].strip():
+            print(f"{sys.argv[1]}:{n}: want FILE<TAB>TEXT<TAB>B, C1 or C2<TAB>REASON", file=sys.stderr)
             malformed += 1
             continue
         listed.append((fields[0], fields[1]))
-files = subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/estimate.c", ":!core/src/estimate.h"],
+files = subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/estimate*"],
                        capture_output=True, text=True, check=True).stdout.split()
-word = re.compile(r"\b(heating|hardness|Hardness|nominalCutSize)\b")
+# Only letters and digits make a word, so that FIELD_HEATING is found and preheating is not.
+word = re.compile(r"(?<![A-Za-z0-9])(heating|hardness|nominalcutsize)(?![A-Za-z0-9])", re.I)
 hits = []
 for path in files:
     with open(path, encoding="utf-8", errors="replace") as f:
