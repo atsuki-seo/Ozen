@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+set -uo pipefail
+
+here=$(cd "$(dirname "$0")" && pwd)
+patterns=$here/rc-third-party.txt
+allowed=$here/email-allowed.txt
+address='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+
+[ $# -gt 0 ] || { echo "usage: $0 RANGE..." >&2; exit 2; }
+for f in "$patterns" "$allowed"; do
+  [ -s "$f" ] || { echo "push-range: $f missing or empty" >&2; exit 2; }
+done
+commits=$(git rev-list "$@" 2>/dev/null) || { echo "push-range: not a range: $*" >&2; exit 2; }
+n=$(grep -c . <<< "$commits")
+
+added=$(git log -p -U0 --no-color --no-ext-diff --no-renames --diff-merges=first-parent --format='commit %h' "$@" |
+  awk -v a=scripts/rc-third-party.txt -v b=scripts/email-allowed.txt '
+    /^commit [0-9a-f]+$/ { c = $2; hunk = 0; next }
+    /^diff --git / { hunk = 0; next }
+    /^@@ / { hunk = 1; next }
+    !hunk && /^\+\+\+ / { p = substr($0, 5); sub(/^b\//, "", p); next }
+    hunk && /^\+/ && p != a && p != b { print c "\t" p "\t" substr($0, 2) }')
+m=$(grep -c . <<< "$added")
+
+messages=$(git log --format='%x01%h%n%B' "$@")
+
+findings=$(
+  printf '%s\n' "$added" | awk -F '\t' -v hits="$(grep -nEi -f "$patterns" <(cut -f3- <<< "$added") | cut -d: -f1)" '
+    BEGIN { split(hits, h, "\n"); for (i in h) hit[h[i]] = 1 }
+    NR in hit { print $1 " " $2 ": a third-party name: " $3 }'
+  { printf '%s\n' "$added" | awk -F '\t' '{ print $1 " " $2 "\t" $3 }'
+    printf '%s\n' "$messages" | awk '/^\001/ { c = substr($0, 2); next } { print c " message\t" $0 }'
+  } | awk -F '\t' -v re="$address" '
+    NR == FNR { if (!/^#/ && NF == 2) ok[++k] = $1; next }
+    { s = $0; sub(/^[^\t]*\t/, "", s)
+      while (match(s, re)) {
+        a = substr(s, RSTART, RLENGTH); s = substr(s, RSTART + RLENGTH); good = 0
+        for (i = 1; i <= k; i++) if (a ~ ("^(" ok[i] ")$")) good = 1
+        if (!good) print $1 ": an address that no line allows: " a
+      } }' "$allowed" -
+)
+k=$(grep -c . <<< "$findings")
+[ "$k" -eq 0 ] || printf '%s\n' "$findings"
+echo "push-range: $n commits, $m added lines, $k findings"
+[ "$n" -gt 0 ] && [ "$k" -eq 0 ]
