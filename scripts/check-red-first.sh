@@ -53,7 +53,6 @@ expectation_kind() {
   case "$1" in
     spec/fixtures/*) echo fixture ;;
     spec/samples/*.yaml) echo vocab-sample ;;
-    proto/tests/golden/*.out) echo proto-golden ;;
     tests/golden/*.out) echo core-golden ;;
     samples/*/expect.yaml) echo sample ;;
     renderers/test/*.test.mjs) echo rtest ;;
@@ -67,7 +66,6 @@ build_once() {
   local what=$1
   case " $built " in *" $what "*) return 0 ;; esac
   case "$what" in
-    proto) proto/scripts/build-all.sh --only gcc-release >/dev/null 2>&1 || exit 3 ;;
     core) scripts/build-core.sh --only core-gcc-release >/dev/null 2>&1 || exit 3 ;;
   esac
   built="$built $what"
@@ -82,9 +80,6 @@ run_one() {
       python3 -B -m unittest discover -s tools -t . -p 'test_*.py' -k "$id" >/dev/null 2>&1 ;;
     vocab-sample)
       python3 -B tools/vocabcheck/vocabcheck.py sample "$path" >/dev/null 2>&1 ;;
-    proto-golden)
-      name=${path#proto/tests/golden/}
-      build_once proto && proto/scripts/run-golden.sh build/gcc-release/ozenproto --only "${name%.out}" >/dev/null 2>&1 ;;
     core-golden)
       name=${path#tests/golden/}
       name=${name%/expected.out}
