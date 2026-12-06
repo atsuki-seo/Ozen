@@ -609,14 +609,16 @@ goal_G_VOCAB_CHECK() {
 
 
 nofloat() {
-  local inc=$1 src=$2 hdrs=$3 f
+  local inc=$1 src=$2 hdrs=$3 f files
   if ( for f in $src/*.c; do gcc -std=c2x -O2 -mgeneral-regs-only $inc -c "$f" -o /dev/null || exit 1; done ) >/dev/null 2>&1; then
     pass "nofloat compile"
   else
     fail "nofloat compile"
   fi
-  want_eq "token files missing" 0 "$(for f in $hdrs; do [ -f "$f" ] || echo "$f"; done | wc -l)"
-  want_eq "float/double tokens" 0 "$(for f in $hdrs; do gcc -x c -fpreprocessed -dD -E -P "$f" 2>/dev/null; done | grep -wE 'float|double' | wc -l)"
+  files=($hdrs)
+  want_none "token files missing" "${#files[@]}" "$(for f in "${files[@]}"; do [ -f "$f" ] || echo "$f"; done | wc -l)"
+  want_none "float/double tokens" "$(for f in "${files[@]}"; do [ -f "$f" ] && echo "$f"; done | wc -l)" \
+    "$(for f in "${files[@]}"; do gcc -x c -fpreprocessed -dD -E -P "$f" 2>/dev/null; done | grep -wE 'float|double' | wc -l)"
 }
 
 skip() { printf 'skip  %s\n' "$1"; }
