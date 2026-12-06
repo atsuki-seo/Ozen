@@ -1,4 +1,5 @@
 // args: debug record --record
+// args: check --format json --emit record --record
 source homeNotes {
   kind: "notebook"
 }

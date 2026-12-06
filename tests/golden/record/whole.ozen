@@ -1,4 +1,5 @@
 // args: check --record
+// args: check --format json --emit record --record
 source homeNotes {
   kind: "notebook"
   title: "Example notebook"
