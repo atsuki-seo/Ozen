@@ -59,9 +59,12 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
   the compiler, the standard library, the renderers and the platforms.
 - Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5 and
   listed in [scripts/plan-goals.txt](scripts/plan-goals.txt). They run by hand at each task
-  and phase gate; no hook or CI job runs them. When a plan ends, its §9 records the result,
-  the goals that keep a lasting rule become lint or standing goals, and the rest are
-  removed. The removal commit, named in §9, is where to run them again.
+  and phase gate; no hook or CI job runs them. A plan is in progress while its item in the
+  list of plans of `.rulesync/rules/overview.md` ends with
+  `In progress: its goals are in scripts/plan-goals.txt.`; `G-REPO-SETUP` accepts plan goals
+  only for such a plan, under the goal prefix its item names. When a plan ends, its §9
+  records the result, the goals that keep a lasting rule become lint or standing goals, and
+  the rest are removed. The removal commit, named in §9, is where to run them again.
 
 Every goal is listed in exactly one of `scripts/lint.txt`, `ci/goals.txt` and
 `scripts/plan-goals.txt`, and every CI job in `ci/jobs.txt`; `G-REPO-SETUP` checks both.
@@ -73,6 +76,40 @@ reads their result from CI: from the newest successful run of `ci.yml` that cove
 from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--local`
 runs them on this machine instead. In the same way, a self-test whose line in
 `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
+
+## Writing goals
+
+- A goal that runs no check fails. A count that must be zero is checked with `want_grep0`
+  (a search that must find nothing) or `want_none LABEL EXAMINED FOUND`, which fails as well
+  when nothing was examined; `G-REPO-GATES-NONEMPTY` refuses a count compared with 0 by
+  `want_eq`.
+- A goal declares the tools of the fixed list of `scripts/check-gates.py` with `need` and the
+  Python modules with `need_py`, for every script it calls, to any depth. Any other command
+  it or those scripts run must be a line of [scripts/base-tools.txt](scripts/base-tools.txt)
+  (`TOOL<TAB>REASON`), the commands every machine that runs a gate has;
+  `G-REPO-GATES-NEED` checks both, and `scripts/goals.sh --lint` and `--job` stop before the
+  first goal when a base tool is missing.
+- A workflow step does not swallow a failure: no `continue-on-error`, `|| true`, `|| :`,
+  `|| exit 0`, `|| echo`, `set +e` or `set +o pipefail`, and every workflow of
+  `ci/jobs.txt` runs its steps in bash with pipefail. The call of `scripts/goals.sh --job JOB`
+  is a line of its own. An exception that a job needs is a line of
+  [scripts/workflow-exceptions.txt](scripts/workflow-exceptions.txt) with its reason.
+
+## Hooks and addresses
+
+`scripts/setup.sh` turns on two hooks:
+
+- pre-commit: the lint goals on a copy of the index. Fix what it reports; do not skip it.
+- pre-push: for each pushed ref, the tree of the pushed commit, read into a temporary
+  folder, runs `G-REPO-NOREPLY` and `G-REPO-NO-THIRD-PARTY`, and
+  [scripts/check-push-range.sh](scripts/check-push-range.sh) reads the lines that every
+  pushed commit adds and the commit messages. Neither reads the working tree or the
+  index, so a fix that is not committed does not count.
+
+Commits use the GitHub noreply address. Every address in a tracked file or a commit
+message must match a line of [scripts/email-allowed.txt](scripts/email-allowed.txt): the
+noreply address, addresses at `example.org` and `example.invalid`, and the noreply
+addresses of GitHub and of the co-author line.
 
 ## CI
 
