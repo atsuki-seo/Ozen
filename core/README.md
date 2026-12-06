@@ -3,10 +3,33 @@
 `core/` is the compiler in C23 with no I/O of its own: parsing, imports, compile-time
 evaluation, type checking (dimensions, states, linear use of quantities and resources),
 the IR, and the scheduler. The [estimates](../reference/estimates.md) are a stage of their own
-(`src/estimate.c`): after each dish is checked, they read the data of the package
-[`estimates`](../estimates/README.md) and report only `ASM010` and the codes of `EST`. The [`ozen` command](../cli/README.md) reads the files and
-calls it, and the [platform bindings](../bindings/README.md) call it from Swift,
+(`src/estimate_stage.c`): the check queues what it asks of them, and after each dish is
+checked they read the data of the package [`estimates`](../estimates/README.md) and report
+only `ASM010` and the codes of `EST`. The [`ozen` command](../cli/README.md) reads the files
+and calls it, and the [platform bindings](../bindings/README.md) call it from Swift,
 JavaScript, and JNI.
+
+## Layers
+
+Each file of `src/`, `include/` and `../cli/src/` belongs to one layer, listed in
+[`scripts/layers.txt`](../scripts/layers.txt). From left to right:
+base, check, analysis, schedule, output, driver and entry.
+
+| Layer | Files |
+|---|---|
+| base | memory, strings, numbers, the context, the diagnostics and the tables of names (`lang_items.def`, `builtins.def`, `emit.def`, `diag_codes.def`, `diag_layers.def`) |
+| check | lexing, parsing, resolving, the check of definitions (`defcheck.c`) and of dishes (`sema.c`, `sema_int.h`), the requests to the estimates (`estimate_req.h`) |
+| analysis | the estimates (`estimate.c`, `estimate_stage.c`, `estimate_fields.def`, `estimate_items.def`) |
+| schedule | the scheduler (`sched.c`) and the plan of a menu (`plan.c`) |
+| output | the writers of the IR, the record, the plan and the definitions (`ir_out.c`, `record_out.c`, `plan_out.c`, `defs.c`, `render.c`) |
+| driver | the steps of a dish and of a bundle (`dish.c`, `check.c`, `bundle.c`) |
+| entry | the public API (`api.c`, `include/ozen.h`) and the `ozen` command |
+
+A file may include and call only what its own layer and the layers to its left define;
+output files report no diagnostic, the check does not read which outputs were asked for, and
+the analysis reports only its own codes. `scripts/check-layers.py` checks these rules, and
+[`scripts/layer-exceptions.txt`](../scripts/layer-exceptions.txt) lists the uses that are
+allowed until a later plan removes them.
 
 ## Public API
 

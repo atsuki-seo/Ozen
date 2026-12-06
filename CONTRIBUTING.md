@@ -77,6 +77,22 @@ from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--
 runs them on this machine instead. In the same way, a self-test whose line in
 `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
 
+## Layers and tables
+
+Each file of the core and the command belongs to a layer of
+[scripts/layers.txt](scripts/layers.txt) (see [core/README.md](core/README.md#layers)).
+`scripts/check-layers.py` (`G-CORE-LAYERS`) checks that a file uses only its own layer and
+the layers to its left; a use that a later plan removes is a line of
+[scripts/layer-exceptions.txt](scripts/layer-exceptions.txt) with that plan and its reason,
+and a line that no longer matches fails. A new file of `core/src` or `cli/src` needs its
+line in `scripts/layers.txt`. `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
+tables of the core with the tables of the reference and the bindings that repeat them.
+
+A change that must not change any output, such as a move between files, is checked with
+`scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
+commit without CMake, and the script runs two builds on the inputs it is given, in every
+context and output path, and compares their outputs.
+
 ## Writing goals
 
 - A goal that runs no check fails. A count that must be zero is checked with `want_grep0`
