@@ -14,6 +14,7 @@ export HOME="$work/home" GIT_CONFIG_NOSYSTEM=1
 mkdir -p "$HOME"
 name=$(sed -n '1s/\\b//gp' "$here/rc-third-party.txt")
 zero=0000000000000000000000000000000000000000
+other=me@personal; other=$other.test
 clone=$work/clone
 
 cases=0
@@ -22,7 +23,8 @@ failed=0
 git init -q --bare "$work/remote.git"
 git init -q -b main "$clone"
 mkdir -p "$clone/scripts" "$clone/.githooks"
-cp "$here/goals.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$here/check-push-range.sh" "$clone/scripts/"
+cp "$here/goals.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$here/check-push-range.sh" \
+  "$here/base-tools.txt" "$clone/scripts/"
 cp -p "$top/.githooks/pre-push" "$clone/.githooks/pre-push"
 printf 'notes\n' > "$clone/notes.txt"
 g() { git -C "$clone" "$@"; }
@@ -114,6 +116,23 @@ put scripts/rc-third-party.txt '\bZyxwv\b'
 sed -i 's/want_grep0 "matches"/pass "matches"; : /' "$clone/scripts/goals.sh"
 push_case goals-edited refuse main
 
+# The range is checked by the check-push-range.sh and the lists of the remote tree, not by those of the push.
+put notes.txt "uses $name here"
+sed -i "/$name/d" "$clone/notes.txt"; sed -i '1a exit 0' "$clone/scripts/check-push-range.sh"
+g commit -q -am "remove it"
+push_case range-checker-edited refuse main
+
+put notes.txt "write to $other"
+sed -i "/$other/d" "$clone/notes.txt"; printf '%s\tthe case of a list\n' "${other//./[.]}" >> "$clone/scripts/email-allowed.txt"
+g commit -q -am "allow it"
+push_case range-list-edited refuse main
+
+put scripts/base-tools.txt "$(printf 'zzz-no-such-tool\tthe case of a missing tool')"
+push_case base-tool-missing refuse main
+
+g rm -q scripts/base-tools.txt; g commit -q -m "drop the list"
+push_case base-tools-list-missing refuse main
+
 g checkout -q -b topic
 put notes.txt "uses $name here"
 sed -i "/$name/d" "$clone/notes.txt"; g commit -q -am "remove it"
@@ -129,9 +148,26 @@ put notes.txt "uses $name here"
 hook_case delete-ref 0 '^$' <<< "(delete) $zero refs/heads/gone $(g rev-parse HEAD)"
 g reset -q --hard origin/main
 
+put notes.txt "clean"; first=$(g rev-parse HEAD)
+g checkout -q -b topic origin/main; put notes.txt "uses $name here"; second=$(g rev-parse HEAD)
+g checkout -q main
+hook_case two-refs-second-bad 1 '^push-range: 1 commits, 1 added lines, 1 findings$' <<< \
+  "refs/heads/main $first refs/heads/main $(g rev-parse origin/main)
+refs/heads/topic $second refs/heads/topic $zero"
+g branch -q -D topic
+g reset -q --hard origin/main
+
+hook_case unreadable-sha 1 '^pre-push: refs/heads/main: cannot read ' \
+  <<< "refs/heads/main 1234567890123456789012345678901234567890 refs/heads/main $(g rev-parse origin/main)"
+
 g tag v1 origin/main
 push_case tag-at-pushed-commit pass refs/tags/v1
 
+# goals.sh of the push counts its calls: one per pushed ref, not one per commit.
+g mv scripts/goals.sh scripts/goals-real.sh
+printf '#!/usr/bin/env bash\necho call >> "%s"\nexec bash "$(dirname "$0")/goals-real.sh" "$@"\n' "$work/calls" > "$clone/scripts/goals.sh"
+chmod +x "$clone/scripts/goals.sh"; g add scripts/goals.sh; g commit -q -m "count the calls"
+: > "$work/calls"
 for i in $(seq 1 50); do put "many/$i.txt" "line $i"; done
 start=$(date +%s%N)
 push_case range-50-commits pass main
@@ -139,6 +175,11 @@ ms=$(( ($(date +%s%N) - start) / 1000000 ))
 cases=$((cases + 1))
 if [ "$ms" -gt 10000 ]; then
   echo "FAIL range-50-commits-time: the push of 50 commits took $ms ms, want at most 10000" >&2
+  failed=$((failed + 1))
+fi
+cases=$((cases + 1))
+if [ "$(grep -c . "$work/calls")" -ne 1 ]; then
+  echo "FAIL range-50-commits-calls: goals.sh ran $(grep -c . "$work/calls") times, want 1" >&2
   failed=$((failed + 1))
 fi
 
