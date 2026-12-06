@@ -336,24 +336,401 @@ def cmd_lists(repo):
     return len(goals.goals), "goals", findings
 
 
+# ---------------------------------------------------------------- shell texts
+
+SHELL_BUILTINS = set("""
+alias bg bind break builtin caller cd command compgen complete compopt continue declare dirs disown echo enable
+eval exec exit export false fc fg getopts hash help history jobs kill let local logout mapfile popd printf pushd
+pwd read readarray readonly return set shift shopt source suspend test times trap true type typeset ulimit umask
+unalias unset wait . : [
+""".split())
+SHELL_KEYWORDS = set("if then else elif fi case esac for select while until do done function in time coproc ! { } [[ ]]".split())
+OPERATORS = [";;&", ";;", ";&", "||", "&&", "|&", "<<<", "<<-", "<<", "<>", "<&", ">&", ">>", ">|", "&>>", "&>",
+             "|", "&", ";", "(", ")", "<", ">"]
+REDIRECTS = {"<<<", "<>", "<&", ">&", ">>", ">|", "&>>", "&>", "<", ">", "<<", "<<-"}
+SEPARATORS = {"\n", ";", "&", "|", "||", "&&", "|&", "(", ")"}
+INTERPRETERS = {"bash", "sh", "python3", "node", "exec"}
+PREFIX_COMMANDS = {
+    "command": set(), "time": set(), "nice": {"-n", "--adjustment"},
+    "env": {"-u", "--unset", "-C", "--chdir", "-S", "--split-string"},
+    "timeout": {"-s", "--signal", "-k", "--kill-after"},
+    "xargs": {"-I", "-P", "-n", "-d", "-L", "-s", "-E", "-a", "--max-procs", "--max-args", "--delimiter", "--arg-file"},
+}
+ASSIGNMENT = re.compile(r"^[A-Za-z_]\w*(?:\[[^]]*\])?\+?=")
+
+
+def literal(word):
+    """The text of a shell word without its quotes, or None when it holds an expansion."""
+    out = []
+    i = 0
+    n = len(word)
+    while i < n:
+        c = word[i]
+        if c == "\\" and i + 1 < n:
+            out.append(word[i + 1])
+            i += 2
+        elif c == "'":
+            j = word.find("'", i + 1)
+            if j < 0:
+                return None
+            out.append(word[i + 1:j])
+            i = j + 1
+        elif c == '"':
+            j = i + 1
+            while j < n and word[j] != '"':
+                if word[j] == "\\" and j + 1 < n and word[j + 1] in '$`"\\':
+                    out.append(word[j + 1])
+                    j += 2
+                    continue
+                if word[j] in "$`":
+                    return None
+                out.append(word[j])
+                j += 1
+            i = j + 1
+        elif c in "$`":
+            return None
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+class Scan:
+    """Reads a shell text: its simple commands, command words, functions and assignments.
+
+    The reader knows a subset of bash; the text inside here-documents, single quotes and comments is not read
+    as commands, and the commands inside $(...), `...`, <(...) and literal sh -c strings are."""
+
+    def __init__(self, text):
+        self.words = []
+        self.commands = []
+        self.functions = set()
+        self.assignments = []
+        self.calls = []
+        self.depth = 0
+        self.run(text)
+
+    def run(self, text):
+        tokens = []
+        self.lex(text, 0, tokens, False)
+        self.parse(tokens)
+
+    def lex(self, s, i, tokens, closing):
+        heredocs = []
+        n = len(s)
+        parens = 0
+        cases = 0
+        while i < n:
+            c = s[i]
+            if c == "\\" and s.startswith("\\\n", i):
+                i += 2
+            elif c in " \t":
+                i += 1
+            elif c == "\n":
+                tokens.append(("OP", "\n"))
+                i += 1
+                for delim, strip in heredocs:
+                    while i < n:
+                        j = s.find("\n", i)
+                        line = s[i:] if j < 0 else s[i:j]
+                        i = n if j < 0 else j + 1
+                        if (line.lstrip("\t") if strip else line) == delim:
+                            break
+                heredocs = []
+            elif c == "#":
+                j = s.find("\n", i)
+                i = n if j < 0 else j
+            elif s.startswith("((", i) and (not tokens or tokens[-1][0] == "OP"):
+                i = self.skip_parens(s, i)
+                tokens.append(("W", "((...))"))
+            else:
+                op = next((o for o in OPERATORS if s.startswith(o, i)), None)
+                if op in ("<", ">") and s.startswith("(", i + 1):
+                    op = None
+                if op is None:
+                    word, i = self.read_word(s, i)
+                    if re.fullmatch(r"\d+", word) and i < n and s[i] in "<>":
+                        continue
+                    if word == "case":
+                        cases += 1
+                    elif word == "esac":
+                        cases -= 1
+                    tokens.append(("W", word))
+                    continue
+                if closing and op == ")":
+                    if parens == 0 and cases == 0:
+                        return i + 1
+                    if parens > 0:
+                        parens -= 1
+                elif op == "(":
+                    parens += 1
+                i += len(op)
+                tokens.append(("OP", op))
+                if op in ("<<", "<<-"):
+                    while i < n and s[i] in " \t":
+                        i += 1
+                    word, i = self.read_word(s, i)
+                    heredocs.append((re.sub(r"[\"'\\]", "", word), op == "<<-"))
+                    tokens.append(("W", word))
+        return i
+
+    def skip_parens(self, s, i):
+        depth = 0
+        n = len(s)
+        while i < n:
+            c = s[i]
+            if c == "\\":
+                i += 2
+                continue
+            if c in "'\"":
+                j = s.find(c, i + 1)
+                i = n if j < 0 else j + 1
+                continue
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+            i += 1
+        return i
+
+    def skip_braces(self, s, i):
+        depth = 0
+        n = len(s)
+        while i < n:
+            c = s[i]
+            if c == "\\":
+                i += 2
+                continue
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+            i += 1
+        return i
+
+    def nested(self, s, i):
+        inner = []
+        end = self.lex(s, i, inner, True)
+        self.depth += 1
+        self.parse(inner)
+        self.depth -= 1
+        return end
+
+    def backtick(self, s, i):
+        n = len(s)
+        j = i
+        while j < n and s[j] != "`":
+            j += 2 if s[j] == "\\" else 1
+        self.depth += 1
+        self.run(s[i:j])
+        self.depth -= 1
+        return j + 1
+
+    def dollar(self, s, i):
+        """s[i] is '$'; returns the index after the expansion, reading the commands of a substitution."""
+        if s.startswith("$((", i):
+            return self.skip_parens(s, i + 1)
+        if s.startswith("$(", i):
+            return self.nested(s, i + 2)
+        if s.startswith("${", i):
+            return self.skip_braces(s, i + 1)
+        return i + 1
+
+    def read_word(self, s, i):
+        n = len(s)
+        start = i
+        while i < n:
+            c = s[i]
+            if c == "\\":
+                i += 2
+            elif c in " \t\n;&|()":
+                if c == "(" and re.fullmatch(r"[A-Za-z_]\w*\+?=", s[start:i]):
+                    i = self.skip_parens(s, i)
+                    continue
+                break
+            elif c in "<>":
+                if s.startswith("(", i + 1):
+                    i = self.nested(s, i + 2)
+                    continue
+                break
+            elif c == "'":
+                j = s.find("'", i + 1)
+                i = n if j < 0 else j + 1
+            elif s.startswith("$'", i):
+                j = i + 2
+                while j < n and s[j] != "'":
+                    j += 2 if s[j] == "\\" else 1
+                i = j + 1
+            elif c == '"':
+                i += 1
+                while i < n and s[i] != '"':
+                    if s[i] == "\\":
+                        i += 2
+                    elif s[i] == "`":
+                        i = self.backtick(s, i + 1)
+                    elif s[i] == "$":
+                        i = self.dollar(s, i)
+                    else:
+                        i += 1
+                i += 1
+            elif c == "`":
+                i = self.backtick(s, i + 1)
+            elif c == "$":
+                i = self.dollar(s, i)
+            else:
+                i += 1
+        return s[start:i], i
+
+    def parse(self, tokens):
+        state = "cmd"
+        prefix = None
+        cases = 0
+        cur = None
+        k = 0
+        n = len(tokens)
+        while k < n:
+            kind, w = tokens[k]
+            k += 1
+            if kind == "OP":
+                if w in REDIRECTS:
+                    k += 1 if k < n and tokens[k][0] == "W" else 0
+                elif w in (";;", ";&", ";;&"):
+                    state = "case_pat" if cases else "cmd"
+                    cur = None
+                elif state == "case_pat":
+                    if w == ")":
+                        state = "cmd"
+                elif state in ("for_words", "cond"):
+                    pass
+                elif w in SEPARATORS:
+                    state = "cmd"
+                    cur = None
+                continue
+            if state == "for_words":
+                if w == "do":
+                    state = "cmd"
+                continue
+            if state in ("case_word", "case_in"):
+                state = "case_pat" if state == "case_in" and w == "in" else "case_in"
+                continue
+            if state == "case_pat":
+                if w == "esac":
+                    cases -= 1
+                    state = "args"
+                continue
+            if state == "cond":
+                if w == "]]":
+                    state = "args"
+                continue
+            if state == "funcname":
+                self.functions.add(w)
+                if tokens[k:k + 2] == [("OP", "("), ("OP", ")")]:
+                    k += 2
+                state = "cmd"
+                continue
+            if cur is not None and state != "cmd":
+                cur[1].append(w)
+            if state == "label":
+                state = "cmd"
+                cur = None
+                continue
+            if state == "prefix":
+                name, opts, waiting = prefix
+                if w.startswith("-") and len(w) > 1:
+                    if w in opts and k < n:
+                        k += 1
+                    continue
+                if name == "env" and ASSIGNMENT.match(w):
+                    continue
+                if waiting:
+                    prefix = (name, opts, False)
+                    continue
+                cur[1].pop()
+                state = "cmd"
+            elif state == "interp":
+                if w.startswith("-") and len(w) > 1:
+                    if prefix in ("bash", "sh") and not w.startswith("--") and "c" in w[1:]:
+                        if k < n and tokens[k][0] == "W":
+                            text = literal(tokens[k][1])
+                            if text is not None:
+                                self.depth += 1
+                                self.run(text)
+                                self.depth -= 1
+                        state = "args"
+                    elif prefix in ("python3", "node") and w in ("-c", "-e", "-m"):
+                        if w == "-m" and k < n:
+                            self.calls.append(("module", tokens[k][1]))
+                        state = "args"
+                    elif w == "-o" and prefix in ("bash", "sh"):
+                        k += 1
+                    continue
+                if w == "-":
+                    state = "args"
+                    continue
+                if prefix != "exec":
+                    self.calls.append(("path", w))
+                    state = "args"
+                    continue
+                cur[1].pop()
+                state = "cmd"
+            if state != "cmd":
+                continue
+            if ASSIGNMENT.match(w):
+                self.assignments.append(w)
+                continue
+            if w in ("if", "then", "else", "elif", "do", "while", "until", "!", "{", "time", "coproc"):
+                continue
+            if w in ("fi", "done", "}", "((...))"):
+                state = "args"
+            elif w == "esac":
+                cases -= 1
+                state = "args"
+            elif w == "case":
+                cases += 1
+                state = "case_word"
+            elif w in ("for", "select"):
+                state = "for_words"
+            elif w == "function":
+                state = "funcname"
+            elif w == "[[":
+                state = "cond"
+            elif tokens[k:k + 2] == [("OP", "("), ("OP", ")")]:
+                self.functions.add(w)
+                k += 2
+            else:
+                self.words.append(w)
+                self.calls.append(("path", w))
+                cur = (w, [], self.depth == 0)
+                self.commands.append(cur)
+                base = literal(w)
+                if base in PREFIX_COMMANDS:
+                    prefix = (base, PREFIX_COMMANDS[base], base == "timeout")
+                    state = "prefix"
+                elif base == "want_ok":
+                    state = "label"
+                elif base in INTERPRETERS:
+                    prefix = base
+                    state = "interp"
+                else:
+                    state = "args"
+
+    def assigned(self):
+        """Every NAME=VALUE of the text, bare or after local, declare, typeset, readonly or export."""
+        out = list(self.assignments)
+        for name, args, _ in self.commands:
+            if literal(name) in ("local", "declare", "typeset", "readonly", "export"):
+                out += [a for a in args if ASSIGNMENT.match(a)]
+        return out
+
+
 # ---------------------------------------------------------------- nonempty
 
-def statements(body):
-    out = []
-    cur = ""
-    depth = 0
-    for line in body:
-        cur = cur + "\n" + line if cur else line
-        bare = re.sub(r"'[^']*'", "", line)
-        depth += bare.count("(") - bare.count(")")
-        if line.rstrip().endswith("\\") or depth > 0:
-            continue
-        out.append(cur)
-        cur = ""
-        depth = 0
-    if cur:
-        out.append(cur)
-    return out
+EXPANSION = re.compile(r"\$(?:\{[^}]*\}|\([^)]*\)|[A-Za-z_]\w*|[0-9@*#?$!-])|`[^`]*`")
+POSITIONAL = re.compile(r"\$(?:\{?[0-9@*]\}?)")
 
 
 def first_count(pattern):
@@ -369,18 +746,6 @@ def first_count(pattern):
     return None
 
 
-def grep_counted(st):
-    for m in re.finditer(r"git grep", st):
-        w = re.search(r"\|\s*wc -l", st[m.end():])
-        if not w:
-            continue
-        seg = st[m.end():m.end() + w.start()]
-        if re.search(r"&&|\|\||(?<!\\)\n|\bdone\b", seg):
-            continue
-        return True
-    return False
-
-
 def zero_exceptions(repo, findings):
     out = {}
     for i, line in enumerate(repo.lines("scripts/zero-count-exceptions.txt"), 1):
@@ -394,24 +759,125 @@ def zero_exceptions(repo, findings):
     return out
 
 
+def substitution(word):
+    """The command text of a word that is one command substitution, $(...) or "$(...)", else None."""
+    w = word[1:-1] if len(word) >= 2 and word[0] == word[-1] == '"' else word
+    if not w.startswith("$(") or w.startswith("$(("):
+        return None
+    end = Scan("").lex(w, 2, [], True)
+    return w[2:end - 1] if end == len(w) else None
+
+
+def grep_reads_input(args):
+    count = given = False
+    operands = []
+    rest = iter(args)
+    options = True
+    for a in rest:
+        t = literal(a)
+        t = a if t is None else t
+        if options and t == "--":
+            options = False
+        elif options and t.startswith("--"):
+            count = count or t == "--count"
+            if t in ("--regexp", "--file"):
+                given = True
+                next(rest, None)
+            elif t.startswith(("--regexp=", "--file=")):
+                given = True
+        elif options and t.startswith("-") and len(t) > 1:
+            for j, ch in enumerate(t[1:]):
+                count = count or ch == "c"
+                if ch in "efmABCdD":
+                    given = given or ch in "ef"
+                    if j == len(t) - 2:
+                        next(rest, None)
+                    break
+        else:
+            operands.append(a)
+    return count and not (operands if given else operands[1:])
+
+
+def ends_in_count(text):
+    """Whether a command text ends in wc -l, or in a grep -c that reads its input."""
+    top = [c for c in Scan(text).commands if c[2]]
+    if not top:
+        return False
+    name, args, _ = top[-1]
+    name = literal(name)
+    if name == "wc":
+        return any(literal(a) in ("-l", "--lines") for a in args)
+    return name == "grep" and grep_reads_input(args)
+
+
+def display(word):
+    return word[1:-1] if len(word) >= 2 and word[0] == word[-1] and word[0] in "'\"" else word
+
+
+def pattern_text(word):
+    """The literal text of a want_re pattern that is one quoted word, with its expansions left out; None when the
+    word is not one quoted word. The second value says whether the word holds an expansion."""
+    if re.fullmatch(r"'[^']*'", word):
+        return word[1:-1], False
+    if not re.fullmatch(r'"(?:[^"\\]|\\.)*"', word):
+        return None, False
+    body = word[1:-1].replace("\\$", "\0")
+    expanded = EXPANSION.search(body) is not None
+    return EXPANSION.sub("", body).replace("\0", "$").replace('\\"', '"').replace("\\\\", "\\"), expanded
+
+
+def parameters(scan):
+    """The names that a function assigns from its own positional parameters."""
+    out = set()
+    for a in scan.assigned():
+        name, value = a.split("=", 1)
+        if POSITIONAL.search(value):
+            out.add(name.rstrip("+"))
+    return out
+
+
 def cmd_nonempty(repo):
     findings = []
     goals = Goals(repo)
     exc = zero_exceptions(repo, findings)
     used = set()
     names = standing(repo, goals)
+    scans = {}
     for g in names:
-        for st in statements(goals.body(g)):
-            for m in re.finditer(r"want_re\s+\"([^\"]*)\"\s+(?:'([^']*)'|\"((?:[^\"\\]|\\.)*)\")", st):
-                label, pattern = m.group(1), m.group(2) if m.group(2) is not None else m.group(3)
-                if first_count(pattern) == "[0-9]+":
-                    if (g, label) in exc:
-                        used.add((g, label))
-                    else:
-                        findings.append('%s: want_re "%s": the first count is [0-9]+' % (g, label))
-            m = re.match(r"\s*want_eq\s+\"([^\"]*)\"\s+0\s", st)
-            if m and grep_counted(st):
-                findings.append('%s: want_eq "%s": git grep | wc -l compared with 0; use want_grep0' % (g, m.group(1)))
+        for fn in [goals.goals[g]] + goals.helpers(g):
+            if fn not in scans:
+                scans[fn] = Scan("\n".join(goals.functions[fn]))
+            scan = scans[fn]
+            helper = fn != goals.goals[g]
+            for name, args, _ in scan.commands:
+                name = literal(name)
+                if name == "want_re" and len(args) >= 2:
+                    label = display(args[0])
+                    text, expanded = pattern_text(args[1])
+                    params = parameters(scan) if helper else set()
+                    if helper and (POSITIONAL.search(args[1]) or any(re.search(r"\$\{?%s\b" % re.escape(p), args[1]) for p in params)):
+                        text = None
+                    count = None if text is None else first_count(text)
+                    if text is None or (expanded and count is None):
+                        findings.append('%s: want_re "%s": the pattern is not a literal' % (g, label))
+                    elif count == "[0-9]+":
+                        if (g, label) in exc:
+                            used.add((g, label))
+                        else:
+                            findings.append('%s: want_re "%s": the first count is [0-9]+' % (g, label))
+                elif name == "want_eq" and len(args) >= 3:
+                    a, b = args[1], args[2]
+                    other = b if literal(a) == "0" else a if literal(b) == "0" else None
+                    if other is None:
+                        continue
+                    texts = [substitution(other)]
+                    m = re.fullmatch(r'"?\$\{?([A-Za-z_]\w*)\}?"?', other)
+                    if m:
+                        texts += [substitution(v.split("=", 1)[1]) for v in scan.assigned()
+                                  if v.split("=", 1)[0].rstrip("+") == m.group(1)]
+                    if any(t is not None and ends_in_count(t) for t in texts):
+                        findings.append('%s: want_eq "%s": a count compared with 0; use want_grep0 or want_none'
+                                        % (g, display(args[0])))
     for key, i in sorted(exc.items(), key=lambda kv: kv[1]):
         if key not in used:
             findings.append("scripts/zero-count-exceptions.txt:%d: %s %s is not a [0-9]+ count of a goal" % (i, key[0], key[1]))
