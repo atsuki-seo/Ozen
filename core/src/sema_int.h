@@ -435,6 +435,12 @@ typedef struct coverage {
 
 typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_DURATION } rslot_kind;
 
+typedef enum { RO_NULL, RO_STATED, RO_VAGUE, RO_UNSTATED, RO_SUPPLIED, RO_DEFINITION, RO_ESTIMATE } rorigin;
+
+enum { SK_INGREDIENT, SK_AMOUNT, SK_SPLIT, SK_SERVINGS, SK_IMPLIED, SK_OTHER };
+
+typedef enum { ST_HEADER, ST_LINE, ST_STEP, ST_OTHER } supply_target;
+
 extern const char *const ozni_sema_part_names[4];
 extern const char *const ozni_sema_supplied_kinds[6];
 
@@ -491,13 +497,23 @@ void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *dish
 bool ozni_sema_record_on(const sema *s, const ozni_module *m);
 void ozni_sema_servings_missing(sema *s, ozni_index file, const ozni_node *rec);
 uint8_t ozni_sema_servings_origin(sema *s, ozni_index file, const ozni_node *rec);
+int ozni_sema_not_recorded_kind(ozni_str name);
+void ozni_sema_default_source(sema *s, ozni_index file, const ozni_node *rec, ozni_index *name, ozni_index *loc);
+bool ozni_sema_declared_lines(sema *s, ozni_index file, const ozni_node *rec, uint64_t counts[4]);
+uint32_t ozni_sema_positions_of(sema *s, ozni_index file, ozni_index node, position *out, uint32_t cap);
+ozni_index ozni_sema_supplied_reason(sema *s, ozni_index file, const ozni_node *ann);
+ozni_index ozni_sema_supplied_mark(sema *s, ozni_index file, ozni_index node, supply_target target, int *kind);
+uint32_t ozni_sema_cover_lines(const sema *s, ozni_index file, ozni_index recnode, cover_line *out, uint32_t cap);
+uint32_t ozni_sema_line_refs(sema *s, const cover_line *lines, uint32_t nlines, ozni_index dsrc, int part,
+                             uint64_t line);
+uint32_t ozni_sema_not_recorded_at(sema *s, ozni_index file, const ozni_node *rec, int part, uint64_t line,
+                                   ozni_index *anns, uint32_t cap);
+bool ozni_sema_coverage_of(sema *s, ozni_index file, ozni_index recnode, coverage *cv);
 void ozni_sema_check_coverage(sema *s, ozni_index file, ozni_index recnode);
 void ozni_sema_check_positions(sema *s, ozni_index file, ozni_index recnode);
 void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode, ozni_index node, bool statement,
                                     uint32_t depth);
 void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header, uint32_t *nlines);
-void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
-void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
 void ozni_sema_check_axes(sema *s);
 void ozni_sema_load_rules(sema *s);
 void ozni_sema_check_definitions(sema *s, bool std);
@@ -507,6 +523,8 @@ void ozni_sema_report_once(ozni_ctx *c);
 void ozni_sema_put_requirements(sema *s);
 void ozni_sema_ir_json(sema *s, ozni_index name);
 void ozni_sema_ir_dump(sema *s, ozni_index name);
+void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
+void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {
   return ozni_project_node(s->pr, file, i);
@@ -564,6 +582,10 @@ static inline int str_order(ozni_str x, ozni_str y) {
   size_t m = x.len < y.len ? x.len : y.len;
   int r = memcmp(x.p, y.p, m);
   return r != 0 ? r : (x.len < y.len ? -1 : x.len > y.len ? 1 : 0);
+}
+
+static inline bool is_annotation(sema *s, ozni_index file, ozni_index node, const char *name) {
+  return nd(s, file, node)->kind == OZNI_N_Annotation && str_is(S(s, nd(s, file, node)->text), name);
 }
 
 #endif
