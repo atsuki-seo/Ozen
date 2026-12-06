@@ -821,6 +821,49 @@ expect coverage-no-empty-input "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTE
 r=$(new_repo); selftest_coverage "$r" "0 scripts, 0 without test, 0 without empty-input, 0 failed"
 expect coverage-no-scripts "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: FAIL (1 of 1 checks)" 1
 
+# Goals that count no check (S1611-S1614).
+copy_goals() {
+  mkdir -p "$1/scripts"
+  awk -v f="$2" '/^all_ids\(\) \{/ { print f } { print }' "$goals" > "$1/scripts/goals.sh"
+  chmod +x "$1/scripts/goals.sh"
+}
+
+copy_expect() {
+  local name=$1 repo=$2 want_last=$3 want_status=$4 got got_status
+  shift 4
+  cases=$((cases + 1))
+  set +e
+  got=$("$repo/scripts/goals.sh" --root "$repo" "$@" 2>/dev/null | tail -n 1)
+  got_status=$?
+  set -e
+  if [ "$got" != "$want_last" ] || [ "$got_status" -ne "$want_status" ]; then
+    echo "FAIL $name: got '$got' (status $got_status), want '$want_last' (status $want_status)" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$repo"
+}
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_EMPTY() { :; }'; printf 'G-X-EMPTY\n' > "$r/scripts/lint.txt"
+copy_expect escape-e1 "$r" "goal G-X-EMPTY: FAIL (no checks)" 1 --lint
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_SKIPS() { skip "nothing to check here"; }'
+copy_expect only-skips "$r" "goal G-X-SKIPS: FAIL (no checks)" 1 G-X-SKIPS
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_EMPTY() { :; }'
+copy_expect summary-no-checks "$r" "G-X-EMPTY fail" 1 --summary G-X-EMPTY
+
+r=$(new_repo); copy_goals "$r" 'goal_G_X_EMPTY() { :; }'
+mkdir -p "$r/ci"; printf 'linux ci.yml push\n' > "$r/ci/jobs.txt"; printf 'linux G-X-EMPTY\n' > "$r/ci/goals.txt"
+cases=$((cases + 1))
+set +e
+"$r/scripts/goals.sh" --root "$r" --job linux >/dev/null 2>&1
+got_status=$?
+set -e
+got=$(cat "$r/out/goals/linux.txt" 2>/dev/null || true)
+[ "$got" = "G-X-EMPTY fail" ] && [ "$got_status" -eq 1 ] ||
+  { echo "FAIL results-no-checks: got '$got' (status $got_status)" >&2; failed=$((failed + 1)); }
+rm -rf "$r"
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2
