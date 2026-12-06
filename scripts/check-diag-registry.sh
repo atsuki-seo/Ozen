@@ -8,25 +8,25 @@ registry="$root/core/src/diag_codes.def"
 names="$root/core/tests/diag-names.txt"
 retired="$root/core/tests/diag-retired.txt"
 outputs="$root/tests/golden"
-categories="SYN NAM TYP LIN SAF KIT SCH MAC PKG ASM REC EST"
+layers="$root/core/src/diag_layers.def"
 while [ $# -gt 0 ]; do
   case "$1" in
     --registry) registry="$2"; shift 2 ;;
     --names) names="$2"; shift 2 ;;
     --retired) retired="$2"; shift 2 ;;
     --outputs) outputs="$2"; shift 2 ;;
-    --categories) categories="$2"; shift 2 ;;
-    *) echo "usage: $0 [--registry FILE] [--names FILE] [--retired FILE] [--outputs DIR] [--categories LIST]" >&2; exit 2 ;;
+    --layers) layers="$2"; shift 2 ;;
+    *) echo "usage: $0 [--registry FILE] [--names FILE] [--retired FILE] [--outputs DIR] [--layers FILE]" >&2; exit 2 ;;
   esac
 done
 
-exec python3 -B - "$registry" "$names" "$outputs" "$categories" "$retired" <<'PY'
+exec python3 -B - "$registry" "$names" "$outputs" "$layers" "$retired" <<'PY'
 import os
 import re
 import sys
 
-registry, names_path, outputs, categories, retired_path = sys.argv[1:6]
-cats = set(categories.split())
+registry, names_path, outputs, layers_path, retired_path = sys.argv[1:6]
+cats = set(re.findall(r"^\s*OZNI_DIAG_LAYER\(\s*([A-Z]{3})\s*,", open(layers_path, encoding="utf-8").read(), re.M))
 entries = []
 for line in open(registry, encoding="utf-8"):
     m = re.match(r"^\s*OZ[PN]I_DIAG\(\s*([^,\s]+)\s*,\s*([^,\s]+)\s*,\s*([^,)\s]+)\s*(?:,\s*[A-Z]+\s*)?\)", line)
