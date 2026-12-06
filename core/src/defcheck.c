@@ -1,22 +1,11 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "defcheck.h"
+#include "estimate.h"
 #include "lang.h"
 #include "resolve.h"
 #include "text.h"
-
-typedef struct checker {
-  ozni_project *pr;
-  ozni_index mod;
-  ozni_index file;
-  ozni_resolver r;
-} checker;
-
-typedef struct decl_ref {
-  ozni_index mod;
-  ozni_index file;
-  ozni_index node;
-} decl_ref;
 
 static const ozni_node *nd(const checker *k, ozni_index file, ozni_index i) {
   return ozni_project_node(k->pr, file, i);
@@ -31,7 +20,7 @@ static bool is(ozni_str s, const char *z) {
   return s.len == n && memcmp(s.p, z, n) == 0;
 }
 
-static ozni_index intern(checker *k, const char *z) {
+ozni_index ozni_defcheck_intern(checker *k, const char *z) {
   ozni_index id = 0;
   if (!ozni_intern_put(k->pr->c->names, z, strlen(z), &id)) {
     k->pr->c->oom = true;
@@ -39,7 +28,7 @@ static ozni_index intern(checker *k, const char *z) {
   return id;
 }
 
-static bool find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out) {
+bool ozni_defcheck_find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out) {
   ozni_index m, d;
   if (!ozni_project_find(k->pr, from, name, &m, &d)) {
     return false;
@@ -110,7 +99,7 @@ static void initial(checker *k, ozni_index decl) {
     decl_ref axis;
     if (en->kind != OZNI_N_Entry ||
         !ozni_resolve_name(&k->r, en->text, en->span.start, en->span.start + text(k, en->text).len) ||
-        !find_decl(k, k->mod, en->text, &axis) || nd(k, axis.file, axis.node)->kind != OZNI_N_Axis) {
+        !ozni_defcheck_find_decl(k, k->mod, en->text, &axis) || nd(k, axis.file, axis.node)->kind != OZNI_N_Axis) {
       continue;
     }
     const ozni_node *v = en->first != 0 ? own(k, en->first) : nullptr;
@@ -132,7 +121,8 @@ static bool food_type(const checker *k, decl_ref action, ozni_index type) {
   if (t->kind != OZNI_N_TypeRef || is(text(k, t->text), LANG(Food))) {
     return t->kind == OZNI_N_TypeRef;
   }
-  ozni_node_kind kind = find_decl(k, action.mod, t->text, &d) ? nd(k, d.file, d.node)->kind : OZNI_N_Error;
+  ozni_node_kind kind =
+      ozni_defcheck_find_decl(k, action.mod, t->text, &d) ? nd(k, d.file, d.node)->kind : OZNI_N_Error;
   return kind == OZNI_N_Ingredient || kind == OZNI_N_Alias;
 }
 
@@ -197,7 +187,7 @@ static bool has_part(const checker *k, decl_ref decl, ozni_index name, uint32_t 
           return true;
         }
       }
-    } else if (cn->kind == OZNI_N_TypeRef && find_decl(k, decl.mod, cn->text, &parent) &&
+    } else if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, decl.mod, cn->text, &parent) &&
                nd(k, parent.file, parent.node)->kind == OZNI_N_Trait && has_part(k, parent, name, depth + 1)) {
       return true;
     }
@@ -219,7 +209,7 @@ static void parts(checker *k, ozni_index decl) {
         has_part(k, (decl_ref){k->mod, k->file, decl}, base->text, 0)) {
       continue;
     }
-    if (find_decl(k, k->mod, base->text, &other)) {
+    if (ozni_defcheck_find_decl(k, k->mod, base->text, &other)) {
       kind_at(k, OZNI_REF_PART_EXTENDS, own(k, extends)->first);
     } else {
       ozni_resolve_undefined(&k->r, base->text, base->span.start, base->span.end);
@@ -254,11 +244,11 @@ static void requirement(checker *k, ozni_index type, uint32_t depth) {
             requirement(k, an->first, depth + 1);
           }
         } else if (an->kind == OZNI_N_BareArg) {
-          if (!find_decl(k, k->mod, an->text, &named) && !part_declared(k, an->text)) {
+          if (!ozni_defcheck_find_decl(k, k->mod, an->text, &named) && !part_declared(k, an->text)) {
             ozni_resolve_undefined(&k->r, an->text, an->span.start, end);
           }
         } else if (an->kind == OZNI_N_StateArg && ozni_resolve_name(&k->r, an->text, an->span.start, end) &&
-                   find_decl(k, k->mod, an->text, &named)) {
+                   ozni_defcheck_find_decl(k, k->mod, an->text, &named)) {
           const ozni_node *v = an->first != 0 ? own(k, an->first) : nullptr;
           if (v != nullptr && v->kind == OZNI_N_Call && v->first != 0) {
             v = own(k, v->first);
@@ -298,7 +288,7 @@ static void results(checker *k, ozni_index decl) {
   bool tuple = output != 0 && own(k, output)->kind == OZNI_N_TupleType;
   for (ozni_index t = tuple ? own(k, output)->first : output; t != 0; t = tuple ? own(k, t)->next : 0) {
     decl_ref named;
-    if (own(k, t)->kind == OZNI_N_TypeRef && find_decl(k, k->mod, own(k, t)->text, &named) &&
+    if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
         nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
       kind_at(k, OZNI_REF_FOOD, t);
     }
@@ -319,7 +309,8 @@ static bool quantity_type(const checker *k, ozni_index type) {
     t = own(k, t->first);
   }
   decl_ref d;
-  return t->kind == OZNI_N_TypeRef && find_decl(k, k->mod, t->text, &d) && nd(k, d.file, d.node)->kind == OZNI_N_Name;
+  return t->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, t->text, &d) &&
+         nd(k, d.file, d.node)->kind == OZNI_N_Name;
 }
 
 static void defaults(checker *k, ozni_index holder) {
@@ -366,7 +357,7 @@ static bool uses_args(checker *k, ozni_index entry, bool tell) {
   const ozni_node *en = own(k, entry);
   decl_ref kind;
   bool sound = true;
-  if (!find_decl(k, k->mod, en->text, &kind)) {
+  if (!ozni_defcheck_find_decl(k, k->mod, en->text, &kind)) {
     return true;
   }
   for (ozni_index ta = en->first; ta != 0; ta = own(k, ta)->next) {
@@ -412,7 +403,7 @@ static void action(checker *k, ozni_index decl) {
   decl_ref target = {k->mod, k->file, decl};
   defaults(k, decl);
   params(k, decl, OZNI_REF_PARAM);
-  bool known = own(k, decl)->kind == OZNI_N_Action || find_decl(k, k->mod, own(k, decl)->text, &target);
+  bool known = own(k, decl)->kind == OZNI_N_Action || ozni_defcheck_find_decl(k, k->mod, own(k, decl)->text, &target);
   if (known) {
     know_params(k, target);
   }
@@ -435,7 +426,7 @@ static void know_fields(checker *k, decl_ref type, uint32_t depth) {
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeField) {
       ozni_resolver_know(&k->r, cn->text);
-    } else if (cn->kind == OZNI_N_TypeRef && find_decl(k, type.mod, cn->text, &parent) &&
+    } else if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
                nd(k, parent.file, parent.node)->kind == OZNI_N_Type) {
       know_fields(k, parent, depth + 1);
     }
@@ -457,7 +448,7 @@ static void rule(checker *k, ozni_index decl) {
   if (own(k, decl)->first != 0 && own(k, own(k, decl)->first)->kind == OZNI_N_TypeRef) {
     kind_at(k, OZNI_REF_RULE_AFTER, own(k, decl)->first);
   }
-  bool known = find_decl(k, k->mod, intern(k, LANG(cleaning)), &levels) &&
+  bool known = ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, LANG(cleaning)), &levels) &&
                nd(k, levels.file, levels.node)->kind == OZNI_N_Axis;
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *cn = own(k, c);
@@ -534,7 +525,7 @@ static void report_at(checker *k, ozni_diag_id id, uint32_t start, uint32_t end,
   }
 }
 
-static void unknown_field(checker *k, const char *owner, const ozni_node *at, ozni_str name) {
+void ozni_defcheck_unknown_field(checker *k, const char *owner, const ozni_node *at, ozni_str name) {
   ozni_str args[2] = {word(owner), name};
   report_at(k, OZNI_D_NAM_unknownField, at->span.start, at->span.start + name.len, args, 2);
 }
@@ -589,14 +580,15 @@ static bool unit_named(checker *k, ozni_str unit, decl_ref *out) {
     k->pr->c->oom = true;
     return false;
   }
-  return find_decl(k, k->mod, id, out) && nd(k, out->file, out->node)->kind == OZNI_N_Unit;
+  return ozni_defcheck_find_decl(k, k->mod, id, out) && nd(k, out->file, out->node)->kind == OZNI_N_Unit;
 }
 
 static ozni_str unit_dimension(const checker *k, decl_ref unit) {
   for (ozni_index c = nd(k, unit.file, unit.node)->first; c != 0; c = nd(k, unit.file, c)->next) {
     const ozni_node *cn = nd(k, unit.file, c);
     decl_ref d;
-    if (cn->kind == OZNI_N_TypeRef && find_decl(k, unit.mod, cn->text, &d) && nd(k, d.file, d.node)->kind == OZNI_N_Name) {
+    if (cn->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, unit.mod, cn->text, &d) &&
+        nd(k, d.file, d.node)->kind == OZNI_N_Name) {
       return text(k, cn->text);
     }
   }
@@ -686,7 +678,9 @@ static void one_of(checker *k, const char *type, ozni_index value) {
     mistyped(k, type, v);
     return;
   }
-  ozni_node_kind kind = find_decl(k, k->mod, intern(k, type), &set) ? nd(k, set.file, set.node)->kind : OZNI_N_Error;
+  ozni_node_kind kind = ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, type), &set)
+                            ? nd(k, set.file, set.node)->kind
+                            : OZNI_N_Error;
   if ((kind == OZNI_N_Enum || kind == OZNI_N_Axis) && !axis_has(k, set, v->text)) {
     ozni_str args[2] = {word(type), text(k, v->text)};
     report(k, OZNI_D_TYP_axisValue, v, args, 2);
@@ -712,33 +706,14 @@ static void field_value(checker *k, field_sort sort, const char *type, ozni_inde
   }
 }
 
-static void members(checker *k, ozni_index holder, const char *owner, const decl_ref *keys);
 
 static void part_names(checker *k, ozni_index at, const char *owner) {
   for (ozni_index c = own(k, at)->first; c != 0; c = own(k, c)->next) {
     if (own(k, c)->kind == OZNI_N_Field) {
       mistyped(k, "Section", own(k, own(k, c)->first));
     } else if (own(k, c)->kind == OZNI_N_Section) {
-      members(k, c, owner, nullptr);
+      ozni_defcheck_members(k, c, owner, nullptr);
     }
-  }
-}
-
-static void heating(checker *k, ozni_index at, const char *owner) {
-  decl_ref levels;
-  bool known = find_decl(k, k->mod, intern(k, LANG(doneness)), &levels) &&
-               nd(k, levels.file, levels.node)->kind == OZNI_N_Axis;
-  for (ozni_index c = own(k, at)->first; c != 0; c = own(k, c)->next) {
-    const ozni_node *n = own(k, c);
-    decl_ref named;
-    if (n->kind != OZNI_N_Section) {
-      unknown_field(k, owner, n, text(k, n->text));
-      continue;
-    }
-    if (!find_decl(k, k->mod, n->text, &named) || nd(k, named.file, named.node)->kind != OZNI_N_Action) {
-      ozni_resolve_undefined(&k->r, n->text, n->span.start, n->span.start + text(k, n->text).len);
-    }
-    members(k, c, owner, known ? &levels : nullptr);
   }
 }
 
@@ -760,7 +735,7 @@ static bool removed_field(checker *k, const char *owner, const ozni_node *at, oz
   return false;
 }
 
-static void members(checker *k, ozni_index holder, const char *owner, const decl_ref *keys) {
+void ozni_defcheck_members(checker *k, ozni_index holder, const char *owner, const decl_ref *keys) {
   for (ozni_index c = own(k, holder)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *n = own(k, c);
     const char *line = n->kind == OZNI_N_Uses      ? "uses"
@@ -780,7 +755,7 @@ static void members(checker *k, ozni_index holder, const char *owner, const decl
       field_value(k, FIELD_QUANTITY, LANG(Time), c);
     } else if (row == nullptr) {
       if (!removed_field(k, owner, n, name)) {
-        unknown_field(k, owner, n, name);
+        ozni_defcheck_unknown_field(k, owner, n, name);
       }
     } else if (n->kind == OZNI_N_Field && holds) {
       mistyped(k, "Section", own(k, n->first));
@@ -792,9 +767,9 @@ static void members(checker *k, ozni_index holder, const char *owner, const decl
     } else if (sort == FIELD_PARTS) {
       part_names(k, c, row->inside);
     } else if (sort == FIELD_HEATING) {
-      heating(k, c, row->inside);
+      ozni_estimate_check_heating(k, c, row->inside);
     } else if (row->inside[0] != '\0') {
-      members(k, c, row->inside, nullptr);
+      ozni_defcheck_members(k, c, row->inside, nullptr);
     }
   }
 }
@@ -938,8 +913,8 @@ static void declared(checker *k, const char *type, ozni_index value, bool choice
     }
   } else if (v->kind != OZNI_N_Name) {
     mistyped(k, "Name", v);
-  } else if (type[0] == '\0' ? !find_decl(k, k->mod, v->text, &d)
-                             : !(find_decl(k, k->mod, v->text, &d) &&
+  } else if (type[0] == '\0' ? !ozni_defcheck_find_decl(k, k->mod, v->text, &d)
+                             : !(ozni_defcheck_find_decl(k, k->mod, v->text, &d) &&
                                  ozni_strcmp(ozni_decl_word(nd(k, d.file, d.node)->kind), type) == 0) &&
                                    !std_declares(k, v->text, type)) {
     ozni_resolve_undefined(&k->r, v->text, v->span.start, v->span.end);
@@ -949,7 +924,7 @@ static void declared(checker *k, const char *type, ozni_index value, bool choice
 static void argument(checker *k, const annotation_arg *arg, ozni_index value, bool names) {
   const ozni_node *v = own(k, value);
   decl_ref d;
-  if (arg->sort == ARG_QUANTITY && v->kind == OZNI_N_Name && !find_decl(k, k->mod, v->text, &d)) {
+  if (arg->sort == ARG_QUANTITY && v->kind == OZNI_N_Name && !ozni_defcheck_find_decl(k, k->mod, v->text, &d)) {
     if (names) {
       ozni_resolve_undefined(&k->r, v->text, v->span.start, v->span.end);
     }
@@ -1003,7 +978,8 @@ static void annotation(checker *k, ozni_index at, annotation_target on, bool rec
   const annotation_row *row = annotation_named(name);
   bool renamed = row == nullptr, position = false;
   decl_ref made;
-  if (renamed && find_decl(k, k->mod, n->text, &made) && nd(k, made.file, made.node)->kind == OZNI_N_Property) {
+  if (renamed && ozni_defcheck_find_decl(k, k->mod, n->text, &made) &&
+      nd(k, made.file, made.node)->kind == OZNI_N_Property) {
     ozni_index value = nd(k, made.file, made.node)->first;
     const ozni_node *v = value != 0 ? nd(k, made.file, value) : nullptr;
     const annotation_row *named = v != nullptr && v->kind == OZNI_N_Call && v->first != 0
@@ -1049,7 +1025,7 @@ static void property(checker *k, ozni_index decl) {
   static const char *const constructors[] = {"serveWithin", "keepWarm",    "chilled",    "frozen",
                                              "vessel",      "vesselOrder", "diagnostics"};
   for (size_t i = 0; i < sizeof constructors / sizeof constructors[0]; i++) {
-    ozni_resolver_know(&k->r, intern(k, constructors[i]));
+    ozni_resolver_know(&k->r, ozni_defcheck_intern(k, constructors[i]));
   }
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *cn = own(k, c);
@@ -1094,8 +1070,8 @@ static bool descends(const checker *k, decl_ref type, const char *root, uint32_t
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeRef &&
         (is(text(k, cn->text), root) ||
-         (find_decl(k, type.mod, cn->text, &parent) && nd(k, parent.file, parent.node)->kind == OZNI_N_Type &&
-          descends(k, parent, root, depth + 1)))) {
+         (ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
+          nd(k, parent.file, parent.node)->kind == OZNI_N_Type && descends(k, parent, root, depth + 1)))) {
       return true;
     }
   }
@@ -1156,7 +1132,7 @@ static void entries(checker *k, ozni_index decl, ozni_index section, ozni_ref_pl
 
 static void factors(checker *k, ozni_index section) {
   decl_ref heat;
-  bool known = find_decl(k, k->mod, intern(k, LANG(HeatSource)), &heat) &&
+  bool known = ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, LANG(HeatSource)), &heat) &&
                nd(k, heat.file, heat.node)->kind == OZNI_N_Trait;
   for (ozni_index f = own(k, section)->first; f != 0; f = own(k, f)->next) {
     const ozni_node *n = own(k, f);
@@ -1185,14 +1161,14 @@ static void kitchen(checker *k, ozni_index decl) {
     return;
   }
   if (type != nullptr && !is(text(k, type->text), LANG(Kitchen))) {
-    if (find_decl(k, k->mod, type->text, &named) &&
+    if (ozni_defcheck_find_decl(k, k->mod, type->text, &named) &&
         !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), 0))) {
       ozni_str args[2] = {word(LANG(Kitchen)), text(k, type->text)};
       report(k, OZNI_D_TYP_type, type, args, 2);
     }
     return;
   }
-  members(k, decl, "kitchen", nullptr);
+  ozni_defcheck_members(k, decl, "kitchen", nullptr);
   for (ozni_index s = own(k, decl)->first; s != 0; s = own(k, s)->next) {
     const field_row *row = kitchen_section(k, s);
     bool vessels = is(text(k, own(k, s)->text), "tableware");
@@ -1213,11 +1189,11 @@ static void extension(checker *k, ozni_index decl) {
       continue;
     }
     if (n->kind == OZNI_N_Marker || !is(name, row->name)) {
-      unknown_field(k, "extend ingredient", n, name);
+      ozni_defcheck_unknown_field(k, "extend ingredient", n, name);
     } else if (n->kind == OZNI_N_Field) {
       mistyped(k, "Section", own(k, n->first));
     } else {
-      members(k, c, row->inside, nullptr);
+      ozni_defcheck_members(k, c, row->inside, nullptr);
     }
   }
 }
@@ -1230,7 +1206,7 @@ static void declaration(checker *k, ozni_index decl) {
   }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait || kind == OZNI_N_Kind || kind == OZNI_N_Vessel ||
       kind == OZNI_N_Dirt || kind == OZNI_N_Source || kind == OZNI_N_Action || kind == OZNI_N_Extend) {
-    members(k, decl, ozni_decl_word(kind == OZNI_N_Extend ? OZNI_N_Action : kind), nullptr);
+    ozni_defcheck_members(k, decl, ozni_decl_word(kind == OZNI_N_Extend ? OZNI_N_Action : kind), nullptr);
   }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait) {
     parents(k, decl, kind == OZNI_N_Trait ? OZNI_REF_TRAIT_PARENT : OZNI_REF_INGREDIENT_PARENT);

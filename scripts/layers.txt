@@ -27,6 +27,7 @@ core/src/utf8.c	base
 core/src/annotations.def	check
 core/src/ast.h	check
 core/src/defcheck.c	check
+core/src/defcheck.h	check
 core/src/fields.def	check
 core/src/levels.c	check
 core/src/lex.c	check
