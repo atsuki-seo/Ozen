@@ -101,10 +101,12 @@ runs them on this machine instead. In the same way, a self-test whose line in
 
 - pre-commit: the lint goals on a copy of the index. Fix what it reports; do not skip it.
 - pre-push: for each pushed ref, the tree of the pushed commit, read into a temporary
-  folder, runs `G-REPO-NOREPLY` and `G-REPO-NO-THIRD-PARTY`, and
-  [scripts/check-push-range.sh](scripts/check-push-range.sh) reads the lines that every
-  pushed commit adds and the commit messages. Neither reads the working tree or the
-  index, so a fix that is not committed does not count.
+  folder, checks the tools of `scripts/base-tools.txt` and runs `G-REPO-NOREPLY` and
+  `G-REPO-NO-THIRD-PARTY`, and [scripts/check-push-range.sh](scripts/check-push-range.sh)
+  reads the lines that every pushed commit adds and the commit messages. Neither reads the
+  working tree or the index, so a fix that is not committed does not count. When the
+  remote already has the branch, the range is checked with the `check-push-range.sh` and
+  the lists of the remote's commit, so a change to them counts from the next push.
 
 Commits use the GitHub noreply address. Every address in a tracked file or a commit
 message must match a line of [scripts/email-allowed.txt](scripts/email-allowed.txt): the
