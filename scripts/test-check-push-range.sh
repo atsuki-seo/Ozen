@@ -80,6 +80,9 @@ expect address "$r" 1 "^[0-9a-f]+ notes.txt: an address that no line allows: $ot
 r=$(new_repo); commit "$r" notes.txt "write to t@example.org"
 expect address-allowed "$r" 0 '^push-range: 1 commits, 1 added lines, 0 findings$' HEAD~1..HEAD
 
+r=$(new_repo); commit "$r" notes.txt "write to t@example.org or noreply@github.com and wait" "ask t@example.org or me"
+expect address-in-text "$r" 0 '^push-range: 1 commits, 1 added lines, 0 findings$' HEAD~1..HEAD
+
 r=$(new_repo)
 git -C "$r" checkout -q -b side; commit "$r" side.txt "uses $name here"; side=$(git -C "$r" rev-parse HEAD)
 git -C "$r" checkout -q main; commit "$r" main.txt "main"
