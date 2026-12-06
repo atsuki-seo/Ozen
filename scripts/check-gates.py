@@ -19,6 +19,11 @@ CALLED = re.compile(r"(?:^|[;&|(`]|\$\(|\bthen\b|\bdo\b|\belse\b)\s*[\"']?(?:(?:
 PLAN_TAG = re.compile(r"(?<![\w-])(plan-start|refresh-start|es-start)(?![\w-])")
 REVISION_TAG = re.compile(r"(?<![\w./-])(rewrite-[\w-]+|mixture-[\w-]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:start|end))(?![\w-])")
 PLAN_PATH = "plans/"
+OVERVIEW = ".rulesync/rules/overview.md"
+IN_PROGRESS = "In progress: its goals are in scripts/plan-goals.txt."
+ENDED = "Every plan below has ended"
+PLAN_ITEM = re.compile(r"^- `(" + re.escape(PLAN_PATH) + r"[^`]+\.md)`:")
+PLAN_PREFIX = re.compile(r"`(G-[A-Z0-9]+-)\*`")
 
 
 class Repo:
@@ -254,6 +259,32 @@ def read_jobs(repo, findings):
     return jobs
 
 
+def plans_in_progress(repo, findings):
+    """The plans in progress of the list of plans, each with its goal prefix."""
+    text = repo.read(OVERVIEW)
+    if text is None:
+        findings.append("%s: missing" % OVERVIEW)
+        return {}
+    items = [(m.group(1), line) for line in text.split("\n") for m in [PLAN_ITEM.match(line)] if m]
+    if not items:
+        findings.append("%s: no list of plans" % OVERVIEW)
+        return {}
+    progress = {}
+    for plan, line in items:
+        if not line.rstrip().endswith(IN_PROGRESS):
+            continue
+        prefixes = PLAN_PREFIX.findall(line)
+        if len(prefixes) != 1:
+            findings.append("%s: in progress, names %d goal prefixes, want 1" % (plan, len(prefixes)))
+            continue
+        progress[plan] = prefixes[0]
+    if progress and ENDED in text:
+        findings.append('%s: says "%s", but %s is in progress' % (OVERVIEW, ENDED, ", ".join(sorted(progress))))
+    if not progress and ENDED not in text:
+        findings.append('%s: no plan is in progress, and the sentence "%s" is missing' % (OVERVIEW, ENDED))
+    return progress
+
+
 def cmd_lists(repo):
     findings = []
     goals = Goals(repo)
@@ -270,6 +301,7 @@ def cmd_lists(repo):
             continue
         ci_lines.append((i, parts[0], parts[1]))
         where.setdefault(parts[1], []).append("ci/goals.txt")
+    progress = plans_in_progress(repo, findings)
     for i, s in data_lines(repo, "scripts/plan-goals.txt"):
         parts = s.split()
         if len(parts) != 2:
@@ -279,6 +311,15 @@ def cmd_lists(repo):
         where.setdefault(g, []).append("scripts/plan-goals.txt")
         if not plan.startswith(PLAN_PATH) or plan not in repo.tracked:
             findings.append("%s: plan file %s is not a tracked file under %s" % (g, plan, PLAN_PATH))
+        elif plan not in progress:
+            findings.append("%s: plan %s is not in progress" % (g, plan))
+        elif not g.startswith(progress[plan]):
+            findings.append("%s: does not start with %s, the prefix of %s" % (g, progress[plan], plan))
+    standing_goals = lint + [g for _, _, g in ci_lines]
+    for plan, prefix in sorted(progress.items()):
+        for g in standing_goals:
+            if g.startswith(prefix):
+                findings.append("%s: the prefix %s* is the prefix of the standing goal %s" % (plan, prefix, g))
     for g in sorted(where):
         if g not in known:
             findings.append("%s: not a goal of scripts/goals.sh (%s)" % (g, ", ".join(where[g])))
