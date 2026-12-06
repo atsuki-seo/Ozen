@@ -249,6 +249,9 @@ SWALLOW = re.compile(r"\|\|\s*(?:true|:|exit\s+0|echo)(?![\w-])"
 CONTINUE = re.compile(r"^(?:    |        |      - )continue-on-error:\s*(.*?)\s*$")
 SHELL_DEFAULT = re.compile(r"^defaults:\n(?:  .*\n)*?  run:\n(?:    .*\n)*?    shell:\s*bash\s*$", re.M)
 CALL_IF = ("${{ !cancelled() }}", "${{ always() }}")
+CALL_HOLDS = re.compile(r"(?:^|[;&|(\s])(?:exit|trap|return)(?:\s|;|$)|^(?:if|while|until|for|case|select|then|do|else|elif)\b"
+                        r"|(?:\|\||&&|\||\\)\s*$")
+SHELL_KEY = re.compile(r"^\s+shell:\s*(.*?)\s*$")
 
 
 def strip_yaml_comment(line):
@@ -341,8 +344,8 @@ class Workflow:
                 steps[-1].append(line)
         return ["\n".join(s) for s in steps]
 
-    def run_lines(self, job):
-        """(step, line of the file, shell line) for each line of the run: texts of a job."""
+    def run_texts(self, job):
+        """(step, [(line of the file, shell line)...]) for each run: text of a job, folded as YAML folds it."""
         out = []
         for step in self.steps(job):
             lines = step_lines(step)
@@ -352,13 +355,40 @@ class Workflow:
                 k += 1
                 if not m:
                     continue
-                if re.fullmatch(r"[|>][-+]?", m.group(1)):
-                    while k < len(lines) and (lines[k].startswith("         ") or not lines[k].strip()):
-                        if lines[k].strip():
-                            out.append((step, lines[k].strip(), lines[k].strip()))
-                        k += 1
-                elif m.group(1):
-                    out.append((step, lines[k - 1].strip(), m.group(1)))
+                value = m.group(1)
+                block = []
+                while k < len(lines) and (lines[k].startswith("         ") or not lines[k].strip()):
+                    block.append(lines[k].strip())
+                    k += 1
+                if value.startswith("|"):
+                    text = [(line, line) for line in block if line]
+                else:
+                    folded = value.startswith(">")
+                    parts = [value] if value and not folded else []
+                    text = []
+                    for line in block + [""]:
+                        if line:
+                            parts.append(line)
+                        elif parts:
+                            joined = " ".join(parts)
+                            text.append((joined if folded else "run: " + joined, joined))
+                            parts = []
+                out.append((step, text))
+        return out
+
+    def run_lines(self, job):
+        """(step, line of the file, shell line) for each line of the run: texts of a job."""
+        return [(step, line, shell) for step, text in self.run_texts(job) for line, shell in text]
+
+    def unread(self, job):
+        """The lines under steps: of a job that are in no step."""
+        out = []
+        inside = False
+        for line in self.jobs[job]:
+            if re.match(r"^    [\w-]+:", line):
+                inside = re.match(r"^    steps:\s*$", line) is not None
+            elif inside and line.strip() and not line.startswith("      "):
+                out.append(line.strip())
         return out
 
 
@@ -490,15 +520,22 @@ def cmd_lists(repo):
         for script, required in (("scripts/goals.sh", job in ci_jobs), ("scripts/check-selftests.sh", False)):
             call = "%s --job %s" % (script, job)
             found = 0
-            for step, _, shell in w.run_lines(job):
-                if not re.search(re.escape(call) + r"(?![\w-])", shell):
-                    continue
-                found += 1
-                if not re.fullmatch(r"(?:bash\s+)?" + re.escape(call), shell.strip()):
-                    findings.append("%s: the call of %s is not a bare line: %s" % (job, call, shell.strip()))
-                cond = step_if(step)
-                if cond is not None and cond not in CALL_IF:
-                    findings.append("%s: the step of %s has if: %s" % (job, call, cond))
+            for step, text in w.run_texts(job):
+                shells = [shell for _, shell in text]
+                at = [i for i, shell in enumerate(shells) if re.search(re.escape(call) + r"(?![\w-])", shell)]
+                for i in at:
+                    found += 1
+                    if not re.fullmatch(r"(?:bash\s+)?" + re.escape(call), shells[i].strip()):
+                        findings.append("%s: the call of %s is not a bare line: %s" % (job, call, shells[i].strip()))
+                    if i != len(shells) - 1:
+                        findings.append("%s: the call of %s is not the last line of its run text" % (job, call))
+                    cond = step_if(step)
+                    if cond is not None and cond not in CALL_IF:
+                        findings.append("%s: the step of %s has if: %s" % (job, call, cond))
+                if at:
+                    for i, shell in enumerate(shells):
+                        if i not in at and CALL_HOLDS.search(shell):
+                            findings.append("%s: the run text of %s holds: %s" % (job, call, shell))
             if required and not found:
                 findings.append("%s: no step runs %s" % (job, call))
         if job in ci_jobs:
@@ -1312,8 +1349,12 @@ def swallowed(repo, findings):
 
     for wf in workflow_names(repo):
         w = Workflow(repo, wf)
+        if any(re.match(r"^jobs:\s*$", line) for line in w.lines) and not w.jobs:
+            findings.append("%s: no job read under jobs:; indent each job by 2 spaces and each step by 6" % wf)
         for job in w.jobs:
             count += 1
+            for line in w.unread(job):
+                findings.append("%s: %s: a line under steps: is not in a step: %s" % (wf, job, line))
             for line in w.jobs[job]:
                 m = CONTINUE.match(line)
                 if m and m.group(1) != "false":
@@ -1340,6 +1381,11 @@ def cmd_workflows(repo):
         w = Workflow(repo, wf)
         if w.exists and not SHELL_DEFAULT.search("\n".join(w.lines)):
             findings.append("%s: no defaults: run: shell: bash" % wf)
+        for job in w.jobs:
+            for line in w.jobs[job]:
+                m = SHELL_KEY.match(line)
+                if m and m.group(1) != "bash":
+                    findings.append("%s: %s: shell: %s" % (wf, job, m.group(1)))
     flows = {wf: Workflow(repo, wf) for wf in ("ci.yml", "agents.yml")}
     for wf, w in flows.items():
         if w.exists and not re.search(r"^\s+actions:\s*read\s*$", "\n".join(w.top), re.M):
