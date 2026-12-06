@@ -1,4 +1,5 @@
 // args: debug schedule --kitchen home --options today
+// args: check --format json --emit schedule --kitchen home --options today
 action mark(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface; takes 1 min
   leaves: x on CuttingSurface
