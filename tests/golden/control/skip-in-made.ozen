@@ -1,4 +1,5 @@
 // args: debug steps --entry top
+// args: check --format sarif --entry top
 recipe sub {
   ingredients { pork: 600 g }
   let fried = fry(pork / kitchen.stove.burners, 8 min)

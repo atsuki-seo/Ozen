@@ -1,4 +1,5 @@
 // args: check --format json
+// args: check --format sarif
 recipe onionSalad {
   ingredients {
     onion: 1 pcs
