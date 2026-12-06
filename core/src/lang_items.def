@@ -7,7 +7,7 @@ OZNI_LANG(allergicPerson, builtin, _, "The target of a rule case that holds when
 
 OZNI_LANG(Mass, dimension, _, "An amount converts to it through a density or a unit weight, and a stated amount may have it.")
 OZNI_LANG(Volume, dimension, _, "An amount converts to and from it, a stated amount may have it, and volume() gives it.")
-OZNI_LANG(Time, dimension, _, "The dimension of a duration, of a time annotation and of what heating() gives.")
+OZNI_LANG(Time, dimension, _, "The dimension of a duration and of a time annotation.")
 OZNI_LANG(Temperature, dimension, _, "The dimension of a temperature printed in the steps and the schedule.")
 OZNI_LANG(Count, dimension, _, "The dimension of pieces: a number without a unit is read as a count where a Count is expected.")
 
@@ -30,10 +30,9 @@ OZNI_LANG(Sink, kind, _, "The place where tools are washed.")
 OZNI_LANG(Dishwasher, kind, _, "The equipment that washes tools in a run of its own.")
 
 OZNI_LANG(doneness, axis, _, "The axis that says whether a food is raw, heated or done.")
-OZNI_LANG(shape, axis, _, "The axis whose value cut carries the size that heating depends on.")
+OZNI_LANG(shape, axis, _, "The axis whose value cut carries the style and the size of a cut.")
 OZNI_LANG(cleaning, axis, _, "The axis whose values are the levels of the dirt rules, in their order.")
 OZNI_LANG(Cue, enum, _, "The enum whose values an end condition of an action may name.")
-OZNI_LANG(Hardness, enum, _, "The enum of the hardness of an ingredient, from soft to hard; a heated leaf added to a harder raw leaf is reported.")
 OZNI_LANG(Cleanup, enum, _, "The enum of the option that says when the tools are cleaned.")
 OZNI_LANG(Preference, enum, _, "The enum of the option that orders the schedules to prefer.")
 OZNI_LANG(StrictMode, enum, _, "The enum of the option that turns the strict diagnostics into errors.")
@@ -63,8 +62,8 @@ OZNI_LANG(RiceCookingSpec, type, _, "The fields of a kitchen entry of the kind R
 OZNI_LANG(FridgeSpec, type, _, "The fields of a kitchen entry of the kind Fridge, found by the suffix Spec.")
 OZNI_LANG(FreezerSpec, type, _, "The fields of a kitchen entry of the kind Freezer, found by the suffix Spec.")
 
-OZNI_LANG(done, value, doneness, "The state a hazardous food must reach, and the end of the heating model.")
-OZNI_LANG(cut, value, shape, "The state whose style and size give the thickness that heating depends on.")
+OZNI_LANG(done, value, doneness, "The state a hazardous food must reach.")
+OZNI_LANG(cut, value, shape, "The state whose style and size give the thickness of the pieces.")
 OZNI_LANG(none, value, cleaning, "The level of a rule case that asks for no cleaning.")
 OZNI_LANG(rinse, value, cleaning, "The level of a rule case that asks for a rinse, and the word of that task in the schedule.")
 OZNI_LANG(wash, value, cleaning, "The level of a rule case that asks for a wash, and the word of that task in the schedule.")
@@ -84,6 +83,6 @@ OZNI_LANG(longWait, property, _, "The time a finished food may wait for its next
 OZNI_LANG(soakTime, property, _, "The duration of soaking a tool before it is washed.")
 OZNI_LANG(tablewareWashTime, property, _, "The duration of washing one piece of tableware.")
 OZNI_LANG(smallTools, property, _, "The tools that a kitchen is taken to have when it does not list them.")
-OZNI_LANG(nominalCutSize, property, _, "The size of a cut style that states no size.")
 
 OZNI_LANG(provisional, source, _, "The source that marks a duration or a value as provisional in the record.")
+#include "estimate_items.def"

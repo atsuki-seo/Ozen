@@ -8,12 +8,6 @@ core/src/defcheck.c	heating(k, c, row->inside);	B	the call of the heating check 
 core/src/defcheck.c	FIELD_HEATING,	B	the kind of the heating section moves with the estimates fields
 core/src/defcheck.c	bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES ||	B	the kind of the heating section moves with the estimates fields
 core/src/defcheck.c	} else if (sort == FIELD_HEATING) {	B	the check of the heating section moves with the estimates fields
-core/src/lang_items.def	OZNI_LANG(Time, dimension, _, "The dimension of a duration, of a time annotation and of what heating() gives.")	B	a description that names the estimate of heating()
-core/src/lang_items.def	OZNI_LANG(shape, axis, _, "The axis whose value cut carries the size that heating depends on.")	B	a description that names the heating model
-core/src/lang_items.def	OZNI_LANG(Hardness, enum, _, "The enum of the hardness of an ingredient, from soft to hard; a heated leaf added to a harder raw leaf is reported.")	B	a language item that only the estimates read
-core/src/lang_items.def	OZNI_LANG(done, value, doneness, "The state a hazardous food must reach, and the end of the heating model.")	B	a description that names the heating model
-core/src/lang_items.def	OZNI_LANG(cut, value, shape, "The state whose style and size give the thickness that heating depends on.")	B	a description that names the heating model
-core/src/lang_items.def	OZNI_LANG(nominalCutSize, property, _, "The size of a cut style that states no size.")	B	a language item that only the estimates read
 core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C1	the message of the removed heating() goes with the removal
 core/src/parse.c	ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL);	C1	the message of the removed heating() goes with the removal
 core/src/removed.def	OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:")	C1	the message of the removed heating() goes with the removal
