@@ -1,4 +1,5 @@
 // args: debug steps
+// args: check --format json --emit steps
 recipe caseA {
   ingredients {
     rice: 1200 g
