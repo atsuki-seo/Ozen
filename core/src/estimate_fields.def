@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+OZNI_FIELD("ingredient.estimates", "heating", HEATING, "Section", "ingredient.heating")
+OZNI_FIELD("ingredient.estimates", "hardness", VALUE, "Hardness", "")
+OZNI_FIELD("ingredient.heating", "heatUp", QUANTITY, "Time", "")
+OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "")
+OZNI_FIELD("ingredient.heating", "soften", QUANTITY, "Time", "")
+OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")
