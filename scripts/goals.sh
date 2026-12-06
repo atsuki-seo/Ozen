@@ -748,9 +748,10 @@ goal_G_CORE_DIAG_REGISTRY() {
 }
 
 goal_G_CORE_DIAG_APPEND() {
-  want_none "deleted registry lines" "$(git rev-list --count HEAD -- core/src/diag_codes.def)" \
-    "$(git log --format= -p HEAD -- core/src/diag_codes.def | grep -E '^-[^-]' | wc -l)"
-  want_ge1 "registry commits" "$(git rev-list --count HEAD -- core/src/diag_codes.def)"
+  local files="core/src/diag_codes.def core/src/diag_layers.def"
+  want_none "deleted registry lines" "$(git rev-list --count HEAD -- $files)" \
+    "$(git log --format= -p HEAD -- $files | grep -E '^-[^-]' | wc -l)"
+  want_ge1 "registry commits" "$(git rev-list --count HEAD -- $files)"
 }
 
 goal_G_CORE_STD_EMBED() {
