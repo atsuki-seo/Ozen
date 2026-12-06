@@ -310,14 +310,16 @@ for c in $(git rev-list --reverse ge-start..HEAD); do
   subj=$(git log -1 --format=%s "$c")
   case "$subj" in
     "Plan goals:"*) diff -q <(strip "$c^") <(strip "$c") >/dev/null || { echo "plan goals commit $c changes more"; bad=1; }; continue ;;
-    "Rewrite the zero count of"*) continue ;;
+    "Rewrite the zero count of"*)
+      [ -z "$(git diff --name-only "$c^" "$c" -- . ':!scripts/goals.sh' ':!scripts/test-goals.sh')" ] || { echo "rewrite commit $c changes more"; bad=1; }
+      continue ;;
   esac
   for pair in $pairs; do
     t=${pair%%:*} k=${pair##*:}
     git diff --quiet "$c^" "$c" -- "$k" && continue
     prev=$(git log -n 1 --format=%H "$c^" ^ge-start -- "$k"); prev=${prev:-ge-start}
     [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; bad=1; continue; }
-    w=$(mktemp -d); git worktree add -q --detach "$w" "$c^"
+    w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" || { echo "cannot check out the parent of $c"; bad=1; continue; }
     (cd "$w" && bash "$t" >/dev/null 2>&1) && { echo "$t passes at the parent of $c"; bad=1; }
     git worktree remove --force "$w"
   done
