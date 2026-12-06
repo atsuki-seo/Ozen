@@ -275,6 +275,7 @@ Each checkable claim has one item ID. A checker "finds" something when it prints
 | SARIF | `control/untaken-checks`, `control/skip-in-made`, `api/diag-json-fields` | `check --format sarif` |
 | `debug requires` | `record/origin-servings`, `result/label-kept`, `menus/output-contains` | `debug requires` |
 | `--estimates off` | `until/time-from-data`, `until/schedule-range`, `estimates/cut-default` | `check --estimates off` |
+| Schedule diagnostic lowered by an estimate (added at P3-1 for S1738) | `estimates/schedule-lowered-wash` (a new input) | `debug schedule` and `check --format json --emit schedule`, both with `--warn washInserted` |
 
   P0-2 records the exact argument line of each input (the kitchen, options and entry that its present line uses). The three inputs of F5 with no line first get `// args: check`.
 - **S1689** Each commit that adds these lines changes files under `tests/golden/` only, and has a line in `scripts/red-first-exceptions.txt` with its reason (`G-REPO-SEPARATION`, `G-REPO-RED-FIRST`).
