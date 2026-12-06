@@ -68,6 +68,9 @@ on:
 permissions:
   contents: read
   actions: read
+defaults:
+  run:
+    shell: bash
 jobs:
   linux:
     runs-on: ubuntu-24.04
@@ -102,6 +105,9 @@ on:
 permissions:
   contents: read
   actions: read
+defaults:
+  run:
+    shell: bash
 jobs:
   agents:
     runs-on: ubuntu-24.04
@@ -118,6 +124,9 @@ name: release
 on:
   push:
     tags: ['v*']
+defaults:
+  run:
+    shell: bash
 jobs:
   publish:
     runs-on: ubuntu-24.04
@@ -550,6 +559,114 @@ expect gh-without-token "$r" workflows 1 '^fuzz: runs gh without GH_TOKEN'
 
 r=$(new_repo); swap_line "$r/.github/workflows/agents.yml" '  actions: read' ''
 expect no-actions-read "$r" workflows 1 '^agents.yml: no permission actions: read'
+
+# workflows and lists: swallowed failures and the goals steps (S1632-S1640)
+CI=.github/workflows/ci.yml
+GOALS_RUN='        run: bash scripts/goals.sh --job linux'
+FUZZ_RUN='        run: bash scripts/check-selftests.sh --job fuzz'
+run_case() {
+  local name=$1 sub=$2 want_status=$3 want_line=$4 r
+  r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" "$5"
+  expect "$name" "$r" "$sub" "$want_status" "$want_line"
+}
+
+r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
+      - name: Build
+        run: make || true
+EOF
+expect release-read "$r" workflows 1 '^release.yml: publish: swallows a failure: run: make \|\| true$'
+
+r=$(new_repo); cat > "$r/.github/workflows/other.yml" <<'EOF'
+name: other
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: make || true
+EOF
+expect other-workflow-read "$r" workflows 1 '^other.yml: build: swallows a failure'
+
+run_case escape-e6 workflows 1 '^ci.yml: linux: continue-on-error: true$' "$GOALS_RUN
+        continue-on-error: true"
+r=$(new_repo); swap_line "$r/$CI" '          name: goals-linux' '          name: goals-linux
+        continue-on-error: ${{ true }}'
+expect continue-on-error-step "$r" workflows 1 '^ci.yml: linux: continue-on-error: \$\{\{ true \}\}$'
+r=$(new_repo); swap_line "$r/$CI" '  linux:' '  linux:
+    continue-on-error: true'
+expect continue-on-error-job "$r" workflows 1 '^ci.yml: linux: continue-on-error: true$'
+run_case continue-on-error-false workflows 0 '^workflows: [0-9]+ jobs, 0 findings$' "$GOALS_RUN
+        continue-on-error: false"
+
+run_case escape-e5 workflows 1 '^ci.yml: linux: swallows a failure: run: bash scripts/goals.sh --job linux \|\| true$' \
+  '        run: bash scripts/goals.sh --job linux || true'
+run_case or-colon workflows 1 '^ci.yml: linux: swallows a failure' '        run: bash scripts/goals.sh --job linux || :'
+run_case or-exit-0 workflows 1 '^ci.yml: linux: swallows a failure' '        run: bash scripts/goals.sh --job linux || exit 0'
+run_case or-echo workflows 1 '^ci.yml: linux: swallows a failure' '        run: bash scripts/goals.sh --job linux || echo failed'
+run_case set-plus-e workflows 1 '^ci.yml: linux: swallows a failure: set \+e$' '        run: |
+          set +e
+          bash scripts/goals.sh --job linux'
+run_case set-plus-pipefail workflows 1 '^ci.yml: linux: swallows a failure: set \+o pipefail$' '        run: |
+          set +o pipefail
+          bash scripts/goals.sh --job linux'
+run_case or-exit-1-block workflows 0 '^workflows: [0-9]+ jobs, 0 findings$' '        run: |
+          bash scripts/goals.sh --job linux
+          make || { cat build.log; exit 1; }'
+run_case comment-true workflows 0 '^workflows: [0-9]+ jobs, 0 findings$' '        run: bash scripts/goals.sh --job linux # or: make || true'
+
+run_case escape-e7 lists 1 '^linux: no step runs scripts/goals.sh --job linux$' '        run: echo skipped  # was: scripts/goals.sh --job linux'
+run_case goals-list-flag lists 1 '^linux: the call of scripts/goals.sh --job linux is not a bare line: bash scripts/goals.sh --job linux --list$' \
+  '        run: bash scripts/goals.sh --job linux --list'
+run_case goals-echo lists 1 '^linux: the call of scripts/goals.sh --job linux is not a bare line: echo scripts/goals.sh --job linux$' \
+  '        run: echo scripts/goals.sh --job linux'
+run_case goals-pipe lists 1 '^linux: the call of scripts/goals.sh --job linux is not a bare line' \
+  '        run: bash scripts/goals.sh --job linux | tee out.log'
+r=$(new_repo); swap_line "$r/$CI" "$FUZZ_RUN" '        run: echo bash scripts/check-selftests.sh --job fuzz'
+expect selftests-echo "$r" lists 1 '^fuzz: the call of scripts/check-selftests.sh --job fuzz is not a bare line'
+run_case goals-block-line lists 0 '^lists: [0-9]+ goals, 0 findings$' '        run: |
+          echo start
+          bash scripts/goals.sh --job linux'
+run_case goals-if-false lists 1 '^linux: the step of scripts/goals.sh --job linux has if: false$' "        if: false
+$GOALS_RUN"
+run_case goals-if-not-cancelled lists 0 '^lists: [0-9]+ goals, 0 findings$' "        if: \${{ !cancelled() }}
+$GOALS_RUN"
+
+r=$(new_repo); python3 - "$r/.github/workflows/agents.yml" <<'EOF'
+import sys
+p = sys.argv[1]
+open(p, "w").write(open(p).read().replace("defaults:\n  run:\n    shell: bash\n", ""))
+EOF
+expect no-shell-default "$r" workflows 1 '^agents.yml: no defaults: run: shell: bash$'
+
+r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" '        run: bash scripts/goals.sh --job linux || true'
+printf '# WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON\nci.yml\tlinux\t--job linux || true\tthe case of an allowed line\n' > "$r/scripts/workflow-exceptions.txt"
+expect workflow-exception-used "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+r=$(new_repo); printf 'ci.yml\tlinux\t|| true\ta line that allows nothing\n' > "$r/scripts/workflow-exceptions.txt"
+expect workflow-exception-unused "$r" workflows 1 '^scripts/workflow-exceptions.txt:1: allows nothing$'
+r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" '        run: bash scripts/goals.sh --job linux || true'
+printf 'ci.yml\tlinux\t|| true\t\n' > "$r/scripts/workflow-exceptions.txt"
+expect workflow-exception-no-reason "$r" workflows 1 '^scripts/workflow-exceptions.txt:1: want WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON$'
+
+r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: make
+EOF
+expect release-no-clean-tree "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
+      - run: gh release view v1
+EOF
+expect release-no-gh-token "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
+  macos:
+    runs-on: macos-26
+    steps:
+      - run: make
+EOF
+expect release-jobs-not-listed "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
 
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
