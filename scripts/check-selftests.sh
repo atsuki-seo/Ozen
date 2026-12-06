@@ -146,6 +146,11 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
     without=$((without + 1))
     continue
   fi
+  if [ -z "$job" ] && [ -n "${mode_of[$first]:-}" ] && [ "${mode_of[$first]}" != 100755 ]; then
+    echo "not executable: $f -> $first" >&2
+    failed=$((failed + 1))
+    continue
+  fi
   if [ -n "$on" ] && [ -z "$job" ]; then
     if [ -z "${known_jobs[$on]:-}" ]; then
       echo "unknown CI job: $f -> @$on (not in ci/jobs.txt)" >&2
