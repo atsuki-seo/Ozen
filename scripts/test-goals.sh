@@ -70,11 +70,13 @@ if [ "$got" != "$(printf 'G-REPO-LICENSE-TEXT fail\nG-REPO-CLAUDEMD pass')" ] ||
 fi
 rm -rf "$r"
 
+# The addresses in tracked files (S1659-S1662). LIST, when given, replaces the list of allowed addresses.
 noreply_case() {
   local name=$1 global=$2 local_email=$3 actions=$4 file=$5 want=$6 want_status=$7 r home got got_status
   cases=$((cases + 1))
   r=$(new_repo)
   home=$(mktemp -d)
+  allowed_list "$r" "${8-}"
   printf '%s\n' "$file" > "$r/notes.txt"
   git -C "$r" add notes.txt
   git -C "$r" -c user.name=t -c user.email=146819854+atsuki-seo@users.noreply.github.com commit -q -m base
@@ -91,11 +93,62 @@ noreply_case() {
   rm -rf "$r" "$home"
 }
 
+allowed_list() {
+  mkdir -p "$1/scripts"
+  if [ -n "$2" ]; then printf '%s\n' "$2" > "$1/scripts/email-allowed.txt"; else cp "$here/email-allowed.txt" "$1/scripts/"; fi
+}
+
 nr=146819854+atsuki-seo@users.noreply.github.com
-noreply_case noreply-no-global "" "$nr" "" "notes" '^skip  personal email' 0
-noreply_case noreply-global-is-noreply "$nr" "$nr" "" "notes $nr" '^skip  personal email' 0
-noreply_case noreply-personal-found "me@example.org" "$nr" "" "write to me@example.org" '^FAIL  personal email in tracked files' 1
+other=me@personal; other=$other.test
+noreply_case noreply-no-global "" "$nr" "" "notes" '^ok    addresses in tracked files: 0 found, all allowed$' 0
+noreply_case noreply-global-is-noreply "$nr" "$nr" "" "notes $nr" '^ok    addresses in tracked files: 1 found, all allowed$' 0
 noreply_case noreply-actions-no-local "" "" true "notes" '^skip  local user.email' 0
+noreply_case email-not-allowed "" "$nr" "" "write to $other" "^FAIL  address not allowed: notes.txt:1:$other\$" 1
+noreply_case email-allowed "" "$nr" "" "write to t@example.org or noreply@github.com" \
+  '^ok    addresses in tracked files: 2 found, all allowed$' 0
+noreply_case email-no-global-config "me@example.org" "$nr" "" "write to me@example.org" \
+  '^ok    addresses in tracked files: 1 found, all allowed$' 0
+noreply_case email-list-no-reason "" "$nr" "" "notes" '^FAIL  lines of scripts/email-allowed.txt: got .*:1: want REGEX<TAB>REASON' 1 \
+  '[A-Za-z]+@example\.org'
+noreply_case email-list-partial "" "$nr" "" "write to me@example.org" '^FAIL  address not allowed: notes.txt:1:me@example.org$' 1 \
+  "$(printf 'example\\.org\ta part of an address')"
+noreply_case email-empty-list "" "$nr" "" "notes" '^FAIL  allowed addresses: ' 1 '# REGEX<TAB>REASON'
+
+noreply_run() {
+  local name=$1 r=$2 want=$3 want_status=$4 got got_status
+  cases=$((cases + 1))
+  set +e
+  got=$(HOME=$(mktemp -d) GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= "$goals" --root "$r" G-REPO-NOREPLY 2>&1)
+  got_status=$?
+  set -e
+  if ! grep -qE "$want" <<< "$got" || [ "$got_status" -ne "$want_status" ]; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status)" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$r"
+}
+
+r=$(new_repo); git -C "$r" config --local user.email "$nr"
+printf 'notes\n' > "$r/notes.txt"; git -C "$r" add notes.txt
+git -C "$r" -c user.name=t -c user.email=$nr commit -q -m base
+noreply_run email-no-list "$r" '^FAIL  allowed addresses: ' 1
+
+r=$(new_repo); allowed_list "$r" ""; git -C "$r" config --local user.email "$nr"
+git -C "$r" -c user.name=t -c user.email=$nr commit -q --allow-empty -m base
+noreply_run email-no-files "$r" '^FAIL  tracked files: ' 1
+
+r=$(new_repo); allowed_list "$r" ""; git -C "$r" config --local user.email "$nr"
+printf 'notes\n' > "$r/notes.txt"; git -C "$r" add notes.txt
+git -C "$r" -c user.name=t -c user.email=$nr commit -q -m base
+git -C "$r" -c user.name=t -c user.email=t@example.org tag -a v1 -m v1
+noreply_run tagger-not-noreply "$r" "^FAIL  annotated tags with another tagger: got 'v1 ', want ''\$" 1
+
+r=$(new_repo); allowed_list "$r" ""; git -C "$r" config --local user.email "$nr"
+printf 'notes\n' > "$r/notes.txt"; git -C "$r" add notes.txt
+git -C "$r" -c user.name=t -c user.email=$nr commit -q -m base
+git -C "$r" -c user.name=t -c user.email=$nr tag -a v1 -m v1
+git -C "$r" tag v2
+noreply_run lightweight-tag "$r" "^ok    annotated tags with another tagger: \$" 0
 
 cases=$((cases + 1))
 r=$(new_repo)

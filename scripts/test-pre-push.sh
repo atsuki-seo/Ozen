@@ -19,7 +19,7 @@ failed=0
 git init -q --bare "$work/remote.git"
 git init -q -b main "$work/clone"
 mkdir -p "$work/clone/scripts" "$work/clone/.githooks"
-cp "$here/goals.sh" "$here/rc-third-party.txt" "$work/clone/scripts/"
+cp "$here/goals.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$work/clone/scripts/"
 cp -p "$top/.githooks/pre-push" "$work/clone/.githooks/pre-push"
 git -C "$work/clone" config core.hooksPath .githooks
 git -C "$work/clone" config user.name t
