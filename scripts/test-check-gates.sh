@@ -774,6 +774,89 @@ r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
 EOF
 expect release-jobs-not-listed "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
 
+# workflows and lists: the forms of the coverage audit (S1632-S1639)
+run_case goals-folded-list lists 1 '^linux: the call of scripts/goals.sh --job linux is not a bare line: bash scripts/goals.sh --job linux --list$' \
+  '        run: >
+          bash scripts/goals.sh --job linux
+          --list'
+run_case goals-plain-continuation lists 1 '^linux: the call of scripts/goals.sh --job linux is not a bare line: bash scripts/goals.sh --job linux --list$' \
+  '        run: bash scripts/goals.sh --job linux
+          --list'
+run_case or-true-continuation workflows 1 '^ci.yml: linux: swallows a failure: run: bash scripts/goals.sh --job linux \|\| true$' \
+  '        run: bash scripts/goals.sh --job linux
+          || true'
+run_case goals-after-exit lists 1 '^linux: the run text of scripts/goals.sh --job linux holds: exit 0$' '        run: |
+          exit 0
+          bash scripts/goals.sh --job linux'
+run_case goals-after-or lists 1 '^linux: the run text of scripts/goals.sh --job linux holds: true \|\|$' '        run: |
+          true ||
+          bash scripts/goals.sh --job linux'
+run_case goals-in-if lists 1 '^linux: the call of scripts/goals.sh --job linux is not the last line of its run text$' '        run: |
+          if
+          bash scripts/goals.sh --job linux
+          then :; fi'
+run_case goals-after-trap lists 1 "^linux: the run text of scripts/goals.sh --job linux holds: trap 'exit 0' EXIT\$" "        run: |
+          trap 'exit 0' EXIT
+          bash scripts/goals.sh --job linux"
+run_case step-shell-override workflows 1 '^ci.yml: linux: shell: bash \{0\}$' "$GOALS_RUN
+        shell: bash {0}"
+r=$(new_repo); swap_line "$r/$CI" '  linux:' '  linux:
+    defaults:
+      run:
+        shell: sh'
+expect job-shell-override "$r" workflows 1 '^ci.yml: linux: shell: sh$'
+
+r=$(new_repo); cat > "$r/.github/workflows/other.yml" <<'YML'
+name: other
+on:
+  push:
+    branches: [main]
+jobs:
+    build:
+        runs-on: ubuntu-24.04
+        steps:
+            - run: make || true
+YML
+expect other-workflow-indent-4 "$r" workflows 1 '^other.yml: no job read under jobs:; indent each job by 2 spaces and each step by 6$'
+r=$(new_repo); cat > "$r/.github/workflows/other.yml" <<'YML'
+name: other
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+    - run: make || true
+YML
+expect steps-not-indented "$r" workflows 1 '^other.yml: build: a line under steps: is not in a step: - run: make \|\| true$'
+r=$(new_repo); cat > "$r/.github/workflows/other.yaml" <<'YML'
+name: other
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: make || true
+YML
+expect other-workflow-yaml "$r" workflows 1 '^other.yaml: build: swallows a failure'
+run_case set-plus-errexit workflows 1 '^ci.yml: linux: swallows a failure: set \+o errexit$' '        run: |
+          set +o errexit
+          bash scripts/goals.sh --job linux'
+run_case comment-quoted-hash workflows 1 '^ci.yml: linux: swallows a failure' \
+  '        run: bash scripts/goals.sh --job linux; echo "a # b" || true'
+
+r=$(new_repo); swap_line "$r/$CI" "$FUZZ_RUN" '        run: bash scripts/check-selftests.sh --job fuzz || true'
+printf 'ci.yml\tlinux\t|| true\tthe case of another job\n' > "$r/scripts/workflow-exceptions.txt"
+expect workflow-exception-other-job "$r" workflows 1 '^ci.yml: fuzz: swallows a failure'
+r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" '        run: |
+          make || :
+          bash scripts/goals.sh --job linux || true'
+printf 'ci.yml\tlinux\t--job linux || true\tthe case of another line\n' > "$r/scripts/workflow-exceptions.txt"
+expect workflow-exception-other-line "$r" workflows 1 '^ci.yml: linux: swallows a failure: make \|\| :$'
+
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
 expect empty-input "$r" lists 1 '^lists: 0 goals, '
