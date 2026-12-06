@@ -1041,8 +1041,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
                  .last_number = last_number};
   o.merged = merged;
   o.task_of = task_of;
-  ozni_rat gaps[64], serves[64], fresh[64], blocks[128];
-  ozni_index wave_names[64];
+  ozni_rat *gaps = o.gaps, *serves = o.serves, fresh[64], blocks[128];
+  ozni_index *wave_names = o.wave_names;
   uint32_t nwaves = 0, nblocks = 0;
   for (uint32_t w = 0; w < 64; w++) {
     gaps[w] = serves[w] = ozni_rat_int(0);
@@ -1307,9 +1307,6 @@ static bool schedule_steps(sema *s, sched_out *out) {
       ozni_buf_discard(&lb);
     }
   }
-  o.serves = serves;
-  o.gaps = gaps;
-  o.wave_names = wave_names;
   o.nwaves = nwaves;
   sched_hold *holds = ozni_arena_alloc(s->c->arena, (2 * total + 1) * sizeof *holds);
   if (holds == nullptr) {

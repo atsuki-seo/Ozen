@@ -17,9 +17,9 @@ typedef struct sched_hold {
 
 typedef struct sched_out {
   ozni_sched plan;
-  const ozni_rat *serves;
-  const ozni_rat *gaps;
-  const ozni_index *wave_names;
+  ozni_rat serves[64];
+  ozni_rat gaps[64];
+  ozni_index wave_names[64];
   uint32_t nwaves;
   const sched_hold *holds;
   uint32_t nholds;
