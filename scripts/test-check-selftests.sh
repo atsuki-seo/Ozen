@@ -129,6 +129,18 @@ ci_repo() {
   printf '%s\n' "$r"
 }
 
+r=$(new_repo)
+script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
+chmod -x "$r/scripts/test-check-a.sh"
+printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
+expect test-not-executable "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed" 1 --no-run
+
+r=$(new_repo)
+script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
+chmod -x "$r/scripts/test-check-a.sh"
+printf 'scripts/check-a.sh bash scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
+expect test-run-by-bash "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+
 r=$(ci_repo)
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
 expect ci-tagged-not-run-locally "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed" 0
