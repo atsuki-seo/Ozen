@@ -101,3 +101,4 @@ a2be21ddaa42af23844b24336354845b8379de26 the config/severity-saf-block, options-
 bb514728269f0459970ee675c0b2ad2e6d116484 the mix/contents-shown and composite/part-forms goldens add the JSON steps path: golden of today's behaviour for the comparison of the layer boundaries
 561301f7b6426e7a3cbf6d75c625150f187ef4ae the wash/compat-rules and menus/output-contains goldens add the JSON schedule path: golden of today's behaviour for the comparison of the layer boundaries
 02fcd518fcdef9c57f58617f54feae0da1cc91df the until/time-from-data, until/boil-egg-done and estimates/until-uncut goldens add the until.food in the IR path: golden of today's behaviour for the comparison of the layer boundaries
+7e12e2e7482c625a766d15d5aedeb6492ddb9087 the cue/no-time, until/no-data and sched/heat-direct-attribute goldens add the timeUnknown path: golden of today's behaviour for the comparison of the layer boundaries
