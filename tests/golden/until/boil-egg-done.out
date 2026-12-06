@@ -1,7 +1,9 @@
 ir boiledEgg
   %1 = in egg : Egg 1 pcs
   %2 = op boil %1 until=doneness >= done : Egg -> Egg<doneness: done> 1 pcs [HeatSource<stovetop>, Pot; 600..720 s]
-info ASM010 estimatedDuration boil-egg-done.ozen:4:16-4:52 args=["boil", "600..720 s", "heating"]: estimated duration
+info ASM010 estimatedDuration boil-egg-done.ozen:5:16-5:52 args=["boil", "600..720 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=provisional
 result ok errors=0 warnings=0 infos=1
+exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["boil-egg-done.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":["provisional"]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"ASM010","name":"estimatedDuration","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":5,"column":16},"end":{"line":5,"column":52}},"args":["boil","600..720 s","heating"],"related":[],"fixes":[]}],"ir":[{"name":"boiledEgg","nodes":[{"id":1,"kind":"in","label":"egg","inputs":[],"after":[],"requires":[],"time":{"lo":{"num":0,"den":1},"hi":{"num":0,"den":1}},"unattended":false,"wave":null,"variants":[],"args":[],"quantity":{"value":{"num":1,"den":1},"unit":"pcs"},"allergens":["egg"],"type":"Egg","part":null,"group":null,"notes":[]},{"id":2,"kind":"op","label":"boil","inputs":[{"node":1,"part":null}],"after":[],"requires":["HeatSource<stovetop>","Pot"],"time":{"lo":{"num":600,"den":1},"hi":{"num":720,"den":1}},"until":{"axis":"doneness","value":"done","food":"Egg"},"unattended":false,"wave":null,"variants":[],"args":[],"quantity":{"value":{"num":1,"den":1},"unit":"pcs"},"allergens":["egg"],"type":"Egg","part":null,"group":null,"notes":[]}],"waves":[],"choices":[],"ingredients":[{"label":"egg","node":1,"type":"Egg","part":null,"quantity":{"value":{"num":1,"den":1},"unit":"pcs"}}]}]}
 exit 0

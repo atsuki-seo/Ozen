@@ -1,4 +1,5 @@
 // args: check
+// args: check --format json --emit ir
 recipe wholeOnion {
   ingredients {
     onion: 1 pcs

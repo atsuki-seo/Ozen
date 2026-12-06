@@ -1,4 +1,5 @@
 // args: debug ir
+// args: check --format json --emit ir
 recipe boiledEgg {
   ingredients { egg: 1 pcs }
   let boiled = egg |> boil(until: doneness >= done)
