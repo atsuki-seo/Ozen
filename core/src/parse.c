@@ -230,13 +230,14 @@ static void sync(parser *p) {
   }
 }
 
-static void removed(parser *p, const char *word, const char *instead) {
-  ozni_str args[2] = {{word, (uint32_t)strlen(word)}, {instead, (uint32_t)strlen(instead)}};
+static void removed(parser *p, ozni_removed r) {
+  ozni_removed_row row = ozni_removed_get(r);
+  ozni_str args[2] = {{row.word, (uint32_t)strlen(row.word)}, {row.instead, (uint32_t)strlen(row.instead)}};
   diag_at(p, OZNI_D_SYN_removedSyntax, cur(p)->start, cur(p)->end, args, 2);
 }
 
-static void removed_until(parser *p, const char *word, const char *instead, bool block) {
-  removed(p, word, instead);
+static void removed_until(parser *p, ozni_removed r, bool block) {
+  removed(p, r);
   advance(p);
   int depth = 0;
   bool in_block = false;
@@ -259,12 +260,12 @@ static void removed_until(parser *p, const char *word, const char *instead, bool
   }
 }
 
-static void removed_block(parser *p, const char *word, const char *instead) {
-  removed_until(p, word, instead, true);
+static void removed_block(parser *p, ozni_removed r) {
+  removed_until(p, r, true);
 }
 
-static void removed_clause(parser *p, const char *word, const char *instead) {
-  removed_until(p, word, instead, false);
+static void removed_clause(parser *p, ozni_removed r) {
+  removed_until(p, r, false);
 }
 
 static void skip_seps(parser *p) {
@@ -533,7 +534,7 @@ static ozni_index primary(parser *p) {
   }
   mark(p, OZNI_R_primary);
   while (at(p, OZNI_T_DOLLAR)) {
-    removed(p, "$", "action with steps");
+    removed(p, OZNI_RM_DOLLAR);
     advance(p);
   }
   const ozni_token *t = cur(p);
@@ -624,7 +625,7 @@ static ozni_index primary(parser *p) {
       return finish(p, n);
     }
     if (at_kw(p, "quote")) {
-      removed_block(p, "quote", "action with steps");
+      removed_block(p, OZNI_RM_QUOTE);
       return 0;
     }
     if (at_kw(p, "make")) {
@@ -699,7 +700,8 @@ static void removed_call(parser *p, ozni_index callee) {
   const ozni_node *n = N(p, callee);
   ozni_str w = ozni_intern_get(p->c->names, n->text);
   if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {
-    ozni_str args[2] = {{"heating()", 9}, {"until:", 6}};
+    ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL);
+    ozni_str args[2] = {{row.word, (uint32_t)strlen(row.word)}, {row.instead, (uint32_t)strlen(row.instead)}};
     diag_at(p, OZNI_D_SYN_removedSyntax, n->span.start, n->span.end, args, 2);
   }
 }
@@ -973,7 +975,7 @@ static ozni_index expr(parser *p) {
   uint32_t start = cur(p)->start;
   ozni_index e = or_expr(p);
   while (e != 0 && !p->failed && at(p, OZNI_T_LINK)) {
-    removed(p, "<->", "none");
+    removed(p, OZNI_RM_LINK);
     advance(p);
     or_expr(p);
   }
@@ -1366,7 +1368,7 @@ static ozni_index let_stmt(parser *p) {
     expect(p, OZNI_T_RPAREN);
   } else {
     if (at(p, OZNI_T_DOLLAR)) {
-      removed(p, "$", "action with steps");
+      removed(p, OZNI_RM_DOLLAR);
       advance(p);
     }
     n = node(p, OZNI_N_Let, start);
@@ -1498,14 +1500,14 @@ static ozni_index stmt(parser *p, block_kind kind, bool top) {
     return let_stmt(p);
   }
   if (at_kw(p, "parallel")) {
-    removed_block(p, "parallel", "data flow");
+    removed_block(p, OZNI_RM_PARALLEL);
     return 0;
   }
   if (at_kw(p, "if")) {
     return if_stmt(p);
   }
   if (at_kw(p, "for")) {
-    removed_block(p, "for", "repeat");
+    removed_block(p, OZNI_RM_FOR);
     return 0;
   }
   if (at_kw(p, "repeat")) {
@@ -1576,7 +1578,7 @@ static ozni_index member(parser *p, body_kind kind) {
       advance(p);
       type_list(p, n);
       if (at_kw(p, "for") && !p->failed) {
-        removed_block(p, "uses for", "takes");
+        removed_block(p, OZNI_RM_USES_FOR);
       }
       annotations(p, n);
     } else if (at_kw(p, "takes")) {
@@ -1608,7 +1610,7 @@ static ozni_index member(parser *p, body_kind kind) {
         return 0;
       }
     } else if (kind == BODY_VARIANT) {
-      removed_block(p, "steps in variant", "takes");
+      removed_block(p, OZNI_RM_STEPS_IN_VARIANT);
       return 0;
     } else {
       word = "steps";
@@ -1787,7 +1789,7 @@ static ozni_index action_decl(parser *p) {
     add(p, n, finish(p, o));
   }
   if (at_kw(p, "where") && !p->failed) {
-    removed_clause(p, "where", "Food<Trait>");
+    removed_clause(p, OZNI_RM_WHERE);
   }
   annotations(p, n);
   if (at(p, OZNI_T_LBRACE) && !p->failed) {
@@ -1809,7 +1811,7 @@ static ozni_index recipe_or_menu(parser *p, bool recipe) {
     add(p, n, finish(p, o));
   }
   if (recipe && at_kw(p, "requires") && !p->failed) {
-    removed_clause(p, "requires", "uses");
+    removed_clause(p, OZNI_RM_REQUIRES);
   }
   annotations(p, n);
   add(p, n, block(p, recipe ? BLOCK_RECIPE : BLOCK_MENU));
@@ -1987,7 +1989,7 @@ static ozni_index decl(parser *p) {
       if (at_word(p, "before") && !p->failed) {
         if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "any") && kind_at(p, 2) == OZNI_T_IDENT &&
             text_is(p, tok_at(p, 2), "use")) {
-          removed(p, "before any use", LANG_OF(cleaning, wash));
+          removed(p, OZNI_RM_BEFORE_ANY_USE);
           advance(p);
           advance(p);
           advance(p);
@@ -2102,18 +2104,15 @@ static bool item(parser *p, ozni_index parent) {
   bool local = at_kw(p, "local");
   static const struct {
     ozni_tok_kind kind;
-    const char *word;
-    const char *instead;
-  } gone[] = {{OZNI_T_KEYWORD, "macro", "action with steps"},
-              {OZNI_T_IDENT, "tool", "kind"},
-              {OZNI_T_IDENT, "resource", "kind"}};
+    ozni_removed r;
+  } gone[] = {{OZNI_T_KEYWORD, OZNI_RM_MACRO}, {OZNI_T_IDENT, OZNI_RM_TOOL}, {OZNI_T_IDENT, OZNI_RM_RESOURCE}};
   for (size_t k = 0; k < sizeof gone / sizeof gone[0]; k++) {
     const ozni_token *t = tok_at(p, local ? 1 : 0);
-    if (t->kind == gone[k].kind && text_is(p, t, gone[k].word)) {
+    if (t->kind == gone[k].kind && text_is(p, t, ozni_removed_get(gone[k].r).word)) {
       if (local) {
         advance(p);
       }
-      removed_block(p, gone[k].word, gone[k].instead);
+      removed_block(p, gone[k].r);
       return false;
     }
   }
@@ -2124,7 +2123,7 @@ static bool item(parser *p, ozni_index parent) {
     if (local) {
       advance(p);
     }
-    removed_block(p, "kitchen : Options", "options");
+    removed_block(p, OZNI_RM_KITCHEN_OPTIONS);
     return false;
   }
   if (local) {
@@ -2350,4 +2349,17 @@ const char *ozni_rule_name(ozni_rule r) {
 #undef OZNI_RULE
   };
   return r < OZNI_R_COUNT ? names[r] : "?";
+}
+
+ozni_removed_row ozni_removed_get(ozni_removed r) {
+  switch (r) {
+#define OZNI_REMOVED(id, kind, owner, word, instead)                                                                   \
+  case OZNI_RM_##id:                                                                                                    \
+    return (ozni_removed_row){OZNI_RK_##kind, owner, word, instead};
+#include "removed.def"
+#undef OZNI_REMOVED
+  case OZNI_RM_COUNT:
+    break;
+  }
+  return (ozni_removed_row){OZNI_RK_TOKEN, "", "", ""};
 }

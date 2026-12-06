@@ -742,20 +742,17 @@ static void heating(checker *k, ozni_index at, const char *owner) {
   }
 }
 
-static const struct {
-  const char *owner;
-  const char *name;
-  const char *was;
-  const char *instead;
-} removed_fields[] = {
-    {"ingredient.props", "heating", "props.heating", "estimates"},
-    {"ingredient.props", "hardness", "props.hardness", "estimates"},
-};
-
 static bool removed_field(checker *k, const char *owner, const ozni_node *at, ozni_str name) {
-  for (size_t i = 0; i < sizeof removed_fields / sizeof removed_fields[0]; i++) {
-    if (ozni_strcmp(removed_fields[i].owner, owner) == 0 && is(name, removed_fields[i].name)) {
-      ozni_str args[2] = {word(removed_fields[i].was), word(removed_fields[i].instead)};
+  for (ozni_removed r = 0; r < OZNI_RM_COUNT; r++) {
+    ozni_removed_row row = ozni_removed_get(r);
+    const char *field = row.word;
+    for (const char *c = row.word; *c != '\0'; c++) {
+      if (*c == '.') {
+        field = c + 1;
+      }
+    }
+    if (row.kind == OZNI_RK_FIELD && ozni_strcmp(row.owner, owner) == 0 && is(name, field)) {
+      ozni_str args[2] = {word(row.word), word(row.instead)};
       report_at(k, OZNI_D_SYN_removedSyntax, at->span.start, at->span.start + name.len, args, 2);
       return true;
     }

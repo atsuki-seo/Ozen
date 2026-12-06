@@ -46,6 +46,28 @@ typedef enum ozni_rule : uint8_t {
   OZNI_R_COUNT
 } ozni_rule;
 
+typedef enum ozni_removed_kind : uint8_t {
+  OZNI_RK_BLOCK,
+  OZNI_RK_CLAUSE,
+  OZNI_RK_TOKEN,
+  OZNI_RK_CALL,
+  OZNI_RK_FIELD,
+} ozni_removed_kind;
+
+typedef enum ozni_removed : uint8_t {
+#define OZNI_REMOVED(id, kind, owner, word, instead) OZNI_RM_##id,
+#include "removed.def"
+#undef OZNI_REMOVED
+  OZNI_RM_COUNT
+} ozni_removed;
+
+typedef struct ozni_removed_row {
+  ozni_removed_kind kind;
+  const char *owner;
+  const char *word;
+  const char *instead;
+} ozni_removed_row;
+
 typedef struct ozni_ast {
   ozni_table *nodes;
   ozni_index root;
@@ -55,6 +77,7 @@ typedef struct ozni_ast {
 const char *ozni_node_kind_name(ozni_node_kind k);
 const char *ozni_decl_word(ozni_node_kind k);
 const char *ozni_rule_name(ozni_rule r);
+ozni_removed_row ozni_removed_get(ozni_removed r);
 const ozni_node *ozni_node_get(const ozni_ast *ast, ozni_index i);
 
 [[nodiscard]] bool ozni_parse(ozni_ctx *c, ozni_index file, ozni_ast *ast);
