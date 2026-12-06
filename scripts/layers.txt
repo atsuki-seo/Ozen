@@ -39,9 +39,11 @@ core/src/removed.def	check
 core/src/sema.c	check
 core/src/sema.h	check
 core/src/sema_int.h	check
+core/src/estimate_req.h	check
 core/src/stdembed.h	check
 core/src/estimate.c	analysis
 core/src/estimate.h	analysis
+core/src/estimate_stage.c	analysis
 core/src/sched.c	schedule
 core/src/sched.h	schedule
 core/src/plan.c	schedule

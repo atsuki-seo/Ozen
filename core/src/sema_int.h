@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-#include "estimate.h"
+#include "estimate_req.h"
 #include "lang.h"
 #include "sema.h"
 #include "text.h"
@@ -160,6 +160,8 @@ typedef struct ir_slot {
   uint32_t variant;
   uint32_t at;
   bool unknown;
+  bool pending;
+  bool timed;
 } ir_slot;
 
 typedef struct sema {
@@ -251,12 +253,14 @@ typedef struct sema {
   ozni_table *decl_ings;
   ozni_index group_key;
   bool attend;
-  bool until_timed;
   bool until_unknown;
-  bool step_time_unknown;
-  ozni_rat until_lo;
-  ozni_rat until_hi;
-  ozni_est_until until_est;
+  bool until_pending;
+  bool time_unstated;
+  uint32_t until_request;
+  uint32_t flow_request;
+  uint32_t est_done;
+  uint32_t time_done;
+  ozni_table *est_requests;
   ozni_table *estimated_steps;
   ozni_table *time_slots;
   ozni_index until_axis;

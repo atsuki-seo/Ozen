@@ -1148,6 +1148,23 @@ static bool schedule_steps(sema *s, sched_out *out) {
   return true;
 }
 
+void ozni_sema_unknown_times(sema *s) {
+  for (; s->est_requests != nullptr && s->time_done < s->est_done; s->time_done++) {
+    const ozni_est_request *r = ozni_table_get(s->est_requests, s->time_done);
+    if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
+      continue;
+    }
+    uint32_t quiet = s->quiet;
+    ozni_index trail = s->trail;
+    s->quiet = r->quiet ? 1 : 0;
+    s->trail = r->trail;
+    ozni_str arg = S(s, r->action);
+    diag_node(s, OZNI_D_SCH_durationUnknown, r->file, r->at, &arg, 1);
+    s->quiet = quiet;
+    s->trail = trail;
+  }
+}
+
 bool ozni_sema_schedule_dish(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   bool made = schedule_steps(s, o);

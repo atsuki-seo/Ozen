@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "plan.h"
 #include "sema.h"
@@ -25,6 +26,11 @@ static void write_schedule(sema *s, const sched_out *o, ozni_index name) {
     return;
   }
   ozni_sema_schedule_text(s, o, name, s->out);
+}
+
+static void settle_estimates(sema *s) {
+  ozni_sema_estimate_stage(s);
+  ozni_sema_unknown_times(s);
 }
 
 static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
@@ -110,6 +116,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   if (s->entry_dish && n->kind == OZNI_N_Recipe) {
     ozni_sema_wrap_plate(s, m->file, d->node);
   }
+  settle_estimates(s);
   if (s->requires && s->out != nullptr) {
     ozni_sema_put_requirements(s);
   }
@@ -140,6 +147,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   if (s->entry_dish) {
     ozni_sema_level_assumptions(s, m->file, n);
   }
+  settle_estimates(s);
   ozni_sema_finish_dish(s);
   s->entry_dish = false;
   s->entry_run = false;

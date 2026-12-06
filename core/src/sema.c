@@ -1,7 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
-#include "estimate.h"
 #include "lang.h"
 #include "sema.h"
 #include "sema_int.h"
@@ -58,6 +57,24 @@ static void diag_once_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t sta
     }
   }
   ozni_sema_diag(s, id, file, start, end, args, nargs);
+}
+
+static ozni_est_request *est_request(sema *s, uint8_t kind) {
+  if (s->est_requests == nullptr) {
+    s->est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));
+  }
+  ozni_est_request r = {.kind = kind,
+                        .quiet = s->quiet > 0,
+                        .trail = s->trail,
+                        .mod = s->mod,
+                        .scope = s->file,
+                        .rslot = UINT32_MAX,
+                        .flow = UINT32_MAX};
+  ozni_index at;
+  if (s->est_requests == nullptr || !ozni_table_push(s->est_requests, &r, &at)) {
+    return nullptr;
+  }
+  return ozni_table_at(s->est_requests, at);
 }
 
 static bool printing(const sema *s) {
@@ -1557,11 +1574,11 @@ void ozni_sema_put_time(sema *s, ozni_buf *b, ozni_rat lo, ozni_rat hi) {
   ozni_sema_put_qty(s, b, shown);
 }
 
-static void time_slot(sema *s, const ozni_buf *b, uint32_t variant) {
+static void time_slot(sema *s, const ozni_buf *b, uint32_t variant, bool timed) {
   if (s->time_slots == nullptr) {
     s->time_slots = ozni_table_new(s->c->arena, sizeof(ir_slot));
   }
-  ir_slot t = {NONE, variant, (uint32_t)b->len, s->step_time_unknown};
+  ir_slot t = {NONE, variant, (uint32_t)b->len, s->time_unstated, s->until_pending, timed};
   if (s->time_slots == nullptr || !ozni_table_push(s->time_slots, &t, nullptr)) {
     s->c->oom = true;
   }
@@ -1612,16 +1629,12 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
       *provisional = true;
     }
   }
-  if (!timed && s->until_timed) {
-    *lo = s->until_lo;
-    *hi = s->until_hi;
-  }
   if (s->attend) {
     *unattended = false;
   }
   ozni_buf_puts(b, first ? "" : "; ");
-  if (s->step_time_unknown || (!timed && s->until_timed)) {
-    time_slot(s, b, variant);
+  if (s->time_unstated || (s->until_pending && !timed)) {
+    time_slot(s, b, variant, timed);
   } else {
     ozni_sema_put_time(s, b, *lo, *hi);
   }
@@ -4012,7 +4025,7 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   act_ref vars[32];
   uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
   ozni_ir_node node = {.kind = nv > 0 ? OZNI_IR_CHOOSE : OZNI_IR_OP, .label = act->text,
-                       .time_unknown = s->step_time_unknown,
+                       .time_unknown = s->time_unstated,
                        .first_input = ozni_table_count(s->ir.inputs), .first_req = ozni_table_count(s->ir.reqs),
                        .first_variant = ozni_table_count(s->ir.variants), .nvariants = nv};
   ozni_buf b = {.a = s->c->allocator};
@@ -4085,14 +4098,6 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
   }
   node.text = ir_text(s, &b);
   ozni_index at = ir_add(s, node);
-  if (s->until_timed && !s->step_time_unknown) {
-    if (s->estimated_steps == nullptr) {
-      s->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_index));
-    }
-    if (s->estimated_steps == nullptr || !ozni_table_push(s->estimated_steps, &at, nullptr)) {
-      s->c->oom = true;
-    }
-  }
   if (s->until_marks == nullptr) {
     s->until_marks = ozni_table_new(s->c->arena, sizeof(until_mark));
   }
@@ -4578,13 +4583,22 @@ static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index 
       parts[m++] = p;
     }
   }
-  ozni_est_order order;
-  ozni_estimate_order(s, s->c, s->pr, parts, m, &order);
-  if (order.found) {
-    ozni_estimates_note(s->c, &order.used);
-    ozni_str args[2] = {S(s, of[order.heated]->type), S(s, of[order.raw]->type)};
-    diag_node(s, OZNI_D_EST_unevenAddition, file, call, args, 2);
+  ozni_est_leaf *kept = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *kept);
+  ozni_index *types = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *types);
+  ozni_est_request *r = kept != nullptr && types != nullptr ? est_request(s, OZNI_EST_ORDER) : nullptr;
+  if (r == nullptr) {
+    s->c->oom = true;
+    return;
   }
+  for (uint32_t i = 0; i < m; i++) {
+    kept[i] = parts[i];
+    types[i] = of[i]->type;
+  }
+  r->file = file;
+  r->at = call;
+  r->leaves = kept;
+  r->types = types;
+  r->n = m;
 }
 
 static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
@@ -4705,20 +4719,25 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
       }
     }
   }
-  ozni_estimate_until(s, s->c, s->pr, act->text, want, parts, n, &s->until_est);
-  if (s->until_est.found && in->comps != nullptr) {
-    s->until_food = (*(food *const *)ozni_table_get(in->comps, s->until_est.first))->type;
-  }
-  if (timed) {
+  ozni_index *types = in->comps != nullptr ? ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *types) : nullptr;
+  ozni_est_request *r = in->comps == nullptr || types != nullptr ? est_request(s, OZNI_EST_UNTIL) : nullptr;
+  if (r == nullptr) {
+    s->c->oom = true;
     return;
   }
-  if (!s->until_est.found || !s->c->est.on || ozni_sema_record_on(s, mod_at(s, s->mod))) {
-    s->until_unknown = true;
-    return;
+  for (uint32_t i = 0; types != nullptr && i < n; i++) {
+    types[i] = (*(food *const *)ozni_table_get(in->comps, i))->type;
   }
-  s->until_timed = true;
-  s->until_lo = s->until_est.range.lo;
-  s->until_hi = s->until_est.range.hi;
+  r->action = act->text;
+  r->stage = want;
+  r->parts = parts;
+  r->types = types;
+  r->n = n;
+  r->timed = timed;
+  r->record = ozni_sema_record_on(s, mod_at(s, s->mod));
+  s->until_request = ozni_table_count(s->est_requests);
+  s->until_pending = !timed;
+  s->until_unknown = s->until_unknown || !timed;
 }
 
 static ozni_index holding_kind(sema *s, ozni_index afile, ozni_index anode) {
@@ -4805,13 +4824,16 @@ static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_inde
   }
   uint8_t d = RO_DEFINITION;
   if (!composite && !variants && has_time) {
-    d = time_origin == RO_UNSTATED && s->until_timed ? RO_ESTIMATE : time_origin;
+    d = time_origin;
+    if (time_origin == RO_UNSTATED && s->until_pending && s->rslots != nullptr) {
+      ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->rslot = ozni_table_count(s->rslots);
+    }
   }
   ozni_sema_rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, 0, 0});
 }
 
-static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const value *params,
-                              const ozni_index *pnames, uint32_t np, uint32_t dur) {
+static bool time_unstated(sema *s, ozni_index afile, ozni_index anode, const value *params,
+                          const ozni_index *pnames, uint32_t np, uint32_t dur) {
   ozni_index takes = takes_in(s, afile, anode);
   ozni_rat lo, hi;
   if (takes != 0 && nd(s, afile, takes)->first != 0 &&
@@ -4828,9 +4850,6 @@ static bool step_time_unknown(sema *s, ozni_index afile, ozni_index anode, const
     }
     unstated = unstated || params[k].unstated;
     vague = vague || params[k].vague;
-  }
-  if (s->until_timed) {
-    return false;
   }
   return unstated || s->until_unknown || (ozni_sema_record_on(s, mod_at(s, s->mod)) && vague);
 }
@@ -5361,6 +5380,11 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       timed = timed || ((dur >> k & 1) != 0 && set[k]);
     }
     apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed);
+    if (s->until_request != 0) {
+      ozni_est_request *r = ozni_table_at(s->est_requests, s->until_request - 1);
+      r->file = file;
+      r->at = call;
+    }
   }
   ozni_index hk = holding_kind(s, afile, anode);
   ozni_index prev = 0;
@@ -5382,19 +5406,20 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   }
   s->ir_call_file = file;
   s->ir_call_node = callnode;
-  s->step_time_unknown = step_time_unknown(s, afile, anode, params, pnames, np, dur);
-  if (s->step_time_unknown) {
+  s->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur);
+  if (s->until_pending) {
+    ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->unstated = s->time_unstated;
+  } else if (s->time_unstated) {
     ozni_str arg = S(s, act->text);
     diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
-  } else if (s->until_timed) {
-    ozni_str args[3];
-    uint16_t nargs = ozni_estimate_used(s->c, &s->until_est, S(s, act->text), args);
-    diag_node(s, OZNI_D_ASM_estimatedDuration, file, call, args, nargs);
   }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
+  if (s->until_request != 0) {
+    ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->irn = irn;
+  }
   rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
              irn != 0 && ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, irn - 1))->kind == OZNI_IR_CHOOSE);
-  s->step_time_unknown = false;
+  s->time_unstated = false;
   if (irn != 0 && hk != 0) {
     if (s->cont_marks == nullptr) {
       s->cont_marks = ozni_table_new(s->c->arena, sizeof(cont_mark));
@@ -5410,7 +5435,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     out->held_seq = ++s->hold_seq;
   }
   s->attend = false;
-  s->until_timed = false;
+  s->until_request = 0;
+  s->until_pending = false;
   s->until_unknown = false;
   s->until_axis = 0;
   s->until_value = 0;
@@ -7054,6 +7080,18 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
 }
 
 static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *item, ozni_index vessel) {
+  if (s->flow_request != 0) {
+    ozni_est_request *r = est_request(s, OZNI_EST_LIQUID);
+    if (r == nullptr) {
+      s->c->oom = true;
+      return;
+    }
+    r->flow = s->flow_request - 1;
+    r->file = s->file;
+    r->at = item;
+    r->vessel = vessel;
+    return;
+  }
   ozni_index from = ozni_table_count(s->c->diags);
   ozni_str args[2] = {src_text(s, s->file, item), S(s, vessel)};
   diag_node(s, id, s->file, item, args, 2);
@@ -7062,19 +7100,26 @@ static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *i
   }
 }
 
-static ozni_est_flow flow_of(sema *s, const food *f) {
+static uint32_t queue_flow(sema *s, const food *f) {
   uint32_t n = leaves(f);
   ozni_est_volume *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
   if (parts == nullptr) {
     s->c->oom = true;
-    return OZNI_EST_FLOW_NONE;
+    return 0;
   }
   for (uint32_t k = 0; k < n; k++) {
     ozni_qty q = {0};
     bool known = to_volume(s, leaf(f, k), &q);
     parts[k] = (ozni_est_volume){q.v, known, food_has(s, leaf(f, k), named(s, LANG(Liquid)))};
   }
-  return ozni_estimate_flow(parts, n);
+  ozni_est_request *r = est_request(s, OZNI_EST_FLOW);
+  if (r == nullptr) {
+    s->c->oom = true;
+    return 0;
+  }
+  r->volumes = parts;
+  r->n = n;
+  return ozni_table_count(s->est_requests);
 }
 
 static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_index pn, ozni_index name,
@@ -7218,14 +7263,10 @@ static void eval_serve(sema *s, const ozni_node *serve) {
           plated[nplated++] = one.f;
         }
         bool single = !composite(one.f);
-        ozni_est_flow flow = OZNI_EST_FLOW_NONE;
-        if (single && food_has(s, one.f, named(s, LANG(Liquid)))) {
-          flow = OZNI_EST_FLOW_SURE;
-        } else if (!single && s->c->est.on) {
-          flow = flow_of(s, one.f);
-        }
-        ozni_diag_id id = single ? OZNI_D_TYP_vesselLiquid : OZNI_D_EST_liquidOnDryVessel;
-        bool liquid = flow != OZNI_EST_FLOW_NONE, lower = flow == OZNI_EST_FLOW_MAY;
+        bool liquid = single && food_has(s, one.f, named(s, LANG(Liquid))), lower = false;
+        s->flow_request = !single && s->c->est.on ? queue_flow(s, one.f) : 0;
+        liquid = liquid || s->flow_request != 0;
+        ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
         bool first = true;
         for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
           const ozni_node *vn = nd(s, s->file, vs);
@@ -7244,6 +7285,7 @@ static void eval_serve(sema *s, const ozni_node *serve) {
             first = false;
           }
         }
+        s->flow_request = 0;
       }
     }
     if (!vessel && !bad) {
