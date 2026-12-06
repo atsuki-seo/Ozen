@@ -675,7 +675,7 @@ expect empty-input "$r" lists 1 '^lists: 0 goals, '
 r=$(new_repo); : > "$r/scripts/goals.sh"
 expect empty-input-nonempty "$r" nonempty 1 '^nonempty: 0 goals, '
 
-r=$(new_repo); : > "$r/.github/workflows/ci.yml"; : > "$r/.github/workflows/agents.yml"
+r=$(new_repo); for f in "$r"/.github/workflows/*.yml; do : > "$f"; done
 expect empty-input-workflows "$r" workflows 1 '^workflows: 0 jobs, '
 
 echo "test-check-gates: $cases cases, $failed failed"
