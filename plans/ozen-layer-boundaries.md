@@ -768,3 +768,20 @@ Each task moves code only; its commit updates `scripts/layers.txt` and `scripts/
 - **R8** The self-test of `scripts/compare-outputs.py` builds the real program (about 9 s a build), in `G-REPO-SELFTESTS` and at each parent that `G-LB-TEST-FIRST` checks. Mitigation: the build cases share one build per run; `G-LB-TEST-FIRST` runs only for commits that change a checker.
 
 ### Records
+
+- P0-2 record: 5ecbd226 (the tag `lb-start` set on 2026-12-06 on `5ecbd226`, the commit of this file, which contains `699f76f9`; the working tree was clean); lint times 4601, 4582 and 4569 ms, median 4582 ms, budget of Q32 6582 ms; LINT_BASE_MS=4582
+  - This machine has `node`, `npx`, `gh`, `gcc` 16.2.1, `clang` 23.1.5, `nm` and `jq`; it lacks `cmake`, `ctest`, `swiftc`, `java`, `emcc`, `google-chrome`, pyyaml, jsonschema and openpyxl, as at the gate escapes plan.
+  - Lint (`scripts/goals.sh --lint`): exit 0 in each of the three runs.
+  - Two hand builds of `lb-start` (a draft of `scripts/build-plain.sh`, one object per source, 4.9 s each on 16 cores): `cmp` identical, 869,584 bytes, the size review r4 measured (S1674). The program's `debug embedded-std` and `debug embedded-estimates` equal `scripts/concat-std.sh stdlib` and `scripts/concat-std.sh estimates` (S1673).
+  - Review r4's matrix (`k8-02-matrix.py`) on the two programs of `lb-start`: 1274 contexts, 55,430 runs, 0 differ (16.6 s and 16.9 s, about 265 s of CPU each).
+  - The argument lines of §4.2, each tried on the program of `lb-start` (exit status, and the part of the output that shows the path):
+    - JSON steps: `mix/contents-shown` `check --format json --emit steps` (0); `composite/part-forms` `check --format json --emit steps` (1).
+    - JSON schedule: `wash/compat-rules` `check --format json --emit schedule --kitchen home --options today` (0); `menus/output-contains` `check --format json --emit schedule` (1).
+    - `until.food` in the IR: `until/time-from-data`, `until/boil-egg-done`, `estimates/until-uncut` `check --format json --emit ir` (0 each, with `"food"`).
+    - `timeUnknown`: `cue/no-time`, `until/no-data`, `sched/heat-direct-attribute` `check --format json --emit ir` (0 each, with `timeUnknown`).
+    - Record as JSON: `record/whole` `check --format json --emit record --record`; `record/origins-scale` `check --format json --emit record --record -s 4`; `record/supplied-kinds` `check --format json --emit record --record` (0 each).
+    - SARIF: `control/untaken-checks` `check --format sarif` (1); `control/skip-in-made` `check --format sarif --entry top` (0); `api/diag-json-fields` `check --format sarif` (1); each with results.
+    - `debug requires`: `record/origin-servings` `debug requires` (0); `result/label-kept` `debug requires --entry dinner` (0); `menus/output-contains` `debug requires` (1).
+    - `--estimates off`: `until/time-from-data`, `until/schedule-range`, `estimates/cut-default` `check --estimates off` (0 each).
+    - The three inputs with no line first get `// args: check`: `menus/output-contains` (1), `cue/no-time` (0), `until/no-data` (0).
+  - `scripts/check-lang-items.py` changed to read the tracked `.c`, `.h` and `.def` files of `core/src` (a draft outside the repository): 78 rows, 0 not declared, 15 literals outside the table and the allow list, all type strings of fields and annotation arguments: `Time` 11 (`annotations.def:30`, `:33`, `:35`; `fields.def:17`, `:19`, `:20`, `:35`–`:38`, `:41`, `:49`), `doneness` (`fields.def:13`), `Hardness` (`fields.def:16`), `Length` (`fields.def:18`).
