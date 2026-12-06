@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+OZNI_BUILTIN(ceil, 1, QTY, NONE)
+OZNI_BUILTIN(floor, 1, QTY, NONE)
+OZNI_BUILTIN(min, 2, QTY, QTY)
+OZNI_BUILTIN(max, 2, QTY, QTY)
+OZNI_BUILTIN(len, 1, LIST, NONE)
+OZNI_BUILTIN(volume, 1, FOOD, NONE)
+OZNI_BUILTIN(split, 2, FOOD, QTY)

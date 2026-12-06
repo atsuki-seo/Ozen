@@ -6221,13 +6221,9 @@ typedef struct builtin {
 
 static const builtin *builtin_named(ozni_str name) {
   static const builtin all[] = {
-      {"ceil", 1, {SORT_QTY}},
-      {"floor", 1, {SORT_QTY}},
-      {"min", 2, {SORT_QTY, SORT_QTY}},
-      {"max", 2, {SORT_QTY, SORT_QTY}},
-      {"len", 1, {SORT_LIST}},
-      {"volume", 1, {SORT_FOOD}},
-      {"split", 2, {SORT_FOOD, SORT_QTY}},
+#define OZNI_BUILTIN(n, count, first, second) {#n, count, {SORT_##first, SORT_##second}},
+#include "builtins.def"
+#undef OZNI_BUILTIN
   };
   for (size_t k = 0; k < sizeof all / sizeof all[0]; k++) {
     if (str_is(name, all[k].name)) {

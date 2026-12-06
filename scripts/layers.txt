@@ -8,6 +8,7 @@ core/src/buf.h	base
 core/src/ctx.c	base
 core/src/ctx.h	base
 core/src/diag.c	base
+core/src/builtins.def	base
 core/src/diag_codes.def	base
 core/src/intern.c	base
 core/src/intern.h	base

@@ -22,4 +22,4 @@ core/src/lang_items.def	OZNI_LANG(cut, value, shape, "The state whose style and 
 core/src/lang_items.def	OZNI_LANG(nominalCutSize, property, _, "The size of a cut style that states no size.")	B	a language item that only the estimates read
 core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C1	the message of the removed heating() goes with the removal
 core/src/parse.c	ozni_str args[2] = {{"heating()", 9}, {"until:", 6}};	C1	the message of the removed heating() goes with the removal
-core/src/resolve.c	static const char *const names[] = {"ceil", "floor", "min", "max", "len", "split", "volume", "kitchen", "heating"};	C1	the bare name heating passes as a built-in until it is removed
+core/src/resolve.c	"kitchen", "heating"};	C1	the bare name heating passes as a built-in until it is removed
