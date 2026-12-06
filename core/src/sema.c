@@ -5,280 +5,17 @@
 #include "lang.h"
 #include "sched.h"
 #include "sema.h"
+#include "sema_int.h"
 #include "text.h"
-
-constexpr ozni_index NONE = UINT32_MAX;
-
-typedef struct unit_info {
-  ozni_index name;
-  ozni_index mod;
-  ozni_index def;
-  ozni_index file;
-  ozni_index node;
-  uint8_t state;
-  bool ok;
-  bool base;
-  ozni_dimvec d;
-  ozni_ival f;
-} unit_info;
 
 typedef struct set_item {
   ozni_index item;
   ozni_index args;
 } set_item;
 
-typedef enum axis_kind : uint8_t { AX_TAGGED, AX_ORDERED, AX_SET } axis_kind;
-
-typedef struct axis_state {
-  ozni_index axis;
-  ozni_index file;
-  ozni_index node;
-  axis_kind kind;
-  ozni_index value;
-  ozni_index args;
-  ozni_index style;
-  ozni_table *set;
-  ozni_qty size;
-  bool written;
-} axis_state;
-
-typedef struct cand {
-  ozni_index type;
-  ozni_index file;
-  ozni_index node;
-  ozni_index part;
-  ozni_index pfile;
-  ozni_index pnode;
-} cand;
-
-typedef struct food {
-  ozni_index type;
-  ozni_index file;
-  ozni_index node;
-  ozni_index part;
-  ozni_index pfile;
-  ozni_index pnode;
-  cand *cands;
-  uint32_t ncands;
-  bool discard;
-  uint32_t naxes;
-  axis_state *axes;
-  ozni_qty amount;
-  bool vague;
-  bool unstated;
-  bool converted;
-  bool consumed;
-  bool mentioned;
-  bool portion;
-  ozni_index label;
-  ozni_span label_span;
-  ozni_table *derived;
-  bool divided;
-  ozni_rat used;
-  ozni_index irn;
-  uint32_t irpart;
-  ozni_index irdiv;
-  ozni_index in_label;
-  const ozni_table *allergens;
-  ozni_index made_file;
-  ozni_index made_node;
-  ozni_table *comps;
-  ozni_index held_kind;
-  ozni_index held_irn;
-  uint32_t held_seq;
-} food;
-
-typedef enum vkind : uint8_t {
-  V_UNKNOWN,
-  V_NONE,
-  V_QTY,
-  V_FOOD,
-  V_ENUM,
-  V_STR,
-  V_BOOL,
-  V_LIST,
-  V_TUPLE,
-  V_UNDECIDED,
-  V_CHOICE
-} vkind;
-
-typedef struct value {
-  vkind kind;
-  bool b;
-  bool unstated;
-  bool vague;
-  bool skipped;
-  ozni_qty q;
-  food *f;
-  ozni_index name;
-  ozni_index ref;
-  ozni_table *items;
-  uint32_t choice;
-} value;
-
-typedef struct chosen {
-  food *f;
-  uint32_t count;
-} chosen;
-
-typedef struct binding {
-  ozni_index name;
-  value v;
-} binding;
-
-typedef struct use_limit {
-  ozni_index irn;
-  ozni_rat limit;
-  ozni_index file;
-  ozni_index ann;
-  ozni_index name;
-  ozni_index holder;
-} use_limit;
-
-typedef struct tracked {
-  food *f;
-  ozni_span span;
-  ozni_index name;
-  ozni_index trail;
-} tracked;
-
 typedef enum { RS_SERVINGS, RS_INGREDIENT, RS_AMOUNT, RS_STEP, RS_ARGUMENT, RS_DURATION } rslot_kind;
 
 typedef enum { RO_NULL, RO_STATED, RO_VAGUE, RO_UNSTATED, RO_SUPPLIED, RO_DEFINITION, RO_ESTIMATE } rorigin;
-
-typedef struct rslot {
-  uint8_t slot;
-  uint8_t origin;
-  ozni_index label;
-  ozni_index name;
-  uint32_t node;
-  ozni_index file;
-  ozni_index src;
-} rslot;
-
-typedef struct stmt_count {
-  ozni_index file;
-  ozni_index node;
-  uint32_t n;
-} stmt_count;
-
-typedef struct sema {
-  ozni_project *pr;
-  ozni_ctx *c;
-  ozni_table *dims;
-  ozni_index base_unit[OZNI_MAX_DIMS];
-  ozni_table *units;
-  ozni_index unit_stack[256];
-  uint32_t unit_depth;
-  ozni_buf *out;
-  bool steps;
-  bool requires;
-  ozni_index mod;
-  ozni_index file;
-  ozni_table *scope;
-  uint32_t step_no;
-  bool failed;
-  ozni_table *portions;
-  ozni_table *values;
-  uint32_t untracked;
-  value last;
-  ozni_index last_node;
-  ozni_table *reqs;
-  ozni_table *variant_acts;
-  ozni_index kfile;
-  ozni_index knode;
-  ozni_index ofile;
-  ozni_index offile;
-  ozni_index onode;
-  ozni_index oflags;
-  ozni_index otfile;
-  ozni_index otnode;
-  ozni_table *kentries;
-  ozni_qty servings;
-  bool servings_bad;
-  bool options_servings_bad;
-  uint32_t quiet;
-  uint32_t make_depth;
-  bool broken;
-  bool entry_dish;
-  bool entry_run;
-  bool kitchen_missed;
-  uint8_t dry;
-  ozni_index trail;
-  struct cframe *cframe;
-  uint32_t depth;
-  bool in_decl;
-  ozni_index deprecated_unit;
-  int level;
-  bool ir_print;
-  bool schedule;
-  bool record_print;
-  bool rec_dish;
-  ozni_table *rslots;
-  ozni_index stmt_file;
-  ozni_index stmt_node;
-  ozni_table *stmt_counts;
-  ozni_ir *ir_keep;
-  ozni_ir ir;
-  ozni_index ir_base;
-  uint32_t wave_no;
-  ozni_table *wave_names;
-  uint32_t ir_count;
-  ozni_index ir_call_file;
-  ozni_index ir_call_node;
-  ozni_table *wrules;
-  ozni_table *wmarks;
-  ozni_table *wnodes;
-  ozni_table *picks;
-  ozni_table *allergens;
-  ozni_table *small_seen;
-  ozni_index dish_file;
-  ozni_index dish_node;
-  ozni_table *plate_infos;
-  ozni_table *use_limits;
-  ozni_table *plate_units;
-  ozni_table *wave_infos;
-  ozni_table *vessel_used;
-  ozni_table *ir_meta;
-  ozni_table *ir_args;
-  ozni_table *choices;
-  ozni_table *choice_opts;
-  uint32_t choice_no;
-  bool alt_assigned;
-  uint32_t alt_diners;
-  ozni_table *assemble_infos;
-  ozni_table *ir_groups;
-  ozni_table *decl_ings;
-  ozni_index group_key;
-  bool attend;
-  bool until_timed;
-  bool until_unknown;
-  bool step_time_unknown;
-  ozni_rat until_lo;
-  ozni_rat until_hi;
-  ozni_est_until until_est;
-  ozni_table *estimated_steps;
-  ozni_index until_axis;
-  ozni_index until_value;
-  ozni_index until_text;
-  ozni_index until_food;
-  ozni_table *until_marks;
-  ozni_table *cont_marks;
-  uint32_t hold_seq;
-  ozni_index vessel_file;
-  ozni_index vessel_node;
-  uint8_t vessel_note;
-  bool vessel_ok;
-} sema;
-
-typedef struct cframe {
-  const ozni_index *names;
-  const ozni_index *sfiles;
-  const ozni_index *snodes;
-  const ozni_index *strails;
-  bool *failed;
-  uint32_t n;
-} cframe;
 
 static ozni_str S(const sema *s, ozni_index id) { return ozni_intern_get(s->c->names, id); }
 
@@ -1640,16 +1377,10 @@ static ozni_index record_step(sema *s, ozni_index action, const value *args, uin
 /* IR */
 
 static ozni_str src_text(const sema *s, ozni_index file, const ozni_node *n);
-typedef struct value value;
 static value eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
                      uint32_t np);
 
 static bool ir_on(const sema *s) { return s->ir.nodes != nullptr; }
-
-typedef struct ir_group {
-  ozni_index irn;
-  ozni_index key;
-} ir_group;
 
 static ozni_index ir_add(sema *s, ozni_ir_node node) {
   ozni_index at;
@@ -1679,20 +1410,6 @@ static ozni_index ir_text(sema *s, ozni_buf *b) {
   return id;
 }
 
-typedef struct until_mark {
-  ozni_index irn;
-  ozni_index axis;
-  ozni_index value;
-  ozni_index food;
-} until_mark;
-
-typedef struct cont_mark {
-  ozni_index irn;
-  ozni_index prev;
-  ozni_index kind;
-  bool fresh;
-} cont_mark;
-
 static const cont_mark *cont_of(const sema *s, ozni_index irn) {
   const cont_mark *cm = nullptr;
   for (ozni_index m = 0; s->cont_marks != nullptr && m < ozni_table_count(s->cont_marks); m++) {
@@ -1711,39 +1428,6 @@ static bool until_marked(const sema *s, ozni_index irn) {
   return um != nullptr && um->value != 0;
 }
 
-typedef struct ir_meta {
-  ozni_index irn;
-  ozni_qty qty;
-  uint32_t first_arg;
-  uint32_t nargs;
-  bool has_qty;
-  uint32_t nallergens;
-  ozni_index allergens[8];
-  ozni_index type;
-  ozni_index part;
-  bool unstated_amount;
-  uint32_t nunstated;
-  uint32_t nvague;
-} ir_meta;
-
-typedef struct decl_ing {
-  ozni_index label;
-  const struct food *f;
-} decl_ing;
-
-typedef struct choice {
-  ozni_index at;
-  ozni_index mode;
-  uint32_t first_opt;
-  uint32_t nopts;
-} choice;
-
-typedef struct choice_opt {
-  ozni_index irn;
-  ozni_index label;
-  uint32_t count;
-} choice_opt;
-
 static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap);
 
 static bool name_after(ozni_str a, ozni_str b) {
@@ -1751,11 +1435,6 @@ static bool name_after(ozni_str a, ozni_str b) {
   int c = n > 0 ? memcmp(a.p, b.p, n) : 0;
   return c > 0 || (c == 0 && a.len > b.len);
 }
-
-typedef struct ir_arg {
-  ozni_index name;
-  ozni_index value;
-} ir_arg;
 
 static void put_value(sema *s, ozni_buf *b, const value *v);
 static bool record_on(const sema *s, const ozni_module *m);
@@ -3061,24 +2740,6 @@ static food *food_typed(sema *s, ozni_index file, ozni_index tnode, bool report,
   return f;
 }
 
-typedef struct act_ref {
-  ozni_index file;
-  ozni_index node;
-  uint32_t usable;
-} act_ref;
-
-/* Kitchen */
-
-typedef struct kentry {
-  ozni_index name;
-  ozni_index kfile;
-  ozni_index knode;
-  ozni_index vfile;
-  ozni_index vnode;
-  ozni_index sfile;
-  ozni_index snode;
-} kentry;
-
 static bool type_field(sema *s, ozni_index tfile, ozni_index tnode, ozni_index name, ozni_index *ffile,
                        ozni_index *fnode, uint32_t depth) {
   if (depth > 16) {
@@ -4188,39 +3849,6 @@ static uint32_t duration_params(sema *s, ozni_index afile, ozni_index anode, con
   return mask;
 }
 
-typedef struct wrule {
-  ozni_index file;
-  ozni_index node;
-  ozni_index after;
-  bool fixed;
-} wrule;
-
-typedef struct wmark {
-  ozni_index irn;
-  uint32_t variant;
-  ozni_index dirt;
-  ozni_index dfile;
-  ozni_index dnode;
-  ozni_index allergy;
-  ozni_index cfile;
-  ozni_index cnode;
-  ozni_index food;
-} wmark;
-
-typedef struct wnode {
-  ozni_index irn;
-  ozni_index food;
-  ozni_index ffile;
-  ozni_index fnode;
-  ozni_table *derived;
-} wnode;
-
-typedef struct pick_range {
-  ozni_index first;
-  ozni_index end;
-  uint64_t people;
-} pick_range;
-
 static ozni_index allergen_kind(sema *s, ozni_str text) {
   size_t open = 0;
   while (open < text.len && text.p[open] != '(') {
@@ -4987,7 +4615,6 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   }
   return result;
 }
-
 
 static const ozni_node *ordered_output_arg(sema *s, ozni_index afile, ozni_index anode, ozni_index axis) {
   ozni_index output = 0;
@@ -7183,30 +6810,6 @@ static void plate_annotations(sema *s, const ozni_node *plate) {
     }
   }
 }
-
-typedef struct wave_info {
-  ozni_index irn;
-  ozni_rat gap;
-} wave_info;
-
-enum { TIMING_NONE, TIMING_WITHIN, TIMING_WARM, TIMING_CHILLED, TIMING_FROZEN };
-
-typedef struct plate_info {
-  ozni_index irn;
-  uint8_t timing;
-  ozni_rat limit;
-  ozni_index on;
-  uint32_t first_unit;
-  uint32_t nunits;
-  ozni_index file;
-  ozni_index items[16];
-  uint32_t nitems;
-} plate_info;
-
-typedef struct plate_unit {
-  ozni_index entry;
-  uint32_t number;
-} plate_unit;
 
 static uint8_t timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on) {
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
@@ -11544,7 +11147,7 @@ static uint8_t servings_origin(sema *s, ozni_index file, const ozni_node *rec) {
 
 static const char *const origin_names[] = {"null",     "stated",     "statedVague", "unstated",
                                             "supplied", "definition", "estimate"};
-static const char *const part_names[] = {"heading", "ingredient", "step", "note"};
+const char *const ozni_sema_part_names[] = {"heading", "ingredient", "step", "note"};
 static const char *const not_recorded_kinds[] = {"toolPreparation", "pictureCaption", "purpose",       "advice",
                                                  "alternative",     "crossReference", "parallelAction", "other"};
 
@@ -11559,7 +11162,7 @@ static int not_recorded_kind(ozni_str name) {
 
 static int part_index(ozni_str name) {
   for (int k = 0; k < 4; k++) {
-    if (name.len == strlen(part_names[k]) && memcmp(name.p, part_names[k], name.len) == 0) {
+    if (name.len == strlen(ozni_sema_part_names[k]) && memcmp(name.p, ozni_sema_part_names[k], name.len) == 0) {
       return k;
     }
   }
@@ -11648,13 +11251,6 @@ static void put_location(sema *s, ozni_buf *b, ozni_index file, ozni_index loc) 
   }
 }
 
-typedef struct position {
-  ozni_index src;
-  int part;
-  uint64_t lo;
-  uint64_t hi;
-} position;
-
 static uint32_t positions_of(sema *s, ozni_index file, ozni_index node, position *out, uint32_t cap) {
   uint32_t n = 0;
   for (ozni_index c = nd(s, file, node)->first; c != 0; c = nd(s, file, c)->next) {
@@ -11691,7 +11287,7 @@ static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node
       ozni_buf_put(b, sn.p, sn.len);
       ozni_buf_puts(b, ".");
     }
-    ozni_buf_puts(b, part_names[ps[i].part]);
+    ozni_buf_puts(b, ozni_sema_part_names[ps[i].part]);
     ozni_buf_puts(b, ":");
     ozni_buf_putu(b, ps[i].lo);
     if (ps[i].hi != ps[i].lo) {
@@ -11709,7 +11305,7 @@ static void put_positions(sema *s, ozni_buf *b, ozni_index file, ozni_index node
   }
 }
 
-static const char *const supplied_kinds[] = {"ingredient", "amount", "split", "servings", "impliedStep", "other"};
+const char *const ozni_sema_supplied_kinds[] = {"ingredient", "amount", "split", "servings", "impliedStep", "other"};
 
 enum { SK_INGREDIENT, SK_AMOUNT, SK_SPLIT, SK_SERVINGS, SK_IMPLIED, SK_OTHER };
 
@@ -11749,7 +11345,7 @@ static int supplied_kind(sema *s, ozni_index file, const ozni_node *ann) {
   }
   ozni_str name = S(s, nd(s, file, ann->first)->text);
   for (int k = 0; k < 6; k++) {
-    if (name.len == strlen(supplied_kinds[k]) && memcmp(name.p, supplied_kinds[k], name.len) == 0) {
+    if (name.len == strlen(ozni_sema_supplied_kinds[k]) && memcmp(name.p, ozni_sema_supplied_kinds[k], name.len) == 0) {
       return k;
     }
   }
@@ -11929,7 +11525,7 @@ static void unknown_positions(sema *s, ozni_index file, ozni_index node, ozni_in
       ozni_buf lb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
       ozni_buf_putu(&lb, line);
       ozni_buf_putu(&cb, counts[k]);
-      ozni_str args[3] = {{part_names[k], (uint32_t)strlen(part_names[k])},
+      ozni_str args[3] = {{ozni_sema_part_names[k], (uint32_t)strlen(ozni_sema_part_names[k])},
                           S(s, lb.failed ? 0 : intern(s, lb.p != nullptr ? lb.p : "", lb.len)),
                           S(s, cb.failed ? 0 : intern(s, cb.p != nullptr ? cb.p : "", cb.len))};
       ozni_buf_discard(&lb);
@@ -11942,11 +11538,6 @@ static void unknown_positions(sema *s, ozni_index file, ozni_index node, ozni_in
     unknown_positions(s, file, c, dsrc, counts, depth + 1);
   }
 }
-
-typedef struct cover_line {
-  ozni_index file;
-  ozni_index node;
-} cover_line;
 
 static uint32_t cover_lines(const sema *s, ozni_index file, ozni_index recnode, cover_line *out, uint32_t cap) {
   uint32_t n = 0;
@@ -12024,14 +11615,6 @@ static void put_not_recorded(sema *s, ozni_buf *b, ozni_index file, ozni_index a
   }
 }
 
-typedef struct coverage {
-  const ozni_node *rec;
-  ozni_index dsrc;
-  uint64_t counts[4];
-  cover_line lines[512];
-  uint32_t nlines;
-} coverage;
-
 static bool coverage_of(sema *s, ozni_index file, ozni_index recnode, coverage *cv) {
   cv->rec = nd(s, file, recnode);
   ozni_index dloc = 0;
@@ -12058,7 +11641,7 @@ static void check_coverage(sema *s, ozni_index file, ozni_index recnode) {
       }
       ozni_buf lb = {.a = s->c->allocator};
       ozni_buf_putu(&lb, line);
-      ozni_str args[2] = {{part_names[part], (uint32_t)strlen(part_names[part])},
+      ozni_str args[2] = {{ozni_sema_part_names[part], (uint32_t)strlen(ozni_sema_part_names[part])},
                           S(s, lb.failed ? 0 : intern(s, lb.p != nullptr ? lb.p : "", lb.len))};
       ozni_buf_discard(&lb);
       name_diag(s, OZNI_D_REC_uncoveredLine, file, cv.rec, args, 2);
@@ -12078,7 +11661,7 @@ static void coverage_text(sema *s, ozni_index file, ozni_index recnode, ozni_buf
       uint32_t nann = not_recorded_at(s, file, cv.rec, part, line, anns, 16);
       const char *status = refs > 0 ? "referred" : nann > 0 ? "notRecorded" : "uncovered";
       ozni_buf_puts(out, "  coverage ");
-      ozni_buf_puts(out, part_names[part]);
+      ozni_buf_puts(out, ozni_sema_part_names[part]);
       ozni_buf_puts(out, " ");
       ozni_buf_putu(out, line);
       ozni_buf_puts(out, " ");
@@ -12259,7 +11842,7 @@ static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
   if (declared_lines(s, m->file, n, counts)) {
     for (int k = 0; k < 4; k++) {
       ozni_buf_puts(b, k == 0 ? "" : " ");
-      ozni_buf_puts(b, part_names[k]);
+      ozni_buf_puts(b, ozni_sema_part_names[k]);
       ozni_buf_puts(b, "=");
       ozni_buf_putu(b, counts[k]);
     }
@@ -12290,7 +11873,7 @@ static void record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
     ozni_buf_puts(b, origin_names[origin]);
     if (ann != 0) {
       ozni_buf_puts(b, " kind=");
-      ozni_buf_puts(b, supplied_kinds[kind]);
+      ozni_buf_puts(b, ozni_sema_supplied_kinds[kind]);
       ozni_str reason = src_text(s, r->file, nd(s, r->file, supplied_reason(s, r->file, nd(s, r->file, ann))));
       ozni_buf_puts(b, " reason=");
       ozni_buf_put(b, reason.p, reason.len);
@@ -12378,7 +11961,7 @@ static void record_json(sema *s, const ozni_module *m, const ozni_node *n) {
   for (int k = 0; k < 4; k++) {
     ozni_buf_puts(b, !lines ? (k == 0 ? "null" : "") : k == 0 ? "{\"" : ",\"");
     if (lines) {
-      ozni_buf_puts(b, part_names[k]);
+      ozni_buf_puts(b, ozni_sema_part_names[k]);
       ozni_buf_puts(b, "\":");
       ozni_buf_putu(b, counts[k]);
     }
@@ -12406,7 +11989,7 @@ static void record_json(sema *s, const ozni_module *m, const ozni_node *n) {
       ozni_buf_puts(b, i == 0 ? "{\"source\":" : ",{\"source\":");
       json_name(s, b, ps[i].src != 0 ? ps[i].src : dsrc);
       ozni_buf_puts(b, ",\"part\":\"");
-      ozni_buf_puts(b, part_names[ps[i].part]);
+      ozni_buf_puts(b, ozni_sema_part_names[ps[i].part]);
       ozni_buf_puts(b, "\",\"from\":");
       ozni_buf_putu(b, ps[i].lo);
       ozni_buf_puts(b, ",\"to\":");
@@ -12428,7 +12011,7 @@ static void record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     }
     if (ann != 0) {
       ozni_buf_puts(b, ",\"kind\":\"");
-      ozni_buf_puts(b, supplied_kinds[kind]);
+      ozni_buf_puts(b, ozni_sema_supplied_kinds[kind]);
       ozni_buf_puts(b, "\",\"reason\":");
       json_string_node(s, b, r->file, supplied_reason(s, r->file, nd(s, r->file, ann)));
     }
@@ -12450,7 +12033,7 @@ static void record_json(sema *s, const ozni_module *m, const ozni_node *n) {
       uint32_t nann = not_recorded_at(s, file, n, part, line, anns, 16);
       ozni_buf_puts(b, first ? "{\"part\":\"" : ",{\"part\":\"");
       first = false;
-      ozni_buf_puts(b, part_names[part]);
+      ozni_buf_puts(b, ozni_sema_part_names[part]);
       ozni_buf_puts(b, "\",\"line\":");
       ozni_buf_putu(b, line);
       ozni_buf_puts(b, ",\"refs\":");

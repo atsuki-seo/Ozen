@@ -38,6 +38,7 @@ core/src/rules.def	check
 core/src/removed.def	check
 core/src/sema.c	check
 core/src/sema.h	check
+core/src/sema_int.h	check
 core/src/stdembed.h	check
 core/src/estimate.c	analysis
 core/src/estimate.h	analysis
