@@ -1,0 +1,8 @@
+# REGEX<TAB>REASON: an address that may appear in tracked files and commit messages. The regular
+# expression (POSIX extended) must match the whole address. G-REPO-NOREPLY and scripts/check-push-range.sh
+# fail on any other address.
+146819854\+atsuki-seo@users\.noreply\.github\.com	the noreply address of the author on GitHub
+[A-Za-z0-9._%+-]+@example\.org	a reserved domain for examples (RFC 2606)
+[A-Za-z0-9._%+-]+@example\.invalid	a reserved domain for examples (RFC 6761)
+noreply@github\.com	the address of commits made on GitHub, named by the documents
+noreply@anthropic\.com	the co-author line of commits written with Claude
