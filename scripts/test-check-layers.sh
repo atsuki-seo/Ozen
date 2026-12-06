@@ -76,7 +76,7 @@ expect edge-right 1 ' 1 findings, ' "dir	core/src/chk.c	ozni_out	"
 
 fresh
 printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tB\tthe call moves with the split\n' >> "$r/scripts/layer-exceptions.txt"
+printf 'dir\tcore/src/chk.c\tozni_out\tC2\tthe call moves with the split\n' >> "$r/scripts/layer-exceptions.txt"
 expect exception-used 0 ' 0 findings, 1 excepted, 0 stale, 0 malformed$'
 
 fresh
@@ -139,11 +139,11 @@ printf 'gen:other\tcheck\n' >> "$r/scripts/layers.txt"
 expect gen-unknown 1 ' [1-9][0-9]* malformed$' "gen:other"
 
 fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tB\tnothing uses it\n' >> "$r/scripts/layer-exceptions.txt"
+printf 'dir\tcore/src/chk.c\tozni_out\tC2\tnothing uses it\n' >> "$r/scripts/layer-exceptions.txt"
 expect exception-stale 1 ' 0 findings, 0 excepted, 1 stale, 0 malformed$'
 
 fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tB\n' >> "$r/scripts/layer-exceptions.txt"
+printf 'dir\tcore/src/chk.c\tozni_out\tC2\n' >> "$r/scripts/layer-exceptions.txt"
 expect exception-malformed 1 ' 0 stale, 1 malformed$'
 
 fresh
@@ -153,6 +153,11 @@ expect exception-plan-c 1 ' 0 stale, 1 malformed$'
 fresh
 printf 'dir\tcore/src/chk.c\tozni_out\tC1\t \n' >> "$r/scripts/layer-exceptions.txt"
 expect exception-no-reason 1 ' 0 stale, 1 malformed$'
+
+fresh
+printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
+printf 'dir\tcore/src/chk.c\tozni_out\tB\tthe plan of the moves has ended\n' >> "$r/scripts/layer-exceptions.txt"
+expect plan-b-malformed 1 ' 1 malformed$'
 
 fresh
 rm -rf "$r/core" "$r/cli"

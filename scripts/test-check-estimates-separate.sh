@@ -16,7 +16,7 @@ fresh() {
   printf 'static int heating(void) { return 0; }\nint other(void) { return 1; }\n' > "$work/repo/core/src/a.c"
   printf 'int hardness = 2;\n' > "$work/repo/core/src/estimate.c"
   printf 'int main(void) { return 0; }\n' > "$work/repo/cli/src/main.c"
-  printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/a.c\tstatic int heating(void) { return 0; }\tB\tmoves with the model\n' \
+  printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/a.c\tstatic int heating(void) { return 0; }\tC1\tmoves with the model\n' \
     > "$work/repo/exceptions.txt"
 }
 
@@ -51,7 +51,7 @@ printf 'static int heating(void) { return 0; }\n' >> "$work/repo/core/src/a.c"
 expect ambiguous 1 "separate: 2 files, 2 lines, 0 not excepted, 0 stale, 1 ambiguous, 0 malformed" "ambiguous: core/src/a.c"
 
 fresh
-printf 'core/src/a.c\tint other(void) { return 1; }\tB\n' >> "$work/repo/exceptions.txt"
+printf 'core/src/a.c\tint other(void) { return 1; }\tC1\n' >> "$work/repo/exceptions.txt"
 expect no-reason 1 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 1 malformed"
 
 fresh
@@ -76,6 +76,11 @@ fresh
 printf 'int nominalCutSize;\n' >> "$work/repo/core/src/a.c"
 printf 'core/src/a.c\tint nominalCutSize;\tC2\tthe check goes with plan C2\n' >> "$work/repo/exceptions.txt"
 expect plan-c2-ok 0 "separate: 2 files, 2 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
+fresh
+printf 'int nominalCutSize;\n' >> "$work/repo/core/src/a.c"
+printf 'core/src/a.c\tint nominalCutSize;\tB\tthe plan of the moves has ended\n' >> "$work/repo/exceptions.txt"
+expect plan-b-malformed 1 "separate: 2 files, 2 lines, 1 not excepted, 0 stale, 0 ambiguous, 1 malformed"
 
 fresh
 printf 'int HEATING_LIMIT;\n' >> "$work/repo/cli/src/main.c"
