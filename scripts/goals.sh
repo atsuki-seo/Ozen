@@ -1172,7 +1172,9 @@ goal_G_GE_TEST_FIRST() {
       subj=$(git log -1 --format=%s "$c")
       case "$subj" in
         "Plan goals:"*) diff -q <(strip "$c^") <(strip "$c") >/dev/null || echo "plan goals commit $c changes more"; continue ;;
-        "Rewrite the zero count of"*) continue ;;
+        "Rewrite the zero count of"*)
+          [ -z "$(git diff --name-only "$c^" "$c" -- . ':!scripts/goals.sh' ':!scripts/test-goals.sh')" ] || echo "rewrite commit $c changes more"
+          continue ;;
       esac
       for pair in $pairs; do
         t=${pair%%:*} k=${pair##*:}
@@ -1180,7 +1182,7 @@ goal_G_GE_TEST_FIRST() {
         echo "checked $c $k" >&2
         prev=$(git log -n 1 --format=%H "$c^" ^ge-start -- "$k"); prev=${prev:-ge-start}
         [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; continue; }
-        w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null
+        w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null || { echo "cannot check out the parent of $c"; continue; }
         (cd "$w" && bash "$t" >/dev/null 2>&1) && echo "$t passes at the parent of $c"
         git worktree remove --force "$w"
       done
