@@ -822,3 +822,13 @@ Each task moves code only; its commit updates `scripts/layers.txt` and `scripts/
 - Mutation check: `test-check-estimates-separate.sh` — S1701, keep `\b`: failed upper-case-word, underscore-word. Restored: pass
 - Mutation check: `test-check-estimates-separate.sh` — S1702, skip only `estimate.c`: failed estimate-files-skipped. Restored: pass
 - Correction of §5 (`G-LB-TEST-FIRST`), 2026-12-06, found at P1-6: every self-test prints its name before `<n> cases, <k> failed` (`test-check-layers: 26 cases, 26 failed`), so the pattern anchored at `^[0-9]+` never matched; it now allows `<name>: ` before the count, as D264 says "ends with". `same` compares the two forms with `diff -qB`: adding `goal_G_CORE_LAYERS` left its blank line after `body` dropped the function, and the commit counted as a change of `scripts/goals.sh`. With both, the goal's only failures are the four checkers not changed yet (`check-tables.py`, `check-estimates-layer.py`, `check-diag-registry.sh`, `goals.sh`).
+- P1-6: `scripts/test-check-layers.sh` (26 cases; 26 failed before the checker existed) committed before `scripts/check-layers.py`. Today: `layers: 49 files, 2859 edges, 0 findings, 40 excepted, 0 stale, 0 malformed`; with an empty exception file the check finds exactly the 40 lines of `scripts/layer-exceptions.txt` (rule, file and name: `diff` empty). The exceptions by rule and plan (S1713): dir B 15, ask B 9, ask C2 16, diag 0, est 0. `G-CORE-LAYERS` joined the lint; `G-REPO-SETUP`, `G-REPO-GATES-NONEMPTY`, `G-REPO-GATES-NEED` and `G-REPO-SELFTEST-COVERAGE` pass.
+- Mutation check: `test-check-layers.sh` — S1704, skip files not in the table: failed file-not-listed. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1705, compare the layers the other way: failed edge-left, edge-same, edge-right and 13 other cases. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1706, skip the function bodies of headers: failed inline-in-header-right. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1707, count `.h` includes only: failed include-def-right. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1708, skip rule diag: failed diag-in-output. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1709, pass when one name is missing: failed ask-name-missing. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1710, skip rule est: failed est-other-code. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1711, ignore stale exceptions: failed exception-stale. Restored: pass
+- Mutation check: `test-check-layers.sh` — S1712, print 0 edges as a pass: at first no case failed, because the case no-edges also removed the output requests and failed on their names; after `96ea1232` it failed no-edges. Restored: pass
