@@ -852,3 +852,20 @@ Each task moves code only; its commit updates `scripts/layers.txt` and `scripts/
 - Mutation check: `test-goals.sh` — S1736, read `diag_codes.def` only: failed diag-layers-first-commit, diag-layers-deleted-line, diag-codes-changed-line, diag-layers-appended. Restored: pass
 - Mutation check: `G-CORE-DIAG-REGISTRY` — S1733, delete the row of `KIT`: the goal failed (`bad codes`); the case of `test-check-tables.sh` follows at P2-5. Restored: pass
 - Mutation check: `G-LB-SAME` — S1734, give `ASM010` the layer `SCHEDULE` (a temporary worktree): `682 differ`. Restored: pass
+- P2-5: compare: 1867 contexts, 54093 runs, 0 differ, 0 allowed; layer exceptions 33. The self-test first: `scripts/test-check-tables.sh` (17 cases; 17 failed without the checker), then the row `estimates` of the Options table of the reference and the link of `docs/concept.md` §4.8 to the removed syntax of the reference (its own table removed), then `scripts/check-tables.py` with `goal_G_CORE_TABLES`, its line in `scripts/lint.txt` and in `scripts/selftests.txt`: `tables: 10 tables, 108 rows, 0 differences`. `G-CORE-TABLES`, `G-DOCS-STRUCTURE`, `G-DOCS-LINKS`, `G-CORE-LAYERS`, `G-LB-LOCAL` and `G-LB-TEST-FIRST` (`58 commits, 10 checkers, 0`) pass.
+- Mutation check: `test-check-tables.sh` — S1718, skip the header: failed emit-header-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1719, compare the counts only: failed reserved-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1720, skip the reference: failed stay-reserved-missing. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1721, read one field per row: failed tables-agree and the other cases that read the Options table. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1722, skip the flags: failed options-flag-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1723, skip `main.c`: failed conditions-differ. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1724, skip the reference: failed needs-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1725, compare the first column only: failed removed-reference-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1726, skip the bindings: failed binding-mask-differs. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1727, skip the registry: failed layer-row-missing, layer-row-twice. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1728, pass a table of 0 rows: failed table-empty, empty-input. Restored: pass
+- Mutation check: `test-check-tables.sh` — S1732, put the table back (the check of it skipped): failed concept-table-present. Restored: pass
+- Mutation check: `G-CORE-TABLES` — S1730, write `--strict` in a function of `main.c` outside `flag_rows`: the goal failed. Restored: pass
+- Mutation check: `G-CORE-TABLES` — S1731, delete the row `estimates` of the reference: the goal failed. Restored: pass
+- Mutation check: `G-CORE-TABLES` — S1717 tried again, swap the bits of `ir` and `schedule` in `emit.def`: the goal failed (the header `ozen.h` keeps `IR=1, SCHEDULE=2`). Restored: pass
+- Mutation check: `test-check-tables.sh` and `G-CORE-TABLES` — S1733, delete the row of `KIT`: the case layer-row-missing fails on its fixture, and the goal failed on the repository. Restored: pass
