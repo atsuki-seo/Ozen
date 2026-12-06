@@ -317,15 +317,16 @@ renderers/README.md|ozen render --kind recipe --lang en soup.ozen'
 }
 
 goal_G_DOCS_LINKS() {
-  local f p x
-  want_eq "dead links" 0 \
-    "$(for f in $DOCS; do
-         grep -soE '\]\([^)]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//; s/ .*$//; s/#.*$//' | grep -vE '^(https?:|mailto:|$)' |
-           while IFS= read -r p; do
-             x=$(realpath -m --relative-to=. "$(dirname "$f")/$p")
-             { [ -e "$x" ] && ! git check-ignore -q "$x"; } || echo "$f: $p"
-           done
-       done | wc -l)"
+  local f p x links
+  links=$(for f in $DOCS; do
+            grep -soE '\]\([^)]+\)' "$f" | sed -E 's/^\]\(//; s/\)$//; s/ .*$//; s/#.*$//' | grep -vE '^(https?:|mailto:|$)' |
+              sed "s|^|$f\t|"
+          done)
+  want_none "dead links" "$(grep -c . <<< "$links")" \
+    "$(while IFS=$'\t' read -r f p; do
+         x=$(realpath -m --relative-to=. "$(dirname "$f")/$p")
+         { [ -e "$x" ] && ! git check-ignore -q "$x"; } || echo "$f: $p"
+       done <<< "$links" | wc -l)"
 }
 
 goal_G_DOCS_ENGLISH() {
