@@ -638,12 +638,20 @@ goal_G_REPO_NOREPLY() {
     awk -v nr="<$NOREPLY>" '$1 == "tag" && $3 != nr { printf "%s ", $2 }')"
   want_ge1 "tracked files" "$(git ls-files | wc -l)"
   want_ge1 "allowed addresses" "$(grep -cvE '^(#|$)' "$list" 2>/dev/null)"
-  want_eq "lines of $list" "" "$(awk -F '\t' '!/^#/ && NF && (NF != 2 || $1 == "" || $2 == "") { print FILENAME ":" FNR ": want REGEX<TAB>REASON" }' "$list" 2>/dev/null)"
+  want_eq "lines of $list" "" "$(awk -F '\t' '!/^#/ && NF { if (NF != 2 || $1 == "" || $2 == "") print FILENAME ":" FNR ": want REGEX<TAB>REASON"
+      else print FNR "\t" $1 }' "$list" 2>/dev/null |
+    while IFS=$'\t' read -r n line; do
+      case "$n" in
+        *:*) echo "$n" ;;
+        *) grep -qE -e "$line" <<< "" 2>/dev/null; [ $? -ne 2 ] || echo "$list:$n: not an extended regular expression" ;;
+      esac
+    done)"
   found=$(git grep -nIoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' -- . 2>/dev/null)
   n=$(grep -c . <<< "$found")
-  found=$(awk -F '\t' 'NR == FNR { if (!/^#/ && NF == 2) re[++k] = $1; next }
-    { a = $0; sub(/^.*:/, "", a); ok = 0; for (i = 1; i <= k; i++) if (a ~ ("^(" re[i] ")$")) ok = 1; if (!ok) print }' "$list" - <<< "$found" 2>/dev/null)
-  if [ -n "$found" ]; then
+  if ! found=$(awk -F '\t' 'NR == FNR { if (!/^#/ && NF == 2) re[++k] = $1; next }
+    { a = $0; sub(/^.*:/, "", a); ok = 0; for (i = 1; i <= k; i++) if (a ~ ("^(" re[i] ")$")) ok = 1; if (!ok) print }' "$list" - <<< "$found" 2>/dev/null); then
+    fail "addresses in tracked files: the match against $list failed"
+  elif [ -n "$found" ]; then
     while IFS= read -r line; do fail "address not allowed: $line"; done <<< "$found"
   else
     pass "addresses in tracked files: $n found, all allowed"
