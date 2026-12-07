@@ -1473,3 +1473,6 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/decl/menu.ozen | build.sarif | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
 - Changed output: tests/golden/decl/recipe.ozen | build | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
 - Changed output: tests/golden/decl/recipe.ozen | build.sarif | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Mutation check: `G-CORE-LAYERS`, `G-ER-PLACE` — S1792, `lang_items.def` includes `estimate_items.def` again: `layers: … 1 findings`, `bad: includes estimate_items: core/src/lang_items.def`. Restored: pass
+- Mutation check: `G-ER-SAME` — S1830, `Hardness` reserved again (the mutation of S1792): `compare: 1877 contexts, 54470 runs, 0 differ, 8582 allowed, 33 stale`, the 33 lines of S1830. Restored: 0 stale
+- P3-3: compare: 1877 contexts, 54470 runs, 0 differ, 8616 allowed, 0 stale (on the tree of `179dc280`). Gate: `G-ER-SAME`, `G-CORE-LANG-ITEMS`, `G-CORE-LAYERS`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-CORE-ESTIMATES-SEPARATE` pass; `G-ER-PLACE` reports only `EST006`–`EST009`.
