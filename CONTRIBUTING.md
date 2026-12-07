@@ -91,7 +91,18 @@ tables of the core with the tables of the reference and the bindings that repeat
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
 commit without CMake, and the script runs two builds on the inputs it is given, in every
-context and output path, and compares their outputs.
+context and output path, and compares their outputs. A change that is meant to change some
+outputs lists them in a file given with `--changed`, one `CONTEXT | PATH | REASON` per line,
+where `*` as the context stands for every context; a listed output that does not differ is reported
+as stale. `scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
+instead of the package `estimates` of `REV`.
+
+`scripts/check-estimates-layer.py` (`G-API-ESTIMATES-LAYER`) checks that the estimates change
+only `ASM010`, the codes of `EST` and the times: it compares each input with the estimates on
+and off, and with `--variant NAME=OZEN` with a program built with other data. `--make-variants
+DIR` writes the packages `empty`, `scaled` and `broken` for those programs, and
+`--blank-input` compares each input with a copy whose estimates sections are blanked. The goal
+also wants `ozen debug std-check` of the `broken` program to report its one `EST008`.
 
 ## Writing goals
 

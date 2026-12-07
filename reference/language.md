@@ -197,6 +197,13 @@ error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<prep has 
 result error errors=1 warnings=0 infos=0
 ```
 
+`until:` names the state a heating step brings its food to, such as
+`simmer(until: doneness >= done)`. The step follows the first leaf of its input that is below
+the target on that axis, in the order of the leaves; the JSON IR names its type as
+`until.food`. A leaf that has reached the target already is not followed, and the data of the
+estimates does not change the choice. A step with `until:` and no time takes its time from the
+[estimates](estimates.md#the-time-of-until-asm010).
+
 ## Result types
 
 `recipe name -> Type` declares the type of the recipe's result, the value of its last
@@ -705,8 +712,8 @@ annotations written inside it, but not its fields: the estimates check them, and
 package `estimates`, which comes with the compiler beside `std`, holds this data for the
 ingredients of `std`. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
 another module; it may hold nothing but `estimates`, and the data of the user's own project
-replaces that of the package. The estimates report the override and two sections for one
-ingredient ([estimates.md](estimates.md)).
+replaces that of the package. The estimates report the override (`EST007`) and two sections
+for one ingredient (`EST006`) ([estimates.md](estimates.md)).
 
 **A part** (in `parts` of an ingredient or a trait) is a name, with optional fields:
 `extends` (another part whose properties it shares), `traits` (traits the part adds),

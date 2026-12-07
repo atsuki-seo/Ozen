@@ -115,14 +115,15 @@ value of `Hardness`) is `EST004 estimatesFieldType`, and a section of `heating` 
 no action is `EST005 unknownEstimatesMethod`. A time or `at` whose lower end is not above 0 is
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
 `soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
-has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
+has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
+ingredient without data. `ozen debug std-check` runs the same checks on the package
+`estimates`.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces
 that of the package for that ingredient (`EST007 estimatesOverride`, an info). Two sections of
 the same origin for one ingredient are `EST006 duplicateEstimates`, and the ingredient has no
-data in that run. Writing `heating` or
-`hardness` inside `props` is `removedSyntax`.
+data in that run. Writing `heating` or `hardness` inside `props` is `removedSyntax`.
 
 The version of the package is raised whenever a model or a value changes; see
 [`estimates/README.md`](../estimates/README.md).
