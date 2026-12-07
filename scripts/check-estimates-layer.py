@@ -404,7 +404,7 @@ def closing(text, i):
 
 
 def sections(text):
-    found, i = [], 0
+    found, i, depth = [], 0, 0
     while i < len(text):
         after = skip_comment(text, i)
         if after is not None:
@@ -416,13 +416,14 @@ def sections(text):
             j = m.end()
             while j < len(text) and text[j] in " \t\r\n":
                 j += 1
-            if m.group() == "estimates" and j < len(text) and text[j] == "{":
+            if m.group() == "estimates" and depth > 0 and j < len(text) and text[j] == "{":
                 end = closing(text, j)
                 found.append((i, end))
                 i = end
             else:
                 i = m.end()
         else:
+            depth += {"{": 1, "}": -1}.get(text[i], 0)
             i += 1
     return found
 
