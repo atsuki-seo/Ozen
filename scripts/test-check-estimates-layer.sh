@@ -414,7 +414,7 @@ vfresh
 sed 's/480\.\.900 s/3360..8100 s/' "$g/one.on" > "$g/one.von"
 printf 'warning EST001 unevenAddition one.ozen:7:3-7:20 args=["Leek", "Carrot"]: uneven addition\n' >> "$g/one.von"
 printf 'info SCH008 longWait one.ozen:2:8-2:11 args=["900 s"]: long wait\n' >> "$g/one.von"
-printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":7},"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":7},"timeUnknown":true,"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
 vtest variant-time-only "$ok" 0 -
 vfresh
 printf '{"ir":[{"name":"a","nodes":[{"id":2,"time":{"lo":1},"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
@@ -466,6 +466,9 @@ expect blank-annotation-skipped 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --bla
 bfresh
 printf 'error SYN001 unexpectedToken one.ozen:6:3-6:4 args=["x"]: unexpected\n' >> "$g/one.on"
 expect blank-syntax-outside 'layer: 2 inputs, 1 differ, 0 skipped' 1 'only with the program: error SYN001 ' --blank-input
+bfresh
+printf '// \377 a byte that is not UTF-8\n' >> "$g/one.ozen"
+expect blank-bytes 'layer: 2 inputs, 0 differ, 0 skipped' 0 - --blank-input
 rm -rf "$work/tests"
 mkdir -p "$g"
 expect blank-empty-input 'layer: 0 inputs, 0 differ, 0 skipped' 1 - --blank-input
