@@ -1,0 +1,9 @@
+// args: check --format json --emit ir
+recipe parboiledCarrotAndOnion {
+  ingredients {
+    carrot: 1 pcs
+    onion: 1 pcs
+  }
+  let boiled = boil(carrot, 15 min)
+  let both = simmer([boiled, onion], 5 min, until: doneness >= par)
+}

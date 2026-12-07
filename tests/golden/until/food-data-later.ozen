@@ -1,0 +1,10 @@
+// args: check --format json --emit ir
+// args: check --format json --emit ir --estimates off
+recipe chickenAndEgg {
+  ingredients {
+    chicken: 200 g
+    egg: 1 pcs
+  }
+  let beaten = egg |> crack |> beat
+  let both = simmer([chicken, beaten], 2 min, until: doneness >= par)
+}
