@@ -4678,6 +4678,7 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
     diag_node(s, OZNI_D_TYP_untilTarget, file, v != nullptr ? v : until, args, 2);
     return;
   }
+  ozni_index target = 0;
   for (uint32_t i = 0; i < leaves(in); i++) {
     const food *ci = leaf(in, i);
     food *co = leaf_of(out, i);
@@ -4688,15 +4689,14 @@ static void apply_until(sema *s, ozni_index file, const ozni_node *until, const 
       bool below = axis_value_index(s, &ci->axes[k], ci->axes[k].value) < axis_value_index(s, &ci->axes[k], want);
       co->axes[k].value = below ? want : ci->axes[k].value;
       co->axes[k].args = below ? 0 : ci->axes[k].args;
+      target = target == 0 && below ? ci->type : target;
     }
   }
   s->attend = true;
   s->until_axis = axis;
   s->until_value = want;
   s->until_text = ozni_sema_intern(s, text.p, text.len);
-  s->until_food = in->comps != nullptr && ozni_table_count(in->comps) > 0
-                      ? (*(food *const *)ozni_table_get(in->comps, 0))->type
-                      : in->type;
+  s->until_food = target;
   if (!has_time) {
     return;
   }

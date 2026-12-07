@@ -95,17 +95,6 @@ static void put_json_name(sema *s, ozni_buf *b, ozni_index name) {
   ozni_buf_json(b, t.p, t.len);
 }
 
-static ozni_index until_food(const sema *s, const until_mark *um) {
-  ozni_index type = um->food;
-  for (ozni_index k = 0; s->est_requests != nullptr && k < ozni_table_count(s->est_requests); k++) {
-    const ozni_est_request *r = ozni_table_get(s->est_requests, k);
-    if (r->kind == OZNI_EST_UNTIL && r->irn == um->irn && r->found && r->types != nullptr) {
-      type = r->types[r->first];
-    }
-  }
-  return type;
-}
-
 void ozni_sema_ir_json(sema *s, ozni_index name) {
   ozni_buf *b = s->c->ir_json;
   static const char *const words[] = {"in", "buy", "op", "choose", "plate", "wave"};
@@ -183,7 +172,7 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
         ozni_buf_puts(b, ",\"value\":");
         ozni_buf_json(b, uv.p, uv.len);
         ozni_buf_puts(b, ",\"food\":");
-        put_json_name(s, b, until_food(s, um));
+        put_json_name(s, b, um->food);
       } else {
         ozni_buf_puts(b, "\"cue\":");
         ozni_buf_json(b, uv.p, uv.len);

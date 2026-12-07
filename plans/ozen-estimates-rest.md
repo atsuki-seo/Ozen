@@ -862,3 +862,26 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `test-check-estimates-separate.sh` `removed-def-skipped` — S1781, read `core/src/removed.def` (the checker at the parent of the change): `removed-def-skipped` failed. Restored: pass
 - P1-4 gate: `G-ER-SAME` compare: 1869 contexts, 54136 runs, 0 differ, 0 allowed, 0 stale; `G-ER-SURFACE` pass; `G-ER-TEST-FIRST` gives `test-first: 15 commits, 4 checkers, 1` with the one line `never changed: scripts/check-layers.py`, which P1-4 allows; `scripts/goals.sh --lint` exits 0.
 - Prediction corrected: S1772, S1773, the path set `JSON-IR` lacked `render`: the comparison of P2-1 on the working tree found `render` different for `until/food-first-below` and `until/food-data-later`, because the renderer is given the JSON IR, which holds `until.food`; `composite/effect-raise` does not render (`NAM009`, F4), so its lines stay as predicted. The set now includes `render` for a context that renders.
+- Changed output: tests/golden/composite/effect-raise.ozen | check.emit-ir | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/composite/effect-raise.ozen | check.emit-all | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/composite/effect-raise.ozen | check.mask-bindings | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/composite/effect-raise.ozen | check.mask-bindings-types | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/composite/effect-raise.ozen | check.mask-golden-json | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/composite/effect-raise.ozen | check.json.estimates-off | S1775 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.emit-ir | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.emit-all | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.mask-bindings | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.mask-bindings-types | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.mask-golden-json | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | check.json.estimates-off | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.emit-ir | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.emit-all | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.mask-bindings | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.mask-bindings-types | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.mask-golden-json | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | check.json.estimates-off | S1773 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-first-below.ozen | render | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | render | S1773 the food of until: does not depend on the data
+- Changed output: tests/golden/until/food-first-below.ozen | as-written: check --format json --emit ir | S1772 the food of until: is the first leaf below the target
+- Changed output: tests/golden/until/food-data-later.ozen | as-written: check --format json --emit ir | S1773 the food of until: does not depend on the data
+- Changed output: tests/golden/until/food-data-later.ozen | as-written: check --format json --emit ir --estimates off | S1773 the food of until: does not depend on the data
