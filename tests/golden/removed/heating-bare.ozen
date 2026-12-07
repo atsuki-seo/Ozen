@@ -1,0 +1,14 @@
+// args: check
+recipe bare {
+  ingredients {
+    water: 500 ml
+  }
+  let hot = boil(water, heating)
+}
+recipe ownValue {
+  ingredients {
+    water: 500 ml
+  }
+  let heating = 5 min
+  let hot = boil(water, heating)
+}

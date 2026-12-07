@@ -1,0 +1,3 @@
+error NAM001 undefined heating-bare.ozen:6:25-6:32 args=["heating"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1
