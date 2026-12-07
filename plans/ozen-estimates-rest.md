@@ -859,3 +859,5 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `test-check-estimates-layer.sh` `blank-syntax-skipped` — S1820, never skip: `blank-syntax-skipped`, `blank-annotation-skipped` failed. Restored: pass
 - Mutation check: `test-check-estimates-layer.sh` `blank-empty-input` — S1810, pass with 0 inputs: `blank-empty-input` failed. Restored: pass
 - Mutation check: `test-check-estimates-layer.sh` `schedule-from-layers` — S1812, keep the handwritten set: `schedule-from-layers`, `schedule-not-from-other-layers`, `schedule-empty`, `schedule-printed` failed. Restored: pass
+- Mutation check: `test-check-estimates-separate.sh` `removed-def-skipped` — S1781, read `core/src/removed.def` (the checker at the parent of the change): `removed-def-skipped` failed. Restored: pass
+- P1-4 gate: `G-ER-SAME` compare: 1869 contexts, 54136 runs, 0 differ, 0 allowed, 0 stale; `G-ER-SURFACE` pass; `G-ER-TEST-FIRST` gives `test-first: 15 commits, 4 checkers, 1` with the one line `never changed: scripts/check-layers.py`, which P1-4 allows; `scripts/goals.sh --lint` exits 0.
