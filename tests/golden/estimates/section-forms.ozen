@@ -1,0 +1,37 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating: 3 min
+    hardness {
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp {
+        }
+        at: 10 mm
+        soften: 1 min
+      }
+    }
+  }
+}
+extend ingredient Onion {
+  estimates {
+    heating {
+      simmer {
+        heatUp: 0 s
+        at: 10 mm
+        soften: 1 min
+      }
+    }
+  }
+}
+recipe brokenOverride {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
