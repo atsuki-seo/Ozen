@@ -1251,7 +1251,7 @@ a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
 new = [r["code"] for r in b.get("diagnostics", [])]
 old = [r["code"] for r in a.get("diagnostics", [])]
 k = len(new) - len(old)
-ok = a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)]
+ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)])
 sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
   done
   want_re "definitions" '^definitions: [1-9][0-9]* inputs, 0 differ$' "definitions: $n inputs, $bad differ"

@@ -518,7 +518,7 @@ a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
 new = [r["code"] for r in b.get("diagnostics", [])]
 old = [r["code"] for r in a.get("diagnostics", [])]
 k = len(new) - len(old)
-ok = a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)]
+ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)])
 sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
 done
 echo "definitions: $n inputs, $bad differ"      # definitions: N inputs, 0 differ (N >= 1)
@@ -1419,4 +1419,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.entry | S1787 an ingredient whose section has EST003-EST005 has no data in that run
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | render | S1787 an ingredient whose section has EST003-EST005 has no data in that run
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | as-written: check | S1787 an ingredient whose section has EST003-EST005 has no data in that run
-- Plan amended at P3-2: `G-ER-DEFINITIONS` wanted all seven codes `EST003`–`EST009` after the registry at every task, so it could not pass at P3-2 or P3-4, which append three and two of them; it now wants the codes appended so far, in order (one to seven). That all seven are appended stays with `G-ER-PLACE`, which compares the rows with the table of D285, and whose lines for the codes and names of later tasks are allowed in the "Done when" of P3-2, P3-3 and P3-4. `G-ER-REASONS` read the context of a line with an unquoted `echo`, so the context `*` of the `DEFS` lines became the names of the files of the folder; it now strips the blanks without the shell.
+- Plan amended at P3-2: `G-ER-DEFINITIONS` wanted all seven codes `EST003`–`EST009` after the registry at every task, so it could not pass at P3-2 or P3-4, which append three and two of them; it now wants the codes appended so far, in order (one to seven). That all seven are appended stays with `G-ER-PLACE`, which compares the rows with the table of D285, and whose lines for the codes and names of later tasks are allowed in the "Done when" of P3-2, P3-3 and P3-4. `G-ER-REASONS` read the context of a line with an unquoted `echo`, so the context `*` of the `DEFS` lines became the names of the files of the folder; it now strips the blanks without the shell. `G-ER-DEFINITIONS` also counted as different the 44 goldens whose syntax error leaves no definitions in either output; two outputs without definitions are now the same.
