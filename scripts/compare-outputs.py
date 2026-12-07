@@ -292,8 +292,6 @@ def read_changed(path):
             parts = [p.strip() for p in line.rstrip("\n").split(" | ")]
             if len(parts) != 3 or not all(parts):
                 bad.append(f"changed: line {n}: want CONTEXT | PATH | REASON")
-            elif "--max-" not in parts[0] and "--fail-alloc-at" not in parts[0]:
-                bad.append(f"changed: line {n}: the context has neither --max- nor --fail-alloc-at")
             else:
                 allowed[(parts[0], parts[1])] = parts[2]
     return allowed, bad
@@ -321,7 +319,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -390,7 +388,8 @@ def main():
                     continue
                 key = (run.context, run.path)
                 found.add(key)
-                if key in allowed:
+                found.add(("*", run.path))
+                if key in allowed or ("*", run.path) in allowed:
                     allowed_n += 1
                     continue
                 differ += 1

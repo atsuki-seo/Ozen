@@ -3,7 +3,14 @@
 
 set -euo pipefail
 
-[ $# -eq 2 ] || { echo "usage: $0 REV DIR" >&2; exit 2; }
+usage() { echo "usage: $0 [--estimates FOLDER] REV DIR" >&2; exit 2; }
+estimates=""
+if [ "${1:-}" = --estimates ]; then
+  [ $# -ge 2 ] || usage
+  estimates=$(cd "$2" 2>/dev/null && pwd) || { echo "build-plain: no folder $2" >&2; exit 2; }
+  shift 2
+fi
+[ $# -eq 2 ] || usage
 rev=$1
 dir=$2
 cc=${CC:-gcc}
@@ -14,6 +21,11 @@ dir=$(cd "$dir" && pwd)
 rm -rf "$dir/src" "$dir/obj" "$dir/ozen"
 mkdir -p "$dir/src" "$dir/obj/core" "$dir/obj/cli"
 git -C "$root" archive "$commit" core cli stdlib estimates reference/agents-template.md VERSION | tar -x -C "$dir/src"
+if [ -n "$estimates" ]; then
+  rm -rf "$dir/src/estimates"
+  mkdir -p "$dir/src/estimates"
+  (cd "$estimates" && find . -name '*.ozen' -print0 | tar -c --null -T - -f -) | tar -x -C "$dir/src/estimates"
+fi
 cd "$dir/src"
 
 # Only the add_compile_options line at the top level: the indented ones belong to the sanitizer and fuzz builds.
