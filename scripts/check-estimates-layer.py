@@ -62,6 +62,13 @@ def read_text(path):
         sys.exit(f"check-estimates-layer: cannot read {path}: {e.strerror}")
 
 
+# Goldens may hold bytes that are not UTF-8; latin-1 maps each byte to one character and back, so a blanked
+# copy keeps every byte and every column outside the sections.
+def read_bytes(path):
+    with open(path, encoding="latin-1") as f:
+        return f.read()
+
+
 def schedule_codes(layer_list, codes):
     root = os.path.dirname(os.path.dirname(os.path.abspath(layer_list)))
     rows = {(cat, name): code for code, cat, name in CODE_ROW.findall(read_text(codes))}
@@ -567,7 +574,7 @@ def diag_difference(first, second, name):
 
 def masked_ir(value):
     if isinstance(value, dict):
-        return {k: "*" if k == "time" else masked_ir(v) for k, v in value.items()}
+        return {k: "*" if k == "time" else masked_ir(v) for k, v in value.items() if k != "timeUnknown"}
     if isinstance(value, list):
         return [masked_ir(v) for v in value]
     return value
@@ -628,7 +635,7 @@ def blocked(out, texts, spans):
 
 def compare_blank(job, ozen, timeout):
     label, rundir, argv = job
-    texts = {f: read_text(os.path.join(rundir, f)) for f in ozen_files(rundir)}
+    texts = {f: read_bytes(os.path.join(rundir, f)) for f in ozen_files(rundir)}
     spans = {f: s for f, s in ((f, sections(t)) for f, t in texts.items()) if s}
     if not spans:
         return "same", None
@@ -644,7 +651,7 @@ def compare_blank(job, ozen, timeout):
         there = os.path.join(copy, "in")
         shutil.copytree(rundir, there, symlinks=True)
         for f, s in spans.items():
-            with open(os.path.join(there, f), "w", encoding="utf-8") as fh:
+            with open(os.path.join(there, f), "w", encoding="latin-1") as fh:
                 fh.write(blanked(texts[f], s))
         _, out2 = run(ozen, there, [*base, "--estimates", "on"], timeout)
         _, ir2 = run(ozen, there, [*json_argv(base), "--estimates", "on"], timeout)
