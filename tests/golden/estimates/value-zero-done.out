@@ -1,0 +1,11 @@
+warning EST008 estimatesValueRange value-zero-done.ozen:7:15-7:20 args=["done", "0 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:17:17-17:20 args=["heatUp", "0 s"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:19:17-19:25 args=["soften", "0..2 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:22:17-22:22 args=["direct", "0 min"]: estimates value range
+warning EST008 estimatesValueRange value-zero-done.ozen:32:15-32:23 args=["done", "0..1 min"]: estimates value range
+warning SCH012 durationUnknown value-zero-done.ozen:39:14-39:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-done.ozen:43:14-43:72 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown value-zero-done.ozen:47:14-47:74 args=["simmer"]: duration unknown
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=8 infos=0
+exit 0

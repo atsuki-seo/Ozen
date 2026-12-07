@@ -89,3 +89,35 @@ recipe duplicateSections {
   ingredients { celeriac: 300 g }
   let soft = celeriac |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
 }
+ingredient Parsnip : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 0 s
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+ingredient Turnip : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        done: 5 min
+      }
+    }
+  }
+}
+recipe valueRange {
+  ingredients { parsnip: 300 g }
+  let soft = parsnip |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe incompleteModel {
+  ingredients { turnip: 300 g }
+  let soft = turnip |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

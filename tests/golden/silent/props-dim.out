@@ -1,6 +1,7 @@
 error TYP001 dimension props-dim.ozen:5:14-5:17 args=["Mass", "Mass/Volume"]: dimension
 error TYP001 dimension props-dim.ozen:6:17-6:24 args=["Time", "Mass/Count"]: dimension
 error TYP001 dimension props-dim.ozen:7:13-7:17 args=["Volume", "Dimensionless"]: dimension
+warning EST009 incompleteModel props-dim.ozen:11:7-11:13 args=["Taro", "simmer", "soften"]: incomplete model
 warning EST004 estimatesFieldType props-dim.ozen:12:17-12:20 args=["heatUp", "Time", "Mass"]: estimates field type
 warning EST004 estimatesFieldType props-dim.ozen:13:13-13:18 args=["at", "Length", "Time"]: estimates field type
 warning EST004 estimatesFieldType props-dim.ozen:14:15-14:19 args=["done", "Time", "Length"]: estimates field type
@@ -8,5 +9,5 @@ error TYP001 dimension props-dim.ozen:21:16-21:21 args=["Time", "Dimensionless"]
 error TYP001 dimension props-dim.ozen:28:15-28:18 args=["Mass", "Time"]: dimension
 error TYP001 dimension props-dim.ozen:29:18-29:24 args=["Volume", "Time"]: dimension
 estimates version=0.1.0 sources=
-result error errors=6 warnings=3 infos=0
+result error errors=6 warnings=4 infos=0
 exit 1

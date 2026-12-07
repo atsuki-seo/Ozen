@@ -1,0 +1,12 @@
+warning EST009 incompleteModel model-incomplete.ozen:6:7-6:13 args=["Taro", "simmer", "at"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:9:7-9:10 args=["Taro", "fry", "heatUp"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:13:7-13:11 args=["Taro", "boil", "at"]: incomplete model
+warning EST009 incompleteModel model-incomplete.ozen:24:7-24:13 args=["Yam", "simmer", "soften"]: incomplete model
+warning EST004 estimatesFieldType model-incomplete.ozen:25:17-25:20 args=["heatUp", "Time", "Mass"]: estimates field type
+warning EST005 unknownEstimatesMethod model-incomplete.ozen:28:7-28:12 args=["simmr"]: unknown estimates method
+warning SCH012 durationUnknown model-incomplete.ozen:51:14-51:73 args=["simmer"]: duration unknown
+info ASM010 estimatedDuration model-incomplete.ozen:55:14-55:74 args=["simmer", "300 s", "heating"]: estimated duration
+info ASM010 estimatedDuration model-incomplete.ozen:59:15-59:72 args=["fry", "101 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=7 infos=2
+exit 0

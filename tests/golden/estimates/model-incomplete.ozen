@@ -1,0 +1,60 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2 min
+      }
+      fry {
+        at: 10 mm
+        soften: 3 min
+      }
+      boil {
+        heatUp: 2 min
+        soften: 3 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3 g
+        at: 10 mm
+      }
+      simmr {
+        heatUp: 2 min
+      }
+    }
+  }
+}
+ingredient Lotus : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 5 min
+      }
+      fry {
+        heatUp: 1 s
+        at: 1 mm
+        soften: 1 s
+      }
+    }
+  }
+}
+recipe partialModel {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe stagesOnly {
+  ingredients { lotus: 300 g }
+  let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe smallModel {
+  ingredients { lotus: 300 g }
+  let fried = lotus |> cut(dice, 10 mm) |> fry(until: doneness >= done)
+}

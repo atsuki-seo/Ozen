@@ -1,0 +1,48 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 0 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 0 s
+        at: 10 mm
+        soften: 0..2 min
+      }
+      fry {
+        direct: 0 min
+      }
+    }
+  }
+}
+ingredient Lotus : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        done: 0..1 min
+      }
+    }
+  }
+}
+recipe zeroDone {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe zeroTimes {
+  ingredients { yam: 300 g }
+  let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe zeroLowerEnd {
+  ingredients { lotus: 300 g }
+  let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

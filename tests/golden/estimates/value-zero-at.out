@@ -1,0 +1,8 @@
+warning EST008 estimatesValueRange value-zero-at.ozen:8:13-8:17 args=["at", "0 mm"]: estimates value range
+warning EST008 estimatesValueRange value-zero-at.ozen:32:13-32:20 args=["at", "0..5 mm"]: estimates value range
+warning SCH012 durationUnknown value-zero-at.ozen:40:14-40:73 args=["simmer"]: duration unknown
+info ASM010 estimatedDuration value-zero-at.ozen:44:14-44:72 args=["simmer", "48060..96120 s", "heating"]: estimated duration
+warning SCH012 durationUnknown value-zero-at.ozen:48:14-48:74 args=["simmer"]: duration unknown
+estimates version=0.1.0 sources=unsourced
+result ok errors=0 warnings=4 infos=1
+exit 0

@@ -408,6 +408,8 @@
 {"code":"EST004","name":"estimatesFieldType"},
 {"code":"EST005","name":"unknownEstimatesMethod"},
 {"code":"EST006","name":"duplicateEstimates"},
-{"code":"EST007","name":"estimatesOverride"}
+{"code":"EST007","name":"estimatesOverride"},
+{"code":"EST008","name":"estimatesValueRange"},
+{"code":"EST009","name":"incompleteModel"}
 ]}}
 exit 0
