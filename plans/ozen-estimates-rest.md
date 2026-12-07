@@ -3,7 +3,7 @@
 - Created: 2026-12-06
 - Source: none (no upstream code). The starting point is the review of the repository kept outside it (`ozen-structure-redesign.md`): revision 3 (R3.3–R3.8: I4, I5, N1–N3, K11, K12) and revision 4 (R4.x, the C1 parts of plan B). Its trials are cited as "review r3" (`trials/redesign-r3/`) and "review r4" (`trials/redesign-r4/`).
 - Target: this repository (`atsuki-seo/Ozen`), `main`, after plan B (`plans/ozen-layer-boundaries.md`) has ended with the tag `lb-end`.
-- **Provisional**: this file was written on 2026-12-06 while plan B was in progress in another session (from `3571d9ac`, its P0-2, to `5c0ec264`, its P1-6). B's comparison tools (`scripts/build-plain.sh`, `scripts/compare-outputs.py`), its estimates separation check and its layer check already exist; the state after B's Phases 2–4 (the file names after the split, the lines marked C1, the final options of the tools) is a prediction read from B's plan and is marked "(predicted)". P0-2 retakes §3 at `lb-end` and amends this file before any other task.
+- **Retaken**: this file was written on 2026-12-06 while plan B was in progress in another session (from `3571d9ac`, its P0-2, to `5c0ec264`, its P1-6); what it marks "(predicted)" was read from B's plan. P0-2 retook the facts at `lb-end` on 2026-12-07 (F23–F28) and amended §1, D277, D290, §5.2 and §6 where B's end state differs.
 - Rules: `CLAUDE.md` (work on `main`, committed files in English, `G-REPO-NOREPLY` before every push, the pre-commit hook runs the lint goals, the goals of a plan are retired when it ends). The lint goals of `scripts/lint.txt` (with `G-CORE-LAYERS` and `G-CORE-TABLES`, added by B) and the standing goals of `ci/goals.txt` are prerequisite goals of this plan (§5.1).
 
 ## 0. How to read this plan
@@ -32,17 +32,19 @@
 
 ### In scope
 
-- **E1** Remove every C1 line. The predicted lines at `lb-end` (P0-2 replaces this table with the record of §9):
+- **E1** Remove every C1 line. The lines at `lb-end` (retaken by P0-2; the records are in §9):
 
-| # | File (predicted) | What (predicted) | Source in plan B | Task |
-| --- | --- | --- | --- | --- |
-| X1 | `scripts/estimates-separate-exceptions.txt`: `core/src/parse.c` (or `core/src/removed.def`) | the test for the name `heating` in `removed_call` | the line marked `C` before B, marked `C1` since B P1-5 (`63dbc413`); B P2-2 may move it into `removed.def` (S1716) | P2-3, or P1-3 if it is in `removed.def` |
-| X2 | as X1 | the arguments `{"heating()", "until:"}` of `SYN018` | as X1 | P2-3, or P1-3 |
-| X3 | `scripts/estimates-separate-exceptions.txt`: `core/src/resolve.c` | the built-in names `kitchen`, `heating` (B S1715 keeps them in `resolve.c`) | marked `C1` since B P1-5, updated by B P2-2 | P2-2 |
-| Y1 | `scripts/layer-exceptions.txt`: rule dir, `core/src/fields.def` → `estimate_fields.def` | the include of the fields of the estimates | B D273, S1748 | P3-2 |
-| Y2 | `scripts/layer-exceptions.txt`: rule dir, `core/src/lang_items.def` → `estimate_items.def` | the include of `Hardness` and `nominalCutSize` | B D272, S1749 | P3-3 |
-| Y3 | `scripts/layer-exceptions.txt`: rule dir, `core/src/defcheck.c` → `ozni_estimate_check_heating` | the call of the check of the heating section | B D273 | P3-2 |
-| Y4 | possibly a line for the read of `until.food` in the output layer | B Q25 says it stays "in one place of the output, marked C1"; B F7 says the layer check does not see a read of data, so it may have no line | B §1 (Q25), P3-9 | P2-1 |
+| # | File | What | Task |
+| --- | --- | --- | --- |
+| X1 | `scripts/estimates-separate-exceptions.txt`: `core/src/parse.c` | the test for the name `heating` in `removed_call` | P2-3 |
+| X2 | as X1 | `ozni_removed_get(OZNI_RM_HEATING_CALL)` in `removed_call` (the row id names the word) | P2-3 |
+| X3 | `scripts/estimates-separate-exceptions.txt`: `core/src/resolve.c` | the built-in names `kitchen`, `heating` | P2-2 |
+| X4 | `scripts/estimates-separate-exceptions.txt`: `core/src/removed.def` | the rows `PROPS_HEATING`, `PROPS_HARDNESS`, `HEATING_CALL` (not predicted: B P2-2 moved the arguments into `removed.def`) | P1-3 |
+| X5 | `scripts/estimates-separate-exceptions.txt`: `core/src/defcheck.c` | the sort `FIELD_HEATING` (three lines) and the call `ozni_estimate_check_heating(k, c, row->inside);` (not predicted) | P3-2 |
+| Y1 | `scripts/layer-exceptions.txt`: rule dir, `core/src/fields.def` → `estimate_fields.def` | the include of the fields of the estimates | P3-2 |
+| Y2 | `scripts/layer-exceptions.txt`: rule dir, `core/src/lang_items.def` → `estimate_items.def` | the include of `Hardness` and `nominalCutSize` | P3-3 |
+| Y3 | `scripts/layer-exceptions.txt`: rule dir, `core/src/defcheck.c` → `ozni_estimate_check_heating` and → `estimate.h` (the include was not predicted) | the call of the check of the heating section | P3-2 |
+| Y4 | predicted for the read of `until.food` in the output layer | no such line exists at `lb-end` (F24): the output reads the index without a finding of the layer check | — |
 
 - **E2** How `until.food` is chosen (I5, F3 of the review): the language chooses it; the data does not (D282).
 - **E3** The bare name `heating` (I4): it is no longer a built-in name (D283).
@@ -86,7 +88,7 @@
 
 ### D277. Where to work, when to start, commits and pushing [decided]
 
-- **Decision:** Work on `main`; start P0-2 when the user says so, on a clean tree containing `lb-end`; ask before every push and hand start. (2026-12-06, the user: all as recommended)
+- **Decision:** Work on `main`; start P0-2 when the user says so, on a clean tree containing `lb-end`; ask before every push and hand start. (2026-12-06, the user: all as recommended) Amended 2026-12-07 by the user when the work started: commits, pushes and tags are done by the agent as the work needs them, with no question; `G-REPO-NOREPLY` still runs before each push.
 - **Recommendation**: work on `main`. P0-2 starts when the user says so, on a clean working tree where `git tag -l lb-end` prints `lb-end`, `HEAD` contains `lb-end`, and `scripts/plan-goals.txt` holds its header only; it sets the tag `er-start`. Commits are per task or smaller. The commits that add or remove the goals of this plan have a subject starting with `Plan goals:`. Ask the user before every push and every hand start of a workflow, and run `G-REPO-NOREPLY` before a push.
   - Reason: as in plan B (D260); this plan needs the end state of B's exception files and tools, which exist only at `lb-end`.
 - Alternative: one permission for all pushes and hand starts, asked once at P4-2.
@@ -191,7 +193,8 @@
 ### D290. The list `SCHEDULE` [decided]
 
 - **Decision:** The schedule codes are derived from the files of the schedule layer and compared with §9. (2026-12-06, the user: all as recommended)
-- **Recommendation**: `scripts/check-estimates-layer.py` derives the set from the code: the diagnostics named (`OZNI_D_<CATEGORY>_<name>`, mapped through `diag_codes.def`) in the files whose layer in `scripts/layers.txt` is `schedule`; it prints the set on a line `schedule codes: …` before its summary, fails on an empty set, and `G-API-ESTIMATES-LAYER` wants the printed set to equal the line recorded in §9 at P1-2 (copied into its body). Predicted set (F10): `SCH003`, `SCH005`–`SCH011` and `MAC001`.
+- **Recommendation**: `scripts/check-estimates-layer.py` derives the set from the code: the diagnostics of the categories `SCH` and `MAC` named (`OZNI_D_<CATEGORY>_<name>`, mapped through `diag_codes.def`) in the files whose layer in `scripts/layers.txt` is `schedule`, except `SCH012`, which the check reads by its own rule (Q3, `UNKNOWN`); it prints the set on a line `schedule codes: …` before its summary, fails on an empty set, and `G-API-ESTIMATES-LAYER` wants the printed set to equal the line recorded in §9 at P1-2 (copied into its body). Predicted set (F10): `SCH003`, `SCH005`–`SCH011` and `MAC001`.
+  - Amended at P0-2 (F27): at `lb-end` the schedule layer also names `SCH012` (`ozni_sema_unknown_times`, `plan.c`) and `ASM007` (`provisionalValue`, `plan.c`). `SCH012` is the code of no estimate (Q3), which the check matches against `ASM010` and must not drop; `ASM007` is an assumption of the plate, not a result of the times. Taking the categories of the schedule and leaving out the code of Q3 keeps the predicted set.
   - Reason: the set is "what the schedule computes from the estimates", which is exactly what the schedule layer emits (U4); a handwritten list drifts (B F11). `SCH001`, `SCH002`, `SCH012`, `SCH101` are emitted by the check layer and stay outside, as today.
 - Alternative: keep the handwritten list and check it against the files of the schedule layer in a case of the self-test. The list stays readable in one place, but two lists are kept.
 
@@ -237,6 +240,15 @@ The product files (`core/`, `cli/`, `stdlib/`, `estimates/`, `reference/`, `docs
 - **F20** Annotations inside an estimates section are checked by the core: `@source(nope)` gives `NAM001`, `@bogus` gives `NAM022`, `@allow(x)` gives `NAM017`, at positions inside the section (audit, a scratch input).
 - **F21** Partial heating models in today's goldens (audit): `estimates/definitions-section.ozen:10` (`simmer` with `heatUp` only), `defs/fields-forms.ozen:22` (`soften` only) and `:26` (`heatUp` only, under an unknown method), `silent/props-dim.ozen:11` (`heatUp` and `at`).
 - **F22** `scripts/goals.sh:39` fixes `OZ=build/core-gcc-release/ozen`, a cmake build, and this machine has no cmake, so the standing goals that run the program read an old build here; `scripts/check-red-first.sh` builds with `scripts/build-core.sh` (cmake) and exits 3 here. On this machine the goldens of a task are therefore checked only with the plain build (`G-ER-GOLDEN-LOCAL`), and the standing goals that need the program run in CI (P4-2). `scripts/run-cli-tests.sh` takes exactly `OZEN DIR`; a single CLI test runs as `bash tests/cli/NAME.sh OZEN` and exits 0 when it passes.
+
+Retaken at `lb-end` (P0-2, 2026-12-07, `HEAD` `ea884d39`, one commit after `lb-end`, which records B's end):
+
+- **F23** The tools are as F1 and F3 say: `scripts/build-plain.sh REV DIR` (exactly two arguments); `--changed` of `scripts/compare-outputs.py` still accepts only the contexts with `--max-` or `--fail-alloc-at` (`:295`). `sema.c` was not split into several files: it stays one file of the check layer; the estimates stage is `estimate_stage.c` (with `estimate.c`, `estimate.h`, `estimate_fields.def`, `estimate_items.def`, layer analysis), the request table `estimate_req.h` is of the check layer, the schedule is `sched.c` and `plan.c`, the outputs are `defs.c`, `ir_out.c`, `record_out.c`, `plan_out.c`, `render.c`. Line numbers of F4–F12 below refer to the files before B; the ones that matter are retaken here.
+- **F24** `until.food`: `apply_until` (`sema.c:4642`) sets `s->until_food` to the type of the first component (`:4710-4712`) after computing `reached` (`:4668-4676`); the output replaces it in `until_food` (`ir_out.c:98-107`) by `r->types[r->first]` of the request of `until:` with data. The layer check has no finding for this read (the request table is of the check layer), so there is no C1 line Y4. Until index: `types\[r->first\]` (a pattern of `git grep`).
+- **F25** The C1 lines at `lb-end` are the 14 lines of the table of E1: 4 in `scripts/layer-exceptions.txt` and 10 in `scripts/estimates-separate-exceptions.txt`.
+- **F26** `removed_call` (`parse.c:699-707`) already reads the word and the replacement of `SYN018` from the row `HEATING_CALL` of `removed.def` (B P2-2), but tests the callee with `memcmp(w.p, "heating", 7)` and names the row by its id. `resolve.c:947` lists `"kitchen", "heating"`. `defcheck.c` includes `estimate.h` (`:5`), has the sort `FIELD_HEATING` (`:478`, `:752`, `:769`) and calls `ozni_estimate_check_heating` (`:770`, defined in `estimate_stage.c:113`). `levels.c:323` is the condition of `NAM018`; `add_section` is `resolve.c:1629`, with `NAM004` at `:1637` and `NAM006` at `:1642`; other overrides give `NAM006` at `:665`.
+- **F27** The files of the schedule layer (`sched.c`, `sched.h`, `plan.c`, `plan.h`) name `SCH003`, `SCH005`–`SCH012`, `MAC001` and `ASM007`; `SCH012` is also named in `sema.c:5414`. D290 is amended for `SCH012` and `ASM007`.
+- **F28** `scripts/goals.sh`: `G-CORE-LAYERS` `:373`, `G-CORE-ESTIMATES-SEPARATE` `:378`, `G-STD-CHECK` `:494`, `G-API-ESTIMATES-LAYER` `:515`. `debug std-check` is `cli/src/main.c:1766`. The last rows of `diag_codes.def` are `EST001`, `EST002` (`:140-141`), so `EST003` is the next code.
 
 ---
 
@@ -328,7 +340,7 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 - **S1820** `--blank-input` skips an input that has a `SYN` diagnostic or a diagnostic of an annotation (S1824) inside an estimates section, and its summary counts the skipped inputs.
 - **S1810** Its last line for each comparison is `layer: N inputs, D differ` (with the skipped count for `--blank-input`); 0 inputs fails.
 - **S1811** At `er-start`, the variant `empty` and `--blank-input` each find at least one difference on the goldens (the holes K1, K4, K5 exist); P1-2 records the counts.
-- **S1812** The set of the schedule codes is derived from the diagnostics named in the files whose layer in `scripts/layers.txt` is `schedule`; the checker prints `schedule codes: …` before its last line and fails on an empty set; `SCHEDULE` is no longer written in the script.
+- **S1812** The set of the schedule codes is derived from the diagnostics of the categories `SCH` and `MAC`, except `SCH012`, named in the files whose layer in `scripts/layers.txt` is `schedule`; the checker prints `schedule codes: …` before its last line and fails on an empty set; `SCHEDULE` is no longer written in the script.
 - **S1813** `G-API-ESTIMATES-LAYER` runs the plain comparison, the variants `empty` and `scaled`, and `--blank-input`, on the goldens and the samples, each with 0 differ; it wants the `broken` result of S1828 and the printed set equal to the `- Schedule codes:` line of §9 copied into its body.
 
 ### 4.9 Documents (E13)
@@ -739,20 +751,20 @@ Each task that changes a checker commits the self-test cases first and records i
 
 - **P1-1** E11: the cases of S1764, S1770, S1822 in `scripts/test-compare-outputs.sh`; then `scripts/compare-outputs.py` and `scripts/build-plain.sh --estimates DIR`. Done when: the self-test ends with `0 failed`; `G-ER-SAME` passes with 0 allowed; mutations recorded.
 - **P1-2** E9 tools: the cases of S1807–S1810, S1812, S1820 in `scripts/test-check-estimates-layer.sh`; then `scripts/check-estimates-layer.py` (`--variant`, `--blank-input`, `--make-variants`, the JSON IR comparison, the derived schedule codes). `G-API-ESTIMATES-LAYER` does not change yet. Run the variants on the baseline program and record `- Variants at er-start: empty <D>, scaled <D>, blanked <D>` (S1811) and `- Schedule codes: <set>` in §9. Done when: the self-test ends with `0 failed`; the plain comparison of the checker on the goldens with the plain build of `HEAD` ends with `0 differ`; the variants part of `G-ER-RECORDS` gives `red`; mutations recorded.
-- **P1-3** E4 tool: the cases `removed-def-skipped`, `removed-def-only` in `scripts/test-check-estimates-separate.sh`; then the checker skips `core/src/removed.def` (S1781), removing the C1 lines that this makes stale (X1, X2 if they are in `removed.def`). Done when: the self-test ends with `0 failed`; `G-CORE-ESTIMATES-SEPARATE` passes; mutations recorded.
+- **P1-3** E4 tool: the cases `removed-def-skipped`, `removed-def-only` in `scripts/test-check-estimates-separate.sh`; then the checker skips `core/src/removed.def` (S1781), removing the C1 lines that this makes stale (X4, the three rows of `removed.def`). Done when: the self-test ends with `0 failed`; `G-CORE-ESTIMATES-SEPARATE` passes; mutations recorded.
 - **P1-4** Gate. Done when: `G-ER-SAME` (0 allowed), `G-ER-SURFACE`, `G-ER-TEST-FIRST` (its line "never changed" allowed for `check-layers.py`) pass; `scripts/goals.sh --lint` exits 0.
 
 ### Phase 2 — The language side
 
 - **P2-1** E2 (D282): commit the new goldens `until/food-first-below` and `until/food-data-later` (red); then the choice in the check layer, the read of `until.food` in the output without the analysis's index, the C1 line Y4 if it exists, and the `- Changed output:` lines (S1771–S1776). Done when: `G-ER-SAME`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-ER-GOLDEN-LOCAL`, and the `Until index` part of `G-ER-PLACE` pass; mutations recorded.
 - **P2-2** E3 (D283): commit `removed/heating-bare` with the recipes `bare`, `ownValue` and `ownAction` (red); then `heating` leaves the built-in names, the C1 line X3 updated or removed, and the changed-output lines (S1777, S1778, S1823). Done when: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL`, `G-CORE-ESTIMATES-SEPARATE` pass; mutations recorded.
-- **P2-3** E4 (D284): the parser reads the name and the arguments of the message from the row of `removed.def`; the C1 lines X1, X2 that are left are removed (S1779, S1780). No output changes. Done when: the no-output-change condition holds; `G-CORE-ESTIMATES-SEPARATE` and `G-CORE-TABLES` pass.
+- **P2-3** E4 (D284): the parser finds a removed call by the rows of kind `CALL` of `removed.def`, comparing the callee with the row's word without its `()`, and reads the arguments from that row, so `parse.c` names neither the word nor the row's id; the C1 lines X1, X2 are removed (S1779, S1780). No output changes. Done when: the no-output-change condition holds; `G-CORE-ESTIMATES-SEPARATE` and `G-CORE-TABLES` pass.
 - **P2-4** Gate: as P1-4, and `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-ER-GOLDEN-LOCAL` pass.
 
 ### Phase 3 — The analysis side
 
 - **P3-1** Preparation: record in §9 the line `- Paths of DIAG: …` and `- Paths of JSON-IR: …`, the paths of `CONTEXT_PATHS` whose writers print the diagnostics, the exit status or the JSON IR, from `git grep` of the output-layer files and of `cli/src/main.c` (D280). Done when: `grep -c '^- Paths of \(DIAG\|JSON-IR\): ' plans/ozen-estimates-rest.md` gives 2.
-- **P3-2** E5 (D285, D286): commit the expected outputs of the goldens of N2 in §4.10, of `estimates/definitions-section` and `api/local-not-listed`, of `tests/cli/lr-debug-fields.sh`, and the new goldens `estimates/section-annotations` (with its red-first exception, "pins today"), `estimates/off-bad-data` and `estimates/bad-data-no-estimate` (the recipes of `EST003`–`EST005`) (red); then `core/src/estimate_check.c`, `EST003`–`EST005` appended with their messages, names and reference entry, the core's checks of the fields of estimates sections removed, `fields.def` no longer including `estimate_fields.def`, the check of the heating section moved, the C1 lines Y1 and Y3 removed, `reference/language.md` and `reference/estimates.md` for the fields, and the changed-output lines, with the `*` lines of `DEFS` (S1783–S1791, S1793, S1794, S1816, S1824–S1826). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-FIELDS`, `G-ER-PLACE`, `G-ER-GOLDEN-LOCAL`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass; mutations recorded.
+- **P3-2** E5 (D285, D286): commit the expected outputs of the goldens of N2 in §4.10, of `estimates/definitions-section` and `api/local-not-listed`, of `tests/cli/lr-debug-fields.sh`, and the new goldens `estimates/section-annotations` (with its red-first exception, "pins today"), `estimates/off-bad-data` and `estimates/bad-data-no-estimate` (the recipes of `EST003`–`EST005`) (red); then `core/src/estimate_check.c`, `EST003`–`EST005` appended with their messages, names and reference entry, the core's checks of the fields of estimates sections removed, `fields.def` no longer including `estimate_fields.def`, the check of the heating section moved, the C1 lines X5, Y1 and Y3 removed, `reference/language.md` and `reference/estimates.md` for the fields, and the changed-output lines, with the `*` lines of `DEFS` (S1783–S1791, S1793, S1794, S1816, S1824–S1826). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-FIELDS`, `G-ER-PLACE`, `G-ER-GOLDEN-LOCAL`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass; mutations recorded.
 - **P3-3** E8: `lang_items.def` no longer includes `estimate_items.def`; the analysis reads its own table; the C1 line Y2 removed (S1792). No output changes. Done when: the no-output-change condition holds; `G-CORE-LANG-ITEMS`, `G-CORE-LAYERS`, `G-ER-PLACE` pass.
 - **P3-4** E6, sections (D287): commit the expected outputs of the five goldens of N1 in §4.10 and the recipe of `EST006` in `estimates/bad-data-no-estimate` (red); then `EST006`, `EST007` appended and emitted by the analysis, `add_section` without `NAM004`/`NAM006` for estimates sections, the ingredient of a duplicate without data, and the changed-output lines (S1787, S1795–S1797). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-PLACE`, `G-ER-GOLDEN-LOCAL` pass; mutations recorded.
 - **P3-5** E6, `@expect` (D287): commit `estimates/expect-no-data` (red); then `levels.c` and the changed-output lines (S1798, S1799). Done when: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL` pass; mutations recorded.
@@ -784,7 +796,7 @@ Each task that changes a checker commits the self-test cases first and records i
 
 ## 8. Checks handed to the user
 
-- Each push and each hand start of a workflow — Reason a command cannot decide: a push publishes and a hand start spends CI time, which the user decides (D277).
+- Each push and each hand start of a workflow — Reason a command cannot decide: a push publishes and a hand start spends CI time, which the user decides (D277); on 2026-12-07 the user decided once for the whole plan that the agent does them as the work needs.
 - Which task takes a C1 line that P0-2 finds but §1 did not predict, and whether a predicted change still applies after B — Reason a command cannot decide: `G-ER-RECORDS` checks that every C1 line has a record and a task, but the choice of the task is a design choice.
 - The wording of the Japanese messages of `EST003`–`EST009` in `phrases/ja.ftl` — Reason a command cannot decide: `G-ER-DOCS` checks that each message exists, is Japanese and differs from the English one; whether it reads naturally to a cook is a judgment.
 
@@ -816,3 +828,20 @@ Each task that changes a checker commits the self-test cases first and records i
 - **R8** The machine's `$OZ` is an old cmake build (F22): a standing goal run here may pass or fail for the old program. Mitigation: the plan goals use the plain build; the standing goals are judged in CI (P4-2).
 
 ### Records
+
+- C1 line: scripts/layer-exceptions.txt | dir | core/src/fields.def | estimate_fields.def | P3-2
+- C1 line: scripts/layer-exceptions.txt | dir | core/src/lang_items.def | estimate_items.def | P3-3
+- C1 line: scripts/layer-exceptions.txt | dir | core/src/defcheck.c | estimate.h | P3-2
+- C1 line: scripts/layer-exceptions.txt | dir | core/src/defcheck.c | ozni_estimate_check_heating | P3-2
+- C1 line: core/src/removed.def | OZNI_REMOVED(PROPS_HEATING, FIELD, "ingredient.props", "props.heating", "estimates") | P1-3
+- C1 line: core/src/removed.def | OZNI_REMOVED(PROPS_HARDNESS, FIELD, "ingredient.props", "props.hardness", "estimates") | P1-3
+- C1 line: core/src/removed.def | OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:") | P1-3
+- C1 line: core/src/defcheck.c | FIELD_HEATING, | P3-2
+- C1 line: core/src/defcheck.c | bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES || | P3-2
+- C1 line: core/src/defcheck.c | } else if (sort == FIELD_HEATING) { | P3-2
+- C1 line: core/src/defcheck.c | ozni_estimate_check_heating(k, c, row->inside); | P3-2
+- C1 line: core/src/parse.c | if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) { | P2-3
+- C1 line: core/src/parse.c | ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL); | P2-3
+- C1 line: core/src/resolve.c | "kitchen", "heating"}; | P2-2
+- Until index: types\[r->first\]
+- P0-2 facts retaken: F23–F28; amended: the table of E1 (X4, X5 and the include of `estimate.h` were not predicted; Y4 does not exist), D277 (the user's decision of 2026-12-07 on commits, pushes and tags), D290 and S1812 (the categories `SCH` and `MAC` without `SCH012`), P1-3, P2-3, P3-2.
