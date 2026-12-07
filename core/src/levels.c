@@ -320,7 +320,7 @@ bool ozni_apply_levels(ozni_project *pr) {
   }
   for (ozni_index k = 0; k < ozni_table_count(l.notes); k++) {
     const note *e = ozni_table_get(l.notes, k);
-    if (e->level == OZNI_LEVEL_EXPECT && !e->used && (pr->c->est.on || !names_estimate(&l, text_of(pr->c, e->sel)))) {
+    if (e->level == OZNI_LEVEL_EXPECT && !e->used && !names_estimate(&l, text_of(pr->c, e->sel))) {
       const ozni_node *an = nd(&l, e->file, e->node);
       add_diag(&l, OZNI_D_NAM_expectUnfulfilled, e->file, an->span.start, an->span.end, text_of(pr->c, e->sel));
     }
