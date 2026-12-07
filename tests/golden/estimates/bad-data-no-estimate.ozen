@@ -68,3 +68,24 @@ recipe goodData {
   ingredients { burdock: 300 g }
   let soft = burdock |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
 }
+ingredient Celeriac : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+extend ingredient Celeriac {
+  estimates {
+    hardness: hard
+  }
+}
+recipe duplicateSections {
+  ingredients { celeriac: 300 g }
+  let soft = celeriac |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

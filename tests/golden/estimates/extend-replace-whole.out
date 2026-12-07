@@ -1,4 +1,5 @@
-info NAM006 localOverride extend-replace-whole.ozen:2:1-6:2 args=["Onion", "estimates.ingredients"]: local override
+info EST007 estimatesOverride extend-replace-whole.ozen:2:1-6:2 args=["Onion", "estimates.ingredients"]: estimates override
 warning SCH012 durationUnknown extend-replace-whole.ozen:12:14-12:82 args=["simmer"]: duration unknown
+estimates version=0.1.0 sources=
 result ok errors=0 warnings=1 infos=1
 exit 0

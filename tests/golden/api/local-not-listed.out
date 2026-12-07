@@ -406,6 +406,8 @@
 {"code":"EST002","name":"liquidOnDryVessel"},
 {"code":"EST003","name":"unknownEstimatesField"},
 {"code":"EST004","name":"estimatesFieldType"},
-{"code":"EST005","name":"unknownEstimatesMethod"}
+{"code":"EST005","name":"unknownEstimatesMethod"},
+{"code":"EST006","name":"duplicateEstimates"},
+{"code":"EST007","name":"estimatesOverride"}
 ]}}
 exit 0

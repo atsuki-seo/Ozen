@@ -5,6 +5,8 @@ warning SCH012 durationUnknown bad-data-no-estimate.ozen:57:14-57:73 args=["simm
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:61:14-61:72 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:65:14-65:74 args=["simmer"]: duration unknown
 info ASM010 estimatedDuration bad-data-no-estimate.ozen:69:14-69:76 args=["simmer", "180..360 s", "heating"]: estimated duration
+warning EST006 duplicateEstimates bad-data-no-estimate.ozen:83:1-87:2 args=["Celeriac"]: duplicate estimates
+warning SCH012 durationUnknown bad-data-no-estimate.ozen:90:14-90:77 args=["simmer"]: duration unknown
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=6 infos=1
+result ok errors=0 warnings=8 infos=1
 exit 0
