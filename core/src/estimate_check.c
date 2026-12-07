@@ -4,6 +4,7 @@
 #include "defcheck.h"
 #include "estimate.h"
 #include "lang.h"
+#include "text.h"
 
 typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_VALUE, EST_SORT_QUANTITY } est_sort;
 
@@ -39,7 +40,7 @@ static bool is(ozni_str s, const char *z) { return s.len == strlen(z) && memcmp(
 
 static const est_row *row_of(const char *owner, ozni_str name) {
   for (size_t i = 0; i < sizeof est_rows / sizeof est_rows[0]; i++) {
-    if (strcmp(est_rows[i].owner, owner) == 0 && is(name, est_rows[i].name)) {
+    if (ozni_strcmp(est_rows[i].owner, owner) == 0 && is(name, est_rows[i].name)) {
       return &est_rows[i];
     }
   }
