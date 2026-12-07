@@ -375,7 +375,7 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 | `estimates/extend-twice`, `estimates/inline-and-extend` | `NAM004` (error) → `EST006` (warning); exit 1 → 0 | S1796 | `DIAG` |
 | `estimates/expect-no-data` | new; differs (today `NAM018`) | S1798 | `DIAG` |
 | `estimates/expect-off` | the runs of the record, which have no estimate (`SCH012`), lose the `NAM018` of `@expect(estimatedDuration)` (no golden output changes) | S1798 | `check.record`, `check.record.json`, `debug.record` |
-| `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete` | new; differ (today no `EST`, and a 0 s estimate for `done: 0 min`) | S1800–S1805, S1827 | `DIAG`, `JSON-IR` |
+| `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete` | new; differ (today no `EST`, and a 0 s estimate for `done: 0 min`) | S1800, S1801, S1802, S1803, S1804, S1805, S1827 | `DIAG`, `JSON-IR` |
 | `estimates/bad-data-no-estimate` | new; differs (today the core's errors) | S1787 | `DIAG`, `JSON-IR` |
 | `estimates/off-bad-data` | new; differs (today the core's errors with the estimates off) | S1788 | `DIAG` |
 | `estimates/section-annotations` | new; pins today (the core's annotation diagnostics stay) | S1824 | none |
@@ -1804,3 +1804,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/estimates/value-zero-done.ozen | debug.schedule.estimates-on | S1800 a time whose lower end is not above 0 s is EST008 estimatesValueRange, and done: 0 min gives no estimate of 0 s
 - Changed output: tests/golden/estimates/value-zero-done.ozen | debug.record | S1800 a time whose lower end is not above 0 s is EST008 estimatesValueRange, and done: 0 min gives no estimate of 0 s
 - Changed output: tests/golden/estimates/value-zero-done.ozen | as-written: check | S1800 a time whose lower end is not above 0 s is EST008 estimatesValueRange, and done: 0 min gives no estimate of 0 s
+- Plan amended at P3-6: the row of `estimates/value-zero-at`, `estimates/value-zero-done` and `estimates/model-incomplete` in §4.10 named its S items as the range `S1800–S1805`, which `G-ER-REASONS` reads as two items; it now lists them one by one.
