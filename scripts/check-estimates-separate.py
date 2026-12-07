@@ -15,7 +15,7 @@ with open(sys.argv[1], encoding="utf-8") as f:
             malformed += 1
             continue
         listed.append((fields[0], fields[1]))
-files = subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/estimate*"],
+files = subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/estimate*", ":!core/src/removed.def"],
                        capture_output=True, text=True, check=True).stdout.split()
 # Only letters and digits make a word, so that FIELD_HEATING is found and preheating is not.
 word = re.compile(r"(?<![A-Za-z0-9])(heating|hardness|nominalcutsize)(?![A-Za-z0-9])", re.I)

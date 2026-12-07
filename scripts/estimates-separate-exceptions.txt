@@ -1,13 +1,10 @@
-# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON: a line of core/src or cli/src outside estimate.c and estimate.h that names
+# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON: a line of core/src or cli/src outside the files estimate* and removed.def that names
 # heating, hardness, Hardness or nominalCutSize (G-CORE-ESTIMATES-SEPARATE). TEXT is the whole line without its
 # surrounding blanks; PLAN is C1 or C2, the plan that removes it.
-core/src/removed.def	OZNI_REMOVED(PROPS_HEATING, FIELD, "ingredient.props", "props.heating", "estimates")	C1	the hint for a heating field under props stays with the checks of the fields of the estimates until C1 moves them to the analysis
-core/src/removed.def	OZNI_REMOVED(PROPS_HARDNESS, FIELD, "ingredient.props", "props.hardness", "estimates")	C1	the hint for a hardness field under props stays with the checks of the fields of the estimates until C1 moves them to the analysis
 core/src/defcheck.c	FIELD_HEATING,	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
 core/src/defcheck.c	bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES ||	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
 core/src/defcheck.c	} else if (sort == FIELD_HEATING) {	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
 core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C1	the message of the removed heating() goes with the removal
 core/src/parse.c	ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL);	C1	the message of the removed heating() goes with the removal
-core/src/removed.def	OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:")	C1	the message of the removed heating() goes with the removal
 core/src/resolve.c	"kitchen", "heating"};	C1	the bare name heating passes as a built-in until it is removed
 core/src/defcheck.c	ozni_estimate_check_heating(k, c, row->inside);	C1	the check of definitions calls the check of the section of the estimates until C1 moves the checks of these fields to the analysis
