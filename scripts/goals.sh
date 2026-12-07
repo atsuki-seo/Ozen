@@ -34,6 +34,9 @@ fi
 cd "$root" || exit 2
 
 CCFGS="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release"
+# GCC has no compile-time switch for the stack-use-after-return check (clang's
+# -fsanitize-address-use-after-return=always), so the runtime option turns it on for both sanitizer builds.
+export ASAN_OPTIONS="detect_stack_use_after_return=1${ASAN_OPTIONS:+:$ASAN_OPTIONS}"
 FROZEN="spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vocabcheck tools/fct tools/std-from-vocab data/mext-fct-2023"
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
 OZ=build/core-gcc-release/ozen
