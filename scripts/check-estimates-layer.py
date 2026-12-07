@@ -8,8 +8,10 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,8 +22,16 @@ spec.loader.exec_module(fs)
 DIAG = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+:\d+:\d+-\d+:\d+)(?: args=(\[.*?\]))?(?: |:)")
 RESULT = re.compile(r"^result (ok|error) errors=\d+ warnings=\d+ infos=\d+$")
 ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
-UNKNOWN = re.compile(r"^warning SCH012 durationUnknown ")
-SCHEDULE = {"SCH003", "SCH005", "SCH006", "SCH007", "SCH008", "SCH009", "SCH010", "SCH011"}
+UNKNOWN_CODE = "SCH012"
+UNKNOWN = re.compile(rf"^warning {UNKNOWN_CODE} durationUnknown ")
+SCHEDULE = set()
+CODE_ROW = re.compile(r"^OZNI_DIAG\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]{3})\s*,\s*(\w+)\s*,", re.M)
+NAMED = re.compile(r"\bOZNI_D_([A-Z]{3})_(\w+)")
+WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+ANNOTATION = re.compile(r"@[A-Za-z_][A-Za-z0-9_]*")
+SPAN = re.compile(r"^(.*):(\d+):(\d+)-\d+:\d+$")
+AT_FIELD = re.compile(r"\bat:\s*[0-9.]+(?:\.\.[0-9.]+)?\s*(?:mm|cm)\b")
+TIME_VALUE = re.compile(r"(?<![\w.])([0-9]+(?:\.[0-9]+)?)(?:\.\.([0-9]+(?:\.[0-9]+)?))?(\s*)(min|s|h)\b")
 TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
 CUT = re.compile(r" op cut %\d+ style=(\w+) size=([0-9./]+) (mm|cm) ")
 NOMINAL = re.compile(r"property nominalCutSize = \{([^}]*)\}")
@@ -42,6 +52,31 @@ def read_layers(path):
         LAYERS[m.group(1)] = m.group(2)
     if "ANALYSIS" not in LAYERS.values():
         sys.exit(f"check-estimates-layer: no diagnostic of the analysis layer in {path}")
+
+
+def read_text(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except OSError as e:
+        sys.exit(f"check-estimates-layer: cannot read {path}: {e.strerror}")
+
+
+def schedule_codes(layer_list, codes):
+    root = os.path.dirname(os.path.dirname(os.path.abspath(layer_list)))
+    rows = {(cat, name): code for code, cat, name in CODE_ROW.findall(read_text(codes))}
+    found = set()
+    for line in read_text(layer_list).splitlines():
+        parts = line.split("\t")
+        if line.startswith("#") or len(parts) != 2 or parts[1] != "schedule" or parts[0].startswith("gen:"):
+            continue
+        for cat, name in NAMED.findall(read_text(os.path.join(root, parts[0]))):
+            code = rows.get((cat, name))
+            if code and cat in ("SCH", "MAC") and code != UNKNOWN_CODE:
+                found.add(code)
+    if not found:
+        sys.exit("check-estimates-layer: no schedule codes in the files of the schedule layer")
+    return found
 
 
 def own(code):
@@ -324,6 +359,303 @@ def compare_until(row, job, ozen, timeout, changed, nominal):
     return "differ", f"{label}: {span}: {got}, {want} in the record"
 
 
+def skip_quoted(text, i):
+    if text.startswith('"""', i):
+        end = text.find('"""', i + 3)
+        return len(text) if end < 0 else end + 3
+    i += 1
+    while i < len(text) and text[i] not in '"\n':
+        i += 2 if text[i] == "\\" else 1
+    return i + 1
+
+
+def skip_comment(text, i):
+    if text.startswith("//", i):
+        end = text.find("\n", i)
+        return len(text) if end < 0 else end
+    if text.startswith("/*", i):
+        end = text.find("*/", i + 2)
+        return len(text) if end < 0 else end + 2
+    return None
+
+
+def closing(text, i):
+    depth = 0
+    while i < len(text):
+        after = skip_comment(text, i)
+        if after is not None:
+            i = after
+            continue
+        if text[i] == '"':
+            i = skip_quoted(text, i)
+            continue
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+        if depth == 0:
+            return i
+    return len(text)
+
+
+def sections(text):
+    found, i = [], 0
+    while i < len(text):
+        after = skip_comment(text, i)
+        if after is not None:
+            i = after
+        elif text[i] == '"':
+            i = skip_quoted(text, i)
+        elif WORD.match(text, i):
+            m = WORD.match(text, i)
+            j = m.end()
+            while j < len(text) and text[j] in " \t\r\n":
+                j += 1
+            if m.group() == "estimates" and j < len(text) and text[j] == "{":
+                end = closing(text, j)
+                found.append((i, end))
+                i = end
+            else:
+                i = m.end()
+        else:
+            i += 1
+    return found
+
+
+def top_blocks(text):
+    found, i, start = [], 0, 0
+    while i < len(text):
+        after = skip_comment(text, i)
+        if after is not None:
+            i = after
+        elif text[i] == '"':
+            i = skip_quoted(text, i)
+        elif text[i] == "{":
+            start = text.rfind("\n", 0, i) + 1
+            end = closing(text, i)
+            if end < len(text) and text[end] == "\n":
+                end += 1
+            found.append((start, end))
+            i = end
+        else:
+            i += 1
+    return found
+
+
+def blanked(text, spans):
+    out = list(text)
+    for a, b in spans:
+        for k in range(a, b):
+            if out[k] != "\n":
+                out[k] = " "
+    return "".join(out)
+
+
+def position(text, index):
+    line = text.count("\n", 0, index) + 1
+    return line, index - (text.rfind("\n", 0, index) + 1) + 1
+
+
+def annotations(text, a, b):
+    found, i = [], a
+    while True:
+        m = ANNOTATION.search(text, i, b)
+        if not m:
+            return found
+        end = m.end()
+        if end < b and text[end] == "(":
+            end = min(closing_paren(text, end), b)
+        found.append((m.start(), end))
+        i = end
+
+
+def closing_paren(text, i):
+    depth = 0
+    while i < len(text):
+        depth += {"(": 1, ")": -1}.get(text[i], 0)
+        i += 1
+        if depth == 0:
+            return i
+    return i
+
+
+def number(x):
+    return str(x.numerator) if x.denominator == 1 else format(float(x), "g")
+
+
+def scaled_time(m):
+    lo = Fraction(m.group(1))
+    hi = Fraction(m.group(2)) if m.group(2) else lo
+    return f"{number(lo * 7)}..{number(hi * 9)}{m.group(3)}{m.group(4)}"
+
+
+def make_variants(package, out):
+    names = sorted(n for n in os.listdir(package) if n.endswith(".ozen")) if os.path.isdir(package) else []
+    texts = {n: read_text(os.path.join(package, n)) for n in names}
+    found = {n: sections(t) for n, t in texts.items()}
+    if not any(found.values()):
+        sys.exit(f"check-estimates-layer: no estimates section in {package}")
+    broken_done = False
+    made = {"empty": {}, "scaled": {}, "broken": {}}
+    for n in names:
+        text, spans = texts[n], found[n]
+        drop = [blk for blk in top_blocks(text) if any(blk[0] <= a < blk[1] for a, _ in spans)]
+        empty, last = "", 0
+        for a, b in drop:
+            empty += text[last:a]
+            last = b
+        made["empty"][n] = empty + text[last:]
+        scaled, broken, last = "", "", 0
+        for a, b in spans:
+            inner = AT_FIELD.sub("at: 2 mm", text[a:b])
+            scaled += text[last:a] + TIME_VALUE.sub(scaled_time, inner)
+            piece = text[a:b]
+            if not broken_done and AT_FIELD.search(piece):
+                piece = AT_FIELD.sub("at: 0 mm", piece, count=1)
+                broken_done = True
+            broken += text[last:a] + piece
+            last = b
+        made["scaled"][n] = scaled + text[last:]
+        made["broken"][n] = broken + text[last:]
+    if not broken_done:
+        sys.exit(f"check-estimates-layer: no at field in {package}")
+    for kind, files in made.items():
+        os.makedirs(os.path.join(out, kind), exist_ok=True)
+        for n, text in files.items():
+            with open(os.path.join(out, kind, n), "w", encoding="utf-8") as f:
+                f.write(text)
+    print(f"variants: {len(names)} files in {out}: empty, scaled, broken")
+    return 0
+
+
+def json_argv(base):
+    out, k = ["check", "--format", "json", "--emit", "ir"], 1
+    while k < len(base):
+        if base[k] in ("--format", "--emit") and k + 1 < len(base):
+            k += 2
+            continue
+        out.append(base[k])
+        k += 1
+    return out
+
+
+def core_lines(text, other_estimated):
+    kept = []
+    for line in text.splitlines():
+        m = DIAG.match(line)
+        if not m or own(m.group(2)) or m.group(2) in SCHEDULE:
+            continue
+        if m.group(2) == UNKNOWN_CODE and m.group(4) in other_estimated:
+            continue
+        kept.append(line)
+    return kept
+
+
+def estimated_spans(text):
+    return {m.group(4) for m in map(DIAG.match, text.splitlines()) if m and m.group(2) == "ASM010"}
+
+
+def diag_difference(first, second, name):
+    a = counted(core_lines(first, estimated_spans(second)))
+    b = counted(core_lines(second, estimated_spans(first)))
+    for line in sorted(set(a) | set(b)):
+        more = b.get(line, 0) - a.get(line, 0)
+        if more > 0:
+            return f"only with {name}: {line}"
+        if more < 0:
+            return f"only with the program: {line}"
+    return None
+
+
+def masked_ir(value):
+    if isinstance(value, dict):
+        return {k: "*" if k == "time" else masked_ir(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [masked_ir(v) for v in value]
+    return value
+
+
+def ir_of(text):
+    try:
+        return masked_ir(json.loads(text).get("ir"))
+    except (ValueError, AttributeError):
+        return text
+
+
+def ir_difference(first, second):
+    a, b = ir_of(first), ir_of(second)
+    if a == b:
+        return None
+    if isinstance(a, list) and isinstance(b, list):
+        for x, y in zip(a, b):
+            if x != y:
+                return f"the JSON IR differs: {json.dumps(x)[:300]} / {json.dumps(y)[:300]}"
+    return f"the JSON IR differs: {str(a)[:300]} / {str(b)[:300]}"
+
+
+def compare_variant(job, ozen, other, timeout):
+    label, rundir, argv = job
+    base = without_estimates(argv)
+    outs = [run(p, rundir, [*base, "--estimates", "on"], timeout)[1] for p in (ozen, other)]
+    irs = [run(p, rundir, [*json_argv(base), "--estimates", "on"], timeout)[1] for p in (ozen, other)]
+    if None in outs or None in irs:
+        return f"{label}: timed out"
+    problem = diag_difference(*outs, "the variant") or ir_difference(*irs)
+    return f"{label}: {problem}" if problem else None
+
+
+def ozen_files(rundir):
+    found = []
+    for top, _, files in os.walk(rundir):
+        found += [os.path.relpath(os.path.join(top, f), rundir) for f in files if f.endswith(".ozen")]
+    return sorted(found)
+
+
+def blocked(out, texts, spans):
+    for m in map(DIAG.match, out.splitlines()):
+        where = SPAN.match(m.group(4)) if m else None
+        if not where or where.group(1) not in spans:
+            continue
+        text = texts[where.group(1)]
+        line, col = int(where.group(2)), int(where.group(3))
+        for a, b in spans[where.group(1)]:
+            if not (position(text, a) <= (line, col) < position(text, b)):
+                continue
+            if m.group(2).startswith("SYN"):
+                return True
+            if any(position(text, x) <= (line, col) < position(text, y) for x, y in annotations(text, a, b)):
+                return True
+    return False
+
+
+def compare_blank(job, ozen, timeout):
+    label, rundir, argv = job
+    texts = {f: read_text(os.path.join(rundir, f)) for f in ozen_files(rundir)}
+    spans = {f: s for f, s in ((f, sections(t)) for f, t in texts.items()) if s}
+    if not spans:
+        return "same", None
+    base = without_estimates(argv)
+    _, out = run(ozen, rundir, [*base, "--estimates", "on"], timeout)
+    if out is None:
+        return "differ", f"{label}: timed out"
+    if blocked(out, texts, spans):
+        return "skipped", None
+    _, ir = run(ozen, rundir, [*json_argv(base), "--estimates", "on"], timeout)
+    copy = tempfile.mkdtemp(prefix="blank-")
+    try:
+        there = os.path.join(copy, "in")
+        shutil.copytree(rundir, there, symlinks=True)
+        for f, s in spans.items():
+            with open(os.path.join(there, f), "w", encoding="utf-8") as fh:
+                fh.write(blanked(texts[f], s))
+        _, out2 = run(ozen, there, [*base, "--estimates", "on"], timeout)
+        _, ir2 = run(ozen, there, [*json_argv(base), "--estimates", "on"], timeout)
+    finally:
+        shutil.rmtree(copy, ignore_errors=True)
+    if None in (ir, out2, ir2):
+        return "differ", f"{label}: timed out"
+    problem = diag_difference(out, out2, "the blanked input") or ir_difference(ir, ir2)
+    return ("differ", f"{label}: {problem}") if problem else ("same", None)
+
+
 def jobs_of(dirs):
     found = []
     for top in dirs:
@@ -340,7 +672,7 @@ def jobs_of(dirs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ozen", required=True)
+    ap.add_argument("--ozen")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=30)
     ap.add_argument("--ir-base")
@@ -348,13 +680,32 @@ def main():
     ap.add_argument("--package", default=os.path.join(HERE, "..", "estimates"))
     ap.add_argument("--since")
     ap.add_argument("--layers", default=os.path.join(HERE, "..", "core", "src", "diag_layers.def"))
-    ap.add_argument("dirs", nargs="+")
+    ap.add_argument("--layer-list", default=os.path.join(HERE, "layers.txt"))
+    ap.add_argument("--codes", default=os.path.join(HERE, "..", "core", "src", "diag_codes.def"))
+    ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
+    ap.add_argument("--blank-input", action="store_true", help="compare each input with its estimates sections blanked")
+    ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled and broken into DIR")
+    ap.add_argument("dirs", nargs="*")
     a = ap.parse_args()
+    if a.make_variants:
+        return make_variants(a.package, a.make_variants)
+    if not a.dirs or not a.ozen:
+        ap.error("--ozen and at least one folder are wanted")
     read_layers(a.layers)
     if (a.ir_base or a.until_base) and not a.since:
         ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
+    other = None
+    if a.variant:
+        name, _, path = a.variant.partition("=")
+        other = os.path.abspath(path)
+        if not name or not os.access(other, os.X_OK) or os.path.isdir(other):
+            print(f"check-estimates-layer: not a program: {other}")
+            return 2
     jobs = jobs_of(a.dirs)
+    layer_mode = not (a.ir_base or a.until_base)
+    if layer_mode:
+        SCHEDULE.update(schedule_codes(a.layer_list, a.codes))
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         if a.until_base:
             changed = changed_paths(a.since)
@@ -380,9 +731,22 @@ def main():
                     print(problem, file=sys.stderr)
             print(f"ir-base: {counts['same']} same, {counts['differ']} differ, {counts['changed']} changed inputs")
             return 0 if counts["differ"] == 0 and counts["same"] > 0 else 1
-        problems = [p for p in pool.map(lambda j: compare_layer(j, ozen, a.timeout), jobs) if p]
+        if a.blank_input:
+            counts = {"same": 0, "differ": 0, "skipped": 0}
+            for kind, problem in pool.map(lambda j: compare_blank(j, ozen, a.timeout), jobs):
+                counts[kind] += 1
+                if problem:
+                    print(problem, file=sys.stderr)
+            print(f"schedule codes: {', '.join(sorted(SCHEDULE))}")
+            print(f"layer: {len(jobs)} inputs, {counts['differ']} differ, {counts['skipped']} skipped")
+            return 0 if counts["differ"] == 0 and jobs else 1
+        if other:
+            problems = [p for p in pool.map(lambda j: compare_variant(j, ozen, other, a.timeout), jobs) if p]
+        else:
+            problems = [p for p in pool.map(lambda j: compare_layer(j, ozen, a.timeout), jobs) if p]
     for p in problems:
         print(p, file=sys.stderr)
+    print(f"schedule codes: {', '.join(sorted(SCHEDULE))}")
     print(f"layer: {len(jobs)} inputs, {len(problems)} differ")
     return 0 if not problems and jobs else 1
 
