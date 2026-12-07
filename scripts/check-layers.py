@@ -15,8 +15,8 @@ GENERATED = {
     "gen:agents_template": ("agents_template.h", ["agents_template"]),
 }
 FOLDERS = ["core/src", "core/include", "cli/src"]
-RULES = ("dir", "diag", "ask", "est")
-PLANS = ("C1", "C2")
+RULES = ("dir", "diag", "ask", "est", "own")
+PLANS = ("C2",)
 REQUESTS = {
     "printing": re.compile(r"\bprinting\b"),
     "ir_on": re.compile(r"\bir_on\b"),
@@ -210,11 +210,13 @@ def main():
         if layer[p] == "output":
             for m in DIAG.finditer(uses):
                 hit("diag", p, m.group(0), f"names the diagnostic {m.group(0)}")
-        if layer[p] == "analysis":
-            for m in DIAG.finditer(uses):
-                code = codes.get((m.group(1), m.group(2)))
-                if code_layer.get(code, diag_layer.get(m.group(1))) != "analysis":
-                    hit("est", p, m.group(0), f"emits {m.group(0)}, which is not a diagnostic of the analysis layer")
+        for m in DIAG.finditer(uses):
+            code = codes.get((m.group(1), m.group(2)))
+            of_analysis = code_layer.get(code, diag_layer.get(m.group(1))) == "analysis"
+            if layer[p] == "analysis" and not of_analysis:
+                hit("est", p, m.group(0), f"emits {m.group(0)}, which is not a diagnostic of the analysis layer")
+            elif layer[p] != "analysis" and of_analysis:
+                hit("own", p, m.group(0), f"names {m.group(0)}, a diagnostic of the analysis layer, outside it")
         if layer[p] == "check":
             for s, e, fn in functions(plain):
                 for name, pattern in REQUESTS.items():
