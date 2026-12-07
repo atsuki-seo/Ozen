@@ -560,11 +560,31 @@ def estimated_spans(text):
     return {m.group(4) for m in map(DIAG.match, text.splitlines()) if m and m.group(2) == "ASM010"}
 
 
-def diag_difference(first, second, name):
+def lost_times(first, second):
+    def nodes(text):
+        try:
+            return [n for r in json.loads(text).get("ir") or [] for n in r.get("nodes", [])]
+        except (ValueError, AttributeError):
+            return []
+    a, b = nodes(first), nodes(second)
+    return sum(1 for x, y in zip(a, b) if not x.get("timeUnknown") and y.get("timeUnknown"))
+
+
+def diag_difference(first, second, name, irs):
+    budget = [lost_times(*irs[::-1]), lost_times(*irs)]
+    for k, (one, other) in enumerate(((first, second), (second, first))):
+        spans = estimated_spans(other)
+        budget[k] -= sum(1 for m in map(DIAG.match, one.splitlines()) if m and m.group(2) == UNKNOWN_CODE
+                         and m.group(4) in spans)
     a = counted(core_lines(first, estimated_spans(second)))
     b = counted(core_lines(second, estimated_spans(first)))
     for line in sorted(set(a) | set(b)):
         more = b.get(line, 0) - a.get(line, 0)
+        side = 1 if more > 0 else 0
+        if more and UNKNOWN.match(line):
+            take = min(abs(more), max(budget[side], 0))
+            budget[side] -= take
+            more -= take if more > 0 else -take
         if more > 0:
             return f"only with {name}: {line}"
         if more < 0:
@@ -605,7 +625,7 @@ def compare_variant(job, ozen, other, timeout):
     irs = [run(p, rundir, [*json_argv(base), "--estimates", "on"], timeout)[1] for p in (ozen, other)]
     if None in outs or None in irs:
         return f"{label}: timed out"
-    problem = diag_difference(*outs, "the variant") or ir_difference(*irs)
+    problem = diag_difference(*outs, "the variant", irs) or ir_difference(*irs)
     return f"{label}: {problem}" if problem else None
 
 
@@ -659,7 +679,7 @@ def compare_blank(job, ozen, timeout):
         shutil.rmtree(copy, ignore_errors=True)
     if None in (ir, out2, ir2):
         return "differ", f"{label}: timed out"
-    problem = diag_difference(out, out2, "the blanked input") or ir_difference(ir, ir2)
+    problem = diag_difference(out, out2, "the blanked input", (ir, ir2)) or ir_difference(ir, ir2)
     return ("differ", f"{label}: {problem}") if problem else ("same", None)
 
 
