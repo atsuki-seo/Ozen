@@ -123,6 +123,16 @@ fresh
 expect est-own-code 0 "$pass_line"
 
 fresh
+printf 'int ozni_chk3(void) { return OZNI_D_EST_noData; }\n' >> "$r/core/src/chk.c"
+expect own-est-outside 1 ' 1 findings, ' "own	core/src/chk.c	OZNI_D_EST_noData	"
+fresh
+printf 'int ozni_chk3(void) { return OZNI_D_ASM_estimatedDuration; }\n' >> "$r/core/src/chk.c"
+expect own-code-outside 1 ' 1 findings, ' "own	core/src/chk.c	OZNI_D_ASM_estimatedDuration	"
+fresh
+printf 'int ozni_est3(void) { return OZNI_D_EST_noData; }\n' >> "$r/core/src/est.c"
+expect own-est-inside 0 "$pass_line"
+
+fresh
 printf 'int ozni_new(void) { return 0; }\n' > "$r/core/src/new.c"
 expect file-not-listed 1 ' [1-9][0-9]* malformed$' "core/src/new.c: not in scripts/layers.txt"
 
@@ -151,13 +161,18 @@ printf 'dir\tcore/src/chk.c\tozni_out\tC\tthe plan of the estimates\n' >> "$r/sc
 expect exception-plan-c 1 ' 0 stale, 1 malformed$'
 
 fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tC1\t \n' >> "$r/scripts/layer-exceptions.txt"
+printf 'dir\tcore/src/chk.c\tozni_out\tC2\t \n' >> "$r/scripts/layer-exceptions.txt"
 expect exception-no-reason 1 ' 0 stale, 1 malformed$'
 
 fresh
 printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
 printf 'dir\tcore/src/chk.c\tozni_out\tB\tthe plan of the moves has ended\n' >> "$r/scripts/layer-exceptions.txt"
 expect plan-b-malformed 1 ' 1 malformed$'
+
+fresh
+printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
+printf 'dir\tcore/src/chk.c\tozni_out\tC1\tthe plan of the rest of the boundary has ended\n' >> "$r/scripts/layer-exceptions.txt"
+expect plan-c1-malformed 1 ' 1 malformed$'
 
 fresh
 rm -rf "$r/core" "$r/cli"
