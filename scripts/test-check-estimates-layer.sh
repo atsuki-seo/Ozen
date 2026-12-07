@@ -429,6 +429,14 @@ vfresh
 sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:9:1-9:5 args=["simmer"]: duration unknown/' "$g/one.on" > "$g/one.von"
 vtest variant-sch-elsewhere "$one" 1 'only with the variant: warning SCH012 '
 vfresh
+grep -v ASM010 "$g/one.on" > "$g/one.x" && mv "$g/one.x" "$g/one.on"
+printf 'warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown\n' > "$g/one.von"
+grep -v ASM010 "$g/one.on" >> "$g/one.von"
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"timeUnknown":true,"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
+vtest variant-hidden-estimate "$ok" 0 -
+rm "$g/one.vjson-on"
+vtest variant-hidden-without-unknown "$one" 1 'only with the variant: warning SCH012 '
+vfresh
 expect variant-missing 'check-estimates-layer: not a program: '"$work"'/nothing' 2 - --variant "v=$work/nothing"
 
 # Blanked inputs: the estimates sections of the input become blanks, lines and columns kept.
