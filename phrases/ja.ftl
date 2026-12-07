@@ -367,6 +367,8 @@ diag-liquid-on-dry-vessel = { $arg1 } は汁が多く、{ $arg2 } からこぼ�
 diag-unknown-estimates-field = 推定のデータの { $arg1 } に { $arg2 } という項目はないため、この食材の推定のデータは使いません
 diag-estimates-field-type = 推定のデータの { $arg1 } には { $arg3 } ではなく { $arg2 } が要るため、この食材の推定のデータは使いません
 diag-unknown-estimates-method = { $arg1 } という調理はないため、この食材の推定のデータは使いません
+diag-duplicate-estimates = { $arg1 } に推定のデータの節が複数あるため、推定のデータは使いません
+diag-estimates-override = { $arg1 } の推定のデータは、{ $arg2 } のものをここで置き換えます
 
 ## 文章の部品
 heading-ingredients = 材料

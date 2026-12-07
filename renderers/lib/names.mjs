@@ -178,6 +178,8 @@ const ARG_KINDS = {
   unknownEstimatesField: [],
   estimatesFieldType: [],
   unknownEstimatesMethod: [],
+  duplicateEstimates: ['ingredient'],
+  estimatesOverride: ['ingredient'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

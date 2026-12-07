@@ -250,6 +250,8 @@ recipe salad(servings: 2) {
 | EST003 | `unknownEstimatesField` | <arg2> is not a field of <arg1> in the estimates, so this ingredient has no estimates |
 | EST004 | `estimatesFieldType` | <arg1> in the estimates wants <arg2>, not <arg3>, so this ingredient has no estimates |
 | EST005 | `unknownEstimatesMethod` | No action is named <arg1>, so this ingredient has no estimates |
+| EST006 | `duplicateEstimates` | <arg1> has more than one estimates section, so it has no estimates |
+| EST007 | `estimatesOverride` | The estimates of <arg1> here replace those of <arg2> |
 
 ## Work loop
 

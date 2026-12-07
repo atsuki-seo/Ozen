@@ -1627,23 +1627,13 @@ static bool is_estimates(const ozni_project *pr, const ozni_node *n) {
 }
 
 static void add_section(ozni_project *pr, ozni_estimates_section s, ozni_index name) {
+  s.name = name;
   for (ozni_index k = 0; k < ozni_table_count(pr->sections); k++) {
     ozni_estimates_section *e = ozni_table_at(pr->sections, k);
-    if (e->target_file != s.target_file || e->target_node != s.target_node) {
-      continue;
+    if (e->target_file == s.target_file && e->target_node == s.target_node && e->packaged != s.packaged) {
+      e->shadowed = e->shadowed || e->packaged;
+      s.shadowed = s.shadowed || s.packaged;
     }
-    ozni_str arg = str_of(pr->c, name);
-    if (e->packaged == s.packaged) {
-      diag_node(pr, OZNI_D_NAM_duplicateDefinition, s.file, node(pr, s.file, s.holder), &arg, 1);
-      return;
-    }
-    const ozni_estimates_section *own = e->packaged ? &s : e, *packaged = e->packaged ? e : &s;
-    ozni_str args[2] = {arg, str_of(pr->c, M(pr, packaged->mod)->name)};
-    diag_node(pr, OZNI_D_NAM_localOverride, own->file, node(pr, own->file, own->holder), args, 2);
-    if (e->packaged) {
-      *e = s;
-    }
-    return;
   }
   if (!ozni_table_push(pr->sections, &s, nullptr)) {
     pr->c->oom = true;
@@ -1661,7 +1651,7 @@ static void collect_sections(ozni_project *pr) {
       }
       for (ozni_index c = node(pr, m->file, def->node)->first; c != 0; c = node(pr, m->file, c)->next) {
         if (is_estimates(pr, node(pr, m->file, c))) {
-          add_section(pr, (ozni_estimates_section){m->file, def->node, m->file, c, mi, c, packaged, false}, def->name);
+          add_section(pr, (ozni_estimates_section){m->file, def->node, m->file, c, mi, c, 0, packaged, false, false}, def->name);
         }
       }
     }
@@ -1684,7 +1674,7 @@ static void collect_sections(ozni_project *pr) {
       }
       for (ozni_index c = n->first; c != 0; c = node(pr, m->file, c)->next) {
         if (is_estimates(pr, node(pr, m->file, c))) {
-          add_section(pr, (ozni_estimates_section){target->file, tn, m->file, c, mi, i, packaged, false}, n->text);
+          add_section(pr, (ozni_estimates_section){target->file, tn, m->file, c, mi, i, 0, packaged, false, false}, n->text);
         }
       }
     }
@@ -1695,7 +1685,7 @@ bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index 
                             ozni_index *out_node) {
   for (ozni_index k = 0; pr->sections != nullptr && k < ozni_table_count(pr->sections); k++) {
     const ozni_estimates_section *e = ozni_table_get(pr->sections, k);
-    if (e->target_file == file && e->target_node == node && !e->unusable) {
+    if (e->target_file == file && e->target_node == node && !e->shadowed && !e->unusable) {
       *out_file = e->file;
       *out_node = e->node;
       return true;

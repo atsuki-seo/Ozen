@@ -141,3 +141,5 @@ EST:liquidOnDryVessel
 EST:unknownEstimatesField
 EST:estimatesFieldType
 EST:unknownEstimatesMethod
+EST:duplicateEstimates
+EST:estimatesOverride

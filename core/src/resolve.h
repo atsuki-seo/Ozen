@@ -44,7 +44,9 @@ typedef struct ozni_estimates_section {
   ozni_index node;
   ozni_index mod;
   ozni_index holder;
+  ozni_index name;
   bool packaged;
+  bool shadowed;
   bool unusable;
 } ozni_estimates_section;
 

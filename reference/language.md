@@ -705,8 +705,8 @@ annotations written inside it, but not its fields: the estimates check them, and
 package `estimates`, which comes with the compiler beside `std`, holds this data for the
 ingredients of `std`. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
 another module; it may hold nothing but `estimates`, and the data of the user's own project
-replaces that of the package (`localOverride`, an info). An ingredient has at most one
-`estimates` section in the project (`duplicateDefinition`).
+replaces that of the package. The estimates report the override and two sections for one
+ingredient ([estimates.md](estimates.md)).
 
 **A part** (in `parts` of an ingredient or a trait) is a name, with optional fields:
 `extends` (another part whose properties it shares), `traits` (traits the part adds),

@@ -356,6 +356,8 @@ diag-liquid-on-dry-vessel = { $arg1 } holds much liquid and may spill from { $ar
 diag-unknown-estimates-field = { $arg2 } is not a field of { $arg1 } in the estimates, so this ingredient has no estimates
 diag-estimates-field-type = { $arg1 } in the estimates wants { $arg2 }, not { $arg3 }, so this ingredient has no estimates
 diag-unknown-estimates-method = No action is named { $arg1 }, so this ingredient has no estimates
+diag-duplicate-estimates = { $arg1 } has more than one estimates section, so it has no estimates
+diag-estimates-override = The estimates of { $arg1 } here replace those of { $arg2 }
 
 ## Text parts
 heading-ingredients = Ingredients

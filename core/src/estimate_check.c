@@ -165,6 +165,39 @@ static void sections(est_check *e, ozni_index holder) {
   }
 }
 
+static void report_section(ozni_project *pr, ozni_diag_id id, const ozni_estimates_section *s, const ozni_str *args,
+                           uint16_t nargs) {
+  const ozni_node *n = ozni_project_node(pr, s->file, s->holder);
+  if (!ozni_diag_add(pr->c, id, (ozni_span){s->file, n->span.start, n->span.end}, 0, args, nargs)) {
+    pr->c->oom = true;
+  }
+}
+
+static void origins(ozni_project *pr) {
+  for (ozni_index k = 0; pr->sections != nullptr && k < ozni_table_count(pr->sections); k++) {
+    const ozni_estimates_section *s = ozni_table_get(pr->sections, k);
+    for (ozni_index j = 0; j < k; j++) {
+      const ozni_estimates_section *e = ozni_table_get(pr->sections, j);
+      if (e->target_file != s->target_file || e->target_node != s->target_node) {
+        continue;
+      }
+      ozni_str name = ozni_intern_get(pr->c->names, s->name);
+      if (e->packaged == s->packaged) {
+        report_section(pr, OZNI_D_EST_duplicateEstimates, s, &name, 1);
+        for (ozni_index i = 0; i < ozni_table_count(pr->sections); i++) {
+          ozni_estimates_section *t = ozni_table_at(pr->sections, i);
+          t->unusable = t->unusable || (t->target_file == s->target_file && t->target_node == s->target_node);
+        }
+      } else {
+        const ozni_estimates_section *own = s->packaged ? e : s, *packaged = s->packaged ? s : e;
+        ozni_str args[2] = {name, ozni_intern_get(pr->c->names, ozni_project_module(pr, packaged->mod)->name)};
+        report_section(pr, OZNI_D_EST_estimatesOverride, own, args, 2);
+      }
+      break;
+    }
+  }
+}
+
 void ozni_estimate_check(ozni_project *pr) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
@@ -181,4 +214,5 @@ void ozni_estimate_check(ozni_project *pr) {
       }
     }
   }
+  origins(pr);
 }

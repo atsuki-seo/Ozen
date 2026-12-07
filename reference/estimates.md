@@ -17,6 +17,8 @@ reports.
 | `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below |
 | `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section has a value of the wrong kind, dimension or value |
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
+| `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
+| `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -69,7 +71,7 @@ the same rule when the volumes only overlap (below).
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
 which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
 `estimates` is reserved for it. Its other names, such as `Hardness`, are not reserved: a
-definition of the project with the same name replaces the package's (`localOverride`). An ingredient's data is its `estimates` section:
+definition of the project with the same name replaces the package's, as for any package. An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -113,8 +115,9 @@ data in that run: a step with `until:` on it is `SCH012`, as for an ingredient w
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces
-that of the package for that ingredient (`localOverride`, an info), and an ingredient has at
-most one `estimates` section in a project (`duplicateDefinition`). Writing `heating` or
+that of the package for that ingredient (`EST007 estimatesOverride`, an info). Two sections of
+the same origin for one ingredient are `EST006 duplicateEstimates`, and the ingredient has no
+data in that run. Writing `heating` or
 `hardness` inside `props` is `removedSyntax`.
 
 The version of the package is raised whenever a model or a value changes; see
