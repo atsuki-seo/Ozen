@@ -516,15 +516,41 @@ goal_G_API_IR_INVARIANT() {
 }
 
 goal_G_API_ESTIMATES_LAYER() {
-  local out n
-  need_py yaml || return
+  local w n v out
+  need gcc || return
+  w=$(mktemp -d)
+  if ! { python3 -B scripts/check-estimates-layer.py --make-variants "$w/v" >/dev/null &&
+         scripts/build-plain.sh HEAD "$w/new" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/empty" HEAD "$w/empty" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/scaled" HEAD "$w/scaled" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/broken" HEAD "$w/broken" >/dev/null; }; then
+    fail "variants or builds failed"; rm -rf "$w"; return
+  fi
+  want_eq "EST008 of the broken package" 1 "$("$w/broken/ozen" debug std-check 2>&1 | grep -c ' EST008 ')"
+  want_eq "broken package" "result ok errors=0 warnings=1 infos=0" "$("$w/broken/ozen" debug std-check 2>&1 | tail -n 1)"
   n=$(find tests/golden -name '*.out' | wc -l)
   want_ge1 "golden outputs" "$n"
-  want_eq "goldens" "layer: $n inputs, 0 differ" \
-    "$(python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
+  python3 -B scripts/check-estimates-layer.py --ozen $OZ tests/golden > "$w/plain.txt" 2>/dev/null
+  want_eq "goldens" "layer: $n inputs, 0 differ" "$(tail -n 1 "$w/plain.txt")"
+  want_eq "schedule codes" "MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011" \
+    "$(sed -n 's/^schedule codes: //p' "$w/plain.txt")"
+  for v in empty scaled; do
+    want_eq "goldens, variant $v" "layer: $n inputs, 0 differ" \
+      "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --variant "$v=$w/$v/ozen" tests/golden 2>/dev/null | tail -n 1)"
+  done
+  want_re "goldens, blanked inputs" '^layer: [1-9][0-9]* inputs, 0 differ, [0-9]+ skipped$' \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --blank-input tests/golden 2>/dev/null | tail -n 1)"
+  need_py yaml || { rm -rf "$w"; return; }
   out=$(python3 -B scripts/check-estimates-layer.py --ozen $OZ samples 2>/dev/null | tail -n 1)
   want_re "samples" '^layer: [1-9][0-9]* inputs, 0 differ$' "$out"
   want_eq "sample runs >= samples" 1 "$([ "$(last_num "$out" 1)" -ge "$(find samples -name expect.yaml | wc -l)" ] 2>/dev/null && echo 1)"
+  for v in empty scaled; do
+    want_re "samples, variant $v" '^layer: [1-9][0-9]* inputs, 0 differ$' \
+      "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --variant "$v=$w/$v/ozen" samples 2>/dev/null | tail -n 1)"
+  done
+  want_re "samples, blanked inputs" '^layer: [1-9][0-9]* inputs, 0 differ, [0-9]+ skipped$' \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --blank-input samples 2>/dev/null | tail -n 1)"
+  rm -rf "$w"
 }
 
 goal_G_REPO_TOOLS() {
