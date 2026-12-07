@@ -1,0 +1,8 @@
+warning SCH012 durationUnknown expect-no-data.ozen:7:18-7:77 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown expect-no-data.ozen:13:18-13:77 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0
+warning SCH012 durationUnknown expect-no-data.ozen:7:18-7:77 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown expect-no-data.ozen:13:18-13:77 args=["simmer"]: duration unknown
+result ok errors=0 warnings=2 infos=0
+exit 0
