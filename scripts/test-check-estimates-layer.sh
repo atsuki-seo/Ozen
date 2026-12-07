@@ -475,12 +475,12 @@ bfresh
 printf 'error SYN001 unexpectedToken one.ozen:6:3-6:4 args=["x"]: unexpected\n' >> "$g/one.on"
 expect blank-syntax-outside 'layer: 2 inputs, 1 differ, 0 skipped' 1 'only with the program: error SYN001 ' --blank-input
 fresh
-printf 'package estimates {\n}\ningredient T {\n  estimates { hardness: hard }\n}\n' > "$g/one.ozen"
+printf 'package estimates { version: "1" }\ningredient T {\n  estimates {\n    hardness: hard\n  }\n}\n' > "$g/one.ozen"
 cp "$g/one.on" "$g/one.bon"
 rm -f "$work/files.log"
 FAKE_FILES=$work/files.log expect blank-top-level 'layer: 2 inputs, 0 differ, 0 skipped' 0 - --blank-input
 cases=$((cases + 1))
-[ "$(head -n 1 "$work/files.log" 2>/dev/null)" = 'package estimates {' ] && ! grep -q hardness "$work/files.log" \
+[ "$(head -n 1 "$work/files.log" 2>/dev/null)" = 'package estimates { version: "1" }' ] && ! grep -q hardness "$work/files.log" \
   || { echo "FAIL blank-top-level-kept"; failed=$((failed + 1)); }
 bfresh
 printf '// \377 a byte that is not UTF-8\n' >> "$g/one.ozen"
