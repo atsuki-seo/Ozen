@@ -167,10 +167,27 @@ printf 'g/b.ozen --max-nodes 50 | check.json | \n' > "$work/noreason"
 compare "$work/noreason.out" --changed "$work/noreason" "$work/ref" "$work/alloc" g s
 ok changed-no-reason has "$work/noreason.out" "changed: line 1: want CONTEXT | PATH | REASON"
 ok changed-no-reason-status status_is "$work/noreason.out" 1
-printf 'g/a.ozen --kitchen home | check | allocations\n' > "$work/notalloc"
-compare "$work/notalloc.out" --changed "$work/notalloc" "$work/ref" "$work/ref" g s
-ok changed-not-alloc has "$work/notalloc.out" "changed: line 1: the context has neither --max- nor --fail-alloc-at"
-ok changed-not-alloc-status status_is "$work/notalloc.out" 1
+fake kitchen 'if [ "$*" = "check --kitchen home a.ozen" ]; then echo other; else echo "args: $*"; fi'
+printf 'g/a.ozen --kitchen home | check | a changed output\n' > "$work/anyctx"
+compare "$work/anyctx.out" --changed "$work/anyctx" "$work/ref" "$work/kitchen" g s
+ok changed-any-context last_is "$work/anyctx.out" ' 0 differ, 1 allowed, 0 stale$'
+ok changed-any-context-status status_is "$work/anyctx.out" 0
+fake rules 'case "$*" in "debug ast --rules "*) echo other ;; *) echo "args: $*" ;; esac'
+printf '* | debug.ast.rules | every context\n' > "$work/star"
+compare "$work/star.out" --changed "$work/star" "$work/ref" "$work/rules" g s
+star_allowed() {
+  local n
+  n=$(grep -c ' | debug.ast.rules | ' "$work/list.out")
+  [ "$n" -ge 2 ] && last_is "$work/star.out" " 0 differ, $n allowed, 0 stale\$"
+}
+ok changed-star-allowed star_allowed
+ok changed-star-allowed-status status_is "$work/star.out" 0
+compare "$work/starstale.out" --changed "$work/star" "$work/ref" "$work/ref" g s
+ok changed-star-stale last_is "$work/starstale.out" ' 0 differ, 0 allowed, 1 stale$'
+ok changed-star-stale-status status_is "$work/starstale.out" 1
+ok changed-star-stale-named has "$work/starstale.out" "stale: * | debug.ast.rules"
+compare "$work/starkitchen.out" --changed "$work/star" "$work/ref" "$work/kitchen" g s
+ok changed-star-other-path last_is "$work/starkitchen.out" ' 1 differ, 0 allowed, 1 stale$'
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
@@ -229,6 +246,17 @@ std_c2x() {
   [ -x "$work/b4/ozen" ] && grep -q -- ' -c ' "$work/c2x.log" && ! grep -- ' -c ' "$work/c2x.log" | grep -qv -- '-std=c2x'
 }
 ok std-c2x std_c2x
+cp -r "$work/clean/estimates" "$work/est"
+echo '// another package in a folder' >> "$work/est/package.ozen"
+(cd "$repo" && bash "$here/build-plain.sh" --estimates "$work/est" HEAD "$work/b5") > "$work/b5.out" 2>&1
+estimates_dir() {
+  "$work/b5/ozen" debug embedded-estimates 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/est") &&
+    ! "$work/b5/ozen" debug embedded-estimates 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/clean/estimates") &&
+    "$work/b5/ozen" debug embedded-std 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/clean/stdlib")
+}
+ok estimates-dir estimates_dir
+(cd "$repo" && bash "$here/build-plain.sh" --estimates "$work/no-such-folder" HEAD "$work/b6") > "$work/b6.out" 2>&1
+ok estimates-dir-missing test $? -eq 2
 
 echo "test-compare-outputs: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
