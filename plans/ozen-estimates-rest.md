@@ -353,7 +353,7 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 
 The path sets (names of `scripts/compare-outputs.py`, F3):
 
-- **`JSON-IR`**: `check.emit-ir`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `check.json.estimates-off`, and the `as-written` lines of the context whose output holds the JSON IR.
+- **`JSON-IR`**: `check.emit-ir`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `check.json.estimates-off`, the `as-written` lines of the context whose output holds the JSON IR, and `render` for a context that renders (the renderer reads the JSON IR).
 - **`DEFS`**: `check.emit-definitions`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `debug.definitions`.
 - **`DIAG`**: the paths of `CONTEXT_PATHS` that print the diagnostics or the exit status of the context, and its `as-written` lines; for an input with no recipe, not `build`, `build.sarif`, `render` and `debug.entry` (they stop on "no entry" before and after, F19). P3-1 records the set by writer (D280).
 
@@ -861,3 +861,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `test-check-estimates-layer.sh` `schedule-from-layers` — S1812, keep the handwritten set: `schedule-from-layers`, `schedule-not-from-other-layers`, `schedule-empty`, `schedule-printed` failed. Restored: pass
 - Mutation check: `test-check-estimates-separate.sh` `removed-def-skipped` — S1781, read `core/src/removed.def` (the checker at the parent of the change): `removed-def-skipped` failed. Restored: pass
 - P1-4 gate: `G-ER-SAME` compare: 1869 contexts, 54136 runs, 0 differ, 0 allowed, 0 stale; `G-ER-SURFACE` pass; `G-ER-TEST-FIRST` gives `test-first: 15 commits, 4 checkers, 1` with the one line `never changed: scripts/check-layers.py`, which P1-4 allows; `scripts/goals.sh --lint` exits 0.
+- Prediction corrected: S1772, S1773, the path set `JSON-IR` lacked `render`: the comparison of P2-1 on the working tree found `render` different for `until/food-first-below` and `until/food-data-later`, because the renderer is given the JSON IR, which holds `until.food`; `composite/effect-raise` does not render (`NAM009`, F4), so its lines stay as predicted. The set now includes `render` for a context that renders.
