@@ -608,9 +608,21 @@ env_expect oracle-selftest-fails "$r" G-EST-ORACLE "goal G-EST-ORACLE: pass (2 c
 
 r=$(new_repo); mkdir -p "$r/scripts" "$r/tests/golden/a" "$r/samples/s"
 : > "$r/tests/golden/a/a.out"; : > "$r/samples/s/expect.yaml"
-echo 'print("layer: 1 inputs, 0 differ")' > "$r/scripts/check-estimates-layer.py"
+cat > "$r/scripts/check-estimates-layer.py" <<'PY'
+import os, sys
+if "--make-variants" in sys.argv:
+    os.makedirs(sys.argv[-1], exist_ok=True)
+elif "--blank-input" in sys.argv:
+    print("layer: 1 inputs, 0 differ, 0 skipped")
+else:
+    print("schedule codes: MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011")
+    print("layer: 1 inputs, 0 differ")
+PY
+fake "$r" scripts/build-plain.sh 'for d; do :; done; mkdir -p "$d"
+printf "#!/bin/sh\necho \"a.ozen:1:1: warning EST008 a\"\necho \"result ok errors=0 warnings=1 infos=0\"\n" > "$d/ozen"
+chmod +x "$d/ozen"'
 fake "$r" scripts/test-check-estimates-layer.sh 'echo "test-check-estimates-layer: 47 cases, 1 failed"; exit 1'
-env_expect layer-selftest-fails "$r" G-API-ESTIMATES-LAYER "goal G-API-ESTIMATES-LAYER: pass (4 checks)" 0 "" PYTHONPATH="$stubs"
+env_expect layer-selftest-fails "$r" G-API-ESTIMATES-LAYER "goal G-API-ESTIMATES-LAYER: pass (13 checks)" 0 "" PYTHONPATH="$stubs"
 
 rend_outputs() {
   local r=$1 inputs=$2
@@ -689,7 +701,7 @@ separate() {
   printf 'int y;\n  heating(k, c);\n' > "$r/core/src/defcheck.c"
   printf 'int main(void) { return 0; }\n' > "$r/cli/src/main.c"
   printf 'ingredient Rice : Grain {}\n' > "$r/stdlib/a.ozen"
-  printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/defcheck.c\theating(k, c);\tC1\tthe check of the section moves\n' \
+  printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/defcheck.c\theating(k, c);\tC2\tthe check of the section moves\n' \
     > "$r/scripts/estimates-separate-exceptions.txt"
 }
 
@@ -699,7 +711,7 @@ env_expect separate-pass "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-S
 r=$(new_repo); separate "$r"; printf 'int nominalCutSize;\n' >> "$r/cli/src/main.c"
 env_expect separate-cli-match "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
-r=$(new_repo); separate "$r"; printf 'core/src/parse.c\theating\tC1\tgone\n' >> "$r/scripts/estimates-separate-exceptions.txt"
+r=$(new_repo); separate "$r"; printf 'core/src/parse.c\theating\tC2\tgone\n' >> "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-stale "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
 r=$(new_repo); separate "$r"; printf '  heating(k, c);\n' >> "$r/core/src/defcheck.c"
@@ -708,13 +720,13 @@ env_expect separate-duplicated "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIM
 r=$(new_repo); separate "$r"; tail -n 1 "$r/scripts/estimates-separate-exceptions.txt" >> "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-listed-twice "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
-r=$(new_repo); separate "$r"; sed -i 's/\tC1\t/\tA\t/' "$r/scripts/estimates-separate-exceptions.txt"
+r=$(new_repo); separate "$r"; sed -i 's/\tC2\t/\tA\t/' "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-no-plan "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
-r=$(new_repo); separate "$r"; sed -i 's/\tC1\t.*/\tC1\t/' "$r/scripts/estimates-separate-exceptions.txt"
+r=$(new_repo); separate "$r"; sed -i 's/\tC2\t.*/\tC2\t/' "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-no-reason "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
-r=$(new_repo); separate "$r"; printf 'core/src/sema.c\tint x;\tC1\n' >> "$r/scripts/estimates-separate-exceptions.txt"
+r=$(new_repo); separate "$r"; printf 'core/src/sema.c\tint x;\tC2\n' >> "$r/scripts/estimates-separate-exceptions.txt"
 env_expect separate-three-fields "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
 r=$(new_repo); separate "$r"; printf 'enum Hardness { soft, hard }\n' >> "$r/stdlib/a.ozen"
