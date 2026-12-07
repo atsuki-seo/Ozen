@@ -125,13 +125,17 @@ static bool matches_within(const levels *l, ozni_str sel, const ozni_diag *d, ui
 static bool matches(const levels *l, ozni_str sel, const ozni_diag *d) { return matches_within(l, sel, d, 0); }
 
 static bool names_estimate(const levels *l, ozni_str sel) {
+  bool analysis = false;
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     ozni_diag d = {.id = (ozni_diag_id)id};
-    if (ozni_diag_layer(d.id) == OZNI_LAYER_ANALYSIS && matches(l, sel, &d)) {
-      return true;
+    if (matches(l, sel, &d)) {
+      if (ozni_diag_layer(d.id) != OZNI_LAYER_ANALYSIS) {
+        return false;
+      }
+      analysis = true;
     }
   }
-  return false;
+  return analysis;
 }
 
 static void collect_groups(levels *l, bool std) {
