@@ -1440,3 +1440,36 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `tests/cli/lr-debug-fields.sh` — S1790, `fields.def` includes `estimate_fields.def` again (the mutation of S1789): `number of fields: got '64', want '58'`. Restored: pass
 - Mutation check: `G-ER-PLACE` — S1826, the names of the rows of `EST003` and `EST004` swapped in `diag_codes.def`: `G-ER-PLACE` prints the two rows that differ from the table of D285. Restored: pass
 - Prediction corrected: S1830 (new), P3-3 predicted no output change: the comparison of P3-3 on the working tree found `decl/enum` different on 29 paths and `decl/menu`, `decl/recipe` on `build` and `build.sarif`, because `enum Hardness` of `decl/enum.ozen` was `NAM024 reservedName` only while `Hardness` was a row of `lang_items.def`. The core reserves the names it reads; after the move it does not read `Hardness`, which becomes an ordinary name of the package `estimates` that a definition of the project replaces (`NAM006`, as `CutStyle` of `std` in the same golden). Keeping it reserved would need the core to know a name of the analysis again, which D285 removes. Plan amended at P3-3: S1830, its row of §5.3 and of §4.10, and P3-3.
+- Changed output: tests/golden/decl/enum.ozen | check | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.json | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.sarif | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-ir | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-schedule | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-steps | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-signatures | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-types | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.emit-record | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.text.emit-schedule | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.text.emit-steps | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.estimates-on | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.estimates-off | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.json.estimates-off | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.record | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.record.json | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.strict | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.strict.json | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | check.fixes | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.steps | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.requires | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.ir | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.schedule | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.schedule.json | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.schedule.estimates-on | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.schedule.estimates-off | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.ir.estimates-off | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.record | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/enum.ozen | debug.entry | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/menu.ozen | build | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/menu.ozen | build.sarif | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/recipe.ozen | build | S1830 a user's enum Hardness replaces the package's instead of being a reserved name
+- Changed output: tests/golden/decl/recipe.ozen | build.sarif | S1830 a user's enum Hardness replaces the package's instead of being a reserved name

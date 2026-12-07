@@ -68,7 +68,8 @@ the same rule when the volumes only overlap (below).
 
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
 which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
-`estimates` is reserved for it. An ingredient's data is its `estimates` section:
+`estimates` is reserved for it. Its other names, such as `Hardness`, are not reserved: a
+definition of the project with the same name replaces the package's (`localOverride`). An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
 ```ozen

@@ -1,6 +1,7 @@
 combine # the field combine of an action, which says that the action mixes a list of foods; the action combine is reached through the table
 discard # the field discard of a part of an ingredient; the core does not name the action discard
-Length # the type of the field at of ingredient.heating in fields.def, which the definition stage reads as text; the core does not name the dimension Length
+Hardness # the type of the field hardness in estimate_fields.def; the analysis reads the name through its own table estimate_items.def, not through lang_items.def
+Length # the type of the field at of ingredient.heating in estimate_fields.def, which the analysis reads as text; the core does not name the dimension Length
 min # the built-in function min; the core does not name the unit min
 none # the text that SYN018 gives when nothing replaces a removed syntax; the values none of cleaning and of Cleanup are reached through the table
 off # the value off of the field record in a package manifest; the core does not name the value off of StrictMode

@@ -5,6 +5,10 @@
 #include "lang.h"
 #include "text.h"
 
+#define OZNI_LANG(name, kind, owner, use) static const char *const ITEM_##name = #name;
+#include "estimate_items.def"
+#undef OZNI_LANG
+
 bool ozni_estimates_code(ozni_diag_id id) {
   return ozni_diag_layer(id) == OZNI_LAYER_ANALYSIS;
 }
@@ -149,7 +153,7 @@ static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_
 
 static bool nominal(const reading *r, ozni_index style, ozni_qty *out) {
   ozni_index pf, pn;
-  if (!ozni_sema_find(r->s, LANG(nominalCutSize), &pf, &pn) || node_at(r, pf, pn)->first == 0 ||
+  if (!ozni_sema_find(r->s, ITEM_nominalCutSize, &pf, &pn) || node_at(r, pf, pn)->first == 0 ||
       node_at(r, pf, node_at(r, pf, pn)->first)->kind != OZNI_N_Record) {
     return false;
   }
@@ -258,7 +262,7 @@ static int hardness(const reading *r, const ozni_est_leaf *leaf) {
   ozni_index file, section, ef, en;
   if (!leaf->doneness || leaf->file == UINT32_MAX ||
       !ozni_project_estimates(r->pr, leaf->file, leaf->node, &file, &section) ||
-      !ozni_sema_find(r->s, LANG(Hardness), &ef, &en)) {
+      !ozni_sema_find(r->s, ITEM_Hardness, &ef, &en)) {
     return -1;
   }
   ozni_index field = child_named(r, file, section, OZNI_N_Field, "hardness");
