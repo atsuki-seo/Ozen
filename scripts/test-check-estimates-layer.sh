@@ -8,26 +8,43 @@ checker="$here/check-estimates-layer.py"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-# A fake ozen: it logs its arguments, then prints KEY.MODE (check), KEY.ir-MODE (debug ir) or KEY.sched-MODE
-# (debug schedule) and exits with KEY.status-MODE, KEY.ir-status-MODE or KEY.sched-status-MODE (0 if missing),
-# where KEY is the .ozen file it was given or "run", and MODE is on or off.
+# A fake ozen: it logs its arguments, then prints KEY.MODE (check), KEY.ir-MODE (debug ir), KEY.sched-MODE
+# (debug schedule) or KEY.json-MODE (check --format json --emit ir) and exits with KEY.status-MODE,
+# KEY.ir-status-MODE or KEY.sched-status-MODE (0 if missing), where KEY is the .ozen file it was given or "run",
+# and MODE is on or off. The variant program reads KEY.v... first; a run on a file with no estimates section
+# reads KEY.b... first; both fall back to the plain names. With FAKE_FILES set, it appends the file it read.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env bash
+pre=
 echo "$*" >> "$PWD/calls.log"
-key=run mode=on kind=
+key=run mode=on kind= json=0 emit=0
 args=("$@")
 for ((k = 0; k < $#; k++)); do
   case "${args[$k]}" in
     --estimates) mode=${args[$((k + 1))]} ;;
+    --format) [ "${args[$((k + 1))]}" = json ] && json=1 ;;
+    --emit) [ "${args[$((k + 1))]}" = ir ] && emit=1 ;;
     *.ozen) key=${args[$k]%.ozen} ;;
   esac
 done
 [ "$1 ${2:-}" = "debug ir" ] && kind=ir-
 [ "$1 ${2:-}" = "debug schedule" ] && kind=sched-
-[ -f "$key.$kind$mode" ] && cat "$key.$kind$mode"
-exit "$(cat "$key.${kind}status-$mode" 2>/dev/null || echo 0)"
+[ "$json$emit" = 11 ] && kind=json-
+blank=
+[ -f "$key.ozen" ] && ! grep -q 'estimates' "$key.ozen" && blank=b
+[ -n "${FAKE_FILES:-}" ] && [ -f "$key.ozen" ] && [ "$blank$kind" = b ] && cat "$key.ozen" >> "$FAKE_FILES"
+pick() {
+  local f
+  for f in "$key.$pre$blank$1" "$key.$pre$1" "$key.$blank$1" "$key.$1"; do
+    [ -f "$f" ] && { echo "$f"; return; }
+  done
+}
+f=$(pick "$kind$mode"); [ -n "$f" ] && cat "$f"
+f=$(pick "${kind}status-$mode"); exit "$( [ -n "$f" ] && cat "$f" || echo 0)"
 STUB
 chmod +x "$work/ozen"
+sed 's/^pre=$/pre=v/' "$work/ozen" > "$work/variant"
+chmod +x "$work/variant"
 
 cases=0
 failed=0
@@ -352,6 +369,138 @@ until_base
 printf 'tests/golden/gone.ozen\tgone.ozen:1:1-1:9\t60..120\tplain\n' >> "$work/until.tsv"
 expect_until until-gone 'until-same: 1 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
   '^tests/golden/gone\.ozen: no such input$'
+
+# The schedule codes come from the files of the schedule layer.
+codes_tree() {
+  rm -rf "$work/tree"
+  mkdir -p "$work/tree/scripts" "$work/tree/core/src"
+  printf 'core/src/sched.c\tschedule\ncore/src/sema.c\tcheck\ngen:std_embedded\tcheck\n' > "$work/tree/scripts/layers.txt"
+  printf 'diag(s, OZNI_D_SCH_criticalPath);\ndiag(s, OZNI_D_MAC_fuelExhausted);\ndiag(s, OZNI_D_SCH_durationUnknown);\n' \
+    > "$work/tree/core/src/sched.c"
+  printf 'diag(s, OZNI_D_ASM_provisionalValue);\n' >> "$work/tree/core/src/sched.c"
+  printf 'diag(s, OZNI_D_SCH_longWait);\n' > "$work/tree/core/src/sema.c"
+  {
+    printf 'OZNI_DIAG(ASM007, ASM, provisionalValue, INFO)\nOZNI_DIAG(MAC001, MAC, fuelExhausted, ERROR)\n'
+    printf 'OZNI_DIAG(SCH008, SCH, longWait, INFO)\nOZNI_DIAG(SCH009, SCH, criticalPath, INFO)\n'
+    printf 'OZNI_DIAG(SCH012, SCH, durationUnknown, WARNING)\n'
+  } > "$work/tree/codes.def"
+}
+tree_args=(--layer-list "$work/tree/scripts/layers.txt" --codes "$work/tree/codes.def")
+codes_tree
+fresh
+expect schedule-from-layers "$ok" 0 '^schedule codes: MAC001, SCH009$' "${tree_args[@]}"
+printf 'core/src/sched.c\tcheck\ncore/src/sema.c\tschedule\n' > "$work/tree/scripts/layers.txt"
+fresh
+expect schedule-not-from-other-layers "$one" 1 'missing with the estimates off: info SCH009 ' "${tree_args[@]}"
+printf 'core/src/sema.c\tcheck\n' > "$work/tree/scripts/layers.txt"
+fresh
+expect schedule-empty 'check-estimates-layer: no schedule codes in the files of the schedule layer' 1 - "${tree_args[@]}"
+fresh
+expect schedule-printed "$ok" 0 '^schedule codes: MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011$'
+
+# A variant program: the core's diagnostics and the JSON IR with the times masked must be the same.
+vtest() { expect "$@" --variant "v=$work/variant"; }
+vfresh() {
+  fresh
+  printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"until":{"food":"Egg"}}]}]}\n' > "$g/one.json-on"
+}
+vfresh
+vtest variant-same "$ok" 0 -
+vfresh
+grep -v TYP014 "$g/one.on" > "$g/one.von"
+vtest variant-diag-differs "$one" 1 '^tests/golden/one\.ozen: only with the program: error TYP014 '
+vfresh
+sed 's/480\.\.900 s/3360..8100 s/' "$g/one.on" > "$g/one.von"
+printf 'warning EST001 unevenAddition one.ozen:7:3-7:20 args=["Leek", "Carrot"]: uneven addition\n' >> "$g/one.von"
+printf 'info SCH008 longWait one.ozen:2:8-2:11 args=["900 s"]: long wait\n' >> "$g/one.von"
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":7},"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
+vtest variant-time-only "$ok" 0 -
+vfresh
+printf '{"ir":[{"name":"a","nodes":[{"id":2,"time":{"lo":1},"until":{"food":"Egg"}}]}]}\n' > "$g/one.vjson-on"
+vtest variant-ir-differs "$one" 1 '^tests/golden/one\.ozen: the JSON IR differs'
+vfresh
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"until":{"food":"Onion"}}]}]}\n' > "$g/one.vjson-on"
+vtest variant-food-differs "$one" 1 'Onion'
+vfresh
+sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["simmer"]: duration unknown/' "$g/one.on" > "$g/one.von"
+vtest variant-asm-to-sch "$ok" 0 -
+vfresh
+sed 's/^info ASM010 .*/warning SCH012 durationUnknown one.ozen:9:1-9:5 args=["simmer"]: duration unknown/' "$g/one.on" > "$g/one.von"
+vtest variant-sch-elsewhere "$one" 1 'only with the variant: warning SCH012 '
+vfresh
+expect variant-missing 'check-estimates-layer: not a program: '"$work"'/nothing' 2 - --variant "v=$work/nothing"
+
+# Blanked inputs: the estimates sections of the input become blanks, lines and columns kept.
+bfresh() {
+  fresh
+  {
+    printf 'ingredient Thing {\n  estimates {\n    hardness: hard @source(nope) // { a brace\n  }\n}\n'
+    printf 'recipe a { "estimates {" }\n'
+  } > "$g/one.ozen"
+}
+bfresh
+rm -f "$work/files.log"
+cp "$g/one.ozen" "$work/one.orig"
+FAKE_FILES=$work/files.log expect blank-same 'layer: 2 inputs, 0 differ, 0 skipped' 0 - --blank-input
+blank_positions() {
+  [ -f "$work/files.log" ] && diff <(awk '{ print length($0) }' "$g/one.ozen") <(awk '{ print length($0) }' "$work/files.log") >/dev/null &&
+    ! grep -qE 'hardness|estimates \{$' "$work/files.log" && [ "$(sed -n 1p "$work/files.log")" = 'ingredient Thing {' ] &&
+    [ "$(sed -n 6p "$work/files.log")" = 'recipe a { "estimates {" }' ] && [ "$(sed -n 5p "$work/files.log")" = '}' ]
+}
+cases=$((cases + 1))
+blank_positions || { echo "FAIL blank-keeps-positions"; cat "$work/files.log" 2>/dev/null | sed 's/^/  /'; failed=$((failed + 1)); }
+cases=$((cases + 1))
+cmp -s "$g/one.ozen" "$work/one.orig" || { echo "FAIL blank-input-untouched"; failed=$((failed + 1)); }
+bfresh
+printf 'error NAM023 unknownField one.ozen:3:5-3:13 args=["hardness"]: unknown field\n' >> "$g/one.on"
+expect blank-diag-differs 'layer: 2 inputs, 1 differ, 0 skipped' 1 '^tests/golden/one\.ozen: only with the program: error NAM023 ' \
+  --blank-input
+bfresh
+printf 'error SYN001 unexpectedToken one.ozen:3:20-3:21 args=["@"]: unexpected\n' >> "$g/one.on"
+expect blank-syntax-skipped 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --blank-input
+bfresh
+printf 'error NAM001 undefined one.ozen:3:28-3:32 args=["nope"]: undefined\n' >> "$g/one.on"
+expect blank-annotation-skipped 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --blank-input
+bfresh
+printf 'error SYN001 unexpectedToken one.ozen:6:3-6:4 args=["x"]: unexpected\n' >> "$g/one.on"
+expect blank-syntax-outside 'layer: 2 inputs, 1 differ, 0 skipped' 1 'only with the program: error SYN001 ' --blank-input
+rm -rf "$work/tests"
+mkdir -p "$g"
+expect blank-empty-input 'layer: 0 inputs, 0 differ, 0 skipped' 1 - --blank-input
+fresh
+expect summary-last "$ok" 0 '^schedule codes: '
+
+# The variants of a package.
+mkdir -p "$work/pkg"
+printf 'package est {\n  version: "0.1.0"\n}\n' > "$work/pkg/package.ozen"
+printf 'property nominalCutSize = {dice: 10 mm}\n' > "$work/pkg/prelude.ozen"
+{
+  printf '// header\nextend ingredient Onion {\n  estimates {\n    heating {\n      simmer {\n'
+  printf '        heatUp: 3..5 min @source(x)\n        at: 10 mm\n        soften: 4 min\n      }\n'
+  printf '      fry {\n        at: 1.5 cm\n        done: 30 s\n      }\n    }\n  }\n}\n'
+  printf 'extend ingredient Egg {\n  estimates {\n    heating { boil { done: 10..12 min } }\n  }\n}\n'
+} > "$work/pkg/ingredients.ozen"
+variants() {
+  local v=$work/vars
+  rm -rf "$v"
+  (cd "$work" && python3 -B "$checker" --make-variants "$v" --package "$work/pkg") >/dev/null 2>&1 || return 1
+  for k in empty scaled broken; do
+    cmp -s "$work/pkg/prelude.ozen" "$v/$k/prelude.ozen" && cmp -s "$work/pkg/package.ozen" "$v/$k/package.ozen" || return 1
+  done
+  ! grep -qE 'estimates|ingredient' "$v/empty/ingredients.ozen" && grep -qx '// header' "$v/empty/ingredients.ozen" &&
+    grep -qF 'heatUp: 21..45 min @source(x)' "$v/scaled/ingredients.ozen" && grep -qF 'soften: 28..36 min' "$v/scaled/ingredients.ozen" &&
+    grep -qF 'done: 210..270 s' "$v/scaled/ingredients.ozen" && grep -qF 'done: 70..108 min' "$v/scaled/ingredients.ozen" &&
+    [ "$(grep -c 'at: 2 mm' "$v/scaled/ingredients.ozen")" = 2 ] &&
+    [ "$(grep -c 'at: 0 mm' "$v/broken/ingredients.ozen")" = 1 ] &&
+    diff <(grep -v 'at: 0 mm' "$v/broken/ingredients.ozen") <(grep -v 'at: 10 mm' "$work/pkg/ingredients.ozen") >/dev/null
+}
+cases=$((cases + 1))
+variants || { echo "FAIL make-variants"; failed=$((failed + 1)); }
+mkdir -p "$work/nopkg"
+cp "$work/pkg/package.ozen" "$work/nopkg/"
+cases=$((cases + 1))
+(cd "$work" && python3 -B "$checker" --make-variants "$work/novars" --package "$work/nopkg") >/dev/null 2>&1 \
+  && { echo "FAIL make-variants-no-section"; failed=$((failed + 1)); }
 
 echo "test-check-estimates-layer: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
