@@ -318,7 +318,7 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 - **S1795** A user's section that overrides the package's is `EST007 estimatesOverride` (info) with the ingredient and the package; no `NAM006` is reported for it.
 - **S1796** Two sections of the same origin are `EST006 duplicateEstimates` (warning) with the ingredient; no `NAM004` is reported for them.
 - **S1797** `NAM006` and `NAM004` for definitions other than estimates sections keep their outputs (the goldens that report them outside estimates sections are unchanged).
-- **S1798** An `@expect` whose selector matches only diagnostics of the analysis is not `NAM018` with the estimates on and no data, whether it names a category (`EST`) or a name (`estimatedDuration`) (`estimates/expect-no-data`); with the estimates off it keeps today's output (`estimates/expect-off`).
+- **S1798** An `@expect` whose selector matches only diagnostics of the analysis is not `NAM018` with the estimates on and no data, whether it names a category (`EST`) or a name (`estimatedDuration`) (`estimates/expect-no-data`); with the estimates off it keeps today's output (`estimates/expect-off`). A selector that also matches a diagnostic of another layer, such as the category `ASM`, is still `NAM018` when unmet (`estimates/expect-mixed`).
 - **S1799** An `@expect` that names a diagnostic of the core and is unmet is still `NAM018` (the existing goldens of `NAM018` are unchanged).
 
 ### 4.7 The values of the data (E7; D288)
@@ -374,6 +374,8 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 | `estimates/extend-override`, `estimates/extend-other-field`, `estimates/extend-replace-whole` | `NAM006` → `EST007` (the `NAM023` of `extend-other-field` stay, F7) | S1795 | `DIAG` |
 | `estimates/extend-twice`, `estimates/inline-and-extend` | `NAM004` (error) → `EST006` (warning); exit 1 → 0 | S1796 | `DIAG` |
 | `estimates/expect-no-data` | new; differs (today `NAM018`) | S1798 | `DIAG` |
+| `estimates/expect-mixed` | new; with the estimates on the same as at `er-start` (`NAM018` for an unmet `@expect(ASM)`) and red at its parent; with them off differs (today no `NAM018`) | S1798 | `DIAG` |
+| `estimates/section-forms` | new; pins today (`EST004` for a value where a section is wanted and a section where a value is wanted; a project's section with `EST008` that replaces the package's leaves no data); differs from `er-start` (today the core's errors) | S1785, S1787 | `DIAG`, `JSON-IR` |
 | `estimates/expect-off` | the runs of the record, which have no estimate (`SCH012`), lose the `NAM018` of `@expect(estimatedDuration)` (no golden output changes) | S1798 | `check.record`, `check.record.json`, `debug.record` |
 | `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete` | new; differ (today no `EST`, and a 0 s estimate for `done: 0 min`) | S1800, S1801, S1802, S1803, S1804, S1805, S1827 | `DIAG`, `JSON-IR` |
 | `estimates/bad-data-no-estimate` | new; differs (today the core's errors) | S1787 | `DIAG`, `JSON-IR` |
@@ -502,10 +504,11 @@ pins=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep 'pins today' | grep -oE '`
 for c in $(git rev-list er-start..HEAD -- tests/golden); do
   for g in $(git diff --name-only "$c^" "$c" -- 'tests/golden/*.out' | sed -E 's#^tests/golden/##; s#\.out$##'); do
     grep -qxF "$g" <<< "$pins" && continue
-    plain "$c^" "$w/p" && scripts/run-golden.sh "$w/p/ozen" tests/golden --only "$g" >/dev/null 2>&1 \
-      && echo "green at the parent: $g ($c)"
+    plain "$c^" "$w/p" || { echo "build failed at the parent of $c"; continue; }
+    echo "checked: $g"
+    scripts/run-golden.sh "$w/p/ozen" tests/golden --only "$g" >/dev/null 2>&1 && echo "green at the parent: $g ($c)"
   done
-done                                            # no "green at the parent" line
+done            # at least one "checked:" line; no "green at the parent" or "build failed" line
 rm -rf "$w"
 
 # G-ER-DEFINITIONS: the definitions keep their content, only the registry list grows by the codes appended so far, in order (S1793, S1825)
@@ -626,7 +629,8 @@ echo "test-first: $commits commits, ${#changed[@]} checkers, $bad"   # test-firs
 for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009; do grep -cw "$c" reference/estimates.md; done   # each >= 1
 grep -ciE 'first leaf.*below' reference/language.md                                                     # >= 1
 grep -cE 'localOverride|duplicateDefinition' reference/estimates.md                                     # 0
-sed -n '/estimates. section/,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition'  # 0
+sed -n '/^The section .estimates./,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition'  # 0
+grep -cw EST006 reference/language.md; grep -cw EST007 reference/language.md                          # each >= 1
 for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
          estimatesValueRange incompleteModel; do
   grep -cE "^  $n: \[" renderers/lib/names.mjs
@@ -695,9 +699,9 @@ done                                            # each "goal G-ER-…: pass …"
 | S1783 | negative | `G-ER-LAYER-LOCAL` (`--blank-input`); the goldens of §4.10 | keep `NAM023` for the inside of estimates | P3-2 |
 | S1824 | not applying (annotations) | `estimates/section-annotations` | drop the annotation checks inside sections | P3-2 |
 | S1784 | normal | `estimates/section-unknown-field`, `defs/fields-unknown` | report `NAM023` | P3-2 |
-| S1785 | normal | `estimates/section-dims`, `estimates/section-hardness-value`, `defs/fields-sort` | report `TYP001` | P3-2 |
+| S1785 | normal | `estimates/section-dims`, `estimates/section-hardness-value`, `defs/fields-sort`, `estimates/section-forms` | report `TYP001` | P3-2 |
 | S1786 | normal | `estimates/section-heating-keys`, `silent/heating-keys` | report `NAM001` | P3-2 |
-| S1787 | side effect | `estimates/bad-data-no-estimate` (one recipe per code: `SCH012`, no `ASM010`) | use the data anyway | P3-2, P3-4, P3-6 |
+| S1787 | side effect | `estimates/bad-data-no-estimate` (one recipe per code: `SCH012`, no `ASM010`); `estimates/section-forms` (a project's section with `EST008` over the package's) | use the data anyway | P3-2, P3-4, P3-6 |
 | S1788 | not applying (off) | `estimates/off-bad-data` (`--estimates off` and `Options.estimates: off`) | check the sections with the estimates off | P3-2 |
 | S1789 | placement | `G-ER-PLACE`; `G-CORE-LAYERS` (no exception) | include it from `fields.def` again | P3-2 |
 | S1790 | changed output | `G-ER-FIELDS`; `G-ER-SAME` (the line of `debug.fields`) | print the six rows | P3-2 |
@@ -711,7 +715,7 @@ done                                            # each "goal G-ER-…: pass …"
 | S1795 | normal | `estimates/extend-override`, `extend-other-field`, `extend-replace-whole` | report `NAM006` | P3-4 |
 | S1796 | normal | `estimates/extend-twice`, `estimates/inline-and-extend` | report `NAM004` | P3-4 |
 | S1797 | not applying | `G-ER-SAME` (no line for the other goldens of `NAM004` and `NAM006`) | drop `NAM006` everywhere | P3-4 |
-| S1798 | normal, data dependence, selector forms | `estimates/expect-no-data` (by category and by name); `estimates/expect-off` | keep `est.on ||` | P3-5 |
+| S1798 | normal, data dependence, selector forms | `estimates/expect-no-data` (by category and by name); `estimates/expect-off`; `estimates/expect-mixed` (a category of the analysis and the check) | keep `est.on ||` | P3-5 |
 | S1799 | not applying | `G-ER-SAME` (no line for the other goldens of `NAM018`) | never report `NAM018` | P3-5 |
 | S1800 | boundary (0) | `estimates/value-zero-done` | check `at` only | P3-6 |
 | S1801 | boundary (0) | `estimates/value-zero-at` | check times only | P3-6 |
@@ -1829,3 +1833,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - P4-1: `G-ER-DOCS` passes (24 checks); `scripts/goals.sh --lint` exits 0; `G-DOCS-REFERENCE` passes with `--local` and a plain build.
 - P4-2, first CI runs (`ci.yml` push and `workflow_dispatch` on `09ee754c`, and the push runs since `1ad4a660`): three goals failed. `G-CORE-PURE`: `estimate_check.c` called `strcmp`, which the core may not link (fixed in `6f91e85f` with `ozni_strcmp`). `G-CORE-UNIT` `std_check_other_std`: the test pinned the core's `NAM023` and `TYP001` for the estimates section of its own std, which nothing checked after P3-2 (fixed in `43bb3b83`: `debug std-check` runs the analysis's checks on every std module, std as well as the estimates package; the test expects `EST003`, `EST004`, `EST009`). `G-REND-TESTS` `until-text`: with D282, `simmer([water, beaten], until: doneness >= par)` follows the water, so the sentence said the water becomes soft-cooked; the probe of F4 read the goldens and the samples but not the inputs of the renderer tests. The user's answer (2026-12-08): write the egg first in that input and name the test after the rule of D282, and record the sentence for a mixture whose first leaf below the stage is a liquid as a known limitation for a later plan (done in the commit after `43bb3b83`).
 - Known limitation: the renderer names the food of `until:` from `until.food`, so a mixture written with water before the food it cooks says that the water reaches the stage; a later plan may let the language skip such leaves.
+- Plan amended at P4-3: the coverage audit found that `G-ER-DOCS` read no line of `reference/language.md` (its range started at `estimates. section`, while the text says "The section `estimates`") and that `G-ER-GOLDEN-LOCAL` took a parent that failed to build as red; the range is corrected, the goal wants `EST006` and `EST007` in `reference/language.md`, and the golden check reports a failed build and wants at least one golden checked. It also found that S1798's "only" was not implemented (`@expect(ASM)` matched `ASM010` and was never `NAM018`) and that no golden had `EST004` for the forms value/section or a project's broken section over the package's; the goldens `estimates/expect-mixed` and `estimates/section-forms` are added to §4.10 and §5.3.

@@ -1256,11 +1256,13 @@ goal_G_ER_GOLDEN_LOCAL() {
   out=$(for c in $(git rev-list er-start..HEAD -- tests/golden); do
     for g in $(git diff --name-only "$c^" "$c" -- 'tests/golden/*.out' | sed -E 's#^tests/golden/##; s#\.out$##'); do
       grep -qxF "$g" <<< "$pins" && continue
-      scripts/build-plain.sh "$c^" "$w/p" >/dev/null && scripts/run-golden.sh "$w/p/ozen" tests/golden --only "$g" >/dev/null 2>&1 \
-        && echo "green at the parent: $g ($c)"
+      scripts/build-plain.sh "$c^" "$w/p" >/dev/null || { echo "build failed at the parent of $c"; continue; }
+      echo "checked: $g"
+      scripts/run-golden.sh "$w/p/ozen" tests/golden --only "$g" >/dev/null 2>&1 && echo "green at the parent: $g ($c)"
     done
   done)
-  want_eq "changed goldens green at the parent of their commit" "" "$out"
+  want_ge1 "changed goldens checked at the parent of their commit" "$(grep -c '^checked: ' <<< "$out")"
+  want_eq "changed goldens green or not built at the parent of their commit" "" "$(grep -v '^checked: ' <<< "$out")"
   rm -rf "$w"
 }
 goal_G_ER_DEFINITIONS() {
@@ -1422,7 +1424,9 @@ goal_G_ER_DOCS() {
   want_ge1 "the food of until: in reference/language.md" "$(grep -ciE 'first leaf.*below' reference/language.md)"
   want_eq "old names in reference/estimates.md" 0 "$(grep -cE 'localOverride|duplicateDefinition' reference/estimates.md)"
   want_eq "old names for the estimates section in reference/language.md" 0 \
-    "$(sed -n '/estimates. section/,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition')"
+    "$(sed -n '/^The section .estimates./,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition')"
+  want_ge1 "EST006 in reference/language.md" "$(grep -cw EST006 reference/language.md)"
+  want_ge1 "EST007 in reference/language.md" "$(grep -cw EST007 reference/language.md)"
   for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
            estimatesValueRange incompleteModel; do
     want_eq "argument kinds of $n" 1 "$(grep -cE "^  $n: \[" renderers/lib/names.mjs)"
