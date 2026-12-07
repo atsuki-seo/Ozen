@@ -27,4 +27,12 @@ typedef struct test_alloc {
 
 ozni_allocator test_allocator(test_alloc *t);
 
+#if defined(__SANITIZE_ADDRESS__)
+#define TEST_ASAN 1
+#elif defined(__has_feature)
+#if __has_feature(address_sanitizer)
+#define TEST_ASAN 1
+#endif
+#endif
+
 #endif

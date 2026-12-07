@@ -469,6 +469,10 @@ r=$(new_repo); mkdir -p "$r/tests/golden/a/deep"; echo 'x' > "$r/tests/golden/a/
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *deep/two.ozen*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
 env_expect oom-every-depth "$r" G-CORE-OOM "goal G-CORE-OOM: pass (3 checks)" 0 "" X=1
 
+r=$(new_repo); mkdir -p "$r/tests/golden/a"; echo 'x' > "$r/tests/golden/a/one.ozen"
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case ":$ASAN_OPTIONS:" in *:detect_stack_use_after_return=1:*verbosity=0:*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
+env_expect oom-stack-return "$r" G-CORE-OOM "goal G-CORE-OOM: pass (3 checks)" 0 "" ASAN_OPTIONS=verbosity=0
+
 no_node=$(path_without node)
 r=$(new_repo)
 env_expect need-tool-missing "$r" G-STD-PHRASES "goal G-STD-PHRASES: FAIL (1 of 1 checks)" 1 "FAIL  need: node missing" PATH="$no_node"
