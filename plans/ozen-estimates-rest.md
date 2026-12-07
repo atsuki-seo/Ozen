@@ -374,6 +374,7 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 | `estimates/extend-override`, `estimates/extend-other-field`, `estimates/extend-replace-whole` | `NAM006` → `EST007` (the `NAM023` of `extend-other-field` stay, F7) | S1795 | `DIAG` |
 | `estimates/extend-twice`, `estimates/inline-and-extend` | `NAM004` (error) → `EST006` (warning); exit 1 → 0 | S1796 | `DIAG` |
 | `estimates/expect-no-data` | new; differs (today `NAM018`) | S1798 | `DIAG` |
+| `estimates/expect-off` | the runs of the record, which have no estimate (`SCH012`), lose the `NAM018` of `@expect(estimatedDuration)` (no golden output changes) | S1798 | `check.record`, `check.record.json`, `debug.record` |
 | `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete` | new; differ (today no `EST`, and a 0 s estimate for `done: 0 min`) | S1800–S1805, S1827 | `DIAG`, `JSON-IR` |
 | `estimates/bad-data-no-estimate` | new; differs (today the core's errors) | S1787 | `DIAG`, `JSON-IR` |
 | `estimates/off-bad-data` | new; differs (today the core's errors with the estimates off) | S1788 | `DIAG` |
@@ -1667,3 +1668,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `modules/local-overrides-import` — S1797, the core drops `NAM006` and `NAM004` everywhere: `modules/local-overrides-import` and `names/duplicate-definition` failed, `estimates/extend-override` passed. Restored: pass
 - P3-4: compare: 1877 contexts, 54470 runs, 0 differ, 8774 allowed, 0 stale (on the tree of `d4b95113`). Gate: `G-ER-SAME`, `G-ER-DEFINITIONS` (`1317 inputs, 0 differ`), `G-ER-GOLDEN-LOCAL`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass; `G-ER-PLACE` reports only `estimatesValueRange` and `incompleteModel` (P3-6).
 - Plan amended at P3-5: S1798 named the selector forms of `@expect` as a code (`ASM010`) and a name, but a code is not a selector (`@expect(ASM010)` is `NAM017`); the forms are a category (`EST`) and a name (`estimatedDuration`).
+- Prediction corrected: S1798, §4.10 left out `estimates/expect-off`: the comparison of P3-5 on the working tree found `check.record`, `check.record.json` and `debug.record` different, because the runs of the record have no estimate with the estimates on, so their `@expect(estimatedDuration)` is a selector of the analysis with no data. A row for it is added.
