@@ -698,11 +698,20 @@ static ozni_index primary(parser *p) {
 
 static void removed_call(parser *p, ozni_index callee) {
   const ozni_node *n = N(p, callee);
+  if (n->kind != OZNI_N_Name || n->text == 0) {
+    return;
+  }
   ozni_str w = ozni_intern_get(p->c->names, n->text);
-  if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {
-    ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL);
-    ozni_str args[2] = {{row.word, (uint32_t)strlen(row.word)}, {row.instead, (uint32_t)strlen(row.instead)}};
+  for (ozni_removed r = 0; r < OZNI_RM_COUNT; r++) {
+    ozni_removed_row row = ozni_removed_get(r);
+    size_t len = strlen(row.word);
+    if (row.kind != OZNI_RK_CALL || len < 2 || strcmp(row.word + len - 2, "()") != 0 || w.len != len - 2 ||
+        memcmp(w.p, row.word, w.len) != 0) {
+      continue;
+    }
+    ozni_str args[2] = {{row.word, (uint32_t)len}, {row.instead, (uint32_t)strlen(row.instead)}};
     diag_at(p, OZNI_D_SYN_removedSyntax, n->span.start, n->span.end, args, 2);
+    return;
   }
 }
 

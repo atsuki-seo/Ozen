@@ -929,3 +929,6 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/removed/heating-bare.ozen | debug.entry | S1777 a bare heating is an ordinary name, undefined here
 - Changed output: tests/golden/removed/heating-bare.ozen | render | S1777 a bare heating is an ordinary name, undefined here
 - Changed output: tests/golden/removed/heating-bare.ozen | as-written: check | S1777 a bare heating is an ordinary name, undefined here
+- Mutation check: `removed/heating-bare` — S1777, keep `heating` in the built-in names: `removed/heating-bare` failed. Restored: pass
+- Mutation check: `removed/heating-bare` — S1778, report every name `heating` (made a reserved word in `lex.c`, so `let heating` is refused): `removed/heating-bare` failed. Restored: pass
+- Mutation check: `removed/heating-own-action` — S1823, skip `SYN018` (the call of `diag_at` in `removed_call` dropped): `removed/heating-own-action` and `removed/heating-forms` failed. Restored: pass

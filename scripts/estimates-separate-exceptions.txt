@@ -4,6 +4,4 @@
 core/src/defcheck.c	FIELD_HEATING,	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
 core/src/defcheck.c	bool holds = sort == FIELD_SECTION || sort == FIELD_PARTS || sort == FIELD_HEATING || sort == FIELD_ENTRIES ||	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
 core/src/defcheck.c	} else if (sort == FIELD_HEATING) {	C1	the kind of the section of the estimates stays in the check of definitions until C1 moves the checks of these fields to the analysis
-core/src/parse.c	if (n->kind == OZNI_N_Name && n->text != 0 && w.len == 7 && memcmp(w.p, "heating", 7) == 0) {	C1	the message of the removed heating() goes with the removal
-core/src/parse.c	ozni_removed_row row = ozni_removed_get(OZNI_RM_HEATING_CALL);	C1	the message of the removed heating() goes with the removal
 core/src/defcheck.c	ozni_estimate_check_heating(k, c, row->inside);	C1	the check of definitions calls the check of the section of the estimates until C1 moves the checks of these fields to the analysis
