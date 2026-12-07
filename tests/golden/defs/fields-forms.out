@@ -7,10 +7,10 @@ error TYP015 type fields-forms.ozen:14:11-14:17 args=["Names", "String"]: type
 error TYP015 type fields-forms.ozen:15:13-15:16 args=["Record", "Quantity"]: type
 error TYP015 type fields-forms.ozen:16:10-16:11 args=["Section", "Quantity"]: type
 error NAM011 unknownUnit fields-forms.ozen:18:14-18:22 args=["zz"]: unknown unit
-error TYP001 dimension fields-forms.ozen:23:17-23:20 args=["Mass", "Time"]: dimension
-error TYP001 dimension fields-forms.ozen:24:17-24:21 args=["Length", "Time"]: dimension
-error NAM001 undefined fields-forms.ozen:26:7-26:12 args=["Onion"]: undefined
-error NAM023 unknownField fields-forms.ozen:29:7-29:10 args=["ingredient.heating", "fry"]: unknown field
+warning EST004 estimatesFieldType fields-forms.ozen:23:17-23:20 args=["soften", "Time", "Mass"]: estimates field type
+warning EST004 estimatesFieldType fields-forms.ozen:24:17-24:21 args=["direct", "Time", "Length"]: estimates field type
+warning EST005 unknownEstimatesMethod fields-forms.ozen:26:7-26:12 args=["Onion"]: unknown estimates method
+warning EST003 unknownEstimatesField fields-forms.ozen:29:7-29:10 args=["ingredient.heating", "fry"]: unknown estimates field
 error TYP015 type fields-forms.ozen:33:11-33:12 args=["Section", "Quantity"]: type
 error TYP015 type fields-forms.ozen:35:16-35:17 args=["Name", "Quantity"]: type
 error TYP015 type fields-forms.ozen:36:15-36:22 args=["Names", "List"]: type
@@ -24,5 +24,6 @@ error TYP001 dimension fields-forms.ozen:52:14-52:17 args=["Mass", "Time"]: dime
 error TYP001 dimension fields-forms.ozen:53:15-53:19 args=["Length", "Time"]: dimension
 error TYP015 type fields-forms.ozen:57:15-57:16 args=["Bool", "Quantity"]: type
 error NAM023 unknownField fields-forms.ozen:62:3-62:9 args=["action", "effort"]: unknown field
-result error errors=26 warnings=0 infos=0
+estimates version=0.1.0 sources=
+result error errors=22 warnings=4 infos=0
 exit 1

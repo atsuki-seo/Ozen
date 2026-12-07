@@ -1,0 +1,17 @@
+// args: check --estimates off
+// args: check --options today
+options today {
+  estimates: off
+}
+ingredient Taro : Vegetable {
+  axes: doneness
+  estimates {
+    color: red
+    hardness: 3 g
+    heating {
+      simmr {
+        heatUp: 3 g
+      }
+    }
+  }
+}

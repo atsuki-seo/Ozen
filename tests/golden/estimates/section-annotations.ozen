@@ -1,0 +1,14 @@
+// args: check
+ingredient Taro : Vegetable {
+  axes: doneness
+  estimates {
+    hardness: soft @source(nowhere)
+    heating {
+      simmer {
+        heatUp: 3..5 min @sauce(provisional)
+        at: 10 mm @allow(nosuchThing)
+        soften: 8..12 min
+      }
+    }
+  }
+}

@@ -404,6 +404,9 @@
 {"code":"ASM009","name":"notEvaluated"},
 {"code":"ASM010","name":"estimatedDuration"},
 {"code":"EST001","name":"unevenAddition"},
-{"code":"EST002","name":"liquidOnDryVessel"}
+{"code":"EST002","name":"liquidOnDryVessel"},
+{"code":"EST003","name":"unknownEstimatesField"},
+{"code":"EST004","name":"estimatesFieldType"},
+{"code":"EST005","name":"unknownEstimatesMethod"}
 ]}
 exit 0

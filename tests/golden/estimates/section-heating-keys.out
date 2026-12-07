@@ -1,10 +1,8 @@
-error NAM001 undefined section-heating-keys.ozen:7:7-7:12 args=["simmr"]: undefined
-error NAM023 unknownField section-heating-keys.ozen:12:9-12:17 args=["ingredient.heating", "wellDone"]: unknown field
-error NAM023 unknownField section-heating-keys.ozen:13:9-13:14 args=["ingredient.heating", "sofen"]: unknown field
-result error errors=3 warnings=0 infos=0
-exit 1
-error NAM001 undefined section-heating-keys.ozen:7:7-7:12 args=["simmr"]: undefined
-error NAM023 unknownField section-heating-keys.ozen:12:9-12:17 args=["ingredient.heating", "wellDone"]: unknown field
-error NAM023 unknownField section-heating-keys.ozen:13:9-13:14 args=["ingredient.heating", "sofen"]: unknown field
-result error errors=3 warnings=0 infos=0
-exit 1
+warning EST005 unknownEstimatesMethod section-heating-keys.ozen:7:7-7:12 args=["simmr"]: unknown estimates method
+warning EST003 unknownEstimatesField section-heating-keys.ozen:12:9-12:17 args=["ingredient.heating", "wellDone"]: unknown estimates field
+warning EST003 unknownEstimatesField section-heating-keys.ozen:13:9-13:14 args=["ingredient.heating", "sofen"]: unknown estimates field
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=3 infos=0
+exit 0
+result ok errors=0 warnings=0 infos=0
+exit 0

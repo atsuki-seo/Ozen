@@ -1,0 +1,70 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    color: red
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    hardness: crunchy
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+ingredient Lotus : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmr {
+        done: 5 min
+      }
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+ingredient Burdock : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2..4 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+recipe unknownField {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe fieldType {
+  ingredients { yam: 300 g }
+  let soft = yam |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe unknownMethod {
+  ingredients { lotus: 300 g }
+  let soft = lotus |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe goodData {
+  ingredients { burdock: 300 g }
+  let soft = burdock |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

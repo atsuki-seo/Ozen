@@ -1,3 +1,4 @@
-error TYP013 axisValue section-hardness-value.ozen:5:15-5:22 args=["Hardness", "crunchy"]: axis value
-result error errors=1 warnings=0 infos=0
-exit 1
+warning EST004 estimatesFieldType section-hardness-value.ozen:5:15-5:22 args=["hardness", "Hardness", "crunchy"]: estimates field type
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=1 infos=0
+exit 0

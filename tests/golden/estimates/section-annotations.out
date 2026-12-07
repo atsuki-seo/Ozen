@@ -1,0 +1,5 @@
+error NAM001 undefined section-annotations.ozen:5:28-5:35 args=["nowhere"]: undefined
+error NAM022 unknownAnnotation section-annotations.ozen:8:26-8:45 args=["sauce"]: unknown annotation
+error NAM017 unknownDiagnostic section-annotations.ozen:9:26-9:37 args=["nosuchThing"]: unknown diagnostic
+result error errors=3 warnings=0 infos=0
+exit 1
