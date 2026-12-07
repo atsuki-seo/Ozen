@@ -1,2 +1,21 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
+G-ER-ALL plans/ozen-estimates-rest.md
+G-ER-C1-END plans/ozen-estimates-rest.md
+G-ER-CI plans/ozen-estimates-rest.md
+G-ER-COVERAGE plans/ozen-estimates-rest.md
+G-ER-DECISIONS plans/ozen-estimates-rest.md
+G-ER-DEFINITIONS plans/ozen-estimates-rest.md
+G-ER-DOCS plans/ozen-estimates-rest.md
+G-ER-FIELDS plans/ozen-estimates-rest.md
+G-ER-GOLDEN-LOCAL plans/ozen-estimates-rest.md
+G-ER-GOLDEN-ONLY plans/ozen-estimates-rest.md
+G-ER-LAYER-LOCAL plans/ozen-estimates-rest.md
+G-ER-NEW-GOLDENS plans/ozen-estimates-rest.md
+G-ER-PLACE plans/ozen-estimates-rest.md
+G-ER-REASONS plans/ozen-estimates-rest.md
+G-ER-RECORDS plans/ozen-estimates-rest.md
+G-ER-SAME plans/ozen-estimates-rest.md
+G-ER-STD-CHECK plans/ozen-estimates-rest.md
+G-ER-SURFACE plans/ozen-estimates-rest.md
+G-ER-TEST-FIRST plans/ozen-estimates-rest.md

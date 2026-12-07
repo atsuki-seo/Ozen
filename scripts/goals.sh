@@ -1114,6 +1114,318 @@ goal_G_BUNDLE_STABLE() {
     "$(scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name 2>&1 | tail -n 1)"
 }
 
+goal_G_ER_DECISIONS() {
+  local ER=plans/ozen-estimates-rest.md
+  want_eq "decided" 16 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $ER)"
+  want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $ER)"
+  want_eq "decision lines" 16 "$(grep -c '^- \*\*Decision:\*\*' $ER)"
+}
+goal_G_ER_COVERAGE() {
+  local ER=plans/ozen-estimates-rest.md s out
+  want_eq "S items and coverage rows differ" "" \
+    "$(diff <(sed -n '/^## 4\./,/^## 5\./p' $ER | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
+            <(sed -n '/^### 5\.3/,/^## 6\./p' $ER | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u))"
+  want_eq "hand-over items without a reason" 0 \
+    "$(sed -n '/^## 8\./,/^## 9\./p' $ER | grep '^- ' | grep -vc 'Reason a command cannot decide:')"
+  out=$(sed -n '/^### 5\.3/,/^## 6\./p' $ER | grep '^| S' | while IFS='|' read -r _ s _ test _; do
+    t=$(grep -oE 'test-[a-z-]+\.sh' <<< "$test" | head -n 1); [ -n "$t" ] || continue
+    for c in $(grep -oE '`[a-z0-9-]+`' <<< "${test#*$t}" | tr -d '`'); do grep -qF -- "$c" "scripts/$t" || echo "$s: $t has no case $c"; done
+  done)
+  want_eq "cases named in 5.3 and missing" "" "$out"
+  out=$(for s in $(sed -n '/^### 5\.3/,/^## 6\./p' $ER | grep '^| S' | grep -v '| — |' | grep -oE '^\| S[0-9]+' | tr -d '| '); do
+    grep -q "^- Mutation check: .*— $s[,;]" $ER || echo "$s: no mutation record"
+  done)
+  want_eq "rows without a mutation record" "" "$out"
+}
+goal_G_ER_RECORDS() {
+  local ER=plans/ozen-estimates-rest.md f out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  out=$(for f in scripts/layer-exceptions.txt scripts/estimates-separate-exceptions.txt; do
+    git show "er-start:$f" | grep -P '\tC1\t' | cut -f1-3 | while IFS=$'\t' read -r a b c; do
+      grep -q "^- C1 line: .*$(printf '%s' "$b" | head -c 40 | sed 's/[][\.*^$]/\\&/g')" $ER || echo "no record: $f $a $b"
+    done
+  done)
+  want_eq "C1 lines at er-start without a record" "" "$out"
+  want_ge1 "C1 records" "$(grep -c '^- C1 line: ' $ER)"
+  want_eq "variants at er-start" red \
+    "$(sed -n 's/^- Variants at er-start: empty \([0-9]*\), scaled [0-9]*, blanked \([0-9]*\)$/\1 \2/p' $ER \
+       | awk '{ print ($1 >= 1 && $2 >= 1) ? "red" : "not red" }')"
+  want_eq "until index records" 1 "$(grep -c '^- Until index: ' $ER)"
+}
+goal_G_ER_SAME() {
+  local ER=plans/ozen-estimates-rest.md w
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  w=$(mktemp -d)
+  if scripts/build-plain.sh er-start "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null; then
+    git show "HEAD:$ER" | sed -n 's/^- Changed output: //p' > "$w/changed.txt"
+    want_re "compare" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, [0-9]+ allowed, 0 stale$' \
+      "$(python3 -B scripts/compare-outputs.py --changed "$w/changed.txt" "$w/base/ozen" "$w/new/ozen" tests/golden samples 2>&1 | tail -n 1)"
+  else
+    fail "build-plain failed"
+  fi
+  rm -rf "$w"
+}
+goal_G_ER_REASONS() {
+  local ER=plans/ozen-estimates-rest.md rows out n
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  rows=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep '^| ' | grep -v '^| Golden\|^| ---' \
+    | perl -CS -pe 's/S(\d+)–S(\d+)/join(", ", map { "S$_" } $1 .. $2)/ge')
+  n=$(git show "HEAD:$ER" | grep -c '^- Changed output: ')
+  out=$(git show "HEAD:$ER" | grep '^- Changed output: ' | sed 's/^- Changed output: //' | while IFS='|' read -r ctx path why; do
+    ctx=$(echo $ctx) s=$(echo $why | cut -d' ' -f1)
+    case $ctx in
+      '*') key='`*`' ;;
+      '<global>') key='`debug fields`' ;;
+      tests/golden/*) key=$(echo "$ctx" | cut -d' ' -f1 | sed 's#^tests/golden/##; s#\.ozen$##; s#^#`#; s#$#`#') ;;
+      *) echo "bad: $ctx"; continue ;;
+    esac
+    row=$(grep -F -- "$key" <<< "$rows" | head -n 1)
+    [ -n "$row" ] || { echo "bad: no row for $ctx"; continue; }
+    awk -F'|' '{ print $4 }' <<< "$row" | grep -qw -- "$s" || echo "bad: $s not in the row of $ctx"
+  done
+  for c in $(git rev-list er-start..HEAD); do
+    git diff "$c^" "$c" -- $ER | grep -q '^+- Changed output: ' || continue
+    [ -n "$(git diff --name-only "$c^" "$c" -- core/src cli/src)" ] || echo "bad: $c adds changed outputs without a change of the code"
+  done)
+  want_eq "lines and commits that break the rule ($n lines)" "" "$out"
+}
+goal_G_ER_GOLDEN_ONLY() {
+  local ER=plans/ozen-estimates-rest.md t allowed pins
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  t=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep '^| ')
+  allowed=$(grep -oE '`[a-z-]+/[a-z0-9-]+`' <<< "$t" | tr -d '`' | sort -u)
+  pins=$(grep 'pins today' <<< "$t" | grep -oE '`[a-z-]+/[a-z0-9-]+`' | tr -d '`' | sort -u)
+  want_ge1 "goldens of 4.10" "$(grep -c . <<< "$allowed")"
+  want_eq "goldens changed outside 4.10" "" \
+    "$(git diff --name-only er-start HEAD -- tests/golden | sed -E 's#^tests/golden/##; s#\.(ozen|out)$##' \
+       | sort -u | grep -vxF -f <(printf '%s\n' $allowed))"
+  want_eq "CLI tests changed besides lr-debug-fields" "" \
+    "$(git diff --name-only er-start HEAD -- tests/cli | grep -vxF tests/cli/lr-debug-fields.sh)"
+  want_eq "red-first exceptions not for pins today" "" \
+    "$(git diff er-start HEAD -- scripts/red-first-exceptions.txt | grep '^+[^+]' | grep -vF -f <(printf '%s\n' $pins))"
+}
+goal_G_ER_NEW_GOLDENS() {
+  local g out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  out=$(for g in until/food-first-below until/food-data-later removed/heating-bare estimates/expect-no-data \
+                 estimates/value-zero-at estimates/value-zero-done estimates/model-incomplete \
+                 estimates/bad-data-no-estimate estimates/off-bad-data estimates/section-annotations; do
+    [ -f "tests/golden/$g.ozen" ] && [ -f "tests/golden/$g.out" ] || echo "missing: $g"
+    git cat-file -e "er-start:tests/golden/$g.ozen" 2>/dev/null && echo "existed: $g"
+  done)
+  want_eq "new goldens" "" "$out"
+}
+goal_G_ER_GOLDEN_LOCAL() {
+  local ER=plans/ozen-estimates-rest.md w pins c g out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  w=$(mktemp -d)
+  if ! scripts/build-plain.sh HEAD "$w/new" >/dev/null; then fail "build-plain failed"; rm -rf "$w"; return; fi
+  want_re "goldens" '^golden: [1-9][0-9]* passed, 0 failed, 0 timed out$' \
+    "$(scripts/run-golden.sh "$w/new/ozen" tests/golden --jobs "$(nproc)" 2>&1 | tail -n 1)"
+  want_ok "tests/cli/lr-debug-fields.sh" bash tests/cli/lr-debug-fields.sh "$w/new/ozen"
+  pins=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep 'pins today' | grep -oE '`[a-z-]+/[a-z0-9-]+`' | tr -d '`')
+  out=$(for c in $(git rev-list er-start..HEAD -- tests/golden); do
+    for g in $(git diff --name-only "$c^" "$c" -- 'tests/golden/*.out' | sed -E 's#^tests/golden/##; s#\.out$##'); do
+      grep -qxF "$g" <<< "$pins" && continue
+      scripts/build-plain.sh "$c^" "$w/p" >/dev/null && scripts/run-golden.sh "$w/p/ozen" tests/golden --only "$g" >/dev/null 2>&1 \
+        && echo "green at the parent: $g ($c)"
+    done
+  done)
+  want_eq "changed goldens green at the parent of their commit" "" "$out"
+  rm -rf "$w"
+}
+goal_G_ER_DEFINITIONS() {
+  local ER=plans/ozen-estimates-rest.md w skip f g d b o n=0 bad=0
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  w=$(mktemp -d)
+  if ! { scripts/build-plain.sh er-start "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null; }; then
+    fail "build-plain failed"; rm -rf "$w"; return
+  fi
+  skip=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep '^| ' | grep -v '^| `\*`' | grep -oE '`[a-z-]+/[a-z0-9-]+`' | tr -d '`')
+  for f in $(git ls-files 'tests/golden/*.ozen'); do
+    g=${f#tests/golden/}; g=${g%.ozen}; grep -qxF "$g" <<< "$skip" && continue
+    d=$(dirname "$f") b=$(basename "$f"); n=$((n + 1))
+    for o in base new; do (cd "$d" && "$w/$o/ozen" check --format json --emit definitions "$b") > "$w/$o.json" 2>/dev/null; done
+    python3 -B -c 'import json, sys
+a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
+new = [r["code"] for r in b.get("diagnostics", [])]
+old = [r["code"] for r in a.get("diagnostics", [])]
+ok = a.get("definitions") == b.get("definitions") and new == old + ["EST00%d" % k for k in range(3, 10)]
+sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
+  done
+  want_re "definitions" '^definitions: [1-9][0-9]* inputs, 0 differ$' "definitions: $n inputs, $bad differ"
+  rm -rf "$w"
+}
+goal_G_ER_C1_END() {
+  local f
+  for f in scripts/layer-exceptions.txt scripts/estimates-separate-exceptions.txt; do
+    want_eq "C1 lines in $f" 0 "$(grep -cP '\tC1\t' "$f")"
+  done
+}
+goal_G_ER_PLACE() {
+  local ER=plans/ozen-estimates-rest.md n f x d idx out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  out=$(for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
+                 estimatesValueRange incompleteModel; do
+    f=$(git grep -l "OZNI_D_EST_$n" -- core/src); [ -n "$f" ] || echo "bad: not emitted: $n"
+    for x in $f; do case $x in core/src/estimate*) ;; *) echo "bad: outside the analysis: $n $x" ;; esac; done
+  done
+  for d in estimate_fields estimate_items; do
+    [ -n "$(git grep -l "$d\.def" -- 'core/src/estimate*')" ] || echo "bad: no analysis file includes $d.def"
+    git grep -l "$d\.def" -- core/src ':!core/src/estimate*' | sed 's/^/bad: includes '"$d"': /'
+  done
+  idx=$(sed -n 's/^- Until index: //p' $ER)
+  [ -n "$idx" ] || echo "bad: no until index recorded"
+  [ -n "$(git grep -l "$idx" er-start -- core/src ':!core/src/estimate*')" ] || echo "bad: $idx not read outside the analysis at er-start"
+  git grep -l "$idx" -- core/src ':!core/src/estimate*' | sed 's/^/bad: still read: /'
+  diff <(grep -E '^OZNI_DIAG\(EST00[3-9],' core/src/diag_codes.def) <(sed -n '/^### D285\./,/^### D286\./p' $ER \
+    | grep -oE '^\| `EST00[3-9]` \| `[a-zA-Z]+` \| [a-z]+' \
+    | sed -E 's/^\| `(EST00[3-9])` \| `([a-zA-Z]+)` \| ([a-z]+)$/OZNI_DIAG(\1, EST, \2, \U\3)/'))
+  want_eq "placement" "" "$out"
+}
+goal_G_ER_FIELDS() {
+  local w f
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  w=$(mktemp -d)
+  if ! { scripts/build-plain.sh er-start "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null; }; then
+    fail "build-plain failed"; rm -rf "$w"; return
+  fi
+  want_eq "rows of the estimates in debug fields" 0 "$("$w/new/ozen" debug fields | grep -cE '^ingredient\.(estimates|heating) ')"
+  want_eq "the estimates section of an ingredient" 1 "$("$w/new/ozen" debug fields | grep -cx 'ingredient estimates Section')"
+  want_eq "rows fewer than at er-start" 6 \
+    "$(( $("$w/base/ozen" debug fields | wc -l) - $("$w/new/ozen" debug fields | wc -l) ))"
+  want_eq "fields of the estimates in reference/language.md" 0 "$(grep -cwE 'heatUp|soften|ingredient\.heating' reference/language.md)"
+  for f in heating hardness heatUp at soften direct; do
+    want_ge1 "$f in reference/estimates.md" "$(grep -cw "\`$f\`" reference/estimates.md)"
+  done
+  rm -rf "$w"
+}
+goal_G_ER_STD_CHECK() {
+  local w
+  w=$(mktemp -d)
+  if ! { python3 -B scripts/check-estimates-layer.py --make-variants "$w/v" >/dev/null &&
+         scripts/build-plain.sh HEAD "$w/new" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/broken" HEAD "$w/broken" >/dev/null; }; then
+    fail "variants or builds failed"; rm -rf "$w"; return
+  fi
+  want_eq "bundled package" "result ok errors=0 warnings=0 infos=0" "$("$w/new/ozen" debug std-check 2>&1 | tail -n 1)"
+  want_eq "EST008 of the broken package" 1 "$("$w/broken/ozen" debug std-check 2>&1 | grep -c ' EST008 ')"
+  want_eq "broken package" "result ok errors=0 warnings=1 infos=0" "$("$w/broken/ozen" debug std-check 2>&1 | tail -n 1)"
+  rm -rf "$w"
+}
+goal_G_ER_LAYER_LOCAL() {
+  local ER=plans/ozen-estimates-rest.md w v
+  w=$(mktemp -d)
+  if ! { python3 -B scripts/check-estimates-layer.py --make-variants "$w/v" >/dev/null &&
+         scripts/build-plain.sh HEAD "$w/new" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/empty" HEAD "$w/empty" >/dev/null &&
+         scripts/build-plain.sh --estimates "$w/v/scaled" HEAD "$w/scaled" >/dev/null; }; then
+    fail "variants or builds failed"; rm -rf "$w"; return
+  fi
+  python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" tests/golden > "$w/plain.txt" 2>&1
+  want_re "plain" '^layer: [1-9][0-9]* inputs, 0 differ$' "$(tail -n 1 "$w/plain.txt")"
+  want_eq "schedule codes against 9" "" \
+    "$(diff <(sed -n 's/^schedule codes: //p' "$w/plain.txt") <(sed -n 's/^- Schedule codes: //p' $ER))"
+  want_ge1 "schedule codes recorded" "$(grep -c '^- Schedule codes: ' $ER)"
+  for v in empty scaled; do
+    want_re "variant $v" '^layer: [1-9][0-9]* inputs, 0 differ$' \
+      "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --variant "$v=$w/$v/ozen" tests/golden 2>&1 | tail -n 1)"
+  done
+  want_re "blanked inputs" '^layer: [1-9][0-9]* inputs, 0 differ, [0-9]+ skipped$' \
+    "$(python3 -B scripts/check-estimates-layer.py --ozen "$w/new/ozen" --blank-input tests/golden 2>&1 | tail -n 1)"
+  rm -rf "$w"
+}
+goal_G_ER_SURFACE() {
+  local p out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  out=$(for p in stdlib schemas bindings samples core/include VERSION estimates/package.ozen estimates/prelude.ozen \
+                 estimates/ingredients.ozen; do
+    [ -n "$(git ls-tree -r --name-only er-start -- "$p" | head -n 1)" ] || echo "no tracked file: $p"
+    git diff --quiet er-start HEAD -- "$p" || echo "changed: $p"
+  done)
+  want_eq "paths outside the scope" "" "$out"
+}
+goal_G_ER_TEST_FIRST() {
+  local pairs optional out
+  git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
+  pairs="scripts/test-compare-outputs.sh:scripts/compare-outputs.py scripts/test-compare-outputs.sh:scripts/build-plain.sh
+         scripts/test-check-estimates-layer.sh:scripts/check-estimates-layer.py
+         scripts/test-check-estimates-separate.sh:scripts/check-estimates-separate.py
+         scripts/test-check-layers.sh:scripts/check-layers.py scripts/test-check-lang-items.sh:scripts/check-lang-items.py"
+  optional="scripts/check-lang-items.py"
+  out=$(
+    body() { git show "${1}:scripts/goals.sh" 2>/dev/null | awk -v drop="$2" '$0 ~ drop {s=1} !s {print} s && /^}/ {s=0}'; }
+    bad=0 commits=0; declare -A changed last
+    for pair in $pairs; do last[${pair##*:}]=er-start; done
+    for c in $(git rev-list --reverse er-start..HEAD); do
+      commits=$((commits + 1))
+      if [[ $(git log -1 --format=%s "$c") == "Plan goals:"* ]]; then
+        diff -qB <(body "$c^" '^goal_G_ER_') <(body "$c" '^goal_G_ER_') >/dev/null \
+          || { echo "plan goals commit $c changes more of goals.sh"; bad=1; }
+        [ -z "$(git diff --name-only "$c^" "$c" -- . ':!scripts/goals.sh' ':!scripts/plan-goals.txt' ':!.rulesync' ':!plans' \
+                ':!CLAUDE.md' ':!AGENTS.md' ':!.cursor' ':!.github/copilot-instructions.md')" ] \
+          || { echo "plan goals commit $c changes other files"; bad=1; }
+        continue
+      fi
+      for pair in $pairs; do
+        t=${pair%%:*} k=${pair##*:}
+        git diff --quiet "$c^" "$c" -- "$k" && continue
+        prev=${last[$k]}; last[$k]=$c; changed[$k]=1
+        [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; bad=1; continue; }
+        w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null || { echo "cannot check out the parent of $c"; bad=1; continue; }
+        o=$(cd "$w" && bash "$t" 2>/dev/null | tail -n 1)
+        [[ $o =~ ^([A-Za-z0-9-]+:\ )?[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$o'"; bad=1; }
+        git worktree remove --force "$w"
+      done
+    done
+    for pair in $pairs; do k=${pair##*:}; [ -n "${changed[$k]:-}" ] || [ "$k" = "$optional" ] || { echo "never changed: $k"; bad=1; }; done
+    echo "test-first: $commits commits, ${#changed[@]} checkers, $bad"
+  )
+  want_re "test-first" '^test-first: [0-9]+ commits, [56] checkers, 0$' "$out"
+}
+goal_G_ER_DOCS() {
+  local c n k en ja
+  for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009; do
+    want_ge1 "$c in reference/estimates.md" "$(grep -cw "$c" reference/estimates.md)"
+  done
+  want_ge1 "the food of until: in reference/language.md" "$(grep -ciE 'first leaf.*below' reference/language.md)"
+  want_eq "old names in reference/estimates.md" 0 "$(grep -cE 'localOverride|duplicateDefinition' reference/estimates.md)"
+  want_eq "old names for the estimates section in reference/language.md" 0 \
+    "$(sed -n '/estimates. section/,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition')"
+  for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
+           estimatesValueRange incompleteModel; do
+    want_eq "argument kinds of $n" 1 "$(grep -cE "^  $n: \[" renderers/lib/names.mjs)"
+    k=$(sed -E 's/([A-Z])/-\L\1/g' <<< "$n")
+    en=$(sed -n "s/^diag-$k = //p" phrases/en.ftl); ja=$(sed -n "s/^diag-$k = //p" phrases/ja.ftl)
+    want_eq "messages of $n" 1 \
+      "$([ -n "$en" ] && [ "$en" != "$ja" ] && grep -qP '[\x{3040}-\x{30ff}\x{4e00}-\x{9fff}]' <<< "$ja" && echo 1 || echo 0)"
+  done
+}
+goal_G_ER_CI() {
+  need gh || return
+  local spec sha r
+  for spec in "ci.yml push" "agents.yml push" "ci.yml workflow_dispatch"; do
+    set -- $spec
+    r=
+    for sha in $(git log --format=%H -n 30 HEAD); do
+      git diff --quiet "$sha" HEAD -- . ':!plans/' || continue
+      r=$(gh run list --workflow "$1" --event "$2" --commit "$sha" --limit 1 --json conclusion --jq '.[0].conclusion // empty' 2>/dev/null)
+      [ -n "$r" ] && break
+    done
+    want_eq "$1 $2" success "${r:-none}"
+  done
+}
+goal_G_ER_ALL() {
+  local g
+  want_ok "lint" scripts/goals.sh --lint
+  want_ok "lint goals this plan changes" scripts/goals.sh --local G-CORE-LAYERS G-CORE-ESTIMATES-SEPARATE G-CORE-LANG-ITEMS \
+    G-CORE-DIAG-APPEND G-CORE-DIAG-REGISTRY G-REPO-SELFTEST-COVERAGE
+  for g in G-ER-SAME G-ER-REASONS G-ER-GOLDEN-ONLY G-ER-NEW-GOLDENS G-ER-GOLDEN-LOCAL G-ER-DEFINITIONS G-ER-C1-END \
+           G-ER-PLACE G-ER-FIELDS G-ER-STD-CHECK G-ER-LAYER-LOCAL G-ER-SURFACE G-ER-TEST-FIRST G-ER-DOCS; do
+    want_re "$g" '^goal G-ER-[A-Z0-9-]+: pass' "$(scripts/goals.sh "$g" 2>&1 | tail -n 1)"
+  done
+}
+
 not_yet() { fail "$1: script added in $2"; }
 
 rd_sec() { awk -v h="## $1" '/^```/{f=!f} !f&&$0==h{s=1;next} s&&!f&&/^## /{exit} s' README.md; }

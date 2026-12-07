@@ -845,3 +845,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - C1 line: core/src/resolve.c | "kitchen", "heating"}; | P2-2
 - Until index: types\[r->first\]
 - P0-2 facts retaken: F23–F28; amended: the table of E1 (X4, X5 and the include of `estimate.h` were not predicted; Y4 does not exist), D277 (the user's decision of 2026-12-07 on commits, pushes and tags), D290 and S1812 (the categories `SCH` and `MAC` without `SCH012`), P1-3, P2-3, P3-2.
+- P0-2 record: 943e7133
