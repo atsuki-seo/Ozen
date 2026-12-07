@@ -251,7 +251,7 @@ static void origins(ozni_project *pr) {
 void ozni_estimate_check(ozni_project *pr, bool bundled) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
-    if (bundled ? m->pkg != pr->estimates_pkg || pr->estimates_pkg == UINT32_MAX : m->is_std) {
+    if (m->is_std != bundled) {
       continue;
     }
     est_check e = {.k = {.pr = pr, .mod = mi, .file = m->file}};

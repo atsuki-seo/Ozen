@@ -84,8 +84,12 @@ static const char expected[] =
     "declaration kind\n"
     "error NAM022 unknownAnnotation std/prelude.ozen:13:27-13:34 args=[\"nosuch\"]: unknown annotation\n"
     "error NAM023 unknownField std/prelude.ozen:17:3-17:9 args=[\"ingredient\", \"colour\"]: unknown field\n"
-    "error NAM023 unknownField std/prelude.ozen:22:9-22:14 args=[\"ingredient.heating\", \"donne\"]: unknown field\n"
-    "error TYP001 dimension std/prelude.ozen:23:15-23:16 args=[\"Dimensionless\", \"Time\"]: dimension\n"
+    "warning EST009 incompleteModel std/prelude.ozen:20:7-20:13 args=[\"Potato\", \"simmer\", \"at\"]: "
+    "incomplete model\n"
+    "warning EST003 unknownEstimatesField std/prelude.ozen:22:9-22:14 args=[\"ingredient.heating\", \"donne\"]: "
+    "unknown estimates field\n"
+    "warning EST004 estimatesFieldType std/prelude.ozen:23:15-23:16 args=[\"done\", \"Time\", \"Dimensionless\"]: "
+    "estimates field type\n"
     "error NAM001 undefined std/prelude.ozen:34:5-34:9 args=[\"oven\"]: undefined\n"
     "error TYP001 dimension std/prelude.ozen:39:18-39:24 args=[\"Time\", \"Mass\"]: dimension\n"
     "error TYP032 durationMissing std/prelude.ozen:40:8-40:12 args=[\"wait\"]: duration missing\n"
@@ -101,7 +105,8 @@ static const char expected[] =
     "error TYP013 axisValue std/prelude.ozen:66:35-66:39 args=[\"Heat\", \"done\"]: axis value\n"
     "error TYP001 dimension std/prelude.ozen:66:51-66:54 args=[\"Mass\", \"Time\"]: dimension\n"
     "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
-    "result error errors=20 warnings=0 infos=0\n";
+    "estimates version= sources=\n"
+    "result error errors=18 warnings=3 infos=0\n";
 
 // A linker takes an embedded table out of the static library only to resolve a name that is still missing, so
 // defining the names of both tables here makes the core read this std and no estimates package.
