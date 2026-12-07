@@ -1207,7 +1207,7 @@ goal_G_ER_GOLDEN_ONLY() {
 goal_G_ER_NEW_GOLDENS() {
   local g out
   git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
-  out=$(for g in until/food-first-below until/food-data-later removed/heating-bare estimates/expect-no-data \
+  out=$(for g in until/food-first-below until/food-data-later removed/heating-bare removed/heating-own-action estimates/expect-no-data \
                  estimates/value-zero-at estimates/value-zero-done estimates/model-incomplete \
                  estimates/bad-data-no-estimate estimates/off-bad-data estimates/section-annotations; do
     [ -f "tests/golden/$g.ozen" ] && [ -f "tests/golden/$g.out" ] || echo "missing: $g"

@@ -288,7 +288,7 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 
 - **S1777** A bare `heating` used as a value that nothing defines is `NAM001 undefined` (`removed/heating-bare`, recipe `bare`).
 - **S1778** A user's own value named `heating` (`let heating = …`, then used) resolves as any other name, with no diagnostic (`removed/heating-bare`, recipe `ownValue`).
-- **S1823** A call of `heating` stays `SYN018` also when the user defines an action named `heating` (`removed/heating-bare`, recipe `ownAction`).
+- **S1823** A call of `heating` stays `SYN018` also when the user defines an action named `heating` (`removed/heating-own-action`, pins today: a `SYN018` stops the check of its file, so it has a golden of its own).
 - **S1779** A call of `heating` and `x |> heating` stay `SYN018 removedSyntax ["heating()", "until:"]`: `removed/heating-builtin` and `removed/heating-forms` keep their outputs.
 - **S1780** The parser takes the name and the arguments of that message from the row of `core/src/removed.def`; no file of the core except `removed.def` names `heating`, `hardness`, `Hardness` or `nominalCutSize` (`G-CORE-ESTIMATES-SEPARATE` with no C1 line).
 - **S1781** `scripts/check-estimates-separate.py` does not read `core/src/removed.def`.
@@ -366,7 +366,8 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 | `composite/effect-raise` | `until.food` `Carrot` → `Onion` (no golden output changes) | S1775 | `JSON-IR` |
 | `until/food-first-below` | new; differs | S1772 | `JSON-IR` |
 | `until/food-data-later` | new; differs | S1773 | `JSON-IR` |
-| `removed/heating-bare` | new; differs (today no diagnostic for `bare`) | S1777, S1778, S1823 | `DIAG` |
+| `removed/heating-bare` | new; differs (today no diagnostic for `bare`) | S1777, S1778 | `DIAG` |
+| `removed/heating-own-action` | new; pins today (`SYN018` for a call of the user's action `heating`) | S1823 | none |
 | `estimates/section-dims`, `estimates/section-hardness-value`, `estimates/section-heating-keys`, `estimates/section-unknown-field`, `silent/heating-keys` | core diagnostics inside estimates sections → `EST003`–`EST005`; exit 1 → 0 | S1783–S1786 | `DIAG` |
 | `defs/fields-forms`, `defs/fields-sort`, `defs/fields-unknown`, `silent/props-dim`, `silent/props-enum` | the same for their estimates sections; exit stays 1; `fields-forms` and `props-dim` also get `EST009` (F21) | S1783–S1786, S1802 | `DIAG` |
 | `estimates/extend-override`, `estimates/extend-other-field`, `estimates/extend-replace-whole` | `NAM006` → `EST007` (the `NAM023` of `extend-other-field` stay, F7) | S1795 | `DIAG` |
@@ -482,7 +483,7 @@ git diff er-start HEAD -- scripts/red-first-exceptions.txt | grep '^+[^+]' \
   | grep -vF -f <(printf '%s\n' $pins)                                     # empty
 
 # G-ER-NEW-GOLDENS: the new goldens of §4.10 exist and did not exist at er-start
-for g in until/food-first-below until/food-data-later removed/heating-bare estimates/expect-no-data \
+for g in until/food-first-below until/food-data-later removed/heating-bare removed/heating-own-action estimates/expect-no-data \
          estimates/value-zero-at estimates/value-zero-done estimates/model-incomplete estimates/bad-data-no-estimate \
          estimates/off-bad-data estimates/section-annotations; do
   [ -f "tests/golden/$g.ozen" ] && [ -f "tests/golden/$g.out" ] || echo "missing: $g"
@@ -681,7 +682,7 @@ done                                            # each "goal G-ER-…: pass …"
 | S1776 | placement | `G-ER-PLACE` (the index read outside the analysis at `er-start`, not at `HEAD`) | read the index in the output | P2-1 |
 | S1777 | normal | `removed/heating-bare` | keep `heating` in the names | P2-2 |
 | S1778 | not applying | `removed/heating-bare` (recipe `ownValue`) | report every name `heating` | P2-2 |
-| S1823 | boundary | `removed/heating-bare` (recipe `ownAction`) | skip `SYN018` when an action `heating` exists | P2-2 |
+| S1823 | boundary | `removed/heating-own-action` | skip `SYN018` when an action `heating` exists | P2-2 |
 | S1779 | unchanged output | `removed/heating-builtin`, `removed/heating-forms`; `G-ER-SAME` | drop the row of `removed.def` | P2-3 |
 | S1780 | placement | `G-CORE-ESTIMATES-SEPARATE` (no C1 line), `G-CORE-TABLES` | write the name in `parse.c` again | P2-3 |
 | S1781 | not applying | `test-check-estimates-separate.sh` `removed-def-skipped`, `removed-def-only` | read `removed.def` | P1-3 |
@@ -757,7 +758,7 @@ Each task that changes a checker commits the self-test cases first and records i
 ### Phase 2 — The language side
 
 - **P2-1** E2 (D282): commit the new goldens `until/food-first-below` and `until/food-data-later` (red); then the choice in the check layer, the read of `until.food` in the output without the analysis's index, the C1 line Y4 if it exists, and the `- Changed output:` lines (S1771–S1776). Done when: `G-ER-SAME`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-ER-GOLDEN-LOCAL`, and the `Until index` part of `G-ER-PLACE` pass; mutations recorded.
-- **P2-2** E3 (D283): commit `removed/heating-bare` with the recipes `bare`, `ownValue` and `ownAction` (red); then `heating` leaves the built-in names, the C1 line X3 updated or removed, and the changed-output lines (S1777, S1778, S1823). Done when: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL`, `G-CORE-ESTIMATES-SEPARATE` pass; mutations recorded.
+- **P2-2** E3 (D283): commit `removed/heating-bare` with the recipes `bare` and `ownValue` (red), and `removed/heating-own-action` (with its red-first exception, "pins today"); then `heating` leaves the built-in names, the C1 line X3 updated or removed, and the changed-output lines (S1777, S1778, S1823). Done when: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL`, `G-CORE-ESTIMATES-SEPARATE` pass; mutations recorded.
 - **P2-3** E4 (D284): the parser finds a removed call by the rows of kind `CALL` of `removed.def`, comparing the callee with the row's word without its `()`, and reads the arguments from that row, so `parse.c` names neither the word nor the row's id; the C1 lines X1, X2 are removed (S1779, S1780). No output changes. Done when: the no-output-change condition holds; `G-CORE-ESTIMATES-SEPARATE` and `G-CORE-TABLES` pass.
 - **P2-4** Gate: as P1-4, and `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-ER-GOLDEN-LOCAL` pass.
 
@@ -885,3 +886,8 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/until/food-first-below.ozen | as-written: check --format json --emit ir | S1772 the food of until: is the first leaf below the target
 - Changed output: tests/golden/until/food-data-later.ozen | as-written: check --format json --emit ir | S1773 the food of until: does not depend on the data
 - Changed output: tests/golden/until/food-data-later.ozen | as-written: check --format json --emit ir --estimates off | S1773 the food of until: does not depend on the data
+- Mutation check: `until/food-first-below` — S1771, keep the first component (`apply_until` sets `until_food` to the first component): `until/food-first-below` and `until/list-time-and-until` failed. Restored: pass
+- Mutation check: `until/food-first-below` — S1772, choose the first leaf with the axis, below the target or not: `until/food-first-below` failed. Restored: pass
+- Mutation check: `until/food-data-later` — S1773, use the analysis's index again (the program of `er-start`): `until/food-data-later` and `until/food-first-below` failed (their red commit `00189532`). Restored: pass
+- Mutation check: `G-ER-PLACE` — S1776, read the index in the output (`er-start`): the index part of `G-ER-PLACE` finds `types\[r->first\]` in `core/src/ir_out.c` at `er-start` and nowhere outside the analysis at `fbd7fda0`. Restored: pass
+- Plan amended at P2-2: a `SYN018` stops the check of its whole file (the parser fails), so the recipe `ownAction` of `removed/heating-bare` would hide the `NAM001` of `bare`; S1823 moves to a golden of its own, `removed/heating-own-action`, which pins today's `SYN018` (§4.4, §4.10, §5.2 `G-ER-NEW-GOLDENS`, §5.3, P2-2).
