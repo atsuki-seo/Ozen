@@ -892,3 +892,40 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `G-ER-PLACE` — S1776, read the index in the output (`er-start`): the index part of `G-ER-PLACE` finds `types\[r->first\]` in `core/src/ir_out.c` at `er-start` and nowhere outside the analysis at `fbd7fda0`. Restored: pass
 - Plan amended at P2-2: a `SYN018` stops the check of its whole file (the parser fails), so the recipe `ownAction` of `removed/heating-bare` would hide the `NAM001` of `bare`; S1823 moves to a golden of its own, `removed/heating-own-action`, which pins today's `SYN018` (§4.4, §4.10, §5.2 `G-ER-NEW-GOLDENS`, §5.3, P2-2).
 - Prediction corrected: S1777, the path set `DIAG` kept `build` and `build.sarif` for an input with several recipes and no entry: the comparison of P2-2 on the working tree found both stale for `removed/heating-bare` (two recipes), because `build` stops on "no entry" before it checks, as for an input with no recipe (F19). The set now leaves them out for such an input.
+- Changed output: tests/golden/removed/heating-bare.ozen | check | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.json | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.sarif | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-ir | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-schedule | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-steps | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-signatures | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-definitions | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-types | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-record | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.emit-all | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.mask-bindings | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.mask-bindings-types | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.mask-golden-json | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.text.emit-schedule | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.text.emit-steps | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.estimates-on | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.estimates-off | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.json.estimates-off | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.record | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.record.json | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.strict | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.strict.json | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | check.fixes | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.steps | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.requires | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.ir | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.schedule | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.schedule.json | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.schedule.estimates-on | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.schedule.estimates-off | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.ir.estimates-off | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.record | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.definitions | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | debug.entry | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | render | S1777 a bare heating is an ordinary name, undefined here
+- Changed output: tests/golden/removed/heating-bare.ozen | as-written: check | S1777 a bare heating is an ordinary name, undefined here
