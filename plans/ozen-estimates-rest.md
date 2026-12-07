@@ -1697,3 +1697,6 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/estimates/expect-off.ozen | check.record | S1798 the record runs have no estimate, so the @expect of a selector of the analysis is not NAM018
 - Changed output: tests/golden/estimates/expect-off.ozen | check.record.json | S1798 the record runs have no estimate, so the @expect of a selector of the analysis is not NAM018
 - Changed output: tests/golden/estimates/expect-off.ozen | debug.record | S1798 the record runs have no estimate, so the @expect of a selector of the analysis is not NAM018
+- Mutation check: `estimates/expect-no-data` — S1798, keep `pr->c->est.on ||` in `levels.c` (the program of its red commit `875fd6a9`): `estimates/expect-no-data` failed (`NAM018` for `@expect(EST)` and `@expect(estimatedDuration)`). Restored: pass
+- Mutation check: `diag/expect-unfulfilled` — S1799, never report `NAM018`: `diag/expect-unfulfilled` failed. Restored: pass
+- P3-5: compare: 1878 contexts, 54513 runs, 0 differ, 8808 allowed, 0 stale (on the tree of `7105cdec`). Gate: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY` pass.
