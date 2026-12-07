@@ -474,6 +474,10 @@ expect blank-annotation-skipped 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --bla
 bfresh
 printf 'error SYN001 unexpectedToken one.ozen:6:3-6:4 args=["x"]: unexpected\n' >> "$g/one.on"
 expect blank-syntax-outside 'layer: 2 inputs, 1 differ, 0 skipped' 1 'only with the program: error SYN001 ' --blank-input
+bfresh
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"until":{"food":"Egg"}}]}]}\n' > "$g/one.json-on"
+printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"until":{"food":"Onion"}}]}]}\n' > "$g/one.bjson-on"
+expect blank-ir-differs 'layer: 2 inputs, 1 differ, 0 skipped' 1 'Onion' --blank-input
 fresh
 printf 'package estimates { version: "1" }\ningredient T {\n  estimates {\n    hardness: hard\n  }\n}\n' > "$g/one.ozen"
 cp "$g/one.on" "$g/one.bon"
