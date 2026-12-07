@@ -455,7 +455,7 @@ rm -rf "$w"
 # (S1766, S1767)
 rows=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep '^| ' | grep -v '^| Golden\|^| ---')
 git show "HEAD:$ER" | grep '^- Changed output: ' | sed 's/^- Changed output: //' | while IFS='|' read -r ctx path why; do
-  ctx=$(echo $ctx) s=$(echo $why | cut -d' ' -f1)
+  ctx=$(sed 's/^ *//; s/ *$//' <<< "$ctx"); read -r s _ <<< "$why"
   case $ctx in
     '*') key='`*`' ;;
     '<global>') key='`debug fields`' ;;
@@ -505,7 +505,7 @@ for c in $(git rev-list er-start..HEAD -- tests/golden); do
 done                                            # no "green at the parent" line
 rm -rf "$w"
 
-# G-ER-DEFINITIONS: the definitions keep their content, only the registry list grows (S1793, S1825)
+# G-ER-DEFINITIONS: the definitions keep their content, only the registry list grows by the codes appended so far, in order (S1793, S1825)
 w=$(mktemp -d); plain er-start "$w/base" && plain HEAD "$w/new"
 skip=$(sed -n '/^### 4\.10/,/^### 4\.11/p' $ER | grep '^| ' | grep -v '^| `\*`' | grep -oE '`[a-z-]+/[a-z0-9-]+`' | tr -d '`')
 n=0 bad=0
@@ -517,7 +517,8 @@ for f in $(git ls-files 'tests/golden/*.ozen'); do
 a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
 new = [r["code"] for r in b.get("diagnostics", [])]
 old = [r["code"] for r in a.get("diagnostics", [])]
-ok = a.get("definitions") == b.get("definitions") and new == old + ["EST00%d" % k for k in range(3, 10)]
+k = len(new) - len(old)
+ok = a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)]
 sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
 done
 echo "definitions: $n inputs, $bad differ"      # definitions: N inputs, 0 differ (N >= 1)
@@ -765,9 +766,9 @@ Each task that changes a checker commits the self-test cases first and records i
 ### Phase 3 — The analysis side
 
 - **P3-1** Preparation: record in §9 the line `- Paths of DIAG: …` and `- Paths of JSON-IR: …`, the paths of `CONTEXT_PATHS` whose writers print the diagnostics, the exit status or the JSON IR, from `git grep` of the output-layer files and of `cli/src/main.c` (D280). Done when: `grep -c '^- Paths of \(DIAG\|JSON-IR\): ' plans/ozen-estimates-rest.md` gives 2.
-- **P3-2** E5 (D285, D286): commit the expected outputs of the goldens of N2 in §4.10, of `estimates/definitions-section` and `api/local-not-listed`, of `tests/cli/lr-debug-fields.sh`, and the new goldens `estimates/section-annotations` (with its red-first exception, "pins today"), `estimates/off-bad-data` and `estimates/bad-data-no-estimate` (the recipes of `EST003`–`EST005`) (red); then `core/src/estimate_check.c`, `EST003`–`EST005` appended with their messages, names and reference entry, the core's checks of the fields of estimates sections removed, `fields.def` no longer including `estimate_fields.def`, the check of the heating section moved, the C1 lines X5, Y1 and Y3 removed, `reference/language.md` and `reference/estimates.md` for the fields, and the changed-output lines, with the `*` lines of `DEFS` (S1783–S1791, S1793, S1794, S1816, S1824–S1826). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-FIELDS`, `G-ER-PLACE`, `G-ER-GOLDEN-LOCAL`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass; mutations recorded.
-- **P3-3** E8: `lang_items.def` no longer includes `estimate_items.def`; the analysis reads its own table; the C1 line Y2 removed (S1792). No output changes. Done when: the no-output-change condition holds; `G-CORE-LANG-ITEMS`, `G-CORE-LAYERS`, `G-ER-PLACE` pass.
-- **P3-4** E6, sections (D287): commit the expected outputs of the five goldens of N1 in §4.10 and the recipe of `EST006` in `estimates/bad-data-no-estimate` (red); then `EST006`, `EST007` appended and emitted by the analysis, `add_section` without `NAM004`/`NAM006` for estimates sections, the ingredient of a duplicate without data, and the changed-output lines (S1787, S1795–S1797). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-PLACE`, `G-ER-GOLDEN-LOCAL` pass; mutations recorded.
+- **P3-2** E5 (D285, D286): commit the expected outputs of the goldens of N2 in §4.10, of `estimates/definitions-section` and `api/local-not-listed`, of `tests/cli/lr-debug-fields.sh`, and the new goldens `estimates/section-annotations` (with its red-first exception, "pins today"), `estimates/off-bad-data` and `estimates/bad-data-no-estimate` (the recipes of `EST003`–`EST005`) (red); then `core/src/estimate_check.c`, `EST003`–`EST005` appended with their messages, names and reference entry, the core's checks of the fields of estimates sections removed, `fields.def` no longer including `estimate_fields.def`, the check of the heating section moved, the C1 lines X5, Y1 and Y3 removed, `reference/language.md` and `reference/estimates.md` for the fields, and the changed-output lines, with the `*` lines of `DEFS` (S1783–S1791, S1793, S1794, S1816, S1824–S1826). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-FIELDS`, `G-ER-GOLDEN-LOCAL`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass, and `G-ER-PLACE` reports only the codes of P3-4 and P3-6 and the names of P3-3; mutations recorded.
+- **P3-3** E8: `lang_items.def` no longer includes `estimate_items.def`; the analysis reads its own table; the C1 line Y2 removed (S1792). No output changes. Done when: the no-output-change condition holds; `G-CORE-LANG-ITEMS`, `G-CORE-LAYERS` pass, and `G-ER-PLACE` reports only the codes of P3-4 and P3-6.
+- **P3-4** E6, sections (D287): commit the expected outputs of the five goldens of N1 in §4.10 and the recipe of `EST006` in `estimates/bad-data-no-estimate` (red); then `EST006`, `EST007` appended and emitted by the analysis, `add_section` without `NAM004`/`NAM006` for estimates sections, the ingredient of a duplicate without data, and the changed-output lines (S1787, S1795–S1797). Done when: `G-ER-SAME`, `G-ER-DEFINITIONS`, `G-ER-GOLDEN-LOCAL` pass, and `G-ER-PLACE` reports only the codes of P3-6 and, if P3-3 is not done, its names; mutations recorded.
 - **P3-5** E6, `@expect` (D287): commit `estimates/expect-no-data` (red); then `levels.c` and the changed-output lines (S1798, S1799). Done when: `G-ER-SAME`, `G-ER-GOLDEN-LOCAL` pass; mutations recorded.
 - **P3-6** E7, E10 (D288, D291): commit `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete`, the recipes of `EST008` and `EST009` in `estimates/bad-data-no-estimate`, and the `EST009` of `estimates/definitions-section`, `defs/fields-forms`, `silent/props-dim` (red); then `EST008`, `EST009` appended, the checks of the values and of the model, `debug std-check` running the analysis's checks on the package, and the changed-output lines (S1800–S1806, S1827, S1828). If `debug std-check` reports an `EST` diagnostic on the bundled package, the task stops (R3). Done when: `G-ER-SAME`, `G-ER-STD-CHECK`, `G-ER-PLACE`, `G-ER-DEFINITIONS`, `G-ER-GOLDEN-LOCAL` pass; mutations recorded.
 - **P3-7** E9 goal (D289, D290): `goal_G_API_ESTIMATES_LAYER` runs the variants, `--blank-input` and the broken package with `need gcc`, and wants the schedule codes of §9 (S1813). Done when: `G-ER-LAYER-LOCAL` passes; `bash -n scripts/goals.sh` exits 0 and `grep -c 'need gcc' <(sed -n '/^goal_G_API_ESTIMATES_LAYER()/,/^}/p' scripts/goals.sh)` gives 1; the goal itself runs in P4-2.
@@ -1418,3 +1419,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.entry | S1787 an ingredient whose section has EST003-EST005 has no data in that run
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | render | S1787 an ingredient whose section has EST003-EST005 has no data in that run
 - Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | as-written: check | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Plan amended at P3-2: `G-ER-DEFINITIONS` wanted all seven codes `EST003`–`EST009` after the registry at every task, so it could not pass at P3-2 or P3-4, which append three and two of them; it now wants the codes appended so far, in order (one to seven). That all seven are appended stays with `G-ER-PLACE`, which compares the rows with the table of D285, and whose lines for the codes and names of later tasks are allowed in the "Done when" of P3-2, P3-3 and P3-4. `G-ER-REASONS` read the context of a line with an unquoted `echo`, so the context `*` of the `DEFS` lines became the names of the files of the folder; it now strips the blanks without the shell.
