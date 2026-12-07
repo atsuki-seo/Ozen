@@ -355,7 +355,7 @@ The path sets (names of `scripts/compare-outputs.py`, F3):
 
 - **`JSON-IR`**: `check.emit-ir`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `check.json.estimates-off`, the `as-written` lines of the context whose output holds the JSON IR, and `render` for a context that renders (the renderer reads the JSON IR).
 - **`DEFS`**: `check.emit-definitions`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `debug.definitions`.
-- **`DIAG`**: the paths of `CONTEXT_PATHS` that print the diagnostics or the exit status of the context, and its `as-written` lines; for an input with no recipe, not `build`, `build.sarif`, `render` and `debug.entry` (they stop on "no entry" before and after, F19). P3-1 records the set by writer (D280).
+- **`DIAG`**: the paths of `CONTEXT_PATHS` that print the diagnostics or the exit status of the context, and its `as-written` lines; for an input with no recipe, not `build`, `build.sarif`, `render` and `debug.entry` (they stop on "no entry" before and after, F19); for an input with several recipes and no entry, not `build` and `build.sarif` (they stop on "no entry" too). P3-1 records the set by writer (D280).
 
 The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" says that the baseline program gives another output, so that the row needs `- Changed output:` lines; "pins today" marks a new golden that is green at its parent):
 
@@ -891,3 +891,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `until/food-data-later` — S1773, use the analysis's index again (the program of `er-start`): `until/food-data-later` and `until/food-first-below` failed (their red commit `00189532`). Restored: pass
 - Mutation check: `G-ER-PLACE` — S1776, read the index in the output (`er-start`): the index part of `G-ER-PLACE` finds `types\[r->first\]` in `core/src/ir_out.c` at `er-start` and nowhere outside the analysis at `fbd7fda0`. Restored: pass
 - Plan amended at P2-2: a `SYN018` stops the check of its whole file (the parser fails), so the recipe `ownAction` of `removed/heating-bare` would hide the `NAM001` of `bare`; S1823 moves to a golden of its own, `removed/heating-own-action`, which pins today's `SYN018` (§4.4, §4.10, §5.2 `G-ER-NEW-GOLDENS`, §5.3, P2-2).
+- Prediction corrected: S1777, the path set `DIAG` kept `build` and `build.sarif` for an input with several recipes and no entry: the comparison of P2-2 on the working tree found both stale for `removed/heating-bare` (two recipes), because `build` stops on "no entry" before it checks, as for an input with no recipe (F19). The set now leaves them out for such an input.
