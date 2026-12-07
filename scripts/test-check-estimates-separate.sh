@@ -101,5 +101,15 @@ printf 'int heating;\n' > "$work/repo/core/src/estimate_stage.c"
 printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "")\n' > "$work/repo/core/src/estimate_fields.def"
 expect estimate-files-skipped 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
 
+fresh
+printf 'OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:")\n' > "$work/repo/core/src/removed.def"
+expect removed-def-skipped 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
+
+fresh
+printf 'OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:")\n' > "$work/repo/cli/src/removed.def"
+printf 'OZNI_REMOVED(PROPS_HARDNESS, FIELD, "x", "props.hardness", "estimates")\n' > "$work/repo/core/src/gone.def"
+expect removed-def-only 1 "separate: 4 files, 3 lines, 2 not excepted, 0 stale, 0 ambiguous, 0 malformed" \
+  "not excepted: cli/src/removed.def: "
+
 echo "test-check-estimates-separate: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

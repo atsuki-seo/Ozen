@@ -846,3 +846,16 @@ Each task that changes a checker commits the self-test cases first and records i
 - Until index: types\[r->first\]
 - P0-2 facts retaken: F23–F28; amended: the table of E1 (X4, X5 and the include of `estimate.h` were not predicted; Y4 does not exist), D277 (the user's decision of 2026-12-07 on commits, pushes and tags), D290 and S1812 (the categories `SCH` and `MAC` without `SCH012`), P1-3, P2-3, P3-2.
 - P0-2 record: 943e7133
+- P1-1: compare: 1869 contexts, 54136 runs, 0 differ, 0 allowed, 0 stale (`d76f957e`).
+- Mutation check: `test-compare-outputs.sh` `changed-any-context` — S1764, keep the rule that only contexts with `--max-` or `--fail-alloc-at` may be listed (the checker at the parent of `d76f957e`): `changed-any-context` and its status failed. Restored: pass
+- Mutation check: `test-compare-outputs.sh` `changed-star-allowed` — S1822, read `*` as a context name (no match by path alone): `changed-star-allowed` and its status failed. Restored: pass
+- Mutation check: `test-compare-outputs.sh` `estimates-dir` — S1770, ignore `--estimates`: `estimates-dir` failed. Restored: pass
+- Variants at er-start: empty 6, scaled 0, blanked 15
+- Schedule codes: MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011
+- P1-2 record: on the goldens, the baseline program (`er-start`) against the variant `empty` differs on 6 inputs (K1: `until/list-time`, `until/list-time-and-until`, the JSON IR; K4: `estimates/expect-off` `NAM018`, the `NAM006` of `estimates/extend-other-field`, `extend-override`, `extend-replace-whole`), against `scaled` on none; `--blank-input` differs on 15 (K5: the 10 inputs of F7, the 2 `NAM004`, and the 3 `NAM006` of K4) and skips none. The plain comparison with the plain build of `HEAD` gives `layer: 1247 inputs, 0 differ`. Two cases were added beyond the plan's list: a step whose `ASM010` an `@allow` hides loses its time in a variant and gets `SCH012` with no `ASM010` to match (`estimates/line-allowed`), so the comparison allows as many `SCH012` as the steps the JSON IR marks `timeUnknown` on one side only (`variant-hidden-estimate`); and `package estimates {` at the top level is a name, not a section (`estimates/package-name-reserved`, `blank-top-level`). The samples part needs pyyaml, which this machine lacks (F11); it runs in CI.
+- Mutation check: `test-check-estimates-layer.sh` `variant-time-only` — S1807, compare the EST diagnostics too: `variant-time-only`, `variant-asm-to-sch`, `variant-sch-elsewhere` failed. Restored: pass
+- Mutation check: `test-check-estimates-layer.sh` `make-variants` — S1808, leave one ingredient in `empty`: `make-variants` failed. Restored: pass
+- Mutation check: `test-check-estimates-layer.sh` `blank-keeps-positions` — S1809, blank the line ends too: `blank-keeps-positions` failed. Restored: pass
+- Mutation check: `test-check-estimates-layer.sh` `blank-syntax-skipped` — S1820, never skip: `blank-syntax-skipped`, `blank-annotation-skipped` failed. Restored: pass
+- Mutation check: `test-check-estimates-layer.sh` `blank-empty-input` — S1810, pass with 0 inputs: `blank-empty-input` failed. Restored: pass
+- Mutation check: `test-check-estimates-layer.sh` `schedule-from-layers` — S1812, keep the handwritten set: `schedule-from-layers`, `schedule-not-from-other-layers`, `schedule-empty`, `schedule-printed` failed. Restored: pass
