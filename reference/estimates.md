@@ -14,6 +14,9 @@ reports.
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient that is harder than one already heated |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
+| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below |
+| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section has a value of the wrong kind, dimension or value |
+| `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -34,7 +37,7 @@ With the estimates off:
 - a step with `until:` and no time is `SCH012 durationUnknown` (a warning), and its dish has
   no schedule;
 - every other diagnostic, the number of errors and the exit status stay the same, and the
-  package `estimates` is still loaded and checked.
+  package `estimates` is still loaded; its sections are not checked (below).
 
 ## What the output says
 
@@ -99,6 +102,13 @@ result ok errors=0 warnings=0 infos=0
   to reach it.
 - `property nominalCutSize` of the package gives the size of a cut style that a recipe writes
   without a size, such as `roughChop: 30 mm`.
+
+The estimates check these fields, and only when they are on; the language checks the syntax
+of the section and the annotations written inside it. A field that is not listed above is
+`EST003 unknownEstimatesField`, a value of the wrong kind (a time where a time is wanted, a
+value of `Hardness`) is `EST004 estimatesFieldType`, and a section of `heating` whose name is
+no action is `EST005 unknownEstimatesMethod`. An ingredient whose section has one of them has no
+data in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces

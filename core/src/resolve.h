@@ -45,6 +45,7 @@ typedef struct ozni_estimates_section {
   ozni_index mod;
   ozni_index holder;
   bool packaged;
+  bool unusable;
 } ozni_estimates_section;
 
 typedef struct ozni_project {

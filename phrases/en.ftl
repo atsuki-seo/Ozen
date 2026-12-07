@@ -353,6 +353,9 @@ diag-not-evaluated = Without a kitchen, { $arg1 } has no value, so this statemen
 diag-estimated-duration = The time of { $arg1 } is estimated as { $arg2 } by { $arg3 }
 diag-uneven-addition = { $arg2 } is added raw after { $arg1 } is heated, so they cook unevenly
 diag-liquid-on-dry-vessel = { $arg1 } holds much liquid and may spill from { $arg2 }
+diag-unknown-estimates-field = { $arg2 } is not a field of { $arg1 } in the estimates, so this ingredient has no estimates
+diag-estimates-field-type = { $arg1 } in the estimates wants { $arg2 }, not { $arg3 }, so this ingredient has no estimates
+diag-unknown-estimates-method = No action is named { $arg1 }, so this ingredient has no estimates
 
 ## Text parts
 heading-ingredients = Ingredients

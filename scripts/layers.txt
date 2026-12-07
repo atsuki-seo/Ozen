@@ -44,6 +44,7 @@ core/src/estimate_req.h	check
 core/src/stdembed.h	check
 core/src/estimate.c	analysis
 core/src/estimate.h	analysis
+core/src/estimate_check.c	analysis
 core/src/estimate_stage.c	analysis
 core/src/estimate_fields.def	analysis
 core/src/estimate_items.def	analysis

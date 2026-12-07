@@ -1,5 +1,4 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
-#include "defcheck.h"
 #include "estimate.h"
 #include "sema_int.h"
 
@@ -108,25 +107,4 @@ void ozni_sema_estimate_stage(sema *s) {
   }
   s->mod = mod;
   s->file = file;
-}
-
-void ozni_estimate_check_heating(checker *k, ozni_index at, const char *owner) {
-  decl_ref levels;
-  bool known = ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, LANG(doneness)), &levels) &&
-               ozni_project_node(k->pr, levels.file, levels.node)->kind == OZNI_N_Axis;
-  for (ozni_index c = ozni_project_node(k->pr, k->file, at)->first; c != 0;
-       c = ozni_project_node(k->pr, k->file, c)->next) {
-    const ozni_node *n = ozni_project_node(k->pr, k->file, c);
-    ozni_str name = ozni_intern_get(k->pr->c->names, n->text);
-    decl_ref named;
-    if (n->kind != OZNI_N_Section) {
-      ozni_defcheck_unknown_field(k, owner, n, name);
-      continue;
-    }
-    if (!ozni_defcheck_find_decl(k, k->mod, n->text, &named) ||
-        ozni_project_node(k->pr, named.file, named.node)->kind != OZNI_N_Action) {
-      ozni_resolve_undefined(&k->r, n->text, n->span.start, n->span.start + name.len);
-    }
-    ozni_defcheck_members(k, c, owner, known ? &levels : nullptr);
-  }
 }

@@ -17,7 +17,4 @@ ask	core/src/sema.c	ozni_sema_wrap_entry	C2	Q26: the check builds the IR or writ
 ask	core/src/sema.c	eval_assemble	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	eval_buy	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	eval_choose	C2	Q26: the check builds the IR or writes text only when an output asks
-dir	core/src/fields.def	estimate_fields.def	C1	the check of definitions reads the fields of the estimates until C1 moves the checks of these fields to the analysis
 dir	core/src/lang_items.def	estimate_items.def	C1	the check layer still reads the names of the estimates until C1 moves what reads them
-dir	core/src/defcheck.c	estimate.h	C1	the check of definitions calls the check of the section of the estimates until C1 moves the checks of these fields to the analysis
-dir	core/src/defcheck.c	ozni_estimate_check_heating	C1	the check of definitions calls the check of the section of the estimates until C1 moves the checks of these fields to the analysis

@@ -637,13 +637,6 @@ ingredient Taro : Vegetable, Peelable {
   }
   estimates {
     hardness: hard
-    heating {
-      simmer {
-        heatUp: 3..5 min
-        at: 10 mm
-        soften: 8..12 min
-      }
-    }
   }
   parts {
     flesh {
@@ -671,7 +664,7 @@ recipe nimono(servings: 2) {
     taro: Taro 3 pcs per serving
   }
   let (flesh, skinPart) = taro |> wash |> skin
-  let cooked = flesh |> cut(roughChop, 30 mm) |> simmer(until: doneness >= done)
+  let cooked = flesh |> cut(roughChop, 30 mm) |> simmer(40 min, until: doneness >= done)
 }
 ```
 
@@ -682,14 +675,9 @@ ir nimono
   %2 = op wash %1 : Taro -> Taro<prep has washed> 6 pcs [hands, Washing; 60..180 s]
   %3 = op skin %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op simmer %4 heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2100..3420 s]
-info ASM010 estimatedDuration taro.ozen:43:16-43:81 args=["simmer", "2100..3420 s", "heating"]: estimated duration
-estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=0 infos=1
+  %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
+result ok errors=0 warnings=0 infos=0
 ```
-
-The simmer has no time, so `until:` estimates it from `heating`: the 30 mm pieces are three
-times as thick as `at`, so heating up takes 3² times `heatUp`, and then `soften`.
 
 The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
 traits and kinds for a `kind`, traits and vessels for a `vessel`.
@@ -711,13 +699,11 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
 `safeDoneness` (the `doneness` it must reach to be safe) and `refuse` (the share thrown away).
 
-The fields of `estimates`: `hardness` (`soft`, `medium` or `hard`, for the order in which
-ingredients go into a pot) and `heating`. `heating` has a section for each action: `heatUp` is
-the time to heat through at the thickness `at`, and grows with the square of the thickness;
-`soften` is added whatever the size; `direct` is a time that does not depend on the size; a
-value of `doneness`, such as `done: 10..14 min`, is the time to reach it. The package
-`estimates`, which comes with the compiler beside `std`, holds this data for the ingredients of
-`std`; [estimates.md](estimates.md) describes what the estimates do with it. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
+The section `estimates` holds the data of the estimates. The language checks its syntax and the
+annotations written inside it, but not its fields: the estimates check them, and
+[estimates.md](estimates.md) lists them and describes what the estimates do with them. The
+package `estimates`, which comes with the compiler beside `std`, holds this data for the
+ingredients of `std`. `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of
 another module; it may hold nothing but `estimates`, and the data of the user's own project
 replaces that of the package (`localOverride`, an info). An ingredient has at most one
 `estimates` section in the project (`duplicateDefinition`).

@@ -138,3 +138,6 @@ ASM:notEvaluated
 ASM:estimatedDuration
 EST:unevenAddition
 EST:liquidOnDryVessel
+EST:unknownEstimatesField
+EST:estimatesFieldType
+EST:unknownEstimatesMethod

@@ -8,7 +8,6 @@
 #include "sema.h"
 
 struct sema;
-struct checker;
 
 enum { OZNI_EST_SOURCES = 8 };
 
@@ -44,6 +43,6 @@ void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, co
 void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used);
 ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n);
 void ozni_sema_estimate_stage(struct sema *s);
-void ozni_estimate_check_heating(struct checker *k, ozni_index at, const char *owner);
+void ozni_estimate_check(ozni_project *pr);
 
 #endif

@@ -17,9 +17,20 @@ typedef struct decl_ref {
   ozni_index node;
 } decl_ref;
 
+typedef enum ozni_value_fault : uint8_t {
+  OZNI_FAULT_NONE,
+  OZNI_FAULT_SORT,
+  OZNI_FAULT_UNIT,
+  OZNI_FAULT_DIMENSION,
+  OZNI_FAULT_VALUE
+} ozni_value_fault;
+
 ozni_index ozni_defcheck_intern(checker *k, const char *z);
 bool ozni_defcheck_find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out);
-void ozni_defcheck_unknown_field(checker *k, const char *owner, const ozni_node *at, ozni_str name);
-void ozni_defcheck_members(checker *k, ozni_index holder, const char *owner, const decl_ref *keys);
+bool ozni_defcheck_axis_has(const checker *k, decl_ref axis, ozni_index value);
+const char *ozni_defcheck_sort_word(ozni_node_kind kind);
+ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_buf *b,
+                                        ozni_str *got);
+ozni_value_fault ozni_defcheck_one_of(checker *k, const char *type, ozni_index value, ozni_str *got);
 
 #endif

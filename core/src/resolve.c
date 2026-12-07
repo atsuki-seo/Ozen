@@ -1661,7 +1661,7 @@ static void collect_sections(ozni_project *pr) {
       }
       for (ozni_index c = node(pr, m->file, def->node)->first; c != 0; c = node(pr, m->file, c)->next) {
         if (is_estimates(pr, node(pr, m->file, c))) {
-          add_section(pr, (ozni_estimates_section){m->file, def->node, m->file, c, mi, c, packaged}, def->name);
+          add_section(pr, (ozni_estimates_section){m->file, def->node, m->file, c, mi, c, packaged, false}, def->name);
         }
       }
     }
@@ -1684,7 +1684,7 @@ static void collect_sections(ozni_project *pr) {
       }
       for (ozni_index c = n->first; c != 0; c = node(pr, m->file, c)->next) {
         if (is_estimates(pr, node(pr, m->file, c))) {
-          add_section(pr, (ozni_estimates_section){target->file, tn, m->file, c, mi, i, packaged}, n->text);
+          add_section(pr, (ozni_estimates_section){target->file, tn, m->file, c, mi, i, packaged, false}, n->text);
         }
       }
     }
@@ -1695,7 +1695,7 @@ bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index 
                             ozni_index *out_node) {
   for (ozni_index k = 0; pr->sections != nullptr && k < ozni_table_count(pr->sections); k++) {
     const ozni_estimates_section *e = ozni_table_get(pr->sections, k);
-    if (e->target_file == file && e->target_node == node) {
+    if (e->target_file == file && e->target_node == node && !e->unusable) {
       *out_file = e->file;
       *out_node = e->node;
       return true;

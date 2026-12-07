@@ -110,3 +110,4 @@ b0ea789f23060f8c565246a7676f1c95b00aa35f the control/untaken-checks, control/ski
 97df90c8754ae7286c3ceef353fd1d726f38f148 the estimates/schedule-lowered goldens go back to their content at lb-start: golden of today's behaviour, restored after 2d6942e2 replaced it
 fa03b0c41c6dc3391bf3393b71a11c0aac475b51 the estimates/schedule-lowered-wash goldens add the lowered schedule diagnostic path: golden of today's behaviour for the comparison of the layer boundaries
 70727f622677a19e2e684be5c88f680dddd409d1 the removed/heating-own-action golden pins today's SYN018 for a call of a user's action named heating, which the removal of the built-in name heating must keep (S1823)
+8dd018b92e061b0166c154e06c5f9a63f64bca29 the estimates/section-annotations golden pins today's diagnostics of the annotations inside an estimates section, which the move of the checks of its fields to the analysis must keep (S1824)

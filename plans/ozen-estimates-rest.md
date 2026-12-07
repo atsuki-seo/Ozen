@@ -938,3 +938,483 @@ Each task that changes a checker commits the self-test cases first and records i
 - Paths of JSON-IR: `check.emit-ir`, `check.emit-all`, `check.mask-bindings`, `check.mask-bindings-types`, `check.mask-golden-json`, `check.json.estimates-off`, `render` for a context that renders, and the `as-written` lines whose arguments hold `--emit ir` or a list with `ir`.
 - Prediction corrected: S1825, the path set `DEFS` lacked `render`: the comparison of P3-2 on the working tree found `render` different for every context that renders or stops on "no entry" after the check, because the output of `render` holds the definitions with the registry of the diagnostics. The set now includes `render`.
 - Prediction corrected: S1783, S1788, the path set `DIAG` left out `debug.entry` for every input with no recipe: the comparison of P3-2 on the working tree found it different for the ten goldens of N2 and for `estimates/off-bad-data`, because `debug entry` prints the errors of the core's check of the definitions instead of "no entry" when there are some, and those errors are gone after the move. The set now keeps `debug.entry` for such an input.
+- Changed output: * | check.emit-definitions | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | check.emit-all | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | check.mask-bindings | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | check.mask-bindings-types | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | check.mask-golden-json | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | debug.definitions | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: * | render | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: <global> | debug.fields | S1790 debug fields prints the rows of fields.def only, without the six rows of the estimates
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | S1825 the registry of the definitions gains EST003, EST004 and EST005
+- Changed output: tests/golden/estimates/section-dims.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-dims.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-hardness-value.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-heating-keys.ozen | as-written: check --estimates off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/section-unknown-field.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/heating-keys.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-forms.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-sort.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/defs/fields-unknown.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-dim.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.sarif | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-signatures | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.emit-all | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.mask-bindings | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.mask-bindings-types | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.mask-golden-json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.text.emit-schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.text.emit-steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.json.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.record.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.strict | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.strict.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | check.fixes | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.steps | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.requires | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.ir | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.schedule | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.schedule.json | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.schedule.estimates-on | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.schedule.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.ir.estimates-off | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.record | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.definitions | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | debug.entry | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/silent/props-enum.ozen | as-written: check | S1783 the analysis checks the fields of the estimates section instead of the core
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.sarif | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-ir | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-signatures | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-definitions | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-types | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.emit-all | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.mask-bindings | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.mask-bindings-types | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.mask-golden-json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.text.emit-schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.text.emit-steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.estimates-on | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.json.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.record.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.strict | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.strict.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | check.fixes | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.requires | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.ir | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.schedule.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.schedule.estimates-on | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.schedule.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.ir.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.definitions | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | debug.entry | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen | as-written: check --estimates off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.sarif | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-ir | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-signatures | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-definitions | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-types | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.emit-all | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.mask-bindings | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.mask-bindings-types | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.mask-golden-json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.text.emit-schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.text.emit-steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.estimates-on | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.json.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.record.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.strict | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.strict.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | check.fixes | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.steps | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.requires | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.ir | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.schedule | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.schedule.json | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.schedule.estimates-on | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.schedule.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.ir.estimates-off | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.record | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.definitions | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | debug.entry | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/off-bad-data.ozen --options today | as-written: check --options today | S1788 the sections are not checked with the estimates off, and the analysis checks them with the estimates on
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.json | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.sarif | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-ir | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-schedule | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-steps | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-signatures | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-definitions | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-types | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-record | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.emit-all | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.mask-bindings | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.mask-bindings-types | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.mask-golden-json | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.text.emit-schedule | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.text.emit-steps | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.estimates-on | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.estimates-off | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.json.estimates-off | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.record | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.record.json | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.strict | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.strict.json | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | check.fixes | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.steps | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.requires | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.ir | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.schedule | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.schedule.json | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.schedule.estimates-on | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.schedule.estimates-off | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.ir.estimates-off | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.record | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.definitions | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | debug.entry | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | render | S1787 an ingredient whose section has EST003-EST005 has no data in that run
+- Changed output: tests/golden/estimates/bad-data-no-estimate.ozen | as-written: check | S1787 an ingredient whose section has EST003-EST005 has no data in that run

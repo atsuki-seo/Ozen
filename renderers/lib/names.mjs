@@ -175,6 +175,9 @@ const ARG_KINDS = {
   estimatedDuration: ['action', 'duration', 'model'],
   unevenAddition: ['ingredient', 'ingredient'],
   liquidOnDryVessel: ['name', 'vessel'],
+  unknownEstimatesField: [],
+  estimatesFieldType: [],
+  unknownEstimatesMethod: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

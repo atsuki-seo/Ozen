@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 140 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 143 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -844,3 +844,21 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: <arg1> holds much liquid and may spill from <arg2>
+
+## EST003 `unknownEstimatesField`
+
+- Category: EST
+- Severity: warning
+- Message: <arg2> is not a field of <arg1> in the estimates, so this ingredient has no estimates
+
+## EST004 `estimatesFieldType`
+
+- Category: EST
+- Severity: warning
+- Message: <arg1> in the estimates wants <arg2>, not <arg3>, so this ingredient has no estimates
+
+## EST005 `unknownEstimatesMethod`
+
+- Category: EST
+- Severity: warning
+- Message: No action is named <arg1>, so this ingredient has no estimates
