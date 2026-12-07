@@ -17,8 +17,8 @@ test('until is written as the stage the food reaches, with the estimated time', 
   assert.match(recipe('ja', 'goldenOnion'), /^\d\. 玉ねぎがきつね色になるまで中火で炒める（約 5 分）。$/m);
 });
 
-test('the subject of until in a mixture is the ingredient that has the time', () => {
-  assert.match(recipe('ja', 'eggSoup'), /^\d\. 水、溶き卵を、卵が半熟になるまで弱火で煮る（約 1〜2 分）。$/m);
+test('the subject of until in a mixture is its first ingredient below the stage', () => {
+  assert.match(recipe('ja', 'eggSoup'), /^\d\. 溶き卵、水を、卵が半熟になるまで弱火で煮る（約 1〜2 分）。$/m);
 });
 
 test('the English sentence says until the food reaches the stage', () => {

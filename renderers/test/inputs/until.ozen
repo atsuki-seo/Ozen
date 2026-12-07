@@ -15,5 +15,5 @@ recipe eggSoup {
     water: 200 ml
   }
   let beaten = egg |> crack |> beat
-  let soup = simmer([water, beaten], until: doneness >= par)
+  let soup = simmer([beaten, water], until: doneness >= par)
 }
