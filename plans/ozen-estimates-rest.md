@@ -318,7 +318,7 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 - **S1795** A user's section that overrides the package's is `EST007 estimatesOverride` (info) with the ingredient and the package; no `NAM006` is reported for it.
 - **S1796** Two sections of the same origin are `EST006 duplicateEstimates` (warning) with the ingredient; no `NAM004` is reported for them.
 - **S1797** `NAM006` and `NAM004` for definitions other than estimates sections keep their outputs (the goldens that report them outside estimates sections are unchanged).
-- **S1798** An `@expect` whose selector matches only diagnostics of the analysis is not `NAM018` with the estimates on and no data, whether it names a code (`ASM010`) or a name (`estimatedDuration`) (`estimates/expect-no-data`); with the estimates off it keeps today's output (`estimates/expect-off`).
+- **S1798** An `@expect` whose selector matches only diagnostics of the analysis is not `NAM018` with the estimates on and no data, whether it names a category (`EST`) or a name (`estimatedDuration`) (`estimates/expect-no-data`); with the estimates off it keeps today's output (`estimates/expect-off`).
 - **S1799** An `@expect` that names a diagnostic of the core and is unmet is still `NAM018` (the existing goldens of `NAM018` are unchanged).
 
 ### 4.7 The values of the data (E7; D288)
@@ -709,7 +709,7 @@ done                                            # each "goal G-ER-…: pass …"
 | S1795 | normal | `estimates/extend-override`, `extend-other-field`, `extend-replace-whole` | report `NAM006` | P3-4 |
 | S1796 | normal | `estimates/extend-twice`, `estimates/inline-and-extend` | report `NAM004` | P3-4 |
 | S1797 | not applying | `G-ER-SAME` (no line for the other goldens of `NAM004` and `NAM006`) | drop `NAM006` everywhere | P3-4 |
-| S1798 | normal, data dependence, selector forms | `estimates/expect-no-data` (by code and by name); `estimates/expect-off` | keep `est.on ||` | P3-5 |
+| S1798 | normal, data dependence, selector forms | `estimates/expect-no-data` (by category and by name); `estimates/expect-off` | keep `est.on ||` | P3-5 |
 | S1799 | not applying | `G-ER-SAME` (no line for the other goldens of `NAM018`) | never report `NAM018` | P3-5 |
 | S1800 | boundary (0) | `estimates/value-zero-done` | check `at` only | P3-6 |
 | S1801 | boundary (0) | `estimates/value-zero-at` | check times only | P3-6 |
@@ -1666,3 +1666,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `estimates/bad-data-no-estimate` — S1787, the sections of a duplicate keep their data (`origins` does not mark them unusable): `estimates/bad-data-no-estimate` failed. Restored: pass
 - Mutation check: `modules/local-overrides-import` — S1797, the core drops `NAM006` and `NAM004` everywhere: `modules/local-overrides-import` and `names/duplicate-definition` failed, `estimates/extend-override` passed. Restored: pass
 - P3-4: compare: 1877 contexts, 54470 runs, 0 differ, 8774 allowed, 0 stale (on the tree of `d4b95113`). Gate: `G-ER-SAME`, `G-ER-DEFINITIONS` (`1317 inputs, 0 differ`), `G-ER-GOLDEN-LOCAL`, `G-ER-REASONS`, `G-ER-GOLDEN-ONLY`, `G-CORE-LAYERS`, `G-CORE-DIAG-APPEND` pass; `G-ER-PLACE` reports only `estimatesValueRange` and `incompleteModel` (P3-6).
+- Plan amended at P3-5: S1798 named the selector forms of `@expect` as a code (`ASM010`) and a name, but a code is not a selector (`@expect(ASM010)` is `NAM017`); the forms are a category (`EST`) and a name (`estimatedDuration`).
