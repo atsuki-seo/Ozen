@@ -252,6 +252,8 @@ recipe salad(servings: 2) {
 | EST005 | `unknownEstimatesMethod` | No action is named <arg1>, so this ingredient has no estimates |
 | EST006 | `duplicateEstimates` | <arg1> has more than one estimates section, so it has no estimates |
 | EST007 | `estimatesOverride` | The estimates of <arg1> here replace those of <arg2> |
+| EST008 | `estimatesValueRange` | <arg1> in the estimates is <arg2>, which is not above 0, so this ingredient has no estimates |
+| EST009 | `incompleteModel` | The estimates of <arg1> for <arg2> have no <arg3>, so this ingredient has no estimates |
 
 ## Work loop
 

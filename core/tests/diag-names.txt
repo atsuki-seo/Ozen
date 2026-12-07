@@ -143,3 +143,5 @@ EST:estimatesFieldType
 EST:unknownEstimatesMethod
 EST:duplicateEstimates
 EST:estimatesOverride
+EST:estimatesValueRange
+EST:incompleteModel

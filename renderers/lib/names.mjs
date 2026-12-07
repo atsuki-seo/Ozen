@@ -180,6 +180,8 @@ const ARG_KINDS = {
   unknownEstimatesMethod: [],
   duplicateEstimates: ['ingredient'],
   estimatesOverride: ['ingredient'],
+  estimatesValueRange: [],
+  incompleteModel: ['ingredient', 'action'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

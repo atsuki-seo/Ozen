@@ -358,6 +358,8 @@ diag-estimates-field-type = { $arg1 } in the estimates wants { $arg2 }, not { $a
 diag-unknown-estimates-method = No action is named { $arg1 }, so this ingredient has no estimates
 diag-duplicate-estimates = { $arg1 } has more than one estimates section, so it has no estimates
 diag-estimates-override = The estimates of { $arg1 } here replace those of { $arg2 }
+diag-estimates-value-range = { $arg1 } in the estimates is { $arg2 }, which is not above 0, so this ingredient has no estimates
+diag-incomplete-model = The estimates of { $arg1 } for { $arg2 } have no { $arg3 }, so this ingredient has no estimates
 
 ## Text parts
 heading-ingredients = Ingredients

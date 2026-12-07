@@ -19,6 +19,8 @@ reports.
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
+| `EST008` | `estimatesValueRange` | warning | a time or `at` of an `estimates` section whose lower end is not above 0 |
+| `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -110,8 +112,10 @@ The estimates check these fields, and only when they are on; the language checks
 of the section and the annotations written inside it. A field that is not listed above is
 `EST003 unknownEstimatesField`, a value of the wrong kind (a time where a time is wanted, a
 value of `Hardness`) is `EST004 estimatesFieldType`, and a section of `heating` whose name is
-no action is `EST005 unknownEstimatesMethod`. An ingredient whose section has one of them has no
-data in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
+no action is `EST005 unknownEstimatesMethod`. A time or `at` whose lower end is not above 0 is
+`EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
+`soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
+has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces

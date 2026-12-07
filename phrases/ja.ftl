@@ -369,6 +369,8 @@ diag-estimates-field-type = 推定のデータの { $arg1 } には { $arg3 } で
 diag-unknown-estimates-method = { $arg1 } という調理はないため、この食材の推定のデータは使いません
 diag-duplicate-estimates = { $arg1 } に推定のデータの節が複数あるため、推定のデータは使いません
 diag-estimates-override = { $arg1 } の推定のデータは、{ $arg2 } のものをここで置き換えます
+diag-estimates-value-range = 推定のデータの { $arg1 } が { $arg2 } で 0 より大きくないため、この食材の推定のデータは使いません
+diag-incomplete-model = { $arg1 } の { $arg2 } の推定のデータに { $arg3 } がないため、この食材の推定のデータは使いません
 
 ## 文章の部品
 heading-ingredients = 材料

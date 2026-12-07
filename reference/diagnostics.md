@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 145 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 147 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -874,3 +874,15 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: info
 - Message: The estimates of <arg1> here replace those of <arg2>
+
+## EST008 `estimatesValueRange`
+
+- Category: EST
+- Severity: warning
+- Message: <arg1> in the estimates is <arg2>, which is not above 0, so this ingredient has no estimates
+
+## EST009 `incompleteModel`
+
+- Category: EST
+- Severity: warning
+- Message: The estimates of <arg1> for <arg2> have no <arg3>, so this ingredient has no estimates

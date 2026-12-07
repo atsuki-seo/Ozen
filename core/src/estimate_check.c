@@ -24,6 +24,7 @@ static const est_row est_rows[] = {
 typedef struct est_check {
   checker k;
   decl_ref levels;
+  ozni_str ingredient;
   bool known;
   bool bad;
 } est_check;
@@ -75,6 +76,29 @@ static bool member(const ozni_node *n) {
          n->kind == OZNI_N_Takes || n->kind == OZNI_N_Variant || n->kind == OZNI_N_Steps;
 }
 
+static bool zero_amount(ozni_str amount) {
+  for (uint32_t i = 0; i < amount.len && amount.p[i] != '/' && !(amount.p[i] == '.' && i + 1 < amount.len &&
+                                                               amount.p[i + 1] == '.');
+       i++) {
+    if (amount.p[i] >= '1' && amount.p[i] <= '9') {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool not_positive(const est_check *e, const ozni_node *v) {
+  if (v->kind != OZNI_N_Quantity) {
+    return false;
+  }
+  for (ozni_index c = v->first; c != 0; c = own(e, c)->next) {
+    if (own(e, c)->kind == OZNI_N_QtyPart && !zero_amount(text(e, own(e, c)->text))) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static void value(est_check *e, est_sort sort, const char *type, ozni_index field) {
   ozni_str name = text(e, own(e, field)->text);
   for (ozni_index c = own(e, field)->first; c != 0; c = own(e, c)->next) {
@@ -88,12 +112,35 @@ static void value(est_check *e, est_sort sort, const char *type, ozni_index fiel
                                                        : ozni_defcheck_one_of(&e->k, type, c, &got);
     if (fault != OZNI_FAULT_NONE) {
       mistyped(e, name, type, got, v, v->span.end);
+    } else if (sort == EST_SORT_QUANTITY && not_positive(e, v)) {
+      const ozni_source *src = &e->k.pr->c->srcs[e->k.file];
+      ozni_str args[2] = {name, {src->text + v->span.start, v->span.end - v->span.start}};
+      report(e, OZNI_D_EST_estimatesValueRange, v->span.start, v->span.end, args, 2);
     }
     ozni_buf_discard(&b);
   }
 }
 
 static void fields(est_check *e, ozni_index holder, const char *owner, bool stages);
+
+static const char *const model_fields[] = {"heatUp", "at", "soften"};
+
+static void model(est_check *e, const ozni_node *method, ozni_str name) {
+  size_t missing = 3, written = 0;
+  for (size_t i = 0; i < 3; i++) {
+    bool found = false;
+    for (ozni_index c = method->first; c != 0 && !found; c = own(e, c)->next) {
+      const ozni_node *n = own(e, c);
+      found = (n->kind == OZNI_N_Field || n->kind == OZNI_N_Section) && is(text(e, n->text), model_fields[i]);
+    }
+    written += found;
+    missing = !found && missing == 3 ? i : missing;
+  }
+  if (written > 0 && written < 3) {
+    ozni_str args[3] = {e->ingredient, name, word(model_fields[missing])};
+    report(e, OZNI_D_EST_incompleteModel, method->span.start, method->span.start + name.len, args, 3);
+  }
+}
 
 static void heating(est_check *e, ozni_index at, const char *owner) {
   for (ozni_index c = own(e, at)->first; c != 0; c = own(e, c)->next) {
@@ -110,6 +157,8 @@ static void heating(est_check *e, ozni_index at, const char *owner) {
     if (!ozni_defcheck_find_decl(&e->k, e->k.mod, n->text, &named) ||
         ozni_project_node(e->k.pr, named.file, named.node)->kind != OZNI_N_Action) {
       report(e, OZNI_D_EST_unknownEstimatesMethod, n->span.start, n->span.start + name.len, &name, 1);
+    } else {
+      model(e, n, name);
     }
     fields(e, c, owner, true);
   }
@@ -198,10 +247,10 @@ static void origins(ozni_project *pr) {
   }
 }
 
-void ozni_estimate_check(ozni_project *pr) {
+void ozni_estimate_check(ozni_project *pr, bool bundled) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
-    if (m->is_std) {
+    if (bundled ? m->pkg != pr->estimates_pkg || pr->estimates_pkg == UINT32_MAX : m->is_std) {
       continue;
     }
     est_check e = {.k = {.pr = pr, .mod = mi, .file = m->file}};
@@ -210,6 +259,7 @@ void ozni_estimate_check(ozni_project *pr) {
     for (ozni_index d = own(&e, m->root)->first; d != 0 && !pr->c->oom; d = own(&e, d)->next) {
       const ozni_node *n = own(&e, d);
       if (n->kind == OZNI_N_Ingredient || (n->kind == OZNI_N_Extend && n->text2 != 0)) {
+        e.ingredient = text(&e, n->text);
         sections(&e, d);
       }
     }

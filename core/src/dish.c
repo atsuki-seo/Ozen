@@ -201,7 +201,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   ozni_sema_check_kitchens(&s);
   ozni_sema_setup_configs(&s);
   if (pr->c->est.on) {
-    ozni_estimate_check(pr);
+    ozni_estimate_check(pr, false);
   }
   ozni_sema_load_rules(&s);
   if (pr->c->ir_json != nullptr || pr->c->steps_json != nullptr) {
