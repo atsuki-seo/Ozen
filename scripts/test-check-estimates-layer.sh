@@ -11,8 +11,9 @@ trap 'rm -rf "$work"' EXIT
 # A fake ozen: it logs its arguments, then prints KEY.MODE (check), KEY.ir-MODE (debug ir), KEY.sched-MODE
 # (debug schedule) or KEY.json-MODE (check --format json --emit ir) and exits with KEY.status-MODE,
 # KEY.ir-status-MODE or KEY.sched-status-MODE (0 if missing), where KEY is the .ozen file it was given or "run",
-# and MODE is on or off. The variant program reads KEY.v... first; a run on a file with no estimates section
-# reads KEY.b... first; both fall back to the plain names. With FAKE_FILES set, it appends the file it read.
+# and MODE is on or off. The variant program reads KEY.v... first; a run on a blanked file (no line ending in
+# "estimates {") reads KEY.b... first; both fall back to the plain names. With FAKE_FILES set, a run of check
+# on a blanked file appends the file to FAKE_FILES.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env bash
 pre=
@@ -31,7 +32,7 @@ done
 [ "$1 ${2:-}" = "debug schedule" ] && kind=sched-
 [ "$json$emit" = 11 ] && kind=json-
 blank=
-[ -f "$key.ozen" ] && ! grep -q 'estimates' "$key.ozen" && blank=b
+[ -f "$key.ozen" ] && ! grep -q 'estimates {$' "$key.ozen" && blank=b
 [ -n "${FAKE_FILES:-}" ] && [ -f "$key.ozen" ] && [ "$blank$kind" = b ] && cat "$key.ozen" >> "$FAKE_FILES"
 pick() {
   local f
@@ -437,6 +438,7 @@ bfresh() {
     printf 'ingredient Thing {\n  estimates {\n    hardness: hard @source(nope) // { a brace\n  }\n}\n'
     printf 'recipe a { "estimates {" }\n'
   } > "$g/one.ozen"
+  cp "$g/one.on" "$g/one.bon"
 }
 bfresh
 rm -f "$work/files.log"
