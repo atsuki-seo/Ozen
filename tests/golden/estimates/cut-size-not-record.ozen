@@ -1,0 +1,6 @@
+// args: check
+property nominalCutSize = 30 mm
+recipe wholeValue {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)
+}

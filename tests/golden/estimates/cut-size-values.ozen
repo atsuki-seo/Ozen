@@ -1,0 +1,23 @@
+// args: check
+// args: check --estimates off
+property nominalCutSize = { roughChop: 3 g, rollCut: -5 mm, biteSize: 0..2 mm, dice: 1 mm }
+recipe massSize {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)
+}
+recipe negativeSize {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(rollCut) |> simmer(until: doneness >= done)
+}
+recipe zeroLowerEnd {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(biteSize) |> simmer(until: doneness >= done)
+}
+recipe smallSize {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(dice) |> simmer(until: doneness >= done)
+}
+recipe unlisted {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(slice) |> simmer(until: doneness >= done)
+}

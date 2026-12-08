@@ -1,0 +1,6 @@
+info NAM006 localOverride cut-size-not-record.ozen:2:1-2:32 args=["nominalCutSize", "estimates.prelude"]: local override
+warning EST010 cutSizeValue cut-size-not-record.ozen:2:27-2:32 args=["nominalCutSize", "30 mm"]: cut size value
+info ASM010 estimatedDuration cut-size-not-record.ozen:5:14-5:80 args=["simmer", "316..627 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=2
+exit 0

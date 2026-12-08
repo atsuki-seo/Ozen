@@ -1,0 +1,20 @@
+info NAM006 localOverride cut-size-values.ozen:3:1-3:92 args=["nominalCutSize", "estimates.prelude"]: local override
+warning EST010 cutSizeValue cut-size-values.ozen:3:40-3:43 args=["roughChop", "3 g"]: cut size value
+warning EST010 cutSizeValue cut-size-values.ozen:3:54-3:59 args=["rollCut", "-5 mm"]: cut size value
+warning EST010 cutSizeValue cut-size-values.ozen:3:71-3:78 args=["biteSize", "0..2 mm"]: cut size value
+info ASM010 estimatedDuration cut-size-values.ozen:6:14-6:80 args=["simmer", "316..627 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-size-values.ozen:10:14-10:78 args=["simmer", "316..627 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-size-values.ozen:14:14-14:79 args=["simmer", "316..627 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-size-values.ozen:18:14-18:75 args=["simmer", "301..603 s", "heating"]: estimated duration
+info ASM010 estimatedDuration cut-size-values.ozen:22:14-22:76 args=["simmer", "316..627 s", "heating"]: estimated duration
+estimates version=0.1.0 sources=provisional,unsourced
+result ok errors=0 warnings=3 infos=6
+exit 0
+info NAM006 localOverride cut-size-values.ozen:3:1-3:92 args=["nominalCutSize", "estimates.prelude"]: local override
+warning SCH012 durationUnknown cut-size-values.ozen:6:14-6:80 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown cut-size-values.ozen:10:14-10:78 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown cut-size-values.ozen:14:14-14:79 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown cut-size-values.ozen:18:14-18:75 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown cut-size-values.ozen:22:14-22:76 args=["simmer"]: duration unknown
+result ok errors=0 warnings=5 infos=1
+exit 0
