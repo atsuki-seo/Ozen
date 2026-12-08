@@ -13,7 +13,7 @@
 - Every completion condition is a command whose result decides pass or fail. Checks by people are not tasks; they go to the hand-over list in §8.
 - Completion conditions refer to the prerequisite goals of §5.1, to the standing goals this plan changes (§5.1), and to the `G-ER-*` goals defined in §5.2. The code block in §5.2 holds the authoritative commands of the `G-ER-*` goals.
 - The questions Q1–Q38 of the review were decided by the user before this plan was written. The ones this plan depends on are facts of §1, not decisions of §2.
-- The design decisions D277–D292 were decided on 2026-12-06: the user took every recommendation at once, with no question per decision.
+- The design decisions D277–D292 were decided on 2026-12-06: the user took every recommendation at once, with no question per decision; D293 was decided on 2026-12-08 (§9, "Plan amended at P4-4").
 - An independent audit of the first draft (19 findings, all taken; §5.3, end) rewrote §3, §4.10 and §5.2.
 - Each checkable claim in §4 has a spec item ID. The coverage table in §5.3 assigns each S item a test, a goal, or a hand-over in §8 with its reason.
 - Words used in this plan are those of plan B (§0 of `plans/ozen-layer-boundaries.md`): **layer**, **edge**, **layer exception**, **context**, **path**, **the comparison**. Contexts and paths are written as `scripts/compare-outputs.py` names them: a context is `tests/golden/DIR/NAME.ozen` followed by its arguments, `samples/…`, or `<global>` for the paths with no input; a path is a name of its tables (`check.emit-ir`, `debug.fields`) or `as-written: LINE`. Also:
@@ -157,6 +157,7 @@
 | `EST007` | `estimatesOverride` | info | ingredient, package | `NAM006` (D287) |
 | `EST008` | `estimatesValueRange` | warning | field, value | — (new, D288) |
 | `EST009` | `incompleteModel` | warning | ingredient, method, field | — (new, D288) |
+| `EST010` | `cutSizeValue` | warning | style, value | — (new, D293) |
 
   They are appended to `diag_codes.def` in this order, each in the task that first emits it. The core keeps the syntax of the section, the rule that `estimates` is a section of an ingredient, and the annotations written inside it (`@source(name)` resolved as a name, `NAM001`; an unknown annotation, `NAM022`; an unknown diagnostic in `@allow` and the like, `NAM017`), because annotations are the language's.
   - Reason: N2 and U4 (each layer checks its own input); one code per kind keeps the messages and the documents as precise as today's core diagnostics; Q31 fixes the severity; names without the four words keep `diag_codes.def` clean for `G-CORE-ESTIMATES-SEPARATE`.
@@ -213,6 +214,13 @@
 - Alternative: keep `G-ER-SAME` as a standing goal comparing with the last release. It would fail at every intended change of C2.
 
 ---
+
+### D293. The values of `nominalCutSize` (N-1) [decided]
+
+- **Decision:** the analysis checks each value of `nominalCutSize` with a new code `EST010` and uses no nominal size for a value it reports; the override itself stays allowed (S1830). (2026-12-08, the user: as recommended, after the structure review r5 found N-1)
+- **Recommendation**: `EST010 cutSizeValue` (warning) for each entry of the record of `nominalCutSize`, the package's or a project's that replaces it, whose value is not a quantity of `Length` with its lower end above 0 mm (a mass, a negative size, a zero lower end), with the cut style and the value; and for a value of `nominalCutSize` that is not a record, with `nominalCutSize` and the value. A cut with no written size whose style has such a value is estimated as a cut of a style that the record does not list (the default size of `cut`). With the estimates off there is no `EST010`.
+  - Reason: S1830 lets a project replace `nominalCutSize`, but nothing checked its values: `3 g`, `-5 mm` or `0 mm` gave only `NAM006` (info) and changed the estimates (`cut(roughChop) |> simmer(until: doneness >= done)` of an onion went from 1920..3300 s to 480..900 s). `EST004` and `EST008` say "so this ingredient has no estimates", which is not what happens to a cut size.
+- Alternative: refuse the override with an error of the analysis. Simpler, but it takes back S1830.
 
 ## 3. Facts checked (2026-12-06)
 
@@ -302,16 +310,16 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 - **S1785** A value of the wrong kind, dimension or enum value is `EST004 estimatesFieldType` (warning) with the field, the wanted and the given.
 - **S1786** A key of the heating section that names no action is `EST005 unknownEstimatesMethod` (warning) with the name.
 - **S1787** An ingredient whose section has an `EST003`–`EST006`, `EST008` or `EST009` has no data in that run: its `until:` gets `SCH012`, not `ASM010` (`estimates/bad-data-no-estimate`, one recipe per code).
-- **S1788** With `--estimates off` or `Options.estimates: off`, no `EST003`–`EST009` is reported, and an estimates section with errors gives no diagnostic at all (`estimates/off-bad-data`, two argument lines).
+- **S1788** With `--estimates off` or `Options.estimates: off`, no `EST003`–`EST010` is reported, and an estimates section with errors gives no diagnostic at all (`estimates/off-bad-data`, two argument lines).
 - **S1789** `fields.def` does not include `estimate_fields.def`; at least one analysis file includes it, and no other file does.
 - **S1790** `debug fields` prints the rows of `fields.def` only: no line starts with `ingredient.estimates ` or `ingredient.heating `, the line `ingredient estimates Section` stays, and the count of lines is six less than at `er-start`.
 - **S1791** `reference/language.md` names none of `heatUp`, `soften` and `ingredient.heating`; `reference/estimates.md` names each of the six fields; `tests/cli/lr-debug-fields.sh` passes with the plain build.
 - **S1792** `lang_items.def` does not include `estimate_items.def`; at least one analysis file includes it, and no other file does; `G-CORE-LANG-ITEMS` passes.
 - **S1830** A definition of the user named `Hardness` or `nominalCutSize` is not `NAM024 reservedName`: the core reserves the names of `lang_items.def` only, so it is a definition of the project that replaces the package's (`NAM006 localOverride`, an info), as for any other name of a package.
 - **S1793** On the definitions paths, `definitions.definitions` of every golden context is the same for the baseline program and `HEAD`, except for the goldens of §4.10.
-- **S1825** On the definitions paths, `definitions.diagnostics` gains the rows of `EST003`–`EST009` in this order after `EST002`, and loses none (the `*` lines of §4.10).
-- **S1794** `EST003`–`EST009` are emitted only in analysis files.
-- **S1826** The rows of `EST003`–`EST009` in `diag_codes.def` are, in order, those of the table of D285 (code, name, severity).
+- **S1825** On the definitions paths, `definitions.diagnostics` gains the rows of `EST003`–`EST010` in this order after `EST002`, and loses none (the `*` lines of §4.10).
+- **S1794** `EST003`–`EST010` are emitted only in analysis files.
+- **S1826** The rows of `EST003`–`EST010` in `diag_codes.def` are, in order, those of the table of D285 (code, name, severity).
 
 ### 4.6 The override, the duplicate and `@expect` (E6; D287)
 
@@ -330,8 +338,10 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 - **S1803** A method section with stage fields only, or with all three, gets no `EST009`; positive values (1 s, 1 mm) get no `EST008`.
 - **S1804** With `at: 0 mm`, the `until:` of that food gets `EST008` and `SCH012`, not `ASM010` (`estimates/value-zero-at`).
 - **S1805** With `done: 0 min`, the `until:` of that food gets `EST008` and no estimate of 0 s (`estimates/value-zero-done`).
-- **S1806** `debug std-check` reports 0 diagnostics: the bundled package has no `EST003`–`EST009`.
+- **S1806** `debug std-check` reports 0 diagnostics: the bundled package has no `EST003`–`EST010`.
 - **S1828** `debug std-check` of the program built with the `broken` package reports exactly one `EST008` and `warnings=1`.
+- **S1831** Each entry of `nominalCutSize`, the package's or a project's that replaces it, whose value is not a `Length` with its lower end above 0 mm (`3 g`, `-5 mm`, `0..2 mm`) is `EST010 cutSizeValue` (warning) with the cut style and the value; a value of `nominalCutSize` that is not a record (`30 mm`) is `EST010` with `nominalCutSize` and the value; a positive length (`1 mm`) is not; with the estimates off there is no `EST010` (`estimates/cut-size-values`, `estimates/cut-size-not-record`).
+- **S1832** A cut with no written size whose style has a value with `EST010` gets the estimate of a style that `nominalCutSize` does not list (the default size of `cut`), and a value of `nominalCutSize` that is not a record gives no nominal size to any style (`estimates/cut-size-values`, `estimates/cut-size-not-record`).
 
 ### 4.8 The estimates layer check (E9, E10; D289–D291)
 
@@ -346,9 +356,9 @@ Each checkable claim has one item ID. "The core" is every file of `core/src` out
 
 ### 4.9 Documents (E13)
 
-- **S1814** `reference/estimates.md` names `EST003`–`EST009` and says what each checks.
+- **S1814** `reference/estimates.md` names `EST003`–`EST010` and says what each checks.
 - **S1815** `reference/language.md` says that the food of `until:` is the first leaf of the input that is below the target.
-- **S1816** `phrases/en.ftl` and `phrases/ja.ftl` have a message for each of `EST003`–`EST009`, the Japanese one with Japanese characters and different from the English one; `renderers/lib/names.mjs` lists the argument kinds of each of the seven names; `core/tests/diag-names.txt` lists them; `reference/diagnostics.md` has an entry for each (`G-DOCS-REFERENCE`, `G-STD-PHRASES`, `G-REND-TESTS`).
+- **S1816** `phrases/en.ftl` and `phrases/ja.ftl` have a message for each of `EST003`–`EST010`, the Japanese one with Japanese characters and different from the English one; `renderers/lib/names.mjs` lists the argument kinds of each of the seven names; `core/tests/diag-names.txt` lists them; `reference/diagnostics.md` has an entry for each (`G-DOCS-REFERENCE`, `G-STD-PHRASES`, `G-REND-TESTS`).
 
 ### 4.10 The changed outputs
 
@@ -362,7 +372,7 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 
 | Golden or context | Change | S items | Paths that change |
 | --- | --- | --- | --- |
-| `*` (every context) | the registry list of the definitions gains `EST003`–`EST009` | S1825 | `DEFS` (`*` lines) |
+| `*` (every context) | the registry list of the definitions gains `EST003`–`EST010` | S1825 | `DEFS` (`*` lines) |
 | `estimates/definitions-section`, `api/local-not-listed` | the registry list in their expected output; `definitions-section` also gets `EST009` (`simmer` with `heatUp` only, F21) | S1825, S1802 | `DEFS`; for `definitions-section` also `DIAG` |
 | `composite/effect-raise` | `until.food` `Carrot` → `Onion` (no golden output changes) | S1775 | `JSON-IR` |
 | `until/food-first-below` | new; differs | S1772 | `JSON-IR` |
@@ -376,6 +386,7 @@ The rows (`G-ER-GOLDEN-ONLY` reads the goldens of the first column; "differs" sa
 | `estimates/expect-no-data` | new; differs (today `NAM018`) | S1798 | `DIAG` |
 | `estimates/expect-mixed` | new; with the estimates on the same as at `er-start` (`NAM018` for an unmet `@expect(ASM)`) and red at its parent; with them off differs (today no `NAM018`) | S1798 | `DIAG` |
 | `estimates/section-forms` | new; pins today (`EST004` for a value where a section is wanted and a section where a value is wanted; a project's section with `EST008` that replaces the package's leaves no data); differs from `er-start` (today the core's errors) | S1785, S1787 | `DIAG`, `JSON-IR` |
+| `estimates/cut-size-values`, `estimates/cut-size-not-record` | new; differ (at `er-start` `NAM024` for the project's `nominalCutSize`; before D293 no `EST010` and the values used) | S1830, S1831, S1832 | `DIAG`, `JSON-IR` |
 | `estimates/expect-off` | the runs of the record, which have no estimate (`SCH012`), lose the `NAM018` of `@expect(estimatedDuration)` (no golden output changes) | S1798 | `check.record`, `check.record.json`, `debug.record` |
 | `estimates/value-zero-at`, `estimates/value-zero-done`, `estimates/model-incomplete` | new; differ (today no `EST`, and a 0 s estimate for `done: 0 min`) | S1800, S1801, S1802, S1803, S1804, S1805, S1827 | `DIAG`, `JSON-IR` |
 | `estimates/bad-data-no-estimate` | new; differs (today the core's errors) | S1787 | `DIAG`, `JSON-IR` |
@@ -407,7 +418,7 @@ Every goal of `scripts/lint.txt` and `ci/goals.txt` is a prerequisite, including
 | `G-CORE-LAYERS` | lint | S1762, S1763, S1789, S1792, S1794, S1821 (rule own) |
 | `G-CORE-GOLDEN`, `G-CLI-TESTS` | CI `linux` | the goldens of §4.10 and `tests/cli/lr-debug-fields.sh` |
 | `G-DOCS-REFERENCE`, `G-STD-PHRASES`, `G-REND-TESTS` | CI `checks` | S1791, S1816 |
-| `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY` | lint | the seven codes appended (S1826) |
+| `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY` | lint | the eight codes appended (S1826, D293) |
 | `G-REPO-RED-FIRST` | CI `checks` | S1768 |
 | `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | CI `checks`, lint | the new cases of the six self-tests |
 
@@ -420,9 +431,9 @@ ER=plans/ozen-estimates-rest.md
 plain() { scripts/build-plain.sh "$@" >/dev/null; }   # plain [--estimates DIR] REV DIR
 
 # G-ER-DECISIONS: every decision of §2 is decided and recorded (P0-1)
-grep -c '^### D[0-9]*\. .*\[decided\]' $ER      # 16
+grep -c '^### D[0-9]*\. .*\[decided\]' $ER      # 17
 grep -c '^### D[0-9]*\. .*\[open\]' $ER         # 0
-grep -c '^- \*\*Decision:\*\*' $ER              # 16
+grep -c '^- \*\*Decision:\*\*' $ER              # 17
 
 # G-ER-COVERAGE: every S item has a row in §5.3; every §8 item has a reason; every case named in §5.3 exists;
 # every row with a way to break has a mutation record (P4-3)
@@ -490,7 +501,7 @@ git diff er-start HEAD -- scripts/red-first-exceptions.txt | grep '^+[^+]' \
 # G-ER-NEW-GOLDENS: the new goldens of §4.10 exist and did not exist at er-start
 for g in until/food-first-below until/food-data-later removed/heating-bare removed/heating-own-action estimates/expect-no-data \
          estimates/value-zero-at estimates/value-zero-done estimates/model-incomplete estimates/bad-data-no-estimate \
-         estimates/off-bad-data estimates/section-annotations; do
+         estimates/off-bad-data estimates/section-annotations estimates/cut-size-values estimates/cut-size-not-record; do
   [ -f "tests/golden/$g.ozen" ] && [ -f "tests/golden/$g.out" ] || echo "missing: $g"
   git cat-file -e "er-start:tests/golden/$g.ozen" 2>/dev/null && echo "existed: $g"
 done                                            # empty
@@ -524,7 +535,7 @@ a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
 new = [r["code"] for r in b.get("diagnostics", [])]
 old = [r["code"] for r in a.get("diagnostics", [])]
 k = len(new) - len(old)
-ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)])
+ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 8 and new == old + ["EST%03d" % i for i in range(3, 3 + k)])
 sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
 done
 echo "definitions: $n inputs, $bad differ"      # definitions: N inputs, 0 differ (N >= 1)
@@ -535,7 +546,7 @@ for f in scripts/layer-exceptions.txt scripts/estimates-separate-exceptions.txt;
 
 # G-ER-PLACE: the analysis owns its codes, fields, items and the food choice (S1776, S1789, S1792, S1794, S1826)
 for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
-         estimatesValueRange incompleteModel; do
+         estimatesValueRange incompleteModel cutSizeValue; do
   f=$(git grep -l "OZNI_D_EST_$n" -- core/src); [ -n "$f" ] || echo "bad: not emitted: $n"
   for x in $f; do case $x in core/src/estimate*) ;; *) echo "bad: outside the analysis: $n $x" ;; esac; done
 done
@@ -546,9 +557,9 @@ done
 idx=$(sed -n 's/^- Until index: //p' $ER)
 [ -n "$(git grep -l "$idx" er-start -- core/src ':!core/src/estimate*')" ] || echo "bad: $idx not read outside the analysis at er-start"
 git grep -l "$idx" -- core/src ':!core/src/estimate*' | sed 's/^/bad: still read: /'
-diff <(grep -E '^OZNI_DIAG\(EST00[3-9],' core/src/diag_codes.def) <(sed -n '/^### D285\./,/^### D286\./p' $ER \
-  | grep -oE '^\| `EST00[3-9]` \| `[a-zA-Z]+` \| [a-z]+' \
-  | sed -E 's/^\| `(EST00[3-9])` \| `([a-zA-Z]+)` \| ([a-z]+)$/OZNI_DIAG(\1, EST, \2, \U\3)/')
+diff <(grep -E '^OZNI_DIAG\(EST0(0[3-9]|10),' core/src/diag_codes.def) <(sed -n '/^### D285\./,/^### D286\./p' $ER \
+  | grep -oE '^\| `EST0(0[3-9]|10)` \| `[a-zA-Z]+` \| [a-z]+' \
+  | sed -E 's/^\| `(EST0(0[3-9]|10))` \| `([a-zA-Z]+)` \| ([a-z]+)$/OZNI_DIAG(\1, EST, \3, \U\4)/')
                                                 # no "bad" line and an empty diff
 
 # G-ER-FIELDS: debug fields has the rows of the core only; the references agree (S1790, S1791)
@@ -626,13 +637,13 @@ for pair in $pairs; do k=${pair##*:}; [ -n "${changed[$k]:-}" ] || [ "$k" = "$op
 echo "test-first: $commits commits, ${#changed[@]} checkers, $bad"   # test-first: N commits, 5 or 6 checkers, 0 — and no other line
 
 # G-ER-DOCS: the documents name the new codes, the rule of until: and the new names (S1782, S1814–S1816)
-for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009; do grep -cw "$c" reference/estimates.md; done   # each >= 1
+for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009 EST010; do grep -cw "$c" reference/estimates.md; done   # each >= 1
 grep -ciE 'first leaf.*below' reference/language.md                                                     # >= 1
 grep -cE 'localOverride|duplicateDefinition' reference/estimates.md                                     # 0
 sed -n '/^The section .estimates./,/^$/p' reference/language.md | grep -cE 'localOverride|duplicateDefinition'  # 0
 grep -cw EST006 reference/language.md; grep -cw EST007 reference/language.md                          # each >= 1
 for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
-         estimatesValueRange incompleteModel; do
+         estimatesValueRange incompleteModel cutSizeValue; do
   grep -cE "^  $n: \[" renderers/lib/names.mjs
   k=$(sed -E 's/([A-Z])/-\L\1/g' <<< "$n")
   en=$(sed -n "s/^diag-$k = //p" phrases/en.ftl); ja=$(sed -n "s/^diag-$k = //p" phrases/ja.ftl)
@@ -726,6 +737,8 @@ done                                            # each "goal G-ER-…: pass …"
 | S1805 | real path | `estimates/value-zero-done` | estimate 0 s | P3-6 |
 | S1806 | data completeness | `G-ER-STD-CHECK`; `G-STD-CHECK` in CI | report a warning on the bundled package | P3-6 |
 | S1828 | real path (the package is read) | `G-ER-STD-CHECK` (`broken`); `G-API-ESTIMATES-LAYER` | skip the package in `std-check` | P3-6 |
+| S1831 | normal, boundary (0, negative, dimension, 1 mm), not applying (estimates off) | `estimates/cut-size-values`, `estimates/cut-size-not-record` | do not report the value | P4-4 |
+| S1832 | side effect | `estimates/cut-size-values` (the reported styles get the time of the unlisted style), `estimates/cut-size-not-record` | use the reported value | P4-4 |
 | S1807 | normal | `test-check-estimates-layer.sh` `variant-diag-differs`, `variant-ir-differs`, `variant-food-differs`, `variant-time-only`, `variant-asm-to-sch` | compare EST too | P1-2 |
 | S1808 | data completeness | `test-check-estimates-layer.sh` `make-variants` | leave one ingredient in `empty` | P1-2 |
 | S1809 | normal | `test-check-estimates-layer.sh` `blank-keeps-positions`, `blank-diag-differs` | blank the whole line | P1-2 |
@@ -809,7 +822,7 @@ Each task that changes a checker commits the self-test cases first and records i
 
 - Each push and each hand start of a workflow — Reason a command cannot decide: a push publishes and a hand start spends CI time, which the user decides (D277); on 2026-12-07 the user decided once for the whole plan that the agent does them as the work needs.
 - Which task takes a C1 line that P0-2 finds but §1 did not predict, and whether a predicted change still applies after B — Reason a command cannot decide: `G-ER-RECORDS` checks that every C1 line has a record and a task, but the choice of the task is a design choice.
-- The wording of the Japanese messages of `EST003`–`EST009` in `phrases/ja.ftl` — Reason a command cannot decide: `G-ER-DOCS` checks that each message exists, is Japanese and differs from the English one; whether it reads naturally to a cook is a judgment.
+- The wording of the Japanese messages of `EST003`–`EST010` in `phrases/ja.ftl` — Reason a command cannot decide: `G-ER-DOCS` checks that each message exists, is Japanese and differs from the English one; whether it reads naturally to a cook is a judgment.
 
 ---
 
@@ -1893,3 +1906,4 @@ Each task that changes a checker commits the self-test cases first and records i
 - Mutation check: `scripts/test-check-estimates-layer.sh` — S1809, `--blank-input` compares the diagnostics only (`or ir_difference(ir, ir2)` dropped): `blank-ir-differs` failed (`80 cases, 1 failed`). Restored: pass
 - Coverage audit: 6 findings, 6 taken (2026-12-08, an independent subagent on the plan, the checkers, their self-tests and the new goldens): `G-ER-DOCS` read no line of `reference/language.md` (range corrected, `EST006` and `EST007` wanted); "only" of S1798 was not implemented (`levels.c`, golden `estimates/expect-mixed`); no golden had `EST004` for the forms value/section (golden `estimates/section-forms`); `--blank-input` had no self-test of the JSON IR (case `blank-ir-differs`); `G-ER-GOLDEN-LOCAL` took a parent that did not build as red (it now reports it and wants a golden checked); no golden had a broken section of the project over the package's (`estimates/section-forms`). The §8 items were judged again with no change.
 - P4-2, `G-REPO-SELFTESTS` (failed on `09ee754c` with the three goals above, and again on `6ab21667`): `scripts/test-goals.sh` failed; the goal wants cmake and ctest for all its self-tests, so it runs only in CI, although `scripts/test-goals.sh` itself needs no cmake and was not run by hand at the gates. Two fixtures had not followed this plan: `separate-pass` listed a `C1` line, which the checker no longer accepts after P3-8, and `layer-selftest-fails` gave the goal rewritten in P3-7 no plain builds and no variants (fixed in `05d87975`; the fixture now fakes `scripts/build-plain.sh` and the checker, and the goal passes with 13 checks while the self-test of its checker fails). The user's answer (2026-12-08): push the fix and go on.
+- Plan amended at P4-4: the structure review r5 (N-1, from another session) found that a project's `nominalCutSize` with a mass, a negative or a zero size gave only `NAM006` and changed the estimates; the user decided (2026-12-08) to check the values in this plan: D293, S1831, S1832, the code `EST010` (D285), the goldens `estimates/cut-size-values` and `estimates/cut-size-not-record` (§4.10, §5.3), and `G-ER-NEW-GOLDENS`, `G-ER-DEFINITIONS`, `G-ER-PLACE` and `G-ER-DOCS` take the eighth code.

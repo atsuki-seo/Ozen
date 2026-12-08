@@ -1145,9 +1145,9 @@ goal_G_BUNDLE_STABLE() {
 
 goal_G_ER_DECISIONS() {
   local ER=plans/ozen-estimates-rest.md
-  want_eq "decided" 16 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $ER)"
+  want_eq "decided" 17 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $ER)"
   want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $ER)"
-  want_eq "decision lines" 16 "$(grep -c '^- \*\*Decision:\*\*' $ER)"
+  want_eq "decision lines" 17 "$(grep -c '^- \*\*Decision:\*\*' $ER)"
 }
 goal_G_ER_COVERAGE() {
   local ER=plans/ozen-estimates-rest.md s out
@@ -1238,7 +1238,8 @@ goal_G_ER_NEW_GOLDENS() {
   git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
   out=$(for g in until/food-first-below until/food-data-later removed/heating-bare removed/heating-own-action estimates/expect-no-data \
                  estimates/value-zero-at estimates/value-zero-done estimates/model-incomplete \
-                 estimates/bad-data-no-estimate estimates/off-bad-data estimates/section-annotations; do
+                 estimates/bad-data-no-estimate estimates/off-bad-data estimates/section-annotations \
+                 estimates/cut-size-values estimates/cut-size-not-record; do
     [ -f "tests/golden/$g.ozen" ] && [ -f "tests/golden/$g.out" ] || echo "missing: $g"
     git cat-file -e "er-start:tests/golden/$g.ozen" 2>/dev/null && echo "existed: $g"
   done)
@@ -1282,7 +1283,7 @@ a, b = (json.load(open(p)).get("definitions", {}) for p in sys.argv[1:3])
 new = [r["code"] for r in b.get("diagnostics", [])]
 old = [r["code"] for r in a.get("diagnostics", [])]
 k = len(new) - len(old)
-ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 7 and new == old + ["EST00%d" % i for i in range(3, 3 + k)])
+ok = (not a and not b) or (a.get("definitions") == b.get("definitions") and 1 <= k <= 8 and new == old + ["EST%03d" % i for i in range(3, 3 + k)])
 sys.exit(0 if ok else 1)' "$w/base.json" "$w/new.json" || { bad=$((bad + 1)); echo "differs: $g"; }
   done
   want_re "definitions" '^definitions: [1-9][0-9]* inputs, 0 differ$' "definitions: $n inputs, $bad differ"
@@ -1298,7 +1299,7 @@ goal_G_ER_PLACE() {
   local ER=plans/ozen-estimates-rest.md n f x d idx out
   git rev-parse -q --verify er-start >/dev/null || { fail "er-start: no such tag"; return; }
   out=$(for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
-                 estimatesValueRange incompleteModel; do
+                 estimatesValueRange incompleteModel cutSizeValue; do
     f=$(git grep -l "OZNI_D_EST_$n" -- core/src); [ -n "$f" ] || echo "bad: not emitted: $n"
     for x in $f; do case $x in core/src/estimate*) ;; *) echo "bad: outside the analysis: $n $x" ;; esac; done
   done
@@ -1310,9 +1311,9 @@ goal_G_ER_PLACE() {
   [ -n "$idx" ] || echo "bad: no until index recorded"
   [ -n "$(git grep -l "$idx" er-start -- core/src ':!core/src/estimate*')" ] || echo "bad: $idx not read outside the analysis at er-start"
   git grep -l "$idx" -- core/src ':!core/src/estimate*' | sed 's/^/bad: still read: /'
-  diff <(grep -E '^OZNI_DIAG\(EST00[3-9],' core/src/diag_codes.def) <(sed -n '/^### D285\./,/^### D286\./p' $ER \
-    | grep -oE '^\| `EST00[3-9]` \| `[a-zA-Z]+` \| [a-z]+' \
-    | sed -E 's/^\| `(EST00[3-9])` \| `([a-zA-Z]+)` \| ([a-z]+)$/OZNI_DIAG(\1, EST, \2, \U\3)/'))
+  diff <(grep -E '^OZNI_DIAG\(EST0(0[3-9]|10),' core/src/diag_codes.def) <(sed -n '/^### D285\./,/^### D286\./p' $ER \
+    | grep -oE '^\| `EST0(0[3-9]|10)` \| `[a-zA-Z]+` \| [a-z]+' \
+    | sed -E 's/^\| `(EST0(0[3-9]|10))` \| `([a-zA-Z]+)` \| ([a-z]+)$/OZNI_DIAG(\1, EST, \3, \U\4)/'))
   want_eq "placement" "" "$out"
 }
 goal_G_ER_FIELDS() {
@@ -1418,7 +1419,7 @@ goal_G_ER_TEST_FIRST() {
 }
 goal_G_ER_DOCS() {
   local c n k en ja
-  for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009; do
+  for c in EST003 EST004 EST005 EST006 EST007 EST008 EST009 EST010; do
     want_ge1 "$c in reference/estimates.md" "$(grep -cw "$c" reference/estimates.md)"
   done
   want_ge1 "the food of until: in reference/language.md" "$(grep -ciE 'first leaf.*below' reference/language.md)"
@@ -1428,7 +1429,7 @@ goal_G_ER_DOCS() {
   want_ge1 "EST006 in reference/language.md" "$(grep -cw EST006 reference/language.md)"
   want_ge1 "EST007 in reference/language.md" "$(grep -cw EST007 reference/language.md)"
   for n in unknownEstimatesField estimatesFieldType unknownEstimatesMethod duplicateEstimates estimatesOverride \
-           estimatesValueRange incompleteModel; do
+           estimatesValueRange incompleteModel cutSizeValue; do
     want_eq "argument kinds of $n" 1 "$(grep -cE "^  $n: \[" renderers/lib/names.mjs)"
     k=$(sed -E 's/([A-Z])/-\L\1/g' <<< "$n")
     en=$(sed -n "s/^diag-$k = //p" phrases/en.ftl); ja=$(sed -n "s/^diag-$k = //p" phrases/ja.ftl)
