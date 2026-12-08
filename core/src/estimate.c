@@ -151,14 +151,15 @@ static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_
   return true;
 }
 
-static bool nominal(const reading *r, ozni_index style, ozni_qty *out) {
+static bool nominal(const reading *r, ozni_index style, const ozni_qty *at, ozni_qty *out) {
   ozni_index pf, pn;
   if (!ozni_sema_find(r->s, ITEM_nominalCutSize, &pf, &pn) || node_at(r, pf, pn)->first == 0 ||
       node_at(r, pf, node_at(r, pf, pn)->first)->kind != OZNI_N_Record) {
     return false;
   }
   for (ozni_index e = node_at(r, pf, node_at(r, pf, pn)->first)->first; e != 0; e = node_at(r, pf, e)->next) {
-    if (node_at(r, pf, e)->text == style && ozni_sema_quantity(r->s, pf, e, out) && out->known) {
+    if (node_at(r, pf, e)->text == style && ozni_sema_quantity(r->s, pf, e, out) && out->known &&
+        memcmp(out->d.e, at->d.e, sizeof at->d.e) == 0 && ozni_rat_cmp(out->v.lo, ozni_rat_int(0)) > 0) {
       note_source(r, pf, pn);
       return true;
     }
@@ -166,7 +167,7 @@ static bool nominal(const reading *r, ozni_index style, ozni_qty *out) {
   return false;
 }
 
-static bool thickness(const reading *r, const ozni_est_part *p, ozni_qty *out) {
+static bool thickness(const reading *r, const ozni_est_part *p, const ozni_qty *at, ozni_qty *out) {
   if (!p->cut) {
     return false;
   }
@@ -174,7 +175,7 @@ static bool thickness(const reading *r, const ozni_est_part *p, ozni_qty *out) {
     *out = p->size;
     return true;
   }
-  if (p->style != 0 && nominal(r, p->style, out)) {
+  if (p->style != 0 && nominal(r, p->style, at, out)) {
     return true;
   }
   *out = p->size;
@@ -211,7 +212,7 @@ static bool heating_model(const reading *r, ozni_index file, ozni_index m, const
       !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "soften"), &soften)) {
     return false;
   }
-  if (!thickness(r, p, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
+  if (!thickness(r, p, &at, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
     thick = at;
   }
   ozni_ival ratio, square, scaled;

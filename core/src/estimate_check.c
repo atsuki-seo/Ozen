@@ -6,6 +6,10 @@
 #include "lang.h"
 #include "text.h"
 
+#define OZNI_LANG(name, kind, owner, use) [[maybe_unused]] static const char *const ITEM_##name = #name;
+#include "estimate_items.def"
+#undef OZNI_LANG
+
 typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_VALUE, EST_SORT_QUANTITY } est_sort;
 
 typedef struct est_row {
@@ -37,6 +41,11 @@ static ozni_str text(const est_check *e, ozni_index id) { return ozni_intern_get
 static ozni_str word(const char *z) { return (ozni_str){z, (uint32_t)strlen(z)}; }
 
 static bool is(ozni_str s, const char *z) { return s.len == strlen(z) && memcmp(s.p, z, s.len) == 0; }
+
+static ozni_str source_text(const est_check *e, const ozni_node *v) {
+  const ozni_source *src = &e->k.pr->c->srcs[e->k.file];
+  return (ozni_str){src->text + v->span.start, v->span.end - v->span.start};
+}
 
 static const est_row *row_of(const char *owner, ozni_str name) {
   for (size_t i = 0; i < sizeof est_rows / sizeof est_rows[0]; i++) {
@@ -114,11 +123,48 @@ static void value(est_check *e, est_sort sort, const char *type, ozni_index fiel
     if (fault != OZNI_FAULT_NONE) {
       mistyped(e, name, type, got, v, v->span.end);
     } else if (sort == EST_SORT_QUANTITY && not_positive(e, v)) {
-      const ozni_source *src = &e->k.pr->c->srcs[e->k.file];
-      ozni_str args[2] = {name, {src->text + v->span.start, v->span.end - v->span.start}};
+      ozni_str args[2] = {name, source_text(e, v)};
       report(e, OZNI_D_EST_estimatesValueRange, v->span.start, v->span.end, args, 2);
     }
     ozni_buf_discard(&b);
+  }
+}
+
+static void cut_size(est_check *e, ozni_str style, ozni_index value) {
+  const ozni_node *v = own(e, value);
+  ozni_buf b = {.a = e->k.pr->c->allocator};
+  ozni_str got;
+  if (v->kind != OZNI_N_Quantity || ozni_defcheck_quantity(&e->k, "Length", value, false, &b, &got) != OZNI_FAULT_NONE ||
+      not_positive(e, v)) {
+    ozni_str args[2] = {style, source_text(e, v)};
+    report(e, OZNI_D_EST_cutSizeValue, v->span.start, v->span.end, args, 2);
+  }
+  ozni_buf_discard(&b);
+}
+
+static ozni_index value_of(const est_check *e, ozni_index holder) {
+  ozni_index c = own(e, holder)->first;
+  while (c != 0 && own(e, c)->kind == OZNI_N_Annotation) {
+    c = own(e, c)->next;
+  }
+  return c;
+}
+
+static void cut_sizes(est_check *e, ozni_index property) {
+  ozni_index record = value_of(e, property);
+  if (record == 0) {
+    return;
+  }
+  if (own(e, record)->kind != OZNI_N_Record) {
+    ozni_str args[2] = {word(ITEM_nominalCutSize), source_text(e, own(e, record))};
+    report(e, OZNI_D_EST_cutSizeValue, own(e, record)->span.start, own(e, record)->span.end, args, 2);
+    return;
+  }
+  for (ozni_index c = own(e, record)->first; c != 0; c = own(e, c)->next) {
+    ozni_index v = own(e, c)->kind == OZNI_N_Entry ? value_of(e, c) : 0;
+    if (v != 0) {
+      cut_size(e, text(e, own(e, c)->text), v);
+    }
   }
 }
 
@@ -262,6 +308,8 @@ void ozni_estimate_check(ozni_project *pr, bool bundled) {
       if (n->kind == OZNI_N_Ingredient || (n->kind == OZNI_N_Extend && n->text2 != 0)) {
         e.ingredient = text(&e, n->text);
         sections(&e, d);
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
+        cut_sizes(&e, d);
       }
     }
   }

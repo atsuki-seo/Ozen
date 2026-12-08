@@ -254,6 +254,7 @@ recipe salad(servings: 2) {
 | EST007 | `estimatesOverride` | The estimates of <arg1> here replace those of <arg2> |
 | EST008 | `estimatesValueRange` | <arg1> in the estimates is <arg2>, which is not above 0, so this ingredient has no estimates |
 | EST009 | `incompleteModel` | The estimates of <arg1> for <arg2> have no <arg3>, so this ingredient has no estimates |
+| EST010 | `cutSizeValue` | <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it |
 
 ## Work loop
 

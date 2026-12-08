@@ -182,6 +182,7 @@ const ARG_KINDS = {
   estimatesOverride: ['ingredient'],
   estimatesValueRange: [],
   incompleteModel: ['ingredient', 'action'],
+  cutSizeValue: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

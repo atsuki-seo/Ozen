@@ -145,3 +145,4 @@ EST:duplicateEstimates
 EST:estimatesOverride
 EST:estimatesValueRange
 EST:incompleteModel
+EST:cutSizeValue

@@ -360,6 +360,7 @@ diag-duplicate-estimates = { $arg1 } has more than one estimates section, so it 
 diag-estimates-override = The estimates of { $arg1 } here replace those of { $arg2 }
 diag-estimates-value-range = { $arg1 } in the estimates is { $arg2 }, which is not above 0, so this ingredient has no estimates
 diag-incomplete-model = The estimates of { $arg1 } for { $arg2 } have no { $arg3 }, so this ingredient has no estimates
+diag-cut-size-value = { $arg2 } for { $arg1 } is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
 
 ## Text parts
 heading-ingredients = Ingredients

@@ -21,6 +21,7 @@ reports.
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
 | `EST008` | `estimatesValueRange` | warning | a time or `at` of an `estimates` section whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
+| `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -106,7 +107,7 @@ result ok errors=0 warnings=0 infos=0
   size, and no model reads it now. A value of `doneness`, such as `par: 1..2 min`, is the time
   to reach it.
 - `property nominalCutSize` of the package gives the size of a cut style that a recipe writes
-  without a size, such as `roughChop: 30 mm`.
+  without a size, such as `roughChop: 30 mm`. A project may replace it (`NAM006`, an info).
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
@@ -116,8 +117,11 @@ no action is `EST005 unknownEstimatesMethod`. A time or `at` whose lower end is 
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
 `soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
 has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
-ingredient without data. `ozen debug std-check` runs the same checks on the package
-`estimates`.
+ingredient without data. A value of `nominalCutSize`, the package's or the project's, that is
+not a length with its lower end above 0 is `EST010 cutSizeValue`, and so is a `nominalCutSize`
+that is not a record; a cut of that style with no written size then takes the default size of
+`cut`, as for a style that is not listed. `ozen debug std-check` runs the same checks on the
+package `estimates`.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces

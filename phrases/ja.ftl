@@ -371,6 +371,7 @@ diag-duplicate-estimates = { $arg1 } に推定のデータの節が複数ある�
 diag-estimates-override = { $arg1 } の推定のデータは、{ $arg2 } のものをここで置き換えます
 diag-estimates-value-range = 推定のデータの { $arg1 } が { $arg2 } で 0 より大きくないため、この食材の推定のデータは使いません
 diag-incomplete-model = { $arg1 } の { $arg2 } の推定のデータに { $arg3 } がないため、この食材の推定のデータは使いません
+diag-cut-size-value = { $arg1 } の { $arg2 } は切り方ごとの記録の中の 0 より大きい長さではないため、推定では目安の大きさを使いません
 
 ## 文章の部品
 heading-ingredients = 材料
