@@ -19,7 +19,7 @@ description: Notes for AI agents working on Ozen
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. A plan that has ended leaves none of its goals in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at its tag. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. Every plan below has ended, and none of their goals is left in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
 
 - `plans/ozen-roadmap.md`: the implementation plan; its goals are the `G-*` goals of its §5, and its range starts at the tag `plan-start`.
 - `plans/ozen-syntax-refresh.md`: the syntax refresh, the test rewrite and the prototype removal; goals `G-RF-*`, from the tag `refresh-start`. The roadmap goals it lists in its §5 remain prerequisites.
@@ -33,7 +33,7 @@ Each plan names its goals in its §5; the commands in the §5 code blocks are au
 - `plans/ozen-gates-repair.md`: repairing the verification gates (every check runs at a gate and fails on empty input or a missing tool, no check relies on a plan, the weekly schedule); goals `G-GR-*`, from the tag `gr-start`.
 - `plans/ozen-gate-escapes.md`: closing the escapes of the gates (goals with no checks, hidden zero counts, plan goals, swallowed failures in the workflows, tools outside the fixed list, the pushed commits and the addresses); goals `G-GE-*`, from the tag `ge-start`.
 - `plans/ozen-layer-boundaries.md`: the layer boundaries and the tables (the comparison of outputs, the layer check and the table checks, the split of `sema.c` into layers); goals `G-LB-*`, from the tag `lb-start`.
-- `plans/ozen-estimates-rest.md`: the rest of the estimates boundary (the C1 lines, the food of `until:`, the checks of the estimates data in the analysis, the variants of the estimates layer check), with the changed outputs listed; goals `G-ER-*`, from the tag `er-start`. In progress: its goals are in scripts/plan-goals.txt.
+- `plans/ozen-estimates-rest.md`: the rest of the estimates boundary (the C1 lines, the food of `until:`, the checks of the estimates data in the analysis, the variants of the estimates layer check), with the changed outputs listed; goals `G-ER-*`, from the tag `er-start`.
 
 ## Publishing
 
