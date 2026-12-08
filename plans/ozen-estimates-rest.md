@@ -1970,3 +1970,7 @@ Each task that changes a checker commits the self-test cases first and records i
 - Changed output: tests/golden/estimates/cut-size-values.ozen | debug.entry | S1831 the values of a project's nominalCutSize that are not lengths above 0 are EST010 and give the time of an unlisted style, where er-start gave NAM024
 - Changed output: tests/golden/estimates/cut-size-values.ozen | as-written: check | S1831 the values of a project's nominalCutSize that are not lengths above 0 are EST010 and give the time of an unlisted style, where er-start gave NAM024
 - Changed output: tests/golden/estimates/cut-size-values.ozen | as-written: check --estimates off | S1831 the values of a project's nominalCutSize that are not lengths above 0 are EST010 and give the time of an unlisted style, where er-start gave NAM024
+- Mutation check: `estimates/cut-size-values` — S1831, an entry of `nominalCutSize` that is not a length above 0 is not reported (the report in `cut_size` dropped): `estimates/cut-size-values` failed. Restored: pass
+- Mutation check: `estimates/cut-size-values` — S1831, every entry is reported, the positive `dice: 1 mm` too: `estimates/cut-size-values` failed. Restored: pass
+- Mutation check: `estimates/cut-size-not-record` — S1831, a `nominalCutSize` that is not a record is not reported: `estimates/cut-size-not-record` failed. Restored: pass
+- Mutation check: `estimates/cut-size-values` — S1832, the analysis uses a value with `EST010` (the length and sign conditions of `nominal` dropped): `estimates/cut-size-values` failed. Restored: pass
