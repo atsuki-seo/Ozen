@@ -701,6 +701,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-SCHEMA "json": `      | invalid: …/json/actiondef-convert-no-args.result.json: $.outcome: not object` (a copy of two outputs, one with its outcome replaced by a string)
 - Pick check: G-API-SCHEMA "schema of the goldens and samples": `      | tests/golden/menu/two-days.ozen: ir/0/nodes/3: 'type' is a required property` (a fake output in the form of the validator's lines)
 - Pick check: G-API-SCHEMA "record-origins": `      | tests/golden/record/sources.ozen: dinner 0 salt : null origin`, then `      | unseen origin: supplied` (a fake output in the form of `problems` and the unseen values)
+- Site: G-BUNDLE-STABLE: line 1228 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-BUNDLE-STABLE "order-by-name golden": `      | FAIL bundle/order-by-name`, after the diff lines `      | < xbundle {` and `      | > bundle {` (a copy of the golden with its expected output changed)
 
 ---
 

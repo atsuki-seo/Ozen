@@ -1231,8 +1231,8 @@ goal_G_SAMPLE_STD_ONLY() {
 
 goal_G_BUNDLE_STABLE() {
   want_ok "bundle twice identical" sh -c 'build/core-gcc-release/ozen bundle samples/menuD --output build/b1.ozen && build/core-gcc-release/ozen bundle samples/menuD --output build/b2.ozen && cmp build/b1.ozen build/b2.ozen'
-  want_eq "order-by-name golden" "golden: 1 passed, 0 failed, 0 timed out" \
-    "$(scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name 2>&1 | tail -n 1)"
+  want_last "order-by-name golden" '^golden: 1 passed, 0 failed, 0 timed out$' '^(FAIL|TIMEOUT) |^[<>] ' -- \
+    scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name
 }
 
 LINT_BASE_MS=4945
