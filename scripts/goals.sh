@@ -931,8 +931,9 @@ definitions() {
 goal_G_STD_LISTS() {
   need_py yaml || return
   definitions
-  want_re "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
-    "$(python3 -B tools/stdcheck/lists.py spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml build/definitions.json 2>&1 | tail -n 1)"
+  want_last "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
+    '^(missing|value mismatch|relation mismatch): |^no entries |Error' -- \
+    python3 -B tools/stdcheck/lists.py spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml build/definitions.json
 }
 
 goal_G_STD_STATIC() {
