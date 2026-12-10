@@ -831,6 +831,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-VOCAB-CHECK-FAST "sample": `      | expectation failed: steps: want 12, got 11` (a fake output in the form of `vocabcheck.py sample`)
 - Pick check: G-VOCAB-CHECK-FAST "sources": `      | quote mismatch: actions.simmer.time = '10 min', quote '15 min'` (a fake output in the form of `tools/vocabcheck/sources.py`)
 - Pick check: G-VOCAB-CHECK-FAST "prior-work": `      | unmapped: pw-cookml-7` (a fake output in the form of `tools/vocabcheck/priorwork.py`)
+- Site: G-VOCAB-CHECK: lines 604 to 606 of P0-2, in the helper `vocab_unit` (variable; the summary of `unittest` taken from its last three lines), become one `want_last` through `count_is` (the count of `scripts/vocab-frozen.txt`) and a new helper `unittest_run`, which prints the whole output of `unittest` and ends it with `unittest: N tests ran, S skipped, OK` or `FAILED`; the frozen count of skips is in the pattern. The goal keeps nine checks; `test-goals.sh` `vocab-check-*` pass. It needs `yaml`, `jsonschema` and `openpyxl`: it runs at the CI run of P1-6.
+- Pick check: G-VOCAB-CHECK "unittest": `      | FAIL: test_b (tools.one.test_one.One.test_b)`, then `      | AssertionError: 1 != 2` (the output of `unittest` on a test that fails, with the summary of `unittest_run`)
 
 ---
 

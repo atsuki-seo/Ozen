@@ -679,13 +679,21 @@ vocab_fast() {
     python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md
 }
 
+unittest_run() {
+  local out
+  out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' 2>&1)
+  printf '%s\n' "$out"
+  printf 'unittest: %s tests ran, %s skipped, %s\n' "$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' <<< "$out")" \
+    "$(tail -n 1 <<< "$out" | sed -nE 's/.*skipped=([0-9]+).*/\1/p' | grep . || echo 0)" \
+    "$(tail -n 1 <<< "$out" | grep -qE '^OK( |$)' && echo OK || echo FAILED)"
+}
+
 vocab_unit() {
-  local ran skips out
+  local ran skips
   read -r _ ran _ skips < <(head -n 1 scripts/vocab-frozen.txt 2>/dev/null)
   want_ge1 "frozen tests" "${ran:-0}"
-  out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' 2>&1 | tail -n 3)
-  want_eq "unittest" "Ran $ran tests OK (skipped=$skips)" \
-    "$(sed -nE 's/^(Ran [0-9]+ tests?) in .*/\1/p' <<< "$out") $(tail -n 1 <<< "$out")"
+  want_last "unittest" "^unittest: [1-9][0-9]* tests ran, ${skips:-0} skipped, OK\$" '^(FAIL|ERROR): |^[A-Za-z]+Error: ' -- \
+    count_is "${ran:-0}" unittest_run
 }
 
 goal_G_VOCAB_CHECK() {
