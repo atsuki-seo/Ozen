@@ -683,6 +683,14 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: G-GF-LINT-TIME — S1916, `sleep 3` in G-API-HEADER: `median 9154 ms <= 6945 ms`. Restored: pass
 - Mutation check: test-pre-commit.sh skip-shown — S1968, show nothing on success: `the hook did not show the skipped goal: ''`. Restored: pass
 - Mutation check: test-goals.sh c23-one-toolchain — S1975, keep `[1-9][0-9]* toolchains`: `c23-one-toolchain` got `pass (1 checks)`. Restored: pass
+- Site: G-API-ESTIMATES-LAYER: lines 592, 596, 601, 604, 606, 611 and 614 become seven `want_last` (the goldens and their variants through `count_is`; the plain run keeps its stderr). Here with `--local`: the nine checks before `need_py yaml` pass after the rewrite with a build of HEAD in `build/core-gcc-release/ozen` (the older build there gave the two differences of the pick check); the sample checks run at the CI run of P1-6 (`yaml`).
+- Pick check: G-API-ESTIMATES-LAYER "broken package": `      | warning EST008 estimatesValueRange estimates/ingredients.ozen:25:13-25:17 args=["at", "0 mm"]: estimates value range` (the broken variant's output with a second EST008 line)
+- Pick check: G-API-ESTIMATES-LAYER "goldens": `      | tests/golden/estimates/expect-mixed.ozen: missing with the estimates off: warning NAM018 expectUnfulfilled expect-mixed.ozen:7:34-7:46 args=["ASM"]: expect unfulfilled` (a real run with the older build)
+- Pick check: G-API-ESTIMATES-LAYER "goldens, variant $v": `      | tests/golden/estimates/expect-mixed.ozen: only with the estimates off: warning ASM010 durationUnknown expect-mixed.ozen:7:3-7:20: duration unknown`
+- Pick check: G-API-ESTIMATES-LAYER "goldens, blanked inputs": `      | tests/golden/estimates/heat.ozen: the lines other than diagnostics differ`
+- Pick check: G-API-ESTIMATES-LAYER "samples": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
+- Pick check: G-API-ESTIMATES-LAYER "samples, variant $v": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
+- Pick check: G-API-ESTIMATES-LAYER "samples, blanked inputs": `      | samples/menuD dinner: the lines other than diagnostics differ`
 
 ---
 
