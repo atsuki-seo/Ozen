@@ -485,8 +485,8 @@ goal_G_REPO_TEST_NAMES() {
 }
 
 goal_G_REPO_SEPARATION() {
-  want_re "separation" '^separation: (staged: [1-9][0-9]* files|[1-9][0-9]* commits), [0-9]+ with expectations, 0 mixed$' \
-    "$(scripts/check-commit-separation.sh --rules scripts/separation-rules.txt 2>&1 | tail -n 1)"
+  want_last "separation" '^separation: (staged: [1-9][0-9]* files|[1-9][0-9]* commits), [0-9]+ with expectations, 0 mixed$' \
+    '^mixed: |^separation: (rule without|no rules|push range)' -- scripts/check-commit-separation.sh --rules scripts/separation-rules.txt
 }
 
 goal_G_REPO_LINT_BUDGET() {

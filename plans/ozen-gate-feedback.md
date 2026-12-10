@@ -788,6 +788,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-SELFTESTS "selftests": `      | without empty-input: scripts/test-bump-version.sh`, then `      | failed: renderers/tools/phrases-check.mjs -> renderers/tools/test-phrases-check.sh` and the `FAIL` lines of each failed test (a worktree of HEAD whose `test-bump-version.sh` fails without an empty-input case, run on this machine, where 16 self-tests fail for missing tools and for the cases of P1-4 still ahead)
 - Site: G-REPO-SELFTEST-COVERAGE: line 553 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-REPO-SELFTEST-COVERAGE "coverage": `      | without test: scripts/check-new-thing.sh` (a worktree of HEAD with a tracked checker that has no test)
+- Site: G-REPO-SEPARATION: line 400 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-REPO-SEPARATION "separation": `      | mixed: the staged files` (a worktree of HEAD with a golden output and a file of `core/src` staged together)
 
 ---
 
