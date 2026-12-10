@@ -782,6 +782,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-GATES-NEED "need": `      | G-REND-OUTPUTS: uses node without need` (a worktree of HEAD without the `need node` of `G-REND-OUTPUTS`); and `      | scripts/need-exceptions.txt:14: G-REPO-SPDX does not use node without a declaration` (a worktree of HEAD with an exception for a tool the goal does not use)
 - Site: G-REPO-NO-PLAN-DEPS: line 211 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-REPO-NO-PLAN-DEPS "plans": `      | G-REPO-SPDX: plans/` (a worktree of HEAD whose `G-REPO-SPDX` tests a file under `plans/`)
+- Site: G-REPO-RED-FIRST: line 559 of P0-2 becomes one `want_last`. It needs `node`, `gh`, `cmake`, `clang`, `yaml` and `jsonschema`: it runs at the CI run of P1-6.
+- Pick check: G-REPO-RED-FIRST "red-first": `      | not red: 1a2b3c4 Add a golden for cracking eggs: tests/golden/fb/crack.out` (a fake output in the form of `scripts/check-red-first.sh`); and `      | red-first: no successful ci.yml run on main before HEAD`, the one-line failure, shown with the pick that matches it
 
 ---
 

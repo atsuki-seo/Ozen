@@ -647,8 +647,8 @@ goal_G_REPO_SELFTEST_COVERAGE() {
 goal_G_REPO_RED_FIRST() {
   need node gh cmake gcc clang || return
   need_py yaml jsonschema || return
-  want_re "red-first" '^red-first: [1-9][0-9]* commits, [0-9]+ with expectations, 0 not red$' \
-    "$(scripts/check-red-first.sh --since-success 2>&1 | tail -n 1)"
+  want_last "red-first" '^red-first: [1-9][0-9]* commits, [0-9]+ with expectations, 0 not red$' '^not red: |^red-first: [a-z]' -- \
+    scripts/check-red-first.sh --since-success
 }
 
 
