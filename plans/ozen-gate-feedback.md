@@ -742,6 +742,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-PURE "pure": `      | disallowed include: …/pu/c.c: stdio.h`, then `      | disallowed symbol: …/pu/lib.a: fopen` (a source and an archive that use `fopen`)
 - Site: G-CORE-TABLES: line 373 of P0-2 becomes one `want_last`; its pick also matches the summary, which ends the detail lines. Here with `--local`: passed before and after.
 - Pick check: G-CORE-TABLES "tables": `      | concept: docs/concept.md §4.8 does not link to the removed syntax of reference/language.md` (a worktree of HEAD with the link of §4.8 changed)
+- Site: G-CORE-UNIT: line 711 of P0-2 (a `grep` summary of `ctest --output-on-failure`) becomes one `want_last` per configuration through `count_is` and a new helper `ctest_run`, which prints the whole output of `ctest` and ends it with `unit: N tests, F failed, P% passed`. It needs `ctest`: it runs at the CI run of P1-6; `test-goals.sh` `details-unit` passes, and a fake `ctest` with two passing tests gives `pass (5 checks)`.
+- Pick check: G-CORE-UNIT "unit $c": `      | 2/2 Test #2: unit_parse ...............***Failed    0.02 sec`, then `      | <TAB>  2 - unit_parse (Failed)` (a fake output in the form of `ctest --output-on-failure` with one failed test)
 
 ---
 

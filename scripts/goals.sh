@@ -791,14 +791,20 @@ goal_G_CORE_C23_SUBSET() {
     '^(probe failed|banned|unreadable CI result): |^no \.c or \.h file ' -- scripts/check-c23-subset.sh core/src cli/src
 }
 
+ctest_run() {
+  local out
+  out=$(ctest --test-dir "$1" --output-on-failure 2>&1)
+  printf '%s\n' "$out"
+  sed -nE 's/^([0-9]+)% tests passed, ([0-9]+) tests failed out of ([0-9]+)$/unit: \3 tests, \2 failed, \1% passed/p' <<< "$out"
+}
+
 goal_G_CORE_UNIT() {
   local c n
   need ctest || return
   n=$(ctest --test-dir build/core-gcc-debug-san -N 2>/dev/null | sed -nE 's/^Total Tests: ([0-9]+)$/\1/p')
   want_ge1 "unit tests" "${n:-0}"
   for c in $CCFGS; do
-    want_eq "unit $c" "100% tests passed, 0 tests failed out of $n" \
-      "$(ctest --test-dir build/$c --output-on-failure 2>&1 | grep -E '^[0-9]+% tests passed')"
+    want_last "unit $c" '^unit: [1-9][0-9]* tests, 0 failed, 100% passed$' '\*\*\*|^[[:space:]]+[0-9]+ - ' -- count_is "$n" ctest_run "build/$c"
   done
 }
 
