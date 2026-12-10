@@ -857,6 +857,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-check-gates.sh tag-any-name — S1948, read the old patterns only (no names of `git tag -l`): `tag-any-name`, `tag-git-show` and `tag-worktree-add` got status 0 (want 1); without the position `build-plain.sh TAG`, `tag-build-plain`. Restored: pass
 - Mutation check: G-REPO-NO-PLAN-DEPS — S1949, a read of the tag `proto-final` (`git show proto-final:VERSION`) in `G-REPO-SPDX`: `G-REPO-SPDX: proto-final`, `plans: 90 goals, 1 findings`. Restored: pass
 - Mutation check: test-check-gates.sh range-start-malformed — S1950, accept any word as the commit: `range-start-malformed` got no line `want # range-start PLAN-FILE SHA` (its finding then is that `1234567` is not a commit). Restored: pass
+- Mutation check: G-GF-RULES — S1951, the old sentence kept in `.rulesync/rules/overview.md`: `range rule in .rulesync/rules/overview.md: got '0', want '1'`. Restored: pass. The generated files came from `scripts/rulesync.sh generate` once the user had fixed `node` here (2026-12-11).
 
 ## 10. Risks
 
