@@ -1067,6 +1067,11 @@ py_stubs() { mkdir -p "$1/py"; for m in yaml jsonschema openpyxl; do : > "$1/py/
 
 r=$(new_repo); tools_bin "$r" ctest
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
+printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_b ...   Passed\n\n100%% tests passed out of 2\n\nTotal Test time (real) = 0.01 sec\n"'
+env_expect unit-ctest-4 "$r" G-CORE-UNIT "goal G-CORE-UNIT: pass (5 checks)" 0 "ok    unit core-gcc-release: unit: 2 tests, 0 failed, 100% passed" PATH="$r/bin:$PATH"
+
+r=$(new_repo); tools_bin "$r" ctest
+fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_parse ...***Failed\n\n50%% tests passed, 1 tests failed out of 2\n\nThe following tests FAILED:\n    2 - unit_parse (Failed)\nErrors while running CTest\n"; exit 8'
 not_line="      | 1/2 Test #1: unit_a ...   Passed"
 env_expect details-unit "$r" G-CORE-UNIT "goal G-CORE-UNIT: FAIL (4 of 5 checks)" 1 "      |     2 - unit_parse (Failed)" PATH="$r/bin:$PATH"
