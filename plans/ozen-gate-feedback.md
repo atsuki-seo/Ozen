@@ -693,6 +693,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-ESTIMATES-LAYER "samples, blanked inputs": `      | samples/menuD dinner: the lines other than diagnostics differ`
 - Site: G-API-FORMATS: line 566 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `yaml`: it runs at the CI run of P1-6.
 - Pick check: G-API-FORMATS "formats": `      | tests/golden/menu/two-days.ozen: only in json: warning SCH005 scheduleOverlap [3, 4]` (a fake output in the form of `first_difference`)
+- Site: G-API-IR-INVARIANT: line 575 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
+- Pick check: G-API-IR-INVARIANT "ir-invariant": `      | tests/golden/menu/two-days.ozen: dinner node 4 (simmer): an op without an output type` (a fake output in the form of `problems`)
 
 ---
 

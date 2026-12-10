@@ -580,10 +580,9 @@ goal_G_API_FORMATS() {
 
 goal_G_API_IR_INVARIANT() {
   need_py jsonschema || return
-  local out
-  out=$(python3 -B scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)
-  want_re "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' "$out"
-  want_eq "results >= 300" 1 "$([ "$(last_num "$out" 1)" -ge 300 ] 2>/dev/null && echo 1)"
+  want_last "ir-invariant" '^ir-invariant: [1-9][0-9]* results, 0 problems$' '^(tests|samples)/|^no entry ' -- \
+    python3 -B scripts/check-ir-invariant.py --ozen $OZ --schema schemas/result.schema.json tests/golden samples
+  want_eq "results >= 300" 1 "$([ "$(last_num "$last_line" 1)" -ge 300 ] 2>/dev/null && echo 1)"
 }
 
 goal_G_API_ESTIMATES_LAYER() {
