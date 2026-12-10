@@ -734,6 +734,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-LIMIT-PAIRS "limit pairs": `      | not exact: …/lp/kitchen-exact: --max-input-bytes 116 gives no SYN010` (a copy of `limits-shared/kitchen-exact` with its limit raised by one)
 - Site: G-CORE-NOGLOBAL: line 742 of P0-2 becomes one `want_last`. This machine has no `libozen.a` (no CMake build): it failed before with `got ''` and fails after with the detail line `      | objdump: 'build/core-gcc-release/libozen.a': No such file`; it runs at the CI run of P1-6.
 - Pick check: G-CORE-NOGLOBAL "noglobal": `      | writable section: …/ng/lib.a: a.o: .bss (4 bytes)` (an archive of two objects, one with a writable global)
+- Site: G-CORE-OOM: line 764 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. This machine has no `ozen_oom_test` (no CMake build): it runs at the CI run of P1-6; `test-goals.sh` `oom-*` and `details-oom` pass.
+- Pick check: G-CORE-OOM "oom": `      | tests/golden/core/sample.ozen: failing allocation 12 of 40: leaked`, then `      | cannot read tests/golden/x.ozen` (a fake output in the form of the `fprintf` lines of `core/tests/oom/oom_test.c`)
 
 ---
 

@@ -853,13 +853,13 @@ goal_G_CORE_ARENA_ACCESS() {
 }
 
 goal_G_CORE_OOM() {
-  local files n out
+  local files n
   mapfile -t files < <(find tests/golden -name '*.ozen' | sort)
   n=${#files[@]}
   want_ge1 "inputs" "$n"
-  out=$(build/core-gcc-debug-san/ozen_oom_test "${files[@]}" 2>&1 | tail -n 1)
-  want_re "oom" '^oom: [1-9][0-9]* files, [0-9]+ points, 0 failures$' "$out"
-  want_eq "files run" "$n" "$(last_num "$out" 1)"
+  want_last "oom" '^oom: [1-9][0-9]* files, [0-9]+ points, 0 failures$' ': failing allocation |: the run without failures |^cannot read ' -- \
+    build/core-gcc-debug-san/ozen_oom_test "${files[@]}"
+  want_eq "files run" "$n" "$(last_num "$last_line" 1)"
 }
 
 goal_G_CORE_DIAG_REGISTRY() {
