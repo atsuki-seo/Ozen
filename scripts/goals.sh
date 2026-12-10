@@ -1225,7 +1225,7 @@ goal_G_REND_OUTPUTS() {
 goal_G_REND_BROWSER_SAFE() {
   need node google-chrome || return
   want_grep0 "node-only references" -nE "from ['\"](node:[^'\"]*|fs|path|process|child_process|os)(/[^'\"]*)?['\"]|import\\(['\"](node:|fs|path|os)|require\\(|\\bprocess\\." -- renderers/lib
-  want_re "browser" '^browser: [1-9][0-9]* inputs, 0 mismatches$' "$(renderers/tools/browser-test.sh 2>&1 | tail -n 1)"
+  want_last "browser" '^browser: [1-9][0-9]* inputs, 0 mismatches$' '^mismatch: | not found$' -- renderers/tools/browser-test.sh
 }
 
 goal_G_REND_VENDOR() {
