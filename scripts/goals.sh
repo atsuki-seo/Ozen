@@ -958,10 +958,12 @@ goal_G_STD_PROVENANCE() {
 goal_G_STD_SOURCES() {
   need_py yaml || return
   definitions
-  want_re "sources" '^sources: ([1-9][0-9]* primary, [0-9]+ provisional|[0-9]+ primary, [1-9][0-9]* provisional), 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
-    "$(python3 -B tools/stdcheck/sources.py build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
-  want_re "sources of estimates" '^sources: ([1-9][0-9]* primary, [0-9]+ provisional|[0-9]+ primary, [1-9][0-9]* provisional), 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
-    "$(python3 -B tools/stdcheck/sources.py --module estimates build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml 2>&1 | tail -n 1)"
+  want_last "sources" '^sources: ([1-9][0-9]* primary, [0-9]+ provisional|[0-9]+ primary, [1-9][0-9]* provisional), 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
+    '^(provisional without search|missing field|quote mismatch): |^no definitions |Error' -- \
+    python3 -B tools/stdcheck/sources.py build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml
+  want_last "sources of estimates" '^sources: ([1-9][0-9]* primary, [0-9]+ provisional|[0-9]+ primary, [1-9][0-9]* provisional), 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
+    '^(provisional without search|missing field|quote mismatch): |^no definitions |Error' -- \
+    python3 -B tools/stdcheck/sources.py --module estimates build/definitions.json stdlib/sources.ozen spec/sources/search-log.yaml
 }
 
 goal_G_EST_ORACLE() {
