@@ -736,6 +736,10 @@ goal_G_CORE_PURE() {
     "$(scripts/check-pure.sh core/src build/core-gcc-release/libozen.a build/core-clang-release/libozen.a 2>&1 | tail -n 1)"
 }
 
+goal_G_CORE_LIBC_CALLS() {
+  want_re "libc-calls" '^libc-calls: [1-9][0-9]* files, 0 findings$' "$(python3 -B scripts/check-libc-calls.py 2>&1 | tail -n 1)"
+}
+
 goal_G_CORE_NOGLOBAL() {
   need objdump || return
   want_re "noglobal" '^noglobal: [1-9][0-9]* objects, 0 writable sections$' \
