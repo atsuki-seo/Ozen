@@ -16,6 +16,7 @@ SCHEDULE_IF = ("github.event_name == 'schedule' || github.event_name == 'workflo
 PLAN_TAG = re.compile(r"(?<![\w-])(plan-start|refresh-start|es-start)(?![\w-])")
 REVISION_TAG = re.compile(r"(?<![\w./-])(rewrite-[\w-]+|mixture-[\w-]+|[a-z][a-z0-9]*(?:-[a-z0-9]+)*-(?:start|end))(?![\w-])")
 PLAN_PATH = "plans/"
+TIER2 = "# tier 2"
 OVERVIEW = ".rulesync/rules/overview.md"
 IN_PROGRESS = "In progress: its goals are in scripts/plan-goals.txt."
 ENDED = "Every plan below has ended"
@@ -447,6 +448,12 @@ def cmd_lists(repo):
     lint = [s for _, s in data_lines(repo, "scripts/lint.txt") if s.startswith("G-")]
     for g in lint:
         where.setdefault(g, []).append("scripts/lint.txt")
+    raw = [line.strip() for line in repo.lines("scripts/lint.txt")]
+    if raw.count(TIER2) != 1:
+        findings.append('scripts/lint.txt: %d lines "%s", want 1' % (raw.count(TIER2), TIER2))
+    tier2 = set()
+    if TIER2 in raw:
+        tier2 = {line for line in raw[raw.index(TIER2) + 1:] if line.startswith("G-")}
     ci_lines = []
     for i, s in data_lines(repo, "ci/goals.txt"):
         parts = s.split()
@@ -481,8 +488,16 @@ def cmd_lists(repo):
         n = len(where.get(g, []))
         if n == 0:
             findings.append("%s: in no list" % g)
-        elif n > 1:
+        elif n > 1 and not (g in tier2 and sorted(where[g]) == ["ci/goals.txt", "scripts/lint.txt"]):
             findings.append("%s: in %d lists (%s)" % (g, n, ", ".join(where[g])))
+    for g in lint:
+        if g not in known:
+            continue
+        calls = any(literal(name) in ("need", "need_py") for name, _, _ in Scan(goals.text(g)).commands)
+        if g in tier2 and not calls:
+            findings.append("%s: tier 2 of scripts/lint.txt, but it calls neither need nor need_py" % g)
+        elif g not in tier2 and calls:
+            findings.append("%s: tier 1 of scripts/lint.txt, but it calls need or need_py" % g)
 
     jobs = read_jobs(repo, findings)
     job_names = {j for _, j, _, _ in jobs}
@@ -492,6 +507,10 @@ def cmd_lists(repo):
             findings.append("ci/goals.txt:%d: job %s is not in ci/jobs.txt" % (i, job))
         if job not in ci_jobs:
             ci_jobs.append(job)
+    push_jobs = {j for _, j, _, cls in jobs if cls == "push"}
+    for g in sorted(tier2):
+        if not any(cg == g and j in push_jobs for _, j, cg in ci_lines):
+            findings.append("%s: tier 2 of scripts/lint.txt, but in no push-class job of ci/goals.txt" % g)
     for job in ci_jobs:
         first = [g for _, j, g in ci_lines if j == job]
         if "G-CORE-BUILD" in first and first[0] != "G-CORE-BUILD":
