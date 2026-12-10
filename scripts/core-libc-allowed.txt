@@ -1,0 +1,13 @@
+# NAME<TAB>REASON: the C library names that the core may call (scripts/check-libc-calls.py) and the undefined
+# symbols that its libraries may hold (scripts/check-pure.sh). A reason that starts with "emitted:" names a symbol
+# that the compiler emits without a call in the source.
+memcpy	copies of bytes, which the compiler inlines or emits
+memmove	emitted: by the compiler for copies that may overlap
+memset	clearing of buffers, which the compiler inlines or emits
+memcmp	comparison of bytes, which the compiler inlines or emits
+strlen	lengths of the core's own literals and of C strings handed to the API
+bcmp	emitted: by the compiler for memcmp compared with zero
+__stack_chk_fail	emitted: by the stack protector of the distribution's compilers
+UINT32_C	a macro of <stdint.h>, not a function
+__asan_poison_memory_region	called only when OZNI_ASAN is set, in the sanitizer builds
+__asan_unpoison_memory_region	called only when OZNI_ASAN is set, in the sanitizer builds

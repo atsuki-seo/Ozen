@@ -4,8 +4,15 @@
 set -uo pipefail
 export LC_ALL=C
 
+here=$(cd "$(dirname "$0")" && pwd)
+list=$here/core-libc-allowed.txt
+if [ "${1:-}" = --allowed ]; then
+  [ $# -ge 2 ] || { echo "usage: $0 [--allowed LIST] SRC_DIR LIBRARY..." >&2; exit 2; }
+  list=$2
+  shift 2
+fi
 if [ $# -lt 2 ]; then
-  echo "usage: $0 SRC_DIR LIBRARY..." >&2
+  echo "usage: $0 [--allowed LIST] SRC_DIR LIBRARY..." >&2
   exit 2
 fi
 src=$1
@@ -23,9 +30,11 @@ for lib in "$@"; do
 done
 
 allowed_headers=" stddef.h stdint.h stdbool.h string.h limits.h "
-# Compilers emit calls the core never makes: clang lowers memcmp() used only for equality to bcmp(), and
-# gcc turns the core's own length loop into strlen() (loop idiom recognition at -O2 and above).
-allowed_symbols=" memcpy memmove memset memcmp __stack_chk_fail bcmp strlen "
+allowed_symbols=" $(awk -F '\t' '!/^#/ && NF == 2 && $2 != "" { printf "%s ", $1 }' "$list" 2>/dev/null)"
+if [ "$allowed_symbols" = " " ]; then
+  echo "pure: allowed list missing or empty: $list"
+  exit 1
+fi
 bad_includes=0
 bad_symbols=0
 
