@@ -716,6 +716,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-DIAG-REGISTRY "diag": `      | unlisted: SYN:invalidUtf8` (`--names` with the first name left out)
 - Site: G-CORE-ESTIMATES-SEPARATE: line 444 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-ESTIMATES-SEPARATE "model words in core/src and cli/src": `      | stale: core/src/plan.c: simmer` (an exceptions file with one line that matches nothing)
+- Site: G-CORE-FLAGS: line 783 (one per configuration) becomes one `want_last`. Its compile databases come from the CMake builds, which this machine lacks (`compile_commands.json` missing, before and after, and the detail line names the missing file): it runs at the CI run of P1-6.
+- Pick check: G-CORE-FLAGS "flags $c": `      | missing in /r/core/src/plan.c: -Wshadow -Wswitch-enum` (a compile database of two files, one without two flags)
 
 ---
 

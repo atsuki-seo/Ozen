@@ -780,8 +780,8 @@ goal_G_CORE_BUILD() {
 goal_G_CORE_FLAGS() {
   local c
   for c in $CCFGS; do
-    want_re "flags $c" '^flags: [1-9][0-9]* files, 0 missing$' \
-      "$(python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/$c/compile_commands.json 2>&1 | tail -n 1)"
+    want_last "flags $c" '^flags: [1-9][0-9]* files, 0 missing$' '^missing in |Error' -- \
+      python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/$c/compile_commands.json
   done
 }
 
