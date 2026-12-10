@@ -787,7 +787,8 @@ goal_G_CORE_FLAGS() {
 
 goal_G_CORE_C23_SUBSET() {
   need gcc clang || return
-  want_re "c23" '^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$' "$(scripts/check-c23-subset.sh core/src cli/src 2>&1 | tail -n 1)"
+  want_last "c23" '^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$' \
+    '^(probe failed|banned|unreadable CI result): |^no \.c or \.h file ' -- scripts/check-c23-subset.sh core/src cli/src
 }
 
 goal_G_CORE_UNIT() {

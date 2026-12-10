@@ -708,6 +708,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Site: G-CORE-BUILD: lines 768 and 770 become two `want_last`. It needs `cmake`: it runs at the CI run of P1-6.
 - Pick check: G-CORE-BUILD "core-build": `      | build failed: core-clang-release (see build/core-clang-release/build.log)`, then the compiler's error line (a fake output in the form of `build-core.sh`; the first pick, `^(build failed|unknown config) `, missed the colon and matched only the error line)
 - Pick check: G-CORE-BUILD "README build command": `      | unknown config core-bad` (`build-core.sh --only core-bad`)
+- Site: G-CORE-C23-SUBSET: line 783 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-CORE-C23-SUBSET "c23": `      | banned: …/c23/api.c:51:static char *dup_probe(const char *s) { return strdup(s); }` (a copy of `core/src/api.c` with a call of `strdup`)
 
 ---
 
