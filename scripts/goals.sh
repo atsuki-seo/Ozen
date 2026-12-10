@@ -641,8 +641,9 @@ goal_G_REPO_SELFTESTS() {
 }
 
 goal_G_REPO_SELFTEST_COVERAGE() {
-  want_re "coverage" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
-    "$(scripts/check-selftests.sh --no-run 2>&1 | tail -n 1)"
+  want_last "coverage" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
+    '^(without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: ' -- \
+    scripts/check-selftests.sh --no-run
 }
 
 goal_G_REPO_RED_FIRST() {
