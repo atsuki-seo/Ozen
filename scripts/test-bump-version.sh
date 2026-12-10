@@ -45,10 +45,25 @@ check std-version-check "grep -q 'std: \"0.99.0\"' '$wt/tests/golden/bundle/std-
 git -C "$wt" -c user.name=t -c user.email=146819854+atsuki-seo@users.noreply.github.com -c core.hooksPath=/dev/null \
   commit -q -am "bump to 0.9.9"
 
+goal_case() {
+  local name=$1 goal=$2 out
+  cases=$((cases + 1))
+  if ! out=$("$wt/scripts/goals.sh" --root "$wt" "$goal" 2>&1); then
+    echo "FAIL $name: $goal failed:" >&2
+    sed 's/^/  /' <<< "$out" >&2
+    failed=$((failed + 1))
+  fi
+}
+
 (cd "$wt" && scripts/build-core.sh > /dev/null 2>&1)
 for g in G-CORE-GOLDEN G-CLI-TESTS G-REPO-VERSION G-DOCS-EXAMPLES; do
-  check "bumped $g" "'$wt/scripts/goals.sh' --root '$wt' $g > /dev/null 2>&1"
+  goal_case "bumped $g" "$g"
 done
+
+echo 9.9.8 > "$wt/VERSION"
+shown=$( (cases=0 failed=0; goal_case probe G-REPO-VERSION) 2>&1 >/dev/null || true)
+git -C "$wt" checkout -q -- VERSION
+check goal-output-shown "grep -q \"^  FAIL  ozen --version: got 'ozen 0.9.9', want 'ozen 9.9.8'\$\" <<< \"\$shown\""
 
 echo "bump-version: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
