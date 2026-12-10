@@ -806,6 +806,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-SAMPLE-CHECK "samples": `      | FAIL samples/miso-soup: schedule.total: got 1200 s, want 900 s` (a fake output in the form of `tests/samples/check.py`, whose failures are printed as `FAIL LINE`)
 - Site: G-SCHED-CHECK: line 871 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-SCHED-CHECK "schedcheck": `      | violation: …/sch/broken.json: deps: task 3 starts before task 2 ends`, then the `people:` violation (a copy of the schedule of `actiondef-takes-call-1` whose task 3 starts at 0)
+- Site: G-STD-CHECK: line 507 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-STD-CHECK "std-check": `      | error NAM012 arity …/bad.ozen:2:3-2:23 args=["boil", "time"]: arity` and two more `error` lines (the output of `ozen check` on a recipe with three errors, in the form that `debug std-check` prints)
 
 ---
 

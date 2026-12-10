@@ -567,7 +567,7 @@ goal_G_DOCS_SITE() {
 }
 
 goal_G_STD_CHECK() {
-  want_eq "std-check" "result ok errors=0 warnings=0 infos=0" "$($OZ debug std-check 2>&1 | tail -n 1)"
+  want_last "std-check" '^result ok errors=0 warnings=0 infos=0$' '^(error|warning|info) [A-Z]{3}[0-9]{3} ' -- $OZ debug std-check
 }
 
 goal_G_API_FORMATS() {
