@@ -138,5 +138,16 @@ elif ! grep -qxF 'goal G-REPO-WORKFLOWS: skipped (need yaml)' <<< "$msg"; then
   failed=$((failed + 1))
 fi
 
+awk '/^all_ids\(\) \{/ { print "goal_G_X_DETAILS() { want_ok \"detail\" bash -c '"'"'echo \"x.c:3: error: the detail\"; exit 1'"'"'; }" } { print }' \
+  "$here/goals.sh" > "$work/clone/scripts/goals.sh"
+printf 'G-REPO-NOREPLY\nG-X-DETAILS\n' > "$work/clone/scripts/lint.txt"
+git -C "$work/clone" add scripts/goals.sh scripts/lint.txt
+cases=$((cases + 1))
+msg=$(git -C "$work/clone" commit -q -m details 2>&1 >/dev/null || true)
+if ! grep -qxF '      | x.c:3: error: the detail' <<< "$msg"; then
+  echo "FAIL details-shown: the hook did not show the detail line of the failing goal: '$msg'" >&2
+  failed=$((failed + 1))
+fi
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

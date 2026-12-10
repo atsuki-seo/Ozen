@@ -494,19 +494,19 @@ rend_tests() {
 }
 
 r=$(new_repo); rend_tests "$r" 2 2 0
-env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks)" 0 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-equal "$r" G-REND-TESTS "goal G-REND-TESTS: pass (4 checks)" 0 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 3 2 0
-env_expect rend-tests-fewer "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-fewer "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 3 0
-env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-more "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 2 0; rm "$r/build/core-gcc-release/ozen"
-env_expect rend-tests-no-cli "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-no-cli "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 0 0 0
-env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-none "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (2 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 rend_loops() {
   local r=$1 tests=$2
@@ -528,13 +528,13 @@ JS
 }
 
 r=$(new_repo); rend_loops "$r" 8
-env_expect rend-tests-loops "$r" G-REND-TESTS "goal G-REND-TESTS: pass (6 checks)" 0 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-loops "$r" G-REND-TESTS "goal G-REND-TESTS: pass (4 checks)" 0 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_loops "$r" 8; printf 'for (const k of Object.keys({})) {\n  test(k, () => {});\n}\n' >> "$r/renderers/test/a.test.mjs"
-env_expect rend-tests-loop-unknown "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-loop-unknown "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 2 1
-env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 6 checks)" 1 "" PATH="$r/bin:$PATH"
+env_expect rend-tests-skipped "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "" PATH="$r/bin:$PATH"
 
 frozen() {
   local r=$1 d
@@ -1007,6 +1007,85 @@ none_case want-none-examined-empty 'want_none "dead links" "" 0' 'FAIL  dead lin
 none_case want-none-examined-text 'want_none "dead links" "no such file" 0' 'FAIL  dead links: examined nothing' 1
 none_case want-none-found 'want_none "dead links" 12 3' 'FAIL  dead links: 3 of 12' 1
 none_case want-none-found-empty 'want_none "dead links" 12 ""' 'FAIL  dead links:  of 12' 1
+
+# want_last, want_ok and the logs of --job (S1917-S1921).
+# lines_case NAME "GOAL-BODY" STATUS DETAILS LINE...: the goal's output holds each LINE and DETAILS detail lines.
+lines_case() {
+  local name=$1 body=$2 want_status=$3 want_details=$4 r got got_status l d bad=""
+  shift 4
+  cases=$((cases + 1))
+  r=$(new_repo); copy_goals "$r" "goal_G_X_LAST() { $body; }"
+  set +e
+  got=$("$r/scripts/goals.sh" --root "$r" G-X-LAST 2>/dev/null)
+  got_status=$?
+  set -e
+  for l in "$@"; do grep -qxF -- "$l" <<< "$got" || bad="$bad no line '$l';"; done
+  d=$(grep -c '^      | ' <<< "$got" || true)
+  [ "$d" = "$want_details" ] || bad="$bad $d detail lines, want $want_details;"
+  [ "$got_status" -eq "$want_status" ] || bad="$bad status $got_status, want $want_status;"
+  if [ -n "$bad" ]; then
+    echo "FAIL $name:$bad got '$(tr '\n' ';' <<< "$got")'" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$r"
+}
+lines_case want-last-pass "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- bash -c 'echo a; echo \"sum: 3 ok\" >&2'" 0 0 \
+  'ok    sum: sum: 3 ok' 'goal G-X-LAST: pass (1 checks)'
+lines_case want-last-pick "want_last \"sum\" '^sum: [1-9][0-9]* ok, 0 failed\$' '^FAIL ' -- printf 'ok a\nFAIL b: wrong\nok c\nsum: 3 ok, 1 failed\n'" 1 1 \
+  "FAIL  sum: got 'sum: 3 ok, 1 failed', want /^sum: [1-9][0-9]* ok, 0 failed\$/" '      | FAIL b: wrong'
+lines_case want-last-limit "want_last \"sum\" '^sum: ok\$' '^FAIL ' -- bash -c 'seq 1 41 | sed \"s/^/FAIL t/\"; echo \"sum: bad\"'" 1 41 \
+  '      | FAIL t1' '      | FAIL t40' '      | ... 1 more'
+lines_case want-last-no-pick "want_last \"sum\" '^sum: ok\$' '^FAIL ' -- printf 'one\ntwo\nsum: bad\n'" 1 3 \
+  '      | one' '      | two' '      | sum: bad'
+lines_case want-last-empty "want_last \"sum\" '^sum: ok\$' '^FAIL ' -- true" 1 1 \
+  "FAIL  sum: got '', want /^sum: ok\$/" '      | (no output)'
+lines_case want-ok-details "want_ok \"build\" bash -c 'echo \"x.c:3: error: bad\" >&2; exit 2'" 1 1 \
+  'FAIL  build: exit 2' '      | x.c:3: error: bad'
+
+r=$(new_repo)
+copy_goals "$r" "goal_G_X_LAST() { want_last \"sum\" '^sum: ok\$' '^FAIL ' -- printf 'a\nsum: ok\n'; want_ok \"run\" printf 'b\n'; }"
+mkdir -p "$r/ci"; printf 'linux ci.yml push\n' > "$r/ci/jobs.txt"; printf 'linux G-X-LAST\n' > "$r/ci/goals.txt"
+cases=$((cases + 1))
+"$r/scripts/goals.sh" --root "$r" --job linux >/dev/null 2>&1 || true
+if [ "$(cat "$r/out/goals/linux/G-X-LAST.1.log" 2>/dev/null)" != "$(printf 'a\nsum: ok')" ] ||
+   [ "$(cat "$r/out/goals/linux/G-X-LAST.2.log" 2>/dev/null)" != b ]; then
+  echo "FAIL job-logs: out/goals/linux holds '$(ls "$r/out/goals/linux" 2>/dev/null | tr '\n' ' ')'" >&2
+  failed=$((failed + 1))
+fi
+rm -rf "$r"
+
+# The six goals of S1925 name the failed item.
+tools_bin() { local r=$1 t; shift; for t in "$@"; do fake "$r" "bin/$t" 'exit 0'; done; }
+py_stubs() { mkdir -p "$1/py"; for m in yaml jsonschema openpyxl; do : > "$1/py/$m.py"; done; }
+
+r=$(new_repo); tools_bin "$r" ctest
+fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
+printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_parse ...***Failed\n\n50%% tests passed, 1 tests failed out of 2\n\nThe following tests FAILED:\n    2 - unit_parse (Failed)\nErrors while running CTest\n"; exit 8'
+env_expect details-unit "$r" G-CORE-UNIT "goal G-CORE-UNIT: FAIL (4 of 5 checks)" 1 "      |     2 - unit_parse (Failed)" PATH="$r/bin:$PATH"
+
+r=$(new_repo)
+fake "$r" scripts/check-pure.sh 'echo "disallowed symbol: build/core-gcc-release/libozen.a: fopen" >&2; echo "pure: 1 disallowed symbols, 0 disallowed includes"; exit 1'
+env_expect details-pure "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 \
+  "      | disallowed symbol: build/core-gcc-release/libozen.a: fopen" X=1
+
+r=$(new_repo); tools_bin "$r" gcc clang cmake ctest nm objdump ar node; py_stubs "$r"
+fake "$r" scripts/check-selftests.sh 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "FAIL one-case: got x" >&2
+echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1'
+env_expect details-selftests "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 1 checks)" 1 \
+  "      | failed: scripts/a.sh -> scripts/test-a.sh" PATH="$r/bin:$PATH" PYTHONPATH="$r/py"
+
+r=$(new_repo); tools_bin "$r" node cmake
+fake "$r" scripts/run-cli-tests.sh 'echo "FAIL egg-crack: got x" >&2; echo "cli: 3 cases, 1 failed"; exit 1'
+env_expect details-cli "$r" G-CLI-TESTS "goal G-CLI-TESTS: FAIL (1 of 1 checks)" 1 "      | FAIL egg-crack: got x" PATH="$r/bin:$PATH"
+
+r=$(new_repo); rend_tests "$r" 2 2 0
+printf '#!/bin/sh\nprintf "TAP version 13\\nok 1 - a\\nnot ok 2 - renders the menu\\n# tests 2\\n# suites 0\\n# pass 1\\n# fail 1\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 5\\n"\nexit 1\n' > "$r/bin/node"
+env_expect details-rend "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "      | not ok 2 - renders the menu" PATH="$r/bin:$PATH"
+
+r=$(new_repo); mkdir -p "$r/tests/golden/a"; echo 'x' > "$r/tests/golden/a/one.ozen"
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "tests/golden/a/one.ozen: failing allocation 3 of 7: leaked" >&2; echo "oom: 1 files, 8 points, 1 failures"; exit 1'
+env_expect details-oom "$r" G-CORE-OOM "goal G-CORE-OOM: FAIL (1 of 3 checks)" 1 \
+  "      | tests/golden/a/one.ozen: failing allocation 3 of 7: leaked" X=1
 
 # The call check of the core (S1900, S1907).
 r=$(new_repo); mkdir -p "$r/scripts"

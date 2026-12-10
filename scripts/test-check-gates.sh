@@ -20,6 +20,7 @@ NOREPLY=someone@example.invalid
 want_re() { :; }
 want_eq() { :; }
 want_ok() { :; }
+want_last() { :; }
 need() { :; }
 need_py() { :; }
 goal_G_AA_ONE() {
@@ -927,6 +928,44 @@ r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" '        run: |
           bash scripts/goals.sh --job linux || true'
 printf 'ci.yml\tlinux\t--job linux || true\tthe case of another line\n' > "$r/scripts/workflow-exceptions.txt"
 expect workflow-exception-other-line "$r" workflows 1 '^ci.yml: linux: swallows a failure: make \|\| :$'
+
+# nonempty: summary lines, want_last and empty lists (S1922, S1955, S1961); need reads want_last (S1962)
+SUMMARY='^G-AA-ONE: want_re "one": a summary line only; use want_last$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh 2>&1 | tail -n 1)\""
+expect summary-tail "$r" nonempty 1 "$SUMMARY"
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh | tail -1)\""
+expect summary-tail-1 "$r" nonempty 1 "$SUMMARY"
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" '  local o
+  o=$(scripts/one.sh 2>/dev/null | tail -n 1)
+  want_eq "one" "one: 1 files, 0 skipped" "$o"'
+expect summary-tail-var "$r" nonempty 1 '^G-AA-ONE: want_eq "one": a summary line only; use want_last$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_re \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' \"\$(scripts/one.sh | grep -E '^one: ')\""
+expect summary-grep "$r" nonempty 1 "$SUMMARY"
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" '  one_summary'
+cat >> "$r/scripts/goals.sh" <<'SH'
+one_summary() {
+  want_re "one" '^one: [1-9][0-9]* files, [0-9]+ skipped$' "$(scripts/one.sh 2>&1 | tail -n 1)"
+}
+SH
+expect summary-helper "$r" nonempty 1 "$SUMMARY"
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' '^FAIL ' -- scripts/one.sh"
+expect want-last-ok "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"one\" '^one: [0-9]+ files\$' '^FAIL ' -- scripts/one.sh"
+expect want-last-zero-count "$r" nonempty 1 '^G-AA-ONE: want_last "one": the first count is \[0-9\]\+'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  local re='^one: [1-9][0-9]* files\$'
+  want_last \"one\" \"\$re\" '^FAIL ' -- scripts/one.sh"
+expect want-last-nonliteral "$r" nonempty 1 '^G-AA-ONE: want_last "one": the pattern is not a literal'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"one\" '^one: [0-9]+ files\$' '^FAIL ' -- scripts/one.sh"
+printf 'G-AA-ONE\tone\tthe count of files is 0 on a machine without the tool\n' > "$r/scripts/zero-count-exceptions.txt"
+expect want-last-exception-used "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
+EMPTY='^G-CORE-BUILD: an empty list compared with ""; use want_grep0 or want_none$'
+zero_case empty-list-grep-rl 1 "$EMPTY" '  want_eq "fixme" "" "$(grep -rl FIXME no/such/dir)"'
+zero_case empty-list-find 1 "$EMPTY" "  want_eq \"c files\" '' \"\$(find no/such -name '*.c')\""
+zero_case empty-list-guarded 0 '^nonempty: [0-9]+ goals, 0 findings$' '  [ -d no/such ] || { fail "no/such missing"; return; }
+  want_eq "c files" "" "$(find no/such -name "*.c")"'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"outer\" '^outer: ok\$' '^FAIL ' -- bash scripts/outer-x.sh"
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/outer-x.sh"
+expect need-sees-want-last "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/outer-x.sh\)$'
 
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
