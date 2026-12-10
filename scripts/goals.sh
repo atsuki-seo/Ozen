@@ -265,7 +265,7 @@ goal_G_REPO_NO_PLAN_DEPS() {
 }
 
 goal_G_REPO_GATES_NEED() {
-  want_re "need" '^need: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py need 2>&1 | tail -n 1)"
+  want_last "need" '^need: [1-9][0-9]* goals, 0 findings$' '^(G-[A-Z0-9-]+|scripts/[a-z.-]+:[0-9]+): |^check-gates: ' -- python3 -B scripts/check-gates.py need
 }
 
 goal_G_REPO_WORKFLOWS() {
