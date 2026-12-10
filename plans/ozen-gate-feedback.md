@@ -718,6 +718,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-ESTIMATES-SEPARATE "model words in core/src and cli/src": `      | stale: core/src/plan.c: simmer` (an exceptions file with one line that matches nothing)
 - Site: G-CORE-FLAGS: line 783 (one per configuration) becomes one `want_last`. Its compile databases come from the CMake builds, which this machine lacks (`compile_commands.json` missing, before and after, and the detail line names the missing file): it runs at the CI run of P1-6.
 - Pick check: G-CORE-FLAGS "flags $c": `      | missing in /r/core/src/plan.c: -Wshadow -Wswitch-enum` (a compile database of two files, one without two flags)
+- Site: G-CORE-FUZZ (found by the new rule of `nonempty`, not in the list of P0-2): line 1003 checked the `fuzz-` lines taken with `grep` from the output; `want_re` now reads the whole output, so a `fuzz-T: build failed` or `configure failed` line fails it and shows in its message. It needs `cmake` and runs in the fuzz job of the schedule; `test-goals.sh` `fuzz-*` pass. With a fake `fuzz-core.sh` (a build failure and a crash): `FAIL  fuzz-core: got 'fuzz-parse: 900 execs in 600 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts;fuzz-typecheck: build failed;fuzz-schedule: 900 execs in 600 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts;', want …`
 
 ---
 
