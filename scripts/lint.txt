@@ -1,6 +1,8 @@
 # Goals that the pre-commit hook and the agents job of agents.yml run with scripts/goals.sh --lint.
-# Each one reads only tracked files and needs no build, no network, and no tool but git, bash and python3
-# with its standard library, so that a commit does not depend on the Python packages pinned for CI.
+# Each one reads only tracked files and needs no build and no network. A goal of tier 1 needs no tool but git,
+# bash and python3 with its standard library. A goal of tier 2, after the line "# tier 2", is decided by the
+# sources too but needs other tools: here it skips a missing tool, and in CI it runs in its push-class job of
+# ci/goals.txt instead, with the pinned toolchain.
 G-REPO-NOREPLY
 G-REPO-SPDX
 G-REPO-NO-THIRD-PARTY
@@ -34,3 +36,4 @@ G-REPO-NO-PLAN-DEPS
 G-REPO-SELFTEST-COVERAGE
 G-REPO-GATES-NONEMPTY
 G-REPO-GATES-NEED
+# tier 2
