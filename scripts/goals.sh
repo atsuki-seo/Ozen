@@ -949,9 +949,10 @@ goal_G_STD_STATIC() {
 
 goal_G_STD_PROVENANCE() {
   definitions
-  want_re "provenance" '^provenance: [1-9][0-9]* values, 0 without source$' "$(python3 -B tools/stdcheck/provenance.py build/definitions.json 2>&1 | tail -n 1)"
-  want_re "provenance of estimates" '^provenance: [1-9][0-9]* values, 0 without source$' \
-    "$(python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json 2>&1 | tail -n 1)"
+  want_last "provenance" '^provenance: [1-9][0-9]* values, 0 without source$' '^without source: |^no definitions |Error' -- \
+    python3 -B tools/stdcheck/provenance.py build/definitions.json
+  want_last "provenance of estimates" '^provenance: [1-9][0-9]* values, 0 without source$' '^without source: |^no definitions |Error' -- \
+    python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json
 }
 
 goal_G_STD_SOURCES() {
