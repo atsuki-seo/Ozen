@@ -476,6 +476,21 @@ def cmd_lists(repo):
             findings.append("%s: plan %s is not in progress" % (g, plan))
         elif not g.startswith(progress[plan]):
             findings.append("%s: does not start with %s, the prefix of %s" % (g, progress[plan], plan))
+    starts = {}
+    for i, line in enumerate(repo.lines("scripts/plan-goals.txt"), 1):
+        parts = line.split()
+        if parts[:2] != ["#", "range-start"]:
+            continue
+        if len(parts) != 4 or not re.fullmatch(r"[0-9a-f]{40}", parts[3]):
+            findings.append("scripts/plan-goals.txt:%d: want # range-start PLAN-FILE SHA" % i)
+            continue
+        if subprocess.run(["git", "-C", repo.root, "merge-base", "--is-ancestor", parts[3], "HEAD"],
+                          capture_output=True).returncode != 0:
+            findings.append("scripts/plan-goals.txt:%d: %s is not a commit of HEAD" % (i, parts[3]))
+        starts[parts[2]] = parts[3]
+    for plan in sorted(progress):
+        if plan not in starts:
+            findings.append("%s: in progress, but scripts/plan-goals.txt has no line # range-start %s SHA" % (plan, plan))
     standing_goals = lint + [g for _, _, g in ci_lines]
     for plan, prefix in sorted(progress.items()):
         for g in standing_goals:
@@ -1366,22 +1381,35 @@ def cmd_need(repo):
 TAG_ASSIGNMENT = re.compile(r"^\s*(?:(?:local|export|readonly|declare)\s+)?\w+=([\"']?)([\w.-]+)\1\s*$")
 
 
-def plan_hits(text):
+def repo_tags(repo):
+    out = subprocess.run(["git", "-C", repo.root, "tag", "-l"], capture_output=True, text=True)
+    names = [t for t in out.stdout.split() if not t.startswith("v")]
+    if not names:
+        return None
+    return re.compile(r"(?<![\w./-])(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True))) + r")(?![\w-])")
+
+
+def plan_hits(text, tags=None):
     hits = []
     for line in strip_comments(text).split("\n"):
         if PLAN_PATH in line:
             hits.append((PLAN_PATH, line))
         m = TAG_ASSIGNMENT.match(line)
-        if m and REVISION_TAG.fullmatch(m.group(2)) and not PLAN_TAG.fullmatch(m.group(2)):
+        if m and not PLAN_TAG.fullmatch(m.group(2)) and \
+                (REVISION_TAG.fullmatch(m.group(2)) or (tags is not None and tags.fullmatch(m.group(2)))):
             hits.append((m.group(2), line))
         for m in PLAN_TAG.finditer(line):
             hits.append((m.group(1), line))
-        for m in REVISION_TAG.finditer(line):
-            if PLAN_TAG.fullmatch(m.group(1)):
-                continue
-            near = line[max(0, m.start() - 2):m.start()] + line[m.end():m.end() + 2]
-            if re.search(r"\.\.|\^|~|:", near) or re.search(r"(?<![\w-])git\s", line):
-                hits.append((m.group(1), line))
+        found = set()
+        for pattern in [REVISION_TAG] + ([tags] if tags is not None else []):
+            for m in pattern.finditer(line):
+                if PLAN_TAG.fullmatch(m.group(1)) or (m.start(), m.group(1)) in found:
+                    continue
+                near = line[max(0, m.start() - 2):m.start()] + line[m.end():m.end() + 2]
+                if re.search(r"\.\.|\^|~|:", near) or re.search(r"(?<![\w-])git\s", line) or \
+                        re.search(r"build-plain\.sh\s", line[:m.start()]):
+                    found.add((m.start(), m.group(1)))
+                    hits.append((m.group(1), line))
     return hits
 
 
@@ -1406,7 +1434,8 @@ def cmd_plans(repo):
         f = origin or "scripts/goals.sh"
         return any(f == ef and t in line for ef, t in exceptions)
 
-    plan_vars = {v for v, val in goals.assignments.items() if plan_hits(val) or plan_hits(v + "=" + val)}
+    tags = repo_tags(repo)
+    plan_vars = {v for v, val in goals.assignments.items() if plan_hits(val, tags) or plan_hits(v + "=" + val, tags)}
     names = standing(repo, goals)
     for g in names:
         seen = set()
@@ -1415,7 +1444,7 @@ def cmd_plans(repo):
                 origin_file = "scripts/selftests.txt"
             else:
                 origin_file = origin
-            for what, line in plan_hits(text):
+            for what, line in plan_hits(text, tags):
                 if excused(origin_file, line):
                     continue
                 key = (what, origin_file)
