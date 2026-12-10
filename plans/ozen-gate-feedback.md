@@ -736,6 +736,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-NOGLOBAL "noglobal": `      | writable section: …/ng/lib.a: a.o: .bss (4 bytes)` (an archive of two objects, one with a writable global)
 - Site: G-CORE-OOM: line 764 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. This machine has no `ozen_oom_test` (no CMake build): it runs at the CI run of P1-6; `test-goals.sh` `oom-*` and `details-oom` pass.
 - Pick check: G-CORE-OOM "oom": `      | tests/golden/core/sample.ozen: failing allocation 12 of 40: leaked`, then `      | cannot read tests/golden/x.ozen` (a fake output in the form of the `fprintf` lines of `core/tests/oom/oom_test.c`)
+- Site: G-CORE-PROPS: line 798 of P0-2 (one per property) becomes one `want_last`. Here with `--local`: passed before and after (8 checks).
+- Pick check: G-CORE-PROPS "prop $t": `      | difference: tests/golden/core/sample.ozen variant 2` (with `t=reindent`, a fake output in the form of `tests/props/reindent.py`)
 
 ---
 
