@@ -820,6 +820,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Site: G-STD-SOURCES: lines 855 and 857 of P0-2 become two `want_last`. A PDF in the repository has no line of its own in `sources.py`, so that failure shows only its count. It needs `yaml`: it runs at the CI run of P1-6.
 - Pick check: G-STD-SOURCES "sources": `      | quote mismatch: Rice.water = '1.2 L'` (a fake output in the form of `tools/stdcheck/sources.py`)
 - Pick check: G-STD-SOURCES "sources of estimates": `      | provisional without search: Egg.estimates.heating.simmer.par`, then `      | missing field: mextEggs.page` (a fake output in the same form)
+- Site: G-STD-STATIC: line 839 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-STD-STATIC "std-static": `      | naming: Simmer_Now` (a copy of `build/definitions.json` with one `std` action renamed `Simmer_Now`)
 
 ---
 

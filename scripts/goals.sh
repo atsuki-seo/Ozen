@@ -943,8 +943,8 @@ goal_G_STD_LISTS() {
 
 goal_G_STD_STATIC() {
   definitions
-  want_re "std-static" '^std-static: [1-9][0-9]* definitions, 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$' \
-    "$(python3 -B tools/stdcheck/static.py build/definitions.json 2>&1 | tail -n 1)"
+  want_last "std-static" '^std-static: [1-9][0-9]* definitions, 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$' \
+    '^(naming|provisional-point|fct-inline|capability-unprovided): |^no definitions |Error' -- python3 -B tools/stdcheck/static.py build/definitions.json
 }
 
 goal_G_STD_PROVENANCE() {
