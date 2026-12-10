@@ -1073,6 +1073,8 @@ vocab_fast() {
   git -C "$1" add -A
   git -C "$1" -c user.name=t -c user.email=t@example.org commit -q -m base
 }
+stubs=$(mktemp -d)
+for m in yaml jsonschema openpyxl; do : > "$stubs/$m.py"; done
 r=$(new_repo); vocab_fast "$r"; echo b > "$r/spec/vocab/a.yaml"
 run_expect vocab-frozen-staged "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (8 checks)" "" --lint -u GITHUB_ACTIONS PYTHONPATH="$stubs"
 
@@ -1081,6 +1083,7 @@ run_expect vocab-not-staged "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (6 checks)" "u
 
 r=$(new_repo); vocab_fast "$r"; echo b > "$r/spec/vocab/a.yaml"
 run_expect vocab-job "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (6 checks)" "unittest" "--job checks" PYTHONPATH="$stubs"
+rm -rf "$stubs"
 
 r=$(new_repo); fake "$r" scripts/check-c23-subset.sh 'echo "c23: 12 allowed probes ok on 2 toolchains, 0 banned uses"'
 env_expect c23-two-toolchains "$r" G-CORE-C23-SUBSET "goal G-CORE-C23-SUBSET: pass (1 checks)" 0 "" X=1
