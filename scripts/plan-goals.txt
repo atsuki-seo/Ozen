@@ -1,2 +1,17 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
+# range-start plans/ozen-gate-feedback.md b32fe62d596fa5d815f4152e52cb8b1bb76f27c5
+G-GF-ALL plans/ozen-gate-feedback.md
+G-GF-CI plans/ozen-gate-feedback.md
+G-GF-COVERAGE plans/ozen-gate-feedback.md
+G-GF-DECISIONS plans/ozen-gate-feedback.md
+G-GF-DETAILS plans/ozen-gate-feedback.md
+G-GF-DOCS plans/ozen-gate-feedback.md
+G-GF-LINT-TIME plans/ozen-gate-feedback.md
+G-GF-LOCAL plans/ozen-gate-feedback.md
+G-GF-PICKS plans/ozen-gate-feedback.md
+G-GF-RULES plans/ozen-gate-feedback.md
+G-GF-SAME plans/ozen-gate-feedback.md
+G-GF-SELFTESTS plans/ozen-gate-feedback.md
+G-GF-TEST-FIRST plans/ozen-gate-feedback.md
+G-GF-UNCHANGED plans/ozen-gate-feedback.md
