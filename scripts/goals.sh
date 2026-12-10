@@ -1214,12 +1214,12 @@ goal_G_REND_OUTPUTS() {
   mkdir -p "$d"
   scripts/run-golden.sh $OZ tests/golden --json "$d/json" >/dev/null 2>&1
   python3 -B tests/samples/check.py --ozen $OZ --save "$d/json/samples" samples >/dev/null 2>&1
-  want_re "render-phrases" '^render-phrases: [1-9][0-9]* samples × 2 languages, 0 fallbacks, 0 fluent errors, 0 unresolved, 0 identifiers$' \
-    "$(node renderers/tools/render-all.mjs --langs ja,en --out "$d/html" "$d/json" 2>&1 | tail -n 1)"
-  want_re "html" '^html: [1-9][0-9]* files, 0 not well-formed; gantt: [0-9]+ charts, 0 overlaps, 0 out of bounds; form: [0-9]+ inputs, 0 without label, 0 quantity without unit$' \
-    "$(python3 -B tools/htmlcheck/htmlcheck.py "$d/html" 2>&1 | tail -n 1)"
-  want_re "selfcontained" '^selfcontained: [1-9][0-9]* files, 0 external references$' \
-    "$(python3 -B tools/htmlcheck/selfcontained.py "$d/html" 2>&1 | tail -n 1)"
+  want_last "render-phrases" '^render-phrases: [1-9][0-9]* samples × 2 languages, 0 fallbacks, 0 fluent errors, 0 unresolved, 0 identifiers$' \
+    '^(fallback|identifier): |Error' -- node renderers/tools/render-all.mjs --langs ja,en --out "$d/html" "$d/json"
+  want_last "html" '^html: [1-9][0-9]* files, 0 not well-formed; gantt: [0-9]+ charts, 0 overlaps, 0 out of bounds; form: [0-9]+ inputs, 0 without label, 0 quantity without unit$' \
+    '^(not well-formed|gantt): ' -- python3 -B tools/htmlcheck/htmlcheck.py "$d/html"
+  want_last "selfcontained" '^selfcontained: [1-9][0-9]* files, 0 external references$' '^external: ' -- \
+    python3 -B tools/htmlcheck/selfcontained.py "$d/html"
 }
 
 goal_G_REND_BROWSER_SAFE() {

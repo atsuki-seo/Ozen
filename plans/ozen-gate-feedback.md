@@ -768,6 +768,10 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-PLAT-WASM "worker": `      | mismatch: 3 (schedule, steps)` (a fake output in the form of `bindings/wasm/worker-test.sh`)
 - Site: G-REND-BROWSER-SAFE: line 1128 of P0-2 becomes one `want_last`. It needs `node` and `google-chrome`: it runs at the CI run of P1-6.
 - Pick check: G-REND-BROWSER-SAFE "browser": `      | mismatch: 7 (recipe-ja, shopping-en)` (a fake output in the form of `renderers/tools/browser-test.sh`)
+- Site: G-REND-OUTPUTS: lines 1118, 1120 and 1122 of P0-2 become three `want_last`. `htmlcheck.py` prints no line for a form input without a label or unit, so such a failure shows only its counts. It needs `node` and `yaml`: it runs at the CI run of P1-6.
+- Pick check: G-REND-OUTPUTS "render-phrases": `      | fallback: ja/step-simmer` (a fake output in the form of `renderers/tools/render-all.mjs`)
+- Pick check: G-REND-OUTPUTS "html": `      | not well-formed: b.html: mismatched tag: line 1, column 23` (three pages, one not well-formed)
+- Pick check: G-REND-OUTPUTS "selfcontained": `      | external: c.html: https://x.example/a.js` (three pages, one with an external script)
 
 ---
 
