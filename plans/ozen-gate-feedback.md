@@ -822,6 +822,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-STD-SOURCES "sources of estimates": `      | provisional without search: Egg.estimates.heating.simmer.par`, then `      | missing field: mextEggs.page` (a fake output in the same form)
 - Site: G-STD-STATIC: line 839 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-STD-STATIC "std-static": `      | naming: Simmer_Now` (a copy of `build/definitions.json` with one `std` action renamed `Simmer_Now`)
+- Site: G-TYPE-SEVERITY-TABLE: line 823 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-TYPE-SEVERITY-TABLE "severity": `      | mismatch: 量の不足: LIN:insufficient is error, want warning` (a copy of `core/tests/severity-examples.txt` whose second example wants `warning`)
 
 ---
 

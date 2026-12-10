@@ -925,8 +925,9 @@ goal_G_CORE_FUZZ() {
 }
 
 goal_G_TYPE_SEVERITY_TABLE() {
-  want_re "severity" '^severity: [1-9][0-9]* examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched; std checks: [1-9][0-9]* checks, 0 mismatched$' \
-    "$(python3 -B scripts/check-severity-table.py ${SEVERITY_PHASE:+--phase $SEVERITY_PHASE} core/tests/severity-examples.txt core/src/diag_codes.def stdlib 2>&1 | tail -n 1)"
+  want_last "severity" '^severity: [1-9][0-9]* examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched; std checks: [1-9][0-9]* checks, 0 mismatched$' \
+    '^(mismatch|std check): |^no examples ' -- \
+    python3 -B scripts/check-severity-table.py ${SEVERITY_PHASE:+--phase $SEVERITY_PHASE} core/tests/severity-examples.txt core/src/diag_codes.def stdlib
 }
 
 definitions() {
