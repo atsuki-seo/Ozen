@@ -772,9 +772,9 @@ goal_G_REPO_VERSION() {
 
 goal_G_CORE_BUILD() {
   need cmake gcc clang || return
-  want_eq "core-build" "core-build: 4 configs, 0 failed" "$(scripts/build-core.sh 2>&1 | tail -n 1)"
-  want_eq "README build command" "core-build: 1 configs, 0 failed" \
-    "$(scripts/build-core.sh --only core-gcc-release 2>&1 | tail -n 1)"
+  want_last "core-build" '^core-build: 4 configs, 0 failed$' '^(build failed:|unknown config) |[Ee]rror' -- scripts/build-core.sh
+  want_last "README build command" '^core-build: 1 configs, 0 failed$' '^(build failed:|unknown config) |[Ee]rror' -- \
+    scripts/build-core.sh --only core-gcc-release
 }
 
 goal_G_CORE_FLAGS() {
