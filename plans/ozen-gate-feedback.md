@@ -724,6 +724,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Test change: `test-goals.sh` `golden-empty` now wants `FAIL (5 of 5 checks)`: each configuration of G-CORE-GOLDEN wants at least one passed golden (`[1-9][0-9]*`, as `nonempty` asks), where the old `want_eq` passed `golden: 0 passed` against `n` = 0.
 - Site: G-CORE-GRAMMAR: line 730 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-GRAMMAR "grammar": `      | not covered: local_decl` (the goldens cut to one file: 71 rules not covered, 40 shown and `... 31 more`)
+- Site: G-CORE-LANG-ITEMS: line 367 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. Here with `--local`: passed before and after.
+- Pick check: G-CORE-LANG-ITEMS "lang-items": `      | literal: core/src/sema.c:5204: "combine"` (the allow list without its first line)
 
 ---
 
