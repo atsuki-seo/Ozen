@@ -1041,6 +1041,10 @@ lines_case want-last-empty "want_last \"sum\" '^sum: ok\$' '^FAIL ' -- true" 1 1
   "FAIL  sum: got '', want /^sum: ok\$/" '      | (no output)'
 lines_case want-ok-details "want_ok \"build\" bash -c 'echo \"x.c:3: error: bad\" >&2; exit 2'" 1 1 \
   'FAIL  build: exit 2' '      | x.c:3: error: bad'
+lines_case count-is-same "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 3 printf 'a\nsum: 3 ok\n'" 0 0 \
+  'ok    sum: sum: 3 ok'
+lines_case count-is-other "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 4 printf 'sum: 3 ok\n'" 1 2 \
+  "FAIL  sum: got 'count: got 3, want 4', want /^sum: [1-9][0-9]* ok\$/" '      | sum: 3 ok' '      | count: got 3, want 4'
 
 r=$(new_repo)
 copy_goals "$r" "goal_G_X_LAST() { want_last \"sum\" '^sum: ok\$' '^FAIL ' -- printf 'a\nsum: ok\n'; want_ok \"run\" printf 'b\n'; }"

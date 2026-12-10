@@ -966,6 +966,9 @@ zero_case empty-list-guarded 0 '^nonempty: [0-9]+ goals, 0 findings$' '  [ -d no
 r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"outer\" '^outer: ok\$' '^FAIL ' -- bash scripts/outer-x.sh"
 printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/outer-x.sh"
 expect need-sees-want-last "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/outer-x.sh\)$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"outer\" '^outer: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 3 bash scripts/outer-x.sh"
+printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/outer-x.sh"
+expect need-sees-count-is "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/outer-x.sh\)$'
 
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
