@@ -12,7 +12,10 @@ mkdir "$work/tree" || exit 1
 export GIT_DIR=$gitdir GIT_WORK_TREE=$work/tree GIT_INDEX_FILE=$work/index
 git checkout-index -a --prefix="$work/tree/" || exit 1
 git update-index -q --refresh >/dev/null
-out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1) && exit 0
+if out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1); then
+  grep -E '^goal .*: skipped ' <<< "$out" >&2
+  exit 0
+fi
 grep -E '^(== |FAIL|goal .*: FAIL|unknown goal)' <<< "$out" >&2
 echo "pre-commit: lint goals failed; run scripts/goals.sh --lint for the whole output" >&2
 exit 1
