@@ -758,6 +758,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-DOCS-REFERENCE "refgen": `      | differs: reference/std.md` (a worktree of HEAD with a line added to reference/std.md)
 - Site: G-DOCS-SITE: line 494 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. It needs `node`: here the two render examples mismatch, before and after; it runs at the CI run of P1-6.
 - Pick check: G-DOCS-SITE "site examples": `      | mismatched output: ozen render --kind recipe --lang ja teishoku.ozen` (the real run here, whose `node` does not start)
+- Site: G-EST-ORACLE: line 859 of P0-2 (variable, stderr dropped) becomes one `want_last`, which keeps stderr; the count check reads `last_line`. Here with `--local`: passed before and after.
+- Pick check: G-EST-ORACLE "oracle": `      | Egg simmer uncut until par: want ["simmer", "420..1080 s", "heating"], got [["simmer", "60..120 s", "heating"]]` (the oracle on the scaled variant of the package, run by a build of the broken variant: 49 differ, 40 shown and `... 9 more`)
 
 ---
 

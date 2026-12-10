@@ -957,10 +957,8 @@ goal_G_STD_SOURCES() {
 }
 
 goal_G_EST_ORACLE() {
-  local out
-  out=$(python3 -B scripts/es-oracle.py --ozen $OZ estimates 2>/dev/null | tail -n 1)
-  want_re "oracle" '^oracle: [1-9][0-9]* cases, 0 differ$' "$out"
-  want_eq "cases >= 36" 1 "$([ "$(last_num "$out" 1)" -ge 36 ] 2>/dev/null && echo 1)"
+  want_last "oracle" '^oracle: [1-9][0-9]* cases, 0 differ$' ': want \[' -- python3 -B scripts/es-oracle.py --ozen $OZ estimates
+  want_eq "cases >= 36" 1 "$([ "$(last_num "$last_line" 1)" -ge 36 ] 2>/dev/null && echo 1)"
 }
 
 goal_G_STD_PHRASES() {
