@@ -389,12 +389,15 @@ env_expect() {
   got_status=$?
   set -e
   if [ "$(tail -n 1 <<< "$got")" != "$want_last" ] || [ "$got_status" -ne "$want_status" ] ||
-     { [ -n "$want_line" ] && ! grep -qxF -- "$want_line" <<< "$got"; }; then
-    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status), want '$want_last' (status $want_status)${want_line:+ and the line '$want_line'}" >&2
+     { [ -n "$want_line" ] && ! grep -qxF -- "$want_line" <<< "$got"; } ||
+     { [ -n "$not_line" ] && grep -qxF -- "$not_line" <<< "$got"; }; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status), want '$want_last' (status $want_status)${want_line:+ and the line '$want_line'}${not_line:+ without the line '$not_line'}" >&2
     failed=$((failed + 1))
   fi
+  not_line=
   rm -rf "$repo"
 }
+not_line=
 
 fake() {
   mkdir -p "$(dirname "$1/$2")"
@@ -1065,29 +1068,35 @@ py_stubs() { mkdir -p "$1/py"; for m in yaml jsonschema openpyxl; do : > "$1/py/
 r=$(new_repo); tools_bin "$r" ctest
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_parse ...***Failed\n\n50%% tests passed, 1 tests failed out of 2\n\nThe following tests FAILED:\n    2 - unit_parse (Failed)\nErrors while running CTest\n"; exit 8'
+not_line="      | 1/2 Test #1: unit_a ...   Passed"
 env_expect details-unit "$r" G-CORE-UNIT "goal G-CORE-UNIT: FAIL (4 of 5 checks)" 1 "      |     2 - unit_parse (Failed)" PATH="$r/bin:$PATH"
 
 r=$(new_repo)
 fake "$r" scripts/check-pure.sh 'echo "disallowed symbol: build/core-gcc-release/libozen.a: fopen" >&2; echo "pure: 1 disallowed symbols, 0 disallowed includes"; exit 1'
+not_line="      | pure: 1 disallowed symbols, 0 disallowed includes"
 env_expect details-pure "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 \
   "      | disallowed symbol: build/core-gcc-release/libozen.a: fopen" X=1
 
 r=$(new_repo); tools_bin "$r" gcc clang cmake ctest nm objdump ar node; py_stubs "$r"
 fake "$r" scripts/check-selftests.sh 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "FAIL one-case: got x" >&2
 echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1'
+not_line="      | selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"
 env_expect details-selftests "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 1 checks)" 1 \
   "      | failed: scripts/a.sh -> scripts/test-a.sh" PATH="$r/bin:$PATH" PYTHONPATH="$r/py"
 
 r=$(new_repo); tools_bin "$r" node cmake
 fake "$r" scripts/run-cli-tests.sh 'echo "FAIL egg-crack: got x" >&2; echo "cli: 3 cases, 1 failed"; exit 1'
+not_line="      | cli: 3 cases, 1 failed"
 env_expect details-cli "$r" G-CLI-TESTS "goal G-CLI-TESTS: FAIL (1 of 1 checks)" 1 "      | FAIL egg-crack: got x" PATH="$r/bin:$PATH"
 
 r=$(new_repo); rend_tests "$r" 2 2 0
 printf '#!/bin/sh\nprintf "TAP version 13\\nok 1 - a\\nnot ok 2 - renders the menu\\n# tests 2\\n# suites 0\\n# pass 1\\n# fail 1\\n# cancelled 0\\n# skipped 0\\n# todo 0\\n# duration_ms 5\\n"\nexit 1\n' > "$r/bin/node"
+not_line="      | ok 1 - a"
 env_expect details-rend "$r" G-REND-TESTS "goal G-REND-TESTS: FAIL (1 of 4 checks)" 1 "      | not ok 2 - renders the menu" PATH="$r/bin:$PATH"
 
 r=$(new_repo); mkdir -p "$r/tests/golden/a"; echo 'x' > "$r/tests/golden/a/one.ozen"
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "tests/golden/a/one.ozen: failing allocation 3 of 7: leaked" >&2; echo "oom: 1 files, 8 points, 1 failures"; exit 1'
+not_line="      | oom: 1 files, 8 points, 1 failures"
 env_expect details-oom "$r" G-CORE-OOM "goal G-CORE-OOM: FAIL (1 of 3 checks)" 1 \
   "      | tests/golden/a/one.ozen: failing allocation 3 of 7: leaked" X=1
 
