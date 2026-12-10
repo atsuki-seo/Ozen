@@ -780,6 +780,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-GATES-NONEMPTY "nonempty": `      | G-REPO-SPDX: want_re "spdx": the first count is [0-9]+` (a worktree of HEAD whose `G-REPO-SPDX` pattern starts with `[0-9]+`); and `      | scripts/zero-count-exceptions.txt:2: G-REPO-SPDX nothing is not a [0-9]+ count of a goal` (a worktree of HEAD with an exception for no check). The first pick, `^G-[A-Z0-9-]+: |^check-gates: `, missed the lines of the exceptions file; the second check found it and the pick was widened before the commit.
 - Site: G-REPO-GATES-NEED: line 215 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-REPO-GATES-NEED "need": `      | G-REND-OUTPUTS: uses node without need` (a worktree of HEAD without the `need node` of `G-REND-OUTPUTS`); and `      | scripts/need-exceptions.txt:14: G-REPO-SPDX does not use node without a declaration` (a worktree of HEAD with an exception for a tool the goal does not use)
+- Site: G-REPO-NO-PLAN-DEPS: line 211 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-REPO-NO-PLAN-DEPS "plans": `      | G-REPO-SPDX: plans/` (a worktree of HEAD whose `G-REPO-SPDX` tests a file under `plans/`)
 
 ---
 
