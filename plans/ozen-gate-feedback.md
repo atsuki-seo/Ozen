@@ -795,6 +795,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-SETUP "workflows": `      | scripts/workflow-exceptions.txt:3: want WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON` (a worktree of HEAD with an exception of two fields)
 - Site: G-REPO-SPDX: line 160 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. Here with `--local`: passed before and after (2 checks).
 - Pick check: G-REPO-SPDX "spdx": `      | missing: scripts/check-english.sh` (a worktree of HEAD without the SPDX line of `scripts/check-english.sh`)
+- Site: G-REPO-TEST-NAMES: lines 389 and 392 of P0-2 (stderr dropped) become two `want_last`, which keep stderr. Here with `--local`: passed before and after (2 checks).
+- Pick check: G-REPO-TEST-NAMES "names": `      | …/tn/a.ozen: r`, then `      | …/tn/a.ozen: x` (a test with the one-letter names `r` and `x`)
+- Pick check: G-REPO-TEST-NAMES "empty parens": `      | …/tn/a.ozen: recipe r()` (the same test)
 
 ---
 

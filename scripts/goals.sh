@@ -475,12 +475,13 @@ goal_G_REPO_NO_OLD_FORMS() {
 }
 
 goal_G_REPO_TEST_NAMES() {
-  want_re "names" '^names: [1-9][0-9]* declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
-    "$(python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt \
-      tests core/tests/unit bindings/inputs 2>/dev/null | tail -n 1)"
-  want_re "empty parens" '^empty-parens: [1-9][0-9]* sources, 0 found, 0 unlisted exceptions$' \
-    "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt \
-      tests core/tests/unit bindings/inputs renderers/test/inputs 2>/dev/null | tail -n 1)"
+  want_last "names" '^names: [1-9][0-9]* declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$' \
+    '^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: |^no sources' -- \
+    python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt tests core/tests/unit bindings/inputs
+  want_last "empty parens" '^empty-parens: [1-9][0-9]* sources, 0 found, 0 unlisted exceptions$' \
+    '^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: |^no sources' -- \
+    python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt \
+    tests core/tests/unit bindings/inputs renderers/test/inputs
 }
 
 goal_G_REPO_SEPARATION() {
