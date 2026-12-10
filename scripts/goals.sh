@@ -534,16 +534,16 @@ ozen $v" "$out"
 
 goal_G_DOCS_EXAMPLES() {
   need node || return
-  want_eq "README.md" "readme: 1 examples, 0 mismatches" \
-    "$(scripts/check-readme-example.sh --readme README.md --ozen $OZ 2>&1 | tail -n 1)"
-  want_eq "cli/README.md" "readme: 2 examples, 0 mismatches" \
-    "$(scripts/check-readme-example.sh --readme cli/README.md --ozen $OZ 2>&1 | tail -n 1)"
-  want_eq "renderers/README.md" "readme: 1 examples, 0 mismatches" \
-    "$(scripts/check-readme-example.sh --readme renderers/README.md --ozen $OZ 2>&1 | tail -n 1)"
-  want_re "reference/language.md" '^readme: [1-9][0-9]* examples, 0 mismatches$' \
-    "$(scripts/check-readme-example.sh --readme reference/language.md --ozen $OZ 2>&1 | tail -n 1)"
-  want_eq "reference/estimates.md" "readme: 2 examples, 0 mismatches" \
-    "$(scripts/check-readme-example.sh --readme reference/estimates.md --ozen $OZ 2>&1 | tail -n 1)"
+  want_last "README.md" '^readme: 1 examples, 0 mismatches$' '^example [0-9]+ ' -- \
+    scripts/check-readme-example.sh --readme README.md --ozen $OZ
+  want_last "cli/README.md" '^readme: 2 examples, 0 mismatches$' '^example [0-9]+ ' -- \
+    scripts/check-readme-example.sh --readme cli/README.md --ozen $OZ
+  want_last "renderers/README.md" '^readme: 1 examples, 0 mismatches$' '^example [0-9]+ ' -- \
+    scripts/check-readme-example.sh --readme renderers/README.md --ozen $OZ
+  want_last "reference/language.md" '^readme: [1-9][0-9]* examples, 0 mismatches$' '^example [0-9]+ ' -- \
+    scripts/check-readme-example.sh --readme reference/language.md --ozen $OZ
+  want_last "reference/estimates.md" '^readme: 2 examples, 0 mismatches$' '^example [0-9]+ ' -- \
+    scripts/check-readme-example.sh --readme reference/estimates.md --ozen $OZ
 }
 
 goal_G_DOCS_REFERENCE() {
