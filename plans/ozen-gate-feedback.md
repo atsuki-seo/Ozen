@@ -683,7 +683,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: G-GF-LINT-TIME — S1916, `sleep 3` in G-API-HEADER: `median 9154 ms <= 6945 ms`. Restored: pass
 - Mutation check: test-pre-commit.sh skip-shown — S1968, show nothing on success: `the hook did not show the skipped goal: ''`. Restored: pass
 - Mutation check: test-goals.sh c23-one-toolchain — S1975, keep `[1-9][0-9]* toolchains`: `c23-one-toolchain` got `pass (1 checks)`. Restored: pass
-- Site: G-API-ESTIMATES-LAYER: lines 592, 596, 601, 604, 606, 611 and 614 become seven `want_last` (the goldens and their variants through `count_is`; the plain run keeps its stderr). Here with `--local`: the nine checks before `need_py yaml` pass after the rewrite with a build of HEAD in `build/core-gcc-release/ozen` (the older build there gave the two differences of the pick check); the sample checks run at the CI run of P1-6 (`yaml`).
+- Site: G-API-ESTIMATES-LAYER: the sites of P0-2 (530, 534, 539, 542, 544, 549, 552) become seven `want_last` (the goldens and their variants through `count_is`; the plain run keeps its stderr). Here with `--local`: the nine checks before `need_py yaml` pass after the rewrite with a build of HEAD in `build/core-gcc-release/ozen` (the older build there gave the two differences of the pick check); the sample checks run at the CI run of P1-6 (`yaml`).
 - Pick check: G-API-ESTIMATES-LAYER "broken package": `      | warning EST008 estimatesValueRange estimates/ingredients.ozen:25:13-25:17 args=["at", "0 mm"]: estimates value range` (the broken variant's output with a second EST008 line)
 - Pick check: G-API-ESTIMATES-LAYER "goldens": `      | tests/golden/estimates/expect-mixed.ozen: missing with the estimates off: warning NAM018 expectUnfulfilled expect-mixed.ozen:7:34-7:46 args=["ASM"]: expect unfulfilled` (a real run with the older build)
 - Pick check: G-API-ESTIMATES-LAYER "goldens, variant $v": `      | tests/golden/estimates/expect-mixed.ozen: only with the estimates off: warning ASM010 durationUnknown expect-mixed.ozen:7:3-7:20: duration unknown`
@@ -691,34 +691,37 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-ESTIMATES-LAYER "samples": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
 - Pick check: G-API-ESTIMATES-LAYER "samples, variant $v": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
 - Pick check: G-API-ESTIMATES-LAYER "samples, blanked inputs": `      | samples/menuD dinner: the lines other than diagnostics differ`
-- Site: G-API-FORMATS: line 566 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `yaml`: it runs at the CI run of P1-6.
+- Site: G-API-FORMATS: line 504 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `yaml`: it runs at the CI run of P1-6.
 - Pick check: G-API-FORMATS "formats": `      | tests/golden/menu/two-days.ozen: only in json: warning SCH005 scheduleOverlap [3, 4]` (a fake output in the form of `first_difference`)
-- Site: G-API-IR-INVARIANT: line 575 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
+- Site: G-API-IR-INVARIANT: line 513 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
 - Pick check: G-API-IR-INVARIANT "ir-invariant": `      | tests/golden/menu/two-days.ozen: dinner node 4 (simmer): an op without an output type` (a fake output in the form of `problems`)
-- Site: G-API-SARIF: line 993 becomes one `want_last`. Here with `--local`: passed before and after (`sarif: 869 files, 0 invalid`).
+- Site: G-API-SARIF: line 908 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after (`sarif: 869 files, 0 invalid`).
 - Pick check: G-API-SARIF "sarif": `      | invalid: …/sarif/actiondef-convert-no-args.json: $: missing version` (a copy of two outputs, one with its version key renamed)
-- Site: G-API-SCHEMA: lines 983, 985 and 986 (variable) become three `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
+- Site: G-API-SCHEMA: lines 897, 899 and 900 of P0-2 (900 a variable) become three `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
 - Pick check: G-API-SCHEMA "json": `      | invalid: …/json/actiondef-convert-no-args.result.json: $.outcome: not object` (a copy of two outputs, one with its outcome replaced by a string)
 - Pick check: G-API-SCHEMA "schema of the goldens and samples": `      | tests/golden/menu/two-days.ozen: ir/0/nodes/3: 'type' is a required property` (a fake output in the form of the validator's lines)
 - Pick check: G-API-SCHEMA "record-origins": `      | tests/golden/record/sources.ozen: dinner 0 salt : null origin`, then `      | unseen origin: supplied` (a fake output in the form of `problems` and the unseen values)
-- Site: G-BUNDLE-STABLE: line 1228 becomes one `want_last`. Here with `--local`: passed before and after.
+- Site: G-BUNDLE-STABLE: line 1143 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-BUNDLE-STABLE "order-by-name golden": `      | FAIL bundle/order-by-name`, after the diff lines `      | < xbundle {` and `      | > bundle {` (a copy of the golden with its expected output changed)
-- Site: G-CLI-TESTS: line 999 becomes one `want_last`. It needs `cmake` and `node`: it runs at the CI run of P1-6.
+- Site: G-CLI-TESTS: line 913 of P0-2 becomes one `want_last`. It needs `cmake` and `node`: it runs at the CI run of P1-6.
 - Pick check: G-CLI-TESTS "cli": `      | FAIL bundle-phrases-quote: ozen exited 2, want 0` (a copy of one case that fails at its start)
-- Site: G-CORE-BUILD: lines 768 and 770 become two `want_last`. It needs `cmake`: it runs at the CI run of P1-6.
+- Site: G-CORE-BUILD: lines 687 and 689 of P0-2 become two `want_last`. It needs `cmake`: it runs at the CI run of P1-6.
 - Pick check: G-CORE-BUILD "core-build": `      | build failed: core-clang-release (see build/core-clang-release/build.log)`, then the compiler's error line (a fake output in the form of `build-core.sh`; the first pick, `^(build failed|unknown config) `, missed the colon and matched only the error line)
 - Pick check: G-CORE-BUILD "README build command": `      | unknown config core-bad` (`build-core.sh --only core-bad`)
-- Site: G-CORE-C23-SUBSET: line 783 becomes one `want_last`. Here with `--local`: passed before and after.
+- Site: G-CORE-C23-SUBSET: line 701 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-C23-SUBSET "c23": `      | banned: …/c23/api.c:51:static char *dup_probe(const char *s) { return strdup(s); }` (a copy of `core/src/api.c` with a call of `strdup`)
-- Site: G-CORE-CURRENT-SYNTAX: line 455 (variable) becomes one `want_last`; the check that every file is checked reads `last_line`. Here with `--local`: passed before and after.
+- Site: G-CORE-CURRENT-SYNTAX: line 393 of P0-2 (variable) becomes one `want_last`; the check that every file is checked reads `last_line`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-CURRENT-SYNTAX "annotations": `      | no result: tests/golden/core/sample.ozen`, then `      | NAM022: tests/golden/record/switch-off-marked.ozen` (`check-annotations.sh` on a missing file and on a golden that gives NAM022)
-- Site: G-CORE-DIAG-REGISTRY: line 857 (variable) becomes one `want_last`; the count check reads `last_line`. Here with `--local`: passed before and after.
+- Site: G-CORE-DIAG-REGISTRY: line 771 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-DIAG-REGISTRY "diag": `      | unlisted: SYN:invalidUtf8` (`--names` with the first name left out)
-- Site: G-CORE-ESTIMATES-SEPARATE: line 444 becomes one `want_last`. Here with `--local`: passed before and after.
+- Site: G-CORE-ESTIMATES-SEPARATE: line 383 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-ESTIMATES-SEPARATE "model words in core/src and cli/src": `      | stale: core/src/plan.c: simmer` (an exceptions file with one line that matches nothing)
-- Site: G-CORE-FLAGS: line 783 (one per configuration) becomes one `want_last`. Its compile databases come from the CMake builds, which this machine lacks (`compile_commands.json` missing, before and after, and the detail line names the missing file): it runs at the CI run of P1-6.
+- Site: G-CORE-FLAGS: line 696 of P0-2 (one per configuration) becomes one `want_last`. Its compile databases come from the CMake builds, which this machine lacks (`compile_commands.json` missing, before and after, and the detail line names the missing file): it runs at the CI run of P1-6.
 - Pick check: G-CORE-FLAGS "flags $c": `      | missing in /r/core/src/plan.c: -Wshadow -Wswitch-enum` (a compile database of two files, one without two flags)
-- Site: G-CORE-FUZZ (found by the new rule of `nonempty`, not in the list of P0-2): line 1003 checked the `fuzz-` lines taken with `grep` from the output; `want_re` now reads the whole output, so a `fuzz-T: build failed` or `configure failed` line fails it and shows in its message. It needs `cmake` and runs in the fuzz job of the schedule; `test-goals.sh` `fuzz-*` pass. With a fake `fuzz-core.sh` (a build failure and a crash): `FAIL  fuzz-core: got 'fuzz-parse: 900 execs in 600 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts;fuzz-typecheck: build failed;fuzz-schedule: 900 execs in 600 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts;', want …`
+- Site: G-CORE-FUZZ (found by the new rule of `nonempty`, not in the list of P0-2): its `want_re "fuzz-core"` checked the `fuzz-` lines taken with `grep` from the output; `want_re` now reads the whole output, so a `fuzz-T: build failed` or `configure failed` line fails it and shows in its message. It needs `cmake` and runs in the fuzz job of the schedule; `test-goals.sh` `fuzz-*` pass. With a fake `fuzz-core.sh` (a build failure and a crash): `FAIL  fuzz-core: got 'fuzz-parse: 900 execs in 600 s, 3 seeds, 0 crashes, 0 leaks, 0 timeouts;fuzz-typecheck: build failed;fuzz-schedule: 900 execs in 600 s, 3 seeds, 1 crashes, 0 leaks, 0 timeouts;', want …`
+- Site: G-CORE-GOLDEN: line 724 of P0-2 (one per configuration) becomes one `want_last` through `count_is`. Here with `--local`, before and after: `core-gcc-release` passes (the build of HEAD); the three other builds here are old and fail every golden (after the rewrite: 40 `FAIL` lines and `... 1222 more` each): it runs at the CI run of P1-6.
+- Pick check: G-CORE-GOLDEN "golden $c": `      | FAIL bundle/annotation-scope` (a copy of two goldens, one with its expected output changed)
+- Test change: `test-goals.sh` `golden-empty` now wants `FAIL (5 of 5 checks)`: each configuration of G-CORE-GOLDEN wants at least one passed golden (`[1-9][0-9]*`, as `nonempty` asks), where the old `want_eq` passed `golden: 0 passed` against `n` = 0.
 
 ---
 

@@ -811,7 +811,8 @@ goal_G_CORE_GOLDEN() {
   n=$(golden_entries)
   want_ge1 "golden entries" "$n"
   for c in $CCFGS; do
-    want_eq "golden $c" "golden: $n passed, 0 failed, 0 timed out" "$(scripts/run-golden.sh "build/$c/ozen" tests/golden 2>&1 | tail -n 1)"
+    want_last "golden $c" '^golden: [1-9][0-9]* passed, 0 failed, 0 timed out$' '^(FAIL|TIMEOUT) ' -- \
+      count_is "$n" scripts/run-golden.sh "build/$c/ozen" tests/golden
   done
 }
 
