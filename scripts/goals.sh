@@ -625,11 +625,10 @@ goal_G_API_ESTIMATES_LAYER() {
 
 goal_G_REPO_TOOLS() {
   need gcc clang cmake node || return
-  local out n
-  out=$(scripts/check-tools.sh 2>&1 | tail -n 1)
-  want_re "tools" '^tools: [1-9][0-9]* checked, 0 mismatched$' "$out"
+  local n
+  want_last "tools" '^tools: [1-9][0-9]* checked, 0 mismatched$' '^(mismatch|no such file): ' -- scripts/check-tools.sh
   n=$(awk '$0 !~ /^[[:space:]]*(#|$)/ && ($3 == "" || $3 == "linux")' toolchain.txt | wc -l)
-  want_eq "tools count" "$n" "$(last_num "$out" 1)"
+  want_eq "tools count" "$n" "$(last_num "$last_line" 1)"
 }
 
 goal_G_REPO_SELFTESTS() {
