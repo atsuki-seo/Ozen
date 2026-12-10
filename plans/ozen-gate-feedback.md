@@ -746,6 +746,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-UNIT "unit $c": `      | 2/2 Test #2: unit_parse ...............***Failed    0.02 sec`, then `      | <TAB>  2 - unit_parse (Failed)` (a fake output in the form of `ctest --output-on-failure` with one failed test)
 - Site: G-DOCS-EMPTY-PARENS: line 341 of P0-2 (stderr dropped) becomes one `want_last` through `count_is` (the count of `DOCS`), which keeps stderr. Here with `--local`: passed before and after.
 - Pick check: G-DOCS-EMPTY-PARENS "empty parens": `      | …/README.md: recipe soup()` (a copy of README.md with an `ozen` block that declares `recipe soup()`)
+- Site: G-DOCS-ENGLISH: line 336 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-DOCS-ENGLISH "english": `      | core/README.md:45:これは日本語の行です。` (a worktree of HEAD with a Japanese line in core/README.md)
 
 ---
 

@@ -404,7 +404,7 @@ goal_G_DOCS_LINKS() {
 }
 
 goal_G_DOCS_ENGLISH() {
-  want_re "english" '^english: [1-9][0-9]* files, [0-9]+ allowed, 0 findings$' "$(scripts/check-english.sh 2>&1 | tail -n 1)"
+  want_last "english" '^english: [1-9][0-9]* files, [0-9]+ allowed, 0 findings$' '^[^ :]+:[0-9]+:' -- scripts/check-english.sh
 }
 
 goal_G_DOCS_EMPTY_PARENS() {
