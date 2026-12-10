@@ -671,6 +671,18 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-check-libc-calls.sh in-comment — S1904, read comments (`//` not blanked): `in-comment: got 'libc-calls: 3 files, 1 findings' (1)`. Restored: pass
 - Mutation check: test-check-libc-calls.sh allowed-no-reason — S1905, ignore the reason field (a line without a tab taken as a name): `no line /want NAME<TAB>REASON/`, the line read as `memmove` with an unused finding. Restored: pass
 - Mutation check: test-check-pure.sh allowed-from-list — S1906, keep the inline list: `allowed-from-list: got 'pure: 1 disallowed symbols, 1 disallowed includes'`. Restored: pass
+- P1-3: at `2b57bd21`, `GITHUB_ACTIONS=true scripts/goals.sh --lint` prints `tier 2: 5 goals, run by ci/goals.txt`; here the lint ran G-CORE-NOFLOAT (the 51 files at `-O0`, 8 at a time, in about 0.5 s), G-API-HEADER and G-CORE-C23-SUBSET, and skipped G-REPO-WORKFLOWS (`need yaml`) and G-VOCAB-CHECK-FAST (`need yaml jsonschema`): this machine has no `yaml`, `jsonschema` or `openpyxl` for its Python 3.14, and its `node` fails to load `libsimdjson.so.39`. `G-GF-LINT-TIME` with the two goals skipped: median 6038 ms (6055, 6038, 6032) against 6945 ms.
+- Mutation check: G-REPO-SETUP — S1907, place G-CORE-LIBC-CALLS in tier 2: `lists: 104 goals, 2 findings` (a tier-2 goal without need, and in no push-class job). Restored: pass
+- Mutation check: test-check-gates.sh tier2-marker-twice — S1909, accept any comment as the marker: `tier2-marker-twice: status 0 (want 1)`, and `tier2-marker-missing`. Restored: pass
+- Mutation check: test-goals.sh tier2-skip-local — S1910, fail as today (need fails in tier 2): `tier2-skip-local` got the FAIL of `need: clang missing`. Restored: pass
+- Mutation check: test-goals.sh tier2-ci — S1911, run tier 2 in CI: `tier2-ci` got `== G-API-HEADER` and no `tier 2:` line. Restored: pass
+- Mutation check: test-check-gates.sh tier1-needs-tool — S1912, skip the check of tier 1: `tier1-needs-tool: status 0 (want 1)`. Restored: pass
+- Mutation check: test-goals.sh nofloat-double — S1913, compile only one file: `nofloat-double` got `goal G-CORE-NOFLOAT: pass (3 checks)`. Restored: pass
+- Mutation check: G-REPO-SETUP — S1914, leave G-VOCAB-CHECK-FAST out of `ci/goals.txt`: `lists: 104 goals, 1 findings`. Restored: pass
+- Mutation check: test-goals.sh vocab-not-staged — S1915, always run the unit tests: `vocab-not-staged` and `vocab-job` got the `unittest` line. Restored: pass
+- Mutation check: G-GF-LINT-TIME — S1916, `sleep 3` in G-API-HEADER: `median 9154 ms <= 6945 ms`. Restored: pass
+- Mutation check: test-pre-commit.sh skip-shown — S1968, show nothing on success: `the hook did not show the skipped goal: ''`. Restored: pass
+- Mutation check: test-goals.sh c23-one-toolchain — S1975, keep `[1-9][0-9]* toolchains`: `c23-one-toolchain` got `pass (1 checks)`. Restored: pass
 
 ---
 
