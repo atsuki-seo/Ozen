@@ -89,10 +89,17 @@ want_ok() {
 
 last_num() { grep -oE '[0-9]+' <<< "$1" | sed -n "${2}p"; }
 
+# A tier-2 goal of the lint run here skips a missing tool: need and need_py then record it instead of failing.
+skip_missing=0
+skipped=""
+missing() {
+  if [ "$skip_missing" -eq 1 ]; then skipped="${skipped:+$skipped }$1"; else fail "need: $1 missing"; fi
+}
+
 need() {
   local t miss=0
   for t in "$@"; do
-    command -v "$t" >/dev/null 2>&1 || { fail "need: $t missing"; miss=1; }
+    command -v "$t" >/dev/null 2>&1 || { missing "$t"; miss=1; }
   done
   return $miss
 }
@@ -100,7 +107,7 @@ need() {
 need_py() {
   local m miss=0
   for m in "$@"; do
-    python3 -c "import $m" >/dev/null 2>&1 || { fail "need: $m missing"; miss=1; }
+    python3 -c "import $m" >/dev/null 2>&1 || { missing "$m"; miss=1; }
   done
   return $miss
 }
@@ -589,11 +596,7 @@ goal_G_VOCAB_FROZEN() {
   want_eq "frozen files changed" "" "$(diff <(tail -n +2 scripts/vocab-frozen.txt 2>&1) <(git ls-files -s -- $FROZEN))"
 }
 
-goal_G_VOCAB_CHECK() {
-  need_py yaml jsonschema openpyxl || return
-  local ran skipped out
-  read -r _ ran _ skipped < <(head -n 1 scripts/vocab-frozen.txt 2>/dev/null)
-  want_ge1 "frozen tests" "${ran:-0}"
+vocab_fast() {
   want_re "schema" '^schema: 11 files, 0 errors$' "$(python3 -B tools/vocabcheck/vocabcheck.py schema 2>&1 | tail -n 1)"
   want_re "check" '^check: 0 errors, ' "$(python3 -B tools/vocabcheck/vocabcheck.py check 2>&1 | tail -n 1)"
   want_re "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
@@ -604,10 +607,32 @@ goal_G_VOCAB_CHECK() {
     "$(python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml 2>&1 | tail -n 1)"
   want_re "prior-work" '^prior-work: [1-9][0-9]* elements from 4 sources, 0 unmapped, 0 without page$' \
     "$(python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md 2>&1 | tail -n 1)"
+}
+
+vocab_unit() {
+  local ran skips out
+  read -r _ ran _ skips < <(head -n 1 scripts/vocab-frozen.txt 2>/dev/null)
+  want_ge1 "frozen tests" "${ran:-0}"
   out=$(python3 -B -m unittest discover -s tools -t . -p 'test_*.py' 2>&1 | tail -n 3)
-  want_eq "unittest" "Ran $ran tests OK (skipped=$skipped)" \
+  want_eq "unittest" "Ran $ran tests OK (skipped=$skips)" \
     "$(sed -nE 's/^(Ran [0-9]+ tests?) in .*/\1/p' <<< "$out") $(tail -n 1 <<< "$out")"
+}
+
+goal_G_VOCAB_CHECK() {
+  need_py yaml jsonschema openpyxl || return
+  vocab_fast
+  vocab_unit
   want_none "pdf in repo" "$(git ls-files | wc -l)" "$(git ls-files '*.pdf' | wc -l)"
+}
+
+# In the lint, the unit tests run only when the commit changes a frozen folder.
+goal_G_VOCAB_CHECK_FAST() {
+  need_py yaml jsonschema || return
+  vocab_fast
+  if [ "$lint" -eq 1 ] && [ -n "$(git diff --cached --name-only -- $FROZEN)" ]; then
+    need_py openpyxl || return
+    vocab_unit
+  fi
 }
 
 
@@ -619,7 +644,8 @@ goal_G_VOCAB_CHECK() {
 
 nofloat() {
   local inc=$1 src=$2 hdrs=$3 f files
-  if ( for f in $src/*.c; do gcc -std=c2x -O2 -mgeneral-regs-only $inc -c "$f" -o /dev/null || exit 1; done ) >/dev/null 2>&1; then
+  # -O0 keeps every float type that the source names, and compiles in a fraction of the -O2 time.
+  if printf '%s\0' $src/*.c | xargs -0 -P 8 -I{} gcc -std=c2x -O0 -mgeneral-regs-only $inc -c {} -o /dev/null >/dev/null 2>&1; then
     pass "nofloat compile"
   else
     fail "nofloat compile"
@@ -698,7 +724,8 @@ goal_G_CORE_FLAGS() {
 }
 
 goal_G_CORE_C23_SUBSET() {
-  want_re "c23" '^c23: 12 allowed probes ok on [1-9][0-9]* toolchains, 0 banned uses$' "$(scripts/check-c23-subset.sh core/src cli/src 2>&1 | tail -n 1)"
+  need gcc clang || return
+  want_re "c23" '^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$' "$(scripts/check-c23-subset.sh core/src cli/src 2>&1 | tail -n 1)"
 }
 
 goal_G_CORE_UNIT() {
@@ -1384,8 +1411,10 @@ if [ -n "$job" ]; then
   mkdir -p out/goals
   : > "$results"
 fi
+declare -A tier2=()
 if [ "$lint" -eq 1 ]; then
   mapfile -t ids < <(grep '^G-' scripts/lint.txt)
+  while read -r g; do tier2[$g]=1; done < <(awk '/^# tier 2$/ { t = 1 } t && /^G-/' scripts/lint.txt)
   local_run=1
 fi
 [ ${#ids[@]} -gt 0 ] || usage
@@ -1410,6 +1439,7 @@ run_goal() {
 }
 
 status=0
+left=0
 for id in "${ids[@]}"; do
   fn="goal_${id//-/_}"
   if ! declare -F "$fn" >/dev/null; then
@@ -1418,11 +1448,22 @@ for id in "${ids[@]}"; do
   fi
   checks=0
   fails=0
+  skipped=""
+  skip_missing=0
+  # CI runs the tier-2 goals in their jobs of ci/goals.txt, with the pinned toolchain.
+  if [ -n "${tier2[$id]:-}" ]; then
+    if [ "${GITHUB_ACTIONS:-}" = true ]; then left=$((left + 1)); continue; fi
+    skip_missing=1
+  fi
   if [ "$summary" -eq 1 ]; then
     run_goal "$id" "$fn" >/dev/null 2>&1
   else
     echo "== $id"
     run_goal "$id" "$fn"
+  fi
+  if [ -n "$skipped" ] && [ "$fails" -eq 0 ]; then
+    if [ "$summary" -eq 1 ]; then echo "$id skipped"; else echo "goal $id: skipped (need $skipped)"; fi
+    continue
   fi
   ok=0
   [ "$fails" -eq 0 ] && [ "$checks" -gt 0 ] && ok=1
@@ -1440,4 +1481,7 @@ for id in "${ids[@]}"; do
     if [ "$ok" -eq 1 ]; then echo "$id pass"; else echo "$id fail"; fi >> "$results"
   fi
 done
+if [ "$lint" -eq 1 ] && [ "${GITHUB_ACTIONS:-}" = true ] && grep -qx '# tier 2' scripts/lint.txt; then
+  echo "tier 2: $left goals, run by ci/goals.txt"
+fi
 exit $status
