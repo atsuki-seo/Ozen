@@ -726,6 +726,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-GRAMMAR "grammar": `      | not covered: local_decl` (the goldens cut to one file: 71 rules not covered, 40 shown and `... 31 more`)
 - Site: G-CORE-LANG-ITEMS: line 367 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. Here with `--local`: passed before and after.
 - Pick check: G-CORE-LANG-ITEMS "lang-items": `      | literal: core/src/sema.c:5204: "combine"` (the allow list without its first line)
+- Site: G-CORE-LAYERS: line 378 of P0-2 becomes one `want_last`; its pick matches the tab of a finding with `[[:cntrl:]]` (GNU `grep -E` reads `\t` as `t`). Here with `--local`: passed before and after.
+- Pick check: G-CORE-LAYERS "layers": `      | ask<TAB>core/src/sema.c<TAB>printing<TAB>printing reads the output request out` (the exceptions without their first line); with a stale line added instead: `      | stale exception: dir<TAB>core/src/plan.c<TAB>noSuchName`
 
 ---
 

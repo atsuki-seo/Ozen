@@ -446,8 +446,8 @@ goal_G_CORE_TABLES() {
 }
 
 goal_G_CORE_LAYERS() {
-  want_re "layers" '^layers: [1-9][0-9]* files, [1-9][0-9]* edges, 0 findings, [0-9]+ excepted, 0 stale, 0 malformed$' \
-    "$(python3 -B scripts/check-layers.py 2>&1 | tail -n 1)"
+  want_last "layers" '^layers: [1-9][0-9]* files, [1-9][0-9]* edges, 0 findings, [0-9]+ excepted, 0 stale, 0 malformed$' \
+    '[[:cntrl:]]|^stale exception: |^ask: |: (want |not |no line )' -- python3 -B scripts/check-layers.py
 }
 
 goal_G_CORE_ESTIMATES_SEPARATE() {
