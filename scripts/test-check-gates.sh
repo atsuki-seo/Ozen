@@ -141,6 +141,9 @@ jobs:
       - uses: actions/checkout@v4
 EOF
   git -C "$dir" add -A
+  git -C "$dir" -c user.name=t -c user.email=someone@example.invalid -c core.hooksPath=/dev/null commit -q -m fixture
+  printf '# range-start plans/p.md %s\n' "$(git -C "$dir" rev-parse HEAD)" >> "$dir/scripts/plan-goals.txt"
+  git -C "$dir" add -A
   printf '%s\n' "$dir"
 }
 
@@ -979,6 +982,37 @@ expect need-sees-want-last "$r" need 1 '^G-AA-ONE: uses node without need \(scri
 r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"outer\" '^outer: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 3 bash scripts/outer-x.sh"
 printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/outer-x.sh"
 expect need-sees-count-is "$r" need 1 '^G-AA-ONE: uses node without need \(scripts/outer-x.sh\)$'
+
+# plans: every tag but v* and the new positions (S1948); range-start lines of lists (S1950)
+tagged_repo() {
+  local r
+  r=$(new_repo)
+  git -C "$r" tag "$1"
+  printf '#!/bin/sh\n%s\n' "$2" > "$r/scripts/one.sh"
+  printf '%s\n' "$r"
+}
+r=$(tagged_repo baseline 'git rev-list baseline..HEAD | wc -l')
+expect tag-any-name "$r" plans 1 '^G-AA-ONE: .*baseline \(scripts/one.sh\)'
+r=$(tagged_repo baseline 'scripts/build-plain.sh fb-start "$w"')
+expect tag-build-plain "$r" plans 1 '^G-AA-ONE: .*fb-start \(scripts/one.sh\)'
+r=$(tagged_repo baseline 'git show baseline:VERSION')
+expect tag-git-show "$r" plans 1 '^G-AA-ONE: .*baseline \(scripts/one.sh\)'
+r=$(tagged_repo baseline 'git worktree add "$w" baseline')
+expect tag-worktree-add "$r" plans 1 '^G-AA-ONE: .*baseline \(scripts/one.sh\)'
+r=$(tagged_repo v1.0.0 'git show v1.0.0:VERSION')
+expect tag-v-ok "$r" plans 0 '^plans: [0-9]+ goals, 0 findings$'
+r=$(tagged_repo baseline 'git show baseline:VERSION')
+printf 'scripts/one.sh\tbaseline:VERSION\tthe case of an exception\n' > "$r/scripts/plan-deps-exceptions.txt"
+expect tag-exception-used "$r" plans 0 '^plans: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo)
+expect range-start-ok "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
+r=$(new_repo); sed -i 's/^# range-start plans\/p.md .*/# range-start plans\/p.md 1234567/' "$r/scripts/plan-goals.txt"
+expect range-start-malformed "$r" lists 1 '^scripts/plan-goals.txt:[0-9]+: want # range-start PLAN-FILE SHA$'
+r=$(new_repo); sed -i 's/^# range-start plans\/p.md .*/# range-start plans\/p.md 0123456789abcdef0123456789abcdef01234567/' "$r/scripts/plan-goals.txt"
+expect range-start-unknown "$r" lists 1 '^scripts/plan-goals.txt:[0-9]+: 0123456789abcdef0123456789abcdef01234567 is not a commit of HEAD$'
+r=$(new_repo); sed -i '/^# range-start /d' "$r/scripts/plan-goals.txt"
+expect range-start-missing "$r" lists 1 '^plans/p.md: in progress, but scripts/plan-goals.txt has no line # range-start plans/p.md SHA$'
 
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
