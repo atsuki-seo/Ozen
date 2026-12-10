@@ -824,6 +824,13 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-STD-STATIC "std-static": `      | naming: Simmer_Now` (a copy of `build/definitions.json` with one `std` action renamed `Simmer_Now`)
 - Site: G-TYPE-SEVERITY-TABLE: line 823 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-TYPE-SEVERITY-TABLE "severity": `      | mismatch: 量の不足: LIN:insufficient is error, want warning` (a copy of `core/tests/severity-examples.txt` whose second example wants `warning`)
+- Site: G-VOCAB-CHECK-FAST: lines 590 to 600 of P0-2, in the helper `vocab_fast`, become six `want_last`; `G-VOCAB-CHECK` calls the same helper, so its six checks change with this commit. The picks of "schema" and "check" take the `error` lines only, since warnings do not fail them. It needs `yaml` and `jsonschema`: it runs at the CI run of P1-6.
+- Pick check: G-VOCAB-CHECK-FAST "schema": `      | error schemaViolation spec/vocab/units.yaml /units/3 required: dimension` (a fake output in the form of `vocabcheck.py`, with a warning line that the pick leaves out)
+- Pick check: G-VOCAB-CHECK-FAST "check": `      | error unknownState spec/vocab/actions.yaml /actions/12/after peeled` (a fake output in the same form)
+- Pick check: G-VOCAB-CHECK-FAST "lists": `      | missing: cutStyle.julienne` (a fake output in the form of `vocabcheck.py lists`)
+- Pick check: G-VOCAB-CHECK-FAST "sample": `      | expectation failed: steps: want 12, got 11` (a fake output in the form of `vocabcheck.py sample`)
+- Pick check: G-VOCAB-CHECK-FAST "sources": `      | quote mismatch: actions.simmer.time = '10 min', quote '15 min'` (a fake output in the form of `tools/vocabcheck/sources.py`)
+- Pick check: G-VOCAB-CHECK-FAST "prior-work": `      | unmapped: pw-cookml-7` (a fake output in the form of `tools/vocabcheck/priorwork.py`)
 
 ---
 

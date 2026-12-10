@@ -666,16 +666,17 @@ goal_G_VOCAB_FROZEN() {
 }
 
 vocab_fast() {
-  want_re "schema" '^schema: 11 files, 0 errors$' "$(python3 -B tools/vocabcheck/vocabcheck.py schema 2>&1 | tail -n 1)"
-  want_re "check" '^check: 0 errors, ' "$(python3 -B tools/vocabcheck/vocabcheck.py check 2>&1 | tail -n 1)"
-  want_re "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
-    "$(python3 -B tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml 2>&1 | tail -n 1)"
-  want_re "sample" '^sample: 0 errors; expectations: [1-9][0-9]* checked, 0 failed$' \
-    "$(python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml 2>&1 | tail -n 1)"
-  want_re "sources" '^sources: [1-9][0-9]* primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
-    "$(python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml 2>&1 | tail -n 1)"
-  want_re "prior-work" '^prior-work: [1-9][0-9]* elements from 4 sources, 0 unmapped, 0 without page$' \
-    "$(python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md 2>&1 | tail -n 1)"
+  want_last "schema" '^schema: 11 files, 0 errors$' '^error |Error' -- python3 -B tools/vocabcheck/vocabcheck.py schema
+  want_last "check" '^check: 0 errors, ' '^error |Error' -- python3 -B tools/vocabcheck/vocabcheck.py check
+  want_last "lists" '^lists: [1-9][0-9]* listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' \
+    '^(missing|value mismatch|relation mismatch): |Error' -- \
+    python3 -B tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml
+  want_last "sample" '^sample: 0 errors; expectations: [1-9][0-9]* checked, 0 failed$' '^error |^expectation failed: |Error' -- \
+    python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml
+  want_last "sources" '^sources: [1-9][0-9]* primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
+    '^(provisional without search|missing field|quote mismatch): |Error' -- python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml
+  want_last "prior-work" '^prior-work: [1-9][0-9]* elements from 4 sources, 0 unmapped, 0 without page$' '^(unmapped|without page): |Error' -- \
+    python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md
 }
 
 vocab_unit() {
