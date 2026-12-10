@@ -562,8 +562,8 @@ goal_G_DOCS_REFERENCE() {
 
 goal_G_DOCS_SITE() {
   need node || return
-  want_re "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' \
-    "$(python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html 2>/dev/null | tail -n 1)"
+  want_last "site examples" '^site-examples: [1-9][0-9]* examples, 0 mismatched, 0 unmapped$' '^(unmapped|mismatched) (code|output): ' -- \
+    python3 -B scripts/check-site-examples.py --ozen $OZ site/index.html
 }
 
 goal_G_STD_CHECK() {

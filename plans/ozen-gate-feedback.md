@@ -756,6 +756,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-DOCS-EXAMPLES "reference/language.md": `      | example 0 differs:` (the same pick and checker as "reference/estimates.md")
 - Site: G-DOCS-REFERENCE: line 479 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after (with the build of HEAD).
 - Pick check: G-DOCS-REFERENCE "refgen": `      | differs: reference/std.md` (a worktree of HEAD with a line added to reference/std.md)
+- Site: G-DOCS-SITE: line 494 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. It needs `node`: here the two render examples mismatch, before and after; it runs at the CI run of P1-6.
+- Pick check: G-DOCS-SITE "site examples": `      | mismatched output: ozen render --kind recipe --lang ja teishoku.ozen` (the real run here, whose `node` does not start)
 
 ---
 
