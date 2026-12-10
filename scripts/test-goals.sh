@@ -441,7 +441,7 @@ env_expect grep0-broken-pattern "$r" G-REPO-NO-THIRD-PARTY "goal G-REPO-NO-THIRD
 r=$(new_repo); mkdir -p "$r/tests/golden"
 fake "$r" scripts/golden-entries.sh 'exit 0'
 fake "$r" scripts/run-golden.sh 'echo "golden: 0 passed, 0 failed, 0 timed out"'
-env_expect golden-empty "$r" G-CORE-GOLDEN "goal G-CORE-GOLDEN: FAIL (1 of 5 checks)" 1 "" X=1
+env_expect golden-empty "$r" G-CORE-GOLDEN "goal G-CORE-GOLDEN: FAIL (5 of 5 checks)" 1 "" X=1
 
 r=$(new_repo)
 fake "$r" scripts/check-spdx.sh '[ "${1:-}" = --list ] && exit 0; echo "spdx: 0 files checked, 0 missing, 0 wrong"'
