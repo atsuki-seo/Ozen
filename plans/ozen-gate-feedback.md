@@ -740,6 +740,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-PROPS "prop $t": `      | difference: tests/golden/core/sample.ozen variant 2` (with `t=reindent`, a fake output in the form of `tests/props/reindent.py`)
 - Site: G-CORE-PURE: line 736 of P0-2 becomes one `want_last`. This machine has no `libozen.a` (before and after: `pure: library missing or without symbols`): it runs at the CI run of P1-6; `test-goals.sh` `details-pure` passes.
 - Pick check: G-CORE-PURE "pure": `      | disallowed include: …/pu/c.c: stdio.h`, then `      | disallowed symbol: …/pu/lib.a: fopen` (a source and an archive that use `fopen`)
+- Site: G-CORE-TABLES: line 373 of P0-2 becomes one `want_last`; its pick also matches the summary, which ends the detail lines. Here with `--local`: passed before and after.
+- Pick check: G-CORE-TABLES "tables": `      | concept: docs/concept.md §4.8 does not link to the removed syntax of reference/language.md` (a worktree of HEAD with the link of §4.8 changed)
 
 ---
 

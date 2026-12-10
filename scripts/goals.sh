@@ -441,8 +441,7 @@ goal_G_CORE_LANG_ITEMS() {
 }
 
 goal_G_CORE_TABLES() {
-  want_re "tables" '^tables: 10 tables, [1-9][0-9]* rows, 0 differences$' \
-    "$(python3 -B scripts/check-tables.py 2>&1 | tail -n 1)"
+  want_last "tables" '^tables: 10 tables, [1-9][0-9]* rows, 0 differences$' '^[a-z][a-z -]*: ' -- python3 -B scripts/check-tables.py
 }
 
 goal_G_CORE_LAYERS() {
