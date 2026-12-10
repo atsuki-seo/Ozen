@@ -252,8 +252,8 @@ goal_G_REPO_SETUP() {
   for h in pre-commit pre-push; do
     want_eq "$h executable in git" 1 "$(git ls-files -s .githooks/$h | grep -c '^100755 ')"
   done
-  want_re "lists" '^lists: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py lists 2>&1 | tail -n 1)"
-  want_re "workflows" '^workflows: [1-9][0-9]* jobs, 0 findings$' "$(python3 -B scripts/check-gates.py workflows 2>&1 | tail -n 1)"
+  want_last "lists" '^lists: [1-9][0-9]* goals, 0 findings$' '^[^ ]+: |^Traceback|Error' -- python3 -B scripts/check-gates.py lists
+  want_last "workflows" '^workflows: [1-9][0-9]* jobs, 0 findings$' '^[^ ]+: |^Traceback|Error' -- python3 -B scripts/check-gates.py workflows
 }
 
 goal_G_REPO_GATES_NONEMPTY() {

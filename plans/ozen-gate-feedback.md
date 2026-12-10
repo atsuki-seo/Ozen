@@ -790,6 +790,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-SELFTEST-COVERAGE "coverage": `      | without test: scripts/check-new-thing.sh` (a worktree of HEAD with a tracked checker that has no test)
 - Site: G-REPO-SEPARATION: line 400 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-REPO-SEPARATION "separation": `      | mixed: the staged files` (a worktree of HEAD with a golden output and a file of `core/src` staged together)
+- Site: G-REPO-SETUP: lines 202 and 203 of P0-2 become two `want_last`; every line of `check-gates.py` but its summary is a finding, so the pick takes each `NAME: ` line and the summary with them. Here with `--local`: passed before and after (5 checks).
+- Pick check: G-REPO-SETUP "lists": `      | G-REPO-SPDX: in no list`, then `      | linux: the call of scripts/goals.sh --job linux is not a bare line: bash scripts/goals.sh --job linux && true` (a worktree of HEAD without `G-REPO-SPDX` in `scripts/lint.txt` and with `&& true` after the call of job `linux`)
+- Pick check: G-REPO-SETUP "workflows": `      | scripts/workflow-exceptions.txt:3: want WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON` (a worktree of HEAD with an exception of two fields)
 
 ---
 
