@@ -4,6 +4,7 @@
 #include "ast.h"
 #include "lang.h"
 #include "lex.h"
+#include "text.h"
 
 typedef enum body_kind : uint8_t { BODY_PLAIN, BODY_ACTION, BODY_VARIANT } body_kind;
 typedef enum block_kind : uint8_t { BLOCK_PLAIN, BLOCK_RECIPE, BLOCK_MENU } block_kind;
@@ -705,7 +706,7 @@ static void removed_call(parser *p, ozni_index callee) {
   for (ozni_removed r = 0; r < OZNI_RM_COUNT; r++) {
     ozni_removed_row row = ozni_removed_get(r);
     size_t len = strlen(row.word);
-    if (row.kind != OZNI_RK_CALL || len < 2 || strcmp(row.word + len - 2, "()") != 0 || w.len != len - 2 ||
+    if (row.kind != OZNI_RK_CALL || len < 2 || ozni_strcmp(row.word + len - 2, "()") != 0 || w.len != len - 2 ||
         memcmp(w.p, row.word, w.len) != 0) {
       continue;
     }

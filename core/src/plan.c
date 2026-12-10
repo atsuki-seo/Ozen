@@ -1174,7 +1174,7 @@ bool ozni_sema_schedule_dish(sema *s, sched_out *o) {
   }
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);
-    d->lowered = strncmp(ozni_diag_code(d->id), "SCH", 3) == 0;
+    d->lowered = ozni_strncmp(ozni_diag_code(d->id), "SCH", 3) == 0;
   }
   return made;
 }
