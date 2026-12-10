@@ -812,6 +812,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-STD-LISTS "lists": `      | missing: cutStyle.julienne`, then `      | value mismatch: Heat.medium.level` (a fake output in the form of `tools/stdcheck/lists.py`)
 - Site: G-STD-PHRASES: line 860 of P0-2 becomes one `want_last`. It needs `node`: it runs at the CI run of P1-6.
 - Pick check: G-STD-PHRASES "phrases": `      | missing in en: action-simmer`, then `      | unknown arg in ja: step-boil: $minutes` (a fake output in the form of `renderers/tools/phrases-check.mjs`)
+- Site: G-STD-PREHEAT: lines 345 to 348 of P0-2 (variable, stderr dropped; a `want_ge1` and a `want_eq` on the summary) become one `want_last` through a new helper `preheat_run`, which prints the whole output of `check-std-preheat.py` and ends it with `preheat: N oven kinds, M without preheatTime`. Two `want_eq` would pass or fail with no details on an oven kind without `preheatTime`; one `want_last` shows its `no preheatTime:` line. The goal has one check now, not two. Here with `--local`: passed before and after.
+- Pick check: G-STD-PREHEAT "oven kinds": `      | no preheatTime: steamOven` (a copy of `scripts/goals.sh` whose `preheat_run` reads a fake output in the form of `scripts/check-std-preheat.py`, with three oven kinds and two times)
 
 ---
 

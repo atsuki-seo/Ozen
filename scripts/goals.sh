@@ -412,12 +412,17 @@ goal_G_DOCS_EMPTY_PARENS() {
     count_is "$(wc -w <<< "$DOCS")" python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS
 }
 
+preheat_run() {
+  local out kinds with
+  out=$(python3 -B scripts/check-std-preheat.py --ozen $OZ 2>&1)
+  [ -z "$out" ] || printf '%s\n' "$out"
+  kinds=$(sed -nE 's/^oven kinds: ([0-9]+), with preheatTime: [0-9]+$/\1/p' <<< "$out")
+  with=$(sed -nE 's/^oven kinds: [0-9]+, with preheatTime: ([0-9]+)$/\1/p' <<< "$out")
+  [ -z "$kinds" ] || echo "preheat: $kinds oven kinds, $((kinds - with)) without preheatTime"
+}
+
 goal_G_STD_PREHEAT() {
-  local out
-  out=$(python3 -B scripts/check-std-preheat.py --ozen $OZ 2>/dev/null | tail -n 1)
-  want_ge1 "oven kinds" "$(sed -nE 's/^oven kinds: ([0-9]+), with preheatTime: [0-9]+$/\1/p' <<< "$out")"
-  want_eq "oven kinds with preheatTime" "$(sed -nE 's/^oven kinds: ([0-9]+), .*/\1/p' <<< "$out")" \
-    "$(sed -nE 's/^oven kinds: [0-9]+, with preheatTime: ([0-9]+)$/\1/p' <<< "$out")"
+  want_last "oven kinds" '^preheat: [1-9][0-9]* oven kinds, 0 without preheatTime$' '^no preheatTime: ' -- preheat_run
 }
 
 goal_G_SAMPLE_UNUSED() {
