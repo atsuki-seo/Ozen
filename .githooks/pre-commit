@@ -16,6 +16,6 @@ if out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1); then
   grep -E '^goal .*: skipped ' <<< "$out" >&2
   exit 0
 fi
-grep -E '^(== |FAIL|goal .*: FAIL|unknown goal)' <<< "$out" >&2
+grep -E '^(== |FAIL|goal .*: FAIL|unknown goal|      \| )' <<< "$out" >&2
 echo "pre-commit: lint goals failed; run scripts/goals.sh --lint for the whole output" >&2
 exit 1
