@@ -763,6 +763,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Site: G-PLAT-LINUX: lines 920 and 921 of P0-2 become two `want_last`. It needs `swiftc` and `java`: it runs at the CI run of P1-6.
 - Pick check: G-PLAT-LINUX "swift": `      | mismatch: tests/golden/menu/two-days.ozen` (a fake output in the form of `bindings/linux/swift-test.sh`)
 - Pick check: G-PLAT-LINUX "jni": `      | Main.java:12: error: cannot find symbol` (a fake output in the form of the `javac failed` path of `bindings/android/jvm-test.sh`)
+- Site: G-PLAT-WASM: lines 927 and 928 of P0-2 become two `want_last`, the goldens through `count_is`. It needs `node`, `google-chrome` and the wasm build: it runs at the CI run of P1-6.
+- Pick check: G-PLAT-WASM "wasm golden": `      | FAIL bundle/annotation-scope` (the output of `run-golden.sh` on the changed copy of the G-CORE-GOLDEN check)
+- Pick check: G-PLAT-WASM "worker": `      | mismatch: 3 (schedule, steps)` (a fake output in the form of `bindings/wasm/worker-test.sh`)
 
 ---
 

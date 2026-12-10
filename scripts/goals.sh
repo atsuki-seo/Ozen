@@ -1023,8 +1023,9 @@ goal_G_PLAT_LINUX() {
 goal_G_PLAT_WASM() {
   need node google-chrome || return
   want_ge1 "golden entries" "$(golden_entries)"
-  want_eq "wasm golden" "golden: $(golden_entries) passed, 0 failed, 0 timed out" "$(scripts/run-golden.sh 'node build/core-wasm/ozen.js' tests/golden 2>&1 | tail -n 1)"
-  want_re "worker" '^worker: [1-9][0-9]* inputs, 0 mismatches$' "$(bindings/wasm/worker-test.sh 2>&1 | tail -n 1)"
+  want_last "wasm golden" '^golden: [1-9][0-9]* passed, 0 failed, 0 timed out$' '^(FAIL|TIMEOUT) ' -- \
+    count_is "$(golden_entries)" scripts/run-golden.sh 'node build/core-wasm/ozen.js' tests/golden
+  want_last "worker" '^worker: [1-9][0-9]* inputs, 0 mismatches$' '^mismatch: | not found$' -- bindings/wasm/worker-test.sh
   want_eq "wasm digest" "$(scripts/digest.sh build/core-gcc-release/ozen tests/golden samples)" "$(scripts/digest.sh 'node build/core-wasm/ozen.js' tests/golden samples)"
 }
 
