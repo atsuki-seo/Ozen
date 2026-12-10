@@ -948,6 +948,16 @@ one_summary() {
 }
 SH
 expect summary-helper "$r" nonempty 1 "$SUMMARY"
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" '  local o
+  o=$(scripts/one.sh 2>/dev/null | tail -n 1)
+  want_ge1 "one" "$(sed -nE "s/^one: ([0-9]+) files.*/\\1/p" <<< "$o")"'
+expect summary-ge1-var "$r" nonempty 1 '^G-AA-ONE: want_ge1 "one": a summary line only; use want_last$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" '  want_none "one" 9 "$(scripts/one.sh | tail -n 1 | grep -oE "[0-9]+ skipped")"'
+expect summary-none "$r" nonempty 1 '^G-AA-ONE: want_none "one": a summary line only; use want_last$'
+r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" '  local ran
+  ran=$(scripts/one.sh | grep -xFf <(awk "{ print \$1 }" scripts/one.txt))
+  want_ge1 "one" "$(grep -c . <<< "$ran")"'
+expect summary-grep-list "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
 r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"one\" '^one: [1-9][0-9]* files, [0-9]+ skipped\$' '^FAIL ' -- scripts/one.sh"
 expect want-last-ok "$r" nonempty 0 '^nonempty: [0-9]+ goals, 0 findings$'
 r=$(new_repo); swap_line "$r/scripts/goals.sh" "$ONE" "  want_last \"one\" '^one: [0-9]+ files\$' '^FAIL ' -- scripts/one.sh"
