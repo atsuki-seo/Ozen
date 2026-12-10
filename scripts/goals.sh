@@ -817,8 +817,8 @@ goal_G_CORE_GOLDEN() {
 }
 
 goal_G_CORE_GRAMMAR() {
-  want_re "grammar" '^grammar: [1-9][0-9]* rules, 0 not covered$' \
-    "$(python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden 2>&1 | tail -n 1)"
+  want_last "grammar" '^grammar: [1-9][0-9]* rules, 0 not covered$' '^(not covered|unknown rule): ' -- \
+    python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden
 }
 
 goal_G_CORE_PURE() {

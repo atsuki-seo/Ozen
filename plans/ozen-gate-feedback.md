@@ -722,6 +722,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Site: G-CORE-GOLDEN: line 724 of P0-2 (one per configuration) becomes one `want_last` through `count_is`. Here with `--local`, before and after: `core-gcc-release` passes (the build of HEAD); the three other builds here are old and fail every golden (after the rewrite: 40 `FAIL` lines and `... 1222 more` each): it runs at the CI run of P1-6.
 - Pick check: G-CORE-GOLDEN "golden $c": `      | FAIL bundle/annotation-scope` (a copy of two goldens, one with its expected output changed)
 - Test change: `test-goals.sh` `golden-empty` now wants `FAIL (5 of 5 checks)`: each configuration of G-CORE-GOLDEN wants at least one passed golden (`[1-9][0-9]*`, as `nonempty` asks), where the old `want_eq` passed `golden: 0 passed` against `n` = 0.
+- Site: G-CORE-GRAMMAR: line 730 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-CORE-GRAMMAR "grammar": `      | not covered: local_decl` (the goldens cut to one file: 71 rules not covered, 40 shown and `... 31 more`)
 
 ---
 
