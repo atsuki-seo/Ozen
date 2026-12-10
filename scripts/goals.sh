@@ -1121,7 +1121,8 @@ goal_G_REPO_TOOLS_CI() {
     grep -xFf <(awk '$2 == "ci.yml" && $1 != "tools" { print $1 }' ci/jobs.txt))
   want_ge1 "jobs of ci.yml that ran" "$(grep -c . <<< "$ran")"
   want_eq "jobs that ran without tools-*" "" "$(for j in $ran; do [ -s "$a/tools-$j/tools.txt" ] || printf '%s ' "$j"; done)"
-  want_re "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' "$(python3 -B scripts/check-ci-tools.py toolchain.txt "$a"/tools-*/tools.txt 2>&1 | tail -n 1)"
+  want_last "ci-tools" '^ci-tools: [1-9][0-9]* jobs, 0 mismatched$' '^mismatch: ' -- \
+    python3 -B scripts/check-ci-tools.py toolchain.txt "$a"/tools-*/tools.txt
 }
 
 goal_G_SAMPLE_CHECK() {
