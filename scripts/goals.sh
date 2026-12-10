@@ -450,8 +450,8 @@ goal_G_CORE_LAYERS() {
 }
 
 goal_G_CORE_ESTIMATES_SEPARATE() {
-  want_re "model words in core/src and cli/src" '^separate: [1-9][0-9]* files, [0-9]+ lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed$' \
-    "$(python3 -B scripts/check-estimates-separate.py scripts/estimates-separate-exceptions.txt 2>&1 | tail -n 1)"
+  want_last "model words in core/src and cli/src" '^separate: [1-9][0-9]* files, [0-9]+ lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed$' \
+    '^(not excepted|stale|ambiguous): |: want FILE' -- python3 -B scripts/check-estimates-separate.py scripts/estimates-separate-exceptions.txt
   want_grep0 "model data in stdlib/" -lE '^\s*(heating \{|hardness:)|enum Hardness|nominalCutSize' -- stdlib
 }
 
