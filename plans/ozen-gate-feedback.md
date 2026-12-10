@@ -776,6 +776,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REND-TESTS "renderer tests": `      |     not ok 2 - en`, then `      | not ok 3 - render recipe` (a fake output in the form of `node --test --test-reporter=tap` with a failing subtest)
 - Site: G-REND-VENDOR: line 1132 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after (2 checks).
 - Pick check: G-REND-VENDOR "vendor": `      | mismatch: renderers/vendor/fluent-bundle/ast.js: sha256 c718fc…` (a worktree of HEAD with a line added to the vendored `ast.js`)
+- Site: G-REPO-GATES-NONEMPTY: line 207 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-REPO-GATES-NONEMPTY "nonempty": `      | G-REPO-SPDX: want_re "spdx": the first count is [0-9]+` (a worktree of HEAD whose `G-REPO-SPDX` pattern starts with `[0-9]+`); and `      | scripts/zero-count-exceptions.txt:2: G-REPO-SPDX nothing is not a [0-9]+ count of a goal` (a worktree of HEAD with an exception for no check). The first pick, `^G-[A-Z0-9-]+: |^check-gates: `, missed the lines of the exceptions file; the second check found it and the pick was widened before the commit.
 
 ---
 

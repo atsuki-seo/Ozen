@@ -257,7 +257,7 @@ goal_G_REPO_SETUP() {
 }
 
 goal_G_REPO_GATES_NONEMPTY() {
-  want_re "nonempty" '^nonempty: [1-9][0-9]* goals, 0 findings$' "$(python3 -B scripts/check-gates.py nonempty 2>&1 | tail -n 1)"
+  want_last "nonempty" '^nonempty: [1-9][0-9]* goals, 0 findings$' '^(G-[A-Z0-9-]+|scripts/[a-z.-]+:[0-9]+): |^check-gates: ' -- python3 -B scripts/check-gates.py nonempty
 }
 
 goal_G_REPO_NO_PLAN_DEPS() {
