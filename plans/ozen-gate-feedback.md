@@ -804,6 +804,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-TOOLS-CI "ci-tools": `      | mismatch: linux: clang 16.0.0 (want 17.0.0)` (a `tools.txt` of job `linux` with another clang)
 - Site: G-SAMPLE-CHECK: line 1023 of P0-2 becomes one `want_last`. It needs `yaml`: it runs at the CI run of P1-6.
 - Pick check: G-SAMPLE-CHECK "samples": `      | FAIL samples/miso-soup: schedule.total: got 1200 s, want 900 s` (a fake output in the form of `tests/samples/check.py`, whose failures are printed as `FAIL LINE`)
+- Site: G-SCHED-CHECK: line 871 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after.
+- Pick check: G-SCHED-CHECK "schedcheck": `      | violation: …/sch/broken.json: deps: task 3 starts before task 2 ends`, then the `people:` violation (a copy of the schedule of `actiondef-takes-call-1` whose task 3 starts at 0)
 
 ---
 
