@@ -1002,7 +1002,7 @@ goal_G_API_SARIF() {
 
 goal_G_CLI_TESTS() {
   need node cmake || return
-  want_re "cli" '^cli: [1-9][0-9]* cases, 0 failed$' "$(scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli 2>&1 | tail -n 1)"
+  want_last "cli" '^cli: [1-9][0-9]* cases, 0 failed$' '^FAIL |^no tests ' -- scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli
 }
 
 goal_G_PLAT_LINUX() {

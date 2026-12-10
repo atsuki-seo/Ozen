@@ -703,6 +703,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-SCHEMA "record-origins": `      | tests/golden/record/sources.ozen: dinner 0 salt : null origin`, then `      | unseen origin: supplied` (a fake output in the form of `problems` and the unseen values)
 - Site: G-BUNDLE-STABLE: line 1228 becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-BUNDLE-STABLE "order-by-name golden": `      | FAIL bundle/order-by-name`, after the diff lines `      | < xbundle {` and `      | > bundle {` (a copy of the golden with its expected output changed)
+- Site: G-CLI-TESTS: line 999 becomes one `want_last`. It needs `cmake` and `node`: it runs at the CI run of P1-6.
+- Pick check: G-CLI-TESTS "cli": `      | FAIL bundle-phrases-quote: ozen exited 2, want 0` (a copy of one case that fails at its start)
 
 ---
 
