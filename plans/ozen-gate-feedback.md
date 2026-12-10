@@ -750,7 +750,12 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-DOCS-ENGLISH "english": `      | core/README.md:45:これは日本語の行です。` (a worktree of HEAD with a Japanese line in core/README.md)
 - Site: G-DOCS-EXAMPLES: lines 466, 468, 470, 472 and 474 of P0-2 become five `want_last`. It needs `node` (two examples render): it runs at the CI run of P1-6; here `reference/estimates.md` gives `readme: 2 examples, 0 mismatches`.
 - Pick check: G-DOCS-EXAMPLES "reference/estimates.md": `      | example 0 differs:` (a copy of reference/estimates.md with `warnings=1` in its first expected output; the full output stays in the log of `--job`)
-- Pick check: G-DOCS-EXAMPLES "README.md", "cli/README.md", "renderers/README.md" and "reference/language.md": the same pick and checker as "reference/estimates.md": `      | example 0 differs:`
+- Pick check: G-DOCS-EXAMPLES "README.md": `      | example 0 differs:` (the same pick and checker as "reference/estimates.md")
+- Pick check: G-DOCS-EXAMPLES "cli/README.md": `      | example 0 differs:` (the same pick and checker as "reference/estimates.md")
+- Pick check: G-DOCS-EXAMPLES "renderers/README.md": `      | example 0 differs:` (the same pick and checker as "reference/estimates.md")
+- Pick check: G-DOCS-EXAMPLES "reference/language.md": `      | example 0 differs:` (the same pick and checker as "reference/estimates.md")
+- Site: G-DOCS-REFERENCE: line 479 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after (with the build of HEAD).
+- Pick check: G-DOCS-REFERENCE "refgen": `      | differs: reference/std.md` (a worktree of HEAD with a line added to reference/std.md)
 
 ---
 

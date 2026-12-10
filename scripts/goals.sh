@@ -548,7 +548,7 @@ goal_G_DOCS_EXAMPLES() {
 
 goal_G_DOCS_REFERENCE() {
   local fields
-  want_re "refgen" '^refgen: 3 files, 0 differ$' "$(python3 -B tools/refgen/refgen.py --check 2>&1 | tail -n 1)"
+  want_last "refgen" '^refgen: 3 files, 0 differ$' '^differs: |^refgen: [a-z]' -- python3 -B tools/refgen/refgen.py --check
   want_eq "std entries" "$($OZ debug definitions 2>/dev/null | python3 -c 'import json,sys; print(sum(1 for d in json.load(sys.stdin)["definitions"] if d["kind"] == "action" and d["module"].startswith("std.") and not d["local"]))')" \
     "$(grep -c '^## `' reference/std.md)"
   want_ge1 "diagnostic codes" "$(grep -c '^OZNI_DIAG(' core/src/diag_codes.def)"
