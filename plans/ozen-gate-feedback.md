@@ -854,6 +854,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-check-gates.sh need-sees-want-last — S1962, read `want_ok` only (no state for `want_last`): `need-sees-want-last` and `need-sees-count-is` got status 0 (want 1). Restored: pass
 - Mutation check: G-GF-PICKS — S1967, a site with no pick check (`want_ok "fluent license"` of `G-REND-VENDOR` as a `want_last`): `pick checks >= sites (87 of 88)` failed. Restored: pass
 - P1-5 tags: the widened `plans` check found 15 reads of the local tag `base` (`cc90c6a08dc01a5b1984692dfe8600a2e63d352d`, a lightweight tag of 2026-10-30 that the remote does not have, the words listed at P0-2). The user's answer (2026-12-11): delete the tag; `git tag -d base` here. No goal read a real tag, so no read was rewritten and no exception was added. In CI the checkout fetches no tags, and the check reads the names of its patterns only.
+- Mutation check: test-check-gates.sh tag-any-name — S1948, read the old patterns only (no names of `git tag -l`): `tag-any-name`, `tag-git-show` and `tag-worktree-add` got status 0 (want 1); without the position `build-plain.sh TAG`, `tag-build-plain`. Restored: pass
+- Mutation check: G-REPO-NO-PLAN-DEPS — S1949, a read of the tag `proto-final` (`git show proto-final:VERSION`) in `G-REPO-SPDX`: `G-REPO-SPDX: proto-final`, `plans: 90 goals, 1 findings`. Restored: pass
+- Mutation check: test-check-gates.sh range-start-malformed — S1950, accept any word as the commit: `range-start-malformed` got no line `want # range-start PLAN-FILE SHA` (its finding then is that `1234567` is not a commit). Restored: pass
 
 ## 10. Risks
 
