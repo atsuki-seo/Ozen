@@ -858,6 +858,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: G-REPO-NO-PLAN-DEPS — S1949, a read of the tag `proto-final` (`git show proto-final:VERSION`) in `G-REPO-SPDX`: `G-REPO-SPDX: proto-final`, `plans: 90 goals, 1 findings`. Restored: pass
 - Mutation check: test-check-gates.sh range-start-malformed — S1950, accept any word as the commit: `range-start-malformed` got no line `want # range-start PLAN-FILE SHA` (its finding then is that `1234567` is not a commit). Restored: pass
 - Mutation check: G-GF-RULES — S1951, the old sentence kept in `.rulesync/rules/overview.md`: `range rule in .rulesync/rules/overview.md: got '0', want '1'`. Restored: pass. The generated files came from `scripts/rulesync.sh generate` once the user had fixed `node` here (2026-12-11).
+- P1-6 `G-CORE-UNIT`: the first run of the goal here (cmake 4.5.1 present since 2026-12-11) failed all four configurations with `count: got 1, want 29`: `ctest` 4 ends a run without failures with `100% tests passed out of 29`, without `, 0 tests failed`, and `ctest_run` read the form of `ctest` 3.28 only. The case `unit-ctest-4` came first; `ctest_run` now reads both forms. The old site, an exact `want_eq` on the line of 3.28, would have failed here too.
+- P1-6 `G-VOCAB-CHECK`: fails here with `unittest: 122 tests ran, 0 skipped, OK` against the frozen `skipped 1`: the test of `tools/fct/test_extract.py` that reads the MEXT Excel file runs here, where `data/mext-fct-2023/source/` (ignored by git) holds the file, and is skipped in CI. The old site failed the same way (`Ran 122 tests OK` against `Ran 122 tests OK (skipped=1)`).
 
 ## 10. Risks
 

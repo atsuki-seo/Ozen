@@ -811,7 +811,8 @@ ctest_run() {
   local out
   out=$(ctest --test-dir "$1" --output-on-failure 2>&1)
   printf '%s\n' "$out"
-  sed -nE 's/^([0-9]+)% tests passed, ([0-9]+) tests failed out of ([0-9]+)$/unit: \3 tests, \2 failed, \1% passed/p' <<< "$out"
+  sed -nE -e 's/^([0-9]+)% tests passed, ([0-9]+) tests failed out of ([0-9]+)$/unit: \3 tests, \2 failed, \1% passed/p' \
+    -e 's/^([0-9]+)% tests passed out of ([0-9]+)$/unit: \2 tests, 0 failed, \1% passed/p' <<< "$out"
 }
 
 goal_G_CORE_UNIT() {
