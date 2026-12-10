@@ -81,10 +81,59 @@ want_none() {
   fi
 }
 
+details() {
+  local f=$1 pick=$2 max=${OZEN_DETAIL_LINES:-40} n
+  if [ ! -s "$f" ]; then
+    echo "      | (no output)"
+    return
+  fi
+  n=0
+  [ -z "$pick" ] || n=$(grep -cE -- "$pick" "$f")
+  if [ "$n" -gt 0 ]; then
+    grep -E -- "$pick" "$f" | head -n "$max" | sed 's/^/      | /'
+  else
+    n=$(grep -c '' "$f")
+    head -n "$max" "$f" | sed 's/^/      | /'
+  fi
+  [ "$n" -le "$max" ] || echo "      | ... $((n - max)) more"
+}
+
+keep_log() {
+  [ -z "$job" ] || cp "$1" "out/goals/$job/$id.$((checks + 1)).log"
+}
+
 want_ok() {
-  local label=$1
+  local label=$1 out st
   shift
-  if "$@" >/dev/null 2>&1; then pass "$label"; else fail "$label: exit $?"; fi
+  out=$(mktemp)
+  "$@" > "$out" 2>&1
+  st=$?
+  keep_log "$out"
+  if [ "$st" -eq 0 ]; then
+    pass "$label"
+  else
+    fail "$label: exit $st"
+    details "$out" ""
+  fi
+  rm -f "$out"
+}
+
+last_line=""
+want_last() {
+  local label=$1 re=$2 pick=$3 out
+  shift 3
+  [ "${1:-}" = -- ] && shift
+  out=$(mktemp)
+  "$@" > "$out" 2>&1
+  keep_log "$out"
+  last_line=$(tail -n 1 "$out")
+  if [ -n "$last_line" ] && [[ $last_line =~ $re ]]; then
+    pass "$label: $last_line"
+  else
+    fail "$label: got '$last_line', want /$re/"
+    details "$out" "$pick"
+  fi
+  rm -f "$out"
 }
 
 last_num() { grep -oE '[0-9]+' <<< "$1" | sed -n "${2}p"; }
@@ -221,7 +270,7 @@ goal_G_REPO_WORKFLOWS() {
   want_eq "agents: push range" 1 "$(grep -cF 'OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}' $a 2>/dev/null)"
   want_eq "agents: generate check step" 0 "$(grep -c 'generate --check' $a 2>/dev/null)"
   want_eq "ci: lint step" 0 "$(grep -c 'goals.sh --lint' $c 2>/dev/null)"
-  out=$(python3 -B - $c $f 2>&1 <<'PY'
+  out=$(python3 -B - $c $f $a 2>&1 <<'PY'
 import sys, yaml
 bad = []
 def want(ok, what):
@@ -256,6 +305,12 @@ made = [i for i, s in enumerate(pub) if "gh release create" in s]
 ran = [i for i, s in enumerate(pub) if "goals.sh --job publish" in s]
 want(len(made) == 1 and len(ran) == 1 and made[0] < ran[0], "release: --job publish after the release")
 want(any("goals-publish" in s for s in pub[ran[0]:] if ran), "release: goals-publish")
+for name, wf in zip(("ci", "release", "agents"), (d, r, yaml.safe_load(open(sys.argv[3])))):
+    for j, job in (wf.get("jobs") or {}).items():
+        for st in (job or {}).get("steps") or []:
+            w = st.get("with") or {}
+            if str(w.get("name", "")).startswith("goals-"):
+                want(w.get("path") == "out/goals", "%s: %s: %s holds out/goals" % (name, j, w["name"]))
 print("\n".join(bad))
 PY
 )
@@ -1408,7 +1463,8 @@ if [ -n "$job" ]; then
   mapfile -t ids < <(awk -v j="$job" '$1 == j { print $2 }' ci/goals.txt)
   local_run=1
   results=out/goals/$job.txt
-  mkdir -p out/goals
+  rm -rf "out/goals/$job"
+  mkdir -p "out/goals/$job"
   : > "$results"
 fi
 declare -A tier2=()
