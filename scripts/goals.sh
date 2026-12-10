@@ -429,8 +429,8 @@ goal_G_SAMPLE_UNUSED() {
 }
 
 goal_G_CORE_LIMIT_PAIRS() {
-  want_re "limit pairs" '^limit-pairs: [1-9][0-9]* pairs, 0 not exact$' \
-    "$(python3 -B scripts/check-limit-pairs.py --ozen $OZ tests/golden 2>/dev/null | tail -n 1)"
+  want_last "limit pairs" '^limit-pairs: [1-9][0-9]* pairs, 0 not exact$' '^not exact: ' -- \
+    python3 -B scripts/check-limit-pairs.py --ozen $OZ tests/golden
 }
 
 goal_G_CORE_LANG_ITEMS() {

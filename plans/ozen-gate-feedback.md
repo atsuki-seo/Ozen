@@ -730,6 +730,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-LAYERS "layers": `      | ask<TAB>core/src/sema.c<TAB>printing<TAB>printing reads the output request out` (the exceptions without their first line); with a stale line added instead: `      | stale exception: dir<TAB>core/src/plan.c<TAB>noSuchName`
 - Site: G-CORE-LIBC-CALLS (added at P1-2 in the summary form): its `want_re` becomes one `want_last`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-LIBC-CALLS "libc-calls": `      | core/src/plan.c:1181: strcmp` (a copy of the core with a call of `strcmp` appended)
+- Site: G-CORE-LIMIT-PAIRS: line 362 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. Here with `--local`: passed before and after.
+- Pick check: G-CORE-LIMIT-PAIRS "limit pairs": `      | not exact: …/lp/kitchen-exact: --max-input-bytes 116 gives no SYN010` (a copy of `limits-shared/kitchen-exact` with its limit raised by one)
 
 ---
 
