@@ -118,6 +118,15 @@ want_ok() {
   rm -f "$out"
 }
 
+count_is() {
+  local n=$1 out got
+  shift
+  out=$("$@" 2>&1)
+  printf '%s\n' "$out"
+  got=$(last_num "$(tail -n 1 <<< "$out")" 1)
+  [ "$got" = "$n" ] || echo "count: got ${got:-none}, want $n"
+}
+
 last_line=""
 want_last() {
   local label=$1 re=$2 pick=$3 out
