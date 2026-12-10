@@ -1008,6 +1008,19 @@ none_case want-none-examined-text 'want_none "dead links" "no such file" 0' 'FAI
 none_case want-none-found 'want_none "dead links" 12 3' 'FAIL  dead links: 3 of 12' 1
 none_case want-none-found-empty 'want_none "dead links" 12 ""' 'FAIL  dead links:  of 12' 1
 
+# The call check of the core (S1900, S1907).
+r=$(new_repo); mkdir -p "$r/scripts"
+printf 'print("libc-calls: 3 files, 0 findings")\n' > "$r/scripts/check-libc-calls.py"
+env_expect libc-calls-pass "$r" G-CORE-LIBC-CALLS "goal G-CORE-LIBC-CALLS: pass (1 checks)" 0 "" X=1
+
+r=$(new_repo); mkdir -p "$r/scripts"
+printf 'import sys\nprint("core/src/a.c:1: strcmp")\nprint("libc-calls: 3 files, 1 findings")\nsys.exit(1)\n' > "$r/scripts/check-libc-calls.py"
+env_expect libc-calls-finding "$r" G-CORE-LIBC-CALLS "goal G-CORE-LIBC-CALLS: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo); mkdir -p "$r/scripts"
+printf 'print("libc-calls: 0 files, 0 findings")\n' > "$r/scripts/check-libc-calls.py"
+env_expect libc-calls-no-files "$r" G-CORE-LIBC-CALLS "goal G-CORE-LIBC-CALLS: FAIL (1 of 1 checks)" 1 "" X=1
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2

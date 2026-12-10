@@ -48,5 +48,11 @@ expect library-without-symbols "pure: library missing or without symbols: $work/
 mkdir -p "$work/empty"
 expect empty-input "pure: no C sources in $work/empty" 1 "$work/empty" "$work/ok/lib.a"
 
+mkdir -p "$work/list"
+printf '#include <stdio.h>\nint p(void) { return puts("x"); }\n' > "$work/list/e.c"
+gcc -c "$work/list/e.c" -o "$work/list/e.o" && ar rcs "$work/list/lib.a" "$work/list/e.o"
+printf 'memcpy\tcopies\nputs\tthe case of a name added to the list\n' > "$work/list/allowed.txt"
+expect allowed-from-list "pure: 0 disallowed symbols, 1 disallowed includes" 1 --allowed "$work/list/allowed.txt" "$work/list" "$work/list/lib.a"
+
 echo "test-check-pure: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
