@@ -760,6 +760,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-DOCS-SITE "site examples": `      | mismatched output: ozen render --kind recipe --lang ja teishoku.ozen` (the real run here, whose `node` does not start)
 - Site: G-EST-ORACLE: line 859 of P0-2 (variable, stderr dropped) becomes one `want_last`, which keeps stderr; the count check reads `last_line`. Here with `--local`: passed before and after.
 - Pick check: G-EST-ORACLE "oracle": `      | Egg simmer uncut until par: want ["simmer", "420..1080 s", "heating"], got [["simmer", "60..120 s", "heating"]]` (the oracle on the scaled variant of the package, run by a build of the broken variant: 49 differ, 40 shown and `... 9 more`)
+- Site: G-PLAT-LINUX: lines 920 and 921 of P0-2 become two `want_last`. It needs `swiftc` and `java`: it runs at the CI run of P1-6.
+- Pick check: G-PLAT-LINUX "swift": `      | mismatch: tests/golden/menu/two-days.ozen` (a fake output in the form of `bindings/linux/swift-test.sh`)
+- Pick check: G-PLAT-LINUX "jni": `      | Main.java:12: error: cannot find symbol` (a fake output in the form of the `javac failed` path of `bindings/android/jvm-test.sh`)
 
 ---
 

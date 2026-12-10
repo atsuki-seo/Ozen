@@ -1016,8 +1016,8 @@ goal_G_PLAT_LINUX() {
   need nm gcc swiftc java javac || return
   want_eq "dynamic symbols" "recipe_build recipe_default_config recipe_free_string " \
     "$(nm -D --defined-only build/core-gcc-release/libozen.so | awk 'NF==3{print $3}' | grep -vE '^(_init|_fini)$' | sort | tr '\n' ' ')"
-  want_re "swift" '^swift: [1-9][0-9]* inputs, 0 mismatches$' "$(bindings/linux/swift-test.sh build/core-gcc-release 2>&1 | tail -n 1)"
-  want_re "jni" '^jni: [1-9][0-9]* inputs, 0 mismatches$' "$(bindings/android/jvm-test.sh build/core-gcc-release 2>&1 | tail -n 1)"
+  want_last "swift" '^swift: [1-9][0-9]* inputs, 0 mismatches$' '^mismatch: |[Ee]rror' -- bindings/linux/swift-test.sh build/core-gcc-release
+  want_last "jni" '^jni: [1-9][0-9]* inputs, 0 mismatches$' '^mismatch: |[Ee]rror' -- bindings/android/jvm-test.sh build/core-gcc-release
 }
 
 goal_G_PLAT_WASM() {
