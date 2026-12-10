@@ -835,6 +835,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-VOCAB-CHECK "unittest": `      | FAIL: test_b (tools.one.test_one.One.test_b)`, then `      | AssertionError: 1 != 2` (the output of `unittest` on a test that fails, with the summary of `unittest_run`)
 
 ---
+- P1-4 `nonempty` and `need`: the change of `scripts/check-gates.py` came in two commits. The first (`059fb3d5`) read `want_last` and `count_is` in the scan of `need`, put the rules on patterns to the `REGEX` of `want_last` (S1961, S1962), and added the readers of the second; the second, after the sites, adds the findings of S1922 and S1955, since with the old sites in place the lint would have refused every commit of a site. A test commit (`720a3baf`) stands between them.
+- P1-4 S1922 widened: the rule reads the compared sides of `want_ge1` and `want_none` too, and follows a variable that a compared word reads (`G-STD-PREHEAT` took its summary through `sed` on a variable, `G-CORE-FUZZ` through a variable); S1922 names `want_re` and `want_eq` only. A `grep` that takes its patterns from a file (`-f`, `--file`) filters a list and is not a summary: the second commit found `G-REPO-TOOLS-CI` (`gh run view … | grep -xFf <(awk …)`, the names of the jobs that ran) and the case `summary-grep-list` was added before the rule was narrowed.
 
 ## 10. Risks
 

@@ -1014,7 +1014,7 @@ def substitution(word):
 
 
 def grep_options(args):
-    count = given = recursive = names = False
+    count = given = from_file = recursive = names = False
     operands = []
     rest = iter(args)
     options = True
@@ -1029,9 +1029,11 @@ def grep_options(args):
             names = names or t in ("--files-with-matches", "--files-without-match")
             if t in ("--regexp", "--file"):
                 given = True
+                from_file = from_file or t == "--file"
                 next(rest, None)
             elif t.startswith(("--regexp=", "--file=")):
                 given = True
+                from_file = from_file or t.startswith("--file=")
         elif options and t.startswith("-") and len(t) > 1:
             for j, ch in enumerate(t[1:]):
                 count = count or ch == "c"
@@ -1039,16 +1041,17 @@ def grep_options(args):
                 names = names or ch in "lL"
                 if ch in "efmABCdD":
                     given = given or ch in "ef"
+                    from_file = from_file or ch == "f"
                     if j == len(t) - 2:
                         next(rest, None)
                     break
         else:
             operands.append(a)
-    return count, recursive, names, operands if given else operands[1:]
+    return count, from_file, recursive, names, operands if given else operands[1:]
 
 
 def grep_reads_input(args):
-    count, _, _, files = grep_options(args)
+    count, _, _, _, files = grep_options(args)
     return count and not files
 
 
@@ -1083,8 +1086,8 @@ def summary_line(text):
     if name == "tail":
         return "-1" in lits or "-n1" in lits or any(a == "-n" and b == "1" for a, b in zip(lits, lits[1:]))
     if name == "grep":
-        count, _, _, files = grep_options(args)
-        return not count and not files
+        count, from_file, _, _, files = grep_options(args)
+        return not count and not from_file and not files
     return False
 
 
@@ -1093,7 +1096,7 @@ def listed_folder(text):
         name = literal(name)
         words = [a for a in args if not (literal(a) or "").startswith("-")]
         if name == "grep":
-            _, recursive, names, files = grep_options(args)
+            _, _, recursive, names, files = grep_options(args)
             if recursive and names and files:
                 return files[-1]
         elif name == "find" and words:
@@ -1177,8 +1180,17 @@ def cmd_nonempty(repo):
                 scans[fn] = Scan("\n".join(goals.functions[fn]))
             scan = scans[fn]
             helper = fn != goals.goals[g]
+            fn_text = "\n".join(goals.functions[fn])
             for name, args, _ in scan.commands:
                 name = literal(name)
+                sides = {"want_re": args[2:3], "want_eq": args[1:3], "want_ge1": args[1:2], "want_none": args[1:3]}.get(name, [])
+                if any(summary_line(t) for w in sides for t in read_texts(w, scan)):
+                    findings.append('%s: %s "%s": a summary line only; use want_last' % (g, name, display(args[0])))
+                if name == "want_eq" and len(args) >= 3 and "" in (literal(args[1]), literal(args[2])):
+                    other = args[2] if literal(args[1]) == "" else args[1]
+                    folders = [f for f in map(listed_folder, compared_texts(other, scan)) if f is not None]
+                    if any(not guarded(f, fn_text) for f in folders):
+                        findings.append('%s: an empty list compared with ""; use want_grep0 or want_none' % g)
                 if name in ("want_re", "want_last") and len(args) >= 2:
                     label = display(args[0])
                     text, expanded = pattern_text(args[1])
