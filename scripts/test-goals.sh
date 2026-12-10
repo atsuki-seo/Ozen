@@ -1021,6 +1021,77 @@ r=$(new_repo); mkdir -p "$r/scripts"
 printf 'print("libc-calls: 0 files, 0 findings")\n' > "$r/scripts/check-libc-calls.py"
 env_expect libc-calls-no-files "$r" G-CORE-LIBC-CALLS "goal G-CORE-LIBC-CALLS: FAIL (1 of 1 checks)" 1 "" X=1
 
+# Tier 2 of the lint and its goals (S1909-S1911, S1913, S1915, S1975).
+# run_expect NAME REPO STATUS LINE NOT-LINE "GOALS-ARGS" ENV...: LINE is in the output, NOT-LINE is not.
+run_expect() {
+  local name=$1 repo=$2 want_status=$3 want_line=$4 not_line=$5 args=$6 got got_status
+  shift 6
+  cases=$((cases + 1))
+  git -C "$repo" add -A
+  set +e
+  # shellcheck disable=SC2086
+  got=$(env "$@" "$goals" --root "$repo" $args 2>/dev/null)
+  got_status=$?
+  set -e
+  if [ "$got_status" -ne "$want_status" ] || ! grep -qxF -- "$want_line" <<< "$got" ||
+     { [ -n "$not_line" ] && grep -qF -- "$not_line" <<< "$got"; }; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")' (status $got_status), want the line '$want_line' (status $want_status)${not_line:+ and no '$not_line'}" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$repo"
+}
+no_clang=$(path_without clang)
+r=$(new_repo); licenses "$r"; mkdir -p "$r/scripts"; printf 'G-REPO-LICENSE-TEXT\n# tier 2\nG-API-HEADER\n' > "$r/scripts/lint.txt"
+run_expect tier2-skip-local "$r" 0 "goal G-API-HEADER: skipped (need clang)" "" --lint -u GITHUB_ACTIONS PATH="$no_clang"
+
+r=$(new_repo); licenses "$r"; mkdir -p "$r/scripts"; printf 'G-REPO-LICENSE-TEXT\n# tier 2\nG-API-HEADER\n' > "$r/scripts/lint.txt"
+run_expect tier2-ci "$r" 0 "tier 2: 1 goals, run by ci/goals.txt" "== G-API-HEADER" --lint GITHUB_ACTIONS=true
+
+nofloat_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core/src" "$r/core/include"
+  printf 'int a(int x) { return x; }\n' > "$r/core/src/a.c"
+  printf 'int a(int x);\n' > "$r/core/include/x.h"
+  printf 'int b(int x);\n' > "$r/core/src/y.h"
+  printf '%s\n' "$r"
+}
+# The double comes from token pasting, so only the compile sees it, and only in the second file.
+r=$(nofloat_repo); printf '#define T(a, b) a##b\nT(dou, ble) b(T(dou, ble) x) { return x * 2; }\n' > "$r/core/src/b.c"
+env_expect nofloat-double "$r" G-CORE-NOFLOAT "goal G-CORE-NOFLOAT: FAIL (1 of 3 checks)" 1 "" X=1
+
+r=$(nofloat_repo); printf 'int b(int x) { return x * 2; }\n' > "$r/core/src/b.c"
+env_expect nofloat-clean "$r" G-CORE-NOFLOAT "goal G-CORE-NOFLOAT: pass (3 checks)" 0 "" X=1
+
+# vocab_fast REPO: the fixture of vocab_check, committed, with a lint list and the job lists of G-VOCAB-CHECK-FAST.
+vocab_fast() {
+  vocab_check "$1" 3 1 3 1
+  mkdir -p "$1/spec/vocab" "$1/ci"
+  echo a > "$1/spec/vocab/a.yaml"
+  printf '# tier 2\nG-VOCAB-CHECK-FAST\n' > "$1/scripts/lint.txt"
+  printf 'checks ci.yml push\n' > "$1/ci/jobs.txt"
+  printf 'checks G-VOCAB-CHECK-FAST\n' > "$1/ci/goals.txt"
+  git -C "$1" add -A
+  git -C "$1" -c user.name=t -c user.email=t@example.org commit -q -m base
+}
+r=$(new_repo); vocab_fast "$r"; echo b > "$r/spec/vocab/a.yaml"
+run_expect vocab-frozen-staged "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (8 checks)" "" --lint -u GITHUB_ACTIONS PYTHONPATH="$stubs"
+
+r=$(new_repo); vocab_fast "$r"; echo b > "$r/notes.txt"
+run_expect vocab-not-staged "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (6 checks)" "unittest" --lint -u GITHUB_ACTIONS PYTHONPATH="$stubs"
+
+r=$(new_repo); vocab_fast "$r"; echo b > "$r/spec/vocab/a.yaml"
+run_expect vocab-job "$r" 0 "goal G-VOCAB-CHECK-FAST: pass (6 checks)" "unittest" "--job checks" PYTHONPATH="$stubs"
+
+r=$(new_repo); fake "$r" scripts/check-c23-subset.sh 'echo "c23: 12 allowed probes ok on 2 toolchains, 0 banned uses"'
+env_expect c23-two-toolchains "$r" G-CORE-C23-SUBSET "goal G-CORE-C23-SUBSET: pass (1 checks)" 0 "" X=1
+
+r=$(new_repo); fake "$r" scripts/check-c23-subset.sh 'echo "c23: 12 allowed probes ok on 1 toolchains, 0 banned uses"'
+env_expect c23-one-toolchain "$r" G-CORE-C23-SUBSET "goal G-CORE-C23-SUBSET: FAIL (1 of 1 checks)" 1 "" X=1
+
+r=$(new_repo); fake "$r" scripts/check-c23-subset.sh 'echo "c23: 12 allowed probes ok on 2 toolchains, 0 banned uses"'
+env_expect c23-no-clang "$r" G-CORE-C23-SUBSET "goal G-CORE-C23-SUBSET: FAIL (1 of 1 checks)" 1 "FAIL  need: clang missing" PATH="$no_clang"
+rm -rf "$no_clang"
+
 cases=$((cases + 1))
 if ! "$goals" --list | grep -qx 'G-REPO-CLAUDEMD'; then
   echo "FAIL list: G-REPO-CLAUDEMD not listed" >&2

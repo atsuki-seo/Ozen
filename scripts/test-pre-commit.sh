@@ -126,5 +126,17 @@ if git -C "$work/clone" commit -q -m empty >/dev/null 2>&1 ||
   failed=$((failed + 1))
 fi
 
+hide=$(mktemp -d "$work/hide.XXXX"); printf 'raise ImportError("hidden")\n' > "$hide/yaml.py"
+printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n# tier 2\nG-REPO-WORKFLOWS\n' > "$work/clone/scripts/lint.txt"
+git -C "$work/clone" add scripts/lint.txt
+cases=$((cases + 1))
+if ! msg=$(env -u GITHUB_ACTIONS PYTHONPATH="$hide" git -C "$work/clone" commit -q -m skip 2>&1 >/dev/null); then
+  echo "FAIL skip-shown: a commit was refused although its only tier-2 goal was skipped: $msg" >&2
+  failed=$((failed + 1))
+elif ! grep -qxF 'goal G-REPO-WORKFLOWS: skipped (need yaml)' <<< "$msg"; then
+  echo "FAIL skip-shown: the hook did not show the skipped goal: '$msg'" >&2
+  failed=$((failed + 1))
+fi
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

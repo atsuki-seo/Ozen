@@ -44,7 +44,7 @@ EOF
   printf '#!/bin/sh\necho "two: 1 cases, 0 failed"\n' > "$dir/scripts/test-two.sh"
   printf '#!/bin/sh\necho "selftests: 2 scripts"\n' > "$dir/scripts/check-selftests.sh"
   printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh @fuzz scripts/test-two.sh\n' > "$dir/scripts/selftests.txt"
-  printf '# Goals of the hook.\nG-AA-ONE\nG-REPO-SELFTESTS\n' > "$dir/scripts/lint.txt"
+  printf '# Goals of the hook.\nG-AA-ONE\nG-REPO-SELFTESTS\n# tier 2\n' > "$dir/scripts/lint.txt"
   printf 'linux G-CORE-BUILD\nlinux G-AA-TWO\n' > "$dir/ci/goals.txt"
   printf 'linux ci.yml push\nfuzz ci.yml schedule\nagents agents.yml push\npublish release.yml tag\n' > "$dir/ci/jobs.txt"
   printf '# GOAL PLAN-FILE\nG-PP-PLAN plans/p.md\n' > "$dir/scripts/plan-goals.txt"
@@ -186,6 +186,26 @@ done
 # lists (S1509-S1515, S1602)
 r=$(new_repo); printf 'fuzz G-AA-ONE\n' >> "$r/ci/goals.txt"
 expect two-lists "$r" lists 1 '^G-AA-ONE: in 2 lists'
+
+# Tier 2 of the lint (S1909, S1912).
+r=$(new_repo); printf 'G-AA-TWO\n' >> "$r/scripts/lint.txt"
+expect tier2-marker "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
+
+r=$(new_repo); printf '# tier 2\n' >> "$r/scripts/lint.txt"
+expect tier2-marker-twice "$r" lists 1 '^scripts/lint.txt: 2 lines "# tier 2", want 1$'
+
+r=$(new_repo); swap_line "$r/scripts/lint.txt" '# tier 2' ''
+expect tier2-marker-missing "$r" lists 1 '^scripts/lint.txt: 0 lines "# tier 2", want 1$'
+
+r=$(new_repo); swap_line "$r/scripts/lint.txt" G-AA-ONE $'G-AA-ONE\nG-AA-TWO'; swap_line "$r/ci/goals.txt" 'linux G-AA-TWO' ''
+expect tier1-needs-tool "$r" lists 1 '^G-AA-TWO: tier 1 of scripts/lint.txt, but it calls need or need_py$'
+
+r=$(new_repo); swap_line "$r/scripts/lint.txt" G-AA-ONE ''; printf 'G-AA-ONE\n' >> "$r/scripts/lint.txt"
+printf 'linux G-AA-ONE\n' >> "$r/ci/goals.txt"
+expect tier2-no-need "$r" lists 1 '^G-AA-ONE: tier 2 of scripts/lint.txt, but it calls neither need nor need_py$'
+
+r=$(new_repo); printf 'G-AA-TWO\n' >> "$r/scripts/lint.txt"; swap_line "$r/ci/goals.txt" 'linux G-AA-TWO' ''
+expect tier2-not-in-ci "$r" lists 1 '^G-AA-TWO: tier 2 of scripts/lint.txt, but in no push-class job of ci/goals.txt$'
 
 r=$(new_repo); swap_line "$r/scripts/lint.txt" G-AA-ONE ''
 expect no-list "$r" lists 1 '^G-AA-ONE: in no list'
