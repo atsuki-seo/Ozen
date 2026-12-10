@@ -802,6 +802,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REPO-TOOLS "tools": `      | mismatch: gcc 16.2.1 (want 13.3.0)` and seven more `mismatch:` lines (the real run on this machine, whose tools are not the pinned ones)
 - Site: G-REPO-TOOLS-CI: line 1018 of P0-2 becomes one `want_last`. It reads the artifacts of a CI run: it runs at the CI run of P1-6.
 - Pick check: G-REPO-TOOLS-CI "ci-tools": `      | mismatch: linux: clang 16.0.0 (want 17.0.0)` (a `tools.txt` of job `linux` with another clang)
+- Site: G-SAMPLE-CHECK: line 1023 of P0-2 becomes one `want_last`. It needs `yaml`: it runs at the CI run of P1-6.
+- Pick check: G-SAMPLE-CHECK "samples": `      | FAIL samples/miso-soup: schedule.total: got 1200 s, want 900 s` (a fake output in the form of `tests/samples/check.py`, whose failures are printed as `FAIL LINE`)
 
 ---
 
