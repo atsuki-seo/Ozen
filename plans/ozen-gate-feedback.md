@@ -774,6 +774,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-REND-OUTPUTS "selfcontained": `      | external: c.html: https://x.example/a.js` (three pages, one with an external script)
 - Site: G-REND-TESTS: line 1102 of P0-2 (a `grep` summary of the TAP counts) becomes one `want_last` through a new helper `tap_run`, which prints the whole TAP output and ends it with `tap: fail F, skipped S, todo T, tests N`; the count of tests is checked against the `test(` calls on `last_line`. The goal has four checks now, not six (`test-goals.sh` was changed first); it needs `node`: it runs at the CI run of P1-6; `test-goals.sh` `rend-tests-*` and `details-rend` pass.
 - Pick check: G-REND-TESTS "renderer tests": `      |     not ok 2 - en`, then `      | not ok 3 - render recipe` (a fake output in the form of `node --test --test-reporter=tap` with a failing subtest)
+- Site: G-REND-VENDOR: line 1132 of P0-2 becomes one `want_last`. Here with `--local`: passed before and after (2 checks).
+- Pick check: G-REND-VENDOR "vendor": `      | mismatch: renderers/vendor/fluent-bundle/ast.js: sha256 c718fc…` (a worktree of HEAD with a line added to the vendored `ast.js`)
 
 ---
 

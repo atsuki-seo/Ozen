@@ -1236,7 +1236,8 @@ goal_G_REND_BROWSER_SAFE() {
 
 goal_G_REND_VENDOR() {
   want_ok "fluent license" test -f renderers/vendor/fluent-bundle/LICENSE
-  want_re "vendor" '^vendor: [1-9][0-9]* files, 0 mismatched$' "$(python3 -B tools/vendorcheck.py renderers/vendor/README.md schemas/vendor/README.md 2>&1 | tail -n 1)"
+  want_last "vendor" '^vendor: [1-9][0-9]* files, 0 mismatched$' '^mismatch: ' -- \
+    python3 -B tools/vendorcheck.py renderers/vendor/README.md schemas/vendor/README.md
 }
 
 goal_G_SAMPLE_STD_ONLY() {
