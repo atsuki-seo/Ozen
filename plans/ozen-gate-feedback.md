@@ -732,6 +732,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-LIBC-CALLS "libc-calls": `      | core/src/plan.c:1181: strcmp` (a copy of the core with a call of `strcmp` appended)
 - Site: G-CORE-LIMIT-PAIRS: line 362 of P0-2 (stderr dropped) becomes one `want_last`, which keeps stderr. Here with `--local`: passed before and after.
 - Pick check: G-CORE-LIMIT-PAIRS "limit pairs": `      | not exact: …/lp/kitchen-exact: --max-input-bytes 116 gives no SYN010` (a copy of `limits-shared/kitchen-exact` with its limit raised by one)
+- Site: G-CORE-NOGLOBAL: line 742 of P0-2 becomes one `want_last`. This machine has no `libozen.a` (no CMake build): it failed before with `got ''` and fails after with the detail line `      | objdump: 'build/core-gcc-release/libozen.a': No such file`; it runs at the CI run of P1-6.
+- Pick check: G-CORE-NOGLOBAL "noglobal": `      | writable section: …/ng/lib.a: a.o: .bss (4 bytes)` (an archive of two objects, one with a writable global)
 
 ---
 

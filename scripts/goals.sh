@@ -834,8 +834,8 @@ goal_G_CORE_LIBC_CALLS() {
 
 goal_G_CORE_NOGLOBAL() {
   need objdump || return
-  want_re "noglobal" '^noglobal: [1-9][0-9]* objects, 0 writable sections$' \
-    "$(python3 -B scripts/check-noglobal.py build/core-gcc-release/libozen.a build/core-clang-release/libozen.a 2>&1 | tail -n 1)"
+  want_last "noglobal" '^noglobal: [1-9][0-9]* objects, 0 writable sections$' '^writable section: |Error|^usage: ' -- \
+    python3 -B scripts/check-noglobal.py build/core-gcc-release/libozen.a build/core-clang-release/libozen.a
 }
 
 goal_G_CORE_NOFLOAT() {
