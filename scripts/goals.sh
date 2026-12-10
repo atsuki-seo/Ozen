@@ -1225,7 +1225,7 @@ goal_G_GF_UNCHANGED() {
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
   want_eq "product files changed" "core/src/parse.c core/src/plan.c " \
     "$(git diff --name-only "$b" HEAD -- core cli stdlib estimates phrases schemas renderers/lib bindings tests samples | tr '\n' ' ')"
-  want_eq "changed lines of the two calls" 4 "$(git diff -U0 "$b" HEAD -- core/src/parse.c core/src/plan.c | grep -cE '^[-+][^-+]')"
+  want_eq "changed lines of the two calls and the include of text.h" 5 "$(git diff -U0 "$b" HEAD -- core/src/parse.c core/src/plan.c | grep -cE '^[-+][^-+]')"
 }
 goal_G_GF_SAME() {
   local GF=plans/ozen-gate-feedback.md b w

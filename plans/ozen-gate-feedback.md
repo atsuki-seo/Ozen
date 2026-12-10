@@ -293,7 +293,7 @@ Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL
 
 ### 4.11 Boundaries of the plan
 
-- **S1956** In the range of this plan, nothing under `cli/`, `stdlib/`, `estimates/`, `phrases/`, `schemas/`, `renderers/lib/`, `bindings/`, `tests/` or `samples/` changes, and under `core/` only `core/src/parse.c` and `core/src/plan.c` change, at the two calls of S1903 (`G-GF-UNCHANGED`).
+- **S1956** In the range of this plan, nothing under `cli/`, `stdlib/`, `estimates/`, `phrases/`, `schemas/`, `renderers/lib/`, `bindings/`, `tests/` or `samples/` changes, and under `core/` only `core/src/parse.c` and `core/src/plan.c` change, at the two calls of S1903 and the include of `text.h` that `parse.c` needs for them (`G-GF-UNCHANGED`).
 - **S1957** Every output of every input and path is the same at the range start and at `HEAD` (`scripts/compare-outputs.py` of the layer boundaries plan; `G-GF-SAME`).
 - **S1958** Each commit that changes a checker, except those with the subject `Plan goals:` and those with the subject `Show the failed items of GOAL` that change `scripts/goals.sh` only, follows a commit after the checker's previous change that changed its self-test, and that self-test fails at the commit's parent (`G-GF-TEST-FIRST`).
 - **S1959** The self-tests of the new and changed scripts that run here end with `NAME: <n> cases, 0 failed` on this machine (`G-GF-SELFTESTS`).
@@ -408,7 +408,7 @@ echo "test-first: $commits commits, ${#changed[@]} checkers, $bad"   # /^test-fi
 # G-GF-UNCHANGED: no product file changed but the two calls (S1956)
 git diff --name-only "$GF_BASE" HEAD -- core cli stdlib estimates phrases schemas renderers/lib bindings tests samples
                                                 # core/src/parse.c and core/src/plan.c, nothing else
-git diff -U0 "$GF_BASE" HEAD -- core/src/parse.c core/src/plan.c | grep -cE '^[-+][^-+]'   # 4
+git diff -U0 "$GF_BASE" HEAD -- core/src/parse.c core/src/plan.c | grep -cE '^[-+][^-+]'   # 5: the two calls and the include of text.h
 
 # G-GF-SAME: every output is the same at GF_BASE and HEAD (S1903, S1957)
 w=$(mktemp -d)
@@ -585,7 +585,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 1 — Commit time
 
-- **P1-1** Rewrite `core/src/parse.c:708` and `core/src/plan.c:1177` with `ozni_strcmp` and `ozni_strncmp`. Done when: `G-GF-SAME` gives 0 differ; `G-GF-UNCHANGED` lists the two files only with 4 changed lines.
+- **P1-1** Rewrite `core/src/parse.c:708` and `core/src/plan.c:1177` with `ozni_strcmp` and `ozni_strncmp`. Done when: `G-GF-SAME` gives 0 differ; `G-GF-UNCHANGED` lists the two files only with 5 changed lines (the two calls and `#include "text.h"` in `parse.c`).
 - **P1-2** K20: `scripts/test-check-libc-calls.sh` with the cases of S1900–S1905 and `scripts/test-check-pure.sh` `allowed-from-list`; then `scripts/core-libc-allowed.txt`, `scripts/check-libc-calls.py`, `scripts/check-pure.sh` reading the list, `G-CORE-LIBC-CALLS` in tier 1 of `scripts/lint.txt`, the lines of `scripts/selftests.txt`. Run the checker on the trees of `dbbc7c19` and `6f91e85f^` and record the findings. Done when: `G-CORE-LIBC-CALLS` passes; the self-tests pass; mutations recorded.
 - **P1-3** K22: the cases of S1909–S1915, S1968 and S1975; then the tier in `scripts/goals.sh`, `scripts/check-gates.py lists` and `.githooks/pre-commit`, `G-CORE-NOFLOAT` at `-O0` in parallel, `G-CORE-C23-SUBSET` with `need`, `G-VOCAB-CHECK-FAST`, the lines of `scripts/lint.txt` and `ci/goals.txt`. Done when: `G-REPO-SETUP` passes; `scripts/goals.sh --lint` exits 0 with the five tier-2 goals run (not skipped); `GITHUB_ACTIONS=true scripts/goals.sh --lint | grep -c '^tier 2: 5 goals, run by ci/goals.txt$'` gives 1; `G-GF-LINT-TIME` passes; mutations recorded.
 - **P1-4** K23 and B-O5: the cases of S1917–S1922, S1924, S1925, S1955, S1961 and S1962; then `want_last`, `want_ok`'s details, the logs of `--job`, the rules of `nonempty` and `need`, the pre-commit hook, `scripts/test-bump-version.sh`; then each summary-only site and each statement of F12, one goal per commit with the subject `Show the failed items of GOAL`, changing `scripts/goals.sh` only (each goal passing before and after, here with `--local` or, for the goals that need tools missing here, at the CI run of P1-6), and for each site one pick check: run the site's command on a failing input (a copy with one failure, or a fake tool output), and record the detail line in §9. Done when: `G-REPO-GATES-NONEMPTY` and `G-REPO-GATES-NEED` pass; `G-GF-DETAILS` and `G-GF-PICKS` pass; §9 lists each rewritten site; mutations recorded.
@@ -662,6 +662,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
   - Self-tests that read the real `build/core-gcc-release/ozen` (F6): `scripts/test-collect-schedules.sh`, `scripts/test-stdcheck.sh` (4 lines of `scripts/selftests.txt`), `tests/samples/test-check.sh`; in the `gate` and `wasm` jobs also `scripts/test-bridge-tests.sh`, `scripts/test-emulator-test.sh` (the folder `build/core-gcc-release`) and `scripts/test-browser-test.sh`. `scripts/test-goals.sh` fakes the file.
   - Line numbers of §3 at the range start: `core/src/parse.c:708` (`strcmp`), `core/src/plan.c:1177` (`strncmp`), `core/src/text.h:9-10`, `scripts/check-pure.sh:28` (allowed symbols) and `:50-60` (the symbol report), `scripts/goals.sh:92-98` (`need`), `scripts/lint.txt:1-3` (the header), `.githooks/pre-commit:16`, `.github/workflows/ci.yml:17-19`, `scripts/check-gates.py:14-15` (`SCHEDULE_IF`), `:16-17` (`PLAN_TAG`, `REVISION_TAG`) and `:1205-1261` (`need`), `core/CMakeLists.txt:29-41` (the embedded sources), `:53` (`libozen.so`), `:68`, `:79-84`, `:93` (the tests and `WILL_FAIL`). The cases of `scripts/test-pre-push.sh` that push to `main` are at `:86-173` (`push_case … main` and `hook_case` on `refs/heads/main`).
   - The draft was copied from the review's drafts (`ipsj89-review/plans-draft/`) into `plans/`; the copy in the drafts was left in place.
+- P1-1: `parse.c` did not include `text.h`, so the rewrite adds `#include "text.h"`; `G-GF-UNCHANGED` counted 4 changed lines and counts 5 (the plan's count left out the include; changed in a `Plan goals:` commit with S1956 and P1-1). `G-GF-SAME` at `e8169215`: `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`.
 
 ---
 
