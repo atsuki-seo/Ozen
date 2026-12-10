@@ -408,8 +408,9 @@ goal_G_DOCS_ENGLISH() {
 }
 
 goal_G_DOCS_EMPTY_PARENS() {
-  want_eq "empty parens" "empty-parens: $(wc -w <<< "$DOCS") sources, 0 found, 0 unlisted exceptions" \
-    "$(python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS 2>/dev/null | tail -n 1)"
+  want_last "empty parens" '^empty-parens: [1-9][0-9]* sources, 0 found, 0 unlisted exceptions$' \
+    '^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: ' -- \
+    count_is "$(wc -w <<< "$DOCS")" python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt $DOCS
 }
 
 goal_G_STD_PREHEAT() {
