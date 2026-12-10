@@ -587,7 +587,7 @@ INTERPRETERS = {"bash", "sh", "python3", "node", "exec", ".", "source"}
 PREFIX_COMMANDS = {
     "command": set(), "time": set(), "nice": {"-n", "--adjustment"},
     "env": {"-u", "--unset", "-C", "--chdir", "-S", "--split-string"},
-    "timeout": {"-s", "--signal", "-k", "--kill-after"},
+    "timeout": {"-s", "--signal", "-k", "--kill-after"}, "count_is": set(),
     "xargs": {"-I", "-P", "-n", "-d", "-L", "-s", "-E", "-a", "--max-procs", "--max-args", "--delimiter", "--arg-file"},
 }
 ASSIGNMENT = re.compile(r"^[A-Za-z_]\w*(?:\[[^]]*\])?\+?=")
@@ -874,6 +874,11 @@ class Scan:
                 state = "cmd"
                 cur = None
                 continue
+            if state == "last":
+                if literal(w) == "--":
+                    state = "cmd"
+                    cur = None
+                continue
             if state == "prefix":
                 name, opts, waiting = prefix
                 if w.startswith("-") and len(w) > 1:
@@ -944,10 +949,12 @@ class Scan:
                 self.commands.append(cur)
                 base = literal(w)
                 if base in PREFIX_COMMANDS:
-                    prefix = (base, PREFIX_COMMANDS[base], base == "timeout")
+                    prefix = (base, PREFIX_COMMANDS[base], base in ("timeout", "count_is"))
                     state = "prefix"
                 elif base == "want_ok":
                     state = "label"
+                elif base == "want_last":
+                    state = "last"
                 elif base in INTERPRETERS:
                     prefix = base
                     state = "interp"
@@ -1006,8 +1013,8 @@ def substitution(word):
     return w[2:end - 1] if end == len(w) else None
 
 
-def grep_reads_input(args):
-    count = given = False
+def grep_options(args):
+    count = given = recursive = names = False
     operands = []
     rest = iter(args)
     options = True
@@ -1018,6 +1025,8 @@ def grep_reads_input(args):
             options = False
         elif options and t.startswith("--"):
             count = count or t == "--count"
+            recursive = recursive or t in ("--recursive", "--dereference-recursive")
+            names = names or t in ("--files-with-matches", "--files-without-match")
             if t in ("--regexp", "--file"):
                 given = True
                 next(rest, None)
@@ -1026,6 +1035,8 @@ def grep_reads_input(args):
         elif options and t.startswith("-") and len(t) > 1:
             for j, ch in enumerate(t[1:]):
                 count = count or ch == "c"
+                recursive = recursive or ch in "rR"
+                names = names or ch in "lL"
                 if ch in "efmABCdD":
                     given = given or ch in "ef"
                     if j == len(t) - 2:
@@ -1033,7 +1044,12 @@ def grep_reads_input(args):
                     break
         else:
             operands.append(a)
-    return count and not (operands if given else operands[1:])
+    return count, recursive, names, operands if given else operands[1:]
+
+
+def grep_reads_input(args):
+    count, _, _, files = grep_options(args)
+    return count and not files
 
 
 def ends_in_count(text):
@@ -1048,6 +1064,64 @@ def ends_in_count(text):
     if name == "wc":
         return any(literal(a) in ("-l", "--lines") for a in args)
     return name == "grep" and grep_reads_input(args)
+
+
+def top_commands(text):
+    top = [c for c in Scan(text).commands if c[2]]
+    while top and literal(top[-1][0]) in COUNT_FILTERS:
+        top.pop()
+    return top
+
+
+def summary_line(text):
+    top = [c for c in Scan(text).commands if c[2]]
+    if not top:
+        return False
+    name, args, _ = top[-1]
+    name = literal(name)
+    lits = [literal(a) for a in args]
+    if name == "tail":
+        return "-1" in lits or "-n1" in lits or any(a == "-n" and b == "1" for a, b in zip(lits, lits[1:]))
+    if name == "grep":
+        count, _, _, files = grep_options(args)
+        return not count and not files
+    return False
+
+
+def listed_folder(text):
+    for name, args, _ in top_commands(text):
+        name = literal(name)
+        words = [a for a in args if not (literal(a) or "").startswith("-")]
+        if name == "grep":
+            _, recursive, names, files = grep_options(args)
+            if recursive and names and files:
+                return files[-1]
+        elif name == "find" and words:
+            return words[0]
+        elif name == "ls" and words:
+            return words[-1]
+    return None
+
+
+def compared_texts(word, scan):
+    texts = [substitution(word)]
+    m = re.fullmatch(r'"?\$\{?([A-Za-z_]\w*)\}?"?', word)
+    if m:
+        texts += [substitution(v.split("=", 1)[1]) for v in scan.assigned()
+                  if v.split("=", 1)[0].rstrip("+") == m.group(1)]
+    return [t for t in texts if t is not None]
+
+
+def read_texts(word, scan):
+    names = {m.group(1) for m in re.finditer(r"\$\{?([A-Za-z_]\w*)", word)}
+    return compared_texts(word, scan) + [t for t in (substitution(v.split("=", 1)[1]) for v in scan.assigned()
+                                                     if v.split("=", 1)[0].rstrip("+") in names) if t is not None]
+
+
+def guarded(folder, text):
+    lit = literal(folder)
+    name = re.escape(lit if lit is not None else folder)
+    return re.search(r"-d\s+[\"']?" + name + r"[\"']?(?=[\s\]])", text) is not None
 
 
 def display(word):
@@ -1105,7 +1179,7 @@ def cmd_nonempty(repo):
             helper = fn != goals.goals[g]
             for name, args, _ in scan.commands:
                 name = literal(name)
-                if name == "want_re" and len(args) >= 2:
+                if name in ("want_re", "want_last") and len(args) >= 2:
                     label = display(args[0])
                     text, expanded = pattern_text(args[1])
                     params = parameters(scan) if helper else set()
@@ -1113,29 +1187,24 @@ def cmd_nonempty(repo):
                         text = None
                     count = None if text is None else first_count(text)
                     if text is not None and ZERO_PATTERN.fullmatch(text):
-                        if len(args) >= 3 and any(t is not None and ends_in_count(t) for t in [substitution(args[2])]):
-                            findings.append('%s: want_re "%s": a count matched with 0; use want_grep0 or want_none'
-                                            % (g, label))
+                        if name == "want_re" and len(args) >= 3 and any(t is not None and ends_in_count(t) for t in [substitution(args[2])]):
+                            findings.append('%s: %s "%s": a count matched with 0; use want_grep0 or want_none'
+                                            % (g, name, label))
                         continue
                     if text is None or (expanded and count is None) or \
                             (count is not None and counts_before(args[1], count, scan)):
-                        findings.append('%s: want_re "%s": the pattern is not a literal' % (g, label))
+                        findings.append('%s: %s "%s": the pattern is not a literal' % (g, name, label))
                     elif count == "[0-9]+":
                         if (g, label) in exc:
                             used.add((g, label))
                         else:
-                            findings.append('%s: want_re "%s": the first count is [0-9]+' % (g, label))
+                            findings.append('%s: %s "%s": the first count is [0-9]+' % (g, name, label))
                 elif name == "want_eq" and len(args) >= 3:
                     a, b = args[1], args[2]
                     other = b if literal(a) == "0" else a if literal(b) == "0" else None
                     if other is None:
                         continue
-                    texts = [substitution(other)]
-                    m = re.fullmatch(r'"?\$\{?([A-Za-z_]\w*)\}?"?', other)
-                    if m:
-                        texts += [substitution(v.split("=", 1)[1]) for v in scan.assigned()
-                                  if v.split("=", 1)[0].rstrip("+") == m.group(1)]
-                    if any(t is not None and ends_in_count(t) for t in texts):
+                    if any(ends_in_count(t) for t in compared_texts(other, scan)):
                         findings.append('%s: want_eq "%s": a count compared with 0; use want_grep0 or want_none'
                                         % (g, display(args[0])))
     for key, i in sorted(exc.items(), key=lambda kv: kv[1]):
