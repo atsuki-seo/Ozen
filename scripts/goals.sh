@@ -829,7 +829,7 @@ goal_G_CORE_PURE() {
 }
 
 goal_G_CORE_LIBC_CALLS() {
-  want_re "libc-calls" '^libc-calls: [1-9][0-9]* files, 0 findings$' "$(python3 -B scripts/check-libc-calls.py 2>&1 | tail -n 1)"
+  want_last "libc-calls" '^libc-calls: [1-9][0-9]* files, 0 findings$' '^(core|scripts)/[^ ]+:[0-9]+: ' -- python3 -B scripts/check-libc-calls.py
 }
 
 goal_G_CORE_NOGLOBAL() {
