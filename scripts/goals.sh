@@ -571,11 +571,11 @@ goal_G_STD_CHECK() {
 
 goal_G_API_FORMATS() {
   need_py yaml || return
-  local out n
-  out=$(python3 -B scripts/check-format-same.py --ozen $OZ tests/golden samples 2>/dev/null | tail -n 1)
-  want_re "formats" '^formats: [1-9][0-9]* inputs, 0 differ$' "$out"
+  local n
+  want_last "formats" '^formats: [1-9][0-9]* inputs, 0 differ$' '^(tests|samples)/' -- \
+    python3 -B scripts/check-format-same.py --ozen $OZ tests/golden samples
   n=$(($(scripts/golden-entries.sh tests/golden | wc -l) + $(grep -hcE '^  - name:' samples/*/expect.yaml | awk '{n+=$1} END {print n}')))
-  want_eq "inputs >= goldens and sample runs ($n)" 1 "$([ "$(last_num "$out" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
+  want_eq "inputs >= goldens and sample runs ($n)" 1 "$([ "$(last_num "$last_line" 1)" -ge "$n" ] 2>/dev/null && echo 1)"
 }
 
 goal_G_API_IR_INVARIANT() {

@@ -691,6 +691,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-ESTIMATES-LAYER "samples": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
 - Pick check: G-API-ESTIMATES-LAYER "samples, variant $v": `      | samples/menuD dinner: reported with the estimates off: warning ASM010 durationUnknown menu.ozen:4:3-4:9: duration unknown`
 - Pick check: G-API-ESTIMATES-LAYER "samples, blanked inputs": `      | samples/menuD dinner: the lines other than diagnostics differ`
+- Site: G-API-FORMATS: line 566 (variable) becomes one `want_last`; the count check reads `last_line`. It needs `yaml`: it runs at the CI run of P1-6.
+- Pick check: G-API-FORMATS "formats": `      | tests/golden/menu/two-days.ozen: only in json: warning SCH005 scheduleOverlap [3, 4]` (a fake output in the form of `first_difference`)
 
 ---
 
