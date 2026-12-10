@@ -1129,9 +1129,17 @@ goal_G_SAMPLE_CHECK() {
     "$(python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples 2>&1 | tail -n 1)"
 }
 
+tap_run() {
+  local out
+  out=$(node --test --test-reporter=tap "$@" 2>&1)
+  printf '%s\n' "$out"
+  printf 'tap: fail %s, skipped %s, todo %s, tests %s\n' "$(sed -n 's/^# fail //p' <<< "$out")" \
+    "$(sed -n 's/^# skipped //p' <<< "$out")" "$(sed -n 's/^# todo //p' <<< "$out")" "$(sed -n 's/^# tests //p' <<< "$out")"
+}
+
 goal_G_REND_TESTS() {
   need node || return
-  local out counts calls
+  local counts calls
   counts=$(python3 -B - renderers/test/*.test.mjs <<'PY'
 import re, sys
 
@@ -1199,11 +1207,9 @@ PY
   want_ge1 "test( calls" "$calls"
   want_eq "top-level loops of unknown size" 0 "${counts#* }"
   mkdir -p build && definitions
-  out=$(node --test --test-reporter=tap 'renderers/test/*.test.mjs' 2>&1 | grep -E '^# (tests|fail|skipped|todo) ')
-  want_eq "renderer tests" "# tests $calls" "$(grep '^# tests ' <<< "$out")"
-  want_eq "renderer failures" "# fail 0" "$(grep '^# fail ' <<< "$out")"
-  want_eq "renderer skips" "# skipped 0" "$(grep '^# skipped ' <<< "$out")"
-  want_eq "renderer todos" "# todo 0" "$(grep '^# todo ' <<< "$out")"
+  want_last "renderer tests" '^tap: fail 0, skipped 0, todo 0, tests [1-9][0-9]*$' '^[[:space:]]*not ok ' -- \
+    tap_run 'renderers/test/*.test.mjs'
+  want_eq "renderer test count" "$calls" "$(last_num "$last_line" 4)"
 }
 
 goal_G_REND_OUTPUTS() {
