@@ -456,15 +456,15 @@ goal_G_CORE_ESTIMATES_SEPARATE() {
 }
 
 goal_G_CORE_CURRENT_SYNTAX() {
-  local files out n
+  local files n
   files=$(git ls-files '*.ozen' ':!tests/golden/removed' ':!tests/golden/silent')
   want_ge1 "files outside the tests of removed syntax" "$(grep -c . <<< "$files")"
   want_none "files that give SYN018" "$(grep -c . <<< "$files")" \
     "$(tr '\n' '\0' <<< "$files" | xargs -0 -P 8 -I{} sh -c '"$0" check "$1" 2>&1 | grep -q " SYN018 " && echo "$1"' "$OZ" {} | wc -l)"
-  out=$(scripts/check-annotations.sh $OZ 2>&1 | tail -n 1)
-  n=$(last_num "$out" 1)
-  want_re "annotations" '^annotations: [1-9][0-9]* files, [0-9]+ checked, 0 with NAM022$' "$out"
-  want_eq "every file checked" "annotations: $n files, $n checked, 0 with NAM022" "$out"
+  want_last "annotations" '^annotations: [1-9][0-9]* files, [0-9]+ checked, 0 with NAM022$' '^(NAM022|no result): |^no \.ozen file ' -- \
+    scripts/check-annotations.sh $OZ
+  n=$(last_num "$last_line" 1)
+  want_eq "every file checked" "annotations: $n files, $n checked, 0 with NAM022" "$last_line"
 }
 
 goal_G_REPO_NO_OLD_FORMS() {
