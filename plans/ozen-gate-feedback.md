@@ -1,0 +1,678 @@
+# Plan for moving the gates forward and making them speak and stop
+
+- Created: 2026-12-08
+- Source: none (no upstream code). The starting point is the fifth revision of a review of the repository, made on 2026-12-08 outside this repository at `6ab21667`–`4c0456b2`, while the estimates rest plan (`plans/ozen-estimates-rest.md`) was in its last phase. Its records (each CI failure since 2026-12-04 with its cause, an inventory of every goal and its gate, and trials of each change below in a throwaway copy of the tree) are cited here as "review r5".
+- Target: this repository (`atsuki-seo/Ozen`), `main`. The facts in §3 were read at `4c0456b2` and checked again at `d9e61801` by an independent audit. The plan starts after the estimates rest plan has ended (D300); P0-2 reads the facts again there.
+- Rules: `CLAUDE.md` (work on `main`, committed files in English, `G-REPO-NOREPLY` before every push, the pre-commit hook runs the lint goals, the goals of a plan are retired when it ends). The lint goals of `scripts/lint.txt` and the standing goals of `scripts/goals.sh` are prerequisite goals of this plan (§5).
+
+## 0. How to read this plan
+
+- Numbers: design decisions start at **D300** and spec items at **S1900**. The estimates rest plan ends at D292 and S1830 today; the gap leaves room for numbers it may still add.
+- Every completion condition is a command whose result decides pass or fail. Checks by people are not tasks; they go to the hand-over list in §8.
+- Completion conditions refer to the prerequisite goals of §5, to the standing goals this plan changes (§5.1), and to the `G-GF-*` goals defined in §5.2. The code block in §5.2 holds the authoritative commands of the `G-GF-*` goals.
+- The criteria and the questions of the review (G3 widened, G4–G6; Q39–Q49) were decided by the user on 2026-12-08, before this plan was written ("この基準で進める", then "すべて推奨で"). They are facts of §1, not decisions of §2. The decisions of §2 were decided on 2026-12-08, all as recommended, with no question per decision (the user: "すべて推奨で確定").
+- "Today" in §3 and in the examples means the state at `4c0456b2`.
+- Each checkable claim in §4 has a spec item ID. The coverage table in §5.3 assigns each S item a test, a goal, or a hand-over in §8 with its reason. An independent audit of the draft (2026-12-08) is folded in; §5.3 ends with what it found and what was taken.
+- Words used in this plan are those of the earlier gate plans (§0 of `plans/ozen-gates-repair.md` and `plans/ozen-gate-escapes.md`): **goal**, **gate**, **gate list**, **push class**, **schedule class**, **zero pass**, **escape**. In addition:
+  - **detail line**: a line printed under a `FAIL` line that names the failed item (a test, a symbol, a file and line, an input). It starts with six spaces and `| `.
+  - **local push class**: the push-class goals of `ci/jobs.txt` that this machine can run, run by `scripts/goals.sh --push-local` (§4.5).
+  - **red main**: the newest decisive `ci.yml` push run of `main` failed (§4.6).
+  - **tier 1, tier 2**: the two parts of `scripts/lint.txt` (§4.2). Tier 1 needs git, bash and Python's standard library; tier 2 needs other tools.
+
+---
+
+## 1. Purpose and scope
+
+**Purpose**: Make the gates catch a fault at the earliest gate whose inputs exist, name the failed item when they fail, and stop work from piling onto a failing `main`. Of the 16 causes of CI failures since 2026-12-04, 11 could have been caught at commit time (5) or on this machine before the push (6); the logs named the failed item for 2 of them; 15 pushes went onto a red `main`, which was red for more than 22 hours in all (review r5; §3). The compiler, the CLI, the standard library, the estimates and every output do not change, except two calls in `core/src` that the new check of P1-2 finds, which are rewritten without changing any output (S1903).
+
+### In scope
+
+- **K20** A commit-time check that `core/` calls no C library function outside the allowed list, read from the sources (G5).
+- **K21** `G-CORE-PURE` reads the libraries of all four CI configurations, not only the two release ones (G5).
+- **K22** Goals decided by the sources also run at commit time, in tier 2 of the lint: `G-CORE-NOFLOAT` (rewritten to `-O0`, in parallel), `G-API-HEADER`, `G-CORE-C23-SUBSET`, `G-REPO-WORKFLOWS`, and the fast part of `G-VOCAB-CHECK`. They stay in CI, where the pinned toolchain decides (Q42); the vocabulary unit tests run at commit time only when the staged paths touch the frozen folders (G5, Q47).
+- **K23** A failing goal prints detail lines: a new helper `want_last`, the summary-only sites of `scripts/goals.sh` rewritten and each one's pick checked, the pre-commit hook passing detail lines through, and the full output of each goal kept in the artifacts of `--job` (G4).
+- **K24** Self-tests are skipped by name when a tool they need is missing, not all or nothing; `G-REPO-SELFTESTS` no longer needs `cmake` or `ctest`; a goal may use a tool when it is present without failing when it is missing (G5).
+- **K25** `scripts/goals.sh --push-local` runs the local push class in a temporary worktree of `HEAD`, with the four configurations built without CMake and the unit tests run without CTest (G5, Q41, Q43).
+- **K26** A CI job whose upstream job failed reports that failure instead of being skipped, and the goals steps run after a failed build step; one hand run that fails on purpose shows it (G3).
+- **K27** A hand run or a scheduled run of `ci.yml` is never cancelled by another run (G3, Q44).
+- **K28** The gates read no tag but `v*`; a plan's range starts at a commit recorded in the plan, not at a tag. The existing check of plan dependencies is widened to every tag (G3, Q45).
+- **K29** The pre-push hook stops a push onto red `main` unless a pushed commit carries `CI-Fix: <run id>` of that red run (G6, Q40).
+- **K30** `publish` of `release.yml` creates the release only when the `ci.yml` run of the tag succeeded (G6).
+- **K31** Each phase gate of a plan runs the local push class, pushes, and reads the CI runs of that push; the rule is written in `.rulesync/rules/overview.md` and in the user's verifiable-plan skill (G6, Q46).
+- **B-O5** of review r5: the statements that compare a file list with `""` and pass when the folder is missing are rewritten (the leftover of the gate escapes plan's audit).
+- The decisions of the review, taken as given (2026-12-08, the user, "すべて推奨で"):
+  - **Q39**: this plan comes after the estimates rest plan and before the judgment consistency plan (C2).
+  - **Q42**: the gap between this machine's compilers (gcc 16, clang 23) and CI's (gcc 13.3, clang 17) stays; CI decides.
+  - **Q43**: CMake is not installed on this machine.
+  - **Q48**: the hole that the estimates rest plan opened (`nominalCutSize`) is closed inside that plan, not here.
+  - **Q49**: coverage measurement (gcov) is not planned.
+  - Q32 (an earlier review): the commit-time checks may grow by at most 2 s over the time measured at P0-2.
+- `CONTRIBUTING.md`, where it describes the gates, the helpers and the lists.
+
+### Out of scope (reasons)
+
+- **Any change of the compiler's behavior or output**: the purpose. The two calls of S1903 are rewritten with the core's own string functions, and `G-GF-SAME` checks that no output changes.
+- **The faults of the language found by review r5** (`--emit` changing a verdict, people 0, reversed ranges, an unregistered or missing code of a `check`, the diagnostic layers): the judgment consistency plan (C2).
+- **Running the CI's exact toolchain on this machine**: Q42. A version-dependent result stays a CI result; tier 2 and the local push class say what they did not run.
+- **GitHub rulesets or branch protection**: required status checks need the commit to pass CI before it reaches `main`, which does not fit pushing to `main` directly (review r5); K29 and K30 stand in their place (Q40).
+- **Passing a C library function by name without calling it** (`qsort(…, strcmp)`): K20 reads calls; K21's symbol check covers the rest.
+- **The scheduled run's delay** (10 h 14 min on 2026-12-07): GitHub's matter; `scripts/check-schedule-age.sh` already warns after 8 days.
+- **Checks by people**: handed over in §8.
+
+---
+
+## 2. Design decisions
+
+### D300. Where to work, when to start, pushes and hand starts [decided]
+
+- **Decision:** Work on `main`; start after the estimates rest plan has ended, when the user says so; ask before every push and every hand start; self-tests before checkers. (2026-12-08, the user: all as recommended)
+- **Recommendation**: work on `main`. P0-2 starts when the user says so, after the estimates rest plan has ended (its tag `er-end` exists, `scripts/plan-goals.txt` holds its header only, and the list of plans says every plan has ended), on a clean working tree. Commits are per task or smaller. The self-test cases of a new or changed checker are committed before the checker, in a commit of their own, and fail there; the commits that add or remove this plan's goals have a subject starting with `Plan goals:`. Ask the user before every push and every hand start of a workflow (the user's rule in `~/.claude/CLAUDE.md`), and run `G-REPO-NOREPLY` before a push. From P2-3 on, the new pre-push hook decides red `main`; a push that fixes it carries `CI-Fix:`.
+  - Reason: the estimates rest plan changes `scripts/goals.sh`, the workflows and the hooks until its end, the same files as this plan. The estimates rest plan's amendment ("pushes are done by the agent with no question") was in force while 15 pushes went onto red `main`; asking keeps a person at each push until K29 stands.
+- Alternative: let the agent push at each phase gate without asking, as the amendment of the estimates rest plan did.
+
+### D301. Where a plan's range starts, and the check of tag reads [decided]
+
+- **Decision:** A plan's range starts at a commit recorded in §9 and in `# range-start` of `scripts/plan-goals.txt`; the existing `plans` check is widened to every tag but `v*`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: a plan's range starts at a commit, recorded in the plan's §9 as `- Range start: <40-hex SHA>` at P0-2, and, while the plan is in progress, in `scripts/plan-goals.txt` as a line `# range-start PLAN-FILE SHA`. Plan goals read that line, not a tag. The sentence of `.rulesync/rules/overview.md` "Each plan's history range starts at its tag" becomes "starts at the commit recorded in its §9"; the list of plans keeps the old tag names of ended plans as history. Tags may still be set as labels. The existing check `scripts/check-gates.py plans` (`G-REPO-NO-PLAN-DEPS`, F15), which today finds the tags that match its pattern, is widened to every tag but `v*` (the names of `git tag -l` and its pattern) and to the positions it does not read today (`scripts/build-plain.sh TAG`, `git show TAG:`, `git worktree add … TAG`); its exception list `scripts/plan-deps-exceptions.txt` stays the one list.
+  - Reason: a commit on `main` is always on `origin`; a tag is not unless pushed, and 7 of today's tags are local only (F9). Two CI failures came from that (F9). Widening the existing check keeps one rule and one exception list.
+- Alternative: keep tags and check in the pre-push hook that every tag the gates read is on `origin` (needs the network at every push; a tag set and not pushed still breaks CI).
+
+### D302. The source check of C library calls [decided]
+
+- **Decision:** A new `scripts/check-libc-calls.py` with `scripts/core-libc-allowed.txt`, shared with `check-pure.sh`, in tier 1; the two calls are rewritten first. (2026-12-08, the user: all as recommended)
+- **Recommendation**: a new script `scripts/check-libc-calls.py` (Python's standard library only) reads `core/src/*.c`, `*.h`, `*.def` and `core/include/*.h`, finds every call of a name that the core does not define (a prototype is not a definition), and fails on a name outside a new list `scripts/core-libc-allowed.txt` (`NAME<TAB>REASON`), which `scripts/check-pure.sh` reads too. The list holds today's names of `check-pure.sh` and `__asan_poison_memory_region`, `__asan_unpoison_memory_region` (called only when `OZNI_ASAN` is set). The goal `G-CORE-LIBC-CALLS` is in tier 1 of the lint. P1-1 rewrites `parse.c:708` and `plan.c:1177` with `ozni_strcmp` and `ozni_strncmp` first.
+  - Reason: `-O2` folds both calls away, so `G-CORE-PURE` passes on them, and the same fault reached CI twice (F4). The trial finds all three historic cases and nothing else at `4c0456b2` in 0.17 s.
+- Alternative: compile each file at `-O0` and read `nm -u` in the lint (0.5–0.8 s and a compiler; a header-only call would still need a source read).
+
+### D303. Tier 2 of the lint [decided]
+
+- **Decision:** Tier 2 of the lint runs here and skips a missing tool; in CI `--lint` leaves tier 2 to `ci/goals.txt`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: `scripts/lint.txt` gets a line `# tier 2`; the goals after it need tools. On this machine (`GITHUB_ACTIONS` not `true`), `--lint` runs them, and a goal whose `need` or `need_py` finds a tool missing prints `goal GOAL: skipped (need TOOL)`, which is neither a pass nor a failure and does not stop the commit; the pre-commit hook shows the skip lines even when the lint passes. In CI (`agents`), `--lint` does not run tier 2 and prints `tier 2: N goals, run by ci/goals.txt`: every tier-2 goal is also in a push-class job of `ci/goals.txt`, where the pinned toolchain decides, and `scripts/check-gates.py lists` finds one that is not. The first tier keeps today's rule (git, bash and Python's standard library). Outside `--lint`, a tier-2 goal behaves as today (a missing tool fails).
+  - Reason: G5 wants the checks at commit time and "run what can run"; D248 of the gate escapes plan fails a goal with no checks, so a skip needs its own outcome that only the commit hook accepts. The `agents` job installs Node.js only (F16), and a version-dependent check must be decided by the pinned toolchain (Q42), so CI keeps them in `checks`.
+- Alternative: move them out of `ci/goals.txt` and install the pinned gcc, clang and Python modules in the `agents` job (one place per goal; about a minute more per push in `agents`, and a second place to keep the toolchain pinned).
+
+### D304. Which goals go to tier 2 [decided]
+
+- **Decision:** Tier 2 gets `G-CORE-NOFLOAT` (`-O0`), `G-API-HEADER`, `G-CORE-C23-SUBSET`, `G-REPO-WORKFLOWS` and `G-VOCAB-CHECK-FAST`; all stay in `checks`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: tier 2 gets `G-CORE-NOFLOAT` (rewritten to compile at `-O0` in parallel: 0.43 s against 6.4 s; a float type in the source fails the same at `-O0`), `G-API-HEADER`, `G-CORE-C23-SUBSET` (with `need gcc clang`, which it lacks today, and at least two toolchains), `G-REPO-WORKFLOWS`, and a new `G-VOCAB-CHECK-FAST` (the six fast checks of `G-VOCAB-CHECK`, 0.5 s). All five stay in `checks` of `ci/goals.txt` too (D303). In `--lint`, `G-VOCAB-CHECK-FAST` also runs the vocabulary unit tests when a staged path is under a folder of `FROZEN` (Q47).
+  - Reason: each is decided by the sources; together they add 1.25 s to the lint (trial: 5.0 s → 6.3 s), inside Q32.
+- Alternative: add only `G-CORE-LIBC-CALLS` to the lint and leave the rest in CI.
+
+### D305. How a failing goal names the failed item [decided]
+
+- **Decision:** `want_last` with a pick per site, details from `want_ok`, full logs under `--job`, each pick checked once, and the rules of `nonempty` and `need` widened. (2026-12-08, the user: all as recommended)
+- **Recommendation**: a new helper `want_last LABEL REGEX PICK -- COMMAND…` runs the command with its output kept in a temporary file, decides pass or fail by its last line against `REGEX` (as `want_re` on `tail -n 1` does today), and on failure prints up to `OZEN_DETAIL_LINES` (default 40) detail lines: the lines matching `PICK` (an ERE), else the first lines; more lines end with `      | ... N more`. `want_ok` prints its first 40 lines of output on failure the same way. Under `--job JOB`, every goal's full output goes to `out/goals/JOB/GOAL.N.log` (N the check's number), which the job's artifact uploads. Every summary-only site of `scripts/goals.sh` is rewritten (F2: the form `"$(COMMAND 2>&1 | tail -n 1)"`, the same through a variable, the summary taken with `grep`, and those that drop stderr), one goal per commit, and the pick of each rewritten site is checked once against a failing output of its command (§9). `scripts/check-gates.py nonempty` finds a new summary-only site (S1922) and applies its rules on `want_re` to the `REGEX` of `want_last` (S1961); the tool scan of `check-gates.py need` reads the command of `want_last` (S1962). The pre-commit hook passes detail lines through.
+  - Reason: 13 of 16 CI failures could not be read from the logs (F2); the scripts below already print the item, and `goals.sh` drops it. A pick that matches nothing falls back to the first lines and would never fail, so each pick is checked once.
+- Alternative: print the whole output of a failing goal (no per-site `PICK`; a failing golden run prints hundreds of lines).
+
+### D306. Self-tests, goals and tools that may be missing [decided]
+
+- **Decision:** `!TOOL` right after the checker in `scripts/selftests.txt`, a skip by name, `has TOOL` for optional tools, and no `cmake ctest` in `G-REPO-SELFTESTS`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: a line of `scripts/selftests.txt` (`CHECKER [@JOB] COMMAND…` today) may carry `!TOOL[,TOOL…]` right after the checker, before `@JOB`: the tools the self-test needs beyond the base tools. `scripts/check-selftests.sh` skips a line whose tool is missing with `skip: CHECKER (need TOOL)` and adds `, N skipped` to its summary; under `GITHUB_ACTIONS=true` a skip is a failure. The readers of the list in `scripts/check-gates.py` (`selftest_commands`, `workflows`) skip the field. The tool `ozen-release` stands for the file `build/core-gcc-release/ozen`. A new helper `has TOOL` returns whether a tool is present without failing; `check-gates.py need` accepts a tool that a goal guards with `has`. `G-REPO-SELFTESTS` drops `cmake` and `ctest` from its `need`.
+  - Reason: no self-test runs CMake (they fake it), so the goal's `need` keeps all of them from running here (F6); two of the 16 CI causes were in self-tests that run here. Without `has`, dropping a tool from `need` is a finding of `G-REPO-GATES-NEED` (F18).
+- Alternative: drop `cmake` and `ctest` from the goal's `need` with an exception line, and keep the all-or-nothing form for the other tools.
+
+### D307. The local push class [decided]
+
+- **Decision:** `--push-local` in a temporary worktree of `HEAD`, with the four configurations built without CMake and the unit tests run without CTest; not in the pre-push hook. (2026-12-08, the user: all as recommended)
+- **Recommendation**: `scripts/goals.sh --push-local` makes a temporary `git worktree` of `HEAD`, builds there the four configurations of CI without CMake with a new `scripts/build-configs.sh` (the sources, definitions and options of `core/CMakeLists.txt`, read from it; the options that CMake adds by build type, `-O3 -DNDEBUG` and `-g`, written in the script), runs the unit tests without CTest with a new `scripts/run-unit.sh` (the tests of `core/CMakeLists.txt` with their arguments and `WILL_FAIL`, each failing test named with the last 5 lines of its output), then runs: every push-class goal of `ci/jobs.txt` and `ci/goals.txt` whose tools are present, the self-tests of the `gate` and `wasm` jobs (`check-selftests.sh --job`) whose tools are present, and `--lint` with `OZEN_PUSH_RANGE=origin/main..HEAD` as `agents` runs it. Goals run 8 at a time (`-j N` sets it). It prints one line per goal and ends with `push-local: N goals, P passed, F failed, S not run` (N = P + F, the goals run), followed by `not run: GOAL (need TOOL)` lines; it exits 0 only when `F = 0` and `N ≥ 1`. `G-CORE-UNIT` uses the new runner where CTest is missing; `G-CLI-TESTS` runs every case whose tools are present, with the tools of a case listed in a new `scripts/cli-case-tools.txt` (today `init-rebuild` needs `cmake`). `G-CORE-UNIT-LIST` keeps `scripts/run-unit.sh` in step with `core/CMakeLists.txt` (S1931). Not in the pre-push hook (Q41).
+  - Reason: 43 of the 50 push-class goals run here in about 200 s (trial), against 19.7 min for the push run; a worktree of `HEAD` checks what will be pushed and leaves no residue of earlier runs (cause #7 of F1).
+- Alternative: run in the working tree (faster by the build time; an uncommitted file or an old `build/` can make it pass, as cause #7 did).
+
+### D308. Results hidden by `needs` and failed steps [decided]
+
+- **Decision:** `platforms` runs under `!cancelled()` and names the failed upstream jobs; goals steps and later steps run under `!cancelled()`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: in `ci.yml`, `platforms` runs under `${{ !cancelled() && (<today's condition>) }}`; its first step after the checkout runs a new `scripts/check-needs.py` with `NEEDS: ${{ toJSON(needs) }}`, which fails naming each upstream job whose result is not `success`; every later step has `if: ${{ !cancelled() }}`. `scripts/check-gates.py lists`, which today wants the condition of a schedule-class job to be exactly the schedule condition, accepts this one form for `platforms`. In `checks` and the other jobs of `ci/goals.txt`, the goals step and the steps after it run under `!cancelled()`; `linux` uploads its digest whenever the file exists. In `agents.yml`, the `--job agents` step runs under `!cancelled()` after the lint step. `scripts/check-gates.py workflows` requires these conditions (S1943).
+  - Reason: a failed `linux` skipped `platforms`, so the iOS and Android goals were not judged (F7); a failed build step in `checks` leaves its 35 goals with no result.
+- Alternative: drop `needs` from `platforms` and let it wait for the artifacts in its own steps.
+
+### D309. Cancelled runs [decided]
+
+- **Decision:** Push runs keep their group and are cancelled by the next push; hand and scheduled runs get a group of their own. (2026-12-08, the user: all as recommended)
+- **Recommendation**: the concurrency group of `ci.yml` becomes `ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && 'push' || github.run_id }}` with `cancel-in-progress: true`: a push run is still cancelled by the next push to the same ref, and a hand run or a scheduled run is in a group of its own and is never cancelled. `G-REPO-WORKFLOWS` checks the group.
+  - Reason: two hand runs that held a failed job ended cancelled (F7); the next push run checks the same jobs as a cancelled push run, so nothing is hidden there (Q44).
+- Alternative: `cancel-in-progress: false` with `queue: max` for every event (push runs queue too: about 20% more runner time and later results).
+
+### D310. The pre-push check of red `main` [decided]
+
+- **Decision:** `scripts/check-ci-green.sh` in the pre-push hook for `main`, with the trailer `CI-Fix: <run id>` and `OZEN_CI_UNKNOWN_OK=1`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: a new `scripts/check-ci-green.sh --main --range RANGE` runs in the pre-push hook for a push to `refs/heads/main`. It reads the newest `ci.yml` push runs of `main` with `gh`, skips a run that is in progress or cancelled with no failed job, and decides on the first run that succeeded (green) or has a failed job (red). On red it stops the push unless a commit of the range carries the trailer `CI-Fix: <id of that run>`. When `gh` gives no answer it stops, unless `OZEN_CI_UNKNOWN_OK=1` is set, and says so. It does not wait for a run in progress. The existing cases of `scripts/test-pre-push.sh` that push to `main` get a fake `gh`.
+  - Reason: G6; the trailer names the red run, so an old trailer cannot pass a new red, and the history shows which commits were pushed as fixes. The trial decided today's runs in 4.7 s.
+- Alternative: an environment variable `OZEN_FIXING_RED=1` instead of the trailer (leaves nothing in the history).
+
+### D311. What `publish` waits for [decided]
+
+- **Decision:** `publish` gets a job token and waits for the tag's `ci.yml` run before it downloads the artifacts and creates the release. (2026-12-08, the user: all as recommended)
+- **Recommendation**: the `publish` job of `release.yml` gets `GH_TOKEN` for the job, and runs `scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600` right after the tag check, before the artifacts are downloaded and before `gh release create` (F11): it waits up to 60 min for the `ci.yml` run of the tag push (`headBranch` is the tag's name) and goes on only when it succeeded; failure, a cancelled run, or no run within the time stop the release before anything is published. `scripts/check-gates.py workflows` applies its rule "a step that calls `gh` has `GH_TOKEN`" to `release.yml` too.
+  - Reason: a release ships binaries of every platform, which only the run of the tag checks with the schedule class. No `ci.yml` run of a tag has been seen yet (F14), so the first release after this plan is the first time; the wait fails safe.
+- Alternative: wait for the `main` push run of the same commit only (push class; seen many times, but does not check the platforms).
+
+### D312. Where the rule of phase gates lives [decided]
+
+- **Decision:** The rule of phase gates goes into `.rulesync/rules/overview.md` and, in general words, into the verifiable-plan skill, committed only on the user's yes. (2026-12-08, the user: all as recommended)
+- **Recommendation**: the paragraph on plans of `.rulesync/rules/overview.md` gets: "Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase." The user's verifiable-plan skill (`~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/`) gets the same rule in general words (each phase gate runs the project's local checks of the push class, pushes, and reads that push's CI before the next phase), in a commit of the dotfiles repository that the user confirms (Q46).
+  - Reason: the estimates rest plan ran CI first at P4-2, 60 commits in (F8); the skill does not ask for CI at phase gates.
+- Alternative: the repository's rule only.
+
+### D313. Version number [decided]
+
+- **Decision:** Unchanged (0.3.0). (2026-12-08, the user: all as recommended)
+- **Recommendation**: unchanged (0.3.0). Nothing a user runs changes.
+- Alternative: none.
+
+### D314. What stays after the plan [decided]
+
+- **Decision:** K20–K31, `fail_job` and the three new standing goals stay; every `G-GF-*` goal is removed at the end. (2026-12-08, the user: all as recommended)
+- **Recommendation**: K20–K31 stay: the new scripts and lists, their self-tests, the rules in `scripts/check-gates.py`, the workflows and the hooks, and the new standing goals `G-CORE-LIBC-CALLS`, `G-CORE-UNIT-LIST` and `G-VOCAB-CHECK-FAST`. The input `fail_job` of D315 stays. At the end every `G-GF-*` goal is removed, `scripts/plan-goals.txt` keeps its header only, and the list of plans says that this plan has ended.
+- Alternative: keep `G-GF-SAME` as a standing goal (it repeats the goldens and the CLI tests for the two rewritten calls).
+
+### D315. How to see K26 on GitHub [decided]
+
+- **Decision:** A hand-run input `fail_job`, and two failing hand runs at P3-5 read by `G-GF-CI`. (2026-12-08, the user: all as recommended)
+- **Recommendation**: `ci.yml` gets a hand-run input `fail_job` (`none`, the default; `linux`; `checks-build`). With `linux`, the first step of `linux` after the checkout exits 1; with `checks-build`, the build step of `checks` exits 1 before building. Both steps run only when `github.event_name == 'workflow_dispatch'`, which `G-REPO-WORKFLOWS` checks. At P3-5, one hand run with `fail_job=linux` shows that `platforms` runs, fails naming `linux`, and still judges the iOS and Android goals; one with `fail_job=checks-build` shows that the goals of `checks` print their results. `G-GF-CI` reads both.
+  - Reason: S1942 and S1943 check the text of the workflows only; whether GitHub runs the steps as written is seen only in a run whose upstream job failed, and a red `main` must not be made for that.
+- Alternative: hand the real path of K26 over (§8), and see it at the next real failure.
+
+---
+
+## 3. Facts checked (2026-12-08)
+
+Review r5 is kept outside the repository: `ci-failures.md` (each failed `ci.yml` run since 2026-12-04, its cause and the earliest gate that could catch it), `gates-inventory.md` (each goal, its gate, its tools and what it prints on failure), `gates-design-probes.md` with `probes-gates/` (trials of K20–K30 in a copy of the tree), `inventory-update.md`. Line numbers are at `4c0456b2` unless stated; P0-2 reads them again.
+
+- **F1** 16 `ci.yml` runs of `main` failed between 2026-12-04 and 2026-12-07 (10 push, 5 hand, 1 scheduled), and 2 more ended `cancelled` with a failed `checks` job. The 16 distinct causes: tests, expected outputs or fixtures not updated with a change 6; the core calling the C library (`G-CORE-PURE`) 2; a tag not on `origin` 2; a self-test's execute bit and a build flag 2; side effects of `pipefail` in the workflows 2; an order dependence on files left by earlier runs 1 (cause #7); a core fault 1. `agents.yml` never failed; `release.yml` did not run.
+- **F2** The earliest gate that could have caught each cause: the lint 5, this machine before the push 6, CI only 5. The log named the failed item for 2 of 16. `scripts/goals.sh` keeps only a summary line of the scripts below it, for example `G-REPO-SELFTESTS`, `G-CORE-UNIT` (a `grep` of `ctest --output-on-failure`), `G-CORE-PURE`, `G-CORE-OOM` (through a variable), `G-CLI-TESTS`, `G-REND-TESTS` (the TAP counts through `grep`). Of 107 goals, 24 leave the failed item's name on failure. At `d9e61801` there are 73 lines of the form `2>&1 | tail -n 1)`, and more that drop stderr, use a variable, or take the summary with `grep`. `want_ok` drops all output. The artifact `out/goals/JOB.txt` holds `GOAL pass|fail` only. The pre-commit hook shows only lines matching `^(== |FAIL|goal .*: FAIL|unknown goal)` (`.githooks/pre-commit:16`), and nothing when the lint passes.
+- **F3** `main` was red 7 times for more than 22 hours in all; 15 pushes went onto red `main`. There is no branch protection (the API answers 404; no rulesets). The pre-push hook checks addresses and third-party names only. `release.yml` does not wait for `ci.yml`.
+- **F4** `G-CORE-PURE` reads `nm` of `build/core-gcc-release/libozen.a` and `build/core-clang-release/libozen.a`. At `-O2` the calls of `core/src/parse.c:708` (`strcmp`) and `core/src/plan.c:1177` (`strncmp`) against constants are folded away; at `-O0` both remain as undefined symbols (gcc 16 and clang 23, checked twice). The Debug builds of CI pass no `-O`. The same fault reached CI on 2026-12-05 (`estimate.c`) and on 2026-12-07 (`estimate_check.c`); the first fix changed one file and added no check. `scripts/check-pure.sh:28` holds the allowed symbols: `memcpy memmove memset memcmp __stack_chk_fail bcmp strlen`, and it reports every other undefined symbol (`:48-58`); a sanitizer build leaves many (`__asan_report_*`, `__ubsan_handle_*`). `core/src/text.h:9-10` declares `ozni_strcmp` and `ozni_strncmp`.
+- **F5** The lint has 32 goals and takes 4.95 s (`G-REPO-SPDX` about 2.2 s); it is limited to git, bash and Python's standard library (`scripts/lint.txt:2-3`). Goals decided by the sources that are in CI only: `G-CORE-NOFLOAT` (6.4 s, `-O2`), `G-API-HEADER` (25 ms), `G-CORE-C23-SUBSET` (192 ms; it calls no `need`, and its pattern `[1-9][0-9]* toolchains` passes with one), `G-REPO-WORKFLOWS` (85 ms, pyyaml), `G-VOCAB-CHECK` (12.8 s, 11.9 s of it the unit tests). `need` fails a goal when a tool is missing (`scripts/goals.sh:92-98`).
+- **F6** On this machine (gcc 16.2.1, clang 23.1.5, node, nm, objdump; no cmake, ctest, emcc, java, swiftc, chrome, container), 36 of the 50 push-class goals pass with the outputs of `scripts/build-plain.sh` (122 s, 8 at a time); with the four configurations built without CMake and the unit tests run without CTest, 39; with the `need` of three goals fixed, 43 (199 s in all with the builds). CMake would add 2 (`G-CORE-BUILD`, `G-CORE-FLAGS`). 5 never run here (`G-PLAT-LINUX`, `G-PLAT-WASM`, `G-REND-BROWSER-SAFE`, `G-REPO-TOOLS`, `G-REPO-TOOLS-CI`). `G-REPO-SELFTESTS` needs `gcc clang cmake ctest nm objdump ar node`; no self-test runs CMake. Of the 71 lines of `scripts/selftests.txt`, 8 carry `@gate` or `@wasm` and run only in those jobs; the others pass here without `cmake ctest` in 96 s. About 8 self-tests read `build/core-gcc-release/ozen`; P0-2 lists them by name. `core/CMakeLists.txt` has 4 `add_test` lines with properties (`WILL_FAIL` of `arena_poison_detects` and `stack_return_detects` in the sanitizer configurations, arguments of `span_nesting`; `:76-86`), builds `libozen.so` (`:54-61`, read by `G-API-EXPORTS`) and generates the embedded sources with `cmake -P` (`:29-41`); the unit tests are 29 in each configuration. `scripts/run-cli-tests.sh` has no way to name a tool per case.
+- **F7** `platforms` has `needs: [linux, ios, android]`; when `linux` failed on `09ee754c`, `platforms` was skipped and `G-PLAT-IOS`, `G-PLAT-ANDROID` were not judged although `ios` and `android` succeeded. In `checks`, a failed build step leaves its 35 goals with no result. In `agents.yml`, a failed lint step skips the `--job agents` step. The concurrency group of `ci.yml` is `ci-${{ github.ref }}-${{ github.event_name }}` with `cancel-in-progress: true` (`.github/workflows/ci.yml:17-19`); hand runs of about 51 min were cancelled by the next hand run 3 times, 2 of them with a failed job inside. `scripts/check-gates.py lists` wants the condition of a schedule-class job to be exactly `SCHEDULE_IF` (`:13-14`).
+- **F8** The estimates rest plan ran its first CI at P4-2, about 60 commits after its start; 4 goals failed, and its record named 3. Its D-decision on pushes was amended on 2026-12-07 so that the agent pushes with no question. The verifiable-plan skill does not ask for CI at phase gates.
+- **F9** Tags on this machine but not on `origin`: `base`, `er-start`, `es-start`, `ge-start`, `gr-start`, `plan-start`, `rc-end`. `er-start` is read about 42 times by the goals of the estimates rest plan. CI failed twice on 2026-12-04 for a tag not on `origin` (`plan-start` certain, `lr-start` inferred). Tags not ending in `-start` or `-end` exist (`proto-final`).
+- **F10** The CI's toolchain (`toolchain.txt`): gcc 13.3.0, clang 17.0.0, cmake 3.28.3. `scripts/build-plain.sh`'s `-std=c23` passed here and failed in CI (2026-12-06, fixed to fall back to `c2x`).
+- **F11** `release.yml`'s `publish` checks the tag (`check-release-tag.sh`), downloads the artifacts, writes the checksums, creates the release with `gh release create`, and then runs `scripts/goals.sh --job publish`; `GH_TOKEN` is set per step for the two `gh` steps, not for the job. It has `actions: read`.
+- **F12** The leftover of the gate escapes plan's audit (B-O5 of review r5): statements of the form `want_eq "LABEL" "" "$(grep -rl … DIR)"` pass when `DIR` is missing; review r5 did not find `grep -r` in `scripts/goals.sh` at `5a6ca94c`, so their present form is not known. P0-2 lists them.
+- **F13** Existing self-tests that the new rules change: `scripts/test-goals.sh` (the helpers and `--lint`), `scripts/test-pre-commit.sh` (the hook's output), `scripts/test-pre-push.sh` (the hook; its cases at `:144`, `:155`, `:161` push to `main`), `scripts/test-check-gates.sh` (`lists`, `nonempty`, `need`, `plans`, `workflows`), `scripts/test-check-selftests.sh` (the list format), `scripts/test-check-pure.sh` (the allowed list), `scripts/test-run-cli-tests.sh`, `scripts/test-bump-version.sh` (calls `goals.sh` with all output dropped; it calls `scripts/build-core.sh`, which needs `cmake`, and runs in the `gate` job). A self-test ends with `NAME: N cases, M failed` and prints `FAIL CASE` lines on stderr.
+- **F14** `ci.yml` has run on `v*` tags since `e9d0b352` (2026-12-06); `v0.1.0` and `v0.2.0` came before, so no `ci.yml` run of a tag has been seen (135 runs: 110 push, 24 hand, 1 scheduled). `ci.yml` ignores pushes that change `plans/**` only.
+- **F15** `scripts/check-gates.py plans` (`G-REPO-NO-PLAN-DEPS`) already finds reads of plan files and of tags matching its patterns (`PLAN_TAG`, `REVISION_TAG`; `:16-17`) in the gates, with the exceptions of `scripts/plan-deps-exceptions.txt`.
+- **F16** The `agents` job of `agents.yml` sets up Node.js only and has `GH_TOKEN` for the job.
+- **F17** `scripts/check-gates.py nonempty` applies its rules (a literal pattern, a first count of `[1-9]`, the comparisons with 0 and `scripts/zero-count-exceptions.txt`) to `want_re` and `want_eq` only, and follows an assignment for `want_eq` only. Its tool scan (`need`) reads the arguments of `want_ok` as a command.
+- **F18** `scripts/check-gates.py need` finds a goal that uses a tool without `need` (`:1205-1250`).
+- **F19** The estimates rest plan's `G-ER-TEST-FIRST` and `G-ER-CI` (`scripts/goals.sh:1381-1440` at `d9e61801`) check the self-test at the parent by its summary (`N cases, ≥1 failed`), a checker never changed, the files of a `Plan goals:` commit, and walk back over commits that change `plans/` only before reading a push run. This plan's goals take the same forms.
+
+---
+
+## 4. Behaviour spec
+
+Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL` prints `goal GOAL: FAIL …` and exits 1. A check of `check-gates.py` "finds" something when it prints a finding line and its summary ends with `N findings` for `N ≥ 1`.
+
+### 4.1 C library calls (K20, K21; D302)
+
+- **S1900** `scripts/check-libc-calls.py` reads every `*.c`, `*.h` and `*.def` under `core/src` and every `*.h` under `core/include`, and prints `libc-calls: N files, M findings`; it exits 0 only when `N ≥ 1` and `M = 0`.
+- **S1901** A finding is a call (a name followed by `(`, not after `.` or `->`, not a keyword, not a declarator `(*name)`) of a name that no file of the core defines as a function, a macro, a function pointer or a parameter, and that is not a name of `scripts/core-libc-allowed.txt`; it prints `PATH:LINE: NAME`.
+- **S1902** A prototype alone does not define a name: `int strcmp(const char *, const char *);` followed by a call of `strcmp` is a finding.
+- **S1903** At the end of P1-1, `core/src/parse.c` and `core/src/plan.c` call `ozni_strcmp` and `ozni_strncmp` where they called `strcmp` and `strncmp`, and every output is the same as at the range start (`G-GF-SAME`).
+- **S1904** Comments, string literals, character literals and the bodies of `#if 0` are not read; a call split across lines (`name\n(`) and a call inside a macro body are read.
+- **S1905** Each line of `scripts/core-libc-allowed.txt` is `NAME<TAB>REASON` with a non-empty reason; a line whose name no file of the core calls, and that `scripts/check-pure.sh` does not need, is a finding; the file missing or empty fails.
+- **S1906** `scripts/check-pure.sh` reads its allowed symbols from `scripts/core-libc-allowed.txt`.
+- **S1907** `G-CORE-LIBC-CALLS` is a goal of tier 1 of `scripts/lint.txt`.
+- **S1908** `G-CORE-PURE` reads the libraries of `core-gcc-debug-san`, `core-clang-debug-san`, `core-gcc-release` and `core-clang-release`, and fails when any of the four is missing. For the two sanitizer configurations it runs `scripts/check-pure.sh --san`, which also accepts undefined symbols starting with `__asan_`, `__ubsan_`, `__lsan_` or `__sanitizer_`; without `--san` those symbols are findings.
+
+### 4.2 Tier 2 of the lint (K22; D303, D304)
+
+- **S1909** `scripts/lint.txt` has one line `# tier 2`; the goals after it are tier 2.
+- **S1910** In `--lint` with `GITHUB_ACTIONS` not `true`, a tier-2 goal whose `need` or `need_py` finds a tool missing prints `goal GOAL: skipped (need TOOL)` and does not count as a failure; `--lint` exits 0 when no goal failed.
+- **S1911** In `--lint` with `GITHUB_ACTIONS=true`, no tier-2 goal runs, and the output has the line `tier 2: N goals, run by ci/goals.txt`.
+- **S1912** `scripts/check-gates.py lists` finds a tier-1 goal that calls `need` or `need_py`, a tier-2 goal that calls neither, and a tier-2 goal that is in no push-class job of `ci/goals.txt`.
+- **S1913** `G-CORE-NOFLOAT` compiles each file at `-O0` with `-mgeneral-regs-only`, in parallel, and still fails on a `float` or `double` in a core file.
+- **S1914** `G-CORE-NOFLOAT`, `G-API-HEADER`, `G-CORE-C23-SUBSET`, `G-REPO-WORKFLOWS` and `G-VOCAB-CHECK-FAST` are tier-2 goals and are in `checks` of `ci/goals.txt`; `G-VOCAB-CHECK` (with the unit tests) stays in `checks`.
+- **S1915** In `--lint`, `G-VOCAB-CHECK-FAST` runs the vocabulary unit tests when a staged path is under a folder of `FROZEN`, and not otherwise; run by `--job`, it never runs them.
+- **S1916** The lint exits 0 and takes at most `LINT_BASE_MS + 2000` ms, the median of three runs with a clean index, on this machine with every tier-2 tool present (Q32; `G-GF-LINT-TIME`).
+
+### 4.3 Failure details (K23; D305)
+
+- **S1917** `want_last LABEL REGEX PICK -- COMMAND…` passes when the last line of the command's output (stdout and stderr) matches `REGEX`, and prints `ok    LABEL: LINE` as `want_re` does.
+- **S1918** On failure it prints the `FAIL` line, then the lines of the output that match `PICK`, each as `      | LINE`, at most `OZEN_DETAIL_LINES` (default 40), then `      | ... N more` when more matched.
+- **S1919** When no line matches `PICK`, it prints the first lines of the output the same way; a failing `want_last` never prints no detail line, and an empty output prints `      | (no output)`.
+- **S1920** `want_ok` prints the first lines of the command's output as detail lines on failure.
+- **S1921** Under `--job JOB`, each check's full output is written to `out/goals/JOB/GOAL.N.log`, and the job's artifact holds the folder.
+- **S1922** `scripts/check-gates.py nonempty` finds, in a goal or a helper, a `want_re` or `want_eq` whose compared side is a summary line of a command: a command substitution ending in `tail -n 1`, `tail -1` or a `grep` of a summary, directly or through a variable assigned in the goal: `GOAL: want_re "LABEL": a summary line only; use want_last`.
+- **S1923** After P1-4, `nonempty` has 0 findings; each rewritten goal passes, here with `--local` or in its CI job (§9 records where).
+- **S1924** The pre-commit hook shows the detail lines of a failing goal, and `scripts/test-bump-version.sh` shows the output of the goal it runs when the goal fails.
+- **S1925** A failing `G-CORE-UNIT`, `G-CORE-PURE`, `G-REPO-SELFTESTS`, `G-CLI-TESTS`, `G-REND-TESTS` and `G-CORE-OOM` each print a detail line that names the failed test, symbol, self-test, case, TAP test or allocation.
+
+### 4.4 Self-tests and tools (K24; D306)
+
+- **S1926** A line of `scripts/selftests.txt` may hold `!TOOL[,TOOL…]` right after the checker; `scripts/check-selftests.sh` skips a line whose tool is missing (`command -v`, or for `ozen-release` the file `build/core-gcc-release/ozen`) with `skip: CHECKER (need TOOL)` and ends its summary with `, N skipped`.
+- **S1927** Under `GITHUB_ACTIONS=true`, a skipped self-test makes `scripts/check-selftests.sh` exit 1.
+- **S1928** `G-REPO-SELFTESTS` does not need `cmake` or `ctest`, and wants `0 failed` and a count of at least 1 run.
+
+### 4.5 The local push class (K25; D307)
+
+- **S1929** `scripts/build-configs.sh ROOT CONFIG` builds, without CMake, `libozen.a`, `libozen.so`, `ozen`, `ozen_unit`, `ozen_oom_test` and `ozen_stdcheck_test` of a configuration of `CCFGS`, with the generated embedded sources, the options of `core/CMakeLists.txt`, and the options of the build type written in the script.
+- **S1930** `scripts/run-unit.sh BUILD-DIR` runs the tests that `core/CMakeLists.txt` and `tests.def` define, prints `unit: N tests, F failed` and, for each failed test, `FAIL NAME` and the last 5 lines of its output; it exits 0 only when `N ≥ 1` and `F = 0`.
+- **S1931** A test of `core/CMakeLists.txt` that `scripts/run-unit.sh` does not run, or the reverse, or one whose arguments differ, is a finding of `G-CORE-UNIT-LIST` (tier 1).
+- **S1932** `scripts/goals.sh --push-local` runs in a temporary worktree of `HEAD`, removed at the end, and does not read the working tree or `build/` of the repository.
+- **S1933** It runs each push-class goal of `ci/jobs.txt` and `ci/goals.txt` whose tools are present, the self-tests of the `gate` and `wasm` jobs whose tools are present, and `--lint` with `OZEN_PUSH_RANGE=origin/main..HEAD`; it prints `push-local: N goals, P passed, F failed, S not run` with `N = P + F`, and one `not run: GOAL (need TOOL)` line per goal not run; it exits 0 only when `F = 0` and `N ≥ 1`.
+- **S1934** On this machine, `--push-local` runs at least 43 goals and takes at most 300 s.
+- **S1935** `G-CORE-UNIT` uses `scripts/run-unit.sh` where `ctest` is missing; `G-CLI-TESTS` runs every case whose tools are present and names a case not run.
+
+### 4.6 Red `main` (K29; D310)
+
+- **S1936** `scripts/check-ci-green.sh --main --range RANGE` decides on the newest `ci.yml` push run of `main` that succeeded or has a failed job, skipping runs in progress and runs cancelled with no failed job; it prints `main is green: run ID of SHA` or `main is red: run ID of SHA failed: JOBS`.
+- **S1937** On red, it exits 1 with `push only a fix, with the trailer 'CI-Fix: ID'`, unless a commit of `RANGE` has the trailer `CI-Fix: ID` with the ID of that red run; a trailer with another ID does not pass.
+- **S1938** When `gh` is missing or gives no answer, it exits 1 with `unknown: …`; with `OZEN_CI_UNKNOWN_OK=1` it exits 0 and prints `going on without the CI result`.
+- **S1939** The pre-push hook runs it for a ref pushed to `refs/heads/main` only, with the range of S1653 of the gate escapes plan.
+- **S1940** The check takes at most 10 s when `gh` answers.
+
+### 4.7 CI (K26, K27, K30; D308, D309, D311, D315)
+
+- **S1941** `scripts/check-needs.py` reads `NEEDS` (the JSON of `toJSON(needs)`), prints `needs: JOB: RESULT` for each job whose result is not `success`, and exits 1 when there is one or the input is empty or not JSON.
+- **S1942** `platforms` runs when an upstream job failed, its first step after the checkout runs `scripts/check-needs.py`, and its later steps run under `!cancelled()`.
+- **S1943** In each job of `ci/goals.txt`, the goals step and every step after it have `if:` `${{ !cancelled() }}` or `${{ always() }}`; `scripts/check-gates.py workflows` finds one that does not, and a later step without it in `platforms` and in `agents`.
+- **S1944** `linux` uploads its digest when the digest file exists, whatever the goals step's result.
+- **S1945** The concurrency group of `ci.yml` is the one of D309, with `cancel-in-progress: true`; `G-REPO-WORKFLOWS` checks the text.
+- **S1946** In `publish`, the step `scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600` comes after `check-release-tag.sh` and before the download of the artifacts and `gh release create`.
+- **S1947** `check-ci-green.sh --sha SHA --ref REF` exits 0 only when the `ci.yml` run of that commit and ref succeeded; a failure, a cancelled run, or no run within `--wait` seconds exits 1, naming the run or the time.
+
+### 4.8 Tags and ranges (K28; D301)
+
+- **S1948** `scripts/check-gates.py plans` finds, in the gates, a read of every tag of `git tag -l` but `v*` and of every name its patterns match, in the positions it reads today and in `scripts/build-plain.sh TAG`, `git show TAG:` and `git worktree add … TAG`; the exceptions stay those of `scripts/plan-deps-exceptions.txt`.
+- **S1949** `G-REPO-NO-PLAN-DEPS` passes with 0 findings after P1-5.
+- **S1950** A line `# range-start PLAN-FILE SHA` of `scripts/plan-goals.txt` names a commit (40 hex digits) that `git merge-base --is-ancestor SHA HEAD` accepts; `lists` finds a malformed line, a missing commit, or a plan in progress without one.
+- **S1951** `.rulesync/rules/overview.md` says that a plan's range starts at the commit recorded in its §9, and no longer that it starts at its tag.
+
+### 4.9 Plans and documents (K31; D312)
+
+- **S1952** `.rulesync/rules/overview.md` holds the sentence of D312 on phase gates, and the generated files hold it.
+- **S1953** The verifiable-plan skill (`~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md`) requires, for each phase gate, the local checks of the push class, a push and the reading of its CI runs, in general words.
+- **S1954** `CONTRIBUTING.md` names `want_last`, `has`, `scripts/core-libc-allowed.txt`, `scripts/cli-case-tools.txt`, `--push-local`, `scripts/check-ci-green.sh`, `CI-Fix:`, `# tier 2`, `# range-start` and the `!TOOL` field of `scripts/selftests.txt`.
+
+### 4.10 Leftover of the gate escapes plan (B-O5)
+
+- **S1955** No goal compares with `""` a command substitution that lists files of a folder (`grep -rl`, `find`, `ls`) without also checking that the folder exists; `nonempty` finds one (`GOAL: an empty list compared with ""; use want_grep0 or want_none`).
+
+### 4.11 Boundaries of the plan
+
+- **S1956** In the range of this plan, nothing under `cli/`, `stdlib/`, `estimates/`, `phrases/`, `schemas/`, `renderers/lib/`, `bindings/`, `tests/` or `samples/` changes, and under `core/` only `core/src/parse.c` and `core/src/plan.c` change, at the two calls of S1903 (`G-GF-UNCHANGED`).
+- **S1957** Every output of every input and path is the same at the range start and at `HEAD` (`scripts/compare-outputs.py` of the layer boundaries plan; `G-GF-SAME`).
+- **S1958** Each commit that changes a checker, except those with the subject `Plan goals:` and those with the subject `Show the failed items of GOAL` that change `scripts/goals.sh` only, follows a commit after the checker's previous change that changed its self-test, and that self-test fails at the commit's parent (`G-GF-TEST-FIRST`).
+- **S1959** The self-tests of the new and changed scripts that run here end with `NAME: <n> cases, 0 failed` on this machine (`G-GF-SELFTESTS`).
+- **S1960** Each phase gate of this plan ran `--push-local`, pushed, and the push run of `ci.yml` and the `agents` run of that push succeeded; the hand runs at P3-5 succeeded with every schedule-class job; no hand run or scheduled run of the range was cancelled (`G-GF-CI`).
+
+### 4.12 Rules the other checks keep (found by the audit)
+
+- **S1961** `scripts/check-gates.py nonempty` applies to the `REGEX` of `want_last` the rules it applies to `want_re`: a literal pattern, a first count of `[1-9]`, and the exceptions of `scripts/zero-count-exceptions.txt`.
+- **S1962** The tool scan of `scripts/check-gates.py need` reads the command after `--` of `want_last`.
+- **S1963** `has TOOL` returns 0 when the tool is present and 1 otherwise, prints nothing and does not fail the goal; `check-gates.py need` accepts a tool used under `has TOOL` without `need`.
+- **S1964** `G-REPO-SELFTEST-COVERAGE` and every other reader of the summary of `scripts/check-selftests.sh` accept `, N skipped` at its end.
+- **S1965** `scripts/check-gates.py lists` accepts for `platforms` the condition `!cancelled() && (SCHEDULE_IF)` and no other form but `SCHEDULE_IF`.
+- **S1966** `scripts/run-unit.sh` counts a test marked `WILL_FAIL` in the configuration as passed when it fails and as failed when it passes, and passes the arguments of `core/CMakeLists.txt` to `span_nesting`.
+- **S1967** The pick of each `want_last` of `scripts/goals.sh` was checked once against a failing output of its command, and §9 has one line `- Pick check: GOAL "LABEL": <detail line>` per site (`G-GF-PICKS`).
+- **S1968** The pre-commit hook shows the `skipped (need TOOL)` lines of the lint when the lint passes.
+- **S1969** `--push-local -j 1` gives the same result per goal as the default run (§9, P2-2).
+- **S1970** The `publish` job has `GH_TOKEN` for the job, and `scripts/check-gates.py workflows` finds a step of `release.yml` that calls `gh` with no `GH_TOKEN`.
+- **S1971** `check-ci-green.sh --sha SHA --ref refs/tags/vX` reads the push runs of `ci.yml` whose `headBranch` is `vX` and whose `headSha` is `SHA`.
+- **S1972** The cases of `scripts/test-pre-push.sh` never call the real `gh`: each runs with a fake `gh` on `PATH`.
+- **S1973** `scripts/cli-case-tools.txt` holds `CASE<TAB>TOOL[,TOOL…]`; `scripts/run-cli-tests.sh` skips a case whose tool is missing with `skip: CASE (need TOOL)` and adds `, N skipped` to its summary; under `GITHUB_ACTIONS=true` a skip is a failure; a line naming no case is a finding.
+- **S1974** A hand run of `ci.yml` with `fail_job=linux` ends with `platforms` failed, its log has `needs: linux: failure` and a result line of `G-PLAT-IOS` and of `G-PLAT-ANDROID`; a hand run with `fail_job=checks-build` has a result line of each goal of `checks` in its log; the steps of `fail_job` run only on `workflow_dispatch` (`G-REPO-WORKFLOWS`).
+- **S1975** `G-CORE-C23-SUBSET` needs `gcc` and `clang` and wants at least 2 toolchains.
+
+---
+
+## 5. Machine-checked goals
+
+### 5.1 Prerequisite and standing goals
+
+Every goal of `scripts/lint.txt` and `ci/goals.txt` is a prerequisite: it passes at the range start (here with `--local` where its tools are present, otherwise in the CI run of P1-6) and after each task. This plan changes these standing goals; the S items they check after the plan:
+
+| Goal | Gate | Checks after this plan |
+| --- | --- | --- |
+| `G-CORE-LIBC-CALLS` (new) | lint tier 1 | S1900–S1906 |
+| `G-CORE-UNIT-LIST` (new) | lint tier 1 | S1931 |
+| `G-CORE-PURE` | CI `linux` | S1908 |
+| `G-CORE-NOFLOAT`, `G-API-HEADER`, `G-CORE-C23-SUBSET`, `G-REPO-WORKFLOWS`, `G-VOCAB-CHECK-FAST` (new) | lint tier 2 and CI `checks` | S1913–S1915, S1944–S1946, S1970, S1974, S1975 |
+| `G-REPO-SETUP` | lint | S1909, S1912, S1943, S1950, S1965 (through `check-gates.py lists` and `workflows`) |
+| `G-REPO-GATES-NONEMPTY` | lint | S1922, S1955, S1961 |
+| `G-REPO-GATES-NEED` | lint | S1962, S1963 |
+| `G-REPO-NO-PLAN-DEPS` | lint | S1948, S1949 |
+| `G-REPO-SELFTEST-COVERAGE` | lint | S1964 |
+| `G-REPO-SELFTESTS` | CI `checks` | S1926–S1928 |
+| `G-CORE-UNIT`, `G-CLI-TESTS` | CI `linux` | S1935, S1973 |
+| `G-REPO-RULESYNC` | CI `agents` | S1951, S1952 |
+
+### 5.2 Goals of this plan
+
+Placed in `scripts/plan-goals.txt` while the plan is in progress (`GOAL plans/ozen-gate-feedback.md`, and the line `# range-start plans/ozen-gate-feedback.md SHA`), run by hand at each task and phase gate, removed in P4-4. `GF_BASE` is the SHA of that line; each goal fails when it is empty.
+
+```bash
+GF=plans/ozen-gate-feedback.md
+GF_BASE=$(awk -v p="$GF" '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt)
+[ -n "$GF_BASE" ] && git merge-base --is-ancestor "$GF_BASE" HEAD   # else the goal fails: "no range start"
+
+# G-GF-DECISIONS: every decision of §2 is decided and recorded (P0-1)
+grep -c '^### D[0-9]*\. .*\[decided\]' $GF      # 16
+grep -c '^### D[0-9]*\. .*\[open\]' $GF         # 0
+grep -c '^- \*\*Decision:\*\*' $GF              # 16
+
+# G-GF-COVERAGE: every S item has a row in §5.3; every §8 item has a reason (P4-2)
+diff <(sed -n '/^## 4\./,/^## 5\./p' $GF | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
+     <(sed -n '/^### 5\.3/,/^## 6\./p' $GF | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u)   # empty
+sed -n '/^## 8\./,/^## 9\./p' $GF | grep '^- ' | grep -vc 'Reason a command cannot decide:'  # 0
+
+# G-GF-SELFTESTS: the self-tests of the new and changed scripts that run here pass (S1959)
+for t in test-check-libc-calls test-check-pure test-goals test-check-gates test-pre-commit test-pre-push \
+         test-check-selftests test-build-configs test-run-unit test-run-cli-tests test-check-ci-green test-check-needs; do
+  bash scripts/$t.sh 2>/dev/null | tail -n 1    # each /^[a-z-]+: [1-9][0-9]* cases, 0 failed$/
+done
+# test-bump-version.sh needs cmake (F13); it runs in the gate job, read by G-GF-CI.
+
+# G-GF-TEST-FIRST: self-test before checker, failing at the parent (S1958); the form of G-ER-TEST-FIRST (F19)
+pairs="scripts/test-check-libc-calls.sh:scripts/check-libc-calls.py scripts/test-check-pure.sh:scripts/check-pure.sh
+       scripts/test-goals.sh:scripts/goals.sh scripts/test-check-gates.sh:scripts/check-gates.py
+       scripts/test-pre-commit.sh:.githooks/pre-commit scripts/test-pre-push.sh:.githooks/pre-push
+       scripts/test-check-selftests.sh:scripts/check-selftests.sh scripts/test-build-configs.sh:scripts/build-configs.sh
+       scripts/test-run-unit.sh:scripts/run-unit.sh scripts/test-run-cli-tests.sh:scripts/run-cli-tests.sh
+       scripts/test-check-ci-green.sh:scripts/check-ci-green.sh scripts/test-check-needs.sh:scripts/check-needs.py"
+body() { git show "${1}:scripts/goals.sh" 2>/dev/null | awk '/^goal_G_GF_/ {s=1} !s && !/^LINT_BASE_MS=/ {print} s && /^}/ {s=0}'; }
+bad=0 commits=0; declare -A changed last
+for pair in $pairs; do last[${pair##*:}]=$GF_BASE; done
+for c in $(git rev-list --reverse "$GF_BASE"..HEAD); do
+  commits=$((commits + 1)); s=$(git log -1 --format=%s "$c")
+  if [[ $s == "Plan goals:"* ]]; then
+    diff -qB <(body "$c^") <(body "$c") >/dev/null || { echo "plan goals commit $c changes more of goals.sh"; bad=1; }
+    extra=$(git diff --name-only "$c^" "$c" -- . ':!scripts/goals.sh' ':!scripts/plan-goals.txt' ':!.rulesync' ':!plans' \
+            ':!CLAUDE.md' ':!AGENTS.md' ':!.cursor' ':!.github/copilot-instructions.md')
+    [ -z "$extra" ] || { echo "plan goals commit $c changes other files"; bad=1; }
+    continue
+  fi
+  site=0
+  if [[ $s == "Show the failed items of "* ]]; then
+    [ "$(git diff --name-only "$c^" "$c" -- . ':!plans')" = scripts/goals.sh ] || { echo "$c changes more than goals.sh"; bad=1; }
+    site=1
+  fi
+  for pair in $pairs; do
+    t=${pair%%:*} k=${pair##*:}
+    git diff --quiet "$c^" "$c" -- "$k" && continue
+    prev=${last[$k]}; last[$k]=$c; changed[$k]=1
+    [ $site = 1 ] && [ "$k" = scripts/goals.sh ] && continue
+    [ -n "$(git log --format=%H "$prev..$c^" -- "$t")" ] || { echo "$c changes $k with no self-test change before"; bad=1; continue; }
+    w=$(mktemp -d); git worktree add -q --detach "$w" "$c^" 2>/dev/null || { echo "cannot check out the parent of $c"; bad=1; continue; }
+    o=$(cd "$w" && bash "$t" 2>/dev/null | tail -n 1)
+    [[ $o =~ ^([A-Za-z0-9-]+:\ )?[0-9]+\ cases,\ [1-9][0-9]*\ failed$ ]] || { echo "$t at the parent of $c: '$o'"; bad=1; }
+    git worktree remove --force "$w"
+  done
+done
+for pair in $pairs; do k=${pair##*:}; [ -n "${changed[$k]:-}" ] || { echo "never changed: $k"; bad=1; }; done
+echo "test-first: $commits commits, ${#changed[@]} checkers, $bad"   # /^test-first: [1-9][0-9]* commits, 12 checkers, 0$/
+
+# G-GF-UNCHANGED: no product file changed but the two calls (S1956)
+git diff --name-only "$GF_BASE" HEAD -- core cli stdlib estimates phrases schemas renderers/lib bindings tests samples
+                                                # core/src/parse.c and core/src/plan.c, nothing else
+git diff -U0 "$GF_BASE" HEAD -- core/src/parse.c core/src/plan.c | grep -cE '^[-+][^-+]'   # 4
+
+# G-GF-SAME: every output is the same at GF_BASE and HEAD (S1903, S1957)
+w=$(mktemp -d)
+scripts/build-plain.sh "$GF_BASE" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null   # else fail
+python3 -B scripts/compare-outputs.py "$w/base/ozen" "$w/new/ozen" tests/golden samples 2>&1 | tail -n 1
+                                                # /^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale$/
+rm -rf "$w"
+
+# G-GF-LINT-TIME: the lint passes within the budget of Q32 (S1916); LINT_BASE_MS is the median recorded at P0-2
+git diff --cached --quiet                       # exit 0 (a clean index; else the goal fails: "index not clean")
+for i in 1 2 3; do s=$(date +%s%N); scripts/goals.sh --lint >/dev/null || echo fail; echo $(( ($(date +%s%N) - s) / 1000000 )); done \
+  | sort -n | sed -n 2p                         # <= LINT_BASE_MS + 2000, and no "fail" line
+
+# G-GF-DETAILS: each goal of S1925 names the failed item (the cases of test-goals.sh, P1-4)
+grep -oE '\bdetails-(unit|pure|selftests|cli|rend|oom)\b' scripts/test-goals.sh | sort -u | wc -l   # 6
+bash scripts/test-goals.sh 2>&1 | grep -cE '^FAIL details-'                                         # 0
+bash scripts/test-goals.sh 2>/dev/null | tail -n 1                                                  # /^test-goals: [1-9][0-9]* cases, 0 failed$/
+
+# G-GF-PICKS: the pick of every want_last site was checked (S1967)
+n=$(grep -cE '^\s+want_last "' scripts/goals.sh); r=$(grep -c '^- Pick check: ' $GF)
+echo "$n $r"                                    # n >= 1 and r >= n
+
+# G-GF-LOCAL: the local push class (S1932–S1934)
+s=$(date +%s); scripts/goals.sh --push-local | grep '^push-local:'; echo $(( $(date +%s) - s ))
+                                                # /^push-local: (4[3-9]|[5-9][0-9]) goals, \1 passed, 0 failed, [0-9]+ not run$/; <= 300
+
+# G-GF-RULES: the rules of K28 and K31 are written (S1951–S1953)
+grep -c 'starts at the commit recorded in its §9' .rulesync/rules/overview.md CLAUDE.md                  # 1 each
+grep -c 'runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs' .rulesync/rules/overview.md CLAUDE.md  # 1 each
+SK=~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md
+grep -cE 'フェーズゲート.*(push|プッシュ).*CI|フェーズゲート.*CI.*(push|プッシュ)' $SK              # >= 1
+if grep -q '^- Skill commit: yes' $GF; then
+  git -C ~/Documents/Personal/dotfiles status --porcelain -- claude/skills/verifiable-plan/SKILL.md     # empty
+fi
+
+# G-GF-DOCS: CONTRIBUTING.md names the new helpers, lists and scripts (S1954)
+for w in want_last 'has TOOL' scripts/core-libc-allowed.txt scripts/cli-case-tools.txt --push-local \
+         scripts/check-ci-green.sh 'CI-Fix:' '# tier 2' '# range-start' '!TOOL'; do
+  grep -cF -- "$w" CONTRIBUTING.md
+done                                            # each >= 1
+
+# G-GF-CI: the CI runs of each phase gate recorded so far, and the hand runs (S1960, S1974)
+gates=$(sed -n 's/^- \(P[0-9]-[0-9]\) gate: pushed `[0-9a-f]\{40\}`.*/\1/p' $GF)
+[ -n "$gates" ]                                 # else fail: "no gate record"
+for g in $gates; do
+  sha=$(sed -n "s/^- $g gate: pushed \`\\([0-9a-f]\\{40\\}\\)\`.*/\\1/p" $GF)
+  while [ -z "$(git diff --name-only "$sha^" "$sha" -- . ':!plans')" ]; do sha=$(git rev-parse "$sha^"); done   # ci.yml ignores plans/**
+  for wf in ci.yml agents.yml; do
+    gh run list --workflow $wf --event push --commit "$sha" -L 1 --json conclusion --jq '.[0].conclusion // "none"'
+  done
+done                                            # each success
+for h in hand 'second hand'; do
+  id=$(sed -n "s/^- P3-5 $h run: \`\\([0-9]*\\)\`.*/\\1/p" $GF)
+  [ -n "$id" ] && gh run view "$id" --json conclusion,jobs --jq '.conclusion, ([.jobs[] | select(.conclusion != "success")] | length)'
+done                                            # once P3-5 is recorded: success, 0 for each
+id=$(sed -n 's/^- P3-5 failing run linux: `\([0-9]*\)`.*/\1/p' $GF)
+[ -n "$id" ] && { gh run view "$id" --json jobs --jq '.jobs[] | select(.name == "platforms") | .conclusion'   # failure
+                  gh run view "$id" --log | grep -cE 'needs: linux: failure|goal G-PLAT-(IOS|ANDROID): ' ; } # >= 3
+id=$(sed -n 's/^- P3-5 failing run checks-build: `\([0-9]*\)`.*/\1/p' $GF)
+[ -n "$id" ] && gh run view "$id" --log | grep -cE '^.*goal G-[A-Z0-9-]+: (ok|FAIL)'   # >= the goals of checks in ci/goals.txt
+since=$(git log -1 --format=%cI "$GF_BASE")
+gh run list --workflow ci.yml -L 100 --json event,conclusion,createdAt \
+  --jq "[.[] | select(.event != \"push\" and .conclusion == \"cancelled\" and .createdAt >= \"$since\")] | length"   # 0
+
+# G-GF-ALL: the lint, the standing goals of §5.1 that run here, every G-GF-* above, and all four gates recorded
+scripts/goals.sh --lint; echo $?                # 0
+scripts/goals.sh --local G-REPO-SETUP G-REPO-GATES-NONEMPTY G-REPO-GATES-NEED G-REPO-NO-PLAN-DEPS G-REPO-SELFTEST-COVERAGE \
+  G-CORE-LIBC-CALLS G-CORE-UNIT-LIST G-REPO-SELFTESTS; echo $?   # 0
+grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
+```
+
+- When a test fails, the test is not loosened: the cause is found, and a mismatch with the spec is reported to the user.
+- `G-GF-SELFTESTS`, `G-GF-DETAILS`, `G-GF-PICKS` and `G-GF-LOCAL` check K20–K29 on this machine; `G-GF-CI` checks K26, K27, the push-class jobs and `test-bump-version.sh` (in `gate`) on GitHub. Only the first real wait of `publish` (no release is made in this plan), the reading of the detail lines by a person, the choice of committing the skill, and the cost of `--push-local` go to §8.
+
+### 5.3 Coverage table
+
+| S item | Aspect | Test or goal | Way to break | Main task |
+| --- | --- | --- | --- | --- |
+| S1900 | normal, empty input | `test-check-libc-calls.sh` `clean-tree` (0 findings), `empty-input` (no core files: exit 1) | exit 0 with no file read | P1-2 |
+| S1901 | finding | `test-check-libc-calls.sh` `strcmp-call`, `strtol-call`, `header-inline-call`, `initializer-call`, `builtin-strcmp`; `own-static`, `function-pointer-param`, `struct-member-call`, `cast-paren`, `allowed-memcpy` (no finding each) | treat every unknown name as defined | P1-2 |
+| S1902 | escape | `test-check-libc-calls.sh` `prototype-then-call` | count a prototype as a definition | P1-2 |
+| S1903 | real path | `G-CORE-LIBC-CALLS` passes at `HEAD`; `G-GF-SAME` 0 differ; the historic trees (`dbbc7c19`, `6f91e85f^`) give their findings (§9) | keep `strcmp` in `parse.c` | P1-1, P1-2 |
+| S1904 | parsing | `test-check-libc-calls.sh` `in-comment`, `in-string`, `in-char`, `in-if0` (no findings); `split-line-call`, `macro-body-call`, `continued-macro-call` (findings) | read comments | P1-2 |
+| S1905 | list format | `test-check-libc-calls.sh` `allowed-no-reason`, `allowed-unused`, `allowed-missing`, `allowed-empty` | ignore the reason field | P1-2 |
+| S1906 | one list | `test-check-pure.sh` `allowed-from-list` (a name added to the list is accepted by `check-pure.sh`) | keep the inline list | P1-2 |
+| S1907 | placement | `G-REPO-SETUP` (`lists`, S1912) | place it in tier 2 | P1-2 |
+| S1908 | real path, all configs, sanitizer runtime | `test-goals.sh` `pure-four-configs` (a symbol only in a debug library fails), `pure-config-missing`; `test-check-pure.sh` `san-runtime-ok` (`--san`), `asan-in-release` (finding without `--san`); `G-GF-CI` (`linux`) | read the release libraries only; accept the prefixes without `--san` | P3-1 |
+| S1909 | list format | `test-check-gates.sh` `tier2-marker`, `tier2-marker-twice` | accept any comment | P1-3 |
+| S1910 | skip here | `test-goals.sh` `tier2-skip-local` (a fake missing tool: `skipped (need X)`, exit 0) | fail as today | P1-3 |
+| S1911 | CI | `test-goals.sh` `tier2-ci` (`GITHUB_ACTIONS=true`: the goal does not run, the `tier 2:` line is there) | run tier 2 in CI | P1-3 |
+| S1912 | consistency | `test-check-gates.sh` `tier1-needs-tool`, `tier2-no-need`, `tier2-not-in-ci` | skip the check | P1-3 |
+| S1913 | normal, failure | `test-goals.sh` `nofloat-double` (a `double` in a copy fails), `nofloat-clean`; §9 records the time | compile only one file | P1-3 |
+| S1914 | placement | `G-REPO-SETUP` (`lists`); the five goals after `# tier 2` and in `checks` | leave one out of `ci/goals.txt` | P1-3 |
+| S1915 | condition | `test-goals.sh` `vocab-frozen-staged` (unit tests run), `vocab-not-staged` (not run), `vocab-job` (not run) | always run them | P1-3 |
+| S1916 | cost | `G-GF-LINT-TIME` | add a `sleep 3` to a tier-2 goal | P1-3, P1-6 |
+| S1917 | normal | `test-goals.sh` `want-last-pass` | print another text | P1-4 |
+| S1918 | failure, limit | `test-goals.sh` `want-last-pick`, `want-last-limit` (41 matching lines: 40 and `... 1 more`) | print all lines | P1-4 |
+| S1919 | no match, empty | `test-goals.sh` `want-last-no-pick` (first lines), `want-last-empty` (`(no output)`) | print nothing when no line matches | P1-4 |
+| S1920 | `want_ok` | `test-goals.sh` `want-ok-details` | drop the output as today | P1-4 |
+| S1921 | artifact | `test-goals.sh` `job-logs` (a fake job writes `out/goals/JOB/GOAL.1.log`); the artifact names the folder (`G-REPO-WORKFLOWS`) | write the log to a temporary folder | P1-4 |
+| S1922 | escape | `test-check-gates.sh` `summary-tail`, `summary-tail-1`, `summary-tail-var`, `summary-grep`, `summary-helper`; `want-last-ok` (no finding) | match `tail -n 1` only | P1-4 |
+| S1923 | real path | `G-REPO-GATES-NONEMPTY` 0 findings; §9 lists each rewritten site and where its goal passed | restore one old site | P1-4, P1-6 |
+| S1924 | hook, other caller | `test-pre-commit.sh` `details-shown`; `test-bump-version.sh` `goal-output-shown` (in `gate`, read by `G-GF-CI`) | keep the old `grep` | P1-4 |
+| S1925 | real path, each goal | `G-GF-DETAILS`: `test-goals.sh` `details-unit`, `details-pure`, `details-selftests`, `details-cli`, `details-rend`, `details-oom` (each a fake tool output with one failure; the detail line names it) | drop `PICK` for one goal | P1-4 |
+| S1926 | skip | `test-check-selftests.sh` `tool-missing-skip`, `tool-present-run`, `ozen-release-file`, `tool-and-job` (`!TOOL` before `@gate`) | run every line | P2-1 |
+| S1927 | fail in CI | `test-check-selftests.sh` `skip-fails-ci` | skip in CI | P2-1 |
+| S1928 | real path | `G-REPO-SELFTESTS` passes here with `--local` (§9: count and time); `goal_G_REPO_SELFTESTS` has no `cmake` | keep `cmake` in `need` | P2-1 |
+| S1929 | normal, empty | `test-build-configs.sh` `four-configs` (each output exists, `libozen.so` too; a release `-O3 -DNDEBUG` and a san `-fsanitize` in the compile lines; the embedded sources generated), `bad-config`, `empty-input` | build release only; skip the shared library | P2-2 |
+| S1930 | normal, failure | `test-run-unit.sh` `all-pass`, `one-fails` (name and 5 lines), `empty-input` | exit 0 with no test | P2-2 |
+| S1931 | drift | `test-goals.sh` `unit-list-extra`, `unit-list-missing`, `unit-list-args` | compare counts only | P2-2 |
+| S1932 | target | `test-goals.sh` `push-local-worktree` (an uncommitted change is not seen; the worktree is gone after) | run in the working tree | P2-2 |
+| S1933 | summary, empty, coverage | `test-goals.sh` `push-local-not-run` (a fake missing tool), `push-local-failure`, `push-local-no-goals`, `push-local-gate-selftests`, `push-local-lint-range` | drop the `not run` lines; leave out the `gate` self-tests | P2-2 |
+| S1934 | real path, cost | `G-GF-LOCAL` | add a `sleep 400` | P2-2, P2-4 |
+| S1935 | real path | `test-goals.sh` `unit-without-ctest`; `test-run-cli-tests.sh` `case-tool-missing`; `G-GF-LOCAL` runs both goals | keep `need ctest` | P2-2 |
+| S1936 | decide | `test-check-ci-green.sh` `green`, `red`, `in-progress-skipped`, `cancelled-no-failure-skipped`, `cancelled-with-failure-red` (a fake `gh`) | take the newest run | P2-3 |
+| S1937 | fix | `test-check-ci-green.sh` `red-with-trailer`, `red-old-trailer`, `red-trailer-in-second-commit` | accept any trailer | P2-3 |
+| S1938 | unknown | `test-check-ci-green.sh` `gh-missing`, `gh-error`, `unknown-ok` | pass when `gh` fails | P2-3 |
+| S1939 | hook | `test-pre-push.sh` `red-main-stops`, `red-main-fix-passes`, `other-branch-not-checked`, `tag-not-checked` | check every ref | P2-3 |
+| S1940 | cost | `test-check-ci-green.sh` `time` (fake `gh`, fails above 10 s) | sleep in the loop | P2-3 |
+| S1941 | normal, empty | `test-check-needs.sh` `all-success`, `one-failure`, `skipped`, `empty-input`, `not-json` | exit 0 on skipped | P3-2 |
+| S1942 | rule, real path | `test-check-gates.sh` `platforms-no-not-cancelled`, `platforms-needs-step`; `G-GF-CI` (S1974) | drop `!cancelled()` from `platforms` | P3-2, P3-5 |
+| S1943 | rule | `test-check-gates.sh` `goals-step-no-condition`, `later-step-no-condition`, `agents-job-step` | check the goals step only | P3-2 |
+| S1944 | artifact | `test-goals.sh` `workflows-digest-upload` (a copy of `ci.yml` whose upload step has no `if:` fails `G-REPO-WORKFLOWS`) | upload only on success | P3-2 |
+| S1945 | concurrency | `test-goals.sh` `workflows-concurrency` (a copy with today's group fails `G-REPO-WORKFLOWS`); `G-GF-CI` (no cancelled run) | keep today's group | P3-3 |
+| S1946 | release order | `test-goals.sh` `workflows-publish-order` (copies of `release.yml` with the step after `gh release create`, after the download, or missing, each fail `G-REPO-WORKFLOWS`) | put the step after the release is created | P3-4 |
+| S1947 | tag run | `test-check-ci-green.sh` `sha-success`, `sha-failure`, `sha-cancelled`, `sha-timeout`; P3-4 runs it on a real green `main` commit (§9) | accept a cancelled run | P3-4 |
+| S1948 | finding, exceptions | `test-check-gates.sh` `tag-any-name` (a tag of `git tag -l` with no `-start`), `tag-build-plain`, `tag-git-show`, `tag-worktree-add`, `tag-v-ok` (no finding), `tag-exception-used` | read the old patterns only | P1-5 |
+| S1949 | real path | `G-REPO-NO-PLAN-DEPS` 0 findings | rewrite one tag read back | P1-5 |
+| S1950 | range line | `test-check-gates.sh` `range-start-ok`, `range-start-malformed`, `range-start-unknown`, `range-start-missing` | accept any word | P1-5 |
+| S1951 | rule text | `G-GF-RULES` | keep the old sentence | P1-5 |
+| S1952 | rule text | `G-GF-RULES`; `G-REPO-RULESYNC` in `agents` | write the overview only | P4-1 |
+| S1953 | skill | `G-GF-RULES` (the skill lines) | leave the skill | P4-1 |
+| S1954 | documents | `G-GF-DOCS` | drop one name from `CONTRIBUTING.md` | P4-1 |
+| S1955 | leftover | `test-check-gates.sh` `empty-list-grep-rl`, `empty-list-find`, `empty-list-guarded` (no finding); `G-REPO-GATES-NONEMPTY` | accept `""` comparisons | P1-4 |
+| S1956 | invariant | `G-GF-UNCHANGED` | change a file under `cli/` | each task |
+| S1957 | invariant | `G-GF-SAME` | change one diagnostic text | P1-1, each phase gate |
+| S1958 | order | `G-GF-TEST-FIRST` | commit a checker change before its self-test change | each task |
+| S1959 | self-tests | `G-GF-SELFTESTS` | break one case's expectation | each task |
+| S1960 | real path, schedule class | `G-GF-CI` | make one schedule-class job fail in the hand run | P1-6, P2-4, P3-5, P4-3 |
+| S1961 | escape | `test-check-gates.sh` `want-last-zero-count`, `want-last-nonliteral`, `want-last-exception-used` | check `want_re` only | P1-4 |
+| S1962 | tool scan | `test-check-gates.sh` `need-sees-want-last` | read `want_ok` only | P1-4 |
+| S1963 | optional tool | `test-goals.sh` `has-present`, `has-missing-no-fail`; `test-check-gates.sh` `need-has-optional` (no finding), `need-has-other-tool` (finding) | let `has` fail the goal | P2-1 |
+| S1964 | other readers | `test-goals.sh` `selftest-coverage-skipped` | keep `0 failed$` | P2-1 |
+| S1965 | rule | `test-check-gates.sh` `platforms-if-not-cancelled` (no finding), `platforms-if-other` (finding) | accept any condition | P3-2 |
+| S1966 | test properties | `test-run-unit.sh` `will-fail-san`, `will-fail-passes`, `span-nesting-args` | ignore `WILL_FAIL` | P2-2 |
+| S1967 | picks | `G-GF-PICKS` | rewrite a site with no pick check | P1-4 |
+| S1968 | hook | `test-pre-commit.sh` `skip-shown` | show nothing on success | P1-3 |
+| S1969 | order, parallel | §9 record of P2-2 (`- Serial check: same results`, both outputs compared with `diff`) | write a shared file under `build/` from two goals | P2-2 |
+| S1970 | token | `test-check-gates.sh` `release-gh-no-token`, `release-job-token` (no finding) | look at `ci.yml` only | P3-4 |
+| S1971 | tag ref | `test-check-ci-green.sh` `sha-tag-ref` (a fake run with `headBranch` `v9.9.9`) | read `main` runs only | P3-4 |
+| S1972 | real `gh` | `test-pre-push.sh` `no-real-gh` (a `gh` that records calls is first on `PATH` for every case; no call reaches the real one) | call `gh` from the old cases | P2-3 |
+| S1973 | CLI case tools | `test-run-cli-tests.sh` `case-tool-missing`, `case-tool-ci-fails`, `case-tool-unknown-case` | run every case | P2-2 |
+| S1974 | real path on GitHub | `G-GF-CI` (the two failing hand runs of P3-5); `test-goals.sh` `workflows-fail-job-push` (a `fail_job` step without the event condition fails `G-REPO-WORKFLOWS`) | drop `!cancelled()` from a later step of `platforms` | P3-2, P3-5 |
+| S1975 | tools | `test-goals.sh` `c23-one-toolchain` (fails), `c23-no-clang` (fails with `need`) | keep `[1-9][0-9]* toolchains` | P1-3 |
+
+**Independent audit (2026-12-08)**: 38 findings (21 on missing aspects, 2 on hand-overs, 10 on the goal commands, 5 on the facts). 35 were taken whole and 3 in part:
+- The audit's "check that the commit of the skill was made" is taken in part: `G-GF-RULES` reads the dotfiles repository only when §9 records the user's yes (`- Skill commit: yes`); whether to commit stays the user's choice (§8).
+- "A schedule run is not cancelled" is checked through the cancelled runs of every event but `push` since the range start, not by waiting for a scheduled run inside the plan.
+- The parallel runs of `--push-local` (S1969) are checked once by a record at P2-2, not by a goal: running the class twice costs about 7 min at every gate.
+
+---
+
+## 6. Phases and tasks
+
+Status is reported per phase and per kind of check. Example: "Phase 1: the self-tests pass here; the lint passes in the hook; `--push-local` not yet; CI: push run 1234 success."
+
+Each task commits the self-test cases of its checker before the checker (D300), and records in §9 the mutation checks of its rows. Each phase ends with a gate that runs the local push class (from P2-2 on), pushes after the user's answer, and reads the CI runs of the push (K31 applied to this plan).
+
+### Phase 0 — Decisions and preparation (no change to the gates)
+
+- **P0-1** Decide D300–D315 with the user and write the decisions into this file. Done when: `G-GF-DECISIONS` gives 16, 0, 16.
+- **P0-2** Start. Precondition: the user asked to start; the estimates rest plan has ended (`git tag -l er-end` prints `er-end`; `grep -c '^G-' scripts/plan-goals.txt` gives 0); `git status --short` is empty; `main` is green (the newest decisive `ci.yml` push run succeeded). Move this file from the review's drafts into `plans/` and commit it. Record in §9: `- Range start: <SHA of HEAD>`; three runs of `scripts/goals.sh --lint` and their median (`LINT_BASE_MS`); the summary-only sites of `scripts/goals.sh` with their lines and forms (F2 again); the statements of F12; the tag reads that the widened `plans` check of S1948 would find (a draft run outside the repository); the self-tests that read `build/core-gcc-release/ozen` (F6); the line numbers of §3 again; the count of contexts of `scripts/compare-outputs.py` on two builds of `HEAD` by `scripts/build-plain.sh` (0 differ). Done when: `grep -c '^- Range start: [0-9a-f]\{40\}$' plans/ozen-gate-feedback.md` gives 1; `grep -c '^- P0-2 record:' plans/ozen-gate-feedback.md` gives 1.
+- **P0-3** Goals, in a commit whose subject starts with `Plan goals:`. Turn §5.2 into `goal_G_GF_*` with `LINT_BASE_MS` from P0-2; write `scripts/plan-goals.txt` with the `# range-start` line; add this plan to the list of plans in `.rulesync/rules/overview.md` with the in-progress sentence and the prefix `G-GF-*`; copy into the generated files by hand. Done when: `scripts/goals.sh --list` lists every `G-GF-*` of §5.2; `G-GF-DECISIONS` passes; `scripts/goals.sh --lint` exits 0.
+
+### Phase 1 — Commit time
+
+- **P1-1** Rewrite `core/src/parse.c:708` and `core/src/plan.c:1177` with `ozni_strcmp` and `ozni_strncmp`. Done when: `G-GF-SAME` gives 0 differ; `G-GF-UNCHANGED` lists the two files only with 4 changed lines.
+- **P1-2** K20: `scripts/test-check-libc-calls.sh` with the cases of S1900–S1905 and `scripts/test-check-pure.sh` `allowed-from-list`; then `scripts/core-libc-allowed.txt`, `scripts/check-libc-calls.py`, `scripts/check-pure.sh` reading the list, `G-CORE-LIBC-CALLS` in tier 1 of `scripts/lint.txt`, the lines of `scripts/selftests.txt`. Run the checker on the trees of `dbbc7c19` and `6f91e85f^` and record the findings. Done when: `G-CORE-LIBC-CALLS` passes; the self-tests pass; mutations recorded.
+- **P1-3** K22: the cases of S1909–S1915, S1968 and S1975; then the tier in `scripts/goals.sh`, `scripts/check-gates.py lists` and `.githooks/pre-commit`, `G-CORE-NOFLOAT` at `-O0` in parallel, `G-CORE-C23-SUBSET` with `need`, `G-VOCAB-CHECK-FAST`, the lines of `scripts/lint.txt` and `ci/goals.txt`. Done when: `G-REPO-SETUP` passes; `scripts/goals.sh --lint` exits 0 with the five tier-2 goals run (not skipped); `GITHUB_ACTIONS=true scripts/goals.sh --lint | grep -c '^tier 2: 5 goals, run by ci/goals.txt$'` gives 1; `G-GF-LINT-TIME` passes; mutations recorded.
+- **P1-4** K23 and B-O5: the cases of S1917–S1922, S1924, S1925, S1955, S1961 and S1962; then `want_last`, `want_ok`'s details, the logs of `--job`, the rules of `nonempty` and `need`, the pre-commit hook, `scripts/test-bump-version.sh`; then each summary-only site and each statement of F12, one goal per commit with the subject `Show the failed items of GOAL`, changing `scripts/goals.sh` only (each goal passing before and after, here with `--local` or, for the goals that need tools missing here, at the CI run of P1-6), and for each site one pick check: run the site's command on a failing input (a copy with one failure, or a fake tool output), and record the detail line in §9. Done when: `G-REPO-GATES-NONEMPTY` and `G-REPO-GATES-NEED` pass; `G-GF-DETAILS` and `G-GF-PICKS` pass; §9 lists each rewritten site; mutations recorded.
+- **P1-5** K28: the cases of S1948 and S1950; then the widened `plans` check and the `# range-start` rule of `lists` in `scripts/check-gates.py`; rewrite the tag reads it finds to commits, or add exception lines with reasons; the sentence of S1951 in `.rulesync/rules/overview.md` and the generated files. Done when: `G-REPO-NO-PLAN-DEPS` and `G-REPO-SETUP` pass; `G-GF-RULES` passes its first line; mutations recorded.
+- **P1-6** Gate: run every `G-GF-*` that does not need CI, every lint goal and the standing goals of §5.1 that run here; ask the user; run `G-REPO-NOREPLY`; push; read the push run of `ci.yml` and the `agents` run; record `- P1-6 gate: pushed \`<SHA>\` …` with the run IDs. If a goal fails in CI, the task stops, and §9 records the cause and the user's answer before the next push. Done when: `G-GF-SELFTESTS`, `G-GF-TEST-FIRST`, `G-GF-UNCHANGED`, `G-GF-SAME`, `G-GF-LINT-TIME` and `G-GF-CI` pass.
+
+### Phase 2 — Before the push
+
+- **P2-1** K24: the cases of S1926, S1927, S1963 and S1964; then `has`, `scripts/check-selftests.sh`, the readers in `scripts/check-gates.py`, the `!TOOL` fields of `scripts/selftests.txt`, `G-REPO-SELFTESTS` without `cmake ctest`, `G-REPO-SELFTEST-COVERAGE`. Done when: `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` and `G-REPO-GATES-NEED` pass here with `--local` (§9: count, skipped and time); the self-tests pass; mutations recorded.
+- **P2-2** K25: `scripts/test-build-configs.sh`, `scripts/test-run-unit.sh`, the cases of S1931–S1933, S1935, S1966 and S1973; then `scripts/build-configs.sh`, `scripts/run-unit.sh`, `scripts/cli-case-tools.txt` and `scripts/run-cli-tests.sh`, `G-CORE-UNIT-LIST`, `--push-local`, the fallbacks of `G-CORE-UNIT` and `G-CLI-TESTS`. Run `--push-local -j 1` once and compare its result per goal with the default run (S1969). Done when: `G-GF-LOCAL` and `G-CORE-UNIT-LIST` pass; §9 has `- Serial check: same results`; mutations recorded.
+- **P2-3** K29: `scripts/test-check-ci-green.sh`, the cases of S1939 and S1972 in `scripts/test-pre-push.sh`; then `scripts/check-ci-green.sh` and `.githooks/pre-push`. Done when: the self-tests pass; `scripts/check-ci-green.sh --main --range HEAD~1..HEAD` prints `main is green` or `main is red` (a real answer, recorded in §9); mutations recorded.
+- **P2-4** Gate: `G-GF-LOCAL`; ask the user; push (the new pre-push hook runs on this push; §9 records its output); read the runs; record `- P2-4 gate: pushed \`<SHA>\` …`. Done when: `G-GF-LOCAL`, `G-GF-SELFTESTS`, `G-GF-TEST-FIRST`, `G-GF-SAME` and `G-GF-CI` pass.
+
+### Phase 3 — CI and release
+
+- **P3-1** K21: the cases of S1908 in `scripts/test-goals.sh` and `scripts/test-check-pure.sh`; then `--san` of `scripts/check-pure.sh` and `G-CORE-PURE` over the four configurations. Done when: the cases pass; `G-CORE-PURE` passes here with the outputs of `scripts/build-configs.sh`; mutations recorded.
+- **P3-2** K26: `scripts/test-check-needs.sh`, the cases of S1942, S1943, S1965 in `scripts/test-check-gates.sh`, and S1944, S1974 in `scripts/test-goals.sh`; then `scripts/check-needs.py`, the rules of `lists` and `workflows`, the conditions of `ci.yml` and `agents.yml`, and the input `fail_job` (D315). Done when: `G-REPO-SETUP` and `G-REPO-WORKFLOWS` pass; mutations recorded.
+- **P3-3** K27: the case of S1945; then the group of D309 in `ci.yml` and its check in `G-REPO-WORKFLOWS`. Done when: `G-REPO-WORKFLOWS` passes; mutation recorded.
+- **P3-4** K30: the cases of S1946, S1947, S1970 and S1971; then `--sha`, `--ref`, `--wait` of `scripts/check-ci-green.sh`, the token rule of `workflows` over `release.yml`, and the step and the job token of `publish`. Done when: the self-tests pass; `G-REPO-SETUP` and `G-REPO-WORKFLOWS` pass; `scripts/check-ci-green.sh --sha <SHA of the newest green main push run> --ref refs/heads/main --wait 0` exits 0 (§9); mutations recorded.
+- **P3-5** Gate: `G-GF-LOCAL`; ask the user; push; start one hand run of `ci.yml` and, while it runs, a second one (D309: neither is cancelled); then one hand run with `fail_job=linux` and one with `fail_job=checks-build` (D315); read the runs; record `- P3-5 gate: pushed \`<SHA>\` …`, `- P3-5 hand run: \`<ID>\` …`, `- P3-5 second hand run: \`<ID>\` …`, `- P3-5 failing run linux: \`<ID>\` …` and `- P3-5 failing run checks-build: \`<ID>\` …`. Done when: `G-GF-CI` passes for P1-6, P2-4 and P3-5 and the four hand runs.
+
+### Phase 4 — Rules, documents and the end
+
+- **P4-1** K31 and documents: the sentence of D312 in `.rulesync/rules/overview.md` and the generated files; `CONTRIBUTING.md` (S1954); the change of the verifiable-plan skill in `~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md`; ask the user whether to commit it in that repository, and record the answer in §9 as `- Skill commit: yes|no`. Done when: `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
+- **P4-2** Coverage audit: compare §9 with the S items and §5.3; judge each §8 item again; ask an independent subagent the audit question of the verifiable-plan method, with the sources of the self-tests; add tests or write the reason in §9. Done when: `G-GF-COVERAGE` gives empty and 0; §9 has a line `- Coverage audit: <k> findings, <m> taken`.
+- **P4-3** Final gate: `G-GF-LOCAL`; ask the user; push; run every goal of §5; record `- P4-3 gate: pushed \`<SHA>\` …`. Done when: `G-GF-ALL` and `G-GF-CI` pass and §9 has the record.
+- **P4-4** End, in a commit whose subject starts with `Plan goals:`: remove every `goal_G_GF_*` and `LINT_BASE_MS`; leave `scripts/plan-goals.txt` with its header only; in `.rulesync/rules/overview.md`, drop the in-progress sentence and put back "Every plan below has ended"; copy into the generated files; record `- Retired goals: <date>, <commit>` in §9; ask the user before the push. Done when: `grep -c '^goal_G_GF_' scripts/goals.sh` gives 0; `grep -c '^G-' scripts/plan-goals.txt` gives 0; `G-REPO-SETUP` passes; after the push, `scripts/goals.sh G-REPO-RULESYNC` passes (read from the `agents` run).
+
+---
+
+## 7. Dependencies between tasks
+
+- P0-1 → P0-2 → P0-3 → Phase 1. P0-2 waits for the end of the estimates rest plan (D300).
+- P1-1 before P1-2: the new check fails on the two calls.
+- P1-3, P1-4 and P1-5 change `scripts/goals.sh` and `scripts/check-gates.py`: one after another, in this order (P1-4's rewrite of the sites relies on the tier of P1-3 for the goals that run in the lint).
+- P2-1 before P2-2 (`--push-local` runs `G-REPO-SELFTESTS` and uses `has`). P2-3 is independent of P2-1 and P2-2 but changes `.githooks/pre-push` and `scripts/test-pre-push.sh`, which no other task of the phase changes; it may run in parallel with them in a session of its own.
+- P3-1 needs P2-2 (the four configurations here). P3-2, P3-3 and P3-4 change `ci.yml`, `release.yml` or `scripts/check-gates.py`: one after another. P3-4 needs P2-3 (`check-ci-green.sh`).
+- Each phase gate after its phase; P4-1 after P3-5; P4-2, P4-3 and P4-4 last, in this order.
+
+---
+
+## 8. Checks handed to the user
+
+- Each push and each hand start of a workflow — Reason a command cannot decide: a push publishes and a hand start spends CI time, which the user decides (D300).
+- Whether the detail lines of a failing goal are enough to find the cause without running it again — Reason a command cannot decide: S1925 and S1967 check that each line names the failed item; whether that is enough to act on is a reader's judgment.
+- Whether to commit the change of the verifiable-plan skill in the dotfiles repository — Reason a command cannot decide: the user's rule asks before each commit of that repository; once the answer is recorded, `G-GF-RULES` checks that it was carried out.
+- Whether the first real release after this plan waits for the tag's `ci.yml` run and goes on — Reason a command cannot decide: no `ci.yml` run of a tag has ever happened (F14), and making a release is the user's decision; S1946, S1947, S1970 and S1971 check the step, the token and the reading of a tag run with fakes.
+- Whether the time of `--push-local` at each phase gate is acceptable in daily work — Reason a command cannot decide: S1934 bounds it at 300 s; whether that cost is worth it is a judgment of the user.
+
+---
+
+## 9. Facts to record during the work
+
+- P0-2: `- Range start: <SHA>`, then one line `- P0-2 record: <SHA>` with the lint times and `LINT_BASE_MS`; the summary-only sites and the statements of F12; the tag reads found by the widened check; the self-tests that read the release `ozen`; the line numbers of §3 again; the count of contexts of `scripts/compare-outputs.py`.
+- Each task: the mutation checks, one line each: `- Mutation check: <test> — <S item>, <way to break>: <how it failed>. Restored: pass`.
+- P1-2: the findings of the checker on `dbbc7c19` and `6f91e85f^`.
+- P1-4: each rewritten site, `<goal>: <old form> → want_last … PICK`, and where the goal passed; one `- Pick check: GOAL "LABEL": <detail line>` per site.
+- P2-1: the count and the time of the self-tests here, and the skipped ones with their tools.
+- P2-2: `- Serial check: same results` (or the goals that differ, which stop the task).
+- P1-6, P2-4, P3-5, P4-3: the gate results, as `- PX-Y gate: pushed \`<SHA>\`, ci.yml push <ID> <result>, agents <ID> <result>`; at P2-4, the output of the pre-push hook; at P3-5, the four hand runs in the forms of P3-5.
+- P4-1: `- Skill commit: yes|no`, the user's answer.
+- P4-2: `- Coverage audit: <k> findings, <m> taken`, and each finding not taken with its reason.
+- P4-4: `- Retired goals: <date>, <commit>`, then the goals removed.
+
+### Records
+
+- Range start: b32fe62d596fa5d815f4152e52cb8b1bb76f27c5
+- P0-2 record: b32fe62d596fa5d815f4152e52cb8b1bb76f27c5 (2026-12-10; `er-end` exists, `scripts/plan-goals.txt` holds its header only, the working tree is clean, and the newest `ci.yml` push run of `main`, 48100334304, succeeded).
+  - Lint: three runs of `scripts/goals.sh --lint` with a clean index took 4939, 4945 and 4972 ms; `LINT_BASE_MS` = 4945.
+  - Outputs: `scripts/compare-outputs.py` on two builds of `HEAD` by `scripts/build-plain.sh`: `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`.
+  - Summary-only sites of `scripts/goals.sh` (F2), 59 goals, as `GOAL: LINE(form)`; "direct" is `"$(COMMAND 2>&1 | tail -n 1)"`, "stderr dropped" the same with `2>/dev/null`, "variable" a summary kept in a variable first, "grep summary" a summary taken with `grep`: G-API-ESTIMATES-LAYER: 530(direct), 534(direct), 539, 542, 549, 552(stderr dropped), 544(variable); G-API-FORMATS: 504(variable); G-API-IR-INVARIANT: 513(variable); G-API-SARIF: 908; G-API-SCHEMA: 897, 899(stderr dropped), 900(variable); G-BUNDLE-STABLE: 1143; G-CLI-TESTS: 913; G-CORE-BUILD: 687, 689; G-CORE-C23-SUBSET: 701; G-CORE-CURRENT-SYNTAX: 393(variable); G-CORE-DIAG-REGISTRY: 771(variable); G-CORE-ESTIMATES-SEPARATE: 383; G-CORE-FLAGS: 696; G-CORE-GOLDEN: 724; G-CORE-GRAMMAR: 730; G-CORE-LANG-ITEMS: 367(stderr dropped); G-CORE-LAYERS: 378; G-CORE-LIMIT-PAIRS: 362(stderr dropped); G-CORE-NOGLOBAL: 742; G-CORE-OOM: 764(variable); G-CORE-PROPS: 798; G-CORE-PURE: 736; G-CORE-TABLES: 373; G-CORE-UNIT: 711(grep summary of `ctest --output-on-failure`); G-DOCS-EMPTY-PARENS: 341(stderr dropped); G-DOCS-ENGLISH: 336; G-DOCS-EXAMPLES: 466, 468, 470, 472, 474; G-DOCS-REFERENCE: 479; G-DOCS-SITE: 494(stderr dropped); G-EST-ORACLE: 859(variable); G-PLAT-LINUX: 920, 921; G-PLAT-WASM: 927, 928; G-REND-BROWSER-SAFE: 1128; G-REND-OUTPUTS: 1118, 1120, 1122; G-REND-TESTS: 1102(grep summary of the TAP counts); G-REND-VENDOR: 1133; G-REPO-GATES-NEED: 203; G-REPO-GATES-NONEMPTY: 195; G-REPO-NO-PLAN-DEPS: 199; G-REPO-RED-FIRST: 581; G-REPO-SELFTESTS: 569; G-REPO-SELFTEST-COVERAGE: 574; G-REPO-SEPARATION: 417; G-REPO-SETUP: 190, 191; G-REPO-SPDX: 135(variable); G-REPO-TEST-NAMES: 409, 412(stderr dropped); G-REPO-TOOLS: 559(variable); G-REPO-TOOLS-CI: 1023; G-SAMPLE-CHECK: 1029; G-SCHED-CHECK: 873; G-STD-CHECK: 498; G-STD-LISTS: 832; G-STD-PHRASES: 868; G-STD-PREHEAT: 346(variable); G-STD-PROVENANCE: 843, 845; G-STD-SOURCES: 852, 854; G-STD-STATIC: 838; G-TYPE-SEVERITY-TABLE: 821; G-VOCAB-CHECK: 597, 598, 600, 602, 604, 606, 609 (609 reads `tail -n 3` of the unit tests). `want_ok` drops all output at its 7 sites (423, 430, 791, 792, 888, 1132, 1141).
+  - Statements of F12: none. No goal of `scripts/goals.sh` compares with `""` a list of the files of a folder (`grep -rl`, `find`, `ls`). The nearest forms are `want_none "fuzz artifacts"` (816), which counts `ls build/fuzz-core/artifacts` and passes when the folder is missing (no artifact is the passing case), and `want_eq "jobs that ran without tools-*" ""` (1022), whose list is guarded by `want_ge1` on the jobs it reads.
+  - Tag reads of the widened `plans` check (a draft run outside the repository over every tag of `git tag -l` but `v*`, with the position rules of today and `scripts/build-plain.sh TAG`): no read of a real tag in any goal. The hits are fixtures and words that equal the local-only tag `base`: `scripts/test-check-commit-separation.sh` (`git tag base`, `base..HEAD`), `scripts/test-check-red-first.sh` (`git tag base`, `base..HEAD`), `scripts/test-check-gates.sh` (`fb-start..HEAD`, `gr-start..HEAD`, `"$base"..HEAD`), `scripts/test-check-estimates-layer.sh` (`--ir-base base`), the `commit -q -m base` lines of `scripts/test-check-clean-tree.sh`, `scripts/test-check-push-range.sh`, `scripts/test-goals.sh` and `scripts/test-pre-commit.sh`, the word "base tool" in `.githooks/pre-push` and `scripts/test-goals.sh`, and Python names `base` before `:` or `[` in `scripts/check-estimates-layer.py` and `scripts/check-gates.py`. `scripts/build-plain.sh` is called with `HEAD` only (G-API-ESTIMATES-LAYER); `git worktree add` with a SHA only (`scripts/check-red-first.sh`); `git show REV:` with a remote SHA only (`.githooks/pre-push`).
+  - Self-tests that read the real `build/core-gcc-release/ozen` (F6): `scripts/test-collect-schedules.sh`, `scripts/test-stdcheck.sh` (4 lines of `scripts/selftests.txt`), `tests/samples/test-check.sh`; in the `gate` and `wasm` jobs also `scripts/test-bridge-tests.sh`, `scripts/test-emulator-test.sh` (the folder `build/core-gcc-release`) and `scripts/test-browser-test.sh`. `scripts/test-goals.sh` fakes the file.
+  - Line numbers of §3 at the range start: `core/src/parse.c:708` (`strcmp`), `core/src/plan.c:1177` (`strncmp`), `core/src/text.h:9-10`, `scripts/check-pure.sh:28` (allowed symbols) and `:50-60` (the symbol report), `scripts/goals.sh:92-98` (`need`), `scripts/lint.txt:1-3` (the header), `.githooks/pre-commit:16`, `.github/workflows/ci.yml:17-19`, `scripts/check-gates.py:14-15` (`SCHEDULE_IF`), `:16-17` (`PLAN_TAG`, `REVISION_TAG`) and `:1205-1261` (`need`), `core/CMakeLists.txt:29-41` (the embedded sources), `:53` (`libozen.so`), `:68`, `:79-84`, `:93` (the tests and `WILL_FAIL`). The cases of `scripts/test-pre-push.sh` that push to `main` are at `:86-173` (`push_case … main` and `hook_case` on `refs/heads/main`).
+  - The draft was copied from the review's drafts (`ipsj89-review/plans-draft/`) into `plans/`; the copy in the drafts was left in place.
+
+---
+
+## 10. Risks
+
+- **R1** The call parser of K20 reads a subset of C; a form it does not know (a call through a macro that expands to a name) gives a false finding or none. Detection: the trial found 0 false findings at `4c0456b2` and the historic cases; K21's symbol check of all four configurations stays in CI.
+- **R2** Rewriting the summary-only sites changes goals that need tools missing here (`G-CORE-OOM`, `G-CORE-FUZZ`, the platform goals). Detection: the CI run of P1-6; each rewritten goal is named in §9 with where it passed, and its pick is checked with a fake output.
+- **R3** K29 stops a push when another session made `main` red; the fix must then come from whoever owns the cause, or carry `CI-Fix:`. Mitigation: the message names the run and the trailer; `OZEN_CI_UNKNOWN_OK=1` only for an unknown state.
+- **R4** `scripts/build-configs.sh` and `scripts/run-unit.sh` copy what `core/CMakeLists.txt` says, and the options of the build types are written in the script; a new option, test or property in CMake drifts from them. Detection: `G-CORE-UNIT-LIST` (tests, arguments) and the options read from `core/CMakeLists.txt`; CI still builds with CMake, and `G-CORE-FLAGS` checks the CMake builds there.
+- **R5** `publish` waits up to 60 min for the tag's run, and no tag run has been seen (F14); a slow, delayed or missing run stops the release before it is created. Mitigation: the message names the run or the time; the release can be started again by hand.
+- **R6** `CLAUDE.md` and the other agent files are generated by `npx`; `G-REPO-RULESYNC` decides in the `agents` job. Detection: `G-REPO-RULESYNC` after each push.
+- **R7** The estimates rest plan may change `scripts/goals.sh`, the hooks or the workflows before it ends; §3's line numbers move. Mitigation: P0-2 reads them again; the plan starts only after that plan ended (D300).
+- **R8** Goals run 8 at a time in one worktree may write the same files under `build/` (`build/definitions.json`, `build/results/`). Detection: the serial check of P2-2 (S1969); a goal that differs is run alone, and `--push-local` lists it as serial.
+- **R9** The input `fail_job` makes a red run on purpose; a scheduled or push run never takes it (S1974), and its runs are hand runs, which K29 does not read (push runs only).
