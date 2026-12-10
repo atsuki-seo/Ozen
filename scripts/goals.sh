@@ -985,14 +985,13 @@ goal_G_API_HEADER() {
 
 goal_G_API_SCHEMA() {
   need_py jsonschema || return
-  local out
   scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --json build/results/json >/dev/null 2>&1
-  want_re "json" '^json: [1-9][0-9]* files, 0 invalid$' "$(python3 -B tools/jsoncheck/validate.py schemas build/results/json 2>&1 | tail -n 1)"
-  want_re "schema of the goldens and samples" '^schema: [1-9][0-9]* results, 0 invalid$' \
-    "$(python3 -B scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples 2>/dev/null | tail -n 1)"
-  out=$(python3 -B scripts/check-record-origins.py --ozen $OZ --schema schemas/result.schema.json tests/golden/record 2>&1 | tail -n 1)
-  want_re "record-origins" '^record-origins: [1-9][0-9]* outputs, 0 problems, 0 enumeration values unseen$' "$out"
-  want_eq "record outputs >= 20" 1 "$([ "$(last_num "$out" 1)" -ge 20 ] 2>/dev/null && echo 1)"
+  want_last "json" '^json: [1-9][0-9]* files, 0 invalid$' '^invalid: ' -- python3 -B tools/jsoncheck/validate.py schemas build/results/json
+  want_last "schema of the goldens and samples" '^schema: [1-9][0-9]* results, 0 invalid$' '^(tests|samples)/|^no entry ' -- \
+    python3 -B scripts/check-ir-invariant.py --validate-only --ozen $OZ --schema schemas/result.schema.json tests/golden samples
+  want_last "record-origins" '^record-origins: [1-9][0-9]* outputs, 0 problems, 0 enumeration values unseen$' '^tests/|^unseen ' -- \
+    python3 -B scripts/check-record-origins.py --ozen $OZ --schema schemas/result.schema.json tests/golden/record
+  want_eq "record outputs >= 20" 1 "$([ "$(last_num "$last_line" 1)" -ge 20 ] 2>/dev/null && echo 1)"
 }
 
 goal_G_API_SARIF() {

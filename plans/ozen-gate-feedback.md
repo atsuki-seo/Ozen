@@ -697,6 +697,10 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-API-IR-INVARIANT "ir-invariant": `      | tests/golden/menu/two-days.ozen: dinner node 4 (simmer): an op without an output type` (a fake output in the form of `problems`)
 - Site: G-API-SARIF: line 993 becomes one `want_last`. Here with `--local`: passed before and after (`sarif: 869 files, 0 invalid`).
 - Pick check: G-API-SARIF "sarif": `      | invalid: …/sarif/actiondef-convert-no-args.json: $: missing version` (a copy of two outputs, one with its version key renamed)
+- Site: G-API-SCHEMA: lines 983, 985 and 986 (variable) become three `want_last`; the count check reads `last_line`. It needs `jsonschema`: it runs at the CI run of P1-6.
+- Pick check: G-API-SCHEMA "json": `      | invalid: …/json/actiondef-convert-no-args.result.json: $.outcome: not object` (a copy of two outputs, one with its outcome replaced by a string)
+- Pick check: G-API-SCHEMA "schema of the goldens and samples": `      | tests/golden/menu/two-days.ozen: ir/0/nodes/3: 'type' is a required property` (a fake output in the form of the validator's lines)
+- Pick check: G-API-SCHEMA "record-origins": `      | tests/golden/record/sources.ozen: dinner 0 salt : null origin`, then `      | unseen origin: supplied` (a fake output in the form of `problems` and the unseen values)
 
 ---
 
