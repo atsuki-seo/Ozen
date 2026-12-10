@@ -861,12 +861,12 @@ goal_G_CORE_OOM() {
 }
 
 goal_G_CORE_DIAG_REGISTRY() {
-  local out n
-  out=$(scripts/check-diag-registry.sh 2>&1 | tail -n 1)
-  want_re "diag" '^diag: [1-9][0-9]* codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' "$out"
+  local n
+  want_last "diag" '^diag: [1-9][0-9]* codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$' \
+    '^(bad code|unlisted|bad retired code|retired but shown|unused): ' -- scripts/check-diag-registry.sh
   want_grep0 "EST codes that are errors" -nE -e '^OZNI_DIAG\([A-Z0-9]+, EST,' --and --not -e ', (WARNING|INFO)\)$' -- core/src/diag_codes.def
   n=$(grep -cvE '^[[:space:]]*(#|$)' core/tests/diag-names.txt)
-  want_eq "diag codes = names" "$n" "$(last_num "$out" 1)"
+  want_eq "diag codes = names" "$n" "$(last_num "$last_line" 1)"
   want_none "retired codes named in the code" "$(grep -cvE '^[[:space:]]*(#|$)' core/tests/diag-retired.txt)" \
     "$(grep -vE '^[[:space:]]*(#|$)' core/tests/diag-retired.txt | while read -r c; do
          n=$(sed -nE "s/^[[:space:]]*OZNI_DIAG\($c, *([A-Z]+), *([A-Za-z0-9_]+).*/OZNI_D_\1_\2/p" core/src/diag_codes.def)

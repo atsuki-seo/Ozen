@@ -712,6 +712,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-C23-SUBSET "c23": `      | banned: …/c23/api.c:51:static char *dup_probe(const char *s) { return strdup(s); }` (a copy of `core/src/api.c` with a call of `strdup`)
 - Site: G-CORE-CURRENT-SYNTAX: line 455 (variable) becomes one `want_last`; the check that every file is checked reads `last_line`. Here with `--local`: passed before and after.
 - Pick check: G-CORE-CURRENT-SYNTAX "annotations": `      | no result: tests/golden/core/sample.ozen`, then `      | NAM022: tests/golden/record/switch-off-marked.ozen` (`check-annotations.sh` on a missing file and on a golden that gives NAM022)
+- Site: G-CORE-DIAG-REGISTRY: line 857 (variable) becomes one `want_last`; the count check reads `last_line`. Here with `--local`: passed before and after.
+- Pick check: G-CORE-DIAG-REGISTRY "diag": `      | unlisted: SYN:invalidUtf8` (`--names` with the first name left out)
 
 ---
 
