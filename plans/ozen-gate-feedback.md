@@ -810,6 +810,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-STD-CHECK "std-check": `      | error NAM012 arity …/bad.ozen:2:3-2:23 args=["boil", "time"]: arity` and two more `error` lines (the output of `ozen check` on a recipe with three errors, in the form that `debug std-check` prints)
 - Site: G-STD-LISTS: line 832 of P0-2 becomes one `want_last`. It needs `yaml`: it runs at the CI run of P1-6.
 - Pick check: G-STD-LISTS "lists": `      | missing: cutStyle.julienne`, then `      | value mismatch: Heat.medium.level` (a fake output in the form of `tools/stdcheck/lists.py`)
+- Site: G-STD-PHRASES: line 860 of P0-2 becomes one `want_last`. It needs `node`: it runs at the CI run of P1-6.
+- Pick check: G-STD-PHRASES "phrases": `      | missing in en: action-simmer`, then `      | unknown arg in ja: step-boil: $minutes` (a fake output in the form of `renderers/tools/phrases-check.mjs`)
 
 ---
 

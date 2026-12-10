@@ -966,8 +966,8 @@ goal_G_EST_ORACLE() {
 goal_G_STD_PHRASES() {
   need node || return
   definitions
-  want_re "phrases" '^phrases: [1-9][0-9]* keys, 0 missing in ja, 0 missing in en, 0 unknown args$' \
-    "$(node renderers/tools/phrases-check.mjs build/definitions.json phrases 2>&1 | tail -n 1)"
+  want_last "phrases" '^phrases: [1-9][0-9]* keys, 0 missing in ja, 0 missing in en, 0 unknown args$' \
+    '^(missing in|unknown arg in) [a-z]+: |^no keys |Error' -- node renderers/tools/phrases-check.mjs build/definitions.json phrases
 }
 
 goal_G_SCHED_CHECK() {
