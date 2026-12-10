@@ -196,11 +196,10 @@ want_grep0() {
 
 
 goal_G_REPO_SPDX() {
-  local out n
-  out=$(scripts/check-spdx.sh 2>&1 | tail -n 1)
-  want_re "spdx" '^spdx: [1-9][0-9]* files checked, 0 missing, 0 wrong$' "$out"
+  local n
+  want_last "spdx" '^spdx: [1-9][0-9]* files checked, 0 missing, 0 wrong$' '^(missing|wrong): |^no files ' -- scripts/check-spdx.sh
   n=$(scripts/check-spdx.sh --list | wc -l)
-  want_eq "spdx --list count" "$(last_num "$out" 1)" "$n"
+  want_eq "spdx --list count" "$(last_num "$last_line" 1)" "$n"
 }
 
 goal_G_REPO_LICENSE_TEXT() {

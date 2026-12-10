@@ -793,6 +793,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Site: G-REPO-SETUP: lines 202 and 203 of P0-2 become two `want_last`; every line of `check-gates.py` but its summary is a finding, so the pick takes each `NAME: ` line and the summary with them. Here with `--local`: passed before and after (5 checks).
 - Pick check: G-REPO-SETUP "lists": `      | G-REPO-SPDX: in no list`, then `      | linux: the call of scripts/goals.sh --job linux is not a bare line: bash scripts/goals.sh --job linux && true` (a worktree of HEAD without `G-REPO-SPDX` in `scripts/lint.txt` and with `&& true` after the call of job `linux`)
 - Pick check: G-REPO-SETUP "workflows": `      | scripts/workflow-exceptions.txt:3: want WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON` (a worktree of HEAD with an exception of two fields)
+- Site: G-REPO-SPDX: line 160 of P0-2 (variable) becomes one `want_last`; the count check reads `last_line`. Here with `--local`: passed before and after (2 checks).
+- Pick check: G-REPO-SPDX "spdx": `      | missing: scripts/check-english.sh` (a worktree of HEAD without the SPDX line of `scripts/check-english.sh`)
 
 ---
 
