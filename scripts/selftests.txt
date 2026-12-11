@@ -70,3 +70,4 @@ scripts/build-plain.sh !gcc scripts/test-compare-outputs.sh
 scripts/check-estimates-separate.py fast scripts/test-check-estimates-separate.sh
 scripts/check-layers.py fast scripts/test-check-layers.sh
 scripts/check-tables.py fast scripts/test-check-tables.sh
+scripts/build-configs.sh !gcc,clang,nm fast scripts/test-build-configs.sh
