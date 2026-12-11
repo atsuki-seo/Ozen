@@ -1098,7 +1098,7 @@ expect platforms-needs-step "$r" workflows 1 '^platforms: the first step after t
 r=$(new_repo); swap_line "$r/$CI" '        if: ${{ !cancelled() }}' ''
 expect goals-step-no-condition "$r" workflows 1 '^linux: the goals step has no if: \$\{\{ !cancelled\(\) \}\} or \$\{\{ always\(\) \}\}$'
 r=$(new_repo); swap_line "$r/$CI" '        if: always()' ''
-expect later-step-no-condition "$r" workflows 1 '^linux: step 4 \(actions/upload-artifact@v4\) after the goals step has no if: '
+expect later-step-no-condition "$r" workflows 1 '^linux: step 3 \(actions/upload-artifact@v4\) after the goals step has no if: '
 r=$(new_repo)
 printf 'goal_G_ZZ_AG() {\n  want_eq "ag" ok "$(echo ok)"\n}\n' >> "$r/scripts/goals.sh"
 printf 'agents G-ZZ-AG\n' >> "$r/ci/goals.txt"
