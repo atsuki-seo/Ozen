@@ -178,5 +178,34 @@ fast_case fast-selftest-not-staged 'scripts/check-x.sh fast scripts/test-check-x
 fast_case fast-selftest-slow-line 'scripts/check-x.sh scripts/test-check-x.sh' 1 scripts/check-x.sh passed
 fast_case fast-selftest-goals 'scripts/goals.sh fast scripts/test-check-x.sh' 1 scripts/goals.sh refused 'FAIL one-case: got x'
 
+# the limit on the commits not pushed (S1978)
+printf 'G-REPO-NOREPLY\n' > "$work/clone/scripts/lint.txt"
+: > "$work/clone/scripts/selftests.txt"
+git -C "$work/clone" add -A
+git -C "$work/clone" -c core.hooksPath=/dev/null commit -q -m "setup unpushed" >/dev/null 2>&1 || true
+unpushed_case() {
+  local name=$1 want=$2 want_line=$3 msg got head
+  shift 3
+  echo "$name" >> "$work/clone/u.txt"
+  git -C "$work/clone" add u.txt
+  cases=$((cases + 1))
+  head=$(git -C "$work/clone" rev-parse HEAD)
+  if msg=$(env "$@" git -C "$work/clone" commit -q -m "$name" 2>&1 >/dev/null); then got=passed; else got=refused; fi
+  if [ "$got" != "$want" ] || ! grep -qxF -- "$want_line" <<< "$msg"; then
+    echo "FAIL $name: the commit was $got (want $want), want the line '$want_line': '$msg'" >&2
+    failed=$((failed + 1))
+  fi
+  [ "$got" = refused ] && git -C "$work/clone" reset -q || git -C "$work/clone" reset -q --soft "$head"
+}
+unpushed_case unpushed-no-upstream passed "pre-commit: no upstream; the count of commits not pushed is not checked" X=1
+git init -q --bare "$work/remote.git"
+git -C "$work/clone" remote add origin "$work/remote.git"
+git -C "$work/clone" push -q -u origin main 2>/dev/null
+for i in $(seq 1 30); do git -C "$work/clone" -c core.hooksPath=/dev/null commit -q --allow-empty -m "local $i"; done
+unpushed_case unpushed-30 passed "" X=1
+git -C "$work/clone" -c core.hooksPath=/dev/null commit -q --allow-empty -m "local 31"
+unpushed_case unpushed-31 refused "pre-commit: 31 commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1" X=1
+unpushed_case unpushed-ok passed "pre-commit: 31 commits are not pushed; going on with OZEN_UNPUSHED_OK=1" OZEN_UNPUSHED_OK=1
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
