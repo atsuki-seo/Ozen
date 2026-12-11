@@ -217,6 +217,17 @@ g checkout -q main
 g branch -q -D topic2
 g tag v2 origin/main
 push_case tag-not-checked pass refs/tags/v2
+put scripts/check-ci-green.sh 'exit 0'
+push_case red-main-weakened-checker refuse main
+g rm -q scripts/check-ci-green.sh 2>/dev/null || true
+g commit -q -m "drop the check" 2>/dev/null || true
+cases=$((cases + 1))
+out=$(cd "$clone" && printf 'refs/heads/main %s refs/heads/main %s\n' "$(g rev-parse HEAD)" "$zero" | GIT_DIR=$clone/.git .githooks/pre-push origin "$work/remote.git" 2>&1 || true)
+if ! grep -q '^pre-push: no scripts/check-ci-green.sh; red main is not checked$' <<< "$out"; then
+  echo "FAIL red-main-no-checker: the hook did not say that it did not check: $(tr '\n' ';' <<< "$out")" >&2
+  failed=$((failed + 1))
+fi
+g reset -q --hard origin/main
 printf '%s\n' "$green" > "$work/gh/runs.json"
 cases=$((cases + 1))
 if [ "$(command -v gh)" != "$work/bin/gh" ] || ! grep -q '^run list ' "$work/gh/calls" 2>/dev/null; then
