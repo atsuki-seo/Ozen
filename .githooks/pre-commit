@@ -29,6 +29,7 @@ if out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1); then
   mapfile -t staged < <(git diff --cached --name-only HEAD 2>/dev/null || git ls-files)
   [ "${#staged[@]}" -eq 0 ] && exit 0
   if out=$("$work/tree/scripts/check-selftests.sh" --root "$work/tree" --fast "${staged[@]}" 2>&1); then
+    grep -E '^skip: ' <<< "$out" >&2
     exit 0
   fi
   grep -vE '^selftests: ' <<< "$out" >&2
