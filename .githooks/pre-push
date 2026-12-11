@@ -51,6 +51,17 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   if [ -n "$(git rev-list -n 1 "${range[@]}")" ]; then
     "$checker" "${range[@]}" || status=1
   fi
+  if [ "$remote_ref" = refs/heads/main ]; then
+    green=$tree/scripts/check-ci-green.sh
+    if [ -n "${remote_sha//0/}" ] && git cat-file -e "$remote_sha:scripts/check-ci-green.sh" 2>/dev/null; then
+      green=$work/ci-green-$refs.sh
+      git show "$remote_sha:scripts/check-ci-green.sh" > "$green"
+      chmod +x "$green"
+    fi
+    if [ -x "$green" ]; then
+      "$green" --main --range "${range[@]}" >&2 || status=1
+    fi
+  fi
 done
 if [ "$refs" -eq 0 ]; then
   echo "pre-push: no refs on input" >&2
