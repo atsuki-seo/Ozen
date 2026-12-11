@@ -1085,6 +1085,8 @@ r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.f
 expect workflows-fail-job-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
 r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'checks-build'" "inputs.fail_job == 'checks-build'"
 expect workflows-fail-job-checks-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+r=$(wf_repo); wf_edit "$r" "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
+expect workflows-concurrency "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
 
 # --push-local (S1932, S1933)
 pl_repo() {
