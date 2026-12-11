@@ -1,2 +1,3 @@
 # Goals of the plan in progress, one per line: GOAL PLAN-FILE. They run by hand, at each task and phase gate,
 # and are removed when the plan ends. No automatic gate runs them.
+# range-start plans/ozen-gate-simplify.md b04c1ce1c6b6b5c09cafdb8ddc7ffb8a93e69f7a
