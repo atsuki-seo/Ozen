@@ -23,7 +23,7 @@ scripts/goals.sh G-CORE-GOLDEN G-CLI-TESTS
 | Path | What it holds |
 | --- | --- |
 | `docs/` | The design: [concept](docs/concept.md) and the prototype report |
-| `plans/` | The plans, each with its goals in §5, run by `scripts/goals.sh` |
+| `plans/` | The plan in progress, with its goals in §5, and the [index](plans/README.md) of ended plans |
 | `reference/` | The reference for writing Ozen, and the guide for AI agents |
 | `site/` | The introduction page |
 | The folder README files | One per folder: [core](core/README.md), [cli](cli/README.md), [stdlib](stdlib/README.md), [estimates](estimates/README.md), [renderers](renderers/README.md), [bindings](bindings/README.md), [spec](spec/README.md), [site](site/README.md) |

@@ -25,7 +25,6 @@ scripts/goals.sh	checker-literal
 scripts/plan-labels.tsv	checker-literal
 tools/fct/extract.py	checker-literal
 plans/ozen-authoring-support.md	japanese-plan
-plans/ozen-cooking-feedback.md	japanese-plan
 plans/ozen-dev-environment.md	japanese-plan
-plans/*.md	plan-record
+plans/ozen-*.md	plan-record
 docs/concept.md	ja-example

@@ -1,6 +1,6 @@
 # Report on the evaluator prototype
 
-> The prototype `proto/` was removed from the repository by the syntax refresh plan (D52 in `plans/ozen-syntax-refresh.md`). The prototype's code, tests and scripts can still be read at the tag `proto-final` (for example `git show proto-final:proto/defects.tsv`, `git worktree add ../ozen-proto proto-final`). The numbers and paths in this report are as of that tag.
+> The prototype `proto/` was removed from the repository by the syntax refresh plan (D52 of `ozen-syntax-refresh.md`, listed in `plans/README.md`). The prototype's code, tests and scripts can still be read at the tag `proto-final` (for example `git show proto-final:proto/defects.tsv`, `git worktree add ../ozen-proto proto-final`). The numbers and paths in this report are as of that tag.
 
 This report sums up what we measured for the 3 items of "what the prototype checks" in concept §9, using the prototype in `proto/` (a subset of C23, the level-3 part of the evaluator: `if`, `for`, `repeat`, `macro` and `quote`, and fuel). The numbers are written from `build/results/`, `build/fuzz/summary.txt` and `proto/defects.tsv`, and `proto/scripts/check-report.py` checks them against those files.
 

@@ -1,0 +1,33 @@
+# Plans
+
+A plan in progress is a file in this folder, written with its goals in §5 and its record in §9
+(see `.rulesync/rules/overview.md`). When a plan ends, its file leaves this folder and gets a
+line in the table below. The table names where the plan's range starts and ends; the file
+itself can be read at the commit before it left:
+
+```bash
+git show dabdbf4b:plans/ozen-gate-feedback.md
+```
+
+Two files here are lists of candidates, not plans, and are not started:
+`ozen-authoring-support.md` (what would make Ozen easier to write for people and agents) and
+`ozen-dev-environment.md` (the development setups and documents for each kind of reader).
+
+## Ended plans
+
+| File | Goals | Range start | Range end | What it did |
+| --- | --- | --- | --- | --- |
+| `ozen-roadmap.md` | `G-*` | `plan-start` | — | The implementation plan of the core, the CLI, the standard library and the renderers |
+| `ozen-syntax-refresh.md` | `G-RF-*` | `refresh-start` | — | The syntax refresh, the test rewrite and the removal of the prototype (`proto-final`) |
+| `ozen-readme-compact.md` | `G-RD-*` | `readme-start` | `readme-end` | The compact README and the per-folder documents |
+| `ozen-quantity-checks.md` | `G-QC-*` | `qc-start` | `qc-end` | Checking quantity arguments and non-positive amounts |
+| `ozen-cooking-feedback.md` | `G-FB-*` | `fb-start` | `fb-end` | Cracking eggs, `until:` and subject-first calls |
+| `ozen-dev-setup.md` | `G-DS-*` | `ds-start` | `ds-end` | Agent rules, the development setup, English documents, the reference and releases |
+| `ozen-record-checks.md` | `G-RC-*` | `rc-start` | `rc-end` | Ozen as a checkable record: unstated and supplied values, sources, positions |
+| `ozen-language-restructure.md` | `G-LR-*` | `lr-start` | `lr-end` | Removed syntax, the definition stage, general rules for arguments, composites and effects, menus and people |
+| `ozen-estimates-split.md` | `G-ES-*` | `es-start` | `es-end` | Moving the approximate models out of the language into the estimates |
+| `ozen-gates-repair.md` | `G-GR-*` | `gr-start` | `c9461a06` | Every check runs at a gate and fails on empty input or a missing tool |
+| `ozen-gate-escapes.md` | `G-GE-*` | `ge-start` | `699f76f9` | Goals with no checks, hidden zero counts, swallowed failures, tools outside the fixed list |
+| `ozen-layer-boundaries.md` | `G-LB-*` | `lb-start` | `lb-end` | The comparison of outputs, the layer and table checks, the split of `sema.c` |
+| `ozen-estimates-rest.md` | `G-ER-*` | `er-start` | `er-end` | The rest of the estimates boundary, with the changed outputs listed |
+| `ozen-gate-feedback.md` | `G-GF-*` | `b32fe62d` | `a31822ab` | Commit-time checks, the details of a failing goal, the local push class, red `main`, the wait of the release |

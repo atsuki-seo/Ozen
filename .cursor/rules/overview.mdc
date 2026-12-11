@@ -14,7 +14,7 @@ description: Notes for AI agents working on Ozen
   - The introduction page under `site/` is written in Japanese for its readers; its CSS and script comments stay in English.
   - The MEXT attribution wording is written in Japanese as MEXT requires.
   - Values in `phrases/ja.ftl` are Japanese; values in `phrases/en.ftl` are English.
-  - Three plans that were written before this rule and are not carried out yet stay Japanese: `plans/ozen-cooking-feedback.md`, `plans/ozen-authoring-support.md` and `plans/ozen-dev-environment.md`. New text added to them is written in English.
+  - Two lists of candidates that were written before this rule and are not carried out yet stay Japanese: `plans/ozen-authoring-support.md` and `plans/ozen-dev-environment.md`. New text added to them is written in English.
 - The language of chat and of work that is not committed (notes, drafts, plan reviews in progress) follows each person's own settings.
 
 ## Design rules
@@ -25,22 +25,10 @@ description: Notes for AI agents working on Ozen
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. Every plan below has ended, and none of their goals is left in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, the rest are removed from `scripts/goals.sh`, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. Every plan below has ended or is not started; a plan in progress is listed here, and lists its goals in `scripts/plan-goals.txt`, where they run by hand.
 
-- `plans/ozen-roadmap.md`: the implementation plan; its goals are the `G-*` goals of its §5, and its range starts at the tag `plan-start`.
-- `plans/ozen-syntax-refresh.md`: the syntax refresh, the test rewrite and the prototype removal; goals `G-RF-*`, from the tag `refresh-start`. The roadmap goals it lists in its §5 remain prerequisites.
-- `plans/ozen-readme-compact.md`: the compact README and the per-folder documents; goals `G-RD-*`, from the tag `readme-start`.
-- `plans/ozen-quantity-checks.md`: checking quantity arguments and non-positive amounts; goals `G-QC-*`, from the tag `qc-start`.
-- `plans/ozen-cooking-feedback.md`: the cooking feedback (cracking eggs, `until:` and subject-first calls); goals `G-FB-*`, from the tag `fb-start`.
-- `plans/ozen-dev-setup.md`: agent rules, the development setup, English documents, the reference and releases; goals `G-DS-*`, from the tag `ds-start`.
-- `plans/ozen-record-checks.md`: using Ozen as a checkable record (unstated and supplied values, sources, positions and the record checks); goals `G-RC-*`, from the tag `rc-start`.
-- `plans/ozen-language-restructure.md`: restructuring the language (removed syntax, the definition stage, general rules for arguments, composites and effects, menus and people, one path for the outputs); goals `G-LR-*`, from the tag `lr-start`.
-- `plans/ozen-estimates-split.md`: moving the approximate models out of the language (the estimates stage and its package, the estimate of `until:`, the order of adding and liquid composites); goals `G-ES-*`, from the tag `es-start`.
-- `plans/ozen-gates-repair.md`: repairing the verification gates (every check runs at a gate and fails on empty input or a missing tool, no check relies on a plan, the weekly schedule); goals `G-GR-*`, from the tag `gr-start`.
-- `plans/ozen-gate-escapes.md`: closing the escapes of the gates (goals with no checks, hidden zero counts, plan goals, swallowed failures in the workflows, tools outside the fixed list, the pushed commits and the addresses); goals `G-GE-*`, from the tag `ge-start`.
-- `plans/ozen-layer-boundaries.md`: the layer boundaries and the tables (the comparison of outputs, the layer check and the table checks, the split of `sema.c` into layers); goals `G-LB-*`, from the tag `lb-start`.
-- `plans/ozen-estimates-rest.md`: the rest of the estimates boundary (the C1 lines, the food of `until:`, the checks of the estimates data in the analysis, the variants of the estimates layer check), with the changed outputs listed; goals `G-ER-*`, from the tag `er-start`.
-- `plans/ozen-gate-feedback.md`: moving the gates forward and making them speak and stop (commit-time checks of the sources, the details of a failing goal, the local push class, red `main`, the conditions of the CI jobs and the wait of the release); goals `G-GF-*`, from the commit recorded in its §9.
+- `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
+- `plans/ozen-dev-environment.md`: candidates for the development setups and documents for each kind of reader; not started.
 
 ## Publishing
 
