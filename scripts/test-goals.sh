@@ -1262,6 +1262,7 @@ env_expect details-pure "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (2 of 2 checks)
   "      | disallowed symbol: build/core-gcc-release/libozen.a: fopen" X=1
 
 r=$(new_repo); tools_bin "$r" gcc clang cmake ctest nm objdump ar node; py_stubs "$r"
+mkdir -p "$r/scripts"; printf 'scripts/a.sh scripts/test-a.sh\nscripts/b.sh scripts/test-b.sh\nscripts/c.sh scripts/test-c.sh\n' > "$r/scripts/selftests.txt"
 fake "$r" scripts/check-selftests.sh 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "FAIL one-case: got x" >&2
 echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1'
 not_line="      | selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"
@@ -1270,6 +1271,7 @@ env_expect details-selftests "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL 
 
 no_cmake=$(path_without cmake ctest)
 r=$(new_repo); tools_bin "$r" gcc clang nm objdump ar node; py_stubs "$r"
+mkdir -p "$r/scripts"; printf 'scripts/a.sh scripts/test-a.sh\nscripts/b.sh scripts/test-b.sh\nscripts/build-x.sh !cmake scripts/test-build-x.sh\n' > "$r/scripts/selftests.txt"
 fake "$r" scripts/check-selftests.sh 'echo "skip: scripts/build-x.sh (need cmake)" >&2
 echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"'
 env_expect selftests-no-cmake "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: pass (2 checks)" 0 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
