@@ -1,13 +1,18 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 name: ci
 
-# ci/jobs.txt gives the class of each job. A push to main runs the push class. The weekly schedule,
-# a release tag (v*) and a hand run (gh workflow run ci.yml) run the schedule class as well.
+# ci/jobs.txt gives the class of each job. A push to main and a pull request into main run the push
+# class. The weekly schedule, a release tag (v*) and a hand run (gh workflow run ci.yml) run the schedule
+# class as well.
 on:
   push:
     branches: [main]
     tags: ['v*']
     # scripts/goals.sh parses this list, so keep one unquoted path pattern per line.
+    paths-ignore:
+      - plans/**
+  pull_request:
+    branches: [main]
     paths-ignore:
       - plans/**
   schedule:

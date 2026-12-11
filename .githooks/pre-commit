@@ -3,16 +3,20 @@
 
 root=$(git rev-parse --show-toplevel) || exit 1
 gitdir=$(git rev-parse --absolute-git-dir) || exit 1
-if unpushed=$(git rev-list --count '@{upstream}..HEAD' 2>/dev/null); then
-  if [ "$unpushed" -gt 30 ]; then
-    if [ "${OZEN_UNPUSHED_OK:-}" != 1 ]; then
-      echo "pre-commit: $unpushed commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1" >&2
-      exit 1
+maintainer=0
+{ [ "${OZEN_MAINTAINER:-}" = 1 ] || [ "$(git config --bool ozen.maintainer)" = true ]; } && maintainer=1
+if [ "$maintainer" -eq 1 ]; then
+  if unpushed=$(git rev-list --count '@{upstream}..HEAD' 2>/dev/null); then
+    if [ "$unpushed" -gt 30 ]; then
+      if [ "${OZEN_UNPUSHED_OK:-}" != 1 ]; then
+        echo "pre-commit: $unpushed commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1" >&2
+        exit 1
+      fi
+      echo "pre-commit: $unpushed commits are not pushed; going on with OZEN_UNPUSHED_OK=1" >&2
     fi
-    echo "pre-commit: $unpushed commits are not pushed; going on with OZEN_UNPUSHED_OK=1" >&2
+  else
+    echo "pre-commit: no upstream; the count of commits not pushed is not checked" >&2
   fi
-else
-  echo "pre-commit: no upstream; the count of commits not pushed is not checked" >&2
 fi
 index=${GIT_INDEX_FILE:-$gitdir/index}
 case "$index" in /*) ;; *) index=$root/$index ;; esac

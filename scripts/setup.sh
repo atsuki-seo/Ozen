@@ -6,6 +6,12 @@ set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root" || exit 2
 
+case "${1:-}" in
+  "") ;;
+  --maintainer) git config --local ozen.maintainer true ;;
+  *) echo "usage: scripts/setup.sh [--maintainer]" >&2; exit 2 ;;
+esac
+
 case "$(uname -s)" in
   Darwin) host=macos; required="cmake python3 node" ;;
   *) host=linux; required="gcc cmake python3 node" ;;
@@ -29,12 +35,18 @@ while read -r name want on _; do
   fi
   echo "$line"
   case " $required " in
-    *" $name "*) [ "${line%% *}" = ok ] || status=1 ;;
+    *" $name "*) [ "${line%% *}" != missing ] || status=1 ;;
   esac
 done < toolchain.txt
 if ! grep -qvE '^[[:space:]]*(#|$)' toolchain.txt; then
   echo "setup.sh: toolchain.txt lists no tool" >&2
   status=1
+fi
+
+if [ "$(git config --bool ozen.maintainer)" = true ]; then
+  echo "tier: maintainer"
+else
+  echo "tier: contributor"
 fi
 
 hooks=$(git config --local core.hooksPath)

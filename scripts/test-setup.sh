@@ -65,7 +65,7 @@ run() {
   set +e
   out=$(cd /tmp && PATH="$fake:$PATH" EMSDK=/nonexistent FAKE_GCC="${FAKE_GCC-13.3.0}" FAKE_CMAKE="${FAKE_CMAKE-3.28.3}" \
     FAKE_NODE="${FAKE_NODE-24.22.2}" FAKE_PYTHON3="${FAKE_PYTHON3-3.12.3}" FAKE_XCODEBUILD="${FAKE_XCODEBUILD-}" \
-    "$r/scripts/setup.sh" 2>&1)
+    "$r/scripts/setup.sh" ${SETUP_ARGS:-} 2>&1)
   status=$?
   set -e
 }
@@ -83,9 +83,10 @@ has() { grep -qxF -- "$1" <<< "$out"; }
 
 r=$(new_root)
 run "$r"
-check linux-lines "has 'ok gcc 13.3.0' && has 'ok cmake 3.28.3' && has 'ok node 24.22.2' && has 'ok python3 3.12.3' && [ \$(wc -l <<< \"\$out\") -eq 10 ]"
+check linux-lines "has 'ok gcc 13.3.0' && has 'ok cmake 3.28.3' && has 'ok node 24.22.2' && has 'ok python3 3.12.3' && [ \$(wc -l <<< \"\$out\") -eq 11 ]"
 check linux-skips "has 'skip rulesync' && has 'skip xcode' && has 'skip ndk'"
 check emcc-missing-ok "has 'missing emcc want 6.0.13' && [ $status -eq 0 ]"
+check contributor "has 'tier: contributor' && [ -z \"\$(git -C $r config --local ozen.maintainer)\" ]"
 check hooks-set "[ \"\$(git -C $r config --local core.hooksPath)\" = .githooks ] && has 'hooksPath: .githooks'"
 check generated "has 'agent files: updated' && [ -f $r/AGENTS.md ]"
 
@@ -98,7 +99,15 @@ check second-run "[ \"\$out\" = \"\$first\" ] && has 'agent files: unchanged' &&
 
 r=$(new_root)
 FAKE_CMAKE=3.20.0 run "$r"
-check cmake-differs "has 'differs cmake want 3.28.3 got 3.20.0' && [ $status -eq 1 ]"
+check cmake-differs "has 'differs cmake want 3.28.3 got 3.20.0' && [ $status -eq 0 ]"
+
+r=$(new_root)
+SETUP_ARGS=--maintainer run "$r"
+check maintainer "has 'tier: maintainer' && [ \"\$(git -C $r config --local ozen.maintainer)\" = true ] && [ $status -eq 0 ]"
+
+r=$(new_root)
+SETUP_ARGS=--other run "$r"
+check unknown-option "[ $status -eq 2 ] && [ -z \"\$(git -C $r config --local core.hooksPath)\" ]"
 
 r=$(new_root)
 FAKE_NODE= run "$r"

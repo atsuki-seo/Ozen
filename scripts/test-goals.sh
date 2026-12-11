@@ -144,15 +144,15 @@ noreply_run email-no-files "$r" '^FAIL  tracked files: ' 1
 r=$(new_repo); allowed_list "$r" ""; git -C "$r" config --local user.email "$nr"
 printf 'notes\n' > "$r/notes.txt"; git -C "$r" add notes.txt
 git -C "$r" -c user.name=t -c user.email=$nr commit -q -m base
-git -C "$r" -c user.name=t -c user.email=t@example.org tag -a v1 -m v1
-noreply_run tagger-not-noreply "$r" "^FAIL  annotated tags with another tagger: got 'v1 ', want ''\$" 1
+git -C "$r" -c user.name=t -c user.email="$other" tag -a v1 -m v1
+noreply_run tagger-not-allowed "$r" "^FAIL  annotated tags with a tagger not allowed: got '$other ', want ''\$" 1
 
 r=$(new_repo); allowed_list "$r" ""; git -C "$r" config --local user.email "$nr"
 printf 'notes\n' > "$r/notes.txt"; git -C "$r" add notes.txt
 git -C "$r" -c user.name=t -c user.email=$nr commit -q -m base
 git -C "$r" -c user.name=t -c user.email=$nr tag -a v1 -m v1
 git -C "$r" tag v2
-noreply_run lightweight-tag "$r" "^ok    annotated tags with another tagger: \$" 0
+noreply_run lightweight-tag "$r" "^ok    annotated tags with a tagger not allowed: \$" 0
 
 cases=$((cases + 1))
 r=$(new_repo)
@@ -169,15 +169,36 @@ rm -rf "$r"
 cases=$((cases + 1))
 r=$(new_repo)
 git -C "$r" -c user.name=t -c user.email=$nr commit -q --allow-empty -m base
-git -C "$r" config --local user.email me@example.org
+git -C "$r" config --local user.email "$other"
 set +e
 got=$(HOME=$(mktemp -d) GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true "$goals" --root "$r" G-REPO-NOREPLY 2>&1)
 set -e
-if ! grep -q '^FAIL  local user.email' <<< "$got"; then
+if ! grep -q '^FAIL  local user.email not allowed' <<< "$got"; then
   echo "FAIL noreply-actions-other-local: got '$(tr '\n' ';' <<< "$got")'" >&2
   failed=$((failed + 1))
 fi
 rm -rf "$r"
+
+tier_case() {
+  local name=$1 email=$2 maint=$3 want=$4 r got
+  cases=$((cases + 1))
+  r=$(new_repo); allowed_list "$r" ""
+  git -C "$r" -c user.name=t -c user.email=$nr commit -q --allow-empty -m base
+  git -C "$r" config --local user.email "$email"
+  set +e
+  got=$(HOME=$(mktemp -d) GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER=$maint "$goals" --root "$r" G-REPO-NOREPLY G-REPO-SEPARATION 2>&1)
+  set -e
+  if ! grep -qE "$want" <<< "$got"; then
+    echo "FAIL $name: got '$(tr '\n' ';' <<< "$got")'" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$r"
+}
+tier_case contributor-other-noreply 12345+someone@users.noreply.github.com "" '^ok    local user\.email not allowed: $'
+tier_case contributor-separation-not-run 12345+someone@users.noreply.github.com "" "^goal G-REPO-SEPARATION: not run \(the maintainer's rule\)$"
+tier_case maintainer-other-noreply 12345+someone@users.noreply.github.com 1 '^FAIL  local user\.email of the maintainer: '
+tier_case maintainer-own-noreply "$nr" 1 '^ok    local user\.email of the maintainer: '
+tier_case maintainer-separation-runs "$nr" 1 '^== G-REPO-SEPARATION$'
 
 ci_repo() {
   local r
@@ -1077,16 +1098,16 @@ open(p, "w").write(s.replace(a, b))
 PY
 }
 r=$(wf_repo)
-expect workflows-ok "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: pass (13 checks)" 0
+expect workflows-ok "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: pass (14 checks)" 0
 r=$(wf_repo); wf_edit "$r" "        if: \${{ !cancelled() && hashFiles('out/digest/digest.txt') != '' }}
 " ""
-expect workflows-digest-upload "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+expect workflows-digest-upload "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 14 checks)" 1
 r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'linux'" "inputs.fail_job == 'linux'"
-expect workflows-fail-job-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+expect workflows-fail-job-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 14 checks)" 1
 r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'checks-build'" "inputs.fail_job == 'checks-build'"
-expect workflows-fail-job-checks-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+expect workflows-fail-job-checks-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 14 checks)" 1
 r=$(wf_repo); wf_edit "$r" "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
-expect workflows-concurrency "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+expect workflows-concurrency "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 14 checks)" 1
 rel_edit() {
   python3 - "$1/.github/workflows/release.yml" <<'PY'
 import os, sys
@@ -1107,7 +1128,7 @@ PY
 }
 for w in after-release after-download missing; do
   r=$(wf_repo); WHERE=$w rel_edit "$r"
-  expect "workflows-publish-order-$w" "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+  expect "workflows-publish-order-$w" "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 14 checks)" 1
 done
 
 # --push-local (S1932, S1933)

@@ -49,6 +49,9 @@ CCFGS="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-relea
 export ASAN_OPTIONS="detect_stack_use_after_return=1${ASAN_OPTIONS:+:$ASAN_OPTIONS}"
 FROZEN="spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vocabcheck tools/fct tools/std-from-vocab data/mext-fct-2023"
 NOREPLY=146819854+atsuki-seo@users.noreply.github.com
+# The rules of the owner's process. A contributor's pull request is squashed into one commit of main, so
+# its own commits are not held to them.
+MAINTAINER_GOALS=" G-REPO-SEPARATION G-REPO-RED-FIRST "
 OZ=build/core-gcc-release/ozen
 DOCS="README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md"
 RD_RENDER='<!-- run: ozen render --kind recipe --lang en soup.ozen -->'
@@ -290,6 +293,7 @@ goal_G_REPO_WORKFLOWS() {
   need_py yaml || return
   local a=.github/workflows/agents.yml f=.github/workflows/release.yml c=.github/workflows/ci.yml out
   want_eq "agents: push trigger" 1 "$(grep -c '^  push:' $a 2>/dev/null)"
+  want_eq "agents: pull request trigger" 1 "$(grep -c '^  pull_request:' $a 2>/dev/null)"
   want_eq "agents: path filters" 0 "$(grep -cE 'paths(-ignore)?:' $a 2>/dev/null)"
   want_eq "agents: full history" 1 "$(grep -c 'fetch-depth: 0' $a 2>/dev/null)"
   want_eq "agents: noreply step" 1 "$(grep -c 'goals.sh G-REPO-NOREPLY' $a 2>/dev/null)"
@@ -308,7 +312,9 @@ def steps(jobs, j):
 d = yaml.safe_load(open(sys.argv[1]))
 on = d.get("on", d.get(True)) or {}
 push = on.get("push") or {}
-want(set(on) == {"push", "schedule", "workflow_dispatch"}, "ci: triggers")
+want(set(on) == {"push", "pull_request", "schedule", "workflow_dispatch"}, "ci: triggers")
+pr = on.get("pull_request") or {}
+want(pr.get("branches") == ["main"] and pr.get("paths-ignore") == ["plans/**"], "ci: pull requests into main")
 want(push.get("branches") == ["main"] and push.get("tags") == ["v*"], "ci: push to main and v* tags")
 want(push.get("paths-ignore") == ["plans/**"], "ci: paths-ignore")
 want(on.get("schedule") == [{"cron": "17 3 * * 1"}], "ci: schedule")
@@ -784,17 +790,31 @@ nofloat() {
 
 skip() { printf 'skip  %s\n' "$1"; }
 
+maintainer() {
+  [ "${OZEN_MAINTAINER:-}" = 1 ] && return 0
+  [ "$(git config --bool ozen.maintainer 2>/dev/null)" = true ] && return 0
+  [ "${GITHUB_ACTIONS:-}" = true ] && [ "${GITHUB_REPOSITORY:-}" = atsuki-seo/Ozen ] && [ "${GITHUB_EVENT_NAME:-}" != pull_request ]
+}
+
+allowed_addresses() {
+  [ -f scripts/email-allowed.txt ] || { cat; return; }
+  awk -F '\t' 'NR == FNR { if (!/^#/ && NF == 2) re[++k] = $1; next }
+    { ok = 0; for (i = 1; i <= k; i++) if ($0 ~ ("^(" re[i] ")$")) ok = 1; if (!ok) print }' scripts/email-allowed.txt -
+}
+
 goal_G_REPO_NOREPLY() {
   local local_email list=scripts/email-allowed.txt found n line
-  want_eq "commit emails" "$NOREPLY " "$(git log --all --format='%ae%n%ce' | sort -u | tr '\n' ' ')"
+  want_eq "commit emails not allowed" "" "$(git log --all --format='%ae%n%ce' | sort -u | allowed_addresses | tr '\n' ' ')"
   local_email=$(git config --local user.email)
   if [ -z "$local_email" ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
     skip "local user.email: none on GitHub Actions"
+  elif maintainer; then
+    want_eq "local user.email of the maintainer" "$NOREPLY" "$local_email"
   else
-    want_eq "local user.email" "$NOREPLY" "$local_email"
+    want_eq "local user.email not allowed" "" "$(printf '%s\n' "${local_email:-none}" | allowed_addresses)"
   fi
-  want_eq "annotated tags with another tagger" "" "$(git for-each-ref refs/tags --format='%(objecttype) %(refname:short) %(taggeremail)' |
-    awk -v nr="<$NOREPLY>" '$1 == "tag" && $3 != nr { printf "%s ", $2 }')"
+  want_eq "annotated tags with a tagger not allowed" "" "$(git for-each-ref refs/tags --format='%(objecttype) %(refname:short) %(taggeremail)' |
+    awk '$1 == "tag" { gsub(/[<>]/, "", $3); print $3 }' | sort -u | allowed_addresses | tr '\n' ' ')"
   want_ge1 "tracked files" "$(git ls-files | wc -l)"
   want_ge1 "allowed addresses" "$(grep -cvE '^(#|$)' "$list" 2>/dev/null)"
   want_eq "lines of $list" "" "$(awk -F '\t' '!/^#/ && NF { if (NF != 2 || $1 == "" || $2 == "") print FILENAME ":" FNR ": want REGEX<TAB>REASON"
@@ -1547,6 +1567,11 @@ for id in "${ids[@]}"; do
   fails=0
   skipped=""
   skip_missing=$skip_all
+  if [[ "$MAINTAINER_GOALS" == *" $id "* ]] && ! maintainer; then
+    if [ "$summary" -eq 1 ]; then echo "$id maintainer"; else echo "goal $id: not run (the maintainer's rule)"; fi
+    [ -z "$results" ] || echo "$id maintainer" >> "$results"
+    continue
+  fi
   # CI runs the tier-2 goals in their jobs of ci/goals.txt, with the pinned toolchain.
   if [ -n "${tier2[$id]:-}" ]; then
     if [ "${GITHUB_ACTIONS:-}" = true ]; then left=$((left + 1)); continue; fi

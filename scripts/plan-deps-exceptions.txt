@@ -13,3 +13,4 @@ scripts/test-check-gates.sh	| plans/ |	a text exception of the fixture repositor
 scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
 scripts/test-check-gates.sh	gr-start..HEAD	a tag variable of the fixture repository
 scripts/goals.sh	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which the goal checks; it reads no plan
+scripts/goals.sh	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which the goal checks; it reads no plan

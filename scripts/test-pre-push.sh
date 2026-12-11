@@ -49,6 +49,7 @@ g() { git -C "$clone" "$@"; }
 g config core.hooksPath .githooks
 g config user.name t
 g config user.email "$nr"
+g config ozen.maintainer true
 g remote add origin "$work/remote.git"
 g add -A
 g commit -q -m base
@@ -103,7 +104,7 @@ hook_case() {
 
 push_case noreply-push pass main
 
-put x.txt x -c user.email=someone@example.org
+put x.txt x -c user.email="$other"
 push_case other-address-push refuse main
 
 put notes.txt "$name"
@@ -207,6 +208,11 @@ hook_case empty-input 1 '^pre-push: no refs on input$' < /dev/null
 printf '%s\n' "$red" > "$work/gh/runs.json"
 put notes.txt "after red"
 push_case red-main-stops refuse main
+g config ozen.maintainer false
+put notes.txt "after red"
+push_case red-main-contributor pass main
+g config ozen.maintainer true
+put notes.txt "after red"
 put notes.txt "the fix" -c trailer.ifexists=add
 g commit -q --amend -m "Fix the red run" -m "CI-Fix: 900"
 push_case red-main-fix-passes pass main

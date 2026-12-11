@@ -28,6 +28,7 @@ cp -p "$top/.githooks/pre-commit" "$work/clone/.githooks/pre-commit"
 git -C "$work/clone" config core.hooksPath .githooks
 git -C "$work/clone" config user.name t
 git -C "$work/clone" config user.email "$nr"
+git -C "$work/clone" config ozen.maintainer true
 git -C "$work/clone" add -A
 git -C "$work/clone" -c core.hooksPath=/dev/null commit -q -m base
 
@@ -208,6 +209,8 @@ unpushed_case unpushed-30 passed "" X=1
 git -C "$work/clone" -c core.hooksPath=/dev/null commit -q --allow-empty -m "local 31"
 unpushed_case unpushed-31 refused "pre-commit: 31 commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1" X=1
 unpushed_case unpushed-ok passed "pre-commit: 31 commits are not pushed; going on with OZEN_UNPUSHED_OK=1" OZEN_UNPUSHED_OK=1
+git -C "$work/clone" config ozen.maintainer false
+unpushed_case unpushed-contributor passed "" X=1
 
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
