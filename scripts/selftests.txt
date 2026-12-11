@@ -1,30 +1,30 @@
 scripts/check-spdx.sh scripts/test-check-spdx.sh
-scripts/goals.sh scripts/test-goals.sh
+scripts/goals.sh !gcc,clang,nm scripts/test-goals.sh
 scripts/check-commit-separation.sh scripts/test-check-commit-separation.sh
 scripts/check-red-first.sh scripts/test-check-red-first.sh
 scripts/check-selftests.sh scripts/test-check-selftests.sh
-scripts/check-tools.sh scripts/test-check-tools.sh
+scripts/check-tools.sh !gcc scripts/test-check-tools.sh
 tools/vocabcheck/vocabcheck.py python3 -B -m unittest tools.vocabcheck.test_vocabcheck tools.vocabcheck.test_qty
 tools/fct/extract.py python3 -B -m unittest tools.fct.test_extract
 tools/vocabcheck/sources.py python3 -B -m unittest tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_missing_locator tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_quote_mismatch tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_provisional_without_search
 scripts/check-flags.py scripts/test-check-flags.sh
 scripts/check-diag-registry.sh scripts/test-check-diag-registry.sh
 tools/vocabcheck/priorwork.py scripts/test-priorwork.sh
-scripts/check-pure.sh scripts/test-check-pure.sh
+scripts/check-pure.sh !gcc,ar,nm scripts/test-check-pure.sh
 scripts/check-libc-calls.py scripts/test-check-libc-calls.sh
-scripts/check-noglobal.py scripts/test-check-noglobal.sh
+scripts/check-noglobal.py !gcc,ar,objdump scripts/test-check-noglobal.sh
 scripts/check-readme-example.sh scripts/test-check-readme-example.sh
 scripts/check-c23-subset.sh @gate scripts/test-check-c23-subset.sh
 scripts/run-golden.sh scripts/test-run-golden.sh
 scripts/digest.sh scripts/test-digest.sh
 scripts/check-grammar-coverage.py scripts/test-check-grammar-coverage.sh
-tools/stdcheck/lists.py scripts/test-stdcheck.sh
-tools/stdcheck/static.py scripts/test-stdcheck.sh
-tools/stdcheck/provenance.py scripts/test-stdcheck.sh && scripts/test-stdcheck-takes.sh
-tools/stdcheck/sources.py scripts/test-stdcheck.sh
+tools/stdcheck/lists.py !ozen-release scripts/test-stdcheck.sh
+tools/stdcheck/static.py !ozen-release scripts/test-stdcheck.sh
+tools/stdcheck/provenance.py !ozen-release scripts/test-stdcheck.sh && scripts/test-stdcheck-takes.sh
+tools/stdcheck/sources.py !ozen-release scripts/test-stdcheck.sh
 scripts/check-severity-table.py scripts/test-check-severity-table.sh
 tools/schedcheck/schedcheck.py scripts/test-schedcheck.sh
-scripts/collect-schedules.sh scripts/test-collect-schedules.sh
+scripts/collect-schedules.sh !ozen-release scripts/test-collect-schedules.sh
 tools/jsoncheck/validate.py scripts/test-validate.sh
 tools/vendorcheck.py scripts/test-vendorcheck.sh
 scripts/run-cli-tests.sh scripts/test-run-cli-tests.sh
@@ -33,8 +33,8 @@ bindings/android/jvm-test.sh @gate scripts/test-bridge-tests.sh
 bindings/wasm/worker-test.sh @wasm scripts/test-worker-test.sh
 bindings/android/emulator-test.sh @gate scripts/test-emulator-test.sh
 scripts/check-ci-tools.py scripts/test-check-ci-tools.sh
-tests/samples/check.py tests/samples/test-check.sh
-renderers/tools/phrases-check.mjs renderers/tools/test-phrases-check.sh
+tests/samples/check.py !ozen-release tests/samples/test-check.sh
+renderers/tools/phrases-check.mjs !node renderers/tools/test-phrases-check.sh
 tools/htmlcheck/htmlcheck.py scripts/test-htmlcheck.sh
 tools/htmlcheck/selfcontained.py scripts/test-htmlcheck.sh
 renderers/tools/browser-test.sh @wasm scripts/test-browser-test.sh
@@ -65,8 +65,8 @@ scripts/fuzz-core.sh scripts/test-fuzz-core.sh
 scripts/check-english.sh scripts/test-check-english.sh
 scripts/check-clean-tree.sh scripts/test-check-clean-tree.sh
 scripts/check-schedule-age.sh scripts/test-check-schedule-age.sh
-scripts/compare-outputs.py scripts/test-compare-outputs.sh
-scripts/build-plain.sh scripts/test-compare-outputs.sh
+scripts/compare-outputs.py !gcc scripts/test-compare-outputs.sh
+scripts/build-plain.sh !gcc scripts/test-compare-outputs.sh
 scripts/check-estimates-separate.py scripts/test-check-estimates-separate.sh
 scripts/check-layers.py scripts/test-check-layers.sh
 scripts/check-tables.py scripts/test-check-tables.sh
