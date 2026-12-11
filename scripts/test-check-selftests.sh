@@ -8,6 +8,7 @@ checker="$here/check-selftests.sh"
 
 cases=0
 failed=0
+unset GITHUB_ACTIONS
 
 new_repo() {
   local dir
@@ -42,29 +43,29 @@ expect() {
 r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect all-pass "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0
+expect all-pass "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0
 
 r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/run-b.sh 0; script "$r" scripts/test-check-a.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect unlisted-script "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed" 1
+expect unlisted-script "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1
 
 r=$(new_repo)
 script "$r" scripts/check-a.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect test-file-missing "$r" "selftests: 1 scripts, 1 without test, 0 without empty-input, 0 failed" 1
+expect test-file-missing "$r" "selftests: 1 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1
 
 r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 1
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect test-fails "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed" 1
+expect test-fails "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
 
 r=$(new_repo)
 mkdir -p "$r/tools/schedcheck"
 script "$r" tools/schedcheck/schedcheck.py 0; script "$r" scripts/build-all.sh 0
 printf 'tools/schedcheck/schedcheck.py true\n' > "$r/scripts/selftests.txt"
 printf 'coverage scripts/build-all.sh build\n' > "$r/scripts/selftest-exceptions.txt"
-expect command-test-and-build-excepted "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0
+expect command-test-and-build-excepted "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0
 
 covered() {
   local r
@@ -75,48 +76,48 @@ covered() {
 }
 
 r=$(covered); printf 'print("tidy")\n' > "$r/scripts/tidy.py"
-expect uncovered-python "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed" 1 --no-run
+expect uncovered-python "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1 --no-run
 
 r=$(covered); script "$r" scripts/tidy 0
-expect uncovered-executable "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed" 1 --no-run
+expect uncovered-executable "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf 'x\n' > "$r/scripts/notes.txt"; mkdir -p "$r/tools/one" "$r/renderers/test" "$r/.githooks"
 : > "$r/tools/__init__.py"; : > "$r/tools/one/__init__.py"; printf 'import unittest\n' > "$r/tools/one/test_one.py"
 script "$r" scripts/test-other.sh 0; printf 'x\n' > "$r/renderers/test/a.test.mjs"
-expect tests-need-none "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+expect tests-need-none "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --no-run
 
 r=$(covered); script "$r" .githooks/pre-commit 0
-expect hook-uncovered "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed" 1 --no-run
+expect hook-uncovered "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf 'print("tidy")\n' > "$r/scripts/tidy.py"; printf 'coverage scripts/tidy.py helper of the build\n' > "$r/scripts/selftest-exceptions.txt"
-expect coverage-exception "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+expect coverage-exception "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --no-run
 
 r=$(covered); printf 'print("tidy")\n' > "$r/scripts/tidy.py"; printf 'coverage scripts/tidy.py because\n' > "$r/scripts/selftest-exceptions.txt"
-expect exception-unknown-reason "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 1 failed" 1 --no-run
+expect exception-unknown-reason "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf 'coverage scripts/gone.py helper\n' > "$r/scripts/selftest-exceptions.txt"
-expect exception-missing-path "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed" 1 --no-run
+expect exception-missing-path "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf 'print("tidy")\n' > "$r/scripts/tidy.py"; printf 'skip scripts/tidy.py helper\n' > "$r/scripts/selftest-exceptions.txt"
-expect exception-unknown-kind "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 1 failed" 1 --no-run
+expect exception-unknown-kind "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf '#!/bin/sh\nexit 0\n' > "$r/scripts/test-check-a.sh"
-expect no-empty-input "$r" "selftests: 1 scripts, 0 without test, 1 without empty-input, 0 failed" 1 --no-run
+expect no-empty-input "$r" "selftests: 1 scripts, 0 without test, 1 without empty-input, 0 failed, 0 skipped" 1 --no-run
 
 r=$(covered); printf '#!/bin/sh\nexit 0\n' > "$r/scripts/test-check-a.sh"; printf 'empty-input scripts/test-check-a.sh no-input\n' > "$r/scripts/selftest-exceptions.txt"
-expect empty-input-exception "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+expect empty-input-exception "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --no-run
 
 r=$(covered); printf '#!/bin/sh\nexit 0\n' > "$r/scripts/test-check-a.sh"; printf 'empty-input scripts/test-check-a.sh helper\n' > "$r/scripts/selftest-exceptions.txt"
-expect empty-input-wrong-reason "$r" "selftests: 1 scripts, 0 without test, 1 without empty-input, 1 failed" 1 --no-run
+expect empty-input-wrong-reason "$r" "selftests: 1 scripts, 0 without test, 1 without empty-input, 1 failed, 0 skipped" 1 --no-run
 
 r=$(covered); mkdir -p "$r/tools/one"; : > "$r/tools/__init__.py"; : > "$r/tools/one/__init__.py"
 printf 'import unittest\nclass T(unittest.TestCase):\n    def test_empty_input(self): pass\n' > "$r/tools/one/test_one.py"
 script "$r" tools/one/one.py 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\ntools/one/one.py python3 -B -m unittest tools.one.test_one\n' > "$r/scripts/selftests.txt"
-expect empty-input-in-module "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+expect empty-input-in-module "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --no-run
 
 r=$(new_repo)
-expect empty-input "$r" "selftests: 0 scripts, 0 without test, 0 without empty-input, 0 failed" 1
+expect empty-input "$r" "selftests: 0 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 1
 
 ci_repo() {
   local r
@@ -133,40 +134,77 @@ r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
 chmod -x "$r/scripts/test-check-a.sh"
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect test-not-executable "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed" 1 --no-run
+expect test-not-executable "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --no-run
 
 r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
 chmod -x "$r/scripts/test-check-a.sh"
 printf 'scripts/check-a.sh bash scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect test-run-by-bash "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --no-run
+expect test-run-by-bash "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --no-run
 
 r=$(ci_repo)
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
-expect ci-tagged-not-run-locally "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed" 0
+expect ci-tagged-not-run-locally "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0
 
 r=$(ci_repo)
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
-expect ci-job-runs-only-its-tests "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed" 1 --job linux
+expect ci-job-runs-only-its-tests "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --job linux
 
 r=$(ci_repo)
 script "$r" scripts/test-check-b.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
-expect ci-job-passes "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed" 0 --job linux
+expect ci-job-passes "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0 --job linux
 
 r=$(ci_repo)
 script "$r" scripts/test-check-b.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @nojob scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
-expect ci-unknown-job "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 1 failed" 1
+expect ci-unknown-job "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
 
 r=$(ci_repo)
 script "$r" scripts/test-check-b.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh @wasm scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
-expect ci-job-without-step "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 1 failed" 1
+expect ci-job-without-step "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
 
 r=$(ci_repo)
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
-expect ci-unknown-job-option "$r" "selftests: 0 scripts, 0 without test, 0 without empty-input, 1 failed" 1 --job nojob
+expect ci-unknown-job-option "$r" "selftests: 0 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1 --job nojob
+
+# !TOOL fields (S1926, S1927) and tools that are found but do not run (S1982)
+bin=$(mktemp -d)
+printf '#!/bin/sh\nexit 0\n' > "$bin/faketool-ok"
+printf '#!/bin/sh\nexit 127\n' > "$bin/faketool-broken"
+chmod +x "$bin"/faketool-*
+tool_repo() {
+  local r
+  r=$(new_repo)
+  script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 1
+  printf 'scripts/check-a.sh %s scripts/test-check-a.sh\n' "$1" > "$r/scripts/selftests.txt"
+  printf '%s\n' "$r"
+}
+r=$(tool_repo '!nosuchtool-x')
+PATH="$bin:$PATH" expect tool-missing-skip "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
+r=$(tool_repo '!faketool-ok')
+PATH="$bin:$PATH" expect tool-present-run "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
+r=$(tool_repo '!faketool-ok,nosuchtool-x')
+PATH="$bin:$PATH" expect tool-list-one-missing "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
+r=$(tool_repo '!ozen-release')
+mkdir -p "$r/build/core-gcc-release"; printf '#!/bin/sh\n' > "$r/build/core-gcc-release/ozen"; chmod +x "$r/build/core-gcc-release/ozen"
+expect ozen-release-file "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
+r=$(tool_repo '!ozen-release')
+expect ozen-release-missing "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
+r=$(ci_repo)
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh !nosuchtool-x @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect tool-and-job "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0 --job linux
+r=$(ci_repo)
+printf 'scripts/check-a.sh scripts/test-check-a.sh\nscripts/check-b.sh !nosuchtool-x @linux scripts/test-check-b.sh\n' > "$r/scripts/selftests.txt"
+expect tool-and-job-local "$r" "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0
+r=$(tool_repo '!nosuchtool-x')
+GITHUB_ACTIONS=true expect skip-fails-ci "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 1
+r=$(tool_repo '!faketool-broken')
+PATH="$bin:$PATH" expect tool-broken "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
+r=$(tool_repo '!faketool-broken')
+PATH="$bin:$PATH" GITHUB_ACTIONS=true expect tool-broken-ci "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 1
+rm -rf "$bin"
 
 echo "test-check-selftests: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

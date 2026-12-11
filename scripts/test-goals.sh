@@ -927,6 +927,9 @@ expect coverage-no-empty-input "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTE
 r=$(new_repo); selftest_coverage "$r" "0 scripts, 0 without test, 0 without empty-input, 0 failed"
 expect coverage-no-scripts "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: FAIL (1 of 1 checks)" 1
 
+r=$(new_repo); selftest_coverage "$r" "64 scripts, 0 without test, 0 without empty-input, 0 failed, 2 skipped"
+expect selftest-coverage-skipped "$r" G-REPO-SELFTEST-COVERAGE "goal G-REPO-SELFTEST-COVERAGE: pass (1 checks)" 0
+
 # Goals that count no check (S1611-S1614).
 copy_goals() {
   mkdir -p "$1/scripts"
@@ -1044,6 +1047,13 @@ lines_case want-last-empty "want_last \"sum\" '^sum: ok\$' '^FAIL ' -- true" 1 1
   "FAIL  sum: got '', want /^sum: ok\$/" '      | (no output)'
 lines_case want-ok-details "want_ok \"build\" bash -c 'echo \"x.c:3: error: bad\" >&2; exit 2'" 1 1 \
   'FAIL  build: exit 2' '      | x.c:3: error: bad'
+has_bin=$(mktemp -d)
+printf '#!/bin/sh\nexit 0\n' > "$has_bin/faketool-ok"; printf '#!/bin/sh\nexit 127\n' > "$has_bin/faketool-broken"
+chmod +x "$has_bin"/faketool-*
+PATH="$has_bin:$PATH" lines_case has-present "has faketool-ok && pass found" 0 0 'ok    found' 'goal G-X-LAST: pass (1 checks)'
+PATH="$has_bin:$PATH" lines_case has-missing-no-fail "has nosuchtool-x || pass absent" 0 0 'ok    absent' 'goal G-X-LAST: pass (1 checks)'
+PATH="$has_bin:$PATH" lines_case has-broken-tool "has faketool-broken || pass broken" 0 0 'ok    broken' 'goal G-X-LAST: pass (1 checks)'
+rm -rf "$has_bin"
 lines_case count-is-same "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 3 printf 'a\nsum: 3 ok\n'" 0 0 \
   'ok    sum: sum: 3 ok'
 lines_case count-is-other "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- count_is 4 printf 'sum: 3 ok\n'" 1 2 \
@@ -1086,8 +1096,18 @@ r=$(new_repo); tools_bin "$r" gcc clang cmake ctest nm objdump ar node; py_stubs
 fake "$r" scripts/check-selftests.sh 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "FAIL one-case: got x" >&2
 echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1'
 not_line="      | selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"
-env_expect details-selftests "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 1 checks)" 1 \
+env_expect details-selftests "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 2 checks)" 1 \
   "      | failed: scripts/a.sh -> scripts/test-a.sh" PATH="$r/bin:$PATH" PYTHONPATH="$r/py"
+
+no_cmake=$(path_without cmake ctest)
+r=$(new_repo); tools_bin "$r" gcc clang nm objdump ar node; py_stubs "$r"
+fake "$r" scripts/check-selftests.sh 'echo "skip: scripts/build-x.sh (need cmake)" >&2
+echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"'
+env_expect selftests-no-cmake "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: pass (2 checks)" 0 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
+r=$(new_repo); tools_bin "$r" gcc clang nm objdump ar node; py_stubs "$r"
+fake "$r" scripts/check-selftests.sh 'echo "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 2 skipped"'
+env_expect selftests-all-skipped "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
+rm -rf "$no_cmake"
 
 r=$(new_repo); tools_bin "$r" node cmake
 fake "$r" scripts/run-cli-tests.sh 'echo "FAIL egg-crack: got x" >&2; echo "cli: 3 cases, 1 failed"; exit 1'

@@ -1014,6 +1014,33 @@ expect range-start-unknown "$r" lists 1 '^scripts/plan-goals.txt:[0-9]+: 0123456
 r=$(new_repo); sed -i '/^# range-start /d' "$r/scripts/plan-goals.txt"
 expect range-start-missing "$r" lists 1 '^plans/p.md: in progress, but scripts/plan-goals.txt has no line # range-start plans/p.md SHA$'
 
+# has and the !TOOL field of scripts/selftests.txt (S1963, S1926)
+has_repo() {
+  local r
+  r=$(new_repo)
+  swap_line "$r/scripts/goals.sh" 'need_py() { :; }' 'need_py() { :; }
+has() { :; }'
+  swap_line "$r/scripts/goals.sh" '  need node' ''
+  swap_line "$r/scripts/goals.sh" '  want_eq "two" 1 "$(node x.mjs | wc -l)"' "  if has node; then want_eq \"two\" 1 \"\$($1 | wc -l)\"; fi"
+  printf '%s\n' "$r"
+}
+r=$(has_repo 'node x.mjs')
+expect need-has-optional "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+r=$(has_repo 'cmake --version')
+expect need-has-other-tool "$r" need 1 '^G-AA-TWO: uses cmake without need'
+r=$(new_repo)
+printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh @fuzz scripts/test-two.sh\nscripts/three.sh !node scripts/test-three.sh\n' > "$r/scripts/selftests.txt"
+printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"; printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/test-three.sh"
+expect need-selftest-tool-field "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+r=$(new_repo)
+printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh @fuzz scripts/test-two.sh\nscripts/three.sh !node scripts/test-three.sh\n' > "$r/scripts/selftests.txt"
+printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"; printf '#!/bin/sh\ncmake --version\n' > "$r/scripts/test-three.sh"
+expect need-selftest-tool-other "$r" need 1 '^G-REPO-SELFTESTS: uses cmake without need \(scripts/test-three.sh\)$'
+r=$(new_repo)
+printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh !node @fuzz scripts/test-two.sh\nscripts/three.sh !node @linux scripts/test-two.sh\n' > "$r/scripts/selftests.txt"
+printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"
+expect workflows-tool-and-job "$r" workflows 1 '^linux: 0 steps run scripts/check-selftests.sh --job linux, want 1$'
+
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
 expect empty-input "$r" lists 1 '^lists: 0 goals, '
