@@ -35,8 +35,10 @@ jobs:
           OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}
         run: bash scripts/goals.sh --lint
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job agents
       - name: Warn when the last scheduled run of ci.yml is old
+        if: ${{ !cancelled() }}
         run: bash scripts/check-schedule-age.sh
       - uses: actions/upload-artifact@v4
         if: always()

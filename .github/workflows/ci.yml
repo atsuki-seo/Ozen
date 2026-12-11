@@ -13,6 +13,14 @@ on:
   schedule:
     - cron: '17 3 * * 1'
   workflow_dispatch:
+    inputs:
+      fail_job:
+        description: A job that fails on purpose, to see the jobs after it (none, linux, checks-build)
+        type: choice
+        options: [none, linux, checks-build]
+        default: none
+
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('ci fail_job={0}', inputs.fail_job) || github.event.head_commit.message || github.workflow }}
 
 concurrency:
   group: ci-${{ github.ref }}-${{ github.event_name }}
@@ -34,6 +42,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Fail on purpose (fail_job=linux)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fail_job == 'linux' }}
+        run: exit 1
       - name: Install the pinned clang (Swift toolchain) and CMake
         run: |
           swift=6.2.3
@@ -62,9 +73,11 @@ jobs:
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job linux
 
       - name: Write the digest of the outputs
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p out/digest
           bash scripts/digest.sh build/core-gcc-release/ozen tests/golden samples > out/digest/digest.txt
@@ -81,7 +94,7 @@ jobs:
           name: tools-linux
           path: out/tools
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: ${{ !cancelled() && hashFiles('out/digest/digest.txt') != '' }}
         with:
           name: digest-linux
           path: out/digest
@@ -125,12 +138,17 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|node|python3) ' | tee out/tools/tools.txt
 
+      - name: Fail the build on purpose (fail_job=checks-build)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fail_job == 'checks-build' }}
+        run: exit 1
+
       - name: Build the release configurations
         run: |
           bash scripts/build-core.sh --only core-gcc-release
           bash scripts/build-core.sh --only core-clang-release
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job checks
 
       - uses: actions/upload-artifact@v4
@@ -190,6 +208,7 @@ jobs:
           python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job wasm
 
       - name: Run the self-tests of this job
@@ -246,6 +265,7 @@ jobs:
         run: bash scripts/build-core.sh
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job determinism
 
       - uses: actions/upload-artifact@v4
@@ -326,6 +346,7 @@ jobs:
           path: out/artifacts
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job tools
 
       - uses: actions/upload-artifact@v4
@@ -359,6 +380,7 @@ jobs:
           bash scripts/check-tools.sh --print | grep -E '^(clang|cmake) ' | tee out/tools/tools.txt
 
       - name: Fuzz each target for 600 seconds (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job fuzz
 
       - uses: actions/upload-artifact@v4
@@ -655,29 +677,39 @@ jobs:
       OZEN_ARTIFACTS: ${{ github.workspace }}/out/artifacts
     steps:
       - uses: actions/checkout@v4
+      - name: Name the failed jobs that this job needs
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 -B scripts/check-needs.py
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           pattern: digest-*
           path: out/artifacts
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: xcframework
           path: out/artifacts/xcframework
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: swift-macos
           path: out/artifacts/swift-macos
       - uses: actions/download-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: android-libs
           path: out/artifacts/android-libs
 
       - name: Record the tool versions
+        if: ${{ !cancelled() }}
         run: |
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(python3) ' | tee out/tools/tools.txt
 
       - name: Run the goals of this job (ci/goals.txt)
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job platforms
 
       - uses: actions/upload-artifact@v4
