@@ -165,7 +165,7 @@ fast_case() {
   git -C "$work/clone" add "$stage"
   cases=$((cases + 1))
   head=$(git -C "$work/clone" rev-parse HEAD)
-  if msg=$(git -C "$work/clone" commit -q -m "$name" 2>&1 >/dev/null); then got=passed; else got=refused; fi
+  if msg=$(env -u GITHUB_ACTIONS git -C "$work/clone" commit -q -m "$name" 2>&1 >/dev/null); then got=passed; else got=refused; fi
   if [ "$got" != "$want" ] || { [ -n "$want_line" ] && ! grep -qxF -- "$want_line" <<< "$msg"; }; then
     echo "FAIL $name: the commit was $got (want $want)${want_line:+, want the line '$want_line'}: '$msg'" >&2
     failed=$((failed + 1))

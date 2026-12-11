@@ -1133,7 +1133,7 @@ pl_case() {
   cases=$((cases + 1))
   : > "$work_pl/log"
   set +e
-  got=$(PL_LOG="$work_pl/log" "$r/scripts/goals.sh" --root "$r" --push-local 2>&1)
+  got=$(env -u GITHUB_ACTIONS PL_LOG="$work_pl/log" "$r/scripts/goals.sh" --root "$r" --push-local 2>&1)
   st=$?
   set -e
   for l in "$@"; do
@@ -1237,7 +1237,7 @@ py_stubs() { mkdir -p "$1/py"; for m in yaml jsonschema openpyxl; do : > "$1/py/
 r=$(new_repo); tools_bin "$r" gcc clang cmake node
 fake "$r" scripts/check-tools.sh 'echo "mismatch: gcc 16.2.1 (want 13.3.0)" >&2; echo "tools: 8 checked, 1 mismatched"; exit 1'
 cases=$((cases + 1))
-got=$(PATH="$r/bin:$PATH" "$goals" --root "$r" --local --skip-missing G-REPO-TOOLS 2>&1 | tail -n 1 || true)
+got=$(env -u GITHUB_ACTIONS PATH="$r/bin:$PATH" "$goals" --root "$r" --local --skip-missing G-REPO-TOOLS 2>&1 | tail -n 1 || true)
 if [ "$got" != "goal G-REPO-TOOLS: skipped (need the pinned toolchain of CI)" ]; then
   echo "FAIL tools-push-local: got '$got'" >&2
   failed=$((failed + 1))
