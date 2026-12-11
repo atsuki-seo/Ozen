@@ -312,6 +312,24 @@ want((d.get("concurrency") or {}).get("group") == "ci-${{ github.ref }}-${{ gith
 want((d.get("permissions") or {}).get("actions") == "read", "ci: actions: read")
 jobs = d.get("jobs") or {}
 want(any("digest-linux" in s for s in steps(jobs, "linux")), "linux: digest-linux")
+raw = lambda j: (jobs.get(j) or {}).get("steps") or []
+up = [st for st in raw("linux") if (st.get("with") or {}).get("name") == "digest-linux"]
+want(len(up) == 1 and "!cancelled()" in str(up[0].get("if", "")) and "hashFiles('out/digest/digest.txt')" in str(up[0].get("if", "")),
+     "linux: the digest is uploaded whenever its file exists")
+inp = (((on.get("workflow_dispatch") or {}).get("inputs") or {}).get("fail_job")) or {}
+want(inp.get("options") == ["none", "linux", "checks-build"] and inp.get("default") == "none", "ci: input fail_job")
+want("fail_job=" in str(d.get("run-name", "")), "ci: run-name names fail_job")
+for j in jobs:
+    for st in raw(j):
+        cond = str(st.get("if", ""))
+        if "inputs.fail_job" in cond:
+            want("github.event_name == 'workflow_dispatch'" in cond, "%s: a step of fail_job runs on workflow_dispatch only" % j)
+lx = raw("linux")
+want(len(lx) > 1 and "inputs.fail_job == 'linux'" in str(lx[1].get("if", "")), "linux: the step of fail_job=linux follows the checkout")
+ck = raw("checks")
+fail_at = [i for i, st in enumerate(ck) if "inputs.fail_job == 'checks-build'" in str(st.get("if", ""))]
+build_at = [i for i, st in enumerate(ck) if "build-core.sh" in str(st.get("run", ""))]
+want(len(fail_at) == 1 and build_at and fail_at[0] < build_at[0], "checks: the step of fail_job=checks-build comes before the build")
 chk = "".join(steps(jobs, "checks"))
 want(all(w in chk for w in ("fetch-depth: 0", "core-gcc-release", "core-clang-release", "goals.sh --job checks")), "checks: history, builds and goals")
 want((jobs.get("fuzz") or {}).get("timeout-minutes") == 90, "fuzz: timeout-minutes 90")
