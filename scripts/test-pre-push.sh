@@ -20,12 +20,30 @@ clone=$work/clone
 cases=0
 failed=0
 
+mkdir -p "$work/bin" "$work/gh"
+cat > "$work/bin/gh" <<'SH'
+#!/bin/sh
+echo "$*" >> "$FAKE_GH/calls"
+case "$1 $2" in
+  "run list") cat "$FAKE_GH/runs.json" ;;
+  "run view") printf '{"jobs": [{"name": "linux", "conclusion": "failure"}]}\n' ;;
+  *) exit 2 ;;
+esac
+SH
+chmod +x "$work/bin/gh"
+export PATH="$work/bin:$PATH" FAKE_GH="$work/gh"
+unset OZEN_CI_UNKNOWN_OK
+green='[{"databaseId": 1, "headSha": "a", "status": "completed", "conclusion": "success", "event": "push", "displayTitle": "x"}]'
+red='[{"databaseId": 900, "headSha": "b", "status": "completed", "conclusion": "failure", "event": "push", "displayTitle": "x"}]'
+printf '%s\n' "$green" > "$work/gh/runs.json"
+
 git init -q --bare "$work/remote.git"
 git init -q -b main "$clone"
 mkdir -p "$clone/scripts" "$clone/.githooks"
 cp "$here/goals.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$here/check-push-range.sh" \
   "$here/base-tools.txt" "$clone/scripts/"
 cp -p "$top/.githooks/pre-push" "$clone/.githooks/pre-push"
+cp "$here/check-ci-green.sh" "$clone/scripts/" 2>/dev/null || true
 printf 'notes\n' > "$clone/notes.txt"
 g() { git -C "$clone" "$@"; }
 g config core.hooksPath .githooks
@@ -184,6 +202,27 @@ if [ "$(grep -c . "$work/calls")" -ne 1 ]; then
 fi
 
 hook_case empty-input 1 '^pre-push: no refs on input$' < /dev/null
+
+# red main (S1939) and no real gh (S1972)
+printf '%s\n' "$red" > "$work/gh/runs.json"
+put notes.txt "after red"
+push_case red-main-stops refuse main
+put notes.txt "the fix" -c trailer.ifexists=add
+g commit -q --amend -m "Fix the red run" -m "CI-Fix: 900"
+push_case red-main-fix-passes pass main
+g checkout -q -b topic2
+put notes.txt "on a topic"
+push_case other-branch-not-checked pass topic2
+g checkout -q main
+g branch -q -D topic2
+g tag v2 origin/main
+push_case tag-not-checked pass refs/tags/v2
+printf '%s\n' "$green" > "$work/gh/runs.json"
+cases=$((cases + 1))
+if [ "$(command -v gh)" != "$work/bin/gh" ] || ! grep -q '^run list ' "$work/gh/calls" 2>/dev/null; then
+  echo "FAIL no-real-gh: gh is $(command -v gh), calls: $(cat "$work/gh/calls" 2>/dev/null | head -n 1)" >&2
+  failed=$((failed + 1))
+fi
 
 echo "pre-push: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
