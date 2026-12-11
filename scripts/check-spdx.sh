@@ -27,6 +27,7 @@ docs_id='CC-BY-4.0'
 
 expected_id() {
   local path=$1 base
+  want=""
   base=${path##*/}
   # Vendored third-party files keep their upstream license headers, so they are exempt.
   case "$path" in
@@ -35,23 +36,23 @@ expected_id() {
   case "$path" in
     tools/*|scripts/*|.github/*|core/*|cli/*|tests/*|bindings/*|renderers/*)
       case "$base" in
-        CMakeLists.txt|*.c|*.h|*.def|*.py|*.sh|*.mjs|*.js|*.cmake|*.yml|*.ebnf|*.swift|*.java|*.html) echo "$code_id" ;;
+        CMakeLists.txt|*.c|*.h|*.def|*.py|*.sh|*.mjs|*.js|*.cmake|*.yml|*.ebnf|*.swift|*.java|*.html) want=$code_id ;;
       esac ;;
     spec/vocab/*|spec/schema/*|spec/coverage/*|spec/fixtures/*)
-      echo "$code_id" ;;
+      want=$code_id ;;
     spec/samples/*)
-      echo "$docs_id" ;;
+      want=$docs_id ;;
     estimates/*)
       case "$base" in
-        *.ozen) echo "$code_id" ;;
+        *.ozen) want=$code_id ;;
       esac ;;
     samples/*)
       case "$base" in
-        *.ozen|*.yaml) echo "$docs_id" ;;
+        *.ozen|*.yaml) want=$docs_id ;;
       esac ;;
     phrases/*)
       case "$base" in
-        *.ftl) echo "$docs_id" ;;
+        *.ftl) want=$docs_id ;;
       esac ;;
   esac
 }
@@ -60,14 +61,21 @@ checked=0
 missing=0
 wrong=0
 while IFS= read -r -d '' path; do
-  want=$(expected_id "$path")
+  expected_id "$path"
   [ -n "$want" ] || continue
   if [ "$list_only" -eq 1 ]; then
     printf '%s\n' "$path"
     continue
   fi
   checked=$((checked + 1))
-  found=$(head -n 5 -- "$path" | grep -oE 'SPDX-License-Identifier: [A-Za-z0-9.+ -]+[A-Za-z0-9.+]' | head -n 1 || true)
+  found=""
+  mapfile -n 5 -t first < "$path" 2>/dev/null || first=()
+  for line in "${first[@]}"; do
+    if [[ $line =~ SPDX-License-Identifier:\ [A-Za-z0-9.+\ -]+[A-Za-z0-9.+] ]]; then
+      found=${BASH_REMATCH[0]}
+      break
+    fi
+  done
   if [ -z "$found" ]; then
     echo "missing: $path" >&2
     missing=$((missing + 1))
