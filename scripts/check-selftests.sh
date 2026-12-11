@@ -4,18 +4,21 @@
 set -uo pipefail
 
 usage() {
-  echo "usage: $0 [--root DIR] [--no-run] [--job JOB]" >&2
+  echo "usage: $0 [--root DIR] [--no-run] [--job JOB] [--fast CHECKER...]" >&2
   exit 2
 }
 
 root=""
 run=1
 job=""
+fast=0
+declare -A staged=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) [ $# -ge 2 ] || usage; root="$2"; shift 2 ;;
     --no-run) run=0; shift ;;
     --job) [ $# -ge 2 ] || usage; job="$2"; shift 2 ;;
+    --fast) fast=1; shift; while [ $# -gt 0 ]; do staged[$1]=1; shift; done ;;
     *) usage ;;
   esac
 done
@@ -28,7 +31,7 @@ list=scripts/selftests.txt
 exceptions=scripts/selftest-exceptions.txt
 dirs="scripts tools bindings renderers/tools tests/samples tests/props .githooks"
 
-declare -A test_of=() job_of=() tools_of=() known_jobs=() mode_of=() cover_exc=() empty_exc=()
+declare -A test_of=() job_of=() tools_of=() fast_of=() known_jobs=() mode_of=() cover_exc=() empty_exc=()
 if [ -f "$list" ]; then
   while read -r script cmd; do
     case "$script" in ''|'#'*) continue ;; esac
@@ -37,6 +40,9 @@ if [ -f "$list" ]; then
     esac
     case "$cmd" in
       @*) job_of[$script]=${cmd%% *}; job_of[$script]=${job_of[$script]#@}; cmd=${cmd#* } ;;
+    esac
+    case "$cmd" in
+      'fast '*) fast_of[$script]=1; cmd=${cmd#fast } ;;
     esac
     test_of[$script]=$cmd
   done < "$list"
@@ -63,7 +69,7 @@ while read -r mode _ _ path; do
 done < <(git ls-files -s)
 
 failed=0
-if [ -z "$job" ] && [ -f "$exceptions" ]; then
+if [ -z "$job" ] && [ "$fast" -eq 0 ] && [ -f "$exceptions" ]; then
   n=0
   while read -r kind path reason _; do
     n=$((n + 1))
@@ -93,12 +99,15 @@ runnable() {
 }
 
 declare -A all=()
-if [ -z "$job" ]; then
+if [ -z "$job" ] && [ "$fast" -eq 0 ]; then
   while IFS= read -r f; do
     runnable "$f" && [ -z "${cover_exc[$f]:-}" ] && all[$f]=1
   done < <(git ls-files -- $dirs)
 fi
-for f in "${!test_of[@]}"; do all[$f]=1; done
+for f in "${!test_of[@]}"; do
+  [ "$fast" -eq 0 ] || { [ -n "${fast_of[$f]:-}" ] && [ -n "${staged[$f]:-}" ]; } || continue
+  all[$f]=1
+done
 
 test_files() {
   local t p
@@ -117,7 +126,7 @@ test_files() {
 }
 
 no_empty=0
-if [ -z "$job" ]; then
+if [ -z "$job" ] && [ "$fast" -eq 0 ]; then
   declare -A seen=()
   for f in $(printf '%s\n' "${!test_of[@]}" | sort); do
     for t in $(test_files "${test_of[$f]}"); do
@@ -187,7 +196,7 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
     skipped=$((skipped + 1))
     continue
   fi
-  if ! out=$(bash -c "$cmd" 2>&1); then
+  if ! out=$(env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE bash -c "$cmd" 2>&1); then
     echo "failed: $f -> $cmd" >&2
     tail -n 5 <<< "$out" >&2
     failed=$((failed + 1))
@@ -195,5 +204,5 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
 done
 
 echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed, $skipped skipped"
-[ "$scripts" -ge 1 ] && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ] &&
+{ [ "$scripts" -ge 1 ] || [ "$fast" -eq 1 ]; } && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ] &&
   { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ]; }

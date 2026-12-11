@@ -225,7 +225,6 @@ def sources_from(repo, roots):
 
 
 def selftest_lines(repo):
-    """Each line of scripts/selftests.txt as (checker, tools of its !TOOL field, job of its @JOB field, command)."""
     out = []
     for _, s in data_lines(repo, "scripts/selftests.txt"):
         parts = s.split()
@@ -236,6 +235,8 @@ def selftest_lines(repo):
         if rest and rest[0].startswith("!"):
             tools = set(rest.pop(0)[1:].split(","))
         job = rest.pop(0)[1:] if rest and rest[0].startswith("@") else None
+        if rest and rest[0] == "fast":
+            rest.pop(0)
         out.append((checker, tools, job, " ".join(rest)))
     return out
 

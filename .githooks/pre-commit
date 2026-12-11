@@ -14,7 +14,15 @@ git checkout-index -a --prefix="$work/tree/" || exit 1
 git update-index -q --refresh >/dev/null
 if out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1); then
   grep -E '^goal .*: skipped ' <<< "$out" >&2
-  exit 0
+  [ -x "$work/tree/scripts/check-selftests.sh" ] || exit 0
+  mapfile -t staged < <(git diff --cached --name-only HEAD 2>/dev/null || git ls-files)
+  [ "${#staged[@]}" -eq 0 ] && exit 0
+  if out=$("$work/tree/scripts/check-selftests.sh" --root "$work/tree" --fast "${staged[@]}" 2>&1); then
+    exit 0
+  fi
+  grep -vE '^selftests: ' <<< "$out" >&2
+  echo "pre-commit: fast self-tests of the staged checkers failed" >&2
+  exit 1
 fi
 grep -E '^(== |FAIL|goal .*: FAIL|unknown goal|      \| )' <<< "$out" >&2
 echo "pre-commit: lint goals failed; run scripts/goals.sh --lint for the whole output" >&2
