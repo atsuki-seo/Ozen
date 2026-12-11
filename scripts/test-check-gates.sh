@@ -1037,6 +1037,10 @@ printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh @fuzz scripts/test-tw
 printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"; printf '#!/bin/sh\ncmake --version\n' > "$r/scripts/test-three.sh"
 expect need-selftest-tool-other "$r" need 1 '^G-REPO-SELFTESTS: uses cmake without need \(scripts/test-three.sh\)$'
 r=$(new_repo)
+printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh @fuzz scripts/test-two.sh\nscripts/three.sh !node fast scripts/test-three.sh\n' > "$r/scripts/selftests.txt"
+printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"; printf '#!/bin/sh\nnode x.mjs\n' > "$r/scripts/test-three.sh"
+expect need-selftest-fast-field "$r" need 0 '^need: [0-9]+ goals, 0 findings$'
+r=$(new_repo)
 printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh !node @fuzz scripts/test-two.sh\nscripts/three.sh !node @linux scripts/test-two.sh\n' > "$r/scripts/selftests.txt"
 printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"
 expect workflows-tool-and-job "$r" workflows 1 '^linux: 0 steps run scripts/check-selftests.sh --job linux, want 1$'

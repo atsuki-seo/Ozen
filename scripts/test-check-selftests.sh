@@ -204,6 +204,10 @@ r=$(tool_repo '!faketool-broken')
 PATH="$bin:$PATH" expect tool-broken "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
 r=$(tool_repo '!faketool-broken')
 PATH="$bin:$PATH" GITHUB_ACTIONS=true expect tool-broken-ci "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 1
+r=$(tool_repo 'fast'); script "$r" scripts/test-check-a.sh 0
+expect fast-field "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 0
+r=$(tool_repo '!nosuchtool-x fast')
+expect fast-after-tool "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
 rm -rf "$bin"
 
 echo "test-check-selftests: $cases cases, $failed failed"

@@ -149,5 +149,34 @@ if ! grep -qxF '      | x.c:3: error: the detail' <<< "$msg"; then
   failed=$((failed + 1))
 fi
 
+# fast self-tests of the staged checkers (S1980)
+cp "$here/goals.sh" "$work/clone/scripts/goals.sh"
+printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n' > "$work/clone/scripts/lint.txt"
+printf '#!/bin/sh\necho x\n' > "$work/clone/scripts/check-x.sh"
+fast_case() {
+  local name=$1 line=$2 test_status=$3 stage=$4 want=$5 want_line=${6:-} msg got head
+  printf '%s\n' "$line" > "$work/clone/scripts/selftests.txt"
+  printf '#!/bin/sh\necho "FAIL one-case: got x" >&2\necho "x: 1 cases, %s failed"\nexit %s\n' "$test_status" "$test_status" \
+    > "$work/clone/scripts/test-check-x.sh"
+  chmod +x "$work/clone/scripts/check-x.sh" "$work/clone/scripts/test-check-x.sh"
+  git -C "$work/clone" add scripts/goals.sh scripts/lint.txt scripts/selftests.txt scripts/test-check-x.sh
+  git -C "$work/clone" -c core.hooksPath=/dev/null commit -q -m "setup $name" >/dev/null 2>&1 || true
+  echo "$name" >> "$work/clone/$stage"
+  git -C "$work/clone" add "$stage"
+  cases=$((cases + 1))
+  head=$(git -C "$work/clone" rev-parse HEAD)
+  if msg=$(git -C "$work/clone" commit -q -m "$name" 2>&1 >/dev/null); then got=passed; else got=refused; fi
+  if [ "$got" != "$want" ] || { [ -n "$want_line" ] && ! grep -qxF -- "$want_line" <<< "$msg"; }; then
+    echo "FAIL $name: the commit was $got (want $want)${want_line:+, want the line '$want_line'}: '$msg'" >&2
+    failed=$((failed + 1))
+  fi
+  [ "$got" = refused ] && git -C "$work/clone" reset -q || git -C "$work/clone" reset -q --soft "$head"
+}
+fast_case fast-selftest-fails 'scripts/check-x.sh fast scripts/test-check-x.sh' 1 scripts/check-x.sh refused 'FAIL one-case: got x'
+fast_case fast-selftest-passes 'scripts/check-x.sh fast scripts/test-check-x.sh' 0 scripts/check-x.sh passed
+fast_case fast-selftest-not-staged 'scripts/check-x.sh fast scripts/test-check-x.sh' 1 y.txt passed
+fast_case fast-selftest-slow-line 'scripts/check-x.sh scripts/test-check-x.sh' 1 scripts/check-x.sh passed
+fast_case fast-selftest-goals 'scripts/goals.sh fast scripts/test-check-x.sh' 1 scripts/goals.sh refused 'FAIL one-case: got x'
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
