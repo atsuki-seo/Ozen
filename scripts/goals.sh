@@ -4,7 +4,7 @@
 set -uo pipefail
 
 usage() {
-  echo "usage: $0 [--root DIR] [--summary] [--local] --list | --lint | --job JOB | GOAL-ID..." >&2
+  echo "usage: $0 [--root DIR] [--summary] [--local] --list | --lint | --job JOB | --push-local [-j N] | GOAL-ID..." >&2
   exit 2
 }
 
@@ -15,6 +15,9 @@ summary=0
 local_run=${OZEN_GOALS_LOCAL:-0}
 job=""
 lint=0
+push_local=0
+push_jobs=8
+skip_all=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) [ $# -ge 2 ] || usage; root="$2"; shift 2 ;;
@@ -23,6 +26,9 @@ while [ $# -gt 0 ]; do
     --local) local_run=1; shift ;;
     --job) [ $# -ge 2 ] || usage; job="$2"; shift 2 ;;
     --lint) lint=1; shift ;;
+    --push-local) push_local=1; shift ;;
+    -j) [ $# -ge 2 ] && [ "$2" -ge 1 ] 2>/dev/null || usage; push_jobs=$2; shift 2 ;;
+    --skip-missing) skip_all=1; shift ;;
     -*) usage ;;
     *) ids+=("$1"); shift ;;
   esac
@@ -639,6 +645,7 @@ goal_G_API_ESTIMATES_LAYER() {
 
 goal_G_REPO_TOOLS() {
   need gcc clang cmake node || return
+  [ "$skip_missing" -eq 0 ] || { missing "the pinned toolchain of CI"; return; }
   local n
   want_last "tools" '^tools: [1-9][0-9]* checked, 0 mismatched$' '^(mismatch|no such file): ' -- scripts/check-tools.sh
   n=$(awk '$0 !~ /^[[:space:]]*(#|$)/ && ($3 == "" || $3 == "linux")' toolchain.txt | wc -l)
@@ -1204,6 +1211,7 @@ ci_goal_result() {
 
 need_artifacts() {
   [ -n "${OZEN_ARTIFACTS:-}" ] && return
+  [ "$skip_missing" -eq 0 ] || { missing "the artifacts of a CI run"; return 1; }
   fail "OZEN_ARTIFACTS is unset: $1 runs in the $2 job of ci.yml, on the artifacts of its run"
   return 1
 }
@@ -1616,6 +1624,76 @@ if [ "$list_only" -eq 1 ]; then
   all_ids
   exit 0
 fi
+
+push_local_run() {
+  local w t logs c cc g name st line n=0 p=0 f=0 notrun=() goals=() pids=() names=() i
+  mapfile -t goals < <(awk 'NR == FNR { if ($3 == "push") push[$1] = 1; next } $1 in push { print $2 }' ci/jobs.txt ci/goals.txt 2>/dev/null |
+    awk '!seen[$0]++')
+  if [ ${#goals[@]} -eq 0 ]; then echo "push-local: no push-class goal in ci/goals.txt"; return 1; fi
+  w=$(mktemp -d)
+  t=$w/tree
+  logs=$w/logs
+  mkdir -p "$logs"
+  git worktree add -q --detach "$t" HEAD || { echo "push-local: cannot add a worktree of HEAD"; rm -rf "$w"; return 1; }
+  trap "git worktree remove --force '$t' >/dev/null 2>&1; rm -rf '$w'" EXIT
+  report() {
+    name=$1 st=$2
+    case "$st" in
+      pass) n=$((n + 1)); p=$((p + 1)); echo "pass $name" ;;
+      skip:*) notrun+=("not run: $name (need ${st#skip:})") ;;
+      *) n=$((n + 1)); f=$((f + 1)); echo "FAIL $name"; grep -E '^(FAIL|      \| |need: )' "$3" | head -n 40 ;;
+    esac
+  }
+  for c in $CCFGS; do
+    cc=gcc
+    case "$c" in *clang*) cc=clang ;; esac
+    if ! has "$cc"; then notrun+=("not run: build $c (need $cc)"); continue; fi
+    if (cd "$t" && scripts/build-configs.sh "$t" "$c") > "$logs/build-$c.log" 2>&1; then
+      echo "built $c"
+    else
+      n=$((n + 1)); f=$((f + 1)); echo "FAIL build $c"; tail -n 20 "$logs/build-$c.log" | sed 's/^/      | /'
+    fi
+  done
+  goal_status() {
+    line=$(grep -E "^goal $1: " "$2" | tail -n 1)
+    case "$line" in
+      "goal $1: pass "*) echo pass ;;
+      "goal $1: skipped (need "*) line=${line#*need }; echo "skip:${line%)}" ;;
+      *) echo fail ;;
+    esac
+  }
+  run_one() {
+    (cd "$t" && OZEN_GOALS_LOCAL=1 scripts/goals.sh --root "$t" --local --skip-missing "$1") > "$logs/$1.log" 2>&1
+  }
+  if printf '%s\n' "${goals[@]}" | grep -qx G-CORE-BUILD; then
+    run_one G-CORE-BUILD
+    report G-CORE-BUILD "$(goal_status G-CORE-BUILD "$logs/G-CORE-BUILD.log")" "$logs/G-CORE-BUILD.log"
+  fi
+  for g in "${goals[@]}"; do
+    [ "$g" = G-CORE-BUILD ] && continue
+    run_one "$g" &
+    pids+=($!); names+=("$g")
+    if [ ${#pids[@]} -ge "$push_jobs" ]; then wait "${pids[0]}"; pids=("${pids[@]:1}"); fi
+  done
+  for i in "${pids[@]}"; do wait "$i"; done
+  for g in "${names[@]}"; do
+    report "$g" "$(goal_status "$g" "$logs/$g.log")" "$logs/$g.log"
+  done
+  for c in gate wasm; do
+    if (cd "$t" && scripts/check-selftests.sh --job "$c") > "$logs/selftests-$c.log" 2>&1; then st=pass; else st=fail; fi
+    report "self-tests of $c" "$st" "$logs/selftests-$c.log"
+    [ "$st" = pass ] || grep -E '^(failed|skip|FAIL)' "$logs/selftests-$c.log" | head -n 20 | sed 's/^/      | /'
+  done
+  if (cd "$t" && OZEN_PUSH_RANGE=origin/main..HEAD scripts/goals.sh --root "$t" --lint) > "$logs/lint.log" 2>&1; then st=pass; else st=fail; fi
+  report lint "$st" "$logs/lint.log"
+  echo "push-local: $n goals, $p passed, $f failed, ${#notrun[@]} not run"
+  [ ${#notrun[@]} -eq 0 ] || printf '%s\n' "${notrun[@]}"
+  [ "$f" -eq 0 ] && [ "$n" -ge 1 ]
+}
+if [ "$push_local" -eq 1 ]; then
+  push_local_run
+  exit $?
+fi
 results=""
 if [ -n "$job" ]; then
   awk -v j="$job" '$1 == j { f = 1 } END { exit !f }' ci/jobs.txt 2>/dev/null || { echo "unknown CI job: $job" >&2; exit 2; }
@@ -1664,7 +1742,7 @@ for id in "${ids[@]}"; do
   checks=0
   fails=0
   skipped=""
-  skip_missing=0
+  skip_missing=$skip_all
   # CI runs the tier-2 goals in their jobs of ci/goals.txt, with the pinned toolchain.
   if [ -n "${tier2[$id]:-}" ]; then
     if [ "${GITHUB_ACTIONS:-}" = true ]; then left=$((left + 1)); continue; fi
