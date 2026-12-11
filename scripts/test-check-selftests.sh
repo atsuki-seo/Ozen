@@ -190,6 +190,11 @@ PATH="$bin:$PATH" expect tool-list-one-missing "$r" "selftests: 1 scripts, 0 wit
 r=$(tool_repo '!ozen-release')
 mkdir -p "$r/build/core-gcc-release"; printf '#!/bin/sh\n' > "$r/build/core-gcc-release/ozen"; chmod +x "$r/build/core-gcc-release/ozen"
 expect ozen-release-file "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
+r=$(tool_repo '!ozen-wasm')
+mkdir -p "$r/build/core-wasm"; printf '//\n' > "$r/build/core-wasm/ozen_bridge.js"
+expect ozen-wasm-file "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 1 failed, 0 skipped" 1
+r=$(tool_repo '!ozen-wasm')
+expect ozen-wasm-missing "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
 r=$(tool_repo '!ozen-release')
 expect ozen-release-missing "$r" "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped" 0
 r=$(ci_repo)
