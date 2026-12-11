@@ -261,6 +261,7 @@ SWALLOW = re.compile(r"\|\|\s*(?:true|:|exit\s+0|echo)(?![\w-])"
 CONTINUE = re.compile(r"^(?:    |        |      - )continue-on-error:\s*(.*?)\s*$")
 SHELL_DEFAULT = re.compile(r"^defaults:\n(?:  .*\n)*?  run:\n(?:    .*\n)*?    shell:\s*bash\s*$", re.M)
 CALL_IF = ("${{ !cancelled() }}", "${{ always() }}")
+AFTER_FAILURE = re.compile(r"^(?:\$\{\{\s*)?(?:always\(\)|!cancelled\(\))(?:\s*&&.*?)?(?:\s*\}\})?$")
 CALL_HOLDS = re.compile(r"(?:^|[;&|(\s])(?:exit|trap|return)(?:\s|;|$)|^(?:if|while|until|for|case|select|then|do|else|elif)\b"
                         r"|(?:\|\||&&|\||\\)\s*$")
 SHELL_KEY = re.compile(r"^\s+shell:\s*(.*?)\s*$")
@@ -288,6 +289,11 @@ def step_lines(step):
     lines = step.split("\n")
     lines[0] = "        " + lines[0][8:]
     return lines
+
+
+def step_name(step):
+    m = re.match(r"^      - (?:name|uses):\s*(.*?)\s*$", step.split("\n")[0])
+    return m.group(1) if m else "?"
 
 
 def step_if(step):
@@ -557,7 +563,7 @@ def cmd_lists(repo):
             if cond is not None and cond != "${{ !cancelled() }}":
                 findings.append("%s: class push, but the job has if: %s" % (job, cond))
         elif cls == "schedule":
-            if cond != SCHEDULE_IF:
+            if cond != SCHEDULE_IF and not (job == "platforms" and cond == "${{ !cancelled() && (%s) }}" % SCHEDULE_IF):
                 findings.append("%s: class schedule, but the job has if: %s" % (job, cond))
         elif cls == "tag":
             if not w.only_v_tags():
@@ -1579,6 +1585,31 @@ def cmd_workflows(repo):
         parts = s.split()
         if len(parts) == 3:
             jobs_wf[parts[0]] = parts[1]
+    goal_jobs = {s.split()[0] for _, s in data_lines(repo, "ci/goals.txt") if len(s.split()) == 2}
+    for wf, w in flows.items():
+        for job in w.jobs:
+            steps = w.steps(job)
+            if job == "platforms":
+                if len(steps) < 2 or "scripts/check-needs.py" not in steps[1]:
+                    findings.append("platforms: the first step after the checkout does not run scripts/check-needs.py")
+                else:
+                    for i in range(2, len(steps)):
+                        cond = step_if(steps[i])
+                        if cond is None or not AFTER_FAILURE.match(cond):
+                            findings.append("platforms: step %d (%s) after the check of needs has no if: %s or %s"
+                                            % (i + 1, step_name(steps[i]), CALL_IF[0], CALL_IF[1]))
+            if job not in goal_jobs:
+                continue
+            at = [i for i, st in enumerate(steps) if re.search(r"scripts/goals\.sh --job %s(?![\w-])" % re.escape(job), st)]
+            if not at:
+                continue
+            if step_if(steps[at[0]]) not in CALL_IF:
+                findings.append("%s: the goals step has no if: %s or %s" % (job, CALL_IF[0], CALL_IF[1]))
+            for i in range(at[0] + 1, len(steps)):
+                cond = step_if(steps[i])
+                if cond is None or not AFTER_FAILURE.match(cond):
+                    findings.append("%s: step %d (%s) after the goals step has no if: %s or %s"
+                                    % (job, i + 1, step_name(steps[i]), CALL_IF[0], CALL_IF[1]))
     for _, _, job, _ in selftest_lines(repo):
         if job is not None:
             wf = jobs_wf.get(job, "ci.yml")
