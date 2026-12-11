@@ -71,3 +71,4 @@ scripts/check-estimates-separate.py fast scripts/test-check-estimates-separate.s
 scripts/check-layers.py fast scripts/test-check-layers.sh
 scripts/check-tables.py fast scripts/test-check-tables.sh
 scripts/build-configs.sh !gcc,clang,nm fast scripts/test-build-configs.sh
+scripts/run-unit.sh fast scripts/test-run-unit.sh
