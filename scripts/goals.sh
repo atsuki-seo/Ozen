@@ -1641,7 +1641,7 @@ push_local_run() {
     case "$st" in
       pass) n=$((n + 1)); p=$((p + 1)); echo "pass $name" ;;
       skip:*) notrun+=("not run: $name (need ${st#skip:})") ;;
-      *) n=$((n + 1)); f=$((f + 1)); echo "FAIL $name"; grep -E '^(FAIL|      \| |need: )' "$3" | head -n 40 ;;
+      *) n=$((n + 1)); f=$((f + 1)); echo "FAIL $name"; grep -E '^(FAIL|      \| |need: |failed: |skip: )' "$3" | head -n 40 ;;
     esac
   }
   for c in $CCFGS; do
@@ -1680,9 +1680,8 @@ push_local_run() {
     report "$g" "$(goal_status "$g" "$logs/$g.log")" "$logs/$g.log"
   done
   for c in gate wasm; do
-    if (cd "$t" && scripts/check-selftests.sh --job "$c") > "$logs/selftests-$c.log" 2>&1; then st=pass; else st=fail; fi
+    if (cd "$t" && OZEN_GOALS_LOCAL=1 scripts/check-selftests.sh --job "$c") > "$logs/selftests-$c.log" 2>&1; then st=pass; else st=fail; fi
     report "self-tests of $c" "$st" "$logs/selftests-$c.log"
-    [ "$st" = pass ] || grep -E '^(failed|skip|FAIL)' "$logs/selftests-$c.log" | head -n 20 | sed 's/^/      | /'
   done
   if (cd "$t" && OZEN_PUSH_RANGE=origin/main..HEAD scripts/goals.sh --root "$t" --lint) > "$logs/lint.log" 2>&1; then st=pass; else st=fail; fi
   report lint "$st" "$logs/lint.log"
