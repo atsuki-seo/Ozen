@@ -1035,6 +1035,75 @@ lines_case() {
   fi
   rm -rf "$r"
 }
+# --push-local (S1932, S1933)
+pl_repo() {
+  local r
+  r=$(new_repo)
+  copy_goals "$r" "$1"
+  mkdir -p "$r/ci"
+  printf 'x ci.yml push\ny ci.yml schedule\ngate ci.yml push\nwasm ci.yml push\n' > "$r/ci/jobs.txt"
+  printf '%s\n' "$2" > "$r/ci/goals.txt"
+  printf '%s\n' "${3:-G-X-ONE}" > "$r/scripts/lint.txt"
+  printf '#!/bin/sh\nmkdir -p "$1/build/$2"\necho "build-configs: $2"\n' > "$r/scripts/build-configs.sh"
+  printf '#!/bin/sh\necho "$@" >> "$PL_LOG"\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped"\n' \
+    > "$r/scripts/check-selftests.sh"
+  chmod +x "$r/scripts/build-configs.sh" "$r/scripts/check-selftests.sh"
+  git -C "$r" add -A
+  git -C "$r" -c user.name=t -c user.email=t@example.invalid -c core.hooksPath=/dev/null commit -q -m fixture
+  printf '%s\n' "$r"
+}
+pl_case() {
+  local name=$1 r=$2 want_status=$3 l bad="" got st
+  shift 3
+  cases=$((cases + 1))
+  : > "$work_pl/log"
+  set +e
+  got=$(PL_LOG="$work_pl/log" "$r/scripts/goals.sh" --root "$r" --push-local 2>&1)
+  st=$?
+  set -e
+  for l in "$@"; do
+    case "$l" in
+      !*) grep -qxF -- "${l#!}" <<< "$got" && bad="$bad has '${l#!}';" ;;
+      @*) grep -qxF -- "${l#@}" "$work_pl/log" || bad="$bad no log line '${l#@}';" ;;
+      *) grep -qxF -- "$l" <<< "$got" || bad="$bad no line '$l';" ;;
+    esac
+  done
+  [ "$st" -eq "$want_status" ] || bad="$bad status $st, want $want_status;"
+  [ "$(git -C "$r" worktree list | wc -l)" -eq 1 ] || bad="$bad a worktree is left;"
+  if [ -n "$bad" ]; then
+    echo "FAIL $name:$bad got '$(tr '\n' ';' <<< "$got")'" >&2
+    failed=$((failed + 1))
+  fi
+  rm -rf "$r"
+}
+work_pl=$(mktemp -d)
+ONE='goal_G_X_ONE() { want_eq "marker" "" "$(cat marker 2>/dev/null)"; }'
+TWO='goal_G_X_TWO() { need nosuchtool-x || return; pass two; }'
+BAD='goal_G_X_BAD() { fail "bad: wrong"; }'
+SCHED='goal_G_X_SCHED() { fail "sched ran"; }'
+RANGE='goal_G_X_RANGE() { want_eq "range" "origin/main..HEAD" "${OZEN_PUSH_RANGE:-}"; }'
+r=$(pl_repo "$ONE
+$SCHED" 'x G-X-ONE
+y G-X-SCHED')
+echo stale > "$r/marker"
+pl_case push-local-worktree "$r" 0 'push-local: 4 goals, 4 passed, 0 failed, 0 not run' '!FAIL G-X-SCHED'
+r=$(pl_repo "$ONE
+$TWO" 'x G-X-ONE
+x G-X-TWO')
+pl_case push-local-not-run "$r" 0 'push-local: 4 goals, 4 passed, 0 failed, 1 not run' 'not run: G-X-TWO (need nosuchtool-x)'
+r=$(pl_repo "$ONE
+$BAD" 'x G-X-ONE
+x G-X-BAD')
+pl_case push-local-failure "$r" 1 'push-local: 5 goals, 4 passed, 1 failed, 0 not run' 'FAIL G-X-BAD' 'FAIL  bad: wrong'
+r=$(pl_repo "$ONE" 'y G-X-ONE')
+pl_case push-local-no-goals "$r" 1 'push-local: no push-class goal in ci/goals.txt'
+r=$(pl_repo "$ONE" 'x G-X-ONE')
+pl_case push-local-gate-selftests "$r" 0 'pass self-tests of gate' 'pass self-tests of wasm' '@--job gate' '@--job wasm'
+r=$(pl_repo "$ONE
+$RANGE" 'x G-X-ONE' 'G-X-RANGE')
+pl_case push-local-lint-range "$r" 0 'pass lint' 'push-local: 4 goals, 4 passed, 0 failed, 0 not run'
+rm -rf "$work_pl"
+
 lines_case want-last-pass "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- bash -c 'echo a; echo \"sum: 3 ok\" >&2'" 0 0 \
   'ok    sum: sum: 3 ok' 'goal G-X-LAST: pass (1 checks)'
 lines_case want-last-pick "want_last \"sum\" '^sum: [1-9][0-9]* ok, 0 failed\$' '^FAIL ' -- printf 'ok a\nFAIL b: wrong\nok c\nsum: 3 ok, 1 failed\n'" 1 1 \
