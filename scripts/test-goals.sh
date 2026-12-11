@@ -1087,6 +1087,28 @@ r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.f
 expect workflows-fail-job-checks-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
 r=$(wf_repo); wf_edit "$r" "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
 expect workflows-concurrency "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+rel_edit() {
+  python3 - "$1/.github/workflows/release.yml" <<'PY'
+import os, sys
+p = sys.argv[1]
+lines = open(p).read().split("\n")
+start = [i for i, l in enumerate(lines) if "check-ci-green.sh --sha" in l]
+if start:
+    i = start[0] - 1
+    step = lines[i:i + 2]
+    del lines[i:i + 2]
+    where = os.environ["WHERE"]
+    if where != "missing":
+        key = {"after-release": "gh release create", "after-download": "merge-multiple: true"}[where]
+        at = [j for j, l in enumerate(lines) if key in l][0] + 1
+        lines[at:at] = step
+open(p, "w").write("\n".join(lines))
+PY
+}
+for w in after-release after-download missing; do
+  r=$(wf_repo); WHERE=$w rel_edit "$r"
+  expect "workflows-publish-order-$w" "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+done
 
 # --push-local (S1932, S1933)
 pl_repo() {

@@ -133,7 +133,24 @@ if [ "$ms" -gt 10000 ]; then
   failed=$((failed + 1))
 fi
 
-expect usage 2 "usage: $here/check-ci-green.sh --main --range RANGE..." "$here/check-ci-green.sh" --main
+expect usage 2 "usage: $here/check-ci-green.sh --main --range RANGE... | --sha SHA --ref REF --wait SECONDS" "$here/check-ci-green.sh" --main
+
+# --sha (S1947, S1971)
+srun() { printf '{"databaseId": %s, "headSha": "%s", "headBranch": "%s", "status": "%s", "conclusion": "%s", "event": "push", "displayTitle": "x"}' "$@"; }
+sha() { "$here/check-ci-green.sh" --sha "$1" --ref "$2" --wait "${3:-0}"; }
+runs "$(srun 501 abc main completed success)" "$(srun 500 def main completed failure)"
+expect sha-success 0 "ci.yml run 501 of abc on main succeeded" sha abc refs/heads/main
+expect sha-failure 1 "ci.yml run 500 of def on main ended with failure" sha def refs/heads/main
+runs "$(srun 502 abc main completed cancelled)"
+expect sha-cancelled 1 "ci.yml run 502 of abc on main ended with cancelled" sha abc refs/heads/main
+runs "$(srun 503 abc main in_progress '')"
+expect sha-timeout 1 "no finished ci.yml run of abc on main within 0 s" sha abc refs/heads/main 0
+runs "$(srun 504 abc main completed success)" "$(srun 505 abc v9.9.9 completed failure)" "$(srun 506 abc v9.9.9 completed success)"
+expect sha-tag-ref 1 "ci.yml run 505 of abc on v9.9.9 ended with failure" sha abc refs/tags/v9.9.9
+runs "$(srun 506 abc v9.9.9 completed success)"
+expect sha-tag-ref-success 0 "ci.yml run 506 of abc on v9.9.9 succeeded" sha abc refs/tags/v9.9.9
+runs "$(srun 504 abc main completed success)"
+expect sha-other-ref 1 "no finished ci.yml run of abc on v9.9.9 within 0 s" sha abc refs/tags/v9.9.9
 
 echo "test-check-ci-green: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

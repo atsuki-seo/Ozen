@@ -1112,6 +1112,21 @@ swap_line "$r/.github/workflows/agents.yml" '        run: bash scripts/goals.sh 
           path: out/goals'
 expect agents-job-step "$r" workflows 1 '^agents: the goals step has no if: '
 
+# gh in release.yml needs GH_TOKEN (S1970)
+r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
+      - name: Look at the release
+        run: gh release view v1
+EOF
+expect release-gh-no-token "$r" workflows 1 '^publish: runs gh without GH_TOKEN'
+r=$(new_repo); swap_line "$r/.github/workflows/release.yml" '    runs-on: ubuntu-24.04' '    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}'
+cat >> "$r/.github/workflows/release.yml" <<'EOF'
+      - name: Look at the release
+        run: gh release view v1
+EOF
+expect release-job-token "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"
 expect empty-input "$r" lists 1 '^lists: 0 goals, '
