@@ -38,6 +38,7 @@ Each plan names its goals in its §5; the commands in the §5 code blocks are au
 
 ## Publishing
 
-- The repository is public (`atsuki-seo/Ozen`). Never publish a personal email address: commits must use the GitHub noreply address `146819854+atsuki-seo@users.noreply.github.com` (set as this repository's `user.email`), and tracked files must not contain a personal address.
+- The repository is public (`atsuki-seo/Ozen`). Never publish a personal email address: commits use a GitHub noreply address, and every address in a commit, a tag or a tracked file matches a line of `scripts/email-allowed.txt`. The owner's clone is set up with `scripts/setup.sh --maintainer`, and its commits use the noreply address `146819854+atsuki-seo@users.noreply.github.com` (set as this repository's `user.email`).
 - Run `scripts/goals.sh G-REPO-NOREPLY` before every push. The pre-push hook in `.githooks/` runs it too; `scripts/setup.sh` turns the hook on.
 - The pre-commit hook runs the lint goals (`scripts/goals.sh --lint`). Fix what it reports; do not skip it with `--no-verify`.
+- The gates and the two tiers (contributor and maintainer) are described in `docs/gates.md`.

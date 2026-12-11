@@ -780,12 +780,12 @@ r=$(new_repo); separate "$r"; printf 'enum Hardness { soft, hard }\n' >> "$r/std
 env_expect separate-stdlib "$r" G-CORE-ESTIMATES-SEPARATE "goal G-CORE-ESTIMATES-SEPARATE: FAIL (1 of 2 checks)" 1 "" X=1
 
 structure() {
-  git -C "$here/.." archive HEAD -- README.md CONTRIBUTING.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
+  git -C "$here/.." archive HEAD -- README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
     scripts/build-core.sh reference site/index.html cli/README.md core/README.md stdlib/README.md estimates/README.md \
     renderers/README.md bindings/README.md spec/README.md site/README.md | tar -x -C "$1"
   mkdir -p "$1/ci"
   printf 'sweep ci.yml schedule\n' > "$1/ci/jobs.txt"
-  printf '%s\n' "$2" >> "$1/CONTRIBUTING.md"
+  printf '%s\n' "$2" >> "$1/docs/gates.md"
 }
 
 r=$(new_repo); structure "$r" '- `sweep` (schedule): a sweep of every goal'

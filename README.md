@@ -57,7 +57,7 @@ versions of the tools are listed in [toolchain.txt](toolchain.txt).
 - [bindings/README.md](bindings/README.md): Linux, WebAssembly, iOS, and Android
 - [spec/README.md](spec/README.md): the vocabulary table and its sources
 - [site/README.md](site/README.md): the introduction page
-- [CONTRIBUTING.md](CONTRIBUTING.md): builds, tests, goals, and CI
+- [CONTRIBUTING.md](CONTRIBUTING.md): a pull request: setup, builds, tests, and the guide to the gates
 - [Introduction page (Japanese)](https://atsuki-seo.github.io/Ozen/)
 
 ## License
