@@ -51,6 +51,7 @@ fi
 runs() {
   case "$1" in
     ozen-release) [ -f build/core-gcc-release/ozen ]; return ;;
+    ozen-wasm) [ -f build/core-wasm/ozen_bridge.js ]; return ;;
   esac
   command -v "$1" >/dev/null 2>&1 || return 1
   local flag

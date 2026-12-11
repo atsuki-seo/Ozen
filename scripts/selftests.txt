@@ -30,7 +30,7 @@ tools/vendorcheck.py fast scripts/test-vendorcheck.sh
 scripts/run-cli-tests.sh fast scripts/test-run-cli-tests.sh
 bindings/linux/swift-test.sh !swiftc,javac,java @gate scripts/test-bridge-tests.sh
 bindings/android/jvm-test.sh !swiftc,javac,java @gate scripts/test-bridge-tests.sh
-bindings/wasm/worker-test.sh !emcc,google-chrome @wasm scripts/test-worker-test.sh
+bindings/wasm/worker-test.sh !ozen-wasm,google-chrome @wasm scripts/test-worker-test.sh
 bindings/android/emulator-test.sh !javac,java @gate scripts/test-emulator-test.sh
 scripts/check-ci-tools.py fast scripts/test-check-ci-tools.sh
 tests/samples/check.py !ozen-release fast tests/samples/test-check.sh
@@ -46,7 +46,7 @@ scripts/rulesync.sh fast scripts/test-rulesync.sh
 scripts/setup.sh fast scripts/test-setup.sh
 tools/refgen/refgen.py fast scripts/test-refgen.sh
 scripts/bump-version.sh @gate scripts/test-bump-version.sh
-scripts/make-release.sh !emcc,node,unzip @wasm scripts/test-make-release.sh
+scripts/make-release.sh !ozen-wasm,node,unzip @wasm scripts/test-make-release.sh
 scripts/check-release-tag.sh fast scripts/test-check-release-tag.sh
 scripts/check-record-origins.py fast scripts/test-check-record-origins.sh
 scripts/check-lang-items.py fast scripts/test-check-lang-items.sh
