@@ -1177,7 +1177,22 @@ pl_case push-local-gate-selftests "$r" 0 'pass self-tests of gate' 'pass self-te
 r=$(pl_repo "$ONE
 $RANGE" 'x G-X-ONE' 'G-X-RANGE')
 pl_case push-local-lint-range "$r" 0 'pass lint' 'push-local: 4 goals, 4 passed, 0 failed, 0 not run'
+r=$(pl_repo "$ONE
+$TWO" 'x G-X-ONE' 'G-X-ONE
+# tier 2
+G-X-TWO')
+sed -i 's/^echo "selftests: 1 scripts/echo "skip: scripts\/x.sh (need foo)" >\&2; echo "selftests: 1 scripts/' "$r/scripts/check-selftests.sh"
+git -C "$r" -c user.name=t -c user.email=t@example.invalid -c core.hooksPath=/dev/null commit -q -am "skips"
+pl_case push-local-skips-shown "$r" 0 'not run: G-X-TWO in the lint (need nosuchtool-x)' 'not run: self-test scripts/x.sh of gate (need foo)'
 rm -rf "$work_pl"
+cases=$((cases + 1))
+r=$(new_repo)
+got=$(GITHUB_ACTIONS=true "$goals" --root "$r" --skip-missing G-REPO-NOREPLY 2>&1; echo "status $?")
+if ! grep -qx 'goals: --skip-missing is not for CI' <<< "$got" || ! grep -qx 'status 2' <<< "$got"; then
+  echo "FAIL skip-missing-ci: got '$(tr '\n' ';' <<< "$got")'" >&2
+  failed=$((failed + 1))
+fi
+rm -rf "$r"
 
 lines_case want-last-pass "want_last \"sum\" '^sum: [1-9][0-9]* ok\$' '^FAIL ' -- bash -c 'echo a; echo \"sum: 3 ok\" >&2'" 0 0 \
   'ok    sum: sum: 3 ok' 'goal G-X-LAST: pass (1 checks)'
@@ -1261,6 +1276,12 @@ env_expect selftests-no-cmake "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: pass
 r=$(new_repo); tools_bin "$r" gcc clang nm objdump ar node; py_stubs "$r"
 fake "$r" scripts/check-selftests.sh 'echo "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 2 skipped"'
 env_expect selftests-all-skipped "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
+r=$(new_repo); tools_bin "$r" gcc clang nm objdump ar node; py_stubs "$r"
+mkdir -p "$r/scripts"
+printf 'scripts/a.sh !foo scripts/test-a.sh\nscripts/b.sh @gate scripts/test-b.sh\n' > "$r/scripts/selftests.txt"
+fake "$r" scripts/check-selftests.sh 'echo "skip: scripts/a.sh (need foo)" >&2
+echo "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"'
+env_expect selftests-local-all-skipped "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
 rm -rf "$no_cmake"
 
 # the list of unit tests (S1931), G-CORE-UNIT without ctest and G-CLI-TESTS without cmake (S1935)
