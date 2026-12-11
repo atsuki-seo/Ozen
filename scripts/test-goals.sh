@@ -1109,6 +1109,47 @@ fake "$r" scripts/check-selftests.sh 'echo "selftests: 2 scripts, 0 without test
 env_expect selftests-all-skipped "$r" G-REPO-SELFTESTS "goal G-REPO-SELFTESTS: FAIL (1 of 2 checks)" 1 "" PATH="$r/bin:$no_cmake" PYTHONPATH="$r/py"
 rm -rf "$no_cmake"
 
+# the list of unit tests (S1931), G-CORE-UNIT without ctest and G-CLI-TESTS without cmake (S1935)
+unit_list() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/core/tests/unit" "$r/scripts"
+  cp "$here/../core/CMakeLists.txt" "$r/core/"
+  cp "$here/../core/tests/unit/tests.def" "$r/core/tests/unit/"
+  cp "$here/run-unit.sh" "$r/scripts/"
+  printf '%s\n' "$r"
+}
+r=$(unit_list)
+expect unit-list-ok "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: pass (1 checks)" 0
+r=$(unit_list); printf 'add_test(NAME extra_one COMMAND ozen_unit extra_one)\n' >> "$r/core/CMakeLists.txt"
+expect unit-list-extra "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: FAIL (1 of 1 checks)" 1
+r=$(unit_list); sed -i '/^add_test(NAME std_check_other_std /d' "$r/core/CMakeLists.txt"
+expect unit-list-missing "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: FAIL (1 of 1 checks)" 1
+r=$(unit_list); sed -i 's/ozen_unit ${t} ${OZN_GOLDEN_INPUTS})/ozen_unit ${t})/' "$r/core/CMakeLists.txt"
+expect unit-list-args "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: FAIL (1 of 1 checks)" 1
+r=$(unit_list); sed -i 's/(arena_poison|stack_return)_detects/(arena_poison)_detects/' "$r/core/CMakeLists.txt"
+expect unit-list-will-fail "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: FAIL (1 of 1 checks)" 1
+r=$(unit_list); printf 'OZN_TEST(new_one)\n' >> "$r/core/tests/unit/tests.def"
+expect unit-list-new-test "$r" G-CORE-UNIT-LIST "goal G-CORE-UNIT-LIST: pass (1 checks)" 0
+
+no_ctest=$(path_without ctest)
+r=$(new_repo)
+fake "$r" scripts/run-unit.sh 'if [ "$1" = --list ]; then printf "a ozen_unit a\nb ozen_unit b\nwill_fail_with_sanitizers x\n"; exit 0; fi
+echo "unit: 2 tests, 0 failed"'
+env_expect unit-without-ctest "$r" G-CORE-UNIT "goal G-CORE-UNIT: pass (5 checks)" 0 "ok    unit core-clang-release: unit: 2 tests, 0 failed" PATH="$no_ctest"
+r=$(new_repo)
+fake "$r" scripts/run-unit.sh 'if [ "$1" = --list ]; then printf "a ozen_unit a\nb ozen_unit b\n"; exit 0; fi
+case "$1" in *-san) echo "FAIL b"; echo "b: line 9"; echo "unit: 2 tests, 1 failed"; exit 1 ;; esac
+echo "unit: 2 tests, 0 failed"'
+env_expect unit-without-ctest-fails "$r" G-CORE-UNIT "goal G-CORE-UNIT: FAIL (2 of 5 checks)" 1 "      | b: line 9" PATH="$no_ctest"
+rm -rf "$no_ctest"
+
+no_cmake_node=$(path_without cmake node)
+r=$(new_repo)
+fake "$r" scripts/run-cli-tests.sh 'echo "skip: init-rebuild (need cmake)" >&2; echo "cli: 50 cases, 0 failed, 6 skipped"'
+env_expect cli-without-cmake "$r" G-CLI-TESTS "goal G-CLI-TESTS: pass (1 checks)" 0 "" PATH="$no_cmake_node"
+rm -rf "$no_cmake_node"
+
 r=$(new_repo); tools_bin "$r" node cmake
 fake "$r" scripts/run-cli-tests.sh 'echo "FAIL egg-crack: got x" >&2; echo "cli: 3 cases, 1 failed"; exit 1'
 not_line="      | cli: 3 cases, 1 failed"
