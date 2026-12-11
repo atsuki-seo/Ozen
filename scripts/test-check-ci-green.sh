@@ -105,7 +105,7 @@ jobs 404 "$(job linux failure)"
 expect main-fail-job-red 0 "main is green: run 405 of sha405 (schedule)" check
 
 runs "$(run 101 101 completed success push 'Change one')"
-touch "$work/gh/error"
+: > "$work/gh/error"
 expect gh-error 1 "unknown: gh run list failed: gh: HTTP 502" check
 OZEN_CI_UNKNOWN_OK=1 expect unknown-ok 0 "going on without the CI result" check
 rm -f "$work/gh/error"
