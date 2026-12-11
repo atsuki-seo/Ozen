@@ -949,8 +949,10 @@ goal_G_CORE_GRAMMAR() {
 
 goal_G_CORE_PURE() {
   need nm || return
-  want_last "pure" '^pure: 0 disallowed symbols, 0 disallowed includes$' '^disallowed (symbol|include): ' -- \
+  want_last "pure" '^pure: 0 disallowed symbols, 0 disallowed includes$' '^disallowed (symbol|include): |^pure: library ' -- \
     scripts/check-pure.sh core/src build/core-gcc-release/libozen.a build/core-clang-release/libozen.a
+  want_last "pure with sanitizers" '^pure: 0 disallowed symbols, 0 disallowed includes$' '^disallowed (symbol|include): |^pure: library ' -- \
+    scripts/check-pure.sh --san core/src build/core-gcc-debug-san/libozen.a build/core-clang-debug-san/libozen.a
 }
 
 goal_G_CORE_LIBC_CALLS() {

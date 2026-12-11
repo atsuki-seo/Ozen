@@ -6,15 +6,16 @@ export LC_ALL=C
 
 here=$(cd "$(dirname "$0")" && pwd)
 list=$here/core-libc-allowed.txt
-if [ "${1:-}" = --allowed ]; then
-  [ $# -ge 2 ] || { echo "usage: $0 [--allowed LIST] SRC_DIR LIBRARY..." >&2; exit 2; }
-  list=$2
-  shift 2
-fi
-if [ $# -lt 2 ]; then
-  echo "usage: $0 [--allowed LIST] SRC_DIR LIBRARY..." >&2
-  exit 2
-fi
+san=0
+usage() { echo "usage: $0 [--san] [--allowed LIST] SRC_DIR LIBRARY..." >&2; exit 2; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --san) san=1; shift ;;
+    --allowed) [ $# -ge 2 ] || usage; list=$2; shift 2 ;;
+    *) break ;;
+  esac
+done
+[ $# -ge 2 ] || usage
 src=$1
 shift
 
@@ -64,6 +65,9 @@ for lib in "$@"; do
       continue
     fi
     case "$allowed_symbols" in *" $sym "*) continue ;; esac
+    if [ "$san" -eq 1 ]; then
+      case "$sym" in __asan_* | __ubsan_* | __lsan_* | __sanitizer_*) continue ;; esac
+    fi
     echo "disallowed symbol: $lib: $sym" >&2
     bad_symbols=$((bad_symbols + 1))
   done < <(nm -u "$lib" 2>/dev/null | awk '$1=="U"{print $2}' | sort -u)

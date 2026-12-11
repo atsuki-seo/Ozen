@@ -988,6 +988,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-check-ci-green.sh main-fail-job-red — S1977, read the hand runs with `fail_job` too: `main-fail-job-red` got status 1. Restored: pass
 - P2-4 time: the user's answer (2026-12-11) to the mismatch of P2-2: raise the bound of S1934 to 900 s and keep every push-class goal in `--push-local` (not: leave the heaviest goals to CI). `G-GF-LOCAL` and §5.2 changed in a `Plan goals:` commit. The run of `G-GF-LOCAL` at this gate: `push-local: 51 goals, 51 passed, 0 failed, 5 not run`, 660 s.
 - P2-4 goals: `G-GF-SAME` passes (`compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`); `G-GF-SELFTESTS` passes 11 of 12 self-tests and `G-GF-TEST-FIRST` finds no commit at fault; both fail only on `test-check-needs.sh` and `check-needs.py`, which P3-2 adds (the mismatch recorded at P1-6).
+- P3-1: `G-CORE-PURE` reads the four libraries, the two of the sanitizer configurations with `scripts/check-pure.sh --san`; it passes here on the CMake builds and on the outputs of `scripts/build-configs.sh` in a worktree of HEAD. Without `--san`, the sanitizer libraries give 46 findings each, all with the prefixes `__ubsan_` and `__asan_`. The goal has two checks now; `test-goals.sh` `details-pure` and `pure-without-libraries` were changed in the commit of the cases to want two.
+- Pick check: G-CORE-PURE "pure" (the pick widened to `^pure: library `): `      | pure: library missing or without symbols: build/core-gcc-release/libozen.a` (a worktree with that library removed)
+- Pick check: G-CORE-PURE "pure with sanitizers": `      | disallowed symbol: build/core-clang-debug-san/libozen.a: fopen` (`test-goals.sh` `pure-four-configs`, a debug library with `fopen`)
 
 ## 10. Risks
 
