@@ -3,7 +3,41 @@
 
 set -uo pipefail
 
-usage() { echo "usage: $0 --main --range RANGE..." >&2; exit 2; }
+usage() { echo "usage: $0 --main --range RANGE... | --sha SHA --ref REF --wait SECONDS" >&2; exit 2; }
+
+if [ "${1:-}" = --sha ]; then
+  [ $# -eq 6 ] && [ "$3" = --ref ] && [ "$5" = --wait ] && [ "$6" -ge 0 ] 2>/dev/null || usage
+  sha=$2 branch=${4#refs/heads/} wait=$6
+  branch=${branch#refs/tags/}
+  command -v gh >/dev/null 2>&1 || { echo "unknown: gh not found"; exit 1; }
+  start=$(date +%s)
+  while :; do
+    runs=$(gh run list --workflow ci.yml --event push -L 50 --json databaseId,headSha,headBranch,status,conclusion 2>&1) ||
+      { echo "unknown: gh run list failed: $(tail -n 1 <<< "$runs")"; exit 1; }
+    found=$(python3 -B -c '
+import json, sys
+for r in json.loads(sys.argv[1] or "[]"):
+    if r.get("headSha") == sys.argv[2] and r.get("headBranch") == sys.argv[3]:
+        print(r["databaseId"], r.get("status"), r.get("conclusion") or "-")
+        break
+' "$runs" "$sha" "$branch")
+    read -r id status conclusion <<< "$found"
+    if [ -n "$found" ] && [ "$status" = completed ]; then
+      if [ "$conclusion" = success ]; then
+        echo "ci.yml run $id of $sha on $branch succeeded"
+        exit 0
+      fi
+      echo "ci.yml run $id of $sha on $branch ended with $conclusion"
+      exit 1
+    fi
+    if [ $(( $(date +%s) - start )) -ge "$wait" ]; then
+      echo "no finished ci.yml run of $sha on $branch within $wait s"
+      exit 1
+    fi
+    sleep 30
+  done
+fi
+
 [ "${1:-}" = --main ] && [ "${2:-}" = --range ] && [ $# -ge 3 ] || usage
 shift 2
 range=("$@")
