@@ -829,12 +829,96 @@ ctest_run() {
 
 goal_G_CORE_UNIT() {
   local c n
-  need ctest || return
-  n=$(ctest --test-dir build/core-gcc-debug-san -N 2>/dev/null | sed -nE 's/^Total Tests: ([0-9]+)$/\1/p')
+  if has ctest; then
+    n=$(ctest --test-dir build/core-gcc-debug-san -N 2>/dev/null | sed -nE 's/^Total Tests: ([0-9]+)$/\1/p')
+    want_ge1 "unit tests" "${n:-0}"
+    for c in $CCFGS; do
+      want_last "unit $c" '^unit: [1-9][0-9]* tests, 0 failed, 100% passed$' '\*\*\*|^[[:space:]]+[0-9]+ - ' -- count_is "$n" ctest_run "build/$c"
+    done
+    return
+  fi
+  n=$(scripts/run-unit.sh --list 2>/dev/null | grep -vc '^will_fail_with_sanitizers ')
   want_ge1 "unit tests" "${n:-0}"
   for c in $CCFGS; do
-    want_last "unit $c" '^unit: [1-9][0-9]* tests, 0 failed, 100% passed$' '\*\*\*|^[[:space:]]+[0-9]+ - ' -- count_is "$n" ctest_run "build/$c"
+    want_last "unit $c" '^unit: [1-9][0-9]* tests, 0 failed$' '.' -- count_is "$n" scripts/run-unit.sh "build/$c"
   done
+}
+
+unit_list() {
+  scripts/run-unit.sh --list > "$1" 2>&1 || { cat "$1"; echo "unit-list: scripts/run-unit.sh --list failed"; return; }
+  python3 -B - "$1" <<'PY'
+import re, sys
+
+def words(text):
+    text = text.replace("${CMAKE_CURRENT_SOURCE_DIR}/", "core/").replace("$<TARGET_FILE:ozen_lib>", "libozen.a")
+    return " ".join(text.replace("${OZN_GOLDEN_INPUTS}", "tests/golden/**/*.ozen").split())
+
+names = re.findall(r"^OZN_TEST\(([a-z0-9_]+)\)$", open("core/tests/unit/tests.def").read(), re.M)
+lines = open("core/CMakeLists.txt").read().split("\n")
+listed, will_fail, body, depth = {}, set(), [], 0
+for line in lines:
+    s = line.strip()
+    if depth == 0 and s.startswith("foreach(l IN LISTS OZN_UNIT_LINES)"):
+        depth = 1
+        continue
+    if depth:
+        if s.startswith("endforeach("):
+            depth = 0
+            continue
+        body.append(s)
+        continue
+    m = re.match(r"add_test\(NAME (\S+) COMMAND (.*)\)$", s)
+    if m:
+        listed[m.group(1)] = words(m.group(2))
+for t in names:
+    stack = [True]
+    for s in body:
+        m = re.match(r'if\(t STREQUAL "([^"]*)"\)$', s)
+        n = re.match(r'if\(t MATCHES "([^"]*)" AND OZN_SANITIZE\)$', s)
+        if m or n:
+            stack.append(stack[-1] and (t == m.group(1) if m else re.search(n.group(1), t) is not None))
+        elif s.startswith("if("):
+            stack.append(False)
+        elif s == "else()":
+            stack[-1] = stack[-2] and not stack[-1]
+        elif s == "endif()":
+            stack.pop()
+        elif stack[-1]:
+            m = re.match(r"add_test\(NAME \$\{t\} COMMAND (.*)\)$", s)
+            if m:
+                listed[t] = words(m.group(1).replace("${t}", t))
+            if re.match(r"set_tests_properties\(\$\{t\} PROPERTIES WILL_FAIL TRUE\)$", s):
+                will_fail.add(t)
+runner, runner_fail = {}, set()
+for line in open(sys.argv[1]).read().split("\n"):
+    if line.startswith("will_fail_with_sanitizers "):
+        runner_fail = set(line.split()[1:])
+    elif line.strip():
+        name, _, rest = line.partition(" ")
+        runner[name] = " ".join(rest.split())
+differ = 0
+for t in sorted(set(listed) | set(runner)):
+    if t not in runner:
+        print("only in core/CMakeLists.txt: %s" % t)
+    elif t not in listed:
+        print("only in scripts/run-unit.sh: %s" % t)
+    elif listed[t] != runner[t]:
+        print("differs: %s: core/CMakeLists.txt '%s', scripts/run-unit.sh '%s'" % (t, listed[t], runner[t]))
+    else:
+        continue
+    differ += 1
+if will_fail != runner_fail:
+    print("differs: WILL_FAIL with sanitizers: core/CMakeLists.txt %s, scripts/run-unit.sh %s" % (sorted(will_fail), sorted(runner_fail)))
+    differ += 1
+print("unit-list: %d tests, %d differ" % (len(listed), differ))
+PY
+}
+
+goal_G_CORE_UNIT_LIST() {
+  local out
+  out=$(mktemp)
+  want_last "unit list" '^unit-list: [1-9][0-9]* tests, 0 differ$' '^(only in [^:]+|differs): ' -- unit_list "$out"
+  rm -f "$out"
 }
 
 golden_entries() {
@@ -1042,8 +1126,8 @@ goal_G_API_SARIF() {
 }
 
 goal_G_CLI_TESTS() {
-  need node cmake || return
-  want_last "cli" '^cli: [1-9][0-9]* cases, 0 failed$' '^FAIL |^no tests ' -- scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli
+  want_last "cli" '^cli: [1-9][0-9]* cases, 0 failed(, [0-9]+ skipped)?$' '^FAIL |^no tests |^skip: |no case ' -- \
+    scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli
 }
 
 goal_G_PLAT_LINUX() {
