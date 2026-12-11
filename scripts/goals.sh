@@ -34,6 +34,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "$skip_all" -eq 1 ] && [ "${GITHUB_ACTIONS:-}" = true ]; then
+  echo "goals: --skip-missing is not for CI"
+  exit 2
+fi
 if [ -z "$root" ]; then
   root=$(git rev-parse --show-toplevel)
 fi
@@ -684,8 +688,8 @@ goal_G_REPO_SELFTESTS() {
   want_last "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed(, [0-9]+ skipped)?$' \
     '^(failed|without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: |^FAIL ' -- \
     scripts/check-selftests.sh
-  n=$(last_num "$last_line" 1); k=$(last_num "$last_line" 5)
-  want_ge1 "self-tests run" "$(( ${n:-0} - ${k:-0} ))"
+  n=$(awk '$1 !~ /^#/ && NF >= 2 && $0 !~ / @[a-z]/' scripts/selftests.txt 2>/dev/null | wc -l); k=$(last_num "$last_line" 5)
+  want_ge1 "self-tests run here" "$(( ${n:-0} - ${k:-0} ))"
 }
 
 goal_G_REPO_SELFTEST_COVERAGE() {
@@ -1709,9 +1713,16 @@ push_local_run() {
   for c in gate wasm; do
     if (cd "$t" && OZEN_GOALS_LOCAL=1 scripts/check-selftests.sh --job "$c") > "$logs/selftests-$c.log" 2>&1; then st=pass; else st=fail; fi
     report "self-tests of $c" "$st" "$logs/selftests-$c.log"
+    while read -r _ checker need; do
+      notrun+=("not run: self-test $checker of $c $need")
+    done < <(grep -E '^skip: ' "$logs/selftests-$c.log")
   done
   if (cd "$t" && OZEN_PUSH_RANGE=origin/main..HEAD scripts/goals.sh --root "$t" --lint) > "$logs/lint.log" 2>&1; then st=pass; else st=fail; fi
   report lint "$st" "$logs/lint.log"
+  while read -r line; do
+    g=${line#goal }; g=${g%%:*}
+    notrun+=("not run: $g in the lint ${line#*skipped }")
+  done < <(grep -E '^goal G-[A-Z0-9-]+: skipped \(need ' "$logs/lint.log")
   echo "push-local: $n goals, $p passed, $f failed, ${#notrun[@]} not run"
   [ ${#notrun[@]} -eq 0 ] || printf '%s\n' "${notrun[@]}"
   [ "$f" -eq 0 ] && [ "$n" -ge 1 ]
