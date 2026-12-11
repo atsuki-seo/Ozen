@@ -1008,6 +1008,14 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-check-gates.sh release-gh-no-token — S1970, look at `ci.yml` only: `release-gh-no-token` got status 0. Restored: pass
 - Mutation check: test-check-ci-green.sh sha-tag-ref — S1971, read `main` runs only: `sha-tag-ref`, `sha-tag-ref-success` and `sha-other-ref` failed. Restored: pass
 - P2-4 gate: pushed `02060cf16f0af1bd64564773268e050b4de176f5`, ci.yml push 48799354436 success, agents 48799354367 success (2026-12-11; the fix of the red run 48796756271 with `CI-Fix: 48796756271`, pushed at once with the commits of P3-1 and P3-2 after the user's yes, Q55). The pre-push hook printed `main is red: run 48796756271 … failed: wasm; a commit of the push has CI-Fix: 48796756271` and let the push through. `main` was red for about an hour.
+- P4-1 K33 (D321): the pre-commit hook counts `git rev-list --count @{upstream}..HEAD` before the lint; above 30 it stops the commit, `OZEN_UNPUSHED_OK=1` lets it through with a line, and without an upstream it says that the count is not checked.
+- P4-1 rules: `.rulesync/rules/overview.md` and the generated files hold the sentence of D312; `CONTRIBUTING.md` names the helpers, lists and scripts of S1954. The skill (`SKILL.md`, `template.md`) holds the rule of phase gates in general words; its two sentences `push はしない` became "計画を書く段階では push しない（push は計画を実行するときのフェーズゲートで行う）" in `SKILL.md`, a statement about writing the plan, and a line of the gate rule in `template.md`. `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
+- Skill commit: yes (2026-12-11, the user; `b90b4ef` of the dotfiles repository, the two files only; its other changes left as they were)
+- Mutation check: G-GF-RULES — S1952, the sentence of D312 not in `CLAUDE.md`: `gate rule in CLAUDE.md: got '0', want '1'`. Restored: pass
+- Mutation check: G-GF-RULES — S1953, the skill as it was: `skill: phase gates push and read CI` and `no 'push はしない'` failed. Restored: pass
+- Mutation check: G-GF-DOCS — S1954, `has TOOL` dropped from `CONTRIBUTING.md`: `CONTRIBUTING.md names has TOOL` failed. Restored: pass
+- Mutation check: test-pre-commit.sh unpushed-30 — S1978, count from the root (`git rev-list --count HEAD`): `unpushed-30`, `unpushed-31` and `unpushed-ok` failed. Restored: pass
+- Mutation check: G-GF-RULES — S1979, the template as it was: `template: phase gates push and read CI` and `no 'push はしない'` failed. Restored: pass
 
 ## 10. Risks
 
