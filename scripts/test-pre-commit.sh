@@ -177,6 +177,8 @@ fast_case fast-selftest-passes 'scripts/check-x.sh fast scripts/test-check-x.sh'
 fast_case fast-selftest-not-staged 'scripts/check-x.sh fast scripts/test-check-x.sh' 1 y.txt passed
 fast_case fast-selftest-slow-line 'scripts/check-x.sh scripts/test-check-x.sh' 1 scripts/check-x.sh passed
 fast_case fast-selftest-goals 'scripts/goals.sh fast scripts/test-check-x.sh' 1 scripts/goals.sh refused 'FAIL one-case: got x'
+fast_case fast-selftest-skip-shown 'scripts/check-x.sh !nosuchtool-x fast scripts/test-check-x.sh' 1 scripts/check-x.sh passed \
+  'skip: scripts/check-x.sh (need nosuchtool-x)'
 
 # the limit on the commits not pushed (S1978)
 printf 'G-REPO-NOREPLY\n' > "$work/clone/scripts/lint.txt"
