@@ -31,7 +31,7 @@ cursor:
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. A plan that has ended leaves none of its goals in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. A plan that has ended leaves none of its goals in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
 
 - `plans/ozen-roadmap.md`: the implementation plan; its goals are the `G-*` goals of its §5, and its range starts at the tag `plan-start`.
 - `plans/ozen-syntax-refresh.md`: the syntax refresh, the test rewrite and the prototype removal; goals `G-RF-*`, from the tag `refresh-start`. The roadmap goals it lists in its §5 remain prerequisites.
