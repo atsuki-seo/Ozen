@@ -13,9 +13,14 @@ failed=0
 mkdir -p "$work/bin" "$work/gh"
 cat > "$work/bin/gh" <<'SH'
 #!/bin/sh
+echo "$*" >> "$FAKE_GH/calls"
 case "$1 $2" in
-  "run list") [ -f "$FAKE_GH/error" ] && { echo "gh: HTTP 502" >&2; exit 1; }; cat "$FAKE_GH/runs.json" ;;
-  "run view") cat "$FAKE_GH/jobs-$3.json" 2>/dev/null || echo '{"jobs": []}' ;;
+  "run list")
+    [ -f "$FAKE_GH/error" ] && { echo "gh: HTTP 502" >&2; exit 1; }
+    if [ -f "$FAKE_GH/later.json" ] && [ -f "$FAKE_GH/listed" ]; then cat "$FAKE_GH/later.json"; else cat "$FAKE_GH/runs.json"; fi
+    touch "$FAKE_GH/listed" ;;
+  "run view") [ -f "$FAKE_GH/view-error" ] && { echo "gh: HTTP 502" >&2; exit 1; }
+    cat "$FAKE_GH/jobs-$3.json" 2>/dev/null || echo '{"jobs": []}' ;;
   *) echo "fake gh: $*" >&2; exit 2 ;;
 esac
 SH
@@ -91,7 +96,7 @@ runs "$(run 101 101 completed success push 'Change one')" "$(run 302 302 complet
 jobs 302 "$(job android failure)"
 expect main-schedule-red-fixed 0 "main is red: run 302 of sha302 (schedule) failed: android; a commit of the push has CI-Fix: 302" check
 
-runs "$(run 101 101 completed success push 'Change one')" "$(run 402 402 completed failure workflow_dispatch 'ci')"
+runs "$(run 101 101 completed success push 'Change one')" "$(run 402 402 completed failure workflow_dispatch 'ci fail_job=none')"
 jobs 402 "$(job platforms failure)"
 expect main-dispatch-red 1 "main is red: run 402 of sha402 (workflow_dispatch) failed: platforms" check
 
@@ -135,6 +140,20 @@ fi
 
 expect usage 2 "usage: $here/check-ci-green.sh --main --range RANGE... | --sha SHA --ref REF --wait SECONDS" "$here/check-ci-green.sh" --main
 
+# the arguments of gh, a failed gh run view
+runs "$(run 101 101 completed success push 'Change one')"
+: > "$work/gh/calls"
+(cd "$repo" && check) > /dev/null 2>&1
+cases=$((cases + 1))
+if ! grep -qE '^run list (.* )?--workflow ci\.yml( |$)' "$work/gh/calls" || ! grep -qE '^run list (.* )?--branch main( |$)' "$work/gh/calls"; then
+  echo "FAIL gh-args-main: $(tr '\n' ';' < "$work/gh/calls")" >&2
+  failed=$((failed + 1))
+fi
+runs "$(run 105 105 completed cancelled push 'Change five')" "$(run 101 101 completed success push 'Change one')"
+: > "$work/gh/view-error"
+expect gh-view-error 1 "unknown: gh run view 105 failed: gh: HTTP 502" check
+rm -f "$work/gh/view-error"
+
 # --sha (S1947, S1971)
 srun() { printf '{"databaseId": %s, "headSha": "%s", "headBranch": "%s", "status": "%s", "conclusion": "%s", "event": "push", "displayTitle": "x"}' "$@"; }
 sha() { "$here/check-ci-green.sh" --sha "$1" --ref "$2" --wait "${3:-0}"; }
@@ -151,6 +170,18 @@ runs "$(srun 506 abc v9.9.9 completed success)"
 expect sha-tag-ref-success 0 "ci.yml run 506 of abc on v9.9.9 succeeded" sha abc refs/tags/v9.9.9
 runs "$(srun 504 abc main completed success)"
 expect sha-other-ref 1 "no finished ci.yml run of abc on v9.9.9 within 0 s" sha abc refs/tags/v9.9.9
+: > "$work/gh/calls"
+sha abc refs/tags/v9.9.9 > /dev/null 2>&1
+cases=$((cases + 1))
+if ! grep -qE '^run list (.* )?--event push( |$)' "$work/gh/calls" || ! grep -qE '^run list (.* )?--workflow ci\.yml( |$)' "$work/gh/calls"; then
+  echo "FAIL gh-args-sha: $(tr '\n' ';' < "$work/gh/calls")" >&2
+  failed=$((failed + 1))
+fi
+runs "$(srun 507 abc main in_progress '')"
+srun 507 abc main completed success > "$work/gh/later.json.1"; printf '[%s]\n' "$(cat "$work/gh/later.json.1")" > "$work/gh/later.json"
+rm -f "$work/gh/listed"
+OZEN_CI_POLL=1 expect sha-wait-then-success 0 "ci.yml run 507 of abc on main succeeded" sha abc refs/heads/main 30
+rm -f "$work/gh/later.json" "$work/gh/listed"
 
 echo "test-check-ci-green: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
