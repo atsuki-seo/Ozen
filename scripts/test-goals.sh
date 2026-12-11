@@ -1144,6 +1144,16 @@ rm -rf "$r"
 tools_bin() { local r=$1 t; shift; for t in "$@"; do fake "$r" "bin/$t" 'exit 0'; done; }
 py_stubs() { mkdir -p "$1/py"; for m in yaml jsonschema openpyxl; do : > "$1/py/$m.py"; done; }
 
+r=$(new_repo); tools_bin "$r" gcc clang cmake node
+fake "$r" scripts/check-tools.sh 'echo "mismatch: gcc 16.2.1 (want 13.3.0)" >&2; echo "tools: 8 checked, 1 mismatched"; exit 1'
+cases=$((cases + 1))
+got=$(PATH="$r/bin:$PATH" "$goals" --root "$r" --local --skip-missing G-REPO-TOOLS 2>&1 | tail -n 1 || true)
+if [ "$got" != "goal G-REPO-TOOLS: skipped (need the pinned toolchain of CI)" ]; then
+  echo "FAIL tools-push-local: got '$got'" >&2
+  failed=$((failed + 1))
+fi
+rm -rf "$r"
+
 r=$(new_repo); tools_bin "$r" ctest
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_b ...   Passed\n\n100%% tests passed out of 2\n\nTotal Test time (real) = 0.01 sec\n"'
