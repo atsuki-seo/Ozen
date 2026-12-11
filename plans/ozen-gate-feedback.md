@@ -376,7 +376,7 @@ Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL
 - **S1977** A red push run with a green scheduled run, or a green push run with a red scheduled run, is red; a red hand run with `fail_job` and a green push run is green.
 - **S1978** The pre-commit hook refuses a commit when `git rev-list --count @{upstream}..HEAD` is above 30, with `pre-commit: N commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1`; with `OZEN_UNPUSHED_OK=1` it lets the commit through and prints that it did; without an upstream it lets the commit through and prints `pre-commit: no upstream; the count of commits not pushed is not checked` (D321).
 - **S1979** `template.md` of the verifiable-plan skill holds the rule of S1953 and no sentence that a task or a gate does not push (`push はしない`); `G-GF-RULES` reads it with `SKILL.md`.
-- **S1980** A line of `scripts/selftests.txt` may hold the field `fast`; when the index holds a change of `scripts/goals.sh` or of the checker of a `fast` line, the pre-commit hook runs those self-tests after the lint and refuses the commit when one fails, showing its `FAIL` lines; with no such staged path it runs none.
+- **S1980** A line of `scripts/selftests.txt` may hold the field `fast`; when the index holds a change of the checker of a `fast` line, the pre-commit hook runs those self-tests after the lint and refuses the commit when one fails, showing its `FAIL` lines, and shows a skipped one; with no such staged path it runs none. (`scripts/goals.sh` is such a checker only while its self-test is `fast`; §9 of P2-1.)
 - **S1981** Each self-test of a `fast` line ends within 5 s here (`G-GF-FAST`).
 - **S1982** `has TOOL` and the `!TOOL` field count a tool as present only when `command -v` finds it and its light call exits 0; a tool whose call fails gives `skip: CHECKER (need TOOL)` here and a failure under `GITHUB_ACTIONS=true`.
 
@@ -484,6 +484,7 @@ rm -rf "$w"
 git diff --cached --quiet                       # exit 0 (a clean index; else the goal fails: "index not clean")
 for i in 1 2 3; do s=$(date +%s%N); scripts/goals.sh --lint >/dev/null || echo fail; echo $(( ($(date +%s%N) - s) / 1000000 )); done \
   | sort -n | sed -n 2p                         # <= LINT_BASE_MS + 2000, and no "fail" line
+scripts/goals.sh --lint 2>&1 | grep -c 'skipped (need'   # 0 (every tier-2 tool present)
 
 # G-GF-DETAILS: each goal of S1925 names the failed item (the cases of test-goals.sh, P1-4)
 grep -oE '\bdetails-(unit|pure|selftests|cli|rend|oom)\b' scripts/test-goals.sh | sort -u | wc -l   # 6
@@ -491,7 +492,7 @@ bash scripts/test-goals.sh 2>&1 | grep -cE '^FAIL details-'                     
 bash scripts/test-goals.sh 2>/dev/null | tail -n 1                                                  # /^test-goals: [1-9][0-9]* cases, 0 failed$/
 
 # G-GF-PICKS: the pick of every want_last site was checked (S1967)
-n=$(grep -cE '^\s+want_last "' scripts/goals.sh); r=$(grep -c '^- Pick check: ' $GF)
+n=$(grep -cE '^\s+want_last "' scripts/goals.sh); r=$(grep '^- Pick check: ' $GF | sed 's/: `.*//' | sort -u | wc -l)
 echo "$n $r"                                    # n >= 1 and r >= n
 
 # G-GF-LOCAL: the local push class (S1932–S1934)
@@ -534,15 +535,22 @@ for g in $gates; do
     echo "$c"
   done
 done                                            # each success
+if grep -q '^- P3-5 gate: pushed' $GF; then
+  for h in 'hand run' 'second hand run' 'failing run linux' 'failing run checks-build'; do
+    grep -c "^- P3-5 $h: \`[0-9]*\`" $GF       # 1 each
+  done
+  # the createdAt of the second hand run is before the updatedAt of the first (gh run view ID --json …)   # true
+fi
 for h in hand 'second hand'; do
   id=$(sed -n "s/^- P3-5 $h run: \`\\([0-9]*\\)\`.*/\\1/p" $GF)
   [ -n "$id" ] && gh run view "$id" --json conclusion,jobs --jq '.conclusion, ([.jobs[] | select(.conclusion != "success")] | length)'
 done                                            # once P3-5 is recorded: success, 0 for each
 id=$(sed -n 's/^- P3-5 failing run linux: `\([0-9]*\)`.*/\1/p' $GF)
 [ -n "$id" ] && { gh run view "$id" --json jobs --jq '.jobs[] | select(.name == "platforms") | .conclusion'   # failure
-                  gh run view "$id" --log | grep -cE 'needs: linux: failure|goal G-PLAT-(IOS|ANDROID): ' ; } # >= 3
+                  gh run view "$id" --log | awk -F '\t' '$1 == "platforms"' |
+                    grep -cE 'needs: linux: failure' / 'goal G-PLAT-IOS: ' / 'goal G-PLAT-ANDROID: ' ; }   # >= 1 each
 id=$(sed -n 's/^- P3-5 failing run checks-build: `\([0-9]*\)`.*/\1/p' $GF)
-[ -n "$id" ] && gh run view "$id" --log | grep -cE '^.*goal G-[A-Z0-9-]+: (ok|FAIL)'   # >= the goals of checks in ci/goals.txt
+[ -n "$id" ] && gh run view "$id" --log | awk -F '\t' '$1 == "checks"' | grep -cE 'goal G-[A-Z0-9-]+: (pass|FAIL)'   # >= the goals of checks in ci/goals.txt
 since=$(git log -1 --format=%cI "$GF_BASE")
 gh run list --workflow ci.yml -L 100 --json event,conclusion,createdAt \
   --jq "[.[] | select(.event != \"push\" and .conclusion == \"cancelled\" and .createdAt >= \"$since\")] | length"   # 0
@@ -587,20 +595,20 @@ grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
 | S1923 | real path | `G-REPO-GATES-NONEMPTY` 0 findings; §9 lists each rewritten site and where its goal passed | restore one old site | P1-4, P1-6 |
 | S1924 | hook, other caller | `test-pre-commit.sh` `details-shown`; `test-bump-version.sh` `goal-output-shown` (in `gate`, read by `G-GF-CI`) | keep the old `grep` | P1-4 |
 | S1925 | real path, each goal | `G-GF-DETAILS`: `test-goals.sh` `details-unit`, `details-pure`, `details-selftests`, `details-cli`, `details-rend`, `details-oom` (each a fake tool output with one failure; the detail line names it) | drop `PICK` for one goal | P1-4 |
-| S1926 | skip | `test-check-selftests.sh` `tool-missing-skip`, `tool-present-run`, `ozen-release-file`, `tool-and-job` (`!TOOL` before `@gate`) | run every line | P2-1 |
+| S1926 | skip | `test-check-selftests.sh` `tool-missing-skip`, `tool-present-run`, `ozen-release-file`, `tool-and-job` (`!TOOL` before `@gate`), `ozen-wasm-file`, `ozen-wasm-missing` | run every line | P2-1 |
 | S1927 | fail in CI | `test-check-selftests.sh` `skip-fails-ci` | skip in CI | P2-1 |
-| S1928 | real path | `G-REPO-SELFTESTS` passes here with `--local` (§9: count and time); `goal_G_REPO_SELFTESTS` has no `cmake` | keep `cmake` in `need` | P2-1 |
+| S1928 | real path | `G-REPO-SELFTESTS` passes here with `--local` (§9: count and time); `goal_G_REPO_SELFTESTS` has no `cmake`; `test-goals.sh` `selftests-local-all-skipped` (the lines of `@JOB` do not count as runs here) | keep `cmake` in `need` | P2-1 |
 | S1929 | normal, empty | `test-build-configs.sh` `four-configs` (each output exists, `libozen.so` too; a release `-O3 -DNDEBUG` and a san `-fsanitize` in the compile lines; the embedded sources generated), `bad-config`, `empty-input` | build release only; skip the shared library | P2-2 |
 | S1930 | normal, failure | `test-run-unit.sh` `all-pass`, `one-fails` (name and 5 lines), `empty-input` | exit 0 with no test | P2-2 |
 | S1931 | drift | `test-goals.sh` `unit-list-extra`, `unit-list-missing`, `unit-list-args` | compare counts only | P2-2 |
 | S1932 | target | `test-goals.sh` `push-local-worktree` (an uncommitted change is not seen; the worktree is gone after) | run in the working tree | P2-2 |
-| S1933 | summary, empty, coverage | `test-goals.sh` `push-local-not-run` (a fake missing tool), `push-local-failure`, `push-local-no-goals`, `push-local-gate-selftests`, `push-local-lint-range` | drop the `not run` lines; leave out the `gate` self-tests | P2-2 |
+| S1933 | summary, empty, coverage | `test-goals.sh` `push-local-not-run` (a fake missing tool), `push-local-failure`, `push-local-no-goals`, `push-local-gate-selftests`, `push-local-lint-range`, `push-local-skips-shown` (the skips of the lint and of the self-tests of `gate` and `wasm` are `not run:` lines), `tools-push-local`, `skip-missing-ci` (`--skip-missing` refused under `GITHUB_ACTIONS=true`) | drop the `not run` lines; leave out the `gate` self-tests | P2-2 |
 | S1934 | real path, cost | `G-GF-LOCAL` | add a `sleep 400` | P2-2, P2-4 |
 | S1935 | real path | `test-goals.sh` `unit-without-ctest`; `test-run-cli-tests.sh` `case-tool-missing`; `G-GF-LOCAL` runs both goals | keep `need ctest` | P2-2 |
-| S1936 | decide | `test-check-ci-green.sh` `green`, `red`, `in-progress-skipped`, `cancelled-no-failure-skipped`, `cancelled-with-failure-red` (a fake `gh`) | take the newest run | P2-3 |
+| S1936 | decide | `test-check-ci-green.sh` `green`, `red`, `in-progress-skipped`, `cancelled-no-failure-skipped`, `cancelled-with-failure-red` (a fake `gh`), `gh-args-main` (`--workflow ci.yml --branch main`), `gh-view-error` (a failed `gh run view` is unknown) | take the newest run | P2-3 |
 | S1937 | fix | `test-check-ci-green.sh` `red-with-trailer`, `red-old-trailer`, `red-trailer-in-second-commit` | accept any trailer | P2-3 |
 | S1938 | unknown | `test-check-ci-green.sh` `gh-missing`, `gh-error`, `unknown-ok` | pass when `gh` fails | P2-3 |
-| S1939 | hook | `test-pre-push.sh` `red-main-stops`, `red-main-fix-passes`, `other-branch-not-checked`, `tag-not-checked` | check every ref | P2-3 |
+| S1939 | hook | `test-pre-push.sh` `red-main-stops`, `red-main-fix-passes`, `other-branch-not-checked`, `tag-not-checked`, `red-main-weakened-checker` (the remote's check decides), `red-main-no-checker` (the hook says so) | check every ref | P2-3 |
 | S1940 | cost | `test-check-ci-green.sh` `time` (fake `gh`, fails above 10 s) | sleep in the loop | P2-3 |
 | S1941 | normal, empty | `test-check-needs.sh` `all-success`, `one-failure`, `skipped`, `empty-input`, `not-json` | exit 0 on skipped | P3-2 |
 | S1942 | rule, real path | `test-check-gates.sh` `platforms-no-not-cancelled`, `platforms-needs-step`; `G-GF-CI` (S1974) | drop `!cancelled()` from `platforms` | P3-2, P3-5 |
@@ -608,7 +616,7 @@ grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
 | S1944 | artifact | `test-goals.sh` `workflows-digest-upload` (a copy of `ci.yml` whose upload step has no `if:` fails `G-REPO-WORKFLOWS`) | upload only on success | P3-2 |
 | S1945 | concurrency | `test-goals.sh` `workflows-concurrency` (a copy with today's group fails `G-REPO-WORKFLOWS`); `G-GF-CI` (no cancelled run) | keep today's group | P3-3 |
 | S1946 | release order | `test-goals.sh` `workflows-publish-order` (copies of `release.yml` with the step after `gh release create`, after the download, or missing, each fail `G-REPO-WORKFLOWS`) | put the step after the release is created | P3-4 |
-| S1947 | tag run | `test-check-ci-green.sh` `sha-success`, `sha-failure`, `sha-cancelled`, `sha-timeout`; P3-4 runs it on a real green `main` commit (§9) | accept a cancelled run | P3-4 |
+| S1947 | tag run | `test-check-ci-green.sh` `sha-success`, `sha-failure`, `sha-cancelled`, `sha-timeout`; P3-4 runs it on a real green `main` commit (§9), `gh-args-sha` (`--event push`), `sha-wait-then-success` (the loop polls again) | accept a cancelled run | P3-4 |
 | S1948 | finding, exceptions | `test-check-gates.sh` `tag-any-name` (a tag of `git tag -l` with no `-start`), `tag-build-plain`, `tag-git-show`, `tag-worktree-add`, `tag-v-ok` (no finding), `tag-exception-used` | read the old patterns only | P1-5 |
 | S1949 | real path | `G-REPO-NO-PLAN-DEPS` 0 findings | rewrite one tag read back | P1-5 |
 | S1950 | range line | `test-check-gates.sh` `range-start-ok`, `range-start-malformed`, `range-start-unknown`, `range-start-missing` | accept any word | P1-5 |
@@ -641,7 +649,7 @@ grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
 | S1977 | combinations | `test-check-ci-green.sh` `main-push-red-schedule-green` (red), `main-fail-job-red` (green) | read the hand runs with `fail_job` too | P2-3 |
 | S1978 | commits not pushed | `test-pre-commit.sh` `unpushed-31` (refused), `unpushed-30` (passes), `unpushed-ok` (`OZEN_UNPUSHED_OK=1` passes and says so), `unpushed-no-upstream` (passes and says why) | count from the root, not from the upstream | P4-1 |
 | S1979 | rule text | `G-GF-RULES` | change `SKILL.md` only | P4-1 |
-| S1980 | hook | `test-pre-commit.sh` `fast-selftest-fails` (a staged `scripts/goals.sh` whose fast self-test fails is refused, with its `FAIL` line), `fast-selftest-passes`, `fast-selftest-not-staged` (no staged checker: none runs), `fast-selftest-slow-line` (a line without `fast` does not run) | run no self-test | P2-1 |
+| S1980 | hook | `test-pre-commit.sh` `fast-selftest-fails` (a staged checker whose fast self-test fails is refused, with its `FAIL` line), `fast-selftest-goals` (the same with the line of `scripts/goals.sh`), `fast-selftest-passes`, `fast-selftest-not-staged` (no staged checker: none runs), `fast-selftest-slow-line` (a line without `fast` does not run), `fast-selftest-skip-shown` | run no self-test | P2-1, P4-2 |
 | S1981 | time | `G-GF-FAST` | mark a slow self-test `fast` | P2-1 |
 | S1982 | broken tool | `test-goals.sh` `has-broken-tool` (a `node` that exits 127: `has` returns 1); `test-check-selftests.sh` `tool-broken` (`skip: … (need node)`), `tool-broken-ci` (a failure under `GITHUB_ACTIONS=true`) | `command -v` only | P2-1 |
 
@@ -1016,6 +1024,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: G-GF-DOCS — S1954, `has TOOL` dropped from `CONTRIBUTING.md`: `CONTRIBUTING.md names has TOOL` failed. Restored: pass
 - Mutation check: test-pre-commit.sh unpushed-30 — S1978, count from the root (`git rev-list --count HEAD`): `unpushed-30`, `unpushed-31` and `unpushed-ok` failed. Restored: pass
 - Mutation check: G-GF-RULES — S1979, the template as it was: `template: phase gates push and read CI` and `no 'push はしない'` failed. Restored: pass
+- Coverage audit: 15 findings, 13 taken (2026-12-12; an independent subagent read §1, §4, §8, the lists and the self-tests). Taken, each with its cases first: (1) `G-GF-CI` counted the result lines of every job of the failing runs; it reads the lines of `checks` and of `platforms` only, each pattern at least once; (2) S1980 said that a staged `scripts/goals.sh` runs its self-test, which is not `fast`; the text and the row now say what the hook does; (3) the four hand runs of P3-5 must be recorded once the gate is, and the second must start while the first runs; (4) `--skip-missing` is refused under `GITHUB_ACTIONS=true`; (5) `G-GF-PICKS` counts the pairs of goal and label, not the lines; (6) the fake `gh` records its arguments (`--workflow ci.yml --branch main`, `--event push`); (7) the hand runs of the cases are titled `ci fail_job=none` as the real ones; (8) a failed `gh run view` is unknown, and the wait of `--sha` polls again in a case (`OZEN_CI_POLL`); (9) a push that weakens `check-ci-green.sh` onto red `main` is refused, and the hook says when it has no such script; (10) `G-GF-LINT-TIME` wants no skipped tier-2 goal; (12) the pre-commit hook shows a skipped fast self-test (the lines of `!ozen-release` skip at commit time, where the copy of the index has no build); (13) `G-REPO-SELFTESTS` counts the runs here without the lines of `@JOB`. (11) in part: the skips of the lint and of the self-tests of `gate` and `wasm` are now `not run:` lines; the count `N` keeps the two self-test entries and the lint, so S1934's 43 is 40 goals of `ci/goals.txt` and 3 entries (51 here: 48 and 3).
+- Coverage audit, not taken: (14) `need` keeps `command -v`: D320 and S1982 name `has` and `!TOOL` only, and a goal that needs a tool that does not run fails, which shows the fault; the three copies of the light call (`has`, `runs` of `check-selftests.sh` and of `run-cli-tests.sh`) try the same three flags. (15) whether `--wait 3600` covers a run of a tag is judged by the times of the hand runs of P3-5, recorded there; a release stays the user's decision (§8).
 
 ## 10. Risks
 

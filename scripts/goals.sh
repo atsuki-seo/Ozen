@@ -1517,6 +1517,7 @@ goal_G_GF_LINT_TIME() {
   t=$(printf '%s\n' "${times[@]}" | sort -n | sed -n 2p)
   want_eq "lint passed in each run" 0 "$bad"
   want_eq "median $t ms <= $((LINT_BASE_MS + 2000)) ms (${times[*]})" 1 "$([ "$t" -le $((LINT_BASE_MS + 2000)) ] && echo 1)"
+  want_eq "lint goals skipped for a missing tool" 0 "$(scripts/goals.sh --lint 2>&1 | grep -c 'skipped (need')"
 }
 goal_G_GF_DETAILS() {
   local GF=plans/ozen-gate-feedback.md b out
@@ -1531,7 +1532,7 @@ goal_G_GF_PICKS() {
   local GF=plans/ozen-gate-feedback.md b n r
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
-  n=$(grep -cE '^\s+want_last "' scripts/goals.sh); r=$(grep -c '^- Pick check: ' $GF)
+  n=$(grep -cE '^\s+want_last "' scripts/goals.sh); r=$(grep '^- Pick check: ' $GF | sed 's/: `.*//' | sort -u | wc -l)
   want_ge1 "want_last sites" "$n"
   want_eq "pick checks >= sites ($r of $n)" 1 "$([ "${r:-0}" -ge "${n:-1}" ] && echo 1)"
 }
@@ -1580,7 +1581,7 @@ goal_G_GF_DOCS() {
 }
 goal_G_GF_CI() {
   need gh || return
-  local GF=plans/ozen-gate-feedback.md b gates g sha wf h id since n s c
+  local GF=plans/ozen-gate-feedback.md b gates g sha wf h id since n s c out
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
   gates=$(sed -n 's/^- \(P[0-9]-[0-9]\) gate: pushed `[0-9a-f]\{40\}`.*/\1/p' $GF)
@@ -1595,6 +1596,17 @@ goal_G_GF_CI() {
       want_eq "$g: $wf push run of ${s:0:12}" success "$c"
     done
   done
+  if grep -q '^- P3-5 gate: pushed' $GF; then
+    for h in 'hand run' 'second hand run' 'failing run linux' 'failing run checks-build'; do
+      want_eq "P3-5 record: $h" 1 "$(grep -c "^- P3-5 $h: \`[0-9]*\`" $GF)"
+    done
+    id=$(sed -n 's/^- P3-5 hand run: `\([0-9]*\)`.*/\1/p' $GF); h=$(sed -n 's/^- P3-5 second hand run: `\([0-9]*\)`.*/\1/p' $GF)
+    want_eq "P3-5 second hand run started while the first ran" 1 "$(python3 -c '
+import json, subprocess, sys
+t = lambda i, k: json.loads(subprocess.run(["gh", "run", "view", i, "--json", k], capture_output=True, text=True).stdout or "{}").get(k, "")
+print(1 if t(sys.argv[2], "createdAt") and t(sys.argv[2], "createdAt") < t(sys.argv[1], "updatedAt") else 0)
+' "$id" "$h" 2>&1)"
+  fi
   for h in hand 'second hand'; do
     id=$(sed -n "s/^- P3-5 $h run: \`\\([0-9]*\\)\`.*/\\1/p" $GF)
     [ -n "$id" ] && want_eq "P3-5 $h run $id" "success 0" \
@@ -1604,14 +1616,16 @@ goal_G_GF_CI() {
   if [ -n "$id" ]; then
     want_eq "failing run linux $id: platforms" failure \
       "$(gh run view "$id" --json jobs --jq '.jobs[] | select(.name == "platforms") | .conclusion' 2>&1)"
-    want_re "failing run linux $id: lines of needs and of G-PLAT-IOS, G-PLAT-ANDROID" '^([3-9]|[1-9][0-9]+)$' \
-      "$(gh run view "$id" --log 2>/dev/null | grep -cE 'needs: linux: failure|goal G-PLAT-(IOS|ANDROID): ')"
+    out=$(gh run view "$id" --log 2>/dev/null | awk -F '\t' '$1 == "platforms"')
+    want_ge1 "failing run linux $id: platforms names linux" "$(grep -c 'needs: linux: failure' <<< "$out")"
+    want_ge1 "failing run linux $id: platforms judges G-PLAT-IOS" "$(grep -c 'goal G-PLAT-IOS: ' <<< "$out")"
+    want_ge1 "failing run linux $id: platforms judges G-PLAT-ANDROID" "$(grep -c 'goal G-PLAT-ANDROID: ' <<< "$out")"
   fi
   id=$(sed -n 's/^- P3-5 failing run checks-build: `\([0-9]*\)`.*/\1/p' $GF)
   if [ -n "$id" ]; then
     n=$(awk '$1 == "checks"' ci/goals.txt | wc -l)
     want_eq "failing run checks-build $id: result lines >= $n goals of checks" 1 \
-      "$([ "$(gh run view "$id" --log 2>/dev/null | grep -cE '^.*goal G-[A-Z0-9-]+: (pass|FAIL)')" -ge "$n" ] && echo 1)"
+      "$([ "$(gh run view "$id" --log 2>/dev/null | awk -F '\t' '$1 == "checks"' | grep -cE 'goal G-[A-Z0-9-]+: (pass|FAIL)')" -ge "$n" ] && echo 1)"
   fi
   since=$(git log -1 --format=%cI "$b")
   want_eq "hand and scheduled runs cancelled since the range start" 0 \
