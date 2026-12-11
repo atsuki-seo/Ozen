@@ -306,7 +306,7 @@ Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL
 - **S1931** A test of `core/CMakeLists.txt` that `scripts/run-unit.sh` does not run, or the reverse, or one whose arguments differ, is a finding of `G-CORE-UNIT-LIST` (tier 1).
 - **S1932** `scripts/goals.sh --push-local` runs in a temporary worktree of `HEAD`, removed at the end, and does not read the working tree or `build/` of the repository.
 - **S1933** It runs each push-class goal of `ci/jobs.txt` and `ci/goals.txt` whose tools are present, the self-tests of the `gate` and `wasm` jobs whose tools are present, and `--lint` with `OZEN_PUSH_RANGE=origin/main..HEAD`; it prints `push-local: N goals, P passed, F failed, S not run` with `N = P + F`, and one `not run: GOAL (need TOOL)` line per goal not run; it exits 0 only when `F = 0` and `N ≥ 1`.
-- **S1934** On this machine, `--push-local` runs at least 43 goals and takes at most 300 s.
+- **S1934** On this machine, `--push-local` runs at least 43 goals and takes at most 900 s (300 s until P2-4; the user raised it on 2026-12-11, §9).
 - **S1935** `G-CORE-UNIT` uses `scripts/run-unit.sh` where `ctest` is missing; `G-CLI-TESTS` runs every case whose tools are present and names a case not run.
 
 ### 4.6 Red `main` (K29; D310)
@@ -496,7 +496,7 @@ echo "$n $r"                                    # n >= 1 and r >= n
 
 # G-GF-LOCAL: the local push class (S1932–S1934)
 s=$(date +%s); scripts/goals.sh --push-local | grep '^push-local:'; echo $(( $(date +%s) - s ))
-                                                # /^push-local: (4[3-9]|[5-9][0-9]) goals, \1 passed, 0 failed, [0-9]+ not run$/; <= 300
+                                                # /^push-local: (4[3-9]|[5-9][0-9]) goals, \1 passed, 0 failed, [0-9]+ not run$/; <= 900
 
 # G-GF-RULES: the rules of K28, K31 and K34 are written (S1951–S1953, S1979)
 grep -c 'starts at the commit recorded in its §9' .rulesync/rules/overview.md CLAUDE.md                  # 1 each
@@ -714,7 +714,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Whether the detail lines of a failing goal are enough to find the cause without running it again — Reason a command cannot decide: S1925 and S1967 check that each line names the failed item; whether that is enough to act on is a reader's judgment.
 - Whether to commit the change of the verifiable-plan skill in the dotfiles repository — Reason a command cannot decide: the user's rule asks before each commit of that repository; once the answer is recorded, `G-GF-RULES` checks that it was carried out.
 - Whether the first real release after this plan waits for the tag's `ci.yml` run and goes on — Reason a command cannot decide: no `ci.yml` run of a tag has ever happened (F14), and making a release is the user's decision; S1946, S1947, S1970 and S1971 check the step, the token and the reading of a tag run with fakes.
-- Whether the time of `--push-local` at each phase gate is acceptable in daily work — Reason a command cannot decide: S1934 bounds it at 300 s; whether that cost is worth it is a judgment of the user.
+- Whether the time of `--push-local` at each phase gate is acceptable in daily work — Reason a command cannot decide: S1934 bounds it at 900 s; whether that cost is worth it is a judgment of the user.
 
 ---
 
@@ -986,6 +986,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-pre-push.sh no-real-gh — S1972, the fake `gh` not on `PATH`: `noreply-push` was refused (the real `gh` found no run for the fixture). Restored: pass
 - Mutation check: test-check-ci-green.sh main-schedule-red — S1976, read push runs only: `main-schedule-red`, `main-schedule-red-fixed`, `main-dispatch-red` and `main-fail-job-red` failed. Restored: pass
 - Mutation check: test-check-ci-green.sh main-fail-job-red — S1977, read the hand runs with `fail_job` too: `main-fail-job-red` got status 1. Restored: pass
+- P2-4 time: the user's answer (2026-12-11) to the mismatch of P2-2: raise the bound of S1934 to 900 s and keep every push-class goal in `--push-local` (not: leave the heaviest goals to CI). `G-GF-LOCAL` and §5.2 changed in a `Plan goals:` commit. The run of `G-GF-LOCAL` at this gate: `push-local: 51 goals, 51 passed, 0 failed, 5 not run`, 660 s.
+- P2-4 goals: `G-GF-SAME` passes (`compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`); `G-GF-SELFTESTS` passes 11 of 12 self-tests and `G-GF-TEST-FIRST` finds no commit at fault; both fail only on `test-check-needs.sh` and `check-needs.py`, which P3-2 adds (the mismatch recorded at P1-6).
 
 ## 10. Risks
 

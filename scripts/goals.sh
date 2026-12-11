@@ -1514,7 +1514,7 @@ goal_G_GF_LOCAL() {
   n=$(last_num "$line" 1); p=$(last_num "$line" 2)
   want_eq "goals run >= 43 (${n:-none})" 1 "$([ "${n:-0}" -ge 43 ] && echo 1)"
   want_eq "goals passed = goals run" "${n:-none}" "${p:-none}"
-  want_eq "time $t s <= 300 s" 1 "$([ "$t" -le 300 ] && echo 1)"
+  want_eq "time $t s <= 900 s" 1 "$([ "$t" -le 900 ] && echo 1)"
   grep -E '^(goal .*: FAIL|not run: )' <<< "$out" | head -n 40 | sed 's/^/      | /'
 }
 goal_G_GF_RULES() {
