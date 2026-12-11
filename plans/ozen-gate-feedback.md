@@ -39,6 +39,11 @@
 - **K29** The pre-push hook stops a push onto red `main` unless a pushed commit carries `CI-Fix: <run id>` of that red run (G6, Q40).
 - **K30** `publish` of `release.yml` creates the release only when the `ci.yml` run of the tag succeeded (G6).
 - **K31** Each phase gate of a plan runs the local push class, pushes, and reads the CI runs of that push; the rule is written in `.rulesync/rules/overview.md` and in the user's verifiable-plan skill (G6, Q46).
+- **K32** The check of red `main` reads, besides the push runs, the newest decisive scheduled or hand run of `ci.yml` on `main`, but not a hand run with `fail_job` (G6, Q54).
+- **K33** `scripts/check-gates.py lists` finds a plan in progress none of whose goals reads the `ci.yml` runs, so that a check keeps K31 after this plan (G6).
+- **K34** The template of the verifiable-plan skill (`template.md`) holds the rule of phase gates too, as `SKILL.md` does (K31).
+- **K35** The pre-commit hook runs the fast self-tests of the checkers whose files are staged (G5, Q53).
+- **K36** `has` and the `!TOOL` field count a tool as present only when it runs, not only when `command -v` finds it (G5, Q57).
 - **B-O5** of review r5: the statements that compare a file list with `""` and pass when the folder is missing are rewritten (the leftover of the gate escapes plan's audit).
 - The decisions of the review, taken as given (2026-12-08, the user, "すべて推奨で"):
   - **Q39**: this plan comes after the estimates rest plan and before the judgment consistency plan (C2).
@@ -47,6 +52,10 @@
   - **Q48**: the hole that the estimates rest plan opened (`nominalCutSize`) is closed inside that plan, not here.
   - **Q49**: coverage measurement (gcov) is not planned.
   - Q32 (an earlier review): the commit-time checks may grow by at most 2 s over the time measured at P0-2.
+- The decisions of revision 6 of the structure review, added at P1-6 (2026-12-10, the user, "すべて推奨で"; the text came from the session of that review, which does not write this file):
+  - **Q53**, **Q54**, **Q57**: K35, K32 and K36; K33 and K34 come with them (D316–D320).
+  - **Q55**: the rule of asking before a push stays; D300 adds that a fix of red `main` is offered for a push at once.
+  - **Q56**: no lint of the forms that differ between compiler versions; `G-CORE-C23-SUBSET` and the `c2x` case of `scripts/test-compare-outputs.sh` keep them.
 - `CONTRIBUTING.md`, where it describes the gates, the helpers and the lists.
 
 ### Out of scope (reasons)
@@ -66,7 +75,7 @@
 ### D300. Where to work, when to start, pushes and hand starts [decided]
 
 - **Decision:** Work on `main`; start after the estimates rest plan has ended, when the user says so; ask before every push and every hand start; self-tests before checkers. (2026-12-08, the user: all as recommended)
-- **Recommendation**: work on `main`. P0-2 starts when the user says so, after the estimates rest plan has ended (its tag `er-end` exists, `scripts/plan-goals.txt` holds its header only, and the list of plans says every plan has ended), on a clean working tree. Commits are per task or smaller. The self-test cases of a new or changed checker are committed before the checker, in a commit of their own, and fail there; the commits that add or remove this plan's goals have a subject starting with `Plan goals:`. Ask the user before every push and every hand start of a workflow (the user's rule in `~/.claude/CLAUDE.md`), and run `G-REPO-NOREPLY` before a push. From P2-3 on, the new pre-push hook decides red `main`; a push that fixes it carries `CI-Fix:`.
+- **Recommendation**: work on `main`. P0-2 starts when the user says so, after the estimates rest plan has ended (its tag `er-end` exists, `scripts/plan-goals.txt` holds its header only, and the list of plans says every plan has ended), on a clean working tree. Commits are per task or smaller. The self-test cases of a new or changed checker are committed before the checker, in a commit of their own, and fail there; the commits that add or remove this plan's goals have a subject starting with `Plan goals:`. Ask the user before every push and every hand start of a workflow (the user's rule in `~/.claude/CLAUDE.md`), and run `G-REPO-NOREPLY` before a push. From P2-3 on, the new pre-push hook decides red `main`; a push that fixes it carries `CI-Fix:`. While `main` is red, ask about the push as soon as the commit that fixes it exists, and do not bundle it with other work (Q55, 2026-12-10).
   - Reason: the estimates rest plan changes `scripts/goals.sh`, the workflows and the hooks until its end, the same files as this plan. The estimates rest plan's amendment ("pushes are done by the agent with no question") was in force while 15 pushes went onto red `main`; asking keeps a person at each push until K29 stands.
 - Alternative: let the agent push at each phase gate without asking, as the amendment of the estimates rest plan did.
 
@@ -172,6 +181,41 @@
 - **Recommendation**: `ci.yml` gets a hand-run input `fail_job` (`none`, the default; `linux`; `checks-build`). With `linux`, the first step of `linux` after the checkout exits 1; with `checks-build`, the build step of `checks` exits 1 before building. Both steps run only when `github.event_name == 'workflow_dispatch'`, which `G-REPO-WORKFLOWS` checks. At P3-5, one hand run with `fail_job=linux` shows that `platforms` runs, fails naming `linux`, and still judges the iOS and Android goals; one with `fail_job=checks-build` shows that the goals of `checks` print their results. `G-GF-CI` reads both.
   - Reason: S1942 and S1943 check the text of the workflows only; whether GitHub runs the steps as written is seen only in a run whose upstream job failed, and a red `main` must not be made for that.
 - Alternative: hand the real path of K26 over (§8), and see it at the next real failure.
+
+### D316. Which runs decide red `main` [decided]
+
+- **Decision:** The red check reads the newest decisive push run and the newest decisive scheduled or hand run of `ci.yml` on `main`, leaving out a hand run with `fail_job`. (2026-12-10, the user: all as recommended)
+- **Recommendation**: `scripts/check-ci-green.sh --main` reads, as S1936 does, the newest push run of `main` that succeeded or has a failed job, and also the newest run of `main` whose event is `schedule` or `workflow_dispatch` and that succeeded or has a failed job, leaving out a hand run whose input `fail_job` is not `none` (D315; `ci.yml` names it in its `run-name`). `main` is red when either run is red; the trailer `CI-Fix: ID` names the red run. Placed in P2-3.
+  - Reason: S1936 reads push runs only, so a red run of the schedule class (`fuzz`, `ios`, `android`, `platforms`) does not stop a push; a hand run that fails on purpose must not.
+- Alternative: read the push runs only, as S1936.
+
+### D317. A check that a plan reads its CI runs [decided]
+
+- **Decision:** `check-gates.py lists` finds a plan of `scripts/plan-goals.txt` none of whose goals reads the `ci.yml` runs. (2026-12-10, the user: all as recommended)
+- **Recommendation**: for each plan named in `scripts/plan-goals.txt`, `lists` (tier 1) wants at least one goal of that plan whose name ends in `-CI` and whose text, with its helpers, calls `gh run`; otherwise `PLAN: in progress, but none of its goals reads the CI runs (G-*-CI)`. Placed in P4-1.
+  - Reason: K31 is a sentence only; after this plan no check keeps a plan from leaving CI to its end.
+- Alternative: keep K31 as text only.
+
+### D318. The template of the skill [decided]
+
+- **Decision:** The rule of S1953 goes into `template.md` of the verifiable-plan skill too, and `G-GF-RULES` reads both files. (2026-12-10, the user: all as recommended)
+- **Recommendation**: the sentence of `template.md` that says a task does not push (`push はしない`, line 182 on 2026-12-10) is replaced by the rule of phase gates in general words, as in `SKILL.md`; `G-GF-RULES` wants the rule in both files and `push はしない` in neither. Placed in P4-1; the skill is the user's file, so no standing gate keeps it.
+  - Reason: a change of `SKILL.md` alone leaves the template saying the opposite.
+- Alternative: change `SKILL.md` only.
+
+### D319. Fast self-tests at commit time [decided]
+
+- **Decision:** The pre-commit hook runs the fast self-tests (`fast` in `scripts/selftests.txt`) of the checkers whose files are staged. (2026-12-10, the user: all as recommended)
+- **Recommendation**: a line of `scripts/selftests.txt` may hold the field `fast` when its self-test takes at most 5 s here (`test-goals.sh` is about 3 s). When the index holds a change of `scripts/goals.sh` or of a checker of a `fast` line, the hook runs those self-tests after the lint and refuses the commit when one fails, showing its `FAIL` lines. A commit that touches no such file runs none. The time is outside the budget of S1916, which is measured with a clean index. Placed in P2-1, after K24.
+  - Reason: two faults of the review's C1 (#17d, #17e) were self-tests left behind by a checker change, found only in CI.
+- Alternative: keep self-tests in CI and at `--push-local` only.
+
+### D320. A tool is present when it runs [decided]
+
+- **Decision:** `has` and the `!TOOL` field want `command -v` and a light call of the tool that exits 0. (2026-12-10, the user: all as recommended)
+- **Recommendation**: `has TOOL` and the `!TOOL` field of S1926 count a tool as present only when `command -v` finds it and its light call exits 0: `TOOL --version` for most tools, `java -version` for `java`; `ozen-release` stays the file test. A tool found but not running is missing: `skip: CHECKER (need TOOL)` here, a failure under `GITHUB_ACTIONS=true`. Placed in P2-1.
+  - Reason: on 2026-12-10 `node` failed to start here (a missing shared library) while `command -v node` found it, so the goals and self-tests that need `node` failed instead of being skipped.
+- Alternative: `command -v` only, as S1926.
 
 ---
 
@@ -317,6 +361,16 @@ Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL
 - **S1974** A hand run of `ci.yml` with `fail_job=linux` ends with `platforms` failed, its log has `needs: linux: failure` and a result line of `G-PLAT-IOS` and of `G-PLAT-ANDROID`; a hand run with `fail_job=checks-build` has a result line of each goal of `checks` in its log; the steps of `fail_job` run only on `workflow_dispatch` (`G-REPO-WORKFLOWS`).
 - **S1975** `G-CORE-C23-SUBSET` needs `gcc` and `clang` and wants at least 2 toolchains.
 
+### 4.13 Added at P1-6 (K32–K36; D316–D320)
+
+- **S1976** `scripts/check-ci-green.sh --main` also reads the newest `ci.yml` run of `main` whose event is `schedule` or `workflow_dispatch` and that succeeded or has a failed job, leaving out a hand run whose title names `fail_job=` other than `none`; when that run is red it prints `main is red: run ID of SHA (EVENT)` and exits 1, unless a commit of `RANGE` has the trailer `CI-Fix: ID` of that run.
+- **S1977** A red push run with a green scheduled run, or a green push run with a red scheduled run, is red; a red hand run with `fail_job` and a green push run is green.
+- **S1978** `scripts/check-gates.py lists` finds `PLAN: in progress, but none of its goals reads the CI runs (G-*-CI)` when no goal listed for that plan in `scripts/plan-goals.txt` has a name ending in `-CI` and a text, with its helpers, that calls `gh run`.
+- **S1979** `template.md` of the verifiable-plan skill holds the rule of S1953 and no sentence that a task or a gate does not push (`push はしない`); `G-GF-RULES` reads it with `SKILL.md`.
+- **S1980** A line of `scripts/selftests.txt` may hold the field `fast`; when the index holds a change of `scripts/goals.sh` or of the checker of a `fast` line, the pre-commit hook runs those self-tests after the lint and refuses the commit when one fails, showing its `FAIL` lines; with no such staged path it runs none.
+- **S1981** Each self-test of a `fast` line ends within 5 s here (`G-GF-FAST`).
+- **S1982** `has TOOL` and the `!TOOL` field count a tool as present only when `command -v` finds it and its light call exits 0; a tool whose call fails gives `skip: CHECKER (need TOOL)` here and a failure under `GITHUB_ACTIONS=true`.
+
 ---
 
 ## 5. Machine-checked goals
@@ -350,9 +404,9 @@ GF_BASE=$(awk -v p="$GF" '$1 == "#" && $2 == "range-start" && $3 == p { print $4
 [ -n "$GF_BASE" ] && git merge-base --is-ancestor "$GF_BASE" HEAD   # else the goal fails: "no range start"
 
 # G-GF-DECISIONS: every decision of §2 is decided and recorded (P0-1)
-grep -c '^### D[0-9]*\. .*\[decided\]' $GF      # 16
+grep -c '^### D[0-9]*\. .*\[decided\]' $GF      # 21
 grep -c '^### D[0-9]*\. .*\[open\]' $GF         # 0
-grep -c '^- \*\*Decision:\*\*' $GF              # 16
+grep -c '^- \*\*Decision:\*\*' $GF              # 21
 
 # G-GF-COVERAGE: every S item has a row in §5.3; every §8 item has a reason (P4-2)
 diff <(sed -n '/^## 4\./,/^## 5\./p' $GF | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
@@ -435,14 +489,22 @@ echo "$n $r"                                    # n >= 1 and r >= n
 s=$(date +%s); scripts/goals.sh --push-local | grep '^push-local:'; echo $(( $(date +%s) - s ))
                                                 # /^push-local: (4[3-9]|[5-9][0-9]) goals, \1 passed, 0 failed, [0-9]+ not run$/; <= 300
 
-# G-GF-RULES: the rules of K28 and K31 are written (S1951–S1953)
+# G-GF-RULES: the rules of K28, K31 and K34 are written (S1951–S1953, S1979)
 grep -c 'starts at the commit recorded in its §9' .rulesync/rules/overview.md CLAUDE.md                  # 1 each
 grep -c 'runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs' .rulesync/rules/overview.md CLAUDE.md  # 1 each
 SK=~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md
+TP=~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/template.md
 grep -cE 'フェーズゲート.*(push|プッシュ).*CI|フェーズゲート.*CI.*(push|プッシュ)' $SK              # >= 1
+grep -cE 'フェーズゲート.*(push|プッシュ).*CI|フェーズゲート.*CI.*(push|プッシュ)' $TP              # >= 1
+cat $SK $TP | grep -c 'push はしない'                                                              # 0
 if grep -q '^- Skill commit: yes' $GF; then
-  git -C ~/Documents/Personal/dotfiles status --porcelain -- claude/skills/verifiable-plan/SKILL.md     # empty
+  git -C ~/Documents/Personal/dotfiles status --porcelain -- claude/skills/verifiable-plan/SKILL.md \
+    claude/skills/verifiable-plan/template.md                                                         # empty
 fi
+
+# G-GF-FAST: each fast self-test ends within 5 s here (S1981)
+awk '$1 !~ /^#/ && / fast( |$)/' scripts/selftests.txt | wc -l                   # >= 1
+# for each such line, the self-test (the fields after the checker that are not @JOB, !TOOL or fast): <= 5000 ms
 
 # G-GF-DOCS: CONTRIBUTING.md names the new helpers, lists and scripts (S1954)
 for w in want_last 'has TOOL' scripts/core-libc-allowed.txt scripts/cli-case-tools.txt --push-local \
@@ -563,6 +625,13 @@ grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
 | S1973 | CLI case tools | `test-run-cli-tests.sh` `case-tool-missing`, `case-tool-ci-fails`, `case-tool-unknown-case` | run every case | P2-2 |
 | S1974 | real path on GitHub | `G-GF-CI` (the two failing hand runs of P3-5); `test-goals.sh` `workflows-fail-job-push` (a `fail_job` step without the event condition fails `G-REPO-WORKFLOWS`) | drop `!cancelled()` from a later step of `platforms` | P3-2, P3-5 |
 | S1975 | tools | `test-goals.sh` `c23-one-toolchain` (fails), `c23-no-clang` (fails with `need`) | keep `[1-9][0-9]* toolchains` | P1-3 |
+| S1976 | other run classes | `test-check-ci-green.sh` `main-schedule-red` (stops), `main-schedule-red-fixed` (the trailer of that run passes), `main-dispatch-red` (stops) | read push runs only | P2-3 |
+| S1977 | combinations | `test-check-ci-green.sh` `main-push-red-schedule-green` (red), `main-fail-job-red` (green) | read the hand runs with `fail_job` too | P2-3 |
+| S1978 | plan without a CI goal | `test-check-gates.sh` `plan-ci-goal-ok`, `plan-ci-goal-missing`, `plan-ci-goal-no-gh` (a `-CI` goal that does not call `gh run`); `G-REPO-SETUP` | accept any goal | P4-1 |
+| S1979 | rule text | `G-GF-RULES` | change `SKILL.md` only | P4-1 |
+| S1980 | hook | `test-pre-commit.sh` `fast-selftest-fails` (a staged `scripts/goals.sh` whose fast self-test fails is refused, with its `FAIL` line), `fast-selftest-passes`, `fast-selftest-not-staged` (no staged checker: none runs), `fast-selftest-slow-line` (a line without `fast` does not run) | run no self-test | P2-1 |
+| S1981 | time | `G-GF-FAST` | mark a slow self-test `fast` | P2-1 |
+| S1982 | broken tool | `test-goals.sh` `has-broken-tool` (a `node` that exits 127: `has` returns 1); `test-check-selftests.sh` `tool-broken` (`skip: … (need node)`), `tool-broken-ci` (a failure under `GITHUB_ACTIONS=true`) | `command -v` only | P2-1 |
 
 **Independent audit (2026-12-08)**: 38 findings (21 on missing aspects, 2 on hand-overs, 10 on the goal commands, 5 on the facts). 35 were taken whole and 3 in part:
 - The audit's "check that the commit of the skill was made" is taken in part: `G-GF-RULES` reads the dotfiles repository only when §9 records the user's yes (`- Skill commit: yes`); whether to commit stays the user's choice (§8).
@@ -579,7 +648,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 0 — Decisions and preparation (no change to the gates)
 
-- **P0-1** Decide D300–D315 with the user and write the decisions into this file. Done when: `G-GF-DECISIONS` gives 16, 0, 16.
+- **P0-1** Decide D300–D315 with the user and write the decisions into this file. Done when: `G-GF-DECISIONS` gives 16, 0, 16 (21, 0, 21 since D316–D320 were added at P1-6).
 - **P0-2** Start. Precondition: the user asked to start; the estimates rest plan has ended (`git tag -l er-end` prints `er-end`; `grep -c '^G-' scripts/plan-goals.txt` gives 0); `git status --short` is empty; `main` is green (the newest decisive `ci.yml` push run succeeded). Move this file from the review's drafts into `plans/` and commit it. Record in §9: `- Range start: <SHA of HEAD>`; three runs of `scripts/goals.sh --lint` and their median (`LINT_BASE_MS`); the summary-only sites of `scripts/goals.sh` with their lines and forms (F2 again); the statements of F12; the tag reads that the widened `plans` check of S1948 would find (a draft run outside the repository); the self-tests that read `build/core-gcc-release/ozen` (F6); the line numbers of §3 again; the count of contexts of `scripts/compare-outputs.py` on two builds of `HEAD` by `scripts/build-plain.sh` (0 differ). Done when: `grep -c '^- Range start: [0-9a-f]\{40\}$' plans/ozen-gate-feedback.md` gives 1; `grep -c '^- P0-2 record:' plans/ozen-gate-feedback.md` gives 1.
 - **P0-3** Goals, in a commit whose subject starts with `Plan goals:`. Turn §5.2 into `goal_G_GF_*` with `LINT_BASE_MS` from P0-2; write `scripts/plan-goals.txt` with the `# range-start` line; add this plan to the list of plans in `.rulesync/rules/overview.md` with the in-progress sentence and the prefix `G-GF-*`; copy into the generated files by hand. Done when: `scripts/goals.sh --list` lists every `G-GF-*` of §5.2; `G-GF-DECISIONS` passes; `scripts/goals.sh --lint` exits 0.
 
@@ -594,9 +663,9 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 2 — Before the push
 
-- **P2-1** K24: the cases of S1926, S1927, S1963 and S1964; then `has`, `scripts/check-selftests.sh`, the readers in `scripts/check-gates.py`, the `!TOOL` fields of `scripts/selftests.txt`, `G-REPO-SELFTESTS` without `cmake ctest`, `G-REPO-SELFTEST-COVERAGE`. Done when: `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` and `G-REPO-GATES-NEED` pass here with `--local` (§9: count, skipped and time); the self-tests pass; mutations recorded.
+- **P2-1** K24: the cases of S1926, S1927, S1963 and S1964; then `has`, `scripts/check-selftests.sh`, the readers in `scripts/check-gates.py`, the `!TOOL` fields of `scripts/selftests.txt`, `G-REPO-SELFTESTS` without `cmake ctest`, `G-REPO-SELFTEST-COVERAGE`. Then K36: the cases of S1982; then the light calls of `has` and of `!TOOL`. Then K35: the cases of S1980; then the field `fast` in `scripts/selftests.txt` and in `scripts/check-selftests.sh`, and the hook. Done when: `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` and `G-REPO-GATES-NEED` pass here with `--local` (§9: count, skipped and time); `G-GF-FAST` passes; the self-tests pass; mutations recorded.
 - **P2-2** K25: `scripts/test-build-configs.sh`, `scripts/test-run-unit.sh`, the cases of S1931–S1933, S1935, S1966 and S1973; then `scripts/build-configs.sh`, `scripts/run-unit.sh`, `scripts/cli-case-tools.txt` and `scripts/run-cli-tests.sh`, `G-CORE-UNIT-LIST`, `--push-local`, the fallbacks of `G-CORE-UNIT` and `G-CLI-TESTS`. Run `--push-local -j 1` once and compare its result per goal with the default run (S1969). Done when: `G-GF-LOCAL` and `G-CORE-UNIT-LIST` pass; §9 has `- Serial check: same results`; mutations recorded.
-- **P2-3** K29: `scripts/test-check-ci-green.sh`, the cases of S1939 and S1972 in `scripts/test-pre-push.sh`; then `scripts/check-ci-green.sh` and `.githooks/pre-push`. Done when: the self-tests pass; `scripts/check-ci-green.sh --main --range HEAD~1..HEAD` prints `main is green` or `main is red` (a real answer, recorded in §9); mutations recorded.
+- **P2-3** K29 and K32: `scripts/test-check-ci-green.sh` with the cases of S1976 and S1977, the cases of S1939 and S1972 in `scripts/test-pre-push.sh`; then `scripts/check-ci-green.sh` and `.githooks/pre-push`. Done when: the self-tests pass; `scripts/check-ci-green.sh --main --range HEAD~1..HEAD` prints `main is green` or `main is red` (a real answer, recorded in §9); mutations recorded.
 - **P2-4** Gate: `G-GF-LOCAL`; ask the user; push (the new pre-push hook runs on this push; §9 records its output); read the runs; record `- P2-4 gate: pushed \`<SHA>\` …`. Done when: `G-GF-LOCAL`, `G-GF-SELFTESTS`, `G-GF-TEST-FIRST`, `G-GF-SAME` and `G-GF-CI` pass.
 
 ### Phase 3 — CI and release
@@ -609,7 +678,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 4 — Rules, documents and the end
 
-- **P4-1** K31 and documents: the sentence of D312 in `.rulesync/rules/overview.md` and the generated files; `CONTRIBUTING.md` (S1954); the change of the verifiable-plan skill in `~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md`; ask the user whether to commit it in that repository, and record the answer in §9 as `- Skill commit: yes|no`. Done when: `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
+- **P4-1** K31, K33, K34 and documents: the cases of S1978; then the rule of `lists`; the sentence of D312 in `.rulesync/rules/overview.md` and the generated files; `CONTRIBUTING.md` (S1954); the change of the verifiable-plan skill in `~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md` and `template.md` (S1979); ask the user whether to commit it in that repository, and record the answer in §9 as `- Skill commit: yes|no`. Done when: `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
 - **P4-2** Coverage audit: compare §9 with the S items and §5.3; judge each §8 item again; ask an independent subagent the audit question of the verifiable-plan method, with the sources of the self-tests; add tests or write the reason in §9. Done when: `G-GF-COVERAGE` gives empty and 0; §9 has a line `- Coverage audit: <k> findings, <m> taken`.
 - **P4-3** Final gate: `G-GF-LOCAL`; ask the user; push; run every goal of §5; record `- P4-3 gate: pushed \`<SHA>\` …`. Done when: `G-GF-ALL` and `G-GF-CI` pass and §9 has the record.
 - **P4-4** End, in a commit whose subject starts with `Plan goals:`: remove every `goal_G_GF_*` and `LINT_BASE_MS`; leave `scripts/plan-goals.txt` with its header only; in `.rulesync/rules/overview.md`, drop the in-progress sentence and put back "Every plan below has ended"; copy into the generated files; record `- Retired goals: <date>, <commit>` in §9; ask the user before the push. Done when: `grep -c '^goal_G_GF_' scripts/goals.sh` gives 0; `grep -c '^G-' scripts/plan-goals.txt` gives 0; `G-REPO-SETUP` passes; after the push, `scripts/goals.sh G-REPO-RULESYNC` passes (read from the `agents` run).
@@ -863,6 +932,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - P1-6 lint time: `G-GF-LINT-TIME` measured 6969 ms (7026 6913 6969) once and failed by 24 ms, then 6854 ms (6900 6854 6845) and passed. The lint of the range start takes 4848 ms here now (4856 4848 4839); the tier-2 goals cost about 1.5 s since `yaml`, `jsonschema` and `openpyxl` are present (`G-REPO-WORKFLOWS` and `G-VOCAB-CHECK-FAST` were skipped at P1-3). The margin is under 100 ms; `G-REPO-SPDX` alone takes 2.2 s (two runs of `scripts/check-spdx.sh`, the same as at the range start).
 - P1-6 `G-GF-SELFTESTS` and `G-GF-TEST-FIRST`: their commands of §5.2 cover the whole plan (12 self-tests, 12 checkers), so they cannot pass at P1-6, which names them in its "Done when". Here: `G-GF-SELFTESTS` passes the eight self-tests that exist and fails the four of P2 and P3 (`test-build-configs`, `test-run-unit`, `test-check-ci-green`, `test-check-needs`: no such script); `G-GF-TEST-FIRST` finds no commit at fault and fails on the seven checkers that P2 and P3 change (`never changed`).
 - P1-6 here: the lint passes (38 goals; tier 2 runs, every tool present). Of the 50 goals of the jobs `linux`, `checks`, `determinism` and `agents` with `--local` (11 min 46 s), 46 passed; `G-CORE-UNIT` failed and was fixed (above); `G-VOCAB-CHECK` fails for the MEXT file (above); `G-PLAT-LINUX` needs `swiftc`, `java` and `javac`, which are not here; `G-REPO-TOOLS` fails since the tools here are not the pinned ones (gcc 16.2.1, clang 23.1.5, cmake 4.5.1, node 24.22.3, python3 3.14.10, pyyaml 6.0.4, jsonschema 4.26.0). `G-GF-UNCHANGED`, `G-GF-SAME`, `G-GF-DETAILS` and `G-GF-PICKS` pass.
+- P1-6 amendment: K32–K36 with D316–D320 and S1976–S1982, the addition of Q55 to D300 and the record of Q56 (§1), from revision 6 of the structure review (`~/Documents/ipsj89-review/ozen-structure-redesign.md`, R6.4.1 and R6.8; decided on 2026-12-10, the user: "すべて推奨で"). The session of that review sent the text; this session wrote it here. New plan goal `G-GF-FAST`; `G-GF-DECISIONS` counts 21; `G-GF-RULES` reads `template.md` too. The fact of K36 is seen here: on 2026-12-10 `node` did not start while `command -v node` found it; the user fixed it on 2026-12-11.
 
 ## 10. Risks
 

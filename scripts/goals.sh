@@ -1278,9 +1278,9 @@ goal_G_GF_DECISIONS() {
   local GF=plans/ozen-gate-feedback.md b
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
-  want_eq "decided" 16 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $GF)"
+  want_eq "decided" 21 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $GF)"
   want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $GF)"
-  want_eq "decision lines" 16 "$(grep -c '^- \*\*Decision:\*\*' $GF)"
+  want_eq "decision lines" 21 "$(grep -c '^- \*\*Decision:\*\*' $GF)"
 }
 goal_G_GF_COVERAGE() {
   local GF=plans/ozen-gate-feedback.md b
@@ -1415,6 +1415,7 @@ goal_G_GF_LOCAL() {
 }
 goal_G_GF_RULES() {
   local GF=plans/ozen-gate-feedback.md b f SK=$HOME/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md
+  local TP=$HOME/Documents/Personal/dotfiles/claude/skills/verifiable-plan/template.md
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
   for f in .rulesync/rules/overview.md CLAUDE.md; do
@@ -1425,8 +1426,12 @@ goal_G_GF_RULES() {
   done
   want_ge1 "skill: phase gates push and read CI" \
     "$(grep -cE 'フェーズゲート.*(push|プッシュ).*CI|フェーズゲート.*CI.*(push|プッシュ)' "$SK" 2>/dev/null)"
+  want_ge1 "template: phase gates push and read CI" \
+    "$(grep -cE 'フェーズゲート.*(push|プッシュ).*CI|フェーズゲート.*CI.*(push|プッシュ)' "$TP" 2>/dev/null)"
+  want_eq "skill and template: no 'push はしない'" 0 "$(cat "$SK" "$TP" 2>/dev/null | grep -c 'push はしない')"
   if grep -q '^- Skill commit: yes' $GF; then
-    want_eq "skill committed" "" "$(git -C "$HOME/Documents/Personal/dotfiles" status --porcelain -- claude/skills/verifiable-plan/SKILL.md 2>&1)"
+    want_eq "skill committed" "" "$(git -C "$HOME/Documents/Personal/dotfiles" status --porcelain -- \
+      claude/skills/verifiable-plan/SKILL.md claude/skills/verifiable-plan/template.md 2>&1)"
   fi
 }
 goal_G_GF_DOCS() {
@@ -1476,6 +1481,18 @@ goal_G_GF_CI() {
     "$(gh run list --workflow ci.yml -L 100 --json event,conclusion,createdAt \
        --jq "[.[] | select(.event != \"push\" and .conclusion == \"cancelled\" and .createdAt >= \"$since\")] | length" 2>&1)"
 }
+goal_G_GF_FAST() {
+  local GF=plans/ozen-gate-feedback.md b line t s ms
+  b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
+  { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
+  want_ge1 "fast lines" "$(awk '$1 !~ /^#/ && / fast( |$)/' scripts/selftests.txt | wc -l)"
+  while IFS= read -r line; do
+    t=$(awk '{ for (i = 2; i <= NF; i++) if ($i !~ /^[@!]/ && $i != "fast") printf "%s ", $i }' <<< "$line")
+    s=$(date +%s%N); bash -c "$t" >/dev/null 2>&1; ms=$(( ($(date +%s%N) - s) / 1000000 ))
+    want_eq "fast: $t($ms ms) <= 5000 ms" 1 "$([ "$ms" -le 5000 ] && echo 1)"
+  done < <(awk '$1 !~ /^#/ && / fast( |$)/' scripts/selftests.txt)
+}
+
 goal_G_GF_ALL() {
   local GF=plans/ozen-gate-feedback.md b
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)

@@ -7,6 +7,7 @@ G-GF-COVERAGE plans/ozen-gate-feedback.md
 G-GF-DECISIONS plans/ozen-gate-feedback.md
 G-GF-DETAILS plans/ozen-gate-feedback.md
 G-GF-DOCS plans/ozen-gate-feedback.md
+G-GF-FAST plans/ozen-gate-feedback.md
 G-GF-LINT-TIME plans/ozen-gate-feedback.md
 G-GF-LOCAL plans/ozen-gate-feedback.md
 G-GF-PICKS plans/ozen-gate-feedback.md
