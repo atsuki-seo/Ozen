@@ -34,7 +34,7 @@ for r in json.loads(sys.argv[1] or "[]"):
       echo "no finished ci.yml run of $sha on $branch within $wait s"
       exit 1
     fi
-    sleep 30
+    sleep "${OZEN_CI_POLL:-30}"
   done
 fi
 
@@ -81,14 +81,15 @@ while read -r kind id sha conclusion event; do
   [ "$kind" = push ] || suffix=" ($event)"
   failed_jobs=""
   if [ "$conclusion" != success ]; then
-    failed_jobs=$(gh run view "$id" --json jobs 2>/dev/null | python3 -B -c '
+    view=$(gh run view "$id" --json jobs 2>&1) || unknown "gh run view $id failed: $(tail -n 1 <<< "$view")"
+    failed_jobs=$(python3 -B -c '
 import json, sys
 try:
     jobs = json.load(sys.stdin).get("jobs", [])
 except ValueError:
     jobs = []
 print(", ".join(j["name"] for j in jobs if j.get("conclusion") == "failure"))
-')
+' <<< "$view")
     [ "$conclusion" = failure ] || [ -n "$failed_jobs" ] || continue
   fi
   done_kinds="$done_kinds$kind "
