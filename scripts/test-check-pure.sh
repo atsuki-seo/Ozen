@@ -54,5 +54,12 @@ gcc -c "$work/list/e.c" -o "$work/list/e.o" && ar rcs "$work/list/lib.a" "$work/
 printf 'memcpy\tcopies\nputs\tthe case of a name added to the list\n' > "$work/list/allowed.txt"
 expect allowed-from-list "pure: 0 disallowed symbols, 1 disallowed includes" 1 --allowed "$work/list/allowed.txt" "$work/list" "$work/list/lib.a"
 
+mkdir -p "$work/san"
+printf 'void __asan_report_load8(unsigned long);\nvoid __ubsan_handle_add_overflow_abort(void *, void *, void *);\nint s(unsigned long p) { __asan_report_load8(p); __ubsan_handle_add_overflow_abort(0, 0, 0); return 0; }\n' > "$work/san/s.c"
+gcc -c "$work/san/s.c" -o "$work/san/s.o" && ar rcs "$work/san/lib.a" "$work/san/s.o"
+expect san-runtime-ok "pure: 0 disallowed symbols, 0 disallowed includes" 0 --san "$work/ok" "$work/san/lib.a"
+expect asan-in-release "pure: 2 disallowed symbols, 0 disallowed includes" 1 "$work/ok" "$work/san/lib.a"
+expect san-with-list "pure: 0 disallowed symbols, 1 disallowed includes" 1 --san --allowed "$work/list/allowed.txt" "$work/list" "$work/list/lib.a"
+
 echo "test-check-pure: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

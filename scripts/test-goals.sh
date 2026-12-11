@@ -466,7 +466,30 @@ printf 'print("severity: 0 examples, 0 mismatched; categories: 0 examples, 0 mis
 env_expect severity-empty "$r" G-TYPE-SEVERITY-TABLE "goal G-TYPE-SEVERITY-TABLE: FAIL (1 of 1 checks)" 1 "" X=1
 
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"; cp "$here/check-pure.sh" "$r/scripts/"; echo 'int f(void) { return 0; }' > "$r/core/src/a.c"
-env_expect pure-without-libraries "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 "" X=1
+env_expect pure-without-libraries "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (2 of 2 checks)" 1 "" X=1
+
+# G-CORE-PURE over the four configurations (S1908)
+pure_repo() {
+  local r c
+  r=$(new_repo)
+  mkdir -p "$r/core/src" "$r/scripts"
+  cp "$here/check-pure.sh" "$here/core-libc-allowed.txt" "$r/scripts/"
+  echo 'int f(void) { return 0; }' > "$r/core/src/a.c"
+  for c in core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release; do
+    mkdir -p "$r/build/$c"
+    gcc -c "$r/core/src/a.c" -o "$r/build/$c/a.o" && ar rcs "$r/build/$c/libozen.a" "$r/build/$c/a.o"
+  done
+  printf '%s\n' "$r"
+}
+r=$(pure_repo)
+env_expect pure-four-configs-clean "$r" G-CORE-PURE "goal G-CORE-PURE: pass (2 checks)" 0 "" X=1
+r=$(pure_repo)
+printf '#include <stdio.h>\nvoid *h(void) { return fopen("x", "r"); }\n' > "$r/build/h.c"
+gcc -c "$r/build/h.c" -o "$r/build/core-clang-debug-san/h.o" && ar rcs "$r/build/core-clang-debug-san/libozen.a" "$r/build/core-clang-debug-san/h.o"
+env_expect pure-four-configs "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 2 checks)" 1 \
+  "      | disallowed symbol: build/core-clang-debug-san/libozen.a: fopen" X=1
+r=$(pure_repo); rm -f "$r/build/core-gcc-debug-san/libozen.a"
+env_expect pure-config-missing "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 2 checks)" 1 "" X=1
 
 r=$(new_repo); mkdir -p "$r/tests/golden/a/deep"; echo 'x' > "$r/tests/golden/a/one.ozen"; echo 'x' > "$r/tests/golden/a/deep/two.ozen"
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *deep/two.ozen*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
@@ -1168,7 +1191,7 @@ env_expect details-unit "$r" G-CORE-UNIT "goal G-CORE-UNIT: FAIL (4 of 5 checks)
 r=$(new_repo)
 fake "$r" scripts/check-pure.sh 'echo "disallowed symbol: build/core-gcc-release/libozen.a: fopen" >&2; echo "pure: 1 disallowed symbols, 0 disallowed includes"; exit 1'
 not_line="      | pure: 1 disallowed symbols, 0 disallowed includes"
-env_expect details-pure "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (1 of 1 checks)" 1 \
+env_expect details-pure "$r" G-CORE-PURE "goal G-CORE-PURE: FAIL (2 of 2 checks)" 1 \
   "      | disallowed symbol: build/core-gcc-release/libozen.a: fopen" X=1
 
 r=$(new_repo); tools_bin "$r" gcc clang cmake ctest nm objdump ar node; py_stubs "$r"
