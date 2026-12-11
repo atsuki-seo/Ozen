@@ -1580,6 +1580,11 @@ def cmd_workflows(repo):
             shell = "\n".join(line for _, _, line in w.run_lines(job))
             if job_uses_gh(repo, goals, shell) and "GH_TOKEN: ${{ github.token }}" not in text:
                 findings.append("%s: runs gh without GH_TOKEN: ${{ github.token }}" % job)
+    release = Workflow(repo, "release.yml")
+    for job in release.jobs:
+        shell = "\n".join(line for _, _, line in release.run_lines(job))
+        if job_uses_gh(repo, goals, shell) and "GH_TOKEN: ${{ github.token }}" not in "\n".join(release.jobs[job]):
+            findings.append("%s: runs gh without GH_TOKEN: ${{ github.token }}" % job)
     jobs_wf = {}
     for _, s in data_lines(repo, "ci/jobs.txt"):
         parts = s.split()

@@ -344,6 +344,12 @@ r = yaml.safe_load(open(sys.argv[2]))
 want(r.get("on", r.get(True)) == {"push": {"tags": ["v*"]}}, "release: only v* tags")
 pub = steps(r.get("jobs") or {}, "publish")
 made = [i for i, s in enumerate(pub) if "gh release create" in s]
+pub_raw = ((r.get("jobs") or {}).get("publish") or {}).get("steps") or []
+tag = [i for i, st in enumerate(pub_raw) if "check-release-tag.sh" in str(st.get("run", ""))]
+wait = [i for i, st in enumerate(pub_raw) if str(st.get("run", "")).strip() == 'bash scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600']
+got = [i for i, st in enumerate(pub_raw) if "download-artifact" in str(st.get("uses", ""))]
+want(len(wait) == 1 and tag and made and got and tag[0] < wait[0] < min(got[0], made[0]),
+     "release: publish waits for the ci.yml run of the tag after the tag check, before the download and the release")
 ran = [i for i, s in enumerate(pub) if "goals.sh --job publish" in s]
 want(len(made) == 1 and len(ran) == 1 and made[0] < ran[0], "release: --job publish after the release")
 want(any("goals-publish" in s for s in pub[ran[0]:] if ran), "release: goals-publish")

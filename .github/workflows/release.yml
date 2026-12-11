@@ -156,10 +156,14 @@ jobs:
     permissions:
       contents: write
       actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Check that the tag matches VERSION
         run: bash scripts/check-release-tag.sh "$GITHUB_REF_NAME"
+      - name: Wait for the ci.yml run of the tag, and go on only when it succeeded
+        run: bash scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600
       - uses: actions/download-artifact@v4
         with:
           pattern: release-*
@@ -170,12 +174,8 @@ jobs:
           bash scripts/make-release.sh sums
           cat dist/SHA256SUMS
       - name: Create the release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/SHA256SUMS --title "Ozen $GITHUB_REF_NAME" --notes "Ozen ${GITHUB_REF_NAME#v}. See reference/ for the language, and SHA256SUMS for the checksums."
       - name: Check the published release (ci/goals.txt)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/goals.sh --job publish
       - uses: actions/upload-artifact@v4
         if: always()
