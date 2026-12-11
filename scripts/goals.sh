@@ -1382,9 +1382,9 @@ goal_G_GF_DECISIONS() {
   local GF=plans/ozen-gate-feedback.md b
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
-  want_eq "decided" 21 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $GF)"
+  want_eq "decided" 22 "$(grep -c '^### D[0-9]*\. .*\[decided\]' $GF)"
   want_eq "open" 0 "$(grep -c '^### D[0-9]*\. .*\[open\]' $GF)"
-  want_eq "decision lines" 21 "$(grep -c '^- \*\*Decision:\*\*' $GF)"
+  want_eq "decision lines" 22 "$(grep -c '^- \*\*Decision:\*\*' $GF)"
 }
 goal_G_GF_COVERAGE() {
   local GF=plans/ozen-gate-feedback.md b

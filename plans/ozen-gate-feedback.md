@@ -40,7 +40,7 @@
 - **K30** `publish` of `release.yml` creates the release only when the `ci.yml` run of the tag succeeded (G6).
 - **K31** Each phase gate of a plan runs the local push class, pushes, and reads the CI runs of that push; the rule is written in `.rulesync/rules/overview.md` and in the user's verifiable-plan skill (G6, Q46).
 - **K32** The check of red `main` reads, besides the push runs, the newest decisive scheduled or hand run of `ci.yml` on `main`, but not a hand run with `fail_job` (G6, Q54).
-- **K33** `scripts/check-gates.py lists` finds a plan in progress none of whose goals reads the `ci.yml` runs, so that a check keeps K31 after this plan (G6).
+- **K33** The pre-commit hook stops a commit when more than 30 commits of the branch are not pushed, so that work does not pile up without CI (G6; replaced at P2-2, D321).
 - **K34** The template of the verifiable-plan skill (`template.md`) holds the rule of phase gates too, as `SKILL.md` does (K31).
 - **K35** The pre-commit hook runs the fast self-tests of the checkers whose files are staged (G5, Q53).
 - **K36** `has` and the `!TOOL` field count a tool as present only when it runs, not only when `command -v` finds it (G5, Q57).
@@ -56,6 +56,7 @@
   - **Q53**, **Q54**, **Q57**: K35, K32 and K36; K33 and K34 come with them (D316–D320).
   - **Q55**: the rule of asking before a push stays; D300 adds that a fix of red `main` is offered for a push at once.
   - **Q56**: no lint of the forms that differ between compiler versions; `G-CORE-C23-SUBSET` and the `c2x` case of `scripts/test-compare-outputs.sh` keep them.
+- The decision QS9 of the review of simpler gates and plans (`~/Documents/ipsj89-review/ozen-gate-simplify.md`, "案 6"; 2026-12-11, the user, "すべて推奨で"; sent by the session of that review at P2-2): K33 becomes a limit on the commits not pushed (D321). The other decisions of that review come after this plan and leave its scope as it is.
 - `CONTRIBUTING.md`, where it describes the gates, the helpers and the lists.
 
 ### Out of scope (reasons)
@@ -195,6 +196,7 @@
 - **Recommendation**: for each plan named in `scripts/plan-goals.txt`, `lists` (tier 1) wants at least one goal of that plan whose name ends in `-CI` and whose text, with its helpers, calls `gh run`; otherwise `PLAN: in progress, but none of its goals reads the CI runs (G-*-CI)`. Placed in P4-1.
   - Reason: K31 is a sentence only; after this plan no check keeps a plan from leaving CI to its end.
 - Alternative: keep K31 as text only.
+- Replaced by D321 (2026-12-11).
 
 ### D318. The template of the skill [decided]
 
@@ -216,6 +218,13 @@
 - **Recommendation**: `has TOOL` and the `!TOOL` field of S1926 count a tool as present only when `command -v` finds it and its light call exits 0: `TOOL --version` for most tools, `java -version` for `java`; `ozen-release` stays the file test. A tool found but not running is missing: `skip: CHECKER (need TOOL)` here, a failure under `GITHUB_ACTIONS=true`. Placed in P2-1.
   - Reason: on 2026-12-10 `node` failed to start here (a missing shared library) while `command -v node` found it, so the goals and self-tests that need `node` failed instead of being skipped.
 - Alternative: `command -v` only, as S1926.
+
+### D321. A limit on the commits not pushed, in place of the CI goal of a plan [decided]
+
+- **Decision:** K33 becomes a check of the pre-commit hook: more than 30 commits not pushed stop the commit and ask for a push. (2026-12-11, the user: all as recommended, QS9)
+- **Recommendation**: the pre-commit hook counts `git rev-list --count @{upstream}..HEAD`; above 30 it refuses the commit with `pre-commit: N commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1`. `OZEN_UNPUSHED_OK=1` lets the commit through and the hook says so. A branch without an upstream is not stopped, and the hook says why. A push lets K29 and K32 read the CI result. The rule of `lists` of D317 is not made. This plan's own goals (`G-GF-CI`) and the gate records stay. The check always runs; a maintainer level (`OZEN_MAINTAINER=1`) comes after this plan. Placed in P4-1.
+  - Reason: the rule of K31 (no work piles up without CI, F61) is kept by the state of git, not by the text of a plan, and holds for work outside plans too.
+- Alternative: keep D317.
 
 ---
 
@@ -365,7 +374,7 @@ Each checkable claim has one item ID. A goal "fails" when `scripts/goals.sh GOAL
 
 - **S1976** `scripts/check-ci-green.sh --main` also reads the newest `ci.yml` run of `main` whose event is `schedule` or `workflow_dispatch` and that succeeded or has a failed job, leaving out a hand run whose title names `fail_job=` other than `none`; when that run is red it prints `main is red: run ID of SHA (EVENT)` and exits 1, unless a commit of `RANGE` has the trailer `CI-Fix: ID` of that run.
 - **S1977** A red push run with a green scheduled run, or a green push run with a red scheduled run, is red; a red hand run with `fail_job` and a green push run is green.
-- **S1978** `scripts/check-gates.py lists` finds `PLAN: in progress, but none of its goals reads the CI runs (G-*-CI)` when no goal listed for that plan in `scripts/plan-goals.txt` has a name ending in `-CI` and a text, with its helpers, that calls `gh run`.
+- **S1978** The pre-commit hook refuses a commit when `git rev-list --count @{upstream}..HEAD` is above 30, with `pre-commit: N commits are not pushed (limit 30); push them, or commit with OZEN_UNPUSHED_OK=1`; with `OZEN_UNPUSHED_OK=1` it lets the commit through and prints that it did; without an upstream it lets the commit through and prints `pre-commit: no upstream; the count of commits not pushed is not checked` (D321).
 - **S1979** `template.md` of the verifiable-plan skill holds the rule of S1953 and no sentence that a task or a gate does not push (`push はしない`); `G-GF-RULES` reads it with `SKILL.md`.
 - **S1980** A line of `scripts/selftests.txt` may hold the field `fast`; when the index holds a change of `scripts/goals.sh` or of the checker of a `fast` line, the pre-commit hook runs those self-tests after the lint and refuses the commit when one fails, showing its `FAIL` lines; with no such staged path it runs none.
 - **S1981** Each self-test of a `fast` line ends within 5 s here (`G-GF-FAST`).
@@ -404,9 +413,9 @@ GF_BASE=$(awk -v p="$GF" '$1 == "#" && $2 == "range-start" && $3 == p { print $4
 [ -n "$GF_BASE" ] && git merge-base --is-ancestor "$GF_BASE" HEAD   # else the goal fails: "no range start"
 
 # G-GF-DECISIONS: every decision of §2 is decided and recorded (P0-1)
-grep -c '^### D[0-9]*\. .*\[decided\]' $GF      # 21
+grep -c '^### D[0-9]*\. .*\[decided\]' $GF      # 22
 grep -c '^### D[0-9]*\. .*\[open\]' $GF         # 0
-grep -c '^- \*\*Decision:\*\*' $GF              # 21
+grep -c '^- \*\*Decision:\*\*' $GF              # 22
 
 # G-GF-COVERAGE: every S item has a row in §5.3; every §8 item has a reason (P4-2)
 diff <(sed -n '/^## 4\./,/^## 5\./p' $GF | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
@@ -630,7 +639,7 @@ grep -cE '^- P(1-6|2-4|3-5|4-3) gate: pushed `[0-9a-f]{40}`' $GF   # 4
 | S1975 | tools | `test-goals.sh` `c23-one-toolchain` (fails), `c23-no-clang` (fails with `need`) | keep `[1-9][0-9]* toolchains` | P1-3 |
 | S1976 | other run classes | `test-check-ci-green.sh` `main-schedule-red` (stops), `main-schedule-red-fixed` (the trailer of that run passes), `main-dispatch-red` (stops) | read push runs only | P2-3 |
 | S1977 | combinations | `test-check-ci-green.sh` `main-push-red-schedule-green` (red), `main-fail-job-red` (green) | read the hand runs with `fail_job` too | P2-3 |
-| S1978 | plan without a CI goal | `test-check-gates.sh` `plan-ci-goal-ok`, `plan-ci-goal-missing`, `plan-ci-goal-no-gh` (a `-CI` goal that does not call `gh run`); `G-REPO-SETUP` | accept any goal | P4-1 |
+| S1978 | commits not pushed | `test-pre-commit.sh` `unpushed-31` (refused), `unpushed-30` (passes), `unpushed-ok` (`OZEN_UNPUSHED_OK=1` passes and says so), `unpushed-no-upstream` (passes and says why) | count from the root, not from the upstream | P4-1 |
 | S1979 | rule text | `G-GF-RULES` | change `SKILL.md` only | P4-1 |
 | S1980 | hook | `test-pre-commit.sh` `fast-selftest-fails` (a staged `scripts/goals.sh` whose fast self-test fails is refused, with its `FAIL` line), `fast-selftest-passes`, `fast-selftest-not-staged` (no staged checker: none runs), `fast-selftest-slow-line` (a line without `fast` does not run) | run no self-test | P2-1 |
 | S1981 | time | `G-GF-FAST` | mark a slow self-test `fast` | P2-1 |
@@ -651,7 +660,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 0 — Decisions and preparation (no change to the gates)
 
-- **P0-1** Decide D300–D315 with the user and write the decisions into this file. Done when: `G-GF-DECISIONS` gives 16, 0, 16 (21, 0, 21 since D316–D320 were added at P1-6).
+- **P0-1** Decide D300–D315 with the user and write the decisions into this file. Done when: `G-GF-DECISIONS` gives 16, 0, 16 (21, 0, 21 since D316–D320 were added at P1-6; 22, 0, 22 since D321 was added at P2-2).
 - **P0-2** Start. Precondition: the user asked to start; the estimates rest plan has ended (`git tag -l er-end` prints `er-end`; `grep -c '^G-' scripts/plan-goals.txt` gives 0); `git status --short` is empty; `main` is green (the newest decisive `ci.yml` push run succeeded). Move this file from the review's drafts into `plans/` and commit it. Record in §9: `- Range start: <SHA of HEAD>`; three runs of `scripts/goals.sh --lint` and their median (`LINT_BASE_MS`); the summary-only sites of `scripts/goals.sh` with their lines and forms (F2 again); the statements of F12; the tag reads that the widened `plans` check of S1948 would find (a draft run outside the repository); the self-tests that read `build/core-gcc-release/ozen` (F6); the line numbers of §3 again; the count of contexts of `scripts/compare-outputs.py` on two builds of `HEAD` by `scripts/build-plain.sh` (0 differ). Done when: `grep -c '^- Range start: [0-9a-f]\{40\}$' plans/ozen-gate-feedback.md` gives 1; `grep -c '^- P0-2 record:' plans/ozen-gate-feedback.md` gives 1.
 - **P0-3** Goals, in a commit whose subject starts with `Plan goals:`. Turn §5.2 into `goal_G_GF_*` with `LINT_BASE_MS` from P0-2; write `scripts/plan-goals.txt` with the `# range-start` line; add this plan to the list of plans in `.rulesync/rules/overview.md` with the in-progress sentence and the prefix `G-GF-*`; copy into the generated files by hand. Done when: `scripts/goals.sh --list` lists every `G-GF-*` of §5.2; `G-GF-DECISIONS` passes; `scripts/goals.sh --lint` exits 0.
 
@@ -681,7 +690,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 
 ### Phase 4 — Rules, documents and the end
 
-- **P4-1** K31, K33, K34 and documents: the cases of S1978; then the rule of `lists`; the sentence of D312 in `.rulesync/rules/overview.md` and the generated files; `CONTRIBUTING.md` (S1954); the change of the verifiable-plan skill in `~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md` and `template.md` (S1979); ask the user whether to commit it in that repository, and record the answer in §9 as `- Skill commit: yes|no`. Done when: `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
+- **P4-1** K31, K33, K34 and documents: the cases of S1978; then the limit of D321 in the pre-commit hook; the sentence of D312 in `.rulesync/rules/overview.md` and the generated files; `CONTRIBUTING.md` (S1954); the change of the verifiable-plan skill in `~/Documents/Personal/dotfiles/claude/skills/verifiable-plan/SKILL.md` and `template.md` (S1979); ask the user whether to commit it in that repository, and record the answer in §9 as `- Skill commit: yes|no`. Done when: `G-GF-RULES` and `G-GF-DOCS` pass; `scripts/goals.sh --lint` exits 0.
 - **P4-2** Coverage audit: compare §9 with the S items and §5.3; judge each §8 item again; ask an independent subagent the audit question of the verifiable-plan method, with the sources of the self-tests; add tests or write the reason in §9. Done when: `G-GF-COVERAGE` gives empty and 0; §9 has a line `- Coverage audit: <k> findings, <m> taken`.
 - **P4-3** Final gate: `G-GF-LOCAL`; ask the user; push; run every goal of §5; record `- P4-3 gate: pushed \`<SHA>\` …`. Done when: `G-GF-ALL` and `G-GF-CI` pass and §9 has the record.
 - **P4-4** End, in a commit whose subject starts with `Plan goals:`: remove every `goal_G_GF_*` and `LINT_BASE_MS`; leave `scripts/plan-goals.txt` with its header only; in `.rulesync/rules/overview.md`, drop the in-progress sentence and put back "Every plan below has ended"; copy into the generated files; record `- Retired goals: <date>, <commit>` in §9; ask the user before the push. Done when: `grep -c '^goal_G_GF_' scripts/goals.sh` gives 0; `grep -c '^G-' scripts/plan-goals.txt` gives 0; `G-REPO-SETUP` passes; after the push, `scripts/goals.sh G-REPO-RULESYNC` passes (read from the `agents` run).
@@ -955,6 +964,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Pick check: G-CORE-UNIT-LIST "unit list": `      | only in core/CMakeLists.txt: extra_one`, then `      | differs: span_nesting: core/CMakeLists.txt 'ozen_unit span_nesting', scripts/run-unit.sh 'ozen_unit span_nesting tests/golden/**/*.ozen'` (a copy with one test added and the arguments of `span_nesting` dropped). The first pick, `^(only in|differs): `, missed the line `only in core/CMakeLists.txt:`; this check found it and the pick became `^(only in [^:]+|differs): ` before the commit.
 - Pick check: G-CORE-UNIT "unit $c" (the runner without CTest): `      | FAIL arena_poison_detects`, then `      | exit 0, but the test is marked WILL_FAIL in this configuration` (a fake output in the form of `scripts/run-unit.sh`; the pick `.` takes every line, since the runner prints the failed tests only)
 - Pick check: G-CLI-TESTS "cli" (the pick widened to `^skip: ` and `no case `): `      | skip: init-rebuild (need cmake)`, `      | FAIL render: FAIL: html status: got 141, want 0`, `      | scripts/cli-case-tools.txt:7: no case render-old` (a fake output in the form of `scripts/run-cli-tests.sh`)
+- P2-2 amendment: QS9 of the review of simpler gates and plans (`~/Documents/ipsj89-review/ozen-gate-simplify.md`; 2026-12-11, the user: "すべて推奨で") replaces K33: D321, a new S1978 and its row, P4-1; D317 stays as the record of what was decided first. `G-GF-DECISIONS` counts 22. The session of that review sent the text; this session wrote it here.
 
 ## 10. Risks
 
