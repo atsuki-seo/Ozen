@@ -60,6 +60,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     fi
     if [ -x "$green" ]; then
       "$green" --main --range "${range[@]}" >&2 || status=1
+    else
+      echo "pre-push: no scripts/check-ci-green.sh; red main is not checked" >&2
     fi
   fi
 done
