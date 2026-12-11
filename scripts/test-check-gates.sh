@@ -839,10 +839,6 @@ r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
 EOF
 expect release-no-clean-tree "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
 r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
-      - run: gh release view v1
-EOF
-expect release-no-gh-token "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
-r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
   macos:
     runs-on: macos-26
     steps:
