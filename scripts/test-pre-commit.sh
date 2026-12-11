@@ -150,7 +150,7 @@ if ! grep -qxF '      | x.c:3: error: the detail' <<< "$msg"; then
 fi
 
 # fast self-tests of the staged checkers (S1980)
-cp "$here/goals.sh" "$work/clone/scripts/goals.sh"
+cp "$here/goals.sh" "$here/check-selftests.sh" "$work/clone/scripts/"
 printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n' > "$work/clone/scripts/lint.txt"
 printf '#!/bin/sh\necho x\n' > "$work/clone/scripts/check-x.sh"
 fast_case() {
@@ -159,7 +159,7 @@ fast_case() {
   printf '#!/bin/sh\necho "FAIL one-case: got x" >&2\necho "x: 1 cases, %s failed"\nexit %s\n' "$test_status" "$test_status" \
     > "$work/clone/scripts/test-check-x.sh"
   chmod +x "$work/clone/scripts/check-x.sh" "$work/clone/scripts/test-check-x.sh"
-  git -C "$work/clone" add scripts/goals.sh scripts/lint.txt scripts/selftests.txt scripts/test-check-x.sh
+  git -C "$work/clone" add scripts/goals.sh scripts/check-selftests.sh scripts/lint.txt scripts/selftests.txt scripts/test-check-x.sh
   git -C "$work/clone" -c core.hooksPath=/dev/null commit -q -m "setup $name" >/dev/null 2>&1 || true
   echo "$name" >> "$work/clone/$stage"
   git -C "$work/clone" add "$stage"
