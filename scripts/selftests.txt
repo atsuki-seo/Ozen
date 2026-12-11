@@ -1,72 +1,72 @@
-scripts/check-spdx.sh scripts/test-check-spdx.sh
+scripts/check-spdx.sh fast scripts/test-check-spdx.sh
 scripts/goals.sh !gcc,clang,nm scripts/test-goals.sh
-scripts/check-commit-separation.sh scripts/test-check-commit-separation.sh
-scripts/check-red-first.sh scripts/test-check-red-first.sh
-scripts/check-selftests.sh scripts/test-check-selftests.sh
-scripts/check-tools.sh !gcc scripts/test-check-tools.sh
+scripts/check-commit-separation.sh fast scripts/test-check-commit-separation.sh
+scripts/check-red-first.sh fast scripts/test-check-red-first.sh
+scripts/check-selftests.sh fast scripts/test-check-selftests.sh
+scripts/check-tools.sh !gcc fast scripts/test-check-tools.sh
 tools/vocabcheck/vocabcheck.py python3 -B -m unittest tools.vocabcheck.test_vocabcheck tools.vocabcheck.test_qty
-tools/fct/extract.py python3 -B -m unittest tools.fct.test_extract
-tools/vocabcheck/sources.py python3 -B -m unittest tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_missing_locator tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_quote_mismatch tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_provisional_without_search
-scripts/check-flags.py scripts/test-check-flags.sh
-scripts/check-diag-registry.sh scripts/test-check-diag-registry.sh
-tools/vocabcheck/priorwork.py scripts/test-priorwork.sh
-scripts/check-pure.sh !gcc,ar,nm scripts/test-check-pure.sh
-scripts/check-libc-calls.py scripts/test-check-libc-calls.sh
-scripts/check-noglobal.py !gcc,ar,objdump scripts/test-check-noglobal.sh
-scripts/check-readme-example.sh scripts/test-check-readme-example.sh
+tools/fct/extract.py fast python3 -B -m unittest tools.fct.test_extract
+tools/vocabcheck/sources.py fast python3 -B -m unittest tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_missing_locator tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_primary_quote_mismatch tools.vocabcheck.test_vocabcheck.Fixtures.test_fx_vocab_ng_provisional_without_search
+scripts/check-flags.py fast scripts/test-check-flags.sh
+scripts/check-diag-registry.sh fast scripts/test-check-diag-registry.sh
+tools/vocabcheck/priorwork.py fast scripts/test-priorwork.sh
+scripts/check-pure.sh !gcc,ar,nm fast scripts/test-check-pure.sh
+scripts/check-libc-calls.py fast scripts/test-check-libc-calls.sh
+scripts/check-noglobal.py !gcc,ar,objdump fast scripts/test-check-noglobal.sh
+scripts/check-readme-example.sh fast scripts/test-check-readme-example.sh
 scripts/check-c23-subset.sh @gate scripts/test-check-c23-subset.sh
-scripts/run-golden.sh scripts/test-run-golden.sh
+scripts/run-golden.sh fast scripts/test-run-golden.sh
 scripts/digest.sh scripts/test-digest.sh
-scripts/check-grammar-coverage.py scripts/test-check-grammar-coverage.sh
-tools/stdcheck/lists.py !ozen-release scripts/test-stdcheck.sh
-tools/stdcheck/static.py !ozen-release scripts/test-stdcheck.sh
-tools/stdcheck/provenance.py !ozen-release scripts/test-stdcheck.sh && scripts/test-stdcheck-takes.sh
-tools/stdcheck/sources.py !ozen-release scripts/test-stdcheck.sh
-scripts/check-severity-table.py scripts/test-check-severity-table.sh
-tools/schedcheck/schedcheck.py scripts/test-schedcheck.sh
-scripts/collect-schedules.sh !ozen-release scripts/test-collect-schedules.sh
-tools/jsoncheck/validate.py scripts/test-validate.sh
-tools/vendorcheck.py scripts/test-vendorcheck.sh
-scripts/run-cli-tests.sh scripts/test-run-cli-tests.sh
+scripts/check-grammar-coverage.py fast scripts/test-check-grammar-coverage.sh
+tools/stdcheck/lists.py !ozen-release fast scripts/test-stdcheck.sh
+tools/stdcheck/static.py !ozen-release fast scripts/test-stdcheck.sh
+tools/stdcheck/provenance.py !ozen-release fast scripts/test-stdcheck.sh && scripts/test-stdcheck-takes.sh
+tools/stdcheck/sources.py !ozen-release fast scripts/test-stdcheck.sh
+scripts/check-severity-table.py fast scripts/test-check-severity-table.sh
+tools/schedcheck/schedcheck.py fast scripts/test-schedcheck.sh
+scripts/collect-schedules.sh !ozen-release fast scripts/test-collect-schedules.sh
+tools/jsoncheck/validate.py fast scripts/test-validate.sh
+tools/vendorcheck.py fast scripts/test-vendorcheck.sh
+scripts/run-cli-tests.sh fast scripts/test-run-cli-tests.sh
 bindings/linux/swift-test.sh @gate scripts/test-bridge-tests.sh
 bindings/android/jvm-test.sh @gate scripts/test-bridge-tests.sh
 bindings/wasm/worker-test.sh @wasm scripts/test-worker-test.sh
 bindings/android/emulator-test.sh @gate scripts/test-emulator-test.sh
-scripts/check-ci-tools.py scripts/test-check-ci-tools.sh
-tests/samples/check.py !ozen-release tests/samples/test-check.sh
-renderers/tools/phrases-check.mjs !node renderers/tools/test-phrases-check.sh
-tools/htmlcheck/htmlcheck.py scripts/test-htmlcheck.sh
-tools/htmlcheck/selfcontained.py scripts/test-htmlcheck.sh
+scripts/check-ci-tools.py fast scripts/test-check-ci-tools.sh
+tests/samples/check.py !ozen-release fast tests/samples/test-check.sh
+renderers/tools/phrases-check.mjs !node fast renderers/tools/test-phrases-check.sh
+tools/htmlcheck/htmlcheck.py fast scripts/test-htmlcheck.sh
+tools/htmlcheck/selfcontained.py fast scripts/test-htmlcheck.sh
 renderers/tools/browser-test.sh @wasm scripts/test-browser-test.sh
-scripts/check-test-names.py scripts/test-check-test-names.sh
-scripts/check-limit-pairs.py scripts/test-check-limit-pairs.sh
-scripts/check-std-preheat.py scripts/test-check-std-preheat.sh
-scripts/check-site-examples.py scripts/test-check-site-examples.sh
-scripts/rulesync.sh scripts/test-rulesync.sh
-scripts/setup.sh scripts/test-setup.sh
-tools/refgen/refgen.py scripts/test-refgen.sh
+scripts/check-test-names.py fast scripts/test-check-test-names.sh
+scripts/check-limit-pairs.py fast scripts/test-check-limit-pairs.sh
+scripts/check-std-preheat.py fast scripts/test-check-std-preheat.sh
+scripts/check-site-examples.py fast scripts/test-check-site-examples.sh
+scripts/rulesync.sh fast scripts/test-rulesync.sh
+scripts/setup.sh fast scripts/test-setup.sh
+tools/refgen/refgen.py fast scripts/test-refgen.sh
 scripts/bump-version.sh @gate scripts/test-bump-version.sh
 scripts/make-release.sh @wasm scripts/test-make-release.sh
-scripts/check-release-tag.sh scripts/test-check-release-tag.sh
-scripts/check-record-origins.py scripts/test-check-record-origins.sh
-scripts/check-lang-items.py scripts/test-check-lang-items.sh
-scripts/check-annotations.sh scripts/test-check-annotations.sh
-scripts/check-ir-invariant.py scripts/test-check-ir-invariant.sh
-scripts/check-format-same.py scripts/test-check-format-same.sh
-.githooks/pre-commit scripts/test-pre-commit.sh
-.githooks/pre-push scripts/test-pre-push.sh
-scripts/check-push-range.sh scripts/test-check-push-range.sh
-scripts/check-estimates-layer.py scripts/test-check-estimates-layer.sh
-scripts/es-oracle.py scripts/test-es-oracle.sh
+scripts/check-release-tag.sh fast scripts/test-check-release-tag.sh
+scripts/check-record-origins.py fast scripts/test-check-record-origins.sh
+scripts/check-lang-items.py fast scripts/test-check-lang-items.sh
+scripts/check-annotations.sh fast scripts/test-check-annotations.sh
+scripts/check-ir-invariant.py fast scripts/test-check-ir-invariant.sh
+scripts/check-format-same.py fast scripts/test-check-format-same.sh
+.githooks/pre-commit fast scripts/test-pre-commit.sh
+.githooks/pre-push fast scripts/test-pre-push.sh
+scripts/check-push-range.sh fast scripts/test-check-push-range.sh
+scripts/check-estimates-layer.py fast scripts/test-check-estimates-layer.sh
+scripts/es-oracle.py fast scripts/test-es-oracle.sh
 scripts/check-gates.py scripts/test-check-gates.sh
-scripts/concat-std.sh scripts/test-concat-std.sh
-scripts/golden-entries.sh scripts/test-golden-entries.sh
-scripts/fuzz-core.sh scripts/test-fuzz-core.sh
-scripts/check-english.sh scripts/test-check-english.sh
-scripts/check-clean-tree.sh scripts/test-check-clean-tree.sh
-scripts/check-schedule-age.sh scripts/test-check-schedule-age.sh
+scripts/concat-std.sh fast scripts/test-concat-std.sh
+scripts/golden-entries.sh fast scripts/test-golden-entries.sh
+scripts/fuzz-core.sh fast scripts/test-fuzz-core.sh
+scripts/check-english.sh fast scripts/test-check-english.sh
+scripts/check-clean-tree.sh fast scripts/test-check-clean-tree.sh
+scripts/check-schedule-age.sh fast scripts/test-check-schedule-age.sh
 scripts/compare-outputs.py !gcc scripts/test-compare-outputs.sh
 scripts/build-plain.sh !gcc scripts/test-compare-outputs.sh
-scripts/check-estimates-separate.py scripts/test-check-estimates-separate.sh
-scripts/check-layers.py scripts/test-check-layers.sh
-scripts/check-tables.py scripts/test-check-tables.sh
+scripts/check-estimates-separate.py fast scripts/test-check-estimates-separate.sh
+scripts/check-layers.py fast scripts/test-check-layers.sh
+scripts/check-tables.py fast scripts/test-check-tables.sh
