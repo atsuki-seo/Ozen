@@ -1045,7 +1045,7 @@ pl_repo() {
   printf '%s\n' "$2" > "$r/ci/goals.txt"
   printf '%s\n' "${3:-G-X-ONE}" > "$r/scripts/lint.txt"
   printf '#!/bin/sh\nmkdir -p "$1/build/$2"\necho "build-configs: $2"\n' > "$r/scripts/build-configs.sh"
-  printf '#!/bin/sh\necho "$@" >> "$PL_LOG"\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped"\n' \
+  printf '#!/bin/sh\necho "$@ ${OZEN_GOALS_LOCAL:-}" >> "$PL_LOG"\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped"\n' \
     > "$r/scripts/check-selftests.sh"
   chmod +x "$r/scripts/build-configs.sh" "$r/scripts/check-selftests.sh"
   git -C "$r" add -A
@@ -1098,7 +1098,7 @@ pl_case push-local-failure "$r" 1 'push-local: 5 goals, 4 passed, 1 failed, 0 no
 r=$(pl_repo "$ONE" 'y G-X-ONE')
 pl_case push-local-no-goals "$r" 1 'push-local: no push-class goal in ci/goals.txt'
 r=$(pl_repo "$ONE" 'x G-X-ONE')
-pl_case push-local-gate-selftests "$r" 0 'pass self-tests of gate' 'pass self-tests of wasm' '@--job gate' '@--job wasm'
+pl_case push-local-gate-selftests "$r" 0 'pass self-tests of gate' 'pass self-tests of wasm' '@--job gate 1' '@--job wasm 1'
 r=$(pl_repo "$ONE
 $RANGE" 'x G-X-ONE' 'G-X-RANGE')
 pl_case push-local-lint-range "$r" 0 'pass lint' 'push-local: 4 goals, 4 passed, 0 failed, 0 not run'
