@@ -977,6 +977,15 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-goals.sh unit-without-ctest — S1935, keep `need ctest`: `unit-without-ctest` and `unit-without-ctest-fails` got `FAIL  need: ctest missing`. Restored: pass
 - Mutation check: test-run-unit.sh will-fail-san — S1966, ignore `WILL_FAIL`: `will-fail-san` and `will-fail-passes` failed; no arguments for `span_nesting`: `span-nesting-args` failed. Restored: pass
 - Mutation check: test-run-cli-tests.sh case-tool-missing — S1973, run every case: `case-tool-missing`, `case-tool-ci-fails` and `case-tool-unknown-case` failed. Restored: pass
+- P2-3 real answer (2026-12-11): `scripts/check-ci-green.sh --main --range HEAD~1..HEAD` printed `main is green: run 48777533801 of b84fdddaf70ec20a67520676d0f64f2f0f897ecd` and `main is green: run 48089353573 of eb1c726c9a3d1f86b9d5d256d24c63e6e888d746 (workflow_dispatch)`, exit 0, in 1447 ms. It reads `gh run list` once (50 runs of `ci.yml` on `main`) and `gh run view` for a run that did not succeed; the names of the failed jobs come from the JSON, not from `-q`. The hook runs it for `refs/heads/main` only, with the range of the hook, and with the version of the remote commit when it has one (as for `check-push-range.sh`).
+- Mutation check: test-check-ci-green.sh cancelled-no-failure-skipped — S1936, take the newest completed run: `cancelled-no-failure-skipped` failed. Restored: pass
+- Mutation check: test-check-ci-green.sh red-old-trailer — S1937, accept any trailer: seven cases of red passed (status 0). Restored: pass
+- Mutation check: test-check-ci-green.sh gh-error — S1938, pass when `gh` fails: `gh-error`, `gh-missing` and `empty-input` got status 0. Restored: pass
+- Mutation check: test-pre-push.sh other-branch-not-checked — S1939, check every ref: `other-branch-not-checked` and `tag-not-checked` were refused. Restored: pass
+- Mutation check: test-check-ci-green.sh time — S1940, `sleep 11` in the loop: `the check took 11018 ms, want at most 10000`. Restored: pass
+- Mutation check: test-pre-push.sh no-real-gh — S1972, the fake `gh` not on `PATH`: `noreply-push` was refused (the real `gh` found no run for the fixture). Restored: pass
+- Mutation check: test-check-ci-green.sh main-schedule-red — S1976, read push runs only: `main-schedule-red`, `main-schedule-red-fixed`, `main-dispatch-red` and `main-fail-job-red` failed. Restored: pass
+- Mutation check: test-check-ci-green.sh main-fail-job-red — S1977, read the hand runs with `fail_job` too: `main-fail-job-red` got status 1. Restored: pass
 
 ## 10. Risks
 
