@@ -1,0 +1,6 @@
+init-rebuild	cmake
+record-modes	node
+render-dep-phrases	node
+render-entry	node
+render-stage	node
+render	node
