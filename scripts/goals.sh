@@ -1457,17 +1457,19 @@ goal_G_GF_DOCS() {
 }
 goal_G_GF_CI() {
   need gh || return
-  local GF=plans/ozen-gate-feedback.md b gates g sha wf h id since n
+  local GF=plans/ozen-gate-feedback.md b gates g sha wf h id since n s c
   b=$(awk -v p=$GF '$1 == "#" && $2 == "range-start" && $3 == p { print $4 }' scripts/plan-goals.txt 2>/dev/null)
   { [ -n "$b" ] && git merge-base --is-ancestor "$b" HEAD 2>/dev/null; } || { fail "no range start"; return; }
   gates=$(sed -n 's/^- \(P[0-9]-[0-9]\) gate: pushed `[0-9a-f]\{40\}`.*/\1/p' $GF)
   [ -n "$gates" ] || { fail "no gate record"; return; }
   for g in $gates; do
     sha=$(sed -n "s/^- $g gate: pushed \`\\([0-9a-f]\\{40\\}\\)\`.*/\\1/p" $GF)
-    while [ -z "$(git diff --name-only "$sha^" "$sha" -- . ':!plans')" ]; do sha=$(git rev-parse "$sha^"); done
     for wf in ci.yml agents.yml; do
-      want_eq "$g: $wf push run of ${sha:0:12}" success \
-        "$(gh run list --workflow $wf --event push --commit "$sha" -L 1 --json conclusion --jq '.[0].conclusion // "none"' 2>&1)"
+      s=$sha; c=$(gh run list --workflow $wf --event push --commit "$s" -L 1 --json conclusion --jq '.[0].conclusion // "none"' 2>&1)
+      while [ "$c" = none ] && [ -z "$(git diff --name-only "$s^" "$s" -- . ':!plans')" ]; do
+        s=$(git rev-parse "$s^"); c=$(gh run list --workflow $wf --event push --commit "$s" -L 1 --json conclusion --jq '.[0].conclusion // "none"' 2>&1)
+      done
+      want_eq "$g: $wf push run of ${s:0:12}" success "$c"
     done
   done
   for h in hand 'second hand'; do

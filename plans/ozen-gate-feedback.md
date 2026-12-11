@@ -517,9 +517,12 @@ gates=$(sed -n 's/^- \(P[0-9]-[0-9]\) gate: pushed `[0-9a-f]\{40\}`.*/\1/p' $GF)
 [ -n "$gates" ]                                 # else fail: "no gate record"
 for g in $gates; do
   sha=$(sed -n "s/^- $g gate: pushed \`\\([0-9a-f]\\{40\\}\\)\`.*/\\1/p" $GF)
-  while [ -z "$(git diff --name-only "$sha^" "$sha" -- . ':!plans')" ]; do sha=$(git rev-parse "$sha^"); done   # ci.yml ignores plans/**
   for wf in ci.yml agents.yml; do
-    gh run list --workflow $wf --event push --commit "$sha" -L 1 --json conclusion --jq '.[0].conclusion // "none"'
+    s=$sha; c=$(gh run list --workflow $wf --event push --commit "$s" -L 1 --json conclusion --jq '.[0].conclusion // "none"')
+    while [ "$c" = none ] && [ -z "$(git diff --name-only "$s^" "$s" -- . ':!plans')" ]; do   # ci.yml ignores a push of plans/** only
+      s=$(git rev-parse "$s^"); c=$(gh run list --workflow $wf --event push --commit "$s" -L 1 --json conclusion --jq '.[0].conclusion // "none"')
+    done
+    echo "$c"
   done
 done                                            # each success
 for h in hand 'second hand'; do
@@ -933,6 +936,8 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - P1-6 `G-GF-SELFTESTS` and `G-GF-TEST-FIRST`: their commands of §5.2 cover the whole plan (12 self-tests, 12 checkers), so they cannot pass at P1-6, which names them in its "Done when". Here: `G-GF-SELFTESTS` passes the eight self-tests that exist and fails the four of P2 and P3 (`test-build-configs`, `test-run-unit`, `test-check-ci-green`, `test-check-needs`: no such script); `G-GF-TEST-FIRST` finds no commit at fault and fails on the seven checkers that P2 and P3 change (`never changed`).
 - P1-6 here: the lint passes (38 goals; tier 2 runs, every tool present). Of the 50 goals of the jobs `linux`, `checks`, `determinism` and `agents` with `--local` (11 min 46 s), 46 passed; `G-CORE-UNIT` failed and was fixed (above); `G-VOCAB-CHECK` fails for the MEXT file (above); `G-PLAT-LINUX` needs `swiftc`, `java` and `javac`, which are not here; `G-REPO-TOOLS` fails since the tools here are not the pinned ones (gcc 16.2.1, clang 23.1.5, cmake 4.5.1, node 24.22.3, python3 3.14.10, pyyaml 6.0.4, jsonschema 4.26.0). `G-GF-UNCHANGED`, `G-GF-SAME`, `G-GF-DETAILS` and `G-GF-PICKS` pass.
 - P1-6 amendment: K32–K36 with D316–D320 and S1976–S1982, the addition of Q55 to D300 and the record of Q56 (§1), from revision 6 of the structure review (`~/Documents/ipsj89-review/ozen-structure-redesign.md`, R6.4.1 and R6.8; decided on 2026-12-10, the user: "すべて推奨で"). The session of that review sent the text; this session wrote it here. New plan goal `G-GF-FAST`; `G-GF-DECISIONS` counts 21; `G-GF-RULES` reads `template.md` too. The fact of K36 is seen here: on 2026-12-10 `node` did not start while `command -v node` found it; the user fixed it on 2026-12-11.
+- P1-6 gate: pushed `b84fdddaf70ec20a67520676d0f64f2f0f897ecd`, ci.yml push 48777533801 success, agents 48777533699 success (2026-12-11; the user said yes to the push). Every job that a push runs succeeded (`linux`, `checks`, `wasm`, `determinism`, `gate`, `tools`); `gate` ran `scripts/test-bump-version.sh` with `goal-output-shown`. `--push-local` comes at P2-2, so this gate ran the goals with `--local` instead (above).
+- P1-6 `G-GF-CI`: the command of §5.2 went back from the pushed commit to the newest one that changes a file outside `plans/` before it read the runs; GitHub decides `paths-ignore` on the whole push, so the run of a push of many commits is on its head even when the head changes `plans/` only, and the goal found no run for `ced23e32`. The goal now reads the run of the recorded commit first and goes back only while there is none and the commit changes `plans/` only (a `Plan goals:` commit).
 
 ## 10. Risks
 
