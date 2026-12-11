@@ -999,6 +999,7 @@ Each task commits the self-test cases of its checker before the checker (D300), 
 - Mutation check: test-goals.sh workflows-digest-upload — S1944, no check of the digest upload: `workflows-digest-upload` passed the goal. Restored: pass
 - Mutation check: test-check-gates.sh platforms-if-other — S1965, accept any condition for `platforms`: `platforms-if-other` got status 0. Restored: pass
 - Mutation check: test-goals.sh workflows-fail-job-push — S1974, no check of the event of a step of `fail_job`: `workflows-fail-job-push` and `workflows-fail-job-checks-push` passed the goal. Restored: pass
+- P2-4 gate: pushed `436e6f6f72f49b2adad59ee774810bdef1d0730c`, ci.yml push 48796756271 failure, agents 48796756283 success (2026-12-11; the user said yes to the push). The pre-push hook ran the check of red `main` for the first time: `main is green: run 48777533801 …` and `… (workflow_dispatch)`. `wasm` failed: its self-tests skipped `worker-test.sh` and `make-release.sh` with `need emcc`, since the job has `emcc` under `EMSDK` and not on `PATH`, and a skip fails in CI (S1927). Cause: the fields `!emcc` of P2-2 named the compiler where the self-tests need the wasm build. Fix: a pseudo tool `ozen-wasm` (the file `build/core-wasm/ozen_bridge.js`, as `ozen-release`), in a commit with `CI-Fix: 48796756271`; the other jobs of the run succeeded.
 
 ## 10. Risks
 
