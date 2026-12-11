@@ -28,16 +28,31 @@ list=scripts/selftests.txt
 exceptions=scripts/selftest-exceptions.txt
 dirs="scripts tools bindings renderers/tools tests/samples tests/props .githooks"
 
-declare -A test_of=() job_of=() known_jobs=() mode_of=() cover_exc=() empty_exc=()
+declare -A test_of=() job_of=() tools_of=() known_jobs=() mode_of=() cover_exc=() empty_exc=()
 if [ -f "$list" ]; then
   while read -r script cmd; do
     case "$script" in ''|'#'*) continue ;; esac
+    case "$cmd" in
+      !*) tools_of[$script]=${cmd%% *}; tools_of[$script]=${tools_of[$script]#!}; cmd=${cmd#* } ;;
+    esac
     case "$cmd" in
       @*) job_of[$script]=${cmd%% *}; job_of[$script]=${job_of[$script]#@}; cmd=${cmd#* } ;;
     esac
     test_of[$script]=$cmd
   done < "$list"
 fi
+
+runs() {
+  case "$1" in
+    ozen-release) [ -f build/core-gcc-release/ozen ]; return ;;
+  esac
+  command -v "$1" >/dev/null 2>&1 || return 1
+  local flag
+  for flag in --version -version -v; do
+    "$1" "$flag" > /dev/null 2>&1 < /dev/null && return 0
+  done
+  return 1
+}
 if [ -f ci/jobs.txt ]; then
   while read -r j _; do
     [ -n "$j" ] && known_jobs[$j]=1
@@ -119,6 +134,7 @@ fi
 
 scripts=0
 without=0
+skipped=0
 if [ -n "$job" ] && [ -z "${known_jobs[$job]:-}" ]; then
   echo "unknown CI job: $job (not in ci/jobs.txt)" >&2
   failed=$((failed + 1))
@@ -162,6 +178,15 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
     continue
   fi
   [ "$run" -eq 1 ] || continue
+  missing_tool=""
+  for t in ${tools_of[$f]:+${tools_of[$f]//,/ }}; do
+    runs "$t" || { missing_tool=$t; break; }
+  done
+  if [ -n "$missing_tool" ]; then
+    echo "skip: $f (need $missing_tool)" >&2
+    skipped=$((skipped + 1))
+    continue
+  fi
   if ! out=$(bash -c "$cmd" 2>&1); then
     echo "failed: $f -> $cmd" >&2
     tail -n 5 <<< "$out" >&2
@@ -169,5 +194,6 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
   fi
 done
 
-echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed"
-[ "$scripts" -ge 1 ] && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ]
+echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed, $skipped skipped"
+[ "$scripts" -ge 1 ] && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ] &&
+  { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ]; }

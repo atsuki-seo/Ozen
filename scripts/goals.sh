@@ -154,6 +154,15 @@ missing() {
   if [ "$skip_missing" -eq 1 ]; then skipped="${skipped:+$skipped }$1"; else fail "need: $1 missing"; fi
 }
 
+has() {
+  command -v "$1" >/dev/null 2>&1 || return 1
+  local flag
+  for flag in --version -version -v; do
+    "$1" "$flag" > /dev/null 2>&1 < /dev/null && return 0
+  done
+  return 1
+}
+
 need() {
   local t miss=0
   for t in "$@"; do
@@ -637,15 +646,18 @@ goal_G_REPO_TOOLS() {
 }
 
 goal_G_REPO_SELFTESTS() {
-  need gcc clang cmake ctest nm objdump ar node || return
+  local n k
+  need gcc clang nm objdump ar node || return
   need_py yaml jsonschema openpyxl || return
-  want_last "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
+  want_last "selftests" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed(, [0-9]+ skipped)?$' \
     '^(failed|without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: |^FAIL ' -- \
     scripts/check-selftests.sh
+  n=$(last_num "$last_line" 1); k=$(last_num "$last_line" 5)
+  want_ge1 "self-tests run" "$(( ${n:-0} - ${k:-0} ))"
 }
 
 goal_G_REPO_SELFTEST_COVERAGE() {
-  want_last "coverage" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed$' \
+  want_last "coverage" '^selftests: [1-9][0-9]* scripts, 0 without test, 0 without empty-input, 0 failed(, [0-9]+ skipped)?$' \
     '^(without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: ' -- \
     scripts/check-selftests.sh --no-run
 }

@@ -224,20 +224,30 @@ def sources_from(repo, roots):
     return out
 
 
-def selftest_commands(repo):
+def selftest_lines(repo):
+    """Each line of scripts/selftests.txt as (checker, tools of its !TOOL field, job of its @JOB field, command)."""
     out = []
     for _, s in data_lines(repo, "scripts/selftests.txt"):
-        parts = s.split(None, 1)
-        if len(parts) < 2 or parts[1].startswith("@"):
+        parts = s.split()
+        if len(parts) < 2:
             continue
-        out.append(parts[1])
+        checker, rest = parts[0], parts[1:]
+        tools = set()
+        if rest and rest[0].startswith("!"):
+            tools = set(rest.pop(0)[1:].split(","))
+        job = rest.pop(0)[1:] if rest and rest[0].startswith("@") else None
+        out.append((checker, tools, job, " ".join(rest)))
     return out
+
+
+def selftest_commands(repo):
+    return [(cmd, tools) for _, tools, job, cmd in selftest_lines(repo) if job is None and cmd]
 
 
 def goal_sources(repo, goals, goal):
     roots = [(None, goals.text(goal))]
     if goal == "G-REPO-SELFTESTS":
-        roots += [("scripts/selftests.txt", cmd) for cmd in selftest_commands(repo)]
+        roots += [("scripts/selftests.txt", cmd) for cmd, _ in selftest_commands(repo)]
     return [(src.origin, src.text) for src in sources_from(repo, roots)]
 
 
@@ -1328,35 +1338,37 @@ def cmd_need(repo):
     names = standing(repo, goals)
     for g in names:
         body = goals.body(g)
-        tools = declared(body, "need")
+        tools = declared(body, "need") | {m.group(1) for line in body
+                                           for m in re.finditer(r"(?<![\w-])has\s+([\w.+-]+)", line)}
         mods = declared(body, "need_py")
         missing_tools = {}
         missing_mods = {}
         unknown = {}
         faked = set()
-        roots = [(None, goals.text(g))]
+        groups = [([(None, goals.text(g))], set())]
         if g == "G-REPO-SELFTESTS":
-            roots += [("scripts/selftests.txt", cmd) for cmd in selftest_commands(repo)]
-        for src in sources_from(repo, roots):
-            origin, text = src.origin, src.text
-            functions = src.functions | (helpers if origin is None else set())
-            for w in src.words:
-                lit = literal(w)
-                if lit:
-                    words.add(lit)
-                c = unknown_command(repo, w, functions, src.fakes, base)
-                if c is not None and c not in unknown:
-                    unknown[c] = origin or "scripts/goals.sh"
-            if origin is None:
-                text = "\n".join(line for line in text.split("\n") if not re.match(r"^\s*need(_py)?\s", line))
-            if origin is not None and os.path.basename(origin).startswith("test-"):
-                faked |= fakes(text)
-            for t in TOOLS:
-                if t not in tools and t not in missing_tools and uses_tool(origin, text, t):
-                    missing_tools[t] = origin
-            for mod in MODULES:
-                if mod not in mods and mod not in missing_mods and imports(text, mod):
-                    missing_mods[mod] = origin
+            groups += [([("scripts/selftests.txt", cmd)], guard) for cmd, guard in selftest_commands(repo)]
+        for roots, guard in groups:
+            for src in sources_from(repo, roots):
+                origin, text = src.origin, src.text
+                functions = src.functions | (helpers if origin is None else set())
+                for w in src.words:
+                    lit = literal(w)
+                    if lit:
+                        words.add(lit)
+                    c = unknown_command(repo, w, functions, src.fakes, base)
+                    if c is not None and c not in unknown and c not in guard:
+                        unknown[c] = origin or "scripts/goals.sh"
+                if origin is None:
+                    text = "\n".join(line for line in text.split("\n") if not re.match(r"^\s*need(_py)?\s", line))
+                if origin is not None and os.path.basename(origin).startswith("test-"):
+                    faked |= fakes(text)
+                for t in TOOLS:
+                    if t not in tools and t not in guard and t not in missing_tools and uses_tool(origin, text, t):
+                        missing_tools[t] = origin
+                for mod in MODULES:
+                    if mod not in mods and mod not in missing_mods and imports(text, mod):
+                        missing_mods[mod] = origin
         for t in faked:
             missing_tools.pop(t, None)
         for what, origin in sorted(missing_tools.items()) + sorted(missing_mods.items()):
@@ -1566,10 +1578,8 @@ def cmd_workflows(repo):
         parts = s.split()
         if len(parts) == 3:
             jobs_wf[parts[0]] = parts[1]
-    for _, s in data_lines(repo, "scripts/selftests.txt"):
-        parts = s.split()
-        if len(parts) >= 2 and parts[1].startswith("@"):
-            job = parts[1][1:]
+    for _, _, job, _ in selftest_lines(repo):
+        if job is not None:
             wf = jobs_wf.get(job, "ci.yml")
             w = flows.get(wf) or Workflow(repo, wf)
             steps = w.steps(job) if job in w.jobs else []

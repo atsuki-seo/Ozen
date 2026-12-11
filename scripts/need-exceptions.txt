@@ -11,3 +11,5 @@ G-PLAT-IOS	swift	the label of a check names the Swift binding; the goal runs no 
 G-PLAT-LINUX	swift	the label of a check names the Swift binding; the goal runs no swift
 G-CORE-C23-SUBSET	emcc	scripts/check-c23-subset.sh adds the emcc toolchain only when emcc is present
 G-REPO-WORKFLOWS	gh	the goal looks in release.yml for the step that runs gh release create; it never runs gh
+G-REPO-SELFTESTS	cmake	scripts/test-goals.sh names cmake to fake it or to leave it out of PATH; no self-test runs CMake
+G-REPO-SELFTESTS	ctest	scripts/test-goals.sh names ctest to fake it or to leave it out of PATH; no self-test runs CTest
