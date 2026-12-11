@@ -54,7 +54,9 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
 - Lint goals, listed in [scripts/lint.txt](scripts/lint.txt): rules the repository keeps,
   such as the SPDX lines, the noreply address and dead links. They read only tracked files
   and take a few seconds. The pre-commit hook runs them before every commit, and the
-  `agents` job on every push: `scripts/goals.sh --lint`.
+  `agents` job on every push: `scripts/goals.sh --lint`. The goals after the line `# tier 2`
+  are decided by the sources too but need other tools: here a missing tool skips them, and
+  in CI they run in their job of `ci/goals.txt` with the pinned toolchain.
 - Standing goals (`G-CORE-*`, `G-API-*`, `G-REPO-*`, `G-DOCS-*` and the like): the tests of
   the compiler, the standard library, the renderers and the platforms.
 - Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5 and
@@ -62,7 +64,9 @@ runs the golden tests. The goals, which check the repository as a whole, run wit
   and phase gate; no hook or CI job runs them. A plan is in progress while its item in the
   list of plans of `.rulesync/rules/overview.md` ends with
   `In progress: its goals are in scripts/plan-goals.txt.`; `G-REPO-SETUP` accepts plan goals
-  only for such a plan, under the goal prefix its item names. When a plan ends, its §9
+  only for such a plan, under the goal prefix its item names. A plan's history range starts
+  at the commit of its line `# range-start PLAN-FILE SHA` in `scripts/plan-goals.txt`, which
+  its §9 records too; no gate reads a tag but `v*`. When a plan ends, its §9
   records the result, the goals that keep a lasting rule become lint or standing goals, and
   the rest are removed. The removal commit, named in §9, is where to run them again.
 
@@ -76,6 +80,23 @@ reads their result from CI: from the newest successful run of `ci.yml` that cove
 from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--local`
 runs them on this machine instead. In the same way, a self-test whose line in
 `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
+
+A line of `scripts/selftests.txt` is `CHECKER [!TOOL[,TOOL…]] [@JOB] [fast] COMMAND…`. The
+field `!TOOL` names the tools the self-test needs beyond the base tools (`ozen-release` and
+`ozen-wasm` stand for the files of those builds); `scripts/check-selftests.sh` skips a line
+whose tool is missing or does not run (`skip: CHECKER (need TOOL)`), and in CI a skip is a
+failure. A `fast` self-test ends within 5 seconds; the pre-commit hook runs the fast
+self-tests of the checkers whose files are staged. In the same way,
+[scripts/cli-case-tools.txt](scripts/cli-case-tools.txt) (`CASE<TAB>TOOL[,TOOL…]`) names the
+tools of the CLI cases that need one, and `scripts/run-cli-tests.sh` skips those cases.
+
+Before a push of a phase of work, `scripts/goals.sh --push-local` runs the push class here:
+it makes a temporary worktree of `HEAD`, builds the four configurations there without CMake
+(`scripts/build-configs.sh`), runs every push-class goal of `ci/goals.txt` whose tools are
+present, 8 at a time (`-j N`), the self-tests of the `gate` and `wasm` jobs, and the lint with
+the push range, and ends with `push-local: N goals, P passed, F failed, S not run` and a
+`not run:` line for each goal left out. `scripts/run-unit.sh` runs the unit tests of
+`core/CMakeLists.txt` without CTest; `G-CORE-UNIT-LIST` keeps its list in step.
 
 ## Layers and tables
 
@@ -106,6 +127,10 @@ also wants `ozen debug std-check` of the `broken` program to report its one `EST
 
 ## Writing goals
 
+- A goal that checks the summary line of a command uses `want_last LABEL REGEX PICK --
+  COMMAND…`: the last line decides, and on failure the lines that match `PICK` (an ERE) are
+  printed as details; under `--job` the whole output goes to `out/goals/JOB/`.
+  `G-REPO-GATES-NONEMPTY` refuses a `want_re` or `want_eq` on a summary line only.
 - A goal that runs no check fails. A count that must be zero is checked with `want_grep0`
   (a search that must find nothing) or `want_none LABEL EXAMINED FOUND`, which fails as well
   when nothing was examined; `G-REPO-GATES-NONEMPTY` refuses a count compared with 0 by
@@ -115,7 +140,11 @@ also wants `ozen debug std-check` of the `broken` program to report its one `EST
   it or those scripts run must be a line of [scripts/base-tools.txt](scripts/base-tools.txt)
   (`TOOL<TAB>REASON`), the commands every machine that runs a gate has;
   `G-REPO-GATES-NEED` checks both, and `scripts/goals.sh --lint` and `--job` stop before the
-  first goal when a base tool is missing.
+  first goal when a base tool is missing. A tool that a goal uses only when it is present is
+  guarded with `has TOOL`, which tells whether the tool runs without failing the goal.
+- The core calls no C library function but those of
+  [scripts/core-libc-allowed.txt](scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
+  sources, `G-CORE-PURE` the four libraries).
 - A workflow step does not swallow a failure: no `continue-on-error`, `|| true`, `|| :`,
   `|| exit 0`, `|| echo`, `set +e` or `set +o pipefail`, and every workflow of
   `ci/jobs.txt` runs its steps in bash with pipefail. The call of `scripts/goals.sh --job JOB`
@@ -126,14 +155,21 @@ also wants `ozen debug std-check` of the `broken` program to report its one `EST
 
 `scripts/setup.sh` turns on two hooks:
 
-- pre-commit: the lint goals on a copy of the index. Fix what it reports; do not skip it.
+- pre-commit: the lint goals on a copy of the index, then the fast self-tests of the staged
+  checkers. It stops a commit when more than 30 commits are not pushed (`OZEN_UNPUSHED_OK=1`
+  lets one through). Fix what it reports; do not skip it.
 - pre-push: for each pushed ref, the tree of the pushed commit, read into a temporary
   folder, checks the tools of `scripts/base-tools.txt` and runs `G-REPO-NOREPLY` and
   `G-REPO-NO-THIRD-PARTY`, and [scripts/check-push-range.sh](scripts/check-push-range.sh)
   reads the lines that every pushed commit adds and the commit messages. Neither reads the
   working tree or the index, so a fix that is not committed does not count. When the
   remote already has the branch, the range is checked with the `check-push-range.sh` and
-  the lists of the remote's commit, so a change to them counts from the next push.
+  the lists of the remote's commit, so a change to them counts from the next push. For a
+  push to `main`, [scripts/check-ci-green.sh](scripts/check-ci-green.sh) reads the newest
+  finished push run and the newest finished scheduled or hand run of `ci.yml` on `main`; when
+  one is red, the push goes through only with a commit that carries the trailer
+  `CI-Fix: <id of the red run>`. Without an answer from `gh` it stops, unless
+  `OZEN_CI_UNKNOWN_OK=1`.
 
 Commits use the GitHub noreply address. Every address in a tracked file or a commit
 message must match a line of [scripts/email-allowed.txt](scripts/email-allowed.txt): the
@@ -166,7 +202,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 
 [`.github/workflows/release.yml`](.github/workflows/release.yml):
 
-- `publish` (tag): the release with its checksums, then `G-REPO-RELEASE-PUBLISHED` on it
+- `publish` (tag): waits for the `ci.yml` run of the tag (`scripts/check-ci-green.sh --sha`) and goes on only when it succeeded, then the release with its checksums, then `G-REPO-RELEASE-PUBLISHED` on it
 
 Every job of `ci.yml` and `agents.yml` ends with `scripts/check-clean-tree.sh`, which fails
 when the job changed a tracked file or left an untracked one outside `out/`. To run every
@@ -175,6 +211,12 @@ job of `ci.yml`, the schedule class included, start it by hand:
 ```bash
 gh workflow run ci.yml --ref main
 ```
+
+A hand run or a scheduled run is never cancelled by another run; a push run is cancelled by
+the next push. The goals step of each job and the steps after it run even when an earlier
+step failed, and `platforms` runs when a job it needs failed, naming that job first
+(`scripts/check-needs.py`). The input `fail_job` (`linux`, `checks-build`) of a hand run
+makes that step fail on purpose, to see the jobs after it.
 
 The [platform bindings](bindings/README.md) describe what each platform job checks.
 
