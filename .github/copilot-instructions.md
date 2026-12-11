@@ -12,6 +12,12 @@
   - Three plans that were written before this rule and are not carried out yet stay Japanese: `plans/ozen-cooking-feedback.md`, `plans/ozen-authoring-support.md` and `plans/ozen-dev-environment.md`. New text added to them is written in English.
 - The language of chat and of work that is not committed (notes, drafts, plan reviews in progress) follows each person's own settings.
 
+## Design rules
+
+- Before adding a feature, decide its layer. The language (the core and the standard library) holds only what has one meaning, one check and one place: written values, data, declared results and their arithmetic. A model that predicts a state from time, size or temperature (heating, evaporation, phases) belongs to the estimates, outside the language. An estimate never decides a type or whether there is an error; it changes only `ASM010`, the codes of `EST` and the times (`G-API-ESTIMATES-LAYER`).
+- Every new check runs at a gate that runs without being asked: list its goal in `scripts/lint.txt` (commit time) or `ci/goals.txt` (CI). A check that only a plan runs by hand is not a gate.
+- Order the work by what it depends on, not by the dates of papers, talks or releases.
+
 ## Plans
 
 Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, and the rest are removed from `scripts/goals.sh`. A plan that has ended leaves none of its goals in `scripts/goals.sh`; a plan in progress lists its goals in `scripts/plan-goals.txt`, and they run by hand.
