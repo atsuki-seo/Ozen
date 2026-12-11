@@ -23,7 +23,7 @@ on:
 run-name: ${{ github.event_name == 'workflow_dispatch' && format('ci fail_job={0}', inputs.fail_job) || github.event.head_commit.message || github.workflow }}
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && 'push' || github.run_id }}
   cancel-in-progress: true
 
 permissions:

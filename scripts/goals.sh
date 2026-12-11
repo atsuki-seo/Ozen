@@ -308,7 +308,8 @@ want(set(on) == {"push", "schedule", "workflow_dispatch"}, "ci: triggers")
 want(push.get("branches") == ["main"] and push.get("tags") == ["v*"], "ci: push to main and v* tags")
 want(push.get("paths-ignore") == ["plans/**"], "ci: paths-ignore")
 want(on.get("schedule") == [{"cron": "17 3 * * 1"}], "ci: schedule")
-want((d.get("concurrency") or {}).get("group") == "ci-${{ github.ref }}-${{ github.event_name }}", "ci: concurrency group")
+want((d.get("concurrency") or {}).get("group") == "ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && 'push' || github.run_id }}"
+     and (d.get("concurrency") or {}).get("cancel-in-progress") is True, "ci: concurrency group")
 want((d.get("permissions") or {}).get("actions") == "read", "ci: actions: read")
 jobs = d.get("jobs") or {}
 want(any("digest-linux" in s for s in steps(jobs, "linux")), "linux: digest-linux")
