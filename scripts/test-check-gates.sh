@@ -84,6 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run the goals of this job
+        if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job linux
       - uses: actions/upload-artifact@v4
         if: always()
@@ -809,10 +810,10 @@ expect selftests-echo "$r" lists 1 '^fuzz: the call of scripts/check-selftests.s
 run_case goals-block-line lists 0 '^lists: [0-9]+ goals, 0 findings$' '        run: |
           echo start
           bash scripts/goals.sh --job linux'
-run_case goals-if-false lists 1 '^linux: the step of scripts/goals.sh --job linux has if: false$' "        if: false
-$GOALS_RUN"
-run_case goals-if-not-cancelled lists 0 '^lists: [0-9]+ goals, 0 findings$' "        if: \${{ !cancelled() }}
-$GOALS_RUN"
+r=$(new_repo); swap_line "$r/$CI" '        if: ${{ !cancelled() }}' '        if: false'
+expect goals-if-false "$r" lists 1 '^linux: the step of scripts/goals.sh --job linux has if: false$'
+r=$(new_repo)
+expect goals-if-not-cancelled "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
 
 r=$(new_repo); python3 - "$r/.github/workflows/agents.yml" <<'EOF'
 import sys
@@ -1044,6 +1045,72 @@ r=$(new_repo)
 printf 'scripts/one.sh scripts/test-one.sh\nscripts/two.sh !node @fuzz scripts/test-two.sh\nscripts/three.sh !node @linux scripts/test-two.sh\n' > "$r/scripts/selftests.txt"
 printf '#!/bin/sh\necho three\n' > "$r/scripts/three.sh"
 expect workflows-tool-and-job "$r" workflows 1 '^linux: 0 steps run scripts/check-selftests.sh --job linux, want 1$'
+
+# the steps after a failed goals step or a failed upstream job (S1942, S1943, S1965)
+PLAT_IF="\${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')) }}"
+plat_repo() {
+  local r
+  r=$(new_repo)
+  printf 'goal_G_ZZ_PLAT() {\n  want_eq "plat" ok "$(echo ok)"\n}\n' >> "$r/scripts/goals.sh"
+  printf 'platforms ci.yml schedule\n' >> "$r/ci/jobs.txt"
+  printf 'platforms G-ZZ-PLAT\n' >> "$r/ci/goals.txt"
+  cat >> "$r/.github/workflows/ci.yml" <<EOF
+  platforms:
+    needs: [linux, fuzz]
+    if: $PLAT_IF
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Name the failed jobs that this job needs
+        env:
+          NEEDS: \${{ toJSON(needs) }}
+        run: python3 -B scripts/check-needs.py
+      - uses: actions/download-artifact@v4
+        if: \${{ !cancelled() }}
+        with:
+          pattern: digest-*
+      - name: Run the goals of this job
+        if: \${{ !cancelled() }}
+        run: bash scripts/goals.sh --job platforms
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-platforms
+          path: out/goals
+      - name: Check that the job left the tree clean
+        if: \${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+EOF
+  printf '%s\n' "$r"
+}
+r=$(plat_repo)
+expect platforms-ok "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+r=$(plat_repo)
+expect platforms-if-not-cancelled "$r" lists 0 '^lists: [0-9]+ goals, 0 findings$'
+r=$(plat_repo); sed -i "s/^    if: \\\${{ !cancelled() \&\& (/    if: \${{ always() \&\& (/" "$r/$CI"
+expect platforms-if-other "$r" lists 1 '^platforms: class schedule, but the job has if: \$\{\{ always\(\) && '
+r=$(plat_repo); swap_line "$r/$CI" '      - uses: actions/download-artifact@v4' '      - uses: actions/download-artifact@v4
+        if: success()'
+sed -i '/^        if: success()$/{n;/^        if: \${{ !cancelled() }}$/d}' "$r/$CI"
+expect platforms-no-not-cancelled "$r" workflows 1 '^platforms: step 3 \(actions/download-artifact@v4\) after the check of needs has no if: '
+r=$(plat_repo); swap_line "$r/$CI" '        run: python3 -B scripts/check-needs.py' '        run: echo skipped'
+expect platforms-needs-step "$r" workflows 1 '^platforms: the first step after the checkout does not run scripts/check-needs.py$'
+r=$(new_repo); swap_line "$r/$CI" '        if: ${{ !cancelled() }}' ''
+expect goals-step-no-condition "$r" workflows 1 '^linux: the goals step has no if: \$\{\{ !cancelled\(\) \}\} or \$\{\{ always\(\) \}\}$'
+r=$(new_repo); swap_line "$r/$CI" '        if: always()' ''
+expect later-step-no-condition "$r" workflows 1 '^linux: step 4 \(actions/upload-artifact@v4\) after the goals step has no if: '
+r=$(new_repo)
+printf 'goal_G_ZZ_AG() {\n  want_eq "ag" ok "$(echo ok)"\n}\n' >> "$r/scripts/goals.sh"
+printf 'agents G-ZZ-AG\n' >> "$r/ci/goals.txt"
+swap_line "$r/.github/workflows/agents.yml" '        run: bash scripts/goals.sh --lint' '        run: bash scripts/goals.sh --lint
+      - name: Run the goals of this job
+        run: bash scripts/goals.sh --job agents
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-agents
+          path: out/goals'
+expect agents-job-step "$r" workflows 1 '^agents: the goals step has no if: '
 
 # empty-input: a goals.sh without goals, and workflows without jobs
 r=$(new_repo); : > "$r/scripts/goals.sh"

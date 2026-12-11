@@ -1058,6 +1058,34 @@ lines_case() {
   fi
   rm -rf "$r"
 }
+# the steps of fail_job and the digest of linux in G-REPO-WORKFLOWS (S1944, S1974)
+wf_repo() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/.github/workflows" "$r/scripts"
+  cp "$here/../.github/workflows/ci.yml" "$here/../.github/workflows/release.yml" "$here/../.github/workflows/agents.yml" "$r/.github/workflows/"
+  cp "$here/check-release-tag.sh" "$r/scripts/"
+  git -C "$r" add -A
+  printf '%s\n' "$r"
+}
+wf_edit() {
+  python3 - "$1/.github/workflows/ci.yml" "$2" "$3" <<'PY'
+import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+open(p, "w").write(s.replace(a, b))
+PY
+}
+r=$(wf_repo)
+expect workflows-ok "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: pass (13 checks)" 0
+r=$(wf_repo); wf_edit "$r" "        if: \${{ !cancelled() && hashFiles('out/digest/digest.txt') != '' }}
+" ""
+expect workflows-digest-upload "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'linux'" "inputs.fail_job == 'linux'"
+expect workflows-fail-job-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+r=$(wf_repo); wf_edit "$r" "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'checks-build'" "inputs.fail_job == 'checks-build'"
+expect workflows-fail-job-checks-push "$r" G-REPO-WORKFLOWS "goal G-REPO-WORKFLOWS: FAIL (1 of 13 checks)" 1
+
 # --push-local (S1932, S1933)
 pl_repo() {
   local r
