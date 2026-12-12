@@ -279,30 +279,32 @@ rule afterBurnt after Burnt: soakThenWash
 rule afterStaining after Staining: none
 rule afterLight after Light: none
 ingredient Rice : Grain {
-  axes: doneness, prep
+  axes: doneness, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: starch
   props {
     density: 0.77..0.87 g/ml @source(nadvornikovaRice2018)
   }
 }
 ingredient SteamedNoodles : Noodle, Allergen(wheat) {
-  axes: doneness, browning, prep
-  initial: { doneness: done }
+  axes: doneness, browning, prep, form, surface, hydration, temp
+  initial: { doneness: done, form: clumped, temp: room }
   leaves: starch, allergen
   props {
     unitWeight: 140..160 g/pcs @source(provisional)
   }
 }
 ingredient Naan : Grain, Allergen(wheat), Allergen(milk) {
-  axes: doneness, browning
-  initial: { doneness: done }
+  axes: doneness, browning, form, surface, temp
+  initial: { doneness: done, temp: room }
   leaves: allergen
   props {
     unitWeight: 80..120 g/pcs @source(provisional)
   }
 }
 ingredient Pork : Meat, Hazard, SkinEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: rawMeat
   props {
     density: 1.0052..1.0622 g/ml @source(porkTrimmingsDensity2020)
@@ -322,7 +324,8 @@ ingredient Pork : Meat, Hazard, SkinEdible {
   }
 }
 ingredient Chicken : Meat, Hazard, SkinEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: rawMeat
   props {
     density: 1.00..1.10 g/ml @source(provisional)
@@ -350,7 +353,8 @@ ingredient Chicken : Meat, Hazard, SkinEdible {
   }
 }
 ingredient Beef : Meat, Hazard, SkinEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: rawMeat
   props {
     density: 1.00..1.10 g/ml @source(provisional)
@@ -374,8 +378,8 @@ ingredient Beef : Meat, Hazard, SkinEdible {
   }
 }
 ingredient Egg : Hazard, Refrigerated, Allergen(egg) {
-  axes: doneness, shape, prep
-  initial: { shape: inShell }
+  axes: doneness, shape, prep, form, shell, surface, hydration, temp
+  initial: { shape: inShell, temp: chilled }
   leaves: rawEgg, allergen
   props {
     refuse: fct(mextFct2023, food: "12004", field: refuse)
@@ -384,14 +388,16 @@ ingredient Egg : Hazard, Refrigerated, Allergen(egg) {
   }
 }
 ingredient Buri : RoundFish, Hazard, RawEdible, SkinEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: rawFish
   props {
     density: 1.00..1.10 g/ml @source(provisional)
   }
 }
 ingredient Onion : Vegetable, Peelable {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, skin, surface, hydration, temp
+  initial: { temp: room }
   leaves: odor
   props {
     refuse: fct(mextFct2023, food: "06153", field: refuse)
@@ -400,7 +406,8 @@ ingredient Onion : Vegetable, Peelable {
   }
 }
 ingredient Carrot : Root, Peelable, SkinEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, skin, surface, hydration, temp
+  initial: { temp: room }
   leaves: soil
   props {
     refuse: fct(mextFct2023, food: "06214", field: refuse)
@@ -409,7 +416,8 @@ ingredient Carrot : Root, Peelable, SkinEdible {
   }
 }
 ingredient Potato : Root, Peelable {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, skin, surface, hydration, temp
+  initial: { temp: room }
   leaves: soil, starch
   props {
     refuse: fct(mextFct2023, food: "02017", field: refuse)
@@ -418,7 +426,8 @@ ingredient Potato : Root, Peelable {
   }
 }
 ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: light
   props {
     refuse: fct(mextFct2023, food: "06061", field: refuse)
@@ -426,14 +435,16 @@ ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
   }
 }
 ingredient BeanSprouts : Vegetable, SkinEdible {
-  axes: doneness, prep
+  axes: doneness, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: light
   props {
     refuse: fct(mextFct2023, food: "06291", field: refuse)
   }
 }
 ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
-  axes: shape, prep
+  axes: shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: light
   props {
     refuse: fct(mextFct2023, food: "06312", field: refuse)
@@ -441,7 +452,8 @@ ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
   }
 }
 ingredient Tomato : Vegetable, SkinEdible, RawEdible {
-  axes: doneness, shape, prep
+  axes: doneness, shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: stain
   props {
     refuse: fct(mextFct2023, food: "06182", field: refuse)
@@ -449,7 +461,8 @@ ingredient Tomato : Vegetable, SkinEdible, RawEdible {
   }
 }
 ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
-  axes: shape, prep
+  axes: shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: light
   props {
     refuse: fct(mextFct2023, food: "06065", field: refuse)
@@ -457,83 +470,97 @@ ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
   }
 }
 ingredient Miso : Seasoning {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: odor
 }
 ingredient Dashi : Seasoning, Liquid {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   leaves: light
   props {
     density: 1.00..1.01 g/ml @source(provisional)
   }
 }
 ingredient Tofu : SkinEdible, RawEdible, Refrigerated {
-  axes: doneness, shape, prep
+  axes: doneness, shape, prep, form, surface, hydration, temp
+  initial: { temp: chilled }
   leaves: light
   props {
     unitWeight: 300..400 g/pcs @source(provisional)
   }
 }
 ingredient Wakame : Vegetable, SkinEdible, RawEdible {
-  axes: shape, prep
+  axes: shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: light
 }
 ingredient Salt : Seasoning {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 ingredient Pepper : Seasoning {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 ingredient Oil : Seasoning, Liquid {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: oil
   props {
     density: 0.91..0.92 g/ml @source(nisshinOillioOilQa)
   }
 }
 ingredient CurryRoux : Seasoning, Allergen(wheat), Allergen(milk) {
-  axes: doneness
-  initial: { doneness: done }
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
   leaves: stain, oil, allergen
 }
 ingredient WorcesterSauce : Seasoning, Sauce {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: stain
   props {
     density: 240 g/cup @source(nibiohnWeightTable)
   }
 }
 ingredient Dressing : Seasoning, Sauce, RawEdible {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: oil
   props {
     density: 15..17 g/tbsp @source(nibiohnWeightTable)
   }
 }
 ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen(milk) {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: frozen }
   leaves: allergen, starch
 }
 ingredient Cream : Dairy, Refrigerated, RawEdible, Liquid, Allergen(milk) {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: chilled }
   leaves: oil, allergen
   props {
     density: 210 g/cup @source(nibiohnWeightTable)
   }
 }
 ingredient WhippedCream : Dairy, Refrigerated, RawEdible {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: chilled }
   leaves: oil
 }
 ingredient Sugar : Seasoning {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: starch
   props {
     density: 130..180 g/cup @source(nibiohnWeightTable)
   }
 }
 ingredient Strawberry : Fruit, RawEdible, SkinEdible {
-  axes: shape, prep
+  axes: shape, prep, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: stain
   props {
     refuse: fct(mextFct2023, food: "07012", field: refuse)
@@ -541,7 +568,8 @@ ingredient Strawberry : Fruit, RawEdible, SkinEdible {
   }
 }
 ingredient Banana : Fruit, Peelable, RawEdible {
-  axes: shape, prep
+  axes: shape, prep, form, skin, surface, hydration, temp
+  initial: { temp: room }
   leaves: starch
   props {
     refuse: fct(mextFct2023, food: "07107", field: refuse)
@@ -549,40 +577,45 @@ ingredient Banana : Fruit, Peelable, RawEdible {
   }
 }
 ingredient Cornflakes : Grain, RawEdible {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: light
 }
 ingredient ChocolateSauce : Sauce, RawEdible, Allergen(milk) {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: starch, allergen
   props {
     density: 1.20..1.40 g/ml @source(provisional)
   }
 }
 ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen(milk) {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
   leaves: light, allergen
   props {
     density: 1.027..1.035 g/ml @source(mhlwMilkGravity2014)
   }
 }
 ingredient Ice : Frozen, RawEdible {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: frozen }
   leaves: light
   props {
     density: 0.92 g/ml @source(faoIceInFisheries)
   }
 }
 ingredient Water : Liquid, RawEdible {
-  axes: doneness
+  axes: temp
+  initial: { temp: room }
   leaves: light
   props {
     density: 0.99565..0.99997 g/ml @source(nistWaterIsobaric)
   }
 }
 ingredient CookedRice : Grain {
-  axes: doneness, prep
-  initial: { doneness: done }
+  axes: doneness, prep, form, surface, hydration, temp
+  initial: { doneness: done, temp: room }
   leaves: starch
 }
 ingredient Mixture {
@@ -677,7 +710,7 @@ action parboil(x: Food, time: Time in 0 s<..) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
 }
-action boilWater(x: Water) -> x<doneness: done> {
+action boilWater(x: Water) -> x<temp: boiling> {
   uses HeatSource<stovetop>, Pot
   takes 5..10 min @unattended @source(provisional)
 }

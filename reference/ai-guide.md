@@ -72,7 +72,7 @@ recipe salad(servings: 2) {
 | `beat` | `x: Food<shape: cracked>` | x: shape: cracked |
 | `blend` | `x: Food<shape != inShell>` | x: shape != inShell |
 | `boil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
-| `boilWater` | `x: Water, until: until doneness` | any |
+| `boilWater` | `x: Water` | any |
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
 | `combine` | `xs: [Food]` | any |

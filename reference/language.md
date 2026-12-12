@@ -102,7 +102,7 @@ recipe greenTea(servings: 2) {
   ingredients {
     water: 150 ml per serving
   }
-  let hot = boil(water, 3 min)
+  let hot = water |> boilWater
 }
 ```
 
@@ -114,7 +114,7 @@ recipe greenTea(servings: 2) {
 - water, 300 ml
 
 ## Steps
-1. Boil water for 3 min.
+1. Bring water to a boil.
 ```
 
 An ingredient can name its type before the amount (`salt: Salt 1 pinch`); this is needed
@@ -255,7 +255,7 @@ recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
 <!-- run: ozen check soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
-error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
+error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water>"]: contains mismatch
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -291,7 +291,7 @@ ir lunch
   %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
   %5 = op combine %4, %3 : Water, Onion<shape: cut(slice, 3 mm)> -> Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> 548.26..649.988 g [0 s]
-  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: provisional value
@@ -325,7 +325,7 @@ recipe greenTea(servings: 2) {
   ingredients {
     water: 150 ml per serving
   }
-  let hot = boil(water, 3 min)
+  let hot = water |> boilWater
 }
 
 kitchen home {
@@ -346,8 +346,8 @@ kitchen home {
 <!-- run: ozen debug schedule -k home home.ozen -->
 ```text
 schedule greenTea level=2 cooks=1
-  0..216 (216) %2 boil unattended [stove#1, pot#1]
-  total 216
+  0..720 (360) %2 boilWater unattended [stove#1, pot#1]
+  total 720
 result ok errors=0 warnings=0 infos=0
 ```
 
@@ -358,7 +358,7 @@ A kitchen has four sections:
 | `places` | places to work: a stove, a counter, a sink |
 | `tools` | tools: pots, pans, knives, boards |
 | `tableware` | vessels to plate on |
-| `calibration` | a factor for each mode of `HeatSource` (`stovetop`, `oven`, `microwave`, `toaster`) that multiplies the times of the steps that use it; here the 3 min boil takes 216 s |
+| `calibration` | a factor for each mode of `HeatSource` (`stovetop`, `oven`, `microwave`, `toaster`) that multiplies the times of the steps that use it; here the 5..10 min of `boilWater` take 360..720 s |
 
 An entry is `name: Kind` or `name: Kind { fields }`. An entry of `places` or `tools` names a
 `kind`, an entry of `tableware` a `vessel`. The fields come from the type of the kind's
@@ -380,7 +380,7 @@ recipe greenTea(servings: 2) {
   ingredients {
     water: 150 ml per serving
   }
-  let hot = boil(water, 3 min)
+  let hot = water |> boilWater
 }
 
 options today {
@@ -394,7 +394,7 @@ options today {
 <!-- run: ozen debug schedule --options today tea.ozen -->
 ```text
 schedule greenTea level=1 cooks=2
-  3420..3600 (3600) %2 boil unattended
+  3000..3600 (3300) %2 boilWater unattended
   total 3600
 result ok errors=0 warnings=0 infos=0
 ```

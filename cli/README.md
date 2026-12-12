@@ -145,16 +145,16 @@ package kitchenBook {
 ```ozen
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
   }
-  let soup = simmer(water, 15 min)
+  let soup = simmer(dashi, 15 min)
 }
 
 recipe tea {
   ingredients {
     water: 300 ml
   }
-  let tea = boil(water, 3 min)
+  let tea = water |> boilWater
 }
 ```
 
@@ -172,9 +172,9 @@ bundle {
 module kitchenBook.soup {
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
   }
-  let soup = simmer(water, 15 min)
+  let soup = simmer(dashi, 15 min)
 }
 }
 ```

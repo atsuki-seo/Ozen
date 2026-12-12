@@ -65,7 +65,7 @@ Parameters:
 ## `boilWater`
 
 ```
-boilWater(x: Water, until: until doneness) -> x<doneness: done>
+boilWater(x: Water) -> x<temp: boiling>
 ```
 
 Recipe text: "Bring <x> to a boil"
@@ -73,7 +73,6 @@ Recipe text: "Bring <x> to a boil"
 Parameters:
 
 - `x`: `Water`
-- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `5..10 min`
