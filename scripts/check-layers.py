@@ -17,7 +17,7 @@ GENERATED = {
 FOLDERS = ["core/src", "core/include", "cli/src"]
 RULES = ("dir", "diag", "ask", "est", "own", "at")
 # The plans of the campaign that may hold an exception until they move the site.
-PLANS = ("C2", "P2", "P3", "P4", "P5")
+PLANS = ("P2", "P3", "P4", "P5")
 # The functions that report a diagnostic: an output file that calls one chooses a diagnostic through a variable.
 REPORTERS = re.compile(r"\b(ozni_diag_add|ozni_sema_diag|ozni_sema_limit_diag_at)\s*\(")
 # A file of these layers reports only the codes of its own layer (est and own cover the analysis).

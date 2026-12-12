@@ -1,5 +1,5 @@
 # RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON: a finding of scripts/check-layers.py that is allowed until the plan
-# PLAN (C2, or P2 to P5 for the plans after it) removes it. RULE is dir, diag, ask, est, own or at; NAME is the name used, the file included, the
+# PLAN (P2 to P5) removes it. RULE is dir, diag, ask, est, own or at; NAME is the name used, the file included, the
 # function that reads an output request, or the diagnostic.
 at	core/src/plan.c	OZNI_D_ASM_provisionalValue	P2	the schedule lowers a verdict that rests on a provisional value; plan 2 moves the rule of provisional values with the effects
 at	core/src/plan.c	OZNI_D_MAC_fuelExhausted	P2	the schedule counts its own steps against --max-steps; plan 2 moves the count to the check of the steps
