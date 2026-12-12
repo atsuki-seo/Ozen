@@ -28,3 +28,22 @@ G-CORE-NOGLOBAL	linux	all	objdump	python3 -B scripts/check-noglobal.py build/cor
 G-TYPE-SEVERITY-TABLE	lint	all	-	python3 -B scripts/check-severity-table.py core/tests/severity-examples.txt core/src/diag_codes.def stdlib	^severity: ([1-9][0-9]*) examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched; std checks: [1-9][0-9]* checks, 0 mismatched$	^(mismatch|std check): |^no examples 
 G-CLI-TESTS	linux	all	-	scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli	^cli: ([1-9][0-9]*) cases, 0 failed(?:, [0-9]+ skipped)?$	^FAIL |^no tests |^skip: |no case 
 G-SAMPLE-CHECK	checks	all	py:yaml	python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples	^samples: ([1-9][0-9]*) samples, [0-9]+ expectations, 0 failed$	^FAIL |Error
+# repo
+G-REPO-SPDX	lint	all	-	python3 -B scripts/rules_repo.py spdx	^spdx: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-NOREPLY	lint	all	-	python3 -B scripts/rules_repo.py noreply	^noreply: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-NO-THIRD-PARTY	lint	all	-	python3 -B scripts/rules_repo.py no-third-party	^no-third-party: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-LICENSE-TEXT	lint	all	-	python3 -B scripts/rules_repo.py license-text	^license-text: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-README-LICENSE	lint	all	-	python3 -B scripts/rules_repo.py readme-license	^readme-license: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-NOTICE	lint	all	-	python3 -B scripts/rules_repo.py notice	^notice: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-AGENT-SETTINGS	lint	all	-	python3 -B scripts/rules_repo.py agent-settings	^agent-settings: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-SETUP	lint	all	-	python3 -B scripts/rules_repo.py setup	^setup: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-SETUP	lint	all	-	python3 -B scripts/check-gates.py lists	^lists: ([1-9][0-9]*) goals, 0 findings$	^[^ ]+: |^Traceback|Error
+G-REPO-SETUP	lint	all	-	python3 -B scripts/check-gates.py workflows	^workflows: ([1-9][0-9]*) jobs, 0 findings$	^[^ ]+: |^Traceback|Error
+G-REPO-WORKFLOWS	lint2,checks	all	py:yaml	python3 -B scripts/rules_repo.py workflows	^workflows: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget	^lint-budget: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-RULESYNC	agents	all	node,npx	python3 -B scripts/rules_repo.py rulesync	^rulesync: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-RELEASE-PUBLISHED	publish	all	gh	python3 -B scripts/rules_repo.py release-published	^release-published: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-TOOLS	linux	all	gcc,clang,cmake,node	python3 -B scripts/rules_repo.py tools	^tools: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-SELFTESTS	checks	all	gcc,clang,nm,objdump,ar,node,py:yaml,py:jsonschema,py:openpyxl	python3 -B scripts/rules_repo.py selftests	^selftests: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-TOOLS-CI	tools	all	gh	python3 -B scripts/rules_repo.py tools-ci	^tools-ci: ([1-9][0-9]*) checks, 0 failed$	^FAIL 

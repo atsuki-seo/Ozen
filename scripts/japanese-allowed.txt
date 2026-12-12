@@ -28,3 +28,5 @@ plans/ozen-authoring-support.md	japanese-plan
 plans/ozen-dev-environment.md	japanese-plan
 plans/ozen-*.md	plan-record
 docs/concept.md	ja-example
+scripts/rules_repo.py	checker-literal
+scripts/test-rules-repo.sh	test-data
