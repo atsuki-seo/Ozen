@@ -1,0 +1,32 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 4..2 min
+        at: 10 mm
+        soften: 1..2 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, shape
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..3 min
+        at: 10 mm
+        soften: 2..1 min
+      }
+    }
+  }
+}
+recipe stew {
+  ingredients {
+    taro: Taro 1 pcs
+    yam: Yam 1 pcs
+  }
+  let soft = simmer([taro, yam], until: doneness >= done)
+}

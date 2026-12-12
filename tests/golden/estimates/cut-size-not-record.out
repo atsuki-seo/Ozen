@@ -1,4 +1,4 @@
-info NAM006 localOverride cut-size-not-record.ozen:2:1-2:32 args=["nominalCutSize", "estimates.prelude"]: local override
+info EST007 estimatesOverride cut-size-not-record.ozen:2:1-2:32 args=["nominalCutSize", "estimates.prelude"]: estimates override
 warning EST010 cutSizeValue cut-size-not-record.ozen:2:27-2:32 args=["nominalCutSize", "30 mm"]: cut size value
 info SCH009 criticalPath cut-size-not-record.ozen:3:8-3:18 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-size-not-record.ozen:5:14-5:80 args=["simmer", "316..627 s", "heating"]: estimated duration

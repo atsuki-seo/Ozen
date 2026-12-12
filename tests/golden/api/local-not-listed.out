@@ -416,6 +416,8 @@
 {"code":"TYP034","name":"undeterminedValue"},
 {"code":"TYP035","name":"traitArgumentIgnored"},
 {"code":"TYP036","name":"checkCode"},
-{"code":"MAC005","name":"internalLimit"}
+{"code":"MAC005","name":"internalLimit"},
+{"code":"EST011","name":"reversedData"},
+{"code":"EST012","name":"cutSizeKey"}
 ]}}
 exit 0

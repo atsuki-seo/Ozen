@@ -1,0 +1,6 @@
+warning EST011 reversedData data-reversed.ozen:7:17-7:25 args=["heatUp", "4..2 min"]: reversed data
+warning EST011 reversedData data-reversed.ozen:21:17-21:25 args=["soften", "2..1 min"]: reversed data
+warning SCH012 durationUnknown data-reversed.ozen:31:14-31:58 args=["simmer"]: duration unknown
+estimates version=0.1.0 sources=
+result ok errors=0 warnings=3 infos=0
+exit 0

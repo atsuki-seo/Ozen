@@ -1,0 +1,15 @@
+// args: check
+unit neg : Length = -1 mm
+property nominalCutSize = { roughChop: 2..0 mm, rollCut: 0.5..0 mm, biteSize: 0 mm..5 mm, dice: 1/0 mm, mince: 1 neg, slice: 3 mm..5 mm, julienne: 3 mm..3 mm }
+recipe reversed {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)
+}
+recipe rangeOfLengths {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(slice) |> simmer(until: doneness >= done)
+}
+recipe equalEnds {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(julienne) |> simmer(until: doneness >= done)
+}
