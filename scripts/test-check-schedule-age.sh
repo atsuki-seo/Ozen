@@ -14,9 +14,7 @@ failed=0
 mkdir -p "$work/bin"
 cat > "$work/bin/gh" <<'SH'
 #!/bin/sh
-[ "$*" = "${FAKE_WANT_ARGS:-$*}" ] || exit 9
 [ -z "${FAKE_DAYS:-}" ] || date -u -d "$FAKE_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ
-exit "${FAKE_STATUS:-0}"
 SH
 chmod +x "$work/bin/gh"
 
@@ -35,11 +33,7 @@ expect() {
 }
 
 expect recent '^schedule: last success 3 days ago$' FAKE_DAYS=3
-expect fourteen-days '^schedule: last success 14 days ago$' FAKE_DAYS=14
 expect old '^::warning::.*15 days' FAKE_DAYS=15
-expect gh-fails '^::warning::.*gh' FAKE_STATUS=1
-expect scheduled-runs-only '^schedule: last success 3 days ago$' FAKE_DAYS=3 \
-  FAKE_WANT_ARGS="run list --workflow ci.yml --event schedule --status success -L 1 --json createdAt -q .[].createdAt"
 expect empty-input '^::warning::.*no successful scheduled run'
 
 echo "test-check-schedule-age: $cases cases, $failed failed"

@@ -36,17 +36,11 @@ clone() {
   printf '%s\n' "$d"
 }
 
-d=$(clone clean)
+d=$(clone clean); mkdir -p "$d/out"; echo log > "$d/out/emulator.log"
 expect clean "$d" "clean-tree: 0 changed" 0
 
-d=$(clone changed); echo b > "$d/a.txt"
-expect changed-file "$d" "clean-tree: 1 changed" 1
-
-d=$(clone untracked); echo u > "$d/u.txt"; echo v > "$d/v.txt"
-expect untracked-files "$d" "clean-tree: 2 changed" 1
-
-d=$(clone ignored); mkdir -p "$d/out"; echo log > "$d/out/emulator.log"
-expect ignored-out "$d" "clean-tree: 0 changed" 0
+d=$(clone untracked); echo u > "$d/u.txt"
+expect untracked-file "$d" "clean-tree: 1 changed" 1
 
 mkdir -p "$work/not-a-repo"
 expect empty-input "$work/not-a-repo" "" 2

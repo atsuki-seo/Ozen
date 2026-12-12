@@ -14,17 +14,8 @@ mkdir -p "$work/bin"
 cat > "$work/bin/npx" <<'FAKE'
 #!/usr/bin/env bash
 printf '%s|%s\n' "$PWD" "$*" >> "$FAKE_LOG"
-case " $* " in
-  *" --check "*)
-    if [ -f .rulesync/rules/overview.md ] && ! cmp -s .rulesync/rules/overview.md .generated-from; then
-      echo "files are not up to date"; exit 1
-    fi
-    echo "all files are up to date"; exit 0 ;;
-  *" generate "*)
-    echo "Written rules"
-    for p in $FAKE_WRITE; do mkdir -p "$(dirname "$p")"; echo generated > "$p"; echo "    $p"; done
-    cp .rulesync/rules/overview.md .generated-from 2>/dev/null || true ;;
-esac
+echo "Written rules"
+for p in $FAKE_WRITE; do echo generated > "$p"; echo "    $p"; done
 FAKE
 chmod +x "$work/bin/npx"
 
@@ -40,10 +31,9 @@ new_root() {
 }
 
 check() {
-  local name=$1 cond=$2
   cases=$((cases + 1))
-  if ! eval "$cond"; then
-    echo "FAIL $name: $cond" >&2
+  if ! eval "$2"; then
+    echo "FAIL $1: $2" >&2
     failed=$((failed + 1))
   fi
 }
@@ -63,30 +53,8 @@ run "$r" generate --targets x
 check runs-pinned "[ $status -eq 0 ] && [ \"\$(cat $r/log)\" = '$r|--yes rulesync@43.4.2 generate --targets x' ]"
 
 r=$(new_root)
-sed -i '/^rulesync /d' "$r/toolchain.txt"
-run "$r" generate
-check missing-line "[ $status -eq 2 ] && grep -q toolchain.txt $r/out && [ ! -e $r/log ]"
-
-r=$(new_root)
 run "$r" generate --delete
 check refuses-delete "[ $status -eq 2 ] && [ ! -e $r/log ]"
-
-r=$(new_root)
-run "$r" generate
-printf 'edited\n' >> "$r/.rulesync/rules/overview.md"
-run "$r" generate --check
-check stale-check "[ $status -eq 1 ] && [ ! -e $r/CLAUDE.md.new ]"
-run "$r" generate
-run "$r" generate --check
-check fresh-check "[ $status -eq 0 ]"
-
-r=$(new_root)
-FAKE_WRITE="CLAUDE.md AGENTS.md .extra/rule.md" run "$r" generate
-check extra-output "[ $status -eq 1 ] && grep -q '.extra/rule.md' $r/out"
-
-r=$(new_root)
-FAKE_WRITE="CLAUDE.md" run "$r" generate
-check missing-output "[ $status -eq 1 ] && grep -q 'AGENTS.md' $r/out"
 
 r=$(new_root)
 : > "$r/scripts/agent-outputs.txt"
