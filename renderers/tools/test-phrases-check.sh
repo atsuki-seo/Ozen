@@ -42,6 +42,15 @@ full "$work/unknown"
 sed -i 's/^action-cook-rice = .*/action-cook-rice = { $x }を{ $time }炊く/' "$work/unknown/ja.ftl"
 expect unknown-arg "phrases: 7 keys, 0 missing in ja, 0 missing in en, 1 unknown args" 1 "$work/unknown"
 expect no-files "phrases: 7 keys, 7 missing in ja, 7 missing in en, 0 unknown args" 1 "$work/none"
+echo '{"definitions": [{"kind": "axis", "name": "skin", "params": [], "values": ["intact", "removed"], "members": []}], "diagnostics": []}' > "$work/axis.json"
+mkdir -p "$work/axis"
+printf '%s\n' "value-intact = そのまま" "value-removed = 取り除いた" "field-tools = 道具" > "$work/axis/ja.ftl"
+printf '%s\n' "value-intact = intact" "field-tools = tools" > "$work/axis/en.ftl"
+expect axis-value "phrases: 2 keys, 0 missing in ja, 1 missing in en, 0 unknown args" 1 "$work/axis" "$work/axis.json"
+echo '{"types": {"kitchen": [{"name": "tools"}], "options": [{"name": "cooks"}], "equipment": [], "vessels": []}}' > "$work/types.json"
+cases=$((cases + 1))
+got=$(node "$here/phrases-check.mjs" "$work/axis.json" "$work/axis" "$work/types.json" 2>/dev/null)
+[ "$got" = "phrases: 4 keys, 1 missing in ja, 2 missing in en, 0 unknown args" ] || { echo "FAIL type-fields: got '$got'" >&2; failed=$((failed + 1)); }
 echo '{"definitions": [], "diagnostics": []}' > "$work/empty.json"
 expect empty-input "phrases: 0 keys, 0 missing in ja, 0 missing in en, 0 unknown args" 1 "$work/ok" "$work/empty.json"
 cases=$((cases + 1))

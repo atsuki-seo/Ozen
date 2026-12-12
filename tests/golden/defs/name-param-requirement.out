@@ -1,6 +1,8 @@
 error NAM001 undefined name-param-requirement.ozen:2:21-2:28 args=["donenes"]: undefined
 error TYP013 axisValue name-param-requirement.ozen:6:35-6:38 args=["doneness", "don"]: axis value
+info NAM006 localOverride name-param-requirement.ozen:10:1-13:2 args=["shell", "std.prelude"]: local override
 error TYP013 axisValue name-param-requirement.ozen:10:31-10:37 args=["shape", "inShel"]: axis value
+info NAM006 localOverride name-param-requirement.ozen:14:1-17:2 args=["skin", "std.prelude"]: local override
 error NAM001 undefined name-param-requirement.ozen:14:21-14:31 args=["SkinEdibel"]: undefined
 error TYP013 axisValue name-param-requirement.ozen:18:48-18:52 args=["doneness", "parr"]: axis value
 error TYP013 axisValue name-param-requirement.ozen:18:71-18:76 args=["shape", "peeld"]: axis value
@@ -9,5 +11,5 @@ error TYP013 axisValue name-param-requirement.ozen:22:86-22:89 args=["doneness",
 error TYP013 axisValue name-param-requirement.ozen:26:34-26:37 args=["doneness", "dun"]: axis value
 error TYP013 axisValue name-param-requirement.ozen:30:29-30:34 args=["prep", "washd"]: axis value
 info SCH009 criticalPath name-param-requirement.ozen:38:8-38:13 args=["120 s"]: critical path
-result error errors=10 warnings=0 infos=1
+result error errors=10 warnings=0 infos=3
 exit 1
