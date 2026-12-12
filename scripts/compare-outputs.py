@@ -424,6 +424,8 @@ def main():
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
     ap.add_argument("--entries-script", default=os.path.join(here, "golden-entries.sh"))
     ap.add_argument("--list", action="store_true", help="print the runs instead of running them")
+    ap.add_argument("--base-inputs", help="a folder holding the inputs of the first build at the same relative paths; "
+                    "an input missing there is run by both builds on the second tree's copy")
     ap.add_argument("base")
     ap.add_argument("new")
     ap.add_argument("inputs", nargs="+")
@@ -441,6 +443,18 @@ def main():
             if os.path.isabs(top) or not os.path.isdir(top):
                 fail(f"not a folder relative to here: {top}")
             shutil.copytree(top, os.path.join(tree, top), symlinks=True)
+        trees = [tree, tree]
+        removed = []
+        if a.base_inputs:
+            trees[0] = os.path.join(work, "base-tree")
+            shutil.copytree(tree, trees[0], symlinks=True)
+            for top in a.inputs:
+                old = os.path.join(a.base_inputs, top)
+                if not os.path.isdir(old):
+                    continue
+                shutil.copytree(old, os.path.join(trees[0], top), symlinks=True, dirs_exist_ok=True)
+                now = {os.path.relpath(e, tree) for e in entries_of(os.path.join(tree, top))}
+                removed += sorted(r for r in (os.path.relpath(e, a.base_inputs) for e in entries_of(old)) if r not in now)
         node = os.path.join(work, "node")
         with open(node, "w", encoding="utf-8") as f:
             f.write(NODE_STAND_IN)
@@ -475,7 +489,7 @@ def main():
         def one(item):
             i, run = item
             scratch = os.path.join(work, "runs", str(i))
-            out = [execute(p, run, tree, scratch, env, a.timeout) for p in programs]
+            out = [execute(p, run, t, scratch, env, a.timeout) for p, t in zip(programs, trees)]
             shutil.rmtree(scratch, ignore_errors=True)
             lines = compare(*out, run)
             reason = next((allowed[k] for k in ((run.context, run.path), (run.context, "*"), ("*", run.path), ("*", "*"))
@@ -499,6 +513,11 @@ def main():
                 print(f"differ: {run.context} | {run.path}")
                 for line in lines:
                     print(line)
+        for rel in removed:
+            found.update((k for k in allowed if k[0] == rel))
+            if not any(k[0] == rel for k in allowed):
+                differ += 1
+                print(f"removed: {rel}")
         stale = [k for k in allowed if k not in found]
         for k in stale:
             print(f"stale: {k[0]} | {k[1]}")
