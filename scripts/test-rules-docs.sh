@@ -112,6 +112,8 @@ reference_repo() {
   printf '## `a`\n' > "$d/reference/std.md"
   printf 'OZNI_DIAG(A)\nOZNI_DIAG(B)\n' > "$d/core/src/diag_codes.def"
   printf '## SYN001 x\n## SYN002 y\n' > "$d/reference/diagnostics.md"
+  mkdir -p "$d/core/tests"
+  : > "$d/core/tests/diag-retired.txt"
   printf 'guide\n' > "$d/reference/ai-guide.md"
   printf '`f1` `f2`\n' > "$d/reference/language.md"
   printf '%s\n' "$d"
@@ -123,6 +125,8 @@ d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
 expect reference-std-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); printf '## SYN003 z\n' >> "$d/reference/diagnostics.md"
 expect reference-diagnostic-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(reference_repo); printf 'B\n' > "$d/core/tests/diag-retired.txt"
+expect retired-heading "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
 expect reference-guide-size "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); printf '`f1`\n' > "$d/reference/language.md"

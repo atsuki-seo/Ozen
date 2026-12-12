@@ -35,9 +35,10 @@ diag-invalid-utf8 = The file is not valid UTF-8 at { $arg1 }
 FTL
 printf '# L\n\n<!-- ai-guide:begin -->\n## Quick syntax\n\nrecipe r {}\n<!-- ai-guide:end -->\n' > "$work/language.md"
 
+: > "$work/retired-none.txt"
 gen() {
   python3 -B "$refgen" --definitions "$1" --diag "$work/diag.def" --phrases "$work/en.ftl" \
-    --language "$work/language.md" --out "$2" "${@:3}"
+    --language "$work/language.md" --retired "$work/retired-none.txt" --out "$2" "${@:3}"
 }
 
 check() {
@@ -76,6 +77,13 @@ status=$?
 set -e
 check check-new-action "[ $status -eq 1 ] && grep -q 'differs: .*std.md' <<< \"\$out\" && grep -q 'differs: .*ai-guide.md' <<< \"\$out\" &&
   ! grep -q 'diagnostics.md' <<< \"\$out\""
+
+printf 'SYN001\n' > "$work/retired.txt"
+python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --retired "$work/retired.txt" --out "$work/r" > /dev/null
+check retired-live "! grep -q '^## SYN001' $work/r/diagnostics.md && grep -qx '## Retired codes' $work/r/diagnostics.md &&
+  grep -qx -- '- SYN001 \`invalidUtf8\`' $work/r/diagnostics.md && ! grep -q '| SYN001 |' $work/r/ai-guide.md &&
+  grep -q '^## SAF009' $work/r/diagnostics.md"
 
 python3 -c 'import sys; print("# L\n\n<!-- ai-guide:begin -->\n" + "word " * 14000 + "\n<!-- ai-guide:end -->")' > "$work/big.md"
 set +e
