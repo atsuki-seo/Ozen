@@ -3,10 +3,12 @@
 A plan in progress is a file in this folder, written with its goals in §5 and its record in §9
 (see `.rulesync/rules/overview.md`). When a plan ends, its file leaves this folder and gets a
 line in the table below. The table names where the plan's range starts and ends; the file
-itself can be read at the commit before it left:
+itself can be read at the commit before it left (`dabdbf4b` for the plans up to the gate feedback plan, the
+range end for the later ones):
 
 ```bash
 git show dabdbf4b:plans/ozen-gate-feedback.md
+git show a2d46fd5:plans/ozen-gate-simplify.md
 ```
 
 Two files here are lists of candidates, not plans, and are not started:
@@ -31,3 +33,4 @@ Two files here are lists of candidates, not plans, and are not started:
 | `ozen-layer-boundaries.md` | `G-LB-*` | `lb-start` | `lb-end` | The comparison of outputs, the layer and table checks, the split of `sema.c` |
 | `ozen-estimates-rest.md` | `G-ER-*` | `er-start` | `er-end` | The rest of the estimates boundary, with the changed outputs listed |
 | `ozen-gate-feedback.md` | `G-GF-*` | `b32fe62d` | `a31822ab` | Commit-time checks, the details of a failing goal, the local push class, red `main`, the wait of the release |
+| `ozen-gate-simplify.md` | `G-GS-*` | `b04c1ce1` | `a2d46fd5` | A table of goals and one runner in place of the hand-written goals and their parser; smoke tests for the process scripts |
