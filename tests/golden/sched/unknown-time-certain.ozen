@@ -1,0 +1,27 @@
+// args: check --entry dinner --kitchen home --estimates off
+// args: check --entry dinner --kitchen home --estimates on
+recipe salad {
+  ingredients { lettuce: 100 g }
+  let washed = wash(lettuce)
+}
+recipe stew {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> simmer(until: doneness >= done)
+}
+menu dinner {
+  let cold = make salad
+  let hot = make stew
+  serve main {
+    plate perPerson on SmallBowl { cold } @chilled
+    plate perPerson on DeepPlate { hot }
+  }
+}
+kitchen home {
+  places {
+    fridge: Fridge { capacity: 0 }
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+  }
+}

@@ -1,3 +1,7 @@
+schedule friedEgg level=0
+  0..30 (12) %2 crack
+  30..30 (30) %3 fry
+  total 30
 schedule soup level=0
   0..600 (600) %2 simmer
   total 600

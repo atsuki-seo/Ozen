@@ -1,3 +1,8 @@
+schedule friedOnion level=0
+  0..120 (60) %2 peel
+  120..300 (180) %3 cut
+  300..300 (300) %4 fry
+  total 300
 error REC004 positionMissing schedule-estimate.ozen:2:8-2:18 args=["servings"]: position missing
 error REC005 sourceMissing schedule-estimate.ozen:2:8-2:18 args=["friedOnion"]: source missing
 error REC004 positionMissing schedule-estimate.ozen:3:17-3:29 args=["onion"]: position missing

@@ -1,3 +1,11 @@
+schedule twoEggs level=0
+  0..30 (12) %2 crack
+  0..30 (12) %5 crack
+  30..30 (30) %3 fry
+  30..30 (30) %6 fry
+  30..30 (30) %7 combine
+  30..150 (60) %8 mix
+  total 150
 error REC004 positionMissing schedule-none-two.ozen:2:8-2:15 args=["servings"]: position missing
 error REC005 sourceMissing schedule-none-two.ozen:2:8-2:15 args=["twoEggs"]: source missing
 error REC004 positionMissing schedule-none-two.ozen:4:5-4:15 args=["egg"]: position missing

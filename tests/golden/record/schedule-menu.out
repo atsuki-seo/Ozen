@@ -1,8 +1,14 @@
+schedule dinner level=0
+  0..30 (12) %2 crack
+  0..600 (600) %5 simmer
+  30..30 (30) %3 fry
+  total 600
 error REC004 positionMissing schedule-menu.ozen:2:8-2:16 args=["servings"]: position missing
 error REC005 sourceMissing schedule-menu.ozen:2:8-2:16 args=["friedEgg"]: source missing
 error REC004 positionMissing schedule-menu.ozen:3:17-3:27 args=["egg"]: position missing
 error REC004 positionMissing schedule-menu.ozen:4:3-4:56 args=["crack"]: position missing
 warning SCH012 durationUnknown schedule-menu.ozen:4:15-4:56 args=["fry"]: duration unknown
+info ASM007 provisionalValue schedule-menu.ozen:4:19-4:29 args=["crack"]: provisional value
 error REC004 positionMissing schedule-menu.ozen:6:8-6:12 args=["servings"]: position missing
 error REC005 sourceMissing schedule-menu.ozen:6:8-6:12 args=["soup"]: source missing
 error REC004 positionMissing schedule-menu.ozen:7:17-7:30 args=["dashi"]: position missing
@@ -10,5 +16,5 @@ error REC004 positionMissing schedule-menu.ozen:8:3-8:48 args=["simmer"]: positi
 info ASM002 noPlating schedule-menu.ozen:10:6-10:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment schedule-menu.ozen:10:6-10:12: unlimited equipment
 warning LIN005 unusedValue schedule-menu.ozen:11:7-11:10 args=["egg", "Egg<doneness: done, shape: cracked>"]: unused value
-result error errors=8 warnings=2 infos=2
+result error errors=8 warnings=2 infos=3
 exit 1

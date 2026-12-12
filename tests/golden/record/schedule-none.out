@@ -1,3 +1,7 @@
+schedule friedEgg level=0
+  0..30 (12) %2 crack
+  30..30 (30) %3 fry
+  total 30
 error REC004 positionMissing schedule-none.ozen:2:8-2:16 args=["servings"]: position missing
 error REC005 sourceMissing schedule-none.ozen:2:8-2:16 args=["friedEgg"]: source missing
 error REC004 positionMissing schedule-none.ozen:3:17-3:27 args=["egg"]: position missing
