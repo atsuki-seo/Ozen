@@ -444,6 +444,8 @@ puts each rule at a gate, and lists every output it changes.
 | `record/position-plate`, `record/position-plate-coverage` | no `REC007` for the line of a plate with `@source` | S8 |
 | `stages/definitions-first` (`bundle.unbundle`) | the bundle of a folder with errors holds the diagnostics, two infos more | S1 |
 | `limits/steps-exact` | its input moves to `--max-steps 47`; no output changes | S9 |
+| every context: the paths of the definitions (`check.emit-definitions`, `check.emit-all`, the three masks, `debug.definitions`, `render`) | the registry gains each code this plan appends | S67 |
+| `args/range-units-steps`, `args/range-reversed-*` | `TYP033` at a written range from high to low | S16–S19 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -787,7 +789,22 @@ most tasks and run in order.
 - Changed output: tests/golden/serve/use-within-missed.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
 - Changed output: <global> | * | the usage names ozen --help (S13)
 - Changed output: tests/golden/stages/definitions-first | bundle.unbundle | the bundle of a folder with errors holds its diagnostics, two infos more, which unbundle reads as two more syntax errors (S1)
+- Changed output: * | check.emit-definitions | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | check.emit-all | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | check.mask-bindings | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | check.mask-bindings-types | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | check.mask-golden-json | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | debug.definitions | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: * | render | the registry in the definitions gains each code this plan appends (S67)
+- Changed output: tests/golden/args/range-units-steps.ozen | * | a written range from high to low is TYP033 and not reordered (S16-S19)
+- Changed output: tests/golden/args/range-reversed-units.ozen | * | a written range from high to low is TYP033 and not reordered (S16-S19)
+- Changed output: tests/golden/args/range-reversed-time.ozen | * | a written range from high to low is TYP033 and not reordered (S16-S19)
+- Changed output: tests/golden/args/range-reversed-size.ozen | * | a written range from high to low is TYP033 and not reordered (S16-S19)
+- Changed output: tests/golden/args/range-reversed-amount.ozen | * | a written range from high to low is TYP033 and not reordered (S16-S19)
+- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the registry in the definitions gains each code this plan appends; the schedule's info (S67, S1)
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the registry in the definitions gains each code this plan appends (S67)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
+- Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 
 ---
 
