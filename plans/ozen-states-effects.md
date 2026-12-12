@@ -551,6 +551,20 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   `(…)` or in `<…>` (P2-3); `lacks` on an axis that is not a set is `TYP013` in a requirement with the arguments the
   axis and `lacks ITEM` (P2-2); an unknown name in the options is `NAM017` for every options block of the program's
   own modules, and a user's unit named like a std definition that is not a unit stays `NAM006` (P2-4, P2-5).
+- Found in Phase 3: the flag `MATCH_ARGS` is gone, since a requirement reads its value arguments as a result type
+  does, and `ozni_sema_matches` returns a verdict (`MATCH_HOLDS`, `MATCH_SOME`, `MATCH_FAILS`) instead of a bool; a
+  `value_arg` holds its slot of the declaration in place of the mark of unread text, because an effect now reads its
+  literal and named value arguments (P3-1, P3-2). A possible verdict marks its diagnostic `possible`, which the levels
+  of C2 already raise to a warning with `--strict`, so `core/src/levels.c` did not change (P3-2). No existing golden
+  changes its verdict; the alias `Komagire`, whose value argument is written by name, prints `cut(biteSize)` where it
+  printed `cut()` (§4.8).
+- Decided in Phase 3 by recommendation: a bare name in a value argument that is not a value of the slot's enum, nor in
+  an effect a parameter of the action, is `NAM001`, and so is one in a slot of a quantity unless it names a
+  definition; the definitions' check covers the requirements, result types and effects of actions, recipes, menus
+  and aliases (P3-1). A value of another dimension is reported by `TYP001` alone and not compared; a value the food
+  does not carry or does not know is possible; a comparison on an enum slot is not judged; a comparison with a
+  written range uses its lower end for `>` and `>=` and its upper end for `<` and `<=`; a possible requirement does
+  not make the argument unfit and suggests no fix (P3-2).
 
 ---
 
@@ -730,7 +744,8 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 | `defs/name-param-requirement` | `NAM006` infos for the user's actions `shell` and `skin` | 2 | D25 |
 | goldens of the options with names (after P4-6, 11 inputs) | `NAM017` at the name | 2, 4 | S29, S30 |
 | new goldens of Phase 2 (about 12) | one or more per new form | 2 | S17–S31 |
-| goldens with value arguments in requirements or result types (about 10–40, counted at P3-1) | new `NAM001`, `TYP001`, `TYP006`, `TYP019`; possible violations as infos | 3 | S36–S44 |
+| goldens with value arguments in requirements or result types (counted at P3-1: no existing golden changes its verdict; the 8 new goldens of `typeargs/`) | new `NAM001`, `TYP001`, `TYP006`, `TYP019`; possible violations as infos | 3 | S36–S44 |
+| `defs/kind-food-type` (`debug.steps`) and the samples `menuA` (`yakisoba`) and `menuD` (`dinner`), which print the alias `Komagire` | `cut(biteSize)` where `cut()` was printed: a value argument written by name is read | 3 | S44 |
 | the 179 outputs that print `shape` or `prep`, and the others that print a state (233 in all) | the states printed with `form`, `skin`, `shell`, `surface`, `hydration`, `temp` by D24 | 4 | S45–S64 |
 | goldens where a washed food is drained before a requirement of `prep has washed` | `TYP006`: `surface has wet` no longer holds after `drain` | 4 | S54 |
 | the goldens and samples with `cookRice`, `CookedRice`, `whip`, `WhippedCream` (60 inputs) | the result is `Rice<doneness: done>` or `Cream<form: foam>`; `TYP019` of probe 07 gone; a bought `CookedRice` uses `Rice`'s props; `WhippedCream` carries `milk`, and `TYP014` where a foam is plated on a vessel without `HoldsLiquid` | 4 | S56–S59 |
@@ -1172,6 +1187,19 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/levels/options-unknown-name.ozen --options today | * | new golden: an unknown name in the options is NAM017 at the name when the options are chosen (S30)
 - Changed output: tests/golden/names/unit-recipe-name.ozen | * | new golden: a recipe named like a unit gives no NAM006 and no NAM011 (S31)
 - Changed output: tests/golden/actiondef/signature-until.ozen | * | new golden: the signature of an action that takes until: lists the parameter until (S34)
+- Changed output: tests/golden/defs/kind-food-type.ozen | debug.steps | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
+- Changed output: samples/menuA --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
+- Changed output: samples/menuA --kitchen home --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
+- Changed output: samples/menuD --kitchen home --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
+- Changed output: samples/menuD --kitchen home --options family --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
+- Changed output: tests/golden/typeargs/value-arg-name.ozen | * | new golden: a value argument whose name the axis value does not declare is NAM001 in a requirement, an effect and a result type (S36)
+- Changed output: tests/golden/typeargs/value-arg-dimension.ozen | * | new golden: a value argument of another dimension is TYP001 in a requirement, an effect and a result type (S37)
+- Changed output: tests/golden/typeargs/requirement-args.ozen | * | new golden: a requirement reads its value arguments and refuses a food cut to another style or size with TYP006 (S38)
+- Changed output: tests/golden/typeargs/contained.ozen | * | new golden: a result type holds a food whose value lies in the written range, ends included (S39)
+- Changed output: tests/golden/typeargs/partly.ozen | * | new golden: a value overlapping the written range in part is TYP006 or TYP019 as an info, a warning with --strict (S40, S41)
+- Changed output: tests/golden/typeargs/compare-time.ozen | * | new golden: a comparison in a value argument is judged by its operator (S42)
+- Changed output: tests/golden/typeargs/same-text.ozen | * | new golden: the same text as a requirement and as a result type gives the same verdict (S43)
+- Changed output: tests/golden/typeargs/named-positional.ozen | * | new golden: a value argument written by name gives the verdict it gives by position (S44)
 
 ---
 
