@@ -200,6 +200,22 @@ def reference(r, ozen=OZ):
                                                             if not f or "`%s`" % f not in language])
 
 
+def reference_names(r):
+    text = "\n".join("\n".join(text_lines("reference/" + f)) for f in sorted(os.listdir("reference"))
+                     if f.endswith(".md")) if os.path.isdir("reference") else ""
+    modes = []
+    for line in matching("cli/src/main.c", r'^\s*"\s*ozen debug '):
+        modes += re.match(r'^\s*"\s*ozen debug ([^ \\"]+)', line).group(1).split("|")
+    r.none("debug modes missing in the reference", len(modes), [m for m in modes if not re.search(r"`%s[ `]" % re.escape(m), text)])
+    builtins = [re.match(r"OZNI_BUILTIN\((\w+)", l).group(1) for l in matching("core/src/builtins.def", r"^OZNI_BUILTIN\(")]
+    r.none("built-in functions missing in the reference", len(builtins), [b for b in builtins if "`%s(" % b not in text])
+    annotations = [re.match(r'OZNI_ANNOTATION\("(\w+)"', l).group(1)
+                   for l in matching("core/src/annotations.def", r'^OZNI_ANNOTATION\("')]
+    r.none("annotations missing in the reference", len(annotations),
+           [a for a in annotations if not re.search(r"`@%s[`(]" % re.escape(a), text)])
+    r.ge1("the form of a check in the reference", text.count("`check CODE name: CONDITION else warn`"))
+
+
 def no_old_forms(r):
     pathspec = ["*.ozen", "README.md", "cli/README.md", "reference/*.md", "docs/concept.md", "site/index.html"]
     exclude = [":!tests/golden/removed", ":!tests/golden/silent", ":!tests/golden/people/diner-type.ozen",
@@ -242,6 +258,7 @@ COMMANDS = {
     "links": links,
     "structure": structure,
     "reference": reference,
+    "reference-names": reference_names,
     "no-old-forms": no_old_forms,
     "current-syntax": current_syntax,
     "std-only": std_only,
