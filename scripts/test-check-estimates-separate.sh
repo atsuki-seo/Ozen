@@ -16,6 +16,8 @@ fresh() {
   printf 'static int heating(void) { return 0; }\nint other(void) { return 1; }\n' > "$work/repo/core/src/a.c"
   printf 'int hardness = 2;\n' > "$work/repo/core/src/estimate.c"
   printf 'int main(void) { return 0; }\n' > "$work/repo/cli/src/main.c"
+  mkdir -p "$work/repo/scripts"
+  printf 'core/src/a.c\tcheck\ncore/src/estimate.c\tanalysis\ncore/src/estimate_req.h\tcheck\ncli/src/main.c\tentry\n' > "$work/repo/scripts/layers.txt"
   printf '# FILE<TAB>TEXT<TAB>PLAN<TAB>REASON\ncore/src/a.c\tstatic int heating(void) { return 0; }\tC2\tmoves with the model\n' \
     > "$work/repo/exceptions.txt"
 }
@@ -99,6 +101,7 @@ expect inside-word 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 amb
 fresh
 printf 'int heating;\n' > "$work/repo/core/src/estimate_stage.c"
 printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "")\n' > "$work/repo/core/src/estimate_fields.def"
+printf 'core/src/estimate_stage.c\tanalysis\ncore/src/estimate_fields.def\tanalysis\n' >> "$work/repo/scripts/layers.txt"
 expect estimate-files-skipped 0 "separate: 2 files, 1 lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed"
 
 fresh
@@ -110,6 +113,10 @@ printf 'OZNI_REMOVED(HEATING_CALL, CALL, "expression", "heating()", "until:")\n'
 printf 'OZNI_REMOVED(PROPS_HARDNESS, FIELD, "x", "props.hardness", "estimates")\n' > "$work/repo/core/src/gone.def"
 expect removed-def-only 1 "separate: 4 files, 3 lines, 2 not excepted, 0 stale, 0 ambiguous, 0 malformed" \
   "not excepted: cli/src/removed.def: "
+
+fresh
+printf 'int heating_need(void);\n' > "$work/repo/core/src/estimate_req.h"
+expect req-header 1 "separate: 3 files, 2 lines, 1 not excepted, 0 stale, 0 ambiguous, 0 malformed" "not excepted: core/src/estimate_req.h"
 
 echo "test-check-estimates-separate: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
