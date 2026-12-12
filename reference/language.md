@@ -677,7 +677,7 @@ ingredient Taro : Vegetable, Peelable {
   }
 }
 
-action skin(x: Taro) -> (x<flesh>, x<skin>) {
+action pare(x: Taro) -> (x<flesh>, x<skin>) {
   uses hands, WorkSurface
   takes 1..2 min
   leaves: soil on WorkSurface
@@ -687,7 +687,7 @@ recipe nimono(servings: 2) {
   ingredients {
     taro: Taro 3 pcs per serving
   }
-  let (flesh, skinPart) = taro |> wash |> skin
+  let (flesh, skinPart) = taro |> wash |> pare
   let cooked = flesh |> cut(roughChop, 30 mm) |> simmer(40 min, until: doneness >= done)
 }
 ```
@@ -697,7 +697,7 @@ recipe nimono(servings: 2) {
 ir nimono
   %1 = in taro : Taro 6 pcs
   %2 = op wash %1 : Taro -> Taro<prep has washed> 6 pcs [hands, Washing; 60..180 s]
-  %3 = op skin %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
+  %3 = op pare %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
 info SCH009 criticalPath taro.ozen:31:8-31:14 args=["2880 s"]: critical path
