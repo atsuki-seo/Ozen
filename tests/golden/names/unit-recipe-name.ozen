@@ -1,0 +1,9 @@
+// args: debug ir
+recipe min(servings: 1) {
+  ingredients { carrot: 100 g }
+  let boiled = carrot |> boil(5 min)
+}
+recipe kg(servings: 1) {
+  ingredients { onion: 1 kg }
+  let fried = onion |> fry(2 min)
+}
