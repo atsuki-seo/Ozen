@@ -1,0 +1,6 @@
+// args: check
+unit zed : Length = 0 mm
+recipe salad {
+  ingredients { onion: 1 pcs }
+  let pieces = onion |> peel |> cut(roughChop, 1 zed)
+}

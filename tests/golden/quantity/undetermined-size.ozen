@@ -1,0 +1,10 @@
+// args: check
+unit neg : Length = -1 mm
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let pieces = onion |> peel |> cut(roughChop, 1/0 mm)
+  let sticks = carrot |> peel |> cut(roughChop, 1 neg)
+}
