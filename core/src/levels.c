@@ -262,6 +262,18 @@ bool ozni_level_names_std(ozni_project *pr) {
   return collect(&l, true) && !pr->c->oom;
 }
 
+static note *innermost(const levels *l, const ozni_diag *d) {
+  note *best = nullptr;
+  for (ozni_index k = 0; k < ozni_table_count(l->notes); k++) {
+    note *e = ozni_table_at(l->notes, k);
+    if (e->file == d->span.file && e->start <= d->span.start && d->span.end <= e->end &&
+        matches(l, text_of(l->c, e->sel), d) && (best == nullptr || e->end - e->start < best->end - best->start)) {
+      best = e;
+    }
+  }
+  return best;
+}
+
 bool ozni_apply_levels(ozni_project *pr) {
   levels l = {pr, pr->c, nullptr, nullptr, nullptr};
   ozni_index total = ozni_table_count(pr->c->diags);
@@ -278,12 +290,16 @@ bool ozni_apply_levels(ozni_project *pr) {
   for (ozni_index i = 0; i < total && !pr->c->oom; i++) {
     ozni_diag *d = ozni_table_at(pr->c->diags, i);
     if (d->hidden) {
+      note *unknown = innermost(&l, d);
+      if (unknown != nullptr && unknown->level == OZNI_LEVEL_EXPECT) {
+        unknown->used = true;
+      }
       continue;
     }
     ozni_severity base = d->severity, sev = d->severity;
     bool hide = false;
     if (d->possible) {
-      sev = set->strict ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
+      sev = set->strict && base != OZNI_SEV_INFO ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
     }
     if (set->strict && matches(&l, LANG_STR(strict), d)) {
       sev = OZNI_SEV_ERROR;
@@ -294,14 +310,7 @@ bool ozni_apply_levels(ozni_project *pr) {
         hide = apply_level(set->level_kinds[k], &sev);
       }
     }
-    note *best = nullptr;
-    for (ozni_index k = 0; k < ozni_table_count(l.notes); k++) {
-      note *e = ozni_table_at(l.notes, k);
-      if (e->file == d->span.file && e->start <= d->span.start && d->span.end <= e->end &&
-          matches(&l, text_of(pr->c, e->sel), d) && (best == nullptr || e->end - e->start < best->end - best->start)) {
-        best = e;
-      }
-    }
+    note *best = innermost(&l, d);
     if (best != nullptr) {
       hide = apply_level(best->level, &sev);
       best->used = best->used || best->level == OZNI_LEVEL_EXPECT;
