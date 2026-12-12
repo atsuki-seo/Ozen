@@ -1,0 +1,8 @@
+info SCH009 criticalPath level-compare.ozen:13:8-13:13 args=["120 s"]: critical path
+warning LIN005 unusedValue level-compare.ozen:20:7-20:15 args=["warmOnly", "Stock<heat: warm>"]: unused value
+error TYP006 stateRequired level-compare.ozen:20:18-20:29 args=["serveHot", "x", "a |> reheat"]: state required
+warning LIN005 unusedValue level-compare.ozen:21:7-21:13 args=["boiled", "Stock<heat: boiling>"]: unused value
+warning LIN005 unusedValue level-compare.ozen:22:7-22:13 args=["cooled", "Stock<heat: chilled>"]: unused value
+error TYP006 stateRequired level-compare.ozen:23:18-23:19 args=["serveCold", "x", "d"]: state required
+result error errors=2 warnings=3 infos=1
+exit 1

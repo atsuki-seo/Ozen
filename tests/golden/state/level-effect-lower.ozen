@@ -1,0 +1,19 @@
+// args: debug ir
+axis heat : level { frozen, chilled, room, warm, hot, boiling }
+ingredient Stock : Vegetable {
+  axes: heat
+  initial: { heat: room }
+}
+action cool(x: Food) -> x<heat: chilled> { takes 1 min }
+action reheat(x: Food) -> x<heat: warm> { takes 1 min }
+action bringToBoil(x: Food) -> x<heat: boiling> { takes 1 min }
+action freeze(x: Food) -> x<heat: frozen> { takes 1 min }
+action heatUp(x: Food) -> x<heat: hot> { takes 1 min }
+recipe stock(servings: 1) {
+  ingredients {
+    a: Stock 100 g
+    b: Stock 100 g
+  }
+  let chilled = a |> reheat |> cool
+  let lowered = b |> bringToBoil |> heatUp
+}
