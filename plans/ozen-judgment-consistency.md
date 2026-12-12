@@ -381,7 +381,10 @@ puts each rule at a gate, and lists every output it changes.
 - **S44** A same-named entry that is not a property gives `EST012`.
 - **S45** A reversed range in the estimates data (`5..3 min`) gives `EST011` (warning), and the food has no data for
   that value; `3..3 min` gives no `EST011`.
-- **S46** `NAM006` of the core is the same with and without `nominalCutSize` in the package prelude.
+- **S46** `NAM006` of the core is the same with and without `nominalCutSize` in the package prelude: the core no
+  longer reads the estimates package for `NAM006`, and the analysis reports a user's definition named like one of
+  that package as `EST007` (decided by recommendation in the campaign: `EST007` already names an override of the
+  package's data).
 - **S47** `scripts/check-estimates-layer.py --make-variants` writes the packages `no-nominal` and `typo-key` too, and
   the core's diagnostics of every golden input are the same with them as with the bundled package
   (`G-API-ESTIMATES-LAYER`).
@@ -465,6 +468,8 @@ puts each rule at a gate, and lists every output it changes.
 | `linear/bound-list`, `linear/bound-list-edges` | a bound list that ends a dish is its result | S29, S30 |
 | `defs/check-no-code`, `kitchen/check-no-code` | `TYP036` at a `check` without a code | S31, S32 |
 | `limits/internal-*-over`, `limits/internal-allergens-exact` | `MAC005` one above each row of `limits.def`; 16 allergens in the IR | S34, S35 |
+| `estimates/cut-size-*`, `estimates/data-reversed` | `EST010` on evaluated values, `EST011`, `EST012` | S39–S45 |
+| `decl/enum` (and `decl/menu`, `decl/recipe` through `build`), `estimates/cut-size-values`, `estimates/cut-size-not-record` | an override of a definition of the estimates package is `EST007` of the analysis, not `NAM006` | S46 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` (`check-fuel` moves its fuel column) | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -543,7 +548,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | `scripts/test-check-limit-pairs.sh` cases `core-limit`, `core-limit-unlisted`, `core-limit-no-golden` | S56 | P3-5 |
 | `scripts/test-check-estimates-layer.sh` cases `time-codes-ignored`, `time-codes-listed` (P2-3), `no-nominal`, `typo-key`, `schedule-lost-off`, `partial-differs`, `partial-time-code` | S47, S61, S62 | P2-3, P4-4, P5-2 |
 | `tools/refgen` self-test case `retired-live`; `scripts/test-rules-docs.sh` cases `retired-heading`, `reference-missing-builtin` | S64–S66 | P6-1, P6-2 |
-| renderer tests `diag-arg-kinds-complete`, `new-codes-text`, `est012-used-value` | S68, S69 | P3-1, P4-2 |
+| renderer test `renderers/test/jc-diag-kinds.test.mjs` (every name has its kinds; the text of each new code in both languages, `EST012` with its used value) | S68, S69 | P3-1–P4-3 |
 | goldens `args/range-reversed-amount`, `args/range-reversed-time`, `args/range-reversed-units`, `args/range-reversed-size`, `args/range-equal` | S16–S20 | P3-1 |
 | goldens `people/zero`, `quantity/undetermined-amount`, `quantity/undetermined-size`, `quantity/undetermined-once` | S21–S24 | P3-2 |
 | goldens `safety/allergen-angle`, `safety/trait-angle-other`, `safety/allergen-paren`, `defs/param-angle-ok`, `linear/bound-list`, `linear/bound-list-edges` | S25–S30 | P3-3 |
@@ -600,7 +605,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S38 | data | `test-check-unknowns.sh` `zero-init`, `stale` | match only `known = false` | P3-6 |
 | S39 | bounds | golden `estimates/cut-size-bounds` | test the text instead of the value | P4-1 |
 | S40 | not applied | golden `estimates/cut-size-bounds` (`3 mm..5 mm`, `3 mm..3 mm`) | refuse a range | P4-1 |
-| S41 | data | `G-CORE-LAYERS`, `test-check-layers.sh` `cut-size-callers` | test the size in a third place | P4-1 |
+| S41 | data | `G-CORE-LAYERS` (`scripts/deciders.txt`), `test-check-layers.sh` `decider-ok`, `cut-size-callers`, `decider-missing` | test the size in a third place | P4-1 |
 | S42 | normal | golden `estimates/cut-size-keys` | check only properties | P4-2 |
 | S43 | normal | golden `estimates/cut-size-keys` | use the earlier value | P4-2 |
 | S44 | normal | golden `estimates/cut-size-keys` | skip a non-property | P4-2 |
@@ -627,8 +632,8 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S65 | data | `test-rules-docs.sh` `retired-heading` | count retired codes again | P6-1 |
 | S66 | docs | `test-rules-docs.sh` `reference-missing-builtin` | read only `language.md` headings | P6-2 |
 | S67 | data | `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`; `grep -cxF` of each line of D9 in `core/src/diag_codes.def` is 1 | leave a name out of `diag-names.txt` | P3-1–P4-3 |
-| S68 | data | renderer tests `diag-arg-kinds-complete`, `new-codes-text` | leave a name out of `ARG_KINDS` | P3-1 |
-| S69 | normal | renderer test `est012-used-value` | name the earlier value | P4-2 |
+| S68 | data | `renderers/test/jc-diag-kinds.test.mjs` | leave a name out of `ARG_KINDS` | P3-1 |
+| S69 | normal | `renderers/test/jc-diag-kinds.test.mjs` (`EST012` with `8 mm`) | name the earlier value | P4-2 |
 | S70 | docs | `grep -c` of `info-only`, `no-nominal`, `typo-key`, `--partial`, `time-codes.txt`, `G-API-EMIT-SAME`, `G-CORE-UNKNOWNS`, `G-CORE-UNREAD-FIELDS` in `docs/gates.md`, and of `--help` in `cli/README.md` | drop one | P6-2 |
 | S71 | docs | `grep -c 'check TYP901 tooManyCooks' docs/concept.md` and `grep -c 'TYP036 checkCode' docs/concept.md` are 1 | remove the code from the example | P3-4 |
 | S72 | not applied | `G-JC-SURFACE` | change `VERSION` | P6-4 |
@@ -845,8 +850,18 @@ most tasks and run in order.
 - Changed output: tests/golden/limits/internal-aliasDepth-over.ozen | * | one above the limit aliasDepth reports MAC005 (S34)
 - Changed output: tests/golden/limits/internal-diners-over.ozen --options today | * | one above the limit diners reports MAC005 (S34, S35)
 - Changed output: tests/golden/limits/internal-allergens-exact.ozen | * | the IR lists up to 16 allergens of a food, not 8 (S35)
+- Changed output: tests/golden/decl/enum.ozen | * | a definition named like one of the estimates package gives the analysis's EST007, not the core's NAM006 (S46)
+- Changed output: tests/golden/decl/menu.ozen | * | build reads decl/enum.ozen of the same folder: EST007 in place of NAM006 (S46)
+- Changed output: tests/golden/decl/recipe.ozen | * | build reads decl/enum.ozen of the same folder: EST007 in place of NAM006 (S46)
+- Changed output: tests/golden/estimates/cut-size-values.ozen | * | the override of nominalCutSize is the analysis's EST007, not the core's NAM006 (S46)
+- Changed output: tests/golden/estimates/cut-size-not-record.ozen | * | the override of nominalCutSize is the analysis's EST007, not the core's NAM006 (S46)
+- Changed output: tests/golden/estimates/cut-size-bounds.ozen | * | EST010 decided on the evaluated value; 3 mm..5 mm and 3 mm..3 mm are used (S39, S40)
+- Changed output: tests/golden/estimates/cut-size-keys.ozen | * | EST012 for a key that is not a cut style and for a key written twice, whose later value is used (S42, S43)
+- Changed output: tests/golden/estimates/cut-size-not-property.ozen | * | EST012 for a definition named nominalCutSize that is not a property (S44)
+- Changed output: tests/golden/estimates/data-reversed.ozen | * | EST011 for a reversed range in the estimates data, which leaves the food without data (S45)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
+- Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
 
 ---
 
