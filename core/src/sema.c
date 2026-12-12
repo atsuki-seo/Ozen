@@ -362,7 +362,7 @@ static bool unit_resolve(sema *s, unit_info *u);
 
 static bool unit_lookup(sema *s, ozni_index mod, ozni_index name, unit_info **out) {
   ozni_index m, d;
-  if (!ozni_project_find(s->pr, mod, name, &m, &d)) {
+  if (!ozni_project_find_unit(s->pr, mod, name, &m, &d)) {
     return false;
   }
   unit_info *u = unit_for(s, m, d);

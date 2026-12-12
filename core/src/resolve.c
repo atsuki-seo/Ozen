@@ -638,6 +638,11 @@ static ozni_index packaged_def(const ozni_project *pr, ozni_index from_mod, ozni
   return NONE;
 }
 
+static bool is_unit(const ozni_project *pr, ozni_index mod, ozni_index def) {
+  const ozni_module *m = ozni_table_get(pr->modules, mod);
+  return node(pr, m->file, def_at(m, def)->node)->kind == OZNI_N_Unit;
+}
+
 static void check_overrides(ozni_project *pr, ozni_index mi) {
   ozni_module *m = M(pr, mi);
   if (m->is_std) {
@@ -646,17 +651,20 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
   const ozni_module *prelude = pr->prelude != NONE ? ozni_table_get(pr->modules, pr->prelude) : nullptr;
   for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
     const ozni_def *e = def_at(m, d);
-    ozni_index from = NONE;
+    ozni_index from = NONE, from_def = NONE;
     for (ozni_index b = 0; b < ozni_table_count(m->bindings) && from == NONE; b++) {
       const binding *bd = ozni_table_get(m->bindings, b);
       if (bd->name == e->name && bd->def != NONE) {
         from = bd->module;
+        from_def = bd->def;
       }
     }
     if (from == NONE && prelude != nullptr && defs_find(prelude, e->name) != NONE) {
       from = pr->prelude;
+      from_def = defs_find(prelude, e->name);
     }
-    if (from != NONE && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
+    bool unit_kept = from != NONE && is_unit(pr, from, from_def) && !is_unit(pr, mi, d);
+    if (from != NONE && !unit_kept && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
       ozni_str args[2] = {str_of(pr->c, e->name), str_of(pr->c, M(pr, from)->name)};
       diag_node(pr, OZNI_D_NAM_localOverride, m->file, node(pr, m->file, e->node), args, 2);
     }
@@ -1866,7 +1874,7 @@ static bool find_qualified(const ozni_project *pr, const ozni_module *m, ozni_st
   return false;
 }
 
-bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+static bool find_named(const ozni_project *pr, ozni_index mod, ozni_index name, bool unit, ozni_index *out_mod,
                        ozni_index *out_def) {
   const ozni_module *m = ozni_table_get(pr->modules, mod);
   ozni_str q = str_of(pr->c, name);
@@ -1874,7 +1882,7 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
     return find_qualified(pr, m, q, out_mod, out_def);
   }
   ozni_index d = defs_find(m, name);
-  if (d != NONE) {
+  if (d != NONE && (!unit || is_unit(pr, mod, d))) {
     *out_mod = mod;
     *out_def = d;
     return true;
@@ -1882,7 +1890,7 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
   ozni_index hit_mod = NONE, hit_def = NONE;
   for (ozni_index b = 0; b < ozni_table_count(m->bindings); b++) {
     const binding *bd = ozni_table_get(m->bindings, b);
-    if (bd->name == name && bd->def != NONE) {
+    if (bd->name == name && bd->def != NONE && (!unit || is_unit(pr, bd->module, bd->def))) {
       if (hit_mod != NONE && (hit_mod != bd->module || hit_def != bd->def)) {
         return false;
       }
@@ -1897,19 +1905,29 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
   }
   if (pr->prelude != NONE && mod != pr->prelude) {
     d = defs_find(ozni_table_get(pr->modules, pr->prelude), name);
-    if (d != NONE) {
+    if (d != NONE && (!unit || is_unit(pr, pr->prelude, d))) {
       *out_mod = pr->prelude;
       *out_def = d;
       return true;
     }
   }
   ozni_index em = packaged_def(pr, mod, name, &d);
-  if (em != NONE) {
+  if (em != NONE && (!unit || is_unit(pr, em, d))) {
     *out_mod = em;
     *out_def = d;
     return true;
   }
   return false;
+}
+
+bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+                       ozni_index *out_def) {
+  return find_named(pr, mod, name, false, out_mod, out_def);
+}
+
+bool ozni_project_find_unit(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+                            ozni_index *out_def) {
+  return find_named(pr, mod, name, true, out_mod, out_def);
 }
 
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,

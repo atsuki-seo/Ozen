@@ -613,7 +613,13 @@ static bool unit_named(checker *k, ozni_str unit, decl_ref *out) {
     k->pr->c->oom = true;
     return false;
   }
-  return ozni_defcheck_find_decl(k, k->mod, id, out) && nd(k, out->file, out->node)->kind == OZNI_N_Unit;
+  ozni_index m, d;
+  if (!ozni_project_find_unit(k->pr, k->mod, id, &m, &d)) {
+    return false;
+  }
+  const ozni_module *dm = ozni_project_module(k->pr, m);
+  *out = (decl_ref){m, dm->file, ((const ozni_def *)ozni_table_get(dm->defs, d))->node};
+  return nd(k, out->file, out->node)->kind == OZNI_N_Unit;
 }
 
 static ozni_str unit_dimension(const checker *k, decl_ref unit) {

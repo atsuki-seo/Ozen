@@ -110,6 +110,8 @@ const ozni_module *ozni_project_module(const ozni_project *pr, ozni_index i);
 bool ozni_render_modules(const ozni_project *pr, ozni_buf *b);
 bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                        ozni_index *out_def);
+bool ozni_project_find_unit(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+                            ozni_index *out_def);
 bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,
                             ozni_index *out_node);
 ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind);
