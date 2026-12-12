@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Phrases } from '../lib/phrases.mjs';
+import { ARG_KINDS, diagText } from '../lib/names.mjs';
+import { root, stdPhrases } from './helpers.mjs';
+
+test('every diagnostic of the registry names the kinds of its arguments', () => {
+  const registry = readFileSync(join(root, 'core', 'src', 'diag_codes.def'), 'utf8');
+  const names = [...registry.matchAll(/^OZNI_DIAG\(\w+, \w+, (\w+),/gm)].map((m) => m[1]);
+  assert.ok(names.length > 0);
+  assert.deepEqual(names.filter((n) => !Object.hasOwn(ARG_KINDS, n)), []);
+});
+
+const added = [{ code: 'TYP033', name: 'reversedRange', args: ['300..100 g'] }];
+
+const expected = {
+  ja: ['範囲 300..100 g は大きい方から書かれています。小さい方を先に書きます'],
+  en: ['The range 300..100 g runs from high to low; write the smaller end first'],
+};
+
+for (const lang of ['ja', 'en']) {
+  test(`each diagnostic of the judgment consistency plan has its own text in ${lang}`, () => {
+    const ph = new Phrases([stdPhrases()], { lang });
+    assert.deepEqual(added.map((diag) => diagText(ph, diag)), expected[lang]);
+    assert.deepEqual(ph.stats, { fallbacks: 0, errors: 0, unresolved: 0 });
+  });
+}
