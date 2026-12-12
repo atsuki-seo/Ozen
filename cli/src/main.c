@@ -174,6 +174,7 @@ typedef struct cli_options {
   bool strict;
   bool no_spans;
   bool rules;
+  bool help;
   strings levels[3];
   unsigned emit;
 } cli_options;
@@ -239,7 +240,7 @@ static const struct flag_row {
     {nullptr, "--output", "-o", "FILE", nullptr, FLAG_VALUE, &opt.output},
 };
 
-static int usage(void) {
+static void put_usage(FILE *f) {
   fputs("usage: ozen init [DIR] [--name NAME]\n"
         "       ozen check [OPTIONS] [ENTRY|FILE]\n"
         "       ozen build [OPTIONS] [ENTRY|FILE...]\n"
@@ -257,26 +258,53 @@ static int usage(void) {
         "       ozen debug annotations\n"
         "       ozen debug fields\n"
         "       ozen debug std-check\n"
-        "       ozen --version\n",
-        stderr);
+        "       ozen --version\n"
+        "       ozen --help\n",
+        f);
   for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
     const struct flag_row *row = &flag_rows[k];
     if (row->line != nullptr) {
-      fputs(k == 0 ? "" : "\n", stderr);
-      fputs(row->line, stderr);
+      fputs(k == 0 ? "" : "\n", f);
+      fputs(row->line, f);
     } else {
-      fputs(" ", stderr);
+      fputs(" ", f);
     }
     if (row->short_name != nullptr) {
-      fprintf(stderr, "%s/", row->short_name);
+      fprintf(f, "%s/", row->short_name);
     }
-    fputs(row->flag, stderr);
+    fputs(row->flag, f);
     if (row->value != nullptr) {
-      fprintf(stderr, " %s", row->value);
+      fprintf(f, " %s", row->value);
     }
   }
-  fputs("\n", stderr);
+  fputs("\n", f);
+}
+
+static int usage(void) {
+  put_usage(stderr);
   return 2;
+}
+
+static int unread_flag(const char *cmd) {
+  bool render = strcmp(cmd, "render") == 0;
+  bool output_ok = render || strcmp(cmd, "bundle") == 0 || strcmp(cmd, "unbundle") == 0;
+  bool after = false;
+  for (size_t k = 0; k < sizeof flag_rows / sizeof flag_rows[0]; k++) {
+    const struct flag_row *row = &flag_rows[k];
+    after = after || (row->line != nullptr && strncmp(row->line, "render:", 7) == 0);
+    if (!after || row->slot == nullptr || *row->slot == nullptr) {
+      continue;
+    }
+    if (row->slot == &opt.output && !output_ok) {
+      fputs("cli: --output applies to render, bundle and unbundle only\n", stderr);
+      return 2;
+    }
+    if (row->slot != &opt.output && !render) {
+      fprintf(stderr, "cli: %s applies to render only\n", row->flag);
+      return 2;
+    }
+  }
+  return 0;
 }
 
 static bool parse_number(const char *s, unsigned long long *out) {
@@ -307,6 +335,10 @@ static int take_options(int argc, char **argv, heap *h) {
       if (strcmp(a, flag_rows[k].flag) == 0 || (flag_rows[k].short_name != nullptr && strcmp(a, flag_rows[k].short_name) == 0)) {
         row = &flag_rows[k];
       }
+    }
+    if (row == nullptr && (strcmp(a, "--help") == 0 || strcmp(a, "-h") == 0)) {
+      opt.help = true;
+      continue;
     }
     if (row == nullptr && (strcmp(a, "--no-spans") == 0 || strcmp(a, "--rules") == 0)) {
       opt.no_spans = opt.no_spans || a[2] == 'n';
@@ -1700,10 +1732,17 @@ int main(int argc, char **argv) {
   if (n == -2) {
     return 2;
   }
+  if (opt.help) {
+    put_usage(stdout);
+    return 0;
+  }
   if (n < 2) {
     return usage();
   }
   const char *cmd = argv[1];
+  if (unread_flag(cmd) != 0) {
+    return 2;
+  }
   if (strcmp(cmd, "--version") == 0 && n == 2) {
     puts("ozen " OZEN_VERSION);
     return 0;
