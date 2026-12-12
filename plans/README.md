@@ -35,5 +35,6 @@ Two files here are lists of candidates, not plans, and are not started:
 | `ozen-gate-feedback.md` | `G-GF-*` | `b32fe62d` | `a31822ab` | Commit-time checks, the details of a failing goal, the local push class, red `main`, the wait of the release |
 | `ozen-gate-simplify.md` | `G-GS-*` | `b04c1ce1` | `a2d46fd5` | A table of goals and one runner in place of the hand-written goals and their parser; smoke tests for the process scripts |
 
-The gate simplification plan ended with `G-GS-SMALLER` short: 7,672 to 5,854 lines of gate code, want at least
-2,000 fewer. The owner accepted it as it is (2026-12-12), to keep the failing cases of the old goals.
+The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
+2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
+decided, and bring it to 5,656 lines (2,016 fewer).
