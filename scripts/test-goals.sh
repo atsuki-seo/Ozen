@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 set -euo pipefail
-unset OZEN_GOALS_LOCAL
+unset OZEN_GOALS_LOCAL OZEN_MAINTAINER GITHUB_REPOSITORY GITHUB_EVENT_NAME
 
 here=$(cd "$(dirname "$0")" && pwd)
 goals="$here/goals.sh"
