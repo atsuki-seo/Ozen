@@ -56,7 +56,11 @@ kitchen propsKitchen {
 """
 
 LINE = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+?)(?: args=(\[.*?\]))?(?: via \S+(?:, \S+)*)?: ")
-EXEMPT = ("ASM", "TYP020", "TYP030")
+TIME_CODES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "time-codes.txt")
+# A time code (the critical path, a serve or use within a time) is a result of the times of a schedule, which a
+# kitchen or options may shorten or lengthen, so it is not a diagnostic that more information must keep.
+EXEMPT = ("ASM", "TYP020", "TYP030") + tuple(
+    l.split("#")[0].strip() for l in open(TIME_CODES, encoding="utf-8") if l.split("#")[0].strip())
 DISH = re.compile(r"^(recipe|menu) \w+(?:\(([^)]*)\))?", re.M)
 STATED = r"\b%s: (?:Count (?:in \d+\.\.\d+ )?= )?(\d+)\b(?!\.\.)"
 
@@ -67,7 +71,9 @@ def diagnostics(ozen, path, extra):
     found = set()
     for line in out.splitlines():
         m = LINE.match(line)
-        if m and not m.group(2).startswith(EXEMPT):
+        # An info of the schedule describes the plan it chose (a variant, an inserted wash), which more
+        # information may change.
+        if m and not m.group(2).startswith(EXEMPT) and not (m.group(1) == "info" and m.group(2).startswith("SCH")):
             found.add((m.group(2), m.group(3), m.group(4), m.group(5) or ""))
     return found
 
