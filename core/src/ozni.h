@@ -27,6 +27,7 @@ typedef struct ozni_settings {
   const char *entry;
   const char *const *level_names;
   const uint8_t *level_kinds;
+  const bool *level_named;
   size_t nlevels;
   bool fixes;
   bool json;

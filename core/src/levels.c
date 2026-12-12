@@ -233,6 +233,23 @@ static int apply_level(int level, ozni_severity *sev) {
   return level == OZNI_LEVEL_ALLOW || level == OZNI_LEVEL_EXPECT;
 }
 
+static void check_option_names(levels *l, ozni_index file, ozni_index options) {
+  for (ozni_index f = nd(l, file, options)->first; f != 0; f = nd(l, file, f)->next) {
+    const ozni_node *fn = nd(l, file, f);
+    ozni_str field = text_of(l->c, fn->text);
+    if (fn->kind != OZNI_N_Field || fn->first == 0 || nd(l, file, fn->first)->kind != OZNI_N_List ||
+        !(same(field, "allow") || same(field, "warn") || same(field, "deny"))) {
+      continue;
+    }
+    for (ozni_index v = nd(l, file, fn->first)->first; v != 0; v = nd(l, file, v)->next) {
+      const ozni_node *vn = nd(l, file, v);
+      if (vn->kind == OZNI_N_Name && !known(l, text_of(l->c, vn->text))) {
+        add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, vn->span.start, vn->span.end, text_of(l->c, vn->text));
+      }
+    }
+  }
+}
+
 static bool collect(levels *l, bool std) {
   ozni_project *pr = l->pr;
   l->groups = ozni_table_new(pr->c->arena, sizeof(member));
@@ -252,6 +269,14 @@ static bool collect(levels *l, bool std) {
     const member *e = ozni_table_get(l->groups, k);
     if (e->checked && !known(l, text_of(pr->c, e->name))) {
       add_diag(l, OZNI_D_NAM_unknownDiagnostic, e->at.file, e->at.start, e->at.end, text_of(pr->c, e->name));
+    }
+  }
+  for (ozni_index mi = 0; !std && mi < ozni_table_count(pr->modules); mi++) {
+    const ozni_module *m = ozni_project_module(pr, mi);
+    for (ozni_index c = m->is_std ? 0 : nd(l, m->file, m->root)->first; c != 0; c = nd(l, m->file, c)->next) {
+      if (nd(l, m->file, c)->kind == OZNI_N_Options) {
+        check_option_names(l, m->file, c);
+      }
     }
   }
   return true;
@@ -283,7 +308,7 @@ bool ozni_apply_levels(ozni_project *pr) {
   const ozni_settings *set = &pr->c->set;
   for (size_t k = 0; k < set->nlevels; k++) {
     ozni_str sel = {set->level_names[k], (uint32_t)strlen(set->level_names[k])};
-    if (!known(&l, sel)) {
+    if (!known(&l, sel) && (set->level_named == nullptr || !set->level_named[k])) {
       add_diag(&l, OZNI_D_NAM_unknownDiagnostic, 0, 0, 0, sel);
     }
   }

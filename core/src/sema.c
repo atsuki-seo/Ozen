@@ -2830,13 +2830,15 @@ static ozni_index find_config(sema *s, const char *name, ozni_node_kind kind) {
   return found;
 }
 
+static bool level_item(const ozni_node *n) { return n->kind == OZNI_N_String || n->kind == OZNI_N_Name; }
+
 static bool listed_twice(sema *s, const ozni_index *lists, uint32_t in, ozni_index item, bool *second) {
   bool twice = false;
   for (uint32_t k = 0; k < 3; k++) {
     for (ozni_index v = k != in && lists[k] != 0 ? nd(s, s->ofile, lists[k])->first : 0; v != 0;
          v = nd(s, s->ofile, v)->next) {
       const ozni_node *vn = nd(s, s->ofile, v), *written = nd(s, s->ofile, item);
-      if (vn->kind == OZNI_N_String && written->kind == OZNI_N_String && vn->text == written->text) {
+      if (level_item(vn) && level_item(written) && vn->text == written->text) {
         twice = true;
         *second = *second || vn->span.start < written->span.start;
       }
@@ -2868,7 +2870,8 @@ static void options_levels(sema *s) {
   }
   const char **names = ozni_arena_alloc(s->c->arena, (total + s->c->set.nlevels) * sizeof *names);
   uint8_t *levels = ozni_arena_alloc(s->c->arena, total + s->c->set.nlevels);
-  if (names == nullptr || levels == nullptr) {
+  bool *named = ozni_arena_alloc(s->c->arena, (total + s->c->set.nlevels) * sizeof *named);
+  if (names == nullptr || levels == nullptr || named == nullptr) {
     s->c->oom = true;
     return;
   }
@@ -2876,7 +2879,7 @@ static void options_levels(sema *s) {
   for (uint32_t k = 0; k < 6; k++) {
     ozni_index f = files[k / 3];
     for (ozni_index v = lists[k] != 0 ? nd(s, f, lists[k])->first : 0; v != 0; v = nd(s, f, v)->next) {
-      if (nd(s, f, v)->kind != OZNI_N_String) {
+      if (!level_item(nd(s, f, v))) {
         continue;
       }
       ozni_str text = S(s, nd(s, f, v)->text);
@@ -2896,15 +2899,18 @@ static void options_levels(sema *s) {
       ozni_copy(copy, text.p, text.len);
       copy[text.len] = '\0';
       names[n] = copy;
+      named[n] = nd(s, f, v)->kind == OZNI_N_Name;
       levels[n++] = kinds[k % 3];
     }
   }
   for (size_t k = 0; k < s->c->set.nlevels; k++, n++) {
     names[n] = s->c->set.level_names[k];
     levels[n] = s->c->set.level_kinds[k];
+    named[n] = s->c->set.level_named != nullptr && s->c->set.level_named[k];
   }
   s->c->set.level_names = names;
   s->c->set.level_kinds = levels;
+  s->c->set.level_named = named;
   s->c->set.nlevels = n;
 }
 
@@ -2927,7 +2933,7 @@ static void check_levels(sema *s, ozni_index file, ozni_index list) {
     return;
   }
   for (ozni_index v = nd(s, file, list)->first; v != 0; v = nd(s, file, v)->next) {
-    if (nd(s, file, v)->kind != OZNI_N_String) {
+    if (!level_item(nd(s, file, v))) {
       sort_mismatch(s, "String", file, v);
     }
   }
