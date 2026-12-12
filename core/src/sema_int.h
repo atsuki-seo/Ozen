@@ -27,22 +27,21 @@ typedef struct unit_info {
 
 typedef enum axis_kind : uint8_t { AX_TAGGED, AX_ORDERED, AX_SET } axis_kind;
 
+typedef struct value_args value_args;
+
 typedef struct axis_state {
   ozni_index axis;
   ozni_index file;
   ozni_index node;
   axis_kind kind;
   ozni_index value;
-  ozni_index args;
-  ozni_index style;
+  const value_args *args;
   ozni_table *set;
-  ozni_qty size;
-  bool written;
 } axis_state;
 
 typedef struct set_item {
   ozni_index item;
-  ozni_index args;
+  const value_args *args;
 } set_item;
 
 enum { MATCH_ARGS = 1, MATCH_NO_CONTAINS = 2 };
@@ -120,6 +119,18 @@ typedef struct value {
   ozni_table *items;
   uint32_t choice;
 } value;
+
+typedef struct value_arg {
+  ozni_index name;
+  value v;
+  bool given;
+  bool unread;
+} value_arg;
+
+struct value_args {
+  value_arg *at;
+  uint32_t n;
+};
 
 typedef struct chosen {
   food *f;
@@ -561,6 +572,7 @@ ozni_index ozni_sema_initial_value(const sema *s, const axis_state *st);
 int ozni_sema_axis_value_index(const sema *s, const axis_state *st, ozni_index name);
 bool ozni_sema_find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *xf, ozni_index *xn);
 bool ozni_sema_food_has(sema *s, const food *f, ozni_index name);
+void ozni_sema_put_value_args(sema *s, ozni_buf *b, const value_args *args);
 bool ozni_sema_alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode);
 bool ozni_sema_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type);
 bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode, unsigned mode);

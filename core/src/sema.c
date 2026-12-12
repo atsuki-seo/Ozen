@@ -816,10 +816,7 @@ static void put_food_type(sema *s, ozni_buf *b, const food *f) {
         ozni_buf_puts(b, " has ");
         ozni_str name = S(s, it->item);
         ozni_buf_put(b, name.p, name.len);
-        if (it->args != 0) {
-          ozni_str a = S(s, it->args);
-          ozni_buf_put(b, a.p, a.len);
-        }
+        ozni_sema_put_value_args(s, b, it->args);
       }
       continue;
     }
@@ -832,7 +829,7 @@ static void put_food_type(sema *s, ozni_buf *b, const food *f) {
         }
       }
     }
-    if (st->value == base_init && st->args == 0) {
+    if (st->value == base_init && st->args == nullptr) {
       continue;
     }
     ozni_buf_puts(b, open ? ", " : "<");
@@ -841,10 +838,7 @@ static void put_food_type(sema *s, ozni_buf *b, const food *f) {
     ozni_buf_puts(b, ": ");
     ozni_str v = S(s, st->value);
     ozni_buf_put(b, v.p, v.len);
-    if (st->args != 0) {
-      ozni_str a = S(s, st->args);
-      ozni_buf_put(b, a.p, a.len);
-    }
+    ozni_sema_put_value_args(s, b, st->args);
   }
   ozni_index shown[64];
   uint32_t nshown = 0;
