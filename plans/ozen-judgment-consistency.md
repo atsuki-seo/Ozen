@@ -479,6 +479,8 @@ puts each rule at a gate, and lists every output it changes.
 | `limits/internal-*-over`, `limits/internal-allergens-exact` | `MAC005` one above each row of `limits.def`; 16 allergens in the IR | S34, S35 |
 | `estimates/cut-size-*`, `estimates/data-reversed` | `EST010` on evaluated values, `EST011`, `EST012` | S39–S45 |
 | `decl/enum` (and `decl/menu`, `decl/recipe` through `build`), `estimates/cut-size-values`, `estimates/cut-size-not-record` | an override of a definition of the estimates package is `EST007` of the analysis, not `NAM006` | S46 |
+| the paths that print a schedule, for about 100 goldens with an unknown time | the schedule is made, with the unknown steps at 0 | S57, D12 |
+| `estimates/schedule-lowered-wash`, `record/schedule-none-serve-within`, `sched/unknown-time-*` | the estimates lower only the time codes; a check that holds for every value keeps its severity; a possible one is an info | S57–S60 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` (`check-fuel` moves its fuel column) | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -868,6 +870,28 @@ most tasks and run in order.
 - Changed output: tests/golden/estimates/cut-size-keys.ozen | * | EST012 for a key that is not a cut style and for a key written twice, whose later value is used (S42, S43)
 - Changed output: tests/golden/estimates/cut-size-not-property.ozen | * | EST012 for a definition named nominalCutSize that is not a property (S44)
 - Changed output: tests/golden/estimates/data-reversed.ozen | * | EST011 for a reversed range in the estimates data, which leaves the food without data (S45)
+- Changed output: * | debug.schedule.estimates-off | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | check.json.estimates-off | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | debug.schedule.json | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | debug.schedule.estimates-on | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | debug.schedule | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | check.emit-steps | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | check.emit-schedule | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | build | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: * | build.sarif | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/estimates/until-no-data.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/estimates/until-off.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-estimate.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-menu.ozen --entry dinner | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-none-json.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-none-sibling.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-none-two.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/record/schedule-none.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
+- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen --kitchen home --options today --warn washInserted | * | the estimates lower only the time codes, so the wash is a warning by --warn (S57)
+- Changed output: tests/golden/record/schedule-none-serve-within.ozen --entry dinner --options today | * | the serve within misses for every value of the unknown time, so SCH010 keeps its severity (S58)
+- Changed output: tests/golden/sched/unknown-time-certain.ozen --entry dinner --kitchen home | * | SCH005 is an error with the estimates on and off (S57, S58)
+- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today | * | the washes that depend on the unknown time are possible: infos, warnings with --strict (S59, S60)
+- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today --deny washInserted | * | --deny makes a possible wash an error (S60)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
