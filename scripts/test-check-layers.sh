@@ -175,6 +175,31 @@ printf 'dir\tcore/src/chk.c\tozni_out\tC1\tthe plan of the rest of the boundary 
 expect plan-c1-malformed 1 ' 1 malformed$'
 
 fresh
+printf 'core/src/base.c\tbase\n' >> "$r/scripts/layers.txt"
+expect layers-duplicate 1 ' [1-9][0-9]* malformed$' "core/src/base.c: listed twice"
+
+fresh
+printf 'core/src/base.c\tcheck\n' >> "$r/scripts/layers.txt"
+expect layers-duplicate-other-layer 1 ' [1-9][0-9]* malformed$' "core/src/base.c: listed twice"
+
+fresh
+printf 'OZNI_DIAG(SCH001, SCH, staleWait, ERROR)\n' >> "$r/core/src/diag_codes.def"
+printf 'OZNI_DIAG_LAYER(SCH, SCHEDULE)\n' >> "$r/core/src/diag_layers.def"
+printf 'int ozni_chk4(void) { return OZNI_D_SCH_staleWait; }\n' >> "$r/core/src/chk.c"
+expect diag-outside-layer 1 ' 1 findings, ' "at	core/src/chk.c	OZNI_D_SCH_staleWait	"
+
+fresh
+printf 'OZNI_DIAG(SCH001, SCH, staleWait, ERROR)\n' >> "$r/core/src/diag_codes.def"
+printf 'OZNI_DIAG_LAYER(SCH, SCHEDULE)\n' >> "$r/core/src/diag_layers.def"
+printf 'int ozni_chk4(void) { return OZNI_D_SCH_staleWait; }\n' >> "$r/core/src/chk.c"
+printf 'at\tcore/src/chk.c\tOZNI_D_SCH_staleWait\tP2\tplan 2 moves the check of the schedule\n' >> "$r/scripts/layer-exceptions.txt"
+expect exception-plan-p2 0 ' 0 findings, 1 excepted, 0 stale, 0 malformed$'
+
+fresh
+printf 'int ozni_out3(int id) { return ozni_diag_add(id); }\n' >> "$r/core/src/out.c"
+expect layers-limit-variable-diag 1 ' 1 findings, ' "diag	core/src/out.c	ozni_diag_add	"
+
+fresh
 rm -rf "$r/core" "$r/cli"
 printf 'gen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' > "$r/scripts/layers.txt"
 expect empty-input 1 '^layers: 0 files, '
