@@ -249,6 +249,20 @@ diff <(sed -n '/^## 4\./,/^## 5\./p' plans/ozen-gate-simplify.md | grep -oE '\*\
      <(sed -n '/^### 5\.3/,/^## 6\./p' plans/ozen-gate-simplify.md | grep -oE '^\| S[0-9]+' | tr -d '| ' | sort -u)
 ```
 
+The audit of P4-1 (an independent subagent, 2026-12-12) found no lost check among the 89 goals, 3 weaker checks
+that matter and 6 smaller ones. All are restored except where noted:
+
+- Restored: the `plans` scan follows the scripts that scanned files name, to any depth (W1); an excluded path that
+  matches no file fails `grep0` and `G-REPO-NO-OLD-FORMS` (W2); a blank line of the list fails
+  `G-CORE-LANG-ITEMS` (W3); `sha256sum -c` must succeed (W4); the pass pattern of `G-REPO-SEPARATION` pairs
+  `staged:` with files (W5); `G-PLAT-ANDROID` finds libraries at any depth (W7); a field line without a name
+  counts as missing (W8); indented comments of `scripts/selftests.txt` are not self-tests (W9).
+- Not restored: W6 (`G-PLAT-LINUX` no longer keeps duplicate dynamic symbols): a library has none.
+- Changes kept: `G-VOCAB-CHECK-FAST` runs the unit tests of a staged frozen folder outside `--lint` too, and fails
+  without `openpyxl` instead of skipping; `G-REPO-TOOLS` needs `pinned`, so a mismatch shows as
+  `need: pinned missing` rather than the lines of `check-tools.sh`; the goals of a job run in table order; every
+  check also wants exit 0; the check of `# range-start` lines went with D4.
+
 ---
 
 ## 6. Phases and tasks
@@ -324,6 +338,18 @@ into `ci/goals.tsv` by the owner of this plan.
 ## 9. Record
 
 - Range start: b04c1ce1c6b6b5c09cafdb8ddc7ffb8a93e69f7a
+- Phase gate P0: push `7eb15501`; ci.yml run 48937293110 failed (the goals self-test ran its contributor cases as
+  the maintainer, from the CI variables); push `17c5fd9f` with `CI-Fix: 48937293110`, ci.yml run 48939173033 and
+  agents.yml run 48939172917 succeeded.
+- Phase gate P1–P4-1: `scripts/goals.sh --push-local` gave `push-local: 51 goals, 51 passed, 0 failed, 11 not run`
+  (the same 11 as before the switch: tools of CI only); push `3bcc7b7e`, ci.yml run 48943056084 and agents.yml run
+  48943056030 succeeded; hand run 48943065016 of every job succeeded (linux, checks, wasm, determinism, gate, tools, fuzz, ios,
+  android, platforms).
+- Changed outputs: none (`G-GS-SAME` empty).
+- End: `G-GS-PARITY` empty, `G-GS-SAME` empty, `G-GS-SMALLER` not met: the gate code went from 7,672 to 5,854
+  lines (−1,818, want at least −2,000). The four checkers and their self-tests are 2,850 lines: the failing cases
+  of the old goals moved into the self-tests of the checkers instead of going away, as QS5 keeps full self-tests
+  for the checkers of product rules. Left to the user: accept the shortfall, or cut those cases.
 
 ---
 
