@@ -47,3 +47,14 @@ G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: (
 G-REPO-TOOLS	linux	all	gcc,clang,cmake,node	python3 -B scripts/rules_repo.py tools	^tools: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-REPO-SELFTESTS	checks	all	gcc,clang,nm,objdump,ar,node,py:yaml,py:jsonschema,py:openpyxl	python3 -B scripts/rules_repo.py selftests	^selftests: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-REPO-TOOLS-CI	tools	all	gh	python3 -B scripts/rules_repo.py tools-ci	^tools-ci: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+# docs
+G-DOCS-EMPTY-PARENS	lint	all	-	python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md	^empty-parens: (10) sources, 0 found, 0 unlisted exceptions$	^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: 
+G-DOCS-LINKS	lint	all	-	python3 -B scripts/rules_docs.py links	^links: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-DOCS-REFERENCE	checks	all	-	python3 -B tools/refgen/refgen.py --check	^refgen: (3) files, 0 differ$	^differs: |^refgen: [a-z]
+G-DOCS-REFERENCE	checks	all	-	python3 -B scripts/rules_docs.py reference	^reference: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-DOCS-STRUCTURE	lint	all	-	python3 -B scripts/rules_docs.py structure	^structure: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-CLAUDEMD	lint	all	-	python3 -B scripts/rules_docs.py claudemd	^claudemd: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-NO-OLD-FORMS	lint	all	-	python3 -B scripts/rules_docs.py no-old-forms	^no-old-forms: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-CURRENT-SYNTAX	checks	all	-	python3 -B scripts/rules_docs.py current-syntax	^current-syntax: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-SAMPLE-STD-ONLY	lint	all	-	python3 -B scripts/rules_docs.py std-only	^std-only: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-SAMPLE-UNUSED	checks	all	-	python3 -B scripts/rules_docs.py unused	^unused: ([1-9][0-9]*) checks, 0 failed$	^FAIL 

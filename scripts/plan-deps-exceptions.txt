@@ -19,3 +19,5 @@ scripts/test-goals-py.sh	plan:plans/p.md	a plan gate of the fixture table
 scripts/test-goals-py.sh	      - plans/**	the paths-ignore of the fixture workflow
 scripts/rules_repo.py	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
 scripts/test-rules-repo.sh	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
+scripts/rules_docs.py	plans/ozen-[a-z-]+\.md	text
+scripts/test-rules-docs.sh	See [plans](plans/x.md).	a link of the fixture README into the plans folder

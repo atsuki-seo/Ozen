@@ -1,0 +1,192 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+set -euo pipefail
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$here/.." && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+cases=0
+failed=0
+
+new_repo() {
+  local d
+  d=$(mktemp -d "$work/r.XXXX")
+  git init -q "$d"
+  printf '%s\n' "$d"
+}
+
+# expect NAME REPO WANT-STATUS WANT-LAST-LINE SUBCOMMAND [ARG...]
+expect() {
+  local name=$1 d=$2 want_status=$3 want_last=$4 got st
+  shift 4
+  cases=$((cases + 1))
+  git -C "$d" add -A
+  set +e
+  got=$(cd "$d" && python3 -B "$here/rules_docs.py" "$@" 2>&1)
+  st=$?
+  set -e
+  if [ "$st" -ne "$want_status" ] || [ "$(tail -n 1 <<< "$got")" != "$want_last" ]; then
+    echo "FAIL $name: status $st, got '$(tr '\n' ';' <<< "$got")'" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+fake_ozen() {
+  cat > "$1/ozen" <<'SH'
+#!/bin/sh
+case "$1 $2" in
+  "debug definitions")
+    echo '{"definitions":[{"kind":"action","module":"std.a","local":false},{"kind":"action","module":"std.b","local":true},{"kind":"unit","module":"std.c","local":false}]}' ;;
+  "debug fields") printf 'rec f1\nrec f2\n' ;;
+  "check --format")
+    if [ -f unused ]; then echo '{"schemaVersion":1,"diagnostics":[{"name":"unusedValue"}]}'; else echo '{"schemaVersion":1,"diagnostics":[]}'; fi ;;
+  "check "*)
+    if grep -q BAD "$2" 2>/dev/null; then echo "error SYN018 old"; fi
+    if grep -q WORSE "$2" 2>/dev/null; then echo "error NAM022 x"; fi
+    echo "result ok errors=0" ;;
+esac
+SH
+  chmod +x "$1/ozen"
+}
+
+d=$(new_repo); printf 'Documents under docs/ are written in English, not Japanese.\n' > "$d/CLAUDE.md"
+expect claudemd-clean "$d" 0 "claudemd: 2 checks, 0 failed" claudemd
+d=$(new_repo); printf 'Documents are written in English, not Japanese.\n' > "$d/CLAUDE.md"
+expect claudemd-no-docs-rule "$d" 1 "claudemd: 2 checks, 1 failed" claudemd
+d=$(new_repo); printf 'Documents under docs/ are written in English.\n' > "$d/CLAUDE.md"
+expect claudemd-no-japanese-rule "$d" 1 "claudemd: 2 checks, 1 failed" claudemd
+d=$(new_repo)
+expect empty-input "$d" 1 "claudemd: 2 checks, 2 failed" claudemd
+
+docs_repo() {
+  local d f
+  d=$(new_repo)
+  for f in README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md \
+           bindings/README.md spec/README.md site/README.md; do
+    mkdir -p "$d/$(dirname "$f")"
+    printf '# %s\n' "$f" > "$d/$f"
+  done
+  printf 'See [guide](CONTRIBUTING.md) and [site](https://example.org/x).\n' >> "$d/README.md"
+  printf '%s\n' "$d"
+}
+
+d=$(docs_repo)
+expect links-clean "$d" 0 "links: 1 checks, 0 failed" links
+d=$(docs_repo); printf '[gone](missing.md#a)\n' >> "$d/core/README.md"
+expect links-dead "$d" 1 "links: 1 checks, 1 failed" links
+d=$(docs_repo); printf 'tmp/\n' > "$d/.gitignore"; mkdir "$d/tmp"; printf 'x\n' > "$d/tmp/f"; printf '[o](../tmp/f)\n' >> "$d/core/README.md"
+expect links-ignored-target "$d" 1 "links: 1 checks, 1 failed" links
+d=$(new_repo)
+expect links-empty-input "$d" 1 "links: 1 checks, 1 failed" links
+
+structure_repo() {
+  (cd "$repo" && cp -r --parents README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
+    scripts/build-core.sh reference site/index.html cli/README.md core/README.md stdlib/README.md estimates/README.md \
+    renderers/README.md bindings/README.md spec/README.md site/README.md "$1")
+  mkdir -p "$1/ci"
+  printf 'sweep ci.yml schedule\n' > "$1/ci/jobs.txt"
+  printf '%s\n' "$2" >> "$1/docs/gates.md"
+}
+
+d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'
+expect structure-job-class "$d" 0 "structure: 28 checks, 0 failed" structure
+d=$(new_repo); structure_repo "$d" 'A sweep of every goal runs on a schedule.'
+expect structure-job-common-word "$d" 1 "structure: 28 checks, 1 failed" structure
+d=$(new_repo); structure_repo "$d" "$(printf -- '- `sweep`: a sweep of every goal\n\nIt runs on a schedule.')"
+expect structure-job-without-class "$d" 1 "structure: 28 checks, 1 failed" structure
+d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'; printf '\nSee [plans](plans/x.md).\n' >> "$d/README.md"
+expect structure-readme-link-into-plans "$d" 1 "structure: 28 checks, 1 failed" structure
+d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'; rm "$d/reference/std.md"
+expect structure-reference-names "$d" 1 "structure: 28 checks, 1 failed" structure
+d=$(new_repo)
+expect structure-empty-input "$d" 1 "structure: 28 checks, 28 failed" structure
+
+reference_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/reference" "$d/core/src"
+  fake_ozen "$d"
+  printf '## `a`\n' > "$d/reference/std.md"
+  printf 'OZNI_DIAG(A)\nOZNI_DIAG(B)\n' > "$d/core/src/diag_codes.def"
+  printf '## SYN001 x\n## SYN002 y\n' > "$d/reference/diagnostics.md"
+  printf 'guide\n' > "$d/reference/ai-guide.md"
+  printf '`f1` `f2`\n' > "$d/reference/language.md"
+  printf '%s\n' "$d"
+}
+
+d=$(reference_repo)
+expect reference-clean "$d" 0 "reference: 6 checks, 0 failed" reference ./ozen
+d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
+expect reference-std-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(reference_repo); printf '## SYN003 z\n' >> "$d/reference/diagnostics.md"
+expect reference-diagnostic-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
+expect reference-guide-size "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(reference_repo); printf '`f1`\n' > "$d/reference/language.md"
+expect reference-field-missing "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(new_repo)
+expect reference-empty-input "$d" 1 "reference: 6 checks, 5 failed" reference ./ozen
+
+old_forms_repo() {
+  local d f
+  d=$(new_repo)
+  mkdir -p "$d/cli" "$d/reference" "$d/docs" "$d/site"
+  for f in README.md cli/README.md reference/a.md docs/concept.md site/index.html a.ozen; do printf 'clean\n' > "$d/$f"; done
+  printf '%s\n' "$d"
+}
+
+d=$(old_forms_repo)
+expect old-forms-clean "$d" 0 "no-old-forms: 2 checks, 0 failed" no-old-forms
+d=$(old_forms_repo); printf 'let x: T<int>\n' > "$d/a.ozen"
+expect old-forms-found "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+d=$(old_forms_repo); rm "$d/site/index.html"
+expect old-forms-pathspec-missing "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+d=$(new_repo)
+expect old-forms-empty-input "$d" 1 "no-old-forms: 2 checks, 2 failed" no-old-forms
+
+syntax_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/scripts" "$d/tests/golden/removed"
+  cp "$here/check-annotations.sh" "$d/scripts/"
+  fake_ozen "$d"
+  printf 'recipe a\n' > "$d/a.ozen"
+  printf 'recipe b\n' > "$d/b.ozen"
+  printf 'BAD\n' > "$d/tests/golden/removed/old.ozen"
+  printf '%s\n' "$d"
+}
+
+d=$(syntax_repo)
+expect current-syntax-clean "$d" 0 "current-syntax: 4 checks, 0 failed" current-syntax "$d/ozen"
+d=$(syntax_repo); printf 'BAD\n' > "$d/b.ozen"
+expect current-syntax-old-form "$d" 1 "current-syntax: 4 checks, 1 failed" current-syntax "$d/ozen"
+d=$(syntax_repo); printf 'WORSE\n' > "$d/b.ozen"
+expect current-syntax-annotation "$d" 1 "current-syntax: 4 checks, 2 failed" current-syntax "$d/ozen"
+d=$(new_repo); mkdir -p "$d/scripts"; cp "$here/check-annotations.sh" "$d/scripts/"; fake_ozen "$d"
+expect current-syntax-empty-input "$d" 1 "current-syntax: 4 checks, 4 failed" current-syntax "$d/ozen"
+
+d=$(new_repo); mkdir "$d/samples"; printf 'recipe soup\n' > "$d/samples/a.ozen"
+expect std-only-clean "$d" 0 "std-only: 1 checks, 0 failed" std-only
+d=$(new_repo); mkdir "$d/samples"; printf '  local ingredient x\n' > "$d/samples/a.ozen"
+expect std-only-declaration "$d" 1 "std-only: 1 checks, 1 failed" std-only
+d=$(new_repo)
+expect std-only-empty-input "$d" 1 "std-only: 1 checks, 1 failed" std-only
+
+d=$(new_repo); fake_ozen "$d"; mkdir -p "$d/samples/a" "$d/samples/b"
+expect unused-clean "$d" 0 "unused: 3 checks, 0 failed" unused "$d/ozen"
+d=$(new_repo); fake_ozen "$d"; mkdir -p "$d/samples/a" "$d/samples/b"; : > "$d/samples/b/unused"
+expect unused-value "$d" 1 "unused: 3 checks, 1 failed" unused "$d/ozen"
+d=$(new_repo); fake_ozen "$d"
+expect unused-empty-input "$d" 1 "unused: 3 checks, 2 failed" unused "$d/ozen"
+
+cases=$((cases + 1))
+if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
+  echo "FAIL unknown-subcommand: exit 0" >&2
+  failed=$((failed + 1))
+fi
+
+echo "test-rules-docs: $cases cases, $failed failed"
+[ "$failed" -eq 0 ]

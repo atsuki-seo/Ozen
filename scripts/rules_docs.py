@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rulelib  # noqa: E402
+
+OZ = "build/core-gcc-release/ozen"
+DOCS = ["README.md", "CONTRIBUTING.md", "cli/README.md", "core/README.md", "stdlib/README.md", "estimates/README.md",
+        "renderers/README.md", "bindings/README.md", "spec/README.md", "site/README.md"]
+RD_RENDER = "<!-- run: ozen render --kind recipe --lang en soup.ozen -->"
+
+
+def text_lines(path):
+    return rulelib.lines(path) if os.path.exists(path) else []
+
+
+def matching(path, pattern, flags=0):
+    rx = re.compile(pattern, flags)
+    return [l for l in text_lines(path) if rx.search(l)]
+
+
+def section(heading, path="README.md"):
+    out, fenced, inside = [], False, False
+    for line in text_lines(path):
+        if line.startswith("```"):
+            fenced = not fenced
+        if not fenced and line == heading:
+            inside = True
+            continue
+        if inside and not fenced and line.startswith("## "):
+            break
+        if inside:
+            out.append(line)
+    return out
+
+
+def block(marker, path="README.md"):
+    out, seen, text = [], False, False
+    for line in text_lines(path):
+        if not seen:
+            seen = line == marker
+            continue
+        if not text:
+            text = line == "```text"
+            continue
+        if line == "```":
+            break
+        out.append(line)
+    return out
+
+
+def ozen_example(path="README.md"):
+    out, inside = [], False
+    for line in text_lines(path):
+        if line == "```ozen":
+            inside = True
+            continue
+        if inside and line == "```":
+            inside = False
+        if inside:
+            out.append(line)
+    return out
+
+
+def ozen_check(ozen, args, cwd=None):
+    out, _ = rulelib.run([ozen] + args, cwd=cwd)
+    return out
+
+
+def ozen_stdout(ozen, args, cwd=None):
+    try:
+        return subprocess.run([ozen] + args, capture_output=True, text=True, cwd=cwd).stdout
+    except OSError:
+        return ""
+
+
+def claudemd(r):
+    text = rulelib.read("CLAUDE.md", "")
+    r.ge1("docs/ rule", rulelib.count("docs/", text))
+    r.ge1("Japanese rule", rulelib.count("japanese|\u65e5\u672c\u8a9e", text, re.M | re.I))
+
+
+def links(r):
+    found = []
+    for f in DOCS:
+        for line in text_lines(f):
+            for m in re.findall(r"\]\([^)]+\)", line):
+                p = re.sub(r" .*$", "", re.sub(r"#.*$", "", re.sub(r"\)$", "", re.sub(r"^\]\(", "", m))))
+                if p and not re.match(r"(https?:|mailto:)", p):
+                    found.append((f, p))
+    dead = []
+    for f, p in found:
+        x = os.path.relpath(os.path.realpath(os.path.join(os.path.dirname(f), p)))
+        ignored = subprocess.run(["git", "check-ignore", "-q", x], capture_output=True).returncode == 0
+        if not os.path.exists(x) or ignored:
+            dead.append("%s: %s" % (f, p))
+    r.none("dead links", len(found), dead)
+
+
+def references_into(r, label, pattern, lines):
+    r.none(label, len(lines), [l for l in lines if re.search(pattern, l)])
+
+
+def structure(r):
+    readme = text_lines("README.md")
+    headings, fenced = [], False
+    for l in readme:
+        if l.startswith("```"):
+            fenced = not fenced
+        elif not fenced and l.startswith("## "):
+            headings.append(l[3:])
+    r.eq("README headings", "Build Documentation License ", "".join(h + " " for h in headings))
+    references_into(r, "README links into the docs and plans folders",
+                    r"\]\((https://github\.com/atsuki-seo/Ozen/(blob|tree)/[^/)]+/|\./|\.\./|/)?(docs|plans)(/|\)|#)", readme)
+    references_into(r, "design and plan file names in README",
+                    r"docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md", readme)
+    references_into(r, "repository URLs into the docs and plans folders in README",
+                    r"atsuki-seo/Ozen/(blob|tree)/[^/ )>]+/(docs|plans)\b", readme)
+    references_into(r, "reference links into the docs and plans folders in README",
+                    r"^ *\[[^]]+\]: *(\./|/)?(docs|plans)(/| |$)", readme)
+
+    b = section("## Build")
+    r.ge1("build command", sum("scripts/build-core.sh --only core-gcc-release" in l for l in b))
+    r.ge1("build config exists", sum("core-gcc-release" in l for l in text_lines("scripts/build-core.sh")))
+    r.ge1("toolchain link", sum("](toolchain.txt)" in l for l in b))
+
+    d = "\n".join(section("## Documentation"))
+    docs = DOCS[1:]
+    r.none("documents without a link from README", len(docs), [p for p in docs if "](%s)" % p not in d])
+    r.ge1("introduction page link", sum("](https://atsuki-seo.github.io/Ozen/)" in l for l in d.split("\n")))
+    r.none("documents without a title", len(docs), [p for p in docs if not (text_lines(p) or [""])[0].startswith("# ")])
+
+    lic = "\n".join(section("## License"))
+    lics = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-CC-BY-4.0", "NOTICE"]
+    r.none("license file links missing", len(lics), [p for p in lics if "](%s)" % p not in lic])
+    notice = text_lines("NOTICE")
+    r.ge1("Fluent in NOTICE", sum("Fluent" in l for l in notice))
+    r.ge1("SARIF in NOTICE", sum("SARIF" in l for l in notice))
+
+    jobs = [l.split(None, 2) for l in text_lines("ci/jobs.txt") if not re.match(r"[ \t]*(#|$)", l)]
+    gates = text_lines("docs/gates.md")
+    missing = []
+    for parts in jobs:
+        j, c = parts[0], parts[2] if len(parts) > 2 else ""
+        word = re.compile(r"(?<!\w)%s(?!\w)" % re.escape(c))
+        if not any("`%s`" % j in l and word.search(l) for l in gates):
+            missing.append(j)
+    r.none("CI jobs missing from docs/gates.md", len(jobs), missing)
+
+    r.eq("ozen blocks in README", 1, sum(l == "```ozen" for l in readme))
+    r.eq("recipe soup in README", 1, sum(l.startswith("recipe soup") for l in readme))
+    r.eq("render run line in README", 1, sum(l == RD_RENDER for l in readme))
+    ex = next((i for i, l in enumerate(readme) if l == "```ozen"), None)
+    build = [i for i, l in enumerate(readme) if l == "## Build"]
+    r.want("example before Build", ex is not None and len(build) == 1 and ex < build[0], "before")
+    shown = block(RD_RENDER)
+    r.want("render lines", len(shown) >= 5, len(shown))
+    r.same("renderers example differs from the README", "\n".join(shown), "\n".join(block(RD_RENDER, "renderers/README.md")))
+    r.same("renderers recipe differs from the README", "\n".join(ozen_example()), "\n".join(ozen_example("renderers/README.md")))
+    runs = [("cli/README.md", "ozen debug schedule --entry lunch -k kitchen.ozen soup.ozen"),
+            ("cli/README.md", "ozen bundle --entry soup"),
+            ("renderers/README.md", "ozen render --kind recipe --lang en soup.ozen")]
+    bad = []
+    for p, run in runs:
+        ls = text_lines(p)
+        if not (sum(l == "<!-- run: %s -->" % run for l in ls) == 1 and any("`%s`" % run in l for l in ls)):
+            bad.append("%s: %s" % (p, run))
+    r.none("run lines missing", len(runs), bad)
+
+    names = sorted(os.listdir("reference")) if os.path.isdir("reference") else []
+    r.eq("reference names", "README.md agents-template.md ai-guide.md diagnostics.md estimates.md language.md std.md ",
+         "".join(n + " " for n in names))
+    r.eq("guide markers", 2, len(matching("reference/language.md", r"^<!-- ai-guide:(begin|end) -->$")))
+    site = text_lines("site/index.html")
+    r.eq("site: reference link", 1, sum("https://github.com/atsuki-seo/Ozen/tree/main/reference\"" in l for l in site))
+    r.eq("site: releases link", 1, sum("https://github.com/atsuki-seo/Ozen/releases" in l for l in site))
+    r.eq("site: link texts", 2, len({m for l in site for m in re.findall(r">(?:Reference|Releases)</a>", l)}))
+
+
+def reference(r, ozen=OZ):
+    entries = ""
+    try:
+        defs = json.loads(ozen_stdout(ozen, ["debug", "definitions"]))["definitions"]
+        entries = sum(1 for d in defs if d["kind"] == "action" and d["module"].startswith("std.") and not d["local"])
+    except (ValueError, KeyError, OSError):
+        pass
+    r.want("std entries", entries != "" and entries == len(matching("reference/std.md", r"^## `")), entries)
+    codes = len(matching("core/src/diag_codes.def", r"^OZNI_DIAG\("))
+    r.ge1("diagnostic codes", codes)
+    r.want("diagnostic entries", codes == len(matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")), codes)
+    size = os.path.getsize("reference/ai-guide.md") if os.path.exists("reference/ai-guide.md") else None
+    r.want("guide size", size is not None and size <= 65536, "ok")
+    printed = ozen_stdout(ozen, ["debug", "fields"]).split("\n")
+    r.ge1("fields printed", len([l for l in printed if l.strip()]))
+    fields = sorted({l.split()[1] for l in printed if len(l.split()) > 1})
+    language = "\n".join(text_lines("reference/language.md"))
+    r.none("fields missing in the reference", len(fields), [f for f in fields if "`%s`" % f not in language])
+
+
+def no_old_forms(r):
+    pathspec = ["*.ozen", "README.md", "cli/README.md", "reference/*.md", "docs/concept.md", "site/index.html"]
+    exclude = [":!tests/golden/removed", ":!tests/golden/silent", ":!tests/golden/people/diner-type.ozen",
+               ":!tests/golden/people/allergy-undefined-record-fields.ozen"]
+    empty = [p for p in pathspec if not rulelib.tracked([p] + exclude)]
+    r.none("old forms: pathspecs that match no tracked file", len(pathspec), empty)
+    r.grep0("old forms", r": T[<,)]|-> T\b|uses [^\\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[",
+            pathspec + exclude)
+
+
+def current_syntax(r, ozen=OZ):
+    files = rulelib.tracked(["*.ozen", ":!tests/golden/removed", ":!tests/golden/silent"])
+    r.ge1("files outside the tests of removed syntax", len(files))
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        outs = list(pool.map(lambda f: ozen_check(ozen, ["check", f]), files))
+    r.none("files that give SYN018", len(files), [f for f, o in zip(files, outs) if " SYN018 " in o])
+    out = r.last("annotations", ["scripts/check-annotations.sh", ozen],
+                 r"annotations: ([1-9][0-9]*) files, [0-9]+ checked, 0 with NAM022", pick=r"^(NAM022|no result): |^no \.ozen file ")
+    last = [l for l in out.split("\n") if l.strip()][-1:] or [""]
+    n = re.findall(r"[0-9]+", last[0])[:1] or [""]
+    r.eq("every file checked", "annotations: %s files, %s checked, 0 with NAM022" % (n[0], n[0]), last[0])
+
+
+def std_only(r):
+    r.grep0("declarations in samples", r"^\s*(local\s+)?(ingredient|action|unit|kind|vessel|dirt|trait)\s", "samples")
+
+
+def unused(r, ozen=OZ):
+    samples = sorted(p for p in os.listdir("samples") if os.path.isdir("samples/" + p)) if os.path.isdir("samples") else []
+    outs = [ozen_stdout(os.path.abspath(ozen), ["check", "--format", "json"], cwd="samples/" + s) for s in samples]
+    text = "\n".join(outs)
+    checked = sum('"schemaVersion"' in l for l in text.split("\n"))
+    r.ge1("samples", len(samples))
+    r.want("samples checked", checked == len(samples), checked)
+    r.none("unusedValue in samples", checked, ['"name":"unusedValue"'] * text.count('"name":"unusedValue"'))
+
+
+COMMANDS = {
+    "claudemd": claudemd,
+    "links": links,
+    "structure": structure,
+    "reference": reference,
+    "no-old-forms": no_old_forms,
+    "current-syntax": current_syntax,
+    "std-only": std_only,
+    "unused": unused,
+}
+
+if __name__ == "__main__":
+    sys.exit(rulelib.main(COMMANDS))
