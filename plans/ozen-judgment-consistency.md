@@ -265,7 +265,14 @@ puts each rule at a gate, and lists every output it changes.
 
 ### 3.1 To confirm at the start of a phase
 
-- P1-5 counted the fixed arrays of 8 or more elements that are not text: 73 declarations (`sema.c` 49,
+- P3-5 read 121 sites (fixed arrays, name buffers and depth guards; the table is kept outside the repository,
+  `trials/campaign-r7/limits-inventory.md`). Decided by recommendation in the campaign: the 12 rows of
+  `core/src/limits.def` (typeDepth 32, which unifies guards of 16 and 32; containsDepth 8; aliasDepth 8; makeDepth 16;
+  unitDepth 256; dimensions 16; actionParams 32; recipeParams 32; actionVariants 32; diners 64; allergens 16;
+  combineItems 64) report `MAC005` once per run, with no position; they cover the silent drops that touch safety
+  (diners, allergens) and the recursions without a cycle diagnostic (types, `make`, units, aliases, `contains`).
+  The remaining arrays and name buffers, which drop output text or long names but no verdict of safety, are left to a
+  later plan and listed in that file. Before: P1-5 counted the fixed arrays of 8 or more elements that are not text: 73 declarations (`sema.c` 49,
   `record_out.c` 5, `bundle.c` 4, `sema_int.h` 4, `plan.h` 3, `resolve.c` 3, `defcheck.c` 2, `ir_out.c` 2, `sched.c`
   1). P3-5 reads each: an array that a guard fills only up to its size and then skips in silence is a limit; one in
   the schedule or output layer, or in the driver (`bundle.c`), grows from the arena; one in the check layer grows
@@ -349,9 +356,11 @@ puts each rule at a gate, and lists every output it changes.
 - **S32** A `check` without a code in a kitchen form gives `TYP036`.
 - **S33** A `check` of the std without a code or with a code that is not registered gives `TYP036` in
   `debug std-check`, where the std's definitions are checked; the bundled std gives none (`G-STD-CHECK`).
-- **S34** Each row of `core/src/limits.def` reports `MAC005` (error) naming the row, with the input one above the
-  limit, and none at the limit.
-- **S35** The 65th ingredient of a combination gives no `LIN005`.
+- **S34** Each row of `core/src/limits.def` reports `MAC005` (error) naming the row and its value, with the input one
+  above the limit, and none at the limit; it is reported once per run.
+- **S35** The 65th item of a combination, the 65th diner of a choice and a 17th allergen of one food report `MAC005`
+  instead of being dropped; the allergens of a food are collected without duplicates, and the IR lists up to 16 of
+  them.
 - **S36** Outside `ozni_sema_unknown`, no code of `core/src` but the analysis marks a quantity unknown (`.known =
   false`, or a stored or returned quantity reset to `(ozni_qty){0}`), except the lines of
   `scripts/unknown-exceptions.txt`, each with its reason (`G-CORE-UNKNOWNS`).
@@ -393,8 +402,8 @@ puts each rule at a gate, and lists every output it changes.
 - **S55** `G-CORE-UNREAD-FIELDS` fails on a listed field that some code reads; at the end of P1-5 the list has the
   nine fields of §3.
 - **S56** `scripts/check-limit-pairs.py` checks the four CLI limits as today, and for each row of
-  `core/src/limits.def` that its two goldens exist and that the sites reporting `MAC005` in `core/src` name only
-  rows of the table.
+  `core/src/limits.def` that its two goldens exist, that the `-exact` one gives no `MAC005` of the row and the `-over`
+  one does, and that no `limits/internal-*` golden names a missing row.
 
 ### 4.5 Partial unknowns (U4)
 
@@ -455,6 +464,7 @@ puts each rule at a gate, and lists every output it changes.
 | `safety/allergen-angle`, `safety/trait-angle-other` | `TYP035` | S25, S26 |
 | `linear/bound-list`, `linear/bound-list-edges` | a bound list that ends a dish is its result | S29, S30 |
 | `defs/check-no-code`, `kitchen/check-no-code` | `TYP036` at a `check` without a code | S31, S32 |
+| `limits/internal-*-over`, `limits/internal-allergens-exact` | `MAC005` one above each row of `limits.def`; 16 allergens in the IR | S34, S35 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` (`check-fuel` moves its fuel column) | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -538,7 +548,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `people/zero`, `quantity/undetermined-amount`, `quantity/undetermined-size`, `quantity/undetermined-once` | S21–S24 | P3-2 |
 | goldens `safety/allergen-angle`, `safety/trait-angle-other`, `safety/allergen-paren`, `defs/param-angle-ok`, `linear/bound-list`, `linear/bound-list-edges` | S25–S30 | P3-3 |
 | goldens `defs/check-no-code`, `kitchen/check-no-code`; unit test `std_check_other_std` | S31–S33 | P3-4 |
-| goldens `limits/internal-NAME-exact`, `-over` per row, `limits/combine-65` | S34, S35 | P3-5 |
+| goldens `limits/internal-NAME-exact`, `-over` per row of `limits.def` | S34, S35 | P3-5 |
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
 | goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-strict`, `sched/unknown-time-deny` | S57–S60 | P5-1 |
 | CLI cases `jc-flags` (render flags, `--output`, render and bundle keep theirs) and `jc-help` (`--help`, `-h`, no argument) | S10–S14 | P2-4 |
@@ -584,7 +594,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S32 | path | golden `kitchen/check-no-code` | check only types | P3-4 |
 | S33 | path | unit test `std_check_other_std` (`core/tests/unit/stdcheck/stdcheck_test.c`, the type `Tray`); `G-STD-CHECK` | skip an unregistered code in `debug std-check` | P3-4 |
 | S34 | bounds | goldens `limits/internal-NAME-exact`, `-over`; `G-CORE-LIMIT-PAIRS` | raise a limit by one without its row | P3-5 |
-| S35 | bounds | golden `limits/combine-65` | keep the array of 64 | P3-5 |
+| S35 | bounds | goldens `limits/internal-combineItems-over`, `internal-diners-over`, `internal-allergens-over` | drop the call of `ozni_limit_hit` in `combine` | P3-5 |
 | S36 | data | `G-CORE-UNKNOWNS`; `test-check-unknowns.sh` `known-false`, `excused` | add `known = false` in `sema.c` | P3-6 |
 | S37 | normal | `test-check-unknowns.sh` `clean`; the goldens of S22–S24 | return without the diagnostic | P3-6 |
 | S38 | data | `test-check-unknowns.sh` `zero-init`, `stale` | match only `known = false` | P3-6 |
@@ -605,7 +615,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S53 | data | `test-check-estimates-separate.sh` `req-header` | exclude the header again | P1-4 |
 | S54 | data | `test-rules-core.sh` `unread-not-listed` | pass on any unlisted field | P1-5 |
 | S55 | data | `test-rules-core.sh` `unread-listed-read`; `grep -vc '^#' scripts/unread-fields.txt` is 9 | skip the read test | P1-5 |
-| S56 | data | `test-check-limit-pairs.sh` `core-limit`, `core-limit-unlisted`, `core-limit-no-golden` | keep the four limits only | P3-5 |
+| S56 | data | `test-check-limit-pairs.sh` `core-limit`, `core-limit-over`, `core-limit-unlisted`, `core-limit-no-golden` | keep the four limits only | P3-5 |
 | S57 | path | goldens with `--estimates off`; `G-API-ESTIMATES-LAYER` | drop the schedule with no data | P5-1 |
 | S58 | bounds | golden `sched/unknown-time-certain` | lower every severity | P5-1 |
 | S59 | bounds | golden `sched/unknown-time-possible` | keep the default severity | P5-1 |
@@ -822,6 +832,19 @@ most tasks and run in order.
 - Changed output: tests/golden/safety/trait-angle-other.ozen | * | arguments in <...> of a supertrait are TYP035 (S26)
 - Changed output: tests/golden/defs/check-no-code.ozen | * | a check without a code in a type is TYP036 (S31)
 - Changed output: tests/golden/kitchen/check-no-code.ozen --options today | * | a check without a code in a kitchen form is TYP036 (S32)
+- Changed output: tests/golden/limits/internal-typeDepth-over.ozen | * | one above the limit typeDepth reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-makeDepth-over.ozen | * | one above the limit makeDepth reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-unitDepth-over.ozen | * | one above the limit unitDepth reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-dimensions-over.ozen | * | one above the limit dimensions reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-actionParams-over.ozen | * | one above the limit actionParams reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-recipeParams-over.ozen | * | one above the limit recipeParams reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-actionVariants-over.ozen | * | one above the limit actionVariants reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-allergens-over.ozen | * | one above the limit allergens reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-combineItems-over.ozen | * | one above the limit combineItems reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-containsDepth-over.ozen | * | one above the limit containsDepth reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-aliasDepth-over.ozen | * | one above the limit aliasDepth reports MAC005 (S34)
+- Changed output: tests/golden/limits/internal-diners-over.ozen --options today | * | one above the limit diners reports MAC005 (S34, S35)
+- Changed output: tests/golden/limits/internal-allergens-exact.ozen | * | the IR lists up to 16 allergens of a food, not 8 (S35)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 
