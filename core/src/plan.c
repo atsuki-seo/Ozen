@@ -537,16 +537,6 @@ static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
   return true;
 }
 
-static void sched_fuel_diag(sema *s) {
-  if (s->c->limit_hit || s->c->steps_used <= s->c->lim.steps || s->dish_node == 0) {
-    return;
-  }
-  const ozni_node *dish = nd(s, s->dish_file, s->dish_node);
-  uint32_t start, end;
-  name_span(dish, S(s, dish->text), &start, &end);
-  ozni_sema_limit_diag_at(s, OZNI_D_MAC_fuelExhausted, s->dish_file, start, end, s->c->lim.steps);
-}
-
 static bool unknown_times(const sema *s) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   for (uint32_t k = 0; k < total; k++) {
@@ -980,11 +970,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
       }
     }
   }
-  int status = ozni_schedule_best(s->c->arena, &o.plan, &pol);
-  if (status == OZNI_SCHED_OUT_OF_FUEL) {
-    sched_fuel_diag(s);
-  }
-  if (status != OZNI_SCHED_PLANNED) {
+  if (ozni_schedule_best(s->c->arena, &o.plan, &pol) != OZNI_SCHED_PLANNED) {
     return false;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {

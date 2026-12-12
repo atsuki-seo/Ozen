@@ -18,5 +18,6 @@ enum {
 };
 
 void ozni_limit_hit(ozni_ctx *c, ozni_limit_id id);
+void ozni_limit_steps(ozni_ctx *c, ozni_span at, ozni_index trail);
 
 #endif
