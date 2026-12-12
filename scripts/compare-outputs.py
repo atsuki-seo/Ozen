@@ -351,7 +351,18 @@ def infos_json(a, b, codes):
             if drop(x) != drop(y):
                 return False
         return {k: v for k, v in a.items() if k != "runs"} == {k: v for k, v in b.items() if k != "runs"}
-    return False
+    return counts_only(a, b)
+
+
+def counts_only(a, b):
+    if isinstance(a, dict) and isinstance(b, dict):
+        if set(a) != set(b):
+            return False
+        return all(counts_only(a[k], b[k]) if k != "infos" else isinstance(a[k], int) and isinstance(b[k], int)
+                   and b[k] >= a[k] for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(counts_only(x, y) for x, y in zip(a, b))
+    return a == b
 
 
 def infos_only(base, new, codes):
@@ -407,7 +418,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -467,10 +478,11 @@ def main():
             out = [execute(p, run, tree, scratch, env, a.timeout) for p in programs]
             shutil.rmtree(scratch, ignore_errors=True)
             lines = compare(*out, run)
-            reason = allowed.get((run.context, run.path), allowed.get(("*", run.path)))
+            reason = next((allowed[k] for k in ((run.context, run.path), (run.context, "*"), ("*", run.path), ("*", "*"))
+                           if k in allowed), None)
             m = INFO_ONLY.match(reason or "")
             infos_ok = bool(lines) and m is not None and infos_only(*out, set(m.group(1).split(",")))
-            return run, lines, m is None or infos_ok
+            return run, lines, reason is not None and (m is None or infos_ok)
 
         differ = allowed_n = 0
         found = set()
@@ -479,9 +491,8 @@ def main():
                 if not lines:
                     continue
                 key = (run.context, run.path)
-                found.add(key)
-                found.add(("*", run.path))
-                if (key in allowed or ("*", run.path) in allowed) and kind_ok:
+                found.update((key, (run.context, "*"), ("*", run.path), ("*", "*")))
+                if kind_ok:
                     allowed_n += 1
                     continue
                 differ += 1
