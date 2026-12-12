@@ -30,8 +30,8 @@ This plan makes the goals rows of a table and keeps the promises in one runner, 
 - `ci/goals.tsv`: one row per check of a goal: the goal, its gates, its tier, the tools it needs, the command, the
   pattern of a passing last line (with the count it examined), and the pattern of the detail lines.
 - `scripts/goals.py`: the runner. `scripts/goals.sh` stays as the entry point every caller uses and execs it.
-- `scripts/rulelib.py` and three checkers (`rules_repo.py`, `rules_docs.py`, `rules_build.py`): the checks that
-  were inline bash, as subcommands that end in `NAME: N checks, F failed`.
+- `scripts/rulelib.py` and four checkers (`rules_repo.py`, `rules_docs.py`, `rules_core.py`, `rules_build.py`): the
+  checks that were inline bash, as subcommands that end in `NAME: N checks, F failed`.
 
 ### In scope
 
@@ -82,9 +82,10 @@ This plan makes the goals rows of a table and keeps the promises in one runner, 
 ### D5. Where the inline checks go [decided]
 
 - **Decision:** `scripts/rules_repo.py` (publishing, licenses, agents, setup, workflows, release, versions, tools),
-  `scripts/rules_docs.py` (documents, links, reference, README), `scripts/rules_build.py` (core, API, std,
-  vocabulary, samples, renderers, platforms), on the shared `scripts/rulelib.py`. (2026-12-12, settled: three
-  files of under 1,000 lines, split by what they read, so three people can write them at once.)
+  `scripts/rules_docs.py` (documents, links, reference, README, samples), `scripts/rules_core.py` (the core and its
+  builds), `scripts/rules_build.py` (API, std, vocabulary, renderers, platforms), on the shared `scripts/rulelib.py`.
+  (2026-12-12, settled: files of under 1,000 lines, split by what they read, so four people can write them at once;
+  the core goals alone are 18.)
 
 ---
 
@@ -203,7 +204,7 @@ ci/goals.tsv scripts/plan-goals.txt` and the self-tests of S29 (those of them th
 | --- | --- | --- |
 | `scripts/test-goals.sh` (rewritten) | S1–S20 on fixture tables in a temporary repository | P1-1 |
 | `scripts/test-rulelib.sh` | S21–S24 | P1-1 |
-| `scripts/test-rules-repo.sh`, `-docs.sh`, `-build.sh` | each subcommand passes on a clean fixture, fails on one planted violation; empty input fails | P1-2–P1-4 |
+| `scripts/test-rules-repo.sh`, `-docs.sh`, `-core.sh`, `-build.sh` | each subcommand passes on a clean fixture, fails on one planted violation; empty input fails | P1-2–P1-4 |
 | the smoke tests of S29 | three cases each | P3-1 |
 
 A failing test is not weakened; its cause is found, and a disagreement with §4 is reported.
@@ -267,7 +268,7 @@ the next phase. Reports name each platform: "Linux: goals pass. macOS, iOS, Andr
 | P1-1 | `scripts/goals.py`, `scripts/rulelib.py`, a table of the 25 `want_last`-only goals in `ci/goals.tsv`, the new runner self-test `scripts/test-goals-py.sh` and `scripts/test-rulelib.sh` | both self-tests pass; `python3 -B scripts/goals.py --root . GOAL` passes for each of the 25 |
 | P1-2 | `scripts/rules_repo.py` and its rows, `scripts/test-rules-repo.sh` | the self-test passes; each of its goals passes with `goals.py` |
 | P1-3 | `scripts/rules_docs.py` and its rows, `scripts/test-rules-docs.sh` | as P1-2 |
-| P1-4 | `scripts/rules_build.py` and its rows, `scripts/test-rules-build.sh` | as P1-2 |
+| P1-4 | `scripts/rules_core.py` and `scripts/rules_build.py` with their rows, `scripts/test-rules-core.sh`, `scripts/test-rules-build.sh` | as P1-2 |
 | P1-5 | Phase gate | `G-GS-SAME`; every ID of the old `--list` passes with `goals.py` on `HEAD` (`--local` for CI goals with the tools here) |
 
 ### Phase 2 — switch
@@ -301,7 +302,7 @@ the next phase. Reports name each platform: "Linux: goals pass. macOS, iOS, Andr
 | P1-1 | P0-1 | `scripts/goals.py`, `scripts/rulelib.py`, `ci/goals.tsv`, `scripts/test-goals-py.sh`, `scripts/test-rulelib.sh` |
 | P1-2 | P1-1 | `scripts/rules_repo.py`, `scripts/test-rules-repo.sh`, rows in `ci/goals.tsv` (handed back as a fragment) |
 | P1-3 | P1-1 | `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, rows (fragment) |
-| P1-4 | P1-1 | `scripts/rules_build.py`, `scripts/test-rules-build.sh`, rows (fragment) |
+| P1-4 | P1-1 | `scripts/rules_core.py`, `scripts/rules_build.py`, their self-tests, rows (fragment) |
 | P2-1 | P1-5 | `scripts/goals.sh`, `scripts/test-goals.sh`, `scripts/test-goals-py.sh` |
 | P2-2 | P2-1 | `scripts/check-gates.py`, `scripts/test-check-gates.sh`, the lists, docs, overview |
 | P3-1 | P2-3 | the self-tests of S29 |
