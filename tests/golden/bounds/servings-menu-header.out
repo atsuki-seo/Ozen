@@ -1,3 +1,5 @@
+info SCH009 criticalPath servings-menu-header.ozen:1:8-1:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-menu-header.ozen:7:6-7:12 args=["60 s"]: critical path
 error TYP012 rangeViolation servings-menu-header.ozen:7:23-7:24 args=["servings", "0", "1.."]: range violation
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

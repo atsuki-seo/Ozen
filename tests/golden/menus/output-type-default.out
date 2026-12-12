@@ -3,5 +3,7 @@ recipe tomatoSalad
   %1 = cut(tomato, style: dice) : Tomato<shape: cut(dice, 3 mm)> 2 pcs
 menu dinner
   %1 = make tomatoSalad() : Tomato<shape: cut(dice, 3 mm)> 2 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath output-type-default.ozen:2:8-2:19 args=["180 s"]: critical path
+info SCH009 criticalPath output-type-default.ozen:6:6-6:12 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

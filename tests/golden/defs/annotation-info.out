@@ -1,4 +1,5 @@
+info SCH009 criticalPath annotation-info.ozen:2:8-2:12 args=["300 s"]: critical path
 error NAM022 unknownAnnotation annotation-info.ozen:2:34-2:39 args=["info"]: unknown annotation
 error NAM022 unknownAnnotation annotation-info.ozen:4:25-4:43 args=["info"]: unknown annotation
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

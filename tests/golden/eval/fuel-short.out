@@ -1,3 +1,4 @@
+info SCH009 criticalPath fuel-short.ozen:2:8-2:17 args=["0 s"]: critical path
 error MAC001 fuelExhausted fuel-short.ozen:4:17-4:18 args=["8"]: fuel exhausted
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

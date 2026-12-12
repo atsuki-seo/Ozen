@@ -18,5 +18,6 @@ record broth checks=off
   coverage step 2 uncovered refs=0
   coverage step 3 referred refs=1
   coverage note 1 referred refs=2
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath position-several.ozen:2:8-2:13 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

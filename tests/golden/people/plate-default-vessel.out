@@ -1,3 +1,6 @@
+info ASM007 provisionalValue plate-default-vessel.ozen:6:16-6:26 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment plate-default-vessel.ozen:8:6-8:12: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info SCH009 criticalPath plate-default-vessel.ozen:8:6-8:12 args=["240 s"]: critical path
+info ASM007 provisionalValue plate-default-vessel.ozen:11:5-11:31 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -1,4 +1,9 @@
+info SCH009 criticalPath checked-in-make.ozen:2:8-2:19 args=["300 s"]: critical path
 error TYP019 outputMismatch checked-in-make.ozen:2:44-2:74 args=["slicedOnion", "Onion<shape: cut(slice, 10 mm)>"] via checked-in-make.ozen:21:3-21:32: output mismatch
+info SCH009 criticalPath checked-in-make.ozen:8:8-8:18 args=["420 s"]: critical path
 error TYP026 containsMismatch checked-in-make.ozen:8:51-8:90 args=["onionWater", "contains Onion<shape: cut(slice, 3 mm)>", "Mixture<contains Onion<shape: cut(slice, 10 mm)>, contains Water>"] via checked-in-make.ozen:24:3-24:31: contains mismatch
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath checked-in-make.ozen:15:6-15:11 args=["420 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:20:6-20:12 args=["300 s"]: critical path
+info SCH009 criticalPath checked-in-make.ozen:23:6-23:12 args=["420 s"]: critical path
+result error errors=2 warnings=0 infos=5
 exit 1

@@ -1,5 +1,6 @@
 error NAM001 undefined name-property.ozen:2:33-2:40 args=["Charger"]: undefined
 error NAM001 undefined name-property.ozen:3:33-3:41 args=["coolTime"]: undefined
 error NAM001 undefined name-property.ozen:4:29-4:35 args=["Zester"]: undefined
-result error errors=3 warnings=0 infos=0
+info SCH009 criticalPath name-property.ozen:5:8-5:13 args=["120 s"]: critical path
+result error errors=3 warnings=0 infos=1
 exit 1

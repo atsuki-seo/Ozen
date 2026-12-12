@@ -1,3 +1,5 @@
 info ASM004 unlimitedEquipment relative-import.ozen:10:6-10:12: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info SCH009 criticalPath relative-import.ozen:10:6-10:12 args=["360 s"]: critical path
+info ASM007 provisionalValue relative-import.ozen:13:5-13:45 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=3
 exit 0

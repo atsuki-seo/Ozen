@@ -1,4 +1,7 @@
+info SCH009 criticalPath make-not-recipe.ozen:2:8-2:11 args=["180 s"]: critical path
+info SCH009 criticalPath make-not-recipe.ozen:8:6-8:15 args=["180 s"]: critical path
+info SCH009 criticalPath make-not-recipe.ozen:11:6-11:12 args=["0 s"]: critical path
 error NAM020 notCallable make-not-recipe.ozen:12:20-12:24 args=["peel", "action"]: not callable
 error NAM020 notCallable make-not-recipe.ozen:13:19-13:28 args=["otherMenu", "menu"]: not callable
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=3
 exit 1

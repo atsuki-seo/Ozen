@@ -1,4 +1,6 @@
+info ASM007 provisionalValue picks-two.ozen:6:16-6:26 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment picks-two.ozen:14:6-14:11: unlimited equipment
 error TYP031 pickUnmatched picks-two.ozen:15:16-15:72 args=["2", "plainRice", "dicedTofu"]: pick unmatched
-result error errors=1 warnings=0 infos=1
+info ASM007 provisionalValue picks-two.ozen:17:5-17:42 args=["plate"]: provisional value
+result error errors=1 warnings=0 infos=3
 exit 1

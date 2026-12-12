@@ -1,3 +1,4 @@
+info SCH009 criticalPath value-only.ozen:1:8-1:15 args=["330 s"]: critical path
 error TYP023 untilTarget value-only.ozen:3:53-3:56 args=["simmer", "par"]: until target
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

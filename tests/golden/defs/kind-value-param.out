@@ -1,4 +1,5 @@
 error TYP029 declarationKind kind-value-param.ozen:2:102-2:105 args=["Pot", "dimension, enum, trait, ingredient", "kind"]: declaration kind
 error TYP029 declarationKind kind-value-param.ozen:2:111-2:117 args=["starch", "dimension, enum, trait, ingredient", "dirt"]: declaration kind
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath kind-value-param.ozen:11:8-11:13 args=["120 s"]: critical path
+result error errors=2 warnings=0 infos=1
 exit 1

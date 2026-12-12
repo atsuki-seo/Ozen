@@ -10,5 +10,10 @@ ir dinner
   %9 = op layer %8 : Mixture<contains CookedRice, contains Chicken<doneness: done, browning: light, prep has salted>> -> Mixture<contains CookedRice, contains Chicken<doneness: done, browning: light, prep has salted>> 600 g with Hazard [hands, Vessel; 60..180 s]
 info ASM002 noPlating main.ozen:3:8-3:14 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment main.ozen:3:8-3:14: unlimited equipment
-result ok errors=0 warnings=0 infos=2
+info SCH009 criticalPath main.ozen:3:8-3:14 args=["3360 s"]: critical path
+info ASM007 provisionalValue main.ozen:7:14-7:34 args=["layer"]: provisional value
+info ASM007 provisionalValue pantry/house.ozen:6:16-6:56 args=["cookRice"]: provisional value
+info ASM007 provisionalValue pantry/house.ozen:6:16-6:28 args=["wash"]: provisional value
+info SCH003 variantChosen pantry/house.ozen:6:16-6:56 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result ok errors=0 warnings=0 infos=7
 exit 0

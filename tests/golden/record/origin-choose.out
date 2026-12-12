@@ -13,7 +13,9 @@ record rice checks=on
   duration %4 definition
 error REC004 positionMissing origin-choose.ozen:2:8-2:12 args=["servings"]: position missing
 error REC005 sourceMissing origin-choose.ozen:2:8-2:12 args=["rice"]: source missing
+info SCH009 criticalPath origin-choose.ozen:2:8-2:12 args=["3180 s"]: critical path
 error REC004 positionMissing origin-choose.ozen:3:17-3:28 args=["rice"]: position missing
 error REC004 positionMissing origin-choose.ozen:4:3-4:50 args=["wash"]: position missing
-result error errors=4 warnings=0 infos=0
+info SCH003 variantChosen origin-choose.ozen:4:16-4:50 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=4 warnings=0 infos=2
 exit 1

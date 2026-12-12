@@ -1,4 +1,6 @@
 info ASM004 unlimitedEquipment plate-raw-buy.ozen:2:6-2:12: unlimited equipment
+info SCH009 criticalPath plate-raw-buy.ozen:2:6-2:12 args=["60 s"]: critical path
+info ASM007 provisionalValue plate-raw-buy.ozen:5:5-5:42 args=["plate"]: provisional value
 error SAF001 undercooked plate-raw-buy.ozen:5:36-5:40 args=["Beef", "raw"]: undercooked
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

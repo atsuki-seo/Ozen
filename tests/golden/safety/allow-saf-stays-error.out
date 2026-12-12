@@ -1,4 +1,5 @@
+info SCH009 criticalPath allow-saf-stays-error.ozen:1:8-1:17 args=["180 s"]: critical path
 error SAF001 undercooked allow-saf-stays-error.ozen:3:16-3:39 args=["Pork", "raw"]: undercooked
 info SAF002 fixedSeverity allow-saf-stays-error.ozen:3:40-3:59 args=["undercooked"]: fixed severity
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

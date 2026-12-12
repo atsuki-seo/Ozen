@@ -1,4 +1,6 @@
 warning TYP003 vagueAmount make-once.ozen:5:11-5:23 args=["miso"]: vague amount
 info ASM004 unlimitedEquipment make-once.ozen:10:6-10:12: unlimited equipment
-result ok errors=0 warnings=1 infos=1
+info SCH009 criticalPath make-once.ozen:10:6-10:12 args=["360 s"]: critical path
+info ASM007 provisionalValue make-once.ozen:14:5-14:42 args=["plate"]: provisional value
+result ok errors=0 warnings=1 infos=3
 exit 0

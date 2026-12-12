@@ -1,4 +1,8 @@
+info SCH009 criticalPath alias-type.ozen:4:8-4:16 args=["600 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:10:8-10:19 args=["180 s"]: critical path
+info SCH009 criticalPath alias-type.ozen:16:8-16:18 args=["180 s"]: critical path
 error TYP019 outputMismatch alias-type.ozen:16:22-16:25 args=["carrotDish", "Carrot<prep has washed>"]: output mismatch
+info SCH009 criticalPath alias-type.ozen:22:8-22:18 args=["1800 s"]: critical path
 error TYP019 outputMismatch alias-type.ozen:22:22-22:28 args=["soakedDish", "Lettuce<prep has soaked(1800 s)>"]: output mismatch
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=4
 exit 1

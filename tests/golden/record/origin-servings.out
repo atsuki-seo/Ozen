@@ -48,7 +48,12 @@ record five checks=off
   argument %2 time stated
   argument %2 heat stated
   duration %2 stated
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=5
 exit 0
 recipe one
   requires HeatSource<stovetop>, Pot
@@ -60,5 +65,10 @@ recipe four
   requires HeatSource<stovetop>, Pot
 recipe five
   requires HeatSource<stovetop>, Pot
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath origin-servings.ozen:3:8-3:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:7:8-7:11 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:11:8-11:13 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:15:8-15:12 args=["300 s"]: critical path
+info SCH009 criticalPath origin-servings.ozen:19:8-19:12 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=5
 exit 0

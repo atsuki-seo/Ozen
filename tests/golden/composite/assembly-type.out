@@ -3,5 +3,6 @@ recipe carrotRice
   carrot : Carrot 100 g
   %1 = boil(carrot, 600 s) : Carrot<doneness: done> 100 g
   %2 = assemble(rice, %1) : Assembly<contains CookedRice, contains Carrot<doneness: done>> 300 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["780 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

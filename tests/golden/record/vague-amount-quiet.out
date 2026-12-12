@@ -1,7 +1,8 @@
 error REC004 positionMissing vague-amount-quiet.ozen:2:8-2:13 args=["servings"]: position missing
 error REC005 sourceMissing vague-amount-quiet.ozen:2:8-2:13 args=["salad"]: source missing
+info SCH009 criticalPath vague-amount-quiet.ozen:2:8-2:13 args=["240 s"]: critical path
 error REC004 positionMissing vague-amount-quiet.ozen:4:5-4:19 args=["lettuce"]: position missing
 error REC004 positionMissing vague-amount-quiet.ozen:5:5-5:23 args=["salt"]: position missing
 error REC004 positionMissing vague-amount-quiet.ozen:7:3-7:44 args=["tear"]: position missing
-result error errors=5 warnings=0 infos=0
+result error errors=5 warnings=0 infos=1
 exit 1

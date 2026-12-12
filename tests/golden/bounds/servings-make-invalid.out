@@ -3,6 +3,8 @@ recipe soup
   %1 = warm(water) : Water 300 ml
 menu dinner
   %1 = make soup(servings: 0) : Water
+info SCH009 criticalPath servings-make-invalid.ozen:2:8-2:12 args=["60 s"]: critical path
+info SCH009 criticalPath servings-make-invalid.ozen:8:6-8:12 args=["60 s"]: critical path
 error TYP012 rangeViolation servings-make-invalid.ozen:9:34-9:35 args=["servings", "0", "1.."]: range violation
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

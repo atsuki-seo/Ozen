@@ -1,4 +1,5 @@
 error NAM001 undefined leaves-undefined.ozen:5:11-5:22 args=["nothingHere"]: undefined
 error NAM001 undefined leaves-undefined.ozen:10:16-10:23 args=["Nowhere"]: undefined
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath leaves-undefined.ozen:12:8-12:13 args=["120 s"]: critical path
+result error errors=2 warnings=0 infos=1
 exit 1

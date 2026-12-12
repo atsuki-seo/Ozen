@@ -1,3 +1,4 @@
+info SCH009 criticalPath skip-without-entry.ozen:11:8-11:18 args=["0 s"]: critical path
 info SCH002 kitchenDependent skip-without-entry.ozen:13:29-13:49 args=["kitchen.pan.capacity"]: kitchen dependent
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,3 +1,4 @@
+info SCH009 criticalPath alias-hazard-any.ozen:2:8-2:15 args=["180 s"]: critical path
 error SAF001 undercooked alias-hazard-any.ozen:4:15-4:40 args=["TofuOrPork", "raw"]: undercooked
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

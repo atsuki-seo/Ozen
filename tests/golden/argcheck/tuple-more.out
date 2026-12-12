@@ -1,4 +1,7 @@
+info SCH009 criticalPath tuple-more.ozen:2:8-2:13 args=["1800 s"]: critical path
+info SCH009 criticalPath tuple-more.ozen:8:8-8:15 args=["1800 s"]: critical path
 error TYP015 type tuple-more.ozen:12:7-12:67 args=["8", "9"]: type
+info SCH009 criticalPath tuple-more.ozen:14:8-14:14 args=["0 s"]: critical path
 error TYP015 type tuple-more.ozen:18:7-18:34 args=["2", "3"]: type
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=3
 exit 1

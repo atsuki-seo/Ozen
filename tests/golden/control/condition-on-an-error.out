@@ -1,3 +1,4 @@
+info SCH009 criticalPath condition-on-an-error.ozen:2:8-2:13 args=["180 s"]: critical path
 warning LIN005 unusedValue condition-on-an-error.ozen:7:7-7:10 args=["bad", "Pork<doneness: done, browning: light>"]: unused value
 error NAM011 unknownUnit condition-on-an-error.ozen:7:23-7:28 args=["foo"]: unknown unit
 error TYP015 type condition-on-an-error.ozen:8:6-8:10 args=["Bool", "Definition"]: type
@@ -19,5 +20,5 @@ error TYP015 type condition-on-an-error.ozen:23:6-23:16 args=["Bool", "Food"]: t
 error LIN001 doubleUse condition-on-an-error.ozen:23:11-23:15 args=["rice"]: double use
 error TYP015 type condition-on-an-error.ozen:24:6-24:14 args=["Bool", "Range"]: type
 error TYP015 type condition-on-an-error.ozen:25:6-25:19 args=["Bool", "Value"]: type
-result error errors=20 warnings=1 infos=0
+result error errors=20 warnings=1 infos=1
 exit 1

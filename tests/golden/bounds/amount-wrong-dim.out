@@ -1,3 +1,4 @@
+info SCH009 criticalPath amount-wrong-dim.ozen:1:8-1:17 args=["120 s"]: critical path
 error TYP001 dimension amount-wrong-dim.ozen:3:11-3:17 args=["Time", "Mass"]: dimension
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

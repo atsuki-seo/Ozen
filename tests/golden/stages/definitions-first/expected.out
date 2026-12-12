@@ -1,5 +1,7 @@
 info ASM002 noPlating main.ozen:1:8-1:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment main.ozen:1:8-1:13: unlimited equipment
+info SCH009 criticalPath main.ozen:1:8-1:13 args=["180 s"]: critical path
+info ASM007 provisionalValue main.ozen:5:16-5:26 args=["wash"]: provisional value
 error TYP001 dimension pantry/house.ozen:1:38-1:42 args=["Volume", "Time"]: dimension
-result error errors=1 warnings=0 infos=2
+result error errors=1 warnings=0 infos=4
 exit 1

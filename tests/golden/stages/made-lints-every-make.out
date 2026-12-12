@@ -1,4 +1,8 @@
 warning LIN005 unusedValue made-lints-every-make.ozen:7:7-7:12 args=["extra", "Onion<shape: cut(slice, 3 mm)>"]: unused value
+info ASM007 provisionalValue made-lints-every-make.ozen:7:15-7:44 args=["cut"]: provisional value
+info ASM007 provisionalValue made-lints-every-make.ozen:7:19-7:30 args=["peel"]: provisional value
+info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["fillet"]: provisional value
+info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["wash"]: provisional value
 error SAF001 undercooked made-lints-every-make.ozen:8:13-8:22 args=["Egg", "raw"]: undercooked
 info LIN003 leftoverPart made-lints-every-make.ozen:11:8-11:12 args=["head", "600..800 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
 info LIN003 leftoverPart made-lints-every-make.ozen:11:14-11:20 args=["collar", "200..320 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
@@ -10,6 +14,14 @@ warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", 
 warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: unused value
 warning LIN005 unusedValue made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<prep has washed>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:50:13-50:46: unused value
 info ASM004 unlimitedEquipment made-lints-every-make.ozen:39:6-39:12: unlimited equipment
+info SCH009 criticalPath made-lints-every-make.ozen:39:6-39:12 args=["2040 s"]: critical path
 error TYP001 dimension made-lints-every-make.ozen:51:32-51:37 args=["Time", "Length"]: dimension
-result error errors=2 warnings=5 infos=6
+info ASM007 provisionalValue made-lints-every-make.ozen:53:5-53:38 args=["plate"]: provisional value
+info SCH008 longWait made-lints-every-make.ozen:53:31-53:36 args=["apple", "1980 s"]: long wait
+info SCH008 longWait made-lints-every-make.ozen:55:31-55:35 args=["corn", "1980 s"]: long wait
+info SCH008 longWait made-lints-every-make.ozen:56:31-56:35 args=["date", "1980 s"]: long wait
+info SCH008 longWait made-lints-every-make.ozen:57:31-57:39 args=["eggplant", "1980 s"]: long wait
+info SCH008 longWait made-lints-every-make.ozen:58:31-58:34 args=["fig", "1980 s"]: long wait
+info SCH008 longWait made-lints-every-make.ozen:59:31-59:36 args=["grape", "1860 s"]: long wait
+result error errors=2 warnings=5 infos=18
 exit 1

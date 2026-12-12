@@ -1,4 +1,5 @@
 info ASM004 unlimitedEquipment allergy-second-item.ozen:2:6-2:12: unlimited equipment
+info ASM007 provisionalValue allergy-second-item.ozen:6:5-6:47 args=["plate"]: provisional value
 error SAF004 allergen allergy-second-item.ozen:6:5-6:47 args=["milk", "drink"]: allergen
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

@@ -3,5 +3,6 @@ recipe gohan
   %1 = wash(rice) : Rice<prep has washed> 150 g
   %2 = soak(%1) : Rice<prep has washed, prep has soaked(1800 s)> 150 g
   %3 = cookRice(%2) : CookedRice 150 g
-result ok errors=0 warnings=0 infos=0
+info SCH003 variantChosen per-serving-options.ozen:4:16-4:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result ok errors=0 warnings=0 infos=1
 exit 0

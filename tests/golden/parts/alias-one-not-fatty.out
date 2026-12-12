@@ -1,3 +1,4 @@
+info SCH009 criticalPath alias-one-not-fatty.ozen:3:8-3:14 args=["0 s"]: critical path
 error TYP011 aliasCandidates alias-one-not-fatty.ozen:5:24-5:33 args=["braise", "x", "mixedPork", "leg"]: alias candidates
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

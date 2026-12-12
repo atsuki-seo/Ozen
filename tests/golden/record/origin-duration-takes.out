@@ -7,5 +7,6 @@ record tea checks=off
   step %2 steep stated
   argument %2 cups stated
   duration %2 definition
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath origin-duration-takes.ozen:6:8-6:11 args=["120 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

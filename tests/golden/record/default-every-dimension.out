@@ -1,5 +1,6 @@
 error REC004 positionMissing default-every-dimension.ozen:9:8-9:16 args=["servings"]: position missing
 error REC005 sourceMissing default-every-dimension.ozen:9:8-9:16 args=["prepared"]: source missing
+info SCH009 criticalPath default-every-dimension.ozen:9:8-9:16 args=["60 s"]: critical path
 error REC004 positionMissing default-every-dimension.ozen:10:17-10:30 args=["carrot"]: position missing
 error REC004 positionMissing default-every-dimension.ozen:11:3-11:29 args=["prepare"]: position missing
 error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "count", "2"]: default argument
@@ -10,5 +11,5 @@ error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["pre
 error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "time", "1 min"]: default argument
 error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "volume", "50 ml"]: default argument
 error REC002 defaultArgument default-every-dimension.ozen:11:14-11:29 args=["prepare", "weight", "10 g"]: default argument
-result error errors=12 warnings=0 infos=0
+result error errors=12 warnings=0 infos=1
 exit 1

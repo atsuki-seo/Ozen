@@ -1,2 +1,4 @@
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath effect-partial.ozen:2:8-2:16 args=["150 s"]: critical path
+info SCH009 criticalPath effect-partial.ozen:8:8-8:18 args=["600 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

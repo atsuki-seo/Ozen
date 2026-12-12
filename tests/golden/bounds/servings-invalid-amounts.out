@@ -1,4 +1,5 @@
+info SCH009 criticalPath servings-invalid-amounts.ozen:1:8-1:17 args=["0 s"]: critical path
 error TYP012 rangeViolation servings-invalid-amounts.ozen:1:28-1:29 args=["servings", "0", "1.."]: range violation
 error TYP021 nonPositiveAmount servings-invalid-amounts.ozen:5:11-5:26 args=["salt", "0 g per serving"]: non positive amount
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

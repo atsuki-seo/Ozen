@@ -1,4 +1,9 @@
+info SCH009 criticalPath make-sort.ozen:2:8-2:16 args=["300 s"]: critical path
+info SCH009 criticalPath make-sort.ozen:8:8-8:17 args=["60 s"]: critical path
+info SCH009 criticalPath make-sort.ozen:11:6-11:15 args=["0 s"]: critical path
 error TYP015 type make-sort.ozen:12:38-12:44 args=["Quantity", "String"]: type
+info SCH009 criticalPath make-sort.ozen:14:6-14:11 args=["0 s"]: critical path
 error TYP015 type make-sort.ozen:15:37-15:42 args=["Food", "Quantity"]: type
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath make-sort.ozen:17:6-17:12 args=["300 s"]: critical path
+result error errors=2 warnings=0 infos=5
 exit 1

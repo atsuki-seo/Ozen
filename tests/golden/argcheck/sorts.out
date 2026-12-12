@@ -1,3 +1,4 @@
+info SCH009 criticalPath sorts.ozen:6:8-6:13 args=["480 s"]: critical path
 error TYP015 type sorts.ozen:13:8-13:11 args=["Food", "Quantity"]: type
 error TYP015 type sorts.ozen:14:8-14:12 args=["Food", "Value"]: type
 error TYP015 type sorts.ozen:15:8-15:13 args=["Food", "Equipment"]: type
@@ -11,5 +12,5 @@ error TYP015 type sorts.ozen:22:26-22:32 args=["Heat", "Equipment"]: type
 error TYP015 type sorts.ozen:23:12-23:18 args=["Equipment", "Food"]: type
 error TYP015 type sorts.ozen:24:12-24:17 args=["Equipment", "Quantity"]: type
 error TYP015 type sorts.ozen:25:12-25:16 args=["Equipment", "Value"]: type
-result error errors=13 warnings=0 infos=0
+result error errors=13 warnings=0 infos=1
 exit 1

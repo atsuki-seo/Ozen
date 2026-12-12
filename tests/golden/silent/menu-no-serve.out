@@ -1,4 +1,6 @@
+info ASM007 provisionalValue menu-no-serve.ozen:6:16-6:26 args=["wash"]: provisional value
 info ASM002 noPlating menu-no-serve.ozen:8:6-8:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment menu-no-serve.ozen:8:6-8:12: unlimited equipment
-result ok errors=0 warnings=0 infos=2
+info SCH009 criticalPath menu-no-serve.ozen:8:6-8:12 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=4
 exit 0

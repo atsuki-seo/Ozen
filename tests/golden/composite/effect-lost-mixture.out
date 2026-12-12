@@ -1,4 +1,6 @@
+info SCH009 criticalPath effect-lost-mixture.ozen:2:8-2:17 args=["180 s"]: critical path
 error TYP027 effectLost effect-lost-mixture.ozen:7:7-7:18 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
+info SCH009 criticalPath effect-lost-mixture.ozen:9:8-9:22 args=["180 s"]: critical path
 error TYP027 effectLost effect-lost-mixture.ozen:15:7-15:12 args=["fry", "Mixture<contains Salt, contains Oil>"]: effect lost
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=2
 exit 1

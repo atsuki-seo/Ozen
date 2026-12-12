@@ -1,5 +1,6 @@
 info ASM002 noPlating kitchen-nested-member.ozen:11:8-11:18 args=["porkGinger"]: no plating
 info ASM004 unlimitedEquipment kitchen-nested-member.ozen:11:8-11:18: unlimited equipment
+info SCH009 criticalPath kitchen-nested-member.ozen:11:8-11:18 args=["0 s"]: critical path
 info ASM009 notEvaluated kitchen-nested-member.ozen:16:3-16:59 args=["kitchen.wok.capacity"]: not evaluated
 info SCH002 kitchenDependent kitchen-nested-member.ozen:16:6-16:26 args=["kitchen.wok.capacity"]: kitchen dependent
 info ASM009 notEvaluated kitchen-nested-member.ozen:17:3-17:58 args=["kitchen.pan.capcity"]: not evaluated
@@ -13,5 +14,5 @@ info ASM009 notEvaluated kitchen-nested-member.ozen:22:3-22:45 args=["kitchen.po
 info SCH002 kitchenDependent kitchen-nested-member.ozen:22:10-22:27 args=["kitchen.pot.count"]: kitchen dependent
 info ASM009 notEvaluated kitchen-nested-member.ozen:23:3-23:46 args=["kitchen.stove.speed"]: not evaluated
 info SCH002 kitchenDependent kitchen-nested-member.ozen:23:26-23:45 args=["kitchen.stove.speed"]: kitchen dependent
-result error errors=1 warnings=0 infos=14
+result error errors=1 warnings=0 infos=15
 exit 1

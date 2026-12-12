@@ -1,13 +1,23 @@
+info SCH009 criticalPath list-as-whole.ozen:14:8-14:17 args=["360 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:21:8-21:20 args=["180 s"]: critical path
 error TYP006 stateRequired list-as-whole.ozen:26:14-26:27 args=["pourBroth", "soup", "onion |> peel"]: state required
 error TYP006 stateRequired list-as-whole.ozen:26:29-26:34 args=["pourBroth", "soup", "water"]: state required
+info SCH009 criticalPath list-as-whole.ozen:28:8-28:21 args=["180 s"]: critical path
 error TYP006 stateRequired list-as-whole.ozen:34:13-34:18 args=["pourBroth", "soup", "mixed"]: state required
+info SCH009 criticalPath list-as-whole.ozen:36:8-36:20 args=["180 s"]: critical path
 error SAF001 undercooked list-as-whole.ozen:42:3-42:40 args=["Egg", "raw"]: undercooked
 error TYP006 stateRequired list-as-whole.ozen:42:27-42:30 args=["withOnion", "x", "egg"]: state required
+info SCH009 criticalPath list-as-whole.ozen:44:8-44:21 args=["180 s"]: critical path
 error SAF001 undercooked list-as-whole.ozen:51:3-51:19 args=["Egg", "raw"]: undercooked
 error TYP006 stateRequired list-as-whole.ozen:51:13-51:18 args=["withOnion", "x", "mixed"]: state required
+info SCH009 criticalPath list-as-whole.ozen:53:8-53:19 args=["60 s"]: critical path
 error TYP006 stateRequired list-as-whole.ozen:58:14-58:20 args=["withOnion", "x", "carrot"]: state required
 error TYP006 stateRequired list-as-whole.ozen:58:22-58:27 args=["withOnion", "x", "water"]: state required
+info SCH009 criticalPath list-as-whole.ozen:60:8-60:20 args=["60 s"]: critical path
 error TYP006 stateRequired list-as-whole.ozen:66:13-66:18 args=["withOnion", "x", "mixed"]: state required
+info SCH009 criticalPath list-as-whole.ozen:68:8-68:17 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:71:8-71:18 args=["60 s"]: critical path
+info SCH009 criticalPath list-as-whole.ozen:75:8-75:18 args=["360 s"]: critical path
 error TYP006 stateRequired list-as-whole.ozen:82:13-82:18 args=["doneOnly", "x", "inner"]: state required
-result error errors=11 warnings=0 infos=0
+result error errors=11 warnings=0 infos=10
 exit 1

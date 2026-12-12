@@ -12,5 +12,6 @@ record broth checks=on
   coverage ingredient 1 referred refs=1
   coverage step 1 uncovered refs=0
 error REC007 uncoveredLine position-other-source-coverage.ozen:8:8-8:13 args=["step", "1"]: uncovered line
-result error errors=1 warnings=0 infos=0
+info SCH009 criticalPath position-other-source-coverage.ozen:8:8-8:13 args=["300 s"]: critical path
+result error errors=1 warnings=0 infos=1
 exit 1

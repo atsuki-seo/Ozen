@@ -1,3 +1,4 @@
+info ASM007 provisionalValue plate-count.ozen:7:5-7:41 args=["plate"]: provisional value
 error KIT003 vesselShortage plate-count.ozen:8:5-8:39 args=["Glass", "3", "2"]: vessel shortage
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

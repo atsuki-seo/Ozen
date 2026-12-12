@@ -1,4 +1,5 @@
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath expect-off.ozen:3:8-3:17 args=["1200 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0
 warning SCH012 durationUnknown expect-off.ozen:7:14-7:82 args=["simmer"]: duration unknown
 result ok errors=0 warnings=1 infos=0

@@ -5,7 +5,9 @@ recipe porkGinger
   %1 = wash(rice) : Rice<prep has washed> 300 g
 info ASM002 noPlating skip-chain.ozen:11:8-11:18 args=["porkGinger"]: no plating
 info ASM004 unlimitedEquipment skip-chain.ozen:11:8-11:18: unlimited equipment
+info SCH009 criticalPath skip-chain.ozen:11:8-11:18 args=["180 s"]: critical path
 info ASM009 notEvaluated skip-chain.ozen:17:3-17:50 args=["kitchen.pan.capacity"]: not evaluated
 info SCH002 kitchenDependent skip-chain.ozen:17:29-17:49 args=["kitchen.pan.capacity"]: kitchen dependent
-result ok errors=0 warnings=0 infos=4
+info ASM007 provisionalValue skip-chain.ozen:19:16-19:26 args=["wash"]: provisional value
+result ok errors=0 warnings=0 infos=6
 exit 0

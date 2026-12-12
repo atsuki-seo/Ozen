@@ -2,5 +2,6 @@ recipe potatoes
   potato : Potato 1 pcs
   %1 = boil(potato, 1200 s) : Potato<doneness: done> 1 pcs
   %2 = parboil(%1, 300 s) : Potato<doneness: done> 1 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath ordered-no-regress.ozen:2:8-2:16 args=["1500 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

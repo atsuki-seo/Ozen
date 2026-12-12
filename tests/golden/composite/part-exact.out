@@ -1,2 +1,6 @@
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath part-exact.ozen:2:8-2:14 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:8:8-8:18 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:14:8-14:16 args=["0 s"]: critical path
+info SCH009 criticalPath part-exact.ozen:21:8-21:18 args=["0 s"]: critical path
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -1,4 +1,6 @@
 info ASM004 unlimitedEquipment missing-plate-item-in-error.ozen:2:6-2:12: unlimited equipment
+info SCH009 criticalPath missing-plate-item-in-error.ozen:2:6-2:12 args=["60 s"]: critical path
+info ASM007 provisionalValue missing-plate-item-in-error.ozen:4:5-4:32 args=["plate"]: provisional value
 error NAM001 undefined missing-plate-item-in-error.ozen:4:23-4:30 args=["nothing"]: undefined
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=3
 exit 1

@@ -3,5 +3,6 @@ recipe friedOnion
   %1 = peel(onion) : Onion<shape: peeled> 1 pcs
   %2 = cut(%1, slice, 3 mm) : Onion<shape: cut(slice, 3 mm)> 1 pcs
   %3 = fry(%2, 300 s, until: browning >= golden) : Onion<doneness: done, browning: golden, shape: cut(slice, 3 mm)> 1 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath fry-golden.ozen:2:8-2:18 args=["600 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

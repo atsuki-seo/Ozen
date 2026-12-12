@@ -1,3 +1,4 @@
+info SCH009 criticalPath annotation-keepwarm-name.ozen:2:8-2:12 args=["360 s"]: critical path
 error NAM001 undefined annotation-keepwarm-name.ozen:8:58-8:69 args=["Nonexistent"]: undefined
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

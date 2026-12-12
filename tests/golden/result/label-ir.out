@@ -7,6 +7,9 @@ ir dinner
   wave 1
   %6 = plate perPerson %4 dish=misoSoup on SoupBowl [hands, Vessel; 18..60 s]
   %7 = plate shared %2 dish=tomatoSalad, %5 on Bowl [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue label-ir.ozen:6:15-6:39 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment label-ir.ozen:14:6-14:12: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info SCH009 criticalPath label-ir.ozen:14:6-14:12 args=["360 s"]: critical path
+info ASM007 provisionalValue label-ir.ozen:20:5-20:43 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
 exit 0

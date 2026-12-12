@@ -1,3 +1,4 @@
 error NAM001 undefined name-default-food.ozen:2:39-2:45 args=["nosuch"]: undefined
-result error errors=1 warnings=0 infos=0
+info SCH009 criticalPath name-default-food.ozen:6:8-6:13 args=["120 s"]: critical path
+result error errors=1 warnings=0 infos=1
 exit 1

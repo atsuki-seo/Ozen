@@ -1,4 +1,5 @@
+info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["180 s"]: critical path
 warning LIN005 unusedValue oil-consumed.ozen:6:7-6:12 args=["first", "Potato<doneness: done, browning: golden>"]: unused value
 error LIN001 doubleUse oil-consumed.ozen:7:36-7:39 args=["oil"]: double use
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=1
 exit 1

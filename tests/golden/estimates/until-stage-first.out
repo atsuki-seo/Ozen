@@ -1,4 +1,5 @@
+info SCH009 criticalPath until-stage-first.ozen:16:8-16:16 args=["600 s"]: critical path
 info ASM010 estimatedDuration until-stage-first.ozen:20:16-20:55 args=["simmer", "600 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

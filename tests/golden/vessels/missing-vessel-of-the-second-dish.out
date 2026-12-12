@@ -1,3 +1,6 @@
+info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:6:16-6:26 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment missing-vessel-of-the-second-dish.ozen:8:6-8:12: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info SCH009 criticalPath missing-vessel-of-the-second-dish.ozen:8:6-8:12 args=["240 s"]: critical path
+info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:12:5-12:38 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
 exit 0

@@ -1,4 +1,5 @@
 info ASM004 unlimitedEquipment allergy-shared.ozen:2:6-2:12: unlimited equipment
+info ASM007 provisionalValue allergy-shared.ozen:5:5-5:38 args=["plate"]: provisional value
 error SAF004 allergen allergy-shared.ozen:5:5-5:38 args=["wheat", "bread"]: allergen
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

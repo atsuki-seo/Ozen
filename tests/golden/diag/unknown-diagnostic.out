@@ -1,4 +1,5 @@
+info SCH009 criticalPath unknown-diagnostic.ozen:1:8-1:13 args=["0 s"]: critical path
 error NAM017 unknownDiagnostic unknown-diagnostic.ozen:1:21-1:32 args=["nosuchThing"]: unknown diagnostic
 warning LIN005 unusedValue unknown-diagnostic.ozen:2:17-2:21 args=["rice", "Rice"]: unused value
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=1
 exit 1

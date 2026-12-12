@@ -4,5 +4,6 @@ error TYP028 effectForm effect-form.ozen:8:25-8:41 args=["a3", "shape != inShell
 error TYP028 effectForm effect-form.ozen:11:24-11:58 args=["a4", "<doneness: done | browning: light>"]: effect form
 error TYP028 effectForm effect-form.ozen:14:25-14:39 args=["a5", "contains Onion"]: effect form
 error TYP028 effectForm effect-form.ozen:17:25-17:34 args=["a6", "Vegetable"]: effect form
-result error errors=6 warnings=0 infos=0
+info SCH009 criticalPath effect-form.ozen:20:8-20:12 args=["120 s"]: critical path
+result error errors=6 warnings=0 infos=1
 exit 1

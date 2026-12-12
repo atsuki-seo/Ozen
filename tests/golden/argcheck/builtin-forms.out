@@ -1,10 +1,14 @@
+info SCH009 criticalPath builtin-forms.ozen:2:8-2:18 args=["0 s"]: critical path
 error TYP015 type builtin-forms.ozen:7:31-7:34 args=["Food", "Quantity"]: type
 error TYP015 type builtin-forms.ozen:8:38-8:44 args=["Quantity", "Food"]: type
+info SCH009 criticalPath builtin-forms.ozen:10:8-10:17 args=["0 s"]: critical path
 error TYP015 type builtin-forms.ozen:11:25-11:28 args=["Food", "Quantity"]: type
+info SCH009 criticalPath builtin-forms.ozen:13:8-13:14 args=["0 s"]: critical path
 error NAM012 arity builtin-forms.ozen:17:15-17:21 args=["ceil"]: arity
 error NAM012 arity builtin-forms.ozen:18:29-18:30 args=["len"]: arity
 error NAM012 arity builtin-forms.ozen:19:15-19:23 args=["min"]: arity
 error NAM013 unknownArgument builtin-forms.ozen:20:21-20:27 args=["ceil", "x"]: unknown argument
 error TYP001 dimension builtin-forms.ozen:21:24-21:29 args=["Time", "Mass"]: dimension
-result error errors=8 warnings=0 infos=0
+info SCH009 criticalPath builtin-forms.ozen:24:8-24:12 args=["0 s"]: critical path
+result error errors=8 warnings=0 infos=4
 exit 1

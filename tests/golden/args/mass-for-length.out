@@ -1,3 +1,4 @@
+info SCH009 criticalPath mass-for-length.ozen:1:8-1:13 args=["300 s"]: critical path
 error TYP001 dimension mass-for-length.ozen:5:45-5:48 args=["Mass", "Length"]: dimension
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -12,9 +12,10 @@ record dressing checks=on
   duration %5 definition
 error REC004 positionMissing origin-mixture.ozen:2:8-2:16 args=["servings"]: position missing
 error REC005 sourceMissing origin-mixture.ozen:2:8-2:16 args=["dressing"]: source missing
+info SCH009 criticalPath origin-mixture.ozen:2:8-2:16 args=["240 s"]: critical path
 error REC004 positionMissing origin-mixture.ozen:4:5-4:20 args=["oil"]: position missing
 error REC004 positionMissing origin-mixture.ozen:5:5-5:19 args=["salt"]: position missing
 error REC004 positionMissing origin-mixture.ozen:7:3-7:31 args=["mix"]: position missing
 error REC004 positionMissing origin-mixture.ozen:8:3-8:26 args=["mix"]: position missing
-result error errors=6 warnings=0 infos=0
+result error errors=6 warnings=0 infos=1
 exit 1

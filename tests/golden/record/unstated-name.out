@@ -1,2 +1,4 @@
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath unstated-name.ozen:1:8-1:17 args=["120 s"]: critical path
+info SCH009 criticalPath unstated-name.ozen:8:8-8:14 args=["120 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

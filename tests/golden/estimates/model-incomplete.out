@@ -5,8 +5,10 @@ warning EST009 incompleteModel model-incomplete.ozen:24:7-24:13 args=["Yam", "si
 warning EST004 estimatesFieldType model-incomplete.ozen:25:17-25:20 args=["heatUp", "Time", "Mass"]: estimates field type
 warning EST005 unknownEstimatesMethod model-incomplete.ozen:28:7-28:12 args=["simmr"]: unknown estimates method
 warning SCH012 durationUnknown model-incomplete.ozen:51:14-51:73 args=["simmer"]: duration unknown
+info SCH009 criticalPath model-incomplete.ozen:53:8-53:18 args=["480 s"]: critical path
 info ASM010 estimatedDuration model-incomplete.ozen:55:14-55:74 args=["simmer", "300 s", "heating"]: estimated duration
+info SCH009 criticalPath model-incomplete.ozen:57:8-57:18 args=["281 s"]: critical path
 info ASM010 estimatedDuration model-incomplete.ozen:59:15-59:72 args=["fry", "101 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=7 infos=2
+result ok errors=0 warnings=7 infos=4
 exit 0

@@ -1,3 +1,5 @@
+info SCH009 criticalPath servings-unknown.ozen:2:8-2:13 args=["3180 s"]: critical path
 error TYP020 servingsUnknown servings-unknown.ozen:3:23-3:39: servings unknown
-result error errors=1 warnings=0 infos=0
+info SCH003 variantChosen servings-unknown.ozen:4:16-4:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=1 warnings=0 infos=2
 exit 1

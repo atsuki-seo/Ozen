@@ -35,8 +35,9 @@ record sweetOmelet checks=off
   coverage step 3 referred refs=1
   coverage step 4 referred refs=1
   coverage note 1 notRecorded refs=0 advice reason="serving suggestion"
+info SCH009 criticalPath origins-off.ozen:7:8-7:19 args=["480 s"]: critical path
 warning TYP003 vagueAmount origins-off.ozen:14:16-14:28 args=["salt"]: vague amount
 info ASM010 estimatedDuration origins-off.ozen:21:15-21:90 args=["fry", "120..240 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=1 infos=2
 exit 0

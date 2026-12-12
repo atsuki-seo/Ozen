@@ -8,5 +8,6 @@ record broth checks=off
   argument %2 time stated
   argument %2 heat stated
   duration %2 stated
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath source-default.ozen:5:8-5:13 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,4 +1,6 @@
+info SCH009 criticalPath no-entry-all.ozen:2:8-2:13 args=["210 s"]: critical path
 warning TYP003 vagueAmount no-entry-all.ozen:5:11-5:23 args=["salt"]: vague amount
+info SCH009 criticalPath no-entry-all.ozen:10:6-10:11 args=["300 s"]: critical path
 error TYP006 stateRequired no-entry-all.ozen:13:20-13:24 args=["peel", "x", "bare"]: state required
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=2
 exit 1

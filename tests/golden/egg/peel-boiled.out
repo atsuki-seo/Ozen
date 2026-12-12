@@ -2,5 +2,6 @@ recipe boiledEgg
   egg : Egg 1 pcs
   %1 = boil(egg, 600 s) : Egg<doneness: done> 1 pcs
   %2 = peel(%1) : Egg<doneness: done, shape: peeled> 1 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath peel-boiled.ozen:2:8-2:17 args=["720 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

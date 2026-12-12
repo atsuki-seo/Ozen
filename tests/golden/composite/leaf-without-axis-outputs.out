@@ -1,12 +1,21 @@
 error NAM001 undefined leaf-without-axis-outputs.ozen:2:29-2:30 args=["x"]: undefined
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:18:8-18:17 args=["180 s"]: critical path
 error TYP015 type leaf-without-axis-outputs.ozen:24:24-24:44 args=["Equipment", "List"]: type
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:25:35-25:44 args=["meatArg", "x", "onion / 2"]: state required
 error TYP015 type leaf-without-axis-outputs.ozen:27:12-27:17 args=["Equipment", "Food"]: type
 error SAF001 undercooked leaf-without-axis-outputs.ozen:29:3-29:14 args=["Pork", "raw"]: undercooked
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:31:8-31:19 args=["540 s"]: critical path
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:41:12-41:18 args=["hasOnion", "x", "stewed"]: state required
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:43:8-43:14 args=["420 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:53:8-53:15 args=["360 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:61:8-61:13 args=["300 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:68:8-68:13 args=["300 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:76:8-76:12 args=["30 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:82:8-82:16 args=["300 s"]: critical path
 error TYP019 outputMismatch leaf-without-axis-outputs.ozen:82:20-82:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:90:6-90:11 args=["330 s"]: critical path
 warning LIN005 unusedValue leaf-without-axis-outputs.ozen:92:7-92:9 args=["s1", "Mixture<contains Onion<doneness: done>, contains Water<doneness: done>>"]: unused value
 warning LIN005 unusedValue leaf-without-axis-outputs.ozen:94:7-94:9 args=["s2", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: unused value
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:94:28-94:34 args=["soup", "base", "second"]: state required
-result error errors=8 warnings=2 infos=0
+result error errors=8 warnings=2 infos=9
 exit 1

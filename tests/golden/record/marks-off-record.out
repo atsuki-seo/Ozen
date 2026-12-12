@@ -16,5 +16,7 @@ record broth checks=off
   argument %7 time stated
   argument %7 heat stated
   duration %7 stated
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath marks-off-record.ozen:3:8-3:13 args=["420 s"]: critical path
+info SCH009 criticalPath marks-off-record.ozen:18:6-18:12 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

@@ -1,3 +1,4 @@
+info SCH009 criticalPath arity-duplicate.ozen:1:8-1:21 args=["300 s"]: critical path
 error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat"]: duplicate argument
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

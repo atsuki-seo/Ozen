@@ -1,2 +1,2 @@
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-off.ozen"],"estimates":{"on":false,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-off.ozen"],"estimates":{"on":false,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":2,"column":8},"end":{"line":2,"column":17}},"args":["180 s"],"related":[],"fixes":[]}]}
 exit 0

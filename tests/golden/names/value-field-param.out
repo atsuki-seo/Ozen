@@ -1,3 +1,4 @@
+info SCH009 criticalPath value-field-param.ozen:1:8-1:13 args=["180 s"]: critical path
 error NAM021 valueField value-field-param.ozen:3:15-3:29 args=["servings", "count"]: value field
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

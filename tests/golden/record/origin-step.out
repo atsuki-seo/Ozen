@@ -27,11 +27,12 @@ record salad checks=on
   duration %11 definition
 error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: position missing
 error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: source missing
+info SCH009 criticalPath origin-step.ozen:8:8-8:13 args=["540 s"]: critical path
 error REC004 positionMissing origin-step.ozen:10:5-10:19 args=["lettuce"]: position missing
 error REC004 positionMissing origin-step.ozen:11:5-11:18 args=["tomato"]: position missing
 error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: position missing
 error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: position missing
 warning LIN005 unusedValue origin-step.ozen:14:7-14:12 args=["mixed", "Mixture<contains Lettuce<shape: cut(biteSize)>, contains Tomato<shape: cut(slice, 5 mm)>>"]: unused value
 error REC004 positionMissing origin-step.ozen:15:3-15:68 args=["peel"]: position missing
-result error errors=7 warnings=1 infos=0
+result error errors=7 warnings=1 infos=1
 exit 1

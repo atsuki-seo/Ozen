@@ -1,3 +1,4 @@
+info SCH009 criticalPath untaken-dimension.ozen:2:8-2:13 args=["180 s"]: critical path
 error TYP001 dimension untaken-dimension.ozen:7:27-7:30 args=["Mass", "Time"]: dimension
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

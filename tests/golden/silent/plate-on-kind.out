@@ -1,3 +1,5 @@
+info SCH009 criticalPath plate-on-kind.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath plate-on-kind.ozen:8:6-8:11 args=["180 s"]: critical path
 error TYP029 declarationKind plate-on-kind.ozen:11:24-11:29 args=["Onion", "vessel, a property made with vesselOrder", "ingredient"]: declaration kind
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

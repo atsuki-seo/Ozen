@@ -1,3 +1,4 @@
+info SCH009 criticalPath amount-expression.ozen:1:8-1:17 args=["120 s"]: critical path
 error TYP021 nonPositiveAmount amount-expression.ozen:3:11-3:24 args=["salt", "100 g - 100 g"]: non positive amount
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

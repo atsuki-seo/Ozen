@@ -1,4 +1,5 @@
 info ASM002 noPlating no-vessel-until-done.ozen:2:8-2:15 args=["stirFry"]: no plating
 info ASM004 unlimitedEquipment no-vessel-until-done.ozen:2:8-2:15: unlimited equipment
-result ok errors=0 warnings=0 infos=2
+info SCH009 criticalPath no-vessel-until-done.ozen:2:8-2:15 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=3
 exit 0

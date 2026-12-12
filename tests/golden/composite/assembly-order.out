@@ -7,5 +7,6 @@ recipe stacked
   %2 = mix(%1) : Mixture<contains Onion, contains Carrot> 150 g
   %3 = assemble(tomato, %2) : Assembly<contains Tomato, contains Onion, contains Carrot> 250 g
   %4 = assemble(rice, %3) : Assembly<contains CookedRice, contains Tomato, contains Onion, contains Carrot> 450 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath assembly-order.ozen:2:8-2:15 args=["480 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

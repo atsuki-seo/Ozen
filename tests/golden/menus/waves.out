@@ -11,5 +11,9 @@ menu dinner
     plate perPerson on FlatPlate { %1 }
   serve sweets after main + 2400 s
     plate perPerson on Glass { %2 }
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath waves.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath waves.ozen:6:8-6:15 args=["180 s"]: critical path
+info SCH009 criticalPath waves.ozen:10:6-10:12 args=["240 s"]: critical path
+info SCH008 longWait waves.ozen:17:32-17:44 args=["dessertPlate", "2520 s"]: long wait
+result ok errors=0 warnings=0 infos=4
 exit 0

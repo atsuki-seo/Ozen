@@ -1,3 +1,4 @@
+info SCH009 criticalPath amount-any.ozen:1:8-1:17 args=["120 s"]: critical path
 warning TYP003 vagueAmount amount-any.ozen:3:11-3:23 args=["salt"]: vague amount
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=1 infos=1
 exit 0

@@ -4,5 +4,6 @@ recipe scrambledEgg
   %2 = beat(%1) : Egg<shape: beaten> 1 pcs
   %3 = mix(%2) : Egg<shape: beaten> 1 pcs
   %4 = fry(%3, 120 s) : Egg<doneness: done, shape: beaten> 1 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath beat-mix.ozen:2:8-2:20 args=["330 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

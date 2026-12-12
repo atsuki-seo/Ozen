@@ -1,4 +1,7 @@
 error TYP006 stateRequired make-entry-only.ozen:3:19-3:24 args=["peel", "x", "onion"] via make-entry-only.ozen:10:14-10:43: state required
 info ASM004 unlimitedEquipment make-entry-only.ozen:7:6-7:12: unlimited equipment
-result error errors=1 warnings=0 infos=1
+info SCH009 criticalPath make-entry-only.ozen:7:6-7:12 args=["1500 s"]: critical path
+info ASM007 provisionalValue make-entry-only.ozen:9:16-9:27 args=["peel"]: provisional value
+info ASM007 provisionalValue make-entry-only.ozen:12:5-12:41 args=["plate"]: provisional value
+result error errors=1 warnings=0 infos=4
 exit 1

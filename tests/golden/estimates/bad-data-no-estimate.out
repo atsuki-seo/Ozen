@@ -4,6 +4,7 @@ warning EST005 unknownEstimatesMethod bad-data-no-estimate.ozen:32:7-32:12 args=
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:57:14-57:73 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:61:14-61:72 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:65:14-65:74 args=["simmer"]: duration unknown
+info SCH009 criticalPath bad-data-no-estimate.ozen:67:8-67:16 args=["540 s"]: critical path
 info ASM010 estimatedDuration bad-data-no-estimate.ozen:69:14-69:76 args=["simmer", "180..360 s", "heating"]: estimated duration
 warning EST006 duplicateEstimates bad-data-no-estimate.ozen:83:1-87:2 args=["Celeriac"]: duplicate estimates
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:90:14-90:77 args=["simmer"]: duration unknown
@@ -12,5 +13,5 @@ warning EST009 incompleteModel bad-data-no-estimate.ozen:108:7-108:13 args=["Tur
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:118:14-118:76 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:122:14-122:75 args=["simmer"]: duration unknown
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=12 infos=1
+result ok errors=0 warnings=12 infos=2
 exit 0

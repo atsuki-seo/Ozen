@@ -1,4 +1,6 @@
+info SCH009 criticalPath order-medium.ozen:2:8-2:18 args=["1200 s"]: critical path
 warning EST001 unevenAddition order-medium.ozen:10:14-10:47 args=["Onion", "Carrot"]: uneven addition
+info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=1 infos=2
 exit 0

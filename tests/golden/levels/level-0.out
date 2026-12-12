@@ -1,4 +1,6 @@
 info ASM004 unlimitedEquipment level-0.ozen:2:8-2:13: unlimited equipment
 info ASM005 defaultServings level-0.ozen:2:8-2:13 args=["4"]: default servings
-result ok errors=0 warnings=0 infos=2
+info SCH009 criticalPath level-0.ozen:2:8-2:13 args=["360 s"]: critical path
+info ASM007 provisionalValue level-0.ozen:2:35-2:53 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
 exit 0

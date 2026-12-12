@@ -2,5 +2,6 @@ info ASM009 notEvaluated made-skip.ozen:28:3-28:37 args=["kitchen.stove.burners"
 info SCH002 kitchenDependent made-skip.ozen:28:16-28:37 args=["kitchen.stove.burners"] via made-skip.ozen:64:16-64:40: kitchen dependent
 info ASM002 noPlating made-skip.ozen:62:6-62:12 args=["broken"]: no plating
 info ASM004 unlimitedEquipment made-skip.ozen:62:6-62:12: unlimited equipment
-result ok errors=0 warnings=0 infos=4
+info SCH009 criticalPath made-skip.ozen:62:6-62:12 args=["0 s"]: critical path
+result ok errors=0 warnings=0 infos=5
 exit 0

@@ -1,5 +1,6 @@
 recipe waterBowl
   water : Water 200 ml
   %1 = mix(water) : Water 200 ml
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath water-mix.ozen:2:8-2:17 args=["120 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

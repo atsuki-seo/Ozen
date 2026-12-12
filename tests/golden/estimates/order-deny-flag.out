@@ -1,4 +1,5 @@
+info SCH009 criticalPath order-deny-flag.ozen:2:8-2:14 args=["1080 s"]: critical path
 error EST001 unevenAddition order-deny-flag.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: uneven addition
 estimates version=0.1.0 sources=unsourced
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

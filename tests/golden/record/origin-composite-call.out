@@ -16,5 +16,6 @@ record crispPotato checks=off
   duration %5 definition
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath origin-composite-call.ozen:8:8-8:19 args=["540 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

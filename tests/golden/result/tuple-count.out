@@ -1,3 +1,4 @@
+info SCH009 criticalPath tuple-count.ozen:6:8-6:13 args=["120 s"]: critical path
 error TYP019 outputMismatch tuple-count.ozen:6:17-6:48 args=["three", "(Buri<back>, Buri<belly>)"]: output mismatch
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

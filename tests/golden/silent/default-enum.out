@@ -1,3 +1,4 @@
 error TYP013 axisValue default-enum.ozen:2:75-2:82 args=["Heat", "charred"]: axis value
-result error errors=1 warnings=0 infos=0
+info SCH009 criticalPath default-enum.ozen:6:8-6:15 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=1
 exit 1

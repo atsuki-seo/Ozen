@@ -1,4 +1,5 @@
 info ASM004 unlimitedEquipment diner-allergies-not-list.ozen:2:6-2:12: unlimited equipment
+info ASM007 provisionalValue diner-allergies-not-list.ozen:5:5-5:38 args=["plate"]: provisional value
 error TYP015 type diner-allergies-not-list.ozen:9:31-9:35 args=["List", "Value"]: type
-result error errors=1 warnings=0 infos=1
+result error errors=1 warnings=0 infos=2
 exit 1

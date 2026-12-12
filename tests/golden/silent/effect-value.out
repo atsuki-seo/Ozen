@@ -1,5 +1,6 @@
 error TYP013 axisValue effect-value.ozen:2:50-2:56 args=["shape", "grated"]: axis value
 error TYP013 axisValue effect-value.ozen:5:37-5:45 args=["prep", "scrubbed"]: axis value
 error TYP013 axisValue effect-value.ozen:8:35-8:41 args=["shape", "shaved"]: axis value
-result error errors=3 warnings=0 infos=0
+info SCH009 criticalPath effect-value.ozen:11:8-11:12 args=["300 s"]: critical path
+result error errors=3 warnings=0 infos=1
 exit 1

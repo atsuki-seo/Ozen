@@ -1,3 +1,5 @@
+info SCH009 criticalPath name-plate-vessel.ozen:2:8-2:13 args=["120 s"]: critical path
+info SCH009 criticalPath name-plate-vessel.ozen:8:6-8:11 args=["180 s"]: critical path
 error NAM001 undefined name-plate-vessel.ozen:11:21-11:28 args=["Charger"]: undefined
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=2
 exit 1

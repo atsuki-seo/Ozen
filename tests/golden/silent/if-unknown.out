@@ -1,3 +1,4 @@
+info SCH009 criticalPath if-unknown.ozen:2:8-2:13 args=["0 s"]: critical path
 error TYP020 servingsUnknown if-unknown.ozen:6:6-6:18: servings unknown
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

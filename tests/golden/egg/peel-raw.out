@@ -1,4 +1,5 @@
+info SCH009 criticalPath peel-raw.ozen:1:8-1:15 args=["120 s"]: critical path
 error SAF001 undercooked peel-raw.ozen:3:16-3:27 args=["Egg", "raw"]: undercooked
 error TYP006 stateRequired peel-raw.ozen:3:16-3:19 args=["peel", "x", "egg"]: state required
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

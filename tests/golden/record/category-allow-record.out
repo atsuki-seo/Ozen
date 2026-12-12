@@ -16,5 +16,6 @@ record stirFry checks=on
   argument %6 time stated
   argument %6 heat definition
   duration %6 stated
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath category-allow-record.ozen:2:8-2:15 args=["480 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

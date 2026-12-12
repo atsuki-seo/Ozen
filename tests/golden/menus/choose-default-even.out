@@ -6,8 +6,11 @@ menu dinner
   %1 = make steamedRice() : CookedRice 300 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
+info ASM007 provisionalValue choose-default-even.ozen:5:16-5:32 args=["cookRice"]: provisional value
+info SCH003 variantChosen choose-default-even.ozen:5:16-5:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info ASM002 noPlating choose-default-even.ozen:7:6-7:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment choose-default-even.ozen:7:6-7:12: unlimited equipment
+info SCH009 criticalPath choose-default-even.ozen:7:6-7:12 args=["3000 s"]: critical path
 info ASM001 evenChoice choose-default-even.ozen:8:16-8:74 args=["perPerson", "4"]: even choice
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=6
 exit 0

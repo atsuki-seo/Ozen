@@ -21,5 +21,9 @@ recipe prepped
   %1 = combine([rice, cabbage, salt]) : Mixture<contains Rice, contains Cabbage, contains Salt> 402 g
   %2 = wash(%1) : Mixture<contains Rice<prep has washed>, contains Cabbage<prep has washed>, contains Salt> 402 g
   %3 = soak(%2, 1200 s) : Mixture<contains Rice<prep has washed, prep has soaked(1200 s)>, contains Cabbage<prep has washed, prep has soaked(1200 s)>, contains Salt> 402 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath effect-each-axis.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath effect-each-axis.ozen:10:8-10:14 args=["180 s"]: critical path
+info SCH009 criticalPath effect-each-axis.ozen:17:8-17:16 args=["90 s"]: critical path
+info SCH009 criticalPath effect-each-axis.ozen:24:8-24:15 args=["1380 s"]: critical path
+result ok errors=0 warnings=0 infos=4
 exit 0

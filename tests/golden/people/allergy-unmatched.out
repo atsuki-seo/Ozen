@@ -1,4 +1,5 @@
 info ASM004 unlimitedEquipment allergy-unmatched.ozen:8:6-8:11: unlimited equipment
 error TYP031 pickUnmatched allergy-unmatched.ozen:9:16-9:72 args=["2", "Naan", "plainRice"]: pick unmatched
-result error errors=1 warnings=0 infos=1
+info ASM007 provisionalValue allergy-unmatched.ozen:11:5-11:44 args=["plate"]: provisional value
+result error errors=1 warnings=0 infos=2
 exit 1

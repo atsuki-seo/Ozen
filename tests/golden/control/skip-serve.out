@@ -8,6 +8,8 @@ menu dinner
   %2 = make salad() : Lettuce<prep has washed> 100 g
 info ASM009 notEvaluated skip-serve.ozen:9:3-9:51 args=["kitchen.stove.burners"] via skip-serve.ozen:18:18-18:27: not evaluated
 info SCH002 kitchenDependent skip-serve.ozen:9:29-9:50 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM007 provisionalValue skip-serve.ozen:15:16-15:29 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment skip-serve.ozen:17:6-17:12: unlimited equipment
-result ok errors=0 warnings=0 infos=3
+info SCH009 criticalPath skip-serve.ozen:17:6-17:12 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=5
 exit 0

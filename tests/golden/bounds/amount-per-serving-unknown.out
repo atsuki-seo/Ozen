@@ -1,4 +1,5 @@
+info SCH009 criticalPath amount-per-serving-unknown.ozen:1:8-1:17 args=["120 s"]: critical path
 error TYP020 servingsUnknown amount-per-serving-unknown.ozen:3:11-3:26: servings unknown
 error TYP021 nonPositiveAmount amount-per-serving-unknown.ozen:3:11-3:26 args=["salt", "0 g per serving"]: non positive amount
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

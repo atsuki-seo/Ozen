@@ -1,3 +1,5 @@
+info SCH009 criticalPath shared-leftover.ozen:5:8-5:12 args=["1800 s"]: critical path
+info SCH009 criticalPath shared-leftover.ozen:11:6-11:12 args=["1860 s"]: critical path
 info LIN003 leftoverPart shared-leftover.ozen:13:16-13:24 args=["leftover", "100 g"]: leftover part
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=3
 exit 0

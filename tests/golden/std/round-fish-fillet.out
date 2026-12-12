@@ -7,5 +7,6 @@ recipe buriSashimi
   %5 = store(%1.4)
   %6 = store(%1.5)
   %7 = store(%1.6)
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath round-fish-fillet.ozen:2:8-2:19 args=["1980 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

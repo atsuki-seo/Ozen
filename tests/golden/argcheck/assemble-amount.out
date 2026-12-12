@@ -1,4 +1,6 @@
+info SCH009 criticalPath assemble-amount.ozen:2:8-2:15 args=["180 s"]: critical path
+info SCH009 criticalPath assemble-amount.ozen:8:8-8:20 args=["180 s"]: critical path
 error TYP001 dimension assemble-amount.ozen:12:37-12:42 args=["Time", "Mass"]: dimension
 error TYP001 dimension assemble-amount.ozen:12:53-12:59 args=["Temperature", "Mass"]: dimension
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=2
 exit 1

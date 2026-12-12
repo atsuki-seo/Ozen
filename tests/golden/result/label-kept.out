@@ -24,9 +24,21 @@ ir dinner
   %22 = plate perPerson %11 on Bowl [hands, Vessel; 18..60 s]
   %23 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
   %24 = plate perPerson %19 on RiceBowl [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
+info ASM007 provisionalValue label-kept.ozen:22:16-22:38 args=["toss"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
 info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
-result ok errors=0 warnings=0 infos=2
+info ASM007 provisionalValue label-kept.ozen:26:16-26:41 args=["cookRice"]: provisional value
+info SCH003 variantChosen label-kept.ozen:26:16-26:41 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
+info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
+info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
+info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
+info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
+result ok errors=0 warnings=0 infos=14
 exit 0
 recipe tomatoSalad
   requires CuttingSurface, Knife, WorkSurface
@@ -37,7 +49,19 @@ recipe soakedRice
 menu dinner
   requires MixingBowl, Washing
   variants cookRice: cooker | pot | microwave
+info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
+info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
+info ASM007 provisionalValue label-kept.ozen:22:16-22:38 args=["toss"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
 info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
-result ok errors=0 warnings=0 infos=2
+info ASM007 provisionalValue label-kept.ozen:26:16-26:41 args=["cookRice"]: provisional value
+info SCH003 variantChosen label-kept.ozen:26:16-26:41 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
+info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
+info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
+info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
+info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
+result ok errors=0 warnings=0 infos=14
 exit 0

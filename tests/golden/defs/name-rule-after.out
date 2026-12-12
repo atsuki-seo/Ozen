@@ -1,3 +1,4 @@
 error NAM001 undefined name-rule-after.ozen:2:23-2:28 args=["Sooty"]: undefined
-result error errors=1 warnings=0 infos=0
+info SCH009 criticalPath name-rule-after.ozen:3:8-3:13 args=["120 s"]: critical path
+result error errors=1 warnings=0 infos=1
 exit 1

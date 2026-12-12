@@ -1,3 +1,4 @@
+info SCH009 criticalPath shortage.ozen:1:8-1:13 args=["0 s"]: critical path
 error LIN002 insufficient shortage.ozen:3:25-3:43 args=["rice", "400 g", "300 g"]: insufficient
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

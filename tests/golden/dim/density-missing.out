@@ -1,3 +1,4 @@
+info SCH009 criticalPath density-missing.ozen:2:8-2:22 args=["120 s"]: critical path
 error TYP002 densityMissing density-missing.ozen:7:21-7:35 args=["Syrup"]: density missing
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

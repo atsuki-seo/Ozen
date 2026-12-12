@@ -1,3 +1,4 @@
+info SCH009 criticalPath cut-coarser.ozen:1:8-1:15 args=["360 s"]: critical path
 error TYP007 cutCoarser cut-coarser.ozen:4:17-4:45 args=["dice", "roughChop"]: cut coarser
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

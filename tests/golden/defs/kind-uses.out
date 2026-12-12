@@ -2,5 +2,6 @@ error TYP029 declarationKind kind-uses.ozen:3:42-3:47 args=["Onion", "trait, kin
 error TYP029 declarationKind kind-uses.ozen:3:49-3:57 args=["doneness", "trait, kind, hands", "axis"]: declaration kind
 error TYP029 declarationKind kind-uses.ozen:3:59-3:63 args=["Mass", "trait, kind, hands", "dimension"]: declaration kind
 error TYP029 declarationKind kind-uses.ozen:3:65-3:71 args=["starch", "trait, kind, hands", "dirt"]: declaration kind
-result error errors=4 warnings=0 infos=0
+info SCH009 criticalPath kind-uses.ozen:6:8-6:13 args=["120 s"]: critical path
+result error errors=4 warnings=0 infos=1
 exit 1

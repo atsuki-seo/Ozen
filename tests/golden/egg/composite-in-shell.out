@@ -1,4 +1,5 @@
 error TYP006 stateRequired composite-in-shell.ozen:3:21-3:22 args=["mix", "x", "x"]: state required
+info SCH009 criticalPath composite-in-shell.ozen:6:8-6:18 args=["120 s"]: critical path
 error SAF001 undercooked composite-in-shell.ozen:8:17-8:28 args=["Egg", "raw"]: undercooked
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

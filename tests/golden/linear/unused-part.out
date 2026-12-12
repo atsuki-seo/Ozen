@@ -1,3 +1,4 @@
+info SCH009 criticalPath unused-part.ozen:1:8-1:13 args=["1980 s"]: critical path
 info LIN003 leftoverPart unused-part.ozen:3:17-3:22 args=["spare", "150 g"]: leftover part
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

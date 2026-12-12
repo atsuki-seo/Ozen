@@ -1,4 +1,6 @@
+info SCH009 criticalPath served-raw.ozen:4:8-4:18 args=["30 s"]: critical path
 error SAF001 undercooked served-raw.ozen:6:17-6:29 args=["Egg", "raw"]: undercooked
+info SCH009 criticalPath served-raw.ozen:8:8-8:17 args=["90 s"]: critical path
 error SAF001 undercooked served-raw.ozen:10:16-10:36 args=["Egg", "surface"]: undercooked
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=2
 exit 1

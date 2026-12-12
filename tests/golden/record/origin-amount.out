@@ -24,6 +24,7 @@ record broth checks=off
   argument %11 time stated
   argument %11 heat stated
   duration %11 stated
+info SCH009 criticalPath origin-amount.ozen:2:8-2:13 args=["420 s"]: critical path
 warning TYP003 vagueAmount origin-amount.ozen:6:20-6:32 args=["pepper"]: vague amount
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=1 infos=1
 exit 0

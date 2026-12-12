@@ -1,2 +1,4 @@
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath unused-in-make-only.ozen:1:8-1:18 args=["2100 s"]: critical path
+info SCH009 criticalPath unused-in-make-only.ozen:14:6-14:12 args=["2340 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

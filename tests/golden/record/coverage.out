@@ -25,5 +25,6 @@ record broth checks=on
   coverage note 2 notRecorded refs=0 advice reason="serving suggestion"
 error REC007 uncoveredLine coverage.ozen:5:8-5:13 args=["note", "1"]: uncovered line
 error REC007 uncoveredLine coverage.ozen:5:8-5:13 args=["step", "2"]: uncovered line
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath coverage.ozen:5:8-5:13 args=["480 s"]: critical path
+result error errors=2 warnings=0 infos=1
 exit 1

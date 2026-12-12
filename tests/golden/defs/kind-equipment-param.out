@@ -1,4 +1,5 @@
 error TYP029 declarationKind kind-equipment-param.ozen:6:18-6:22 args=["Bowl", "dimension, enum, ingredient, alias, trait, kind", "vessel"]: declaration kind
 error TYP029 declarationKind kind-equipment-param.ozen:6:27-6:38 args=["afterSoiled", "dimension, enum, ingredient, alias, trait, kind", "rule"]: declaration kind
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath kind-equipment-param.ozen:10:8-10:13 args=["120 s"]: critical path
+result error errors=2 warnings=0 infos=1
 exit 1

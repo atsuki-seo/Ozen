@@ -3,5 +3,6 @@ recipe gohan
   %1 = split(rice, 200 g) : (Rice 200 g, Rice 100 g)
   %2 = store(%1.2)
   %3 = wash(%1.1) : Rice<prep has washed> 200 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath store-discard-silent.ozen:2:8-2:13 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

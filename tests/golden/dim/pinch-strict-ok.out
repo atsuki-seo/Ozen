@@ -1,3 +1,4 @@
+info SCH009 criticalPath pinch-strict-ok.ozen:2:8-2:15 args=["0 s"]: critical path
 warning LIN005 unusedValue pinch-strict-ok.ozen:4:5-4:9 args=["salt", "Salt"]: unused value
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=1 infos=1
 exit 0

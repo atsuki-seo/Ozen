@@ -1,3 +1,4 @@
+info SCH009 criticalPath amount-negative.ozen:1:8-1:12 args=["60 s"]: critical path
 error TYP021 nonPositiveAmount amount-negative.ozen:3:12-3:19 args=["water", "-100 ml"]: non positive amount
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

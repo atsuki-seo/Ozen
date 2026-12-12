@@ -1,5 +1,6 @@
 recipe gohan
   rice : Rice 300 g
   %1 = soak(rice) : Rice<prep has soaked(1800 s)> 300 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath if-else.ozen:2:8-2:13 args=["1800 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,4 +1,5 @@
 error TYP001 dimension default-unchecked.ozen:1:40-1:44 args=["Volume", "Time"]: dimension
 error TYP001 dimension default-unchecked.ozen:4:41-4:45 args=["Volume", "Time"]: dimension
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath default-unchecked.ozen:9:8-9:17 args=["9 s"]: critical path
+result error errors=2 warnings=0 infos=1
 exit 1

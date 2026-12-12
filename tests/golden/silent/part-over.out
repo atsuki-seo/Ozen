@@ -1,5 +1,8 @@
+info SCH009 criticalPath part-over.ozen:2:8-2:18 args=["0 s"]: critical path
 error LIN002 insufficient part-over.ozen:6:32-6:40 args=["rice", "300 g", "200 g"]: insufficient
+info SCH009 criticalPath part-over.ozen:8:8-8:21 args=["60 s"]: critical path
 error LIN002 insufficient part-over.ozen:13:22-13:40 args=["rice", "700 g", "600 g"]: insufficient
+info SCH009 criticalPath part-over.ozen:15:8-15:21 args=["180 s"]: critical path
 error LIN002 insufficient part-over.ozen:20:8-20:12 args=["rice", "1200 g", "600 g"]: insufficient
-result error errors=3 warnings=0 infos=0
+result error errors=3 warnings=0 infos=3
 exit 1

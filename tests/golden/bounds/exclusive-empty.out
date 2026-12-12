@@ -1,3 +1,4 @@
+info SCH009 criticalPath exclusive-empty.ozen:4:8-4:17 args=["0 s"]: critical path
 error TYP012 rangeViolation exclusive-empty.ozen:8:29-8:30 args=["layers", "1", "1<..1"]: range violation
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

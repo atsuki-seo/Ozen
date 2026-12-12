@@ -2,5 +2,6 @@ recipe carrotSticks
   carrot : Carrot 1 pcs
   %1 = wash(carrot) : Carrot<prep has washed> 1 pcs
   %2 = cut(%1, style: slice) : Carrot<shape: cut(slice, 3 mm), prep has washed> 1 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath unwritten-axis-inherit.ozen:2:8-2:20 args=["360 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

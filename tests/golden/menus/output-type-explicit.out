@@ -5,5 +5,7 @@ recipe dressedSalad
   %2 = toss(%1) : Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible
 menu dinner
   %1 = make dressedSalad() : Mixture<contains Lettuce, contains Dressing> 230..234 g with RawEdible
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath output-type-explicit.ozen:2:8-2:20 args=["60 s"]: critical path
+info SCH009 criticalPath output-type-explicit.ozen:9:6-9:12 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 exit 0

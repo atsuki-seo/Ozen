@@ -1,4 +1,5 @@
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":0},"diagnostics":[]}
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":8},"end":{"line":3,"column":17}},"args":["180 s"],"related":[],"fixes":[]}]}
 exit 0
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath json-unused.ozen:3:8-3:17 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

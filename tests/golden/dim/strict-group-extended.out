@@ -1,3 +1,4 @@
+info SCH009 criticalPath strict-group-extended.ozen:3:8-3:13 args=["180 s"]: critical path
 error LIN003 leftoverPart strict-group-extended.ozen:5:17-5:21 args=["rest", "200 g"]: leftover part
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

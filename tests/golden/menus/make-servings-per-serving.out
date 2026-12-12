@@ -5,5 +5,8 @@ recipe gohan
   %3 = cookRice(%2) : CookedRice 300 g
 menu dinner
   %1 = make gohan(servings: 2) : CookedRice 150 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath make-servings-per-serving.ozen:2:8-2:13 args=["3180 s"]: critical path
+info SCH003 variantChosen make-servings-per-serving.ozen:4:16-4:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath make-servings-per-serving.ozen:6:6-6:12 args=["3180 s"]: critical path
+result ok errors=0 warnings=0 infos=3
 exit 0

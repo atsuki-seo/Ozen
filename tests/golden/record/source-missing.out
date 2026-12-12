@@ -1,4 +1,6 @@
 error REC005 sourceMissing source-missing.ozen:5:8-5:16 args=["noSource"]: source missing
+info SCH009 criticalPath source-missing.ozen:5:8-5:16 args=["300 s"]: critical path
 error REC005 sourceMissing source-missing.ozen:9:8-9:15 args=["noLines"]: source missing
-result error errors=2 warnings=0 infos=0
+info SCH009 criticalPath source-missing.ozen:9:8-9:15 args=["300 s"]: critical path
+result error errors=2 warnings=0 infos=2
 exit 1

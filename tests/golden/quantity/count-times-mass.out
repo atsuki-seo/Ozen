@@ -3,5 +3,7 @@ recipe gohan
   %1 = wash(rice) : Rice<prep has washed> 600 g
   %2 = soak(%1) : Rice<prep has washed, prep has soaked(1800 s)> 600 g
   %3 = cookRice(%2) : CookedRice 600 g
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath count-times-mass.ozen:2:8-2:13 args=["3180 s"]: critical path
+info SCH003 variantChosen count-times-mass.ozen:8:16-8:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result ok errors=0 warnings=0 infos=2
 exit 0

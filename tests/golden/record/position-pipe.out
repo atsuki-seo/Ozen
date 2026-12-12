@@ -12,5 +12,6 @@ record crackedEgg checks=off
   duration %3 stated
   coverage ingredient 1 referred refs=1
   coverage step 1 referred refs=1
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath position-pipe.ozen:2:8-2:18 args=["150 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

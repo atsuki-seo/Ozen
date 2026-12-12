@@ -8,5 +8,6 @@ error NAM001 undefined name-param-requirement.ozen:22:30-22:50 args=["Onin"]: un
 error TYP013 axisValue name-param-requirement.ozen:22:86-22:89 args=["doneness", "dne"]: axis value
 error TYP013 axisValue name-param-requirement.ozen:26:34-26:37 args=["doneness", "dun"]: axis value
 error TYP013 axisValue name-param-requirement.ozen:30:29-30:34 args=["prep", "washd"]: axis value
-result error errors=10 warnings=0 infos=0
+info SCH009 criticalPath name-param-requirement.ozen:38:8-38:13 args=["120 s"]: critical path
+result error errors=10 warnings=0 infos=1
 exit 1

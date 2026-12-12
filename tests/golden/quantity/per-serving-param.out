@@ -3,5 +3,6 @@ recipe tamagoyaki
   %1 = crack(egg) : Egg<shape: cracked> 6 pcs
   %2 = mix(%1) : Egg<shape: cracked> 6 pcs
   %3 = fry(%2, 240 s) : Egg<doneness: done, shape: cracked> 6 pcs
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath per-serving-param.ozen:2:8-2:18 args=["390 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

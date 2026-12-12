@@ -1,4 +1,5 @@
+info SCH009 criticalPath if-definition.ozen:2:8-2:13 args=["0 s"]: critical path
 warning LIN005 unusedValue if-definition.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
 error TYP015 type if-definition.ozen:6:6-6:10 args=["Bool", "Definition"]: type
-result error errors=1 warnings=1 infos=0
+result error errors=1 warnings=1 infos=1
 exit 1

@@ -1,12 +1,18 @@
+info SCH009 criticalPath make-no-result.ozen:7:8-7:13 args=["0 s"]: critical path
 warning LIN005 unusedValue make-no-result.ozen:9:5-9:8 args=["egg", "Egg"]: unused value
+info SCH009 criticalPath make-no-result.ozen:15:8-15:13 args=["180 s"]: critical path
 error TYP015 type make-no-result.ozen:20:28-20:34 args=["Quantity", "Nothing"]: type
+info SCH009 criticalPath make-no-result.ozen:22:8-22:12 args=["180 s"]: critical path
 warning LIN005 unusedValue make-no-result.ozen:24:5-24:9 args=["rice", "Rice"]: unused value
 error NAM001 undefined make-no-result.ozen:26:28-26:32 args=["nope"]: undefined
+info SCH009 criticalPath make-no-result.ozen:28:8-28:12 args=["180 s"]: critical path
 warning LIN005 unusedValue make-no-result.ozen:30:5-30:9 args=["rice", "Rice"]: unused value
 error TYP015 type make-no-result.ozen:33:21-33:27 args=["Food", "Nothing"]: type
+info SCH009 criticalPath make-no-result.ozen:35:8-35:12 args=["180 s"]: critical path
 warning LIN005 unusedValue make-no-result.ozen:37:5-37:9 args=["rice", "Rice"]: unused value
 error TYP015 type make-no-result.ozen:39:16-39:20 args=["Value", "Definition"]: type
+info SCH009 criticalPath make-no-result.ozen:42:8-42:16 args=["180 s"]: critical path
 warning LIN005 unusedValue make-no-result.ozen:44:5-44:9 args=["rice", "Rice"]: unused value
 error TYP024 unstatedPlace make-no-result.ozen:46:16-46:26: unstated place
-result error errors=5 warnings=5 infos=0
+result error errors=5 warnings=5 infos=6
 exit 1

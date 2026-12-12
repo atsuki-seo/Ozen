@@ -1,4 +1,5 @@
+info SCH009 criticalPath composite.ozen:11:8-11:18 args=["95 s"]: critical path
 error TYP001 dimension composite.ozen:15:36-15:40 args=["Volume", "Time"]: dimension
 error TYP001 dimension composite.ozen:16:30-16:33 args=["Mass", "Time"]: dimension
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

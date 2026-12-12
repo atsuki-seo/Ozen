@@ -1,4 +1,5 @@
+info SCH009 criticalPath assemble-raw.ozen:2:6-2:12 args=["240 s"]: critical path
 error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Chicken", "raw"]: undercooked
 error SAF001 undercooked assemble-raw.ozen:4:36-4:82 args=["Pork", "raw"]: undercooked
-result error errors=2 warnings=0 infos=0
+result error errors=2 warnings=0 infos=1
 exit 1

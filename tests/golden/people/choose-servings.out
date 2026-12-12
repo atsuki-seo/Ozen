@@ -5,6 +5,9 @@ ir lunch
   %4 = op cut %3 style=dice size=3 mm : Tofu -> Tofu<shape: cut(dice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   wave 1
   %5 = plate perPerson choice { %2 dish=plainRice: 3, %4 dish=dicedTofu: 1 } on Donburi [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue choose-servings.ozen:6:16-6:26 args=["wash"]: provisional value
+info ASM007 provisionalValue choose-servings.ozen:12:15-12:37 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment choose-servings.ozen:14:6-14:11: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info ASM007 provisionalValue choose-servings.ozen:17:5-17:42 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
 exit 0

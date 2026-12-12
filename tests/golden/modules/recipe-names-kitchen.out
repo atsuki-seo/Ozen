@@ -1,3 +1,4 @@
+info SCH009 criticalPath recipe-names-kitchen.ozen:2:8-2:13 args=["0 s"]: critical path
 error NAM008 kitchenReference recipe-names-kitchen.ozen:3:20-3:24 args=["home"]: kitchen reference
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -1,3 +1,4 @@
+info SCH009 criticalPath lettuce-fry.ozen:2:8-2:20 args=["60 s"]: critical path
 error TYP027 effectLost lettuce-fry.ozen:6:3-6:10 args=["fry", "Lettuce"]: effect lost
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

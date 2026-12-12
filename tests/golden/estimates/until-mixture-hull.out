@@ -1,4 +1,5 @@
+info SCH009 criticalPath until-mixture-hull.ozen:2:8-2:21 args=["1380 s"]: critical path
 info ASM010 estimatedDuration until-mixture-hull.ozen:9:14-9:64 args=["simmer", "480..1080 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=provisional,unsourced
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

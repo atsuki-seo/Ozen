@@ -1,3 +1,4 @@
+info SCH009 criticalPath add-mismatch.ozen:1:8-1:21 args=["0 s"]: critical path
 error TYP001 dimension add-mismatch.ozen:2:15-2:29 args=["Mass", "Volume"]: dimension
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

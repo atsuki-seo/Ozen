@@ -1,6 +1,7 @@
+info SCH009 criticalPath cut-default.ozen:3:8-3:17 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-default.ozen:7:14-7:75 args=["simmer", "316..627 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=provisional,unsourced
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0
 warning SCH012 durationUnknown cut-default.ozen:7:14-7:75 args=["simmer"]: duration unknown
 result ok errors=0 warnings=1 infos=0

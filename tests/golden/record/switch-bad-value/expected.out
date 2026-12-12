@@ -1,3 +1,4 @@
+info SCH009 criticalPath broth.ozen:1:8-1:13 args=["60 s"]: critical path
 error TYP025 recordMark package.ozen:3:11-3:14 args=["record", "value"]: record mark
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1

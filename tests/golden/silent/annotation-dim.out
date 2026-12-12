@@ -1,3 +1,4 @@
+info SCH009 criticalPath annotation-dim.ozen:2:8-2:12 args=["360 s"]: critical path
 error TYP001 dimension annotation-dim.ozen:8:57-8:61 args=["Mass", "Time"]: dimension
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 exit 1
