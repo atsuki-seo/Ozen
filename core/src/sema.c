@@ -6610,6 +6610,9 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
         ozni_sema_label(v.f, n->text, (ozni_span){s->file, n->name_start, n->name_end});
         s->last = v;
         s->last_node = n->first;
+      } else if (v.kind == V_LIST && v.items != nullptr && ozni_table_count(v.items) > 0) {
+        s->last = v;
+        s->last_node = n->first;
       }
       track(s, &v, (ozni_span){s->file, n->name_start, n->name_end}, n->text);
       bind(s, n->text, v);
@@ -7386,8 +7389,8 @@ static void check_cooked(sema *s, const food *f, ozni_index node) {
 
 static bool is_output(const sema *s, const food *f) {
   bool output = s->last.kind == V_FOOD && s->last.f == f;
-  for (ozni_index i = 0; s->last.kind == V_TUPLE && s->last.items != nullptr && i < ozni_table_count(s->last.items);
-       i++) {
+  bool items = s->last.kind == V_TUPLE || s->last.kind == V_LIST;
+  for (ozni_index i = 0; items && s->last.items != nullptr && i < ozni_table_count(s->last.items); i++) {
     output = output || ((const value *)ozni_table_get(s->last.items, i))->f == f;
   }
   return output;
@@ -7443,6 +7446,13 @@ static void report_left(sema *s) {
 void ozni_sema_finish_dish(sema *s) {
   if (s->last.kind == V_FOOD && s->last.f != nullptr && !s->last.f->consumed) {
     check_cooked(s, s->last.f, s->last_node);
+  }
+  for (ozni_index i = 0; s->last.kind == V_LIST && s->last.items != nullptr && i < ozni_table_count(s->last.items);
+       i++) {
+    const value *item = ozni_table_get(s->last.items, i);
+    if (item->kind == V_FOOD && item->f != nullptr && !item->f->consumed) {
+      check_cooked(s, item->f, s->last_node);
+    }
   }
   report_left(s);
 }

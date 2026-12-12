@@ -72,10 +72,19 @@ static void each_ref(checker *k, ozni_index list, ozni_ref_place place) {
   }
 }
 
-static void parents(checker *k, ozni_index decl, ozni_ref_place place) {
+static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args_read) {
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
-    if (own(k, c)->kind == OZNI_N_TypeRef) {
-      kind_at(k, place, c);
+    if (own(k, c)->kind != OZNI_N_TypeRef) {
+      continue;
+    }
+    kind_at(k, place, c);
+    for (ozni_index a = own(k, c)->first; !args_read && a != 0; a = own(k, a)->next) {
+      const ozni_node *an = own(k, a);
+      if (an->kind == OZNI_N_TypeArgs) {
+        const ozni_source *src = &k->pr->c->srcs[k->file];
+        ozni_str args[2] = {text(k, own(k, c)->text), {src->text + an->span.start, an->span.end - an->span.start}};
+        report(k, OZNI_D_TYP_traitArgumentIgnored, an, args, 2);
+      }
     }
   }
 }
@@ -1231,7 +1240,7 @@ static void declaration(checker *k, ozni_index decl) {
     members(k, decl, ozni_decl_word(kind == OZNI_N_Extend ? OZNI_N_Action : kind));
   }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait) {
-    parents(k, decl, kind == OZNI_N_Trait ? OZNI_REF_TRAIT_PARENT : OZNI_REF_INGREDIENT_PARENT);
+    parents(k, decl, kind == OZNI_N_Trait ? OZNI_REF_TRAIT_PARENT : OZNI_REF_INGREDIENT_PARENT, false);
     params(k, decl, OZNI_REF_PARAM);
     defaults(k, decl);
     each_ref(k, child_named(k, decl, OZNI_N_Field, "axes"), OZNI_REF_AXES);
@@ -1241,9 +1250,10 @@ static void declaration(checker *k, ozni_index decl) {
   } else if (kind == OZNI_N_Kind || kind == OZNI_N_Vessel || kind == OZNI_N_Dirt) {
     parents(k, decl, kind == OZNI_N_Kind     ? OZNI_REF_KIND_PARENT
                      : kind == OZNI_N_Vessel ? OZNI_REF_VESSEL_PARENT
-                                             : OZNI_REF_DIRT_PARENT);
+                                             : OZNI_REF_DIRT_PARENT,
+            true);
   } else if (kind == OZNI_N_Unit) {
-    parents(k, decl, OZNI_REF_UNIT);
+    parents(k, decl, OZNI_REF_UNIT, true);
   } else if (kind == OZNI_N_Action || kind == OZNI_N_Extend) {
     action(k, decl);
   } else if (kind == OZNI_N_Type) {

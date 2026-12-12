@@ -373,6 +373,7 @@ diag-estimates-value-range = 推定のデータの { $arg1 } が { $arg2 } で 0
 diag-incomplete-model = { $arg1 } の { $arg2 } の推定のデータに { $arg3 } がないため、この食材の推定のデータは使いません
 diag-cut-size-value = { $arg1 } の { $arg2 } は切り方ごとの記録の中の 0 より大きい長さではないため、推定では目安の大きさを使いません
 diag-reversed-range = 範囲 { $arg1 } は大きい方から書かれています。小さい方を先に書きます
+diag-trait-argument-ignored = { $arg1 } の引数 { $arg2 } はここでは読みません。trait の引数は { $arg1 }(…) のように丸かっこで書きます
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
 
 ## 文章の部品

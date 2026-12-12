@@ -135,6 +135,7 @@ TYP:pickUnmatched
 TYP:durationMissing
 TYP:reversedRange
 TYP:undeterminedValue
+TYP:traitArgumentIgnored
 KIT:vesselMissing
 ASM:notEvaluated
 ASM:estimatedDuration

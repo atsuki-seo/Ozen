@@ -257,6 +257,7 @@ recipe salad(servings: 2) {
 | EST010 | `cutSizeValue` | <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it |
 | TYP033 | `reversedRange` | The range <arg1> runs from high to low; write the smaller end first |
 | TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
+| TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…) |
 
 ## Work loop
 

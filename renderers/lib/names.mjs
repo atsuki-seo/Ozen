@@ -281,6 +281,7 @@ export const ARG_KINDS = {
   containsMismatch: [],
   reversedRange: [],
   undeterminedValue: [],
+  traitArgumentIgnored: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {
