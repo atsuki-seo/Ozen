@@ -1183,49 +1183,76 @@ static bool same_args(const sema *s, const ozni_diag *a, const ozni_diag *b) {
   return same;
 }
 
+static bool judged_in_runs(ozni_diag_id id) {
+  return ozni_diag_reads_time(id) || ozni_diag_layer(id) == OZNI_LAYER_SCHEDULE;
+}
+
+static bool claimed(const sema *s, const ozni_diag *far, const ozni_diag *near, ozni_index nnear) {
+  for (ozni_index k = 0; k < nnear; k++) {
+    if (same_place(&near[k], far) && same_args(s, &near[k], far)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // An unknown time stands for the interval [0, ∞). The schedule is made once with the unknown times at a bound far
 // beyond any written time and once at 0: a diagnostic of both runs holds for every value, one of a single run only
 // for some, and the latter is reported as possible (an info, a warning with --strict).
 static bool schedule_unknown(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
-  sched_out far;
-  s->unknown_time = ozni_rat_int(10000000);
-  schedule_steps(s, &far);
-  ozni_index nfar = ozni_table_count(s->c->diags) - from;
-  ozni_diag *seen = nfar > 0 ? ozni_arena_alloc(s->c->arena, nfar * sizeof *seen) : nullptr;
-  if (nfar > 0 && seen == nullptr) {
-    s->c->oom = true;
-    return false;
-  }
-  for (ozni_index k = 0; k < nfar; k++) {
-    seen[k] = *(const ozni_diag *)ozni_table_get(s->c->diags, from + k);
-  }
-  ozni_table_truncate(s->c->diags, from);
-  s->unknown_time = ozni_rat_int(0);
-  bool made = schedule_steps(s, o);
-  ozni_index nnear = ozni_table_count(s->c->diags) - from;
-  for (ozni_index k = 0; k < nnear; k++) {
-    ozni_diag *d = ozni_table_at(s->c->diags, from + k);
-    bool both = false, agree = false;
-    for (ozni_index j = 0; j < nfar && !agree; j++) {
-      bool here = same_place(d, &seen[j]);
-      both = both || here;
-      agree = here && same_args(s, d, &seen[j]);
-    }
-    d->possible = !both;
-    d->hidden = d->hidden || (both && !agree && ozni_diag_reads_time(d->id));
-  }
-  for (ozni_index j = 0; j < nfar; j++) {
-    bool both = false;
-    for (ozni_index k = 0; k < nnear && !both; k++) {
-      both = same_place(ozni_table_get(s->c->diags, from + k), &seen[j]);
-    }
-    seen[j].possible = true;
-    if (!both && !ozni_diag_reads_time(seen[j].id) && !ozni_table_push(s->c->diags, &seen[j], nullptr)) {
+  ozni_rat far_at = ozni_rat_int(10000000);
+  for (uint32_t round = 0;; round++) {
+    sched_out far;
+    s->unknown_time = far_at;
+    schedule_steps(s, &far);
+    ozni_index nfar = ozni_table_count(s->c->diags) - from;
+    ozni_diag *seen = nfar > 0 ? ozni_arena_alloc(s->c->arena, nfar * sizeof *seen) : nullptr;
+    if (nfar > 0 && seen == nullptr) {
       s->c->oom = true;
+      return false;
     }
+    for (ozni_index k = 0; k < nfar; k++) {
+      seen[k] = *(const ozni_diag *)ozni_table_get(s->c->diags, from + k);
+    }
+    ozni_table_truncate(s->c->diags, from);
+    s->unknown_time = ozni_rat_int(0);
+    bool made = schedule_steps(s, o);
+    ozni_rat twice, next;
+    if (made && round == 0 && ozni_rat_add(o->end, o->end, &twice) == OZNI_OK &&
+        ozni_rat_cmp(twice, far_at) >= 0 && ozni_rat_add(twice, far_at, &next) == OZNI_OK) {
+      far_at = next;
+      ozni_table_truncate(s->c->diags, from);
+      continue;
+    }
+    ozni_index nnear = ozni_table_count(s->c->diags) - from;
+    const ozni_diag *near = nnear > 0 ? ozni_table_get(s->c->diags, from) : nullptr;
+    for (ozni_index k = 0; k < nnear; k++) {
+      ozni_diag *d = ozni_table_at(s->c->diags, from + k);
+      bool both = false, agree = false, differs = false;
+      for (ozni_index j = 0; j < nfar; j++) {
+        bool here = same_place(d, &seen[j]);
+        both = both || here;
+        agree = agree || (here && same_args(s, d, &seen[j]));
+        differs = differs || (here && !claimed(s, &seen[j], near, nnear));
+      }
+      bool timed = ozni_diag_reads_time(d->id);
+      d->possible = judged_in_runs(d->id) && (timed ? !agree : !both);
+      d->hidden = d->hidden || (timed && !agree && differs);
+    }
+    for (ozni_index j = 0; j < nfar; j++) {
+      bool both = false;
+      for (ozni_index k = 0; k < nnear && !both; k++) {
+        both = same_place(ozni_table_get(s->c->diags, from + k), &seen[j]);
+      }
+      seen[j].possible = judged_in_runs(seen[j].id);
+      seen[j].hidden = seen[j].hidden || ozni_diag_reads_time(seen[j].id);
+      if (!both && !ozni_table_push(s->c->diags, &seen[j], nullptr)) {
+        s->c->oom = true;
+      }
+    }
+    return made;
   }
-  return made;
 }
 
 bool ozni_sema_schedule_dish(sema *s, sched_out *o) {
