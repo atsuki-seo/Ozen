@@ -347,8 +347,8 @@ puts each rule at a gate, and lists every output it changes.
   bound list is `TYP015`.
 - **S31** A `check` without a code in a type gives `TYP036` (error) at the `check`.
 - **S32** A `check` without a code in a kitchen form gives `TYP036`.
-- **S33** A `check` of the std with a code that is not registered gives `TYP036`, in `check` and in
-  `debug std-check`; the bundled std gives none (`G-STD-CHECK`).
+- **S33** A `check` of the std without a code or with a code that is not registered gives `TYP036` in
+  `debug std-check`, where the std's definitions are checked; the bundled std gives none (`G-STD-CHECK`).
 - **S34** Each row of `core/src/limits.def` reports `MAC005` (error) naming the row, with the input one above the
   limit, and none at the limit.
 - **S35** The 65th ingredient of a combination gives no `LIN005`.
@@ -425,7 +425,9 @@ puts each rule at a gate, and lists every output it changes.
 - **S69** The message of `EST012` for a repeated key names the later value, in English and Japanese.
 - **S70** `docs/gates.md` describes the `info-only` lines, the variants `no-nominal` and `typo-key`, `--partial`,
   `scripts/time-codes.txt` and the new goals; `cli/README.md` describes `--help` and the render flags.
-- **S71** The example of a `check` with a code in `docs/concept.md` passes `ozen check`.
+- **S71** The example of a `check` in `docs/concept.md` writes a code, and the text says a `check` without one is
+  `TYP036`. (Decided by recommendation in the campaign: `docs/concept.md` is not one of the documents whose examples
+  `G-DOCS-EXAMPLES` runs, and its example is a fragment of a type.)
 
 ### 4.7 Boundaries
 
@@ -451,8 +453,9 @@ puts each rule at a gate, and lists every output it changes.
 | `quantity/undetermined-amount`, `quantity/undetermined-size` | `TYP034` | S22, S23 |
 | `safety/allergen-angle`, `safety/trait-angle-other` | `TYP035` | S25, S26 |
 | `linear/bound-list`, `linear/bound-list-edges` | a bound list that ends a dish is its result | S29, S30 |
+| `defs/check-no-code`, `kitchen/check-no-code` | `TYP036` at a `check` without a code | S31, S32 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
-| `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` | S31, S32 |
+| `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` (`check-fuel` moves its fuel column) | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
 | new goldens (about 40–50) | one or more per new rule above | S8–S47 |
 | `<global> usage`, the CLI with render flags | the usage gains `--help`; render flags outside `render` exit 2 | S10–S14 |
@@ -533,7 +536,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `args/range-reversed-amount`, `args/range-reversed-time`, `args/range-reversed-units`, `args/range-reversed-size`, `args/range-equal` | S16–S20 | P3-1 |
 | goldens `people/zero`, `quantity/undetermined-amount`, `quantity/undetermined-size`, `quantity/undetermined-once` | S21–S24 | P3-2 |
 | goldens `safety/allergen-angle`, `safety/trait-angle-other`, `safety/allergen-paren`, `defs/param-angle-ok`, `linear/bound-list`, `linear/bound-list-edges` | S25–S30 | P3-3 |
-| goldens `defs/check-no-code`, `kitchen/check-no-code`; CLI case `std-check-unregistered` (variant package, `check` and `debug std-check`) | S31–S33 | P3-4 |
+| goldens `defs/check-no-code`, `kitchen/check-no-code`; unit test `std_check_other_std` | S31–S33 | P3-4 |
 | goldens `limits/internal-NAME-exact`, `-over` per row, `limits/combine-65` | S34, S35 | P3-5 |
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
 | goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-strict`, `sched/unknown-time-deny` | S57–S60 | P5-1 |
@@ -578,7 +581,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S30 | bounds | golden `linear/bound-list-edges` | check only a list of two or more | P3-3 |
 | S31 | normal | golden `defs/check-no-code` | skip a check without a code | P3-4 |
 | S32 | path | golden `kitchen/check-no-code` | check only types | P3-4 |
-| S33 | path | CLI case `std-check-unregistered`; `G-STD-CHECK` | skip an unregistered code in `debug std-check` | P3-4 |
+| S33 | path | unit test `std_check_other_std` (`core/tests/unit/stdcheck/stdcheck_test.c`, the type `Tray`); `G-STD-CHECK` | skip an unregistered code in `debug std-check` | P3-4 |
 | S34 | bounds | goldens `limits/internal-NAME-exact`, `-over`; `G-CORE-LIMIT-PAIRS` | raise a limit by one without its row | P3-5 |
 | S35 | bounds | golden `limits/combine-65` | keep the array of 64 | P3-5 |
 | S36 | data | `G-CORE-UNKNOWNS`; `test-check-unknowns.sh` `known-false`, `excused` | add `known = false` in `sema.c` | P3-6 |
@@ -616,7 +619,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S68 | data | renderer tests `diag-arg-kinds-complete`, `new-codes-text` | leave a name out of `ARG_KINDS` | P3-1 |
 | S69 | normal | renderer test `est012-used-value` | name the earlier value | P4-2 |
 | S70 | docs | `grep -c` of `info-only`, `no-nominal`, `typo-key`, `--partial`, `time-codes.txt`, `G-API-EMIT-SAME`, `G-CORE-UNKNOWNS`, `G-CORE-UNREAD-FIELDS` in `docs/gates.md`, and of `--help` in `cli/README.md` | drop one | P6-2 |
-| S71 | docs | `G-DOCS-EXAMPLES` (the example of `docs/concept.md` as a golden input or a checked example) | remove the code from the example | P3-4 |
+| S71 | docs | `grep -c 'check TYP901 tooManyCooks' docs/concept.md` and `grep -c 'TYP036 checkCode' docs/concept.md` are 1 | remove the code from the example | P3-4 |
 | S72 | not applied | `G-JC-SURFACE` | change `VERSION` | P6-4 |
 | S73 | data, order | `G-JC-SAME`, run before the plan file moves | add an unlisted change | every phase gate |
 | S74 | cost | `G-JC-TIME` | build the schedule twice per entry | P2-3, P6-4 |
@@ -816,6 +819,8 @@ most tasks and run in order.
 - Changed output: tests/golden/linear/bound-list.ozen | * | a bound list that ends a dish is its result element by element: SAF001 for the raw pork, no LIN005 (S29)
 - Changed output: tests/golden/safety/allergen-angle.ozen --options wheatFree | * | Allergen<wheat> as a supertrait is TYP035 (S25)
 - Changed output: tests/golden/safety/trait-angle-other.ozen | * | arguments in <...> of a supertrait are TYP035 (S26)
+- Changed output: tests/golden/defs/check-no-code.ozen | * | a check without a code in a type is TYP036 (S31)
+- Changed output: tests/golden/kitchen/check-no-code.ozen --options today | * | a check without a code in a kitchen form is TYP036 (S32)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 
