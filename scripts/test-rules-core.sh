@@ -221,24 +221,31 @@ state_repo() {
   local r
   r=$(new_repo)
   mkdir -p "$r/core/src" "$r/scripts" "$r/stdlib"
-  printf '# NAME: a function of the states\nozni_sema_apply_until\n\nleaf_effects\n' > "$r/scripts/state-functions.txt"
+  printf '# NAME [ROLE]: a function of the states\nozni_sema_apply_until\n\nleaf_effects\nalts_ok part\nozni_sema_matches matcher\n' > "$r/scripts/state-functions.txt"
   printf 'axis shape : { whole, cut(style: CutStyle, size: Length) }\naxis prep : set { washed, soaked(time: Time) }\n' > "$r/stdlib/prelude.ozen"
   printf 'void ozni_sema_apply_until(sema *s,\n                           int x) {\n}\n\nstatic void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
-  printf 'void ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n}\n' > "$r/core/src/sema.c"
+  printf 'static bool alts_ok(sema *s) {\n  return s->c != %s;\n}\n\nbool ozni_sema_matches(sema *s, unsigned mode) {\n  return alts_ok(s);\n}\n' "'{'" >> "$r/core/src/state.c"
+  printf 'void ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n  /* alts_ok(s) */\n  ozni_sema_matches(s, 0);\n}\n' > "$r/core/src/sema.c"
   printf '%s\n' "$r"
 }
 r=$(state_repo)
-expect state-clean "$r" 0 "state: 3 checks, 0 failed" state
+expect state-clean "$r" 0 "state: 5 checks, 0 failed" state
 r=$(state_repo); printf 'void ozni_sema_apply_until(sema *s, int x) {\n}\n' >> "$r/core/src/sema.c"
-expect state-defined-in-sema "$r" 1 "state: 3 checks, 1 failed" state
+expect state-defined-in-sema "$r" 1 "state: 5 checks, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
-expect state-not-in-state "$r" 1 "state: 3 checks, 1 failed" state
+expect state-not-in-state "$r" 1 "state: 5 checks, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n  if (str_is(S(s, name), "size")) {\n  }\n}\n' >> "$r/core/src/state.c"
-expect state-literal-arg "$r" 1 "state: 3 checks, 1 failed" state
+expect state-literal-arg "$r" 1 "state: 5 checks, 1 failed" state
 r=$(state_repo); printf 'static void put(sema *s) {\n  /* "time" */ puts("with: \\"x\\"");\n}\n' >> "$r/core/src/sema.c"
-expect state-literal-in-comment "$r" 0 "state: 3 checks, 0 failed" state
+expect state-literal-in-comment "$r" 0 "state: 5 checks, 0 failed" state
+r=$(state_repo); printf 'bool ozni_sema_output_satisfies(sema *s, unsigned mode) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/state.c"
+expect state-two-matchers "$r" 1 "state: 5 checks, 1 failed" state
+r=$(state_repo); printf 'static bool output_fits(sema *s) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/sema.c"
+expect state-part-called-in-sema "$r" 1 "state: 5 checks, 1 failed" state
+r=$(state_repo); printf 'leaf_effects matcher\n' >> "$r/scripts/state-functions.txt"
+expect state-two-listed-matchers "$r" 1 "state: 5 checks, 1 failed" state
 r=$(new_repo)
-expect state-empty-input "$r" 1 "state: 3 checks, 3 failed" state
+expect state-empty-input "$r" 1 "state: 5 checks, 5 failed" state
 
 # unit with ctest
 r=$(new_repo)
