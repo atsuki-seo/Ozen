@@ -1,0 +1,6 @@
+warning TYP901 bigCrew check-many.ozen:7:9-7:14: big crew
+warning TYP902 tinyCrew check-many.ozen:7:9-7:14: tiny crew
+result ok errors=0 warnings=2 infos=0
+exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":1,"entry":null,"files":["check-many.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":2,"infos":0},"diagnostics":[{"code":"TYP901","name":"bigCrew","category":"TYP","severity":"warning","defaultSeverity":"warning","span":{"file":0,"start":{"line":7,"column":9},"end":{"line":7,"column":14}},"args":[],"related":[],"fixes":[]},{"code":"TYP902","name":"tinyCrew","category":"TYP","severity":"warning","defaultSeverity":"warning","span":{"file":0,"start":{"line":7,"column":9},"end":{"line":7,"column":14}},"args":[],"related":[],"fixes":[]}]}
+exit 0

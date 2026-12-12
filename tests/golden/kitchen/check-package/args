@@ -1,0 +1,3 @@
+check --format json --options today
+check --options today --allow TYP
+check --options today --deny TYP
