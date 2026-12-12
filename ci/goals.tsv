@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+# GOAL<TAB>GATES<TAB>TIER<TAB>TOOLS<TAB>COMMAND<TAB>PASS<TAB>PICK, one check per line; a goal is its lines.
+# GATES: lint, lint2 (commit time when the tools are present), a job of ci/jobs.txt, plan:PLAN-FILE.
+# TIER: all or maintainer. TOOLS: - or commands, py:MODULE, file:PATH. COMMAND runs without a shell.
+# PASS: the last line, with one group, the count examined (>= 1). PICK: - or the detail lines on failure.
+G-REPO-NO-PLAN-DEPS	lint	all	-	python3 -B scripts/check-gates.py plans	^plans: ([1-9][0-9]*) goals, 0 findings$	^(G-[A-Z0-9-]+|scripts/[a-z.-]+:[0-9]+): |^check-gates: 
+G-DOCS-ENGLISH	lint	all	-	scripts/check-english.sh	^english: ([1-9][0-9]*) files, [0-9]+ allowed, 0 findings$	^[^ :]+:[0-9]+:
+G-CORE-LIMIT-PAIRS	checks	all	-	python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden	^limit-pairs: ([1-9][0-9]*) pairs, 0 not exact$	^not exact: 
+G-CORE-TABLES	lint	all	-	python3 -B scripts/check-tables.py	^tables: 10 tables, ([1-9][0-9]*) rows, 0 differences$	^[a-z][a-z -]*: 
+G-CORE-LAYERS	lint	all	-	python3 -B scripts/check-layers.py	^layers: ([1-9][0-9]*) files, [1-9][0-9]* edges, 0 findings, [0-9]+ excepted, 0 stale, 0 malformed$	[\x00-\x1f\x7f]|^stale exception: |^ask: |: (want |not |no line )
+G-REPO-TEST-NAMES	lint	all	-	python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt tests core/tests/unit bindings/inputs	^names: ([1-9][0-9]*) declarations, [0-9]+ bindings, 0 one-letter, 0 unlisted exceptions$	^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: |^no sources
+G-REPO-TEST-NAMES	lint	all	-	python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt tests core/tests/unit bindings/inputs renderers/test/inputs	^empty-parens: ([1-9][0-9]*) sources, 0 found, 0 unlisted exceptions$	^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: |^no sources
+G-REPO-SEPARATION	lint	maintainer	-	scripts/check-commit-separation.sh --rules scripts/separation-rules.txt	^separation: (?:staged: )?([1-9][0-9]*) (?:files|commits), [0-9]+ with expectations, 0 mixed$	^mixed: |^separation: (rule without|no rules|push range)
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme README.md --ozen build/core-gcc-release/ozen	^readme: (1) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme cli/README.md --ozen build/core-gcc-release/ozen	^readme: (2) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme renderers/README.md --ozen build/core-gcc-release/ozen	^readme: (1) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/language.md --ozen build/core-gcc-release/ozen	^readme: ([1-9][0-9]*) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/estimates.md --ozen build/core-gcc-release/ozen	^readme: (2) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-SITE	checks	all	node	python3 -B scripts/check-site-examples.py --ozen build/core-gcc-release/ozen site/index.html	^site-examples: ([1-9][0-9]*) examples, 0 mismatched, 0 unmapped$	^(unmapped|mismatched) (code|output): 
+G-REPO-SELFTEST-COVERAGE	lint	all	-	scripts/check-selftests.sh --no-run	^selftests: ([1-9][0-9]*) scripts, 0 without test, 0 without empty-input, 0 failed(?:, [0-9]+ skipped)?$	^(without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: 
+G-REPO-RED-FIRST	checks	maintainer	node,gh,cmake,gcc,clang,py:yaml,py:jsonschema	scripts/check-red-first.sh --since-success	^red-first: ([1-9][0-9]*) commits, [0-9]+ with expectations, 0 not red$	^not red: |^red-first: [a-z]
+G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh	^core-build: (4) configs, 0 failed$	^(build failed:|unknown config) |[Ee]rror
+G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh --only core-gcc-release	^core-build: (1) configs, 0 failed$	^(build failed:|unknown config) |[Ee]rror
+G-CORE-C23-SUBSET	lint2,checks	all	gcc,clang	scripts/check-c23-subset.sh core/src cli/src	^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$	^(probe failed|banned|unreadable CI result): |^no \.c or \.h file 
+G-CORE-GRAMMAR	checks	all	-	python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden	^grammar: ([1-9][0-9]*) rules, 0 not covered$	^(not covered|unknown rule): 
+G-CORE-LIBC-CALLS	lint	all	-	python3 -B scripts/check-libc-calls.py	^libc-calls: ([1-9][0-9]*) files, 0 findings$	^(core|scripts)/[^ ]+:[0-9]+: 
+G-CORE-NOGLOBAL	linux	all	objdump	python3 -B scripts/check-noglobal.py build/core-gcc-release/libozen.a build/core-clang-release/libozen.a	^noglobal: ([1-9][0-9]*) objects, 0 writable sections$	^writable section: |Error|^usage: 
+G-TYPE-SEVERITY-TABLE	lint	all	-	python3 -B scripts/check-severity-table.py core/tests/severity-examples.txt core/src/diag_codes.def stdlib	^severity: ([1-9][0-9]*) examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched; std checks: [1-9][0-9]* checks, 0 mismatched$	^(mismatch|std check): |^no examples 
+G-CLI-TESTS	linux	all	-	scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli	^cli: ([1-9][0-9]*) cases, 0 failed(?:, [0-9]+ skipped)?$	^FAIL |^no tests |^skip: |no case 
+G-SAMPLE-CHECK	checks	all	py:yaml	python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples	^samples: ([1-9][0-9]*) samples, [0-9]+ expectations, 0 failed$	^FAIL |Error

@@ -14,3 +14,6 @@ scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
 scripts/test-check-gates.sh	gr-start..HEAD	a tag variable of the fixture repository
 scripts/goals.sh	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which the goal checks; it reads no plan
 scripts/goals.sh	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which the goal checks; it reads no plan
+scripts/goals.py	if g.startswith("plan:plans/") and g.endswith(".md"):	the form of the gate of a plan goal, which the runner checks; it reads no plan
+scripts/test-goals-py.sh	plan:plans/p.md	a plan gate of the fixture table
+scripts/test-goals-py.sh	      - plans/**	the paths-ignore of the fixture workflow
