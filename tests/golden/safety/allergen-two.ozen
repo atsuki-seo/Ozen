@@ -1,0 +1,19 @@
+// args: debug ir --options both
+ingredient Chapati : Grain, Allergen<wheat>, Allergen<milk> {
+  axes: doneness
+  leaves: allergen
+}
+recipe wrap(servings: 1) {
+  ingredients {
+    bread: Chapati 100 g
+    water: 50 g
+  }
+  let soft = combine([bread, water]) |> mix
+}
+menu lunch(people: 2) {
+  let dish = make wrap
+  serve main { plate perPerson on Bowl { dish } }
+}
+options both {
+  diners: [Diner { allergies: [milk] }, Diner { allergies: [wheat] }]
+}
