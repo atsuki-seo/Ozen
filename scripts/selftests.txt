@@ -79,3 +79,4 @@ scripts/rulelib.py fast scripts/test-rulelib.sh
 scripts/rules_repo.py fast scripts/test-rules-repo.sh
 scripts/rules_docs.py fast scripts/test-rules-docs.sh
 scripts/rules_build.py fast scripts/test-rules-build.sh
+scripts/rules_core.py !gcc scripts/test-rules-core.sh

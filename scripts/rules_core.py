@@ -1,0 +1,324 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+import concurrent.futures
+import glob
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rulelib
+
+CCFGS = ("core-gcc-debug-san", "core-clang-debug-san", "core-gcc-release", "core-clang-release")
+
+# GCC has no compile-time switch for the stack-use-after-return check, so the runtime option turns it on for
+# both sanitizer builds.
+os.environ["ASAN_OPTIONS"] = "detect_stack_use_after_return=1" + \
+    (":" + os.environ["ASAN_OPTIONS"] if os.environ.get("ASAN_OPTIONS") else "")
+
+
+def stdout_of(args):
+    """Standard output and exit status of a command run without a shell; a missing command is status 127."""
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
+    except OSError as e:
+        return "", 127, str(e)
+    return p.stdout, p.returncode, p.stderr
+
+
+def run_any(args, **kw):
+    """Like rulelib.run, but a missing command is status 127 with the reason as its output."""
+    try:
+        return rulelib.run(args, stdin=subprocess.DEVNULL, **kw)
+    except OSError as e:
+        return str(e), 127
+
+
+def nonempty(text):
+    return [l for l in text.split("\n") if l.strip()]
+
+
+def last_count(out, pattern):
+    """The one group of the last non-empty line of out when it fully matches pattern, else None."""
+    lines = nonempty(out)
+    m = re.fullmatch(pattern, lines[-1]) if lines else None
+    return m.group(1) if m else None
+
+
+def arena_access(r):
+    r.grep0("arena structs outside arena.c", r"struct ozni_arena[a-z_]*\s*\{", "core", exclude=("core/src/arena.c",))
+    text = rulelib.read("core/src/arena.h", "")
+    r.eq("index static_assert", 1, text.count("static_assert(sizeof(ozni_index) == 4"))
+
+
+def determinism(r):
+    digests = []
+    for c in CCFGS:
+        for _ in range(2):
+            out, st, err = stdout_of(["scripts/digest.sh", "build/%s/ozen" % c, "tests/golden", "samples"])
+            if st != 0:
+                r.want("digest of %s" % c, False, "exit %d: %s" % (st, err.strip()[:200]))
+            digests += [l for l in out.split("\n") if l != ""]
+    r.eq("digests", 1, len(set(digests)))
+
+
+def diag_append(r):
+    files = ["core/src/diag_codes.def", "core/src/diag_layers.def"]
+    out, st = run_any(["git", "rev-list", "--count", "HEAD", "--"] + files)
+    commits = int(out.strip()) if st == 0 and out.strip().isdigit() else 0
+    log, st2 = run_any(["git", "log", "--format=", "-p", "HEAD", "--"] + files)
+    deleted = [l for l in log.split("\n") if re.match(r"-[^-]", l)] if st2 == 0 else ["git log failed: " + log[:200]]
+    r.none("deleted registry lines", commits, deleted)
+    r.ge1("registry commits", commits)
+
+
+def diag_registry(r):
+    out, st = run_any(["scripts/check-diag-registry.sh"])
+    got = last_count(out, r"diag: ([0-9]+) codes, .*")
+    defs = [l for l in rulelib.lines("core/src/diag_codes.def") if l.strip()]
+    bad = [l for l in defs if re.match(r"OZNI_DIAG\([A-Z0-9]+, EST,", l) and not re.search(r", (WARNING|INFO)\)$", l)]
+    r.none("EST codes that are errors", defs, bad)
+    names = [l for l in rulelib.lines("core/tests/diag-names.txt") if not re.match(r"\s*(#|$)", l)]
+    if names:
+        r.eq("diag codes = names", len(names), got if got is not None else "none")
+    else:
+        r.want("diag codes = names", False, "no names listed")
+    retired = [l.strip() for l in rulelib.lines("core/tests/diag-retired.txt") if not re.match(r"\s*(#|$)", l)]
+    named = []
+    for c in retired:
+        m = re.search(r"^\s*OZNI_DIAG\(%s, *([A-Z]+), *([A-Za-z0-9_]+)" % re.escape(c), "\n".join(defs), re.M)
+        if m:
+            symbol = "OZNI_D_%s_%s" % (m.group(1), m.group(2))
+            _, found = run_any(["git", "grep", "-qw", "--", symbol, "--", "core/src/*.c", "cli/src/*.c"])
+            if found == 0:
+                named.append(c)
+    r.none("retired codes named in the code", len(retired), named)
+
+
+def estimates_separate(r):
+    r.grep0("model data in stdlib/", r"^\s*(?:heating \{|hardness:)|enum Hardness|nominalCutSize", "stdlib")
+
+
+def fuzz(r, budget="600"):
+    out, st = run_any(["scripts/fuzz-core.sh", budget])
+    fuzz_lines = [l for l in out.split("\n") if l.startswith("fuzz-")]
+    r.want("fuzz-core status", st == 0, st)
+    r.eq("fuzz targets", 5, len(fuzz_lines))
+    rx = re.compile(r"fuzz-[a-z]+: [1-9][0-9]* execs in ([0-9]+) s, [1-9][0-9]* seeds, 0 crashes, 0 leaks, 0 timeouts")
+    lines = nonempty(out)
+    bad = [l for l in lines if not (rx.fullmatch(l) and int(rx.fullmatch(l).group(1)) >= int(budget))]
+    r.want("fuzz-core", lines and not bad, lines[-1] if not bad and lines else "got '%s'" % ";".join(bad or lines))
+    artifacts = os.listdir("build/fuzz-core/artifacts") if os.path.isdir("build/fuzz-core/artifacts") else []
+    r.none("fuzz artifacts", len(fuzz_lines), artifacts)
+
+
+def golden(r):
+    out, st = run_any(["scripts/golden-entries.sh", "tests/golden"])
+    n = len(nonempty(out)) if st == 0 else 0
+    r.ge1("golden entries", n)
+    for c in CCFGS:
+        out = r.last("golden %s" % c, ["scripts/run-golden.sh", "build/%s/ozen" % c, "tests/golden"],
+                     r"golden: ([1-9][0-9]*) passed, 0 failed, 0 timed out", pick=r"^(FAIL|TIMEOUT) ")
+        if n:
+            r.eq("golden %s entries" % c, n, last_count(out, r"golden: ([0-9]+) passed.*") or "none")
+
+
+def lang_items(r):
+    lines = [l for l in rulelib.lines("scripts/lang-items-allow.txt") if l.strip()]
+    r.none("allow lines without a reason", lines, [l for l in lines if not re.match(r"[A-Za-z]+ +# .+", l)])
+
+
+def nofloat(r):
+    inc = ["-Icore/include", "-Icore/src"]
+    sources = sorted(glob.glob("core/src/*.c"))
+
+    def compile_one(f):
+        _, st = run_any(["gcc", "-std=c2x", "-O0", "-mgeneral-regs-only"] + inc + ["-c", f, "-o", "/dev/null"])
+        return f if st != 0 else None
+
+    # -O0 keeps every float type that the source names, and compiles in a fraction of the -O2 time.
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        failed = [f for f in ex.map(compile_one, sources) if f]
+    r.want("nofloat compile", sources and not failed, "%d files%s" % (len(sources), ", failed: " + " ".join(failed) if failed else ""))
+    files, missing = [], []
+    for pat in ("core/src/*.c", "core/src/*.h", "core/include/*.h"):
+        hit = sorted(glob.glob(pat))
+        files += hit
+        if not hit:
+            missing.append(pat)
+    r.none("token files missing", len(files) + len(missing), missing)
+
+    def tokens(f):
+        out, _, _ = stdout_of(["gcc", "-x", "c", "-fpreprocessed", "-dD", "-E", "-P", f])
+        return ["%s: %s" % (f, l) for l in out.split("\n") if re.search(r"\b(float|double)\b", l)]
+
+    found = [x for f in files for x in tokens(f)]
+    r.none("float/double tokens", files, found)
+
+
+def noint128(r):
+    r.grep0("int128", r"\b(?:__int128|__uint128_t|_BitInt)\b", ["core", "cli"])
+
+
+def oom(r):
+    files = sorted(os.path.join(d, f) for d, _, fs in os.walk("tests/golden") for f in fs if f.endswith(".ozen"))
+    r.ge1("inputs", len(files))
+    out = r.last("oom", ["build/core-gcc-debug-san/ozen_oom_test"] + files,
+                 r"oom: ([1-9][0-9]*) files, [0-9]+ points, 0 failures", pick=r": failing allocation |: the run without failures |^cannot read ")
+    if files:
+        r.eq("files run", len(files), last_count(out, r"oom: ([0-9]+) files.*") or "none")
+
+
+def pure(r):
+    ok = "pure: 0 disallowed symbols, 0 disallowed includes"
+    variants = (("pure", [], ("core-gcc-release", "core-clang-release")),
+                ("pure with sanitizers", ["--san"], ("core-gcc-debug-san", "core-clang-debug-san")))
+    for label, flags, cfgs in variants:
+        libs = ["build/%s/libozen.a" % c for c in cfgs]
+        out, st = run_any(["scripts/check-pure.sh"] + flags + ["core/src"] + libs)
+        lines = nonempty(out)
+        last = lines[-1] if lines else ""
+        bad = [] if st == 0 and last == ok else [last or "no output (exit %d)" % st]
+        r.none(label, libs, bad)
+        for l in lines:
+            if re.match(r"disallowed (symbol|include): |pure: library ", l) and bad:
+                print("      | " + l)
+
+
+def std_embed(r):
+    for label, sub, folder in (("embedded std = stdlib", "embedded-std", "stdlib"),
+                               ("embedded estimates = estimates", "embedded-estimates", "estimates")):
+        a, sa, ea = stdout_of(["build/core-gcc-release/ozen", "debug", sub])
+        b, sb, eb = stdout_of(["scripts/concat-std.sh", folder])
+        if sa != 0 or sb != 0:
+            r.want(label, False, "exit %d and %d: %s" % (sa, sb, (ea + eb).strip()[:200]))
+        else:
+            r.same(label, a, b)
+
+
+def ctest_summary(out):
+    for line in out.split("\n"):
+        m = re.fullmatch(r"([0-9]+)% tests passed, ([0-9]+) tests failed out of ([0-9]+)", line)
+        if m:
+            return "unit: %s tests, %s failed, %s%% passed" % (m.group(3), m.group(2), m.group(1))
+        m = re.fullmatch(r"([0-9]+)% tests passed out of ([0-9]+)", line)
+        if m:
+            return "unit: %s tests, 0 failed, %s%% passed" % (m.group(2), m.group(1))
+    return ""
+
+
+def unit(r):
+    use_ctest = run_any(["ctest", "--version"])[1] == 0
+    if use_ctest:
+        out, _ = run_any(["ctest", "--test-dir", "build/core-gcc-debug-san", "-N"])
+        m = re.search(r"^Total Tests: ([0-9]+)$", out, re.M)
+        n = int(m.group(1)) if m else 0
+        r.ge1("unit tests", n)
+        pat = r"unit: ([1-9][0-9]*) tests, 0 failed, 100% passed"
+        for c in CCFGS:
+            out, _ = run_any(["ctest", "--test-dir", "build/" + c, "--output-on-failure"])
+            summary = ctest_summary(out)
+            got = last_count(summary, pat)
+            r.want("unit %s" % c, got == str(n) and got is not None, summary or "no summary")
+            if got != str(n):
+                for l in nonempty(out):
+                    if re.search(r"\*\*\*|^\s+[0-9]+ - ", l):
+                        print("      | " + l)
+        return
+    out, _ = run_any(["scripts/run-unit.sh", "--list"])
+    n = len([l for l in nonempty(out) if not l.startswith("will_fail_with_sanitizers ")])
+    r.ge1("unit tests", n)
+    for c in CCFGS:
+        out = r.last("unit %s" % c, ["scripts/run-unit.sh", "build/" + c], r"unit: ([1-9][0-9]*) tests, 0 failed")
+        if n:
+            r.eq("unit %s tests" % c, n, last_count(out, r"unit: ([0-9]+) tests.*") or "none")
+
+
+def unit_list(r):
+    out, st = run_any(["scripts/run-unit.sh", "--list"])
+    if st != 0:
+        r.want("unit list", False, "scripts/run-unit.sh --list failed: " + out[:200])
+        return
+
+    def words(text):
+        text = text.replace("${CMAKE_CURRENT_SOURCE_DIR}/", "core/").replace("$<TARGET_FILE:ozen_lib>", "libozen.a")
+        return " ".join(text.replace("${OZN_GOLDEN_INPUTS}", "tests/golden/**/*.ozen").split())
+
+    names = re.findall(r"^OZN_TEST\(([a-z0-9_]+)\)$", rulelib.read("core/tests/unit/tests.def", ""), re.M)
+    listed, will_fail, body, depth = {}, set(), [], 0
+    for line in rulelib.lines("core/CMakeLists.txt"):
+        s = line.strip()
+        if depth == 0 and s.startswith("foreach(l IN LISTS OZN_UNIT_LINES)"):
+            depth = 1
+            continue
+        if depth:
+            if s.startswith("endforeach("):
+                depth = 0
+                continue
+            body.append(s)
+            continue
+        m = re.match(r"add_test\(NAME (\S+) COMMAND (.*)\)$", s)
+        if m:
+            listed[m.group(1)] = words(m.group(2))
+    for t in names:
+        stack = [True]
+        for s in body:
+            m = re.match(r'if\(t STREQUAL "([^"]*)"\)$', s)
+            n = re.match(r'if\(t MATCHES "([^"]*)" AND OZN_SANITIZE\)$', s)
+            if m or n:
+                stack.append(stack[-1] and (t == m.group(1) if m else re.search(n.group(1), t) is not None))
+            elif s.startswith("if("):
+                stack.append(False)
+            elif s == "else()":
+                stack[-1] = stack[-2] and not stack[-1]
+            elif s == "endif()":
+                stack.pop()
+            elif stack[-1]:
+                m = re.match(r"add_test\(NAME \$\{t\} COMMAND (.*)\)$", s)
+                if m:
+                    listed[t] = words(m.group(1).replace("${t}", t))
+                if re.match(r"set_tests_properties\(\$\{t\} PROPERTIES WILL_FAIL TRUE\)$", s):
+                    will_fail.add(t)
+    runner, runner_fail = {}, set()
+    for line in out.split("\n"):
+        if line.startswith("will_fail_with_sanitizers "):
+            runner_fail = set(line.split()[1:])
+        elif line.strip():
+            name, _, rest = line.partition(" ")
+            runner[name] = " ".join(rest.split())
+    differ = []
+    for t in sorted(set(listed) | set(runner)):
+        if t not in runner:
+            differ.append("only in core/CMakeLists.txt: %s" % t)
+        elif t not in listed:
+            differ.append("only in scripts/run-unit.sh: %s" % t)
+        elif listed[t] != runner[t]:
+            differ.append("differs: %s: core/CMakeLists.txt '%s', scripts/run-unit.sh '%s'" % (t, listed[t], runner[t]))
+    if will_fail != runner_fail:
+        differ.append("differs: WILL_FAIL with sanitizers: core/CMakeLists.txt %s, scripts/run-unit.sh %s"
+                      % (sorted(will_fail), sorted(runner_fail)))
+    r.none("unit list", len(listed), differ)
+
+
+def bundle_stable(r):
+    ozen = "build/core-gcc-release/ozen"
+    os.makedirs("build", exist_ok=True)
+    outs = []
+    for n in ("b1", "b2"):
+        path = "build/%s.ozen" % n
+        text, st = run_any([ozen, "bundle", "samples/menuD", "--output", path])
+        if st != 0:
+            r.want("bundle %s" % n, False, "exit %d: %s" % (st, text.strip()[:200]))
+            return
+        outs.append(rulelib.read(path, ""))
+    r.same("bundle twice identical", outs[0], outs[1])
+
+
+COMMANDS = {
+    "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
+    "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden,
+    "lang-items": lang_items, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
+}
+
+if __name__ == "__main__":
+    sys.exit(rulelib.main(COMMANDS))
