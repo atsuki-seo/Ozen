@@ -522,7 +522,14 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   stays and only its state part moves; the list of `G-CORE-STATE` names what moved. (Confirmed in P1-2:
   `call_action` stays; 38 functions moved, listed in `scripts/state-functions.txt`; the functions both files call
   are external and named `ozni_sema_*` (`G-API-EXPORTS` wants the prefix), and the small helpers both need are
-  `static inline` in `sema_int.h`. `sema.c` went from 10,241 to 9,058 lines, `state.c` has 1,149.)
+  `static inline` in `sema_int.h`. `sema.c` went from 10,241 to 9,058 lines, `state.c` has 1,149.) P1-3 and P1-4: the value
+  arguments are a list `value_args` of `value_arg` (the name from the axis value's declaration, the value, whether
+  the caller wrote it, whether it is still unread text); the matcher is `ozni_sema_matches` with the flags
+  `MATCH_ARGS`, `MATCH_RESULT` and `MATCH_NO_TYPE`, and `scripts/state-functions.txt` marks it `matcher` and its
+  helpers `part`. P1-5: the `SCH012` of an `[unstated]` time is kept in a small table of the call
+  (`unstated_times`) that the schedule layer reports before the `until:` requests, not in the requests of D18,
+  because a new kind of request would mix with the `until:` ones and could change their order; `MAC001` of the
+  schedule's steps is reported by `ozni_limit_steps` in `core/src/limits.c`, called by `dish.c`.
 - P5-2 (found in P1-6): the codemod's `waits` rewrite touches 165 golden files and 225 actions, not 164 and 250: of
   the 263 actions written `-> x`, it leaves out the 37 with two or more food arguments, the one with `combine: true`
   and the one with a list argument, as D14 counts them as in and out.
