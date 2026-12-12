@@ -440,6 +440,13 @@ static bool qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, oz
     if (!ival_parse(amount.p, amount.len, &a)) {
       return false;
     }
+    if (ozni_rat_cmp(a.lo, a.hi) > 0) {
+      if (report) {
+        ozni_str arg = src_text(s, file, n);
+        diag_node(s, OZNI_D_TYP_reversedRange, file, n, &arg, 1);
+      }
+      return false;
+    }
     s->deprecated_unit = 0;
     if (!unit_path(s, mod, unit, &f, &d, &bad)) {
       if (report && bad.len > 0) {
@@ -5899,11 +5906,13 @@ static value eval_range(sema *s, const ozni_node *n) {
     diag_node(s, OZNI_D_TYP_dimension, s->file, n, args, 2);
     return unknown();
   }
-  value out = {.kind = V_QTY};
-  out.q.v = ozni_rat_cmp(l.q.v.lo, r.q.v.lo) <= 0 ? (ozni_ival){l.q.v.lo, r.q.v.hi} : (ozni_ival){r.q.v.lo, l.q.v.hi};
-  if (ozni_rat_cmp(out.q.v.lo, out.q.v.hi) > 0) {
-    out.q.v = (ozni_ival){out.q.v.hi, out.q.v.lo};
+  if (ozni_rat_cmp(l.q.v.lo, r.q.v.hi) > 0) {
+    ozni_str arg = src_text(s, s->file, n);
+    diag_node(s, OZNI_D_TYP_reversedRange, s->file, n, &arg, 1);
+    return unknown();
   }
+  value out = {.kind = V_QTY};
+  out.q.v = (ozni_ival){l.q.v.lo, r.q.v.hi};
   out.q.d = l.q.d;
   out.q.known = true;
   return out;
@@ -6011,6 +6020,10 @@ static value eval_inner(sema *s, ozni_index node) {
     value v = {.kind = V_QTY};
     ozni_str t = S(s, n->text);
     if (!ival_parse(t.p, t.len, &v.q.v)) {
+      return unknown();
+    }
+    if (ozni_rat_cmp(v.q.v.lo, v.q.v.hi) > 0) {
+      diag_node(s, OZNI_D_TYP_reversedRange, s->file, n, &t, 1);
       return unknown();
     }
     v.q.known = true;

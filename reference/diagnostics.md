@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 148 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -892,3 +892,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
+
+## TYP033 `reversedRange`
+
+- Category: TYP
+- Severity: error
+- Message: The range <arg1> runs from high to low; write the smaller end first

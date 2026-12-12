@@ -133,6 +133,7 @@ TYP:declarationKind
 TYP:peopleCount
 TYP:pickUnmatched
 TYP:durationMissing
+TYP:reversedRange
 KIT:vesselMissing
 ASM:notEvaluated
 ASM:estimatedDuration

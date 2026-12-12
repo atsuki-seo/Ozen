@@ -361,6 +361,7 @@ diag-estimates-override = The estimates of { $arg1 } here replace those of { $ar
 diag-estimates-value-range = { $arg1 } in the estimates is { $arg2 }, which is not above 0, so this ingredient has no estimates
 diag-incomplete-model = The estimates of { $arg1 } for { $arg2 } have no { $arg3 }, so this ingredient has no estimates
 diag-cut-size-value = { $arg2 } for { $arg1 } is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
+diag-reversed-range = The range { $arg1 } runs from high to low; write the smaller end first
 
 ## Text parts
 heading-ingredients = Ingredients
