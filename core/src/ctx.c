@@ -5,9 +5,25 @@ ozni_limits ozni_default_limits(void) {
   return (ozni_limits){.steps = 1000000, .depth = 256, .nodes = 100000, .input_bytes = 1048576};
 }
 
+// A buffer whose allocation fails only marks itself failed, and some callers then drop what they were writing,
+// so every allocation of the run goes through this guard and a failure is reported as out of memory.
+static void *guard_alloc(void *ctx, size_t size) {
+  ozni_ctx *c = ctx;
+  void *p = c->user->alloc(c->user->ctx, size);
+  c->alloc_failures += p == nullptr ? 1 : 0;
+  return p;
+}
+
+static void guard_release(void *ctx, void *ptr, size_t size) {
+  ozni_ctx *c = ctx;
+  c->user->release(c->user->ctx, ptr, size);
+}
+
 bool ozni_ctx_init(ozni_ctx *c, const ozni_allocator *a, const ozni_limits *lim, const ozni_source *srcs,
                    size_t n) {
-  *c = (ozni_ctx){.allocator = a, .lim = *lim, .srcs = srcs, .nsrcs = n};
+  *c = (ozni_ctx){.user = a, .lim = *lim, .srcs = srcs, .nsrcs = n};
+  c->guard = (ozni_allocator){guard_alloc, guard_release, c};
+  c->allocator = &c->guard;
   c->arena = ozni_arena_new(a);
   if (c->arena == nullptr) {
     return false;

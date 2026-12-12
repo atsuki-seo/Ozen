@@ -547,7 +547,7 @@ char *ozni_bundle_text(const ozni_allocator *a, const ozni_limits *lim, const oz
   if (loaded && !c.oom && !ozni_apply_levels(&pr)) {
     c.oom = true;
   }
-  if (!loaded || c.oom || ozni_arena_failures(c.arena) > 0) {
+  if (!loaded || c.oom || ozni_arena_failures(c.arena) > 0 || c.alloc_failures > 0) {
     c.oom = true;
     ozni_diag_add(&c, OZNI_D_MAC_outOfMemory, (ozni_span){0, 0, 0}, 0, nullptr, 0);
   }

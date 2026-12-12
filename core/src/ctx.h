@@ -37,6 +37,9 @@ typedef struct ozni_estimates {
 
 typedef struct ozni_ctx {
   const ozni_allocator *allocator;
+  const ozni_allocator *user;
+  ozni_allocator guard;
+  uint32_t alloc_failures;
   ozni_limits lim;
   ozni_settings set;
   ozni_arena *arena;

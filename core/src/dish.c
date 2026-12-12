@@ -132,7 +132,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   if (s->c->ir_json != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
     ozni_sema_ir_json(s, n->text);
   }
-  if (s->c->set.entry == nullptr || s->entry_dish) {
+  if ((s->c->set.entry == nullptr || s->entry_dish) && !s->c->oom) {
     sched_out o;
     if (ozni_sema_schedule_dish(s, &o) && s->schedule && s->out != nullptr) {
       write_schedule(s, &o, n->text);
