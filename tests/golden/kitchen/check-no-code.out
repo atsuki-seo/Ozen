@@ -1,0 +1,3 @@
+error TYP036 checkCode check-no-code.ozen:3:3-3:38 args=["MyOptions", "none"]: check code
+result error errors=1 warnings=0 infos=0
+exit 1
