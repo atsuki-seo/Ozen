@@ -12,6 +12,8 @@ static const struct {
 #undef OZNI_LIMIT
 };
 
+static_assert(OZNI_LI_COUNT <= 32, "the context marks each limit hit in one bit of a uint32_t");
+
 void ozni_limit_hit(ozni_ctx *c, ozni_limit_id id) {
   if ((c->limits_hit >> id) & 1u) {
     return;
