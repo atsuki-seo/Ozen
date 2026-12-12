@@ -1,0 +1,8 @@
+// args: check
+ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
+  axes: doneness
+}
+recipe boiledYam(servings: 1) {
+  ingredients { yam: Yam 100 g }
+  let boiled = yam |> boil(3 min)
+}

@@ -1,0 +1,16 @@
+// args: check --options wheatFree
+ingredient UdonB : Noodle, Allergen<wheat> {
+  axes: doneness
+  leaves: allergen
+}
+recipe udon(servings: 1) {
+  ingredients { noodles: UdonB 200 g }
+  let boiled = noodles |> boil(3 min)
+}
+menu lunch(people: 1) {
+  let bowl = make udon
+  serve main { plate perPerson on Bowl { bowl } }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

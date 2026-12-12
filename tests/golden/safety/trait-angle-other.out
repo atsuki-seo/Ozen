@@ -1,0 +1,5 @@
+error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:27-2:43 args=["Vegetable", "<whatever: 3 kg>"]: trait argument ignored
+error TYP035 traitArgumentIgnored trait-angle-other.ozen:2:53-2:56 args=["Peelable", "<x>"]: trait argument ignored
+info SCH009 criticalPath trait-angle-other.ozen:5:8-5:17 args=["180 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1

@@ -1,0 +1,9 @@
+// args: check
+recipe stew(servings: 1) {
+  ingredients {
+    potato: 1 pcs
+    pork: 100 g
+  }
+  let diced = potato |> peel |> cut(dice, 20 mm)
+  let both = [diced, pork]
+}

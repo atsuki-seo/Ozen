@@ -1,0 +1,3 @@
+info SCH009 criticalPath param-angle-ok.ozen:6:8-6:15 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

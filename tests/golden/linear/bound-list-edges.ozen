@@ -1,0 +1,18 @@
+// args: check
+recipe single(servings: 1) {
+  ingredients { pork: 100 g }
+  let only = [pork]
+}
+recipe empty(servings: 1) {
+  ingredients { pork: 100 g }
+  let nothing = []
+  let cooked = pork |> fry(5 min)
+}
+recipe nested(servings: 1) {
+  ingredients {
+    potato: 1 pcs
+    pork: 100 g
+  }
+  let diced = potato |> peel |> cut(dice, 20 mm)
+  let both = [[diced], pork]
+}

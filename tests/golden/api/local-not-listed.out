@@ -413,6 +413,7 @@
 {"code":"EST009","name":"incompleteModel"},
 {"code":"EST010","name":"cutSizeValue"},
 {"code":"TYP033","name":"reversedRange"},
-{"code":"TYP034","name":"undeterminedValue"}
+{"code":"TYP034","name":"undeterminedValue"},
+{"code":"TYP035","name":"traitArgumentIgnored"}
 ]}}
 exit 0

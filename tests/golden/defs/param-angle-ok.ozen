@@ -1,0 +1,9 @@
+// args: check
+action scrub(x: Food<Peelable, shape: whole>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe carrots(servings: 1) {
+  ingredients { carrot: 1 pcs }
+  let clean = scrub(carrot)
+}
