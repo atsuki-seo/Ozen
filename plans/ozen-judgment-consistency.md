@@ -194,7 +194,10 @@ puts each rule at a gate, and lists every output it changes.
   `scripts/time-codes.txt`, when the schedule on every run made the critical path, the provisional times and the serve
   and use within a time differ between the estimates on and off; P5 moved it into the core, and the estimates layer
   check no longer leaves out the other schedule codes of a step that lost its time, nor reads the schedule layer for
-  them.
+  them. The washes (`SCH006`, `SCH007`) joined the list at the P5 gate: whether a wash is inserted or a stain left
+  depends on the order of the steps, which the times decide, and a sample whose order changed with the estimates off
+  showed it (decided by recommendation in the campaign). The same gate found that a time code given only by the run
+  at 0 was hidden, against this decision; it is now reported as possible.
 
 ### D13. Flags a command does not read, and `--help` [decided]
 
@@ -634,10 +637,10 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S56 | data | `test-check-limit-pairs.sh` `core-limit`, `core-limit-over`, `core-limit-unlisted`, `core-limit-no-golden` | keep the four limits only | P3-5 |
 | S57 | path | golden `sched/unknown-time-certain` (off and on); `G-API-ESTIMATES-LAYER` | drop the schedule with no data | P5-1 |
 | S58 | bounds | golden `sched/unknown-time-certain` | lower every severity | P5-1 |
-| S59 | bounds | golden `sched/unknown-time-possible` (the washes that depend on the order) | keep the default severity | P5-1 |
+| S59 | bounds | golden `sched/unknown-time-possible` (the washes that only the run at 0 gives) | keep the default severity | P5-1 |
 | S60 | not applied | golden `sched/unknown-time-possible` (`--strict`, `--deny washInserted`) | ignore `--strict` | P5-1 |
 | S61 | data | `test-check-estimates-layer.sh` `time-codes-ignored`, `time-codes-listed`, `schedule-lost-off` | leave every schedule code out | P2-3, P5-2 |
-| S62 | bounds | golden `estimates/schedule-per-dish` (no critical path for a dish with an unknown time) | report the run at 0 | P5-1 |
+| S62 | bounds | golden `estimates/schedule-per-dish` (no critical path for a dish with an unknown time); golden `sched/unknown-time-far` (a wash that only the far run gives) | report the run at 0 | P5-1 |
 | S63 | docs | `G-DOCS-REFERENCE` | list a retired code live | P6-1 |
 | S64 | data | refgen self-test `retired-live` | skip the retired list | P6-1 |
 | S65 | data | `test-rules-docs.sh` `retired-heading` | count retired codes again | P6-1 |
@@ -887,11 +890,13 @@ most tasks and run in order.
 - Changed output: tests/golden/record/schedule-none-sibling.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
 - Changed output: tests/golden/record/schedule-none-two.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
 - Changed output: tests/golden/record/schedule-none.ozen | * | the schedule of a dish with an unknown time is made, with its unknown steps placed at 0 (S57, D12)
-- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen --kitchen home --options today --warn washInserted | * | the estimates lower only the time codes, so the wash is a warning by --warn (S57)
+- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen --kitchen home --options today --warn washInserted | * | the estimates lower only the time codes, the washes among them (S57)
 - Changed output: tests/golden/record/schedule-none-serve-within.ozen --entry dinner --options today | * | the serve within misses for every value of the unknown time, so SCH010 keeps its severity (S58)
 - Changed output: tests/golden/sched/unknown-time-certain.ozen --entry dinner --kitchen home | * | SCH005 is an error with the estimates on and off (S57, S58)
-- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today | * | the washes that depend on the unknown time are possible: infos, warnings with --strict (S59, S60)
+- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today | * | the washes that only the run at 0 gives are possible: infos, warnings with --strict (S59, S60)
 - Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today --deny washInserted | * | --deny makes a possible wash an error (S60)
+- Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today | * | a wash that only the far run gives is not reported, and the provisional values that only the run at 0 gives are possible (S59, S62)
+- Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today --deny washInserted | * | a wash that only the far run gives is not reported, so --deny has nothing to raise (S62)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
