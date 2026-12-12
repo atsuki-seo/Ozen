@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 import argparse
 import os
+import re
 import subprocess
 import sys
 
@@ -35,10 +36,31 @@ def args_of(entry, rundir, target):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ozen", required=True)
+    ap.add_argument("--limits", default="core/src/limits.def")
     ap.add_argument("golden")
     a = ap.parse_args()
     ozen = os.path.abspath(a.ozen)
     pairs = bad = 0
+    rows = re.findall(r"^OZNI_LIMIT\((\w+),", open(a.limits, encoding="utf-8").read(), re.M)
+    folder = os.path.join(a.golden, "limits")
+    named = {re.sub(r"^internal-(\w+)-(exact|over)\.ozen$", r"\1", f) for f in
+             (os.listdir(folder) if os.path.isdir(folder) else []) if re.match(r"^internal-\w+-(exact|over)\.ozen$", f)}
+    for name in sorted(named - set(rows)):
+        bad += 1
+        print(f"not exact: limits/internal-{name}-*: no row {name} in {a.limits}", file=sys.stderr)
+    for name in rows:
+        pairs += 1
+        for side, want in (("exact", False), ("over", True)):
+            entry = os.path.join(folder, f"internal-{name}-{side}.ozen")
+            if not os.path.isfile(entry):
+                bad += 1
+                print(f"not exact: {entry}: missing", file=sys.stderr)
+                continue
+            out = subprocess.run([ozen, *args_of(entry, folder, [entry]), os.path.basename(entry)], cwd=folder,
+                                 capture_output=True, text=True, timeout=60).stdout
+            if (f'MAC005 internalLimit' in out and f'args=["{name}"' in out) != want:
+                bad += 1
+                print(f"not exact: {entry}: MAC005 {name} {'missing' if want else 'reported'}", file=sys.stderr)
     for entry, rundir, target in exact_entries(a.golden):
         args = args_of(entry, rundir, target)
         flags = [k for k, v in enumerate(args) if v in LIMITS and k + 1 < len(args) and args[k + 1].isdigit()]

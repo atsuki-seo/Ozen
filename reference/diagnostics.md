@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 152 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 153 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -916,3 +916,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std
+
+## MAC005 `internalLimit`
+
+- Category: MAC
+- Severity: error
+- Message: This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete

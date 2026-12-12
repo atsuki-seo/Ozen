@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+#ifndef OZNI_LIMITS_H
+#define OZNI_LIMITS_H
+
+#include "ctx.h"
+
+typedef enum ozni_limit_id : uint8_t {
+#define OZNI_LIMIT(name, value) OZNI_LI_##name,
+#include "limits.def"
+#undef OZNI_LIMIT
+  OZNI_LI_COUNT
+} ozni_limit_id;
+
+enum {
+#define OZNI_LIMIT(name, value) OZNI_LV_##name = value,
+#include "limits.def"
+#undef OZNI_LIMIT
+};
+
+void ozni_limit_hit(ozni_ctx *c, ozni_limit_id id);
+
+#endif

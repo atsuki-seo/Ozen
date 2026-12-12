@@ -3,6 +3,7 @@
 
 #include "defcheck.h"
 #include "lang.h"
+#include "limits.h"
 #include "resolve.h"
 #include "text.h"
 
@@ -182,7 +183,8 @@ static void leaves(checker *k, ozni_index holder, const decl_ref *action) {
 }
 
 static bool has_part(const checker *k, decl_ref decl, ozni_index name, uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
     return false;
   }
   for (ozni_index c = nd(k, decl.file, decl.node)->first; c != 0; c = nd(k, decl.file, c)->next) {
@@ -426,7 +428,8 @@ static void action(checker *k, ozni_index decl) {
 }
 
 static void know_fields(checker *k, decl_ref type, uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
     return;
   }
   for (ozni_index c = nd(k, type.file, type.node)->first; c != 0; c = nd(k, type.file, c)->next) {
@@ -1098,7 +1101,11 @@ bool ozni_config_copied(const ozni_project *pr, ozni_index file, ozni_index decl
 static bool copied(const checker *k, ozni_index decl) { return ozni_config_copied(k->pr, k->file, decl); }
 
 static bool descends(const checker *k, decl_ref type, const char *root, uint32_t depth) {
-  for (ozni_index c = depth < 32 ? nd(k, type.file, type.node)->first : 0; c != 0; c = nd(k, type.file, c)->next) {
+  if (depth >= OZNI_LV_typeDepth) {
+    ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
+  }
+  for (ozni_index c = depth < OZNI_LV_typeDepth ? nd(k, type.file, type.node)->first : 0; c != 0;
+       c = nd(k, type.file, c)->next) {
     const ozni_node *cn = nd(k, type.file, c);
     decl_ref parent;
     if (cn->kind == OZNI_N_TypeRef &&

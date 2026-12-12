@@ -40,6 +40,7 @@ MAC:fuelExhausted
 MAC:depthExceeded
 MAC:nodeLimit
 MAC:outOfMemory
+MAC:internalLimit
 TYP:dimension
 TYP:densityMissing
 TYP:vagueAmount

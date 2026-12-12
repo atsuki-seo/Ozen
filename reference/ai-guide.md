@@ -259,6 +259,7 @@ recipe salad(servings: 2) {
 | TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
 | TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…) |
 | TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std |
+| MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 
 ## Work loop
 

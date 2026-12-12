@@ -112,3 +112,7 @@ fa03b0c41c6dc3391bf3393b71a11c0aac475b51 the estimates/schedule-lowered-wash gol
 70727f622677a19e2e684be5c88f680dddd409d1 the removed/heating-own-action golden pins today's SYN018 for a call of a user's action named heating, which the removal of the built-in name heating must keep (S1823)
 8dd018b92e061b0166c154e06c5f9a63f64bca29 the estimates/section-annotations golden pins today's diagnostics of the annotations inside an estimates section, which the move of the checks of its fields to the analysis must keep (S1824)
 cefbd259c8f0c7b6cf8515a324b326d7b809713e the estimates/section-forms golden pins today's EST004 for the forms of an estimates field and the missing data of a broken section that replaces the package's, which the coverage audit found untested (S1785, S1787)
+8d444cd0c35ffa460a21887ce008ac73682966f2 the args/range-equal golden pins today's acceptance of a range whose ends are equal, which the check of reversed ranges must keep (S20)
+d8f4c9acfeabb38a6115e3ad35860a72a1a433aa the quantity/undetermined-once golden pins today's single TYP012 for a unit of size 0, which TYP034 must not repeat (S24)
+0b260f8f750587d667dde6e91557da9909632907 the defs/param-angle-ok and safety/allergen-paren goldens pin today's meaning of <...> on a parameter's type and of Allergen(...), which TYP035 must keep (S27, S28)
+894c97f13bf858f045f947b753c803f54a6f4cf9 the limits/internal-*-exact goldens pin today's outputs at each limit, which the report of MAC005 one above it must keep (S34)

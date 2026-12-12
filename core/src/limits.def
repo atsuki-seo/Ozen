@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+OZNI_LIMIT(typeDepth, 32)
+OZNI_LIMIT(containsDepth, 8)
+OZNI_LIMIT(aliasDepth, 8)
+OZNI_LIMIT(makeDepth, 16)
+OZNI_LIMIT(unitDepth, 256)
+OZNI_LIMIT(dimensions, 16)
+OZNI_LIMIT(actionParams, 32)
+OZNI_LIMIT(recipeParams, 32)
+OZNI_LIMIT(actionVariants, 32)
+OZNI_LIMIT(diners, 64)
+OZNI_LIMIT(allergens, 16)
+OZNI_LIMIT(combineItems, 64)

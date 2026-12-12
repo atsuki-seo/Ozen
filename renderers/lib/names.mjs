@@ -283,6 +283,7 @@ export const ARG_KINDS = {
   undeterminedValue: [],
   traitArgumentIgnored: [],
   checkCode: [],
+  internalLimit: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

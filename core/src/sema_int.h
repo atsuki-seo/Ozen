@@ -6,6 +6,7 @@
 
 #include "estimate_req.h"
 #include "lang.h"
+#include "limits.h"
 #include "sema.h"
 #include "text.h"
 
@@ -314,7 +315,7 @@ typedef struct ir_meta {
   uint32_t nargs;
   bool has_qty;
   uint32_t nallergens;
-  ozni_index allergens[8];
+  ozni_index allergens[OZNI_LV_allergens];
   ozni_index type;
   ozni_index part;
   bool unstated_amount;

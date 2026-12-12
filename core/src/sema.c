@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "lang.h"
+#include "limits.h"
 #include "sema.h"
 #include "sema_int.h"
 #include "text.h"
@@ -542,7 +543,8 @@ static bool unit_resolve(sema *s, unit_info *u) {
     }
     return false;
   }
-  if (s->unit_depth >= 256) {
+  if (s->unit_depth >= OZNI_LV_unitDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_unitDepth);
     return false;
   }
   u->state = 1;
@@ -600,7 +602,11 @@ void ozni_sema_build_units(sema *s) {
       for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
         const ozni_def *e = ozni_table_get(m->defs, d);
         const ozni_node *n = nd(s, m->file, e->node);
-        if (n->kind == OZNI_N_Name && ozni_table_count(s->dims) < OZNI_MAX_DIMS &&
+        if (n->kind == OZNI_N_Name && ozni_table_count(s->dims) >= OZNI_LV_dimensions &&
+            ozni_sema_dim_index(s, e->name) < 0) {
+          ozni_limit_hit(s->c, OZNI_LI_dimensions);
+        }
+        if (n->kind == OZNI_N_Name && ozni_table_count(s->dims) < OZNI_LV_dimensions &&
             ozni_sema_dim_index(s, e->name) < 0) {
           if (!ozni_table_push(s->dims, &e->name, nullptr)) {
             s->c->oom = true;
@@ -1044,7 +1050,8 @@ static bool is_part_node(const ozni_node *n) { return n->kind == OZNI_N_Marker |
 
 static bool part_lookup(sema *s, ozni_index file, ozni_index decl, ozni_index name, ozni_index *pfile,
                         ozni_index *pnode, uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   ozni_index ps = ozni_sema_child_section(s, file, decl, "parts");
@@ -1067,7 +1074,8 @@ static bool part_lookup(sema *s, ozni_index file, ozni_index decl, ozni_index na
 
 static uint32_t collect_parts(sema *s, ozni_index file, ozni_index decl, ozni_index *files, ozni_index *nodes,
                               uint32_t n, uint32_t cap, uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return n;
   }
   ozni_index ps = ozni_sema_child_section(s, file, decl, "parts");
@@ -1089,7 +1097,8 @@ static uint32_t collect_parts(sema *s, ozni_index file, ozni_index decl, ozni_in
 
 static bool part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfile, ozni_index pnode, ozni_index name,
                     uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   if (nd(s, pfile, pnode)->text == name) {
@@ -1129,7 +1138,8 @@ bool ozni_sema_prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out
 
 static bool part_prop(sema *s, const cand *c, ozni_index pfile, ozni_index pnode, const char *key, ozni_qty *out,
                       uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   ozni_index props = ozni_sema_child_section(s, pfile, pnode, "props");
@@ -1220,7 +1230,8 @@ static bool contains_prop(sema *s, ozni_index file, ozni_index decl, const char 
 }
 
 static bool decl_prop(sema *s, ozni_index file, ozni_index decl, const char *key, ozni_qty *out, uint32_t depth) {
-  if (depth > 8) {
+  if (depth > OZNI_LV_containsDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_containsDepth);
     return false;
   }
   return ozni_sema_prop_at(s, file, ozni_sema_section_field(s, file, decl, "props", key), out) ||
@@ -1435,7 +1446,7 @@ static void meta_push(sema *s, ozni_index irn, const food *out, const value *par
     m.qty = out->amount;
     m.has_qty = true;
   }
-  m.nallergens = out != nullptr ? food_allergens(s, out, m.allergens, 8) : 0;
+  m.nallergens = out != nullptr ? food_allergens(s, out, m.allergens, OZNI_LV_allergens) : 0;
   m.type = out != nullptr ? out->type : 0;
   m.part = out != nullptr ? out->part : 0;
   m.unstated_amount = out != nullptr && out->unstated;
@@ -1848,7 +1859,10 @@ static void inherit_traits(sema *s, food *into, const food *from) {
 static void add_contains_traits(sema *s, food *f, ozni_index file, ozni_index decl, uint32_t depth) {
   ozni_index field = field_first(s, file, decl, "contains");
   ozni_index rec = field != 0 ? nd(s, file, field)->first : 0;
-  if (depth > 8 || rec == 0 || nd(s, file, rec)->kind != OZNI_N_Record) {
+  if (depth > OZNI_LV_containsDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_containsDepth);
+  }
+  if (depth > OZNI_LV_containsDepth || rec == 0 || nd(s, file, rec)->kind != OZNI_N_Record) {
     return;
   }
   ozni_index hazard = named(s, LANG(Hazard));
@@ -1970,9 +1984,12 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
     }
   }
   out.ref = record_step(s, named(s, LANG(combine)), &list, 1, nullptr, mix, nullptr, 0);
-  food *ins[64];
+  food *ins[OZNI_LV_combineItems];
   uint32_t nin = 0;
-  for (uint32_t k = 0; k < n && nin < 64; k++) {
+  if (n > OZNI_LV_combineItems) {
+    ozni_limit_hit(s->c, OZNI_LI_combineItems);
+  }
+  for (uint32_t k = 0; k < n && nin < OZNI_LV_combineItems; k++) {
     if (items[k].kind == V_FOOD) {
       ins[nin++] = items[k].f;
     }
@@ -2103,7 +2120,8 @@ static bool finer_reach(const sema *s, ozni_index efile, ozni_index enode, ozni_
 }
 
 bool ozni_sema_decl_has_trait(sema *s, ozni_index file, ozni_index decl, ozni_index name, uint32_t depth) {
-  if (depth > 32) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
@@ -2315,7 +2333,10 @@ static bool type_fits(sema *s, const food *f, ozni_index afile, ozni_index type,
   if ((!defined && str_is(S(s, t->text), LANG(Food))) || type_matches(s, f, t->text)) {
     return true;
   }
-  ozni_index ty = defined && nd(s, df, dn)->kind == OZNI_N_Alias && depth < 8 ? nd(s, df, dn)->first : 0;
+  if (defined && nd(s, df, dn)->kind == OZNI_N_Alias && depth >= OZNI_LV_aliasDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_aliasDepth);
+  }
+  ozni_index ty = defined && nd(s, df, dn)->kind == OZNI_N_Alias && depth < OZNI_LV_aliasDepth ? nd(s, df, dn)->first : 0;
   while (ty != 0 && nd(s, df, ty)->kind == OZNI_N_Annotation) {
     ty = nd(s, df, ty)->next;
   }
@@ -2612,7 +2633,10 @@ static food *food_alias(sema *s, ozni_index afile, ozni_index anode, ozni_index 
   while (ty != 0 && nd(s, afile, ty)->kind == OZNI_N_Annotation) {
     ty = nd(s, afile, ty)->next;
   }
-  if (ty == 0 || depth > 8) {
+  if (ty != 0 && depth > OZNI_LV_aliasDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_aliasDepth);
+  }
+  if (ty == 0 || depth > OZNI_LV_aliasDepth) {
     return food_new(s, name);
   }
   cand cs[64];
@@ -2730,7 +2754,8 @@ static food *food_typed(sema *s, ozni_index file, ozni_index tnode, bool report,
 
 static bool type_field(sema *s, ozni_index tfile, ozni_index tnode, ozni_index name, ozni_index *ffile,
                        ozni_index *fnode, uint32_t depth) {
-  if (depth > 16) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
@@ -3016,7 +3041,8 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
 
 bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
                         uint32_t depth) {
-  if (depth > 16) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   ozni_index rargs = 0;
@@ -3069,7 +3095,8 @@ bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index 
 
 static bool spec_search(sema *s, ozni_index kfile, ozni_index knode, ozni_index *sfile, ozni_index *snode,
                         uint32_t depth) {
-  if (depth > 16) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   ozni_str name = S(s, nd(s, kfile, knode)->text);
@@ -3354,7 +3381,8 @@ static bool refers_kitchen(const sema *s, ozni_index file, ozni_index node) {
 }
 
 static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
-  if (depth > 16) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return;
   }
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
@@ -3805,8 +3833,10 @@ uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act
   uint32_t n = 0, next = action_extends(s, afile, anode, ext, 16);
   for (uint32_t e = 0; e <= next; e++) {
     ozni_index f = e == 0 ? afile : ext[e - 1].file, d = e == 0 ? anode : ext[e - 1].node;
-    for (ozni_index c = nd(s, f, d)->first; c != 0 && n < cap; c = nd(s, f, c)->next) {
-      if (nd(s, f, c)->kind == OZNI_N_Variant) {
+    for (ozni_index c = nd(s, f, d)->first; c != 0; c = nd(s, f, c)->next) {
+      if (nd(s, f, c)->kind == OZNI_N_Variant && n >= cap) {
+        ozni_limit_hit(s->c, OZNI_LI_actionVariants);
+      } else if (nd(s, f, c)->kind == OZNI_N_Variant) {
         out[n++] = (act_ref){f, c, 0};
       }
     }
@@ -3839,47 +3869,41 @@ ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text) {
   return ozni_sema_intern(s, text.p + open + 1, text.len - open - 2);
 }
 
+static uint32_t add_allergen(sema *s, ozni_index *out, uint32_t n, uint32_t cap, ozni_index k) {
+  for (uint32_t i = 0; k != 0 && i < n; i++) {
+    k = out[i] == k ? 0 : k;
+  }
+  if (k != 0 && n == cap) {
+    ozni_limit_hit(s->c, OZNI_LI_allergens);
+  } else if (k != 0) {
+    out[n++] = k;
+  }
+  return n;
+}
+
 static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap) {
   uint32_t n = 0;
-  for (ozni_index c = f->file != NONE ? nd(s, f->file, f->node)->first : 0; c != 0 && n < cap;
-       c = nd(s, f->file, c)->next) {
+  for (ozni_index c = f->file != NONE ? nd(s, f->file, f->node)->first : 0; c != 0; c = nd(s, f->file, c)->next) {
     const ozni_node *cn = nd(s, f->file, c);
     if (cn->kind == OZNI_N_TypeRef && str_is(S(s, cn->text), LANG(Allergen))) {
-      ozni_index k = ozni_sema_allergen_kind(s, src_text(s, f->file, cn));
-      if (k != 0) {
-        out[n++] = k;
-      }
+      n = add_allergen(s, out, n, cap, ozni_sema_allergen_kind(s, src_text(s, f->file, cn)));
     }
   }
-  for (ozni_index d = 0; f->allergens != nullptr && d < ozni_table_count(f->allergens) && n < cap; d++) {
-    ozni_index k = *(const ozni_index *)ozni_table_get(f->allergens, d);
-    bool dup = false;
-    for (uint32_t i = 0; i < n; i++) {
-      dup = dup || out[i] == k;
-    }
-    if (!dup) {
-      out[n++] = k;
-    }
+  for (ozni_index d = 0; f->allergens != nullptr && d < ozni_table_count(f->allergens); d++) {
+    n = add_allergen(s, out, n, cap, *(const ozni_index *)ozni_table_get(f->allergens, d));
   }
-  for (ozni_index d = 0; f->derived != nullptr && d < ozni_table_count(f->derived) && n < cap; d++) {
+  for (ozni_index d = 0; f->derived != nullptr && d < ozni_table_count(f->derived); d++) {
     ozni_str text = S(s, *(const ozni_index *)ozni_table_get(f->derived, d));
     if (ozni_sema_after_head(text, LANG(Allergen), '(').len > 0) {
-      ozni_index k = ozni_sema_allergen_kind(s, text);
-      bool dup = false;
-      for (uint32_t i = 0; i < n; i++) {
-        dup = dup || out[i] == k;
-      }
-      if (k != 0 && !dup) {
-        out[n++] = k;
-      }
+      n = add_allergen(s, out, n, cap, ozni_sema_allergen_kind(s, text));
     }
   }
   return n;
 }
 
 static void collect_allergens(sema *s, const food *f) {
-  ozni_index kinds[16];
-  uint32_t n = s->allergens != nullptr ? food_allergens(s, f, kinds, 16) : 0;
+  ozni_index kinds[OZNI_LV_allergens];
+  uint32_t n = s->allergens != nullptr ? food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;
   for (uint32_t k = 0; k < n; k++) {
     bool dup = false;
     for (ozni_index i = 0; i < ozni_table_count(s->allergens); i++) {
@@ -3954,8 +3978,8 @@ static void dirt_marks(sema *s, wmark base, ozni_index from_file, ozni_index nam
     push_mark(s, base);
     return;
   }
-  ozni_index kinds[16];
-  uint32_t n = food_allergens(s, f, kinds, 16);
+  ozni_index kinds[OZNI_LV_allergens];
+  uint32_t n = food_allergens(s, f, kinds, OZNI_LV_allergens);
   ozni_str dname = S(s, name);
   for (uint32_t k = 0; k < n; k++) {
     ozni_str kn = S(s, kinds[k]);
@@ -5052,7 +5076,11 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   ozni_index pnames[32], pnodes[32], argnodes[32];
   bool set[32];
   uint32_t np = 0;
-  for (ozni_index c = act->first; c != 0 && np < 32; c = nd(s, afile, c)->next) {
+  for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
+    if (nd(s, afile, c)->kind == OZNI_N_Param && np == OZNI_LV_actionParams) {
+      ozni_limit_hit(s->c, OZNI_LI_actionParams);
+      break;
+    }
     if (nd(s, afile, c)->kind == OZNI_N_Param) {
       pnames[np] = nd(s, afile, c)->text;
       pnodes[np] = c;
@@ -5196,12 +5224,15 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     litems[k] = nullptr;
     if (params[k].kind == V_LIST && params[k].items != nullptr) {
       uint32_t n = ozni_table_count(params[k].items);
-      value items[64];
-      for (uint32_t i = 0; i < n && i < 64; i++) {
+      value items[OZNI_LV_combineItems];
+      if (n > OZNI_LV_combineItems) {
+        ozni_limit_hit(s->c, OZNI_LI_combineItems);
+      }
+      for (uint32_t i = 0; i < n && i < OZNI_LV_combineItems; i++) {
         items[i] = *(const value *)ozni_table_get(params[k].items, i);
       }
       bool foods = true;
-      for (uint32_t i = 0; i < n && i < 64; i++) {
+      for (uint32_t i = 0; i < n && i < OZNI_LV_combineItems; i++) {
         foods = foods && items[i].kind == V_FOOD;
       }
       ozni_index ptype = 0;
@@ -5219,9 +5250,9 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
             argn = nd(s, file, arg);
           }
         }
-        uneven_addition(s, items, n < 64 ? n : 64, file, call, afile, anode);
+        uneven_addition(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, file, call, afile, anode);
         litems[k] = params[k].items;
-        params[k] = combine(s, items, n < 64 ? n : 64, file, argn != nullptr ? argn : call);
+        params[k] = combine(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, file, argn != nullptr ? argn : call);
         if (shown_of[k] < nshown) {
           shown[shown_of[k]] = params[k];
         }
@@ -7169,8 +7200,8 @@ static void check_cooked(sema *s, const food *f, ozni_index node);
 
 static void plate_allergens(sema *s, const ozni_node *plate, const ozni_node *item, const food *f) {
   uint32_t diners;
-  ozni_index list = ozni_sema_diners_list(s, &diners), kinds[16];
-  uint32_t nk = list != 0 ? food_allergens(s, f, kinds, 16) : 0;
+  ozni_index list = ozni_sema_diners_list(s, &diners), kinds[OZNI_LV_allergens];
+  uint32_t nk = list != 0 ? food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;
   for (uint32_t a = 0; a < nk; a++) {
     bool listed = false;
     for (ozni_index p = nd(s, s->ofile, list)->first; !listed && p != 0; p = nd(s, s->ofile, p)->next) {
@@ -7916,7 +7947,10 @@ static value eval_make(sema *s, const ozni_node *mk) {
   const ozni_node *call = mk->first != 0 ? nd(s, s->file, mk->first) : nullptr;
   ozni_index callee = call == nullptr ? 0 : call->kind == OZNI_N_Call ? call->first : mk->first;
   ozni_index rfile, rnode, cname = callee != 0 ? callee_name(s, s->file, callee) : 0;
-  if (cname == 0 || s->make_depth > 16 || !ozni_sema_find_def(s, cname, &rfile, &rnode)) {
+  if (s->make_depth > OZNI_LV_makeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_makeDepth);
+  }
+  if (cname == 0 || s->make_depth > OZNI_LV_makeDepth || !ozni_sema_find_def(s, cname, &rfile, &rnode)) {
     return unknown();
   }
   if (nd(s, rfile, rnode)->kind != OZNI_N_Recipe) {
@@ -7939,7 +7973,11 @@ static value eval_make(sema *s, const ozni_node *mk) {
   ozni_index shown_names[32];
   bool set[32], bad = false, unfit = false;
   uint32_t np = 0, nshown = 0, pos = 0;
-  for (ozni_index c = rec->first; c != 0 && np < 32; c = nd(s, rfile, c)->next) {
+  for (ozni_index c = rec->first; c != 0; c = nd(s, rfile, c)->next) {
+    if (nd(s, rfile, c)->kind == OZNI_N_Param && np == OZNI_LV_recipeParams) {
+      ozni_limit_hit(s->c, OZNI_LI_recipeParams);
+      break;
+    }
     if (nd(s, rfile, c)->kind == OZNI_N_Param) {
       pnames[np] = nd(s, rfile, c)->text;
       pnodes[np] = c;
@@ -8408,7 +8446,10 @@ static value eval_choose(sema *s, const ozni_node *n) {
       }
       counts[pick]++;
       total++;
-      masks[pick] |= who <= 64 ? (uint64_t)1 << (who - 1) : 0;
+      if (who > OZNI_LV_diners) {
+        ozni_limit_hit(s->c, OZNI_LI_diners);
+      }
+      masks[pick] |= who <= OZNI_LV_diners ? (uint64_t)1 << (who - 1) : 0;
     }
   } else {
     value pv;
@@ -8466,9 +8507,9 @@ static value eval_choose(sema *s, const ozni_node *n) {
     for (ozni_index p = nd(s, s->ofile, people)->first; p != 0; p = nd(s, s->ofile, p)->next) {
       bool undefined;
       uint32_t pick = diner_pick(s, p, names, k, &undefined);
-      ozni_index kinds[16];
-      uint32_t nk = pick < k && opts[pick].kind == V_FOOD ? food_allergens(s, opts[pick].f, kinds, 16) : 0;
-      for (uint32_t a = 0; a < nk && a < 64; a++) {
+      ozni_index kinds[OZNI_LV_allergens];
+      uint32_t nk = pick < k && opts[pick].kind == V_FOOD ? food_allergens(s, opts[pick].f, kinds, OZNI_LV_allergens) : 0;
+      for (uint32_t a = 0; a < nk; a++) {
         if ((reported[pick] >> a & 1) == 0 && ozni_sema_person_allergic(s, s->ofile, p, kinds[a])) {
           reported[pick] |= (uint64_t)1 << a;
           ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->file, nd(s, s->file, onodes[pick]))};
@@ -8547,7 +8588,8 @@ static value eval_choose(sema *s, const ozni_node *n) {
 }
 
 bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth) {
-  if (depth > 16) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
     return false;
   }
   if (nd(s, kfile, knode)->text == name) {
@@ -9701,7 +9743,11 @@ static bool unstated_arg_ok(sema *s, ozni_index file, const ozni_node *call, ozn
   ozni_index pnodes[32];
   bool set[32];
   uint32_t np = 0, pos = 0;
-  for (ozni_index c = act->first; c != 0 && np < 32; c = nd(s, afile, c)->next) {
+  for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
+    if (nd(s, afile, c)->kind == OZNI_N_Param && np == OZNI_LV_actionParams) {
+      ozni_limit_hit(s->c, OZNI_LI_actionParams);
+      break;
+    }
     if (nd(s, afile, c)->kind == OZNI_N_Param) {
       set[np] = false;
       pnodes[np++] = c;
