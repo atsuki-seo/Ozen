@@ -175,6 +175,20 @@ def pure(r):
                 print("      | " + l)
 
 
+def defined_functions(path):
+    text = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', " ", rulelib.read(path, "") or "", flags=re.S)
+    return set(re.findall(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{",
+                          text, re.M))
+
+
+def state(r):
+    names = [l.strip() for l in rulelib.lines("scripts/state-functions.txt") if l.strip() and not l.startswith("#")]
+    in_state = defined_functions("core/src/state.c")
+    in_sema = defined_functions("core/src/sema.c")
+    r.none("listed functions not defined in core/src/state.c", names, [n for n in names if n not in in_state])
+    r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+
+
 def std_embed(r):
     for label, sub, folder in (("embedded std = stdlib", "embedded-std", "stdlib"),
                                ("embedded estimates = estimates", "embedded-estimates", "estimates")):
@@ -332,7 +346,7 @@ def unread_fields(r):
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden,
-    "lang-items": lang_items, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
+    "lang-items": lang_items, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
     "unread-fields": unread_fields,
 }
 
