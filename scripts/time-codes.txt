@@ -1,0 +1,7 @@
+# The diagnostics whose decision reads a time: the estimates may change them (G-API-ESTIMATES-LAYER).
+ASM007 # a verdict that rests on a provisional time of the std
+ASM010 # the time an estimate gives
+SCH009 # the length of the critical path
+SCH012 # a time that is unknown
+SCH010 # a serve within a time
+SCH011 # a use within a time

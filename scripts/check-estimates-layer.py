@@ -25,6 +25,7 @@ ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
 UNKNOWN_CODE = "SCH012"
 UNKNOWN = re.compile(rf"^warning {UNKNOWN_CODE} durationUnknown ")
 SCHEDULE = set()
+TIME_CODES = set()
 CODE_ROW = re.compile(r"^OZNI_DIAG\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]{3})\s*,\s*(\w+)\s*,", re.M)
 NAMED = re.compile(r"\bOZNI_D_([A-Z]{3})_(\w+)")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
@@ -119,6 +120,22 @@ def result_line(lines):
     return f"result {status} errors={counts['error']} warnings={counts['warning']} infos={counts['info']}"
 
 
+# ASM010 and SCH012 are time codes too, but the comparison counts them against the steps that lose their time.
+def time_code(code):
+    return code in TIME_CODES and code not in ("ASM010", UNKNOWN_CODE)
+
+
+def untimed(text):
+    return "\n".join(l for l in text.splitlines() if not (DIAG.match(l) and time_code(DIAG.match(l).group(2))))
+
+
+def less(result, removed):
+    m = re.match(r"^result (\S+) errors=(\d+) warnings=(\d+) infos=(\d+)$", result)
+    e, w, i = (int(m.group(k)) for k in (2, 3, 4))
+    e, w, i = e - removed["error"], w - removed["warning"], i - removed["info"]
+    return f"result {'error' if e else 'ok'} errors={e} warnings={w} infos={i}"
+
+
 def expected_off(text, hidden):
     lines = text.splitlines()
     estimated = [DIAG.match(l) for l in lines if DIAG.match(l) and DIAG.match(l).group(2) == "ASM010"]
@@ -196,6 +213,11 @@ def compare_layer(job, ozen, timeout):
     off_status, off = run(ozen, rundir, [*base, "--estimates", "off"], timeout)
     if on is None or off is None:
         return f"{label}: timed out"
+    removed = {"error": 0, "warning": 0, "info": 0}
+    for m in map(DIAG.match, off.splitlines()):
+        if m and time_code(m.group(2)):
+            removed[m.group(1)] += 1
+    on, off = untimed(on), untimed(off)
     for line in off.splitlines():
         m = DIAG.match(line)
         if (m and own(m.group(2))) or ESTIMATES.match(line):
@@ -227,7 +249,7 @@ def compare_layer(job, ozen, timeout):
     if [l for l in want if not DIAG.match(l)] != [l for l in got if not DIAG.match(l) and not RESULT.match(l)]:
         return f"{label}: the lines other than diagnostics differ"
     results = [l for l in got if RESULT.match(l)]
-    if results and results[-1] != result_line(want):
+    if results and less(results[-1], removed) != result_line(want):
         return f"{label}: the result line with the estimates off is not {result_line(want)}"
     if errors(on) != errors(off):
         return f"{label}: {errors(on)} errors with the estimates on and {errors(off)} off"
@@ -549,7 +571,7 @@ def core_lines(text, other_estimated):
     kept = []
     for line in text.splitlines():
         m = DIAG.match(line)
-        if not m or own(m.group(2)) or m.group(2) in SCHEDULE:
+        if not m or own(m.group(2)) or m.group(2) in SCHEDULE or time_code(m.group(2)):
             continue
         if m.group(2) == UNKNOWN_CODE and m.group(4) in other_estimated:
             continue
@@ -710,6 +732,7 @@ def main():
     ap.add_argument("--layers", default=os.path.join(HERE, "..", "core", "src", "diag_layers.def"))
     ap.add_argument("--layer-list", default=os.path.join(HERE, "layers.txt"))
     ap.add_argument("--codes", default=os.path.join(HERE, "..", "core", "src", "diag_codes.def"))
+    ap.add_argument("--time-codes", default=os.path.join(HERE, "time-codes.txt"))
     ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
     ap.add_argument("--blank-input", action="store_true", help="compare each input with its estimates sections blanked")
     ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled and broken into DIR")
@@ -720,6 +743,7 @@ def main():
     if not a.dirs or not a.ozen:
         ap.error("--ozen and at least one folder are wanted")
     read_layers(a.layers)
+    TIME_CODES.update(l.split("#")[0].strip() for l in read_text(a.time_codes).splitlines() if l.split("#")[0].strip())
     if (a.ir_base or a.until_base) and not a.since:
         ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
