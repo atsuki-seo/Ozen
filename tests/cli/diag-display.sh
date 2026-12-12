@@ -11,4 +11,4 @@ recipe onionSalad {
 OZEN
 out=$("$ozen" check bad.ozen 2>&1)
 want "$?" 1 "status"
-want "$out" "$(printf 'error TYP006 stateRequired bad.ozen:5:20-5:25 args=["cut", "x", "onion"]: state required\nresult error errors=1 warnings=0 infos=0')" "display"
+want "$out" "$(printf 'info SCH009 criticalPath bad.ozen:1:8-1:18 args=["180 s"]: critical path\nerror TYP006 stateRequired bad.ozen:5:20-5:25 args=["cut", "x", "onion"]: state required\nresult error errors=1 warnings=0 infos=1')" "display"

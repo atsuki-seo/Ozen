@@ -125,7 +125,7 @@ OZEN
 same check --kitchen home --entry karubiDon
 out=$("$ozen" check --kitchen home --entry karubiDon 2>&1)
 want "$?" 0 "check --kitchen home --entry karubiDon: status"
-want "$out" "result ok errors=0 warnings=0 infos=0" "check --kitchen home --entry karubiDon"
+want "$out" "$(printf '%s\n%s' 'info ASM007 provisionalValue karubiDon.ozen:5:5-5:43 args=["plate"]: provisional value' 'result ok errors=0 warnings=0 infos=1')" "check --kitchen home --entry karubiDon"
 same check --kitchen home --entry rawKarubi
 want "$(diags text check --kitchen home --entry rawKarubi | grep -c -e '^KIT003 ' -e '^SAF001 ')" 2 "errors of rawKarubi as its own entry"
 
@@ -154,6 +154,6 @@ recipe gohan {
 OZEN
 
 same check --options typo gohan.ozen
-want "$(diags text check --options typo gohan.ozen)" 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' "check --options typo"
+want "$(diags text check --options typo gohan.ozen)" "$(printf '%s\n%s' 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' 'SCH003 gohan.ozen:19:16-19:40 ["cookRice", "microwave", "cooker", "earlier"]')" "check --options typo"
 same check --kitchen home gohan.ozen
 want "$(diags text check --kitchen home gohan.ozen)" "" "check --kitchen home"
