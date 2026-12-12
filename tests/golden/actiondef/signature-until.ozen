@@ -1,0 +1,13 @@
+// args: debug definitions
+axis heat : level { cold, hot }
+axis firmness : ordered { soft, firm }
+ingredient Tofu2 : Vegetable {
+  axes: heat, firmness, doneness
+}
+action press(x: Food) -> x<firmness: firm, doneness: done, firmness: firm> { takes 1 min }
+action heatUp(x: Food) -> x<heat: hot> { takes 1 min }
+action rinse(x: Food) -> x { takes 1 min }
+recipe tofu(servings: 1) {
+  ingredients { t: Tofu2 100 g }
+  let pressed = t |> heatUp |> rinse |> press(until: firmness >= firm)
+}
