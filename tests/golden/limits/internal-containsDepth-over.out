@@ -1,0 +1,4 @@
+error MAC005 internalLimit internal-containsDepth-over.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+info SCH009 criticalPath internal-containsDepth-over.ozen:41:8-41:12 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1

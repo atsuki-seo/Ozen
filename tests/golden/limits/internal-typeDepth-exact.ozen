@@ -1,0 +1,42 @@
+// args: check
+trait T0 {
+  parts: tip
+}
+trait T1 : T0
+trait T2 : T1
+trait T3 : T2
+trait T4 : T3
+trait T5 : T4
+trait T6 : T5
+trait T7 : T6
+trait T8 : T7
+trait T9 : T8
+trait T10 : T9
+trait T11 : T10
+trait T12 : T11
+trait T13 : T12
+trait T14 : T13
+trait T15 : T14
+trait T16 : T15
+trait T17 : T16
+trait T18 : T17
+trait T19 : T18
+trait T20 : T19
+trait T21 : T20
+trait T22 : T21
+trait T23 : T22
+trait T24 : T23
+trait T25 : T24
+trait T26 : T25
+trait T27 : T26
+trait T28 : T27
+trait T29 : T28
+trait T30 : T29
+trait T31 : T30
+ingredient Leaf : T31 {
+  axes: doneness
+}
+recipe dish(servings: 1) {
+  ingredients { leaf: Leaf 100 g }
+  let tip = leaf |> boil(3 min)
+}

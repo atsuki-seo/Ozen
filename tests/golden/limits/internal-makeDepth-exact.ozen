@@ -1,0 +1,56 @@
+// args: check
+recipe r0(servings: 1) {
+  let done = make r1
+}
+recipe r1(servings: 1) {
+  let done = make r2
+}
+recipe r2(servings: 1) {
+  let done = make r3
+}
+recipe r3(servings: 1) {
+  let done = make r4
+}
+recipe r4(servings: 1) {
+  let done = make r5
+}
+recipe r5(servings: 1) {
+  let done = make r6
+}
+recipe r6(servings: 1) {
+  let done = make r7
+}
+recipe r7(servings: 1) {
+  let done = make r8
+}
+recipe r8(servings: 1) {
+  let done = make r9
+}
+recipe r9(servings: 1) {
+  let done = make r10
+}
+recipe r10(servings: 1) {
+  let done = make r11
+}
+recipe r11(servings: 1) {
+  let done = make r12
+}
+recipe r12(servings: 1) {
+  let done = make r13
+}
+recipe r13(servings: 1) {
+  let done = make r14
+}
+recipe r14(servings: 1) {
+  let done = make r15
+}
+recipe r15(servings: 1) {
+  let done = make r16
+}
+recipe r16(servings: 1) {
+  let done = make r17
+}
+recipe r17(servings: 1) {
+  ingredients { water: 100 ml }
+  let done = boil(water, 1 min)
+}

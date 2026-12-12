@@ -1,0 +1,15 @@
+// args: check
+alias A1 = Rice
+alias A2 = A1
+alias A3 = A2
+alias A4 = A3
+alias A5 = A4
+alias A6 = A5
+alias A7 = A6
+alias A8 = A7
+alias A9 = A8
+alias A10 = A9
+recipe dish(servings: 1) {
+  ingredients { rice: A10 300 g }
+  let done = wash(rice)
+}

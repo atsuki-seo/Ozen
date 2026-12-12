@@ -1,0 +1,14 @@
+// args: check --options today
+recipe juice {
+  ingredients {
+    banana: 1 pcs
+    milk: 200 ml
+  }
+  let blended = blend([banana, milk])
+}
+menu meal(people: 65) {
+  let drink = choose perPerson from { make juice, buy Milk 200 ml }
+}
+options today {
+  diners: [Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }, Diner { picks: [juice] }]
+}

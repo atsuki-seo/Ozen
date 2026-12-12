@@ -1,0 +1,5 @@
+error MAC005 internalLimit internal-typeDepth-over.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
+error TYP015 type internal-typeDepth-over.ozen:3:10-3:13 args=["Section", "Value"]: type
+info SCH009 criticalPath internal-typeDepth-over.ozen:40:8-40:12 args=["180 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1

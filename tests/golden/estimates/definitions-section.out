@@ -416,6 +416,7 @@
 {"code":"TYP033","name":"reversedRange"},
 {"code":"TYP034","name":"undeterminedValue"},
 {"code":"TYP035","name":"traitArgumentIgnored"},
-{"code":"TYP036","name":"checkCode"}
+{"code":"TYP036","name":"checkCode"},
+{"code":"MAC005","name":"internalLimit"}
 ]}
 exit 0

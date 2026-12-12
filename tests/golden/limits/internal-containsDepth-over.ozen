@@ -1,0 +1,44 @@
+// args: check
+ingredient C0 : Allergen(egg) {
+  axes: doneness
+}
+ingredient C1 {
+  axes: doneness
+  contains: { C0: 100 % }
+}
+ingredient C2 {
+  axes: doneness
+  contains: { C1: 100 % }
+}
+ingredient C3 {
+  axes: doneness
+  contains: { C2: 100 % }
+}
+ingredient C4 {
+  axes: doneness
+  contains: { C3: 100 % }
+}
+ingredient C5 {
+  axes: doneness
+  contains: { C4: 100 % }
+}
+ingredient C6 {
+  axes: doneness
+  contains: { C5: 100 % }
+}
+ingredient C7 {
+  axes: doneness
+  contains: { C6: 100 % }
+}
+ingredient C8 {
+  axes: doneness
+  contains: { C7: 100 % }
+}
+ingredient C9 {
+  axes: doneness
+  contains: { C8: 100 % }
+}
+recipe dish(servings: 1) {
+  ingredients { chain: C9 100 g }
+  let done = chain |> boil(3 min)
+}

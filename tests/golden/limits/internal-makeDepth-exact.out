@@ -1,0 +1,20 @@
+info SCH009 criticalPath internal-makeDepth-exact.ozen:2:8-2:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:5:8-5:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:8:8-8:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:11:8-11:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:14:8-14:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:17:8-17:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:20:8-20:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:23:8-23:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:26:8-26:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:29:8-29:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:32:8-32:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:35:8-35:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:38:8-38:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:41:8-41:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:44:8-44:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:47:8-47:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:50:8-50:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-exact.ozen:53:8-53:11 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=18
+exit 0

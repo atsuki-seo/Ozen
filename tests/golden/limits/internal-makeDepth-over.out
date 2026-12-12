@@ -1,0 +1,22 @@
+error MAC005 internalLimit internal-makeDepth-over.ozen:1:1-1:1 args=["makeDepth", "16"]: internal limit
+info SCH009 criticalPath internal-makeDepth-over.ozen:2:8-2:10 args=["0 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:5:8-5:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:8:8-8:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:11:8-11:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:14:8-14:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:17:8-17:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:20:8-20:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:23:8-23:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:26:8-26:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:29:8-29:10 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:32:8-32:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:35:8-35:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:38:8-38:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:41:8-41:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:44:8-44:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:47:8-47:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:50:8-50:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:53:8-53:11 args=["60 s"]: critical path
+info SCH009 criticalPath internal-makeDepth-over.ozen:56:8-56:11 args=["60 s"]: critical path
+result error errors=1 warnings=0 infos=19
+exit 1

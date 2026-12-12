@@ -1,0 +1,8 @@
+// args: check
+recipe side(servings: Count = 1, p1: Count = 1, p2: Count = 1, p3: Count = 1, p4: Count = 1, p5: Count = 1, p6: Count = 1, p7: Count = 1, p8: Count = 1, p9: Count = 1, p10: Count = 1, p11: Count = 1, p12: Count = 1, p13: Count = 1, p14: Count = 1, p15: Count = 1, p16: Count = 1, p17: Count = 1, p18: Count = 1, p19: Count = 1, p20: Count = 1, p21: Count = 1, p22: Count = 1, p23: Count = 1, p24: Count = 1, p25: Count = 1, p26: Count = 1, p27: Count = 1, p28: Count = 1, p29: Count = 1, p30: Count = 1, p31: Count = 1, p32: Count = 1) {
+  ingredients { rice: 300 g }
+  let done = wash(rice)
+}
+recipe dish(servings: 1) {
+  let done = make side
+}

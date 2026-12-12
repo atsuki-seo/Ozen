@@ -1,0 +1,135 @@
+// args: check
+action blend(x: Food) -> x {
+  variant v1 {
+    uses hands
+    takes 1 min
+  }
+  variant v2 {
+    uses hands
+    takes 1 min
+  }
+  variant v3 {
+    uses hands
+    takes 1 min
+  }
+  variant v4 {
+    uses hands
+    takes 1 min
+  }
+  variant v5 {
+    uses hands
+    takes 1 min
+  }
+  variant v6 {
+    uses hands
+    takes 1 min
+  }
+  variant v7 {
+    uses hands
+    takes 1 min
+  }
+  variant v8 {
+    uses hands
+    takes 1 min
+  }
+  variant v9 {
+    uses hands
+    takes 1 min
+  }
+  variant v10 {
+    uses hands
+    takes 1 min
+  }
+  variant v11 {
+    uses hands
+    takes 1 min
+  }
+  variant v12 {
+    uses hands
+    takes 1 min
+  }
+  variant v13 {
+    uses hands
+    takes 1 min
+  }
+  variant v14 {
+    uses hands
+    takes 1 min
+  }
+  variant v15 {
+    uses hands
+    takes 1 min
+  }
+  variant v16 {
+    uses hands
+    takes 1 min
+  }
+  variant v17 {
+    uses hands
+    takes 1 min
+  }
+  variant v18 {
+    uses hands
+    takes 1 min
+  }
+  variant v19 {
+    uses hands
+    takes 1 min
+  }
+  variant v20 {
+    uses hands
+    takes 1 min
+  }
+  variant v21 {
+    uses hands
+    takes 1 min
+  }
+  variant v22 {
+    uses hands
+    takes 1 min
+  }
+  variant v23 {
+    uses hands
+    takes 1 min
+  }
+  variant v24 {
+    uses hands
+    takes 1 min
+  }
+  variant v25 {
+    uses hands
+    takes 1 min
+  }
+  variant v26 {
+    uses hands
+    takes 1 min
+  }
+  variant v27 {
+    uses hands
+    takes 1 min
+  }
+  variant v28 {
+    uses hands
+    takes 1 min
+  }
+  variant v29 {
+    uses hands
+    takes 1 min
+  }
+  variant v30 {
+    uses hands
+    takes 1 min
+  }
+  variant v31 {
+    uses hands
+    takes 1 min
+  }
+  variant v32 {
+    uses hands
+    takes 1 min
+  }
+}
+recipe dish(servings: 1) {
+  ingredients { rice: 300 g }
+  let done = blend(rice)
+}
