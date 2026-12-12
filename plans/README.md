@@ -37,4 +37,4 @@ Two files here are lists of candidates, not plans, and are not started:
 
 The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
 2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
-decided, and bring it to 5,656 lines (2,016 fewer).
+decided, and bring it to 5,656 lines (2,016 fewer). The owner chose to keep those smoke cases (2026-12-12).
