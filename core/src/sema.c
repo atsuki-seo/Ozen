@@ -3759,9 +3759,8 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
     }
   }
   if (result.kind == V_FOOD && output != 0 &&
-      !(ozni_sema_output_param(s, afile, anode, output) != 0
-            ? ozni_sema_alts_ok(s, result.f, result.f, afile, output, 0)
-            : ozni_sema_satisfies(s, result.f, afile, output))) {
+      !ozni_sema_matches(s, result.f, result.f, afile, output,
+                         ozni_sema_output_param(s, afile, anode, output) != 0 ? MATCH_NO_TYPE : 0, 0)) {
     ozni_buf b = {.a = s->c->allocator};
     put_food_type(s, &b, result.f);
     if (b.failed) {
@@ -6936,7 +6935,8 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
       only = alt;
     }
   }
-  bool whole = ozni_sema_output_satisfies(s, f, file, type, nalts == 1 ? MATCH_NO_CONTAINS : 0);
+  bool whole =
+      ozni_sema_matches(s, f, f, file, type, MATCH_RESULT | MATCH_ARGS | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
   bool parts = true;
   for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
     parts = parts && (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a, MATCH_ARGS));
@@ -7138,7 +7138,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
     }
     if (v.kind == V_FOOD && s->dry == 0) {
       ozni_index ptype = field_type_node(s, rfile, pnodes[k]);
-      if (ptype != 0 && v.f->file != NONE && !ozni_sema_satisfies(s, v.f, rfile, ptype)) {
+      if (ptype != 0 && v.f->file != NONE && !ozni_sema_matches(s, v.f, v.f, rfile, ptype, 0, 0)) {
         ozni_str args[3] = {S(s, rec->text), S(s, pnames[k]), src_text(s, s->file, nd(s, s->file, vnode))};
         diag_node(s, OZNI_D_TYP_stateRequired, s->file, nd(s, s->file, vnode), args, 3);
         unfit = true;

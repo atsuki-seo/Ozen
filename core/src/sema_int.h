@@ -44,7 +44,7 @@ typedef struct set_item {
   const value_args *args;
 } set_item;
 
-enum { MATCH_ARGS = 1, MATCH_NO_CONTAINS = 2 };
+enum { MATCH_ARGS = 1, MATCH_NO_CONTAINS = 2, MATCH_RESULT = 4, MATCH_NO_TYPE = 8 };
 
 typedef struct cand {
   ozni_index type;
@@ -573,10 +573,9 @@ int ozni_sema_axis_value_index(const sema *s, const axis_state *st, ozni_index n
 bool ozni_sema_find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *xf, ozni_index *xn);
 bool ozni_sema_food_has(sema *s, const food *f, ozni_index name);
 void ozni_sema_put_value_args(sema *s, ozni_buf *b, const value_args *args);
-bool ozni_sema_alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode);
-bool ozni_sema_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type);
+bool ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode,
+                       uint32_t depth);
 bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode, unsigned mode);
-bool ozni_sema_output_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type, unsigned mode);
 void ozni_sema_apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_type, const value *params,
                              const ozni_index *pnames, const bool *set, uint32_t np, ozni_index cfile,
                              const ozni_node *call);

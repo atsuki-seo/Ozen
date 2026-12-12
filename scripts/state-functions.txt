@@ -17,12 +17,10 @@ args_size
 type_matches
 value_args_match
 satisfies_alt
-ozni_sema_alts_ok
+alts_ok
 type_fits
-satisfies_at
-ozni_sema_satisfies
+ozni_sema_matches
 ozni_sema_contains_ok
-ozni_sema_output_satisfies
 say_coarser
 effect_args
 leaf_effects

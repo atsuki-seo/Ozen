@@ -386,7 +386,7 @@ static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index 
   return true;
 }
 
-bool ozni_sema_alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode) {
+static bool alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode) {
   for (ozni_index ta = nd(s, afile, type)->first; ta != 0; ta = nd(s, afile, ta)->next) {
     if (nd(s, afile, ta)->kind != OZNI_N_TypeArgs) {
       continue;
@@ -405,9 +405,6 @@ bool ozni_sema_alts_ok(sema *s, const food *whole, const food *f, ozni_index afi
   return true;
 }
 
-static bool satisfies_at(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type,
-                         uint32_t depth);
-
 static bool type_fits(sema *s, const food *f, ozni_index afile, ozni_index type, uint32_t depth) {
   const ozni_node *t = nd(s, afile, type);
   ozni_index df, dn;
@@ -425,28 +422,35 @@ static bool type_fits(sema *s, const food *f, ozni_index afile, ozni_index type,
   bool is_union = ty != 0 && nd(s, df, ty)->kind == OZNI_N_UnionType;
   bool fits = false;
   for (ozni_index m = is_union ? nd(s, df, ty)->first : ty; m != 0 && !fits; m = is_union ? nd(s, df, m)->next : 0) {
-    fits = nd(s, df, m)->kind == OZNI_N_TypeRef && satisfies_at(s, f, f, df, m, depth + 1);
+    fits = nd(s, df, m)->kind == OZNI_N_TypeRef && ozni_sema_matches(s, f, f, df, m, 0, depth + 1);
   }
   return fits;
 }
 
-static bool satisfies_at(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type,
-                         uint32_t depth) {
-  if (nd(s, afile, type)->kind != OZNI_N_TypeRef) {
+bool ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode,
+                       uint32_t depth) {
+  const ozni_node *t = nd(s, afile, type);
+  if ((mode & MATCH_NO_TYPE) != 0) {
+    return alts_ok(s, whole, f, afile, type, mode);
+  }
+  if (t->kind != OZNI_N_TypeRef) {
     return true;
   }
-  if (!type_fits(s, whole, afile, type, depth)) {
+  if ((mode & MATCH_RESULT) != 0) {
+    ozni_index df, dn;
+    if (ozni_sema_find_from(s, afile, t->text, &df, &dn) &&
+        !(nd(s, df, dn)->kind == OZNI_N_Alias ? type_fits(s, whole, afile, type, depth)
+                                               : type_matches(s, whole, t->text))) {
+      return false;
+    }
+  } else if (!type_fits(s, whole, afile, type, depth)) {
     for (uint32_t i = 0; i < leaves(f); i++) {
       if (!composite(whole) || (leaf(f, i)->file != NONE && !type_fits(s, leaf(f, i), afile, type, depth))) {
         return false;
       }
     }
   }
-  return ozni_sema_alts_ok(s, whole, f, afile, type, 0);
-}
-
-bool ozni_sema_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type) {
-  return satisfies_at(s, f, f, afile, type, 0);
+  return alts_ok(s, whole, f, afile, type, mode);
 }
 
 bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode, unsigned mode) {
@@ -465,27 +469,11 @@ bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index 
       continue;
     }
     any = true;
-    if (!ozni_sema_alts_ok(s, c, c, afile, type, mode & MATCH_ARGS)) {
+    if (!ozni_sema_matches(s, c, c, afile, type, MATCH_NO_TYPE | (mode & MATCH_ARGS), 0)) {
       return false;
     }
   }
   return any;
-}
-
-bool ozni_sema_output_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type, unsigned mode) {
-  const ozni_node *t = nd(s, afile, type);
-  if (t->kind != OZNI_N_TypeRef) {
-    return true;
-  }
-  ozni_index df, dn;
-  bool defined = ozni_sema_find_from(s, afile, t->text, &df, &dn);
-  if (defined && nd(s, df, dn)->kind == OZNI_N_Alias) {
-    return type_fits(s, f, afile, type, 0) && ozni_sema_alts_ok(s, f, f, afile, type, MATCH_ARGS | mode);
-  }
-  if (defined && !type_matches(s, f, t->text)) {
-    return false;
-  }
-  return ozni_sema_alts_ok(s, f, f, afile, type, MATCH_ARGS | mode);
 }
 
 typedef struct {
@@ -724,7 +712,7 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   ozni_index food_type = required == 1 ? field_type_node(s, file, param) : 0;
   if (food_type == 0 || output == 0 || nd(s, file, food_type)->kind != OZNI_N_TypeRef ||
       !str_is(S(s, nd(s, file, food_type)->text), LANG(Food)) ||
-      ozni_sema_output_param(s, file, node, output) != param || !ozni_sema_satisfies(s, f, file, food_type)) {
+      ozni_sema_output_param(s, file, node, output) != param || !ozni_sema_matches(s, f, f, file, food_type, 0, 0)) {
     return false;
   }
   food *trial = ozni_sema_food_copy(s, f);
@@ -734,7 +722,7 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   s->quiet++;
   ozni_sema_apply_effects(s, trial, file, output, nullptr, nullptr, nullptr, 0, file, act);
   s->quiet--;
-  return ozni_sema_satisfies(s, trial, afile, ptype);
+  return ozni_sema_matches(s, trial, trial, afile, ptype, 0, 0);
 }
 
 static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index anode, ozni_index ptype, ozni_str arg) {
@@ -770,7 +758,7 @@ static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index ano
 
 bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                               ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
-  if (ptype == 0 || pf->file == NONE || satisfies_at(s, whole, pf, afile, ptype, 0)) {
+  if (ptype == 0 || pf->file == NONE || ozni_sema_matches(s, whole, pf, afile, ptype, 0, 0)) {
     return true;
   }
   const ozni_node *act = nd(s, afile, anode);
@@ -788,7 +776,7 @@ bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_i
     one.pnode = cd->pnode;
     one.ncands = 0;
     one.cands = nullptr;
-    if (satisfies_at(s, whole == pf ? &one : whole, &one, afile, ptype, 0)) {
+    if (ozni_sema_matches(s, whole == pf ? &one : whole, &one, afile, ptype, 0, 0)) {
       some = true;
     } else if (failing == 0) {
       failing = cd->part != 0 ? cd->part : cd->type;
