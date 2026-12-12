@@ -110,7 +110,7 @@ def golden(r):
 
 
 def lang_items(r):
-    lines = [l for l in rulelib.lines("scripts/lang-items-allow.txt") if l.strip()]
+    lines = rulelib.lines("scripts/lang-items-allow.txt")
     r.none("allow lines without a reason", lines, [l for l in lines if not re.match(r"[A-Za-z]+ +# .+", l)])
 
 

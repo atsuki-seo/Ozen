@@ -192,17 +192,18 @@ def reference(r, ozen=OZ):
     r.want("guide size", size is not None and size <= 65536, "ok")
     printed = ozen_stdout(ozen, ["debug", "fields"]).split("\n")
     r.ge1("fields printed", len([l for l in printed if l.strip()]))
-    fields = sorted({l.split()[1] for l in printed if len(l.split()) > 1})
+    fields = sorted({l.split()[1] if len(l.split()) > 1 else "" for l in printed if l.strip()})
     language = "\n".join(text_lines("reference/language.md"))
-    r.none("fields missing in the reference", len(fields), [f for f in fields if "`%s`" % f not in language])
+    r.none("fields missing in the reference", len(fields), [f or "(a line without a field)" for f in fields
+                                                            if not f or "`%s`" % f not in language])
 
 
 def no_old_forms(r):
     pathspec = ["*.ozen", "README.md", "cli/README.md", "reference/*.md", "docs/concept.md", "site/index.html"]
     exclude = [":!tests/golden/removed", ":!tests/golden/silent", ":!tests/golden/people/diner-type.ozen",
                ":!tests/golden/people/allergy-undefined-record-fields.ozen"]
-    empty = [p for p in pathspec if not rulelib.tracked([p] + exclude)]
-    r.none("old forms: pathspecs that match no tracked file", len(pathspec), empty)
+    empty = [p for p in pathspec if not rulelib.tracked([p] + exclude)] + [x for x in exclude if not rulelib.tracked(x[2:])]
+    r.none("old forms: pathspecs that match no tracked file", len(pathspec) + len(exclude), empty)
     r.grep0("old forms", r": T[<,)]|-> T\b|uses [^\\n]* for |kitchen [A-Za-z]+ *: *Options|(^|[^A-Za-z])Person \{|people: \[",
             pathspec + exclude)
 

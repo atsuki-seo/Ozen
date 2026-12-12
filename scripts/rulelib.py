@@ -77,8 +77,9 @@ class Report:
 
     def grep0(self, label, pattern, pathspec, flags=0, exclude=()):
         """No line of the tracked files of pathspec matches pattern; fails when pathspec matches no tracked file."""
-        files = [f for f in tracked(pathspec) if not any(fnmatch.fnmatch(f, x) for x in exclude)]
-        found = []
+        all_files = tracked(pathspec)
+        files = [f for f in all_files if not any(fnmatch.fnmatch(f, x) for x in exclude)]
+        found = ["exclude %s matches no file" % x for x in exclude if not any(fnmatch.fnmatch(f, x) for f in all_files)]
         rx = re.compile(pattern, flags)
         for f in files:
             try:

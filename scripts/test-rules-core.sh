@@ -146,6 +146,8 @@ r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n'
 expect lang-items-clean "$r" 0 "lang-items: 1 checks, 0 failed" lang-items
 printf 'discard\n' >> "$r/scripts/lang-items-allow.txt"
 expect lang-items-no-reason "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
+r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n\n' > "$r/scripts/lang-items-allow.txt"
+expect lang-items-blank-line "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/lang-items-allow.txt"
 expect lang-items-empty-input "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
 

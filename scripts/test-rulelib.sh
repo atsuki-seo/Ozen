@@ -34,6 +34,7 @@ def none_empty(r): r.none("none", [], [])
 def none_found(r): r.none("none", ["a"], ["a:1: x"])
 def grep_found(r): r.grep0("grep0", r"TODO", "docs")
 def grep_no_files(r): r.grep0("grep0", r"TODO", "nothing/*")
+def grep_exclude_gone(r): r.grep0("grep0", r"NOPE", "docs", exclude=("docs/gone.txt",))
 def eq_zero(r): r.eq("count", 0, 0)
 def same_empty(r): r.same("same", "", "")
 def nothing(r): pass
@@ -66,6 +67,7 @@ expect none-empty 1 "none_empty: 1 checks, 1 failed" none_empty
 expect none-found 1 "none_found: 1 checks, 1 failed" none_found
 expect grep0-found 1 "grep_found: 1 checks, 1 failed" grep_found
 expect grep0-no-files 1 "grep_no_files: 1 checks, 1 failed" grep_no_files
+expect grep0-exclude-gone 1 "grep_exclude_gone: 1 checks, 1 failed" grep_exclude_gone
 expect eq-zero 1 "eq_zero: 1 checks, 1 failed" eq_zero
 expect same-empty 1 "same_empty: 1 checks, 1 failed" same_empty
 expect empty-input 1 "nothing: 0 checks, 0 failed" nothing

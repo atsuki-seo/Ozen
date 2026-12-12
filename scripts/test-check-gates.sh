@@ -244,6 +244,9 @@ r=$(new_repo); printf '#!/bin/sh\ngit rev-list fb-start..HEAD | wc -l\n' > "$r/s
 expect tag-range-in-script "$r" plans 1 '^scripts/one.sh: fb-start$'
 r=$(new_repo); swap_line "$r/ci/goals.tsv" "$ONE_ROW" "$(row G-AA-ONE lint all - 'grep -c x plans/p.md' '^([1-9][0-9]*)$' -)"
 expect plan-path-in-table "$r" plans 1 '^ci/goals.tsv: plans/$'
+r=$(new_repo); mkdir -p "$r/tools/x"; printf 'import sys\nPLAN = "plans/p.md"\n' > "$r/tools/x/lists.py"
+printf '#!/bin/sh\npython3 -m tools.x.lists\n' > "$r/scripts/build.sh"
+expect plan-path-in-named-tool "$r" plans 1 '^tools/x/lists.py: plans/$'
 r=$(new_repo); printf '#!/bin/sh\ngrep -cF "| plans/ |" README.md\n' > "$r/scripts/one.sh"
 printf 'scripts/one.sh\t"| plans/ |"\ttext\n' >> "$r/scripts/plan-deps-exceptions.txt"
 expect text-exception "$r" plans 0 '^plans: [0-9]+ files, 0 findings$'

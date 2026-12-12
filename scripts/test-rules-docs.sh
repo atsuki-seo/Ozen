@@ -134,7 +134,11 @@ old_forms_repo() {
   local d f
   d=$(new_repo)
   mkdir -p "$d/cli" "$d/reference" "$d/docs" "$d/site"
-  for f in README.md cli/README.md reference/a.md docs/concept.md site/index.html a.ozen; do printf 'clean\n' > "$d/$f"; done
+  mkdir -p "$d/tests/golden/removed" "$d/tests/golden/silent" "$d/tests/golden/people"
+  for f in README.md cli/README.md reference/a.md docs/concept.md site/index.html a.ozen tests/golden/removed/x.ozen \
+    tests/golden/silent/x.ozen tests/golden/people/diner-type.ozen tests/golden/people/allergy-undefined-record-fields.ozen; do
+    printf 'clean\n' > "$d/$f"
+  done
   printf '%s\n' "$d"
 }
 
@@ -142,6 +146,8 @@ d=$(old_forms_repo)
 expect old-forms-clean "$d" 0 "no-old-forms: 2 checks, 0 failed" no-old-forms
 d=$(old_forms_repo); printf 'let x: T<int>\n' > "$d/a.ozen"
 expect old-forms-found "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+d=$(old_forms_repo); rm "$d/tests/golden/people/diner-type.ozen"
+expect old-forms-exclude-gone "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
 d=$(old_forms_repo); rm "$d/site/index.html"
 expect old-forms-pathspec-missing "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
 d=$(new_repo)

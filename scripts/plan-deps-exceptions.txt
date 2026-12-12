@@ -21,3 +21,5 @@ scripts/red-first-exceptions.txt	at lb-start	the reason of an exception names th
 scripts/test-check-gates.sh	plan-path-in-script	the finding that this case expects
 scripts/test-check-gates.sh	plan-path-in-table	the finding that this case expects
 scripts/test-check-gates.sh	the form of a plan gate	the exception of the fixture repository for its copy of scripts/goals.py
+scripts/test-check-gates.sh	plan-path-in-named-tool	the finding that this case expects
+scripts/test-check-gates.sh	PLAN = "plans/p.md"	a plan path in a fixture tool

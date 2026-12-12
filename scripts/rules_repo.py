@@ -310,8 +310,8 @@ def release_published(r):
     os.makedirs(d)
     got = "download failed"
     if sh(["gh", "release", "download", t, "-D", d])[1] == 0:
-        sums, _ = sh(["sha256sum", "-c", "SHA256SUMS"], cwd=d, env=dict(os.environ, LC_ALL="C"))
-        n_ok = sum(1 for l in sums.split("\n") if l.endswith(": OK"))
+        sums, st = sh(["sha256sum", "-c", "SHA256SUMS"], cwd=d, env=dict(os.environ, LC_ALL="C"))
+        n_ok = sum(1 for l in sums.split("\n") if l.endswith(": OK")) if st == 0 else "sha256sum exit %d" % st
         if sh(["tar", "xzf", "ozen-%s-linux-x86_64.tar.gz" % v], cwd=d)[1] == 0:
             ver = sh([os.path.join("ozen-" + v, "bin", "ozen"), "--version"], cwd=d)[0].rstrip("\n")
             got = "%d\n%s" % (n_ok, ver)
@@ -362,7 +362,7 @@ def selftests(r):
     last = out.strip().split("\n")[-1] if out.strip() else ""
     m = re.search(r", ([0-9]+) skipped$", last)
     skipped = int(m.group(1)) if m else 0
-    n = sum(1 for l in text_lines("scripts/selftests.txt") if not l.startswith("#") and len(l.split()) >= 2 and not re.search(r" @[a-z]", l))
+    n = sum(1 for l in text_lines("scripts/selftests.txt") if not l.lstrip().startswith("#") and len(l.split()) >= 2 and not re.search(r" @[a-z]", l))
     r.ge1("self-tests run here", n - skipped)
 
 

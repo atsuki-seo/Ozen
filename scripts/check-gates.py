@@ -431,6 +431,25 @@ def cmd_lists(repo):
     return len(order), "goals", findings
 
 
+PATH_WORD = re.compile(r"[\w.+-]+(?:/[\w.+-]+)+")
+MODULE_WORD = re.compile(r"(?<![\w.])(?:tools|scripts|tests)(?:\.\w+)+")
+
+
+def reached(repo):
+    """The tracked files under SCANNED, and the scripts that they name, to any depth."""
+    files = {f for f in repo.tracked if f.startswith(SCANNED)}
+    queue = sorted(files)
+    while queue:
+        text = repo.read(queue.pop()) or ""
+        named = [m.group(0) for m in PATH_WORD.finditer(text)]
+        named += [m.group(0).replace(".", "/") + ".py" for m in MODULE_WORD.finditer(text)]
+        for p in named:
+            if p in repo.tracked and p not in files and repo.is_script(p):
+                files.add(p)
+                queue.append(p)
+    return files
+
+
 def cmd_plans(repo):
     """No gate reads a plan or a plan's tag: the table and the files under SCANNED, but the lines excused."""
     findings = []
@@ -448,7 +467,7 @@ def cmd_plans(repo):
             continue
         exceptions.append((f, text))
     tags = repo_tags(repo)
-    files = sorted(f for f in repo.tracked if f.startswith(SCANNED) and f != "scripts/plan-deps-exceptions.txt")
+    files = sorted(reached(repo) - {"scripts/plan-deps-exceptions.txt"})
     for f in files:
         seen = set()
         text = repo.read(f) or ""

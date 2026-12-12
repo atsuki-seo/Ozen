@@ -298,7 +298,7 @@ def plat_android(r):
     linux = cat(a + "/digest-linux/digest.txt")
     r.ge1("linux digest", len([l for l in linux.split("\n") if l]))
     r.eq("android digest", linux, cat(a + "/digest-android/digest.txt"))
-    abis = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(a + "/android-libs/*/libozen.so"))
+    abis = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(a + "/android-libs/**/libozen.so", recursive=True))
     r.eq("android ABIs", "arm64-v8a armeabi-v7a x86 x86_64 ", "".join(x + " " for x in abis))
 
 
