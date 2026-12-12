@@ -27,10 +27,24 @@ base, check, analysis, schedule, output, driver and entry.
 | entry | the public API (`api.c`, `include/ozen.h`) and the `ozen` command |
 
 A file may include and call only what its own layer and the layers to its left define;
-output files report no diagnostic, the check does not read which outputs were asked for, the
-analysis reports only its own codes, and no other layer names them. `scripts/check-layers.py` checks these rules, and
+output files report no diagnostic and call no function that reports one, the check does not read
+which outputs were asked for, a file of the base, check or schedule layer reports only the codes of its own layer
+(`diag_layers.def`), the analysis reports only its own codes, and no other layer names them.
+`scripts/check-layers.py` checks these rules, and
 [`scripts/layer-exceptions.txt`](../scripts/layer-exceptions.txt) lists the uses that are
 allowed until a later plan removes them.
+
+The check reads the text of the sources, so three uses pass it unseen:
+
+- An edge through a table of data: a function pointer stored in a table and called elsewhere is not a name the
+  caller uses. Telling it apart needs the types of the table, which a text scan does not have.
+- An output request read under another name: a request passed as an argument, or copied into a field of another
+  name, is read in the callee without its name. Following it needs the data flow of a compiler.
+- Text passed through an argument: a string built in one layer and printed by another carries no mark of the layer
+  that built it.
+
+A diagnostic chosen through a variable is caught in the output layer, where any call of a reporting function is a
+finding.
 
 ## Public API
 

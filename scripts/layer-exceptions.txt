@@ -1,5 +1,5 @@
 # RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON: a finding of scripts/check-layers.py that is allowed until the plan
-# PLAN (C1 or C2) removes it. RULE is dir, diag, ask or est; NAME is the name used, the file included, the
+# PLAN (C2, or P2 to P5 for the plans after it) removes it. RULE is dir, diag, ask, est, own or at; NAME is the name used, the file included, the
 # function that reads an output request, or the diagnostic.
 ask	core/src/sema.c	printing	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	record_step	C2	Q26: the check builds the IR or writes text only when an output asks
@@ -17,3 +17,8 @@ ask	core/src/sema.c	ozni_sema_wrap_entry	C2	Q26: the check builds the IR or writ
 ask	core/src/sema.c	eval_assemble	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	eval_buy	C2	Q26: the check builds the IR or writes text only when an output asks
 ask	core/src/sema.c	eval_choose	C2	Q26: the check builds the IR or writes text only when an output asks
+at	core/src/plan.c	OZNI_D_ASM_provisionalValue	P2	the schedule lowers a verdict that rests on a provisional value; plan 2 moves the rule of provisional values with the effects
+at	core/src/plan.c	OZNI_D_MAC_fuelExhausted	P2	the schedule counts its own steps against --max-steps; plan 2 moves the count to the check of the steps
+at	core/src/sema.c	OZNI_D_SCH_durationUnknown	C2	C2 (P5-1) moves the report of an unknown time into the schedule
+at	core/src/sema.c	OZNI_D_SCH_kitchenDependent	P2	the check of the steps names the kitchen; plan 2 moves it with the states and effects
+at	core/src/sema.c	OZNI_D_SCH_vesselOverflow	P3	the check of the steps tests capacity; plan 3 moves capacity to the ledger and the schedule

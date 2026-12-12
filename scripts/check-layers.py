@@ -15,8 +15,13 @@ GENERATED = {
     "gen:agents_template": ("agents_template.h", ["agents_template"]),
 }
 FOLDERS = ["core/src", "core/include", "cli/src"]
-RULES = ("dir", "diag", "ask", "est", "own")
-PLANS = ("C2",)
+RULES = ("dir", "diag", "ask", "est", "own", "at")
+# The plans of the campaign that may hold an exception until they move the site.
+PLANS = ("C2", "P2", "P3", "P4", "P5")
+# The functions that report a diagnostic: an output file that calls one chooses a diagnostic through a variable.
+REPORTERS = re.compile(r"\b(ozni_diag_add|ozni_sema_diag|ozni_sema_limit_diag_at)\s*\(")
+# A file of these layers reports only the codes of its own layer (est and own cover the analysis).
+AT_LAYERS = ("base", "check", "schedule")
 REQUESTS = {
     "printing": re.compile(r"\bprinting\b"),
     "ir_on": re.compile(r"\bir_on\b"),
@@ -105,8 +110,13 @@ def main():
         sys.exit("check-layers: git ls-files failed")
     files = [p for p in tracked.stdout.split("\n") if p]
     layer, gen = {}, {}
+    listed = set()
     for n, line in data_lines(a.layers):
         parts = line.split("\t")
+        if parts[0] in listed:
+            bad(f"{a.layers}:{n}: {parts[0]}: listed twice")
+            continue
+        listed.add(parts[0])
         if len(parts) != 2 or parts[1] not in RANK:
             bad(f"{a.layers}:{n}: want PATH<TAB>LAYER with a known layer" +
                 (f", unknown layer {parts[1]}" if len(parts) == 2 else ""))
@@ -210,6 +220,8 @@ def main():
         if layer[p] == "output":
             for m in DIAG.finditer(uses):
                 hit("diag", p, m.group(0), f"names the diagnostic {m.group(0)}")
+            for m in REPORTERS.finditer(uses):
+                hit("diag", p, m.group(1), f"calls {m.group(1)}, which reports a diagnostic")
         for m in DIAG.finditer(uses):
             code = codes.get((m.group(1), m.group(2)))
             of_analysis = code_layer.get(code, diag_layer.get(m.group(1))) == "analysis"
@@ -217,6 +229,10 @@ def main():
                 hit("est", p, m.group(0), f"emits {m.group(0)}, which is not a diagnostic of the analysis layer")
             elif layer[p] != "analysis" and of_analysis:
                 hit("own", p, m.group(0), f"names {m.group(0)}, a diagnostic of the analysis layer, outside it")
+            elif layer[p] in AT_LAYERS and code is not None:
+                at = code_layer.get(code, diag_layer.get(m.group(1)))
+                if at is not None and at != layer[p]:
+                    hit("at", p, m.group(0), f"reports {code}, a diagnostic of the {at} layer")
         if layer[p] == "check":
             for s, e, fn in functions(plain):
                 for name, pattern in REQUESTS.items():
