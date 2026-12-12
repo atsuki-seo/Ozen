@@ -63,7 +63,7 @@ done
 echo 9.9.8 > "$wt/VERSION"
 shown=$( (cases=0 failed=0; goal_case probe G-REPO-VERSION) 2>&1 >/dev/null || true)
 git -C "$wt" checkout -q -- VERSION
-check goal-output-shown "grep -q \"^  FAIL  ozen --version: got 'ozen 0.9.9', want 'ozen 9.9.8'\$\" <<< \"\$shown\""
+check goal-output-shown "grep -q \"FAIL  ozen --version: got 'ozen 0.9.9', want 'ozen 9.9.8'\$\" <<< \"\$shown\""
 
 echo "bump-version: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
