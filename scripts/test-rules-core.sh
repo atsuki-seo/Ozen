@@ -281,5 +281,24 @@ if (cd "$r" && python3 -B "$here/rules_core.py" no-such >/dev/null 2>&1); then
   failed=$((failed + 1))
 fi
 
+# unread-fields
+r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
+printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\nOZNI_FIELD("ingredient", "structural", BOOL, "Bool", "")\n' > "$r/core/src/fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
+printf 'static const char *k = "axes";\n' > "$r/core/src/sema.c"
+printf '# OWNER<TAB>NAME<TAB>WHY\ningredient\tstructural\tkept for people\ningredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"
+commit "$r"
+expect unread-clean "$r" 0 "unread-fields: 3 checks, 0 failed" unread-fields
+printf 'OZNI_FIELD("ingredient", "refuse", QUANTITY, "Dimensionless", "")\n' >> "$r/core/src/fields.def"; commit "$r"
+expect unread-not-listed "$r" 1 "unread-fields: 3 checks, 1 failed" unread-fields
+r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
+printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\n' > "$r/core/src/fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
+printf 'static const char *k = "axes", *d = "direct";\n' > "$r/core/src/sema.c"
+printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"; commit "$r"
+expect unread-listed-read "$r" 1 "unread-fields: 3 checks, 1 failed" unread-fields
+r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit "$r"
+expect unread-empty-input "$r" 1 "unread-fields: 3 checks, 3 failed" unread-fields
+
 echo "test-rules-core: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
