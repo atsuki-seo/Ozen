@@ -34,7 +34,7 @@ const expected = {
       "塩 を手順の中で買っています。ingredients に書いてください",
       "@fancy は組み込みの注釈でも、組み込みの注釈に名前を付けた property でもありません",
       "[unstated] を書けるのは、材料の量、レシピの中で呼ぶ動作の量の引数、レシピの人数だけです",
-      "炒める の時間が分からないため、この料理の段取りは作りません",
+      "炒める の時間が分からないため、段取りでは時間を 0 として数えます",
     ],
     problems: [
       "@supplied の種類が無いか、知らない種類です",
@@ -61,7 +61,7 @@ const expected = {
       "salt is bought inside the steps; declare it in ingredients",
       "@fancy is neither a built-in annotation nor a property that names one",
       "[unstated] can only be an ingredient amount, a quantity argument of an action in a recipe, or the servings of a recipe",
-      "the time of fry is not known, so this dish has no schedule",
+      "the time of fry is not known, so the schedule counts it as no time",
     ],
     problems: [
       "The kind of @supplied is missing or unknown",

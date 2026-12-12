@@ -16,9 +16,9 @@ test('an unstated amount is written as not stated in the page', () => {
   assert.ok(!page.includes('適量'));
 });
 
-test('a dish without a schedule has no time chart and shows SCH012', () => {
+test('a dish whose time is not known has a time chart and shows SCH012', () => {
   const page = html('stock');
-  assert.ok(!page.includes('class="gantt"'));
-  assert.ok(page.includes('煮込む の時間が分からないため、この料理の段取りは作りません'));
+  assert.ok(page.includes('class="gantt"'));
+  assert.ok(page.includes('煮込む の時間が分からないため、段取りでは時間を 0 として数えます'));
   assert.ok(html('tea').includes('class="gantt"'));
 });

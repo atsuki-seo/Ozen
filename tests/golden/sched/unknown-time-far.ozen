@@ -1,0 +1,37 @@
+// args: check --entry dinner --kitchen home --options today --estimates off
+// args: check --entry dinner --kitchen home --options today --estimates off --strict
+// args: check --entry dinner --kitchen home --options today --estimates off --deny washInserted
+// args: check --entry dinner --kitchen home --options today --estimates on
+recipe stew {
+  ingredients {
+    pork: 200 g
+    onion: 1 pcs
+  }
+  let meat = cut(pork, dice, size: 20 mm)
+  let veg = onion |> peel |> cut(dice, size: 10 mm)
+  let soft = simmer([meat, veg], until: doneness >= done)
+}
+recipe salad {
+  ingredients { cucumber: 1 pcs }
+  let sliced = cut(cucumber, slice, size: 3 mm)
+}
+menu dinner {
+  let hot = make stew
+  let cold = make salad
+  serve main {
+    plate perPerson on DeepPlate { hot }
+    plate perPerson on SmallBowl { cold }
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+    sink: Sink
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+  }
+}
+options today { cooks: 1 }

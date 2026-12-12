@@ -8,12 +8,13 @@ import { root, result, stdPhrases } from './helpers.mjs';
 
 const dir = join(root, 'renderers', 'test', 'inputs');
 
-test('a dish without a schedule prints the text of SCH012 and no table', () => {
+test('a dish whose time is not known gets a schedule and the note of SCH012', () => {
   const stock = result(dir, ['--record', '--entry', 'stock', 'record.ozen']);
-  assert.equal(renderSchedule(stock, new Phrases([stdPhrases()], { lang: 'ja' })),
-    '# stockの段取り表\n\n煮込む の時間が分からないため、この料理の段取りは作りません\n');
-  assert.equal(renderSchedule(stock, new Phrases([stdPhrases()], { lang: 'en' })),
-    '# Schedule for stock\n\nthe time of simmer is not known, so this dish has no schedule\n');
+  const ja = renderSchedule(stock, new Phrases([stdPhrases()], { lang: 'ja' }));
+  assert.match(ja, /^0:00〜 水、塩を混ぜる。/m);
+  assert.match(ja, /^- 煮込む の時間が分からないため、段取りでは時間を 0 として数えます$/m);
+  const en = renderSchedule(stock, new Phrases([stdPhrases()], { lang: 'en' }));
+  assert.match(en, /^- the time of simmer is not known, so the schedule counts it as no time$/m);
 });
 
 test('a dish with a schedule in the same file still gets its table', () => {
