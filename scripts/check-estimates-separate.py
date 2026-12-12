@@ -15,8 +15,11 @@ with open(sys.argv[1], encoding="utf-8") as f:
             malformed += 1
             continue
         listed.append((fields[0], fields[1]))
-files = subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/estimate*", ":!core/src/removed.def"],
-                       capture_output=True, text=True, check=True).stdout.split()
+# The files of the analysis layer (scripts/layers.txt) may name the model; every other file is read.
+with open("scripts/layers.txt", encoding="utf-8") as f:
+    analysis = {l.split("\t")[0] for l in f if l.rstrip("\n").endswith("\tanalysis")}
+files = [p for p in subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/removed.def"],
+                                   capture_output=True, text=True, check=True).stdout.split() if p not in analysis]
 # Only letters and digits make a word, so that FIELD_HEATING is found and preheating is not.
 word = re.compile(r"(?<![A-Za-z0-9])(heating|hardness|nominalcutsize)(?![A-Za-z0-9])", re.I)
 hits = []
