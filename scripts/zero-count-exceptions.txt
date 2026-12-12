@@ -1,1 +1,0 @@
-# GOAL<TAB>LABEL<TAB>REASON: a want_re whose first count may truly be 0.

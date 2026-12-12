@@ -4,7 +4,7 @@
 # TIER: all or maintainer. TOOLS: - or commands, py:MODULE, file:PATH, env:NAME (set and not empty), pinned (the
 # toolchain of toolchain.txt, as scripts/check-tools.sh finds it). COMMAND runs without a shell.
 # PASS: the last line, with one group, the count examined (>= 1). PICK: - or the detail lines on failure.
-G-REPO-NO-PLAN-DEPS	lint	all	-	python3 -B scripts/check-gates.py plans	^plans: ([1-9][0-9]*) goals, 0 findings$	^(G-[A-Z0-9-]+|scripts/[a-z.-]+:[0-9]+): |^check-gates: 
+G-REPO-NO-PLAN-DEPS	lint	all	-	python3 -B scripts/check-gates.py plans	^plans: ([1-9][0-9]*) files, 0 findings$	^[^ ]+: 
 G-DOCS-ENGLISH	lint	all	-	scripts/check-english.sh	^english: ([1-9][0-9]*) files, [0-9]+ allowed, 0 findings$	^[^ :]+:[0-9]+:
 G-CORE-LIMIT-PAIRS	checks	all	-	python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden	^limit-pairs: ([1-9][0-9]*) pairs, 0 not exact$	^not exact: 
 G-CORE-TABLES	lint	all	-	python3 -B scripts/check-tables.py	^tables: 10 tables, ([1-9][0-9]*) rows, 0 differences$	^[a-z][a-z -]*: 

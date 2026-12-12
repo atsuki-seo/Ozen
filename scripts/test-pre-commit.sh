@@ -20,8 +20,10 @@ failed=0
 
 git init -q -b main "$clone"
 mkdir -p "$clone/scripts" "$clone/.githooks"
-cp "$here/goals.sh" "$here/base-tools.txt" "$here/email-allowed.txt" "$clone/scripts/"
-printf 'G-REPO-NOREPLY\nG-REPO-CLAUDEMD\n' > "$clone/scripts/lint.txt"
+mkdir -p "$clone/ci"
+cp "$here/goals.sh" "$here/goals.py" "$here/rulelib.py" "$here/rules_repo.py" "$here/rules_docs.py" \
+  "$here/base-tools.txt" "$here/email-allowed.txt" "$clone/scripts/"
+grep -E '^G-REPO-(NOREPLY|CLAUDEMD)	' "$top/ci/goals.tsv" > "$clone/ci/goals.tsv"
 printf 'Documents under docs/ are written in English, not Japanese.\n' > "$clone/CLAUDE.md"
 echo 1 > "$clone/y.txt"
 cp -p "$top/.githooks/pre-commit" "$clone/.githooks/pre-commit"
@@ -46,17 +48,17 @@ g add x.txt
 g config user.email someone@example.org
 cases=$((cases + 1))
 msg=$(g commit -q -m other 2>&1 >/dev/null || true)
-if [ "$(g rev-parse HEAD)" != "$before" ] || ! grep -q '^FAIL  local user.email' <<< "$msg"; then
+if [ "$(g rev-parse HEAD)" != "$before" ] || ! grep -q 'FAIL  local user\.email' <<< "$msg"; then
   echo "FAIL lint-fails: the commit went through, or the message did not name the failing check: '$msg'" >&2
   failed=$((failed + 1))
 fi
 g config user.email "$nr"
 
-: > "$clone/scripts/lint.txt"
-g add scripts/lint.txt
+: > "$clone/ci/goals.tsv"
+g add ci/goals.tsv
 cases=$((cases + 1))
 if g commit -q -m empty >/dev/null 2>&1 || [ "$(g rev-parse HEAD)" != "$before" ]; then
-  echo "FAIL empty-input: a commit went through although scripts/lint.txt lists no goal" >&2
+  echo "FAIL empty-input: a commit went through although ci/goals.tsv lists no goal" >&2
   failed=$((failed + 1))
 fi
 

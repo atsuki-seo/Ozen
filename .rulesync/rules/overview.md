@@ -26,14 +26,14 @@ cursor:
 ## Design rules
 
 - Before adding a feature, decide its layer. The language (the core and the standard library) holds only what has one meaning, one check and one place: written values, data, declared results and their arithmetic. A model that predicts a state from time, size or temperature (heating, evaporation, phases) belongs to the estimates, outside the language. An estimate never decides a type or whether there is an error; it changes only `ASM010`, the codes of `EST` and the times (`G-API-ESTIMATES-LAYER`).
-- Every new check runs at a gate that runs without being asked: list its goal in `scripts/lint.txt` (commit time) or `ci/goals.txt` (CI). A check that only a plan runs by hand is not a gate.
+- Every new check runs at a gate that runs without being asked: give its goal a row in `ci/goals.tsv` with the gate `lint` or `lint2` (commit time) or a job of `ci/jobs.txt` (CI). A check that only a plan runs by hand is not a gate.
 - Order the work by what it depends on, not by the dates of papers, talks or releases.
 
 ## Plans
 
-Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative, and `scripts/goals.sh` runs them. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, the rest are removed from `scripts/goals.sh`, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here, and lists its goals in `scripts/plan-goals.txt`, where they run by hand.
+Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule move to `scripts/lint.txt` or to standing goals, the rest are removed from `ci/goals.tsv`, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here with the words `In progress.`; its goals run by hand, as the commands of its §5 or as rows of `ci/goals.tsv` with the gate `plan:PLAN-FILE`.
 
-- `plans/ozen-gate-simplify.md`: a table of goals and one runner in place of the hand-written goals and their parser, and smoke tests for the process scripts; goals `G-GS-*`. In progress: its goals are in scripts/plan-goals.txt.
+- `plans/ozen-gate-simplify.md`: a table of goals and one runner in place of the hand-written goals and their parser, and smoke tests for the process scripts; goals `G-GS-*`. In progress.
 - `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
 - `plans/ozen-dev-environment.md`: candidates for the development setups and documents for each kind of reader; not started.
 

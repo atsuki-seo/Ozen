@@ -1,6 +1,5 @@
-# TOOL<TAB>REASON: a command that every machine running a gate has, so goals use it without need.
-# scripts/goals.sh --lint and --job stop when one is missing; a tool of the fixed list of
-# scripts/check-gates.py is declared with need instead.
+# TOOL<TAB>REASON: a command that every machine running a gate has, so no row of ci/goals.tsv names it
+# in TOOLS. scripts/goals.sh --lint and --job stop when one is missing; any other tool is named in TOOLS.
 awk	a POSIX text tool, on every Linux runner and development machine
 basename	GNU coreutils, on every Linux runner and development machine
 bash	the shells that run the gates

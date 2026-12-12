@@ -22,8 +22,10 @@ failed=0
 git init -q --bare "$work/remote.git"
 git init -q -b main "$clone"
 mkdir -p "$clone/scripts" "$clone/.githooks"
-cp "$here/goals.sh" "$here/rc-third-party.txt" "$here/email-allowed.txt" "$here/check-push-range.sh" \
-  "$here/base-tools.txt" "$clone/scripts/"
+mkdir -p "$clone/ci"
+cp "$here/goals.sh" "$here/goals.py" "$here/rulelib.py" "$here/rules_repo.py" "$here/rc-third-party.txt" \
+  "$here/email-allowed.txt" "$here/check-push-range.sh" "$here/base-tools.txt" "$clone/scripts/"
+grep -E '^G-REPO-(NOREPLY|NO-THIRD-PARTY)	' "$top/ci/goals.tsv" > "$clone/ci/goals.tsv"
 cp -p "$top/.githooks/pre-push" "$clone/.githooks/pre-push"
 printf 'notes\n' > "$clone/notes.txt"
 g config core.hooksPath .githooks

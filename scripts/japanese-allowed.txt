@@ -21,7 +21,6 @@ renderers/tools/test-phrases-check.sh	test-data
 scripts/test-*.sh	test-data
 tools/fct/test_extract.py	test-data
 scripts/check-site-examples.py	checker-literal
-scripts/goals.sh	checker-literal
 scripts/plan-labels.tsv	checker-literal
 tools/fct/extract.py	checker-literal
 plans/ozen-authoring-support.md	japanese-plan

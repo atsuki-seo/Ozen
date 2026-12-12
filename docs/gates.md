@@ -18,39 +18,50 @@ process:
   Elsewhere `scripts/goals.sh` prints `goal ID: not run (the maintainer's rule)`.
 - The owner's noreply address as the local `user.email`.
 - The pre-commit limit on commits not pushed, and the pre-push check of red `main`.
-- The plans: a plan in progress, its goals in `scripts/plan-goals.txt`, and
-  `scripts/goals.sh --push-local` and the CI runs at each phase gate.
+- The plans: a plan in progress, its goals, and `scripts/goals.sh --push-local` and the CI
+  runs at each phase gate.
 
 ## Goals
 
-The goals, which check the repository as a whole, run with
-`scripts/goals.sh GOAL-ID...` (`scripts/goals.sh --list` lists them). They are of three kinds:
+The goals, which check the repository as a whole, are the rows of
+[ci/goals.tsv](../ci/goals.tsv), and `scripts/goals.sh GOAL-ID...` runs them
+(`scripts/goals.sh --list` lists them). A row is one check of a goal:
 
-- Lint goals, listed in [scripts/lint.txt](../scripts/lint.txt): rules the repository keeps,
-  such as the SPDX lines, the noreply address and dead links. They read only tracked files
-  and take a few seconds. The pre-commit hook runs them before every commit, and the
-  `agents` job on every push: `scripts/goals.sh --lint`. The goals after the line `# tier 2`
-  are decided by the sources too but need other tools: here a missing tool skips them, and
-  in CI they run in their job of `ci/goals.txt` with the pinned toolchain.
-- Standing goals (`G-CORE-*`, `G-API-*`, `G-REPO-*`, `G-DOCS-*` and the like): the tests of
-  the compiler, the standard library, the renderers and the platforms.
-- Plan goals (`G-LR-*`, ...): what a plan in progress must reach, named in its §5 and
-  listed in [scripts/plan-goals.txt](../scripts/plan-goals.txt). They run by hand at each task
-  and phase gate; no hook or CI job runs them. A plan is in progress while its item in the
-  list of plans of `.rulesync/rules/overview.md` ends with
-  `In progress: its goals are in scripts/plan-goals.txt.`; `G-REPO-SETUP` accepts plan goals
-  only for such a plan, under the goal prefix its item names. A plan's history range starts
-  at the commit of its line `# range-start PLAN-FILE SHA` in `scripts/plan-goals.txt`, which
-  its §9 records too; no gate reads a tag but `v*`. When a plan ends, its §9
-  records the result, the goals that keep a lasting rule become lint or standing goals, and
-  the rest are removed. The removal commit, named in §9, is where to run them again.
+```text
+GOAL<TAB>GATES<TAB>TIER<TAB>TOOLS<TAB>COMMAND<TAB>PASS<TAB>PICK
+```
 
-Every goal is listed in exactly one of `scripts/lint.txt`, `ci/goals.txt` and
-`scripts/plan-goals.txt`, and every CI job in `ci/jobs.txt`; `G-REPO-SETUP` checks both.
+- `GATES` says where the goal runs: `lint` (the pre-commit hook and the `agents` job, with the
+  base tools only), `lint2` (the same, but it needs other tools: here a missing tool skips it,
+  and CI runs it in the push-class job it also names), a job of `ci/jobs.txt`, or
+  `plan:PLAN-FILE` (a goal of a plan in progress, run by hand).
+- `TIER` is `all` or `maintainer` (see the two tiers above).
+- `TOOLS` is `-` or the tools the goal needs: commands that must run, `py:MODULE`,
+  `file:PATH`, `env:NAME` (a variable that is set) or `pinned` (the toolchain of
+  `toolchain.txt`). A goal with a missing tool fails, but under `--skip-missing` or for a
+  `lint2` goal at commit time, where it is skipped; CI refuses skips.
+- `COMMAND` runs from the repository root without a shell. A check passes when it exits 0 and
+  its last line fully matches `PASS`, whose one group is a count of what it examined, at least
+  1. On failure the runner prints the lines that match `PICK` (`-`: the first 40 lines), and
+  under `--job` keeps the whole output in `out/goals/JOB/`.
 
-Locally the goals need only gcc, node and Python. The goals listed in
-[ci/goals.txt](../ci/goals.txt) need the tools pinned for CI (CMake, clang, Swift, Java,
-Emscripten, Chrome), so they run in the CI job named there. Elsewhere `scripts/goals.sh`
+The rows of one goal agree on gates, tier and tools, and run in order. A check that is more
+than one command, such as a comparison of files or a count against a list, is a subcommand of
+a checker in Python: `scripts/rules_repo.py`, `rules_docs.py`, `rules_core.py` or
+`rules_build.py`, on `scripts/rulelib.py`. A subcommand ends with `NAME: N checks, F failed`;
+its `none` and `grep0` fail when nothing was examined, and its `eq` refuses a wanted 0.
+`scripts/check-gates.py lists` (`G-REPO-SETUP`) checks the gates against `ci/jobs.txt` and the
+workflows, and `scripts/check-gates.py plans` (`G-REPO-NO-PLAN-DEPS`) that no gate reads a plan
+or a tag but `v*`.
+
+A plan is in progress while its item in the list of plans of `.rulesync/rules/overview.md`
+ends with `In progress.`; its range starts at the commit recorded in its §9. When a plan ends,
+its goals that keep a lasting rule become rows with a gate, the rest are removed, and its file
+leaves `plans/` for a line in [plans/README.md](../plans/README.md).
+
+Locally the goals need only gcc, node and Python. The goals whose gates name a CI job need
+the tools pinned for CI (CMake, clang, Swift, Java, Emscripten, Chrome), so they run in that
+job. Elsewhere `scripts/goals.sh`
 reads their result from CI: from the newest successful run of `ci.yml` that covers `HEAD`,
 from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--local`
 runs them on this machine instead. In the same way, a self-test whose line in
@@ -67,7 +78,7 @@ tools of the CLI cases that need one, and `scripts/run-cli-tests.sh` skips those
 
 Before a push of a phase of work, `scripts/goals.sh --push-local` runs the push class here:
 it makes a temporary worktree of `HEAD`, builds the four configurations there without CMake
-(`scripts/build-configs.sh`), runs every push-class goal of `ci/goals.txt` whose tools are
+(`scripts/build-configs.sh`), runs every goal of a push-class job whose tools are
 present, 8 at a time (`-j N`), the self-tests of the `gate` and `wasm` jobs, and the lint with
 the push range, and ends with `push-local: N goals, P passed, F failed, S not run` and a
 `not run:` line for each goal left out. `scripts/run-unit.sh` runs the unit tests of
@@ -102,21 +113,9 @@ also wants `ozen debug std-check` of the `broken` program to report its one `EST
 
 ## Writing goals
 
-- A goal that checks the summary line of a command uses `want_last LABEL REGEX PICK --
-  COMMAND…`: the last line decides, and on failure the lines that match `PICK` (an ERE) are
-  printed as details; under `--job` the whole output goes to `out/goals/JOB/`.
-  `G-REPO-GATES-NONEMPTY` refuses a `want_re` or `want_eq` on a summary line only.
-- A goal that runs no check fails. A count that must be zero is checked with `want_grep0`
-  (a search that must find nothing) or `want_none LABEL EXAMINED FOUND`, which fails as well
-  when nothing was examined; `G-REPO-GATES-NONEMPTY` refuses a count compared with 0 by
-  `want_eq`.
-- A goal declares the tools of the fixed list of `scripts/check-gates.py` with `need` and the
-  Python modules with `need_py`, for every script it calls, to any depth. Any other command
-  it or those scripts run must be a line of [scripts/base-tools.txt](../scripts/base-tools.txt)
-  (`TOOL<TAB>REASON`), the commands every machine that runs a gate has;
-  `G-REPO-GATES-NEED` checks both, and `scripts/goals.sh --lint` and `--job` stop before the
-  first goal when a base tool is missing. A tool that a goal uses only when it is present is
-  guarded with `has TOOL`, which tells whether the tool runs without failing the goal.
+- A new check is a row of `ci/goals.tsv`. When the command already ends in a summary line
+  with a count, the row calls it; otherwise the check is a subcommand of a `rules_*.py`
+  checker, with a case in its self-test that fails on one planted violation.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).

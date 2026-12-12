@@ -175,7 +175,7 @@ jobs:
           cat dist/SHA256SUMS
       - name: Create the release
         run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz dist/*.zip dist/SHA256SUMS --title "Ozen $GITHUB_REF_NAME" --notes "Ozen ${GITHUB_REF_NAME#v}. See reference/ for the language, and SHA256SUMS for the checksums."
-      - name: Check the published release (ci/goals.txt)
+      - name: Check the published release (ci/goals.tsv)
         run: bash scripts/goals.sh --job publish
       - uses: actions/upload-artifact@v4
         if: always()

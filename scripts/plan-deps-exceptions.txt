@@ -1,23 +1,24 @@
 # FILE<TAB>TEXT<TAB>REASON: a line of FILE that names a plan or a plan's tag without depending on it.
 # TEXT is a part of the line; the reason is "text" (a string looked for in another file) or one in words.
-scripts/goals.sh	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
-scripts/goals.sh	docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md	text
 scripts/check-gates.py	PLAN_TAG = re.compile(	the tags that this check looks for
 scripts/check-gates.py	PLAN_PATH = "plans/"	the path that this check looks for
 scripts/test-check-gates.sh	plans/p.md	a plan file of the fixture repository
 scripts/test-check-gates.sh	plans/missing.md	a missing plan file of the fixture repository
 scripts/test-check-gates.sh	plans/q.md	an ended plan of the fixture repository
-scripts/test-check-gates.sh	plan-path-in-goal	the finding that this case expects
 scripts/test-check-gates.sh	plan-path-in-selftest	the finding that this case expects
 scripts/test-check-gates.sh	| plans/ |	a text exception of the fixture repository
 scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
-scripts/test-check-gates.sh	gr-start..HEAD	a tag variable of the fixture repository
-scripts/goals.sh	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which the goal checks; it reads no plan
-scripts/goals.sh	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which the goal checks; it reads no plan
 scripts/goals.py	if g.startswith("plan:plans/") and g.endswith(".md"):	the form of the gate of a plan goal, which the runner checks; it reads no plan
-scripts/test-goals-py.sh	plan:plans/p.md	a plan gate of the fixture table
-scripts/test-goals-py.sh	      - plans/**	the paths-ignore of the fixture workflow
+scripts/test-goals.sh	plan:plans/p.md	a plan gate of the fixture table
+scripts/test-goals.sh	      - plans/**	the paths-ignore of the fixture workflow
 scripts/rules_repo.py	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
 scripts/test-rules-repo.sh	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
 scripts/rules_docs.py	plans/ozen-[a-z-]+\.md	text
 scripts/test-rules-docs.sh	See [plans](plans/x.md).	a link of the fixture README into the plans folder
+scripts/rules_repo.py	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which G-REPO-WORKFLOWS checks; it reads no plan
+scripts/rules_repo.py	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which G-REPO-WORKFLOWS checks; it reads no plan
+scripts/japanese-allowed.txt	plans/ozen-	the plans in which check-english.sh allows Japanese; it reads no plan
+scripts/red-first-exceptions.txt	at lb-start	the reason of an exception names the tag in words; no gate reads it
+scripts/test-check-gates.sh	plan-path-in-script	the finding that this case expects
+scripts/test-check-gates.sh	plan-path-in-table	the finding that this case expects
+scripts/test-check-gates.sh	the form of a plan gate	the exception of the fixture repository for its copy of scripts/goals.py

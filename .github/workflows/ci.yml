@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     tags: ['v*']
-    # scripts/goals.sh parses this list, so keep one unquoted path pattern per line.
+    # scripts/goals.py reads this list, so keep one unquoted path pattern per line.
     paths-ignore:
       - plans/**
   pull_request:
@@ -77,7 +77,7 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(gcc|clang|cmake|python3) ' | tee out/tools/tools.txt
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job linux
 
@@ -152,7 +152,7 @@ jobs:
           bash scripts/build-core.sh --only core-gcc-release
           bash scripts/build-core.sh --only core-clang-release
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job checks
 
@@ -212,7 +212,7 @@ jobs:
           bash scripts/build-wasm.sh
           python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job wasm
 
@@ -269,7 +269,7 @@ jobs:
       - name: Build the four configurations
         run: bash scripts/build-core.sh
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job determinism
 
@@ -350,7 +350,7 @@ jobs:
           pattern: tools-*
           path: out/artifacts
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job tools
 
@@ -384,7 +384,7 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(clang|cmake) ' | tee out/tools/tools.txt
 
-      - name: Fuzz each target for 600 seconds (ci/goals.txt)
+      - name: Fuzz each target for 600 seconds (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job fuzz
 
@@ -713,7 +713,7 @@ jobs:
           mkdir -p out/tools
           bash scripts/check-tools.sh --print | grep -E '^(python3) ' | tee out/tools/tools.txt
 
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job platforms
 

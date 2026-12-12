@@ -1,5 +1,5 @@
 scripts/check-spdx.sh fast scripts/test-check-spdx.sh
-scripts/goals.sh !gcc,clang,nm scripts/test-goals.sh
+scripts/goals.sh fast scripts/test-goals.sh
 scripts/check-commit-separation.sh fast scripts/test-check-commit-separation.sh
 scripts/check-red-first.sh fast scripts/test-check-red-first.sh
 scripts/check-selftests.sh fast scripts/test-check-selftests.sh
@@ -74,7 +74,7 @@ scripts/build-configs.sh !gcc,clang,nm fast scripts/test-build-configs.sh
 scripts/run-unit.sh fast scripts/test-run-unit.sh
 scripts/check-ci-green.sh fast scripts/test-check-ci-green.sh
 scripts/check-needs.py fast scripts/test-check-needs.sh
-scripts/goals.py fast scripts/test-goals-py.sh
+scripts/goals.py fast scripts/test-goals.sh
 scripts/rulelib.py fast scripts/test-rulelib.sh
 scripts/rules_repo.py fast scripts/test-rules-repo.sh
 scripts/rules_docs.py fast scripts/test-rules-docs.sh

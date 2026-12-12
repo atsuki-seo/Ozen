@@ -32,11 +32,11 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Check commit addresses
         run: bash scripts/goals.sh G-REPO-NOREPLY
-      - name: Run the lint goals (scripts/lint.txt) on the commits of the push
+      - name: Run the lint goals (gates lint and lint2 of ci/goals.tsv) on the commits of the push
         env:
           OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}
         run: bash scripts/goals.sh --lint
-      - name: Run the goals of this job (ci/goals.txt)
+      - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job agents
       - name: Warn when the last scheduled run of ci.yml is old
