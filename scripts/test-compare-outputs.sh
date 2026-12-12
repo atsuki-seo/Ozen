@@ -32,6 +32,7 @@ compare() {
 status_is() { [ "$(cat "$1.status")" = "$2" ]; }
 last_is() { tail -n 1 "$1" | grep -qE "$2"; }
 has() { grep -qF -- "$2" "$1"; }
+has_line() { grep -qxF -- "$2" "$1"; }
 
 mkdir -p "$work/in/g" "$work/in/s/pkg/sub" "$work/in/empty" "$work/in/none"
 printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe a {}\n' > "$work/in/g/a.ozen"
@@ -188,6 +189,57 @@ ok changed-star-stale-status status_is "$work/starstale.out" 1
 ok changed-star-stale-named has "$work/starstale.out" "stale: * | debug.ast.rules"
 compare "$work/starkitchen.out" --changed "$work/star" "$work/ref" "$work/kitchen" g s
 ok changed-star-other-path last_is "$work/starkitchen.out" ' 1 differ, 0 allowed, 1 stale$'
+
+# info-only lines: the new output is the old one plus info diagnostics of the named codes
+fake infobase 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\nresult ok errors=0 warnings=0 infos=1\n" ;;
+  "check --format json --kitchen home a.ozen") echo "{\"outcome\":{\"status\":\"ok\",\"errors\":0,\"warnings\":0,\"infos\":0},\"diagnostics\":[]}" ;;
+  "check --format sarif --kitchen home a.ozen") echo "{\"runs\":[{\"tool\":{\"driver\":{\"rules\":[]}},\"results\":[]}]}" ;;
+  *) echo "args: $*" ;; esac'
+fake infonew 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\ninfo ASM007 provisional a.ozen:1:1-1:2 args=[]: provisional\ninfo SCH009 criticalPath a.ozen:2:1-2:2 args=[]: critical path\nresult ok errors=0 warnings=0 infos=3\n" ;;
+  "check --format json --kitchen home a.ozen") echo "{\"outcome\":{\"status\":\"ok\",\"errors\":0,\"warnings\":0,\"infos\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" ;;
+  "check --format sarif --kitchen home a.ozen") echo "{\"runs\":[{\"tool\":{\"driver\":{\"rules\":[{\"id\":\"SCH009\"}]}},\"results\":[{\"ruleId\":\"SCH009\",\"ruleIndex\":0,\"level\":\"note\"}]}]}" ;;
+  *) echo "args: $*" ;; esac'
+fake infowarn 'case "$*" in
+  "check --kitchen home a.ozen") printf "info SCH009 criticalPath a.ozen:1:1-1:2 args=[]: critical path\nwarning SCH009 criticalPath a.ozen:2:1-2:2 args=[]: critical path\nresult ok errors=0 warnings=1 infos=1\n" ;;
+  *) echo "args: $*" ;; esac'
+fake inforemoved 'case "$*" in
+  "check --kitchen home a.ozen") printf "result ok errors=0 warnings=0 infos=0\n" ;;
+  *) echo "args: $*" ;; esac'
+fake infofile 'case "$*" in
+  *sarif*) echo "args: $*" ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" > out/diagnostics.json ;;
+  *) echo "args: $*" ;; esac'
+fake infofilebase 'case "$*" in
+  *sarif*) echo "args: $*" ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0},\"diagnostics\":[]}" > out/diagnostics.json ;;
+  *) echo "args: $*" ;; esac'
+fake infofilebad 'case "$*" in
+  *sarif*) echo "args: $*" ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0,\"errors\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" > out/diagnostics.json ;;
+  *) echo "args: $*" ;; esac'
+printf 'g/a.ozen --kitchen home | check | info-only SCH009,ASM007: the schedule on every run\ng/a.ozen --kitchen home | check.json | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | check.sarif | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | as-written: check --format json --kitchen home | info-only SCH009: the schedule on every run\n' > "$work/infoonly"
+compare "$work/infopass.out" --changed "$work/infoonly" "$work/infobase" "$work/infonew" g s
+ok info-only-pass last_is "$work/infopass.out" ' 0 differ, 4 allowed, 0 stale$'
+printf 'g/a.ozen --kitchen home | check | info-only SCH009: the schedule on every run\n' > "$work/infoother"
+compare "$work/infoother.out" --changed "$work/infoother" "$work/infobase" "$work/infonew" g s
+ok info-only-other-code has_line "$work/infoother.out" "differ: g/a.ozen --kitchen home | check"
+ok info-only-other-code-status status_is "$work/infoother.out" 1
+compare "$work/infowarn.out" --changed "$work/infoother" "$work/infobase" "$work/infowarn" g s
+ok info-only-warning has_line "$work/infowarn.out" "differ: g/a.ozen --kitchen home | check"
+compare "$work/inforemoved.out" --changed "$work/infoother" "$work/infobase" "$work/inforemoved" g s
+ok info-only-removed has_line "$work/inforemoved.out" "differ: g/a.ozen --kitchen home | check"
+printf '* | build | info-only SCH009: the schedule on every run\n' > "$work/infobuild"
+compare "$work/infobuild.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofile" g s
+ok info-only-build-file last_is "$work/infobuild.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+compare "$work/infobuildbad.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofilebad" g s
+ok info-only-build-file-bad has_line "$work/infobuildbad.out" "differ: g/a.ozen | build"
+printf '* | check | info-only SCH009,ASM007: every context\n* | check.json | info-only SCH009: every context\n* | check.sarif | info-only SCH009: every context\n* | as-written: check --format json --kitchen home | info-only SCH009: every context\n' > "$work/infostar"
+compare "$work/infostar.out" --changed "$work/infostar" "$work/infobase" "$work/infonew" g s
+ok info-only-star last_is "$work/infostar.out" ' 0 differ, 4 allowed, 0 stale$'
+compare "$work/infostale.out" --changed "$work/infoonly" "$work/infobase" "$work/infobase" g s
+ok info-only-stale last_is "$work/infostale.out" ' 0 differ, 0 allowed, 4 stale$'
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
