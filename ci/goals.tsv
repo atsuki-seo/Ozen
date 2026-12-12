@@ -58,3 +58,52 @@ G-REPO-NO-OLD-FORMS	lint	all	-	python3 -B scripts/rules_docs.py no-old-forms	^no
 G-CORE-CURRENT-SYNTAX	checks	all	-	python3 -B scripts/rules_docs.py current-syntax	^current-syntax: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-SAMPLE-STD-ONLY	lint	all	-	python3 -B scripts/rules_docs.py std-only	^std-only: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-SAMPLE-UNUSED	checks	all	-	python3 -B scripts/rules_docs.py unused	^unused: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+
+# build
+G-API-ESTIMATES-LAYER	checks	all	gcc,py:yaml	python3 -B scripts/rules_build.py api-estimates-layer	^api-estimates-layer: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-EXPORTS	linux	all	nm	python3 -B scripts/rules_build.py api-exports	^api-exports: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-FORMATS	checks	all	py:yaml	python3 -B scripts/rules_build.py api-formats	^api-formats: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-HEADER	lint2,checks	all	gcc,clang	python3 -B scripts/rules_build.py api-header	^api-header: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-IR-INVARIANT	checks	all	py:jsonschema	python3 -B scripts/rules_build.py api-ir-invariant	^api-ir-invariant: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-SARIF	checks	all	-	python3 -B scripts/rules_build.py api-sarif	^api-sarif: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-SCHEMA	checks	all	py:jsonschema	python3 -B scripts/rules_build.py api-schema	^api-schema: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-EST-ORACLE	checks	all	-	python3 -B scripts/rules_build.py est-oracle	^est-oracle: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-ANDROID	platforms	all	-	python3 -B scripts/rules_build.py plat-android	^plat-android: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-IOS	platforms	all	unzip	python3 -B scripts/rules_build.py plat-ios	^plat-ios: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	python3 -B scripts/rules_build.py plat-linux	^plat-linux: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	bindings/linux/swift-test.sh build/core-gcc-release	^swift: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: |[Ee]rror
+G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	bindings/android/jvm-test.sh build/core-gcc-release	^jni: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: |[Ee]rror
+G-PLAT-WASM	wasm	all	node,google-chrome	python3 -B scripts/rules_build.py plat-wasm	^plat-wasm: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-WASM	wasm	all	node,google-chrome	bindings/wasm/worker-test.sh	^worker: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: | not found$
+G-REND-BROWSER-SAFE	wasm	all	node,google-chrome	python3 -B scripts/rules_build.py rend-browser-safe	^rend-browser-safe: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REND-BROWSER-SAFE	wasm	all	node,google-chrome	renderers/tools/browser-test.sh	^browser: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: | not found$
+G-REND-OUTPUTS	checks	all	node,py:yaml	python3 -B scripts/rules_build.py rend-outputs	^rend-outputs: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REND-TESTS	checks	all	node	python3 -B scripts/rules_build.py rend-tests	^rend-tests: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REND-VENDOR	lint	all	-	python3 -B scripts/rules_build.py rend-vendor	^rend-vendor: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REND-VENDOR	lint	all	-	python3 -B tools/vendorcheck.py renderers/vendor/README.md schemas/vendor/README.md	^vendor: ([1-9][0-9]*) files, 0 mismatched$	^mismatch: 
+G-SCHED-CHECK	checks	all	-	python3 -B scripts/rules_build.py sched-check	^sched-check: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-CHECK	checks	all	-	python3 -B scripts/rules_build.py std-check	^std-check: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-LISTS	checks	all	py:yaml	python3 -B scripts/rules_build.py definitions	^definitions: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-LISTS	checks	all	py:yaml	python3 -B tools/stdcheck/lists.py spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml build/definitions.json	^lists: ([1-9][0-9]*) listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$	^(missing|value mismatch|relation mismatch): |^no entries |Error
+G-STD-PHRASES	checks	all	node	python3 -B scripts/rules_build.py definitions	^definitions: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-PHRASES	checks	all	node	node renderers/tools/phrases-check.mjs build/definitions.json phrases	^phrases: ([1-9][0-9]*) keys, 0 missing in ja, 0 missing in en, 0 unknown args$	^(missing in|unknown arg in) [a-z]+: |^no keys |Error
+G-STD-PREHEAT	checks	all	-	python3 -B scripts/rules_build.py std-preheat	^std-preheat: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-PROVENANCE	checks	all	-	python3 -B scripts/rules_build.py definitions	^definitions: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-PROVENANCE	checks	all	-	python3 -B tools/stdcheck/provenance.py build/definitions.json	^provenance: ([1-9][0-9]*) values, 0 without source$	^without source: |^no definitions |Error
+G-STD-PROVENANCE	checks	all	-	python3 -B tools/stdcheck/provenance.py --module estimates build/definitions.json	^provenance: ([1-9][0-9]*) values, 0 without source$	^without source: |^no definitions |Error
+G-STD-SOURCES	checks	all	py:yaml	python3 -B scripts/rules_build.py std-sources	^std-sources: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-STATIC	checks	all	-	python3 -B scripts/rules_build.py definitions	^definitions: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-STD-STATIC	checks	all	-	python3 -B tools/stdcheck/static.py build/definitions.json	^std-static: ([1-9][0-9]*) definitions, 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$	^(naming|provisional-point|fct-inline|capability-unprovided): |^no definitions |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B tools/vocabcheck/vocabcheck.py schema	^schema: (11) files, 0 errors$	^error |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml	^lists: ([1-9][0-9]*) listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$	^(missing|value mismatch|relation mismatch): |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml	^sample: 0 errors; expectations: ([1-9][0-9]*) checked, 0 failed$	^error |^expectation failed: |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml	^sources: ([1-9][0-9]*) primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$	^(provisional without search|missing field|quote mismatch): |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md	^prior-work: ([1-9][0-9]*) elements from 4 sources, 0 unmapped, 0 without page$	^(unmapped|without page): |Error
+G-VOCAB-CHECK	checks	all	py:yaml,py:jsonschema,py:openpyxl	python3 -B scripts/rules_build.py vocab-check	^vocab-check: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/vocabcheck.py schema	^schema: (11) files, 0 errors$	^error |Error
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/vocabcheck.py lists spec/coverage/concept-lists.yaml spec/coverage/concept-relations.yaml	^lists: ([1-9][0-9]*) listed, 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$	^(missing|value mismatch|relation mismatch): |Error
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/vocabcheck.py sample spec/samples/curryRice.yaml	^sample: 0 errors; expectations: ([1-9][0-9]*) checked, 0 failed$	^error |^expectation failed: |Error
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/sources.py spec/vocab spec/sources/search-log.yaml	^sources: ([1-9][0-9]*) primary, [0-9]+ provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$	^(provisional without search|missing field|quote mismatch): |Error
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md	^prior-work: ([1-9][0-9]*) elements from 4 sources, 0 unmapped, 0 without page$	^(unmapped|without page): |Error
+G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B scripts/rules_build.py vocab-check-fast	^vocab-check-fast: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-VOCAB-FROZEN	lint	all	-	python3 -B scripts/rules_build.py vocab-frozen	^vocab-frozen: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
