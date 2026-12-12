@@ -10,6 +10,10 @@ finer_enum
 finer_reach
 cand_has
 ozni_sema_food_has
+put_value_arg
+ozni_sema_put_value_args
+args_style
+args_size
 type_matches
 value_args_match
 satisfies_alt
@@ -20,6 +24,7 @@ ozni_sema_satisfies
 ozni_sema_contains_ok
 ozni_sema_output_satisfies
 say_coarser
+effect_args
 leaf_effects
 ozni_sema_apply_effects
 ozni_sema_effects_lost

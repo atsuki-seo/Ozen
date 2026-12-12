@@ -181,12 +181,31 @@ def defined_functions(path):
                           text, re.M))
 
 
+def value_arg_names():
+    names = set()
+    for path in sorted(glob.glob("stdlib/*.ozen")):
+        for decl in re.finditer(r"^axis\b[^{\n]*\{([^}\n]*)\}", rulelib.read(path, "") or "", re.M):
+            for params in re.findall(r"\w+\s*\(([^)]*)\)", decl.group(1)):
+                names.update(re.findall(r"([A-Za-z_]\w*)\s*:", params))
+    return sorted(names)
+
+
+def string_literals(path):
+    text = rulelib.read(path, "") or ""
+    token = re.compile(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\\n])+'|\"((?:\\.|[^\"\\\n])*)\"", re.S)
+    return [(text.count("\n", 0, m.start()) + 1, m.group(1)) for m in token.finditer(text) if m.group(1) is not None]
+
+
 def state(r):
     names = [l.strip() for l in rulelib.lines("scripts/state-functions.txt") if l.strip() and not l.startswith("#")]
     in_state = defined_functions("core/src/state.c")
     in_sema = defined_functions("core/src/sema.c")
     r.none("listed functions not defined in core/src/state.c", names, [n for n in names if n not in in_state])
     r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+    args = value_arg_names()
+    named = ["%s:%d: \"%s\"" % (path, line, text) for path in ("core/src/state.c", "core/src/sema.c")
+             for line, text in string_literals(path) if text in args]
+    r.none("value arguments named by a literal", args, named)
 
 
 def std_embed(r):
