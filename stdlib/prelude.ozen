@@ -730,11 +730,6 @@ action mix(x: Food<shell != intact>) -> x {
   takes 0.5..2 min @source(provisional)
   leaves: x on MixingBowl
 }
-action toss(x: Food<shell != intact>) -> x {
-  uses hands, MixingBowl
-  takes 0.5..1 min @source(provisional)
-  leaves: x on MixingBowl
-}
 action whip(x: Food<Liquid, shell != intact>) -> x<form: foam> {
   uses hands, Whisk, MixingBowl
   takes 3..6 min @source(provisional)

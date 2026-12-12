@@ -22,7 +22,7 @@ recipe salad(servings: 2) {
   }
   let cabbageCut = cabbage |> wash |> cut(julienne, 2 mm)
   let carrotCut = carrot |> peel |> cut(julienne, 2 mm)
-  let mixed = toss([cabbageCut, carrotCut])
+  let mixed = mix([cabbageCut, carrotCut])
   let dressed = season(mixed, with: dressing)
 }
 ```
@@ -39,7 +39,7 @@ recipe salad(servings: 2) {
 ## Steps
 1. Wash cabbage, then cut into julienne (2 mm).
 2. Peel carrot, then cut into julienne (2 mm).
-3. Toss cabbage, carrot.
+3. Mix cabbage, carrot.
 4. Season cabbage, carrot with dressing.
 ```
 
@@ -1096,13 +1096,13 @@ recipe salad {
   }
   let cabbageCut = cabbage |> wash |> cut(julienne, 2 mm)
   let carrotCut = carrot |> peel |> cut(julienne, 2 mm)
-  let mixed = toss([cabbageCut, carrotCut])
+  let mixed = mix([cabbageCut, carrotCut])
 }
 ```
 
 <!-- run: ozen check old.ozen -->
 ```text
-info SCH009 criticalPath old.ozen:6:8-6:13 args=["420 s"]: critical path
+info SCH009 criticalPath old.ozen:6:8-6:13 args=["480 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 ```
 

@@ -18,7 +18,7 @@ recipe salad(servings: 2) {
   }
   let cabbageCut = cabbage |> wash |> cut(julienne, 2 mm)
   let carrotCut = carrot |> peel |> cut(julienne, 2 mm)
-  let mixed = toss([cabbageCut, carrotCut])
+  let mixed = mix([cabbageCut, carrotCut])
   let dressed = season(mixed, with: dressing)
 }
 ```
@@ -35,7 +35,7 @@ recipe salad(servings: 2) {
 ## Steps
 1. Wash cabbage, then cut into julienne (2 mm).
 2. Peel carrot, then cut into julienne (2 mm).
-3. Toss cabbage, carrot.
+3. Mix cabbage, carrot.
 4. Season cabbage, carrot with dressing.
 ```
 
@@ -97,7 +97,6 @@ recipe salad(servings: 2) {
 | `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
 | `store` | `x: Food` | any |
 | `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
-| `toss` | `x: Food<shell != intact>` | x: shell != intact |
 | `warm` | `x: Food` | any |
 | `wash` | `x: Food` | any |
 | `whip` | `x: Food<Liquid, shell != intact>` | x: Liquid, shell != intact |

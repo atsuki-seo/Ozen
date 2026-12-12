@@ -173,7 +173,6 @@ entries:
   - {kind: action, id: dissolve}
   - {kind: action, id: warm}
   - {kind: action, id: mix}
-  - {kind: action, id: toss}
   - {kind: action, id: whip}
   - {kind: action, id: season}
   - {kind: action, id: blend}

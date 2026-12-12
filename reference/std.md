@@ -2,7 +2,7 @@
 
 # Standard library actions
 
-`std` defines 33 actions. Each entry gives the call, the sentence a recipe text uses,
+`std` defines 32 actions. Each entry gives the call, the sentence a recipe text uses,
 the parameters with their types, the state each input must be in, and the equipment it uses.
 A type such as `Food<shape: peeled>` means any ingredient in that state; `|` separates
 alternatives.
@@ -514,25 +514,6 @@ Requires:
 
 - Uses `hands`
 - Takes `0.5..2 min`
-
-## `toss`
-
-```
-toss(x: Food<shell != intact>) -> x
-```
-
-Recipe text: "Toss <x>"
-
-Parameters:
-
-- `x`: `Food<shell != intact>`
-
-Requires:
-
-- `x` is `shell != intact`
-
-- Uses `hands`, `MixingBowl`
-- Takes `0.5..1 min`
 
 ## `warm`
 
