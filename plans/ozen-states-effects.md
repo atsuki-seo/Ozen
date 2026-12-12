@@ -519,7 +519,13 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 
 - P1-2: the functions of D23 move without a cycle of `static` helpers between `sema.c` and `state.c`; a helper that
   both need is declared in `sema_int.h`. If the move of `call_action` drags the IR recording with it, `call_action`
-  stays and only its state part moves; the list of `G-CORE-STATE` names what moved.
+  stays and only its state part moves; the list of `G-CORE-STATE` names what moved. (Confirmed in P1-2:
+  `call_action` stays; 38 functions moved, listed in `scripts/state-functions.txt`; the functions both files call
+  are external and named `ozni_sema_*` (`G-API-EXPORTS` wants the prefix), and the small helpers both need are
+  `static inline` in `sema_int.h`. `sema.c` went from 10,241 to 9,058 lines, `state.c` has 1,149.)
+- P5-2 (found in P1-6): the codemod's `waits` rewrite touches 165 golden files and 225 actions, not 164 and 250: of
+  the 263 actions written `-> x`, it leaves out the 37 with two or more food arguments, the one with `combine: true`
+  and the one with a list argument, as D14 counts them as in and out.
 - P5-4: how many pairs of user actions in one golden become `TYP039` after the codemod of D8 (actions with the same
   `uses` and no effect but `waits`); each pair is merged into one action in that golden, and the count is written
   here.
@@ -1114,6 +1120,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0: push `ef835ea7` (the start); ci.yml run 49024870414 and agents.yml run 49024870236 succeeded.
 
 ---
 
