@@ -4,6 +4,7 @@
 import argparse
 import concurrent.futures
 import difflib
+import json
 import os
 import re
 import shutil
@@ -283,6 +284,93 @@ def compare(base, new, run):
     return lines
 
 
+INFO_ONLY = re.compile(r"^info-only ([A-Z]{3}[0-9]{3}(?:,[A-Z]{3}[0-9]{3})*):")
+TEXT_INFO = re.compile(r"^info ([A-Z]{3}[0-9]{3}) ")
+TEXT_RESULT = re.compile(r"^(result \S+ errors=\d+ warnings=\d+ infos=)(\d+)$")
+
+
+def added_only(old, new, extra):
+    added, i = [], 0
+    for item in new:
+        if i < len(old) and item == old[i]:
+            i += 1
+        elif extra(item):
+            added.append(item)
+        else:
+            return None
+    return added if i == len(old) else None
+
+
+def infos_text(old, new, codes):
+    a, b = show(old), show(new)
+    added = added_only([x for x in a if not TEXT_RESULT.match(x)], [x for x in b if not TEXT_RESULT.match(x)],
+                       lambda x: bool(TEXT_INFO.match(x)) and TEXT_INFO.match(x).group(1) in codes)
+    if added is None:
+        return False
+    ra = [TEXT_RESULT.match(x) for x in a if TEXT_RESULT.match(x)]
+    rb = [TEXT_RESULT.match(x) for x in b if TEXT_RESULT.match(x)]
+    if len(ra) != len(rb) or len(ra) > 1:
+        return False
+    return not ra or (ra[0].group(1) == rb[0].group(1) and int(rb[0].group(2)) == int(ra[0].group(2)) + len(added))
+
+
+def infos_json(a, b, codes):
+    if isinstance(a, dict) and isinstance(b, dict) and isinstance(a.get("diagnostics"), list):
+        added = added_only(a["diagnostics"], b.get("diagnostics") or [],
+                           lambda d: isinstance(d, dict) and d.get("severity") == "info" and d.get("code") in codes)
+        if added is None:
+            return False
+        oa, ob = dict(a.get("outcome") or {}), dict(b.get("outcome") or {})
+        if "infos" in oa or "infos" in ob:
+            if ob.get("infos") != (oa.get("infos") or 0) + len(added):
+                return False
+            oa.pop("infos", None)
+            ob.pop("infos", None)
+        rest_a = {k: v for k, v in a.items() if k not in ("diagnostics", "outcome")}
+        rest_b = {k: v for k, v in b.items() if k not in ("diagnostics", "outcome")}
+        return oa == ob and rest_a == rest_b
+    if isinstance(a, dict) and isinstance(b, dict) and isinstance(a.get("runs"), list):
+        ra, rb = a["runs"], b.get("runs")
+        if not isinstance(rb, list) or len(ra) != len(rb):
+            return False
+        for x, y in zip(ra, rb):
+            rules_x = ((x.get("tool") or {}).get("driver") or {}).get("rules") or []
+            rules_y = ((y.get("tool") or {}).get("driver") or {}).get("rules") or []
+            if added_only(rules_x, rules_y, lambda r: isinstance(r, dict) and r.get("id") in codes) is None:
+                return False
+            strip = lambda rs: [{k: v for k, v in r.items() if k != "ruleIndex"} for r in rs]
+            res_x, res_y = strip(x.get("results") or []), strip(y.get("results") or [])
+            if added_only(res_x, res_y, lambda r: r.get("level") == "note" and r.get("ruleId") in codes) is None:
+                return False
+            for r, rules in ((x.get("results") or [], rules_x), (y.get("results") or [], rules_y)):
+                if any(rules[q["ruleIndex"]].get("id") != q.get("ruleId") for q in r
+                       if isinstance(q.get("ruleIndex"), int) and q["ruleIndex"] < len(rules)):
+                    return False
+            drop = lambda run: {k: (v if k != "tool" else {**v, "driver": {kk: vv for kk, vv in v.get("driver", {}).items() if kk != "rules"}})
+                                for k, v in run.items() if k != "results"}
+            if drop(x) != drop(y):
+                return False
+        return {k: v for k, v in a.items() if k != "runs"} == {k: v for k, v in b.items() if k != "runs"}
+    return False
+
+
+def infos_only(base, new, codes):
+    if "timeout" in base or "timeout" in new or set(base) != set(new):
+        return False
+    for part in base:
+        if base[part] == new[part]:
+            continue
+        try:
+            a, b = json.loads(base[part]), json.loads(new[part])
+        except ValueError:
+            if not infos_text(base[part], new[part], codes):
+                return False
+            continue
+        if not infos_json(a, b, codes):
+            return False
+    return True
+
+
 def read_changed(path):
     allowed, bad = {}, []
     with open(path, encoding="utf-8") as f:
@@ -319,7 +407,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -378,18 +466,22 @@ def main():
             scratch = os.path.join(work, "runs", str(i))
             out = [execute(p, run, tree, scratch, env, a.timeout) for p in programs]
             shutil.rmtree(scratch, ignore_errors=True)
-            return run, compare(*out, run)
+            lines = compare(*out, run)
+            reason = allowed.get((run.context, run.path), allowed.get(("*", run.path)))
+            m = INFO_ONLY.match(reason or "")
+            infos_ok = bool(lines) and m is not None and infos_only(*out, set(m.group(1).split(",")))
+            return run, lines, m is None or infos_ok
 
         differ = allowed_n = 0
         found = set()
         with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
-            for run, lines in ex.map(one, enumerate(runs), chunksize=8):
+            for run, lines, kind_ok in ex.map(one, enumerate(runs), chunksize=8):
                 if not lines:
                     continue
                 key = (run.context, run.path)
                 found.add(key)
                 found.add(("*", run.path))
-                if key in allowed or ("*", run.path) in allowed:
+                if (key in allowed or ("*", run.path) in allowed) and kind_ok:
                     allowed_n += 1
                     continue
                 differ += 1
