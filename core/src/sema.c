@@ -3395,6 +3395,14 @@ static bool refers_kitchen(const sema *s, ozni_index file, ozni_index node) {
 
 static ozni_str check_form(sema *s, ozni_index file, const ozni_node *cn);
 
+static void unjudged(sema *s, ozni_index file, const ozni_node *cn, const ozni_node *expr) {
+  if (s->c->limit_hit || s->c->oom) {
+    return;
+  }
+  ozni_str args[2] = {S(s, cn->text), src_text(s, file, expr)};
+  diag_once_at(s, OZNI_D_TYP_checkForm, file, cn->span.start, cn->span.end, args, 2);
+}
+
 static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
@@ -3416,6 +3424,7 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
     }
     ozni_qty l, r;
     if (!check_operand(s, tfile, expr->first, &l) || !check_operand(s, tfile, nd(s, tfile, expr->first)->next, &r)) {
+      unjudged(s, tfile, cn, expr);
       continue;
     }
     int count = dim_named(s, LANG(Count));
@@ -3425,6 +3434,7 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
       l.d = r.d;
     }
     if (!dims_equal(l.d, r.d)) {
+      unjudged(s, tfile, cn, expr);
       continue;
     }
     ozni_str op = S(s, expr->text);
@@ -9977,8 +9987,69 @@ static void check_serving(sema *s, ozni_index file, ozni_index node, ozni_table 
   }
 }
 
+static bool reversed_written(sema *s, ozni_index mod, ozni_index file, const ozni_node *n) {
+  ozni_ival iv;
+  if (n->kind == OZNI_N_NumberRange) {
+    ozni_str t = S(s, n->text);
+    return ival_parse(t.p, t.len, &iv) && ozni_rat_cmp(iv.lo, iv.hi) > 0;
+  }
+  if (n->kind == OZNI_N_Quantity) {
+    for (ozni_index c = n->first; c != 0; c = nd(s, file, c)->next) {
+      ozni_str t = S(s, nd(s, file, c)->text);
+      if (nd(s, file, c)->kind == OZNI_N_QtyPart && ival_parse(t.p, t.len, &iv) && ozni_rat_cmp(iv.lo, iv.hi) > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+  if (n->kind != OZNI_N_Range || n->first == 0 || nd(s, file, n->first)->next == 0) {
+    return false;
+  }
+  const ozni_node *lo = nd(s, file, n->first), *hi = nd(s, file, lo->next);
+  ozni_qty a = {0}, b = {0};
+  if (lo->kind == OZNI_N_Number && hi->kind == OZNI_N_Number) {
+    ozni_str x = S(s, lo->text), y = S(s, hi->text);
+    return ival_parse(x.p, x.len, &a.v) && ival_parse(y.p, y.len, &b.v) && ozni_rat_cmp(a.v.lo, b.v.hi) > 0;
+  }
+  return lo->kind == OZNI_N_Quantity && hi->kind == OZNI_N_Quantity && qty_of(s, mod, file, n->first, &a, false) &&
+         qty_of(s, mod, file, lo->next, &b, false) && dims_equal(a.d, b.d) && ozni_rat_cmp(a.v.lo, b.v.hi) > 0;
+}
+
+static bool data_of_others(sema *s, ozni_index file, const ozni_node *n) {
+  bool table = n->kind == OZNI_N_Property && n->first != 0 && nd(s, file, n->first)->kind == OZNI_N_Record;
+  return n->kind == OZNI_N_Annotation || table ||
+         (n->kind == OZNI_N_Section && str_is(S(s, n->text), "estimates"));
+}
+
+static void reversed_in(sema *s, ozni_index mod, ozni_index file, ozni_index node, uint32_t depth) {
+  const ozni_node *n = nd(s, file, node);
+  if (depth > 256 || data_of_others(s, file, n)) {
+    return;
+  }
+  if (reversed_written(s, mod, file, n)) {
+    ozni_str arg = n->kind == OZNI_N_NumberRange ? S(s, n->text) : src_text(s, file, n);
+    diag_once_at(s, OZNI_D_TYP_reversedRange, file, n->span.start, n->span.end, &arg, 1);
+    return;
+  }
+  for (ozni_index c = n->first; c != 0; c = nd(s, file, c)->next) {
+    reversed_in(s, mod, file, c, depth + 1);
+  }
+}
+
+static void reversed_ranges(sema *s) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    if (!m->is_std && m->file < s->c->nuser) {
+      reversed_in(s, mi, m->file, m->root, 0);
+    }
+  }
+}
+
 void ozni_sema_check_definitions(sema *s, bool std) {
   check_codes(s, std);
+  if (!std) {
+    reversed_ranges(s);
+  }
   check_durations(s);
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
