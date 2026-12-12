@@ -5,7 +5,6 @@ scripts/check-gates.py	PLAN_PATH = "plans/"	the path that this check looks for
 scripts/test-check-gates.sh	plans/p.md	a plan file of the fixture repository
 scripts/test-check-gates.sh	plans/missing.md	a missing plan file of the fixture repository
 scripts/test-check-gates.sh	plans/q.md	an ended plan of the fixture repository
-scripts/test-check-gates.sh	plan-path-in-selftest	the finding that this case expects
 scripts/test-check-gates.sh	| plans/ |	a text exception of the fixture repository
 scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
 scripts/goals.py	if g.startswith("plan:plans/") and g.endswith(".md"):	the form of the gate of a plan goal, which the runner checks; it reads no plan
