@@ -21,8 +21,10 @@ new() {
   put build/core-gcc-release/ozen <<'SH'
 #!/bin/sh
 d='{"definitions":[{"name":"a"}]}'
+t='{"types":{"kitchen":[{"name":"tools"}]}}'
 case "$1 $2" in
   "debug definitions") printf '%s\n' "${FAKE_DEFS-$d}" ;;
+  "check --format") printf '%s\n' "${FAKE_TYPES-$t}" ;;
   "debug std-check") printf '%s\n' "${FAKE_STD-result ok errors=0 warnings=0 infos=0}"; exit "${FAKE_STD_EXIT-0}" ;;
 esac
 SH
@@ -64,6 +66,8 @@ expect() {
 new
 expect definitions-pass 0 "definitions: 2 checks, 0 failed" definitions
 expect definitions-empty-input 1 "definitions: 2 checks, 1 failed" definitions FAKE_DEFS='{"definitions":[]}'
+expect types-pass 0 "types: 1 checks, 0 failed" types
+expect types-empty-input 1 "types: 1 checks, 1 failed" types FAKE_TYPES='{"types":{"kitchen":[]}}'
 
 new
 expect std-check-pass 0 "std-check: 3 checks, 0 failed" std-check

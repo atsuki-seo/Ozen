@@ -22,6 +22,12 @@ axis browning : ordered { none, light, golden, dark, charred }
 axis shape : { whole, peeled, inShell, cracked, beaten, cut(style: CutStyle, size: Length), pureed }
 axis prep : set { washed, soaked(time: Time), salted, marinated(with: Sauce) }
 axis cleaning : ordered { none, rinse, wash, soakThenWash }
+axis form : { whole, clumped, pieces(style: CutStyle, size: Length), blended, foam, dissolved }
+axis skin : { intact, removed }
+axis shell : { intact, open }
+axis surface : set { soil, wet, coated(with: Food) }
+axis hydration : { dry, soaked(time: Time) }
+axis temp : level { frozen, chilled, room, warm, hot, boiling }
 enum CutStyle {
   slice, dice, rollCut, roughChop, julienne, biteSize, mince
   finer slice -> julienne, mince

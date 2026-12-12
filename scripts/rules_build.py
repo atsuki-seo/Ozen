@@ -87,10 +87,29 @@ def write_definitions():
     return p.returncode, defs, p.stderr
 
 
+def write_types():
+    """the types of an empty program (ozen check --emit types) > build/types.json; the number of kitchen fields."""
+    with tempfile.TemporaryDirectory() as tmp:
+        empty = os.path.join(tmp, "empty.ozen")
+        open(empty, "w", encoding="utf-8").close()
+        p = subprocess.run([OZ, "check", "--format", "json", "--emit", "types", empty], capture_output=True, text=True)
+    try:
+        types = json.loads(p.stdout)["types"]
+    except (ValueError, KeyError, TypeError):
+        return 0
+    with open("build/types.json", "w", encoding="utf-8") as fh:
+        json.dump({"types": types}, fh)
+    return len(types.get("kitchen") or [])
+
+
 def definitions(r):
     status, defs, err = write_definitions()
     r.want("debug definitions exits 0", status == 0, err.strip().split("\n")[-1] if err.strip() else "")
     r.ge1("definitions written to build/definitions.json", defs)
+
+
+def types(r):
+    r.ge1("kitchen fields written to build/types.json", write_types())
 
 
 def std_check(r):
@@ -464,6 +483,7 @@ def vocab_frozen(r):
 
 COMMANDS = {
     "definitions": definitions,
+    "types": types,
     "std-check": std_check,
     "std-preheat": std_preheat,
     "sched-check": sched_check,

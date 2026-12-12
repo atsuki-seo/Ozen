@@ -21,10 +21,17 @@ function partNames(members, out) {
 
 const NAME_VARS = ['stage', 'dialect', 'context', 'count'];
 
-export function expectedKeys(defs) {
+function typeFields(types) {
+  const blocks = [types.kitchen, types.options, ...(types.equipment || []).map((e) => e.fields),
+    ...(types.vessels || []).map((e) => e.fields)];
+  return blocks.flatMap((fields) => (fields || []).map((f) => f.name));
+}
+
+export function expectedKeys(defs, types = null) {
   const keys = new Map();
   const parts = new Set();
   for (const d of defs.definitions) {
+    if (d.kind === 'axis') for (const v of d.values || []) keys.set(`value-${kebab(v)}`, ['x']);
     if (d.kind === 'action') keys.set(`action-${kebab(d.name)}`, d.params.flatMap((p) => [p.name, `${p.name}-kind`]));
     if (d.kind === 'ingredient') keys.set(`ingredient-${kebab(d.name)}`, NAME_VARS);
     if (d.kind === 'ingredient' || d.kind === 'trait') {
@@ -35,6 +42,7 @@ export function expectedKeys(defs) {
     if (d.kind === 'alias') keys.set(`alias-${kebab(d.name)}`, NAME_VARS);
   }
   for (const p of parts) keys.set(`part-${kebab(p)}`, NAME_VARS);
+  for (const f of types ? typeFields(types) : []) keys.set(`field-${kebab(f)}`, []);
   for (const d of defs.diagnostics) {
     keys.set(`diag-${kebab(d.name)}`, [...Array.from({ length: 9 }, (_, i) => `arg${i + 1}`), ...(DERIVED[d.name] || [])]);
   }
@@ -62,8 +70,8 @@ export function variables(body) {
   return [...body.matchAll(/\$([A-Za-z_][A-Za-z0-9_-]*)/g)].map((m) => m[1]);
 }
 
-export function check(defs, phrasesDir, langs = ['ja', 'en']) {
-  const keys = expectedKeys(defs);
+export function check(defs, phrasesDir, langs = ['ja', 'en'], types = null) {
+  const keys = expectedKeys(defs, types);
   const report = { keys: keys.size, missing: {}, unknown: 0, lines: [] };
   for (const lang of langs) {
     const path = join(phrasesDir, `${lang}.ftl`);
@@ -87,12 +95,13 @@ export function check(defs, phrasesDir, langs = ['ja', 'en']) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  const [defsPath, phrasesDir] = process.argv.slice(2);
+  const [defsPath, phrasesDir, typesPath] = process.argv.slice(2);
   if (!defsPath || !phrasesDir) {
-    console.error('usage: phrases-check.mjs DEFINITIONS.json PHRASES_DIR');
+    console.error('usage: phrases-check.mjs DEFINITIONS.json PHRASES_DIR [TYPES.json]');
     process.exit(2);
   }
-  const report = check(JSON.parse(readFileSync(defsPath, 'utf8')), phrasesDir);
+  const types = typesPath ? JSON.parse(readFileSync(typesPath, 'utf8')).types : null;
+  const report = check(JSON.parse(readFileSync(defsPath, 'utf8')), phrasesDir, ['ja', 'en'], types);
   for (const line of report.lines) console.error(line);
   if (report.keys === 0) console.error(`no keys in ${defsPath}`);
   console.log(`phrases: ${report.keys} keys, ${report.missing.ja} missing in ja, ${report.missing.en} missing in en, ${report.unknown} unknown args`);
