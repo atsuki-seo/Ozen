@@ -220,20 +220,25 @@ expect std-embed-empty-input "$r" 1 "std-embed: 2 checks, 2 failed" std-embed
 state_repo() {
   local r
   r=$(new_repo)
-  mkdir -p "$r/core/src" "$r/scripts"
+  mkdir -p "$r/core/src" "$r/scripts" "$r/stdlib"
   printf '# NAME: a function of the states\nozni_sema_apply_until\n\nleaf_effects\n' > "$r/scripts/state-functions.txt"
+  printf 'axis shape : { whole, cut(style: CutStyle, size: Length) }\naxis prep : set { washed, soaked(time: Time) }\n' > "$r/stdlib/prelude.ozen"
   printf 'void ozni_sema_apply_until(sema *s,\n                           int x) {\n}\n\nstatic void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
   printf 'void ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n}\n' > "$r/core/src/sema.c"
   printf '%s\n' "$r"
 }
 r=$(state_repo)
-expect state-clean "$r" 0 "state: 2 checks, 0 failed" state
+expect state-clean "$r" 0 "state: 3 checks, 0 failed" state
 r=$(state_repo); printf 'void ozni_sema_apply_until(sema *s, int x) {\n}\n' >> "$r/core/src/sema.c"
-expect state-defined-in-sema "$r" 1 "state: 2 checks, 1 failed" state
+expect state-defined-in-sema "$r" 1 "state: 3 checks, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
-expect state-not-in-state "$r" 1 "state: 2 checks, 1 failed" state
+expect state-not-in-state "$r" 1 "state: 3 checks, 1 failed" state
+r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n  if (str_is(S(s, name), "size")) {\n  }\n}\n' >> "$r/core/src/state.c"
+expect state-literal-arg "$r" 1 "state: 3 checks, 1 failed" state
+r=$(state_repo); printf 'static void put(sema *s) {\n  /* "time" */ puts("with: \\"x\\"");\n}\n' >> "$r/core/src/sema.c"
+expect state-literal-in-comment "$r" 0 "state: 3 checks, 0 failed" state
 r=$(new_repo)
-expect state-empty-input "$r" 1 "state: 2 checks, 2 failed" state
+expect state-empty-input "$r" 1 "state: 3 checks, 3 failed" state
 
 # unit with ctest
 r=$(new_repo)
