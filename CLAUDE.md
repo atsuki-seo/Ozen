@@ -9,7 +9,7 @@
   - The introduction page under `site/` is written in Japanese for its readers; its CSS and script comments stay in English.
   - The MEXT attribution wording is written in Japanese as MEXT requires.
   - Values in `phrases/ja.ftl` are Japanese; values in `phrases/en.ftl` are English.
-  - Two lists of candidates that were written before this rule and are not carried out yet stay Japanese: `plans/ozen-authoring-support.md` and `plans/ozen-dev-environment.md`. New text added to them is written in English.
+  - A list of candidates that was written before this rule and is not carried out yet stays Japanese: `plans/ozen-authoring-support.md`. New text added to it is written in English.
 - The language of chat and of work that is not committed (notes, drafts, plan reviews in progress) follows each person's own settings.
 
 ## Design rules
@@ -23,7 +23,7 @@
 Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule get a gate of their own in `ci/goals.tsv`, the rest are removed from it, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here with the words `In progress.`; its goals run by hand, as the commands of its §5 or as rows of `ci/goals.tsv` with the gate `plan:PLAN-FILE`.
 
 - `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
-- `plans/ozen-dev-environment.md`: candidates for the development setups and documents for each kind of reader; not started.
+- `plans/ozen-judgment-consistency.md`: one verdict for every output, and nothing written dropped in silence (C2); goals `G-JC-*`. In progress.
 
 ## Publishing
 

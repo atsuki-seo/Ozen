@@ -11,9 +11,8 @@ git show dabdbf4b:plans/ozen-gate-feedback.md
 git show a2d46fd5:plans/ozen-gate-simplify.md
 ```
 
-Two files here are lists of candidates, not plans, and are not started:
-`ozen-authoring-support.md` (what would make Ozen easier to write for people and agents) and
-`ozen-dev-environment.md` (the development setups and documents for each kind of reader).
+One file here is a list of candidates, not a plan, and is not started: `ozen-authoring-support.md` (what would
+make Ozen easier to write for people and agents).
 
 ## Ended plans
 
@@ -25,6 +24,7 @@ Two files here are lists of candidates, not plans, and are not started:
 | `ozen-quantity-checks.md` | `G-QC-*` | `qc-start` | `qc-end` | Checking quantity arguments and non-positive amounts |
 | `ozen-cooking-feedback.md` | `G-FB-*` | `fb-start` | `fb-end` | Cracking eggs, `until:` and subject-first calls |
 | `ozen-dev-setup.md` | `G-DS-*` | `ds-start` | `ds-end` | Agent rules, the development setup, English documents, the reference and releases |
+| `ozen-dev-environment.md` | — | — | — | A list of candidates for the development setups and documents for each kind of reader, carried out by `ozen-dev-setup.md`; the file can be read at `32b2bac1` |
 | `ozen-record-checks.md` | `G-RC-*` | `rc-start` | `rc-end` | Ozen as a checkable record: unstated and supplied values, sources, positions |
 | `ozen-language-restructure.md` | `G-LR-*` | `lr-start` | `lr-end` | Removed syntax, the definition stage, general rules for arguments, composites and effects, menus and people |
 | `ozen-estimates-split.md` | `G-ES-*` | `es-start` | `es-end` | Moving the approximate models out of the language into the estimates |
