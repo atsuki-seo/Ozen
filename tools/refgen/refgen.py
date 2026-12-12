@@ -161,17 +161,23 @@ def diag_text(name, phrases):
     return phrases.get("diag-" + kebab(name)) or words(name)
 
 
-def gen_diagnostics(diags, phrases):
-    out = [HEADER.format(sources="`core/src/diag_codes.def` and `phrases/en.ftl`"), "",
+def gen_diagnostics(diags, retired, phrases):
+    live = [d for d in diags if d[0] not in retired]
+    out = [HEADER.format(sources="`core/src/diag_codes.def`, `core/tests/diag-retired.txt` and `phrases/en.ftl`"), "",
            "# Diagnostics", "",
-           f"`ozen check` reports {len(diags)} kinds of diagnostics. Each has a code, a name, a category",
+           f"`ozen check` reports {len(live)} kinds of diagnostics. Each has a code, a name, a category",
            "and a default severity; `<arg1>` and the like stand for the values in the message.", ""]
-    for code, cat, name, sev in diags:
+    for code, cat, name, sev in live:
         out.append(f"## {code} `{name}`")
         out.append("")
         out.append(f"- Category: {cat}")
         out.append(f"- Severity: {sev.lower()}")
         out.append(f"- Message: {diag_text(name, phrases)}")
+        out.append("")
+    gone = [d for d in diags if d[0] in retired]
+    if gone:
+        out += ["## Retired codes", "", "These codes are no longer reported; they are kept so that old outputs can be read.", ""]
+        out += [f"- {code} `{name}`" for code, _cat, name, _sev in gone]
         out.append("")
     return "\n".join(out)
 
@@ -180,7 +186,7 @@ def cell(s):
     return s.replace("|", "\\|")
 
 
-def gen_guide(language, acts, diags, phrases):
+def gen_guide(language, acts, diags, retired, phrases):
     m = re.search(r"^<!-- ai-guide:begin -->\n(.*?)^<!-- ai-guide:end -->$", language, re.S | re.M)
     if not m:
         raise SystemExit("refgen: reference/language.md has no ai-guide markers")
@@ -202,7 +208,8 @@ def gen_guide(language, acts, diags, phrases):
             "| Code | Name | Message |",
             "| --- | --- | --- |"]
     for code, cat, name, sev in diags:
-        out.append(f"| {code} | `{name}` | {cell(diag_text(name, phrases))} |")
+        if code not in retired:
+            out.append(f"| {code} | `{name}` | {cell(diag_text(name, phrases))} |")
     out += ["", "## Work loop", "",
             "1. Write or change the recipe in a `.ozen` file.",
             "2. Run `ozen check --format json FILE` and read every diagnostic.",
@@ -218,6 +225,7 @@ def main():
     ap.add_argument("--definitions")
     ap.add_argument("--diag", default=os.path.join(ROOT, "core/src/diag_codes.def"))
     ap.add_argument("--phrases", default=os.path.join(ROOT, "phrases/en.ftl"))
+    ap.add_argument("--retired", default=os.path.join(ROOT, "core/tests/diag-retired.txt"))
     ap.add_argument("--language", default=os.path.join(ROOT, "reference/language.md"))
     ap.add_argument("--out", default=os.path.join(ROOT, "reference"))
     ap.add_argument("--check", action="store_true")
@@ -225,14 +233,15 @@ def main():
 
     phrases = read_phrases(args.phrases)
     diags = read_diags(args.diag)
+    retired = {l.strip() for l in open(args.retired, encoding="utf-8") if l.strip() and not l.startswith("#")}
     defs = read_definitions(args)
     if not std_actions(defs) or not diags:
         print("refgen: no standard actions or no diagnostics in the input", file=sys.stderr)
         return 1
     files = {
         "std.md": gen_std(defs, phrases),
-        "diagnostics.md": gen_diagnostics(diags, phrases),
-        "ai-guide.md": gen_guide(open(args.language, encoding="utf-8").read(), std_actions(defs), diags, phrases),
+        "diagnostics.md": gen_diagnostics(diags, retired, phrases),
+        "ai-guide.md": gen_guide(open(args.language, encoding="utf-8").read(), std_actions(defs), diags, retired, phrases),
     }
     if len(files["ai-guide.md"].encode("utf-8")) > GUIDE_LIMIT:
         print(f"refgen: ai-guide.md is larger than {GUIDE_LIMIT} bytes", file=sys.stderr)

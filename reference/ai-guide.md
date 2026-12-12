@@ -118,9 +118,6 @@ recipe salad(servings: 2) {
 | SYN009 | `reservedWord` | <arg1> is a reserved word and cannot be a name |
 | SYN010 | `inputTooLarge` | The input is too large (<arg1> bytes, limit <arg2>) |
 | SYN011 | `nestingTooDeep` | The nesting is too deep (limit <arg1>) |
-| SYN012 | `quotePlacement` | quote can only be used inside a macro body |
-| SYN013 | `spliceOutsideQuote` | A splice ($) can only be used inside quote |
-| SYN014 | `macroBody` | The macro body is not well formed |
 | SYN015 | `importStar` | import * is not allowed; list the names instead |
 | SYN016 | `memberPlacement` | <arg1> cannot be written here |
 | SYN017 | `argumentOrder` | Positional arguments cannot follow named arguments |
@@ -162,9 +159,7 @@ recipe salad(servings: 2) {
 | LIN001 | `doubleUse` | <arg1> is used twice |
 | LIN002 | `insufficient` | Not enough <arg1> (needs <arg2>, has <arg3>) |
 | LIN003 | `leftoverPart` | <arg2> of <arg1> is left over |
-| LIN004 | `parallelConsume` | <arg1> is used in two parallel branches |
 | TYP009 | `partless` | <arg1> has no part <arg2> |
-| TYP010 | `whereUnsatisfied` | <arg3> passed as <arg2> of <arg1> is not <arg4> |
 | TYP011 | `aliasCandidates` | The candidate <arg4> of <arg3> does not fit <arg2> of <arg1> |
 | NAM012 | `arity` | <arg1> is missing the argument <arg2> |
 | NAM013 | `unknownArgument` | <arg1> has no argument named <arg2> |
@@ -181,8 +176,6 @@ recipe salad(servings: 2) {
 | ASM002 | `noPlating` | <arg1> has no plating, so it is scheduled only up to cooking |
 | ASM003 | `externalIngredient` | <arg1> (<arg2>) is treated as an ingredient prepared elsewhere |
 | TYP015 | `type` | The types differ (<arg1> and <arg2>) |
-| NAM016 | `undefinedInMacro` | <arg1> is not defined inside the macro |
-| TYP016 | `spliceNotName` | <arg1> cannot be spliced where a name is expected |
 | NAM017 | `unknownDiagnostic` | There is no diagnostic named <arg1> |
 | NAM018 | `expectUnfulfilled` | The expected diagnostic <arg1> did not occur |
 | TYP017 | `annotationTarget` | @<arg1> cannot be attached here |
@@ -197,7 +190,6 @@ recipe salad(servings: 2) {
 | SCH002 | `kitchenDependent` | <arg1> depends on the kitchen |
 | ASM007 | `provisionalValue` | The time to <arg1> is a provisional value |
 | SCH003 | `variantChosen` | <arg1> uses <arg2> (<reason>) |
-| SCH004 | `softBeforeHard` | Adding <arg1> before <arg2> makes them cook unevenly |
 | SCH005 | `capacityShortage` | Not enough <arg1> (needs <arg2>, has <arg3>) |
 | TYP019 | `outputMismatch` | The output type of <arg1> differs from its result (<arg2>) |
 | SAF003 | `unwashedHazard` | Something with <arg1> is used for food eaten as is without washing in between |
@@ -218,7 +210,6 @@ recipe salad(servings: 2) {
 | NAM021 | `valueField` | <arg1> has no field <arg2> |
 | TYP021 | `nonPositiveAmount` | The amount <arg2> of <arg1> must be more than zero |
 | SAF005 | `lightlyCookedEgg` | <arg1> is lightly cooked; use fresh eggs that are safe to eat raw |
-| TYP022 | `untilTime` | The time to <arg1> until <arg2> is not known; write the time as well |
 | TYP023 | `untilTarget` | <arg1> cannot go on until <arg2> |
 | TYP026 | `containsMismatch` | The result of <arg1> does not match <arg2> (<arg3>) |
 | TYP025 | `recordMark` | The value of <arg1> must be on or off |

@@ -187,7 +187,9 @@ def reference(r, ozen=OZ):
     r.want("std entries", entries != "" and entries == len(matching("reference/std.md", r"^## `")), entries)
     codes = len(matching("core/src/diag_codes.def", r"^OZNI_DIAG\("))
     r.ge1("diagnostic codes", codes)
-    r.want("diagnostic entries", codes == len(matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")), codes)
+    retired = len(matching("core/tests/diag-retired.txt", r"^\S"))
+    r.want("diagnostic entries", codes - retired == len(matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")),
+           "%d codes, %d retired" % (codes, retired))
     size = os.path.getsize("reference/ai-guide.md") if os.path.exists("reference/ai-guide.md") else None
     r.want("guide size", size is not None and size <= 65536, "ok")
     printed = ozen_stdout(ozen, ["debug", "fields"]).split("\n")
