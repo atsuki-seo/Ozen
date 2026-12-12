@@ -153,7 +153,11 @@ puts each rule at a gate, and lists every output it changes.
   `OZNI_DIAG(MAC005, MAC, internalLimit, ERROR)`, `OZNI_DIAG(EST011, EST, reversedData, WARNING)`,
   `OZNI_DIAG(EST012, EST, cutSizeKey, WARNING)`, each with its name in `core/tests/diag-names.txt`, messages in
   `phrases/en.ftl` and `ja.ftl`, and argument kinds in `renderers/lib/names.mjs`. (2026-12-12, Q30, Q31, Q50 and
-  R7.3's C2 row; names and severities decided by recommendation in the campaign.)
+  R7.3's C2 row; names and severities decided by recommendation in the campaign.) The audit of P6-3 found reversed
+  ranges in a `takes` line, a property, a ranged type and a recipe parameter that held in silence; every range
+  written from high to low in a user file is `TYP033`, except the data of the estimates (`estimates` sections and
+  tables such as `nominalCutSize`, `EST011`) and the marks of a record (their own `REC` codes). (Decided by
+  recommendation in the campaign, 2026-12-13.)
 
 ### D10. The internal limits [decided]
 
@@ -197,7 +201,17 @@ puts each rule at a gate, and lists every output it changes.
   them. The washes (`SCH006`, `SCH007`) joined the list at the P5 gate: whether a wash is inserted or a stain left
   depends on the order of the steps, which the times decide, and a sample whose order changed with the estimates off
   showed it (decided by recommendation in the campaign). The same gate found that a time code given only by the run
-  at 0 was hidden, against this decision; it is now reported as possible.
+  at 0 was hidden, against this decision; it is now reported as possible. The audit of P6-3 refined it (decided by
+  recommendation in the campaign, 2026-12-13): the far bound is 10,000,000 s, or beyond twice the end of the run at
+  0 when that is longer, so a written time never passes it; only the codes of the schedule and the time codes are
+  judged across the runs, so a budget that runs out (`MAC001`) stays an error; `--strict` raises a possible
+  diagnostic only up to its default severity, so a possible info stays an info and is never above the same code
+  that holds for every value; a time code that only the run at 0 gives at a place where the far run gives the same
+  code with other arguments is matched by its arguments; one that only the far run gives is kept hidden, so an
+  `@expect` of it is fulfilled with the estimates on and off. The estimates lower a time code after `--deny` and the
+  other levels, as before this plan: an estimated time never makes an error. The report of an `[unstated]` time
+  stays in the check layer, with an exception for plan 2 in `scripts/layer-exceptions.txt`; this plan moved the
+  report of an `until:` time without data.
 
 ### D13. Flags a command does not read, and `--help` [decided]
 
@@ -207,7 +221,7 @@ puts each rule at a gate, and lists every output it changes.
   accepted and do nothing. `ozen --help`, `ozen -h` and `ozen COMMAND --help` print the usage to standard output and
   exit 0; `ozen` with no argument keeps printing it to standard error with exit 2. (2026-12-12, decided by
   recommendation in the campaign; reason: a flag that is read and ignored is the U5 fault in the CLI, and the usage
-  text is already there.)
+  text is already there.) `init` and `unbundle` read `--help` as the other commands do (found by the audit of P6-3).
 
 ### D14. Retired diagnostics in the reference [decided]
 
@@ -247,7 +261,9 @@ puts each rule at a gate, and lists every output it changes.
   campaign, 2026-12-13: the draft of the reference for P6-2 found that the second failed check was dropped, that
   `==`, `and` and `kitchen.has(Oven)` held in silence, and that `else nosuch` was an error with no word about it;
   each is a written thing dropped in silence, the subject of this plan. A boolean condition such as
-  `kitchen.has(Oven)` is left to a later plan: today the core judges only comparisons.)
+  `kitchen.has(Oven)` is left to a later plan: today the core judges only comparisons.) A check whose values cannot
+  be found (`kitchen.nosuch.capacity`) or are of two dimensions is `TYP037` too (the audit of P6-3), unless a limit
+  of the run was reached first.
 
 ---
 
@@ -341,8 +357,8 @@ puts each rule at a gate, and lists every output it changes.
 - **S11** `ozen check -o FILE` prints `cli: --output applies to render, bundle and unbundle only`, exits 2 and writes
   no file.
 - **S12** `ozen render --lang ja --kind recipe FILE` and `ozen bundle -o FILE` behave as before.
-- **S13** `ozen --help`, `ozen -h`, and `--help` after `check`, `build`, `render`, `bundle`, `debug` print the usage to
-  standard output and exit 0.
+- **S13** `ozen --help`, `ozen -h`, and `--help` after `init`, `check`, `build`, `render`, `bundle`, `unbundle`, `debug`
+  print the usage to standard output and exit 0.
 - **S14** `ozen` with no argument prints the usage to standard error and exits 2.
 - **S15** The diagnostics of each entry's `diagnostics.json` written by `build` are those of `check --entry` with the
   same options. (Decided by recommendation in the campaign: `build` keeps two runs per entry, one for
@@ -392,6 +408,11 @@ puts each rule at a gate, and lists every output it changes.
 - **S38** `scripts/check-unknowns.py` reports a zero-initialised quantity returned as a value, and an exception line
   that matches nothing.
 
+- **S84** A range written from high to low in a `takes` line, a property, a ranged type or a recipe parameter is
+  `TYP033`; one in the data of the estimates or in the marks of a record is not.
+- **S85** Every row of `core/src/diag_times.def` is a live code of the registry (`G-CORE-DIAG-REGISTRY`), and the
+  limits of `core/src/limits.def` fit the bits of the mark of a limit hit (a `static_assert`).
+
 ### 4.3 The data of the estimates (U3–U5)
 
 - **S39** In `nominalCutSize`, `2..0 mm`, `0.5..0 mm`, `0 mm..5 mm`, `1/0 mm` and a size in a unit whose factor is
@@ -439,10 +460,14 @@ puts each rule at a gate, and lists every output it changes.
 - **S58** With an unknown time, a check of the schedule violated for every value of `[0, ∞)` keeps its default
   severity.
 - **S59** With an unknown time, a check violated for some values only is an info.
-- **S60** With `--strict`, that info is a warning; `--deny CODE` makes it an error.
+- **S60** With `--strict`, a possible diagnostic whose default is a warning or an error is a warning, and one whose
+  default is an info stays an info; `--deny CODE` makes it an error.
 - **S61** `scripts/check-estimates-layer.py` leaves out of the comparison of the estimates on and off, and of the
   variants, only the time codes of `core/src/diag_times.def`.
 - **S62** A time code whose value the two runs do not agree on, or that only the far run gives, is not reported.
+- **S81** A written time longer than 10,000,000 s does not make the far run near: the far run is beyond it.
+- **S82** A budget that runs out in either run is an error (`MAC001`), exit 1.
+- **S83** An `@expect` of a time code that the runs leave unknown is fulfilled, with the estimates on and off.
   (Decided by recommendation in the campaign: with the schedule built on every run (D4) the comparison of S61 covers
   K13, so no separate `--partial` comparison is added.)
 
@@ -474,7 +499,8 @@ puts each rule at a gate, and lists every output it changes.
 - **S73** Every output that differs between the range start and `HEAD` is a `- Changed output:` line of §9, and
   every such line differs (`G-JC-SAME`).
 - **S74** `build` of `samples/` and of the largest golden input takes at most 1.5 times as long at `HEAD` as at the
-  range start (`G-JC-TIME`).
+  range start, and `build` of `samples/T2` with the estimates off, which makes the schedule twice, at most 3 times
+  as long as with them on at the range start (`G-JC-TIME`).
 
 ### 4.8 The changed outputs (predicted; §9 holds the lines)
 
@@ -504,7 +530,7 @@ puts each rule at a gate, and lists every output it changes.
 | `<global> usage`, the CLI with render flags | the usage gains `--help`; render flags outside `render` exit 2 | S10–S14 |
 | `defs/name-builtins`, the registry in the definitions | `kitchen.has(Oven)` as a check is `TYP037`; the registry gains `TYP037` | S78, S67 |
 
-### 4.8 Checks written in a type
+### 4.9 Checks written in a type
 
 - **S77** Two checks of one type that fail for the same options are both reported.
 - **S78** A check whose condition is not a comparison by `<`, `<=`, `>` or `>=` is `TYP037` with the check's name and
@@ -512,6 +538,7 @@ puts each rule at a gate, and lists every output it changes.
 - **S79** A check whose word after `else` is not `warn`, `info` or `error` is `TYP037` with that word.
 - **S80** The JSON `category` of a package's check code is the three letters after the package name, and
   `--allow TYP` and `--deny TYP` act on it.
+- **S86** A check whose values cannot be found or are of two dimensions is `TYP037`.
 
 ---
 
@@ -541,13 +568,17 @@ scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh H
 sed -n 's/^- Changed output: //p' "$JC" > "$w/changed.txt"
 python3 -B scripts/compare-outputs.py --changed "$w/changed.txt" "$w/base/ozen" "$w/new/ozen" tests/golden samples | tail -n 1
 
-# G-JC-TIME (S74): 5 runs each of build on samples/T1 and on the largest golden input, best time of each
-big=$(ls -S tests/golden/*/*.ozen | head -n 1)
+# G-JC-TIME (S74): 5 runs each of build on samples/T1, of check on the largest golden input at the range start, and
+# of build on samples/T2 with the estimates off (two runs of the schedule) against the range start with them on
+# (one run); best time of each
+big=tests/golden/menus/output-contains.ozen
 t() { python3 -c 'import subprocess,sys,time
 b=min((lambda s:(subprocess.run(sys.argv[1:],capture_output=True),time.perf_counter()-s)[1])(time.perf_counter()) for _ in range(5)); print(b)' "$@"; }
 tb=$(cd samples/T1 && t "$w/base/ozen" build) tn=$(cd samples/T1 && t "$w/new/ozen" build)
 gb=$(t "$w/base/ozen" check "$big") gn=$(t "$w/new/ozen" check "$big")
-python3 -c "import sys; a=list(map(float,sys.argv[1:])); print('time: ok' if a[1]<=1.5*a[0]+0.01 and a[3]<=1.5*a[2]+0.01 else 'time: slow %s' % a)" "$tb" "$tn" "$gb" "$gn"
+ub=$(cd samples/T2 && t "$w/base/ozen" build) un=$(cd samples/T2 && t "$w/new/ozen" build --estimates off)
+rm -rf samples/T1/out samples/T2/out
+python3 -c "import sys; a=list(map(float,sys.argv[1:])); print('time: ok' if a[1]<=1.5*a[0]+0.01 and a[3]<=1.5*a[2]+0.01 and a[5]<=3*a[4]+0.01 else 'time: slow %s' % a)" "$tb" "$tn" "$gb" "$gn" "$ub" "$un"
 rm -rf "$w"
 ```
 
@@ -594,6 +625,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
 | goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-far` | S57–S60, S62 | P5-1 |
 | goldens `kitchen/check-many`, `kitchen/check-form`, `kitchen/check-package` | S77–S80 | P6-0 |
+| goldens `sched/unknown-time-long`, `sched/unknown-time-expect`, `limits/steps-unknown-time`, `args/range-reversed-takes`, `kitchen/check-operand`, `kitchen/check-diamond`, `limits/internal-allergens-twice`; unit test `levels_possible`; self-test cases `time-code-unregistered`, `time-code-retired`, `retired-comment`, `heading-swapped`, `reference-mode-word-only`, `retired-check` | S60, S81–S86 | P6-3 |
 | CLI cases `jc-flags` (render flags, `--output`, render and bundle keep theirs) and `jc-help` (`--help`, `-h`, no argument) | S10–S14 | P2-4 |
 | goldens `record/position-plate` (with `--emit schedule` too), `limits/steps-exact`, `limits/steps-over` | S8, S9 | P2-4 |
 
@@ -608,18 +640,24 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S5 | normal, not applied | `test-compare-outputs.sh` `info-only-pass`, `info-only-other-code`, `info-only-warning`, `info-only-removed`, `info-only-build-file` | accept any difference on an `info-only` line | P1-1 |
 | S6 | bounds | `test-compare-outputs.sh` `info-only-star`, `info-only-stale`, `changed-context-all-paths`, `changed-context-all-paths-stale`, `changed-all-pairs-info-only`, `changed-all-pairs-info-only-warning`, `changed-exact-before-all`, `info-only-build-file-bad` | count an `info-only` line found without checking it | P1-1, P2-3 |
 | S7 | data | `G-JC-NO-ASK`, `G-CORE-LAYERS`; `test-check-layers.sh` `ask-other-name`, `ask-field-missing` | read `s->schedule` in a check function | P2-2 |
-| S8 | path | golden `record/position-plate` with and without `--emit schedule` | count the plate only with the schedule | P2-4 |
+| S8 | path | golden `record/position-plate`; `G-API-EMIT-SAME` runs it with each `--emit` | count the plate only with the schedule | P2-4 |
 | S75 | bounds | `G-CORE-OOM` | drop `alloc_failures` from the check in `check.c` | P2-3 |
 | S76 | data | `G-CORE-PROPS` (`monotonic`) | report the critical path at level 0 only | P2-3 |
+| S81 | bounds | golden `sched/unknown-time-long` (a 3000 h step) | keep the far bound at 10,000,000 s | P6-3 |
+| S82 | side effects | golden `limits/steps-unknown-time` (`--max-steps 100` with an unknown time) | judge every code across the runs | P6-3 |
+| S83 | path | golden `sched/unknown-time-expect` (estimates off and on) | drop a far-only time code | P6-3 |
+| S84 | not applied | golden `args/range-reversed-takes` (`takes`, property, ranged type, recipe parameter); goldens `estimates/data-reversed`, `estimates/cut-size-bounds`, `record/marks-off` keep their outputs | check only the arguments of a recipe call | P6-3 |
+| S85 | data | `test-rules-core.sh` `time-code-unregistered`, `time-code-retired`; the `static_assert` in `core/src/limits.c` | leave the rows unchecked | P6-3 |
+| S86 | not applied | golden `kitchen/check-operand` (with and without a kitchen); golden `kitchen/check-fuel` keeps `MAC001` alone | skip a check whose values are unknown | P6-3 |
 | S77 | normal | golden `kitchen/check-many` (text and JSON) | make the diagnostics one by registry code only | P6-0 |
 | S78 | not applied | golden `kitchen/check-form` (`==`, `kitchen.has(Oven)`); golden `defs/name-builtins` | treat an unknown operator as holding | P6-0 |
 | S79 | not applied | golden `kitchen/check-form` (`else nosuch`) | treat an unknown word as `error` | P6-0 |
 | S80 | path | golden `kitchen/check-package` (JSON, `--allow TYP`, `--deny TYP`) | take the first three letters of the code | P6-0 |
-| S9 | bounds | goldens `limits/steps-exact`, `limits/steps-over`; `G-CORE-LIMIT-PAIRS` | count the schedule's steps only with `--emit` | P2-4 |
+| S9 | bounds | goldens `limits/steps-exact`, `limits/steps-over`; `G-CORE-LIMIT-PAIRS`; `G-API-EMIT-SAME` runs them with each `--emit` | count the schedule's steps only with `--emit` | P2-4 |
 | S10 | not applied | CLI case `jc-flags` | accept `--lang` for `check` | P2-4 |
 | S11 | not applied | CLI case `jc-flags` | accept `-o` for `check` | P2-4 |
 | S12 | normal | CLI case `jc-flags` | refuse `--lang` for `render` | P2-4 |
-| S13 | normal | CLI case `jc-help` | print the usage to standard error | P2-4 |
+| S13 | normal | CLI case `jc-help` (`init`, `unbundle` and a flag after the file too) | print the usage to standard error | P2-4, P6-3 |
 | S14 | not applied | CLI case `jc-help` | exit 0 with no argument | P2-4 |
 | S15 | path | `G-API-EMIT-SAME`; `test-check-emit-same.sh` `build-differs` | write `diagnostics.json` from another entry | P2-1 |
 | S16 | normal | golden `args/range-reversed-amount` | reorder the range | P3-1 |
@@ -657,7 +695,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S48 | data | `git grep -c 'ozni_rat_is_int\|ozni_project_find_module' -- core` gives nothing | — (a removal) | P1-2 |
 | S49 | data | `test-check-layers.sh` `layers-duplicate`, `layers-duplicate-other-layer` | keep the last line | P1-3 |
 | S50 | data | `test-check-layers.sh` `diag-outside-layer`, `exception-plan-p2` | skip the rule | P1-3 |
-| S51 | data | `grep -cE 'TYP03[3-6]\|MAC005\|EST01[12]' scripts/layer-exceptions.txt` is 0 at each phase gate | excuse `MAC005` | P3-1–P4-3 |
+| S51 | data | `grep -cE 'TYP03[3-7]\|MAC005\|EST01[12]' scripts/layer-exceptions.txt` is 0 at each phase gate | excuse `MAC005` | P3-1–P4-3 |
 | S52 | docs | `grep -c` of `table of data`, `another name`, `through an argument` and `chosen through a variable` in `core/README.md` is 1 each; `test-check-layers.sh` `layers-limit-variable-diag` | drop a note | P1-3 |
 | S53 | data | `test-check-estimates-separate.sh` `req-header` | exclude the header again | P1-4 |
 | S54 | data | `test-rules-core.sh` `unread-not-listed` | pass on any unlisted field | P1-5 |
@@ -666,7 +704,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S57 | path | golden `sched/unknown-time-certain` (off and on); `G-API-ESTIMATES-LAYER` | drop the schedule with no data | P5-1 |
 | S58 | bounds | golden `sched/unknown-time-certain` | lower every severity | P5-1 |
 | S59 | bounds | golden `sched/unknown-time-possible` (the washes that only the run at 0 gives) | keep the default severity | P5-1 |
-| S60 | not applied | golden `sched/unknown-time-possible` (`--strict`, `--deny washInserted`) | ignore `--strict` | P5-1 |
+| S60 | not applied | golden `sched/unknown-time-possible` (`--strict`, `--deny washInserted`); unit test `levels_possible` (a possible warning and info with and without `--strict`) | raise every possible diagnostic to a warning | P5-1, P6-3 |
 | S61 | data | `test-check-estimates-layer.sh` `time-codes-ignored`, `time-codes-listed`, `schedule-lost-off` | leave every schedule code out | P2-3, P5-2 |
 | S62 | bounds | golden `estimates/schedule-per-dish` (no critical path for a dish with an unknown time); golden `sched/unknown-time-far` (a wash that only the far run gives) | report the run at 0 | P5-1 |
 | S63 | docs | `G-DOCS-REFERENCE` | list a retired code live | P6-1 |
@@ -704,6 +742,35 @@ The audit of the first draft (an independent subagent, 2026-12-12) gave 28 findi
   sizes and data: S18–S20, S39, S40, S45; other trait arguments: S26, S28; the paths of `check`: S32, S33;
   the bound list's edges: S30; duplicate layer lines: S49.
 - The documents: S70, S71; the facts of D3, D16 and §3 as commands of P0-1 and P1-5; the time: S74.
+
+The audit of P6-3 (an independent subagent, 2026-12-13) gave 23 findings; 21 are taken, 2 are answered:
+
+- The far run and the budget (findings 1, 2): S81, S82; the far bound grows past the written times, and only the
+  codes of the schedule and the time codes are judged across the runs (D12).
+- `--strict` above the same code that holds (3): S60 and the unit test `levels_possible`.
+- A possible code whose default is a warning (4): answered. No input found makes a warning or error of the schedule
+  differ between the runs: `SCH010` and `SCH011` read a time and are missed at the far bound whenever at 0, and
+  `SCH001`, `SCH004`, `SCH005` do not read a time. The unit test `levels_possible` covers the rule instead.
+- The estimates lower after `--deny` (5): D12 says so; `estimates/schedule-lowered-wash` shows the lowered wash.
+- `@expect` with the estimates on and off (6): S83.
+- One code with other arguments at one place (7): the matching by arguments (D12); no input found with a wash that
+  only one run gives at the place of another wash, so it is answered by the code in `core/src/plan.c`.
+- The exception of C2 left in `scripts/layer-exceptions.txt` (8): moved to plan 2 (D12).
+- The rows of `diag_times.def` and the bits of the limits (9, 10): S85.
+- Reversed ranges outside recipe calls (11): S84 and D9.
+- A check that cannot be judged (12): S86 and D17.
+- `TYP037` in §8, S51, S67 and the renderer test (13): §8, the coverage of S51, S67 and
+  `renderers/test/jc-diag-kinds.test.mjs`.
+- `TYP037` in the std (14): `core/tests/unit/stdcheck/stdcheck_test.c`.
+- The rest of S80 (15): `kitchen/check-package` runs `--warn TYP` and `--format sarif` too.
+- A check inherited twice and a limit hit twice (16, 17): goldens `kitchen/check-diamond` and
+  `limits/internal-allergens-twice`, which pin today's single report (red-first exception).
+- `init --help` and the other CLI paths (18): S13, `jc-help` and `jc-flags`.
+- `G-JC-TIME` did not measure the two runs, and the largest input moved (19): S74 and the block of §5.
+- The reference checks (20, 21): `test-rules-docs.sh` `retired-comment`, `heading-swapped`,
+  `reference-mode-word-only`; `test-refgen.sh` `retired-check`.
+- S8 and S9 (22): their rows name `G-API-EMIT-SAME`.
+- Two headings 4.8 (23): the checks of a type are 4.9.
 
 ---
 
@@ -820,7 +887,7 @@ most tasks and run in order.
 
 ## 8. Handed to the user
 
-- Whether the names and severities decided by recommendation for the new diagnostics (`TYP033`–`TYP036`, `MAC005`, `EST011`, `EST012`) and for the render flags outside `render` (exit 2) read well to a person writing a recipe — Reason a command cannot decide: it is a judgement of wording and of how strict the language should feel.
+- Whether the names and severities decided by recommendation for the new diagnostics (`TYP033`–`TYP037`, `MAC005`, `EST011`, `EST012`) and for the render flags outside `render` (exit 2) read well to a person writing a recipe — Reason a command cannot decide: it is a judgement of wording and of how strict the language should feel.
 - Whether the limits of the layer check left as notes in `core/README.md` (S52) are acceptable without a rule — Reason a command cannot decide: each is a limit of what a text scan can see, weighed against the cost of a parser.
 
 ---
@@ -932,6 +999,13 @@ most tasks and run in order.
 - Changed output: tests/golden/kitchen/check-many.ozen --options today | * | both failed checks are reported (S77)
 - Changed output: tests/golden/kitchen/check-package --options today | * | both failed checks are reported, with the category TYP (S77, S80)
 - Changed output: tests/golden/kitchen/check-package --options today --deny TYP | * | both failed checks are reported, and --deny TYP raises them (S77, S80)
+- Changed output: tests/golden/kitchen/check-package --options today --warn TYP | * | both failed checks are reported, and --warn TYP acts on them (S77, S80)
+- Changed output: tests/golden/args/range-reversed-takes.ozen | * | a reversed range in a takes line, a property, a ranged type and a recipe parameter is TYP033 (S84)
+- Changed output: tests/golden/kitchen/check-operand.ozen --kitchen home --options today | * | a check whose values cannot be found or compared is TYP037 (S86)
+- Changed output: tests/golden/kitchen/check-operand.ozen --options today | * | a check of two dimensions is TYP037 without a kitchen too (S86)
+- Changed output: tests/golden/limits/internal-allergens-twice.ozen | * | the limit of allergens is MAC005 once per run (S35)
+- Changed output: tests/golden/limits/steps-unknown-time.ozen --entry dinner --kitchen home --options today --max-steps 100 | * | a budget that runs out with an unknown time is an error (S82)
+- Changed output: tests/golden/sched/unknown-time-expect.ozen --entry dinner --kitchen home --options today | * | the schedule of an unknown time is made, and the @expect of a far-only wash is fulfilled (S83)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
