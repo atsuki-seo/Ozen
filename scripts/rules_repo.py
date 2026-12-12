@@ -14,44 +14,23 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rulelib  # noqa: E402
+from goals import maintainer  # noqa: E402
 
 NOREPLY = "146819854+atsuki-seo@users.noreply.github.com"
 EMAIL_LIST = "scripts/email-allowed.txt"
 EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
-def text_lines(path):
-    """The lines of a file without the empty one that a final newline leaves; empty when the file is missing."""
-    t = rulelib.read(path)
-    return [] if t is None else t.splitlines()
-
-
-def hits(path, pattern, flags=0):
-    """How many lines of a file match a regular expression (0 when the file is missing)."""
-    rx = re.compile(pattern, flags)
-    return sum(1 for l in text_lines(path) if rx.search(l))
+text_lines = rulelib.lines
+hits = rulelib.count_lines
 
 
 def sh(args, **kw):
-    """Standard output and exit status of a command run without a shell; a missing command gives status 127."""
-    try:
-        p = subprocess.run(args, capture_output=True, text=True, **kw)
-    except OSError:
-        return "", 127
-    return p.stdout, p.returncode
+    return rulelib.stdout(args, **kw)[:2]
 
 
 def git_out(*args):
     return sh(["git"] + list(args))[0]
-
-
-def maintainer():
-    if os.environ.get("OZEN_MAINTAINER") == "1":
-        return True
-    if git_out("config", "--bool", "ozen.maintainer").strip() == "true":
-        return True
-    return (os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_REPOSITORY") == "atsuki-seo/Ozen"
-            and os.environ.get("GITHUB_EVENT_NAME") != "pull_request")
 
 
 # ---- publishing ----

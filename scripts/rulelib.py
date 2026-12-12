@@ -95,7 +95,7 @@ class Report:
         whose one group is a count of at least 1. Returns the output."""
         out, status = run(args, **kw)
         nonempty = [l for l in out.split("\n") if l.strip()]
-        last = nonempty[-1] if nonempty else ""
+        last = last_line(out)
         m = re.fullmatch(pattern, last)
         n = m.group(1) if m and m.re.groups >= 1 else None
         if status == 0 and n is not None and n.isdigit() and int(n) >= 1:
@@ -139,14 +139,43 @@ def read(path, default=None):
 
 
 def lines(path):
+    """The lines of a file, without the empty one that a final newline leaves; none when it is missing."""
     text = read(path)
-    return [] if text is None else text.split("\n")
+    return [] if text is None else text.splitlines()
+
+
+def matching(path, pattern, flags=0):
+    rx = re.compile(pattern, flags)
+    return [l for l in lines(path) if rx.search(l)]
+
+
+def count_lines(path, pattern, flags=0):
+    return len(matching(path, pattern, flags))
+
+
+def last_line(out):
+    nonempty = [l for l in out.split("\n") if l.strip()]
+    return nonempty[-1] if nonempty else ""
 
 
 def run(args, **kw):
-    """Output (stdout and stderr) and exit status of a command run without a shell."""
-    p = subprocess.run(args, capture_output=True, text=True, **kw)
+    """Output (stdout and stderr) and exit status of a command run without a shell; a missing command is 127."""
+    kw.setdefault("stdin", subprocess.DEVNULL)
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, errors="replace", **kw)
+    except OSError as e:
+        return str(e), 127
     return p.stdout + p.stderr, p.returncode
+
+
+def stdout(args, **kw):
+    """Standard output, exit status and standard error of a command run without a shell; a missing command is 127."""
+    kw.setdefault("stdin", subprocess.DEVNULL)
+    try:
+        p = subprocess.run(args, capture_output=True, text=True, errors="replace", **kw)
+    except OSError as e:
+        return "", 127, str(e)
+    return p.stdout, p.returncode, p.stderr
 
 
 def count(pattern, text, flags=re.M):

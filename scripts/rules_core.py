@@ -3,7 +3,6 @@ import concurrent.futures
 import glob
 import os
 import re
-import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,21 +16,8 @@ os.environ["ASAN_OPTIONS"] = "detect_stack_use_after_return=1" + \
     (":" + os.environ["ASAN_OPTIONS"] if os.environ.get("ASAN_OPTIONS") else "")
 
 
-def stdout_of(args):
-    """Standard output and exit status of a command run without a shell; a missing command is status 127."""
-    try:
-        p = subprocess.run(args, capture_output=True, text=True, errors="replace", stdin=subprocess.DEVNULL)
-    except OSError as e:
-        return "", 127, str(e)
-    return p.stdout, p.returncode, p.stderr
-
-
-def run_any(args, **kw):
-    """Like rulelib.run, but a missing command is status 127 with the reason as its output."""
-    try:
-        return rulelib.run(args, stdin=subprocess.DEVNULL, **kw)
-    except OSError as e:
-        return str(e), 127
+stdout_of = rulelib.stdout
+run_any = rulelib.run
 
 
 def nonempty(text):

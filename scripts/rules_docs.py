@@ -15,13 +15,8 @@ DOCS = ["README.md", "CONTRIBUTING.md", "cli/README.md", "core/README.md", "stdl
 RD_RENDER = "<!-- run: ozen render --kind recipe --lang en soup.ozen -->"
 
 
-def text_lines(path):
-    return rulelib.lines(path) if os.path.exists(path) else []
-
-
-def matching(path, pattern, flags=0):
-    rx = re.compile(pattern, flags)
-    return [l for l in text_lines(path) if rx.search(l)]
+text_lines = rulelib.lines
+matching = rulelib.matching
 
 
 def section(heading, path="README.md"):

@@ -13,7 +13,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rulelib  # noqa: E402
@@ -25,9 +24,7 @@ FROZEN = ("spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vo
 EXPORTS = "recipe_build recipe_default_config recipe_free_string "
 
 
-def last_line(out):
-    nonempty = [l for l in out.split("\n") if l.strip()]
-    return nonempty[-1] if nonempty else ""
+last_line = rulelib.last_line
 
 
 def nth_int(line, k=1):
@@ -70,8 +67,7 @@ def lines_match(r, label, pattern, text):
 
 
 def stdout_of(args, **kw):
-    p = subprocess.run(args, capture_output=True, text=True, **kw)
-    return p.stdout
+    return rulelib.stdout(args, **kw)[0]
 
 
 def golden_entries():
