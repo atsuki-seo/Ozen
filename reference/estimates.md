@@ -41,8 +41,9 @@ With the estimates off:
   `expectUnfulfilled`;
 - a step with `until:` and no time is `SCH012 durationUnknown` (a warning); its dish is
   scheduled with that time counted as 0, and a diagnostic whose decision reads a time (the codes
-  of `core/src/diag_times.def`) is reported only when the run at 0 gives it, as an info (a warning
-  with `--strict`), or when a run with that time far beyond any written time agrees;
+  of `core/src/diag_times.def`) is reported only when the run at 0 gives it, as an info (with
+  `--strict`, a warning when its default is a warning or an error), or when a run with that time
+  far beyond any written time agrees;
 - every other diagnostic, the number of errors and the exit status stay the same, and the
   package `estimates` is still loaded; its sections are not checked (below).
 

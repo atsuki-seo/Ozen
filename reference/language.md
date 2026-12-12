@@ -766,8 +766,9 @@ leaves it out), or `kitchen.ENTRY.FIELD`. A check that reads `kitchen` runs only
 When the condition does not hold, the check reports a diagnostic with its own code and name at
 the name of the block, one for each check that does not hold: `else warn` makes it a warning,
 `else info` an info, and without `else` (or with `else error`) it is an error. A condition of
-another form, such as `==`, `and` or `kitchen.has(Oven)`, or another word after `else`, is
-`checkForm` (TYP037), and the check does not run. The name selects it in `allow`, `warn` and `deny`. The `type Options` of `std`
+another form, such as `==`, `and` or `kitchen.has(Oven)`, another word after `else`, or a value
+that cannot be found or compared (`cooks <= 2 kg`, `kitchen.nosuch.capacity`), is `checkForm`
+(TYP037), and the check does not run. The name selects it in `allow`, `warn` and `deny`. The `type Options` of `std`
 has one check, `SCH101 tooManyCooks`.
 
 The code is required: a check without one is `checkCode` (TYP036) and does not run. In your
