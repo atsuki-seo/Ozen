@@ -77,6 +77,12 @@ static const char prelude[] = "dimension Time\n"
                               "enum Heat { low, high }\n"
                               "action sear(food: Food, h: Heat = done, t: Time = 5 g, l: Heat = 3 min) -> food {\n"
                               "  takes 1 min\n"
+                              "}\n"
+                              "type Tray {\n"
+                              "  weight: Mass = 1 g\n"
+                              "  check heavy: weight <= 5 g else warn\n"
+                              "  check ZZZ123 light: weight >= 1 g else warn\n"
+                              "  check TYP012 inRange: weight >= 1 g else warn\n"
                               "}\n";
 
 static const char expected[] =
@@ -105,8 +111,10 @@ static const char expected[] =
     "error TYP013 axisValue std/prelude.ozen:66:35-66:39 args=[\"Heat\", \"done\"]: axis value\n"
     "error TYP001 dimension std/prelude.ozen:66:51-66:54 args=[\"Mass\", \"Time\"]: dimension\n"
     "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
+    "error TYP036 checkCode std/prelude.ozen:71:3-71:39 args=[\"Tray\", \"none\"]: check code\n"
+    "error TYP036 checkCode std/prelude.ozen:72:3-72:46 args=[\"Tray\", \"ZZZ123\"]: check code\n"
     "estimates version= sources=\n"
-    "result error errors=18 warnings=3 infos=0\n";
+    "result error errors=20 warnings=3 infos=0\n";
 
 // A linker takes an embedded table out of the static library only to resolve a name that is still missing, so
 // defining the names of both tables here makes the core read this std and no estimates package.
