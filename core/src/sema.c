@@ -2183,7 +2183,7 @@ static bool dim_type(const sema *s, ozni_index tfile, ozni_index tnode) {
   return bn->kind == OZNI_N_TypeRef && ozni_sema_dim_index(s, bn->text) >= 0;
 }
 
-static bool check_dim(sema *s, ozni_qty v, ozni_index tfile, ozni_index tnode, ozni_index vfile, ozni_index vnode) {
+bool ozni_sema_check_dim(sema *s, ozni_qty v, ozni_index tfile, ozni_index tnode, ozni_index vfile, ozni_index vnode) {
   ozni_index range;
   const ozni_node *bn = nd(s, tfile, base_type(s, tfile, tnode, &range));
   int dim = bn->kind == OZNI_N_TypeRef ? ozni_sema_dim_index(s, bn->text) : -1;
@@ -2212,7 +2212,7 @@ static bool check_qty(sema *s, ozni_qty v, ozni_index tfile, ozni_index tnode, o
                       ozni_index vnode) {
   ozni_index range;
   const ozni_node *bn = nd(s, tfile, base_type(s, tfile, tnode, &range));
-  if (!check_dim(s, v, tfile, tnode, vfile, vnode)) {
+  if (!ozni_sema_check_dim(s, v, tfile, tnode, vfile, vnode)) {
     return false;
   }
   if (bn->kind != OZNI_N_TypeRef || ozni_sema_dim_index(s, bn->text) < 0 || !v.known || range == 0) {
@@ -4274,7 +4274,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
           qty_site(s, file, argnodes[k], &qfile, &qnode, &qtrail, &reported)) {
         ozni_index saved_trail = s->trail;
         s->trail = qtrail;
-        check_dim(s, params[k].q, afile, ptype, qfile, qnode);
+        ozni_sema_check_dim(s, params[k].q, afile, ptype, qfile, qnode);
         s->trail = saved_trail;
       }
     }
@@ -6944,10 +6944,10 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
     }
   }
   bool whole =
-      ozni_sema_matches(s, f, f, file, type, MATCH_RESULT | MATCH_ARGS | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
+      ozni_sema_matches(s, f, f, file, type, MATCH_RESULT | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
   bool parts = true;
   for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
-    parts = parts && (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a, MATCH_ARGS));
+    parts = parts && (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a));
   }
   if (whole && parts) {
     return;
@@ -6966,7 +6966,7 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
   }
   for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
     const ozni_node *an = nd(s, file, a);
-    if (an->kind == OZNI_N_ContainsArg && !ozni_sema_contains_ok(s, f, file, a, MATCH_ARGS)) {
+    if (an->kind == OZNI_N_ContainsArg && !ozni_sema_contains_ok(s, f, file, a)) {
       ozni_str args[3] = {S(s, rec->text), src_text(s, file, an), shown};
       diag_once(s, OZNI_D_TYP_containsMismatch, file, an, args, 3);
     }
@@ -7171,7 +7171,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
       bool *reported;
       if (qty_site(s, s->file, vnode, &qfile, &qnode, &qtrail, &reported)) {
         s->trail = qtrail;
-        bool fits = s->dry != 0 ? check_dim(s, v.q, tfile, ptype, qfile, qnode)
+        bool fits = s->dry != 0 ? ozni_sema_check_dim(s, v.q, tfile, ptype, qfile, qnode)
                                 : check_qty(s, v.q, tfile, ptype, pnames[k], qfile, qnode);
         if (!fits) {
           v = unknown();
@@ -8906,6 +8906,9 @@ void ozni_sema_check_definitions(sema *s, bool std) {
         }
       }
       bool dish = k == OZNI_N_Recipe || k == OZNI_N_Menu;
+      if (k == OZNI_N_Action || k == OZNI_N_Alias || dish) {
+        ozni_sema_check_value_args(s, m->file, an);
+      }
       if (k == OZNI_N_Action || dish) {
         check_defaults(s, m->file, an, dish);
       }

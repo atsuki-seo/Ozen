@@ -44,7 +44,7 @@ typedef struct set_item {
   const value_args *args;
 } set_item;
 
-enum { MATCH_ARGS = 1, MATCH_NO_CONTAINS = 2, MATCH_RESULT = 4, MATCH_NO_TYPE = 8 };
+enum { MATCH_NO_CONTAINS = 1, MATCH_RESULT = 2, MATCH_NO_TYPE = 4 };
 
 typedef struct cand {
   ozni_index type;
@@ -122,9 +122,9 @@ typedef struct value {
 
 typedef struct value_arg {
   ozni_index name;
+  uint32_t slot;
   value v;
   bool given;
-  bool unread;
 } value_arg;
 
 struct value_args {
@@ -484,6 +484,7 @@ void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, u
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out);
 int ozni_sema_dim_index(const sema *s, ozni_index name);
+bool ozni_sema_check_dim(sema *s, ozni_qty v, ozni_index tfile, ozni_index tnode, ozni_index vfile, ozni_index vnode);
 void ozni_sema_put_rat(ozni_buf *b, ozni_rat r);
 void ozni_sema_put_dims(sema *s, ozni_buf *b, ozni_dimvec d);
 bool ozni_sema_dimensionless(ozni_dimvec d);
@@ -575,7 +576,7 @@ bool ozni_sema_food_has(sema *s, const food *f, ozni_index name);
 void ozni_sema_put_value_args(sema *s, ozni_buf *b, const value_args *args);
 bool ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode,
                        uint32_t depth);
-bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode, unsigned mode);
+bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode);
 void ozni_sema_apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_type, const value *params,
                              const ozni_index *pnames, const bool *set, uint32_t np, ozni_index cfile,
                              const ozni_node *call);
@@ -589,6 +590,7 @@ const ozni_node *ozni_sema_ordered_output_arg(sema *s, ozni_index afile, ozni_in
 void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed);
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
+void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {
   return ozni_project_node(s->pr, file, i);

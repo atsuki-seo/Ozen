@@ -16,6 +16,12 @@ put_value_arg
 ozni_sema_put_value_args
 args_style
 args_size
+comparison
+read_arg
+decl_param
+enum_slot
+slot_value
+arg_named
 type_matches
 value_args_match
 satisfies_alt part
@@ -43,3 +49,8 @@ ozni_sema_check_axes
 effect_form
 check_effect_value
 ozni_sema_check_output
+action_param
+check_arg_value
+check_state_call
+check_states_in
+ozni_sema_check_value_args
