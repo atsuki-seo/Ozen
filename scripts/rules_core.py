@@ -79,6 +79,10 @@ def diag_registry(r):
             if found == 0:
                 named.append(c)
     r.none("retired codes named in the code", len(retired), named)
+    live = {m.group(1) for m in (re.match(r"\s*OZNI_DIAG\(([A-Z]{3}[0-9]{3}),", l) for l in defs) if m} - set(retired)
+    timed = [m.group(1) for m in (re.match(r"\s*OZNI_DIAG_TIME\(([A-Z0-9]+)\)", l)
+                                  for l in rulelib.lines("core/src/diag_times.def")) if m]
+    r.none("time codes that are not live codes", len(timed), [c for c in timed if c not in live])
 
 
 def estimates_separate(r):

@@ -185,11 +185,12 @@ def reference(r, ozen=OZ):
     except (ValueError, KeyError, OSError):
         pass
     r.want("std entries", entries != "" and entries == len(matching("reference/std.md", r"^## `")), entries)
-    codes = len(matching("core/src/diag_codes.def", r"^OZNI_DIAG\("))
-    r.ge1("diagnostic codes", codes)
-    retired = len(matching("core/tests/diag-retired.txt", r"^\S"))
-    r.want("diagnostic entries", codes - retired == len(matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")),
-           "%d codes, %d retired" % (codes, retired))
+    codes = [re.match(r"OZNI_DIAG\((\w+)", l).group(1) for l in matching("core/src/diag_codes.def", r"^OZNI_DIAG\(")]
+    r.ge1("diagnostic codes", len(codes))
+    retired = {l.strip() for l in matching("core/tests/diag-retired.txt", r"^[^#\s]")}
+    headings = [l.split()[1] for l in matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")]
+    r.want("diagnostic entries", sorted(c for c in codes if c not in retired) == sorted(headings),
+           "%d codes, %d retired, %d headings" % (len(codes), len(retired), len(headings)))
     size = os.path.getsize("reference/ai-guide.md") if os.path.exists("reference/ai-guide.md") else None
     r.want("guide size", size is not None and size <= 65536, "ok")
     printed = ozen_stdout(ozen, ["debug", "fields"]).split("\n")
@@ -206,7 +207,8 @@ def reference_names(r):
     modes = []
     for line in matching("cli/src/main.c", r'^\s*"\s*ozen debug '):
         modes += re.match(r'^\s*"\s*ozen debug ([^ \\"]+)', line).group(1).split("|")
-    r.none("debug modes missing in the reference", len(modes), [m for m in modes if not re.search(r"`%s[ `]" % re.escape(m), text)])
+    r.none("debug modes missing in the reference", len(modes),
+           [m for m in modes if not re.search(r"^\| `%s[ `]|`ozen debug %s[ `]" % (re.escape(m), re.escape(m)), text, re.M)])
     builtins = [re.match(r"OZNI_BUILTIN\((\w+)", l).group(1) for l in matching("core/src/builtins.def", r"^OZNI_BUILTIN\(")]
     r.none("built-in functions missing in the reference", len(builtins), [b for b in builtins if "`%s(" % b not in text])
     annotations = [re.match(r'OZNI_ANNOTATION\("(\w+)"', l).group(1)
