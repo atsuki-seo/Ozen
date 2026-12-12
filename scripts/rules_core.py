@@ -300,10 +300,36 @@ def bundle_stable(r):
     r.same("bundle twice identical", outs[0], outs[1])
 
 
+def unread_fields(r):
+    rows = []
+    for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
+        for line in (rulelib.read(d, "") or "").split("\n"):
+            m = re.match(r'\s*OZNI_FIELD\("([^"]*)",\s*"([^"]*)"', line)
+            if m:
+                rows.append((m.group(1), m.group(2)))
+    listed = {}
+    for line in (rulelib.read("scripts/unread-fields.txt", "") or "").split("\n"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        listed[(parts[0], parts[1] if len(parts) > 1 else "")] = len(parts) == 3 and parts[2].strip() != ""
+    out, _ = run_any(["git", "ls-files", "--", "core/src/*.c", "core/src/*.h"])
+    code = ""
+    for f in nonempty(out):
+        code += re.sub(r"/\*.*?\*/|//[^\n]*", "", rulelib.read(f, "") or "", flags=re.S)
+    read = {row for row in rows if '"%s"' % row[1] in code}
+    r.ge1("rows of the field tables", len(rows))
+    r.none("unread fields not listed", len(rows),
+           ["%s.%s" % row for row in rows if row not in read and not listed.get(row)])
+    r.none("listed fields that are read or not fields", len(listed),
+           ["%s.%s" % k for k in listed if k in read or k not in rows])
+
+
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden,
     "lang-items": lang_items, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
+    "unread-fields": unread_fields,
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+# OWNER<TAB>NAME<TAB>WHY: a field of core/src/fields.def or estimate_fields.def that no code of the core reads,
+# with the plan that will read it or the reason it is kept (G-CORE-UNREAD-FIELDS).
+ingredient	structural	kept for people: marks an ingredient that shapes the dish; the restructure of the language left it to the std
+action	structural	kept for people: marks an action that shapes the dish, as for ingredients
+ingredient.props	refuse	plan 3 (the ledger of amounts) reads the refuse of an ingredient
+part.props	refuse	plan 3 (the ledger of amounts) reads the refuse of a part
+source	title	kept for people: part of the record of a source
+source	publisher	kept for people: part of the record of a source
+source	url	kept for people: part of the record of a source
+source	retrieved	kept for people: part of the record of a source
+ingredient.heating	direct	plan 5 (the models of the estimates) reads the time of direct heat

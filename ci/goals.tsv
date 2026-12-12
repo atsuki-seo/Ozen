@@ -119,6 +119,7 @@ G-CORE-LANG-ITEMS	lint	all	-	python3 -B scripts/check-lang-items.py --table core
 G-CORE-LANG-ITEMS	lint	all	-	python3 -B scripts/rules_core.py lang-items	^lang-items: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-NOINT128	lint	all	-	python3 -B scripts/rules_core.py noint128	^noint128: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-UNIT-LIST	lint	all	-	python3 -B scripts/rules_core.py unit-list	^unit-list: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-UNREAD-FIELDS	lint	all	-	python3 -B scripts/rules_core.py unread-fields	^unread-fields: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-NOFLOAT	lint2,checks	all	gcc	python3 -B scripts/rules_core.py nofloat	^nofloat: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-UNIT	linux	all	-	python3 -B scripts/rules_core.py unit	^unit: ([1-9][0-9]*) checks, 0 failed$	^FAIL |\*\*\*|^\s+[0-9]+ - 
 G-CORE-GOLDEN	linux	all	-	python3 -B scripts/rules_core.py golden	^golden: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
