@@ -536,6 +536,21 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 - P5-4: how many pairs of user actions in one golden become `TYP039` after the codemod of D8 (actions with the same
   `uses` and no effect but `waits`); each pair is merged into one action in that golden, and the count is written
   here.
+- Found in Phase 2: `spec/coverage/concept-lists.yaml` and `concept-relations.yaml` are read by the frozen
+  `tools/vocabcheck` and its unit tests against the frozen `spec/vocab`, so they cannot gain the new axes (S91); the
+  std's concepts that the vocabulary lacks are listed in `spec/coverage/std-lists.yaml` and `std-relations.yaml`, a
+  second row of `G-STD-LISTS` (P2-6), and P5-1 moves the relations of `cookRice`, `peel` and `fry` there.
+- Found in Phase 2: the definitions give a `type` no fields, so `phrases-check.mjs` takes the fields of S33 from the
+  types of an empty program (`--emit types`: the kitchen, the options, each equipment and vessel), which the new
+  subcommand `types` of `scripts/rules_build.py` writes to `build/types.json` for `G-STD-PHRASES` (P2-6).
+- Found in Phase 2: the message of `TYP035` is a phrase of the renderers, and no context of `compare-outputs.py`
+  renders it, so `safety/trait-angle-other` has no changed output; `renderers/test/sx-diag-kinds.test.mjs` holds S28
+  (P2-3). The new fields `waits` and `joins` change `debug fields` (`<global> | debug.fields`), which §4.8 did not
+  list (P2-2).
+- Decided in Phase 2 by recommendation: `<…>` on a supertrait is read when the trait declares parameters, in
+  `(…)` or in `<…>` (P2-3); `lacks` on an axis that is not a set is `TYP013` in a requirement with the arguments the
+  axis and `lacks ITEM` (P2-2); an unknown name in the options is `NAM017` for every options block of the program's
+  own modules, and a user's unit named like a std definition that is not a unit stays `NAM006` (P2-4, P2-5).
 
 ---
 
@@ -1128,6 +1143,34 @@ line in `scripts/red-first-exceptions.txt` (D4).
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `ef835ea7` (the start); ci.yml run 49024870414 and agents.yml run 49024870236 succeeded.
+- Changed output: * | check.emit-definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | check.emit-all | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | check.mask-bindings | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | check.mask-bindings-types | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | check.mask-golden-json | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | debug.definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: * | render | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
+- Changed output: <global> | debug.embedded-std | the std declares the axes form, skin, shell, surface, hydration and temp, and trait Allergen<kind: AllergenKind> (S25, S32)
+- Changed output: <global> | debug.fields | an action has the fields waits and joins (S21)
+- Changed output: tests/golden/defs/name-param-requirement.ozen | * | NAM006 infos for the user's actions shell and skin, which the std's axes now name (D25)
+- Changed output: tests/golden/safety/allergen-angle.ozen --options wheatFree | * | Allergen<wheat> is read: no TYP035, the allergen is carried and SAF004 appears (S25, S26)
+- Changed output: tests/golden/config/options-sort-lists.ozen --entry dinner --options today | * | a name in deny is taken: no TYP015 (S29)
+- Changed output: tests/golden/state/level-axis.ozen | * | new golden: an axis declared level is accepted (S17)
+- Changed output: tests/golden/state/level-effect-lower.ozen | * | new golden: an effect on a level axis sets a lower value (S18)
+- Changed output: tests/golden/state/level-compare.ozen | * | new golden: a requirement compares a level axis by order (S19)
+- Changed output: tests/golden/until/level-axis.ozen | * | new golden: until: on a level axis is TYP023, until: boiling names the cue (S20)
+- Changed output: tests/golden/actiondef/marks-field.ozen | * | new golden: waits and joins are accepted and change neither the IR nor the schedule (S21)
+- Changed output: tests/golden/state/lacks-effect.ozen | * | new golden: an effect with lacks removes the item (S22)
+- Changed output: tests/golden/state/lacks-requirement.ozen | * | new golden: a requirement with lacks holds when the item is absent (S22)
+- Changed output: tests/golden/state/lacks-not-set.ozen | * | new golden: lacks on an axis that is not a set is TYP028 or TYP013 (S23)
+- Changed output: tests/golden/safety/allergen-two.ozen --options both | * | new golden: a food with two Allergen<…> carries both (S27)
+- Changed output: tests/golden/levels/options-names.ozen --options today | * | new golden: names in allow, warn and deny act as the strings did (S29)
+- Changed output: tests/golden/levels/options-unknown-name.ozen | * | new golden: an unknown name in the options is NAM017 at the name when the options are not chosen (S30)
+- Changed output: tests/golden/levels/options-unknown-name.ozen --options today | * | new golden: an unknown name in the options is NAM017 at the name when the options are chosen (S30)
+- Changed output: tests/golden/names/unit-recipe-name.ozen | * | new golden: a recipe named like a unit gives no NAM006 and no NAM011 (S31)
+- Changed output: tests/golden/actiondef/signature-until.ozen | * | new golden: the signature of an action that takes until: lists the parameter until (S34)
 
 ---
 
