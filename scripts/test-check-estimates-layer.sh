@@ -146,8 +146,17 @@ sed -i '/SCH009/d; s/infos=2/infos=1/' "$g/one.on"
 expect schedule-kept "$ok" 0 -
 
 fresh
+printf 'info SCH003 variantChosen one.ozen:2:8-2:11 args=["steam", "pot", "oven", "earlier"]: variant chosen\n' >> "$g/one.off"
+expect schedule-off "$one" 1 'only with the estimates off: info SCH003 '
+
+fresh
 printf 'info SCH009 criticalPath one.ozen:2:8-2:11 args=["900 s"]: critical path\n' >> "$g/one.off"
-expect schedule-off "$one" 1 'only with the estimates off: info SCH009 '
+sed -i 's/infos=0$/infos=1/' "$g/one.off"
+printf 'info ASM007 provisionalValue one.ozen:3:8-3:11 args=["wash"]: provisional value\n' >> "$g/one.on"
+sed -i 's/infos=2$/infos=3/' "$g/one.on"
+expect time-codes-ignored "$ok" 0 -
+printf 'SCH012\nASM010\n' > "$work/no-time-codes.txt"
+expect time-codes-listed "$one" 1 'with the estimates off: info (SCH009|ASM007) ' --time-codes "$work/no-time-codes.txt"
 
 fresh
 sed -i 's/^warning SCH012.*/warning SCH012 durationUnknown one.ozen:3:16-3:70 args=["boil"]: duration unknown/' "$g/one.off"
@@ -386,7 +395,8 @@ codes_tree() {
     printf 'OZNI_DIAG(SCH012, SCH, durationUnknown, WARNING)\n'
   } > "$work/tree/codes.def"
 }
-tree_args=(--layer-list "$work/tree/scripts/layers.txt" --codes "$work/tree/codes.def")
+printf 'SCH012\nASM010\n' > "$work/no-time-codes.txt"
+tree_args=(--layer-list "$work/tree/scripts/layers.txt" --codes "$work/tree/codes.def" --time-codes "$work/no-time-codes.txt")
 codes_tree
 fresh
 expect schedule-from-layers "$ok" 0 '^schedule codes: MAC001, SCH009$' "${tree_args[@]}"
