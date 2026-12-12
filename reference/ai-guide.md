@@ -71,29 +71,29 @@ recipe salad(servings: 2) {
 | --- | --- | --- |
 | `beat` | `x: Food<shape: cracked>` | x: shape: cracked |
 | `blend` | `x: Food<shape != inShell>` | x: shape != inShell |
-| `boil` | `x: Food, time: Time in 0 s<..` | any |
-| `boilWater` | `x: Water` | any |
+| `boil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
+| `boilWater` | `x: Water, until: until doneness` | any |
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
 | `combine` | `xs: [Food]` | any |
 | `cookRice` | `x: Rice<prep has soaked>` | x: prep has soaked |
 | `crack` | `x: Food<shape: inShell, doneness: raw>` | x: shape: inShell, doneness: raw |
 | `cut` | `x: Food<shape: peeled \| shape: cut \| SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: shape: peeled or shape: cut or SkinEdible, shape: whole |
-| `deepFry` | `x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC` | x: shape != inShell |
+| `deepFry` | `x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning` | x: shape != inShell |
 | `discard` | `x: Food` | any |
 | `dissolve` | `x: Food<shape != inShell>` | x: shape != inShell |
 | `drain` | `x: Food<prep has washed \| prep has soaked>` | x: prep has washed or prep has soaked |
 | `fillet` | `x: Food<RoundFish>` | x: RoundFish |
-| `fry` | `x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium` | x: shape != inShell |
+| `fry` | `x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning` | x: shape != inShell |
 | `layer` | `x: Food<shape != inShell>` | x: shape != inShell |
 | `loosen` | `x: Food<Noodle>` | x: Noodle |
 | `mix` | `x: Food<shape != inShell>` | x: shape != inShell |
-| `parboil` | `x: Food, time: Time in 0 s<..` | any |
+| `parboil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
 | `peel` | `x: Food<Peelable, shape: whole \| shape: inShell, doneness >= done>` | x: Peelable, shape: whole or shape: inShell, doneness >= done |
 | `plate` | `x: Food` | any |
 | `rest` | `x: Food, time: Time in 0 s<..` | any |
 | `season` | `x: Food<shape != inShell>, with: Food<Seasoning>` | x: shape != inShell; with: Seasoning |
-| `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low` | any |
+| `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low, until: until doneness` | any |
 | `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
 | `store` | `x: Food` | any |
 | `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
@@ -248,7 +248,7 @@ recipe salad(servings: 2) {
 | EST010 | `cutSizeValue` | <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it |
 | TYP033 | `reversedRange` | The range <arg1> runs from high to low; write the smaller end first |
 | TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
-| TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…) |
+| TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read, since <arg1> declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…> |
 | TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std |
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |

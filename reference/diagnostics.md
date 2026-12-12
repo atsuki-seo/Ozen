@@ -855,7 +855,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: TYP
 - Severity: error
-- Message: The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…)
+- Message: The arguments <arg2> of <arg1> are not read, since <arg1> declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 
 ## TYP036 `checkCode`
 

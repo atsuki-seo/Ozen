@@ -48,7 +48,7 @@ Requires:
 ## `boil`
 
 ```
-boil(x: Food, time: Time in 0 s<..) -> x<doneness: done>
+boil(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
 ```
 
 Recipe text: "Boil <x> for <time>"
@@ -57,6 +57,7 @@ Parameters:
 
 - `x`: `Food`
 - `time`: `Time in 0 s<..`
+- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`
@@ -64,7 +65,7 @@ Parameters:
 ## `boilWater`
 
 ```
-boilWater(x: Water) -> x<doneness: done>
+boilWater(x: Water, until: until doneness) -> x<doneness: done>
 ```
 
 Recipe text: "Bring <x> to a boil"
@@ -72,6 +73,7 @@ Recipe text: "Bring <x> to a boil"
 Parameters:
 
 - `x`: `Water`
+- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `5..10 min`
@@ -187,7 +189,7 @@ Requires:
 ## `deepFry`
 
 ```
-deepFry(x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden>
+deepFry(x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning) -> x<doneness: done, browning: golden>
 ```
 
 Recipe text: "Deep-fry <x> in oil at <temp> for <time>"
@@ -198,6 +200,7 @@ Parameters:
 - `oil`: `Oil`
 - `time`: `Time in 0 s<..`
 - `temp`: `Temperature`, default `170 degC`
+- `until`: `until doneness, browning`
 
 Requires:
 
@@ -281,7 +284,7 @@ Requires:
 ## `fry`
 
 ```
-fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light>
+fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning) -> x<doneness: done, browning: light>
 ```
 
 Recipe text: "Fry <x> over <heat> heat for <time>"
@@ -291,6 +294,7 @@ Parameters:
 - `x`: `Food<shape != inShell>`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `medium`
+- `until`: `until doneness, browning`
 
 Requires:
 
@@ -359,7 +363,7 @@ Requires:
 ## `parboil`
 
 ```
-parboil(x: Food, time: Time in 0 s<..) -> x<doneness: par>
+parboil(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: par>
 ```
 
 Recipe text: "Parboil <x> for <time>"
@@ -368,6 +372,7 @@ Parameters:
 
 - `x`: `Food`
 - `time`: `Time in 0 s<..`
+- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`
@@ -445,7 +450,7 @@ Requires:
 ## `simmer`
 
 ```
-simmer(x: Food, time: Time in 0 s<.., heat: Heat = low) -> x<doneness: done>
+simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, until: until doneness) -> x<doneness: done>
 ```
 
 Recipe text: "Simmer <x> over <heat> heat for <time>"
@@ -455,6 +460,7 @@ Parameters:
 - `x`: `Food`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `low`
+- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`
