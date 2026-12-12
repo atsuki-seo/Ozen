@@ -25,7 +25,7 @@
 - Words: a **context** and a **path** are those of `scripts/compare-outputs.py` (`docs/gates.md`, "Layers and
   tables"); **the ask** is the set of outputs a run requests (`--emit`, `--format`, the command); a **written value**
   is a value that appears in the input, as opposed to one the program supplies; a **time code** is a diagnostic
-  whose decision reads a time (listed in `scripts/time-codes.txt`, D12).
+  whose decision reads a time (the rows of `core/src/diag_times.def`, D12).
 
 ---
 
@@ -177,16 +177,24 @@ puts each rule at a gate, and lists every output it changes.
 ### D12. Unknown times in the schedule [decided]
 
 - **Decision:** a step whose time is unknown (estimates off, or no data) gets the interval `[0, ∞)`, and each check
-  of the schedule that reads a time is judged in three values (review §1.3): violated for every value keeps the
-  diagnostic's default severity; violated for some values is reported as an info; satisfied gives nothing.
-  `--strict` raises such a "possibly violated" info to a warning; `--deny`, `--warn` and `--allow` act on the code
-  after that, as for any diagnostic. The checks that do not read a time give the same diagnostics with the estimates
-  on and off. The time codes are listed in `scripts/time-codes.txt`, which `scripts/check-estimates-layer.py` reads
-  for both its full and its partial comparison. (2026-12-12, Q28; the strict rule and the list decided by
+  of the schedule is judged in three values (review §1.3): violated for every value keeps the diagnostic's default
+  severity; violated for some values is reported as an info; satisfied gives nothing. `--strict` raises such a
+  "possibly violated" info to a warning; `--deny`, `--warn` and `--allow` act on the code after that, as for any
+  diagnostic. The three values are found by making the schedule twice, with the unknown times at 0 and at a bound far
+  beyond any written time: a diagnostic of both runs holds for every value, one of a single run for some. A time code
+  (a diagnostic whose decision reads a time: the rows of `core/src/diag_times.def`) whose values differ between the
+  two runs, or that only the far run gives, is not reported: its value is not known, and `SCH012` names the unknown
+  time. The printed schedule is the run at 0. The checks that do not read a time give the same diagnostics, with the
+  same severities, with the estimates on and off: the estimates lower only the time codes of a dish whose times they
+  estimate (before, every schedule code). `scripts/check-estimates-layer.py` and the monotonic property read the same
+  table. (2026-12-12, Q28; the strict rule and the list decided by
   recommendation in the campaign: today `--strict` only raises the `strict` group of the prelude, which has no
-  schedule code.) The list came in P2-3, when the schedule on every run made the critical path, the provisional
-  times and the serve and use within a time differ between the estimates on and off; until P5-2 the check still
-  also leaves out the other schedule codes of a step that lost its time.
+  schedule code; the two runs, the far bound and the lowering of the time codes only decided in P5-1 by recommendation
+  in the campaign, because the scheduler has no interval arithmetic.) The list came in P2-3 as
+  `scripts/time-codes.txt`, when the schedule on every run made the critical path, the provisional times and the serve
+  and use within a time differ between the estimates on and off; P5 moved it into the core, and the estimates layer
+  check no longer leaves out the other schedule codes of a step that lost its time, nor reads the schedule layer for
+  them.
 
 ### D13. Flags a command does not read, and `--help` [decided]
 
@@ -279,8 +287,8 @@ puts each rule at a gate, and lists every output it changes.
   from the arena or becomes a row of `core/src/limits.def`. The rows of `limits.def` and the arena arrays are the
   record of the choice; an array that no input can fill past its size (bounded by another limit) is left with a
   comment that names that limit.
-- P5-1: how `core/src/sched.c` places a step whose time is `[0, ∞)` (the review left the scale open); written into
-  §4.5 before the code.
+- P5-1: `core/src/sched.c` has no interval arithmetic, so a step whose time is `[0, ∞)` is placed twice, at 0 and at a
+  far bound (10,000,000 s); `core/src/plan.c` compares the diagnostics of the two runs (D12).
 
 ---
 
@@ -411,15 +419,16 @@ puts each rule at a gate, and lists every output it changes.
 ### 4.5 Partial unknowns (U4)
 
 - **S57** With `--estimates off`, a check of the schedule that does not read a time (such as `SCH005`) gives the same
-  diagnostic, with the same severity, as with the estimates on.
+  diagnostic, with the same severity, as with the estimates on; the estimates lower only the time codes.
 - **S58** With an unknown time, a check of the schedule violated for every value of `[0, ∞)` keeps its default
   severity.
 - **S59** With an unknown time, a check violated for some values only is an info.
-- **S60** With `--strict`, that info is a warning; `--deny CODE` makes it an error and `--allow CODE` removes it.
-- **S61** `scripts/check-estimates-layer.py` leaves out of the comparison of the estimates off only the time codes of
-  `scripts/time-codes.txt`.
-- **S62** `scripts/check-estimates-layer.py --partial` compares each golden input with the estimates on and off,
-  with `--emit schedule`, and finds no difference outside the time codes (`G-API-ESTIMATES-LAYER`).
+- **S60** With `--strict`, that info is a warning; `--deny CODE` makes it an error.
+- **S61** `scripts/check-estimates-layer.py` leaves out of the comparison of the estimates on and off, and of the
+  variants, only the time codes of `core/src/diag_times.def`.
+- **S62** A time code whose value the two runs do not agree on, or that only the far run gives, is not reported.
+  (Decided by recommendation in the campaign: with the schedule built on every run (D4) the comparison of S61 covers
+  K13, so no separate `--partial` comparison is added.)
 
 ### 4.6 Documents
 
@@ -436,8 +445,8 @@ puts each rule at a gate, and lists every output it changes.
 - **S68** Every name of the registry has an entry in `ARG_KINDS` of `renderers/lib/names.mjs`, and the renderer's
   text of each new code reads its arguments in English and Japanese (`G-REND-TESTS`).
 - **S69** The message of `EST012` for a repeated key names the later value, in English and Japanese.
-- **S70** `docs/gates.md` describes the `info-only` lines, the variants `no-nominal` and `typo-key`, `--partial`,
-  `scripts/time-codes.txt` and the new goals; `cli/README.md` describes `--help` and the render flags.
+- **S70** `docs/gates.md` describes the `info-only` lines, the variants `no-nominal` and `typo-key`,
+  `core/src/diag_times.def` and the new goals; `cli/README.md` describes `--help` and the render flags.
 - **S71** The example of a `check` in `docs/concept.md` writes a code, and the text says a `check` without one is
   `TYP036`. (Decided by recommendation in the campaign: `docs/concept.md` is not one of the documents whose examples
   `G-DOCS-EXAMPLES` runs, and its example is a fragment of a type.)
@@ -546,7 +555,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | unit test `api-emit-same` (`core/tests`) | S3 | P2-3 |
 | `scripts/test-check-unknowns.sh` cases `clean`, `known-false`, `zero-init`, `excused`, `stale`, `malformed`, `empty-input` | S36–S38 | P3-6 |
 | `scripts/test-check-limit-pairs.sh` cases `core-limit`, `core-limit-unlisted`, `core-limit-no-golden` | S56 | P3-5 |
-| `scripts/test-check-estimates-layer.sh` cases `time-codes-ignored`, `time-codes-listed` (P2-3), `no-nominal`, `typo-key`, `schedule-lost-off`, `partial-differs`, `partial-time-code` | S47, S61, S62 | P2-3, P4-4, P5-2 |
+| `scripts/test-check-estimates-layer.sh` cases `time-codes-ignored`, `time-codes-listed` (P2-3), `no-nominal`, `typo-key`, `schedule-lost-off` | S47, S61 | P2-3, P4-4, P5-2 |
 | `tools/refgen` self-test case `retired-live`; `scripts/test-rules-docs.sh` cases `retired-heading`, `reference-missing-builtin` | S64–S66 | P6-1, P6-2 |
 | renderer test `renderers/test/jc-diag-kinds.test.mjs` (every name has its kinds; the text of each new code in both languages, `EST012` with its used value) | S68, S69 | P3-1–P4-3 |
 | goldens `args/range-reversed-amount`, `args/range-reversed-time`, `args/range-reversed-units`, `args/range-reversed-size`, `args/range-equal` | S16–S20 | P3-1 |
@@ -555,7 +564,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `defs/check-no-code`, `kitchen/check-no-code`; unit test `std_check_other_std` | S31–S33 | P3-4 |
 | goldens `limits/internal-NAME-exact`, `-over` per row of `limits.def` | S34, S35 | P3-5 |
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
-| goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-strict`, `sched/unknown-time-deny` | S57–S60 | P5-1 |
+| goldens `sched/unknown-time-certain`, `sched/unknown-time-possible` | S57–S60 | P5-1 |
 | CLI cases `jc-flags` (render flags, `--output`, render and bundle keep theirs) and `jc-help` (`--help`, `-h`, no argument) | S10–S14 | P2-4 |
 | goldens `record/position-plate` (with `--emit schedule` too), `limits/steps-exact`, `limits/steps-over` | S8, S9 | P2-4 |
 
@@ -621,12 +630,12 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S54 | data | `test-rules-core.sh` `unread-not-listed` | pass on any unlisted field | P1-5 |
 | S55 | data | `test-rules-core.sh` `unread-listed-read`; `grep -vc '^#' scripts/unread-fields.txt` is 9 | skip the read test | P1-5 |
 | S56 | data | `test-check-limit-pairs.sh` `core-limit`, `core-limit-over`, `core-limit-unlisted`, `core-limit-no-golden` | keep the four limits only | P3-5 |
-| S57 | path | goldens with `--estimates off`; `G-API-ESTIMATES-LAYER` | drop the schedule with no data | P5-1 |
+| S57 | path | golden `sched/unknown-time-certain` (off and on); `G-API-ESTIMATES-LAYER` | drop the schedule with no data | P5-1 |
 | S58 | bounds | golden `sched/unknown-time-certain` | lower every severity | P5-1 |
-| S59 | bounds | golden `sched/unknown-time-possible` | keep the default severity | P5-1 |
-| S60 | not applied | goldens `sched/unknown-time-strict`, `sched/unknown-time-deny` | ignore `--strict` | P5-1 |
+| S59 | bounds | golden `sched/unknown-time-possible` (the washes that depend on the order) | keep the default severity | P5-1 |
+| S60 | not applied | golden `sched/unknown-time-possible` (`--strict`, `--deny washInserted`) | ignore `--strict` | P5-1 |
 | S61 | data | `test-check-estimates-layer.sh` `time-codes-ignored`, `time-codes-listed`, `schedule-lost-off` | leave every schedule code out | P2-3, P5-2 |
-| S62 | data | `test-check-estimates-layer.sh` `partial-differs`, `partial-time-code` | ignore every code | P5-2 |
+| S62 | bounds | golden `estimates/schedule-per-dish` (no critical path for a dish with an unknown time) | report the run at 0 | P5-1 |
 | S63 | docs | `G-DOCS-REFERENCE` | list a retired code live | P6-1 |
 | S64 | data | refgen self-test `retired-live` | skip the retired list | P6-1 |
 | S65 | data | `test-rules-docs.sh` `retired-heading` | count retired codes again | P6-1 |
@@ -634,7 +643,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S67 | data | `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`; `grep -cxF` of each line of D9 in `core/src/diag_codes.def` is 1 | leave a name out of `diag-names.txt` | P3-1–P4-3 |
 | S68 | data | `renderers/test/jc-diag-kinds.test.mjs` | leave a name out of `ARG_KINDS` | P3-1 |
 | S69 | normal | `renderers/test/jc-diag-kinds.test.mjs` (`EST012` with `8 mm`) | name the earlier value | P4-2 |
-| S70 | docs | `grep -c` of `info-only`, `no-nominal`, `typo-key`, `--partial`, `time-codes.txt`, `G-API-EMIT-SAME`, `G-CORE-UNKNOWNS`, `G-CORE-UNREAD-FIELDS` in `docs/gates.md`, and of `--help` in `cli/README.md` | drop one | P6-2 |
+| S70 | docs | `grep -c` of `info-only`, `no-nominal`, `typo-key`, `diag_times.def`, `G-API-EMIT-SAME`, `G-CORE-UNKNOWNS`, `G-CORE-UNREAD-FIELDS` in `docs/gates.md`, and of `--help` in `cli/README.md` | drop one | P6-2 |
 | S71 | docs | `grep -c 'check TYP901 tooManyCooks' docs/concept.md` and `grep -c 'TYP036 checkCode' docs/concept.md` are 1 | remove the code from the example | P3-4 |
 | S72 | not applied | `G-JC-SURFACE` | change `VERSION` | P6-4 |
 | S73 | data, order | `G-JC-SAME`, run before the plan file moves | add an unlisted change | every phase gate |
@@ -725,7 +734,7 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | ID | Task | Done when |
 | --- | --- | --- |
 | P5-1 | Unknown times as `[0, ∞)` in three values; `--strict` (S57–S60) | its goldens |
-| P5-2 | `time-codes.txt`, the narrower `expected_off` and `--partial` with its row (S61, S62) | its cases; `G-API-ESTIMATES-LAYER` |
+| P5-2 | The time codes from the core, the narrower `expected_off`, and the schedule codes the check no longer reads (S61) | its cases; `G-API-ESTIMATES-LAYER` |
 | P5-3 | Phase gate | `G-JC-PUSH`, `G-JC-SAME`, `G-JC-CI` |
 
 ### Phase 6 — documents and end
@@ -762,8 +771,8 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | P4-2 | P4-1 | `core/src/estimate_check.c`, `core/src/diag_codes.def`, `phrases/*.ftl`, `renderers/`, `tests/golden/estimates` |
 | P4-3 | P4-2 | `core/src/estimate_check.c`, `core/src/estimate.c`, `tests/golden/estimates` |
 | P4-4 | P4-3 | `core/src/resolve.c`, `scripts/check-estimates-layer.py`, its self-test, `ci/goals.tsv` |
-| P5-1 | P4-5 | `core/src/sched.c`, `core/src/plan.c`, `core/src/sema.c`, `core/src/levels.c`, `tests/golden/sched` |
-| P5-2 | P5-1 | `scripts/check-estimates-layer.py`, its self-test, `scripts/time-codes.txt`, `ci/goals.tsv` |
+| P5-1 | P4-5 | `core/src/plan.c`, `core/src/levels.c`, `core/src/diag.c`, `core/src/diag_times.def`, `core/src/ozni.h`, `core/src/ctx.h`, `core/src/ctx.c`, `core/src/sema_int.h`, `scripts/layers.txt`, `tests/golden` |
+| P5-2 | P5-1 | `scripts/check-estimates-layer.py`, its self-test, `scripts/rules_build.py`, its self-test, `tests/props/monotonic.py`, `scripts/time-codes.txt` (removed) |
 | P6-1 | P5-3 | `tools/refgen/refgen.py`, `scripts/rules_docs.py`, `reference/diagnostics.md`, `reference/ai-guide.md` |
 | P6-2 | P6-1 | `reference/language.md`, `reference/estimates.md`, `cli/README.md`, `docs/gates.md`, `scripts/rules_docs.py`, its self-test |
 | P6-3 | P6-2 | this file |
@@ -862,6 +871,7 @@ most tasks and run in order.
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
+- Phase gate P4: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1935 contexts, 56699 runs, 0 differ, 29749 allowed, 0 stale`; push `d6e2af36`; ci.yml run 49005056499 and agents.yml run 49005056510 succeeded.
 
 ---
 
