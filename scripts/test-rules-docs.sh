@@ -119,6 +119,30 @@ reference_repo() {
   printf '%s\n' "$d"
 }
 
+names_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/reference" "$d/core/src" "$d/cli/src"
+  printf '        "       ozen debug ast FILE\\n"\n        "       ozen debug steps|ir [FILE]\\n"\n' > "$d/cli/src/main.c"
+  printf 'OZNI_BUILTIN(ceil, 1, QTY, NONE)\n' > "$d/core/src/builtins.def"
+  printf 'OZNI_ANNOTATION("allow", PLAIN, OZNI_ARGS(), ON_ANY)\n' > "$d/core/src/annotations.def"
+  printf '`ast FILE` `steps [FILE]` `ir [FILE]` `ceil(q)` `@allow(NAME)` `check CODE name: CONDITION else warn`\n' > "$d/reference/language.md"
+  printf '%s\n' "$d"
+}
+
+d=$(names_repo)
+expect reference-names-clean "$d" 0 "reference-names: 4 checks, 0 failed" reference-names
+d=$(names_repo); printf 'OZNI_BUILTIN(floor, 1, QTY, NONE)\n' >> "$d/core/src/builtins.def"
+expect reference-missing-builtin "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+d=$(names_repo); printf 'OZNI_ANNOTATION("warn", PLAIN, OZNI_ARGS(), ON_ANY)\n' >> "$d/core/src/annotations.def"
+expect reference-missing-annotation "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+d=$(names_repo); printf '        "       ozen debug fields\\n"\n' >> "$d/cli/src/main.c"
+expect reference-missing-debug-mode "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+d=$(names_repo); printf '`ast FILE` `steps [FILE]` `ir [FILE]` `ceil(q)` `@allow(NAME)`\n' > "$d/reference/language.md"
+expect reference-missing-check-form "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+d=$(new_repo)
+expect reference-names-empty-input "$d" 1 "reference-names: 4 checks, 4 failed" reference-names
+
 d=$(reference_repo)
 expect reference-clean "$d" 0 "reference: 6 checks, 0 failed" reference ./ozen
 d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
