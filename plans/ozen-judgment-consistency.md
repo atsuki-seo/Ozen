@@ -182,7 +182,9 @@ puts each rule at a gate, and lists every output it changes.
   on and off. The time codes are listed in `scripts/time-codes.txt`, which `scripts/check-estimates-layer.py` reads
   for both its full and its partial comparison. (2026-12-12, Q28; the strict rule and the list decided by
   recommendation in the campaign: today `--strict` only raises the `strict` group of the prelude, which has no
-  schedule code.)
+  schedule code.) The list came in P2-3, when the schedule on every run made the critical path, the provisional
+  times and the serve and use within a time differ between the estimates on and off; until P5-2 the check still
+  also leaves out the other schedule codes of a step that lost its time.
 
 ### D13. Flags a command does not read, and `--help` [decided]
 
@@ -309,8 +311,14 @@ puts each rule at a gate, and lists every output it changes.
 - **S13** `ozen --help`, `ozen -h`, and `--help` after `check`, `build`, `render`, `bundle`, `debug` print the usage to
   standard output and exit 0.
 - **S14** `ozen` with no argument prints the usage to standard error and exits 2.
-- **S15** `build` builds the schedule of an entry once (the `diagnostics.json` and `schedule.json` of one entry come
-  from one run).
+- **S15** The diagnostics of each entry's `diagnostics.json` written by `build` are those of `check --entry` with the
+  same options. (Decided by recommendation in the campaign: `build` keeps two runs per entry, one for
+  `diagnostics.json` and one for `schedule.json`; `G-JC-TIME` bounds the cost.)
+
+- **S75** A failed allocation anywhere in a run, through the context's allocator or the arena, makes the run
+  report `MAC004` (`G-CORE-OOM`, which fails every allocation of every golden in turn).
+- **S76** The monotonic property (`tests/props/monotonic.py`, `G-CORE-PROPS`) leaves out the time codes and the
+  infos of the schedule: a kitchen or options may change the times and the plan a schedule chooses.
 
 ### 4.2 The core's values (U1, U5)
 
@@ -512,7 +520,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | unit test `api-emit-same` (`core/tests`) | S3 | P2-3 |
 | `scripts/test-check-unknowns.sh` cases `clean`, `known-false`, `zero-init`, `excused`, `stale`, `empty` | S36–S38 | P3-6 |
 | `scripts/test-check-limit-pairs.sh` cases `core-limit`, `core-limit-unlisted`, `core-limit-no-golden` | S56 | P3-5 |
-| `scripts/test-check-estimates-layer.sh` cases `no-nominal`, `typo-key`, `schedule-lost-off`, `partial-differs`, `partial-time-code` | S47, S61, S62 | P4-4, P5-2 |
+| `scripts/test-check-estimates-layer.sh` cases `time-codes-ignored`, `time-codes-listed` (P2-3), `no-nominal`, `typo-key`, `schedule-lost-off`, `partial-differs`, `partial-time-code` | S47, S61, S62 | P2-3, P4-4, P5-2 |
 | `tools/refgen` self-test case `retired-live`; `scripts/test-rules-docs.sh` cases `retired-heading`, `reference-missing-builtin` | S64–S66 | P6-1, P6-2 |
 | renderer tests `diag-arg-kinds-complete`, `new-codes-text`, `est012-used-value` | S68, S69 | P3-1, P4-2 |
 | goldens `args/range-reversed-amount`, `args/range-reversed-time`, `args/range-reversed-units`, `args/range-reversed-size`, `args/range-equal` | S16–S20 | P3-1 |
@@ -522,7 +530,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `limits/internal-NAME-exact`, `-over` per row, `limits/combine-65` | S34, S35 | P3-5 |
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
 | goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-strict`, `sched/unknown-time-deny` | S57–S60 | P5-1 |
-| CLI cases `cli-render-flags`, `cli-output-flag`, `cli-render-ok`, `cli-help`, `cli-no-args`, `cli-build-once` | S10–S15 | P2-4 |
+| CLI cases `jc-flags` (render flags, `--output`, render and bundle keep theirs) and `jc-help` (`--help`, `-h`, no argument) | S10–S14 | P2-4 |
 | goldens `record/position-plate` (with `--emit schedule` too), `limits/steps-exact`, `limits/steps-over` | S8, S9 | P2-4 |
 
 ### 5.3 Coverage
@@ -537,13 +545,15 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S6 | bounds | `test-compare-outputs.sh` `info-only-star`, `info-only-stale`, `changed-context-all-paths`, `changed-context-all-paths-stale`, `changed-all-pairs-info-only`, `changed-all-pairs-info-only-warning`, `changed-exact-before-all`, `info-only-build-file-bad` | count an `info-only` line found without checking it | P1-1, P2-3 |
 | S7 | data | `G-JC-NO-ASK`, `G-CORE-LAYERS`; `test-check-layers.sh` `ask-other-name`, `ask-field-missing` | read `s->schedule` in a check function | P2-2 |
 | S8 | path | golden `record/position-plate` with and without `--emit schedule` | count the plate only with the schedule | P2-4 |
+| S75 | bounds | `G-CORE-OOM` | drop `alloc_failures` from the check in `check.c` | P2-3 |
+| S76 | data | `G-CORE-PROPS` (`monotonic`) | report the critical path at level 0 only | P2-3 |
 | S9 | bounds | goldens `limits/steps-exact`, `limits/steps-over`; `G-CORE-LIMIT-PAIRS` | count the schedule's steps only with `--emit` | P2-4 |
-| S10 | not applied | CLI case `cli-render-flags` | accept `--lang` for `check` | P2-4 |
-| S11 | not applied | CLI case `cli-output-flag` | accept `-o` for `check` | P2-4 |
-| S12 | normal | CLI case `cli-render-ok` | refuse `--lang` for `render` | P2-4 |
-| S13 | normal | CLI case `cli-help` | print the usage to standard error | P2-4 |
-| S14 | not applied | CLI case `cli-no-args` | exit 0 with no argument | P2-4 |
-| S15 | cost | CLI case `cli-build-once` (counts the runs of a build with `--fail-alloc-at`) | call `json_run` twice again | P2-4 |
+| S10 | not applied | CLI case `jc-flags` | accept `--lang` for `check` | P2-4 |
+| S11 | not applied | CLI case `jc-flags` | accept `-o` for `check` | P2-4 |
+| S12 | normal | CLI case `jc-flags` | refuse `--lang` for `render` | P2-4 |
+| S13 | normal | CLI case `jc-help` | print the usage to standard error | P2-4 |
+| S14 | not applied | CLI case `jc-help` | exit 0 with no argument | P2-4 |
+| S15 | path | `G-API-EMIT-SAME`; `test-check-emit-same.sh` `build-differs` | write `diagnostics.json` from another entry | P2-1 |
 | S16 | normal | golden `args/range-reversed-amount` | reorder the range | P3-1 |
 | S17 | normal | goldens `args/range-reversed-time`, `args/range-units-steps` | skip the check for times | P3-1 |
 | S18 | bounds | golden `args/range-reversed-units` | compare the written numbers | P3-1 |
@@ -589,7 +599,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S58 | bounds | golden `sched/unknown-time-certain` | lower every severity | P5-1 |
 | S59 | bounds | golden `sched/unknown-time-possible` | keep the default severity | P5-1 |
 | S60 | not applied | goldens `sched/unknown-time-strict`, `sched/unknown-time-deny` | ignore `--strict` | P5-1 |
-| S61 | data | `test-check-estimates-layer.sh` `schedule-lost-off` | leave every schedule code out | P5-2 |
+| S61 | data | `test-check-estimates-layer.sh` `time-codes-ignored`, `time-codes-listed`, `schedule-lost-off` | leave every schedule code out | P2-3, P5-2 |
 | S62 | data | `test-check-estimates-layer.sh` `partial-differs`, `partial-time-code` | ignore every code | P5-2 |
 | S63 | docs | `G-DOCS-REFERENCE` | list a retired code live | P6-1 |
 | S64 | data | refgen self-test `retired-live` | skip the retired list | P6-1 |
@@ -714,7 +724,7 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | P1-5 | P0-2 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `scripts/unread-fields.txt`, `ci/goals.tsv`, this file (§3.1) |
 | P2-1 | P1-6 | `scripts/check-emit-same.py`, `scripts/test-check-emit-same.sh`, `scripts/selftests.txt` |
 | P2-2 | P1-6 | `core/src/sema.c`, `core/src/sema_int.h`, `core/src/dish.c`, `scripts/check-layers.py`, its self-test, `scripts/layer-exceptions.txt` |
-| P2-3 | P2-1, P2-2 | `core/tests/unit/`, `tests/golden/**/*.out`, `scripts/compare-outputs.py`, its self-test, `ci/goals.tsv` |
+| P2-3 | P2-1, P2-2 | `core/tests/unit/`, `tests/golden/**/*.out`, `tests/cli/`, `scripts/compare-outputs.py`, its self-test, `ci/goals.tsv`, `core/src/ctx.c`, `core/src/ctx.h`, `core/src/check.c`, `core/src/bundle.c`, `scripts/check-estimates-layer.py`, its self-test, `scripts/time-codes.txt`, `tests/props/monotonic.py`, `reference/language.md`, `reference/estimates.md` |
 | P2-4 | P2-3 | `cli/src/main.c`, `core/src/sema.c`, `tests/golden/limits`, `tests/golden/record`, `tests/cli` |
 | P3-1 | P2-5 | `core/src/sema.c`, `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `phrases/*.ftl`, `renderers/lib/names.mjs`, renderer tests, `tests/golden/args` |
 | P3-2 | P3-1 | `core/src/sema.c`, `core/src/rational.c`, `tests/golden/people`, `tests/golden/quantity` |
@@ -775,6 +785,7 @@ most tasks and run in order.
 - Changed output: tests/golden/serve/use-within-missed-json.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
 - Changed output: tests/golden/serve/use-within-missed-no-delay.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
 - Changed output: tests/golden/serve/use-within-missed.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
+- Changed output: <global> | * | the usage names ozen --help (S13)
 - Changed output: tests/golden/stages/definitions-first | bundle.unbundle | the bundle of a folder with errors holds its diagnostics, two infos more, which unbundle reads as two more syntax errors (S1)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 
