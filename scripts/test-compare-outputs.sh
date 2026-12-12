@@ -323,6 +323,32 @@ estimates_dir() {
     "$work/b5/ozen" debug embedded-std 2>/dev/null | cmp -s - <(bash "$here/concat-std.sh" "$work/clean/stdlib")
 }
 ok estimates-dir estimates_dir
+mkdir -p "$work/old/g" "$work/old/s"
+cp -R "$work/in/s/." "$work/old/s/"
+printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe OLD {}\n' > "$work/old/g/a.ozen"
+printf '// args: check --max-nodes 50\nrecipe b {}\n' > "$work/old/g/b.ozen"
+sed -i 's/recipe a {}/recipe NEW {}/' "$work/in/g/a.ozen"
+fake reads-old 'f=${@: -1}; if [ -f "$f" ]; then grep -q NEW "$f" && echo unreadable || sed s/OLD/NEW/ "$f"; else echo "args: $*"; fi'
+fake reads-new 'f=${@: -1}; if [ -f "$f" ]; then cat "$f"; else echo "args: $*"; fi'
+compare "$work/base-off.out" "$work/reads-old" "$work/reads-new" g s
+ok base-inputs-needed last_is "$work/base-off.out" ' [1-9][0-9]* differ, '
+compare "$work/base-on.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
+ok base-inputs-pair last_is "$work/base-on.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale$'
+ok base-inputs-pair-status status_is "$work/base-on.out" 0
+printf 'recipe c {}\n' > "$work/in/g/c.ozen"
+compare "$work/base-new-only.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
+ok base-inputs-new-only last_is "$work/base-new-only.out" ' 0 differ, '
+rm "$work/in/g/c.ozen"
+printf 'recipe gone {}\n' > "$work/old/g/gone.ozen"
+compare "$work/base-removed.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
+ok base-inputs-removed has_line "$work/base-removed.out" "removed: g/gone.ozen"
+ok base-inputs-removed-status status_is "$work/base-removed.out" 1
+printf 'g/gone.ozen | * | the input moved\n' > "$work/gone.txt"
+compare "$work/base-removed-ok.out" --base-inputs "$work/old" --changed "$work/gone.txt" "$work/reads-old" "$work/reads-new" g s
+ok base-inputs-removed-listed status_is "$work/base-removed-ok.out" 0
+rm "$work/old/g/gone.ozen"
+sed -i 's/recipe NEW {}/recipe a {}/' "$work/in/g/a.ozen"
+
 (cd "$repo" && bash "$here/build-plain.sh" --estimates "$work/no-such-folder" HEAD "$work/b6") > "$work/b6.out" 2>&1
 ok estimates-dir-missing test $? -eq 2
 
