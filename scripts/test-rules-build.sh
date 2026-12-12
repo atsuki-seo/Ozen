@@ -398,6 +398,7 @@ vocab_fixture() {
   put tools/test_a.py <<'PY'
 import unittest
 
+
 class T(unittest.TestCase):
     def test_a(self):
         pass

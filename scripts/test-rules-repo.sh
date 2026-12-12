@@ -132,6 +132,8 @@ agent_repo() {
   printf '%s\n' "$r"
 }
 expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 4 checks, 0 failed$'
+expect agent-no-noreply "$(agent_repo nomail)" agent-settings 1 '^agent-settings: 4 checks, 1 failed$' '^FAIL  noreply in AGENTS.md'
+expect agent-allow-differs "$(agent_repo differs)" agent-settings 1 '^agent-settings: 4 checks, 1 failed$' '^FAIL  allow list'
 expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 4 checks, 1 failed$' '^FAIL  writing commands'
 expect agent-empty-input "$(new_repo)" agent-settings 1 '^agent-settings: [0-9]+ checks, [1-9][0-9]* failed$'
 
@@ -148,6 +150,7 @@ setup_repo() {
 }
 expect setup-good "$(setup_repo 'git config core.hooksPath .githooks')" setup 0 '^setup: 3 checks, 0 failed$'
 expect setup-installs "$(setup_repo 'sudo apt-get install foo')" setup 1 '^setup: 3 checks, 1 failed$' '^FAIL  install commands'
+expect setup-hook-not-executable "$(setup_repo 'true' nopush)" setup 1 '^setup: 3 checks, 1 failed$' '^FAIL  pre-push executable'
 expect setup-empty-input "$(new_repo)" setup 1 '^setup: 3 checks, 3 failed$'
 
 # ---- workflows ----
@@ -169,9 +172,44 @@ if a not in s:
 open(p, "w").write(s.replace(a, b))
 PY
 }
-expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ checks, 0 failed$'
+WF='^workflows: [0-9]+ checks, 0 failed$'
+WF1='^workflows: [0-9]+ checks, 1 failed$'
+expect workflows-good "$(wf_repo)" workflows 0 "$WF"
+r=$(wf_repo); wf_edit "$r" ci.yml "        if: \${{ !cancelled() && hashFiles('out/digest/digest.txt') != '' }}
+" ""
+expect workflows-digest-upload "$r" workflows 1 "$WF1" '^FAIL  linux: the digest is uploaded'
+r=$(wf_repo); wf_edit "$r" ci.yml "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'linux'" "inputs.fail_job == 'linux'"
+expect workflows-fail-job-push "$r" workflows 1 "$WF1" '^FAIL  a step of fail_job'
+r=$(wf_repo); wf_edit "$r" ci.yml "github.event_name == 'workflow_dispatch' && inputs.fail_job == 'checks-build'" "inputs.fail_job == 'checks-build'"
+expect workflows-fail-job-checks-push "$r" workflows 1 "$WF1" '^FAIL  a step of fail_job'
 r=$(wf_repo); wf_edit "$r" ci.yml "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
-expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  ci: concurrency group'
+expect workflows-concurrency "$r" workflows 1 "$WF1" '^FAIL  ci: concurrency group'
+r=$(wf_repo); printf '    paths:\n' >> "$r/.github/workflows/agents.yml"
+expect workflows-agents-path-filter "$r" workflows 1 "$WF1" '^FAIL  agents: path filters'
+r=$(wf_repo); wf_edit "$r" release.yml "    needs: [linux, macos, wasm]" "    needs: [linux, macos]"
+expect workflows-release-needs "$r" workflows 1 "$WF1" '^FAIL  release: publish waits for every build'
+rel_edit() {
+  python3 - "$1/.github/workflows/release.yml" <<'PY'
+import os, sys
+p = sys.argv[1]
+lines = open(p).read().split("\n")
+start = [i for i, l in enumerate(lines) if "check-ci-green.sh --sha" in l]
+if start:
+    i = start[0] - 1
+    step = lines[i:i + 2]
+    del lines[i:i + 2]
+    where = os.environ["WHERE"]
+    if where != "missing":
+        key = {"after-release": "gh release create", "after-download": "merge-multiple: true"}[where]
+        at = [j for j, l in enumerate(lines) if key in l][0] + 1
+        lines[at:at] = step
+open(p, "w").write("\n".join(lines))
+PY
+}
+for w in after-release after-download missing; do
+  r=$(wf_repo); WHERE=$w rel_edit "$r"
+  expect "workflows-publish-order-$w" "$r" workflows 1 "$WF1" '^FAIL  release: publish waits for the ci.yml run'
+done
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ checks, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
@@ -182,6 +220,7 @@ budget_repo() {
 }
 expect lint-budget-within "$(budget_repo 'exit 0')" "lint-budget 60000" 0 '^lint-budget: 2 checks, 0 failed$'
 expect lint-budget-slow "$(budget_repo 'sleep 1')" "lint-budget 200" 1 '^lint-budget: 2 checks, 1 failed$' '^FAIL  lint time'
+expect lint-budget-lint-fails "$(budget_repo 'exit 1')" "lint-budget 60000" 1 '^lint-budget: 2 checks, 1 failed$' '^FAIL  lint goals'
 expect lint-budget-empty-input "$(new_repo)" "lint-budget 60000" 1 '^lint-budget: [0-9]+ checks, [1-9][0-9]* failed$'
 
 # ---- rulesync ----
@@ -198,6 +237,15 @@ rulesync_repo() {
 }
 expect rulesync-good "$(rulesync_repo 'exit 0')" rulesync 0 '^rulesync: 8 checks, 0 failed$'
 expect rulesync-check-fails "$(rulesync_repo '[ "$2" = --check ] && exit 1; exit 0')" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  generate --check'
+expect rulesync-generate-changes "$(rulesync_repo '[ "$2" = --check ] || echo changed >> CLAUDE.md')" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  changes after generate'
+r=$(rulesync_repo 'exit 0'); echo CODEX.md >> "$r/scripts/agent-outputs.txt"; commit "$r"
+expect rulesync-untracked-output "$r" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  untracked outputs'
+r=$(rulesync_repo 'exit 0'); sed -i 's/"copilot"/"windsurf"/' "$r/rulesync.jsonc"; commit "$r"
+expect rulesync-targets "$r" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  targets and features'
+r=$(rulesync_repo 'exit 0'); echo 'node 22.21.0' > "$r/toolchain.txt"; echo 'rulesync 43.4.2 npx' >> "$r/toolchain.txt"; commit "$r"
+expect rulesync-old-node "$r" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  node >= 22.22'
+r=$(rulesync_repo 'exit 0'); printf -- '---\n---\n' > "$r/.rulesync/rules/overview.md"; commit "$r"
+expect rulesync-no-root-rule "$r" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  root rule'
 expect rulesync-empty-input "$(new_repo)" rulesync 1 '^rulesync: [0-9]+ checks, [1-9][0-9]* failed$'
 
 # ---- release-published ----
@@ -218,6 +266,13 @@ esac
 SH
 chmod +x "$work/bin/gh"
 ASSETS="ozen-0.1.0-linux-x86_64.tar.gz ozen-0.1.0-macos-universal.tar.gz ozen-0.1.0-wasm.zip SHA256SUMS"
+release_repo() {
+  local r; r=$(new_repo)
+  echo 0.1.0 > "$r/VERSION"
+  commit "$r"
+  git -C "$r" tag v0.1.0
+  printf '%s\n' "$r"
+}
 release_repo() {
   local r; r=$(new_repo)
   echo 0.1.0 > "$r/VERSION"
@@ -265,6 +320,7 @@ tools_repo() {
 }
 expect tools-good "$(tools_repo 'echo "tools: 2 checked, 0 mismatched"')" tools 0 '^tools: 2 checks, 0 failed$'
 expect tools-count-differs "$(tools_repo 'echo "tools: 3 checked, 0 mismatched"')" tools 1 '^tools: 2 checks, 1 failed$' '^FAIL  tools count'
+expect tools-mismatch "$(tools_repo 'echo "mismatch: gcc 16 (want 14)" >&2; echo "tools: 2 checked, 1 mismatched"; exit 1')" tools 1 '^tools: 2 checks, 1 failed$' '^      \| mismatch: gcc'
 expect tools-empty-input "$(new_repo)" tools 1 '^tools: [0-9]+ checks, [1-9][0-9]* failed$'
 
 selftests_repo() {
@@ -275,6 +331,7 @@ selftests_repo() {
   printf '%s\n' "$r"
 }
 expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"')" selftests 0 '^selftests: 2 checks, 0 failed$'
+expect selftests-all-skipped "$(selftests_repo 'echo "selftests: 2 scripts, 0 without test, 0 without empty-input, 0 failed, 2 skipped"')" selftests 1 '^selftests: 2 checks, 1 failed$' '^FAIL  self-tests run here'
 expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1')" selftests 1 '^selftests: 2 checks, 1 failed$' '^      \| failed: scripts/a.sh'
 expect selftests-empty-input "$(new_repo)" selftests 1 '^selftests: [0-9]+ checks, [1-9][0-9]* failed$'
 
@@ -300,7 +357,9 @@ tci() {
   PATH="$work/bin:$PATH" FAKE_RAN=$ran OZEN_ARTIFACTS=$art GITHUB_RUN_ID=77 expect "$name" "$r" tools-ci "$status" "$last" "$grep"
 }
 r=$(tools_ci); tci tools-ci-ran "$r" "linux ios agents" "$r/art" 0 '^tools-ci: 3 checks, 0 failed$'
+r=$(tools_ci); tci tools-ci-job-without-tools "$r" "linux ios android" "$r/art" 1 '^tools-ci: 3 checks, 1 failed$' '^FAIL  jobs that ran without tools-'
 r=$(tools_ci); echo 'gcc 14.1.0' > "$r/art/tools-linux/tools.txt"; tci tools-ci-mismatch "$r" "linux ios" "$r/art" 1 '^tools-ci: 3 checks, 1 failed$' '^FAIL  ci-tools'
+r=$(tools_ci); tci tools-ci-unset "$r" "linux ios" "" 1 '^tools-ci: 1 checks, 1 failed$' '^FAIL  OZEN_ARTIFACTS'
 r=$(tools_ci); tci tools-ci-empty-input "$r" "" "$r/art" 1 '^tools-ci: 3 checks, 2 failed$'
 
 # ---- noreply ----
