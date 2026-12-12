@@ -328,8 +328,8 @@ cp -R "$work/in/s/." "$work/old/s/"
 printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe OLD {}\n' > "$work/old/g/a.ozen"
 printf '// args: check --max-nodes 50\nrecipe b {}\n' > "$work/old/g/b.ozen"
 sed -i 's/recipe a {}/recipe NEW {}/' "$work/in/g/a.ozen"
-fake reads-old 'f=${@: -1}; if [ -f "$f" ]; then grep -q NEW "$f" && echo unreadable || sed s/OLD/NEW/ "$f"; else echo "args: $*"; fi'
-fake reads-new 'f=${@: -1}; if [ -f "$f" ]; then cat "$f"; else echo "args: $*"; fi'
+fake reads-old 'f=${@: -1}; if [ $# -gt 0 ] && [ -f "$f" ]; then grep -q NEW "$f" && echo unreadable || sed s/OLD/NEW/ "$f"; else echo "args: $*"; fi'
+fake reads-new 'f=${@: -1}; if [ $# -gt 0 ] && [ -f "$f" ]; then cat "$f"; else echo "args: $*"; fi'
 compare "$work/base-off.out" "$work/reads-old" "$work/reads-new" g s
 ok base-inputs-needed last_is "$work/base-off.out" ' [1-9][0-9]* differ, '
 compare "$work/base-on.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
