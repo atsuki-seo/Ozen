@@ -3,6 +3,6 @@
 # function that reads an output request, or the diagnostic.
 at	core/src/plan.c	OZNI_D_ASM_provisionalValue	P2	the schedule lowers a verdict that rests on a provisional value; plan 2 moves the rule of provisional values with the effects
 at	core/src/plan.c	OZNI_D_MAC_fuelExhausted	P2	the schedule counts its own steps against --max-steps; plan 2 moves the count to the check of the steps
-at	core/src/sema.c	OZNI_D_SCH_durationUnknown	C2	C2 (P5-1) moves the report of an unknown time into the schedule
+at	core/src/sema.c	OZNI_D_SCH_durationUnknown	P2	plan 2 moves the report of an [unstated] time into the schedule; C2 moved the report of an until: time without data
 at	core/src/sema.c	OZNI_D_SCH_kitchenDependent	P2	the check of the steps names the kitchen; plan 2 moves it with the states and effects
 at	core/src/sema.c	OZNI_D_SCH_vesselOverflow	P3	the check of the steps tests capacity; plan 3 moves capacity to the ledger and the schedule
