@@ -148,3 +148,42 @@ void test_config_lookup(void) {
   CHECK(ref.count == 0 && ref.unread);
   CHECK(t.live == 0);
 }
+
+static const char *diagnostics_of(const char *json, size_t *len) {
+  const char *p = json != nullptr ? strstr(json, "\"diagnostics\":[") : nullptr;
+  if (p == nullptr) {
+    return nullptr;
+  }
+  p += strlen("\"diagnostics\":");
+  int depth = 0;
+  bool text = false;
+  for (const char *q = p; *q != '\0'; q++) {
+    if (text) {
+      text = *q != '"' || q[-1] == '\\';
+    } else if (*q == '"') {
+      text = true;
+    } else if (*q == '[') {
+      depth++;
+    } else if (*q == ']' && --depth == 0) {
+      *len = (size_t)(q + 1 - p);
+      return p;
+    }
+  }
+  return nullptr;
+}
+
+void test_api_emit_same(void) {
+  test_alloc t = {0};
+  recipe_config cfg = config(&t);
+  char *plain = build(&cfg, nullptr, nullptr);
+  cfg.emit = RECIPE_EMIT_SCHEDULE;
+  char *with = build(&cfg, nullptr, nullptr);
+  size_t na = 0, nb = 0;
+  const char *a = diagnostics_of(plain, &na);
+  const char *b = diagnostics_of(with, &nb);
+  CHECK(a != nullptr && b != nullptr && na == nb && memcmp(a, b, na) == 0);
+  CHECK(b != nullptr && strstr(with, "\"code\":\"SCH009\"") != nullptr);
+  recipe_free_string(&cfg, plain);
+  recipe_free_string(&cfg, with);
+  CHECK(t.live == 0);
+}
