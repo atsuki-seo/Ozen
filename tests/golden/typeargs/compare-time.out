@@ -1,0 +1,14 @@
+info SCH009 criticalPath compare-time.ozen:4:8-4:18 args=["3600 s"]: critical path
+warning LIN005 unusedValue compare-time.ozen:13:7-13:15 args=["tooShort", "Rice<prep has soaked(3 s)>"]: unused value
+error TYP006 stateRequired compare-time.ozen:13:18-13:36 args=["steamed", "x", "brief |> soak(3 s)"]: state required
+warning LIN005 unusedValue compare-time.ozen:14:7-14:15 args=["halfHour", "Rice<prep has soaked(1800 s)>"]: unused value
+warning LIN005 unusedValue compare-time.ozen:15:7-15:11 args=["hour", "Rice<prep has soaked(3600 s)>"]: unused value
+warning LIN005 unusedValue compare-time.ozen:16:7-16:13 args=["around", "Rice<prep has soaked(1200..2400 s)>"]: unused value
+info TYP006 stateRequired compare-time.ozen:16:16-16:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: state required
+warning LIN005 unusedValue compare-time.ozen:17:7-17:12 args=["rinse", "Rice<prep has soaked(30 s)>"]: unused value
+error TYP006 stateRequired compare-time.ozen:18:17-18:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: state required
+info SCH009 criticalPath compare-time.ozen:20:8-20:14 args=["180 s"]: critical path
+warning LIN005 unusedValue compare-time.ozen:25:7-25:12 args=["small", "Carrot<shape: cut(mince, 2 mm)>"]: unused value
+error TYP006 stateRequired compare-time.ozen:26:15-26:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: state required
+result error errors=3 warnings=6 infos=3
+exit 1

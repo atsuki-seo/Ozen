@@ -1,0 +1,23 @@
+action byPosition(x: Food<shape: cut(dice, 20..40 mm)>) -> x { takes 0 s }
+action byName(x: Food<shape: cut(size: 20..40 mm, style: dice)>) -> x { takes 0 s }
+action sizeOnly(x: Food<shape: cut(size: 20..40 mm)>) -> x { takes 0 s }
+recipe named -> Carrot<shape: cut(style: dice, size: 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, size: 30 mm, style: dice)
+}
+recipe required {
+  ingredients {
+    first: Carrot 1 pcs
+    second: Carrot 1 pcs
+    third: Carrot 1 pcs
+    fourth: Carrot 1 pcs
+    fifth: Carrot 1 pcs
+    sixth: Carrot 1 pcs
+  }
+  let inPosition = first |> cut(dice, 30 mm) |> byPosition
+  let inName = second |> cut(dice, 30 mm) |> byName
+  let largePosition = third |> cut(dice, 50 mm) |> byPosition
+  let largeName = fourth |> cut(dice, 50 mm) |> byName
+  let otherStyle = fifth |> cut(slice, 30 mm) |> byName
+  let anyStyle = sixth |> cut(slice, 30 mm) |> sizeOnly
+}

@@ -1,0 +1,27 @@
+action steamed(x: Rice<prep has soaked(time >= 30 min)>) -> x { takes 0 s }
+action quickRinse(x: Rice<prep has soaked(time < 1 min)>) -> x { takes 0 s }
+action fineMince(x: Food<shape: cut(size <= 5 mm)>) -> x { takes 0 s }
+recipe soakedRice {
+  ingredients {
+    brief: Rice 100 g
+    enough: Rice 100 g
+    long: Rice 100 g
+    vague: Rice 100 g
+    rinsed: Rice 100 g
+    steeped: Rice 100 g
+  }
+  let tooShort = brief |> soak(3 s) |> steamed
+  let halfHour = enough |> soak(30 min) |> steamed
+  let hour = long |> soak(1 h) |> steamed
+  let around = vague |> soak(20..40 min) |> steamed
+  let rinse = rinsed |> soak(30 s) |> quickRinse
+  let tooLong = steeped |> soak(1 min) |> quickRinse
+}
+recipe minced {
+  ingredients {
+    fine: Carrot 1 pcs
+    coarse: Carrot 1 pcs
+  }
+  let small = fine |> cut(mince, 2 mm) |> fineMince
+  let large = coarse |> cut(mince, 8 mm) |> fineMince
+}

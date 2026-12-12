@@ -1,0 +1,17 @@
+// args: check
+// args: check --strict
+action largeDice(x: Food<shape: cut(dice, 30..40 mm)>) -> x { takes 0 s }
+recipe overlap -> Carrot<shape: cut(dice, 30..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 25..35 mm)
+}
+recipe required {
+  ingredients {
+    fits: Carrot 1 pcs
+    partly: Carrot 1 pcs
+    apart: Carrot 1 pcs
+  }
+  let large = fits |> cut(dice, 32..38 mm) |> largeDice
+  let mixed = partly |> cut(dice, 25..35 mm) |> largeDice
+  let small = apart |> cut(dice, 10..20 mm) |> largeDice
+}

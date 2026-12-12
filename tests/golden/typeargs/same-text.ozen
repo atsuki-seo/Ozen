@@ -1,0 +1,23 @@
+action medium(x: Carrot<shape: cut(dice, 20..40 mm)>) -> x { takes 0 s }
+recipe fitsResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 30 mm)
+}
+recipe largeResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 50 mm)
+}
+recipe partlyResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 35..45 mm)
+}
+recipe required {
+  ingredients {
+    fits: Carrot 1 pcs
+    large: Carrot 1 pcs
+    partly: Carrot 1 pcs
+  }
+  let fitting = fits |> cut(dice, 30 mm) |> medium
+  let oversize = large |> cut(dice, 50 mm) |> medium
+  let overlapping = partly |> cut(dice, 35..45 mm) |> medium
+}

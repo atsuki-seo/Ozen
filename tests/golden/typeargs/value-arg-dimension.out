@@ -4,7 +4,6 @@ error TYP001 dimension value-arg-dimension.ozen:3:50-3:54 args=["Volume", "Time"
 error TYP001 dimension value-arg-dimension.ozen:5:45-5:50 args=["Time", "Length"]: dimension
 error TYP001 dimension value-arg-dimension.ozen:6:44-6:48 args=["Length", "Time"]: dimension
 info SCH009 criticalPath value-arg-dimension.ozen:7:8-7:15 args=["180 s"]: critical path
-error TYP019 outputMismatch value-arg-dimension.ozen:7:19-7:48 args=["weighed", "Carrot<shape: cut(dice, 3 mm)>"]: output mismatch
 error TYP001 dimension value-arg-dimension.ozen:7:43-7:46 args=["Mass", "Length"]: dimension
-result error errors=7 warnings=0 infos=1
+result error errors=6 warnings=0 infos=1
 exit 1

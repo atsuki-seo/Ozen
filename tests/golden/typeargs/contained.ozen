@@ -1,0 +1,20 @@
+recipe atLow -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 20 mm)
+}
+recipe inside -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 30 mm)
+}
+recipe atHigh -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 40 mm)
+}
+recipe above -> Carrot<shape: cut(dice, 20..40 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 41 mm)
+}
+recipe point -> Carrot<shape: cut(dice, 30 mm)> {
+  ingredients { carrot: 1 pcs }
+  let pieces = cut(carrot, dice, 3 cm)
+}

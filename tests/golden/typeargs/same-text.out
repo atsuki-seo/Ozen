@@ -1,0 +1,12 @@
+info SCH009 criticalPath same-text.ozen:2:8-2:18 args=["180 s"]: critical path
+info SCH009 criticalPath same-text.ozen:6:8-6:19 args=["180 s"]: critical path
+error TYP019 outputMismatch same-text.ozen:6:23-6:58 args=["largeResult", "Carrot<shape: cut(dice, 50 mm)>"]: output mismatch
+info SCH009 criticalPath same-text.ozen:10:8-10:20 args=["180 s"]: critical path
+info TYP019 outputMismatch same-text.ozen:10:24-10:59 args=["partlyResult", "Carrot<shape: cut(dice, 35..45 mm)>"]: output mismatch
+info SCH009 criticalPath same-text.ozen:14:8-14:16 args=["180 s"]: critical path
+warning LIN005 unusedValue same-text.ozen:20:7-20:14 args=["fitting", "Carrot<shape: cut(dice, 30 mm)>"]: unused value
+warning LIN005 unusedValue same-text.ozen:21:7-21:15 args=["oversize", "Carrot<shape: cut(dice, 50 mm)>"]: unused value
+error TYP006 stateRequired same-text.ozen:21:18-21:43 args=["medium", "x", "large |> cut(dice, 50 mm)"]: state required
+info TYP006 stateRequired same-text.ozen:22:21-22:51 args=["medium", "x", "partly |> cut(dice, 35..45 mm)"]: state required
+result error errors=2 warnings=2 infos=6
+exit 1
