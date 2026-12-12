@@ -729,7 +729,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: SCH
 - Severity: warning
-- Message: the time of <arg1> is not known, so this dish has no schedule
+- Message: the time of <arg1> is not known, so the schedule counts it as no time
 
 ## REC004 `positionMissing`
 
