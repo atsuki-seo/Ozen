@@ -33,6 +33,7 @@ status_is() { [ "$(cat "$1.status")" = "$2" ]; }
 last_is() { tail -n 1 "$1" | grep -qE "$2"; }
 has() { grep -qF -- "$2" "$1"; }
 has_line() { grep -qxF -- "$2" "$1"; }
+lacks_line() { ! grep -qxF -- "$2" "$1"; }
 
 mkdir -p "$work/in/g" "$work/in/s/pkg/sub" "$work/in/empty" "$work/in/none"
 printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe a {}\n' > "$work/in/g/a.ozen"
@@ -209,15 +210,15 @@ fake inforemoved 'case "$*" in
   *) echo "args: $*" ;; esac'
 fake infofile 'case "$*" in
   *sarif*) echo "args: $*" ;;
-  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" > out/diagnostics.json ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" > out/diagnostics.json && echo "{\"entries\":[{\"infos\":1,\"errors\":0}]}" > out/index.json ;;
   *) echo "args: $*" ;; esac'
 fake infofilebase 'case "$*" in
   *sarif*) echo "args: $*" ;;
-  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0},\"diagnostics\":[]}" > out/diagnostics.json ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0},\"diagnostics\":[]}" > out/diagnostics.json && echo "{\"entries\":[{\"infos\":0,\"errors\":0}]}" > out/index.json ;;
   *) echo "args: $*" ;; esac'
 fake infofilebad 'case "$*" in
   *sarif*) echo "args: $*" ;;
-  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0,\"errors\":1},\"diagnostics\":[{\"code\":\"SCH009\",\"severity\":\"info\"}]}" > out/diagnostics.json ;;
+  build*) mkdir -p out && echo "{\"outcome\":{\"infos\":0},\"diagnostics\":[]}" > out/diagnostics.json && echo "{\"entries\":[{\"infos\":1,\"errors\":1}]}" > out/index.json ;;
   *) echo "args: $*" ;; esac'
 printf 'g/a.ozen --kitchen home | check | info-only SCH009,ASM007: the schedule on every run\ng/a.ozen --kitchen home | check.json | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | check.sarif | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | as-written: check --format json --kitchen home | info-only SCH009: the schedule on every run\n' > "$work/infoonly"
 compare "$work/infopass.out" --changed "$work/infoonly" "$work/infobase" "$work/infonew" g s
@@ -240,6 +241,21 @@ compare "$work/infostar.out" --changed "$work/infostar" "$work/infobase" "$work/
 ok info-only-star last_is "$work/infostar.out" ' 0 differ, 4 allowed, 0 stale$'
 compare "$work/infostale.out" --changed "$work/infoonly" "$work/infobase" "$work/infobase" g s
 ok info-only-stale last_is "$work/infostale.out" ' 0 differ, 0 allowed, 4 stale$'
+
+# a line with the path * covers every path of its context; * | * every pair
+printf 'g/a.ozen --kitchen home | * | the kitchen run changes\n' > "$work/ctxall"
+compare "$work/ctxall.out" --changed "$work/ctxall" "$work/ref" "$work/kitchen" g s
+ok changed-context-all-paths last_is "$work/ctxall.out" ' 0 differ, 1 allowed, 0 stale$'
+compare "$work/ctxallstale.out" --changed "$work/ctxall" "$work/ref" "$work/ref" g s
+ok changed-context-all-paths-stale last_is "$work/ctxallstale.out" ' 0 differ, 0 allowed, 1 stale$'
+printf '* | * | info-only SCH009,ASM007: every pair\n' > "$work/allall"
+compare "$work/allall.out" --changed "$work/allall" "$work/infobase" "$work/infonew" g s
+ok changed-all-pairs-info-only last_is "$work/allall.out" ' 0 differ, 4 allowed, 0 stale$'
+compare "$work/allallwarn.out" --changed "$work/allall" "$work/infobase" "$work/infowarn" g s
+ok changed-all-pairs-info-only-warning has_line "$work/allallwarn.out" "differ: g/a.ozen --kitchen home | check"
+printf '* | * | info-only SCH009,ASM007: every pair\ng/a.ozen --kitchen home | check | a warning of the kitchen run\n' > "$work/allexact"
+compare "$work/allexact.out" --changed "$work/allexact" "$work/infobase" "$work/infowarn" g s
+ok changed-exact-before-all lacks_line "$work/allexact.out" "differ: g/a.ozen --kitchen home | check"
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
