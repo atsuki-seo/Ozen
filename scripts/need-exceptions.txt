@@ -13,3 +13,5 @@ G-CORE-C23-SUBSET	emcc	scripts/check-c23-subset.sh adds the emcc toolchain only 
 G-REPO-WORKFLOWS	gh	the goal looks in release.yml for the step that runs gh release create; it never runs gh
 G-REPO-SELFTESTS	cmake	scripts/test-goals.sh names cmake to fake it or to leave it out of PATH; no self-test runs CMake
 G-REPO-SELFTESTS	ctest	scripts/test-goals.sh names ctest to fake it or to leave it out of PATH; no self-test runs CTest
+G-REPO-SELFTESTS	java	scripts/goals.py calls scripts/check-tools.sh only for the tool pinned, which test-goals-py.sh fakes; it runs no java
+G-REPO-SELFTESTS	swift	scripts/goals.py calls scripts/check-tools.sh only for the tool pinned, which test-goals-py.sh fakes; it runs no swift

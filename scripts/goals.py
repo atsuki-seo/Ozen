@@ -126,6 +126,12 @@ def tool_present(t):
         return subprocess.run([sys.executable, "-c", "import " + t[3:]], capture_output=True).returncode == 0
     if t.startswith("file:"):
         return os.path.exists(t[5:])
+    if t.startswith("env:"):
+        return bool(os.environ.get(t[4:]))
+    if t == "pinned":
+        p = subprocess.run(["scripts/check-tools.sh"], capture_output=True, text=True)
+        lines = [l for l in p.stdout.split("\n") if l.strip()]
+        return p.returncode == 0 and bool(lines) and re.fullmatch(r"tools: [1-9][0-9]* checked, 0 mismatched", lines[-1]) is not None
     if shutil.which(t) is None:
         return False
     for flag in ("--version", "-version", "-v"):

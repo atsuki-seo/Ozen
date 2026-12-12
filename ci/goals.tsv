@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # GOAL<TAB>GATES<TAB>TIER<TAB>TOOLS<TAB>COMMAND<TAB>PASS<TAB>PICK, one check per line; a goal is its lines.
 # GATES: lint, lint2 (commit time when the tools are present), a job of ci/jobs.txt, plan:PLAN-FILE.
-# TIER: all or maintainer. TOOLS: - or commands, py:MODULE, file:PATH. COMMAND runs without a shell.
+# TIER: all or maintainer. TOOLS: - or commands, py:MODULE, file:PATH, env:NAME (set and not empty), pinned (the
+# toolchain of toolchain.txt, as scripts/check-tools.sh finds it). COMMAND runs without a shell.
 # PASS: the last line, with one group, the count examined (>= 1). PICK: - or the detail lines on failure.
 G-REPO-NO-PLAN-DEPS	lint	all	-	python3 -B scripts/check-gates.py plans	^plans: ([1-9][0-9]*) goals, 0 findings$	^(G-[A-Z0-9-]+|scripts/[a-z.-]+:[0-9]+): |^check-gates: 
 G-DOCS-ENGLISH	lint	all	-	scripts/check-english.sh	^english: ([1-9][0-9]*) files, [0-9]+ allowed, 0 findings$	^[^ :]+:[0-9]+:
@@ -44,9 +45,9 @@ G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget	^li
 G-REPO-RULESYNC	agents	all	node,npx	python3 -B scripts/rules_repo.py rulesync	^rulesync: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-REPO-RELEASE-PUBLISHED	publish	all	gh	python3 -B scripts/rules_repo.py release-published	^release-published: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-REPO-TOOLS	linux	all	gcc,clang,cmake,node	python3 -B scripts/rules_repo.py tools	^tools: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-TOOLS	linux	all	gcc,clang,cmake,node,pinned	python3 -B scripts/rules_repo.py tools	^tools: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-REPO-SELFTESTS	checks	all	gcc,clang,nm,objdump,ar,node,py:yaml,py:jsonschema,py:openpyxl	python3 -B scripts/rules_repo.py selftests	^selftests: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-REPO-TOOLS-CI	tools	all	gh	python3 -B scripts/rules_repo.py tools-ci	^tools-ci: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-REPO-TOOLS-CI	tools	all	gh,env:OZEN_ARTIFACTS	python3 -B scripts/rules_repo.py tools-ci	^tools-ci: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 # docs
 G-DOCS-EMPTY-PARENS	lint	all	-	python3 -B scripts/check-test-names.py --empty-parens --exceptions scripts/empty-parens-exceptions.txt README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md	^empty-parens: (10) sources, 0 found, 0 unlisted exceptions$	^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: 
 G-DOCS-LINKS	lint	all	-	python3 -B scripts/rules_docs.py links	^links: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
@@ -68,8 +69,8 @@ G-API-IR-INVARIANT	checks	all	py:jsonschema	python3 -B scripts/rules_build.py ap
 G-API-SARIF	checks	all	-	python3 -B scripts/rules_build.py api-sarif	^api-sarif: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-API-SCHEMA	checks	all	py:jsonschema	python3 -B scripts/rules_build.py api-schema	^api-schema: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-EST-ORACLE	checks	all	-	python3 -B scripts/rules_build.py est-oracle	^est-oracle: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-PLAT-ANDROID	platforms	all	-	python3 -B scripts/rules_build.py plat-android	^plat-android: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-PLAT-IOS	platforms	all	unzip	python3 -B scripts/rules_build.py plat-ios	^plat-ios: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-ANDROID	platforms	all	env:OZEN_ARTIFACTS	python3 -B scripts/rules_build.py plat-android	^plat-android: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-PLAT-IOS	platforms	all	unzip,env:OZEN_ARTIFACTS	python3 -B scripts/rules_build.py plat-ios	^plat-ios: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	python3 -B scripts/rules_build.py plat-linux	^plat-linux: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	bindings/linux/swift-test.sh build/core-gcc-release	^swift: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: |[Ee]rror
 G-PLAT-LINUX	linux	all	nm,gcc,swiftc,java,javac	bindings/android/jvm-test.sh build/core-gcc-release	^jni: ([1-9][0-9]*) inputs, 0 mismatches$	^mismatch: |[Ee]rror

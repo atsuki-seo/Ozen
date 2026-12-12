@@ -138,6 +138,16 @@ r=$(new_repo "$(row G-A-MOD lint all py:no_such_module_x "$OK" "$OKRE" -)")
 expect tools-module "$r" 1 '^FAIL  need: py:no_such_module_x missing$' G-A-MOD
 r=$(new_repo "$(row G-A-FILE lint all file:build/x "$OK" "$OKRE" -)")
 expect tools-file "$r" 1 '^FAIL  need: file:build/x missing$' G-A-FILE
+r=$(new_repo "$(row G-A-ENV lint all env:OZ_TEST_X "$OK" "$OKRE" -)")
+expect tools-env-unset "$r" 1 '^FAIL  need: env:OZ_TEST_X missing$' G-A-ENV
+cases=$((cases + 1))
+got=$(cd "$r" && OZ_TEST_X=1 python3 -B scripts/goals.py G-A-ENV 2>&1 || true)
+if ! grep -qx 'goal G-A-ENV: pass (1 checks)' <<< "$got"; then echo "FAIL tools-env-set: $got" >&2; failed=$((failed + 1)); fi
+r=$(new_repo "$(row G-A-PIN lint all pinned "$OK" "$OKRE" -)")
+printf '#!/bin/sh\necho "tools: 3 checked, 1 mismatched"\n' > "$r/scripts/check-tools.sh"; chmod +x "$r/scripts/check-tools.sh"
+expect tools-pinned-differs "$r" 1 '^goal G-A-PIN: skipped \(need pinned\)$' --skip-missing G-A-PIN
+printf '#!/bin/sh\necho "tools: 3 checked, 0 mismatched"\n' > "$r/scripts/check-tools.sh"
+expect tools-pinned "$r" 0 '^goal G-A-PIN: pass' G-A-PIN
 r=$(new_repo "$(row G-A-ONE lint all - "$OK" "$OKRE" -)" "$(row G-A-T2 lint2,checks all no-such-tool "$OK" "$OKRE" -)")
 expect lint2-skip "$r" 0 '^goal G-A-T2: skipped \(need no-such-tool\)$' --lint
 cases=$((cases + 1))

@@ -116,8 +116,9 @@ This plan makes the goals rows of a table and keeps the promises in one runner, 
 - **S2** A line with another number of fields, an unknown gate, an unknown tier, or a `PASS` that does not compile
   or has not exactly one group is reported by the runner with its line number, and every command fails.
 - **S3** Rows of one goal that differ in gates, tier or tools are reported in the same way.
-- **S4** `TOOLS` is `-` or a comma list of commands, `py:MODULE`, or `file:PATH` (a file the check reads, such as
-  `file:build/core-gcc-release/ozen`).
+- **S4** `TOOLS` is `-` or a comma list of commands, `py:MODULE`, `file:PATH` (a file the check reads, such as
+  `file:build/core-gcc-release/ozen`), `env:NAME` (a variable that is set and not empty, such as `OZEN_ARTIFACTS`),
+  or `pinned` (the toolchain of `toolchain.txt`, as `scripts/check-tools.sh` finds it).
 - **S5** `PICK` is `-` (print the first 40 lines on failure) or a pattern of the detail lines.
 
 ### 4.2 One check
@@ -216,7 +217,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S1 | normal | `test-goals.sh` table-ok | read only the first column | P1-1 |
 | S2 | bounds | `test-goals.sh` table-fields, table-gate, table-group | accept any field count | P1-1 |
 | S3 | data | `test-goals.sh` table-disagree | skip the comparison of rows | P1-1 |
-| S4 | normal | `test-goals.sh` tools-module, tools-file | treat `py:` as a command | P1-1 |
+| S4 | normal | `test-goals.sh` tools-module, tools-file, tools-env-*, tools-pinned* | treat `py:` as a command | P1-1 |
 | S5 | normal | `test-goals.sh` pick-none, pick-lines | ignore `PICK` | P1-1 |
 | S6 | not applied | `test-goals.sh` shell-refused | run through `sh -c` | P1-1 |
 | S7 | bounds | `test-goals.sh` zero-count, exit-1, last-line, empty-output | drop the count test | P1-1 |
