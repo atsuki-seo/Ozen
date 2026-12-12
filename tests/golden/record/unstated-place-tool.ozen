@@ -3,6 +3,6 @@ action warmIn(x: Food, pot: Pot, time: Time) -> x<doneness: done> {
   uses HeatSource<stovetop>; takes 1 min
 }
 recipe broth(servings: 1) {
-  ingredients { water: 200 ml }
-  let warmed = warmIn(water, [unstated], 1 min)
+  ingredients { dashi: 200 ml }
+  let warmed = warmIn(dashi, [unstated], 1 min)
 }

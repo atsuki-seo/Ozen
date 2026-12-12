@@ -1,1 +1,1 @@
-ingredient Kombu : Seasoning
+ingredient Kombu : Seasoning { axes: form, surface, temp; initial: { temp: room } }

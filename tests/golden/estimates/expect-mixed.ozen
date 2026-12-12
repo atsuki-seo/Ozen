@@ -2,7 +2,7 @@
 // args: check --estimates off
 recipe hotWater {
   ingredients {
-    water: 500 ml
+    dashi: 500 ml
   }
-  let hot = water |> boil(5 min) @expect(ASM)
+  let hot = dashi |> boil(5 min) @expect(ASM)
 }

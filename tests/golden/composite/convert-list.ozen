@@ -1,6 +1,7 @@
 // args: check
 ingredient Paste {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 action blendAll(xs: [Food]) -> Paste {
   uses hands

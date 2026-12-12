@@ -1,7 +1,7 @@
 // args: check
 ingredient Jam : Seasoning {
-  axes: doneness
-  initial: { doneness: stewed }
+  axes: doneness, form, surface, temp
+  initial: { doneness: stewed, temp: room }
 }
 recipe salad {
   ingredients {

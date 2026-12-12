@@ -11,10 +11,10 @@ action stew(x: Food) -> x<doneness: done> {
   uses HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>; takes 0 s
 }
 recipe smallStew {
-  ingredients { water: 2 L }
-  let stewed = stew(water)
+  ingredients { dashi: 2 L }
+  let stewed = stew(dashi)
 }
 recipe bigStew {
-  ingredients { water: 2.1 L }
-  let stewed = stew(water)
+  ingredients { dashi: 2.1 L }
+  let stewed = stew(dashi)
 }

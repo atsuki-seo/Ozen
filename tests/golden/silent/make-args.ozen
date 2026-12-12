@@ -1,9 +1,9 @@
 // args: check
 recipe sub(servings: Count = 2, minutes: Time = 3 min) {
   ingredients {
-    water: Water 100 ml * servings
+    dashi: Dashi 100 ml * servings
   }
-  let boiled = boil(water, minutes)
+  let boiled = boil(dashi, minutes)
 }
 menu dinner {
   let stewed = make sub(1, 2 min, 3, 4, servngs: 4)

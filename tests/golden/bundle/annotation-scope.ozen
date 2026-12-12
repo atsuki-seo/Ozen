@@ -7,21 +7,21 @@ bundle {
 module book.a {
 recipe soupA {
   ingredients {
-    water: 200 cc @allow(deprecated)
+    dashi: 200 cc @allow(deprecated)
     rice: 300 g
   }
   let (sliced, diced) = split(rice, 100 g) @expect(leftoverPart)
   let boiled = wash(sliced)
-  let simmered = simmer(water, 3 min)
+  let simmered = simmer(dashi, 3 min)
 }
 }
 
 module book.b {
 recipe soupB {
   ingredients {
-    water: 200 cc
+    dashi: 200 cc
   }
-  let simmered = simmer(water, 3 min)
+  let simmered = simmer(dashi, 3 min)
 }
 }
 

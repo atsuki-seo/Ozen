@@ -1,6 +1,7 @@
 // args: check
 ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
-  axes: doneness
+  axes: doneness, form, skin, surface, temp
+  initial: { temp: room }
 }
 recipe boiledYam(servings: 1) {
   ingredients { yam: Yam 100 g }

@@ -2,7 +2,8 @@
 axis heat : level { cold, hot }
 axis firmness : ordered { soft, firm }
 ingredient Tofu2 : Vegetable {
-  axes: heat, firmness, doneness
+  axes: heat, firmness, doneness, form, surface, temp
+  initial: { temp: room }
 }
 action press(x: Food) -> x<firmness: firm, doneness: done, firmness: firm> { takes 1 min }
 action heatUp(x: Food) -> x<heat: hot> { takes 1 min }

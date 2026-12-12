@@ -2,8 +2,8 @@ record broth checks=off
   source missingNotes
   lines heading=0 ingredient=0 step=0 note=0
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   ingredient salt stated
   amount salt stated
   ingredient pepper stated

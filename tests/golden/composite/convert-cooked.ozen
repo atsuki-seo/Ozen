@@ -1,6 +1,7 @@
 // args: debug steps
 ingredient RiceCake : Grain {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 action pound(x: Food) -> RiceCake {
   uses hands

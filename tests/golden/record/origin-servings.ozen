@@ -1,22 +1,22 @@
 // args: debug record
 // args: debug requires
 recipe one(servings: 2) {
-  ingredients { water: 200 ml }
-  let warmed = simmer(water, 5 min, heat: low)
+  ingredients { dashi: 200 ml }
+  let warmed = simmer(dashi, 5 min, heat: low)
 }
 recipe two(servings: 2..4) {
-  ingredients { water: 200 ml }
-  let warmed = simmer(water, 5 min, heat: low)
+  ingredients { dashi: 200 ml }
+  let warmed = simmer(dashi, 5 min, heat: low)
 }
 recipe three(servings: 2) @supplied(servings, reason: "the source does not say") {
-  ingredients { water: 200 ml }
-  let warmed = simmer(water, 5 min, heat: low)
+  ingredients { dashi: 200 ml }
+  let warmed = simmer(dashi, 5 min, heat: low)
 }
 recipe four(servings: [unstated]) {
-  ingredients { water: 200 ml }
-  let warmed = simmer(water, 5 min, heat: low)
+  ingredients { dashi: 200 ml }
+  let warmed = simmer(dashi, 5 min, heat: low)
 }
 recipe five {
-  ingredients { water: 200 ml }
-  let warmed = simmer(water, 5 min, heat: low)
+  ingredients { dashi: 200 ml }
+  let warmed = simmer(dashi, 5 min, heat: low)
 }

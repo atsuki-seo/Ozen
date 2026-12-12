@@ -1,0 +1,35 @@
+// args: debug ir
+action coat(x: Food, with: Food) -> x<surface has coated(with)> {
+  uses hands
+  takes 1 min
+}
+action foam(x: Food<Liquid>) -> x<form: foam> {
+  uses hands
+  takes 1 min
+}
+action melt(x: Food) -> x<form: dissolved> {
+  uses hands
+  takes 1 min
+}
+action warmUp(x: Food) -> x<temp: warm> {
+  uses hands
+  takes 1 min
+}
+recipe dressing {
+  ingredients {
+    oil: 30 ml
+    pepper: 1 g
+  }
+  let coated = coat(oil, with: pepper / 2)
+  let seasoned = season(coated, with: pepper / 2)
+}
+recipe topping {
+  ingredients { cream: 200 ml }
+  let foamed = cream / 2 |> foam |> warmUp
+  let whipped = cream / 2 |> whip
+}
+recipe soup {
+  ingredients { miso: 30 g }
+  let melted = miso / 2 |> melt
+  let dissolved = miso / 2 |> dissolve
+}

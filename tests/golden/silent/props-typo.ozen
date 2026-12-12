@@ -1,5 +1,7 @@
 // args: check
 ingredient Taro : Vegetable {
+  axes: form, surface, temp
+  initial: { temp: room }
   props {
     densty: 0.6 g/ml
   }

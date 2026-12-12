@@ -5,9 +5,9 @@ package
 file zsoup.ozen <<'OZEN'
 recipe zsoup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
   }
-  let simmered = simmer(water, 5 min)
+  let simmered = simmer(dashi, 5 min)
 }
 OZEN
 file dinner.ozen <<'OZEN'

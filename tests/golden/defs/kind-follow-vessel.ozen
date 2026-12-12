@@ -14,10 +14,10 @@ kitchen home {
 }
 recipe soup {
   ingredients {
-    water: Water 400 ml
+    dashi: Dashi 400 ml
     pot: 2 pcs
   }
-  let boiled = boil(water, 5 min)
+  let boiled = boil(dashi, 5 min)
   let all = combine([boiled, pot])
   all
 }

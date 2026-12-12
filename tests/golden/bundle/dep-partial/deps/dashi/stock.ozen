@@ -1,2 +1,2 @@
-ingredient Katsuobushi : Seasoning
-ingredient Konbu : Seasoning
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+ingredient Konbu : Seasoning { axes: form, surface, temp; initial: { temp: room } }

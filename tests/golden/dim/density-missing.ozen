@@ -1,4 +1,4 @@
-ingredient Syrup : Seasoning
+ingredient Syrup : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 recipe pancakeTopping {
   ingredients {
     syrup: Syrup 30 ml

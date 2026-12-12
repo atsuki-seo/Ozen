@@ -35,14 +35,14 @@ action settle(x: Food) -> x {
 recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
   ingredients {
     taro: Taro 300 g @group(prep) @source(kitchenNotes)
-    water: Water 200 ml @warn(unusedValue)
+    dashi: Dashi 200 ml @warn(unusedValue)
   }
   let steamed = steam(taro, 15 min) @group(prep) @useWithin(10 min) @newVessel @source(kitchenNotes)
-  let soup = simmer([steamed, water], 5 min) @sameVessel
+  let soup = simmer([steamed, dashi], 5 min) @sameVessel
   let ice = buy VanillaIce 100 g
   let cream = buy Cream 50 ml
   let dressed = assemble { soup @serveWithin(5 min), ice @frozen, cream @chilled }
-  settle(buy Water 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unusedValue)
+  settle(buy Dashi 100 ml) @useWithin(10 min) @source(kitchenNotes) @allow(unusedValue)
   serve main {
     plate perPerson on Bowl { dressed @keepWarm(on: Stove, max: 30 min) } @chilled @source(kitchenNotes) @deny(deprecated)
   }
@@ -50,10 +50,10 @@ recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @ser
 recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWarm(on: Stove, max: 30 min) {
   ingredients {
     taro: Taro 300 g @sameVessel @chilled
-    water: Water 200 ml
+    dashi: Dashi 200 ml
   }
   let steamed = steam(taro, 15 min) @serveWithin(5 min) @frozen
-  let hot = steam(water, 1 min) @keepWarm(on: Stove, max: 30 min)
+  let hot = steam(dashi, 1 min) @keepWarm(on: Stove, max: 30 min)
   let both = combine([steamed, hot])
   serve main {
     plate perPerson on Bowl { both } @vessel(Bowl) @group(prep) @useWithin(5 min) @frozen
@@ -61,6 +61,6 @@ recipe steamedTaroAgain(servings: Count = 2) @needs(kitchen) @newVessel @keepWar
 }
 recipe plainWater {
   ingredients {
-    water: Water 200 ml @expect(unusedValue)
+    dashi: Dashi 200 ml @expect(unusedValue)
   }
 }

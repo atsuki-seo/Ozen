@@ -1,4 +1,4 @@
-ingredient onion : Vegetable
+ingredient onion : Vegetable { axes: form, surface, temp; initial: { temp: room } }
 action Chop(x: Food) -> x { takes 0 s }
 recipe saute {
   ingredients { shallot: onion 1 pcs }

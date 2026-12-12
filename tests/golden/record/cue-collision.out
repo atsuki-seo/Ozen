@@ -1,7 +1,7 @@
 error REC004 positionMissing cue-collision.ozen:4:8-4:16 args=["servings"]: position missing
 error REC005 sourceMissing cue-collision.ozen:4:8-4:16 args=["riceCake"]: source missing
 error REC004 positionMissing cue-collision.ozen:6:5-6:16 args=["rice"]: position missing
-error REC004 positionMissing cue-collision.ozen:7:5-7:18 args=["water"]: position missing
+error REC004 positionMissing cue-collision.ozen:7:5-7:18 args=["dashi"]: position missing
 error REC004 positionMissing cue-collision.ozen:8:5-8:25 args=["roux"]: position missing
 error REC004 positionMissing cue-collision.ozen:10:3-10:61 args=["wash"]: position missing
 warning SCH012 durationUnknown cue-collision.ozen:10:17-10:61 args=["simmer"]: duration unknown

@@ -1,5 +1,5 @@
-error TYP013 axisValue props-enum.ozen:5:19-5:27 args=["doneness", "wellDone"]: axis value
-warning EST004 estimatesFieldType props-enum.ozen:8:15-8:22 args=["hardness", "Hardness", "crunchy"]: estimates field type
+error TYP013 axisValue props-enum.ozen:6:19-6:27 args=["doneness", "wellDone"]: axis value
+warning EST004 estimatesFieldType props-enum.ozen:9:15-9:22 args=["hardness", "Hardness", "crunchy"]: estimates field type
 estimates version=0.1.0 sources=
 result error errors=1 warnings=1 infos=0
 exit 1

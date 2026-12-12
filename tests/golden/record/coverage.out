@@ -4,8 +4,8 @@ record broth checks=on
   servings stated at heading:1
   ingredient salt stated at ingredient:2
   amount salt stated at ingredient:2
-  ingredient water stated at ingredient:1
-  amount water stated at ingredient:1
+  ingredient dashi stated at ingredient:1
+  amount dashi stated at ingredient:1
   step %4 mix stated at step:3
   duration %4 definition
   step %5 simmer stated at step:3

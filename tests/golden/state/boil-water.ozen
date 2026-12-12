@@ -1,0 +1,17 @@
+// args: debug ir
+action pourHot(x: Water<temp: boiling>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe tea {
+  ingredients { water: 300 ml }
+  let hot = water |> boilWater |> pourHot
+}
+recipe coldTea {
+  ingredients { water: 300 ml }
+  let poured = water |> pourHot
+}
+recipe boiled {
+  ingredients { water: 300 ml }
+  let boiled = boil(water, 3 min)
+}

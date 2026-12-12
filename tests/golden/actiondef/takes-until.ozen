@@ -1,6 +1,7 @@
 // args: debug schedule --options today
 ingredient Bun : Vegetable {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       toast {

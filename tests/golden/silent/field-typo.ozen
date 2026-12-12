@@ -1,5 +1,7 @@
 // args: check
 ingredient Taro : Vegetable {
+  axes: form, surface, temp
+  initial: { temp: room }
   axs: doneness
   leeves: soil
 }

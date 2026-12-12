@@ -1,5 +1,6 @@
 ingredient Boar : Meat {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   parts {
     loin
     Fatty

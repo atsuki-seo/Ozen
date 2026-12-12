@@ -1,5 +1,6 @@
 axis ripeness : ordered { green, ripe, overripe }
 ingredient Mango : Fruit {
-  axes: ripeness
+  axes: ripeness, form, surface, temp
+  initial: { temp: room }
 }
 action ripen(x: Food) -> x<ripeness: ripe> { takes 0 s }

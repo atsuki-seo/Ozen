@@ -4,9 +4,9 @@
 file meal.ozen <<'OZEN'
 recipe soup(servings: 1) {
   ingredients {
-    water: 200 ml
+    dashi: 200 ml
   }
-  let warmed = simmer(water, 5 min, heat: low)
+  let warmed = simmer(dashi, 5 min, heat: low)
 }
 recipe rice(servings: 1) {
   ingredients {

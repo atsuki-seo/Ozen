@@ -18,10 +18,10 @@ action fluff(x: Food) -> x {
 }
 recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
   ingredients {
-    water: Water 400 ml @allow("unusedValue")
+    dashi: Dashi 400 ml @allow("unusedValue")
     taro: Taro 300 g @allow(mine)
   }
-  let boiled = boil(water, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
+  let boiled = boil(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
   let (half, rest) = split(boil(taro, 5 min), 2) @group(prep)
   serve main {
     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove or Oven)
@@ -31,17 +31,17 @@ recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
 }
 recipe salad(servings: Count = 2) @chilled {
   ingredients {
-    water: Water 100 ml
+    dashi: Dashi 100 ml
   }
   serve main {
-    plate perPerson on Glass { water } @frozen(3)
+    plate perPerson on Glass { dashi } @frozen(3)
   }
 }
 recipe ice(servings: Count = 2) @frozen {
   ingredients {
-    water: Water 100 ml
+    dashi: Dashi 100 ml
   }
   serve main {
-    plate perPerson on Glass { water }
+    plate perPerson on Glass { dashi }
   }
 }

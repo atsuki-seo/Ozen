@@ -1,22 +1,26 @@
 // args: debug steps
 ingredient Lean : Meat {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     density: 1.05..1.10 g/ml
   }
 }
 ingredient Fat : Meat, Hazard {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     density: 0.90..0.95 g/ml
   }
 }
 ingredient Aibiki {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   contains: { Lean: 0..100 %, Fat: 0..100 % }
 }
 ingredient Aibiki37 {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   contains: { Lean: 30..40 %, Fat: 60..70 % }
 }
 recipe hamburgSteak {

@@ -14,7 +14,7 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:76:8-76:12 args=["30 s"]
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:82:8-82:16 args=["300 s"]: critical path
 error TYP019 outputMismatch leaf-without-axis-outputs.ozen:82:20-82:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:90:6-90:11 args=["330 s"]: critical path
-warning LIN005 unusedValue leaf-without-axis-outputs.ozen:92:7-92:9 args=["s1", "Mixture<contains Onion<doneness: done>, contains Water<doneness: done>>"]: unused value
+warning LIN005 unusedValue leaf-without-axis-outputs.ozen:92:7-92:9 args=["s1", "Mixture<contains Onion<doneness: done>, contains Dashi<doneness: done>>"]: unused value
 warning LIN005 unusedValue leaf-without-axis-outputs.ozen:94:7-94:9 args=["s2", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: unused value
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:94:28-94:34 args=["soup", "base", "second"]: state required
 result error errors=8 warnings=2 infos=9

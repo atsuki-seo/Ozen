@@ -1,1 +1,1 @@
-ingredient Niboshi : Seasoning
+ingredient Niboshi : Seasoning { axes: form, surface, temp; initial: { temp: room } }

@@ -2,8 +2,8 @@ record broth checks=off
   source homeNotes location="page 12"
   lines -
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated

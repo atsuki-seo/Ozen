@@ -37,18 +37,18 @@ recipe uncutTomato -> Tomato<shape: cut> {
 recipe tomatoSoup -> Mixture<doneness: done> {
   ingredients {
     tomato: 2 pcs
-    water: 300 ml
+    dashi: 300 ml
   }
   let diced = cut(tomato, style: dice)
-  let soup = simmer([diced, water], 10 min)
+  let soup = simmer([diced, dashi], 10 min)
 }
 recipe rawSoup -> Mixture<doneness: done> {
   ingredients {
     tomato: 2 pcs
-    water: 300 ml
+    dashi: 300 ml
   }
   let diced = cut(tomato, style: dice)
-  let mixed = mix([diced, water])
+  let mixed = mix([diced, dashi])
 }
 action fillet3(fish: Food) -> (fish<back>, fish<collar>, fish<frame>) { takes 0 s }
 recipe swappedParts(fish: Buri) -> (Buri<collar>, Buri<back>, Buri<frame>) {

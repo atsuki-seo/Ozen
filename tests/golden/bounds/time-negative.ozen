@@ -1,6 +1,6 @@
 recipe soup {
   ingredients {
-    water: 200 ml
+    dashi: 200 ml
   }
-  let boiled = boil(water, -300 s)
+  let boiled = boil(dashi, -300 s)
 }

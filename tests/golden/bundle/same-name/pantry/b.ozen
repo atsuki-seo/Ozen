@@ -1,2 +1,2 @@
-ingredient Salt2 : Seasoning
-ingredient OnlyB : Seasoning
+ingredient Salt2 : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+ingredient OnlyB : Seasoning { axes: form, surface, temp; initial: { temp: room } }

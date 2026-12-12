@@ -4,7 +4,8 @@ source kitchenNotes {
   title: "Notes taken in the kitchen"
 }
 ingredient Taro : Vegetable {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: soft @source(kitchenNotes)
     heating {

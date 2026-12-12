@@ -6,7 +6,7 @@ trait Hazard
 kind Sink : Washing
 axis doneness : ordered { rare, done }
 enum Cleanup { never, always }
-ingredient Mixture : Vegetable
+ingredient Mixture : Vegetable { axes: form, surface, temp; initial: { temp: room } }
 action plate(x: Food) {
   uses hands
   takes 1 min

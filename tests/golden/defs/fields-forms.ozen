@@ -9,7 +9,7 @@ trait Hairy {
   modes: 3
 }
 ingredient Taro : Vegetable {
-  axes: 3
+  axes: 3, form, surface, temp
   initial: raw
   leaves: "peel"
   contains: 5 g
@@ -43,6 +43,8 @@ ingredient Taro : Vegetable {
   }
 }
 ingredient Yam : Vegetable {
+  axes: form, surface, temp
+  initial: { temp: room }
   axes { doneness }
   structural
 }

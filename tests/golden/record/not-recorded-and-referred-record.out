@@ -2,8 +2,8 @@ record broth checks=on
   source homeNotes
   lines heading=1 ingredient=1 step=1 note=0
   servings stated at heading:1
-  ingredient water stated at ingredient:1
-  amount water stated at ingredient:1
+  ingredient dashi stated at ingredient:1
+  amount dashi stated at ingredient:1
   step %2 simmer stated at step:1
   argument %2 time stated at step:1
   argument %2 heat stated at step:1

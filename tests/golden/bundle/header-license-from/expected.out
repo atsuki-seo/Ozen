@@ -8,7 +8,7 @@ bundle {
 }
 
 module dashi.stock {
-ingredient Katsuobushi : Seasoning
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 }
 
 module kitchenBook.menus.dinner {
@@ -28,10 +28,10 @@ import dashi.stock.{Katsuobushi}
 // Clear soup with bonito flakes.
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
     bonito: Katsuobushi 10 g
   }
-  let simmered = simmer([water, bonito], 5 min)
+  let simmered = simmer([dashi, bonito], 5 min)
 }
 }
 exit 0

@@ -4,7 +4,8 @@ source kitchenNotes {
   title: 3
 }
 ingredient Taro : Vegetable {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     density: "heavy"
     safeDoneness: 5 min

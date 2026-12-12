@@ -1,6 +1,7 @@
 // args: debug steps
 ingredient Batter {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 action mixBatter(x: Food, y: Food) -> Batter {
   uses hands

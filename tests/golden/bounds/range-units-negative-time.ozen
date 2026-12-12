@@ -1,6 +1,6 @@
 recipe soup {
   ingredients {
-    water: 200 ml
+    dashi: 200 ml
   }
-  let simmered = simmer(water, -5 min..-1 min)
+  let simmered = simmer(dashi, -5 min..-1 min)
 }

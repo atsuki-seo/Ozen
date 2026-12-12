@@ -5,7 +5,8 @@ action blacken(x: Food) -> x<browning: dark> {
   leaves: ash on FryingPan
 }
 ingredient Quince : Fruit {
-  axes: ripeness
+  axes: ripeness, form, surface, temp
+  initial: { temp: room }
 }
 recipe salad {
   ingredients {

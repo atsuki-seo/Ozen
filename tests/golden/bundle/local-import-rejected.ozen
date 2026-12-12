@@ -5,7 +5,7 @@ bundle {
 }
 
 module book.a {
-local ingredient HouseSalt : Seasoning
+local ingredient HouseSalt : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 }
 
 module book.soup {

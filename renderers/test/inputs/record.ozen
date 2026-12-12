@@ -23,13 +23,13 @@ recipe notes(servings: 1) {
 }
 recipe stock(servings: 1) {
   ingredients {
-    water: 400 ml
+    water: Dashi 400 ml
     salt: Salt [unstated]
   }
   let warmed = simmer(mix([water, salt]), [unstated], heat: low)
 }
 recipe tea(servings: 1) {
-  ingredients { water: 200 ml }
+  ingredients { water: Dashi 200 ml }
   let boiled = boil(water, 3 min)
   serve meal {
     plate main { boiled }

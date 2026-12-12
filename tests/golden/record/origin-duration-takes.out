@@ -2,8 +2,8 @@ record tea checks=off
   source -
   lines -
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 steep stated
   argument %2 cups stated
   duration %2 definition

@@ -1,0 +1,17 @@
+// args: check --format json --emit ir
+recipe waterFirst(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    water: 300 ml
+  }
+  let chopped = onion |> peel |> cut(roughChop, 30 mm)
+  let soup = simmer([water, chopped], until: doneness >= done)
+}
+recipe onionFirst(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    water: 300 ml
+  }
+  let chopped = onion |> peel |> cut(roughChop, 30 mm)
+  let soup = simmer([chopped, water], until: doneness >= done)
+}

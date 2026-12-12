@@ -1,9 +1,9 @@
 // args: check
 recipe soup(servings: Count = 2) {
   ingredients {
-    water: Water 400 ml
+    dashi: Dashi 400 ml
   }
-  let boiled = boil(water, 5 min) @vessel(Bowl)
+  let boiled = boil(dashi, 5 min) @vessel(Bowl)
   let again = boil(boiled, 1 min) @unattended
   again
 }

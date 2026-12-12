@@ -1,6 +1,7 @@
 axis firmness : ordered { soft, firm }
 ingredient Kinugoshi : Vegetable {
-  axes: firmness
+  axes: firmness, form, surface, temp
+  initial: { temp: room }
 }
 action press(x: Food) -> x<firmness: firm> { takes 0 s }
 action slab(x: Food<firmness >= firm>) -> x { takes 0 s }

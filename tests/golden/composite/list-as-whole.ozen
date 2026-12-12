@@ -14,23 +14,23 @@ action doneOnly(x: Food<doneness: done>) -> x {
 recipe listTyped {
   ingredients {
     onion: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  pourBroth([onion |> peel |> cut(style: slice), water])
+  pourBroth([onion |> peel |> cut(style: slice), dashi])
 }
 recipe listTypedBad {
   ingredients {
     onion: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  pourBroth([onion |> peel, water])
+  pourBroth([onion |> peel, dashi])
 }
 recipe boundTypedBad {
   ingredients {
     onion: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  let mixed = combine([onion |> peel, water])
+  let mixed = combine([onion |> peel, dashi])
   pourBroth(mixed)
 }
 recipe listContains {
@@ -53,16 +53,16 @@ recipe boundContains {
 recipe noOnionList {
   ingredients {
     carrot: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  withOnion([carrot, water])
+  withOnion([carrot, dashi])
 }
 recipe noOnionBound {
   ingredients {
     carrot: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  let mixed = combine([carrot, water])
+  let mixed = combine([carrot, dashi])
   withOnion(mixed)
 }
 recipe emptyList {
@@ -76,8 +76,8 @@ recipe nestedItem {
   ingredients {
     carrot: 1 pcs
     onion: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
   let inner = combine([boil(carrot, 5 min), onion])
-  doneOnly([inner, boil(water, 3 min)])
+  doneOnly([inner, boil(dashi, 3 min)])
 }

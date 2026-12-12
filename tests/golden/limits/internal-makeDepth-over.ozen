@@ -54,6 +54,6 @@ recipe r17(servings: 1) {
   let done = make r18
 }
 recipe r18(servings: 1) {
-  ingredients { water: 100 ml }
-  let done = boil(water, 1 min)
+  ingredients { dashi: 100 ml }
+  let done = boil(dashi, 1 min)
 }

@@ -1,6 +1,7 @@
 // args: check
 ingredient Syrup : Sauce {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
   contains: { Sugar: 10..20 % }
 }
 recipe sweetWater {

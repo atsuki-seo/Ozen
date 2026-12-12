@@ -4,8 +4,8 @@ source homeNotes {
 }
 recipe broth(servings: 1) @source(homeNotes, heading: 1) @lines(heading: 1, ingredient: 1, step: 2) @fancy {
   ingredients {
-    water: 200 ml @source(ingredient: 3)
+    dashi: 200 ml @source(ingredient: 3)
     salt: Salt 1 g
   }
-  let warmed = simmer(mix([water, salt]), 5 min, heat: low) @source(nowhere, step: 1)
+  let warmed = simmer(mix([dashi, salt]), 5 min, heat: low) @source(nowhere, step: 1)
 }

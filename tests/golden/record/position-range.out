@@ -2,8 +2,8 @@ record broth checks=off
   source -
   lines heading=0 ingredient=2 step=4 note=0
   servings stated
-  ingredient water stated at ingredient:1..2
-  amount water stated at ingredient:1..2
+  ingredient dashi stated at ingredient:1..2
+  amount dashi stated at ingredient:1..2
   ingredient salt stated at ingredient:2
   amount salt stated at ingredient:2
   step %4 mix stated at step:1..4

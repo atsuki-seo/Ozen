@@ -1,7 +1,7 @@
 axis heat : level { frozen, chilled, room, warm, hot, boiling }
 ingredient Stock : Vegetable {
-  axes: heat
-  initial: { heat: room }
+  axes: heat, form, surface, temp
+  initial: { heat: room, temp: room }
 }
 action cool(x: Food) -> x<heat: chilled> { takes 1 min }
 action heatUp(x: Food) -> x<heat: hot> { takes 1 min }

@@ -10,7 +10,8 @@ trait Tuberous {
   season: 9
 }
 ingredient Taro : Vegetable, Tuberous {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   origin: "a wet field"
   nutrition {
     energy: 58

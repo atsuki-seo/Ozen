@@ -1,6 +1,6 @@
 recipe a {
   ingredients {
-    water: -100 ml
+    dashi: -100 ml
   }
-  let x = boil(water, -300 s)
+  let x = boil(dashi, -300 s)
 }

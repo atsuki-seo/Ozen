@@ -2,8 +2,8 @@ import zeta.fish.{Niboshi}
 
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
     fish: Niboshi 10 g
   }
-  let simmered = simmer([water, fish], 5 min)
+  let simmered = simmer([dashi, fish], 5 min)
 }

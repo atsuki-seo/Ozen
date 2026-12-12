@@ -5,11 +5,11 @@ action fluff(x: Food) -> x {
 }
 recipe soup(servings: Count = 2) {
   ingredients {
-    water: Water 400 ml
+    dashi: Dashi 400 ml
     cream: Cream 100 ml
   }
   let whipped = fluff(cream) @useWithin(10 g)
-  let boiled = boil(water, 5 min) @useWithin
+  let boiled = boil(dashi, 5 min) @useWithin
   let both = combine([boiled, whipped])
   serve main {
     plate perPerson on SoupBowl { both @keepWarm(on: Stove, until: 30 min) } @serveWithin(5 ml)
@@ -17,18 +17,18 @@ recipe soup(servings: Count = 2) {
 }
 recipe stew(servings: Count = 2) {
   ingredients {
-    water: Water 400 ml
+    dashi: Dashi 400 ml
   }
-  let boiled = boil(water, 5 min)
+  let boiled = boil(dashi, 5 min)
   serve main {
     plate perPerson on SoupBowl { boiled @keepWarm(max: 30 min) }
   }
 }
 recipe broth(servings: Count = 2) {
   ingredients {
-    water: Water 400 ml
+    dashi: Dashi 400 ml
   }
-  let boiled = boil(water, 5 min)
+  let boiled = boil(dashi, 5 min)
   serve main {
     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove, max: 30 g)
   }

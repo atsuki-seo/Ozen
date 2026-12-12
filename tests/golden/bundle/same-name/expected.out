@@ -6,11 +6,11 @@ bundle {
 }
 
 module book.pantry.a {
-ingredient Salt2 : Seasoning
+ingredient Salt2 : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 }
 
 module book.pantry.b {
-ingredient Salt2 : Seasoning
+ingredient Salt2 : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 }
 
 module book.soup {
@@ -19,10 +19,10 @@ import pantry.b
 
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
     salt: Salt2 2 g
   }
-  let simmered = simmer([water, salt], 5 min)
+  let simmered = simmer([dashi, salt], 5 min)
 }
 }
 exit 0

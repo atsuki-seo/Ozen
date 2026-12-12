@@ -1,5 +1,5 @@
 // args: debug steps
 recipe hotWater {
-  ingredients { water: 500 ml }
-  let heated = water |> fry(1 min)
+  ingredients { dashi: 500 ml }
+  let heated = dashi |> fry(1 min)
 }

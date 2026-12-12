@@ -5,14 +5,14 @@ bundle {
 }
 
 module std.prelude {
-ingredient Water : Liquid
+ingredient Water : Liquid { axes: temp; initial: { temp: room } }
 }
 
 module book.soup {
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
   }
-  let simmered = simmer(water, 5 min)
+  let simmered = simmer(dashi, 5 min)
 }
 }

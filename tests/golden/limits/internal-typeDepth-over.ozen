@@ -35,7 +35,8 @@ trait T30 : T29
 trait T31 : T30
 trait T32 : T31
 ingredient Leaf : T32 {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 recipe dish(servings: 1) {
   ingredients { leaf: Leaf 100 g }

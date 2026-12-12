@@ -5,7 +5,8 @@ trait Tuberous {
   }
 }
 ingredient Taro : Vegetable, Tuberous {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   parts {
     flesh
     skin {

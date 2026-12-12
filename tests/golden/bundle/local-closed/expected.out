@@ -6,14 +6,14 @@ bundle {
 }
 
 module book.soup {
-local ingredient HouseSalt : Seasoning
+local ingredient HouseSalt : Seasoning { axes: form, surface, temp; initial: { temp: room } }
 
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
     salt: HouseSalt 2 g
   }
-  let simmered = simmer([water, salt], 5 min)
+  let simmered = simmer([dashi, salt], 5 min)
 }
 }
 exit 0

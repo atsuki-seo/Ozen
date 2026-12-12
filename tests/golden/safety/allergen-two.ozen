@@ -1,6 +1,7 @@
 // args: debug ir --options both
 ingredient Chapati : Grain, Allergen<wheat>, Allergen<milk> {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   leaves: allergen
 }
 recipe wrap(servings: 1) {

@@ -2,8 +2,8 @@
 recipe soup {
   ingredients {
     onion: 1/0 pcs
-    water: 1/0 ml
+    dashi: 1/0 ml
   }
   let peeled = peel(onion)
-  let boiled = boil(water, 5 min)
+  let boiled = boil(dashi, 5 min)
 }

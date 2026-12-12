@@ -1,10 +1,10 @@
 // args: check
 recipe syrup {
   ingredients {
-    water: 100 ml
+    dashi: 100 ml
     sugar: 100 ml
   }
-  let syrup = simmer([water, sugar], 5 min)
+  let syrup = simmer([dashi, sugar], 5 min)
   serve main {
     plate perPerson on FlatPlate { syrup }
   }

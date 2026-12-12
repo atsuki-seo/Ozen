@@ -32,12 +32,12 @@ recipe containsReq {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
   let piece = peel(onion)
   let mixed = combine([piece, carrot])
   let halfPart = hasOnion(mixed)
-  let stewed = simmer([halfPart, water], 5 min)
+  let stewed = simmer([halfPart, dashi], 5 min)
   hasOnion(stewed)
 }
 recipe halves {
@@ -61,9 +61,9 @@ recipe convert {
 recipe stock {
   ingredients {
     onion: 1 pcs
-    water: 100 ml
+    dashi: 100 ml
   }
-  let ok = simmer([onion, water], 5 min)
+  let ok = simmer([onion, dashi], 5 min)
 }
 recipe sweet {
   ingredients {

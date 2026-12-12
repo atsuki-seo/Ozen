@@ -25,10 +25,10 @@ import dashi.stock.{Katsuobushi}
 
 recipe soup {
   ingredients {
-    water: 400 ml
+    dashi: 400 ml
     bonito: Katsuobushi 10 g
   }
-  let simmered = simmer([water, bonito], 5 min)
+  let simmered = simmer([dashi, bonito], 5 min)
 }
 OZEN
 out=$("$ozen" render --kind recipe --lang ja soup)

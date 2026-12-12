@@ -1,0 +1,41 @@
+// args: debug ir
+action keepCold(x: Food<temp: chilled>) -> x {
+  uses hands
+  takes 1 min
+}
+action keepFrozen(x: Food<temp: frozen>) -> x {
+  uses hands
+  takes 1 min
+}
+action keepRoom(x: Food<temp: room>) -> x {
+  uses hands
+  takes 1 min
+}
+action keepClumped(x: Food<form: clumped>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe storage {
+  ingredients {
+    egg: 1 pcs
+    ice: 100 g
+    onion: 1 pcs
+    noodles: SteamedNoodles 1 pcs
+  }
+  let coldEgg = egg |> keepCold
+  let frozenIce = ice |> keepFrozen
+  let roomOnion = onion |> keepRoom
+  let clumped = noodles |> keepClumped
+}
+recipe wrongTemp {
+  ingredients {
+    egg: 1 pcs
+    onion: 1 pcs
+  }
+  let roomEgg = egg |> keepRoom
+  let coldOnion = onion |> keepCold
+}
+recipe warmed {
+  ingredients { onion: 1 pcs }
+  let warmOnion = onion |> warm
+}

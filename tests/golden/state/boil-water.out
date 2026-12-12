@@ -1,0 +1,17 @@
+ir tea
+  %1 = in water : Water 300 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 300 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = op pourHot %2 : Water<temp: boiling> -> Water<temp: boiling> 300 ml [hands; 60 s]
+ir coldTea
+  %1 = in water : Water 300 ml
+  %2 = op pourHot %1 : Water -> Water 300 ml [hands; 60 s]
+ir boiled
+  %1 = in water : Water 300 ml
+  %2 = op boil %1 time=180 s : Water -> Water 300 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+info SCH009 criticalPath boil-water.ozen:6:8-6:11 args=["660 s"]: critical path
+info SCH009 criticalPath boil-water.ozen:10:8-10:15 args=["60 s"]: critical path
+error TYP006 stateRequired boil-water.ozen:12:16-12:21 args=["pourHot", "x", "water"]: state required
+info SCH009 criticalPath boil-water.ozen:14:8-14:14 args=["180 s"]: critical path
+error TYP027 effectLost boil-water.ozen:16:21-16:26 args=["boil", "Water"]: effect lost
+result error errors=2 warnings=0 infos=3
+exit 1

@@ -1,5 +1,5 @@
 error NAM001 undefined unused-definition.ozen:5:11-5:14 args=["ash"]: undefined
 error NAM001 undefined unused-definition.ozen:8:9-8:17 args=["ripeness"]: undefined
-info SCH009 criticalPath unused-definition.ozen:10:8-10:13 args=["120 s"]: critical path
+info SCH009 criticalPath unused-definition.ozen:11:8-11:13 args=["120 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

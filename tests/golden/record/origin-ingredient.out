@@ -2,8 +2,8 @@ record broth checks=off
   source -
   lines -
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   ingredient salt supplied kind=ingredient reason="the source salts the broth without listing salt"
   amount salt supplied kind=ingredient reason="the source salts the broth without listing salt"
   ingredient pepper supplied kind=other reason="pepper to taste"

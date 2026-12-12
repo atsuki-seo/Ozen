@@ -2,8 +2,8 @@ record one checks=off
   source -
   lines -
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated
@@ -12,8 +12,8 @@ record two checks=off
   source -
   lines -
   servings stated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated
@@ -22,8 +22,8 @@ record three checks=off
   source -
   lines -
   servings supplied kind=servings reason="the source does not say"
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated
@@ -32,8 +32,8 @@ record four checks=off
   source -
   lines -
   servings unstated
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated
@@ -42,8 +42,8 @@ record five checks=off
   source -
   lines -
   servings null
-  ingredient water stated
-  amount water stated
+  ingredient dashi stated
+  amount dashi stated
   step %2 simmer stated
   argument %2 time stated
   argument %2 heat stated

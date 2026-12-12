@@ -1,5 +1,7 @@
 // args: debug schedule --entry lunch --kitchen home --options today
 ingredient Egg : Allergen(egg) {
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: allergen
 }
 recipe eggSalad {
