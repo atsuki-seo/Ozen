@@ -4,8 +4,8 @@ recipe bowl {
     lettuce: 50 g
     rice: 150 g
   }
-  let torn = toss(lettuce)
+  let torn = mix(lettuce)
   let staple = choose perPerson from { torn, buy Naan 2 pcs }
-  let tossed = toss(staple)
+  let tossed = mix(staple)
   let washed = wash(rice)
 }

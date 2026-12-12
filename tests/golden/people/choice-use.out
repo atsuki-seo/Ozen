@@ -1,6 +1,6 @@
 info SCH009 criticalPath choice-use.ozen:2:8-2:17 args=["180 s"]: critical path
 info SCH009 criticalPath choice-use.ozen:8:6-8:16 args=["180 s"]: critical path
-error TYP015 type choice-use.ozen:10:21-10:27 args=["Food", "Choice"]: type
+error TYP015 type choice-use.ozen:10:20-10:26 args=["Food", "Choice"]: type
 info SCH009 criticalPath choice-use.ozen:12:6-12:18 args=["180 s"]: critical path
 error TYP015 type choice-use.ozen:15:29-15:35 args=["Food", "Choice"]: type
 info SCH009 criticalPath choice-use.ozen:17:6-17:16 args=["180 s"]: critical path

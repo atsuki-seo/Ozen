@@ -13,7 +13,7 @@ recipe grilledBeef {
 }
 menu dinner {
   let salad = make tomatoSalad
-  let tossed = toss(salad)
+  let tossed = mix(salad)
   let beef = make grilledBeef
   let seasoned = season(beef, buy Salt 1 g)
   combine([tossed, seasoned])

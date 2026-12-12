@@ -14,7 +14,7 @@ recipe greenSalad {
   ingredients {
     lettuce: 100 g
   }
-  let tossed = toss(lettuce)
+  let tossed = mix(lettuce)
 }
 menu lunch(people: 2) {
   let salad = choose perPerson from { make eggSalad, make greenSalad }

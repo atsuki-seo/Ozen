@@ -19,7 +19,7 @@ recipe soakedRice {
   let soaked = soak(rice)
 }
 menu dinner {
-  let tossed = toss(make tomatoSalad)
+  let tossed = mix(make tomatoSalad)
   let washed = wash(make slicedCarrot)
   let both = combine([make tomatoSalad, make slicedCarrot])
   let stacked = assemble { make tomatoSalad, make slicedCarrot }

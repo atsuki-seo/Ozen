@@ -7,7 +7,7 @@ recipe plainRice {
 }
 menu intoAction(people: 2) {
   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }
-  let tossed = toss(staple)
+  let tossed = mix(staple)
 }
 menu intoAssemble(people: 2) {
   let staple = choose perPerson from { make plainRice, buy Naan 2 pcs }

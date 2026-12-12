@@ -3,7 +3,7 @@ recipe greenSalad {
   ingredients {
     lettuce: 100 g
   }
-  let tossed = toss(lettuce)
+  let tossed = mix(lettuce)
 }
 kitchen home {
   places {

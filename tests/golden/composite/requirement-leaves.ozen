@@ -4,7 +4,7 @@ recipe allWashed {
     lettuce: Lettuce 100 g
     tomato: 1 pcs
   }
-  let tossed = toss([wash(lettuce), wash(tomato)])
+  let tossed = mix([wash(lettuce), wash(tomato)])
   drain(tossed)
 }
 recipe washedAndSoaked {
@@ -12,7 +12,7 @@ recipe washedAndSoaked {
     cucumber: 1 pcs
     wakame: Wakame 10 g
   }
-  let tossed = toss([wash(cucumber), soak(wakame, 10 min)])
+  let tossed = mix([wash(cucumber), soak(wakame, 10 min)])
   drain(tossed)
 }
 recipe oneUnwashed {
@@ -20,6 +20,6 @@ recipe oneUnwashed {
     lettuce: Lettuce 100 g
     tomato: 1 pcs
   }
-  let tossed = toss([wash(lettuce), tomato])
+  let tossed = mix([wash(lettuce), tomato])
   drain(tossed)
 }

@@ -9,5 +9,5 @@ recipe salad(servings: 4) {
   let torn = lettuce |> tear
   let tomatoCut = tomato |> cut(biteSize, 20 mm)
   let cucumberCut = cucumber |> cut(slice, 3 mm)
-  let tossed = toss([torn, tomatoCut, cucumberCut, dressing])
+  let tossed = mix([torn, tomatoCut, cucumberCut, dressing])
 }

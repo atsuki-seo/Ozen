@@ -7,7 +7,7 @@ recipe tomatoSalad {
 }
 menu dinner(people: 2) {
   let salad = make tomatoSalad
-  let tossed = toss(salad)
+  let tossed = mix(salad)
   serve main {
     plate perPerson on SmallBowl { tossed }
   }

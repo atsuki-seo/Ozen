@@ -1,7 +1,7 @@
 ir dinner
   %1 = in tomato : Tomato 2 pcs
   %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op toss %2 : Tomato<form: pieces(dice, 3 mm)> -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, MixingBowl; 30..60 s]
+  %3 = op mix %2 : Tomato<form: pieces(dice, 3 mm)> -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, MixingBowl; 30..120 s]
   %4 = in carrot : Carrot 1 pcs
   %5 = op cut %4 style=slice size=3 mm : Carrot -> Carrot<form: pieces(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %6 = op wash %5 : Carrot<form: pieces(slice, 3 mm)> -> Carrot<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, Washing; 60..180 s]
@@ -27,7 +27,7 @@ ir dinner
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
-info ASM007 provisionalValue label-kept.ozen:22:16-22:38 args=["toss"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
 info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
@@ -52,7 +52,7 @@ menu dinner
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
-info ASM007 provisionalValue label-kept.ozen:22:16-22:38 args=["toss"]: provisional value
+info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
 info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant

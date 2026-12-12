@@ -20,7 +20,6 @@
 {"name":"dissolve","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x<form: dissolved>","requires":["hands","HeatSource<stovetop>","Ladle"],"variants":[],"provisional":true},
 {"name":"warm","module":"std.prelude","params":[{"name":"x","type":"Food","default":null}],"output":"x<temp: warm>","requires":[],"variants":["microwave","toaster","pan"],"provisional":true},
 {"name":"mix","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x","requires":["hands","MixingBowl"],"variants":[],"provisional":true},
-{"name":"toss","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x","requires":["hands","MixingBowl"],"variants":[],"provisional":true},
 {"name":"whip","module":"std.prelude","params":[{"name":"x","type":"Food<Liquid, shell != intact>","default":null}],"output":"x<form: foam>","requires":["hands","Whisk","MixingBowl"],"variants":[],"provisional":true},
 {"name":"season","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null},{"name":"with","type":"Food<Seasoning>","default":null}],"output":"x<surface has coated(with)>","requires":["hands"],"variants":[],"provisional":true},
 {"name":"blend","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x<form: blended>","requires":["Blending"],"variants":[],"provisional":true},

@@ -1,6 +1,6 @@
-info SCH009 criticalPath requirement-leaves.ozen:2:8-2:17 args=["300 s"]: critical path
-info SCH009 criticalPath requirement-leaves.ozen:10:8-10:23 args=["720 s"]: critical path
-info SCH009 criticalPath requirement-leaves.ozen:18:8-18:19 args=["300 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:2:8-2:17 args=["360 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:10:8-10:23 args=["780 s"]: critical path
+info SCH009 criticalPath requirement-leaves.ozen:18:8-18:19 args=["360 s"]: critical path
 error TYP006 stateRequired requirement-leaves.ozen:24:9-24:15 args=["drain", "x", "tossed"]: state required
 result error errors=1 warnings=0 infos=3
 exit 1
