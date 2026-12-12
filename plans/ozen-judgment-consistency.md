@@ -290,13 +290,17 @@ puts each rule at a gate, and lists every output it changes.
   a pair only when every differing part of the new output (standard output, a written file such as
   `diagnostics.json`, the SARIF rules and results) equals the old part once the info diagnostics of those codes and
   their counts are removed; otherwise the pair is reported as `differ`.
-- **S6** An `info-only` line whose pair does not differ is stale; an `info-only` line with the context `*` applies to
-  every context of its path.
-- **S7** No function of `core/src/sema.c` reads the ask: `scripts/layer-exceptions.txt` has no `ask` line.
+- **S6** An `info-only` line whose pair does not differ is stale; a line with the context `*` applies to every
+  context of its path, a line with the path `*` to every path of its context, and `* | *` to every pair; the most
+  specific line that names a pair is the one applied. In a summary JSON with no diagnostics (`out/index.json` of
+  `build`), an `info-only` line accepts only a larger `infos` count.
+- **S7** No function of `core/src/sema.c` reads the ask: `scripts/layer-exceptions.txt` has no `ask` line, and the
+  layer check knows the request fields `steps`, `requires`, `ir_print`, `schedule`, `record_print` and `ir_keep`.
 - **S8** `ozen check --record` on `record/position-plate` gives no `REC007` for `step 3`, with and without
   `--emit schedule` (N-14).
-- **S9** `--max-steps N` counts the same steps for every ask; `limits/steps-exact` passes at its limit and
-  `limits/steps-over` fails one above it, with and without `--emit schedule`.
+- **S9** `--max-steps N` counts the same steps for every ask, the schedule's included; `limits/steps-exact` passes at
+  its limit (47 since the schedule is built on every run; 9 before) and fails one below it, with and without
+  `--emit schedule`.
 - **S10** `ozen check --lang ja FILE`, `ozen build --lang ja`, `ozen debug ir --lang ja FILE` and `check` with
   `--kind`, `--dialect` or `--stage` print `cli: FLAG applies to render only` and exit 2.
 - **S11** `ozen check -o FILE` prints `cli: --output applies to render, bundle and unbundle only`, exits 2 and writes
@@ -427,11 +431,11 @@ puts each rule at a gate, and lists every output it changes.
 
 | Golden or context | Change | S items |
 | --- | --- | --- |
-| about 567 check contexts, and `build` (`diagnostics.json`, `build.sarif`) of the inputs with an entry | infos of the schedule added (`SCH009`, `ASM007`, `SCH003`, `SCH008`), as `info-only` lines | S1, S5 |
-| goldens with `SCH010` level 0, `-k` and `SCH005` | the schedule's warnings and errors appear without `--emit`; the exit status of `check` and `build` can change | S1, S2 |
-| `samples/` | the same infos in `check` and `build` | S1 |
-| `record/position-plate` | no `REC007` for `step 3` | S8 |
-| `limits/steps-exact`, `limits/steps-over` | the limit counts the schedule's steps | S9 |
+| every context that builds a schedule (806 goldens; `samples/`; `build`, its `index.json` and `build.sarif`; the `debug` paths) | infos of the schedule added (`ASM007`, `SCH003`, `SCH006`, `SCH007`, `SCH008`, `SCH009`, `SCH010`), as one `* \| * \| info-only` line | S1, S5 |
+| 11 contexts: `defs/annotation-args`, `estimates/schedule-kept`, `-lowered`, `-per-dish`, `sched/capacity-impossible`, `serve/fridge-capacity-when-written`, `missed-json`, `serve-within-missed`, `use-within-missed`, `-json`, `-no-delay` | the schedule's warnings and errors (`SCH005`, `SCH010`, `SCH011`) appear without `--emit`; the exit status of `check` and `build` can change | S1, S2 |
+| `record/position-plate`, `record/position-plate-coverage` | no `REC007` for the line of a plate with `@source` | S8 |
+| `stages/definitions-first` (`bundle.unbundle`) | the bundle of a folder with errors holds the diagnostics, two infos more | S1 |
+| `limits/steps-exact` | its input moves to `--max-steps 47`; no output changes | S9 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -530,8 +534,8 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S3 | path | unit test `api-emit-same` | keep the condition in `ozni_run_json` | P2-3 |
 | S4 | data | `test-check-emit-same.sh` `emit-kind-unlisted` | hard-code the kinds | P2-1 |
 | S5 | normal, not applied | `test-compare-outputs.sh` `info-only-pass`, `info-only-other-code`, `info-only-warning`, `info-only-removed`, `info-only-build-file` | accept any difference on an `info-only` line | P1-1 |
-| S6 | bounds | `test-compare-outputs.sh` `info-only-star`, `info-only-stale` | count an `info-only` line found without checking it | P1-1 |
-| S7 | data | `G-JC-NO-ASK`, `G-CORE-LAYERS` | rename the mark of one `ask` line | P2-2 |
+| S6 | bounds | `test-compare-outputs.sh` `info-only-star`, `info-only-stale`, `changed-context-all-paths`, `changed-context-all-paths-stale`, `changed-all-pairs-info-only`, `changed-all-pairs-info-only-warning`, `changed-exact-before-all`, `info-only-build-file-bad` | count an `info-only` line found without checking it | P1-1, P2-3 |
+| S7 | data | `G-JC-NO-ASK`, `G-CORE-LAYERS`; `test-check-layers.sh` `ask-other-name`, `ask-field-missing` | read `s->schedule` in a check function | P2-2 |
 | S8 | path | golden `record/position-plate` with and without `--emit schedule` | count the plate only with the schedule | P2-4 |
 | S9 | bounds | goldens `limits/steps-exact`, `limits/steps-over`; `G-CORE-LIMIT-PAIRS` | count the schedule's steps only with `--emit` | P2-4 |
 | S10 | not applied | CLI case `cli-render-flags` | accept `--lang` for `check` | P2-4 |
@@ -653,8 +657,8 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | ID | Task | Done when |
 | --- | --- | --- |
 | P2-1 | `scripts/check-emit-same.py` and its self-test (S2, S4); the goal row comes in P2-3 | its cases |
-| P2-2 | The 16 ask branches of `sema.c` (S7) | `G-JC-NO-ASK`; `G-JC-SAME` |
-| P2-3 | The schedule on every run in `main.c` and `check.c` (S1, S3); the changed goldens; the row of `G-API-EMIT-SAME` | `G-API-EMIT-SAME`; `G-CORE-GOLDEN`; `G-CORE-UNIT`; `G-JC-SAME`; `G-JC-TIME` |
+| P2-2 | The 16 ask branches of `sema.c` go: the check layer always builds the IR, the schedule and the narration of the steps, and `dish.c` (the driver) prints what was asked; the request fields read under other names join the layer check's list (S7) | `G-JC-NO-ASK`; `G-CORE-LAYERS` |
+| P2-3 | With P2-2, the schedule on every run (S1, S3); the changed goldens; `* \|` lines in the comparison; the row of `G-API-EMIT-SAME` | `G-API-EMIT-SAME`; `G-CORE-GOLDEN`; `G-CORE-UNIT`; `G-JC-SAME`; `G-JC-TIME` |
 | P2-4 | N-14, `--max-steps`, the flags, `--help`, one schedule per build entry (S8–S15) | their goldens and CLI cases |
 | P2-5 | Phase gate | `G-JC-PUSH`, `G-JC-SAME`, `G-JC-CI` |
 
@@ -709,8 +713,8 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | P1-4 | P0-2 | `scripts/check-estimates-separate.py`, its self-test, `scripts/estimates-separate-exceptions.txt` |
 | P1-5 | P0-2 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `scripts/unread-fields.txt`, `ci/goals.tsv`, this file (§3.1) |
 | P2-1 | P1-6 | `scripts/check-emit-same.py`, `scripts/test-check-emit-same.sh`, `scripts/selftests.txt` |
-| P2-2 | P1-6 | `core/src/sema.c`, `scripts/layer-exceptions.txt` |
-| P2-3 | P2-1, P2-2 | `cli/src/main.c`, `core/src/check.c`, `core/tests/`, `tests/golden/**/*.out`, `samples/**/expect*`, `ci/goals.tsv` |
+| P2-2 | P1-6 | `core/src/sema.c`, `core/src/sema_int.h`, `core/src/dish.c`, `scripts/check-layers.py`, its self-test, `scripts/layer-exceptions.txt` |
+| P2-3 | P2-1, P2-2 | `core/tests/unit/`, `tests/golden/**/*.out`, `scripts/compare-outputs.py`, its self-test, `ci/goals.tsv` |
 | P2-4 | P2-3 | `cli/src/main.c`, `core/src/sema.c`, `tests/golden/limits`, `tests/golden/record`, `tests/cli` |
 | P3-1 | P2-5 | `core/src/sema.c`, `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `phrases/*.ftl`, `renderers/lib/names.mjs`, renderer tests, `tests/golden/args` |
 | P3-2 | P3-1 | `core/src/sema.c`, `core/src/rational.c`, `tests/golden/people`, `tests/golden/quantity` |
@@ -757,6 +761,21 @@ most tasks and run in order.
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `a3179bb4`; ci.yml run 48981591609 and agents.yml run 48981591575 succeeded.
+- Changed output: * | * | info-only ASM007,SCH003,SCH006,SCH007,SCH008,SCH009,SCH010: the check builds the schedule on every run and reports its infos (S1)
+- Changed output: tests/golden/defs/annotation-args.ozen | * | `SCH010` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/estimates/schedule-kept.ozen --entry dinner --kitchen home --options today | * | `SCH005` errors and `SCH010` warnings of the kitchen's schedule appear without --emit (S1, S2)
+- Changed output: tests/golden/estimates/schedule-lowered.ozen --entry dinner --kitchen home --options today | * | `SCH005` warnings (lowered) of the kitchen's schedule appear without --emit (S1, S2)
+- Changed output: tests/golden/estimates/schedule-per-dish.ozen | * | `SCH010` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/record/position-plate-coverage.ozen | * | the plate's @source covers its line without the schedule: no `REC007` (S8)
+- Changed output: tests/golden/record/position-plate.ozen | * | the plate's @source covers its line without the schedule: no `REC007` (S8)
+- Changed output: tests/golden/sched/capacity-impossible.ozen --kitchen home | * | `SCH005` errors of the kitchen's schedule appear without --emit (S1, S2)
+- Changed output: tests/golden/serve/fridge-capacity-when-written.ozen --entry dinner --kitchen home --options today | * | `SCH005` errors of the kitchen's schedule appear without --emit (S1, S2)
+- Changed output: tests/golden/serve/missed-json.ozen --entry dinner --options today | * | `SCH010` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/serve/serve-within-missed.ozen --entry dinner --options today | * | `SCH010` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/serve/use-within-missed-json.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/serve/use-within-missed-no-delay.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/serve/use-within-missed.ozen --options today | * | `SCH011` warnings of the schedule appear without --emit (S1)
+- Changed output: tests/golden/stages/definitions-first | bundle.unbundle | the bundle of a folder with errors holds its diagnostics, two infos more, which unbundle reads as two more syntax errors (S1)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 
 ---

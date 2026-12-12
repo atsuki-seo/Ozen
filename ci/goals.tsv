@@ -62,6 +62,7 @@ G-SAMPLE-UNUSED	checks	all	-	python3 -B scripts/rules_docs.py unused	^unused: ([
 
 # build
 G-API-ESTIMATES-LAYER	checks	all	gcc,py:yaml	python3 -B scripts/rules_build.py api-estimates-layer	^api-estimates-layer: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-API-EMIT-SAME	checks	all	file:build/core-gcc-release/ozen	python3 -B scripts/check-emit-same.py --known ir,schedule,steps,signatures,definitions,types,record build/core-gcc-release/ozen tests/golden	^emit-same: [0-9]+ contexts, ([1-9][0-9]*) runs, 0 differ$	-
 G-API-EXPORTS	linux	all	nm	python3 -B scripts/rules_build.py api-exports	^api-exports: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-API-FORMATS	checks	all	py:yaml	python3 -B scripts/rules_build.py api-formats	^api-formats: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-API-HEADER	lint2,checks	all	gcc,clang	python3 -B scripts/rules_build.py api-header	^api-header: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
