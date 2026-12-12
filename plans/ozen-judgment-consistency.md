@@ -123,9 +123,11 @@ puts each rule at a gate, and lists every output it changes.
 
 - **Decision:** a supertrait of a declaration written with `<...>` arguments that the core does not read is an
   error `TYP035` (`traitArgumentIgnored`) at the arguments, whatever the trait; `<...>` on a type of a parameter or
-  of a food (`Food<Peelable, …>`, `Buri<back>`) keeps its meaning, and `Allergen(wheat)` keeps working. A list bound
-  with `let` passes each of its elements on, as a combination does, so each element is consumed and checked.
-  (2026-12-12, W3 as recommended.)
+  of a food (`Food<Peelable, …>`, `Buri<back>`) keeps its meaning, and `Allergen(wheat)` keeps working. A list of
+  foods bound with `let` that ends a dish is the dish's result element by element, so each element is checked as a
+  result is (no `LIN005`, `SAF001` for raw meat); a list used later keeps working as a list. (2026-12-12, W3 as
+  recommended; P3-3 found that combining the list at the `let` breaks `let xs = [...]` followed by `combine(xs)`,
+  so the list stays a list.)
 
 ### D7. Fields that no code reads [decided]
 
@@ -339,11 +341,10 @@ puts each rule at a gate, and lists every output it changes.
 - **S27** `ingredient UdonA : Noodle, Allergen(wheat)` gives no diagnostic, and a menu for a person allergic to wheat
   that uses it gives `SAF004`.
 - **S28** `<...>` on the type of a parameter or a food (`Food<Peelable>`, `Buri<back>`) gives no `TYP035`.
-- **S29** In `let m = [pork, rice]` followed by a step on `m`, each element is consumed: no `LIN005` for `pork`, and
-  raw pork that is never heated gives `SAF001`.
-- **S30** A bound list of one element, an empty bound list, and a list inside a bound list are consumed as a
-  combination of the same elements is; using an element of a bound list again gives the `LIN` diagnostic of a second
-  use.
+- **S29** A list of foods bound with `let` that ends a dish (`let both = [diced, pork]`) is the dish's result element
+  by element: no `LIN005` for `pork`, and raw pork in it gives `SAF001`.
+- **S30** A bound list of one element ends a dish in the same way; an empty bound list holds no food; a list inside a
+  bound list is `TYP015`.
 - **S31** A `check` without a code in a type gives `TYP036` (error) at the `check`.
 - **S32** A `check` without a code in a kitchen form gives `TYP036`.
 - **S33** A `check` of the std with a code that is not registered gives `TYP036`, in `check` and in
@@ -448,6 +449,8 @@ puts each rule at a gate, and lists every output it changes.
 | `args/range-units-steps`, `args/range-reversed-*` | `TYP033` at a written range from high to low | S16–S19 |
 | `people/zero`, `people/make-unfit` | `people: 0` is `TYP012` at the written value | S21 |
 | `quantity/undetermined-amount`, `quantity/undetermined-size` | `TYP034` | S22, S23 |
+| `safety/allergen-angle`, `safety/trait-angle-other` | `TYP035` | S25, S26 |
+| `linear/bound-list`, `linear/bound-list-edges` | a bound list that ends a dish is its result | S29, S30 |
 | `args/range-units-steps` | `5 min..3 min` gives `TYP033` | S17 |
 | `kitchen/check-fuel`, `defs/kitchen-forms` | the inputs get a code for their `check` | S31, S32 |
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
@@ -571,8 +574,8 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S26 | normal | golden `safety/trait-angle-other` | check only `Allergen` | P3-3 |
 | S27 | not applied | golden `safety/allergen-paren` | report `TYP035` for `(...)` too | P3-3 |
 | S28 | not applied | golden `defs/param-angle-ok` | report `TYP035` for every `<...>` | P3-3 |
-| S29 | path | golden `linear/bound-list` | keep only the first element | P3-3 |
-| S30 | bounds | golden `linear/bound-list-edges` | skip nested lists | P3-3 |
+| S29 | path | golden `linear/bound-list` | leave the list out of the dish's result | P3-3 |
+| S30 | bounds | golden `linear/bound-list-edges` | check only a list of two or more | P3-3 |
 | S31 | normal | golden `defs/check-no-code` | skip a check without a code | P3-4 |
 | S32 | path | golden `kitchen/check-no-code` | check only types | P3-4 |
 | S33 | path | CLI case `std-check-unregistered`; `G-STD-CHECK` | skip an unregistered code in `debug std-check` | P3-4 |
@@ -809,6 +812,10 @@ most tasks and run in order.
 - Changed output: tests/golden/people/zero.ozen | * | people: 0 is TYP012 (S21)
 - Changed output: tests/golden/quantity/undetermined-amount.ozen | * | an amount of 1/0 is TYP034 (S22)
 - Changed output: tests/golden/quantity/undetermined-size.ozen | * | a size of 1/0 mm or in a unit below 0 is TYP034 (S23)
+- Changed output: tests/golden/linear/bound-list-edges.ozen | * | a bound list that ends a dish is its result element by element (S30)
+- Changed output: tests/golden/linear/bound-list.ozen | * | a bound list that ends a dish is its result element by element: SAF001 for the raw pork, no LIN005 (S29)
+- Changed output: tests/golden/safety/allergen-angle.ozen --options wheatFree | * | Allergen<wheat> as a supertrait is TYP035 (S25)
+- Changed output: tests/golden/safety/trait-angle-other.ozen | * | arguments in <...> of a supertrait are TYP035 (S26)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 
