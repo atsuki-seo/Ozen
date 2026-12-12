@@ -44,6 +44,7 @@ EOF
   printf 'core/src/base.h\tbase\ncore/src/base.c\tbase\ncore/src/base2.c\tbase\ncore/src/diag_codes.def\tbase\ncore/src/diag_layers.def\tbase\ncore/src/chk.c\tcheck\ncore/src/est.c\tanalysis\ncore/src/out.h\toutput\ncore/src/out.c\toutput\ncore/include/ozen.h\tentry\ncli/src/main.c\tentry\ngen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' \
     > "$r/scripts/layers.txt"
   printf '# RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON\n' > "$r/scripts/layer-exceptions.txt"
+  printf '# NAME<TAB>CALLS<TAB>REASON\n' > "$r/scripts/deciders.txt"
 }
 
 # expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT]
@@ -206,6 +207,16 @@ expect exception-plan-p2 0 ' 0 findings, 1 excepted, 0 stale, 0 malformed$'
 fresh
 printf 'int ozni_out3(int id) { return ozni_diag_add(id); }\n' >> "$r/core/src/out.c"
 expect layers-limit-variable-diag 1 ' 1 findings, ' "diag	core/src/out.c	ozni_diag_add	"
+
+fresh
+printf 'ozni_chk\t1\tthe one decision of the fixture\n' >> "$r/scripts/deciders.txt"
+expect decider-ok 0 "$pass_line"
+printf 'int ozni_out5(void) { return ozni_chk(); }\n' >> "$r/core/src/est.c"
+expect cut-size-callers 1 ' 1 findings, ' "calls	ozni_chk	"
+
+fresh
+printf 'ozni_gone\t1\tnothing defines it\n' >> "$r/scripts/deciders.txt"
+expect decider-missing 1 ' 1 findings, ' "calls	ozni_gone	"
 
 fresh
 rm -rf "$r/core" "$r/cli"

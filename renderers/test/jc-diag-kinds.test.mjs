@@ -20,6 +20,8 @@ const added = [
   { code: 'TYP035', name: 'traitArgumentIgnored', args: ['Allergen', '<wheat>'] },
   { code: 'TYP036', name: 'checkCode', args: ['MyOptions', 'none'] },
   { code: 'MAC005', name: 'internalLimit', args: ['diners', '64'] },
+  { code: 'EST011', name: 'reversedData', args: ['heatUp', '4..2 min'] },
+  { code: 'EST012', name: 'cutSizeKey', args: ['dice', '8 mm'] },
 ];
 
 const expected = {
@@ -29,6 +31,8 @@ const expected = {
     'Allergen の引数 <wheat> はここでは読みません。trait の引数は Allergen(…) のように丸かっこで書きます',
     'MyOptions の check は診断を指していません（none）。check には番号が要ります。自分の型では 900〜999、std では登録された番号を書きます',
     'この入力は検査の内部の上限 diners（64）に達したため、結果は完全ではありません',
+    '推定のデータの heatUp の範囲 4..2 min は大きい方から書かれているため、推定では使いません',
+    'nominalCutSize の鍵 dice は、1 度だけ書いた切り方ではありません。推定は 8 mm を使います',
   ],
   en: [
     'The range 300..100 g runs from high to low; write the smaller end first',
@@ -36,6 +40,8 @@ const expected = {
     'The arguments <wheat> of Allergen are not read here; give the arguments of a trait in parentheses, as Allergen(…)',
     'The check in MyOptions names no diagnostic (none); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std',
     'This input reaches the limit diners of 64 inside the checker, so the result is not complete',
+    'The range 4..2 min of heatUp in the estimates runs from high to low, so the estimates do not use it',
+    'The key dice of nominalCutSize is not a cut style written once; the estimates use 8 mm',
   ],
 };
 
