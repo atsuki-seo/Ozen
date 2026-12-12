@@ -241,10 +241,10 @@ kind=new
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 17 checks, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 17 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 17 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
-expect api-estimates-layer-codes 1 "api-estimates-layer: 17 checks, 1 failed" api-estimates-layer FAKE_CODES=MAC001
+expect api-estimates-layer-pass 0 "api-estimates-layer: 23 checks, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 23 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 23 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-codes 1 "api-estimates-layer: 23 checks, 1 failed" api-estimates-layer FAKE_CODES=MAC001
 expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new
