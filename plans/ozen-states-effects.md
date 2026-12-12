@@ -1143,6 +1143,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `ef835ea7` (the start); ci.yml run 49024870414 and agents.yml run 49024870236 succeeded.
+- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SX-SAME` `compare: 1967 contexts, 57494 runs, 0 differ, 0 allowed, 0 stale`; `G-SX-TIME` `time: ok`; push `596b7ba6`; ci.yml run 49032795870 and agents.yml run 49032795865 succeeded.
 - Changed output: * | check.emit-definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
 - Changed output: * | check.emit-all | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
 - Changed output: * | check.mask-bindings | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34)
