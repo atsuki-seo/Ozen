@@ -4511,9 +4511,14 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   s->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur);
   if (s->until_pending) {
     ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->unstated = s->time_unstated;
-  } else if (s->time_unstated) {
-    ozni_str arg = S(s, act->text);
-    diag_node(s, OZNI_D_SCH_durationUnknown, file, call, &arg, 1);
+  } else if (s->time_unstated && s->quiet == 0) {
+    unstated_time held = {file, call, act->text, s->trail};
+    if (s->unstated_times == nullptr) {
+      s->unstated_times = ozni_table_new(s->c->arena, sizeof(unstated_time));
+    }
+    if (s->unstated_times == nullptr || !ozni_table_push(s->unstated_times, &held, nullptr)) {
+      s->c->oom = true;
+    }
   }
   ozni_index irn = ir_record_call(s, act, afile, anode, params, pnames, np, out, nullptr, 0);
   if (s->until_request != 0) {
@@ -5463,6 +5468,12 @@ static bool reported_in(const sema *s, const ozni_node *n) {
     const ozni_diag *d = ozni_table_get(s->c->diags, k);
     if (d->span.file == s->file && d->span.start >= n->span.start && d->span.end <= n->span.end &&
         d->id != OZNI_D_SCH_kitchenDependent && d->id != OZNI_D_TYP_servingsUnknown) {
+      return true;
+    }
+  }
+  for (ozni_index k = 0; s->unstated_times != nullptr && k < ozni_table_count(s->unstated_times); k++) {
+    const unstated_time *held = ozni_table_get(s->unstated_times, k);
+    if (held->file == s->file && held->at->span.start >= n->span.start && held->at->span.end <= n->span.end) {
       return true;
     }
   }

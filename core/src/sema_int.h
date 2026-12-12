@@ -140,6 +140,13 @@ typedef struct use_limit {
   ozni_index holder;
 } use_limit;
 
+typedef struct unstated_time {
+  ozni_index file;
+  const ozni_node *at;
+  ozni_index action;
+  ozni_index trail;
+} unstated_time;
+
 typedef struct tracked {
   food *f;
   ozni_span span;
@@ -271,6 +278,7 @@ typedef struct sema {
   uint32_t est_done;
   uint32_t time_done;
   ozni_table *est_requests;
+  ozni_table *unstated_times;
   ozni_table *estimated_steps;
   ozni_table *time_slots;
   ozni_index until_axis;
