@@ -1206,13 +1206,14 @@ static bool schedule_unknown(sema *s, sched_out *o) {
   ozni_index nnear = ozni_table_count(s->c->diags) - from;
   for (ozni_index k = 0; k < nnear; k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, from + k);
-    bool both = false, settled = !ozni_diag_reads_time(d->id);
-    for (ozni_index j = 0; j < nfar && !both; j++) {
-      both = same_place(d, &seen[j]);
-      settled = settled || (both && same_args(s, d, &seen[j]));
+    bool both = false, agree = false;
+    for (ozni_index j = 0; j < nfar && !agree; j++) {
+      bool here = same_place(d, &seen[j]);
+      both = both || here;
+      agree = here && same_args(s, d, &seen[j]);
     }
     d->possible = !both;
-    d->hidden = d->hidden || !settled;
+    d->hidden = d->hidden || (both && !agree && ozni_diag_reads_time(d->id));
   }
   for (ozni_index j = 0; j < nfar; j++) {
     bool both = false;
