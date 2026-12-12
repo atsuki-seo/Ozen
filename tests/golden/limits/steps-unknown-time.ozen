@@ -1,0 +1,32 @@
+// args: check --entry dinner --kitchen home --options today --estimates off --max-steps 100
+recipe stew {
+  ingredients { pork: 200 g }
+  let meat = cut(pork, dice, size: 20 mm)
+  let soft = simmer([meat], 30 min)
+}
+recipe sweet {
+  ingredients { onion: 1 pcs }
+  let sliced = onion |> peel |> cut(slice, size: 3 mm)
+  let soft = simmer([sliced], until: doneness >= done)
+}
+menu dinner {
+  let hot = make stew
+  let side = make sweet
+  serve main {
+    plate perPerson on DeepPlate { hot }
+    plate perPerson on SmallBowl { side }
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+    sink: Sink
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+    pan: Pot
+  }
+}
+options today { cooks: 1 }

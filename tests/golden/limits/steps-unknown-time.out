@@ -1,0 +1,4 @@
+warning SCH012 durationUnknown steps-unknown-time.ozen:10:14-10:55 args=["simmer"]: duration unknown
+error MAC001 fuelExhausted steps-unknown-time.ozen:12:6-12:12 args=["100"]: fuel exhausted
+result error errors=1 warnings=1 infos=0
+exit 1

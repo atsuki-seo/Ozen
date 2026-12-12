@@ -89,20 +89,25 @@ diag_repo() {
   printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(EST001, EST, hot, WARNING)\nOZNI_DIAG(SYN002, SYN, oldName, ERROR)\n' > "$r/core/src/diag_codes.def"
   printf 'SYN001 badEscape\nEST001 hot\n' > "$r/core/tests/diag-names.txt"
   printf '# retired\nSYN002\n' > "$r/core/tests/diag-retired.txt"
+  printf '/* times */\nOZNI_DIAG_TIME(EST001)\n' > "$r/core/src/diag_times.def"
   echo 'int x;' > "$r/cli/src/a.c"
   fake "$r" scripts/check-diag-registry.sh 'echo "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused"'
   commit "$r"
 }
 r=$(new_repo); diag_repo "$r"
-expect diag-registry-clean "$r" 0 "diag-registry: 3 checks, 0 failed" diag-registry
+expect diag-registry-clean "$r" 0 "diag-registry: 4 checks, 0 failed" diag-registry
 sed -i 's/hot, WARNING/hot, ERROR/' "$r/core/src/diag_codes.def"
-expect diag-registry-est-error "$r" 1 "diag-registry: 3 checks, 1 failed" diag-registry
+expect diag-registry-est-error "$r" 1 "diag-registry: 4 checks, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'SYN003 x' >> "$r/core/tests/diag-names.txt"
-expect diag-registry-names-differ "$r" 1 "diag-registry: 3 checks, 1 failed" diag-registry
+expect diag-registry-names-differ "$r" 1 "diag-registry: 4 checks, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'int e = OZNI_D_SYN_oldName;' > "$r/cli/src/a.c"; commit "$r"
-expect diag-registry-retired-named "$r" 1 "diag-registry: 3 checks, 1 failed" diag-registry
+expect diag-registry-retired-named "$r" 1 "diag-registry: 4 checks, 1 failed" diag-registry
+r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SCH999)' >> "$r/core/src/diag_times.def"; commit "$r"
+expect time-code-unregistered "$r" 1 "diag-registry: 4 checks, 1 failed" diag-registry
+r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SYN002)' >> "$r/core/src/diag_times.def"; commit "$r"
+expect time-code-retired "$r" 1 "diag-registry: 4 checks, 1 failed" diag-registry
 r=$(new_repo)
-expect diag-registry-empty-input "$r" 1 "diag-registry: 3 checks, 3 failed" diag-registry
+expect diag-registry-empty-input "$r" 1 "diag-registry: 4 checks, 4 failed" diag-registry
 
 # estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'ingredient Rice : Grain {}' > "$r/stdlib/a.ozen"; commit "$r"

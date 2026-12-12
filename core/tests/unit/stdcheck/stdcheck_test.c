@@ -83,6 +83,8 @@ static const char prelude[] = "dimension Time\n"
                               "  check heavy: weight <= 5 g else warn\n"
                               "  check ZZZ123 light: weight >= 1 g else warn\n"
                               "  check TYP012 inRange: weight >= 1 g else warn\n"
+                              "  check TYP012 exact: weight == 5 g else warn\n"
+                              "  check TYP012 typo: weight >= 1 g else nosuch\n"
                               "}\n";
 
 static const char expected[] =
@@ -113,8 +115,10 @@ static const char expected[] =
     "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
     "error TYP036 checkCode std/prelude.ozen:71:3-71:39 args=[\"Tray\", \"none\"]: check code\n"
     "error TYP036 checkCode std/prelude.ozen:72:3-72:46 args=[\"Tray\", \"ZZZ123\"]: check code\n"
+    "error TYP037 checkForm std/prelude.ozen:74:3-74:46 args=[\"exact\", \"==\"]: check form\n"
+    "error TYP037 checkForm std/prelude.ozen:75:3-75:47 args=[\"typo\", \"nosuch\"]: check form\n"
     "estimates version= sources=\n"
-    "result error errors=20 warnings=3 infos=0\n";
+    "result error errors=22 warnings=3 infos=0\n";
 
 // A linker takes an embedded table out of the static library only to resolve a name that is still missing, so
 // defining the names of both tables here makes the core read this std and no estimates package.

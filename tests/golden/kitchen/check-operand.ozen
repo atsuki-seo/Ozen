@@ -1,0 +1,13 @@
+// args: check --kitchen home --options today
+// args: check --options today
+type MyOptions : Options {
+  check TYP901 heavy: cooks <= 2 kg else warn
+  check TYP902 noEntry: cooks <= kitchen.nosuch.capacity else warn
+  check TYP903 noField: cooks <= kitchen.floor.nosuchfield else warn
+}
+kitchen home {
+  places { stove: IHStove }
+}
+kitchen today : MyOptions {
+  cooks: 3
+}

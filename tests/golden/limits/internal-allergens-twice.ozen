@@ -1,0 +1,15 @@
+// args: check
+ingredient Odd : Grain, Allergen(k1), Allergen(k2), Allergen(k3), Allergen(k4), Allergen(k5), Allergen(k6), Allergen(k7), Allergen(k8), Allergen(k9), Allergen(k10), Allergen(k11), Allergen(k12), Allergen(k13), Allergen(k14), Allergen(k15), Allergen(k16), Allergen(k17) {
+  axes: doneness
+}
+ingredient Odder : Grain, Allergen(k1), Allergen(k2), Allergen(k3), Allergen(k4), Allergen(k5), Allergen(k6), Allergen(k7), Allergen(k8), Allergen(k9), Allergen(k10), Allergen(k11), Allergen(k12), Allergen(k13), Allergen(k14), Allergen(k15), Allergen(k16), Allergen(k17) {
+  axes: doneness
+}
+recipe dish(servings: 1) {
+  ingredients {
+    odd: Odd 100 g
+    odder: Odder 100 g
+  }
+  let done = odd |> boil(3 min)
+  let also = odder |> boil(3 min)
+}

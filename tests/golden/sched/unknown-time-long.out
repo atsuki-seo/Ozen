@@ -1,0 +1,14 @@
+info ASM007 provisionalValue unknown-time-long.ozen:9:13-9:26 args=["peel"]: provisional value
+warning SCH012 durationUnknown unknown-time-long.ozen:10:14-10:58 args=["simmer"]: duration unknown
+info ASM007 provisionalValue unknown-time-long.ozen:14:16-14:48 args=["cut"]: provisional value
+info ASM007 provisionalValue unknown-time-long.ozen:21:5-21:41 args=["plate"]: provisional value
+info SCH008 longWait unknown-time-long.ozen:21:36-21:39 args=["hot", "10799580 s"]: long wait
+result ok errors=0 warnings=1 infos=4
+exit 0
+info ASM007 provisionalValue unknown-time-long.ozen:9:13-9:26 args=["peel"]: provisional value
+warning SCH012 durationUnknown unknown-time-long.ozen:10:14-10:58 args=["simmer"]: duration unknown
+info ASM007 provisionalValue unknown-time-long.ozen:14:16-14:48 args=["cut"]: provisional value
+info ASM007 provisionalValue unknown-time-long.ozen:21:5-21:41 args=["plate"]: provisional value
+info SCH008 longWait unknown-time-long.ozen:21:36-21:39 args=["hot", "10799580 s"]: long wait
+result ok errors=0 warnings=1 infos=4
+exit 0

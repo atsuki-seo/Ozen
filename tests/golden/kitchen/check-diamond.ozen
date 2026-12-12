@@ -1,0 +1,10 @@
+// args: check --options today
+type Base : Options {
+  check TYP901 bigCrew: cooks <= 2 else warn
+}
+type Left : Base {}
+type Right : Base {}
+type Both : Left, Right {}
+kitchen today : Both {
+  cooks: 3
+}

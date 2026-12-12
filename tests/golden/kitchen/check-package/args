@@ -1,3 +1,5 @@
 check --format json --options today
 check --options today --allow TYP
 check --options today --deny TYP
+check --options today --warn TYP
+check --format sarif --options today

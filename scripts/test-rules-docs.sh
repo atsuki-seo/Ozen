@@ -110,7 +110,7 @@ reference_repo() {
   mkdir -p "$d/reference" "$d/core/src"
   fake_ozen "$d"
   printf '## `a`\n' > "$d/reference/std.md"
-  printf 'OZNI_DIAG(A)\nOZNI_DIAG(B)\n' > "$d/core/src/diag_codes.def"
+  printf 'OZNI_DIAG(SYN001, SYN, x, ERROR)\nOZNI_DIAG(SYN002, SYN, y, ERROR)\n' > "$d/core/src/diag_codes.def"
   printf '## SYN001 x\n## SYN002 y\n' > "$d/reference/diagnostics.md"
   mkdir -p "$d/core/tests"
   : > "$d/core/tests/diag-retired.txt"
@@ -126,7 +126,7 @@ names_repo() {
   printf '        "       ozen debug ast FILE\\n"\n        "       ozen debug steps|ir [FILE]\\n"\n' > "$d/cli/src/main.c"
   printf 'OZNI_BUILTIN(ceil, 1, QTY, NONE)\n' > "$d/core/src/builtins.def"
   printf 'OZNI_ANNOTATION("allow", PLAIN, OZNI_ARGS(), ON_ANY)\n' > "$d/core/src/annotations.def"
-  printf '`ast FILE` `steps [FILE]` `ir [FILE]` `ceil(q)` `@allow(NAME)` `check CODE name: CONDITION else warn`\n' > "$d/reference/language.md"
+  printf '| `ast FILE` |\n| `steps [FILE]` |\n| `ir [FILE]` |\n`ceil(q)` `@allow(NAME)` `check CODE name: CONDITION else warn`\n' > "$d/reference/language.md"
   printf '%s\n' "$d"
 }
 
@@ -138,7 +138,9 @@ d=$(names_repo); printf 'OZNI_ANNOTATION("warn", PLAIN, OZNI_ARGS(), ON_ANY)\n' 
 expect reference-missing-annotation "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
 d=$(names_repo); printf '        "       ozen debug fields\\n"\n' >> "$d/cli/src/main.c"
 expect reference-missing-debug-mode "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
-d=$(names_repo); printf '`ast FILE` `steps [FILE]` `ir [FILE]` `ceil(q)` `@allow(NAME)`\n' > "$d/reference/language.md"
+d=$(names_repo); printf '`ast` and `steps` and `ir` in the text\n| `ceil(q)` | `@allow(NAME)` | `check CODE name: CONDITION else warn` |\n' > "$d/reference/language.md"
+expect reference-mode-word-only "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+d=$(names_repo); printf '| `ast FILE` |\n| `steps [FILE]` |\n| `ir [FILE]` |\n`ceil(q)` `@allow(NAME)`\n' > "$d/reference/language.md"
 expect reference-missing-check-form "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
 d=$(new_repo)
 expect reference-names-empty-input "$d" 1 "reference-names: 4 checks, 4 failed" reference-names
@@ -149,8 +151,12 @@ d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
 expect reference-std-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); printf '## SYN003 z\n' >> "$d/reference/diagnostics.md"
 expect reference-diagnostic-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
-d=$(reference_repo); printf 'B\n' > "$d/core/tests/diag-retired.txt"
+d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"
 expect retired-heading "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+d=$(reference_repo); printf '# note\nSYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN001 x\n' > "$d/reference/diagnostics.md"
+expect retired-comment "$d" 0 "reference: 6 checks, 0 failed" reference ./ozen
+d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN002 y\n' > "$d/reference/diagnostics.md"
+expect heading-swapped "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
 expect reference-guide-size "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
 d=$(reference_repo); printf '`f1`\n' > "$d/reference/language.md"

@@ -84,6 +84,12 @@ python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag.def" --p
 check retired-live "! grep -q '^## SYN001' $work/r/diagnostics.md && grep -qx '## Retired codes' $work/r/diagnostics.md &&
   grep -qx -- '- SYN001 \`invalidUtf8\`' $work/r/diagnostics.md && ! grep -q '| SYN001 |' $work/r/ai-guide.md &&
   grep -q '^## SAF009' $work/r/diagnostics.md"
+set +e
+out=$(python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --retired "$work/retired.txt" --out "$work/a" --check 2>&1)
+status=$?
+set -e
+check retired-check "[ $status -eq 1 ] && grep -q 'differs: .*diagnostics.md' <<< \"\$out\""
 
 python3 -c 'import sys; print("# L\n\n<!-- ai-guide:begin -->\n" + "word " * 14000 + "\n<!-- ai-guide:end -->")' > "$work/big.md"
 set +e

@@ -6,3 +6,9 @@ error book:TYP901 bigCrew crew.ozen:5:9-5:14: big crew
 error book:TYP902 tinyCrew crew.ozen:5:9-5:14: tiny crew
 result error errors=2 warnings=0 infos=0
 exit 1
+warning book:TYP901 bigCrew crew.ozen:5:9-5:14: big crew
+warning book:TYP902 tinyCrew crew.ozen:5:9-5:14: tiny crew
+result ok errors=0 warnings=2 infos=0
+exit 0
+{"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"book:TYP901","name":"bigCrew","shortDescription":{"text":"big crew"},"defaultConfiguration":{"level":"warning"}},{"id":"book:TYP902","name":"tinyCrew","shortDescription":{"text":"tiny crew"},"defaultConfiguration":{"level":"warning"}}]}},"artifacts":[{"location":{"uri":"crew.ozen"}},{"location":{"uri":"package.ozen"}}],"results":[{"ruleId":"book:TYP901","ruleIndex":0,"level":"warning","message":{"text":"big crew","arguments":[]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"crew.ozen","index":0},"region":{"startLine":5,"startColumn":9,"endLine":5,"endColumn":14}}}]},{"ruleId":"book:TYP902","ruleIndex":1,"level":"warning","message":{"text":"tiny crew","arguments":[]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"crew.ozen","index":0},"region":{"startLine":5,"startColumn":9,"endLine":5,"endColumn":14}}}]}],"properties":{"estimates":{"on":true,"version":"0.1.0","sources":[]}}}]}
+exit 0
