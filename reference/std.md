@@ -80,7 +80,7 @@ Parameters:
 ## `chill`
 
 ```
-chill(x: Food, time: Time in 0 s<..) -> x
+chill(x: Food, time: Time in 0 s<..) -> x<temp: chilled>
 ```
 
 Recipe text: "Chill <x> for <time>"
@@ -122,7 +122,7 @@ Parameters:
 ## `cookRice`
 
 ```
-cookRice(x: Rice<hydration: soaked>) -> CookedRice
+cookRice(x: Rice<hydration: soaked>, until: until doneness) -> x<doneness: done>
 ```
 
 Recipe text: "Cook <x>"
@@ -130,6 +130,7 @@ Recipe text: "Cook <x>"
 Parameters:
 
 - `x`: `Rice<hydration: soaked>`
+- `until`: `until doneness`
 
 Requires:
 
@@ -226,7 +227,7 @@ Parameters:
 ## `dissolve`
 
 ```
-dissolve(x: Food<shell != intact>) -> x
+dissolve(x: Food<shell != intact>) -> x<form: dissolved>
 ```
 
 Recipe text: "Dissolve <x>"
@@ -245,18 +246,18 @@ Requires:
 ## `drain`
 
 ```
-drain(x: Food<surface has wet | hydration: soaked>) -> x
+drain(x: Food<surface has wet>) -> x<surface lacks wet>
 ```
 
 Recipe text: "Drain <x>"
 
 Parameters:
 
-- `x`: `Food<surface has wet | hydration: soaked>`
+- `x`: `Food<surface has wet>`
 
 Requires:
 
-- `x` is `surface has wet` or `hydration: soaked`
+- `x` is `surface has wet`
 
 - Uses `hands`, `Colander`
 - Takes `0.5..1 min`
@@ -324,18 +325,18 @@ Requires:
 ## `loosen`
 
 ```
-loosen(x: Food<Noodle>) -> x
+loosen(x: Food<Noodle, form: clumped>) -> x<form: whole>
 ```
 
 Recipe text: "Loosen <x>"
 
 Parameters:
 
-- `x`: `Food<Noodle>`
+- `x`: `Food<Noodle, form: clumped>`
 
 Requires:
 
-- `x` is `Noodle`
+- `x` is `Noodle, form: clumped`
 
 - Uses `hands`
 - Takes `0.5..1 min`
@@ -428,7 +429,7 @@ Parameters:
 ## `season`
 
 ```
-season(x: Food<shell != intact>, with: Food<Seasoning>) -> x
+season(x: Food<shell != intact>, with: Food<Seasoning>) -> x<surface has coated(with)>
 ```
 
 Recipe text: "Season <x> with <with>"
@@ -467,7 +468,7 @@ Parameters:
 ## `soak`
 
 ```
-soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<hydration: soaked(time)>
+soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<hydration: soaked(time), surface has wet>
 ```
 
 Recipe text: "Soak <x> for <time>"
@@ -536,7 +537,7 @@ Requires:
 ## `warm`
 
 ```
-warm(x: Food) -> x
+warm(x: Food) -> x<temp: warm>
 ```
 
 Recipe text: "Warm <x>"
@@ -573,7 +574,7 @@ Parameters:
 ## `whip`
 
 ```
-whip(x: Food<Liquid, shell != intact>) -> WhippedCream
+whip(x: Food<Liquid, shell != intact>) -> x<form: foam>
 ```
 
 Recipe text: "Whip <x>"

@@ -126,7 +126,6 @@ entries:
   - {kind: ingredient, id: Milk}
   - {kind: ingredient, id: Ice}
   - {kind: ingredient, id: Water}
-  - {kind: ingredient, id: CookedRice}
   - {kind: ingredient, id: Mixture}
   - {kind: part, owner: Pork, id: shoulder}
   - {kind: part, owner: Pork, id: shoulderLoin}

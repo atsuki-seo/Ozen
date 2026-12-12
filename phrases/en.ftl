@@ -129,7 +129,6 @@ ingredient-worcester-sauce = Worcestershire sauce
 ingredient-dressing = dressing
 ingredient-vanilla-ice = vanilla ice cream
 ingredient-cream = cream
-ingredient-whipped-cream = whipped cream
 ingredient-sugar = sugar
 ingredient-strawberry = strawberry
 ingredient-banana = banana
@@ -138,7 +137,6 @@ ingredient-chocolate-sauce = chocolate sauce
 ingredient-milk = milk
 ingredient-ice = ice
 ingredient-water = water
-ingredient-cooked-rice = cooked rice
 ingredient-mixture = mixture
 ingredient-assembly = layered dish
 
@@ -168,6 +166,8 @@ part-scales = scales
 ## Aliases
 alias-komagire = pork scraps
 alias-karubi = kalbi
+alias-whipped-cream = whipped cream
+alias-cooked-rice = cooked rice
 
 ## Vessels
 vessel-flat-plate = flat plate

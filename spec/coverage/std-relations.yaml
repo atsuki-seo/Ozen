@@ -4,7 +4,8 @@ relations:
   - kind: actionSignature
     action: cookRice
     requires: [{type: Rice, axes: {hydration: {in: [soaked]}}}]
-    output: CookedRice
+    output: x
     variants: [cooker, pot, microwave]
+  - {kind: actionEffect, action: cookRice, requiresIn: {hydration: [soaked]}, effects: {doneness: done}}
   - {kind: actionEffect, action: peel, requiresIn: {form: [whole], skin: [intact]}, effects: {skin: removed, shell: open}}
   - {kind: actionNoEffect, action: fry, axis: form}

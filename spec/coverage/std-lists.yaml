@@ -29,3 +29,5 @@ entries:
   - {kind: axisValue, owner: temp, id: warm}
   - {kind: axisValue, owner: temp, id: hot}
   - {kind: axisValue, owner: temp, id: boiling}
+  - {kind: alias, id: CookedRice}
+  - {kind: alias, id: WhippedCream}

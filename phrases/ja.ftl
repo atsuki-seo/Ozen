@@ -140,7 +140,6 @@ ingredient-worcester-sauce = ウスターソース
 ingredient-dressing = ドレッシング
 ingredient-vanilla-ice = バニラアイス
 ingredient-cream = 生クリーム
-ingredient-whipped-cream = ホイップクリーム
 ingredient-sugar = 砂糖
 ingredient-strawberry = いちご
 ingredient-banana = バナナ
@@ -149,7 +148,6 @@ ingredient-chocolate-sauce = チョコレートソース
 ingredient-milk = 牛乳
 ingredient-ice = 氷
 ingredient-water = 水
-ingredient-cooked-rice = ごはん
 ingredient-mixture = 混ぜたもの
 ingredient-assembly = 重ねたもの
 
@@ -179,6 +177,8 @@ part-scales = うろこ
 ## 別名
 alias-komagire = 豚こま
 alias-karubi = カルビ
+alias-whipped-cream = ホイップクリーム
+alias-cooked-rice = ごはん
 
 ## 器
 vessel-flat-plate = 平皿

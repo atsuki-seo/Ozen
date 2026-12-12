@@ -231,7 +231,7 @@ recipe gohan -> CookedRice {
 <!-- run: ozen check gohan.ozen -->
 ```text
 info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["1800 s"]: critical path
-error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<hydration: soaked(1800 s)>"]: output mismatch
+error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -636,7 +636,7 @@ ir potatoes
   %1 = in potato : Potato 2 pcs
   %2 = op wash %1 : Potato -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
   %3 = choose steam %2 time=600 s : Potato<surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
-  %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs [Chilling; 900 s; unattended]
+  %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet, temp: chilled> 2 pcs [Chilling; 900 s; unattended]
 info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
 info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=2
