@@ -220,7 +220,7 @@ def api_estimates_layer(r):
         steps = [["python3", "-B", "scripts/check-estimates-layer.py", "--make-variants", w + "/v"],
                  ["scripts/build-plain.sh", "HEAD", w + "/new"]]
         steps += [["scripts/build-plain.sh", "--estimates", "%s/v/%s" % (w, v), "HEAD", "%s/%s" % (w, v)]
-                  for v in ("empty", "scaled", "broken")]
+                  for v in ("empty", "scaled", "broken", "no-nominal", "typo-key")]
         for s in steps:
             out, status = run(s)
             if status != 0:
@@ -238,13 +238,13 @@ def api_estimates_layer(r):
         out, _ = counted(r, "goldens", script + ["--ozen", OZ, "tests/golden"], layer, r"^tests/", want=n)
         r.eq("schedule codes", "MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011",
              next((l[len("schedule codes: "):] for l in out.split("\n") if l.startswith("schedule codes: ")), ""))
-        for v in ("empty", "scaled"):
+        for v in ("empty", "scaled", "no-nominal", "typo-key"):
             counted(r, "goldens, variant " + v, script + ["--ozen", w + "/new/ozen", "--variant", "%s=%s/%s/ozen" % (v, w, v),
                                                           "tests/golden"], layer, r"^tests/", want=n)
         r.last("goldens, blanked inputs", script + ["--ozen", w + "/new/ozen", "--blank-input", "tests/golden"], blank, r"^tests/")
         _, got = counted(r, "samples", script + ["--ozen", OZ, "samples"], layer, r"^samples/")
         r.want("sample runs >= samples", got is not None and got >= len(glob.glob("samples/**/expect.yaml", recursive=True)), got)
-        for v in ("empty", "scaled"):
+        for v in ("empty", "scaled", "no-nominal", "typo-key"):
             r.last("samples, variant " + v, script + ["--ozen", w + "/new/ozen", "--variant", "%s=%s/%s/ozen" % (v, w, v),
                                                       "samples"], layer, r"^samples/")
         r.last("samples, blanked inputs", script + ["--ozen", w + "/new/ozen", "--blank-input", "samples"], layer.replace("$", ", [0-9]+ skipped$"), r"^samples/")
