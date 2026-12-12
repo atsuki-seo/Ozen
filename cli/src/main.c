@@ -1723,6 +1723,12 @@ static int init(int n, char **args) {
 
 int main(int argc, char **argv) {
   if (argc >= 2 && strcmp(argv[1], "init") == 0) {
+    for (int i = 2; i < argc; i++) {
+      if (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0) {
+        put_usage(stdout);
+        return 0;
+      }
+    }
     return init(argc - 2, argv + 2);
   }
   heap h = {0, 0};
