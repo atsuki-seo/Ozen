@@ -57,6 +57,14 @@ bool ozni_diag_reads_time(ozni_diag_id id) {
   return false;
 }
 
+uint32_t ozni_diag_code_start(const char *code, uint32_t len) {
+  uint32_t at = 0;
+  for (uint32_t k = 0; k < len; k++) {
+    at = code[k] == ':' ? k + 1 : at;
+  }
+  return at;
+}
+
 bool ozni_diag_lookup(const char *code, size_t len, ozni_diag_id *out) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     if (ozni_strncmp(registry[id].code, code, len) == 0 && registry[id].code[len] == '\0') {

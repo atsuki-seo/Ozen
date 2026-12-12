@@ -367,6 +367,7 @@ diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a chec
 diag-internal-limit = This input reaches the limit { $arg1 } of { $arg2 } inside the checker, so the result is not complete
 diag-reversed-data = The range { $arg2 } of { $arg1 } in the estimates runs from high to low, so the estimates do not use it
 diag-cut-size-key = The key { $arg1 } of nominalCutSize is not a cut style written once; the estimates use { $arg2 }
+diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 
 ## Text parts

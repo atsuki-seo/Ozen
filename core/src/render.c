@@ -293,7 +293,8 @@ bool ozni_render_result_head(ozni_ctx *c, ozni_buf *b, bool *has_errors) {
       ozni_buf_put(b, code, 3);
     } else {
       ozni_str ct = ozni_intern_get(c->names, d->code_text - 1);
-      ozni_buf_put(b, ct.p, ct.len < 3 ? ct.len : 3);
+      uint32_t at = ozni_diag_code_start(ct.p, ct.len);
+      ozni_buf_put(b, ct.p + at, ct.len - at < 3 ? ct.len - at : 3);
     }
     ozni_buf_puts(b, "\",\"severity\":\"");
     ozni_buf_puts(b, severity_word(d->severity));

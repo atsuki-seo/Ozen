@@ -378,6 +378,7 @@ diag-check-code = { $arg1 } の check は診断を指していません（{ $arg
 diag-internal-limit = この入力は検査の内部の上限 { $arg1 }（{ $arg2 }）に達したため、結果は完全ではありません
 diag-reversed-data = 推定のデータの { $arg1 } の範囲 { $arg2 } は大きい方から書かれているため、推定では使いません
 diag-cut-size-key = nominalCutSize の鍵 { $arg1 } は、1 度だけ書いた切り方ではありません。推定は { $arg2 } を使います
+diag-check-form = check { $arg1 } には { $arg2 } は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
 
 ## 文章の部品

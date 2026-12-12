@@ -109,6 +109,8 @@ static bool known(const levels *l, ozni_str sel) {
 
 static bool matches_within(const levels *l, ozni_str sel, const ozni_diag *d, uint32_t depth) {
   ozni_str code = diag_code(l, d);
+  uint32_t at = ozni_diag_code_start(code.p, code.len);
+  code = (ozni_str){code.p + at, code.len - at};
   if (str_equal(sel, diag_name(l, d)) ||
       (is_category(sel) && code.len >= 3 && ozni_strncmp(code.p, sel.p, 3) == 0)) {
     return true;

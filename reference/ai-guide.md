@@ -262,6 +262,7 @@ recipe salad(servings: 2) {
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
 | EST012 | `cutSizeKey` | The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2> |
+| TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error |
 
 ## Work loop
 

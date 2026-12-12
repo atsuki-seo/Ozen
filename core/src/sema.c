@@ -3393,6 +3393,8 @@ static bool refers_kitchen(const sema *s, ozni_index file, ozni_index node) {
   return false;
 }
 
+static ozni_str check_form(sema *s, ozni_index file, const ozni_node *cn);
+
 static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
@@ -3408,8 +3410,8 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
   for (ozni_index c = nd(s, tfile, tnode)->first; c != 0; c = nd(s, tfile, c)->next) {
     const ozni_node *cn = nd(s, tfile, c);
     const ozni_node *expr = cn->kind == OZNI_N_Check && cn->first != 0 ? nd(s, tfile, cn->first) : nullptr;
-    if (expr == nullptr || expr->kind != OZNI_N_Binary || (refers_kitchen(s, tfile, cn->first) && s->knode == 0) ||
-        !tick(s, tfile, expr)) {
+    if (expr == nullptr || check_form(s, tfile, cn).p != nullptr ||
+        (refers_kitchen(s, tfile, cn->first) && s->knode == 0) || !tick(s, tfile, expr)) {
       continue;
     }
     ozni_qty l, r;
@@ -9722,6 +9724,22 @@ void ozni_sema_load_rules(sema *s) {
   }
 }
 
+static ozni_str check_form(sema *s, ozni_index file, const ozni_node *cn) {
+  const ozni_node *expr = cn->first != 0 ? nd(s, file, cn->first) : nullptr;
+  if (expr == nullptr) {
+    return (ozni_str){"", 0};
+  }
+  ozni_str op = expr->kind == OZNI_N_Binary ? S(s, expr->text) : src_text(s, file, expr);
+  if (!str_is(op, "<") && !str_is(op, "<=") && !str_is(op, ">") && !str_is(op, ">=")) {
+    return op;
+  }
+  ozni_str sev = S(s, cn->text3);
+  if (cn->text3 != 0 && !str_is(sev, "warn") && !str_is(sev, "info") && !str_is(sev, "error")) {
+    return sev;
+  }
+  return (ozni_str){nullptr, 0};
+}
+
 static void check_codes(sema *s, bool std) {
   ozni_table *seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
   if (seen == nullptr) {
@@ -9747,6 +9765,11 @@ static void check_codes(sema *s, bool std) {
           ozni_str args[2] = {S(s, nd(s, m->file, d)->text), cn->text2 != 0 ? S(s, cn->text2) : (ozni_str){"none", 4}};
           diag_node(s, OZNI_D_TYP_checkCode, m->file, cn, args, 2);
           continue;
+        }
+        ozni_str form = check_form(s, m->file, cn);
+        if (form.p != nullptr) {
+          ozni_str args[2] = {S(s, cn->text), form};
+          diag_node(s, OZNI_D_TYP_checkForm, m->file, cn, args, 2);
         }
         if (std) {
           continue;
@@ -10077,9 +10100,9 @@ static int trail_order(const ozni_ctx *c, ozni_index a, ozni_index b) {
 
 static int said_order(const ozni_ctx *c, ozni_index a, ozni_index b) {
   const ozni_diag *x = ozni_table_get(c->diags, a), *y = ozni_table_get(c->diags, b);
-  const uint64_t xs[5] = {x->id, x->span.file, x->span.start, x->span.end, x->nargs};
-  const uint64_t ys[5] = {y->id, y->span.file, y->span.start, y->span.end, y->nargs};
-  for (uint32_t k = 0; k < 5; k++) {
+  const uint64_t xs[7] = {x->id, x->span.file, x->span.start, x->span.end, x->nargs, x->code_text, x->name_text};
+  const uint64_t ys[7] = {y->id, y->span.file, y->span.start, y->span.end, y->nargs, y->code_text, y->name_text};
+  for (uint32_t k = 0; k < 7; k++) {
     if (xs[k] != ys[k]) {
       return xs[k] < ys[k] ? -1 : 1;
     }

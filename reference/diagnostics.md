@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 155 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 156 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -934,3 +934,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2>
+
+## TYP037 `checkForm`
+
+- Category: TYP
+- Severity: error
+- Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error
