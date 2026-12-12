@@ -352,8 +352,9 @@ puts each rule at a gate, and lists every output it changes.
 - **S34** Each row of `core/src/limits.def` reports `MAC005` (error) naming the row, with the input one above the
   limit, and none at the limit.
 - **S35** The 65th ingredient of a combination gives no `LIN005`.
-- **S36** Outside `ozni_sema_unknown`, no code of `core/src` but the analysis makes a written quantity, time or size
-  unknown, except the lines of `scripts/unknown-exceptions.txt`, each with its reason (`G-CORE-UNKNOWNS`).
+- **S36** Outside `ozni_sema_unknown`, no code of `core/src` but the analysis marks a quantity unknown (`.known =
+  false`, or a stored or returned quantity reset to `(ozni_qty){0}`), except the lines of
+  `scripts/unknown-exceptions.txt`, each with its reason (`G-CORE-UNKNOWNS`).
 - **S37** `ozni_sema_unknown` reports a diagnostic on every call.
 - **S38** `scripts/check-unknowns.py` reports a zero-initialised quantity returned as a value, and an exception line
   that matches nothing.
@@ -528,7 +529,7 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | `scripts/test-rules-core.sh` cases `unread-not-listed`, `unread-listed-read` | S54, S55 | P1-5 |
 | `scripts/test-check-emit-same.sh` cases `same`, `emit-differs`, `format-differs`, `build-differs`, `emit-kind-unlisted`, `empty` | S2, S4 | P2-1 |
 | unit test `api-emit-same` (`core/tests`) | S3 | P2-3 |
-| `scripts/test-check-unknowns.sh` cases `clean`, `known-false`, `zero-init`, `excused`, `stale`, `empty` | S36–S38 | P3-6 |
+| `scripts/test-check-unknowns.sh` cases `clean`, `known-false`, `zero-init`, `excused`, `stale`, `malformed`, `empty-input` | S36–S38 | P3-6 |
 | `scripts/test-check-limit-pairs.sh` cases `core-limit`, `core-limit-unlisted`, `core-limit-no-golden` | S56 | P3-5 |
 | `scripts/test-check-estimates-layer.sh` cases `time-codes-ignored`, `time-codes-listed` (P2-3), `no-nominal`, `typo-key`, `schedule-lost-off`, `partial-differs`, `partial-time-code` | S47, S61, S62 | P2-3, P4-4, P5-2 |
 | `tools/refgen` self-test case `retired-live`; `scripts/test-rules-docs.sh` cases `retired-heading`, `reference-missing-builtin` | S64–S66 | P6-1, P6-2 |

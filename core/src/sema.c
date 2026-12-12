@@ -424,6 +424,12 @@ static bool unit_path(sema *s, ozni_index mod, ozni_str path, ozni_ival *f, ozni
   return true;
 }
 
+static void ozni_sema_unknown(sema *s, ozni_qty *q, ozni_diag_id id, ozni_index file, const ozni_node *at,
+                              const ozni_str *args, uint16_t nargs) {
+  *q = (ozni_qty){0};
+  diag_node(s, id, file, at, args, nargs);
+}
+
 static bool qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, ozni_qty *out, bool report) {
   const ozni_node *n = nd(s, file, node);
   *out = (ozni_qty){0};
@@ -440,24 +446,24 @@ static bool qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, oz
     if (!ival_parse(amount.p, amount.len, &a)) {
       if (report) {
         ozni_str arg = src_text(s, file, n);
-        diag_node(s, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
+        ozni_sema_unknown(s, out, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
       }
       return false;
     }
     if (ozni_rat_cmp(a.lo, a.hi) > 0) {
       if (report) {
         ozni_str arg = src_text(s, file, n);
-        diag_node(s, OZNI_D_TYP_reversedRange, file, n, &arg, 1);
+        ozni_sema_unknown(s, out, OZNI_D_TYP_reversedRange, file, n, &arg, 1);
       }
       return false;
     }
     s->deprecated_unit = 0;
     if (!unit_path(s, mod, unit, &f, &d, &bad)) {
       if (report && bad.len > 0) {
-        diag_node(s, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
+        ozni_sema_unknown(s, out, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
       } else if (report) {
         ozni_str arg = src_text(s, file, n);
-        diag_node(s, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
+        ozni_sema_unknown(s, out, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
       }
       return false;
     }
