@@ -1,0 +1,3 @@
+info SCH009 criticalPath range-equal.ozen:2:8-2:12 args=["600 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

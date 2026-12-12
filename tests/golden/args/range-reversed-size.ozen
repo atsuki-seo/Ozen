@@ -1,0 +1,10 @@
+// args: check
+recipe salad {
+  ingredients {
+    cucumber: 1 pcs
+    carrot: 1 pcs
+  }
+  let diced = cut(cucumber, dice, size: 5 mm..3 mm)
+  let carrotDice = cut(carrot |> peel, dice, size: 3 mm..5 mm)
+  let mixed = mix(diced + carrotDice)
+}

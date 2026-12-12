@@ -1,0 +1,7 @@
+// args: check
+recipe tamagoyaki {
+  ingredients {
+    egg: Egg 1 pcs
+  }
+  let fried = fry(egg |> crack, 5 min..3 min)
+}

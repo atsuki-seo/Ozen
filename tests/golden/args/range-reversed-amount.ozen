@@ -1,0 +1,9 @@
+// args: check
+recipe soup {
+  ingredients {
+    onion: 300..100 g
+    carrot: 100..300 g
+  }
+  let onionSoup = simmer(onion, 10 min)
+  let carrotSoup = simmer(carrot, 10 min)
+}
