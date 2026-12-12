@@ -1,0 +1,17 @@
+action garnish(x: Food<shape: cut(julienne, 2 mm)>) -> x { takes 0 s }
+action anyJulienne(x: Food<shape: cut(julienne)>) -> x { takes 0 s }
+action soakedHalfHour(x: Rice<prep has soaked(30 min)>) -> x { takes 0 s }
+recipe garnishes {
+  ingredients {
+    fine: Carrot 1 pcs
+    coarse: Carrot 1 pcs
+    thick: Carrot 1 pcs
+    rice: 100 g
+    quick: Rice 100 g
+  }
+  let shreds = fine |> cut(julienne, 2 mm) |> garnish
+  let cubes = coarse |> cut(dice, 30 mm) |> garnish
+  let sticks = thick |> cut(julienne, 5 mm) |> garnish |> anyJulienne
+  let soaked = rice |> soak(30 min) |> soakedHalfHour
+  let rinsed = quick |> soak(3 s) |> soakedHalfHour
+}

@@ -1,0 +1,11 @@
+error NAM001 undefined value-arg-name.ozen:1:43-1:49 args=["nosuch"]: undefined
+error NAM001 undefined value-arg-name.ozen:2:42-2:48 args=["length"]: undefined
+error NAM001 undefined value-arg-name.ozen:3:48-3:53 args=["depth"]: undefined
+error NAM001 undefined value-arg-name.ozen:5:63-5:72 args=["thickness"]: undefined
+error NAM001 undefined value-arg-name.ozen:6:39-6:43 args=["flat"]: undefined
+info SCH009 criticalPath value-arg-name.ozen:7:8-7:14 args=["180 s"]: critical path
+error NAM001 undefined value-arg-name.ozen:7:36-7:44 args=["nonsense"]: undefined
+info SCH009 criticalPath value-arg-name.ozen:11:8-11:13 args=["180 s"]: critical path
+error NAM001 undefined value-arg-name.ozen:11:35-11:39 args=["kind"]: undefined
+result error errors=7 warnings=0 infos=2
+exit 1

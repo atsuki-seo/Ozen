@@ -1,0 +1,10 @@
+info SCH009 criticalPath requirement-args.ozen:4:8-4:17 args=["1800 s"]: critical path
+warning LIN005 unusedValue requirement-args.ozen:12:7-12:13 args=["shreds", "Carrot<shape: cut(julienne, 2 mm)>"]: unused value
+warning LIN005 unusedValue requirement-args.ozen:13:7-13:12 args=["cubes", "Carrot<shape: cut(dice, 30 mm)>"]: unused value
+error TYP006 stateRequired requirement-args.ozen:13:15-13:41 args=["garnish", "x", "coarse |> cut(dice, 30 mm)"]: state required
+warning LIN005 unusedValue requirement-args.ozen:14:7-14:13 args=["sticks", "Carrot<shape: cut(julienne, 5 mm)>"]: unused value
+error TYP006 stateRequired requirement-args.ozen:14:16-14:44 args=["garnish", "x", "thick |> cut(julienne, 5 mm)"]: state required
+warning LIN005 unusedValue requirement-args.ozen:15:7-15:13 args=["soaked", "Rice<prep has soaked(1800 s)>"]: unused value
+error TYP006 stateRequired requirement-args.ozen:16:16-16:34 args=["soakedHalfHour", "x", "quick |> soak(3 s)"]: state required
+result error errors=3 warnings=4 infos=1
+exit 1
