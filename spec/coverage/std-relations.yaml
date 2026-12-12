@@ -1,3 +1,10 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 # The relations of the std that the frozen vocabulary of spec/vocab does not have (see std-lists.yaml).
-relations: []
+relations:
+  - kind: actionSignature
+    action: cookRice
+    requires: [{type: Rice, axes: {hydration: {in: [soaked]}}}]
+    output: CookedRice
+    variants: [cooker, pot, microwave]
+  - {kind: actionEffect, action: peel, requiresIn: {form: [whole], skin: [intact]}, effects: {skin: removed, shell: open}}
+  - {kind: actionNoEffect, action: fry, axis: form}

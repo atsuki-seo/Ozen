@@ -1068,7 +1068,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
     parts[i] = (ozni_est_part){.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
     for (uint32_t k = 0; k < c->naxes; k++) {
       const axis_state *st = &c->axes[k];
-      if (str_is(S(s, st->axis), LANG(shape)) && str_is(S(s, st->value), LANG_OF(shape, cut))) {
+      if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, pieces))) {
         const value_arg *size = args_size(st->args);
         parts[i].cut = true;
         parts[i].style = args_style(st->args);

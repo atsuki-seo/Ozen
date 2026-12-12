@@ -69,38 +69,38 @@ recipe salad(servings: 2) {
 
 | Action | Parameters | Required state |
 | --- | --- | --- |
-| `beat` | `x: Food<shape: cracked>` | x: shape: cracked |
-| `blend` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `beat` | `x: Food<shell: open>` | x: shell: open |
+| `blend` | `x: Food<shell != intact>` | x: shell != intact |
 | `boil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
 | `boilWater` | `x: Water` | any |
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
 | `combine` | `xs: [Food]` | any |
-| `cookRice` | `x: Rice<prep has soaked>` | x: prep has soaked |
-| `crack` | `x: Food<shape: inShell, doneness: raw>` | x: shape: inShell, doneness: raw |
-| `cut` | `x: Food<shape: peeled \| shape: cut \| SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: shape: peeled or shape: cut or SkinEdible, shape: whole |
-| `deepFry` | `x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning` | x: shape != inShell |
+| `cookRice` | `x: Rice<hydration: soaked>` | x: hydration: soaked |
+| `crack` | `x: Food<shell: intact, doneness: raw>` | x: shell: intact, doneness: raw |
+| `cut` | `x: Food<form: whole, skin != intact, shell != intact \| form: whole, SkinEdible \| form: pieces>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: form: whole, skin != intact, shell != intact or form: whole, SkinEdible or form: pieces |
+| `deepFry` | `x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning` | x: shell != intact |
 | `discard` | `x: Food` | any |
-| `dissolve` | `x: Food<shape != inShell>` | x: shape != inShell |
-| `drain` | `x: Food<prep has washed \| prep has soaked>` | x: prep has washed or prep has soaked |
+| `dissolve` | `x: Food<shell != intact>` | x: shell != intact |
+| `drain` | `x: Food<surface has wet \| hydration: soaked>` | x: surface has wet or hydration: soaked |
 | `fillet` | `x: Food<RoundFish>` | x: RoundFish |
-| `fry` | `x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning` | x: shape != inShell |
-| `layer` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `fry` | `x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning` | x: shell != intact |
+| `layer` | `x: Food<shell != intact>` | x: shell != intact |
 | `loosen` | `x: Food<Noodle>` | x: Noodle |
-| `mix` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `mix` | `x: Food<shell != intact>` | x: shell != intact |
 | `parboil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
-| `peel` | `x: Food<Peelable, shape: whole \| shape: inShell, doneness >= done>` | x: Peelable, shape: whole or shape: inShell, doneness >= done |
+| `peel` | `x: Food<Peelable, form: whole, skin: intact \| shell: intact, doneness >= done>` | x: Peelable, form: whole, skin: intact or shell: intact, doneness >= done |
 | `plate` | `x: Food` | any |
 | `rest` | `x: Food, time: Time in 0 s<..` | any |
-| `season` | `x: Food<shape != inShell>, with: Food<Seasoning>` | x: shape != inShell; with: Seasoning |
+| `season` | `x: Food<shell != intact>, with: Food<Seasoning>` | x: shell != intact; with: Seasoning |
 | `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low, until: until doneness` | any |
 | `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
 | `store` | `x: Food` | any |
 | `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
-| `toss` | `x: Food<shape != inShell>` | x: shape != inShell |
+| `toss` | `x: Food<shell != intact>` | x: shell != intact |
 | `warm` | `x: Food` | any |
 | `wash` | `x: Food` | any |
-| `whip` | `x: Food<Liquid, shape != inShell>` | x: Liquid, shape != inShell |
+| `whip` | `x: Food<Liquid, shell != intact>` | x: Liquid, shell != intact |
 | `wipe` | `p: Place` | any |
 
 ## Diagnostics

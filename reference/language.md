@@ -142,7 +142,8 @@ recipe scrambled(servings: 1) {
 ```text
 info SCH009 criticalPath egg.ozen:1:8-1:17 args=["180 s"]: critical path
 error TYP006 stateRequired egg.ozen:5:16-5:19 args=["beat", "x", "egg"]: state required
-result error errors=1 warnings=0 infos=1
+error TYP006 stateRequired egg.ozen:6:20-6:26 args=["fry", "x", "beaten"]: state required
+result error errors=2 warnings=0 infos=1
 ```
 
 `beat` needs `shape: cracked`, and an egg starts `inShell`. Cracking it first fixes the
@@ -195,7 +196,7 @@ recipe warmSalad {
 <!-- run: ozen check warmSalad.ozen -->
 ```text
 info SCH009 criticalPath warmSalad.ozen:1:8-1:17 args=["240 s"]: critical path
-error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<prep has washed>"]: effect lost
+error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<surface has wet>"]: effect lost
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -230,7 +231,7 @@ recipe gohan -> CookedRice {
 <!-- run: ozen check gohan.ozen -->
 ```text
 info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["1800 s"]: critical path
-error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<prep has soaked(1800 s)>"]: output mismatch
+error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<hydration: soaked(1800 s)>"]: output mismatch
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -255,7 +256,7 @@ recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
 <!-- run: ozen check soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
-error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water>"]: contains mismatch
+error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -287,11 +288,11 @@ menu lunch(people: 2) {
 ```text
 ir lunch
   %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
-  %5 = op combine %4, %3 : Water, Onion<shape: cut(slice, 3 mm)> -> Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> 548.26..649.988 g [0 s]
-  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %5 = op combine %4, %3 : Water, Onion<form: pieces(slice, 3 mm), skin: removed> -> Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g [0 s]
+  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: provisional value
@@ -494,7 +495,7 @@ options today {
 ```text
 ir lunch
   %1 = in rice : Rice 300 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %3 = buy Naan : Naan 2 pcs
   wave 1
   %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
@@ -536,9 +537,9 @@ recipe greens(servings: 2) {
 ```text
 ir greens
   %1 = in carrot : Carrot 2 pcs
-  %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=rollCut size=3 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op blanch %3 time=120 s : Carrot<shape: cut(rollCut, 3 mm)> -> Carrot<doneness: par, shape: cut(rollCut, 3 mm)> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
+  %2 = op peel %1 : Carrot -> Carrot<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=rollCut size=3 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op blanch %3 time=120 s : Carrot<form: pieces(rollCut, 3 mm), skin: removed> -> Carrot<doneness: par, form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
 info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 ```
@@ -633,9 +634,9 @@ recipe potatoes(servings: 2) {
 ```text
 ir potatoes
   %1 = in potato : Potato 2 pcs
-  %2 = op wash %1 : Potato -> Potato<prep has washed> 2 pcs [hands, Washing; 60..180 s]
-  %3 = choose steam %2 time=600 s : Potato<prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
-  %4 = op chill %3 time=900 s : Potato<doneness: done, prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs [Chilling; 900 s; unattended]
+  %2 = op wash %1 : Potato -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
+  %3 = choose steam %2 time=600 s : Potato<surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
+  %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs [Chilling; 900 s; unattended]
 info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
 info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=2
@@ -696,12 +697,13 @@ recipe nimono(servings: 2) {
 ```text
 ir nimono
   %1 = in taro : Taro 6 pcs
-  %2 = op wash %1 : Taro -> Taro<prep has washed> 6 pcs [hands, Washing; 60..180 s]
-  %3 = op pare %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
-  %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
-info SCH009 criticalPath taro.ozen:31:8-31:14 args=["2880 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+  %2 = op wash %1 : Taro -> Taro 6 pcs [hands, Washing; 60..180 s]
+  %3 = op cut style=roughChop size=30 mm : [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op simmer time=2400 s heat=low : [HeatSource<stovetop>, Pot; 2400 s; unattended]
+info SCH009 criticalPath taro.ozen:31:8-31:14 args=["2400 s"]: critical path
+error TYP027 effectLost taro.ozen:35:27-35:31 args=["wash", "Taro"]: effect lost
+error TYP023 untilTarget taro.ozen:36:72-36:88 args=["simmer", "doneness >= done"]: until target
+result error errors=2 warnings=0 infos=1
 ```
 
 The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
@@ -945,8 +947,8 @@ recipe gohan {
 ir gohan
   %1 = in rice : Rice 450 g
   %2 = op split %1 amount=300 g : Rice -> (Rice 300 g, Rice 150 g) [0 s]
-  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
-  %4 = op stand %3 wait=60 s : Rice<prep has washed> -> Rice<prep has washed> 300 g [hands; 120 s]
+  %3 = op wash %2.1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
+  %4 = op stand %3 wait=60 s : Rice<surface has wet> -> Rice<surface has wet> 300 g [hands; 120 s]
 info SCH009 criticalPath gohan.ozen:6:8-6:13 args=["300 s"]: critical path
 info LIN003 leftoverPart gohan.ozen:10:17-10:22 args=["spare", "150 g"]: leftover part
 result ok errors=0 warnings=0 infos=2

@@ -10,18 +10,18 @@ alternatives.
 ## `beat`
 
 ```
-beat(x: Food<shape: cracked>) -> x<shape: beaten>
+beat(x: Food<shell: open>) -> x<form: blended>
 ```
 
 Recipe text: "Beat <x>"
 
 Parameters:
 
-- `x`: `Food<shape: cracked>`
+- `x`: `Food<shell: open>`
 
 Requires:
 
-- `x` is `shape: cracked`
+- `x` is `shell: open`
 
 - Uses `hands`, `MixingBowl`
 - Takes `0.5..1 min`
@@ -29,18 +29,18 @@ Requires:
 ## `blend`
 
 ```
-blend(x: Food<shape != inShell>) -> x<shape: pureed>
+blend(x: Food<shell != intact>) -> x<form: blended>
 ```
 
 Recipe text: "Blend <x>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `Blending`
 - Takes `0.5..1.5 min`
@@ -122,18 +122,18 @@ Parameters:
 ## `cookRice`
 
 ```
-cookRice(x: Rice<prep has soaked>) -> CookedRice
+cookRice(x: Rice<hydration: soaked>) -> CookedRice
 ```
 
 Recipe text: "Cook <x>"
 
 Parameters:
 
-- `x`: `Rice<prep has soaked>`
+- `x`: `Rice<hydration: soaked>`
 
 Requires:
 
-- `x` is `prep has soaked`
+- `x` is `hydration: soaked`
 
 - Variant `cooker`:
   - Uses `RiceCooking`
@@ -148,18 +148,18 @@ Requires:
 ## `crack`
 
 ```
-crack(x: Food<shape: inShell, doneness: raw>) -> x<shape: cracked>
+crack(x: Food<shell: intact, doneness: raw>) -> x<shell: open>
 ```
 
 Recipe text: "Crack <x> into a bowl"
 
 Parameters:
 
-- `x`: `Food<shape: inShell, doneness: raw>`
+- `x`: `Food<shell: intact, doneness: raw>`
 
 Requires:
 
-- `x` is `shape: inShell, doneness: raw`
+- `x` is `shell: intact, doneness: raw`
 
 - Uses `hands`, `MixingBowl`
 - Takes `0.2..0.5 min`
@@ -167,20 +167,20 @@ Requires:
 ## `cut`
 
 ```
-cut(x: Food<shape: peeled | shape: cut | SkinEdible, shape: whole>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> x<shape: cut(style, size)>
+cut(x: Food<form: whole, skin != intact, shell != intact | form: whole, SkinEdible | form: pieces>, style: CutStyle, size: Length in 0 mm<.. = 3 mm) -> x<form: pieces(style, size)>
 ```
 
 Recipe text: "Cut <x> into <style> (<size>)"
 
 Parameters:
 
-- `x`: `Food<shape: peeled | shape: cut | SkinEdible, shape: whole>`
+- `x`: `Food<form: whole, skin != intact, shell != intact | form: whole, SkinEdible | form: pieces>`
 - `style`: `CutStyle`
 - `size`: `Length in 0 mm<..`, default `3 mm`
 
 Requires:
 
-- `x` is `shape: peeled` or `shape: cut` or `SkinEdible, shape: whole`
+- `x` is `form: whole, skin != intact, shell != intact` or `form: whole, SkinEdible` or `form: pieces`
 
 - Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife`
 - Takes `1..3 min`
@@ -188,14 +188,14 @@ Requires:
 ## `deepFry`
 
 ```
-deepFry(x: Food<shape != inShell>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning) -> x<doneness: done, browning: golden>
+deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning) -> x<doneness: done, browning: golden>
 ```
 
 Recipe text: "Deep-fry <x> in oil at <temp> for <time>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 - `oil`: `Oil`
 - `time`: `Time in 0 s<..`
 - `temp`: `Temperature`, default `170 degC`
@@ -203,7 +203,7 @@ Parameters:
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `HeatSource<stovetop>`, `Pot<heated: temp>`
 - Takes `time`
@@ -226,18 +226,18 @@ Parameters:
 ## `dissolve`
 
 ```
-dissolve(x: Food<shape != inShell>) -> x
+dissolve(x: Food<shell != intact>) -> x
 ```
 
 Recipe text: "Dissolve <x>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `HeatSource<stovetop>`, `Ladle`
 - Takes `1..3 min`
@@ -245,18 +245,18 @@ Requires:
 ## `drain`
 
 ```
-drain(x: Food<prep has washed | prep has soaked>) -> x
+drain(x: Food<surface has wet | hydration: soaked>) -> x
 ```
 
 Recipe text: "Drain <x>"
 
 Parameters:
 
-- `x`: `Food<prep has washed | prep has soaked>`
+- `x`: `Food<surface has wet | hydration: soaked>`
 
 Requires:
 
-- `x` is `prep has washed` or `prep has soaked`
+- `x` is `surface has wet` or `hydration: soaked`
 
 - Uses `hands`, `Colander`
 - Takes `0.5..1 min`
@@ -283,21 +283,21 @@ Requires:
 ## `fry`
 
 ```
-fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning) -> x<doneness: done, browning: light>
+fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning) -> x<doneness: done, browning: light>
 ```
 
 Recipe text: "Fry <x> over <heat> heat for <time>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `medium`
 - `until`: `until doneness, browning`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `HeatSource<stovetop>`, `FryingPan<heated: heat>`
 - Takes `time`
@@ -305,18 +305,18 @@ Requires:
 ## `layer`
 
 ```
-layer(x: Food<shape != inShell>) -> x
+layer(x: Food<shell != intact>) -> x
 ```
 
 Recipe text: "Layer <x>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `Vessel`
 - Takes `1..3 min`
@@ -343,18 +343,18 @@ Requires:
 ## `mix`
 
 ```
-mix(x: Food<shape != inShell>) -> x
+mix(x: Food<shell != intact>) -> x
 ```
 
 Recipe text: "Mix <x>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `MixingBowl`
 - Takes `0.5..2 min`
@@ -379,18 +379,18 @@ Parameters:
 ## `peel`
 
 ```
-peel(x: Food<Peelable, shape: whole | shape: inShell, doneness >= done>) -> x<shape: peeled>
+peel(x: Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>) -> x<skin: removed, shell: open>
 ```
 
 Recipe text: "Peel <x>"
 
 Parameters:
 
-- `x`: `Food<Peelable, shape: whole | shape: inShell, doneness >= done>`
+- `x`: `Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>`
 
 Requires:
 
-- `x` is `Peelable, shape: whole` or `shape: inShell, doneness >= done`
+- `x` is `Peelable, form: whole, skin: intact` or `shell: intact, doneness >= done`
 
 - Uses `hands`, `WorkSurface`
 - Takes `1..2 min`
@@ -428,19 +428,19 @@ Parameters:
 ## `season`
 
 ```
-season(x: Food<shape != inShell>, with: Food<Seasoning>) -> x
+season(x: Food<shell != intact>, with: Food<Seasoning>) -> x
 ```
 
 Recipe text: "Season <x> with <with>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 - `with`: `Food<Seasoning>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 - `with` is `Seasoning`
 
 - Uses `hands`
@@ -467,7 +467,7 @@ Parameters:
 ## `soak`
 
 ```
-soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<prep has soaked(time)>
+soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<hydration: soaked(time)>
 ```
 
 Recipe text: "Soak <x> for <time>"
@@ -498,7 +498,7 @@ Parameters:
 ## `tear`
 
 ```
-tear(x: Food<LeafyVegetable>) -> x<shape: cut(biteSize)>
+tear(x: Food<LeafyVegetable>) -> x<form: pieces(biteSize)>
 ```
 
 Recipe text: "Tear <x> by hand"
@@ -517,18 +517,18 @@ Requires:
 ## `toss`
 
 ```
-toss(x: Food<shape != inShell>) -> x
+toss(x: Food<shell != intact>) -> x
 ```
 
 Recipe text: "Toss <x>"
 
 Parameters:
 
-- `x`: `Food<shape != inShell>`
+- `x`: `Food<shell != intact>`
 
 Requires:
 
-- `x` is `shape != inShell`
+- `x` is `shell != intact`
 
 - Uses `hands`, `MixingBowl`
 - Takes `0.5..1 min`
@@ -558,7 +558,7 @@ Parameters:
 ## `wash`
 
 ```
-wash(x: Food) -> x<prep has washed>
+wash(x: Food) -> x<surface has wet>
 ```
 
 Recipe text: "Wash <x>"
@@ -573,18 +573,18 @@ Parameters:
 ## `whip`
 
 ```
-whip(x: Food<Liquid, shape != inShell>) -> WhippedCream
+whip(x: Food<Liquid, shell != intact>) -> WhippedCream
 ```
 
 Recipe text: "Whip <x>"
 
 Parameters:
 
-- `x`: `Food<Liquid, shape != inShell>`
+- `x`: `Food<Liquid, shell != intact>`
 
 Requires:
 
-- `x` is `Liquid, shape != inShell`
+- `x` is `Liquid, shell != intact`
 
 - Uses `hands`, `Whisk`, `MixingBowl`
 - Takes `3..6 min`
