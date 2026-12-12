@@ -345,14 +345,65 @@ static const value_arg *arg_named(const value_args *have, ozni_index name) {
   return nullptr;
 }
 
-static bool value_args_match(sema *s, const value_args *have, const axis_state *st, ozni_index afile,
-                             const ozni_node *v) {
+static match_verdict both(match_verdict a, match_verdict b) { return a < b ? a : b; }
+
+static match_verdict either(match_verdict a, match_verdict b) { return a > b ? a : b; }
+
+static match_verdict verdict_of(bool all, bool none) {
+  return all ? MATCH_HOLDS : none ? MATCH_FAILS : MATCH_SOME;
+}
+
+static match_verdict within(ozni_ival have, ozni_ival want, ozni_str op) {
+  bool strict = op.len == 1;
+  if (str_is(op, ">=") || str_is(op, ">")) {
+    int all = ozni_rat_cmp(have.lo, want.lo), none = ozni_rat_cmp(have.hi, want.lo);
+    return verdict_of(strict ? all > 0 : all >= 0, strict ? none <= 0 : none < 0);
+  }
+  if (str_is(op, "<=") || str_is(op, "<")) {
+    int all = ozni_rat_cmp(have.hi, want.hi), none = ozni_rat_cmp(have.lo, want.hi);
+    return verdict_of(strict ? all < 0 : all <= 0, strict ? none >= 0 : none > 0);
+  }
+  return verdict_of(ozni_rat_cmp(want.lo, have.lo) <= 0 && ozni_rat_cmp(have.hi, want.hi) <= 0,
+                    ozni_rat_cmp(have.hi, want.lo) < 0 || ozni_rat_cmp(have.lo, want.hi) > 0);
+}
+
+static match_verdict arg_verdict(sema *s, const value_arg *got, ozni_index afile, const written_arg *w) {
+  const ozni_node *vn = nd(s, afile, w->value);
+  bool unknown = got == nullptr || got->v.kind == V_UNKNOWN || (got->v.kind == V_QTY && !got->v.q.known);
+  if (vn->kind == OZNI_N_Name) {
+    if (w->op != 0) {
+      return MATCH_HOLDS;
+    }
+    return unknown ? MATCH_SOME : verdict_of(got->v.kind == V_ENUM && got->v.name == vn->text, true);
+  }
+  s->quiet++;
+  value want = ozni_sema_eval_in(s, afile, w->value, nullptr, nullptr, 0);
+  s->quiet--;
+  if (want.kind != V_QTY || !want.q.known) {
+    return MATCH_HOLDS;
+  }
+  if (unknown) {
+    return MATCH_SOME;
+  }
+  if (got->v.kind != V_QTY) {
+    return MATCH_FAILS;
+  }
+  if (memcmp(want.q.d.e, got->v.q.d.e, sizeof want.q.d.e) != 0) {
+    return MATCH_HOLDS;
+  }
+  return within(got->v.q.v, want.q.v, w->op != 0 ? S(s, w->op) : (ozni_str){":", 1});
+}
+
+static match_verdict value_args_match(sema *s, const value_args *have, const axis_state *st, ozni_index afile,
+                                      const ozni_node *v) {
   if (v->kind != OZNI_N_Call || v->first == 0) {
-    return true;
+    return MATCH_HOLDS;
   }
   ozni_index vdecl = axis_value_node(s, st, nd(s, afile, v->first)->text);
+  match_verdict all = MATCH_HOLDS;
   uint32_t pos = 0;
-  for (ozni_index arg = nd(s, afile, v->first)->next; arg != 0; arg = nd(s, afile, arg)->next, pos++) {
+  for (ozni_index arg = nd(s, afile, v->first)->next; arg != 0 && all != MATCH_FAILS;
+       arg = nd(s, afile, arg)->next, pos++) {
     written_arg w = read_arg(s, afile, arg);
     uint32_t slot;
     ozni_index param = decl_param(s, st->file, vdecl, &w, pos, &slot);
@@ -363,54 +414,24 @@ static bool value_args_match(sema *s, const value_args *have, const axis_state *
     if (vn->kind == OZNI_N_Name && !slot_value(s, st->file, param, vn->text)) {
       continue;
     }
-    const value_arg *got = arg_named(have, nd(s, st->file, param)->text);
-    if (got == nullptr) {
-      return false;
-    }
-    ozni_buf want = {.a = s->c->allocator};
-    if (vn->kind == OZNI_N_Name) {
-      ozni_str name = S(s, vn->text);
-      ozni_buf_put(&want, name.p, name.len);
-    } else {
-      s->quiet++;
-      value q = ozni_sema_eval_in(s, afile, w.value, nullptr, nullptr, 0);
-      s->quiet--;
-      if (q.kind == V_QTY && q.q.known) {
-        ozni_sema_put_qty(s, &want, q.q);
-      } else {
-        ozni_str text = src_text(s, afile, vn);
-        ozni_buf_put(&want, text.p, text.len);
-      }
-    }
-    ozni_buf shown = {.a = s->c->allocator};
-    ozni_sema_put_value(s, &shown, &got->v);
-    bool same = !want.failed && !shown.failed && want.len == shown.len && memcmp(want.p, shown.p, want.len) == 0;
-    if (want.failed || shown.failed) {
-      s->c->oom = true;
-    }
-    ozni_buf_discard(&want);
-    ozni_buf_discard(&shown);
-    if (!same) {
-      return false;
-    }
+    all = both(all, arg_verdict(s, arg_named(have, nd(s, st->file, param)->text), afile, &w));
   }
-  return true;
+  return all;
 }
 
-static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index alt,
-                          unsigned mode) {
-  for (ozni_index a = nd(s, afile, alt)->first; a != 0; a = nd(s, afile, a)->next) {
+static match_verdict satisfies_alt(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index alt,
+                                   unsigned mode) {
+  match_verdict all = MATCH_HOLDS;
+  for (ozni_index a = nd(s, afile, alt)->first; a != 0 && all != MATCH_FAILS; a = nd(s, afile, a)->next) {
     const ozni_node *an = nd(s, afile, a);
     if (an->kind == OZNI_N_ContainsArg) {
-      if ((mode & MATCH_NO_CONTAINS) == 0 && !ozni_sema_contains_ok(s, whole, afile, a)) {
-        return false;
+      if ((mode & MATCH_NO_CONTAINS) == 0) {
+        all = both(all, ozni_sema_contains_ok(s, whole, afile, a));
       }
       continue;
     }
     if (an->kind == OZNI_N_BareArg) {
-      if (!ozni_sema_food_has(s, f, an->text)) {
-        return false;
-      }
+      all = both(all, verdict_of(ozni_sema_food_has(s, f, an->text), true));
       continue;
     }
     const axis_state *st = nullptr;
@@ -424,7 +445,7 @@ static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index 
       continue;
     }
     if (st == nullptr || an->first == 0) {
-      return false;
+      return MATCH_FAILS;
     }
     const ozni_node *v = nd(s, afile, an->first);
     ozni_index want = v->kind == OZNI_N_Call && v->first != 0 ? nd(s, afile, v->first)->text : v->text;
@@ -433,57 +454,52 @@ static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index 
       for (ozni_index i = 0; st->kind == AX_SET && st->set != nullptr && i < ozni_table_count(st->set); i++) {
         found = found || ((const set_item *)ozni_table_get(st->set, i))->item == want;
       }
-      if (found) {
-        return false;
-      }
+      all = both(all, verdict_of(!found, true));
     } else if (str_is(op, "has") || str_is(op, "lacks")) {
-      bool found = false;
+      match_verdict found = MATCH_FAILS;
       for (ozni_index i = 0; st->set != nullptr && i < ozni_table_count(st->set); i++) {
         const set_item *it = ozni_table_get(st->set, i);
-        found = found || (it->item == want && value_args_match(s, it->args, st, afile, v));
+        if (it->item == want) {
+          found = either(found, value_args_match(s, it->args, st, afile, v));
+        }
       }
-      if (found != str_is(op, "has")) {
-        return false;
-      }
+      all = both(all, str_is(op, "has") ? found : (match_verdict)(MATCH_HOLDS - found));
     } else if (str_is(op, ":")) {
-      if (st->kind == AX_SET || st->value != want || !value_args_match(s, st->args, st, afile, v)) {
-        return false;
-      }
+      bool same = st->kind != AX_SET && st->value == want;
+      all = both(all, same ? value_args_match(s, st->args, st, afile, v) : MATCH_FAILS);
     } else {
       int cur = ozni_sema_axis_value_index(s, st, st->value), w = ozni_sema_axis_value_index(s, st, want);
-      if (cur < 0 || w < 0 || (str_is(op, ">=") ? cur < w : cur > w)) {
-        return false;
-      }
+      all = both(all, verdict_of(cur >= 0 && w >= 0 && (str_is(op, ">=") ? cur >= w : cur <= w), true));
     }
   }
-  return true;
+  return all;
 }
 
-static bool alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode) {
+static match_verdict alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type,
+                             unsigned mode) {
   for (ozni_index ta = nd(s, afile, type)->first; ta != 0; ta = nd(s, afile, ta)->next) {
     if (nd(s, afile, ta)->kind != OZNI_N_TypeArgs) {
       continue;
     }
-    for (uint32_t i = 0; i < leaves(f); i++) {
-      bool one = leaf(f, i)->file == NONE;
-      for (ozni_index alt = nd(s, afile, ta)->first; alt != 0 && !one; alt = nd(s, afile, alt)->next) {
-        one = satisfies_alt(s, whole, leaf(f, i), afile, alt, mode);
+    match_verdict all = MATCH_HOLDS;
+    for (uint32_t i = 0; i < leaves(f) && all != MATCH_FAILS; i++) {
+      match_verdict one = leaf(f, i)->file == NONE ? MATCH_HOLDS : MATCH_FAILS;
+      for (ozni_index alt = nd(s, afile, ta)->first; alt != 0 && one != MATCH_HOLDS; alt = nd(s, afile, alt)->next) {
+        one = either(one, satisfies_alt(s, whole, leaf(f, i), afile, alt, mode));
       }
-      if (!one) {
-        return false;
-      }
+      all = both(all, one);
     }
-    return true;
+    return all;
   }
-  return true;
+  return MATCH_HOLDS;
 }
 
-static bool type_fits(sema *s, const food *f, ozni_index afile, ozni_index type, uint32_t depth) {
+static match_verdict type_fits(sema *s, const food *f, ozni_index afile, ozni_index type, uint32_t depth) {
   const ozni_node *t = nd(s, afile, type);
   ozni_index df, dn;
   bool defined = ozni_sema_find_from(s, afile, t->text, &df, &dn);
   if ((!defined && str_is(S(s, t->text), LANG(Food))) || type_matches(s, f, t->text)) {
-    return true;
+    return MATCH_HOLDS;
   }
   if (defined && nd(s, df, dn)->kind == OZNI_N_Alias && depth >= OZNI_LV_aliasDepth) {
     ozni_limit_hit(s->c, OZNI_LI_aliasDepth);
@@ -493,60 +509,68 @@ static bool type_fits(sema *s, const food *f, ozni_index afile, ozni_index type,
     ty = nd(s, df, ty)->next;
   }
   bool is_union = ty != 0 && nd(s, df, ty)->kind == OZNI_N_UnionType;
-  bool fits = false;
-  for (ozni_index m = is_union ? nd(s, df, ty)->first : ty; m != 0 && !fits; m = is_union ? nd(s, df, m)->next : 0) {
-    fits = nd(s, df, m)->kind == OZNI_N_TypeRef && ozni_sema_matches(s, f, f, df, m, 0, depth + 1);
+  match_verdict fits = MATCH_FAILS;
+  for (ozni_index m = is_union ? nd(s, df, ty)->first : ty; m != 0 && fits != MATCH_HOLDS;
+       m = is_union ? nd(s, df, m)->next : 0) {
+    if (nd(s, df, m)->kind == OZNI_N_TypeRef) {
+      fits = either(fits, ozni_sema_matches(s, f, f, df, m, 0, depth + 1));
+    }
   }
   return fits;
 }
 
-bool ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode,
-                       uint32_t depth) {
+match_verdict ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type,
+                                unsigned mode, uint32_t depth) {
   const ozni_node *t = nd(s, afile, type);
   if ((mode & MATCH_NO_TYPE) != 0) {
     return alts_ok(s, whole, f, afile, type, mode);
   }
   if (t->kind != OZNI_N_TypeRef) {
-    return true;
+    return MATCH_HOLDS;
   }
+  match_verdict kind = MATCH_HOLDS;
   if ((mode & MATCH_RESULT) != 0) {
     ozni_index df, dn;
-    if (ozni_sema_find_from(s, afile, t->text, &df, &dn) &&
-        !(nd(s, df, dn)->kind == OZNI_N_Alias ? type_fits(s, whole, afile, type, depth)
-                                               : type_matches(s, whole, t->text))) {
-      return false;
+    if (ozni_sema_find_from(s, afile, t->text, &df, &dn)) {
+      kind = nd(s, df, dn)->kind == OZNI_N_Alias ? type_fits(s, whole, afile, type, depth)
+                                                  : verdict_of(type_matches(s, whole, t->text), true);
     }
-  } else if (!type_fits(s, whole, afile, type, depth)) {
-    for (uint32_t i = 0; i < leaves(f); i++) {
-      if (!composite(whole) || (leaf(f, i)->file != NONE && !type_fits(s, leaf(f, i), afile, type, depth))) {
-        return false;
+  } else {
+    kind = type_fits(s, whole, afile, type, depth);
+    if (kind != MATCH_HOLDS && composite(whole)) {
+      match_verdict parts = MATCH_HOLDS;
+      for (uint32_t i = 0; i < leaves(f); i++) {
+        if (leaf(f, i)->file != NONE) {
+          parts = both(parts, type_fits(s, leaf(f, i), afile, type, depth));
+        }
       }
+      kind = either(kind, parts);
     }
   }
-  return alts_ok(s, whole, f, afile, type, mode);
+  return kind == MATCH_FAILS ? MATCH_FAILS : both(kind, alts_ok(s, whole, f, afile, type, mode));
 }
 
-bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode) {
+match_verdict ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode) {
   ozni_index type = nd(s, afile, cnode)->first;
   if (type == 0) {
-    return true;
+    return MATCH_HOLDS;
   }
   ozni_index name = nd(s, afile, type)->text, df, dn;
   if (!ozni_sema_find_from(s, afile, name, &df, &dn)) {
-    return true;
+    return MATCH_HOLDS;
   }
+  match_verdict all = MATCH_FAILS;
   bool any = false;
   for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
     const food *c = *(food *const *)ozni_table_get(f->comps, i);
     if (!type_matches(s, c, name)) {
       continue;
     }
+    all = any ? both(all, ozni_sema_matches(s, c, c, afile, type, MATCH_NO_TYPE, 0))
+              : ozni_sema_matches(s, c, c, afile, type, MATCH_NO_TYPE, 0);
     any = true;
-    if (!ozni_sema_matches(s, c, c, afile, type, MATCH_NO_TYPE, 0)) {
-      return false;
-    }
   }
-  return any;
+  return all;
 }
 
 typedef struct {
@@ -820,7 +844,8 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   ozni_index food_type = required == 1 ? field_type_node(s, file, param) : 0;
   if (food_type == 0 || output == 0 || nd(s, file, food_type)->kind != OZNI_N_TypeRef ||
       !str_is(S(s, nd(s, file, food_type)->text), LANG(Food)) ||
-      ozni_sema_output_param(s, file, node, output) != param || !ozni_sema_matches(s, f, f, file, food_type, 0, 0)) {
+      ozni_sema_output_param(s, file, node, output) != param ||
+      ozni_sema_matches(s, f, f, file, food_type, 0, 0) != MATCH_HOLDS) {
     return false;
   }
   food *trial = ozni_sema_food_copy(s, f);
@@ -830,7 +855,7 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   s->quiet++;
   ozni_sema_apply_effects(s, trial, file, output, nullptr, nullptr, nullptr, 0, file, act);
   s->quiet--;
-  return ozni_sema_matches(s, trial, trial, afile, ptype, 0, 0);
+  return ozni_sema_matches(s, trial, trial, afile, ptype, 0, 0) == MATCH_HOLDS;
 }
 
 static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index anode, ozni_index ptype, ozni_str arg) {
@@ -866,11 +891,20 @@ static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index ano
 
 bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                               ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
-  if (ptype == 0 || pf->file == NONE || ozni_sema_matches(s, whole, pf, afile, ptype, 0, 0)) {
+  match_verdict fits =
+      ptype == 0 || pf->file == NONE ? MATCH_HOLDS : ozni_sema_matches(s, whole, pf, afile, ptype, 0, 0);
+  if (fits == MATCH_HOLDS) {
     return true;
   }
   const ozni_node *act = nd(s, afile, anode);
   ozni_str arg_text = src_text(s, sfile, argn);
+  if (fits == MATCH_SOME) {
+    ozni_index from = ozni_table_count(s->c->diags);
+    ozni_str args[3] = {S(s, act->text), S(s, pname), arg_text};
+    diag_node(s, OZNI_D_TYP_stateRequired, sfile, argn, args, 3);
+    ozni_sema_possible_since(s, from);
+    return true;
+  }
   ozni_index failing = 0;
   bool some = false;
   for (uint32_t c = 0; c < pf->ncands; c++) {
@@ -884,7 +918,7 @@ bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_i
     one.pnode = cd->pnode;
     one.ncands = 0;
     one.cands = nullptr;
-    if (ozni_sema_matches(s, whole == pf ? &one : whole, &one, afile, ptype, 0, 0)) {
+    if (ozni_sema_matches(s, whole == pf ? &one : whole, &one, afile, ptype, 0, 0) != MATCH_FAILS) {
       some = true;
     } else if (failing == 0) {
       failing = cd->part != 0 ? cd->part : cd->type;

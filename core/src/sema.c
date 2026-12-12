@@ -34,6 +34,12 @@ void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, u
   }
 }
 
+void ozni_sema_possible_since(sema *s, ozni_index from) {
+  for (ozni_index k = from; k < ozni_table_count(s->c->diags); k++) {
+    ((ozni_diag *)ozni_table_at(s->c->diags, k))->possible = true;
+  }
+}
+
 static void diag_once_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end,
                          const ozni_str *args, uint16_t nargs) {
   for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
@@ -3766,16 +3772,23 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
       output = nd(s, afile, c)->first;
     }
   }
-  if (result.kind == V_FOOD && output != 0 &&
-      !ozni_sema_matches(s, result.f, result.f, afile, output,
-                         ozni_sema_output_param(s, afile, anode, output) != 0 ? MATCH_NO_TYPE : 0, 0)) {
+  match_verdict fits =
+      result.kind == V_FOOD && output != 0
+          ? ozni_sema_matches(s, result.f, result.f, afile, output,
+                              ozni_sema_output_param(s, afile, anode, output) != 0 ? MATCH_NO_TYPE : 0, 0)
+          : MATCH_HOLDS;
+  if (fits != MATCH_HOLDS) {
     ozni_buf b = {.a = s->c->allocator};
     put_food_type(s, &b, result.f);
+    ozni_index from = ozni_table_count(s->c->diags);
     if (b.failed) {
       s->c->oom = true;
     } else {
       ozni_str args[2] = {S(s, nd(s, afile, anode)->text), {b.p, (uint32_t)b.len}};
       diag_node(s, OZNI_D_TYP_outputMismatch, file, call, args, 2);
+    }
+    if (fits == MATCH_SOME) {
+      ozni_sema_possible_since(s, from);
     }
     ozni_buf_discard(&b);
   }
@@ -6943,13 +6956,14 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
       only = alt;
     }
   }
-  bool whole =
+  match_verdict whole =
       ozni_sema_matches(s, f, f, file, type, MATCH_RESULT | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
   bool parts = true;
   for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
-    parts = parts && (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a));
+    parts = parts &&
+            (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a) == MATCH_HOLDS);
   }
-  if (whole && parts) {
+  if (whole == MATCH_HOLDS && parts) {
     return;
   }
   ozni_buf b = {.a = s->c->allocator};
@@ -6960,15 +6974,24 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
     return;
   }
   ozni_str shown = {b.p, (uint32_t)b.len};
-  if (!whole) {
+  if (whole != MATCH_HOLDS) {
+    ozni_index from = ozni_table_count(s->c->diags);
     ozni_str args[2] = {S(s, rec->text), shown};
     diag_once(s, OZNI_D_TYP_outputMismatch, file, nd(s, file, type), args, 2);
+    if (whole == MATCH_SOME) {
+      ozni_sema_possible_since(s, from);
+    }
   }
   for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
     const ozni_node *an = nd(s, file, a);
-    if (an->kind == OZNI_N_ContainsArg && !ozni_sema_contains_ok(s, f, file, a)) {
+    match_verdict holds = an->kind == OZNI_N_ContainsArg ? ozni_sema_contains_ok(s, f, file, a) : MATCH_HOLDS;
+    if (holds != MATCH_HOLDS) {
+      ozni_index from = ozni_table_count(s->c->diags);
       ozni_str args[3] = {S(s, rec->text), src_text(s, file, an), shown};
       diag_once(s, OZNI_D_TYP_containsMismatch, file, an, args, 3);
+      if (holds == MATCH_SOME) {
+        ozni_sema_possible_since(s, from);
+      }
     }
   }
   ozni_buf_discard(&b);
@@ -7146,10 +7169,16 @@ static value eval_make(sema *s, const ozni_node *mk) {
     }
     if (v.kind == V_FOOD && s->dry == 0) {
       ozni_index ptype = field_type_node(s, rfile, pnodes[k]);
-      if (ptype != 0 && v.f->file != NONE && !ozni_sema_matches(s, v.f, v.f, rfile, ptype, 0, 0)) {
+      match_verdict fits =
+          ptype != 0 && v.f->file != NONE ? ozni_sema_matches(s, v.f, v.f, rfile, ptype, 0, 0) : MATCH_HOLDS;
+      if (fits != MATCH_HOLDS) {
+        ozni_index from = ozni_table_count(s->c->diags);
         ozni_str args[3] = {S(s, rec->text), S(s, pnames[k]), src_text(s, s->file, nd(s, s->file, vnode))};
         diag_node(s, OZNI_D_TYP_stateRequired, s->file, nd(s, s->file, vnode), args, 3);
-        unfit = true;
+        if (fits == MATCH_SOME) {
+          ozni_sema_possible_since(s, from);
+        }
+        unfit = unfit || fits == MATCH_FAILS;
       }
       consume(s, &v, s->file, vnode);
       ir_source(s, v.f);

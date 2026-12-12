@@ -22,6 +22,11 @@ decl_param
 enum_slot
 slot_value
 arg_named
+both
+either
+verdict_of
+within
+arg_verdict
 type_matches
 value_args_match
 satisfies_alt part
