@@ -108,3 +108,36 @@ G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocab
 G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B tools/vocabcheck/priorwork.py spec/notes/prior-work-elements.yaml spec/notes/prior-work.md	^prior-work: ([1-9][0-9]*) elements from 4 sources, 0 unmapped, 0 without page$	^(unmapped|without page): |Error
 G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B scripts/rules_build.py vocab-check-fast	^vocab-check-fast: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-VOCAB-FROZEN	lint	all	-	python3 -B scripts/rules_build.py vocab-frozen	^vocab-frozen: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+# core
+G-CORE-ARENA-ACCESS	lint	all	-	python3 -B scripts/rules_core.py arena-access	^arena-access: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-DIAG-REGISTRY	lint	all	-	scripts/check-diag-registry.sh	^diag: ([1-9][0-9]*) codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$	^(bad code|unlisted|bad retired code|retired but shown|unused): 
+G-CORE-DIAG-REGISTRY	lint	all	-	python3 -B scripts/rules_core.py diag-registry	^diag-registry: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-DIAG-APPEND	lint	all	-	python3 -B scripts/rules_core.py diag-append	^diag-append: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-ESTIMATES-SEPARATE	lint	all	-	python3 -B scripts/check-estimates-separate.py scripts/estimates-separate-exceptions.txt	^separate: ([1-9][0-9]*) files, [0-9]+ lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed$	^(not excepted|stale|ambiguous): |: want FILE
+G-CORE-ESTIMATES-SEPARATE	lint	all	-	python3 -B scripts/rules_core.py estimates-separate	^estimates-separate: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-LANG-ITEMS	lint	all	-	python3 -B scripts/check-lang-items.py --table core/src/lang_items.def --std stdlib --std estimates --core core/src --allow scripts/lang-items-allow.txt	^lang-items: ([1-9][0-9]*) rows, 0 not declared, 0 literals outside the table and the allow list$	^(not declared|literal|check-lang-items): 
+G-CORE-LANG-ITEMS	lint	all	-	python3 -B scripts/rules_core.py lang-items	^lang-items: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-NOINT128	lint	all	-	python3 -B scripts/rules_core.py noint128	^noint128: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-UNIT-LIST	lint	all	-	python3 -B scripts/rules_core.py unit-list	^unit-list: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-NOFLOAT	lint2,checks	all	gcc	python3 -B scripts/rules_core.py nofloat	^nofloat: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-UNIT	linux	all	-	python3 -B scripts/rules_core.py unit	^unit: ([1-9][0-9]*) checks, 0 failed$	^FAIL |\*\*\*|^\s+[0-9]+ - 
+G-CORE-GOLDEN	linux	all	-	python3 -B scripts/rules_core.py golden	^golden: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-OOM	linux	all	-	python3 -B scripts/rules_core.py oom	^oom: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
+G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-clang-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
+G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-release/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
+G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-clang-release/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
+G-CORE-PURE	linux	all	nm	python3 -B scripts/rules_core.py pure	^pure: ([1-9][0-9]*) checks, 0 failed$	^FAIL |^      \| 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/reindent.py --ozen build/core-gcc-release/ozen	^reindent: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/split_merge.py --ozen build/core-gcc-release/ozen	^split_merge: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/meta_ignored.py --ozen build/core-gcc-release/ozen	^meta_ignored: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/monotonic.py --ozen build/core-gcc-release/ozen	^monotonic: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/display_only.py --ozen build/core-gcc-release/ozen	^display_only: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/ir_invariant.py --ozen build/core-gcc-release/ozen	^ir_invariant: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/std_copy.py --ozen build/core-gcc-release/ozen	^std_copy: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-PROPS	checks	all	-	python3 -B tests/props/bundle_roundtrip.py --ozen build/core-gcc-release/ozen	^bundle_roundtrip: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
+G-CORE-STD-EMBED	checks	all	-	python3 -B scripts/rules_core.py std-embed	^std-embed: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-DETERMINISM	determinism	all	-	python3 -B scripts/rules_core.py determinism	^determinism: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-FUZZ	fuzz	all	cmake,clang	python3 -B scripts/rules_core.py fuzz	^fuzz: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-BUNDLE-STABLE	checks	all	-	python3 -B scripts/rules_core.py bundle-stable	^bundle-stable: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-BUNDLE-STABLE	checks	all	-	scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name	^golden: (1) passed, 0 failed, 0 timed out$	^(FAIL|TIMEOUT) |^[<>] 
