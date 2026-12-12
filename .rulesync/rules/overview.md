@@ -34,6 +34,7 @@ cursor:
 Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule get a gate of their own in `ci/goals.tsv`, the rest are removed from it, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here with the words `In progress.`; its goals run by hand, as the commands of its §5 or as rows of `ci/goals.tsv` with the gate `plan:PLAN-FILE`.
 
 - `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
+- `plans/ozen-states-effects.md`: states and effects in one vocabulary: new axes, the kinds of effect, value arguments and the std's actions (plan 2); goals `G-SX-*`. In progress.
 
 ## Publishing
 
