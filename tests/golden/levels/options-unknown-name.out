@@ -1,0 +1,12 @@
+info SCH009 criticalPath options-unknown-name.ozen:3:8-3:13 args=["120 s"]: critical path
+warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: vague amount
+error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: unknown diagnostic
+result error errors=2 warnings=1 infos=1
+exit 1
+error NAM017 unknownDiagnostic options-unknown-name.ozen:1:1-1:1 args=["unusedValu"]: unknown diagnostic
+warning TYP003 vagueAmount options-unknown-name.ozen:4:23-4:35 args=["salt"]: vague amount
+error NAM017 unknownDiagnostic options-unknown-name.ozen:8:11-8:21 args=["vagueAmout"]: unknown diagnostic
+error NAM017 unknownDiagnostic options-unknown-name.ozen:12:10-12:20 args=["nosuchName"]: unknown diagnostic
+result error errors=3 warnings=1 infos=0
+exit 1

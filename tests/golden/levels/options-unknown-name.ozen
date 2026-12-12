@@ -1,0 +1,13 @@
+// args: check
+// args: check --options today
+recipe salad {
+  ingredients { salt: [any amount] }
+  let seasoned = mix([salt])
+}
+options today {
+  allow: [vagueAmout]
+  warn: [vagueAmount, "unusedValu"]
+}
+options other {
+  deny: [nosuchName]
+}
