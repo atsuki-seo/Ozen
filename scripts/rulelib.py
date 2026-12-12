@@ -90,6 +90,33 @@ class Report:
                 continue
         return self.none(label, files, found)
 
+    def last(self, label, args, pattern, pick="-", **kw):
+        """A command run without a shell passes when it exits 0 and its last non-empty line fully matches pattern,
+        whose one group is a count of at least 1. Returns the output."""
+        out, status = run(args, **kw)
+        nonempty = [l for l in out.split("\n") if l.strip()]
+        last = nonempty[-1] if nonempty else ""
+        m = re.fullmatch(pattern, last)
+        n = m.group(1) if m and m.re.groups >= 1 else None
+        if status == 0 and n is not None and n.isdigit() and int(n) >= 1:
+            self._ok("%s: %s" % (label, last))
+        else:
+            self._fail("%s: got '%s', want /%s/%s" % (label, last, pattern, "" if status == 0 else " (exit %d)" % status))
+            picked = [l for l in nonempty if pick != "-" and re.search(pick, l)] or nonempty
+            for l in picked[:40]:
+                print("      | " + l)
+        return out
+
+    def exits0(self, label, args, **kw):
+        out, status = run(args, **kw)
+        if status == 0:
+            self._ok(label)
+        else:
+            self._fail("%s: exit %d" % (label, status))
+            for l in [l for l in out.split("\n") if l.strip()][:40]:
+                print("      | " + l)
+        return status == 0
+
     def finish(self):
         print("%s: %d checks, %d failed" % (self.name, self.checks, self.fails))
         return 0 if self.fails == 0 and self.checks > 0 else 1

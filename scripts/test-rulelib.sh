@@ -37,6 +37,11 @@ def grep_no_files(r): r.grep0("grep0", r"TODO", "nothing/*")
 def eq_zero(r): r.eq("count", 0, 0)
 def same_empty(r): r.same("same", "", "")
 def nothing(r): pass
+def last_ok(r): r.last("last", ["printf", "x\\nn: 2 items\\n"], r"n: ([0-9]+) items")
+def last_zero(r): r.last("last", ["printf", "n: 0 items\\n"], r"n: ([0-9]+) items")
+def last_exit(r): r.last("last", ["sh", "-c", "echo 'n: 2 items'; exit 1"], r"n: ([0-9]+) items")
+def exits_ok(r): r.exits0("true", ["true"])
+def exits_bad(r): r.exits0("false", ["false"])
 
 sys.exit(rulelib.main({k: v for k, v in globals().items() if callable(v) and k not in ("rulelib",)}))
 PY
@@ -64,6 +69,11 @@ expect grep0-no-files 1 "grep_no_files: 1 checks, 1 failed" grep_no_files
 expect eq-zero 1 "eq_zero: 1 checks, 1 failed" eq_zero
 expect same-empty 1 "same_empty: 1 checks, 1 failed" same_empty
 expect empty-input 1 "nothing: 0 checks, 0 failed" nothing
+expect last-ok 0 "last_ok: 1 checks, 0 failed" last_ok
+expect last-zero 1 "last_zero: 1 checks, 1 failed" last_zero
+expect last-exit 1 "last_exit: 1 checks, 1 failed" last_exit
+expect exits0-ok 0 "exits_ok: 1 checks, 0 failed" exits_ok
+expect exits0-bad 1 "exits_bad: 1 checks, 1 failed" exits_bad
 
 cases=$((cases + 1))
 out=$(cd "$work/r" && python3 -B rules_t.py none_found 2>&1 || true)
