@@ -5,8 +5,8 @@ ir dinner
   %4 = in beef : Beef 200 g
   %5 = op fry %4 time=300 s heat=medium : Beef -> Beef<doneness: done, browning: light> 200 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
   %6 = buy Salt : Salt 1 g
-  %7 = op season %5, %6 : Beef<doneness: done, browning: light>, Salt -> Beef<doneness: done, browning: light> 200 g [hands; 12..30 s]
-  %8 = op combine %3, %7 : Tomato<form: pieces(dice, 3 mm)>, Beef<doneness: done, browning: light> -> Mixture<contains Tomato<form: pieces(dice, 3 mm)>, contains Beef<doneness: done, browning: light>> 500..600 g with Hazard [0 s]
+  %7 = op season %5, %6 : Beef<doneness: done, browning: light>, Salt -> Beef<doneness: done, browning: light, surface has coated(%4)> 200 g [hands; 12..30 s]
+  %8 = op combine %3, %7 : Tomato<form: pieces(dice, 3 mm)>, Beef<doneness: done, browning: light, surface has coated(%4)> -> Mixture<contains Tomato<form: pieces(dice, 3 mm)>, contains Beef<doneness: done, browning: light, surface has coated(%4)>> 500..600 g with Hazard [0 s]
 info ASM007 provisionalValue no-dish-type.ozen:6:15-6:39 args=["cut"]: provisional value
 info ASM002 noPlating no-dish-type.ozen:14:6-14:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment no-dish-type.ozen:14:6-14:12: unlimited equipment

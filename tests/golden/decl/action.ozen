@@ -6,7 +6,7 @@ action cut(x: Food<skin: removed>, style: CutStyle, size: Length = 3 mm) -> x<fo
 action simmer(x: Food) -> x<doneness: done> {
   takes heatUp(x.simmer, x.size) + x.simmer.soften
 }
-action cookRice(x: Rice<hydration: soaked>) -> CookedRice {
+action cookRice(x: Rice<hydration: soaked>) -> x<doneness: done> {
   variant cooker {
     uses RiceCooking; takes 42..54 min @unattended
   }

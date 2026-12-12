@@ -1,14 +1,14 @@
 recipe warmNaan
   naan : Naan 2 pcs
-  %1 = warm(naan) : Naan 2 pcs
+  %1 = warm(naan) : Naan<temp: warm> 2 pcs
 recipe naanPlate
-  %1 = warm(bread) : Naan
+  %1 = warm(bread) : Naan<temp: warm>
 menu madeAtHome
-  %1 = make warmNaan() : Naan 2 pcs
-  %2 = make naanPlate(bread: %1) : Naan 2 pcs
+  %1 = make warmNaan() : Naan<temp: warm> 2 pcs
+  %2 = make naanPlate(bread: %1) : Naan<temp: warm> 2 pcs
 menu bought
   %1 = buy Naan 2 pcs : Naan 2 pcs
-  %2 = make naanPlate(bread: %1) : Naan 2 pcs
+  %2 = make naanPlate(bread: %1) : Naan<temp: warm> 2 pcs
 info SCH009 criticalPath make-buy-swap.ozen:2:8-2:16 args=["60 s"]: critical path
 info SCH009 criticalPath make-buy-swap.ozen:6:8-6:17 args=["60 s"]: critical path
 info SCH009 criticalPath make-buy-swap.ozen:9:6-9:16 args=["120 s"]: critical path

@@ -1,6 +1,6 @@
 menu dessert
   %1 = buy Cream 200 ml : Cream 200 ml
-  %2 = whip(%1) : WhippedCream 200 ml with Allergen(milk)
+  %2 = whip(%1) : Cream<form: foam> 200 ml
   serve main
     plate perPerson on Glass { %2 }
 error SAF004 allergen convert-allergen.ozen:5:5-5:39 args=["milk", "cream"]: allergen

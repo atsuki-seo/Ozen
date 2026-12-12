@@ -1,0 +1,9 @@
+// args: debug steps
+recipe drained {
+  ingredients { rice: 300 g }
+  let once = rice |> wash |> drain
+}
+recipe drainedTwice {
+  ingredients { rice: 300 g }
+  let twice = rice |> wash |> drain |> drain
+}

@@ -3,7 +3,7 @@ action dry(x: Food<surface != wet>) -> x {
 }
 recipe soakedOnly {
   ingredients { rice: 300 g }
-  let dried = rice |> soak(30 min) |> dry
+  let dried = rice |> soak(30 min) |> drain |> dry
 }
 recipe soakedThenWashed {
   ingredients { rice: 300 g }

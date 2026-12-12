@@ -1,0 +1,28 @@
+// args: debug ir
+recipe noodles {
+  ingredients { noodles: SteamedNoodles 1 pcs }
+  let loosened = noodles |> loosen
+}
+recipe rinsed {
+  ingredients { lettuce: 100 g }
+  let drained = lettuce |> wash |> drain
+}
+recipe soup {
+  ingredients { miso: 30 g }
+  let dissolved = miso |> dissolve
+}
+recipe leftovers {
+  ingredients { carrot: 1 pcs }
+  let warmed = carrot / 2 |> warm
+  let chilled = carrot / 2 |> chill(30 min)
+}
+recipe salad {
+  ingredients {
+    cabbage: 100 g
+    salt: 1 g
+  }
+  let seasoned = season(cabbage, with: salt)
+  let mixed = seasoned |> mix
+  let rested = mixed |> rest(10 min)
+  let layered = rested |> layer
+}

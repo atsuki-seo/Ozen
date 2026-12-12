@@ -1,0 +1,15 @@
+// args: check
+// args: check --options milkFree
+recipe whipped -> WhippedCream {
+  ingredients { cream: 200 ml }
+  let foam = cream |> whip
+}
+menu dessert {
+  let topping = buy WhippedCream 100 ml
+  serve main {
+    plate perPerson on Glass { topping }
+  }
+}
+options milkFree {
+  diners: [Diner { allergies: [milk] }]
+}

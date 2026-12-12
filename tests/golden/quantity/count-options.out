@@ -2,7 +2,7 @@ recipe gohan
   rice : Rice 300 g
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %3 = cookRice(%2) : CookedRice 300 g
+  %3 = cookRice(%2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
 info SCH003 variantChosen count-options.ozen:8:16-8:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=1
 exit 0

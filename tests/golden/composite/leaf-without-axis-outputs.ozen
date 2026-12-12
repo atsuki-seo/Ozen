@@ -11,7 +11,7 @@ action hasOnion(x: Food<contains Onion<skin: removed>, doneness != done>) -> x {
   uses hands
   takes 1 min
 }
-action toRice(x: Food<doneness: done>) -> CookedRice {
+action toRice(x: Food<doneness: done>) -> x<doneness: done> {
   uses hands
   takes 1 min
 }

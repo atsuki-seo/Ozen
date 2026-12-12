@@ -1,0 +1,8 @@
+// args: debug steps
+recipe onigiri {
+  ingredients {
+    rice: CookedRice 2 gou
+    salt: 2 g
+  }
+  let shaped = mix([rice, salt])
+}

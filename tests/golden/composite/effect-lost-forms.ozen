@@ -51,10 +51,10 @@ recipe unknownType {
 recipe variants {
   ingredients {
     rice: 300 g
-    milk: 100 ml
+    water: 100 ml
   }
   let third = cookRice(soak(rice, 30 min))
-  soak(milk, 10 min)
+  soak(water, 10 min)
 }
 recipe parts {
   ingredients {

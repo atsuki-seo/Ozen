@@ -1,0 +1,9 @@
+// args: debug steps
+recipe brief {
+  ingredients { pork: 100 g }
+  let fried = fry(pork, 10 s)
+}
+recipe long {
+  ingredients { pork: 100 g }
+  let fried = fry(pork, 10 min)
+}

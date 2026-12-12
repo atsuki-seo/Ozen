@@ -1,4 +1,4 @@
-info SCH009 criticalPath ne-set.ozen:4:8-4:18 args=["1860 s"]: critical path
+info SCH009 criticalPath ne-set.ozen:4:8-4:18 args=["1920 s"]: critical path
 info SCH009 criticalPath ne-set.ozen:8:8-8:24 args=["2040 s"]: critical path
 error TYP006 stateRequired ne-set.ozen:12:15-12:21 args=["dry", "x", "washed"]: state required
 result error errors=1 warnings=0 infos=2

@@ -58,7 +58,11 @@ File action.ozen
             StateArg hydration :
               Name soaked
     Output
-      TypeRef CookedRice
+      TypeRef x
+        TypeArgs
+          Alt
+            StateArg doneness :
+              Name done
     Variant cooker
       Uses
         TypeRef RiceCooking

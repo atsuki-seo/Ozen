@@ -23,5 +23,5 @@ recipe soakedDish -> Greens {
   ingredients {
     lettuce: 100 g
   }
-  let soaked = lettuce |> soak
+  let soaked = lettuce |> soak |> drain
 }

@@ -14,7 +14,7 @@ ir wrongTemp
   %4 = op keepCold %3 : Onion -> Onion 1 pcs [hands; 60 s]
 ir warmed
   %1 = in onion : Onion 1 pcs
-  %2 = choose warm %1 : Onion -> Onion 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+  %2 = choose warm %1 : Onion -> Onion<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
 info SCH009 criticalPath temp-initial.ozen:18:8-18:15 args=["60 s"]: critical path
 warning LIN005 unusedValue temp-initial.ozen:25:7-25:14 args=["coldEgg", "Egg"]: unused value
 warning LIN005 unusedValue temp-initial.ozen:26:7-26:16 args=["frozenIce", "Ice"]: unused value

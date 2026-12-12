@@ -1,0 +1,10 @@
+recipe brief
+  pork : Pork 100 g
+  %1 = fry(pork, 10 s) : Pork<doneness: done, browning: light> 100 g
+recipe long
+  pork : Pork 100 g
+  %1 = fry(pork, 600 s) : Pork<doneness: done, browning: light> 100 g
+info SCH009 criticalPath effect-time.ozen:2:8-2:13 args=["10 s"]: critical path
+info SCH009 criticalPath effect-time.ozen:6:8-6:12 args=["600 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

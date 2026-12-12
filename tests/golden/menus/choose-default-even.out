@@ -1,9 +1,9 @@
 recipe steamedRice
   rice : Rice 300 g
-  %1 = soak(rice) : Rice<hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1) : CookedRice 300 g
+  %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
 menu dinner
-  %1 = make steamedRice() : CookedRice 300 g
+  %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 2, %2: 2 }
 info ASM007 provisionalValue choose-default-even.ozen:5:16-5:32 args=["cookRice"]: provisional value

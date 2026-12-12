@@ -1,0 +1,8 @@
+recipe onigiri
+  rice : CookedRice<doneness: done> 360 ml
+  salt : Salt 2 g
+  %1 = combine([rice, salt]) : Mixture<contains CookedRice<doneness: done>, contains Salt> 279.2..315.2 g
+  %2 = mix(%1) : Mixture<contains CookedRice<doneness: done>, contains Salt> 279.2..315.2 g
+info SCH009 criticalPath cooked-rice-bought.ozen:2:8-2:15 args=["120 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

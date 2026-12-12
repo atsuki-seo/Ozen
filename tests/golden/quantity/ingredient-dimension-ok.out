@@ -4,12 +4,12 @@ recipe onionMilkSoup
   onion : Onion 2 pcs
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %3 = cookRice(%2) : CookedRice 300 g
+  %3 = cookRice(%2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
   %4 = peel(onion) : Onion<skin: removed> 2 pcs
   %5 = cut(%4, slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 2 pcs
   %6 = simmer(milk, 300 s) : Milk<doneness: done> 200 ml
 info SCH009 criticalPath ingredient-dimension-ok.ozen:2:8-2:21 args=["3180 s"]: critical path
-warning LIN005 unusedValue ingredient-dimension-ok.ozen:10:7-10:13 args=["cooked", "CookedRice"]: unused value
+warning LIN005 unusedValue ingredient-dimension-ok.ozen:10:7-10:13 args=["cooked", "Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>"]: unused value
 info SCH003 variantChosen ingredient-dimension-ok.ozen:10:16-10:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 warning LIN005 unusedValue ingredient-dimension-ok.ozen:11:7-11:13 args=["sliced", "Onion<form: pieces(slice, 3 mm), skin: removed>"]: unused value
 result ok errors=0 warnings=2 infos=2

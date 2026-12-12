@@ -1,0 +1,21 @@
+// args: debug steps
+recipe boiledAlias -> CookedRice {
+  ingredients { rice: 300 g }
+  let boiled = rice |> boil(20 min)
+}
+recipe boiledDone -> Rice<doneness: done> {
+  ingredients { rice: 300 g }
+  let boiled = rice |> boil(20 min)
+}
+recipe cookedAlias -> CookedRice {
+  ingredients { rice: 300 g }
+  let cooked = rice |> soak(30 min) |> cookRice
+}
+recipe cookedDone -> Rice<doneness: done> {
+  ingredients { rice: 300 g }
+  let cooked = rice |> soak(30 min) |> cookRice
+}
+recipe rawRice -> CookedRice {
+  ingredients { rice: 300 g }
+  let soaked = rice |> soak(30 min)
+}

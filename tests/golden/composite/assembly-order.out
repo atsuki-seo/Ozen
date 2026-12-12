@@ -1,12 +1,12 @@
 recipe stacked
   tomato : Tomato 100 g
-  rice : CookedRice 200 g
+  rice : CookedRice<doneness: done> 200 g
   carrot : Carrot 100 g
   onion : Onion 50 g
   %1 = combine([onion, carrot]) : Mixture<contains Onion, contains Carrot> 150 g
   %2 = mix(%1) : Mixture<contains Onion, contains Carrot> 150 g
   %3 = assemble(tomato, %2) : Assembly<contains Tomato, contains Onion, contains Carrot> 250 g
-  %4 = assemble(rice, %3) : Assembly<contains CookedRice, contains Tomato, contains Onion, contains Carrot> 450 g
+  %4 = assemble(rice, %3) : Assembly<contains CookedRice<doneness: done>, contains Tomato, contains Onion, contains Carrot> 450 g
 info SCH009 criticalPath assembly-order.ozen:2:8-2:15 args=["480 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0
