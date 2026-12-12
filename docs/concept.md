@@ -557,12 +557,12 @@ options tonight {
   action boil(x: Food, time: Time in 0 s<..) -> x<doneness: done> { ... }
   ```
 
-- **Checks across fields are written as named `check`s in the type definition**: these are rules over several values, such as "the number of cooks exceeds the number of people who can stand at once". Each `check` has a diagnostic name and a default severity, and the severity can be changed with the mechanism in §6.1. The writer decides the default severity (the standard library follows the criterion in §6.1: "a warning if it can continue, an error if it does not work as a dish").
+- **Checks across fields are written as named `check`s in the type definition**: these are rules over several values, such as "the number of cooks exceeds the number of people who can stand at once". Each `check` has a diagnostic code, a name and a default severity, and the severity can be changed with the mechanism in §6.1. A `check` without a code, or with a code that names no diagnostic, is `TYP036 checkCode`: your own types take a code of 900 to 999, and the standard library a code of the registry. The writer decides the default severity (the standard library follows the criterion in §6.1: "a warning if it can continue, an error if it does not work as a dish").
 
   ```
   type Options {
     ...
-    check tooManyCooks: cooks <= kitchen.floor.capacity  else warn
+    check TYP901 tooManyCooks: cooks <= kitchen.floor.capacity  else warn
   }
   ```
 

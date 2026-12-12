@@ -282,6 +282,7 @@ export const ARG_KINDS = {
   reversedRange: [],
   undeterminedValue: [],
   traitArgumentIgnored: [],
+  checkCode: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

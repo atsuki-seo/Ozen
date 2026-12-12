@@ -136,6 +136,7 @@ TYP:durationMissing
 TYP:reversedRange
 TYP:undeterminedValue
 TYP:traitArgumentIgnored
+TYP:checkCode
 KIT:vesselMissing
 ASM:notEvaluated
 ASM:estimatedDuration

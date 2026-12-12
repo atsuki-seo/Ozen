@@ -374,6 +374,7 @@ diag-incomplete-model = { $arg1 } の { $arg2 } の推定のデータに { $arg3
 diag-cut-size-value = { $arg1 } の { $arg2 } は切り方ごとの記録の中の 0 より大きい長さではないため、推定では目安の大きさを使いません
 diag-reversed-range = 範囲 { $arg1 } は大きい方から書かれています。小さい方を先に書きます
 diag-trait-argument-ignored = { $arg1 } の引数 { $arg2 } はここでは読みません。trait の引数は { $arg1 }(…) のように丸かっこで書きます
+diag-check-code = { $arg1 } の check は診断を指していません（{ $arg2 }）。check には番号が要ります。自分の型では 900〜999、std では登録された番号を書きます
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
 
 ## 文章の部品

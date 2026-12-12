@@ -363,6 +363,7 @@ diag-incomplete-model = The estimates of { $arg1 } for { $arg2 } have no { $arg3
 diag-cut-size-value = { $arg2 } for { $arg1 } is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
 diag-reversed-range = The range { $arg1 } runs from high to low; write the smaller end first
 diag-trait-argument-ignored = The arguments { $arg2 } of { $arg1 } are not read here; give the arguments of a trait in parentheses, as { $arg1 }(…)
+diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 
 ## Text parts

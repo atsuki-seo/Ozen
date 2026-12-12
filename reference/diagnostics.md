@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 151 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 152 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -910,3 +910,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…)
+
+## TYP036 `checkCode`
+
+- Category: TYP
+- Severity: error
+- Message: The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std

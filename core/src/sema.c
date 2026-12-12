@@ -9621,7 +9621,7 @@ void ozni_sema_load_rules(sema *s) {
   }
 }
 
-static void check_codes(sema *s) {
+static void check_codes(sema *s, bool std) {
   ozni_table *seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
   if (seen == nullptr) {
     s->c->oom = true;
@@ -9629,16 +9629,25 @@ static void check_codes(sema *s) {
   }
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
-    if (m->is_std) {
+    if (m->is_std != std) {
       continue;
     }
     for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
-      if (nd(s, m->file, d)->kind != OZNI_N_Type || ozni_project_reserved(s->pr, m, nd(s, m->file, d))) {
+      if (nd(s, m->file, d)->kind != OZNI_N_Type || (!std && ozni_project_reserved(s->pr, m, nd(s, m->file, d)))) {
         continue;
       }
       for (ozni_index c = nd(s, m->file, d)->first; c != 0; c = nd(s, m->file, c)->next) {
         const ozni_node *cn = nd(s, m->file, c);
-        if (cn->kind != OZNI_N_Check || cn->text2 == 0) {
+        if (cn->kind != OZNI_N_Check) {
+          continue;
+        }
+        ozni_diag_id id;
+        if (cn->text2 == 0 || (std && !ozni_diag_lookup(S(s, cn->text2).p, S(s, cn->text2).len, &id))) {
+          ozni_str args[2] = {S(s, nd(s, m->file, d)->text), cn->text2 != 0 ? S(s, cn->text2) : (ozni_str){"none", 4}};
+          diag_node(s, OZNI_D_TYP_checkCode, m->file, cn, args, 2);
+          continue;
+        }
+        if (std) {
           continue;
         }
         ozni_str code = S(s, cn->text2);
@@ -9647,7 +9656,6 @@ static void check_codes(sema *s) {
           shape = k < 3 ? code.p[k] >= 'A' && code.p[k] <= 'Z' : code.p[k] >= '0' && code.p[k] <= '9';
         }
         bool duplicate = false;
-        ozni_diag_id id;
         for (ozni_index k = 0; k < ozni_table_count(seen); k++) {
           duplicate = duplicate || *(const ozni_index *)ozni_table_get(seen, k) == cn->text2;
         }
@@ -9842,9 +9850,7 @@ static void check_serving(sema *s, ozni_index file, ozni_index node, ozni_table 
 }
 
 void ozni_sema_check_definitions(sema *s, bool std) {
-  if (!std) {
-    check_codes(s);
-  }
+  check_codes(s, std);
   check_durations(s);
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);

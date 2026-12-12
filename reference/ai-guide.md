@@ -258,6 +258,7 @@ recipe salad(servings: 2) {
 | TYP033 | `reversedRange` | The range <arg1> runs from high to low; write the smaller end first |
 | TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
 | TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…) |
+| TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std |
 
 ## Work loop
 
