@@ -56,11 +56,10 @@ kitchen propsKitchen {
 """
 
 LINE = re.compile(r"^(error|warning|info) (\S+) (\S+) (\S+?)(?: args=(\[.*?\]))?(?: via \S+(?:, \S+)*)?: ")
-TIME_CODES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts", "time-codes.txt")
+TIME_CODES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "core", "src", "diag_times.def")
 # A time code (the critical path, a serve or use within a time) is a result of the times of a schedule, which a
 # kitchen or options may shorten or lengthen, so it is not a diagnostic that more information must keep.
-EXEMPT = ("ASM", "TYP020", "TYP030") + tuple(
-    l.split("#")[0].strip() for l in open(TIME_CODES, encoding="utf-8") if l.split("#")[0].strip())
+EXEMPT = ("ASM", "TYP020", "TYP030") + tuple(re.findall(r"\b[A-Z]{3}[0-9]{3}\b", open(TIME_CODES, encoding="utf-8").read()))
 DISH = re.compile(r"^(recipe|menu) \w+(?:\(([^)]*)\))?", re.M)
 STATED = r"\b%s: (?:Count (?:in \d+\.\.\d+ )?= )?(\d+)\b(?!\.\.)"
 

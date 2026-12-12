@@ -547,13 +547,18 @@ static void sched_fuel_diag(sema *s) {
   ozni_sema_limit_diag_at(s, OZNI_D_MAC_fuelExhausted, s->dish_file, start, end, s->c->lim.steps);
 }
 
-static bool schedule_steps(sema *s, sched_out *out) {
+static bool unknown_times(const sema *s) {
   uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   for (uint32_t k = 0; k < total; k++) {
     if (((const ozni_ir_node *)ozni_table_get(s->ir.nodes, s->ir_base + k))->time_unknown) {
-      return false;
+      return true;
     }
   }
+  return false;
+}
+
+static bool schedule_steps(sema *s, sched_out *out) {
+  uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
   ozni_sched_task *tasks = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *tasks);
   uint32_t *task_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *task_of);
   uint32_t *node_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *node_of);
@@ -642,8 +647,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
           continue;
         }
         any_usable = true;
-        ozni_sched_alt alt = {.lo = var != nullptr ? var->time_lo : node->time_lo,
-                              .hi = var != nullptr ? var->time_hi : node->time_hi,
+        ozni_sched_alt alt = {.lo = node->time_unknown ? s->unknown_time : var != nullptr ? var->time_lo : node->time_lo,
+                              .hi = node->time_unknown ? s->unknown_time : var != nullptr ? var->time_hi : node->time_hi,
                               .first_group = ozni_table_count(groups)};
         bool unattended = var != nullptr ? var->unattended : node->unattended;
         alt.hands = !unattended && until_marked(s, s->ir_base + k + 1);
@@ -1165,16 +1170,73 @@ void ozni_sema_unknown_times(sema *s) {
   }
 }
 
+static bool same_place(const ozni_diag *a, const ozni_diag *b) {
+  return a->id == b->id && a->span.file == b->span.file && a->span.start == b->span.start && a->span.end == b->span.end;
+}
+
+static bool same_args(const sema *s, const ozni_diag *a, const ozni_diag *b) {
+  bool same = a->nargs == b->nargs;
+  for (uint16_t k = 0; same && k < a->nargs; k++) {
+    same = *(const ozni_index *)ozni_table_get(s->c->diag_args, a->args + k) ==
+           *(const ozni_index *)ozni_table_get(s->c->diag_args, b->args + k);
+  }
+  return same;
+}
+
+// An unknown time stands for the interval [0, ∞). The schedule is made once with the unknown times at a bound far
+// beyond any written time and once at 0: a diagnostic of both runs holds for every value, one of a single run only
+// for some, and the latter is reported as possible (an info, a warning with --strict).
+static bool schedule_unknown(sema *s, sched_out *o) {
+  ozni_index from = ozni_table_count(s->c->diags);
+  sched_out far;
+  s->unknown_time = ozni_rat_int(10000000);
+  schedule_steps(s, &far);
+  ozni_index nfar = ozni_table_count(s->c->diags) - from;
+  ozni_diag *seen = nfar > 0 ? ozni_arena_alloc(s->c->arena, nfar * sizeof *seen) : nullptr;
+  if (nfar > 0 && seen == nullptr) {
+    s->c->oom = true;
+    return false;
+  }
+  for (ozni_index k = 0; k < nfar; k++) {
+    seen[k] = *(const ozni_diag *)ozni_table_get(s->c->diags, from + k);
+  }
+  ozni_table_truncate(s->c->diags, from);
+  s->unknown_time = ozni_rat_int(0);
+  bool made = schedule_steps(s, o);
+  ozni_index nnear = ozni_table_count(s->c->diags) - from;
+  for (ozni_index k = 0; k < nnear; k++) {
+    ozni_diag *d = ozni_table_at(s->c->diags, from + k);
+    bool both = false, settled = !ozni_diag_reads_time(d->id);
+    for (ozni_index j = 0; j < nfar && !both; j++) {
+      both = same_place(d, &seen[j]);
+      settled = settled || (both && same_args(s, d, &seen[j]));
+    }
+    d->possible = !both;
+    d->hidden = d->hidden || !settled;
+  }
+  for (ozni_index j = 0; j < nfar; j++) {
+    bool both = false;
+    for (ozni_index k = 0; k < nnear && !both; k++) {
+      both = same_place(ozni_table_get(s->c->diags, from + k), &seen[j]);
+    }
+    seen[j].possible = true;
+    if (!both && !ozni_diag_reads_time(seen[j].id) && !ozni_table_push(s->c->diags, &seen[j], nullptr)) {
+      s->c->oom = true;
+    }
+  }
+  return made;
+}
+
 bool ozni_sema_schedule_dish(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
-  bool made = schedule_steps(s, o);
+  bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
   bool estimated = false;
   for (ozni_index k = 0; s->estimated_steps != nullptr && k < ozni_table_count(s->estimated_steps); k++) {
     estimated = estimated || *(const ozni_index *)ozni_table_get(s->estimated_steps, k) > s->ir_base;
   }
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);
-    d->lowered = ozni_strncmp(ozni_diag_code(d->id), "SCH", 3) == 0;
+    d->lowered = ozni_diag_reads_time(d->id);
   }
   return made;
 }

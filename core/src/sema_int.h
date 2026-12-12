@@ -215,6 +215,7 @@ typedef struct sema {
   ozni_index deprecated_unit;
   int level;
   bool ir_print;
+  ozni_rat unknown_time;
   bool schedule;
   bool record_print;
   bool rec_dish;

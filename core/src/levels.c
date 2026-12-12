@@ -280,6 +280,9 @@ bool ozni_apply_levels(ozni_project *pr) {
     }
     ozni_severity base = d->severity, sev = d->severity;
     bool hide = false;
+    if (d->possible) {
+      sev = set->strict ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
+    }
     if (set->strict && matches(&l, LANG_STR(strict), d)) {
       sev = OZNI_SEV_ERROR;
     }

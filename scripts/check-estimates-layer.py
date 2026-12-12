@@ -24,10 +24,7 @@ RESULT = re.compile(r"^result (ok|error) errors=\d+ warnings=\d+ infos=\d+$")
 ESTIMATES = re.compile(r"^estimates version=\S* sources=\S*$")
 UNKNOWN_CODE = "SCH012"
 UNKNOWN = re.compile(rf"^warning {UNKNOWN_CODE} durationUnknown ")
-SCHEDULE = set()
 TIME_CODES = set()
-CODE_ROW = re.compile(r"^OZNI_DIAG\(\s*([A-Z]{3}[0-9]{3})\s*,\s*([A-Z]{3})\s*,\s*(\w+)\s*,", re.M)
-NAMED = re.compile(r"\bOZNI_D_([A-Z]{3})_(\w+)")
 WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 ANNOTATION = re.compile(r"@[A-Za-z_][A-Za-z0-9_]*")
 SPAN = re.compile(r"^(.*):(\d+):(\d+)-\d+:\d+$")
@@ -70,23 +67,6 @@ def read_bytes(path):
         return f.read()
 
 
-def schedule_codes(layer_list, codes):
-    root = os.path.dirname(os.path.dirname(os.path.abspath(layer_list)))
-    rows = {(cat, name): code for code, cat, name in CODE_ROW.findall(read_text(codes))}
-    found = set()
-    for line in read_text(layer_list).splitlines():
-        parts = line.split("\t")
-        if line.startswith("#") or len(parts) != 2 or parts[1] != "schedule" or parts[0].startswith("gen:"):
-            continue
-        for cat, name in NAMED.findall(read_text(os.path.join(root, parts[0]))):
-            code = rows.get((cat, name))
-            if code and cat in ("SCH", "MAC") and code != UNKNOWN_CODE:
-                found.add(code)
-    if not found:
-        sys.exit("check-estimates-layer: no schedule codes in the files of the schedule layer")
-    return found
-
-
 def own(code):
     return LAYERS.get(code, LAYERS.get(code[:3])) == "ANALYSIS"
 
@@ -120,7 +100,8 @@ def result_line(lines):
     return f"result {status} errors={counts['error']} warnings={counts['warning']} infos={counts['info']}"
 
 
-# ASM010 and SCH012 are time codes too, but the comparison counts them against the steps that lose their time.
+# ASM010 and SCH012 are time codes too (core/src/diag_times.def), but the comparison counts them against the steps
+# that lose their time.
 def time_code(code):
     return code in TIME_CODES and code not in ("ASM010", UNKNOWN_CODE)
 
@@ -143,8 +124,6 @@ def expected_off(text, hidden):
     for line in lines:
         m = DIAG.match(line)
         if ESTIMATES.match(line) or (m and own(m.group(2))):
-            continue
-        if m and (estimated or hidden) and m.group(2) in SCHEDULE:
             continue
         if RESULT.match(line):
             continue
@@ -574,7 +553,7 @@ def core_lines(text, other_estimated):
     kept = []
     for line in text.splitlines():
         m = DIAG.match(line)
-        if not m or own(m.group(2)) or m.group(2) in SCHEDULE or time_code(m.group(2)):
+        if not m or own(m.group(2)) or time_code(m.group(2)):
             continue
         if m.group(2) == UNKNOWN_CODE and m.group(4) in other_estimated:
             continue
@@ -733,9 +712,7 @@ def main():
     ap.add_argument("--package", default=os.path.join(HERE, "..", "estimates"))
     ap.add_argument("--since")
     ap.add_argument("--layers", default=os.path.join(HERE, "..", "core", "src", "diag_layers.def"))
-    ap.add_argument("--layer-list", default=os.path.join(HERE, "layers.txt"))
-    ap.add_argument("--codes", default=os.path.join(HERE, "..", "core", "src", "diag_codes.def"))
-    ap.add_argument("--time-codes", default=os.path.join(HERE, "time-codes.txt"))
+    ap.add_argument("--time-codes", default=os.path.join(HERE, "..", "core", "src", "diag_times.def"))
     ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
     ap.add_argument("--blank-input", action="store_true", help="compare each input with its estimates sections blanked")
     ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled and broken into DIR")
@@ -746,7 +723,7 @@ def main():
     if not a.dirs or not a.ozen:
         ap.error("--ozen and at least one folder are wanted")
     read_layers(a.layers)
-    TIME_CODES.update(l.split("#")[0].strip() for l in read_text(a.time_codes).splitlines() if l.split("#")[0].strip())
+    TIME_CODES.update(re.findall(r"\b[A-Z]{3}[0-9]{3}\b", read_text(a.time_codes)))
     if (a.ir_base or a.until_base) and not a.since:
         ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
@@ -758,9 +735,6 @@ def main():
             print(f"check-estimates-layer: not a program: {other}")
             return 2
     jobs = jobs_of(a.dirs)
-    layer_mode = not (a.ir_base or a.until_base)
-    if layer_mode:
-        SCHEDULE.update(schedule_codes(a.layer_list, a.codes))
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         if a.until_base:
             changed = changed_paths(a.since)
@@ -792,7 +766,6 @@ def main():
                 counts[kind] += 1
                 if problem:
                     print(problem, file=sys.stderr)
-            print(f"schedule codes: {', '.join(sorted(SCHEDULE))}")
             print(f"layer: {len(jobs)} inputs, {counts['differ']} differ, {counts['skipped']} skipped")
             return 0 if counts["differ"] == 0 and jobs else 1
         if other:
@@ -801,7 +774,6 @@ def main():
             problems = [p for p in pool.map(lambda j: compare_layer(j, ozen, a.timeout), jobs) if p]
     for p in problems:
         print(p, file=sys.stderr)
-    print(f"schedule codes: {', '.join(sorted(SCHEDULE))}")
     print(f"layer: {len(jobs)} inputs, {len(problems)} differ")
     return 0 if not problems and jobs else 1
 

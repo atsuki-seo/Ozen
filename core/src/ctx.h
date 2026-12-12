@@ -27,6 +27,7 @@ typedef struct ozni_diag {
   ozni_index code_text;
   ozni_index name_text;
   bool lowered;
+  bool possible;
 } ozni_diag;
 
 typedef struct ozni_estimates {

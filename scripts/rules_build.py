@@ -235,9 +235,7 @@ def api_estimates_layer(r):
         layer = r"^layer: ([1-9][0-9]*) inputs, 0 differ$"
         blank = r"^layer: ([1-9][0-9]*) inputs, 0 differ, [0-9]+ skipped$"
         script = ["python3", "-B", "scripts/check-estimates-layer.py"]
-        out, _ = counted(r, "goldens", script + ["--ozen", OZ, "tests/golden"], layer, r"^tests/", want=n)
-        r.eq("schedule codes", "MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011",
-             next((l[len("schedule codes: "):] for l in out.split("\n") if l.startswith("schedule codes: ")), ""))
+        counted(r, "goldens", script + ["--ozen", OZ, "tests/golden"], layer, r"^tests/", want=n)
         for v in ("empty", "scaled", "no-nominal", "typo-key"):
             counted(r, "goldens, variant " + v, script + ["--ozen", w + "/new/ozen", "--variant", "%s=%s/%s/ozen" % (v, w, v),
                                                           "tests/golden"], layer, r"^tests/", want=n)

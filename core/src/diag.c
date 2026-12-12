@@ -43,6 +43,20 @@ ozni_layer ozni_diag_layer(ozni_diag_id id) {
   return OZNI_LAYER_CHECK;
 }
 
+bool ozni_diag_reads_time(ozni_diag_id id) {
+  static const char *const rows[] = {
+#define OZNI_DIAG_TIME(code) #code,
+#include "diag_times.def"
+#undef OZNI_DIAG_TIME
+  };
+  for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
+    if (ozni_strcmp(registry[id].code, rows[k]) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
 bool ozni_diag_lookup(const char *code, size_t len, ozni_diag_id *out) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
     if (ozni_strncmp(registry[id].code, code, len) == 0 && registry[id].code[len] == '\0') {
