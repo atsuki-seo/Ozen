@@ -20,6 +20,11 @@ ozen debug fields                       # each field of each kind of declaration
 ozen debug std-check                    # the definition checks over the embedded std
 ```
 
+`ozen --help` (or `-h`) prints this usage to standard output and exits 0; a command it does not
+know prints the usage to standard error and exits 2. The flags `--kind`, `--lang`, `--dialect`
+and `--stage` belong to `render`, and `--output` (`-o`) to `render`, `bundle` and `unbundle`:
+given to another command, they are refused with exit 2 instead of being ignored.
+
 A cookbook written from a source can be checked as a record: `--record` (or `record: on` in
 `package.ozen`) turns on the record checks, which ask every ingredient line and step for its
 position in the source (see [Records](../reference/language.md#records)). `ozen debug record`

@@ -100,16 +100,32 @@ A change that must not change any output, such as a move between files, is check
 commit without CMake, and the script runs two builds on the inputs it is given, in every
 context and output path, and compares their outputs. A change that is meant to change some
 outputs lists them in a file given with `--changed`, one `CONTEXT | PATH | REASON` per line,
-where `*` as the context stands for every context; a listed output that does not differ is reported
-as stale. `scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
+where `*` as the context or as the path stands for every one; the exact line is taken first, then
+`CONTEXT | *`, then `* | PATH`, then `* | *`. A listed output that does not differ is
+reported as stale. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
+the output only when the second build adds infos of those codes and changes nothing else, the
+counts of the summary included. `scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
 instead of the package `estimates` of `REV`.
 
 `scripts/check-estimates-layer.py` (`G-API-ESTIMATES-LAYER`) checks that the estimates change
 only `ASM010`, the codes of `EST` and the times: it compares each input with the estimates on
 and off, and with `--variant NAME=OZEN` with a program built with other data. `--make-variants
-DIR` writes the packages `empty`, `scaled` and `broken` for those programs, and
+DIR` writes the packages `empty`, `scaled`, `broken`, `no-nominal` (without the nominal cut
+sizes) and `typo-key` (a key of the nominal cut sizes misspelled) for those programs, and
 `--blank-input` compares each input with a copy whose estimates sections are blanked. The goal
-also wants `ozen debug std-check` of the `broken` program to report its one `EST008`.
+also wants `ozen debug std-check` of the `broken` program to report its one `EST008`. The
+codes that read a time are the lines of `core/src/diag_times.def`; the estimates may lower them
+from a warning to an info, and the check reads the list from there.
+
+Three goals keep the verdict of a run whole. `G-API-EMIT-SAME` (`scripts/check-emit-same.py`)
+runs every `check` context of the golden tests with each value of `--emit` and each format, and
+`build`, and wants the same exit code, status and diagnostics from all of them.
+`G-CORE-UNKNOWNS` (`scripts/check-unknowns.py`) wants every place outside the analysis layer
+that makes a value unknown to go through `ozni_sema_unknown`, which reports it, or to be a line
+of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its reason.
+`G-CORE-UNREAD-FIELDS` (`scripts/rules_core.py unread-fields`) wants every field of
+`core/src/fields.def` and `core/src/estimate_fields.def` to be read by the core, or to be a line of
+[scripts/unread-fields.txt](../scripts/unread-fields.txt) with its reason.
 
 ## Writing goals
 

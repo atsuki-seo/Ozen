@@ -753,6 +753,63 @@ parents say how it is cleaned, by the `rule` declarations.
 **`source`**: where values come from (see [Records](#records)): `kind`, `title`,
 `publisher`, `url`, `retrieved`, `location` and `quote`.
 
+**`type`**: a record of fields, each `name: Type` with an optional range (`in 1..`) and
+default (`= 1`), as `type Options` in `std`. A type can extend another
+(`type HomeOptions : Options`) and inherits its fields and checks. A line
+`check CODE name: CONDITION else warn` adds a check.
+
+A check runs on the options block that `--options` selects, when the block's type is the type
+of the check or extends it. An options block of your own type is written
+`kitchen NAME : TYPE { ... }`. The condition compares two values with `<`, `<=`, `>` or `>=`; a
+value is a number, a quantity, a field of the block such as `cooks` (its default when the block
+leaves it out), or `kitchen.ENTRY.FIELD`. A check that reads `kitchen` runs only with a kitchen.
+When the condition does not hold, the check reports a diagnostic with its own code and name at
+the name of the block, one for each check that does not hold: `else warn` makes it a warning,
+`else info` an info, and without `else` (or with `else error`) it is an error. A condition of
+another form, such as `==`, `and` or `kitchen.has(Oven)`, or another word after `else`, is
+`checkForm` (TYP037), and the check does not run. The name selects it in `allow`, `warn` and `deny`. The `type Options` of `std`
+has one check, `SCH101 tooManyCooks`.
+
+The code is required: a check without one is `checkCode` (TYP036) and does not run. In your
+own types the code is three capital letters and three digits from 900 to 999, such as
+`TYP901`; another code is `checkCodeRange` (PKG013). A code of the registry, or one that
+another check already uses, is `checkCodeDuplicate` (PKG014). A check in `std` uses a code of
+the registry.
+
+<!-- file: crew.ozen -->
+```ozen
+type HomeOptions : Options {
+  check TYP901 bigCrew: cooks <= 2 else warn
+}
+
+kitchen today : HomeOptions {
+  cooks: 3
+}
+```
+
+<!-- run: ozen check --options today crew.ozen -->
+```text
+warning TYP901 bigCrew crew.ozen:5:9-5:14: big crew
+result ok errors=0 warnings=1 infos=0
+```
+
+<!-- file: crew.ozen -->
+```ozen
+type HomeOptions : Options {
+  check bigCrew: cooks <= 2 else warn
+}
+
+kitchen today : HomeOptions {
+  cooks: 3
+}
+```
+
+<!-- run: ozen check --options today crew.ozen -->
+```text
+error TYP036 checkCode crew.ozen:2:3-2:38 args=["HomeOptions", "none"]: check code
+result error errors=1 warnings=0 infos=0
+```
+
 `meta { ... }` is allowed in an `ingredient`, a `trait`, a `kind`, a `vessel` and an
 `action`. Its content must parse, and changing it changes neither the checks nor the
 schedule.
@@ -832,6 +889,132 @@ recipe sweetOmelet(servings: [unstated])
 <!-- run: ozen check --record sweetOmelet.ozen -->
 ```text
 warning SCH012 durationUnknown sweetOmelet.ozen:19:15-19:101 args=["fry"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+```
+
+## Built-in functions
+
+Seven functions are built in. They are called like actions, but only `split` is a step of
+its own and only `split` uses up its food.
+
+| Function | Arguments | Result |
+| --- | --- | --- |
+| `ceil(q)` | a quantity | `q` rounded up to a whole number of the base unit of its dimension (`ceil(2.5 min)` is `150 s`); each end of a range is rounded |
+| `floor(q)` | a quantity | the same, rounded down |
+| `min(a, b)` | two quantities of one dimension | the smaller, end by end for ranges |
+| `max(a, b)` | two quantities of one dimension | the larger, end by end for ranges (`max(1..3 min, 2 min)` is `120..180 s`) |
+| `len(xs)` | a list | the number of its items |
+| `volume(x)` | a food | its volume: its amount when that is a volume, or its mass divided by its `density`; `x` stays unused |
+| `split(x, amount)` | a food and an amount | two values: the portion of that amount and the rest; `x` is used up |
+
+They can be used wherever an expression can: in a step, in `repeat`
+(`repeat ceil(servings / 4) { ... }`), in `takes` (`takes max(wait, 2 min)`) and in a condition of
+`uses` (`Container<capacity >= volume(x) * 1.2>`).
+
+`split` takes the amount in the dimension of the food's amount, or a mass when the amount
+converts to one through `unitWeight` or `density` (`split(onion, 50 g)` for an onion counted in
+pieces). Its result is bound as `let (portion, rest) = split(x, amount)`. An amount over what
+there is is `insufficient`; a rest that no step uses is the info `leftoverPart`, not
+`unusedValue`.
+
+A missing or extra argument is `arity` (NAM012), a named argument `unknownArgument` (NAM013), an
+argument of another sort `type` (TYP015, as in `len(5 min)`), and `min` or `max` of two
+dimensions `dimension` (TYP001).
+
+<!-- file: gohan.ozen -->
+```ozen
+action stand(x: Food, wait: Time) -> x {
+  uses hands
+  takes max(wait, 2 min)
+}
+
+recipe gohan {
+  ingredients {
+    rice: 450 g
+  }
+  let (cooking, spare) = split(rice, 300 g)
+  let rested = cooking |> wash |> stand(1 min)
+}
+```
+
+<!-- run: ozen debug ir gohan.ozen -->
+```text
+ir gohan
+  %1 = in rice : Rice 450 g
+  %2 = op split %1 amount=300 g : Rice -> (Rice 300 g, Rice 150 g) [0 s]
+  %3 = op wash %2.1 : Rice -> Rice<prep has washed> 300 g [hands, Washing; 60..180 s]
+  %4 = op stand %3 wait=60 s : Rice<prep has washed> -> Rice<prep has washed> 300 g [hands; 120 s]
+info SCH009 criticalPath gohan.ozen:6:8-6:13 args=["300 s"]: critical path
+info LIN003 leftoverPart gohan.ozen:10:17-10:22 args=["spare", "150 g"]: leftover part
+result ok errors=0 warnings=0 infos=2
+```
+
+## Annotations
+
+An annotation is `@name` or `@name(arguments)` after the item it describes.
+`ozen debug annotations` lists the built-in annotations with the places each can be attached
+to. A statement is a `let` or an expression statement; an item is a dish inside `plate { ... }`
+or `assemble { ... }`. An annotation in another place is `annotationTarget` (TYP017); a missing
+or extra argument is `arity`, an unknown named argument `unknownArgument`, and a name that is
+neither built in nor a `property` that names a serving annotation is `unknownAnnotation`
+(NAM022).
+
+| Annotation | Attached to | Meaning |
+| --- | --- | --- |
+| `@allow(NAME, ...)` | anything | hides the diagnostics it names inside the item |
+| `@warn(NAME, ...)` | anything | makes them warnings |
+| `@deny(NAME, ...)` | anything | makes them errors |
+| `@expect(NAME, ...)` | anything | hides them, and is `expectUnfulfilled` (NAM018) when none of them occurs |
+| `@unattended` | action, variant, `takes` line | the step needs no attention while it runs ([Defining actions](#defining-actions)) |
+| `@source(...)` | `takes` line, field of `props` or `estimates`, `property`, action, variant, recipe, ingredient line, statement, plate | where a value comes from ([Defining actions](#defining-actions), [Records](#records)) |
+| `@deprecated` | unit | using the unit is `deprecated` (PKG012) |
+| `@needs(kitchen)` | field of a type | setting the field in an options block without a kitchen is `optionLevel` (TYP018), as `cleanup` of `Options` |
+| `@group(NAME)` | `let`, ingredient line | on a `let`, the steps of the statement are shown under the heading `NAME` in the recipe; on an ingredient line it changes nothing yet; the checks do not change |
+| `@useWithin(TIME)` | `let`, expression statement | the value is used within `TIME` after its step ends; the schedule keeps to it, or reports `useWithinMissed` (SCH011) |
+| `@sameVessel` | `let` | the step continues in the vessel that holds its input; a step that cannot is `annotationTarget` |
+| `@newVessel` | `let` | the step takes another vessel, or the same one washed, instead of the one that holds its input |
+| `@serveWithin(TIME)` | recipe, plate, item | the dish is served within `TIME` after it is done, or `serveWithinMissed` (SCH010) |
+| `@keepWarm(on: KIND, max: TIME)` | recipe, plate, item | the dish is held on `KIND` (such as `Stove`) from when it is done until it is served, for at most `TIME`; `max` is optional |
+| `@chilled` | recipe, plate, item | the dish is held in a `Fridge` until it is served |
+| `@frozen` | recipe, plate, item | the dish is held in a `Freezer` until it is served |
+| `@vessel(V or W)` | recipe | the vessel of the dish when a plate names none with `on`, and when the recipe is the entry |
+| `@fixed` | rule | another rule after the same trait cannot replace it (`unwashedHazard` or `allergen`) |
+| `@supplied(...)`, `@lines(...)`, `@notRecorded(...)` | see [Records](#records) | the marks of a record |
+| `@cue` | enum | its values become cues for `until:` ([Records](#records)) |
+
+`NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
+`strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
+`unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
+([Options and diners](#options-and-diners)), and an error of the category `SAF` stays an error
+(`fixedSeverity`, SAF002).
+
+`@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
+takes one of them. On a recipe they apply where its dish is plated. A `property` whose value is a
+serving annotation can be written as one: `std` has `@whileWarm`, `@piping`, `@beforeMelts` and
+`@justBeforeServe`. With a kitchen, a held dish occupies its equipment in the schedule
+(`hold` lines).
+
+<!-- file: cream.ozen -->
+```ozen
+recipe layeredCream {
+  ingredients {
+    cream: 200 ml
+  }
+  let whipped = whip(cream) @useWithin(10 min)
+  let rested = rest(whipped / 2, 20 min)
+  let layered = mix([rested, whipped / 2])
+}
+```
+
+<!-- run: ozen debug schedule -c 1 cream.ozen -->
+```text
+schedule layeredCream level=1 cooks=1
+  0..360 (180) %2 whip by cook1
+  360..1560 (1560) %3 rest unattended
+  1560..1560 (1560) %4 combine unattended
+  1560..1680 (1590) %5 mix by cook1
+  total 1680
+warning SCH011 useWithinMissed cream.ozen:5:29-5:47 args=["whipped", "1200 s", "600 s"]: use within missed
 result ok errors=0 warnings=1 infos=0
 ```
 
@@ -923,3 +1106,24 @@ result ok errors=0 warnings=0 infos=1
 `ozen check FILE` prints one line per diagnostic and a result line, and exits 1 when there
 is an error. `ozen check --format json FILE` prints the same as JSON, which is easier for
 tools and agents to read. [diagnostics.md](diagnostics.md) lists every diagnostic.
+
+`ozen debug MODE` prints what the compiler sees, for finding out why a check reports what it
+does. Without `FILE`, a mode reads the package in the current folder.
+
+| Mode | What it prints |
+| --- | --- |
+| `ast [--no-spans] [--rules] FILE` | the syntax tree of one file, without resolving names; `--rules` lists the grammar rules the file uses instead |
+| `modules` | each module of the package with its file |
+| `definitions [FILE]` | every definition, `std` and `estimates` included, as JSON |
+| `steps [FILE]` | each recipe's steps as calls, with the type and amount of each result |
+| `requires [FILE]` | the equipment each recipe needs |
+| `ir [FILE]` | the IR: each step with its states, amounts, equipment and time |
+| `schedule [FILE]` | the schedule, with a kitchen (`-k`) or without |
+| `record [FILE]` | each slot of a recipe with its origin, and each source line ([Records](#records)) |
+| `entry [--entry NAME] [FILE]` | the entry that a command would check |
+| `options [OPTIONS]` | the options block and the condition flags, each as an `options` block |
+| `embedded-std` | the source of `std` built into `ozen` |
+| `embedded-estimates` | the source of the package `estimates` built into `ozen` |
+| `annotations` | each built-in annotation and its targets |
+| `fields` | each field of each kind of declaration, with its type |
+| `std-check` | the result of the definition checks over the embedded `std` |
