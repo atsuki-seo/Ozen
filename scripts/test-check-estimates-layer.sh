@@ -198,7 +198,7 @@ expect denied-estimate "$ok" 0 -
 fresh
 sed -i 's/^info SCH009 .*/error SCH005 capacityShortage one.ozen:2:8-2:11 args=["Fridge", "2", "1"]: capacity shortage/' "$g/one.on"
 sed -i 's/^result .*/result error errors=2 warnings=1 infos=1/' "$g/one.on"
-expect schedule-error "$one" 1 '^tests/golden/one\.ozen: 2 errors with the estimates on and 1 off$'
+expect schedule-lost-off "$one" 1 'missing with the estimates off: error SCH005 '
 
 fresh
 printf 'error SCH005 capacityShortage one.ozen:2:8-2:11 args=["Fridge", "2", "1"]: capacity shortage\n' > "$g/one.sched-on"
@@ -380,35 +380,6 @@ printf 'tests/golden/gone.ozen\tgone.ozen:1:1-1:9\t60..120\tplain\n' >> "$work/u
 expect_until until-gone 'until-same: 1 same, 1 differ, 0 written-size, 0 changed inputs, 0 record checks' 1 \
   '^tests/golden/gone\.ozen: no such input$'
 
-# The schedule codes come from the files of the schedule layer.
-codes_tree() {
-  rm -rf "$work/tree"
-  mkdir -p "$work/tree/scripts" "$work/tree/core/src"
-  printf 'core/src/sched.c\tschedule\ncore/src/sema.c\tcheck\ngen:std_embedded\tcheck\n' > "$work/tree/scripts/layers.txt"
-  printf 'diag(s, OZNI_D_SCH_criticalPath);\ndiag(s, OZNI_D_MAC_fuelExhausted);\ndiag(s, OZNI_D_SCH_durationUnknown);\n' \
-    > "$work/tree/core/src/sched.c"
-  printf 'diag(s, OZNI_D_ASM_provisionalValue);\n' >> "$work/tree/core/src/sched.c"
-  printf 'diag(s, OZNI_D_SCH_longWait);\n' > "$work/tree/core/src/sema.c"
-  {
-    printf 'OZNI_DIAG(ASM007, ASM, provisionalValue, INFO)\nOZNI_DIAG(MAC001, MAC, fuelExhausted, ERROR)\n'
-    printf 'OZNI_DIAG(SCH008, SCH, longWait, INFO)\nOZNI_DIAG(SCH009, SCH, criticalPath, INFO)\n'
-    printf 'OZNI_DIAG(SCH012, SCH, durationUnknown, WARNING)\n'
-  } > "$work/tree/codes.def"
-}
-printf 'SCH012\nASM010\n' > "$work/no-time-codes.txt"
-tree_args=(--layer-list "$work/tree/scripts/layers.txt" --codes "$work/tree/codes.def" --time-codes "$work/no-time-codes.txt")
-codes_tree
-fresh
-expect schedule-from-layers "$ok" 0 '^schedule codes: MAC001, SCH009$' "${tree_args[@]}"
-printf 'core/src/sched.c\tcheck\ncore/src/sema.c\tschedule\n' > "$work/tree/scripts/layers.txt"
-fresh
-expect schedule-not-from-other-layers "$one" 1 'missing with the estimates off: info SCH009 ' "${tree_args[@]}"
-printf 'core/src/sema.c\tcheck\n' > "$work/tree/scripts/layers.txt"
-fresh
-expect schedule-empty 'check-estimates-layer: no schedule codes in the files of the schedule layer' 1 - "${tree_args[@]}"
-fresh
-expect schedule-printed "$ok" 0 '^schedule codes: MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011$'
-
 # A variant program: the core's diagnostics and the JSON IR with the times masked must be the same.
 vtest() { expect "$@" --variant "v=$work/variant"; }
 vfresh() {
@@ -503,7 +474,7 @@ rm -rf "$work/tests"
 mkdir -p "$g"
 expect blank-empty-input 'layer: 0 inputs, 0 differ, 0 skipped' 1 - --blank-input
 fresh
-expect summary-last "$ok" 0 '^schedule codes: '
+expect summary-last "$ok" 0 '^layer: '
 
 # The variants of a package.
 mkdir -p "$work/pkg"
