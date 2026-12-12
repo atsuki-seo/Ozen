@@ -261,7 +261,47 @@ static void members(const jw *w, ozni_index parent) {
   ozni_buf_puts(w->b, "]");
 }
 
-static void definition(const jw *w, const ozni_module *m, const ozni_def *d) {
+static bool ordered_axis(const jw *w, ozni_index mod, ozni_index name) {
+  ozni_index m, d;
+  if (!ozni_project_find(w->pr, mod, name, &m, &d)) {
+    return false;
+  }
+  const ozni_module *mm = ozni_project_module(w->pr, m);
+  const ozni_node *an = ozni_project_node(w->pr, mm->file, ((const ozni_def *)ozni_table_get(mm->defs, d))->node);
+  ozni_str kind = ozni_intern_get(w->pr->c->names, an->text2);
+  return an->kind == OZNI_N_Axis && an->text2 != 0 && kind.len == 7 && memcmp(kind.p, "ordered", 7) == 0;
+}
+
+static void until_param(const jw *w, ozni_index mod, const ozni_node *action) {
+  ozni_index output = 0;
+  for (ozni_index c = action->first; c != 0; c = nd(w, c)->next) {
+    output = nd(w, c)->kind == OZNI_N_Output ? nd(w, c)->first : output;
+  }
+  bool any = false;
+  for (ozni_index ta = output != 0 && nd(w, output)->kind == OZNI_N_TypeRef ? nd(w, output)->first : 0; ta != 0;
+       ta = nd(w, ta)->next) {
+    ozni_index alt = nd(w, ta)->kind == OZNI_N_TypeArgs ? nd(w, ta)->first : 0;
+    for (ozni_index a = alt != 0 ? nd(w, alt)->first : 0; a != 0; a = nd(w, a)->next) {
+      const ozni_node *an = nd(w, a);
+      bool seen = false;
+      for (ozni_index e = nd(w, alt)->first; e != a; e = nd(w, e)->next) {
+        seen = seen || (nd(w, e)->kind == OZNI_N_StateArg && nd(w, e)->text == an->text);
+      }
+      if (an->kind != OZNI_N_StateArg || seen || !ordered_axis(w, mod, an->text)) {
+        continue;
+      }
+      ozni_buf_puts(w->b, any ? ", " : ",{\"name\":\"until\",\"type\":{\"text\":\"until ");
+      ozni_str axis = ozni_intern_get(w->pr->c->names, an->text);
+      ozni_buf_put(w->b, axis.p, axis.len);
+      any = true;
+    }
+  }
+  if (any) {
+    ozni_buf_puts(w->b, "\",\"name\":\"until\"},\"default\":null}");
+  }
+}
+
+static void definition(const jw *w, ozni_index mod, const ozni_module *m, const ozni_def *d) {
   const ozni_node *n = nd(w, d->node);
   ozni_buf *b = w->b;
   bool first = true;
@@ -380,6 +420,9 @@ static void definition(const jw *w, const ozni_module *m, const ozni_def *d) {
     }
     ozni_buf_puts(b, "}");
   }
+  if (n->kind == OZNI_N_Action) {
+    until_param(w, mod, n);
+  }
   ozni_buf_puts(b, "]");
   key(w, "values", &first);
   ozni_buf_puts(b, "[");
@@ -458,7 +501,7 @@ static void definitions_body(const ozni_project *pr, ozni_buf *b, bool public) {
       }
       ozni_buf_puts(b, first ? "\n" : ",\n");
       first = false;
-      definition(&w, m, def);
+      definition(&w, mi, m, def);
     }
     for (ozni_index i = nd(&w, m->root)->first; i != 0; i = nd(&w, i)->next) {
       if (nd(&w, i)->kind == OZNI_N_Extend && nd(&w, i)->text2 != 0) {
