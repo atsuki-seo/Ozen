@@ -1,0 +1,12 @@
+ir salad
+  %1 = in carrot : Carrot 100 g
+  %2 = op wash %1 : Carrot -> Carrot<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %3 = op dry %2 : Carrot<prep has washed> -> Carrot 100 g [hands; 60 s]
+  %4 = in rice : Rice 100 g
+  %5 = op wash %4 : Rice -> Rice<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %6 = op soak %5 time=1800 s : Rice<prep has washed> -> Rice<prep has washed, prep has soaked(1800 s)> 100 g [Container; 1800 s; unattended]
+  %7 = op dry %6 : Rice<prep has washed, prep has soaked(1800 s)> -> Rice<prep has soaked(1800 s)> 100 g [hands; 60 s]
+info SCH009 criticalPath lacks-effect.ozen:6:8-6:13 args=["2040 s"]: critical path
+warning LIN005 unusedValue lacks-effect.ozen:11:7-11:12 args=["dried", "Carrot"]: unused value
+result ok errors=0 warnings=1 infos=1
+exit 0

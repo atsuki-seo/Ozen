@@ -1,0 +1,13 @@
+// args: debug ir
+action dry(x: Food<prep has washed>) -> x<prep lacks washed> {
+  uses hands
+  takes 1 min
+}
+recipe salad(servings: 1) {
+  ingredients {
+    carrot: 100 g
+    rice: 100 g
+  }
+  let dried = carrot |> wash |> dry
+  let soakedDry = rice |> wash |> soak(30 min) |> dry
+}

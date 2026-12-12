@@ -1,0 +1,20 @@
+// args: debug ir
+// args: debug schedule
+// args: check
+action settle(x: Food, time: Time) -> x {
+  takes time @unattended
+  waits: true
+}
+action stir(x: Food) -> x {
+  uses hands
+  takes 1 min
+  joins: true
+}
+action badMark(x: Food) -> x {
+  takes 1 min
+  waits: 3
+}
+recipe salad(servings: 1) {
+  ingredients { carrot: 100 g }
+  let done = carrot |> wash |> stir |> settle(5 min)
+}

@@ -1,0 +1,13 @@
+action unfry(x: Food) -> x<doneness lacks done> {
+  takes 1 min
+}
+action rawOnly(x: Food<doneness lacks done>) -> x {
+  takes 1 min
+}
+action unsalt(x: Food) -> x<nosuch lacks salted> {
+  takes 1 min
+}
+recipe salad(servings: 1) {
+  ingredients { carrot: 100 g }
+  let done = carrot |> rawOnly |> unfry
+}

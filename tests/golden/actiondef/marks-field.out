@@ -1,0 +1,22 @@
+ir salad
+  %1 = in carrot : Carrot 100 g
+  %2 = op wash %1 : Carrot -> Carrot<prep has washed> 100 g [hands, Washing; 60..180 s]
+  %3 = op stir %2 : Carrot<prep has washed> -> Carrot<prep has washed> 100 g [hands; 60 s]
+  %4 = op settle %3 time=300 s : Carrot<prep has washed> -> Carrot<prep has washed> 100 g [300 s; unattended]
+error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1
+schedule salad level=0
+  0..180 (60) %2 wash
+  180..240 (240) %3 stir
+  240..540 (540) %4 settle
+  total 540
+error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1
+error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type
+info SCH009 criticalPath marks-field.ozen:17:8-17:13 args=["540 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1

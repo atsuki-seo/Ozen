@@ -1,0 +1,14 @@
+type PressSpec : EquipmentSpec {
+  lacks: Count? in 1..
+  level: Count? in 1..
+}
+action press(x: Food, level: Count = 1 pcs) -> x {
+  takes 1 min
+}
+recipe waits(servings: 1) {
+  ingredients { tofu: Tofu 100 g }
+  let joins = tofu |> press(level: 2 pcs)
+}
+recipe lacks(servings: 1) {
+  let level = make waits
+}
