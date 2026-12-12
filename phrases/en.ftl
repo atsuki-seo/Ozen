@@ -365,6 +365,8 @@ diag-reversed-range = The range { $arg1 } runs from high to low; write the small
 diag-trait-argument-ignored = The arguments { $arg2 } of { $arg1 } are not read here; give the arguments of a trait in parentheses, as { $arg1 }(…)
 diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std
 diag-internal-limit = This input reaches the limit { $arg1 } of { $arg2 } inside the checker, so the result is not complete
+diag-reversed-data = The range { $arg2 } of { $arg1 } in the estimates runs from high to low, so the estimates do not use it
+diag-cut-size-key = The key { $arg1 } of nominalCutSize is not a cut style written once; the estimates use { $arg2 }
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 
 ## Text parts

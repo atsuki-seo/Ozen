@@ -187,6 +187,7 @@ bool ozni_sema_std(ozni_project *pr) {
   }
   ozni_sema_build_units(&s);
   ozni_sema_check_definitions(&s, true);
+  ozni_estimate_check_sizes(&s, pr, true);
   ozni_buf_discard(&s.narration);
   return !pr->c->oom;
 }
@@ -221,6 +222,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   ozni_sema_setup_configs(&s);
   if (pr->c->est.on) {
     ozni_estimate_check(pr, false);
+    ozni_estimate_check_sizes(&s, pr, false);
   }
   ozni_sema_load_rules(&s);
   s.plate_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));

@@ -44,5 +44,7 @@ void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used);
 ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n);
 void ozni_sema_estimate_stage(struct sema *s);
 void ozni_estimate_check(ozni_project *pr, bool bundled);
+void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled);
+bool ozni_estimate_cut_size(const ozni_qty *q, const ozni_dimvec *length);
 
 #endif

@@ -260,6 +260,8 @@ recipe salad(servings: 2) {
 | TYP035 | `traitArgumentIgnored` | The arguments <arg2> of <arg1> are not read here; give the arguments of a trait in parentheses, as <arg1>(…) |
 | TYP036 | `checkCode` | The check in <arg1> names no diagnostic (<arg2>); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std |
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
+| EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
+| EST012 | `cutSizeKey` | The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2> |
 
 ## Work loop
 

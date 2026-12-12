@@ -61,5 +61,8 @@ typedef struct ozni_est_request {
 
 bool ozni_sema_quantity(struct sema *s, ozni_index file, ozni_index node, ozni_qty *out);
 bool ozni_sema_find(struct sema *s, const char *name, ozni_index *file, ozni_index *node);
+bool ozni_sema_length(struct sema *s, ozni_dimvec *out);
+bool ozni_sema_reversed(struct sema *s, ozni_index file, ozni_index field);
+bool ozni_sema_enum_has(struct sema *s, ozni_index ef, ozni_index en, ozni_index name);
 
 #endif

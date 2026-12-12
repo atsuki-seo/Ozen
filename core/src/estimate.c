@@ -151,20 +151,25 @@ static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_
   return true;
 }
 
+bool ozni_estimate_cut_size(const ozni_qty *q, const ozni_dimvec *length) {
+  return q->known && memcmp(q->d.e, length->e, sizeof length->e) == 0 && ozni_rat_cmp(q->v.lo, ozni_rat_int(0)) > 0 &&
+         ozni_rat_cmp(q->v.lo, q->v.hi) <= 0;
+}
+
 static bool nominal(const reading *r, ozni_index style, const ozni_qty *at, ozni_qty *out) {
-  ozni_index pf, pn;
+  ozni_index pf, pn, last = 0;
   if (!ozni_sema_find(r->s, ITEM_nominalCutSize, &pf, &pn) || node_at(r, pf, pn)->first == 0 ||
       node_at(r, pf, node_at(r, pf, pn)->first)->kind != OZNI_N_Record) {
     return false;
   }
   for (ozni_index e = node_at(r, pf, node_at(r, pf, pn)->first)->first; e != 0; e = node_at(r, pf, e)->next) {
-    if (node_at(r, pf, e)->text == style && ozni_sema_quantity(r->s, pf, e, out) && out->known &&
-        memcmp(out->d.e, at->d.e, sizeof at->d.e) == 0 && ozni_rat_cmp(out->v.lo, ozni_rat_int(0)) > 0) {
-      note_source(r, pf, pn);
-      return true;
-    }
+    last = node_at(r, pf, e)->text == style ? e : last;
   }
-  return false;
+  if (last == 0 || !ozni_sema_quantity(r->s, pf, last, out) || !ozni_estimate_cut_size(out, &at->d)) {
+    return false;
+  }
+  note_source(r, pf, pn);
+  return true;
 }
 
 static bool thickness(const reading *r, const ozni_est_part *p, const ozni_qty *at, ozni_qty *out) {

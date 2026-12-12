@@ -284,6 +284,8 @@ export const ARG_KINDS = {
   traitArgumentIgnored: [],
   checkCode: [],
   internalLimit: [],
+  reversedData: [],
+  cutSizeKey: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

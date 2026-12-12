@@ -130,18 +130,6 @@ static void value(est_check *e, est_sort sort, const char *type, ozni_index fiel
   }
 }
 
-static void cut_size(est_check *e, ozni_str style, ozni_index value) {
-  const ozni_node *v = own(e, value);
-  ozni_buf b = {.a = e->k.pr->c->allocator};
-  ozni_str got;
-  if (v->kind != OZNI_N_Quantity || ozni_defcheck_quantity(&e->k, "Length", value, false, &b, &got) != OZNI_FAULT_NONE ||
-      not_positive(e, v)) {
-    ozni_str args[2] = {style, source_text(e, v)};
-    report(e, OZNI_D_EST_cutSizeValue, v->span.start, v->span.end, args, 2);
-  }
-  ozni_buf_discard(&b);
-}
-
 static ozni_index value_of(const est_check *e, ozni_index holder) {
   ozni_index c = own(e, holder)->first;
   while (c != 0 && own(e, c)->kind == OZNI_N_Annotation) {
@@ -150,23 +138,6 @@ static ozni_index value_of(const est_check *e, ozni_index holder) {
   return c;
 }
 
-static void cut_sizes(est_check *e, ozni_index property) {
-  ozni_index record = value_of(e, property);
-  if (record == 0) {
-    return;
-  }
-  if (own(e, record)->kind != OZNI_N_Record) {
-    ozni_str args[2] = {word(ITEM_nominalCutSize), source_text(e, own(e, record))};
-    report(e, OZNI_D_EST_cutSizeValue, own(e, record)->span.start, own(e, record)->span.end, args, 2);
-    return;
-  }
-  for (ozni_index c = own(e, record)->first; c != 0; c = own(e, c)->next) {
-    ozni_index v = own(e, c)->kind == OZNI_N_Entry ? value_of(e, c) : 0;
-    if (v != 0) {
-      cut_size(e, text(e, own(e, c)->text), v);
-    }
-  }
-}
 
 static void fields(est_check *e, ozni_index holder, const char *owner, bool stages);
 
@@ -294,6 +265,22 @@ static void origins(ozni_project *pr) {
   }
 }
 
+static void package_override(est_check *e, const ozni_node *n) {
+  ozni_project *pr = e->k.pr;
+  for (ozni_index em = pr->estimates_from; em != UINT32_MAX && em < pr->estimates_to; em++) {
+    const ozni_module *pm = ozni_project_module(pr, em);
+    for (ozni_index d = ozni_project_node(pr, pm->file, pm->root)->first; d != 0;
+         d = ozni_project_node(pr, pm->file, d)->next) {
+      const ozni_node *pn = ozni_project_node(pr, pm->file, d);
+      if (pn->text == n->text && pn->kind != OZNI_N_Extend) {
+        ozni_str args[2] = {text(e, n->text), ozni_intern_get(pr->c->names, pm->name)};
+        report(e, OZNI_D_EST_estimatesOverride, n->span.start, n->span.end, args, 2);
+        return;
+      }
+    }
+  }
+}
+
 void ozni_estimate_check(ozni_project *pr, bool bundled) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
@@ -305,13 +292,105 @@ void ozni_estimate_check(ozni_project *pr, bool bundled) {
               ozni_project_node(pr, e.levels.file, e.levels.node)->kind == OZNI_N_Axis;
     for (ozni_index d = own(&e, m->root)->first; d != 0 && !pr->c->oom; d = own(&e, d)->next) {
       const ozni_node *n = own(&e, d);
+      if (!bundled && n->kind != OZNI_N_Extend && n->text != 0) {
+        package_override(&e, n);
+      }
       if (n->kind == OZNI_N_Ingredient || (n->kind == OZNI_N_Extend && n->text2 != 0)) {
         e.ingredient = text(&e, n->text);
         sections(&e, d);
-      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
-        cut_sizes(&e, d);
+      } else if (n->kind != OZNI_N_Property && n->text != 0 && is(text(&e, n->text), ITEM_nominalCutSize)) {
+        ozni_str args[2] = {text(&e, n->text), word("none")};
+        report(&e, OZNI_D_EST_cutSizeKey, n->span.start, n->span.start + args[0].len, args, 2);
       }
     }
   }
   origins(pr);
+}
+
+static bool cut_style(struct sema *s, ozni_index key) {
+  ozni_index ef, en;
+  if (!ozni_sema_find(s, ITEM_CutStyle, &ef, &en)) {
+    return false;
+  }
+  return ozni_sema_enum_has(s, ef, en, key);
+}
+
+static void sizes_of(struct sema *s, est_check *e, ozni_index property, const ozni_dimvec *length) {
+  ozni_index record = value_of(e, property);
+  if (record == 0) {
+    return;
+  }
+  if (own(e, record)->kind != OZNI_N_Record) {
+    ozni_str args[2] = {word(ITEM_nominalCutSize), source_text(e, own(e, record))};
+    report(e, OZNI_D_EST_cutSizeValue, own(e, record)->span.start, own(e, record)->span.end, args, 2);
+    return;
+  }
+  for (ozni_index c = own(e, record)->first; c != 0; c = own(e, c)->next) {
+    const ozni_node *cn = own(e, c);
+    ozni_index v = cn->kind == OZNI_N_Entry ? value_of(e, c) : 0;
+    if (v == 0) {
+      continue;
+    }
+    ozni_str key = text(e, cn->text);
+    uint32_t key_end = cn->span.start + key.len;
+    ozni_index later = 0;
+    for (ozni_index d = cn->next; d != 0; d = own(e, d)->next) {
+      later = own(e, d)->kind == OZNI_N_Entry && own(e, d)->text == cn->text ? d : later;
+    }
+    if (later != 0 && value_of(e, later) != 0) {
+      ozni_str args[2] = {key, source_text(e, own(e, value_of(e, later)))};
+      report(e, OZNI_D_EST_cutSizeKey, cn->span.start, key_end, args, 2);
+      continue;
+    }
+    if (!cut_style(s, cn->text)) {
+      ozni_str args[2] = {key, word("none")};
+      report(e, OZNI_D_EST_cutSizeKey, cn->span.start, key_end, args, 2);
+      continue;
+    }
+    ozni_qty q;
+    if (!ozni_sema_quantity(s, e->k.file, c, &q) || !ozni_estimate_cut_size(&q, length)) {
+      ozni_str args[2] = {key, source_text(e, own(e, v))};
+      report(e, OZNI_D_EST_cutSizeValue, own(e, v)->span.start, own(e, v)->span.end, args, 2);
+    }
+  }
+}
+
+static void reversed_in(struct sema *s, est_check *e, ozni_index section, uint32_t depth) {
+  for (ozni_index c = own(e, section)->first; c != 0 && depth < 8; c = own(e, c)->next) {
+    const ozni_node *cn = own(e, c);
+    if (cn->kind == OZNI_N_Section) {
+      reversed_in(s, e, c, depth + 1);
+    } else if (cn->kind == OZNI_N_Field && value_of(e, c) != 0 && own(e, value_of(e, c))->kind != OZNI_N_Range &&
+               ozni_sema_reversed(s, e->k.file, c)) {
+      const ozni_node *v = own(e, value_of(e, c));
+      ozni_str args[2] = {text(e, cn->text), source_text(e, v)};
+      report(e, OZNI_D_EST_reversedData, v->span.start, v->span.end, args, 2);
+    }
+  }
+}
+
+void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
+  ozni_dimvec length;
+  if (!ozni_sema_length(s, &length)) {
+    return;
+  }
+  for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
+    const ozni_module *m = ozni_project_module(pr, mi);
+    if (m->is_std != bundled) {
+      continue;
+    }
+    est_check e = {.k = {.pr = pr, .mod = mi, .file = m->file}};
+    for (ozni_index d = own(&e, m->root)->first; d != 0 && !pr->c->oom; d = own(&e, d)->next) {
+      const ozni_node *n = own(&e, d);
+      if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
+        sizes_of(s, &e, d, &length);
+      }
+      for (ozni_index c = n->kind == OZNI_N_Ingredient || n->kind == OZNI_N_Extend ? n->first : 0; c != 0;
+           c = own(&e, c)->next) {
+        if (own(&e, c)->kind == OZNI_N_Section && is(text(&e, own(&e, c)->text), "estimates")) {
+          reversed_in(s, &e, c, 0);
+        }
+      }
+    }
+  }
 }

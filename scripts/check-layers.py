@@ -95,6 +95,7 @@ def main():
     ap.add_argument("--exceptions", default="scripts/layer-exceptions.txt")
     ap.add_argument("--diag-codes", default="core/src/diag_codes.def")
     ap.add_argument("--diag-layers", default="core/src/diag_layers.def")
+    ap.add_argument("--deciders", default="scripts/deciders.txt")
     a = ap.parse_args()
 
     malformed = 0
@@ -238,6 +239,24 @@ def main():
                     if pattern.search(plain, s, e):
                         hit("ask", p, fn, f"{fn} reads the output request {name}")
 
+    deciders = []
+    for n, line in data_lines(a.deciders) if os.path.exists(a.deciders) else ():
+        parts = line.split("\t")
+        if len(parts) != 3 or not parts[1].isdigit() or not parts[2].strip():
+            bad(f"{a.deciders}:{n}: want NAME<TAB>CALLS<TAB>REASON")
+            continue
+        deciders.append((parts[0], int(parts[1])))
+    for name, want in deciders:
+        call = re.compile(r"\b" + re.escape(name) + r"\s*\(")
+        got = 0
+        for p in sources:
+            if not p.endswith(".c"):
+                continue
+            plain = DIRECTIVE.sub("", text[p])
+            defs = {m.start(1) for m in FUNCTION.finditer(plain) if m.group(1) == name}
+            got += sum(1 for m in call.finditer(plain) if m.start() not in defs)
+        if got != want:
+            findings.append(("calls", name, f"{got} calls", f"want {want}: one function decides this, and only its callers call it"))
     if sources:
         for name in REQUESTS:
             if name not in seen_requests:

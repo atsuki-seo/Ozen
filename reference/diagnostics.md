@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 153 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 155 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -922,3 +922,15 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: MAC
 - Severity: error
 - Message: This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete
+
+## EST011 `reversedData`
+
+- Category: EST
+- Severity: warning
+- Message: The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it
+
+## EST012 `cutSizeKey`
+
+- Category: EST
+- Severity: warning
+- Message: The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2>

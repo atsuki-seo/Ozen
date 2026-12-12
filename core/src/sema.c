@@ -1127,8 +1127,21 @@ bool ozni_sema_prop_at(sema *s, ozni_index file, ozni_index field, ozni_qty *out
   if (v != nullptr && (v->kind == OZNI_N_Number || v->kind == OZNI_N_NumberRange)) {
     ozni_str digits = S(s, v->text);
     *out = (ozni_qty){0};
-    out->known = ival_parse(digits.p, digits.len, &out->v);
+    out->known = ival_parse(digits.p, digits.len, &out->v) && ozni_rat_cmp(out->v.lo, out->v.hi) <= 0;
     return out->known;
+  }
+  if (v != nullptr && v->kind == OZNI_N_Range && v->first != 0 && nd(s, file, v->first)->next != 0) {
+    ozni_index lo = v->first, hi = nd(s, file, lo)->next;
+    ozni_qty a, b;
+    ozni_index mod = mod_at_node(s, file, field);
+    *out = (ozni_qty){0};
+    if (nd(s, file, lo)->kind != OZNI_N_Quantity || nd(s, file, hi)->kind != OZNI_N_Quantity ||
+        !qty_of(s, mod, file, lo, &a, false) || !qty_of(s, mod, file, hi, &b, false) || !dims_equal(a.d, b.d) ||
+        ozni_rat_cmp(a.v.lo, b.v.hi) > 0) {
+      return false;
+    }
+    *out = (ozni_qty){.v = {a.v.lo, b.v.hi}, .d = a.d, .known = true};
+    return true;
   }
   if (v == nullptr || v->kind != OZNI_N_Quantity) {
     return false;
@@ -4635,6 +4648,10 @@ static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index 
   r->n = m;
 }
 
+static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name);
+
+bool ozni_sema_enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) { return enum_has(s, ef, en, name); }
+
 static bool enum_has(sema *s, ozni_index ef, ozni_index en, ozni_index name) {
   for (ozni_index v = nd(s, ef, en)->first; v != 0; v = nd(s, ef, v)->next) {
     if (nd(s, ef, v)->kind == OZNI_N_Value && nd(s, ef, v)->text == name) {
@@ -5750,6 +5767,42 @@ static value eval(sema *s, ozni_index node) {
 
 bool ozni_sema_quantity(sema *s, ozni_index file, ozni_index node, ozni_qty *out) {
   return ozni_sema_prop_at(s, file, node, out);
+}
+
+bool ozni_sema_reversed(sema *s, ozni_index file, ozni_index field) {
+  const ozni_node *v = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
+  ozni_ival iv;
+  if (v != nullptr && v->kind == OZNI_N_NumberRange) {
+    ozni_str t = S(s, v->text);
+    return ival_parse(t.p, t.len, &iv) && ozni_rat_cmp(iv.lo, iv.hi) > 0;
+  }
+  if (v != nullptr && v->kind == OZNI_N_Quantity) {
+    for (ozni_index c = v->first; c != 0; c = nd(s, file, c)->next) {
+      ozni_str t = S(s, nd(s, file, c)->text);
+      if (nd(s, file, c)->kind == OZNI_N_QtyPart && ival_parse(t.p, t.len, &iv) && ozni_rat_cmp(iv.lo, iv.hi) > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+  if (v != nullptr && v->kind == OZNI_N_Range && v->first != 0 && nd(s, file, v->first)->next != 0) {
+    ozni_qty a, b;
+    ozni_index mod = mod_at_node(s, file, field), lo = v->first, hi = nd(s, file, lo)->next;
+    return nd(s, file, lo)->kind == OZNI_N_Quantity && nd(s, file, hi)->kind == OZNI_N_Quantity &&
+           qty_of(s, mod, file, lo, &a, false) && qty_of(s, mod, file, hi, &b, false) && dims_equal(a.d, b.d) &&
+           ozni_rat_cmp(a.v.lo, b.v.hi) > 0;
+  }
+  return false;
+}
+
+bool ozni_sema_length(sema *s, ozni_dimvec *out) {
+  int k = dim_named(s, "Length");
+  memset(out, 0, sizeof *out);
+  if (k < 0) {
+    return false;
+  }
+  out->e[k] = 1;
+  return true;
 }
 
 bool ozni_sema_find(sema *s, const char *name, ozni_index *file, ozni_index *node) {

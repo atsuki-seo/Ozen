@@ -656,10 +656,6 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
     if (from == NONE && prelude != nullptr && defs_find(prelude, e->name) != NONE) {
       from = pr->prelude;
     }
-    ozni_index unused;
-    if (from == NONE) {
-      from = packaged_def(pr, mi, e->name, &unused);
-    }
     if (from != NONE && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
       ozni_str args[2] = {str_of(pr->c, e->name), str_of(pr->c, M(pr, from)->name)};
       diag_node(pr, OZNI_D_NAM_localOverride, m->file, node(pr, m->file, e->node), args, 2);
