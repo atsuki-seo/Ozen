@@ -25,7 +25,7 @@ typedef struct unit_info {
   ozni_ival f;
 } unit_info;
 
-typedef enum axis_kind : uint8_t { AX_TAGGED, AX_ORDERED, AX_SET } axis_kind;
+typedef enum axis_kind : uint8_t { AX_TAGGED, AX_ORDERED, AX_SET, AX_LEVEL } axis_kind;
 
 typedef struct value_args value_args;
 

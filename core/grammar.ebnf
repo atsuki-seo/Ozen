@@ -22,7 +22,7 @@
      word may be a field name or a named argument (word ':').
    - The declaration words (action alias axis bundle dimension dirt enum extend ingredient kind
      kitchen menu options property recipe rule source trait type unit vessel) and the words
-     after amount any as base before contains from on ordered plate set are matched by their text only where
+     after amount any as base before contains from level on ordered plate set are matched by their text only where
      the rules below name them, so they can also be names (kitchen.floor).
 *)
 
@@ -34,7 +34,7 @@ decl          := dimension | unit | axis | trait | ingredient | alias | kind | v
 
 dimension     := 'dimension' IDENT { ',' IDENT } annotations ;
 unit          := 'unit' IDENT [ ':' type_ref ] '=' ( 'base' | expr ) annotations ;
-axis          := 'axis' IDENT ':' [ 'ordered' | 'set' ] value_set annotations ;
+axis          := 'axis' IDENT ':' [ 'ordered' | 'set' | 'level' ] value_set annotations ;
 enum          := 'enum' IDENT [ ':' 'ordered' ] value_set annotations ;
 value_set     := '{' { SEP } [ value_item { list_sep value_item } ] { SEP } '}' ;
 value_item    := finer | enum_value ;

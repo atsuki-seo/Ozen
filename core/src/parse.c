@@ -1955,7 +1955,7 @@ static ozni_index decl(parser *p) {
       if (!axis) {
         advance(p);
       }
-      if (at_word(p, "ordered") || (axis && at_word(p, "set"))) {
+      if (at_word(p, "ordered") || (axis && (at_word(p, "set") || at_word(p, "level")))) {
         if (n != 0) {
           N(p, n)->text2 = cur(p)->text;
         }

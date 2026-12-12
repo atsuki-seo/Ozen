@@ -35,7 +35,10 @@ void ozni_sema_food_axes(sema *s, food *f) {
     st->file = afile;
     st->node = anode;
     ozni_str kind = S(s, nd(s, afile, anode)->text2);
-    st->kind = str_is(kind, "ordered") ? AX_ORDERED : str_is(kind, "set") ? AX_SET : AX_TAGGED;
+    st->kind = str_is(kind, "ordered") ? AX_ORDERED
+               : str_is(kind, "set")   ? AX_SET
+               : str_is(kind, "level") ? AX_LEVEL
+                                       : AX_TAGGED;
     if (st->kind == AX_SET) {
       st->set = ozni_table_new(s->c->arena, sizeof(set_item));
     } else {
