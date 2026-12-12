@@ -96,8 +96,6 @@ ozni_rat ozni_rat_ceil(ozni_rat a) {
   return ozni_rat_int(q);
 }
 
-bool ozni_rat_is_int(ozni_rat a) { return a.den == 1; }
-
 ozni_status ozni_ival_add(ozni_ival a, ozni_ival b, ozni_ival *out) {
   ozni_status st = ozni_rat_add(a.lo, b.lo, &out->lo);
   return st != OZNI_OK ? st : ozni_rat_add(a.hi, b.hi, &out->hi);

@@ -112,7 +112,6 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
                        ozni_index *out_def);
 bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,
                             ozni_index *out_node);
-ozni_index ozni_project_find_module(const ozni_project *pr, ozni_index name);
 ozni_index ozni_config_decl(const ozni_ctx *c, const ozni_ast *ast, ozni_index item, ozni_node_kind kind);
 bool ozni_config_copied(const ozni_project *pr, ozni_index file, ozni_index decl);
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,

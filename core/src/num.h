@@ -43,7 +43,6 @@ ozni_rat ozni_rat_neg(ozni_rat a);
 int ozni_rat_cmp(ozni_rat a, ozni_rat b);
 ozni_rat ozni_rat_floor(ozni_rat a);
 ozni_rat ozni_rat_ceil(ozni_rat a);
-bool ozni_rat_is_int(ozni_rat a);
 
 typedef struct ozni_ival {
   ozni_rat lo, hi;

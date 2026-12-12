@@ -1916,8 +1916,6 @@ bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, 
   return false;
 }
 
-ozni_index ozni_project_find_module(const ozni_project *pr, ozni_index name) { return find_module(pr, name); }
-
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,
                                ozni_index *defs, size_t cap) {
   const ozni_module *m = ozni_table_get(pr->modules, mod);
