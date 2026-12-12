@@ -175,10 +175,21 @@ def pure(r):
                 print("      | " + l)
 
 
+def function_bodies(path):
+    text = re.sub(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\\n])+'|\"(?:\\.|[^\"\\\n])*\"", " ",
+                  rulelib.read(path, "") or "", flags=re.S)
+    bodies = {}
+    for m in re.finditer(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", text, re.M):
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += {"{": 1, "}": -1}.get(text[end], 0)
+            end += 1
+        bodies.setdefault(m.group(1), []).append(text[m.end():end])
+    return bodies
+
+
 def defined_functions(path):
-    text = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', " ", rulelib.read(path, "") or "", flags=re.S)
-    return set(re.findall(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{",
-                          text, re.M))
+    return set(function_bodies(path))
 
 
 def value_arg_names():
@@ -197,15 +208,24 @@ def string_literals(path):
 
 
 def state(r):
-    names = [l.strip() for l in rulelib.lines("scripts/state-functions.txt") if l.strip() and not l.startswith("#")]
-    in_state = defined_functions("core/src/state.c")
-    in_sema = defined_functions("core/src/sema.c")
+    rows = [l.split() for l in rulelib.lines("scripts/state-functions.txt") if l.strip() and not l.startswith("#")]
+    names = [row[0] for row in rows]
+    matchers = [row[0] for row in rows if row[1:] == ["matcher"]]
+    parts = [row[0] for row in rows if row[1:] == ["part"]]
+    bodies = {path: function_bodies(path) for path in ("core/src/state.c", "core/src/sema.c")}
+    in_state = set(bodies["core/src/state.c"])
+    in_sema = set(bodies["core/src/sema.c"])
     r.none("listed functions not defined in core/src/state.c", names, [n for n in names if n not in in_state])
     r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
     args = value_arg_names()
     named = ["%s:%d: \"%s\"" % (path, line, text) for path in ("core/src/state.c", "core/src/sema.c")
              for line, text in string_literals(path) if text in args]
     r.none("value arguments named by a literal", args, named)
+    r.eq("matchers in the list", 1, len(matchers))
+    calls = ["%s: %s calls %s" % (path, fn, part) for path in sorted(bodies) for fn, texts in sorted(bodies[path].items())
+             if fn not in matchers and fn not in parts
+             for part in parts if any(re.search(r"\b%s\s*\(" % re.escape(part), text) for text in texts)]
+    r.none("functions that call a part of the matcher", parts, calls)
 
 
 def std_embed(r):

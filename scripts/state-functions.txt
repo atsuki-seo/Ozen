@@ -1,5 +1,7 @@
-# NAME: a function of the states, axes, requirements, effects and until: of a food; it is defined in core/src/state.c
-# and not in core/src/sema.c (G-CORE-STATE).
+# NAME [ROLE]: a function of the states, axes, requirements, effects and until: of a food; it is defined in
+# core/src/state.c and not in core/src/sema.c (G-CORE-STATE). ROLE matcher marks the one function that matches a food
+# against a type, for a requirement and a result type alike; ROLE part marks a function of that match, which no
+# function of core/src/state.c or core/src/sema.c calls but the matcher and its parts.
 ozni_sema_food_axes
 ozni_sema_copy_axes
 ozni_sema_initial_value
@@ -16,10 +18,10 @@ args_style
 args_size
 type_matches
 value_args_match
-satisfies_alt
-alts_ok
-type_fits
-ozni_sema_matches
+satisfies_alt part
+alts_ok part
+type_fits part
+ozni_sema_matches matcher
 ozni_sema_contains_ok
 say_coarser
 effect_args
