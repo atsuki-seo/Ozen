@@ -40,6 +40,13 @@ typedef struct axis_state {
   bool written;
 } axis_state;
 
+typedef struct set_item {
+  ozni_index item;
+  ozni_index args;
+} set_item;
+
+enum { MATCH_ARGS = 1, MATCH_NO_CONTAINS = 2 };
+
 typedef struct cand {
   ozni_index type;
   ozni_index file;
@@ -532,6 +539,37 @@ void ozni_sema_ir_dump(sema *s, ozni_index name);
 void ozni_sema_put_json_rat(ozni_buf *b, ozni_rat r);
 void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
 void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
+ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
+food *ozni_sema_food_copy(sema *s, const food *src);
+void ozni_sema_put_value(sema *s, ozni_buf *b, const value *v);
+bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfile, ozni_index pnode, ozni_index name,
+                       uint32_t depth);
+ozni_index ozni_sema_output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output);
+value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
+                        uint32_t np);
+void ozni_sema_food_axes(sema *s, food *f);
+bool ozni_sema_copy_axes(sema *s, food *f, const food *src);
+ozni_index ozni_sema_initial_value(const sema *s, const axis_state *st);
+int ozni_sema_axis_value_index(const sema *s, const axis_state *st, ozni_index name);
+bool ozni_sema_find_axis(sema *s, ozni_index file, ozni_index name, ozni_index *xf, ozni_index *xn);
+bool ozni_sema_food_has(sema *s, const food *f, ozni_index name);
+bool ozni_sema_alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type, unsigned mode);
+bool ozni_sema_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type);
+bool ozni_sema_contains_ok(sema *s, const food *f, ozni_index afile, ozni_index cnode, unsigned mode);
+bool ozni_sema_output_satisfies(sema *s, const food *f, ozni_index afile, ozni_index type, unsigned mode);
+void ozni_sema_apply_effects(sema *s, food *f, ozni_index afile, ozni_index output_type, const value *params,
+                             const ozni_index *pnames, const bool *set, uint32_t np, ozni_index cfile,
+                             const ozni_node *call);
+bool ozni_sema_effects_lost(sema *s, const food *f, ozni_index afile, ozni_index output_type);
+bool ozni_sema_effect_values_ok(sema *s, ozni_index afile, ozni_index output, const value *params,
+                                const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
+                                const ozni_node *call);
+bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
+                              ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn);
+const ozni_node *ozni_sema_ordered_output_arg(sema *s, ozni_index afile, ozni_index anode, ozni_index axis);
+void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
+                           ozni_index anode, const food *in, food *out, bool has_time, bool timed);
+void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {
   return ozni_project_node(s->pr, file, i);
@@ -591,6 +629,48 @@ static inline int str_order(ozni_str x, ozni_str y) {
 
 static inline bool is_annotation(sema *s, ozni_index file, ozni_index node, const char *name) {
   return nd(s, file, node)->kind == OZNI_N_Annotation && str_is(S(s, nd(s, file, node)->text), name);
+}
+
+static inline const ozni_def *def_at(const sema *s, ozni_index m, ozni_index d) {
+  return ozni_table_get(mod_at(s, m)->defs, d);
+}
+
+static inline ozni_index field_first(const sema *s, ozni_index file, ozni_index decl, const char *name) {
+  for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), name)) {
+      return c;
+    }
+  }
+  return 0;
+}
+
+static inline bool composite(const food *f) { return f->comps != nullptr; }
+
+static inline uint32_t leaves(const food *f) { return composite(f) ? ozni_table_count(f->comps) : 1; }
+
+static inline const food *leaf(const food *f, uint32_t i) {
+  return composite(f) ? *(food *const *)ozni_table_get(f->comps, i) : f;
+}
+
+static inline food *leaf_of(food *f, uint32_t i) {
+  return composite(f) ? *(food *const *)ozni_table_get(f->comps, i) : f;
+}
+
+static inline cand self_cand(const food *f) { return (cand){f->type, f->file, f->node, f->part, f->pfile, f->pnode}; }
+
+static inline ozni_index field_type_node(const sema *s, ozni_index file, ozni_index field) {
+  ozni_index c = nd(s, file, field)->first;
+  return c != 0 && nd(s, file, c)->kind != OZNI_N_Default ? c : 0;
+}
+
+static inline ozni_index field_default(const sema *s, ozni_index file, ozni_index field) {
+  for (ozni_index c = nd(s, file, field)->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Default) {
+      return nd(s, file, c)->first;
+    }
+  }
+  return 0;
 }
 
 #endif
