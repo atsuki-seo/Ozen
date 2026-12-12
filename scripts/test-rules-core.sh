@@ -216,6 +216,25 @@ expect std-embed-differs "$r" 1 "std-embed: 2 checks, 1 failed" std-embed
 fake "$r" scripts/concat-std.sh 'exit 0'
 expect std-embed-empty-input "$r" 1 "std-embed: 2 checks, 2 failed" std-embed
 
+# state
+state_repo() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/core/src" "$r/scripts"
+  printf '# NAME: a function of the states\nozni_sema_apply_until\n\nleaf_effects\n' > "$r/scripts/state-functions.txt"
+  printf 'void ozni_sema_apply_until(sema *s,\n                           int x) {\n}\n\nstatic void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
+  printf 'void ozni_sema_apply_until(sema *s,\n                           int x);\n/* static void leaf_effects(sema *s) { */\nstatic void call_action(sema *s) {\n  ozni_sema_apply_until(s, 1);\n}\n' > "$r/core/src/sema.c"
+  printf '%s\n' "$r"
+}
+r=$(state_repo)
+expect state-clean "$r" 0 "state: 2 checks, 0 failed" state
+r=$(state_repo); printf 'void ozni_sema_apply_until(sema *s, int x) {\n}\n' >> "$r/core/src/sema.c"
+expect state-defined-in-sema "$r" 1 "state: 2 checks, 1 failed" state
+r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
+expect state-not-in-state "$r" 1 "state: 2 checks, 1 failed" state
+r=$(new_repo)
+expect state-empty-input "$r" 1 "state: 2 checks, 2 failed" state
+
 # unit with ctest
 r=$(new_repo)
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
