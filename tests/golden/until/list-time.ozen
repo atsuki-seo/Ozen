@@ -1,6 +1,7 @@
 // args: debug ir
 ingredient QuailEgg : Hazard {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {

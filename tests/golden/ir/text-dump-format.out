@@ -1,11 +1,11 @@
 ir tamanegiItame
   %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=dice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=dice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in rice : Rice 300 g
-  %5 = op soak %4 time=1800 s : Rice -> Rice<prep has soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-  %6 = op fry %3 time=300 s heat=medium : Onion<shape: cut(dice, 3 mm)> -> Onion<doneness: done, browning: light, shape: cut(dice, 3 mm)> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %5 = op soak %4 time=1800 s : Rice -> Rice<hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %6 = op fry %3 time=300 s heat=medium : Onion<form: pieces(dice, 3 mm), skin: removed> -> Onion<doneness: done, browning: light, form: pieces(dice, 3 mm), skin: removed> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
 info SCH009 criticalPath text-dump-format.ozen:2:8-2:21 args=["1800 s"]: critical path
-warning LIN005 unusedValue text-dump-format.ozen:9:7-9:13 args=["soaked", "Rice<prep has soaked(1800 s)>"]: unused value
+warning LIN005 unusedValue text-dump-format.ozen:9:7-9:13 args=["soaked", "Rice<hydration: soaked(1800 s)>"]: unused value
 result ok errors=0 warnings=1 infos=1
 exit 0

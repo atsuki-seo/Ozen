@@ -2,7 +2,7 @@ recipe gohan
   rice : Rice 300 g
   %1 = split(rice, 300 g) : (Rice 300 g, Rice 0 g)
   %2 = discard(%1.2)
-  %3 = wash(%1.1) : Rice<prep has washed> 300 g
+  %3 = wash(%1.1) : Rice<surface has wet> 300 g
 info SCH009 criticalPath exact-amount.ozen:2:8-2:13 args=["180 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,9 +1,9 @@
 // args: check
-action pourBroth(soup: Mixture<contains Onion<shape: cut>>) -> soup {
+action pourBroth(soup: Mixture<contains Onion<form: pieces>>) -> soup {
   uses hands
   takes 1 min
 }
-recipe bothCut -> Mixture<contains Onion<shape: cut>> {
+recipe bothCut -> Mixture<contains Onion<form: pieces>> {
   ingredients {
     onion: 2 pcs
     water: 400 ml
@@ -13,7 +13,7 @@ recipe bothCut -> Mixture<contains Onion<shape: cut>> {
   let diced = second |> peel |> cut(style: dice)
   let soup = mix([sliced, diced, water])
 }
-recipe halfCut -> Mixture<contains Onion<shape: cut>> {
+recipe halfCut -> Mixture<contains Onion<form: pieces>> {
   ingredients {
     onion: 2 pcs
     water: 400 ml

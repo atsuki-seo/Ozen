@@ -1,11 +1,11 @@
 ir nimono
   %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=slice size=3 mm : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in carrot : Carrot 1 pcs
-  %5 = op peel %4 : Carrot -> Carrot<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %6 = op cut %5 style=rollCut size=20 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 20 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op peel %4 : Carrot -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %6 = op cut %5 style=rollCut size=20 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 20 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
 info SCH009 criticalPath group-display-only.ozen:2:8-2:14 args=["300 s"]: critical path
-warning LIN005 unusedValue group-display-only.ozen:7:7-7:15 args=["onionCut", "Onion<shape: cut(slice, 3 mm)>"]: unused value
+warning LIN005 unusedValue group-display-only.ozen:7:7-7:15 args=["onionCut", "Onion<form: pieces(slice, 3 mm), skin: removed>"]: unused value
 result ok errors=0 warnings=1 infos=1
 exit 0

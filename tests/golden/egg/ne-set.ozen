@@ -1,4 +1,4 @@
-action dry(x: Food<prep != washed>) -> x {
+action dry(x: Food<surface != wet>) -> x {
   uses hands; takes 1 min
 }
 recipe soakedOnly {

@@ -1,12 +1,12 @@
 ir salad
   %1 = in lettuce : Lettuce 100 g
-  %2 = op tear %1 : Lettuce -> Lettuce<shape: cut(biteSize)> 100 g [hands; 30..120 s]
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
 ir dessert
   %1 = in ice : VanillaIce 100 g
   %2 = op layer %1 : VanillaIce -> VanillaIce 100 g [hands, Vessel; 60..180 s]
 ir dinner
   %1 = in lettuce : Lettuce 100 g
-  %2 = op tear %1 : Lettuce -> Lettuce<shape: cut(biteSize)> 100 g [hands; 30..120 s]
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
   %3 = in ice : VanillaIce 100 g
   %4 = op layer %3 : VanillaIce -> VanillaIce 100 g [hands, Vessel; 60..180 s]
   wave 1

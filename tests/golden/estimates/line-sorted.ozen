@@ -10,7 +10,8 @@ source appleNotes {
 }
 
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -21,7 +22,8 @@ ingredient Taro : Vegetable {
 }
 
 ingredient Yam : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {

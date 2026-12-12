@@ -1,5 +1,5 @@
 // args: check
-action sear(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = charred) -> x<doneness: done> {
+action sear(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = charred) -> x<doneness: done> {
   uses hands, HeatSource<stovetop>, FryingPan
   takes time
 }

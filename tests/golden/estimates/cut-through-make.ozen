@@ -1,6 +1,7 @@
 // args: check --entry dinner
 ingredient Hake : Fish, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   parts {
     fillet
     head

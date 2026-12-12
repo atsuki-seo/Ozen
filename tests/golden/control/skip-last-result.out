@@ -1,7 +1,7 @@
 recipe porkGinger
   pork : Pork 600 g
   rice : Rice 300 g
-  %1 = wash(pork) : Pork<prep has washed> 600 g
+  %1 = wash(pork) : Pork<surface has wet> 600 g
 info ASM002 noPlating skip-last-result.ozen:2:8-2:18 args=["porkGinger"]: no plating
 info ASM004 unlimitedEquipment skip-last-result.ozen:2:8-2:18: unlimited equipment
 info SCH009 criticalPath skip-last-result.ozen:2:8-2:18 args=["180 s"]: critical path

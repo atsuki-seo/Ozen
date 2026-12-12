@@ -1,6 +1,7 @@
 // args: check
 ingredient Pebble : Vegetable {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: hard
   }

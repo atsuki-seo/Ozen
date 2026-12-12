@@ -1,8 +1,8 @@
 recipe tamagoyaki
   egg : Egg 1 pcs
-  %1 = crack(egg) : Egg<shape: cracked> 1 pcs
-  %2 = fry(%1, 180..300 s) : Egg<doneness: done, shape: cracked> 1 pcs
-  %3 = fry(%2, ?) : Egg<doneness: done, shape: cracked> 1 pcs
+  %1 = crack(egg) : Egg<shell: open> 1 pcs
+  %2 = fry(%1, 180..300 s) : Egg<doneness: done, shell: open> 1 pcs
+  %3 = fry(%2, ?) : Egg<doneness: done, shell: open> 1 pcs
 info SCH009 criticalPath range-units-steps.ozen:2:8-2:18 args=["330 s"]: critical path
 error TYP033 reversedRange range-units-steps.ozen:7:26-7:38 args=["5 min..3 min"]: reversed range
 result error errors=1 warnings=0 infos=1

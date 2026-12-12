@@ -1,7 +1,7 @@
-error TYP029 declarationKind kind-ingredient-parent.ozen:5:30-5:33 args=["Pot", "trait", "kind"]: declaration kind
-error TYP029 declarationKind kind-ingredient-parent.ozen:5:35-5:41 args=["starch", "trait", "dirt"]: declaration kind
-error TYP029 declarationKind kind-ingredient-parent.ozen:5:43-5:47 args=["Mass", "trait", "dimension"]: declaration kind
-error TYP029 declarationKind kind-ingredient-parent.ozen:5:49-5:53 args=["Heat", "trait", "enum"]: declaration kind
-info SCH009 criticalPath kind-ingredient-parent.ozen:8:8-8:13 args=["120 s"]: critical path
+error TYP029 declarationKind kind-ingredient-parent.ozen:6:30-6:33 args=["Pot", "trait", "kind"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:6:35-6:41 args=["starch", "trait", "dirt"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:6:43-6:47 args=["Mass", "trait", "dimension"]: declaration kind
+error TYP029 declarationKind kind-ingredient-parent.ozen:6:49-6:53 args=["Heat", "trait", "enum"]: declaration kind
+info SCH009 criticalPath kind-ingredient-parent.ozen:10:8-10:13 args=["120 s"]: critical path
 result error errors=4 warnings=0 infos=1
 exit 1

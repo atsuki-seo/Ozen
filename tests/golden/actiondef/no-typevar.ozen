@@ -1,9 +1,10 @@
 // args: check
-action steam(x: Q<shape: peeled>) -> x<doneness: done> {
+action steam(x: Q<skin: removed>) -> x<doneness: done> {
   uses hands, Pot; takes 2 min
 }
 ingredient U : Vegetable {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 action blanch(x: U) -> x<doneness: par> {
   uses hands, Pot; takes 1 min

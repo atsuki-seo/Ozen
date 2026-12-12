@@ -1,7 +1,7 @@
 ir friedEgg
   %1 = in egg : Egg 1 pcs
-  %2 = op crack %1 : Egg -> Egg<shape: cracked> 1 pcs [hands, MixingBowl; 12..30 s]
-  %3 = op fry %2 time=[unstated] heat=medium : Egg<shape: cracked> -> Egg<doneness: done, shape: cracked> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
+  %2 = op crack %1 : Egg -> Egg<shell: open> 1 pcs [hands, MixingBowl; 12..30 s]
+  %3 = op fry %2 time=[unstated] heat=medium : Egg<shell: open> -> Egg<doneness: done, shell: open> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; ?]
 error REC004 positionMissing time-unknown-ir.ozen:2:8-2:16 args=["servings"]: position missing
 error REC005 sourceMissing time-unknown-ir.ozen:2:8-2:16 args=["friedEgg"]: source missing
 error REC004 positionMissing time-unknown-ir.ozen:3:17-3:27 args=["egg"]: position missing

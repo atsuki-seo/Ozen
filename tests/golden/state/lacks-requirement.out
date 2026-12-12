@@ -1,6 +1,6 @@
 info SCH009 criticalPath lacks-requirement.ozen:9:8-9:13 args=["300 s"]: critical path
 warning LIN005 unusedValue lacks-requirement.ozen:16:7-16:15 args=["unwashed", "Carrot"]: unused value
-warning LIN005 unusedValue lacks-requirement.ozen:17:7-17:10 args=["wet", "Carrot<prep has washed>"]: unused value
+warning LIN005 unusedValue lacks-requirement.ozen:17:7-17:10 args=["wet", "Carrot<surface has wet>"]: unused value
 error TYP006 stateRequired lacks-requirement.ozen:17:13-17:22 args=["dust", "x", "b |> wash"]: state required
 warning LIN005 unusedValue lacks-requirement.ozen:18:7-18:12 args=["dried", "Carrot"]: unused value
 result error errors=1 warnings=3 infos=1

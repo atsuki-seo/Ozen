@@ -1,0 +1,10 @@
+// args: debug steps
+recipe sticks {
+  ingredients { carrot: 1 pcs }
+  let sliced = carrot |> cut(slice, 5 mm)
+  let sticks = sliced |> cut(julienne, 2 mm)
+}
+recipe peeledSticks {
+  ingredients { carrot: 1 pcs }
+  let sticks = carrot |> peel |> cut(julienne, 2 mm)
+}

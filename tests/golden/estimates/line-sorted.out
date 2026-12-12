@@ -1,5 +1,5 @@
-info SCH009 criticalPath line-sorted.ozen:34:8-34:12 args=["840 s"]: critical path
-info ASM010 estimatedDuration line-sorted.ozen:39:16-39:60 args=["simmer", "480..840 s", "heating"]: estimated duration
+info SCH009 criticalPath line-sorted.ozen:36:8-36:12 args=["840 s"]: critical path
+info ASM010 estimatedDuration line-sorted.ozen:41:16-41:60 args=["simmer", "480..840 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=appleNotes,zebraNotes
 result ok errors=0 warnings=0 infos=2
 exit 0

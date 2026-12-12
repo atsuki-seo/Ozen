@@ -1,6 +1,6 @@
 error TYP029 declarationKind parent-kind.ozen:2:19-2:25 args=["starch", "trait", "dirt"]: declaration kind
 error TYP029 declarationKind parent-kind.ozen:2:27-2:30 args=["Pot", "trait", "kind"]: declaration kind
 error TYP029 declarationKind parent-kind.ozen:2:32-2:36 args=["Mass", "trait", "dimension"]: declaration kind
-info SCH009 criticalPath parent-kind.ozen:5:8-5:13 args=["120 s"]: critical path
+info SCH009 criticalPath parent-kind.ozen:6:8-6:13 args=["120 s"]: critical path
 result error errors=3 warnings=0 infos=1
 exit 1

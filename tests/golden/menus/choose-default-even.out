@@ -1,6 +1,6 @@
 recipe steamedRice
   rice : Rice 300 g
-  %1 = soak(rice) : Rice<prep has soaked(1800 s)> 300 g
+  %1 = soak(rice) : Rice<hydration: soaked(1800 s)> 300 g
   %2 = cookRice(%1) : CookedRice 300 g
 menu dinner
   %1 = make steamedRice() : CookedRice 300 g

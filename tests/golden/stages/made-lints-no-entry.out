@@ -1,6 +1,6 @@
 info SCH009 criticalPath made-lints-no-entry.ozen:2:8-2:12 args=["360 s"]: critical path
 error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: servings unknown
-warning LIN005 unusedValue made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<prep has washed>"]: unused value
+warning LIN005 unusedValue made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: unused value
 info SCH009 criticalPath made-lints-no-entry.ozen:12:8-12:17 args=["180 s"]: critical path
 warning LIN005 unusedValue made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unused value
 info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: critical path

@@ -1,8 +1,8 @@
 ir onionSoup
   %1 = in onion : Onion 1 pcs
-  %2 = op peel %1 : Onion -> Onion<shape: peeled> 1 pcs [hands, WorkSurface; 60..120 s]
-  %3 = op cut %2 style=dice size=10 mm : Onion<shape: peeled> -> Onion<shape: cut(dice, 10 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op simmer %3 time=720 s heat=low until=doneness >= done : Onion<shape: cut(dice, 10 mm)> -> Onion<doneness: done, shape: cut(dice, 10 mm)> 1 pcs [HeatSource<stovetop>, Pot; 720 s]
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=dice size=10 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op simmer %3 time=720 s heat=low until=doneness >= done : Onion<form: pieces(dice, 10 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 10 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 720 s]
 info SCH009 criticalPath until-timed.ozen:2:8-2:17 args=["1020 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

@@ -1,7 +1,7 @@
 // args: check
 // args: check --strict
-action largeDice(x: Food<shape: cut(dice, 30..40 mm)>) -> x { takes 0 s }
-recipe overlap -> Carrot<shape: cut(dice, 30..40 mm)> {
+action largeDice(x: Food<form: pieces(dice, 30..40 mm)>) -> x { takes 0 s }
+recipe overlap -> Carrot<form: pieces(dice, 30..40 mm)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, dice, 25..35 mm)
 }

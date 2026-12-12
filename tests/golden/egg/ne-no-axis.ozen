@@ -1,5 +1,5 @@
 // args: debug steps
-action fill(x: Food<shape != peeled>) -> x {
+action fill(x: Food<skin != removed>) -> x {
   uses hands; takes 1 min
 }
 recipe waterCup {

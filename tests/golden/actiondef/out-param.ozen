@@ -1,5 +1,5 @@
 // args: debug steps
-action cure(x: Food) -> x<doneness: done, prep has salted> {
+action cure(x: Food) -> x<doneness: done, surface has coated(Salt)> {
   uses hands; takes 1 min
 }
 action torch(time: Time, x: Food) -> x<browning: light> {

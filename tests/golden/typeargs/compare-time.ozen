@@ -1,6 +1,6 @@
-action steamed(x: Rice<prep has soaked(time >= 30 min)>) -> x { takes 0 s }
-action quickRinse(x: Rice<prep has soaked(time < 1 min)>) -> x { takes 0 s }
-action fineMince(x: Food<shape: cut(size <= 5 mm)>) -> x { takes 0 s }
+action steamed(x: Rice<hydration: soaked(time >= 30 min)>) -> x { takes 0 s }
+action quickRinse(x: Rice<hydration: soaked(time < 1 min)>) -> x { takes 0 s }
+action fineMince(x: Food<form: pieces(size <= 5 mm)>) -> x { takes 0 s }
 recipe soakedRice {
   ingredients {
     brief: Rice 100 g

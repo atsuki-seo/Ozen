@@ -1,0 +1,12 @@
+recipe unpeeled
+  onion : Onion 1 pcs
+  %1 = cut(onion, slice) : Onion<form: pieces(slice, 3 mm)> 1 pcs
+recipe peeled
+  onion : Onion 1 pcs
+  %1 = peel(onion) : Onion<skin: removed> 1 pcs
+  %2 = cut(%1, slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
+info SCH009 criticalPath skin-cut-refused.ozen:2:8-2:16 args=["180 s"]: critical path
+error TYP006 stateRequired skin-cut-refused.ozen:4:16-4:21 args=["cut", "x", "onion"]: state required
+info SCH009 criticalPath skin-cut-refused.ozen:6:8-6:14 args=["300 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1

@@ -1,7 +1,7 @@
 recipe gohan
   rice : Rice 300 g
   pork : Pork 100 g
-  %1 = wash(rice) : Rice<prep has washed> 300 g
+  %1 = wash(rice) : Rice<surface has wet> 300 g
 info ASM002 noPlating kitchen-local-name.ozen:2:8-2:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: unlimited equipment
 info SCH009 criticalPath kitchen-local-name.ozen:2:8-2:13 args=["180 s"]: critical path

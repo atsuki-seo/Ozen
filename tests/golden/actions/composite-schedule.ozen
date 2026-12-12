@@ -1,5 +1,5 @@
 // args: debug schedule --options today
-action prepOnion(x: Food<Peelable, shape: whole>) -> x<shape: cut(dice, 3 mm)> {
+action prepOnion(x: Food<Peelable, form: whole>) -> x<form: pieces(dice, 3 mm)> {
   steps {
     let peeled = peel(x)
     let cubed = cut(peeled, style: dice)

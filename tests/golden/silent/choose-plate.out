@@ -1,6 +1,6 @@
 ir lunch
   %1 = in rice : Rice 150 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 150 g [hands, Washing; 60..180 s]
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 150 g [hands, Washing; 60..180 s]
   %3 = buy Naan : Naan 2 pcs
   %4 = buy Lettuce : Lettuce 50 g
   wave 1

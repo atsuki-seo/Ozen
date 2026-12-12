@@ -1,6 +1,7 @@
 // args: check
 ingredient Taro : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -10,7 +11,8 @@ ingredient Taro : Vegetable, SkinEdible {
   }
 }
 ingredient Yam : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -25,7 +27,8 @@ ingredient Yam : Vegetable, SkinEdible {
   }
 }
 ingredient Lotus : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {

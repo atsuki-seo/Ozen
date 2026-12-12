@@ -4,7 +4,8 @@ type Texture {
   firmness: Hardness = hard
 }
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: medium
   }

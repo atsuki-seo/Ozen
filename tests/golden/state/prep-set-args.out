@@ -1,8 +1,8 @@
 recipe gohan
   rice : Rice 300 g
-  %1 = wash(rice) : Rice<prep has washed> 300 g
-  %2 = soak(%1, 1800 s) : Rice<prep has washed, prep has soaked(1800 s)> 300 g
-  %3 = soak(%2, 2700 s) : Rice<prep has washed, prep has soaked(2700 s)> 300 g
+  %1 = wash(rice) : Rice<surface has wet> 300 g
+  %2 = soak(%1, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
+  %3 = soak(%2, 2700 s) : Rice<surface has wet, hydration: soaked(2700 s)> 300 g
 info SCH009 criticalPath prep-set-args.ozen:2:8-2:13 args=["4680 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

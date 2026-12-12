@@ -1,8 +1,9 @@
 // args: check
 ingredient Onion : Vegetable {
-  axes: shape
+  axes: form, skin, surface, temp
+  initial: { temp: room }
 }
-action peel(x: Food) -> x<shape: peeled> {
+action peel(x: Food) -> x<skin: removed> {
   uses hands
   takes 1 min
 }

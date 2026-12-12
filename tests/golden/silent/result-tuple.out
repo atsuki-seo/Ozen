@@ -1,4 +1,4 @@
 info SCH009 criticalPath result-tuple.ozen:2:8-2:18 args=["180 s"]: critical path
-error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<shape: cut(slice, 3 mm)>"]: output mismatch
+error TYP019 outputMismatch result-tuple.ozen:2:22-2:47 args=["buriSlices", "Buri<form: pieces(slice, 3 mm)>"]: output mismatch
 result error errors=1 warnings=0 infos=1
 exit 1

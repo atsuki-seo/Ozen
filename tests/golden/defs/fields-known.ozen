@@ -19,11 +19,11 @@ trait Tuberous {
 trait Burner : Capability {
   modes: lowFlame, highFlame
 }
-ingredient Starch
-ingredient Fibre
+ingredient Starch { axes: form, surface, temp; initial: { temp: room } }
+ingredient Fibre { axes: form, surface, temp; initial: { temp: room } }
 ingredient Taro : Vegetable, Tuberous {
-  axes: doneness, shape
-  initial: { doneness: raw }
+  axes: doneness, form, surface, temp
+  initial: { doneness: raw, temp: room }
   leaves: sap
   contains: { Starch: 10..20 %, Fibre: 80..90 % }
   props {

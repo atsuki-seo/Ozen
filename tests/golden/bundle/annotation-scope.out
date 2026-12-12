@@ -1,4 +1,4 @@
-warning LIN005 unusedValue annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<prep has washed>"]: unused value
+warning LIN005 unusedValue annotation-scope.ozen:14:7-14:13 args=["boiled", "Rice<surface has wet>"]: unused value
 info ASM007 provisionalValue annotation-scope.ozen:14:16-14:28 args=["wash"]: provisional value
 warning PKG012 deprecated annotation-scope.ozen:22:12-22:18 args=["cc"]: deprecated
 info ASM004 unlimitedEquipment annotation-scope.ozen:32:6-32:12: unlimited equipment

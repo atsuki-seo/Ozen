@@ -1,8 +1,8 @@
 ir lunch
   %1 = in rice : Rice 225 g
-  %2 = op wash %1 : Rice -> Rice<prep has washed> 225 g [hands, Washing; 60..180 s]
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 225 g [hands, Washing; 60..180 s]
   %3 = in tofu : Tofu 100 g
-  %4 = op cut %3 style=dice size=3 mm : Tofu -> Tofu<shape: cut(dice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op cut %3 style=dice size=3 mm : Tofu -> Tofu<form: pieces(dice, 3 mm)> 100 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   wave 1
   %5 = plate perPerson choice { %2 dish=plainRice: 3, %4 dish=dicedTofu: 1 } on Donburi [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue choose-servings.ozen:6:16-6:26 args=["wash"]: provisional value

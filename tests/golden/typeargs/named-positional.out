@@ -1,12 +1,12 @@
 info SCH009 criticalPath named-positional.ozen:4:8-4:13 args=["180 s"]: critical path
 info SCH009 criticalPath named-positional.ozen:8:8-8:16 args=["180 s"]: critical path
-warning LIN005 unusedValue named-positional.ozen:17:7-17:17 args=["inPosition", "Carrot<shape: cut(dice, 30 mm)>"]: unused value
-warning LIN005 unusedValue named-positional.ozen:18:7-18:13 args=["inName", "Carrot<shape: cut(dice, 30 mm)>"]: unused value
-warning LIN005 unusedValue named-positional.ozen:19:7-19:20 args=["largePosition", "Carrot<shape: cut(dice, 50 mm)>"]: unused value
+warning LIN005 unusedValue named-positional.ozen:17:7-17:17 args=["inPosition", "Carrot<form: pieces(dice, 30 mm)>"]: unused value
+warning LIN005 unusedValue named-positional.ozen:18:7-18:13 args=["inName", "Carrot<form: pieces(dice, 30 mm)>"]: unused value
+warning LIN005 unusedValue named-positional.ozen:19:7-19:20 args=["largePosition", "Carrot<form: pieces(dice, 50 mm)>"]: unused value
 error TYP006 stateRequired named-positional.ozen:19:23-19:48 args=["byPosition", "x", "third |> cut(dice, 50 mm)"]: state required
-warning LIN005 unusedValue named-positional.ozen:20:7-20:16 args=["largeName", "Carrot<shape: cut(dice, 50 mm)>"]: unused value
+warning LIN005 unusedValue named-positional.ozen:20:7-20:16 args=["largeName", "Carrot<form: pieces(dice, 50 mm)>"]: unused value
 error TYP006 stateRequired named-positional.ozen:20:19-20:45 args=["byName", "x", "fourth |> cut(dice, 50 mm)"]: state required
-warning LIN005 unusedValue named-positional.ozen:21:7-21:17 args=["otherStyle", "Carrot<shape: cut(slice, 30 mm)>"]: unused value
+warning LIN005 unusedValue named-positional.ozen:21:7-21:17 args=["otherStyle", "Carrot<form: pieces(slice, 30 mm)>"]: unused value
 error TYP006 stateRequired named-positional.ozen:21:20-21:46 args=["byName", "x", "fifth |> cut(slice, 30 mm)"]: state required
 result error errors=3 warnings=5 infos=2
 exit 1

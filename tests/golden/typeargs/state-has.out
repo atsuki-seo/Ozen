@@ -4,8 +4,8 @@ File state-has.ozen
       TypeRef Rice
         TypeArgs
           Alt
-            StateArg prep has
-              Name washed
+            StateArg surface has
+              Name wet
     Takes
       Quantity 0 s
 exit 0

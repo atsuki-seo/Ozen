@@ -1,6 +1,6 @@
 info SCH009 criticalPath shape.ozen:6:8-6:16 args=["120 s"]: critical path
 info SCH009 criticalPath shape.ozen:12:8-12:21 args=["180 s"]: critical path
-error TYP019 outputMismatch shape.ozen:12:25-12:50 args=["tupleDeclared", "Buri<shape: cut(slice, 3 mm)>"]: output mismatch
+error TYP019 outputMismatch shape.ozen:12:25-12:50 args=["tupleDeclared", "Buri<form: pieces(slice, 3 mm)>"]: output mismatch
 info SCH009 criticalPath shape.ozen:18:8-18:22 args=["120 s"]: critical path
 error TYP019 outputMismatch shape.ozen:18:26-18:36 args=["singleDeclared", "(Buri<back>, Buri<belly>)"]: output mismatch
 info SCH009 criticalPath shape.ozen:24:8-24:19 args=["3060 s"]: critical path

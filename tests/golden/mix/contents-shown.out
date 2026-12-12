@@ -2,27 +2,27 @@ recipe onionSoup
   onion : Onion 2 pcs
   water : Water 400 ml
   %1 = split(onion, 1 pcs) : (Onion 1 pcs, Onion 1 pcs)
-  %2 = peel(%1.1) : Onion<shape: peeled> 1 pcs
-  %3 = cut(%2, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
-  %4 = peel(%1.2) : Onion<shape: peeled> 1 pcs
-  %5 = cut(%4, style: dice) : Onion<shape: cut(dice, 3 mm)> 1 pcs
-  %6 = combine([%3, water]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 548.26..649.988 g
-  %7 = mix(%6) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 548.26..649.988 g
-  %8 = combine([%7, %5]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water, contains Onion<shape: cut(dice, 3 mm)>> 698.26..899.988 g
-  %9 = simmer(%8, 600 s) : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water, contains Onion<doneness: done, shape: cut(dice, 3 mm)>> 698.26..899.988 g
+  %2 = peel(%1.1) : Onion<skin: removed> 1 pcs
+  %3 = cut(%2, style: slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
+  %4 = peel(%1.2) : Onion<skin: removed> 1 pcs
+  %5 = cut(%4, style: dice) : Onion<form: pieces(dice, 3 mm), skin: removed> 1 pcs
+  %6 = combine([%3, water]) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g
+  %7 = mix(%6) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g
+  %8 = combine([%7, %5]) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Onion<form: pieces(dice, 3 mm), skin: removed>> 698.26..899.988 g
+  %9 = simmer(%8, 600 s) : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Onion<doneness: done, form: pieces(dice, 3 mm), skin: removed>> 698.26..899.988 g
 recipe twoSlices
   onion : Onion 2 pcs
   water : Water 400 ml
   %1 = split(onion, 1 pcs) : (Onion 1 pcs, Onion 1 pcs)
-  %2 = peel(%1.1) : Onion<shape: peeled> 1 pcs
-  %3 = cut(%2, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
-  %4 = peel(%1.2) : Onion<shape: peeled> 1 pcs
-  %5 = cut(%4, style: slice) : Onion<shape: cut(slice, 3 mm)> 1 pcs
-  %6 = combine([%3, %5, water]) : Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
-  %7 = simmer(%6, 600 s) : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
+  %2 = peel(%1.1) : Onion<skin: removed> 1 pcs
+  %3 = cut(%2, style: slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
+  %4 = peel(%1.2) : Onion<skin: removed> 1 pcs
+  %5 = cut(%4, style: slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
+  %6 = combine([%3, %5, water]) : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 698.26..899.988 g
+  %7 = simmer(%6, 600 s) : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 698.26..899.988 g
 menu lunch
-  %1 = make onionSoup() : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water, contains Onion<doneness: done, shape: cut(dice, 3 mm)>> 698.26..899.988 g
-  %2 = make twoSlices() : Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water> 698.26..899.988 g
+  %1 = make onionSoup() : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Onion<doneness: done, form: pieces(dice, 3 mm), skin: removed>> 698.26..899.988 g
+  %2 = make twoSlices() : Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 698.26..899.988 g
   %3 = store(%1)
   %4 = store(%2)
 info SCH009 criticalPath contents-shown.ozen:3:8-3:17 args=["1020 s"]: critical path

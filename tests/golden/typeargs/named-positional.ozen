@@ -1,7 +1,7 @@
-action byPosition(x: Food<shape: cut(dice, 20..40 mm)>) -> x { takes 0 s }
-action byName(x: Food<shape: cut(size: 20..40 mm, style: dice)>) -> x { takes 0 s }
-action sizeOnly(x: Food<shape: cut(size: 20..40 mm)>) -> x { takes 0 s }
-recipe named -> Carrot<shape: cut(style: dice, size: 20..40 mm)> {
+action byPosition(x: Food<form: pieces(dice, 20..40 mm)>) -> x { takes 0 s }
+action byName(x: Food<form: pieces(size: 20..40 mm, style: dice)>) -> x { takes 0 s }
+action sizeOnly(x: Food<form: pieces(size: 20..40 mm)>) -> x { takes 0 s }
+recipe named -> Carrot<form: pieces(style: dice, size: 20..40 mm)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, size: 30 mm, style: dice)
 }

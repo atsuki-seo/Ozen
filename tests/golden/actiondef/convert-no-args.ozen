@@ -2,7 +2,7 @@
 action boilDown(x: Water) -> Water<doneness: done> {
   uses hands, Pot; takes 5 min
 }
-action steamRice(x: Rice<prep has washed>) -> CookedRice {
+action steamRice(x: Rice<surface has wet>) -> CookedRice {
   uses RiceCooking; takes 40 min
 }
 recipe gohan {

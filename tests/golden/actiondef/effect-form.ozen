@@ -5,7 +5,7 @@ action a1(x: Food) -> x<doneness >= done> {
 action a2(x: Food) -> x<doneness <= done> {
   uses hands; takes 1 min
 }
-action a3(x: Food) -> x<shape != inShell> {
+action a3(x: Food) -> x<shell != intact> {
   uses hands; takes 1 min
 }
 action a4(x: Food) -> x<doneness: done | browning: light> {

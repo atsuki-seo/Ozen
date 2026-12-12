@@ -1,2 +1,2 @@
 // args: debug ast --no-spans
-action a(x: Onion<shape: peeled>, y: Onion<shape: cut>) { takes 0 s }
+action a(x: Onion<skin: removed>, y: Onion<form: pieces>) { takes 0 s }

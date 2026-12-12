@@ -4,11 +4,11 @@ File alternatives.ozen
       TypeRef Food
         TypeArgs
           Alt
-            StateArg shape :
-              Name peeled
+            StateArg skin :
+              Name removed
           Alt
             BareArg SkinEdible
-            StateArg shape :
+            StateArg form :
               Name whole
     Takes
       Quantity 0 s

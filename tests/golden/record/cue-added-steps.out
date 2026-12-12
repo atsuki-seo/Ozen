@@ -1,7 +1,7 @@
 recipe riceCake
   rice : Rice 300 g
-  %1 = wash(rice) : Rice<prep has washed> 300 g
-  %2 = warmGently(%1, until: sticky) : Rice<doneness: par, prep has washed> 300 g
+  %1 = wash(rice) : Rice<surface has wet> 300 g
+  %2 = warmGently(%1, until: sticky) : Rice<doneness: par, surface has wet> 300 g
 error REC004 positionMissing cue-added-steps.ozen:6:8-6:16 args=["servings"]: position missing
 error REC005 sourceMissing cue-added-steps.ozen:6:8-6:16 args=["riceCake"]: source missing
 error REC004 positionMissing cue-added-steps.ozen:7:17-7:28 args=["rice"]: position missing

@@ -1,14 +1,14 @@
-action soakedLong(x: Rice<prep has soaked(nosuch)>) -> x { takes 0 s }
-action soakedFor(x: Rice<prep has soaked(length >= 30 min)>) -> x { takes 0 s }
-action cutDeep(x: Food<shape: cut(style: dice, depth: 3 mm)>) -> x { takes 0 s }
-action cutKnown(x: Food<shape: cut(style: dice, size: 3 mm)>) -> x { takes 0 s }
-action shave(x: Food, style: CutStyle) -> x<shape: cut(style, thickness: 1 mm)> { takes 1 min }
-action press(x: Food) -> x<shape: cut(flat)> { takes 1 min }
-recipe sliced -> Carrot<shape: cut(nonsense)> {
+action soakedLong(x: Rice<hydration: soaked(nosuch)>) -> x { takes 0 s }
+action soakedFor(x: Rice<hydration: soaked(length >= 30 min)>) -> x { takes 0 s }
+action cutDeep(x: Food<form: pieces(style: dice, depth: 3 mm)>) -> x { takes 0 s }
+action cutKnown(x: Food<form: pieces(style: dice, size: 3 mm)>) -> x { takes 0 s }
+action shave(x: Food, style: CutStyle) -> x<form: pieces(style, thickness: 1 mm)> { takes 1 min }
+action press(x: Food) -> x<form: pieces(flat)> { takes 1 min }
+recipe sliced -> Carrot<form: pieces(nonsense)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, style: slice)
 }
-recipe named -> Carrot<shape: cut(kind: slice)> {
+recipe named -> Carrot<form: pieces(kind: slice)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, style: slice)
 }

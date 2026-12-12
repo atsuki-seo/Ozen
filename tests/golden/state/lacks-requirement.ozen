@@ -1,8 +1,8 @@
-action dry(x: Food<prep has washed>) -> x<prep lacks washed> {
+action dry(x: Food<surface has wet>) -> x<surface lacks wet> {
   uses hands
   takes 1 min
 }
-action dust(x: Food<prep lacks washed>) -> x {
+action dust(x: Food<surface lacks wet>) -> x {
   uses hands
   takes 1 min
 }

@@ -1,0 +1,9 @@
+// args: debug steps
+action sweat(x: Food<skin: removed>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe sweated {
+  ingredients { onion: 1 pcs }
+  let diced = onion |> peel |> cut(dice, 5 mm) |> sweat
+}

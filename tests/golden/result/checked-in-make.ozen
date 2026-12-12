@@ -1,11 +1,11 @@
 // args: check
-recipe slicedOnion(size: Length = 3 mm) -> Onion<shape: cut(slice, 3 mm)> {
+recipe slicedOnion(size: Length = 3 mm) -> Onion<form: pieces(slice, 3 mm)> {
   ingredients {
     onion: 1 pcs
   }
   let sliced = cut(peel(onion), slice, size)
 }
-recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<shape: cut(slice, 3 mm)>> {
+recipe onionWater(size: Length = 3 mm) -> Mixture<contains Onion<form: pieces(slice, 3 mm)>> {
   ingredients {
     onion: 1 pcs
     water: 100 ml

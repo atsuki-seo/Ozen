@@ -1,6 +1,6 @@
 info SCH009 criticalPath contains-leaves.ozen:6:8-6:15 args=["420 s"]: critical path
 info SCH009 criticalPath contains-leaves.ozen:16:8-16:15 args=["420 s"]: critical path
-error TYP026 containsMismatch contains-leaves.ozen:16:27-16:53 args=["halfCut", "contains Onion<shape: cut>", "Mixture<contains Onion<shape: cut(slice, 3 mm)>, contains Onion<shape: peeled>, contains Water>"]: contains mismatch
+error TYP026 containsMismatch contains-leaves.ozen:16:27-16:55 args=["halfCut", "contains Onion<form: pieces>", "Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Onion<skin: removed>, contains Water>"]: contains mismatch
 info SCH009 criticalPath contains-leaves.ozen:26:8-26:21 args=["480 s"]: critical path
 info SCH009 criticalPath contains-leaves.ozen:37:8-37:21 args=["480 s"]: critical path
 error TYP006 stateRequired contains-leaves.ozen:46:13-46:17 args=["pourBroth", "soup", "soup"]: state required

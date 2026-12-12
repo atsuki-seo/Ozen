@@ -1,17 +1,17 @@
 info SCH009 criticalPath partly.ozen:4:8-4:15 args=["180 s"]: critical path
-info TYP019 outputMismatch partly.ozen:4:19-4:54 args=["overlap", "Carrot<shape: cut(dice, 25..35 mm)>"]: output mismatch
+info TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm)>"]: output mismatch
 info SCH009 criticalPath partly.ozen:8:8-8:16 args=["180 s"]: critical path
-warning LIN005 unusedValue partly.ozen:14:7-14:12 args=["large", "Carrot<shape: cut(dice, 32..38 mm)>"]: unused value
-warning LIN005 unusedValue partly.ozen:15:7-15:12 args=["mixed", "Carrot<shape: cut(dice, 25..35 mm)>"]: unused value
+warning LIN005 unusedValue partly.ozen:14:7-14:12 args=["large", "Carrot<form: pieces(dice, 32..38 mm)>"]: unused value
+warning LIN005 unusedValue partly.ozen:15:7-15:12 args=["mixed", "Carrot<form: pieces(dice, 25..35 mm)>"]: unused value
 info TYP006 stateRequired partly.ozen:15:15-15:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: state required
 error TYP006 stateRequired partly.ozen:16:15-16:44 args=["largeDice", "x", "apart |> cut(dice, 10..20 mm)"]: state required
 result error errors=1 warnings=2 infos=4
 exit 1
 info SCH009 criticalPath partly.ozen:4:8-4:15 args=["180 s"]: critical path
-warning TYP019 outputMismatch partly.ozen:4:19-4:54 args=["overlap", "Carrot<shape: cut(dice, 25..35 mm)>"]: output mismatch
+warning TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm)>"]: output mismatch
 info SCH009 criticalPath partly.ozen:8:8-8:16 args=["180 s"]: critical path
-warning LIN005 unusedValue partly.ozen:14:7-14:12 args=["large", "Carrot<shape: cut(dice, 32..38 mm)>"]: unused value
-warning LIN005 unusedValue partly.ozen:15:7-15:12 args=["mixed", "Carrot<shape: cut(dice, 25..35 mm)>"]: unused value
+warning LIN005 unusedValue partly.ozen:14:7-14:12 args=["large", "Carrot<form: pieces(dice, 32..38 mm)>"]: unused value
+warning LIN005 unusedValue partly.ozen:15:7-15:12 args=["mixed", "Carrot<form: pieces(dice, 25..35 mm)>"]: unused value
 warning TYP006 stateRequired partly.ozen:15:15-15:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: state required
 error TYP006 stateRequired partly.ozen:16:15-16:44 args=["largeDice", "x", "apart |> cut(dice, 10..20 mm)"]: state required
 result error errors=1 warnings=4 infos=2

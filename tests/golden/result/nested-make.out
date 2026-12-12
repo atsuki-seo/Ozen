@@ -1,6 +1,6 @@
 info SCH009 criticalPath nested-make.ozen:2:8-2:13 args=["360 s"]: critical path
 info SCH009 criticalPath nested-make.ozen:6:8-6:13 args=["180 s"]: critical path
-error TYP019 outputMismatch nested-make.ozen:6:38-6:69 args=["inner", "Tomato<shape: cut(slice, 10 mm)>"] via nested-make.ozen:3:14-3:36, nested-make.ozen:13:14-13:37: output mismatch
+error TYP019 outputMismatch nested-make.ozen:6:38-6:71 args=["inner", "Tomato<form: pieces(slice, 10 mm)>"] via nested-make.ozen:3:14-3:36, nested-make.ozen:13:14-13:37: output mismatch
 info SCH009 criticalPath nested-make.ozen:12:6-12:12 args=["420 s"]: critical path
 result error errors=1 warnings=0 infos=3
 exit 1

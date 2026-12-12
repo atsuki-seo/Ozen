@@ -1,6 +1,7 @@
 // args: check
 ingredient Nori : starch, Pot, Mass {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 recipe salad {
   ingredients {

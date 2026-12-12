@@ -3,10 +3,10 @@ recipe caseA
   %1 = store(rice/2)
   %2 = store(rice/2)
   %3 = store(rice/2)
-  %4 = wash(rice) : Rice<prep has washed> 1200 g
+  %4 = wash(rice) : Rice<surface has wet> 1200 g
 recipe caseB
   rice : Rice 1200 g
-  %1 = wash(rice) : Rice<prep has washed> 1200 g
+  %1 = wash(rice) : Rice<surface has wet> 1200 g
   %2 = store(rice/2)
 recipe caseC
   rice : Rice 1200 g
@@ -21,7 +21,7 @@ recipe caseD
   %2 = split(rice, 800 g) : (Rice 800 g, Rice 0 g)
   %3 = store(%2.1)
   %4 = store(%2.2)
-  %5 = wash(rice) : Rice<prep has washed> 1200 g
+  %5 = wash(rice) : Rice<surface has wet> 1200 g
 recipe caseE
   rice : Rice 1200 g
   %1 = store(rice/3)
@@ -58,7 +58,7 @@ recipe boundE
 recipe caseI
   tomato : Tomato 3 pcs
   %1 = store(tomato/2)
-  %2 = wash(tomato) : Tomato<prep has washed> 3 pcs
+  %2 = wash(tomato) : Tomato<surface has wet> 3 pcs
 info SCH009 criticalPath part-forms.ozen:3:8-3:13 args=["180 s"]: critical path
 error LIN002 insufficient part-forms.ozen:9:9-9:17 args=["rice", "600 g", "0 g"]: insufficient
 error LIN002 insufficient part-forms.ozen:10:8-10:12 args=["rice", "1200 g", "0 g"]: insufficient

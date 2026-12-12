@@ -1,6 +1,7 @@
 // args: debug steps
 ingredient Boar : Meat, Hazard {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     density: 1.00 g/ml
   }

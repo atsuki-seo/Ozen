@@ -1,8 +1,9 @@
 // args: check
 ingredient Patty : Meat {
-  axes: doneness
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
-action shapePatty(x: Food<shape != inShell>) -> Patty {
+action shapePatty(x: Food<shell != intact>) -> Patty {
   uses hands
   takes 2 min
 }
@@ -18,7 +19,8 @@ recipe hamburg {
   }
 }
 ingredient Paste {
-  axes: []
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 action grindPaste(x: Food) -> Paste {
   uses hands

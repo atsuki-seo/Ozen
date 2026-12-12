@@ -1,12 +1,12 @@
 // args: debug steps
-enum Mash { pureed, lumpy }
-action chop(x: Food<shape: peeled>, style: CutStyle, size: Length = 3 mm) -> x<shape: cut(style, size)> {
+enum Mash { blended, lumpy }
+action chop(x: Food<skin: removed>, style: CutStyle, size: Length = 3 mm) -> x<form: pieces(style, size)> {
   uses hands, CuttingSurface; takes 1 min
 }
-action steep(x: Food, time: Time) -> x<prep has soaked(time)> {
+action steep(x: Food, time: Time) -> x<hydration: soaked(time)> {
   uses Container; takes 1 min
 }
-action mash(x: Food, to: Mash) -> x<shape: to> {
+action mash(x: Food, to: Mash) -> x<form: to> {
   uses hands; takes 1 min
 }
 recipe chopped {
@@ -16,6 +16,6 @@ recipe chopped {
     carrot: 1 pcs
   }
   let diced = onion |> peel |> chop(dice, 5 mm) |> steep(10 min)
-  let smooth = potato |> mash(pureed)
+  let smooth = potato |> mash(blended)
   let chunky = carrot |> mash(lumpy)
 }

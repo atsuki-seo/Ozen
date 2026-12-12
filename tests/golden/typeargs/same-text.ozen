@@ -1,13 +1,13 @@
-action medium(x: Carrot<shape: cut(dice, 20..40 mm)>) -> x { takes 0 s }
-recipe fitsResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+action medium(x: Carrot<form: pieces(dice, 20..40 mm)>) -> x { takes 0 s }
+recipe fitsResult -> Carrot<form: pieces(dice, 20..40 mm)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, dice, 30 mm)
 }
-recipe largeResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+recipe largeResult -> Carrot<form: pieces(dice, 20..40 mm)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, dice, 50 mm)
 }
-recipe partlyResult -> Carrot<shape: cut(dice, 20..40 mm)> {
+recipe partlyResult -> Carrot<form: pieces(dice, 20..40 mm)> {
   ingredients { carrot: 1 pcs }
   let pieces = cut(carrot, dice, 35..45 mm)
 }

@@ -1,7 +1,7 @@
 recipe gohan
   rice : Rice 600 g
-  %1 = wash(rice) : Rice<prep has washed> 600 g
-  %2 = soak(%1) : Rice<prep has washed, prep has soaked(1800 s)> 600 g
+  %1 = wash(rice) : Rice<surface has wet> 600 g
+  %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 600 g
   %3 = cookRice(%2) : CookedRice 600 g
 info SCH009 criticalPath count-times-mass.ozen:2:8-2:13 args=["3180 s"]: critical path
 info SCH003 variantChosen count-times-mass.ozen:8:16-8:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen

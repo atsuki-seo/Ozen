@@ -1,9 +1,11 @@
 // args: check
 ingredient Nori : Vegetable, RawEdible {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 recipe salad {
   ingredients {

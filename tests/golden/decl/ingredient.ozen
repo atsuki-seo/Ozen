@@ -1,6 +1,7 @@
 // args: debug ast --no-spans
 ingredient Pork : Meat, Hazard {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
   leaves: rawMeat
   props {
     density: 1.00..1.10 g/ml @source(provisional)
@@ -14,5 +15,7 @@ ingredient Pork : Meat, Hazard {
   meta { inSeason: [winter] }
 }
 ingredient Aibiki : Mixture {
+  axes: form, surface, temp
+  initial: { temp: room }
   contains: { Beef: 0..100 %, Pork: 0..100 % }
 }

@@ -1,8 +1,8 @@
 error NAM001 undefined name-parent.ozen:2:33-2:40 args=["Bulbous"]: undefined
-error NAM001 undefined name-parent.ozen:5:15-5:22 args=["Texture"]: undefined
-error NAM001 undefined name-parent.ozen:6:17-6:25 args=["Cookware"]: undefined
-error NAM001 undefined name-parent.ozen:7:23-7:31 args=["Flatware"]: undefined
-error NAM001 undefined name-parent.ozen:8:13-8:20 args=["Residue"]: undefined
-info SCH009 criticalPath name-parent.ozen:9:8-9:13 args=["120 s"]: critical path
+error NAM001 undefined name-parent.ozen:6:15-6:22 args=["Texture"]: undefined
+error NAM001 undefined name-parent.ozen:7:17-7:25 args=["Cookware"]: undefined
+error NAM001 undefined name-parent.ozen:8:23-8:31 args=["Flatware"]: undefined
+error NAM001 undefined name-parent.ozen:9:13-9:20 args=["Residue"]: undefined
+info SCH009 criticalPath name-parent.ozen:10:8-10:13 args=["120 s"]: critical path
 result error errors=5 warnings=0 infos=1
 exit 1

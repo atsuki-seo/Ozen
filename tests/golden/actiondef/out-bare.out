@@ -1,7 +1,7 @@
 recipe aired
   onion : Onion 1 pcs
-  %1 = peel(onion) : Onion<shape: peeled> 1 pcs
-  %2 = air(%1) : Onion<shape: peeled> 1 pcs
+  %1 = peel(onion) : Onion<skin: removed> 1 pcs
+  %2 = air(%1) : Onion<skin: removed> 1 pcs
 info SCH009 criticalPath out-bare.ozen:5:8-5:13 args=["180 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

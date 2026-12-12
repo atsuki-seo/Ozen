@@ -6,9 +6,9 @@ File combination.ozen
           BareArg belly
           StateArg doneness :
             Name raw
-          StateArg shape :
+          StateArg form :
             Call
-              Name cut
+              Name pieces
               Name slice
               Quantity 3 mm
 exit 0

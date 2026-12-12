@@ -1,6 +1,6 @@
 ir dinner
   %1 = in tomato : Tomato 2 pcs
-  %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<shape: cut(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %2 = op cut %1 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %3 = in dashi : Dashi 600 ml
   %4 = op boil %3 time=300 s : Dashi -> Dashi<doneness: done> 600 ml [HeatSource<stovetop>, Pot; 300 s; unattended]
   %5 = buy Lettuce : Lettuce 50 g

@@ -1,6 +1,7 @@
 // args: check
 ingredient Shallot : Vegetable {
-  axes: shape, ripeness
+  axes: form, ripeness, surface, temp
+  initial: { temp: room }
 }
 recipe salad {
   ingredients {

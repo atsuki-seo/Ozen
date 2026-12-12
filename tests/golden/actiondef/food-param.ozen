@@ -1,5 +1,5 @@
 // args: debug steps
-action steam(x: Food<shape: peeled>) -> x<doneness: done> {
+action steam(x: Food<skin: removed>) -> x<doneness: done> {
   uses hands, Pot; takes 2 min
 }
 recipe steamed {

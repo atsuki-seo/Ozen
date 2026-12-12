@@ -1,6 +1,6 @@
-info SCH009 criticalPath convert-hazard.ozen:9:8-9:15 args=["270 s"]: critical path
-error SAF001 undercooked convert-hazard.ozen:17:36-17:41 args=["Patty", "raw"]: undercooked
-info SCH009 criticalPath convert-hazard.ozen:27:8-27:14 args=["180 s"]: critical path
-error SAF001 undercooked convert-hazard.ozen:33:36-33:41 args=["Paste", "raw"]: undercooked
+info SCH009 criticalPath convert-hazard.ozen:10:8-10:15 args=["270 s"]: critical path
+error SAF001 undercooked convert-hazard.ozen:18:36-18:41 args=["Patty", "raw"]: undercooked
+info SCH009 criticalPath convert-hazard.ozen:29:8-29:14 args=["180 s"]: critical path
+error SAF001 undercooked convert-hazard.ozen:35:36-35:41 args=["Paste", "raw"]: undercooked
 result error errors=2 warnings=0 infos=2
 exit 1

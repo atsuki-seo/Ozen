@@ -1,6 +1,7 @@
 // args: check --kitchen home --options today
 ingredient Chestnut : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     refuse: fct(mextFct2023, food: "05010", field: refuse)
   }

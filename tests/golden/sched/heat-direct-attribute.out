@@ -1,7 +1,7 @@
 ir cabbageStew
   %1 = in cabbage : Cabbage 200 g
-  %2 = op cut %1 style=roughChop size=40 mm : Cabbage -> Cabbage<shape: cut(roughChop, 40 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op simmer %2 heat=low until=doneness >= done : Cabbage<shape: cut(roughChop, 40 mm)> -> Cabbage<doneness: done, shape: cut(roughChop, 40 mm)> 200 g [HeatSource<stovetop>, Pot; ?]
+  %2 = op cut %1 style=roughChop size=40 mm : Cabbage -> Cabbage<form: pieces(roughChop, 40 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 heat=low until=doneness >= done : Cabbage<form: pieces(roughChop, 40 mm)> -> Cabbage<doneness: done, form: pieces(roughChop, 40 mm)> 200 g [HeatSource<stovetop>, Pot; ?]
 warning SCH012 durationUnknown heat-direct-attribute.ozen:5:16-5:92 args=["simmer"]: duration unknown
 result ok errors=0 warnings=1 infos=0
 exit 0

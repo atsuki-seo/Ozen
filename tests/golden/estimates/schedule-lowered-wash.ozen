@@ -8,7 +8,8 @@ action touch(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface; takes 1 min
 }
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {

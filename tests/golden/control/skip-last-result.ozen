@@ -17,7 +17,7 @@ recipe halves {
     let washed = wash(rice)
   }
 }
-recipe typed(servings: Count) -> Rice<prep has washed> {
+recipe typed(servings: Count) -> Rice<surface has wet> {
   ingredients {
     rice: 300 g
   }
@@ -25,7 +25,7 @@ recipe typed(servings: Count) -> Rice<prep has washed> {
     let washed = wash(rice)
   }
 }
-recipe typedKitchen -> Rice<prep has washed> {
+recipe typedKitchen -> Rice<surface has wet> {
   ingredients {
     rice: 300 g
   }

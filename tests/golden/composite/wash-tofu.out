@@ -1,5 +1,5 @@
 info SCH009 criticalPath wash-tofu.ozen:2:8-2:18 args=["180 s"]: critical path
-info SCH009 criticalPath wash-tofu.ozen:8:8-8:18 args=["180 s"]: critical path
-error TYP027 effectLost wash-tofu.ozen:12:3-12:7 args=["wash", "Milk"]: effect lost
+info SCH009 criticalPath wash-tofu.ozen:8:8-8:19 args=["180 s"]: critical path
+error TYP027 effectLost wash-tofu.ozen:12:3-12:8 args=["wash", "Water"]: effect lost
 result error errors=1 warnings=0 infos=2
 exit 1

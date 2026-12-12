@@ -1,7 +1,7 @@
 recipe potatoSalad
   potato : Potato 2 pcs
   %1 = boil(potato, 1200 s) : Potato<doneness: done> 2 pcs
-  %2 = peel(%1) : Potato<doneness: done, shape: peeled> 2 pcs
+  %2 = peel(%1) : Potato<doneness: done, skin: removed> 2 pcs
 info SCH009 criticalPath boil-then-peel.ozen:2:8-2:19 args=["1320 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

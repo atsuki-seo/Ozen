@@ -1,5 +1,5 @@
 // args: debug ir
-action dry(x: Food<prep has washed>) -> x<prep lacks washed> {
+action dry(x: Food<surface has wet>) -> x<surface lacks wet> {
   uses hands
   takes 1 min
 }

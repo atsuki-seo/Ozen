@@ -22,7 +22,8 @@ extend ingredient Taro {
 
 module book.pantry {
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 }
 

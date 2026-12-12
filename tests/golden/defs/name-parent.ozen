@@ -1,6 +1,7 @@
 // args: check
 ingredient Shallot : Vegetable, Bulbous {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
 }
 trait Crisp : Texture
 kind Wok : Pot, Cookware

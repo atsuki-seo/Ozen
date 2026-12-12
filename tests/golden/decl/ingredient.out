@@ -5,8 +5,14 @@ File ingredient.ozen
     Field axes
       Name doneness
       Name browning
-      Name shape
-      Name prep
+      Name form
+      Name surface
+      Name hydration
+      Name temp
+    Field initial
+      Record
+        Entry temp
+          Name room
     Field leaves
       Name rawMeat
     Section props
@@ -37,6 +43,14 @@ File ingredient.ozen
           Name winter
   Ingredient Aibiki
     TypeRef Mixture
+    Field axes
+      Name form
+      Name surface
+      Name temp
+    Field initial
+      Record
+        Entry temp
+          Name room
     Field contains
       Record
         Entry Beef

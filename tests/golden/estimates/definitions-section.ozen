@@ -1,6 +1,7 @@
 // args: debug definitions
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 
 extend ingredient Taro {
@@ -16,7 +17,8 @@ extend ingredient Taro {
 }
 
 ingredient Yam : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: soft @source(provisional)
   }

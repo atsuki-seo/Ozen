@@ -4,7 +4,8 @@ property soon = serveWithin(5 g)
 property mine = diagnostics(nosuch, strict, LIN)
 property whileHot = serveWithin(0..5 min)
 ingredient Taro : Vegetable {
-  axes: doneness @source(provisional)
+  axes: doneness, form, surface, temp @source(provisional)
+  initial: { temp: room }
   meta {
     note: 1 @nosuch
   }

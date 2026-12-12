@@ -1,0 +1,9 @@
+// args: debug steps
+recipe unpeeled {
+  ingredients { onion: 1 pcs }
+  let sliced = onion |> cut(slice)
+}
+recipe peeled {
+  ingredients { onion: 1 pcs }
+  let sliced = onion |> peel |> cut(slice)
+}

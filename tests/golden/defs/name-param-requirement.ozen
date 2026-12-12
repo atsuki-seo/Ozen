@@ -7,15 +7,15 @@ action rinseOff(x: Food<doneness: don>) -> x {
   uses hands
   takes 1 min
 }
-action shell(x: Food<shape != inShel>) -> x {
+action shuck(x: Food<form != inShel>) -> x {
   uses hands
   takes 1 min
 }
-action skin(x: Food<SkinEdibel, shape: whole>) -> x {
+action pare(x: Food<SkinEdibel, form: whole>) -> x {
   uses hands
   takes 1 min
 }
-action sweat(x: Food<doneness: raw | doneness: parr>, y: Onion<shape: peeld>) -> x {
+action sweat(x: Food<doneness: raw | doneness: parr>, y: Onion<form: peeld>) -> x {
   uses hands
   takes 1 min
 }
@@ -27,11 +27,11 @@ action crisp(x: Food<doneness >= dun, browning <= none>) -> x {
   uses hands
   takes 1 min
 }
-action dry(x: Food<prep has washd>, y: Food<prep has washed>) -> x {
+action dry(x: Food<surface has washd>, y: Food<surface has wet>) -> x {
   uses hands
   takes 1 min
 }
-action fine(x: Food<doneness: raw | doneness: par, shape != inShell>, y: Food<SkinEdible, shape: whole>, z: Onion<shape: peeled>) -> x {
+action fine(x: Food<doneness: raw | doneness: par, shell != intact>, y: Food<SkinEdible, form: whole>, z: Onion<skin: removed>) -> x {
   uses hands
   takes 1 min
 }

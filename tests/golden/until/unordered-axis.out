@@ -1,4 +1,4 @@
 info SCH009 criticalPath unordered-axis.ozen:4:8-4:20 args=["420 s"]: critical path
-error TYP023 untilTarget unordered-axis.ozen:6:46-6:61 args=["mash", "shape >= pureed"]: until target
+error TYP023 untilTarget unordered-axis.ozen:6:46-6:61 args=["mash", "form >= blended"]: until target
 result error errors=1 warnings=0 infos=1
 exit 1

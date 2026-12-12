@@ -1,6 +1,7 @@
 // args: check
 ingredient Taro : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     color: red
     heating {
@@ -13,7 +14,8 @@ ingredient Taro : Vegetable, SkinEdible {
   }
 }
 ingredient Yam : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: crunchy
     heating {
@@ -26,7 +28,8 @@ ingredient Yam : Vegetable, SkinEdible {
   }
 }
 ingredient Lotus : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmr {
@@ -41,7 +44,8 @@ ingredient Lotus : Vegetable, SkinEdible {
   }
 }
 ingredient Burdock : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -69,7 +73,8 @@ recipe goodData {
   let soft = burdock |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
 }
 ingredient Celeriac : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -90,7 +95,8 @@ recipe duplicateSections {
   let soft = celeriac |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
 }
 ingredient Parsnip : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {
@@ -102,7 +108,8 @@ ingredient Parsnip : Vegetable, SkinEdible {
   }
 }
 ingredient Turnip : Vegetable, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     heating {
       simmer {

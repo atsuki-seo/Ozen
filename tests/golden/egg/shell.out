@@ -1,0 +1,21 @@
+recipe omelette
+  egg : Egg 2 pcs
+  %1 = crack(egg) : Egg<shell: open> 2 pcs
+  %2 = beat(%1) : Egg<form: blended, shell: open> 2 pcs
+  %3 = fry(%2, 120 s) : Egg<doneness: done, form: blended, shell: open> 2 pcs
+recipe inShell
+  egg : Egg 1 pcs
+  %1 = cut(egg, slice, 5 mm) : Egg<form: pieces(slice, 5 mm)> 1 pcs
+recipe twice
+  egg : Egg 1 pcs
+  %1 = crack(egg) : Egg<shell: open> 1 pcs
+  %2 = crack(%1) : Egg<shell: open> 1 pcs
+info SCH009 criticalPath shell.ozen:2:8-2:16 args=["210 s"]: critical path
+info SCH009 criticalPath shell.ozen:7:8-7:15 args=["180 s"]: critical path
+error SAF001 undercooked shell.ozen:9:16-9:39 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired shell.ozen:9:16-9:19 args=["cut", "x", "egg"]: state required
+info SCH009 criticalPath shell.ozen:11:8-11:13 args=["60 s"]: critical path
+error SAF001 undercooked shell.ozen:13:15-13:36 args=["Egg", "raw"]: undercooked
+error TYP006 stateRequired shell.ozen:13:15-13:27 args=["crack", "x", "egg |> crack"]: state required
+result error errors=4 warnings=0 infos=3
+exit 1

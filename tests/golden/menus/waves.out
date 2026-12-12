@@ -1,11 +1,11 @@
 recipe salad
   lettuce : Lettuce 100 g
-  %1 = tear(lettuce) : Lettuce<shape: cut(biteSize)> 100 g
+  %1 = tear(lettuce) : Lettuce<form: pieces(biteSize)> 100 g
 recipe dessert
   ice : VanillaIce 100 g
   %1 = layer(ice) : VanillaIce 100 g
 menu dinner
-  %1 = make salad() : Lettuce<shape: cut(biteSize)> 100 g
+  %1 = make salad() : Lettuce<form: pieces(biteSize)> 100 g
   %2 = make dessert() : VanillaIce 100 g
   serve main
     plate perPerson on FlatPlate { %1 }

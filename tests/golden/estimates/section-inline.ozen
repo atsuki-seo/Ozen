@@ -1,6 +1,7 @@
 // args: debug ir
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   estimates {
     hardness: soft
     heating {

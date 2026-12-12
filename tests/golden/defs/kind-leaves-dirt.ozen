@@ -1,10 +1,12 @@
 // args: check
 ingredient Beet : Vegetable {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: stain
 }
 ingredient Chard : Vegetable {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
   leaves: Pot
 }
 action grind(x: Food) -> x {

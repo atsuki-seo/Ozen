@@ -4,8 +4,8 @@ File action.ozen
       TypeRef Food
         TypeArgs
           Alt
-            StateArg shape :
-              Name peeled
+            StateArg skin :
+              Name removed
     Param style
       TypeRef CutStyle
     Param size
@@ -16,9 +16,9 @@ File action.ozen
       TypeRef x
         TypeArgs
           Alt
-            StateArg shape :
+            StateArg form :
               Call
-                Name cut
+                Name pieces
                 Name style
                 Name size
     Uses
@@ -55,7 +55,7 @@ File action.ozen
       TypeRef Rice
         TypeArgs
           Alt
-            StateArg prep has
+            StateArg hydration :
               Name soaked
     Output
       TypeRef CookedRice

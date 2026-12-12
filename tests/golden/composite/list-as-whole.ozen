@@ -1,9 +1,9 @@
 // args: check
-action pourBroth(soup: Mixture<contains Onion<shape: cut>>) -> soup {
+action pourBroth(soup: Mixture<contains Onion<form: pieces>>) -> soup {
   uses hands
   takes 1 min
 }
-action withOnion(x: Food<contains Onion<shape: peeled>, shape != inShell>) -> x {
+action withOnion(x: Food<contains Onion<skin: removed>, shell != intact>) -> x {
   uses hands
   takes 1 min
 }

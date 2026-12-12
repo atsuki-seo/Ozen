@@ -2,10 +2,10 @@ recipe stew
   pork : Pork 300 g
 recipe salad
   lettuce : Lettuce 100 g
-  %1 = wash(lettuce) : Lettuce<prep has washed> 100 g
+  %1 = wash(lettuce) : Lettuce<surface has wet> 100 g
 menu dinner
   %1 = make stew()
-  %2 = make salad() : Lettuce<prep has washed> 100 g
+  %2 = make salad() : Lettuce<surface has wet> 100 g
 info ASM009 notEvaluated skip-serve.ozen:9:3-9:51 args=["kitchen.stove.burners"] via skip-serve.ozen:18:18-18:27: not evaluated
 info SCH002 kitchenDependent skip-serve.ozen:9:29-9:50 args=["kitchen.stove.burners"]: kitchen dependent
 info ASM007 provisionalValue skip-serve.ozen:15:16-15:29 args=["wash"]: provisional value

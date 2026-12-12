@@ -10,27 +10,27 @@ recipe wrongName -> Water {
   ingredients { rice: 300 g }
   let cooked = rice |> soak |> cookRice
 }
-recipe dicedTomato -> Tomato<shape: cut(dice, 3 mm)> {
+recipe dicedTomato -> Tomato<form: pieces(dice, 3 mm)> {
   ingredients { tomato: 2 pcs }
   let diced = cut(tomato, style: dice)
 }
-recipe anyCut -> Tomato<shape: cut> {
+recipe anyCut -> Tomato<form: pieces> {
   ingredients { tomato: 2 pcs }
   let diced = cut(tomato, style: dice)
 }
-recipe styleOnly -> Tomato<shape: cut(dice)> {
+recipe styleOnly -> Tomato<form: pieces(dice)> {
   ingredients { tomato: 2 pcs }
   let diced = cut(tomato, style: dice)
 }
-recipe otherSize -> Tomato<shape: cut(dice, 5 mm)> {
+recipe otherSize -> Tomato<form: pieces(dice, 5 mm)> {
   ingredients { tomato: 2 pcs }
   let diced = cut(tomato, style: dice)
 }
-recipe otherStyle -> Tomato<shape: cut(slice)> {
+recipe otherStyle -> Tomato<form: pieces(slice)> {
   ingredients { tomato: 2 pcs }
   let diced = cut(tomato, style: dice)
 }
-recipe uncutTomato -> Tomato<shape: cut> {
+recipe uncutTomato -> Tomato<form: pieces> {
   ingredients { tomato: 2 pcs }
   let washed = wash(tomato)
 }

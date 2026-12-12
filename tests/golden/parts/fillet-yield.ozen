@@ -1,6 +1,7 @@
 // args: debug steps
 ingredient Saba : Fish, Hazard, RawEdible, SkinEdible {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   parts {
     fillet {
       props {

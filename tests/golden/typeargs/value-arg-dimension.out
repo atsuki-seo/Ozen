@@ -1,9 +1,9 @@
-error TYP001 dimension value-arg-dimension.ozen:1:43-1:48 args=["Mass", "Length"]: dimension
-error TYP001 dimension value-arg-dimension.ozen:2:50-2:55 args=["Length", "Time"]: dimension
-error TYP001 dimension value-arg-dimension.ozen:3:50-3:54 args=["Volume", "Time"]: dimension
-error TYP001 dimension value-arg-dimension.ozen:5:45-5:50 args=["Time", "Length"]: dimension
-error TYP001 dimension value-arg-dimension.ozen:6:44-6:48 args=["Length", "Time"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:1:45-1:50 args=["Mass", "Length"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:2:52-2:57 args=["Length", "Time"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:3:52-3:56 args=["Volume", "Time"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:5:47-5:52 args=["Time", "Length"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:6:46-6:50 args=["Length", "Time"]: dimension
 info SCH009 criticalPath value-arg-dimension.ozen:7:8-7:15 args=["180 s"]: critical path
-error TYP001 dimension value-arg-dimension.ozen:7:43-7:46 args=["Mass", "Length"]: dimension
+error TYP001 dimension value-arg-dimension.ozen:7:45-7:48 args=["Mass", "Length"]: dimension
 result error errors=6 warnings=0 infos=1
 exit 1

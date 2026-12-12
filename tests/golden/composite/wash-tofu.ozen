@@ -5,9 +5,9 @@ recipe washedTofu {
   }
   tofu |> wash
 }
-recipe washedMilk {
+recipe washedWater {
   ingredients {
-    milk: 200 ml
+    water: 200 ml
   }
-  milk |> wash
+  water |> wash
 }

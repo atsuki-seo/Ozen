@@ -1,5 +1,5 @@
 info ASM007 provisionalValue made-lints-entry.ozen:7:16-7:26 args=["wash"]: provisional value
-warning LIN005 unusedValue made-lints-entry.ozen:9:7-9:12 args=["extra", "Egg<prep has washed>"] via made-lints-entry.ozen:20:15-20:37: unused value
+warning LIN005 unusedValue made-lints-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"] via made-lints-entry.ozen:20:15-20:37: unused value
 warning LIN005 unusedValue made-lints-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unused value
 info ASM004 unlimitedEquipment made-lints-entry.ozen:19:6-19:12: unlimited equipment
 info SCH009 criticalPath made-lints-entry.ozen:19:6-19:12 args=["420 s"]: critical path

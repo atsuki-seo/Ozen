@@ -1,6 +1,7 @@
 // args: check
 ingredient Shallot : Vegetable {
-  axes: shape
+  axes: form, surface, temp
+  initial: { temp: room }
   parts {
     bulb {
       traits: RawEdible

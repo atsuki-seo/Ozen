@@ -1,0 +1,8 @@
+recipe sweated
+  onion : Onion 1 pcs
+  %1 = peel(onion) : Onion<skin: removed> 1 pcs
+  %2 = cut(%1, dice, 5 mm) : Onion<form: pieces(dice, 5 mm), skin: removed> 1 pcs
+  %3 = sweat(%2) : Onion<form: pieces(dice, 5 mm), skin: removed> 1 pcs
+info SCH009 criticalPath skin-cut.ozen:6:8-6:15 args=["360 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

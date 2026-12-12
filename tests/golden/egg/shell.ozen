@@ -1,0 +1,14 @@
+// args: debug steps
+recipe omelette {
+  ingredients { egg: 2 pcs }
+  let beaten = egg |> crack |> beat
+  let cooked = fry(beaten, 2 min)
+}
+recipe inShell {
+  ingredients { egg: 1 pcs }
+  let sliced = egg |> cut(slice, 5 mm)
+}
+recipe twice {
+  ingredients { egg: 1 pcs }
+  let again = egg |> crack |> crack
+}

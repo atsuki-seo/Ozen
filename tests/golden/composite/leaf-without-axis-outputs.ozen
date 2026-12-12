@@ -7,7 +7,7 @@ action meatArg(x: Food<Meat>) -> x {
   uses hands
   takes 1 min
 }
-action hasOnion(x: Food<contains Onion<shape: peeled>, doneness != done>) -> x {
+action hasOnion(x: Food<contains Onion<skin: removed>, doneness != done>) -> x {
   uses hands
   takes 1 min
 }

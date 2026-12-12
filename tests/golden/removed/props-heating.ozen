@@ -1,6 +1,7 @@
 // args: check
 ingredient Taro : Vegetable {
-  axes: doneness, shape
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     heating {
       simmer {

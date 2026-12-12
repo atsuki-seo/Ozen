@@ -1,5 +1,5 @@
 // args: check
-action scrub(x: Food<Peelable, shape: whole>) -> x {
+action scrub(x: Food<Peelable, form: whole>) -> x {
   uses hands
   takes 1 min
 }

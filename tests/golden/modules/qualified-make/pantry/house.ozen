@@ -1,4 +1,4 @@
-action marinate(x: Food) -> x<prep has salted> {
+action marinate(x: Food) -> x<surface has coated(Salt)> {
   uses hands; takes 1 min
 }
 recipe gohan {

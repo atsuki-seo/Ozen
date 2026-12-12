@@ -1,6 +1,6 @@
 // args: check
 alias Red = Pork | Beef
-alias Greens = Cabbage<prep has washed> | Lettuce<prep has washed>
+alias Greens = Cabbage<surface has wet> | Lettuce<surface has wet>
 recipe porkDish -> Red {
   ingredients {
     pork: 200 g

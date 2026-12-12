@@ -1,5 +1,5 @@
 info SCH009 criticalPath range-reversed-size.ozen:2:8-2:13 args=["300 s"]: critical path
-warning LIN005 unusedValue range-reversed-size.ozen:7:7-7:12 args=["diced", "Cucumber<shape: cut(dice, ?)>"]: unused value
+warning LIN005 unusedValue range-reversed-size.ozen:7:7-7:12 args=["diced", "Cucumber<form: pieces(dice, ?)>"]: unused value
 error TYP033 reversedRange range-reversed-size.ozen:7:41-7:51 args=["5 mm..3 mm"]: reversed range
 result error errors=1 warnings=1 infos=1
 exit 1

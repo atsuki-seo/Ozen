@@ -1,10 +1,10 @@
 ir juice
   %1 = in berry1 : Strawberry 150 g
-  %2 = op blend %1 : Strawberry -> Strawberry<shape: pureed> 150 g [Blending; 30..90 s]
+  %2 = op blend %1 : Strawberry -> Strawberry<form: blended> 150 g [Blending; 30..90 s]
   %3 = in berry2 : Strawberry 150 g
-  %4 = op blend %3 : Strawberry -> Strawberry<shape: pureed> 150 g [Blending; 30..90 s]
-  %5 = op combine %2, %4 : Strawberry<shape: pureed>, Strawberry<shape: pureed> -> Mixture<contains Strawberry<shape: pureed>> 300 g with RawEdible [0 s]
-  %6 = op blend %5 : Mixture<contains Strawberry<shape: pureed>> -> Mixture<contains Strawberry<shape: pureed>> 300 g with RawEdible [Blending; 30..90 s]
+  %4 = op blend %3 : Strawberry -> Strawberry<form: blended> 150 g [Blending; 30..90 s]
+  %5 = op combine %2, %4 : Strawberry<form: blended>, Strawberry<form: blended> -> Mixture<contains Strawberry<form: blended>> 300 g with RawEdible [0 s]
+  %6 = op blend %5 : Mixture<contains Strawberry<form: blended>> -> Mixture<contains Strawberry<form: blended>> 300 g with RawEdible [Blending; 30..90 s]
 info SCH009 criticalPath explicit-combine.ozen:2:8-2:13 args=["180 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0
