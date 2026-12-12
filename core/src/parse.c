@@ -1777,6 +1777,11 @@ static ozni_index simple_decl(parser *p, ozni_node_kind kind, ozni_rule rule, bo
   set_text(p, n, name_of(p, n));
   if (allow_params && at(p, OZNI_T_LPAREN)) {
     paren_params(p, n, true);
+  } else if (allow_params && at(p, OZNI_T_LT) && enter(p)) {
+    advance(p);
+    params(p, n);
+    expect(p, OZNI_T_GT);
+    leave(p);
   }
   if (at(p, OZNI_T_COLON) && !p->failed) {
     advance(p);

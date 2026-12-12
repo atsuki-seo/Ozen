@@ -1735,7 +1735,8 @@ static void inherit_traits(sema *s, food *into, const food *from) {
   for (ozni_index k = 0; from->derived != nullptr && k < ozni_table_count(from->derived); k++) {
     ozni_index tr = *(const ozni_index *)ozni_table_get(from->derived, k);
     ozni_str ts = S(s, tr);
-    if (ozni_sema_after_head(ts, LANG(Allergen), '(').p != nullptr) {
+    if (ozni_sema_after_head(ts, LANG(Allergen), '(').p != nullptr ||
+        ozni_sema_after_head(ts, LANG(Allergen), '<').p != nullptr) {
       add_derived(s, into, tr);
     }
   }
@@ -3203,10 +3204,10 @@ static uint32_t duration_params(sema *s, ozni_index afile, ozni_index anode, con
 
 ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text) {
   size_t open = 0;
-  while (open < text.len && text.p[open] != '(') {
+  while (open < text.len && text.p[open] != '(' && text.p[open] != '<') {
     open++;
   }
-  if (open + 2 > text.len || text.p[text.len - 1] != ')') {
+  if (open + 2 > text.len || text.p[text.len - 1] != (text.p[open] == '(' ? ')' : '>')) {
     return 0;
   }
   return ozni_sema_intern(s, text.p + open + 1, text.len - open - 2);
@@ -3237,7 +3238,8 @@ static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t
   }
   for (ozni_index d = 0; f->derived != nullptr && d < ozni_table_count(f->derived); d++) {
     ozni_str text = S(s, *(const ozni_index *)ozni_table_get(f->derived, d));
-    if (ozni_sema_after_head(text, LANG(Allergen), '(').len > 0) {
+    if (ozni_sema_after_head(text, LANG(Allergen), '(').len > 0 ||
+        ozni_sema_after_head(text, LANG(Allergen), '<').len > 0) {
       n = add_allergen(s, out, n, cap, ozni_sema_allergen_kind(s, text));
     }
   }

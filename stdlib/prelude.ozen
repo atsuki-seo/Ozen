@@ -49,7 +49,7 @@ trait RawEdible
 trait Hazard
 trait Refrigerated
 trait Frozen
-trait Allergen(kind: AllergenKind)
+trait Allergen<kind: AllergenKind>
 trait Smelly
 trait Soiled
 trait Greasy

@@ -73,13 +73,27 @@ static void each_ref(checker *k, ozni_index list, ozni_ref_place place) {
   }
 }
 
+static bool declares_params(const checker *k, ozni_index name) {
+  decl_ref named;
+  if (!ozni_defcheck_find_decl(k, k->mod, name, &named) || nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
+    return false;
+  }
+  for (ozni_index c = nd(k, named.file, named.node)->first; c != 0; c = nd(k, named.file, c)->next) {
+    if (nd(k, named.file, c)->kind == OZNI_N_Param) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args_read) {
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
     if (own(k, c)->kind != OZNI_N_TypeRef) {
       continue;
     }
     kind_at(k, place, c);
-    for (ozni_index a = own(k, c)->first; !args_read && a != 0; a = own(k, a)->next) {
+    bool read = args_read || declares_params(k, own(k, c)->text);
+    for (ozni_index a = own(k, c)->first; !read && a != 0; a = own(k, a)->next) {
       const ozni_node *an = own(k, a);
       if (an->kind == OZNI_N_TypeArgs) {
         const ozni_source *src = &k->pr->c->srcs[k->file];
