@@ -68,7 +68,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->wave_no = 0;
   s->choice_no = 0;
   s->ir_count = 0;
-  s->ir_base = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+  s->ir_base = ozni_table_count(s->ir.nodes);
   s->rec_dish = n->kind == OZNI_N_Recipe;
   if (s->stmt_counts != nullptr) {
     ozni_table_truncate(s->stmt_counts, 0);
@@ -129,12 +129,12 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   if (s->c->record_json != nullptr && s->rec_dish && (s->c->set.entry == nullptr || s->entry_dish)) {
     ozni_sema_record_json(s, m, n);
   }
-  if (s->c->ir_json != nullptr && ir_on(s) && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->c->ir_json != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
     ozni_sema_ir_json(s, n->text);
   }
-  if (s->schedule && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->c->set.entry == nullptr || s->entry_dish) {
     sched_out o;
-    if (ozni_sema_schedule_dish(s, &o)) {
+    if (ozni_sema_schedule_dish(s, &o) && s->schedule && s->out != nullptr) {
       write_schedule(s, &o, n->text);
     }
   }
@@ -149,19 +149,45 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   settle_estimates(s);
   ozni_sema_finish_dish(s);
+  if (s->narration.failed) {
+    s->c->oom = true;
+  } else if (s->steps && s->out != nullptr && s->narration.len > 0) {
+    ozni_buf_put(s->out, s->narration.p, s->narration.len);
+  }
+  ozni_buf_discard(&s->narration);
+  s->narration = (ozni_buf){.a = s->c->allocator};
   s->entry_dish = false;
   s->entry_run = false;
+}
+
+static bool ir_tables(sema *s) {
+  ozni_arena *a = s->c->arena;
+  s->ir = (ozni_ir){ozni_table_new(a, sizeof(ozni_ir_node)), ozni_table_new(a, sizeof(ozni_ir_input)),
+                    ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
+  s->ir_meta = ozni_table_new(a, sizeof(ir_meta));
+  s->ir_args = ozni_table_new(a, sizeof(ir_arg));
+  s->choices = ozni_table_new(a, sizeof(choice));
+  s->ir_groups = ozni_table_new(a, sizeof(ir_group));
+  s->decl_ings = ozni_table_new(a, sizeof(decl_ing));
+  s->choice_opts = ozni_table_new(a, sizeof(choice_opt));
+  s->wmarks = ozni_table_new(a, sizeof(wmark));
+  s->wnodes = ozni_table_new(a, sizeof(wnode));
+  s->narration = (ozni_buf){.a = s->c->allocator};
+  return s->ir.nodes != nullptr && s->ir.inputs != nullptr && s->ir.reqs != nullptr && s->ir.variants != nullptr &&
+         s->ir_meta != nullptr && s->ir_args != nullptr && s->choices != nullptr && s->ir_groups != nullptr &&
+         s->decl_ings != nullptr && s->choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
 }
 
 bool ozni_sema_std(ozni_project *pr) {
   sema s = {.pr = pr, .c = pr->c};
   s.dims = ozni_table_new(pr->c->arena, sizeof(ozni_index));
   s.units = ozni_table_new(pr->c->arena, sizeof(unit_info));
-  if (s.dims == nullptr || s.units == nullptr) {
+  if (s.dims == nullptr || s.units == nullptr || !ir_tables(&s)) {
     return false;
   }
   ozni_sema_build_units(&s);
   ozni_sema_check_definitions(&s, true);
+  ozni_buf_discard(&s.narration);
   return !pr->c->oom;
 }
 
@@ -185,15 +211,8 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (s.rslots == nullptr || s.stmt_counts == nullptr) {
     return false;
   }
-  if (s.ir_print || s.schedule || s.record_print || s.ir_keep != nullptr || pr->c->ir_json != nullptr ||
-      pr->c->record_json != nullptr) {
-    s.ir = (ozni_ir){ozni_table_new(pr->c->arena, sizeof(ozni_ir_node)),
-                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_input)),
-                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_req)),
-                     ozni_table_new(pr->c->arena, sizeof(ozni_ir_variant))};
-    if (s.ir.nodes == nullptr || s.ir.inputs == nullptr || s.ir.reqs == nullptr || s.ir.variants == nullptr) {
-      return false;
-    }
+  if (!ir_tables(&s)) {
+    return false;
   }
   ozni_sema_build_units(&s);
   ozni_sema_check_axes(&s);
@@ -204,18 +223,6 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     ozni_estimate_check(pr, false);
   }
   ozni_sema_load_rules(&s);
-  if (pr->c->ir_json != nullptr || pr->c->steps_json != nullptr) {
-    s.ir_meta = ozni_table_new(pr->c->arena, sizeof(ir_meta));
-    s.ir_args = ozni_table_new(pr->c->arena, sizeof(ir_arg));
-    s.choices = ozni_table_new(pr->c->arena, sizeof(choice));
-    s.ir_groups = ozni_table_new(pr->c->arena, sizeof(ir_group));
-    s.decl_ings = ozni_table_new(pr->c->arena, sizeof(decl_ing));
-    s.choice_opts = ozni_table_new(pr->c->arena, sizeof(choice_opt));
-    if (s.ir_meta == nullptr || s.ir_args == nullptr || s.choices == nullptr || s.choice_opts == nullptr ||
-        s.ir_groups == nullptr || s.decl_ings == nullptr) {
-      return false;
-    }
-  }
   s.plate_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
   s.use_limits = ozni_table_new(pr->c->arena, sizeof(use_limit));
   s.assemble_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
@@ -225,13 +232,6 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (s.plate_infos == nullptr || s.use_limits == nullptr || s.plate_units == nullptr || s.wave_infos == nullptr || s.vessel_used == nullptr ||
       s.assemble_infos == nullptr) {
     return false;
-  }
-  if (s.schedule) {
-    s.wmarks = ozni_table_new(pr->c->arena, sizeof(wmark));
-    s.wnodes = ozni_table_new(pr->c->arena, sizeof(wnode));
-    if (s.wmarks == nullptr || s.wnodes == nullptr) {
-      return false;
-    }
   }
   ozni_table *reached = pr->c->set.entry != nullptr ? ozni_sema_entry_dishes(&s) : nullptr;
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
@@ -253,6 +253,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
   if (s.ir_keep != nullptr) {
     *s.ir_keep = s.ir;
   }
+  ozni_buf_discard(&s.narration);
   pr->c->level = s.level;
   ozni_sema_report_once(pr->c);
   return !pr->c->oom;

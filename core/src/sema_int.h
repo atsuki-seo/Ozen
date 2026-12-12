@@ -173,6 +173,7 @@ typedef struct sema {
   ozni_index unit_stack[256];
   uint32_t unit_depth;
   ozni_buf *out;
+  ozni_buf narration;
   bool steps;
   bool requires;
   ozni_index mod;
@@ -542,8 +543,6 @@ static inline bool str_is(ozni_str x, const char *z) {
 }
 
 static inline value unknown(void) { return (value){.kind = V_UNKNOWN}; }
-
-static inline bool ir_on(const sema *s) { return s->ir.nodes != nullptr; }
 
 static inline value dish_result(const sema *s) {
   bool used = s->last.kind == V_FOOD && (s->last.f == nullptr || s->last.f->consumed);

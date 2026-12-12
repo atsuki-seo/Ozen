@@ -77,9 +77,7 @@ static ozni_est_request *est_request(sema *s, uint8_t kind) {
   return ozni_table_at(s->est_requests, at);
 }
 
-static bool printing(const sema *s) {
-  return s->steps && s->out != nullptr && s->quiet == 0 && s->make_depth == 0;
-}
+static bool narrating(const sema *s) { return s->quiet == 0 && s->make_depth == 0; }
 
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit) {
   char num[24], rev[24];
@@ -1315,8 +1313,8 @@ static ozni_index record_step(sema *s, ozni_index action, const value *args, uin
                               const food *out, food *const *outs, uint32_t nouts) {
   s->step_no++;
   ozni_index ref = step_ref(s);
-  if (printing(s)) {
-    ozni_buf *b = s->out;
+  if (narrating(s)) {
+    ozni_buf *b = &s->narration;
     ozni_buf_puts(b, "  ");
     ozni_str r = S(s, ref);
     ozni_buf_put(b, r.p, r.len);
@@ -1462,7 +1460,7 @@ static void meta_push(sema *s, ozni_index irn, const food *out, const value *par
 }
 
 static ozni_index ir_source(sema *s, food *f) {
-  if (!ir_on(s) || f == nullptr || f->irn != 0) {
+  if (f == nullptr || f->irn != 0) {
     return f != nullptr ? f->irn : 0;
   }
   ozni_buf b = {.a = s->c->allocator};
@@ -1645,9 +1643,6 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
 
 static ozni_index ir_simple(sema *s, const char *label, food *const *ins, uint32_t nin, const char *argname,
                             const value *arg, const food *out, food *const *outs, uint32_t nouts) {
-  if (!ir_on(s)) {
-    return 0;
-  }
   ozni_ir_node node = {.kind = OZNI_IR_OP,
                        .label = ozni_sema_intern(s, label, strlen(label)),
                        .first_input = ozni_table_count(s->ir.inputs),
@@ -1955,16 +1950,14 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
     }
   }
   out.ref = record_step(s, named(s, LANG(combine)), &list, 1, nullptr, mix, nullptr, 0);
-  if (ir_on(s)) {
-    food *ins[64];
-    uint32_t nin = 0;
-    for (uint32_t k = 0; k < n && nin < 64; k++) {
-      if (items[k].kind == V_FOOD) {
-        ins[nin++] = items[k].f;
-      }
+  food *ins[64];
+  uint32_t nin = 0;
+  for (uint32_t k = 0; k < n && nin < 64; k++) {
+    if (items[k].kind == V_FOOD) {
+      ins[nin++] = items[k].f;
     }
-    mix->irn = ir_simple(s, LANG(combine), ins, nin, nullptr, nullptr, mix, nullptr, 0);
   }
+  mix->irn = ir_simple(s, LANG(combine), ins, nin, nullptr, nullptr, mix, nullptr, 0);
   return out;
 }
 
@@ -4019,9 +4012,6 @@ static void wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index an
 static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode,
                                  const value *params, const ozni_index *pnames, uint32_t np, const food *out,
                                  food *const *outs, uint32_t nouts) {
-  if (!ir_on(s)) {
-    return 0;
-  }
   act_ref vars[32];
   uint32_t nv = ozni_sema_variant_list(s, afile, anode, vars, 32);
   ozni_ir_node node = {.kind = nv > 0 ? OZNI_IR_CHOOSE : OZNI_IR_OP, .label = act->text,
@@ -5676,12 +5666,10 @@ static value eval_split(sema *s, const ozni_node *call, ozni_index fnode, value 
   value shown[2] = {fv, qv};
   food *outs[2] = {portion, rest};
   ozni_index ref = record_step(s, ozni_sema_intern(s, "split", 5), shown, 2, nullptr, nullptr, outs, 2);
-  if (ir_on(s)) {
-    ozni_index irn = ir_simple(s, "split", &fv.f, 1, "amount", &qv, nullptr, outs, 2);
-    for (uint32_t k = 0; k < 2; k++) {
-      outs[k]->irn = irn;
-      outs[k]->irpart = k + 1;
-    }
+  ozni_index irn = ir_simple(s, "split", &fv.f, 1, "amount", &qv, nullptr, outs, 2);
+  for (uint32_t k = 0; k < 2; k++) {
+    outs[k]->irn = irn;
+    outs[k]->irpart = k + 1;
   }
   return make_tuple(s, ref, outs, 2);
 }
@@ -6231,13 +6219,13 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     if (s->decl_ings != nullptr && !ozni_table_push(s->decl_ings, &di, nullptr)) {
       s->c->oom = true;
     }
-    if (printing(s)) {
-      ozni_buf_puts(s->out, "  ");
+    if (narrating(s)) {
+      ozni_buf_puts(&s->narration, "  ");
       ozni_str nm = S(s, item->text);
-      ozni_buf_put(s->out, nm.p, nm.len);
-      ozni_buf_puts(s->out, " : ");
-      put_food_line(s, s->out, f);
-      ozni_buf_puts(s->out, "\n");
+      ozni_buf_put(&s->narration, nm.p, nm.len);
+      ozni_buf_puts(&s->narration, " : ");
+      put_food_line(s, &s->narration, f);
+      ozni_buf_puts(&s->narration, "\n");
     }
   }
 }
@@ -6482,7 +6470,7 @@ static void use_within(sema *s, ozni_index holder, ozni_index name, const value 
       continue;
     }
     use_limit lim = {v->f->irn, q.v.hi, s->file, c, name, holder};
-    if (ir_on(s) && v->f->irn != 0 && !ozni_table_push(s->use_limits, &lim, nullptr)) {
+    if (v->f->irn != 0 && !ozni_table_push(s->use_limits, &lim, nullptr)) {
       s->c->oom = true;
     }
   }
@@ -6714,7 +6702,7 @@ static void plate_capacity(sema *s, const ozni_node *item, const food *f, ozni_i
 }
 
 static void put_serve_header(sema *s, const ozni_node *serve) {
-  ozni_buf *b = s->out;
+  ozni_buf *b = &s->narration;
   ozni_buf_puts(b, "  serve ");
   ozni_str name = S(s, serve->text);
   ozni_buf_put(b, name.p, name.len);
@@ -7181,12 +7169,10 @@ static void eval_serve(sema *s, const ozni_node *serve) {
   if (s->vessel_used != nullptr) {
     ozni_table_truncate(s->vessel_used, 0);
   }
-  if (printing(s)) {
+  if (narrating(s)) {
     put_serve_header(s, serve);
   }
-  if (ir_on(s)) {
-    ir_wave(s, serve);
-  }
+  ir_wave(s, serve);
   for (ozni_index p = serve->first; p != 0; p = nd(s, s->file, p)->next) {
     const ozni_node *pn = nd(s, s->file, p);
     if (pn->kind != OZNI_N_Plate) {
@@ -7297,17 +7283,15 @@ static void eval_serve(sema *s, const ozni_node *serve) {
       info.timing = ozni_sema_timing_of(s, plated[0]->made_file, plated[0]->made_node, &info.limit, &info.on);
     }
     allocate_vessels(s, pn, on, nplated > 0 ? plated[0] : nullptr, &info);
-    if (ir_on(s)) {
-      info.irn = ir_plate(s, pn->text, p, on, 0, plated, choices, counts, nplated);
-      if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
-        s->c->oom = true;
-      }
+    info.irn = ir_plate(s, pn->text, p, on, 0, plated, choices, counts, nplated);
+    if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
+      s->c->oom = true;
     }
     ozni_buf_puts(&line, first_item ? "\n" : " }\n");
     if (line.failed) {
       s->c->oom = true;
-    } else if (printing(s)) {
-      ozni_buf_put(s->out, line.p, line.len);
+    } else if (narrating(s)) {
+      ozni_buf_put(&s->narration, line.p, line.len);
     }
     ozni_buf_discard(&line);
   }
@@ -7492,9 +7476,7 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index dish) {
   if (s->vessel_used != nullptr) {
     ozni_table_truncate(s->vessel_used, 0);
   }
-  if (ir_on(s)) {
-    ir_main_wave(s);
-  }
+  ir_main_wave(s);
   food *plated[1] = {s->last.f};
   food carrier = *s->last.f;
   carrier.made_file = file;
@@ -7503,9 +7485,6 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index dish) {
   info.items[0] = ann;
   info.timing = ozni_sema_timing_of(s, file, dish, &info.limit, &info.on);
   allocate_vessels(s, nd(s, file, ann), 0, &carrier, &info);
-  if (!ir_on(s)) {
-    return;
-  }
   info.irn =
       ir_plate(s, ozni_sema_intern(s, "perPerson", 9), ann, 0, nd(s, file, ann)->first, plated, nullptr, nullptr, 1);
   if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
@@ -7532,10 +7511,10 @@ void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *dish) {
     ozni_sema_no_plating(s, file, dish);
     return;
   }
-  if (!printing(s)) {
+  if (!narrating(s)) {
     return;
   }
-  ozni_buf *b = s->out;
+  ozni_buf *b = &s->narration;
   ozni_buf_puts(b, "  serve main\n    plate perPerson on ");
   put_vessels(s, b, file, vessel);
   ozni_buf_puts(b, " { ");
@@ -8190,43 +8169,41 @@ static value eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
       out->amount.known = false;
     }
   }
-  if (ir_on(s)) {
-    ozni_ir_node node = {.kind = OZNI_IR_OP,
-                         .label = ozni_sema_intern(s, "assemble", 8),
-                         .ninputs = nin,
-                         .first_input = ozni_table_count(s->ir.inputs),
-                         .first_req = ozni_table_count(s->ir.reqs),
-                         .file = s->file,
-                         .src = at};
-    ozni_buf b = {.a = s->c->allocator};
-    for (uint32_t i = 0; i < nin; i++) {
-      ozni_buf_puts(&b, i == 0 ? " " : ", ");
-      ir_put_ref(s, &b, ins[i]);
-    }
-    ozni_buf_puts(&b, " :");
-    for (uint32_t i = 0; i < nin; i++) {
-      ozni_buf_puts(&b, i == 0 ? " " : ", ");
-      put_food_type(s, &b, ins[i]);
-    }
-    ozni_buf_puts(&b, " -> ");
-    put_food_line(s, &b, out);
-    ozni_index lf, ld;
-    ozni_buf_puts(&b, " [");
-    if (ozni_sema_find_def(s, named(s, LANG(layer)), &lf, &ld) && nd(s, lf, ld)->kind == OZNI_N_Action) {
-      ir_put_uses(s, &b, lf, ld, 0, 0, nullptr, nullptr, 0, NONE, &node.time_lo, &node.time_hi, &node.unattended,
-                  &node.nreqs, &node.provisional);
-    }
-    ozni_buf_puts(&b, "]");
-    node.text = ir_text(s, &b);
-    out->irn = ir_add(s, node);
-    meta_push(s, out->irn, out, nullptr, nullptr, 0);
-    plate_info info = {.irn = out->irn, .file = s->file, .nitems = nin};
-    for (uint32_t i = 0; i < nin; i++) {
-      info.items[i] = item_nodes[i];
-    }
-    if (s->assemble_infos != nullptr && out->irn != 0 && !ozni_table_push(s->assemble_infos, &info, nullptr)) {
-      s->c->oom = true;
-    }
+  ozni_ir_node node = {.kind = OZNI_IR_OP,
+                       .label = ozni_sema_intern(s, "assemble", 8),
+                       .ninputs = nin,
+                       .first_input = ozni_table_count(s->ir.inputs),
+                       .first_req = ozni_table_count(s->ir.reqs),
+                       .file = s->file,
+                       .src = at};
+  ozni_buf b = {.a = s->c->allocator};
+  for (uint32_t i = 0; i < nin; i++) {
+    ozni_buf_puts(&b, i == 0 ? " " : ", ");
+    ir_put_ref(s, &b, ins[i]);
+  }
+  ozni_buf_puts(&b, " :");
+  for (uint32_t i = 0; i < nin; i++) {
+    ozni_buf_puts(&b, i == 0 ? " " : ", ");
+    put_food_type(s, &b, ins[i]);
+  }
+  ozni_buf_puts(&b, " -> ");
+  put_food_line(s, &b, out);
+  ozni_index lf, ld;
+  ozni_buf_puts(&b, " [");
+  if (ozni_sema_find_def(s, named(s, LANG(layer)), &lf, &ld) && nd(s, lf, ld)->kind == OZNI_N_Action) {
+    ir_put_uses(s, &b, lf, ld, 0, 0, nullptr, nullptr, 0, NONE, &node.time_lo, &node.time_hi, &node.unattended,
+                &node.nreqs, &node.provisional);
+  }
+  ozni_buf_puts(&b, "]");
+  node.text = ir_text(s, &b);
+  out->irn = ir_add(s, node);
+  meta_push(s, out->irn, out, nullptr, nullptr, 0);
+  plate_info info = {.irn = out->irn, .file = s->file, .nitems = nin};
+  for (uint32_t i = 0; i < nin; i++) {
+    info.items[i] = item_nodes[i];
+  }
+  if (s->assemble_infos != nullptr && out->irn != 0 && !ozni_table_push(s->assemble_infos, &info, nullptr)) {
+    s->c->oom = true;
   }
   value v = {.kind = V_FOOD, .f = out};
   v.ref = record_step(s, ozni_sema_intern(s, "assemble", 8), items, k, nullptr, out, nullptr, 0);
@@ -8257,22 +8234,19 @@ static value eval_buy(sema *s, const ozni_node *n) {
   }
   s->step_no++;
   value out = {.kind = V_FOOD, .f = f, .ref = step_ref(s)};
-  if (ir_on(s)) {
-    ozni_buf ib = {.a = s->c->allocator};
-    ozni_buf_puts(&ib, " : ");
-    put_food_line(s, &ib, f);
-    ozni_str ty = src_text(s, s->file, nd(s, s->file, tnode));
-    ozni_ir_node node = {.kind = OZNI_IR_BUY, .label = ozni_sema_intern(s, ty.p, ty.len), .text = ir_text(s, &ib)};
-    f->irn = ir_add(s, node);
-    meta_push(s, f->irn, f, nullptr, nullptr, 0);
-  }
-  if (printing(s)) {
-    ozni_buf *b = s->out;
+  ozni_buf ib = {.a = s->c->allocator};
+  ozni_buf_puts(&ib, " : ");
+  put_food_line(s, &ib, f);
+  ozni_str ty = src_text(s, s->file, nd(s, s->file, tnode));
+  ozni_ir_node node = {.kind = OZNI_IR_BUY, .label = ozni_sema_intern(s, ty.p, ty.len), .text = ir_text(s, &ib)};
+  f->irn = ir_add(s, node);
+  meta_push(s, f->irn, f, nullptr, nullptr, 0);
+  if (narrating(s)) {
+    ozni_buf *b = &s->narration;
     ozni_buf_puts(b, "  ");
     ozni_str r = S(s, out.ref);
     ozni_buf_put(b, r.p, r.len);
     ozni_buf_puts(b, " = buy ");
-    ozni_str ty = src_text(s, s->file, nd(s, s->file, tnode));
     ozni_buf_put(b, ty.p, ty.len);
     if (qnode != 0) {
       ozni_str q = src_text(s, s->file, nd(s, s->file, qnode));
@@ -8426,11 +8400,11 @@ static value eval_choose(sema *s, const ozni_node *n) {
       diag_node(s, OZNI_D_ASM_evenChoice, s->file, n, args, 2);
     }
   }
-  ozni_index start = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+  ozni_index start = ozni_table_count(s->ir.nodes);
   bool made[16];
   for (uint32_t j = 0; j < k; j++) {
     made[j] = people == 0 || counts[j] != 0;
-    ir_from[j] = ir_to[j] = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+    ir_from[j] = ir_to[j] = ozni_table_count(s->ir.nodes);
     opts[j] = unknown();
     if (!made[j]) {
       s->dry = 1;
@@ -8445,7 +8419,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
     s->alt_diners = counts[j];
     opts[j] = eval(s, onodes[j]);
     s->alt_assigned = false;
-    ir_to[j] = ir_on(s) ? ozni_table_count(s->ir.nodes) : 0;
+    ir_to[j] = ozni_table_count(s->ir.nodes);
     if (opts[j].kind != V_FOOD && !one_fits(s, SORT_FOOD, onodes[j], &opts[j])) {
       mention(&opts[j]);
     }
@@ -8472,7 +8446,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
       }
     }
   }
-  if (s->choices != nullptr && ir_on(s)) {
+  if (s->choices != nullptr) {
     choice ch = {start, n->text, ozni_table_count(s->choice_opts), 0};
     for (uint32_t j = 0; j < k; j++) {
       const ozni_node *on = nd(s, s->file, onodes[j]);
@@ -8509,8 +8483,8 @@ static value eval_choose(sema *s, const ozni_node *n) {
       s->c->oom = true;
     }
   }
-  if (printing(s)) {
-    ozni_buf *b = s->out;
+  if (narrating(s)) {
+    ozni_buf *b = &s->narration;
     ozni_buf_puts(b, "  ");
     ozni_str r = S(s, out.ref);
     ozni_buf_put(b, r.p, r.len);

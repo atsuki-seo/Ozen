@@ -23,8 +23,7 @@ REPORTERS = re.compile(r"\b(ozni_diag_add|ozni_sema_diag|ozni_sema_limit_diag_at
 # A file of these layers reports only the codes of its own layer (est and own cover the analysis).
 AT_LAYERS = ("base", "check", "schedule")
 REQUESTS = {
-    "printing": re.compile(r"\bprinting\b"),
-    "ir_on": re.compile(r"\bir_on\b"),
+    "fields": re.compile(r"(?<![\w>.])s->(?:steps|requires|ir_print|schedule|record_print|ir_keep)\b"),
     "steps_json": re.compile(r"\bsteps_json\b"),
     "record_json": re.compile(r"\brecord_json\b"),
     "out": re.compile(r"(?<![\w>.])s->out\b"),
