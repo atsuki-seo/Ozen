@@ -134,6 +134,7 @@ TYP:peopleCount
 TYP:pickUnmatched
 TYP:durationMissing
 TYP:reversedRange
+TYP:undeterminedValue
 KIT:vesselMissing
 ASM:notEvaluated
 ASM:estimatedDuration

@@ -280,6 +280,7 @@ export const ARG_KINDS = {
   untilTime: [],
   containsMismatch: [],
   reversedRange: [],
+  undeterminedValue: [],
 };
 
 export function termText(ph, kind, x, opts = {}) {

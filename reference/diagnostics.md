@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -898,3 +898,9 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The range <arg1> runs from high to low; write the smaller end first
+
+## TYP034 `undeterminedValue`
+
+- Category: TYP
+- Severity: error
+- Message: The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0)

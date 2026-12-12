@@ -438,6 +438,10 @@ static bool qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, oz
     ozni_dimvec d;
     ozni_str bad = {"", 0};
     if (!ival_parse(amount.p, amount.len, &a)) {
+      if (report) {
+        ozni_str arg = src_text(s, file, n);
+        diag_node(s, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
+      }
       return false;
     }
     if (ozni_rat_cmp(a.lo, a.hi) > 0) {
@@ -451,6 +455,9 @@ static bool qty_of(sema *s, ozni_index mod, ozni_index file, ozni_index node, oz
     if (!unit_path(s, mod, unit, &f, &d, &bad)) {
       if (report && bad.len > 0) {
         diag_node(s, OZNI_D_NAM_unknownUnit, file, n, &bad, 1);
+      } else if (report) {
+        ozni_str arg = src_text(s, file, n);
+        diag_node(s, OZNI_D_TYP_undeterminedValue, file, n, &arg, 1);
       }
       return false;
     }
@@ -6020,6 +6027,7 @@ static value eval_inner(sema *s, ozni_index node) {
     value v = {.kind = V_QTY};
     ozni_str t = S(s, n->text);
     if (!ival_parse(t.p, t.len, &v.q.v)) {
+      diag_node(s, OZNI_D_TYP_undeterminedValue, s->file, n, &t, 1);
       return unknown();
     }
     if (ozni_rat_cmp(v.q.v.lo, v.q.v.hi) > 0) {
@@ -7581,7 +7589,7 @@ static value literal_value(sema *s, ozni_index file, ozni_index node, bool items
 static bool default_fits(sema *s, ozni_index file, ozni_index param, bool dish) {
   const ozni_node *pn = nd(s, file, param);
   ozni_index tfile = file, type = field_type_node(s, file, param), def = field_default(s, file, param);
-  if (dish && str_is(S(s, pn->text), "servings")) {
+  if (dish && (str_is(S(s, pn->text), "servings") || str_is(S(s, pn->text), "people"))) {
     type = servings_type(s, file, type, &tfile);
   }
   if (type == 0 || def == 0 || nd(s, file, def)->kind == OZNI_N_Unstated) {

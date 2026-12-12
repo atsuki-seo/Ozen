@@ -256,6 +256,7 @@ recipe salad(servings: 2) {
 | EST009 | `incompleteModel` | The estimates of <arg1> for <arg2> have no <arg3>, so this ingredient has no estimates |
 | EST010 | `cutSizeValue` | <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it |
 | TYP033 | `reversedRange` | The range <arg1> runs from high to low; write the smaller end first |
+| TYP034 | `undeterminedValue` | The value of <arg1> cannot be determined (a division by zero, or a unit whose size is not above 0) |
 
 ## Work loop
 
