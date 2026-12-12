@@ -140,8 +140,9 @@ recipe scrambled(servings: 1) {
 
 <!-- run: ozen check egg.ozen -->
 ```text
+info SCH009 criticalPath egg.ozen:1:8-1:17 args=["180 s"]: critical path
 error TYP006 stateRequired egg.ozen:5:16-5:19 args=["beat", "x", "egg"]: state required
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 ```
 
 `beat` needs `shape: cracked`, and an egg starts `inShell`. Cracking it first fixes the
@@ -193,8 +194,9 @@ recipe warmSalad {
 
 <!-- run: ozen check warmSalad.ozen -->
 ```text
+info SCH009 criticalPath warmSalad.ozen:1:8-1:17 args=["240 s"]: critical path
 error TYP027 effectLost warmSalad.ozen:5:15-5:30 args=["fry", "Lettuce<prep has washed>"]: effect lost
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 ```
 
 `until:` names the state a heating step brings its food to, such as
@@ -227,8 +229,9 @@ recipe gohan -> CookedRice {
 
 <!-- run: ozen check gohan.ozen -->
 ```text
+info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["1800 s"]: critical path
 error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<prep has soaked(1800 s)>"]: output mismatch
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 ```
 
 The type of a mixture lists the ingredients in it, each with its state, as in
@@ -251,8 +254,9 @@ recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
 
 <!-- run: ozen check soup.ozen -->
 ```text
+info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
 error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, shape: peeled>, contains Water<doneness: done>>"]: contains mismatch
-result error errors=1 warnings=0 infos=0
+result error errors=1 warnings=0 infos=1
 ```
 
 ## Menus and serving
@@ -290,8 +294,12 @@ ir lunch
   %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<shape: cut(slice, 3 mm)>> -> Mixture<contains Water<doneness: done>, contains Onion<doneness: done, shape: cut(slice, 3 mm)>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: provisional value
+info ASM007 provisionalValue lunch.ozen:6:18-6:31 args=["peel"]: provisional value
 info ASM004 unlimitedEquipment lunch.ozen:10:6-10:11: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info SCH009 criticalPath lunch.ozen:10:6-10:11 args=["1260 s"]: critical path
+info ASM007 provisionalValue lunch.ozen:13:5-13:44 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=5
 ```
 
 The info `unlimitedEquipment` says that no kitchen was given, so the check assumed enough
@@ -447,9 +455,11 @@ options today {
 
 <!-- run: ozen check --entry lunch --options today lunch.ozen -->
 ```text
+info ASM007 provisionalValue lunch.ozen:5:16-5:26 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 error SAF004 allergen lunch.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
-result error errors=1 warnings=0 infos=1
+info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
+result error errors=1 warnings=0 infos=3
 ```
 
 Naan has milk in it. When the third diner picks the rice instead, the rice is made for two
@@ -488,8 +498,10 @@ ir lunch
   %3 = buy Naan : Naan 2 pcs
   wave 1
   %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue lunch.ozen:5:16-5:26 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
-result ok errors=0 warnings=0 infos=1
+info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=3
 ```
 
 A `make r(servings: k)` alternative must have `k` equal to the number of diners who picked
@@ -527,7 +539,8 @@ ir greens
   %2 = op peel %1 : Carrot -> Carrot<shape: peeled> 2 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=rollCut size=3 mm : Carrot<shape: peeled> -> Carrot<shape: cut(rollCut, 3 mm)> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = op blanch %3 time=120 s : Carrot<shape: cut(rollCut, 3 mm)> -> Carrot<doneness: par, shape: cut(rollCut, 3 mm)> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 ```
 
 **Parameters.** A parameter's type gives its sort:
@@ -621,7 +634,9 @@ ir potatoes
   %2 = op wash %1 : Potato -> Potato<prep has washed> 2 pcs [hands, Washing; 60..180 s]
   %3 = choose steam %2 time=600 s : Potato<prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
   %4 = op chill %3 time=900 s : Potato<doneness: done, prep has washed> -> Potato<doneness: done, prep has washed> 2 pcs [Chilling; 900 s; unattended]
-result ok errors=0 warnings=0 infos=0
+info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
+info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 ```
 
 `extend action NAME { variant ... }` adds variants to an action of another module.
@@ -683,7 +698,8 @@ ir nimono
   %3 = op skin %2 : Taro<prep has washed> -> (Taro<flesh, prep has washed> 4.8..5.4 pcs, Taro<skin, prep has washed> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, prep has washed> -> Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, shape: cut(roughChop, 30 mm), prep has washed> -> Taro<flesh, doneness: done, shape: cut(roughChop, 30 mm), prep has washed> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath taro.ozen:31:8-31:14 args=["2880 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 ```
 
 The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
@@ -898,7 +914,8 @@ recipe salad {
 
 <!-- run: ozen check old.ozen -->
 ```text
-result ok errors=0 warnings=0 infos=0
+info SCH009 criticalPath old.ozen:6:8-6:13 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 ```
 
 ## Checking

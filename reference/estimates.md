@@ -162,9 +162,10 @@ recipe onionSoup {
 
 <!-- run: ozen check soup.ozen -->
 ```text
+info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: critical path
 info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
 estimates version=0.1.0 sources=provisional,unsourced
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 ```
 
 A step whose ingredients have no such data, or whose `until:` names a vague value or a cue,
