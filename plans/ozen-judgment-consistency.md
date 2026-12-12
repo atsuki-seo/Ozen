@@ -236,6 +236,19 @@ puts each rule at a gate, and lists every output it changes.
   updated, in the commit that starts this plan. `plans/ozen-authoring-support.md` stays. (2026-12-12, W10 as
   recommended: the dev setup plan carried it out.)
 
+### D17. Checks written in a type [decided]
+
+- **Decision:** every `check` of a type that does not hold is reported, also when two of them fail at the same
+  place. A `check` whose condition is not a comparison by `<`, `<=`, `>` or `>=`, or whose word after `else` is
+  not `warn`, `info` or `error`, is an error `TYP037` (`checkForm`) at the check, with the check's name and what was
+  written, and is not judged. The category of a package's check code (`book:TYP901`) is the three letters after the
+  package name, in the JSON and for `--allow`, `--warn` and `--deny`. The registry gains
+  `OZNI_DIAG(TYP037, TYP, checkForm, ERROR)` after the seven lines of D9. (Decided by recommendation in the
+  campaign, 2026-12-13: the draft of the reference for P6-2 found that the second failed check was dropped, that
+  `==`, `and` and `kitchen.has(Oven)` held in silence, and that `else nosuch` was an error with no word about it;
+  each is a written thing dropped in silence, the subject of this plan. A boolean condition such as
+  `kitchen.has(Oven)` is left to a later plan: today the core judges only comparisons.)
+
 ---
 
 ## 3. Facts (2026-12-12, at the range start)
@@ -443,7 +456,7 @@ puts each rule at a gate, and lists every output it changes.
 - **S66** `reference/` names every mode of `ozen debug` in the usage, every built-in function of
   `core/src/builtins.def`, every annotation of `core/src/annotations.def`, and the form of `check` in a type
   (a subcommand of `scripts/rules_docs.py` in `G-DOCS-REFERENCE`).
-- **S67** `core/src/diag_codes.def` holds the seven lines of D9, `core/tests/diag-names.txt` their names, and
+- **S67** `core/src/diag_codes.def` holds the seven lines of D9 and the line of D17, `core/tests/diag-names.txt` their names, and
   `phrases/en.ftl` and `ja.ftl` a message for each (`G-STD-PHRASES`, `G-CORE-DIAG-REGISTRY`).
 - **S68** Every name of the registry has an entry in `ARG_KINDS` of `renderers/lib/names.mjs`, and the renderer's
   text of each new code reads its arguments in English and Japanese (`G-REND-TESTS`).
@@ -489,6 +502,16 @@ puts each rule at a gate, and lists every output it changes.
 | goldens with `--estimates off` (about 24 inputs) | the schedule's diagnostics that do not read a time appear | S57–S60 |
 | new goldens (about 40–50) | one or more per new rule above | S8–S47 |
 | `<global> usage`, the CLI with render flags | the usage gains `--help`; render flags outside `render` exit 2 | S10–S14 |
+| `defs/name-builtins`, the registry in the definitions | `kitchen.has(Oven)` as a check is `TYP037`; the registry gains `TYP037` | S78, S67 |
+
+### 4.8 Checks written in a type
+
+- **S77** Two checks of one type that fail for the same options are both reported.
+- **S78** A check whose condition is not a comparison by `<`, `<=`, `>` or `>=` is `TYP037` with the check's name and
+  the written operator or condition, and is not judged.
+- **S79** A check whose word after `else` is not `warn`, `info` or `error` is `TYP037` with that word.
+- **S80** The JSON `category` of a package's check code is the three letters after the package name, and
+  `--allow TYP` and `--deny TYP` act on it.
 
 ---
 
@@ -569,7 +592,8 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `defs/check-no-code`, `kitchen/check-no-code`; unit test `std_check_other_std` | S31–S33 | P3-4 |
 | goldens `limits/internal-NAME-exact`, `-over` per row of `limits.def` | S34, S35 | P3-5 |
 | goldens `estimates/cut-size-bounds`, `estimates/cut-size-keys`, `estimates/data-reversed` | S39, S40, S42–S45 | P4-1–P4-3 |
-| goldens `sched/unknown-time-certain`, `sched/unknown-time-possible` | S57–S60 | P5-1 |
+| goldens `sched/unknown-time-certain`, `sched/unknown-time-possible`, `sched/unknown-time-far` | S57–S60, S62 | P5-1 |
+| goldens `kitchen/check-many`, `kitchen/check-form`, `kitchen/check-package` | S77–S80 | P6-0 |
 | CLI cases `jc-flags` (render flags, `--output`, render and bundle keep theirs) and `jc-help` (`--help`, `-h`, no argument) | S10–S14 | P2-4 |
 | goldens `record/position-plate` (with `--emit schedule` too), `limits/steps-exact`, `limits/steps-over` | S8, S9 | P2-4 |
 
@@ -587,6 +611,10 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | S8 | path | golden `record/position-plate` with and without `--emit schedule` | count the plate only with the schedule | P2-4 |
 | S75 | bounds | `G-CORE-OOM` | drop `alloc_failures` from the check in `check.c` | P2-3 |
 | S76 | data | `G-CORE-PROPS` (`monotonic`) | report the critical path at level 0 only | P2-3 |
+| S77 | normal | golden `kitchen/check-many` (text and JSON) | make the diagnostics one by registry code only | P6-0 |
+| S78 | not applied | golden `kitchen/check-form` (`==`, `kitchen.has(Oven)`); golden `defs/name-builtins` | treat an unknown operator as holding | P6-0 |
+| S79 | not applied | golden `kitchen/check-form` (`else nosuch`) | treat an unknown word as `error` | P6-0 |
+| S80 | path | golden `kitchen/check-package` (JSON, `--allow TYP`, `--deny TYP`) | take the first three letters of the code | P6-0 |
 | S9 | bounds | goldens `limits/steps-exact`, `limits/steps-over`; `G-CORE-LIMIT-PAIRS` | count the schedule's steps only with `--emit` | P2-4 |
 | S10 | not applied | CLI case `jc-flags` | accept `--lang` for `check` | P2-4 |
 | S11 | not applied | CLI case `jc-flags` | accept `-o` for `check` | P2-4 |
@@ -746,6 +774,7 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 
 | ID | Task | Done when |
 | --- | --- | --- |
+| P6-0 | Checks written in a type (D17, S77–S80) | its goldens; `G-STD-PHRASES`, `G-CORE-DIAG-REGISTRY`, `G-REND-TESTS` |
 | P6-1 | Retired codes in the reference (S63–S65) | its cases; `G-DOCS-REFERENCE` |
 | P6-2 | What the reference does not describe; `docs/gates.md`, `cli/README.md` (S66, S70) | its case; S70's command; `G-DOCS-REFERENCE` |
 | P6-3 | Audit: a subagent reads §1, §4, §8, the registered lists and the tests written, and lists claims and aspects missing from §5.3 and items of §8 a command could decide; each is added or answered at the end of §5.3 | the two commands of §5.3 give nothing and 0 |
@@ -778,7 +807,8 @@ before the next phase. Reports name each platform: "Linux: goals pass. macOS, iO
 | P4-4 | P4-3 | `core/src/resolve.c`, `scripts/check-estimates-layer.py`, its self-test, `ci/goals.tsv` |
 | P5-1 | P4-5 | `core/src/plan.c`, `core/src/levels.c`, `core/src/diag.c`, `core/src/diag_times.def`, `core/src/ozni.h`, `core/src/ctx.h`, `core/src/ctx.c`, `core/src/sema_int.h`, `scripts/layers.txt`, `tests/golden` |
 | P5-2 | P5-1 | `scripts/check-estimates-layer.py`, its self-test, `scripts/rules_build.py`, its self-test, `tests/props/monotonic.py`, `scripts/time-codes.txt` (removed) |
-| P6-1 | P5-3 | `tools/refgen/refgen.py`, `scripts/rules_docs.py`, `reference/diagnostics.md`, `reference/ai-guide.md` |
+| P6-0 | P5-3 | `core/src/sema.c`, `core/src/levels.c`, `core/src/render.c`, `core/src/diag.c`, `core/src/ozni.h`, `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `phrases/*.ftl`, `renderers/lib/names.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/kitchen`, `tests/golden/defs` |
+| P6-1 | P6-0 | `tools/refgen/refgen.py`, `scripts/rules_docs.py`, `reference/diagnostics.md`, `reference/ai-guide.md` |
 | P6-2 | P6-1 | `reference/language.md`, `reference/estimates.md`, `cli/README.md`, `docs/gates.md`, `scripts/rules_docs.py`, its self-test |
 | P6-3 | P6-2 | this file |
 | P6-4 | P6-3 | this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files, `ci/goals.tsv` |
@@ -897,6 +927,11 @@ most tasks and run in order.
 - Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today --deny washInserted | * | --deny makes a possible wash an error (S60)
 - Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today | * | a wash that only the far run gives is not reported, and the provisional values that only the run at 0 gives are possible (S59, S62)
 - Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today --deny washInserted | * | a wash that only the far run gives is not reported, so --deny has nothing to raise (S62)
+- Changed output: tests/golden/defs/name-builtins.ozen --kitchen home --options today | * | the check kitchen.has(Oven) is TYP037, which the core cannot judge (S78)
+- Changed output: tests/golden/kitchen/check-form.ozen --options today | * | a check with ==, an unknown word after else or a boolean condition is TYP037 (S78, S79)
+- Changed output: tests/golden/kitchen/check-many.ozen --options today | * | both failed checks are reported (S77)
+- Changed output: tests/golden/kitchen/check-package --options today | * | both failed checks are reported, with the category TYP (S77, S80)
+- Changed output: tests/golden/kitchen/check-package --options today --deny TYP | * | both failed checks are reported, and --deny TYP raises them (S77, S80)
 - Phase gate P1: `push-local: 51 goals, 51 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 0 allowed, 0 stale`; push `beaa3675`; ci.yml run 48982686628 and agents.yml run 48982686515 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1885 contexts, 54809 runs, 0 differ, 20930 allowed, 0 stale`; `G-JC-TIME` ok; push `99c1f7fc`; ci.yml run 48992965578 and agents.yml run 48992965755 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JC-SAME` `compare: 1931 contexts, 56531 runs, 0 differ, 29541 allowed, 0 stale`; `G-JC-TIME` ok; push `e36341ed`; ci.yml run 49001117882 and agents.yml run 49001117852 succeeded.
