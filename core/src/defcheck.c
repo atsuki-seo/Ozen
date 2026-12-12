@@ -265,6 +265,15 @@ static void requirement(checker *k, ozni_index type, uint32_t depth) {
           }
           if (nd(k, named.file, named.node)->kind != OZNI_N_Axis) {
             ozni_resolve_kind(&k->r, OZNI_REF_AXES, an->text, an->span.start, end);
+          } else if (is(text(k, an->text2), "lacks") &&
+                     !is(text(k, nd(k, named.file, named.node)->text2), "set")) {
+            const char *src = k->pr->c->srcs[k->file].text;
+            uint32_t from = end;
+            while (from < an->span.end && src[from] == ' ') {
+              from++;
+            }
+            ozni_str args[2] = {text(k, an->text), {src + from, an->span.end - from}};
+            report(k, OZNI_D_TYP_axisValue, an, args, 2);
           } else if (v != nullptr && v->kind == OZNI_N_Name && !ozni_defcheck_axis_has(k, named, v->text)) {
             ozni_str args[2] = {text(k, an->text), text(k, v->text)};
             report(k, OZNI_D_TYP_axisValue, v, args, 2);

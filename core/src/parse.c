@@ -1044,7 +1044,8 @@ static ozni_index type_args(parser *p, ozni_index parent) {
         unexpected(p);
         break;
       }
-      if (text_is(p, cur(p), "contains") && kind_at(p, 1) == OZNI_T_IDENT && !text_is(p, tok_at(p, 1), "has")) {
+      if (text_is(p, cur(p), "contains") && kind_at(p, 1) == OZNI_T_IDENT && !text_is(p, tok_at(p, 1), "has") &&
+          !text_is(p, tok_at(p, 1), "lacks")) {
         mark(p, OZNI_R_contains_arg);
         ozni_index c = node_here(p, OZNI_N_ContainsArg);
         advance(p);
@@ -1069,6 +1070,8 @@ static ozni_index type_args(parser *p, ozni_index parent) {
         op = "!=";
       } else if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "has")) {
         op = "has";
+      } else if (kind_at(p, 1) == OZNI_T_IDENT && text_is(p, tok_at(p, 1), "lacks")) {
+        op = "lacks";
       }
       advance(p);
       ozni_index a;

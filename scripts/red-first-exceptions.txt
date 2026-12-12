@@ -117,3 +117,4 @@ d8f4c9acfeabb38a6115e3ad35860a72a1a433aa the quantity/undetermined-once golden p
 0b260f8f750587d667dde6e91557da9909632907 the defs/param-angle-ok and safety/allergen-paren goldens pin today's meaning of <...> on a parameter's type and of Allergen(...), which TYP035 must keep (S27, S28)
 894c97f13bf858f045f947b753c803f54a6f4cf9 the limits/internal-*-exact goldens pin today's outputs at each limit, which the report of MAC005 one above it must keep (S34)
 abc1948b83bb5eba7ee5bc557108be0bd28f882f the kitchen/check-diamond and limits/internal-allergens-twice goldens pin today's single report of a check inherited twice and of a limit hit twice, which the audit asked to keep (S77, S35)
+536fdd2931ded0795d0602ac379c2b93bae5df32 the names/new-words golden pins that a parameter named level, a recipe named waits and fields named lacks and level keep working, which the new words must keep (S24)

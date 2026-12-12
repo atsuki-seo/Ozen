@@ -350,7 +350,7 @@ static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index 
       }
     }
     ozni_str op = S(s, an->text2);
-    if (st == nullptr && str_is(op, "!=")) {
+    if (st == nullptr && (str_is(op, "!=") || str_is(op, "lacks"))) {
       continue;
     }
     if (st == nullptr || an->first == 0) {
@@ -366,13 +366,13 @@ static bool satisfies_alt(sema *s, const food *whole, const food *f, ozni_index 
       if (found) {
         return false;
       }
-    } else if (str_is(op, "has")) {
+    } else if (str_is(op, "has") || str_is(op, "lacks")) {
       bool found = false;
       for (ozni_index i = 0; st->set != nullptr && i < ozni_table_count(st->set); i++) {
         const set_item *it = ozni_table_get(st->set, i);
         found = found || (it->item == want && (!args || value_args_match(s, it->args, afile, v)));
       }
-      if (!found) {
+      if (found != str_is(op, "has")) {
         return false;
       }
     } else if (str_is(op, ":")) {
@@ -591,6 +591,17 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
         set_item it = {name, args};
         if (!updated && st->set != nullptr && !ozni_table_push(st->set, &it, nullptr)) {
           s->c->oom = true;
+        }
+      } else if (st->kind == AX_SET && str_is(op, "lacks")) {
+        ozni_index kept = 0;
+        for (ozni_index i = 0; st->set != nullptr && i < ozni_table_count(st->set); i++) {
+          set_item it = *(const set_item *)ozni_table_get(st->set, i);
+          if (it.item != name) {
+            *(set_item *)ozni_table_at(st->set, kept++) = it;
+          }
+        }
+        if (st->set != nullptr) {
+          ozni_table_truncate(st->set, kept);
         }
       } else if (st->kind == AX_ORDERED && str_is(op, ":")) {
         int cur = -1, want = -1, k = 0;
@@ -1102,6 +1113,11 @@ static void effect_form(sema *s, ozni_index file, ozni_index anode, uint32_t sta
   ozni_sema_diag(s, OZNI_D_TYP_effectForm, file, start, end, args, 2);
 }
 
+static bool other_than_set(sema *s, ozni_index file, ozni_index name) {
+  ozni_index xf, xn;
+  return ozni_sema_find_axis(s, file, name, &xf, &xn) && !str_is(S(s, nd(s, xf, xn)->text2), "set");
+}
+
 static void check_effect_value(sema *s, ozni_index file, ozni_index anode, const ozni_node *an) {
   ozni_index xf, xn;
   if (!ozni_sema_find_axis(s, file, an->text, &xf, &xn)) {
@@ -1166,7 +1182,9 @@ void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_ind
     ozni_str op = an->kind == OZNI_N_StateArg ? S(s, an->text2) : (ozni_str){"", 0};
     bool trait = an->kind == OZNI_N_BareArg && ozni_sema_find_from(s, file, an->text, &df, &dn) &&
                  nd(s, df, dn)->kind == OZNI_N_Trait;
-    if (an->kind == OZNI_N_StateArg && (str_is(op, ":") || str_is(op, "has"))) {
+    if (an->kind == OZNI_N_StateArg && str_is(op, "lacks") && other_than_set(s, file, an->text)) {
+      effect_form(s, file, anode, an->span.start, an->span.end);
+    } else if (an->kind == OZNI_N_StateArg && (str_is(op, ":") || str_is(op, "has") || str_is(op, "lacks"))) {
       check_effect_value(s, file, anode, an);
     } else if (an->kind != OZNI_N_BareArg || trait) {
       effect_form(s, file, anode, an->span.start, an->span.end);

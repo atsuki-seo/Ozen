@@ -577,6 +577,8 @@ allergens of what went in, and stays a hazard when something that went in was on
 | `steps` | a body of steps on the parameters, which the action stands for |
 | `combine` | `true` for an action that combines a list into one value, such as `combine` |
 | `structural` | `true` for an action that only regroups values and is not a step of its own |
+| `waits` | `true` for an action whose effect is that time passes and nothing else changes, such as `rest` |
+| `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix` |
 | `meta` | free data; it must parse, and nothing in it is read |
 
 An action needs a `takes`, in itself or in each variant, unless it has `steps` or
