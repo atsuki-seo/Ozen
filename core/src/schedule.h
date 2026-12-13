@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
-#ifndef OZNI_SCHED_H
-#define OZNI_SCHED_H
+#ifndef OZNI_SCHEDULE_H
+#define OZNI_SCHEDULE_H
 
 #include "arena.h"
 #include "num.h"

@@ -56,7 +56,7 @@ core/src/estimate_stage.c	analysis
 core/src/estimate_fields.def	analysis
 core/src/estimate_items.def	analysis
 core/src/sched.c	schedule
-core/src/sched.h	schedule
+core/src/schedule.h	schedule
 core/src/plan.c	schedule
 core/src/plan.h	schedule
 core/src/defs.c	output

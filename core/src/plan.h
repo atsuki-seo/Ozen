@@ -2,7 +2,7 @@
 #ifndef OZNI_PLAN_H
 #define OZNI_PLAN_H
 
-#include "sched.h"
+#include "schedule.h"
 #include "sema_int.h"
 
 typedef struct sched_hold {
