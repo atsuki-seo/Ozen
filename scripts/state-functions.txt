@@ -79,6 +79,8 @@ same_place
 same_variants
 same_action
 action_of
+seen_from
+one_scope
 duplicate_of
 ozni_sema_check_duplicates
 ozni_sema_check_output

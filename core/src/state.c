@@ -1612,6 +1612,21 @@ static bool action_of(sema *s, ozni_index mi, ozni_index d, decl_at *out) {
   return nd(s, out->file, out->node)->kind == OZNI_N_Action && next_member(s, *out, 0, OZNI_N_Steps, nullptr) == 0;
 }
 
+static bool seen_from(sema *s, ozni_index mi, decl_at d) {
+  ozni_index f, n;
+  return ozni_sema_find_from(s, mod_at(s, mi)->file, nd(s, d.file, d.node)->text, &f, &n) && f == d.file &&
+         n == d.node;
+}
+
+static bool one_scope(sema *s, decl_at a, decl_at b) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    if (seen_from(s, mi, a) && seen_from(s, mi, b)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static void duplicate_of(sema *s, decl_at later, ozni_index upto_mod, ozni_index upto_def, bool std) {
   for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
     const ozni_module *m = mod_at(s, mi);
@@ -1621,12 +1636,19 @@ static void duplicate_of(sema *s, decl_at later, ozni_index upto_mod, ozni_index
       decl_at earlier;
       if (!action_of(s, mi, d, &earlier) ||
           nd(s, earlier.file, earlier.node)->text == nd(s, later.file, later.node)->text ||
-          !same_action(s, earlier, later)) {
+          !same_action(s, earlier, later) || !one_scope(s, earlier, later)) {
         continue;
       }
-      const ozni_node *ln = nd(s, later.file, later.node);
-      ozni_str args[2] = {S(s, ln->text), S(s, nd(s, earlier.file, earlier.node)->text)};
+      const ozni_node *ln = nd(s, later.file, later.node), *en = nd(s, earlier.file, earlier.node);
+      ozni_str args[2] = {S(s, ln->text), S(s, en->text)};
+      ozni_index outer = s->trail, via = 0;
+      if (ozni_table_push(s->c->trails, &(ozni_trail){{earlier.file, en->name_start, en->name_end}, 0}, &via)) {
+        s->trail = via + 1;
+      } else {
+        s->c->oom = true;
+      }
       ozni_sema_diag(s, OZNI_D_TYP_duplicateAction, later.file, ln->name_start, ln->name_end, args, 2);
+      s->trail = outer;
       return;
     }
   }
