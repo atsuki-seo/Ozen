@@ -1,0 +1,10 @@
+// args: debug ir
+// args: check
+recipe seasoned {
+  ingredients {
+    pork: 200 g
+    salt: 2 g
+  }
+  let fried = pork |> fry(5 min)
+  let salted = season(fried, with: salt)
+}
