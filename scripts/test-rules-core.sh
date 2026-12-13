@@ -320,27 +320,33 @@ ledger_repo() {
   local r
   r=$(new_repo)
   mkdir -p "$r/core/src" "$r/scripts"
-  printf '# NAME [ROLE]: a function of the ledger\nozni_sema_finish_dish\n\nreport_unused\nozni_sema_to_volume volume\nozni_sema_to_mass mass\n' > "$r/scripts/ledger-functions.txt"
+  printf '# NAME [ROLE]: a function of the ledger\nozni_sema_finish_dish\n\nreport_unused\nozni_sema_to_volume volume\nozni_sema_to_mass mass\ncheck_cooked_one edibility\ncand_min_doneness default\n' > "$r/scripts/ledger-functions.txt"
   printf 'static void report_unused(sema *s) {\n  if (s->c != %s) {\n  }\n}\n\nvoid ozni_sema_finish_dish(sema *s,\n                           int x) {\n  report_unused(s);\n}\n' "'{'" > "$r/core/src/ledger.c"
   printf 'bool ozni_sema_to_mass(sema *s, const food *f) {\n  int volume = dim_named(s, LANG(Volume));\n  return volume >= 0 && ozni_sema_food_prop(s, f, "density", nullptr);\n}\n' >> "$r/core/src/ledger.c"
   printf 'bool ozni_sema_to_volume(sema *s, const food *f) {\n  ozni_qty d;\n  return dim_named(s, LANG(Volume)) >= 0 && ozni_sema_to_mass(s, f) && ozni_sema_food_prop(s, f, "density", &d);\n}\n' >> "$r/core/src/ledger.c"
+  printf 'static void check_cooked_one(sema *s, const food *f) {\n  ozni_sema_min_doneness(s, f);\n}\n' >> "$r/core/src/ledger.c"
+  printf 'static int cand_min_doneness(sema *s, const cand *c) {\n  return cand_written(s, c, named(s, LANG(Hazard)));\n}\n' >> "$r/core/src/ledger.c"
   printf 'void ozni_sema_finish_dish(sema *s,\n                           int x);\n/* static void report_unused(sema *s) { */\nstatic void end_dish(sema *s) {\n  ozni_sema_finish_dish(s, 1);\n}\n' > "$r/core/src/sema.c"
   printf '%s\n' "$r"
 }
 r=$(ledger_repo)
-expect ledger-clean "$r" 0 "ledger: 5 checks, 0 failed" ledger
+expect ledger-clean "$r" 0 "ledger: 7 checks, 0 failed" ledger
 r=$(ledger_repo); printf 'static void report_unused(sema *s) {\n}\n' >> "$r/core/src/sema.c"
-expect ledger-defined-in-sema "$r" 1 "ledger: 5 checks, 1 failed" ledger
+expect ledger-defined-in-sema "$r" 1 "ledger: 7 checks, 1 failed" ledger
 r=$(ledger_repo); sed -i 's/^static void report_unused(/static void report_other(/' "$r/core/src/ledger.c"
-expect ledger-not-in-ledger "$r" 1 "ledger: 5 checks, 1 failed" ledger
+expect ledger-not-in-ledger "$r" 1 "ledger: 7 checks, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  ozni_qty d;\n  if (dim_named(s, LANG(Volume)) >= 0 && ozni_sema_food_prop(s, f, "density", &d)) {\n  }\n}\n' >> "$r/core/src/sema.c"
-expect ledger-two-volumes "$r" 1 "ledger: 5 checks, 1 failed" ledger
+expect ledger-two-volumes "$r" 1 "ledger: 7 checks, 1 failed" ledger
 r=$(ledger_repo); printf 'report_unused volume\n' >> "$r/scripts/ledger-functions.txt"
-expect ledger-two-marked-volumes "$r" 1 "ledger: 5 checks, 1 failed" ledger
+expect ledger-two-marked-volumes "$r" 1 "ledger: 7 checks, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  /* the density of LANG(Volume) */\n  ozni_sema_to_volume(s, f);\n}\n' >> "$r/core/src/sema.c"
-expect ledger-volume-in-comment "$r" 0 "ledger: 5 checks, 0 failed" ledger
+expect ledger-volume-in-comment "$r" 0 "ledger: 7 checks, 0 failed" ledger
+r=$(ledger_repo); sed -i 's/  ozni_sema_min_doneness(s, f);/  ozni_sema_food_has(s, f, named(s, LANG(Hazard)));/' "$r/core/src/ledger.c"
+expect ledger-hazard-in-edibility "$r" 1 "ledger: 7 checks, 1 failed" ledger
+r=$(ledger_repo); printf 'report_unused default\n' >> "$r/scripts/ledger-functions.txt"
+expect ledger-two-defaults "$r" 1 "ledger: 7 checks, 1 failed" ledger
 r=$(new_repo)
-expect ledger-empty-input "$r" 1 "ledger: 5 checks, 5 failed" ledger
+expect ledger-empty-input "$r" 1 "ledger: 7 checks, 7 failed" ledger
 
 cases=$((cases + 1))
 r=$(new_repo)
