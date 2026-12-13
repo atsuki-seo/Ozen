@@ -8,5 +8,5 @@ menu dinner(people: 2) {
 options today {
   cooks: [2]
   diners: [Onion]
-  deny: [unusedValue]
+  deny: [unended]
 }

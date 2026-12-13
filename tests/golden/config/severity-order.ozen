@@ -11,10 +11,10 @@ recipe bibimbap {
   let (bowlRice, spareRice) = split(rice, 100 g)
   let (bowlSprouts, spareSprouts) = split(beans, 100 g) @warn(leftoverPart)
   let washedRice = wash(bowlRice)
-  let washedSprouts = wash(bowlSprouts) @warn(unusedValue)
+  let washedSprouts = wash(bowlSprouts) @warn(unended)
   let soup = mix([salt, oil, water, dashi])
 }
 options today {
   allow: [leftoverPart]
-  deny: [unusedValue]
+  deny: [unended]
 }

@@ -1,5 +1,5 @@
 info SCH009 criticalPath unstated-unused.ozen:1:8-1:18 args=["240 s"]: critical path
-warning LIN005 unusedValue unstated-unused.ozen:4:5-4:9 args=["salt", "Salt"]: unused value
+error LIN006 unended unstated-unused.ozen:4:5-4:9 args=["salt", "Salt"]: unended
 error LIN001 doubleUse unstated-unused.ozen:8:27-8:32 args=["sugar"]: double use
-result error errors=1 warnings=1 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1

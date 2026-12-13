@@ -207,7 +207,6 @@ recipe salad(servings: 2) {
 | SCH009 | `criticalPath` | The critical path is <arg1> |
 | SCH010 | `serveWithinMissed` | <arg1> waits <arg2> before serving, over its limit of <arg3> |
 | TYP020 | `servingsUnknown` | The servings are not known, so an amount per serving has no total |
-| LIN005 | `unusedValue` | <arg1> (<arg2>) is never used |
 | SCH011 | `useWithinMissed` | <arg1> waits <arg2> before it is used, over its limit of <arg3> |
 | NAM019 | `methodCall` | <arg1>.<arg2> is not allowed; chain actions with \|> as in <arg1> \|> <arg2> |
 | NAM020 | `notCallable` | <arg1> is a <arg2> and cannot be called; only actions and macros can, and dishes are made with make |

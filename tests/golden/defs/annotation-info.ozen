@@ -1,7 +1,7 @@
 // args: check
 recipe soup(servings: Count = 2) @info {
   ingredients {
-    dashi: Dashi 400 ml @info(unusedValue)
+    dashi: Dashi 400 ml @info(unended)
   }
   let boiled = boil(dashi, 5 min)
 }

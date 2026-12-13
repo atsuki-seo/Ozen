@@ -1,4 +1,4 @@
 info SCH009 criticalPath unused-let.ozen:1:8-1:18 args=["300 s"]: critical path
-warning LIN005 unusedValue unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unused value
-result ok errors=0 warnings=1 infos=1
-exit 0
+error LIN006 unended unused-let.ozen:7:7-7:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+result error errors=1 warnings=0 infos=1
+exit 1

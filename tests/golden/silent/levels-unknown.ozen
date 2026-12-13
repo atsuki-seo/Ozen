@@ -3,5 +3,5 @@ recipe gohan @warn(XYZ) @allow() {
   ingredients {
     rice: 300 g @expect(QQQ)
   }
-  let washed = wash(rice) @deny(LIN, unusedValue, strict)
+  let washed = wash(rice) @deny(LIN, unended, strict)
 }

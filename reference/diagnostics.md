@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -581,12 +581,6 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Severity: error
 - Message: The servings are not known, so an amount per serving has no total
 
-## LIN005 `unusedValue`
-
-- Category: LIN
-- Severity: warning
-- Message: <arg1> (<arg2>) is never used
-
 ## SCH011 `useWithinMissed`
 
 - Category: SCH
@@ -917,5 +911,6 @@ These codes are no longer reported; they are kept so that old outputs can be rea
 - NAM016 `undefinedInMacro`
 - TYP016 `spliceNotName`
 - SCH004 `softBeforeHard`
+- LIN005 `unusedValue`
 - SAF005 `lightlyCookedEgg`
 - TYP022 `untilTime`

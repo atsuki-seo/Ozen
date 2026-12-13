@@ -1,4 +1,4 @@
-// args: check --format json --options today --deny unusedValue
+// args: check --format json --options today --deny unended
 recipe onigiri {
   ingredients {
     rice: 300 g

@@ -9,7 +9,7 @@ ingredient U : Vegetable {
 action blanch(x: U) -> x<doneness: par> {
   uses hands, Pot; takes 1 min
 }
-recipe dish @allow(unusedValue) {
+recipe dish @allow(unended) {
   ingredients {
     u: U 1 pcs
     onion: 1 pcs

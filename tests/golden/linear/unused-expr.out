@@ -1,4 +1,4 @@
 info SCH009 criticalPath unused-expr.ozen:1:8-1:16 args=["780 s"]: critical path
-warning LIN005 unusedValue unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "Tofu<form: pieces(dice, 15 mm)>"]: unused value
-result ok errors=0 warnings=1 infos=1
-exit 0
+error LIN006 unended unused-expr.ozen:7:3-7:25 args=["cut(tofu, dice, 15 mm)", "Tofu<form: pieces(dice, 15 mm)>"]: unended
+result error errors=1 warnings=0 infos=1
+exit 1

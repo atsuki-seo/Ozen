@@ -421,6 +421,7 @@
 {"code":"TYP037","name":"checkForm"},
 {"code":"TYP038","name":"effectMissing"},
 {"code":"TYP039","name":"duplicateAction"},
-{"code":"SAF006","name":"lightlyCooked"}
+{"code":"SAF006","name":"lightlyCooked"},
+{"code":"LIN006","name":"unended"}
 ]}}
 exit 1

@@ -10,5 +10,5 @@ options today {
   servings: true
   serveAt: Knife
   diners: "x"
-  deny: unusedValue
+  deny: unended
 }

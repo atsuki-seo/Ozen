@@ -1,7 +1,7 @@
 // args: check
 options today {
   allow: ["vagueAmount"]
-  warn: [unusedValue, "criticalPath"]
+  warn: [unended, "criticalPath"]
   deny: ["nosuch"]
 }
 recipe tea {

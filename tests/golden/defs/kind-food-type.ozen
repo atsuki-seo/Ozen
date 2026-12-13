@@ -3,7 +3,7 @@ action rub(x: Onion, with: Komagire, on: Food) -> x {
   uses hands
   takes 1 min
 }
-recipe stew @allow(unusedValue) {
+recipe stew @allow(unended) {
   ingredients {
     onion: Onion 1 pcs
     pork: Komagire 100 g

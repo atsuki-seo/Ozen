@@ -1,10 +1,10 @@
 info SCH009 criticalPath made-lints-no-entry.ozen:2:8-2:12 args=["360 s"]: critical path
 error TYP020 servingsUnknown made-lints-no-entry.ozen:4:16-4:33: servings unknown
-warning LIN005 unusedValue made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: unused value
+error LIN006 unended made-lints-no-entry.ozen:9:7-9:12 args=["extra", "Egg<surface has wet>"]: unended
 error SAF001 undercooked made-lints-no-entry.ozen:10:13-10:19 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath made-lints-no-entry.ozen:12:8-12:17 args=["180 s"]: critical path
-warning LIN005 unusedValue made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unused value
+error LIN006 unended made-lints-no-entry.ozen:15:5-15:8 args=["egg", "Egg"]: unended
 error SAF001 undercooked made-lints-no-entry.ozen:17:16-17:26 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath made-lints-no-entry.ozen:19:6-19:12 args=["420 s"]: critical path
-result error errors=3 warnings=2 infos=3
+result error errors=5 warnings=0 infos=3
 exit 1

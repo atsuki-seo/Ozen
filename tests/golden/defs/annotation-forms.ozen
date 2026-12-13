@@ -20,7 +20,7 @@ action fluff(x: Food) -> x {
 }
 recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
   ingredients {
-    dashi: Dashi 400 ml @allow("unusedValue")
+    dashi: Dashi 400 ml @allow("unended")
     taro: Taro 300 g @allow(mine)
   }
   let boiled = boil(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)

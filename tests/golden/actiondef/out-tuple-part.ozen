@@ -2,7 +2,7 @@
 action halve(x: Food) -> (x<head>, x<collar>) {
   uses hands, CuttingSurface; takes 3 min
 }
-recipe halves @allow(unusedValue) {
+recipe halves @allow(unended) {
   ingredients {
     onion: 1 pcs
   }

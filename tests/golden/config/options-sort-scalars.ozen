@@ -10,5 +10,5 @@ options today {
   servings: high
   serveAt: "noon"
   diners: 3
-  deny: unusedValue
+  deny: unended
 }

@@ -1,6 +1,6 @@
 warning TYP003 vagueAmount options-names.ozen:6:11-6:23 args=["salt"]: vague amount
 error PKG012 deprecated options-names.ozen:7:12-7:18 args=["cc"]: deprecated
-error LIN005 unusedValue options-names.ozen:10:7-10:17 args=["washedRice", "Rice<surface has wet>"]: unused value
+error LIN006 unended options-names.ozen:10:7-10:17 args=["washedRice", "Rice<surface has wet>"]: unended
 error SAF001 undercooked options-names.ozen:11:17-11:42 args=["BeanSprouts", "raw"]: undercooked
 result error errors=3 warnings=1 infos=0
 exit 1

@@ -1,5 +1,5 @@
 // args: check
-recipe stew @allow(unusedValue) {
+recipe stew @allow(unended) {
   ingredients {
     greens: Vegetable 100 g
     spice: Heat 1 g
