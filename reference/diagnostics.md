@@ -897,7 +897,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: SAF
 - Severity: warning
-- Message: The <arg1> is not cooked through: it reaches its minDoneness, so it may be served, but use one that is fresh and safe to eat so
+- Message: The <arg1> is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way
 
 ## Retired codes
 

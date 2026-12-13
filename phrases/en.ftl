@@ -364,7 +364,7 @@ diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares wit
 diag-effect-missing = { $arg1 } declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same parameters, output, uses, leaves, marks and variants; call { $arg2 }, or take the time as a parameter
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
-diag-lightly-cooked = The { $arg1 } is not cooked through: it reaches its minDoneness, so it may be served, but use one that is fresh and safe to eat so
+diag-lightly-cooked = The { $arg1 } is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way
 
 ## Text parts
 heading-ingredients = Ingredients
