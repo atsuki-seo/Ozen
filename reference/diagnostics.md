@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 148 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -892,6 +892,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: LIN
 - Severity: error
 - Message: <arg1> (<arg2>) never ends: serve it, give it to a step, store it or discard it
+
+## ASM011 `volumeUnknown`
+
+- Category: ASM
+- Severity: info
+- Message: The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only
 
 ## Retired codes
 

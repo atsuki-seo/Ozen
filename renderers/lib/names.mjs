@@ -150,6 +150,7 @@ export const ARG_KINDS = {
   lightlyCookedEgg: ['ingredient'],
   lightlyCooked: ['ingredient'],
   unended: ['name', 'ingredient'],
+  volumeUnknown: ['ingredient', 'kind'],
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],

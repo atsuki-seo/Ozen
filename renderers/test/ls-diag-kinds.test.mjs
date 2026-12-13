@@ -8,6 +8,7 @@ import { stdPhrases } from './helpers.mjs';
 const added = [
   { code: 'SAF006', name: 'lightlyCooked', args: ['Egg'] },
   { code: 'LIN006', name: 'unended', args: ['wakame', 'Wakame'] },
+  { code: 'ASM011', name: 'volumeUnknown', args: ['Cabbage', 'SoupBowl'] },
 ];
 
 test('each diagnostic of the ledger plan names the kinds of its arguments', () => {
@@ -18,10 +19,12 @@ const expected = {
   ja: [
     '卵は火が通りきっていません。出してよい火の通りには届いていますが、この加減で食べられる新鮮なものを使ってください',
     'wakame（わかめ）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください',
+    'キャベツの体積が分からないので、汁椀に収まるかはほかの食材だけで判断しています',
   ],
   en: [
     'The egg is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way',
     'wakame (wakame) never ends: serve it, give it to a step, store it or discard it',
+    'The volume of cabbage is not known, so whether the food fits in the soup bowl is judged from the other foods only',
   ],
 };
 

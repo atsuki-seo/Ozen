@@ -366,6 +366,7 @@ diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same par
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 diag-lightly-cooked = The { $arg1 } is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way
 diag-unended = { $arg1 } ({ $arg2 }) never ends: serve it, give it to a step, store it or discard it
+diag-volume-unknown = The volume of { $arg1 } is not known, so whether the food fits in the { $arg2 } is judged from the other foods only
 
 ## Text parts
 heading-ingredients = Ingredients

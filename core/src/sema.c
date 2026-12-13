@@ -3035,6 +3035,8 @@ value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *
 bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                        uint32_t np) {
   const ozni_node *req = nd(s, rfile, rnode);
+  bool unsure = false;
+  s->req_missing = nullptr;
   if (str_is(S(s, req->text), LANG(hands)) || !ozni_uses_sound(s->pr, mod_at_node(s, rfile, rnode), rfile, rnode)) {
     return true;
   }
@@ -3045,7 +3047,7 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
         !ozni_sema_kind_has(s, e->kfile, e->knode, rfile, req, 0)) {
       continue;
     }
-    bool ok = true;
+    bool ok = true, sure = true;
     for (ozni_index ta = req->first; ta != 0; ta = nd(s, rfile, ta)->next) {
       ozni_index alt = nd(s, rfile, ta)->kind == OZNI_N_TypeArgs ? nd(s, rfile, ta)->first : 0;
       for (ozni_index a = alt != 0 ? nd(s, rfile, alt)->first : 0; a != 0; a = nd(s, rfile, a)->next) {
@@ -3063,7 +3065,14 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
         }
         ozni_copy(buf, field.p, field.len);
         buf[field.len] = '\0';
+        bool bound = s->volume_bound;
+        const food *before = s->volume_missing;
+        s->volume_bound = true;
+        s->volume_missing = nullptr;
         value need = ozni_sema_eval_in(s, rfile, an->first, params, pnames, np);
+        const food *missing = s->volume_missing;
+        s->volume_bound = bound;
+        s->volume_missing = before;
         if (!ozni_sema_entry_field(s, e, buf, &have) || need.kind != V_QTY || !need.q.known ||
             !dims_equal(have.d, need.q.d)) {
           continue;
@@ -3073,17 +3082,23 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
           continue;
         }
         ozni_str op = S(s, an->text2);
-        if ((str_is(op, ">=") && ozni_rat_cmp(have.v.lo, need.q.v.hi) < 0) ||
-            (str_is(op, "<=") && ozni_rat_cmp(have.v.hi, need.q.v.lo) > 0)) {
+        bool fails = (str_is(op, ">=") && ozni_rat_cmp(have.v.lo, need.q.v.hi) < 0) ||
+                     (str_is(op, "<=") && ozni_rat_cmp(have.v.hi, need.q.v.lo) > 0);
+        if (missing != nullptr && (str_is(op, ">=") ? !fails : fails)) {
+          sure = false;
+          s->req_missing = s->req_missing != nullptr ? s->req_missing : missing;
+        } else if (fails) {
           ok = false;
         }
       }
     }
-    if (ok) {
+    if (ok && sure) {
+      s->req_missing = nullptr;
       return true;
     }
+    unsure = unsure || ok;
   }
-  return false;
+  return unsure;
 }
 
 static bool variant_met(sema *s, ozni_index vfile, ozni_index vnode, const value *params, const ozni_index *pnames,
@@ -3519,13 +3534,22 @@ static void note_requirements(sema *s, ozni_index file, const ozni_node *call, o
       }
       push_uses(s, afile, c);
       for (ozni_index r = nd(s, afile, c)->first; s->knode != 0 && r != 0; r = nd(s, afile, r)->next) {
-        if (nd(s, afile, r)->kind == OZNI_N_TypeRef && !ozni_sema_req_met(s, afile, r, params, pnames, np)) {
-          ozni_str arg = src_text(s, afile, nd(s, afile, r));
-          if (small_tool(s, nd(s, afile, r)->text)) {
-            assume_small(s, nd(s, afile, r)->text);
-          } else {
-            diag_node(s, OZNI_D_KIT_requiresUnmet, file, call, &arg, 1);
-          }
+        if (nd(s, afile, r)->kind != OZNI_N_TypeRef) {
+          continue;
+        }
+        bool met = ozni_sema_req_met(s, afile, r, params, pnames, np);
+        const food *missing = s->req_missing;
+        s->req_missing = nullptr;
+        ozni_str arg = src_text(s, afile, nd(s, afile, r));
+        if (met && missing != nullptr) {
+          ozni_sema_volume_unknown(s, call, missing, nd(s, afile, r)->text);
+          ozni_index from = ozni_table_count(s->c->diags);
+          diag_node(s, OZNI_D_KIT_requiresUnmet, file, call, &arg, 1);
+          ozni_sema_possible_since(s, from);
+        } else if (!met && small_tool(s, nd(s, afile, r)->text)) {
+          assume_small(s, nd(s, afile, r)->text);
+        } else if (!met) {
+          diag_node(s, OZNI_D_KIT_requiresUnmet, file, call, &arg, 1);
         }
       }
     }
@@ -4998,7 +5022,17 @@ static value eval_builtin(sema *s, const ozni_node *call, const builtin *b) {
   }
   if (str_is(name, "volume")) {
     value out = {.kind = V_QTY};
-    return l.kind == V_FOOD && ozni_sema_to_volume(s, l.f, &out.q) ? out : unknown();
+    const food *missing = nullptr;
+    if (l.kind != V_FOOD) {
+      return unknown();
+    }
+    if (!ozni_sema_to_volume(s, l.f, &out.q, &missing)) {
+      if (!s->volume_bound || missing == nullptr) {
+        return unknown();
+      }
+      s->volume_missing = s->volume_missing != nullptr ? s->volume_missing : l.f;
+    }
+    return out;
   }
   if (str_is(name, "ceil") || str_is(name, "floor")) {
     if (l.kind != V_QTY || !l.q.known) {

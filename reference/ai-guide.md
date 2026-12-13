@@ -259,6 +259,7 @@ recipe salad(servings: 2) {
 | TYP039 | `duplicateAction` | <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter |
 | SAF006 | `lightlyCooked` | The <arg1> is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way |
 | LIN006 | `unended` | <arg1> (<arg2>) never ends: serve it, give it to a step, store it or discard it |
+| ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only |
 
 ## Work loop
 

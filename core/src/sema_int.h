@@ -289,6 +289,9 @@ typedef struct sema {
   bool time_unstated;
   uint32_t until_request;
   uint32_t flow_request;
+  bool volume_bound;
+  const food *volume_missing;
+  const food *req_missing;
   uint32_t est_done;
   uint32_t time_done;
   ozni_table *est_requests;
@@ -524,7 +527,8 @@ uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_ra
 bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out);
 bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
 void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
-bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out);
+bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **missing);
+void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node);
 int ozni_sema_min_doneness(sema *s, const food *f);
