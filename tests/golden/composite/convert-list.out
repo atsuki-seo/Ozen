@@ -1,7 +1,9 @@
+error TYP028 effectForm convert-list.ozen:6:17-6:27 args=["blendAll", "xs: [Food]"]: effect form
+error TYP028 effectForm convert-list.ozen:10:26-10:36 args=["blendTwo", "ys: [Food]"]: effect form
 info SCH009 criticalPath convert-list.ozen:14:8-14:13 args=["210 s"]: critical path
 warning LIN005 unusedValue convert-list.ozen:16:5-16:9 args=["pork", "Pork"]: unused value
 warning LIN005 unusedValue convert-list.ozen:17:5-17:9 args=["milk", "Milk"]: unused value
 error SAF001 undercooked convert-list.ozen:23:36-23:41 args=["Paste", "raw"]: undercooked
 error SAF001 undercooked convert-list.ozen:23:43-23:48 args=["Paste", "raw"]: undercooked
-result error errors=2 warnings=2 infos=1
+result error errors=4 warnings=2 infos=1
 exit 1

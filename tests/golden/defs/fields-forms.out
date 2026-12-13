@@ -23,8 +23,9 @@ error NAM023 unknownField fields-forms.ozen:49:3-49:13 args=["ingredient", "stru
 error NAM023 unknownField fields-forms.ozen:52:3-52:11 args=["kind", "abstract"]: unknown field
 error TYP001 dimension fields-forms.ozen:54:14-54:17 args=["Mass", "Time"]: dimension
 error TYP001 dimension fields-forms.ozen:55:15-55:19 args=["Length", "Time"]: dimension
+error TYP028 effectForm fields-forms.ozen:58:13-58:23 args=["mash", "xs: [Food]"]: effect form
 error TYP015 type fields-forms.ozen:59:15-59:16 args=["Bool", "Quantity"]: type
 error NAM023 unknownField fields-forms.ozen:64:3-64:9 args=["action", "effort"]: unknown field
 estimates version=0.1.0 sources=
-result error errors=22 warnings=5 infos=0
+result error errors=23 warnings=5 infos=0
 exit 1

@@ -1,0 +1,23 @@
+// args: check
+action spread(xs: [Food], base: Food) -> base {
+  uses hands
+  takes 1 min
+  waits: true
+}
+action pile(xs: [Food<doneness: done>]) -> Mixture {
+  uses hands
+  takes 1 min
+}
+action gather(xs: [Food]) -> Mixture {
+  combine: true
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+    onion: 1 pcs
+  }
+  let leaves = lettuce |> tear
+  let topped = spread([tomato |> cut(dice)], onion)
+  let bowl = gather([leaves, topped])
+}

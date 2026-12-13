@@ -1,0 +1,5 @@
+error TYP028 effectForm list-param.ozen:2:15-2:25 args=["spread", "xs: [Food]"]: effect form
+error TYP028 effectForm list-param.ozen:7:13-7:39 args=["pile", "xs: [Food<doneness: done>]"]: effect form
+info SCH009 criticalPath list-param.ozen:14:8-14:13 args=["180 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1
