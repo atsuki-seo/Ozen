@@ -8,5 +8,6 @@ ir salad
   %7 = op dry %6 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<hydration: soaked(1800 s)> 100 g [hands; 60 s]
 info SCH009 criticalPath lacks-effect.ozen:6:8-6:13 args=["2040 s"]: critical path
 warning LIN005 unusedValue lacks-effect.ozen:11:7-11:12 args=["dried", "Carrot"]: unused value
-result ok errors=0 warnings=1 infos=1
-exit 0
+error SAF001 undercooked lacks-effect.ozen:12:19-12:54 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=1 infos=1
+exit 1

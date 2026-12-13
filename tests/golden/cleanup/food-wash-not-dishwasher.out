@@ -1,5 +1,6 @@
 schedule gohan level=2 cooks=1
   0..180 (60) %2 wash by cook1 [sink#1]
   total 180
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF001 undercooked food-wash-not-dishwasher.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
+exit 1

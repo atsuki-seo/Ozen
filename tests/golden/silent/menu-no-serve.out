@@ -1,6 +1,8 @@
 info ASM007 provisionalValue menu-no-serve.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked menu-no-serve.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM002 noPlating menu-no-serve.ozen:8:6-8:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment menu-no-serve.ozen:8:6-8:12: unlimited equipment
 info SCH009 criticalPath menu-no-serve.ozen:8:6-8:12 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=4
-exit 0
+error SAF001 undercooked menu-no-serve.ozen:9:16-9:30 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=4
+exit 1

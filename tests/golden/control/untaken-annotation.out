@@ -8,5 +8,6 @@ error TYP015 type untaken-annotation.ozen:8:95-8:103 args=["Name", "Value"]: typ
 error NAM017 unknownDiagnostic untaken-annotation.ozen:9:35-9:42 args=["nope(1)"]: unknown diagnostic
 error NAM017 unknownDiagnostic untaken-annotation.ozen:9:44-9:51 args=["wash(3)"]: unknown diagnostic
 info ASM007 provisionalValue untaken-annotation.ozen:11:18-11:28 args=["wash"]: provisional value
-result error errors=6 warnings=0 infos=4
+error SAF001 undercooked untaken-annotation.ozen:11:18-11:28 args=["Rice", "raw"]: undercooked
+result error errors=7 warnings=0 infos=4
 exit 1

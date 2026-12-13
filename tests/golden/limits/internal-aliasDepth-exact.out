@@ -1,3 +1,4 @@
 info SCH009 criticalPath internal-aliasDepth-exact.ozen:11:8-11:12 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF001 undercooked internal-aliasDepth-exact.ozen:13:14-13:24 args=["A9", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

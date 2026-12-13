@@ -1,0 +1,11 @@
+info SCH009 criticalPath raw-rice-potato.ozen:1:8-1:15 args=["60 s"]: critical path
+error SAF001 undercooked raw-rice-potato.ozen:6:35-6:39 args=["Rice", "raw"]: undercooked
+info SCH009 criticalPath raw-rice-potato.ozen:9:8-9:17 args=["300 s"]: critical path
+error SAF001 undercooked raw-rice-potato.ozen:13:16-13:50 args=["Potato", "raw"]: undercooked
+info SCH009 criticalPath raw-rice-potato.ozen:15:8-15:18 args=["60 s"]: critical path
+error SAF001 undercooked raw-rice-potato.ozen:20:31-20:38 args=["BeanSprouts", "raw"]: undercooked
+info SCH009 criticalPath raw-rice-potato.ozen:23:8-23:13 args=["480 s"]: critical path
+error SAF001 undercooked raw-rice-potato.ozen:32:14-32:57 args=["Potato", "raw"]: undercooked
+info SCH009 criticalPath raw-rice-potato.ozen:34:8-34:14 args=["420 s"]: critical path
+result error errors=4 warnings=0 infos=5
+exit 1

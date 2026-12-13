@@ -25,6 +25,7 @@ ir dinner
   %23 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
   %24 = plate perPerson %19 dish=soakedRice on RiceBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
+error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
@@ -38,8 +39,8 @@ info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
 info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
 info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
-result ok errors=0 warnings=0 infos=14
-exit 0
+result error errors=1 warnings=0 infos=14
+exit 1
 recipe tomatoSalad
   requires CuttingSurface, Knife, WorkSurface
 recipe slicedCarrot
@@ -50,6 +51,7 @@ menu dinner
   requires MixingBowl, Washing
   variants cookRice: cooker | pot | microwave
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
+error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
 info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical path
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
@@ -63,5 +65,5 @@ info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
 info SCH008 longWait label-kept.ozen:30:31-30:35 args=["both", "2880 s"]: long wait
 info SCH008 longWait label-kept.ozen:31:31-31:38 args=["stacked", "2820 s"]: long wait
-result ok errors=0 warnings=0 infos=14
-exit 0
+result error errors=1 warnings=0 infos=14
+exit 1

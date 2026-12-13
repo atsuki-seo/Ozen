@@ -10,5 +10,6 @@ recipe bowl
 info SCH009 criticalPath ingredient-param.ozen:8:8-8:12 args=["120 s"]: critical path
 error TYP006 stateRequired ingredient-param.ozen:16:17-16:21 args=["sear", "x", "pork"]: state required
 error TYP006 stateRequired ingredient-param.ozen:17:19-17:24 args=["polish", "x", "onion"]: state required
-result error errors=2 warnings=0 infos=1
+error SAF001 undercooked ingredient-param.ozen:18:12-18:24 args=["Rice", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
 exit 1

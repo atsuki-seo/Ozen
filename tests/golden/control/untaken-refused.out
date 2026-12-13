@@ -7,5 +7,6 @@ error NAM012 arity untaken-refused.ozen:9:15-9:34 args=["fry", "time"]: arity
 error NAM013 unknownArgument untaken-refused.ozen:9:25-9:33 args=["fry", "extra"]: unknown argument
 error NAM012 arity untaken-refused.ozen:10:27-10:30 args=["wash"]: arity
 info ASM007 provisionalValue untaken-refused.ozen:12:16-12:26 args=["wash"]: provisional value
-result error errors=3 warnings=2 infos=4
+error SAF001 undercooked untaken-refused.ozen:12:16-12:26 args=["Rice", "raw"]: undercooked
+result error errors=4 warnings=2 infos=4
 exit 1

@@ -1,5 +1,6 @@
 info SCH009 criticalPath annotation-scope.ozen:1:8-1:16 args=["180 s"]: critical path
 info LIN003 leftoverPart annotation-scope.ozen:7:21-7:33 args=["spareSprouts", "200 g"]: leftover part
 warning LIN005 unusedValue annotation-scope.ozen:8:7-8:17 args=["washedRice", "Rice<surface has wet>"]: unused value
-result ok errors=0 warnings=1 infos=2
-exit 0
+error SAF001 undercooked annotation-scope.ozen:9:23-9:40 args=["BeanSprouts", "raw"]: undercooked
+result error errors=1 warnings=1 infos=2
+exit 1

@@ -7,7 +7,8 @@ info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: unlimited equip
 info SCH009 criticalPath kitchen-local-name.ozen:2:8-2:13 args=["180 s"]: critical path
 warning LIN005 unusedValue kitchen-local-name.ozen:5:5-5:9 args=["pork", "Pork"]: unused value
 info ASM007 provisionalValue kitchen-local-name.ozen:7:17-7:27 args=["wash"]: provisional value
+error SAF001 undercooked kitchen-local-name.ozen:7:17-7:27 args=["Rice", "raw"]: undercooked
 error NAM021 valueField kitchen-local-name.ozen:8:15-8:26 args=["kitchen", "pan"]: value field
 error NAM019 methodCall kitchen-local-name.ozen:9:6-9:17 args=["kitchen", "has"]: method call
-result error errors=2 warnings=1 infos=4
+result error errors=3 warnings=1 infos=4
 exit 1

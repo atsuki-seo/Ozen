@@ -1,5 +1,6 @@
 error MAC005 internalLimit internal-actionVariants-over.ozen:1:1-1:1 args=["actionVariants", "32"]: internal limit
 info NAM006 localOverride internal-actionVariants-over.ozen:2:1-136:2 args=["blend", "std.prelude"]: local override
 info SCH009 criticalPath internal-actionVariants-over.ozen:137:8-137:12 args=["60 s"]: critical path
-result error errors=1 warnings=0 infos=2
+error SAF001 undercooked internal-actionVariants-over.ozen:139:14-139:25 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=2
 exit 1

@@ -1,5 +1,6 @@
 info SCH009 criticalPath nested-annotations.ozen:1:8-1:16 args=["180 s"]: critical path
 error LIN003 leftoverPart nested-annotations.ozen:7:21-7:33 args=["spareSprouts", "200 g"]: leftover part
 warning LIN005 unusedValue nested-annotations.ozen:8:7-8:17 args=["washedRice", "Rice<surface has wet>"]: unused value
-result error errors=1 warnings=1 infos=1
+error SAF001 undercooked nested-annotations.ozen:9:23-9:40 args=["BeanSprouts", "raw"]: undercooked
+result error errors=2 warnings=1 infos=1
 exit 1

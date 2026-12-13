@@ -2,6 +2,7 @@ info SCH009 criticalPath output-type-checked.ozen:1:8-1:19 args=["3000 s"]: crit
 info SCH003 variantChosen output-type-checked.ozen:3:16-3:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath output-type-checked.ozen:5:8-5:18 args=["1800 s"]: critical path
 error TYP019 outputMismatch output-type-checked.ozen:5:22-5:32 args=["soakedOnly", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
+error SAF001 undercooked output-type-checked.ozen:7:16-7:26 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath output-type-checked.ozen:9:8-9:17 args=["3000 s"]: critical path
 error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName", "Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>"]: output mismatch
 info SCH003 variantChosen output-type-checked.ozen:11:16-11:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
@@ -20,5 +21,5 @@ error TYP019 outputMismatch output-type-checked.ozen:45:19-45:42 args=["rawSoup"
 info SCH009 criticalPath output-type-checked.ozen:54:8-54:20 args=["0 s"]: critical path
 error TYP019 outputMismatch output-type-checked.ozen:54:37-54:49 args=["swappedParts", "Buri<back>"]: output mismatch
 error TYP019 outputMismatch output-type-checked.ozen:54:51-54:61 args=["swappedParts", "Buri<collar>"]: output mismatch
-result error errors=8 warnings=0 infos=14
+result error errors=9 warnings=0 infos=14
 exit 1

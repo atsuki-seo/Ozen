@@ -13,6 +13,7 @@ error REC005 sourceMissing servings-missing.ozen:16:8-16:12 args=["rice"]: sourc
 info SCH009 criticalPath servings-missing.ozen:16:8-16:12 args=["180 s"]: critical path
 error REC004 positionMissing servings-missing.ozen:18:5-18:16 args=["rice"]: position missing
 error REC004 positionMissing servings-missing.ozen:20:3-20:26 args=["wash"]: position missing
+error SAF001 undercooked servings-missing.ozen:20:16-20:26 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath servings-missing.ozen:23:6-23:12 args=["60 s"]: critical path
-result error errors=12 warnings=0 infos=4
+result error errors=13 warnings=0 infos=4
 exit 1

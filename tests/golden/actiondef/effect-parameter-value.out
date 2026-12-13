@@ -9,6 +9,7 @@ recipe chopped
   %5 = mash(carrot, lumpy)
 info SCH009 criticalPath effect-parameter-value.ozen:12:8-12:15 args=["240 s"]: critical path
 warning LIN005 unusedValue effect-parameter-value.ozen:18:7-18:12 args=["diced", "Onion<form: pieces(dice, 5 mm), skin: removed, hydration: soaked(600 s)>"]: unused value
+error SAF001 undercooked effect-parameter-value.ozen:19:16-19:39 args=["Potato", "raw"]: undercooked
 error TYP013 axisValue effect-parameter-value.ozen:20:31-20:36 args=["form", "lumpy"]: axis value
-result error errors=1 warnings=1 infos=1
+result error errors=2 warnings=1 infos=1
 exit 1

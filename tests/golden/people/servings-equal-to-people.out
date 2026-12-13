@@ -1,6 +1,7 @@
 info ASM007 provisionalValue servings-equal-to-people.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked servings-equal-to-people.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment servings-equal-to-people.ozen:8:6-8:11: unlimited equipment
 error TYP030 peopleCount servings-equal-to-people.ozen:9:65-9:66 args=["2", "3"]: people count
 info ASM007 provisionalValue servings-equal-to-people.ozen:11:5-11:44 args=["plate"]: provisional value
-result error errors=1 warnings=0 infos=3
+result error errors=2 warnings=0 infos=3
 exit 1

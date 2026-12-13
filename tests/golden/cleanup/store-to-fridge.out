@@ -3,5 +3,6 @@ schedule gohan level=2 cooks=1
   0..600 (600) %4 steep unattended [sink#1]
   600..660 (618) %3 store by cook1 [fridge#1]
   total 660
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF001 undercooked store-to-fridge.ozen:17:17-17:31 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
+exit 1

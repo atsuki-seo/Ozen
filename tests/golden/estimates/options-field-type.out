@@ -1,3 +1,4 @@
 error TYP013 axisValue options-field-type.ozen:3:14-3:19 args=["EstimatesMode", "maybe"]: axis value
-result error errors=1 warnings=0 infos=0
+error SAF001 undercooked options-field-type.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
 exit 1

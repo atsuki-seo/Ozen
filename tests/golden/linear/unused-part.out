@@ -1,4 +1,5 @@
 info SCH009 criticalPath unused-part.ozen:1:8-1:13 args=["1980 s"]: critical path
 info LIN003 leftoverPart unused-part.ozen:3:17-3:22 args=["spare", "150 g"]: leftover part
-result ok errors=0 warnings=0 infos=2
-exit 0
+error SAF001 undercooked unused-part.ozen:5:3-5:23 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1

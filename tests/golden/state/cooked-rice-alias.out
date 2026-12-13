@@ -23,5 +23,6 @@ info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: crit
 info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath cooked-rice-alias.ozen:18:8-18:15 args=["1800 s"]: critical path
 error TYP019 outputMismatch cooked-rice-alias.ozen:18:19-18:29 args=["rawRice", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
-result error errors=1 warnings=0 infos=7
+error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=7
 exit 1

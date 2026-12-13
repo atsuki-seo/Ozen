@@ -15,5 +15,6 @@ error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one 
 info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: critical path
 info SCH003 variantChosen conversion.ozen:18:16-18:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath conversion.ozen:23:8-23:13 args=["2160 s"]: critical path
-result error errors=2 warnings=0 infos=3
+error SAF001 undercooked conversion.ozen:29:36-29:40 args=["RiceCake", "raw"]: undercooked
+result error errors=3 warnings=0 infos=3
 exit 1

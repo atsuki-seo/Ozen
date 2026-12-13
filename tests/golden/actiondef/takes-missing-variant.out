@@ -1,5 +1,6 @@
 error TYP032 durationMissing takes-missing-variant.ozen:7:11-7:14 args=["cook/pot"]: duration missing
 error TYP032 durationMissing takes-missing-variant.ozen:11:8-11:12 args=["idle"]: duration missing
 info SCH009 criticalPath takes-missing-variant.ozen:12:8-12:12 args=["180 s"]: critical path
-result error errors=2 warnings=0 infos=1
+error SAF001 undercooked takes-missing-variant.ozen:16:16-16:28 args=["Rice", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
 exit 1

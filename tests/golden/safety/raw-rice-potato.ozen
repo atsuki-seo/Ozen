@@ -1,0 +1,44 @@
+recipe rawRice {
+  ingredients {
+    rice: 150 g
+  }
+  serve main {
+    plate perPerson on RiceBowl { rice }
+  }
+}
+recipe rawPotato {
+  ingredients {
+    potato: 1 pcs
+  }
+  let sliced = potato |> peel |> cut(slice, 2 mm)
+}
+recipe rawSprouts {
+  ingredients {
+    sprouts: BeanSprouts 100 g
+  }
+  serve main {
+    plate perPerson on Bowl { sprouts }
+  }
+}
+recipe salad {
+  ingredients {
+    potato: 1 pcs
+    carrot: 1 pcs
+    cabbage: 100 g
+  }
+  let potatoSticks = potato |> peel |> cut(julienne, 2 mm)
+  let carrotSticks = carrot |> wash |> cut(julienne, 2 mm)
+  let shredded = cabbage |> wash |> cut(julienne, 1 mm)
+  let dish = mix([potatoSticks, carrotSticks, shredded])
+}
+recipe greens {
+  ingredients {
+    carrot: 1 pcs
+    cabbage: 100 g
+  }
+  let carrotSticks = carrot |> wash |> cut(julienne, 2 mm)
+  let shredded = cabbage |> wash |> cut(julienne, 1 mm)
+  serve main {
+    plate perPerson on FlatPlate { carrotSticks, shredded }
+  }
+}

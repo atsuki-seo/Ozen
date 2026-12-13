@@ -1,4 +1,5 @@
 error TYP017 annotationTarget unattended-uses.ozen:3:27-3:38 args=["unattended"]: annotation target
 info SCH009 criticalPath unattended-uses.ozen:7:8-7:12 args=["1800 s"]: critical path
-result error errors=1 warnings=0 infos=1
+error SAF001 undercooked unattended-uses.ozen:11:17-11:30 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 exit 1

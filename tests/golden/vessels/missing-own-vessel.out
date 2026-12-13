@@ -3,5 +3,6 @@ info SCH009 criticalPath missing-own-vessel.ozen:2:8-2:11 args=["240 s"]: critic
 info ASM007 provisionalValue missing-own-vessel.ozen:6:16-6:26 args=["wash"]: provisional value
 info ASM007 provisionalValue missing-own-vessel.ozen:8:5-8:31 args=["plate"]: provisional value
 error KIT005 vesselMissing missing-own-vessel.ozen:8:5-8:31: vessel missing
-result error errors=1 warnings=0 infos=4
+error SAF001 undercooked missing-own-vessel.ozen:8:23-8:29 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=4
 exit 1

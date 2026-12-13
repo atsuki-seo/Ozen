@@ -1,0 +1,33 @@
+action sear(x: Food, time: Time in 0 s<..) -> x<doneness: surface> {
+  uses hands
+  takes time
+}
+recipe tataki {
+  ingredients {
+    beef: Beef 200 g
+  }
+  let seared = sear(beef, 1 min)
+  serve main {
+    plate perPerson on FlatPlate { seared }
+  }
+}
+recipe beefRaw {
+  ingredients {
+    beef: Beef 200 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { beef }
+  }
+}
+recipe blanchedPotato {
+  ingredients {
+    potato: 1 pcs
+  }
+  let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(3 min)
+}
+recipe potatoRaw {
+  ingredients {
+    potato: 1 pcs
+  }
+  let diced = potato |> peel |> cut(dice, 10 mm)
+}

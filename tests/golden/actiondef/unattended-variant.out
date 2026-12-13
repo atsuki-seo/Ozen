@@ -1,5 +1,6 @@
 schedule dish level=1 cooks=1
   0..1800 (1800) %2 proof/bench unattended
   total 1800
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF001 undercooked unattended-variant.ozen:13:17-13:30 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
+exit 1

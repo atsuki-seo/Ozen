@@ -1,4 +1,5 @@
 info SCH009 criticalPath unused-in-make-only.ozen:1:8-1:18 args=["2100 s"]: critical path
+error SAF001 undercooked unused-in-make-only.ozen:9:17-9:38 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath unused-in-make-only.ozen:14:6-14:12 args=["2340 s"]: critical path
-result ok errors=0 warnings=0 infos=2
-exit 0
+result error errors=1 warnings=0 infos=2
+exit 1

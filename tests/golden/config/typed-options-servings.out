@@ -5,5 +5,6 @@ error NAM013 unknownArgument typed-options-servings.ozen:13:3-13:13 args=["MyOpt
 info ASM002 noPlating typed-options-servings.ozen:15:8-15:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment typed-options-servings.ozen:15:8-15:13: unlimited equipment
 info ASM007 provisionalValue typed-options-servings.ozen:19:16-19:26 args=["wash"]: provisional value
-result error errors=3 warnings=1 infos=3
+error SAF001 undercooked typed-options-servings.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
+result error errors=4 warnings=1 infos=3
 exit 1

@@ -1,0 +1,10 @@
+info SCH009 criticalPath beef-potato.ozen:5:8-5:14 args=["120 s"]: critical path
+warning SAF005 lightlyCookedEgg beef-potato.ozen:11:36-11:42 args=["Beef"]: lightly cooked egg
+info SCH009 criticalPath beef-potato.ozen:14:8-14:15 args=["60 s"]: critical path
+error SAF001 undercooked beef-potato.ozen:19:36-19:40 args=["Beef", "raw"]: undercooked
+info SCH009 criticalPath beef-potato.ozen:22:8-22:22 args=["480 s"]: critical path
+warning SAF005 lightlyCookedEgg beef-potato.ozen:26:18-26:70 args=["Potato"]: lightly cooked egg
+info SCH009 criticalPath beef-potato.ozen:28:8-28:17 args=["300 s"]: critical path
+error SAF001 undercooked beef-potato.ozen:32:15-32:49 args=["Potato", "raw"]: undercooked
+result error errors=2 warnings=2 infos=4
+exit 1

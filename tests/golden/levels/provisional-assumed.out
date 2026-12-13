@@ -7,5 +7,6 @@ info ASM004 unlimitedEquipment provisional-assumed.ozen:2:8-2:13: unlimited equi
 info SCH009 criticalPath provisional-assumed.ozen:2:8-2:13 args=["240 s"]: critical path
 info ASM007 provisionalValue provisional-assumed.ozen:2:14-2:27 args=["plate"]: provisional value
 info ASM007 provisionalValue provisional-assumed.ozen:4:16-4:26 args=["wash"]: provisional value
-result ok errors=0 warnings=0 infos=4
-exit 0
+error SAF001 undercooked provisional-assumed.ozen:4:16-4:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=4
+exit 1

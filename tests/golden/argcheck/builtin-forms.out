@@ -10,5 +10,6 @@ error NAM012 arity builtin-forms.ozen:19:15-19:23 args=["min"]: arity
 error NAM013 unknownArgument builtin-forms.ozen:20:21-20:27 args=["ceil", "x"]: unknown argument
 error TYP001 dimension builtin-forms.ozen:21:24-21:29 args=["Time", "Mass"]: dimension
 info SCH009 criticalPath builtin-forms.ozen:24:8-24:12 args=["0 s"]: critical path
-result error errors=8 warnings=0 infos=4
+error SAF001 undercooked builtin-forms.ozen:29:3-29:24 args=["Rice", "raw"]: undercooked
+result error errors=9 warnings=0 infos=4
 exit 1

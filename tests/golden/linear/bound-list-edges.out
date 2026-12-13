@@ -3,6 +3,7 @@ error SAF001 undercooked bound-list-edges.ozen:4:14-4:20 args=["Pork", "raw"]: u
 info SCH009 criticalPath bound-list-edges.ozen:6:8-6:13 args=["300 s"]: critical path
 info SCH009 criticalPath bound-list-edges.ozen:11:8-11:14 args=["300 s"]: critical path
 warning LIN005 unusedValue bound-list-edges.ozen:14:5-14:9 args=["pork", "Pork"]: unused value
+error SAF001 undercooked bound-list-edges.ozen:16:15-16:49 args=["Potato", "raw"]: undercooked
 error TYP015 type bound-list-edges.ozen:17:15-17:22 args=["Food", "List"]: type
-result error errors=2 warnings=1 infos=3
+result error errors=3 warnings=1 infos=3
 exit 1

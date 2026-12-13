@@ -12,7 +12,8 @@ schedule dinner level=2 cooks=1
   4740..4770 (4758) wash bowl#1 after use by cook1 [sink#1, bowl#1]
   serve main at 2700
   total 4770
+error SAF001 undercooked property-defaults.ozen:26:15-26:26 args=["Rice", "raw"]: undercooked
 info ASM007 provisionalValue property-defaults.ozen:33:5-33:45 args=["plate"]: provisional value
 info SCH008 longWait property-defaults.ozen:33:35-33:43 args=["soupBowl", "2100 s"]: long wait
-result ok errors=0 warnings=0 infos=2
-exit 0
+result error errors=1 warnings=0 infos=2
+exit 1

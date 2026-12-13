@@ -1,4 +1,5 @@
 info SCH009 criticalPath untaken-arity.ozen:2:8-2:13 args=["180 s"]: critical path
 error NAM012 arity untaken-arity.ozen:7:17-7:26 args=["fry", "time"]: arity
-result error errors=1 warnings=0 infos=1
+error SAF001 undercooked untaken-arity.ozen:9:18-9:28 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 exit 1

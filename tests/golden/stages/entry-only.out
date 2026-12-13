@@ -2,5 +2,6 @@ info ASM002 noPlating entry-only.ozen:2:8-2:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment entry-only.ozen:2:8-2:13: unlimited equipment
 info SCH009 criticalPath entry-only.ozen:2:8-2:13 args=["180 s"]: critical path
 info ASM007 provisionalValue entry-only.ozen:6:16-6:26 args=["wash"]: provisional value
-result ok errors=0 warnings=0 infos=4
-exit 0
+error SAF001 undercooked entry-only.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=4
+exit 1

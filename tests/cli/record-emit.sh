@@ -13,6 +13,7 @@ recipe rice(servings: 1) {
     rice: 150 g
   }
   let washed = wash(rice)
+  let cooked = simmer(washed, 20 min, heat: low)
 }
 OZEN
 dishes=$("$ozen" check --record --format json --emit record meal.ozen | python3 -c 'import json,sys; print(" ".join(r["dish"] for r in json.load(sys.stdin)["record"]))')

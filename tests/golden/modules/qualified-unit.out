@@ -2,5 +2,6 @@ ir gohan
   %1 = in rice : Rice 400 ml
   %2 = op wash %1 : Rice -> Rice<surface has wet> 400 ml [hands, Washing; 60..180 s]
 info SCH009 criticalPath qualified-unit.ozen:3:8-3:13 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF001 undercooked qualified-unit.ozen:5:16-5:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

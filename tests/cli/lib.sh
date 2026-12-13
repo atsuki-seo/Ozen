@@ -33,6 +33,7 @@ recipe $2 {
     rice: 300 g
   }
   let washed = wash(rice)
+  let cooked = simmer(washed, 20 min)
 }
 OZEN
 }

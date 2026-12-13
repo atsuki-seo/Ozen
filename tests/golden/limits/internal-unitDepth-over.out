@@ -1,5 +1,6 @@
 error MAC005 internalLimit internal-unitDepth-over.ozen:1:1-1:1 args=["unitDepth", "256"]: internal limit
 info SCH009 criticalPath internal-unitDepth-over.ozen:259:8-259:12 args=["180 s"]: critical path
 error TYP034 undeterminedValue internal-unitDepth-over.ozen:260:23-260:29 args=["1 u257"]: undetermined value
-result error errors=2 warnings=0 infos=1
+error SAF001 undercooked internal-unitDepth-over.ozen:261:14-261:24 args=["Rice", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
 exit 1

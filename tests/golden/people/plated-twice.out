@@ -1,8 +1,9 @@
 info ASM007 provisionalValue plated-twice.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked plated-twice.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment plated-twice.ozen:8:6-8:11: unlimited equipment
 info SCH009 criticalPath plated-twice.ozen:8:6-8:11 args=["240 s"]: critical path
 info ASM001 evenChoice plated-twice.ozen:9:16-9:72 args=["perPerson", "2"]: even choice
 info ASM007 provisionalValue plated-twice.ozen:11:5-11:44 args=["plate"]: provisional value
 error LIN001 doubleUse plated-twice.ozen:12:36-12:42 args=["staple"]: double use
-result error errors=1 warnings=0 infos=5
+result error errors=2 warnings=0 infos=5
 exit 1

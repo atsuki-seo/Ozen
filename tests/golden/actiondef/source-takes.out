@@ -8,5 +8,6 @@ info ASM004 unlimitedEquipment source-takes.ozen:11:8-11:13: unlimited equipment
 info SCH009 criticalPath source-takes.ozen:11:8-11:13 args=["300 s"]: critical path
 info ASM007 provisionalValue source-takes.ozen:11:14-11:27 args=["plate"]: provisional value
 info ASM007 provisionalValue source-takes.ozen:13:16-13:29 args=["knead"]: provisional value
-result ok errors=0 warnings=0 infos=4
-exit 0
+error SAF001 undercooked source-takes.ozen:13:16-13:38 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=4
+exit 1

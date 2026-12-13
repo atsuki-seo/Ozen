@@ -1,4 +1,5 @@
 error NAM004 duplicateDefinition options-kitchen-same-name.ozen:7:1-9:2 args=["today"]: duplicate definition
+error SAF001 undercooked options-kitchen-same-name.ozen:14:17-14:29 args=["Rice", "raw"]: undercooked
 error NAM008 kitchenReference options-kitchen-same-name.ozen:15:16-15:21 args=["today"]: kitchen reference
-result error errors=2 warnings=0 infos=0
+result error errors=3 warnings=0 infos=0
 exit 1

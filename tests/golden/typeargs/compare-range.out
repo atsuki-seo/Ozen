@@ -5,8 +5,9 @@ error TYP006 stateRequired compare-range.ozen:15:15-15:43 args=["atMost", "x", "
 warning LIN005 unusedValue compare-range.ozen:16:7-16:11 args=["edge", "Rice<surface has wet, hydration: soaked(1800 s)>"]: unused value
 error TYP006 stateRequired compare-range.ozen:16:14-16:31 args=["over", "x", "c |> soak(30 min)"]: state required
 warning LIN005 unusedValue compare-range.ozen:17:7-17:11 args=["past", "Rice<surface has wet, hydration: soaked(1860 s)>"]: unused value
+error SAF001 undercooked compare-range.ozen:18:15-18:41 args=["Rice", "raw"]: undercooked
 error TYP006 stateRequired compare-range.ozen:18:15-18:32 args=["under", "x", "e |> soak(30 min)"]: state required
 info SCH009 criticalPath compare-range.ozen:20:8-20:12 args=["120 s"]: critical path
 info TYP006 stateRequired compare-range.ozen:24:16-24:31 args=["fine", "x", "lettuce |> tear"]: state required
-result error errors=3 warnings=4 infos=3
+result error errors=4 warnings=4 infos=3
 exit 1

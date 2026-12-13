@@ -1,5 +1,6 @@
-{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":8},"end":{"line":3,"column":17}},"args":["180 s"],"related":[],"fixes":[]}]}
-exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["json-unused.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":8},"end":{"line":3,"column":17}},"args":["180 s"],"related":[],"fixes":[]},{"code":"SAF001","name":"undercooked","category":"SAF","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":16},"end":{"line":7,"column":26}},"args":["Rice","raw"],"related":[],"fixes":[]}]}
+exit 1
 info SCH009 criticalPath json-unused.ozen:3:8-3:17 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF001 undercooked json-unused.ozen:7:16-7:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

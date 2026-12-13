@@ -1,4 +1,5 @@
 error TYP001 dimension default-dim.ozen:2:46-2:49 args=["Mass", "Time"]: dimension
 info SCH009 criticalPath default-dim.ozen:7:8-7:16 args=["1200 s"]: critical path
-result error errors=1 warnings=0 infos=1
+error SAF001 undercooked default-dim.ozen:11:17-11:36 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 exit 1

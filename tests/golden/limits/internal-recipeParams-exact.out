@@ -1,4 +1,6 @@
 info SCH009 criticalPath internal-recipeParams-exact.ozen:2:8-2:12 args=["180 s"]: critical path
+error SAF001 undercooked internal-recipeParams-exact.ozen:4:14-4:24 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath internal-recipeParams-exact.ozen:6:8-6:12 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=2
-exit 0
+error SAF001 undercooked internal-recipeParams-exact.ozen:7:14-7:23 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=2
+exit 1

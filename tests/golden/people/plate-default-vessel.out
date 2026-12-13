@@ -1,6 +1,7 @@
 info ASM007 provisionalValue plate-default-vessel.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked plate-default-vessel.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment plate-default-vessel.ozen:8:6-8:12: unlimited equipment
 info SCH009 criticalPath plate-default-vessel.ozen:8:6-8:12 args=["240 s"]: critical path
 info ASM007 provisionalValue plate-default-vessel.ozen:11:5-11:31 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=4
-exit 0
+result error errors=1 warnings=0 infos=4
+exit 1

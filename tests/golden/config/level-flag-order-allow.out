@@ -1,3 +1,4 @@
 info SCH009 criticalPath level-flag-order-allow.ozen:2:8-2:15 args=["120 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF001 undercooked level-flag-order-allow.ozen:7:18-7:35 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

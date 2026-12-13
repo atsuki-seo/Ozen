@@ -4,7 +4,8 @@ schedule lunch level=2 cooks=1
   serve main at 240
   total 240
 info ASM007 provisionalValue vessels-for-the-diners.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked vessels-for-the-diners.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM007 provisionalValue vessels-for-the-diners.ozen:11:5-11:40 args=["plate"]: provisional value
 error KIT003 vesselShortage vessels-for-the-diners.ozen:11:5-11:40 args=["Donburi", "3", "2"]: vessel shortage
-result error errors=1 warnings=0 infos=2
+result error errors=2 warnings=0 infos=2
 exit 1

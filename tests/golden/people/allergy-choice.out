@@ -1,6 +1,7 @@
 info ASM007 provisionalValue allergy-choice.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked allergy-choice.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment allergy-choice.ozen:8:6-8:11: unlimited equipment
 error SAF004 allergen allergy-choice.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
 info ASM007 provisionalValue allergy-choice.ozen:11:5-11:44 args=["plate"]: provisional value
-result error errors=1 warnings=0 infos=3
+result error errors=2 warnings=0 infos=3
 exit 1

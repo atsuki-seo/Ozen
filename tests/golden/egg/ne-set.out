@@ -1,5 +1,7 @@
 info SCH009 criticalPath ne-set.ozen:5:8-5:18 args=["1920 s"]: critical path
+error SAF001 undercooked ne-set.ozen:7:15-7:51 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath ne-set.ozen:9:8-9:24 args=["2040 s"]: critical path
+error SAF001 undercooked ne-set.ozen:13:15-13:28 args=["Rice", "raw"]: undercooked
 error TYP006 stateRequired ne-set.ozen:13:15-13:21 args=["dry", "x", "washed"]: state required
-result error errors=1 warnings=0 infos=2
+result error errors=3 warnings=0 infos=2
 exit 1

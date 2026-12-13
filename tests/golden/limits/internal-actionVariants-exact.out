@@ -1,4 +1,5 @@
 info NAM006 localOverride internal-actionVariants-exact.ozen:2:1-132:2 args=["blend", "std.prelude"]: local override
 info SCH009 criticalPath internal-actionVariants-exact.ozen:133:8-133:12 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=2
-exit 0
+error SAF001 undercooked internal-actionVariants-exact.ozen:135:14-135:25 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1

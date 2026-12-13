@@ -1,4 +1,5 @@
 info SCH009 criticalPath let-rebind.ozen:1:8-1:13 args=["1980 s"]: critical path
 error NAM003 rebind let-rebind.ozen:4:7-4:13 args=["washed"]: rebind
-result error errors=1 warnings=0 infos=1
+error SAF001 undercooked let-rebind.ozen:4:16-4:28 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 exit 1

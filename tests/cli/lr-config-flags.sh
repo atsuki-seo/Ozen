@@ -9,7 +9,8 @@ recipe gohan(servings: Count = 2) {
     salt: [any amount]
   }
   let washed = wash(rice)
-  let seasoned = mix([washed, salt])
+  let cooked = simmer(washed, 20 min)
+  let seasoned = mix([cooked, salt])
 }
 OZEN
 file recipes/teishoku.ozen <<'OZEN'

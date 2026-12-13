@@ -1,6 +1,7 @@
 info ASM007 provisionalValue servings-mismatch.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked servings-mismatch.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment servings-mismatch.ozen:8:6-8:11: unlimited equipment
 error TYP030 peopleCount servings-mismatch.ozen:9:65-9:66 args=["3", "1"]: people count
 info ASM007 provisionalValue servings-mismatch.ozen:11:5-11:44 args=["plate"]: provisional value
-result error errors=1 warnings=0 infos=3
+result error errors=2 warnings=0 infos=3
 exit 1

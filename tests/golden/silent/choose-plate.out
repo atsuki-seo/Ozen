@@ -6,7 +6,8 @@ ir lunch
   wave 1
   %5 = plate perPerson choice { %2 dish=plainRice: 1, %3: 1 }, %4 on FlatPlate [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue choose-plate.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked choose-plate.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment choose-plate.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue choose-plate.ozen:12:5-12:52 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=3
-exit 0
+result error errors=1 warnings=0 infos=3
+exit 1

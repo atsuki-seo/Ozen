@@ -1,6 +1,7 @@
 info ASM007 provisionalValue picks-undefined.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked picks-undefined.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment picks-undefined.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue picks-undefined.ozen:11:5-11:44 args=["plate"]: provisional value
 error NAM001 undefined picks-undefined.ozen:15:58-15:69 args=["Nonexistent"]: undefined
-result error errors=1 warnings=0 infos=3
+result error errors=2 warnings=0 infos=3
 exit 1

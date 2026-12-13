@@ -1,6 +1,7 @@
 info ASM007 provisionalValue picks-unmatched.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked picks-unmatched.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment picks-unmatched.ozen:14:6-14:11: unlimited equipment
 error TYP031 pickUnmatched picks-unmatched.ozen:15:16-15:72 args=["2", "plainRice", "Naan"]: pick unmatched
 info ASM007 provisionalValue picks-unmatched.ozen:17:5-17:44 args=["plate"]: provisional value
-result error errors=1 warnings=0 infos=3
+result error errors=2 warnings=0 infos=3
 exit 1

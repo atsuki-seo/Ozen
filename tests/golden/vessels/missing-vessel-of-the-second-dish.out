@@ -1,6 +1,7 @@
 info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:6:16-6:26 args=["wash"]: provisional value
+error SAF001 undercooked missing-vessel-of-the-second-dish.ozen:6:16-6:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment missing-vessel-of-the-second-dish.ozen:8:6-8:12: unlimited equipment
 info SCH009 criticalPath missing-vessel-of-the-second-dish.ozen:8:6-8:12 args=["240 s"]: critical path
 info ASM007 provisionalValue missing-vessel-of-the-second-dish.ozen:12:5-12:38 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=4
-exit 0
+result error errors=1 warnings=0 infos=4
+exit 1

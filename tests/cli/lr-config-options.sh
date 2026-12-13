@@ -41,9 +41,9 @@ want "$msg" "cli: kitchen not found: today" "options are not a kitchen: message"
 plan() {
   "$ozen" debug schedule "$@" 2>/dev/null | grep -e '^schedule' -e '^  total'
 }
-want "$(plan --options first)" "$(printf 'schedule gohan level=1 cooks=2\n  total 180')" "two blocks, the first named"
+want "$(plan --options first)" "$(printf 'schedule gohan level=1 cooks=2\n  total 1380')" "two blocks, the first named"
 want "$(plan --options second)" "$(printf 'schedule gohan level=1 cooks=3\n  total 1800')" "two blocks, the second named"
-want "$(plan --options first -c 4)" "$(printf 'schedule gohan level=1 cooks=4\n  total 180')" "two blocks, the first named, with a flag"
+want "$(plan --options first -c 4)" "$(printf 'schedule gohan level=1 cooks=4\n  total 1380')" "two blocks, the first named, with a flag"
 json=$("$ozen" check --format json --emit schedule --options second 2>/dev/null)
 grep -q '"cooks":3,' <<< "$json" || fail "two blocks, the second named, JSON: cooks"
 msg=$("$ozen" check --options conditions/pair.ozen 2>&1)

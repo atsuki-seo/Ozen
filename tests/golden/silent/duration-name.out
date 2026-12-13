@@ -1,5 +1,6 @@
 error TYP032 durationMissing duration-name.ozen:2:8-2:12 args=["wait"]: duration missing
 error TYP032 durationMissing duration-name.ozen:6:8-6:13 args=["pause"]: duration missing
 info SCH009 criticalPath duration-name.ozen:10:8-10:12 args=["0 s"]: critical path
-result error errors=2 warnings=0 infos=1
+error SAF001 undercooked duration-name.ozen:14:16-14:51 args=["Rice", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
 exit 1
