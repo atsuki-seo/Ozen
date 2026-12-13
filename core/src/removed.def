@@ -23,3 +23,4 @@ OZNI_REMOVED(CONVERSION, OUTPUT, "action", "conversion of one food", "alias of a
 OZNI_REMOVED(OPTIONS_STRING, STRING, "options", "string in allow, warn, deny", "a name")
 OZNI_REMOVED(TOSS, CALL, "expression", "toss()", "mix")
 OZNI_REMOVED(SAFE_DONENESS, FIELD, "ingredient.props", "props.safeDoneness", "minDoneness")
+OZNI_REMOVED(RAW_EDIBLE, TRAIT, "ingredient", "RawEdible", "minDoneness: raw")

@@ -56,6 +56,7 @@ typedef enum ozni_removed_kind : uint8_t {
   OZNI_RK_ARGS,
   OZNI_RK_OUTPUT,
   OZNI_RK_STRING,
+  OZNI_RK_TRAIT,
 } ozni_removed_kind;
 
 typedef enum ozni_removed : uint8_t {

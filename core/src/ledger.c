@@ -421,7 +421,7 @@ static int cand_written_min(sema *s, const cand *c) {
   if (rank < 0) {
     rank = written_rank(s, c->file, ozni_sema_section_field(s, c->file, c->node, "props", "minDoneness"));
   }
-  return rank < 0 && cand_written(s, c, named(s, LANG(RawEdible))) ? 0 : rank;
+  return rank;
 }
 
 static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {

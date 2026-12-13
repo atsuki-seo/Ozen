@@ -1299,6 +1299,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `allow: ["vagueAmount"]` in an `options` block | `string in allow, warn, deny` | `a name` | the name without quotes: `allow: [vagueAmount]` |
 | `toss(x)`, or `toss` after a pipe | `toss()` | `mix` | `mix(x)` |
 | `safeDoneness: par` inside `props` | `props.safeDoneness` | `minDoneness` | the field `minDoneness: par`; an ingredient that writes neither is served safely at `done` when it is `Hazard` and at `raw` otherwise |
+| `ingredient Nori : Vegetable, RawEdible`, a `trait`'s supertrait `RawEdible`, or `traits: RawEdible` in a part | `RawEdible` | `minDoneness: raw` | `minDoneness: raw` in the `props` of the ingredient or the part; `RawEdible` in `Food<RawEdible>` and in a `rule` stays, and holds for a food whose `minDoneness` is `raw` |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter

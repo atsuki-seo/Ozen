@@ -391,7 +391,7 @@ ingredient Egg : Hazard, Refrigerated, Allergen<egg> {
     unitWeight: 58..64 g/pcs @source(provisional)
   }
 }
-ingredient Buri : RoundFish, Hazard, RawEdible, SkinEdible {
+ingredient Buri : RoundFish, Hazard, SkinEdible {
   axes: doneness, browning, form, surface, hydration, temp
   initial: { temp: room }
   leaves: rawFish
@@ -436,7 +436,7 @@ ingredient Potato : Root, Peelable {
     size: 70..120 mm @source(provisional)
   }
 }
-ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
+ingredient Cabbage : LeafyVegetable, SkinEdible {
   axes: doneness, browning, form, surface, hydration, temp
   initial: { temp: room }
   leaves: light
@@ -456,7 +456,7 @@ ingredient BeanSprouts : Vegetable, SkinEdible {
     refuse: fct(mextFct2023, food: "06291", field: refuse)
   }
 }
-ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
+ingredient Lettuce : LeafyVegetable, SkinEdible {
   axes: form, surface, hydration, temp
   initial: { temp: room }
   leaves: light
@@ -466,7 +466,7 @@ ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
     unitWeight: 300..500 g/pcs @source(provisional)
   }
 }
-ingredient Tomato : Vegetable, SkinEdible, RawEdible {
+ingredient Tomato : Vegetable, SkinEdible {
   axes: doneness, form, surface, hydration, temp
   initial: { temp: room }
   leaves: stain
@@ -477,7 +477,7 @@ ingredient Tomato : Vegetable, SkinEdible, RawEdible {
     size: 60..100 mm @source(provisional)
   }
 }
-ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
+ingredient Cucumber : Vegetable, SkinEdible {
   axes: form, surface, hydration, temp
   initial: { temp: room }
   leaves: light
@@ -505,7 +505,7 @@ ingredient Dashi : Seasoning, Liquid {
     density: 1.00..1.01 g/ml @source(provisional)
   }
 }
-ingredient Tofu : SkinEdible, RawEdible, Refrigerated {
+ingredient Tofu : SkinEdible, Refrigerated {
   axes: doneness, form, surface, hydration, temp
   initial: { temp: chilled }
   leaves: light
@@ -514,7 +514,7 @@ ingredient Tofu : SkinEdible, RawEdible, Refrigerated {
     unitWeight: 300..400 g/pcs @source(provisional)
   }
 }
-ingredient Wakame : Vegetable, SkinEdible, RawEdible {
+ingredient Wakame : Vegetable, SkinEdible {
   axes: form, surface, hydration, temp
   initial: { temp: room }
   leaves: light
@@ -562,7 +562,7 @@ ingredient WorcesterSauce : Seasoning, Sauce {
     density: 240 g/cup @source(nibiohnWeightTable)
   }
 }
-ingredient Dressing : Seasoning, Sauce, RawEdible {
+ingredient Dressing : Seasoning, Sauce {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: oil
@@ -571,7 +571,7 @@ ingredient Dressing : Seasoning, Sauce, RawEdible {
     density: 15..17 g/tbsp @source(nibiohnWeightTable)
   }
 }
-ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen<milk> {
+ingredient VanillaIce : Dairy, Frozen, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: frozen }
   leaves: allergen, starch
@@ -579,7 +579,7 @@ ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen<milk> {
     minDoneness: raw
   }
 }
-ingredient Cream : Dairy, Refrigerated, RawEdible, Liquid, Allergen<milk> {
+ingredient Cream : Dairy, Refrigerated, Liquid, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: chilled }
   leaves: oil, allergen
@@ -598,7 +598,7 @@ ingredient Sugar : Seasoning {
     density: 130..180 g/cup @source(nibiohnWeightTable)
   }
 }
-ingredient Strawberry : Fruit, RawEdible, SkinEdible {
+ingredient Strawberry : Fruit, SkinEdible {
   axes: form, surface, hydration, temp
   initial: { temp: room }
   leaves: stain
@@ -609,7 +609,7 @@ ingredient Strawberry : Fruit, RawEdible, SkinEdible {
     size: 25..50 mm @source(provisional)
   }
 }
-ingredient Banana : Fruit, Peelable, RawEdible {
+ingredient Banana : Fruit, Peelable {
   axes: form, skin, surface, hydration, temp
   initial: { temp: room }
   leaves: starch
@@ -620,7 +620,7 @@ ingredient Banana : Fruit, Peelable, RawEdible {
     size: 150..250 mm @source(provisional)
   }
 }
-ingredient Cornflakes : Grain, RawEdible {
+ingredient Cornflakes : Grain {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: light
@@ -628,7 +628,7 @@ ingredient Cornflakes : Grain, RawEdible {
     minDoneness: raw
   }
 }
-ingredient ChocolateSauce : Sauce, RawEdible, Allergen<milk> {
+ingredient ChocolateSauce : Sauce, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: starch, allergen
@@ -637,7 +637,7 @@ ingredient ChocolateSauce : Sauce, RawEdible, Allergen<milk> {
     density: 1.20..1.40 g/ml @source(provisional)
   }
 }
-ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen<milk> {
+ingredient Milk : Dairy, Liquid, Refrigerated, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
   leaves: light, allergen
@@ -646,7 +646,7 @@ ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen<milk> {
     density: 1.027..1.035 g/ml @source(mhlwMilkGravity2014)
   }
 }
-ingredient Ice : Frozen, RawEdible {
+ingredient Ice : Frozen {
   axes: form, surface, temp
   initial: { temp: frozen }
   leaves: light
@@ -655,7 +655,7 @@ ingredient Ice : Frozen, RawEdible {
     density: 0.92 g/ml @source(faoIceInFisheries)
   }
 }
-ingredient Water : Liquid, RawEdible {
+ingredient Water : Liquid {
   axes: temp
   initial: { temp: room }
   leaves: light

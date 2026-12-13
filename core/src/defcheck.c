@@ -73,11 +73,21 @@ static void kind_at(checker *k, ozni_ref_place place, ozni_index at) {
   ozni_resolve_kind(&k->r, place, n->text, n->span.start, n->span.start + text(k, n->text).len);
 }
 
+static void removed_trait(checker *k, ozni_index at) {
+  ozni_str args[2];
+  if (ozni_removed_named(OZNI_RK_TRAIT, text(k, own(k, at)->text), args)) {
+    report(k, OZNI_D_SYN_removedSyntax, own(k, at), args, 2);
+  }
+}
+
 static void each_ref(checker *k, ozni_index list, ozni_ref_place place) {
   for (ozni_index c = list != 0 ? own(k, list)->first : 0; c != 0; c = own(k, c)->next) {
     ozni_resolve_expr(&k->r, c);
     if (own(k, c)->kind == OZNI_N_Name) {
       kind_at(k, place, c);
+      if (place == OZNI_REF_PART_TRAITS) {
+        removed_trait(k, c);
+      }
     }
   }
 }
@@ -101,6 +111,9 @@ static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args
       continue;
     }
     kind_at(k, place, c);
+    if (place == OZNI_REF_INGREDIENT_PARENT || place == OZNI_REF_TRAIT_PARENT) {
+      removed_trait(k, c);
+    }
     ozni_index call = child_of_kind(k, c, OZNI_N_CallArgs);
     if (!args_read && call != 0) {
       ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_TRAIT_PARENS);
@@ -1277,7 +1290,7 @@ static void min_doneness(checker *k, ozni_index decl) {
   decl_ref self = {k->mod, k->file, decl};
   const ozni_node *dn = own(k, decl);
   if (written == 0 && dn->name_end > dn->name_start &&
-      !descends(k, self, LANG(RawEdible), OZNI_N_Trait, 0) && descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
+      descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
     ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
     report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
   }
