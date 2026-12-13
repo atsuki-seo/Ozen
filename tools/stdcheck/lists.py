@@ -140,6 +140,18 @@ class Lists:
                          for alt in self.alts(p))
             out = {a["axis"]: a["value"] for alt in x["output"].get("alts", []) for a in alt if "axis" in a}
             return req_ok and all(out.get(a) == v for a, v in r["effects"].items())
+        if k == "actionSetEffect":
+            x = d.get("action", r["action"])
+            out = (x or {}).get("output") or {}
+            want = {"axis": r["axis"], "op": r["op"], "value": r["value"]}
+            return x is not None and any(want in alt for alt in out.get("alts", []))
+        if k == "actionMedium":
+            x = d.get("action", r["action"])
+            if x is None:
+                return False
+            named = [v["text"] for m in x["members"] if m.get("field") == r["field"] for v in m.get("values", [])]
+            types = {p["name"]: (p.get("type") or {}).get("name") for p in x["params"]}
+            return named == [r["param"]] and types.get(r["param"]) == r["type"]
         if k == "actionNoEffect":
             x = d.get("action", r["action"])
             out = (x or {}).get("output") or {}
