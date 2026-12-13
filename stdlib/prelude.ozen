@@ -709,7 +709,8 @@ action tear(x: Food<LeafyVegetable>) -> x<form: pieces(biteSize)> {
   uses hands
   takes 0.5..2 min @source(provisional)
 }
-action cookRice(x: Rice<hydration: soaked>) -> x<doneness: done> {
+action cookRice(x: Rice<hydration: soaked>, water: Water) -> x<doneness: done> {
+  absorbs: water
   variant cooker {
     uses RiceCooking
     takes 42..54 min @unattended @source(panasonicSrPw109Spec)

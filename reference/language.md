@@ -244,7 +244,7 @@ a piece of equipment. `fry(pork, high, 3 min)` puts a heat where a time is expec
 A mixture has no state of its own: an effect changes each ingredient in it that has the axis
 of the effect, and a requirement is checked ingredient by ingredient. When the step changes a
 state, its requirement is checked on the ingredients that its effects reach, or on all of them
-when it reaches none: `cookRice([soaked, salt])` checks the rice and not the salt, which has
+when it reaches none: `cookRice([soaked, salt], water)` checks the rice and not the salt, which has
 no `doneness`. When the step changes no state, as `layer` and `mix`, its requirement is checked
 on every ingredient. A step whose effects reach no ingredient is `effectLost`. Lettuce has no `doneness`, so frying it changes
 nothing:
@@ -780,7 +780,7 @@ recipe salad {
 <!-- run: ozen check stir.ozen -->
 ```text
 error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: effect missing
-error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:782:8-782:11: duplicate action
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:783:8-783:11: duplicate action
 info SCH009 criticalPath stir.ozen:20:8-20:13 args=["600 s"]: critical path
 result error errors=2 warnings=0 infos=1
 ```

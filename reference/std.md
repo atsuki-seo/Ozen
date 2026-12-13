@@ -145,14 +145,15 @@ Parameters:
 ## `cookRice`
 
 ```
-cookRice(x: Rice<hydration: soaked>, until: until doneness) -> x<doneness: done>
+cookRice(x: Rice<hydration: soaked>, water: Water, until: until doneness) -> x<doneness: done>
 ```
 
-Recipe text: "Cook <x>"
+Recipe text: "Cook <x> with <water>"
 
 Parameters:
 
 - `x`: `Rice<hydration: soaked>`
+- `water`: `Water`
 - `until`: `until doneness`
 
 Requires:

@@ -82,7 +82,7 @@ recipe salad(servings: 2) {
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
 | `combine` | `xs: [Food]` | any |
-| `cookRice` | `x: Rice<hydration: soaked>, until: until doneness` | x: hydration: soaked |
+| `cookRice` | `x: Rice<hydration: soaked>, water: Water, until: until doneness` | x: hydration: soaked |
 | `crack` | `x: Food<shell: intact, doneness: raw>` | x: shell: intact, doneness: raw |
 | `cut` | `x: Food<form: whole, skin != intact, shell != intact \| form: whole, SkinEdible \| form: pieces>, style: CutStyle, size: Length in 0 mm<.. = 3 mm` | x: form: whole, skin != intact, shell != intact or form: whole, SkinEdible or form: pieces |
 | `deepFry` | `x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC, until: until doneness, browning` | x: shell != intact |

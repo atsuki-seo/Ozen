@@ -681,8 +681,9 @@ strong {
 <span class="kw">recipe</span> gohan(servings: <span class="nu">2</span>) {
   <span class="kw">ingredients</span> {
     rice: <span class="nu">75 g</span> <span class="kw">per serving</span>  <span class="cm">// 1 人分の量</span>
+    riceWater: <span class="ty">Water</span> <span class="nu">112.5 ml</span> <span class="kw">per serving</span>
   }
-  <span class="kw">let</span> cooked = rice <span class="hl">|&gt;</span> wash <span class="hl">|&gt;</span> soak <span class="hl">|&gt;</span> cookRice
+  <span class="kw">let</span> cooked = rice <span class="hl">|&gt;</span> wash <span class="hl">|&gt;</span> soak <span class="hl">|&gt;</span> cookRice(riceWater)
 }
 
 <span class="cm">// 野菜炒めのレシピ</span>
@@ -919,16 +920,18 @@ strong {
 
 ## 材料
 - 米 150 g
+- 水 225 ml
 - 玉ねぎ 1個
 - にんじん 1本
 
 ## 作り方
-1. 米を研ぐ、30 分浸す、炊く。
-2. 玉ねぎの皮をむく、薄切りにする（3 mm）。
-3. にんじんをせん切りにする（3 mm）。
-4. 玉ねぎ、にんじんを中火で5 分炒める。
-5. 米を盛り付ける。
-6. 玉ねぎ、にんじんを盛り付ける。</pre>
+1. 米を研ぐ、30 分浸す。
+2. 米を水で炊く。
+3. 玉ねぎの皮をむく、薄切りにする（3 mm）。
+4. にんじんをせん切りにする（3 mm）。
+5. 玉ねぎ、にんじんを中火で5 分炒める。
+6. 米を盛り付ける。
+7. 玉ねぎ、にんじんを盛り付ける。</pre>
 			</div>
 		</section>
 
@@ -939,6 +942,7 @@ strong {
 				<span class="file">ozen render --kind shopping --lang ja teishoku.ozen</span>
 <pre class="out" style="border-top:0;color:var(--term-text)"># 買い物リスト
 - 米 150 g
+- 水 225 ml
 - 玉ねぎ 1個
 - にんじん 1本</pre>
 			</div>
