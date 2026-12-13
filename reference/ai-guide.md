@@ -45,8 +45,9 @@ recipe salad(servings: 2) {
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
   type, the name is looked up as an ingredient of `std` (`carrot` is `Carrot`).
-- `let name = expression` names the result of a step. Every value must be used exactly once;
-  an unused value is a warning.
+- `let name = expression` names the result of a step. Every value ends exactly once: it is
+  served, given to a step, stored (`store`), discarded (`discard`) or the recipe's result. A
+  value that never ends is the error `unended`, and a second use is `doubleUse`.
 - A call is `action(x, positional, named: value)`. `x |> action(args)` is the same as
   `action(x, args)`, so steps chain from left to right. A call without arguments can drop
   `()`: `x |> peel`.
@@ -68,6 +69,14 @@ recipe salad(servings: 2) {
 - The axes of a food in `std` are `form`, `skin`, `shell`, `surface`, `hydration`, `temp`,
   `doneness` and `browning`: `Food<form: pieces(dice, 10 mm)>`, `Food<surface has wet>`,
   `Food<temp >= hot>`.
+- A food is served safely when its `doneness` is at least its `minDoneness`: `undercooked`
+  (an error) below it, `lightlyCooked` (a warning) between a `minDoneness` of `surface` or
+  `par` and `done`. A carrot or a potato starts `surface has soil`; serve it after `wash` or
+  `peel`, or it is `soilServed` (an error).
+- `boil` and `parboil` take their water, boiled first: `boil(x, boilWater(water), 10 min)`, the
+  water written as an ingredient (`water: Water 1 L`); the step drains it off. `cookRice(x,
+  riceWater)` takes the water the rice absorbs. `simmer` keeps its liquid in the list:
+  `simmer([onion, dashi], 15 min)`.
 - Comments are `// to the end of the line` and `/* ... */`.
 
 ## Standard actions

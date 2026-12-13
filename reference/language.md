@@ -2,8 +2,8 @@
 
 Ozen describes a cooking procedure as a program. A recipe lists its ingredients and the
 steps that turn them into a dish. The compiler checks the amounts, the state each step
-needs, and that every ingredient is used once, and it can render the recipe as text or
-plan a schedule for a kitchen.
+needs, that every value ends exactly once and that every food is safe to serve, and it can
+render the recipe as text or plan a schedule for a kitchen.
 
 Every example on this page is run by `scripts/check-readme-example.sh`, so the output shown
 is the output of the current `ozen`.
@@ -49,8 +49,9 @@ recipe salad(servings: 2) {
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
   type, the name is looked up as an ingredient of `std` (`carrot` is `Carrot`).
-- `let name = expression` names the result of a step. Every value must be used exactly once;
-  an unused value is a warning.
+- `let name = expression` names the result of a step. Every value ends exactly once: it is
+  served, given to a step, stored (`store`), discarded (`discard`) or the recipe's result. A
+  value that never ends is the error `unended`, and a second use is `doubleUse`.
 - A call is `action(x, positional, named: value)`. `x |> action(args)` is the same as
   `action(x, args)`, so steps chain from left to right. A call without arguments can drop
   `()`: `x |> peel`.
@@ -72,6 +73,14 @@ recipe salad(servings: 2) {
 - The axes of a food in `std` are `form`, `skin`, `shell`, `surface`, `hydration`, `temp`,
   `doneness` and `browning`: `Food<form: pieces(dice, 10 mm)>`, `Food<surface has wet>`,
   `Food<temp >= hot>`.
+- A food is served safely when its `doneness` is at least its `minDoneness`: `undercooked`
+  (an error) below it, `lightlyCooked` (a warning) between a `minDoneness` of `surface` or
+  `par` and `done`. A carrot or a potato starts `surface has soil`; serve it after `wash` or
+  `peel`, or it is `soilServed` (an error).
+- `boil` and `parboil` take their water, boiled first: `boil(x, boilWater(water), 10 min)`, the
+  water written as an ingredient (`water: Water 1 L`); the step drains it off. `cookRice(x,
+  riceWater)` takes the water the rice absorbs. `simmer` keeps its liquid in the list:
+  `simmer([onion, dashi], 15 min)`.
 - Comments are `// to the end of the line` and `/* ... */`.
 <!-- ai-guide:end -->
 
@@ -233,9 +242,8 @@ error TYP006 stateRequired rice.ozen:5:17-5:38 args=["drain", "x", "rice |> wash
 result error errors=2 warnings=0 infos=1
 ```
 
-Every value is used exactly once. A value that nothing ends (served, given to a step, stored or
-discarded) is the error `unended`; using a value twice is an error, because the first step
-already consumed it.
+Every value ends exactly once ([Ending values](#ending-values)); using a value twice is
+`doubleUse` (LIN001), because the first step already consumed it.
 
 Each argument must be of the sort of its parameter: a food, a quantity, a value of an enum or
 a piece of equipment. `fry(pork, high, 3 min)` puts a heat where a time is expected, and is
@@ -277,6 +285,47 @@ the target on that axis, in the order of the leaves; the JSON IR names its type 
 `until.food`. A leaf that has reached the target already is not followed, and the data of the
 estimates does not change the choice. A step with `until:` and no time takes its time from the
 [estimates](estimates.md#the-time-of-until-asm010).
+
+## Ending values
+
+Every value of a recipe or a menu ends exactly once. A value ends when it is:
+
+- served (`plate`);
+- given to a step: any argument of a call, an item of `[a, b]`, or an argument of `make`;
+- stored (`store`) or thrown away (`discard`);
+- drained off or taken in by a step ([Water, oil and absorbed foods](#water-oil-and-absorbed-foods));
+- the recipe's result, the value of its last step ([Result types](#result-types)).
+
+A part with `discard: true`, such as the skin of the taro in [Definitions](#definitions), ends
+by itself at the step that makes it. Any other value that does not end, whether a `let`, an
+ingredient never used or a part of a tuple, is `unended` (LIN006), an error at the place that
+binds it, with its name and type:
+
+<!-- file: salad.ozen -->
+```ozen
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+    dressing: Dressing 1 tbsp
+  }
+  let leaves = lettuce |> wash |> tear
+  let cubes = tomato |> wash |> cut(dice)
+  let bowl = mix([leaves, cubes])
+}
+```
+
+<!-- run: ozen check salad.ozen -->
+```text
+info SCH009 criticalPath salad.ozen:1:8-1:13 args=["480 s"]: critical path
+error LIN006 unended salad.ozen:5:5-5:13 args=["dressing", "Dressing"]: unended
+result error errors=1 warnings=0 infos=1
+```
+
+Seasoning the bowl with the dressing ends both, and `store(dressing)` or `discard(dressing)`
+would end the dressing alone. `allow`, `warn` and `deny` select the code by its name, as for any
+`LIN` code: `--warn unended` makes it a warning. A value that has ended cannot end again: an
+item of `[a, b]` that was discarded, stored or given to a step before is `doubleUse`.
 
 ## Result types
 
@@ -400,6 +449,241 @@ error TYP006 stateRequired dice.ozen:14:15-14:42 args=["largeDice", "x", "c |> c
 result error errors=1 warnings=1 infos=1
 ```
 
+## Water, oil and absorbed foods
+
+A step can take a food that does not stay in its result. An action names such a parameter with
+one of two fields ([Defining actions](#defining-actions)):
+
+- `separates: water`: the step drains the food off and discards it, as the water of `boil`
+  and the oil of `deepFry`. The food ends at the step, and its amount is not part of the
+  result.
+- `absorbs: water`: the subject takes the food in, as rice takes its water in `cookRice`. The
+  food ends at the step; the result keeps the subject's type and states, and its amount is the
+  two amounts summed by mass.
+
+`boil` and `parboil` of `std` take `water: Water<temp: boiling>`, so the water is an
+ingredient of the recipe and is brought to a boil first with `boilWater`. Water that has not
+boiled is `stateRequired` (TYP006), whose fix is `boilWater`, and a call without water is
+`arity` (NAM012). `boilFromCold` takes water at any temperature, for foods put in cold water.
+
+<!-- file: potatoes.ozen -->
+```ozen
+recipe potatoes(servings: 2) {
+  ingredients {
+    potato: 1 pcs per serving
+    water: Water 1 L
+  }
+  let boiled = potato |> peel |> boil(water, 15 min)
+}
+```
+
+<!-- run: ozen check --fixes potatoes.ozen -->
+```text
+info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
+result error errors=1 warnings=0 infos=1
+```
+
+<!-- file: potatoes.ozen -->
+```ozen
+recipe potatoes(servings: 2) {
+  ingredients {
+    potato: 1 pcs per serving
+    water: Water 1 L
+  }
+  let boiled = potato |> peel |> boil(boilWater(water), 15 min)
+}
+```
+
+<!-- run: ozen render --kind recipe --lang en potatoes.ozen -->
+```text
+# potatoes
+
+## Ingredients
+- potato, 2
+- water, 1000 ml
+
+## Steps
+1. Peel potato.
+2. Bring water to a boil.
+3. Add potato to step 2. Boil it in water for 15 min.
+```
+
+The water stays in the ingredient list and the shopping list, and the boiled potatoes weigh
+what the potatoes weighed. `cookRice` takes the water that the rice absorbs, and the cooked
+rice weighs the rice and the water together:
+
+<!-- file: gohan.ozen -->
+```ozen
+recipe gohan(servings: 2) {
+  ingredients {
+    rice: 150 g per serving
+    riceWater: Water 200 ml per serving
+  }
+  let cooked = rice |> wash |> soak(30 min) |> cookRice(riceWater)
+}
+```
+
+<!-- run: ozen debug ir gohan.ozen -->
+```text
+ir gohan
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
+  %4 = in riceWater : Water 400 ml
+  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 698.26..699.988 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["3180 s"]: critical path
+info SCH003 variantChosen gohan.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result ok errors=0 warnings=0 infos=2
+```
+
+The volume of an absorbing food is the two volumes summed, which a capacity compares
+([Capacities](#capacities)). `simmer` keeps its liquid: the liquid is an item of its list, as
+in `simmer([onion, dashi], 15 min)`, and stays in the result. A food parameter that is neither
+the subject nor named by `separates` or `absorbs`, as the seasoning of `season`, is consumed by
+the step and adds nothing to the result's amount.
+
+## Serving safely
+
+A food is safe to serve when every ingredient in it is cooked enough. An ingredient writes the
+lowest `doneness` at which it may be served as `minDoneness` in its `props`; a part may write
+its own, which is read before the ingredient's. A leaf served below its `minDoneness` is
+`undercooked` (SAF001), an error, at the plate and at the end of the recipe. A leaf whose
+`minDoneness` is `surface` or `par`, served at or above it but below `done`, is `lightlyCooked`
+(SAF006), a warning that names a light cooking, such as seared beef or a parboiled potato:
+
+<!-- file: sides.ozen -->
+```ozen
+recipe sides(servings: 2) {
+  ingredients {
+    chicken: Chicken 100 g per serving
+    potato: 1 pcs per serving
+    water: Water 1 L
+  }
+  let sliced = chicken |> cut(slice, 5 mm)
+  let blanched = potato |> peel |> cut(dice, 10 mm) |> parboil(boilWater(water), 3 min)
+  let plateful = mix([sliced, blanched])
+}
+```
+
+<!-- run: ozen check sides.ozen -->
+```text
+info SCH009 criticalPath sides.ozen:1:8-1:13 args=["900 s"]: critical path
+error SAF001 undercooked sides.ozen:9:18-9:41 args=["Chicken", "raw"]: undercooked
+warning SAF006 lightlyCooked sides.ozen:9:18-9:41 args=["Potato"]: lightly cooked
+result error errors=1 warnings=1 infos=1
+```
+
+Every ingredient of `std` writes its `minDoneness`; [stdlib/README.md](../stdlib/README.md)
+lists the values and the guideline behind each. An ingredient that writes none must be cooked
+to `done` when it is `Hazard`, and may be served `raw` otherwise. A food without the axis
+`doneness` takes `raw` only, so a `Hazard` ingredient without the axis and without
+`minDoneness: raw` is `axisValue` (TYP013) at its name:
+
+<!-- file: shellfish.ozen -->
+```ozen
+ingredient Scallop : Hazard {
+  axes: doneness, form, surface, temp
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Clam : Hazard {
+  axes: doneness, form, surface, temp
+}
+ingredient Oyster : Hazard {
+  axes: form, surface, temp
+}
+
+recipe sashimi {
+  ingredients {
+    scallop: Scallop 4 pcs
+    clam: Clam 4 pcs
+  }
+  let plateful = mix([scallop |> cut(slice, 5 mm), clam])
+}
+```
+
+<!-- run: ozen check shellfish.ozen -->
+```text
+error TYP013 axisValue shellfish.ozen:10:12-10:18 args=["doneness", "done"]: axis value
+info SCH009 criticalPath shellfish.ozen:14:8-14:15 args=["300 s"]: critical path
+error SAF001 undercooked shellfish.ozen:19:18-19:58 args=["Clam", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
+```
+
+The raw scallop passes, the raw clam is `undercooked`, and the oyster could never reach its
+`done`.
+
+A mixture is checked leaf by leaf, each against its own `minDoneness`. A food that an action
+makes from others (an output that names a new type) and an ingredient with `contains` take,
+when they write none, the highest `minDoneness` of what went in. A food made by an action
+without the axis `doneness` is `undercooked` when that value is above `raw`, as a paste ground
+from raw chicken. `RawEdible` holds for a food whose
+`minDoneness` is `raw`, and for a mixture when it holds for every leaf; a requirement
+`Food<RawEdible>` and a rule `before RawEdible` read it. It is not written on an ingredient
+([Removed syntax](#removed-syntax)).
+
+**Soil.** An ingredient that `leaves: soil`, as `Carrot` and `Potato` of `std`, starts with
+`surface has soil`. `wash` and `peel` remove it; heating does not. A leaf served with soil is
+`soilServed` (SAF007), an error, where `undercooked` is checked. While its surface has soil, a
+food leaves the dirt `soil` on what it touches. An ingredient that leaves soil without the axis
+`surface` is `axisValue` (TYP013), since its soil could not be washed off.
+
+<!-- file: sticks.ozen -->
+```ozen
+recipe sticks(servings: 2) {
+  ingredients {
+    carrot: 0.5 pcs per serving
+    cucumber: 0.5 pcs per serving
+  }
+  let carrotSticks = carrot |> cut(julienne, 8 mm)
+  let cucumberSticks = cucumber |> wash |> cut(julienne, 8 mm)
+  let sticks = mix([carrotSticks, cucumberSticks])
+}
+```
+
+<!-- run: ozen check sticks.ozen -->
+```text
+info SCH009 criticalPath sticks.ozen:1:8-1:14 args=["480 s"]: critical path
+error SAF007 soilServed sticks.ozen:8:16-8:51 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+```
+
+An error of `SAF` keeps its severity: `allow`, `warn` and `--options` do not lower
+`undercooked` or `soilServed`, and `@allow` or `@warn` of one is `fixedSeverity` (SAF002).
+`lightlyCooked` is a warning, and `allow` and `warn` select it as any warning.
+
+## Whole sizes
+
+An ingredient may write `size` in its `props`: the longest dimension of the whole food, such as
+a carrot's length. A `cut` of a whole food to a written size is compared with it in the three
+values of [Value arguments](#value-arguments): a size above the whole size is `cutLarger`
+(TYP040), a warning; one that only reaches above it is the same code as an info, a warning with
+`--strict`. The default size of `cut` and a food without `size` are not compared. The produce
+of `std` writes a provisional `size`.
+
+<!-- file: stew.ozen -->
+```ozen
+recipe stew {
+  ingredients {
+    carrot: 1 pcs
+    potato: 1 pcs
+  }
+  let carrotCut = carrot |> peel |> cut(rollCut, 250 mm)
+  let potatoCut = potato |> peel |> cut(dice, 100..200 mm)
+  let pot = simmer([carrotCut, potatoCut], 20 min)
+}
+```
+
+<!-- run: ozen check stew.ozen -->
+```text
+info SCH009 criticalPath stew.ozen:1:8-1:12 args=["1500 s"]: critical path
+warning TYP040 cutLarger stew.ozen:6:19-6:57 args=["Carrot", "250 mm", "150..200 mm"]: cut larger
+info TYP040 cutLarger stew.ozen:7:19-7:59 args=["Potato", "100..200 mm", "70..120 mm"]: cut larger
+result ok errors=0 warnings=1 infos=2
+```
+
 ## Menus and serving
 
 A menu makes recipes and plates the results. `serve` names a course, and each `plate`
@@ -475,7 +759,7 @@ kitchen home {
   }
   tools {
     pot: Pot
-    kettle: Pot { capacity: 1 l }
+    kettle: Pot { capacity: 1 L }
   }
   tableware {
     glass: Glass { count: 4 }
@@ -511,6 +795,69 @@ Another section, or another field written directly in the kitchen, is `unknownFi
 `-k NAME` names a kitchen declared in the files that are checked; `-k FILE` reads one from a
 file. A schedule with a kitchen is level 2; one without a kitchen is level 0 or 1, and
 assumes enough equipment.
+
+### Capacities
+
+A `capacity` written on an entry is compared with the food it holds. The volume of a food is
+the sum of the volumes of its leaves, each from its amount (a count through `unitWeight`) and
+its `density`; the volume of a food that absorbed another is the two volumes summed, and
+`volume(x)` of [Built-in functions](#built-in-functions) reads the same sum.
+
+- A tableware entry holds one serving: the check divides the food plated on it by the
+  recipe's servings, and a serving above the `capacity` is `vesselOverflow` (SCH001), a
+  warning.
+- A pot, a container, a frying pan and a rice cooker hold the whole food of the step that uses
+  them, so their verdict follows the servings. A frying pan's `capacity` is a mass, and a rice
+  cooker's compares the rice alone, not its water. Among the units that can take a step, the
+  schedule prefers one whose `capacity` holds the food; when the unit chosen does not hold it,
+  the step is `equipmentOverflow` (SCH013), a warning.
+- An entry that writes no `capacity` is not compared.
+
+<!-- file: soup.ozen -->
+```ozen
+recipe soup(servings: 4) {
+  ingredients {
+    dashi: 400 ml per serving
+  }
+  let soup = simmer(dashi, 10 min)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+
+kitchen home {
+  places {
+    stove: IHStove { burners: 2 }
+  }
+  tools {
+    pot: Pot { capacity: 1 L }
+  }
+  tableware {
+    bowl: SoupBowl { count: 4, capacity: 300 ml }
+  }
+}
+```
+
+<!-- run: ozen check -k home soup.ozen -->
+```text
+warning SCH013 equipmentOverflow soup.ozen:5:14-5:35 args=["Pot", "1600 ml", "1000 ml"]: equipment overflow
+warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+result ok errors=0 warnings=2 infos=0
+```
+
+<!-- run: ozen check -k home -s 2 soup.ozen -->
+```text
+warning SCH001 vesselOverflow soup.ozen:7:35-7:39 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+result ok errors=0 warnings=1 infos=0
+```
+
+Two servings fit the pot, and one serving is still too much for the bowl. A leaf whose volume
+is unknown, such as tofu, which has no `density` in `std`, is `volumeUnknown` (ASM011), an info
+that names the leaf and the entry. The sum of the other leaves is then the least the food can
+be: above the `capacity` the overflow is certain, at its warning; not above it the overflow is
+possible, an info that `--strict` raises to a warning. A condition on `volume(x)` in `uses` is
+judged the same way, and one the known sum cannot decide is `requiresUnmet` (KIT002) as an
+info, a warning with `--strict`.
 
 ## Options and diners
 
@@ -948,10 +1295,8 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
 `minDoneness` (the lowest `doneness` at which it may be served; `raw` only for a food without the
-axis `doneness`), `refuse` (the share thrown away) and `size` (a `Length`: the longest dimension
-of the whole food; a cut of the whole food to a written size above it is `cutLarger`, TYP040, a
-warning, or an info where the written range only reaches above it, and a warning with
-`--strict`).
+axis `doneness`; [Serving safely](#serving-safely)), `refuse` (the share thrown away) and `size`
+(a `Length`: the longest dimension of the whole food; [Whole sizes](#whole-sizes)).
 
 The section `estimates` holds the data of the estimates. The language checks its syntax and the
 annotations written inside it, but not its fields: the estimates check them, and

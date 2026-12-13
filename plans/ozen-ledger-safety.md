@@ -696,6 +696,11 @@ windows of waiting):
   §3 and `safety/min-doneness-transition`, whose transition is gone; it was moved and not removed, and keeps its
   verdicts on the written values). `spec/vocab/ingredients.yaml` still lists `RawEdible` among the traits of the
   vocabulary's foods, which is data of the vocabulary and not syntax, so it stays.
+- P6-1 (found): a vessel divides the food plated on it by the run's servings (`-s` or the recipe's), so a menu's
+  `plate perPerson` of 4 servings made by `make` compares all 1,600 ml with one bowl's `capacity`, as at the range
+  start; the prose describes a recipe's plate only and leaves the menu as it is. A kitchen entry's field with a unit
+  that does not exist (`capacity: 1 l`; `std` has `L`) is dropped in silence, as at the range start, so the pot is not
+  compared; the example of `reference/language.md` writes `1 L`. Neither is changed by this plan.
 
 ---
 
