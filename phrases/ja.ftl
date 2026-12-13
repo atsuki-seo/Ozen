@@ -378,6 +378,7 @@ diag-undetermined-value = { $arg1 } の値が決まりません（0 で割って
 diag-lightly-cooked = { $arg1 }は火が通りきっていません。出してよい火の通りには届いていますが、この加減で食べられる新鮮なものを使ってください
 diag-unended = { $arg1 }（{ $arg2 }）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください
 diag-volume-unknown = { $arg1 }の体積が分からないので、{ $arg2 }に収まるかはほかの食材だけで判断しています
+diag-equipment-overflow = { $arg1 }に入りきりません（{ $arg3 } に対して { $arg2 }）。大きいものを使うか、分けて作ってください
 
 ## 文章の部品
 heading-ingredients = 材料

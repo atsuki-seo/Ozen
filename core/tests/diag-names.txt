@@ -159,3 +159,4 @@ TYP:duplicateAction
 SAF:lightlyCooked
 LIN:unended
 ASM:volumeUnknown
+SCH:equipmentOverflow

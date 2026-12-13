@@ -9,6 +9,7 @@ const added = [
   { code: 'SAF006', name: 'lightlyCooked', args: ['Egg'] },
   { code: 'LIN006', name: 'unended', args: ['wakame', 'Wakame'] },
   { code: 'ASM011', name: 'volumeUnknown', args: ['Cabbage', 'SoupBowl'] },
+  { code: 'SCH013', name: 'equipmentOverflow', args: ['Pot', '2000 ml', '300 ml'] },
 ];
 
 test('each diagnostic of the ledger plan names the kinds of its arguments', () => {
@@ -20,11 +21,13 @@ const expected = {
     '卵は火が通りきっていません。出してよい火の通りには届いていますが、この加減で食べられる新鮮なものを使ってください',
     'wakame（わかめ）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください',
     'キャベツの体積が分からないので、汁椀に収まるかはほかの食材だけで判断しています',
+    '鍋に入りきりません（300 ml に対して 2000 ml）。大きいものを使うか、分けて作ってください',
   ],
   en: [
     'The egg is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way',
     'wakame (wakame) never ends: serve it, give it to a step, store it or discard it',
     'The volume of cabbage is not known, so whether the food fits in the soup bowl is judged from the other foods only',
+    'The food does not fit in the pot (2000 ml for 300 ml); use a larger one or cook it in batches',
   ],
 };
 

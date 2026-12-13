@@ -106,6 +106,81 @@ void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozn
   }
 }
 
+static void step_load(sema *s, const value *params, uint32_t np, bool subject, bool mass, ozni_ir_load *load) {
+  bool any = false, whole = true;
+  for (uint32_t k = 0; k < np; k++) {
+    if (params[k].kind != V_FOOD || params[k].f == nullptr) {
+      continue;
+    }
+    ozni_qty part;
+    bool known = mass ? ozni_sema_to_mass(s, params[k].f, &part) : ozni_sema_to_volume(s, params[k].f, &part, nullptr);
+    bool counted = known || !mass;
+    if (counted && !any) {
+      load->q.v = part.v;
+      load->q.d = part.d;
+      load->q.known = part.known;
+      any = true;
+    } else if (counted && (!dims_equal(load->q.d, part.d) || ozni_ival_add(load->q.v, part.v, &load->q.v) != OZNI_OK)) {
+      known = false;
+    }
+    whole = whole && known;
+    if (subject) {
+      break;
+    }
+  }
+  load->whole = whole && any;
+}
+
+static bool rice_cooking(sema *s, const kentry *e) {
+  return e->snode != 0 && str_is(S(s, nd(s, e->sfile, e->snode)->text), LANG(RiceCookingSpec));
+}
+
+void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req) {
+  step_load(s, params, np, false, false, &req->volume);
+  step_load(s, params, np, true, false, &req->subject);
+  step_load(s, params, np, false, true, &req->mass);
+  if (s->knode == 0 || s->ir_call_node == 0) {
+    return;
+  }
+  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
+    const kentry *e = ozni_table_get(s->kentries, k);
+    ozni_qty cap;
+    if (!ozni_sema_entry_field(s, e, "capacity", &cap) || !req->volume.q.known || !dims_equal(cap.d, req->volume.q.d) ||
+        !ozni_sema_kind_has(s, e->kfile, e->knode, req->file, nd(s, req->file, req->type), 0)) {
+      continue;
+    }
+    bool only = rice_cooking(s, e);
+    if (only ? req->subject.whole : req->volume.whole) {
+      return;
+    }
+    const ozni_node *at = nd(s, s->ir_call_file, s->ir_call_node);
+    for (uint32_t p = 0, seen = 0; p < np && (seen == 0 || !only); p++) {
+      if (params[p].kind == V_FOOD && params[p].f != nullptr) {
+        ozni_index saved = s->file;
+        s->file = s->ir_call_file;
+        ozni_sema_volume_unknown(s, at, params[p].f, nd(s, e->kfile, e->knode)->text);
+        s->file = saved;
+        seen++;
+      }
+    }
+    return;
+  }
+}
+
+bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap) {
+  if (e == nullptr || !ozni_sema_entry_field(s, e, "capacity", cap)) {
+    return true;
+  }
+  const ozni_ir_load *l = dims_equal(cap->d, req->mass.q.d) && req->mass.whole ? &req->mass
+                          : rice_cooking(s, e)                                 ? &req->subject
+                                                                               : &req->volume;
+  if (!l->q.known || !dims_equal(cap->d, l->q.d)) {
+    return true;
+  }
+  *load = l->q;
+  return ozni_rat_cmp(l->q.v.hi, cap->v.lo) <= 0;
+}
+
 static void plate_capacity(sema *s, const ozni_node *item, const food *f, ozni_index vessel) {
   for (ozni_index k = 0; s->knode != 0 && k < ozni_table_count(s->kentries); k++) {
     const kentry *e = ozni_table_get(s->kentries, k);

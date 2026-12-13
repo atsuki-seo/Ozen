@@ -56,6 +56,11 @@ typedef struct ozni_ir_input {
   uint32_t choice;
 } ozni_ir_input;
 
+typedef struct ozni_ir_load {
+  ozni_qty q;
+  bool whole;
+} ozni_ir_load;
+
 typedef struct ozni_ir_req {
   ozni_index text;
   ozni_index file;
@@ -63,6 +68,9 @@ typedef struct ozni_ir_req {
   ozni_index level;
   bool heated;
   ozni_rat temp;
+  ozni_ir_load volume;
+  ozni_ir_load subject;
+  ozni_ir_load mass;
 } ozni_ir_req;
 
 typedef struct ozni_ir_variant {

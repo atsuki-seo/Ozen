@@ -86,6 +86,51 @@ static const kentry *unit_entry(sema *s, const sched_unit *su) {
   return nullptr;
 }
 
+static uint32_t fitting_units(sema *s, const ozni_table *units, ozni_table *lists, ozni_index first, uint32_t n,
+                              uint32_t same, const ozni_ir_req *req, const ozni_ir_node *node) {
+  uint32_t holding = 0, best = UINT32_MAX;
+  ozni_qty load = {0}, cap = {0}, best_cap = {0}, best_load = {0};
+  for (uint32_t i = 0; i < n; i++) {
+    const sched_unit *su = ozni_table_get(units, *(const uint32_t *)ozni_table_get(lists, first + i));
+    if (ozni_sema_unit_holds(s, unit_entry(s, su), req, &load, &cap)) {
+      holding++;
+    } else if (best == UINT32_MAX || ozni_rat_cmp(cap.v.lo, best_cap.v.lo) > 0) {
+      best = i;
+      best_cap = cap;
+      best_load = load;
+    }
+  }
+  if (best == UINT32_MAX || (holding > 0 && holding <= same)) {
+    return n;
+  }
+  uint32_t kept = 0;
+  for (uint32_t i = 0; i < n; i++) {
+    uint32_t u = *(const uint32_t *)ozni_table_get(lists, first + i);
+    const sched_unit *su = ozni_table_get(units, u);
+    bool holds = ozni_sema_unit_holds(s, unit_entry(s, su), req, &load, &cap);
+    if (holding > 0 ? holds : ozni_rat_cmp(cap.v.lo, best_cap.v.lo) == 0) {
+      *(uint32_t *)ozni_table_at(lists, first + kept) = u;
+      kept++;
+    }
+  }
+  ozni_table_truncate(lists, first + kept);
+  if (holding == 0 && node->src != 0) {
+    const sched_unit *su = ozni_table_get(units, *(const uint32_t *)ozni_table_get(lists, first));
+    ozni_buf lb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
+    ozni_sema_put_qty(s, &lb, best_load);
+    ozni_sema_put_qty(s, &cb, best_cap);
+    if (lb.failed || cb.failed) {
+      s->c->oom = true;
+    } else {
+      ozni_str args[3] = {S(s, nd(s, su->kfile, su->knode)->text), {lb.p, (uint32_t)lb.len}, {cb.p, (uint32_t)cb.len}};
+      diag_node(s, OZNI_D_SCH_equipmentOverflow, node->file, nd(s, node->file, node->src), args, 3);
+    }
+    ozni_buf_discard(&lb);
+    ozni_buf_discard(&cb);
+  }
+  return kept;
+}
+
 static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
   ozni_sched_unit ui = {.clean_lo = ozni_rat_int(0),
                         .clean_hi = ozni_rat_int(0),
@@ -715,6 +760,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
               g.nunits++;
             }
           }
+          g.nunits = fitting_units(s, units, lists, g.first_unit, g.nunits, same, req, node);
           if (g.nunits > 0 && same >= g.nunits) {
             if (same == g.nunits && node->src != 0) {
               uint32_t needed = same + 1;

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -898,6 +898,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: ASM
 - Severity: info
 - Message: The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only
+
+## SCH013 `equipmentOverflow`
+
+- Category: SCH
+- Severity: warning
+- Message: The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches
 
 ## Retired codes
 

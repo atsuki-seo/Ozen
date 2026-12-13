@@ -1454,6 +1454,7 @@ static void ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder
         first = false;
         ozni_ir_req req = {.text = ozni_sema_intern(s, text.p, text.len), .file = file, .type = u};
         heat_of(s, file, holder, u, params, pnames, np, &req);
+        ozni_sema_step_load(s, params, np, &req);
         if (!ozni_table_push(s->ir.reqs, &req, nullptr)) {
           s->c->oom = true;
         }

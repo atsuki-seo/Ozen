@@ -151,6 +151,7 @@ export const ARG_KINDS = {
   lightlyCooked: ['ingredient'],
   unended: ['name', 'ingredient'],
   volumeUnknown: ['ingredient', 'kind'],
+  equipmentOverflow: ['kind', 'quantity', 'quantity'],
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],
@@ -297,6 +298,9 @@ export const ARG_KINDS = {
 export function termText(ph, kind, x, opts = {}) {
   if (kind === 'duration') {
     return durationText(ph, x);
+  }
+  if (kind === 'quantity') {
+    return x;
   }
   if (kind === 'unit') {
     return opts.unit ? opts.unit(x) : ph.format(keyFor('unit', x.split('#')[0]), {}, x);
