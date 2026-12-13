@@ -228,6 +228,15 @@ def state(r):
     r.none("functions that call a part of the matcher", parts, calls)
 
 
+def ledger(r):
+    rows = [l.split() for l in rulelib.lines("scripts/ledger-functions.txt") if l.strip() and not l.startswith("#")]
+    names = [row[0] for row in rows]
+    in_ledger = defined_functions("core/src/ledger.c")
+    in_sema = defined_functions("core/src/sema.c")
+    r.none("listed functions not defined in core/src/ledger.c", names, [n for n in names if n not in in_ledger])
+    r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+
+
 def std_embed(r):
     for label, sub, folder in (("embedded std = stdlib", "embedded-std", "stdlib"),
                                ("embedded estimates = estimates", "embedded-estimates", "estimates")):
@@ -385,7 +394,7 @@ def unread_fields(r):
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden,
-    "lang-items": lang_items, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
+    "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
     "unread-fields": unread_fields,
 }
 

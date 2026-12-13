@@ -1,0 +1,15 @@
+# NAME [ROLE]: a function of the ledger of amounts (the end of a dish, edibility, unended values and parts, the checks
+# of a plate, the volume of a food); it is defined in core/src/ledger.c and not in core/src/sema.c (G-CORE-LEDGER).
+ozni_sema_to_volume
+plate_capacity
+liquid_diag
+queue_flow
+liquid_order
+ozni_sema_check_vessels
+check_cooked_one
+doneness_of
+ozni_sema_check_cooked
+is_output
+report_unused
+ozni_sema_report_left
+ozni_sema_finish_dish
