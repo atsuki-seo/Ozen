@@ -1,0 +1,9 @@
+error SYN018 removedSyntax axis-prep.ozen:3:19-3:23 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:6:27-6:31 args=["prep", "surface, hydration"]: removed syntax
+error SYN018 removedSyntax axis-prep.ozen:6:50-6:54 args=["prep", "surface, hydration"]: removed syntax
+info SCH009 criticalPath axis-prep.ozen:10:8-10:14 args=["240 s"]: critical path
+error TYP019 outputMismatch axis-prep.ozen:10:18-10:39 args=["rinsed", "Rice<surface has wet>"]: output mismatch
+error SYN018 removedSyntax axis-prep.ozen:10:23-10:27 args=["prep", "surface, hydration"]: removed syntax
+error TYP006 stateRequired axis-prep.ozen:14:20-14:32 args=["rinseAgain", "x", "rice |> wash"]: state required
+result error errors=6 warnings=0 infos=1
+exit 1

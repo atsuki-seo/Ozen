@@ -1,0 +1,6 @@
+recipe flatbread
+  dough : Dough 200 g
+  %1 = press(dough) : Dough<shape: flat, prep has scored> 200 g
+info SCH009 criticalPath axis-shape-user.ozen:12:8-12:17 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

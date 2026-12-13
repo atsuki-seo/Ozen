@@ -4,7 +4,7 @@ action stack(xs: [starch], tool: Pot?) -> Mixture {
   uses hands
   takes 1 min
 }
-recipe stew(servings: Count = 2, pot: prep) {
+recipe stew(servings: Count = 2, pot: surface) {
   ingredients {
     onion: 1 pcs
   }

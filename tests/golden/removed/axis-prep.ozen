@@ -1,0 +1,15 @@
+// args: check
+ingredient Bean : Vegetable {
+  axes: doneness, prep, form, surface, temp
+  initial: { temp: room }
+}
+action rinseAgain(x: Food<prep has washed>) -> x<prep has soaked(10 min)> {
+  uses hands
+  takes 1 min
+}
+recipe rinsed -> Rice<prep has washed> {
+  ingredients {
+    rice: 300 g
+  }
+  let rinsedRice = rice |> wash |> rinseAgain
+}

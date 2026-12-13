@@ -1,0 +1,12 @@
+// args: check
+options today {
+  allow: ["vagueAmount"]
+  warn: [unusedValue, "criticalPath"]
+  deny: ["nosuch"]
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = boilWater(water)
+}

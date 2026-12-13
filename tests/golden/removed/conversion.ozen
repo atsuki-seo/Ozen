@@ -7,6 +7,10 @@ action pound(x: Food) -> RiceCake {
   uses hands
   takes 5 min
 }
+action pressRice(x: Food) -> CookedRice {
+  uses hands
+  takes 20 min
+}
 recipe gohan {
   ingredients {
     rice: 300 g

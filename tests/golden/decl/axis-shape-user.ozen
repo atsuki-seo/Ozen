@@ -1,0 +1,17 @@
+// args: debug steps
+axis shape : { round, flat }
+axis prep : set { scored }
+ingredient Dough {
+  axes: shape, prep, form, surface, temp
+  initial: { temp: room, shape: round }
+}
+action press(x: Food<shape: round>) -> x<shape: flat, prep has scored> {
+  uses hands
+  takes 1 min
+}
+recipe flatbread -> Dough<shape: flat, prep has scored> {
+  ingredients {
+    dough: Dough 200 g
+  }
+  let pressed = dough |> press
+}

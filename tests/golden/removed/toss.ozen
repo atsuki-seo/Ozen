@@ -1,0 +1,9 @@
+// args: check
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let tossed = toss([lettuce |> tear, tomato |> cut(dice)])
+  let again = tossed |> toss
+}

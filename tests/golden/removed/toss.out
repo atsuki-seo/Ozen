@@ -1,0 +1,4 @@
+error SYN018 removedSyntax toss.ozen:7:16-7:20 args=["toss()", "mix"]: removed syntax
+error SYN018 removedSyntax toss.ozen:8:25-8:29 args=["toss()", "mix"]: removed syntax
+result error errors=2 warnings=0 infos=0
+exit 1

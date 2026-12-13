@@ -1,0 +1,10 @@
+error SYN018 removedSyntax axis-shape.ozen:3:19-3:24 args=["shape", "form, skin, shell"]: removed syntax
+error SYN018 removedSyntax axis-shape.ozen:4:26-4:31 args=["shape", "form, skin, shell"]: removed syntax
+error SYN018 removedSyntax axis-shape.ozen:6:21-6:26 args=["shape", "form, skin, shell"]: removed syntax
+error SYN018 removedSyntax axis-shape.ozen:6:41-6:46 args=["shape", "form, skin, shell"]: removed syntax
+error SYN018 removedSyntax axis-shape.ozen:10:21-10:26 args=["shape", "form, skin, shell"]: removed syntax
+info SCH009 criticalPath axis-shape.ozen:11:8-11:15 args=["60 s"]: critical path
+error SYN018 removedSyntax axis-shape.ozen:11:25-11:30 args=["shape", "form, skin, shell"]: removed syntax
+error TYP006 stateRequired axis-shape.ozen:15:22-15:27 args=["trim", "x", "onion"]: state required
+result error errors=7 warnings=0 infos=1
+exit 1

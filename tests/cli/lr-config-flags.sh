@@ -77,7 +77,7 @@ options tools {
   prefer: [fewerTools]
 }
 options lists {
-  deny: ["vagueAmount"]
+  deny: [vagueAmount]
 }
 options empty {
 }

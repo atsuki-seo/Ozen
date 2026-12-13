@@ -1,0 +1,6 @@
+error SYN018 removedSyntax options-string.ozen:3:11-3:24 args=["string in allow, warn, deny", "a name"]: removed syntax
+error SYN018 removedSyntax options-string.ozen:4:23-4:37 args=["string in allow, warn, deny", "a name"]: removed syntax
+error SYN018 removedSyntax options-string.ozen:5:10-5:18 args=["string in allow, warn, deny", "a name"]: removed syntax
+info SCH009 criticalPath options-string.ozen:7:8-7:11 args=["600 s"]: critical path
+result error errors=3 warnings=0 infos=1
+exit 1

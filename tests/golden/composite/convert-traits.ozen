@@ -16,11 +16,11 @@ ingredient SafePaste : RawEdible {
   axes: form, surface, temp
   initial: { temp: room }
 }
-action grindPaste(x: Food) -> Paste {
+action grindPaste(x: Food, y: Food) -> Paste {
   uses hands
   takes 2 min
 }
-action grindSafe(x: Food) -> SafePaste {
+action grindSafe(x: Food, y: Food) -> SafePaste {
   uses hands
   takes 2 min
 }
@@ -40,8 +40,9 @@ recipe first {
 recipe cooked {
   ingredients {
     chicken: Chicken 100 g
+    salt: 2 g
   }
-  let paste = grindPaste(fry(chicken, 10 min))
+  let paste = grindPaste(fry(chicken, 10 min), salt)
   serve main {
     plate perPerson on FlatPlate { paste }
   }
@@ -50,9 +51,10 @@ recipe buri {
   ingredients {
     buri: Buri 100 g
     lettuce: Lettuce 50 g
+    salt: 4 g
   }
-  let paste = grindPaste(buri)
-  let green = grindPaste(lettuce)
+  let paste = grindPaste(buri, salt / 2)
+  let green = grindPaste(lettuce, salt / 2)
   serve main {
     plate perPerson on FlatPlate { paste, green }
   }
@@ -60,8 +62,9 @@ recipe buri {
 recipe safe {
   ingredients {
     chicken: Chicken 100 g
+    salt: 2 g
   }
-  let paste = grindSafe(chicken)
+  let paste = grindSafe(chicken, salt)
   serve main {
     plate perPerson on FlatPlate { paste }
   }

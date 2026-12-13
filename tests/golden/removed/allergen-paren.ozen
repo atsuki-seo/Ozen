@@ -1,0 +1,20 @@
+// args: check
+ingredient UdonC : Noodle, Allergen(wheat) {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+trait WheatFood : Allergen(wheat)
+ingredient Fu : WheatFood {
+  axes: form, surface, temp
+  initial: { temp: room }
+}
+recipe udon {
+  ingredients {
+    udon: UdonC 200 g
+    fu: Fu 5 g
+  }
+  let cooked = boil(udon, 3 min)
+  serve main {
+    plate perPerson on Bowl { cooked, fu }
+  }
+}

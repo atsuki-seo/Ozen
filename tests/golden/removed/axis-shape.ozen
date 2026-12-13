@@ -1,0 +1,16 @@
+// args: check
+ingredient Leek : Vegetable {
+  axes: doneness, shape, form, surface, temp
+  initial: { temp: room, shape: whole }
+}
+action trim(x: Food<shape: whole>) -> x<shape: cut(dice, 5 mm)> {
+  uses Knife, CuttingBoard
+  takes 1 min
+}
+alias Diced = Onion<shape: cut(dice)>
+recipe trimmed -> Onion<shape != inShell> {
+  ingredients {
+    onion: 1 pcs
+  }
+  let trimmedOnion = onion |> trim
+}

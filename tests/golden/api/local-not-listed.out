@@ -25,8 +25,6 @@
 {"kind":"unit","name":"pcs","module":"std.prelude","file":2,"local":false,"supers":[],"dimension":"Count","value":{"text":"base","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"axis","name":"doneness","module":"std.prelude","file":2,"local":false,"ordering":"ordered","supers":[],"params":[],"values":["raw","surface","par","done"],"finer":[],"members":[],"annotations":[]},
 {"kind":"axis","name":"browning","module":"std.prelude","file":2,"local":false,"ordering":"ordered","supers":[],"params":[],"values":["none","light","golden","dark","charred"],"finer":[],"members":[],"annotations":[]},
-{"kind":"axis","name":"shape","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["whole","peeled","inShell","cracked","beaten","cut","pureed"],"finer":[],"members":[],"annotations":[]},
-{"kind":"axis","name":"prep","module":"std.prelude","file":2,"local":false,"ordering":"set","supers":[],"params":[],"values":["washed","soaked","salted","marinated"],"finer":[],"members":[],"annotations":[]},
 {"kind":"axis","name":"cleaning","module":"std.prelude","file":2,"local":false,"ordering":"ordered","supers":[],"params":[],"values":["none","rinse","wash","soakThenWash"],"finer":[],"members":[],"annotations":[]},
 {"kind":"axis","name":"form","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["whole","clumped","pieces","blended","foam","dissolved"],"finer":[],"members":[],"annotations":[]},
 {"kind":"axis","name":"skin","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["intact","removed"],"finer":[],"members":[],"annotations":[]},

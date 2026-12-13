@@ -3,7 +3,7 @@ ingredient Patty : Meat {
   axes: doneness, form, surface, temp
   initial: { temp: room }
 }
-action shapePatty(x: Food<shell != intact>) -> Patty {
+action shapePatty(x: Food<shell != intact>, y: Food) -> Patty {
   uses hands
   takes 2 min
 }
@@ -13,7 +13,7 @@ recipe hamburg {
     pork: 200 g
   }
   let beaten = egg |> crack |> beat
-  let patty = shapePatty([beaten, pork])
+  let patty = shapePatty(beaten, pork)
   serve main {
     plate perPerson on FlatPlate { patty }
   }
@@ -22,15 +22,16 @@ ingredient Paste {
   axes: form, surface, temp
   initial: { temp: room }
 }
-action grindPaste(x: Food) -> Paste {
+action grindPaste(x: Food, y: Food) -> Paste {
   uses hands
   takes 2 min
 }
 recipe spread {
   ingredients {
     chicken: Chicken 100 g
+    salt: 2 g
   }
-  let paste = grindPaste(chicken)
+  let paste = grindPaste(chicken, salt)
   serve main {
     plate perPerson on FlatPlate { paste }
   }

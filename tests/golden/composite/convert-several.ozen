@@ -1,0 +1,23 @@
+// args: debug steps
+ingredient Batter {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+action mixBatter(x: Food, y: Food) -> Batter {
+  uses hands, MixingBowl
+  takes 2 min
+}
+action gather(xs: [Food]) -> Mixture {
+  structural: true
+  combine: true
+}
+recipe pancake {
+  ingredients {
+    rice: 100 g
+    sugar: 10 g
+    milk: 100 ml
+    salt: 2 g
+  }
+  let batter = mixBatter(rice, [sugar, milk])
+  let bowl = gather([batter, salt])
+}

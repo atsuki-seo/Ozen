@@ -1,3 +1,3 @@
-action prep(x: Food) -> x<surface has wet, hydration: soaked(30 min)> {
+action temp(x: Food) -> x<surface has wet, hydration: soaked(30 min)> {
   steps { let soaked = x |> wash |> soak(30 min) }
 }

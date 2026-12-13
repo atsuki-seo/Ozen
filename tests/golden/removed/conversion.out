@@ -1,0 +1,19 @@
+recipe gohan
+  rice : Rice 300 g
+  %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  serve main
+    plate perPerson on RiceBowl { %2 }
+recipe mochi
+  rice : Rice 300 g
+  %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = pound(%1) : RiceCake 300 g
+  serve main
+    plate perPerson on FlatPlate { %2 }
+error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: removed syntax
+error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: removed syntax
+info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: critical path
+info SCH003 variantChosen conversion.ozen:18:16-18:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath conversion.ozen:23:8-23:13 args=["2160 s"]: critical path
+result error errors=2 warnings=0 infos=3
+exit 1
