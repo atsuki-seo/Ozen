@@ -1,0 +1,5 @@
+info SCH009 criticalPath derived-hazard.ozen:14:8-14:12 args=["60 s"]: critical path
+info SCH009 criticalPath derived-hazard.ozen:22:8-22:13 args=["180 s"]: critical path
+error SAF001 undercooked derived-hazard.ozen:29:36-29:41 args=["Paste", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1

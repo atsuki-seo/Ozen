@@ -1,0 +1,24 @@
+ingredient Scallop : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+}
+ingredient Radish : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+recipe scallops {
+  ingredients {
+    scallop: Scallop 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { scallop }
+  }
+}
+recipe radishes {
+  ingredients {
+    radish: Radish 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { radish }
+  }
+}

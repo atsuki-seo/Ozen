@@ -1,0 +1,31 @@
+ingredient Mayo : Sauce {
+  axes: form, surface, temp
+  initial: { temp: room }
+  contains: { Egg: 10..20 % }
+}
+ingredient Paste {
+  axes: form, surface, temp
+  initial: { temp: room }
+}
+action grindPaste(x: Food, y: Food) -> Paste {
+  uses hands
+  takes 2 min
+}
+recipe mayo {
+  ingredients {
+    mayo: Mayo 10 g
+  }
+  serve main {
+    plate perPerson on Bowl { mayo }
+  }
+}
+recipe paste {
+  ingredients {
+    chicken: Chicken 100 g
+    salt: 2 g
+  }
+  let paste = grindPaste(chicken, salt)
+  serve main {
+    plate perPerson on FlatPlate { paste }
+  }
+}
