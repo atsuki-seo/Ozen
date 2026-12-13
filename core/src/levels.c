@@ -86,6 +86,9 @@ static bool is_category(ozni_str s) {
 
 static bool known(const levels *l, ozni_str sel) {
   for (int id = 0; id < OZNI_D_COUNT; id++) {
+    if (ozni_diag_retired((ozni_diag_id)id)) {
+      continue;
+    }
     if (same(sel, ozni_diag_name((ozni_diag_id)id)) ||
         (is_category(sel) && ozni_strncmp(ozni_diag_code((ozni_diag_id)id), sel.p, 3) == 0)) {
       return true;
