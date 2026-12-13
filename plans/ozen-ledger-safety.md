@@ -204,7 +204,9 @@ windows of waiting):
   recipe. A part with `discard: true` ends by itself at the step that makes it. Every other value of a recipe or a
   menu (a `let`, an ingredient never used, a part of a tuple) is `LIN006` at its binding, with its name and type, an
   error. `allow` lowers it as it lowers any `LIN` error. An element of a bound list that has already ended is
-  `LIN001` (`doubleUse`), as a second use of any value is. Before the retirements, a task of its own (P2-6) ends the
+  `LIN001` (`doubleUse`), as a second use of any value is. A food divided with `/` ends when its shares add up to
+  the whole; the rest of one that does not is `LIN006` at the food's binding (decided on the audit of P6-4: at the
+  end of Phase 5 `let half = pork / 2` and a step that uses `half` left the other half in silence). Before the retirements, a task of its own (P2-6) ends the
   values of the inputs whose subject is not the ending with the codemod's `discard` rewrite (after the binding
   statement), led by the `LIN005` and `LIN003` lines of each golden's expected output and by the diagnostics of
   `check --format json` for the samples; the goldens whose subject is the ending (`linear/unused-*`,
@@ -228,11 +230,18 @@ windows of waiting):
   `RawEdible` (as `raw`) come before that default, so that every ingredient of the range start keeps its verdict. A
   food without the axis `doneness` takes `raw` only (`TYP013` for another value), and an ingredient written `Hazard`
   without the axis `doneness` and without `minDoneness: raw` is `TYP013` at its name (its default `done` cannot be
-  reached; the golden `composite/convert-traits` gives its `Offal` the axis). A food whose `Hazard` is derived (the
+  reached; the golden `composite/convert-traits` gives its `Offal` the axis). An ingredient without the axis `doneness`
+  that `contains:` an ingredient that must be cooked (its `minDoneness`, written or by default, above `raw`) and
+  writes no `minDoneness: raw` is `TYP013` at its name in the same way (a `Tartare` that `contains: { Chicken }`; a
+  `Mayo` that `contains: { Egg }` writes `minDoneness: raw`). `minDoneness` written twice in one `props` is
+  `NAM014` (`duplicateArgument`) at the second: the registry has no code for a repeated field, and `NAM014` is the
+  code of a value given twice (both decided on the audit of P6-4). A food whose `Hazard` is derived (the
   `contains:` of a `Hazard` ingredient, a conversion of several foods, the candidates of an alias) has no
   `minDoneness` of its own: each of its leaves keeps its own, and the check goes leaf by leaf as at the range start
   (a conversion's output without `doneness` is checked against the highest `minDoneness` of its inputs, reported with
-  its lowest value, as today). `RawEdible` (the lang item) holds
+  its lowest value, as today). The leaves of a mixture are told apart by their type, `doneness`, `minDoneness` (a
+  part's and a conversion's included) and soil, so that each is checked whatever their order (decided on the audit of
+  P6-4: `mix([akami, kama])` of a `Tuna` checked the first part only). `RawEdible` (the lang item) holds
   for a food exactly when its `minDoneness` is `raw`, and for a mixture when it holds for every leaf; the rules
   (`before RawEdible`) and requirements (`Food<RawEdible>`) read it so. `Hazard` is read by the core only for that
   default and for the dirt rules (`dirt rawMeat : Hazard`, `rule afterHazard`, the dirt a raw food leaves, the traits a
@@ -279,6 +288,9 @@ windows of waiting):
 - **Decision:** `SAF006` (warning) is given for a leaf served whose `minDoneness` lies strictly between `raw` and
   `done` (`surface` or `par`) and whose `doneness` is at least that and below `done`; a leaf whose `minDoneness` is
   `raw` or `done` never gets it. `SAF005` is retired (D6). With D9 it is given for the egg, beef and potato.
+  `SAF006` keeps its severity as the errors of `SAF` do: `allow`, `warn` and the options neither hide nor lower it,
+  and one that tries gives `SAF002` (`fixedSeverity`), at the annotation, or at the start of the file for a flag or
+  the options, which also holds for a flag that tries to lower an error of `SAF` (decided on the audit of P6-4).
   (2026-12-12, R7.3 P34-4.)
 
 ### D11. Capacity: the volume of a food, and where it is compared [decided]
@@ -290,7 +302,9 @@ windows of waiting):
   is the definite overflow (the code at its warning), not above it the overflow is possible (the code as an info, a
   warning with `--strict`). The volume of a food that absorbed another (D13) is the sum of the two volumes, not its
   mass divided by the subject's density. A vessel's `capacity` is compared in the check layer (`plate_capacity`), per
-  serving (the servings of `-s` divide the food first), as at the range start, and `SCH001` becomes a code of the check layer
+  serving (the servings of `-s` divide the food first), as at the range start; a `shared` plate is compared whole, a
+  `perPerson` plate of a menu is divided by its `people` (or `-s`), and with `on A or B` each vessel the plate is given
+  is compared (decided on the audit of P6-4); and `SCH001` becomes a code of the check layer
   (`OZNI_DIAG_CODE_LAYER(SCH001, CHECK)`, D23). A pot, a container, a frying pan and a rice cooker are compared in the
   schedule layer, where the unit of a step is chosen: the check computes the volume (or mass) of each step's food,
   records it on the step's request, and gives `ASM011` there when a leaf has none and the kitchen has a unit of the
@@ -299,7 +313,10 @@ windows of waiting):
   follows the servings. `volume(x)` in a `uses` requirement is the same lower bound: a requirement the known sum cannot
   decide is `KIT002` as a possible violation (an info, a warning with `--strict`) beside `ASM011`. The food compared is every food argument of the step (the subject, a medium, an absorbed food), but for
   a `RiceCooking` unit, whose capacity names the rice it cooks, the subject only. A `capacity` of a mass
-  (`FryingPanSpec`) is compared with the mass. A unit with no written `capacity` is not compared. The std's actions
+  (`FryingPanSpec`) is compared with the mass, and a leaf whose mass is unknown gives `ASM011` there. A unit with no
+  written `capacity` is not compared. A quantity in the arguments of a diagnostic whose decimal does not end is
+  written to one decimal for the reader (`3600/7..800 ml` is `514.3..800 ml`); the IR keeps the exact fraction (decided
+  on the audit of P6-4). The std's actions
   declare no capacity in `uses` (a `uses` requirement unmet is `KIT002`, an error, and an overflow stays a warning).
   (2026-12-12, R7.3 P34-2: vessels in the check, pots and rice cookers in the schedule, `ASM` info for a leaf without
   a density; the code, the preference, the rice cooker and the frying pan decided by recommendation in the campaign,
@@ -347,7 +364,10 @@ windows of waiting):
   written number in `ml` for an amount in `g` (the usual ratio by mass for white rice), 1.2 times in the same unit for
   a volume (the usual ratio by volume), `400 ml` otherwise. A food parameter
   beyond the subject that names neither field is consumed by the step as at the range start (`season`'s `with:`), and
-  plan 4 decides it with concentration (D16). (2026-12-12, §4.3-3 of the review and R9: the water is an ingredient and
+  plan 4 decides it with concentration (D16). An absorbed food, and a consumed one (a food parameter as `separates`
+  and `absorbs` name them, not an optional one), give the output their `minDoneness` and their soil, so
+  `stuff(tofu, chicken)` must be cooked as the chicken must. Each field may name several parameters, and each name is
+  checked (`TYP028` for each) (decided on the audit of P6-4). (2026-12-12, §4.3-3 of the review and R9: the water is an ingredient and
   its mass is added, without predicting how much is taken up; the field decided by recommendation in the campaign,
   2026-12-13: at the range start `cookRice([rice, water])` passes and keeps the water as a leaf of a mixture (probe 03b),
   which is not what cooking rice does.)
@@ -363,14 +383,17 @@ windows of waiting):
   `Water`, whose only axis is `temp`) is `TYP013` at its name: its soil could never be washed off. (2026-12-12, §4.1 and §4.4 of the review; P34-11 decided by
   recommendation in the campaign, 2026-12-13: washing and peeling remove soil, heating does not, the check is
   `SAF001`'s; plan 2's `surface` and `skin` give the places, and `wash`'s effect is a set axis, so `lacks soil` sits
-  beside `has wet`; the error without `surface` decided on the audit, 2026-12-13.)
+  beside `has wet`; the error without `surface` decided on the audit, 2026-12-13.) A conversion of several foods gives
+  its output their soil, as it gives their `minDoneness` (D8): a paste ground from an unwashed carrot is `SAF007`
+  naming the carrot (decided on the audit of P6-4).
 
 ### D15. Whole sizes [decided]
 
 - **Decision:** an ingredient may write `size: RANGE` (a `Length`) in `props`
   (`OZNI_FIELD("ingredient.props", "size", QUANTITY, "Length", "")`), the longest dimension of the whole food (a
-  carrot's length, not its width, so that a 40 mm roll cut of a 30 mm wide carrot is not reported). A `cut` of a
-  leaf with `form: whole` whose size the caller wrote is compared with it in the three values of plan 2's D6: a
+  carrot's length, not its width, so that a 40 mm roll cut of a 30 mm wide carrot is not reported). A step that gives
+  a written size to a leaf whose `form` is not `pieces` (a whole food, or one already blended; `cut` or a user's action
+  whose effect is `pieces(style, size)`) is compared with it in the three values of plan 2's D6: a
   written size whose lower end exceeds the upper end of the whole size gives `TYP040` (warning); one that exceeds it
   in part gives `TYP040` as a possible violation (info, a warning with `--strict`); the default size of `cut` and a
   food without `size` are not compared. The std writes `size` with `@source(provisional)` and a line of
@@ -972,6 +995,54 @@ windows of waiting):
 | goldens that serve beef seared or rare, or a parboiled potato (counted at P2-3: none but the new `safety/beef-potato`) | `SAF006` where beef had `SAF001`, or where a potato had nothing | 2 | S110 |
 | goldens with a value discarded and then put in a bound list (counted at P2-7) | `LIN001` | 2 | S109 |
 
+### 4.13 Found by the audit of P6-4
+
+- **S118** Each leaf of a mixture is checked whatever the order of the leaves: two parts of one ingredient with
+  different `minDoneness` (`mix([akami, kama])` and `mix([kama, akami])` of a `Tuna`), and two conversions to one
+  type from a safe and a `Hazard` food, give `SAF001` for the leaf below in both orders.
+- **S119** The result of a recipe that is a tuple is checked element by element for `SAF001` and `SAF007`; a part
+  with `discard: true` is not.
+- **S120** A food made by `make` and then changed by a step of the menu is checked at its plate (`SAF007` for a
+  washed radish made dirty in the menu); one plated as made is not checked again.
+- **S121** A food absorbed by a step (`absorbs:`) or consumed by it (a food parameter named by neither field) gives
+  the output its `minDoneness` and its soil: tofu that took in raw chicken is `SAF001` until it is fried, and one that
+  took in an unwashed carrot is `SAF007` after frying.
+- **S122** A conversion of several foods gives its output their soil: a paste ground from an unwashed carrot is
+  `SAF007` naming `Carrot`, one ground from a washed carrot is not, and washing the paste does not remove it.
+- **S123** `absorbs:` and `separates:` read every name written: two absorbed foods both add their amounts, and each
+  name that is not a food parameter other than the subject is `TYP028`.
+- **S124** A quantity written in a kitchen entry's field (`capacity`, `count`, `burners`, `maxTemp`, `soakTime`,
+  `washTime`) with an unknown unit is `NAM011`.
+- **S125** The rest of a food divided with `/` that nothing ends is `LIN006` at the food; one whose shares add up to
+  the whole is not.
+- **S126** A `shared` plate compares the whole food with the vessel's `capacity`; a `perPerson` plate of a menu
+  divides it by the menu's `people` (and by `-s` when given).
+- **S127** A plate `on A or B` compares each vessel it is given: a `SoupBowl` given in place of a `Bowl` is compared
+  with its own `capacity`.
+- **S128** A step whose unit has a `capacity` of a mass gives `ASM011` for a leaf whose mass is unknown.
+- **S129** An ingredient without the axis `doneness` that `contains:` an ingredient that must be cooked, and writes
+  no `minDoneness: raw`, is `TYP013` at its name.
+- **S130** `minDoneness` written twice in one `props`, of an ingredient or of a part, is `NAM014` at the second.
+- **S131** `--allow`, `@allow` and the options' `allow` of a `SAF` warning (`lightlyCooked`, `SAF`) leave it a warning
+  and give `SAF002`; a flag that tries to lower a `SAF` error gives `SAF002` too.
+- **S132** A quantity in the arguments of a diagnostic whose decimal does not end is written to one decimal
+  (`514.3..800 ml`).
+- **S133** A share of a mixture (`split` or `/`) plated on a vessel is compared by its own volume.
+- **S134** A share of a food (`/` or `split`) given to an absorbing step adds the share's amount.
+- **S135** A food whose `form` is not `pieces`, such as a blended one, given a written size larger than its whole size
+  is `TYP040`, as a whole one is; a user's action whose effect is `pieces(style, size)` is compared as `cut` is.
+- **S136** `ASM011` names each leaf of unknown volume or mass once per comparison: at a plate once for each vessel
+  compared, at a step once, for the first entry of the kitchen with a written `capacity` that can take the step (the
+  behaviour at the end of Phase 6, kept).
+- **S137** `spec/coverage/std-relations.yaml` names the soil that `peel` and `wash` remove, the water `cookRice`
+  absorbs and the media `boil`, `parboil`, `boilFromCold` and `deepFry` separate (`G-STD-LISTS`).
+- **S138** The table of `minDoneness` in `stdlib/README.md` equals the values of `stdlib/prelude.ozen`, both ways
+  (`G-STD-MIN-DONENESS-TABLE`).
+- **S139** The text of `SAF006` fits a potato and beef as it fits an egg, and `ASM011` names a `Container` in Japanese
+  and English (`renderers/test/ls-diag-kinds.test.mjs`).
+- **S140** Minced beef seared to `surface` gives `SAF006` only, as a seared block does (a fact for §8; golden
+  `safety/minced-beef`).
+
 ---
 
 ## 5. Goals
@@ -1088,6 +1159,7 @@ food is cut from the first one's result), so the schedule cannot avoid the dirt 
 | golden `wash/soil-no-surface` | S111 | P4-5 |
 | golden `actiondef/separates-not-duplicate` | S117 | P3-1 |
 | golden `diag/fix-suggestion` (a water not boiled, with `--fixes`) | S59 | P4-1 |
+| goldens `safety/min-doneness-part-mixture`, `safety/tuple-result`, `safety/made-then-changed`, `actiondef/absorbs-safety`, `safety/soil-conversion`, `actiondef/absorbs-field` and `actiondef/separates-field` (two names), `kitchen/capacity-unknown-unit`, `linear/unended-divided`, `linear/unused-divided` (changed), `vessels/shared-capacity`, `vessels/menu-capacity`, `vessels/alternative-capacity`, `kitchen/pan-capacity` (a mass unknown), `safety/derived-hazard` (`Tartare`), `safety/min-doneness-field` (twice), `safety/lightly-cooked` (`--allow`), `vessels/mixture-overflow` (changed), `vessels/split-mixture`, `actiondef/absorbs-portion`, `state/whole-size-not-pieces`, `safety/minced-beef`, `parts/aibiki-contains` (`check`); `G-STD-LISTS`; `scripts/test-rules-docs.sh` cases `min-table-*`; `renderers/test/ls-diag-kinds.test.mjs` | S118–S140 | P6-4 |
 
 The goldens that are green when added, because they pin a behaviour the plan keeps (S27's `hazard-dirt-only`, S35's
 `unended-ends`, S48's `pot-no-capacity`, S57's `consumed-param`, S64's `simmer-keeps-liquid`), are lines of
@@ -1194,7 +1266,7 @@ The goldens that are green when added, because they pin a behaviour the plan kee
 | S95 | not applied | golden `removed/retired-select` (the 9 old names by flag and annotation); `tests/cli/lr-retired-select.sh` | keep accepting a retired name | P2-1 |
 | S96 | data | `G-CORE-DIAG-REGISTRY`; `test-rules-core.sh` `retired-def-missing`, `retired-def-extra` | leave `LIN005` out of `diag_retired.def` | P1-6 |
 | S97 | not applied | golden `safety/hazard-no-doneness` (with and without `minDoneness: raw`); `composite/convert-traits` | default a `Hazard` food without `doneness` to `raw` | P2-2 |
-| S98 | path | golden `safety/derived-hazard` (`Mayo` with `contains: { Egg }`, a paste of raw chicken); `composite/convert-traits` | give a derived `Hazard` food the default `done` | P2-2 |
+| S98 | path | golden `safety/derived-hazard` (`Mayo` with `contains: { Egg }`, a paste of raw chicken); `composite/convert-traits`; `parts/aibiki-contains` (`check`) | give a derived `Hazard` food the default `done` | P2-2 |
 | S99 | bounds, path | golden `vessels/volume-bounds` (known sum above the capacity; known sum below it with a leaf unknown, with and without `--strict`) | report the possible overflow as a warning | P2-9 |
 | S100 | normal | golden `actiondef/absorbs-volume` (rice and water in a bowl with a capacity) | divide the summed mass by the rice's density | P3-2 |
 | S101 | path | golden `safety/soil-served` (a washed and an unwashed carrot in one mixture) | merge leaves of one ingredient and doneness, as `SAF001` does | P3-4 |
@@ -1214,6 +1286,29 @@ The goldens that are green when added, because they pin a behaviour the plan kee
 | S115 | not applied | golden `actions/capacity-mixture` (a leaf without a density, a known sum below the capacity, with and without `--strict`) | report `KIT002` as an error | P2-9 |
 | S116 | bounds | golden `state/whole-size-std` (a 40 mm roll cut of a carrot) | compare with the width | P4-7 |
 | S117 | not applied | golden `actiondef/separates-not-duplicate` | leave `separates` out of `same_action` | P3-1 |
+| S118 | order, path | golden `safety/min-doneness-part-mixture` (two orders of two parts; two orders of two conversions) | merge the leaves by type and doneness only | P6-4 |
+| S119 | path | golden `safety/tuple-result` (a fillet's parts, a split carrot washed and not) | check a list result only | P6-4 |
+| S120 | path, not applied | golden `safety/made-then-changed` (a made radish soiled in the menu; one plated as made) | skip every food that has a `made_node` | P6-4 |
+| S121 | side effects | golden `actiondef/absorbs-safety` (absorbed and consumed chicken and carrot; fried afterwards) | leave the output's `minDoneness` to the subject | P6-4 |
+| S122 | side effects, not applied | golden `safety/soil-conversion` (an unwashed, a washed carrot; the paste washed) | carry only `minDoneness` into a conversion | P6-4 |
+| S123 | normal, not applied | goldens `actiondef/absorbs-field` (`absorbs: water, stock`, `absorbs: water, x`), `actiondef/separates-field` (`separates: water, oil`, `separates: water, time`) | read the first name only | P6-4 |
+| S124 | not applied | golden `kitchen/capacity-unknown-unit` (each field of an entry) | accept a quantity that does not parse | P6-4 |
+| S125 | normal, bounds | goldens `linear/unended-divided` (a half used, both halves used), `linear/unused-divided` | skip every divided food | P6-4 |
+| S126 | bounds, path | goldens `vessels/shared-capacity` (`-s 1` and the default), `vessels/menu-capacity` (`people: 4`, `-s 2`) | divide a shared plate by the servings | P6-4 |
+| S127 | path | golden `vessels/alternative-capacity` (a substituted `SoupBowl`; the `Bowl` alone) | compare the first vessel only | P6-4 |
+| S128 | not applied | golden `kitchen/pan-capacity` (a food counted in `pcs` without a weight) | compare a mass capacity only when the mass is known | P6-4 |
+| S129 | not applied | golden `safety/derived-hazard` (`Tartare` without, `Mayo` with `minDoneness: raw`) | read `Hazard` in the supertraits only | P6-4 |
+| S130 | not applied | golden `safety/min-doneness-field` (an ingredient's and a part's `props`) | read the first and drop the second | P6-4 |
+| S131 | not applied | golden `safety/lightly-cooked` (`--allow lightlyCooked`, `--allow SAF`); `egg/allow-par`; `safety/cli-allow-saf` | let `allow` hide a `SAF` warning | P6-4 |
+| S132 | data | goldens `vessels/mixture-overflow`, `actions/capacity-mixture`, `vessels/split-mixture` | print the fraction | P6-4 |
+| S133 | path | golden `vessels/split-mixture` (`split` and `/` of a soup with tofu) | compare the whole mixture | P6-4 |
+| S134 | normal | golden `actiondef/absorbs-portion` (`water / 2` and a split water) | add the whole food's amount | P6-4 |
+| S135 | path | golden `state/whole-size-not-pieces` (a user's `chop`, a blended onion, a sliced one) | compare `form: whole` only | P6-4 |
+| S136 | path | goldens `vessels/volume-unknown`, `vessels/alternative-capacity`, `kitchen/cooker-capacity` | report a leaf once per kitchen entry | P6-4 |
+| S137 | data | `G-STD-LISTS` (relations `actionSetEffect`, `actionMedium`) | drop `surface lacks soil` from `peel` | P6-4 |
+| S138 | data | `G-STD-MIN-DONENESS-TABLE`; `scripts/test-rules-docs.sh` cases `min-table-clean`, `min-table-differs`, `min-table-missing-row`, `min-table-unknown-ingredient`, `min-table-empty-input` | write `done` for `Beef` in the table | P6-4 |
+| S139 | data | `renderers/test/ls-diag-kinds.test.mjs` (`Potato`, `Container`) | keep the text about freshness | P6-4 |
+| S140 | normal | golden `safety/minced-beef` | give minced beef `SAF001` | P6-4 |
 
 ```bash
 diff <(sed -n '/^## 4\./,/^## 5\./p' plans/ozen-ledger-safety.md | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
@@ -1272,6 +1367,37 @@ The audit of the first draft (an independent subagent, 2026-12-13, probes in `au
 - `--fixes` suggests `boilWater` (L13): S59, P4-1 (at the range start a user's medium gets no fix, `p34now/d-medium-temp`;
   `cut` of an onion gets `peel(onion)`).
 - Boiled water that cools before `boil` (L14): out of scope, plan 5 (§1).
+
+The audit of P6-4 (an independent subagent, 2026-12-13) gave 23 findings; 22 are taken, 1 is answered:
+
+- The leaves of a mixture merged by type and doneness, so the order decided which part or conversion was checked:
+  D8, S118.
+- A tuple result not checked: S119.
+- A made food changed in the menu not checked at its plate: S120.
+- An absorbed or consumed food, and the soil of a conversion, lost for safety: D13, D14, S121, S122.
+- `absorbs:` and `separates:` read their first name only: D13, S123.
+- A kitchen entry's quantity with an unknown unit accepted in silence: S124.
+- The rest of a food divided with `/` left unended in silence: D7, S125.
+- A `shared` plate divided by the servings, and a menu's plate not divided by its `people`: D11, S126.
+- A plate `on A or B` compared with its first vessel only: D11, S127.
+- A frying pan's capacity compared in silence when a mass is unknown: D11, S128.
+- An ingredient that `contains:` one that must be cooked, without the axis `doneness`: D8, S129.
+- `minDoneness` written twice accepted: D8, S130 (`NAM014`, the code of a value given twice).
+- `allow` hid the warning `lightlyCooked`: D10, S131; minced beef seared to `surface` gives `SAF006` only, which §8
+  states as a fact and leaves to the owner (S140).
+- `parts/aibiki-contains` ran `debug steps` only: it runs `check` too (S98).
+- No golden for a share of a mixture on a vessel or for an absorbed share: S133, S134.
+- D15 said a `cut` of a whole food, where the check compares any food not in `pieces`: D15, S135.
+- A fraction in a diagnostic's arguments (`3600/7..800 ml`): D11, S132.
+- The text of `SAF006` spoke of freshness, which does not fit a potato, and `ASM011` gave `container` untranslated in
+  Japanese: S139.
+- `spec/coverage/std-relations.yaml` had no relation for the soil of `peel` and `wash` or for the media and the
+  absorbed water: S137.
+- No gate kept the table of D9 in `stdlib/README.md` equal to `stdlib/prelude.ozen`: S138, `G-STD-MIN-DONENESS-TABLE`.
+- `ASM011` per compared unit: answered by stating the behaviour kept (S136); a plate now compares each vessel it is
+  given, so a plate reports once per vessel, and a step once, as the schedule compares the unit it chooses.
+- §8's first and third items mixed what a command decides with what the owner judges: §8 states the facts with their
+  commands under each item.
 
 ---
 
@@ -1420,9 +1546,16 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 
 ## 8. Handed to the user
 
-- Whether the values of `minDoneness` of D9 state the food safety the owner wants the std to enforce, before 0.4.0 is read by others: beef at `surface` (the std does not tell minced beef, which must be cooked through, from a block, so minced beef served rare gets only `SAF006`), the egg at `par` (a raw egg is `SAF001`, a soft-boiled one `SAF006`), the potato at `par` (for edibility, not a pathogen; with beef at `surface`, a parboiled potato and a seared beef get the warning `SAF006`, the right note of a light cooking, not an error, so the recipe can be written), bean sprouts and rice at `done`; a `SAF` error cannot be lowered by `allow`, `warn` or the options (`core/src/levels.c`, `SAF002`), so a value set too high blocks a recipe the owner cannot silence — Reason a command cannot decide: whether a food may be served at a doneness is a judgement of food safety and of local practice (raw eggs in Japan), which the program takes from the std and cannot derive.
+- Whether the values of `minDoneness` of D9 are the food safety the owner wants the std to enforce, before 0.4.0 is read by others: beef at `surface`, the egg at `par`, the potato at `par` (for edibility, not a pathogen), bean sprouts and rice at `done` — Reason a command cannot decide: whether a food may be served at a doneness is a judgement of food safety and of local practice (raw eggs in Japan), which the program takes from the std and cannot derive. The facts under it are decided by the commands named:
+  - The std writes these values, and `stdlib/README.md` lists the same: `scripts/goals.sh G-STD-MIN-DONENESS-TABLE`.
+  - Raw beef and a raw potato are `SAF001`, seared beef and a parboiled potato `SAF006` (golden `safety/beef-potato`); a raw egg is `SAF001`, a soft one `SAF006` (golden `safety/lightly-cooked`).
+  - No `SAF` diagnostic is lowered or hidden by `allow`, `warn` or the options; one that tries gives `SAF002` (goldens `safety/allow-saf-stays-error`, `safety/cli-allow-saf`, `safety/lightly-cooked` with `--allow lightlyCooked` and `--allow SAF`), so a value set too high blocks a recipe that cannot be silenced.
+  - The std does not tell minced beef from a block: beef cut to `pieces(mince)` and seared to `surface` gives `SAF006` only, as a seared block does (golden `safety/minced-beef`).
+- Whether minced beef needs a rule of its own (a food of `minDoneness: surface` in `pieces(mince)` checked against `done`), and in which layer — Reason a command cannot decide: it is a judgement of food safety (the bacteria of a block's surface are spread through mince) and of the language's design, which no output can settle; the behaviour today is the fact above.
 - Whether the names decided by recommendation read well to a person writing a recipe: the codes `unended`, `lightlyCooked`, `soilServed`, `volumeUnknown`, `equipmentOverflow` and `cutLarger`, the fields `minDoneness`, `separates`, `absorbs` and `size`, the action `boilFromCold`, the parameters `water` of `boil` and `cookRice`, and the notation of the lid for plan 5 (D19) — Reason a command cannot decide: it is a judgement of wording; whether names collide is decided by the goldens and stated in D15.
-- Whether the whole sizes of the std's produce (D15) and the ratios of the codemod's `riceWater` (1.5 by mass, 1.2 by volume) are plausible values for the owner's kitchen — Reason a command cannot decide: they are provisional facts of produce and cooking, which a search log records but no check can confirm.
+- Whether the whole sizes of the std's produce (D15) and the ratios of the codemod's `riceWater` (1.5 by mass, 1.2 by volume) are plausible values for the owner's kitchen — Reason a command cannot decide: they are provisional facts of produce and cooking, which a search log records but no check can confirm. The facts under it are decided by the commands named:
+  - Every `size` of the std is written with `@source(provisional)` and a line of `spec/sources/search-log.yaml` (`scripts/goals.sh --local G-STD-SOURCES G-STD-PROVENANCE`).
+  - The codemod wrote 1.5 times the rice's mass in `ml` and 1.2 times a volume (`git show 1e7102f104f584b630ab20c993cf1de6498f06e4:scripts/test-migrate-ledger.sh`, case `absorb`), and the inputs keep what it wrote (`git grep -n 'riceWater: Water' -- '*.ozen'`).
 
 ---
 
@@ -2304,6 +2437,46 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/parts/fillet-yield.ozen | * | the codemod writes minDoneness: raw in the props where the input wrote the supertrait RawEdible, which is removed syntax (S83); positions move
 - Changed output: tests/golden/removed/raw-edible.ozen | * | new golden: RawEdible written as the supertrait of an ingredient or of a trait, or in a part's traits:, is SYN018 naming minDoneness: raw (S83, S112)
 - Changed output: tests/golden/safety/raw-edible-rule.ozen --kitchen home --options today | * | new golden: Food<RawEdible> and a rule's before RawEdible read RawEdible from minDoneness (S83)
+- Changed output: tests/golden/actiondef/absorbs-field.ozen | * | the input adds an action that absorbs two foods, whose amounts both join the rice, and one that names the subject second, which is TYP028, and a run of debug ir (S123); positions move
+- Changed output: tests/golden/actiondef/separates-field.ozen | * | the input adds an action that separates two foods and one that names a time second, which is TYP028 (S123); positions move
+- Changed output: tests/golden/actiondef/absorbs-safety.ozen | * | new golden: a food absorbed or consumed by a step gives the output its minDoneness and its soil (S121)
+- Changed output: tests/golden/actions/capacity-mixture.ozen --kitchen home | * | a quantity of a diagnostic's arguments whose decimal does not end is written to one decimal (S132)
+- Changed output: tests/golden/composite/convert-traits.ozen | * | its Mayo, without the axis doneness, contains Egg, which must be cooked, and writes no minDoneness: raw, so it is TYP013 at its name (S129)
+- Changed output: tests/golden/composite/part-exact.ozen | * | a recipe whose result is a tuple is checked element by element, so the raw rice that split leaves is SAF001 (S119)
+- Changed output: tests/golden/composite/part-forms.ozen | * | a recipe whose result is a tuple is checked element by element, so the raw rice that split leaves is SAF001 (S119)
+- Changed output: tests/golden/composite/part-forms.ozen | * | the rest of rice / 2 that nothing ends is LIN006 (S125)
+- Changed output: tests/golden/config/severity-saf-block.ozen --options lax | * | the options' allow of SAF gives SAF002 at the start of the file (S131)
+- Changed output: tests/golden/decl/axis-shape-user.ozen | * | the folder's Aibiki, without the axis doneness, contains Beef and Pork, which must be cooked, so it is TYP013 at its name (S129)
+- Changed output: tests/golden/decl/ingredient.ozen | * | its Aibiki, without the axis doneness, contains Beef and Pork, which must be cooked, so it is TYP013 at its name (S129)
+- Changed output: tests/golden/decl/menu.ozen | * | the folder's Aibiki, without the axis doneness, contains Beef and Pork, which must be cooked, so it is TYP013 at its name (S129)
+- Changed output: tests/golden/decl/recipe.ozen | * | the folder's Aibiki, without the axis doneness, contains Beef and Pork, which must be cooked, so it is TYP013 at its name (S129)
+- Changed output: tests/golden/egg/allow-par.ozen | * | @allow(lightlyCooked) leaves SAF006 a warning and gives SAF002 (S131)
+- Changed output: tests/golden/kitchen/capacity-unknown-unit.ozen --kitchen home | * | new golden: a quantity of a kitchen entry's field with an unknown unit is NAM011 (S124)
+- Changed output: tests/golden/kitchen/pan-capacity.ozen --kitchen home | * | the input adds a food counted in pcs without a weight, whose mass the frying pan cannot compare, which is ASM011 (S128); positions move
+- Changed output: tests/golden/linear/unended-divided.ozen | * | new golden: the rest of a food divided with / that nothing ends is LIN006 at the food (S125)
+- Changed output: tests/golden/linear/unused-divided.ozen | * | the third of the pork that nothing ends is LIN006 (S125)
+- Changed output: tests/golden/parts/aibiki-contains.ozen | * | the input runs check as well as debug steps (S98); positions move
+- Changed output: tests/golden/safety/cli-allow-saf.ozen --allow SAF --warn SAF | * | a flag that tries to lower a SAF error gives SAF002 at the start of the file (S131)
+- Changed output: tests/golden/safety/derived-hazard.ozen | * | its Mayo writes minDoneness: raw, and a Tartare without the axis doneness that contains Chicken is TYP013 at its name (S129); positions move
+- Changed output: tests/golden/safety/lightly-cooked.ozen | * | the input runs check with --allow lightlyCooked and --allow SAF as well (S131); positions move
+- Changed output: tests/golden/safety/lightly-cooked.ozen --allow SAF | * | new run: SAF006 stays a warning, and the flag gives SAF002 (S131)
+- Changed output: tests/golden/safety/lightly-cooked.ozen --allow lightlyCooked | * | new run: SAF006 stays a warning, and the flag gives SAF002 (S131)
+- Changed output: tests/golden/safety/made-then-changed.ozen | * | new golden: a made food changed by a step of the menu is checked at its plate (S120)
+- Changed output: tests/golden/safety/min-doneness-field.ozen | * | the input adds an Oyster that writes minDoneness twice in its props and in its part's, which is NAM014 (S130); positions move
+- Changed output: tests/golden/safety/min-doneness-part-mixture.ozen | * | new golden: each leaf of a mixture is checked whatever the order, parts and conversions included (S118)
+- Changed output: tests/golden/safety/soil-conversion.ozen | * | new golden: a conversion of several foods gives its output their soil (S122)
+- Changed output: tests/golden/safety/soil-served.ozen --allow soilServed | * | a flag that tries to lower a SAF error gives SAF002 at the start of the file (S131)
+- Changed output: tests/golden/safety/tuple-result.ozen | * | new golden: a recipe whose result is a tuple is checked element by element (S119)
+- Changed output: tests/golden/sched/store-discard-in-schedule.ozen --options today | * | a recipe whose result is a tuple is checked element by element, so the carrot left unwashed is SAF007 (S119)
+- Changed output: tests/golden/vessels/alternative-capacity.ozen --kitchen home | * | new golden: a plate on A or B compares each vessel it is given (S127)
+- Changed output: tests/golden/vessels/menu-capacity.ozen --kitchen home | * | new golden: a perPerson plate of a menu divides the food by its people (S126)
+- Changed output: tests/golden/vessels/menu-capacity.ozen --kitchen home -s 2 | * | new golden: a perPerson plate of a menu divides the food by its people, as -s gives them (S126)
+- Changed output: tests/golden/vessels/mixture-overflow.ozen --kitchen home | * | a quantity of a diagnostic's arguments whose decimal does not end is written to one decimal (S132)
+- Changed output: tests/golden/vessels/shared-capacity.ozen --kitchen home | * | new golden: a shared plate compares the whole food with the vessel (S126)
+- Changed output: tests/golden/vessels/split-mixture.ozen --kitchen home | * | new golden: a share of a mixture on a vessel is compared by its own volume, written to one decimal (S132, S133)
+- Changed output: tests/golden/actiondef/absorbs-portion.ozen | * | new golden: a share of water given to an absorbing step adds the share's amount (S134)
+- Changed output: tests/golden/state/whole-size-not-pieces.ozen | * | new golden: a food whose form is not pieces is compared with its whole size, by cut and by a user's action (S135)
+- Changed output: tests/golden/safety/minced-beef.ozen | * | new golden: minced beef seared to surface gives SAF006 only, as a seared block does (S140)
 
 ---
 
