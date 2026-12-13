@@ -35,6 +35,7 @@ make Ozen easier to write for people and agents).
 | `ozen-gate-feedback.md` | `G-GF-*` | `b32fe62d` | `a31822ab` | Commit-time checks, the details of a failing goal, the local push class, red `main`, the wait of the release |
 | `ozen-gate-simplify.md` | `G-GS-*` | `b04c1ce1` | `a2d46fd5` | A table of goals and one runner in place of the hand-written goals and their parser; smoke tests for the process scripts |
 | `ozen-judgment-consistency.md` | `G-JC-*` | `7ec73d2a` | `17a1a06d` | One verdict for every output, unknown times judged in three values, and nothing written dropped in silence (C2) |
+| `ozen-states-effects.md` | `G-SX-*` | `a51bfe06` | `991eba6f` | States and effects in one vocabulary: new axes, the kinds of effect, value arguments in three values, the std's actions; old forms are `SYN018` (plan 2) |
 
 The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
 2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
