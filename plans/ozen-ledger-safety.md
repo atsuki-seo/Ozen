@@ -1401,7 +1401,7 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-LS-SAME` `compare: 2064 contexts, 60756 runs, 0 differ, 0 allowed, 0 stale`; `G-LS-TIME` `time: ok`; push `48e9c80e`; ci.yml run 49091353436 and agents.yml run 49091353442 succeeded.
 - Changed output: tests/golden/removed/retired-select.ozen --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime | * | a name of a retired code in the options or an annotation is NAM017, and the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
 - Changed output: tests/golden/removed/retired-select.ozen | * | the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
-- Changed output: <global> | debug.fields | an ingredient's props and a part's props have the field minDoneness (S16, S112)
+- Changed output: <global> | debug.fields | an ingredient's props and a part's props have the field minDoneness (S16, S112); then an action has the field separates (S52)
 - Changed output: tests/golden/composite/convert-traits.ozen | * | the input gives Offal the axis doneness, since a Hazard ingredient without it is TYP013 (S97), so the raw offal is SAF001; the paste of buri and salt takes the highest minDoneness of its inputs, raw, and is no longer SAF001 (S98)
 - Changed output: tests/golden/safety/min-doneness-field.ozen | * | new golden: minDoneness takes a value of doneness, another word is TYP013 (S16); then SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
 - Changed output: tests/golden/safety/min-doneness-no-axis.ozen | * | new golden: a food without the axis doneness takes minDoneness: raw only, for the ingredient and its part (S17)
@@ -2023,6 +2023,9 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/kitchen/pot-choice.ozen --kitchen home --entry smallSoup | * | new golden: of a 0.3 L and a 3 L pot, 2 L of dashi goes to the one that holds it (S47)
 - Changed output: tests/golden/kitchen/pot-overflow.ozen --kitchen home | * | new golden: 2 L of dashi simmered in a 300 ml pot is SCH013 with the kind, the volume and the capacity (S46)
 - Changed output: tests/golden/kitchen/servings-capacity.ozen --kitchen home -s 4 | * | new golden: a pot holds the whole step, so 4 servings of 300 ml overflow a 1 L pot while the bowl, compared per serving, still holds one (S114)
+- Changed output: tests/golden/actiondef/separates-field.ozen | * | new golden: separates names a food parameter other than the subject; the subject, a time and a name that is no parameter are TYP028, and a number is TYP015 (S52)
+- Changed output: tests/golden/actiondef/separates-ends.ozen | * | new golden: the food given to a separated parameter ends at the step, so no LIN006 is given for it and a second use is LIN001, and its amount is not part of the output (S53)
+- Changed output: tests/golden/actiondef/separates-not-duplicate.ozen | * | new golden: two actions that differ only in separates are not TYP039, and two that write the same separates are (S117)
 
 ---
 

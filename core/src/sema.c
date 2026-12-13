@@ -8683,6 +8683,7 @@ void ozni_sema_check_definitions(sema *s, bool std) {
       ozni_node_kind k = nd(s, m->file, an)->kind;
       if (k == OZNI_N_Action) {
         ozni_sema_check_list_params(s, m->file, an);
+        ozni_sema_check_medium_fields(s, m->file, an);
         ozni_sema_check_effect_shown(s, m->file, an);
       }
       for (ozni_index c = k == OZNI_N_Action ? nd(s, m->file, an)->first : 0; c != 0; c = nd(s, m->file, c)->next) {

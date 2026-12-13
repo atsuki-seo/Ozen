@@ -717,7 +717,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: TYP
 - Severity: error
-- Message: <arg2> cannot be written in <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, and a list of foods is a parameter of an action with combine: true
+- Message: <arg2> cannot be written in <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates names a food parameter other than the first
 
 ## TYP029 `declarationKind`
 

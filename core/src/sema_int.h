@@ -615,6 +615,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed);
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode);
+void ozni_sema_check_medium_fields(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_effect_shown(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_duplicates(sema *s, bool std);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
