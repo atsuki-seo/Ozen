@@ -40,7 +40,7 @@ A trial transcribed 48 published recipes with the current release. All 48 checke
 | 7 | An ingredient that a step uses but the source list lacks must be declared like any other | 15 ingredients in the trial were added by the transcriber and look the same as listed ones |
 
 The same trial confirmed what already works and must keep working: an unused listed
-ingredient is `LIN005`, an undeclared one `NAM001`, double use `LIN001`, a dimension
+ingredient is `LIN006`, an undeclared one `NAM001`, double use `LIN001`, a dimension
 mismatch `TYP001`, an unknown unit `NAM011`, a step out of order `TYP006`, a non-positive
 amount `TYP021`; and a definition added by the writer (unit, ingredient, action, axis) gets
 the same checks with no extra rule.
