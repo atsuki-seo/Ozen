@@ -1,0 +1,5 @@
+result ok errors=0 warnings=0 infos=0
+exit 0
+warning SCH013 equipmentOverflow servings-capacity.ozen:16:13-16:34 args=["Pot", "1200 ml", "1000 ml"]: equipment overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

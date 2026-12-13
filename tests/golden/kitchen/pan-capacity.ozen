@@ -1,0 +1,21 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pan: FryingPan { capacity: 300 g }
+  }
+}
+recipe smallFry {
+  ingredients {
+    pork: 300 g
+  }
+  let fried = fry(pork, 5 min)
+}
+recipe bigFry {
+  ingredients {
+    pork: 600 g
+  }
+  let fried = fry(pork, 5 min)
+}

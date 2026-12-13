@@ -1,0 +1,9 @@
+warning SCH013 equipmentOverflow pot-overflow.ozen:15:13-15:34 args=["Pot", "2000 ml", "300 ml"]: equipment overflow
+result ok errors=0 warnings=1 infos=0
+exit 0
+schedule soup level=2 cooks=1
+  0..600 (600) %2 simmer unattended [stove#1, pot#1]
+  total 600
+warning SCH013 equipmentOverflow pot-overflow.ozen:15:13-15:34 args=["Pot", "2000 ml", "300 ml"]: equipment overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

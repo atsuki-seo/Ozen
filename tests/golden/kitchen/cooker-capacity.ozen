@@ -1,0 +1,25 @@
+// args: check --kitchen home
+action cookWith(x: Rice<hydration: soaked>, water: Water) -> x<doneness: done> {
+  uses RiceCooking
+  takes 45 min @unattended
+}
+kitchen home {
+  tools {
+    cooker: RiceCooker { capacity: 3 gou }
+    bowl: MixingBowl
+  }
+}
+recipe threeGou {
+  ingredients {
+    rice: 3 gou
+    water: 650 ml
+  }
+  let cooked = cookWith(soak(wash(rice)), water)
+}
+recipe fiveGou {
+  ingredients {
+    rice: 5 gou
+    water: 1100 ml
+  }
+  let cooked = cookWith(soak(wash(rice)), water)
+}

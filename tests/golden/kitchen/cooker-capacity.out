@@ -1,0 +1,3 @@
+warning SCH013 equipmentOverflow cooker-capacity.ozen:24:16-24:49 args=["RiceCooker", "900 ml", "540 ml"]: equipment overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

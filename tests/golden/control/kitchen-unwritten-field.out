@@ -7,7 +7,8 @@ info SCH002 kitchenDependent kitchen-unwritten-field.ozen:18:6-18:26 args=["kitc
 info SCH002 kitchenDependent kitchen-unwritten-field.ozen:19:6-19:26 args=["kitchen.pan.capacity"]: kitchen dependent
 error NAM012 arity kitchen-unwritten-field.ozen:21:23-21:44 args=["fry", "time"]: arity
 info SCH002 kitchenDependent kitchen-unwritten-field.ozen:24:10-24:27 args=["kitchen.pot.count"]: kitchen dependent
+warning SCH013 equipmentOverflow kitchen-unwritten-field.ozen:25:16-25:46 args=["FryingPan", "600 g", "250 g"]: equipment overflow
 error NAM021 valueField kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove", "speed"]: value field
 info SCH002 kitchenDependent kitchen-unwritten-field.ozen:25:26-25:45 args=["kitchen.stove.speed"]: kitchen dependent
-result error errors=5 warnings=0 infos=6
+result error errors=5 warnings=1 infos=6
 exit 1

@@ -428,6 +428,7 @@
 {"code":"TYP039","name":"duplicateAction"},
 {"code":"SAF006","name":"lightlyCooked"},
 {"code":"LIN006","name":"unended"},
-{"code":"ASM011","name":"volumeUnknown"}
+{"code":"ASM011","name":"volumeUnknown"},
+{"code":"SCH013","name":"equipmentOverflow"}
 ]}
 exit 0

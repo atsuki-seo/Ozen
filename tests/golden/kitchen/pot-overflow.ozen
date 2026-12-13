@@ -1,0 +1,16 @@
+// args: check --kitchen home
+// args: debug schedule --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot { capacity: 300 ml }
+  }
+}
+recipe soup {
+  ingredients {
+    dashi: 2 L
+  }
+  let hot = simmer(dashi, 10 min)
+}
