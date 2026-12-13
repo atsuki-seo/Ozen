@@ -1,0 +1,9 @@
+// args: debug ir
+// args: check
+recipe carrotSoup {
+  ingredients {
+    carrot: 1 pcs
+    water: Water 300 ml
+  }
+  let soup = simmer([cut(peel(carrot), dice, 10 mm), water], 15 min)
+}
