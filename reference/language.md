@@ -529,7 +529,7 @@ options today {
   servings: 4
   cooks: 2
   serveAt: 3600 s
-  deny: [unusedValue]
+  deny: [unended]
 }
 ```
 

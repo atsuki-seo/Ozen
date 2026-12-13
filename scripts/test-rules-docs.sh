@@ -42,7 +42,7 @@ case "$1 $2" in
     echo '{"definitions":[{"kind":"action","module":"std.a","local":false},{"kind":"action","module":"std.b","local":true},{"kind":"unit","module":"std.c","local":false}]}' ;;
   "debug fields") printf 'rec f1\nrec f2\n' ;;
   "check --format")
-    if [ -f unused ]; then echo '{"schemaVersion":1,"diagnostics":[{"name":"unusedValue"}]}'; else echo '{"schemaVersion":1,"diagnostics":[]}'; fi ;;
+    if [ -f unused ]; then echo '{"schemaVersion":1,"diagnostics":[{"name":"unended"}]}'; else echo '{"schemaVersion":1,"diagnostics":[]}'; fi ;;
   "check "*)
     if grep -q BAD "$2" 2>/dev/null; then echo "error SYN018 old"; fi
     if grep -q WORSE "$2" 2>/dev/null; then echo "error NAM022 x"; fi

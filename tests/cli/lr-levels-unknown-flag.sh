@@ -6,7 +6,7 @@ for flag in --allow --warn --deny; do
   out=$("$ozen" check "$flag" QQQ gohan.ozen 2>&1)
   want "$?" 1 "$flag QQQ: status"
   grep -q 'NAM017 unknownDiagnostic .*"QQQ"' <<< "$out" || fail "$flag QQQ is not reported: $out"
-  for known in LIN unusedValue strict; do
+  for known in LIN unended strict; do
     out=$("$ozen" check "$flag" "$known" gohan.ozen 2>&1)
     grep -q 'NAM017' <<< "$out" && fail "$flag $known is reported: $out"
   done

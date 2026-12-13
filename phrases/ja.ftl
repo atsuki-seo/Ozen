@@ -376,6 +376,7 @@ diag-effect-missing = 「{ $arg1 }」は効果を宣言していません。出�
 diag-duplicate-action = 「{ $arg1 }」は「{ $arg2 }」と同じことを宣言しています（引数、出力、uses、leaves、印、variant が同じです）。「{ $arg2 }」を呼ぶか、時間を引数にします
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
 diag-lightly-cooked = { $arg1 }は火が通りきっていません。出してよい火の通りには届いていますが、この加減で食べられる新鮮なものを使ってください
+diag-unended = { $arg1 }（{ $arg2 }）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください
 
 ## 文章の部品
 heading-ingredients = 材料

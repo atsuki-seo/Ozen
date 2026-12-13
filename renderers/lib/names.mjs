@@ -149,6 +149,7 @@ export const ARG_KINDS = {
   nonPositiveAmount: ['name'],
   lightlyCookedEgg: ['ingredient'],
   lightlyCooked: ['ingredient'],
+  unended: ['name', 'ingredient'],
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],

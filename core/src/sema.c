@@ -1616,6 +1616,28 @@ static void consume(sema *s, const value *v, ozni_index file, ozni_index argnode
   f->consumed = true;
 }
 
+static void report_ended_items(sema *s, ozni_index list_node, const value *v) {
+  if (list_node == 0 || nd(s, s->file, list_node)->kind != OZNI_N_List || v->kind != V_LIST || v->items == nullptr) {
+    return;
+  }
+  ozni_index item_node = nd(s, s->file, list_node)->first;
+  for (ozni_index k = 0; k < ozni_table_count(v->items); k++) {
+    while (item_node != 0 && nd(s, s->file, item_node)->kind == OZNI_N_Annotation) {
+      item_node = nd(s, s->file, item_node)->next;
+    }
+    if (item_node == 0) {
+      return;
+    }
+    const value *item = ozni_table_get(v->items, k);
+    if (item->kind == V_FOOD && item->f != nullptr && item->f->consumed && !item->f->divided) {
+      const ozni_node *at = nd(s, s->file, item_node);
+      ozni_str arg = src_text(s, s->file, at);
+      diag_node(s, OZNI_D_LIN_doubleUse, s->file, at, &arg, 1);
+    }
+    item_node = nd(s, s->file, item_node)->next;
+  }
+}
+
 static void track(sema *s, const value *v, ozni_span span, ozni_index name) {
   if (v->kind != V_FOOD || v->f == nullptr || s->values == nullptr || s->untracked > 0) {
     return;
@@ -5709,6 +5731,7 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
       if (n->first != 0 && !value_fits(s, n->first, &v, true)) {
         v = unknown();
       }
+      report_ended_items(s, n->first, &v);
       if (vessel_ann != 0 && s->vessel_note == 1 && !s->vessel_ok) {
         ozni_str arg = S(s, nd(s, s->file, vessel_ann)->text);
         diag_node(s, OZNI_D_TYP_annotationTarget, s->file, nd(s, s->file, vessel_ann), &arg, 1);

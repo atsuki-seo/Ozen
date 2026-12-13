@@ -9,6 +9,7 @@ recipe soup @vessel(SoupBowl) {
   let onionCut = cut(peel(onion), slice, 3 mm) @group(onionPrep)
   let carrotCut = cut(peel(carrot), rollCut, 20 mm)
   let mashed = mix(peel(banana))
+  discard(mashed)
   let soup = simmer([water, onionCut, carrotCut], 15 min)
 }
 menu lunch(people: 2) {

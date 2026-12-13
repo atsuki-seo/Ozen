@@ -365,6 +365,7 @@ diag-effect-missing = { $arg1 } declares no effect: its output changes no axis, 
 diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same parameters, output, uses, leaves, marks and variants; call { $arg2 }, or take the time as a parameter
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 diag-lightly-cooked = The { $arg1 } is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way
+diag-unended = { $arg1 } ({ $arg2 }) never ends: serve it, give it to a step, store it or discard it
 
 ## Text parts
 heading-ingredients = Ingredients

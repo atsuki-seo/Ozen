@@ -252,7 +252,7 @@ def unused(r, ozen=OZ):
     checked = sum('"schemaVersion"' in l for l in text.split("\n"))
     r.ge1("samples", len(samples))
     r.want("samples checked", checked == len(samples), checked)
-    r.none("unusedValue in samples", checked, ['"name":"unusedValue"'] * text.count('"name":"unusedValue"'))
+    r.none("unended in samples", checked, ['"name":"unended"'] * text.count('"name":"unended"'))
 
 
 COMMANDS = {

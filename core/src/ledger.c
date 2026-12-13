@@ -372,7 +372,7 @@ static void report_unused(sema *s) {
       ozni_str args[2] = {what, {tb.p != nullptr ? tb.p : "", (uint32_t)tb.len}};
       ozni_index saved_trail = s->trail;
       s->trail = t->trail;
-      ozni_sema_diag(s, OZNI_D_LIN_unusedValue, t->span.file, t->span.start, t->span.end, args, 2);
+      ozni_sema_diag(s, OZNI_D_LIN_unended, t->span.file, t->span.start, t->span.end, args, 2);
       s->trail = saved_trail;
     }
     ozni_buf_discard(&tb);
