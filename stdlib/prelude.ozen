@@ -741,13 +741,15 @@ action deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: T
   takes time
   leaves: oil on Pot
 }
-action boil(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
+  separates: water
 }
-action parboil(x: Food, time: Time in 0 s<..) -> x<doneness: par> {
+action parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
+  separates: water
 }
 action boilWater(x: Water) -> x<temp: boiling> {
   uses HeatSource<stovetop>, Pot

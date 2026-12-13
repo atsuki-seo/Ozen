@@ -48,16 +48,21 @@ Requires:
 ## `boil`
 
 ```
-boil(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
+boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
 ```
 
-Recipe text: "Boil <x> for <time>"
+Recipe text: "Boil <x> in <water> for <time>"
 
 Parameters:
 
 - `x`: `Food`
+- `water`: `Water<temp: boiling>`
 - `time`: `Time in 0 s<..`
 - `until`: `until doneness`
+
+Requires:
+
+- `water` is `temp: boiling`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`
@@ -363,16 +368,21 @@ Requires:
 ## `parboil`
 
 ```
-parboil(x: Food, time: Time in 0 s<.., until: until doneness) -> x<doneness: par>
+parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness) -> x<doneness: par>
 ```
 
-Recipe text: "Parboil <x> for <time>"
+Recipe text: "Parboil <x> in <water> for <time>"
 
 Parameters:
 
 - `x`: `Food`
+- `water`: `Water<temp: boiling>`
 - `time`: `Time in 0 s<..`
 - `until`: `until doneness`
+
+Requires:
+
+- `water` is `temp: boiling`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`

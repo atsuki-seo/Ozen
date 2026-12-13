@@ -2,7 +2,7 @@
 #include "check.h"
 #include "resolve.h"
 
-static const char menu_text[] = "recipe tea {\n  ingredients { water: 200 ml }\n  let boiled = boil(water, 3 min)\n}\n";
+static const char menu_text[] = "recipe tea {\n  ingredients { water: 200 ml }\n  let boiled = boilWater(water)\n}\n";
 
 static void possible_levels(bool strict, ozni_severity *warned, ozni_severity *infoed) {
   test_alloc alloc = {0};

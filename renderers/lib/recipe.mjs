@@ -179,6 +179,12 @@ function continuedText(ph, defs, nodes, head, numberOf, opts) {
         items.push(valueName(ph, nodes, i.node, opts));
       }
     }
+  } else if (input && !reaches(nodes, input.id, head.continues)) {
+    const medium = head.inputs.find((i) => reaches(nodes, i.node, head.continues));
+    if (medium) {
+      held = medium.node;
+      items.push(valueName(ph, nodes, input.id, opts));
+    }
   }
   const { values, mechanical } = stepValues(ph, defs, nodes, head, opts);
   const plain = { ...values, x: ph.format('continued-object') };

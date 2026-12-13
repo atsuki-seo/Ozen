@@ -76,7 +76,7 @@ recipe salad(servings: 2) {
 | --- | --- | --- |
 | `beat` | `x: Food<shell: open>` | x: shell: open |
 | `blend` | `x: Food<shell != intact>` | x: shell != intact |
-| `boil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
+| `boil` | `x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness` | water: temp: boiling |
 | `boilWater` | `x: Water` | any |
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
@@ -93,7 +93,7 @@ recipe salad(servings: 2) {
 | `layer` | `x: Food<shell != intact>` | x: shell != intact |
 | `loosen` | `x: Food<Noodle, form: clumped>` | x: Noodle, form: clumped |
 | `mix` | `x: Food<shell != intact>` | x: shell != intact |
-| `parboil` | `x: Food, time: Time in 0 s<.., until: until doneness` | any |
+| `parboil` | `x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness` | water: temp: boiling |
 | `peel` | `x: Food<Peelable, form: whole, skin: intact \| shell: intact, doneness >= done>` | x: Peelable, form: whole, skin: intact or shell: intact, doneness >= done |
 | `plate` | `x: Food` | any |
 | `rest` | `x: Food, time: Time in 0 s<..` | any |

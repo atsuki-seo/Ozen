@@ -923,7 +923,6 @@ static bool fix_candidate(sema *s, ozni_index file, ozni_index node, const food 
   }
   ozni_index food_type = required == 1 ? field_type_node(s, file, param) : 0;
   if (food_type == 0 || output == 0 || nd(s, file, food_type)->kind != OZNI_N_TypeRef ||
-      !str_is(S(s, nd(s, file, food_type)->text), LANG(Food)) ||
       ozni_sema_output_param(s, file, node, output) != param ||
       ozni_sema_matches(s, f, f, file, food_type, 0, 0) != MATCH_HOLDS) {
     return false;
