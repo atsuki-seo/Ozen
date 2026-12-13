@@ -1,0 +1,3 @@
+check
+check --format json
+check --format sarif

@@ -1,0 +1,4 @@
+local action dab(x: Food) -> x<surface has wet> {
+  uses hands
+  takes 1 min
+}

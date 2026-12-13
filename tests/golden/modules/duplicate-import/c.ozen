@@ -1,0 +1,5 @@
+import a.{dab}
+action rub(x: Food) -> x<surface has wet> {
+  uses hands
+  takes 2 min
+}

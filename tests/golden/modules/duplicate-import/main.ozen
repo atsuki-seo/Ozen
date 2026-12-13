@@ -1,0 +1,5 @@
+import c.{rub}
+recipe salad {
+  ingredients { lettuce: 100 g }
+  let wet = lettuce |> tear |> rub
+}

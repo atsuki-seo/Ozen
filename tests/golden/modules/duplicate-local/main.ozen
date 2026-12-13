@@ -1,0 +1,8 @@
+local action pat(x: Food) -> x<surface has wet> {
+  uses hands
+  takes 1 min
+}
+recipe salad {
+  ingredients { lettuce: 100 g }
+  let wet = lettuce |> tear |> pat
+}
