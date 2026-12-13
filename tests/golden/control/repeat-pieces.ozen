@@ -4,6 +4,7 @@ recipe gohan {
     rice: 300 g
     pork: 100 g
   }
+  discard(rice)
   let bad = fry(pork, 5 foo)
   repeat wash { let apple = 1 }
   repeat high == low { let apple = 1 }

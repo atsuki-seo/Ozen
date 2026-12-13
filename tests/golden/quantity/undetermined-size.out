@@ -1,6 +1,5 @@
-info SCH009 criticalPath undetermined-size.ozen:3:8-3:13 args=["300 s"]: critical path
-warning LIN005 unusedValue undetermined-size.ozen:8:7-8:13 args=["pieces", "Onion<form: pieces(roughChop, ?), skin: removed>"]: unused value
+info SCH009 criticalPath undetermined-size.ozen:3:8-3:13 args=["330 s"]: critical path
 error TYP034 undeterminedValue undetermined-size.ozen:8:48-8:54 args=["1/0 mm"]: undetermined value
-error TYP034 undeterminedValue undetermined-size.ozen:9:49-9:54 args=["1 neg"]: undetermined value
-result error errors=2 warnings=1 infos=1
+error TYP034 undeterminedValue undetermined-size.ozen:10:49-10:54 args=["1 neg"]: undetermined value
+result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,5 +1,5 @@
 error MAC005 internalLimit internal-combineItems-over.ozen:1:1-1:1 args=["combineItems", "64"]: internal limit
-info SCH009 criticalPath internal-combineItems-over.ozen:2:8-2:12 args=["0 s"]: critical path
+info SCH009 criticalPath internal-combineItems-over.ozen:2:8-2:12 args=["30 s"]: critical path
 error NAM001 undefined internal-combineItems-over.ozen:4:5-4:7 args=["W1"]: undefined
 error NAM001 undefined internal-combineItems-over.ozen:5:5-5:7 args=["W2"]: undefined
 error NAM001 undefined internal-combineItems-over.ozen:6:5-6:7 args=["W3"]: undefined
@@ -64,7 +64,6 @@ error NAM001 undefined internal-combineItems-over.ozen:64:5-64:8 args=["W61"]: u
 error NAM001 undefined internal-combineItems-over.ozen:65:5-65:8 args=["W62"]: undefined
 error NAM001 undefined internal-combineItems-over.ozen:66:5-66:8 args=["W63"]: undefined
 error NAM001 undefined internal-combineItems-over.ozen:67:5-67:8 args=["W64"]: undefined
-warning LIN005 unusedValue internal-combineItems-over.ozen:68:5-68:8 args=["w65", "W65"]: unused value
 error NAM001 undefined internal-combineItems-over.ozen:68:5-68:8 args=["W65"]: undefined
-result error errors=66 warnings=1 infos=1
+result error errors=66 warnings=0 infos=1
 exit 1

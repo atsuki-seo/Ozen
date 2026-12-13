@@ -16,6 +16,7 @@ recipe sideDishes {
     carrot: 1 pcs
   }
   let baked = bake(potato)
+  discard(baked)
   let zapped = zap(carrot)
 }
 options today {

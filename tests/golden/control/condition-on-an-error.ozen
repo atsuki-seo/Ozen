@@ -5,6 +5,7 @@ recipe gohan {
     pork: 100 g
   }
   let bad = fry(pork, 5 foo)
+  discard(bad)
   if wash { let apple = 1 }
   if Oven { let apple = 1 }
   if rice { let apple = 1 }

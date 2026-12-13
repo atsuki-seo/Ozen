@@ -792,13 +792,11 @@ strong {
 <pre><span class="kw">recipe</span> gohan {
   <span class="kw">ingredients</span> { rice: <span class="nu">300 g</span> }
   <span class="kw">let</span> washed = rice <span class="hl">|&gt;</span> wash
+  discard(washed)
   <span class="kw">let</span> washedAgain = rice <span class="hl">|&gt;</span> wash
 }</pre>
-<pre class="out"><span class="hl">warning LIN005</span> unusedValue
-  3:7-3:13 args=["washed",
-    "Rice&lt;surface has wet&gt;"]
-<span class="er">error LIN001</span> doubleUse
-  4:21-4:25 args=["rice"]</pre>
+<pre class="out"><span class="er">error LIN001</span> doubleUse
+  5:21-5:25 args=["rice"]</pre>
 					</div>
 				</div>
 			</div>

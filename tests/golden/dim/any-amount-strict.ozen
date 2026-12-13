@@ -3,4 +3,5 @@ recipe misoSoup {
   ingredients {
     salt: [any amount]
   }
+  discard(salt)
 }

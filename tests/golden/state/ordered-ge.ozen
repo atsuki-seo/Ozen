@@ -5,5 +5,6 @@ recipe vegetablePlate {
     carrot: 1 pcs
   }
   let servedRaw = plateHot(onion)
+  discard(servedRaw)
   let servedBoiled = plateHot(boil(carrot, 10 min))
 }

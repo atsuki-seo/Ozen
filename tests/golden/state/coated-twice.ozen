@@ -19,8 +19,11 @@ recipe twice {
   }
   let both = season(a, with: salt) |> season(with: pepper) |> salted |> peppered
   let again = season(b, with: salt2) |> season(with: salt3)
+  discard(again)
   let partly = season(c, with: salt4) |> season(with: pepper2) |> rinseSalt |> peppered
   let gone = season(d, with: salt5) |> season(with: pepper3) |> rinseAll
+  discard(gone)
   let first = both |> salted
+  discard(first)
   let left = partly |> salted
 }

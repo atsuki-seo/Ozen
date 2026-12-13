@@ -13,5 +13,6 @@ recipe dish(servings: 1) {
     odder: Odder 100 g
   }
   let done = odd |> boil(3 min)
+  discard(done)
   let also = odder |> boil(3 min)
 }

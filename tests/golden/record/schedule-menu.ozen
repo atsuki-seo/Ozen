@@ -9,5 +9,6 @@ recipe soup(servings: 1) {
 }
 menu dinner {
   let egg = make friedEgg
+  discard(egg)
   let bowl = make soup
 }

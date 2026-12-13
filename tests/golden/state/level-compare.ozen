@@ -18,7 +18,10 @@ recipe stock(servings: 1) {
     d: Stock 100 g
   }
   let warmOnly = a |> reheat |> serveHot
+  discard(warmOnly)
   let boiled = b |> bringToBoil |> serveHot
+  discard(boiled)
   let cooled = c |> bringToBoil |> cool |> serveCold
+  discard(cooled)
   let roomTemp = d |> serveCold
 }

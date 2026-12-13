@@ -15,9 +15,14 @@ recipe required {
     sixth: Carrot 1 pcs
   }
   let inPosition = first |> cut(dice, 30 mm) |> byPosition
+  discard(inPosition)
   let inName = second |> cut(dice, 30 mm) |> byName
+  discard(inName)
   let largePosition = third |> cut(dice, 50 mm) |> byPosition
+  discard(largePosition)
   let largeName = fourth |> cut(dice, 50 mm) |> byName
+  discard(largeName)
   let otherStyle = fifth |> cut(slice, 30 mm) |> byName
+  discard(otherStyle)
   let anyStyle = sixth |> cut(slice, 30 mm) |> sizeOnly
 }

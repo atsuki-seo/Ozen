@@ -9,8 +9,7 @@ error TYP006 stateRequired trait-as-type.ozen:38:32-38:34 args=["proteinOnly", "
 error TYP006 stateRequired trait-as-type.ozen:40:28-40:34 args=["proteinOnly", "x", "mixedX"]: state required
 error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Beef", "raw"]: undercooked
 error SAF001 undercooked trait-as-type.ozen:41:15-41:44 args=["Pork", "raw"]: undercooked
-info SCH009 criticalPath trait-as-type.ozen:43:6-43:11 args=["600 s"]: critical path
-warning LIN005 unusedValue trait-as-type.ozen:45:7-45:13 args=["second", "Mixture<contains Pork<doneness: done>, contains Onion<doneness: done>>"]: unused value
+info SCH009 criticalPath trait-as-type.ozen:43:6-43:11 args=["630 s"]: critical path
 error TYP006 stateRequired trait-as-type.ozen:45:32-45:37 args=["stew", "base", "first"]: state required
-result error errors=8 warnings=1 infos=5
+result error errors=8 warnings=0 infos=5
 exit 1

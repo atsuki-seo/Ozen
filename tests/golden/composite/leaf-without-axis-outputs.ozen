@@ -93,7 +93,9 @@ recipe sweetOut -> Food<doneness: done> {
 menu lunch {
   let first = make stock
   let s1 = make soup(base: first)
+  discard(s1)
   let second = make sweet
   let s2 = make soup(base: second)
+  discard(s2)
   let third = make sweetOut
 }

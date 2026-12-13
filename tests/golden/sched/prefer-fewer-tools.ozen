@@ -29,6 +29,7 @@ recipe teishoku {
   let tofu0 = trim(tofu)
   let tofu1 = fold(tofu0)
   let onion0 = trim(onion)
+  let all = [cabbage1, carrot1, tofu1, onion0]
 }
 kitchen home {
   places {

@@ -1,5 +1,4 @@
-info SCH009 criticalPath runtime-value-in-if.ozen:1:8-1:16 args=["0 s"]: critical path
-warning LIN005 unusedValue runtime-value-in-if.ozen:2:17-2:22 args=["onion", "Onion"]: unused value
-error TYP015 type runtime-value-in-if.ozen:4:6-4:25 args=["Bool", "Range"]: type
-result error errors=1 warnings=1 infos=1
+info SCH009 criticalPath runtime-value-in-if.ozen:1:8-1:16 args=["30 s"]: critical path
+error TYP015 type runtime-value-in-if.ozen:5:6-5:25 args=["Bool", "Range"]: type
+result error errors=1 warnings=0 infos=1
 exit 1

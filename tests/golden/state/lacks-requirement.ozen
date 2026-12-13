@@ -15,7 +15,10 @@ recipe salad(servings: 1) {
     d: Water 100 g
   }
   let unwashed = a |> dust
+  discard(unwashed)
   let wet = b |> wash |> dust
+  discard(wet)
   let dried = c |> wash |> dry |> dust
+  discard(dried)
   let water = d |> dust
 }

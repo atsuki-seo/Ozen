@@ -2,10 +2,10 @@ ir stock
   %1 = in a : Stock 100 g
   %2 = op reheat %1 : Stock -> Stock<heat: warm> 100 g [60 s]
   %3 = op cool %2 : Stock<heat: warm> -> Stock<heat: chilled> 100 g [60 s]
-  %4 = in b : Stock 100 g
-  %5 = op bringToBoil %4 : Stock -> Stock<heat: boiling> 100 g [60 s]
-  %6 = op heatUp %5 : Stock<heat: boiling> -> Stock<heat: hot> 100 g [60 s]
-info SCH009 criticalPath level-effect-lower.ozen:12:8-12:13 args=["120 s"]: critical path
-warning LIN005 unusedValue level-effect-lower.ozen:17:7-17:14 args=["chilled", "Stock<heat: chilled>"]: unused value
-result ok errors=0 warnings=1 infos=1
+  %4 = op discard %3 : Stock<heat: chilled> [hands; 6..30 s]
+  %5 = in b : Stock 100 g
+  %6 = op bringToBoil %5 : Stock -> Stock<heat: boiling> 100 g [60 s]
+  %7 = op heatUp %6 : Stock<heat: boiling> -> Stock<heat: hot> 100 g [60 s]
+info SCH009 criticalPath level-effect-lower.ozen:12:8-12:13 args=["150 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

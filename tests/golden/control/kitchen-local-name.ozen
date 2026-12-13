@@ -4,6 +4,7 @@ recipe gohan {
     rice: 300 g
     pork: 100 g
   }
+  discard(pork)
   let kitchen = wash(rice)
   let first = kitchen.pan.capacity
   if kitchen.has(Oven) {

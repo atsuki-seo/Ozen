@@ -7,8 +7,7 @@ error NAM017 unknownDiagnostic retired-select.ozen:2:21-2:39 args=["spliceOutsid
 error NAM017 unknownDiagnostic retired-select.ozen:2:47-2:56 args=["macroBody"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-select.ozen:2:64-2:80 args=["undefinedInMacro"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-select.ozen:4:24-4:37 args=["spliceNotName"]: unknown diagnostic
-warning LIN005 unusedValue retired-select.ozen:5:5-5:9 args=["salt", "Salt"]: unused value
 error NAM017 unknownDiagnostic retired-select.ozen:5:21-5:35 args=["softBeforeHard"]: unknown diagnostic
-error SAF001 undercooked retired-select.ozen:7:16-7:26 args=["Rice", "raw"]: undercooked
-result error errors=10 warnings=1 infos=1
+error SAF001 undercooked retired-select.ozen:8:16-8:26 args=["Rice", "raw"]: undercooked
+result error errors=10 warnings=0 infos=1
 exit 1

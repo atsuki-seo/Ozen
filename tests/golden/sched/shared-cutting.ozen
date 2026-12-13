@@ -17,6 +17,7 @@ recipe friedRice {
 }
 menu dinner {
   let ramenBowl = make ramen
+  discard(ramenBowl)
   let friedRicePlate = make friedRice
 }
 options today {

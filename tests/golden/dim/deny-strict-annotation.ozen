@@ -1,6 +1,8 @@
 recipe misoSoup @deny(strict) {
   ingredients { salt: [any amount] }
+  discard(salt)
 }
 recipe greenSalad {
   ingredients { pepper: [any amount] }
+  discard(pepper)
 }

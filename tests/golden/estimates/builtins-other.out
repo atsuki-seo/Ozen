@@ -4,9 +4,9 @@ ir measured
   %3 = op combine %2.1, %2.2 : Rice, Rice -> Mixture<contains Rice> 300 g [0 s]
   %4 = in onion : Onion 2 pcs
   %5 = op peel %4 : Onion -> Onion<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
-  %6 = op steep %3 wait=180 s : Mixture<contains Rice> -> Mixture<contains Rice> 300 g [Container<capacity >= volume(x) * 1.2>; 360 s]
-  %7 = op boil %6 time=780 s : Mixture<contains Rice> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
+  %6 = op discard %5 : Onion<skin: removed> [hands; 6..30 s]
+  %7 = op steep %3 wait=180 s : Mixture<contains Rice> -> Mixture<contains Rice> 300 g [Container<capacity >= volume(x) * 1.2>; 360 s]
+  %8 = op boil %7 time=780 s : Mixture<contains Rice> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
 info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1140 s"]: critical path
-warning LIN005 unusedValue builtins-other.ozen:14:7-14:13 args=["peeled", "Onion<skin: removed>"]: unused value
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=0 infos=1
 exit 0

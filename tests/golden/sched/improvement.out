@@ -1,14 +1,14 @@
 schedule teishoku level=2 cooks=2
   0..240 (240) %2 trim by cook1 [board#1]
   240..540 (540) %3 stew unattended [stove#1, pot#1]
-  240..480 (480) %5 trim by cook1 [board#1]
-  480..840 (840) %6 fold by cook2
+  240..480 (480) %6 trim by cook1 [board#1]
+  480..840 (840) %7 fold by cook2
   480..600 (540) rinse board#1 after odor by cook1 [sink#1, board#1]
-  600..840 (840) %8 trim by cook1 [board#1]
-  840..1140 (1140) %9 sear by cook1 [stove#1, pan#1]
+  600..840 (840) %10 trim by cook1 [board#1]
+  840..870 (846) %8 discard by cook2
+  840..1140 (1140) %11 sear by cook1 [stove#1, pan#1]
+  870..900 (876) %4 discard by cook2
   total 1140
-warning LIN005 unusedValue improvement.ozen:25:7-25:15 args=["cabbage1", "Cabbage<doneness: done>"]: unused value
-warning LIN005 unusedValue improvement.ozen:27:7-27:13 args=["onion1", "Onion"]: unused value
-info SCH006 washInserted improvement.ozen:28:15-28:25 args=["board#1", "odor"]: wash inserted
-result ok errors=0 warnings=2 infos=1
+info SCH006 washInserted improvement.ozen:30:15-30:25 args=["board#1", "odor"]: wash inserted
+result ok errors=0 warnings=0 infos=1
 exit 0

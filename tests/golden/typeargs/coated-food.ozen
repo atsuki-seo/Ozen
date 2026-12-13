@@ -17,8 +17,12 @@ recipe seasoned {
   }
   let bySalt = season(a, with: salt) |> salted
   let byName = season(b, with: shio) |> salted
+  discard(byName)
   let byPepper = season(c, with: pepper) |> salted
+  discard(byPepper)
   let notSalt = season(d, with: kosho) |> unsalted |> peppered
+  discard(notSalt)
   let rinsed = season(e, with: pepper2) |> rinseSalt |> peppered |> unsalted
+  discard(rinsed)
   let last = bySalt |> unsalted
 }

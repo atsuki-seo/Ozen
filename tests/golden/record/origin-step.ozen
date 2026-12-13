@@ -12,5 +12,6 @@ recipe salad(servings: 1) {
     potato: 1 pcs
   }
   let mixed = mix([tear(lettuce), cut(tomato, slice, size: 5 mm)])
+  discard(mixed)
   let crisp = fryTwice(cut(peel(potato), slice, size: 5 mm), 2 min)
 }

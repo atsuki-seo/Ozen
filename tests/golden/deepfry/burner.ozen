@@ -14,6 +14,7 @@ recipe potatoAndSoup {
     oil: 500 ml
   }
   let boiled = water |> boilWater
+  discard(boiled)
   let fried = potato |> deepFry(oil, 5 min)
 }
 options today {

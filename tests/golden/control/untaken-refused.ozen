@@ -5,6 +5,8 @@ recipe main {
     pork: 600 g
     egg: 2 pcs
   }
+  discard(pork)
+  discard(egg)
   if false {
     let fig = fry(pork, extra: 1)
     let grape = wash(egg, egg)

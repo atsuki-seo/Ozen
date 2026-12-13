@@ -6,6 +6,8 @@ recipe stewTrial {
     c: Carrot 1 pcs
   }
   let sliceStew = simmer(cut(a, style: slice, size: 10 mm), until: doneness >= done)
+  discard(sliceStew)
   let diceStew = simmer(cut(b, style: dice, size: 10 mm), until: doneness >= done)
+  discard(diceStew)
   let chunkStew = simmer(cut(c, style: roughChop, size: 10 mm), until: doneness >= done)
 }

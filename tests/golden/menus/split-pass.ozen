@@ -13,6 +13,8 @@ menu lunch {
   let chashuBlock = make chashu
   let (ramenSlices, riceDice) = split(chashuBlock, 150 g)
   let ramenBowl = make ramen(topping: ramenSlices)
+  discard(ramenBowl)
   let friedRicePlate = make friedRice(topping: riceDice)
+  discard(friedRicePlate)
   let again = make ramen(topping: chashuBlock)
 }

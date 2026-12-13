@@ -29,6 +29,7 @@ recipe teishoku {
   let cabbage0 = stew(cabbage)
   let cabbage1 = fold(cabbage0)
   let onion0 = sear(onion)
+  let all = [carrot1, lettuce1, cabbage1, onion0]
 }
 kitchen home {
   places {

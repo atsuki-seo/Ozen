@@ -2,12 +2,12 @@ ir salad
   %1 = in carrot : Carrot 100 g
   %2 = op wash %1 : Carrot -> Carrot<surface has wet> 100 g [hands, Washing; 60..180 s]
   %3 = op dry %2 : Carrot<surface has wet> -> Carrot 100 g [hands; 60 s]
-  %4 = in rice : Rice 100 g
-  %5 = op wash %4 : Rice -> Rice<surface has wet> 100 g [hands, Washing; 60..180 s]
-  %6 = op soak %5 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 100 g [Container; 1800 s; unattended]
-  %7 = op dry %6 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<hydration: soaked(1800 s)> 100 g [hands; 60 s]
+  %4 = op discard %3 : Carrot [hands; 6..30 s]
+  %5 = in rice : Rice 100 g
+  %6 = op wash %5 : Rice -> Rice<surface has wet> 100 g [hands, Washing; 60..180 s]
+  %7 = op soak %6 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 100 g [Container; 1800 s; unattended]
+  %8 = op dry %7 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<hydration: soaked(1800 s)> 100 g [hands; 60 s]
 info SCH009 criticalPath lacks-effect.ozen:6:8-6:13 args=["2040 s"]: critical path
-warning LIN005 unusedValue lacks-effect.ozen:11:7-11:12 args=["dried", "Carrot"]: unused value
-error SAF001 undercooked lacks-effect.ozen:12:19-12:54 args=["Rice", "raw"]: undercooked
-result error errors=1 warnings=1 infos=1
+error SAF001 undercooked lacks-effect.ozen:13:19-13:54 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
 exit 1

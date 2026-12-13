@@ -16,6 +16,8 @@ recipe stock(servings: 1) {
     c: Stock 100 g
   }
   let warmed = a |> heatUp(until: heat >= hot)
+  discard(warmed)
   let cooked = b |> cookHot(until: heat >= hot)
+  discard(cooked)
   let simmered = c |> simmer(until: boiling)
 }

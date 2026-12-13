@@ -27,6 +27,7 @@ recipe prepBoard {
   let touched = touch(c1, markedPork)
   let markedSugar = mark(sugar, touched)
   let touchedAgain = touch(c2, markedSugar)
+  discard(touchedAgain)
   let filled = fill(water)
 }
 options today {

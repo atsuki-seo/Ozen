@@ -7,6 +7,10 @@ recipe vegetables {
     cabbage: 1 pcs
     tomato: 1 pcs
   }
+  discard(onion)
+  discard(potato)
+  discard(cabbage)
+  discard(tomato)
   repeat 0 {
     let none = wash(onion)
   }

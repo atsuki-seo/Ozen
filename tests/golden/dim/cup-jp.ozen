@@ -2,4 +2,5 @@
 import std.units.jp.{cup}
 recipe hotMilk {
   ingredients { milk: 1 cup }
+  discard(milk)
 }

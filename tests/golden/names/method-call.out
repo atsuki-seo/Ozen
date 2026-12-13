@@ -1,5 +1,4 @@
-info SCH009 criticalPath method-call.ozen:1:8-1:19 args=["0 s"]: critical path
-warning LIN005 unusedValue method-call.ozen:2:17-2:21 args=["negi", "Onion"]: unused value
-error NAM019 methodCall method-call.ozen:3:16-3:24 args=["negi", "cut"]: method call
-result error errors=1 warnings=1 infos=1
+info SCH009 criticalPath method-call.ozen:1:8-1:19 args=["30 s"]: critical path
+error NAM019 methodCall method-call.ozen:4:16-4:24 args=["negi", "cut"]: method call
+result error errors=1 warnings=0 infos=1
 exit 1

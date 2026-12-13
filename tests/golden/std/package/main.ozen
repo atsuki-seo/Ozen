@@ -1,4 +1,5 @@
 import std.units.jp.{cup}
 recipe tea {
   ingredients { milk: 1 cup }
+  discard(milk)
 }

@@ -11,5 +11,6 @@ recipe hiyayakko {
     pressedTofu: Kinugoshi 1 pcs
   }
   let bad = slab(softTofu)
+  discard(bad)
   let good = slab(press(pressedTofu))
 }

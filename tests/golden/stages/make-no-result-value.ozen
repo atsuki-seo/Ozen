@@ -4,6 +4,7 @@ recipe main {
     rice: 300 g
     egg: 2 pcs
   }
+  discard(rice)
   let result = discard(egg)
   let second = wash(rice / result)
   let third = wash(result)

@@ -14,13 +14,17 @@ recipe dinner(servings: 2) {
     oil: Oil [unstated] per serving
     water: 1 L
   }
+  discard(oil)
   let cracked = fry(crack(egg), 2 * [unstated], heat: medium)
+  discard(cracked)
   let boiled = simmer([water, [unstated]], 1 min, heat: low)
   let bare = [unstated]
   let fried = fry([unstated], 1 min, heat: medium)
   let sideDish = make side(size: [unstated])
+  discard(sideDish)
   repeat [unstated] { let warmed = warmFor(oil, 1 min) }
   let sliced = cut(peel(onion), slice, size: 1 mm..[unstated])
+  discard(sliced)
   serve meal {
     plate perPerson { [unstated] }
   }

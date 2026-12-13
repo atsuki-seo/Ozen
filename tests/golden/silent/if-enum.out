@@ -1,7 +1,5 @@
-info SCH009 criticalPath if-enum.ozen:2:8-2:17 args=["0 s"]: critical path
-warning LIN005 unusedValue if-enum.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
-warning LIN005 unusedValue if-enum.ozen:5:5-5:9 args=["pork", "Pork"]: unused value
-error TYP015 type if-enum.ozen:7:6-7:10 args=["Bool", "Value"]: type
-error TYP015 type if-enum.ozen:10:6-10:17 args=["Bool", "Value"]: type
-result error errors=2 warnings=2 infos=1
+info SCH009 criticalPath if-enum.ozen:2:8-2:17 args=["30 s"]: critical path
+error TYP015 type if-enum.ozen:9:6-9:10 args=["Bool", "Value"]: type
+error TYP015 type if-enum.ozen:12:6-12:17 args=["Bool", "Value"]: type
+result error errors=2 warnings=0 infos=1
 exit 1

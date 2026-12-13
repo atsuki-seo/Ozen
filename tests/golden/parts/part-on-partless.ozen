@@ -1,3 +1,4 @@
 recipe onionSoup {
   ingredients { onion: Onion<belly> 1 pcs }
+  discard(onion)
 }

@@ -10,7 +10,7 @@ recipe soup(servings: 2) @source(homeNotes, heading: 1) @lines(heading: 1, ingre
     dashi: 100 ml @source(ingredient: 4)
   }
   if servings > 1 {
-    rest(water, 1 min)
+    discard(rest(water, 1 min))
   }
   repeat 1 {
     if servings > 1 {
@@ -19,7 +19,7 @@ recipe soup(servings: 2) @source(homeNotes, heading: 1) @lines(heading: 1, ingre
   }
   if servings > 1 {
     if servings < 3 {
-      rest(dashi, 1 min)
+      discard(rest(dashi, 1 min))
     }
   }
   repeat 2 {

@@ -1,15 +1,9 @@
-info SCH009 criticalPath compare-time.ozen:4:8-4:18 args=["3600 s"]: critical path
-warning LIN005 unusedValue compare-time.ozen:13:7-13:15 args=["tooShort", "Rice<surface has wet, hydration: soaked(3 s)>"]: unused value
+info SCH009 criticalPath compare-time.ozen:4:8-4:18 args=["3630 s"]: critical path
 error TYP006 stateRequired compare-time.ozen:13:18-13:36 args=["steamed", "x", "brief |> soak(3 s)"]: state required
-warning LIN005 unusedValue compare-time.ozen:14:7-14:15 args=["halfHour", "Rice<surface has wet, hydration: soaked(1800 s)>"]: unused value
-warning LIN005 unusedValue compare-time.ozen:15:7-15:11 args=["hour", "Rice<surface has wet, hydration: soaked(3600 s)>"]: unused value
-warning LIN005 unusedValue compare-time.ozen:16:7-16:13 args=["around", "Rice<surface has wet, hydration: soaked(1200..2400 s)>"]: unused value
-info TYP006 stateRequired compare-time.ozen:16:16-16:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: state required
-warning LIN005 unusedValue compare-time.ozen:17:7-17:12 args=["rinse", "Rice<surface has wet, hydration: soaked(30 s)>"]: unused value
-error SAF001 undercooked compare-time.ozen:18:17-18:53 args=["Rice", "raw"]: undercooked
-error TYP006 stateRequired compare-time.ozen:18:17-18:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: state required
-info SCH009 criticalPath compare-time.ozen:20:8-20:14 args=["180 s"]: critical path
-warning LIN005 unusedValue compare-time.ozen:25:7-25:12 args=["small", "Carrot<form: pieces(mince, 2 mm)>"]: unused value
-error TYP006 stateRequired compare-time.ozen:26:15-26:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: state required
-result error errors=4 warnings=6 infos=3
+info TYP006 stateRequired compare-time.ozen:19:16-19:41 args=["steamed", "x", "vague |> soak(20..40 min)"]: state required
+error SAF001 undercooked compare-time.ozen:23:17-23:53 args=["Rice", "raw"]: undercooked
+error TYP006 stateRequired compare-time.ozen:23:17-23:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: state required
+info SCH009 criticalPath compare-time.ozen:25:8-25:14 args=["210 s"]: critical path
+error TYP006 stateRequired compare-time.ozen:32:15-32:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: state required
+result error errors=4 warnings=0 infos=3
 exit 1

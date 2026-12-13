@@ -12,6 +12,7 @@ recipe measured {
   let (most, rest) = split(rice, 100 g)
   let pot = combine([most, rest])
   let peeled = onion |> peel
+  discard(peeled)
   let soaked = steep(pot, ceil(2.5) * 1 min)
   let cooked = boil(soaked, floor(12.5) * 1 min + len([peeled]) * 1 min)
 }

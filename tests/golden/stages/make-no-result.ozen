@@ -8,6 +8,7 @@ recipe plain {
   ingredients {
     egg: 2 pcs
   }
+  discard(egg)
   if false {
     let washed = wash(egg)
   }
@@ -23,12 +24,14 @@ recipe bean {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   let second = wash(rice / nope)
 }
 recipe corn {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   let result = make plain
   let second = wash(result)
 }
@@ -36,6 +39,7 @@ recipe date {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   let result = wash
   let second = wash(rice / result)
 }
@@ -43,6 +47,7 @@ recipe eggplant {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   let result = [unstated]
   let second = wash(rice / result)
 }

@@ -5,6 +5,7 @@ recipe teishoku {
     onion: 1 pcs
   }
   let soaked = soak(rice)
+  discard(soaked)
   let peeled = peel(onion)
 }
 options today {

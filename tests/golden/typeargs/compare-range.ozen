@@ -12,9 +12,13 @@ recipe soaked {
     e: Rice 100 g
   }
   let lower = a |> soak(20 min) |> atLeast |> atMost
+  discard(lower)
   let upper = b |> soak(45 min) |> atLeast |> atMost
+  discard(upper)
   let edge = c |> soak(30 min) |> over
+  discard(edge)
   let past = d |> soak(31 min) |> over
+  discard(past)
   let below = e |> soak(30 min) |> under
 }
 recipe torn {

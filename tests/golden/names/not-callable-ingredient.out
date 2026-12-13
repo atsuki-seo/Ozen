@@ -1,5 +1,4 @@
-info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["0 s"]: critical path
-warning LIN005 unusedValue not-callable-ingredient.ozen:2:17-2:22 args=["onion", "Onion"]: unused value
-error NAM020 notCallable not-callable-ingredient.ozen:3:16-3:21 args=["Onion", "ingredient"]: not callable
-result error errors=1 warnings=1 infos=1
+info SCH009 criticalPath not-callable-ingredient.ozen:1:8-1:13 args=["30 s"]: critical path
+error NAM020 notCallable not-callable-ingredient.ozen:4:16-4:21 args=["Onion", "ingredient"]: not callable
+result error errors=1 warnings=0 infos=1
 exit 1

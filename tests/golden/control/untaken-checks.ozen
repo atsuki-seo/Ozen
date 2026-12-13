@@ -29,7 +29,9 @@ recipe gohan(servings: Count = 2) {
     let melon = fry(pork)
   } else {
     let washed = wash(rice)
+    discard(washed)
     let fried = fry(pork, 5 min)
+    discard(fried)
     let cut2 = wash(onion)
   }
 }

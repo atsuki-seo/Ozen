@@ -1,3 +1,4 @@
 recipe misoSoup {
   ingredients { water: 200 cc }
+  discard(water)
 }

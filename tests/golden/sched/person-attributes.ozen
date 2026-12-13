@@ -6,6 +6,7 @@ recipe teishoku {
   }
   let peeled = peel(onion)
   let sliced = cut(peeled, style: slice)
+  discard(sliced)
   let washed = wash(rice)
 }
 options today {

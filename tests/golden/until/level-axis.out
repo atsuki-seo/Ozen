@@ -1,7 +1,5 @@
-warning LIN005 unusedValue level-axis.ozen:18:7-18:13 args=["warmed", "Stock<heat: hot>"]: unused value
 error NAM013 unknownArgument level-axis.ozen:18:28-18:46 args=["heatUp", "until"]: unknown argument
-warning LIN005 unusedValue level-axis.ozen:19:7-19:13 args=["cooked", "Stock<heat: hot, doneness: done>"]: unused value
-error TYP023 untilTarget level-axis.ozen:19:36-19:47 args=["cookHot", "heat >= hot"]: until target
-warning SCH012 durationUnknown level-axis.ozen:20:18-20:45 args=["simmer"]: duration unknown
-result error errors=2 warnings=3 infos=0
+error TYP023 untilTarget level-axis.ozen:20:36-20:47 args=["cookHot", "heat >= hot"]: until target
+warning SCH012 durationUnknown level-axis.ozen:22:18-22:45 args=["simmer"]: duration unknown
+result error errors=2 warnings=1 infos=0
 exit 1

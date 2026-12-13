@@ -1,14 +1,15 @@
 recipe gohan
   rice : Rice 300 g
   pork : Pork 100 g
-  %1 = wash(rice) : Rice<surface has wet> 300 g
+  %1 = discard(pork)
+  %2 = wash(rice) : Rice<surface has wet> 300 g
 info ASM002 noPlating kitchen-local-name.ozen:2:8-2:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment kitchen-local-name.ozen:2:8-2:13: unlimited equipment
 info SCH009 criticalPath kitchen-local-name.ozen:2:8-2:13 args=["180 s"]: critical path
-warning LIN005 unusedValue kitchen-local-name.ozen:5:5-5:9 args=["pork", "Pork"]: unused value
-info ASM007 provisionalValue kitchen-local-name.ozen:7:17-7:27 args=["wash"]: provisional value
-error SAF001 undercooked kitchen-local-name.ozen:7:17-7:27 args=["Rice", "raw"]: undercooked
-error NAM021 valueField kitchen-local-name.ozen:8:15-8:26 args=["kitchen", "pan"]: value field
-error NAM019 methodCall kitchen-local-name.ozen:9:6-9:17 args=["kitchen", "has"]: method call
-result error errors=3 warnings=1 infos=4
+info ASM007 provisionalValue kitchen-local-name.ozen:7:3-7:16 args=["discard"]: provisional value
+info ASM007 provisionalValue kitchen-local-name.ozen:8:17-8:27 args=["wash"]: provisional value
+error SAF001 undercooked kitchen-local-name.ozen:8:17-8:27 args=["Rice", "raw"]: undercooked
+error NAM021 valueField kitchen-local-name.ozen:9:15-9:26 args=["kitchen", "pan"]: value field
+error NAM019 methodCall kitchen-local-name.ozen:10:6-10:17 args=["kitchen", "has"]: method call
+result error errors=3 warnings=0 infos=5
 exit 1

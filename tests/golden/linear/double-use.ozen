@@ -1,5 +1,6 @@
 recipe gohan {
   ingredients { rice: 300 g }
   let washed = rice |> wash
+  discard(washed)
   let washedAgain = rice |> wash
 }

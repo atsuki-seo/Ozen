@@ -2,4 +2,5 @@
 import std.units.us.{cup}
 recipe hotMilk {
   ingredients { milk: 1 cup }
+  discard(milk)
 }

@@ -1,10 +1,10 @@
-warning LIN005 unusedValue skip-make-after.ozen:20:5-20:8 args=["egg", "Egg"]: unused value
-info ASM002 noPlating skip-make-after.ozen:26:8-26:12 args=["main"]: no plating
-info ASM004 unlimitedEquipment skip-make-after.ozen:26:8-26:12: unlimited equipment
-info SCH009 criticalPath skip-make-after.ozen:26:8-26:12 args=["180 s"]: critical path
-info ASM009 notEvaluated skip-make-after.ozen:30:3-30:37 args=["kitchen.stove.burners"]: not evaluated
-info SCH002 kitchenDependent skip-make-after.ozen:30:16-30:37 args=["kitchen.stove.burners"]: kitchen dependent
-info ASM007 provisionalValue skip-make-after.ozen:32:16-32:35 args=["wash"]: provisional value
-error TYP015 type skip-make-after.ozen:32:28-32:34 args=["Quantity", "Nothing"]: type
-result error errors=1 warnings=1 infos=6
+info ASM007 provisionalValue skip-make-after.ozen:22:3-22:15 args=["discard"]: provisional value
+info ASM002 noPlating skip-make-after.ozen:27:8-27:12 args=["main"]: no plating
+info ASM004 unlimitedEquipment skip-make-after.ozen:27:8-27:12: unlimited equipment
+info SCH009 criticalPath skip-make-after.ozen:27:8-27:12 args=["180 s"]: critical path
+info ASM009 notEvaluated skip-make-after.ozen:31:3-31:37 args=["kitchen.stove.burners"]: not evaluated
+info SCH002 kitchenDependent skip-make-after.ozen:31:16-31:37 args=["kitchen.stove.burners"]: kitchen dependent
+info ASM007 provisionalValue skip-make-after.ozen:33:16-33:35 args=["wash"]: provisional value
+error TYP015 type skip-make-after.ozen:33:28-33:34 args=["Quantity", "Nothing"]: type
+result error errors=1 warnings=0 infos=7
 exit 1

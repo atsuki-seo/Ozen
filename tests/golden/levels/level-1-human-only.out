@@ -1,8 +1,8 @@
 schedule bibimbapPrep level=1 cooks=2
   0..180 (60) %2 wash by cook1
-  0..180 (60) %4 wash by cook2
-  total 180
-warning LIN005 unusedValue level-1-human-only.ozen:7:7-7:17 args=["washedRice", "Rice<surface has wet>"]: unused value
-error SAF001 undercooked level-1-human-only.ozen:8:23-8:34 args=["BeanSprouts", "raw"]: undercooked
-result error errors=1 warnings=1 infos=0
+  0..180 (60) %5 wash by cook2
+  180..210 (186) %3 discard by cook1
+  total 210
+error SAF001 undercooked level-1-human-only.ozen:9:23-9:34 args=["BeanSprouts", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
 exit 1

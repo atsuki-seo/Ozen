@@ -5,6 +5,7 @@ recipe vegetablePrep {
     carrot: 1 pcs
   }
   let peeledCarrot = peel(carrot)
+  discard(peeledCarrot)
   let peeledOnion = peel(onion)
 }
 options today {

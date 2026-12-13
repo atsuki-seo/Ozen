@@ -29,6 +29,7 @@ recipe teishoku {
   let tofu0 = sear(tofu)
   let carrot0 = trim(carrot)
   let carrot1 = stew(carrot0)
+  let all = [lettuce1, cabbage1, tofu0, carrot1]
 }
 kitchen home {
   places {

@@ -15,5 +15,6 @@ recipe stock(servings: 1) {
     b: Stock 100 g
   }
   let chilled = a |> reheat |> cool
+  discard(chilled)
   let lowered = b |> bringToBoil |> heatUp
 }

@@ -13,6 +13,7 @@ recipe porkAndOnion {
     onion: 1 pcs
   }
   let fried = pork |> fry(5 min)
+  discard(fried)
   let peeled = onion |> peel
 }
 options today {

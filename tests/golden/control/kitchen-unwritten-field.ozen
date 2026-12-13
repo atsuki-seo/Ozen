@@ -16,7 +16,9 @@ recipe porkGinger {
   if kitchen.wok.capacity > 3 g { let apple = wash(rice) }
   if kitchen.pan.capcity > 3 g { let apple = wash(rice) }
   if kitchen.pot.capacity > 3 g { let apple = wash(rice) }
-  if kitchen.pan.capacity > 3 g { let bean = wash(rice) } else { let corn = fry(kitchen.wok.size) }
+  if kitchen.pan.capacity > 3 g { let bean = wash(rice)
+    discard(bean)
+  } else { let corn = fry(kitchen.wok.size) }
   let number = kitchen.pan
   let melon = kitchen.pan.capacity.size
   repeat kitchen.pot.count { let third = 1 }

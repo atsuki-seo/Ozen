@@ -1,15 +1,15 @@
 schedule prepBoard level=2 cooks=1
   0..60 (60) %2 mark by cook1 [board#1]
-  0..300 (300) %10 fill unattended [sink#1]
+  0..300 (300) %11 fill unattended [sink#1]
   300..420 (360) wash board#1 after rawMeat by cook1 [sink#1, board#1]
   420..480 (480) %4 touch by cook1 [board#1]
   480..540 (540) %6 mark by cook1 [board#1]
   540..2340 (1140) soak board#1 after starch unattended [board#1]
   2340..2460 (2400) wash board#1 after starch by cook1 [sink#1, board#1]
   2460..2520 (2520) %8 touch by cook1 [board#1]
-  total 2520
+  2520..2550 (2526) %9 discard by cook1
+  total 2550
 info SCH006 washInserted uses-sink-hands.ozen:27:17-27:38 args=["board#1", "rawMeat"]: wash inserted
-warning LIN005 unusedValue uses-sink-hands.ozen:29:7-29:19 args=["touchedAgain", "Cabbage"]: unused value
 info SCH006 washInserted uses-sink-hands.ozen:29:22-29:44 args=["board#1", "starch"]: wash inserted
-result ok errors=0 warnings=1 infos=2
+result ok errors=0 warnings=0 infos=2
 exit 0

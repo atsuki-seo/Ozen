@@ -18,6 +18,8 @@ recipe meeting {
     carrot: 1 pcs
   }
   let fried = deepFry(chicken, oil, 3 min, temp: 180 degC)
+  discard(fried)
   let heated = heatTo(onion, 80 degC) |> skinIt(2)
+  discard(heated)
   let seared = carrot |> searOutside
 }

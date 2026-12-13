@@ -4,4 +4,7 @@ recipe nikujaga {
     onion: 1 pcs
     myRoot: 1 pcs
   }
+  discard(potato)
+  discard(onion)
+  discard(myRoot)
 }

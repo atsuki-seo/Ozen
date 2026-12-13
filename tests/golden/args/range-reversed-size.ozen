@@ -5,6 +5,7 @@ recipe salad {
     carrot: 1 pcs
   }
   let diced = cut(cucumber, dice, size: 5 mm..3 mm)
+  discard(diced)
   let carrotDice = cut(carrot |> peel, dice, size: 3 mm..5 mm)
   let mixed = mix(diced + carrotDice)
 }

@@ -1,4 +1,5 @@
 recipe salad {
   ingredients { onion: 1 pcs }
+  discard(onion)
   let sliced = Onion(onion)
 }

@@ -1,6 +1,6 @@
 recipe hotMilk
   milk : Milk 200 ml
-info SCH009 criticalPath cup-jp.ozen:3:8-3:15 args=["0 s"]: critical path
-warning LIN005 unusedValue cup-jp.ozen:4:17-4:21 args=["milk", "Milk"]: unused value
-result ok errors=0 warnings=1 infos=1
+  %1 = discard(milk)
+info SCH009 criticalPath cup-jp.ozen:3:8-3:15 args=["30 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

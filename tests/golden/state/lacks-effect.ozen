@@ -9,5 +9,6 @@ recipe salad(servings: 1) {
     rice: 100 g
   }
   let dried = carrot |> wash |> dry
+  discard(dried)
   let soakedDry = rice |> wash |> soak(30 min) |> dry
 }

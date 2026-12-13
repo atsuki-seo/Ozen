@@ -26,10 +26,12 @@ recipe dressing {
 recipe topping {
   ingredients { cream: 200 ml }
   let foamed = cream / 2 |> foam |> warmUp
+  discard(foamed)
   let whipped = cream / 2 |> whip
 }
 recipe soup {
   ingredients { miso: 30 g }
   let melted = miso / 2 |> melt
+  discard(melted)
   let dissolved = miso / 2 |> dissolve
 }

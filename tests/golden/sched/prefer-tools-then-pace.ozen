@@ -24,10 +24,13 @@ recipe teishoku {
   }
   let pork0 = trim(pork)
   let pork1 = sear(pork0)
+  discard(pork1)
   let carrot0 = trim(carrot)
   let carrot1 = stew(carrot0)
+  discard(carrot1)
   let tofu0 = stew(tofu)
   let tofu1 = fold(tofu0)
+  discard(tofu1)
   let lettuce0 = trim(lettuce)
   let lettuce1 = fold(lettuce0)
 }

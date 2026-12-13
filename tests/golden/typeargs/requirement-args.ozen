@@ -10,8 +10,12 @@ recipe garnishes {
     quick: Rice 100 g
   }
   let shreds = fine |> cut(julienne, 2 mm) |> garnish
+  discard(shreds)
   let cubes = coarse |> cut(dice, 30 mm) |> garnish
+  discard(cubes)
   let sticks = thick |> cut(julienne, 5 mm) |> garnish |> anyJulienne
+  discard(sticks)
   let soaked = rice |> soak(30 min) |> soakedHalfHour
+  discard(soaked)
   let rinsed = quick |> soak(3 s) |> soakedHalfHour
 }

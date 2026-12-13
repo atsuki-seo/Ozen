@@ -11,10 +11,15 @@ recipe soakedRice {
     steeped: Rice 100 g
   }
   let tooShort = brief |> soak(3 s) |> steamed
+  discard(tooShort)
   let halfHour = enough |> soak(30 min) |> steamed
+  discard(halfHour)
   let hour = long |> soak(1 h) |> steamed
+  discard(hour)
   let around = vague |> soak(20..40 min) |> steamed
+  discard(around)
   let rinse = rinsed |> soak(30 s) |> quickRinse
+  discard(rinse)
   let tooLong = steeped |> soak(1 min) |> quickRinse
 }
 recipe minced {
@@ -23,5 +28,6 @@ recipe minced {
     coarse: Carrot 1 pcs
   }
   let small = fine |> cut(mince, 2 mm) |> fineMince
+  discard(small)
   let large = coarse |> cut(mince, 8 mm) |> fineMince
 }

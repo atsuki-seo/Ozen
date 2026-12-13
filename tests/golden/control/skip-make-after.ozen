@@ -19,6 +19,7 @@ recipe plain {
   ingredients {
     egg: 2 pcs
   }
+  discard(egg)
   if false {
     let washed = wash(egg)
   }

@@ -1,3 +1,4 @@
 recipe gohan {
   ingredients { rice: 3 parsecs }
+  discard(rice)
 }

@@ -1,5 +1,4 @@
 info SCH009 criticalPath make-no-result-value.ozen:2:8-2:12 args=["180 s"]: critical path
-warning LIN005 unusedValue make-no-result-value.ozen:4:5-4:9 args=["rice", "Rice"]: unused value
-error TYP015 type make-no-result-value.ozen:7:16-7:28 args=["Value", "Nothing"]: type
-result error errors=1 warnings=1 infos=1
+error TYP015 type make-no-result-value.ozen:8:16-8:28 args=["Value", "Nothing"]: type
+result error errors=1 warnings=0 infos=1
 exit 1

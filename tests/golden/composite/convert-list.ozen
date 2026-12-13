@@ -17,6 +17,8 @@ recipe caseA {
     milk: 50 ml
     egg: 1 pcs
   }
+  discard(pork)
+  discard(milk)
   let paste = blendAll([pork, milk])
   let other = blendTwo(crack(egg), [])
   serve main {

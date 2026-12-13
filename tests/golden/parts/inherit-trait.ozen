@@ -7,5 +7,6 @@ recipe porkRoast {
     braiseCut: Pork<shoulderLoin> 200 g
   }
   let roasted = roastLoin(roastCut)
+  discard(roasted)
   let braised = braise(braiseCut)
 }

@@ -1,5 +1,4 @@
 error MAC005 internalLimit internal-allergens-twice.ozen:1:1-1:1 args=["allergens", "16"]: internal limit
-info SCH009 criticalPath internal-allergens-twice.ozen:10:8-10:12 args=["180 s"]: critical path
-warning LIN005 unusedValue internal-allergens-twice.ozen:15:7-15:11 args=["done", "Odd<doneness: done>"]: unused value
-result error errors=1 warnings=1 infos=1
+info SCH009 criticalPath internal-allergens-twice.ozen:10:8-10:12 args=["210 s"]: critical path
+result error errors=1 warnings=0 infos=1
 exit 1

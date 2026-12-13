@@ -17,5 +17,6 @@ recipe trimmed {
     leek: Onion 1 pcs
   }
   let many = onion |> trimMany
+  discard(many)
   let twice = leek |> trimTwice
 }

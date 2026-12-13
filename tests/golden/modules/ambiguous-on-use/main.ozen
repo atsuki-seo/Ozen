@@ -2,5 +2,6 @@ import a.{stir}
 import b.{stir}
 recipe gohan {
   ingredients { rice: 300 g }
+  discard(rice)
   let stirred = stir(rice)
 }

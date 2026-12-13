@@ -1,4 +1,5 @@
 // args: check --entry stew
 recipe stew {
   ingredients { salt: [any amount] }
+  discard(salt)
 }

@@ -43,6 +43,7 @@ recipe direct {
 menu lunch {
   let first = make mixed
   let second = make stew(base: first)
+  discard(second)
   let third = make meats
   let fourth = make stew(base: third)
 }

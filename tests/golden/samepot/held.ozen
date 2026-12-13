@@ -19,5 +19,6 @@ recipe porkSoup {
   }
   let stock = simmer([pork, water], 10 min)
   let stewed = carrot |> rest(10 min) |> simmer(5 min)
+  discard(stewed)
   let soup = simmer([stock, onion |> rest(15 min)], 5 min)
 }

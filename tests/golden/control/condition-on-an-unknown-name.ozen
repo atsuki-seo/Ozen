@@ -5,6 +5,8 @@ recipe gohan(servings: Count = 2) {
     pork: 100 g
     onion: 1 pcs
   }
+  discard(rice)
+  discard(onion)
   let number = ceil(1, 2)
   if number > 2 {
     let apple = 1

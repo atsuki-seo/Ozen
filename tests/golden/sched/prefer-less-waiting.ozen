@@ -29,6 +29,7 @@ recipe teishoku {
   let onion1 = fold(onion0)
   let cabbage0 = fold(cabbage)
   let cabbage1 = trim(cabbage0)
+  let all = [carrot1, pork0, onion1, cabbage1]
 }
 kitchen home {
   places {

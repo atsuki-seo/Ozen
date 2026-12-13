@@ -1,17 +1,21 @@
 ir storage
   %1 = in egg : Egg 1 pcs
   %2 = op keepCold %1 : Egg -> Egg 1 pcs [hands; 60 s]
-  %3 = in ice : Ice 100 g
-  %4 = op keepFrozen %3 : Ice -> Ice 100 g [hands; 60 s]
-  %5 = in onion : Onion 1 pcs
-  %6 = op keepRoom %5 : Onion -> Onion 1 pcs [hands; 60 s]
-  %7 = in noodles : SteamedNoodles 1 pcs
-  %8 = op keepClumped %7 : SteamedNoodles -> SteamedNoodles 1 pcs [hands; 60 s]
+  %3 = op discard %2 : Egg [hands; 6..30 s]
+  %4 = in ice : Ice 100 g
+  %5 = op keepFrozen %4 : Ice -> Ice 100 g [hands; 60 s]
+  %6 = op discard %5 : Ice [hands; 6..30 s]
+  %7 = in onion : Onion 1 pcs
+  %8 = op keepRoom %7 : Onion -> Onion 1 pcs [hands; 60 s]
+  %9 = op discard %8 : Onion [hands; 6..30 s]
+  %10 = in noodles : SteamedNoodles 1 pcs
+  %11 = op keepClumped %10 : SteamedNoodles -> SteamedNoodles 1 pcs [hands; 60 s]
 ir wrongTemp
   %1 = in egg : Egg 1 pcs
   %2 = op keepRoom %1 : Egg -> Egg 1 pcs [hands; 60 s]
-  %3 = in onion : Onion 1 pcs
-  %4 = op keepCold %3 : Onion -> Onion 1 pcs [hands; 60 s]
+  %3 = op discard %2 : Egg [hands; 6..30 s]
+  %4 = in onion : Onion 1 pcs
+  %5 = op keepCold %4 : Onion -> Onion 1 pcs [hands; 60 s]
 ir warmed
   %1 = in onion : Onion 1 pcs
   %2 = choose warm %1 : Onion -> Onion<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
@@ -22,16 +26,12 @@ ir warmedThenChilled
 ir unwritten
   %1 = in broth : Broth 100 ml
   %2 = op keepFrozen %1 : Broth -> Broth 100 ml [hands; 60 s]
-info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["60 s"]: critical path
-warning LIN005 unusedValue temp-initial.ozen:29:7-29:14 args=["coldEgg", "Egg"]: unused value
-warning LIN005 unusedValue temp-initial.ozen:30:7-30:16 args=["frozenIce", "Ice"]: unused value
-warning LIN005 unusedValue temp-initial.ozen:31:7-31:16 args=["roomOnion", "Onion"]: unused value
-info SCH009 criticalPath temp-initial.ozen:34:8-34:17 args=["60 s"]: critical path
-warning LIN005 unusedValue temp-initial.ozen:39:7-39:14 args=["roomEgg", "Egg"]: unused value
-error TYP006 stateRequired temp-initial.ozen:39:17-39:20 args=["keepRoom", "x", "egg"]: state required
-error TYP006 stateRequired temp-initial.ozen:40:19-40:24 args=["keepCold", "x", "onion"]: state required
-info SCH009 criticalPath temp-initial.ozen:42:8-42:14 args=["60 s"]: critical path
-info SCH009 criticalPath temp-initial.ozen:46:8-46:25 args=["360 s"]: critical path
-info SCH009 criticalPath temp-initial.ozen:53:8-53:17 args=["60 s"]: critical path
-result error errors=2 warnings=4 infos=5
+info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["90 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:37:8-37:17 args=["90 s"]: critical path
+error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", "egg"]: state required
+error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: state required
+info SCH009 criticalPath temp-initial.ozen:46:8-46:14 args=["60 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:50:8-50:25 args=["360 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: critical path
+result error errors=2 warnings=0 infos=5
 exit 1

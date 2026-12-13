@@ -13,5 +13,6 @@ recipe diced {
     b: Carrot 1 pcs
   }
   let coarse = a |> cut(dice, 50 mm) |> fine
+  discard(coarse)
   let small = b |> cut(dice, 5 mm) |> fine
 }

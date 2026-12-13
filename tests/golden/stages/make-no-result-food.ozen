@@ -9,6 +9,7 @@ recipe main {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   let result = make plain
   let third = wash(result)
 }

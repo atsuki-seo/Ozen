@@ -1,8 +1,9 @@
 schedule dinner level=1 cooks=1
-  0..120 (120) %2+%4 slice2 by cook1
-  total 120
+  0..120 (120) %2+%5 slice2 by cook1
+  120..150 (126) %3 discard by cook1
+  total 150
 info ASM002 noPlating shared-cutting.ozen:18:6-18:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment shared-cutting.ozen:18:6-18:12: unlimited equipment
-warning LIN005 unusedValue shared-cutting.ozen:19:7-19:16 args=["ramenBowl", "Cabbage"]: unused value
-result ok errors=0 warnings=1 infos=2
+info ASM007 provisionalValue shared-cutting.ozen:20:3-20:21 args=["discard"]: provisional value
+result ok errors=0 warnings=0 infos=3
 exit 0

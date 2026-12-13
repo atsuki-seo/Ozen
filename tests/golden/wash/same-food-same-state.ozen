@@ -22,6 +22,7 @@ recipe prepBoard {
   let firstPork = mark(p1)
   let secondPork = mark(p2, firstPork)
   let markedChicken = mark(ch, secondPork)
+  discard(markedChicken)
   c1
 }
 options today {

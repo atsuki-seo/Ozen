@@ -1,5 +1,6 @@
 recipe nikujaga {
   ingredients { onion: 1 pcs }
+  discard(onion)
   let simmerTime = 15..20 min
   if simmerTime > 18 min {
     let peeled = peel(onion)

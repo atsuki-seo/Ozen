@@ -27,6 +27,7 @@ recipe waits {
   }
   let marked = mark(pork)
   let touched = touch(c1, marked)
+  discard(touched)
   let finished = slow(c2, 2.5 min)
 }
 recipe washes {
@@ -37,6 +38,7 @@ recipe washes {
   }
   let marked = mark(pork)
   let touched = touch(c1, marked)
+  discard(touched)
   let finished = slow(c2, 5 min)
 }
 options today {

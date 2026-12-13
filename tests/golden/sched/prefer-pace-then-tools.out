@@ -1,17 +1,17 @@
 schedule teishoku level=2 cooks=1
-  0..120 (120) %5 trim by cook1 [board#1]
-  0..300 (300) %8 stew unattended [stove#1, pot#1]
+  0..120 (120) %6 trim by cook1 [board#1]
+  0..300 (300) %10 stew unattended [stove#1, pot#1]
   120..240 (240) %2 trim by cook1 [board#2]
-  120..420 (420) %6 stew unattended [stove#2, pot#2]
+  120..420 (420) %7 stew unattended [stove#2, pot#2]
   240..360 (300) wash board#1 after soil by cook1 [sink#1, board#1]
   360..660 (660) %3 sear by cook1 [stove#1, pan#1]
-  660..780 (780) %11 trim by cook1 [board#1]
-  780..900 (900) %12 fold by cook1
-  900..1020 (1020) %9 fold by cook1
-  total 1020
-warning LIN005 unusedValue prefer-pace-then-tools.ozen:26:7-26:12 args=["pork1", "Pork<doneness: done>"]: unused value
-warning LIN005 unusedValue prefer-pace-then-tools.ozen:28:7-28:14 args=["carrot1", "Carrot<doneness: done>"]: unused value
-warning LIN005 unusedValue prefer-pace-then-tools.ozen:30:7-30:12 args=["tofu1", "Tofu<doneness: done>"]: unused value
-info SCH006 washInserted prefer-pace-then-tools.ozen:31:18-31:31 args=["board#1", "soil"]: wash inserted
-result ok errors=0 warnings=3 infos=1
+  660..780 (780) %14 trim by cook1 [board#1]
+  780..900 (900) %11 fold by cook1
+  900..1020 (1020) %15 fold by cook1
+  1020..1050 (1026) %12 discard by cook1
+  1050..1080 (1056) %8 discard by cook1
+  1080..1110 (1086) %4 discard by cook1
+  total 1110
+info SCH006 washInserted prefer-pace-then-tools.ozen:34:18-34:31 args=["board#1", "soil"]: wash inserted
+result ok errors=0 warnings=0 infos=1
 exit 0

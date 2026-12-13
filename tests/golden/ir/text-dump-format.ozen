@@ -7,5 +7,6 @@ recipe tamanegiItame {
   let peeled = peel(onion)
   let diced = cut(peeled, style: dice)
   let soaked = soak(rice)
+  discard(soaked)
   let fried = fry(diced, 5 min)
 }

@@ -1,5 +1,4 @@
-info SCH009 criticalPath part-on-partless.ozen:1:8-1:17 args=["0 s"]: critical path
-warning LIN005 unusedValue part-on-partless.ozen:2:17-2:22 args=["onion", "Onion"]: unused value
+info SCH009 criticalPath part-on-partless.ozen:1:8-1:17 args=["30 s"]: critical path
 error TYP009 partless part-on-partless.ozen:2:30-2:35 args=["Onion", "belly"]: partless
-result error errors=1 warnings=1 infos=1
+result error errors=1 warnings=0 infos=1
 exit 1

@@ -11,6 +11,7 @@ recipe porkGinger {
   ingredients {
     pork: 600 g
   }
+  discard(pork)
   repeat ceil(pork / kitchen.pan.capcity) {
     let fried = fry(pork / 3, 8 min)
   }

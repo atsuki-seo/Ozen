@@ -1,10 +1,10 @@
 schedule teishoku level=1 cooks=1
   0..0 (0) %2 split unattended
   0..180 (60) %4 wash by cook1
-  0..0 (0) %6 split unattended
+  0..0 (0) %7 split unattended
   180..240 (198) %3 store by cook1
-  240..270 (246) %7 discard by cook1
-  total 270
-warning LIN005 unusedValue store-discard-in-schedule.ozen:9:7-9:13 args=["washed", "Rice<surface has wet>"]: unused value
-result ok errors=0 warnings=1 infos=0
+  240..270 (246) %5 discard by cook1
+  270..300 (276) %8 discard by cook1
+  total 300
+result ok errors=0 warnings=0 infos=0
 exit 0

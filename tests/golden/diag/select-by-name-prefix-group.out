@@ -1,7 +1,5 @@
 info SCH009 criticalPath select-by-name-prefix-group.ozen:2:8-2:15 args=["180 s"]: critical path
-warning LIN005 unusedValue select-by-name-prefix-group.ozen:5:5-5:9 args=["salt", "Salt"]: unused value
 error TYP003 vagueAmount select-by-name-prefix-group.ozen:5:11-5:23 args=["salt"]: vague amount
-warning LIN003 leftoverPart select-by-name-prefix-group.ozen:7:17-7:21 args=["rest", "200 g"]: leftover part
-error SAF001 undercooked select-by-name-prefix-group.ozen:8:16-8:29 args=["Rice", "raw"]: undercooked
-result error errors=2 warnings=2 infos=1
+error SAF001 undercooked select-by-name-prefix-group.ozen:10:16-10:29 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 exit 1

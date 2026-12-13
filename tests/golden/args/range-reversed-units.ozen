@@ -5,5 +5,6 @@ recipe soup {
     carrot: 300 g..1 kg
   }
   let onionSoup = simmer(onion, 1 h..30 min)
+  discard(onionSoup)
   let carrotSoup = simmer(carrot, 30 min..1 h)
 }

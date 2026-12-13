@@ -1,9 +1,9 @@
 schedule teishoku level=1 cooks=1
-  0..180 (60) %4 wash by cook1
+  0..180 (60) %5 wash by cook1
   180..300 (240) %2 peel by cook1
-  180..1980 (1980) %5 soak unattended
+  180..1980 (1980) %6 soak unattended
+  300..330 (306) %3 discard by cook1
   total 1980
-warning LIN005 unusedValue priority-longest-path.ozen:7:7-7:13 args=["peeled", "Onion<skin: removed>"]: unused value
-error SAF001 undercooked priority-longest-path.ozen:9:16-9:28 args=["Rice", "raw"]: undercooked
-result error errors=1 warnings=1 infos=0
+error SAF001 undercooked priority-longest-path.ozen:10:16-10:28 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
 exit 1

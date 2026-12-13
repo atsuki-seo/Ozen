@@ -5,6 +5,7 @@ recipe bibimbapPrep {
     beans: BeanSprouts 100 g
   }
   let washedRice = wash(rice)
+  discard(washedRice)
   let washedSprouts = wash(beans)
 }
 options today {

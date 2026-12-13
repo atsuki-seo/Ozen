@@ -9,14 +9,14 @@ menu lunch
   %1 = make chashu() : Pork<doneness: done> 400 g
   %2 = split(%1, 150 g) : (Pork<doneness: done> 150 g, Pork<doneness: done> 250 g)
   %3 = make ramen(topping: %2.1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 150 g
-  %4 = make friedRice(topping: %2.2) : Pork<doneness: done, form: pieces(dice, 3 mm)> 250 g
-  %5 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 400 g
+  %4 = discard(%3)
+  %5 = make friedRice(topping: %2.2) : Pork<doneness: done, form: pieces(dice, 3 mm)> 250 g
+  %6 = discard(%5)
+  %7 = make ramen(topping: %1) : Pork<doneness: done, form: pieces(slice, 3 mm)> 400 g
 info SCH009 criticalPath split-pass.ozen:2:8-2:14 args=["3600 s"]: critical path
 info SCH009 criticalPath split-pass.ozen:6:8-6:13 args=["180 s"]: critical path
 info SCH009 criticalPath split-pass.ozen:9:8-9:17 args=["180 s"]: critical path
-info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3780 s"]: critical path
-warning LIN005 unusedValue split-pass.ozen:15:7-15:16 args=["ramenBowl", "Pork<doneness: done, form: pieces(slice, 3 mm)>"]: unused value
-warning LIN005 unusedValue split-pass.ozen:16:7-16:21 args=["friedRicePlate", "Pork<doneness: done, form: pieces(dice, 3 mm)>"]: unused value
-error LIN001 doubleUse split-pass.ozen:17:35-17:46 args=["chashuBlock"]: double use
-result error errors=1 warnings=2 infos=4
+info SCH009 criticalPath split-pass.ozen:12:6-12:11 args=["3810 s"]: critical path
+error LIN001 doubleUse split-pass.ozen:19:35-19:46 args=["chashuBlock"]: double use
+result error errors=1 warnings=0 infos=4
 exit 1

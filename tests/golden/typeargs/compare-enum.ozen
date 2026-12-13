@@ -6,5 +6,6 @@ recipe sliced -> Carrot<form: pieces(style <= mince)> {
     other: Carrot 1 pcs
   }
   let cubes = other |> cut(slice, 2 mm) |> styled
+  discard(cubes)
   let thin = carrot |> cut(slice, 2 mm)
 }

@@ -12,6 +12,7 @@ recipe main {
   ingredients {
     rice: 300 g
   }
+  discard(rice)
   if kitchen.pan.capacity > 3 g {
     let apple = wash(rice)
   }

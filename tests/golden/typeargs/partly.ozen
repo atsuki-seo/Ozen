@@ -12,6 +12,8 @@ recipe required {
     apart: Carrot 1 pcs
   }
   let large = fits |> cut(dice, 32..38 mm) |> largeDice
+  discard(large)
   let mixed = partly |> cut(dice, 25..35 mm) |> largeDice
+  discard(mixed)
   let small = apart |> cut(dice, 10..20 mm) |> largeDice
 }

@@ -13,6 +13,7 @@ recipe friedPotato {
     oil: 500 ml
   }
   let first = deepFry(potato / 2, oil / 2, 3 min)
+  discard(first)
   let second = deepFry(potato / 2, oil / 2, 3 min)
 }
 options today {

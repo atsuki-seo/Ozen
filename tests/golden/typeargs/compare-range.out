@@ -1,13 +1,9 @@
-info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2700 s"]: critical path
-warning LIN005 unusedValue compare-range.ozen:14:7-14:12 args=["lower", "Rice<surface has wet, hydration: soaked(1200 s)>"]: unused value
-warning LIN005 unusedValue compare-range.ozen:15:7-15:12 args=["upper", "Rice<surface has wet, hydration: soaked(2700 s)>"]: unused value
-error TYP006 stateRequired compare-range.ozen:15:15-15:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: state required
-warning LIN005 unusedValue compare-range.ozen:16:7-16:11 args=["edge", "Rice<surface has wet, hydration: soaked(1800 s)>"]: unused value
-error TYP006 stateRequired compare-range.ozen:16:14-16:31 args=["over", "x", "c |> soak(30 min)"]: state required
-warning LIN005 unusedValue compare-range.ozen:17:7-17:11 args=["past", "Rice<surface has wet, hydration: soaked(1860 s)>"]: unused value
-error SAF001 undercooked compare-range.ozen:18:15-18:41 args=["Rice", "raw"]: undercooked
-error TYP006 stateRequired compare-range.ozen:18:15-18:32 args=["under", "x", "e |> soak(30 min)"]: state required
-info SCH009 criticalPath compare-range.ozen:20:8-20:12 args=["120 s"]: critical path
-info TYP006 stateRequired compare-range.ozen:24:16-24:31 args=["fine", "x", "lettuce |> tear"]: state required
-result error errors=4 warnings=4 infos=3
+info SCH009 criticalPath compare-range.ozen:6:8-6:14 args=["2730 s"]: critical path
+error TYP006 stateRequired compare-range.ozen:16:15-16:43 args=["atMost", "x", "b |> soak(45 min) |> atLeast"]: state required
+error TYP006 stateRequired compare-range.ozen:18:14-18:31 args=["over", "x", "c |> soak(30 min)"]: state required
+error SAF001 undercooked compare-range.ozen:22:15-22:41 args=["Rice", "raw"]: undercooked
+error TYP006 stateRequired compare-range.ozen:22:15-22:32 args=["under", "x", "e |> soak(30 min)"]: state required
+info SCH009 criticalPath compare-range.ozen:24:8-24:12 args=["120 s"]: critical path
+info TYP006 stateRequired compare-range.ozen:28:16-28:31 args=["fine", "x", "lettuce |> tear"]: state required
+result error errors=4 warnings=0 infos=3
 exit 1

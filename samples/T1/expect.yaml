@@ -8,10 +8,8 @@ runs:
       level: 2
       diagnostics:
         include:
-          - {name: leftoverPart, args: [head]}
-          - {name: leftoverPart, args: [skin]}
           - {name: washInserted, args: [board#1, rawFish]}
-        exclude: [undercooked, unwashedHazard]
+        exclude: [undercooked, unwashedHazard, leftoverPart]
       ir:
         labels: [fillet, Buri]
         reaches:

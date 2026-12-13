@@ -6,5 +6,6 @@ recipe salad {
     carrot: 1 pcs
   }
   let pieces = onion |> peel |> cut(roughChop, 1/0 mm)
+  discard(pieces)
   let sticks = carrot |> peel |> cut(roughChop, 1 neg)
 }

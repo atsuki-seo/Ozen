@@ -7,6 +7,7 @@ recipe teishoku {
   let (portion, rest) = split(rice, 200 g)
   store(rest)
   let washed = wash(portion)
+  discard(washed)
   let (carrotPortion, carrotRest) = split(carrot, 1 pcs)
   discard(carrotRest)
 }

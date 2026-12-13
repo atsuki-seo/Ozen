@@ -10,7 +10,10 @@ recipe trimmed {
     carrot: 1 pcs
   }
   let fine = onion |> trimFine
+  discard(fine)
   let styled = leek |> trimStyle
+  discard(styled)
   let steeped = rice |> steep
+  discard(steeped)
   let small = carrot |> cut(dice, 4 mm) |> fineOnly
 }

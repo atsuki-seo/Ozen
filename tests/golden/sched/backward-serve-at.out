@@ -1,7 +1,7 @@
 schedule teishoku level=1 cooks=1
-  3300..3420 (3360) %4 peel by cook1
-  3420..3600 (3480) %2 wash by cook1
+  3270..3390 (3330) %5 peel by cook1
+  3390..3570 (3450) %2 wash by cook1
+  3570..3600 (3576) %3 discard by cook1
   total 3600
-warning LIN005 unusedValue backward-serve-at.ozen:7:7-7:13 args=["washed", "Rice<surface has wet>"]: unused value
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=0 infos=0
 exit 0

@@ -1,9 +1,9 @@
 schedule teishoku level=1 cooks=2
   0..120 (60) %2 peel by cook1
-  0..180 (60) %5 wash by cook2
+  0..180 (60) %6 wash by cook2
   120..300 (180) %3 cut by cook1
-  total 300
-warning LIN005 unusedValue person-attributes.ozen:8:7-8:13 args=["sliced", "Onion<form: pieces(slice, 3 mm), skin: removed>"]: unused value
-error SAF001 undercooked person-attributes.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
-result error errors=1 warnings=1 infos=0
+  300..330 (306) %4 discard by cook1
+  total 330
+error SAF001 undercooked person-attributes.ozen:10:16-10:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=0
 exit 1

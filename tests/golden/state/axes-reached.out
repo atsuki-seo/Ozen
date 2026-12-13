@@ -7,15 +7,15 @@ ir topping
   %1 = in cream : Cream 200 ml
   %2 = op foam %1/2 : Cream -> Cream<form: foam> 100 ml [hands; 60 s]
   %3 = op warmUp %2 : Cream<form: foam> -> Cream<form: foam, temp: warm> 100 ml [hands; 60 s]
-  %4 = op whip %1/2 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
+  %4 = op discard %3 : Cream<form: foam, temp: warm> [hands; 6..30 s]
+  %5 = op whip %1/2 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
 ir soup
   %1 = in miso : Miso 30 g
   %2 = op melt %1/2 : Miso -> Miso<form: dissolved> 15 g [hands; 60 s]
-  %3 = op dissolve %1/2 : Miso -> Miso<form: dissolved> 15 g [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+  %3 = op discard %2 : Miso<form: dissolved> [hands; 6..30 s]
+  %4 = op dissolve %1/2 : Miso -> Miso<form: dissolved> 15 g [hands, HeatSource<stovetop>, Ladle; 60..180 s]
 info SCH009 criticalPath axes-reached.ozen:18:8-18:16 args=["90 s"]: critical path
 info SCH009 criticalPath axes-reached.ozen:26:8-26:15 args=["360 s"]: critical path
-warning LIN005 unusedValue axes-reached.ozen:28:7-28:13 args=["foamed", "Cream<form: foam, temp: warm>"]: unused value
-info SCH009 criticalPath axes-reached.ozen:31:8-31:12 args=["180 s"]: critical path
-warning LIN005 unusedValue axes-reached.ozen:33:7-33:13 args=["melted", "Miso<form: dissolved>"]: unused value
-result ok errors=0 warnings=2 infos=3
+info SCH009 criticalPath axes-reached.ozen:32:8-32:12 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=3
 exit 0

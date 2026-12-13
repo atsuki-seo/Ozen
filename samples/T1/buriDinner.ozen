@@ -6,6 +6,8 @@ import sashimi.{sashimi}
 menu buriDinner(people: 4) {
   let fish = buy Buri 4000 g
   let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+  discard(head)
+  discard(skin)
   let raw = make sashimi(fish: back, servings: 4)
   let grilled = make kamaYaki(kama: collar, servings: 4)
   let stewed = make araNi(ara: frame, servings: 4)

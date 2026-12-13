@@ -26,6 +26,7 @@ recipe porkAndCabbage {
   }
   let chopped = chop(pork)
   let seared = sear(chopped)
+  discard(seared)
   let choppedCabbage = chop(cabbage)
   let warmed = warmUp(choppedCabbage)
 }

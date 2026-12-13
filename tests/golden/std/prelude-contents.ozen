@@ -11,6 +11,7 @@ recipe basics {
   }
   let soaked = soak(wash(rice), 30 min)
   let cooked = cookRice(soaked)
+  discard(cooked)
   let sliced = cut(peel(onion), slice, 3 mm)
   let fried = fry([pork, sliced], 5 min)
   let soup = simmer([fried, water, salt, oil, sugar], 1 h)

@@ -11,7 +11,8 @@ ir soup
 ir leftovers
   %1 = in carrot : Carrot 1 pcs
   %2 = choose warm %1/2 : Carrot -> Carrot<temp: warm> 0.5 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
-  %3 = op chill %1/2 time=1800 s : Carrot -> Carrot<temp: chilled> 0.5 pcs [Chilling; 1800 s; unattended]
+  %3 = op discard %2 : Carrot<temp: warm> [hands; 6..30 s]
+  %4 = op chill %1/2 time=1800 s : Carrot -> Carrot<temp: chilled> 0.5 pcs [Chilling; 1800 s; unattended]
 ir salad
   %1 = in cabbage : Cabbage 100 g
   %2 = in salt : Salt 1 g
@@ -23,7 +24,6 @@ info SCH009 criticalPath identity-effects.ozen:2:8-2:15 args=["60 s"]: critical 
 info SCH009 criticalPath identity-effects.ozen:6:8-6:14 args=["240 s"]: critical path
 info SCH009 criticalPath identity-effects.ozen:10:8-10:12 args=["180 s"]: critical path
 info SCH009 criticalPath identity-effects.ozen:14:8-14:17 args=["1800 s"]: critical path
-warning LIN005 unusedValue identity-effects.ozen:16:7-16:13 args=["warmed", "Carrot<temp: warm>"]: unused value
-info SCH009 criticalPath identity-effects.ozen:19:8-19:13 args=["930 s"]: critical path
-result ok errors=0 warnings=1 infos=5
+info SCH009 criticalPath identity-effects.ozen:20:8-20:13 args=["930 s"]: critical path
+result ok errors=0 warnings=0 infos=5
 exit 0

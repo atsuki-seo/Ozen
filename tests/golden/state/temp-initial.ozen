@@ -27,8 +27,11 @@ recipe storage {
     noodles: SteamedNoodles 1 pcs
   }
   let coldEgg = egg |> keepCold
+  discard(coldEgg)
   let frozenIce = ice |> keepFrozen
+  discard(frozenIce)
   let roomOnion = onion |> keepRoom
+  discard(roomOnion)
   let clumped = noodles |> keepClumped
 }
 recipe wrongTemp {
@@ -37,6 +40,7 @@ recipe wrongTemp {
     onion: 1 pcs
   }
   let roomEgg = egg |> keepRoom
+  discard(roomEgg)
   let coldOnion = onion |> keepCold
 }
 recipe warmed {

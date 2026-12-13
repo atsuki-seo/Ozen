@@ -23,8 +23,10 @@ recipe teishoku {
   }
   let cabbage0 = trim(cabbage)
   let cabbage1 = stew(cabbage0)
+  discard(cabbage1)
   let onion0 = trim(onion)
   let onion1 = fold(onion0)
+  discard(onion1)
   let tofu0 = trim(tofu)
   let tofu1 = sear(tofu0)
 }

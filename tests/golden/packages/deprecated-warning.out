@@ -1,5 +1,4 @@
-info SCH009 criticalPath deprecated-warning.ozen:1:8-1:16 args=["0 s"]: critical path
-warning LIN005 unusedValue deprecated-warning.ozen:2:17-2:22 args=["water", "Water"]: unused value
+info SCH009 criticalPath deprecated-warning.ozen:1:8-1:16 args=["30 s"]: critical path
 warning PKG012 deprecated deprecated-warning.ozen:2:24-2:30 args=["cc"]: deprecated
-result ok errors=0 warnings=2 infos=1
+result ok errors=0 warnings=1 infos=1
 exit 0

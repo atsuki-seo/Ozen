@@ -8,5 +8,6 @@ recipe sliced(servings: 2) {
     milk: 200 ml
   }
   let cut = cut(peel(onion), slice)
+  discard(cut)
   let warm = warmMaybe(milk)
 }

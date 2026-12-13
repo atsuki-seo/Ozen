@@ -2,8 +2,8 @@ recipe porkRoast
   roastCut : Pork<shoulderLoin> 300 g
   braiseCut : Pork<shoulderLoin> 200 g
   %1 = roastLoin(roastCut) : Pork<shoulderLoin, doneness: done> 300 g
-  %2 = braise(braiseCut) : Pork<shoulderLoin, doneness: done> 200 g
-info SCH009 criticalPath inherit-trait.ozen:4:8-4:17 args=["0 s"]: critical path
-warning LIN005 unusedValue inherit-trait.ozen:9:7-9:14 args=["roasted", "Pork<shoulderLoin, doneness: done>"]: unused value
-result ok errors=0 warnings=1 infos=1
+  %2 = discard(%1)
+  %3 = braise(braiseCut) : Pork<shoulderLoin, doneness: done> 200 g
+info SCH009 criticalPath inherit-trait.ozen:4:8-4:17 args=["30 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 exit 0

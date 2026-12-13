@@ -14,6 +14,7 @@ recipe soup {
 recipe leftovers {
   ingredients { carrot: 1 pcs }
   let warmed = carrot / 2 |> warm
+  discard(warmed)
   let chilled = carrot / 2 |> chill(30 min)
 }
 recipe salad {

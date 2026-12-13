@@ -3,8 +3,7 @@ error TYP015 type value-arg-definition.ozen:6:42-6:47 args=["Length", "lists"]: 
 error TYP015 type value-arg-definition.ozen:7:42-7:47 args=["Length", "Onion"]: type
 error TYP015 type value-arg-definition.ozen:8:46-8:50 args=["Food", "3 mm"]: type
 error TYP015 type value-arg-definition.ozen:9:50-9:55 args=["Food", "thick"]: type
-info SCH009 criticalPath value-arg-definition.ozen:10:8-10:13 args=["180 s"]: critical path
-warning LIN005 unusedValue value-arg-definition.ozen:15:7-15:13 args=["coarse", "Carrot<form: pieces(dice, 50 mm)>"]: unused value
+info SCH009 criticalPath value-arg-definition.ozen:10:8-10:13 args=["210 s"]: critical path
 error TYP006 stateRequired value-arg-definition.ozen:15:16-15:37 args=["fine", "x", "a |> cut(dice, 50 mm)"]: state required
-result error errors=6 warnings=1 infos=1
+result error errors=6 warnings=0 infos=1
 exit 1

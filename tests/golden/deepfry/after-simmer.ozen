@@ -14,7 +14,9 @@ recipe friedAndBoiled {
     carrot: 1 pcs
   }
   let first = deepFry(potato / 2, oil / 2, 3 min)
+  discard(first)
   let stewed = carrot |> rest(40 min) |> simmer(10 min)
+  discard(stewed)
   let later = potato / 2 |> rest(60 min)
   let second = deepFry(later, oil / 2, 3 min)
 }

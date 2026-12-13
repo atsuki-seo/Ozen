@@ -1,16 +1,16 @@
 schedule waits level=2 cooks=2
   0..60 (60) %2 mark by cook2 [board#2]
-  0..150 (150) %6 slow by cook1 [board#1]
+  0..150 (150) %7 slow by cook1 [board#1]
   150..210 (210) %4 touch by cook1 [board#1]
-  total 210
+  210..240 (216) %5 discard by cook1
+  total 240
 schedule washes level=2 cooks=2
   0..60 (60) %2 mark by cook2 [board#2]
-  0..300 (300) %6 slow by cook1 [board#1]
+  0..300 (300) %7 slow by cook1 [board#1]
   60..180 (120) wash board#2 after rawMeat by cook2 [sink#1, board#2]
   180..240 (240) %4 touch by cook2 [board#2]
+  240..270 (246) %5 discard by cook2
   total 300
-warning LIN005 unusedValue wait-or-wash.ozen:29:7-29:14 args=["touched", "Cabbage"]: unused value
-warning LIN005 unusedValue wait-or-wash.ozen:39:7-39:14 args=["touched", "Cabbage"]: unused value
-info SCH006 washInserted wait-or-wash.ozen:39:17-39:34 args=["board#2", "rawMeat"]: wash inserted
-result ok errors=0 warnings=2 infos=1
+info SCH006 washInserted wait-or-wash.ozen:40:17-40:34 args=["board#2", "rawMeat"]: wash inserted
+result ok errors=0 warnings=0 infos=1
 exit 0

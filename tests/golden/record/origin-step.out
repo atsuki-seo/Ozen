@@ -16,15 +16,17 @@ record salad checks=on
   duration %4 definition
   step %6 mix stated
   duration %6 definition
-  step %8 peel stated
-  duration %8 definition
-  step %9 cut stated
-  argument %9 style stated
-  argument %9 size stated
+  step %7 discard stated
+  duration %7 definition
+  step %9 peel stated
   duration %9 definition
-  step %11 fryTwice stated
-  argument %11 time stated
-  duration %11 definition
+  step %10 cut stated
+  argument %10 style stated
+  argument %10 size stated
+  duration %10 definition
+  step %12 fryTwice stated
+  argument %12 time stated
+  duration %12 definition
 error REC004 positionMissing origin-step.ozen:8:8-8:13 args=["servings"]: position missing
 error REC005 sourceMissing origin-step.ozen:8:8-8:13 args=["salad"]: source missing
 info SCH009 criticalPath origin-step.ozen:8:8-8:13 args=["540 s"]: critical path
@@ -32,7 +34,7 @@ error REC004 positionMissing origin-step.ozen:10:5-10:19 args=["lettuce"]: posit
 error REC004 positionMissing origin-step.ozen:11:5-11:18 args=["tomato"]: position missing
 error REC004 positionMissing origin-step.ozen:12:5-12:18 args=["potato"]: position missing
 error REC004 positionMissing origin-step.ozen:14:3-14:67 args=["tear"]: position missing
-warning LIN005 unusedValue origin-step.ozen:14:7-14:12 args=["mixed", "Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(slice, 5 mm)>>"]: unused value
-error REC004 positionMissing origin-step.ozen:15:3-15:68 args=["peel"]: position missing
-result error errors=7 warnings=1 infos=1
+error REC004 positionMissing origin-step.ozen:15:3-15:17 args=["discard"]: position missing
+error REC004 positionMissing origin-step.ozen:16:3-16:68 args=["peel"]: position missing
+result error errors=8 warnings=0 infos=1
 exit 1

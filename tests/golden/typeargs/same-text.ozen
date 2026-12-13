@@ -18,6 +18,8 @@ recipe required {
     partly: Carrot 1 pcs
   }
   let fitting = fits |> cut(dice, 30 mm) |> medium
+  discard(fitting)
   let oversize = large |> cut(dice, 50 mm) |> medium
+  discard(oversize)
   let overlapping = partly |> cut(dice, 35..45 mm) |> medium
 }

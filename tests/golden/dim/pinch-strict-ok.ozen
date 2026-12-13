@@ -3,4 +3,5 @@ recipe onigiri {
   ingredients {
     salt: 1 pinch
   }
+  discard(salt)
 }
