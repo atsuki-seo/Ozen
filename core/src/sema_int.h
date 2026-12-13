@@ -519,6 +519,14 @@ void ozni_sema_rslot_add(sema *s, rslot r);
 void ozni_sema_label(food *f, ozni_index name, ozni_span span);
 void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
+bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out);
+bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
+bool ozni_sema_amount_in(sema *s, const food *f, ozni_qty q, ozni_qty *have, ozni_qty *need);
+void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
+bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out);
+void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
+void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node);
+void ozni_sema_report_left(sema *s);
 void ozni_sema_finish_dish(sema *s);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);
 void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index dish);
@@ -681,6 +689,30 @@ static inline bool field_on(const sema *s, ozni_index file, ozni_index decl, con
   ozni_index v = f != 0 ? nd(s, file, f)->first : 0;
   return v != 0 && !(nd(s, file, v)->kind == OZNI_N_Bool && str_is(S(s, nd(s, file, v)->text), "false"));
 }
+
+static inline bool ival_divide(ozni_ival a, ozni_ival b, ozni_ival *out) {
+  if (ozni_rat_cmp(b.lo, ozni_rat_int(0)) <= 0 || ozni_rat_cmp(b.hi, ozni_rat_int(0)) <= 0) {
+    return false;
+  }
+  ozni_ival inv;
+  if (ozni_rat_div(ozni_rat_int(1), b.hi, &inv.lo) != OZNI_OK ||
+      ozni_rat_div(ozni_rat_int(1), b.lo, &inv.hi) != OZNI_OK) {
+    return false;
+  }
+  return ozni_sema_ival_mul(a, inv, out);
+}
+
+static inline bool dims_equal(ozni_dimvec a, ozni_dimvec b) { return memcmp(a.e, b.e, sizeof a.e) == 0; }
+
+static inline ozni_dimvec dims_combine(ozni_dimvec a, ozni_dimvec b, int sign) {
+  ozni_dimvec r;
+  for (int k = 0; k < OZNI_MAX_DIMS; k++) {
+    r.e[k] = (int8_t)(a.e[k] + sign * b.e[k]);
+  }
+  return r;
+}
+
+static inline int dim_named(sema *s, const char *z) { return ozni_sema_dim_index(s, ozni_sema_intern(s, z, strlen(z))); }
 
 static inline bool composite(const food *f) { return f->comps != nullptr; }
 
