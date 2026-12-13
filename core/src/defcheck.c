@@ -542,6 +542,7 @@ typedef enum field_sort : uint8_t {
   FIELD_QUANTITY,
   FIELD_VALUE,
   FIELD_NAMES,
+  FIELD_TOOLS,
   FIELD_RECORD,
   FIELD_SECTION,
   FIELD_PARTS,
@@ -790,6 +791,42 @@ static void one_of(checker *k, const char *type, ozni_index value) {
   }
 }
 
+static bool is_tool(const checker *k, decl_ref named, uint32_t depth) {
+  for (ozni_index c = depth < OZNI_LV_typeDepth ? nd(k, named.file, named.node)->first : 0; c != 0;
+       c = nd(k, named.file, c)->next) {
+    const ozni_node *cn = nd(k, named.file, c);
+    decl_ref parent;
+    if (cn->kind == OZNI_N_TypeRef &&
+        (is(text(k, cn->text), LANG(Tool)) ||
+         (ozni_defcheck_find_decl(k, named.mod, cn->text, &parent) &&
+          (nd(k, parent.file, parent.node)->kind == OZNI_N_Kind ||
+           nd(k, parent.file, parent.node)->kind == OZNI_N_Trait) &&
+          is_tool(k, parent, depth + 1)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void tools(checker *k, const char *type, const ozni_node *v) {
+  if (v->kind != OZNI_N_List) {
+    mistyped(k, type, v);
+    return;
+  }
+  for (ozni_index c = v->first; c != 0; c = own(k, c)->next) {
+    const ozni_node *item = own(k, c);
+    decl_ref named;
+    if (item->kind != OZNI_N_Name) {
+      mistyped(k, LANG(Tool), item);
+    } else if (!ozni_defcheck_find_decl(k, k->mod, item->text, &named)) {
+      ozni_resolve_undefined(&k->r, item->text, item->span.start, item->span.end);
+    } else if (nd(k, named.file, named.node)->kind != OZNI_N_Kind || !is_tool(k, named, 0)) {
+      ozni_str args[2] = {word(LANG(Tool)), text(k, item->text)};
+      report(k, OZNI_D_TYP_type, item, args, 2);
+    }
+  }
+}
+
 static void field_value(checker *k, field_sort sort, const char *type, ozni_index field) {
   for (ozni_index c = own(k, field)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *v = own(k, c);
@@ -800,6 +837,9 @@ static void field_value(checker *k, field_sort sort, const char *type, ozni_inde
     bool names = v->kind == OZNI_N_Name || (v->kind == OZNI_N_List && v->first == 0);
     if (sort == FIELD_QUANTITY) {
       quantity(k, type, c, true);
+    } else if (sort == FIELD_TOOLS) {
+      tools(k, type, v);
+      return;
     } else if (sort == FIELD_VALUE) {
       one_of(k, type, c);
     } else if ((sort == FIELD_BOOL && v->kind != OZNI_N_Bool) || (sort == FIELD_STRING && !text_value) ||
