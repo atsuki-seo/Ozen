@@ -49,8 +49,12 @@ export function settingsSpec(types, definitions) {
   for (const v of types.vessels) {
     blocks.tableware.push(item(v, 'vessel'));
   }
+  const small = (types.kitchen ?? []).find((f) => f.name === 'smallTools');
+  const tools = types.equipment.filter((e) => e.category === 'tool').map((e) => e.kind);
   return {
     kitchen: Object.entries(blocks).map(([block, items]) => ({ block, items })),
+    smallTools: small ? { id: 'k-smallTools', name: small.name, type: small.type, optional: false,
+      default: small.default, input: 'checks', values: tools, valueKind: 'kind' } : null,
     options: types.options.map((f) => fieldSpec(`o-${f.name}`, f, enums, dims)),
   };
 }
@@ -62,6 +66,9 @@ export function settingsText(spec, values) {
   };
   const written = (f) => {
     if (f.input === 'checks') {
+      if (values[f.id] === undefined) {
+        return null;
+      }
       const picked = [].concat(values[f.id] ?? []).filter((x) => x !== '');
       const text = `[${picked.join(', ')}]`;
       return text === (f.default ?? '[]') ? null : text;
@@ -97,6 +104,10 @@ export function settingsText(spec, values) {
       kitchen += `  ${group.block} {\n${lines.join('')}  }\n`;
     }
   }
+  const small = spec.smallTools ? written(spec.smallTools) : null;
+  if (small !== null) {
+    kitchen += `  smallTools: ${small}\n`;
+  }
   kitchen += '}\n';
   let options = 'options today {\n';
   for (const f of spec.options) {
@@ -130,9 +141,12 @@ function collectValues(form) {
 function initialValues(spec) {
   const values = {};
   const all = [...spec.kitchen.flatMap((g) => g.items.flatMap((i) => i.fields)), ...spec.options];
+  if (spec.smallTools) {
+    all.push(spec.smallTools);
+  }
   for (const f of all) {
     if (f.input === 'checks') {
-      values[f.id] = [];
+      values[f.id] = (f.default ?? '').replace(/^\[|\]$/g, '').split(',').map((x) => x.trim()).filter((x) => x !== '');
     } else if (f.input === 'number') {
       values[f.id] = /-count$/.test(f.id) && f.id.startsWith('k-') ? '0' : f.initial;
     } else {
@@ -150,8 +164,9 @@ function control(ph, f, value) {
   const named = `id="${f.id}" name="${f.id}" data-type="${escapeXml(f.type)}"`;
   const text = label(ph, 'field', f.name);
   if (f.input === 'checks') {
-    const boxes = f.values.map((v) => `<span class="check"><input type="checkbox" id="${f.id}-${v}" name="${f.id}" value="${v}"/>` +
-      `<label for="${f.id}-${v}">${label(ph, 'value', v)}</label></span>`);
+    const boxes = f.values.map((v) => `<span class="check"><input type="checkbox" id="${f.id}-${v}" name="${f.id}" value="${v}"` +
+      `${(value ?? []).includes(v) ? ' checked="checked"' : ''}/>` +
+      `<label for="${f.id}-${v}">${label(ph, f.valueKind ?? 'value', v)}</label></span>`);
     return `<fieldset class="field"><legend>${text}</legend>${boxes.join('')}</fieldset>`;
   }
   let input;
@@ -181,6 +196,9 @@ export function renderSettings(spec, ph) {
       i.fields.map((f) => control(ph, f, values[f.id])).join('') + '</fieldset>');
     return `<fieldset class="block"><legend>${label(ph, 'heading', g.block)}</legend>${items.join('')}</fieldset>`;
   });
+  if (spec.smallTools) {
+    groups.push(control(ph, spec.smallTools, values[spec.smallTools.id]));
+  }
   const options = spec.options.map((f) => control(ph, f, values[f.id])).join('');
   const text = settingsText(spec, values);
   const title = ph.format('heading-settings');
