@@ -108,6 +108,8 @@ not in `sema.c`; the list marks the one function that converts an amount to a vo
 one that converts it to a mass, and no other function of either file names `density` beside
 `LANG(Volume)`; and no function it marks as a check of `undercooked` or `lightlyCooked` names
 the lang item `Hazard`, which only the function of the default of `minDoneness` reads.
+`scripts/rules_docs.py min-doneness-table` (`G-STD-MIN-DONENESS-TABLE`) compares the table of
+`minDoneness` in `stdlib/README.md` with the values `stdlib/prelude.ozen` writes, both ways.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a

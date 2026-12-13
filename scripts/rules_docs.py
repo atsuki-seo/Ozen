@@ -255,6 +255,36 @@ def unused(r, ozen=OZ):
     r.none("unended in samples", checked, ['"name":"unended"'] * text.count('"name":"unended"'))
 
 
+def std_min_doneness(path="stdlib/prelude.ozen"):
+    values, name = {}, None
+    for line in text_lines(path) if os.path.exists(path) else []:
+        start = re.match(r"^ingredient ([A-Z][A-Za-z0-9]*)\b", line)
+        if start:
+            name = start.group(1)
+        elif line.startswith("}"):
+            name = None
+        written = re.match(r"^\s+minDoneness: ([a-z]+)\s*$", line)
+        if name is not None and written and name not in values:
+            values[name] = written.group(1)
+    return values
+
+
+def min_doneness_table(r):
+    table = {}
+    for line in section("## Safe doneness", "stdlib/README.md") if os.path.exists("stdlib/README.md") else []:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        value = re.fullmatch(r"`([a-z]+)`", cells[1]) if line.startswith("| `") and len(cells) >= 2 else None
+        for ingredient in re.findall(r"`([A-Z][A-Za-z0-9]*)`", cells[0]) if value else []:
+            table[ingredient] = value.group(1)
+    std = std_min_doneness()
+    r.ge1("rows of the table of stdlib/README.md", len(table))
+    r.none("ingredients of the table that the std does not define with minDoneness", len(table),
+           sorted(n for n in table if n not in std))
+    r.none("values of the table that differ from the std", len(table),
+           sorted("%s: table %s, std %s" % (n, v, std[n]) for n, v in table.items() if n in std and std[n] != v))
+    r.none("ingredients of the std missing from the table", len(std), sorted(n for n in std if n not in table))
+
+
 COMMANDS = {
     "claudemd": claudemd,
     "links": links,
@@ -265,6 +295,7 @@ COMMANDS = {
     "current-syntax": current_syntax,
     "std-only": std_only,
     "unused": unused,
+    "min-doneness-table": min_doneness_table,
 }
 
 if __name__ == "__main__":

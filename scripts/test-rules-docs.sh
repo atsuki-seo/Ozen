@@ -222,6 +222,24 @@ expect unused-value "$d" 1 "unused: 3 checks, 1 failed" unused "$d/ozen"
 d=$(new_repo); fake_ozen "$d"
 expect unused-empty-input "$d" 1 "unused: 3 checks, 2 failed" unused "$d/ozen"
 
+min_table() {
+  mkdir -p "$1/stdlib"
+  printf '# std\n\n## Safe doneness\n\n| Ingredient | `minDoneness` | Guideline |\n| --- | --- | --- |\n%s\n\n## Next\n' "$2" \
+    > "$1/stdlib/README.md"
+  printf 'ingredient Pork : Meat, Hazard {\n  props {\n    minDoneness: done\n  }\n}\ningredient Salt : Seasoning {\n  props {\n    minDoneness: raw\n  }\n}\n' \
+    > "$1/stdlib/prelude.ozen"
+}
+d=$(new_repo); min_table "$d" $'| `Pork` | `done` | cook |\n| `Salt` | `raw` | as bought |'
+expect min-table-clean "$d" 0 "min-doneness-table: 4 checks, 0 failed" min-doneness-table
+d=$(new_repo); min_table "$d" $'| `Pork` | `surface` | cook |\n| `Salt` | `raw` | as bought |'
+expect min-table-differs "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+d=$(new_repo); min_table "$d" $'| `Pork` | `done` | cook |'
+expect min-table-missing-row "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+d=$(new_repo); min_table "$d" $'| `Pork`, `Beef` | `done` | cook |\n| `Salt` | `raw` | as bought |'
+expect min-table-unknown-ingredient "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+d=$(new_repo)
+expect min-table-empty-input "$d" 1 "min-doneness-table: 4 checks, 4 failed" min-doneness-table
+
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
   echo "FAIL unknown-subcommand: exit 0" >&2
