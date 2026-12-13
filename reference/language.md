@@ -233,8 +233,9 @@ error TYP006 stateRequired rice.ozen:5:17-5:38 args=["drain", "x", "rice |> wash
 result error errors=2 warnings=0 infos=1
 ```
 
-Every value is used exactly once. A value that no step uses is reported as `unusedValue`;
-using a value twice is an error, because the first step already consumed it.
+Every value is used exactly once. A value that nothing ends (served, given to a step, stored or
+discarded) is the error `unended`; using a value twice is an error, because the first step
+already consumed it.
 
 Each argument must be of the sort of its parameter: a food, a quantity, a value of an enum or
 a piece of equipment. `fry(pork, high, 3 min)` puts a heat where a time is expected, and is
@@ -1155,8 +1156,8 @@ They can be used wherever an expression can: in a step, in `repeat`
 `split` takes the amount in the dimension of the food's amount, or a mass when the amount
 converts to one through `unitWeight` or `density` (`split(onion, 50 g)` for an onion counted in
 pieces). Its result is bound as `let (portion, rest) = split(x, amount)`. An amount over what
-there is is `insufficient`; a rest that no step uses is the info `leftoverPart`, not
-`unusedValue`.
+there is is `insufficient`; a rest that no step uses is `unended`, as any value that nothing
+ends is.
 
 A missing or extra argument is `arity` (NAM012), a named argument `unknownArgument` (NAM013), an
 argument of another sort `type` (TYP015, as in `len(5 min)`), and `min` or `max` of two
@@ -1186,9 +1187,9 @@ ir gohan
   %3 = op wash %2.1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %4 = op stand %3 wait=60 s : Rice<surface has wet> -> Rice<surface has wet> 300 g [hands; 120 s]
 info SCH009 criticalPath gohan.ozen:6:8-6:13 args=["300 s"]: critical path
-info LIN003 leftoverPart gohan.ozen:10:17-10:22 args=["spare", "150 g"]: leftover part
+error LIN006 unended gohan.ozen:10:17-10:22 args=["spare", "Rice"]: unended
 error SAF001 undercooked gohan.ozen:11:16-11:47 args=["Rice", "raw"]: undercooked
-result error errors=1 warnings=0 infos=2
+result error errors=2 warnings=0 infos=1
 ```
 
 ## Annotations

@@ -387,17 +387,15 @@ void ozni_sema_report_left(sema *s) {
     if (f->consumed || f->mentioned || f->discard || output || f->label == 0) {
       continue;
     }
-    ozni_buf ab = {.a = s->c->allocator};
-    if (f->amount.known) {
-      ozni_sema_put_qty(s, &ab, f->amount);
-    }
-    if (ab.failed) {
+    ozni_buf tb = {.a = s->c->allocator};
+    ozni_sema_put_food_type(s, &tb, f);
+    if (tb.failed) {
       s->c->oom = true;
     } else {
-      ozni_str args[2] = {S(s, f->label), {ab.p != nullptr ? ab.p : "", (uint32_t)ab.len}};
-      ozni_sema_diag(s, OZNI_D_LIN_leftoverPart, f->label_span.file, f->label_span.start, f->label_span.end, args, 2);
+      ozni_str args[2] = {S(s, f->label), {tb.p != nullptr ? tb.p : "", (uint32_t)tb.len}};
+      ozni_sema_diag(s, OZNI_D_LIN_unended, f->label_span.file, f->label_span.start, f->label_span.end, args, 2);
     }
-    ozni_buf_discard(&ab);
+    ozni_buf_discard(&tb);
   }
 }
 

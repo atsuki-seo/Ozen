@@ -16,7 +16,7 @@ severity	器の容量超過	SCH:vesselOverflow	warning	E
 severity	硬い食材より先に柔らかい食材を入れる	EST:unevenAddition	warning	F
 severity	立てる人数より作る人が多い	SCH:tooManyCooks	warning	E
 severity	レベルに合わないオプション	TYP:optionLevel	warning	E
-severity	残った部位（アラ 300 g）	LIN:leftoverPart	info	E
+severity	行き先の無い値（使わなかったアラ）	LIN:unended	error	E
 severity	挿入した洗い	SCH:washInserted	info	F
 severity	代わりに使った器（丼を 1 枚）	KIT:vesselSubstituted	info	F
 severity	仮定（設備は無制限）	ASM:unlimitedEquipment	info	E
@@ -25,7 +25,7 @@ category	括弧の対応	SYN:unexpectedToken	-	D
 category	曖昧な名前	NAM:ambiguous	-	D
 category	local の import	NAM:importLocal	-	D
 category	量の不足	LIN:insufficient	-	E
-category	残った部位	LIN:leftoverPart	-	E
+category	行き先の無い値	LIN:unended	-	E
 category	加熱不足	SAF:undercooked	-	E
 category	アレルゲン	SAF:allergen	-	F
 category	設備がない	KIT:noVariant	-	E
