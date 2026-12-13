@@ -1,5 +1,5 @@
 info SCH009 criticalPath strict-group-extended.ozen:3:8-3:13 args=["180 s"]: critical path
-error LIN003 leftoverPart strict-group-extended.ozen:5:17-5:21 args=["rest", "200 g"]: leftover part
+error LIN006 unended strict-group-extended.ozen:5:17-5:21 args=["rest", "Rice"]: unended
 error SAF001 undercooked strict-group-extended.ozen:6:16-6:29 args=["Rice", "raw"]: undercooked
 result error errors=2 warnings=0 infos=1
 exit 1

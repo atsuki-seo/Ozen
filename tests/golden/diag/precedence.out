@@ -1,6 +1,6 @@
 info SCH009 criticalPath precedence.ozen:2:8-2:16 args=["180 s"]: critical path
-warning LIN003 leftoverPart precedence.ozen:7:18-7:27 args=["spareRice", "200 g"]: leftover part
-error LIN003 leftoverPart precedence.ozen:8:21-8:33 args=["spareSprouts", "200 g"]: leftover part
+warning LIN006 unended precedence.ozen:7:18-7:27 args=["spareRice", "Rice"]: unended
+error LIN006 unended precedence.ozen:8:21-8:33 args=["spareSprouts", "BeanSprouts"]: unended
 error LIN006 unended precedence.ozen:9:7-9:17 args=["washedRice", "Rice<surface has wet>"]: unended
 error SAF001 undercooked precedence.ozen:10:23-10:40 args=["BeanSprouts", "raw"]: undercooked
 result error errors=3 warnings=1 infos=1

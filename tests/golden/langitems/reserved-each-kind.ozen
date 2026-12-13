@@ -39,4 +39,4 @@ recipe salad {
   }
   let peeled = onion |> peel
 }
-property soakTime = diagnostics(leftoverPart)
+property soakTime = diagnostics(unended)

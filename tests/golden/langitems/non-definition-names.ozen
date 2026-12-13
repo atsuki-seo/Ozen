@@ -9,7 +9,7 @@ extend action layer {
     uses hands; takes 1 min
   }
 }
-property strict = diagnostics(leftoverPart)
+property strict = diagnostics(unended)
 enum Finish { done, wash, none }
 kitchen home {
   places {

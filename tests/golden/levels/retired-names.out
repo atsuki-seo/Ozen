@@ -1,15 +1,18 @@
 error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]: unknown diagnostic
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-names.ozen:13:24-13:36 args=["leftoverPart"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCookedEgg"]: unknown diagnostic
-result error errors=4 warnings=0 infos=0
+result error errors=5 warnings=0 infos=0
 exit 1
+error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["leftoverPart"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["lightlyCookedEgg"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-names.ozen:1:1-1:1 args=["unusedValue"]: unknown diagnostic
 info SCH009 criticalPath retired-names.ozen:3:8-3:18 args=["300 s"]: critical path
 error NAM017 unknownDiagnostic retired-names.ozen:3:26-3:37 args=["unusedValue"]: unknown diagnostic
 error LIN006 unended retired-names.ozen:9:7-9:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
 error NAM017 unknownDiagnostic retired-names.ozen:13:11-13:22 args=["unusedValue"]: unknown diagnostic
+error NAM017 unknownDiagnostic retired-names.ozen:13:24-13:36 args=["leftoverPart"]: unknown diagnostic
 error NAM017 unknownDiagnostic retired-names.ozen:14:10-14:26 args=["lightlyCookedEgg"]: unknown diagnostic
-result error errors=6 warnings=0 infos=1
+result error errors=8 warnings=0 infos=1
 exit 1

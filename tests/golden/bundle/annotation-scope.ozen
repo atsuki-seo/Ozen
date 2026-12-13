@@ -10,7 +10,7 @@ recipe soupA {
     dashi: 200 cc @allow(deprecated)
     rice: 300 g
   }
-  let (sliced, diced) = split(rice, 100 g) @expect(leftoverPart)
+  let (sliced, diced) = split(rice, 100 g) @expect(unended)
   let boiled = wash(sliced)
   let simmered = simmer(dashi, 3 min)
 }

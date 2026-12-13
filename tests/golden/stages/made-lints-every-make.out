@@ -4,11 +4,11 @@ info ASM007 provisionalValue made-lints-every-make.ozen:7:19-7:30 args=["peel"]:
 info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["fillet"]: provisional value
 info ASM007 provisionalValue made-lints-every-make.ozen:8:13-8:22 args=["wash"]: provisional value
 error SAF001 undercooked made-lints-every-make.ozen:8:13-8:22 args=["Egg", "raw"]: undercooked
-info LIN003 leftoverPart made-lints-every-make.ozen:11:8-11:12 args=["head", "600..800 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:14-11:20 args=["collar", "200..320 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:28-11:33 args=["belly", "600..800 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:35-11:40 args=["frame", "400..600 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
-info LIN003 leftoverPart made-lints-every-make.ozen:11:42-11:46 args=["skin", "120..200 g"] via made-lints-every-make.ozen:42:14-42:49: leftover part
+error LIN006 unended made-lints-every-make.ozen:11:8-11:12 args=["head", "Buri<head>"] via made-lints-every-make.ozen:42:14-42:49: unended
+error LIN006 unended made-lints-every-make.ozen:11:14-11:20 args=["collar", "Buri<collar>"] via made-lints-every-make.ozen:42:14-42:49: unended
+error LIN006 unended made-lints-every-make.ozen:11:28-11:33 args=["belly", "Buri<belly>"] via made-lints-every-make.ozen:42:14-42:49: unended
+error LIN006 unended made-lints-every-make.ozen:11:35-11:40 args=["frame", "Buri<frame>"] via made-lints-every-make.ozen:42:14-42:49: unended
+error LIN006 unended made-lints-every-make.ozen:11:42-11:46 args=["skin", "Buri<skin>"] via made-lints-every-make.ozen:42:14-42:49: unended
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:47:14-47:47: unended
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:48:14-48:47: unended
 error LIN006 unended made-lints-every-make.ozen:18:7-18:12 args=["spare", "Tofu<surface has wet>"] via made-lints-every-make.ozen:22:13-22:55, made-lints-every-make.ozen:49:18-49:51: unended
@@ -23,5 +23,5 @@ info SCH008 longWait made-lints-every-make.ozen:56:31-56:35 args=["date", "1980 
 info SCH008 longWait made-lints-every-make.ozen:57:31-57:39 args=["eggplant", "1980 s"]: long wait
 info SCH008 longWait made-lints-every-make.ozen:58:31-58:34 args=["fig", "1980 s"]: long wait
 info SCH008 longWait made-lints-every-make.ozen:59:31-59:36 args=["grape", "1860 s"]: long wait
-result error errors=7 warnings=0 infos=18
+result error errors=12 warnings=0 infos=13
 exit 1

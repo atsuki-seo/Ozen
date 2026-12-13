@@ -11,7 +11,7 @@ recipe bibimbap {
   let sprouts = mix([beans, salt, water])
 }
 options today {
-  allow: [leftoverPart]
+  allow: [unended]
   warn: [vagueAmount]
   deny: [deprecated, unended]
 }

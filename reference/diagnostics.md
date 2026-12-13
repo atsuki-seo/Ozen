@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 148 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -310,12 +310,6 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: LIN
 - Severity: error
 - Message: Not enough <arg1> (needs <arg2>, has <arg3>)
-
-## LIN003 `leftoverPart`
-
-- Category: LIN
-- Severity: info
-- Message: <arg2> of <arg1> is left over
 
 ## TYP009 `partless`
 
@@ -906,6 +900,7 @@ These codes are no longer reported; they are kept so that old outputs can be rea
 - SYN012 `quotePlacement`
 - SYN013 `spliceOutsideQuote`
 - SYN014 `macroBody`
+- LIN003 `leftoverPart`
 - LIN004 `parallelConsume`
 - TYP010 `whereUnsatisfied`
 - NAM016 `undefinedInMacro`

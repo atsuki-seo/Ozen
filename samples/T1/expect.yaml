@@ -9,7 +9,7 @@ runs:
       diagnostics:
         include:
           - {name: washInserted, args: [board#1, rawFish]}
-        exclude: [undercooked, unwashedHazard, leftoverPart]
+        exclude: [undercooked, unwashedHazard, unended]
       ir:
         labels: [fillet, Buri]
         reaches:

@@ -1,4 +1,4 @@
-error LIN003 leftoverPart severity-same-list.ozen:6:17-6:21 args=["rest", "200 g"]: leftover part
+error LIN006 unended severity-same-list.ozen:6:17-6:21 args=["rest", "Rice"]: unended
 error SAF001 undercooked severity-same-list.ozen:7:16-7:29 args=["Rice", "raw"]: undercooked
 result error errors=2 warnings=0 infos=0
 exit 1

@@ -1,9 +1,9 @@
-recipe bibimbap @deny(leftoverPart) {
+recipe bibimbap @deny(unended) {
   ingredients {
     rice: 300 g
     beans: BeanSprouts 300 g
   }
-  let (bowlRice, spareRice) = split(rice, 100 g) @allow(leftoverPart)
+  let (bowlRice, spareRice) = split(rice, 100 g) @allow(unended)
   let (bowlSprouts, spareSprouts) = split(beans, 100 g)
   let washedRice = wash(bowlRice)
   let washedSprouts = wash(bowlSprouts)

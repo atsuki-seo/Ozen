@@ -1,10 +1,10 @@
-// args: check --deny leftoverPart
+// args: check --deny unended
 recipe bibimbap {
   ingredients {
     rice: 300 g
     beans: BeanSprouts 300 g
   }
-  let (bowlRice, spareRice) = split(rice, 100 g) @warn(leftoverPart)
+  let (bowlRice, spareRice) = split(rice, 100 g) @warn(unended)
   let (bowlSprouts, spareSprouts) = split(beans, 100 g)
   let washedRice = wash(bowlRice)
   let washedSprouts = wash(bowlSprouts)

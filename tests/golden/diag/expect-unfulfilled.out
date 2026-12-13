@@ -1,5 +1,5 @@
 info SCH009 criticalPath expect-unfulfilled.ozen:1:8-1:13 args=["180 s"]: critical path
-warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:65 args=["leftoverPart"]: expect unfulfilled
+warning NAM018 expectUnfulfilled expect-unfulfilled.ozen:3:44-3:60 args=["unended"]: expect unfulfilled
 error SAF001 undercooked expect-unfulfilled.ozen:4:16-4:29 args=["Rice", "raw"]: undercooked
 result error errors=1 warnings=1 infos=1
 exit 1

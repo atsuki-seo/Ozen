@@ -162,7 +162,6 @@ recipe salad(servings: 2) {
 | SAF001 | `undercooked` | <arg1> is undercooked (<arg2>) |
 | LIN001 | `doubleUse` | <arg1> is used twice |
 | LIN002 | `insufficient` | Not enough <arg1> (needs <arg2>, has <arg3>) |
-| LIN003 | `leftoverPart` | <arg2> of <arg1> is left over |
 | TYP009 | `partless` | <arg1> has no part <arg2> |
 | TYP011 | `aliasCandidates` | The candidate <arg4> of <arg3> does not fit <arg2> of <arg1> |
 | NAM012 | `arity` | <arg1> is missing the argument <arg2> |
