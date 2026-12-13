@@ -31,3 +31,4 @@ entries:
   - {kind: axisValue, owner: temp, id: boiling}
   - {kind: alias, id: CookedRice}
   - {kind: alias, id: WhippedCream}
+  - {kind: action, id: boilFromCold}

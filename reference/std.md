@@ -2,7 +2,7 @@
 
 # Standard library actions
 
-`std` defines 32 actions. Each entry gives the call, the sentence a recipe text uses,
+`std` defines 33 actions. Each entry gives the call, the sentence a recipe text uses,
 the parameters with their types, the state each input must be in, and the equipment it uses.
 A type such as `Food<skin: removed>` means any ingredient in that state; `|` separates
 alternatives.
@@ -63,6 +63,24 @@ Parameters:
 Requires:
 
 - `water` is `temp: boiling`
+
+- Uses `HeatSource<stovetop>`, `Pot`
+- Takes `time`
+
+## `boilFromCold`
+
+```
+boilFromCold(x: Food, water: Water, time: Time in 0 s<.., until: until doneness) -> x<doneness: done>
+```
+
+Recipe text: "Put <x> in cold <water>, bring it to a boil and boil for <time>"
+
+Parameters:
+
+- `x`: `Food`
+- `water`: `Water`
+- `time`: `Time in 0 s<..`
+- `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`
 - Takes `time`

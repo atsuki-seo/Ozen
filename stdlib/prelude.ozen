@@ -746,6 +746,11 @@ action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<don
   takes time @unattended
   separates: water
 }
+action boilFromCold(x: Food, water: Water, time: Time in 0 s<..) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: water
+}
 action parboil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended

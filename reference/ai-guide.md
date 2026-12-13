@@ -77,6 +77,7 @@ recipe salad(servings: 2) {
 | `beat` | `x: Food<shell: open>` | x: shell: open |
 | `blend` | `x: Food<shell != intact>` | x: shell != intact |
 | `boil` | `x: Food, water: Water<temp: boiling>, time: Time in 0 s<.., until: until doneness` | water: temp: boiling |
+| `boilFromCold` | `x: Food, water: Water, time: Time in 0 s<.., until: until doneness` | any |
 | `boilWater` | `x: Water` | any |
 | `chill` | `x: Food, time: Time in 0 s<..` | any |
 | `clean` | `t: Tool` | any |
