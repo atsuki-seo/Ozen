@@ -722,14 +722,14 @@ strong {
 					<span class="file"><b class="dish">マンゴーラッシー</b>mango.ozen</span>
 <pre><span class="kw">axis</span> ripeness : <span class="kw">ordered</span> { green, ripe }
 <span class="kw">ingredient</span> <span class="ty">Mango</span> : <span class="ty">Fruit</span> {
-  <span class="kw">axes</span>: ripeness, shape
+  <span class="kw">axes</span>: ripeness, form
 }
 <span class="kw">action</span> ripen(x: <span class="ty">Food</span>, time: <span class="ty">Time</span>)
   -&gt; <span class="ty">x&lt;ripeness: ripe&gt;</span> <span class="hl">@unattended</span> {
   <span class="kw">takes</span> time
 }
 <span class="kw">action</span> scoop(x: <span class="ty">Food&lt;ripeness &gt;= ripe&gt;</span>)
-  -&gt; <span class="ty">x&lt;shape: cut(biteSize)&gt;</span> {
+  -&gt; <span class="ty">x&lt;form: pieces(biteSize)&gt;</span> {
   <span class="kw">uses</span> hands; <span class="kw">takes</span> <span class="nu">2 min</span>
 }
 <span class="kw">recipe</span> mangoLassi {
@@ -747,7 +747,7 @@ strong {
   : <span class="ty">Mango&lt;ripeness: ripe&gt;</span> 1 pcs
 %2 = scoop(%1)
   : <span class="ty">Mango&lt;ripeness: ripe,
-          shape: cut(biteSize)&gt;</span> 1 pcs
+          form: pieces(biteSize)&gt;</span> 1 pcs
 <span class="ok">result ok</span> errors=0</pre>
 				</div>
 			</div>

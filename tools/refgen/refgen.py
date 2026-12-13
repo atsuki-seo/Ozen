@@ -123,7 +123,7 @@ def gen_std(defs, phrases):
            "# Standard library actions", "",
            f"`std` defines {len(acts)} actions. Each entry gives the call, the sentence a recipe text uses,",
            "the parameters with their types, the state each input must be in, and the equipment it uses.",
-           "A type such as `Food<shape: peeled>` means any ingredient in that state; `|` separates",
+           "A type such as `Food<skin: removed>` means any ingredient in that state; `|` separates",
            "alternatives.", ""]
     for a in acts:
         out.append(f"## `{a['name']}`")

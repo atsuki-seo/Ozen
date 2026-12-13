@@ -57,7 +57,7 @@ recipe salad(servings: 2) {
 - `[a, b]` passes several ingredients to one step; the step makes a mixture of them.
 - Amounts have units: `200 ml`, `0.5 pcs`, `1 tbsp`, `3 mm`, `15 min`, `170 degC`. A range is
   written `1..3 min`.
-- A type can name the state it needs: `Food<shape: peeled>`. Calling a step on an ingredient in
+- A type can name the state it needs: `Food<skin: removed>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
   with `serve` and `plate`. `choose perPerson from { make a, make b }` lets each diner pick.
@@ -236,14 +236,14 @@ result error errors=1 warnings=0 infos=1
 ```
 
 The type of a mixture lists the ingredients in it, each with its state, as in
-`Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`.
-A result type can ask for some of them: `contains Onion<shape: cut>` holds when the
+`Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>`.
+A result type can ask for some of them: `contains Onion<form: pieces>` holds when the
 mixture has at least one onion and every onion in it is cut. The other ingredients are not
 checked. A `contains` that does not hold is `containsMismatch`:
 
 <!-- file: soup.ozen -->
 ```ozen
-recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
+recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
   ingredients {
     onion: 1 pcs
     water: 400 ml
@@ -256,7 +256,7 @@ recipe onionSoup -> Mixture<contains Onion<shape: cut>> {
 <!-- run: ozen check soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
-error TYP026 containsMismatch soup.ozen:1:29-1:55 args=["onionSoup", "contains Onion<shape: cut>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
+error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
 result error errors=1 warnings=0 infos=1
 ```
 
@@ -518,7 +518,7 @@ what the step changes, what it uses and how long it takes:
 
 <!-- file: blanch.ozen -->
 ```ozen
-action blanch(x: Food<Vegetable, shape != inShell>, time: Time in 0 s<.. = 1 min) -> x<doneness: par> {
+action blanch(x: Food<Vegetable, shell != intact>, time: Time in 0 s<.. = 1 min) -> x<doneness: par> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   leaves: x on Pot

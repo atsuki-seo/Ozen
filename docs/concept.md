@@ -74,35 +74,40 @@ iOS and others do not allow JIT or dynamic code generation on the device, but th
    - **Strict mode = turn the diagnostic group `strict` into errors**: `ozen build --strict` is the same as `--deny strict`. In code, `@deny(strict)` can be put on a package or a recipe. Right now `strict` contains only `vagueAmount`; the group's contents are defined in the standard library, and writers can add to it. Assumptions (`ASM`) are about the environment, so they stay info even in strict mode (§6.1).
    - **Counts share one dimension (count)**: counter words (the Japanese words for pieces, sticks, sheets, heads and so on) are a display matter, so phrase files add them (§7.1). Each ingredient holds a typical weight per piece as an attribute ("1 head of cabbage ≈ 1 kg"), so counts convert to weight. Fractions such as ¼ head are kept as rationals as they are.
 2. **State types (ingredient state)**
-   - An action's signature declares the input state and the output state. An action declares only "which axes it changes and how", and does not touch the other axes (e.g. `fry` advances doneness and does not change shape).
-   - Example: `peel(x: Onion<shape: whole>) -> x<shape: peeled>` / `slice(x: Onion<shape: peeled>) -> x<shape: cut(slice, 3 mm)>`
+   - An action's signature declares the input state and the output state. An action declares only "which axes it changes and how", and does not touch the other axes (e.g. `fry` advances doneness and does not change form).
+   - Example: `peel(x: Onion<form: whole, skin: intact>) -> x<skin: removed>` / `slice(x: Onion<skin: removed>) -> x<form: pieces(slice, 3 mm)>`
    - Calling `slice` after forgetting `peel` is a type error.
    - **State is a combination of independent axes** (not one single chain of transitions). With one chain, the number of states grows with every combination, and reverse-order cooking such as "boil, then peel (potatoes, eggs)" or "grill, then cut (steak)" cannot be written.
-   - **Three kinds of axis types**:
+   - **Four kinds of axis types**:
 
      | Axis type | Example | Behavior |
      |---|---|---|
      | Ordered enum | Inner doneness: raw < surface only < parboiled / half-cooked < cooked through<br>Surface browning: none < light < golden < dark < charred | Moves in one direction only. Requirements can be written with a comparison (`>=`) |
-     | Enum with arguments | Shape: whole / peeled / cut (cut style: slice, dice, julienne..., size) | The cut can only move toward finer (dice → mince is allowed, the reverse is not) |
-     | Set of done items | Prep: washed, soaked (30 min), salted, marinated (sauce) | Only grows. Each item can have arguments |
+     | Enum with arguments | Form: whole / clumped / pieces (cut style: slice, dice, julienne..., size) / blended / foam / dissolved<br>Skin: intact / removed; shell: intact / open; hydration: dry / soaked (time) | The cut can only move toward finer (dice → mince is allowed, the reverse is not) |
+     | Set of items | Surface: soil, wet, coated (with a food) | `has` adds an item and `lacks` removes one (`drain` takes the wet away). Each item can have arguments |
+     | Level | Temperature: frozen / chilled / room / warm / hot / boiling | Takes any value, a lower one too; requirements compare by the order. It holds written values and effects only: how a temperature changes with time is a model of the estimates, not of the language |
 
-   - **Four standard axes**: inner doneness (`doneness`), surface browning (`browning`), shape (`shape`) and prep (`prep`). Each ingredient can leave out axes and stages it does not use. **Writers can add axes the same way.**
+   - **The standard axes**: inner doneness (`doneness`), surface browning (`browning`), form (`form`), skin (`skin`), shell (`shell`), surface (`surface`), hydration (`hydration`) and temperature (`temp`). Every ingredient but water has `form`, `surface` and `temp`; a peelable one has `skin`, an egg `shell`, and water only `temp`. Each ingredient can leave out axes and stages it does not use. **Writers can add axes the same way.**
 
      ```
      axis doneness : ordered { raw, surface, par, done }
      axis browning : ordered { none, light, golden, dark, charred }
-     axis shape    : { whole, peeled, cut(style: CutStyle, size: Length) }
-     axis prep     : set { washed, soaked(time: Time), salted, marinated(with: Sauce) }
+     axis form     : { whole, clumped, pieces(style: CutStyle, size: Length), blended, foam, dissolved }
+     axis skin     : { intact, removed }
+     axis shell    : { intact, open }
+     axis surface  : set { soil, wet, coated(with: Food) }
+     axis hydration : { dry, soaked(time: Time) }
+     axis temp     : level { frozen, chilled, room, warm, hot, boiling }
      ```
 
    - **Heating and browning are independent**: cooking that browns only the surface and cooks the inside at low heat (roast beef, etc.) is easy to write.
    - **Food safety check**: raw pork, chicken and the like (`Hazard`) are an error unless `doneness >= done` before serving (§6.1). Ingredients meant to be eaten raw, such as sashimi, are exempted in that ingredient's definition.
-   - **Mixing makes a new value**: once onion, meat and roux are simmered, they become a new value, "curry", a composite (`Mixture`; an `assemble` gives an `Assembly`). Linear-type amounts are kept as a total. A composite has no state of its own: it lists the ingredients it contains (its leaves), each with its own state, and its type shows the leaves and nothing else: `Mixture<contains Onion<doneness: done, shape: cut(slice, 3 mm)>, contains Water<doneness: done>>`. Mixing mixtures joins their lists into one flat list, and an ingredient shown with the same state twice is shown once.
+   - **Mixing makes a new value**: once onion, meat and roux are simmered, they become a new value, "curry", a composite (`Mixture`; an `assemble` gives an `Assembly`). Linear-type amounts are kept as a total. A composite has no state of its own: it lists the ingredients it contains (its leaves), each with its own state, and its type shows the leaves and nothing else: `Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>`. Mixing mixtures joins their lists into one flat list, and an ingredient shown with the same state twice is shown once.
      - **An effect goes to every leaf that has its axis**: an action on a mixture applies each of its effects to every leaf that has the axis of the effect, and leaves the others as they are (sugar in a simmered pot has no `doneness`). On an ordered axis it raises a leaf to the value and leaves a leaf that is already at or past it as it is. So the mixture keeps doneness per ingredient, and serving checks each ingredient (in an oyakodon topping, made by combining chicken cooked earlier with half-cooked egg, the chicken is not left undercooked).
      - **An effect must reach something**: a call of an action with effects, where no leaf of the value has the axis of any of the effects, is `TYP027 effectLost` (`lettuce |> fry(1 min)`: lettuce has no `doneness` and no `browning`). When at least one effect reaches at least one leaf, there is no diagnostic.
-     - **A conversion keeps allergens and `Hazard`**: an action whose output is an ingredient type (`cookRice`, `whip`) gives a new value of that ingredient in its initial state. The new value keeps every allergen of what went in, and it is `Hazard` when something that went in was.
-   - **Eggs start in the shell**: the initial shape of std `Egg` is `inShell` (in the shell). Actions that need the contents (`mix`, `fry`, etc.) require `Food<shape != inShell>`, so mixing or frying without writing `egg |> crack` (crack) or `beat` (beat) is a type error. The shell is not a value; it is kept as a discarded part (waste ratio). Peeling a boiled egg is `peel` (`shape: inShell, doneness >= done`). A half-cooked (`par`) egg is not an undercooking error; it gives the warning `SAF005 lightlyCookedEgg` (`props { safeDoneness: par }`).
-   - **"Not" (`!=`)**: a state requirement can be written `Food<shape != inShell>`. An ingredient without the axis (water) counts as satisfying it, and on a set-of-done-items axis it means "does not contain that item".
+     - **A conversion keeps allergens and `Hazard`**: an action whose output is an ingredient type, which makes one new food from several (`mixBatter(x: Egg, y: Milk) -> Batter`), gives a new value of that ingredient in its initial state. A cooked food of one ingredient is a state of it, not a new ingredient: `cookRice` gives `Rice<doneness: done>`, which the alias `CookedRice` names, and `whip` gives `Cream<form: foam>`, the alias `WhippedCream`. The new value keeps every allergen of what went in, and it is `Hazard` when something that went in was.
+   - **Eggs start in the shell**: std `Egg` has the axis `shell`, which starts `intact`. Actions that need the contents (`mix`, `fry`, etc.) require `Food<shell != intact>`, so mixing or frying without writing `egg |> crack` (crack, `shell: open`) or `beat` (beat, `form: blended`) is a type error. The shell is not a value; it is kept as a discarded part (waste ratio). Peeling a boiled egg is `peel` (`shell: intact, doneness >= done`), which opens the shell. A half-cooked (`par`) egg is not an undercooking error; it gives the warning `SAF005 lightlyCookedEgg` (`props { safeDoneness: par }`).
+   - **"Not" (`!=`, `lacks`)**: a state requirement can be written `Food<shell != intact>`. An ingredient without the axis (water) counts as satisfying it. On a set axis, `surface lacks wet` holds when the item is absent.
    - **Lists are matched per element**: when a list is passed as an action's ingredient argument (`mix([egg, milk])`), the requirement is matched per element (each element must satisfy one of the alternatives, traits and axes together). A mixture that was bound first is matched the same way, leaf by leaf, so `f([a, b])` and `let m = combine([a, b])` followed by `f(m)` give the same result.
    - Per-ingredient constraints (an onion cannot be cut until it is peeled; a carrot can be cut with its skin on) are expressed by action requirements and traits (`SkinEdible`, etc.).
 3. **Linear types (consumed resources)**
@@ -118,7 +123,7 @@ Making everything a type makes writing painful, so only "things that should be e
 |---|---|---|---|
 | Kind | onion, carrot | Name (type) | Decides what an action applies to |
 | Category | peelable, root vegetable, leafy vegetable | Trait (set of properties) | Avoids writing actions per ingredient |
-| State | Combination of the doneness, browning, shape and prep axes | State type | Makes missing steps, wrong order and undercooking type errors |
+| State | Combination of the doneness, browning, form, skin, shell, surface, hydration and temp axes | State type | Makes missing steps, wrong order and undercooking type errors |
 | Properties | Density, unit weight, water content; for the estimates, typical heating time and hardness | Attribute values (`props`); the data of the estimates in an `estimates` section | Unit conversion; the estimates of time, order and liquid ([reference/estimates.md](../reference/estimates.md)) |
 | Things known only while cooking | Actual heating time, doneness | Range (`15..20 min`) + value at cooking time | The schedule is built with ranges and fixed while cooking (waiting for sensors is external integration) |
 
@@ -148,7 +153,7 @@ trait Peelable
 trait Root
 
 ingredient Carrot : Root, Peelable, SkinEdible {
-  axes: doneness, shape, prep        // the axes it uses (browning can be left out, and so on)
+  axes: doneness, form, skin, surface, temp   // the axes it uses (browning can be left out, and so on)
   props {
     density:  0.6 g/ml
   }
@@ -164,7 +169,7 @@ ingredient Carrot : Root, Peelable, SkinEdible {
   }
 }
 
-action simmer(x: Food<Vegetable, shape: cut>, time: Time) -> x<doneness: done> {
+action simmer(x: Food<Vegetable, form: pieces>, time: Time) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
 }
@@ -307,7 +312,7 @@ kitchen myHome {
 - **Actions require "place + tool + hands"**: this is declared with `uses` in the action signature. `fry` needs one burner + frying pan + hands; `slice` needs a counter + cutting board + hands.
 
   ```
-  action slice(x: Food<shape: peeled>, t: Length = 3 mm) -> x<shape: cut(slice, t)> {
+  action slice(x: Food<skin: removed>, t: Length = 3 mm) -> x<form: pieces(slice, t)> {
     uses hands, Counter, CuttingSurface
     takes 2 min
   }
@@ -336,7 +341,7 @@ kitchen myHome {
 - **Alternative methods (`variant`): fallbacks when equipment is missing**: one action lists alternatives that differ only in the equipment they use, their duration and their dirt (`uses`, `takes`, `leaves`). The input and output types are the same (this is not name overloading; §4.3). A variant has no `steps`: an alternative that is a sequence of other actions is written as its own action with `steps` (§4.3).
 
   ```
-  action cookRice(x: Rice<prep has soaked>) -> CookedRice {
+  action cookRice(x: Rice<hydration: soaked>) -> x<doneness: done> {
     variant cooker {                       // rice cooker
       uses RiceCooking
       takes 42..54 min @unattended
@@ -587,7 +592,7 @@ Units, ingredients, actions, kinds of equipment and steps can be defined with th
 Steps are reused as an action whose body is `steps { ... }`. Its parameters and its output are written as for any action (§4.4), and each call expands the steps into the DAG, so the steps are checked where it is used. Names bound inside the steps stay inside them; the caller sees only the output.
 
 ```
-action prepOnion(x: Food<Peelable, shape: whole>) -> x<shape: cut(dice, 3 mm)> {
+action prepOnion(x: Food<Peelable, form: whole>) -> x<form: pieces(dice, 3 mm)> {
   steps {
     let peeled = peel(x)
     let cubed = cut(peeled, style: dice)
@@ -657,31 +662,32 @@ The names of `std` that the core gives a meaning to (`Food`, `hands`, `Hazard`, 
 ```
 Pork<belly>                    // a cut
 Pork<Fatty>                    // a trait of cuts (any fatty cut)
-Onion<shape: peeled>           // a state (exactly that value)
-Onion<shape: cut>              // a state (cut, in any way)
+Onion<skin: removed>           // a state (exactly that value)
+Onion<form: pieces>            // a state (cut, in any way)
 Food<doneness >= done>         // a comparison on an ordered axis
-Rice<prep has washed>          // in the set of steps done
-Pork<belly, doneness: raw, shape: cut(slice, 3 mm)>   // a combination
+Rice<surface has wet>          // in the set of items
+Rice<surface lacks wet>        // not in the set of items
+Pork<belly, doneness: raw, form: pieces(slice, 3 mm)>   // a combination
 ```
 
 - **A cut is written bare, at the front**: something with only a name and no `:` or comparison is a cut (or a cut trait). It cannot be written for an ingredient that has no cuts.
-- **A state is "axis + operator + value"**: `:` means exactly that value (if the arguments are left out, as in `cut`, any arguments match), `>=` / `<=` compare on an ordered axis, and `has` tests whether something is in the set of done steps.
+- **A state is "axis + operator + value"**: `:` means exactly that value (if the arguments are left out, as in `pieces`, any arguments match), `>=` / `<=` compare on an ordered axis, and `has` and `lacks` test whether an item is in a set.
 - **Cuts and traits are told apart by name resolution**: cuts are declared inside the ingredient's definition and traits in a namespace, so the definitions tell them apart. If a cut and a trait have the same name, it is an error at definition time. There is a convention that cuts start lowercase and traits start uppercase (naming in §4.4), but the language does not rely on case.
-- **An axis you did not write matches anything**: in an input type it means "anything is fine"; in an action's output it means "carried over from the input". If `fry`'s output only names `doneness`, the shape and the cut stay as they were.
+- **An axis you did not write matches anything**: in an input type it means "anything is fine"; in an action's output it means "carried over from the input". If `fry`'s output only names `doneness`, the form and the cut stay as they were.
 
 **Action definitions**
 
 ```
-action fry(x: Food<shape != inShell>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light> {
+action fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium) -> x<doneness: done, browning: light> {
   uses hands, HeatSource<stovetop>, FryingPan<heated: heat>
   takes time
   leaves: oil on FryingPan
 }
 ```
 
-- **A food parameter is `name: Food<...>` or `name: Ingredient<...>`**: `Food` is a compiler-known name for any ingredient; an ingredient name (or an alias) takes only that ingredient. A one-letter name has no special meaning: a parameter typed `T<shape: peeled>` with no definition named `T` is `NAM001`. A parameter typed with a trait or a kind alone (`t: Tool`) is an equipment parameter.
-- **The output names a food parameter**: `-> x<effects>` gives the value passed for `x` with the effects applied, and `-> x` returns it unchanged. An effect is `axis: value`, `axis has item` or the name of a part; a comparison, alternatives with `|`, `contains` and a trait are `TYP028 effectForm`, at the definition. The value of an effect may be a parameter or a call such as `shape: cut(style, size)`. A tuple output gives one value per element, each naming the parameter and one part: `-> (x<collar>, x<back>)`.
-- **A conversion names an ingredient type**: an output that is an ingredient type, as in `cookRice(x: Rice<prep has soaked>) -> CookedRice`, gives a new value of that ingredient (§4.1). It takes no `<...>`.
+- **A food parameter is `name: Food<...>` or `name: Ingredient<...>`**: `Food` is a compiler-known name for any ingredient; an ingredient name (or an alias) takes only that ingredient. A one-letter name has no special meaning: a parameter typed `T<skin: removed>` with no definition named `T` is `NAM001`. A parameter typed with a trait or a kind alone (`t: Tool`) is an equipment parameter.
+- **The output names a food parameter**: `-> x<effects>` gives the value passed for `x` with the effects applied, and `-> x` returns it unchanged. An effect is `axis: value`, `axis has item`, `axis lacks item` or the name of a part; a comparison, alternatives with `|`, `contains` and a trait are `TYP028 effectForm`, at the definition. The value of an effect may be a parameter or a call such as `form: pieces(style, size)`. A tuple output gives one value per element, each naming the parameter and one part: `-> (x<collar>, x<back>)`.
+- **A conversion names an ingredient type**: an output that is an ingredient type, as in `mixBatter(x: Egg, y: Milk) -> Batter`, gives a new value of that ingredient made from the foods passed to it (§4.1). It takes no `<...>`.
 - **`takes` is the one place of a duration**: `takes EXPR` gives the duration of the action or of the variant it stands in. `EXPR` is a time, a range of times, the name of a parameter, or a call of a built-in function, evaluated for each call; something that is not a time is `TYP001`. The name of a parameter gives it no meaning: an action lasts what its `takes` says. An action that a recipe can call and that has no `takes` and no `steps` is `TYP032 durationMissing` (the exceptions are an action with `combine: true`, and `clean` and `wipe`, whose time comes from the equipment). `uses` lists only what the action uses.
 - **`@unattended`** goes on the `takes` line, on a `variant` or on the action.
 
@@ -706,12 +712,12 @@ unit ml   : Volume = base
 unit tbsp          = 15 ml
 
 ingredient Onion : Peelable {
-  axes: doneness, browning, shape, prep
+  axes: doneness, browning, form, skin, surface, temp
 }
 
 kind IHStove : Place, Stove, HeatSource<stovetop>
 
-action slice(x: Onion<shape: peeled>, t: Length = 3 mm) -> x<shape: cut(slice, t)> {
+action slice(x: Onion<skin: removed>, t: Length = 3 mm) -> x<form: pieces(slice, t)> {
   uses hands, Counter, CuttingSurface
   takes 2 min
 }
@@ -781,7 +787,7 @@ recipe sweetOmelet(servings: [unstated])
 - **A recipe is a function with a typed output**: it returns the recipe's result as a value, which becomes an ingredient of another recipe or a menu. Passing along the parts of a butchered fish or animal (§4.1) uses the same mechanism.
   - **The output has the same type as an ingredient**: there is no special type like `Dish<...>`. By §4.1's "mixing makes a new value", curry becomes a value of the ingredient "curry".
   - **The output type is what the body gives, or what `->` declares**: no type is made from the name of a recipe. The type of `make curry` is the type of the last step of `curry`'s body (a curry is a `Mixture`). A recipe can also have several outputs.
-  - **A declared output type is checked against the last step**: `-> X` takes a defined ingredient or alias only (`Mixture` and `Assembly` included); another name is `NAM001`. The result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. The check runs each time the recipe is evaluated, also when a menu makes it. A value with arguments matches the arguments that are written (`shape: cut` accepts any cut). The type can also ask for ingredients of a mixture: `-> Mixture<contains Onion<shape: cut>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
+  - **A declared output type is checked against the last step**: `-> X` takes a defined ingredient or alias only (`Mixture` and `Assembly` included); another name is `NAM001`. The result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. The check runs each time the recipe is evaluated, also when a menu makes it. A value with arguments matches the arguments that are written (`form: pieces` accepts any cut). The type can also ask for ingredients of a mixture: `-> Mixture<contains Onion<form: pieces>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
 
     ```
     recipe curry(servings: 4) -> Mixture<contains Onion<doneness: done>> { ... }   // the output type made explicit
@@ -866,7 +872,7 @@ menu katsuCurryNight(people: 4) {
 - **Waves**: `serve name { ... }`. The second and later waves get `after earlierWave + interval`, where the earlier wave is a `serve` written before it in the same menu. A menu without a `serve` gives the info `ASM002 noPlating`.
 - **Serving time**: not written in the code. It is given as the build condition `--serve-at` (§4.2).
 - **A single recipe**: if the recipe has a default vessel (such as `@vessel(DeepPlate or Donburi)`), plating and a wave are filled in automatically as a one-dish menu. When used from a menu, the menu's `plate` takes priority.
-- **Sharing**: tasks that cut the same ingredient the same way are combined automatically by the scheduler, with no notation. When something made once is divided (chashu and so on), make it in the menu, divide it with `split`, and pass each part to a recipe as an argument. Recipes can take ingredients as arguments (`recipe ramen(chashu: Chashu<shape: cut>)`).
+- **Sharing**: tasks that cut the same ingredient the same way are combined automatically by the scheduler, with no notation. When something made once is divided (chashu and so on), make it in the menu, divide it with `split`, and pass each part to a recipe as an argument. Recipes can take ingredients as arguments (`recipe ramen(chashu: Chashu<form: pieces>)`).
 
 ### 4.6 File units and extension
 
@@ -1170,8 +1176,8 @@ ozen build menus.curryNight menus.yakisobaLunch -k home   # several at once
 - **The AST and the IR are different things**: the AST is the source of truth for editing (close to how the syntax looks), and the IR is the product after checking (normalized, with a dependency graph and resource requirements).
 - **Text IR (in the style of LLVM IR)**: for debugging, test expectations and checking diffs. Implementing it first as one of the core's outputs makes it easier to write tests for the type checker and the scheduler. It is not made the source of truth.
   ```
-  %o1 = slice  %onion : Onion<shape: peeled> -> Onion<shape: cut(slice, 3 mm)>  [hands, Counter, CuttingSurface 2m]
-  %o2 = fry    %o1    : Onion<shape: cut> -> Onion<doneness: done>             [hands, HeatSource<stovetop>, FryingPan 10m]
+  %o1 = slice  %onion : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed>  [hands, Counter, CuttingSurface 2m]
+  %o2 = fry    %o1    : Onion<form: pieces> -> Onion<doneness: done>             [hands, HeatSource<stovetop>, FryingPan 10m]
   ```
 - **JSON**: a view for handing data to the UI and other programs. The DAG is a node array + references by integer ID (+ an edge table if needed). The node kind is the `"op"` tag. Quantities are `{value, unit}` (rational numbers are `{num, den}`). It includes `schemaVersion`, which is 3 since 0.4: the result has the field `estimates` (whether the estimates are on, their version and the sources they used). Version 2 (0.3) gave a plated input the label of its dish as the key `dish`, let a plate list a choice among its inputs, and made a composite's type show its leaves only.
 - **For devices (external integration)**: added when work starts on integration with robots and cooking appliances. Until then, only the text IR dump and JSON.
@@ -1532,7 +1538,7 @@ Worked back from the 5 reference menus (§12.1).
   - Waiting: chill, let stand
   - Finishing: serve onto dishes, layer (assembly)
   - Cleanup and leftovers: wash tools and dishes (`clean`), wipe (`wipe`), `store`, `discard`
-  - Naming: washing an ingredient is `wash` ("washed" is added to the prep axis). Whether rice is "polished" or "washed" in the text is chosen by the phrase file from the ingredient's trait (grain) (§7.1)
+  - Naming: washing an ingredient is `wash` (`wet` is added to the surface axis, and `drain` takes it away). Whether rice is "polished" or "washed" in the text is chosen by the phrase file from the ingredient's trait (grain) (§7.1)
   - Heat level (low, medium, high) is not a unit but an argument (an enum) of the heating actions
 - **Ingredients (about 30)**
   - Staples: rice, steamed Chinese noodles, naan (store-bought)
