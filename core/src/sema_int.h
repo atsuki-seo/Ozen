@@ -6,7 +6,7 @@
 
 #include "estimate_req.h"
 #include "lang.h"
-#include "limits.h"
+#include "limit.h"
 #include "sema.h"
 #include "text.h"
 

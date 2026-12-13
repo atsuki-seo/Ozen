@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
-#ifndef OZNI_LIMITS_H
-#define OZNI_LIMITS_H
+#ifndef OZNI_LIMIT_H
+#define OZNI_LIMIT_H
 
 #include "ctx.h"
 

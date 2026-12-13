@@ -3,7 +3,7 @@
 
 #include "estimate.h"
 #include "lang.h"
-#include "limits.h"
+#include "limit.h"
 #include "plan.h"
 #include "sema.h"
 #include "sema_int.h"

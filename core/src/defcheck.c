@@ -3,7 +3,7 @@
 
 #include "defcheck.h"
 #include "lang.h"
-#include "limits.h"
+#include "limit.h"
 #include "resolve.h"
 #include "text.h"
 

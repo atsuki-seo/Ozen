@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "lang.h"
-#include "limits.h"
+#include "limit.h"
 #include "resolve.h"
 #include "sema.h"
 #include "sema_int.h"

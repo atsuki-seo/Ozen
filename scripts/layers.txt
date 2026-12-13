@@ -32,8 +32,8 @@ core/src/defcheck.c	check
 core/src/defcheck.h	check
 core/src/fields.def	check
 core/src/levels.c	check
+core/src/limit.h	check
 core/src/limits.c	check
-core/src/limits.h	check
 core/src/limits.def	check
 core/src/lex.c	check
 core/src/lex.h	check
