@@ -948,10 +948,10 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
 `minDoneness` (the lowest `doneness` at which it may be served; `raw` only for a food without the
-axis `doneness`), `safeDoneness` (the older name of `minDoneness`, read after it), `refuse` (the
-share thrown away) and `size` (a `Length`: the longest dimension of the whole food; a cut of the
-whole food to a written size above it is `cutLarger`, TYP040, a warning, or an info where the
-written range only reaches above it, and a warning with `--strict`).
+axis `doneness`), `refuse` (the share thrown away) and `size` (a `Length`: the longest dimension
+of the whole food; a cut of the whole food to a written size above it is `cutLarger`, TYP040, a
+warning, or an info where the written range only reaches above it, and a warning with
+`--strict`).
 
 The section `estimates` holds the data of the estimates. The language checks its syntax and the
 annotations written inside it, but not its fields: the estimates check them, and
@@ -1298,6 +1298,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `action cook(x: Food) -> CookedRice` | `conversion of one food` | `alias of a state` | an alias of a state and an effect: `alias CookedRice = Rice<doneness: done>`, `-> x<doneness: done>`; an output that names another type stays for an action with `combine: true` or `structural: true` and for one with two or more food parameters |
 | `allow: ["vagueAmount"]` in an `options` block | `string in allow, warn, deny` | `a name` | the name without quotes: `allow: [vagueAmount]` |
 | `toss(x)`, or `toss` after a pipe | `toss()` | `mix` | `mix(x)` |
+| `safeDoneness: par` inside `props` | `props.safeDoneness` | `minDoneness` | the field `minDoneness: par`; an ingredient that writes neither is served safely at `done` when it is `Hazard` and at `raw` otherwise |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter

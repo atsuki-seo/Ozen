@@ -1276,7 +1276,7 @@ static void min_doneness(checker *k, ozni_index decl) {
   }
   decl_ref self = {k->mod, k->file, decl};
   const ozni_node *dn = own(k, decl);
-  if (written == 0 && written_doneness(k, decl, "safeDoneness") == 0 && dn->name_end > dn->name_start &&
+  if (written == 0 && dn->name_end > dn->name_start &&
       !descends(k, self, LANG(RawEdible), OZNI_N_Trait, 0) && descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
     ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
     report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
