@@ -1,0 +1,19 @@
+ingredient Offal : Hazard {
+  axes: form, surface, temp
+  initial: { temp: room }
+}
+ingredient Roe : Hazard {
+  axes: form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+recipe roe {
+  ingredients {
+    roe: Roe 50 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { roe }
+  }
+}

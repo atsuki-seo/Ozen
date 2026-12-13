@@ -1,0 +1,30 @@
+ingredient Oyster : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Sprout : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+  }
+}
+recipe oysters {
+  ingredients {
+    oyster: Oyster 6 pcs
+  }
+  serve main {
+    plate perPerson on FlatPlate { oyster }
+  }
+}
+recipe sprouts {
+  ingredients {
+    sprout: Sprout 100 g
+  }
+  serve main {
+    plate perPerson on Bowl { sprout }
+  }
+}

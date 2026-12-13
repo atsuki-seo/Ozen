@@ -5,7 +5,7 @@ ingredient Mayo : Sauce {
   contains: { Egg: 10..20 % }
 }
 ingredient Offal : Hazard {
-  axes: form, surface, temp
+  axes: doneness, form, surface, temp
   initial: { temp: room }
 }
 ingredient Paste {

@@ -602,7 +602,12 @@ windows of waiting):
   `diag_retired.def` into `ozni_diag_retired`, which no code calls until P2-1.
 - P2-2: which goldens' verdicts change when the check reads `minDoneness` with D8's default (expected: none but those
   of the new rules, since no input writes `safeDoneness: raw` and the three that write `safeDoneness` test the field
-  itself); the count is written here.
+  itself); the count is written here. Recorded: one golden, `composite/convert-traits` (its `Offal` gains the axis, so
+  the raw offal is `SAF001`; its paste of buri and salt is no longer `SAF001`, since a conversion's output that writes
+  nothing takes the highest `minDoneness` of its inputs, `raw` here, where the range start checked any derived `Hazard`
+  against `done`); no sample. Decided while doing it: an output that writes its own value (or `RawEdible`) keeps it,
+  as `SafePaste` of that golden did, and an ingredient with `contains:` that writes nothing takes the highest value of
+  what it contains, so a raw `Aibiki` (`parts/aibiki-contains`) stays `SAF001`.
 - P2-4: how many schedules change when `RawEdible` follows `minDoneness` (`Onion`, `Carrot`, `Dashi`, the six
   seasonings and the user's ingredients that are neither `Hazard` nor written `RawEdible` become `RawEdible`); the
   count is written here.
@@ -860,7 +865,7 @@ windows of waiting):
 
 | Golden or context | Change | Phase | S items |
 | --- | --- | --- | --- |
-| every context of the definitions' paths (`check.emit-definitions`, `check.emit-all`, the masks, `debug.definitions`, `render`) and `check.emit-signatures` | the fields and the registry gain `minDoneness`, `separates`, `absorbs`, `size` and the six codes; the std's ingredients gain `minDoneness` and `size`, `boil`, `parboil`, `deepFry`, `cookRice` their new signatures and fields, `boilFromCold` is new; then `safeDoneness` and the std's written `RawEdible` go | 2–5 | S16, S23, S52, S54, S76, S81, S85, S88 |
+| every context of the definitions' paths (`check.emit-definitions`, `check.emit-all`, the masks, `debug.definitions`, `render`) and `check.emit-signatures` | the registry gains the six codes (the fields are not in these paths: `debug.fields` holds them); the std's ingredients gain `minDoneness` and `size`, `boil`, `parboil`, `deepFry`, `cookRice` their new signatures and fields, `boilFromCold` is new; then `safeDoneness` and the std's written `RawEdible` go | 2–5 | S16, S23, S52, S54, S76, S81, S85, S88 |
 | `<global> \| debug.fields`, `<global> \| debug.embedded-std` | the new fields; the std's data and actions | 2–5 | S16, S23, S52, S54, S76 |
 | goldens and samples that serve raw rice, potato or bean sprouts (counted at P2-3) | `SAF001` | 2 | S24 |
 | goldens with a kitchen whose schedule cuts or holds an onion, a carrot, dashi, a seasoning or a user's ingredient that becomes `RawEdible` after soil or a smell (counted at P2-4) | the rules `afterSoiled` and `afterSmelly` insert or move a wash (`SCH006`) | 2 | S25 |
@@ -881,7 +886,7 @@ windows of waiting):
 | the 3 inputs with `safeDoneness` and the 6 with `RawEdible` (a part's `traits:` among them) | the codemod writes `minDoneness`; positions move | 5 | S82, S83 |
 | `removed/*` goldens added for D24 | `SYN018` with the replacement | 5 | S82, S83 |
 | `removed/retired-select` (and `tests/cli/lr-retired-select.sh`) and any input that writes a name of the 9 old retired codes | `NAM017` at the name | 2 | S95 |
-| `composite/convert-traits` | its `Offal` gets the axis `doneness`: `SAF001` for the raw offal | 2 | S97, S98 |
+| `composite/convert-traits` | its `Offal` gets the axis `doneness`: `SAF001` for the raw offal; the paste of buri and salt loses its `SAF001` (§3.1) | 2 | S97, S98 |
 | goldens that serve beef seared or rare, or a parboiled potato (counted at P2-3) | `SAF006` where beef had `SAF001`, or where a potato had nothing | 2 | S110 |
 | goldens with a value discarded and then put in a bound list (counted at P2-7) | `LIN001` | 2 | S109 |
 
@@ -1357,6 +1362,16 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Phase gate P0: push `91ad5d0f` (the start); ci.yml run 49086445852 and agents.yml run 49086445838 succeeded.
 - Changed output: tests/golden/removed/retired-select.ozen --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime | * | a name of a retired code in the options or an annotation is NAM017, and the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
 - Changed output: tests/golden/removed/retired-select.ozen | * | the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
+- Changed output: <global> | debug.fields | an ingredient's props and a part's props have the field minDoneness (S16, S112)
+- Changed output: tests/golden/composite/convert-traits.ozen | * | the input gives Offal the axis doneness, since a Hazard ingredient without it is TYP013 (S97), so the raw offal is SAF001; the paste of buri and salt takes the highest minDoneness of its inputs, raw, and is no longer SAF001 (S98)
+- Changed output: tests/golden/safety/min-doneness-field.ozen | * | new golden: minDoneness takes a value of doneness, another word is TYP013 (S16)
+- Changed output: tests/golden/safety/min-doneness-no-axis.ozen | * | new golden: a food without the axis doneness takes minDoneness: raw only, for the ingredient and its part (S17)
+- Changed output: tests/golden/safety/min-doneness-served.ozen | * | new golden: a leaf below its minDoneness is SAF001 at the plating and at the end of a recipe, and one at it is not (S18, S102)
+- Changed output: tests/golden/safety/min-doneness-hazard-raw.ozen | * | new golden: SAF001 reads minDoneness alone, not Hazard (S19)
+- Changed output: tests/golden/safety/min-doneness-transition.ozen | * | new golden: safeDoneness and a written RawEdible come before the default, and a written minDoneness before both (S21, S113)
+- Changed output: tests/golden/safety/min-doneness-mixture.ozen | * | new golden: each leaf of a mixture is checked against its own minDoneness (S22)
+- Changed output: tests/golden/safety/min-doneness-part.ozen | * | new golden: a part's minDoneness is read before its ingredient's (S112)
+- Changed output: tests/golden/safety/hazard-no-doneness.ozen | * | new golden: a Hazard ingredient without the axis doneness and without minDoneness: raw is TYP013 at its name (S97)
 
 ---
 

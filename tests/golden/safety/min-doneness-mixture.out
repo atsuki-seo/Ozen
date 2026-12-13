@@ -1,0 +1,12 @@
+info SCH009 criticalPath min-doneness-mixture.ozen:10:8-10:13 args=["0 s"]: critical path
+error SAF001 undercooked min-doneness-mixture.ozen:15:14-15:40 args=["Sprout", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1
+recipe salad
+  lettuce : Lettuce 100 g
+  sprout : Sprout 50 g
+  %1 = combine([lettuce, sprout]) : Mixture<contains Lettuce, contains Sprout> 150 g
+info SCH009 criticalPath min-doneness-mixture.ozen:10:8-10:13 args=["0 s"]: critical path
+error SAF001 undercooked min-doneness-mixture.ozen:15:14-15:40 args=["Sprout", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

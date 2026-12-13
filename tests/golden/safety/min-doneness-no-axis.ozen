@@ -1,0 +1,29 @@
+ingredient Jelly {
+  axes: form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Konjac {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: done
+  }
+  parts {
+    skin {
+      props {
+        minDoneness: par
+      }
+    }
+  }
+}
+recipe dessert {
+  ingredients {
+    jelly: Jelly 100 g
+  }
+  serve main {
+    plate perPerson on Bowl { jelly }
+  }
+}

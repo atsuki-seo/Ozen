@@ -1,0 +1,20 @@
+ingredient Scallop : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: par
+  }
+}
+ingredient Clam : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: cooked
+  }
+}
+recipe steamed {
+  ingredients {
+    scallop: Scallop 100 g
+  }
+  let blanched = parboil(scallop, 2 min)
+}

@@ -1,0 +1,45 @@
+ingredient Tuna : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  parts {
+    akami {
+      props {
+        minDoneness: raw
+      }
+    }
+    kama
+  }
+}
+ingredient Shiso : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+  parts {
+    stem {
+      props {
+        minDoneness: done
+      }
+    }
+    leaf
+  }
+}
+recipe tuna {
+  ingredients {
+    akami: Tuna<akami> 100 g
+    kama: Tuna<kama> 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { akami, kama }
+  }
+}
+recipe shiso {
+  ingredients {
+    stem: Shiso<stem> 10 g
+    leaf: Shiso<leaf> 10 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { stem, leaf }
+  }
+}

@@ -1,9 +1,9 @@
 info SCH009 criticalPath convert-traits.ozen:27:8-27:13 args=["60 s"]: critical path
 error TYP014 vesselLiquid convert-traits.ozen:33:36-33:40 args=["mayo", "FlatPlate"]: vessel liquid
+error SAF001 undercooked convert-traits.ozen:33:42-33:47 args=["Offal", "raw"]: undercooked
 info SCH009 criticalPath convert-traits.ozen:36:8-36:14 args=["780 s"]: critical path
 error SAF001 undercooked convert-traits.ozen:43:36-43:41 args=["Paste", "raw"]: undercooked
 info SCH009 criticalPath convert-traits.ozen:46:8-46:12 args=["180 s"]: critical path
-error SAF001 undercooked convert-traits.ozen:55:36-55:41 args=["Paste", "raw"]: undercooked
 info SCH009 criticalPath convert-traits.ozen:58:8-58:12 args=["180 s"]: critical path
 info SCH009 criticalPath convert-traits.ozen:68:8-68:11 args=["210 s"]: critical path
 error SAF001 undercooked convert-traits.ozen:76:36-76:41 args=["Paste", "raw"]: undercooked

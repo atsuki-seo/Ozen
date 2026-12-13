@@ -1,0 +1,44 @@
+ingredient Scallop : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    safeDoneness: par
+  }
+}
+ingredient Hamachi : Fish, Hazard, RawEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+}
+ingredient Kampachi : Fish, Hazard, RawEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+  }
+}
+ingredient Hotate : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    safeDoneness: done
+    minDoneness: raw
+  }
+}
+recipe written {
+  ingredients {
+    scallop: Scallop 100 g
+    hamachi: Hamachi 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { scallop, hamachi }
+  }
+}
+recipe both {
+  ingredients {
+    kampachi: Kampachi 100 g
+    hotate: Hotate 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { kampachi, hotate }
+  }
+}

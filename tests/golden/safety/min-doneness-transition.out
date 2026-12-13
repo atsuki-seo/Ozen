@@ -1,0 +1,6 @@
+info SCH009 criticalPath min-doneness-transition.ozen:27:8-27:15 args=["60 s"]: critical path
+error SAF001 undercooked min-doneness-transition.ozen:33:36-33:43 args=["Scallop", "raw"]: undercooked
+info SCH009 criticalPath min-doneness-transition.ozen:36:8-36:12 args=["60 s"]: critical path
+error SAF001 undercooked min-doneness-transition.ozen:42:36-42:44 args=["Kampachi", "raw"]: undercooked
+result error errors=2 warnings=0 infos=2
+exit 1
