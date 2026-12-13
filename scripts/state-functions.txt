@@ -20,7 +20,13 @@ comparison
 read_arg
 decl_param
 enum_slot
-slot_value
+food_slot
+slot_quantity
+food_verdict
+same_value
+same_args
+args_within
+slot_type_error
 arg_named
 both
 either
