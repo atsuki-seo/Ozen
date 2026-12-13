@@ -77,6 +77,8 @@ typedef struct food {
   bool unstated;
   bool converted;
   int inputs_min_doneness;
+  ozni_index soil_from;
+  bool altered;
   bool consumed;
   bool mentioned;
   bool portion;
@@ -500,6 +502,7 @@ void ozni_sema_put_rat(ozni_buf *b, ozni_rat r);
 void ozni_sema_put_dims(sema *s, ozni_buf *b, ozni_dimvec d);
 bool ozni_sema_dimensionless(ozni_dimvec d);
 void ozni_sema_put_qty(sema *s, ozni_buf *b, ozni_qty q);
+void ozni_sema_put_qty_arg(sema *s, ozni_buf *b, ozni_qty q);
 void ozni_sema_build_units(sema *s);
 bool ozni_sema_find_def(sema *s, ozni_index name, ozni_index *file, ozni_index *node);
 bool ozni_sema_find_from(sema *s, ozni_index from_file, ozni_index name, ozni_index *file, ozni_index *node);
@@ -535,11 +538,15 @@ void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozn
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req);
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
+void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, ozni_index on, const plate_info *info,
+                                ozni_qty per);
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node);
 bool ozni_sema_soiled(sema *s, const food *f);
 void ozni_sema_check_soil(sema *s, const food *f, ozni_index node);
 int ozni_sema_min_doneness(sema *s, const food *f);
-void ozni_sema_carry_min_doneness(sema *s, food *into, const food *from);
+void ozni_sema_carry_input(sema *s, food *into, const food *from);
+void ozni_sema_carry_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                            const ozni_index *pnames, const ozni_index *pnodes, uint32_t np);
 void ozni_sema_report_left(sema *s);
 void ozni_sema_finish_dish(sema *s);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);

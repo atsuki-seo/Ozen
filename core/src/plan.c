@@ -117,8 +117,8 @@ static uint32_t fitting_units(sema *s, const ozni_table *units, ozni_table *list
   if (holding == 0 && node->src != 0) {
     const sched_unit *su = ozni_table_get(units, *(const uint32_t *)ozni_table_get(lists, first));
     ozni_buf lb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
-    ozni_sema_put_qty(s, &lb, best_load);
-    ozni_sema_put_qty(s, &cb, best_cap);
+    ozni_sema_put_qty_arg(s, &lb, best_load);
+    ozni_sema_put_qty_arg(s, &cb, best_cap);
     if (lb.failed || cb.failed) {
       s->c->oom = true;
     } else {

@@ -1725,19 +1725,17 @@ void ozni_sema_check_medium_fields(sema *s, ozni_index file, ozni_index anode) {
     if (!medium_field(s, nd(s, file, c))) {
       continue;
     }
-    ozni_index v = nd(s, file, c)->first;
-    while (v != 0 && nd(s, file, v)->kind == OZNI_N_Annotation) {
-      v = nd(s, file, v)->next;
-    }
-    if (v == 0 || nd(s, file, v)->kind != OZNI_N_Name) {
-      continue;
-    }
-    ozni_index param = 0;
-    for (ozni_index p = nd(s, file, anode)->first; p != 0 && param == 0; p = nd(s, file, p)->next) {
-      param = nd(s, file, p)->kind == OZNI_N_Param && nd(s, file, p)->text == nd(s, file, v)->text ? p : 0;
-    }
-    if (param == 0 || param == subject || !ozni_sema_food_param(s, file, param)) {
-      effect_form(s, file, anode, nd(s, file, v)->span.start, nd(s, file, v)->span.end);
+    for (ozni_index v = nd(s, file, c)->first; v != 0; v = nd(s, file, v)->next) {
+      if (nd(s, file, v)->kind != OZNI_N_Name) {
+        continue;
+      }
+      ozni_index param = 0;
+      for (ozni_index p = nd(s, file, anode)->first; p != 0 && param == 0; p = nd(s, file, p)->next) {
+        param = nd(s, file, p)->kind == OZNI_N_Param && nd(s, file, p)->text == nd(s, file, v)->text ? p : 0;
+      }
+      if (param == 0 || param == subject || !ozni_sema_food_param(s, file, param)) {
+        effect_form(s, file, anode, nd(s, file, v)->span.start, nd(s, file, v)->span.end);
+      }
     }
   }
 }

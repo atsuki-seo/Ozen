@@ -300,6 +300,43 @@ void ozni_sema_put_qty(sema *s, ozni_buf *b, ozni_qty q) {
   }
 }
 
+static void put_rat_arg(ozni_buf *b, ozni_rat r) {
+  ozni_buf probe = {.a = b->a};
+  ozni_sema_put_rat(&probe, r);
+  bool fraction = !probe.failed && ozni_memchr(probe.p, '/', probe.len) != nullptr && r.den > 0;
+  ozni_buf_discard(&probe);
+  if (!fraction) {
+    ozni_sema_put_rat(b, r);
+    return;
+  }
+  uint64_t num = r.num < 0 ? (uint64_t)0 - (uint64_t)r.num : (uint64_t)r.num, den = (uint64_t)r.den;
+  uint64_t whole = num / den;
+  ozni_u128 rest = ozni_u128_mul64(num % den, 10);
+  uint64_t tenths = rest.hi == 0 ? (rest.lo + den / 2) / den : 10;
+  if (tenths >= 10) {
+    whole++;
+    tenths = 0;
+  }
+  if (r.num < 0) {
+    ozni_buf_puts(b, "-");
+  }
+  ozni_buf_putu(b, whole);
+  ozni_buf_puts(b, ".");
+  ozni_buf_putu(b, tenths);
+}
+
+void ozni_sema_put_qty_arg(sema *s, ozni_buf *b, ozni_qty q) {
+  put_rat_arg(b, q.v.lo);
+  if (ozni_rat_cmp(q.v.lo, q.v.hi) != 0) {
+    ozni_buf_puts(b, "..");
+    put_rat_arg(b, q.v.hi);
+  }
+  if (!ozni_sema_dimensionless(q.d)) {
+    ozni_buf_puts(b, " ");
+    ozni_sema_put_dims(s, b, q.d);
+  }
+}
+
 static ozni_index dim_name_text(sema *s, ozni_dimvec d) {
   if (ozni_sema_dimensionless(d)) {
     return ozni_sema_intern(s, "Dimensionless", 13);
@@ -1579,8 +1616,8 @@ static bool amount_left(const food *f, ozni_qty *out) {
 static void insufficient(sema *s, ozni_str name, ozni_qty need, ozni_qty have, ozni_index file,
                          const ozni_node *at) {
   ozni_buf nb = {.a = s->c->allocator}, hb = {.a = s->c->allocator};
-  ozni_sema_put_qty(s, &nb, need);
-  ozni_sema_put_qty(s, &hb, have);
+  ozni_sema_put_qty_arg(s, &nb, need);
+  ozni_sema_put_qty_arg(s, &hb, have);
   if (nb.failed || hb.failed) {
     s->c->oom = true;
   } else {
@@ -2320,7 +2357,10 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
   }
   if (ozni_sema_dim_index(s, bn->text) >= 0) {
     ozni_qty v;
-    return !ozni_sema_value_qty(s, vfile, vnode, &v) || check_qty(s, v, tfile, tnode, name, vfile, vnode);
+    if (!ozni_sema_value_qty(s, vfile, vnode, &v)) {
+      return vn->kind != OZNI_N_Quantity || qty_of(s, mod_at_node(s, vfile, vnode), vfile, vnode, &v, true);
+    }
+    return check_qty(s, v, tfile, tnode, name, vfile, vnode);
   }
   if (declared && nd(s, df, dn)->kind == OZNI_N_Enum) {
     bool found = false;
@@ -4470,6 +4510,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     } else if (out != nullptr) {
       ozni_sema_apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
       ozni_sema_absorb(s, out, from, afile, anode, params, pnames, argnodes, np, file, call);
+      ozni_sema_carry_inputs(s, out, from, afile, anode, params, pnames, pnodes, np);
+      out->altered = true;
     } else if (!named && ozni_sema_find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {
       out = food_new_in(s, afile, nd(s, afile, output)->text);
@@ -4483,14 +4525,14 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
           const value *item = ozni_table_get(list, i);
           if (item->kind == V_FOOD) {
             inherit_traits(s, out, item->f);
-            ozni_sema_carry_min_doneness(s, out, item->f);
+            ozni_sema_carry_input(s, out, item->f);
           }
         }
         if (params[k].kind != V_FOOD) {
           continue;
         }
         inherit_traits(s, out, params[k].f);
-        ozni_sema_carry_min_doneness(s, out, params[k].f);
+        ozni_sema_carry_input(s, out, params[k].f);
         if (!sized && params[k].f->amount.known) {
           out->amount = params[k].f->amount;
           sized = true;
@@ -5790,7 +5832,7 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
         ozni_sema_label(v.f, n->text, (ozni_span){s->file, n->name_start, n->name_end});
         s->last = v;
         s->last_node = n->first;
-      } else if (v.kind == V_LIST && v.items != nullptr && ozni_table_count(v.items) > 0) {
+      } else if ((v.kind == V_LIST || v.kind == V_TUPLE) && v.items != nullptr && ozni_table_count(v.items) > 0) {
         s->last = v;
         s->last_node = n->first;
       }
@@ -6267,6 +6309,17 @@ static bool dish_vessel(const sema *s, const food *f) {
   return false;
 }
 
+static ozni_qty plate_share(sema *s, const ozni_node *pn) {
+  value pv;
+  if (str_is(S(s, pn->text), "shared")) {
+    return (ozni_qty){0};
+  }
+  if (lookup_local(s, ozni_sema_intern(s, "people", 6), &pv) && pv.kind == V_QTY && pv.q.known) {
+    return pv.q;
+  }
+  return s->servings;
+}
+
 static void eval_serve(sema *s, const ozni_node *serve) {
   ozni_index hold = named(s, LANG(HoldsLiquid));
   if (s->vessel_used != nullptr) {
@@ -6338,7 +6391,7 @@ static void eval_serve(sema *s, const ozni_node *serve) {
         bool used = one.f->consumed;
         consume(s, &one, s->file, reused ? 0 : c);
         reused = reused || used;
-        if (one.f->made_node == 0) {
+        if (one.f->made_node == 0 || one.f->altered) {
           ozni_sema_check_cooked(s, one.f, c);
           ozni_sema_check_soil(s, one.f, c);
         }
@@ -6364,6 +6417,10 @@ static void eval_serve(sema *s, const ozni_node *serve) {
       info.timing = ozni_sema_timing_of(s, plated[0]->made_file, plated[0]->made_node, &info.limit, &info.on);
     }
     allocate_vessels(s, pn, on, nplated > 0 ? plated[0] : nullptr, &info);
+    ozni_qty per = plate_share(s, pn);
+    for (uint32_t k = 0; k < nplated; k++) {
+      ozni_sema_plate_capacities(s, nd(s, s->file, info.items[k]), plated[k], on, &info, per);
+    }
     info.irn = ir_plate(s, pn->text, p, on, 0, plated, choices, counts, nplated);
     if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
       s->c->oom = true;
@@ -7103,6 +7160,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
   made_from(s, o, made_allergens);
   o->made_file = rfile;
   o->made_node = rnode;
+  o->altered = false;
   value out = {.kind = V_FOOD, .f = o};
   out.ref = record_step(s, action, shown, nshown, shown_names, o, nullptr, 0);
   return out;

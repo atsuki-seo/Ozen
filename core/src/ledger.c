@@ -107,13 +107,22 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **mis
   return true;
 }
 
+static bool field_names(sema *s, ozni_index afile, ozni_index anode, const char *field, ozni_index name) {
+  ozni_index at = field_first(s, afile, anode, field);
+  for (ozni_index v = at != 0 ? nd(s, afile, at)->first : 0; name != 0 && v != 0; v = nd(s, afile, v)->next) {
+    if (nd(s, afile, v)->kind == OZNI_N_Name && nd(s, afile, v)->text == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
                       const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
                       const ozni_node *call) {
-  ozni_index field = field_first(s, afile, anode, "absorbs");
-  ozni_index name = field != 0 && nd(s, afile, field)->first != 0 ? nd(s, afile, nd(s, afile, field)->first)->text : 0;
-  for (uint32_t k = 0; name != 0 && k < np; k++) {
-    if (k == from || pnames[k] != name || params[k].kind != V_FOOD || params[k].f == nullptr) {
+  for (uint32_t k = 0; k < np; k++) {
+    if (k == from || params[k].kind != V_FOOD || params[k].f == nullptr ||
+        !field_names(s, afile, anode, "absorbs", pnames[k])) {
       continue;
     }
     value both[2] = {{.kind = V_FOOD, .f = out}, params[k]};
@@ -127,22 +136,27 @@ void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_
     out->absorbed = true;
     out->sum_amount = sum;
     out->sum_volume = volume;
-    return;
   }
 }
 
-void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder) {
+static void amount_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder, bool mass) {
   for (uint32_t k = 0; k < leaves(f); k++) {
     ozni_qty part;
     bool seen = false;
     for (uint32_t j = 0; j < k && !seen; j++) {
-      seen = leaf(f, j)->type == leaf(f, k)->type && !ozni_sema_to_volume(s, leaf(f, j), &part, nullptr);
+      seen = leaf(f, j)->type == leaf(f, k)->type &&
+             !(mass ? ozni_sema_to_mass(s, leaf(f, j), &part) : ozni_sema_to_volume(s, leaf(f, j), &part, nullptr));
     }
-    if (!seen && !ozni_sema_to_volume(s, leaf(f, k), &part, nullptr)) {
+    if (!seen &&
+        !(mass ? ozni_sema_to_mass(s, leaf(f, k), &part) : ozni_sema_to_volume(s, leaf(f, k), &part, nullptr))) {
       ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, holder)};
       diag_node(s, OZNI_D_ASM_volumeUnknown, s->file, item, args, 2);
     }
   }
+}
+
+void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder) {
+  amount_unknown(s, item, f, holder, false);
 }
 
 static void step_load(sema *s, const value *params, uint32_t np, bool subject, bool mass, ozni_ir_load *load) {
@@ -174,6 +188,15 @@ static bool rice_cooking(sema *s, const kentry *e) {
   return e->snode != 0 && str_is(S(s, nd(s, e->sfile, e->snode)->text), LANG(RiceCookingSpec));
 }
 
+static bool mass_capacity(sema *s, ozni_qty cap) {
+  int mass = dim_named(s, LANG(Mass));
+  ozni_dimvec want = {{0}};
+  if (mass >= 0) {
+    want.e[mass] = 1;
+  }
+  return mass >= 0 && dims_equal(cap.d, want);
+}
+
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req) {
   step_load(s, params, np, false, false, &req->volume);
   step_load(s, params, np, true, false, &req->subject);
@@ -184,12 +207,16 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
   for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
     const kentry *e = ozni_table_get(s->kentries, k);
     ozni_qty cap;
-    if (!ozni_sema_entry_field(s, e, "capacity", &cap) || !req->volume.q.known || !dims_equal(cap.d, req->volume.q.d) ||
+    if (!ozni_sema_entry_field(s, e, "capacity", &cap)) {
+      continue;
+    }
+    bool by_mass = mass_capacity(s, cap);
+    if ((!by_mass && (!req->volume.q.known || !dims_equal(cap.d, req->volume.q.d))) ||
         !ozni_sema_kind_has(s, e->kfile, e->knode, req->file, nd(s, req->file, req->type), 0)) {
       continue;
     }
-    bool only = rice_cooking(s, e);
-    if (only ? req->subject.whole : req->volume.whole) {
+    bool only = !by_mass && rice_cooking(s, e);
+    if (by_mass ? req->mass.whole : only ? req->subject.whole : req->volume.whole) {
       return;
     }
     const ozni_node *at = nd(s, s->ir_call_file, s->ir_call_node);
@@ -197,7 +224,7 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
       if (params[p].kind == V_FOOD && params[p].f != nullptr) {
         ozni_index saved = s->file;
         s->file = s->ir_call_file;
-        ozni_sema_volume_unknown(s, at, params[p].f, nd(s, e->kfile, e->knode)->text);
+        amount_unknown(s, at, params[p].f, nd(s, e->kfile, e->knode)->text, by_mass);
         s->file = saved;
         seen++;
       }
@@ -210,9 +237,9 @@ bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni
   if (e == nullptr || !ozni_sema_entry_field(s, e, "capacity", cap)) {
     return true;
   }
-  const ozni_ir_load *l = dims_equal(cap->d, req->mass.q.d) && req->mass.whole ? &req->mass
-                          : rice_cooking(s, e)                                 ? &req->subject
-                                                                               : &req->volume;
+  const ozni_ir_load *l = dims_equal(cap->d, req->mass.q.d) && req->mass.q.known ? &req->mass
+                          : rice_cooking(s, e)                                    ? &req->subject
+                                                                                  : &req->volume;
   if (!l->q.known || !dims_equal(cap->d, l->q.d)) {
     return true;
   }
@@ -234,8 +261,8 @@ void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, co
       continue;
     }
     ozni_buf cb = {.a = s->c->allocator}, wb = {.a = s->c->allocator};
-    ozni_sema_put_qty(s, &cb, a->v.q);
-    ozni_sema_put_qty(s, &wb, whole);
+    ozni_sema_put_qty_arg(s, &cb, a->v.q);
+    ozni_sema_put_qty_arg(s, &wb, whole);
     ozni_index from = ozni_table_count(s->c->diags);
     if (cb.failed || wb.failed) {
       s->c->oom = true;
@@ -251,39 +278,78 @@ void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, co
   }
 }
 
-static void plate_capacity(sema *s, const ozni_node *item, const food *f, ozni_index vessel) {
-  for (ozni_index k = 0; s->knode != 0 && k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
-    ozni_qty cap;
-    if (nd(s, e->kfile, e->knode)->text != vessel || !ozni_sema_entry_field(s, e, "capacity", &cap)) {
+static void plate_capacity(sema *s, const ozni_node *item, const food *f, const kentry *e, ozni_qty per) {
+  ozni_index vessel = nd(s, e->kfile, e->knode)->text;
+  ozni_qty cap;
+  if (!ozni_sema_entry_field(s, e, "capacity", &cap)) {
+    return;
+  }
+  ozni_qty need;
+  bool whole = ozni_sema_to_volume(s, f, &need, nullptr);
+  if (!need.known || !dims_equal(need.d, cap.d) || (per.known && !ival_divide(need.v, per.v, &need.v))) {
+    return;
+  }
+  if (!whole) {
+    ozni_sema_volume_unknown(s, item, f, vessel);
+  }
+  bool over = ozni_rat_cmp(need.v.hi, cap.v.lo) > 0;
+  if (over || !whole) {
+    ozni_buf pb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
+    ozni_sema_put_qty_arg(s, &pb, need);
+    ozni_sema_put_qty_arg(s, &cb, cap);
+    ozni_index from = ozni_table_count(s->c->diags);
+    if (pb.failed || cb.failed) {
+      s->c->oom = true;
+    } else {
+      ozni_str args[3] = {S(s, vessel), {pb.p, (uint32_t)pb.len}, {cb.p, (uint32_t)cb.len}};
+      diag_node(s, OZNI_D_SCH_vesselOverflow, s->file, item, args, 3);
+    }
+    if (!over) {
+      ozni_sema_possible_since(s, from);
+    }
+    ozni_buf_discard(&pb);
+    ozni_buf_discard(&cb);
+  }
+}
+
+void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, ozni_index on, const plate_info *info,
+                                ozni_qty per) {
+  if (s->knode == 0) {
+    return;
+  }
+  const kentry *done[16];
+  uint32_t ndone = 0;
+  for (uint32_t u = 0; u < info->nunits && ndone < 16; u++) {
+    const plate_unit *pu = ozni_table_get(s->plate_units, info->first_unit + u);
+    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
+      const kentry *e = ozni_table_get(s->kentries, k);
+      bool seen = e->name != pu->entry;
+      for (uint32_t j = 0; j < ndone && !seen; j++) {
+        seen = done[j] == e;
+      }
+      if (!seen) {
+        done[ndone++] = e;
+        plate_capacity(s, item, f, e, per);
+      }
+    }
+  }
+  if (info->nunits > 0) {
+    return;
+  }
+  for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
+    const ozni_node *vn = nd(s, s->file, vs);
+    ozni_index df, dn;
+    if (vn->kind != OZNI_N_TypeRef || !ozni_sema_find_def(s, vn->text, &df, &dn) ||
+        !ozni_ref_allowed(s->pr, s->mod, OZNI_REF_PLATE_ON, vn->text)) {
       continue;
     }
-    ozni_qty need;
-    bool whole = ozni_sema_to_volume(s, f, &need, nullptr);
-    if (!need.known || !dims_equal(need.d, cap.d) ||
-        (s->servings.known && !ival_divide(need.v, s->servings.v, &need.v))) {
-      return;
-    }
-    if (!whole) {
-      ozni_sema_volume_unknown(s, item, f, vessel);
-    }
-    bool over = ozni_rat_cmp(need.v.hi, cap.v.lo) > 0;
-    if (over || !whole) {
-      ozni_buf pb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
-      ozni_sema_put_qty(s, &pb, need);
-      ozni_sema_put_qty(s, &cb, cap);
-      ozni_index from = ozni_table_count(s->c->diags);
-      if (pb.failed || cb.failed) {
-        s->c->oom = true;
-      } else {
-        ozni_str args[3] = {S(s, vessel), {pb.p, (uint32_t)pb.len}, {cb.p, (uint32_t)cb.len}};
-        diag_node(s, OZNI_D_SCH_vesselOverflow, s->file, item, args, 3);
+    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
+      const kentry *e = ozni_table_get(s->kentries, k);
+      ozni_qty cap;
+      if (nd(s, e->kfile, e->knode)->text == vn->text && ozni_sema_entry_field(s, e, "capacity", &cap)) {
+        plate_capacity(s, item, f, e, per);
+        return;
       }
-      if (!over) {
-        ozni_sema_possible_since(s, from);
-      }
-      ozni_buf_discard(&pb);
-      ozni_buf_discard(&cb);
     }
     return;
   }
@@ -363,7 +429,6 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
   s->flow_request = !single && s->c->est.on ? queue_flow(s, f) : 0;
   liquid = liquid || s->flow_request != 0;
   ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
-  bool first = true;
   for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
     const ozni_node *vn = nd(s, s->file, vs);
     ozni_index df, dn;
@@ -375,10 +440,6 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
       liquid_order(s, item, df, dn, vn->text, hold, id, lower);
     } else if (liquid && vn->text != hold && !ozni_sema_decl_has_trait(s, df, dn, hold, 0)) {
       liquid_diag(s, id, lower, item, vn->text);
-    }
-    if (first) {
-      plate_capacity(s, item, f, vn->text);
-      first = false;
     }
   }
   s->flow_request = 0;
@@ -460,7 +521,7 @@ int ozni_sema_min_doneness(sema *s, const food *f) {
     most = rank > most ? rank : most;
   }
   if (f->comps != nullptr) {
-    return most;
+    return f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
   }
   cand self = self_cand(f);
   if (f->ncands == 0 && f->converted && cand_written_min(s, &self) >= 0) {
@@ -473,12 +534,42 @@ int ozni_sema_min_doneness(sema *s, const food *f) {
     int rank = cand_min_doneness(s, &f->cands[alt], 0);
     most = rank > most ? rank : most;
   }
-  return f->converted && f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
+  return f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
 }
 
-void ozni_sema_carry_min_doneness(sema *s, food *into, const food *from) {
-  int rank = ozni_sema_min_doneness(s, from);
+static ozni_index soil_of(sema *s, const food *f) {
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    const food *one = leaf(f, k);
+    if (ozni_sema_soiled(s, one)) {
+      return one->type;
+    }
+    if (one->soil_from != 0) {
+      return one->soil_from;
+    }
+  }
+  return f->soil_from;
+}
+
+static void carry_into(food *into, int rank, ozni_index soil) {
   into->inputs_min_doneness = rank > into->inputs_min_doneness ? rank : into->inputs_min_doneness;
+  into->soil_from = into->soil_from == 0 ? soil : into->soil_from;
+  for (ozni_index i = 0; into->comps != nullptr && i < ozni_table_count(into->comps); i++) {
+    carry_into(*(food **)ozni_table_at(into->comps, i), rank, soil);
+  }
+}
+
+void ozni_sema_carry_input(sema *s, food *into, const food *from) {
+  carry_into(into, ozni_sema_min_doneness(s, from), soil_of(s, from));
+}
+
+void ozni_sema_carry_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                            const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
+  for (uint32_t k = 0; k < np; k++) {
+    if (k != from && params[k].kind == V_FOOD && params[k].f != nullptr && ozni_sema_food_param(s, afile, pnodes[k]) &&
+        !field_names(s, afile, anode, "separates", pnames[k])) {
+      ozni_sema_carry_input(s, out, params[k].f);
+    }
+  }
 }
 
 static void check_cooked_one(sema *s, const food *f, ozni_index node) {
@@ -522,6 +613,12 @@ static ozni_index doneness_of(sema *s, const food *f) {
   return 0;
 }
 
+static bool same_leaf(sema *s, const food *a, const food *b) {
+  return a->type == b->type && doneness_of(s, a) == doneness_of(s, b) &&
+         ozni_sema_min_doneness(s, a) == ozni_sema_min_doneness(s, b) &&
+         ozni_sema_soiled(s, a) == ozni_sema_soiled(s, b) && a->soil_from == b->soil_from;
+}
+
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node) {
   if (f->comps == nullptr) {
     check_cooked_one(s, f, node);
@@ -531,8 +628,7 @@ void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node) {
     const food *c = *(food *const *)ozni_table_get(f->comps, i);
     bool seen = false;
     for (ozni_index j = 0; j < i && !seen; j++) {
-      const food *d = *(food *const *)ozni_table_get(f->comps, j);
-      seen = d->type == c->type && doneness_of(s, d) == doneness_of(s, c);
+      seen = same_leaf(s, *(food *const *)ozni_table_get(f->comps, j), c);
     }
     if (!seen) {
       check_cooked_one(s, c, node);
@@ -554,14 +650,19 @@ bool ozni_sema_soiled(sema *s, const food *f) {
   return false;
 }
 
+static ozni_index leaf_soil(sema *s, const food *f, uint32_t slot) {
+  return slot == 0 ? (ozni_sema_soiled(s, f) ? f->type : 0) : f->soil_from;
+}
+
 void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
-  for (uint32_t k = 0; k < leaves(f); k++) {
-    bool said = false;
+  for (uint32_t k = 0; k < leaves(f) * 2; k++) {
+    ozni_index soil = leaf_soil(s, leaf(f, k / 2), k % 2);
+    bool said = soil == 0;
     for (uint32_t j = 0; j < k && !said; j++) {
-      said = leaf(f, j)->type == leaf(f, k)->type && ozni_sema_soiled(s, leaf(f, j));
+      said = leaf_soil(s, leaf(f, j / 2), j % 2) == soil;
     }
-    if (!said && ozni_sema_soiled(s, leaf(f, k))) {
-      ozni_str arg = S(s, leaf(f, k)->type);
+    if (!said) {
+      ozni_str arg = S(s, soil);
       diag_node(s, OZNI_D_SAF_soilServed, s->file, nd(s, s->file, node), &arg, 1);
     }
   }
@@ -580,7 +681,7 @@ static void report_unused(sema *s) {
   for (ozni_index k = 0; s->values != nullptr && k < ozni_table_count(s->values); k++) {
     const tracked *t = ozni_table_get(s->values, k);
     const food *f = t->f;
-    if (f->consumed || f->mentioned || f->portion || f->divided || is_output(s, f)) {
+    if (f->consumed || f->mentioned || f->portion || is_output(s, f)) {
       continue;
     }
     ozni_buf tb = {.a = s->c->allocator};
@@ -626,10 +727,10 @@ void ozni_sema_finish_dish(sema *s) {
     ozni_sema_check_cooked(s, s->last.f, s->last_node);
     ozni_sema_check_soil(s, s->last.f, s->last_node);
   }
-  for (ozni_index i = 0; s->last.kind == V_LIST && s->last.items != nullptr && i < ozni_table_count(s->last.items);
-       i++) {
+  bool items = s->last.kind == V_LIST || s->last.kind == V_TUPLE;
+  for (ozni_index i = 0; items && s->last.items != nullptr && i < ozni_table_count(s->last.items); i++) {
     const value *item = ozni_table_get(s->last.items, i);
-    if (item->kind == V_FOOD && item->f != nullptr && !item->f->consumed) {
+    if (item->kind == V_FOOD && item->f != nullptr && !item->f->consumed && !item->f->discard) {
       ozni_sema_check_cooked(s, item->f, s->last_node);
       ozni_sema_check_soil(s, item->f, s->last_node);
     }

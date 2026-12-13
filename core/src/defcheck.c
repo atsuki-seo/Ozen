@@ -1267,7 +1267,68 @@ static void unreachable_doneness(checker *k, ozni_index value, ozni_index lowest
   }
 }
 
+static ozni_index ref_child(const checker *k, decl_ref d, ozni_index holder, ozni_node_kind kind, const char *name) {
+  for (ozni_index c = nd(k, d.file, holder)->first; c != 0; c = nd(k, d.file, c)->next) {
+    if (nd(k, d.file, c)->kind == kind && is(text(k, nd(k, d.file, c)->text), name)) {
+      return c;
+    }
+  }
+  return 0;
+}
+
+static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth);
+
+static bool cooked_only(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth) {
+  ozni_index props = ref_child(k, d, d.node, OZNI_N_Section, "props");
+  ozni_index field = props != 0 ? ref_child(k, d, props, OZNI_N_Field, "minDoneness") : 0;
+  const ozni_node *v = field != 0 && nd(k, d.file, field)->first != 0 ? nd(k, d.file, nd(k, d.file, field)->first)
+                                                                      : nullptr;
+  if (v != nullptr && v->kind == OZNI_N_Name) {
+    return v->text != lowest;
+  }
+  return descends(k, d, LANG(Hazard), OZNI_N_Trait, 0) || contains_cooked(k, d, lowest, depth + 1);
+}
+
+static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uint32_t depth) {
+  if (depth > OZNI_LV_containsDepth) {
+    return false;
+  }
+  ozni_index field = ref_child(k, d, d.node, OZNI_N_Field, "contains");
+  ozni_index rec = field != 0 ? nd(k, d.file, field)->first : 0;
+  for (ozni_index entry = rec != 0 && nd(k, d.file, rec)->kind == OZNI_N_Record ? nd(k, d.file, rec)->first : 0;
+       entry != 0; entry = nd(k, d.file, entry)->next) {
+    decl_ref held;
+    if (ozni_defcheck_find_decl(k, d.mod, nd(k, d.file, entry)->text, &held) &&
+        nd(k, held.file, held.node)->kind == OZNI_N_Ingredient && cooked_only(k, held, lowest, depth)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void min_doneness_twice(checker *k, ozni_index holder, ozni_index decl) {
+  ozni_index props = child_named(k, holder, OZNI_N_Section, "props");
+  bool seen = false;
+  for (ozni_index c = props != 0 ? own(k, props)->first : 0; c != 0; c = own(k, c)->next) {
+    if (own(k, c)->kind != OZNI_N_Field || !is(text(k, own(k, c)->text), "minDoneness")) {
+      continue;
+    }
+    if (seen) {
+      ozni_str args[2] = {text(k, own(k, decl)->text), text(k, own(k, c)->text)};
+      report(k, OZNI_D_NAM_duplicateArgument, own(k, c), args, 2);
+    }
+    seen = true;
+  }
+}
+
 static void min_doneness(checker *k, ozni_index decl) {
+  min_doneness_twice(k, decl, decl);
+  ozni_index parts_section = child_named(k, decl, OZNI_N_Section, "parts");
+  for (ozni_index part = parts_section != 0 ? own(k, parts_section)->first : 0; part != 0; part = own(k, part)->next) {
+    if (own(k, part)->kind == OZNI_N_Section) {
+      min_doneness_twice(k, part, decl);
+    }
+  }
   ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
   for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
        named_axis = own(k, named_axis)->next) {
@@ -1290,7 +1351,7 @@ static void min_doneness(checker *k, ozni_index decl) {
   decl_ref self = {k->mod, k->file, decl};
   const ozni_node *dn = own(k, decl);
   if (written == 0 && dn->name_end > dn->name_start &&
-      descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
+      (descends(k, self, LANG(Hazard), OZNI_N_Trait, 0) || contains_cooked(k, self, lowest, 0))) {
     ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
     report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
   }

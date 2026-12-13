@@ -9,6 +9,7 @@ ozni_sema_to_volume volume
 ozni_sema_absorb
 ozni_sema_check_whole_size
 plate_capacity
+ozni_sema_plate_capacities
 liquid_diag
 queue_flow
 liquid_order
@@ -19,11 +20,16 @@ cand_written
 cand_written_min
 cand_min_doneness default
 ozni_sema_min_doneness edibility
-ozni_sema_carry_min_doneness
+soil_of
+carry_into
+ozni_sema_carry_input
+ozni_sema_carry_inputs
 check_cooked_one edibility
 doneness_of
+same_leaf
 ozni_sema_check_cooked edibility
 ozni_sema_soiled
+leaf_soil
 ozni_sema_check_soil
 is_output
 report_unused
