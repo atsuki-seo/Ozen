@@ -281,6 +281,7 @@ ingredient Rice : Grain {
   initial: { temp: room }
   leaves: starch
   props {
+    minDoneness: done
     density: 0.77..0.87 g/ml @source(nadvornikovaRice2018)
   }
 }
@@ -289,6 +290,7 @@ ingredient SteamedNoodles : Noodle, Allergen<wheat> {
   initial: { doneness: done, form: clumped, temp: room }
   leaves: starch, allergen
   props {
+    minDoneness: done
     unitWeight: 140..160 g/pcs @source(provisional)
   }
 }
@@ -297,6 +299,7 @@ ingredient Naan : Grain, Allergen<wheat>, Allergen<milk> {
   initial: { doneness: done, temp: room }
   leaves: allergen
   props {
+    minDoneness: done
     unitWeight: 80..120 g/pcs @source(provisional)
   }
 }
@@ -305,6 +308,7 @@ ingredient Pork : Meat, Hazard, SkinEdible {
   initial: { temp: room }
   leaves: rawMeat
   props {
+    minDoneness: done
     density: 1.0052..1.0622 g/ml @source(porkTrimmingsDensity2020)
   }
   parts {
@@ -326,6 +330,7 @@ ingredient Chicken : Meat, Hazard, SkinEdible {
   initial: { temp: room }
   leaves: rawMeat
   props {
+    minDoneness: done
     density: 1.00..1.10 g/ml @source(provisional)
   }
   parts {
@@ -355,6 +360,7 @@ ingredient Beef : Meat, Hazard, SkinEdible {
   initial: { temp: room }
   leaves: rawMeat
   props {
+    minDoneness: surface
     density: 1.00..1.10 g/ml @source(provisional)
   }
   parts {
@@ -380,9 +386,9 @@ ingredient Egg : Hazard, Refrigerated, Allergen<egg> {
   initial: { temp: chilled }
   leaves: rawEgg, allergen
   props {
+    minDoneness: par
     refuse: fct(mextFct2023, food: "12004", field: refuse)
     unitWeight: 58..64 g/pcs @source(provisional)
-    safeDoneness: par
   }
 }
 ingredient Buri : RoundFish, Hazard, RawEdible, SkinEdible {
@@ -390,6 +396,7 @@ ingredient Buri : RoundFish, Hazard, RawEdible, SkinEdible {
   initial: { temp: room }
   leaves: rawFish
   props {
+    minDoneness: raw
     density: 1.00..1.10 g/ml @source(provisional)
   }
 }
@@ -398,6 +405,7 @@ ingredient Onion : Vegetable, Peelable {
   initial: { temp: room }
   leaves: odor
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06153", field: refuse)
     density: 0.50..0.70 g/ml @source(provisional)
     unitWeight: 150..250 g/pcs @source(provisional)
@@ -408,6 +416,7 @@ ingredient Carrot : Root, Peelable, SkinEdible {
   initial: { temp: room }
   leaves: soil
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06214", field: refuse)
     density: 0.55..0.75 g/ml @source(provisional)
     unitWeight: 150..200 g/pcs @source(provisional)
@@ -418,6 +427,7 @@ ingredient Potato : Root, Peelable {
   initial: { temp: room }
   leaves: soil, starch
   props {
+    minDoneness: par
     refuse: fct(mextFct2023, food: "02017", field: refuse)
     density: 0.60..0.80 g/ml @source(provisional)
     unitWeight: 130..170 g/pcs @source(provisional)
@@ -428,6 +438,7 @@ ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06061", field: refuse)
     unitWeight: 1000..1300 g/pcs @source(provisional)
   }
@@ -437,6 +448,7 @@ ingredient BeanSprouts : Vegetable, SkinEdible {
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: done
     refuse: fct(mextFct2023, food: "06291", field: refuse)
   }
 }
@@ -445,6 +457,7 @@ ingredient Lettuce : LeafyVegetable, SkinEdible, RawEdible {
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06312", field: refuse)
     unitWeight: 300..500 g/pcs @source(provisional)
   }
@@ -454,6 +467,7 @@ ingredient Tomato : Vegetable, SkinEdible, RawEdible {
   initial: { temp: room }
   leaves: stain
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06182", field: refuse)
     unitWeight: 150..200 g/pcs @source(provisional)
   }
@@ -463,6 +477,7 @@ ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "06065", field: refuse)
     unitWeight: 70..200 g/pcs @source(yamanashiCucumberStandard)
   }
@@ -471,12 +486,16 @@ ingredient Miso : Seasoning {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: odor
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Dashi : Seasoning, Liquid {
   axes: doneness, form, surface, temp
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: raw
     density: 1.00..1.01 g/ml @source(provisional)
   }
 }
@@ -485,6 +504,7 @@ ingredient Tofu : SkinEdible, RawEdible, Refrigerated {
   initial: { temp: chilled }
   leaves: light
   props {
+    minDoneness: raw
     unitWeight: 300..400 g/pcs @source(provisional)
   }
 }
@@ -492,20 +512,30 @@ ingredient Wakame : Vegetable, SkinEdible, RawEdible {
   axes: form, surface, hydration, temp
   initial: { temp: room }
   leaves: light
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Salt : Seasoning {
   axes: form, surface, temp
   initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Pepper : Seasoning {
   axes: form, surface, temp
   initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Oil : Seasoning, Liquid {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: oil
   props {
+    minDoneness: raw
     density: 0.91..0.92 g/ml @source(nisshinOillioOilQa)
   }
 }
@@ -513,12 +543,16 @@ ingredient CurryRoux : Seasoning, Allergen<wheat>, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { doneness: done, temp: room }
   leaves: stain, oil, allergen
+  props {
+    minDoneness: done
+  }
 }
 ingredient WorcesterSauce : Seasoning, Sauce {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: stain
   props {
+    minDoneness: raw
     density: 240 g/cup @source(nibiohnWeightTable)
   }
 }
@@ -527,6 +561,7 @@ ingredient Dressing : Seasoning, Sauce, RawEdible {
   initial: { temp: room }
   leaves: oil
   props {
+    minDoneness: raw
     density: 15..17 g/tbsp @source(nibiohnWeightTable)
   }
 }
@@ -534,12 +569,16 @@ ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: frozen }
   leaves: allergen, starch
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Cream : Dairy, Refrigerated, RawEdible, Liquid, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: chilled }
   leaves: oil, allergen
   props {
+    minDoneness: raw
     density: 210 g/cup @source(nibiohnWeightTable)
   }
 }
@@ -549,6 +588,7 @@ ingredient Sugar : Seasoning {
   initial: { temp: room }
   leaves: starch
   props {
+    minDoneness: raw
     density: 130..180 g/cup @source(nibiohnWeightTable)
   }
 }
@@ -557,6 +597,7 @@ ingredient Strawberry : Fruit, RawEdible, SkinEdible {
   initial: { temp: room }
   leaves: stain
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "07012", field: refuse)
     unitWeight: 10..25 g/pcs @source(provisional)
   }
@@ -566,6 +607,7 @@ ingredient Banana : Fruit, Peelable, RawEdible {
   initial: { temp: room }
   leaves: starch
   props {
+    minDoneness: raw
     refuse: fct(mextFct2023, food: "07107", field: refuse)
     unitWeight: 100..150 g/pcs @source(provisional)
   }
@@ -574,12 +616,16 @@ ingredient Cornflakes : Grain, RawEdible {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: light
+  props {
+    minDoneness: raw
+  }
 }
 ingredient ChocolateSauce : Sauce, RawEdible, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: starch, allergen
   props {
+    minDoneness: raw
     density: 1.20..1.40 g/ml @source(provisional)
   }
 }
@@ -588,6 +634,7 @@ ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen<milk> {
   initial: { temp: chilled }
   leaves: light, allergen
   props {
+    minDoneness: raw
     density: 1.027..1.035 g/ml @source(mhlwMilkGravity2014)
   }
 }
@@ -596,6 +643,7 @@ ingredient Ice : Frozen, RawEdible {
   initial: { temp: frozen }
   leaves: light
   props {
+    minDoneness: raw
     density: 0.92 g/ml @source(faoIceInFisheries)
   }
 }
@@ -604,6 +652,7 @@ ingredient Water : Liquid, RawEdible {
   initial: { temp: room }
   leaves: light
   props {
+    minDoneness: raw
     density: 0.99565..0.99997 g/ml @source(nistWaterIsobaric)
   }
 }

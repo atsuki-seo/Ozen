@@ -228,8 +228,9 @@ recipe gohan {
 <!-- run: ozen check rice.ozen -->
 ```text
 info SCH009 criticalPath rice.ozen:1:8-1:13 args=["300 s"]: critical path
+error SAF001 undercooked rice.ozen:5:17-5:47 args=["Rice", "raw"]: undercooked
 error TYP006 stateRequired rice.ozen:5:17-5:38 args=["drain", "x", "rice |> wash |> drain"]: state required
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 ```
 
 Every value is used exactly once. A value that no step uses is reported as `unusedValue`;
@@ -301,7 +302,8 @@ recipe gohan -> CookedRice {
 ```text
 info SCH009 criticalPath gohan.ozen:1:8-1:13 args=["1800 s"]: critical path
 error TYP019 outputMismatch gohan.ozen:1:17-1:27 args=["gohan", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
-result error errors=1 warnings=0 infos=1
+error SAF001 undercooked gohan.ozen:5:16-5:26 args=["Rice", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
 ```
 
 The type of a mixture lists the ingredients in it, each with its state, as in
@@ -577,7 +579,7 @@ recipe plainRice(servings: 1) {
   ingredients {
     rice: 150 g per serving
   }
-  let washed = wash(rice)
+  let cooked = rice |> wash |> simmer(20 min)
 }
 
 menu lunch(people: 3) {
@@ -598,7 +600,7 @@ options today {
 
 <!-- run: ozen check --entry lunch --options today lunch.ozen -->
 ```text
-info ASM007 provisionalValue lunch.ozen:5:16-5:26 args=["wash"]: provisional value
+info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 error SAF004 allergen lunch.ozen:9:16-9:72 args=["milk", "buy Naan 2 pcs"]: allergen
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
@@ -614,7 +616,7 @@ recipe plainRice(servings: 1) {
   ingredients {
     rice: 150 g per serving
   }
-  let washed = wash(rice)
+  let cooked = rice |> wash |> simmer(20 min)
 }
 
 menu lunch(people: 3) {
@@ -638,10 +640,11 @@ options today {
 ir lunch
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
-  %3 = buy Naan : Naan 2 pcs
+  %3 = op simmer %2 time=1200 s heat=low : Rice<surface has wet> -> Rice<doneness: done, surface has wet> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %4 = buy Naan : Naan 2 pcs
   wave 1
-  %4 = plate perPerson choice { %2 dish=plainRice: 2, %3: 1 } on FlatPlate [hands, Vessel; 18..60 s]
-info ASM007 provisionalValue lunch.ozen:5:16-5:26 args=["wash"]: provisional value
+  %5 = plate perPerson choice { %3 dish=plainRice: 2, %4: 1 } on FlatPlate [hands, Vessel; 18..60 s]
+info ASM007 provisionalValue lunch.ozen:5:16-5:28 args=["wash"]: provisional value
 info ASM004 unlimitedEquipment lunch.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue lunch.ozen:11:5-11:44 args=["plate"]: provisional value
 result ok errors=0 warnings=0 infos=3
@@ -776,7 +779,7 @@ recipe salad {
 <!-- run: ozen check stir.ozen -->
 ```text
 error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: effect missing
-error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:725:8-725:11: duplicate action
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:774:8-774:11: duplicate action
 info SCH009 criticalPath stir.ozen:20:8-20:13 args=["600 s"]: critical path
 result error errors=2 warnings=0 infos=1
 ```
@@ -1184,7 +1187,8 @@ ir gohan
   %4 = op stand %3 wait=60 s : Rice<surface has wet> -> Rice<surface has wet> 300 g [hands; 120 s]
 info SCH009 criticalPath gohan.ozen:6:8-6:13 args=["300 s"]: critical path
 info LIN003 leftoverPart gohan.ozen:10:17-10:22 args=["spare", "150 g"]: leftover part
-result ok errors=0 warnings=0 infos=2
+error SAF001 undercooked gohan.ozen:11:16-11:47 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
 ```
 
 ## Annotations
