@@ -293,7 +293,7 @@ static void requirement(checker *k, ozni_index type, uint32_t depth) {
           }
           if (nd(k, named.file, named.node)->kind != OZNI_N_Axis) {
             ozni_resolve_kind(&k->r, OZNI_REF_AXES, an->text, an->span.start, end);
-          } else if (is(text(k, an->text2), "lacks") &&
+          } else if ((is(text(k, an->text2), "lacks") || is(text(k, an->text2), "has")) &&
                      !is(text(k, nd(k, named.file, named.node)->text2), "set")) {
             const char *src = k->pr->c->srcs[k->file].text;
             uint32_t from = end;

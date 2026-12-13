@@ -500,7 +500,8 @@ static match_verdict satisfies_alt(sema *s, const food *whole, const food *f, oz
       }
     }
     ozni_str op = S(s, an->text2);
-    if (st == nullptr && (str_is(op, "!=") || str_is(op, "lacks"))) {
+    if ((st == nullptr && (str_is(op, "!=") || str_is(op, "lacks"))) ||
+        (st != nullptr && st->kind != AX_SET && (str_is(op, "has") || str_is(op, "lacks")))) {
       continue;
     }
     if (st == nullptr || an->first == 0) {
@@ -1704,7 +1705,8 @@ void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_ind
     ozni_str op = an->kind == OZNI_N_StateArg ? S(s, an->text2) : (ozni_str){"", 0};
     bool trait = an->kind == OZNI_N_BareArg && ozni_sema_find_from(s, file, an->text, &df, &dn) &&
                  nd(s, df, dn)->kind == OZNI_N_Trait;
-    if (an->kind == OZNI_N_StateArg && str_is(op, "lacks") && other_than_set(s, file, an->text)) {
+    bool item = str_is(op, "lacks") || str_is(op, "has");
+    if (an->kind == OZNI_N_StateArg && item && other_than_set(s, file, an->text)) {
       effect_form(s, file, anode, an->span.start, an->span.end);
     } else if (an->kind == OZNI_N_StateArg && (str_is(op, ":") || str_is(op, "has") || str_is(op, "lacks"))) {
       check_effect_value(s, file, anode, an);
