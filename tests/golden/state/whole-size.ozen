@@ -1,0 +1,45 @@
+// args: check
+// args: check --strict
+ingredient Radish : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+    size: 150..200 mm
+  }
+}
+ingredient Turnip : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+}
+recipe larger {
+  ingredients { radish: Radish 1 pcs }
+  let cubes = radish |> cut(dice, 300 mm)
+}
+recipe across {
+  ingredients { radish: Radish 1 pcs }
+  let slices = radish |> cut(slice, 180..250 mm)
+}
+recipe atUpper {
+  ingredients { radish: Radish 1 pcs }
+  let slices = radish |> cut(slice, 200 mm)
+}
+recipe inside {
+  ingredients { radish: Radish 1 pcs }
+  let slices = radish |> cut(slice, 10 mm)
+}
+recipe unwritten {
+  ingredients { radish: Radish 1 pcs }
+  let slices = radish |> cut(slice)
+}
+recipe noSize {
+  ingredients { turnip: Turnip 1 pcs }
+  let cubes = turnip |> cut(dice, 300 mm)
+}
+recipe inPieces {
+  ingredients { radish: Radish 1 pcs }
+  let cubes = radish |> cut(slice, 10 mm) |> cut(mince, 300 mm)
+}

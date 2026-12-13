@@ -1,0 +1,22 @@
+info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: critical path
+warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: cut larger
+info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: critical path
+info TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: cut larger
+info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: critical path
+result ok errors=0 warnings=1 infos=8
+exit 0
+info SCH009 criticalPath whole-size.ozen:18:8-18:14 args=["180 s"]: critical path
+warning TYP040 cutLarger whole-size.ozen:20:15-20:42 args=["Radish", "300 mm", "150..200 mm"]: cut larger
+info SCH009 criticalPath whole-size.ozen:22:8-22:14 args=["180 s"]: critical path
+warning TYP040 cutLarger whole-size.ozen:24:16-24:49 args=["Radish", "180..250 mm", "150..200 mm"]: cut larger
+info SCH009 criticalPath whole-size.ozen:26:8-26:15 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:30:8-30:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:34:8-34:17 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:38:8-38:14 args=["180 s"]: critical path
+info SCH009 criticalPath whole-size.ozen:42:8-42:16 args=["360 s"]: critical path
+result ok errors=0 warnings=2 infos=7
+exit 0

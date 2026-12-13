@@ -1,0 +1,24 @@
+// args: check
+ingredient Radish : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+    size: 150..200 mm
+  }
+}
+ingredient Turnip : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+    size: 150 g
+  }
+}
+recipe sticks {
+  ingredients {
+    radish: Radish 1 pcs
+    turnip: Turnip 1 pcs
+  }
+  let both = [radish |> cut(slice, 5 mm), turnip |> cut(slice, 5 mm)]
+}

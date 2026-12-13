@@ -1,0 +1,4 @@
+error TYP001 dimension whole-size-field.ozen:15:11-15:16 args=["Mass", "Length"]: dimension
+info SCH009 criticalPath whole-size-field.ozen:18:8-18:14 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1
