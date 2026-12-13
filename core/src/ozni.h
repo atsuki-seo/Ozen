@@ -75,6 +75,7 @@ typedef enum ozni_layer : uint8_t {
 
 ozni_layer ozni_diag_layer(ozni_diag_id id);
 bool ozni_diag_reads_time(ozni_diag_id id);
+bool ozni_diag_retired(ozni_diag_id id);
 uint32_t ozni_diag_code_start(const char *code, uint32_t len);
 bool ozni_diag_lookup(const char *code, size_t len, ozni_diag_id *out);
 

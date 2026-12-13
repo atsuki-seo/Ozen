@@ -13,6 +13,7 @@ core/src/emit.def	base
 core/src/diag_codes.def	base
 core/src/diag_layers.def	base
 core/src/diag_times.def	base
+core/src/diag_retired.def	base
 core/src/intern.c	base
 core/src/intern.h	base
 core/src/lang.c	base

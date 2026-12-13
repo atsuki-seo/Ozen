@@ -57,6 +57,20 @@ bool ozni_diag_reads_time(ozni_diag_id id) {
   return false;
 }
 
+bool ozni_diag_retired(ozni_diag_id id) {
+  static const char *const rows[] = {
+#define OZNI_DIAG_RETIRED(code) #code,
+#include "diag_retired.def"
+#undef OZNI_DIAG_RETIRED
+  };
+  for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
+    if (ozni_strcmp(registry[id].code, rows[k]) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
 uint32_t ozni_diag_code_start(const char *code, uint32_t len) {
   uint32_t at = 0;
   for (uint32_t k = 0; k < len; k++) {
