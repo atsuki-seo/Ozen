@@ -62,7 +62,12 @@ recipe salad(servings: 2) {
 - `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
   with their `picks` and `allergies`; `--options NAME` selects the block.
 - `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
-  the state it gives, and in its body what it `uses` and how long it `takes`.
+  the state it gives, and in its body what it `uses` and how long it `takes`. Every action
+  declares an effect: a state it changes, foods it joins, a place it puts the food, or
+  `waits: true`.
+- The axes of a food in `std` are `form`, `skin`, `shell`, `surface`, `hydration`, `temp`,
+  `doneness` and `browning`: `Food<form: pieces(dice, 10 mm)>`, `Food<surface has wet>`,
+  `Food<temp >= hot>`.
 - Comments are `// to the end of the line` and `/* ... */`.
 
 ## Standard actions

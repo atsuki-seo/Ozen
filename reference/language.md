@@ -66,7 +66,12 @@ recipe salad(servings: 2) {
 - `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
   with their `picks` and `allergies`; `--options NAME` selects the block.
 - `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
-  the state it gives, and in its body what it `uses` and how long it `takes`.
+  the state it gives, and in its body what it `uses` and how long it `takes`. Every action
+  declares an effect: a state it changes, foods it joins, a place it puts the food, or
+  `waits: true`.
+- The axes of a food in `std` are `form`, `skin`, `shell`, `surface`, `hydration`, `temp`,
+  `doneness` and `browning`: `Food<form: pieces(dice, 10 mm)>`, `Food<surface has wet>`,
+  `Food<temp >= hot>`.
 - Comments are `// to the end of the line` and `/* ... */`.
 <!-- ai-guide:end -->
 
@@ -146,7 +151,7 @@ error TYP006 stateRequired egg.ozen:6:20-6:26 args=["fry", "x", "beaten"]: state
 result error errors=2 warnings=0 infos=1
 ```
 
-`beat` needs `shape: cracked`, and an egg starts `inShell`. Cracking it first fixes the
+`beat` needs `shell: open`, and an egg starts `shell: intact`. Cracking it first fixes the
 error:
 
 <!-- file: egg.ozen -->
@@ -171,6 +176,59 @@ recipe scrambled(servings: 1) {
 1. Crack egg into a bowl, then beat, then fry over low heat for 2 min.
 ```
 
+The state of a food is the value of each of its axes. The axes of `std`:
+
+| Axis | Kind | Values | Changed by |
+| --- | --- | --- | --- |
+| `form` | one value | `whole`, `clumped`, `pieces(style, size)`, `blended`, `foam`, `dissolved` | `cut`, `tear`, `loosen`, `beat`, `blend`, `whip`, `dissolve` |
+| `skin` | one value | `intact`, `removed` | `peel` |
+| `shell` | one value | `intact`, `open` | `crack`, `peel` |
+| `surface` | `set` | `soil`, `wet`, `coated(with)` | `wash`, `soak`, `drain`, `season` |
+| `hydration` | one value | `dry`, `soaked(time)` | `soak` |
+| `temp` | `level` | `frozen`, `chilled`, `room`, `warm`, `hot`, `boiling` | `chill`, `warm`, `boilWater` |
+| `doneness` | `ordered` | `raw`, `surface`, `par`, `done` | the heating actions and `cookRice` |
+| `browning` | `ordered` | `none`, `light`, `golden`, `dark`, `charred` | `fry`, `deepFry` |
+
+The kind of an axis says how its values change and compare:
+
+- **One value** (an axis declared without a word): the food has one of the values, and an
+  effect replaces it. A requirement asks for a value (`skin: removed`), refuses one
+  (`shell != intact`), or offers alternatives joined with `|`.
+- **`ordered`**: an effect raises the value and never lowers it, and a requirement compares by
+  the order of the values (`doneness >= done`). `until:` names an ordered axis.
+- **`level`**: an effect sets any value, a lower one included (`chill` after `warm` gives
+  `temp: chilled`), and a requirement compares by order (`temp >= hot`).
+- **`set`**: the food holds any number of the items. An effect `surface has wet` adds an
+  item and `surface lacks wet` removes it; a requirement `surface has wet` holds when the item
+  is there and `surface lacks wet` when it is not. `lacks` on an axis of another kind is
+  `effectForm` (TYP028) in an effect and `axisValue` (TYP013) in a requirement.
+
+Every ingredient of `std` but `Water` has `form`, `surface` and `temp`, and `Water` has `temp`
+only. A `Peelable` ingredient has `skin` and `Egg` has `shell`; `hydration`, `doneness` and
+`browning` belong to the foods that can be soaked, cooked and browned, and
+`ozen debug definitions` lists the axes of each. A food starts at the first value of each axis, unless its
+`initial:` names another: `temp` starts at `chilled` for a `Refrigerated` food, `frozen` for a
+`Frozen` one and `room` for the others, and `SteamedNoodles` start `form: clumped`.
+
+`drain` needs a wet food and leaves it without `wet`, so a second `drain` is an error:
+
+<!-- file: rice.ozen -->
+```ozen
+recipe gohan {
+  ingredients {
+    rice: 300 g
+  }
+  let drained = rice |> wash |> drain |> drain
+}
+```
+
+<!-- run: ozen check rice.ozen -->
+```text
+info SCH009 criticalPath rice.ozen:1:8-1:13 args=["300 s"]: critical path
+error TYP006 stateRequired rice.ozen:5:17-5:38 args=["drain", "x", "rice |> wash |> drain"]: state required
+result error errors=1 warnings=0 infos=1
+```
+
 Every value is used exactly once. A value that no step uses is reported as `unusedValue`;
 using a value twice is an error, because the first step already consumed it.
 
@@ -178,9 +236,12 @@ Each argument must be of the sort of its parameter: a food, a quantity, a value 
 a piece of equipment. `fry(pork, high, 3 min)` puts a heat where a time is expected, and is
 `TYP015`.
 
-A mixture has no state of its own: a requirement is checked on each ingredient in it, and
-an effect changes each ingredient that has the axis of the effect. A step whose effects
-reach no ingredient is `effectLost`. Lettuce has no `doneness`, so frying it changes
+A mixture has no state of its own: an effect changes each ingredient in it that has the axis
+of the effect, and a requirement is checked ingredient by ingredient. When the step changes a
+state, its requirement is checked on the ingredients that its effects reach, or on all of them
+when it reaches none: `cookRice([soaked, salt])` checks the rice and not the salt, which has
+no `doneness`. When the step changes no state, as `layer` and `mix`, its requirement is checked
+on every ingredient. A step whose effects reach no ingredient is `effectLost`. Lettuce has no `doneness`, so frying it changes
 nothing:
 
 <!-- file: warmSalad.ozen -->
@@ -201,7 +262,12 @@ result error errors=1 warnings=0 infos=1
 ```
 
 `until:` names the state a heating step brings its food to, such as
-`simmer(until: doneness >= done)`. The step follows the first leaf of its input that is below
+`simmer(until: doneness >= done)`, or a cue such as `until: boiling`. An action takes `until:`
+when its output raises an `ordered` axis, as `simmer` raises `doneness`; its signature in the
+definitions lists a parameter `until` whose type names those axes (`until doneness`).
+`until:` on another action is `unknownArgument` (NAM013),
+and a target on an axis that is not `ordered`, such as `temp >= hot`, is `untilTarget`
+(TYP023). The step follows the first leaf of its input that is below
 the target on that axis, in the order of the leaves; the JSON IR names its type as
 `until.food`. A leaf that has reached the target already is not followed, and the data of the
 estimates does not change the choice. A step with `until:` and no time takes its time from the
@@ -210,13 +276,13 @@ estimates does not change the choice. A step with `until:` and no time takes its
 ## Result types
 
 `recipe name -> Type` declares the type of the recipe's result, the value of its last
-step. `Type` is a defined ingredient or alias, such as `CookedRice` or `Mixture`; another
+step. `Type` is a defined ingredient or alias, such as `Mixture` or `CookedRice` (the alias
+`Rice<doneness: done>`); another
 name is `undefined`. The name of a recipe is not a type. The result must be of that type,
 and the states written in `<...>` must hold for it. The check runs each time the recipe is
-made, with the arguments of that `make`. A value with arguments,
-such as `shape: cut(dice, 3 mm)`, matches the arguments that are written, so `shape: cut`
-accepts any cut and `shape: cut(dice)` any size of dice. A result that does not match is
-`outputMismatch`:
+made, with the arguments of that `make`. A value with arguments, such as
+`form: pieces(dice, 3 mm)`, is judged as in a requirement ([Value arguments](#value-arguments)).
+A result that does not match is `outputMismatch`:
 
 <!-- file: gohan.ozen -->
 ```ozen
@@ -258,6 +324,64 @@ recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
 error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
 result error errors=1 warnings=0 infos=1
+```
+
+## Value arguments
+
+A value of an axis can declare arguments, as `pieces(style: CutStyle, size: Length)` of `form`
+and `soaked(time: Time)` of `hydration`. In a requirement or a result type they are written by
+position (`pieces(dice, 20..40 mm)`) or by name (`pieces(size: 20..40 mm)`), and the ones left
+out are not checked: `form: pieces` accepts any pieces and `form: pieces(dice)` dice of any
+size. A written value says that the food's value lies in it, a range or a point. An argument
+can also compare its name with a value by `<`, `<=`, `>` or `>=`, as
+`hydration: soaked(time >= 30 min)` or `form: pieces(size <= 5 mm)`.
+
+Each argument is judged in three values:
+
+- the food's value lies inside the written one: it holds;
+- the food's value lies outside it: it fails, with the default severity of `stateRequired`
+  (TYP006) in a requirement and of `outputMismatch` (TYP019) in a result type;
+- the food's value lies partly inside, or the food carries no known value: it may fail, an
+  info of the same code, which `--strict` raises to a warning.
+
+A requirement and a result type of the same text give the same verdict on the same food. A
+name that the value does not declare is `undefined` (NAM001) at the name, and a value of
+another dimension is `dimension` (TYP001) at the value.
+
+<!-- file: dice.ozen -->
+```ozen
+action largeDice(x: Food<form: pieces(dice, 30..40 mm)>) -> x {
+  takes 0 s
+  waits: true
+}
+
+recipe stew {
+  ingredients {
+    a: Carrot 1 pcs
+    b: Carrot 1 pcs
+    c: Carrot 1 pcs
+  }
+  let fits = a |> cut(dice, 32..38 mm) |> largeDice
+  let partly = b |> cut(dice, 25..35 mm) |> largeDice
+  let apart = c |> cut(dice, size: 10 mm) |> largeDice
+  let bowl = mix([fits, partly, apart])
+}
+```
+
+<!-- run: ozen check dice.ozen -->
+```text
+info SCH009 criticalPath dice.ozen:6:8-6:12 args=["300 s"]: critical path
+info TYP006 stateRequired dice.ozen:13:16-13:41 args=["largeDice", "x", "b |> cut(dice, 25..35 mm)"]: state required
+error TYP006 stateRequired dice.ozen:14:15-14:42 args=["largeDice", "x", "c |> cut(dice, size: 10 mm)"]: state required
+result error errors=1 warnings=0 infos=2
+```
+
+<!-- run: ozen check --strict dice.ozen -->
+```text
+info SCH009 criticalPath dice.ozen:6:8-6:12 args=["300 s"]: critical path
+warning TYP006 stateRequired dice.ozen:13:16-13:41 args=["largeDice", "x", "b |> cut(dice, 25..35 mm)"]: state required
+error TYP006 stateRequired dice.ozen:14:15-14:42 args=["largeDice", "x", "c |> cut(dice, size: 10 mm)"]: state required
+result error errors=1 warnings=1 infos=1
 ```
 
 ## Menus and serving
@@ -414,11 +538,13 @@ Its fields are the fields of `type Options` in `std`:
 | `diners` | the list of diners, each a `Diner { picks, allergies }` | |
 | `strict` | `on` turns the diagnostic group `strict` (vague amounts) into errors | `--strict` |
 | `estimates` | `off` turns the estimates off: no `EST` diagnostic and no `ASM010`, and a step whose time only they give has none ([estimates.md](estimates.md#turning-them-off)) | `--estimates` |
-| `allow`, `warn`, `deny` | lists of diagnostic names, as strings, whose severity to change | `--allow`, `--warn`, `--deny` |
+| `allow`, `warn`, `deny` | lists of diagnostic names whose severity to change, written as names: `allow: [vagueAmount]` | `--allow`, `--warn`, `--deny` |
 | `longWait` | the time a finished food may wait for its plate before the schedule reports `SCH008`; `30 min` by default | |
 
 A flag replaces the same field of the block. A severity is decided in this order, later
-wins: its default, the block, the flags, the innermost annotation in the code. An options
+wins: its default, the block, the flags, the innermost annotation in the code. A name in
+`allow`, `warn` or `deny` that is no diagnostic, category or group is `unknownDiagnostic`
+(NAM017) at the name, also in a block that `--options` does not select. An options
 block or a condition flag makes the level 1 when there is no kitchen.
 
 `diners` lists the people at the table. Its length must be the number of people
@@ -550,10 +676,13 @@ result ok errors=0 warnings=0 infos=1
 **Parameters.** A parameter's type gives its sort:
 
 - A food: `x: Food<...>` takes any ingredient, `x: Rice<...>` that ingredient or an alias
-  of it, and `xs: [Food]` a list. Inside `<...>` are the states and traits the value must
-  have: `axis: value`, `axis != value`, `axis >= value`, `axis has item`, alternatives
-  joined with `|`, and trait names such as `Vegetable`. A mixture is checked ingredient by
-  ingredient.
+  of it, `x: Food?` a food that may be left out, and `xs: [Food]` a list, which only an
+  action with `combine: true` takes (`effectForm` otherwise, since the step would drop the
+  foods). Inside `<...>` are the states and traits the value must have: `axis: value`,
+  `axis != value`, `axis >= value`, `axis has item`, `axis lacks item`, values with
+  arguments ([Value arguments](#value-arguments)), alternatives joined with `|`, and trait
+  names such as `Vegetable`. A mixture is checked ingredient by ingredient
+  ([Steps and states](#steps-and-states)).
 - A quantity: `time: Time`, with an optional range (`in 0 s<..`) and a default (`= 1 min`).
 - A value of an enum: `heat: Heat = medium`.
 - A piece of equipment: a trait or a kind alone, such as `t: Tool`.
@@ -562,13 +691,83 @@ The name of a parameter has no meaning of its own: `time` is a duration only bec
 `takes time` says so.
 
 **Output.** `-> x<effects>` names a food parameter: the result of the call is the value
-passed for `x` with the effects applied. An effect is `axis: value`, `axis has item` or the
-name of a part, and its value may be a parameter (`shape: cut(style, size)`). On an ordered
-axis an effect raises the value and never lowers it. `-> x` returns the value unchanged.
-`-> CookedRice` turns the value into another ingredient, in its initial state; it keeps the
-allergens of what went in, and stays a hazard when something that went in was one.
-`-> (x<flesh>, x<skin>)` splits the value into its parts. An action without `->`, such as
-`plate` or `discard`, gives no value.
+passed for `x` with the effects applied. An effect is `axis: value`, `axis has item`,
+`axis lacks item` or the name of a part, and its arguments may name parameters
+(`form: pieces(style, size)`). How an effect changes an axis depends on the kind of the axis
+([Steps and states](#steps-and-states)); a time argument does not change it, so
+`fry(x, 10 s)` and `fry(x, 10 min)` give the same state. `-> x` returns the value with no
+state changed. `-> (x<flesh>, x<skin>)` splits the value into its parts. An action without
+`->`, such as `plate` or `discard`, gives no value.
+
+An output that names another type makes a new food in its initial state. Only an action with
+`combine: true` or `structural: true` (`combine(xs: [Food]) -> Mixture`) or with two or more
+food parameters (`mixBatter(x: Egg, y: Milk) -> Batter`) writes one; the new food keeps the
+allergens of what went in, and is a hazard when something that went in was one. One food
+does not become another: a cooked food is a state of it, written as an effect, and an alias
+names that state (`cookRice` gives `x<doneness: done>`, which the alias
+`CookedRice = Rice<doneness: done>` names). An action of one food whose output names another
+type is `removedSyntax` ([Removed syntax](#removed-syntax)).
+
+**Effects.** Every action declares an effect, of one or more of four kinds, which is read
+from its declaration alone:
+
+| Kind | Declared by |
+| --- | --- |
+| state | an output that changes an axis: `-> x<axis: value>`, `has`, `lacks` |
+| in and out | `combine: true`, `joins: true`, an output of parts, or two or more food parameters |
+| place | no output, or a `Vessel` in `uses`, as `plate` and `layer` |
+| wait | `waits: true`: time passes and nothing else changes, as `rest` |
+
+An action with none of them is `effectMissing` (TYP038) at its name; an action with `steps`
+shows its effects through its steps. Two actions visible in one scope (`std`, the packages,
+the imported modules and the file) that declare the same parameters (names, types and order),
+output, `uses`, `leaves`, marks (`waits`, `joins`, `combine`, `structural`) and variants are
+`duplicateAction` (TYP039) at the later one, which names the earlier. `takes` is not
+compared: a time is data, so the action that differs only in its time takes it as a
+parameter. An action that takes the name of another overrides it, which is `NAM006` and not a
+duplicate. Whether an action changes a state also decides which ingredients of a mixture
+its requirement checks ([Steps and states](#steps-and-states)).
+
+<!-- file: stir.ozen -->
+```ozen
+action stir(x: Food<shell != intact>) -> x {
+  uses hands, MixingBowl
+  takes 1 min
+  leaves: x on MixingBowl
+}
+
+action fold(x: Food<shell != intact>) -> x {
+  uses hands, MixingBowl
+  takes 1 min
+  leaves: x on MixingBowl
+  joins: true
+}
+
+action settle(x: Food) -> x {
+  uses hands
+  takes 5 min
+  waits: true
+}
+
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let bowl = fold([lettuce |> tear, tomato |> cut(dice)]) |> stir |> settle
+}
+```
+
+<!-- run: ozen check stir.ozen -->
+```text
+error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: effect missing
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"]: duplicate action
+info SCH009 criticalPath stir.ozen:20:8-20:13 args=["600 s"]: critical path
+result error errors=2 warnings=0 infos=1
+```
+
+`stir` changes nothing, and `fold` declares what `mix` of `std` declares; calling `mix` in
+place of both fixes them.
 
 **Body.** The fields of an action:
 
@@ -579,7 +778,7 @@ allergens of what went in, and stays a hazard when something that went in was on
 | `leaves` | dirt left on equipment: `leaves: oil on FryingPan`, or `leaves: x on Pot` for the dirt that the ingredient itself leaves |
 | `variant` | one way to do the step, with its own `uses`, `takes` and `leaves`; the scheduler picks one that the kitchen can do |
 | `steps` | a body of steps on the parameters, which the action stands for |
-| `combine` | `true` for an action that combines a list into one value, such as `combine` |
+| `combine` | `true` for an action that combines a list into one value, such as `combine`; a parameter `xs: [Food]` needs it |
 | `structural` | `true` for an action that only regroups values and is not a step of its own |
 | `waits` | `true` for an action whose effect is that time passes and nothing else changes, such as `rest` |
 | `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix` |
@@ -716,8 +915,8 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 
 | Field | Meaning |
 | --- | --- |
-| `axes` | the axes whose state is tracked, such as `doneness, shape, prep` |
-| `initial` | the state at the start, such as `{ shape: inShell }` |
+| `axes` | the axes whose state is tracked, such as `doneness, form, surface, temp` |
+| `initial` | the values at the start that are not the first value of their axis, such as `{ temp: chilled }` |
 | `leaves` | the dirt it leaves on what it touches |
 | `contains` | the share of each ingredient it is made of; a property it lacks is computed from them |
 | `structural` | `true` for an ingredient that only holds others, such as `Mixture` and `Assembly` |
@@ -745,7 +944,21 @@ whole), `refuse`, `density` and `unitWeight`.
 
 **`trait`**: `parts` (parts that every ingredient with the trait has, as `RoundFish` gives a
 fish its cuts), `modes` (the modes of a capability, such as `stovetop` and `oven` of
-`HeatSource`) and `meta`.
+`HeatSource`) and `meta`. A trait may declare parameters in angle brackets,
+`trait Allergen<kind: AllergenKind>`, and a parent gives them the same way:
+`ingredient Udon : Noodle, Allergen<wheat>`, and `Allergen<wheat>, Allergen<milk>` for two.
+Arguments given to a trait that declares no parameters are `traitArgumentIgnored` (TYP035).
+
+**`axis`**: `axis NAME : { values }` declares an axis whose food has one value at a time, and
+the word `ordered`, `level` or `set` before `{` gives the other kinds
+([Steps and states](#steps-and-states)): `axis temp : level { frozen, chilled, room, warm,
+hot, boiling }`. A value may declare arguments with their types, as
+`pieces(style: CutStyle, size: Length)` ([Value arguments](#value-arguments)). A program's
+own axis may take any name the program does not already use, `shape` and `prep` included.
+
+**`unit`**: `unit min : Time = 60 s` declares a unit of a dimension. A unit is looked up only
+after a number (`5 min`), so a recipe, a value or a parameter named like a unit does not
+hide it.
 
 **`kind`**: a kind of equipment. `abstract` is `true` for a kind that only groups others
 (`Stove`), which tools do not offer as equipment. `props` holds the times the schedule adds:
@@ -1053,8 +1266,8 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
 | `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
 | `takes heating(x, simmer, 2)` | `heating()` | `until:` | `until:` on the heating step, whose time the estimates give |
-| `Food<shape: whole>`, `axes: shape` | `shape` | `form, skin, shell` | the new axes: `form: whole`, `skin: removed`, `shell: intact`, `form: pieces(dice)`; a program's own `axis shape` stays its axis |
-| `Food<prep has washed>`, `axes: prep` | `prep` | `surface, hydration` | `surface has wet`, `hydration: soaked(30 min)`, `surface has coated(Salt)`; a program's own `axis prep` stays its axis |
+| `shape: whole` in a type, `axes: shape` | `shape` | `form, skin, shell` | the new axes: `form: whole`, `skin: removed`, `shell: intact`, `form: pieces(dice)`; a program's own `axis shape` stays its axis |
+| `prep has washed` in a type, `axes: prep` | `prep` | `surface, hydration` | `surface has wet`, `hydration: soaked(30 min)`, `surface has coated(Salt)`; a program's own `axis prep` stays its axis |
 | `ingredient Udon : Noodle, Allergen(wheat)` | `Trait(...)` | `Trait<...>` | the argument of a trait in angle brackets: `Allergen<wheat>` |
 | `action cook(x: Food) -> CookedRice` | `conversion of one food` | `alias of a state` | an alias of a state and an effect: `alias CookedRice = Rice<doneness: done>`, `-> x<doneness: done>`; an output that names another type stays for an action with `combine: true` or `structural: true` and for one with two or more food parameters |
 | `allow: ["vagueAmount"]` in an `options` block | `string in allow, warn, deny` | `a name` | the name without quotes: `allow: [vagueAmount]` |
