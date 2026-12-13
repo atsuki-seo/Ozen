@@ -889,8 +889,87 @@ static void suggest_fix(sema *s, const food *f, ozni_index afile, ozni_index ano
   }
 }
 
+static uint32_t effect_axes(sema *s, ozni_index afile, ozni_index anode, ozni_index pname, ozni_index *axes,
+                            uint32_t cap) {
+  ozni_index out = 0;
+  for (ozni_index c = nd(s, afile, anode)->first; c != 0; c = nd(s, afile, c)->next) {
+    out = nd(s, afile, c)->kind == OZNI_N_Output ? nd(s, afile, c)->first : out;
+  }
+  if (out == 0 || nd(s, afile, out)->kind != OZNI_N_TypeRef || nd(s, afile, out)->text != pname) {
+    return 0;
+  }
+  uint32_t n = 0;
+  for (ozni_index ta = nd(s, afile, out)->first; ta != 0; ta = nd(s, afile, ta)->next) {
+    for (ozni_index alt = nd(s, afile, ta)->kind == OZNI_N_TypeArgs ? nd(s, afile, ta)->first : 0; alt != 0;
+         alt = nd(s, afile, alt)->next) {
+      for (ozni_index a = nd(s, afile, alt)->first; a != 0 && n < cap; a = nd(s, afile, a)->next) {
+        const ozni_node *an = nd(s, afile, a);
+        ozni_str op = an->kind == OZNI_N_StateArg ? S(s, an->text2) : (ozni_str){"", 0};
+        ozni_index xf, xn;
+        if ((str_is(op, ":") || str_is(op, "has") || str_is(op, "lacks")) &&
+            ozni_sema_find_axis(s, afile, an->text, &xf, &xn)) {
+          axes[n++] = an->text;
+        }
+      }
+    }
+  }
+  return n;
+}
+
+static bool reached(const food *f, const ozni_index *axes, uint32_t n) {
+  if (f->file == NONE) {
+    return true;
+  }
+  for (uint32_t k = 0; k < f->naxes; k++) {
+    for (uint32_t j = 0; j < n; j++) {
+      if (f->axes[k].axis == axes[j]) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+static bool any_reached(const food *f, const ozni_index *axes, uint32_t n) {
+  for (uint32_t i = 0; i < leaves(f); i++) {
+    if (reached(leaf(f, i), axes, n)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static const food *reached_leaves(sema *s, const food *f, const ozni_index *axes, uint32_t n) {
+  food *sub = ozni_arena_alloc(s->c->arena, sizeof *sub);
+  ozni_table *comps = ozni_table_new(s->c->arena, sizeof(food *));
+  if (sub == nullptr || comps == nullptr) {
+    s->c->oom = true;
+    return f;
+  }
+  *sub = *f;
+  sub->comps = comps;
+  for (uint32_t i = 0; i < leaves(f); i++) {
+    const food *l = leaf(f, i);
+    if (reached(l, axes, n) && !ozni_table_push(comps, &l, nullptr)) {
+      s->c->oom = true;
+      return f;
+    }
+  }
+  return sub;
+}
+
 bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_index afile, ozni_index anode,
                               ozni_index ptype, ozni_index pname, ozni_index sfile, const ozni_node *argn) {
+  ozni_index axes[16];
+  uint32_t naxes = effect_axes(s, afile, anode, pname, axes, 16);
+  if (naxes > 0 && any_reached(whole, axes, naxes)) {
+    if (whole != pf && !composite(pf) && !reached(pf, axes, naxes)) {
+      return true;
+    }
+    if (whole == pf && composite(pf)) {
+      whole = pf = reached_leaves(s, pf, axes, naxes);
+    }
+  }
   match_verdict fits =
       ptype == 0 || pf->file == NONE ? MATCH_HOLDS : ozni_sema_matches(s, whole, pf, afile, ptype, 0, 0);
   if (fits == MATCH_HOLDS) {

@@ -42,6 +42,10 @@ ozni_sema_effects_lost
 ozni_sema_effect_values_ok
 fix_candidate
 suggest_fix
+effect_axes
+reached
+any_reached
+reached_leaves
 ozni_sema_check_food_arg
 ozni_sema_ordered_output_arg
 cue_enum
