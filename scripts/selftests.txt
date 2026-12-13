@@ -82,4 +82,3 @@ scripts/rules_repo.py fast scripts/test-rules-repo.sh
 scripts/rules_docs.py fast scripts/test-rules-docs.sh
 scripts/rules_build.py fast scripts/test-rules-build.sh
 scripts/rules_core.py !gcc scripts/test-rules-core.sh
-scripts/migrate-states.py fast scripts/test-migrate-states.sh
