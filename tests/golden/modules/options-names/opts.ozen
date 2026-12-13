@@ -1,0 +1,4 @@
+options today {
+  allow: [vagueAmount]
+  warn: [nosuchA]
+}

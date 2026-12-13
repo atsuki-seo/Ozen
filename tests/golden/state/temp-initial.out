@@ -15,6 +15,13 @@ ir wrongTemp
 ir warmed
   %1 = in onion : Onion 1 pcs
   %2 = choose warm %1 : Onion -> Onion<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+ir warmedThenChilled
+  %1 = in carrot : Carrot 1 pcs
+  %2 = choose warm %1 : Carrot -> Carrot<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+  %3 = op chill %2 time=300 s : Carrot<temp: warm> -> Carrot<temp: chilled> 1 pcs [Chilling; 300 s; unattended]
+ir unwritten
+  %1 = in broth : Broth 100 ml
+  %2 = op keepFrozen %1 : Broth -> Broth 100 ml [hands; 60 s]
 info SCH009 criticalPath temp-initial.ozen:22:8-22:15 args=["60 s"]: critical path
 warning LIN005 unusedValue temp-initial.ozen:29:7-29:14 args=["coldEgg", "Egg"]: unused value
 warning LIN005 unusedValue temp-initial.ozen:30:7-30:16 args=["frozenIce", "Ice"]: unused value
@@ -24,5 +31,7 @@ warning LIN005 unusedValue temp-initial.ozen:39:7-39:14 args=["roomEgg", "Egg"]:
 error TYP006 stateRequired temp-initial.ozen:39:17-39:20 args=["keepRoom", "x", "egg"]: state required
 error TYP006 stateRequired temp-initial.ozen:40:19-40:24 args=["keepCold", "x", "onion"]: state required
 info SCH009 criticalPath temp-initial.ozen:42:8-42:14 args=["60 s"]: critical path
-result error errors=2 warnings=4 infos=3
+info SCH009 criticalPath temp-initial.ozen:46:8-46:25 args=["360 s"]: critical path
+info SCH009 criticalPath temp-initial.ozen:53:8-53:17 args=["60 s"]: critical path
+result error errors=2 warnings=4 infos=5
 exit 1

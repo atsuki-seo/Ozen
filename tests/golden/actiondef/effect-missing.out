@@ -1,6 +1,9 @@
 error TYP038 effectMissing effect-missing.ozen:2:8-2:12 args=["noop"]: effect missing
 error TYP038 effectMissing effect-missing.ozen:6:8-6:15 args=["stirFor"]: effect missing
 error TYP038 effectMissing effect-missing.ozen:11:8-11:16 args=["holdOver"]: effect missing
-info SCH009 criticalPath effect-missing.ozen:19:8-19:13 args=["180 s"]: critical path
-result error errors=3 warnings=0 infos=1
+error TYP038 effectMissing effect-missing.ozen:19:8-19:12 args=["idle"]: effect missing
+error TYP038 effectMissing effect-missing.ozen:24:8-24:20 args=["idleTogether"]: effect missing
+error TYP015 type effect-missing.ozen:32:10-32:11 args=["Bool", "Quantity"]: type
+info SCH009 criticalPath effect-missing.ozen:34:8-34:13 args=["180 s"]: critical path
+result error errors=6 warnings=0 infos=1
 exit 1

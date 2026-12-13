@@ -1,0 +1,7 @@
+recipe salad {
+  ingredients { salt: [any amount] }
+  let seasoned = mix([salt])
+}
+options today {
+  warn: [nosuchHere]
+}

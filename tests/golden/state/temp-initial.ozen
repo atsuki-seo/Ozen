@@ -43,3 +43,14 @@ recipe warmed {
   ingredients { onion: 1 pcs }
   let warmOnion = onion |> warm
 }
+recipe warmedThenChilled {
+  ingredients { carrot: 1 pcs }
+  let cooled = carrot |> warm |> chill(5 min)
+}
+ingredient Broth : Vegetable {
+  axes: form, surface, temp
+}
+recipe unwritten {
+  ingredients { broth: Broth 100 ml }
+  let stillFrozen = broth |> keepFrozen
+}

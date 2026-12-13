@@ -46,6 +46,10 @@ action warmUp(x: Food) -> x<temp: warm> {
   uses HeatSource<stovetop>, Pot
   takes 3 min
 }
+action top(x: Food, extra: Food?) -> x {
+  uses hands
+  takes 1 min
+}
 recipe salad {
   ingredients {
     lettuce: 100 g

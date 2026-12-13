@@ -1,0 +1,4 @@
+options ext {
+  allow: [vagueAmount]
+  warn: [nosuchThere]
+}

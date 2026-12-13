@@ -1,0 +1,5 @@
+info SCH009 criticalPath axis-param-names.ozen:13:8-13:15 args=["180 s"]: critical path
+warning LIN005 unusedValue axis-param-names.ozen:20:7-20:12 args=["fried", "Chicken<doneness: done, browning: golden>"]: unused value
+warning LIN005 unusedValue axis-param-names.ozen:21:7-21:13 args=["heated", "Onion<skin: removed, temp: hot>"]: unused value
+result ok errors=0 warnings=2 infos=1
+exit 0

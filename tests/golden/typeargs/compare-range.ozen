@@ -1,0 +1,25 @@
+action atLeast(x: Rice<hydration: soaked(time >= 20..40 min)>) -> x { takes 0 s; waits: true }
+action atMost(x: Rice<hydration: soaked(time <= 20..40 min)>) -> x { takes 0 s; waits: true }
+action over(x: Rice<hydration: soaked(time > 30 min)>) -> x { takes 0 s; waits: true }
+action under(x: Rice<hydration: soaked(time < 30 min)>) -> x { takes 0 s; waits: true }
+action fine(x: Food<form: pieces(size <= 5 mm)>) -> x { takes 0 s; waits: true }
+recipe soaked {
+  ingredients {
+    a: Rice 100 g
+    b: Rice 100 g
+    c: Rice 100 g
+    d: Rice 100 g
+    e: Rice 100 g
+  }
+  let lower = a |> soak(20 min) |> atLeast |> atMost
+  let upper = b |> soak(45 min) |> atLeast |> atMost
+  let edge = c |> soak(30 min) |> over
+  let past = d |> soak(31 min) |> over
+  let below = e |> soak(30 min) |> under
+}
+recipe torn {
+  ingredients {
+    lettuce: 100 g
+  }
+  let leaves = lettuce |> tear |> fine
+}

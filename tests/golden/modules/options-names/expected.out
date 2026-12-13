@@ -1,0 +1,8 @@
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["120 s"]: critical path
+warning TYP003 vagueAmount main.ozen:3:23-3:35 args=["salt"]: vague amount
+error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: unknown diagnostic
+result error errors=1 warnings=1 infos=1
+exit 1
+error NAM017 unknownDiagnostic opts.ozen:3:10-3:17 args=["nosuchA"]: unknown diagnostic
+result error errors=1 warnings=0 infos=0
+exit 1

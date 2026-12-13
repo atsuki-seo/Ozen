@@ -1,0 +1,23 @@
+alias Diced = Carrot<form: pieces(dice, 3..5 mm)>
+alias Named = Carrot<form: pieces(size: 3..5 mm, style: dice)>
+alias Heavy = Carrot<form: pieces(dice, 3 kg)>
+alias Odd = Carrot<form: pieces(wat)>
+alias Wrong = Carrot<form: pieces(nosuch: dice)>
+recipe small -> Diced {
+  ingredients { carrot: 1 pcs }
+  let cubes = carrot |> cut(dice, 4 mm)
+}
+recipe large -> Named {
+  ingredients { carrot: 1 pcs }
+  let cubes = carrot |> cut(dice, 8 mm)
+}
+menu dinner {
+  let side = buy Carrot<form: pieces(dice, 4 mm)> 1 pcs
+  let main = make small
+  let other = make large
+  serve main {
+    plate perPerson on FlatPlate { side }
+    plate perPerson on FlatPlate { main }
+    plate perPerson on FlatPlate { other }
+  }
+}

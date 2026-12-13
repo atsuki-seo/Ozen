@@ -37,6 +37,55 @@ action soakIn(y: Food, x: Food) -> y {
   uses hands
   takes 2 min
 }
+action rinseOnce(x: Food) -> x {
+  steps {
+    let once = x |> wash
+  }
+}
+action rinseAgain(x: Food) -> x {
+  steps {
+    let once = x |> wash
+  }
+}
+action warmInPot(x: Food) -> x<temp: hot> {
+  variant pot {
+    uses HeatSource<stovetop>, Pot
+    takes 5 min
+  }
+}
+action warmInPan(x: Food) -> x<temp: hot> {
+  variant pan {
+    uses HeatSource<stovetop>, Pot
+    takes 5 min
+  }
+}
+action peelClean(x: Food) -> x<skin: removed> {
+  uses hands, Knife
+  takes 2 min
+}
+action peelStarchy(x: Food) -> x<skin: removed> {
+  uses hands, Knife
+  takes 2 min
+  leaves: starch
+}
+action restHere(x: Food) -> x {
+  uses hands, MixingBowl
+  takes 2 min
+  waits: true
+}
+action joinHere(x: Food) -> x {
+  uses hands, MixingBowl
+  takes 2 min
+  joins: true
+}
+action coolDown(x: Food) -> x<temp: chilled> {
+  uses Fridge
+  takes 30 min
+}
+action coolRoom(x: Food) -> x<temp: room> {
+  uses Fridge
+  takes 30 min
+}
 recipe soup {
   ingredients {
     dashi: 300 ml

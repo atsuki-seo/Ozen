@@ -1,0 +1,23 @@
+action heatTo(x: Food, temp: Temperature) -> x<temp: hot> {
+  uses HeatSource<stovetop>, Pot<heated: temp>
+  takes 1 min
+}
+action skinIt(x: Food, skin: Count) -> x<skin: removed> {
+  uses hands
+  takes 1 min
+}
+action searOutside(x: Food) -> x<doneness: surface, surface has wet> {
+  uses HeatSource<stovetop>, FryingPan
+  takes 1 min
+}
+recipe meeting {
+  ingredients {
+    chicken: 200 g
+    oil: 500 ml
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let fried = deepFry(chicken, oil, 3 min, temp: 180 degC)
+  let heated = heatTo(onion, 80 degC) |> skinIt(2)
+  let seared = carrot |> searOutside
+}

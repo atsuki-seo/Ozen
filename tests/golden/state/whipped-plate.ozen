@@ -1,0 +1,12 @@
+menu dessert {
+  let topping = buy WhippedCream 100 ml
+  let whipped = make foam
+  serve main {
+    plate perPerson on FlatPlate { topping }
+    plate perPerson on FlatPlate { whipped }
+  }
+}
+recipe foam {
+  ingredients { cream: 200 ml }
+  let foamed = cream |> whip
+}

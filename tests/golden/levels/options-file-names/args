@@ -1,0 +1,2 @@
+check --options extra.ozen main.ozen
+check --format json --options extra.ozen main.ozen

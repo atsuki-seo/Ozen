@@ -16,6 +16,21 @@ action holdOver(x: Food<doneness >= done>) -> x {
     takes 1 min
   }
 }
+action idle(x: Food) -> x {
+  uses hands, Colander
+  takes 1 min
+  waits: false
+}
+action idleTogether(x: Food) -> x {
+  uses hands, Pot
+  takes 1 min
+  joins: false
+}
+action idleThree(x: Food) -> x {
+  uses hands, Knife
+  takes 1 min
+  waits: 3
+}
 recipe salad {
   ingredients {
     lettuce: 100 g

@@ -7,6 +7,10 @@ action mixBatter(x: Food, y: Food) -> Batter {
   uses hands, MixingBowl
   takes 2 min
 }
+action press(x: Food, y: Food?) -> Batter {
+  uses hands
+  takes 1 min
+}
 action gather(xs: [Food]) -> Mixture {
   combine: true
 }

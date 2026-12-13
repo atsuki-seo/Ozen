@@ -1,0 +1,6 @@
+info SCH009 criticalPath whipped-plate.ozen:1:6-1:13 args=["420 s"]: critical path
+error TYP014 vesselLiquid whipped-plate.ozen:5:36-5:43 args=["topping", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid whipped-plate.ozen:6:36-6:43 args=["whipped", "FlatPlate"]: vessel liquid
+info SCH009 criticalPath whipped-plate.ozen:9:8-9:12 args=["360 s"]: critical path
+result error errors=2 warnings=0 infos=2
+exit 1

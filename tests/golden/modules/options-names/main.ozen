@@ -1,0 +1,5 @@
+import opts
+recipe salad {
+  ingredients { salt: [any amount] }
+  let seasoned = mix([salt])
+}
