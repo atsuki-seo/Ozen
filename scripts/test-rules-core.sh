@@ -177,6 +177,16 @@ expect nofloat-no-headers "$r" 1 "nofloat: 3 checks, 1 failed" nofloat
 r=$(new_repo)
 expect nofloat-empty-input "$r" 1 "nofloat: 3 checks, 3 failed" nofloat
 
+# header-names
+r=$(new_repo); mkdir -p "$r/core/src" "$r/cli/src"; echo x > "$r/core/src/limit.h"; echo x > "$r/cli/src/main.h"; commit "$r"
+expect header-names-clean "$r" 0 "header-names: 1 checks, 0 failed" header-names
+echo x > "$r/core/src/limits.h"; commit "$r"
+expect header-names-limits "$r" 1 "header-names: 1 checks, 1 failed" header-names
+r=$(new_repo); mkdir -p "$r/core/src/sys"; echo x > "$r/core/src/sys/stat.h"; echo x > "$r/core/src/stat.h"; commit "$r"
+expect header-names-subdir "$r" 1 "header-names: 1 checks, 1 failed" header-names
+r=$(new_repo)
+expect header-names-empty-input "$r" 1 "header-names: 1 checks, 1 failed" header-names
+
 # noint128
 r=$(new_repo); mkdir -p "$r/core" "$r/cli"; echo 'int a;' > "$r/core/a.c"; echo 'int b;' > "$r/cli/b.c"; commit "$r"
 expect noint128-clean "$r" 0 "noint128: 1 checks, 0 failed" noint128

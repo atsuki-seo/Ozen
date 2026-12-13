@@ -119,6 +119,26 @@ def golden(r):
             r.eq("golden %s entries" % c, n, last_count(out, r"golden: ([0-9]+) passed.*") or "none")
 
 
+# The headers of C23 and of POSIX. A header of ours with one of these names hides the system's on the include
+# path that ozen_lib makes public: the Android NDK's fortified <unistd.h> then lacked SSIZE_MAX.
+SYSTEM_HEADERS = frozenset("""
+assert.h complex.h ctype.h errno.h fenv.h float.h inttypes.h iso646.h limits.h locale.h math.h setjmp.h signal.h
+stdalign.h stdarg.h stdatomic.h stdbit.h stdbool.h stdckdint.h stddef.h stdint.h stdio.h stdlib.h stdnoreturn.h
+string.h tgmath.h threads.h time.h uchar.h wchar.h wctype.h
+aio.h arpa/inet.h cpio.h dirent.h dlfcn.h fcntl.h fmtmsg.h fnmatch.h ftw.h glob.h grp.h iconv.h langinfo.h
+libgen.h monetary.h mqueue.h ndbm.h net/if.h netdb.h netinet/in.h netinet/tcp.h nl_types.h poll.h pthread.h
+pwd.h regex.h sched.h search.h semaphore.h spawn.h strings.h sys/ipc.h sys/mman.h sys/msg.h sys/resource.h
+sys/select.h sys/sem.h sys/shm.h sys/socket.h sys/stat.h sys/statvfs.h sys/time.h sys/times.h sys/types.h
+sys/uio.h sys/un.h sys/utsname.h sys/wait.h syslog.h tar.h termios.h unistd.h utmpx.h wordexp.h
+""".split())
+
+
+def header_names(r):
+    headers = rulelib.tracked("*.h")
+    hidden = [p for p in headers if any(p == h or p.endswith("/" + h) for h in SYSTEM_HEADERS)]
+    r.none("headers named like a system header", headers, hidden)
+
+
 def lang_items(r):
     lines = rulelib.lines("scripts/lang-items-allow.txt")
     r.none("allow lines without a reason", lines, [l for l in lines if not re.match(r"[A-Za-z]+ +# .+", l)])
@@ -415,7 +435,7 @@ def unread_fields(r):
 
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
-    "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden,
+    "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
     "unread-fields": unread_fields,
 }
