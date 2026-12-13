@@ -267,7 +267,7 @@ recipe salad(servings: 2) {
 | TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error |
 | TYP038 | `effectMissing` | <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true |
 | TYP039 | `duplicateAction` | <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter |
-| SAF006 | `lightlyCooked` | The <arg1> is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way |
+| SAF006 | `lightlyCooked` | The <arg1> is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to |
 | LIN006 | `unended` | <arg1> (<arg2>) never ends: serve it, give it to a step, store it or discard it |
 | ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only |
 | SCH013 | `equipmentOverflow` | The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches |

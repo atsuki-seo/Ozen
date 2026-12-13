@@ -885,7 +885,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: SAF
 - Severity: warning
-- Message: The <arg1> is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way
+- Message: The <arg1> is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 
 ## LIN006 `unended`
 
