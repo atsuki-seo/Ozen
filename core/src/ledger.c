@@ -192,11 +192,11 @@ static int doneness_rank(sema *s, ozni_index file, ozni_index name) {
     return -1;
   }
   int rank = 0;
-  for (ozni_index v = nd(s, xf, xn)->first; v != 0; v = nd(s, xf, v)->next) {
-    if (nd(s, xf, v)->kind != OZNI_N_Value) {
+  for (ozni_index val = nd(s, xf, xn)->first; val != 0; val = nd(s, xf, val)->next) {
+    if (nd(s, xf, val)->kind != OZNI_N_Value) {
       continue;
     }
-    if (nd(s, xf, v)->text == name) {
+    if (nd(s, xf, val)->text == name) {
       return rank;
     }
     rank++;
@@ -205,8 +205,8 @@ static int doneness_rank(sema *s, ozni_index file, ozni_index name) {
 }
 
 static int written_rank(sema *s, ozni_index file, ozni_index field) {
-  const ozni_node *v = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
-  return v != nullptr && v->kind == OZNI_N_Name ? doneness_rank(s, file, v->text) : -1;
+  const ozni_node *written = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
+  return written != nullptr && written->kind == OZNI_N_Name ? doneness_rank(s, file, written->text) : -1;
 }
 
 static bool cand_written(sema *s, const cand *c, ozni_index name) {
@@ -216,7 +216,7 @@ static bool cand_written(sema *s, const cand *c, ozni_index name) {
 
 static int cand_written_min(sema *s, const cand *c) {
   if (c->file == NONE) {
-    return 0;
+    return -1;
   }
   int rank = c->pnode != 0 ? written_rank(s, c->pfile, ozni_sema_section_field(s, c->pfile, c->pnode, "props", "minDoneness"))
                            : -1;
@@ -231,8 +231,8 @@ static int cand_written_min(sema *s, const cand *c) {
 
 static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
   int rank = cand_written_min(s, c);
-  if (rank >= 0) {
-    return rank;
+  if (rank >= 0 || c->file == NONE) {
+    return rank > 0 ? rank : 0;
   }
   rank = 0;
   if (cand_written(s, c, named(s, LANG(Hazard)))) {
@@ -245,11 +245,12 @@ static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
   }
   ozni_index field = field_first(s, c->file, c->node, "contains");
   ozni_index rec = field != 0 ? nd(s, c->file, field)->first : 0;
-  for (ozni_index e = rec != 0 && nd(s, c->file, rec)->kind == OZNI_N_Record ? nd(s, c->file, rec)->first : 0; e != 0;
-       e = nd(s, c->file, e)->next) {
+  for (ozni_index entry = rec != 0 && nd(s, c->file, rec)->kind == OZNI_N_Record ? nd(s, c->file, rec)->first : 0;
+       entry != 0; entry = nd(s, c->file, entry)->next) {
     ozni_index cf, cn;
-    if (ozni_sema_find_from(s, c->file, nd(s, c->file, e)->text, &cf, &cn) && nd(s, cf, cn)->kind == OZNI_N_Ingredient) {
-      cand inner = {nd(s, c->file, e)->text, cf, cn, 0, 0, 0};
+    ozni_index held_name = nd(s, c->file, entry)->text;
+    if (ozni_sema_find_from(s, c->file, held_name, &cf, &cn) && nd(s, cf, cn)->kind == OZNI_N_Ingredient) {
+      cand inner = {held_name, cf, cn, 0, 0, 0};
       int held = cand_min_doneness(s, &inner, depth + 1);
       rank = held > rank ? held : rank;
     }
@@ -259,8 +260,8 @@ static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
 
 int ozni_sema_min_doneness(sema *s, const food *f) {
   int most = 0;
-  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
-    int rank = ozni_sema_min_doneness(s, *(food *const *)ozni_table_get(f->comps, i));
+  for (ozni_index comp = 0; f->comps != nullptr && comp < ozni_table_count(f->comps); comp++) {
+    int rank = ozni_sema_min_doneness(s, *(food *const *)ozni_table_get(f->comps, comp));
     most = rank > most ? rank : most;
   }
   if (f->comps != nullptr) {
@@ -273,8 +274,8 @@ int ozni_sema_min_doneness(sema *s, const food *f) {
   if (f->ncands == 0) {
     most = cand_min_doneness(s, &self, 0);
   }
-  for (uint32_t k = 0; k < f->ncands; k++) {
-    int rank = cand_min_doneness(s, &f->cands[k], 0);
+  for (uint32_t alt = 0; alt < f->ncands; alt++) {
+    int rank = cand_min_doneness(s, &f->cands[alt], 0);
     most = rank > most ? rank : most;
   }
   return f->converted && f->inputs_min_doneness > most ? f->inputs_min_doneness : most;

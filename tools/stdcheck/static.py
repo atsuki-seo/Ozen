@@ -75,10 +75,11 @@ def unprovided(defs):
 
 def min_doneness_missing(defs):
     bad = []
-    for d in defs.of_kind("ingredient", True):
-        structural = any(v["text"] == "true" for f in fields(d["members"], "structural") for v in f["values"])
-        if not structural and not fields(section(d["members"], "props") or [], "minDoneness"):
-            bad.append(d["name"])
+    for defn in defs.of_kind("ingredient", True):
+        structural = any(value["text"] == "true" for field in fields(defn["members"], "structural")
+                         for value in field["values"])
+        if not structural and not fields(section(defn["members"], "props") or [], "minDoneness"):
+            bad.append(defn["name"])
     return bad
 
 

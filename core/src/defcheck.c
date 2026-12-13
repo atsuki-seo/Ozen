@@ -1229,9 +1229,9 @@ static ozni_index lowest_doneness(checker *k) {
       nd(k, axis.file, axis.node)->kind != OZNI_N_Axis) {
     return 0;
   }
-  for (ozni_index v = nd(k, axis.file, axis.node)->first; v != 0; v = nd(k, axis.file, v)->next) {
-    if (nd(k, axis.file, v)->kind == OZNI_N_Value) {
-      return nd(k, axis.file, v)->text;
+  for (ozni_index val = nd(k, axis.file, axis.node)->first; val != 0; val = nd(k, axis.file, val)->next) {
+    if (nd(k, axis.file, val)->kind == OZNI_N_Value) {
+      return nd(k, axis.file, val)->text;
     }
   }
   return 0;
@@ -1256,8 +1256,9 @@ static void unreachable_doneness(checker *k, ozni_index value, ozni_index lowest
 
 static void min_doneness(checker *k, ozni_index decl) {
   ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
-  for (ozni_index v = axes != 0 ? own(k, axes)->first : 0; v != 0; v = own(k, v)->next) {
-    if (own(k, v)->kind == OZNI_N_Name && is(text(k, own(k, v)->text), LANG(doneness))) {
+  for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
+       named_axis = own(k, named_axis)->next) {
+    if (own(k, named_axis)->kind == OZNI_N_Name && is(text(k, own(k, named_axis)->text), LANG(doneness))) {
       return;
     }
   }
@@ -1268,17 +1269,17 @@ static void min_doneness(checker *k, ozni_index decl) {
   ozni_index written = written_doneness(k, decl, "minDoneness");
   unreachable_doneness(k, written, lowest);
   ozni_index section = child_named(k, decl, OZNI_N_Section, "parts");
-  for (ozni_index p = section != 0 ? own(k, section)->first : 0; p != 0; p = own(k, p)->next) {
-    if (own(k, p)->kind == OZNI_N_Section) {
-      unreachable_doneness(k, written_doneness(k, p, "minDoneness"), lowest);
+  for (ozni_index part = section != 0 ? own(k, section)->first : 0; part != 0; part = own(k, part)->next) {
+    if (own(k, part)->kind == OZNI_N_Section) {
+      unreachable_doneness(k, written_doneness(k, part, "minDoneness"), lowest);
     }
   }
   decl_ref self = {k->mod, k->file, decl};
-  const ozni_node *n = own(k, decl);
-  if (written == 0 && written_doneness(k, decl, "safeDoneness") == 0 && n->name_end > n->name_start &&
+  const ozni_node *dn = own(k, decl);
+  if (written == 0 && written_doneness(k, decl, "safeDoneness") == 0 && dn->name_end > dn->name_start &&
       !descends(k, self, LANG(RawEdible), OZNI_N_Trait, 0) && descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
     ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
-    report_at(k, OZNI_D_TYP_axisValue, n->name_start, n->name_end, args, 2);
+    report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
   }
 }
 
