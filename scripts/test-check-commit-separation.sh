@@ -53,6 +53,14 @@ expect range-separate "$r" "separation: 2 commits, 1 with expectations, 0 mixed"
 r=$(new_repo); commit "$r" spec/fixtures/a.yaml tools/vocabcheck/v.py
 expect range-mixed "$r" "separation: 1 commits, 1 with expectations, 1 mixed" 1 base..HEAD
 
+r=$(new_repo); printf '^spec/fixtures/\t^tools/vocabcheck/\t^tools/vocabcheck/list\\.txt$\n' > "$r/rules.txt"
+commit "$r" spec/fixtures/a.yaml tools/vocabcheck/list.txt
+expect range-excepted "$r" "separation: 1 commits, 1 with expectations, 0 mixed" 0 base..HEAD
+
+r=$(new_repo); printf '^spec/fixtures/\t^tools/vocabcheck/\t^tools/vocabcheck/list\\.txt$\n' > "$r/rules.txt"
+commit "$r" spec/fixtures/a.yaml tools/vocabcheck/list.txt tools/vocabcheck/v.py
+expect range-excepted-and-mixed "$r" "separation: 1 commits, 1 with expectations, 1 mixed" 1 base..HEAD
+
 r=$(new_repo)
 expect empty-input "$r" "separation: staged: 0 files, 0 with expectations, 0 mixed" 1 --staged
 
