@@ -1,0 +1,17 @@
+schedule rawPork level=2 cooks=1
+  0..60 (60) %2 mark by cook1 [board#1]
+  60..180 (120) wash board#1 after rawMeat by cook1 [sink#1, board#1]
+  180..240 (240) %4 touch by cook1 [board#1]
+  total 240
+schedule cookedPork level=2 cooks=1
+  0..180 (180) %2 sear by cook1
+  180..240 (240) %3 mark by cook1 [board#1]
+  240..300 (300) %5 touch by cook1 [board#1]
+  total 300
+info SCH006 washInserted hazard-dirt-only.ozen:25:17-25:39 args=["board#1", "rawMeat"]: wash inserted
+result ok errors=0 warnings=0 infos=1
+exit 0
+{"schemaVersion":3,"ozenVersion":"0.3.0","level":2,"entry":null,"files":["hazard-dirt-only.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH006","name":"washInserted","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":25,"column":17},"end":{"line":25,"column":39}},"args":["board#1","rawMeat"],"related":[],"fixes":[]}],"schedules":[{"name":"rawPork","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[{"dirt":"rawMeat","cases":[{"rule":0,"level":"wash","when":null},{"rule":0,"level":"none","when":"sameFoodSameState"}]}],"waves":[],"dishes":[],"resources":[{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"mark","deps":[],"start":{"num":0,"den":1},"endHi":{"num":60,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":["board#1"],"leaves":[{"resource":"board#1","dirt":"rawMeat","food":"Pork/raw"}],"food":"Pork/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"touch","deps":[2],"start":{"num":180,"den":1},"endHi":{"num":240,"den":1},"endLo":{"num":240,"den":1},"cook":1,"uses":["board#1"],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null},{"id":5,"kind":"wash","op":"wash","deps":[],"start":{"num":60,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":120,"den":1},"cook":1,"uses":["sink#1","board#1"],"leaves":[],"food":null,"targets":[],"cleans":{"resource":"board#1","level":"wash"},"unattended":false,"wave":null}],"holds":[]}
+},{"name":"cookedPork","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[],"waves":[],"dishes":[],"resources":[{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"sear","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":180,"den":1},"cook":1,"uses":[],"leaves":[],"food":"Pork/raw","targets":[],"unattended":false,"wave":null},{"id":3,"kind":"op","op":"mark","deps":[2],"start":{"num":180,"den":1},"endHi":{"num":240,"den":1},"endLo":{"num":240,"den":1},"cook":1,"uses":["board#1"],"leaves":[],"food":"Pork/done","targets":[],"unattended":false,"wave":null},{"id":5,"kind":"op","op":"touch","deps":[3],"start":{"num":240,"den":1},"endHi":{"num":300,"den":1},"endLo":{"num":300,"den":1},"cook":1,"uses":["board#1"],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null}],"holds":[]}
+}]}
+exit 0
