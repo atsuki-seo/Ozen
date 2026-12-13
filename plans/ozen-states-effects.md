@@ -240,7 +240,10 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   with names, messages and argument kinds as C2's D9 lists. (2026-12-12, D-1 to D-3 of the review, Q6–Q8 and P2-Q12
   in R7.3; the list of what counts as an effect and what D-3 compares decided by recommendation in the campaign,
   2026-12-13: each kind is read from the declaration alone, as the review's D-1 asks; the scope of D-3 widened on the
-  audit, so that a user's copy of a std action under another name (probe 05) is found.)
+  audit, so that a user's copy of a std action under another name (probe 05) is found.) An action with `steps` shows
+  its effects through its steps, so D-1 accepts it and D-3 compares it with none, and an optional food parameter
+  (`prev: Food?`) counts as a food parameter, as the codemod counts it. (Decided by recommendation in P5-3 and P5-4:
+  two composite actions with different steps mean different things, and `waits: true` would misstate one that washes.)
 
 ### D15. The old forms that become `SYN018`, and conversions [decided]
 
@@ -260,7 +263,10 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   alias or to a state effect. The rows come in Phase 5, after every tracked `.ozen` file has moved
   (`G-CORE-CURRENT-SYNTAX`). (2026-12-12, §4.2 D-4 and §4.7 of the review, R7.1; the replacements, the rule for
   outputs of several foods and the consequences of the aliases decided by recommendation in the campaign, 2026-12-13,
-  on the audit: 27 user conversions at the range start, 12 of them of two or more foods or lists.)
+  on the audit: 27 user conversions at the range start, 12 of them of two or more foods or lists.) An output that
+  names an alias is a conversion as one that names an ingredient (the resolver called it `NAM001`), and the row of a
+  trait argument in parentheses names `Trait(...)`, since any trait that declares parameters takes them; a trait
+  declared with its parameters in parentheses keeps that form. (Decided by recommendation in P5-1.)
 
 ### D16. The new axes, their values and `lacks` [decided]
 
@@ -589,6 +595,28 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 - Decided in Phase 4 by recommendation: `@source` may stand on a field of a type; a kitchen writes `smallTools` as a field
   (a row of `core/src/fields.def`); the schedule takes the soak of each unit from its entry; the phrases of the four
   properties become phrases of the four fields (P4-5).
+- Found in Phase 5: a name `shape` or `prep` that resolves to no axis was `NAM001` in the requirements, effects,
+  `axes:` and `initial:`, and nothing in an alias or a result type; the row reports `SYN018` in all six places. Of the
+  conversion goldens of §4.8, `composite/convert-cooked` moved to `removed/conversion`, `composite/convert-traits`,
+  `silent/convert-hazard` and `actiondef/convert-no-args` take two foods to keep their subjects, `defs/name-output` and
+  `actiondef/out-undefined` name no defined type and keep `NAM001`, and `composite/convert-state` and
+  `silent/convert-allergen` hold no conversion since P4-3. `debug options` wrote the options' lists as strings and now
+  writes names; the phrases of the values of `shape` and `prep` went with the axes (P5-1).
+- Found in Phase 5: of the goldens §4.8 named for D26, `defs/fields-known`, `defs/fields-sort` and
+  `defs/name-param-requirement-forms` have `combine: true` (written `"yes"` in `fields-sort`, which reads as on) and the
+  list of `defs/kind-params` holds a dirt, so they do not change; `defs/fields-forms` and `record/default-food` do (P5-2).
+- Found in Phase 5: the codemod's `waits` rewrite marks 248 actions in 176 golden inputs at P5-3 (Phases 2–4 added
+  goldens since P1-6); 10 actions with `steps` were left unmarked (D14). The samples have no action of their own.
+- P5-4: 23 pairs of user actions in 21 goldens became `TYP039`: 21 by the marks of D8 (13 in the 11 `serve/use-within-*`
+  goldens), `sched/objective-order`'s two heating actions that differ only in `takes`, and the pair that P5-1 made in
+  `composite/convert-traits`. 19 pairs in 17 goldens are merged into the earlier action, which takes its time as a
+  parameter where the two took different times; in the 4 whose subject is the pair or each action's own errors
+  (`actiondef/source-takes`, `api/local-not-listed`, `defs/local-same`, `silent/takes-undefined`) the later action gets
+  another tool or a state. Three user copies of the std's `combine` and `discard` (`actiondef/takes-not-needed` and two
+  goldens of Phase 5) lose `structural: true` or use another tool.
+- Found in Phase 5: with D24 every food but `Water` has `form`, so `whip` reaches the sugar of probe 06 and its
+  `TYP006` stays; D-2 is pinned by `cookRice` of soaked rice with salt, which has no `doneness`, and no existing golden
+  changes (S85, P5-5).
 
 ---
 
@@ -728,7 +756,8 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   are not.
 - **S84** A user's action that overrides a std action by its name is `NAM006`, not `TYP039`.
 - **S85** The requirement of an action with a state effect is checked on the reached leaves only:
-  `whip([cream, sugar])` gives no `TYP006` for the sugar (probe 06).
+  `cookRice([soaked, salt])` gives no `TYP006` for the salt, which has no `doneness`; `whip([cream, sugar])` keeps its
+  `TYP006` (probe 06), since the sugar has `form` by D24 (§3.1).
 - **S86** The requirement of an action with no state effect is checked on every leaf: `layer` of a mixture that holds
   an egg in its shell gives `TYP006` for the egg.
 - **S87** No tracked `.ozen` file outside `tests/golden/removed` and `tests/golden/silent` gives `SYN018`
@@ -780,11 +809,11 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 | goldens with `Allergen(` (18 outputs) | the IR prints `Allergen<wheat>` | 4 | S25 |
 | goldens of the identity actions of the std that print a state (about 40–80) | the effects of S60 appear | 4 | S60 |
 | `silent/*` and `removed/props-hardness`, `removed/props-heating`, whose inputs name `shape` in `axes:` | the codemod rewrites them; the printed states follow D24 | 4 | S47 |
-| goldens whose subject is a conversion of one food (`composite/convert-cooked`, `composite/convert-traits`, `composite/convert-state`, `defs/name-output`, `actiondef/out-undefined`, `actiondef/convert-no-args`, `silent/convert-hazard`, `silent/convert-allergen`) | moved to `removed/` as `SYN018` cases or rewritten (D15) | 5 | S74 |
-| goldens with a `[Food]` parameter without `combine: true` (`composite/convert-list`, `defs/fields-known`, `defs/fields-sort`, `defs/kind-params`, `defs/name-param-requirement-forms`) | `TYP028` at the parameter | 5 | S76 |
-| goldens where a leaf not reached had `TYP006` (the sugar of `whip`; about 5–20) | the `TYP006` goes | 5 | S85 |
-| `removed/*` goldens added for D15 (7) | `SYN018` with the replacement | 5 | S70–S78 |
-| new goldens of D-1 and D-3, and the goldens of §3.1's merged pairs | `TYP038`, `TYP039` | 5 | S79–S84 |
+| goldens whose subject is a conversion of one food (`composite/convert-cooked`, `composite/convert-traits`, `composite/convert-state`, `defs/name-output`, `actiondef/out-undefined`, `actiondef/convert-no-args`, `silent/convert-hazard`, `silent/convert-allergen`) | at P5-1: `convert-cooked` moved to `removed/conversion`; `convert-traits`, `convert-hazard` and `convert-no-args` take two foods; the other four do not change (§3.1) | 5 | S74 |
+| goldens with a `[Food]` parameter without `combine: true` (counted at P5-2: `composite/convert-list`, `defs/fields-forms`, `record/default-food`; the others named in the first draft have `combine: true` or a list of a dirt) | `TYP028` at the parameter | 5 | S76 |
+| goldens where a leaf not reached had `TYP006` (counted at P5-5: none; the sugar of `whip` has `form` by D24) | none changes; the new `composite/reach-whip` and `composite/reach-place` | 5 | S85, S86 |
+| `removed/*` goldens added for D15 (6, and `removed/conversion` moved from `composite/convert-cooked`); `defs/kind-params` and `modules/import-shadows-axis`, which named the std's `prep`; `<global> \| option.long-forms` (`debug options` writes names) | `SYN018` with the replacement | 5 | S70–S78 |
+| new goldens of D-1 and D-3, the 176 inputs that the codemod marks with `waits: true` (positions), and the goldens of §3.1's merged pairs (step names) | `TYP038`, `TYP039` | 5 | S79–S84 |
 | `names/unit-recipe-name` (new) | no `NAM006`, no `NAM011` | 2 | S31 |
 
 ---
@@ -971,7 +1000,7 @@ S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exception
 | S82 | normal | golden `actiondef/duplicate` (probe 05) | compare user actions only with each other | P5-4 |
 | S83 | bounds | goldens `actiondef/duplicate-takes`, `actiondef/not-duplicate-uses` (a variant's `uses` differs) | compare `takes` too | P5-4 |
 | S84 | not applied | golden `actiondef/override-not-duplicate` | report an override as a duplicate | P5-4 |
-| S85 | path | golden `composite/reach-whip` (probe 06) | check every leaf | P5-5 |
+| S85 | path | golden `composite/reach-whip` (`cookRice` of rice with salt; probe 06's `whip`) | check every leaf | P5-5 |
 | S86 | not applied | golden `composite/reach-place` (`layer` of a mixture with an egg in its shell) | check no leaf of an action without a state effect | P5-5 |
 | S87 | data | `G-CORE-CURRENT-SYNTAX` | leave one `toss` in a sample | P5-1 |
 | S88 | data | `G-STD-CHECK` | give `rest` no `waits` | P5-3, P5-4 |
