@@ -1205,7 +1205,7 @@ bool ozni_config_copied(const ozni_project *pr, ozni_index file, ozni_index decl
 
 static bool copied(const checker *k, ozni_index decl) { return ozni_config_copied(k->pr, k->file, decl); }
 
-static bool descends(const checker *k, decl_ref type, const char *root, uint32_t depth) {
+static bool descends(const checker *k, decl_ref type, const char *root, ozni_node_kind via, uint32_t depth) {
   if (depth >= OZNI_LV_typeDepth) {
     ozni_limit_hit(k->pr->c, OZNI_LI_typeDepth);
   }
@@ -1216,11 +1216,70 @@ static bool descends(const checker *k, decl_ref type, const char *root, uint32_t
     if (cn->kind == OZNI_N_TypeRef &&
         (is(text(k, cn->text), root) ||
          (ozni_defcheck_find_decl(k, type.mod, cn->text, &parent) &&
-          nd(k, parent.file, parent.node)->kind == OZNI_N_Type && descends(k, parent, root, depth + 1)))) {
+          nd(k, parent.file, parent.node)->kind == via && descends(k, parent, root, via, depth + 1)))) {
       return true;
     }
   }
   return false;
+}
+
+static ozni_index lowest_doneness(checker *k) {
+  decl_ref axis;
+  if (!ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, LANG(doneness)), &axis) ||
+      nd(k, axis.file, axis.node)->kind != OZNI_N_Axis) {
+    return 0;
+  }
+  for (ozni_index v = nd(k, axis.file, axis.node)->first; v != 0; v = nd(k, axis.file, v)->next) {
+    if (nd(k, axis.file, v)->kind == OZNI_N_Value) {
+      return nd(k, axis.file, v)->text;
+    }
+  }
+  return 0;
+}
+
+static ozni_index written_doneness(const checker *k, ozni_index holder, const char *name) {
+  ozni_index props = child_named(k, holder, OZNI_N_Section, "props");
+  ozni_index field = props != 0 ? child_named(k, props, OZNI_N_Field, name) : 0;
+  return field != 0 && own(k, field)->first != 0 && own(k, own(k, field)->first)->kind == OZNI_N_Name ? own(k, field)->first
+                                                                                                       : 0;
+}
+
+static void unreachable_doneness(checker *k, ozni_index value, ozni_index lowest) {
+  decl_ref axis;
+  if (value != 0 && own(k, value)->text != lowest &&
+      ozni_defcheck_find_decl(k, k->mod, ozni_defcheck_intern(k, LANG(doneness)), &axis) &&
+      ozni_defcheck_axis_has(k, axis, own(k, value)->text)) {
+    ozni_str args[2] = {word(LANG(doneness)), text(k, own(k, value)->text)};
+    report(k, OZNI_D_TYP_axisValue, own(k, value), args, 2);
+  }
+}
+
+static void min_doneness(checker *k, ozni_index decl) {
+  ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
+  for (ozni_index v = axes != 0 ? own(k, axes)->first : 0; v != 0; v = own(k, v)->next) {
+    if (own(k, v)->kind == OZNI_N_Name && is(text(k, own(k, v)->text), LANG(doneness))) {
+      return;
+    }
+  }
+  ozni_index lowest = lowest_doneness(k);
+  if (lowest == 0) {
+    return;
+  }
+  ozni_index written = written_doneness(k, decl, "minDoneness");
+  unreachable_doneness(k, written, lowest);
+  ozni_index section = child_named(k, decl, OZNI_N_Section, "parts");
+  for (ozni_index p = section != 0 ? own(k, section)->first : 0; p != 0; p = own(k, p)->next) {
+    if (own(k, p)->kind == OZNI_N_Section) {
+      unreachable_doneness(k, written_doneness(k, p, "minDoneness"), lowest);
+    }
+  }
+  decl_ref self = {k->mod, k->file, decl};
+  const ozni_node *n = own(k, decl);
+  if (written == 0 && written_doneness(k, decl, "safeDoneness") == 0 && n->name_end > n->name_start &&
+      !descends(k, self, LANG(RawEdible), OZNI_N_Trait, 0) && descends(k, self, LANG(Hazard), OZNI_N_Trait, 0)) {
+    ozni_str args[2] = {word(LANG(doneness)), word(LANG_OF(doneness, done))};
+    report_at(k, OZNI_D_TYP_axisValue, n->name_start, n->name_end, args, 2);
+  }
 }
 
 static const field_row *kitchen_section(const checker *k, ozni_index at) {
@@ -1307,7 +1366,7 @@ static void kitchen(checker *k, ozni_index decl) {
   }
   if (type != nullptr && !is(text(k, type->text), LANG(Kitchen))) {
     if (ozni_defcheck_find_decl(k, k->mod, type->text, &named) &&
-        !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), 0))) {
+        !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), OZNI_N_Type, 0))) {
       ozni_str args[2] = {word(LANG(Kitchen)), text(k, type->text)};
       report(k, OZNI_D_TYP_type, type, args, 2);
     }
@@ -1359,6 +1418,9 @@ static void declaration(checker *k, ozni_index decl) {
     initial(k, decl);
     leaves(k, decl, nullptr);
     parts(k, decl);
+    if (kind == OZNI_N_Ingredient) {
+      min_doneness(k, decl);
+    }
   } else if (kind == OZNI_N_Kind || kind == OZNI_N_Vessel || kind == OZNI_N_Dirt) {
     parents(k, decl, kind == OZNI_N_Kind     ? OZNI_REF_KIND_PARENT
                      : kind == OZNI_N_Vessel ? OZNI_REF_VESSEL_PARENT

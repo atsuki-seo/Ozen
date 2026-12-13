@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include "lang.h"
+#include "limits.h"
 #include "resolve.h"
 #include "sema.h"
 #include "sema_int.h"
@@ -185,14 +186,107 @@ void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, cons
   s->flow_request = 0;
 }
 
-static void check_cooked_one(sema *s, const food *f, ozni_index node) {
-  if (!ozni_sema_food_has(s, f, named(s, LANG(Hazard))) || ozni_sema_food_has(s, f, named(s, LANG(RawEdible)))) {
-    return;
+static int doneness_rank(sema *s, ozni_index file, ozni_index name) {
+  ozni_index xf, xn;
+  if (name == 0 || file == NONE || !ozni_sema_find_axis(s, file, named(s, LANG(doneness)), &xf, &xn)) {
+    return -1;
   }
-  ozni_index done_name = named(s, LANG_OF(doneness, done));
-  ozni_index field = f->file != NONE ? ozni_sema_section_field(s, f->file, f->node, "props", "safeDoneness") : 0;
-  ozni_index safe_name = field != 0 && nd(s, f->file, field)->first != 0 ? nd(s, f->file, nd(s, f->file, field)->first)->text
-                                                                         : done_name;
+  int rank = 0;
+  for (ozni_index v = nd(s, xf, xn)->first; v != 0; v = nd(s, xf, v)->next) {
+    if (nd(s, xf, v)->kind != OZNI_N_Value) {
+      continue;
+    }
+    if (nd(s, xf, v)->text == name) {
+      return rank;
+    }
+    rank++;
+  }
+  return -1;
+}
+
+static int written_rank(sema *s, ozni_index file, ozni_index field) {
+  const ozni_node *v = field != 0 && nd(s, file, field)->first != 0 ? nd(s, file, nd(s, file, field)->first) : nullptr;
+  return v != nullptr && v->kind == OZNI_N_Name ? doneness_rank(s, file, v->text) : -1;
+}
+
+static bool cand_written(sema *s, const cand *c, ozni_index name) {
+  return (c->pnode != 0 && ozni_sema_part_is(s, c->file, c->node, c->pfile, c->pnode, name, 0)) ||
+         ozni_sema_decl_has_trait(s, c->file, c->node, name, 0);
+}
+
+static int cand_written_min(sema *s, const cand *c) {
+  if (c->file == NONE) {
+    return 0;
+  }
+  int rank = c->pnode != 0 ? written_rank(s, c->pfile, ozni_sema_section_field(s, c->pfile, c->pnode, "props", "minDoneness"))
+                           : -1;
+  if (rank < 0) {
+    rank = written_rank(s, c->file, ozni_sema_section_field(s, c->file, c->node, "props", "minDoneness"));
+  }
+  if (rank < 0) {
+    rank = written_rank(s, c->file, ozni_sema_section_field(s, c->file, c->node, "props", "safeDoneness"));
+  }
+  return rank < 0 && cand_written(s, c, named(s, LANG(RawEdible))) ? 0 : rank;
+}
+
+static int cand_min_doneness(sema *s, const cand *c, uint32_t depth) {
+  int rank = cand_written_min(s, c);
+  if (rank >= 0) {
+    return rank;
+  }
+  rank = 0;
+  if (cand_written(s, c, named(s, LANG(Hazard)))) {
+    int done = doneness_rank(s, c->file, named(s, LANG_OF(doneness, done)));
+    rank = done > 0 ? done : 0;
+  }
+  if (depth > OZNI_LV_containsDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_containsDepth);
+    return rank;
+  }
+  ozni_index field = field_first(s, c->file, c->node, "contains");
+  ozni_index rec = field != 0 ? nd(s, c->file, field)->first : 0;
+  for (ozni_index e = rec != 0 && nd(s, c->file, rec)->kind == OZNI_N_Record ? nd(s, c->file, rec)->first : 0; e != 0;
+       e = nd(s, c->file, e)->next) {
+    ozni_index cf, cn;
+    if (ozni_sema_find_from(s, c->file, nd(s, c->file, e)->text, &cf, &cn) && nd(s, cf, cn)->kind == OZNI_N_Ingredient) {
+      cand inner = {nd(s, c->file, e)->text, cf, cn, 0, 0, 0};
+      int held = cand_min_doneness(s, &inner, depth + 1);
+      rank = held > rank ? held : rank;
+    }
+  }
+  return rank;
+}
+
+int ozni_sema_min_doneness(sema *s, const food *f) {
+  int most = 0;
+  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+    int rank = ozni_sema_min_doneness(s, *(food *const *)ozni_table_get(f->comps, i));
+    most = rank > most ? rank : most;
+  }
+  if (f->comps != nullptr) {
+    return most;
+  }
+  cand self = self_cand(f);
+  if (f->ncands == 0 && f->converted && cand_written_min(s, &self) >= 0) {
+    return cand_written_min(s, &self);
+  }
+  if (f->ncands == 0) {
+    most = cand_min_doneness(s, &self, 0);
+  }
+  for (uint32_t k = 0; k < f->ncands; k++) {
+    int rank = cand_min_doneness(s, &f->cands[k], 0);
+    most = rank > most ? rank : most;
+  }
+  return f->converted && f->inputs_min_doneness > most ? f->inputs_min_doneness : most;
+}
+
+void ozni_sema_carry_min_doneness(sema *s, food *into, const food *from) {
+  int rank = ozni_sema_min_doneness(s, from);
+  into->inputs_min_doneness = rank > into->inputs_min_doneness ? rank : into->inputs_min_doneness;
+}
+
+static void check_cooked_one(sema *s, const food *f, ozni_index node) {
+  int need = ozni_sema_min_doneness(s, f);
   bool has = false;
   for (uint32_t k = 0; k < f->naxes; k++) {
     if (!str_is(S(s, f->axes[k].axis), LANG(doneness))) {
@@ -200,18 +294,18 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
     }
     has = true;
     int cur = ozni_sema_axis_value_index(s, &f->axes[k], f->axes[k].value);
-    int done = ozni_sema_axis_value_index(s, &f->axes[k], done_name);
-    int safe = ozni_sema_axis_value_index(s, &f->axes[k], safe_name);
-    if (cur >= 0 && safe >= 0 && cur < safe) {
+    int done = ozni_sema_axis_value_index(s, &f->axes[k], named(s, LANG_OF(doneness, done)));
+    if (cur >= 0 && cur < need) {
       ozni_str args[2] = {S(s, f->type), S(s, f->axes[k].value)};
       diag_node(s, OZNI_D_SAF_undercooked, s->file, nd(s, s->file, node), args, 2);
-    } else if (cur >= 0 && done >= 0 && cur < done) {
+    } else if (cur >= 0 && need > 0 && done >= 0 && cur < done) {
       ozni_str arg = S(s, f->type);
       diag_node(s, OZNI_D_SAF_lightlyCookedEgg, s->file, nd(s, s->file, node), &arg, 1);
     }
   }
   ozni_index xf, xn;
-  if (!has && f->converted && f->file != NONE && ozni_sema_find_axis(s, f->file, named(s, LANG(doneness)), &xf, &xn)) {
+  if (!has && f->converted && need > 0 && f->file != NONE &&
+      ozni_sema_find_axis(s, f->file, named(s, LANG(doneness)), &xf, &xn)) {
     ozni_index lowest = nd(s, xf, xn)->first;
     while (lowest != 0 && nd(s, xf, lowest)->kind != OZNI_N_Value) {
       lowest = nd(s, xf, lowest)->next;

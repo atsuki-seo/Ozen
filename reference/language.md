@@ -941,7 +941,9 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 | `meta` | free data |
 
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
-`safeDoneness` (the `doneness` it must reach to be safe) and `refuse` (the share thrown away).
+`minDoneness` (the lowest `doneness` at which it may be served; `raw` only for a food without the
+axis `doneness`), `safeDoneness` (the older name of `minDoneness`, read after it) and `refuse` (the
+share thrown away).
 
 The section `estimates` holds the data of the estimates. The language checks its syntax and the
 annotations written inside it, but not its fields: the estimates check them, and
@@ -955,7 +957,7 @@ for one ingredient (`EST006`) ([estimates.md](estimates.md)).
 **A part** (in `parts` of an ingredient or a trait) is a name, with optional fields:
 `extends` (another part whose properties it shares), `traits` (traits the part adds),
 `discard` (`true` for a part that is thrown away) and `props` with `yield` (its share of the
-whole), `refuse`, `density` and `unitWeight`.
+whole), `refuse`, `density`, `unitWeight` and `minDoneness` (read before the ingredient's).
 
 **`trait`**: `parts` (parts that every ingredient with the trait has, as `RoundFish` gives a
 fish its cuts), `modes` (the modes of a capability, such as `stovetop` and `oven` of

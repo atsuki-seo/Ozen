@@ -73,6 +73,7 @@ typedef struct food {
   bool vague;
   bool unstated;
   bool converted;
+  int inputs_min_doneness;
   bool consumed;
   bool mentioned;
   bool portion;
@@ -525,6 +526,8 @@ void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
 bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node);
+int ozni_sema_min_doneness(sema *s, const food *f);
+void ozni_sema_carry_min_doneness(sema *s, food *into, const food *from);
 void ozni_sema_report_left(sema *s);
 void ozni_sema_finish_dish(sema *s);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);

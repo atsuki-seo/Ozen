@@ -4426,12 +4426,14 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
           const value *item = ozni_table_get(list, i);
           if (item->kind == V_FOOD) {
             inherit_traits(s, out, item->f);
+            ozni_sema_carry_min_doneness(s, out, item->f);
           }
         }
         if (params[k].kind != V_FOOD) {
           continue;
         }
         inherit_traits(s, out, params[k].f);
+        ozni_sema_carry_min_doneness(s, out, params[k].f);
         if (!sized && params[k].f->amount.known) {
           out->amount = params[k].f->amount;
           sized = true;
