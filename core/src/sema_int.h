@@ -506,6 +506,7 @@ bool ozni_sema_value_qty(sema *s, ozni_index file, ozni_index node, ozni_qty *ou
 bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
                         uint32_t depth);
 bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty *out);
+bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out);
 void ozni_sema_check_kitchens(sema *s);
 ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index block, ozni_index id);
 ozni_index ozni_sema_diners_list(sema *s, uint32_t *count);

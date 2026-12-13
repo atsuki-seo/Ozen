@@ -190,10 +190,6 @@ property-before-melts = before it melts
 property-just-before-serve = just before serving
 property-strict = strictly
 property-nominal-cut-size = nominal cut size
-property-small-tools = small tools
-property-soak-time = soaking time
-property-tableware-wash-time = tableware washing time
-property-long-wait = long wait
 
 ## Diagnostics
 diag-invalid-utf8 = The file contains bytes that are not valid UTF-8
@@ -503,6 +499,10 @@ field-deny = Diagnostics as errors
 field-places = Places
 field-tools = Tools
 field-tableware = Tableware
+field-small-tools = Small tools taken to be there
+field-long-wait = Long wait
+field-soak-time = Soaking time
+field-wash-time = Washing time
 value-none = none
 value-before-meal = before the meal
 value-after-meal = after the meal

@@ -201,10 +201,6 @@ property-before-melts = 溶けないうちに
 property-just-before-serve = 出す直前に
 property-strict = 厳密に
 property-nominal-cut-size = 切る大きさの目安
-property-small-tools = 小さな道具
-property-soak-time = 浸け置きの時間
-property-tableware-wash-time = 食器を洗う時間
-property-long-wait = 長い待ち
 
 ## 診断
 diag-invalid-utf8 = UTF-8 として読めない文字があります
@@ -521,6 +517,10 @@ field-deny = エラーにする診断
 field-places = 場所
 field-tools = 道具
 field-tableware = 食器
+field-small-tools = あるものとする小さな道具
+field-long-wait = 長い待ち
+field-soak-time = 浸け置きの時間
+field-wash-time = 洗う時間
 value-none = しない
 value-before-meal = 食事の前に
 value-after-meal = 食事の後に

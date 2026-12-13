@@ -94,6 +94,8 @@ typedef struct ozni_sched_unit {
   bool dishwasher;
   ozni_rat preheat_lo;
   ozni_rat preheat_hi;
+  ozni_rat soak_lo;
+  ozni_rat soak_hi;
 } ozni_sched_unit;
 
 typedef struct ozni_sched_extra {
@@ -129,8 +131,6 @@ typedef struct ozni_sched {
   const ozni_sched_case *cases;
   const ozni_sched_dirt *dirts;
   const ozni_sched_unit *unit_info;
-  ozni_rat soak_lo;
-  ozni_rat soak_hi;
   uint8_t cleanup;
   ozni_sched_extra *extras;
   uint32_t nextras;

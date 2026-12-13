@@ -296,7 +296,7 @@ searches:
       - "三菱電機「炊飯器での洗剤を使ったお手入れ」（浸け置きは無い）"
     reason: "水やぬるま湯に浸け置く時間を示す鍋のメーカー公式の HTML は見つからなかった。見つかった時間は別の方法（煮立てる・重曹）の時間"
     covers:
-      - property.soakTime
+      - type.EquipmentSpec.soakTime
   - date: "2026-11-01"
     queries:
       - "鶏卵規格取引要綱 M サイズ 58g 64g 農林水産省 重量区分"
@@ -480,7 +480,7 @@ searches:
       - kinds.RiceCooker.props.washTime
       - kinds.Blender.props.washTime
       - property.nominalCutSize
-      - property.tablewareWashTime
+      - type.VesselSpec.washTime
   - date: "2026-11-01"
     queries:
       - "東京都中央卸売市場 水産物歩留調査 ぶり"

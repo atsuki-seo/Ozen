@@ -79,9 +79,5 @@ OZNI_LANG(on, value, StrictMode, "The value of the option strict that turns the 
 OZNI_LANG(off, value, EstimatesMode, "The value of the option estimates that skips the estimates.")
 
 OZNI_LANG(strict, property, _, "The diagnostics that become errors under the option strict.")
-OZNI_LANG(longWait, property, _, "The time a finished food may wait for its next step before the schedule reports the wait.")
-OZNI_LANG(soakTime, property, _, "The duration of soaking a tool before it is washed.")
-OZNI_LANG(tablewareWashTime, property, _, "The duration of washing one piece of tableware.")
-OZNI_LANG(smallTools, property, _, "The tools that a kitchen is taken to have when it does not list them.")
 
 OZNI_LANG(provisional, source, _, "The source that marks a duration or a value as provisional in the record.")

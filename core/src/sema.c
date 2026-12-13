@@ -2495,6 +2495,19 @@ bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty
   return def != 0 && typed_qty(s, ff, def, ff, field_type_node(s, ff, fn), out);
 }
 
+bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out) {
+  ozni_index name = ozni_sema_intern(s, fname, strlen(fname)), file = s->ofile;
+  ozni_index v = s->onode != 0 ? options_value(s, name, &file) : 0;
+  if (v != 0) {
+    return ozni_sema_value_qty(s, file, v, out);
+  }
+  ozni_index tf, tn, ff, fn;
+  ozni_index def = ozni_sema_find_def(s, named(s, LANG(Options)), &tf, &tn) && type_field(s, tf, tn, name, &ff, &fn, 0)
+                       ? field_default(s, ff, fn)
+                       : 0;
+  return def != 0 && ozni_sema_value_qty(s, ff, def, out);
+}
+
 static bool entry_kind(sema *s, ozni_index vfile, ozni_index kind_name, ozni_index *kf, ozni_index *kn) {
   return ozni_sema_find_from(s, vfile, kind_name, kf, kn) &&
          (nd(s, *kf, *kn)->kind == OZNI_N_Kind || nd(s, *kf, *kn)->kind == OZNI_N_Vessel);
@@ -3502,13 +3515,21 @@ static ozni_index ir_record_call(sema *s, const ozni_node *act, ozni_index afile
 }
 
 static bool small_tool(sema *s, ozni_index name) {
-  ozni_index pf, pn;
-  if (!ozni_sema_find_def(s, named(s, LANG(smallTools)), &pf, &pn) || nd(s, pf, pn)->first == 0 ||
-      nd(s, pf, nd(s, pf, pn)->first)->kind != OZNI_N_List) {
-    return false;
+  ozni_index field = named(s, "smallTools"), lf = s->kfile, list = 0;
+  for (ozni_index c = s->knode != 0 ? nd(s, lf, s->knode)->first : 0; c != 0; c = nd(s, lf, c)->next) {
+    list = nd(s, lf, c)->kind == OZNI_N_Field && nd(s, lf, c)->text == field ? c : list;
   }
-  for (ozni_index v = nd(s, pf, nd(s, pf, pn)->first)->first; v != 0; v = nd(s, pf, v)->next) {
-    if (nd(s, pf, v)->text == name) {
+  ozni_index tf, tn;
+  if (list == 0 && ozni_sema_find_def(s, named(s, LANG(Kitchen)), &tf, &tn) &&
+      type_field(s, tf, tn, field, &lf, &list, 0)) {
+    list = field_default(s, lf, list);
+  }
+  if (list != 0 && nd(s, lf, list)->kind == OZNI_N_Field && nd(s, lf, list)->first != 0 &&
+      nd(s, lf, nd(s, lf, list)->first)->kind == OZNI_N_List) {
+    list = nd(s, lf, list)->first;
+  }
+  for (ozni_index v = list != 0 ? nd(s, lf, list)->first : 0; v != 0; v = nd(s, lf, v)->next) {
+    if (nd(s, lf, v)->text == name) {
       return true;
     }
   }

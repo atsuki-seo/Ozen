@@ -782,6 +782,7 @@ enum Cleanup { none, beforeMeal, afterMeal }
 enum Preference { fewerWashes, lessWaiting, fewerTools, steadyPace }
 type EquipmentSpec {
   count: Count in 0.. = 1
+  soakTime: Time = 10..30 min @source(provisional)
 }
 type FloorSpec : EquipmentSpec {
   capacity: Count in 1.. = 1
@@ -807,6 +808,7 @@ type RiceCookingSpec : EquipmentSpec {
 }
 type VesselSpec : EquipmentSpec {
   capacity: Volume?
+  washTime: Time = 0.3..0.5 min @source(provisional)
 }
 type FridgeSpec : EquipmentSpec {
   capacity: Count?
@@ -822,6 +824,7 @@ type Kitchen {
   }
   tools: [Tool] = []
   tableware: [Vessel] = []
+  smallTools: [Tool] = [Peeler, MixingBowl, Colander, CookingChopsticks, Ladle, Whisk, MeasuringSpoon]
 }
 enum StrictMode { off, on }
 enum EstimatesMode { on, off }
@@ -843,6 +846,7 @@ type Options {
   allow: [DiagnosticName] = []
   warn: [DiagnosticName] = []
   deny: [DiagnosticName] = []
+  longWait: Time = 30 min
   check SCH101 tooManyCooks: cooks <= kitchen.floor.capacity else warn
 }
 property whileWarm = serveWithin(5..15 min)
@@ -850,8 +854,4 @@ property piping = serveWithin(0..3 min)
 property beforeMelts = serveWithin(0..5 min)
 property justBeforeServe = serveWithin(2 min)
 property strict = diagnostics(vagueAmount)
-property smallTools = [Peeler, MixingBowl, Colander, CookingChopsticks, Ladle, Whisk, MeasuringSpoon]
-property soakTime = 10..30 min @source(provisional)
-property tablewareWashTime = 0.3..0.5 min @source(provisional)
-property longWait = 30 min
 unit cc : Volume = 1 ml @deprecated

@@ -76,10 +76,14 @@ static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, const char *k
   return false;
 }
 
-static bool std_qty(sema *s, const char *name, ozni_qty *out) {
-  ozni_index pf, pn;
-  return ozni_sema_find_def(s, ozni_sema_intern(s, name, strlen(name)), &pf, &pn) && nd(s, pf, pn)->first != 0 &&
-         ozni_sema_value_qty(s, pf, nd(s, pf, pn)->first, out);
+static const kentry *unit_entry(sema *s, const sched_unit *su) {
+  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
+    const kentry *e = ozni_table_get(s->kentries, k);
+    if (e->name == su->entry) {
+      return e;
+    }
+  }
+  return nullptr;
 }
 
 static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
@@ -87,12 +91,19 @@ static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
                         .clean_hi = ozni_rat_int(0),
                         .category = OZNI_UNIT_OTHER,
                         .preheat_lo = ozni_rat_int(0),
-                        .preheat_hi = ozni_rat_int(0)};
+                        .preheat_hi = ozni_rat_int(0),
+                        .soak_lo = ozni_rat_int(0),
+                        .soak_hi = ozni_rat_int(0)};
   ozni_qty q;
   bool has = false;
+  const kentry *e = unit_entry(s, su);
+  if (e != nullptr && ozni_sema_entry_field(s, e, "soakTime", &q)) {
+    ui.soak_lo = q.v.lo;
+    ui.soak_hi = q.v.hi;
+  }
   if (nd(s, su->kfile, su->knode)->kind == OZNI_N_Vessel) {
     ui.category = OZNI_UNIT_VESSEL;
-    has = std_qty(s, LANG(tablewareWashTime), &q);
+    has = e != nullptr && ozni_sema_entry_field(s, e, "washTime", &q);
   } else if (ozni_sema_kind_is(s, su->kfile, su->knode, named(s, LANG(Tool)), 0)) {
     ui.category = OZNI_UNIT_TOOL;
     has = kind_prop(s, su->kfile, su->knode, "washTime", &q, 0);
@@ -862,8 +873,6 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   ozni_index sf = s->ofile;
   ozni_index serve = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "serveAt", 7), &sf) : 0;
-  ozni_qty soak = {0};
-  bool has_soak = std_qty(s, LANG(soakTime), &soak);
   sched_out o = {.plan = {.tasks = tasks,
                           .ntasks = ntasks,
                           .deps = dep_array,
@@ -878,8 +887,6 @@ static bool schedule_steps(sema *s, sched_out *out) {
                           .cases = case_array,
                           .dirts = s->level == 2 ? dirt_array : nullptr,
                           .unit_info = s->level == 2 ? unit_array : nullptr,
-                          .soak_lo = has_soak ? soak.v.lo : ozni_rat_int(0),
-                          .soak_hi = has_soak ? soak.v.hi : ozni_rat_int(0),
                           .cleanup = cleanup_kind,
                           .steps_used = s->dish_file < s->c->nuser ? &s->c->steps_used : nullptr,
                           .max_steps = s->c->lim.steps},
@@ -1004,7 +1011,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   uint32_t nholds = 0;
   ozni_qty long_wait;
-  bool has_long = std_qty(s, LANG(longWait), &long_wait);
+  bool has_long = ozni_sema_options_field(s, "longWait", &long_wait);
   for (uint32_t i = 0; i < ntasks; i++) {
     const ozni_ir_node *node = task_node(s, &o, i);
     const plate_info *pi =

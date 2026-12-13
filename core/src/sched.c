@@ -205,7 +205,7 @@ static bool fit(const ozni_sched *s, const state *st, uint32_t ti, const ozni_sc
       if (wash != OZNI_CLEAN_NONE) {
         at = later(at, cook_start);
         if (!add(at, s->unit_info[unit].clean_hi, &at) ||
-            (wash == OZNI_CLEAN_SOAK_WASH && !st->soaked[unit] && !add(at, s->soak_hi, &at))) {
+            (wash == OZNI_CLEAN_SOAK_WASH && !st->soaked[unit] && !add(at, s->unit_info[unit].soak_hi, &at))) {
           return false;
         }
       }
@@ -311,7 +311,7 @@ static bool clean_unit(ozni_sched *s, state *st, uint32_t ti, uint32_t unit, uin
   if (soak_now) {
     ozni_sched_extra e = {.kind = OZNI_EXTRA_SOAK, .level = level, .unit = unit, .sink = UINT32_MAX, .dirt = reason,
                           .task = ti, .start = now};
-    if (!add(now, s->soak_hi, &e.end_hi) || !add(now, s->soak_lo, &e.end_lo) || !push_extra(s, e)) {
+    if (!add(now, ui->soak_hi, &e.end_hi) || !add(now, ui->soak_lo, &e.end_lo) || !push_extra(s, e)) {
       return false;
     }
     st->unit_free[unit] = e.end_hi;
@@ -841,7 +841,7 @@ static bool cleanup(ozni_arena *ar, ozni_sched *s) {
     if (lvl == OZNI_CLEAN_SOAK_WASH) {
       ozni_sched_extra e = {.kind = OZNI_EXTRA_SOAK, .level = lvl, .unit = u, .sink = UINT32_MAX,
                             .dirt = reason[u], .task = UINT32_MAX, .start = at};
-      if (!add(at, s->soak_hi, &e.end_hi) || !add(at, s->soak_lo, &e.end_lo) || !push_extra(s, e)) {
+      if (!add(at, ui->soak_hi, &e.end_hi) || !add(at, ui->soak_lo, &e.end_lo) || !push_extra(s, e)) {
         return false;
       }
       at = e.end_hi;

@@ -352,19 +352,21 @@ schedule greenTea level=2 cooks=1
 result ok errors=0 warnings=0 infos=0
 ```
 
-A kitchen has four sections:
+A kitchen has four sections and a field:
 
-| Section | What it holds |
+| Section or field | What it holds |
 | --- | --- |
 | `places` | places to work: a stove, a counter, a sink |
 | `tools` | tools: pots, pans, knives, boards |
 | `tableware` | vessels to plate on |
 | `calibration` | a factor for each mode of `HeatSource` (`stovetop`, `oven`, `microwave`, `toaster`) that multiplies the times of the steps that use it; here the 5..10 min of `boilWater` take 360..720 s |
+| `smallTools` | the tools the kitchen is taken to have when it does not list them; by default `type Kitchen` names `Peeler`, `MixingBowl`, `Colander`, `CookingChopsticks`, `Ladle`, `Whisk` and `MeasuringSpoon`, and a kitchen that writes the field names its own |
 
 An entry is `name: Kind` or `name: Kind { fields }`. An entry of `places` or `tools` names a
 `kind`, an entry of `tableware` a `vessel`. The fields come from the type of the kind's
-entry, such as `count`, `burners` and `capacity`. Another section, or a field written
-directly in the kitchen, is `unknownField`.
+entry, such as `count`, `burners` and `capacity`; every entry has `soakTime`, the soak before a wash, and a
+tableware entry `washTime`, the wash of one piece, each with a default that the entry may override.
+Another section, or another field written directly in the kitchen, is `unknownField`.
 
 `-k NAME` names a kitchen declared in the files that are checked; `-k FILE` reads one from a
 file. A schedule with a kitchen is level 2; one without a kitchen is level 0 or 1, and
@@ -413,6 +415,7 @@ Its fields are the fields of `type Options` in `std`:
 | `strict` | `on` turns the diagnostic group `strict` (vague amounts) into errors | `--strict` |
 | `estimates` | `off` turns the estimates off: no `EST` diagnostic and no `ASM010`, and a step whose time only they give has none ([estimates.md](estimates.md#turning-them-off)) | `--estimates` |
 | `allow`, `warn`, `deny` | lists of diagnostic names, as strings, whose severity to change | `--allow`, `--warn`, `--deny` |
+| `longWait` | the time a finished food may wait for its plate before the schedule reports `SCH008`; `30 min` by default | |
 
 A flag replaces the same field of the block. A severity is decided in this order, later
 wins: its default, the block, the flags, the innermost annotation in the code. An options
