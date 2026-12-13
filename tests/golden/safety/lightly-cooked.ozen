@@ -1,0 +1,52 @@
+ingredient Scallop : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+ingredient Oyster : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
+}
+recipe softEgg {
+  ingredients {
+    egg: 1 pcs
+  }
+  let soft = egg |> crack |> parboil(2 min)
+}
+recipe crackedEgg {
+  ingredients {
+    egg: 1 pcs
+  }
+  let cracked = crack(egg)
+}
+recipe blanchedScallop {
+  ingredients {
+    scallop: Scallop 100 g
+  }
+  let blanched = parboil(scallop, 1 min)
+}
+recipe rawOyster {
+  ingredients {
+    oyster: Oyster 6 pcs
+  }
+  serve main {
+    plate perPerson on FlatPlate { oyster }
+  }
+}
+recipe blanchedChicken {
+  ingredients {
+    chicken: 100 g
+  }
+  let blanched = parboil(chicken, 2 min)
+}
+recipe friedBeef {
+  ingredients {
+    beef: 100 g
+  }
+  let fried = fry(beef, 3 min)
+}
