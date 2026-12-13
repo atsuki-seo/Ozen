@@ -42,7 +42,7 @@ test('the script in the page writes the same text as the module', () => {
   const html = renderSettings(spec, new Phrases([stdPhrases()], { lang: 'en' }));
   const elements = [...html.matchAll(/<(input|select)\b([^>]*)>/g)].map((m) => {
     const attr = (name) => (new RegExp(`\\b${name}="([^"]*)"`).exec(m[2]) || [])[1];
-    return { name: attr('name'), type: m[1] === 'select' ? 'select' : attr('type'), value: attr('value') ?? '', checked: false };
+    return { name: attr('name'), type: m[1] === 'select' ? 'select' : attr('type'), value: attr('value') ?? '', checked: /\bchecked="checked"/.test(m[2]) };
   });
   const set = (name, value) => {
     const el = elements.find((e) => e.name === name && (e.type !== 'checkbox' || e.value === value));
