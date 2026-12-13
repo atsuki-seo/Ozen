@@ -27,7 +27,7 @@
   the plan (W8: P2-Q9 to P2-Q11 and the details below), decided here by recommendation in the campaign, with no
   individual confirmation: every decision was decided by recommendation in the campaign at once. None is left open.
 - An independent audit of the first draft (34 findings; §5.3, end) changed D3, D4, D9–D11, D14–D17, D19, D20, D22,
-  D23 and added D24–D26.
+  D23 and added D24–D26. The audit of P6-4 (26 findings; §5.3, end) changed D7, D20 and D25 and added §4.9.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates, the changed outputs and the end.
 - Words: a **context** and a **path** are those of `scripts/compare-outputs.py` (`docs/gates.md`, "Layers and
@@ -158,7 +158,12 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   (`soaked(time >= 30 min)`, `pieces(size <= 5 mm)`), judged in the three values of D6; the parser already accepts
   this form (probe 08), so only its meaning is new. A value argument whose name the axis value does not declare is
   `NAM001` (`undefined`) at the name; a value of another dimension than the declared one is `TYP001` (`dimension`)
-  at the value; both in requirements, result types and effects. No new code. (2026-12-12, P2-Q12 in R7.3.)
+  at the value; both in requirements, result types and effects. No new code. (2026-12-12, P2-Q12 in R7.3.) A
+  comparison is written in a requirement or a result type only: in an effect it is `TYP028` (`effectForm`), and on a
+  slot of an enum that is not `ordered` (`pieces(style >= dice)`) it is `TYP013` (`axisValue`) at the comparison, the
+  code that `lacks` on an axis that is not a set already gives in a requirement; an argument past the declared ones is
+  `NAM012` (`arity`) and a slot written twice `NAM014` (`duplicateArgument`). (Decided by recommendation in P6-4: a
+  comparison that no order can judge was accepted in silence.)
 
 ### D8. The identity actions of the goldens [decided]
 
@@ -321,8 +326,9 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 - **Decision:** `smallTools` becomes the default of a field of `type Kitchen`, `longWait` of a field of
   `type Options`, `soakTime` of a field of `type EquipmentSpec`, and `tablewareWashTime` of the field `washTime` of
   `type VesselSpec`, each with the value and the `@source` it has at the range start; a kitchen or options block that
-  writes the field overrides the default for that entry; a default value is recorded with the origin `definition`, and
-  a provisional default gives `ASM007` as the property did. The four rows of `property` in `core/src/lang_items.def`
+  writes the field overrides the default for that entry; a default gives no `ASM007` and no slot of the record, as
+  the property gave none (found in Phase 4, §3.1). A kitchen writes `smallTools` as the list that `type Kitchen`
+  declares (`[Tool]`), each name a tool (P6-4). The four rows of `property` in `core/src/lang_items.def`
   go, those names are no longer reserved (`NAM024`), and the ids of `spec/sources/search-log.yaml` that name them
   (`property.soakTime`, `property.tablewareWashTime`) name the new places. `property` keeps the names of annotations
   (`whileWarm = serveWithin(…)`), the groups of diagnostics (`strict`), `vesselOrder` and the estimates' data. (§4.7 of
@@ -433,7 +439,12 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
   and `skin` in `tests/golden/defs/name-param-requirement.ozen` become `NAM006` infos (an override of a std name) once
   the std declares the axes; that golden's output is a changed output of Phase 2. (Decided by recommendation in the
   campaign, 2026-12-13, on the audit; reason: renaming a std part or a cue would change outputs the plan has no reason
-  to change, and the phrase keys are keyed by value name.)
+  to change, and the phrase keys are keyed by value name.) Three more meetings are facts that commands decided in
+  P6-4, with no collision: the phrase key `value-surface` is the value `surface` of `doneness` and no key names the axis
+  `surface` (`grep -c '^value-surface' phrases/en.ftl` is 1 and `grep -c '^axis-' phrases/en.ftl` is 0); the values
+  `intact` of `skin` and of `shell` share the key `value-intact`, one word for one meaning; and the parameter `temp` of
+  `deepFry`, a user's parameters named `temp` and `skin` and the value `surface` of `doneness` beside the axes of the
+  same names give no diagnostic (golden `names/axis-param-names`).
 
 ### D26. List parameters without `combine: true` [decided]
 
@@ -617,6 +628,17 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 - Found in Phase 5: with D24 every food but `Water` has `form`, so `whip` reaches the sugar of probe 06 and its
   `TYP006` stays; D-2 is pinned by `cookRice` of soaked rice with salt, which has no `doneness`, and no existing golden
   changes (S85, P5-5).
+- Decided in P6-4 by recommendation: a slot of type `Food` holds the type of the food given to it, and a written name
+  holds for that type or a trait of it; the code of a slot written twice is `NAM014` (`duplicateArgument`; `NAM013` is
+  `unknownArgument`); a name in a slot of a quantity is read only when it names a `property` whose value is a
+  quantity, since a definition is not a value elsewhere in the language either; `has` on an axis that is not a set is
+  not judged at a call once the definition reports it; D-3 decides "visible in one scope" by resolving both names from
+  each module, so a pair seen only qualified (`jp.x`) is not compared; the related span of `TYP039` has the kind `via`,
+  the only kind `schemas/result.schema.json` allows (S94); the settings page shows `smallTools` beside the kitchen's
+  blocks.
+- Found in P6-4: a `buy` in the body of a recipe or a menu writes a type whose states the definitions' check does not
+  read (`buy Carrot<form: pieces(wat, 3 kg), nosuch: x>` gives no diagnostic); the bodies are left to the check of the
+  calls, and §5.3 answers it with finding 23.
 
 ---
 
@@ -728,8 +750,8 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 - **S65** A kitchen that writes none of the moved fields gives the same schedule as at the range start.
 - **S66** A kitchen entry that writes `soakTime` or `washTime`, and options that write `longWait`, override the
   default for that entry or run.
-- **S67** A provisional default (`soakTime`, `tablewareWashTime`) gives `ASM007` as the property did, and the record
-  names its origin `definition`.
+- **S67** A kitchen that writes none of the moved fields gives no `ASM007` for their defaults and no slot of the record
+  for them, as the properties gave none (§3.1, Phase 4).
 - **S68** A user's `property soakTime` (and the other three names) gives no `NAM024` (probe 12).
 - **S69** An effect does not depend on a time argument: `fry(x, 10 s)` and `fry(x, 10 min)` give the same state
   (D-6).
@@ -815,6 +837,33 @@ The rows of review plan2 §2 that still hold at the range start (§3), by number
 | `removed/*` goldens added for D15 (6, and `removed/conversion` moved from `composite/convert-cooked`); `defs/kind-params` and `modules/import-shadows-axis`, which named the std's `prep`; `<global> \| option.long-forms` (`debug options` writes names) | `SYN018` with the replacement | 5 | S70–S78 |
 | new goldens of D-1 and D-3, the 176 inputs that the codemod marks with `waits: true` (positions), and the goldens of §3.1's merged pairs (step names) | `TYP038`, `TYP039` | 5 | S79–S84 |
 | `names/unit-recipe-name` (new) | no `NAM006`, no `NAM011` | 2 | S31 |
+| the goldens and samples that print a seasoned food (at P6-4) | `coated(Salt)` where the name of the variable was printed | 6 | S98 |
+| `actiondef/duplicate`, `actiondef/duplicate-takes` (at P6-4) | the related span of `TYP039` | 6 | S107 |
+
+### 4.9 Found by the audit of P6-4
+
+- **S98** A food given to a value argument whose slot is of type `Food` is held and printed by its type:
+  `season(x, with: salt)` gives `surface has coated(Salt)`; a requirement `surface has coated(Salt)` refuses a food
+  coated with pepper, and `surface lacks coated(Salt)` holds for it.
+- **S99** An item of a set axis is one item for each value of its arguments: two coatings stay two items,
+  `lacks coated(Salt)` removes the salt only and `lacks coated` every coating.
+- **S100** A value argument past the declared ones is `NAM012` (`arity`) and a slot written twice `NAM014`
+  (`duplicateArgument`), in requirements, effects, result types and aliases.
+- **S101** A comparison in a value argument of an effect is `TYP028` (`effectForm`).
+- **S102** A name in a slot of a quantity that names a `property` with a quantity is read as that value, checked for its
+  dimension and compared; a name of another definition there, or a quantity or a property in a slot of a food, is
+  `TYP015` (`type`).
+- **S103** A comparison on a slot of an enum that is not `ordered` (`pieces(style >= dice)`) is `TYP013` (`axisValue`)
+  in a requirement, a result type and an alias.
+- **S104** `has` on an axis that is not a set is `TYP013` in a requirement and `TYP028` in an effect, at the
+  definition, as `lacks` is, and gives no `TYP006` at a call.
+- **S105** A kitchen writes `smallTools` as the list that `type Kitchen` declares (`[Peeler, MixingBowl]`); an unknown
+  name is `NAM001`, a name that is not a tool `TYP015`, and names without brackets are `TYP015`.
+- **S106** D-3 compares two actions only when one module sees both: two `local` actions of two modules, and two
+  actions that no module imports together, are not `TYP039`.
+- **S107** `TYP039` gives the position of the earlier declaration as a related span (`via`) in text, JSON and SARIF.
+- **S108** `render --kind settings` shows the kitchen's small tools, the defaults of `type Kitchen` checked, and writes
+  `smallTools: [...]` in the kitchen text when they change.
 
 ---
 
@@ -908,9 +957,12 @@ A failing test is not weakened; its cause is found, and a disagreement with §4 
 | goldens `actiondef/effect-missing`, `actiondef/effect-kinds` | S79–S81 | P5-3 |
 | goldens `actiondef/duplicate`, `actiondef/duplicate-takes`, `actiondef/not-duplicate-uses`, `actiondef/override-not-duplicate` | S82–S84 | P5-4 |
 | goldens `composite/reach-whip`, `composite/reach-place` | S85, S86 | P5-5 |
+| goldens `typeargs/coated-food`, `state/coated-twice`, `typeargs/value-arg-count`, `typeargs/effect-compare`, `typeargs/value-arg-definition`, `typeargs/compare-enum`, `levels/small-tools-names`, the additions to `state/lacks-not-set`; project goldens `modules/duplicate-local`, `modules/duplicate-import`; `renderers/test/settings-small-tools.test.mjs` | S98–S108 | P6-4 |
+| goldens `typeargs/compare-range`, `typeargs/value-arg-alias`, `state/whipped-plate`, `names/axis-param-names`, the additions to `actiondef/effect-kinds`, `actiondef/effect-missing`, `actiondef/not-duplicate-uses`, `composite/convert-several`, `state/temp-initial`; project goldens `levels/options-file-names`, `modules/options-names`; the std action without an effect and the pair of std actions of `core/tests/unit/stdcheck/stdcheck_test.c` | S18, S24, S30, S36, S37, S40, S42, S59, S64, S75, S79, S81, S83, S88 | P6-4 |
 
 The goldens that are green when added, because they pin a behaviour the plan keeps (S20's cue, S24, S65, S69, S72,
-S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exceptions.txt` with their reasons (D4).
+S80, S83's `not-duplicate-uses`, S84, and the six new goldens of the second row of P6-4), are lines of
+`scripts/red-first-exceptions.txt` with their reasons (D4).
 
 ### 5.3 Coverage
 
@@ -933,31 +985,31 @@ S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exception
 | S15 | path | `test-compare-outputs.sh` `base-inputs-new-only` | report a new input as removed | P1-1 |
 | S16 | bounds | `test-compare-outputs.sh` `base-inputs-removed`, `base-inputs-removed-listed` | skip inputs that exist only under `DIR` | P1-1 |
 | S17 | normal | golden `state/level-axis` | refuse the word `level` | P2-1 |
-| S18 | normal | golden `state/level-effect-lower` | treat `level` as `ordered` (raise only) | P2-1 |
+| S18 | normal | golden `state/level-effect-lower`; golden `state/temp-initial` (the std's `chill` after `warm`) | treat `level` as `ordered` (raise only) | P2-1 |
 | S19 | normal | golden `state/level-compare` | compare `level` values by name | P2-1 |
 | S20 | not applied | golden `until/level-axis` (`until: temp >= hot`, `until: boiling`) | accept `until:` on a `level` axis | P2-1 |
 | S21 | normal, side effects | golden `actiondef/marks-field` (`waits: true`, `joins: true`, `waits: 3`; IR and schedule) | make `joins` insert a `combine` node | P2-2 |
 | S22 | normal | goldens `state/lacks-effect`, `state/lacks-requirement` | read `lacks` as `has` | P2-2 |
 | S23 | not applied | golden `state/lacks-not-set` | accept `lacks` on a tagged axis | P2-2 |
-| S24 | not applied | golden `names/new-words` | reserve `level` as a word | P2-2 |
+| S24 | not applied | golden `names/new-words`; golden `names/axis-param-names` (the meetings of D25) | reserve `level` as a word | P2-2 |
 | S25 | normal | golden `safety/allergen-angle` (IR) | report `TYP035` for `Allergen<…>` | P2-3 |
 | S26 | path | golden `safety/allergen-angle --options wheatFree` | carry the allergen into the IR but not the menu | P2-3 |
 | S27 | bounds | golden `safety/allergen-two` | keep only the first allergen | P2-3 |
 | S28 | not applied, docs | golden `safety/trait-angle-other`; `renderers/test/sx-diag-kinds.test.mjs` (both languages) | accept `<...>` on every trait | P2-3 |
 | S29 | normal | golden `levels/options-names` | ignore a name that is not a string | P2-4 |
-| S30 | path | golden `levels/options-unknown-name` (with and without `--options`) | report only when the options are chosen | P2-4 |
+| S30 | path | golden `levels/options-unknown-name` (with and without `--options`); golden `levels/options-file-names` (options of `--options FILE`), project golden `modules/options-names` (an imported module) | report only when the options are chosen | P2-4 |
 | S31 | normal | golden `names/unit-recipe-name` | look units up in the global scope | P2-5 |
 | S32 | data | `G-SX-SAME` lines of the definitions' paths; `G-STD-LISTS` | leave `temp` out of the std | P2-6 |
 | S33 | data | `G-STD-PHRASES`; `phrases-check.test.mjs` `axis-value-missing` | leave a value without its phrase | P2-6 |
 | S34 | path, not applied | golden `actiondef/signature-until`; the renderer test of a `simmer` step | list `until` for every action | P2-7 |
 | S35 | data | `G-SX-SAME` at the P2 gate, with only the lines §4.8 lists for Phase 2 | change a state's text in Phase 2 | P2-8 |
-| S36 | normal | golden `typeargs/value-arg-name` (requirement and result type) | keep mode 0 for requirements | P3-1 |
-| S37 | normal | golden `typeargs/value-arg-dimension` | compare the numbers only | P3-1 |
+| S36 | normal | golden `typeargs/value-arg-name` (requirement and result type); golden `typeargs/value-arg-alias` (aliases) | keep mode 0 for requirements | P3-1 |
+| S37 | normal | golden `typeargs/value-arg-dimension`; golden `typeargs/value-arg-alias` (aliases) | compare the numbers only | P3-1 |
 | S38 | path | golden `typeargs/requirement-args` | match the style only | P3-1 |
 | S39 | bounds | golden `typeargs/contained` (`20..40 mm` against `20 mm`, `30 mm`, `40 mm`, `41 mm`) | test equality | P3-2 |
-| S40 | bounds | golden `typeargs/partly` | report a partial overlap as an error | P3-2 |
+| S40 | bounds | golden `typeargs/partly`; golden `typeargs/compare-range` (a food without the value gives an info) | report a partial overlap as an error | P3-2 |
 | S41 | path | golden `typeargs/partly` with `--strict` | leave `--strict` out of the possible verdict | P3-2 |
-| S42 | normal | golden `typeargs/compare-time` (`3 s`, `30 min`, `1 h`) | ignore the operator | P3-2 |
+| S42 | normal | golden `typeargs/compare-time` (`3 s`, `30 min`, `1 h`); golden `typeargs/compare-range` (a range on the right of `>=` and `<=`, `>` at its bound) | ignore the operator | P3-2 |
 | S43 | data | golden `typeargs/same-text` | keep a flag that differs between the callers | P3-2 |
 | S44 | normal | golden `typeargs/named-positional` | match named arguments by position | P3-2 |
 | S45 | data | `G-STD-CHECK` | leave `form` off `Cream` | P4-1 |
@@ -974,15 +1026,15 @@ S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exception
 | S56 | path | golden `state/cooked-rice-alias` (boil and cookRice, both types) | keep `CookedRice` an ingredient | P4-3 |
 | S57 | data | golden `state/cooked-rice-bought` (amount in `gou`) | give the alias its own props | P4-3 |
 | S58 | normal | golden `state/whipped-alias` | keep `WhippedCream` an ingredient | P4-3 |
-| S59 | path | golden `state/whipped-alias --options milkFree` | drop the traits of `Cream` from the alias | P4-3 |
+| S59 | path | golden `state/whipped-alias --options milkFree`; golden `state/whipped-plate` (`TYP014` on a flat plate, D15) | drop the traits of `Cream` from the alias | P4-3 |
 | S60 | data | golden `state/identity-effects` (each action, IR); `G-STD-CHECK` after P5-3 | leave `season` without its effect | P4-3 |
 | S61 | data | the two commands of §5.2; golden `removed/toss` | keep `toss` in the std | P4-4 |
 | S62 | normal | golden `state/boil-water` | keep `doneness` on `Water` | P4-1 |
 | S63 | path | golden `until/water-first` (both orders) | pick the first leaf with any ordered axis | P4-1 |
-| S64 | data | golden `state/temp-initial` (`Egg`, `Ice`, `Onion`, `SteamedNoodles`, IR after `warm`) | write `room` for every food | P4-1 |
+| S64 | data | golden `state/temp-initial` (`Egg`, `Ice`, `Onion`, `SteamedNoodles`, IR after `warm`); golden `state/temp-initial` (a user's ingredient with `temp` and no `initial:` starts `frozen`, D13) | write `room` for every food | P4-1 |
 | S65 | side effects | golden `sched/property-defaults`; `G-SX-SAME` shows no schedule change but the lines of §4.8 | change a default while moving it | P4-5 |
 | S66 | path | golden `sched/property-override` | read the default only | P4-5 |
-| S67 | data | golden `record/property-default-origin`; `G-STD-PROVENANCE` | drop the `@source` of the default | P4-5 |
+| S67 | not applied | golden `record/property-default-origin`; `G-STD-PROVENANCE` | report `ASM007` for a default | P4-5 |
 | S68 | not applied | golden `langitems/reserved-each-kind` | keep the lang items of the four properties | P4-5 |
 | S69 | not applied | golden `state/effect-time` | make `fry` raise `browning` with time | P4-3 |
 | S70 | normal | golden `removed/axis-shape` | drop the row of `shape` | P5-1 |
@@ -990,22 +1042,22 @@ S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exception
 | S72 | not applied | golden `decl/axis-shape-user` | report the row for a declared axis | P5-1 |
 | S73 | normal | golden `removed/allergen-paren` | accept `Allergen(` | P5-1 |
 | S74 | normal | golden `removed/conversion` | accept an output that names another type | P5-1 |
-| S75 | not applied | golden `composite/convert-several`; `G-STD-CHECK` (`combine`) | refuse every output that names another type | P5-1 |
+| S75 | not applied | golden `composite/convert-several`; `G-STD-CHECK` (`combine`); golden `composite/convert-several` (an optional food as the second) | refuse every output that names another type | P5-1 |
 | S76 | normal | golden `actiondef/list-param` | accept a list without `combine: true` | P5-2 |
 | S77 | normal | golden `removed/options-string` | accept strings | P5-1 |
 | S78 | normal | golden `removed/toss` | treat `toss` as an unknown action (`NAM001`) | P5-1 |
-| S79 | normal | golden `actiondef/effect-missing` (probe 04's `noop`) | count `-> x` as a state effect | P5-3 |
+| S79 | normal | golden `actiondef/effect-missing` (probe 04's `noop`); golden `actiondef/effect-missing` (`waits: false`, `joins: false`) | count `-> x` as a state effect | P5-3 |
 | S80 | not applied | golden `actiondef/effect-kinds` (`waits`) | ignore `waits` | P5-3 |
-| S81 | not applied | golden `actiondef/effect-kinds` (`combine`, `joins`, tuple, two foods, no output, `Vessel`) | count only state effects | P5-3 |
+| S81 | not applied | golden `actiondef/effect-kinds` (`combine`, `joins`, tuple, two foods, no output, `Vessel`); golden `actiondef/effect-kinds` (an optional food parameter) | count only state effects | P5-3 |
 | S82 | normal | golden `actiondef/duplicate` (probe 05) | compare user actions only with each other | P5-4 |
-| S83 | bounds | goldens `actiondef/duplicate-takes`, `actiondef/not-duplicate-uses` (a variant's `uses` differs) | compare `takes` too | P5-4 |
+| S83 | bounds | goldens `actiondef/duplicate-takes`, `actiondef/not-duplicate-uses` (a variant's `uses` differs); golden `actiondef/not-duplicate-uses` (the same `steps`, a variant's name, `leaves`, marks, output) | compare `takes` too | P5-4 |
 | S84 | not applied | golden `actiondef/override-not-duplicate` | report an override as a duplicate | P5-4 |
 | S85 | path | golden `composite/reach-whip` (`cookRice` of rice with salt; probe 06's `whip`) | check every leaf | P5-5 |
 | S86 | not applied | golden `composite/reach-place` (`layer` of a mixture with an egg in its shell) | check no leaf of an action without a state effect | P5-5 |
 | S87 | data | `G-CORE-CURRENT-SYNTAX` | leave one `toss` in a sample | P5-1 |
-| S88 | data | `G-STD-CHECK` | give `rest` no `waits` | P5-3, P5-4 |
+| S88 | data | `G-STD-CHECK`; `core/tests/unit/stdcheck/stdcheck_test.c` (a std action without an effect, a pair of std actions) | give `rest` no `waits` | P5-3, P5-4 |
 | S89 | docs | `G-DOCS-EXAMPLES`; `grep -c` of `level`, `lacks`, `waits`, `joins`, `effectMissing`, `duplicateAction` in `reference/language.md` is at least 1 each | drop a section | P6-1 |
-| S90 | docs | `G-DOCS-SITE`; `git grep -nE '<[^>]*\b(shape\|prep)\b' -- 'reference/*.md' 'docs/*.md'` gives no line; `python3 -B -c 'import html,re; t=html.unescape(open("site/index.html").read()); print(len(re.findall(r"<[^<>]*\b(shape\|prep)\b[^<>]*>\|axes:.*\b(shape\|prep)\b", t)))'` prints 0 | leave `shape` in `site/index.html` | P4-7 |
+| S90 | docs | `G-DOCS-SITE`; `git grep -nwE '(shape\|prep)(:\| has\| !=)' -- reference docs site \| grep -vE '^reference/language\.md:[0-9]+:\\\| .(shape\|prep)[: ]'` gives no line (the rows of the table of removed forms stay); `python3 -B -c 'import html,re; t=html.unescape(open("site/index.html").read()); print(len(re.findall(r"<[^<>]*\b(shape\|prep)\b[^<>]*>\|axes:.*\b(shape\|prep)\b", t)))'` prints 0 | leave `shape` in `site/index.html` | P4-7 |
 | S91 | data | `G-STD-LISTS` | keep `shape` in `concept-relations.yaml` | P2-6, P5-1 |
 | S92 | data | `G-STD-SOURCES`, `G-STD-PROVENANCE` | keep `property.soakTime` in the search log | P4-5 |
 | S93 | data | `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `renderers/test/sx-diag-kinds.test.mjs`; `grep -cxF` of each line of D14 in `core/src/diag_codes.def` is 1 | leave a name out of `ARG_KINDS` | P5-3, P5-4 |
@@ -1013,6 +1065,17 @@ S80, S83's `not-duplicate-uses`, S84), are lines of `scripts/red-first-exception
 | S95 | data, order | `G-SX-SAME`, run before the plan file moves | add an unlisted change | every phase gate |
 | S96 | cost | `G-SX-TIME` | match every leaf twice | P3-3, P6-5 |
 | S97 | not applied | `G-CORE-ESTIMATES-SEPARATE`; `G-SX-SURFACE` (`estimates`) | put `nominalCutSize` in the std | P6-5 |
+| S98 | normal | golden `typeargs/coated-food` | print the variable's name and compare names | P6-4 |
+| S99 | bounds | golden `state/coated-twice` | keep one item for each value name | P6-4 |
+| S100 | not applied | golden `typeargs/value-arg-count` | skip the arguments past the declared ones | P6-4 |
+| S101 | not applied | golden `typeargs/effect-compare` | apply the compared value as the effect | P6-4 |
+| S102 | path | golden `typeargs/value-arg-definition` | skip a name in a slot of a quantity | P6-4 |
+| S103 | not applied | golden `typeargs/compare-enum` | leave a comparison on an enum unreported | P6-4 |
+| S104 | not applied | golden `state/lacks-not-set` (`form has whole`) | judge `has` at each call | P6-4 |
+| S105 | data | goldens `levels/small-tools-names`, `levels/small-tools-field` | accept any name in the list | P6-4 |
+| S106 | path | project goldens `modules/duplicate-local`, `modules/duplicate-import` | compare every pair of the program | P6-4 |
+| S107 | data | project golden `modules/duplicate-import` (text, JSON, SARIF); goldens `actiondef/duplicate`, `actiondef/duplicate-takes` | leave `related` empty | P6-4 |
+| S108 | path | `renderers/test/settings-small-tools.test.mjs` | leave `smallTools` off the page | P6-4 |
 
 ```bash
 diff <(sed -n '/^## 4\./,/^## 5\./p' plans/ozen-states-effects.md | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
@@ -1051,6 +1114,32 @@ The audit of the first draft (an independent subagent, 2026-12-13) gave 34 findi
   `G-CORE-ESTIMATES-SEPARATE` (S97); the estimates' files and `G-EST-ORACLE` are no longer touched (D11).
 - Rules left as commands run by hand (33): `G-CORE-STATE`; S55 of the first draft went with D11.
 - D11 against the layer rule (34): D11 sends N-5 to plan 5.
+
+The audit of P6-4 (an independent subagent, 2026-12-13) gave 26 findings; 24 are taken, 2 are answered:
+
+- Value arguments of a food (1, 2): S98, S99; `typeargs/coated-food`, `state/coated-twice`.
+- The count, repetition, comparisons and names of value arguments (3, 4, 5, 6): D7, S100–S103; the four goldens of
+  `typeargs/` of S100–S103.
+- The names of a kitchen's small tools and their form (7): D20, S105; `levels/small-tools-names`.
+- The scope of D-3 (8) and its related span (18): S106, S107; `modules/duplicate-local`, `modules/duplicate-import`.
+- Behaviours without a test (9–16, 26): the rows of S18, S24, S30, S36, S37, S40, S42, S59, S64, S75, S79, S81, S83 and
+  S88; the second row of P6-4 in §5.2.
+- `has` on an axis that is not a set (17): it gave `TYP006` at each call, apart from `lacks`; S104 aligns it.
+- S67 and D20 against the facts of Phase 4 (19): both state no `ASM007` and no slot.
+- `shape: peeled` left in `docs/concept.md` and the narrow command of S90 (20): the example is `skin: removed`, and S90's
+  command greps for the axes by their forms.
+- The meetings of names that commands decide (21): D25 states them as facts; §8 keeps the wording only.
+- The commit of the codemod for the notes of 0.4.0 (22): a line of §9.
+- The definitions do not list the slots of value arguments (23): answered. S32 asks for the axes with their kinds and
+  values, which the definitions list; the slots of a value (`pieces(style: CutStyle, size: Length)`) belong with the
+  types of a dish in plan 4, which reads them. The states written in a `buy` of a body, which the definitions' check
+  does not read (§3.1), are answered with them: the bodies are the calls' to check, and plan 4 decides the types a
+  `buy` may name.
+- The settings page without the kitchen's small tools (24): S108; `render --kind settings` shows them.
+- The initial `temp` of §8's second item (25): answered. A script run once at P6-4 finds that the initial `temp` of the
+  36 std ingredients with `temp` follows D13 by their traits; a standing goal would freeze the codemod's rule, which
+  D13 leaves to plan 3 to revisit, and what §8 asks, whether the traits state the facts of storage, no command
+  decides.
 
 ---
 
@@ -1190,8 +1279,8 @@ line in `scripts/red-first-exceptions.txt` (D4).
 
 ## 8. Handed to the user
 
-- Whether the names decided by recommendation read well to a person writing a recipe: the axes and values of D16 (`form: pieces`, `clumped`, `blended`, `skin: intact`/`removed`, `shell: intact`/`open`, `surface`, `hydration`, `temp`), the meetings of D25 (the axis and the fish part `skin`, `temp: boiling` and the cue `boiling`), the words `lacks`, `waits` and `joins`, and the codes `effectMissing` and `duplicateAction` — Reason a command cannot decide: it is a judgement of wording.
-- Whether the initial `temp` of each std ingredient (D13: `chilled`, `frozen` or `room` by its trait) is the fact the owner wants before plan 3 reads `temp` for the windows of waiting — Reason a command cannot decide: it is a fact of food storage that the std states, not one the program can derive.
+- Whether the names decided by recommendation read well to a person writing a recipe: the axes and values of D16 (`form: pieces`, `clumped`, `blended`, `skin: intact`/`removed`, `shell: intact`/`open`, `surface`, `hydration`, `temp`), the names that meet in D25 (the axis and the fish part `skin`, `temp: boiling` and the cue `boiling`, the axis `surface` and the value `surface` of `doneness`), whose collisions commands decided, the words `lacks`, `waits` and `joins`, and the codes `effectMissing` and `duplicateAction` — Reason a command cannot decide: it is a judgement of wording, not of a collision.
+- Whether the initial `temp` of each std ingredient (D13: `chilled`, `frozen` or `room` by its trait) is the fact the owner wants before plan 3 reads `temp` for the windows of waiting — Reason a command cannot decide: whether the values follow the traits a script decides (36 of 36 at P6-4, §5.3), but whether a trait states how the food is kept is a fact of food storage that the std states, not one the program can derive.
 - Whether a whipped cream that is a liquid for the vessel check until plan 4 (D15) is acceptable in the menus the owner writes — Reason a command cannot decide: whether a foam should be plated on a flat plate is a judgement of cooking practice that plan 4 settles with liquids by state.
 
 ---
@@ -1216,6 +1305,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SX-SAME` `compare: 1984 contexts, 58123 runs, 0 differ, 9273 allowed, 0 stale`; push `689fa454`; ci.yml run 49038358948 and agents.yml run 49038358962 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SX-SAME` `compare: 1992 contexts, 58460 runs, 0 differ, 9581 allowed, 0 stale`; `G-SX-TIME` `time: ok`; push `ac892a08`; ci.yml run 49041747015 and agents.yml run 49041747126 succeeded.
 - Phase gate P4: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-SX-SAME` `compare: 2017 contexts, 59337 runs, 0 differ, 22689 allowed, 0 stale`; push `0534dada`; ci.yml run 49046754758 and agents.yml run 49046754770 succeeded.
+- The codemod is in the tree at `a0b1e18e` (the parent of `be5b628a`, which removed it).
 - Changed output: * | check.emit-definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the std drops the axes shape and prep, and the registry gains TYP038 and TYP039 (P5-1, P5-3, P5-4)
 - Changed output: * | check.emit-all | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the std drops the axes shape and prep, and the registry gains TYP038 and TYP039 (P5-1, P5-3, P5-4)
 - Changed output: * | check.mask-bindings | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the std drops the axes shape and prep, and the registry gains TYP038 and TYP039 (P5-1, P5-3, P5-4)
@@ -1226,7 +1316,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the old forms become SYN018 (D15); then the codemod marks its actions without an effect with waits: true, which moves positions (D8); then the later of two actions that declared the same thing uses another tool or declares a state, to keep its subject (D-3)
 - Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the definitions gain the std's axes form, skin, shell, surface, hydration and temp, and the parameter until in the signature of each action that takes until: (S32, S34); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the old forms become SYN018 (D15); then the codemod marks its actions without an effect with waits: true, which moves positions (D8); then two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
 - Changed output: <global> | debug.embedded-std | the std declares the axes form, skin, shell, surface, hydration and temp, and trait Allergen<kind: AllergenKind> (S25, S32); then the std's ingredients, actions, aliases and types move by D24, D12, D10, D15 and D20 (P4-1 to P4-6); then the std drops the axes shape and prep (D15)
-- Changed output: <global> | debug.fields | an action has the fields waits and joins (S21); a kitchen has the field smallTools (D20)
+- Changed output: <global> | debug.fields | an action has the fields waits and joins (S21); a kitchen has the field smallTools (D20); then smallTools of a kitchen is a list of tools, [Tool] (S105)
 - Changed output: tests/golden/defs/name-param-requirement.ozen | * | the requirements are written in form and surface by D24, and the user's actions named shell and skin, which the std's axes now name (D25), are named shuck and pare, since the requirements shell and skin of the valid action would otherwise name them; then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/safety/allergen-angle.ozen --options wheatFree | * | Allergen<wheat> is read: no TYP035, the allergen is carried and SAF004 appears (S25, S26); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
 - Changed output: tests/golden/config/options-sort-lists.ozen --entry dinner --options today | * | a name in deny is taken: no TYP015 (S29)
@@ -1237,7 +1327,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/actiondef/marks-field.ozen | * | new golden: waits and joins are accepted and change neither the IR nor the schedule (S21)
 - Changed output: tests/golden/state/lacks-effect.ozen | * | new golden: an effect with lacks removes the item (S22)
 - Changed output: tests/golden/state/lacks-requirement.ozen | * | new golden: a requirement with lacks holds when the item is absent (S22); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
-- Changed output: tests/golden/state/lacks-not-set.ozen | * | new golden: lacks on an axis that is not a set is TYP028 or TYP013 (S23); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
+- Changed output: tests/golden/state/lacks-not-set.ozen | * | new golden: lacks on an axis that is not a set is TYP028 or TYP013 (S23); then the codemod marks its actions without an effect with waits: true, which moves positions (D8); then has on an axis that is not a set is TYP013 in a requirement and TYP028 in an effect (S104)
 - Changed output: tests/golden/safety/allergen-two.ozen --options both | * | new golden: a food with two Allergen<…> carries both (S27)
 - Changed output: tests/golden/levels/options-names.ozen --options today | * | new golden: names in allow, warn and deny act as the strings did (S29)
 - Changed output: tests/golden/levels/options-unknown-name.ozen | * | new golden: an unknown name in the options is NAM017 at the name when the options are not chosen (S30)
@@ -1245,10 +1335,10 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/names/unit-recipe-name.ozen | * | new golden: a recipe named like a unit gives no NAM006 and no NAM011 (S31)
 - Changed output: tests/golden/actiondef/signature-until.ozen | * | new golden: the signature of an action that takes until: lists the parameter until (S34); then the old forms become SYN018 (D15); then the codemod marks its actions without an effect with waits: true, which moves positions (D8); then two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
 - Changed output: tests/golden/defs/kind-food-type.ozen | debug.steps | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44)
-- Changed output: samples/menuA --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: samples/menuA --kitchen home --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: samples/menuD --kitchen home --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61)
-- Changed output: samples/menuD --kitchen home --options family --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61)
+- Changed output: samples/menuA --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/menuA --kitchen home --entry yakisoba | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/menuD --kitchen home --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/menuD --kitchen home --options family --entry dinner | * | the value argument written by name in the alias Komagire is read: cut(biteSize) where cut() was printed (S44); then the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/typeargs/value-arg-name.ozen | * | new golden: a value argument whose name the axis value does not declare is NAM001 in a requirement, an effect and a result type (S36); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/typeargs/value-arg-dimension.ozen | * | new golden: a value argument of another dimension is TYP001 in a requirement, an effect and a result type (S37); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/typeargs/requirement-args.ozen | * | new golden: a requirement reads its value arguments and refuses a food cut to another style or size with TYP006 (S38); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
@@ -1406,11 +1496,11 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/composite/display.ozen | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/composite/effect-each-axis.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the allergens are written and printed Allergen<...> (S25)
 - Changed output: tests/golden/composite/effect-lost-forms.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: tests/golden/composite/effect-none-declared.ozen | * | the std's actions have the effects of D24 (S54, S55, S60)
+- Changed output: tests/golden/composite/effect-none-declared.ozen | * | the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/composite/effect-partial.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/composite/empty-and-until.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/composite/leaf-without-axis-below.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
-- Changed output: tests/golden/composite/leaf-without-axis-outputs.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
+- Changed output: tests/golden/composite/leaf-without-axis-outputs.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); then the codemod marks its actions without an effect with waits: true, which moves positions (D8); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/composite/leaf-without-axis.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/composite/list-as-whole.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/composite/part-forms.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
@@ -1710,8 +1800,8 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/levels/provisional-assumed.ozen --entry gohan | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/levels/small-tools-assumed.ozen --entry greenSalad --kitchen home --options today | * | the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: tests/golden/levels/small-tools-assumed.ozen | * | the input calls mix where it called toss, which leaves the std (D10, S61)
-- Changed output: tests/golden/levels/small-tools-field.ozen --entry greenSalad --kitchen home --options today | * | new golden: a kitchen that writes smallTools replaces the tools it is taken to have (D20)
-- Changed output: tests/golden/levels/small-tools-field.ozen --entry greenSalad --kitchen bare --options today | * | new golden: a kitchen that writes smallTools replaces the tools it is taken to have (D20)
+- Changed output: tests/golden/levels/small-tools-field.ozen --entry greenSalad --kitchen home --options today | * | new golden: a kitchen that writes smallTools replaces the tools it is taken to have (D20); then the kitchen writes smallTools as a list, as type Kitchen does (S105)
+- Changed output: tests/golden/levels/small-tools-field.ozen --entry greenSalad --kitchen bare --options today | * | new golden: a kitchen that writes smallTools replaces the tools it is taken to have (D20); then the kitchen writes smallTools as a list, as type Kitchen does (S105)
 - Changed output: tests/golden/limits-shared/bundle-exact.ozen --max-input-bytes 212 | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/limits-shared/bundle-exact.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1)
 - Changed output: tests/golden/limits-shared/kitchen-exact --max-input-bytes 116 -k kitchen.ozen soup.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
@@ -1922,10 +2012,10 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/record/origin-plate.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/record/origin-servings.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/origin-step.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
-- Changed output: tests/golden/record/origins-json.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
-- Changed output: tests/golden/record/origins-off.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
-- Changed output: tests/golden/record/origins-scale.ozen -s 4 | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
-- Changed output: tests/golden/record/origins-text.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
+- Changed output: tests/golden/record/origins-json.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: tests/golden/record/origins-off.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: tests/golden/record/origins-scale.ozen -s 4 | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: tests/golden/record/origins-text.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/record/plate-supplied.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/record/position-bad.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/position-location-json.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
@@ -1959,7 +2049,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/record/supplied-amount-range.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/supplied-amount-unstated.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/supplied-bad-kind.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
-- Changed output: tests/golden/record/supplied-kinds.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
+- Changed output: tests/golden/record/supplied-kinds.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/record/supplied-no-reason.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/supplied-position.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/record/supplied-split-alone.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
@@ -2002,8 +2092,8 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/record/vague-amount-strict.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/record/vague-argument-off.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/record/vague-argument.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
-- Changed output: tests/golden/record/whole-bare.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
-- Changed output: tests/golden/record/whole.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
+- Changed output: tests/golden/record/whole-bare.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: tests/golden/record/whole.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/removed/heating-bare.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/removed/props-hardness.ozen | * | the codemod moves the input to the new vocabulary, which moves positions (D22)
 - Changed output: tests/golden/removed/props-heating.ozen | * | the codemod moves the input to the new vocabulary, which moves positions (D22)
@@ -2019,7 +2109,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/result/label-op-input.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: tests/golden/result/label-op-input.ozen | * | the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: tests/golden/result/nested-make.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
-- Changed output: tests/golden/result/no-dish-type.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61)
+- Changed output: tests/golden/result/no-dish-type.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); the input calls mix where it called toss, which leaves the std (D10, S61); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/result/no-dish-type.ozen | * | the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: tests/golden/result/shape.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60)
 - Changed output: tests/golden/safety/allergen-angle.ozen | * | the codemod moves the input to the new vocabulary, which moves positions (D22)
@@ -2046,7 +2136,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/samepot/same-individual.ozen --kitchen home --options today | * | Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/samepot/same-vessel-fail.ozen | * | Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/samepot/same-vessel-ok.ozen | * | Water has temp only and boilWater gives temp: boiling (D12, S62)
-- Changed output: tests/golden/samepot/through-season.ozen --kitchen home --options today | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the std's actions have the effects of D24 (S54, S55, S60)
+- Changed output: tests/golden/samepot/through-season.ozen --kitchen home --options today | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/sched/backward-serve-at.ozen --options today | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/sched/forward.ozen --options today | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/sched/heat-direct-attribute.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
@@ -2141,8 +2231,8 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/stages/make-fix.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/stages/make-trail-json.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/stages/make-trail-sarif.ozen --entry dinner | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
-- Changed output: tests/golden/stages/no-entry-all.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: tests/golden/state/axes-reached.ozen | * | new golden: Oil, Cream and Miso, which had no axes, take effects on form, surface and temp without TYP027, and season, whip and dissolve give theirs (S45, S46)
+- Changed output: tests/golden/stages/no-entry-all.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: tests/golden/state/axes-reached.ozen | * | new golden: Oil, Cream and Miso, which had no axes, take effects on form, surface and temp without TYP027, and season, whip and dissolve give theirs (S45, S46); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/state/axis-contradiction.ozen | * | the codemod moves the input to the new vocabulary, which moves positions (D22)
 - Changed output: tests/golden/state/axis-unreachable.ozen | * | the codemod moves the input to the new vocabulary, which moves positions (D22)
 - Changed output: tests/golden/state/blend-after-pureed.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
@@ -2155,7 +2245,7 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/state/cut-coarser.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/state/cut-finer.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/state/grill-then-cut.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
-- Changed output: tests/golden/state/identity-effects.ozen | * | new golden: the effects of loosen, drain, dissolve, warm, chill and season, and mix, rest and layer beside them (S60)
+- Changed output: tests/golden/state/identity-effects.ozen | * | new golden: the effects of loosen, drain, dissolve, warm, chill and season, and mix, rest and layer beside them (S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: tests/golden/state/omit-axis.ozen | * | the input heats dashi where it heated water, which has no doneness by D12, to keep its subject (P4-1); Water has temp only and boilWater gives temp: boiling (D12, S62)
 - Changed output: tests/golden/state/peel-missing.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53)
 - Changed output: tests/golden/state/prep-set-args.ozen | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60)
@@ -2208,17 +2298,17 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/wash/drain-twice.ozen | * | new golden: drain removes wet, so a second drain is TYP006 (S54)
 - Changed output: tests/golden/wash/soak-drain.ozen | * | new golden: soak leaves the food wet, so drain follows it (S55)
 - Changed output: tests/golden/wash/uses-sink-hands.ozen --kitchen home --options today | * | Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then the codemod marks its actions without an effect with waits: true, which moves positions (D8)
-- Changed output: samples/T1 --kitchen home --entry buriDinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60)
+- Changed output: samples/T1 --kitchen home --entry buriDinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: samples/T2 --kitchen home --options family --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
 - Changed output: samples/T2 --kitchen home --options mixedUp --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T3a --kitchen noCooker --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T3a --kitchen noCooker --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T3b --kitchen withDishwasher --entry curryRice --cleanup afterMeal | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T3b --kitchen withDishwasher --entry dinner --cleanup afterMeal | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T3b --kitchen withDishwasher --cleanup afterMeal --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/T4 --entry karubiDon | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: samples/T4 --kitchen home --entry karubiDon | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60)
-- Changed output: samples/T4 --entry rawKarubi | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60)
+- Changed output: samples/T3a --kitchen noCooker --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T3a --kitchen noCooker --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T3b --kitchen withDishwasher --entry curryRice --cleanup afterMeal | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T3b --kitchen withDishwasher --entry dinner --cleanup afterMeal | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T3b --kitchen withDishwasher --cleanup afterMeal --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T4 --entry karubiDon | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T4 --kitchen home --entry karubiDon | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/T4 --entry rawKarubi | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: samples/curryRice --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
 - Changed output: samples/curryRice --kitchen home --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
 - Changed output: samples/curryRice --cooks 1 --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
@@ -2227,8 +2317,8 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: samples/menuB --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
 - Changed output: samples/menuB --kitchen home --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
 - Changed output: samples/menuB --kitchen home --cooks 2 --entry curryRice | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); the allergens are written and printed Allergen<...> (S25)
-- Changed output: samples/menuC --kitchen home --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
-- Changed output: samples/menuC --kitchen home --cooks 2 --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12)
+- Changed output: samples/menuC --kitchen home --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
+- Changed output: samples/menuC --kitchen home --cooks 2 --entry dinner | * | Water has temp only and boilWater gives temp: boiling (D12, S62); the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); cookRice and whip give states, which the aliases CookedRice and WhippedCream name (S56-S59); the std's actions have the effects of D24 (S54, S55, S60); Water has no doneness, so the schedule names the stage of water, or of a mixture of foods without doneness, - where it named raw (D12); then a food in a value argument is held and printed by its type, coated(Salt) where coated(salt) was printed (S98)
 - Changed output: samples/menuD | * | the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: samples/menuD/salad.ozen | * | the input calls mix where it called toss, which leaves the std (D10, S61)
 - Changed output: samples/menuE --kitchen home --entry juiceTime | * | the states are written and printed in form, skin, shell, surface and hydration by D24 (S45-S53); the allergens are written and printed Allergen<...> (S25)
@@ -2402,13 +2492,30 @@ line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/wash/uses-sink-hands.ozen | * | the codemod marks its actions without an effect with waits: true, which moves positions (D8)
 - Changed output: tests/golden/wash/wait-or-wash.ozen --kitchen home --options today | * | the codemod marks its actions without an effect with waits: true, which moves positions (D8); then two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
 - Changed output: tests/golden/wash/wait-or-wash.ozen | * | the codemod marks its actions without an effect with waits: true, which moves positions (D8); then two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
-- Changed output: tests/golden/actiondef/duplicate-takes.ozen | * | new golden: two actions that differ only in takes are TYP039 (S83)
-- Changed output: tests/golden/actiondef/duplicate.ozen | * | new golden: a user's copy of the std's mix and a pair of user actions are TYP039 at the later one (S82)
+- Changed output: tests/golden/actiondef/duplicate-takes.ozen | * | new golden: two actions that differ only in takes are TYP039 (S83); then TYP039 gives the position of the earlier declaration as a related span (S107)
+- Changed output: tests/golden/actiondef/duplicate.ozen | * | new golden: a user's copy of the std's mix and a pair of user actions are TYP039 at the later one (S82); then TYP039 gives the position of the earlier declaration as a related span (S107)
 - Changed output: tests/golden/actiondef/effect-kinds.ozen | * | a user's copy of a std action uses another tool or drops structural: true (D-3)
 - Changed output: tests/golden/composite/convert-several.ozen | * | a user's copy of a std action uses another tool or drops structural: true (D-3)
 - Changed output: tests/golden/sched/objective-order.ozen --entry dinner --options today | * | two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
 - Changed output: tests/golden/sched/objective-order.ozen | * | two actions that declared the same thing are merged into one, which takes its time as a parameter where they took different times (D-3)
 - Changed output: tests/golden/composite/reach-whip.ozen | * | new golden: a state effect's requirement is checked on the reached leaves, and whip reaches the sugar, which has form by D24 (S85)
+- Changed output: tests/golden/typeargs/coated-food.ozen | * | new golden: a food in a value argument is compared and printed by its type, and lacks coated(Salt) removes the salt only (S98)
+- Changed output: tests/golden/state/coated-twice.ozen | * | new golden: two coatings stay two items of the set (S99)
+- Changed output: tests/golden/typeargs/value-arg-count.ozen | * | new golden: a value argument past the declared ones is NAM012 and a slot written twice NAM014 (S100)
+- Changed output: tests/golden/typeargs/effect-compare.ozen | * | new golden: a comparison in an effect is TYP028 (S101)
+- Changed output: tests/golden/typeargs/value-arg-definition.ozen | * | new golden: a property in a slot of a quantity is read for its value, and another definition or a quantity in a slot of a food is TYP015 (S102)
+- Changed output: tests/golden/typeargs/compare-enum.ozen | * | new golden: a comparison on a slot of an enum that is not ordered is TYP013 (S103)
+- Changed output: tests/golden/levels/small-tools-names.ozen --entry greenSalad --kitchen listed | * | new golden: a kitchen lists its small tools as type Kitchen does, and a name that is unknown or not a tool is an error (S105)
+- Changed output: tests/golden/levels/small-tools-names.ozen --entry greenSalad --kitchen none | * | new golden: a kitchen lists its small tools as type Kitchen does, and a name that is unknown or not a tool is an error (S105)
+- Changed output: tests/golden/modules/duplicate-local | * | new golden: local actions of two modules are not compared for D-3 (S106)
+- Changed output: tests/golden/modules/duplicate-import | * | new golden: only the pair that one module sees is TYP039, with the earlier declaration as a related span (S106, S107)
+- Changed output: tests/golden/typeargs/compare-range.ozen | * | new golden: a comparison with a range uses its lower end for >= and its upper end for <=, and > excludes its bound (S40, S42)
+- Changed output: tests/golden/typeargs/value-arg-alias.ozen | * | new golden: aliases and the result types they name read value arguments (S36, S37)
+- Changed output: tests/golden/state/whipped-plate.ozen | * | new golden: whipped cream plated on a flat plate is TYP014 (S59, D15)
+- Changed output: tests/golden/names/axis-param-names.ozen | * | new golden: parameters named temp and skin and the value surface of doneness meet the axes without a diagnostic (D25)
+- Changed output: tests/golden/levels/options-file-names --options extra.ozen main.ozen | * | new golden: an unknown name in options given by --options FILE is NAM017 (S30)
+- Changed output: tests/golden/modules/options-names | * | new golden: an unknown name in the options of an imported module is NAM017 (S30)
+- Changed output: tests/golden/modules/options-names --options today | * | new golden: an unknown name in the options of an imported module is NAM017 (S30)
 
 ---
 
