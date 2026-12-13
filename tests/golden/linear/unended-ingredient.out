@@ -1,0 +1,5 @@
+info SCH009 criticalPath unended-ingredient.ozen:1:8-1:12 args=["180 s"]: critical path
+error LIN006 unended unended-ingredient.ozen:4:5-4:11 args=["wakame", "Wakame"]: unended
+error LIN006 unended unended-ingredient.ozen:5:5-5:9 args=["salt", "Salt"]: unended
+result error errors=2 warnings=0 infos=1
+exit 1

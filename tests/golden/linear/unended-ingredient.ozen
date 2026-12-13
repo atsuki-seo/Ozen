@@ -1,0 +1,8 @@
+recipe miso {
+  ingredients {
+    tofu: 100 g
+    wakame: 10 g
+    salt: 1 g
+  }
+  let washed = wash(tofu)
+}

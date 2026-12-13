@@ -1,0 +1,8 @@
+info SCH009 criticalPath bound-list-ended.ozen:1:8-1:17 args=["30 s"]: critical path
+error LIN001 doubleUse bound-list-ended.ozen:7:22-7:26 args=["pork"]: double use
+info SCH009 criticalPath bound-list-ended.ozen:9:8-9:14 args=["120 s"]: critical path
+error LIN001 doubleUse bound-list-ended.ozen:15:22-15:26 args=["tofu"]: double use
+info SCH009 criticalPath bound-list-ended.ozen:18:8-18:13 args=["180 s"]: critical path
+error LIN001 doubleUse bound-list-ended.ozen:23:23-23:27 args=["tofu"]: double use
+result error errors=3 warnings=0 infos=3
+exit 1

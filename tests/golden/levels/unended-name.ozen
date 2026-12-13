@@ -1,0 +1,27 @@
+// args: check
+// args: check --deny unended
+// args: check --allow unended
+// args: check --warn unended
+recipe onionSalad {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let onionPeeled = peel(onion)
+  let carrotPeeled = peel(carrot)
+  let sliced = cut(onionPeeled, slice, 2 mm)
+}
+recipe tofuSalad @warn(unended) {
+  ingredients {
+    tofu: 100 g
+    wakame: 10 g
+  }
+  let washed = wash(tofu)
+}
+recipe cabbageSalad {
+  ingredients {
+    cabbage: 100 g
+    salt: 1 g @allow(unended)
+  }
+  let washed = wash(cabbage)
+}

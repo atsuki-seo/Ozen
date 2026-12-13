@@ -1,0 +1,17 @@
+// args: check --entry dinner
+recipe onionSalad {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let onionPeeled = peel(onion)
+  let carrotPeeled = peel(carrot)
+  let sliced = cut(onionPeeled, slice, 2 mm)
+}
+menu dinner(people: 2) {
+  let salad = make onionSalad
+  let spareTofu = buy Tofu 100 g
+  serve main {
+    plate perPerson on SmallPlate { salad }
+  }
+}

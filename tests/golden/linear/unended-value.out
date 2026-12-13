@@ -1,0 +1,9 @@
+info ASM007 provisionalValue unended-value.ozen:7:21-7:32 args=["peel"]: provisional value
+error LIN006 unended unended-value.ozen:8:7-8:19 args=["carrotPeeled", "Carrot<skin: removed>"]: unended
+info ASM007 provisionalValue unended-value.ozen:9:16-9:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment unended-value.ozen:11:6-11:12: unlimited equipment
+info SCH009 criticalPath unended-value.ozen:11:6-11:12 args=["360 s"]: critical path
+error LIN006 unended unended-value.ozen:13:7-13:16 args=["spareTofu", "Tofu"]: unended
+info ASM007 provisionalValue unended-value.ozen:15:5-15:44 args=["plate"]: provisional value
+result error errors=2 warnings=0 infos=5
+exit 1

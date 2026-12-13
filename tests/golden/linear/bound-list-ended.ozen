@@ -1,0 +1,24 @@
+recipe discarded {
+  ingredients {
+    pork: 100 g
+    onion: 1 pcs
+  }
+  discard(pork)
+  let both = [onion, pork]
+}
+recipe stored {
+  ingredients {
+    tofu: 100 g
+    onion: 1 pcs
+  }
+  store(tofu)
+  let both = [onion, tofu]
+  let mixed = mix(both)
+}
+recipe given {
+  ingredients {
+    tofu: 100 g
+  }
+  let washed = wash(tofu)
+  let both = [washed, tofu]
+}

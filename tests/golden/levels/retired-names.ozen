@@ -1,0 +1,15 @@
+// args: check --options today
+// args: check --allow unusedValue --warn leftoverPart --deny lightlyCookedEgg
+recipe onionSalad @allow(unusedValue) {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let onionPeeled = peel(onion)
+  let carrotPeeled = peel(carrot)
+  let sliced = cut(onionPeeled, slice, 2 mm)
+}
+options today {
+  allow: [unusedValue, leftoverPart]
+  warn: [lightlyCookedEgg]
+}
