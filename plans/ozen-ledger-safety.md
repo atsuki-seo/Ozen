@@ -181,7 +181,9 @@ windows of waiting):
   code shown) and `scripts/rules_core.py diag-registry` (no retired code named in the code) pass at each: (1) the new
   goldens only (red); (2) the implementation: the new row, the new code reported, the old code's symbol gone from the
   code, the old code not yet retired, its existing outputs still showing it (red); (3) the existing `.out` files
-  updated and the line of `core/tests/diag-retired.txt` added (green). The retired codes are also a compiled list,
+  updated and the line of `core/tests/diag-retired.txt` added (green); since `scripts/rules_core.py diag-registry` wants
+`core/src/diag_retired.def` equal to that list, the row joins commit (3), and the first rule of
+`scripts/separation-rules.txt` excepts that file (a third column, found and decided at P2-5). The retired codes are also a compiled list,
   `core/src/diag_retired.def` (`OZNI_DIAG_RETIRED(CODE)`), which `core/src/levels.c` reads: a name of a retired code,
   the 9 of the range start and these three, written in `allow`, `warn`, `deny` or an annotation is `NAM017` like any
   unknown name, and `scripts/rules_core.py diag-registry` wants the list equal to `core/tests/diag-retired.txt`. The
@@ -620,6 +622,8 @@ windows of waiting):
   mixture or list `RawEdible` among a task's targets. The goldens of the dirt pin the dirt with
   `check --format json --emit schedule`, whose tasks list the dirt they leave: `check --record` (§5.2) makes the input a
   record of a recipe, which only adds `REC` errors.
+- P2-5 (found): the tasks append their codes in their own order, so `SAF006` (P2-5) is the row after `TYP039` and
+  `LIN006` (P2-7) follows it; D6's list gives the codes, `G-CORE-DIAG-APPEND` wants only that each is appended.
 - P2-6: how many goldens and samples end a value with the `discard` rewrite (D7), and how many keep `LIN006`.
 - P2-10: how the schedule's choice of a unit (`core/src/plan.c`) prefers a unit whose capacity holds the food without
   changing the choice where no capacity is written (S47, S48), and which field of the step's request carries the
@@ -878,7 +882,7 @@ windows of waiting):
 | `<global> \| debug.fields`, `<global> \| debug.embedded-std` | the new fields; the std's data and actions | 2–5 | S16, S23, S52, S54, S76 |
 | goldens and samples that serve raw rice, potato or bean sprouts (counted at P2-3: 185 contexts of 183 goldens, no sample; `people/unpicked-checked` cooks its rice instead, §3.1) | `SAF001` | 2 | S24 |
 | goldens with a kitchen whose schedule cuts or holds an onion, a carrot, dashi, a seasoning or a user's ingredient that becomes `RawEdible` after soil or a smell (counted at P2-4) | the rules `afterSoiled` and `afterSmelly` insert or move a wash (`SCH006`) | 2 | S25 |
-| the 14 outputs that report `SAF005` (all `Egg`) | `SAF006`, or `SAF001` where the food is raw | 2 | S29–S31 |
+| the 14 outputs that report `SAF005` (all `Egg`) | `SAF006` (none of them serves a raw egg) | 2 | S29–S31 |
 | the 148 outputs that report `LIN005` and the 14 that report `LIN003` | `LIN006` (error) in their place and the counts of the summary; or, where the error would hide the subject, the input ends the value (`discard`) and the line goes | 2 | S32–S36 |
 | goldens whose input writes `unusedValue`, `leftoverPart` or `lightlyCookedEgg` (18, 14 and 1 inputs) | the codemod writes the new names; positions move | 2 | S37, S39 |
 | samples with an unended value | the input ends the value; positions and the schedule's steps change | 2 | S40 |
@@ -1373,7 +1377,7 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/removed/retired-select.ozen | * | the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
 - Changed output: <global> | debug.fields | an ingredient's props and a part's props have the field minDoneness (S16, S112)
 - Changed output: tests/golden/composite/convert-traits.ozen | * | the input gives Offal the axis doneness, since a Hazard ingredient without it is TYP013 (S97), so the raw offal is SAF001; the paste of buri and salt takes the highest minDoneness of its inputs, raw, and is no longer SAF001 (S98)
-- Changed output: tests/golden/safety/min-doneness-field.ozen | * | new golden: minDoneness takes a value of doneness, another word is TYP013 (S16)
+- Changed output: tests/golden/safety/min-doneness-field.ozen | * | new golden: minDoneness takes a value of doneness, another word is TYP013 (S16); then SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
 - Changed output: tests/golden/safety/min-doneness-no-axis.ozen | * | new golden: a food without the axis doneness takes minDoneness: raw only, for the ingredient and its part (S17)
 - Changed output: tests/golden/safety/min-doneness-served.ozen | * | new golden: a leaf below its minDoneness is SAF001 at the plating and at the end of a recipe, and one at it is not (S18, S102)
 - Changed output: tests/golden/safety/min-doneness-hazard-raw.ozen | * | new golden: SAF001 reads minDoneness alone, not Hazard (S19)
@@ -1381,20 +1385,20 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/safety/min-doneness-mixture.ozen | * | new golden: each leaf of a mixture is checked against its own minDoneness (S22)
 - Changed output: tests/golden/safety/min-doneness-part.ozen | * | new golden: a part's minDoneness is read before its ingredient's (S112)
 - Changed output: tests/golden/safety/hazard-no-doneness.ozen | * | new golden: a Hazard ingredient without the axis doneness and without minDoneness: raw is TYP013 at its name (S97)
-- Changed output: * | check.emit-definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | check.emit-all | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | check.mask-bindings | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | check.mask-bindings-types | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | check.mask-golden-json | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | debug.definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: * | render | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
+- Changed output: * | check.emit-definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | check.emit-all | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | check.mask-bindings | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | check.mask-bindings-types | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | check.mask-golden-json | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | debug.definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: * | render | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
 - Changed output: <global> | debug.embedded-std | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: tests/golden/actiondef/signature-until.ozen | as-written: debug definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
-- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23)
+- Changed output: tests/golden/actiondef/signature-until.ozen | as-written: debug definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the std's ingredients write minDoneness by the table of D9, and Egg writes it in place of safeDoneness (S23); then the registry gains SAF006 (S88)
 - Changed output: tests/golden/actiondef/duplicate.ozen | * | the std's lines move by the table of D9, so the TYP039 that points at mix in std/prelude.ozen moves (S23)
 - Changed output: tests/golden/people/unpicked-checked.ozen | * | the input simmers the rice of side and buys CookedRice: a raw rice plated only where no diner picks it would be SAF001 without the options and not with them, which G-CORE-PROPS refuses (S24); the critical paths and a position move
 - Changed output: tests/golden/safety/raw-rice-potato.ozen | * | new golden: raw rice, a raw potato and raw bean sprouts served, and a raw potato in a salad, are SAF001, and a washed carrot and a cabbage are not (S24)
-- Changed output: tests/golden/safety/beef-potato.ozen | * | new golden: beef seared and a parboiled potato are lightly cooked, raw beef and a raw potato SAF001 (S110)
+- Changed output: tests/golden/safety/beef-potato.ozen | * | new golden: beef seared and a parboiled potato are lightly cooked, raw beef and a raw potato SAF001 (S110); then SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
 - Changed output: tests/golden/modules/import-shadows-axis | * | the std writes minDoneness by D9 (done for Rice), so the raw rice the recipe ends with is SAF001 and the bundle is refused (S24)
 - Changed output: tests/golden/actiondef/effect-parameter-value.ozen | * | the std writes minDoneness by D9 (done for Rice and BeanSprouts, par for Potato), so a raw rice, potato or bean sprouts, or a food converted from one, served or ending a recipe is SAF001 (S24)
 - Changed output: tests/golden/actiondef/ingredient-param.ozen | * | the std writes minDoneness by D9 (done for Rice and BeanSprouts, par for Potato), so a raw rice, potato or bean sprouts, or a food converted from one, served or ending a recipe is SAF001 (S24)
@@ -1581,8 +1585,8 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/wash/compat-rules.ozen --kitchen home --options today | * | the std writes minDoneness by D9 (done for Rice and BeanSprouts, par for Potato), so a raw rice, potato or bean sprouts, or a food converted from one, served or ending a recipe is SAF001 (S24)
 - Changed output: tests/golden/wash/drain-twice.ozen | * | the std writes minDoneness by D9 (done for Rice and BeanSprouts, par for Potato), so a raw rice, potato or bean sprouts, or a food converted from one, served or ending a recipe is SAF001 (S24)
 - Changed output: samples/T1 --kitchen home --entry buriDinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
-- Changed output: samples/T2 --kitchen home --options family --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
-- Changed output: samples/T2 --kitchen home --options mixedUp --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
+- Changed output: samples/T2 --kitchen home --options family --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26); then SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: samples/T2 --kitchen home --options mixedUp --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26); then SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
 - Changed output: samples/T3a --kitchen noCooker --entry curryRice | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
 - Changed output: samples/T3a --kitchen noCooker --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
 - Changed output: samples/T3b --kitchen withDishwasher --cleanup afterMeal --entry dinner | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
@@ -1767,6 +1771,26 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/until/water-first.ozen | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
 - Changed output: tests/golden/vessels/soup-flat-plate.ozen | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
 - Changed output: tests/golden/wash/reason.ozen --kitchen home --options today | * | RawEdible follows minDoneness: a food whose minDoneness is raw is RawEdible, so a mixture of such foods prints with RawEdible and a task on one targets RawEdible (S25, S26)
+- Changed output: tests/golden/egg/allow-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired, and the codemod writes @allow(lightlyCooked) in the input (S29, S38, S39)
+- Changed output: tests/golden/egg/mixture-chicken-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/egg/mixture-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/egg/parboil-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/egg/served-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/estimates/until-stage-value.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/safety/lightly-cooked.ozen | * | new golden: a parboiled egg is SAF006, a raw egg and a parboiled chicken are SAF001, and a parboiled scallop and a raw oyster whose minDoneness is raw and beef fried to done give nothing (S29-S31, S107)
+- Changed output: tests/golden/until/attended.ozen --options today | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/composite-until.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/food-data-later.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/json-until.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/list-time-and-until.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/list-time.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/nested-list.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/pipe.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/schedule-range.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/simmer-par.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/syntax-ast.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/time-and-until.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
+- Changed output: tests/golden/until/time-from-data.ozen | * | SAF006 (lightlyCooked) replaces SAF005 (lightlyCookedEgg), which is retired (S29, S38)
 
 ---
 

@@ -15,11 +15,13 @@ shift 2
 
 expects=()
 impls=()
-while IFS=$'\t' read -r e i; do
+excepts=()
+while IFS=$'\t' read -r e i x; do
   case "$e" in ''|'#'*) continue ;; esac
   [ -n "$i" ] || { echo "separation: rule without an implementation side: $e" >&2; exit 2; }
   expects+=("$e")
   impls+=("$i")
+  excepts+=("${x:-^$}")
 done < "$rules"
 [ ${#expects[@]} -gt 0 ] || { echo "separation: no rules in $rules" >&2; exit 2; }
 
@@ -32,9 +34,10 @@ has_expectation() {
 }
 
 is_mixed() {
-  local k
+  local k kept
   for k in "${!expects[@]}"; do
-    grep -qE "${expects[$k]}" <<< "$1" && grep -qE "${impls[$k]}" <<< "$1" && return 0
+    kept=$(grep -vE "${excepts[$k]}" <<< "$1" || true)
+    grep -qE "${expects[$k]}" <<< "$kept" && grep -qE "${impls[$k]}" <<< "$kept" && return 0
   done
   return 1
 }
