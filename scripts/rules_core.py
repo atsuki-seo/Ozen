@@ -252,6 +252,11 @@ def ledger(r):
     convert = ["%s: %s" % (path, fn) for path, fn, body in bodies if fn not in volumes + masses
                and re.search(r"\bdensity\b", body) and re.search(r"\bLANG\(Volume\)", body)]
     r.none("functions that convert with density beside LANG(Volume), not marked volume or mass", len(bodies), convert)
+    edibility = [row[0] for row in rows if row[1:] == ["edibility"]]
+    defaults = [row[0] for row in rows if row[1:] == ["default"]]
+    r.eq("functions marked default", 1, len(defaults))
+    hazard = ["%s: %s" % (path, fn) for path, fn, body in bodies if fn in edibility and re.search(r"\bLANG\(Hazard\)", body)]
+    r.none("functions marked edibility that name LANG(Hazard)", edibility, hazard)
 
 
 def std_embed(r):
