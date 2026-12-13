@@ -1354,6 +1354,7 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0: push `91ad5d0f` (the start); ci.yml run 49086445852 and agents.yml run 49086445838 succeeded.
 
 ---
 
