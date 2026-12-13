@@ -549,3 +549,21 @@ searches:
     reason: "鍋の油を 170 ℃まで温める時間を、油の量と火力によらない範囲で示す一次情報は見つからなかった。暫定の範囲のままにする"
     covers:
       - kinds.Pot.props.preheatTime
+  - date: "2026-12-13"
+    queries:
+      - "にんじん 出荷規格 長さ cm L M 規格 玉ねぎ 直径 cm 規格"
+      - "たまねぎ 出荷規格 階級 直径 cm L M 2L 9cm 8cm"
+    consulted:
+      - "山形県青果物等出荷規格集（pref.yamagata.jp、PDF）。きゅうりは長さで分け、SS 18 cm 以上〜L 24 cm 未満。にんじん・ばれいしょは重さ、キャベツは玉の重さ、トマトといちごは個数と重さで分け、長さや直径の階級は無い"
+      - "通販の玉ねぎの商品ページ（M〜2L のような階級の表示だけで、直径の数値は無い）"
+      - "農畜産業振興機構の野菜の需給の報告（規格の数値は無い）"
+    reason: "丸ごとの野菜・果物の一番長い寸法を範囲で示す一次情報は、きゅうりの長さの階級（山形県の出荷規格、18〜24 cm）のほかには見つからなかった。出荷規格は産地ごとに違い、多くは重さで分けるので、一番長い寸法を暫定の範囲とする。きゅうりは見つかった階級の範囲を使い、ほかは 1 つあたりの重さ（unitWeight）と合う大きさにした"
+    covers:
+      - ingredients.Onion.props.size
+      - ingredients.Carrot.props.size
+      - ingredients.Potato.props.size
+      - ingredients.Cabbage.props.size
+      - ingredients.Tomato.props.size
+      - ingredients.Cucumber.props.size
+      - ingredients.Strawberry.props.size
+      - ingredients.Banana.props.size

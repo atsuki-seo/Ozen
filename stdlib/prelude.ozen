@@ -409,6 +409,7 @@ ingredient Onion : Vegetable, Peelable {
     refuse: fct(mextFct2023, food: "06153", field: refuse)
     density: 0.50..0.70 g/ml @source(provisional)
     unitWeight: 150..250 g/pcs @source(provisional)
+    size: 70..110 mm @source(provisional)
   }
 }
 ingredient Carrot : Root, Peelable, SkinEdible {
@@ -420,6 +421,7 @@ ingredient Carrot : Root, Peelable, SkinEdible {
     refuse: fct(mextFct2023, food: "06214", field: refuse)
     density: 0.55..0.75 g/ml @source(provisional)
     unitWeight: 150..200 g/pcs @source(provisional)
+    size: 150..200 mm @source(provisional)
   }
 }
 ingredient Potato : Root, Peelable {
@@ -431,6 +433,7 @@ ingredient Potato : Root, Peelable {
     refuse: fct(mextFct2023, food: "02017", field: refuse)
     density: 0.60..0.80 g/ml @source(provisional)
     unitWeight: 130..170 g/pcs @source(provisional)
+    size: 70..120 mm @source(provisional)
   }
 }
 ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
@@ -441,6 +444,7 @@ ingredient Cabbage : LeafyVegetable, SkinEdible, RawEdible {
     minDoneness: raw
     refuse: fct(mextFct2023, food: "06061", field: refuse)
     unitWeight: 1000..1300 g/pcs @source(provisional)
+    size: 150..250 mm @source(provisional)
   }
 }
 ingredient BeanSprouts : Vegetable, SkinEdible {
@@ -470,6 +474,7 @@ ingredient Tomato : Vegetable, SkinEdible, RawEdible {
     minDoneness: raw
     refuse: fct(mextFct2023, food: "06182", field: refuse)
     unitWeight: 150..200 g/pcs @source(provisional)
+    size: 60..100 mm @source(provisional)
   }
 }
 ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
@@ -480,6 +485,7 @@ ingredient Cucumber : Vegetable, SkinEdible, RawEdible {
     minDoneness: raw
     refuse: fct(mextFct2023, food: "06065", field: refuse)
     unitWeight: 70..200 g/pcs @source(yamanashiCucumberStandard)
+    size: 180..240 mm @source(provisional)
   }
 }
 ingredient Miso : Seasoning {
@@ -600,6 +606,7 @@ ingredient Strawberry : Fruit, RawEdible, SkinEdible {
     minDoneness: raw
     refuse: fct(mextFct2023, food: "07012", field: refuse)
     unitWeight: 10..25 g/pcs @source(provisional)
+    size: 25..50 mm @source(provisional)
   }
 }
 ingredient Banana : Fruit, Peelable, RawEdible {
@@ -610,6 +617,7 @@ ingredient Banana : Fruit, Peelable, RawEdible {
     minDoneness: raw
     refuse: fct(mextFct2023, food: "07107", field: refuse)
     unitWeight: 100..150 g/pcs @source(provisional)
+    size: 150..250 mm @source(provisional)
   }
 }
 ingredient Cornflakes : Grain, RawEdible {
