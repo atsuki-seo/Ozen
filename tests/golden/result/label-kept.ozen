@@ -23,7 +23,7 @@ menu dinner {
   let washed = wash(make slicedCarrot)
   let both = combine([make tomatoSalad, make slicedCarrot])
   let stacked = assemble { make tomatoSalad, make slicedCarrot }
-  let cooked = cookRice(make soakedRice)
+  let cooked = cookRice(make soakedRice, buy Water 400 ml)
   serve main {
     plate perPerson on SmallBowl { tossed }
     plate perPerson on SmallBowl { washed }

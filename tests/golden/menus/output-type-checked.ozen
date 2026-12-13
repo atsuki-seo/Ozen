@@ -1,14 +1,14 @@
 recipe cookedGohan -> CookedRice {
-  ingredients { rice: 300 g }
-  let cooked = rice |> soak |> cookRice
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
+  let cooked = rice |> soak |> cookRice(riceWater)
 }
 recipe soakedOnly -> CookedRice {
   ingredients { rice: 300 g }
   let soaked = soak(rice)
 }
 recipe wrongName -> Water {
-  ingredients { rice: 300 g }
-  let cooked = rice |> soak |> cookRice
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
+  let cooked = rice |> soak |> cookRice(riceWater)
 }
 recipe dicedTomato -> Tomato<form: pieces(dice, 3 mm)> {
   ingredients { tomato: 2 pcs }

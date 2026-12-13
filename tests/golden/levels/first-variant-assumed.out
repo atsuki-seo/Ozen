@@ -1,8 +1,8 @@
 info ASM004 unlimitedEquipment first-variant-assumed.ozen:2:8-2:12: unlimited equipment
 info SCH009 criticalPath first-variant-assumed.ozen:2:8-2:12 args=["3060 s"]: critical path
 info ASM007 provisionalValue first-variant-assumed.ozen:2:13-2:30 args=["plate"]: provisional value
-info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:32 args=["cookRice", "cooker", "pot, microwave"]: first variant
-info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:32 args=["cookRice"]: provisional value
-info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info ASM006 firstVariant first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "cooker", "pot, microwave"]: first variant
+info ASM007 provisionalValue first-variant-assumed.ozen:5:16-5:43 args=["cookRice"]: provisional value
+info SCH003 variantChosen first-variant-assumed.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=6
 exit 0

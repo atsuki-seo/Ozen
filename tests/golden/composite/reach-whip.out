@@ -1,12 +1,12 @@
 info SCH009 criticalPath reach-whip.ozen:2:8-2:15 args=["360 s"]: critical path
 error TYP006 stateRequired reach-whip.ozen:7:30-7:35 args=["whip", "x", "sugar"]: state required
 info SCH009 criticalPath reach-whip.ozen:9:8-9:13 args=["3180 s"]: critical path
-info SCH003 variantChosen reach-whip.ozen:15:16-15:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-info SCH009 criticalPath reach-whip.ozen:17:8-17:18 args=["3300 s"]: critical path
-info SCH003 variantChosen reach-whip.ozen:24:16-24:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-info SCH009 criticalPath reach-whip.ozen:26:8-26:14 args=["1200 s"]: critical path
-info SCH003 variantChosen reach-whip.ozen:31:16-31:39 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-error TYP006 stateRequired reach-whip.ozen:31:26-31:30 args=["cookRice", "x", "salt"]: state required
-error TYP006 stateRequired reach-whip.ozen:31:32-31:37 args=["cookRice", "x", "sugar"]: state required
+info SCH003 variantChosen reach-whip.ozen:16:16-16:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath reach-whip.ozen:18:8-18:18 args=["3300 s"]: critical path
+info SCH003 variantChosen reach-whip.ozen:26:16-26:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath reach-whip.ozen:28:8-28:14 args=["1200 s"]: critical path
+info SCH003 variantChosen reach-whip.ozen:34:16-34:50 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+error TYP006 stateRequired reach-whip.ozen:34:26-34:30 args=["cookRice", "x", "salt"]: state required
+error TYP006 stateRequired reach-whip.ozen:34:32-34:37 args=["cookRice", "x", "sugar"]: state required
 result error errors=3 warnings=0 infos=7
 exit 1

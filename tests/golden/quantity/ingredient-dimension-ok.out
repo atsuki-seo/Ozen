@@ -2,15 +2,16 @@ recipe onionMilkSoup
   rice : Rice 300 g
   milk : Milk 200 ml
   onion : Onion 2 pcs
+  riceWater : Water 450 ml
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %3 = cookRice(%2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   %4 = discard(%3)
   %5 = peel(onion) : Onion<skin: removed> 2 pcs
   %6 = cut(%5, slice) : Onion<form: pieces(slice, 3 mm), skin: removed> 2 pcs
   %7 = discard(%6)
   %8 = simmer(milk, 300 s) : Milk<doneness: done> 200 ml
 info SCH009 criticalPath ingredient-dimension-ok.ozen:2:8-2:21 args=["3210 s"]: critical path
-info SCH003 variantChosen ingredient-dimension-ok.ozen:10:16-10:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen ingredient-dimension-ok.ozen:11:16-11:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=2
 exit 0

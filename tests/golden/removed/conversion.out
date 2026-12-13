@@ -1,7 +1,8 @@
 recipe gohan
   rice : Rice 300 g
+  riceWater : Water 450 ml
   %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   serve main
     plate perPerson on RiceBowl { %2 }
 recipe mochi
@@ -13,8 +14,8 @@ recipe mochi
 error SYN018 removedSyntax conversion.ozen:6:26-6:34 args=["conversion of one food", "alias of a state"]: removed syntax
 error SYN018 removedSyntax conversion.ozen:10:30-10:40 args=["conversion of one food", "alias of a state"]: removed syntax
 info SCH009 criticalPath conversion.ozen:14:8-14:13 args=["3060 s"]: critical path
-info SCH003 variantChosen conversion.ozen:18:16-18:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-info SCH009 criticalPath conversion.ozen:23:8-23:13 args=["2160 s"]: critical path
-error SAF001 undercooked conversion.ozen:29:36-29:40 args=["RiceCake", "raw"]: undercooked
+info SCH003 variantChosen conversion.ozen:19:16-19:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath conversion.ozen:24:8-24:13 args=["2160 s"]: critical path
+error SAF001 undercooked conversion.ozen:30:36-30:40 args=["RiceCake", "raw"]: undercooked
 result error errors=3 warnings=0 infos=3
 exit 1

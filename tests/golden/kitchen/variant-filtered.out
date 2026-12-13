@@ -1,6 +1,6 @@
 recipe gohan
   requires Container
   variants cookRice: pot | microwave
-info SCH003 variantChosen variant-filtered.ozen:14:16-14:32 args=["cookRice", "microwave", "cooker", "unavailable"]: variant chosen
+info SCH003 variantChosen variant-filtered.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "unavailable"]: variant chosen
 result ok errors=0 warnings=0 infos=1
 exit 0

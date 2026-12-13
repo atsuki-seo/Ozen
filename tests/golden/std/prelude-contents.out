@@ -6,9 +6,10 @@ recipe basics
   salt : Salt 0.3..0.5 g
   oil : Oil 15 ml
   sugar : Sugar 5 ml
+  riceWater : Water 216 ml
   %1 = wash(rice) : Rice<surface has wet> 180 ml
   %2 = soak(%1, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 180 ml
-  %3 = cookRice(%2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 180 ml
+  %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 353.6604..372.59352 g
   %4 = discard(%3)
   %5 = peel(onion) : Onion<skin: removed> 1 pcs
   %6 = cut(%5, slice, 3 mm) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
@@ -17,6 +18,6 @@ recipe basics
   %9 = combine([%8, water, salt, oil, sugar]) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion<doneness: done, browning: light, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Salt, contains Oil, contains Sugar> 1362.85..1468.77 g with Hazard
   %10 = simmer(%9, 3600 s) : Mixture<contains Pork<doneness: done, browning: light>, contains Onion<doneness: done, browning: light, form: pieces(slice, 3 mm), skin: removed>, contains Water, contains Salt, contains Oil, contains Sugar> 1362.85..1468.77 g with Hazard
 info SCH009 criticalPath prelude-contents.ozen:2:8-2:14 args=["4200 s"]: critical path
-info SCH003 variantChosen prelude-contents.ozen:13:16-13:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen prelude-contents.ozen:14:16-14:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=2
 exit 0

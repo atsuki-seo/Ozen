@@ -2,9 +2,10 @@
 recipe plainRice(servings: Count = 2) {
   ingredients {
     rice: 75 g per serving
+    riceWater: Water 112.5 ml per serving
   }
   let washed = wash(rice)
-  let cooked = cookRice(soak(washed, 30 min))
+  let cooked = cookRice(soak(washed, 30 min), riceWater)
 }
 menu lunch(people: 3) {
   let staple = choose perPerson from { make plainRice, buy Naan 1 pcs }

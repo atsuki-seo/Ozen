@@ -4,18 +4,21 @@ record rice checks=on
   servings stated
   ingredient rice stated
   amount rice stated
+  ingredient riceWater stated
+  amount riceWater stated
   step %2 wash stated
   duration %2 definition
   step %3 soak stated
   argument %3 time stated
   duration %3 stated
-  step %4 cookRice stated
-  duration %4 definition
+  step %5 cookRice stated
+  duration %5 definition
 error REC004 positionMissing origin-choose.ozen:2:8-2:12 args=["servings"]: position missing
 error REC005 sourceMissing origin-choose.ozen:2:8-2:12 args=["rice"]: source missing
 info SCH009 criticalPath origin-choose.ozen:2:8-2:12 args=["3180 s"]: critical path
 error REC004 positionMissing origin-choose.ozen:3:17-3:28 args=["rice"]: position missing
-error REC004 positionMissing origin-choose.ozen:4:3-4:50 args=["wash"]: position missing
-info SCH003 variantChosen origin-choose.ozen:4:16-4:50 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-result error errors=4 warnings=0 infos=2
+error REC004 positionMissing origin-choose.ozen:3:30-3:53 args=["riceWater"]: position missing
+error REC004 positionMissing origin-choose.ozen:4:3-4:61 args=["wash"]: position missing
+info SCH003 variantChosen origin-choose.ozen:4:16-4:61 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=5 warnings=0 infos=2
 exit 1

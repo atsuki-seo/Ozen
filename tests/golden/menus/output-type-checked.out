@@ -1,11 +1,11 @@
 info SCH009 criticalPath output-type-checked.ozen:1:8-1:19 args=["3000 s"]: critical path
-info SCH003 variantChosen output-type-checked.ozen:3:16-3:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen output-type-checked.ozen:3:16-3:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath output-type-checked.ozen:5:8-5:18 args=["1800 s"]: critical path
 error TYP019 outputMismatch output-type-checked.ozen:5:22-5:32 args=["soakedOnly", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
 error SAF001 undercooked output-type-checked.ozen:7:16-7:26 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath output-type-checked.ozen:9:8-9:17 args=["3000 s"]: critical path
 error TYP019 outputMismatch output-type-checked.ozen:9:21-9:26 args=["wrongName", "Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>"]: output mismatch
-info SCH003 variantChosen output-type-checked.ozen:11:16-11:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen output-type-checked.ozen:11:16-11:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath output-type-checked.ozen:13:8-13:19 args=["180 s"]: critical path
 info SCH009 criticalPath output-type-checked.ozen:17:8-17:14 args=["180 s"]: critical path
 info SCH009 criticalPath output-type-checked.ozen:21:8-21:17 args=["180 s"]: critical path

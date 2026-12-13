@@ -1,6 +1,6 @@
 // args: debug steps
 recipe soakedRice {
-  ingredients { rice: 300 g }
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
   let drained = rice |> soak(30 min) |> drain
-  let cooked = drained |> cookRice
+  let cooked = drained |> cookRice(riceWater)
 }

@@ -1,13 +1,14 @@
 recipe steamedRice
   rice : Rice 300 g
+  riceWater : Water 450 ml
   %1 = soak(rice) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
 menu dinner
-  %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %1 = make steamedRice() : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
   %2 = buy Naan 2 pcs : Naan 2 pcs
   %3 = choose perPerson { %1: 1, %2: 3 }
-info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:32 args=["cookRice"]: provisional value
-info SCH003 variantChosen choose-breakdown.ozen:5:16-5:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info ASM007 provisionalValue choose-breakdown.ozen:5:16-5:43 args=["cookRice"]: provisional value
+info SCH003 variantChosen choose-breakdown.ozen:5:16-5:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info ASM002 noPlating choose-breakdown.ozen:7:6-7:12 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment choose-breakdown.ozen:7:6-7:12: unlimited equipment
 result ok errors=0 warnings=0 infos=4

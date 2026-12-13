@@ -2,18 +2,19 @@ ir dinner
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
   %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-  %4 = choose cookRice %3 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
-  %5 = in chicken : Chicken 300 g
-  %6 = op marinate %5 : Chicken -> Chicken<surface has coated(Salt)> 300 g [hands; 60 s]
-  %7 = op fry %6 time=300 s heat=medium : Chicken<surface has coated(Salt)> -> Chicken<doneness: done, browning: light, surface has coated(Salt)> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
-  %8 = op combine %4, %7 : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, Chicken<doneness: done, browning: light, surface has coated(Salt)> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 600 g with Hazard [0 s]
-  %9 = op layer %8 : Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 600 g with Hazard [hands, Vessel; 60..180 s]
+  %4 = in riceWater : Water 450 ml
+  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %6 = in chicken : Chicken 300 g
+  %7 = op marinate %6 : Chicken -> Chicken<surface has coated(Salt)> 300 g [hands; 60 s]
+  %8 = op fry %7 time=300 s heat=medium : Chicken<surface has coated(Salt)> -> Chicken<doneness: done, browning: light, surface has coated(Salt)> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
+  %9 = op combine %5, %8 : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, Chicken<doneness: done, browning: light, surface has coated(Salt)> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 1048.0425..1049.9865 g with Hazard [0 s]
+  %10 = op layer %9 : Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> -> Mixture<contains Rice<doneness: done, surface has wet, hydration: soaked(1800 s)>, contains Chicken<doneness: done, browning: light, surface has coated(Salt)>> 1048.0425..1049.9865 g with Hazard [hands, Vessel; 60..180 s]
 info ASM002 noPlating main.ozen:3:8-3:14 args=["dinner"]: no plating
 info ASM004 unlimitedEquipment main.ozen:3:8-3:14: unlimited equipment
 info SCH009 criticalPath main.ozen:3:8-3:14 args=["3360 s"]: critical path
 info ASM007 provisionalValue main.ozen:7:14-7:34 args=["layer"]: provisional value
-info ASM007 provisionalValue pantry/house.ozen:6:16-6:56 args=["cookRice"]: provisional value
+info ASM007 provisionalValue pantry/house.ozen:6:16-6:67 args=["cookRice"]: provisional value
 info ASM007 provisionalValue pantry/house.ozen:6:16-6:28 args=["wash"]: provisional value
-info SCH003 variantChosen pantry/house.ozen:6:16-6:56 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen pantry/house.ozen:6:16-6:67 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=7
 exit 0

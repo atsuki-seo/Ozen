@@ -8,10 +8,11 @@ static const char recipe_text[] = "recipe gohanAndOnion {\n"
                                   "  ingredients {\n"
                                   "    onion: 1 pcs\n"
                                   "    rice: 300 g\n"
+                                  "    riceWater: Water 450 ml\n"
                                   "  }\n"
                                   "  let peeled = peel(onion)\n"
                                   "  let soaked = soak(rice)\n"
-                                  "  let cooked = cookRice(soaked)\n"
+                                  "  let cooked = cookRice(soaked, riceWater)\n"
                                   "}\n";
 
 typedef struct built {
@@ -57,7 +58,7 @@ void test_ir_flat_ids(void) {
   build(y, &src);
   CHECK(x->ok && y->ok);
   if (x->ok && y->ok) {
-    CHECK(ozni_table_count(x->ir.nodes) == 5);
+    CHECK(ozni_table_count(x->ir.nodes) == 6);
     CHECK(same_table(x->ir.nodes, y->ir.nodes, sizeof(ozni_ir_node)));
     CHECK(same_table(x->ir.inputs, y->ir.inputs, sizeof(ozni_ir_input)));
     CHECK(same_table(x->ir.reqs, y->ir.reqs, sizeof(ozni_ir_req)));

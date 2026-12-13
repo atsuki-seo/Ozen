@@ -10,23 +10,26 @@ recipe gohan {
   ingredients {
     rice: 300 g
     salt: 2 g
+    riceWater: Water 450 ml
   }
   let soaked = rice |> wash |> soak
-  let cooked = cookRice([soaked, salt])
+  let cooked = cookRice([soaked, salt], riceWater)
 }
 recipe mixedGohan {
   ingredients {
     rice: 300 g
     salt: 2 g
+    riceWater: Water 400 ml
   }
   let soaked = rice |> wash |> soak
   let salted = mix([soaked, salt])
-  let cooked = cookRice(salted)
+  let cooked = cookRice(salted, riceWater)
 }
 recipe noRice {
   ingredients {
     salt: 2 g
     sugar: 2 g
+    riceWater: Water 400 ml
   }
-  let cooked = cookRice([salt, sugar])
+  let cooked = cookRice([salt, sugar], riceWater)
 }

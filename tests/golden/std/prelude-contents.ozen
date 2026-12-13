@@ -8,9 +8,10 @@ recipe basics {
     salt: Salt 1 pinch
     oil: Oil 1 tbsp
     sugar: Sugar 1 tsp
+    riceWater: Water 1.2 gou
   }
   let soaked = soak(wash(rice), 30 min)
-  let cooked = cookRice(soaked)
+  let cooked = cookRice(soaked, riceWater)
   discard(cooked)
   let sliced = cut(peel(onion), slice, 3 mm)
   let fried = fry([pork, sliced], 5 min)

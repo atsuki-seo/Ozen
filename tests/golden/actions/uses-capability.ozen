@@ -7,6 +7,6 @@ kitchen home {
   }
 }
 recipe gohan {
-  ingredients { rice: 300 g }
-  let cooked = rice |> soak |> cookRice
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
+  let cooked = rice |> soak |> cookRice(riceWater)
 }

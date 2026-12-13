@@ -5,6 +5,6 @@ info SCH009 criticalPath shape.ozen:18:8-18:22 args=["120 s"]: critical path
 error TYP019 outputMismatch shape.ozen:18:26-18:36 args=["singleDeclared", "(Buri<back>, Buri<belly>)"]: output mismatch
 info SCH009 criticalPath shape.ozen:24:8-24:19 args=["3060 s"]: critical path
 error TYP019 outputMismatch shape.ozen:24:23-24:33 args=["nothingMade", ""]: output mismatch
-info SCH003 variantChosen shape.ozen:28:16-28:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen shape.ozen:29:16-29:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result error errors=3 warnings=0 infos=5
 exit 1

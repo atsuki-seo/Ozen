@@ -14,8 +14,9 @@ action pressRice(x: Food) -> CookedRice {
 recipe gohan {
   ingredients {
     rice: 300 g
+    riceWater: Water 450 ml
   }
-  let cooked = rice |> soak |> cookRice
+  let cooked = rice |> soak |> cookRice(riceWater)
   serve main {
     plate perPerson on RiceBowl { cooked }
   }

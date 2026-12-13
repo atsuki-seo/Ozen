@@ -10,21 +10,23 @@ recipe boiledDone
   %2 = boil(rice, %1, 1200 s) : Rice<doneness: done> 300 g
 recipe cookedAlias
   rice : Rice 300 g
+  riceWater : Water 450 ml
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
 recipe cookedDone
   rice : Rice 300 g
+  riceWater : Water 450 ml
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %2 = cookRice(%1) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %2 = cookRice(%1, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
 recipe rawRice
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
 info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1800 s"]: critical path
 info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: critical path
 info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: critical path
-info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: critical path
-info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen cooked-rice-alias.ozen:16:16-16:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath cooked-rice-alias.ozen:18:8-18:15 args=["1800 s"]: critical path
 error TYP019 outputMismatch cooked-rice-alias.ozen:18:19-18:29 args=["rawRice", "Rice<surface has wet, hydration: soaked(1800 s)>"]: output mismatch
 error SAF001 undercooked cooked-rice-alias.ozen:20:16-20:36 args=["Rice", "raw"]: undercooked

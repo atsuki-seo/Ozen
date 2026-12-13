@@ -53,8 +53,9 @@ recipe variants {
   ingredients {
     rice: 300 g
     water: 100 ml
+    riceWater: Water 450 ml
   }
-  let third = cookRice(soak(rice, 30 min))
+  let third = cookRice(soak(rice, 30 min), riceWater)
   soak(water, 10 min)
 }
 recipe parts {

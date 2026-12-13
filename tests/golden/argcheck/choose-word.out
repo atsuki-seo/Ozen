@@ -1,7 +1,7 @@
 info SCH009 criticalPath choose-word.ozen:2:8-2:19 args=["3000 s"]: critical path
-info SCH003 variantChosen choose-word.ozen:6:16-6:40 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-info SCH009 criticalPath choose-word.ozen:8:6-8:12 args=["3000 s"]: critical path
-error TYP013 axisValue choose-word.ozen:9:22-9:28 args=["choose", "shared"]: axis value
-error TYP013 axisValue choose-word.ozen:10:23-10:29 args=["choose", "banana"]: axis value
+info SCH003 variantChosen choose-word.ozen:7:16-7:51 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath choose-word.ozen:9:6-9:12 args=["3000 s"]: critical path
+error TYP013 axisValue choose-word.ozen:10:22-10:28 args=["choose", "shared"]: axis value
+error TYP013 axisValue choose-word.ozen:11:23-11:29 args=["choose", "banana"]: axis value
 result error errors=2 warnings=0 infos=3
 exit 1

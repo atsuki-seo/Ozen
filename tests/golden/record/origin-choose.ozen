@@ -1,5 +1,5 @@
 // args: debug record --record
 recipe rice(servings: 1) {
-  ingredients { rice: 150 g }
-  let cooked = cookRice(soak(wash(rice), 30 min))
+  ingredients { rice: 150 g, riceWater: Water 225 ml }
+  let cooked = cookRice(soak(wash(rice), 30 min), riceWater)
 }

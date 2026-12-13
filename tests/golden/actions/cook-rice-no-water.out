@@ -1,0 +1,5 @@
+info SCH009 criticalPath cook-rice-no-water.ozen:2:8-2:13 args=["3180 s"]: critical path
+error NAM012 arity cook-rice-no-water.ozen:6:16-6:42 args=["cookRice", "water"]: arity
+info SCH003 variantChosen cook-rice-no-water.ozen:6:16-6:42 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=1 warnings=0 infos=2
+exit 1

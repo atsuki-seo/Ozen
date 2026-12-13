@@ -8,12 +8,12 @@ recipe boiledDone -> Rice<doneness: done> {
   let boiled = rice |> boil(boilWater(boilingWater), 20 min)
 }
 recipe cookedAlias -> CookedRice {
-  ingredients { rice: 300 g }
-  let cooked = rice |> soak(30 min) |> cookRice
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
+  let cooked = rice |> soak(30 min) |> cookRice(riceWater)
 }
 recipe cookedDone -> Rice<doneness: done> {
-  ingredients { rice: 300 g }
-  let cooked = rice |> soak(30 min) |> cookRice
+  ingredients { rice: 300 g, riceWater: Water 450 ml }
+  let cooked = rice |> soak(30 min) |> cookRice(riceWater)
 }
 recipe rawRice -> CookedRice {
   ingredients { rice: 300 g }

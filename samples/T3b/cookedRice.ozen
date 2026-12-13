@@ -2,7 +2,8 @@
 recipe cookedRice(servings: 4) {
   ingredients {
     rice: 0.5 gou per serving
+    riceWater: Water 0.6 gou per serving
   }
   let soaked = rice |> wash |> soak(30 min)
-  let cooked = soaked |> cookRice
+  let cooked = soaked |> cookRice(riceWater)
 }

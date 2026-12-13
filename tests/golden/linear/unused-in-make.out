@@ -1,6 +1,6 @@
 info SCH009 criticalPath unused-in-make.ozen:1:8-1:18 args=["3180 s"]: critical path
-error LIN006 unended unused-in-make.ozen:6:7-6:13 args=["peeled", "Onion<skin: removed>"]: unended
-info SCH003 variantChosen unused-in-make.ozen:9:16-9:32 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
-info SCH009 criticalPath unused-in-make.ozen:11:6-11:12 args=["3240 s"]: critical path
+error LIN006 unended unused-in-make.ozen:7:7-7:13 args=["peeled", "Onion<skin: removed>"]: unended
+info SCH003 variantChosen unused-in-make.ozen:10:16-10:43 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath unused-in-make.ozen:12:6-12:12 args=["3240 s"]: critical path
 result error errors=1 warnings=0 infos=3
 exit 1

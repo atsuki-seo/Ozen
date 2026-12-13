@@ -1,7 +1,8 @@
 ir gohan
   %1 = in rice : Rice 300 g
   %2 = op soak %1 time=1800 s : Rice -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-  %3 = choose cookRice %2 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
-info SCH003 variantChosen variants-as-choice.ozen:13:16-13:32 args=["cookRice", "pot", "cooker", "unavailable"]: variant chosen
+  %3 = in riceWater : Water 450 ml
+  %4 = choose cookRice %2, %3 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+info SCH003 variantChosen variants-as-choice.ozen:13:16-13:43 args=["cookRice", "pot", "cooker", "unavailable"]: variant chosen
 result ok errors=0 warnings=0 infos=1
 exit 0

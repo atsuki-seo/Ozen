@@ -1,9 +1,10 @@
 recipe gohan
   rice : Rice 300 g
+  riceWater : Water 450 ml
   %1 = wash(rice) : Rice<surface has wet> 300 g
   %2 = soak(%1) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-  %3 = cookRice(%2) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g
+  %3 = cookRice(%2, riceWater) : Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 748.0425..749.9865 g
 info SCH009 criticalPath convert-state.ozen:2:8-2:13 args=["3180 s"]: critical path
-info SCH003 variantChosen convert-state.ozen:6:16-6:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH003 variantChosen convert-state.ozen:7:16-7:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 result ok errors=0 warnings=0 infos=2
 exit 0

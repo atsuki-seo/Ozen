@@ -148,12 +148,13 @@ options typo {
 recipe gohan {
   ingredients {
     rice: 300 g
+    water: Water 450 ml
   }
-  let cooked = rice |> soak |> cookRice
+  let cooked = rice |> soak |> cookRice(water)
 }
 OZEN
 
 same check --options typo gohan.ozen
-want "$(diags text check --options typo gohan.ozen)" "$(printf '%s\n%s' 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' 'SCH003 gohan.ozen:19:16-19:40 ["cookRice", "microwave", "cooker", "earlier"]')" "check --options typo"
+want "$(diags text check --options typo gohan.ozen)" "$(printf '%s\n%s' 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' 'SCH003 gohan.ozen:20:16-20:47 ["cookRice", "microwave", "cooker", "earlier"]')" "check --options typo"
 same check --kitchen home gohan.ozen
 want "$(diags text check --kitchen home gohan.ozen)" "" "check --kitchen home"

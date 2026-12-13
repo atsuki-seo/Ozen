@@ -17,13 +17,14 @@ ir dinner
   %16 = op assemble %13, %15 : Tomato<form: pieces(dice, 3 mm)>, Carrot<form: pieces(slice, 3 mm)> -> Assembly<contains Tomato<form: pieces(dice, 3 mm)>, contains Carrot<form: pieces(slice, 3 mm)>> 3 pcs with RawEdible [hands, Vessel; 60..180 s]
   %17 = in rice : Rice 300 g
   %18 = op soak %17 time=1800 s : Rice -> Rice<surface has wet, hydration: soaked(1800 s)> 300 g [Container; 1800 s; unattended]
-  %19 = choose cookRice %18 : Rice<surface has wet, hydration: soaked(1800 s)> -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 300 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+  %19 = buy Water : Water 400 ml
+  %20 = choose cookRice %18, %19 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 698.26..699.988 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
   wave 1
-  %20 = plate perPerson %3 dish=tomatoSalad on SmallBowl [hands, Vessel; 18..60 s]
-  %21 = plate perPerson %6 dish=slicedCarrot on SmallBowl [hands, Vessel; 18..60 s]
-  %22 = plate perPerson %11 on Bowl [hands, Vessel; 18..60 s]
-  %23 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
-  %24 = plate perPerson %19 dish=soakedRice on RiceBowl [hands, Vessel; 18..60 s]
+  %21 = plate perPerson %3 dish=tomatoSalad on SmallBowl [hands, Vessel; 18..60 s]
+  %22 = plate perPerson %6 dish=slicedCarrot on SmallBowl [hands, Vessel; 18..60 s]
+  %23 = plate perPerson %11 on Bowl [hands, Vessel; 18..60 s]
+  %24 = plate perPerson %16 on Bowl [hands, Vessel; 18..60 s]
+  %25 = plate perPerson %20 dish=soakedRice on RiceBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue label-kept.ozen:7:15-7:39 args=["cut"]: provisional value
 error SAF001 undercooked label-kept.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
 info ASM004 unlimitedEquipment label-kept.ozen:21:6-21:12: unlimited equipment
@@ -31,9 +32,9 @@ info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical pa
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
-info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
-info ASM007 provisionalValue label-kept.ozen:26:16-26:41 args=["cookRice"]: provisional value
-info SCH003 variantChosen label-kept.ozen:26:16-26:41 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker", "pot, microwave"]: first variant
+info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: provisional value
+info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
 info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
@@ -57,9 +58,9 @@ info SCH009 criticalPath label-kept.ozen:21:6-21:12 args=["3060 s"]: critical pa
 info ASM007 provisionalValue label-kept.ozen:22:16-22:37 args=["mix"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:23:16-23:39 args=["wash"]: provisional value
 info ASM007 provisionalValue label-kept.ozen:25:17-25:65 args=["assemble"]: provisional value
-info ASM006 firstVariant label-kept.ozen:26:16-26:41 args=["cookRice", "cooker", "pot, microwave"]: first variant
-info ASM007 provisionalValue label-kept.ozen:26:16-26:41 args=["cookRice"]: provisional value
-info SCH003 variantChosen label-kept.ozen:26:16-26:41 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info ASM006 firstVariant label-kept.ozen:26:16-26:59 args=["cookRice", "cooker", "pot, microwave"]: first variant
+info ASM007 provisionalValue label-kept.ozen:26:16-26:59 args=["cookRice"]: provisional value
+info SCH003 variantChosen label-kept.ozen:26:16-26:59 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH008 longWait label-kept.ozen:28:36-28:42 args=["tossed", "2850 s"]: long wait
 info SCH008 longWait label-kept.ozen:29:36-29:42 args=["washed", "2820 s"]: long wait
 info ASM007 provisionalValue label-kept.ozen:30:5-30:37 args=["plate"]: provisional value
