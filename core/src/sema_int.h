@@ -596,6 +596,7 @@ const ozni_node *ozni_sema_ordered_output_arg(sema *s, ozni_index afile, ozni_in
 void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed);
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
+void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {

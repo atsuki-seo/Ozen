@@ -8950,6 +8950,9 @@ void ozni_sema_check_definitions(sema *s, bool std) {
     for (ozni_index d = 0; d < ozni_table_count(m->defs); d++) {
       ozni_index an = def_at(s, mi, d)->node;
       ozni_node_kind k = nd(s, m->file, an)->kind;
+      if (k == OZNI_N_Action) {
+        ozni_sema_check_list_params(s, m->file, an);
+      }
       for (ozni_index c = k == OZNI_N_Action ? nd(s, m->file, an)->first : 0; c != 0; c = nd(s, m->file, c)->next) {
         if (nd(s, m->file, c)->kind == OZNI_N_Output && nd(s, m->file, c)->first != 0) {
           ozni_sema_check_output(s, m->file, an, nd(s, m->file, c)->first);

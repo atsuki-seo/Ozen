@@ -1307,6 +1307,17 @@ static ozni_node_kind output_kind(sema *s, ozni_index file, ozni_index anode, co
   return nd(s, df, dn)->kind;
 }
 
+void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode) {
+  if (field_on(s, file, anode, "combine")) {
+    return;
+  }
+  for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Param && ozni_sema_food_list_param(s, file, c)) {
+      effect_form(s, file, anode, nd(s, file, c)->span.start, nd(s, file, field_type_node(s, file, c))->span.end);
+    }
+  }
+}
+
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out) {
   const ozni_node *on = nd(s, file, out);
   if (on->kind == OZNI_N_TupleType) {

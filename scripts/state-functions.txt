@@ -53,6 +53,9 @@ check_contradictions
 ozni_sema_check_axes
 effect_form
 check_effect_value
+one_food_in
+output_kind
+ozni_sema_check_list_params
 ozni_sema_check_output
 action_param
 check_arg_value
