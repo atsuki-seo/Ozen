@@ -1,0 +1,16 @@
+// args: check
+recipe onionDice {
+  ingredients { onion: 1 pcs }
+  let cubes = onion |> peel |> cut(dice, 300 mm)
+  store(cubes)
+}
+recipe carrotSlice {
+  ingredients { carrot: 1 pcs }
+  let slices = carrot |> wash |> cut(slice, 300 cm)
+  store(slices)
+}
+recipe carrotRoll {
+  ingredients { carrot: 1 pcs }
+  let chunks = carrot |> wash |> cut(rollCut, 40 mm)
+  store(chunks)
+}
