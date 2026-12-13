@@ -4,6 +4,7 @@ info TYP006 stateRequired compare-time.ozen:19:16-19:41 args=["steamed", "x", "v
 error SAF001 undercooked compare-time.ozen:23:17-23:53 args=["Rice", "raw"]: undercooked
 error TYP006 stateRequired compare-time.ozen:23:17-23:39 args=["quickRinse", "x", "steeped |> soak(1 min)"]: state required
 info SCH009 criticalPath compare-time.ozen:25:8-25:14 args=["210 s"]: critical path
+error SAF007 soilServed compare-time.ozen:32:15-32:54 args=["Carrot"]: soil served
 error TYP006 stateRequired compare-time.ozen:32:15-32:41 args=["fineMince", "x", "coarse |> cut(mince, 8 mm)"]: state required
-result error errors=4 warnings=0 infos=3
+result error errors=5 warnings=0 infos=3
 exit 1

@@ -1,8 +1,9 @@
 recipe boilingCarrot
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = parboil(carrot, %1, 180 s, until: boiling) : Carrot<doneness: par> 1 pcs
+  %2 = parboil(carrot, %1, 180 s, until: boiling) : Carrot<doneness: par, surface has soil> 1 pcs
 info SCH009 criticalPath state-unchanged.ozen:2:8-2:21 args=["780 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed state-unchanged.ozen:4:19-4:84 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

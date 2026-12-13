@@ -1,3 +1,4 @@
 info SCH009 criticalPath list-ok.ozen:1:8-1:13 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed list-ok.ozen:7:16-7:55 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

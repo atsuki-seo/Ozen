@@ -1,12 +1,13 @@
 ir min
   %1 = in boilingWater : Water 1000 ml
   %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
-  %3 = in carrot : Carrot 100 g
-  %4 = op boil %3, %2 time=300 s : Carrot, Water<temp: boiling> -> Carrot<doneness: done> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %3 = in carrot : Carrot<surface has soil> 100 g
+  %4 = op boil %3, %2 time=300 s : Carrot<surface has soil>, Water<temp: boiling> -> Carrot<doneness: done, surface has soil> 100 g [HeatSource<stovetop>, Pot; 300 s; unattended]
 ir kg
   %1 = in onion : Onion 1000 g
   %2 = op fry %1 time=120 s heat=medium : Onion -> Onion<doneness: done, browning: light> 1000 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 120 s]
 info SCH009 criticalPath unit-recipe-name.ozen:2:8-2:11 args=["900 s"]: critical path
+error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: soil served
 info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: critical path
-result ok errors=0 warnings=0 infos=2
-exit 0
+result error errors=1 warnings=0 infos=2
+exit 1

@@ -1,0 +1,22 @@
+ir washed
+  %1 = in carrot : Carrot<surface has soil> 1 pcs
+  %2 = op wash %1 : Carrot<surface has soil> -> Carrot<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op store %2 : Carrot<surface has wet> [hands, Chilling; 18..60 s]
+ir peeled
+  %1 = in potato : Potato<surface has soil> 1 pcs
+  %2 = op peel %1 : Potato<surface has soil> -> Potato<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op store %2 : Potato<skin: removed> [hands, Chilling; 18..60 s]
+ir simmered
+  %1 = in carrot : Carrot<surface has soil> 1 pcs
+  %2 = op simmer %1 time=600 s heat=low : Carrot<surface has soil> -> Carrot<doneness: done, surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %3 = op store %2 : Carrot<doneness: done, surface has soil> [hands, Chilling; 18..60 s]
+ir fried
+  %1 = in potato : Potato<surface has soil> 1 pcs
+  %2 = op fry %1 time=600 s heat=medium : Potato<surface has soil> -> Potato<doneness: done, browning: light, surface has soil> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 600 s]
+  %3 = op store %2 : Potato<doneness: done, browning: light, surface has soil> [hands, Chilling; 18..60 s]
+info SCH009 criticalPath soil-removed.ozen:2:8-2:14 args=["240 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:7:8-7:14 args=["180 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:12:8-12:16 args=["660 s"]: critical path
+info SCH009 criticalPath soil-removed.ozen:17:8-17:13 args=["660 s"]: critical path
+result ok errors=0 warnings=0 infos=4
+exit 0

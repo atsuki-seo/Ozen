@@ -1,12 +1,13 @@
 recipe sticks
-  carrot : Carrot 1 pcs
-  %1 = cut(carrot, slice, 5 mm) : Carrot<form: pieces(slice, 5 mm)> 1 pcs
-  %2 = cut(%1, julienne, 2 mm) : Carrot<form: pieces(julienne, 2 mm)> 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
+  %1 = cut(carrot, slice, 5 mm) : Carrot<form: pieces(slice, 5 mm), surface has soil> 1 pcs
+  %2 = cut(%1, julienne, 2 mm) : Carrot<form: pieces(julienne, 2 mm), surface has soil> 1 pcs
 recipe peeledSticks
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   %1 = peel(carrot) : Carrot<skin: removed> 1 pcs
   %2 = cut(%1, julienne, 2 mm) : Carrot<form: pieces(julienne, 2 mm), skin: removed> 1 pcs
 info SCH009 criticalPath skin-edible-cut.ozen:2:8-2:14 args=["360 s"]: critical path
+error SAF007 soilServed skin-edible-cut.ozen:5:16-5:45 args=["Carrot"]: soil served
 info SCH009 criticalPath skin-edible-cut.ozen:7:8-7:20 args=["300 s"]: critical path
-result ok errors=0 warnings=0 infos=2
-exit 0
+result error errors=1 warnings=0 infos=2
+exit 1

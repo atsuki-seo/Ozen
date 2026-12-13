@@ -11,7 +11,14 @@ info SAF002 fixedSeverity soil-served.ozen:42:31-42:49 args=["soilServed"]: fixe
 info SCH009 criticalPath soil-served.ozen:44:8-44:14 args=["60 s"]: critical path
 error SAF007 soilServed soil-served.ozen:46:15-46:30 args=["Radish"]: soil served
 info SAF002 fixedSeverity soil-served.ozen:46:31-46:48 args=["soilServed"]: fixed severity
-result error errors=5 warnings=0 infos=8
+info SCH009 criticalPath soil-served.ozen:48:8-48:20 args=["180 s"]: critical path
+error SAF007 soilServed soil-served.ozen:50:16-50:45 args=["Carrot"]: soil served
+info SCH009 criticalPath soil-served.ozen:52:8-52:16 args=["1260 s"]: critical path
+error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil served
+info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
+info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
+error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
+result error errors=8 warnings=0 infos=12
 exit 1
 info SCH009 criticalPath soil-served.ozen:18:8-18:13 args=["60 s"]: critical path
 error SAF007 soilServed soil-served.ozen:20:15-20:30 args=["Radish"]: soil served
@@ -26,5 +33,12 @@ info SAF002 fixedSeverity soil-served.ozen:42:31-42:49 args=["soilServed"]: fixe
 info SCH009 criticalPath soil-served.ozen:44:8-44:14 args=["60 s"]: critical path
 error SAF007 soilServed soil-served.ozen:46:15-46:30 args=["Radish"]: soil served
 info SAF002 fixedSeverity soil-served.ozen:46:31-46:48 args=["soilServed"]: fixed severity
-result error errors=5 warnings=0 infos=8
+info SCH009 criticalPath soil-served.ozen:48:8-48:20 args=["180 s"]: critical path
+error SAF007 soilServed soil-served.ozen:50:16-50:45 args=["Carrot"]: soil served
+info SCH009 criticalPath soil-served.ozen:52:8-52:16 args=["1260 s"]: critical path
+error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil served
+info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
+info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
+error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
+result error errors=8 warnings=0 infos=12
 exit 1

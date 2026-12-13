@@ -1,15 +1,16 @@
 recipe steamed
   onion : Onion 1 pcs
-  carrot : Carrot 1 pcs
-  potato : Potato 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
+  potato : Potato<surface has soil> 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = steam(%1) : Onion<doneness: done, skin: removed> 1 pcs
   %3 = peel(carrot) : Carrot<skin: removed> 1 pcs
   %4 = steam(%3) : Carrot<doneness: done, skin: removed> 1 pcs
-  %5 = steam(potato) : Potato<doneness: done> 1 pcs
-  %6 = combine([%2, %4, %5]) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done>> 430..620 g
-  %7 = simmer(%6, 300 s) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done>> 430..620 g
+  %5 = steam(potato) : Potato<doneness: done, surface has soil> 1 pcs
+  %6 = combine([%2, %4, %5]) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done, surface has soil>> 430..620 g
+  %7 = simmer(%6, 300 s) : Mixture<contains Onion<doneness: done, skin: removed>, contains Carrot<doneness: done, skin: removed>, contains Potato<doneness: done, surface has soil>> 430..620 g
 info SCH009 criticalPath food-param.ozen:5:8-5:15 args=["540 s"]: critical path
 error TYP006 stateRequired food-param.ozen:13:18-13:24 args=["steam", "x", "potato"]: state required
-result error errors=1 warnings=0 infos=1
+error SAF007 soilServed food-param.ozen:14:13-14:40 args=["Potato"]: soil served
+result error errors=2 warnings=0 infos=1
 exit 1

@@ -9,7 +9,8 @@ schedule dinner level=1 cooks=2
   2100..2160 (2118) %10 plate perPerson by cook2
   serve main at 2160
   total 2160
+error SAF007 soilServed objective-order.ozen:23:12-23:18 args=["Carrot"]: soil served
 info ASM004 unlimitedEquipment objective-order.ozen:25:6-25:12: unlimited equipment
 info ASM007 provisionalValue objective-order.ozen:32:5-32:40 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=2
-exit 0
+result error errors=1 warnings=0 infos=2
+exit 1

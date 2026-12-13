@@ -1,5 +1,6 @@
 info SCH009 criticalPath range-reversed-units.ozen:2:8-2:12 args=["3600 s"]: critical path
 error TYP033 reversedRange range-reversed-units.ozen:4:12-4:23 args=["1 kg..300 g"]: reversed range
 error TYP033 reversedRange range-reversed-units.ozen:7:33-7:44 args=["1 h..30 min"]: reversed range
-result error errors=2 warnings=0 infos=1
+error SAF007 soilServed range-reversed-units.ozen:9:20-9:47 args=["Carrot"]: soil served
+result error errors=3 warnings=0 infos=1
 exit 1

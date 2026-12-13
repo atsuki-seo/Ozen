@@ -1,6 +1,6 @@
 ir carrotSoup
-  %1 = in carrot : Carrot 1 pcs
-  %2 = op peel %1 : Carrot -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %1 = in carrot : Carrot<surface has soil> 1 pcs
+  %2 = op peel %1 : Carrot<surface has soil> -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=10 mm : Carrot<skin: removed> -> Carrot<form: pieces(dice, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 300 ml
   %5 = op combine %3, %4 : Carrot<form: pieces(dice, 10 mm), skin: removed>, Water -> Mixture<contains Carrot<form: pieces(dice, 10 mm), skin: removed>, contains Water> 448.695..499.991 g with RawEdible [0 s]

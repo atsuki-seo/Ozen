@@ -1,3 +1,4 @@
 info SCH009 criticalPath param-angle-ok.ozen:7:8-7:15 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed param-angle-ok.ozen:9:15-9:28 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

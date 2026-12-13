@@ -2,5 +2,6 @@ error TYP028 effectForm effect-compare.ozen:1:44-1:56 args=["trimFine", "size <=
 error TYP028 effectForm effect-compare.ozen:2:51-2:62 args=["trimStyle", "size > 2 mm"]: effect form
 error TYP028 effectForm effect-compare.ozen:3:46-3:60 args=["steep", "time >= 30 min"]: effect form
 info SCH009 criticalPath effect-compare.ozen:5:8-5:15 args=["1830 s"]: critical path
-result error errors=3 warnings=0 infos=1
+error SAF007 soilServed effect-compare.ozen:18:15-18:52 args=["Carrot"]: soil served
+result error errors=4 warnings=0 infos=1
 exit 1

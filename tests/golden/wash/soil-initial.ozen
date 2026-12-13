@@ -1,0 +1,20 @@
+// args: debug ir
+// args: check
+ingredient Burdock : Root, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  leaves: soil
+  props {
+    minDoneness: done
+  }
+}
+recipe roots {
+  ingredients {
+    carrot: 1 pcs
+    potato: 1 pcs
+    burdock: Burdock 1 pcs
+    onion: 1 pcs
+  }
+  let soup = simmer([carrot, potato, burdock, onion |> peel], 20 min)
+  store(soup)
+}

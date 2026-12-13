@@ -1,0 +1,21 @@
+// args: debug ir
+recipe washed {
+  ingredients { carrot: 1 pcs }
+  let clean = carrot |> wash
+  store(clean)
+}
+recipe peeled {
+  ingredients { potato: 1 pcs }
+  let clean = potato |> peel
+  store(clean)
+}
+recipe simmered {
+  ingredients { carrot: 1 pcs }
+  let cooked = carrot |> simmer(10 min)
+  store(cooked)
+}
+recipe fried {
+  ingredients { potato: 1 pcs }
+  let cooked = potato |> fry(10 min)
+  store(cooked)
+}

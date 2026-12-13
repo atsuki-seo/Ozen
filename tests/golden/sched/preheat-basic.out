@@ -6,5 +6,6 @@ schedule roastedVegetables level=2 cooks=1
   3000..3000 (3000) %5 combine unattended
   3000..3300 (3300) %6 rest unattended
   total 3300
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed preheat-basic.ozen:17:16-17:58 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

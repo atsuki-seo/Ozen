@@ -1,10 +1,11 @@
 recipe carrotRice
   rice : CookedRice<doneness: done> 200 g
-  carrot : Carrot 100 g
+  carrot : Carrot<surface has soil> 100 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done> 100 g
-  %3 = assemble(rice, %2) : Assembly<contains CookedRice<doneness: done>, contains Carrot<doneness: done>> 300 g
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 100 g
+  %3 = assemble(rice, %2) : Assembly<contains CookedRice<doneness: done>, contains Carrot<doneness: done, surface has soil>> 300 g
 info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["1380 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed assembly-type.ozen:9:3-9:28 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

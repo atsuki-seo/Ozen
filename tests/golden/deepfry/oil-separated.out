@@ -1,6 +1,6 @@
 ir friedPotato
-  %1 = in potato : Potato 300 g
-  %2 = op peel %1 : Potato -> Potato<skin: removed> 300 g [hands, WorkSurface; 60..120 s]
+  %1 = in potato : Potato<surface has soil> 300 g
+  %2 = op peel %1 : Potato<surface has soil> -> Potato<skin: removed> 300 g [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=20 mm : Potato<skin: removed> -> Potato<form: pieces(dice, 20 mm), skin: removed> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in oil : Oil 500 ml
   %5 = op deepFry %3, %4 time=300 s temp=170 degC : Potato<form: pieces(dice, 20 mm), skin: removed>, Oil -> Potato<doneness: done, browning: golden, form: pieces(dice, 20 mm), skin: removed> 300 g [hands, HeatSource<stovetop>, Pot<heated: temp>; 300 s]

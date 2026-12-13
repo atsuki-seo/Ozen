@@ -1,8 +1,8 @@
 recipe potatoSalad
-  potato : Potato 2 pcs
+  potato : Potato<surface has soil> 2 pcs
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(potato, %1, 1200 s) : Potato<doneness: done> 2 pcs
+  %2 = boil(potato, %1, 1200 s) : Potato<doneness: done, surface has soil> 2 pcs
   %3 = peel(%2) : Potato<doneness: done, skin: removed> 2 pcs
 info SCH009 criticalPath boil-then-peel.ozen:2:8-2:19 args=["1920 s"]: critical path
 result ok errors=0 warnings=0 infos=1

@@ -5,7 +5,9 @@ error NAM001 undefined value-arg-name.ozen:5:65-5:74 args=["thickness"]: undefin
 error NAM001 undefined value-arg-name.ozen:6:41-6:45 args=["flat"]: undefined
 info SCH009 criticalPath value-arg-name.ozen:7:8-7:14 args=["180 s"]: critical path
 error NAM001 undefined value-arg-name.ozen:7:38-7:46 args=["nonsense"]: undefined
+error SAF007 soilServed value-arg-name.ozen:9:16-9:41 args=["Carrot"]: soil served
 info SCH009 criticalPath value-arg-name.ozen:11:8-11:13 args=["180 s"]: critical path
 error NAM001 undefined value-arg-name.ozen:11:37-11:41 args=["kind"]: undefined
-result error errors=7 warnings=0 infos=2
+error SAF007 soilServed value-arg-name.ozen:13:16-13:41 args=["Carrot"]: soil served
+result error errors=9 warnings=0 infos=2
 exit 1

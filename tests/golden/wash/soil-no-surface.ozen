@@ -1,0 +1,19 @@
+// args: check
+ingredient Clay : Root {
+  axes: temp
+  initial: { temp: room }
+  leaves: soil
+}
+ingredient Turnip : Root, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  leaves: soil
+}
+recipe nothing {
+  ingredients {
+    clay: Clay 1 pcs
+    turnip: Turnip 1 pcs
+  }
+  store(clay)
+  store(turnip)
+}

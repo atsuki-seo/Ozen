@@ -4,5 +4,6 @@ schedule friedPotato level=2 cooks=1
   780..960 (960) %5 deepFry by cook1 [stove#1, pot#1]
   960..990 (966) %4 discard by cook1
   total 990
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed same-temp.ozen:17:16-17:51 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

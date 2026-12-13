@@ -1,14 +1,15 @@
 ir stewTrial
-  %1 = in a : Carrot 1 pcs
-  %2 = op cut %1 style=dice size=20 mm : Carrot -> Carrot<form: pieces(dice, 20 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %3 = op simmer %2 heat=low until=doneness >= done : Carrot<form: pieces(dice, 20 mm)> -> Carrot<doneness: done, form: pieces(dice, 20 mm)> 1 pcs [HeatSource<stovetop>, Pot; 720..1080 s]
-  %4 = op discard %3 : Carrot<doneness: done, form: pieces(dice, 20 mm)> [hands; 6..30 s]
-  %5 = in b : Carrot 1 pcs
-  %6 = op cut %5 style=dice size=40 mm : Carrot -> Carrot<form: pieces(dice, 40 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %7 = op simmer %6 heat=low until=doneness >= done : Carrot<form: pieces(dice, 40 mm)> -> Carrot<doneness: done, form: pieces(dice, 40 mm)> 1 pcs [HeatSource<stovetop>, Pot; 1440..2160 s]
+  %1 = in a : Carrot<surface has soil> 1 pcs
+  %2 = op cut %1 style=dice size=20 mm : Carrot<surface has soil> -> Carrot<form: pieces(dice, 20 mm), surface has soil> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op simmer %2 heat=low until=doneness >= done : Carrot<form: pieces(dice, 20 mm), surface has soil> -> Carrot<doneness: done, form: pieces(dice, 20 mm), surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 720..1080 s]
+  %4 = op discard %3 : Carrot<doneness: done, form: pieces(dice, 20 mm), surface has soil> [hands; 6..30 s]
+  %5 = in b : Carrot<surface has soil> 1 pcs
+  %6 = op cut %5 style=dice size=40 mm : Carrot<surface has soil> -> Carrot<form: pieces(dice, 40 mm), surface has soil> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = op simmer %6 heat=low until=doneness >= done : Carrot<form: pieces(dice, 40 mm), surface has soil> -> Carrot<doneness: done, form: pieces(dice, 40 mm), surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 1440..2160 s]
 info SCH009 criticalPath heat-model.ozen:2:8-2:17 args=["2340 s"]: critical path
 info ASM010 estimatedDuration heat-model.ozen:7:19-7:84 args=["simmer", "720..1080 s", "heating"]: estimated duration
 info ASM010 estimatedDuration heat-model.ozen:9:19-9:84 args=["simmer", "1440..2160 s", "heating"]: estimated duration
+error SAF007 soilServed heat-model.ozen:9:19-9:84 args=["Carrot"]: soil served
 estimates version=0.1.0 sources=provisional,unsourced
-result ok errors=0 warnings=0 infos=3
-exit 0
+result error errors=1 warnings=0 infos=3
+exit 1

@@ -1,2 +1,3 @@
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed preheat-no-max-temp.ozen:14:17-14:30 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

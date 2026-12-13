@@ -4,5 +4,6 @@ schedule roastedPotato level=2 cooks=1
   3000..4200 (3600) preheat oven#1 to 200 degC unattended [oven#1]
   4200..6000 (6000) %3 roast unattended [oven#1]
   total 6000
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed preheat-hotter.ozen:18:17-18:29 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

@@ -1,4 +1,5 @@
 info SCH009 criticalPath coated-twice.ozen:5:8-5:13 args=["150 s"]: critical path
+error SAF007 soilServed coated-twice.ozen:28:14-28:30 args=["Carrot"]: soil served
 error TYP006 stateRequired coated-twice.ozen:28:14-28:20 args=["salted", "x", "partly"]: state required
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1

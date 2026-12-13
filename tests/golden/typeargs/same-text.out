@@ -1,10 +1,14 @@
 info SCH009 criticalPath same-text.ozen:2:8-2:18 args=["180 s"]: critical path
+error SAF007 soilServed same-text.ozen:4:16-4:40 args=["Carrot"]: soil served
 info SCH009 criticalPath same-text.ozen:6:8-6:19 args=["180 s"]: critical path
-error TYP019 outputMismatch same-text.ozen:6:23-6:60 args=["largeResult", "Carrot<form: pieces(dice, 50 mm)>"]: output mismatch
+error TYP019 outputMismatch same-text.ozen:6:23-6:60 args=["largeResult", "Carrot<form: pieces(dice, 50 mm), surface has soil>"]: output mismatch
+error SAF007 soilServed same-text.ozen:8:16-8:40 args=["Carrot"]: soil served
 info SCH009 criticalPath same-text.ozen:10:8-10:20 args=["180 s"]: critical path
-info TYP019 outputMismatch same-text.ozen:10:24-10:61 args=["partlyResult", "Carrot<form: pieces(dice, 35..45 mm)>"]: output mismatch
+info TYP019 outputMismatch same-text.ozen:10:24-10:61 args=["partlyResult", "Carrot<form: pieces(dice, 35..45 mm), surface has soil>"]: output mismatch
+error SAF007 soilServed same-text.ozen:12:16-12:44 args=["Carrot"]: soil served
 info SCH009 criticalPath same-text.ozen:14:8-14:16 args=["210 s"]: critical path
 error TYP006 stateRequired same-text.ozen:22:18-22:43 args=["medium", "x", "large |> cut(dice, 50 mm)"]: state required
+error SAF007 soilServed same-text.ozen:24:21-24:61 args=["Carrot"]: soil served
 info TYP006 stateRequired same-text.ozen:24:21-24:51 args=["medium", "x", "partly |> cut(dice, 35..45 mm)"]: state required
-result error errors=2 warnings=0 infos=6
+result error errors=6 warnings=0 infos=6
 exit 1

@@ -1,6 +1,6 @@
 ir salad
-  %1 = in carrot : Carrot 100 g
-  %2 = op wash %1 : Carrot -> Carrot<surface has wet> 100 g [hands, Washing; 60..180 s]
+  %1 = in carrot : Carrot<surface has soil> 100 g
+  %2 = op wash %1 : Carrot<surface has soil> -> Carrot<surface has wet> 100 g [hands, Washing; 60..180 s]
   %3 = op dry %2 : Carrot<surface has wet> -> Carrot 100 g [hands; 60 s]
   %4 = op discard %3 : Carrot [hands; 6..30 s]
   %5 = in rice : Rice 100 g

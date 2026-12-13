@@ -1,11 +1,11 @@
 ir coldStart
-  %1 = in potato : Potato 2 pcs
-  %2 = op peel %1 : Potato -> Potato<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
+  %1 = in potato : Potato<surface has soil> 2 pcs
+  %2 = op peel %1 : Potato<surface has soil> -> Potato<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
   %3 = in water : Water 1000 ml
   %4 = op boilFromCold %2, %3 time=1200 s : Potato<skin: removed>, Water -> Potato<doneness: done, skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 1200 s; unattended]
 ir hotStart
-  %1 = in potato : Potato 2 pcs
-  %2 = op peel %1 : Potato -> Potato<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
+  %1 = in potato : Potato<surface has soil> 2 pcs
+  %2 = op peel %1 : Potato<surface has soil> -> Potato<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
   %3 = in water : Water 1000 ml
   %4 = op boilWater %3 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %5 = op boilFromCold %2, %4 time=900 s : Potato<skin: removed>, Water<temp: boiling> -> Potato<doneness: done, skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 900 s; unattended]

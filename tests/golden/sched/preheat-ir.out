@@ -1,5 +1,6 @@
 ir roastPotato
-  %1 = in potato : Potato 1 pcs
-  %2 = op roast %1 : Potato -> Potato<doneness: done> 1 pcs [HeatSource<oven, heated: 200 degC>; 1800 s; unattended]
-result ok errors=0 warnings=0 infos=0
-exit 0
+  %1 = in potato : Potato<surface has soil> 1 pcs
+  %2 = op roast %1 : Potato<surface has soil> -> Potato<doneness: done, surface has soil> 1 pcs [HeatSource<oven, heated: 200 degC>; 1800 s; unattended]
+error SAF007 soilServed preheat-ir.ozen:14:17-14:30 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

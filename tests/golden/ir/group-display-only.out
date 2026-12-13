@@ -3,8 +3,8 @@ ir nimono
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = op discard %3 : Onion<form: pieces(slice, 3 mm), skin: removed> [hands; 6..30 s]
-  %5 = in carrot : Carrot 1 pcs
-  %6 = op peel %5 : Carrot -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %5 = in carrot : Carrot<surface has soil> 1 pcs
+  %6 = op peel %5 : Carrot<surface has soil> -> Carrot<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %7 = op cut %6 style=rollCut size=20 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 20 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
 info SCH009 criticalPath group-display-only.ozen:2:8-2:14 args=["330 s"]: critical path
 result ok errors=0 warnings=0 infos=1

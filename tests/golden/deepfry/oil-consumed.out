@@ -1,4 +1,5 @@
 info SCH009 criticalPath oil-consumed.ozen:1:8-1:19 args=["210 s"]: critical path
+error SAF007 soilServed oil-consumed.ozen:8:16-8:47 args=["Potato"]: soil served
 error LIN001 doubleUse oil-consumed.ozen:8:36-8:39 args=["oil"]: double use
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1

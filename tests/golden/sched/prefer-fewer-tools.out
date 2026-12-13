@@ -7,5 +7,6 @@ schedule teishoku level=2 cooks=2
   480..840 (840) %9 fold by cook1
   600..720 (720) %11 trim by cook2 [board#2]
   total 840
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed prefer-fewer-tools.ozen:32:13-32:47 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1

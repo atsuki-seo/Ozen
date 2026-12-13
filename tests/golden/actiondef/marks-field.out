@@ -1,6 +1,6 @@
 ir salad
-  %1 = in carrot : Carrot 100 g
-  %2 = op wash %1 : Carrot -> Carrot<surface has wet> 100 g [hands, Washing; 60..180 s]
+  %1 = in carrot : Carrot<surface has soil> 100 g
+  %2 = op wash %1 : Carrot<surface has soil> -> Carrot<surface has wet> 100 g [hands, Washing; 60..180 s]
   %3 = op stir %2 : Carrot<surface has wet> -> Carrot<surface has wet> 100 g [hands; 60 s]
   %4 = op settle %3 time=300 s : Carrot<surface has wet> -> Carrot<surface has wet> 100 g [300 s; unattended]
 error TYP015 type marks-field.ozen:15:10-15:11 args=["Bool", "Quantity"]: type

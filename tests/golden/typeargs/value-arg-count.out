@@ -7,6 +7,7 @@ error NAM014 duplicateArgument value-arg-count.ozen:6:57-6:67 args=["pieces", "s
 error NAM012 arity value-arg-count.ozen:7:49-7:53 args=["pieces"]: arity
 info SCH009 criticalPath value-arg-count.ozen:8:8-8:14 args=["180 s"]: critical path
 error NAM014 duplicateArgument value-arg-count.ozen:8:57-8:67 args=["pieces", "size"]: duplicate argument
+error SAF007 soilServed value-arg-count.ozen:12:14-12:40 args=["Carrot"]: soil served
 info SCH009 criticalPath value-arg-count.ozen:14:8-14:15 args=["90 s"]: critical path
-result error errors=8 warnings=0 infos=2
+result error errors=9 warnings=0 infos=2
 exit 1

@@ -45,3 +45,25 @@ recipe warned {
   ingredients { radish: Radish 1 pcs }
   let dirty = radish |> muddy @warn(soilServed)
 }
+recipe carrotSticks {
+  ingredients { carrot: 1 pcs }
+  let sticks = carrot |> cut(rollCut, 20 mm)
+}
+recipe potatoes(servings: Count = 1) {
+  ingredients { potato: 2 pcs }
+  let boiled = potato |> simmer(20 min)
+  serve main {
+    plate perPerson on FlatPlate { boiled }
+  }
+}
+recipe washedSticks {
+  ingredients { carrot: 1 pcs }
+  let sticks = carrot |> wash |> cut(rollCut, 20 mm)
+}
+recipe salad {
+  ingredients {
+    carrot: 1 pcs
+    cabbage: 0.25 pcs
+  }
+  let tossed = mix([carrot |> cut(julienne, 3 mm), cabbage |> wash |> cut(julienne, 3 mm)])
+}

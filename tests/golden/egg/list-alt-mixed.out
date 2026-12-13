@@ -1,4 +1,5 @@
 info SCH009 criticalPath list-alt-mixed.ozen:1:8-1:13 args=["180 s"]: critical path
+error SAF007 soilServed list-alt-mixed.ozen:6:16-6:49 args=["Carrot"]: soil served
 error TYP006 stateRequired list-alt-mixed.ozen:6:29-6:34 args=["cut", "x", "onion"]: state required
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1

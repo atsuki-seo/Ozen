@@ -20,9 +20,9 @@ ir warmed
   %1 = in onion : Onion 1 pcs
   %2 = choose warm %1 : Onion -> Onion<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
 ir warmedThenChilled
-  %1 = in carrot : Carrot 1 pcs
-  %2 = choose warm %1 : Carrot -> Carrot<temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
-  %3 = op chill %2 time=300 s : Carrot<temp: warm> -> Carrot<temp: chilled> 1 pcs [Chilling; 300 s; unattended]
+  %1 = in carrot : Carrot<surface has soil> 1 pcs
+  %2 = choose warm %1 : Carrot<surface has soil> -> Carrot<surface has soil, temp: warm> 1 pcs { microwave [HeatSource<microwave>; 30..60 s] | toaster [HeatSource<toaster>; 120..180 s] | pan [hands, HeatSource<stovetop>, FryingPan; 120..240 s] }
+  %3 = op chill %2 time=300 s : Carrot<surface has soil, temp: warm> -> Carrot<surface has soil, temp: chilled> 1 pcs [Chilling; 300 s; unattended]
 ir unwritten
   %1 = in broth : Broth 100 ml
   %2 = op keepFrozen %1 : Broth -> Broth 100 ml [hands; 60 s]
@@ -32,6 +32,7 @@ error TYP006 stateRequired temp-initial.ozen:42:17-42:20 args=["keepRoom", "x", 
 error TYP006 stateRequired temp-initial.ozen:44:19-44:24 args=["keepCold", "x", "onion"]: state required
 info SCH009 criticalPath temp-initial.ozen:46:8-46:14 args=["60 s"]: critical path
 info SCH009 criticalPath temp-initial.ozen:50:8-50:25 args=["360 s"]: critical path
+error SAF007 soilServed temp-initial.ozen:52:16-52:46 args=["Carrot"]: soil served
 info SCH009 criticalPath temp-initial.ozen:57:8-57:17 args=["60 s"]: critical path
-result error errors=2 warnings=0 infos=5
+result error errors=3 warnings=0 infos=5
 exit 1

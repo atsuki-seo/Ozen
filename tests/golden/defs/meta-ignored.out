@@ -1,8 +1,9 @@
 ir steamedTaro
-  %1 = in taro : Taro 300 g
-  %2 = op steam %1 time=900 s : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Steamer; 900 s; unattended]
+  %1 = in taro : Taro<surface has soil> 300 g
+  %2 = op steam %1 time=900 s : Taro<surface has soil> -> Taro<doneness: done, surface has soil> 300 g [HeatSource<stovetop>, Steamer; 900 s; unattended]
   wave 1
   %3 = plate perPerson %2 on Basket [hands, Vessel; 18..60 s]
 info SCH009 criticalPath meta-ignored.ozen:54:8-54:19 args=["960 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed meta-ignored.ozen:58:33-58:40 args=["Taro"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

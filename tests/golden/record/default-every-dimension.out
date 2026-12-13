@@ -11,5 +11,6 @@ error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["pre
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "time", "1 min"]: default argument
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "volume", "50 ml"]: default argument
 error REC002 defaultArgument default-every-dimension.ozen:12:14-12:29 args=["prepare", "weight", "10 g"]: default argument
-result error errors=12 warnings=0 infos=1
+error SAF007 soilServed default-every-dimension.ozen:12:14-12:29 args=["Carrot"]: soil served
+result error errors=13 warnings=0 infos=1
 exit 1

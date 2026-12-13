@@ -5,5 +5,6 @@ error TYP001 dimension value-arg-dimension.ozen:5:47-5:52 args=["Time", "Length"
 error TYP001 dimension value-arg-dimension.ozen:6:46-6:50 args=["Length", "Time"]: dimension
 info SCH009 criticalPath value-arg-dimension.ozen:7:8-7:15 args=["180 s"]: critical path
 error TYP001 dimension value-arg-dimension.ozen:7:45-7:48 args=["Mass", "Length"]: dimension
-result error errors=6 warnings=0 infos=1
+error SAF007 soilServed value-arg-dimension.ozen:9:16-9:40 args=["Carrot"]: soil served
+result error errors=7 warnings=0 infos=1
 exit 1

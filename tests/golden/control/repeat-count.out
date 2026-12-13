@@ -1,7 +1,7 @@
 recipe vegetables
   onion : Onion 1 pcs
-  carrot : Carrot 3 pcs
-  potato : Potato 1 pcs
+  carrot : Carrot<surface has soil> 3 pcs
+  potato : Potato<surface has soil> 1 pcs
   cabbage : Cabbage 1 pcs
   tomato : Tomato 1 pcs
   %1 = discard(onion)

@@ -1,4 +1,5 @@
 info SCH009 criticalPath ordered-ge.ozen:2:8-2:22 args=["1200 s"]: critical path
 error TYP006 stateRequired ordered-ge.ozen:8:28-8:33 args=["plateHot", "x", "onion"]: state required
-result error errors=1 warnings=0 infos=1
+error SAF007 soilServed ordered-ge.ozen:10:22-10:77 args=["Carrot"]: soil served
+result error errors=2 warnings=0 infos=1
 exit 1

@@ -16,14 +16,14 @@ recipe notEqualBound
   %4 = mix(%3) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
 recipe equalList
   onion : Onion 1 pcs
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = peel(carrot) : Carrot<skin: removed> 1 pcs
   %3 = combine([%1, %2]) : Mixture<contains Onion<skin: removed>, contains Carrot<skin: removed>> 300..450 g with RawEdible
   %4 = rinsePeeled(%3) : Mixture<contains Onion<skin: removed>, contains Carrot<skin: removed>> 300..450 g with RawEdible
 recipe equalBound
   onion : Onion 1 pcs
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   %1 = peel(onion) : Onion<skin: removed> 1 pcs
   %2 = peel(carrot) : Carrot<skin: removed> 1 pcs
   %3 = combine([%1, %2]) : Mixture<contains Onion<skin: removed>, contains Carrot<skin: removed>> 300..450 g with RawEdible
@@ -43,21 +43,21 @@ recipe hasBound
   %3 = combine([%1, %2]) : Mixture<contains Cucumber<surface has wet>, contains Wakame<surface has wet, hydration: soaked(600 s)>> 80..210 g with RawEdible
   %4 = drain(%3) : Mixture<contains Cucumber, contains Wakame<hydration: soaked(600 s)>> 80..210 g with RawEdible
 recipe orderedList
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   sugar : Sugar 10 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done> 1 pcs
-  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g with RawEdible
-  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g with RawEdible
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 1 pcs
+  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
+  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
 recipe orderedBound
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   sugar : Sugar 10 g
   boilingWater : Water 1000 ml
   %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
-  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done> 1 pcs
-  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g with RawEdible
-  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g with RawEdible
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done, surface has soil> 1 pcs
+  %3 = combine([%2, sugar]) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
+  %4 = holdWarm(%3) : Mixture<contains Carrot<doneness: done, surface has soil>, contains Sugar> 160..210 g with RawEdible
 info SCH009 criticalPath bound-equals-list.ozen:12:8-12:20 args=["1320 s"]: critical path
 error TYP006 stateRequired bound-equals-list.ozen:19:8-19:14 args=["mix", "x", "boiled"]: state required
 info SCH009 criticalPath bound-equals-list.ozen:21:8-21:21 args=["1320 s"]: critical path
@@ -67,8 +67,10 @@ info SCH009 criticalPath bound-equals-list.ozen:38:8-38:18 args=["180 s"]: criti
 info SCH009 criticalPath bound-equals-list.ozen:46:8-46:15 args=["660 s"]: critical path
 info SCH009 criticalPath bound-equals-list.ozen:53:8-53:16 args=["660 s"]: critical path
 info SCH009 criticalPath bound-equals-list.ozen:61:8-61:19 args=["1260 s"]: critical path
+error SAF007 soilServed bound-equals-list.ozen:68:3-68:28 args=["Carrot"]: soil served
 error TYP006 stateRequired bound-equals-list.ozen:68:21-68:26 args=["holdWarm", "x", "sugar"]: state required
 info SCH009 criticalPath bound-equals-list.ozen:70:8-70:20 args=["1260 s"]: critical path
+error SAF007 soilServed bound-equals-list.ozen:78:3-78:18 args=["Carrot"]: soil served
 error TYP006 stateRequired bound-equals-list.ozen:78:12-78:17 args=["holdWarm", "x", "mixed"]: state required
-result error errors=4 warnings=0 infos=8
+result error errors=6 warnings=0 infos=8
 exit 1

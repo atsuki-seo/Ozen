@@ -1,3 +1,4 @@
 error KIT002 requiresUnmet preheat-max-temp.ozen:14:17-14:30 args=["HeatSource<oven, heated: 200 degC>"]: requires unmet
-result error errors=1 warnings=0 infos=0
+error SAF007 soilServed preheat-max-temp.ozen:14:17-14:30 args=["Potato"]: soil served
+result error errors=2 warnings=0 infos=0
 exit 1

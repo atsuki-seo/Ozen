@@ -1,5 +1,6 @@
 info SCH009 criticalPath line-unsourced.ozen:2:8-2:19 args=["1080 s"]: critical path
 warning EST001 unevenAddition line-unsourced.ozen:10:16-10:48 args=["Onion", "Carrot"]: uneven addition
+error SAF007 soilServed line-unsourced.ozen:10:16-10:48 args=["Carrot"]: soil served
 estimates version=0.1.0 sources=unsourced
-result ok errors=0 warnings=1 infos=1
-exit 0
+result error errors=1 warnings=1 infos=1
+exit 1

@@ -1,5 +1,5 @@
 recipe carrotSticks
-  carrot : Carrot 1 pcs
+  carrot : Carrot<surface has soil> 1 pcs
   %1 = wash(carrot) : Carrot<surface has wet> 1 pcs
   %2 = cut(%1, style: slice) : Carrot<form: pieces(slice, 3 mm), surface has wet> 1 pcs
 info SCH009 criticalPath unwritten-axis-inherit.ozen:2:8-2:20 args=["360 s"]: critical path

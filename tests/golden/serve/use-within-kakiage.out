@@ -9,5 +9,6 @@ schedule kakiage level=1 cooks=1
   900..1500 (1500) %12 deepFry by cook1
   total 1500
 info NAM006 localOverride use-within-kakiage.ozen:9:1-11:2 args=["deepFry", "std.prelude"]: local override
-result ok errors=0 warnings=0 infos=1
-exit 0
+error SAF007 soilServed use-within-kakiage.ozen:23:15-23:32 args=["Carrot"]: soil served
+result error errors=1 warnings=0 infos=1
+exit 1

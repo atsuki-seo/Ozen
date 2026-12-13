@@ -1,14 +1,18 @@
 info SCH009 criticalPath partly.ozen:4:8-4:15 args=["180 s"]: critical path
-info TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm)>"]: output mismatch
+info TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm), surface has soil>"]: output mismatch
+error SAF007 soilServed partly.ozen:6:16-6:44 args=["Carrot"]: soil served
 info SCH009 criticalPath partly.ozen:8:8-8:16 args=["210 s"]: critical path
 info TYP006 stateRequired partly.ozen:16:15-16:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: state required
+error SAF007 soilServed partly.ozen:18:15-18:57 args=["Carrot"]: soil served
 error TYP006 stateRequired partly.ozen:18:15-18:44 args=["largeDice", "x", "apart |> cut(dice, 10..20 mm)"]: state required
-result error errors=1 warnings=0 infos=4
+result error errors=3 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath partly.ozen:4:8-4:15 args=["180 s"]: critical path
-warning TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm)>"]: output mismatch
+warning TYP019 outputMismatch partly.ozen:4:19-4:56 args=["overlap", "Carrot<form: pieces(dice, 25..35 mm), surface has soil>"]: output mismatch
+error SAF007 soilServed partly.ozen:6:16-6:44 args=["Carrot"]: soil served
 info SCH009 criticalPath partly.ozen:8:8-8:16 args=["210 s"]: critical path
 warning TYP006 stateRequired partly.ozen:16:15-16:45 args=["largeDice", "x", "partly |> cut(dice, 25..35 mm)"]: state required
+error SAF007 soilServed partly.ozen:18:15-18:57 args=["Carrot"]: soil served
 error TYP006 stateRequired partly.ozen:18:15-18:44 args=["largeDice", "x", "apart |> cut(dice, 10..20 mm)"]: state required
-result error errors=1 warnings=2 infos=2
+result error errors=3 warnings=2 infos=2
 exit 1

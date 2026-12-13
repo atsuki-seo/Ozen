@@ -1,5 +1,6 @@
 schedule gohan level=2 cooks=1
   0..600 (600) %2 steam/basket unattended [stove#1, pot#1]
   total 600
-result ok errors=0 warnings=0 infos=0
-exit 0
+error SAF007 soilServed variant-tie-order.ozen:21:16-21:29 args=["Potato"]: soil served
+result error errors=1 warnings=0 infos=0
+exit 1
