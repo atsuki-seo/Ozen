@@ -101,6 +101,13 @@ in `sema.c`, the list marks one function, the matcher, that matches a food again
 a requirement and a result type alike, and no function but the matcher and its parts calls
 those parts; no string literal of either file names a value argument of an axis of `stdlib/`
 (`"size"`, `"time"`), since the core takes those names from the declaration of the axis.
+`scripts/rules_core.py ledger` (`G-CORE-LEDGER`) keeps the ledger of amounts and safety in
+`core/src/ledger.c`: each function of
+[scripts/ledger-functions.txt](../scripts/ledger-functions.txt) is defined in `ledger.c` and
+not in `sema.c`; the list marks the one function that converts an amount to a volume and the
+one that converts it to a mass, and no other function of either file names `density` beside
+`LANG(Volume)`; and no function it marks as a check of `undercooked` or `lightlyCooked` names
+the lang item `Hazard`, which only the function of the default of `minDoneness` reads.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
