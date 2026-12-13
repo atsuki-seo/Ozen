@@ -261,6 +261,7 @@ recipe salad(servings: 2) {
 | LIN006 | `unended` | <arg1> (<arg2>) never ends: serve it, give it to a step, store it or discard it |
 | ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only |
 | SCH013 | `equipmentOverflow` | The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches |
+| TYP040 | `cutLarger` | The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut |
 
 ## Work loop
 

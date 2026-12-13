@@ -948,8 +948,10 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 
 The fields of `props`: `density` (mass per volume), `unitWeight` (mass per piece),
 `minDoneness` (the lowest `doneness` at which it may be served; `raw` only for a food without the
-axis `doneness`), `safeDoneness` (the older name of `minDoneness`, read after it) and `refuse` (the
-share thrown away).
+axis `doneness`), `safeDoneness` (the older name of `minDoneness`, read after it), `refuse` (the
+share thrown away) and `size` (a `Length`: the longest dimension of the whole food; a cut of the
+whole food to a written size above it is `cutLarger`, TYP040, a warning, or an info where the
+written range only reaches above it, and a warning with `--strict`).
 
 The section `estimates` holds the data of the estimates. The language checks its syntax and the
 annotations written inside it, but not its fields: the estimates check them, and

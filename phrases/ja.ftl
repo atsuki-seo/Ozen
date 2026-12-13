@@ -379,6 +379,7 @@ diag-lightly-cooked = { $arg1 }は火が通りきっていません。出して�
 diag-unended = { $arg1 }（{ $arg2 }）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください
 diag-volume-unknown = { $arg1 }の体積が分からないので、{ $arg2 }に収まるかはほかの食材だけで判断しています
 diag-equipment-overflow = { $arg1 }に入りきりません（{ $arg3 } に対して { $arg2 }）。大きいものを使うか、分けて作ってください
+diag-cut-larger = { $arg1 }を { $arg2 } に切る指定が、丸ごとの大きさ（{ $arg3 }）より大きくなっています。切る大きさを確かめてください
 
 ## 文章の部品
 heading-ingredients = 材料

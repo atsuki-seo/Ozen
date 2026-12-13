@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 151 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -904,6 +904,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: SCH
 - Severity: warning
 - Message: The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches
+
+## TYP040 `cutLarger`
+
+- Category: TYP
+- Severity: warning
+- Message: The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut
 
 ## Retired codes
 

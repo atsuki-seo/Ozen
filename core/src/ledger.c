@@ -220,6 +220,37 @@ bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni
   return ozni_rat_cmp(l->q.v.hi, cap->v.lo) <= 0;
 }
 
+void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, const value_args *args, ozni_index cfile,
+                                const ozni_node *call) {
+  ozni_qty whole;
+  if (args == nullptr || !str_is(S(s, st->axis), LANG(form)) || str_is(S(s, st->value), LANG_OF(form, pieces)) ||
+      !ozni_sema_food_prop(s, f, "size", &whole) || !whole.known) {
+    return;
+  }
+  for (uint32_t k = 0; k < args->n; k++) {
+    const value_arg *a = &args->at[k];
+    if (!a->given || a->v.kind != V_QTY || !a->v.q.known || !dims_equal(a->v.q.d, whole.d) ||
+        ozni_rat_cmp(a->v.q.v.hi, whole.v.hi) <= 0) {
+      continue;
+    }
+    ozni_buf cb = {.a = s->c->allocator}, wb = {.a = s->c->allocator};
+    ozni_sema_put_qty(s, &cb, a->v.q);
+    ozni_sema_put_qty(s, &wb, whole);
+    ozni_index from = ozni_table_count(s->c->diags);
+    if (cb.failed || wb.failed) {
+      s->c->oom = true;
+    } else {
+      ozni_str diag_args[3] = {S(s, f->type), {cb.p, (uint32_t)cb.len}, {wb.p, (uint32_t)wb.len}};
+      diag_node(s, OZNI_D_TYP_cutLarger, cfile, call, diag_args, 3);
+    }
+    if (ozni_rat_cmp(a->v.q.v.lo, whole.v.hi) <= 0) {
+      ozni_sema_possible_since(s, from);
+    }
+    ozni_buf_discard(&cb);
+    ozni_buf_discard(&wb);
+  }
+}
+
 static void plate_capacity(sema *s, const ozni_node *item, const food *f, ozni_index vessel) {
   for (ozni_index k = 0; s->knode != 0 && k < ozni_table_count(s->kentries); k++) {
     const kentry *e = ozni_table_get(s->kentries, k);

@@ -828,6 +828,7 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
             say_coarser(s, said, st->value, style, cfile, call);
           }
         }
+        ozni_sema_check_whole_size(s, f, st, args, cfile, call);
         st->value = name;
         st->args = args;
       }

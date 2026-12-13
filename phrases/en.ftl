@@ -368,6 +368,7 @@ diag-lightly-cooked = The { $arg1 } is lightly cooked: it is done enough to serv
 diag-unended = { $arg1 } ({ $arg2 }) never ends: serve it, give it to a step, store it or discard it
 diag-volume-unknown = The volume of { $arg1 } is not known, so whether the food fits in the { $arg2 } is judged from the other foods only
 diag-equipment-overflow = The food does not fit in the { $arg1 } ({ $arg2 } for { $arg3 }); use a larger one or cook it in batches
+diag-cut-larger = The { $arg1 } is cut to { $arg2 }, larger than the whole food ({ $arg3 }); check the size of the cut
 
 ## Text parts
 heading-ingredients = Ingredients

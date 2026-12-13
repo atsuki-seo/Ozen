@@ -619,6 +619,8 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_medium_fields(sema *s, ozni_index file, ozni_index anode);
+void ozni_sema_check_whole_size(sema *s, const food *f, const axis_state *st, const value_args *args, ozni_index cfile,
+                                const ozni_node *call);
 bool ozni_sema_amount_sum(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at,
                           ozni_qty *out);
 void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
