@@ -6,7 +6,7 @@ local action airDry(x: Food) -> x {
   waits: true
 }
 action sunDry(x: Food) -> x {
-  uses hands
+  uses hands, WorkSurface
   takes 2 min
   leaves: lint on Colander
   waits: true

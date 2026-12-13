@@ -6,6 +6,6 @@ recipe pancake
   %1 = combine([sugar, milk]) : Mixture<contains Sugar, contains Milk> 112.7..113.5 g with Allergen<milk>
   %2 = mixBatter(rice, %1) : Batter 100 g with Allergen<milk>
   %3 = combine([%2, salt]) : Mixture<contains Batter, contains Salt> 102 g with Allergen<milk>
-info SCH009 criticalPath convert-several.ozen:14:8-14:15 args=["120 s"]: critical path
+info SCH009 criticalPath convert-several.ozen:13:8-13:15 args=["120 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

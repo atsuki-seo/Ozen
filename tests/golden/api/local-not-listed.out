@@ -1,5 +1,5 @@
 {"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["local-not-listed.ozen"],"estimates":{"on":true,"version":"0.1.0","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":10,"column":8},"end":{"line":10,"column":17}},"args":["120 s"],"related":[],"fixes":[]}],"definitions":{"definitions":[
-{"kind":"action","name":"shown","module":"local-not-listed","file":0,"local":false,"supers":[],"output":{"text":"x","name":"x"},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"uses":[{"text":"hands","name":"hands"}],"annotations":[]},{"takes":{"text":"1 min","annotations":[]},"annotations":[]},{"field":"waits","values":[{"text":"true","annotations":[]}],"annotations":[]}],"annotations":[]},
+{"kind":"action","name":"shown","module":"local-not-listed","file":0,"local":false,"supers":[],"output":{"text":"x","name":"x"},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"uses":[{"text":"hands","name":"hands"},{"text":"WorkSurface","name":"WorkSurface"}],"annotations":[]},{"takes":{"text":"1 min","annotations":[]},"annotations":[]},{"field":"waits","values":[{"text":"true","annotations":[]}],"annotations":[]}],"annotations":[]},
 {"kind":"recipe","name":"gohanPrep","module":"local-not-listed","file":0,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"dimension","name":"Mass","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"dimension","name":"Volume","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
@@ -419,6 +419,7 @@
 {"code":"EST011","name":"reversedData"},
 {"code":"EST012","name":"cutSizeKey"},
 {"code":"TYP037","name":"checkForm"},
-{"code":"TYP038","name":"effectMissing"}
+{"code":"TYP038","name":"effectMissing"},
+{"code":"TYP039","name":"duplicateAction"}
 ]}}
 exit 0

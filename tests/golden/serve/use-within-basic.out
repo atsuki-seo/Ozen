@@ -1,6 +1,6 @@
 schedule potatoTempura level=1 cooks=2
   0..0 (0) %3 combine unattended
-  0..1200 (1200) %6 slice by cook1
+  0..1200 (1200) %6 whisk by cook1
   300..600 (600) %4 whisk by cook2
   1200..1320 (1320) %7 coat by cook1
   1320..1920 (1920) %8 fryBattered by cook1

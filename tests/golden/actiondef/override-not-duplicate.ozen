@@ -1,0 +1,14 @@
+// args: check
+action mix(x: Food<shell != intact>) -> x {
+  joins: true
+  uses hands, MixingBowl
+  takes 1 min
+  leaves: x on MixingBowl
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let bowl = mix([lettuce |> tear, tomato |> cut(dice)])
+}

@@ -9,7 +9,7 @@ schedule dinner level=1 cooks=2
   2100..2160 (2118) %10 plate perPerson by cook2
   serve main at 2160
   total 2160
-info ASM004 unlimitedEquipment objective-order.ozen:28:6-28:12: unlimited equipment
-info ASM007 provisionalValue objective-order.ozen:35:5-35:40 args=["plate"]: provisional value
+info ASM004 unlimitedEquipment objective-order.ozen:25:6-25:12: unlimited equipment
+info ASM007 provisionalValue objective-order.ozen:32:5-32:40 args=["plate"]: provisional value
 result ok errors=0 warnings=0 infos=2
 exit 0

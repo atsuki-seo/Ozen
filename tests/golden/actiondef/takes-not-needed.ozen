@@ -1,6 +1,5 @@
 // args: check
 action gather(xs: [Food]) -> Mixture {
-  structural: true
   combine: true
 }
 action washTwice(x: Food) -> x {

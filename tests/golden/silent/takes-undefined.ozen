@@ -5,7 +5,7 @@ action a(x: Food) -> x {
   waits: true
 }
 action b(x: Food) -> x {
-  uses hands
+  uses hands, WorkSurface
   takes 3 g
   waits: true
 }

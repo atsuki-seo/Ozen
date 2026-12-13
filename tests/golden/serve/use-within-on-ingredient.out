@@ -1,4 +1,4 @@
-info SCH009 criticalPath use-within-on-ingredient.ozen:15:8-15:21 args=["1920 s"]: critical path
-error TYP017 annotationTarget use-within-on-ingredient.ozen:17:16-17:34 args=["useWithin"]: annotation target
+info SCH009 criticalPath use-within-on-ingredient.ozen:11:8-11:21 args=["1920 s"]: critical path
+error TYP017 annotationTarget use-within-on-ingredient.ozen:13:16-13:34 args=["useWithin"]: annotation target
 result error errors=1 warnings=0 infos=1
 exit 1

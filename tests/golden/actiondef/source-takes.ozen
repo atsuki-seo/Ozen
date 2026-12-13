@@ -4,10 +4,9 @@ action knead(x: Food) -> x {
   takes 2..3 min @source(provisional)
   waits: true
 }
-action press(x: Food) -> x {
+action press(x: Food) -> x<form: clumped> {
   uses hands
   takes 1 min
-  waits: true
 }
 recipe gohan @vessel(Bowl) {
   ingredients { rice: 300 g }

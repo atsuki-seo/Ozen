@@ -1,0 +1,24 @@
+// args: check
+action stir(x: Food<shell != intact>) -> x {
+  joins: true
+  uses hands, MixingBowl
+  takes 1 min
+  leaves: x on MixingBowl
+}
+action dab(x: Food) -> x<surface has wet> {
+  uses hands
+  takes 1 min
+}
+action pat(x: Food) -> x<surface has wet> {
+  uses hands
+  takes 1 min
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let leaves = lettuce |> tear |> dab
+  let cubes = tomato |> cut(dice) |> pat
+  let bowl = stir([leaves, cubes])
+}

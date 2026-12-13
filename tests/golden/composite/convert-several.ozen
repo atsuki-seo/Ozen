@@ -8,7 +8,6 @@ action mixBatter(x: Food, y: Food) -> Batter {
   takes 2 min
 }
 action gather(xs: [Food]) -> Mixture {
-  structural: true
   combine: true
 }
 recipe pancake {

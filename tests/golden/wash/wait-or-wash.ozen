@@ -7,12 +7,8 @@ action mark(x: Food) -> x {
 action touch(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface; takes 1 min
 }
-action slow(x: Food) -> x {
-  uses hands, CuttingSurface; takes 2.5 min
-  waits: true
-}
-action slower(x: Food) -> x {
-  uses hands, CuttingSurface; takes 5 min
+action slow(x: Food, time: Time) -> x {
+  uses hands, CuttingSurface; takes time
   waits: true
 }
 kitchen home {
@@ -31,7 +27,7 @@ recipe waits {
   }
   let marked = mark(pork)
   let touched = touch(c1, marked)
-  let finished = slow(c2)
+  let finished = slow(c2, 2.5 min)
 }
 recipe washes {
   ingredients {
@@ -41,7 +37,7 @@ recipe washes {
   }
   let marked = mark(pork)
   let touched = touch(c1, marked)
-  let finished = slower(c2)
+  let finished = slow(c2, 5 min)
 }
 options today {
   cooks: 2

@@ -1,10 +1,6 @@
 // args: debug schedule --kitchen home --options today
-action prepare(x: Food) -> x {
-  uses hands; takes 30 min
-  waits: true
-}
-action brush(x: Food) -> x {
-  uses hands; takes 5 min
+action prepare(x: Food, time: Time) -> x {
+  uses hands; takes time
   waits: true
 }
 action crisp(x: Food) -> x {
@@ -25,9 +21,9 @@ recipe gratinAndNaan {
     potato: 2 pcs
     naan: 1 pcs
   }
-  let prepared = prepare(potato)
+  let prepared = prepare(potato, 30 min)
   let baked = bake(prepared)
-  let brushed = brush(naan)
+  let brushed = prepare(naan, 5 min)
   let crisped = crisp(brushed)
   let rested = rest([baked, crisped], 1 min)
 }

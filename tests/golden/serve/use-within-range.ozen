@@ -1,10 +1,6 @@
 // args: debug schedule --options today
-action whisk(x: Food) -> x {
-  uses hands; takes 5..8 min
-  waits: true
-}
-action slice(x: Food) -> x {
-  uses hands; takes 20 min
+action whisk(x: Food, time: Time) -> x {
+  uses hands; takes time
   waits: true
 }
 action coat(x: Food, batter: Food) -> x {
@@ -19,8 +15,8 @@ recipe potatoTempura {
     water: 200 ml
     potato: 2 pcs
   }
-  let batter = whisk([egg, water]) @useWithin(10 min)
-  let sliced = slice(potato)
+  let batter = whisk([egg, water], 5..8 min) @useWithin(10 min)
+  let sliced = whisk(potato, 20 min)
   let coated = coat(sliced, batter)
   let fried = fryBattered(coated)
 }

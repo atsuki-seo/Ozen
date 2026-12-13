@@ -2,9 +2,6 @@
 action h1(x: Food) -> x<doneness: done> {
   uses hands; takes 2 min
 }
-action h2(x: Food) -> x<doneness: done> {
-  uses hands; takes 5 min
-}
 recipe applePie {
   ingredients {
     pork: 200 g

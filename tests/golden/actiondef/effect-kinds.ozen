@@ -21,7 +21,7 @@ action dress(x: Food, y: Food) -> x {
   takes 1 min
 }
 action serveOut(x: Food) {
-  uses hands
+  uses hands, WorkSurface
   takes 1 min
 }
 action arrange(x: Food) -> x {

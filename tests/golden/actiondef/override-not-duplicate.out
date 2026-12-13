@@ -1,0 +1,4 @@
+info NAM006 localOverride override-not-duplicate.ozen:2:1-7:2 args=["mix", "std.prelude"]: local override
+info SCH009 criticalPath override-not-duplicate.ozen:8:8-8:13 args=["240 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

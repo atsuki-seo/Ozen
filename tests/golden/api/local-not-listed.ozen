@@ -4,7 +4,7 @@ local action secret(x: Food) -> x {
   waits: true
 }
 action shown(x: Food) -> x {
-  uses hands; takes 1 min
+  uses hands, WorkSurface; takes 1 min
   waits: true
 }
 recipe gohanPrep {
