@@ -175,16 +175,18 @@ def pure(r):
                 print("      | " + l)
 
 
-def function_bodies(path):
-    text = re.sub(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\\n])+'|\"(?:\\.|[^\"\\\n])*\"", " ",
-                  rulelib.read(path, "") or "", flags=re.S)
+def function_bodies(path, literals=False):
+    raw = rulelib.read(path, "") or ""
+    token = re.compile(r"/\*.*?\*/|//[^\n]*|'(?:\\.|[^'\\\n])+'|\"(?:\\.|[^\"\\\n])*\"", re.S)
+    text = token.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), raw)
+    kept = token.sub(lambda m: m.group(0) if m.group(0)[0] in "'\"" else re.sub(r"[^\n]", " ", m.group(0)), raw)
     bodies = {}
     for m in re.finditer(r"^(?:static\s+|inline\s+)*[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{", text, re.M):
         depth, end = 1, m.end()
         while end < len(text) and depth:
             depth += {"{": 1, "}": -1}.get(text[end], 0)
             end += 1
-        bodies.setdefault(m.group(1), []).append(text[m.end():end])
+        bodies.setdefault(m.group(1), []).append((kept if literals else text)[m.end():end])
     return bodies
 
 
@@ -235,6 +237,15 @@ def ledger(r):
     in_sema = defined_functions("core/src/sema.c")
     r.none("listed functions not defined in core/src/ledger.c", names, [n for n in names if n not in in_ledger])
     r.none("listed functions defined in core/src/sema.c", names, [n for n in names if n in in_sema])
+    volumes = [row[0] for row in rows if row[1:] == ["volume"]]
+    masses = [row[0] for row in rows if row[1:] == ["mass"]]
+    r.eq("functions marked volume", 1, len(volumes))
+    r.eq("functions marked mass", 1, len(masses))
+    bodies = [(path, fn, body) for path in ("core/src/ledger.c", "core/src/sema.c")
+              for fn, texts in sorted(function_bodies(path, literals=True).items()) for body in texts]
+    convert = ["%s: %s" % (path, fn) for path, fn, body in bodies if fn not in volumes + masses
+               and re.search(r"\bdensity\b", body) and re.search(r"\bLANG\(Volume\)", body)]
+    r.none("functions that convert with density beside LANG(Volume), not marked volume or mass", len(bodies), convert)
 
 
 def std_embed(r):

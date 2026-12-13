@@ -1,6 +1,9 @@
 # NAME [ROLE]: a function of the ledger of amounts (the end of a dish, edibility, unended values and parts, the checks
 # of a plate, the volume of a food); it is defined in core/src/ledger.c and not in core/src/sema.c (G-CORE-LEDGER).
-ozni_sema_to_volume
+# ROLE volume marks the one function that converts an amount to a volume and ROLE mass the one that converts it to a
+# mass; no other function of core/src/ledger.c or core/src/sema.c names density beside LANG(Volume).
+ozni_sema_to_mass mass
+ozni_sema_to_volume volume
 plate_capacity
 liquid_diag
 queue_flow
