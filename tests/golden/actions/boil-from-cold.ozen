@@ -1,0 +1,16 @@
+// args: debug ir
+// args: check
+recipe coldStart {
+  ingredients {
+    potato: 2 pcs
+    water: Water 1 L
+  }
+  let cooked = boilFromCold(peel(potato), water, 20 min)
+}
+recipe hotStart {
+  ingredients {
+    potato: 2 pcs
+    water: Water 1 L
+  }
+  let cooked = potato |> peel |> boilFromCold(water: boilWater(water), time: 15 min)
+}
