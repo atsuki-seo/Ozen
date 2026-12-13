@@ -94,6 +94,13 @@ the layers to its left; a use that a later plan removes is a line of
 and a line that no longer matches fails. A new file of `core/src` or `cli/src` needs its
 line in `scripts/layers.txt`. `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
 tables of the core with the tables of the reference and the bindings that repeat them.
+`scripts/rules_core.py state` (`G-CORE-STATE`) keeps the split of the check between
+`core/src/sema.c` and `core/src/state.c`: each function of
+[scripts/state-functions.txt](../scripts/state-functions.txt) is defined in `state.c` and not
+in `sema.c`, the list marks one function, the matcher, that matches a food against a type for
+a requirement and a result type alike, and no function but the matcher and its parts calls
+those parts; no string literal of either file names a value argument of an axis of `stdlib/`
+(`"size"`, `"time"`), since the core takes those names from the declaration of the axis.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
@@ -104,7 +111,12 @@ where `*` as the context or as the path stands for every one; the exact line is 
 `CONTEXT | *`, then `* | PATH`, then `* | *`. A listed output that does not differ is
 reported as stale. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
 the output only when the second build adds infos of those codes and changes nothing else, the
-counts of the summary included. `scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
+counts of the summary included. When the inputs themselves change between the two commits,
+`--base-inputs DIR` runs the first build on the inputs under `DIR` (a worktree of the first
+commit) and the second on those of the working tree, paired by their path: an input that is
+only in the working tree is run by both builds on that copy, and one that is only under `DIR`
+is reported as `removed` unless a line of `--changed` names it as its context.
+`scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
 instead of the package `estimates` of `REV`.
 
 `scripts/check-estimates-layer.py` (`G-API-ESTIMATES-LAYER`) checks that the estimates change

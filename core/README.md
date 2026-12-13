@@ -19,7 +19,7 @@ base, check, analysis, schedule, output, driver and entry.
 | Layer | Files |
 |---|---|
 | base | memory, strings, numbers, the context, the diagnostics and the tables of names (`lang_items.def`, `builtins.def`, `emit.def`, `diag_codes.def`, `diag_layers.def`) |
-| check | lexing, parsing, resolving, the check of definitions (`defcheck.c`) and of dishes (`sema.c`, `sema_int.h`), the requests to the estimates (`estimate_req.h`) |
+| check | lexing, parsing, resolving, the check of definitions (`defcheck.c`) and of dishes (`sema.c`, `sema_int.h`), the states of a food (`state.c`: its axes, the requirements and effects of an action, value arguments, `until:` and the checks of their definitions), the requests to the estimates (`estimate_req.h`) |
 | analysis | the estimates (`estimate.c`, `estimate_stage.c`, `estimate_check.c`, `estimate_fields.def`, `estimate_items.def`) |
 | schedule | the scheduler (`sched.c`) and the plan of a menu (`plan.c`) |
 | output | the writers of the IR, the record, the plan and the definitions (`ir_out.c`, `record_out.c`, `plan_out.c`, `defs.c`, `render.c`) |
@@ -30,7 +30,8 @@ A file may include and call only what its own layer and the layers to its left d
 output files report no diagnostic and call no function that reports one, the check does not read
 which outputs were asked for, a file of the base, check or schedule layer reports only the codes of its own layer
 (`diag_layers.def`), the analysis reports only its own codes, and no other layer names them.
-`scripts/check-layers.py` checks these rules, and
+`scripts/check-layers.py` checks these rules, `scripts/rules_core.py state` (`G-CORE-STATE`)
+keeps the functions of the states in `state.c`, and
 [`scripts/layer-exceptions.txt`](../scripts/layer-exceptions.txt) lists the uses that are
 allowed until a later plan removes them.
 
