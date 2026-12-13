@@ -1,5 +1,5 @@
-error TYP029 declarationKind kind-part-traits.ozen:10:15-10:18 args=["Pot", "trait", "kind"]: declaration kind
-error TYP029 declarationKind kind-part-traits.ozen:13:15-13:20 args=["Onion", "trait", "ingredient"]: declaration kind
-info SCH009 criticalPath kind-part-traits.ozen:17:8-17:13 args=["120 s"]: critical path
+error TYP029 declarationKind kind-part-traits.ozen:12:15-12:18 args=["Pot", "trait", "kind"]: declaration kind
+error TYP029 declarationKind kind-part-traits.ozen:15:15-15:20 args=["Onion", "trait", "ingredient"]: declaration kind
+info SCH009 criticalPath kind-part-traits.ozen:19:8-19:13 args=["120 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

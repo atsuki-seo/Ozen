@@ -5,11 +5,14 @@ ingredient Scallop : Fish, Hazard {
     minDoneness: par
   }
 }
-ingredient Hamachi : Fish, Hazard, RawEdible {
+ingredient Hamachi : Fish, Hazard {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
+  props {
+    minDoneness: raw
+  }
 }
-ingredient Kampachi : Fish, Hazard, RawEdible {
+ingredient Kampachi : Fish, Hazard {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
   props {

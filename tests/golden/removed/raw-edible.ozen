@@ -1,0 +1,22 @@
+// args: check
+trait Sashimi : Fish, RawEdible
+ingredient Nori : Vegetable, RawEdible {
+  axes: form, surface, temp
+  initial: { temp: room }
+}
+ingredient Aji : Sashimi {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+}
+ingredient Saba : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  parts {
+    fillet {
+      traits: Fatty, RawEdible
+    }
+    head {
+      discard: true
+    }
+  }
+}

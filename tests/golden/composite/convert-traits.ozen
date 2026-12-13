@@ -12,9 +12,12 @@ ingredient Paste {
   axes: form, surface, temp
   initial: { temp: room }
 }
-ingredient SafePaste : RawEdible {
+ingredient SafePaste {
   axes: form, surface, temp
   initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
 }
 action grindPaste(x: Food, y: Food) -> Paste {
   uses hands

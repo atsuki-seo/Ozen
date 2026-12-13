@@ -1,7 +1,10 @@
 // args: check
-ingredient Nori : Vegetable, RawEdible {
+ingredient Nori : Vegetable {
   axes: form, surface, temp
   initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
 }
 ingredient Kelp : Vegetable, Pot, starch, Mass, Heat {
   axes: form, surface, temp

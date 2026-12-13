@@ -4,7 +4,9 @@ ingredient Shallot : Vegetable {
   initial: { temp: room }
   parts {
     bulb {
-      traits: RawEdible
+      props {
+        minDoneness: raw
+      }
     }
     stem {
       traits: Pot

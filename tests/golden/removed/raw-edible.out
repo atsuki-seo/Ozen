@@ -1,0 +1,5 @@
+error SYN018 removedSyntax raw-edible.ozen:2:23-2:32 args=["RawEdible", "minDoneness: raw"]: removed syntax
+error SYN018 removedSyntax raw-edible.ozen:3:30-3:39 args=["RawEdible", "minDoneness: raw"]: removed syntax
+error SYN018 removedSyntax raw-edible.ozen:16:22-16:31 args=["RawEdible", "minDoneness: raw"]: removed syntax
+result error errors=3 warnings=0 infos=0
+exit 1

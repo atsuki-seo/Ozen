@@ -1,5 +1,5 @@
 // args: debug steps
-ingredient Saba : Fish, Hazard, RawEdible, SkinEdible {
+ingredient Saba : Fish, Hazard, SkinEdible {
   axes: doneness, form, surface, temp
   initial: { temp: room }
   parts {
@@ -14,6 +14,9 @@ ingredient Saba : Fish, Hazard, RawEdible, SkinEdible {
       }
     }
     frame
+  }
+  props {
+    minDoneness: raw
   }
 }
 action fillet3(x: Food) -> (x<fillet>, x<head>, x<frame>) { takes 0 s }
