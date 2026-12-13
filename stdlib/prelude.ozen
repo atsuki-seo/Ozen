@@ -665,7 +665,7 @@ ingredient Assembly {
 }
 alias Komagire = Pork<shoulder, form: pieces(style: biteSize) | shoulderLoin, form: pieces(style: biteSize) | loin, form: pieces(style: biteSize) | belly, form: pieces(style: biteSize) | leg, form: pieces(style: biteSize)>
 alias Karubi = Beef<belly | Fatty>
-action wash(x: Food) -> x<surface has wet> {
+action wash(x: Food) -> x<surface has wet, surface lacks soil> {
   uses hands, Washing
   takes 1..3 min @source(provisional)
 }
@@ -673,7 +673,7 @@ action soak(x: Food, time: Time in 0 s<.. = 30 min) -> x<hydration: soaked(time)
   uses Container
   takes time @unattended
 }
-action peel(x: Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>) -> x<skin: removed, shell: open> {
+action peel(x: Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>) -> x<skin: removed, shell: open, surface lacks soil> {
   uses hands, WorkSurface
   takes 1..2 min @source(provisional)
 }

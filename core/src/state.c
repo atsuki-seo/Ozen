@@ -7,6 +7,19 @@
 #include "sema_int.h"
 #include "text.h"
 
+static void initial_soil(sema *s, ozni_index file, ozni_index node, axis_state *st) {
+  ozni_index leaves = field_first(s, file, node, "leaves");
+  for (ozni_index d = leaves != 0 ? nd(s, file, leaves)->first : 0; d != 0; d = nd(s, file, d)->next) {
+    if (nd(s, file, d)->kind == OZNI_N_Name && str_is(S(s, nd(s, file, d)->text), LANG_OF(surface, soil))) {
+      set_item soil = {.item = nd(s, file, d)->text};
+      if (!ozni_table_push(st->set, &soil, nullptr)) {
+        s->c->oom = true;
+      }
+      return;
+    }
+  }
+}
+
 void ozni_sema_food_axes(sema *s, food *f) {
   ozni_index file = f->file, node = f->node;
   ozni_index axes = field_first(s, file, node, "axes");
@@ -41,6 +54,9 @@ void ozni_sema_food_axes(sema *s, food *f) {
                                        : AX_TAGGED;
     if (st->kind == AX_SET) {
       st->set = ozni_table_new(s->c->arena, sizeof(set_item));
+      if (st->set != nullptr && str_is(S(s, an->text), LANG(surface))) {
+        initial_soil(s, file, node, st);
+      }
     } else {
       for (ozni_index val = nd(s, afile, anode)->first; val != 0; val = nd(s, afile, val)->next) {
         if (nd(s, afile, val)->kind == OZNI_N_Value) {

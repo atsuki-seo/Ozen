@@ -373,9 +373,9 @@ action largeDice(x: Food<form: pieces(dice, 30..40 mm)>) -> x {
 
 recipe stew {
   ingredients {
-    a: Carrot 1 pcs
-    b: Carrot 1 pcs
-    c: Carrot 1 pcs
+    a: Cucumber 1 pcs
+    b: Cucumber 1 pcs
+    c: Cucumber 1 pcs
   }
   let fits = a |> cut(dice, 32..38 mm) |> largeDice
   let partly = b |> cut(dice, 25..35 mm) |> largeDice
@@ -682,8 +682,8 @@ recipe greens(servings: 2) {
 <!-- run: ozen debug ir blanch.ozen -->
 ```text
 ir greens
-  %1 = in carrot : Carrot 2 pcs
-  %2 = op peel %1 : Carrot -> Carrot<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
+  %1 = in carrot : Carrot<surface has soil> 2 pcs
+  %2 = op peel %1 : Carrot<surface has soil> -> Carrot<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=rollCut size=3 mm : Carrot<skin: removed> -> Carrot<form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = op blanch %3 time=120 s : Carrot<form: pieces(rollCut, 3 mm), skin: removed> -> Carrot<doneness: par, form: pieces(rollCut, 3 mm), skin: removed> 2 pcs [HeatSource<stovetop>, Pot; 120 s; unattended]
 info SCH009 criticalPath blanch.ozen:10:8-10:14 args=["420 s"]: critical path
@@ -856,8 +856,8 @@ recipe potatoes(servings: 2) {
 <!-- run: ozen debug ir steam.ozen -->
 ```text
 ir potatoes
-  %1 = in potato : Potato 2 pcs
-  %2 = op wash %1 : Potato -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
+  %1 = in potato : Potato<surface has soil> 2 pcs
+  %2 = op wash %1 : Potato<surface has soil> -> Potato<surface has wet> 2 pcs [hands, Washing; 60..180 s]
   %3 = choose steam %2 time=600 s : Potato<surface has wet> -> Potato<doneness: done, surface has wet> 2 pcs { pot [HeatSource<stovetop>, Pot; 600 s] | microwave [HeatSource<microwave>, Container; 300 s; unattended] }
   %4 = op chill %3 time=900 s : Potato<doneness: done, surface has wet> -> Potato<doneness: done, surface has wet, temp: chilled> 2 pcs [Chilling; 900 s; unattended]
 info SCH003 variantChosen steam.ozen:14:5-14:23 args=["steam", "microwave", "pot", "earlier"]: variant chosen
@@ -920,8 +920,8 @@ recipe nimono(servings: 2) {
 <!-- run: ozen debug ir taro.ozen -->
 ```text
 ir nimono
-  %1 = in taro : Taro 6 pcs
-  %2 = op wash %1 : Taro -> Taro<surface has wet> 6 pcs [hands, Washing; 60..180 s]
+  %1 = in taro : Taro<surface has soil> 6 pcs
+  %2 = op wash %1 : Taro<surface has soil> -> Taro<surface has wet> 6 pcs [hands, Washing; 60..180 s]
   %3 = op pare %2 : Taro<surface has wet> -> (Taro<flesh, surface has wet> 4.8..5.4 pcs, Taro<skin, surface has wet> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, surface has wet> -> Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]

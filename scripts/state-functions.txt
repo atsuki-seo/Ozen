@@ -2,6 +2,7 @@
 # core/src/state.c and not in core/src/sema.c (G-CORE-STATE). ROLE matcher marks the one function that matches a food
 # against a type, for a requirement and a result type alike; ROLE part marks a function of that match, which no
 # function of core/src/state.c or core/src/sema.c calls but the matcher and its parts.
+initial_soil
 ozni_sema_food_axes
 ozni_sema_copy_axes
 ozni_sema_initial_value

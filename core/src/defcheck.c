@@ -1283,6 +1283,26 @@ static void min_doneness(checker *k, ozni_index decl) {
   }
 }
 
+static void soil_without_surface(checker *k, ozni_index decl) {
+  ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
+  for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
+       named_axis = own(k, named_axis)->next) {
+    if (own(k, named_axis)->kind == OZNI_N_Name && is(text(k, own(k, named_axis)->text), LANG(surface))) {
+      return;
+    }
+  }
+  ozni_index field = child_named(k, decl, OZNI_N_Field, "leaves");
+  const ozni_node *dn = own(k, decl);
+  for (ozni_index d = field != 0 ? own(k, field)->first : 0; d != 0 && dn->name_end > dn->name_start;
+       d = own(k, d)->next) {
+    if (own(k, d)->kind == OZNI_N_Name && is(text(k, own(k, d)->text), LANG_OF(surface, soil))) {
+      ozni_str args[2] = {word(LANG(surface)), word(LANG_OF(surface, soil))};
+      report_at(k, OZNI_D_TYP_axisValue, dn->name_start, dn->name_end, args, 2);
+      return;
+    }
+  }
+}
+
 static const field_row *kitchen_section(const checker *k, ozni_index at) {
   return own(k, at)->kind == OZNI_N_Section ? row_of("kitchen", text(k, own(k, at)->text), false) : nullptr;
 }
@@ -1421,6 +1441,7 @@ static void declaration(checker *k, ozni_index decl) {
     parts(k, decl);
     if (kind == OZNI_N_Ingredient) {
       min_doneness(k, decl);
+      soil_without_surface(k, decl);
     }
   } else if (kind == OZNI_N_Kind || kind == OZNI_N_Vessel || kind == OZNI_N_Dirt) {
     parents(k, decl, kind == OZNI_N_Kind     ? OZNI_REF_KIND_PARENT

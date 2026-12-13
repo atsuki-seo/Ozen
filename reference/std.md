@@ -409,7 +409,7 @@ Requires:
 ## `peel`
 
 ```
-peel(x: Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>) -> x<skin: removed, shell: open>
+peel(x: Food<Peelable, form: whole, skin: intact | shell: intact, doneness >= done>) -> x<skin: removed, shell: open, surface lacks soil>
 ```
 
 Recipe text: "Peel <x>"
@@ -569,7 +569,7 @@ Parameters:
 ## `wash`
 
 ```
-wash(x: Food) -> x<surface has wet>
+wash(x: Food) -> x<surface has wet, surface lacks soil>
 ```
 
 Recipe text: "Wash <x>"
