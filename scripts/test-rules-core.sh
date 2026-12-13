@@ -310,6 +310,25 @@ expect bundle-stable-empty-input "$r" 1 "bundle-stable: 1 checks, 1 failed" bund
 fake "$r" build/core-gcc-release/ozen 'exit 3'
 expect bundle-stable-exit "$r" 1 "bundle-stable: 1 checks, 1 failed" bundle-stable
 
+# ledger
+ledger_repo() {
+  local r
+  r=$(new_repo)
+  mkdir -p "$r/core/src" "$r/scripts"
+  printf '# NAME [ROLE]: a function of the ledger\nozni_sema_finish_dish\n\nreport_unused\n' > "$r/scripts/ledger-functions.txt"
+  printf 'static void report_unused(sema *s) {\n  if (s->c != %s) {\n  }\n}\n\nvoid ozni_sema_finish_dish(sema *s,\n                           int x) {\n  report_unused(s);\n}\n' "'{'" > "$r/core/src/ledger.c"
+  printf 'void ozni_sema_finish_dish(sema *s,\n                           int x);\n/* static void report_unused(sema *s) { */\nstatic void end_dish(sema *s) {\n  ozni_sema_finish_dish(s, 1);\n}\n' > "$r/core/src/sema.c"
+  printf '%s\n' "$r"
+}
+r=$(ledger_repo)
+expect ledger-clean "$r" 0 "ledger: 2 checks, 0 failed" ledger
+r=$(ledger_repo); printf 'static void report_unused(sema *s) {\n}\n' >> "$r/core/src/sema.c"
+expect ledger-defined-in-sema "$r" 1 "ledger: 2 checks, 1 failed" ledger
+r=$(ledger_repo); printf 'void ozni_sema_finish_dish(sema *s, int x) {\n}\n' > "$r/core/src/ledger.c"
+expect ledger-not-in-ledger "$r" 1 "ledger: 2 checks, 1 failed" ledger
+r=$(new_repo)
+expect ledger-empty-input "$r" 1 "ledger: 2 checks, 2 failed" ledger
+
 cases=$((cases + 1))
 r=$(new_repo)
 if (cd "$r" && python3 -B "$here/rules_core.py" no-such >/dev/null 2>&1); then
