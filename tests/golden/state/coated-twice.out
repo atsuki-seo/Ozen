@@ -1,0 +1,7 @@
+info SCH009 criticalPath coated-twice.ozen:5:8-5:13 args=["120 s"]: critical path
+warning LIN005 unusedValue coated-twice.ozen:21:7-21:12 args=["again", "Carrot<surface has coated(Salt)>"]: unused value
+warning LIN005 unusedValue coated-twice.ozen:23:7-23:11 args=["gone", "Carrot"]: unused value
+warning LIN005 unusedValue coated-twice.ozen:24:7-24:12 args=["first", "Carrot<surface has coated(Salt), surface has coated(Pepper)>"]: unused value
+error TYP006 stateRequired coated-twice.ozen:25:14-25:20 args=["salted", "x", "partly"]: state required
+result error errors=1 warnings=3 infos=1
+exit 1

@@ -1,0 +1,10 @@
+action styled(x: Food<form: pieces(style >= dice)>) -> x { takes 0 s; waits: true }
+alias Finer = Carrot<form: pieces(style < slice)>
+recipe sliced -> Carrot<form: pieces(style <= mince)> {
+  ingredients {
+    carrot: 1 pcs
+    other: Carrot 1 pcs
+  }
+  let cubes = other |> cut(slice, 2 mm) |> styled
+  let thin = carrot |> cut(slice, 2 mm)
+}

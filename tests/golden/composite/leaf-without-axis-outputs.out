@@ -14,8 +14,8 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:79:8-79:12 args=["30 s"]
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:85:8-85:16 args=["300 s"]: critical path
 error TYP019 outputMismatch leaf-without-axis-outputs.ozen:85:20-85:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:93:6-93:11 args=["330 s"]: critical path
-warning LIN005 unusedValue leaf-without-axis-outputs.ozen:95:7-95:9 args=["s1", "Mixture<contains Onion<doneness: done, surface has coated(salt)>, contains Dashi<doneness: done, surface has coated(salt)>>"]: unused value
-warning LIN005 unusedValue leaf-without-axis-outputs.ozen:97:7-97:9 args=["s2", "Mixture<contains Onion<doneness: done, surface has coated(salt)>, contains Sugar<surface has coated(salt)>>"]: unused value
+warning LIN005 unusedValue leaf-without-axis-outputs.ozen:95:7-95:9 args=["s1", "Mixture<contains Onion<doneness: done, surface has coated(Salt)>, contains Dashi<doneness: done, surface has coated(Salt)>>"]: unused value
+warning LIN005 unusedValue leaf-without-axis-outputs.ozen:97:7-97:9 args=["s2", "Mixture<contains Onion<doneness: done, surface has coated(Salt)>, contains Sugar<surface has coated(Salt)>>"]: unused value
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:97:28-97:34 args=["soup", "base", "second"]: state required
 result error errors=8 warnings=2 infos=9
 exit 1

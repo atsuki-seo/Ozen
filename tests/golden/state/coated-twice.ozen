@@ -1,0 +1,26 @@
+action salted(x: Food<surface has coated(Salt)>) -> x { takes 0 s; waits: true }
+action peppered(x: Food<surface has coated(Pepper)>) -> x { takes 0 s; waits: true }
+action rinseSalt(x: Food) -> x<surface lacks coated(Salt)> { uses hands; takes 1 min }
+action rinseAll(x: Food) -> x<surface lacks coated> { uses hands; takes 1 min }
+recipe twice {
+  ingredients {
+    a: Carrot 100 g
+    b: Carrot 100 g
+    c: Carrot 100 g
+    d: Carrot 100 g
+    salt: 2 g
+    salt2: Salt 2 g
+    salt3: Salt 2 g
+    salt4: Salt 2 g
+    pepper: 1 g
+    pepper2: Pepper 1 g
+    pepper3: Pepper 1 g
+    salt5: Salt 2 g
+  }
+  let both = season(a, with: salt) |> season(with: pepper) |> salted |> peppered
+  let again = season(b, with: salt2) |> season(with: salt3)
+  let partly = season(c, with: salt4) |> season(with: pepper2) |> rinseSalt |> peppered
+  let gone = season(d, with: salt5) |> season(with: pepper3) |> rinseAll
+  let first = both |> salted
+  let left = partly |> salted
+}

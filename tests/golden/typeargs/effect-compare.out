@@ -1,0 +1,9 @@
+error TYP028 effectForm effect-compare.ozen:1:44-1:56 args=["trimFine", "size <= 5 mm"]: effect form
+error TYP028 effectForm effect-compare.ozen:2:51-2:62 args=["trimStyle", "size > 2 mm"]: effect form
+error TYP028 effectForm effect-compare.ozen:3:46-3:60 args=["steep", "time >= 30 min"]: effect form
+info SCH009 criticalPath effect-compare.ozen:5:8-5:15 args=["1800 s"]: critical path
+warning LIN005 unusedValue effect-compare.ozen:12:7-12:11 args=["fine", "Onion<form: pieces(size: 5 mm)>"]: unused value
+warning LIN005 unusedValue effect-compare.ozen:13:7-13:13 args=["styled", "Onion<form: pieces(dice, 2 mm)>"]: unused value
+warning LIN005 unusedValue effect-compare.ozen:14:7-14:14 args=["steeped", "Rice<hydration: soaked(1800 s)>"]: unused value
+result error errors=3 warnings=3 infos=1
+exit 1

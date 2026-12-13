@@ -1,0 +1,7 @@
+error TYP013 axisValue compare-enum.ozen:1:36-1:49 args=["CutStyle", "style >= dice"]: axis value
+error TYP013 axisValue compare-enum.ozen:2:35-2:48 args=["CutStyle", "style < slice"]: axis value
+info SCH009 criticalPath compare-enum.ozen:3:8-3:14 args=["180 s"]: critical path
+error TYP013 axisValue compare-enum.ozen:3:38-3:52 args=["CutStyle", "style <= mince"]: axis value
+warning LIN005 unusedValue compare-enum.ozen:8:7-8:12 args=["cubes", "Carrot<form: pieces(slice, 2 mm)>"]: unused value
+result error errors=3 warnings=1 infos=1
+exit 1

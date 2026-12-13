@@ -1,0 +1,13 @@
+error NAM012 arity value-arg-count.ozen:1:50-1:55 args=["pieces"]: arity
+error NAM014 duplicateArgument value-arg-count.ozen:2:47-2:58 args=["pieces", "size"]: duplicate argument
+error NAM014 duplicateArgument value-arg-count.ozen:3:41-3:53 args=["pieces", "style"]: duplicate argument
+error NAM012 arity value-arg-count.ozen:4:54-4:58 args=["coated"]: arity
+error NAM012 arity value-arg-count.ozen:5:56-5:60 args=["pieces"]: arity
+error NAM014 duplicateArgument value-arg-count.ozen:6:57-6:67 args=["pieces", "size"]: duplicate argument
+error NAM012 arity value-arg-count.ozen:7:49-7:53 args=["pieces"]: arity
+info SCH009 criticalPath value-arg-count.ozen:8:8-8:14 args=["180 s"]: critical path
+error NAM014 duplicateArgument value-arg-count.ozen:8:57-8:67 args=["pieces", "size"]: duplicate argument
+info SCH009 criticalPath value-arg-count.ozen:14:8-14:15 args=["60 s"]: critical path
+warning LIN005 unusedValue value-arg-count.ozen:19:7-19:11 args=["many", "Onion<form: pieces(dice, 5 mm)>"]: unused value
+result error errors=8 warnings=1 infos=2
+exit 1

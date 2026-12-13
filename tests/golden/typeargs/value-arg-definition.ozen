@@ -1,0 +1,17 @@
+property thick = 5 mm
+property heavy = 5 kg
+property lists = diagnostics(TYP)
+action fine(x: Food<form: pieces(dice, thick)>) -> x { takes 0 s; waits: true }
+action weighed(x: Food<form: pieces(dice, heavy)>) -> x { takes 0 s; waits: true }
+action listed(x: Food<form: pieces(dice, lists)>) -> x { takes 0 s; waits: true }
+action byFood(x: Food<form: pieces(dice, Onion)>) -> x { takes 0 s; waits: true }
+action coatedSize(x: Food<surface has coated(3 mm)>) -> x { takes 0 s; waits: true }
+action coatedProperty(x: Food<surface has coated(thick)>) -> x { takes 0 s; waits: true }
+recipe diced {
+  ingredients {
+    a: Carrot 1 pcs
+    b: Carrot 1 pcs
+  }
+  let coarse = a |> cut(dice, 50 mm) |> fine
+  let small = b |> cut(dice, 5 mm) |> fine
+}

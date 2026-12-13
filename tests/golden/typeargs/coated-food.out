@@ -1,0 +1,9 @@
+info SCH009 criticalPath coated-food.ozen:5:8-5:16 args=["90 s"]: critical path
+warning LIN005 unusedValue coated-food.ozen:19:7-19:13 args=["byName", "Carrot<surface has coated(Salt)>"]: unused value
+warning LIN005 unusedValue coated-food.ozen:20:7-20:15 args=["byPepper", "Carrot<surface has coated(Pepper)>"]: unused value
+error TYP006 stateRequired coated-food.ozen:20:18-20:41 args=["salted", "x", "season(c, with: pepper)"]: state required
+warning LIN005 unusedValue coated-food.ozen:21:7-21:14 args=["notSalt", "Carrot<surface has coated(Pepper)>"]: unused value
+warning LIN005 unusedValue coated-food.ozen:22:7-22:13 args=["rinsed", "Carrot<surface has coated(Pepper)>"]: unused value
+error TYP006 stateRequired coated-food.ozen:23:14-23:20 args=["unsalted", "x", "bySalt"]: state required
+result error errors=2 warnings=4 infos=1
+exit 1

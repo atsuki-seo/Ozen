@@ -1,0 +1,21 @@
+action tooMany(x: Food<form: pieces(slice, 2 mm, 50 mm)>) -> x { takes 0 s; waits: true }
+action twice(x: Food<form: pieces(size: 2 mm, size: 40 mm)>) -> x { takes 0 s; waits: true }
+action again(x: Food<form: pieces(dice, style: slice)>) -> x { takes 0 s; waits: true }
+action coatedTwice(x: Food<surface has coated(Onion, Salt)>) -> x { takes 0 s; waits: true }
+action trimMany(x: Food) -> x<form: pieces(dice, 5 mm, 9 mm)> { uses hands; takes 1 min }
+action trimTwice(x: Food) -> x<form: pieces(size: 5 mm, size: 9 mm)> { uses hands; takes 1 min }
+alias Sliver = Carrot<form: pieces(slice, 1 mm, 2 mm)>
+recipe sliced -> Carrot<form: pieces(slice, size: 2 mm, size: 3 mm)> {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let thin = carrot |> cut(slice, 2 mm)
+}
+recipe trimmed {
+  ingredients {
+    onion: 1 pcs
+    leek: Onion 1 pcs
+  }
+  let many = onion |> trimMany
+  let twice = leek |> trimTwice
+}

@@ -1,0 +1,16 @@
+action trimFine(x: Food) -> x<form: pieces(size <= 5 mm)> { uses hands; takes 1 min }
+action trimStyle(x: Food) -> x<form: pieces(dice, size > 2 mm)> { uses hands; takes 1 min }
+action steep(x: Rice) -> x<hydration: soaked(time >= 30 min)> { takes 30 min; waits: true }
+action fineOnly(x: Food<form: pieces(size <= 5 mm)>) -> x { takes 0 s; waits: true }
+recipe trimmed {
+  ingredients {
+    onion: 1 pcs
+    leek: Onion 1 pcs
+    rice: 100 g
+    carrot: 1 pcs
+  }
+  let fine = onion |> trimFine
+  let styled = leek |> trimStyle
+  let steeped = rice |> steep
+  let small = carrot |> cut(dice, 4 mm) |> fineOnly
+}
