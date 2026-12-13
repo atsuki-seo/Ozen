@@ -1,0 +1,6 @@
+info SCH009 criticalPath minced-beef.ozen:6:8-6:17 args=["240 s"]: critical path
+warning SAF006 lightlyCooked minced-beef.ozen:8:15-8:54 args=["Beef"]: lightly cooked
+info SCH009 criticalPath minced-beef.ozen:10:8-10:17 args=["60 s"]: critical path
+warning SAF006 lightlyCooked minced-beef.ozen:12:15-12:34 args=["Beef"]: lightly cooked
+result ok errors=0 warnings=2 infos=2
+exit 0

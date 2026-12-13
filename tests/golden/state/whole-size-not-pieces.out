@@ -1,0 +1,10 @@
+info SCH009 criticalPath whole-size-not-pieces.ozen:6:8-6:15 args=["180 s"]: critical path
+warning TYP040 cutLarger whole-size-not-pieces.ozen:8:15-8:44 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+info SCH009 criticalPath whole-size-not-pieces.ozen:10:8-10:20 args=["390 s"]: critical path
+error TYP006 stateRequired whole-size-not-pieces.ozen:12:15-12:37 args=["cut", "x", "onion |> peel |> blend"]: state required
+error TYP007 cutCoarser whole-size-not-pieces.ozen:12:15-12:58 args=["blended", "dice"]: cut coarser
+warning TYP040 cutLarger whole-size-not-pieces.ozen:12:15-12:58 args=["Onion", "300 mm", "70..110 mm"]: cut larger
+info SCH009 criticalPath whole-size-not-pieces.ozen:14:8-14:16 args=["480 s"]: critical path
+error TYP007 cutCoarser whole-size-not-pieces.ozen:16:15-16:70 args=["slice", "dice"]: cut coarser
+result error errors=3 warnings=2 infos=3
+exit 1

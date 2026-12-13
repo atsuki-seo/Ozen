@@ -1,0 +1,25 @@
+// args: debug ir
+// args: check
+action plump(x: Rice, water: Water) -> x<doneness: done> {
+  uses hands
+  takes 1 min
+  absorbs: water
+}
+recipe halfWater {
+  ingredients {
+    rice: 300 g
+    water: Water 900 ml
+  }
+  let rest = water / 2
+  discard(rest)
+  let cooked = plump(rice |> wash, water / 2)
+}
+recipe splitWater {
+  ingredients {
+    rice: 300 g
+    water: Water 900 ml
+  }
+  let (used, spare) = split(water, 450 ml)
+  discard(spare)
+  let cooked = plump(rice |> wash, used)
+}

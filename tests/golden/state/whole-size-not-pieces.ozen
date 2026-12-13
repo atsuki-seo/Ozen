@@ -1,0 +1,17 @@
+// args: check
+action chop(x: Food, length: Length in 0 mm<.., time: Time in 0 s<.. = 1 min) -> x<form: pieces(dice, length)> {
+  uses hands
+  takes time
+}
+recipe chopped {
+  ingredients { onion: 1 pcs }
+  let cubes = onion |> peel |> chop(300 mm)
+}
+recipe blendThenCut {
+  ingredients { onion: 1 pcs }
+  let cubes = onion |> peel |> blend |> cut(dice, 300 mm)
+}
+recipe cutTwice {
+  ingredients { onion: 1 pcs }
+  let cubes = onion |> peel |> cut(slice, 50 mm) |> cut(dice, 300 mm)
+}

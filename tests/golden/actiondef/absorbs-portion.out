@@ -1,0 +1,21 @@
+ir halfWater
+  %1 = in water : Water 900 ml
+  %2 = op discard %1/2 : Water [hands; 6..30 s]
+  %3 = in rice : Rice 300 g
+  %4 = op wash %3 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
+  %5 = op plump %4, %1/2 : Rice<surface has wet>, Water -> Rice<doneness: done, surface has wet> 748.0425..749.9865 g [hands; 60 s]
+ir splitWater
+  %1 = in water : Water 900 ml
+  %2 = op split %1 amount=450 ml : Water -> (Water 450 ml, Water 450 ml) [0 s]
+  %3 = op discard %2.2 : Water [hands; 6..30 s]
+  %4 = in rice : Rice 300 g
+  %5 = op wash %4 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
+  %6 = op plump %5, %2.1 : Rice<surface has wet>, Water -> Rice<doneness: done, surface has wet> 748.0425..749.9865 g [hands; 60 s]
+info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+info SCH009 criticalPath absorbs-portion.ozen:8:8-8:17 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-portion.ozen:17:8-17:18 args=["240 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

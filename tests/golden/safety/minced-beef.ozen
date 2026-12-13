@@ -1,0 +1,13 @@
+// args: check
+action sear(x: Food, time: Time in 0 s<..) -> x<doneness: surface> {
+  uses hands
+  takes time
+}
+recipe rareMince {
+  ingredients { beef: Beef 200 g }
+  let patty = beef |> cut(mince, 2 mm) |> sear(1 min)
+}
+recipe rareBlock {
+  ingredients { beef: Beef 200 g }
+  let block = beef |> sear(1 min)
+}
