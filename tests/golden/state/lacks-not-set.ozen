@@ -12,3 +12,14 @@ recipe salad(servings: 1) {
   ingredients { carrot: 100 g }
   let done = carrot |> rawOnly |> unfry
 }
+action wholeOnly(x: Food<form has whole>) -> x {
+  takes 1 min
+  waits: true
+}
+action rewhole(x: Food) -> x<form has whole> {
+  takes 1 min
+}
+recipe onions(servings: 1) {
+  ingredients { onion: 1 pcs }
+  let kept = onion |> wholeOnly |> wholeOnly |> rewhole
+}
