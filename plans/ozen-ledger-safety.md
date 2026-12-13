@@ -589,7 +589,17 @@ windows of waiting):
 - P1-1: the functions of D21 move without a cycle of `static` helpers between `sema.c` and `ledger.c`; a helper both
   need is declared in `sema_int.h` (external ones named `ozni_sema_*`, as `G-API-EXPORTS` wants). If
   `ozni_sema_finish_dish` holds work that is not the ledger's, only the ledger's part moves. The list of
-  `scripts/ledger-functions.txt` names what moved, and this item records it.
+  `scripts/ledger-functions.txt` names what moved, and this item records it. Recorded: `ozni_sema_finish_dish`,
+  `check_cooked` (`ozni_sema_check_cooked`), `check_cooked_one`, `doneness_of`, `report_unused`, `report_left`
+  (`ozni_sema_report_left`), `is_output`, `plate_capacity`, `liquid_diag`, `liquid_order`, `queue_flow`, the vessel
+  loop of `eval_serve` (`ozni_sema_check_vessels`) and `to_volume` (`ozni_sema_to_volume`) moved; `food_prop` and
+  `put_food_type` stay in `sema.c` as `ozni_sema_*`, and the `P3` exception followed `plate_capacity` to `ledger.c`
+  until P1-3.
+- P1-2: `to_mass` names `density` beside `LANG(Volume)` too (it converts a volume to a mass), so it moved to `ledger.c`
+  as `ozni_sema_to_mass`, marked `mass`, and the rule `volume` lets the functions marked `volume` and `mass` alone name
+  both.
+- P1-6: `G-CORE-LIBC-CALLS` refuses a macro that no file defines, so `core/src/diag.c` compiles
+  `diag_retired.def` into `ozni_diag_retired`, which no code calls until P2-1.
 - P2-2: which goldens' verdicts change when the check reads `minDoneness` with D8's default (expected: none but those
   of the new rules, since no input writes `safeDoneness: raw` and the three that write `safeDoneness` test the field
   itself); the count is written here.
