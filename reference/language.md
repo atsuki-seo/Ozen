@@ -323,7 +323,9 @@ result error errors=1 warnings=0 infos=1
 ```
 
 Seasoning the bowl with the dressing ends both, and `store(dressing)` or `discard(dressing)`
-would end the dressing alone. `allow`, `warn` and `deny` select the code by its name, as for any
+would end the dressing alone. A food divided with `/` ends when its shares add up to the whole:
+after `let half = pork / 2` and a step that uses `half`, the other half of `pork` is `unended`
+at `pork`. `allow`, `warn` and `deny` select the code by its name, as for any
 `LIN` code: `--warn unended` makes it a warning. A value that has ended cannot end again: an
 item of `[a, b]` that was discarded, stored or given to a step before is `doubleUse`.
 
@@ -461,6 +463,8 @@ one of two fields ([Defining actions](#defining-actions)):
   food ends at the step; the result keeps the subject's type and states, and its amount is the
   two amounts summed by mass.
 
+Each field may name several parameters (`absorbs: water, stock`), and each name is checked.
+
 `boil` and `parboil` of `std` take `water: Water<temp: boiling>`, so the water is an
 ingredient of the recipe and is brought to a boil first with `boilWater`. Water that has not
 boiled is `stateRequired` (TYP006), whose fix is `boilWater`, and a call without water is
@@ -541,7 +545,10 @@ The volume of an absorbing food is the two volumes summed, which a capacity comp
 ([Capacities](#capacities)). `simmer` keeps its liquid: the liquid is an item of its list, as
 in `simmer([onion, dashi], 15 min)`, and stays in the result. A food parameter that is neither
 the subject nor named by `separates` or `absorbs`, as the seasoning of `season`, is consumed by
-the step and adds nothing to the result's amount.
+the step and adds nothing to the result's amount. A food the subject absorbs or consumes stays
+in it for safety: the result takes the highest `minDoneness` of those foods and their soil, so
+`stuff(tofu, chicken)` must be cooked as the chicken must, and a food made of an unwashed carrot
+has its soil, whether it absorbed it, consumed it or was converted from it.
 
 ## Serving safely
 
@@ -578,7 +585,9 @@ Every ingredient of `std` writes its `minDoneness`; [stdlib/README.md](../stdlib
 lists the values and the guideline behind each. An ingredient that writes none must be cooked
 to `done` when it is `Hazard`, and may be served `raw` otherwise. A food without the axis
 `doneness` takes `raw` only, so a `Hazard` ingredient without the axis and without
-`minDoneness: raw` is `axisValue` (TYP013) at its name:
+`minDoneness: raw` is `axisValue` (TYP013) at its name, as is one without the axis that
+`contains:` an ingredient that must be cooked. `minDoneness` written twice in one `props` is
+`duplicateArgument` (NAM014):
 
 <!-- file: shellfish.ozen -->
 ```ozen
@@ -650,14 +659,16 @@ error SAF007 soilServed sticks.ozen:8:16-8:51 args=["Carrot"]: soil served
 result error errors=1 warnings=0 infos=1
 ```
 
-An error of `SAF` keeps its severity: `allow`, `warn` and `--options` do not lower
-`undercooked` or `soilServed`, and `@allow` or `@warn` of one is `fixedSeverity` (SAF002).
-`lightlyCooked` is a warning, and `allow` and `warn` select it as any warning.
+A diagnostic of `SAF` keeps its severity: `allow`, `warn` and the options lower neither
+`undercooked` and `soilServed` nor hide the warning `lightlyCooked`, and an `allow` or a `warn`
+that tries is `fixedSeverity` (SAF002), at the annotation or, for a flag or the options, at the
+start of the file.
 
 ## Whole sizes
 
 An ingredient may write `size` in its `props`: the longest dimension of the whole food, such as
-a carrot's length. A `cut` of a whole food to a written size is compared with it in the three
+a carrot's length. A step that gives a written size to a food whose `form` is not `pieces`
+(a whole food, or one already blended) is compared with it in the three
 values of [Value arguments](#value-arguments): a size above the whole size is `cutLarger`
 (TYP040), a warning; one that only reaches above it is the same code as an info, a warning with
 `--strict`. The default size of `cut` and a food without `size` are not compared. The produce
@@ -803,9 +814,10 @@ the sum of the volumes of its leaves, each from its amount (a count through `uni
 its `density`; the volume of a food that absorbed another is the two volumes summed, and
 `volume(x)` of [Built-in functions](#built-in-functions) reads the same sum.
 
-- A tableware entry holds one serving: the check divides the food plated on it by the
-  recipe's servings, and a serving above the `capacity` is `vesselOverflow` (SCH001), a
-  warning.
+- A tableware entry holds one serving: the check divides the food plated `perPerson` on it by
+  the recipe's servings, or in a menu by its `people`, and compares a `shared` plate whole; a
+  serving above the `capacity` is `vesselOverflow` (SCH001), a warning. With `on A or B`, each
+  vessel the plate is given is compared.
 - A pot, a container, a frying pan and a rice cooker hold the whole food of the step that uses
   them, so their verdict follows the servings. A frying pan's `capacity` is a mass, and a rice
   cooker's compares the rice alone, not its water. Among the units that can take a step, the
@@ -1148,8 +1160,8 @@ place of both fixes them.
 | `structural` | `true` for an action that only regroups values and is not a step of its own |
 | `waits` | `true` for an action whose effect is that time passes and nothing else changes, such as `rest` |
 | `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix` |
-| `separates` | the food parameter whose food the step drains off and discards, such as the water a food is boiled in: that food ends at the step and its amount is not part of the output; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
-| `absorbs` | the food parameter whose food the subject takes in, such as the water of cooked rice: that food ends at the step, and the output keeps the subject's type and states with the two amounts summed by mass (`densityMissing`, TYP002, where their dimensions differ and a mass is unknown) and the two volumes summed; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
+| `separates` | the food parameters whose foods the step drains off and discards, such as the water a food is boiled in: that food ends at the step and its amount is not part of the output; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
+| `absorbs` | the food parameters whose foods the subject takes in, such as the water of cooked rice: that food ends at the step, and the output keeps the subject's type and states with the two amounts summed by mass (`densityMissing`, TYP002, where their dimensions differ and a mass is unknown) and the two volumes summed; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
 | `meta` | free data; it must parse, and nothing in it is read |
 
 An action needs a `takes`, in itself or in each variant, unless it has `steps` or
@@ -1577,7 +1589,7 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
 `strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
-([Options and diners](#options-and-diners)), and an error of the category `SAF` stays an error
+([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF` keeps its severity
 (`fixedSeverity`, SAF002).
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
