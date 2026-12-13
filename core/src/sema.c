@@ -3315,6 +3315,9 @@ static void dirt_marks(sema *s, wmark base, ozni_index from_file, ozni_index nam
   if (f != nullptr && !food_raw(s, f) && ozni_sema_decl_has_trait(s, df, dn, named(s, LANG(Hazard)), 0)) {
     return;
   }
+  if (f != nullptr && str_is(S(s, name), LANG_OF(surface, soil)) && !ozni_sema_soiled(s, f)) {
+    return;
+  }
   base.dfile = df;
   base.dnode = dn;
   base.dirt = name;

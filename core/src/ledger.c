@@ -543,7 +543,7 @@ void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node) {
   }
 }
 
-static bool soiled(sema *s, const food *f) {
+bool ozni_sema_soiled(sema *s, const food *f) {
   for (uint32_t k = 0; k < f->naxes; k++) {
     const axis_state *st = &f->axes[k];
     for (ozni_index i = 0; st->kind == AX_SET && str_is(S(s, st->axis), LANG(surface)) && st->set != nullptr &&
@@ -561,9 +561,9 @@ void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
   for (uint32_t k = 0; k < leaves(f); k++) {
     bool said = false;
     for (uint32_t j = 0; j < k && !said; j++) {
-      said = leaf(f, j)->type == leaf(f, k)->type && soiled(s, leaf(f, j));
+      said = leaf(f, j)->type == leaf(f, k)->type && ozni_sema_soiled(s, leaf(f, j));
     }
-    if (!said && soiled(s, leaf(f, k))) {
+    if (!said && ozni_sema_soiled(s, leaf(f, k))) {
       ozni_str arg = S(s, leaf(f, k)->type);
       diag_node(s, OZNI_D_SAF_soilServed, s->file, nd(s, s->file, node), &arg, 1);
     }
