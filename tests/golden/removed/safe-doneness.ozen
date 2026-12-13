@@ -1,0 +1,9 @@
+// args: check
+ingredient Scallop : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    density: 1.0 g/ml
+    safeDoneness: par
+  }
+}

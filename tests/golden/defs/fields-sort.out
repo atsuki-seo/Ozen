@@ -1,6 +1,6 @@
 error TYP015 type fields-sort.ozen:4:10-4:11 args=["String", "Quantity"]: type
 error TYP015 type fields-sort.ozen:10:14-10:21 args=["Quantity", "String"]: type
-error TYP015 type fields-sort.ozen:11:19-11:24 args=["doneness", "Quantity"]: type
+error TYP015 type fields-sort.ozen:11:18-11:23 args=["doneness", "Quantity"]: type
 warning EST004 estimatesFieldType fields-sort.ozen:14:15-14:18 args=["hardness", "Hardness", "Quantity"]: estimates field type
 error TYP015 type fields-sort.ozen:18:16-18:21 args=["Bool", "String"]: type
 error TYP015 type fields-sort.ozen:23:15-23:16 args=["Bool", "Quantity"]: type

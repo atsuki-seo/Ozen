@@ -29,7 +29,7 @@ ingredient Taro : Vegetable, Tuberous {
   props {
     density: 0.9..1.1 g/ml @source(kitchenNotes)
     unitWeight: 40..60 g/pcs
-    safeDoneness: done
+    minDoneness: done
     refuse: 15 %
   }
   estimates {

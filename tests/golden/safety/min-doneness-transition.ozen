@@ -2,7 +2,7 @@ ingredient Scallop : Fish, Hazard {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
   props {
-    safeDoneness: par
+    minDoneness: par
   }
 }
 ingredient Hamachi : Fish, Hazard, RawEdible {
@@ -20,7 +20,6 @@ ingredient Hotate : Fish, Hazard {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
   props {
-    safeDoneness: done
     minDoneness: raw
   }
 }

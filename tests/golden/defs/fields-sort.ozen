@@ -8,7 +8,7 @@ ingredient Taro : Vegetable {
   initial: { temp: room }
   props {
     density: "heavy"
-    safeDoneness: 5 min
+    minDoneness: 5 min
   }
   estimates {
     hardness: 3 g

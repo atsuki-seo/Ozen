@@ -3,7 +3,7 @@ ingredient Taro : Vegetable {
   axes: doneness, form, surface, temp
   initial: { temp: room }
   props {
-    safeDoneness: wellDone
+    minDoneness: wellDone
   }
   estimates {
     hardness: crunchy
