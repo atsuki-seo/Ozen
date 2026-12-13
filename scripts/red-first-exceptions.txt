@@ -120,3 +120,7 @@ abc1948b83bb5eba7ee5bc557108be0bd28f882f the kitchen/check-diamond and limits/in
 536fdd2931ded0795d0602ac379c2b93bae5df32 the names/new-words golden pins that a parameter named level, a recipe named waits and fields named lacks and level keep working, which the new words must keep (S24)
 868fb4f8b0ba48ddf3e1efa9318bf572955844b3 the state/effect-time golden pins that fry for 10 s and for 10 min give the same state, which the plan keeps (S69)
 98a6a4acc82e921bfb9111f8193df2b97776b8f7 the sched/property-defaults and record/property-default-origin goldens pin the schedule, the record and the absence of ASM007 of a kitchen that writes none of the moved properties, which their move must keep (S65, S67)
+51a8b62424c9f1c0701e2de00ccd3ca41bc05ae8 the composite/convert-several golden pins that an output naming another type stays for an action with two foods or with combine: true, which the removal of conversions of one food must keep (S75)
+f98796fd2410d7b1c4d91cc0b1531cfd8bc97e6b the actiondef/effect-kinds golden pins that each kind of effect, the mark waits among them, passes, which D-1 must keep (S80, S81)
+2c54fdde2df816e0a5352a64b6e0f2e382e667a6 the actiondef/not-duplicate-uses and actiondef/override-not-duplicate goldens pin that actions apart by their uses, a variant's uses or their parameters, and an override of a std action, pass, which D-3 must keep (S83, S84)
+3341d61fcfd4fd4e048be233ff912e8cb5fedbcd the composite/reach-place golden pins that an action without a state effect checks its requirement on every leaf, which D-2 must keep (S86)
