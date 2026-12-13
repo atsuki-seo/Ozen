@@ -1,0 +1,3 @@
+warning SCH001 vesselOverflow absorbs-volume.ozen:35:35-35:42 args=["RiceBowl", "860 ml", "800 ml"]: vessel overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

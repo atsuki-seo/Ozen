@@ -1,0 +1,32 @@
+// args: debug ir
+// args: check
+ingredient Crouton {
+  axes: doneness, form, surface, hydration, temp
+  initial: { temp: room }
+}
+action plump(x: Food, water: Food, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: water
+}
+recipe byMass {
+  ingredients {
+    rice: 300 g
+    water: Water 450 ml
+  }
+  let plumped = plump(rice |> wash, water, 20 min)
+}
+recipe byVolume {
+  ingredients {
+    rice: 360 ml
+    water: Water 430 ml
+  }
+  let plumped = plump(rice, water, 20 min)
+}
+recipe noWeight {
+  ingredients {
+    rice: 300 g
+    croutons: Crouton 2 pcs
+  }
+  let plumped = plump(rice, croutons, 20 min)
+}

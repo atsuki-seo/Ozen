@@ -1,0 +1,37 @@
+// args: check
+action plump(x: Rice, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: water
+}
+action plumpSelf(x: Rice, water: Water, time: Time) -> x<doneness: par> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: x
+}
+action plumpTime(x: Rice, water: Water, time: Time) -> x<doneness: surface> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: time
+}
+action plumpDrained(x: Rice, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: water
+}
+action plumpPlain(x: Rice, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action plumpAgain(x: Rice, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: water
+}
+recipe cooked {
+  ingredients {
+    rice: 300 g
+    water: Water 450 ml
+  }
+  let plumped = plump(rice, water, 20 min)
+}

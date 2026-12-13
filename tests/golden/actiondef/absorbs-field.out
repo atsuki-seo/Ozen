@@ -1,0 +1,6 @@
+error TYP028 effectForm absorbs-field.ozen:10:12-10:13 args=["plumpSelf", "x"]: effect form
+error TYP028 effectForm absorbs-field.ozen:15:12-15:16 args=["plumpTime", "time"]: effect form
+error TYP039 duplicateAction absorbs-field.ozen:26:8-26:18 args=["plumpAgain", "plump"] via absorbs-field.ozen:2:8-2:13: duplicate action
+info SCH009 criticalPath absorbs-field.ozen:31:8-31:14 args=["1200 s"]: critical path
+result error errors=3 warnings=0 infos=1
+exit 1

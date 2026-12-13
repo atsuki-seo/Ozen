@@ -1,0 +1,37 @@
+// args: check --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: RiceBowl { count: 2, capacity: 800 ml }
+  }
+}
+action plump(x: Rice, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  absorbs: water
+}
+recipe fits(servings: Count = 1) {
+  ingredients {
+    rice: 360 ml
+    water: Water 430 ml
+  }
+  let plumped = plump(rice, water, 20 min)
+  serve main {
+    plate perPerson on RiceBowl { plumped }
+  }
+}
+recipe overflows(servings: Count = 1) {
+  ingredients {
+    rice: 360 ml
+    water: Water 500 ml
+  }
+  let plumped = plump(rice, water, 20 min)
+  serve main {
+    plate perPerson on RiceBowl { plumped }
+  }
+}

@@ -1,0 +1,25 @@
+ir byMass
+  %1 = in rice : Rice 300 g
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
+  %3 = in water : Water 450 ml
+  %4 = op plump %2, %3 time=1200 s : Rice<surface has wet>, Water -> Rice<doneness: done, surface has wet> 748.0425..749.9865 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+ir byVolume
+  %1 = in rice : Rice 360 ml
+  %2 = in water : Water 430 ml
+  %3 = op plump %1, %2 time=1200 s : Rice, Water -> Rice<doneness: done> 705.3295..743.1871 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+ir noWeight
+  %1 = in rice : Rice 300 g
+  %2 = in croutons : Crouton 2 pcs
+  %3 = op plump %1, %2 time=1200 s : Rice, Crouton -> Rice<doneness: done> [HeatSource<stovetop>, Pot; 1200 s; unattended]
+info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: critical path
+info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: critical path
+info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: critical path
+error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: density missing
+result error errors=1 warnings=0 infos=3
+exit 1
+info SCH009 criticalPath absorbs-amount.ozen:12:8-12:14 args=["1380 s"]: critical path
+info SCH009 criticalPath absorbs-amount.ozen:19:8-19:16 args=["1200 s"]: critical path
+info SCH009 criticalPath absorbs-amount.ozen:26:8-26:16 args=["1200 s"]: critical path
+error TYP002 densityMissing absorbs-amount.ozen:31:29-31:37 args=["Crouton"]: density missing
+result error errors=1 warnings=0 infos=3
+exit 1
