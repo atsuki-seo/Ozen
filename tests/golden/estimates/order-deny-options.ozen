@@ -1,6 +1,6 @@
 // args: check --options careful
 options careful {
-  deny: ["unevenAddition"]
+  deny: [unevenAddition]
 }
 recipe nimono {
   ingredients {

@@ -2,14 +2,14 @@ recipe notEqualList
   egg : Egg 1 pcs
   water : Water 100 ml
   %1 = boil(egg, 600 s) : Egg<doneness: done> 1 pcs
-  %2 = combine([%1, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard
-  %3 = mix(%2) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard
+  %2 = combine([%1, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %3 = mix(%2) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
 recipe notEqualBound
   egg : Egg 1 pcs
   water : Water 100 ml
   %1 = boil(egg, 600 s) : Egg<doneness: done> 1 pcs
-  %2 = combine([%1, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard
-  %3 = mix(%2) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen(egg), Hazard
+  %2 = combine([%1, water]) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
+  %3 = mix(%2) : Mixture<contains Egg<doneness: done>, contains Water> 157.565..163.997 g with Allergen<egg>, Hazard
 recipe equalList
   onion : Onion 1 pcs
   carrot : Carrot 1 pcs

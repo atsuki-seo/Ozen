@@ -7,7 +7,7 @@ recipe onigiri {
   let seasoned = mix([rice, salt])
 }
 options today {
-  deny: ["vagueAmount"]
+  deny: [vagueAmount]
 }
 options plain {
   cooks: 1

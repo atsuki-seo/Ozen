@@ -3,8 +3,8 @@ ir twoEggs
   %2 = op crack %1 : Egg -> Egg<shell: open> 60 g [hands, MixingBowl; 12..30 s]
   %3 = op beat %2 : Egg<shell: open> -> Egg<form: blended, shell: open> 60 g [hands, MixingBowl; 30..60 s]
   %4 = in quail : QuailEgg 20 g
-  %5 = op combine %3, %4 : Egg<form: blended, shell: open>, QuailEgg -> Mixture<contains Egg<form: blended, shell: open>, contains QuailEgg> 80 g with Allergen(egg), Hazard [0 s]
-  %6 = op simmer %5 heat=low until=doneness >= par : Mixture<contains Egg<form: blended, shell: open>, contains QuailEgg> -> Mixture<contains Egg<doneness: par, form: blended, shell: open>, contains QuailEgg<doneness: par>> 80 g with Allergen(egg), Hazard [HeatSource<stovetop>, Pot; 60..240 s]
+  %5 = op combine %3, %4 : Egg<form: blended, shell: open>, QuailEgg -> Mixture<contains Egg<form: blended, shell: open>, contains QuailEgg> 80 g with Allergen<egg>, Hazard [0 s]
+  %6 = op simmer %5 heat=low until=doneness >= par : Mixture<contains Egg<form: blended, shell: open>, contains QuailEgg> -> Mixture<contains Egg<doneness: par, form: blended, shell: open>, contains QuailEgg<doneness: par>> 80 g with Allergen<egg>, Hazard [HeatSource<stovetop>, Pot; 60..240 s]
 info SCH009 criticalPath list-time.ozen:13:8-13:15 args=["330 s"]: critical path
 info ASM010 estimatedDuration list-time.ozen:19:16-19:63 args=["simmer", "60..240 s", "heating"]: estimated duration
 error SAF001 undercooked list-time.ozen:19:16-19:63 args=["QuailEgg", "par"]: undercooked

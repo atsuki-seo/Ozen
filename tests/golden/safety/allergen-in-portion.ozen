@@ -1,5 +1,5 @@
 // args: check --entry lunch --options today
-ingredient Egg : Allergen(egg) {
+ingredient Egg : Allergen<egg> {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: allergen

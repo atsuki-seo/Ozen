@@ -1,5 +1,5 @@
 // args: check
-ingredient C0 : Allergen(egg) {
+ingredient C0 : Allergen<egg> {
   axes: doneness, form, surface, temp
   initial: { temp: room }
 }

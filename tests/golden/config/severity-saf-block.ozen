@@ -8,5 +8,5 @@ recipe dish {
   }
 }
 options lax {
-  allow: ["undercooked", "SAF"]
+  allow: [undercooked, SAF]
 }

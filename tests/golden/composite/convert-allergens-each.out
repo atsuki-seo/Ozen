@@ -3,9 +3,9 @@ recipe pancake
   milk : Milk 100 ml
   sugar : Sugar 20 g
   %1 = crack(egg) : Egg<shell: open> 1 pcs
-  %2 = combine([milk, sugar]) : Mixture<contains Milk, contains Sugar> 122.7..123.5 g with Allergen(milk)
-  %3 = mixBatter(%1, %2) : Batter 1 pcs with Allergen(egg), Allergen(milk), Hazard
-  %4 = fry(%3, 180 s) : Batter<doneness: done> 1 pcs with Allergen(egg), Allergen(milk), Hazard
+  %2 = combine([milk, sugar]) : Mixture<contains Milk, contains Sugar> 122.7..123.5 g with Allergen<milk>
+  %3 = mixBatter(%1, %2) : Batter 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
+  %4 = fry(%3, 180 s) : Batter<doneness: done> 1 pcs with Allergen<egg>, Allergen<milk>, Hazard
 info SCH009 criticalPath convert-allergens-each.ozen:10:8-10:15 args=["330 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

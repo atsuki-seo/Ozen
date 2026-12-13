@@ -15,6 +15,6 @@ recipe bibimbap {
   let soup = mix([salt, oil, water, dashi])
 }
 options today {
-  allow: ["leftoverPart"]
-  deny: ["unusedValue"]
+  allow: [leftoverPart]
+  deny: [unusedValue]
 }

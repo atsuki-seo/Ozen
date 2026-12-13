@@ -7,5 +7,5 @@ recipe onigiri {
   let washed = wash(portion)
 }
 options today {
-  deny: ["leftoverPart", "leftoverPart"]
+  deny: [leftoverPart, leftoverPart]
 }

@@ -1,5 +1,5 @@
 // args: check --options wheatFree
-ingredient UdonA : Noodle, Allergen(wheat) {
+ingredient UdonA : Noodle, Allergen<wheat> {
   axes: doneness, form, surface, temp
   initial: { form: clumped, temp: room }
   leaves: allergen

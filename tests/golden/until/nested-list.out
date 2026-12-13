@@ -3,11 +3,11 @@ ir custard
   %2 = op crack %1 : Egg -> Egg<shell: open> 60 g [hands, MixingBowl; 12..30 s]
   %3 = op beat %2 : Egg<shell: open> -> Egg<form: blended, shell: open> 60 g [hands, MixingBowl; 30..60 s]
   %4 = in milk : Milk 100 g
-  %5 = op combine %3, %4 : Egg<form: blended, shell: open>, Milk -> Mixture<contains Egg<form: blended, shell: open>, contains Milk> 160 g with Allergen(egg), Allergen(milk), Hazard [0 s]
-  %6 = op mix %5 : Mixture<contains Egg<form: blended, shell: open>, contains Milk> -> Mixture<contains Egg<form: blended, shell: open>, contains Milk> 160 g with Allergen(egg), Allergen(milk), Hazard [hands, MixingBowl; 30..120 s]
+  %5 = op combine %3, %4 : Egg<form: blended, shell: open>, Milk -> Mixture<contains Egg<form: blended, shell: open>, contains Milk> 160 g with Allergen<egg>, Allergen<milk>, Hazard [0 s]
+  %6 = op mix %5 : Mixture<contains Egg<form: blended, shell: open>, contains Milk> -> Mixture<contains Egg<form: blended, shell: open>, contains Milk> 160 g with Allergen<egg>, Allergen<milk>, Hazard [hands, MixingBowl; 30..120 s]
   %7 = in water : Water 200 g
-  %8 = op combine %6, %7 : Mixture<contains Egg<form: blended, shell: open>, contains Milk>, Water -> Mixture<contains Egg<form: blended, shell: open>, contains Milk, contains Water> 360 g with Allergen(egg), Allergen(milk), Hazard [0 s]
-  %9 = op simmer %8 heat=low until=doneness >= par : Mixture<contains Egg<form: blended, shell: open>, contains Milk, contains Water> -> Mixture<contains Egg<doneness: par, form: blended, shell: open>, contains Milk<doneness: par>, contains Water> 360 g with Allergen(egg), Allergen(milk), Hazard [HeatSource<stovetop>, Pot; 60..120 s]
+  %8 = op combine %6, %7 : Mixture<contains Egg<form: blended, shell: open>, contains Milk>, Water -> Mixture<contains Egg<form: blended, shell: open>, contains Milk, contains Water> 360 g with Allergen<egg>, Allergen<milk>, Hazard [0 s]
+  %9 = op simmer %8 heat=low until=doneness >= par : Mixture<contains Egg<form: blended, shell: open>, contains Milk, contains Water> -> Mixture<contains Egg<doneness: par, form: blended, shell: open>, contains Milk<doneness: par>, contains Water> 360 g with Allergen<egg>, Allergen<milk>, Hazard [HeatSource<stovetop>, Pot; 60..120 s]
 info SCH009 criticalPath nested-list.ozen:2:8-2:15 args=["330 s"]: critical path
 info ASM010 estimatedDuration nested-list.ozen:10:16-10:64 args=["simmer", "60..120 s", "heating"]: estimated duration
 warning SAF005 lightlyCookedEgg nested-list.ozen:10:16-10:64 args=["Egg"]: lightly cooked egg

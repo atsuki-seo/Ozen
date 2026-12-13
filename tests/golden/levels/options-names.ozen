@@ -13,5 +13,5 @@ recipe bibimbap {
 options today {
   allow: [leftoverPart]
   warn: [vagueAmount]
-  deny: [deprecated, "unusedValue"]
+  deny: [deprecated, unusedValue]
 }

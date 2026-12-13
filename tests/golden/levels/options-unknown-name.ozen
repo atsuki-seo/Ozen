@@ -6,7 +6,7 @@ recipe salad {
 }
 options today {
   allow: [vagueAmout]
-  warn: [vagueAmount, "unusedValu"]
+  warn: [vagueAmount, unusedValu]
 }
 options other {
   deny: [nosuchName]
