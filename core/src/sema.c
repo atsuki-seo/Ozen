@@ -1907,10 +1907,18 @@ bool ozni_sema_food_param(sema *s, ozni_index afile, ozni_index param) {
   return type != 0 && nd(s, afile, type)->kind == OZNI_N_TypeRef && food_ref(s, afile, nd(s, afile, type)->text);
 }
 
-bool ozni_sema_food_list_param(sema *s, ozni_index afile, ozni_index param) {
+static bool food_inside(sema *s, ozni_index afile, ozni_index param, ozni_node_kind kind) {
   ozni_index type = field_type_node(s, afile, param);
-  ozni_index item = type != 0 && nd(s, afile, type)->kind == OZNI_N_ListType ? nd(s, afile, type)->first : 0;
+  ozni_index item = type != 0 && nd(s, afile, type)->kind == kind ? nd(s, afile, type)->first : 0;
   return item != 0 && nd(s, afile, item)->kind == OZNI_N_TypeRef && food_ref(s, afile, nd(s, afile, item)->text);
+}
+
+bool ozni_sema_food_list_param(sema *s, ozni_index afile, ozni_index param) {
+  return food_inside(s, afile, param, OZNI_N_ListType);
+}
+
+bool ozni_sema_food_optional_param(sema *s, ozni_index afile, ozni_index param) {
+  return food_inside(s, afile, param, OZNI_N_OptionalType);
 }
 
 ozni_index ozni_sema_output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output) {
@@ -8952,6 +8960,7 @@ void ozni_sema_check_definitions(sema *s, bool std) {
       ozni_node_kind k = nd(s, m->file, an)->kind;
       if (k == OZNI_N_Action) {
         ozni_sema_check_list_params(s, m->file, an);
+        ozni_sema_check_effect_shown(s, m->file, an);
       }
       for (ozni_index c = k == OZNI_N_Action ? nd(s, m->file, an)->first : 0; c != 0; c = nd(s, m->file, c)->next) {
         if (nd(s, m->file, c)->kind == OZNI_N_Output && nd(s, m->file, c)->first != 0) {

@@ -287,6 +287,7 @@ export const ARG_KINDS = {
   reversedData: [],
   cutSizeKey: [],
   checkForm: [],
+  effectMissing: ['action'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

@@ -253,6 +253,7 @@ recipe salad(servings: 2) {
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
 | EST012 | `cutSizeKey` | The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2> |
 | TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error |
+| TYP038 | `effectMissing` | <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true |
 
 ## Work loop
 

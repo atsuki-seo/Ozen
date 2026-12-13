@@ -53,9 +53,14 @@ check_contradictions
 ozni_sema_check_axes
 effect_form
 check_effect_value
+food_inputs
 one_food_in
 output_kind
 ozni_sema_check_list_params
+uses_vessel
+output_changes
+shows_effect
+ozni_sema_check_effect_shown
 ozni_sema_check_output
 action_param
 check_arg_value

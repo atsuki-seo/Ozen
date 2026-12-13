@@ -1284,18 +1284,23 @@ static bool action_param(const sema *s, ozni_index file, ozni_index anode, ozni_
   return false;
 }
 
-static bool one_food_in(sema *s, ozni_index file, ozni_index anode) {
-  if (field_on(s, file, anode, "combine") || field_on(s, file, anode, "structural")) {
-    return false;
-  }
-  uint32_t foods = 0, lists = 0;
+static uint32_t food_inputs(sema *s, ozni_index file, ozni_index anode, uint32_t *lists) {
+  uint32_t foods = 0;
+  *lists = 0;
   for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {
     if (nd(s, file, c)->kind == OZNI_N_Param) {
-      foods += ozni_sema_food_param(s, file, c);
-      lists += ozni_sema_food_list_param(s, file, c);
+      bool listed = ozni_sema_food_list_param(s, file, c);
+      *lists += listed;
+      foods += listed || ozni_sema_food_param(s, file, c) || ozni_sema_food_optional_param(s, file, c);
     }
   }
-  return foods == 1 && lists == 0;
+  return foods;
+}
+
+static bool one_food_in(sema *s, ozni_index file, ozni_index anode) {
+  uint32_t lists;
+  return !field_on(s, file, anode, "combine") && !field_on(s, file, anode, "structural") &&
+         food_inputs(s, file, anode, &lists) == 1 && lists == 0;
 }
 
 static ozni_node_kind output_kind(sema *s, ozni_index file, ozni_index anode, const ozni_node *on) {
@@ -1305,6 +1310,60 @@ static ozni_node_kind output_kind(sema *s, ozni_index file, ozni_index anode, co
     return OZNI_N_File;
   }
   return nd(s, df, dn)->kind;
+}
+
+static bool uses_vessel(sema *s, ozni_index file, ozni_index holder) {
+  for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    for (ozni_index r = cn->kind == OZNI_N_Uses ? cn->first : 0; r != 0; r = nd(s, file, r)->next) {
+      if (nd(s, file, r)->kind == OZNI_N_TypeRef && str_is(S(s, nd(s, file, r)->text), LANG(Vessel))) {
+        return true;
+      }
+    }
+    if (cn->kind == OZNI_N_Variant && uses_vessel(s, file, c)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool output_changes(sema *s, ozni_index file, ozni_index anode, ozni_index out) {
+  const ozni_node *on = nd(s, file, out);
+  if (on->kind != OZNI_N_TypeRef || !action_param(s, file, anode, on->text)) {
+    return true;
+  }
+  for (ozni_index c = on->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    if (cn->kind == OZNI_N_TypeArgs && cn->first != 0 && nd(s, file, cn->first)->first != 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool shows_effect(sema *s, ozni_index file, ozni_index anode) {
+  if (field_on(s, file, anode, "waits") || field_on(s, file, anode, "joins") || field_on(s, file, anode, "combine")) {
+    return true;
+  }
+  ozni_index out = 0;
+  for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    if (cn->kind == OZNI_N_Steps) {
+      return true;
+    }
+    out = cn->kind == OZNI_N_Output ? cn->first : out;
+  }
+  uint32_t lists;
+  return out == 0 || food_inputs(s, file, anode, &lists) >= 2 || uses_vessel(s, file, anode) ||
+         output_changes(s, file, anode, out);
+}
+
+void ozni_sema_check_effect_shown(sema *s, ozni_index file, ozni_index anode) {
+  const ozni_node *an = nd(s, file, anode);
+  if (an->kind == OZNI_N_Action && !shows_effect(s, file, anode)) {
+    ozni_str arg = S(s, an->text);
+    ozni_sema_diag(s, OZNI_D_TYP_effectMissing, file, an->name_start, an->name_end, &arg, 1);
+  }
 }
 
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode) {

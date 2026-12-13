@@ -1,7 +1,5 @@
 # OWNER<TAB>NAME<TAB>WHY: a field of core/src/fields.def or estimate_fields.def that no code of the core reads,
 # with the plan that will read it or the reason it is kept (G-CORE-UNREAD-FIELDS).
-action	waits	plan 2 (states and effects) reads it as the wait effect of an action when an action without an effect becomes an error
-action	joins	plan 2 (states and effects) reads it as the in-and-out effect of an action when an action without an effect becomes an error
 ingredient.props	refuse	plan 3 (the ledger of amounts) reads the refuse of an ingredient
 part.props	refuse	plan 3 (the ledger of amounts) reads the refuse of a part
 source	title	kept for people: part of the record of a source

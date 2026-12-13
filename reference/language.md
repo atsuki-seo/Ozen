@@ -593,7 +593,7 @@ on the `takes` line names where the duration comes from.
 
 <!-- file: knead.ozen -->
 ```ozen
-action knead(x: Food, minutes: Time) -> x {
+action knead(x: Food, minutes: Time) -> x<form: clumped> {
   uses hands, WorkSurface
 }
 ```
@@ -933,7 +933,7 @@ dimensions `dimension` (TYP001).
 ```ozen
 action stand(x: Food, wait: Time) -> x {
   uses hands
-  takes max(wait, 2 min)
+  takes max(wait, 2 min); waits: true
 }
 
 recipe gohan {

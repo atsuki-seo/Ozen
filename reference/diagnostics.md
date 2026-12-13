@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 147 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 148 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -886,6 +886,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error
+
+## TYP038 `effectMissing`
+
+- Category: TYP
+- Severity: error
+- Message: <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 
 ## Retired codes
 

@@ -571,6 +571,7 @@ bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index p
 ozni_index ozni_sema_output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output);
 bool ozni_sema_food_param(sema *s, ozni_index afile, ozni_index param);
 bool ozni_sema_food_list_param(sema *s, ozni_index afile, ozni_index param);
+bool ozni_sema_food_optional_param(sema *s, ozni_index afile, ozni_index param);
 value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
                         uint32_t np);
 void ozni_sema_food_axes(sema *s, food *f);
@@ -597,6 +598,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed);
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode);
+void ozni_sema_check_effect_shown(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
 
 static inline const ozni_node *nd(const sema *s, ozni_index file, ozni_index i) {
