@@ -6,6 +6,7 @@
 # the default of minDoneness.
 ozni_sema_to_mass mass
 ozni_sema_to_volume volume
+ozni_sema_absorb
 plate_capacity
 liquid_diag
 queue_flow

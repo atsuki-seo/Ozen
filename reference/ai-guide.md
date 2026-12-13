@@ -229,7 +229,7 @@ recipe salad(servings: 2) {
 | NAM023 | `unknownField` | <arg2> is not a field or a section of <arg1> |
 | NAM024 | `reservedName` | <arg1> is a name that the compiler knows, so a definition outside std cannot take it; choose another name |
 | TYP027 | `effectLost` | <arg1> changes nothing in <arg2>: no ingredient in it has an axis that <arg1> changes |
-| TYP028 | `effectForm` | <arg2> cannot be written in <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates names a food parameter other than the first |
+| TYP028 | `effectForm` | <arg2> cannot be written in <arg1>; an output names a food parameter with effects (axis: value, axis has item, or a part), or an ingredient without arguments, a list of foods is a parameter of an action with combine: true, and separates and absorbs name a food parameter other than the first |
 | TYP029 | `declarationKind` | <arg1> (<arg3>) cannot be written here; this position takes: <arg2> |
 | TYP030 | `peopleCount` | There are <arg1> diners, but the number of people is <arg2> |
 | TYP031 | `pickUnmatched` | The picks of diner <arg1> must name exactly one alternative of this choice |

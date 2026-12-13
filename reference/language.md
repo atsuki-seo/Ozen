@@ -738,7 +738,7 @@ from its declaration alone:
 An action with none of them is `effectMissing` (TYP038) at its name; an action with `steps`
 shows its effects through its steps. Two actions visible in one scope (`std`, the packages,
 the imported modules and the file) that declare the same parameters (names, types and order),
-output, `uses`, `leaves`, marks (`waits`, `joins`, `combine`, `structural`), `separates` and variants are
+output, `uses`, `leaves`, marks (`waits`, `joins`, `combine`, `structural`), `separates`, `absorbs` and variants are
 `duplicateAction` (TYP039) at the later one, which names the earlier and gives its position
 as a related span; two actions that no one module sees together, as the `local` actions of
 two modules, are not compared. `takes` is not
@@ -802,6 +802,7 @@ place of both fixes them.
 | `waits` | `true` for an action whose effect is that time passes and nothing else changes, such as `rest` |
 | `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix` |
 | `separates` | the food parameter whose food the step drains off and discards, such as the water a food is boiled in: that food ends at the step and its amount is not part of the output; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
+| `absorbs` | the food parameter whose food the subject takes in, such as the water of cooked rice: that food ends at the step, and the output keeps the subject's type and states with the two amounts summed by mass (`densityMissing`, TYP002, where their dimensions differ and a mass is unknown) and the two volumes summed; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
 | `meta` | free data; it must parse, and nothing in it is read |
 
 An action needs a `takes`, in itself or in each variant, unless it has `steps` or

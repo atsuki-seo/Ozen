@@ -70,6 +70,9 @@ typedef struct food {
   uint32_t naxes;
   axis_state *axes;
   ozni_qty amount;
+  bool absorbed;
+  ozni_qty sum_amount;
+  ozni_qty sum_volume;
   bool vague;
   bool unstated;
   bool converted;
@@ -616,6 +619,11 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_medium_fields(sema *s, ozni_index file, ozni_index anode);
+bool ozni_sema_amount_sum(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at,
+                          ozni_qty *out);
+void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                      const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
+                      const ozni_node *call);
 void ozni_sema_check_effect_shown(sema *s, ozni_index file, ozni_index anode);
 void ozni_sema_check_duplicates(sema *s, bool std);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);

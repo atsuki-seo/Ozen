@@ -49,6 +49,21 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **mis
   if (volume < 0) {
     return false;
   }
+  if (f->absorbed) {
+    ozni_ival ratio;
+    bool same = f->amount.known && ozni_rat_cmp(f->amount.v.lo, f->sum_amount.v.lo) == 0 &&
+                ozni_rat_cmp(f->amount.v.hi, f->sum_amount.v.hi) == 0;
+    if (!f->sum_volume.known || !f->amount.known || !dims_equal(f->amount.d, f->sum_amount.d) ||
+        (!same && (!ival_divide(f->amount.v, f->sum_amount.v, &ratio) ||
+                   !ozni_sema_ival_mul(f->sum_volume.v, ratio, &out->v)))) {
+      if (missing != nullptr && *missing == nullptr) {
+        *missing = f;
+      }
+      return false;
+    }
+    out->v = same ? f->sum_volume.v : out->v;
+    return true;
+  }
   if (composite(f)) {
     bool whole = true, weighed = true;
     ozni_qty mass = {{ozni_rat_int(0), ozni_rat_int(0)}, {{0}}, true};
@@ -90,6 +105,30 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **mis
   }
   *out = (ozni_qty){v, want, true};
   return true;
+}
+
+void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                      const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
+                      const ozni_node *call) {
+  ozni_index field = field_first(s, afile, anode, "absorbs");
+  ozni_index name = field != 0 && nd(s, afile, field)->first != 0 ? nd(s, afile, nd(s, afile, field)->first)->text : 0;
+  for (uint32_t k = 0; name != 0 && k < np; k++) {
+    if (k == from || pnames[k] != name || params[k].kind != V_FOOD || params[k].f == nullptr) {
+      continue;
+    }
+    value both[2] = {{.kind = V_FOOD, .f = out}, params[k]};
+    ozni_qty volume, more, sum = {0};
+    bool whole = ozni_sema_to_volume(s, out, &volume, nullptr) &&
+                 ozni_sema_to_volume(s, params[k].f, &more, nullptr) && dims_equal(volume.d, more.d) &&
+                 ozni_ival_add(volume.v, more.v, &volume.v) == OZNI_OK;
+    volume.known = volume.known && whole;
+    ozni_sema_amount_sum(s, both, 2, file, argnodes[k] != 0 ? nd(s, file, argnodes[k]) : call, &sum);
+    out->amount = sum;
+    out->absorbed = true;
+    out->sum_amount = sum;
+    out->sum_volume = volume;
+    return;
+  }
 }
 
 void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder) {

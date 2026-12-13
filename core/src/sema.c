@@ -1749,11 +1749,8 @@ static void gather(sema *s, food *into, const value *items, uint32_t n) {
   }
 }
 
-static value combine(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at) {
-  food *mix = food_new(s, named(s, LANG(Mixture)));
-  if (mix == nullptr) {
-    return unknown();
-  }
+bool ozni_sema_amount_sum(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at,
+                          ozni_qty *out) {
   ozni_qty total = {0};
   bool all_known = true, same = true;
   for (uint32_t k = 0; k < n; k++) {
@@ -1803,8 +1800,17 @@ static value combine(sema *s, const value *items, uint32_t n, ozni_index file, c
     }
   }
   if (ok && n > 0) {
-    mix->amount = total;
+    *out = total;
   }
+  return ok && n > 0;
+}
+
+static value combine(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at) {
+  food *mix = food_new(s, named(s, LANG(Mixture)));
+  if (mix == nullptr) {
+    return unknown();
+  }
+  ozni_sema_amount_sum(s, items, n, file, at, &mix->amount);
   ozni_index item_node = at->kind == OZNI_N_List ? at->first : 0;
   for (uint32_t k = 0; k < n; k++) {
     while (item_node != 0 && nd(s, file, item_node)->kind == OZNI_N_Annotation) {
@@ -4460,6 +4466,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       lost = true;
     } else if (out != nullptr) {
       ozni_sema_apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
+      ozni_sema_absorb(s, out, from, afile, anode, params, pnames, argnodes, np, file, call);
     } else if (!named && ozni_sema_find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {
       out = food_new_in(s, afile, nd(s, afile, output)->text);
