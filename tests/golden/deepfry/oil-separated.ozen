@@ -1,0 +1,14 @@
+// args: debug ir
+// args: check
+action fryInOil(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: Temperature = 170 degC) -> x<doneness: done, browning: golden> {
+  uses hands, HeatSource<stovetop>, Pot<heated: temp>
+  takes time
+  leaves: oil on Pot
+}
+recipe friedPotato {
+  ingredients {
+    potato: 300 g
+    oil: 500 ml
+  }
+  let fried = deepFry(cut(peel(potato), dice, 20 mm), oil, 5 min)
+}
