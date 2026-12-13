@@ -15,10 +15,10 @@ test('each diagnostic of the ledger plan names the kinds of its arguments', () =
 
 const expected = {
   ja: [
-    '卵は火が通りきっていません。minDoneness には届いているので出せますが、そのまま食べられる新鮮なものを使ってください',
+    '卵は火が通りきっていません。出してよい火の通りには届いていますが、この加減で食べられる新鮮なものを使ってください',
   ],
   en: [
-    'The egg is not cooked through: it reaches its minDoneness, so it may be served, but use one that is fresh and safe to eat so',
+    'The egg is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way',
   ],
 };
 
