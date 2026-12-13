@@ -1,0 +1,22 @@
+recipe salad {
+  ingredients {
+    onion: 1 pcs
+    cabbage: 100 g
+  }
+  let peeled = peel(onion)
+  let sliced = cut(peeled, slice, 2 mm)
+  let washed = wash(cabbage)
+  let both = [sliced, washed]
+}
+recipe tofuBlock {
+  ingredients {
+    tofu: 300 g
+  }
+  let washed = wash(tofu)
+}
+menu dinner(people: 2) {
+  let block = make tofuBlock
+  serve first {
+    plate perPerson on FlatPlate { block }
+  }
+}
