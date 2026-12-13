@@ -23,13 +23,19 @@ ozni_sema_min_doneness edibility
 soil_of
 carry_into
 ozni_sema_carry_input
-ozni_sema_carry_inputs
+hold_one
+hold_food
+doneness_at
+raise_held
+ozni_sema_hold_inputs
 check_cooked_one edibility
 doneness_of
 same_leaf
+check_held edibility
 ozni_sema_check_cooked edibility
 ozni_sema_soiled
 leaf_soil
+held_soil
 ozni_sema_check_soil
 is_output
 report_unused

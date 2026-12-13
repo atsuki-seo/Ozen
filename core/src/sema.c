@@ -798,6 +798,15 @@ food *ozni_sema_food_copy(sema *s, const food *src) {
       }
     }
   }
+  if (src->inner != nullptr) {
+    f->inner = ozni_table_new(s->c->arena, sizeof(food *));
+    for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(src->inner); i++) {
+      food *c = ozni_sema_food_copy(s, *(food *const *)ozni_table_get(src->inner, i));
+      if (c == nullptr || !ozni_table_push(f->inner, &c, nullptr)) {
+        s->c->oom = true;
+      }
+    }
+  }
   return f;
 }
 
@@ -4510,7 +4519,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     } else if (out != nullptr) {
       ozni_sema_apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
       ozni_sema_absorb(s, out, from, afile, anode, params, pnames, argnodes, np, file, call);
-      ozni_sema_carry_inputs(s, out, from, afile, anode, params, pnames, pnodes, np);
+      ozni_sema_hold_inputs(s, out, params[from].f, from, afile, anode, params, pnames, pnodes, np);
       out->altered = true;
     } else if (!named && ozni_sema_find_from(s, afile, nd(s, afile, output)->text, &df, &dn) &&
                nd(s, df, dn)->kind == OZNI_N_Ingredient) {

@@ -562,12 +562,70 @@ void ozni_sema_carry_input(sema *s, food *into, const food *from) {
   carry_into(into, ozni_sema_min_doneness(s, from), soil_of(s, from));
 }
 
-void ozni_sema_carry_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
-                            const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
+static void hold_one(sema *s, food *holder, const food *f) {
+  food *copy = ozni_sema_food_copy(s, f);
+  if (holder->inner == nullptr) {
+    holder->inner = ozni_table_new(s->c->arena, sizeof(food *));
+  }
+  if (copy == nullptr || holder->inner == nullptr || !ozni_table_push(holder->inner, &copy, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static void hold_food(sema *s, food *holder, const food *f) {
+  if (!composite(f)) {
+    hold_one(s, holder, f);
+    return;
+  }
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    hold_one(s, holder, leaf(f, k));
+  }
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    hold_one(s, holder, *(food *const *)ozni_table_get(f->inner, i));
+  }
+}
+
+static int doneness_at(sema *s, const food *f, ozni_index *named_value) {
+  for (uint32_t k = 0; k < f->naxes; k++) {
+    if (str_is(S(s, f->axes[k].axis), LANG(doneness))) {
+      *named_value = f->axes[k].value;
+      return ozni_sema_axis_value_index(s, &f->axes[k], f->axes[k].value);
+    }
+  }
+  return -1;
+}
+
+static void raise_held(sema *s, food *f, ozni_index level) {
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    food *held = *(food **)ozni_table_at(f->inner, i);
+    for (uint32_t k = 0; k < held->naxes; k++) {
+      axis_state *st = &held->axes[k];
+      if (str_is(S(s, st->axis), LANG(doneness)) &&
+          ozni_sema_axis_value_index(s, st, level) > ozni_sema_axis_value_index(s, st, st->value)) {
+        st->value = level;
+      }
+    }
+    raise_held(s, held, level);
+  }
+  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+    raise_held(s, *(food **)ozni_table_at(f->comps, i), level);
+  }
+}
+
+void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
+                           const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
   for (uint32_t k = 0; k < np; k++) {
     if (k != from && params[k].kind == V_FOOD && params[k].f != nullptr && ozni_sema_food_param(s, afile, pnodes[k]) &&
         !field_names(s, afile, anode, "separates", pnames[k])) {
-      ozni_sema_carry_input(s, out, params[k].f);
+      hold_food(s, out, params[k].f);
+    }
+  }
+  for (uint32_t k = 0; k < leaves(out) && k < leaves(before); k++) {
+    ozni_index now = 0, then = 0;
+    int raised = doneness_at(s, leaf(out, k), &now);
+    if (raised >= 0 && raised > doneness_at(s, leaf(before, k), &then)) {
+      raise_held(s, out, now);
+      return;
     }
   }
 }
@@ -614,12 +672,24 @@ static ozni_index doneness_of(sema *s, const food *f) {
 }
 
 static bool same_leaf(sema *s, const food *a, const food *b) {
-  return a->type == b->type && doneness_of(s, a) == doneness_of(s, b) &&
+  return a->inner == nullptr && b->inner == nullptr && a->type == b->type && doneness_of(s, a) == doneness_of(s, b) &&
          ozni_sema_min_doneness(s, a) == ozni_sema_min_doneness(s, b) &&
          ozni_sema_soiled(s, a) == ozni_sema_soiled(s, b) && a->soil_from == b->soil_from;
 }
 
+static void check_held(sema *s, const food *f, ozni_index node) {
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    const food *held = *(food *const *)ozni_table_get(f->inner, i);
+    check_cooked_one(s, held, node);
+    check_held(s, held, node);
+  }
+  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+    check_held(s, *(food *const *)ozni_table_get(f->comps, i), node);
+  }
+}
+
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node) {
+  check_held(s, f, node);
   if (f->comps == nullptr) {
     check_cooked_one(s, f, node);
     return;
@@ -654,15 +724,39 @@ static ozni_index leaf_soil(sema *s, const food *f, uint32_t slot) {
   return slot == 0 ? (ozni_sema_soiled(s, f) ? f->type : 0) : f->soil_from;
 }
 
+static void held_soil(sema *s, const food *f, ozni_index *types, uint32_t *n, uint32_t cap) {
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    const food *held = *(food *const *)ozni_table_get(f->inner, i);
+    for (uint32_t slot = 0; slot < 2 && *n < cap; slot++) {
+      ozni_index soil = leaf_soil(s, held, slot);
+      if (soil != 0) {
+        types[(*n)++] = soil;
+      }
+    }
+    held_soil(s, held, types, n, cap);
+  }
+  for (ozni_index i = 0; f->comps != nullptr && i < ozni_table_count(f->comps); i++) {
+    held_soil(s, *(food *const *)ozni_table_get(f->comps, i), types, n, cap);
+  }
+}
+
 void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
-  for (uint32_t k = 0; k < leaves(f) * 2; k++) {
+  ozni_index types[64];
+  uint32_t n = 0;
+  for (uint32_t k = 0; k < leaves(f) * 2 && n < 64; k++) {
     ozni_index soil = leaf_soil(s, leaf(f, k / 2), k % 2);
-    bool said = soil == 0;
+    if (soil != 0) {
+      types[n++] = soil;
+    }
+  }
+  held_soil(s, f, types, &n, 64);
+  for (uint32_t k = 0; k < n; k++) {
+    bool said = false;
     for (uint32_t j = 0; j < k && !said; j++) {
-      said = leaf_soil(s, leaf(f, j / 2), j % 2) == soil;
+      said = types[j] == types[k];
     }
     if (!said) {
-      ozni_str arg = S(s, soil);
+      ozni_str arg = S(s, types[k]);
       diag_node(s, OZNI_D_SAF_soilServed, s->file, nd(s, s->file, node), &arg, 1);
     }
   }

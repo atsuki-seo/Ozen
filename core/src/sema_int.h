@@ -95,6 +95,7 @@ typedef struct food {
   ozni_index made_file;
   ozni_index made_node;
   ozni_table *comps;
+  ozni_table *inner;
   ozni_index held_kind;
   ozni_index held_irn;
   uint32_t held_seq;
@@ -545,8 +546,8 @@ bool ozni_sema_soiled(sema *s, const food *f);
 void ozni_sema_check_soil(sema *s, const food *f, ozni_index node);
 int ozni_sema_min_doneness(sema *s, const food *f);
 void ozni_sema_carry_input(sema *s, food *into, const food *from);
-void ozni_sema_carry_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
-                            const ozni_index *pnames, const ozni_index *pnodes, uint32_t np);
+void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
+                           const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np);
 void ozni_sema_report_left(sema *s);
 void ozni_sema_finish_dish(sema *s);
 bool ozni_sema_has_serve(const sema *s, ozni_index file, const ozni_node *dish);
