@@ -1355,6 +1355,8 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `91ad5d0f` (the start); ci.yml run 49086445852 and agents.yml run 49086445838 succeeded.
+- Changed output: tests/golden/removed/retired-select.ozen --allow parallelConsume --warn quotePlacement --deny whereUnsatisfied --warn untilTime | * | a name of a retired code in the options or an annotation is NAM017, and the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
+- Changed output: tests/golden/removed/retired-select.ozen | * | the input writes the two retired names it lacked, untilTime and softBeforeHard (S95)
 
 ---
 
