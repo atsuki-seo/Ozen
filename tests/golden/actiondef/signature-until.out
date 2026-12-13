@@ -430,6 +430,7 @@
 {"code":"LIN006","name":"unended"},
 {"code":"ASM011","name":"volumeUnknown"},
 {"code":"SCH013","name":"equipmentOverflow"},
-{"code":"TYP040","name":"cutLarger"}
+{"code":"TYP040","name":"cutLarger"},
+{"code":"SAF007","name":"soilServed"}
 ]}
 exit 0

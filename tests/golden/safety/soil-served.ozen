@@ -1,0 +1,47 @@
+// args: check
+// args: check --allow soilServed
+ingredient Radish : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+}
+action muddy(x: Food) -> x<surface has soil> {
+  uses hands
+  takes 1 min
+}
+action scrub(x: Food) -> x<surface lacks soil> {
+  uses hands
+  takes 1 min
+}
+recipe ended {
+  ingredients { radish: Radish 1 pcs }
+  let dirty = radish |> muddy
+}
+recipe plated(servings: Count = 1) {
+  ingredients { radish: Radish 1 pcs }
+  let dirty = radish |> muddy
+  serve main {
+    plate perPerson on FlatPlate { dirty }
+  }
+}
+recipe scrubbed {
+  ingredients { radish: Radish 1 pcs }
+  let clean = radish |> muddy |> scrub
+}
+recipe mixed {
+  ingredients {
+    first: Radish 1 pcs
+    second: Radish 1 pcs
+  }
+  let both = mix([first |> muddy |> scrub, second |> muddy])
+}
+recipe allowed {
+  ingredients { radish: Radish 1 pcs }
+  let dirty = radish |> muddy @allow(soilServed)
+}
+recipe warned {
+  ingredients { radish: Radish 1 pcs }
+  let dirty = radish |> muddy @warn(soilServed)
+}
