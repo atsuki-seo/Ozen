@@ -740,6 +740,7 @@ action deepFry(x: Food<shell != intact>, oil: Oil, time: Time in 0 s<.., temp: T
   uses hands, HeatSource<stovetop>, Pot<heated: temp>
   takes time
   leaves: oil on Pot
+  separates: oil
 }
 action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
