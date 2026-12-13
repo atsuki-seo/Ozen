@@ -1,6 +1,7 @@
 // args: check
 action gather(x: Food) -> x {
   combine: false
+  waits: true
 }
 recipe dish {
   ingredients {

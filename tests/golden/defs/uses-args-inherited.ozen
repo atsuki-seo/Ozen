@@ -2,6 +2,7 @@
 action heat(x: Food) -> x {
   uses IHStove<stovetop>
   takes 1 min
+  waits: true
 }
 recipe dish {
   ingredients {

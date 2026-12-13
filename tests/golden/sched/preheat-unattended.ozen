@@ -4,6 +4,7 @@ action roast(x: Food) -> x<doneness: done> {
 }
 action shred(x: Food) -> x {
   uses hands; takes 15 min
+  waits: true
 }
 kitchen home {
   places {

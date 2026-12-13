@@ -1,6 +1,7 @@
 // args: check --format json --emit schedule --entry dinner --options today
 action topIt(x: Food) -> x {
   uses hands; takes 1 min
+  waits: true
 }
 recipe dessert {
   ingredients {

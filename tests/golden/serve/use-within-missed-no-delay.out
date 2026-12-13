@@ -9,7 +9,7 @@ schedule bananaCream level=1 cooks=2
   1620..1620 (1620) %11 combine unattended
   1620..1680 (1680) %12 rest unattended
   total 1680
-warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:20:39-20:57 args=["whipped", "1200 s", "600 s"]: use within missed
-warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:20:39-20:57 args=["whipped", "900 s", "600 s"]: use within missed
+warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:23:39-23:57 args=["whipped", "1200 s", "600 s"]: use within missed
+warning SCH011 useWithinMissed use-within-missed-no-delay.ozen:23:39-23:57 args=["whipped", "900 s", "600 s"]: use within missed
 result ok errors=0 warnings=2 infos=0
 exit 0

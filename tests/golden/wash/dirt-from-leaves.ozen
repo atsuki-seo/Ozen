@@ -2,13 +2,16 @@
 action chop(x: Food) -> x {
   uses hands, CuttingSurface; takes 2 min
   leaves: x on CuttingSurface
+  waits: true
 }
 action sear(x: Food) -> x {
   uses hands, FryingPan; takes 3 min
   leaves: oil on FryingPan
+  waits: true
 }
 action warmUp(x: Food) -> x {
   uses hands, FryingPan; takes 1 min
+  waits: true
 }
 kitchen home {
   tools {

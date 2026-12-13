@@ -1,5 +1,6 @@
 action freeze(x: Food, temp: Temperature) -> x {
   uses hands; takes 0 s
+  waits: true
 }
 recipe hiyayakko {
   ingredients {

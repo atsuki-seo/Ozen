@@ -5,6 +5,7 @@ action dry(x: Food<surface has wet>) -> x<surface lacks wet> {
 action dust(x: Food<surface lacks wet>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe salad(servings: 1) {
   ingredients {

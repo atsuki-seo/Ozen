@@ -1,5 +1,6 @@
 action dry(x: Food<surface != wet>) -> x {
   uses hands; takes 1 min
+  waits: true
 }
 recipe soakedOnly {
   ingredients { rice: 300 g }

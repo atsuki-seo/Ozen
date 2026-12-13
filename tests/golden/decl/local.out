@@ -9,6 +9,8 @@ File local.ozen
       TypeRef x
     Takes
       Quantity 0 s
+    Field waits
+      Bool true
   local Unit pinch
     TypeRef Mass
     Quantity 0.3..0.5 g

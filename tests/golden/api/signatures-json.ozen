@@ -9,6 +9,7 @@ action press(x: Food, time: Time = 2 min, heat: Heat = low) -> x<doneness: done>
 }
 local action hidden(x: Food) -> x {
   uses hands; takes 1 min
+  waits: true
 }
 recipe pressedTofu {
   ingredients {

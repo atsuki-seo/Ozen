@@ -1,9 +1,9 @@
-info SCH009 criticalPath leaf-without-axis.ozen:10:8-10:16 args=["900 s"]: critical path
-info SCH009 criticalPath leaf-without-axis.ozen:18:8-18:13 args=["840 s"]: critical path
-error TYP006 stateRequired leaf-without-axis.ozen:24:11-24:16 args=["keepHot", "x", "mixed"]: state required
-info SCH009 criticalPath leaf-without-axis.ozen:26:8-26:15 args=["840 s"]: critical path
-error TYP006 stateRequired leaf-without-axis.ozen:32:12-32:17 args=["holdWarm", "x", "mixed"]: state required
-info SCH009 criticalPath leaf-without-axis.ozen:34:8-34:11 args=["840 s"]: critical path
-error TYP006 stateRequired leaf-without-axis.ozen:40:9-40:14 args=["drain", "x", "mixed"]: state required
+info SCH009 criticalPath leaf-without-axis.ozen:12:8-12:16 args=["900 s"]: critical path
+info SCH009 criticalPath leaf-without-axis.ozen:20:8-20:13 args=["840 s"]: critical path
+error TYP006 stateRequired leaf-without-axis.ozen:26:11-26:16 args=["keepHot", "x", "mixed"]: state required
+info SCH009 criticalPath leaf-without-axis.ozen:28:8-28:15 args=["840 s"]: critical path
+error TYP006 stateRequired leaf-without-axis.ozen:34:12-34:17 args=["holdWarm", "x", "mixed"]: state required
+info SCH009 criticalPath leaf-without-axis.ozen:36:8-36:11 args=["840 s"]: critical path
+error TYP006 stateRequired leaf-without-axis.ozen:42:9-42:14 args=["drain", "x", "mixed"]: state required
 result error errors=3 warnings=0 infos=4
 exit 1

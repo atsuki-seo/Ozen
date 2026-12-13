@@ -1,2 +1,2 @@
 // args: debug entry
-action stir(x: Food) -> x { takes 0 s }
+action stir(x: Food) -> x { takes 0 s; waits: true }

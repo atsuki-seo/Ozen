@@ -4,7 +4,7 @@
 {"kind":"ingredient","name":"Tofu2","module":"signature-until","file":0,"local":false,"supers":[{"text":"Vegetable","name":"Vegetable"}],"params":[],"values":[],"finer":[],"members":[{"field":"axes","values":[{"text":"heat","annotations":[]},{"text":"firmness","annotations":[]},{"text":"doneness","annotations":[]},{"text":"form","annotations":[]},{"text":"surface","annotations":[]},{"text":"temp","annotations":[]}],"annotations":[]},{"field":"initial","values":[{"text":"{ temp: room }","annotations":[]}],"annotations":[]}],"annotations":[]},
 {"kind":"action","name":"press","module":"signature-until","file":0,"local":false,"supers":[],"output":{"text":"x<firmness: firm, doneness: done, firmness: firm>","name":"x","alts":[[{"axis":"firmness","op":":","value":"firm"},{"axis":"doneness","op":":","value":"done"},{"axis":"firmness","op":":","value":"firm"}]]},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null},{"name":"until","type":{"text":"until firmness, doneness","name":"until"},"default":null}],"values":[],"finer":[],"members":[{"takes":{"text":"1 min","annotations":[]},"annotations":[]}],"annotations":[]},
 {"kind":"action","name":"heatUp","module":"signature-until","file":0,"local":false,"supers":[],"output":{"text":"x<heat: hot>","name":"x","alts":[[{"axis":"heat","op":":","value":"hot"}]]},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"takes":{"text":"1 min","annotations":[]},"annotations":[]}],"annotations":[]},
-{"kind":"action","name":"rinse","module":"signature-until","file":0,"local":false,"supers":[],"output":{"text":"x","name":"x"},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"takes":{"text":"1 min","annotations":[]},"annotations":[]}],"annotations":[]},
+{"kind":"action","name":"rinse","module":"signature-until","file":0,"local":false,"supers":[],"output":{"text":"x","name":"x"},"params":[{"name":"x","type":{"text":"Food","name":"Food"},"default":null}],"values":[],"finer":[],"members":[{"takes":{"text":"1 min","annotations":[]},"annotations":[]},{"field":"waits","values":[{"text":"true","annotations":[]}],"annotations":[]}],"annotations":[]},
 {"kind":"recipe","name":"tofu","module":"signature-until","file":0,"local":false,"supers":[],"params":[{"name":"servings","type":null,"default":{"text":"1","annotations":[]}}],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"dimension","name":"Mass","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"dimension","name":"Volume","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
@@ -423,6 +423,7 @@
 {"code":"MAC005","name":"internalLimit"},
 {"code":"EST011","name":"reversedData"},
 {"code":"EST012","name":"cutSizeKey"},
-{"code":"TYP037","name":"checkForm"}
+{"code":"TYP037","name":"checkForm"},
+{"code":"TYP038","name":"effectMissing"}
 ]}
 exit 0

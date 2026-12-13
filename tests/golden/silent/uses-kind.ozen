@@ -2,6 +2,7 @@
 action grind(x: Food) -> x {
   uses Onion, doneness, Mass
   takes 2 min
+  waits: true
 }
 recipe salad {
   ingredients {

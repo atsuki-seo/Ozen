@@ -1,7 +1,7 @@
-action soakedLong(x: Rice<hydration: soaked(nosuch)>) -> x { takes 0 s }
-action soakedFor(x: Rice<hydration: soaked(length >= 30 min)>) -> x { takes 0 s }
-action cutDeep(x: Food<form: pieces(style: dice, depth: 3 mm)>) -> x { takes 0 s }
-action cutKnown(x: Food<form: pieces(style: dice, size: 3 mm)>) -> x { takes 0 s }
+action soakedLong(x: Rice<hydration: soaked(nosuch)>) -> x { takes 0 s; waits: true }
+action soakedFor(x: Rice<hydration: soaked(length >= 30 min)>) -> x { takes 0 s; waits: true }
+action cutDeep(x: Food<form: pieces(style: dice, depth: 3 mm)>) -> x { takes 0 s; waits: true }
+action cutKnown(x: Food<form: pieces(style: dice, size: 3 mm)>) -> x { takes 0 s; waits: true }
 action shave(x: Food, style: CutStyle) -> x<form: pieces(style, thickness: 1 mm)> { takes 1 min }
 action press(x: Food) -> x<form: pieces(flat)> { takes 1 min }
 recipe sliced -> Carrot<form: pieces(nonsense)> {

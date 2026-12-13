@@ -2,6 +2,7 @@
 action tenderize(x: Food<Meat>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe twoMeats {
   ingredients {

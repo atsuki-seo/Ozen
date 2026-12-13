@@ -2,6 +2,7 @@
 action hold(x: Food, minutes: Time) -> x {
   uses Pot
   takes minutes
+  waits: true
 }
 recipe dish {
   ingredients {

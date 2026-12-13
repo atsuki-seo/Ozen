@@ -16,6 +16,7 @@ ingredient Chestnut : Vegetable {
 action steep(x: Food, wait: Time) -> x {
   uses Container<capacity >= volume(x) * 1.2>
   takes max(wait, 2 min) + min(wait, 5 min)
+  waits: true
 }
 action stew(x: Food) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot

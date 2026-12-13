@@ -2,6 +2,7 @@
 action rinseOff(plate: Food, hands: Time = 1 min) -> plate {
   uses Sink
   takes hands
+  waits: true
 }
 extend action layer {
   variant spoon {

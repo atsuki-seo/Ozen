@@ -4,6 +4,7 @@ action stew(v: Vegetable) -> v<doneness: done> {
 }
 action scour(p: Pot) -> p {
   uses hands; takes 1 min
+  waits: true
 }
 action wipeDown(t: Tool, p: Place) {
   uses hands; takes 1 min

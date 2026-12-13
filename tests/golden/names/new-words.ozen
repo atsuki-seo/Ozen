@@ -4,6 +4,7 @@ type PressSpec : EquipmentSpec {
 }
 action press(x: Food, level: Count = 1 pcs) -> x {
   takes 1 min
+  waits: true
 }
 recipe waits(servings: 1) {
   ingredients { tofu: Tofu 100 g }

@@ -7,6 +7,7 @@ action bake(x: Food) -> x<doneness: done> {
 }
 action crisp(x: Food) -> x {
   uses HeatSource<oven>; takes 10 min @unattended
+  waits: true
 }
 kitchen home {
   places {

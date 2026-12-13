@@ -1,9 +1,11 @@
 // args: check
 action wait(x: Food, minutes: Time) -> x {
   uses hands
+  waits: true
 }
 action pause(x: Food, time: Time) -> x {
   uses hands
+  waits: true
 }
 recipe dish {
   ingredients {

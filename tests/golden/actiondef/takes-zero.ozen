@@ -2,6 +2,7 @@
 action mark(x: Food) -> x {
   uses hands
   takes 0 s
+  waits: true
 }
 recipe dish {
   ingredients {

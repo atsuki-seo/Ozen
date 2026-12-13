@@ -2,6 +2,7 @@
 action mark(x: Food) -> x {
   uses hands, CuttingSurface; takes 1 min
   leaves: x on CuttingSurface
+  waits: true
 }
 action touch(x: Food, prev: Food? = none) -> x {
   uses hands, CuttingSurface; takes 1 min

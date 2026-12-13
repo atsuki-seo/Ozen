@@ -10,11 +10,11 @@ schedule dinner level=2 cooks=1
   1380..1440 (1398) %10 plate perPerson by cook1
   serve main at 1440
   total 1440
-info ASM007 provisionalValue schedule-lowered.ozen:21:16-21:29 args=["peel"]: provisional value
-info ASM010 estimatedDuration schedule-lowered.ozen:21:16-21:64 args=["simmer", "480..900 s", "heating"]: estimated duration
-info ASM007 provisionalValue schedule-lowered.ozen:28:5-28:56 args=["plate"]: provisional value
-error SCH005 capacityShortage schedule-lowered.ozen:29:5-29:55 args=["Fridge", "2", "1"]: capacity shortage
-info SCH010 serveWithinMissed schedule-lowered.ozen:30:36-30:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
+info ASM007 provisionalValue schedule-lowered.ozen:22:16-22:29 args=["peel"]: provisional value
+info ASM010 estimatedDuration schedule-lowered.ozen:22:16-22:64 args=["simmer", "480..900 s", "heating"]: estimated duration
+info ASM007 provisionalValue schedule-lowered.ozen:29:5-29:56 args=["plate"]: provisional value
+error SCH005 capacityShortage schedule-lowered.ozen:30:5-30:55 args=["Fridge", "2", "1"]: capacity shortage
+info SCH010 serveWithinMissed schedule-lowered.ozen:31:36-31:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
 estimates version=0.1.0 sources=provisional,unsourced
 result error errors=1 warnings=0 infos=4
 exit 1

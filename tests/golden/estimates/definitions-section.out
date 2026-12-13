@@ -419,6 +419,7 @@
 {"code":"MAC005","name":"internalLimit"},
 {"code":"EST011","name":"reversedData"},
 {"code":"EST012","name":"cutSizeKey"},
-{"code":"TYP037","name":"checkForm"}
+{"code":"TYP037","name":"checkForm"},
+{"code":"TYP038","name":"effectMissing"}
 ]}
 exit 0

@@ -6,6 +6,7 @@ action bake(x: Food) -> x<doneness: done> {
 action reheat(x: Food) -> x {
   uses HeatSource<microwave>
   takes 2 min @unattended
+  waits: true
 }
 kitchen home {
   places {

@@ -2,11 +2,13 @@
 action porkOnly(x: Pork<doneness: done>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 alias Aibiki = Pork | Beef
 action aibikiOnly(x: Aibiki) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe typedList {
   ingredients {

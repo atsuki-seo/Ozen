@@ -2,6 +2,7 @@
 local action airDry(x: Food) -> x {
   uses hands
   takes 3 g
+  waits: true
 }
 recipe salad {
   ingredients {

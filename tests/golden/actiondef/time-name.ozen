@@ -2,6 +2,7 @@
 action sit(x: Food, time: Time) -> x {
   uses hands
   takes 5 min
+  waits: true
 }
 recipe dish {
   ingredients {

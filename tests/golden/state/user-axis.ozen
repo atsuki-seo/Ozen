@@ -4,7 +4,7 @@ ingredient Kinugoshi : Vegetable {
   initial: { temp: room }
 }
 action press(x: Food) -> x<firmness: firm> { takes 0 s }
-action slab(x: Food<firmness >= firm>) -> x { takes 0 s }
+action slab(x: Food<firmness >= firm>) -> x { takes 0 s; waits: true }
 recipe hiyayakko {
   ingredients {
     softTofu: Kinugoshi 1 pcs

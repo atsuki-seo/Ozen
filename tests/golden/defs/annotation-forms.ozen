@@ -16,6 +16,7 @@ type Trip {
 action fluff(x: Food) -> x {
   uses hands @source(step: 1)
   takes 2 min
+  waits: true
 }
 recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
   ingredients {

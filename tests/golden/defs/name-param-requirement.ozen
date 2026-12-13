@@ -2,18 +2,22 @@
 action char(x: Food<donenes: done>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action rinseOff(x: Food<doneness: don>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action shuck(x: Food<form != inShel>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action pare(x: Food<SkinEdibel, form: whole>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action sweat(x: Food<doneness: raw | doneness: parr>, y: Onion<form: peeld>) -> x {
   uses hands
@@ -26,6 +30,7 @@ action stew(x: Food<contains Onin<doneness: done>>, y: Food<contains Onion<donen
 action crisp(x: Food<doneness >= dun, browning <= none>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action dry(x: Food<surface has washd>, y: Food<surface has wet>) -> x {
   uses hands

@@ -1,5 +1,5 @@
 error NAM001 undefined name-uses.ozen:3:15-3:21 args=["Mortar"]: undefined
-error NAM001 undefined name-uses.ozen:8:17-8:24 args=["Presser"]: undefined
-info SCH009 criticalPath name-uses.ozen:12:8-12:13 args=["120 s"]: critical path
+error NAM001 undefined name-uses.ozen:9:17-9:24 args=["Presser"]: undefined
+info SCH009 criticalPath name-uses.ozen:14:8-14:13 args=["120 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,3 +1,4 @@
 action restFor(x: Food, time: Time = 3 ml) -> x {
   uses hands; takes 1 min
+  waits: true
 }

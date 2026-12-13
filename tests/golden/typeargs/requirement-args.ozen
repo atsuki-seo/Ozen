@@ -1,6 +1,6 @@
-action garnish(x: Food<form: pieces(julienne, 2 mm)>) -> x { takes 0 s }
-action anyJulienne(x: Food<form: pieces(julienne)>) -> x { takes 0 s }
-action soakedHalfHour(x: Rice<hydration: soaked(30 min)>) -> x { takes 0 s }
+action garnish(x: Food<form: pieces(julienne, 2 mm)>) -> x { takes 0 s; waits: true }
+action anyJulienne(x: Food<form: pieces(julienne)>) -> x { takes 0 s; waits: true }
+action soakedHalfHour(x: Rice<hydration: soaked(30 min)>) -> x { takes 0 s; waits: true }
 recipe garnishes {
   ingredients {
     fine: Carrot 1 pcs

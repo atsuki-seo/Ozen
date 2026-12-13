@@ -1,7 +1,7 @@
-action heavyDice(x: Food<form: pieces(dice, 30 kg)>) -> x { takes 0 s }
-action soakedFar(x: Rice<hydration: soaked(time >= 30 mm)>) -> x { takes 0 s }
-action soakedNamed(x: Rice<hydration: soaked(time: 2 ml)>) -> x { takes 0 s }
-action goodDice(x: Food<form: pieces(dice, 30 mm)>) -> x { takes 0 s }
+action heavyDice(x: Food<form: pieces(dice, 30 kg)>) -> x { takes 0 s; waits: true }
+action soakedFar(x: Rice<hydration: soaked(time >= 30 mm)>) -> x { takes 0 s; waits: true }
+action soakedNamed(x: Rice<hydration: soaked(time: 2 ml)>) -> x { takes 0 s; waits: true }
+action goodDice(x: Food<form: pieces(dice, 30 mm)>) -> x { takes 0 s; waits: true }
 action press(x: Food) -> x<form: pieces(dice, 2 min)> { takes 1 min }
 action steep(x: Food) -> x<hydration: soaked(5 mm)> { takes 1 min }
 recipe weighed -> Carrot<form: pieces(size: 3 g)> {

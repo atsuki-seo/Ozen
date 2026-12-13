@@ -13,16 +13,19 @@ action grind(x: Food) -> x {
   uses hands, Pot
   takes 2 min
   leaves: starch on Pot
+  waits: true
 }
 action mill(x: Food) -> x {
   uses hands, Pot
   takes 2 min
   leaves: x on Pot
+  waits: true
 }
 action pound(x: Food) -> x {
   uses hands, Pot
   takes 2 min
   leaves: Onion on Pot
+  waits: true
 }
 recipe salad {
   ingredients {

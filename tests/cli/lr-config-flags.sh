@@ -16,12 +16,13 @@ file recipes/teishoku.ozen <<'OZEN'
 action trim(x: Food) -> x {
   uses hands, CuttingSurface; takes 4 min
   leaves: x on CuttingSurface
+  waits: true
 }
 action stew(x: Food) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot; takes 20 min @unattended
 }
 action fold(x: Food) -> x {
-  uses hands; takes 4 min
+  uses hands; takes 4 min; waits: true
 }
 recipe teishoku {
   ingredients {

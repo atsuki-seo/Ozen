@@ -3,10 +3,12 @@ alias Protein = Meat | Egg
 action proteinOnly(x: Protein) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action meatIn(x: Food<contains Meat>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe stew(base: Meat) {
   let stewed = simmer(base, 10 min)

@@ -6,7 +6,7 @@ schedule bananaCream level=1 cooks=2
   1320..1380 (1338) %8 plate perPerson by cook1
   serve main at 1380
   total 1380
-info ASM004 unlimitedEquipment use-within-expr.ozen:18:6-18:17: unlimited equipment
-info ASM007 provisionalValue use-within-expr.ozen:24:5-24:44 args=["plate"]: provisional value
+info ASM004 unlimitedEquipment use-within-expr.ozen:20:6-20:17: unlimited equipment
+info ASM007 provisionalValue use-within-expr.ozen:26:5-26:44 args=["plate"]: provisional value
 result ok errors=0 warnings=0 infos=2
 exit 0

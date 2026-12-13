@@ -132,6 +132,7 @@ action blend(x: Food) -> x {
     uses hands
     takes 1 min
   }
+  waits: true
 }
 recipe dish(servings: 1) {
   ingredients { rice: 300 g }

@@ -1,5 +1,5 @@
-error TYP029 declarationKind kind-leaves-target.ozen:15:21-15:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
-error TYP029 declarationKind kind-leaves-target.ozen:20:21-20:25 args=["Bowl", "trait, kind", "vessel"]: declaration kind
-info SCH009 criticalPath kind-leaves-target.ozen:22:8-22:13 args=["120 s"]: critical path
+error TYP029 declarationKind kind-leaves-target.ozen:17:21-17:26 args=["Onion", "trait, kind", "ingredient"]: declaration kind
+error TYP029 declarationKind kind-leaves-target.ozen:23:21-23:25 args=["Bowl", "trait, kind", "vessel"]: declaration kind
+info SCH009 criticalPath kind-leaves-target.ozen:26:8-26:13 args=["120 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

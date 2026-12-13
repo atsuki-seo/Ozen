@@ -4,6 +4,7 @@ action simmerIt(x: Food) -> x<doneness: done> {
 }
 action prepIt(x: Food) -> x {
   uses hands; takes 12 min
+  waits: true
 }
 action boilIt(x: Food) -> x<doneness: done> {
   uses hands, HeatSource<stovetop>; takes 5 min

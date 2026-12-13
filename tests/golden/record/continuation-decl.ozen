@@ -4,4 +4,5 @@ enum TrialCue { sticky, glossy }
 action press(x: Food) -> x
   @deprecated {
   uses hands; takes 1 min
+  waits: true
 }

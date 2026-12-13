@@ -1,0 +1,58 @@
+// args: check
+action settle(x: Food) -> x {
+  uses hands
+  takes 5 min
+  waits: true
+}
+action fold(x: Food<shell != intact>) -> x {
+  uses hands, MixingBowl
+  takes 1 min
+  joins: true
+}
+action gather(xs: [Food]) -> Mixture {
+  combine: true
+}
+action halve(x: Food) -> (x<flesh>, x<skin>) {
+  uses hands, Knife
+  takes 1 min
+}
+action dress(x: Food, y: Food) -> x {
+  uses hands
+  takes 1 min
+}
+action serveOut(x: Food) {
+  uses hands
+  takes 1 min
+}
+action arrange(x: Food) -> x {
+  uses hands, Vessel
+  takes 1 min
+}
+action keepWarm(x: Food) -> x {
+  uses HeatSource<stovetop>, Pot
+  takes 5 min
+  variant onPlate {
+    uses hands, Vessel
+    takes 1 min
+  }
+}
+action rinseTwice(x: Food) -> x {
+  steps {
+    let once = x |> wash
+    let twice = once |> wash
+  }
+}
+action warmUp(x: Food) -> x<temp: warm> {
+  uses HeatSource<stovetop>, Pot
+  takes 3 min
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let leaves = lettuce |> tear |> settle
+  let cubes = tomato |> cut(dice)
+  let dressed = dress(leaves, cubes)
+  let bowl = gather([dressed |> fold])
+}

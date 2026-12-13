@@ -2,6 +2,7 @@
 action pourBroth(soup: Mixture<contains Onion<form: pieces>>) -> soup {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe bothCut -> Mixture<contains Onion<form: pieces>> {
   ingredients {

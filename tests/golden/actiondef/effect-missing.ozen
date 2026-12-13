@@ -1,0 +1,24 @@
+// args: check
+action noop(x: Food) -> x {
+  uses hands
+  takes 1 min
+}
+action stirFor(x: Food, n: Count) -> x {
+  uses hands, Pot
+  takes 1 min
+  structural: true
+}
+action holdOver(x: Food<doneness >= done>) -> x {
+  uses HeatSource<stovetop>, Pot
+  takes 5 min
+  variant cold {
+    uses hands
+    takes 1 min
+  }
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let torn = lettuce |> tear |> noop
+}

@@ -2,6 +2,7 @@
 action rest(x: Food, time: Time = 5 min, depth: Length = 3 nope) -> x {
   uses hands
   takes time
+  waits: true
 }
 recipe main {
   ingredients {

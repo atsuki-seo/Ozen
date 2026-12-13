@@ -2,6 +2,7 @@
 action steep(x: Food, wait: Time) -> x {
   uses Container<capacity >= volume(x) * 1.2>
   takes max(wait, 2 min) + min(wait, 5 min)
+  waits: true
 }
 recipe measured {
   ingredients {

@@ -8,6 +8,7 @@ action grind(x: Food) -> x {
   uses hands, Pot
   takes 2 min
   leaves: dust on Pot
+  waits: true
 }
 recipe salad {
   ingredients {

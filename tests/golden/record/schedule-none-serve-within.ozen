@@ -1,6 +1,7 @@
 // args: debug schedule --record --entry dinner --options today
 action topIt(x: Food, time: Time) -> x {
   uses hands; takes time
+  waits: true
 }
 recipe dessert(servings: 1) {
   ingredients {

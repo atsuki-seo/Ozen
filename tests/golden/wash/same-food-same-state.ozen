@@ -5,6 +5,7 @@ action mark(x: Food, prev: Food? = none) -> x {
 }
 action touch(x: Food) -> x {
   uses hands, CuttingSurface; takes 1 min
+  waits: true
 }
 kitchen home {
   tools {

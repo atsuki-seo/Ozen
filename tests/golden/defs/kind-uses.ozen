@@ -2,6 +2,7 @@
 action grind(x: Food) -> x {
   uses hands, Pot, HeatSource<stovetop>, Onion, doneness, Mass, starch
   takes 2 min
+  waits: true
 }
 recipe salad {
   ingredients {

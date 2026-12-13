@@ -8,8 +8,8 @@ action reheat(x: Food) -> x<heat: warm> { takes 1 min }
 action bringToBoil(x: Food) -> x<heat: boiling> { takes 1 min }
 action freeze(x: Food) -> x<heat: frozen> { takes 1 min }
 action heatUp(x: Food) -> x<heat: hot> { takes 1 min }
-action serveHot(x: Food<heat >= hot>) -> x { takes 0 s }
-action serveCold(x: Food<heat <= chilled>) -> x { takes 0 s }
+action serveHot(x: Food<heat >= hot>) -> x { takes 0 s; waits: true }
+action serveCold(x: Food<heat <= chilled>) -> x { takes 0 s; waits: true }
 recipe stock(servings: 1) {
   ingredients {
     a: Stock 100 g

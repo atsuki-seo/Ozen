@@ -2,6 +2,7 @@
 action rest2(x: Food) -> x {
   uses hands
   takes 5 min..3 min
+  waits: true
 }
 property quick = serveWithin(15..5 min)
 type MyOptions : Options {

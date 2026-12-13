@@ -1,5 +1,6 @@
 action slowChill(x: Food, time: Time = 3 ml) -> x {
   uses hands; takes time
+  waits: true
 }
 action quickChill(x: Food, time: Time = 3 ml) -> x {
   steps {

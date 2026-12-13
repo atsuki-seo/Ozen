@@ -1,6 +1,7 @@
 // args: check
 action knead(x: Food) -> x {
   uses hands for 2 min
+  waits: true
 }
 recipe dish {
   ingredients {

@@ -26,4 +26,5 @@ action scrub(x: Food<Tuberous>) -> x {
   uses hands, Sink
   takes 1..2 min
   quick
+  waits: true
 }

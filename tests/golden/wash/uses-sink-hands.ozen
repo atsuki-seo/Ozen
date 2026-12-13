@@ -8,6 +8,7 @@ action touch(x: Food, prev: Food? = none) -> x {
 }
 action fill(x: Food) -> x {
   uses Washing; takes 5 min @unattended
+  waits: true
 }
 kitchen home {
   tools {

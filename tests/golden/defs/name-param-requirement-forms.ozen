@@ -2,10 +2,12 @@
 local action hidden(x: Food<doneness: dne>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action sliced(x: Food<form: style>, style: CutStyle) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action each(xs: [Food<doneness: don>]) -> Mixture {
   combine: true

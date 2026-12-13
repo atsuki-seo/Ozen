@@ -2,6 +2,7 @@
 action doneOnly(x: Food<doneness: done>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe unknownItem {
   ingredients {

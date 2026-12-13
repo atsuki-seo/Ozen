@@ -12,6 +12,6 @@ schedule dinner level=2 cooks=1
   3240..3300 (3300) wash bowl#1 after use by cook1 [sink#1, bowl#1]
   serve main at 2700
   total 3300
-info ASM007 provisionalValue property-override.ozen:32:5-32:45 args=["plate"]: provisional value
+info ASM007 provisionalValue property-override.ozen:33:5-33:45 args=["plate"]: provisional value
 result ok errors=0 warnings=0 infos=1
 exit 0

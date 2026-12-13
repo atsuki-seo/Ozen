@@ -1,5 +1,5 @@
 error NAM001 undefined equipment-param.ozen:2:30-2:47 args=["v"]: undefined
 error NAM001 undefined equipment-param.ozen:5:25-5:26 args=["p"]: undefined
-info SCH009 criticalPath equipment-param.ozen:11:8-11:12 args=["120 s"]: critical path
+info SCH009 criticalPath equipment-param.ozen:12:8-12:12 args=["120 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

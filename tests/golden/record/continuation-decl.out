@@ -13,4 +13,6 @@ File continuation-decl.ozen
       TypeRef hands
     Takes
       Quantity 1 min
+    Field waits
+      Bool true
 exit 0

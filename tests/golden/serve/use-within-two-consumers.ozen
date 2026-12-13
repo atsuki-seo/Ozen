@@ -1,12 +1,15 @@
 // args: debug schedule --options today
 action whisk(x: Food) -> x {
   uses hands; takes 5 min
+  waits: true
 }
 action slice(x: Food) -> x {
   uses hands; takes 25 min
+  waits: true
 }
 action trim(x: Food) -> x {
   uses hands; takes 5 min
+  waits: true
 }
 action coat(x: Food, batter: Food) -> x {
   uses hands; takes 2 min

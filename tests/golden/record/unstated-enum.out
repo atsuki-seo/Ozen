@@ -1,3 +1,3 @@
-info SCH009 criticalPath unstated-enum.ozen:4:8-4:16 args=["150 s"]: critical path
+info SCH009 criticalPath unstated-enum.ozen:5:8-5:16 args=["150 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

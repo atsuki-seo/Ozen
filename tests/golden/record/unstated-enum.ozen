@@ -1,5 +1,6 @@
 action stir(x: Food, heat: Heat) -> x {
   uses hands, HeatSource<stovetop>, Pot; takes 0 s
+  waits: true
 }
 recipe friedEgg {
   ingredients { egg: 1 pcs }

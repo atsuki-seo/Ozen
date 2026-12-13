@@ -3,6 +3,7 @@ action grind(x: Food) -> x {
   uses hands, Pot
   takes 2 min
   leaves: x on Mortar
+  waits: true
 }
 recipe salad {
   ingredients {

@@ -2,6 +2,7 @@
 action stand(x: Food, wait: Time) -> x {
   uses hands
   takes max(wait, 2 min)
+  waits: true
 }
 recipe dish {
   ingredients {

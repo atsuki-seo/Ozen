@@ -1,7 +1,7 @@
 error NAM001 undefined local-same.ozen:5:11-5:15 args=["lint"]: undefined
-error NAM001 undefined local-same.ozen:10:11-10:15 args=["lint"]: undefined
-error NAM001 undefined local-same.ozen:13:9-13:17 args=["ripeness"]: undefined
-error NAM001 undefined local-same.ozen:17:9-17:17 args=["ripeness"]: undefined
-info SCH009 criticalPath local-same.ozen:20:8-20:13 args=["120 s"]: critical path
+error NAM001 undefined local-same.ozen:11:11-11:15 args=["lint"]: undefined
+error NAM001 undefined local-same.ozen:15:9-15:17 args=["ripeness"]: undefined
+error NAM001 undefined local-same.ozen:19:9-19:17 args=["ripeness"]: undefined
+info SCH009 criticalPath local-same.ozen:22:8-22:13 args=["120 s"]: critical path
 result error errors=4 warnings=0 infos=1
 exit 1

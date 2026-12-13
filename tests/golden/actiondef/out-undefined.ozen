@@ -7,6 +7,7 @@ action b(x: Food) -> Nothing {
 }
 action c(x: Food, n: Count) -> n {
   uses hands; takes 1 min
+  waits: true
 }
 recipe dish {
   ingredients {

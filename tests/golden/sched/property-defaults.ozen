@@ -5,6 +5,7 @@ action stewY(stewPork: Food) -> stewPork<doneness: done> {
 action stick(x: Food) -> x {
   uses hands, Pot; takes 2 min
   leaves: starch on Pot
+  waits: true
 }
 recipe clearSoup {
   ingredients {

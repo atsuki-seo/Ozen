@@ -10,4 +10,5 @@ action grind(x: Food, heat: Heat) -> x {
     takes 3 min
     leaves: heat on Pot
   }
+  waits: true
 }

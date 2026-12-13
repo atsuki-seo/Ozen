@@ -2,6 +2,7 @@
 action keepCool(x: Food<doneness <= par>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe below {
   ingredients {

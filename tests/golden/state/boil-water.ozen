@@ -2,6 +2,7 @@
 action pourHot(x: Water<temp: boiling>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe tea {
   ingredients { water: 300 ml }

@@ -50,17 +50,17 @@ recipe orderedBound
   %1 = boil(carrot, 600 s) : Carrot<doneness: done> 1 pcs
   %2 = combine([%1, sugar]) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g
   %3 = holdWarm(%2) : Mixture<contains Carrot<doneness: done>, contains Sugar> 160..210 g
-info SCH009 criticalPath bound-equals-list.ozen:10:8-10:20 args=["720 s"]: critical path
-error TYP006 stateRequired bound-equals-list.ozen:16:8-16:14 args=["mix", "x", "boiled"]: state required
-info SCH009 criticalPath bound-equals-list.ozen:18:8-18:21 args=["720 s"]: critical path
-error TYP006 stateRequired bound-equals-list.ozen:25:7-25:12 args=["mix", "x", "mixed"]: state required
-info SCH009 criticalPath bound-equals-list.ozen:27:8-27:17 args=["180 s"]: critical path
-info SCH009 criticalPath bound-equals-list.ozen:34:8-34:18 args=["180 s"]: critical path
-info SCH009 criticalPath bound-equals-list.ozen:42:8-42:15 args=["660 s"]: critical path
-info SCH009 criticalPath bound-equals-list.ozen:49:8-49:16 args=["660 s"]: critical path
-info SCH009 criticalPath bound-equals-list.ozen:57:8-57:19 args=["660 s"]: critical path
-error TYP006 stateRequired bound-equals-list.ozen:63:21-63:26 args=["holdWarm", "x", "sugar"]: state required
-info SCH009 criticalPath bound-equals-list.ozen:65:8-65:20 args=["660 s"]: critical path
-error TYP006 stateRequired bound-equals-list.ozen:72:12-72:17 args=["holdWarm", "x", "mixed"]: state required
+info SCH009 criticalPath bound-equals-list.ozen:12:8-12:20 args=["720 s"]: critical path
+error TYP006 stateRequired bound-equals-list.ozen:18:8-18:14 args=["mix", "x", "boiled"]: state required
+info SCH009 criticalPath bound-equals-list.ozen:20:8-20:21 args=["720 s"]: critical path
+error TYP006 stateRequired bound-equals-list.ozen:27:7-27:12 args=["mix", "x", "mixed"]: state required
+info SCH009 criticalPath bound-equals-list.ozen:29:8-29:17 args=["180 s"]: critical path
+info SCH009 criticalPath bound-equals-list.ozen:36:8-36:18 args=["180 s"]: critical path
+info SCH009 criticalPath bound-equals-list.ozen:44:8-44:15 args=["660 s"]: critical path
+info SCH009 criticalPath bound-equals-list.ozen:51:8-51:16 args=["660 s"]: critical path
+info SCH009 criticalPath bound-equals-list.ozen:59:8-59:19 args=["660 s"]: critical path
+error TYP006 stateRequired bound-equals-list.ozen:65:21-65:26 args=["holdWarm", "x", "sugar"]: state required
+info SCH009 criticalPath bound-equals-list.ozen:67:8-67:20 args=["660 s"]: critical path
+error TYP006 stateRequired bound-equals-list.ozen:74:12-74:17 args=["holdWarm", "x", "mixed"]: state required
 result error errors=4 warnings=0 infos=8
 exit 1

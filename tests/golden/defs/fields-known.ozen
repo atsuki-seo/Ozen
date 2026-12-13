@@ -93,6 +93,7 @@ action scrub(x: Food<Tuberous>) -> x {
   meta {
     tip: "wear gloves"
   }
+  waits: true
 }
 action steam(x: Food) -> x<doneness: done> {
   variant basket {

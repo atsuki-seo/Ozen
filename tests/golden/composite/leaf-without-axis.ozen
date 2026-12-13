@@ -2,10 +2,12 @@
 action keepHot(x: Food<doneness: done>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action holdWarm(x: Food<doneness >= par>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe notEqual {
   ingredients {

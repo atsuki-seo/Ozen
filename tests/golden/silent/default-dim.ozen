@@ -2,6 +2,7 @@
 action steep(x: Food, time: Time in 0 s<.. = 5 g) -> x {
   uses hands
   takes time
+  waits: true
 }
 recipe coldRice {
   ingredients {

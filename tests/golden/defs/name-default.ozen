@@ -2,6 +2,7 @@
 action grind(x: Food, minutes: Time = grindTime, turns: Count = fullTurns) -> x {
   uses hands
   takes minutes
+  waits: true
 }
 recipe salad {
   ingredients {

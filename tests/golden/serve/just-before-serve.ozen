@@ -1,6 +1,7 @@
 // args: debug schedule --entry dinner --options today
 action topIt(x: Food) -> x {
   uses hands; takes 1 min
+  waits: true
 }
 action stewB(x: Food) -> x<doneness: done> {
   uses hands; takes 30 min

@@ -1,3 +1,4 @@
 action steam(x: Food, time: Time in 0..1 min<..) -> x {
   uses hands; takes time
+  waits: true
 }

@@ -1,5 +1,5 @@
 error MAC005 internalLimit internal-actionParams-over.ozen:1:1-1:1 args=["actionParams", "32"]: internal limit
-info NAM006 localOverride internal-actionParams-over.ozen:2:1-5:2 args=["blend", "std.prelude"]: local override
-info SCH009 criticalPath internal-actionParams-over.ozen:6:8-6:12 args=["60 s"]: critical path
+info NAM006 localOverride internal-actionParams-over.ozen:2:1-6:2 args=["blend", "std.prelude"]: local override
+info SCH009 criticalPath internal-actionParams-over.ozen:7:8-7:12 args=["60 s"]: critical path
 result error errors=1 warnings=0 infos=2
 exit 1

@@ -2,12 +2,14 @@
 action grind(x: Food) -> x {
   uses hands
   takes grindTime
+  waits: true
 }
 action press(x: Food, minutes: Time) -> x {
   variant byHand {
     uses hands
     takes minutes + pressTime
   }
+  waits: true
 }
 recipe salad {
   ingredients {

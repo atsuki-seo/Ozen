@@ -8,4 +8,5 @@ recipe whippedCream {
 }
 action whisk(x: Food) -> x {
   uses hands; takes 5 min
+  waits: true
 }

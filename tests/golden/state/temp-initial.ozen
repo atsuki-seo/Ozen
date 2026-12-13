@@ -2,18 +2,22 @@
 action keepCold(x: Food<temp: chilled>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action keepFrozen(x: Food<temp: frozen>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action keepRoom(x: Food<temp: room>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action keepClumped(x: Food<form: clumped>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 recipe storage {
   ingredients {

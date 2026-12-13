@@ -2,6 +2,7 @@
 action proof(x: Food) -> x {
   uses WorkSurface, hands
   takes 30 min @unattended
+  waits: true
 }
 recipe dish {
   ingredients {

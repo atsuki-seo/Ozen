@@ -32,6 +32,7 @@ action settle(x: Food) -> x {
     uses hands
     takes 1..2 min @unattended @source(kitchenNotes)
   }
+  waits: true
 }
 recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
   ingredients {

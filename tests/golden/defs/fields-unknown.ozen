@@ -54,6 +54,7 @@ action scrub(x: Food<Tuberous>) -> x {
   uses hands, Sink
   takes 1..2 min
   effort: 3
+  waits: true
 }
 action steam(x: Food) -> x<doneness: done> {
   variant basket {

@@ -2,14 +2,17 @@
 action meatOnly(x: Meat) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action meatArg(x: Food<Meat>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action hasOnion(x: Food<contains Onion<skin: removed>, doneness != done>) -> x {
   uses hands
   takes 1 min
+  waits: true
 }
 action toRice(x: Food<doneness: done>) -> x<doneness: done> {
   uses hands
