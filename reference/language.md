@@ -200,8 +200,11 @@ The kind of an axis says how its values change and compare:
   `temp: chilled`), and a requirement compares by order (`temp >= hot`).
 - **`set`**: the food holds any number of the items. An effect `surface has wet` adds an
   item and `surface lacks wet` removes it; a requirement `surface has wet` holds when the item
-  is there and `surface lacks wet` when it is not. `lacks` on an axis of another kind is
-  `effectForm` (TYP028) in an effect and `axisValue` (TYP013) in a requirement.
+  is there and `surface lacks wet` when it is not. An item with value arguments is one item
+  for each value: `surface has coated(Salt)` and `surface has coated(Pepper)` are two items,
+  `surface lacks coated(Salt)` removes the first only and `surface lacks coated` both. `has`
+  and `lacks` on an axis of another kind are `effectForm` (TYP028) in an effect and
+  `axisValue` (TYP013) in a requirement.
 
 Every ingredient of `std` but `Water` has `form`, `surface` and `temp`, and `Water` has `temp`
 only. A `Peelable` ingredient has `skin` and `Egg` has `shell`; `hydration`, `doneness` and
@@ -346,7 +349,17 @@ Each argument is judged in three values:
 
 A requirement and a result type of the same text give the same verdict on the same food. A
 name that the value does not declare is `undefined` (NAM001) at the name, and a value of
-another dimension is `dimension` (TYP001) at the value.
+another dimension is `dimension` (TYP001) at the value. An argument past the declared ones
+is `arity` (NAM012), and a slot written twice `duplicateArgument` (NAM014).
+
+A slot of type `Food`, as `coated(with: Food)` of `surface`, holds the type of the food given
+to it: `season(x, with: salt)` gives `surface has coated(Salt)`, and `coated(Salt)` in a
+requirement holds for a food coated with salt, or with a food whose type has the trait it
+names. A name in a slot of a quantity names a `property` whose value is a quantity, which is
+checked for its dimension and compared as written; a name of another definition there, or a
+quantity in a slot of a food, is `type` (TYP015). A comparison is written in a requirement or
+a result type only: in an effect it is `effectForm` (TYP028), and on a slot of an enum that is
+not `ordered` (`pieces(style >= dice)`) it is `axisValue` (TYP013).
 
 <!-- file: dice.ozen -->
 ```ozen
@@ -484,7 +497,7 @@ A kitchen has four sections and a field:
 | `tools` | tools: pots, pans, knives, boards |
 | `tableware` | vessels to plate on |
 | `calibration` | a factor for each mode of `HeatSource` (`stovetop`, `oven`, `microwave`, `toaster`) that multiplies the times of the steps that use it; here the 5..10 min of `boilWater` take 360..720 s |
-| `smallTools` | the tools the kitchen is taken to have when it does not list them; by default `type Kitchen` names `Peeler`, `MixingBowl`, `Colander`, `CookingChopsticks`, `Ladle`, `Whisk` and `MeasuringSpoon`, and a kitchen that writes the field names its own |
+| `smallTools` | the tools the kitchen is taken to have when it does not list them, a list of tools as `type Kitchen` writes it (`smallTools: [Peeler, Whisk]`), where a name that is not a tool is `type` (TYP015); by default `type Kitchen` names `Peeler`, `MixingBowl`, `Colander`, `CookingChopsticks`, `Ladle`, `Whisk` and `MeasuringSpoon`, and a kitchen that writes the field names its own |
 
 An entry is `name: Kind` or `name: Kind { fields }`. An entry of `places` or `tools` names a
 `kind`, an entry of `tableware` a `vessel`. The fields come from the type of the kind's
@@ -722,7 +735,9 @@ An action with none of them is `effectMissing` (TYP038) at its name; an action w
 shows its effects through its steps. Two actions visible in one scope (`std`, the packages,
 the imported modules and the file) that declare the same parameters (names, types and order),
 output, `uses`, `leaves`, marks (`waits`, `joins`, `combine`, `structural`) and variants are
-`duplicateAction` (TYP039) at the later one, which names the earlier. `takes` is not
+`duplicateAction` (TYP039) at the later one, which names the earlier and gives its position
+as a related span; two actions that no one module sees together, as the `local` actions of
+two modules, are not compared. `takes` is not
 compared: a time is data, so the action that differs only in its time takes it as a
 parameter. An action that takes the name of another overrides it, which is `NAM006` and not a
 duplicate. Whether an action changes a state also decides which ingredients of a mixture
