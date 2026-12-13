@@ -9,6 +9,7 @@ static const char recipe_text[] = "recipe gohan {\n"
                                   "    rice: 300 g\n"
                                   "  }\n"
                                   "  let washed = wash(rice)\n"
+                                  "  let cooked = simmer(washed, 20 min)\n"
                                   "}\n";
 static const char kitchen_text[] = "kitchen home {\n"
                                    "  places {\n"
