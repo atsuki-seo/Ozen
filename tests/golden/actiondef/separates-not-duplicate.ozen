@@ -1,0 +1,24 @@
+// args: check
+action poach(x: Food, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: water
+}
+action steepIn(x: Food, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action poachAgain(x: Food, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: water
+}
+recipe poached {
+  ingredients {
+    pork: 200 g
+    water: Water 1 L
+    dashi: Water 300 ml
+  }
+  let cooked = poach(pork, water, 10 min)
+  let steeped = steepIn(cooked, dashi, 5 min)
+}

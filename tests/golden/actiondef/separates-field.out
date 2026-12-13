@@ -1,0 +1,7 @@
+error TYP028 effectForm separates-field.ozen:10:14-10:15 args=["drainSelf", "x"]: effect form
+error TYP028 effectForm separates-field.ozen:15:14-15:18 args=["drainTime", "time"]: effect form
+error TYP028 effectForm separates-field.ozen:20:14-20:19 args=["drainUnknown", "broth"]: effect form
+error TYP015 type separates-field.ozen:25:14-25:15 args=["Name", "Quantity"]: type
+info SCH009 criticalPath separates-field.ozen:27:8-27:15 args=["600 s"]: critical path
+result error errors=4 warnings=0 infos=1
+exit 1

@@ -1,0 +1,33 @@
+// args: check
+action poach(x: Food, water: Water, time: Time) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: water
+}
+action drainSelf(x: Food, water: Water, time: Time) -> x<doneness: par> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: x
+}
+action drainTime(x: Food, water: Water, time: Time) -> x<doneness: surface> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: time
+}
+action drainUnknown(x: Food, water: Water, time: Time) -> x<temp: hot> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: broth
+}
+action drainNumber(x: Food, water: Water, time: Time) -> x<temp: warm> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+  separates: 3
+}
+recipe poached {
+  ingredients {
+    pork: 200 g
+    water: Water 1 L
+  }
+  let cooked = poach(pork, water, 10 min)
+}
