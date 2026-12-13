@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 import sys
 
-from common import LOWER, UNIT_NAME, UPPER, Defs, parts, quantity, source_of, walk_values
+from common import LOWER, UNIT_NAME, UPPER, Defs, fields, parts, quantity, section, source_of, walk_values
 
 FCT_FIELDS = {"refuse", "weightChange"}
 
@@ -73,13 +73,23 @@ def unprovided(defs):
     return [c["name"] for c in defs.capabilities() if c["module"].startswith("std.") and c["name"] not in provided]
 
 
+def min_doneness_missing(defs):
+    bad = []
+    for d in defs.of_kind("ingredient", True):
+        structural = any(v["text"] == "true" for f in fields(d["members"], "structural") for v in f["values"])
+        if not structural and not fields(section(d["members"], "props") or [], "minDoneness"):
+            bad.append(d["name"])
+    return bad
+
+
 def main(argv):
     if len(argv) != 2:
         print(f"usage: {argv[0]} DEFINITIONS", file=sys.stderr)
         return 2
     defs = Defs(argv[1])
     checks = [("naming", naming(defs)), ("provisional-point", provisional_points(defs)),
-              ("fct-inline", fct_inline(defs)), ("capability-unprovided", unprovided(defs))]
+              ("fct-inline", fct_inline(defs)), ("capability-unprovided", unprovided(defs)),
+              ("min-doneness-missing", min_doneness_missing(defs))]
     for label, items in checks:
         for item in items:
             print(f"{label}: {item}", file=sys.stderr)
