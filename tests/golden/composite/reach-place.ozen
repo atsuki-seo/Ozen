@@ -1,0 +1,15 @@
+// args: check
+recipe salad {
+  ingredients {
+    egg: 1 pcs
+    lettuce: 100 g
+  }
+  let layered = layer([egg |> boil(10 min), lettuce |> tear])
+}
+recipe peeledSalad {
+  ingredients {
+    egg: 1 pcs
+    lettuce: 100 g
+  }
+  let layered = layer([egg |> boil(10 min) |> peel, lettuce |> tear])
+}
