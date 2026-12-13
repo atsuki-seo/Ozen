@@ -5,6 +5,39 @@
 #include "sema_int.h"
 #include "text.h"
 
+bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out) {
+  int mass = dim_named(s, LANG(Mass)), volume = dim_named(s, LANG(Volume)), count = dim_named(s, LANG(Count));
+  if (!f->amount.known || mass < 0) {
+    return false;
+  }
+  ozni_dimvec want = {{0}};
+  want.e[mass] = 1;
+  if (dims_equal(f->amount.d, want)) {
+    *out = f->amount;
+    return true;
+  }
+  const char *key = nullptr;
+  if (volume >= 0 && f->amount.d.e[volume] == 1) {
+    key = "density";
+  } else if (count >= 0 && f->amount.d.e[count] == 1) {
+    key = "unitWeight";
+  }
+  ozni_qty k;
+  if (key == nullptr || !ozni_sema_food_prop(s, f, key, &k)) {
+    return false;
+  }
+  ozni_dimvec d = dims_combine(f->amount.d, k.d, 1);
+  if (!dims_equal(d, want)) {
+    return false;
+  }
+  ozni_ival v;
+  if (!ozni_sema_ival_mul(f->amount.v, k.v, &v)) {
+    return false;
+  }
+  *out = (ozni_qty){v, want, true};
+  return true;
+}
+
 bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out) {
   int volume = dim_named(s, LANG(Volume));
   if (!f->amount.known || volume < 0) {
@@ -18,8 +51,8 @@ bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out) {
   }
   ozni_qty m, density;
   ozni_ival v;
-  if (!ozni_sema_to_mass(s, f, &m) || !ozni_sema_food_prop(s, f, "density", &density) || !ival_divide(m.v, density.v, &v) ||
-      !dims_equal(dims_combine(m.d, density.d, -1), want)) {
+  if (!ozni_sema_to_mass(s, f, &m) || !ozni_sema_food_prop(s, f, "density", &density) ||
+      !ival_divide(m.v, density.v, &v) || !dims_equal(dims_combine(m.d, density.d, -1), want)) {
     return false;
   }
   *out = (ozni_qty){v, want, true};
@@ -39,8 +72,8 @@ static void plate_capacity(sema *s, const ozni_node *item, const food *f, ozni_i
     }
     food tmp = *f;
     tmp.amount = per;
-    ozni_qty have, need;
-    if (ozni_sema_amount_in(s, &tmp, cap, &need, &have) && ozni_rat_cmp(need.v.hi, have.v.lo) > 0) {
+    ozni_qty need;
+    if (ozni_sema_to_volume(s, &tmp, &need) && dims_equal(need.d, cap.d) && ozni_rat_cmp(need.v.hi, cap.v.lo) > 0) {
       ozni_buf pb = {.a = s->c->allocator}, cb = {.a = s->c->allocator};
       ozni_sema_put_qty(s, &pb, per);
       ozni_sema_put_qty(s, &cb, cap);

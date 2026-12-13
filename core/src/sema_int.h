@@ -521,7 +521,6 @@ void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
 bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out);
 bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
-bool ozni_sema_amount_in(sema *s, const food *f, ozni_qty q, ozni_qty *have, ozni_qty *need);
 void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
 bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);

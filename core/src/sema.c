@@ -1148,39 +1148,6 @@ bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out)
   return true;
 }
 
-bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out) {
-  int mass = dim_named(s, LANG(Mass)), volume = dim_named(s, LANG(Volume)), count = dim_named(s, LANG(Count));
-  if (!f->amount.known || mass < 0) {
-    return false;
-  }
-  ozni_dimvec want = {{0}};
-  want.e[mass] = 1;
-  if (dims_equal(f->amount.d, want)) {
-    *out = f->amount;
-    return true;
-  }
-  const char *key = nullptr;
-  if (volume >= 0 && f->amount.d.e[volume] == 1) {
-    key = "density";
-  } else if (count >= 0 && f->amount.d.e[count] == 1) {
-    key = "unitWeight";
-  }
-  ozni_qty k;
-  if (key == nullptr || !ozni_sema_food_prop(s, f, key, &k)) {
-    return false;
-  }
-  ozni_dimvec d = dims_combine(f->amount.d, k.d, 1);
-  if (!dims_equal(d, want)) {
-    return false;
-  }
-  ozni_ival v;
-  if (!ozni_sema_ival_mul(f->amount.v, k.v, &v)) {
-    return false;
-  }
-  *out = (ozni_qty){v, want, true};
-  return true;
-}
-
 /* Steps */
 
 static ozni_index step_ref(sema *s) {
@@ -4734,7 +4701,7 @@ static value make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n) 
   return out;
 }
 
-bool ozni_sema_amount_in(sema *s, const food *f, ozni_qty q, ozni_qty *have, ozni_qty *need) {
+static bool amount_in(sema *s, const food *f, ozni_qty q, ozni_qty *have, ozni_qty *need) {
   if (dims_equal(f->amount.d, q.d)) {
     *have = f->amount;
     *need = q;
@@ -4751,7 +4718,7 @@ static value eval_split(sema *s, const ozni_node *call, ozni_index fnode, value 
   }
   ozni_qty have, need;
   food left = *fv.f;
-  if (!amount_left(fv.f, &left.amount) || !ozni_sema_amount_in(s, &left, qv.q, &have, &need)) {
+  if (!amount_left(fv.f, &left.amount) || !amount_in(s, &left, qv.q, &have, &need)) {
     return unknown();
   }
   bool enough = ozni_rat_cmp(need.v.hi, have.v.lo) <= 0;
