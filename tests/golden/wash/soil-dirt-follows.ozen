@@ -1,0 +1,34 @@
+// args: debug schedule --kitchen home --options today
+// args: check --kitchen home --options today --format json --emit schedule
+action mark(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+action touch(x: Food, prev: Food? = none) -> x {
+  uses hands, CuttingSurface; takes 1 min
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+  }
+}
+recipe unwashed {
+  ingredients {
+    carrot: 1 pcs
+    cucumber: 1 pcs
+  }
+  let marked = mark(carrot)
+  let touched = touch(cucumber, marked)
+}
+recipe washed {
+  ingredients {
+    carrot: 1 pcs
+    cucumber: 1 pcs
+  }
+  let marked = carrot |> wash |> mark
+  let touched = touch(cucumber, marked)
+}
+options today {
+  cooks: 1
+}
