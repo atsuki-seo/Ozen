@@ -47,6 +47,10 @@ elif what == "no-source":
     field(find("ingredient", "Rice")["members"], "density")["annotations"] = []
 elif what == "estimates-no-source":
     field(find("extend ingredient", "Onion")["members"], "heatUp")["annotations"] = []
+elif what == "min-doneness-missing":
+    props = field(find("ingredient", "Rice")["members"], "minDoneness")
+    rice = next(m for m in find("ingredient", "Rice")["members"] if m.get("section") == "props")
+    rice["members"].remove(props)
 elif what == "quote":
     rice = find("action", "cookRice")
     cooker = next(m for m in rice["members"] if m.get("variant") == "cooker")
@@ -70,7 +74,7 @@ L=(python3 -B "$tools/lists.py" "$root/spec/coverage/concept-lists.yaml" "$root/
 expect lists-ok ' 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' "${L[@]}" "$work/defs.json"
 mutate drop-vessel
 expect lists-missing ' 1 missing;' "${L[@]}" "$work/m.json"
-expect static-ok ' 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided$' python3 -B "$tools/static.py" "$work/defs.json"
+expect static-ok ' 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided, 0 min-doneness-missing$' python3 -B "$tools/static.py" "$work/defs.json"
 mutate upper-action
 expect static-naming ' 1 naming,' python3 -B "$tools/static.py" "$work/m.json"
 mutate provisional-point
@@ -78,7 +82,9 @@ expect static-point ' 1 provisional-point,' python3 -B "$tools/static.py" "$work
 mutate fct-inline
 expect static-fct ' 1 fct-inline,' python3 -B "$tools/static.py" "$work/m.json"
 mutate unprovided
-expect static-unprovided ' 1 capability-unprovided$' python3 -B "$tools/static.py" "$work/m.json"
+expect static-unprovided ' 1 capability-unprovided,' python3 -B "$tools/static.py" "$work/m.json"
+mutate min-doneness-missing
+expect static-min-doneness ' 1 min-doneness-missing$' python3 -B "$tools/static.py" "$work/m.json"
 expect provenance-ok ' 0 without source$' python3 -B "$tools/provenance.py" "$work/defs.json"
 mutate no-source
 expect provenance-missing ' 1 without source$' python3 -B "$tools/provenance.py" "$work/m.json"
