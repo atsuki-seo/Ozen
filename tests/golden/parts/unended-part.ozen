@@ -1,0 +1,15 @@
+recipe buriPlate {
+  ingredients {
+    fish: Buri 4000 g
+    tofu: 300 g
+  }
+  let (head, collar, back, belly, frame, skin, guts, scales) = fish |> fillet
+  discard(head)
+  store(collar)
+  discard(belly)
+  discard(frame)
+  let (portion, rest) = split(tofu, 100 g)
+  let sliced = back |> cut(slice, 10 mm)
+  let washed = wash(portion)
+  let both = [sliced, washed]
+}
