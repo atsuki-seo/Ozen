@@ -546,9 +546,10 @@ The volume of an absorbing food is the two volumes summed, which a capacity comp
 in `simmer([onion, dashi], 15 min)`, and stays in the result. A food parameter that is neither
 the subject nor named by `separates` or `absorbs`, as the seasoning of `season`, is consumed by
 the step and adds nothing to the result's amount. A food the subject absorbs or consumes stays
-in it for safety: the result takes the highest `minDoneness` of those foods and their soil, so
-`stuff(tofu, chicken)` must be cooked as the chicken must, and a food made of an unwashed carrot
-has its soil, whether it absorbed it, consumed it or was converted from it.
+in it for safety as a leaf of its own, checked at its own doneness and with its own soil: it
+keeps the doneness it had, and a step whose effect raises the result's doneness raises its own,
+so raw chicken soaked into cooked rice is `undercooked` until the rice is cooked again, and
+chicken cooked with the rice is not. A food converted from an unwashed carrot has its soil.
 
 ## Serving safely
 

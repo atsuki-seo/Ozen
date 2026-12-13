@@ -365,9 +365,13 @@ windows of waiting):
   a volume (the usual ratio by volume), `400 ml` otherwise. A food parameter
   beyond the subject that names neither field is consumed by the step as at the range start (`season`'s `with:`), and
   plan 4 decides it with concentration (D16). An absorbed food, and a consumed one (a food parameter as `separates`
-  and `absorbs` name them, not an optional one), give the output their `minDoneness` and their soil, so
-  `stuff(tofu, chicken)` must be cooked as the chicken must. Each field may name several parameters, and each name is
-  checked (`TYP028` for each) (decided on the audit of P6-4). (2026-12-12, §4.3-3 of the review and R9: the water is an ingredient and
+  and `absorbs` name them, not an optional one), stays a leaf held by the output and is judged at its own doneness and
+  with its own soil: its doneness is the value after the step's effect when that effect changes `doneness` (water
+  cooked with the rice by `cookRice`), and the value it had when absorbed otherwise; it is `SAF001` below its
+  `minDoneness` and follows D10 at or above it. A later step whose effect raises the output's doneness raises the held
+  leaf's too, so `stuff(tofu, chicken) |> fry` passes. Each field may name several parameters, and each name is
+  checked (`TYP028` for each) (decided on the audit of P6-4; the held leaf's own doneness decided by the owner after
+  it, 2026-12-13: with the output's doneness, raw chicken soaked into cooked rice passed in silence). (2026-12-12, §4.3-3 of the review and R9: the water is an ingredient and
   its mass is added, without predicting how much is taken up; the field decided by recommendation in the campaign,
   2026-12-13: at the range start `cookRice([rice, water])` passes and keeps the water as a leaf of a mixture (probe 03b),
   which is not what cooking rice does.)
@@ -1004,9 +1008,9 @@ windows of waiting):
   with `discard: true` is not.
 - **S120** A food made by `make` and then changed by a step of the menu is checked at its plate (`SAF007` for a
   washed radish made dirty in the menu); one plated as made is not checked again.
-- **S121** A food absorbed by a step (`absorbs:`) or consumed by it (a food parameter named by neither field) gives
-  the output its `minDoneness` and its soil: tofu that took in raw chicken is `SAF001` until it is fried, and one that
-  took in an unwashed carrot is `SAF007` after frying.
+- **S121** A food absorbed by a step (`absorbs:`) or consumed by it (a food parameter named by neither field) stays a
+  leaf of the output for safety: tofu that took in raw chicken is `SAF001` for the chicken until it is fried, and one
+  that took in an unwashed carrot is `SAF007` after frying.
 - **S122** A conversion of several foods gives its output their soil: a paste ground from an unwashed carrot is
   `SAF007` naming `Carrot`, one ground from a washed carrot is not, and washing the paste does not remove it.
 - **S123** `absorbs:` and `separates:` read every name written: two absorbed foods both add their amounts, and each
@@ -1040,6 +1044,8 @@ windows of waiting):
   (`G-STD-MIN-DONENESS-TABLE`).
 - **S139** The text of `SAF006` fits a potato and beef as it fits an egg, and `ASM011` names a `Container` in Japanese
   and English (`renderers/test/ls-diag-kinds.test.mjs`).
+- **S141** A held leaf is judged at its own doneness: raw chicken soaked into rice that was already simmered is
+  `SAF001` for the chicken, and chicken absorbed by a step whose effect is `doneness: done` is not.
 - **S140** Minced beef seared to `surface` gives `SAF006` only, as a seared block does (a fact for §8; golden
   `safety/minced-beef`).
 
@@ -1309,6 +1315,7 @@ The goldens that are green when added, because they pin a behaviour the plan kee
 | S138 | data | `G-STD-MIN-DONENESS-TABLE`; `scripts/test-rules-docs.sh` cases `min-table-clean`, `min-table-differs`, `min-table-missing-row`, `min-table-unknown-ingredient`, `min-table-empty-input` | write `done` for `Beef` in the table | P6-4 |
 | S139 | data | `renderers/test/ls-diag-kinds.test.mjs` (`Potato`, `Container`) | keep the text about freshness | P6-4 |
 | S140 | normal | golden `safety/minced-beef` | give minced beef `SAF001` | P6-4 |
+| S141 | normal, path | golden `actiondef/absorbs-safety` (`absorbedChicken`, `cookedTogether`) | judge a held leaf by the output's doneness | P6-4 |
 
 ```bash
 diff <(sed -n '/^## 4\./,/^## 5\./p' plans/ozen-ledger-safety.md | grep -oE '\*\*S[0-9]+\*\*' | tr -d '*' | sort -u) \
@@ -1374,7 +1381,8 @@ The audit of P6-4 (an independent subagent, 2026-12-13) gave 23 findings; 22 are
   D8, S118.
 - A tuple result not checked: S119.
 - A made food changed in the menu not checked at its plate: S120.
-- An absorbed or consumed food, and the soil of a conversion, lost for safety: D13, D14, S121, S122.
+- An absorbed or consumed food, and the soil of a conversion, lost for safety: D13, D14, S121, S122; after the
+  audit, the owner decided that a held leaf is judged at its own doneness (S141).
 - `absorbs:` and `separates:` read their first name only: D13, S123.
 - A kitchen entry's quantity with an unknown unit accepted in silence: S124.
 - The rest of a food divided with `/` left unended in silence: D7, S125.
@@ -2439,7 +2447,7 @@ addition writes its line in `scripts/red-first-exceptions.txt` (D4).
 - Changed output: tests/golden/safety/raw-edible-rule.ozen --kitchen home --options today | * | new golden: Food<RawEdible> and a rule's before RawEdible read RawEdible from minDoneness (S83)
 - Changed output: tests/golden/actiondef/absorbs-field.ozen | * | the input adds an action that absorbs two foods, whose amounts both join the rice, and one that names the subject second, which is TYP028, and a run of debug ir (S123); positions move
 - Changed output: tests/golden/actiondef/separates-field.ozen | * | the input adds an action that separates two foods and one that names a time second, which is TYP028 (S123); positions move
-- Changed output: tests/golden/actiondef/absorbs-safety.ozen | * | new golden: a food absorbed or consumed by a step gives the output its minDoneness and its soil (S121)
+- Changed output: tests/golden/actiondef/absorbs-safety.ozen | * | new golden: a food absorbed or consumed by a step stays a leaf of the output, judged at its own doneness and with its own soil (S121, S141)
 - Changed output: tests/golden/actions/capacity-mixture.ozen --kitchen home | * | a quantity of a diagnostic's arguments whose decimal does not end is written to one decimal (S132)
 - Changed output: tests/golden/composite/convert-traits.ozen | * | its Mayo, without the axis doneness, contains Egg, which must be cooked, and writes no minDoneness: raw, so it is TYP013 at its name (S129)
 - Changed output: tests/golden/composite/part-exact.ozen | * | a recipe whose result is a tuple is checked element by element, so the raw rice that split leaves is SAF001 (S119)
