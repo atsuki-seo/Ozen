@@ -320,6 +320,7 @@ bool ozni_apply_levels(ozni_project *pr) {
       add_diag(&l, OZNI_D_NAM_unknownDiagnostic, 0, 0, 0, sel);
     }
   }
+  uint64_t fixed_levels = 0;
   for (ozni_index i = 0; i < total && !pr->c->oom; i++) {
     ozni_diag *d = ozni_table_at(pr->c->diags, i);
     if (d->hidden) {
@@ -337,10 +338,12 @@ bool ozni_apply_levels(ozni_project *pr) {
     if (set->strict && matches(&l, LANG_STR(strict), d)) {
       sev = OZNI_SEV_ERROR;
     }
+    size_t by = set->nlevels;
     for (size_t k = 0; k < set->nlevels; k++) {
       ozni_str sel = {set->level_names[k], (uint32_t)strlen(set->level_names[k])};
       if (matches(&l, sel, d)) {
         hide = apply_level(set->level_kinds[k], &sev);
+        by = k;
       }
     }
     note *best = innermost(&l, d);
@@ -349,14 +352,19 @@ bool ozni_apply_levels(ozni_project *pr) {
       best->used = best->used || best->level == OZNI_LEVEL_EXPECT;
     }
     ozni_str code = diag_code(&l, d);
-    bool saf = code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0 && base == OZNI_SEV_ERROR;
-    if (saf && (hide || sev != OZNI_SEV_ERROR)) {
+    bool saf = code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0 && base != OZNI_SEV_INFO;
+    if (saf && (hide || sev > base)) {
       hide = false;
-      sev = OZNI_SEV_ERROR;
+      sev = base;
       if (best != nullptr && !best->fixed) {
         best->fixed = true;
         const ozni_node *an = nd(&l, best->file, best->node);
         add_diag(&l, OZNI_D_SAF_fixedSeverity, best->file, an->span.start, an->span.end, text_of(pr->c, best->sel));
+        d = ozni_table_at(pr->c->diags, i);
+      } else if (best == nullptr && by < set->nlevels && by < 64 && (fixed_levels >> by & 1) == 0) {
+        fixed_levels |= (uint64_t)1 << by;
+        add_diag(&l, OZNI_D_SAF_fixedSeverity, 0, 0, 0,
+                 (ozni_str){set->level_names[by], (uint32_t)strlen(set->level_names[by])});
         d = ozni_table_at(pr->c->diags, i);
       }
     }
