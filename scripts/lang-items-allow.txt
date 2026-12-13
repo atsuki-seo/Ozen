@@ -6,6 +6,7 @@ frozen # the serving annotation @frozen and its property constructor; the core d
 Hardness # the type of the field hardness in estimate_fields.def; the analysis reads the name through its own table estimate_items.def, not through lang_items.def
 Length # the type of the field at of ingredient.heating in estimate_fields.def, which the analysis reads as text; the core does not name the dimension Length
 min # the built-in function min; the core does not name the unit min
+mix # the replacement that SYN018 names for a call of toss in core/src/removed.def; the core does not name the action mix
 none # the text that SYN018 gives when nothing replaces a removed syntax; the values none of cleaning and of Cleanup are reached through the table
 off # the value off of the field record in a package manifest; the core does not name the value off of StrictMode
 on # the word on of a plate statement and of a kitchen entry, the argument on of keepWarm, and the value on of the field record in a package manifest; the value on of StrictMode is reached through the table

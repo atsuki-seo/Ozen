@@ -47,6 +47,15 @@ static ozni_index child_named(const checker *k, ozni_index holder, ozni_node_kin
   return 0;
 }
 
+static ozni_index child_of_kind(const checker *k, ozni_index holder, ozni_node_kind kind) {
+  for (ozni_index c = own(k, holder)->first; c != 0; c = own(k, c)->next) {
+    if (own(k, c)->kind == kind) {
+      return c;
+    }
+  }
+  return 0;
+}
+
 static void each_expr(checker *k, ozni_index list) {
   for (ozni_index c = list != 0 ? own(k, list)->first : 0; c != 0; c = own(k, c)->next) {
     ozni_resolve_expr(&k->r, c);
@@ -92,6 +101,11 @@ static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args
       continue;
     }
     kind_at(k, place, c);
+    ozni_index call = child_of_kind(k, c, OZNI_N_CallArgs);
+    if (!args_read && call != 0) {
+      ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_TRAIT_PARENS);
+      report(k, OZNI_D_SYN_removedSyntax, own(k, c), removed.args, 2);
+    }
     bool read = args_read || declares_params(k, own(k, c)->text);
     for (ozni_index a = own(k, c)->first; !read && a != 0; a = own(k, a)->next) {
       const ozni_node *an = own(k, a);
@@ -313,6 +327,27 @@ static void types(checker *k, ozni_index type, ozni_ref_place place) {
   }
 }
 
+static void report_at(checker *k, ozni_diag_id id, uint32_t start, uint32_t end, const ozni_str *args, uint16_t nargs);
+
+static void removed_axes(checker *k, ozni_index type, uint32_t depth) {
+  for (ozni_index ta = own(k, type)->first; depth < 32 && ta != 0; ta = own(k, ta)->next) {
+    for (ozni_index alt = own(k, ta)->kind == OZNI_N_TypeArgs ? own(k, ta)->first : 0; alt != 0;
+         alt = own(k, alt)->next) {
+      for (ozni_index a = own(k, alt)->first; a != 0; a = own(k, a)->next) {
+        const ozni_node *an = own(k, a);
+        decl_ref named;
+        ozni_str args[2];
+        if (an->kind == OZNI_N_ContainsArg && an->first != 0) {
+          removed_axes(k, an->first, depth + 1);
+        } else if (an->kind == OZNI_N_StateArg && ozni_removed_named(OZNI_RK_AXIS, text(k, an->text), args) &&
+                   !ozni_defcheck_find_decl(k, k->mod, an->text, &named)) {
+          report_at(k, OZNI_D_SYN_removedSyntax, an->span.start, an->span.start + args[0].len, args, 2);
+        }
+      }
+    }
+  }
+}
+
 static void results(checker *k, ozni_index decl) {
   ozni_index output = 0;
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
@@ -324,6 +359,7 @@ static void results(checker *k, ozni_index decl) {
     if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
         nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
       kind_at(k, OZNI_REF_FOOD, t);
+      removed_axes(k, t, 0);
     }
   }
 }
@@ -1311,6 +1347,8 @@ static void declaration(checker *k, ozni_index decl) {
     defaults(k, decl);
   } else if (kind == OZNI_N_Kitchen) {
     kitchen(k, decl);
+  } else if (kind == OZNI_N_Alias && own(k, decl)->first != 0) {
+    removed_axes(k, own(k, decl)->first, 0);
   }
 }
 

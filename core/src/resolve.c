@@ -1055,8 +1055,11 @@ static found lookup_global(walker *w, ozni_index name, ozni_index file, const oz
 }
 
 static void report_undefined(walker *w, ozni_index name, ozni_index file, const ozni_node *at, bool use_name_span) {
-  ozni_str arg = str_of(w->pr->c, name);
-  if (use_name_span) {
+  ozni_str arg = str_of(w->pr->c, name), removed[2];
+  if (ozni_removed_named(OZNI_RK_AXIS, arg, removed)) {
+    uint32_t start = use_name_span && at->name_end > at->name_start ? at->name_start : at->span.start;
+    diag(w->pr, OZNI_D_SYN_removedSyntax, file, start, start + arg.len, removed, 2);
+  } else if (use_name_span) {
     diag_name(w->pr, OZNI_D_NAM_undefined, file, at, &arg, 1);
   } else {
     diag_node(w->pr, OZNI_D_NAM_undefined, file, at, &arg, 1);
@@ -1474,7 +1477,8 @@ static void resolve_action_output(walker *w, ozni_index file, ozni_index action,
     return;
   }
   const ozni_module *dm = ozni_project_find(pr, w->mod, on->text, &m, &d) ? ozni_table_get(pr->modules, m) : nullptr;
-  if (dm == nullptr || node(pr, dm->file, def_at(dm, d)->node)->kind != OZNI_N_Ingredient) {
+  ozni_node_kind k = dm != nullptr ? node(pr, dm->file, def_at(dm, d)->node)->kind : OZNI_N_File;
+  if (k != OZNI_N_Ingredient && k != OZNI_N_Alias) {
     report_undefined(w, on->text, file, on, false);
   }
 }
@@ -1622,7 +1626,11 @@ void ozni_resolve_expr(ozni_resolver *r, ozni_index expr) { resolve_expr(r, M(r-
 void ozni_resolve_type(ozni_resolver *r, ozni_index type) { resolve_types(r, M(r->pr, r->mod)->file, type); }
 
 void ozni_resolve_undefined(ozni_resolver *r, ozni_index name, uint32_t start, uint32_t end) {
-  ozni_str arg = str_of(r->pr->c, name);
+  ozni_str arg = str_of(r->pr->c, name), removed[2];
+  if (ozni_removed_named(OZNI_RK_AXIS, arg, removed)) {
+    diag(r->pr, OZNI_D_SYN_removedSyntax, M(r->pr, r->mod)->file, start, start + arg.len, removed, 2);
+    return;
+  }
   diag(r->pr, OZNI_D_NAM_undefined, M(r->pr, r->mod)->file, start, end, &arg, 1);
 }
 

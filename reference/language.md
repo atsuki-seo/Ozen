@@ -390,7 +390,7 @@ options today {
   servings: 4
   cooks: 2
   serveAt: 3600 s
-  deny: ["unusedValue"]
+  deny: [unusedValue]
 }
 ```
 
@@ -658,7 +658,8 @@ field. Every name in a definition must resolve, also in a definition that nothin
 <!-- file: taro.ozen -->
 ```ozen
 ingredient Taro : Vegetable, Peelable {
-  axes: doneness, shape, prep
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   leaves: soil
   props {
     unitWeight: 40..60 g/pcs
@@ -700,13 +701,12 @@ recipe nimono(servings: 2) {
 ```text
 ir nimono
   %1 = in taro : Taro 6 pcs
-  %2 = op wash %1 : Taro -> Taro 6 pcs [hands, Washing; 60..180 s]
-  %3 = op cut style=roughChop size=30 mm : [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op simmer time=2400 s heat=low : [HeatSource<stovetop>, Pot; 2400 s; unattended]
-info SCH009 criticalPath taro.ozen:31:8-31:14 args=["2400 s"]: critical path
-error TYP027 effectLost taro.ozen:35:27-35:31 args=["wash", "Taro"]: effect lost
-error TYP023 untilTarget taro.ozen:36:72-36:88 args=["simmer", "doneness >= done"]: until target
-result error errors=2 warnings=0 infos=1
+  %2 = op wash %1 : Taro -> Taro<surface has wet> 6 pcs [hands, Washing; 60..180 s]
+  %3 = op pare %2 : Taro<surface has wet> -> (Taro<flesh, surface has wet> 4.8..5.4 pcs, Taro<skin, surface has wet> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
+  %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, surface has wet> -> Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
+info SCH009 criticalPath taro.ozen:32:8-32:14 args=["2880 s"]: critical path
+result ok errors=0 warnings=0 infos=1
 ```
 
 The names after `:` are the parents: traits for an `ingredient`, a `trait` and a `dirt`,
@@ -1053,6 +1053,12 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
 | `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
 | `takes heating(x, simmer, 2)` | `heating()` | `until:` | `until:` on the heating step, whose time the estimates give |
+| `Food<shape: whole>`, `axes: shape` | `shape` | `form, skin, shell` | the new axes: `form: whole`, `skin: removed`, `shell: intact`, `form: pieces(dice)`; a program's own `axis shape` stays its axis |
+| `Food<prep has washed>`, `axes: prep` | `prep` | `surface, hydration` | `surface has wet`, `hydration: soaked(30 min)`, `surface has coated(Salt)`; a program's own `axis prep` stays its axis |
+| `ingredient Udon : Noodle, Allergen(wheat)` | `Trait(...)` | `Trait<...>` | the argument of a trait in angle brackets: `Allergen<wheat>` |
+| `action cook(x: Food) -> CookedRice` | `conversion of one food` | `alias of a state` | an alias of a state and an effect: `alias CookedRice = Rice<doneness: done>`, `-> x<doneness: done>`; an output that names another type stays for an action with `combine: true` or `structural: true` and for one with two or more food parameters |
+| `allow: ["vagueAmount"]` in an `options` block | `string in allow, warn, deny` | `a name` | the name without quotes: `allow: [vagueAmount]` |
+| `toss(x)`, or `toss` after a pipe | `toss()` | `mix` | `mix(x)` |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter

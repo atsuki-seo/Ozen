@@ -2381,3 +2381,21 @@ ozni_removed_row ozni_removed_get(ozni_removed r) {
   }
   return (ozni_removed_row){OZNI_RK_TOKEN, "", "", ""};
 }
+
+bool ozni_removed_named(ozni_removed_kind kind, ozni_str word, ozni_str args[2]) {
+  for (ozni_removed r = 0; r < OZNI_RM_COUNT; r++) {
+    ozni_removed_row row = ozni_removed_get(r);
+    if (row.kind == kind && word.len == strlen(row.word) && memcmp(word.p, row.word, word.len) == 0) {
+      ozni_removed_row_args found = ozni_removed_args(r);
+      args[0] = found.args[0];
+      args[1] = found.args[1];
+      return true;
+    }
+  }
+  return false;
+}
+
+ozni_removed_row_args ozni_removed_args(ozni_removed r) {
+  ozni_removed_row row = ozni_removed_get(r);
+  return (ozni_removed_row_args){{{row.word, (uint32_t)strlen(row.word)}, {row.instead, (uint32_t)strlen(row.instead)}}};
+}

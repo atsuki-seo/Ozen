@@ -1249,8 +1249,12 @@ static bool other_than_set(sema *s, ozni_index file, ozni_index name) {
 static void check_effect_value(sema *s, ozni_index file, ozni_index anode, const ozni_node *an) {
   ozni_index xf, xn;
   if (!ozni_sema_find_axis(s, file, an->text, &xf, &xn)) {
-    ozni_str arg = S(s, an->text);
-    diag_node(s, OZNI_D_NAM_undefined, file, an, &arg, 1);
+    ozni_str arg = S(s, an->text), removed[2];
+    if (ozni_removed_named(OZNI_RK_AXIS, arg, removed)) {
+      ozni_sema_diag(s, OZNI_D_SYN_removedSyntax, file, an->span.start, an->span.start + arg.len, removed, 2);
+    } else {
+      diag_node(s, OZNI_D_NAM_undefined, file, an, &arg, 1);
+    }
     return;
   }
   if (an->first == 0) {
@@ -1271,12 +1275,55 @@ static void check_effect_value(sema *s, ozni_index file, ozni_index anode, const
   }
 }
 
+static bool action_param(const sema *s, ozni_index file, ozni_index anode, ozni_index name) {
+  for (ozni_index c = anode != 0 ? nd(s, file, anode)->first : 0; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Param && nd(s, file, c)->text == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool one_food_in(sema *s, ozni_index file, ozni_index anode) {
+  if (field_on(s, file, anode, "combine") || field_on(s, file, anode, "structural")) {
+    return false;
+  }
+  uint32_t foods = 0, lists = 0;
+  for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {
+    if (nd(s, file, c)->kind == OZNI_N_Param) {
+      foods += ozni_sema_food_param(s, file, c);
+      lists += ozni_sema_food_list_param(s, file, c);
+    }
+  }
+  return foods == 1 && lists == 0;
+}
+
+static ozni_node_kind output_kind(sema *s, ozni_index file, ozni_index anode, const ozni_node *on) {
+  ozni_index df, dn;
+  if (on->kind != OZNI_N_TypeRef || action_param(s, file, anode, on->text) ||
+      !ozni_sema_find_from(s, file, on->text, &df, &dn)) {
+    return OZNI_N_File;
+  }
+  return nd(s, df, dn)->kind;
+}
+
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out) {
   const ozni_node *on = nd(s, file, out);
   if (on->kind == OZNI_N_TupleType) {
     for (ozni_index c = on->first; c != 0; c = nd(s, file, c)->next) {
       ozni_sema_check_output(s, file, anode, c);
     }
+    return;
+  }
+  ozni_node_kind made = output_kind(s, file, anode, on);
+  if ((made == OZNI_N_Ingredient || made == OZNI_N_Alias) && one_food_in(s, file, anode)) {
+    ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_CONVERSION);
+    ozni_sema_diag(s, OZNI_D_SYN_removedSyntax, file, on->span.start, on->span.end, removed.args, 2);
+    return;
+  }
+  if (made == OZNI_N_Alias) {
+    ozni_str arg = S(s, on->text);
+    diag_node(s, OZNI_D_NAM_undefined, file, on, &arg, 1);
     return;
   }
   ozni_index targs = 0;
@@ -1318,15 +1365,6 @@ void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_ind
       effect_form(s, file, anode, an->span.start, an->span.end);
     }
   }
-}
-
-static bool action_param(const sema *s, ozni_index file, ozni_index anode, ozni_index name) {
-  for (ozni_index c = anode != 0 ? nd(s, file, anode)->first : 0; c != 0; c = nd(s, file, c)->next) {
-    if (nd(s, file, c)->kind == OZNI_N_Param && nd(s, file, c)->text == name) {
-      return true;
-    }
-  }
-  return false;
 }
 
 static void check_arg_value(sema *s, ozni_index file, ozni_index anode, ozni_index xfile, ozni_index param,

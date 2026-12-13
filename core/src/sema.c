@@ -727,12 +727,6 @@ static bool defined_anywhere(sema *s, ozni_index name) {
   return found;
 }
 
-static bool field_on(const sema *s, ozni_index file, ozni_index decl, const char *name) {
-  ozni_index f = field_first(s, file, decl, name);
-  ozni_index v = f != 0 ? nd(s, file, f)->first : 0;
-  return v != 0 && !(nd(s, file, v)->kind == OZNI_N_Bool && str_is(S(s, nd(s, file, v)->text), "false"));
-}
-
 ozni_index ozni_sema_section_field(const sema *s, ozni_index file, ozni_index decl, const char *section,
                                    const char *name) {
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
@@ -1908,16 +1902,22 @@ static bool food_ref(sema *s, ozni_index file, ozni_index name) {
   return str_is(S(s, name), LANG(Food));
 }
 
-static bool food_param(sema *s, ozni_index afile, ozni_index param) {
+bool ozni_sema_food_param(sema *s, ozni_index afile, ozni_index param) {
   ozni_index type = field_type_node(s, afile, param);
   return type != 0 && nd(s, afile, type)->kind == OZNI_N_TypeRef && food_ref(s, afile, nd(s, afile, type)->text);
+}
+
+bool ozni_sema_food_list_param(sema *s, ozni_index afile, ozni_index param) {
+  ozni_index type = field_type_node(s, afile, param);
+  ozni_index item = type != 0 && nd(s, afile, type)->kind == OZNI_N_ListType ? nd(s, afile, type)->first : 0;
+  return item != 0 && nd(s, afile, item)->kind == OZNI_N_TypeRef && food_ref(s, afile, nd(s, afile, item)->text);
 }
 
 ozni_index ozni_sema_output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output) {
   const ozni_node *on = nd(s, afile, output);
   for (ozni_index c = on->kind == OZNI_N_TypeRef ? nd(s, afile, anode)->first : 0; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Param && nd(s, afile, c)->text == on->text) {
-      return food_param(s, afile, c) ? c : 0;
+      return ozni_sema_food_param(s, afile, c) ? c : 0;
     }
   }
   return 0;
@@ -4461,8 +4461,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     for (uint32_t k = 0; k < np; k++) {
       if (pnames[k] == nd(s, afile, output)->text) {
         named = true;
-        out =
-            params[k].kind == V_FOOD && food_param(s, afile, pnodes[k]) ? ozni_sema_food_copy(s, params[k].f) : nullptr;
+        bool food_in = params[k].kind == V_FOOD && ozni_sema_food_param(s, afile, pnodes[k]);
+        out = food_in ? ozni_sema_food_copy(s, params[k].f) : nullptr;
         from = k;
       }
     }

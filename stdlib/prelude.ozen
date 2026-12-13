@@ -19,8 +19,6 @@ unit degC : Temperature = base
 unit pcs : Count = base
 axis doneness : ordered { raw, surface, par, done }
 axis browning : ordered { none, light, golden, dark, charred }
-axis shape : { whole, peeled, inShell, cracked, beaten, cut(style: CutStyle, size: Length), pureed }
-axis prep : set { washed, soaked(time: Time), salted, marinated(with: Sauce) }
 axis cleaning : ordered { none, rinse, wash, soakThenWash }
 axis form : { whole, clumped, pieces(style: CutStyle, size: Length), blended, foam, dissolved }
 axis skin : { intact, removed }

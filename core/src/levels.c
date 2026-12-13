@@ -245,6 +245,11 @@ static void check_option_names(levels *l, ozni_index file, ozni_index options) {
       const ozni_node *vn = nd(l, file, v);
       if (vn->kind == OZNI_N_Name && !known(l, text_of(l->c, vn->text))) {
         add_diag(l, OZNI_D_NAM_unknownDiagnostic, file, vn->span.start, vn->span.end, text_of(l->c, vn->text));
+      } else if (vn->kind == OZNI_N_String) {
+        ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_OPTIONS_STRING);
+        if (!ozni_diag_add(l->c, OZNI_D_SYN_removedSyntax, vn->span, 0, removed.args, 2)) {
+          l->c->oom = true;
+        }
       }
     }
   }

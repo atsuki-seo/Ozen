@@ -52,6 +52,10 @@ typedef enum ozni_removed_kind : uint8_t {
   OZNI_RK_TOKEN,
   OZNI_RK_CALL,
   OZNI_RK_FIELD,
+  OZNI_RK_AXIS,
+  OZNI_RK_ARGS,
+  OZNI_RK_OUTPUT,
+  OZNI_RK_STRING,
 } ozni_removed_kind;
 
 typedef enum ozni_removed : uint8_t {
@@ -68,6 +72,10 @@ typedef struct ozni_removed_row {
   const char *instead;
 } ozni_removed_row;
 
+typedef struct ozni_removed_row_args {
+  ozni_str args[2];
+} ozni_removed_row_args;
+
 typedef struct ozni_ast {
   ozni_table *nodes;
   ozni_index root;
@@ -78,6 +86,8 @@ const char *ozni_node_kind_name(ozni_node_kind k);
 const char *ozni_decl_word(ozni_node_kind k);
 const char *ozni_rule_name(ozni_rule r);
 ozni_removed_row ozni_removed_get(ozni_removed r);
+ozni_removed_row_args ozni_removed_args(ozni_removed r);
+bool ozni_removed_named(ozni_removed_kind kind, ozni_str word, ozni_str args[2]);
 const ozni_node *ozni_node_get(const ozni_ast *ast, ozni_index i);
 
 [[nodiscard]] bool ozni_parse(ozni_ctx *c, ozni_index file, ozni_ast *ast);

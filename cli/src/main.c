@@ -673,7 +673,7 @@ static char *cli_options_text(const char *base, size_t base_len, bool levels, si
       snprintf(line, sizeof line, "  %s: [", lnames[k]);
       appends(&buf, &len, &cap, line);
       for (size_t i = 0; i < opt.levels[k].n; i++) {
-        snprintf(line, sizeof line, "%s\"%s\"", i == 0 ? "" : ", ", opt.levels[k].items[i]);
+        snprintf(line, sizeof line, "%s%s", i == 0 ? "" : ", ", opt.levels[k].items[i]);
         appends(&buf, &len, &cap, line);
       }
       appends(&buf, &len, &cap, "]\n");

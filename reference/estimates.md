@@ -82,7 +82,8 @@ definition of the project with the same name replaces the package's, as for any 
 <!-- file: taro.ozen -->
 ```ozen
 ingredient Taro : Vegetable, Peelable {
-  axes: doneness, shape, prep
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
   props {
     unitWeight: 40..60 g/pcs
   }

@@ -569,6 +569,8 @@ void ozni_sema_put_value(sema *s, ozni_buf *b, const value *v);
 bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfile, ozni_index pnode, ozni_index name,
                        uint32_t depth);
 ozni_index ozni_sema_output_param(sema *s, ozni_index afile, ozni_index anode, ozni_index output);
+bool ozni_sema_food_param(sema *s, ozni_index afile, ozni_index param);
+bool ozni_sema_food_list_param(sema *s, ozni_index afile, ozni_index param);
 value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
                         uint32_t np);
 void ozni_sema_food_axes(sema *s, food *f);
@@ -668,6 +670,12 @@ static inline ozni_index field_first(const sema *s, ozni_index file, ozni_index 
     }
   }
   return 0;
+}
+
+static inline bool field_on(const sema *s, ozni_index file, ozni_index decl, const char *name) {
+  ozni_index f = field_first(s, file, decl, name);
+  ozni_index v = f != 0 ? nd(s, file, f)->first : 0;
+  return v != 0 && !(nd(s, file, v)->kind == OZNI_N_Bool && str_is(S(s, nd(s, file, v)->text), "false"));
 }
 
 static inline bool composite(const food *f) { return f->comps != nullptr; }
