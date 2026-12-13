@@ -8,6 +8,16 @@ action stuff(x: Food, filling: Food) -> x {
   uses hands
   takes 1 min
 }
+action soakRice(x: Rice, liquid: Food) -> x {
+  absorbs: liquid
+  uses hands
+  takes 1 min
+}
+action cookTogether(x: Rice, liquid: Food) -> x<doneness: done> {
+  absorbs: liquid
+  uses hands
+  takes 20 min
+}
 recipe steepedChicken {
   ingredients {
     tofu: Tofu 300 g
@@ -56,4 +66,18 @@ recipe stuffedCarrot {
     carrot: Carrot 1 pcs
   }
   let dish = stuff(tofu, carrot) |> fry(5 min)
+}
+recipe absorbedChicken {
+  ingredients {
+    rice: Rice 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = soakRice(rice |> wash |> simmer(20 min), chicken)
+}
+recipe cookedTogether {
+  ingredients {
+    rice: Rice 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = cookTogether(rice |> wash, chicken)
 }
