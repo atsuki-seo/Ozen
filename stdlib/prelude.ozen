@@ -286,7 +286,7 @@ ingredient Rice : Grain {
     density: 0.77..0.87 g/ml @source(nadvornikovaRice2018)
   }
 }
-ingredient SteamedNoodles : Noodle, Allergen(wheat) {
+ingredient SteamedNoodles : Noodle, Allergen<wheat> {
   axes: doneness, browning, form, surface, hydration, temp
   initial: { doneness: done, form: clumped, temp: room }
   leaves: starch, allergen
@@ -294,7 +294,7 @@ ingredient SteamedNoodles : Noodle, Allergen(wheat) {
     unitWeight: 140..160 g/pcs @source(provisional)
   }
 }
-ingredient Naan : Grain, Allergen(wheat), Allergen(milk) {
+ingredient Naan : Grain, Allergen<wheat>, Allergen<milk> {
   axes: doneness, browning, form, surface, temp
   initial: { doneness: done, temp: room }
   leaves: allergen
@@ -377,7 +377,7 @@ ingredient Beef : Meat, Hazard, SkinEdible {
     leg
   }
 }
-ingredient Egg : Hazard, Refrigerated, Allergen(egg) {
+ingredient Egg : Hazard, Refrigerated, Allergen<egg> {
   axes: doneness, form, shell, surface, hydration, temp
   initial: { temp: chilled }
   leaves: rawEgg, allergen
@@ -511,7 +511,7 @@ ingredient Oil : Seasoning, Liquid {
     density: 0.91..0.92 g/ml @source(nisshinOillioOilQa)
   }
 }
-ingredient CurryRoux : Seasoning, Allergen(wheat), Allergen(milk) {
+ingredient CurryRoux : Seasoning, Allergen<wheat>, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { doneness: done, temp: room }
   leaves: stain, oil, allergen
@@ -532,12 +532,12 @@ ingredient Dressing : Seasoning, Sauce, RawEdible {
     density: 15..17 g/tbsp @source(nibiohnWeightTable)
   }
 }
-ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen(milk) {
+ingredient VanillaIce : Dairy, Frozen, RawEdible, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: frozen }
   leaves: allergen, starch
 }
-ingredient Cream : Dairy, Refrigerated, RawEdible, Liquid, Allergen(milk) {
+ingredient Cream : Dairy, Refrigerated, RawEdible, Liquid, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: chilled }
   leaves: oil, allergen
@@ -577,7 +577,7 @@ ingredient Cornflakes : Grain, RawEdible {
   initial: { temp: room }
   leaves: light
 }
-ingredient ChocolateSauce : Sauce, RawEdible, Allergen(milk) {
+ingredient ChocolateSauce : Sauce, RawEdible, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: starch, allergen
@@ -585,7 +585,7 @@ ingredient ChocolateSauce : Sauce, RawEdible, Allergen(milk) {
     density: 1.20..1.40 g/ml @source(provisional)
   }
 }
-ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen(milk) {
+ingredient Milk : Dairy, Liquid, Refrigerated, RawEdible, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
   leaves: light, allergen
