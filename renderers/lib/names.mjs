@@ -288,6 +288,7 @@ export const ARG_KINDS = {
   cutSizeKey: [],
   checkForm: [],
   effectMissing: ['action'],
+  duplicateAction: ['action', 'action'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

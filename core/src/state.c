@@ -1366,6 +1366,129 @@ void ozni_sema_check_effect_shown(sema *s, ozni_index file, ozni_index anode) {
   }
 }
 
+static bool same_text(ozni_str a, ozni_str b) {
+  uint32_t i = 0, j = 0;
+  for (;;) {
+    while (i < a.len && (a.p[i] == ' ' || a.p[i] == '\t' || a.p[i] == '\n' || a.p[i] == '\r')) {
+      i++;
+    }
+    while (j < b.len && (b.p[j] == ' ' || b.p[j] == '\t' || b.p[j] == '\n' || b.p[j] == '\r')) {
+      j++;
+    }
+    if (i == a.len || j == b.len) {
+      return i == a.len && j == b.len;
+    }
+    if (a.p[i++] != b.p[j++]) {
+      return false;
+    }
+  }
+}
+
+typedef struct {
+  ozni_index file, node;
+} decl_at;
+
+static ozni_index next_member(sema *s, decl_at d, ozni_index c, ozni_node_kind kind, const char *field) {
+  for (c = c == 0 ? nd(s, d.file, d.node)->first : nd(s, d.file, c)->next; c != 0; c = nd(s, d.file, c)->next) {
+    const ozni_node *cn = nd(s, d.file, c);
+    if (cn->kind == kind && (field == nullptr || str_is(S(s, cn->text), field))) {
+      return c;
+    }
+  }
+  return 0;
+}
+
+static ozni_str member_text(sema *s, decl_at d, ozni_index c, bool type) {
+  if (c == 0) {
+    return (ozni_str){"", 0};
+  }
+  ozni_index shown = type ? field_type_node(s, d.file, c) : c;
+  return shown != 0 ? src_text(s, d.file, nd(s, d.file, shown)) : (ozni_str){"", 0};
+}
+
+static bool same_members(sema *s, decl_at a, decl_at b, ozni_node_kind kind, const char *field, bool names) {
+  ozni_index x = next_member(s, a, 0, kind, field), y = next_member(s, b, 0, kind, field);
+  while (x != 0 && y != 0) {
+    if ((names && nd(s, a.file, x)->text != nd(s, b.file, y)->text) ||
+        !same_text(member_text(s, a, x, kind == OZNI_N_Param), member_text(s, b, y, kind == OZNI_N_Param))) {
+      return false;
+    }
+    x = next_member(s, a, x, kind, field);
+    y = next_member(s, b, y, kind, field);
+  }
+  return x == 0 && y == 0;
+}
+
+static bool same_place(sema *s, decl_at a, decl_at b) {
+  return same_members(s, a, b, OZNI_N_Uses, nullptr, false) &&
+         same_members(s, a, b, OZNI_N_Field, "leaves", false);
+}
+
+static bool same_variants(sema *s, decl_at a, decl_at b) {
+  ozni_index x = next_member(s, a, 0, OZNI_N_Variant, nullptr), y = next_member(s, b, 0, OZNI_N_Variant, nullptr);
+  while (x != 0 && y != 0) {
+    if (nd(s, a.file, x)->text != nd(s, b.file, y)->text ||
+        !same_place(s, (decl_at){a.file, x}, (decl_at){b.file, y})) {
+      return false;
+    }
+    x = next_member(s, a, x, OZNI_N_Variant, nullptr);
+    y = next_member(s, b, y, OZNI_N_Variant, nullptr);
+  }
+  return x == 0 && y == 0;
+}
+
+static bool same_action(sema *s, decl_at a, decl_at b) {
+  static const char *const marks[] = {"waits", "joins", "combine", "structural"};
+  for (uint32_t k = 0; k < sizeof marks / sizeof marks[0]; k++) {
+    if (field_on(s, a.file, a.node, marks[k]) != field_on(s, b.file, b.node, marks[k])) {
+      return false;
+    }
+  }
+  ozni_index x = next_member(s, a, 0, OZNI_N_Output, nullptr), y = next_member(s, b, 0, OZNI_N_Output, nullptr);
+  return (x == 0) == (y == 0) &&
+         (x == 0 || same_text(member_text(s, a, nd(s, a.file, x)->first, false),
+                              member_text(s, b, nd(s, b.file, y)->first, false))) &&
+         same_members(s, a, b, OZNI_N_Param, nullptr, true) && same_place(s, a, b) && same_variants(s, a, b);
+}
+
+static bool action_of(sema *s, ozni_index mi, ozni_index d, decl_at *out) {
+  const ozni_module *m = mod_at(s, mi);
+  *out = (decl_at){m->file, def_at(s, mi, d)->node};
+  return nd(s, out->file, out->node)->kind == OZNI_N_Action && next_member(s, *out, 0, OZNI_N_Steps, nullptr) == 0;
+}
+
+static void duplicate_of(sema *s, decl_at later, ozni_index upto_mod, ozni_index upto_def, bool std) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    bool before = m->is_std != std || mi < upto_mod;
+    ozni_index count = before ? ozni_table_count(m->defs) : mi == upto_mod ? upto_def : 0;
+    for (ozni_index d = 0; (m->is_std || !std) && d < count; d++) {
+      decl_at earlier;
+      if (!action_of(s, mi, d, &earlier) ||
+          nd(s, earlier.file, earlier.node)->text == nd(s, later.file, later.node)->text ||
+          !same_action(s, earlier, later)) {
+        continue;
+      }
+      const ozni_node *ln = nd(s, later.file, later.node);
+      ozni_str args[2] = {S(s, ln->text), S(s, nd(s, earlier.file, earlier.node)->text)};
+      ozni_sema_diag(s, OZNI_D_TYP_duplicateAction, later.file, ln->name_start, ln->name_end, args, 2);
+      return;
+    }
+  }
+}
+
+void ozni_sema_check_duplicates(sema *s, bool std) {
+  for (ozni_index mi = 0; mi < ozni_table_count(s->pr->modules); mi++) {
+    const ozni_module *m = mod_at(s, mi);
+    for (ozni_index d = 0; m->is_std == std && d < ozni_table_count(m->defs); d++) {
+      decl_at later;
+      if (action_of(s, mi, d, &later)) {
+        duplicate_of(s, later, mi, d, std);
+      }
+    }
+  }
+}
+
 void ozni_sema_check_list_params(sema *s, ozni_index file, ozni_index anode) {
   if (field_on(s, file, anode, "combine")) {
     return;

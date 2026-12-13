@@ -61,6 +61,16 @@ uses_vessel
 output_changes
 shows_effect
 ozni_sema_check_effect_shown
+same_text
+next_member
+member_text
+same_members
+same_place
+same_variants
+same_action
+action_of
+duplicate_of
+ozni_sema_check_duplicates
 ozni_sema_check_output
 action_param
 check_arg_value

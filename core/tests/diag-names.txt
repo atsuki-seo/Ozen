@@ -155,3 +155,4 @@ EST:reversedData
 EST:cutSizeKey
 TYP:checkForm
 TYP:effectMissing
+TYP:duplicateAction

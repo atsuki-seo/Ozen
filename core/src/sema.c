@@ -8980,6 +8980,7 @@ void ozni_sema_check_definitions(sema *s, bool std) {
       }
     }
   }
+  ozni_sema_check_duplicates(s, std);
 }
 
 typedef struct {
