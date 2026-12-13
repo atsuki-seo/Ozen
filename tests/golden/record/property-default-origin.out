@@ -1,0 +1,21 @@
+record gruel checks=off
+  source -
+  lines -
+  servings stated
+  ingredient rice stated
+  amount rice stated
+  step %2 stick stated
+  duration %2 definition
+  step %3 plate stated
+result ok errors=0 warnings=0 infos=0
+exit 0
+schedule gruel level=2 cooks=1
+  0..120 (120) %2 stick by cook1 [pot#1]
+  120..180 (138) %3 plate perPerson by cook1 [bowl#1]
+  180..1980 (780) soak pot#1 after starch unattended [pot#1]
+  1980..2160 (2040) wash pot#1 after starch by cook1 [sink#1, pot#1]
+  2160..2190 (2178) wash bowl#1 after use by cook1 [sink#1, bowl#1]
+  serve meal at 180
+  total 2190
+result ok errors=0 warnings=0 infos=0
+exit 0

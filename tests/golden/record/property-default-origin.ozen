@@ -1,0 +1,27 @@
+// args: debug record --kitchen home --options today
+// args: debug schedule --kitchen home --options today
+action stick(x: Food) -> x<doneness: done> {
+  uses hands, Pot; takes 2 min
+  leaves: starch on Pot
+}
+recipe gruel(servings: 1) {
+  ingredients { rice: 100 g }
+  let thick = stick(rice)
+  serve meal {
+    plate perPerson on Bowl { thick }
+  }
+}
+kitchen home {
+  places {
+    sink: Sink
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: Bowl
+  }
+}
+options today {
+  cleanup: afterMeal
+}

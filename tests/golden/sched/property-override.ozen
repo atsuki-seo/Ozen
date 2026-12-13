@@ -1,0 +1,54 @@
+// args: debug schedule --entry dinner --kitchen home --options today
+action stewY(stewPork: Food) -> stewPork<doneness: done> {
+  uses hands; takes 40 min
+}
+action stick(x: Food) -> x {
+  uses hands, Pot; takes 2 min
+  leaves: starch on Pot
+}
+recipe clearSoup {
+  ingredients {
+    dashi: 300 ml
+  }
+  let rested = rest(dashi, 10 min)
+}
+recipe porkStew {
+  ingredients {
+    pork: 300 g
+  }
+  let stewed = stewY(pork)
+}
+recipe gruel {
+  ingredients {
+    rice: 100 g
+  }
+  let thick = stick(rice)
+}
+menu dinner {
+  let soupBowl = make clearSoup
+  let stewBowl = make porkStew
+  let gruelBowl = make gruel
+  serve main {
+    plate perPerson on SoupBowl { soupBowl }
+    plate perPerson on DeepPlate { stewBowl }
+    plate perPerson on Bowl { gruelBowl }
+  }
+}
+kitchen home {
+  places {
+    sink: Sink
+  }
+  tools {
+    pot: Pot { soakTime: 5 min }
+  }
+  tableware {
+    soupBowl: SoupBowl
+    deepPlate: DeepPlate
+    bowl: Bowl { washTime: 1 min }
+  }
+}
+options today {
+  cooks: 1
+  cleanup: afterMeal
+  longWait: 60 min
+}

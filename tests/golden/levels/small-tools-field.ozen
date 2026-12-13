@@ -1,0 +1,22 @@
+// args: check --entry greenSalad --kitchen home --options today
+// args: check --entry greenSalad --kitchen bare --options today
+recipe greenSalad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let tossed = mix(lettuce)
+}
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  smallTools: Peeler, Whisk
+}
+kitchen bare {
+  places {
+    stove: IHStove
+  }
+}
+options today {
+  cooks: 1
+}

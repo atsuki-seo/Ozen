@@ -1,0 +1,18 @@
+schedule dinner level=2 cooks=1
+  0..600 (600) %2 rest unattended
+  0..2400 (2400) %4 stewY by cook1
+  2400..2520 (2520) %6 stick by cook1 [pot#1]
+  2520..2580 (2538) %7 plate perPerson by cook1 [soupBowl#1]
+  2580..2640 (2598) %8 plate perPerson by cook1 [deepPlate#1]
+  2640..2700 (2658) %9 plate perPerson by cook1 [bowl#1]
+  2700..4500 (3300) soak pot#1 after starch unattended [pot#1]
+  4500..4680 (4560) wash pot#1 after starch by cook1 [sink#1, pot#1]
+  4680..4710 (4698) wash soupBowl#1 after use by cook1 [sink#1, soupBowl#1]
+  4710..4740 (4728) wash deepPlate#1 after use by cook1 [sink#1, deepPlate#1]
+  4740..4770 (4758) wash bowl#1 after use by cook1 [sink#1, bowl#1]
+  serve main at 2700
+  total 4770
+info ASM007 provisionalValue property-defaults.ozen:32:5-32:45 args=["plate"]: provisional value
+info SCH008 longWait property-defaults.ozen:32:35-32:43 args=["soupBowl", "2100 s"]: long wait
+result ok errors=0 warnings=0 infos=2
+exit 0

@@ -8,12 +8,10 @@ error NAM024 reservedName reserved-each-kind.ozen:8:1-8:31 args=["Cleanup"]: res
 error NAM024 reservedName reserved-each-kind.ozen:9:1-9:86 args=["Mixture"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:10:1-13:2 args=["plate"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:14:1-16:2 args=["Options"]: reserved name
-error NAM024 reservedName reserved-each-kind.ozen:17:1-17:27 args=["longWait"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:18:1-21:2 args=["provisional"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:22:1-27:2 args=["layer"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:28:1-32:2 args=["Vessel"]: reserved name
 error NAM024 reservedName reserved-each-kind.ozen:33:1-35:2 args=["sameTool"]: reserved name
 info SCH009 criticalPath reserved-each-kind.ozen:36:8-36:13 args=["120 s"]: critical path
-error NAM024 reservedName reserved-each-kind.ozen:42:1-42:46 args=["soakTime"]: reserved name
-result error errors=16 warnings=0 infos=1
+result error errors=14 warnings=0 infos=1
 exit 1

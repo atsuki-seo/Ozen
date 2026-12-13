@@ -1,0 +1,10 @@
+info ASM002 noPlating small-tools-field.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM007 provisionalValue small-tools-field.ozen:7:16-7:28 args=["mix"]: provisional value
+error KIT002 requiresUnmet small-tools-field.ozen:7:16-7:28 args=["MixingBowl"]: requires unmet
+result error errors=1 warnings=0 infos=2
+exit 1
+info ASM002 noPlating small-tools-field.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM008 smallToolsAssumed small-tools-field.ozen:3:8-3:18 args=["MixingBowl"]: small tools assumed
+info ASM007 provisionalValue small-tools-field.ozen:7:16-7:28 args=["mix"]: provisional value
+result ok errors=0 warnings=0 infos=3
+exit 0
