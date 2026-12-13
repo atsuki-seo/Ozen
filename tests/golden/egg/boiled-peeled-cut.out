@@ -1,8 +1,10 @@
 recipe eggSlices
   egg : Egg 1 pcs
-  %1 = boil(egg, 600 s) : Egg<doneness: done> 1 pcs
-  %2 = peel(%1) : Egg<doneness: done, shell: open> 1 pcs
-  %3 = cut(%2, slice, 5 mm) : Egg<doneness: done, form: pieces(slice, 5 mm), shell: open> 1 pcs
-info SCH009 criticalPath boiled-peeled-cut.ozen:2:8-2:17 args=["900 s"]: critical path
+  boilingWater : Water 1000 ml
+  %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %2 = boil(egg, %1, 600 s) : Egg<doneness: done> 1 pcs
+  %3 = peel(%2) : Egg<doneness: done, shell: open> 1 pcs
+  %4 = cut(%3, slice, 5 mm) : Egg<doneness: done, form: pieces(slice, 5 mm), shell: open> 1 pcs
+info SCH009 criticalPath boiled-peeled-cut.ozen:2:8-2:17 args=["1500 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

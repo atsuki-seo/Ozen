@@ -1,4 +1,4 @@
-info SCH009 criticalPath parboil-par.ozen:1:8-1:21 args=["180 s"]: critical path
-warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:41 args=["Egg"]: lightly cooked
+info SCH009 criticalPath parboil-par.ozen:1:8-1:21 args=["780 s"]: critical path
+warning SAF006 lightlyCooked parboil-par.ozen:3:20-3:66 args=["Egg"]: lightly cooked
 result ok errors=0 warnings=1 infos=1
 exit 0

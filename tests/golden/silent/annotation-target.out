@@ -1,5 +1,5 @@
 info SCH009 criticalPath annotation-target.ozen:2:8-2:12 args=["360 s"]: critical path
-error TYP017 annotationTarget annotation-target.ozen:6:35-6:48 args=["vessel"]: annotation target
-error TYP017 annotationTarget annotation-target.ozen:7:35-7:46 args=["unattended"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:6:37-6:50 args=["vessel"]: annotation target
+error TYP017 annotationTarget annotation-target.ozen:7:37-7:48 args=["unattended"]: annotation target
 result error errors=2 warnings=0 infos=1
 exit 1

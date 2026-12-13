@@ -14,7 +14,7 @@ recipe misoSoup(servings: Count = 2) {
   ingredients {
     dashi: 150 ml * servings
   }
-  let soup = boil(dashi, 5 min)
+  let soup = simmer(dashi, 5 min)
   serve main {
     plate perPerson on SoupBowl { soup }
   }

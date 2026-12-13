@@ -3,7 +3,8 @@ recipe parboiledCarrotAndOnion {
   ingredients {
     carrot: 1 pcs
     onion: 1 pcs
+    boilingWater: Water 1 L
   }
-  let boiled = boil(carrot, 15 min)
+  let boiled = boil(carrot, boilWater(boilingWater), 15 min)
   let both = simmer([boiled, onion], 5 min, until: doneness >= par)
 }

@@ -1,5 +1,5 @@
-info SCH009 criticalPath reach-place.ozen:2:8-2:13 args=["780 s"]: critical path
-error TYP006 stateRequired reach-place.ozen:7:24-7:43 args=["layer", "x", "egg |> boil(10 min)"]: state required
-info SCH009 criticalPath reach-place.ozen:9:8-9:19 args=["900 s"]: critical path
+info SCH009 criticalPath reach-place.ozen:2:8-2:13 args=["1380 s"]: critical path
+error TYP006 stateRequired reach-place.ozen:8:24-8:68 args=["layer", "x", "egg |> boil(boilWater(boilingWater), 10 min)"]: state required
+info SCH009 criticalPath reach-place.ozen:10:8-10:19 args=["1500 s"]: critical path
 result error errors=1 warnings=0 infos=2
 exit 1

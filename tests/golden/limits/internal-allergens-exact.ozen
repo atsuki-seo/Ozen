@@ -4,6 +4,6 @@ ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, 
   initial: { temp: room }
 }
 recipe dish(servings: 1) {
-  ingredients { odd: Odd 100 g }
-  let done = odd |> boil(3 min)
+  ingredients { odd: Odd 100 g, boilingWater: Water 1 L }
+  let done = odd |> boil(boilWater(boilingWater), 3 min)
 }

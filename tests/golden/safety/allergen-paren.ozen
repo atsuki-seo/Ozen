@@ -5,8 +5,8 @@ ingredient UdonA : Noodle, Allergen<wheat> {
   leaves: allergen
 }
 recipe udon(servings: 1) {
-  ingredients { noodles: UdonA 200 g }
-  let boiled = noodles |> boil(3 min)
+  ingredients { noodles: UdonA 200 g, boilingWater: Water 1 L }
+  let boiled = noodles |> boil(boilWater(boilingWater), 3 min)
 }
 menu lunch(people: 1) {
   let bowl = make udon

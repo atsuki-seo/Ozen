@@ -5,7 +5,7 @@ recipe soup(servings: Count = 2) {
   ingredients {
     dashi: Dashi 400 ml @lines(heading: 1, step: 1)
   }
-  let boiled = boil(dashi, 5 min) @cue @source(step: 3) @notRecorded(note: 1)
+  let boiled = simmer(dashi, 5 min) @cue @source(step: 3) @notRecorded(note: 1)
   serve main {
     plate perPerson on SoupBowl { boiled @supplied(impliedStep, reason: "not written") }
   }

@@ -14,15 +14,19 @@ recipe typedList {
   ingredients {
     pork: 100 g
     more: Pork 100 g
+    boilingWater: Water 1 L
+    boilingWater2: Water 1 L
   }
-  porkOnly([boil(pork, 5 min), boil(more, 5 min)])
+  porkOnly([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
 }
 recipe typedBound {
   ingredients {
     pork: 100 g
     more: Pork 100 g
+    boilingWater: Water 1 L
+    boilingWater2: Water 1 L
   }
-  let mixed = combine([boil(pork, 5 min), boil(more, 5 min)])
+  let mixed = combine([boil(pork, boilWater(boilingWater), 5 min), boil(more, boilWater(boilingWater2), 5 min)])
   porkOnly(mixed)
 }
 recipe aliasList {

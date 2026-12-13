@@ -1,0 +1,7 @@
+// args: check
+recipe noWater {
+  ingredients {
+    egg: 2 pcs
+  }
+  let cooked = boil(egg, 10 min)
+}

@@ -2,7 +2,7 @@ recipe soup(t: Time in 0 s<.. = 5 min) {
   ingredients {
     dashi: 150 ml
   }
-  let boiled = boil(dashi, t)
+  let boiled = simmer(dashi, t)
 }
 menu dinner {
   let dish = make soup(t: 0 s)

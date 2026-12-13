@@ -11,6 +11,8 @@ recipe allReached {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
+    boilingWater: Water 1 L
+    boilingWater2: Water 1 L
   }
-  simmer([boil(onion, 5 min), boil(carrot, 5 min)], until: doneness >= par)
+  simmer([boil(onion, boilWater(boilingWater), 5 min), boil(carrot, boilWater(boilingWater2), 5 min)], until: doneness >= par)
 }

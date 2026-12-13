@@ -4,5 +4,5 @@ recipe hotWater {
   ingredients {
     dashi: 500 ml
   }
-  let hot = dashi |> boil(5 min) @expect(ASM)
+  let hot = dashi |> simmer(5 min) @expect(ASM)
 }

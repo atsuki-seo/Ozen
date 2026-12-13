@@ -1,12 +1,13 @@
 error REC004 positionMissing buy-inline.ozen:2:8-2:16 args=["servings"]: position missing
 error REC005 sourceMissing buy-inline.ozen:2:8-2:16 args=["riceBall"]: source missing
-info SCH009 criticalPath buy-inline.ozen:2:8-2:16 args=["960 s"]: critical path
+info SCH009 criticalPath buy-inline.ozen:2:8-2:16 args=["1380 s"]: critical path
 error REC004 positionMissing buy-inline.ozen:3:17-3:28 args=["rice"]: position missing
-error REC004 positionMissing buy-inline.ozen:4:3-4:40 args=["wash"]: position missing
+error REC004 positionMissing buy-inline.ozen:3:30-3:53 args=["boilingWater"]: position missing
+error REC004 positionMissing buy-inline.ozen:4:3-4:65 args=["wash"]: position missing
 error REC004 positionMissing buy-inline.ozen:5:3-5:45 args=["mix"]: position missing
 error REC008 inlineIngredient buy-inline.ozen:5:31-5:43 args=["Salt"]: inline ingredient
 error KIT005 vesselMissing buy-inline.ozen:7:5-7:49: vessel missing
 error REC004 positionMissing buy-inline.ozen:7:5-7:49 args=["plate"]: position missing
 error REC008 inlineIngredient buy-inline.ozen:7:33-7:47 args=["Wakame"]: inline ingredient
-result error errors=9 warnings=0 infos=1
+result error errors=10 warnings=0 infos=1
 exit 1

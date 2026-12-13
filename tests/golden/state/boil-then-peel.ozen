@@ -1,5 +1,5 @@
 // args: debug steps
 recipe potatoSalad {
-  ingredients { potato: 2 pcs }
-  let peeled = potato |> boil(20 min) |> peel
+  ingredients { potato: 2 pcs, boilingWater: Water 1 L }
+  let peeled = potato |> boil(boilWater(boilingWater), 20 min) |> peel
 }

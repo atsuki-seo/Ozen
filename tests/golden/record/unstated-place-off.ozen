@@ -30,8 +30,8 @@ recipe dinner(servings: 2) {
   }
 }
 recipe side(servings: 1, size: [unstated]) {
-  ingredients { rice: 150 g }
-  let cooked = boil(wash(rice), 10 min)
+  ingredients { rice: 150 g, boilingWater: Water 1 L }
+  let cooked = boil(wash(rice), boilWater(boilingWater), 10 min)
 }
 kitchen home {
   tools { pot: Pot { capacity: [unstated] } }

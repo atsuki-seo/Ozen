@@ -1,6 +1,6 @@
 // args: debug steps
 recipe poachedEgg {
-  ingredients { egg: 1 pcs }
+  ingredients { egg: 1 pcs, boilingWater: Water 1 L }
   let cracked = egg |> crack
-  let poached = cracked |> boil(3 min)
+  let poached = cracked |> boil(boilWater(boilingWater), 3 min)
 }

@@ -42,8 +42,9 @@ recipe untilNoAxis {
     sugar: 10 g
     salt: 5 g
     onion: 1 pcs
+    boilingWater: Water 1 L
   }
   simmer([sugar, salt], until: doneness >= par)
-  let done = boil(onion, 10 min)
+  let done = boil(onion, boilWater(boilingWater), 10 min)
   simmer([done, sugar], until: doneness >= par)
 }

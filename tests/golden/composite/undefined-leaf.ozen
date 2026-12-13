@@ -9,8 +9,9 @@ recipe unknownItem {
     onion: 1 pcs
     foo: Foo 100 g
     bar: 100 g
+    boilingWater: Water 1 L
   }
-  discard(doneOnly([boil(onion, 5 min), foo]))
+  discard(doneOnly([boil(onion, boilWater(boilingWater), 5 min), foo]))
   let mixed = combine([foo, bar])
   discard(doneOnly(mixed))
   doneOnly(bar)

@@ -15,8 +15,9 @@ ingredient Oyster : Fish, Hazard {
 recipe softEgg {
   ingredients {
     egg: 1 pcs
+    boilingWater: Water 1 L
   }
-  let soft = egg |> crack |> parboil(2 min)
+  let soft = egg |> crack |> parboil(boilWater(boilingWater), 2 min)
 }
 recipe crackedEgg {
   ingredients {
@@ -27,8 +28,9 @@ recipe crackedEgg {
 recipe blanchedScallop {
   ingredients {
     scallop: Scallop 100 g
+    boilingWater: Water 1 L
   }
-  let blanched = parboil(scallop, 1 min)
+  let blanched = parboil(scallop, boilWater(boilingWater), 1 min)
 }
 recipe rawOyster {
   ingredients {
@@ -41,8 +43,9 @@ recipe rawOyster {
 recipe blanchedChicken {
   ingredients {
     chicken: 100 g
+    boilingWater: Water 1 L
   }
-  let blanched = parboil(chicken, 2 min)
+  let blanched = parboil(chicken, boilWater(boilingWater), 2 min)
 }
 recipe friedBeef {
   ingredients {

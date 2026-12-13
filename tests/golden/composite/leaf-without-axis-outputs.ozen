@@ -57,8 +57,9 @@ recipe convert {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
+    boilingWater: Water 1 L
   }
-  let mixed = boil([onion, carrot], 5 min)
+  let mixed = boil([onion, carrot], boilWater(boilingWater), 5 min)
   toRice(mixed)
 }
 recipe stock {
@@ -72,8 +73,9 @@ recipe sweet {
   ingredients {
     onion: 1 pcs
     sugar: 5 g
+    boilingWater: Water 1 L
   }
-  let done = boil(onion, 5 min)
+  let done = boil(onion, boilWater(boilingWater), 5 min)
   let bad = combine([done, sugar])
 }
 recipe soup(base: Food<doneness: done>) -> Food<doneness: done> {
@@ -86,8 +88,9 @@ recipe sweetOut -> Food<doneness: done> {
   ingredients {
     onion: 1 pcs
     sugar: 5 g
+    boilingWater: Water 1 L
   }
-  let done = boil(onion, 5 min)
+  let done = boil(onion, boilWater(boilingWater), 5 min)
   let bad = combine([done, sugar])
 }
 menu lunch {

@@ -3,13 +3,15 @@ recipe salad {
   ingredients {
     egg: 1 pcs
     lettuce: 100 g
+    boilingWater: Water 1 L
   }
-  let layered = layer([egg |> boil(10 min), lettuce |> tear])
+  let layered = layer([egg |> boil(boilWater(boilingWater), 10 min), lettuce |> tear])
 }
 recipe peeledSalad {
   ingredients {
     egg: 1 pcs
     lettuce: 100 g
+    boilingWater: Water 1 L
   }
-  let layered = layer([egg |> boil(10 min) |> peel, lettuce |> tear])
+  let layered = layer([egg |> boil(boilWater(boilingWater), 10 min) |> peel, lettuce |> tear])
 }

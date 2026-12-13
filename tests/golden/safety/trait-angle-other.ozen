@@ -4,6 +4,6 @@ ingredient Yam : Vegetable<whatever: 3 kg>, Peelable<x> {
   initial: { temp: room }
 }
 recipe boiledYam(servings: 1) {
-  ingredients { yam: Yam 100 g }
-  let boiled = yam |> boil(3 min)
+  ingredients { yam: Yam 100 g, boilingWater: Water 1 L }
+  let boiled = yam |> boil(boilWater(boilingWater), 3 min)
 }

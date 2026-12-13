@@ -3,3 +3,10 @@ recipe onionSalad {
   ingredients { onion: 1 pcs }
   let sliced = cut(onion, style: slice)
 }
+recipe boiledEgg {
+  ingredients {
+    egg: 2 pcs
+    water: Water 1 L
+  }
+  let cooked = boil(egg, water, 10 min)
+}

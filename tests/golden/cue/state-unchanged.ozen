@@ -1,5 +1,5 @@
 // args: debug steps
 recipe boilingCarrot {
-  ingredients { carrot: 1 pcs }
-  let parboiled = carrot |> parboil(3 min, until: boiling)
+  ingredients { carrot: 1 pcs, boilingWater: Water 1 L }
+  let parboiled = carrot |> parboil(boilWater(boilingWater), 3 min, until: boiling)
 }

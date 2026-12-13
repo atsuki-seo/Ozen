@@ -1,7 +1,9 @@
 recipe poachedEgg
   egg : Egg 1 pcs
+  boilingWater : Water 1000 ml
   %1 = crack(egg) : Egg<shell: open> 1 pcs
-  %2 = boil(%1, 180 s) : Egg<doneness: done, shell: open> 1 pcs
-info SCH009 criticalPath no-shell-value.ozen:2:8-2:18 args=["210 s"]: critical path
+  %2 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %3 = boil(%1, %2, 180 s) : Egg<doneness: done, shell: open> 1 pcs
+info SCH009 criticalPath no-shell-value.ozen:2:8-2:18 args=["780 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

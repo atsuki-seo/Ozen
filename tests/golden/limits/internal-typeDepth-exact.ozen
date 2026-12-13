@@ -38,6 +38,6 @@ ingredient Leaf : T31 {
   initial: { temp: room }
 }
 recipe dish(servings: 1) {
-  ingredients { leaf: Leaf 100 g }
-  let tip = leaf |> boil(3 min)
+  ingredients { leaf: Leaf 100 g, boilingWater: Water 1 L }
+  let tip = leaf |> boil(boilWater(boilingWater), 3 min)
 }

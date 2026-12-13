@@ -14,5 +14,5 @@ recipe coldTea {
 }
 recipe boiled {
   ingredients { water: 300 ml }
-  let boiled = boil(water, 3 min)
+  let boiled = boilWater(water)
 }

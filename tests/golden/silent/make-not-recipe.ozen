@@ -3,7 +3,7 @@ recipe sub {
   ingredients {
     dashi: Dashi 100 ml
   }
-  let boiled = boil(dashi, 3 min)
+  let boiled = simmer(dashi, 3 min)
 }
 menu otherMenu {
   let stewed = make sub

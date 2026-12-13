@@ -11,8 +11,10 @@ recipe dish(servings: 1) {
   ingredients {
     odd: Odd 100 g
     odder: Odder 100 g
+    boilingWater: Water 1 L
+    boilingWater2: Water 1 L
   }
-  let done = odd |> boil(3 min)
+  let done = odd |> boil(boilWater(boilingWater), 3 min)
   discard(done)
-  let also = odder |> boil(3 min)
+  let also = odder |> boil(boilWater(boilingWater2), 3 min)
 }

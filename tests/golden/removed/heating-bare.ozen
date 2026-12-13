@@ -3,12 +3,12 @@ recipe bare {
   ingredients {
     dashi: 500 ml
   }
-  let hot = boil(dashi, heating)
+  let hot = simmer(dashi, heating)
 }
 recipe ownValue {
   ingredients {
     dashi: 500 ml
   }
   let heating = 5 min
-  let hot = boil(dashi, heating)
+  let hot = simmer(dashi, heating)
 }

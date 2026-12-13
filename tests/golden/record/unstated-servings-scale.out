@@ -1,8 +1,10 @@
 recipe plainRice
   rice : Rice 300 g
   water : Water 400 ml
+  boilingWater : Water 1000 ml
   %1 = wash(rice) : Rice<surface has wet> 300 g
-  %2 = combine([%1, water]) : Mixture<contains Rice<surface has wet>, contains Water> 698.26..699.988 g
-  %3 = boil(%2, 1200 s) : Mixture<contains Rice<doneness: done, surface has wet>, contains Water> 698.26..699.988 g
+  %2 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %3 = combine([%1, water]) : Mixture<contains Rice<surface has wet>, contains Water> 698.26..699.988 g
+  %4 = boil(%3, %2, 1200 s) : Mixture<contains Rice<doneness: done, surface has wet>, contains Water> 698.26..699.988 g
 result ok errors=0 warnings=0 infos=0
 exit 0

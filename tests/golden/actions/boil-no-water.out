@@ -1,0 +1,5 @@
+info SCH009 criticalPath boil-no-water.ozen:2:8-2:15 args=["0 s"]: critical path
+error NAM012 arity boil-no-water.ozen:6:16-6:33 args=["boil", "time"]: arity
+error TYP015 type boil-no-water.ozen:6:26-6:32 args=["Food", "Quantity"]: type
+result error errors=2 warnings=0 infos=1
+exit 1

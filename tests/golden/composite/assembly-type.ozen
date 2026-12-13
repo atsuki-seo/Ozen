@@ -3,7 +3,8 @@ recipe carrotRice {
   ingredients {
     rice: CookedRice 200 g
     carrot: Carrot 100 g
+    boilingWater: Water 1 L
   }
-  let boiled = boil(carrot, 10 min)
+  let boiled = boil(carrot, boilWater(boilingWater), 10 min)
   assemble { rice, boiled }
 }

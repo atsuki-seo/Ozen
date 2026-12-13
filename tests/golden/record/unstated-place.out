@@ -2,7 +2,7 @@ error TYP024 unstatedPlace unstated-place.ozen:2:38-2:48: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:7:23-7:33: unstated place
 error REC004 positionMissing unstated-place.ozen:10:8-10:14 args=["servings"]: position missing
 error REC005 sourceMissing unstated-place.ozen:10:8-10:14 args=["dinner"]: source missing
-info SCH009 criticalPath unstated-place.ozen:10:8-10:14 args=["810 s"]: critical path
+info SCH009 criticalPath unstated-place.ozen:10:8-10:14 args=["1230 s"]: critical path
 error REC004 positionMissing unstated-place.ozen:12:5-12:15 args=["egg"]: position missing
 error REC004 positionMissing unstated-place.ozen:13:5-13:17 args=["onion"]: position missing
 error REC004 positionMissing unstated-place.ozen:14:5-14:36 args=["oil"]: position missing
@@ -28,11 +28,12 @@ error REC004 positionMissing unstated-place.ozen:29:5-29:35 args=["plate"]: posi
 error TYP024 unstatedPlace unstated-place.ozen:29:23-29:33: unstated place
 error REC004 positionMissing unstated-place.ozen:32:8-32:12 args=["servings"]: position missing
 error REC005 sourceMissing unstated-place.ozen:32:8-32:12 args=["side"]: source missing
-info SCH009 criticalPath unstated-place.ozen:32:8-32:12 args=["780 s"]: critical path
+info SCH009 criticalPath unstated-place.ozen:32:8-32:12 args=["1200 s"]: critical path
 error TYP024 unstatedPlace unstated-place.ozen:32:32-32:42: unstated place
 error REC004 positionMissing unstated-place.ozen:33:17-33:28 args=["rice"]: position missing
-error REC004 positionMissing unstated-place.ozen:34:3-34:40 args=["wash"]: position missing
+error REC004 positionMissing unstated-place.ozen:33:30-33:53 args=["boilingWater"]: position missing
+error REC004 positionMissing unstated-place.ozen:34:3-34:65 args=["wash"]: position missing
 error TYP024 unstatedPlace unstated-place.ozen:37:32-37:42: unstated place
 error TYP024 unstatedPlace unstated-place.ozen:40:10-40:20: unstated place
-result error errors=34 warnings=0 infos=2
+result error errors=35 warnings=0 infos=2
 exit 1

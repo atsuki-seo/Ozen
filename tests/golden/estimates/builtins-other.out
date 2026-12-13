@@ -6,7 +6,9 @@ ir measured
   %5 = op peel %4 : Onion -> Onion<skin: removed> 2 pcs [hands, WorkSurface; 60..120 s]
   %6 = op discard %5 : Onion<skin: removed> [hands; 6..30 s]
   %7 = op steep %3 wait=180 s : Mixture<contains Rice> -> Mixture<contains Rice> 300 g [Container<capacity >= volume(x) * 1.2>; 360 s]
-  %8 = op boil %7 time=780 s : Mixture<contains Rice> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
-info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1140 s"]: critical path
+  %8 = in boilingWater : Water 1000 ml
+  %9 = op boilWater %8 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %10 = op boil %7, %9 time=780 s : Mixture<contains Rice>, Water<temp: boiling> -> Mixture<contains Rice<doneness: done>> 300 g [HeatSource<stovetop>, Pot; 780 s; unattended]
+info SCH009 criticalPath builtins-other.ozen:7:8-7:16 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

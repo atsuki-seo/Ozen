@@ -80,7 +80,8 @@ recipe nestedItem {
     carrot: 1 pcs
     onion: 1 pcs
     dashi: 100 ml
+    boilingWater: Water 1 L
   }
-  let inner = combine([boil(carrot, 5 min), onion])
-  doneOnly([inner, boil(dashi, 3 min)])
+  let inner = combine([boil(carrot, boilWater(boilingWater), 5 min), onion])
+  doneOnly([inner, simmer(dashi, 3 min)])
 }

@@ -34,8 +34,9 @@ test('cracking and beating an egg is one sentence', () => {
   const omelet = renderRecipe(result(inputs, ['--entry', 'omelet', 'eggs.ozen']), ph);
   assert.match(omelet, /^1\. 卵をボウルに割り入れ、溶きほぐす。$/m);
   const boiled = renderRecipe(result(inputs, ['--entry', 'boiledEgg', 'eggs.ozen']), ph);
-  assert.match(boiled, /^1\. 卵を10 分ゆでる。$/m);
-  assert.match(boiled, /^2\. 卵の殻をむく。$/m);
+  assert.match(boiled, /^1\. 水を沸かす。$/m);
+  assert.match(boiled, /^2\. 1 に卵を加え、10 分ゆでる。$/m);
+  assert.match(boiled, /^3\. 卵の殻をむく。$/m);
 });
 
 test('a dirt with an argument is named with its kind', () => {

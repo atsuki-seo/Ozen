@@ -1,0 +1,17 @@
+// args: debug ir
+// args: check
+recipe boiledPork {
+  ingredients {
+    pork: 200 g
+    water: Water 1 L
+  }
+  let cooked = boil(pork, boilWater(water), 10 min)
+}
+recipe namedWater {
+  ingredients {
+    egg: 2 pcs
+    water: Water 1 L
+  }
+  let hot = boilWater(water)
+  let cooked = egg |> boil(water: hot, time: 10 min)
+}

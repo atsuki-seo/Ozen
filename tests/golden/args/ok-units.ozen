@@ -2,8 +2,9 @@ recipe lunch {
   ingredients {
     egg: Egg 1 pcs
     potato: Potato 1 pcs
+    boilingWater: Water 1 L
   }
   let fried = egg |> crack |> fry(3 min) |> fry(1 h 30 min) |> fry(3..5 min) |> fry(2 * 90 s) |> fry(time: 3 min, heat: high)
-  let sliced = potato |> peel |> cut(slice, 3 mm) |> boil(10 min)
+  let sliced = potato |> peel |> cut(slice, 3 mm) |> boil(boilWater(boilingWater), 10 min)
   let dish = combine([fried, sliced])
 }

@@ -1,12 +1,12 @@
-info SCH009 criticalPath types-by-leaf.ozen:13:8-13:17 args=["360 s"]: critical path
-info SCH009 criticalPath types-by-leaf.ozen:20:8-20:18 args=["360 s"]: critical path
-info SCH009 criticalPath types-by-leaf.ozen:28:8-28:17 args=["60 s"]: critical path
-error SAF001 undercooked types-by-leaf.ozen:33:3-33:27 args=["Beef", "raw"]: undercooked
-error SAF001 undercooked types-by-leaf.ozen:33:3-33:27 args=["Pork", "raw"]: undercooked
-info SCH009 criticalPath types-by-leaf.ozen:35:8-35:18 args=["60 s"]: critical path
-error SAF001 undercooked types-by-leaf.ozen:41:3-41:20 args=["Beef", "raw"]: undercooked
-error SAF001 undercooked types-by-leaf.ozen:41:3-41:20 args=["Pork", "raw"]: undercooked
-info SCH009 criticalPath types-by-leaf.ozen:43:8-43:17 args=["600 s"]: critical path
-info SCH009 criticalPath types-by-leaf.ozen:50:8-50:18 args=["600 s"]: critical path
+info SCH009 criticalPath types-by-leaf.ozen:13:8-13:17 args=["960 s"]: critical path
+info SCH009 criticalPath types-by-leaf.ozen:22:8-22:18 args=["960 s"]: critical path
+info SCH009 criticalPath types-by-leaf.ozen:32:8-32:17 args=["60 s"]: critical path
+error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:37:3-37:27 args=["Pork", "raw"]: undercooked
+info SCH009 criticalPath types-by-leaf.ozen:39:8-39:18 args=["60 s"]: critical path
+error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Beef", "raw"]: undercooked
+error SAF001 undercooked types-by-leaf.ozen:45:3-45:20 args=["Pork", "raw"]: undercooked
+info SCH009 criticalPath types-by-leaf.ozen:47:8-47:17 args=["600 s"]: critical path
+info SCH009 criticalPath types-by-leaf.ozen:54:8-54:18 args=["600 s"]: critical path
 result error errors=4 warnings=0 infos=6
 exit 1

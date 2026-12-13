@@ -1,5 +1,5 @@
-info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["300 s"]: critical path
-error NAM001 undefined error-once.ozen:6:19-6:25 args=["nosuch"]: undefined
-error TYP015 type error-once.ozen:9:26-9:31 args=["Food", "Quantity"]: type
+info SCH009 criticalPath error-once.ozen:2:8-2:15 args=["900 s"]: critical path
+error NAM001 undefined error-once.ozen:8:19-8:25 args=["nosuch"]: undefined
+error TYP015 type error-once.ozen:11:26-11:31 args=["Food", "Quantity"]: type
 result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,5 +1,5 @@
 // args: debug steps
 recipe eggSlices {
-  ingredients { egg: 1 pcs }
-  let sliced = egg |> boil(10 min) |> peel |> cut(slice, 5 mm)
+  ingredients { egg: 1 pcs, boilingWater: Water 1 L }
+  let sliced = egg |> boil(boilWater(boilingWater), 10 min) |> peel |> cut(slice, 5 mm)
 }

@@ -3,8 +3,9 @@ recipe vegetablePlate {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
+    boilingWater: Water 1 L
   }
   let servedRaw = plateHot(onion)
   discard(servedRaw)
-  let servedBoiled = plateHot(boil(carrot, 10 min))
+  let servedBoiled = plateHot(boil(carrot, boilWater(boilingWater), 10 min))
 }

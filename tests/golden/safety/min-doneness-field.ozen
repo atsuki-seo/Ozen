@@ -15,6 +15,7 @@ ingredient Clam : Fish {
 recipe steamed {
   ingredients {
     scallop: Scallop 100 g
+    boilingWater: Water 1 L
   }
-  let blanched = parboil(scallop, 2 min)
+  let blanched = parboil(scallop, boilWater(boilingWater), 2 min)
 }

@@ -43,9 +43,10 @@ recipe unknownType {
   ingredients {
     foo: Foo 10 g
     onion: 1 pcs
+    boilingWater: Water 1 L
   }
   discard(fry(foo, 1 min))
-  let seventh = glaze(boil(onion, 3 min))
+  let seventh = glaze(boil(onion, boilWater(boilingWater), 3 min))
   mark(seventh)
 }
 recipe variants {

@@ -2,5 +2,5 @@ recipe soup {
   ingredients {
     dashi: 200 ml
   }
-  let boiled = boil(dashi, -300 s)
+  let boiled = simmer(dashi, -300 s)
 }

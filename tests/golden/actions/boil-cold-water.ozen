@@ -1,0 +1,8 @@
+// args: check
+recipe coldStart {
+  ingredients {
+    egg: 2 pcs
+    water: Water 1 L
+  }
+  let cooked = boil(egg, water, 10 min)
+}

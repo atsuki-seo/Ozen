@@ -6,5 +6,5 @@ recipe soup {
   }
   let peeled = peel(onion)
   discard(peeled)
-  let boiled = boil(dashi, 5 min)
+  let boiled = simmer(dashi, 5 min)
 }

@@ -3,7 +3,7 @@ recipe soup(servings: Count = 2) {
   ingredients {
     dashi: Dashi 400 ml
   }
-  let boiled = boil(dashi, 5 min) @vessel(Bowl)
-  let again = boil(boiled, 1 min) @unattended
+  let boiled = simmer(dashi, 5 min) @vessel(Bowl)
+  let again = simmer(boiled, 1 min) @unattended
   again
 }

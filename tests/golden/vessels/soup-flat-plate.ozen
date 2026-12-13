@@ -1,6 +1,6 @@
 recipe soup {
-  ingredients { dashi: 300 ml, miso: 20 g }
-  let boiled = boil([dashi, miso], 5 min)
+  ingredients { dashi: 300 ml, miso: 20 g, boilingWater: Water 1 L }
+  let boiled = boil([dashi, miso], boilWater(boilingWater), 5 min)
   serve main {
     plate perPerson on FlatPlate { boiled }
   }

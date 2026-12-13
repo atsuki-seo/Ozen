@@ -3,7 +3,7 @@ recipe misoSoup(servings: Count = 2) {
   ingredients {
     dashi: 150 ml per serving
   }
-  let soup = boil(dashi, 3 min)
+  let soup = simmer(dashi, 3 min)
 }
 menu dinner(people: 0) {
   let soup = make misoSoup

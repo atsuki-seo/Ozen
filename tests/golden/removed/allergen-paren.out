@@ -1,5 +1,5 @@
 error SYN018 removedSyntax allergen-paren.ozen:2:28-2:43 args=["Trait(...)", "Trait<...>"]: removed syntax
 error SYN018 removedSyntax allergen-paren.ozen:6:19-6:34 args=["Trait(...)", "Trait<...>"]: removed syntax
-info SCH009 criticalPath allergen-paren.ozen:11:8-11:12 args=["240 s"]: critical path
+info SCH009 criticalPath allergen-paren.ozen:11:8-11:12 args=["840 s"]: critical path
 result error errors=2 warnings=0 infos=1
 exit 1

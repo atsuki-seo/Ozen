@@ -1,5 +1,5 @@
 info SCH009 criticalPath heating-bare.ozen:2:8-2:12 args=["0 s"]: critical path
-error NAM001 undefined heating-bare.ozen:6:25-6:32 args=["heating"]: undefined
+error NAM001 undefined heating-bare.ozen:6:27-6:34 args=["heating"]: undefined
 info SCH009 criticalPath heating-bare.ozen:8:8-8:16 args=["300 s"]: critical path
 result error errors=1 warnings=0 infos=2
 exit 1

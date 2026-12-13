@@ -1,0 +1,18 @@
+ir boiledPork
+  %1 = in water : Water 1000 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = in pork : Pork 200 g
+  %4 = op boil %3, %2 time=600 s : Pork, Water<temp: boiling> -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+ir namedWater
+  %1 = in water : Water 1000 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = in egg : Egg 2 pcs
+  %4 = op boil %3, %2 time=600 s : Egg, Water<temp: boiling> -> Egg<doneness: done> 2 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+info SCH009 criticalPath boil-medium.ozen:3:8-3:18 args=["1200 s"]: critical path
+info SCH009 criticalPath boil-medium.ozen:10:8-10:18 args=["1200 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+info SCH009 criticalPath boil-medium.ozen:3:8-3:18 args=["1200 s"]: critical path
+info SCH009 criticalPath boil-medium.ozen:10:8-10:18 args=["1200 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

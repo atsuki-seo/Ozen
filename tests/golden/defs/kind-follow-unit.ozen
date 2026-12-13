@@ -5,6 +5,6 @@ recipe tea {
     dashi: Dashi 300 ml
     sugar: Sugar 2 scoop
   }
-  let boiled = boil(dashi, 2 scoop)
+  let boiled = simmer(dashi, 2 scoop)
   let sweet = combine([boiled, sugar])
 }

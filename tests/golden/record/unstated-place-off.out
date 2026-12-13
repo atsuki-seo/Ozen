@@ -1,6 +1,6 @@
 error TYP024 unstatedPlace unstated-place-off.ozen:2:38-2:48: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:7:23-7:33: unstated place
-info SCH009 criticalPath unstated-place-off.ozen:10:8-10:14 args=["810 s"]: critical path
+info SCH009 criticalPath unstated-place-off.ozen:10:8-10:14 args=["1230 s"]: critical path
 error TYP024 unstatedPlace unstated-place-off.ozen:14:14-14:24: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:18:37-18:47: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:20:31-20:41: unstated place
@@ -11,7 +11,7 @@ error TYP024 unstatedPlace unstated-place-off.ozen:25:10-25:20: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:26:52-26:62: unstated place
 error KIT005 vesselMissing unstated-place-off.ozen:29:5-29:35: vessel missing
 error TYP024 unstatedPlace unstated-place-off.ozen:29:23-29:33: unstated place
-info SCH009 criticalPath unstated-place-off.ozen:32:8-32:12 args=["780 s"]: critical path
+info SCH009 criticalPath unstated-place-off.ozen:32:8-32:12 args=["1200 s"]: critical path
 error TYP024 unstatedPlace unstated-place-off.ozen:32:32-32:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:37:32-37:42: unstated place
 error TYP024 unstatedPlace unstated-place-off.ozen:40:10-40:20: unstated place

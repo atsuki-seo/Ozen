@@ -22,9 +22,10 @@ recipe soup(servings: Count = 2) @inBowl @vessel(Nope) @vessel(Bowl + Donburi) {
   ingredients {
     dashi: Dashi 400 ml @allow("unended")
     taro: Taro 300 g @allow(mine)
+    boilingWater: Water 1 L
   }
-  let boiled = boil(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
-  let (half, rest) = split(boil(taro, 5 min), 2) @group(prep)
+  let boiled = simmer(dashi, 5 min) @useWithin(nosuch) @useWithin(5 min, 6 min)
+  let (half, rest) = split(boil(taro, boilWater(boilingWater), 5 min), 2) @group(prep)
   serve main {
     plate perPerson on SoupBowl { boiled } @keepWarm(on: Stove or Oven)
     plate perPerson on SmallBowl { half } @keepWarm(on: Stove, on: Oven)

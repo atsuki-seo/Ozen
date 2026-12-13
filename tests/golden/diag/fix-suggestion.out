@@ -1,4 +1,6 @@
 info SCH009 criticalPath fix-suggestion.ozen:2:8-2:18 args=["180 s"]: critical path
 error TYP006 stateRequired fix-suggestion.ozen:4:20-4:25 args=["cut", "x", "onion"] fixes=["peel(onion)"]: state required
-result error errors=1 warnings=0 infos=1
+info SCH009 criticalPath fix-suggestion.ozen:6:8-6:17 args=["600 s"]: critical path
+error TYP006 stateRequired fix-suggestion.ozen:11:26-11:31 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
+result error errors=2 warnings=0 infos=2
 exit 1

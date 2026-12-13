@@ -1,8 +1,10 @@
 recipe carrotRice
   rice : CookedRice<doneness: done> 200 g
   carrot : Carrot 100 g
-  %1 = boil(carrot, 600 s) : Carrot<doneness: done> 100 g
-  %2 = assemble(rice, %1) : Assembly<contains CookedRice<doneness: done>, contains Carrot<doneness: done>> 300 g
-info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["780 s"]: critical path
+  boilingWater : Water 1000 ml
+  %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %2 = boil(carrot, %1, 600 s) : Carrot<doneness: done> 100 g
+  %3 = assemble(rice, %2) : Assembly<contains CookedRice<doneness: done>, contains Carrot<doneness: done>> 300 g
+info SCH009 criticalPath assembly-type.ozen:2:8-2:18 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

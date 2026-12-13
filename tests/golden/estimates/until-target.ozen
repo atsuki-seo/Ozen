@@ -2,6 +2,7 @@
 recipe twiceCooked {
   ingredients {
     onion: 1 pcs
+    boilingWater: Water 1 L
   }
-  let soft = onion |> peel |> boil(5 min) |> simmer(until: doneness >= par)
+  let soft = onion |> peel |> boil(boilWater(boilingWater), 5 min) |> simmer(until: doneness >= par)
 }

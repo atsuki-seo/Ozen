@@ -12,8 +12,9 @@ recipe udon {
   ingredients {
     udon: UdonC 200 g
     fu: Fu 5 g
+    boilingWater: Water 1 L
   }
-  let cooked = boil(udon, 3 min)
+  let cooked = boil(udon, boilWater(boilingWater), 3 min)
   serve main {
     plate perPerson on Bowl { cooked, fu }
   }

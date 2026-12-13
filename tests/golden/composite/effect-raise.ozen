@@ -3,17 +3,20 @@ recipe untilPar {
   ingredients {
     carrot: 1 pcs
     onion: 1 pcs
+    boilingWater: Water 1 L
   }
-  let boiled = boil(carrot, 10 min)
+  let boiled = boil(carrot, boilWater(boilingWater), 10 min)
   simmer([boiled, onion], 5 min, until: doneness >= par)
 }
 recipe parboiled {
   ingredients {
     carrot: 1 pcs
     onion: 1 pcs
+    boilingWater: Water 1 L
+    boilingWater2: Water 1 L
   }
-  let boiled = boil(carrot, 10 min)
-  parboil([boiled, onion], 3 min)
+  let boiled = boil(carrot, boilWater(boilingWater), 10 min)
+  parboil([boiled, onion], boilWater(boilingWater2), 3 min)
 }
 recipe friedAgain {
   ingredients {

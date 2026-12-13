@@ -2,5 +2,5 @@ recipe a {
   ingredients {
     dashi: -100 ml
   }
-  let x = boil(dashi, -300 s)
+  let x = simmer(dashi, -300 s)
 }

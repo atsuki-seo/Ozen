@@ -14,8 +14,9 @@ recipe peeledOnion {
 recipe boiledCarrot {
   ingredients {
     carrot: Carrot 1 pcs
+    boilingWater: Water 1 L
   }
-  carrot |> boil(3 min, 7)
+  carrot |> boil(boilWater(boilingWater), 3 min, 7)
 }
 recipe friedCabbage {
   ingredients {

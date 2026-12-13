@@ -1,7 +1,7 @@
 info SCH009 criticalPath min-doneness-served.ozen:8:8-8:14 args=["60 s"]: critical path
 error SAF001 undercooked min-doneness-served.ozen:13:31-13:37 args=["Sprout", "raw"]: undercooked
-info SCH009 criticalPath min-doneness-served.ozen:16:8-16:13 args=["60 s"]: critical path
-error SAF001 undercooked min-doneness-served.ozen:20:18-20:40 args=["Sprout", "par"]: undercooked
-info SCH009 criticalPath min-doneness-served.ozen:22:8-22:13 args=["240 s"]: critical path
+info SCH009 criticalPath min-doneness-served.ozen:16:8-16:13 args=["660 s"]: critical path
+error SAF001 undercooked min-doneness-served.ozen:21:18-21:65 args=["Sprout", "par"]: undercooked
+info SCH009 criticalPath min-doneness-served.ozen:23:8-23:13 args=["840 s"]: critical path
 result error errors=2 warnings=0 infos=3
 exit 1

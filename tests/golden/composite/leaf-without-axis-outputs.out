@@ -7,13 +7,13 @@ error SAF001 undercooked leaf-without-axis-outputs.ozen:32:3-32:14 args=["Pork",
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:34:8-34:19 args=["540 s"]: critical path
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:44:12-44:18 args=["hasOnion", "x", "stewed"]: state required
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:46:8-46:14 args=["420 s"]: critical path
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:56:8-56:15 args=["360 s"]: critical path
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:64:8-64:13 args=["300 s"]: critical path
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:71:8-71:13 args=["300 s"]: critical path
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:79:8-79:12 args=["30 s"]: critical path
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:85:8-85:16 args=["300 s"]: critical path
-error TYP019 outputMismatch leaf-without-axis-outputs.ozen:85:20-85:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
-info SCH009 criticalPath leaf-without-axis-outputs.ozen:93:6-93:11 args=["360 s"]: critical path
-error TYP006 stateRequired leaf-without-axis-outputs.ozen:98:28-98:34 args=["soup", "base", "second"]: state required
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:56:8-56:15 args=["960 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:65:8-65:13 args=["300 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:72:8-72:13 args=["900 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:81:8-81:12 args=["30 s"]: critical path
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"]: critical path
+error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
+info SCH009 criticalPath leaf-without-axis-outputs.ozen:96:6-96:11 args=["960 s"]: critical path
+error TYP006 stateRequired leaf-without-axis-outputs.ozen:101:28-101:34 args=["soup", "base", "second"]: state required
 result error errors=8 warnings=0 infos=9
 exit 1

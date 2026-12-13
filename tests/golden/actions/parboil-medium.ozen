@@ -1,0 +1,9 @@
+// args: debug ir
+// args: check
+recipe parboiled {
+  ingredients {
+    carrot: 2 pcs
+    water: Water 1 L
+  }
+  let blanched = parboil(peel(carrot), boilWater(water), 5 min)
+}

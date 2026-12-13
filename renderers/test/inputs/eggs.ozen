@@ -8,6 +8,6 @@ recipe omelet {
 }
 
 recipe boiledEgg {
-  ingredients { egg: 1 pcs }
-  let shelled = egg |> boil(10 min) |> peel
+  ingredients { egg: 1 pcs, boilingWater: Water 1 L }
+  let shelled = egg |> boil(boilWater(boilingWater), 10 min) |> peel
 }

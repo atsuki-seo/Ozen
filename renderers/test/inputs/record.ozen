@@ -30,7 +30,7 @@ recipe stock(servings: 1) {
 }
 recipe tea(servings: 1) {
   ingredients { water: Dashi 200 ml }
-  let boiled = boil(water, 3 min)
+  let boiled = simmer(water, 3 min)
   serve meal {
     plate main { boiled }
   }

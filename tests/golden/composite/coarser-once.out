@@ -1,6 +1,6 @@
 info SCH009 criticalPath coarser-once.ozen:2:8-2:19 args=["480 s"]: critical path
 error TYP007 cutCoarser coarser-once.ozen:8:3-8:20 args=["mince", "slice"]: cut coarser
-info SCH009 criticalPath coarser-once.ozen:10:8-10:18 args=["300 s"]: critical path
-error TYP023 untilTarget coarser-once.ozen:15:60-15:75 args=["simmer", "doneness >= par"]: until target
+info SCH009 criticalPath coarser-once.ozen:10:8-10:18 args=["900 s"]: critical path
+error TYP023 untilTarget coarser-once.ozen:17:111-17:126 args=["simmer", "doneness >= par"]: until target
 result error errors=2 warnings=0 infos=2
 exit 1

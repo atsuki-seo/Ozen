@@ -2,18 +2,18 @@ error TYP001 dimension annotation-forms.ozen:3:29-3:32 args=["Mass", "Time"]: di
 error NAM017 unknownDiagnostic annotation-forms.ozen:4:29-4:35 args=["nosuch"]: unknown diagnostic
 error TYP017 annotationTarget annotation-forms.ozen:7:39-7:59 args=["source"]: annotation target
 error NAM001 undefined annotation-forms.ozen:14:28-14:34 args=["kitcen"]: undefined
-info SCH009 criticalPath annotation-forms.ozen:21:8-21:12 args=["360 s"]: critical path
+info SCH009 criticalPath annotation-forms.ozen:21:8-21:12 args=["900 s"]: critical path
 error NAM022 unknownAnnotation annotation-forms.ozen:21:34-21:41 args=["inBowl"]: unknown annotation
 error NAM001 undefined annotation-forms.ozen:21:50-21:54 args=["Nope"]: undefined
 error TYP015 type annotation-forms.ozen:21:64-21:78 args=["Name", "Value"]: type
 error NAM017 unknownDiagnostic annotation-forms.ozen:23:32-23:41 args=["\"unended\""]: unknown diagnostic
-error NAM001 undefined annotation-forms.ozen:26:46-26:52 args=["nosuch"]: undefined
-error NAM012 arity annotation-forms.ozen:26:72-26:77 args=["useWithin"]: arity
-error TYP015 type annotation-forms.ozen:29:58-29:71 args=["Name", "Value"]: type
-error NAM014 duplicateArgument annotation-forms.ozen:30:64-30:72 args=["keepWarm", "on"]: duplicate argument
-error NAM012 arity annotation-forms.ozen:31:48-31:53 args=["whileHot"]: arity
-info SCH009 criticalPath annotation-forms.ozen:34:8-34:13 args=["60 s"]: critical path
-error NAM012 arity annotation-forms.ozen:39:48-39:49 args=["frozen"]: arity
-info SCH009 criticalPath annotation-forms.ozen:42:8-42:11 args=["60 s"]: critical path
+error NAM001 undefined annotation-forms.ozen:27:48-27:54 args=["nosuch"]: undefined
+error NAM012 arity annotation-forms.ozen:27:74-27:79 args=["useWithin"]: arity
+error TYP015 type annotation-forms.ozen:30:58-30:71 args=["Name", "Value"]: type
+error NAM014 duplicateArgument annotation-forms.ozen:31:64-31:72 args=["keepWarm", "on"]: duplicate argument
+error NAM012 arity annotation-forms.ozen:32:48-32:53 args=["whileHot"]: arity
+info SCH009 criticalPath annotation-forms.ozen:35:8-35:13 args=["60 s"]: critical path
+error NAM012 arity annotation-forms.ozen:40:48-40:49 args=["frozen"]: arity
+info SCH009 criticalPath annotation-forms.ozen:43:8-43:11 args=["60 s"]: critical path
 result error errors=14 warnings=0 infos=3
 exit 1

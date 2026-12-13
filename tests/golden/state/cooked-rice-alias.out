@@ -1,9 +1,13 @@
 recipe boiledAlias
   rice : Rice 300 g
-  %1 = boil(rice, 1200 s) : Rice<doneness: done> 300 g
+  boilingWater : Water 1000 ml
+  %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done> 300 g
 recipe boiledDone
   rice : Rice 300 g
-  %1 = boil(rice, 1200 s) : Rice<doneness: done> 300 g
+  boilingWater : Water 1000 ml
+  %1 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
+  %2 = boil(rice, %1, 1200 s) : Rice<doneness: done> 300 g
 recipe cookedAlias
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
@@ -15,8 +19,8 @@ recipe cookedDone
 recipe rawRice
   rice : Rice 300 g
   %1 = soak(rice, 1800 s) : Rice<surface has wet, hydration: soaked(1800 s)> 300 g
-info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1200 s"]: critical path
-info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1200 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:2:8-2:19 args=["1800 s"]: critical path
+info SCH009 criticalPath cooked-rice-alias.ozen:6:8-6:18 args=["1800 s"]: critical path
 info SCH009 criticalPath cooked-rice-alias.ozen:10:8-10:19 args=["3000 s"]: critical path
 info SCH003 variantChosen cooked-rice-alias.ozen:12:16-12:48 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
 info SCH009 criticalPath cooked-rice-alias.ozen:14:8-14:18 args=["3000 s"]: critical path

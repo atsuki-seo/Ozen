@@ -17,7 +17,7 @@ recipe soup {
     dashi: Dashi 400 ml
     pot: 2 pcs
   }
-  let boiled = boil(dashi, 5 min)
+  let boiled = simmer(dashi, 5 min)
   let all = combine([boiled, pot])
   all
 }

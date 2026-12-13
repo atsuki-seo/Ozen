@@ -1,0 +1,17 @@
+// args: check --kitchen home
+// args: debug schedule --kitchen home
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot { capacity: 3.5 L }
+  }
+}
+recipe boiledOnions {
+  ingredients {
+    onion: 700 g
+    water: Water 3 L
+  }
+  let cooked = boil(peel(onion), boilWater(water), 20 min)
+}
