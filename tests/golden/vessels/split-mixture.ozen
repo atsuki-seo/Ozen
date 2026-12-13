@@ -1,0 +1,30 @@
+// args: check --kitchen home
+kitchen home {
+  places { stove: IHStove }
+  tools { pot: Pot }
+  tableware { bowl: SoupBowl { count: 4, capacity: 100 ml } }
+}
+recipe halfSoup(servings: Count = 1) {
+  ingredients {
+    dashi: 300 ml
+    tofu: Tofu 100 g
+  }
+  let soup = simmer([dashi, tofu], 10 min)
+  let (portion, rest) = split(soup, 200 g)
+  discard(rest)
+  serve main {
+    plate perPerson on SoupBowl { portion }
+  }
+}
+recipe dividedSoup(servings: Count = 1) {
+  ingredients {
+    dashi: 300 ml
+    tofu: Tofu 100 g
+  }
+  let soup = simmer([dashi, tofu], 10 min)
+  let rest = soup / 2
+  discard(rest)
+  serve main {
+    plate perPerson on SoupBowl { soup / 2 }
+  }
+}

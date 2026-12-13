@@ -1,0 +1,11 @@
+info SCH009 criticalPath unended-divided.ozen:2:8-2:16 args=["600 s"]: critical path
+error LIN006 unended unended-divided.ozen:4:5-4:9 args=["pork", "Pork"]: unended
+info SCH009 criticalPath unended-divided.ozen:9:8-9:18 args=["600 s"]: critical path
+error LIN006 unended unended-divided.ozen:14:7-14:12 args=["other", "Pork"]: unended
+info SCH009 criticalPath unended-divided.ozen:17:8-17:17 args=["600 s"]: critical path
+error LIN006 unended unended-divided.ozen:21:14-21:18 args=["rest", "Pork"]: unended
+info SCH009 criticalPath unended-divided.ozen:24:8-24:18 args=["660 s"]: critical path
+error LIN006 unended unended-divided.ozen:26:5-26:9 args=["pork", "Pork"]: unended
+info SCH009 criticalPath unended-divided.ozen:34:8-34:15 args=["720 s"]: critical path
+result error errors=4 warnings=0 infos=5
+exit 1

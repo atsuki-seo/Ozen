@@ -1,3 +1,6 @@
+// args: check
+// args: check --allow lightlyCooked
+// args: check --allow SAF
 ingredient Scallop : Fish, Hazard {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }

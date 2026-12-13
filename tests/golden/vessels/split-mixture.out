@@ -1,0 +1,6 @@
+info ASM011 volumeUnknown split-mixture.ozen:16:35-16:42 args=["Tofu", "SoupBowl"]: volume unknown
+warning SCH001 vesselOverflow split-mixture.ozen:16:35-16:42 args=["SoupBowl", "148.9..150 ml", "100 ml"]: vessel overflow
+info ASM011 volumeUnknown split-mixture.ozen:28:35-28:43 args=["Tofu", "SoupBowl"]: volume unknown
+warning SCH001 vesselOverflow split-mixture.ozen:28:35-28:43 args=["SoupBowl", "148.9..151.125 ml", "100 ml"]: vessel overflow
+result ok errors=0 warnings=2 infos=2
+exit 0

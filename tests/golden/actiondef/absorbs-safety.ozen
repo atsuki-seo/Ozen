@@ -1,0 +1,59 @@
+// args: check
+action steep(x: Food, liquid: Food) -> x {
+  absorbs: liquid
+  uses hands
+  takes 1 min
+}
+action stuff(x: Food, filling: Food) -> x {
+  uses hands
+  takes 1 min
+}
+recipe steepedChicken {
+  ingredients {
+    tofu: Tofu 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = steep(tofu, chicken)
+}
+recipe steepedThenFried {
+  ingredients {
+    tofu: Tofu 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = steep(tofu, chicken) |> fry(5 min)
+}
+recipe steepedCarrot {
+  ingredients {
+    tofu: Tofu 300 g
+    carrot: Carrot 100 g
+  }
+  let dish = steep(tofu, carrot) |> fry(5 min)
+}
+recipe steepedWashedCarrot {
+  ingredients {
+    tofu: Tofu 300 g
+    carrot: Carrot 100 g
+  }
+  let dish = steep(tofu, carrot |> wash)
+}
+recipe stuffedTofu {
+  ingredients {
+    tofu: Tofu 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = stuff(tofu, chicken)
+}
+recipe stuffedFried {
+  ingredients {
+    tofu: Tofu 300 g
+    chicken: Chicken 100 g
+  }
+  let dish = stuff(tofu, chicken) |> fry(5 min)
+}
+recipe stuffedCarrot {
+  ingredients {
+    tofu: Tofu 300 g
+    carrot: Carrot 1 pcs
+  }
+  let dish = stuff(tofu, carrot) |> fry(5 min)
+}

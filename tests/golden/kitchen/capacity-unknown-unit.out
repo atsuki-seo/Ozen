@@ -1,0 +1,10 @@
+error NAM011 unknownUnit capacity-unknown-unit.ozen:4:31-4:36 args=["brn"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:4:48-4:53 args=["mn"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:5:27-5:35 args=["degc"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:8:26-8:29 args=["l"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:8:38-8:42 args=["pc"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:9:32-9:38 args=["gr"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:12:42-12:47 args=["cl"]: unknown unit
+error NAM011 unknownUnit capacity-unknown-unit.ozen:12:59-12:63 args=["mn"]: unknown unit
+result error errors=8 warnings=0 infos=0
+exit 1

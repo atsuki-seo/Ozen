@@ -12,6 +12,22 @@ ingredient Clam : Fish {
     minDoneness: cooked
   }
 }
+ingredient Oyster : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: raw
+    minDoneness: done
+  }
+  parts {
+    adductor {
+      props {
+        minDoneness: par
+        minDoneness: raw
+      }
+    }
+  }
+}
 recipe steamed {
   ingredients {
     scallop: Scallop 100 g

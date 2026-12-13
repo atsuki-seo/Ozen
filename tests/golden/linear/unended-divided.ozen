@@ -1,0 +1,41 @@
+// args: check
+recipe halfUsed {
+  ingredients {
+    pork: Pork 200 g
+  }
+  let half = pork / 2
+  let cooked = half |> fry(10 min)
+}
+recipe halfUnused {
+  ingredients {
+    pork: Pork 200 g
+  }
+  let half = pork / 2
+  let other = pork / 2
+  let cooked = half |> fry(10 min)
+}
+recipe splitRest {
+  ingredients {
+    pork: Pork 200 g
+  }
+  let (most, rest) = split(pork, 100 g)
+  let cooked = most |> fry(10 min)
+}
+recipe halfServed(servings: Count = 1) {
+  ingredients {
+    pork: Pork 200 g
+  }
+  let half = pork / 2
+  let cooked = half |> fry(10 min)
+  serve main {
+    plate perPerson on FlatPlate { cooked }
+  }
+}
+recipe allUsed {
+  ingredients {
+    pork: Pork 200 g
+  }
+  let half = pork / 2
+  let rest = pork / 2
+  let both = mix([half |> fry(10 min), rest |> fry(10 min)])
+}

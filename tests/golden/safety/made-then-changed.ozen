@@ -1,0 +1,27 @@
+// args: check
+ingredient Radish : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props { minDoneness: raw }
+}
+action muddy(x: Food) -> x<surface has soil> {
+  uses hands
+  takes 1 min
+}
+recipe washedRadish(servings: Count = 1) {
+  ingredients { radish: Radish 1 pcs }
+  let washed = radish |> wash
+}
+menu dinner(people: 1) {
+  let made = make washedRadish
+  let muddied = made |> muddy
+  serve main {
+    plate perPerson on FlatPlate { muddied }
+  }
+}
+menu kept(people: 1) {
+  let made = make washedRadish
+  serve main {
+    plate perPerson on FlatPlate { made }
+  }
+}

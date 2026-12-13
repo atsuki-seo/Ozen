@@ -1,0 +1,18 @@
+// args: check
+ingredient Saba : RoundFish, Hazard, SkinEdible {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawFish
+}
+recipe filleted {
+  ingredients { fish: Saba 1 pcs }
+  let parts = fish |> fillet
+}
+recipe splitCarrot {
+  ingredients { carrot: 2 pcs }
+  let (one, other) = split(carrot, 1 pcs)
+}
+recipe splitWashed {
+  ingredients { carrot: 2 pcs }
+  let (one, other) = split(carrot |> wash, 1 pcs)
+}

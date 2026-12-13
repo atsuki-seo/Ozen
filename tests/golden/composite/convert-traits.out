@@ -1,3 +1,4 @@
+error TYP013 axisValue convert-traits.ozen:2:12-2:16 args=["doneness", "done"]: axis value
 info SCH009 criticalPath convert-traits.ozen:30:8-30:13 args=["60 s"]: critical path
 error TYP014 vesselLiquid convert-traits.ozen:36:36-36:40 args=["mayo", "FlatPlate"]: vessel liquid
 error SAF001 undercooked convert-traits.ozen:36:42-36:47 args=["Offal", "raw"]: undercooked
@@ -7,5 +8,5 @@ info SCH009 criticalPath convert-traits.ozen:49:8-49:12 args=["180 s"]: critical
 info SCH009 criticalPath convert-traits.ozen:61:8-61:12 args=["180 s"]: critical path
 info SCH009 criticalPath convert-traits.ozen:71:8-71:11 args=["210 s"]: critical path
 error SAF001 undercooked convert-traits.ozen:79:36-79:41 args=["Paste", "raw"]: undercooked
-result error errors=4 warnings=0 infos=5
+result error errors=5 warnings=0 infos=5
 exit 1

@@ -5,5 +5,6 @@ error SAF001 undercooked part-exact.ozen:12:3-12:42 args=["Rice", "raw"]: underc
 info SCH009 criticalPath part-exact.ozen:14:8-14:16 args=["0 s"]: critical path
 error SAF001 undercooked part-exact.ozen:19:3-19:24 args=["Rice", "raw"]: undercooked
 info SCH009 criticalPath part-exact.ozen:21:8-21:18 args=["0 s"]: critical path
-result error errors=3 warnings=0 infos=4
+error SAF001 undercooked part-exact.ozen:25:21-25:40 args=["Rice", "raw"]: undercooked
+result error errors=4 warnings=0 infos=4
 exit 1

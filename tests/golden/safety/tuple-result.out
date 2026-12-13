@@ -1,0 +1,7 @@
+info SCH009 criticalPath tuple-result.ozen:7:8-7:16 args=["1800 s"]: critical path
+error SAF001 undercooked tuple-result.ozen:9:15-9:29 args=["Saba", "raw"]: undercooked
+info SCH009 criticalPath tuple-result.ozen:11:8-11:19 args=["0 s"]: critical path
+error SAF007 soilServed tuple-result.ozen:13:22-13:42 args=["Carrot"]: soil served
+info SCH009 criticalPath tuple-result.ozen:15:8-15:19 args=["180 s"]: critical path
+result error errors=2 warnings=0 infos=3
+exit 1

@@ -1,0 +1,24 @@
+// args: check --kitchen home
+// args: check --kitchen home -s 1
+kitchen home {
+  places { stove: IHStove }
+  tools { pot: Pot }
+  tableware {
+    platter: Bowl { count: 1, capacity: 1 L }
+    bowl: SoupBowl { count: 4, capacity: 600 ml }
+  }
+}
+recipe stew(servings: Count = 4) {
+  ingredients { dashi: 500 ml per serving }
+  let hot = simmer(dashi, 10 min)
+  serve main {
+    plate shared on Bowl { hot }
+  }
+}
+recipe soup(servings: Count = 4) {
+  ingredients { dashi: 500 ml per serving }
+  let hot = simmer(dashi, 10 min)
+  serve main {
+    plate perPerson on SoupBowl { hot }
+  }
+}

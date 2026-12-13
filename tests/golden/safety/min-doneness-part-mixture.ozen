@@ -1,0 +1,82 @@
+// args: check
+ingredient Tuna : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  parts {
+    akami {
+      props {
+        minDoneness: raw
+      }
+    }
+    kama
+  }
+}
+ingredient Shiso : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+  parts {
+    stem {
+      props {
+        minDoneness: done
+      }
+    }
+    leaf
+  }
+}
+ingredient Mash : Food {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+action grind(a: Food, b: Food) -> Mash {
+  uses hands
+  takes 1 min
+}
+recipe tunaMix {
+  ingredients {
+    akami: Tuna<akami> 100 g
+    kama: Tuna<kama> 100 g
+  }
+  let both = mix([akami, kama])
+}
+recipe tunaMixReversed {
+  ingredients {
+    akami: Tuna<akami> 100 g
+    kama: Tuna<kama> 100 g
+  }
+  let both = mix([kama, akami])
+}
+recipe shisoMix(servings: Count = 1) {
+  ingredients {
+    stem: Shiso<stem> 10 g
+    leaf: Shiso<leaf> 10 g
+  }
+  let both = mix([leaf, stem])
+  serve main {
+    plate perPerson on FlatPlate { both }
+  }
+}
+recipe safeFirst {
+  ingredients {
+    chicken: Chicken 100 g
+    salt: Salt 1 g
+    salt2: Salt 1 g
+    tofu: Tofu 100 g
+  }
+  let tofuMash = grind(tofu, salt)
+  let chickenMash = grind(chicken, salt2)
+  let both = mix([tofuMash, chickenMash])
+}
+recipe hazardFirst {
+  ingredients {
+    chicken: Chicken 100 g
+    salt: Salt 1 g
+    salt2: Salt 1 g
+    tofu: Tofu 100 g
+  }
+  let tofuMash = grind(tofu, salt)
+  let chickenMash = grind(chicken, salt2)
+  let both = mix([chickenMash, tofuMash])
+}

@@ -1,0 +1,6 @@
+warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+result ok errors=0 warnings=1 infos=0
+exit 0
+warning SCH001 vesselOverflow menu-capacity.ozen:21:35-21:38 args=["SoupBowl", "400 ml", "300 ml"]: vessel overflow
+result ok errors=0 warnings=1 infos=0
+exit 0

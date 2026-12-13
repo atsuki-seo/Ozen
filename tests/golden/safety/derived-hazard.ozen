@@ -2,6 +2,7 @@ ingredient Mayo : Sauce {
   axes: form, surface, temp
   initial: { temp: room }
   contains: { Egg: 10..20 % }
+  props { minDoneness: raw }
 }
 ingredient Paste {
   axes: form, surface, temp
@@ -27,5 +28,18 @@ recipe paste {
   let paste = grindPaste(chicken, salt)
   serve main {
     plate perPerson on FlatPlate { paste }
+  }
+}
+ingredient Tartare {
+  axes: form, surface, temp
+  initial: { temp: chilled }
+  contains: { Chicken: 100 % }
+}
+recipe tartare {
+  ingredients {
+    tartare: Tartare 100 g
+  }
+  serve main {
+    plate perPerson on FlatPlate { tartare }
   }
 }

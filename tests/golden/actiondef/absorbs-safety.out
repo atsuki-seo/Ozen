@@ -1,0 +1,13 @@
+info SCH009 criticalPath absorbs-safety.ozen:11:8-11:22 args=["60 s"]: critical path
+error SAF001 undercooked absorbs-safety.ozen:16:14-16:34 args=["Tofu", "raw"]: undercooked
+info SCH009 criticalPath absorbs-safety.ozen:18:8-18:24 args=["360 s"]: critical path
+info SCH009 criticalPath absorbs-safety.ozen:25:8-25:21 args=["360 s"]: critical path
+error SAF007 soilServed absorbs-safety.ozen:30:14-30:47 args=["Carrot"]: soil served
+info SCH009 criticalPath absorbs-safety.ozen:32:8-32:27 args=["240 s"]: critical path
+info SCH009 criticalPath absorbs-safety.ozen:39:8-39:19 args=["60 s"]: critical path
+error SAF001 undercooked absorbs-safety.ozen:44:14-44:34 args=["Tofu", "raw"]: undercooked
+info SCH009 criticalPath absorbs-safety.ozen:46:8-46:20 args=["360 s"]: critical path
+info SCH009 criticalPath absorbs-safety.ozen:53:8-53:21 args=["360 s"]: critical path
+error SAF007 soilServed absorbs-safety.ozen:58:14-58:47 args=["Carrot"]: soil served
+result error errors=4 warnings=0 infos=7
+exit 1

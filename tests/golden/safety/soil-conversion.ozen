@@ -1,0 +1,31 @@
+// args: check
+ingredient Paste : Food {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props { minDoneness: raw }
+}
+action grind(a: Food, b: Food) -> Paste {
+  uses hands
+  takes 1 min
+}
+recipe pasteCarrot {
+  ingredients {
+    carrot: Carrot 1 pcs
+    salt: Salt 1 g
+  }
+  let dish = grind(carrot, salt)
+}
+recipe pasteWashed {
+  ingredients {
+    carrot: Carrot 1 pcs
+    salt: Salt 1 g
+  }
+  let dish = grind(carrot |> wash, salt)
+}
+recipe pasteWashedAfter {
+  ingredients {
+    carrot: Carrot 1 pcs
+    salt: Salt 1 g
+  }
+  let dish = grind(carrot, salt) |> wash
+}

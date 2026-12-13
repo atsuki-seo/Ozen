@@ -1,4 +1,5 @@
 // args: check
+// args: debug ir
 action plump(x: Rice, water: Water, time: Time) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
@@ -28,10 +29,28 @@ action plumpAgain(x: Rice, water: Water, time: Time) -> x<doneness: done> {
   takes time @unattended
   absorbs: water
 }
+action plumpBoth(x: Rice, water: Water, stock: Dashi) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes 1 min
+  absorbs: water, stock
+}
+action plumpSecondSelf(x: Rice, water: Water, stock: Dashi) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes 2 min
+  absorbs: water, x
+}
 recipe cooked {
   ingredients {
     rice: 300 g
     water: Water 450 ml
   }
   let plumped = plump(rice, water, 20 min)
+}
+recipe cookedBoth {
+  ingredients {
+    rice: 300 g
+    water: Water 400 ml
+    stock: Dashi 100 ml
+  }
+  let plumped = plumpBoth(rice, water, stock)
 }

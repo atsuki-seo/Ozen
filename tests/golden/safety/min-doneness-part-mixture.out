@@ -1,0 +1,12 @@
+info SCH009 criticalPath min-doneness-part-mixture.ozen:37:8-37:15 args=["120 s"]: critical path
+error SAF001 undercooked min-doneness-part-mixture.ozen:42:14-42:32 args=["Tuna", "raw"]: undercooked
+info SCH009 criticalPath min-doneness-part-mixture.ozen:44:8-44:23 args=["120 s"]: critical path
+error SAF001 undercooked min-doneness-part-mixture.ozen:49:14-49:32 args=["Tuna", "raw"]: undercooked
+info SCH009 criticalPath min-doneness-part-mixture.ozen:51:8-51:16 args=["180 s"]: critical path
+error SAF001 undercooked min-doneness-part-mixture.ozen:58:36-58:40 args=["Shiso", "raw"]: undercooked
+info SCH009 criticalPath min-doneness-part-mixture.ozen:61:8-61:17 args=["180 s"]: critical path
+error SAF001 undercooked min-doneness-part-mixture.ozen:70:14-70:42 args=["Mash", "raw"]: undercooked
+info SCH009 criticalPath min-doneness-part-mixture.ozen:72:8-72:19 args=["180 s"]: critical path
+error SAF001 undercooked min-doneness-part-mixture.ozen:81:14-81:42 args=["Mash", "raw"]: undercooked
+result error errors=5 warnings=0 infos=5
+exit 1

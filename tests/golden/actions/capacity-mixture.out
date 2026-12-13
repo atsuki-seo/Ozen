@@ -1,5 +1,5 @@
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
-warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "15500/7..2500 ml", "500 ml"]: equipment overflow
+warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "2214.3..2500 ml", "500 ml"]: equipment overflow
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Pot"]: volume unknown
 info KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
@@ -8,7 +8,7 @@ error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<ca
 result error errors=2 warnings=1 infos=4
 exit 1
 error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
-warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "15500/7..2500 ml", "500 ml"]: equipment overflow
+warning SCH013 equipmentOverflow capacity-mixture.ozen:19:16-19:36 args=["Pot", "2214.3..2500 ml", "500 ml"]: equipment overflow
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
 info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Pot"]: volume unknown
 warning KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet

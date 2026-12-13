@@ -1,4 +1,9 @@
 // args: check --kitchen home
+ingredient Mystery : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props { minDoneness: raw }
+}
 kitchen home {
   places {
     stove: IHStove
@@ -18,4 +23,10 @@ recipe bigFry {
     pork: 600 g
   }
   let fried = fry(pork, 5 min)
+}
+recipe unknownFry {
+  ingredients {
+    mystery: Mystery 3 pcs
+  }
+  let fried = fry(mystery, 5 min)
 }

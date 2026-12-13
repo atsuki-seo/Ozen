@@ -1,3 +1,4 @@
-warning SCH013 equipmentOverflow pan-capacity.ozen:20:15-20:31 args=["FryingPan", "600 g", "300 g"]: equipment overflow
-result ok errors=0 warnings=1 infos=0
+warning SCH013 equipmentOverflow pan-capacity.ozen:25:15-25:31 args=["FryingPan", "600 g", "300 g"]: equipment overflow
+info ASM011 volumeUnknown pan-capacity.ozen:31:15-31:34 args=["Mystery", "FryingPan"]: volume unknown
+result ok errors=0 warnings=1 infos=1
 exit 0
