@@ -1,0 +1,34 @@
+// args: check --kitchen home
+// args: check --kitchen home --strict
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot { capacity: 0.5 L }
+  }
+}
+action stew(x: Food) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Container<capacity >= volume(x) * 1.2>; takes 0 s
+}
+recipe bigStew {
+  ingredients {
+    dashi: 2 L
+    onion: 1 pcs
+  }
+  let stewed = stew([dashi, onion])
+}
+recipe cabbageStew {
+  ingredients {
+    dashi: 200 ml
+    cabbage: 100 g
+  }
+  let stewed = stew([dashi, cabbage])
+}
+recipe fullCabbageStew {
+  ingredients {
+    dashi: 450 ml
+    cabbage: 100 g
+  }
+  let stewed = stew([dashi, cabbage])
+}

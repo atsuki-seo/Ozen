@@ -1,0 +1,14 @@
+info ASM011 volumeUnknown volume-bounds.ozen:21:35-21:39 args=["Cabbage", "SoupBowl"]: volume unknown
+warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+info ASM011 volumeUnknown volume-bounds.ozen:31:35-31:39 args=["Cabbage", "SoupBowl"]: volume unknown
+info SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "100 ml", "200 ml"]: vessel overflow
+warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "250 ml", "200 ml"]: vessel overflow
+result ok errors=0 warnings=2 infos=3
+exit 0
+info ASM011 volumeUnknown volume-bounds.ozen:21:35-21:39 args=["Cabbage", "SoupBowl"]: volume unknown
+warning SCH001 vesselOverflow volume-bounds.ozen:21:35-21:39 args=["SoupBowl", "300 ml", "200 ml"]: vessel overflow
+info ASM011 volumeUnknown volume-bounds.ozen:31:35-31:39 args=["Cabbage", "SoupBowl"]: volume unknown
+warning SCH001 vesselOverflow volume-bounds.ozen:31:35-31:39 args=["SoupBowl", "100 ml", "200 ml"]: vessel overflow
+warning SCH001 vesselOverflow volume-bounds.ozen:45:35-45:39 args=["SoupBowl", "250 ml", "200 ml"]: vessel overflow
+result ok errors=0 warnings=3 infos=2
+exit 0

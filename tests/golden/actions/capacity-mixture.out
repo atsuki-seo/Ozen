@@ -1,0 +1,12 @@
+error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
+info KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+result error errors=2 warnings=0 infos=2
+exit 1
+error KIT002 requiresUnmet capacity-mixture.ozen:19:16-19:36 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+info ASM011 volumeUnknown capacity-mixture.ozen:26:16-26:38 args=["Cabbage", "Container"]: volume unknown
+warning KIT002 requiresUnmet capacity-mixture.ozen:26:16-26:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+error KIT002 requiresUnmet capacity-mixture.ozen:33:16-33:38 args=["Container<capacity >= volume(x) * 1.2>"]: requires unmet
+result error errors=2 warnings=1 infos=1
+exit 1

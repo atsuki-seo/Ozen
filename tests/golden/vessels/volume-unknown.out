@@ -1,0 +1,4 @@
+info ASM011 volumeUnknown volume-unknown.ozen:20:35-20:39 args=["Cabbage", "SoupBowl"]: volume unknown
+info SCH001 vesselOverflow volume-unknown.ozen:20:35-20:39 args=["SoupBowl", "300 ml", "1000 ml"]: vessel overflow
+result ok errors=0 warnings=0 infos=2
+exit 0

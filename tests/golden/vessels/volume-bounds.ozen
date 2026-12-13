@@ -1,0 +1,47 @@
+// args: check --kitchen home
+// args: check --kitchen home --strict
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    pot: Pot
+  }
+  tableware {
+    bowl: SoupBowl { count: 4, capacity: 200 ml }
+  }
+}
+recipe overKnown(servings: Count = 1) {
+  ingredients {
+    dashi: 300 ml
+    cabbage: 100 g
+  }
+  let soup = simmer([dashi, cabbage], 10 min)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+recipe underKnown(servings: Count = 1) {
+  ingredients {
+    dashi: 100 ml
+    cabbage: 100 g
+  }
+  let soup = simmer([dashi, cabbage], 10 min)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+recipe atCapacity(servings: Count = 1) {
+  ingredients { dashi: 200 ml }
+  let soup = simmer([dashi], 5 min)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+recipe oneLeaf(servings: Count = 1) {
+  ingredients { dashi: 250 ml }
+  let soup = simmer([dashi], 5 min)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}

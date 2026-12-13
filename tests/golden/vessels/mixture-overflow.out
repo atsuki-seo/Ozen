@@ -1,0 +1,4 @@
+warning SCH001 vesselOverflow mixture-overflow.ozen:17:35-17:38 args=["SoupBowl", "300 ml", "100 ml"]: vessel overflow
+warning SCH001 vesselOverflow mixture-overflow.ozen:27:35-27:39 args=["SoupBowl", "3600/7..800 ml", "100 ml"]: vessel overflow
+result ok errors=0 warnings=2 infos=0
+exit 0
