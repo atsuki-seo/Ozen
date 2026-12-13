@@ -11,9 +11,9 @@ OZNI_LANG(Time, dimension, _, "The dimension of a duration and of a time annotat
 OZNI_LANG(Temperature, dimension, _, "The dimension of a temperature printed in the steps and the schedule.")
 OZNI_LANG(Count, dimension, _, "The dimension of pieces: a number without a unit is read as a count where a Count is expected.")
 
-OZNI_LANG(Hazard, trait, _, "A food that must be cooked before it is served, and that leaves the dirt rules to apply.")
+OZNI_LANG(Hazard, trait, _, "Gives done as the minDoneness of an ingredient that writes none, and makes a raw food leave the dirt that the dirt rules wash off.")
 OZNI_LANG(Allergen, trait, _, "A food or a dirt that carries an allergen kind into the mixtures and the tools it touches.")
-OZNI_LANG(RawEdible, trait, _, "A hazardous food that may be served without cooking.")
+OZNI_LANG(RawEdible, trait, _, "Holds for a food whose minDoneness is raw and for a mixture whose leaves all have it; rules and requirements read it so.")
 OZNI_LANG(Liquid, trait, _, "A food that makes its mixture a liquid, which needs a vessel that holds liquid.")
 OZNI_LANG(Staining, trait, _, "A dirt that is reported as a stain when it is left on a tool.")
 OZNI_LANG(HoldsLiquid, trait, _, "A vessel that a liquid dish may be plated on.")

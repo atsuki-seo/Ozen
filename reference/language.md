@@ -430,8 +430,8 @@ ir lunch
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
-  %5 = op combine %4, %3 : Water, Onion<form: pieces(slice, 3 mm), skin: removed> -> Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g [0 s]
-  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %5 = op combine %4, %3 : Water, Onion<form: pieces(slice, 3 mm), skin: removed> -> Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [0 s]
+  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: provisional value

@@ -90,16 +90,20 @@ schedule lunch level=2 cooks=1
   0..120 (60) %2 peel by cook1 [counter#1]
   120..240 (180) %5 peel by cook1 [counter#1]
   240..420 (300) %3 cut by cook1 [counter#1, board#1, knife#1]
-  420..600 (480) %6 cut by cook1 [counter#1, board#1, knife#1]
-  600..600 (600) %8 combine unattended
-  600..1500 (1500) %9 simmer unattended [stove#1, pot#1]
-  1500..1560 (1518) %10 plate perPerson by cook1 [bowl#1, bowl#2]
-  serve main at 1560
-  total 1560
+  420..540 (480) rinse board#1 after odor by cook1 [sink#1, board#1]
+  540..600 (570) rinse knife#1 after odor by cook1 [sink#1, knife#1]
+  600..780 (660) %6 cut by cook1 [counter#1, board#1, knife#1]
+  780..780 (780) %8 combine unattended
+  780..1680 (1680) %9 simmer unattended [stove#1, pot#1]
+  1680..1740 (1698) %10 plate perPerson by cook1 [bowl#1, bowl#2]
+  serve main at 1740
+  total 1740
 info ASM007 provisionalValue soup.ozen:7:18-7:51 args=["cut"]: provisional value
 info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+info SCH006 washInserted soup.ozen:8:19-8:56 args=["board#1", "odor"]: wash inserted
+info SCH006 washInserted soup.ozen:8:19-8:56 args=["knife#1", "odor"]: wash inserted
 info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
-result ok errors=0 warnings=0 infos=3
+result ok errors=0 warnings=0 infos=5
 ```
 
 Times are in seconds. Each step line shows start..end, the latest start in

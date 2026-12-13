@@ -3341,7 +3341,7 @@ static void wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index an
     in = params[k].kind == V_FOOD ? params[k].f : nullptr;
   }
   wnode w = {irn, food_key(s, in), in != nullptr ? in->file : NONE, in != nullptr ? in->node : 0,
-             in != nullptr ? in->derived : nullptr};
+             in != nullptr ? in->derived : nullptr, in != nullptr && ozni_sema_food_has(s, in, named(s, LANG(RawEdible)))};
   if (!ozni_table_push(s->wnodes, &w, nullptr)) {
     s->c->oom = true;
   }

@@ -417,6 +417,7 @@ typedef struct wnode {
   ozni_index ffile;
   ozni_index fnode;
   ozni_table *derived;
+  bool raw_edible;
 } wnode;
 
 typedef struct pick_range {

@@ -226,6 +226,9 @@ static bool wnode_has(sema *s, const wnode *w, ozni_index name) {
   if (w == nullptr || w->ffile == NONE) {
     return false;
   }
+  if (str_is(S(s, name), LANG(RawEdible))) {
+    return w->raw_edible;
+  }
   if (ozni_sema_decl_has_trait(s, w->ffile, w->fnode, name, 0)) {
     return true;
   }

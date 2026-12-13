@@ -203,6 +203,9 @@ static bool cand_has(sema *s, const cand *c, ozni_index name) {
 }
 
 bool ozni_sema_food_has(sema *s, const food *f, ozni_index name) {
+  if (str_is(S(s, name), LANG(RawEdible))) {
+    return ozni_sema_min_doneness(s, f) == 0;
+  }
   for (ozni_index k = 0; f->derived != nullptr && k < ozni_table_count(f->derived); k++) {
     if (*(const ozni_index *)ozni_table_get(f->derived, k) == name) {
       return true;
