@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -617,12 +617,6 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Severity: error
 - Message: The amount <arg2> of <arg1> must be more than zero
 
-## SAF005 `lightlyCookedEgg`
-
-- Category: SAF
-- Severity: warning
-- Message: <arg1> is lightly cooked; use fresh eggs that are safe to eat raw
-
 ## TYP023 `untilTarget`
 
 - Category: TYP
@@ -917,4 +911,5 @@ These codes are no longer reported; they are kept so that old outputs can be rea
 - NAM016 `undefinedInMacro`
 - TYP016 `spliceNotName`
 - SCH004 `softBeforeHard`
+- SAF005 `lightlyCookedEgg`
 - TYP022 `untilTime`

@@ -3,5 +3,5 @@ action coddle(x: Food) -> x<doneness: par> {
 }
 recipe coddledEgg {
   ingredients { egg: 1 pcs }
-  let coddled = egg |> coddle @allow(lightlyCookedEgg)
+  let coddled = egg |> coddle @allow(lightlyCooked)
 }

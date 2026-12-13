@@ -1,5 +1,5 @@
 info SCH009 criticalPath mixture-chicken-par.ozen:4:8-4:25 args=["300 s"]: critical path
 error SAF001 undercooked mixture-chicken-par.ozen:11:17-11:41 args=["Chicken", "par"]: undercooked
-warning SAF005 lightlyCookedEgg mixture-chicken-par.ozen:11:17-11:41 args=["Egg"]: lightly cooked egg
+warning SAF006 lightlyCooked mixture-chicken-par.ozen:11:17-11:41 args=["Egg"]: lightly cooked
 result error errors=1 warnings=1 infos=1
 exit 1

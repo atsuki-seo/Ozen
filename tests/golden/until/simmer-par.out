@@ -5,7 +5,7 @@ recipe softEgg
   %3 = simmer(%2, until: doneness >= par) : Egg<doneness: par, form: blended, shell: open> 1 pcs
 info SCH009 criticalPath simmer-par.ozen:2:8-2:15 args=["210 s"]: critical path
 info ASM010 estimatedDuration simmer-par.ozen:5:16-5:54 args=["simmer", "60..120 s", "heating"]: estimated duration
-warning SAF005 lightlyCookedEgg simmer-par.ozen:5:16-5:54 args=["Egg"]: lightly cooked egg
+warning SAF006 lightlyCooked simmer-par.ozen:5:16-5:54 args=["Egg"]: lightly cooked
 estimates version=0.1.0 sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

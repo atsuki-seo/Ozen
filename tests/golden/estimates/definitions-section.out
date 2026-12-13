@@ -421,6 +421,7 @@
 {"code":"EST012","name":"cutSizeKey"},
 {"code":"TYP037","name":"checkForm"},
 {"code":"TYP038","name":"effectMissing"},
-{"code":"TYP039","name":"duplicateAction"}
+{"code":"TYP039","name":"duplicateAction"},
+{"code":"SAF006","name":"lightlyCooked"}
 ]}
 exit 0

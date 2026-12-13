@@ -10,7 +10,7 @@ runs:
       level: 2
       diagnostics:
         include:
-          - {name: lightlyCookedEgg, args: [Egg]}
+          - {name: lightlyCooked, args: [Egg]}
         exclude: [allergen]
       ir:
         choices: {oyakodon: 3, toriDon: 1}

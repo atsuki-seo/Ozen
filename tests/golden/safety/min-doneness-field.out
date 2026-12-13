@@ -1,5 +1,5 @@
 error TYP013 axisValue min-doneness-field.ozen:12:18-12:24 args=["doneness", "cooked"]: axis value
 info SCH009 criticalPath min-doneness-field.ozen:15:8-15:15 args=["120 s"]: critical path
-warning SAF005 lightlyCookedEgg min-doneness-field.ozen:19:18-19:41 args=["Scallop"]: lightly cooked egg
+warning SAF006 lightlyCooked min-doneness-field.ozen:19:18-19:41 args=["Scallop"]: lightly cooked
 result error errors=1 warnings=1 infos=1
 exit 1

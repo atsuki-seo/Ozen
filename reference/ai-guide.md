@@ -213,7 +213,6 @@ recipe salad(servings: 2) {
 | NAM020 | `notCallable` | <arg1> is a <arg2> and cannot be called; only actions and macros can, and dishes are made with make |
 | NAM021 | `valueField` | <arg1> has no field <arg2> |
 | TYP021 | `nonPositiveAmount` | The amount <arg2> of <arg1> must be more than zero |
-| SAF005 | `lightlyCookedEgg` | <arg1> is lightly cooked; use fresh eggs that are safe to eat raw |
 | TYP023 | `untilTarget` | <arg1> cannot go on until <arg2> |
 | TYP026 | `containsMismatch` | The result of <arg1> does not match <arg2> (<arg3>) |
 | TYP025 | `recordMark` | The value of <arg1> must be on or off |

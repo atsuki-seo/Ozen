@@ -10,7 +10,7 @@ ir custard
   %9 = op simmer %8 heat=low until=doneness >= par : Mixture<contains Egg<form: blended, shell: open>, contains Milk, contains Water> -> Mixture<contains Egg<doneness: par, form: blended, shell: open>, contains Milk<doneness: par>, contains Water> 360 g with Allergen<egg>, Allergen<milk>, Hazard [HeatSource<stovetop>, Pot; 60..120 s]
 info SCH009 criticalPath nested-list.ozen:2:8-2:15 args=["330 s"]: critical path
 info ASM010 estimatedDuration nested-list.ozen:10:16-10:64 args=["simmer", "60..120 s", "heating"]: estimated duration
-warning SAF005 lightlyCookedEgg nested-list.ozen:10:16-10:64 args=["Egg"]: lightly cooked egg
+warning SAF006 lightlyCooked nested-list.ozen:10:16-10:64 args=["Egg"]: lightly cooked
 estimates version=0.1.0 sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0
