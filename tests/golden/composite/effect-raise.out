@@ -2,14 +2,14 @@ recipe untilPar
   carrot : Carrot 1 pcs
   onion : Onion 1 pcs
   %1 = boil(carrot, 600 s) : Carrot<doneness: done> 1 pcs
-  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g
-  %3 = simmer(%2, 300 s, until: doneness >= par) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g
+  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g with RawEdible
+  %3 = simmer(%2, 300 s, until: doneness >= par) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g with RawEdible
 recipe parboiled
   carrot : Carrot 1 pcs
   onion : Onion 1 pcs
   %1 = boil(carrot, 600 s) : Carrot<doneness: done> 1 pcs
-  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g
-  %3 = parboil(%2, 180 s) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g
+  %2 = combine([%1, onion]) : Mixture<contains Carrot<doneness: done>, contains Onion> 300..450 g with RawEdible
+  %3 = parboil(%2, 180 s) : Mixture<contains Carrot<doneness: done>, contains Onion<doneness: par>> 300..450 g with RawEdible
 recipe friedAgain
   pork : Pork 200 g
   oil : Oil 500 ml

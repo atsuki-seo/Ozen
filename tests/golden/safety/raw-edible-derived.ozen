@@ -1,0 +1,38 @@
+// args: debug schedule --kitchen home --options today
+action mark(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+action touch(x: Food, prev: Food? = none) -> x {
+  uses hands, CuttingSurface; takes 1 min
+}
+kitchen home {
+  places {
+    stove: IHStove { burners: 1 }
+  }
+  tools {
+    board: CuttingBoard
+    pot: Pot
+  }
+}
+recipe onionAfterSoil {
+  ingredients {
+    carrot: 100 g
+    onion: 100 g
+  }
+  let marked = mark(carrot)
+  let touched = touch(onion, marked)
+}
+recipe riceAfterSoil {
+  ingredients {
+    carrot: 100 g
+    rice: 100 g
+  }
+  let marked = mark(carrot)
+  let touched = touch(rice, marked)
+  let cooked = simmer(touched, 20 min)
+}
+options today {
+  cooks: 1
+}

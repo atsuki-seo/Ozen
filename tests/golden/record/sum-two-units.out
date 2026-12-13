@@ -1,8 +1,8 @@
 ir syrup
   %1 = in dashi : Dashi 200 ml
   %2 = in sugar : Sugar 35 ml
-  %3 = op combine %1, %2 : Dashi, Sugar -> Mixture<contains Dashi, contains Sugar> 222.75..233.5 g [0 s]
-  %4 = op simmer %3 time=300 s heat=low : Mixture<contains Dashi, contains Sugar> -> Mixture<contains Dashi<doneness: done>, contains Sugar> 222.75..233.5 g [HeatSource<stovetop>, Pot; 300 s; unattended]
+  %3 = op combine %1, %2 : Dashi, Sugar -> Mixture<contains Dashi, contains Sugar> 222.75..233.5 g with RawEdible [0 s]
+  %4 = op simmer %3 time=300 s heat=low : Mixture<contains Dashi, contains Sugar> -> Mixture<contains Dashi<doneness: done>, contains Sugar> 222.75..233.5 g with RawEdible [HeatSource<stovetop>, Pot; 300 s; unattended]
 error REC004 positionMissing sum-two-units.ozen:2:8-2:13 args=["servings"]: position missing
 error REC005 sourceMissing sum-two-units.ozen:2:8-2:13 args=["syrup"]: source missing
 info SCH009 criticalPath sum-two-units.ozen:2:8-2:13 args=["300 s"]: critical path

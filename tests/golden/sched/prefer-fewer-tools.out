@@ -1,11 +1,11 @@
 schedule teishoku level=2 cooks=2
+  0..360 (360) %2 fold by cook1
   0..360 (360) %5 fold by cook2
-  0..120 (120) %8 trim by cook1 [board#1]
-  120..480 (480) %2 fold by cook1
-  360..720 (720) %9 fold by cook2
-  480..600 (600) %3 trim by cook1 [board#1]
-  600..720 (720) %11 trim by cook1 [board#1]
-  720..840 (840) %6 trim by cook1 [board#1]
+  360..480 (480) %3 trim by cook2 [board#2]
+  360..480 (480) %8 trim by cook1 [board#1]
+  480..600 (600) %6 trim by cook2 [board#1]
+  480..840 (840) %9 fold by cook1
+  600..720 (720) %11 trim by cook2 [board#2]
   total 840
 warning LIN005 unusedValue prefer-fewer-tools.ozen:26:7-26:15 args=["cabbage1", "Cabbage"]: unused value
 warning LIN005 unusedValue prefer-fewer-tools.ozen:28:7-28:14 args=["carrot1", "Carrot"]: unused value

@@ -1,8 +1,8 @@
 recipe simpleSyrup
   water : Water 100 ml
   sugar : Sugar 10 g
-  %1 = combine([water, sugar]) : Mixture<contains Water, contains Sugar> 109.565..109.997 g
-  %2 = mix(%1) : Mixture<contains Water, contains Sugar> 109.565..109.997 g
+  %1 = combine([water, sugar]) : Mixture<contains Water, contains Sugar> 109.565..109.997 g with RawEdible
+  %2 = mix(%1) : Mixture<contains Water, contains Sugar> 109.565..109.997 g with RawEdible
 info SCH009 criticalPath density-convert.ozen:2:8-2:19 args=["120 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

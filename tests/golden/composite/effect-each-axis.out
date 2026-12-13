@@ -7,8 +7,8 @@ recipe browned
 recipe shaped
   carrot : Carrot 1 pcs
   cabbage : Cabbage 100 g
-  %1 = combine([carrot, cabbage]) : Mixture<contains Carrot, contains Cabbage> 250..300 g
-  %2 = cut(%1, dice, 5 mm) : Mixture<contains Carrot<form: pieces(dice, 5 mm)>, contains Cabbage<form: pieces(dice, 5 mm)>> 250..300 g
+  %1 = combine([carrot, cabbage]) : Mixture<contains Carrot, contains Cabbage> 250..300 g with RawEdible
+  %2 = cut(%1, dice, 5 mm) : Mixture<contains Carrot<form: pieces(dice, 5 mm)>, contains Cabbage<form: pieces(dice, 5 mm)>> 250..300 g with RawEdible
 recipe smoothie
   strawberry : Strawberry 100 g
   milk : Milk 200 ml

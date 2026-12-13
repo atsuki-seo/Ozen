@@ -14,8 +14,8 @@ recipe meatAndOnion
 recipe sweetCream
   cream : Cream 200 ml
   sugar : Sugar 20 g
-  %1 = combine([cream, sugar]) : Mixture<contains Cream, contains Sugar> 230 g with Allergen<milk>
-  %2 = whip(%1) : Mixture<contains Cream<form: foam>, contains Sugar<form: foam>> 230 g with Allergen<milk>
+  %1 = combine([cream, sugar]) : Mixture<contains Cream, contains Sugar> 230 g with Allergen<milk>, RawEdible
+  %2 = whip(%1) : Mixture<contains Cream<form: foam>, contains Sugar<form: foam>> 230 g with Allergen<milk>, RawEdible
 recipe porkInMilk
   pork : Pork 100 g
   milk : Milk 100 ml
@@ -30,7 +30,7 @@ recipe rawSalad
 recipe onionSalad
   lettuce : Lettuce 100 g
   onion : Onion 1 pcs
-  %1 = combine([lettuce, onion]) : Mixture<contains Lettuce, contains Onion> 250..350 g
+  %1 = combine([lettuce, onion]) : Mixture<contains Lettuce, contains Onion> 250..350 g with RawEdible
 info SCH009 criticalPath traits.ozen:7:8-7:16 args=["360 s"]: critical path
 info SCH009 criticalPath traits.ozen:15:8-15:20 args=["360 s"]: critical path
 error TYP006 stateRequired traits.ozen:21:13-21:18 args=["tenderize", "x", "mixed"]: state required
