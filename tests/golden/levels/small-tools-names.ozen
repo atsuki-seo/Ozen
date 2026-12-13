@@ -1,0 +1,32 @@
+// args: check --entry greenSalad --kitchen listed
+// args: check --entry greenSalad --kitchen none
+recipe greenSalad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let tossed = mix(lettuce)
+}
+kitchen listed {
+  places {
+    stove: IHStove
+  }
+  smallTools: [Peeler, MixingBowl]
+}
+kitchen named {
+  places {
+    stove: IHStove
+  }
+  smallTools: [Nosuch, Onion, Sink, Tool, 3 mm, MixingBowl]
+}
+kitchen bare {
+  places {
+    stove: IHStove
+  }
+  smallTools: Peeler, Whisk
+}
+kitchen none {
+  places {
+    stove: IHStove
+  }
+  smallTools: []
+}

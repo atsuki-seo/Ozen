@@ -1,0 +1,22 @@
+info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM008 smallToolsAssumed small-tools-names.ozen:3:8-3:18 args=["MixingBowl"]: small tools assumed
+info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: provisional value
+error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: undefined
+error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: type
+error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: type
+error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: type
+error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: type
+error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: type
+result error errors=6 warnings=0 infos=3
+exit 1
+info ASM002 noPlating small-tools-names.ozen:3:8-3:18 args=["greenSalad"]: no plating
+info ASM007 provisionalValue small-tools-names.ozen:7:16-7:28 args=["mix"]: provisional value
+error KIT002 requiresUnmet small-tools-names.ozen:7:16-7:28 args=["MixingBowl"]: requires unmet
+error NAM001 undefined small-tools-names.ozen:19:16-19:22 args=["Nosuch"]: undefined
+error TYP015 type small-tools-names.ozen:19:24-19:29 args=["Tool", "Onion"]: type
+error TYP015 type small-tools-names.ozen:19:31-19:35 args=["Tool", "Sink"]: type
+error TYP015 type small-tools-names.ozen:19:37-19:41 args=["Tool", "Tool"]: type
+error TYP015 type small-tools-names.ozen:19:43-19:47 args=["Tool", "Quantity"]: type
+error TYP015 type small-tools-names.ozen:25:15-25:21 args=["[Tool]", "Value"]: type
+result error errors=7 warnings=0 infos=2
+exit 1

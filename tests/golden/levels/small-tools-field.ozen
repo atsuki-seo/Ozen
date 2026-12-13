@@ -10,7 +10,7 @@ kitchen home {
   places {
     stove: IHStove
   }
-  smallTools: Peeler, Whisk
+  smallTools: [Peeler, Whisk]
 }
 kitchen bare {
   places {
