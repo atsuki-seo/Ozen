@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 149 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 150 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -898,6 +898,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter
+
+## SAF006 `lightlyCooked`
+
+- Category: SAF
+- Severity: warning
+- Message: The <arg1> is not cooked through: it reaches its minDoneness, so it may be served, but use one that is fresh and safe to eat so
 
 ## Retired codes
 

@@ -375,6 +375,7 @@ diag-check-form = check { $arg1 } には { $arg2 } は書けません。check �
 diag-effect-missing = 「{ $arg1 }」は効果を宣言していません。出力で変わる軸も、2 つ以上の食材も、joins も、置き場所も、待つこともありません。出力で変わる状態か、waits: true を書きます
 diag-duplicate-action = 「{ $arg1 }」は「{ $arg2 }」と同じことを宣言しています（引数、出力、uses、leaves、印、variant が同じです）。「{ $arg2 }」を呼ぶか、時間を引数にします
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
+diag-lightly-cooked = { $arg1 }は火が通りきっていません。minDoneness には届いているので出せますが、そのまま食べられる新鮮なものを使ってください
 
 ## 文章の部品
 heading-ingredients = 材料

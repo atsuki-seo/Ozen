@@ -300,7 +300,7 @@ static void check_cooked_one(sema *s, const food *f, ozni_index node) {
       diag_node(s, OZNI_D_SAF_undercooked, s->file, nd(s, s->file, node), args, 2);
     } else if (cur >= 0 && need > 0 && done >= 0 && cur < done) {
       ozni_str arg = S(s, f->type);
-      diag_node(s, OZNI_D_SAF_lightlyCookedEgg, s->file, nd(s, s->file, node), &arg, 1);
+      diag_node(s, OZNI_D_SAF_lightlyCooked, s->file, nd(s, s->file, node), &arg, 1);
     }
   }
   ozni_index xf, xn;

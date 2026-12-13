@@ -260,6 +260,7 @@ recipe salad(servings: 2) {
 | TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error |
 | TYP038 | `effectMissing` | <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true |
 | TYP039 | `duplicateAction` | <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter |
+| SAF006 | `lightlyCooked` | The <arg1> is not cooked through: it reaches its minDoneness, so it may be served, but use one that is fresh and safe to eat so |
 
 ## Work loop
 

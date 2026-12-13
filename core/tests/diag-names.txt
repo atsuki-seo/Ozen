@@ -156,3 +156,4 @@ EST:cutSizeKey
 TYP:checkForm
 TYP:effectMissing
 TYP:duplicateAction
+SAF:lightlyCooked
