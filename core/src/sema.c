@@ -6337,6 +6337,7 @@ static void eval_serve(sema *s, const ozni_node *serve) {
         reused = reused || used;
         if (one.f->made_node == 0) {
           ozni_sema_check_cooked(s, one.f, c);
+          ozni_sema_check_soil(s, one.f, c);
         }
         if (!each) {
           plate_allergens(s, pn, item, one.f);

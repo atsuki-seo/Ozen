@@ -11,6 +11,7 @@ const added = [
   { code: 'ASM011', name: 'volumeUnknown', args: ['Cabbage', 'SoupBowl'] },
   { code: 'SCH013', name: 'equipmentOverflow', args: ['Pot', '2000 ml', '300 ml'] },
   { code: 'TYP040', name: 'cutLarger', args: ['Onion', '300 mm', '70..100 mm'] },
+  { code: 'SAF007', name: 'soilServed', args: ['Carrot'] },
 ];
 
 test('each diagnostic of the ledger plan names the kinds of its arguments', () => {
@@ -24,6 +25,7 @@ const expected = {
     'キャベツの体積が分からないので、汁椀に収まるかはほかの食材だけで判断しています',
     '鍋に入りきりません（300 ml に対して 2000 ml）。大きいものを使うか、分けて作ってください',
     '玉ねぎを 300 mm に切る指定が、丸ごとの大きさ（70..100 mm）より大きくなっています。切る大きさを確かめてください',
+    'にんじんに土が付いたままです。洗うか皮をむいてから出してください',
   ],
   en: [
     'The egg is lightly cooked: it is done enough to serve, but use one fresh enough to eat this way',
@@ -31,6 +33,7 @@ const expected = {
     'The volume of cabbage is not known, so whether the food fits in the soup bowl is judged from the other foods only',
     'The food does not fit in the pot (2000 ml for 300 ml); use a larger one or cook it in batches',
     'The onion is cut to 300 mm, larger than the whole food (70..100 mm); check the size of the cut',
+    'The carrot still has soil on it; wash or peel it before serving',
   ],
 };
 

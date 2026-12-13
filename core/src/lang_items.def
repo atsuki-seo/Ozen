@@ -31,6 +31,7 @@ OZNI_LANG(Dishwasher, kind, _, "The equipment that washes tools in a run of its 
 
 OZNI_LANG(doneness, axis, _, "The axis that says whether a food is raw, heated or done.")
 OZNI_LANG(form, axis, _, "The axis whose value pieces carries the style and the size of a cut.")
+OZNI_LANG(surface, axis, _, "The axis whose item soil a served food may not have.")
 OZNI_LANG(cleaning, axis, _, "The axis whose values are the levels of the dirt rules, in their order.")
 OZNI_LANG(Cue, enum, _, "The enum whose values an end condition of an action may name.")
 OZNI_LANG(Cleanup, enum, _, "The enum of the option that says when the tools are cleaned.")
@@ -64,6 +65,7 @@ OZNI_LANG(FreezerSpec, type, _, "The fields of a kitchen entry of the kind Freez
 
 OZNI_LANG(done, value, doneness, "The state a hazardous food must reach.")
 OZNI_LANG(pieces, value, form, "The state whose style and size give the thickness of the pieces.")
+OZNI_LANG(soil, value, surface, "The item of surface that makes a served food soilServed.")
 OZNI_LANG(none, value, cleaning, "The level of a rule case that asks for no cleaning.")
 OZNI_LANG(rinse, value, cleaning, "The level of a rule case that asks for a rinse, and the word of that task in the schedule.")
 OZNI_LANG(wash, value, cleaning, "The level of a rule case that asks for a wash, and the word of that task in the schedule.")

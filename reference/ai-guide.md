@@ -262,6 +262,7 @@ recipe salad(servings: 2) {
 | ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only |
 | SCH013 | `equipmentOverflow` | The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches |
 | TYP040 | `cutLarger` | The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut |
+| SAF007 | `soilServed` | The <arg1> still has soil on it; wash or peel it before serving |
 
 ## Work loop
 

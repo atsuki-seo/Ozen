@@ -543,6 +543,33 @@ void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node) {
   }
 }
 
+static bool soiled(sema *s, const food *f) {
+  for (uint32_t k = 0; k < f->naxes; k++) {
+    const axis_state *st = &f->axes[k];
+    for (ozni_index i = 0; st->kind == AX_SET && str_is(S(s, st->axis), LANG(surface)) && st->set != nullptr &&
+                           i < ozni_table_count(st->set);
+         i++) {
+      if (str_is(S(s, ((const set_item *)ozni_table_get(st->set, i))->item), LANG_OF(surface, soil))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+void ozni_sema_check_soil(sema *s, const food *f, ozni_index node) {
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    bool said = false;
+    for (uint32_t j = 0; j < k && !said; j++) {
+      said = leaf(f, j)->type == leaf(f, k)->type && soiled(s, leaf(f, j));
+    }
+    if (!said && soiled(s, leaf(f, k))) {
+      ozni_str arg = S(s, leaf(f, k)->type);
+      diag_node(s, OZNI_D_SAF_soilServed, s->file, nd(s, s->file, node), &arg, 1);
+    }
+  }
+}
+
 static bool is_output(const sema *s, const food *f) {
   bool output = s->last.kind == V_FOOD && s->last.f == f;
   bool items = s->last.kind == V_TUPLE || s->last.kind == V_LIST;
@@ -600,12 +627,14 @@ void ozni_sema_report_left(sema *s) {
 void ozni_sema_finish_dish(sema *s) {
   if (s->last.kind == V_FOOD && s->last.f != nullptr && !s->last.f->consumed) {
     ozni_sema_check_cooked(s, s->last.f, s->last_node);
+    ozni_sema_check_soil(s, s->last.f, s->last_node);
   }
   for (ozni_index i = 0; s->last.kind == V_LIST && s->last.items != nullptr && i < ozni_table_count(s->last.items);
        i++) {
     const value *item = ozni_table_get(s->last.items, i);
     if (item->kind == V_FOOD && item->f != nullptr && !item->f->consumed) {
       ozni_sema_check_cooked(s, item->f, s->last_node);
+      ozni_sema_check_soil(s, item->f, s->last_node);
     }
   }
   ozni_sema_report_left(s);

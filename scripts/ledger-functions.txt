@@ -23,6 +23,8 @@ ozni_sema_carry_min_doneness
 check_cooked_one edibility
 doneness_of
 ozni_sema_check_cooked edibility
+soiled
+ozni_sema_check_soil
 is_output
 report_unused
 ozni_sema_report_left

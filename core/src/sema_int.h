@@ -536,6 +536,7 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
 void ozni_sema_check_cooked(sema *s, const food *f, ozni_index node);
+void ozni_sema_check_soil(sema *s, const food *f, ozni_index node);
 int ozni_sema_min_doneness(sema *s, const food *f);
 void ozni_sema_carry_min_doneness(sema *s, food *into, const food *from);
 void ozni_sema_report_left(sema *s);

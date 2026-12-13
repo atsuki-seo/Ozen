@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 151 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 152 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -910,6 +910,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: warning
 - Message: The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut
+
+## SAF007 `soilServed`
+
+- Category: SAF
+- Severity: error
+- Message: The <arg1> still has soil on it; wash or peel it before serving
 
 ## Retired codes
 

@@ -153,6 +153,7 @@ export const ARG_KINDS = {
   volumeUnknown: ['ingredient', 'kind'],
   equipmentOverflow: ['kind', 'quantity', 'quantity'],
   cutLarger: ['ingredient', 'quantity', 'quantity'],
+  soilServed: ['ingredient'],
   untilTarget: ['action'],
   recordMark: [],
   servingsMissing: ['name'],
