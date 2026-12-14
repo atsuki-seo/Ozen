@@ -64,7 +64,7 @@ paths_count() {
            check.strict check.fixes debug.steps debug.requires debug.ir debug.schedule debug.record debug.definitions \
            debug.entry debug.modules debug.ast debug.ast.no-spans debug.ast.rules debug.fields debug.annotations \
            debug.std-check debug.embedded-std debug.embedded-estimates debug.options build build.sarif bundle \
-           bundle.unbundle render init; do
+           bundle.unbundle render init check.record.estimates-off build.estimates-off; do
     grep -q " | $p | " "$work/list.out" || { echo "no path $p" >&2; return 1; }
   done
   grep -qF " | build.sarif | build --format sarif " "$work/list.out"
@@ -256,6 +256,17 @@ ok changed-all-pairs-info-only-warning has_line "$work/allallwarn.out" "differ: 
 printf '* | * | info-only SCH009,ASM007: every pair\ng/a.ozen --kitchen home | check | a warning of the kitchen run\n' > "$work/allexact"
 compare "$work/allexact.out" --changed "$work/allexact" "$work/infobase" "$work/infowarn" g s
 ok changed-exact-before-all lacks_line "$work/allexact.out" "differ: g/a.ozen --kitchen home | check"
+
+fake estoff 'case "$*" in
+  "check --record --estimates off --max-nodes 50 b.ozen"|"build --estimates off --max-nodes 50 b.ozen") echo other ;;
+  *) echo "args: $*" ;; esac'
+compare "$work/estoff.out" "$work/ref" "$work/estoff" g s
+estimates_off_paths() {
+  has_line "$work/estoff.out" "differ: g/b.ozen --max-nodes 50 | check.record.estimates-off" &&
+    has_line "$work/estoff.out" "differ: g/b.ozen --max-nodes 50 | build.estimates-off" &&
+    last_is "$work/estoff.out" ' 2 differ, '
+}
+ok estimates-off-paths estimates_off_paths
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
