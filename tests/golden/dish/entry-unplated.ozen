@@ -1,0 +1,22 @@
+// args: check
+// args: check --entry salad
+// args: check --entry soup
+dish ColdSalad {
+  serve: chilled
+}
+recipe salad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let sliced = tomato |> wash |> cut(style: slice)
+}
+dish Soup {
+  liquid: true
+}
+recipe soup -> Soup {
+  ingredients {
+    cabbage: 200 g
+    water: 400 ml
+  }
+  let simmered = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+}
