@@ -1,0 +1,11 @@
+error TYP029 declarationKind dish-names.ozen:7:9-7:13 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+error TYP029 declarationKind dish-names.ozen:8:19-8:23 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+error TYP029 declarationKind dish-names.ozen:9:29-9:33 args=["Soup", "ingredient, alias, trait", "dish"]: declaration kind
+info SCH009 criticalPath dish-names.ozen:14:8-14:12 args=["0 s"]: critical path
+info ASM012 massUnknown dish-names.ozen:14:29-14:33 args=["Buri", "pair"]: mass unknown
+error TYP019 outputMismatch dish-names.ozen:14:29-14:33 args=["pair", "Buri<back>"]: output mismatch
+error TYP026 containsMismatch dish-names.ozen:14:29-14:33 args=["pair", "contains Onion", "Buri<back>"]: contains mismatch
+error TYP041 concentrationMismatch dish-names.ozen:14:29-14:33 args=["pair", "Salt", "0.5..1.2 %", "0 %"] via dish-names.ozen:19:30-19:51: concentration mismatch
+info SCH009 criticalPath dish-names.ozen:17:6-17:12 args=["0 s"]: critical path
+result error errors=6 warnings=0 infos=3
+exit 1

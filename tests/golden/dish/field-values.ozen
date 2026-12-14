@@ -1,0 +1,10 @@
+// args: check
+dish Counted {
+  liquid: 1
+}
+dish Worded {
+  liquid: yes
+}
+dish Open {
+  concentration { Salt: 0.5 %.. }
+}

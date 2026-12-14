@@ -1,0 +1,20 @@
+// args: check
+dish Soup {
+  food: Mixture<contains Onion>
+  concentration { Salt: 0.5..1.2 % }
+}
+dish SoupSet {
+  food: Soup
+  concentration { Soup: 1..2 % }
+  check OZN901 little: mass(Soup) <= 1 g
+}
+action halve(x: Food) -> (x<back>, x<collar>) {
+  takes 0 s
+}
+recipe pair(fish: Buri) -> (Soup, Buri<collar>) {
+  let (back, collar) = halve(fish)
+}
+menu dinner {
+  let buri = buy Buri 3000 g
+  let (backCut, collarCut) = make pair(fish: buri)
+}

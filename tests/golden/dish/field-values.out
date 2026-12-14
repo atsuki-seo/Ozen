@@ -1,0 +1,5 @@
+error TYP015 type field-values.ozen:3:11-3:12 args=["Bool", "Quantity"]: type
+error TYP015 type field-values.ozen:6:11-6:14 args=["Bool", "Value"]: type
+error TYP015 type field-values.ozen:9:25-9:32 args=["Quantity", "Value"]: type
+result error errors=3 warnings=0 infos=0
+exit 1
