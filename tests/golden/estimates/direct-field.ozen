@@ -1,0 +1,17 @@
+// args: check
+// args: check --estimates off
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        direct: 3..5 min
+      }
+    }
+  }
+}
+recipe direct {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

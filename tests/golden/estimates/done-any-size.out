@@ -1,0 +1,11 @@
+info SCH009 criticalPath done-any-size.ozen:2:8-2:15 args=["540 s"]: critical path
+info ASM010 estimatedDuration done-any-size.ozen:4:14-4:74 args=["simmer", "180..360 s", "heating"]: estimated duration
+info SCH009 criticalPath done-any-size.ozen:6:8-6:13 args=["540 s"]: critical path
+info ASM010 estimatedDuration done-any-size.ozen:8:14-8:81 args=["simmer", "180..360 s", "heating"]: estimated duration
+info SCH009 criticalPath done-any-size.ozen:10:8-10:13 args=["420 s"]: critical path
+info ASM010 estimatedDuration done-any-size.ozen:12:14-12:78 args=["fry", "120..240 s", "heating"]: estimated duration
+info SCH009 criticalPath done-any-size.ozen:14:8-14:15 args=["120 s"]: critical path
+info ASM010 estimatedDuration done-any-size.ozen:16:14-16:57 args=["fry", "60..120 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=0 infos=8
+exit 0

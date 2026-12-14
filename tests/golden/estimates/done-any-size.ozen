@@ -1,0 +1,17 @@
+// args: check
+recipe unsized {
+  ingredients { cabbage: 1 pcs }
+  let soft = cabbage |> cut(roughChop) |> simmer(until: doneness >= done)
+}
+recipe large {
+  ingredients { cabbage: 1 pcs }
+  let soft = cabbage |> cut(roughChop, 40 mm) |> simmer(until: doneness >= done)
+}
+recipe fried {
+  ingredients { cabbage: 1 pcs }
+  let soft = cabbage |> cut(roughChop, 40 mm) |> fry(until: doneness >= done)
+}
+recipe sprouts {
+  ingredients { beanSprouts: 200 g }
+  let soft = beanSprouts |> fry(until: doneness >= done)
+}
