@@ -1,0 +1,6 @@
+info SCH009 criticalPath shared.ozen:5:8-5:13 args=["900 s"]: critical path
+info SCH009 criticalPath shared.ozen:12:8-12:14 args=["720 s"]: critical path
+error TYP026 containsMismatch shared.ozen:12:18-12:27 args=["chunky", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+info SCH009 criticalPath shared.ozen:19:6-19:12 args=["960 s"]: critical path
+result error errors=1 warnings=0 infos=3
+exit 1

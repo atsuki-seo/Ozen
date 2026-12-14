@@ -1,0 +1,7 @@
+info SCH009 criticalPath food-mismatch.ozen:5:8-5:13 args=["120 s"]: critical path
+error TYP019 outputMismatch food-mismatch.ozen:5:17-5:25 args=["whole", "Onion<skin: removed>"]: output mismatch
+info SCH009 criticalPath food-mismatch.ozen:9:8-9:14 args=["300 s"]: critical path
+info SCH009 criticalPath food-mismatch.ozen:13:8-13:14 args=["300 s"]: critical path
+error TYP019 outputMismatch food-mismatch.ozen:13:18-13:26 args=["carrot", "Carrot<form: pieces(slice, 3 mm), skin: removed>"]: output mismatch
+result error errors=2 warnings=0 infos=3
+exit 1

@@ -1,0 +1,26 @@
+// args: check
+dish OnionSoup {
+  food: Mixture<contains Onion<form: pieces>>
+}
+recipe clear -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
+recipe chunky -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel, dashi], 10 min)
+}
+menu dinner {
+  let first = make clear
+  let second = make chunky
+  serve first {
+    plate perPerson on SoupBowl { first }
+    plate perPerson on SoupBowl { second }
+  }
+}

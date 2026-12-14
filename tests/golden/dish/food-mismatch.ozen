@@ -1,0 +1,16 @@
+// args: check
+dish CutOnion {
+  food: Onion<form: pieces>
+}
+recipe whole -> CutOnion {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}
+recipe sliced -> CutOnion {
+  ingredients { onion: 1 pcs }
+  let cut = onion |> peel |> cut(style: slice)
+}
+recipe carrot -> CutOnion {
+  ingredients { carrot: 1 pcs }
+  let cut = carrot |> peel |> cut(style: slice)
+}

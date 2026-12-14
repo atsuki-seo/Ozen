@@ -1,0 +1,16 @@
+// args: check
+dish FineDice {
+  food: Carrot<form: pieces(dice, 3..5 mm)>
+}
+recipe diced(size: Length = 4 mm) -> FineDice {
+  ingredients { carrot: 1 pcs }
+  let cubes = carrot |> peel |> cut(dice, size)
+}
+menu dinner {
+  let fine = make diced
+  let coarse = make diced(size: 8 mm)
+  serve fine {
+    plate perPerson on FlatPlate { fine }
+    plate perPerson on FlatPlate { coarse }
+  }
+}

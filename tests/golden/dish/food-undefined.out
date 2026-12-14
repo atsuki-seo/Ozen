@@ -1,0 +1,10 @@
+error NAM001 undefined food-undefined.ozen:3:9-3:29 args=["Nosuch"]: undefined
+error TYP013 axisValue food-undefined.ozen:6:21-6:27 args=["form", "nosuch"]: axis value
+error NAM001 undefined food-undefined.ozen:9:32-9:38 args=["nosuch"]: undefined
+error TYP029 declarationKind food-undefined.ozen:12:9-12:18 args=["FlatPlate", "ingredient, alias", "vessel"]: declaration kind
+info SCH009 criticalPath food-undefined.ozen:14:8-14:11 args=["120 s"]: critical path
+info SCH009 criticalPath food-undefined.ozen:18:8-18:11 args=["120 s"]: critical path
+info SCH009 criticalPath food-undefined.ozen:22:8-22:13 args=["120 s"]: critical path
+info SCH009 criticalPath food-undefined.ozen:26:8-26:12 args=["120 s"]: critical path
+result error errors=4 warnings=0 infos=4
+exit 1

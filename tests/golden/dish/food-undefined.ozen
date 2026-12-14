@@ -1,0 +1,29 @@
+// args: check
+dish Undefined {
+  food: Nosuch<form: pieces>
+}
+dish WrongValue {
+  food: Onion<form: nosuch>
+}
+dish WrongAxis {
+  food: Mixture<contains Onion<nosuch: pieces>>
+}
+dish NotAFood {
+  food: FlatPlate
+}
+recipe one -> Undefined {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}
+recipe two -> WrongValue {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}
+recipe three -> WrongAxis {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}
+recipe four -> NotAFood {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}

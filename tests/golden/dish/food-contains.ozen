@@ -1,0 +1,25 @@
+// args: check
+dish OnionSoup {
+  food: Mixture<contains Onion<form: pieces, doneness: done>>
+}
+recipe uncut -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel, dashi], 10 min)
+}
+recipe inline -> Mixture<contains Onion<form: pieces, doneness: done>> {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel, dashi], 10 min)
+}
+recipe sliced -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
