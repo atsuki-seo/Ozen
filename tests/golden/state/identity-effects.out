@@ -16,10 +16,10 @@ ir leftovers
 ir salad
   %1 = in cabbage : Cabbage 100 g
   %2 = in salt : Salt 1 g
-  %3 = op season %1, %2 : Cabbage, Salt -> Cabbage<surface has coated(Salt)> 100 g [hands; 12..30 s]
-  %4 = op mix %3 : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 100 g [hands, MixingBowl; 30..120 s]
-  %5 = op rest %4 time=600 s : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 100 g [600 s; unattended]
-  %6 = op layer %5 : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 100 g [hands, Vessel; 60..180 s]
+  %3 = op season %1, %2 : Cabbage, Salt -> Cabbage<surface has coated(Salt)> 101 g [hands; 12..30 s]
+  %4 = op mix %3 : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 101 g [hands, MixingBowl; 30..120 s]
+  %5 = op rest %4 time=600 s : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 101 g [600 s; unattended]
+  %6 = op layer %5 : Cabbage<surface has coated(Salt)> -> Cabbage<surface has coated(Salt)> 101 g [hands, Vessel; 60..180 s]
 info SCH009 criticalPath identity-effects.ozen:2:8-2:15 args=["60 s"]: critical path
 info SCH009 criticalPath identity-effects.ozen:6:8-6:14 args=["240 s"]: critical path
 info SCH009 criticalPath identity-effects.ozen:10:8-10:12 args=["180 s"]: critical path

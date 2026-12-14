@@ -2,7 +2,7 @@ ir dressing
   %1 = in pepper : Pepper 1 g
   %2 = in oil : Oil 30 ml
   %3 = op coat %2, %1/2 : Oil, Pepper -> Oil<surface has coated(Pepper)> 30 ml [hands; 60 s]
-  %4 = op season %3, %1/2 : Oil<surface has coated(Pepper)>, Pepper -> Oil<surface has coated(Pepper)> 30 ml [hands; 12..30 s]
+  %4 = op season %3, %1/2 : Oil<surface has coated(Pepper)>, Pepper -> Oil<surface has coated(Pepper)> 27.8..28.1 g [hands; 12..30 s]
 ir topping
   %1 = in cream : Cream 200 ml
   %2 = op foam %1/2 : Cream -> Cream<form: foam> 100 ml [hands; 60 s]

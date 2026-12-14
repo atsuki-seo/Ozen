@@ -251,7 +251,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   and the key is not judged. The std's `season` gains `absorbs: with` (Phase 3), so a seasoning adds its mass to the
   seasoned food and is a leaf of the share; at the range start this changes the amounts of 24 inputs and no
   diagnostic (probe `audit6/seasabs`), and a seasoned food counted in `pcs` gets a range of mass through its
-  `unitWeight` (a tomato of 1 pcs is `151..201 g`) or, without one, `TYP002` naming the seasoned food (probe
+  `unitWeight` (a tomato of 1 pcs seasoned with 3 g of salt is `153..203 g`, found at P3-2) or, without one, `TYP002` naming the seasoned food (probe
   `audit6/pcs`). A food parameter that names neither `separates` nor `absorbs` stays consumed as plan 3 left it, adds
   no mass, and is not counted; the golden `actiondef/consumed-param`, which showed it with `season`, shows it with an
   action of its own. (Decided by recommendation in the campaign, 2026-12-14; reason: review plan34's recommendation
@@ -527,7 +527,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   with` (probe `audit6/seasabs`, compared over the goldens and samples, `cmpA.txt`) no diagnostic changes and no
   `TYP002` appears; 24 inputs change their `debug ir`, `debug steps`, `build` and `--format json --emit ir` contexts,
   the definitions' contexts change everywhere, `record.ozen` changes in 5 contexts, and no sample's `expect.yaml`
-  changes. `reference/std.md` changes in this plan only where an action changes (`season`, `freeze`).
+  changes. `reference/std.md` changes in this plan only where an action's signature changes (`freeze`); it prints no
+  `absorbs:` of any action (`cookRice` neither), so `season`'s entry does not change (found at P3-2).
 - Counts (`git grep -l`, `stdlib/` left out): `picks:` 31 inputs, `@chilled` 10, `@frozen` 9, the time windows
   (`serveWithin`, `whileWarm`, `beforeMelts`, `justBeforeServe`, `keepWarm`) 34, `piping` 1, a `check` with a code in a
   type 15, `options` blocks 257, `-> Mixture<` 4. Goldens and samples: 1,567 golden inputs, 1,466 outputs, 67 sample
@@ -658,6 +659,17 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   `core/src/defcheck.c`) gives `TYP015` with `Options` and the type for a type that is not `Options` and does not
   extend it (an ingredient, `Kitchen`, a plain type), as `kitchen` does with `Kitchen`; an undefined type stays
   `NAM001`.
+- P3-2 (found): the std's `season` gains `absorbs: with`; with it 10 existing goldens, 15 runs of the 7 samples and 5
+  contexts of `record.ozen` change their amounts, no diagnostic changes, and no `expect.yaml`, no example of
+  `reference/language.md` and no generated document changes (`reference/std.md` prints no `absorbs:`). A held food
+  that a step absorbed is a leaf of its own for `concentration`, `mass` and `mass(TYPE)` (`walk_masses` of
+  `core/src/ledger.c`, behind `ozni_sema_mass_split` and `ozni_sema_dish_weighed`): `ozni_sema_absorb` keeps the
+  holder's own mass at its first absorb, the held copies that `ozni_sema_hold_inputs` makes for an `absorbs:`
+  parameter are marked as adding their mass, a later absorb scales the earlier ones by the holder's amount over the
+  sum it had, and the walk scales them by the same ratio; a mixture gathers the held foods of a seasoned mixture
+  (`ozni_sema_keep_held_mass`). ASM012 names a held leaf whose mass is unknown; the three places that mark such a mass
+  unknown are lines of `scripts/unknown-exceptions.txt`. The golden `actiondef/consumed-param` declares its own
+  `sprinkle(x: Food, …)`: a copy of the range start's `season` with `x: Food<shell != intact>` is `TYP039` beside it.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 
@@ -817,8 +829,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 
 - **S72** `reference/language.md` describes `dish` (`food`, `liquid`, `concentration`, `serve`, `check`), typed
   options, `picks` and `alias`, and its examples run (`G-DOCS-EXAMPLES`).
-- **S73** `reference/diagnostics.md` describes `TYP041`, `ASM012` and `TYP042`, and `reference/std.md` gives `season`
-  with `absorbs: with` and `freeze`, as `tools/refgen/refgen.py` writes them (`G-DOCS-REFERENCE`).
+- **S73** `reference/diagnostics.md` describes `TYP041`, `ASM012` and `TYP042`, and `reference/std.md` gives
+  `freeze` (it prints no `absorbs:`, so `season`'s entry stays), as `tools/refgen/refgen.py` writes them (`G-DOCS-REFERENCE`).
 - **S74** `core/src/diag_codes.def` holds the three rows of D18, `core/tests/diag-names.txt` their names,
   `phrases/en.ftl` and `ja.ftl` a message for each, and `renderers/lib/names.mjs` their argument kinds.
 - **S75** `reference/estimates.md` no longer says that a dish cannot be declared liquid, and `docs/concept.md` writes
@@ -879,7 +891,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | the goldens that declare an action `freeze` of their own (`bounds/temperature-negative`, `state/level-axis`, `state/level-compare`, `state/level-effect-lower`, `until/level-axis`; found at P2-8) | `NAM006` (`localOverride`) of the std's `freeze` | 2 | S92 |
 | new goldens of Phase 2 under `tests/golden/dish/`, `config/`, `menus/`, `typeargs/` and `actions/` | one or more per form | 2 | S7–S23, S27–S35, S39–S59, S82–S95 |
 | `state/whipped-plate` and any plate of a foam or a frozen liquid | no `TYP014` | 3 | S24, S25 |
-| the 24 inputs that `season` (17 goldens, 7 samples) and 5 contexts of `renderers/test/inputs/record.ozen` | `debug ir`, `debug steps`, `build` and `--format json --emit ir`: the seasoned food's amount adds the seasoning's mass; no diagnostic changes; no `expect.yaml` changes | 3 | S36 |
+| the inputs that `season` and print an amount after it (10 goldens and 15 runs of 7 samples at P3-2) and 5 contexts of `renderers/test/inputs/record.ozen` | `debug ir`, `debug steps`, `build` and `--format json --emit ir`: the seasoned food's amount adds the seasoning's mass; no diagnostic changes; no `expect.yaml` changes | 3 | S36 |
 | `actiondef/consumed-param` | rewritten with an action of its own; its output keeps the consumed food out of the amount | 3 | S84 |
 | goldens whose `picks` name a menu, a vessel, a kind or a trait | none at the range start (§3) | 3 | S60 |
 | the 11 goldens written `kitchen NAME : TYPE` with a type of options | the word `options`, same positions; their `debug ast` contexts print an options block; the bundle of `kitchen/check-package/crew` holds the new word | 3 | S64 |
@@ -1386,6 +1398,36 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/state/whipped-plate.ozen | * | a whipped cream, bought or whipped, is foam and so no liquid on a flat plate: no TYP014 (S24)
 - Changed output: tests/golden/vessels/frozen-liquid.ozen | * | new golden: a frozen milk, made by freeze or bought frozen, is no liquid on a flat plate, and a chilled milk still is (S25)
 - Changed output: tests/golden/vessels/boiled-water-flat.ozen | * | new golden: boiled and plain water on a flat plate keep their TYP014 (S26)
+- Changed output: tests/golden/actions/season-absorbs.ozen | * | new golden: season gives the seasoned food its amount plus the seasoning's mass, once and twice (S36)
+- Changed output: tests/golden/actions/season-pcs.ozen | * | new golden: a seasoned tomato in pcs gets a range of mass through its unitWeight, and wakame without one is TYP002 (S38)
+- Changed output: tests/golden/dish/concentration-seasoned.ozen | * | new golden: the salt that a seasoned food or mixture holds counts in the share and in mass(Salt), after a mix and a split (S37)
+- Changed output: tests/golden/actiondef/consumed-param.ozen | * | rewritten with an action sprinkle of its own, which consumes the salt and keeps the pork's amount (S84)
+- Changed output: renderers/test/inputs/record.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T1 --kitchen home --entry buriDinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T3a --kitchen noCooker --entry curryRice | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T3a --kitchen noCooker --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T3b --kitchen withDishwasher --cleanup afterMeal --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T3b --kitchen withDishwasher --entry curryRice --cleanup afterMeal | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T3b --kitchen withDishwasher --entry dinner --cleanup afterMeal | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T4 --entry karubiDon | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T4 --entry rawKarubi | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/T4 --kitchen home --entry karubiDon | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuA --entry yakisoba | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuA --kitchen home --entry yakisoba | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuC --kitchen home --cooks 2 --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuC --kitchen home --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuD --kitchen home --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: samples/menuD --kitchen home --options family --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/composite/effect-none-declared.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/composite/leaf-without-axis-outputs.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/record/supplied-kinds.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/result/no-dish-type.ozen --entry dinner | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/samepot/through-season.ozen --kitchen home --options today | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/stages/no-entry-all.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/state/axes-reached.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/state/coated-twice.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/state/identity-effects.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/typeargs/coated-food.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
 
 ---
 
