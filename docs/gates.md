@@ -125,6 +125,10 @@ counts of the summary included. When the inputs themselves change between the tw
 commit) and the second on those of the working tree, paired by their path: an input that is
 only in the working tree is run by both builds on that copy, and one that is only under `DIR`
 is reported as `removed` unless a line of `--changed` names it as its context.
+The paths `check.estimates-off`, `check.json.estimates-off`, `check.record.estimates-off`,
+`build.estimates-off`, `debug.ir.estimates-off` and `debug.schedule.estimates-off` run each
+context with `--estimates off`, so a change of the estimates can be shown to leave the outputs
+without them as they were.
 `scripts/build-plain.sh --estimates DIR REV OUT` embeds the `.ozen` files of `DIR`
 instead of the package `estimates` of `REV`.
 

@@ -231,7 +231,7 @@ compare "$work/infowarn.out" --changed "$work/infoother" "$work/infobase" "$work
 ok info-only-warning has_line "$work/infowarn.out" "differ: g/a.ozen --kitchen home | check"
 compare "$work/inforemoved.out" --changed "$work/infoother" "$work/infobase" "$work/inforemoved" g s
 ok info-only-removed has_line "$work/inforemoved.out" "differ: g/a.ozen --kitchen home | check"
-printf '* | build | info-only SCH009: the schedule on every run\n' > "$work/infobuild"
+printf '* | build | info-only SCH009: the schedule on every run\n* | build.estimates-off | info-only SCH009: the schedule on every run\n' > "$work/infobuild"
 compare "$work/infobuild.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofile" g s
 ok info-only-build-file last_is "$work/infobuild.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
 compare "$work/infobuildbad.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofilebad" g s

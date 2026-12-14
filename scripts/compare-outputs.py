@@ -36,6 +36,7 @@ CONTEXT_PATHS = {
     "check.json.estimates-off": ["check", "--format", "json", "--estimates", "off", "--emit", "ir,schedule,steps"],
     "check.record": ["check", "--record"],
     "check.record.json": ["check", "--record", "--format", "json", "--emit", "record"],
+    "check.record.estimates-off": ["check", "--record", "--estimates", "off"],
     "check.strict": ["check", "--strict"],
     "check.strict.json": ["check", "--strict", "--format", "json"],
     "check.fixes": ["check", "--fixes"],
@@ -53,6 +54,7 @@ CONTEXT_PATHS = {
     "render": ["render", "--kind", "recipe", "--lang", "en"],
     "build": ["build"],
     "build.sarif": ["build", "--format", "sarif"],
+    "build.estimates-off": ["build", "--estimates", "off"],
 }
 PACKAGE_PATHS = {"debug.modules": ["debug", "modules"], "bundle": ["bundle"], "bundle.unbundle": None}
 FILE_PATHS = {"debug.ast": ["debug", "ast"], "debug.ast.no-spans": ["debug", "ast", "--no-spans"],
