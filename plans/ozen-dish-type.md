@@ -595,6 +595,12 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   for other names and for a dish elsewhere; an action's output naming a dish is `TYP029` where another non-food name
   is `NAM001`. In the definitions a dish's check is a member `{"field": "check", "values": [{"text": "CODE name:
   CONDITION else LEVEL"}]}`; a type's members stay as they are (plan 6).
+- P2-3 (found): a dish's `food` is resolved by the checker of definitions (`NAM001`, `TYP029` with the place `FOOD`)
+  and checked by `written_states` (P2-1); the result check (`check_one_result` in `core/src/sema.c`) passes the
+  dish's `food` and the dish's file to `ozni_sema_check_result`, with the recipe's `-> NAME` as the place to report.
+  A `TYP026` is reported at its `contains` when the type is written after `->` and at the recipe's `-> NAME` when it
+  is a dish's, so two recipes that fail one `contains` give a line each. `ozni_written_sound` is also false for a type
+  whose name is undefined, so a `food` (or a result type) naming an undefined type gives its `NAM001` alone.
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
@@ -916,7 +922,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | `G-CORE-UNREAD-FIELDS`; `grep -c 'plan 4' scripts/unread-fields.txt` is 0 | S6 | P1-4 |
 | goldens `typeargs/alias-states` (probe `audit6/al`), `result/written-states`, `menus/buy-states`, `menus/buy-states-valid` | S58, S59, S82, S83 | P2-1 |
 | goldens `dish/decl`, `dish/name-as-word` (a recipe and a `let` named `dish` beside a dish), `dish/unknown-field`, `dish/empty`, `dish/duplicate-name`, `dish/name-out-of-place` (a parameter, an action's output, a `uses` requirement, a `buy`), `dish/definitions` (`--format json --emit definitions`), `dish/modules` (an import, a `local dish`), `bundle/dish` | S7–S12, S85, S86, S88 | P2-2 |
-| goldens `dish/food-mismatch`, `dish/food-contains`, `dish/shared`, `dish/made-twice`, `dish/food-undefined`, `dish/entry` (`check` and `build`) | S13–S17, S87 | P2-3 |
+| goldens `dish/food-mismatch`, `dish/food-contains`, `dish/shared`, `dish/made-twice`, `dish/food-undefined`, `dish/entry` (`check`, and `check --entry` with `-s 4`; `build` of every check context is `G-API-EMIT-SAME`'s, since a golden that builds writes `out/`) | S13–S17, S87 | P2-3 |
 | goldens `dish/liquid-flat` (with and without `--estimates off`), `dish/liquid-bowl`, `dish/not-liquid`, `dish/liquid-order`, `dish/liquid-false-water` | S18–S23, S80, S89 | P2-4 |
 | goldens `dish/concentration-field`, `dish/concentration` (probe 12a's two recipes; `--strict`), `dish/concentration-bounds`, `dish/concentration-media`, `dish/concentration-unknown`, `dish/concentration-trait`, `dish/concentration-alias` | S27–S35, S91 | P2-5 |
 | goldens `dish/serve-field`, `dish/serve-chilled`, `dish/serve-frozen`, `dish/serve-held`, `dish/serve-leaves` (a leaf without `temp`, a salt and a dressing added after `chill`) | S39–S43, S93 | P2-6 |
@@ -1033,7 +1039,7 @@ is red when added, before the declaration exists, and needs no line.
 | S84 | not applied | golden `actiondef/consumed-param` (rewritten) | absorb every food parameter | P3-2 |
 | S85 | path | golden `dish/modules` (an import, a `local dish`) | resolve a dish in its own file only | P2-2 |
 | S86 | path | golden `bundle/dish` | leave the dish out of the bundle | P2-2 |
-| S87 | path | golden `dish/entry` (`check` and `build` of the recipe) | judge a dish only at a `make` | P2-3 |
+| S87 | path | golden `dish/entry` (`check` of the recipe as the entry, and with `--entry` and `-s 4`); `G-API-EMIT-SAME` (`build`) | judge a dish only at a `make` | P2-3 |
 | S88 | not applied | golden `dish/name-out-of-place` (an action's output) | accept a dish as an action's output | P2-2 |
 | S89 | not applied | golden `dish/liquid-false-water` | let `liquid: false` lower the food's `TYP014` | P2-4 |
 | S90 | not applied | golden `dish/serve-annotation` (`@keepWarm`, `@piping`) | compare the time windows | P2-7 |
@@ -1249,6 +1255,12 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/modules.ozen | * | new golden: a dish imported from another module, and a local dish NAM001 there (S85)
 - Changed output: tests/golden/bundle/dish | * | new golden: a bundle keeps the dish its recipe names and drops the unused one (S86)
 - Changed output: tests/golden/bundle/dish/dishes/soup.ozen | * | new golden: the dish module of the bundle golden, read as a file of its own (S86)
+- Changed output: tests/golden/dish/food-mismatch.ozen | * | new golden: a recipe whose result is not of the dish's food is TYP019 at its -> NAME (S13)
+- Changed output: tests/golden/dish/food-contains.ozen | * | new golden: a contains of the dish's food that does not hold is TYP026 at the recipe's -> NAME, as inline (S14)
+- Changed output: tests/golden/dish/shared.ozen | * | new golden: two recipes name one dish and each is judged by its own result (S15)
+- Changed output: tests/golden/dish/made-twice.ozen | * | new golden: the dish is judged at each make with its arguments (S16)
+- Changed output: tests/golden/dish/food-undefined.ozen | * | new golden: food is resolved and its written states checked, and a food with an error is not compared (S17)
+- Changed output: tests/golden/dish/entry.ozen | * | new golden: a recipe run as the entry is judged with its own servings (S87)
 
 ---
 

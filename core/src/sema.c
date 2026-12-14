@@ -6818,7 +6818,8 @@ void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_ind
     if (holds != MATCH_HOLDS) {
       ozni_index from = ozni_table_count(s->c->diags);
       ozni_str args[3] = {S(s, name), src_text(s, tfile, an), shown};
-      diag_once(s, OZNI_D_TYP_containsMismatch, tfile, an, args, 3);
+      diag_once(s, OZNI_D_TYP_containsMismatch, at == nd(s, tfile, type) ? tfile : file,
+                at == nd(s, tfile, type) ? an : at, args, 3);
       if (holds == MATCH_SOME) {
         ozni_sema_possible_since(s, from);
       }
@@ -6833,7 +6834,30 @@ static bool result_kind_fits(sema *s, ozni_index file, ozni_index type) {
     return true;
   }
   ozni_node_kind k = nd(s, df, dn)->kind;
-  return k == OZNI_N_Ingredient || k == OZNI_N_Alias || k == OZNI_N_Trait;
+  return k == OZNI_N_Ingredient || k == OZNI_N_Alias || k == OZNI_N_Trait || k == OZNI_N_Dish;
+}
+
+ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish) {
+  for (ozni_index c = nd(s, dfile, dish)->first; c != 0; c = nd(s, dfile, c)->next) {
+    const ozni_node *cn = nd(s, dfile, c);
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), "food") && cn->first != 0 &&
+        nd(s, dfile, cn->first)->kind == OZNI_N_TypeRef) {
+      return cn->first;
+    }
+  }
+  return 0;
+}
+
+static void check_one_result(sema *s, const ozni_node *rec, ozni_index file, ozni_index type, const food *f) {
+  ozni_index df, dn;
+  if (ozni_sema_find_from(s, file, nd(s, file, type)->text, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Dish) {
+    ozni_index want = ozni_sema_dish_food(s, df, dn);
+    if (want != 0 && result_kind_fits(s, df, want)) {
+      ozni_sema_check_result(s, rec->text, df, want, f, file, nd(s, file, type));
+    }
+    return;
+  }
+  ozni_sema_check_result(s, rec->text, file, type, f, file, nd(s, file, type));
 }
 
 void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made) {
@@ -6855,7 +6879,7 @@ void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *re
     return;
   }
   if (on->kind == OZNI_N_TypeRef && made.kind == V_FOOD) {
-    ozni_sema_check_result(s, rec->text, file, output, made.f, file, on);
+    check_one_result(s, rec, file, output, made.f);
     return;
   }
   if (on->kind == OZNI_N_TupleType && made.kind == V_TUPLE && wanted == given) {
@@ -6863,7 +6887,7 @@ void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *re
     for (ozni_index k = 0; k < given; k++, t = nd(s, file, t)->next) {
       const value *item = ozni_table_get(made.items, k);
       if (item->kind == V_FOOD && result_kind_fits(s, file, t)) {
-        ozni_sema_check_result(s, rec->text, file, t, item->f, file, nd(s, file, t));
+        check_one_result(s, rec, file, t, item->f);
       }
     }
     return;

@@ -356,7 +356,10 @@ static void written_type(checker *k, ozni_index type) {
 
 bool ozni_written_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index type) {
   checker k = {.pr = pr, .mod = mod, .file = file};
-  return written_states(&k, type, false, 0);
+  decl_ref named;
+  return (is(text(&k, own(&k, type)->text), LANG(Food)) ||
+          ozni_defcheck_find_decl(&k, mod, own(&k, type)->text, &named)) &&
+         written_states(&k, type, false, 0);
 }
 
 static void bought(checker *k, ozni_index node, uint32_t depth) {
@@ -396,6 +399,23 @@ static void results(checker *k, ozni_index decl) {
       if (nd(k, named.file, named.node)->kind != OZNI_N_Dish || own(k, decl)->kind != OZNI_N_Recipe) {
         kind_at(k, OZNI_REF_FOOD, t);
       }
+      written_states(k, t, true, 0);
+    }
+  }
+}
+
+static void dish_food(checker *k, ozni_index decl) {
+  for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
+    const ozni_node *f = own(k, c);
+    if (f->kind != OZNI_N_Field || !is(text(k, f->text), "food") || f->first == 0) {
+      continue;
+    }
+    ozni_index t = f->first;
+    ozni_resolve_type(&k->r, t);
+    decl_ref named;
+    if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
+        nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
+      kind_at(k, OZNI_REF_FOOD, t);
       written_states(k, t, true, 0);
     }
   }
@@ -1581,6 +1601,8 @@ static void declaration(checker *k, ozni_index decl) {
   }
   if (kind == OZNI_N_Recipe || kind == OZNI_N_Menu) {
     bought(k, decl, 0);
+  } else if (kind == OZNI_N_Dish) {
+    dish_food(k, decl);
   }
 }
 
