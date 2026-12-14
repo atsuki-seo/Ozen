@@ -119,6 +119,10 @@ r=$(new_repo); mkdir -p "$r/stdlib"; echo 'ingredient Rice : Grain {}' > "$r/std
 expect estimates-separate-clean "$r" 0 "estimates-separate: 1 checks, 0 failed" estimates-separate
 echo 'enum Hardness { soft }' >> "$r/stdlib/a.ozen"; commit "$r"
 expect estimates-separate-enum "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property waitLimit = 2 h' > "$r/stdlib/a.ozen"; commit "$r"
+expect estimates-separate-wait-limit "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property riseTime = { low: 10 min/L }' > "$r/stdlib/a.ozen"; commit "$r"
+expect estimates-separate-rise-time "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
 r=$(new_repo)
 expect estimates-separate-empty-input "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
 
