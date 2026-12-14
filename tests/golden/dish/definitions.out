@@ -265,7 +265,8 @@
 {"kind":"extend ingredient","name":"BeanSprouts","module":"estimates.ingredients","file":6,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[{"section":"estimates","members":[{"section":"heating","members":[{"section":"fry","members":[{"field":"done","values":[{"text":"1..2 min","annotations":[]}],"annotations":[{"name":"source","args":["provisional"]}]}],"annotations":[]}],"annotations":[]}],"annotations":[]}],"annotations":[]},
 {"kind":"enum","name":"Hardness","module":"estimates.prelude","file":8,"local":false,"supers":[],"params":[],"values":["soft","medium","hard"],"finer":[],"members":[],"annotations":[]},
 {"kind":"property","name":"nominalCutSize","module":"estimates.prelude","file":8,"local":false,"supers":[],"value":{"text":"{ roughChop: 30 mm, rollCut: 25 mm, biteSize: 25 mm }","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[{"name":"source","args":["provisional"]}]},
-{"kind":"property","name":"riseTime","module":"estimates.prelude","file":8,"local":false,"supers":[],"value":{"text":"{ low: 8..15 min/L, medium: 4..8 min/L, high: 3..5 min/L }","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[{"name":"source","args":["provisional"]}]}
+{"kind":"property","name":"riseTime","module":"estimates.prelude","file":8,"local":false,"supers":[],"value":{"text":"{ low: 8..15 min/L, medium: 4..8 min/L, high: 3..5 min/L }","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[{"name":"source","args":["provisional"]}]},
+{"kind":"property","name":"waitLimit","module":"estimates.prelude","file":8,"local":false,"supers":[],"value":{"text":"2 h","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[{"name":"source","args":["provisional"]}]}
 ],"diagnostics":[
 {"code":"SYN001","name":"invalidUtf8"},
 {"code":"SYN002","name":"nonAsciiIdent"},
@@ -434,6 +435,7 @@
 {"code":"TYP041","name":"concentrationMismatch"},
 {"code":"ASM012","name":"massUnknown"},
 {"code":"TYP042","name":"serveTemperature"},
-{"code":"EST013","name":"shortHeating"}
+{"code":"EST013","name":"shortHeating"},
+{"code":"EST014","name":"hazardWait"}
 ]}}
 exit 1
