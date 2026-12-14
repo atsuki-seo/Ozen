@@ -576,7 +576,11 @@ here, by name:
   `no-nominal` and `typo-key` (`scripts/check-estimates-layer.py:499`–`:537`), runs every golden and sample on and off,
   with each variant and with blanked inputs, and pins `EST008` of the variant `broken` (`:247`–`:248`). The modes
   `--ir-base` and `--until-base` of `scripts/check-estimates-layer.py` (`:710`–`:761`), which read `nominalCutSize` and
-  recorded times, are run by its self-test only (`scripts/test-check-estimates-layer.sh:264`–`:284`).
+  recorded times, are run by its self-test only (the cases `base-*` and `until-*`,
+  `scripts/test-check-estimates-layer.sh:249`–`:381`). Outside these modes, the script's variants `no-nominal` and
+  `typo-key` rewrite the text of `property nominalCutSize` (`:35`, `:509`–`:511`) and read none of its values; among
+  the other scripts, `scripts/rules_core.py:95` names `nominalCutSize` only in the pattern that
+  `G-CORE-ESTIMATES-SEPARATE` refuses, and the self-tests write it in their fixtures.
   `G-EST-ORACLE` (`scripts/rules_build.py:171`, at least 36 cases) generates a recipe for each section of the package
   and each of eleven cuts and compares `ASM010` (`scripts/es-oracle.py`). `G-CORE-ESTIMATES-SEPARATE` refuses
   `heating {`, `hardness:`, `enum Hardness` and `nominalCutSize` under `stdlib/` (`scripts/rules_core.py:94`).
@@ -663,7 +667,8 @@ here, by name:
   and every case of `scripts/test-check-layers.sh` that expects an exception to be accepted names `P6`.
 - **S2** One function, `ozni_estimate_leaf_time`, gives a leaf's time, and `ozni_estimate_until` calls it.
 - **S3** `scripts/check-estimates-layer.py` has no mode `--ir-base` or `--until-base`, and no script but
-  `scripts/es-oracle.py` reads `nominalCutSize` or the package's heating fields.
+  `scripts/es-oracle.py` reads the values of `nominalCutSize` or of the package's heating fields (the variants of
+  `scripts/check-estimates-layer.py` rewrite their text only).
 - **S4** Golden expectations write the estimates' version as `{{ESTIMATES_VERSION}}`, `scripts/run-golden.sh` replaces
   it with the version of `estimates/package.ozen`, and `G-REPO-VERSION` refuses a literal estimates version in a golden
   output or a bundle header.
@@ -960,7 +965,7 @@ the package's data, independently of the goldens.
 | --- | --- | --- |
 | `scripts/test-check-layers.sh` cases `plan-p5-refused` (new), `exception-plan-p3`, `exception-used`, `exception-stale` (now naming `P6`) | S1 | P1-1 |
 | `G-EM-SAME` with no line; `G-EST-ORACLE`; `git grep -n 'ozni_estimate_leaf_time(' -- core/src` shows its definition and its call in `ozni_estimate_until` | S2, S6 | P1-2 |
-| S3's command (`git grep -n -- '--ir-base\|--until-base' -- scripts` lists nothing; `git grep -ln 'nominalCutSize\|heatUp' -- scripts` lists `scripts/es-oracle.py` alone, or nothing after P2-1); `scripts/test-check-estimates-layer.sh` without the cases `base-*` | S3 | P1-3 |
+| S3's command (`git grep -n -- '--ir-base\|--until-base' -- scripts` lists nothing; `git grep -n 'nominal_sizes\|compare_until' -- scripts` lists nothing; `git grep -ln 'nominalCutSize\|heatUp' -- 'scripts/*.py'` lists `scripts/check-estimates-layer.py` (the variants that rewrite the text), `scripts/es-oracle.py` (the one reader of the values) and `scripts/rules_core.py` (the pattern of `G-CORE-ESTIMATES-SEPARATE`), and no other); `scripts/test-check-estimates-layer.sh` without the cases `base-*` and `until-*` | S3 | P1-3 |
 | `scripts/test-run-golden.sh` case `estimates-version` (a placeholder passes, a wrong literal fails); `scripts/test-rules-repo.sh` case `estimates-literal-in-golden` | S4 | P1-4 |
 | `scripts/test-compare-outputs.sh` case `estimates-off-paths` (a program whose `check --record --estimates off` differs is reported on the path `check.record.estimates-off`) | S5 | P1-5 |
 | goldens `estimates/cut-unsized` (S7, S8 in one input), `estimates/cut-size-*` (their estimates without `nominalCutSize`), `estimates/nominal-name` (a project's `property mine = nominalCutSize` and `@allow(cutSizeKey)`, with and without `--estimates off`); `G-EST-ORACLE` | S7–S9 | P2-1 |
