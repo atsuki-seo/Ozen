@@ -99,6 +99,7 @@ recipe salad(servings: 2) {
 | `dissolve` | `x: Food<shell != intact>` | x: shell != intact |
 | `drain` | `x: Food<surface has wet>` | x: surface has wet |
 | `fillet` | `x: Food<RoundFish>` | x: RoundFish |
+| `freeze` | `x: Food, time: Time in 0 s<..` | any |
 | `fry` | `x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium, until: until doneness, browning` | x: shell != intact |
 | `layer` | `x: Food<shell != intact>` | x: shell != intact |
 | `loosen` | `x: Food<Noodle, form: clumped>` | x: Noodle, form: clumped |

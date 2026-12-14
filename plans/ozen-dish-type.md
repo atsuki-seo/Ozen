@@ -847,6 +847,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | `<global> \| debug.fields` | the rows of the owner `dish` | 2 | S8 |
 | every context of the definitions' paths (`check.emit-definitions`, `check.emit-all`, the masks, `debug.definitions`, `render`), `check.emit-signatures` and `<global> \| debug.embedded-std` | the registry gains `TYP041`, `ASM012` and `TYP042`; the std gains `enum ServeTemp` and `freeze` (Phase 2), then `type Pick` and `season`'s `absorbs`, and loses `trait Dish`; the axes list the sections of their values with arguments (Phase 3) | 2–3 | S39, S63, S65, S74, S92 |
 | `defs/check-no-code` | `TYP037` for `smallCrew`, beside `TYP036` for `bigCrew` | 2 | S53 |
+| the goldens that declare an action `freeze` of their own (`bounds/temperature-negative`, `state/level-axis`, `state/level-compare`, `state/level-effect-lower`, `until/level-axis`; found at P2-8) | `NAM006` (`localOverride`) of the std's `freeze` | 2 | S92 |
 | new goldens of Phase 2 under `tests/golden/dish/`, `config/`, `menus/`, `typeargs/` and `actions/` | one or more per form | 2 | S7–S23, S27–S35, S39–S59, S82–S95 |
 | `state/whipped-plate` and any plate of a foam or a frozen liquid | no `TYP014` | 3 | S24, S25 |
 | the 24 inputs that `season` (17 goldens, 7 samples) and 5 contexts of `renderers/test/inputs/record.ozen` | `debug ir`, `debug steps`, `build` and `--format json --emit ir`: the seasoned food's amount adds the seasoning's mass; no diagnostic changes; no `expect.yaml` changes | 3 | S36 |

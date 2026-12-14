@@ -32,3 +32,4 @@ entries:
   - {kind: alias, id: CookedRice}
   - {kind: alias, id: WhippedCream}
   - {kind: action, id: boilFromCold}
+  - {kind: action, id: freeze}

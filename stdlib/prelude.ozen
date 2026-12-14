@@ -812,6 +812,10 @@ action chill(x: Food, time: Time in 0 s<..) -> x<temp: chilled> {
   uses Chilling
   takes time @unattended
 }
+action freeze(x: Food, time: Time in 0 s<..) -> x<temp: frozen> {
+  uses Freezing
+  takes time @unattended
+}
 action rest(x: Food, time: Time in 0 s<..) -> x @unattended {
   waits: true
   takes time

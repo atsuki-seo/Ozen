@@ -2,7 +2,7 @@
 
 # Standard library actions
 
-`std` defines 33 actions. Each entry gives the call, the sentence a recipe text uses,
+`std` defines 34 actions. Each entry gives the call, the sentence a recipe text uses,
 the parameters with their types, the state each input must be in, and the equipment it uses.
 A type such as `Food<skin: removed>` means any ingredient in that state; `|` separates
 alternatives.
@@ -304,6 +304,22 @@ Requires:
 
 - Uses `hands`, `WorkSurface`, `CuttingSurface`, `Knife`
 - Takes `15..30 min`
+
+## `freeze`
+
+```
+freeze(x: Food, time: Time in 0 s<..) -> x<temp: frozen>
+```
+
+Recipe text: "Freeze <x> for <time>"
+
+Parameters:
+
+- `x`: `Food`
+- `time`: `Time in 0 s<..`
+
+- Uses `Freezing`
+- Takes `time`
 
 ## `fry`
 
