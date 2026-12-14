@@ -4,7 +4,7 @@
 set -uo pipefail
 
 usage() {
-  echo "usage: $0 COMMAND DIR [--only NAME] [--save ENV] [--std-version V] [--json OUT] [--sarif OUT] [--jobs N] [--keep OUT]" >&2
+  echo "usage: $0 COMMAND DIR [--only NAME] [--save ENV] [--std-version V] [--estimates-version V] [--json OUT] [--sarif OUT] [--jobs N] [--keep OUT]" >&2
   exit 2
 }
 
@@ -22,11 +22,13 @@ sarif=""
 jobs=1
 keep=""
 [ -f "$root/VERSION" ] && version=$(tr -d '\n' < "$root/VERSION")
+es_version=$(sed -n 's/^ *version: *"\([^"]*\)".*/\1/p' "$root/estimates/package.ozen" 2>/dev/null | head -n 1)
 while [ $# -gt 0 ]; do
   case "$1" in
     --only) only="$2"; shift 2 ;;
     --save) save="$2"; shift 2 ;;
     --std-version) version="$2"; shift 2 ;;
+    --estimates-version) es_version="$2"; shift 2 ;;
     --json) json="$2"; shift 2 ;;
     --sarif) sarif="$2"; shift 2 ;;
     --jobs) jobs="$2"; shift 2 ;;
@@ -141,7 +143,7 @@ for n in "${!entries[@]}"; do
     report+="TIMEOUT $rel"$'\n'
     continue
   fi
-  sed "s/{{STD_VERSION}}/$version/g" "$expected" > "$work/want" 2>/dev/null
+  sed -e "s/{{STD_VERSION}}/$version/g" -e "s/{{ESTIMATES_VERSION}}/$es_version/g" "$expected" > "$work/want" 2>/dev/null
   if cmp -s "$work/$n.out" "$work/want"; then
     passed=$((passed + 1))
   else
