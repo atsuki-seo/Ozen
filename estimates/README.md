@@ -13,6 +13,7 @@ recipe does not write:
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
   each action.
+- [`sources.ozen`](sources.ozen): the primary sources the package's values cite.
 
 What the estimates do with this data, and their diagnostics, are described in
 [reference/estimates.md](../reference/estimates.md).
@@ -34,11 +35,13 @@ traced to the data that gave it.
 
 ## Where the values come from
 
-Every time here, each size of `nominalCutSize`, each rate of `riseTime` and `waitLimit` is a
-provisional value,
-`@source(provisional)`, a source declared in
-[`stdlib/sources.ozen`](../stdlib/sources.ozen). The search for a primary source of each value
-is recorded in [`spec/sources/search-log.yaml`](../spec/sources/search-log.yaml), under keys
-such as `ingredients.Onion.estimates.heating.simmer.heatUp`. `tools/stdcheck/provenance.py
---module estimates` checks that each time has a source, and `tools/stdcheck/sources.py
---module estimates` that each provisional time has a search.
+Every value of the package carries `@source`. `waitLimit` cites a primary source declared in
+[`sources.ozen`](sources.ozen), whose `quote` holds the value's numbers. Every other value
+(each time, `at`, `thickness`, and each entry of `nominalCutSize` and `riseTime`) is
+`@source(provisional)`, a source declared in [`stdlib/sources.ozen`](../stdlib/sources.ozen),
+until a primary source is found. The search for a primary source of each value is recorded in
+[`spec/sources/search-log.yaml`](../spec/sources/search-log.yaml), under keys such as
+`ingredients.Onion.estimates.heating.simmer.heatUp` and `property.riseTime.low`.
+`tools/stdcheck/provenance.py --module estimates` checks that each value has a source, and
+`tools/stdcheck/sources.py --module estimates` that each provisional value has a search and that
+each primary source's quote holds the numbers of each value that cites it.

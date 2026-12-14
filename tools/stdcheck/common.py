@@ -75,6 +75,25 @@ def source_of(value):
     return None
 
 
+def record_entries(text):
+    """The (key, value text) pairs of a record literal `{ k: v, ... }`, or None for another value."""
+    text = text.strip()
+    if not (text.startswith("{") and text.endswith("}")):
+        return None
+    entries, depth, start, body = [], 0, 0, text[1:-1]
+    for i, ch in enumerate(body + ","):
+        if ch in "({[":
+            depth += 1
+        elif ch in ")}]":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            key, sep, value = body[start:i].partition(":")
+            if sep and key.strip():
+                entries.append((key.strip(), value.strip()))
+            start = i + 1
+    return entries
+
+
 def walk_values(defn):
     """Yield (path, value) for every field value of a definition, with vocabulary-style paths."""
     stem = {"action": "actions", "ingredient": "ingredients", "extend ingredient": "ingredients", "kind": "kinds",
@@ -95,6 +114,13 @@ def walk_values(defn):
                 v["annotations"] = v.get("annotations", []) + m.get("annotations", [])
                 yield path + ["time"], v
 
+    if defn["kind"] == "property" and defn.get("value"):
+        value = defn["value"]
+        notes = value.get("annotations", []) + defn.get("annotations", [])
+        entries = record_entries(value["text"])
+        for key, text in entries if entries is not None else [(None, value["text"])]:
+            yield base + ([key] if key else []), {"text": text, "annotations": notes}
+        return
     variants = [m for m in defn["members"] if "variant" in m]
     yield from members([m for m in defn["members"] if "variant" not in m], base)
     for i, v in enumerate(variants):

@@ -660,3 +660,24 @@ searches:
       - ingredients.Onion.estimates.thickness
       - ingredients.Carrot.estimates.thickness
       - ingredients.Potato.estimates.thickness
+  - date: "2026-12-15"
+    queries:
+      - "time to boil 1 liter of water gas burner high medium low minutes measured study cooktop efficiency test"
+    consulted:
+      - "America's Test Kitchen の 7 台のガスコンロの試験（強火だけで、約 470 ml の水が 2 分 43 秒〜3 分 50 秒。料理雑誌の試験で一次情報ではなく、中火と弱火は無い）"
+      - "Tasting Table、Mashed などの記事（ガスで 1 L を 6〜8 分、500 ml を 5 分 9 秒など。測り方が書かれていない記事で、一次情報ではない）"
+    reason: "水を沸かす時間を火加減ごとに 1 L あたりの範囲で示す一次情報は、2026-12-15 の先の検索と同じく見つからなかった。記事の強火の値は 1 L あたり約 6〜8 分で、暫定の high: 3..5 min/L より長い。一次情報ではないので値は変えず、暫定のままにする"
+    covers:
+      - property.riseTime.low
+      - property.riseTime.medium
+      - property.riseTime.high
+  - date: "2026-12-15"
+    queries:
+      - "乱切り 一口大 大きさ cm 学校給食 調理 マニュアル 切り方 寸法"
+    consulted:
+      - "大阪市・大津市・箕面市・京都市・今治市などの学校給食の衛生管理と調理のマニュアル（PDF。下処理の手順はあるが、ざく切り・乱切り・一口大の寸法は無い）"
+    reason: "ざく切り・乱切り・一口大の大きさを数で示す一次情報は、2026-11-01 の検索と同じく見つからなかった。nominalCutSize はどの推定も読まないが、言語から名前が見えるので値は暫定のまま残す"
+    covers:
+      - property.nominalCutSize.roughChop
+      - property.nominalCutSize.rollCut
+      - property.nominalCutSize.biteSize

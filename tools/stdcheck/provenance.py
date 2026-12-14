@@ -16,12 +16,12 @@ def main(argv):
     values = missing = 0
     for d in defs.all:
         if not d["module"].startswith(module + ".") or \
-                d["kind"] not in ("action", "ingredient", "extend ingredient", "kind", "trait"):
+                d["kind"] not in ("action", "ingredient", "extend ingredient", "kind", "trait", "property"):
             continue
         for path, value in walk_values(d):
             if quantity(value["text"]) is None and not value["text"].startswith("fct("):
                 continue
-            if path[-1] == "at" or path[-2:-1] == ["initial"]:
+            if path[-2:-1] == ["initial"]:
                 continue
             values += 1
             if source_of(value) is None and not value["text"].startswith("fct("):

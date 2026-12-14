@@ -47,6 +47,15 @@ elif what == "no-source":
     field(find("ingredient", "Rice")["members"], "density")["annotations"] = []
 elif what == "estimates-no-source":
     field(find("extend ingredient", "Onion")["members"], "heatUp")["annotations"] = []
+elif what == "estimates-at-no-source":
+    field(find("extend ingredient", "Carrot")["members"], "at")["annotations"] = []
+elif what == "estimates-property-no-source":
+    find("property", "riseTime")["annotations"] = []
+elif what == "estimates-property-quote":
+    find("property", "waitLimit")["value"]["text"] = "3 h"
+elif what == "estimates-no-quote":
+    src = find("source", "cdcPreventingFoodPoisoning")
+    src["members"] = [m for m in src["members"] if m.get("field") != "quote"]
 elif what == "min-doneness-missing":
     props = field(find("ingredient", "Rice")["members"], "minDoneness")
     rice = next(m for m in find("ingredient", "Rice")["members"] if m.get("section") == "props")
@@ -93,12 +102,26 @@ expect provenance-estimates '^provenance: [1-9][0-9]* values, 0 without source$'
 mutate estimates-no-source
 expect provenance-estimates-missing ' 1 without source$' python3 -B "$tools/provenance.py" --module estimates "$work/m.json"
 expect provenance-std-only ' 0 without source$' python3 -B "$tools/provenance.py" "$work/m.json"
+mutate estimates-at-no-source
+expect provenance-estimates-at ' 1 without source$' python3 -B "$tools/provenance.py" --module estimates "$work/m.json"
+mutate estimates-property-no-source
+expect provenance-estimates-record ' 3 without source$' python3 -B "$tools/provenance.py" --module estimates "$work/m.json"
 S=(python3 -B "$tools/sources.py")
 expect sources-estimates ' [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search,' \
   "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 expect sources-ok ' 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate quote
 expect sources-quote ' 1 quote mismatches,' "${S[@]}" "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate estimates-property-quote
+expect sources-estimates-property-quote ' 1 quote mismatches,' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate estimates-no-quote
+expect sources-estimates-no-quote ' 1 missing fields, 1 quote mismatches,' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+sed -i '/property\.riseTime\.high$/d; /ingredients\.Potato\.estimates\.thickness$/d' "$work/log.yaml"
+expect sources-estimates-unsearched ' 2 provisional without search,' \
+  "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+cp "$root/spec/sources/search-log.yaml" "$work/log.yaml"
 sed -i 's/ingredients\.Onion\.estimates\.heating\.simmer\.heatUp$/ingredients.Onion.props.heating.simmer.heatUp/' "$work/log.yaml"
 expect sources-estimates-old-key ' [1-9] provisional without search,' \
   "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
