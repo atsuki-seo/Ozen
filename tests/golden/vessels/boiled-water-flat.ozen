@@ -1,0 +1,14 @@
+// args: check
+// args: debug ir
+recipe hotWater {
+  ingredients { water: 300 ml }
+  let boiled = water |> boilWater
+}
+menu tea {
+  let cup = make hotWater
+  let plain = buy Water 200 ml
+  serve cup {
+    plate perPerson on FlatPlate { cup }
+    plate perPerson on FlatPlate { plain }
+  }
+}

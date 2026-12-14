@@ -1,0 +1,20 @@
+// args: check
+// args: check --estimates off
+recipe iceMilk {
+  ingredients { milk: 200 ml }
+  let frozen = milk |> freeze(3 h)
+}
+recipe coldMilk {
+  ingredients { milk: 200 ml }
+  let chilled = milk |> chill(1 h)
+}
+menu dessert {
+  let iced = make iceMilk
+  let cold = make coldMilk
+  let bought = buy Milk<temp: frozen> 200 ml
+  serve iced {
+    plate perPerson on FlatPlate { iced }
+    plate perPerson on FlatPlate { bought }
+    plate perPerson on FlatPlate { cold }
+  }
+}

@@ -1,0 +1,22 @@
+info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: critical path
+error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: vessel liquid
+result error errors=2 warnings=0 infos=2
+exit 1
+ir hotWater
+  %1 = in water : Water 300 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 300 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+ir tea
+  %1 = in water : Water 300 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 300 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = buy Water : Water 200 ml
+  wave 1
+  %4 = plate perPerson %2 dish=hotWater on FlatPlate [hands, Vessel; 18..60 s]
+  %5 = plate perPerson %3 on FlatPlate [hands, Vessel; 18..60 s]
+info SCH009 criticalPath boiled-water-flat.ozen:3:8-3:16 args=["600 s"]: critical path
+info SCH009 criticalPath boiled-water-flat.ozen:7:6-7:9 args=["660 s"]: critical path
+error TYP014 vesselLiquid boiled-water-flat.ozen:11:36-11:39 args=["cup", "FlatPlate"]: vessel liquid
+error TYP014 vesselLiquid boiled-water-flat.ozen:12:36-12:41 args=["plain", "FlatPlate"]: vessel liquid
+result error errors=2 warnings=0 infos=2
+exit 1
