@@ -19,7 +19,7 @@ reports.
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
-| `EST008` | `estimatesValueRange` | warning | a time or `at` of an `estimates` section whose lower end is not above 0 |
+| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 | `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
 
@@ -106,6 +106,8 @@ result ok errors=0 warnings=0 infos=0
 ```
 
 - `hardness`: a value of `enum Hardness { soft, medium, hard }`, read in that order.
+- `thickness`: the thickness of the whole ingredient (its smallest dimension), a length, such
+  as `thickness: 30..40 mm`.
 - `heating`: a section for each action. `heatUp` is the time to heat through at the thickness
   `at`; `soften` is added whatever the size. A value of `doneness`, such as `par: 1..2 min` or
   `done: 3..6 min`, is the time to reach it whatever the size. A time that does not depend on
@@ -118,7 +120,7 @@ The estimates check these fields, and only when they are on; the language checks
 of the section and the annotations written inside it. A field that is not listed above is
 `EST003 unknownEstimatesField`, a value of the wrong kind (a time where a time is wanted, a
 value of `Hardness`) is `EST004 estimatesFieldType`, and a section of `heating` whose name is
-no action is `EST005 unknownEstimatesMethod`. A time or `at` whose lower end is not above 0 is
+no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose lower end is not above 0 is
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
 `soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
 has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
@@ -148,8 +150,10 @@ those inside a mixture included, that have a `heating` section for its action:
 
 The thickness is the size of the ingredient's pieces as the checked recipe gives it: the size
 written in its last cut, or the default size of `cut` when the cut writes none, so that
-`cut(roughChop)` is estimated as `cut(roughChop, 3 mm)`. An uncut ingredient, and one in pieces
-without a size (`tear`), counts as `at` thick. The time of the step goes from the smallest lower end to the
+`cut(roughChop)` is estimated as `cut(roughChop, 3 mm)`. An uncut ingredient (`form: whole`) is
+its section's `thickness` thick, and `at` thick when the section has none; one in pieces without
+a size (`tear`), and one of another form (blended, dissolved, clumped, foam), counts as `at`
+thick. The time of the step goes from the smallest lower end to the
 largest upper end over its ingredients. An onion cut `cut(roughChop, 10 mm)` and simmered
 `until: doneness >= done` takes `3..5 min × (10 ÷ 10)² + 5..10 min`, so the step is reported as
 `ASM010` with the arguments `simmer`, `480..900 s` and `heating`. The range of the argument is

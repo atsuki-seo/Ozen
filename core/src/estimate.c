@@ -151,9 +151,12 @@ static bool field_qty(const reading *r, ozni_index file, ozni_index field, ozni_
   return true;
 }
 
-static bool thickness(const ozni_est_part *p, ozni_qty *out) {
-  *out = p->size;
-  return p->cut && p->size.known;
+static bool thickness(const reading *r, ozni_index file, ozni_index section, const ozni_est_part *p, ozni_qty *out) {
+  if (p->cut) {
+    *out = p->size;
+    return p->size.known;
+  }
+  return p->whole && field_qty(r, file, child_named(r, file, section, OZNI_N_Field, "thickness"), out);
 }
 
 static bool ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out) {
@@ -179,14 +182,17 @@ static bool ival_divide(ozni_ival a, ozni_ival b, ozni_ival *out) {
   return ival_mul(a, inv, out);
 }
 
-static bool heating_model(const reading *r, ozni_index file, ozni_index m, const ozni_est_part *p, ozni_ival *out) {
+static bool heating_model(const reading *r, ozni_index file, ozni_index section, ozni_index m, const ozni_est_part *p,
+                          ozni_ival *out) {
   ozni_qty up, at, soften, thick;
   if (!field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "heatUp"), &up) ||
       !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "at"), &at) ||
       !field_qty(r, file, child_named(r, file, m, OZNI_N_Field, "soften"), &soften)) {
     return false;
   }
-  if (!thickness(p, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
+  uint32_t kept = r->used->n;
+  if (!thickness(r, file, section, p, &thick) || memcmp(thick.d.e, at.d.e, sizeof at.d.e) != 0) {
+    r->used->n = kept;
     thick = at;
   }
   ozni_ival ratio, square, scaled;
@@ -213,7 +219,7 @@ bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr
     return true;
   }
   used->n = kept;
-  if (text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, m, part, out)) {
+  if (text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, section, m, part, out)) {
     return true;
   }
   used->n = kept;

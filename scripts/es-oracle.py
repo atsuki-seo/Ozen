@@ -82,9 +82,10 @@ def package(folder):
             words = (header or "").split()
             if len(words) != 3 or words[:2] != ["extend", "ingredient"]:
                 continue
-            heating = body.get("estimates", {}).get("heating", {})
-            for action, fields in heating.items():
-                sections.append((words[2], action, {k: amount(v) for k, v in fields.items()}))
+            estimates = body.get("estimates", {})
+            whole = amount(estimates["thickness"]) if "thickness" in estimates else None
+            for action, fields in estimates.get("heating", {}).items():
+                sections.append((words[2], action, {k: amount(v) for k, v in fields.items()}, whole))
     return sections
 
 
@@ -95,7 +96,7 @@ def whole(lo, hi):
 
 def cases(sections):
     out = []
-    for name, action, fields in sections:
+    for name, action, fields, thickness in sections:
         for stage, (lo, hi) in fields.items():
             if stage in MODEL:
                 continue
@@ -105,9 +106,12 @@ def cases(sections):
             continue
         up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
         for text, size in CUTS:
-            thick = at if size is None else amount(DEFAULT_CUT if size == "default" else size)[0]
-            r2 = (thick / at) ** 2
-            out.append((name, action, text, "done", whole(up[0] * r2 + soften[0], up[1] * r2 + soften[1])))
+            if size is None:
+                thick = thickness or (at, at)
+            else:
+                thick = (amount(DEFAULT_CUT if size == "default" else size)[0],) * 2
+            lo, hi = (thick[0] / at) ** 2, (thick[1] / at) ** 2
+            out.append((name, action, text, "done", whole(up[0] * lo + soften[0], up[1] * hi + soften[1])))
     return out
 
 

@@ -567,3 +567,17 @@ searches:
       - ingredients.Cucumber.props.size
       - ingredients.Strawberry.props.size
       - ingredients.Banana.props.size
+  - date: "2026-12-15"
+    queries:
+      - "たまねぎ 規格 直径 cm L玉 M玉 農林水産省"
+      - "にんじん 太さ 直径 cm 規格 ばれいしょ 寸法 一次情報"
+    consulted:
+      - "農畜産業振興機構（alic.go.jp）の野菜情報とたまねぎの需給の報告（作付面積・出荷量・価格だけで、直径の数値は無い）"
+      - "農林水産省の加工・業務用野菜の契約取引の資料（寸法の数値は無い）"
+      - "農畜産業振興機構の資料のにんじんの品種の区分（三寸・五寸は根の長さの区分で、太さの数値は無い）"
+      - "農研機構の植物遺伝資源の特性調査マニュアル（にんじんの芯の太さを測る項目だけで、値は無い）"
+    reason: "丸ごとのたまねぎ・にんじん・じゃがいもの一番小さい寸法（太さ）を範囲で示す一次情報は見つからなかった。出荷規格は重さで分けるものが多い。1 つあたりの重さ（unitWeight）と一番長い寸法（size）に合う太さを暫定の範囲とする"
+    covers:
+      - ingredients.Onion.estimates.thickness
+      - ingredients.Carrot.estimates.thickness
+      - ingredients.Potato.estimates.thickness

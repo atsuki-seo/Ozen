@@ -134,6 +134,15 @@ sed -i 's/at: 1 cm/at: 20 mm/' "$work/pkg/ingredients.ozen"
 expect at 'oracle: 17 cases, 10 differ' 1 -
 
 fresh
+sed -i 's/^    hardness: medium$/    thickness: 40 mm @source(provisional)/' "$work/pkg/ingredients.ozen"
+sed -i 's/^\(onion |> peel |> simmer(until: doneness >= done)\t\)480\.\.900 s$/\13180..5400 s/' "$work/answers"
+expect whole-thickness 'oracle: 17 cases, 0 differ' 0 -
+
+fresh
+sed -i 's/^    hardness: medium$/    thickness: 40 mm @source(provisional)/' "$work/pkg/ingredients.ozen"
+expect whole-at 'oracle: 17 cases, 1 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
+
+fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
 expect nominal-unread 'oracle: 17 cases, 0 differ' 0 -
 

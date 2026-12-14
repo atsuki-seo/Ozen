@@ -19,6 +19,7 @@ extend ingredient Egg {
 extend ingredient Onion {
   estimates {
     hardness: medium
+    thickness: 60..80 mm @source(provisional)
     heating {
       simmer {
         heatUp: 3..5 min @source(provisional)
@@ -36,6 +37,7 @@ extend ingredient Onion {
 extend ingredient Carrot {
   estimates {
     hardness: hard
+    thickness: 30..40 mm @source(provisional)
     heating {
       simmer {
         heatUp: 4..6 min @source(provisional)
@@ -48,6 +50,7 @@ extend ingredient Carrot {
 extend ingredient Potato {
   estimates {
     hardness: hard
+    thickness: 45..60 mm @source(provisional)
     heating {
       simmer {
         heatUp: 4..6 min @source(provisional)
