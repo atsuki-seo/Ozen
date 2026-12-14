@@ -670,6 +670,13 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   (`ozni_sema_keep_held_mass`). ASM012 names a held leaf whose mass is unknown; the three places that mark such a mass
   unknown are lines of `scripts/unknown-exceptions.txt`. The golden `actiondef/consumed-param` declares its own
   `sprinkle(x: Food, …)`: a copy of the range start's `season` with `x: Food<shell != intact>` is `TYP039` beside it.
+- P3-3 (found): the std declares `type Pick {}` beside `DiagnosticName`, and `Pick` is a lang item: `check_value`
+  of `core/src/sema.c` takes a name for an element of type `Pick` (a value of another sort stays `TYP015`, as
+  `people/diner-picks-sorts` shows), and `check_picks` gives `TYP013` with `Pick` and the name for a name defined in
+  no module as a recipe, an ingredient or an alias, beside the `NAM001` of an undefined name. A diner with such a
+  pick gives no `TYP031`, as one with an undefined pick does (`diner_pick`). No existing golden changes but the
+  definitions; `people/pick-undefined` and `people/pick-unoffered` are green when added and their outputs equal the
+  range start's, so they have no line in §9.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 
@@ -1342,13 +1349,13 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/liquid-bowl.ozen | * | new golden: the same value in a soup bowl gives nothing (S20)
 - Changed output: tests/golden/dish/not-liquid.ozen | * | new golden: a dish with liquid: false or without the field leaves the onion soup's EST002 to the estimates (S21)
 - Changed output: tests/golden/dish/liquid-false-water.ozen | * | new golden: liquid: false keeps the TYP014 of boiled water on a flat plate (S89)
-- Changed output: * | check.emit-definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | check.emit-all | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | check.mask-bindings | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | check.mask-bindings-types | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | check.mask-golden-json | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | debug.definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: * | render | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
+- Changed output: * | check.emit-definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | check.emit-all | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | check.mask-bindings | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | check.mask-bindings-types | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | check.mask-golden-json | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | debug.definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: * | render | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
 - Changed output: tests/golden/dish/concentration-field.ozen | * | new golden: a key of concentration that is undefined (NAM001), of another kind (TYP029) or with a range of another dimension (TYP001) (S27)
 - Changed output: tests/golden/dish/concentration.ozen | * | new golden: a share apart from the range is TYP041, one that overlaps it in part TYP041 as an info, a warning with --strict (S28, S29, S30)
 - Changed output: tests/golden/dish/concentration-bounds.ozen | * | new golden: a share inside the range or with its ends gives nothing, and the bounds come from the two masses (S31, S32)
@@ -1356,7 +1363,7 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/concentration-unknown.ozen | * | new golden: a leaf of unknown mass gives ASM012, and the keys are not judged (S34)
 - Changed output: tests/golden/dish/concentration-trait.ozen | * | new golden: a trait key counts every leaf that has the trait (S35)
 - Changed output: tests/golden/dish/concentration-alias.ozen | * | new golden: an alias key counts the leaves its type matches, a state alias and a candidate alias (S91)
-- Changed output: <global> | debug.embedded-std | the std gains enum ServeTemp (S39); then the std gains freeze (S92)
+- Changed output: <global> | debug.embedded-std | the std gains enum ServeTemp (S39); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
 - Changed output: * | check.emit-signatures | the std gains freeze (S92)
 - Changed output: tests/golden/dish/serve-field.ozen | * | new golden: serve: takes chilled or frozen, and hot, warm or cold is TYP013 (S39)
 - Changed output: tests/golden/dish/serve-chilled.ozen | * | new golden: a plated value with a leaf above chilled is TYP042, one whose leaves are chilled gives nothing (S40, S41)
@@ -1391,9 +1398,9 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/config/options-typed.ozen --entry gohan --options today | * | new golden: the block typed MyOptions runs the checks of MyOptions and refuses a field it lacks (S55)
 - Changed output: tests/golden/config/options-typed.ozen --entry gohan --options base | * | new golden: the block typed Options is selected as an options block (S55)
 - Changed output: tests/golden/config/options-typed-not-options.ozen | * | new golden: options NAME : TYPE with a type that is not Options and does not extend it is TYP015, and an undefined type NAM001 (S56)
-- Changed output: tests/golden/actiondef/signature-until.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
-- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
+- Changed output: tests/golden/actiondef/signature-until.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92); then season absorbs its seasoning and the std gains type Pick, Diner picking [Pick] (S36, S60)
 - Changed output: tests/golden/api/signatures-json.ozen | as-written: check --format json --emit signatures | the std gains freeze (S92)
 - Changed output: tests/golden/state/whipped-plate.ozen | * | a whipped cream, bought or whipped, is foam and so no liquid on a flat plate: no TYP014 (S24)
 - Changed output: tests/golden/vessels/frozen-liquid.ozen | * | new golden: a frozen milk, made by freeze or bought frozen, is no liquid on a flat plate, and a chilled milk still is (S25)
@@ -1428,6 +1435,8 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/state/coated-twice.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
 - Changed output: tests/golden/state/identity-effects.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
 - Changed output: tests/golden/typeargs/coated-food.ozen | * | season absorbs its seasoning, so the seasoned food's amount adds the seasoning's mass in the IR, the steps and the build; no diagnostic changes (S36)
+- Changed output: tests/golden/people/pick-kind.ozen | * | new golden: a file that declares a dish beside the picks (S60)
+- Changed output: tests/golden/people/pick-kind.ozen --entry lunch --options today | * | new golden: a pick that names a menu, a vessel, a kind, a trait or a dish is TYP013 with Pick, and gives no TYP031 (S60)
 
 ---
 

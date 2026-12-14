@@ -240,6 +240,7 @@
 {"kind":"enum","name":"EstimatesMode","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["on","off"],"finer":[],"members":[],"annotations":[]},
 {"kind":"enum","name":"ServeTemp","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":["chilled","frozen"],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"DiagnosticName","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
+{"kind":"type","name":"Pick","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Diner","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"type","name":"Options","module":"std.prelude","file":2,"local":false,"supers":[],"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
 {"kind":"property","name":"whileWarm","module":"std.prelude","file":2,"local":false,"supers":[],"value":{"text":"serveWithin(5..15 min)","annotations":[]},"params":[],"values":[],"finer":[],"members":[],"annotations":[]},
