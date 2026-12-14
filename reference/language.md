@@ -385,7 +385,7 @@ recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
 }
 ```
 
-<!-- run: ozen check soup.ozen -->
+<!-- run: ozen check --estimates off soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
 error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
@@ -943,7 +943,7 @@ recipe stew {
 }
 ```
 
-<!-- run: ozen check stew.ozen -->
+<!-- run: ozen check --estimates off stew.ozen -->
 ```text
 info SCH009 criticalPath stew.ozen:1:8-1:12 args=["1500 s"]: critical path
 warning TYP040 cutLarger stew.ozen:6:19-6:57 args=["Carrot", "250 mm", "150..200 mm"]: cut larger
