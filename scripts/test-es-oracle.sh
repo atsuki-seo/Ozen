@@ -258,6 +258,20 @@ echo each > "$work/wait"
 expect wait-each 'oracle: 162 cases, 5 differ' 1 '^Chicken rested 3600 s then 3601 s: want \[\["Chicken", "7201 s", "7200 s"\]\], got \[\]$'
 
 fresh
+printf 'property riseTime = { low: 4..10 min/L, medium: 6..8 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+expect rise-order 'oracle: 150 cases, 9 differ' 1 '^data: riseTime: the lower end of low is below the lower end of medium$'
+
+fresh
+thick
+sed -i 's/thickness: 40 mm/thickness: 40..111 mm/' "$work/pkg/ingredients.ozen"
+expect thickness-size 'oracle: 154 cases, 8 differ' 1 '^data: Onion: the upper end of thickness is above the upper end of the std.s size$'
+
+fresh
+thick
+sed -i 's/thickness: 40 mm/thickness: 40..110 mm/' "$work/pkg/ingredients.ozen"
+expect thickness-size-equal 'oracle: 154 cases, 7 differ' 1 -
+
+fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
 expect nominal-unread 'oracle: 142 cases, 0 differ' 0 -
 

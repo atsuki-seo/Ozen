@@ -41,6 +41,9 @@ RISE = re.compile(r"^property riseTime = \{([^}]*)\}", re.M)
 HEATED = re.compile(r"^action (\w+)\(.*\bheat: Heat\b.*\) ->", re.M)
 LIMIT = re.compile(r"^property waitLimit = ([^\n]*)$", re.M)
 HAZARD = re.compile(r"^ingredient (\w+)\s*:[^{\n]*\bHazard\b", re.M)
+INGREDIENT = re.compile(r"^ingredient (\w+)\b[^\n]*\{\n(.*?)^\}", re.M | re.S)
+SIZE = re.compile(r"^\s*size:\s*([^\n]+)$", re.M)
+HEATS = ("low", "medium", "high")
 
 
 def strip(text):
@@ -108,6 +111,31 @@ def hazards(std):
         with open(path, encoding="utf-8") as f:
             names |= set(HAZARD.findall(f.read()))
     return names
+
+
+def sizes(std):
+    out = {}
+    for path in glob.glob(os.path.join(std, "*.ozen")):
+        with open(path, encoding="utf-8") as f:
+            for name, body in INGREDIENT.findall(strip(f.read())):
+                m = SIZE.search(body)
+                if m:
+                    out[name] = amount(m.group(1))
+    return out
+
+
+def data_faults(sections, rates, size):
+    faults = []
+    heats = [h for h in HEATS if h in rates]
+    for a, b in zip(heats, heats[1:]):
+        for end, i in (("lower", 0), ("upper", 1)):
+            if rates[a][i] < rates[b][i]:
+                faults.append(f"riseTime: the {end} end of {a} is below the {end} end of {b}")
+    for name in sorted({name for name, _, _, thickness in sections if thickness}):
+        thickness = next(t for n, _, _, t in sections if n == name and t)
+        if name in size and thickness[1] > size[name][1]:
+            faults.append(f"{name}: the upper end of thickness is above the upper end of the std's size")
+    return faults
 
 
 def heated_actions(std):
@@ -277,6 +305,7 @@ def main():
     ap.add_argument("package")
     a = ap.parse_args()
     sections = package(a.package)
+    faults = data_faults(sections, rise_times(a.package), sizes(a.std))
     found = cases(sections, rise_times(a.package), heated_actions(a.std))
     timed = written(found)
     pairs = orders(sections)
@@ -335,6 +364,9 @@ def main():
         if m and "unsourced" in m.group(1).split(","):
             differ += 1
             print(f"sources: want no unsourced, got {m.group(1)}", file=sys.stderr)
+    for fault in faults:
+        differ += 1
+        print(f"data: {fault}", file=sys.stderr)
     print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
