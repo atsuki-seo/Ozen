@@ -1,5 +1,6 @@
 // args: check
 // args: check --deny shortHeating --deny hazardWait
+// args: check --estimates off
 recipe shownHeating {
   ingredients { onion: 1 pcs }
   let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
