@@ -101,7 +101,7 @@ typedef struct ozni_resolver {
   ozni_index mod;
   ozni_ast *ast;
   ozni_table *scope;
-  bool in_dish;
+  bool in_entry;
   uint32_t depth;
 } ozni_resolver;
 

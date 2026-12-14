@@ -187,8 +187,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   and the functions, fields and locals of `core/src` and `cli/src` that name the entry a dish are renamed with `entry`
   (`eval_dish` to `eval_entry`, `ozni_sema_finish_dish` to `ozni_sema_finish_entry` with its lines of
   `scripts/ledger-functions.txt` and of the fixture of `scripts/test-rules-core.sh`, `ozni_sema_schedule_dish`,
-  `ozni_sema_entry_dishes`, `ozni_sema_dish_listed`, and the others of `G-DT-ENTRY-NAMES`, `core/src/plan_out.c`'s
-  `first_dish` among them); the IR's label `dish=`, the JSON keys `dish` of a plated input and `dishes` of a schedule,
+  `ozni_sema_entry_dishes`, `ozni_sema_dish_listed`, and the others of `G-DT-ENTRY-NAMES`, §3.1);
+  the IR's label `dish=`, the JSON keys `dish` of a plated input and `dishes` of a schedule (with `first_dish`),
   and the annotation target `DISH_ITEM` (an item of a plate) keep their names, since they are outputs or name what is
   plated. (2026-12-12, R7.3 P34-7: a context word, `trait Dish` out, `dish.c` renamed; the identifiers decided by
   recommendation in the campaign, 2026-12-14: once the language has a declaration `dish`, a core function named
@@ -546,6 +546,19 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - P1-1: which identifiers that contain `dish` name the entry and which name a plated food (`dish_vessel` and the
   locals of `ir_out.c` and `record_out.c`); the list of `G-DT-ENTRY-NAMES` is fixed here. Expected: those of §5's
   command name the entry; `dish_vessel` and the uses of `dish` for the IR's label name a plated food and stay.
+  Found (P1-1): the list of §5's command is fixed without `first_dish`: `core/src/plan_out.c:91` names the first item
+  of a schedule's JSON list `dishes`, a plated food, and stays. The new names: `eval_entry`, `ozni_sema_finish_entry`,
+  `ozni_sema_schedule_entry`, `ozni_sema_entry_reached` (was `ozni_sema_entry_dishes`), `ozni_sema_entry_listed`,
+  `is_entry` (was `entry_dish`), `entry_is_recipe` (was `rec_dish`), `entry_file`, `entry_node`, `entry_result`,
+  `reached_ref` (was `dish_ref`), `entry_makes`, `saved_entry`, `save_entry`, `restore_entry`, `in_entry`. The
+  locals and parameters named `dish` that hold the entry (`assume_small`, `ozni_sema_has_serve`,
+  `ozni_sema_wrap_plate`, `ozni_sema_no_plating`, `ozni_sema_wrap_entry`, `ozni_sema_check_diners`,
+  `ozni_sema_stands_alone`, `ozni_sema_level_assumptions` in `sema.c`, the critical path in `plan.c`) are `entry`;
+  the flag `dish` of `type_sort`, `default_fits`, `check_defaults` and `ozni_sema_check_definitions` (a recipe or a
+  menu, not the entry) is `runnable`; the field `dish` of `ozni_ir_node` (`core/src/sema.h`), written with the
+  entry's name and read nowhere, is removed. A bare `dish` stays for a plated food: `allocate_vessels`, the IR's
+  label `dish=` (`ozni_ir_input`'s `dish`, `ir_out.c`, `sema.c:6252`), `dish_vessel`, and the JSON keys `dish` of
+  `record_out.c` and `dishes` of `plan_out.c`. §5's command cannot count a bare `dish`.
 - P1-2: where the result check (`TYP019`, `TYP026`) is made and whether one function can take a written type, a food
   and the position to report (`ozni_sema_check_result`), for the recipe's result and a dish's `food`, comparing
   through `ozni_sema_matches` and `ozni_sema_contains_ok` (`G-CORE-STATE`); the places it replaces are written here.
@@ -828,7 +841,7 @@ rm -rf "$w"
 ```bash
 # G-DT-ENTRY-NAMES (S1, S2): no driver file named dish.c, no identifier that calls the entry a dish
 test ! -e core/src/dish.c && echo "entry-names: $(git grep -nwE \
-  'eval_dish|ozni_sema_finish_dish|ozni_sema_schedule_dish|ozni_sema_entry_dishes|ozni_sema_dish_listed|entry_dish|rec_dish|dish_file|dish_node|dish_result|dish_ref|dish_makes|saved_dish|save_dish|restore_dish|first_dish|in_dish' \
+  'eval_dish|ozni_sema_finish_dish|ozni_sema_schedule_dish|ozni_sema_entry_dishes|ozni_sema_dish_listed|entry_dish|rec_dish|dish_file|dish_node|dish_result|dish_ref|dish_makes|saved_dish|save_dish|restore_dish|in_dish' \
   -- core/src cli/src scripts | wc -l)"
 ```
 
@@ -1122,7 +1135,7 @@ each registered code shown by a golden).
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2 | `core/src/dish.c` → `core/src/run.c`, `core/src/sema.c`, `core/src/sema.h`, `core/src/sema_int.h`, `core/src/plan.c`, `core/src/plan.h`, `core/src/plan_out.c`, `core/src/ledger.c`, `core/src/ir_out.c`, `core/src/record_out.c`, `core/src/resolve.c`, `core/src/resolve.h`, `scripts/layers.txt`, `scripts/unknown-exceptions.txt`, `scripts/ledger-functions.txt`, `scripts/test-rules-core.sh`, `core/README.md` (the table of layers) |
+| P1-1 | P0-2 | `core/src/dish.c` → `core/src/run.c`, `core/src/sema.c`, `core/src/sema.h`, `core/src/sema_int.h`, `core/src/plan.c`, `core/src/plan.h`, `core/src/ledger.c`, `core/src/ir_out.c`, `core/src/record_out.c`, `core/src/resolve.c`, `core/src/resolve.h`, `scripts/layers.txt`, `scripts/unknown-exceptions.txt`, `scripts/ledger-functions.txt`, `scripts/test-rules-core.sh`, `core/README.md` (the table of layers) |
 | P1-2 | P1-1 | `core/src/sema.c`, `core/src/sema_int.h` |
 | P1-3 | P0-2 | `scripts/check-layers.py`, `scripts/layer-exceptions.txt`, `scripts/test-check-layers.sh` |
 | P1-4 | P0-2 | `scripts/unread-fields.txt` |

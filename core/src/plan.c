@@ -564,7 +564,7 @@ static void schedule_checks(sema *s, const sched_out *o) {
       }
     }
     ozni_index what = node->kind == OZNI_IR_PLATE ? named(s, LANG(plate)) : node->label;
-    if (s->entry_dish && (node->provisional || (var != nullptr && var->provisional))) {
+    if (s->is_entry && (node->provisional || (var != nullptr && var->provisional))) {
       bool dup = false;
       for (ozni_index q = 0; q < ozni_table_count(seen); q++) {
         dup = dup || *(const ozni_index *)ozni_table_get(seen, q) == what;
@@ -937,7 +937,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
                           .dirts = s->level == 2 ? dirt_array : nullptr,
                           .unit_info = s->level == 2 ? unit_array : nullptr,
                           .cleanup = cleanup_kind,
-                          .steps_used = s->dish_file < s->c->nuser ? &s->c->steps_used : nullptr,
+                          .steps_used = s->entry_file < s->c->nuser ? &s->c->steps_used : nullptr,
                           .max_steps = s->c->lim.steps},
                  .node_of = node_of,
                  .units = units,
@@ -1174,16 +1174,16 @@ static bool schedule_steps(sema *s, sched_out *out) {
   o.nholds = nholds;
   o.plan.unit_info = unit_array;
   o.plan.dirts = dirt_array;
-  if (s->level == 0 && s->dish_node != 0) {
-    const ozni_node *dish = nd(s, s->dish_file, s->dish_node);
+  if (s->level == 0 && s->entry_node != 0) {
+    const ozni_node *entry = nd(s, s->entry_file, s->entry_node);
     uint32_t start, end;
-    name_span(dish, S(s, dish->text), &start, &end);
+    name_span(entry, S(s, entry->text), &start, &end);
     ozni_buf b = {.a = s->c->allocator};
     ozni_sema_put_rat(&b, ozni_schedule_end(&o.plan));
     ozni_buf_puts(&b, " s");
     ozni_str arg = {b.p != nullptr ? b.p : "", (uint32_t)b.len};
     if (!b.failed) {
-      ozni_sema_diag(s, OZNI_D_SCH_criticalPath, s->dish_file, start, end, &arg, 1);
+      ozni_sema_diag(s, OZNI_D_SCH_criticalPath, s->entry_file, start, end, &arg, 1);
     }
     ozni_buf_discard(&b);
   }
@@ -1307,7 +1307,7 @@ static bool schedule_unknown(sema *s, sched_out *o) {
   }
 }
 
-bool ozni_sema_schedule_dish(sema *s, sched_out *o) {
+bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
   bool estimated = false;

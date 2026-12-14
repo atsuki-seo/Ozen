@@ -394,8 +394,7 @@ void ozni_sema_ir_dump(sema *s, ozni_index name) {
   ozni_buf_puts(b, "\n");
   ozni_index j = 0;
   for (ozni_index k = s->ir_base; k < ozni_table_count(s->ir.nodes); k++) {
-    ozni_ir_node *node = ozni_table_at(s->ir.nodes, k);
-    node->dish = name;
+    const ozni_ir_node *node = ozni_table_get(s->ir.nodes, k);
     ozni_str label = S(s, node->label), text = S(s, node->text);
     if (node->kind == OZNI_IR_WAVE) {
       ozni_buf_puts(b, "  wave ");

@@ -30,7 +30,6 @@ typedef struct ozni_ir_node {
   ozni_rat time_lo;
   ozni_rat time_hi;
   uint32_t number;
-  ozni_index dish;
   ozni_index label;
   ozni_index text;
   ozni_index first_input;

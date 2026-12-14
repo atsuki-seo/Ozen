@@ -34,19 +34,19 @@ static void settle_estimates(sema *s) {
   ozni_sema_unknown_times(s);
 }
 
-static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
+static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
   s->mod = mi;
   s->file = m->file;
   s->step_no = 0;
-  s->entry_dish = s->c->set.entry != nullptr && str_is(S(s, n->text), s->c->set.entry);
-  s->entry_run = s->entry_dish;
+  s->is_entry = s->c->set.entry != nullptr && str_is(S(s, n->text), s->c->set.entry);
+  s->entry_run = s->is_entry;
   if (s->decl_ings != nullptr) {
     ozni_table_truncate(s->decl_ings, 0);
   }
-  s->dish_file = m->file;
-  s->dish_node = d->node;
+  s->entry_file = m->file;
+  s->entry_node = d->node;
   s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
   s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
   s->scope = ozni_table_new(s->c->arena, sizeof(binding));
@@ -70,7 +70,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   s->choice_no = 0;
   s->ir_count = 0;
   s->ir_base = ozni_table_count(s->ir.nodes);
-  s->rec_dish = n->kind == OZNI_N_Recipe;
+  s->entry_is_recipe = n->kind == OZNI_N_Recipe;
   if (s->stmt_counts != nullptr) {
     ozni_table_truncate(s->stmt_counts, 0);
   }
@@ -104,7 +104,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     }
   }
   if (n->kind == OZNI_N_Recipe) {
-    ozni_sema_check_recipe_output(s, m->file, n, dish_result(s));
+    ozni_sema_check_recipe_output(s, m->file, n, entry_result(s));
   }
   if (n->kind == OZNI_N_Recipe && ozni_sema_record_on(s, m)) {
     ozni_sema_servings_missing(s, m->file, n);
@@ -114,28 +114,28 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_sema_check_positions(s, m->file, d->node);
     ozni_sema_check_coverage(s, m->file, d->node);
   }
-  if (s->entry_dish && n->kind == OZNI_N_Recipe) {
+  if (s->is_entry && n->kind == OZNI_N_Recipe) {
     ozni_sema_wrap_plate(s, m->file, d->node);
   }
   settle_estimates(s);
   if (s->requires && s->out != nullptr) {
     ozni_sema_put_requirements(s);
   }
-  if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->ir_print && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_ir_dump(s, n->text);
   }
-  if (s->record_print && s->rec_dish && s->out != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->record_print && s->entry_is_recipe && s->out != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_record_dump(s, m, n);
   }
-  if (s->c->record_json != nullptr && s->rec_dish && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->c->record_json != nullptr && s->entry_is_recipe && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_record_json(s, m, n);
   }
-  if (s->c->ir_json != nullptr && (s->c->set.entry == nullptr || s->entry_dish)) {
+  if (s->c->ir_json != nullptr && (s->c->set.entry == nullptr || s->is_entry)) {
     ozni_sema_ir_json(s, n->text);
   }
-  if ((s->c->set.entry == nullptr || s->entry_dish) && !s->c->oom) {
+  if ((s->c->set.entry == nullptr || s->is_entry) && !s->c->oom) {
     sched_out o;
-    bool made = ozni_sema_schedule_dish(s, &o);
+    bool made = ozni_sema_schedule_entry(s, &o);
     uint32_t start, end;
     name_span(n, S(s, n->text), &start, &end);
     ozni_limit_steps(s->c, (ozni_span){m->file, start, end}, s->trail);
@@ -143,17 +143,17 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
       write_schedule(s, &o, n->text);
     }
   }
-  if (s->entry_dish && n->kind == OZNI_N_Recipe) {
+  if (s->is_entry && n->kind == OZNI_N_Recipe) {
     ozni_sema_wrap_entry(s, m->file, n);
   }
-  if (s->entry_dish && n->kind == OZNI_N_Menu && !ozni_sema_has_serve(s, m->file, n)) {
+  if (s->is_entry && n->kind == OZNI_N_Menu && !ozni_sema_has_serve(s, m->file, n)) {
     ozni_sema_no_plating(s, m->file, n);
   }
-  if (s->entry_dish) {
+  if (s->is_entry) {
     ozni_sema_level_assumptions(s, m->file, n);
   }
   settle_estimates(s);
-  ozni_sema_finish_dish(s);
+  ozni_sema_finish_entry(s);
   if (s->narration.failed) {
     s->c->oom = true;
   } else if (s->steps && s->out != nullptr && s->narration.len > 0) {
@@ -161,7 +161,7 @@ static void eval_dish(sema *s, ozni_index mi, const ozni_def *d) {
   }
   ozni_buf_discard(&s->narration);
   s->narration = (ozni_buf){.a = s->c->allocator};
-  s->entry_dish = false;
+  s->is_entry = false;
   s->entry_run = false;
 }
 
@@ -240,7 +240,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
       s.assemble_infos == nullptr) {
     return false;
   }
-  ozni_table *reached = pr->c->set.entry != nullptr ? ozni_sema_entry_dishes(&s) : nullptr;
+  ozni_table *reached = pr->c->set.entry != nullptr ? ozni_sema_entry_reached(&s) : nullptr;
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = mod_at(&s, mi);
     if (m->is_std) {
@@ -251,9 +251,9 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
       ozni_node_kind k = nd(&s, m->file, e->node)->kind;
       bool entry = reached == nullptr || str_is(ozni_intern_get(pr->c->names, e->name), pr->c->set.entry);
       bool alone =
-          entry || (ozni_sema_dish_listed(reached, m->file, e->node) && ozni_sema_stands_alone(&s, m->file, e->node));
+          entry || (ozni_sema_entry_listed(reached, m->file, e->node) && ozni_sema_stands_alone(&s, m->file, e->node));
       if ((k == OZNI_N_Recipe || k == OZNI_N_Menu) && alone) {
-        eval_dish(&s, mi, e);
+        eval_entry(&s, mi, e);
       }
     }
   }

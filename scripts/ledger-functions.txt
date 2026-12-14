@@ -40,4 +40,4 @@ ozni_sema_check_soil
 is_output
 report_unused
 ozni_sema_report_left
-ozni_sema_finish_dish
+ozni_sema_finish_entry

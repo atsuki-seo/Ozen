@@ -816,7 +816,7 @@ void ozni_sema_report_left(sema *s) {
   }
 }
 
-void ozni_sema_finish_dish(sema *s) {
+void ozni_sema_finish_entry(sema *s) {
   if (s->last.kind == V_FOOD && s->last.f != nullptr && !s->last.f->consumed) {
     ozni_sema_check_cooked(s, s->last.f, s->last_node);
     ozni_sema_check_soil(s, s->last.f, s->last_node);

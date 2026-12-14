@@ -1073,7 +1073,7 @@ static found resolve_name(walker *w, ozni_index name, ozni_index file, const ozn
   found f = lookup_global(w, name, file, at);
   if (f.kind == F_NONE) {
     report_undefined(w, name, file, at, false);
-  } else if (f.kind == F_DEF && w->in_dish) {
+  } else if (f.kind == F_DEF && w->in_entry) {
     const ozni_def *d = def_at(M(w->pr, f.module), f.def);
     ozni_node_kind k = node(w->pr, M(w->pr, f.module)->file, d->node)->kind;
     if (k == OZNI_N_Kitchen || k == OZNI_N_Options) {
@@ -1569,10 +1569,10 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
       pr->c->oom = true;
       return;
     }
-    w.in_dish = n->kind == OZNI_N_Recipe || n->kind == OZNI_N_Menu;
+    w.in_entry = n->kind == OZNI_N_Recipe || n->kind == OZNI_N_Menu;
     bind_params(&w, m->file, dn);
     resolve_decl_types(&w, m->file, dn);
-    if (w.in_dish) {
+    if (w.in_entry) {
       for (ozni_index c = n->first; c != 0; c = node(pr, m->file, c)->next) {
         if (node(pr, m->file, c)->kind == OZNI_N_Block) {
           resolve_block(&w, m->file, c, false);
@@ -1588,7 +1588,7 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
         pr->c->oom = true;
         return;
       }
-      w.in_dish = false;
+      w.in_entry = false;
       if (n->kind == OZNI_N_Extend) {
         bind_extended(&w, n);
       }

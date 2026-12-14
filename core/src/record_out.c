@@ -188,7 +188,7 @@ void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n) {
     }
     ozni_buf_puts(b, "\n");
   }
-  coverage_text(s, m->file, s->dish_node, b);
+  coverage_text(s, m->file, s->entry_node, b);
 }
 
 static void json_name(sema *s, ozni_buf *b, ozni_index name) {
@@ -330,7 +330,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
   }
   ozni_buf_puts(b, "],\"coverage\":[");
   cover_line clines[512];
-  uint32_t nlines = lines ? ozni_sema_cover_lines(s, file, s->dish_node, clines, 512) : 0;
+  uint32_t nlines = lines ? ozni_sema_cover_lines(s, file, s->entry_node, clines, 512) : 0;
   bool first = true;
   for (int part = 0; lines && part < 4; part++) {
     for (uint64_t line = 1; line <= counts[part] && line <= 10000; line++) {

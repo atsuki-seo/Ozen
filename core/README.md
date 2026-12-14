@@ -19,11 +19,11 @@ base, check, analysis, schedule, output, driver and entry.
 | Layer | Files |
 |---|---|
 | base | memory, strings, numbers, the context, the diagnostics and the tables of names (`lang_items.def`, `builtins.def`, `emit.def`, `diag_codes.def`, `diag_layers.def`) |
-| check | lexing, parsing, resolving, the check of definitions (`defcheck.c`) and of dishes (`sema.c`, `sema_int.h`), the ledger of amounts and safety (`ledger.c`: the end of a dish, the values and parts that do not end, edibility and soil, whole sizes, the volume of a food and the capacities of a plate and of a step), the states of a food (`state.c`: its axes, the requirements and effects of an action, value arguments, `until:` and the checks of their definitions), the requests to the estimates (`estimate_req.h`) |
+| check | lexing, parsing, resolving, the check of definitions (`defcheck.c`) and of the entries (`sema.c`, `sema_int.h`), the ledger of amounts and safety (`ledger.c`: the end of an entry, the values and parts that do not end, edibility and soil, whole sizes, the volume of a food and the capacities of a plate and of a step), the states of a food (`state.c`: its axes, the requirements and effects of an action, value arguments, `until:` and the checks of their definitions), the requests to the estimates (`estimate_req.h`) |
 | analysis | the estimates (`estimate.c`, `estimate_stage.c`, `estimate_check.c`, `estimate_fields.def`, `estimate_items.def`) |
 | schedule | the scheduler (`sched.c`) and the plan of a menu (`plan.c`) |
 | output | the writers of the IR, the record, the plan and the definitions (`ir_out.c`, `record_out.c`, `plan_out.c`, `defs.c`, `render.c`) |
-| driver | the steps of a dish and of a bundle (`dish.c`, `check.c`, `bundle.c`) |
+| driver | the steps of the entry and of a bundle (`run.c`, `check.c`, `bundle.c`) |
 | entry | the public API (`api.c`, `include/ozen.h`) and the `ozen` command |
 
 A file may include and call only what its own layer and the layers to its left define;
