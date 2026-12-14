@@ -393,7 +393,9 @@ static void results(checker *k, ozni_index decl) {
     decl_ref named;
     if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
         nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
-      kind_at(k, OZNI_REF_FOOD, t);
+      if (nd(k, named.file, named.node)->kind != OZNI_N_Dish || own(k, decl)->kind != OZNI_N_Recipe) {
+        kind_at(k, OZNI_REF_FOOD, t);
+      }
       written_states(k, t, true, 0);
     }
   }
@@ -1524,7 +1526,8 @@ static void declaration(checker *k, ozni_index decl) {
     return;
   }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait || kind == OZNI_N_Kind || kind == OZNI_N_Vessel ||
-      kind == OZNI_N_Dirt || kind == OZNI_N_Source || kind == OZNI_N_Action || kind == OZNI_N_Extend) {
+      kind == OZNI_N_Dirt || kind == OZNI_N_Source || kind == OZNI_N_Action || kind == OZNI_N_Extend ||
+      kind == OZNI_N_Dish) {
     members(k, decl, ozni_decl_word(kind == OZNI_N_Extend ? OZNI_N_Action : kind));
   }
   if (kind == OZNI_N_Ingredient || kind == OZNI_N_Trait) {

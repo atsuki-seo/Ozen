@@ -383,6 +383,18 @@ error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains O
 result error errors=1 warnings=0 infos=1
 ```
 
+A recipe may also name a dish after `->`. `dish NAME { … }` declares one, with these fields:
+
+| Field | Value |
+| --- | --- |
+| `food` | the type the result must have, written as a result type is |
+| `liquid` | `true` for a dish served as a liquid |
+| `concentration` | a section of `TYPE: RANGE`, the share of a food by mass |
+| `serve` | `chilled` or `frozen` |
+| `meta` | a section for people |
+
+and `check` lines, as a type has.
+
 ## Value arguments
 
 A value of an axis can declare arguments, as `pieces(style: CutStyle, size: Length)` of `form`

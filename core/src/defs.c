@@ -261,6 +261,43 @@ static void members(const jw *w, ozni_index parent) {
   ozni_buf_puts(w->b, "]");
 }
 
+static void check_member(const jw *w, ozni_index i, bool *first_out) {
+  const ozni_node *n = nd(w, i);
+  const char *src = w->pr->c->srcs[w->file].text;
+  uint32_t start = n->span.start + (uint32_t)strlen("check"), end = n->span.end;
+  for (ozni_index c = n->first; c != 0; c = nd(w, c)->next) {
+    if (nd(w, c)->kind == OZNI_N_Annotation && nd(w, c)->span.start < end) {
+      end = nd(w, c)->span.start;
+      break;
+    }
+  }
+  while (start < end && (src[start] == ' ' || src[start] == '\t')) {
+    start++;
+  }
+  while (end > start && (src[end - 1] == ' ' || src[end - 1] == '\t')) {
+    end--;
+  }
+  ozni_buf_puts(w->b, *first_out ? "{\"field\":\"check\",\"values\":[{\"text\":" : ",{\"field\":\"check\",\"values\":[{\"text\":");
+  jstr(w->b, src + start, end - start);
+  ozni_buf_puts(w->b, ",\"annotations\":[]}],\"annotations\":");
+  annotations(w, i);
+  ozni_buf_puts(w->b, "}");
+  *first_out = false;
+}
+
+static void dish_members(const jw *w, ozni_index parent) {
+  ozni_buf_puts(w->b, "[");
+  bool first = true;
+  for (ozni_index c = nd(w, parent)->first; c != 0; c = nd(w, c)->next) {
+    if (nd(w, c)->kind == OZNI_N_Check) {
+      check_member(w, c, &first);
+    } else {
+      member(w, c, &first);
+    }
+  }
+  ozni_buf_puts(w->b, "]");
+}
+
 static bool ordered_axis(const jw *w, ozni_index mod, ozni_index name) {
   ozni_index m, d;
   if (!ozni_project_find(w->pr, mod, name, &m, &d)) {
@@ -457,7 +494,11 @@ static void definition(const jw *w, ozni_index mod, const ozni_module *m, const 
   }
   ozni_buf_puts(b, "]");
   key(w, "members", &first);
-  members(w, d->node);
+  if (n->kind == OZNI_N_Dish) {
+    dish_members(w, d->node);
+  } else {
+    members(w, d->node);
+  }
   key(w, "annotations", &first);
   annotations(w, d->node);
   ozni_buf_puts(b, "}");

@@ -585,6 +585,16 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - P2-2: which field kind of `core/src/fields.def` holds `food` (a type, written as after `->`) and `concentration` (a
   section whose keys are names); if none, the kind added and its line in `reference/language.md`'s table of field
   kinds.
+  Found (P2-2): no kind is added. `food` is `OTHER` (`Type`): the dish's body has a member rule of its own,
+  `dish_food`, that parses a type after `food:` as after `->`, and `check` lines as a type's; every other member is a
+  member of a declaration body. `concentration` and `meta` are `SECTION`s whose keys the table does not check (P2-5
+  checks the keys of `concentration`), `liquid` is `BOOL`, and `serve` is `OTHER` (`ServeTemp`) until P2-6 declares
+  the enum. `reference/language.md` has no table of field kinds; `G-DOCS-REFERENCE` wants each field of
+  `debug fields` named in it, so "Result types" gains a table of the dish's fields (the prose stays for P5-1). A dish
+  named after `->` of a recipe is not checked by the place `FOOD`, so `TYP029` keeps its words (`ingredient, alias`)
+  for other names and for a dish elsewhere; an action's output naming a dish is `TYP029` where another non-food name
+  is `NAM001`. In the definitions a dish's check is a member `{"field": "check", "values": [{"text": "CODE name:
+  CONDITION else LEVEL"}]}`; a type's members stay as they are (plan 6).
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
@@ -925,11 +935,12 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | goldens `removed/alias-spec` (a `Mixture` and an `Assembly`), `decl/alias` (existing) | S69, S70 | P4-2 |
 | `G-CORE-CURRENT-SYNTAX` | S71 | P4-1, P4-2 |
 
-The goldens that are green when added, because they pin a behaviour the plan keeps (S7's `name-as-word`, S20's
+The goldens that are green when added, because they pin a behaviour the plan keeps (S20's
 `liquid-bowl`, S21's `not-liquid`, S26's `boiled-water-flat`, S46's `chilled-no-dish`, S57's `options-untyped`, S59's
 `buy-states-valid`, S61's and S62's `pick-undefined` and `pick-unoffered`, S68's `kitchen-plain`, S89's
 `liquid-false-water`), get their lines in `scripts/red-first-exceptions.txt`, with their reasons, in a commit after
-the one that adds them (D4).
+the one that adds them (D4). S7's `name-as-word` declares a dish beside the recipe and the values named `dish`, so it
+is red when added, before the declaration exists, and needs no line.
 
 ### 5.3 Coverage
 
@@ -1227,6 +1238,17 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/result/written-states.ozen | * | new golden: a result type with a name that is no axis or a value not of its axis gives NAM001 or TYP013 and no TYP019 or TYP026 (S83)
 - Changed output: tests/golden/menus/buy-states.ozen | * | new golden: the states of a buy in a body are checked, the axis and value names (NAM001, TYP013) and the arguments of a value (NAM001, TYP001) (S58)
 - Changed output: tests/golden/removed/axis-prep.ozen | * | the result type writes the removed axis prep, so it is not compared and loses its TYP019 (D16, S83)
+- Changed output: <global> | debug.fields | the rows of the owner dish (S8)
+- Changed output: tests/golden/dish/decl.ozen | * | new golden: a dish declaration with every field and a check (S7, S8)
+- Changed output: tests/golden/dish/name-as-word.ozen | * | new golden: a recipe and values named dish beside a dish (S7)
+- Changed output: tests/golden/dish/unknown-field.ozen | * | new golden: a bare liquid and a field salt are NAM023 (S8)
+- Changed output: tests/golden/dish/empty.ozen | * | new golden: a dish without fields holds for any result (S9)
+- Changed output: tests/golden/dish/duplicate-name.ozen | * | new golden: a dish named like an ingredient or a type of its scope is NAM004 (S10)
+- Changed output: tests/golden/dish/name-out-of-place.ozen | * | new golden: a dish as a parameter's type, an action's output, a uses requirement or a buy is TYP029 (S11, S88)
+- Changed output: tests/golden/dish/definitions.ozen | * | new golden: the definitions list a dish with its fields and checks (S12)
+- Changed output: tests/golden/dish/modules.ozen | * | new golden: a dish imported from another module, and a local dish NAM001 there (S85)
+- Changed output: tests/golden/bundle/dish | * | new golden: a bundle keeps the dish its recipe names and drops the unused one (S86)
+- Changed output: tests/golden/bundle/dish/dishes/soup.ozen | * | new golden: the dish module of the bundle golden, read as a file of its own (S86)
 
 ---
 

@@ -1836,6 +1836,31 @@ static ozni_index recipe_or_menu(parser *p, bool recipe) {
   return p->failed ? 0 : finish(p, n);
 }
 
+static ozni_index check_line(parser *p) {
+  mark(p, OZNI_R_check);
+  ozni_index m = node_here(p, OZNI_N_Check);
+  advance(p);
+  ozni_index first = expect_ident(p);
+  if (at(p, OZNI_T_IDENT)) {
+    if (m != 0) {
+      N(p, m)->text2 = first;
+    }
+    first = expect_ident(p);
+  }
+  set_text(p, m, first);
+  expect(p, OZNI_T_COLON);
+  add(p, m, expr(p));
+  if (at_kw(p, "else") && !p->failed) {
+    advance(p);
+    ozni_index sev = expect_ident(p);
+    if (m != 0) {
+      N(p, m)->text3 = sev;
+    }
+  }
+  annotations(p, m);
+  return p->failed ? 0 : finish(p, m);
+}
+
 static ozni_index type_decl(parser *p) {
   mark(p, OZNI_R_type_decl);
   ozni_index n = node_here(p, OZNI_N_Type);
@@ -1855,31 +1880,57 @@ static ozni_index type_decl(parser *p) {
     mark(p, OZNI_R_type_member);
     ozni_index m;
     if (at_kw(p, "check")) {
-      mark(p, OZNI_R_check);
-      m = node_here(p, OZNI_N_Check);
-      advance(p);
-      ozni_index first = expect_ident(p);
-      if (at(p, OZNI_T_IDENT)) {
-        if (m != 0) {
-          N(p, m)->text2 = first;
-        }
-        first = expect_ident(p);
-      }
-      set_text(p, m, first);
-      expect(p, OZNI_T_COLON);
-      add(p, m, expr(p));
-      if (at_kw(p, "else") && !p->failed) {
-        advance(p);
-        ozni_index sev = expect_ident(p);
-        if (m != 0) {
-          N(p, m)->text3 = sev;
-        }
-      }
-      annotations(p, m);
-      m = p->failed ? 0 : finish(p, m);
+      m = check_line(p);
     } else {
       m = type_field(p);
     }
+    if (m != 0 && (at(p, OZNI_T_COMMA) || block_end(p))) {
+      add(p, n, m);
+    }
+    if (p->failed) {
+      sync(p);
+      p->failed = false;
+    } else if (at(p, OZNI_T_COMMA)) {
+      list_sep(p);
+    }
+    skip_seps(p);
+  }
+  expect(p, OZNI_T_RBRACE);
+  leave(p);
+  return p->failed ? 0 : finish(p, n);
+}
+
+static ozni_index dish_member(parser *p) {
+  mark(p, OZNI_R_dish_member);
+  if (at_kw(p, "check")) {
+    return check_line(p);
+  }
+  if (!at_word(p, "food") || kind_at(p, 1) != OZNI_T_COLON) {
+    return member(p, BODY_PLAIN);
+  }
+  mark(p, OZNI_R_dish_food);
+  ozni_index m = node_here(p, OZNI_N_Field);
+  set_text(p, m, cur(p)->text);
+  advance(p);
+  advance(p);
+  add(p, m, type(p));
+  annotations(p, m);
+  return p->failed ? 0 : finish(p, m);
+}
+
+static ozni_index dish_decl(parser *p) {
+  mark(p, OZNI_R_dish);
+  ozni_index n = node_here(p, OZNI_N_Dish);
+  advance(p);
+  set_text(p, n, name_of(p, n));
+  annotations(p, n);
+  mark(p, OZNI_R_dish_body);
+  if (!expect(p, OZNI_T_LBRACE) || !enter(p)) {
+    return 0;
+  }
+  skip_seps(p);
+  while (!at(p, OZNI_T_RBRACE) && !at(p, OZNI_T_EOF) && !p->oom && !p->c->limit_hit) {
+    ozni_index m = dish_member(p);
     if (m != 0 && (at(p, OZNI_T_COMMA) || block_end(p))) {
       add(p, n, m);
     }
@@ -2097,6 +2148,9 @@ static ozni_index decl(parser *p) {
   if (text_is(p, t, "type")) {
     return type_decl(p);
   }
+  if (text_is(p, t, "dish")) {
+    return dish_decl(p);
+  }
   unexpected(p);
   return 0;
 }
@@ -2104,7 +2158,8 @@ static ozni_index decl(parser *p) {
 static bool is_decl_word(const parser *p) {
   static const char *const words[] = {"dimension", "unit",   "axis",   "trait",  "ingredient", "alias",    "kind",
                                       "vessel",    "dirt",   "rule",   "action", "extend",     "recipe",   "menu",
-                                      "kitchen",   "options", "enum",  "type",   "property", "source"};
+                                      "kitchen",   "options", "enum",  "type",   "property", "source",
+                                      "dish"};
   if (!at(p, OZNI_T_IDENT)) {
     return false;
   }
@@ -2351,6 +2406,7 @@ const char *ozni_decl_word(ozni_node_kind k) {
       {OZNI_N_Alias, "alias"},     {OZNI_N_Property, "property"}, {OZNI_N_Source, "source"},     {OZNI_N_Action, "action"},
       {OZNI_N_Recipe, "recipe"},   {OZNI_N_Menu, "menu"},         {OZNI_N_Kitchen, "kitchen"},   {OZNI_N_Type, "type"},
       {OZNI_N_Rule, "rule"},       {OZNI_N_Name, "dimension"},    {OZNI_N_Options, "options"},
+      {OZNI_N_Dish, "dish"},
   };
   for (size_t i = 0; i < sizeof words / sizeof words[0]; i++) {
     if (words[i].k == k) {

@@ -7,3 +7,5 @@ source	publisher	kept for people: part of the record of a source
 source	url	kept for people: part of the record of a source
 source	retrieved	kept for people: part of the record of a source
 ingredient.heating	direct	plan 5 (the models of the estimates) reads the time of direct heat
+dish	liquid	plan 4 (the dish type) reads it at P2-4: a liquid dish on a vessel that holds no liquid
+dish	concentration	plan 4 (the dish type) reads it at P2-5: the share of a food by mass

@@ -439,6 +439,7 @@ static bool names_decl(ozni_node_kind k) {
       OZNI_N_Unit,   OZNI_N_Axis, OZNI_N_Enum,    OZNI_N_Trait,    OZNI_N_Ingredient, OZNI_N_Kind,
       OZNI_N_Vessel, OZNI_N_Dirt, OZNI_N_Alias,   OZNI_N_Property, OZNI_N_Source,     OZNI_N_Action,
       OZNI_N_Recipe, OZNI_N_Menu, OZNI_N_Kitchen, OZNI_N_Options,  OZNI_N_Type,       OZNI_N_Rule,
+      OZNI_N_Dish,
   };
   for (size_t i = 0; i < sizeof kinds / sizeof kinds[0]; i++) {
     if (kinds[i] == k) {
@@ -1478,7 +1479,9 @@ static void resolve_action_output(walker *w, ozni_index file, ozni_index action,
   }
   const ozni_module *dm = ozni_project_find(pr, w->mod, on->text, &m, &d) ? ozni_table_get(pr->modules, m) : nullptr;
   ozni_node_kind k = dm != nullptr ? node(pr, dm->file, def_at(dm, d)->node)->kind : OZNI_N_File;
-  if (k != OZNI_N_Ingredient && k != OZNI_N_Alias) {
+  if (k == OZNI_N_Dish) {
+    ozni_resolve_kind(w, OZNI_REF_FOOD, on->text, on->span.start, on->span.start + str_of(pr->c, on->text).len);
+  } else if (k != OZNI_N_Ingredient && k != OZNI_N_Alias) {
     report_undefined(w, on->text, file, on, false);
   }
 }
