@@ -541,6 +541,7 @@ bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out)
 bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
 void ozni_sema_put_food_type(sema *s, ozni_buf *b, const food *f);
 bool ozni_sema_to_volume(sema *s, const food *f, ozni_qty *out, const food **missing);
+bool ozni_sema_runny(sema *s, const food *f);
 void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozni_index holder);
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req);
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);

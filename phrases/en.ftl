@@ -196,6 +196,7 @@ property-before-melts = before it melts
 property-just-before-serve = just before serving
 property-strict = strictly
 property-nominal-cut-size = nominal cut size
+property-rise-time = time to bring to the boil
 
 ## Diagnostics
 diag-invalid-utf8 = The file contains bytes that are not valid UTF-8

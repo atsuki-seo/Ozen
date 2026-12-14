@@ -12,9 +12,9 @@ import sys
 import tempfile
 from fractions import Fraction
 
-UNITS = {"s": 1, "min": 60, "h": 3600, "mm": 1, "cm": 10}
+UNITS = {"s": 1, "min": 60, "h": 3600, "mm": 1, "cm": 10, "min/L": Fraction(60, 1000), "s/L": Fraction(1, 1000)}
 MODEL = ("heatUp", "at", "soften")
-VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? (\w+)$")
+VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? ([\w/]+)$")
 ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 
 CUTS = [
@@ -32,6 +32,9 @@ CUTS = [
 ]
 DEFAULT_CUT = "3 mm"
 STAGE_CUT = "cut(roughChop, 20 mm)"
+WATER = 500
+RISE = re.compile(r"^property riseTime = \{([^}]*)\}", re.M)
+HEATED = re.compile(r"^action (\w+)\(.*\bheat: Heat\b.*\) ->", re.M)
 
 
 def strip(text):
@@ -73,6 +76,25 @@ def amount(text):
     return lo, hi
 
 
+def rise_times(folder):
+    rates = {}
+    for path in sorted(glob.glob(os.path.join(folder, "*.ozen"))):
+        with open(path, encoding="utf-8") as f:
+            m = RISE.search(strip(f.read()))
+        for part in re.split(r",\s*", m.group(1).strip()) if m else ():
+            key, _, val = part.partition(":")
+            rates[key.strip()] = amount(val)
+    return rates
+
+
+def heated_actions(std):
+    names = set()
+    for path in glob.glob(os.path.join(std, "*.ozen")):
+        with open(path, encoding="utf-8") as f:
+            names |= set(HEATED.findall(f.read()))
+    return names
+
+
 def package(folder):
     sections = []
     for path in sorted(glob.glob(os.path.join(folder, "*.ozen"))):
@@ -94,24 +116,28 @@ def whole(lo, hi):
     return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
 
 
-def cases(sections):
+def cases(sections, rates=None, heated=()):
     out = []
     for name, action, fields, thickness in sections:
+        times = []
         for stage, (lo, hi) in fields.items():
             if stage in MODEL:
                 continue
-            out.append((name, action, "", stage, whole(lo, hi)))
-            out.append((name, action, STAGE_CUT, stage, whole(lo, hi)))
-        if not all(k in fields for k in MODEL):
-            continue
-        up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
-        for text, size in CUTS:
-            if size is None:
-                thick = thickness or (at, at)
-            else:
-                thick = (amount(DEFAULT_CUT if size == "default" else size)[0],) * 2
-            lo, hi = (thick[0] / at) ** 2, (thick[1] / at) ** 2
-            out.append((name, action, text, "done", whole(up[0] * lo + soften[0], up[1] * hi + soften[1])))
+            times.append(("", stage, lo, hi))
+            times.append((STAGE_CUT, stage, lo, hi))
+        if all(k in fields for k in MODEL):
+            up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
+            for text, size in CUTS:
+                if size is None:
+                    thick = thickness or (at, at)
+                else:
+                    thick = (amount(DEFAULT_CUT if size == "default" else size)[0],) * 2
+                lo, hi = (thick[0] / at) ** 2, (thick[1] / at) ** 2
+                times.append((text, "done", up[0] * lo + soften[0], up[1] * hi + soften[1]))
+        for cut, stage, lo, hi in times:
+            out.append((name, action, cut, stage, whole(lo, hi), None))
+            for heat, (rlo, rhi) in sorted((rates or {}).items()) if action in heated and not cut else ():
+                out.append((name, action, cut, stage, whole(lo + WATER * rlo, hi + WATER * rhi), heat))
     return out
 
 
@@ -123,10 +149,16 @@ def prep(name, action):
 
 def program(found):
     lines, at = [], {}
-    for k, (name, action, cut, stage, _) in enumerate(found):
+    for k, (name, action, cut, stage, _, heat) in enumerate(found):
         var = name[0].lower() + name[1:]
-        steps = [var, *prep(name, action), *([cut] if cut else []), f"{action}(until: doneness >= {stage})"]
-        lines += [f"recipe case{k} {{", f"  ingredients {{ {var}: 1 pcs }}", f"  let out = {' |> '.join(steps)}", "}"]
+        food = " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
+        if heat:
+            line = f"[{food}, water] |> {action}(until: doneness >= {stage}, heat: {heat})"
+            have = f"{var}: 1 pcs, water: {WATER} ml"
+        else:
+            line = f"{food} |> {action}(until: doneness >= {stage})"
+            have = f"{var}: 1 pcs"
+        lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
     return "\n".join(lines) + "\n", at
 
@@ -134,9 +166,10 @@ def program(found):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ozen", required=True)
+    ap.add_argument("--std", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stdlib"))
     ap.add_argument("package")
     a = ap.parse_args()
-    found = cases(package(a.package))
+    found = cases(package(a.package), rise_times(a.package), heated_actions(a.std))
     text, at = program(found)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
@@ -149,11 +182,11 @@ def main():
         if m and int(m.group(1)) in at:
             got.setdefault(at[int(m.group(1))], []).append(json.loads(m.group(2)))
     differ = 0
-    for k, (name, action, cut, stage, want) in enumerate(found):
+    for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
         if args != [[action, want, "heating"]]:
             differ += 1
-            label = f"{name} {action} {cut or 'uncut'} until {stage}"
+            label = f"{name} {action} {cut or 'uncut'} until {stage}" + (f" with water, heat {heat}" if heat else "")
             print(f"{label}: want {json.dumps([action, want, 'heating'])}, got {json.dumps(args)}", file=sys.stderr)
     print(f"oracle: {len(found)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1

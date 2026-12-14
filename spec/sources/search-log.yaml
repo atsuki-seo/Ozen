@@ -581,3 +581,13 @@ searches:
       - ingredients.Onion.estimates.thickness
       - ingredients.Carrot.estimates.thickness
       - ingredients.Potato.estimates.thickness
+  - date: "2026-12-15"
+    queries:
+      - "ガスコンロ 1L 水 沸騰 時間 強火 中火 弱火 熱効率 測定"
+    consulted:
+      - "椙山女学園大学の紀要（ガスコンロとハロゲンヒーターを強火・中火・弱火にして水温の上がり方を測った研究。水の量と始めの温度が家庭の鍋と違い、1 L あたりの時間の数は無い）"
+      - "電力会社の実験を引いた記事（水 1 L を中火の鍋で約 4 分。引用で、始めの水温とコンロの火力が書かれていない）"
+      - "東京都と富山県のカセットこんろの試験の報告（安全の試験で、沸くまでの時間の範囲は無い）"
+    reason: "水を沸かす時間を火加減ごとに 1 L あたりの範囲で示す一次情報は見つからなかった。コンロの火力、鍋、始めの水温で変わる。見つかった中火の約 4 分を含む広い範囲を暫定の値とする"
+    covers:
+      - property.riseTime

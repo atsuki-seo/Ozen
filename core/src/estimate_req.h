@@ -12,7 +12,12 @@ typedef struct ozni_est_part {
   ozni_index node;
   bool cut;
   bool whole;
+  bool heated;
+  bool liquid;
+  bool cold;
+  bool hot;
   ozni_qty size;
+  ozni_qty volume;
 } ozni_est_part;
 
 typedef struct ozni_est_leaf {
@@ -46,6 +51,7 @@ typedef struct ozni_est_request {
   const ozni_node *at;
   ozni_index action;
   ozni_index stage;
+  ozni_index heat;
   ozni_index vessel;
   ozni_index irn;
   uint32_t rslot;
@@ -61,6 +67,7 @@ typedef struct ozni_est_request {
 bool ozni_sema_quantity(struct sema *s, ozni_index file, ozni_index node, ozni_qty *out);
 bool ozni_sema_find(struct sema *s, const char *name, ozni_index *file, ozni_index *node);
 bool ozni_sema_length(struct sema *s, ozni_dimvec *out);
+bool ozni_sema_dims(struct sema *s, const char *over, const char *under, ozni_dimvec *out);
 bool ozni_sema_reversed(struct sema *s, ozni_index file, ozni_index field);
 bool ozni_sema_enum_has(struct sema *s, ozni_index ef, ozni_index en, ozni_index name);
 

@@ -207,6 +207,7 @@ property-before-melts = 溶けないうちに
 property-just-before-serve = 出す直前に
 property-strict = 厳密に
 property-nominal-cut-size = 切る大きさの目安
+property-rise-time = 沸くまでの時間
 
 ## 診断
 diag-invalid-utf8 = UTF-8 として読めない文字があります

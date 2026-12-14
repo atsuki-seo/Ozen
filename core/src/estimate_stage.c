@@ -47,7 +47,7 @@ static void place_time(sema *s, const ozni_est_request *r, const ozni_est_until 
 
 static void estimate_until(sema *s, ozni_est_request *r) {
   ozni_est_until e;
-  ozni_estimate_until(s, s->c, s->pr, r->action, r->stage, r->parts, r->n, &e);
+  ozni_estimate_until(s, s->c, s->pr, r->action, r->stage, r->heat, r->parts, r->n, &e);
   r->found = e.found;
   r->first = e.first;
   r->estimated = !r->timed && e.found && s->c->est.on && !r->record;

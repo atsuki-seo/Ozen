@@ -374,6 +374,66 @@ static void reversed_in(struct sema *s, est_check *e, ozni_index section, uint32
   }
 }
 
+static bool heat_value(ozni_str key) {
+  return is(key, LANG_OF(Heat, low)) || is(key, LANG_OF(Heat, medium)) || is(key, LANG_OF(Heat, high));
+}
+
+static void rate_value(struct sema *s, est_check *e, ozni_index entry, ozni_str key, const ozni_dimvec *rate) {
+  const ozni_node *v = own(e, value_of(e, entry));
+  ozni_qty q;
+  ozni_est_fault fault = ozni_estimate_value(s, e->k.file, entry, rate, &q);
+  if (fault == OZNI_EST_FAULT_KIND) {
+    ozni_buf type = {.a = e->k.pr->c->allocator}, b = {.a = e->k.pr->c->allocator};
+    ozni_buf_puts(&type, LANG(Time));
+    ozni_buf_puts(&type, "/");
+    ozni_buf_puts(&type, LANG(Volume));
+    ozni_buf_put(&type, "", 1);
+    ozni_str got = word(ozni_defcheck_sort_word(v->kind));
+    if (!type.failed) {
+      ozni_defcheck_quantity(&e->k, type.p, value_of(e, entry), true, &b, &got);
+      mistyped(e, key, type.p, got, v, v->span.end);
+    } else {
+      e->k.pr->c->oom = true;
+    }
+    ozni_buf_discard(&b);
+    ozni_buf_discard(&type);
+  } else if (fault != OZNI_EST_FAULT_NONE) {
+    ozni_str args[2] = {key, source_text(e, v)};
+    report(e, fault == OZNI_EST_FAULT_RANGE ? OZNI_D_EST_estimatesValueRange : OZNI_D_EST_reversedData, v->span.start,
+           v->span.end, args, 2);
+  }
+}
+
+static void rates_of(struct sema *s, est_check *e, ozni_index property) {
+  ozni_index record = value_of(e, property);
+  ozni_dimvec rate;
+  if (record == 0 || !ozni_sema_dims(s, LANG(Time), LANG(Volume), &rate)) {
+    return;
+  }
+  const ozni_node *rn = own(e, record);
+  if (rn->kind != OZNI_N_Record) {
+    mistyped(e, word(ITEM_riseTime), "Record", word(ozni_defcheck_sort_word(rn->kind)), rn, rn->span.end);
+    return;
+  }
+  for (ozni_index c = rn->first; c != 0; c = own(e, c)->next) {
+    const ozni_node *cn = own(e, c);
+    if (cn->kind != OZNI_N_Entry || value_of(e, c) == 0) {
+      continue;
+    }
+    ozni_str key = text(e, cn->text);
+    bool again = false;
+    for (ozni_index d = rn->first; d != c && !again; d = own(e, d)->next) {
+      again = own(e, d)->kind == OZNI_N_Entry && own(e, d)->text == cn->text;
+    }
+    if (again || !heat_value(key)) {
+      ozni_str args[2] = {word(ITEM_riseTime), key};
+      report(e, OZNI_D_EST_unknownEstimatesField, cn->span.start, cn->span.start + key.len, args, 2);
+      continue;
+    }
+    rate_value(s, e, c, key, &rate);
+  }
+}
+
 void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
   ozni_dimvec length;
   if (!ozni_sema_length(s, &length)) {
@@ -389,6 +449,8 @@ void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
       const ozni_node *n = own(&e, d);
       if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
         sizes_of(s, &e, d, &length);
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
+        rates_of(s, &e, d);
       }
       for (ozni_index c = n->kind == OZNI_N_Ingredient || n->kind == OZNI_N_Extend ? n->first : 0; c != 0;
            c = own(&e, c)->next) {

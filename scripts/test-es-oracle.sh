@@ -143,6 +143,26 @@ sed -i 's/^    hardness: medium$/    thickness: 40 mm @source(provisional)/' "$w
 expect whole-at 'oracle: 17 cases, 1 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
 
 fresh
+printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+cat >> "$work/answers" <<'TSV'
+[egg |> crack, water] |> simmer(until: doneness >= par, heat: low)	360..420 s
+[egg |> crack, water] |> simmer(until: doneness >= done, heat: low)	480..600 s
+[onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	780..1200 s
+[cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..660 s
+TSV
+expect rise 'oracle: 21 cases, 0 differ' 0 -
+
+fresh
+printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+cat >> "$work/answers" <<'TSV'
+[egg |> crack, water] |> simmer(until: doneness >= par, heat: low)	60..120 s
+[egg |> crack, water] |> simmer(until: doneness >= done, heat: low)	180..300 s
+[onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..900 s
+[cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	180..360 s
+TSV
+expect rise-unadded 'oracle: 21 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
+
+fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
 expect nominal-unread 'oracle: 17 cases, 0 differ' 0 -
 

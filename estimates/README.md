@@ -7,7 +7,7 @@ recipe does not write:
 - [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, and
   `property nominalCutSize`, sizes of cut styles. No estimate reads it: a cut written without
   a size is estimated at the default size of `cut`. It stays because its name is visible to
-  the language.
+  the language; and `property riseTime`, the time to bring a liquid to the boil at each heat.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `hardness` of an ingredient and its `heating` times for
   each action.
@@ -32,7 +32,7 @@ traced to the data that gave it.
 
 ## Where the values come from
 
-Every time here, and each size of `nominalCutSize`, is a provisional value,
+Every time here, each size of `nominalCutSize` and each rate of `riseTime` is a provisional value,
 `@source(provisional)`, a source declared in
 [`stdlib/sources.ozen`](../stdlib/sources.ozen). The search for a primary source of each value
 is recorded in [`spec/sources/search-log.yaml`](../spec/sources/search-log.yaml), under keys

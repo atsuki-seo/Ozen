@@ -200,6 +200,72 @@ static bool heating_model(const reading *r, ozni_index file, ozni_index section,
          ozni_ival_add(scaled, soften.v, out) == OZNI_OK;
 }
 
+ozni_est_fault ozni_estimate_value(struct sema *s, ozni_index file, ozni_index holder, const ozni_dimvec *want,
+                                   ozni_qty *out) {
+  if (ozni_sema_reversed(s, file, holder)) {
+    return OZNI_EST_FAULT_REVERSED;
+  }
+  if (!ozni_sema_quantity(s, file, holder, out) || !out->known || memcmp(out->d.e, want->e, sizeof want->e) != 0) {
+    return OZNI_EST_FAULT_KIND;
+  }
+  return ozni_rat_cmp(out->v.lo, ozni_rat_int(0)) > 0 ? OZNI_EST_FAULT_NONE : OZNI_EST_FAULT_RANGE;
+}
+
+static ozni_index record_of(const reading *r, ozni_index file, ozni_index property) {
+  ozni_index v = node_at(r, file, property)->first;
+  while (v != 0 && node_at(r, file, v)->kind == OZNI_N_Annotation) {
+    v = node_at(r, file, v)->next;
+  }
+  return v != 0 && node_at(r, file, v)->kind == OZNI_N_Record ? v : 0;
+}
+
+static bool rise_rate(const reading *r, ozni_index heat, ozni_qty *out) {
+  ozni_index pf, pn, entry = 0;
+  ozni_dimvec rate;
+  if (heat == 0 || !ozni_sema_find(r->s, ITEM_riseTime, &pf, &pn) || node_at(r, pf, pn)->kind != OZNI_N_Property ||
+      !ozni_sema_dims(r->s, LANG(Time), LANG(Volume), &rate)) {
+    return false;
+  }
+  ozni_index record = record_of(r, pf, pn);
+  for (ozni_index e = record != 0 ? node_at(r, pf, record)->first : 0; e != 0; e = node_at(r, pf, e)->next) {
+    if (node_at(r, pf, e)->kind == OZNI_N_Entry && node_at(r, pf, e)->text == heat) {
+      if (entry != 0) {
+        return false;
+      }
+      entry = e;
+    }
+  }
+  if (entry == 0 || ozni_estimate_value(r->s, pf, entry, &rate, out) != OZNI_EST_FAULT_NONE) {
+    return false;
+  }
+  note_source(r, pf, pn);
+  return true;
+}
+
+static bool rise_of(const reading *r, ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_ival *out) {
+  ozni_ival volume = {ozni_rat_int(0), ozni_rat_int(0)};
+  bool any = false;
+  for (uint32_t i = 0; i < n; i++) {
+    if (parts[i].heated) {
+      return false;
+    }
+    if (!parts[i].liquid || parts[i].hot) {
+      continue;
+    }
+    if (!parts[i].cold || !parts[i].volume.known || ozni_ival_add(volume, parts[i].volume.v, &volume) != OZNI_OK) {
+      return false;
+    }
+    any = true;
+  }
+  uint32_t kept = r->used->n;
+  ozni_qty rate;
+  if (!any || !rise_rate(r, heat, &rate) || !ival_mul(volume, rate.v, out)) {
+    r->used->n = kept;
+    return false;
+  }
+  return true;
+}
+
 bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                              const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out) {
   reading r = {s, c, pr, used};
@@ -227,12 +293,23 @@ bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr
 }
 
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
-                         const ozni_est_part *parts, uint32_t n, ozni_est_until *out) {
+                         ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out) {
   *out = (ozni_est_until){.first = UINT32_MAX};
+  ozni_est_sources risen = {0};
+  reading r = {s, c, pr, &risen};
+  ozni_ival rise;
+  bool rising = rise_of(&r, heat, parts, n, &rise);
   for (uint32_t i = 0; i < n; i++) {
     ozni_ival v;
     if (!ozni_estimate_leaf_time(s, c, pr, action, stage, &parts[i], &out->used, &v)) {
       continue;
+    }
+    ozni_ival with;
+    if (rising && ozni_ival_add(v, rise, &with) == OZNI_OK) {
+      v = with;
+      for (uint32_t k = 0; k < risen.n; k++) {
+        add_source(&out->used, risen.names[k]);
+      }
     }
     if (!out->found) {
       out->range = v;

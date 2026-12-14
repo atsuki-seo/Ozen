@@ -3891,6 +3891,18 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   return result;
 }
 
+static ozni_index heat_argument(sema *s, const value *params, uint32_t np) {
+  const char *const heats[] = {LANG_OF(Heat, low), LANG_OF(Heat, medium), LANG_OF(Heat, high)};
+  for (uint32_t k = 0; k < np; k++) {
+    for (size_t h = 0; params[k].kind == V_ENUM && h < sizeof heats / sizeof heats[0]; h++) {
+      if (str_is(S(s, params[k].name), heats[h])) {
+        return params[k].name;
+      }
+    }
+  }
+  return 0;
+}
+
 static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *call,
                             ozni_index afile, ozni_index anode) {
   if (!s->c->est.on || ozni_sema_ordered_output_arg(s, afile, anode, named(s, LANG(doneness))) == nullptr) {
@@ -4601,6 +4613,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       ozni_est_request *r = ozni_table_at(s->est_requests, s->until_request - 1);
       r->file = file;
       r->at = call;
+      r->heat = heat_argument(s, params, np);
     }
   }
   ozni_index hk = holding_kind(s, afile, anode);
@@ -4966,6 +4979,19 @@ bool ozni_sema_length(sema *s, ozni_dimvec *out) {
     return false;
   }
   out->e[k] = 1;
+  return true;
+}
+
+bool ozni_sema_dims(sema *s, const char *over, const char *under, ozni_dimvec *out) {
+  int a = dim_named(s, over), b = under != nullptr ? dim_named(s, under) : -1;
+  memset(out, 0, sizeof *out);
+  if (a < 0 || (under != nullptr && (b < 0 || b == a))) {
+    return false;
+  }
+  out->e[a] = 1;
+  if (b >= 0) {
+    out->e[b] = -1;
+  }
   return true;
 }
 

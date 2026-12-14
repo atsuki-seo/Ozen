@@ -36,7 +36,15 @@ void ozni_estimates_json(const ozni_ctx *c, ozni_buf *b);
 bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                              const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out);
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
-                         const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
+                         ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
+typedef enum ozni_est_fault : uint8_t {
+  OZNI_EST_FAULT_NONE,
+  OZNI_EST_FAULT_KIND,
+  OZNI_EST_FAULT_RANGE,
+  OZNI_EST_FAULT_REVERSED
+} ozni_est_fault;
+ozni_est_fault ozni_estimate_value(struct sema *s, ozni_index file, ozni_index holder, const ozni_dimvec *want,
+                                   ozni_qty *out);
 uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args);
 typedef enum ozni_est_flow : uint8_t { OZNI_EST_FLOW_NONE, OZNI_EST_FLOW_MAY, OZNI_EST_FLOW_SURE } ozni_est_flow;
 

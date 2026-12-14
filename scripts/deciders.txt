@@ -1,2 +1,3 @@
 # NAME<TAB>CALLS<TAB>REASON: a function that alone decides a question, and the number of places that call it
 # (G-CORE-LAYERS). A second way of deciding the question would add a call or bypass the function.
+ozni_estimate_value	2	the one test of whether a value of an estimates property is used: the check of the data reports what it refuses, and the rise reads only what it accepts

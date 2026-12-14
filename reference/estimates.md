@@ -14,12 +14,12 @@ reports.
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient that is harder than one already heated |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
-| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below |
-| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section has a value of the wrong kind, dimension or value |
+| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` a key that is no value of `Heat` or is written twice |
+| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime`, has a value of the wrong kind, dimension or value |
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
-| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section whose lower end is not above 0 |
+| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 | `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
 
@@ -112,6 +112,9 @@ result ok errors=0 warnings=0 infos=0
   `at`; `soften` is added whatever the size. A value of `doneness`, such as `par: 1..2 min` or
   `done: 3..6 min`, is the time to reach it whatever the size. A time that does not depend on
   the size is written with the value it reaches, as `done:`.
+- `property riseTime` of the package gives, for each value of `Heat`, the time to bring a
+  volume of liquid to the boil, such as `low: 8..15 min/L` (a `Time / Volume`). A project's
+  `property riseTime` replaces the package's (`EST007`, an info).
 - `property nominalCutSize` of the package lists a size for some cut styles, such as
   `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
   it stays in the package, with its checks, because its name is visible to the language.
@@ -126,7 +129,11 @@ no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose 
 has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
 ingredient without data. A value of `nominalCutSize`, the package's or the project's, that is
 not a length with its lower end above 0 is `EST010 cutSizeValue`, and so is a `nominalCutSize`
-that is not a record. `ozen debug std-check` runs the same checks on the package `estimates`.
+that is not a record. A key of `riseTime` that is no value of `Heat`, or that is written twice
+(at its second), is `EST003`; a value of another kind or dimension, or a `riseTime` that is not
+a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
+from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
+`ozen debug std-check` runs the same checks on the package `estimates`.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces
@@ -176,6 +183,16 @@ info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", 
 estimates version=0.1.0 sources=provisional,unsourced
 result ok errors=0 warnings=0 infos=2
 ```
+
+When none of the step's ingredients is heated yet (its `doneness` is `raw`), the time of each
+ingredient also counts bringing the step's liquids to the boil: the volume of the liquids whose
+`temp` is below `boiling`, times the `riseTime` of the step's `heat`. A step without a `heat`
+argument, without such a liquid, with a liquid whose volume or `temp` is unknown, whose heat has
+no usable value in `riseTime`, or whose rise overflows, adds nothing; a liquid taken in by
+another food (`absorbs:`, as `season` takes its seasoning) is not one of the step's liquids. A
+step written with a time adds nothing to it. An onion cut `cut(roughChop, 10 mm)` and simmered
+with `500 ml` of water at `heat: low`, with `riseTime = { low: 10 min/L }`, takes
+`480..900 s` and `5 min` more: `780..1200 s`.
 
 A step whose ingredients have no such data, or whose `until:` names a vague value or a cue,
 has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a time estimated

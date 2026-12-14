@@ -1251,8 +1251,16 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
         parts[i].size = size != nullptr ? size->v.q : (ozni_qty){0};
       } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, whole))) {
         parts[i].whole = true;
+      } else if (str_is(S(s, st->axis), LANG(doneness))) {
+        parts[i].heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
       }
+      int boil = st->kind != AX_SET ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
+      int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
+      parts[i].hot = parts[i].hot || (now >= 0 && now >= boil);
+      parts[i].cold = parts[i].cold || (now >= 0 && now < boil);
     }
+    parts[i].liquid = ozni_sema_runny(s, c);
+    parts[i].volume.known = ozni_sema_to_volume(s, c, &parts[i].volume, nullptr);
   }
   ozni_index *types = in->comps != nullptr ? ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *types) : nullptr;
   ozni_est_request *r = in->comps == nullptr || types != nullptr ? ozni_sema_est_request(s, OZNI_EST_UNTIL) : nullptr;
