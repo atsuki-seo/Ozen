@@ -56,7 +56,8 @@ CONTEXT_PATHS = {
     "build.sarif": ["build", "--format", "sarif"],
     "build.estimates-off": ["build", "--estimates", "off"],
 }
-PACKAGE_PATHS = {"debug.modules": ["debug", "modules"], "bundle": ["bundle"], "bundle.unbundle": None}
+PACKAGE_PATHS = {"debug.modules": ["debug", "modules"], "bundle": ["bundle"],
+                 "bundle.estimates-off": ["bundle", "--estimates", "off"], "bundle.unbundle": None}
 FILE_PATHS = {"debug.ast": ["debug", "ast"], "debug.ast.no-spans": ["debug", "ast", "--no-spans"],
               "debug.ast.rules": ["debug", "ast", "--rules"]}
 GLOBAL_PATHS = {
