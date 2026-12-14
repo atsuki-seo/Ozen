@@ -64,7 +64,7 @@ paths_count() {
            check.strict check.fixes debug.steps debug.requires debug.ir debug.schedule debug.record debug.definitions \
            debug.entry debug.modules debug.ast debug.ast.no-spans debug.ast.rules debug.fields debug.annotations \
            debug.std-check debug.embedded-std debug.embedded-estimates debug.options build build.sarif bundle \
-           bundle.unbundle render init check.record.estimates-off build.estimates-off; do
+           bundle.unbundle render init check.record.estimates-off build.estimates-off bundle.estimates-off; do
     grep -q " | $p | " "$work/list.out" || { echo "no path $p" >&2; return 1; }
   done
   grep -qF " | build.sarif | build --format sarif " "$work/list.out"
@@ -267,6 +267,12 @@ estimates_off_paths() {
     last_is "$work/estoff.out" ' 2 differ, '
 }
 ok estimates-off-paths estimates_off_paths
+fake bundleoff 'case "$*" in "bundle --estimates off") echo other ;; *) echo "args: $*" ;; esac'
+compare "$work/bundleoff.out" "$work/ref" "$work/bundleoff" g s
+bundle_estimates_off() {
+  has_line "$work/bundleoff.out" "differ: s/pkg | bundle.estimates-off" && last_is "$work/bundleoff.out" ' 1 differ, '
+}
+ok bundle-estimates-off bundle_estimates_off
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
