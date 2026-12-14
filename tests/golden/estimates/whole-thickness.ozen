@@ -1,0 +1,42 @@
+// args: check
+// args: check --estimates off
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    thickness: 40 mm
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    thickness: 30..50 mm
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+recipe wholeTaro {
+  ingredients { taro: 300 g }
+  let soft = taro |> simmer(until: doneness >= done)
+}
+recipe cutTaro {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 20 mm) |> simmer(until: doneness >= done)
+}
+recipe wholeYam {
+  ingredients { yam: 300 g }
+  let soft = yam |> simmer(until: doneness >= done)
+}

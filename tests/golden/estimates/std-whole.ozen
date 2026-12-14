@@ -1,0 +1,13 @@
+// args: check
+recipe wholeOnion {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> simmer(until: doneness >= done)
+}
+recipe wholeCarrot {
+  ingredients { carrot: 1 pcs }
+  let soft = carrot |> peel |> simmer(until: doneness >= done)
+}
+recipe wholePotato {
+  ingredients { potato: 1 pcs }
+  let soft = potato |> peel |> simmer(until: doneness >= done)
+}

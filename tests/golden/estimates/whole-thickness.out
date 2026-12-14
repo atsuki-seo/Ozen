@@ -1,0 +1,14 @@
+info SCH009 criticalPath whole-thickness.ozen:31:8-31:17 args=["5520 s"]: critical path
+info ASM010 estimatedDuration whole-thickness.ozen:33:14-33:53 args=["simmer", "3360..5520 s", "heating"]: estimated duration
+info SCH009 criticalPath whole-thickness.ozen:35:8-35:15 args=["2100 s"]: critical path
+info ASM010 estimatedDuration whole-thickness.ozen:37:14-37:73 args=["simmer", "1200..1920 s", "heating"]: estimated duration
+info SCH009 criticalPath whole-thickness.ozen:39:8-39:16 args=["8220 s"]: critical path
+info ASM010 estimatedDuration whole-thickness.ozen:41:14-41:52 args=["simmer", "2100..8220 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=0 infos=6
+exit 0
+warning SCH012 durationUnknown whole-thickness.ozen:33:14-33:53 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown whole-thickness.ozen:37:14-37:73 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown whole-thickness.ozen:41:14-41:52 args=["simmer"]: duration unknown
+result ok errors=0 warnings=3 infos=0
+exit 0

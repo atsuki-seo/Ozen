@@ -1,0 +1,14 @@
+warning EST004 estimatesFieldType thickness-field.ozen:7:16-7:20 args=["thickness", "Length", "Mass"]: estimates field type
+warning EST008 estimatesValueRange thickness-field.ozen:21:16-21:20 args=["thickness", "0 mm"]: estimates value range
+warning EST008 estimatesValueRange thickness-field.ozen:35:16-35:24 args=["thickness", "0..40 mm"]: estimates value range
+warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: duration unknown
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=6 infos=0
+exit 0
+warning SCH012 durationUnknown thickness-field.ozen:47:14-47:53 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:51:14-51:52 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown thickness-field.ozen:55:14-55:54 args=["simmer"]: duration unknown
+result ok errors=0 warnings=3 infos=0
+exit 0

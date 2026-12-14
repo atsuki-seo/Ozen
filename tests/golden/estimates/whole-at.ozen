@@ -1,0 +1,39 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+ingredient Chard : LeafyVegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+recipe wholeTaro {
+  ingredients { taro: 300 g }
+  let soft = taro |> simmer(until: doneness >= done)
+}
+recipe tornChard {
+  ingredients { chard: 300 g }
+  let soft = chard |> tear |> simmer(until: doneness >= done)
+}
+recipe dissolvedTaro {
+  ingredients { taro: 300 g }
+  let soft = taro |> dissolve |> simmer(until: doneness >= done)
+}
