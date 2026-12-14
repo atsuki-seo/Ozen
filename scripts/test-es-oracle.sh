@@ -15,7 +15,8 @@ trap 'rm -rf "$work"' EXIT
 # prints EST001 when the heated food's upper end is at most the raw food's lower end, as printed (or, with
 # $work/order, its upper end), and never with $work/order set to "none"; for a run of rests of one food, it
 # prints EST014 at the run's last rest when the summed time is above the package's waitLimit (with $work/wait
-# set to "at", at or above it; set to "each", each rest judged alone).
+# set to "at", at or above it; set to "each", each rest judged alone); with $work/sources, it prints the line
+# `estimates` naming the sources that file holds.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import os, re, sys
@@ -65,6 +66,8 @@ for n, line in enumerate(src, 1):
     lim = int(limit.group(1)) * 3600
     if (last or wait == "each") and (run >= lim if wait == "at" else run > lim):
         print(f'warning EST014 hazardWait {sys.argv[-1]}:{n}:13-{n}:60 args=["{name}", "{run} s", "{lim} s"]: hazard wait')
+if os.path.exists(os.path.join(work, "sources")):
+    print(f"estimates version=0.1.0 sources={open(os.path.join(work, 'sources')).read().strip()}")
 print("result ok errors=0 warnings=0 infos=0")
 STUB
 chmod +x "$work/ozen"
@@ -74,7 +77,7 @@ cases=0
 failed=0
 
 fresh() {
-  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order" "$work/wait"
+  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order" "$work/wait" "$work/sources"
   mkdir -p "$work/pkg"
   cat > "$work/pkg/ingredients.ozen" <<'OZEN'
 extend ingredient Egg {
@@ -163,6 +166,11 @@ expect() {
 
 fresh
 expect same 'oracle: 125 cases, 0 differ' 0 -
+echo provisional > "$work/sources"
+expect sourced 'oracle: 125 cases, 0 differ' 0 -
+echo provisional,unsourced > "$work/sources"
+expect unsourced 'oracle: 125 cases, 1 differ' 1 '^sources: want no unsourced, got provisional,unsourced$'
+fresh
 
 fresh
 sed -i 's/388\.\.747 s/388..748 s/' "$work/answers"

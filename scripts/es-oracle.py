@@ -19,6 +19,7 @@ ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args
 EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST001 = re.compile(r"^warning EST001 unevenAddition \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST014 = re.compile(r"^warning EST014 hazardWait \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+SOURCES = re.compile(r"^estimates version=\S* sources=(\S*)$")
 
 CUTS = [
     ("", None),
@@ -329,6 +330,11 @@ def main():
             differ += 1
             label = f"{name} rested " + " then ".join(f"{t} s" for t in times)
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
+    for line in out.splitlines():
+        m = SOURCES.match(line)
+        if m and "unsourced" in m.group(1).split(","):
+            differ += 1
+            print(f"sources: want no unsourced, got {m.group(1)}", file=sys.stderr)
     print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
