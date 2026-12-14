@@ -1,3 +1,3 @@
 # RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON: a finding of scripts/check-layers.py that is allowed until the plan
-# PLAN (P5) removes it. RULE is dir, diag, ask, est, own or at; NAME is the name used, the file included, the
+# PLAN (P6) removes it. RULE is dir, diag, ask, est, own or at; NAME is the name used, the file included, the
 # function that reads an output request, or the diagnostic.
