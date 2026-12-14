@@ -124,6 +124,32 @@ static void take_global(bundler *b) {
   }
 }
 
+static const struct {
+  const char *name, *kind;
+} estimates_items[] = {
+#define OZNI_LANG(name, kind, owner, use) {#name, #kind},
+#include "estimate_items.def"
+#undef OZNI_LANG
+};
+
+/* The estimates read their properties by name from the module of each step, so no name in a recipe
+   leads to a module's own property; a bundle keeps the one each kept module would read. */
+static void take_estimates(bundler *b) {
+  for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {
+    if (!user_module(b, mi) || !module_used(b, mi)) {
+      continue;
+    }
+    for (size_t k = 0; k < sizeof estimates_items / sizeof estimates_items[0]; k++) {
+      if (ozni_strcmp(estimates_items[k].kind, "property") == 0) {
+        take_name(b, mi, intern(b->c, estimates_items[k].name, strlen(estimates_items[k].name)));
+      }
+    }
+  }
+  while (b->nwork > 0) {
+    scan(b, b->work[--b->nwork]);
+  }
+}
+
 static ozni_index def_top(const bundler *b, ozni_index mi, ozni_index name) {
   ozni_index mods[32], defs[32];
   size_t n = ozni_project_candidates(b->pr, mi, name, mods, defs, 32);
@@ -450,6 +476,7 @@ static bool build(bundler *b, ozni_index entry, ozni_buf *out, const ozni_source
     scan(b, b->work[--b->nwork]);
   }
   take_global(b);
+  take_estimates(b);
   ozni_index *mods = ozni_arena_alloc(c->arena, (nmod + 1) * sizeof *mods);
   ozni_index *pkgs = ozni_arena_alloc(c->arena, (ozni_table_count(pr->packages) + 1) * sizeof *pkgs);
   if (mods == nullptr || pkgs == nullptr) {
