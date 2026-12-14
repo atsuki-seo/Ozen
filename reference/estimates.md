@@ -209,13 +209,15 @@ result ok errors=0 warnings=0 infos=2
 
 When none of the step's ingredients is heated yet (its `doneness` is `raw`), the time of each
 ingredient also counts bringing the step's liquids to the boil: the volume of the liquids whose
-`temp` is below `boiling`, times the `riseTime` of the step's `heat`. A step without a `heat`
-argument, without such a liquid, with a liquid whose volume or `temp` is unknown, whose heat has
-no usable value in `riseTime`, or whose rise overflows, adds nothing; a liquid taken in by
-another food (`absorbs:`, as `season` takes its seasoning) is not one of the step's liquids. A
-step written with a time adds nothing to it. An onion cut `cut(roughChop, 10 mm)` and simmered
-with `500 ml` of water at `heat: low`, with `riseTime = { low: 10 min/L }`, takes
-`480..900 s` and `5 min` more: `780..1200 s`.
+`temp` is below `boiling`, times the `riseTime` of the step's `heat`. The heat is the argument
+whose parameter is of the std's `enum Heat`; a value named `low` of another enum is no heat,
+and a liquid is at the boil by its `temp` only. A step without a `heat` argument, without such
+a liquid, with a liquid whose volume or `temp` is unknown, whose heat has no usable value in
+`riseTime`, or whose rise overflows, adds nothing; a liquid taken in by another food
+(`absorbs:`, as `season` takes its seasoning) is not one of the step's liquids. A step written
+with a time adds nothing to it. An onion cut `cut(roughChop, 10 mm)` and simmered with `500 ml`
+of water at `heat: low`, with `riseTime = { low: 10 min/L }`, takes `480..900 s` and `5 min`
+more: `780..1200 s`.
 
 A step whose ingredients have no such data, or whose `until:` names a vague value or a cue,
 has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a time estimated
@@ -227,17 +229,19 @@ and such a step is `SCH012`.
 A heating step written with a time, such as `simmer(5 min)`, is compared with the time of each
 ingredient it heats whose `doneness` before the step is below the value the step gives it, read
 from the same data as the time of `until:`: the field named by that value, or the model for
-`done`. The rise of a liquid is not added. If the written time's upper end is below an
-ingredient's lower end, rounded down to a whole second, the step is `EST013 shortHeating`, a
-warning, with the action, the ingredient, the written time and the ingredient's time, both in
-whole seconds as for `ASM010`. Among such ingredients the one with the largest lower end is
-named, and a step gets one `EST013`. A written time that reaches the lower end gives nothing,
-however long it is; an ingredient already at the value, or without data for the action and the
-value, is not compared. A step written with a time and `until:` is compared with its written
-time, and a time that fails its own check is not compared. With the record checks on, the
-comparison is made as without them. An onion cut `cut(roughChop, 10 mm)` and simmered for `1 s`
-is `EST013` with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 min`, with
-`240..420 s` in place of `1 s`; simmered for `8 min` or `5..9 min`, it gives nothing.
+`done`. The rise of a liquid is not added. If the written time's upper end, rounded up to a
+whole second, is below an ingredient's lower end, rounded down to a whole second, the step is
+`EST013 shortHeating`, a warning, with the action, the ingredient, the written time and the
+ingredient's time, both in whole seconds as for `ASM010`. Among such ingredients the one with
+the largest lower end is named, and a step gets one `EST013`. A written time that reaches the
+lower end gives nothing, however long it is, and so does one that reaches it only once rounded
+(`424.5 s` against `425..819 s`); a time the parameter's default supplies is not written and is
+not compared; an ingredient already at the value, or without data for the action and the value,
+is not compared. A step written with a time and `until:` is compared with its written time, and
+a time that fails its own check is not compared. With the record checks on, the comparison is
+made as without them. An onion cut `cut(roughChop, 10 mm)` and simmered for `1 s` is `EST013`
+with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 min`, with `240..420 s` in
+place of `1 s`; simmered for `8 min` or `5..9 min`, it gives nothing.
 
 ### Waits (`EST014`)
 
