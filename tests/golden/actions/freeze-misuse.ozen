@@ -1,0 +1,28 @@
+// args: check
+// args: check --kitchen small
+ingredient Agar {
+  axes: doneness, form
+}
+recipe agarFrozen {
+  ingredients {
+    agar: 10 g
+  }
+  let frozen = agar |> freeze(10 min)
+}
+recipe instant {
+  ingredients {
+    milk: 100 ml
+  }
+  let frozen = milk |> freeze(0 s)
+}
+recipe iceMilk {
+  ingredients {
+    milk: 100 ml
+  }
+  let frozen = milk |> freeze(10 min)
+}
+kitchen small {
+  places {
+    fridge: Fridge { capacity: 1 }
+  }
+}

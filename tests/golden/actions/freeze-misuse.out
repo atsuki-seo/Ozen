@@ -1,0 +1,14 @@
+info SCH009 criticalPath freeze-misuse.ozen:6:8-6:18 args=["600 s"]: critical path
+error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: effect lost
+info SCH009 criticalPath freeze-misuse.ozen:12:8-12:15 args=["0 s"]: critical path
+error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: range violation
+info SCH009 criticalPath freeze-misuse.ozen:18:8-18:15 args=["600 s"]: critical path
+result error errors=2 warnings=0 infos=3
+exit 1
+error KIT002 requiresUnmet freeze-misuse.ozen:10:16-10:38 args=["Freezing"]: requires unmet
+error TYP027 effectLost freeze-misuse.ozen:10:16-10:20 args=["freeze", "Agar"]: effect lost
+error KIT002 requiresUnmet freeze-misuse.ozen:16:16-16:35 args=["Freezing"]: requires unmet
+error TYP012 rangeViolation freeze-misuse.ozen:16:31-16:34 args=["time", "0 s", "0 s<.."]: range violation
+error KIT002 requiresUnmet freeze-misuse.ozen:22:16-22:38 args=["Freezing"]: requires unmet
+result error errors=5 warnings=0 infos=0
+exit 1
