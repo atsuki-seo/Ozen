@@ -1,0 +1,5 @@
+info SCH009 criticalPath liquid-false-water.ozen:5:8-5:16 args=["600 s"]: critical path
+info SCH009 criticalPath liquid-false-water.ozen:9:6-9:12 args=["660 s"]: critical path
+error TYP014 vesselLiquid liquid-false-water.ozen:12:36-12:39 args=["cup", "FlatPlate"]: vessel liquid
+result error errors=1 warnings=0 infos=2
+exit 1

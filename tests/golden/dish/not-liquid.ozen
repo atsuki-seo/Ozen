@@ -1,0 +1,28 @@
+// args: check
+// args: check --estimates off
+dish Declared {
+  liquid: false
+}
+dish Silent {}
+recipe declared -> Declared {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
+recipe silent -> Silent {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
+menu dinner {
+  let first = make declared
+  let second = make silent
+  serve first {
+    plate perPerson on FlatPlate { first }
+    plate perPerson on FlatPlate { second }
+  }
+}

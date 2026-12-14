@@ -1,0 +1,14 @@
+// args: check
+dish HotWater {
+  liquid: false
+}
+recipe hotWater -> HotWater {
+  ingredients { water: 300 ml }
+  let boiled = water |> boilWater
+}
+menu dinner {
+  let cup = make hotWater
+  serve cup {
+    plate perPerson on FlatPlate { cup }
+  }
+}

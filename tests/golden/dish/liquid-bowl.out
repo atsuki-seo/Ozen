@@ -1,0 +1,8 @@
+info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
+info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+info SCH009 criticalPath liquid-bowl.ozen:6:8-6:17 args=["900 s"]: critical path
+info SCH009 criticalPath liquid-bowl.ozen:13:6-13:12 args=["960 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

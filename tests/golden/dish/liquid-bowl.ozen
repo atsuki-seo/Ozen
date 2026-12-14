@@ -1,0 +1,18 @@
+// args: check
+// args: check --estimates off
+dish OnionSoup {
+  liquid: true
+}
+recipe onionSoup -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
+menu dinner {
+  let soup = make onionSoup
+  serve soup {
+    plate perPerson on SoupBowl { soup }
+  }
+}
