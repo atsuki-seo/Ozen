@@ -1,0 +1,22 @@
+// args: check
+type MyOptions : Options {
+  spice: Count = 1
+  check OZN901 hot: spice <= 2 else warn
+}
+type MoreOptions : MyOptions {
+}
+kitchen today : MyOptions {
+  spice: 2
+}
+local kitchen later : MoreOptions {
+  cooks: 2
+}
+options base : MyOptions {
+  cooks: 2
+}
+recipe gohan(servings: Count = 2) {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let peeled = carrot |> peel
+}
