@@ -485,7 +485,7 @@ plate perPerson on DeepPlate or Donburi {
 }
 ```
 
-- **Separate "required" from "preference order"**: "soup must go in tableware that holds liquid" is a required constraint derived from the dish's state (liquid). For a single liquid food it is the error `TYP014`; whether a mixture is liquid is an estimate made from the volumes of its ingredients (`EST002`, a warning), until a dish can be declared liquid. "Curry is best in a deep plate, but a donburi is fine" is a **tableware preference order**, written `on DeepPlate or Donburi` (deep plates first, donburi if they run short). If tableware runs short, the preference order is used first; if that still does not work, it is a compile error.
+- **Separate "required" from "preference order"**: "soup must go in tableware that holds liquid" is a required constraint derived from the dish's state (liquid). For a single liquid food, and for a value of a dish declared `liquid: true` (§4.5), it is the error `TYP014`; whether a mixture that no dish declares is liquid is an estimate made from the volumes of its ingredients (`EST002`, a warning). "Curry is best in a deep plate, but a donburi is fine" is a **tableware preference order**, written `on DeepPlate or Donburi` (deep plates first, donburi if they run short). If tableware runs short, the preference order is used first; if that still does not work, it is a compile error.
 - **Count check**: plated tableware is in use until the meal ends (a linear resource). The check is "servings × pieces per person ≤ count", and it gives assignments and diagnostics such as "3 deep plates for 4 servings, so 1 donburi is used".
 - **Several dishes on one plate / sharing**: curry rice puts the rice and the curry on one plate. Side dishes may also go together on one platter. Two kinds express this: `perPerson` (one per person) and `shared` (shared from one dish).
 - **Dividing amounts**: plating is an action that "divides the total amount by servings into each piece of tableware". Linear types keep the total, so leftovers and over-plating can be checked, and going over a piece's capacity gives a warning.
@@ -521,7 +521,7 @@ type Options {
 }
 
 type Diner {
-  picks:     [Dish]         = []
+  picks:     [Pick]         = []  // a recipe or a bought food
   allergies: [AllergenKind] = []
 }
 
@@ -547,7 +547,7 @@ options tonight {
 }
 ```
 
-- **Today's conditions are an `options` declaration**: `options NAME { ... }` is checked against `type Options`: an unknown field is `NAM013`, and a value of the wrong type is `TYP001`, `TYP012`, `TYP013` or `TYP015`. A name written in two of `allow`, `warn` and `deny` is `NAM014`.
+- **Today's conditions are an `options` declaration**: `options NAME { ... }` is checked against `type Options`: an unknown field is `NAM013`, and a value of the wrong type is `TYP001`, `TYP012`, `TYP013` or `TYP015`. A name written in two of `allow`, `warn` and `deny` is `NAM014`. `options NAME : TYPE { ... }` is checked against a type of one's own, which must be `Options` or extend it (`TYP015` otherwise), and the checks of that type run on it. Each name in a diner's `picks` is a recipe or a bought food (an ingredient or an alias); a name of another kind (a menu, a vessel, a trait, a dish) is `TYP013`.
 - **Only the block that is named is read**: `--options NAME` chooses a block among the declarations (a `local` one too), and `--options FILE` reads one from a file; another `options` block in the same file changes nothing, as an unnamed `kitchen` does. `-s`, `-c`, `-t`, `--cleanup`, `--prefer` and `--strict` replace the same field of the block, and `--allow`, `--warn` and `--deny` are applied after its lists.
 - **A field of the options does not reach a recipe's parameter of the same name**: the one link is `servings`, which replaces the number of people (§4.5).
 
@@ -563,7 +563,7 @@ options tonight {
   action boil(x: Food, water: Water<temp: boiling>, time: Time in 0 s<..) -> x<doneness: done> { ... }
   ```
 
-- **Checks across fields are written as named `check`s in the type definition**: these are rules over several values, such as "the number of cooks exceeds the number of people who can stand at once". Each `check` has a diagnostic code, a name and a default severity, and the severity can be changed with the mechanism in §6.1. A `check` without a code, or with a code that names no diagnostic, is `TYP036 checkCode`: your own types take a code of 900 to 999, and the standard library a code of the registry. The writer decides the default severity (the standard library follows the criterion in §6.1: "a warning if it can continue, an error if it does not work as a dish").
+- **Checks across fields are written as named `check`s in the type definition**: these are rules over several values, such as "the number of cooks exceeds the number of people who can stand at once". Each `check` has a diagnostic code, a name and a default severity, and the severity can be changed with the mechanism in §6.1. A `check` without a code, or with a code that names no diagnostic, is `TYP036 checkCode`: your own types take a code of 900 to 999, and the standard library a code of the registry. The writer decides the default severity (the standard library follows the criterion in §6.1: "a warning if it can continue, an error if it does not work as a dish"). A check runs on the options block whose type is the check's type or extends it, so a check with a code in a type that is not `Options` and does not extend it would never run, and is `TYP037 checkForm`. A dish has `check`s of its own, which read the amounts of each value of the dish (§4.5).
 
   ```
   type Options {
@@ -787,9 +787,9 @@ recipe sweetOmelet(servings: [unstated])
 
 **Design pillars**
 - **A recipe is a function with a typed output**: it returns the recipe's result as a value, which becomes an ingredient of another recipe or a menu. Passing along the parts of a butchered fish or animal (§4.1) uses the same mechanism.
-  - **The output has the same type as an ingredient**: there is no special type like `Dish<...>`. By §4.1's "mixing makes a new value", curry becomes a value of the ingredient "curry".
+  - **The output has the same type as an ingredient**: a value has no special type like `Dish<...>`. By §4.1's "mixing makes a new value", curry becomes a value of the ingredient "curry". A `dish` declaration (below) says what the result must be; it is not a type of values.
   - **The output type is what the body gives, or what `->` declares**: no type is made from the name of a recipe. The type of `make curry` is the type of the last step of `curry`'s body (a curry is a `Mixture`). A recipe can also have several outputs.
-  - **A declared output type is checked against the last step**: `-> X` takes a defined ingredient or alias only (`Mixture` and `Assembly` included); another name is `NAM001`. The result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. The check runs each time the recipe is evaluated, also when a menu makes it. A value with arguments matches the arguments that are written (`form: pieces` accepts any cut). The type can also ask for ingredients of a mixture: `-> Mixture<contains Onion<form: pieces>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
+  - **A declared output type is checked against the last step**: `-> X` takes a defined ingredient or alias (`Mixture` and `Assembly` included) or a dish (below); another name is `NAM001`, and a state written in `<...>` that is no axis of the food or no value of its axis is `NAM001` or `TYP013`, and then the result is not compared. The result must be of that type, and the states written in `<...>` must hold for it; otherwise it is `TYP019 outputMismatch`, as for a composite action. The check runs each time the recipe is evaluated, also when a menu makes it. A value with arguments matches the arguments that are written (`form: pieces` accepts any cut). The type can also ask for ingredients of a mixture: `-> Mixture<contains Onion<form: pieces>>` holds when the result has at least one onion and every onion in it is cut; ingredients that are not written are not checked. A `contains` that does not hold is `TYP026 containsMismatch`; an undefined name in it is `NAM001 undefined`.
 
     ```
     recipe curry(servings: 4) -> Mixture<contains Onion<doneness: done>> { ... }   // the output type made explicit
@@ -797,11 +797,25 @@ recipe sweetOmelet(servings: [unstated])
     recipe filletBuri(fish: Buri) -> (Buri<back>, Buri<collar>, Buri<frame>)   // several outputs
     ```
 
-  - **The name of a dish is a label, not a type**: the result of `make curry` carries the label `curry`. The label stays through an action that returns its parameter (`-> x`); a value made by `combine`, by `assemble` or by a conversion has none. It is shown where the value is plated, it is the key `dish` of that input in the result JSON, and a diner's `picks` names it. Two recipes that both give a `Mixture` stay two dishes.
+  - **A dish is declared once for the recipes that make it**: `dish NAME { ... }` holds what every recipe that names it after `->` must give, and each such recipe is checked against it each time it is made, with the arguments of that `make`:
+
+    ```
+    dish OnionSoup {
+      food: Mixture<contains Onion<form: pieces, doneness: done>>   // checked as a result type is
+      liquid: true                                                // TYP014 on a vessel that does not hold liquid
+      concentration { Salt: 0.6..1.2 % }                          // the share of salt by mass, TYP041
+      serve: chilled                                              // every food in it chilled, TYP042
+      check OZN901 portion: mass <= 400 g else warn               // per serving
+    }
+    recipe onionSoup(servings: 2) -> OnionSoup { ... }
+    ```
+
+    The declaration holds only what the steps record: whether the soup is liquid is declared, not estimated; the share of salt is read from the masses of the steps (a separated medium out, an absorbed food in, evaporation not seen), and `season` absorbs its seasoning; a cold dish is cold because `chill` or `freeze` made it so, not because its plate waits in the fridge. `serve` takes `chilled` and `frozen` only, since no heating step records a temperature; whether a dish is still hot needs a model of cooling, which belongs to the estimates, not to the language. A dish name is a type only after `->` of a recipe: a parameter, a `buy` or an action's output that names one is `TYP029`. An `alias` names one food in a state or a part (`CookedRice`) or candidates (`Pork | Beef`); an alias of a mixture is `SYN018`, whose replacement is a dish.
+
+  - **The name of a recipe is the label of what it makes, not a type**: the result of `make curry` carries the label `curry`. The label stays through an action that returns its parameter (`-> x`); a value made by `combine`, by `assemble` or by a conversion has none. It is shown where the value is plated, it is the key `dish` of that input in the result JSON, and a diner's `picks` names the recipe. Two recipes that both give a `Mixture`, or that both name one declared dish, stay two dishes on the table.
 
   - **Swapping make and buy works because the types are the same**: `make homemadeNaan` and `buy Naan` return the same `Naan` type, so they can be swapped in a menu.
   - **The output's properties are decided automatically from the ingredients**: allergens are the union of the ingredients, safety (`Hazard`) is judged from the doneness of each ingredient, and the state axes hold the result of the last action.
-  - **`Dish` is a trait**: it means "something that can be plated and served". It can hold defaults for the vessel (`@vessel`) and for serving-timing properties (`@serveWithin` and so on). It is not put on intermediate ingredients such as dashi.
 - **Make or buy can be swapped**: katsu, ice cream, naan and roux can be made from a recipe or bought ready-made. "Anything that satisfies the type is the same, whether made or bought" (this fits the strength of extensibility).
 - **Serving timing is a property of the dish**: "serve right away (ramen, freshly fried katsu)", "can wait while kept warm (curry, though it keeps one burner busy)", "keep chilled (salad)", "assemble just before (parfait)" and so on. The scheduler builds the schedule so that each dish's "window in which it may be served" is met. Serving freshly fried items one after another is also expressed with each dish's `@serveWithin`, not with courses.
   - **Vocabulary**:
@@ -814,7 +828,7 @@ recipe sweetOmelet(servings: [unstated])
     | `@frozen` | Kept in the freezer until served (assembled) | Ice cream, ice | Uses the freezer while waiting |
     | `@justBeforeServe` | Plate or assemble just before serving | Parfait | Defined in the standard library as an alias of `@serveWithin(2 min)` |
 
-  - **Where to write it**: as a default on the dish's type (the `Dish` trait); a menu's `plate` can override it.
+  - **Where to write it**: on the recipe (`@vessel` and the serving annotations apply where its dish is plated), and a menu's `plate` can override it. A dish declared `serve: chilled` or `serve: frozen` waits as `@chilled` or `@frozen` makes it wait, and an annotation on its plate that asks for another hold is `TYP042`.
   - **When nothing is written**: there is no constraint, and the dish is treated as able to wait at room temperature. A dish that waits a long time between being finished and served (say, more than 30 minutes) is reported as information ("The curry waits 40 minutes").
   - **Keeping warm uses equipment**: while curry is kept warm, one burner is busy; while rice is kept warm, the rice cooker is busy. Contention over burners is computed correctly.
   - **Deadline from making to using, `@useWithin(t)`**: intermediate values also have freshness, like tempura batter or cut apples. Writing `let batter = whisk([egg, water]) @useWithin(10 min)` keeps the time from the end of the task that made the value to the start of **each** task that takes the value as input within t (as with `@serveWithin`, the making task is delayed and the schedule rebuilt). If this cannot be kept, it is the warning `SCH011 useWithinMissed`. Putting it on an ingredient itself is `TYP017`. Putting it on a value with no task that uses it gives no constraint and no diagnostic (`unended` reports that it never ends). It also works on values made with `make`, and does not change the IR.

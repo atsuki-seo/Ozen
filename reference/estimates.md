@@ -203,8 +203,10 @@ of the ingredient, or a count through its `unitWeight` and `density`. An ingredi
 The vessels checked are those that `TYP014` checks: each vessel written with `or`, the vessels
 named by a `vesselOrder` property, and a property with `dryOnly: true`. A single liquid food,
 such as water, on such a vessel is `TYP014 vesselLiquid`, an error of the language with the
-estimates on or off. Until a dish can be declared liquid, a soup on a flat plate is this
-warning, not an error.
+estimates on or off; a whipped (`form: foam`) or frozen one is not a liquid. A value of a dish
+that declares `liquid: true` ([language.md](language.md#dishes)) is `TYP014` there too, whatever
+its volumes, and the estimates do not judge it. A soup whose recipe names no such dish is judged here: on a flat
+plate it is this warning, not an error.
 
 ## Codes that are no longer reported
 
