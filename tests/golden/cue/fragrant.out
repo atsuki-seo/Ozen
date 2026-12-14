@@ -4,7 +4,7 @@ recipe fragrantOnion
   %2 = cut(%1, mince, 2 mm) : Onion<form: pieces(mince, 2 mm), skin: removed> 1 pcs
   %3 = fry(%2, 60 s, until: fragrant) : Onion<doneness: done, browning: light, form: pieces(mince, 2 mm), skin: removed> 1 pcs
 info SCH009 criticalPath fragrant.ozen:2:8-2:21 args=["360 s"]: critical path
-warning EST013 shortHeating fragrant.ozen:5:15-5:52 args=["fry", "Onion", "60 s", "233..587 s"]: short heating
+warning EST013 shortHeating fragrant.ozen:5:15-5:52 args=["fry", "Onion", "60 s", "297..715 s"]: short heating
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0

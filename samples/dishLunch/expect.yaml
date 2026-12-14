@@ -10,7 +10,7 @@ runs:
       diagnostics:
         include:
           - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %, possible]}
-          - {name: shortHeating, args: [simmer, Onion, 300 s, 316..627 s]}
+          - {name: shortHeating, args: [simmer, Onion, 300 s, 425..819 s]}
         exclude: [vesselLiquid, serveTemperature, massUnknown]
       schedule:
         tasks: [chill, simmer, dissolve, plate]
@@ -25,4 +25,4 @@ runs:
       diagnostics:
         include:
           - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %, possible]}
-          - {name: shortHeating, args: [simmer, Onion, 300 s, 316..627 s]}
+          - {name: shortHeating, args: [simmer, Onion, 300 s, 425..819 s]}

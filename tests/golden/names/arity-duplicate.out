@@ -1,5 +1,5 @@
 info SCH009 criticalPath arity-duplicate.ozen:1:8-1:21 args=["300 s"]: critical path
-warning EST013 shortHeating arity-duplicate.ozen:3:15-3:55 args=["fry", "Onion", "300 s", "48180..171147 s"]: short heating
+warning EST013 shortHeating arity-duplicate.ozen:3:15-3:55 args=["fry", "Onion", "300 s", "2295..7822 s"]: short heating
 error NAM014 duplicateArgument arity-duplicate.ozen:3:44-3:54 args=["fry", "heat"]: duplicate argument
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=1 infos=1

@@ -1,6 +1,6 @@
 info SCH009 criticalPath effect-partial.ozen:2:8-2:16 args=["150 s"]: critical path
 info SCH009 criticalPath effect-partial.ozen:8:8-8:18 args=["600 s"]: critical path
-warning EST013 shortHeating effect-partial.ozen:13:3-13:33 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
+warning EST013 shortHeating effect-partial.ozen:13:3-13:33 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

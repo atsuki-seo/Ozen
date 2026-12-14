@@ -18,7 +18,7 @@ runs:
       level: 2
       diagnostics:
         include:
-          - {name: shortHeating, args: [fry, Onion, 300 s, 513..1147 s]}
+          - {name: shortHeating, args: [fry, Onion, 300 s, 308..738 s]}
         exclude: [aliasCandidates]
   - name: raw-karubi
     entry: rawKarubi

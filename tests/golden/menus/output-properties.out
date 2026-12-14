@@ -7,7 +7,7 @@ recipe creamSoup
 menu lunch
   %1 = make creamSoup() : Mixture<contains Onion<doneness: done, skin: removed>, contains Milk<doneness: done>> 355.4..457 g with Allergen<milk>, RawEdible
 info SCH009 criticalPath output-properties.ozen:2:8-2:17 args=["720 s"]: critical path
-warning EST013 shortHeating output-properties.ozen:8:18-8:48 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
+warning EST013 shortHeating output-properties.ozen:8:18-8:48 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
 info SCH009 criticalPath output-properties.ozen:10:6-10:11 args=["720 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2

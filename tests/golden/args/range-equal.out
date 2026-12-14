@@ -1,5 +1,5 @@
 info SCH009 criticalPath range-equal.ozen:2:8-2:12 args=["600 s"]: critical path
-warning EST013 shortHeating range-equal.ozen:6:16-6:45 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
+warning EST013 shortHeating range-equal.ozen:6:16-6:45 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0

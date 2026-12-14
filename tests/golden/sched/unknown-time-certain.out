@@ -7,10 +7,10 @@ result error errors=1 warnings=1 infos=3
 exit 1
 info ASM007 provisionalValue unknown-time-certain.ozen:5:16-5:29 args=["wash"]: provisional value
 info ASM007 provisionalValue unknown-time-certain.ozen:9:14-9:27 args=["peel"]: provisional value
-info ASM010 estimatedDuration unknown-time-certain.ozen:9:14-9:62 args=["simmer", "6780..19800 s", "heating"]: estimated duration
+info ASM010 estimatedDuration unknown-time-certain.ozen:9:14-9:62 args=["simmer", "2580..6570 s", "heating"]: estimated duration
 info ASM007 provisionalValue unknown-time-certain.ozen:15:5-15:51 args=["plate"]: provisional value
 error SCH005 capacityShortage unknown-time-certain.ozen:15:5-15:51 args=["Fridge", "1", "0"]: capacity shortage
-info SCH008 longWait unknown-time-certain.ozen:16:36-16:39 args=["hot", "13320 s"]: long wait
+info SCH008 longWait unknown-time-certain.ozen:16:36-16:39 args=["hot", "4290 s"]: long wait
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=0 infos=5
 exit 1

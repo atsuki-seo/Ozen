@@ -1,5 +1,5 @@
 info SCH009 criticalPath chilled-no-dish.ozen:3:8-3:17 args=["720 s"]: critical path
-warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
+warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
 info SCH009 criticalPath chilled-no-dish.ozen:10:6-10:12 args=["780 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
@@ -12,7 +12,7 @@ schedule dinner level=2 cooks=1
   720..780 hold soup [fridge#1]
   serve main at 780
   total 780
-warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
+warning EST013 shortHeating chilled-no-dish.ozen:8:14-8:52 args=["simmer", "Onion", "600 s", "2580..6570 s"]: short heating
 info ASM007 provisionalValue chilled-no-dish.ozen:8:22-8:35 args=["peel"]: provisional value
 info ASM007 provisionalValue chilled-no-dish.ozen:13:5-13:50 args=["plate"]: provisional value
 estimates version={{ESTIMATES_VERSION}} sources=provisional

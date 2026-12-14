@@ -4,12 +4,12 @@ warning EST010 cutSizeValue cut-size-bounds.ozen:3:58-3:67 args=["rollCut", "0.5
 warning EST010 cutSizeValue cut-size-bounds.ozen:3:79-3:89 args=["biteSize", "0 mm..5 mm"]: cut size value
 warning EST010 cutSizeValue cut-size-bounds.ozen:3:97-3:103 args=["dice", "1/0 mm"]: cut size value
 warning EST010 cutSizeValue cut-size-bounds.ozen:3:112-3:117 args=["mince", "1 neg"]: cut size value
-info SCH009 criticalPath cut-size-bounds.ozen:4:8-4:16 args=["927 s"]: critical path
-info ASM010 estimatedDuration cut-size-bounds.ozen:6:14-6:80 args=["simmer", "316..627 s", "heating"]: estimated duration
-info SCH009 criticalPath cut-size-bounds.ozen:8:8-8:22 args=["927 s"]: critical path
-info ASM010 estimatedDuration cut-size-bounds.ozen:10:14-10:76 args=["simmer", "316..627 s", "heating"]: estimated duration
-info SCH009 criticalPath cut-size-bounds.ozen:12:8-12:17 args=["927 s"]: critical path
-info ASM010 estimatedDuration cut-size-bounds.ozen:14:14-14:79 args=["simmer", "316..627 s", "heating"]: estimated duration
+info SCH009 criticalPath cut-size-bounds.ozen:4:8-4:16 args=["1118.1 s"]: critical path
+info ASM010 estimatedDuration cut-size-bounds.ozen:6:14-6:80 args=["simmer", "425..819 s", "heating"]: estimated duration
+info SCH009 criticalPath cut-size-bounds.ozen:8:8-8:22 args=["1118.1 s"]: critical path
+info ASM010 estimatedDuration cut-size-bounds.ozen:10:14-10:76 args=["simmer", "425..819 s", "heating"]: estimated duration
+info SCH009 criticalPath cut-size-bounds.ozen:12:8-12:17 args=["1118.1 s"]: critical path
+info ASM010 estimatedDuration cut-size-bounds.ozen:14:14-14:79 args=["simmer", "425..819 s", "heating"]: estimated duration
 estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=5 infos=7
 exit 0
