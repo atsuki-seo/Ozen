@@ -1,3 +1,5 @@
+warning EST013 shortHeating unused-composite.ozen:4:5-4:21 args=["simmer", "Cabbage", "60 s", "180..360 s"]: short heating
 info SCH009 criticalPath unused-composite.ozen:7:8-7:21 args=["600 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=1
 exit 0

@@ -435,6 +435,7 @@
 {"code":"SAF007","name":"soilServed"},
 {"code":"TYP041","name":"concentrationMismatch"},
 {"code":"ASM012","name":"massUnknown"},
-{"code":"TYP042","name":"serveTemperature"}
+{"code":"TYP042","name":"serveTemperature"},
+{"code":"EST013","name":"shortHeating"}
 ]}}
 exit 0

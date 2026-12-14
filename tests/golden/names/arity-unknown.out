@@ -1,4 +1,6 @@
 info SCH009 criticalPath arity-unknown.ozen:1:8-1:21 args=["300 s"]: critical path
+warning EST013 shortHeating arity-unknown.ozen:3:15-3:45 args=["fry", "Onion", "300 s", "48180..171147 s"]: short heating
 error NAM013 unknownArgument arity-unknown.ozen:3:33-3:44 args=["fry", "power"]: unknown argument
-result error errors=1 warnings=0 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=1 warnings=1 infos=1
 exit 1

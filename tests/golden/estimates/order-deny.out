@@ -1,8 +1,10 @@
 info SCH009 criticalPath order-deny.ozen:2:8-2:14 args=["1080 s"]: critical path
 error EST001 unevenAddition order-deny.ozen:10:16-10:48 args=["Cabbage", "Carrot"]: uneven addition
+warning EST013 shortHeating order-deny.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-deny.ozen:10:16-10:48 args=["Carrot"]: soil served
 info SCH009 criticalPath order-deny.ozen:12:8-12:15 args=["1080 s"]: critical path
+warning EST013 shortHeating order-deny.ozen:20:16-20:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-deny.ozen:20:16-20:48 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result error errors=3 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=3 warnings=2 infos=2
 exit 1

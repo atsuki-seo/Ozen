@@ -11,8 +11,10 @@ schedule friedAndBoiled level=2 cooks=1
   3780..4380 (4080) preheat pot#1 to 170 degC unattended [pot#1, stove#1]
   4380..4560 (4560) %10 deepFry by cook1 [stove#1, pot#1]
   total 4560
+warning EST013 shortHeating after-simmer.ozen:18:16-18:56 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
 info SCH006 washInserted after-simmer.ozen:18:16-18:56 args=["pot#1", "oil"]: wash inserted
 error SAF007 soilServed after-simmer.ozen:21:16-21:46 args=["Potato"]: soil served
 info SCH006 washInserted after-simmer.ozen:21:16-21:46 args=["pot#1", "soil"]: wash inserted
-result error errors=1 warnings=0 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=1 warnings=1 infos=2
 exit 1

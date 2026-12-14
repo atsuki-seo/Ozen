@@ -7,7 +7,8 @@ ir taroStew
 info SCH009 criticalPath section-inline.ozen:14:8-14:16 args=["1440 s"]: critical path
 info ASM010 estimatedDuration section-inline.ozen:19:16-19:53 args=["simmer", "600..840 s", "heating"]: estimated duration
 warning EST001 unevenAddition section-inline.ozen:20:14-20:46 args=["Taro", "Carrot"]: uneven addition
+warning EST013 shortHeating section-inline.ozen:20:14-20:46 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
 error SAF007 soilServed section-inline.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result error errors=1 warnings=1 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=1 warnings=2 infos=2
 exit 1

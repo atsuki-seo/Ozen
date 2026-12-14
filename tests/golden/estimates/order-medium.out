@@ -1,8 +1,11 @@
 info SCH009 criticalPath order-medium.ozen:2:8-2:18 args=["1200 s"]: critical path
+warning EST013 shortHeating order-medium.ozen:9:16-9:37 args=["simmer", "Onion", "300 s", "480..900 s"]: short heating
 warning EST001 unevenAddition order-medium.ozen:10:14-10:47 args=["Onion", "Carrot"]: uneven addition
+warning EST013 shortHeating order-medium.ozen:10:14-10:47 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: soil served
 info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
+warning EST013 shortHeating order-medium.ozen:19:16-19:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result error errors=2 warnings=1 infos=2
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=2 warnings=4 infos=2
 exit 1

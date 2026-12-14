@@ -1,3 +1,5 @@
 info SCH009 criticalPath small-positive.ozen:1:8-1:13 args=["180 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+warning EST013 shortHeating small-positive.ozen:6:15-6:37 args=["fry", "Egg", "1 s", "120..240 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=1
 exit 0

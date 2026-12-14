@@ -5,5 +5,7 @@ recipe poachedEgg
   %2 = boilWater(boilingWater) : Water<temp: boiling> 1000 ml
   %3 = boil(%1, %2, 180 s) : Egg<doneness: done, shell: open> 1 pcs
 info SCH009 criticalPath no-shell-value.ozen:2:8-2:18 args=["780 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+warning EST013 shortHeating no-shell-value.ozen:5:17-5:64 args=["boil", "Egg", "180 s", "600..720 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=1
 exit 0

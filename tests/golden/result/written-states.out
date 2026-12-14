@@ -4,7 +4,9 @@ info SCH009 criticalPath written-states.ozen:6:8-6:19 args=["180 s"]: critical p
 error NAM001 undefined written-states.ozen:6:30-6:36 args=["nosuch"]: undefined
 info SCH009 criticalPath written-states.ozen:10:8-10:18 args=["480 s"]: critical path
 error TYP013 axisValue written-states.ozen:10:52-10:58 args=["form", "nosuch"]: axis value
+warning EST013 shortHeating written-states.ozen:13:14-13:52 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
 info SCH009 criticalPath written-states.ozen:15:8-15:21 args=["180 s"]: critical path
 error TYP019 outputMismatch written-states.ozen:15:25-15:45 args=["stillCompared", "Carrot<surface has wet>"]: output mismatch
-result error errors=4 warnings=0 infos=4
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=4 warnings=1 infos=4
 exit 1

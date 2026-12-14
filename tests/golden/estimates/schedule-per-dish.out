@@ -14,9 +14,10 @@ info SCH009 criticalPath schedule-per-dish.ozen:3:8-3:13 args=["19980 s"]: criti
 info ASM010 estimatedDuration schedule-per-dish.ozen:7:14-7:62 args=["simmer", "6780..19800 s", "heating"]: estimated duration
 info SCH010 serveWithinMissed schedule-per-dish.ozen:9:36-9:40 args=["soup", "60 s", "30 s"]: serve within missed
 info SCH009 criticalPath schedule-per-dish.ozen:13:8-13:13 args=["1080 s"]: critical path
+warning EST013 shortHeating schedule-per-dish.ozen:17:14-17:45 args=["simmer", "Onion", "900 s", "6780..19800 s"]: short heating
 warning SCH010 serveWithinMissed schedule-per-dish.ozen:19:36-19:40 args=["soup", "60 s", "30 s"]: serve within missed
 estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
-result ok errors=0 warnings=1 infos=4
+result ok errors=0 warnings=2 infos=4
 exit 0
 schedule soupA level=0
   0..120 (60) %2 peel

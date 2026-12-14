@@ -1,6 +1,8 @@
 info SCH009 criticalPath line-unsourced.ozen:2:8-2:19 args=["1080 s"]: critical path
+warning EST013 shortHeating line-unsourced.ozen:9:15-9:47 args=["fry", "Onion", "180 s", "233..587 s"]: short heating
 warning EST001 unevenAddition line-unsourced.ozen:10:16-10:48 args=["Onion", "Carrot"]: uneven addition
+warning EST013 shortHeating line-unsourced.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed line-unsourced.ozen:10:16-10:48 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result error errors=1 warnings=1 infos=1
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=1 warnings=3 infos=1
 exit 1

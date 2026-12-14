@@ -9,5 +9,7 @@ ir kg
 info SCH009 criticalPath unit-recipe-name.ozen:2:8-2:11 args=["900 s"]: critical path
 error SAF007 soilServed unit-recipe-name.ozen:4:16-4:62 args=["Carrot"]: soil served
 info SCH009 criticalPath unit-recipe-name.ozen:6:8-6:10 args=["120 s"]: critical path
-result error errors=1 warnings=0 infos=2
+warning EST013 shortHeating unit-recipe-name.ozen:8:15-8:34 args=["fry", "Onion", "120 s", "48180..171147 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=1 warnings=1 infos=2
 exit 1

@@ -1,5 +1,6 @@
 error EST001 unevenAddition order-deny-options.ozen:13:16-13:48 args=["Cabbage", "Carrot"]: uneven addition
+warning EST013 shortHeating order-deny-options.ozen:13:16-13:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-deny-options.ozen:13:16-13:48 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result error errors=2 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result error errors=2 warnings=1 infos=0
 exit 1
