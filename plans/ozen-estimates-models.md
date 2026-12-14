@@ -651,7 +651,12 @@ here, by name:
 - P1-5: whether `scripts/compare-outputs.py`'s table of paths is checked against another list (the header's emits,
   `scripts/test-compare-outputs.sh`); the new paths are added wherever it is.
 - P2-1: the goldens and samples whose `ASM010`, `SCH009` or schedule changes when the size of a cut is the IR's
-  (counted by `G-EM-SAME`, listed in §9).
+  (counted by `G-EM-SAME`, listed in §9). Confirmed at P2-1: six goldens, all under `tests/golden/estimates/` (`cut-nominal`,
+  `cut-recut`, `cut-type-same`, and the three `cut-size-*` whose project's `nominalCutSize` moved `ASM010`); no
+  sample and no renderer input cuts a food with the model without a size and heats it with `until:`. The check of a
+  cut size (`ozni_estimate_cut_size`, a line of `scripts/deciders.txt` with two calls) keeps one user, the check of
+  the data, so it becomes a static function of `core/src/estimate_check.c` and its line leaves the list
+  (`G-CORE-LAYERS`).
 - P2-4: whether `scripts/check-lang-items.py` takes a second `--table` (for `core/src/estimate_items.def`); if not, the
   row of `ci/goals.tsv` for it is a second row of `G-CORE-LANG-ITEMS`; and which of a project's module and a dependency
   wins when both write `waitLimit` (expected: the project's, as for `nominalCutSize`, `EST007`).
@@ -843,7 +848,7 @@ here, by name:
 
 | Golden or context | Change | Phase | S items |
 | --- | --- | --- | --- |
-| the inputs that cut without a size a food with the model and heat it with `until:` (counted at P2-1) | `ASM010`'s range, `SCH009`'s critical path, the schedules and the times of `debug steps` | 2 | S7 |
+| the inputs that cut without a size a food with the model and heat it with `until:` (counted at P2-1: `estimates/cut-nominal`, `cut-recut`, `cut-type-same`) | `ASM010`'s range, `SCH009`'s critical path, the schedules and the times of `debug steps` | 2 | S7 |
 | `tests/golden/estimates/cut-size-*` (5 goldens) | their `ASM010` and schedules where a bad `nominalCutSize` value was replaced by the default (counted at P2-1); their `EST010` and `EST012` stay | 2 | S9 |
 | every context of the definitions' paths (`check.emit-definitions`, `check.emit-all`, the masks, `debug.definitions`, `render`), `<global> \| debug.embedded-estimates` | the package loses `hardness`, gains `thickness`, `done` in place of `direct`, the two properties and `estimates/sources.ozen`; the registry gains `EST013` and `EST014` | 2–4 | S9, S11, S15, S41, S56, S67 |
 | the inputs whose `until:` steps heat cabbage or bean sprouts | `SCH012` becomes `ASM010`; schedules | 2 | S10 |
@@ -971,7 +976,7 @@ the package's data, independently of the goldens.
 | --- | --- | --- |
 | `scripts/test-check-layers.sh` cases `plan-p5-refused` (new), `exception-plan-p3`, `exception-used`, `exception-stale` (now naming `P6`) | S1 | P1-1 |
 | `G-EM-SAME` with no line; `G-EST-ORACLE`; `git grep -n 'ozni_estimate_leaf_time(' -- core/src` shows its definition and its call in `ozni_estimate_until` | S2, S6 | P1-2 |
-| S3's command (`git grep -n -- '--ir-base\|--until-base' -- scripts` lists nothing; `git grep -n 'nominal_sizes\|compare_until' -- scripts` lists nothing; `git grep -ln 'nominalCutSize\|heatUp' -- 'scripts/*.py'` lists `scripts/check-estimates-layer.py` (the variants that rewrite the text), `scripts/es-oracle.py` (the one reader of the values) and `scripts/rules_core.py` (the pattern of `G-CORE-ESTIMATES-SEPARATE`), and no other); `scripts/test-check-estimates-layer.sh` without the cases `base-*` and `until-*` | S3 | P1-3 |
+| S3's command (`git grep -n -- '--ir-base\|--until-base' -- scripts` lists nothing; `git grep -n 'nominal_sizes\|compare_until' -- scripts` lists nothing; `git grep -ln 'nominalCutSize\|heatUp' -- 'scripts/*.py'` lists `scripts/check-estimates-layer.py` (the variants that rewrite the text, until P2-1 removes `no-nominal` and `typo-key`), `scripts/es-oracle.py` (the one reader of the values) and `scripts/rules_core.py` (the pattern of `G-CORE-ESTIMATES-SEPARATE`), and no other); `scripts/test-check-estimates-layer.sh` without the cases `base-*` and `until-*` | S3 | P1-3 |
 | `scripts/test-run-golden.sh` cases `estimates-version` (a placeholder passes), `estimates-version-wrong`, `estimates-version-not-std`, `estimates-version-package` (the version of `estimates/package.ozen` without `--estimates-version`), `estimates-version-literal` (a wrong literal fails); `scripts/test-rules-repo.sh` cases `estimates-literal-in-golden`, `estimates-literal-in-json`, `estimates-literal-in-bundle-header`, `estimates-placeholder-in-json` (an input's bundle header is not read) | S4 | P1-4 |
 | `scripts/test-compare-outputs.sh` case `estimates-off-paths` (a program whose `check --record --estimates off` differs is reported on the path `check.record.estimates-off`) | S5 | P1-5 |
 | goldens `estimates/cut-unsized` (S7, S8 in one input), `estimates/cut-size-*` (their estimates without `nominalCutSize`), `estimates/nominal-name` (a project's `property mine = nominalCutSize` and `@allow(cutSizeKey)`, with and without `--estimates off`); `G-EST-ORACLE` | S7–S9 | P2-1 |
@@ -1268,6 +1273,13 @@ change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `5f87b920` (the start); ci.yml run 49288407226 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EM-SAME` `compare: 2288 contexts, 71619 runs, 0 differ, 0 allowed, 0 stale`; `G-EM-LANG` `lang: 0`; `G-EM-TIME` `time: ok`; push `ee309ba9`; ci.yml run 49304531020 and agents.yml run 49304530718 succeeded.
+- Changed output: tests/golden/estimates/cut-unsized.ozen | * | new golden: a cut without a size is estimated at the IR's 3 mm, as `cut(roughChop, 3 mm)`, and a written size as written (D6, S7, S8)
+- Changed output: tests/golden/estimates/cut-nominal.ozen | * | `cut(roughChop)` is estimated at the IR's 3 mm, not at the 30 mm of `nominalCutSize`: `ASM010`, `SCH009` and the times (D6, S7)
+- Changed output: tests/golden/estimates/cut-recut.ozen | * | the re-cut `cut(biteSize)` is estimated at the IR's 3 mm, not at the 25 mm of `nominalCutSize` (D6, S7)
+- Changed output: tests/golden/estimates/cut-type-same.ozen | * | `cut(rollCut)` is estimated at the IR's 3 mm, not at the 25 mm of `nominalCutSize`: `ASM010`, `SCH009` and the IR's time (D6, S7)
+- Changed output: tests/golden/estimates/cut-size-bounds.ozen | * | the project's `slice: 3 mm..5 mm` is not read: `slice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
+- Changed output: tests/golden/estimates/cut-size-keys.ozen | * | the project's `dice: 5 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST007` and `EST012` stay (D6, S9)
+- Changed output: tests/golden/estimates/cut-size-values.ozen | * | the project's `dice: 1 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
 
 ---
 
