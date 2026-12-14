@@ -1,0 +1,21 @@
+info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=1
+exit 0
+info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0
+error REC003 servingsMissing wait-long.ozen:4:8-4:15 args=["karaage"]: servings missing
+error REC005 sourceMissing wait-long.ozen:4:8-4:15 args=["karaage"]: source missing
+info SCH009 criticalPath wait-long.ozen:4:8-4:15 args=["18480 s"]: critical path
+error REC004 positionMissing wait-long.ozen:5:17-5:31 args=["chicken"]: position missing
+error REC004 positionMissing wait-long.ozen:5:33-5:44 args=["oil"]: position missing
+error REC004 positionMissing wait-long.ozen:6:3-6:60 args=["cut"]: position missing
+error REC002 defaultArgument wait-long.ozen:6:15-6:60 args=["deepFry", "temp", "170 degC"]: default argument
+error REC002 defaultArgument wait-long.ozen:6:23-6:47 args=["cut", "size", "3 mm"]: default argument
+error REC004 positionMissing wait-long.ozen:7:3-7:32 args=["rest"]: position missing
+warning EST014 hazardWait wait-long.ozen:7:16-7:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result error errors=8 warnings=1 infos=1
+exit 1

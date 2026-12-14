@@ -1,0 +1,9 @@
+info EST007 estimatesOverride wait-menu.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info SCH009 criticalPath wait-menu.ozen:3:8-3:15 args=["480 s"]: critical path
+info SCH009 criticalPath wait-menu.ozen:7:6-7:12 args=["11340 s"]: critical path
+warning EST014 hazardWait wait-menu.ozen:9:16-9:32 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+info SCH009 criticalPath wait-menu.ozen:14:6-14:11 args=["540 s"]: critical path
+info SCH008 longWait wait-menu.ozen:21:36-21:42 args=["second", "10860 s"]: long wait
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=1 infos=5
+exit 0

@@ -1,0 +1,7 @@
+// args: check
+property waitLimit = 2 h
+recipe carrots {
+  ingredients { carrot: 1 pcs }
+  let boiled = carrot |> wash |> cut(roughChop, 10 mm) |> simmer(20 min)
+  let cooled = rest(boiled, 5 h)
+}

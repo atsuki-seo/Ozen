@@ -1,0 +1,20 @@
+// args: check
+// args: check --deny shortHeating --deny hazardWait
+recipe shownHeating {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s)
+}
+recipe shownWait {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let cooled = rest(fried, 5 h)
+}
+recipe hiddenHeating {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s) @allow(shortHeating)
+}
+recipe hiddenWait {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let cooled = rest(fried, 5 h) @allow(hazardWait)
+}

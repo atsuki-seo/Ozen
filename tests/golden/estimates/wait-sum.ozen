@@ -1,0 +1,21 @@
+// args: check
+property waitLimit = 2 h
+recipe twoRests {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = rest(fried, 1 h)
+  let second = rest(first, 1.5 h)
+}
+recipe threeRests {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = rest(fried, 1 h)
+  let second = rest(first, 1 h)
+  let third = rest(second, 30 min)
+}
+recipe ranged {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = rest(fried, 1..2 h)
+  let second = rest(first, 1.5..3 h)
+}

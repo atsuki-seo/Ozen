@@ -1,0 +1,6 @@
+property waitLimit = { low: 2 h }
+recipe recordRest {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let cooled = rest(fried, 1.5 h)
+}

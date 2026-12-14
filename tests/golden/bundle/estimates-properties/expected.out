@@ -1,0 +1,26 @@
+info EST007 estimatesOverride recipes/karaage.ozen:1:1-1:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info SCH009 criticalPath recipes/karaage.ozen:3:8-3:15 args=["5880 s"]: critical path
+warning EST014 hazardWait recipes/karaage.ozen:9:16-9:34 args=["Chicken", "5400 s", "3600 s"]: hazard wait
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=1 infos=2
+exit 0
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "{{ESTIMATES_VERSION}}"
+  entry: karaage
+  from: book "1.0.0"
+}
+
+module book.recipes.karaage {
+property waitLimit = 1 h
+
+recipe karaage {
+  ingredients {
+    chicken: 300 g
+    oil: 500 ml
+  }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let cooled = rest(fried, 1.5 h)
+}
+}
+exit 0

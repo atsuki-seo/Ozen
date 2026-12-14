@@ -1,0 +1,23 @@
+// args: check
+property waitLimit = 2 h
+recipe karaage {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+}
+menu rested {
+  let fried = make karaage
+  let cooled = rest(fried, 3 h)
+  serve main {
+    plate perPerson on FlatPlate { cooled }
+  }
+}
+menu early {
+  let first = make karaage
+  let second = make karaage
+  serve main {
+    plate perPerson on FlatPlate { first }
+  }
+  serve late after main + 3 h {
+    plate perPerson on FlatPlate { second }
+  }
+}

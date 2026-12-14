@@ -1,0 +1,6 @@
+info EST007 estimatesOverride wait-user-action.ozen:2:1-2:25 args=["waitLimit", "estimates.prelude"]: estimates override
+info SCH009 criticalPath wait-user-action.ozen:7:8-7:11 args=["9480 s"]: critical path
+warning EST014 hazardWait wait-user-action.ozen:11:16-11:34 args=["Chicken", "9000 s", "7200 s"]: hazard wait
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=1 infos=2
+exit 0

@@ -1,0 +1,12 @@
+// args: check
+property waitLimit = 2 h
+action sit(food: Food, wait: Time in 0 s<..) -> food @unattended {
+  waits: true
+  takes wait
+}
+recipe sat {
+  ingredients { chicken: 300 g, oil: 500 ml }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min)
+  let first = sit(fried, 1 h)
+  let second = rest(first, 1.5 h)
+}
