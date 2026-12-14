@@ -1,6 +1,7 @@
 // args: check
 // args: check --allow hearty
 // args: check --deny filling
+// args: check --warn hearty
 dish CabbageSoup {
   check OZN901 hearty: mass >= 400 g
   check OZN902 filling: mass >= 380 g else warn
