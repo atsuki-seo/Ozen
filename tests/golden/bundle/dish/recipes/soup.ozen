@@ -1,0 +1,9 @@
+import dishes.soup.{OnionSoup}
+
+recipe onionSoup(servings: Count = 2) -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}

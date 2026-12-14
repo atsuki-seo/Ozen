@@ -1,0 +1,10 @@
+// args: check
+dish Soup {
+  liquid
+  salt: 3 g
+  liquid: true
+}
+recipe soup -> Soup {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}

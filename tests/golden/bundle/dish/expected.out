@@ -1,0 +1,41 @@
+info SCH009 criticalPath menus/dinner.ozen:3:6-3:12 args=["960 s"]: critical path
+info SCH009 criticalPath recipes/soup.ozen:3:8-3:17 args=["900 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "0.1.0"
+  entry: dinner
+  from: book "1.0.0"
+}
+
+module book.dishes.soup {
+dish OnionSoup {
+  liquid: true
+  meta { note: "kept by the bundle" }
+}
+}
+
+module book.menus.dinner {
+import recipes.soup.{onionSoup}
+
+menu dinner(people: 2) {
+  let soup = make onionSoup
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+}
+
+module book.recipes.soup {
+import dishes.soup.{OnionSoup}
+
+recipe onionSoup(servings: Count = 2) -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}
+}
+exit 0

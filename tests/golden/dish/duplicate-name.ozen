@@ -1,0 +1,10 @@
+// args: check
+ingredient Leek : Vegetable
+dish Leek {}
+dish Soup {}
+type Soup {}
+dish Soup {}
+recipe soup -> Soup {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}

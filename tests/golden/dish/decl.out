@@ -1,0 +1,70 @@
+info SCH009 criticalPath decl.ozen:11:8-11:17 args=["900 s"]: critical path
+info SCH009 criticalPath decl.ozen:19:6-19:12 args=["960 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+File decl.ozen
+  Dish OnionSoup 3:1-10:2
+    Field food 4:3-4:62
+      TypeRef Mixture 4:9-4:62
+        TypeArgs 4:16-4:62
+          Alt 4:17-4:61
+            ContainsArg 4:17-4:61
+              TypeRef Onion 4:26-4:61
+                TypeArgs 4:31-4:61
+                  Alt 4:32-4:60
+                    StateArg form : 4:32-4:44
+                      Name pieces 4:38-4:44
+                    StateArg doneness : 4:46-4:60
+                      Name done 4:56-4:60
+    Field liquid 5:3-5:15
+      Bool true 5:11-5:15
+    Section concentration 6:3-6:37
+      Field Salt 6:19-6:35
+        Quantity 0.6..1.2 % 6:25-6:35
+    Field serve 7:3-7:17
+      Name chilled 7:10-7:17
+    Section meta 8:3-8:32
+      Field note 8:10-8:30
+        String "a clear soup" 8:16-8:30
+    Check OZN901 small else warn 9:3-9:46
+      Binary <= 9:23-9:36
+        Name mass 9:23-9:27
+        Quantity 400 g 9:31-9:36
+  Recipe onionSoup 11:1-18:2
+    Param servings 11:18-11:29
+      Default 11:28-11:29
+        Number 2 11:28-11:29
+    Output 11:31-11:43
+      TypeRef OnionSoup 11:34-11:43
+    Block 11:44-18:2
+      Ingredients 12:3-15:4
+        Item onion 13:5-13:17
+          Quantity 1 pcs 13:12-13:17
+        Item dashi 14:5-14:18
+          Quantity 400 ml 14:12-14:18
+      Let sliced 16:3-16:50
+        Call 16:16-16:50
+          Name cut 16:33-16:36
+          Call 16:16-16:29
+            Name peel 16:25-16:29
+            Name onion 16:16-16:21
+          NamedArg style 16:37-16:49
+            Name slice 16:44-16:49
+      Let soup 17:3-17:45
+        Call 17:14-17:45
+          Name simmer 17:14-17:20
+          List 17:21-17:36
+            Name sliced 17:22-17:28
+            Name dashi 17:30-17:35
+          Quantity 10 min 17:38-17:44
+  Menu dinner 19:1-24:2
+    Block 19:13-24:2
+      Let soup 20:3-20:28
+        Make 20:14-20:28
+          Name onionSoup 20:19-20:28
+      Serve soup 21:3-23:4
+        Plate perPerson 22:5-22:41
+          On 22:21-22:32
+            TypeRef SoupBowl 22:24-22:32
+          Name soup 22:35-22:39
+exit 0

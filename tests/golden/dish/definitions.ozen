@@ -1,0 +1,15 @@
+// args: check --format json --emit definitions
+dish OnionSoup {
+  food: Mixture<contains Onion<form: pieces>>
+  liquid: true
+  meta { note: "a clear soup" }
+  check OZN901 small: mass <= 400 g else warn
+}
+local dish Hidden {}
+recipe onionSoup -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+}

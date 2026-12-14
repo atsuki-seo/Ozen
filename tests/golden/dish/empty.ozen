@@ -1,0 +1,13 @@
+// args: check
+dish Anything {}
+recipe peeled -> Anything {
+  ingredients { onion: 1 pcs }
+  let bare = onion |> peel
+}
+recipe soup -> Anything {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let made = simmer([onion |> peel, dashi], 10 min)
+}

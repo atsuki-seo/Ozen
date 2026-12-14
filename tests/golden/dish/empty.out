@@ -1,0 +1,4 @@
+info SCH009 criticalPath empty.ozen:3:8-3:14 args=["120 s"]: critical path
+info SCH009 criticalPath empty.ozen:7:8-7:12 args=["720 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

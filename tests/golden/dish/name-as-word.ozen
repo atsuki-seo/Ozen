@@ -1,0 +1,12 @@
+// args: check
+dish Plain {}
+recipe dish(servings: Count = 2) -> Plain {
+  ingredients { onion: 1 pcs }
+  let dish = onion |> peel
+}
+menu dinner {
+  let dish = make dish
+  serve dish {
+    plate perPerson on FlatPlate { dish }
+  }
+}

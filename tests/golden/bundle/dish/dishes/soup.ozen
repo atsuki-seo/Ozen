@@ -1,0 +1,6 @@
+dish OnionSoup {
+  liquid: true
+  meta { note: "kept by the bundle" }
+}
+
+dish Unused {}

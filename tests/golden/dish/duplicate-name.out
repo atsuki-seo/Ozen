@@ -1,0 +1,6 @@
+error NAM004 duplicateDefinition duplicate-name.ozen:3:1-3:13 args=["Leek"]: duplicate definition
+error NAM004 duplicateDefinition duplicate-name.ozen:5:1-5:13 args=["Soup"]: duplicate definition
+error NAM004 duplicateDefinition duplicate-name.ozen:6:1-6:13 args=["Soup"]: duplicate definition
+info SCH009 criticalPath duplicate-name.ozen:7:8-7:12 args=["120 s"]: critical path
+result error errors=3 warnings=0 infos=1
+exit 1

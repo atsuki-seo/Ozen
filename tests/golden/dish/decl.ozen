@@ -1,0 +1,24 @@
+// args: check
+// args: debug ast
+dish OnionSoup {
+  food: Mixture<contains Onion<form: pieces, doneness: done>>
+  liquid: true
+  concentration { Salt: 0.6..1.2 % }
+  serve: chilled
+  meta { note: "a clear soup" }
+  check OZN901 small: mass <= 400 g else warn
+}
+recipe onionSoup(servings: 2) -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let sliced = onion |> peel |> cut(style: slice)
+  let soup = simmer([sliced, dashi], 10 min)
+}
+menu dinner {
+  let soup = make onionSoup
+  serve soup {
+    plate perPerson on SoupBowl { soup }
+  }
+}

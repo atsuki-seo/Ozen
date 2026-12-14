@@ -1,0 +1,8 @@
+import recipes.soup.{onionSoup}
+
+menu dinner(people: 2) {
+  let soup = make onionSoup
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}

@@ -1,0 +1,16 @@
+// args: check
+module kitchenware {
+  dish Soup {}
+  local dish Secret {}
+}
+module cooking {
+  import kitchenware.{Soup}
+  recipe soup -> Soup {
+    ingredients { onion: 1 pcs }
+    let peeled = onion |> peel
+  }
+  recipe hidden -> kitchenware.Secret {
+    ingredients { onion: 1 pcs }
+    let peeled = onion |> peel
+  }
+}

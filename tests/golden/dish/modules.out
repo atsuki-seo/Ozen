@@ -1,0 +1,5 @@
+info SCH009 criticalPath modules.ozen:8:10-8:14 args=["120 s"]: critical path
+info SCH009 criticalPath modules.ozen:12:10-12:16 args=["120 s"]: critical path
+error NAM001 undefined modules.ozen:12:20-12:38 args=["kitchenware.Secret"]: undefined
+result error errors=1 warnings=0 infos=2
+exit 1

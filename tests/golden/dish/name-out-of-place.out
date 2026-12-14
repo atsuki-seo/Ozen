@@ -1,0 +1,8 @@
+error TYP029 declarationKind name-out-of-place.ozen:3:19-3:23 args=["Soup", "dimension, enum, ingredient, alias, trait, kind", "dish"]: declaration kind
+error TYP029 declarationKind name-out-of-place.ozen:7:26-7:30 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+error TYP029 declarationKind name-out-of-place.ozen:12:15-12:19 args=["Soup", "trait, kind, hands", "dish"]: declaration kind
+info SCH009 criticalPath name-out-of-place.ozen:15:8-15:14 args=["120 s"]: critical path
+error LIN006 unended name-out-of-place.ozen:17:7-17:11 args=["bowl", "Soup"]: unended
+error TYP029 declarationKind name-out-of-place.ozen:17:18-17:22 args=["Soup", "ingredient, alias", "dish"]: declaration kind
+result error errors=5 warnings=0 infos=1
+exit 1
