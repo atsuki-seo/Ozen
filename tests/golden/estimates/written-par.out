@@ -1,0 +1,10 @@
+info SCH009 criticalPath written-par.ozen:43:8-43:17 args=["660 s"]: critical path
+warning EST013 shortHeating written-par.ozen:46:14-46:61 args=["parboil", "Taro", "60 s", "180..300 s"]: short heating
+info SCH009 criticalPath written-par.ozen:48:8-48:23 args=["780 s"]: critical path
+info SCH009 criticalPath written-par.ozen:53:8-53:21 args=["480 s"]: critical path
+warning EST013 shortHeating written-par.ozen:55:14-55:79 args=["simmer", "Taro", "300 s", "360..480 s"]: short heating
+info SCH009 criticalPath written-par.ozen:57:8-57:13 args=["660 s"]: critical path
+info SCH009 criticalPath written-par.ozen:62:8-62:17 args=["181 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=2 infos=5
+exit 0

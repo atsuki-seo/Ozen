@@ -1,0 +1,65 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      parboil {
+        par: 3..5 min
+      }
+      simmer {
+        par: 6..8 min
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      parboil {
+        done: 3..5 min
+      }
+    }
+  }
+}
+ingredient Gourd : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+recipe parboiled {
+  ingredients { taro: 300 g, water: 1 L }
+  let hot = water |> boilWater
+  let soft = taro |> cut(dice, 10 mm) |> parboil(hot, 1 min)
+}
+recipe parboiledEnough {
+  ingredients { taro: 300 g, water: 1 L }
+  let hot = water |> boilWater
+  let soft = taro |> cut(dice, 10 mm) |> parboil(hot, 3 min)
+}
+recipe simmeredToPar {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(5 min, until: doneness >= par)
+}
+recipe noPar {
+  ingredients { yam: 300 g, water: 1 L }
+  let hot = water |> boilWater
+  let soft = yam |> cut(dice, 10 mm) |> parboil(hot, 1 min)
+}
+recipe modelOnly {
+  ingredients { gourd: 300 g }
+  let soft = gourd |> cut(dice, 10 mm) |> simmer(1 s, until: doneness >= par)
+}

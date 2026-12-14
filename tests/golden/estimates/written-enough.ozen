@@ -1,0 +1,9 @@
+// args: check
+recipe long {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(100 min)
+}
+recipe atLowerEnd {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(8 min)
+}

@@ -1,0 +1,9 @@
+// args: check
+recipe timedUntil {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 min, until: doneness >= done)
+}
+recipe timedCue {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> fry(1 min, until: fragrant)
+}

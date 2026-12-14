@@ -1,0 +1,12 @@
+// args: check
+recipe prep {
+  ingredients { onion: 1 pcs }
+  let pieces = onion |> peel |> cut(roughChop, 10 mm)
+}
+menu dinner {
+  let raw = make prep
+  let soup = raw |> simmer(1 s)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}

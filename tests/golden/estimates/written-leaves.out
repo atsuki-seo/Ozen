@@ -1,0 +1,9 @@
+info SCH009 criticalPath written-leaves.ozen:30:8-30:16 args=["5280 s"]: critical path
+info SCH009 criticalPath written-leaves.ozen:35:8-35:14 args=["181 s"]: critical path
+info SCH009 criticalPath written-leaves.ozen:39:8-39:16 args=["480 s"]: critical path
+warning EST013 shortHeating written-leaves.ozen:41:14-41:62 args=["simmer", "Yam", "300 s", "1200..1800 s"]: short heating
+info SCH009 criticalPath written-leaves.ozen:43:8-43:19 args=["480 s"]: critical path
+warning EST013 shortHeating written-leaves.ozen:45:14-45:62 args=["simmer", "Yam", "300 s", "1200..1800 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=2 infos=4
+exit 0
