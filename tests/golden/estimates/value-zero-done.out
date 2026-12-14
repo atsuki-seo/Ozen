@@ -1,7 +1,7 @@
 warning EST008 estimatesValueRange value-zero-done.ozen:8:15-8:20 args=["done", "0 min"]: estimates value range
 warning EST008 estimatesValueRange value-zero-done.ozen:19:17-19:20 args=["heatUp", "0 s"]: estimates value range
 warning EST008 estimatesValueRange value-zero-done.ozen:21:17-21:25 args=["soften", "0..2 min"]: estimates value range
-warning EST008 estimatesValueRange value-zero-done.ozen:24:17-24:22 args=["direct", "0 min"]: estimates value range
+warning EST003 unknownEstimatesField value-zero-done.ozen:24:9-24:15 args=["ingredient.heating", "direct"]: unknown estimates field
 warning EST008 estimatesValueRange value-zero-done.ozen:35:15-35:23 args=["done", "0..1 min"]: estimates value range
 warning SCH012 durationUnknown value-zero-done.ozen:42:14-42:73 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown value-zero-done.ozen:46:14-46:72 args=["simmer"]: duration unknown

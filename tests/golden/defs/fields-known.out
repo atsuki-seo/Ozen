@@ -1,2 +1,4 @@
-result ok errors=0 warnings=0 infos=0
+warning EST003 unknownEstimatesField fields-known.ozen:46:9-46:15 args=["ingredient.heating", "direct"]: unknown estimates field
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=1 infos=0
 exit 0
