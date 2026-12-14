@@ -1,5 +1,6 @@
 error TYP036 checkCode check-no-code.ozen:4:3-4:38 args=["MyOptions", "none"]: check code
+error TYP037 checkForm check-no-code.ozen:5:3-5:47 args=["smallCrew", "MyOptions"]: check form
 info SCH009 criticalPath check-no-code.ozen:7:8-7:13 args=["180 s"]: critical path
 error SAF001 undercooked check-no-code.ozen:9:16-9:26 args=["Rice", "raw"]: undercooked
-result error errors=2 warnings=0 infos=1
+result error errors=3 warnings=0 infos=1
 exit 1
