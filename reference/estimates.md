@@ -22,7 +22,9 @@ reports.
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
 | `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime` or `waitLimit`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
-| `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
+| `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize`, which no estimate reads, that is not a length above 0 |
+| `EST011` | `reversedData` | warning | a range of an `estimates` section, or a value of `riseTime` or `waitLimit`, written from high to low |
+| `EST012` | `cutSizeKey` | warning | a key of `nominalCutSize`, which no estimate reads, that is not a cut style written once |
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 | `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
 
@@ -60,9 +62,11 @@ estimates version=0.1.0 sources=provisional
 ```
 
 `version` is the version of the package `estimates`. `sources` names the `source` of each value
-of the package that a reported diagnostic used, sorted; a value without `@source` adds
-`unsourced`. Values of `std`, such as densities, are not listed, so a line for `EST002` alone
-ends with `sources=`.
+that a reported diagnostic used, sorted: `provisional` for a value of the package that no
+primary source gives yet, the name of a source declared in `estimates/sources.ozen` for one that
+a source gives (`waitLimit` cites `cdcPreventingFoodPoisoning`), and `unsourced` for a value of
+the project without `@source`; every value of the package has one. Values of `std`, such as
+densities, are not listed, so a line for `EST002` alone ends with `sources=`.
 
 The JSON result (`schemaVersion` 3) always has the field `estimates`, with `on`, `version` and
 `sources` (an empty array when nothing was used); SARIF has the same object in
@@ -79,8 +83,11 @@ the same rule when the volumes only overlap (below).
 
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
 which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
-`estimates` is reserved for it. Its other names, such as `riseTime`, are not reserved: a
-definition of the project with the same name replaces the package's, as for any package. An ingredient's data is its `estimates` section:
+`estimates` is reserved for it. Its other names, such as `riseTime`, are not reserved by the
+language, but a project does best to treat them as reserved: a definition of the project with
+the same name replaces the package's (`EST007`, an info), and so changes the estimates, and a
+later version of the package may add a name that one of the project's meets. An ingredient's
+data is its `estimates` section:
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -119,11 +126,12 @@ result ok errors=0 warnings=0 infos=0
 - `property waitLimit` of the package is the longest time a food with a `Hazard` ingredient may
   wait in waiting steps in a row, such as `2 h` (a `Time`). A project's `property waitLimit`
   replaces the package's (`EST007`, an info).
-- `property nominalCutSize` of the package lists a size for some cut styles, such as
-  `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
-  it stays in the package, with its checks, because its name is visible to the language.
-- `enum Hardness` of the package stays for the same reason, and no estimate reads it; a field
-  `hardness` is not one of the fields above.
+- `property nominalCutSize` of the package, which no estimate reads, lists a size for some cut
+  styles, such as `roughChop: 30 mm`. A cut is estimated at its own size (below), so a project's
+  property of that name changes no estimate either (`EST007`). It stays, with its checks, because
+  its name is visible to the language.
+- `enum Hardness` of the package stays for the same reason; no estimate reads `Hardness`, and a
+  field `hardness` is not one of the fields above: the order of adding compares heating times.
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
@@ -131,11 +139,14 @@ of the section and the annotations written inside it. A field that is not listed
 `EST004 estimatesFieldType`, and a section of `heating` whose name is
 no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose lower end is not above 0 is
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
-`soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
-has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
-ingredient without data. A value of `nominalCutSize`, the package's or the project's, that is
-not a length with its lower end above 0 is `EST010 cutSizeValue`, and so is a `nominalCutSize`
-that is not a record. A key of `riseTime` that is no value of `Heat`, or that is written twice
+`soften` is `EST009 incompleteModel`, which names the first missing, and a range written from
+high to low is `EST011 reversedData`. An ingredient whose section has one of them has no data
+in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
+`EST010 cutSizeValue` and `EST012 cutSizeKey` check the sizes of cut styles, the package's or
+the project's, though no estimate reads `nominalCutSize`: a value that is not a length with its
+lower end above 0, or a property that is not a record, is `EST010`; a key that is no value of
+`CutStyle`, or that is written twice (at its first), and a declaration of that name that is not
+a property, are `EST012`. A key of `riseTime` that is no value of `Heat`, or that is written twice
 (at its second), is `EST003`; a value of another kind or dimension, or a `riseTime` that is not
 a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
 from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
