@@ -657,6 +657,13 @@ here, by name:
   cut size (`ozni_estimate_cut_size`, a line of `scripts/deciders.txt` with two calls) keeps one user, the check of
   the data, so it becomes a static function of `core/src/estimate_check.c` and its line leaves the list
   (`G-CORE-LAYERS`).
+- P2-2 (found there): the keys of `spec/sources/search-log.yaml` under `ingredients.*.props.heating`, the location
+  of the heating data before C2, are read by the frozen vocabulary's check (`G-VOCAB-CHECK-FAST`, whose `spec/vocab`
+  still writes `direct`), so they keep `direct`; the keys under `ingredients.*.estimates.heating` name `done` (D7).
+  The changed outputs are the definitions' paths of every context, `debug.embedded-estimates`, five goldens that
+  print the definitions as written, and seven goldens (`sched/heat-direct-attribute`,
+  `estimates/schedule-lowered-wash`, the three inputs that write `direct:`, and the two new ones); no sample's or
+  renderer input's other paths.
 - P2-4: whether `scripts/check-lang-items.py` takes a second `--table` (for `core/src/estimate_items.def`); if not, the
   row of `ci/goals.tsv` for it is a second row of `G-CORE-LANG-ITEMS`; and which of a project's module and a dependency
   wins when both write `waitLimit` (expected: the project's, as for `nominalCutSize`, `EST007`).
@@ -851,7 +858,7 @@ here, by name:
 | the inputs that cut without a size a food with the model and heat it with `until:` (counted at P2-1: `estimates/cut-nominal`, `cut-recut`, `cut-type-same`) | `ASM010`'s range, `SCH009`'s critical path, the schedules and the times of `debug steps` | 2 | S7 |
 | `tests/golden/estimates/cut-size-*` (5 goldens) | their `ASM010` and schedules where a bad `nominalCutSize` value was replaced by the default (counted at P2-1); their `EST010` and `EST012` stay | 2 | S9 |
 | every context of the definitions' paths (`check.emit-definitions`, `check.emit-all`, the masks, `debug.definitions`, `render`), `<global> \| debug.embedded-estimates` | the package loses `hardness`, gains `thickness`, `done` in place of `direct`, the two properties and `estimates/sources.ozen`; the registry gains `EST013` and `EST014` | 2–4 | S9, S11, S15, S41, S56, S67 |
-| the inputs whose `until:` steps heat cabbage or bean sprouts | `SCH012` becomes `ASM010`; schedules | 2 | S10 |
+| the inputs whose `until:` steps heat cabbage or bean sprouts (at P2-2: `sched/heat-direct-attribute`, `estimates/schedule-lowered-wash`) | `SCH012` becomes `ASM010`; schedules | 2 | S10 |
 | the inputs whose `until:` steps heat a whole onion, carrot or potato | `ASM010`'s range; schedules | 2 | S12, S15 |
 | the inputs whose `until:` steps with `heat` and no heated leaf hold a liquid below `boiling` | `ASM010`'s range; schedules | 2 | S16 |
 | the inputs with a written time below a leaf's time (`samples/T4`, `samples/dishLunch` and goldens counted at P3-1) | `EST013`; the line `estimates`; the two samples' `expect.yaml` | 3 | S25, S35 |
@@ -1280,6 +1287,26 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/cut-size-bounds.ozen | * | the project's `slice: 3 mm..5 mm` is not read: `slice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-keys.ozen | * | the project's `dice: 5 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST007` and `EST012` stay (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-values.ozen | * | the project's `dice: 1 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
+- Changed output: <global> | debug.embedded-estimates | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | check.emit-definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | check.emit-all | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | check.mask-bindings | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | check.mask-bindings-types | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | check.mask-golden-json | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | debug.definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: * | render | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/actiondef/signature-until.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/api/local-not-listed.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/defs/value-slots.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/dish/definitions.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/estimates/definitions-section.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: tests/golden/estimates/done-any-size.ozen | * | new golden: the std's cabbage cut without a size or at 40 mm, simmered or fried until done, and bean sprouts fried, take their `done:` time whatever the size (D7, S10)
+- Changed output: tests/golden/estimates/direct-field.ozen | * | new golden: a project's `direct` is `EST003` with the estimates on and nothing with them off (D7, S11)
+- Changed output: tests/golden/sched/heat-direct-attribute.ozen | * | cabbage simmered until done is `ASM010` `180..360 s`, not `SCH012`: `SCH009`, the IR's time, the schedules and the JSON's sources (D7, S10)
+- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen | * | the cabbage's `done: 3..6 min` joins the step's `ASM010` (`180..840 s`, was `600..840 s`) and the schedule's slack (D7, S10)
+- Changed output: tests/golden/defs/fields-forms.ozen | * | its `direct: 2 cm` is `EST003`, no longer `EST004`, with the estimates on; the input keeps it (D7, D22, S11)
+- Changed output: tests/golden/defs/fields-known.ozen | * | its `direct: 4..6 min` is `EST003` with the estimates on, with the line `estimates`; the input keeps it (D7, D22, S11)
+- Changed output: tests/golden/estimates/value-zero-done.ozen | * | its `direct: 0 min` is `EST003`, no longer `EST008`, with the estimates on; the input keeps it (D7, D22, S11)
 
 ---
 
