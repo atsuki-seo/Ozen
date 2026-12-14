@@ -67,9 +67,10 @@ OZNI_LANG(FreezerSpec, type, _, "The fields of a kitchen entry of the kind Freez
 
 OZNI_LANG(done, value, doneness, "The state a hazardous food must reach.")
 OZNI_LANG(chilled, value, temp, "The temperature that a dish with serve: chilled is served at or below.")
-OZNI_LANG(frozen, value, temp, "The temperature that a dish with serve: frozen is served at.")
+OZNI_LANG(frozen, value, temp, "The temperature that a dish with serve: frozen is served at, and at which a food is not a liquid on a plate.")
 OZNI_LANG(warm, value, temp, "The temperature that a plate held with keepWarm is held at, which a dish with serve: disagrees with.")
 OZNI_LANG(pieces, value, form, "The state whose style and size give the thickness of the pieces.")
+OZNI_LANG(foam, value, form, "The state of a whipped food, which is not a liquid on a plate.")
 OZNI_LANG(soil, value, surface, "The item of surface that a food that leaves soil starts with, and that makes a served food soilServed.")
 OZNI_LANG(none, value, cleaning, "The level of a rule case that asks for no cleaning.")
 OZNI_LANG(rinse, value, cleaning, "The level of a rule case that asks for a rinse, and the word of that task in the schedule.")

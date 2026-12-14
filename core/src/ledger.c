@@ -376,6 +376,20 @@ static void liquid_diag(sema *s, ozni_diag_id id, bool lower, const ozni_node *i
   }
 }
 
+static bool runny(sema *s, const food *f) {
+  if (!ozni_sema_food_has(s, f, named(s, LANG(Liquid)))) {
+    return false;
+  }
+  for (uint32_t a = 0; a < f->naxes; a++) {
+    const axis_state *st = &f->axes[a];
+    if ((str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, foam))) ||
+        (st->kind != AX_SET && str_is(S(s, st->value), LANG_OF(temp, frozen)))) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static uint32_t queue_flow(sema *s, const food *f) {
   uint32_t n = leaves(f);
   ozni_est_volume *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
@@ -386,7 +400,7 @@ static uint32_t queue_flow(sema *s, const food *f) {
   for (uint32_t k = 0; k < n; k++) {
     ozni_qty q = {0};
     bool known = ozni_sema_to_volume(s, leaf(f, k), &q, nullptr);
-    parts[k] = (ozni_est_volume){q.v, known, ozni_sema_food_has(s, leaf(f, k), named(s, LANG(Liquid)))};
+    parts[k] = (ozni_est_volume){q.v, known, runny(s, leaf(f, k))};
   }
   ozni_est_request *r = ozni_sema_est_request(s, OZNI_EST_FLOW);
   if (r == nullptr) {
@@ -642,7 +656,7 @@ void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, o
 
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold) {
   bool single = !composite(f), declared = ozni_sema_dish_liquid(s, f);
-  bool liquid = declared || (single && ozni_sema_food_has(s, f, named(s, LANG(Liquid)))), lower = false;
+  bool liquid = declared || (single && runny(s, f)), lower = false;
   s->flow_request = !single && !declared && s->c->est.on ? queue_flow(s, f) : 0;
   liquid = liquid || s->flow_request != 0;
   ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
