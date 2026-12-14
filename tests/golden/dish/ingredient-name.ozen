@@ -1,0 +1,10 @@
+// args: check
+dish Onion {
+  food: Mixture<contains Carrot>
+}
+recipe peeled -> Onion {
+  ingredients {
+    onion: 1 pcs
+  }
+  let peeledOnion = onion |> peel
+}
