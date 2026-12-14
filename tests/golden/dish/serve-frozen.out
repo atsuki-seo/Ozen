@@ -1,0 +1,6 @@
+info SCH009 criticalPath serve-frozen.ozen:5:8-5:16 args=["60 s"]: critical path
+info SCH009 criticalPath serve-frozen.ozen:11:8-11:17 args=["360 s"]: critical path
+info SCH009 criticalPath serve-frozen.ozen:17:6-17:13 args=["420 s"]: critical path
+error TYP042 serveTemperature serve-frozen.ozen:22:36-22:46 args=["chilledOne", "frozen", "chilled"]: serve temperature
+result error errors=1 warnings=0 infos=3
+exit 1

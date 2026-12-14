@@ -1,0 +1,7 @@
+info SCH009 criticalPath serve-leaves.ozen:8:8-8:17 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:15:8-15:14 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:23:8-23:15 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-leaves.ozen:30:6-30:11 args=["2220 s"]: critical path
+error TYP042 serveTemperature serve-leaves.ozen:37:36-37:42 args=["topped", "chilled", "room"]: serve temperature
+result error errors=1 warnings=0 infos=4
+exit 1

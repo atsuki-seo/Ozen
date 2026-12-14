@@ -1,0 +1,22 @@
+// args: check
+dish ColdSalad {
+  serve: chilled
+}
+dish IceDessert {
+  serve: frozen
+}
+dish HotSoup {
+  serve: hot
+}
+dish WarmSoup {
+  serve: warm
+}
+dish CoolSoup {
+  serve: cold
+}
+recipe salad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let sliced = tomato |> wash |> cut(style: slice) |> chill(30 min)
+}

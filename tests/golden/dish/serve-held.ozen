@@ -1,0 +1,16 @@
+// args: check
+dish ColdSalad {
+  serve: chilled
+}
+recipe tomatoSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let salad = tomato |> wash |> cut(style: slice)
+}
+menu lunch {
+  let salad = make tomatoSalad
+  serve salad {
+    plate perPerson on FlatPlate { salad } @chilled
+  }
+}

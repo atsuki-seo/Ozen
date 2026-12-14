@@ -1,0 +1,24 @@
+// args: check
+dish IceDessert {
+  serve: frozen
+}
+recipe iceCream -> IceDessert {
+  ingredients {
+    ice: VanillaIce 100 g
+  }
+  let scooped = rest(ice, 1 min)
+}
+recipe coldCream -> IceDessert {
+  ingredients {
+    cream: 100 ml
+  }
+  let whipped = cream |> whip
+}
+menu dessert {
+  let frozenOne = make iceCream
+  let chilledOne = make coldCream
+  serve frozenOne {
+    plate perPerson on SmallBowl { frozenOne }
+    plate perPerson on SmallBowl { chilledOne }
+  }
+}

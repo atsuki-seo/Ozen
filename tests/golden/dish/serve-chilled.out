@@ -1,0 +1,100 @@
+info SCH009 criticalPath serve-chilled.ozen:12:8-12:19 args=["360 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:19:8-19:20 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: critical path
+info SCH008 longWait serve-chilled.ozen:53:36-53:39 args=["raw", "1860 s"]: long wait
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room"]: serve temperature
+info SCH008 longWait serve-chilled.ozen:56:32-56:37 args=["drink", "2160 s"]: long wait
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room"]: serve temperature
+result error errors=3 warnings=0 infos=8
+exit 1
+ir tomatoSalad
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in cucumber : Cucumber 1 pcs
+  %5 = op wash %4 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %6 = op cut %5 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = op combine %3, %6 : Tomato<form: pieces(slice, 3 mm), surface has wet>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+ir chilledSalad
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in cucumber : Cucumber 1 pcs
+  %5 = op wash %4 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %6 = op cut %5 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = op combine %3, %6 : Tomato<form: pieces(slice, 3 mm), surface has wet>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+  %8 = op chill %7 time=1800 s : Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet, temp: chilled>> 220..400 g with RawEdible [Chilling; 1800 s; unattended]
+ir halfChilled
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = op chill %3 time=1800 s : Tomato<form: pieces(slice, 3 mm), surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled> 1 pcs [Chilling; 1800 s; unattended]
+  %5 = in cucumber : Cucumber 1 pcs
+  %6 = op wash %5 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %7 = op cut %6 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %8 = op combine %4, %7 : Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+ir milk
+  %1 = in milk : Milk 200 ml
+  %2 = op rest %1 time=60 s : Milk -> Milk 200 ml [60 s; unattended]
+ir onionSoup
+  %1 = in onion : Onion 1 pcs
+  %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in water : Water 400 ml
+  %5 = op combine %3, %4 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [0 s]
+  %6 = op simmer %5 time=600 s heat=low : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+ir lunch
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in cucumber : Cucumber 1 pcs
+  %5 = op wash %4 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %6 = op cut %5 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %7 = op combine %3, %6 : Tomato<form: pieces(slice, 3 mm), surface has wet>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+  %8 = in tomato : Tomato 1 pcs
+  %9 = op wash %8 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %10 = op cut %9 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %11 = in cucumber : Cucumber 1 pcs
+  %12 = op wash %11 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %13 = op cut %12 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %14 = op combine %10, %13 : Tomato<form: pieces(slice, 3 mm), surface has wet>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+  %15 = op chill %14 time=1800 s : Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet, temp: chilled>> 220..400 g with RawEdible [Chilling; 1800 s; unattended]
+  %16 = in tomato : Tomato 1 pcs
+  %17 = op wash %16 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %18 = op cut %17 style=slice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %19 = op chill %18 time=1800 s : Tomato<form: pieces(slice, 3 mm), surface has wet> -> Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled> 1 pcs [Chilling; 1800 s; unattended]
+  %20 = in cucumber : Cucumber 1 pcs
+  %21 = op wash %20 : Cucumber -> Cucumber<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %22 = op cut %21 style=slice size=3 mm : Cucumber<surface has wet> -> Cucumber<form: pieces(slice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %23 = op combine %19, %22 : Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, Cucumber<form: pieces(slice, 3 mm), surface has wet> -> Mixture<contains Tomato<form: pieces(slice, 3 mm), surface has wet, temp: chilled>, contains Cucumber<form: pieces(slice, 3 mm), surface has wet>> 220..400 g with RawEdible [0 s]
+  %24 = in milk : Milk 200 ml
+  %25 = op rest %24 time=60 s : Milk -> Milk 200 ml [60 s; unattended]
+  %26 = in onion : Onion 1 pcs
+  %27 = op peel %26 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
+  %28 = op cut %27 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %29 = in water : Water 400 ml
+  %30 = op combine %28, %29 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [0 s]
+  %31 = op simmer %30 time=600 s heat=low : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  wave 1
+  %32 = plate perPerson %7 dish=tomatoSalad on FlatPlate [hands, Vessel; 18..60 s]
+  %33 = plate perPerson %15 dish=chilledSalad on FlatPlate [hands, Vessel; 18..60 s]
+  %34 = plate perPerson %23 dish=halfChilled on FlatPlate [hands, Vessel; 18..60 s]
+  %35 = plate perPerson %25 dish=milk on Glass [hands, Vessel; 18..60 s]
+  %36 = plate perPerson %31 dish=onionSoup on SoupBowl [hands, Vessel; 18..60 s]
+info SCH009 criticalPath serve-chilled.ozen:12:8-12:19 args=["360 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:19:8-19:20 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: critical path
+info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: critical path
+info SCH008 longWait serve-chilled.ozen:53:36-53:39 args=["raw", "1860 s"]: long wait
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room"]: serve temperature
+info SCH008 longWait serve-chilled.ozen:56:32-56:37 args=["drink", "2160 s"]: long wait
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room"]: serve temperature
+result error errors=3 warnings=0 infos=8
+exit 1

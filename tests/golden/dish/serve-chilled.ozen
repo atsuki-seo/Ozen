@@ -1,0 +1,59 @@
+// args: check
+// args: debug ir
+dish ColdSalad {
+  serve: chilled
+}
+dish ColdSoup {
+  serve: chilled
+}
+dish ColdMilk {
+  serve: chilled
+}
+recipe tomatoSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+    cucumber: 1 pcs
+  }
+  let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)])
+}
+recipe chilledSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+    cucumber: 1 pcs
+  }
+  let salad = combine([tomato |> wash |> cut(style: slice), cucumber |> wash |> cut(style: slice)]) |> chill(30 min)
+}
+recipe halfChilled -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+    cucumber: 1 pcs
+  }
+  let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cucumber |> wash |> cut(style: slice)])
+}
+recipe milk -> ColdMilk {
+  ingredients {
+    milk: 200 ml
+  }
+  let poured = rest(milk, 1 min)
+}
+recipe onionSoup -> ColdSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), water], 10 min)
+}
+menu lunch {
+  let raw = make tomatoSalad
+  let cold = make chilledSalad
+  let half = make halfChilled
+  let drink = make milk
+  let soup = make onionSoup
+  serve raw {
+    plate perPerson on FlatPlate { raw }
+    plate perPerson on FlatPlate { cold }
+    plate perPerson on FlatPlate { half }
+    plate perPerson on Glass { drink }
+    plate perPerson on SoupBowl { soup }
+  }
+}

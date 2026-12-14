@@ -1,0 +1,6 @@
+error TYP013 axisValue serve-field.ozen:9:10-9:13 args=["ServeTemp", "hot"]: axis value
+error TYP013 axisValue serve-field.ozen:12:10-12:14 args=["ServeTemp", "warm"]: axis value
+error TYP013 axisValue serve-field.ozen:15:10-15:14 args=["ServeTemp", "cold"]: axis value
+info SCH009 criticalPath serve-field.ozen:17:8-17:13 args=["2160 s"]: critical path
+result error errors=3 warnings=0 infos=1
+exit 1
