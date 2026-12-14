@@ -451,6 +451,7 @@ typedef struct plate_info {
   uint32_t nunits;
   ozni_index file;
   ozni_index items[16];
+  uint8_t served[16];
   uint32_t nitems;
 } plate_info;
 
@@ -532,6 +533,7 @@ ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text);
 void ozni_sema_rslot_add(sema *s, rslot r);
 void ozni_sema_label(food *f, ozni_index name, ozni_span span);
 void ozni_sema_eval_block(sema *s, ozni_index block);
+uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
 bool ozni_sema_food_prop(sema *s, const food *f, const char *key, ozni_qty *out);
 bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
@@ -543,6 +545,8 @@ bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni
 bool ozni_sema_dish_liquid(sema *s, const food *f);
 ozni_index ozni_sema_dish_serve(sema *s, const food *f);
 void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f);
+uint8_t ozni_sema_dish_hold(sema *s, const food *f);
+void ozni_sema_check_serve_hold(sema *s, ozni_index plate, ozni_index item, const food *f);
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
                                    ozni_index file, const ozni_node *at);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);

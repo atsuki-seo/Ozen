@@ -624,6 +624,15 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   axis that is not a set and has the written value.
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
+  Found (P2-7): `ozni_sema_timing_of` reads the annotations of a plate (and, for a plate without one, of the recipe
+  of its first value) into the plate's timing, and the scheduler (`core/src/plan.c`) holds each item of a plate whose
+  timing, or whose item's own annotation, is `@chilled` or `@frozen` in a `Chilling` or `Freezing` unit. A plate's
+  information now keeps, per item, the hold that its value's dish asks for (`ozni_sema_dish_hold`), which the
+  scheduler takes after the item's own annotation and before the plate's. One annotation's timing is
+  `ozni_sema_annotation_timing`; `ozni_sema_check_serve_hold` of `core/src/ledger.c` gives `TYP042` at an annotation
+  of the plate or of the item whose hold (`chilled`, `frozen`, or `warm` for `keepWarm`, the lang item `warm` of
+  `temp`) is not the dish's. A plated value held in the fridge is no longer a long wait (`SCH008`), as with
+  `@chilled` (`dish/serve-chilled`).
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 

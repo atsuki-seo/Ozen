@@ -5962,12 +5962,9 @@ static void plate_annotations(sema *s, const ozni_node *plate) {
   }
 }
 
-uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on) {
-  for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
-    const ozni_node *an = nd(s, file, c);
-    if (an->kind != OZNI_N_Annotation) {
-      continue;
-    }
+uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on) {
+  const ozni_node *an = nd(s, file, annotation);
+  if (an->kind == OZNI_N_Annotation) {
     ozni_str name = S(s, an->text);
     ozni_index af = file, first = an->first, pf, pn;
     bool direct = str_is(name, "chilled") || str_is(name, "frozen") || str_is(name, "serveWithin") ||
@@ -6007,6 +6004,16 @@ uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_ra
         }
       }
       return TIMING_WARM;
+    }
+  }
+  return TIMING_NONE;
+}
+
+uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on) {
+  for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
+    uint8_t timing = ozni_sema_annotation_timing(s, file, c, limit, on);
+    if (timing != TIMING_NONE) {
+      return timing;
     }
   }
   return TIMING_NONE;
@@ -6412,10 +6419,12 @@ static void eval_serve(sema *s, const ozni_node *serve) {
           info.items[nplated] = c;
           choices[nplated] = each ? v.choice : 0;
           counts[nplated] = each ? member->count : 0;
+          info.served[nplated] = ozni_sema_dish_hold(s, one.f);
           plated[nplated++] = one.f;
         }
         ozni_sema_check_vessels(s, item, on, one.f, hold);
         ozni_sema_check_serve_temp(s, item, one.f);
+        ozni_sema_check_serve_hold(s, p, c, one.f);
       }
     }
     if (!vessel && !bad) {

@@ -461,6 +461,21 @@ ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
              : 0;
 }
 
+static ozni_str plated_text(const sema *s, const ozni_node *item) {
+  ozni_str all = src_text(s, s->file, item);
+  for (ozni_index c = item->first; c != 0; c = nd(s, s->file, c)->next) {
+    const ozni_node *an = nd(s, s->file, c);
+    if (an->kind == OZNI_N_Annotation && an->span.start > item->span.start) {
+      all.len = an->span.start - item->span.start;
+      break;
+    }
+  }
+  while (all.len > 0 && (all.p[all.len - 1] == ' ' || all.p[all.len - 1] == '\t')) {
+    all.len--;
+  }
+  return all;
+}
+
 void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f) {
   ozni_index want = ozni_sema_dish_serve(s, f), seasoning = named(s, LANG(Seasoning));
   for (uint32_t k = 0; want != 0 && k < leaves(f); k++) {
@@ -472,9 +487,41 @@ void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f) {
       if (limit < 0 || ozni_sema_axis_value_index(s, st, st->value) <= limit) {
         continue;
       }
-      ozni_str args[3] = {src_text(s, s->file, item), S(s, want), S(s, st->value)};
+      ozni_str args[3] = {plated_text(s, item), S(s, want), S(s, st->value)};
       ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, item, args, 3);
     }
+  }
+}
+
+uint8_t ozni_sema_dish_hold(sema *s, const food *f) {
+  ozni_index serve = ozni_sema_dish_serve(s, f);
+  return serve == 0                                     ? TIMING_NONE
+         : str_is(S(s, serve), LANG_OF(temp, chilled)) ? TIMING_CHILLED
+                                                        : TIMING_FROZEN;
+}
+
+static void hold_disagrees(sema *s, ozni_index holder, const ozni_node *item, ozni_index serve, uint8_t want) {
+  for (ozni_index c = nd(s, s->file, holder)->first; c != 0; c = nd(s, s->file, c)->next) {
+    ozni_rat limit;
+    ozni_index on = 0;
+    uint8_t timing = ozni_sema_annotation_timing(s, s->file, c, &limit, &on);
+    const char *held = timing == TIMING_CHILLED  ? LANG_OF(temp, chilled)
+                       : timing == TIMING_FROZEN ? LANG_OF(temp, frozen)
+                       : timing == TIMING_WARM   ? LANG_OF(temp, warm)
+                                                 : nullptr;
+    if (held != nullptr && timing != want) {
+      ozni_str args[3] = {plated_text(s, item), S(s, serve), {held, (uint32_t)strlen(held)}};
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, nd(s, s->file, c), args, 3);
+    }
+  }
+}
+
+void ozni_sema_check_serve_hold(sema *s, ozni_index plate, ozni_index item, const food *f) {
+  ozni_index serve = ozni_sema_dish_serve(s, f);
+  if (serve != 0) {
+    uint8_t want = ozni_sema_dish_hold(s, f);
+    hold_disagrees(s, plate, nd(s, s->file, item), serve, want);
+    hold_disagrees(s, item, nd(s, s->file, item), serve, want);
   }
 }
 

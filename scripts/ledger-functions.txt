@@ -17,7 +17,11 @@ dish_of
 dish_field
 ozni_sema_dish_liquid
 ozni_sema_dish_serve
+plated_text
 ozni_sema_check_serve_temp
+ozni_sema_dish_hold
+hold_disagrees
+ozni_sema_check_serve_hold
 put_share
 share_of
 judge_share

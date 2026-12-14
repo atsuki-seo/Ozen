@@ -1087,6 +1087,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
       ozni_index item_on = 0;
       uint8_t item_timing = ozni_sema_timing_of(s, pi->file, pi->items[j], &item_limit, &item_on);
       uint8_t timing = item_timing == TIMING_CHILLED || item_timing == TIMING_FROZEN ? item_timing
+                       : pi->served[j] != TIMING_NONE                               ? pi->served[j]
                        : ai != nullptr                                              ? TIMING_NONE
                                                                                     : pi->timing;
       ozni_rat late;
