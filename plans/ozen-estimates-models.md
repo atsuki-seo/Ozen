@@ -1266,6 +1266,8 @@ change §3, §4 and §5 directly.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0: push `5f87b920` (the start); ci.yml run 49288407226 succeeded.
+- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EM-SAME` `compare: 2288 contexts, 71619 runs, 0 differ, 0 allowed, 0 stale`; `G-EM-LANG` `lang: 0`; `G-EM-TIME` `time: ok`; push `ee309ba9`; ci.yml run 49304531020 and agents.yml run 49304530718 succeeded.
 
 ---
 
