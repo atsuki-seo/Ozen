@@ -61,7 +61,7 @@ extend ingredient Cabbage {
   estimates {
     heating {
       simmer {
-        direct: 3..6 min @source(provisional)
+        done: 3..6 min @source(provisional)
       }
     }
   }
@@ -72,7 +72,9 @@ OZEN
   # heatUp x (thickness / 10 mm)^2 + soften, in seconds, rounded outward.
   cat > "$work/answers" <<'TSV'
 egg |> crack |> simmer(until: doneness >= par)	60..120 s
+egg |> crack |> cut(roughChop, 20 mm) |> simmer(until: doneness >= par)	60..120 s
 egg |> crack |> simmer(until: doneness >= done)	180..300 s
+egg |> crack |> cut(roughChop, 20 mm) |> simmer(until: doneness >= done)	180..300 s
 onion |> peel |> simmer(until: doneness >= done)	480..900 s
 onion |> peel |> cut(dice, 7 mm) |> simmer(until: doneness >= done)	388..747 s
 onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)	480..900 s
@@ -84,6 +86,8 @@ onion |> peel |> cut(rollCut) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(dice) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(roughChop, 20 mm) |> cut(dice) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(rollCut, 10 mm) |> cut(biteSize) |> simmer(until: doneness >= done)	316..627 s
+cabbage |> peel |> simmer(until: doneness >= done)	180..360 s
+cabbage |> peel |> cut(roughChop, 20 mm) |> simmer(until: doneness >= done)	180..360 s
 TSV
 }
 
@@ -103,31 +107,35 @@ expect() {
 }
 
 fresh
-expect same 'oracle: 13 cases, 0 differ' 0 -
+expect same 'oracle: 17 cases, 0 differ' 0 -
 
 fresh
 sed -i 's/388\.\.747 s/388..748 s/' "$work/answers"
-expect wrong-range 'oracle: 13 cases, 1 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
+expect wrong-range 'oracle: 17 cases, 1 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
+
+fresh
+sed -i 's/^\(cabbage .*cut(roughChop, 20 mm).*\t\)180\.\.360 s$/\1540..1080 s/' "$work/answers"
+expect done-scaled 'oracle: 17 cases, 1 differ' 1 '^Cabbage simmer cut\(roughChop, 20 mm\) until done: want \["simmer", "180\.\.360 s", "heating"\]'
 
 fresh
 sed -i '/cut(rollCut) |>/d' "$work/answers"
-expect missing 'oracle: 13 cases, 1 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
+expect missing 'oracle: 17 cases, 1 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
 
 fresh
 echo 2 > "$work/times"
-expect twice 'oracle: 13 cases, 13 differ' 1 -
+expect twice 'oracle: 17 cases, 17 differ' 1 -
 
 fresh
 echo model > "$work/kind"
-expect kind 'oracle: 13 cases, 13 differ' 1 -
+expect kind 'oracle: 17 cases, 17 differ' 1 -
 
 fresh
 sed -i 's/at: 1 cm/at: 20 mm/' "$work/pkg/ingredients.ozen"
-expect at 'oracle: 13 cases, 10 differ' 1 -
+expect at 'oracle: 17 cases, 10 differ' 1 -
 
 fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
-expect nominal-unread 'oracle: 13 cases, 0 differ' 0 -
+expect nominal-unread 'oracle: 17 cases, 0 differ' 0 -
 
 fresh
 rm "$work/pkg/ingredients.ozen"

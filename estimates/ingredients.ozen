@@ -62,10 +62,10 @@ extend ingredient Cabbage {
     hardness: soft
     heating {
       fry {
-        direct: 2..4 min @source(provisional)
+        done: 2..4 min @source(provisional)
       }
       simmer {
-        direct: 3..6 min @source(provisional)
+        done: 3..6 min @source(provisional)
       }
     }
   }
@@ -75,7 +75,7 @@ extend ingredient BeanSprouts {
     hardness: soft
     heating {
       fry {
-        direct: 1..2 min @source(provisional)
+        done: 1..2 min @source(provisional)
       }
     }
   }

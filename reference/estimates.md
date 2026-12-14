@@ -107,9 +107,9 @@ result ok errors=0 warnings=0 infos=0
 
 - `hardness`: a value of `enum Hardness { soft, medium, hard }`, read in that order.
 - `heating`: a section for each action. `heatUp` is the time to heat through at the thickness
-  `at`; `soften` is added whatever the size; `direct` is a time that does not depend on the
-  size, and no model reads it now. A value of `doneness`, such as `par: 1..2 min`, is the time
-  to reach it.
+  `at`; `soften` is added whatever the size. A value of `doneness`, such as `par: 1..2 min` or
+  `done: 3..6 min`, is the time to reach it whatever the size. A time that does not depend on
+  the size is written with the value it reaches, as `done:`.
 - `property nominalCutSize` of the package lists a size for some cut styles, such as
   `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
   it stays in the package, with its checks, because its name is visible to the language.
@@ -142,7 +142,8 @@ The version of the package is raised whenever a model or a value changes; see
 A heating step written with `until:` and no time gets its time from the ingredients it heats,
 those inside a mixture included, that have a `heating` section for its action:
 
-- if the section has a time for the target value, such as `par`, that time;
+- if the section has a time for the target value, such as `par` or `done`, that time, whatever
+  the size;
 - for the target `done` without one, `heatUp × (thickness ÷ at)² + soften`.
 
 The thickness is the size of the ingredient's pieces as the checked recipe gives it: the size

@@ -159,9 +159,9 @@ searches:
       - ingredients.Carrot.estimates.heating.simmer.soften
       - ingredients.Potato.estimates.heating.simmer.heatUp
       - ingredients.Potato.estimates.heating.simmer.soften
-      - ingredients.Cabbage.estimates.heating.fry.direct
-      - ingredients.Cabbage.estimates.heating.simmer.direct
-      - ingredients.BeanSprouts.estimates.heating.fry.direct
+      - ingredients.Cabbage.estimates.heating.fry.done
+      - ingredients.Cabbage.estimates.heating.simmer.done
+      - ingredients.BeanSprouts.estimates.heating.fry.done
       - ingredients.Onion.props.heating.simmer.heatUp
       - ingredients.Onion.props.heating.simmer.soften
       - ingredients.Onion.props.heating.fry.heatUp
@@ -416,9 +416,9 @@ searches:
       - ingredients.Carrot.estimates.heating.simmer.soften
       - ingredients.Potato.estimates.heating.simmer.heatUp
       - ingredients.Potato.estimates.heating.simmer.soften
-      - ingredients.Cabbage.estimates.heating.fry.direct
-      - ingredients.Cabbage.estimates.heating.simmer.direct
-      - ingredients.BeanSprouts.estimates.heating.fry.direct
+      - ingredients.Cabbage.estimates.heating.fry.done
+      - ingredients.Cabbage.estimates.heating.simmer.done
+      - ingredients.BeanSprouts.estimates.heating.fry.done
       - ingredients.Onion.props.heating.simmer.heatUp
       - ingredients.Onion.props.heating.simmer.soften
       - ingredients.Onion.props.heating.fry.heatUp

@@ -6,4 +6,3 @@ source	title	kept for people: part of the record of a source
 source	publisher	kept for people: part of the record of a source
 source	url	kept for people: part of the record of a source
 source	retrieved	kept for people: part of the record of a source
-ingredient.heating	direct	plan 5 (the models of the estimates) reads the time of direct heat

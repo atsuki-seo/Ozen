@@ -31,6 +31,7 @@ CUTS = [
     ("cut(rollCut, 10 mm) |> cut(biteSize)", "default"),
 ]
 DEFAULT_CUT = "3 mm"
+STAGE_CUT = "cut(roughChop, 20 mm)"
 
 
 def strip(text):
@@ -96,9 +97,10 @@ def cases(sections):
     out = []
     for name, action, fields in sections:
         for stage, (lo, hi) in fields.items():
-            if stage in MODEL or stage == "direct":
+            if stage in MODEL:
                 continue
             out.append((name, action, "", stage, whole(lo, hi)))
+            out.append((name, action, STAGE_CUT, stage, whole(lo, hi)))
         if not all(k in fields for k in MODEL):
             continue
         up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
