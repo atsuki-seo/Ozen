@@ -37,6 +37,9 @@ setup; echo 'OZPI_DIAG(SYN001, SYN, other)' >> "$work/reg.def"
 expect duplicate-code "diag: 3 codes, 1 duplicate codes, 0 duplicate names, 0 bad codes, 1 unlisted, 1 unused" 1
 setup; echo 'OZPI_DIAG(SYN002, SYN, badEscape)' >> "$work/reg.def"
 expect duplicate-name "diag: 3 codes, 0 duplicate codes, 1 duplicate names, 0 bad codes, 0 unlisted, 1 unused" 1
+setup; echo 'OZPI_DIAG(TYP002, TYP, badEscape)' >> "$work/reg.def"; echo 'TYP:badEscape' >> "$work/names.txt"
+printf 'error TYP002 badEscape 3:1-3:2\n' >> "$work/out/a.out"
+expect shared-name "diag: 3 codes, 0 duplicate codes, 1 duplicate names, 0 bad codes, 0 unlisted, 0 unused" 1
 setup; sed -i 's/SYN001, SYN/SY001, SYN/' "$work/reg.def"; sed -i 's/SYN001/SY001/' "$work/out/a.out"
 expect bad-code "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 1 bad codes, 0 unlisted, 0 unused" 1
 setup; sed -i '/badEscape/d' "$work/reg.def"
