@@ -418,7 +418,11 @@ static void concentration_keys(checker *k, ozni_index section) {
     } else {
       kind_at(k, OZNI_REF_CONCENTRATION, c);
     }
-    if (key->first != 0) {
+    ozni_node_kind written = key->first != 0 ? own(k, key->first)->kind : OZNI_N_Error;
+    if (written == OZNI_N_Number || written == OZNI_N_NumberRange) {
+      ozni_str args[2] = {{"Quantity", 8}, {"Number", 6}};
+      report(k, OZNI_D_TYP_type, own(k, key->first), args, 2);
+    } else if (key->first != 0) {
       quantity(k, "Dimensionless", key->first, false);
     }
   }

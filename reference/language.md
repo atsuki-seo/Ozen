@@ -487,8 +487,9 @@ the reverse. The share is judged in three values, as a value argument is
 error at the recipe's `-> NAME` with the share; partly inside, an info of the same code, which
 `--strict` raises to a warning; inside, nothing. A food whose mass is not known, such as one
 counted in `pcs` without a `unitWeight`, is `massUnknown` (ASM012), and the key is not judged.
-An undefined key is `undefined`, a key of another kind `declarationKind` (TYP029), and a range
-that is not a share `dimension` (TYP001).
+An undefined key is `undefined`, a key of another kind `declarationKind` (TYP029), a range in
+another unit (`3 g`, `10 ml`) `dimension` (TYP001), and a number without `%` (`0.02..0.03`)
+`type` (TYP015); such a key is not judged.
 
 <!-- file: soup.ozen -->
 ```ozen

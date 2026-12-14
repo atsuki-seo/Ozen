@@ -617,7 +617,8 @@ static void judge_share(sema *s, ozni_index name, ozni_index dfile, const ozni_n
 
 static bool concentration_key(sema *s, ozni_index dfile, const ozni_node *key, ozni_qty *want) {
   ozni_index kf, kn;
-  if (key->kind != OZNI_N_Field || key->first == 0 || !ozni_sema_find_from(s, dfile, key->text, &kf, &kn)) {
+  if (key->kind != OZNI_N_Field || key->first == 0 || nd(s, dfile, key->first)->kind != OZNI_N_Quantity ||
+      !ozni_sema_find_from(s, dfile, key->text, &kf, &kn)) {
     return false;
   }
   ozni_node_kind kind = nd(s, kf, kn)->kind;
