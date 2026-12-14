@@ -39,8 +39,8 @@ recipe salad(servings: 2) {
 4. Season cabbage, carrot with dressing.
 ```
 
-- A file holds declarations: `recipe`, `menu`, `kitchen`, `options`, `import`, and the
-  declarations of a library (`action`, `ingredient`, `unit` and others).
+- A file holds declarations: `recipe`, `menu`, `dish`, `kitchen`, `options`, `import`, and
+  the declarations of a library (`action`, `ingredient`, `alias`, `unit` and others).
 - `recipe NAME(servings: N) { ... }` declares a recipe. Parameters are written `name: value`
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
@@ -56,12 +56,19 @@ recipe salad(servings: 2) {
   written `1..3 min`.
 - A type can name the state it needs: `Food<skin: removed>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
+- `recipe r -> Type` declares the type of the result. `dish NAME { ... }` declares a dish once
+  for every recipe that names it after `->`: its `food` (the result type), `liquid: true`,
+  `concentration { Salt: 0.6..1.2 % }` (a share by mass), `serve: chilled` or `frozen`, and
+  `check` lines that read `servings`, `mass`, `volume` and `mass(TYPE)` per serving.
+- `alias CookedRice = Rice<doneness: done>` names a state of one food, and
+  `alias Meats = Pork | Beef` candidates; a mixture is the `food` of a `dish`, not an alias.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
   with `serve` and `plate`. `choose perPerson from { make a, make b }` lets each diner pick.
 - `kitchen NAME { places {...} tools {...} tableware {...} }` describes the equipment, and
   `ozen debug schedule --entry MENU -k KITCHEN-FILE FILE` plans the work.
 - `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
-  with their `picks` and `allergies`; `--options NAME` selects the block.
+  with their `picks` (recipes or bought foods) and `allergies`; `--options NAME` selects the
+  block. `options NAME : TYPE { ... }` is a block of one's own type, which extends `Options`.
 - `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
   the state it gives, and in its body what it `uses` and how long it `takes`. Every action
   declares an effect: a state it changes, foods it joins, a place it puts the food, or

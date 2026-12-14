@@ -43,8 +43,8 @@ recipe salad(servings: 2) {
 4. Season cabbage, carrot with dressing.
 ```
 
-- A file holds declarations: `recipe`, `menu`, `kitchen`, `options`, `import`, and the
-  declarations of a library (`action`, `ingredient`, `unit` and others).
+- A file holds declarations: `recipe`, `menu`, `dish`, `kitchen`, `options`, `import`, and
+  the declarations of a library (`action`, `ingredient`, `alias`, `unit` and others).
 - `recipe NAME(servings: N) { ... }` declares a recipe. Parameters are written `name: value`
   or `name: Type`.
 - `ingredients { name: [Type] AMOUNT [per serving] }` lists what the recipe uses. Without a
@@ -60,12 +60,19 @@ recipe salad(servings: 2) {
   written `1..3 min`.
 - A type can name the state it needs: `Food<skin: removed>`. Calling a step on an ingredient in
   another state is an error, for example `beat` before `crack`.
+- `recipe r -> Type` declares the type of the result. `dish NAME { ... }` declares a dish once
+  for every recipe that names it after `->`: its `food` (the result type), `liquid: true`,
+  `concentration { Salt: 0.6..1.2 % }` (a share by mass), `serve: chilled` or `frozen`, and
+  `check` lines that read `servings`, `mass`, `volume` and `mass(TYPE)` per serving.
+- `alias CookedRice = Rice<doneness: done>` names a state of one food, and
+  `alias Meats = Pork | Beef` candidates; a mixture is the `food` of a `dish`, not an alias.
 - `menu NAME(people: N) { ... }` combines recipes with `make RECIPE(args)` and plates them
   with `serve` and `plate`. `choose perPerson from { make a, make b }` lets each diner pick.
 - `kitchen NAME { places {...} tools {...} tableware {...} }` describes the equipment, and
   `ozen debug schedule --entry MENU -k KITCHEN-FILE FILE` plans the work.
 - `options NAME { cooks: 2 }` gives today's conditions, such as the cooks and the `diners`
-  with their `picks` and `allergies`; `--options NAME` selects the block.
+  with their `picks` (recipes or bought foods) and `allergies`; `--options NAME` selects the
+  block. `options NAME : TYPE { ... }` is a block of one's own type, which extends `Options`.
 - `action NAME(x: Food<...>) -> x<axis: value> { ... }` defines a step: the state it needs,
   the state it gives, and in its body what it `uses` and how long it `takes`. Every action
   declares an effect: a state it changes, foods it joins, a place it puts the food, or
@@ -194,7 +201,7 @@ The state of a food is the value of each of its axes. The axes of `std`:
 | `shell` | one value | `intact`, `open` | `crack`, `peel` |
 | `surface` | `set` | `soil`, `wet`, `coated(with)` | `wash`, `soak`, `drain`, `season` |
 | `hydration` | one value | `dry`, `soaked(time)` | `soak` |
-| `temp` | `level` | `frozen`, `chilled`, `room`, `warm`, `hot`, `boiling` | `chill`, `warm`, `boilWater` |
+| `temp` | `level` | `frozen`, `chilled`, `room`, `warm`, `hot`, `boiling` | `chill`, `freeze`, `warm`, `boilWater` |
 | `doneness` | `ordered` | `raw`, `surface`, `par`, `done` | the heating actions and `cookRice` |
 | `browning` | `ordered` | `none`, `light`, `golden`, `dark`, `charred` | `fry`, `deepFry` |
 
@@ -332,13 +339,15 @@ item of `[a, b]` that was discarded, stored or given to a step before is `double
 ## Result types
 
 `recipe name -> Type` declares the type of the recipe's result, the value of its last
-step. `Type` is a defined ingredient or alias, such as `Mixture` or `CookedRice` (the alias
-`Rice<doneness: done>`); another
-name is `undefined`. The name of a recipe is not a type. The result must be of that type,
-and the states written in `<...>` must hold for it. The check runs each time the recipe is
-made, with the arguments of that `make`. A value with arguments, such as
+step. `Type` is a defined ingredient or alias, such as `CookedRice` (the alias
+`Rice<doneness: done>`) or `Mixture<contains ...>` below, or a dish ([Dishes](#dishes));
+another name is `undefined`. The name of a recipe is not a type. The result must be of that
+type, and the states written in `<...>` must hold for it. The check runs each time the recipe
+is made, with the arguments of that `make`. A value with arguments, such as
 `form: pieces(dice, 3 mm)`, is judged as in a requirement ([Value arguments](#value-arguments)).
-A result that does not match is `outputMismatch`:
+The states written are checked first: a name that is no axis of the food is `undefined`, and a
+value that is not a value of its axis is `axisValue` (TYP013); the result is then not compared
+with the type. A result that does not match is `outputMismatch`:
 
 <!-- file: gohan.ozen -->
 ```ozen
@@ -383,17 +392,239 @@ error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains O
 result error errors=1 warnings=0 infos=1
 ```
 
-A recipe may also name a dish after `->`. `dish NAME { … }` declares one, with these fields:
+A type written after `->` checks the one recipe that writes it. A dish that several recipes
+make, or that has more to say than its type, is declared once with `dish`.
+
+## Dishes
+
+`dish NAME { ... }` declares what a dish is. A recipe names the dish after `->`, where a result
+type goes, and any number of recipes may name one dish. Its fields:
 
 | Field | Value |
 | --- | --- |
-| `food` | the type the result must have, written as a result type is |
+| `food` | the type the result must have, written as a result type is ([Result types](#result-types)) |
 | `liquid` | `true` for a dish served as a liquid |
 | `concentration` | a section of `TYPE: RANGE`, the share of a food by mass |
-| `serve` | `chilled` or `frozen` |
-| `meta` | a section for people |
+| `serve` | `chilled` or `frozen`, how cold the dish is served |
+| `meta` | free data; the checks do not read it |
 
-and `check` lines, as a type has.
+and `check` lines. Each field may be left out, and a dish without fields holds for any result.
+Another field is `unknownField` (NAM023).
+
+A value of a dish is the result of a recipe that names it. Each recipe is judged by its own
+result, each time it is made, with the arguments of that `make`, and as the entry with its own
+servings. A fault is reported at the name after `->` of the recipe, and two `make`s that fail
+it the same way give one line.
+
+`dish` is a word only at the start of a declaration, so a recipe, a value or a parameter named
+`dish` keeps working. A dish takes a name that no other definition of its module takes
+(`duplicateDefinition`, NAM004), and it is visible as a type is: another module imports it by
+name, and a `local dish` stays in its module. A dish name is a type only after `->` of a
+recipe: as a parameter's type, an action's output, a requirement or the type of a `buy` it is
+`declarationKind` (TYP029).
+
+**`food`** is checked as a result type is: a result of another type is `outputMismatch`
+(TYP019), and a `contains` that does not hold `containsMismatch` (TYP026).
+
+**`liquid: true`** makes every value of the dish a liquid: plated on a vessel that is not
+`HoldsLiquid`, it is `vesselLiquid` (TYP014), an error with the estimates on or off, and the
+estimates do not judge it again. Without `liquid`, or with `liquid: false`, the estimates judge
+whether a mixture is a liquid from the volumes of its ingredients (`EST002`,
+[estimates.md](estimates.md)). The field never makes a food dry: a single food is a liquid when
+it has the trait `Liquid`, unless its `form` is `foam` or its `temp` is `frozen`, so water and
+boiled water are liquids in any dish, and whipped cream and a frozen liquid are not.
+
+<!-- file: soup.ozen -->
+```ozen
+dish OnionSoup {
+  food: Mixture<contains Onion<form: pieces, doneness: done>>
+  liquid: true
+}
+
+recipe sliced -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel |> cut(slice), dashi], 10 min)
+}
+
+recipe whole -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+  }
+  let soup = simmer([onion |> peel, dashi], 10 min)
+}
+
+menu dinner {
+  let soup = make sliced
+  serve main {
+    plate perPerson on FlatPlate { soup }
+  }
+}
+```
+
+<!-- run: ozen check --estimates off soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:6:8-6:14 args=["900 s"]: critical path
+info SCH009 criticalPath soup.ozen:14:8-14:13 args=["720 s"]: critical path
+error TYP026 containsMismatch soup.ozen:14:17-14:26 args=["whole", "contains Onion<form: pieces, doneness: done>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
+info SCH009 criticalPath soup.ozen:22:6-22:12 args=["960 s"]: critical path
+error TYP014 vesselLiquid soup.ozen:25:36-25:40 args=["soup", "FlatPlate"]: vessel liquid
+result error errors=2 warnings=0 infos=3
+```
+
+**`concentration { Salt: 0.6..1.2 % }`** gives, for each key, the share by mass of the foods the
+key names in the result: an ingredient, an alias (the foods in its state, or each of its
+candidates) or a trait (`Seasoning` counts salt and miso). The share is the mass of those foods
+over the mass of the whole result, from the amounts of the steps: a food that a step drains
+off, as the water of `boil`, is not in the result, a food that a step absorbs is, and what
+evaporates is not seen ([Water, oil and absorbed foods](#water-oil-and-absorbed-foods)). The
+lowest share takes the least of the key's foods against the most of the others, and the highest
+the reverse. The share is judged in three values, as a value argument is
+([Value arguments](#value-arguments)): outside the range, `concentrationMismatch` (TYP041), an
+error at the recipe's `-> NAME` with the share; partly inside, an info of the same code, which
+`--strict` raises to a warning; inside, nothing. A food whose mass is not known, such as one
+counted in `pcs` without a `unitWeight`, is `massUnknown` (ASM012), and the key is not judged.
+An undefined key is `undefined`, a key of another kind `declarationKind` (TYP029), and a range
+that is not a share `dimension` (TYP001).
+
+<!-- file: soup.ozen -->
+```ozen
+dish OnionSoup {
+  concentration { Salt: 0.5..1.2 % }
+}
+
+recipe mild -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 3 g
+  }
+  let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+}
+
+recipe salty -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 30 g
+  }
+  let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+}
+```
+
+<!-- run: ozen check --strict soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: critical path
+warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %"]: concentration mismatch
+info SCH009 criticalPath soup.ozen:14:8-14:13 args=["900 s"]: critical path
+error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "4.412..5.188 %"]: concentration mismatch
+result error errors=1 warnings=1 infos=2
+```
+
+An onion weighs a range, so the share of the mild soup is a range too, partly inside the
+written one.
+
+**`serve: chilled`** or **`serve: frozen`** says how cold the dish is served. At each plate of a
+value of the dish, every food in it that has the axis `temp` and is not a `Seasoning` must be at
+that temperature or colder; one above it is `serveTemperature` (TYP042), an error at the plated
+value, with the temperature the food has. The temperature is the one the steps give: `chill` and
+`freeze` make a food `chilled` and `frozen`, and a food starts at its `initial` value. Holding a
+plate in a fridge does not chill its food: a jelly set in the fridge writes `chill` in its
+steps. A food at room temperature mixed in after `chill`
+makes the dish too warm until it is chilled again; a seasoning added after it, such as salt or a
+dressing, does not. `serve` takes no warmer value, and another word is `axisValue` (TYP013):
+`simmer`, `fry` and the other steps that cook a food do not change its `temp`, so the steps
+cannot say that a dish is still hot.
+
+<!-- file: salad.ozen -->
+```ozen
+dish ColdSalad {
+  serve: chilled
+}
+
+recipe chilledSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+    salt: 1 g
+  }
+  let cold = tomato |> wash |> cut(slice) |> chill(30 min)
+  let salted = season(cold, with: salt)
+}
+
+recipe roomSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let sliced = tomato |> wash |> cut(slice)
+}
+
+menu lunch {
+  let cold = make chilledSalad
+  let room = make roomSalad
+  serve main {
+    plate perPerson on FlatPlate { cold }
+    plate perPerson on FlatPlate { room } @chilled
+  }
+}
+```
+
+<!-- run: ozen check salad.ozen -->
+```text
+info SCH009 criticalPath salad.ozen:5:8-5:20 args=["2190 s"]: critical path
+info SCH009 criticalPath salad.ozen:14:8-14:17 args=["360 s"]: critical path
+info SCH009 criticalPath salad.ozen:21:6-21:11 args=["2250 s"]: critical path
+error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "room"]: serve temperature
+result error errors=1 warnings=0 infos=3
+```
+
+A plated value of a dish with `serve:` waits for its serving in a fridge (`chilled`) or a
+freezer (`frozen`), as `@chilled` and `@frozen` make it wait ([Annotations](#annotations)). An
+annotation on its plate that asks for another hold (`@frozen` for a chilled dish, `@chilled` for
+a frozen one, or `@keepWarm`) is `serveTemperature` at the annotation; `@serveWithin` and the
+properties made from it, such as `@piping`, are times and are not compared.
+
+**`check CODE name: CONDITION else LEVEL`** in a dish runs on each value of the dish, after
+`food` and `concentration`. It has the form and the rules of a type's check
+([Definitions](#definitions)): the code is required, a code of your own is from 900 to 999, and
+the name selects it in `allow`, `warn` and `deny`. Its condition compares numbers, quantities
+and four names, each for one serving of the `make`: `servings`, `mass`, `volume` and
+`mass(TYPE)`, the mass of the foods that `TYPE` names, as a key of `concentration` names them.
+Another name, such as `cooks` or `kitchen.floor.capacity`, is `checkForm` (TYP037), and the
+check does not run. A check that does not hold reports its own code and name at the recipe's
+`-> NAME`. A food whose mass is not known is `massUnknown` (ASM012), one whose volume is not
+known `volumeUnknown` (ASM011), and a recipe whose servings are not known `servingsUnknown`
+(TYP020); the checks that read them do not run.
+
+<!-- file: soup.ozen -->
+```ozen
+dish CabbageSoup {
+  food: Mixture<contains Cabbage<doneness: done>>
+  check OZN901 portion: mass <= 300 g else warn
+  check OZN902 salted: mass(Salt) >= 1 g
+}
+
+recipe soup(servings: 2) -> CabbageSoup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(roughChop)
+  let simmered = simmer([leaves, water, salt], 10 min)
+}
+```
+
+<!-- run: ozen check soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:7:8-7:12 args=["960 s"]: critical path
+warning OZN901 portion soup.ozen:7:29-7:40: portion
+result ok errors=0 warnings=1 infos=1
+```
+
+The soup weighs 700 g for two servings, 350 g a serving, with 1.5 g of salt a serving.
 
 ## Value arguments
 
@@ -555,9 +786,14 @@ result ok errors=0 warnings=0 infos=2
 
 The volume of an absorbing food is the two volumes summed, which a capacity compares
 ([Capacities](#capacities)). `simmer` keeps its liquid: the liquid is an item of its list, as
-in `simmer([onion, dashi], 15 min)`, and stays in the result. A food parameter that is neither
-the subject nor named by `separates` or `absorbs`, as the seasoning of `season`, is consumed by
-the step and adds nothing to the result's amount. A food the subject absorbs or consumes stays
+in `simmer([onion, dashi], 15 min)`, and stays in the result. `season` absorbs its seasoning,
+so cabbage of 200 g seasoned with 3 g of salt weighs 203 g, and the salt counts in the
+`concentration` of a dish ([Dishes](#dishes)). A food counted in `pcs` is summed through its
+`unitWeight` (a tomato of 1 pcs seasoned with 3 g of salt weighs `153..203 g`); one without a
+`unitWeight` is `densityMissing` (TYP002) when it is seasoned, and its amount written in grams,
+or a `unitWeight` in its `props`, gives it a mass. A food parameter that is neither the subject nor
+named by `separates` or `absorbs` is consumed by the step and adds nothing to the result's
+amount. A food the subject absorbs or consumes stays
 in it for safety as a leaf of its own, checked at its own doneness and with its own soil: it
 keeps the doneness it had, and a step whose effect raises the result's doneness raises its own,
 so raw chicken soaked into cooked rice is `undercooked` until the rice is cooked again, and
@@ -929,6 +1165,10 @@ Its fields are the fields of `type Options` in `std`:
 | `allow`, `warn`, `deny` | lists of diagnostic names whose severity to change, written as names: `allow: [vagueAmount]` | `--allow`, `--warn`, `--deny` |
 | `longWait` | the time a finished food may wait for its plate before the schedule reports `SCH008`; `30 min` by default | |
 
+`options NAME : TYPE { ... }` is a block of one's own type, which must be `Options` or extend
+it (`type`, TYP015, otherwise): its fields are those of `TYPE`, and the checks of `TYPE` run on
+it ([Definitions](#definitions), `type`). `options NAME { ... }` is of the type `Options`.
+
 A flag replaces the same field of the block. A severity is decided in this order, later
 wins: its default, the block, the flags, the innermost annotation in the code. A name in
 `allow`, `warn` or `deny` that is no diagnostic, category or group is `unknownDiagnostic`
@@ -938,7 +1178,9 @@ block or a condition flag makes the level 1 when there is no kitchen.
 `diners` lists the people at the table. Its length must be the number of people
 (`peopleCount` otherwise). Each `Diner` has `picks`, the names it chooses, and `allergies`,
 the allergens it must not get. Every `plate` is checked against the allergies of the diners
-who get it.
+who get it. A pick names a recipe or a bought food (an ingredient or an alias); a name of
+another kind, such as a menu, a vessel, a trait or a dish, is `axisValue` (TYP013), and an
+undefined name `undefined`.
 
 `choose perPerson from { ... }` offers alternatives: `make r` is named by the recipe `r`,
 and `buy X amount` by the type `X`. Each diner's `picks` must name exactly one alternative
@@ -1243,9 +1485,9 @@ result ok errors=0 warnings=0 infos=2
 
 A library declares what recipes use: `dimension`, `unit`, `axis`, `enum`, `trait`,
 `ingredient`, `kind`, `vessel`, `dirt`, `alias`, `rule`, `property`, `source`, `action`,
-`type`. Each kind of declaration has a fixed list of fields; another field, or a bare word
-in the body, is `unknownField`. `ozen debug fields` prints the list with the type of each
-field. Every name in a definition must resolve, also in a definition that nothing uses.
+`type`, and `dish` ([Dishes](#dishes)). Each kind of declaration has a fixed list of fields;
+another field, or a bare word in the body, is `unknownField`. `ozen debug fields` prints the
+list with the type of each field. Every name in a definition must resolve, also in a definition that nothing uses.
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -1351,6 +1593,15 @@ hot, boiling }`. A value may declare arguments with their types, as
 `pieces(style: CutStyle, size: Length)` ([Value arguments](#value-arguments)). A program's
 own axis may take any name the program does not already use, `shape` and `prep` included.
 
+**`alias`**: `alias NAME = TYPE` names one food in a state or a part
+(`alias CookedRice = Rice<doneness: done>`, `alias PorkBelly = Pork<belly>`), or candidates
+joined with `|` (`alias Meats = Pork | Beef`). The states written are checked as in a result
+type: a name that is no axis of the food is `undefined`, and a value that is not a value of its
+axis `axisValue` (TYP013). A parameter `x: Rice<...>` takes an alias of `Rice`, and a key of
+`concentration` counts the foods of an alias. An alias of a mixture or an assembly
+(`alias OnionSoup = Mixture<contains Onion>`) is `removedSyntax`: a dish names it, with the type
+as its `food` ([Dishes](#dishes)).
+
 **`unit`**: `unit min : Time = 60 s` declares a unit of a dimension. A unit is looked up only
 after a number (`5 min`), so a recipe, a value or a parameter named like a unit does not
 hide it.
@@ -1375,7 +1626,9 @@ default (`= 1`), as `type Options` in `std`. A type can extend another
 
 A check runs on the options block that `--options` selects, when the block's type is the type
 of the check or extends it. An options block of your own type is written
-`options NAME : TYPE { ... }`. The condition compares two values with `<`, `<=`, `>` or `>=`; a
+`options NAME : TYPE { ... }`. A check with a code in a type that is not `Options` and does not
+extend it would never run, and is `checkForm` (TYP037); a dish has checks of its own
+([Dishes](#dishes)). The condition compares two values with `<`, `<=`, `>` or `>=`; a
 value is a number, a quantity, a field of the block such as `cooks` (its default when the block
 leaves it out), or `kitchen.ENTRY.FIELD`. A check that reads `kitchen` runs only with a kitchen.
 When the condition does not hold, the check reports a diagnostic with its own code and name at
@@ -1606,7 +1859,9 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 (`fixedSeverity`, SAF002).
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
-takes one of them. On a recipe they apply where its dish is plated. A `property` whose value is a
+takes one of them. On a recipe they apply where its dish is plated. `@chilled` and `@frozen`
+hold a food cold and do not chill it; a dish that must be served cold says so with `serve:`
+([Dishes](#dishes)). A `property` whose value is a
 serving annotation can be written as one: `std` has `@whileWarm`, `@piping`, `@beforeMelts` and
 `@justBeforeServe`. With a kitchen, a held dish occupies its equipment in the schedule
 (`hold` lines).
