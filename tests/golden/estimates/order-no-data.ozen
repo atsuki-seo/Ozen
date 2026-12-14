@@ -1,0 +1,42 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        done: 20..30 min
+      }
+    }
+  }
+}
+ingredient Gourd : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Leek : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      fry {
+        done: 1..2 min
+      }
+    }
+  }
+}
+recipe rawWithout {
+  ingredients { taro: 300 g, gourd: 300 g }
+  let first = taro |> simmer(30 min)
+  let both = [first, gourd] |> simmer(30 min)
+}
+recipe heatedWithout {
+  ingredients { taro: 300 g, gourd: 300 g }
+  let first = gourd |> simmer(1 min)
+  let both = [first, taro] |> simmer(30 min)
+}
+recipe otherAction {
+  ingredients { taro: 300 g, leek: 300 g }
+  let first = leek |> fry(1 min)
+  let both = [first, taro] |> simmer(30 min)
+}

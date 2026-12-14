@@ -1,0 +1,5 @@
+info SCH009 criticalPath order-no-data.ozen:28:8-28:18 args=["3600 s"]: critical path
+info SCH009 criticalPath order-no-data.ozen:33:8-33:21 args=["1860 s"]: critical path
+info SCH009 criticalPath order-no-data.ozen:38:8-38:19 args=["1860 s"]: critical path
+result ok errors=0 warnings=0 infos=3
+exit 0
