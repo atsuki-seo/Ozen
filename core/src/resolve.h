@@ -132,6 +132,7 @@ void ozni_resolve_kind(ozni_resolver *r, ozni_ref_place place, ozni_index name, 
 void ozni_field_lines(ozni_buf *out);
 void ozni_annotation_lines(ozni_buf *out);
 bool ozni_uses_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index entry);
+bool ozni_written_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index type);
 bool ozni_project_reserved(const ozni_project *pr, const ozni_module *m, const ozni_node *decl);
 const ozni_node *ozni_project_node(const ozni_project *pr, ozni_index file, ozni_index i);
 bool ozni_render_definitions(const ozni_project *pr, ozni_buf *b);

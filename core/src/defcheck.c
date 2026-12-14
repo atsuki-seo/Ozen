@@ -282,7 +282,8 @@ static bool part_declared(const checker *k, ozni_index name) {
   return false;
 }
 
-static void requirement(checker *k, ozni_index type, uint32_t depth) {
+static bool written_states(checker *k, ozni_index type, bool tell, uint32_t depth) {
+  bool sound = true;
   for (ozni_index ta = own(k, type)->first; ta != 0; ta = own(k, ta)->next) {
     for (ozni_index alt = own(k, ta)->kind == OZNI_N_TypeArgs ? own(k, ta)->first : 0; alt != 0;
          alt = own(k, alt)->next) {
@@ -292,36 +293,78 @@ static void requirement(checker *k, ozni_index type, uint32_t depth) {
         decl_ref named;
         if (an->kind == OZNI_N_ContainsArg) {
           if (an->first != 0 && depth < 32) {
-            requirement(k, an->first, depth + 1);
+            sound = written_states(k, an->first, tell, depth + 1) && sound;
           }
         } else if (an->kind == OZNI_N_BareArg) {
           if (!ozni_defcheck_find_decl(k, k->mod, an->text, &named) && !part_declared(k, an->text)) {
-            ozni_resolve_undefined(&k->r, an->text, an->span.start, end);
+            sound = false;
+            if (tell) {
+              ozni_resolve_undefined(&k->r, an->text, an->span.start, end);
+            }
           }
-        } else if (an->kind == OZNI_N_StateArg && ozni_resolve_name(&k->r, an->text, an->span.start, end) &&
-                   ozni_defcheck_find_decl(k, k->mod, an->text, &named)) {
+        } else if (an->kind == OZNI_N_StateArg) {
+          if (!(tell ? ozni_resolve_name(&k->r, an->text, an->span.start, end) : true) ||
+              !ozni_defcheck_find_decl(k, k->mod, an->text, &named)) {
+            sound = false;
+            continue;
+          }
           const ozni_node *v = an->first != 0 ? own(k, an->first) : nullptr;
           if (v != nullptr && v->kind == OZNI_N_Call && v->first != 0) {
             v = own(k, v->first);
           }
           if (nd(k, named.file, named.node)->kind != OZNI_N_Axis) {
-            ozni_resolve_kind(&k->r, OZNI_REF_AXES, an->text, an->span.start, end);
+            sound = false;
+            if (tell) {
+              ozni_resolve_kind(&k->r, OZNI_REF_AXES, an->text, an->span.start, end);
+            }
           } else if ((is(text(k, an->text2), "lacks") || is(text(k, an->text2), "has")) &&
                      !is(text(k, nd(k, named.file, named.node)->text2), "set")) {
+            sound = false;
             const char *src = k->pr->c->srcs[k->file].text;
             uint32_t from = end;
             while (from < an->span.end && src[from] == ' ') {
               from++;
             }
             ozni_str args[2] = {text(k, an->text), {src + from, an->span.end - from}};
-            report(k, OZNI_D_TYP_axisValue, an, args, 2);
+            if (tell) {
+              report(k, OZNI_D_TYP_axisValue, an, args, 2);
+            }
           } else if (v != nullptr && v->kind == OZNI_N_Name && !ozni_defcheck_axis_has(k, named, v->text)) {
+            sound = false;
             ozni_str args[2] = {text(k, an->text), text(k, v->text)};
-            report(k, OZNI_D_TYP_axisValue, v, args, 2);
+            if (tell) {
+              report(k, OZNI_D_TYP_axisValue, v, args, 2);
+            }
           }
         }
       }
     }
+  }
+  return sound;
+}
+
+static void written_type(checker *k, ozni_index type) {
+  const ozni_node *t = own(k, type);
+  if (t->kind == OZNI_N_UnionType || t->kind == OZNI_N_TupleType) {
+    for (ozni_index m = t->first; m != 0; m = own(k, m)->next) {
+      written_type(k, m);
+    }
+  } else if (t->kind == OZNI_N_TypeRef && food_type(k, (decl_ref){k->mod, k->file, 0}, type)) {
+    written_states(k, type, true, 0);
+  }
+}
+
+bool ozni_written_sound(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index type) {
+  checker k = {.pr = pr, .mod = mod, .file = file};
+  return written_states(&k, type, false, 0);
+}
+
+static void bought(checker *k, ozni_index node, uint32_t depth) {
+  for (ozni_index c = own(k, node)->first; depth < 256 && c != 0; c = own(k, c)->next) {
+    if (own(k, node)->kind == OZNI_N_Buy && own(k, c)->kind == OZNI_N_TypeRef) {
+      written_type(k, c);
+    }
+    bought(k, c, depth + 1);
   }
 }
 
@@ -330,33 +373,12 @@ static void types(checker *k, ozni_index type, ozni_ref_place place) {
   if (kind == OZNI_N_TypeRef) {
     kind_at(k, place, type);
     if (food_type(k, (decl_ref){k->mod, k->file, 0}, type)) {
-      requirement(k, type, 0);
+      written_states(k, type, true, 0);
     }
   } else if (kind == OZNI_N_ListType || kind == OZNI_N_OptionalType || kind == OZNI_N_UnionType ||
              kind == OZNI_N_RangedType) {
     for (ozni_index c = own(k, type)->first; c != 0; c = own(k, c)->next) {
       types(k, c, place);
-    }
-  }
-}
-
-static void report_at(checker *k, ozni_diag_id id, uint32_t start, uint32_t end, const ozni_str *args, uint16_t nargs);
-
-static void removed_axes(checker *k, ozni_index type, uint32_t depth) {
-  for (ozni_index ta = own(k, type)->first; depth < 32 && ta != 0; ta = own(k, ta)->next) {
-    for (ozni_index alt = own(k, ta)->kind == OZNI_N_TypeArgs ? own(k, ta)->first : 0; alt != 0;
-         alt = own(k, alt)->next) {
-      for (ozni_index a = own(k, alt)->first; a != 0; a = own(k, a)->next) {
-        const ozni_node *an = own(k, a);
-        decl_ref named;
-        ozni_str args[2];
-        if (an->kind == OZNI_N_ContainsArg && an->first != 0) {
-          removed_axes(k, an->first, depth + 1);
-        } else if (an->kind == OZNI_N_StateArg && ozni_removed_named(OZNI_RK_AXIS, text(k, an->text), args) &&
-                   !ozni_defcheck_find_decl(k, k->mod, an->text, &named)) {
-          report_at(k, OZNI_D_SYN_removedSyntax, an->span.start, an->span.start + args[0].len, args, 2);
-        }
-      }
     }
   }
 }
@@ -372,7 +394,7 @@ static void results(checker *k, ozni_index decl) {
     if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
         nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
       kind_at(k, OZNI_REF_FOOD, t);
-      removed_axes(k, t, 0);
+      written_states(k, t, true, 0);
     }
   }
 }
@@ -1545,8 +1567,17 @@ static void declaration(checker *k, ozni_index decl) {
     defaults(k, decl);
   } else if (kind == OZNI_N_Kitchen) {
     kitchen(k, decl);
-  } else if (kind == OZNI_N_Alias && own(k, decl)->first != 0) {
-    removed_axes(k, own(k, decl)->first, 0);
+  } else if (kind == OZNI_N_Alias) {
+    ozni_index target = own(k, decl)->first;
+    while (target != 0 && own(k, target)->kind == OZNI_N_Annotation) {
+      target = own(k, target)->next;
+    }
+    if (target != 0) {
+      written_type(k, target);
+    }
+  }
+  if (kind == OZNI_N_Recipe || kind == OZNI_N_Menu) {
+    bought(k, decl, 0);
   }
 }
 

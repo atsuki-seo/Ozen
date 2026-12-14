@@ -6774,7 +6774,7 @@ static void diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node
 
 void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f, ozni_index file,
                             const ozni_node *at) {
-  if (f == nullptr || f->file == NONE) {
+  if (f == nullptr || f->file == NONE || !ozni_written_sound(s->pr, mod_at_node(s, tfile, type), tfile, type)) {
     return;
   }
   uint32_t nalts = 0;

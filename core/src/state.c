@@ -1900,12 +1900,25 @@ static void check_states_in(sema *s, ozni_index file, ozni_index anode, ozni_ind
   }
 }
 
+static void check_bought_in(sema *s, ozni_index file, ozni_index node, uint32_t depth) {
+  const ozni_node *n = nd(s, file, node);
+  for (ozni_index c = n->first; depth < 256 && c != 0; c = nd(s, file, c)->next) {
+    if (n->kind == OZNI_N_Buy && nd(s, file, c)->kind == OZNI_N_TypeRef) {
+      check_states_in(s, file, 0, c, 0);
+    } else {
+      check_bought_in(s, file, c, depth + 1);
+    }
+  }
+}
+
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl) {
   bool action = nd(s, file, decl)->kind == OZNI_N_Action;
   for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
     ozni_node_kind k = nd(s, file, c)->kind;
     if (k != OZNI_N_Block && k != OZNI_N_Steps) {
       check_states_in(s, file, action && k == OZNI_N_Output ? decl : 0, c, 0);
+    } else if (!action) {
+      check_bought_in(s, file, c, 0);
     }
   }
 }

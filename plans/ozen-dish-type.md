@@ -573,6 +573,15 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   with a body), which is not a recipe's result.
 - P2-1: how many goldens write an alias or a result type with a name that is no axis or a value not of its axis, and
   so gain `NAM001` or `TYP013` (expected: a few of `silent/` and `typeargs/`); the count is written here.
+  Found (P2-1): none gains a diagnostic; one golden changes, `removed/axis-prep`, whose result type writes the removed
+  axis `prep` (`SYN018`, as before) and so loses its `TYP019`. The function is the check that a parameter's type
+  already had, `written_states` of `core/src/defcheck.c` (a state's name resolved, `TYP029` for a name of another
+  kind, `TYP013` for `has` or `lacks` on an axis that is not a set and for a value not of its axis, a bare word an
+  ingredient, a trait or a part, the `contains` inside), now called for an alias's target, a result type and the type
+  of a `buy` in a body; it replaces `removed_axes`, since a removed axis is reported through the same undefined name.
+  The arguments of a value stay with `core/src/state.c` (`check_state_call`), which now walks the `buy`s of a body
+  too. The result check skips a type for which `ozni_written_sound` (the same function, silent) is false; an error
+  in the arguments of a value does not skip it, as at the range start.
 - P2-2: which field kind of `core/src/fields.def` holds `food` (a type, written as after `->`) and `concentration` (a
   section whose keys are names); if none, the kind added and its line in `reference/language.md`'s table of field
   kinds.
@@ -1214,6 +1223,10 @@ change §3, §4 and §5 directly.
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gates P0 and P1 (one push): `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2172 contexts, 64315 runs, 0 differ, 0 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `d3a986b6`; ci.yml run 49186790805 and agents.yml run 49186790849 succeeded.
+- Changed output: tests/golden/typeargs/alias-states.ozen | * | new golden: an alias's target names no axis (NAM001), a value not of its axis or has on an axis that is not a set (TYP013), also inside contains (S82)
+- Changed output: tests/golden/result/written-states.ozen | * | new golden: a result type with a name that is no axis or a value not of its axis gives NAM001 or TYP013 and no TYP019 or TYP026 (S83)
+- Changed output: tests/golden/menus/buy-states.ozen | * | new golden: the states of a buy in a body are checked, the axis and value names (NAM001, TYP013) and the arguments of a value (NAM001, TYP001) (S58)
+- Changed output: tests/golden/removed/axis-prep.ozen | * | the result type writes the removed axis prep, so it is not compared and loses its TYP019 (D16, S83)
 
 ---
 
