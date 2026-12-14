@@ -252,7 +252,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   seasoned food and is a leaf of the share; at the range start this changes the amounts of 24 inputs and no
   diagnostic (probe `audit6/seasabs`), and a seasoned food counted in `pcs` gets a range of mass through its
   `unitWeight` (a tomato of 1 pcs seasoned with 3 g of salt is `153..203 g`, found at P3-2) or, without one, `TYP002` naming the seasoned food (probe
-  `audit6/pcs`). A food parameter that names neither `separates` nor `absorbs` stays consumed as plan 3 left it, adds
+  `audit6/pcs`); the seasoning is summed the same way, so one written by volume without a `density` (`salt: 1 tsp`,
+  `miso: 20 ml`) or in `pcs` without a `unitWeight` gives `TYP002` naming the seasoning, as a food of a mixing step
+  does (found at P5-3). A food parameter that names neither `separates` nor `absorbs` stays consumed as plan 3 left it, adds
   no mass, and is not counted; the golden `actiondef/consumed-param`, which showed it with `season`, shows it with an
   action of its own. (Decided by recommendation in the campaign, 2026-12-14; reason: review plan34's recommendation
   (the whole dish's mass, separated media out, absorption in, no evaporation, no composition data such as the salt of
@@ -297,8 +299,10 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   `make`: `servings`, `mass`, `volume` (through `ozni_sema_to_mass` and `ozni_sema_to_volume`, `G-CORE-LEDGER`) and
   `mass(TYPE)` (the mass of the leaves the key matches, as D9 counts them); another name (an options field,
   `kitchen.…`) is `TYP037`. The check runs at each `make` of a recipe that names the dish, after the result check, and
-  reports at the recipe's `-> NAME` with its own code and name; the core keeps one diagnostic per position and code
-  (`diag_once_at`, `core/src/sema.c:43`), so two `make`s that fail one check give one line, as `TYP019` does. A leaf
+  reports at the recipe's `-> NAME` with its own code and name; the core keeps one diagnostic per position, code
+  and arguments (`diag_once_at`, `core/src/sema.c:43`), so two `make`s that fail one check give one line (a check's
+  report has no arguments), and two `make`s whose results fail the dish's `food` with different values give a line
+  each, as `TYP019` does (`dish/made-twice`; found at P5-3). A leaf
   whose mass is unknown gives `ASM012`, one whose volume is unknown `ASM011`, and the check does not run. A `check` with
   a code in a `type` that is not `Options` and does not extend it, which no options block can select, is `TYP037` at
   the check, since it would never run; one without a code keeps `TYP036` alone; a type whose name is reserved
@@ -394,7 +398,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   - `OZNI_DIAG(ASM012, ASM, massUnknown, INFO)`: a leaf whose mass is unknown where a dish reads masses (D9, D11);
     args: ingredient, recipe.
   - `OZNI_DIAG(TYP042, TYP, serveTemperature, ERROR)`: a leaf above the written serving temperature, or an annotation
-    that disagrees with it (D10); args: value, written, leaf's `temp` or the annotation.
+    that disagrees with it (D10); args: value, written, leaf's `temp` or the annotation's hold, and `food` or
+    `annotation`, which the phrases select on so that an annotation's message says the annotation is wrong (the
+    last argument added at P5-3).
   Every other fault reuses a code: `TYP001`, `TYP002`, `TYP013`, `TYP014`, `TYP015`, `TYP019`, `TYP026`, `TYP029`,
   `TYP031`, `TYP036`, `TYP037`, `PKG013`, `PKG014`, `NAM001`, `NAM004`, `NAM023`, `ASM011`, `SCH005`, `SYN018`. No
   code is retired. (Decided by recommendation in the campaign, 2026-12-14; reason: one code per new fault, as C2 and
@@ -510,7 +516,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - `core/src/diag_codes.def` has 164 rows ending at `SAF007`; the last codes of the categories are `TYP040`, `SYN018`,
   `NAM024`, `SAF007`, `PKG014`, `SCH013` (and the std's `SCH101`), `REC008`, `ASM011`. `core/src/removed.def` has 25
   rows, of kinds `BLOCK`, `TOKEN`, `CLAUSE`, `FIELD`, `CALL`, `AXIS`, `ARGS`, `OUTPUT`, `STRING`, `TRAIT`; the row
-  `KITCHEN_OPTIONS` names `kitchen : Options`. The core keeps one diagnostic per position and code
+  `KITCHEN_OPTIONS` names `kitchen : Options`. The core keeps one diagnostic per position, code and arguments
   (`diag_once_at`, `core/src/sema.c:43`).
 - `scripts/layer-exceptions.txt` has no exception; `scripts/check-layers.py:20` is `PLANS = ("P4", "P5")`;
   `scripts/test-check-layers.sh` writes `P4` in the cases `exception-plan-p3` (`:214`), `exception-used` (`:80`) and
@@ -797,7 +803,10 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   cabbage and 3 g of salt give `203 g` (probe `p4now/t6`).
 - **S37** The salt of a seasoned food counts in its dish's concentration.
 - **S38** A food counted in `pcs` without `unitWeight` and seasoned gives `TYP002` naming the seasoned food, as an
-  absorbing step does (plan 3's S56); one with `unitWeight` gets a range of mass (probe `audit6/pcs`).
+  absorbing step does (plan 3's S56); one with `unitWeight` gets a range of mass (probe `audit6/pcs`). The seasoning's
+  side is summed the same way: a seasoning written by volume without a `density` (`salt: 1 tsp`, `miso: 20 ml`) or
+  in `pcs` without a `unitWeight` gives `TYP002` naming the seasoning, as a food of a mixing step does (found at
+  P5-3).
 
 ### 4.5 The serving temperature
 
@@ -812,7 +821,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S44** A plate of a value of a dish with `serve: chilled` waits in a `Chilling` unit as `@chilled` does: with `-k
   home` and a one-unit fridge, two such plates give `SCH005` (probe 11a's form without `@chilled`).
 - **S45** `@frozen` on a plate of a value of a dish with `serve: chilled` is `TYP042` at the annotation; `@chilled`
-  there adds nothing.
+  there adds nothing. With `serve: frozen`, `@chilled` is `TYP042` and `@frozen` adds nothing, and the plate waits in
+  a `Freezing` unit (found at P5-3).
 - **S46** `@chilled` on a plate of a value of no dish keeps its meaning: probe 11a's hot soup plated `@chilled`
   passes, as at the range start.
 
@@ -890,7 +900,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   at the range start (`G-DT-TIME`).
 - **S80** The estimates change only `ASM010`, the codes of `EST` and the times (`G-API-ESTIMATES-LAYER`): `TYP014`,
   `TYP041` and `TYP042` of a dish are the same with `--estimates off`.
-- **S81** `TYP041`, `TYP042` and a dish's check are the same whatever `--emit` asks (`G-API-EMIT-SAME`).
+- **S81** `TYP041`, `TYP042` and a dish's check are the same whatever `--emit` asks (`G-API-EMIT-SAME`) and whatever
+  `--format` asks (`G-API-FORMATS`).
 
 ### 4.11 Found by the audit of the first draft
 
@@ -901,7 +912,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   mass (`actiondef/consumed-param`, rewritten with an action of its own).
 - **S85** A dish declared in another module is used after `import` as a dish of the file is, and a `local dish` used
   from another module is `NAM001`.
-- **S86** A bundle of a package with a dish gives the diagnostics of the package itself.
+- **S86** A bundle of a package with a dish gives the diagnostics of the package itself, the dish's `liquid`,
+  `concentration`, `serve` and `check` included. The code of a user's check is printed `book:OZN901` when the package
+  is checked and `OZN901` when the bundle file is, since the bundle's modules are its own (found at P5-3).
 - **S87** A recipe run as the entry (`check`, `build`) with a result type naming a dish is judged with its own
   servings.
 - **S88** An action whose output `->` names a dish is `TYP029`.
@@ -914,7 +927,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S92** `freeze(x, time)` gives `x<temp: frozen>`, uses a `Freezing` unit, and gives no `TYP039` beside `chill`
   (`debug std-check`).
 - **S93** A leaf without the axis `temp` and a `Seasoning` leaf are not judged by `serve:`: a chilled salad salted
-  or dressed after chilling gives no `TYP042`, and cornflakes mixed in after chilling do.
+  or dressed after chilling gives no `TYP042`, and cornflakes mixed in after chilling do. The std's `Seasoning`s are
+  nine (`Miso`, `Dashi`, `Salt`, `Pepper`, `Oil`, `CurryRoux`, `WorcesterSauce`, `Dressing`, `Sugar`), so 400 ml of
+  dashi and oil added after `chill` give no `TYP042` either (found at P5-3; §8).
 - **S94** A check in a type whose name is reserved (`NAM024`) gives no `TYP037`.
 - **S95** A dish's check that reads `mass` of a value with a leaf of unknown mass gives `ASM012`, and the check does
   not run.
@@ -922,6 +937,30 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   known gives `TYP020` at the recipe's `-> NAME`, and the check does not run (found at P2-9).
 - **S97** The `TYPE` of `mass(TYPE)` in a dish's check is a key of `concentration`: undefined, `NAM001`; of another
   kind, `TYP029`; and the check does not run (found at P2-9).
+
+### 4.13 Found by the audit of the coverage (P5-3)
+
+- **S98** The names the core takes from the std for this plan are reserved: a user's `type Pick`, `enum ServeTemp`
+  or `trait Seasoning` is `NAM024`.
+- **S99** A step written in the menu after `make` (`make r |> rest(1 min)`) keeps the value a value of the dish, so
+  its plate is judged by the dish (`TYP014`); a value combined with another food in the menu is a new food of no
+  dish, so its plate is not judged by `serve:` (cornflakes on a chilled salad give no `TYP042` there).
+- **S100** A sample declares dishes, and the renderers' gate renders a dish's diagnostic with its real arguments in
+  ja and en (`samples/dishLunch`: `TYP041` as a possible violation).
+- **S101** `TYP042`'s last argument is `food` for a food above the dish's temperature and `annotation` for an
+  annotation of the plate that asks for another hold, and the message of each case says which is wrong, in ja and
+  en.
+- **S102** A dish's `liquid` takes a `Bool` (`liquid: 1` and `liquid: yes` are `TYP015`), and a range of
+  `concentration` is closed (`Salt: 0.5 %..` is `TYP015`).
+- **S103** A dish named inside a dish, as another dish's `food`, as a key of `concentration` or in `mass(TYPE)`, is
+  `TYP029`; a dish in a tuple result is judged at the `make` as a single result is.
+- **S104** `freeze` of a food without the axis `temp` is `TYP027`, `freeze(x, 0 s)` is `TYP012`, and a kitchen
+  without a `Freezing` unit is `KIT002`.
+- **S105** A pick may name an alias of a bought food: `picks: [CookedRice]` matches a bought `CookedRice`.
+- **S106** A `local dish` is not listed in the definitions.
+- **S107** A dish named like an ingredient of the std (`dish Onion`) overrides it (`NAM006`), and the ingredient
+  named after it in the same file then names the dish (`TYP029`).
+- **S108** A recipe run as the entry is not plated, so neither `serve:` nor `liquid: true` of its dish is judged.
 
 ### 4.12 The changed outputs (predicted; §9 holds the lines)
 
@@ -940,6 +979,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | the 11 goldens written `kitchen NAME : TYPE` with a type of options | the word `options`, same positions; their `debug ast` contexts print an options block | 3 | S64 |
 | `removed/*` goldens added for D12 and D14 | `SYN018` with the replacement | 4 | S67, S69 |
 | `typeargs/alias-states` (found at P4-2) | its alias of a mixture moves to a dish's `food`: the `NAM001` inside `contains` moves five columns | 4 | S71 |
+| new goldens of P5-3 (`dish/reserved-names`, `dish/value-after-menu-step`, `dish/field-values`, `dish/dish-names`, `dish/ingredient-name`, `dish/entry-unplated`, `actions/freeze-misuse`, `people/pick-alias`, `bundle/dish-bundled`) and the sample `dishLunch` | pin what the dish does, found by the audit; a user's `type Pick`, `enum ServeTemp` or `trait Seasoning` is `NAM024` | 5 | S86, S98–S108 |
+| the goldens of the dish that P5-3 widens (`dish/serve-leaves`, `dish/modules`, `bundle/dish`, `dish/entry`, `dish/serve-hold`, `dish/serve-annotation`, `dish/made-twice`, `dish/check-levels`, `actions/season-pcs`) | more cases in the same files | 5 | S16, S38, S44, S45, S52, S85–S87, S93 |
+| every output that reports `TYP042` | the last argument `food` or `annotation` | 5 | S101 |
 
 ---
 
@@ -1010,7 +1052,8 @@ test ! -e core/src/dish.c && echo "entry-names: $(git grep -nwE \
 | `G-CORE-CURRENT-SYNTAX` | `checks` | S64, S71: the rows of D12 and D14 make every old form in a tracked file fail |
 | `G-CORE-UNKNOWNS` | `lint` | S34, S54, S95: a mass or a volume left unknown in a dish is reported (`ASM012`, `ASM011`) |
 | `G-CORE-LANG-ITEMS` | `lint` | the lang items of `chilled`, `frozen` and `foam` and the lines of `scripts/lang-items-allow.txt` (D8, D10) |
-| `G-API-EMIT-SAME` | `checks` | S81 |
+| `G-API-EMIT-SAME`, `G-API-FORMATS` | `checks` | S81: the dish's diagnostics are the same whatever `--emit` and `--format` ask (`G-API-FORMATS` added at P5-3) |
+| `G-REND-OUTPUTS` | `checks` | S100: the sample `dishLunch` renders a dish's diagnostic with real arguments in ja and en, without fallbacks or identifiers |
 | `G-API-ESTIMATES-LAYER` | `checks` | S19, S80 |
 | `G-API-SCHEMA` | `checks` | S12, S65: the JSON of the definitions, with a dish and the sections of values, validates against the unchanged schema |
 | `G-STD-PHRASES` | `checks` | S74, S92: the phrases of the codes and of `freeze` |
@@ -1051,7 +1094,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | goldens `actions/season-absorbs`, `dish/concentration-seasoned`, `actions/season-pcs` (probe `audit6/pcs`), `actiondef/consumed-param` (existing, rewritten) | S36–S38, S84 | P3-2 |
 | goldens `people/pick-kind`, `people/pick-undefined`, `people/pick-unoffered` | S60–S62 | P3-3 |
 | `G-STD-CHECK`; `G-STD-LISTS`; `grep -c 'trait Dish' stdlib/prelude.ozen` and `grep -c 'id: Dish}' spec/coverage/concept-lists.yaml` are 0 | S63 | P3-4 |
-| `G-DT-SAME` (the moved goldens have no line but their `debug ast` contexts); `git grep -nE '^kitchen [A-Za-z]+ *: *[A-Z]' -- '*.ozen' ':!tests/golden/removed'` lists only the blocks of `config/kitchen-annotation` and `defs/kitchen-forms` typed with `Kitchen`, `Cleanup`, `Trip`, `Nosuch` or `Onion` | S64 | P3-5 |
+| `G-DT-SAME` (the moved goldens have no line but their `debug ast` contexts); `git grep -nE '^kitchen [A-Za-z]+ *: *[A-Z]' -- '*.ozen' ':!tests/golden/removed'` lists only the blocks of `config/kitchen-annotation`, `defs/kitchen-forms` and `config/kitchen-plain` (added at P4-1) typed with `Kitchen`, `Cleanup`, `Trip`, `Nosuch` or `Onion` | S64 | P3-5 |
 | golden `defs/value-slots` (`--format json --emit definitions`); `G-API-SCHEMA`; `G-STD-STATIC`; `G-STD-LISTS`; `G-REND-TESTS` (the settings page) | S65, S66 | P3-6 |
 | goldens `removed/kitchen-typed-options`, `config/kitchen-plain` (existing form) | S67, S68 | P4-1 |
 | goldens `removed/alias-spec` (a `Mixture`, an `Assembly` and a candidate `Mixture`, beside aliases of a state, a part and candidates), `decl/alias` (existing) | S69, S70 | P4-2 |
@@ -1084,7 +1127,7 @@ is red when added, before the declaration exists, and needs no line.
 | S13 | normal | golden `dish/food-mismatch` | skip the result check for a dish | P2-3 |
 | S14 | normal | golden `dish/food-contains` (and `p4now/t11` inline, same code) | report `TYP019` for `contains` | P2-3 |
 | S15 | path | golden `dish/shared` (two recipes, one fails) | judge the first recipe only | P2-3 |
-| S16 | path | golden `dish/made-twice` (`make r` and `make r(servings: 4)` with a `food` that reads a value argument) | judge the dish once per recipe | P2-3 |
+| S16 | path | golden `dish/made-twice` (`make r` and `make r(servings: 4)` with a `food` that reads a value argument; a third `make` that fails with another value, a line of its own, added at P5-3) | judge the dish once per recipe | P2-3, P5-3 |
 | S17 | not applied | golden `dish/food-undefined` | skip the check of written types for `food` | P2-3 |
 | S18 | normal | golden `dish/liquid-flat` | read `liquid` as false | P2-4 |
 | S19 | path | golden `dish/liquid-flat` with `--estimates off` | decide the liquid from the flow request | P2-4 |
@@ -1106,21 +1149,21 @@ is red when added, before the declaration exists, and needs no line.
 | S35 | normal | golden `dish/concentration-trait` | match the type name only | P2-5 |
 | S36 | normal | golden `actions/season-absorbs` (probe `p4now/t6`) | keep `season` without `absorbs` | P3-2 |
 | S37 | path | golden `dish/concentration-seasoned` | leave the held leaf out of the share | P3-2 |
-| S38 | not applied | golden `actions/season-pcs` (with and without `unitWeight`) | sum without converting | P3-2 |
+| S38 | not applied | golden `actions/season-pcs` (with and without `unitWeight`; `salt: 1 tsp` and `miso: 20 ml` as the seasoning, added at P5-3) | sum without converting | P3-2, P5-3 |
 | S39 | not applied | golden `dish/serve-field` (`hot`, `warm`, `cold`) | accept every value of `temp` | P2-6 |
 | S40 | normal | golden `dish/serve-chilled` (probe 11a's salad) | compare the first leaf only | P2-6 |
 | S41 | not applied | golden `dish/serve-chilled` (a chilled salad, an initially chilled milk) | report every plate | P2-6 |
 | S42 | bounds | golden `dish/serve-frozen` | compare `frozen` with `<= chilled` | P2-6 |
 | S43 | time | golden `dish/serve-held` | let the `@chilled` hold set `temp` | P2-6 |
-| S44 | path | golden `dish/serve-hold` (`-k home`, `SCH005`) | attach no hold for `serve:` | P2-7 |
-| S45 | not applied | golden `dish/serve-annotation` | ignore the annotation | P2-7 |
+| S44 | path | golden `dish/serve-hold` (`-k home`, `SCH005`; a dish with `serve: frozen` held in the freezer, added at P5-3) | attach no hold for `serve:` | P2-7, P5-3 |
+| S45 | not applied | golden `dish/serve-annotation` (`@chilled` on a dish with `serve: frozen`, added at P5-3) | ignore the annotation | P2-7, P5-3 |
 | S46 | not applied | golden `serve/chilled-no-dish` (probe 11a) | check `temp` for every `@chilled` | P2-7 |
 | S47 | normal | golden `dish/check` | drop `check` lines in a dish | P2-9 |
 | S48 | normal, bounds | golden `dish/check-names` (`mass <= 400 g` with 700 g for 2; `mass(Salt)`; `servings`) | read the whole mass | P2-9 |
 | S49 | not applied | golden `dish/check-names` (`cooks`, `kitchen.floor.capacity`) | read options fields in a dish | P2-9 |
 | S50 | path | golden `dish/check-report` (two `make`s that fail, `else warn` and none) | report once per `make` at distinct positions | P2-9 |
 | S51 | not applied | golden `dish/check-codes` | skip the code rules in a dish | P2-9 |
-| S52 | path | golden `dish/check-levels` (`--allow`, an annotation) | leave the name out of the levels | P2-9 |
+| S52 | path | golden `dish/check-levels` (`--allow`, `--deny`, `--warn` (added at P5-3), an annotation) | leave the name out of the levels | P2-9, P5-3 |
 | S53 | not applied | golden `defs/check-no-code` (existing, changed); golden `defs/check-plain-type` | let a plain type's check pass in silence | P2-10 |
 | S54 | not applied | golden `dish/check-unknown` (a volume) | run the check on the known sum | P2-9 |
 | S55 | normal, path | golden `config/options-typed` (a field of `TYPE`, its check with `--options`) | parse the type and drop it | P2-11 |
@@ -1147,25 +1190,36 @@ is red when added, before the declaration exists, and needs no line.
 | S76 | docs | `G-DOCS-STRUCTURE`; `grep -c 'run.c' core/README.md` is at least 1 and `grep -c 'dish.c' core/README.md` is 0 | leave `dish.c` in the table | P1-1 |
 | S77 | data | `G-DT-SURFACE` | add a key to the schema | P5-4 |
 | S78 | path | `G-DT-SAME` at every gate, with `renderers/test/inputs` | change an output without a line | P1-5, P2-12, P3-7, P4-3, P5-4 |
-| S79 | time | `G-DT-TIME` at P1-5 and P5-4 | compute the share of every key for every plate twice | P1-5, P5-4 |
+| S79 | time | `G-DT-TIME` at P1-5 and P5-4 | compute the share of every key for every plate twice (this break does not fail it: neither `samples/T1` nor the golden input C2 declares a dish, found at P5-3; its inputs stay, and the time of a dish is left to the CI job's time of R5) | P1-5, P5-4 |
 | S80 | path | `G-API-ESTIMATES-LAYER`; golden `dish/liquid-flat` with `--estimates off` | read the flow request for `liquid` | P2-4 |
-| S81 | path | `G-API-EMIT-SAME` | report `TYP041` only for `--emit ir` | P2-5, P2-6, P2-9 |
+| S81 | path | `G-API-EMIT-SAME`; `G-API-FORMATS` (text, JSON and SARIF give the same diagnostics, added at P5-3) | report `TYP041` only for `--emit ir` | P2-5, P2-6, P2-9 |
 | S82 | not applied | golden `typeargs/alias-states` (probe `audit6/al`) | check the arguments of a value only | P2-1 |
 | S83 | not applied | golden `result/written-states` | compare a result type with an unknown value | P2-1 |
 | S84 | not applied | golden `actiondef/consumed-param` (rewritten) | absorb every food parameter | P3-2 |
-| S85 | path | golden `dish/modules` (an import, a `local dish`) | resolve a dish in its own file only | P2-2 |
-| S86 | path | golden `bundle/dish` | leave the dish out of the bundle | P2-2 |
-| S87 | path | golden `dish/entry` (`check` of the recipe as the entry, and with `--entry` and `-s 4`); `G-API-EMIT-SAME` (`build`) | judge a dish only at a `make` | P2-3 |
+| S85 | path | golden `dish/modules` (an import, a `local dish`; the imported dish's `liquid: true` and a failing check on a flat plate, added at P5-3) | resolve a dish in its own file only | P2-2, P5-3 |
+| S86 | path | golden `bundle/dish` (the bundle keeps `liquid`, `concentration`, `serve` and a check); golden `bundle/dish-bundled` (the bundle file with a flat plate: `TYP014`, `TYP042`, `TYP041` and the check without `book:`) | leave the dish out of the bundle | P2-2, P5-3 |
+| S87 | path | golden `dish/entry` (`check` of the recipe as the entry, and with `--entry`, with and without `-s 4`, where a check on `servings` warns at 2 and not at 4, added at P5-3); `G-API-EMIT-SAME` (`build`) | judge a dish only at a `make` | P2-3, P5-3 |
 | S88 | not applied | golden `dish/name-out-of-place` (an action's output) | accept a dish as an action's output | P2-2 |
 | S89 | not applied | golden `dish/liquid-false-water` | let `liquid: false` lower the food's `TYP014` | P2-4 |
 | S90 | not applied | golden `dish/serve-annotation` (`@keepWarm`, `@piping`) | compare the time windows | P2-7 |
 | S91 | normal | golden `dish/concentration-alias` (`CookedRice` and raw rice; `Meats`) | match an alias by its ingredient only | P2-5 |
 | S92 | normal, data | golden `actions/freeze`; `G-STD-CHECK`; `G-STD-PHRASES`; `G-STD-LISTS` | give `freeze` `chill`'s effect | P2-8 |
-| S93 | not applied | golden `dish/serve-leaves` | judge the seasonings | P2-6 |
+| S93 | not applied | golden `dish/serve-leaves` (salt, a dressing, and 400 ml of dashi with oil, added at P5-3) | judge the seasonings | P2-6, P5-3 |
 | S94 | not applied | golden `defs/check-reserved-type` | judge the checks of a reserved type | P2-10 |
 | S95 | not applied | golden `dish/check-unknown` (a mass) | run the check on the known sum | P2-9 |
 | S96 | not applied | golden `dish/check-unknown` (a recipe without servings) | read the whole amount when the servings are not known | P2-9 |
 | S97 | not applied | golden `dish/check-names` (`mass(Nosuch)`, `mass(SoupBowl)`) | leave the key unresolved | P2-9 |
+| S98 | not applied | golden `dish/reserved-names` | reserve no lang item of a type, an enum or a trait | P5-3 |
+| S99 | path | golden `dish/value-after-menu-step` | follow a value of a dish through `combine` | P5-3 |
+| S100 | docs, path | `G-REND-OUTPUTS` with the sample `dishLunch`; `G-SAMPLE-CHECK` (its `expect.yaml`) | drop a phrase of the sample's names | P5-3 |
+| S101 | normal | `renderers/test/dt-serve-text.test.mjs` (both cases in ja and en); the goldens that report `TYP042` (the last argument) | give an annotation the argument `food` | P5-3 |
+| S102 | not applied | golden `dish/field-values` | accept any value of `liquid` | P5-3 |
+| S103 | not applied, path | golden `dish/dish-names` | resolve a dish as a food in a dish | P5-3 |
+| S104 | not applied | golden `actions/freeze-misuse` (with and without a kitchen) | give `freeze` no `uses Freezing` | P5-3 |
+| S105 | normal | golden `people/pick-alias` | match a pick against the ingredient's name only | P5-3 |
+| S106 | data | golden `dish/definitions` (its `local dish Hidden` is not in the output) | list the local dishes | P2-2, P5-3 |
+| S107 | not applied | golden `dish/ingredient-name` | register a dish in a scope of its own | P5-3 |
+| S108 | not applied | golden `dish/entry-unplated` (`check`, and `--entry` of each recipe) | judge the entry's result as a plate | P5-3 |
 
 Coverage checks (run after P0 and at P5-3; the output is empty and 0):
 
@@ -1203,6 +1257,50 @@ The audit of the first draft (2026-12-14, a subagent that read §1, §4, §8, th
 - Answered: the definitions of a `type` print `members: []` without fields or checks (23) — a dish lists its fields
   and checks (S12, S47), and the output of a type's entry is a form of the definitions that plan 6 takes with the
   rest (D5, §1, out of scope); no gate of this plan reads a type's members.
+
+The audit of the coverage (P5-3, 2026-12-14, a subagent that read §1, §4, §8, the registered lists and the tests
+written, with probes in a scratch folder; 23 findings, each decided by recommendation in the campaign; 20 added to
+the table, 3 not added):
+
+- H1, a seasoning added after chilling is never judged, 400 ml of dashi and oil included: added; the judgement is
+  kept and the nine `Seasoning`s of the std are written in S93 and §8 (golden `dish/serve-leaves`).
+- H2, a seasoning written by volume or count gives `TYP002`: added; the behaviour is kept, as a mixing step's, and
+  D9, S38, R1 and the reference say so (golden `actions/season-pcs`).
+- M1, the std's new names `Pick`, `ServeTemp` and `Seasoning` are reserved for users: added (S98, golden
+  `dish/reserved-names`; §4.12, §8, R8).
+- M2, a value of a dish after a step in the menu: added; the output is pinned as it is (S99, golden
+  `dish/value-after-menu-step`).
+- M3, no sample declares a dish, so the renderers' gate never renders a dish's diagnostic: added (S100, the sample
+  `dishLunch`); the inputs of `G-DT-TIME` stay, and its row says its break does not fail it (S79).
+- M4, the message of `TYP042` for an annotation reads as if the food were wrong, and its Japanese text is broken:
+  added; a last argument `food` or `annotation` selects the text, no code is added (S101, D18,
+  `renderers/test/dt-serve-text.test.mjs`).
+- M5, the fields of a dish across modules and through a bundle are not judged by a test: added (S85, S86, goldens
+  `dish/modules`, `bundle/dish`, `bundle/dish-bundled`); the prefix `book:` of a check's code differs between the
+  package and the bundle, written in S86.
+- M6, no test shows that the entry's servings reach a dish's check: added (S87, golden `dish/entry`).
+- M7, a field written twice in a dish uses the first: not added; it is the language's behaviour in every
+  declaration (an options block's field written twice too), handed to plan 6.
+- L1, the hold and the annotations of a frozen dish: added (S44, S45, goldens `dish/serve-hold`,
+  `dish/serve-annotation`).
+- L2, "one report per position and code" is wrong, since the arguments count too: added; §3 and D11 say "per
+  position, code and arguments" (S16, golden `dish/made-twice`).
+- L3, the values a dish's fields take (`liquid` not a `Bool`, an open range of `concentration`): added (S102, golden
+  `dish/field-values`).
+- L4, a dish named inside a dish or in a tuple result: added (S103, golden `dish/dish-names`).
+- L5, `--warn` of a dish's check: added (S52, golden `dish/check-levels`).
+- L6, the misuses of `freeze`: added (S104, golden `actions/freeze-misuse`).
+- L7, a pick that names an alias: added (S105, golden `people/pick-alias`).
+- L8, a `local dish` in the definitions: added (S106); the existing golden `dish/definitions` already pins it.
+- L9, the std has no Japanese or English word for a trait, so a trait's name is shown as written: not added; handed
+  to plan 6's review of how the output reads.
+- L10, §5.2's expectation of S64 missed `config/kitchen-plain`: fixed in §5.2.
+- L11, `G-API-FORMATS` is a path of the dish's diagnostics that §5.1 and the table did not name: added (S81, §5.1).
+- L12, a dish named like an ingredient of the std: added; the output is pinned as it is (S107, golden
+  `dish/ingredient-name`).
+- L13, an entry without a plate judges neither `serve:` nor `liquid:`: added; the output is pinned as it is (S108,
+  golden `dish/entry-unplated`).
+- L14, a word of the frozen vocabulary: not added; `scripts/vocab-frozen.txt` freezes it (`G-VOCAB-FROZEN`).
 
 ---
 
@@ -1334,7 +1432,13 @@ none of the identifiers of §3.1 is left alone.
   - `serve: hot` and `serve: warm` are `TYP013` (golden `dish/serve-field`); a simmered soup prints no `temp` (`ozen debug ir` of the golden `dish/serve-chilled`'s soup).
 - Whether a chilled dish to which a room-temperature food is added after chilling (cornflakes on a chilled salad) should be an error, as D10 makes it, and whether seasonings, the std's `Dressing` among them, are rightly left out of the judgement — Reason a command cannot decide: whether a cold dish stays cold enough after a spoon of dressing or a handful of cornflakes is a preference of cooking, which no declared value records.
   - Cornflakes mixed in after `chill` are `TYP042`, salt and a dressing are not (golden `dish/serve-leaves`).
+  - The std's `Seasoning`s are nine: `Miso`, `Dashi`, `Salt`, `Pepper`, `Oil`, `CurryRoux`, `WorcesterSauce`,
+    `Dressing` and `Sugar` (`stdlib/prelude.ozen:490`–`:591`); 400 ml of dashi and oil added to a chilled salad after
+    `chill` give no `TYP042` (golden `dish/serve-leaves`, found at P5-3).
 - Whether the names decided by recommendation read well to a person writing a recipe: the declaration `dish` and its fields `food`, `liquid`, `concentration`, `serve`, the types `Pick` and `ServeTemp`, the action `freeze`, the codes `concentrationMismatch`, `massUnknown` and `serveTemperature`, and the file `core/src/run.c` — Reason a command cannot decide: the names are a matter of reading, which no output settles.
+  - The names clash with what users write: the std's `freeze` makes the five goldens that declare an action
+    `freeze` of their own give `NAM006` (§9), and a user's `type Pick`, `enum ServeTemp` or `trait Seasoning` is
+    `NAM024` (golden `dish/reserved-names`, found at P5-3).
 - Whether `refuse` should be read by the language later, with the numbers of the food composition table brought into the std in place of `fct(…)` (D15) — Reason a command cannot decide: it is a choice of where the data of the table lives and what "the amount of a dish" means to the owner, not a fact of the code.
 
 ---
@@ -1513,14 +1617,33 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
 - Changed output: tests/golden/removed/kitchen-typed-options.ozen | * | new golden: kitchen NAME : TYPE with a type that extends Options is SYN018 naming options, where the range start read it as an options block and options NAME : TYPE was SYN003 (S67)
 - Changed output: tests/golden/removed/alias-spec.ozen | * | new golden: an alias of Mixture or Assembly, alone or a candidate, is SYN018 naming dish, beside aliases of a state, a part and candidates that pass (S69, S70)
+- Changed output: tests/golden/dish/reserved-names.ozen | * | new golden: a user's type Pick, enum ServeTemp and trait Seasoning are NAM024 (S98)
+- Changed output: tests/golden/dish/value-after-menu-step.ozen | * | new golden: a step in the menu keeps a value of a dish, and a combine makes a food of no dish (S99)
+- Changed output: tests/golden/actions/freeze-misuse.ozen | * | new golden: freeze of a food without temp is TYP027 and for 0 s TYP012 (S104)
+- Changed output: tests/golden/actions/freeze-misuse.ozen --kitchen small | * | new golden: a kitchen without a Freezing unit is KIT002 for freeze (S104)
+- Changed output: tests/golden/dish/ingredient-name.ozen | * | new golden: a dish named like an ingredient of the std overrides it, and the ingredient then names the dish (S107)
+- Changed output: tests/golden/dish/entry-unplated.ozen | * | new golden: a recipe run as the entry is not plated, so serve: and liquid: are not judged (S108)
+- Changed output: tests/golden/dish/entry-unplated.ozen --entry salad | * | new golden: the recipe of a chilled dish run as the entry is not judged by serve: (S108)
+- Changed output: tests/golden/dish/entry-unplated.ozen --entry soup | * | new golden: the recipe of a liquid dish run as the entry is not judged by liquid: (S108)
+- Changed output: tests/golden/dish/field-values.ozen | * | new golden: liquid takes a Bool and a range of concentration is closed, TYP015 otherwise (S102)
+- Changed output: tests/golden/dish/dish-names.ozen | * | new golden: a dish named inside a dish is TYP029, and a dish in a tuple result is judged at the make (S103)
+- Changed output: tests/golden/bundle/dish-bundled.ozen | * | new golden: a bundle file judges its dish's liquid, concentration, serve and check, the check's code without the package's prefix (S86)
+- Changed output: tests/golden/dish/entry.ozen --entry sliced | * | new golden: the recipe run as the entry with its own 2 servings fails the dish's check on servings (S87)
+- Changed output: tests/golden/dish/check-levels.ozen --warn hearty | * | new golden: --warn selects a dish's check by its name (S52)
+- Changed output: samples/dishLunch | * | new sample: a miso soup and a chilled tofu that name dishes (S100)
+- Changed output: samples/dishLunch/dishes.ozen | * | new sample: the dishes of dishLunch, read as a file of their own (S100)
+- Changed output: samples/dishLunch --kitchen home --entry lunch | * | new sample: the soup's share of miso is a possible violation (TYP041 as an info), and the chilled tofu waits in the fridge (S100)
+- Changed output: samples/dishLunch --kitchen home --entry lunch --strict | * | new sample: with --strict the possible violation is a warning (S100)
 
 ---
 
 ## 10. Risks
 
-- **R1. `season` with a seasoned food in `pcs`**: `absorbs:` sums by mass, so a food counted in `pcs` without
-  `unitWeight` becomes `TYP002` when seasoned (S38). No tracked input does so at the range start (§3); a user's
-  recipe may, and the reference says how to give the food a mass (P5-1).
+- **R1. `season` with a seasoned food or a seasoning not written by mass**: `absorbs:` sums by mass, so a food
+  counted in `pcs` without `unitWeight`, and a seasoning written by volume without a `density` (`salt: 1 tsp`) or in
+  `pcs` without a `unitWeight`, becomes `TYP002` when seasoned (S38). No tracked input does so at the range start
+  (§3); a user's recipe may, and the reference says how to give the food a mass (P5-1, and the seasoning's case at
+  P5-3).
 - **R2. A tool that walks an axis's sections**: D17 adds sections to the members of three axes; a check of
   `tools/stdcheck` that walks sections as an ingredient's data would read the slots' types as values. P3-6 confirms
   (§3.1); if the fix would touch the frozen `tools/vocabcheck`, D17 moves to plan 6.
@@ -1536,3 +1659,7 @@ change §3, §4 and §5 directly.
 - **R7. New written-type errors in existing goldens**: P2-1 reports names and values that aliases and result types
   dropped in silence; a golden whose subject is something else gains a line. P2-1 counts them (§3.1) and lists each in
   §9.
+- **R8. Names users already write**: the std's new names reach users' files: an action `freeze` of one's own now
+  overrides the std's (`NAM006`, five goldens in §9), and a user's `type Pick`, `enum ServeTemp` or `trait Seasoning`
+  is `NAM024` (S98). Among the tracked inputs only those five goldens and `dish/reserved-names` write them (found at
+  P5-3); a user's recipes may.
