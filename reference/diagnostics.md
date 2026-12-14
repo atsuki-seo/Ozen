@@ -933,7 +933,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: TYP
 - Severity: error
-- Message: <arg1> is to be served <arg2> by its dish, but it is <arg3>; chill or freeze it before plating, and hold the plate as the dish asks
+- Message: <arg1> is to be served <arg2> by its dish, but a food in it is <arg3>; chill or freeze it before plating
 
 ## Retired codes
 

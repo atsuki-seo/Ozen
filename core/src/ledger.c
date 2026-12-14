@@ -524,8 +524,8 @@ void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f) {
       if (limit < 0 || ozni_sema_axis_value_index(s, st, st->value) <= limit) {
         continue;
       }
-      ozni_str args[3] = {plated_text(s, item), S(s, want), S(s, st->value)};
-      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, item, args, 3);
+      ozni_str args[4] = {plated_text(s, item), S(s, want), S(s, st->value), {"food", 4}};
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, item, args, 4);
     }
   }
 }
@@ -547,8 +547,9 @@ static void hold_disagrees(sema *s, ozni_index holder, const ozni_node *item, oz
                        : timing == TIMING_WARM   ? LANG_OF(temp, warm)
                                                  : nullptr;
     if (held != nullptr && timing != want) {
-      ozni_str args[3] = {plated_text(s, item), S(s, serve), {held, (uint32_t)strlen(held)}};
-      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, nd(s, s->file, c), args, 3);
+      ozni_str args[4] = {plated_text(s, item), S(s, serve), {held, (uint32_t)strlen(held)},
+                          {"annotation", 10}};
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, nd(s, s->file, c), args, 4);
     }
   }
 }
