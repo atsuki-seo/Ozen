@@ -425,7 +425,7 @@ here, by name:
   wrong field, kind or value, so no code is added for them; a datum the estimates ignore in silence would be the U5
   fault; adding names to the package changes no path with the estimates off for an input that does not name them
   (probe `p5now/v2`), but the names are visible with the estimates off, so a reference to one, `NAM001` at the range
-  start, now passes (P4-3, S80, the golden `estimates/package-names-off`); hiding them is the hole in the layers that
+  start, now passes (P4-3, S80, `tests/cli/es-names-off.sh`); hiding them is the hole in the layers that
   goes to plan 6's list of candidates, since hiding would change the inputs that already name the package's names
   (`estimates/package-visible`).)
 
@@ -1131,7 +1131,7 @@ test -n "$B" && test "$files" = "cli/README.md estimates/package.ozen reference/
 | `G-CORE-TABLES` | `lint` | the row `PROPS_HARDNESS`'s word and replacement against the table of removed forms (its fourth column is S71's command) |
 | `G-REPO-VERSION` | `checks` | S4: no literal estimates version in a golden output or a bundle header |
 | `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | the cases of S1, S3, S4, S5, S60 and S68; `bundle-estimates-off` of `scripts/test-compare-outputs.sh` (S84); `written-exact`, `rise-order`, `thickness-size` and `thickness-size-equal` of `scripts/test-es-oracle.sh` (S28, S86) |
-| `G-CLI-TESTS` | `checks` | `tests/cli/es-line-build.sh` reads the version from the package and the sources after P4-1; `tests/cli/es-sample-t2.sh` (S23) |
+| `G-CLI-TESTS` | `checks` | `tests/cli/es-line-build.sh` reads the version from the package and the sources after P4-1; `tests/cli/es-sample-t2.sh` (S23); `tests/cli/es-names-off.sh` (S80) |
 | `G-API-EMIT-SAME` | `checks` | S77 |
 | `G-STD-PHRASES` | `checks` | S56: the phrases `property-rise-time` and `property-wait-limit` |
 | `G-STD-PROVENANCE`, `G-STD-SOURCES` | `checks` | S63–S65: every quantity of the package with a source (`at` and the properties' values included); the searches; `estimates/sources.ozen`; a record's quote matched with each value |
@@ -1165,7 +1165,7 @@ the package's data, independently of the goldens.
 | goldens `estimates/order-time`, `estimates/order-overlap` (probe ord; equal ends), `estimates/order-no-data`, `estimates/order-many`, `estimates/hardness-field` (`EST003`), the existing `estimates/order-*` (changed outputs); `G-EM-LANG` (S42's two inputs) | S37–S44 | P3-2 |
 | `scripts/test-check-diag-registry.sh` case `shared-name`; goldens `estimates/wait-long` (probe 08a; `--estimates off`, `--record`), `estimates/wait-sum`, `estimates/wait-short` (one rest of 1 h; a break between two; a sum at the limit), `estimates/wait-no-hazard`, `estimates/wait-chilled`, `estimates/wait-user-action`, `estimates/wait-menu`, `estimates/wait-limit` (a project's `waitLimit`, one module per fault, a range), `bundle/estimates-properties` with `bundle/estimates-properties-bundled`, `estimates/levels` (`--deny`, `@allow` of both new codes); `scripts/test-es-oracle.sh` cases `wait`, `wait-at-limit`, `wait-each` | S45–S58, S62, S68 | P3-3 |
 | `G-STD-PROVENANCE`; `G-STD-SOURCES`; the cases of `tools/stdcheck` for a property's values and a record's quote (`scripts/test-stdcheck.sh`: `provenance-estimates-at`, `provenance-estimates-record`, `sources-estimates-property-quote`, `sources-estimates-no-quote`, `sources-estimates-unsearched`); the line `sources=` of the goldens and of `G-EST-ORACLE` (no `unsourced` from the package; `scripts/test-es-oracle.sh` cases `sourced` and `unsourced`) | S63–S66 | P4-1 |
-| goldens `estimates/package-names-off` (S80), `bundle/estimates-nominal` (S84, the bundle with the estimates on and off), `bundle/estimates-properties-dep` (S55), `estimates/rise-not-heat` (S85), `estimates/written-default` (S81), `estimates/written-allowed` (S82); cases added to `estimates/written-rounding` (`424.5 s`, S28), `estimates/wait-limit` (the package's limit and a dependency's, S56), `estimates/wait-sum` (S45, S46), `estimates/wait-menu` (S83), `estimates/levels` (`--estimates off`, S62) and `estimates/written-short` (`--format sarif`, S34); `renderers/test/em-diag-kinds.test.mjs` (S67); `scripts/test-compare-outputs.sh` case `bundle-estimates-off`; `scripts/test-es-oracle.sh` cases `written-exact`, `rise-order`, `thickness-size`, `thickness-size-equal` | S28, S34, S45, S46, S55, S56, S62, S67, S80–S86 | P4-3 |
+| `tests/cli/es-names-off.sh` (S80); goldens `bundle/estimates-nominal` (S84, the bundle with the estimates on and off), `bundle/estimates-properties-dep` (S55), `estimates/rise-not-heat` (S85), `estimates/written-default` (S81), `estimates/written-allowed` (S82); cases added to `estimates/written-rounding` (`424.5 s`, S28), `estimates/wait-limit` (the package's limit and a dependency's, S56), `estimates/wait-sum` (S45, S46), `estimates/wait-menu` (S83), `estimates/levels` (`--estimates off`, S62) and `estimates/written-short` (`--format sarif`, S34); `renderers/test/em-diag-kinds.test.mjs` (S67); `scripts/test-compare-outputs.sh` case `bundle-estimates-off`; `scripts/test-es-oracle.sh` cases `written-exact`, `rise-order`, `thickness-size`, `thickness-size-equal` | S28, S34, S45, S46, S55, S56, S62, S67, S80–S86 | P4-3 |
 
 The goldens that are green when added, because they pin a behaviour the plan keeps (S13's `whole-at`, S17's
 `rise-boiling`, S18's to S20's `rise-none`, S21's `rise-overflow`, S22's `rise-written`, S23's `rise-heated-pot`, S26's
@@ -1173,8 +1173,8 @@ The goldens that are green when added, because they pin a behaviour the plan kee
 in `scripts/red-first-exceptions.txt`, with their reasons, in a commit after the one that adds them (D4). The goldens of
 P2-4 write a project's `riseTime`, whose `EST007` is new, so they are red at their addition and need no line; so do
 P3-3's goldens but `wait-long` and `levels` with a project's `waitLimit` (`wait-short` and `wait-no-hazard` among
-them), and `wait-long` and `levels` gain `EST014`. Of P4-3's, `package-names-off`, `estimates-properties-dep`,
-`written-allowed`, `written-default` and `renderers/test/em-diag-kinds.test.mjs` pin behaviour the plan keeps and have
+them), and `wait-long` and `levels` gain `EST014`. Of P4-3's, `estimates-properties-dep`, `written-allowed`,
+`written-default`, `renderers/test/em-diag-kinds.test.mjs` and `tests/cli/es-names-off.sh` pin behaviour the plan keeps and have
 their lines; `estimates-nominal` and `rise-not-heat` are red at their addition, and the cases added to existing goldens
 are no new expectation files.
 
@@ -1272,7 +1272,7 @@ are no new expectation files.
 | S77 | path | `G-API-EMIT-SAME` | make the request of `EST013` only when the IR is emitted | P3-1 |
 | S78 | time | `G-EM-TIME` | compute each leaf's time a million times in a loop | P1-6–P4-4 |
 | S79 | data | `G-EM-BUMP` | change an output in the bump's commit | P4-5 |
-| S80 | not applied | golden `estimates/package-names-off`; `reference/estimates.md` (the names stay visible with the estimates off) | hide the package's names with the estimates off | P4-3 |
+| S80 | not applied | `tests/cli/es-names-off.sh` (`G-CLI-TESTS`); `reference/estimates.md` (the names stay visible with the estimates off) | hide the package's names with the estimates off | P4-3 |
 | S81 | bounds | golden `estimates/written-default` (a default `1 s` gives nothing; a written `1 s` gives `EST013`) | compare the time the default supplies | P4-3 |
 | S82 | path | golden `estimates/written-allowed` (text and JSON) | print the line `estimates` for a hidden `EST013` | P4-3 |
 | S83 | path | golden `estimates/wait-menu` (`combine` in a recipe; `make` in a menu) | let `combine` keep the run of its input | P4-3 |
@@ -1351,7 +1351,9 @@ recommendation):
 - Taken, faults of the implementation: the package's names are visible with the estimates off, so a reference to
   `waitLimit`, `riseTime` or `cdcPreventingFoodPoisoning`, `NAM001` at the range start, passes (3-1): kept, since
   `estimates/package-visible` pins the package's visibility and hiding it would change the inputs that name its names;
-  §0, D16, D18, S80, `reference/estimates.md`, the golden `estimates/package-names-off`, and `G-EM-LANG`'s scope in §5.
+  §0, D16, D18, S80, `reference/estimates.md`, `tests/cli/es-names-off.sh`, and `G-EM-LANG`'s scope in §5. The
+  input is a CLI test, not a golden: the variant `no-properties` of `G-API-ESTIMATES-LAYER` removes `riseTime` and
+  `waitLimit`, so a golden that names them would show the hole as a `NAM001` the estimates' data change.
   A bundle kept a module's `nominalCutSize` with the estimates on and off (3-2): S84, `take_estimates` keeps the read
   properties only, the path `bundle.estimates-off` with its case, `docs/gates.md`. The heat was any enum value named
   `low`, `medium` or `high`, and the boil a value named `boiling` on any axis (3-3): D10, S85, §3.1, the golden
@@ -1454,7 +1456,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P3-4 | P3-1–P3-3 | — (push) |
 | P4-1 | P3-4 | `estimates/*.ozen`, `estimates/sources.ozen` (new), `spec/sources/search-log.yaml`, `tools/stdcheck/provenance.py`, `tools/stdcheck/common.py`, `tools/stdcheck/sources.py`, the self-tests of `tools/stdcheck`, `scripts/es-oracle.py`, `reference/estimates.md` (the lines `sources=`), `tests/cli/es-line-build.sh`, `tests/golden/**/*.out` |
 | P4-2 | P4-1 | `reference/estimates.md`, `estimates/README.md`, `docs/concept.md`, `phrases/*.ftl`, `reference/diagnostics.md`, `reference/ai-guide.md`, `renderers/test/jc-diag-kinds.test.mjs` |
-| P4-3 | P4-2 | this file; for its findings, `core/src/bundle.c`, `core/src/sema.c`, `core/src/state.c`, `core/src/lang.h`, `core/src/estimate.c`, `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/red-first-exceptions.txt`, `docs/gates.md`, `reference/estimates.md`, `renderers/test/em-diag-kinds.test.mjs`, `tests/golden/estimates`, `tests/golden/bundle` |
+| P4-3 | P4-2 | this file; for its findings, `core/src/bundle.c`, `core/src/sema.c`, `core/src/state.c`, `core/src/lang.h`, `core/src/estimate.c`, `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/red-first-exceptions.txt`, `docs/gates.md`, `reference/estimates.md`, `renderers/test/em-diag-kinds.test.mjs`, `tests/cli/es-names-off.sh`, `tests/golden/estimates`, `tests/golden/bundle` |
 | P4-4 | P4-3 | this file (the record) |
 | P4-5 | P4-4 | `estimates/package.ozen`, `reference/estimates.md` (two lines), `cli/README.md` (one line); then this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files |
 
@@ -1685,7 +1687,6 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
 - Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today --deny washInserted | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
 - Changed output: tests/golden/sched/unknown-time-long.ozen --entry dinner --kitchen home --options today | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
-- Changed output: tests/golden/estimates/package-names-off.ozen | * | new golden: `waitLimit`, `riseTime` and the source `cdcPreventingFoodPoisoning`, `NAM001` at the range start, pass with the estimates off, since the package's names stay visible (D16, D18, S80)
 - Changed output: tests/golden/bundle/estimates-properties-dep | * | new golden: a module's `waitLimit` imported from a dependency is `EST014` against 1 h with no `EST007`, and the bundle keeps the dependency's module with it (D13, S55)
 - Changed output: tests/golden/estimates/rise-not-heat.ozen | * | new golden: a project's enum value `low` and the package's `Hardness` at `medium` are no heat, so their steps add no rise, and a soda whose own axis is at `boiling` and whose `temp` is `room` adds its rise (D10, S85)
 - Changed output: tests/golden/estimates/written-default.ozen | * | new golden: a default time is not compared, and a written `1 s` of the same action is `EST013` (D11, S81)
