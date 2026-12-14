@@ -1,0 +1,27 @@
+// args: check
+// args: debug schedule --entry dinner --kitchen home --options today
+recipe onionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let soup = simmer([onion |> peel, water], 10 min)
+}
+menu dinner {
+  let soup = make onionSoup
+  serve main {
+    plate perPerson on SoupBowl { soup } @chilled
+  }
+}
+kitchen home {
+  places {
+    stove: IHStove
+    fridge: Fridge { capacity: 1 }
+  }
+  tools {
+    pot: Pot
+  }
+}
+options today {
+  cooks: 1
+}
