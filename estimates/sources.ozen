@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+source cdcPreventingFoodPoisoning {
+  kind: primary
+  title: "Preventing Food Poisoning"
+  publisher: "Centers for Disease Control and Prevention (CDC)"
+  url: "https://www.cdc.gov/food-safety/prevention/index.html"
+  retrieved: "2026-12-15"
+  location: "Prevention steps and strategies, Chill: Refrigerate food promptly"
+  quote: "Refrigerate perishable food (meat, seafood, dairy, cut fruit, some vegetables, and cooked leftovers) within 2 hours."
+}

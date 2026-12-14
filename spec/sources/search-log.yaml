@@ -633,3 +633,13 @@ searches:
       - ingredients.Cabbage.estimates.heating.fry.done
       - ingredients.Cabbage.estimates.heating.simmer.done
       - ingredients.BeanSprouts.estimates.heating.fry.done
+  - date: "2026-12-15"
+    queries:
+      - "FSIS \"Danger Zone\" \"Never leave food out of refrigeration over 2 hours\""
+      - "\"2 hours\" \"90\" perishable food left out site:fda.gov OR site:cdc.gov refrigerate within 2 hours"
+    consulted:
+      - "米国農務省食品安全検査局（FSIS）の Danger Zone の解説と夏の注意の報道発表（fsis.usda.gov。自動の取得を 403 で断り、本文を引けなかった。検索の結果の要約では 2 時間、32 ℃（90 °F）を超えるときは 1 時間）"
+      - "米国疾病予防管理センター（CDC）の Preventing Food Poisoning（cdc.gov、本文を取得。Chill の「Refrigerate food promptly」に、傷みやすい食品を 2 時間以内に冷蔵する、32 ℃（90 °F）を超えるところでは 1 時間以内とある。政府の指針で、一次情報として受け入れた）"
+    reason: "常温に置いてよい時間の上限 2 時間を、政府の指針の CDC が数を引いて示している。estimates/sources.ozen の cdcPreventingFoodPoisoning として宣言し、waitLimit の出典にした。FSIS の同じ 2 時間は本文を引けなかったので出典にしない"
+    covers:
+      - property.waitLimit
