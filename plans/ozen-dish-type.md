@@ -473,9 +473,10 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
     an options block); `kitchen today : Options` is `SYN018` (`removed/word-kitchen-options`); a `kitchen` typed with
     a type that is not a type of options (`kitchen tent : Trip`, `: Cleanup`) is `TYP015`
     (`config/kitchen-annotation`). 11 goldens and `reference/language.md:1389`, `:1406` write `kitchen NAME : TYPE`
-    with a type of options; `kitchen/check-package/crew` is one of them and a package, so its bundle's output holds the
-    word. `core/grammar.ebnf:23`–`:24` list the declarations without `dish`, and `:63` gives `options` no type
-    (`G-CORE-GRAMMAR`, `scripts/check-grammar-coverage.py`).
+    with a type of options; `kitchen/check-package/crew` is one of them and a package, whose bundle stops at `NAM010`
+    (no entry), so no bundle's output holds the word (found at P3-5). `core/grammar.ebnf:23`–`:24` list the
+    declarations without `dish`, and `:63` gives `options` no type (`G-CORE-GRAMMAR`,
+    `scripts/check-grammar-coverage.py`).
 - `dish` is not a reserved word (`core/src/lex.c:7`–`:11`; `check` is). 98 tracked inputs name something `dish` (95
   with `recipe dish` or `let dish`), where review plan34 counted 72. `core/src/dish.c` (267 lines, the driver:
   `eval_dish`, `ozni_sema_run`, `ozni_sema_std`) has the line `core/src/dish.c driver` in `scripts/layers.txt:70`
@@ -680,7 +681,13 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - P3-4 (found): `G-STD-LISTS` checks that each item of `spec/coverage/concept-lists.yaml` is in the std, not the
   reverse, so a `trait Dish` kept in the std with its line gone passes it; the commands of §5.2 and the goldens that
   print the definitions catch it. The std's lines after `:112` move up one, which changes the position of the std's
-  `mix` in `actiondef/duplicate` and nothing else; the generated documents print no trait and do not change.
+  `mix` in `actiondef/duplicate` and in the example of a duplicate action of `reference/language.md`, and nothing
+  else; the generated documents print no trait and do not change.
+- P3-5 (found): the 11 goldens and the two examples move with the word alone, so no golden's `.out`, no example's
+  output and no generated document changes (`reference/ai-guide.md` holds neither example); only the three `debug
+  ast` contexts of each moved golden differ in `G-DT-SAME`. The bundle of `kitchen/check-package` stops at `NAM010`,
+  so it prints no source. The reference's sentence that names the form of an options block of one's own type names
+  `options NAME : TYPE`.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 
@@ -818,8 +825,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S63** The std has no `trait Dish`, `type Diner` declares `picks: [Pick] = []`, and
   `spec/coverage/concept-lists.yaml` lists no `Dish` (`G-STD-LISTS`).
 - **S64** No tracked input writes `kitchen NAME : TYPE` with a type of options but `removed/word-kitchen-options` and
-  the removed goldens of Phase 4, and the moved goldens keep their outputs but their `debug ast` contexts and the
-  bundle of `kitchen/check-package/crew`.
+  the removed goldens of Phase 4, and the moved goldens keep their outputs but their `debug ast` contexts.
 - **S65** The definitions list, in the entry of `form`, `surface` and `hydration`, a section for `pieces` (`style:
   CutStyle`, `size: Length`), `coated` (`with: Food`) and `soaked` (`time: Time`), and the JSON validates against the
   schema.
@@ -905,7 +911,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | the inputs that `season` and print an amount after it (10 goldens and 15 runs of 7 samples at P3-2) and 5 contexts of `renderers/test/inputs/record.ozen` | `debug ir`, `debug steps`, `build` and `--format json --emit ir`: the seasoned food's amount adds the seasoning's mass; no diagnostic changes; no `expect.yaml` changes | 3 | S36 |
 | `actiondef/consumed-param` | rewritten with an action of its own; its output keeps the consumed food out of the amount | 3 | S84 |
 | goldens whose `picks` name a menu, a vessel, a kind or a trait | none at the range start (§3) | 3 | S60 |
-| the 11 goldens written `kitchen NAME : TYPE` with a type of options | the word `options`, same positions; their `debug ast` contexts print an options block; the bundle of `kitchen/check-package/crew` holds the new word | 3 | S64 |
+| the 11 goldens written `kitchen NAME : TYPE` with a type of options | the word `options`, same positions; their `debug ast` contexts print an options block | 3 | S64 |
 | `removed/*` goldens added for D12 and D14 | `SYN018` with the replacement | 4 | S67, S69 |
 
 ---
@@ -1018,7 +1024,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | goldens `actions/season-absorbs`, `dish/concentration-seasoned`, `actions/season-pcs` (probe `audit6/pcs`), `actiondef/consumed-param` (existing, rewritten) | S36–S38, S84 | P3-2 |
 | goldens `people/pick-kind`, `people/pick-undefined`, `people/pick-unoffered` | S60–S62 | P3-3 |
 | `G-STD-CHECK`; `G-STD-LISTS`; `grep -c 'trait Dish' stdlib/prelude.ozen` and `grep -c 'id: Dish}' spec/coverage/concept-lists.yaml` are 0 | S63 | P3-4 |
-| `G-DT-SAME` (the moved goldens have no line but `debug ast` contexts and the bundle); `git grep -nE '^kitchen [A-Za-z]+ *: *[A-Z]' -- '*.ozen' ':!tests/golden/removed'` lists only the blocks of `config/kitchen-annotation` and `defs/kitchen-forms` typed with `Kitchen`, `Cleanup`, `Trip`, `Nosuch` or `Onion` | S64 | P3-5 |
+| `G-DT-SAME` (the moved goldens have no line but their `debug ast` contexts); `git grep -nE '^kitchen [A-Za-z]+ *: *[A-Z]' -- '*.ozen' ':!tests/golden/removed'` lists only the blocks of `config/kitchen-annotation` and `defs/kitchen-forms` typed with `Kitchen`, `Cleanup`, `Trip`, `Nosuch` or `Onion` | S64 | P3-5 |
 | golden `defs/value-slots` (`--format json --emit definitions`); `G-API-SCHEMA`; `G-STD-STATIC`; `G-STD-LISTS`; `G-REND-TESTS` (the settings page) | S65, S66 | P3-6 |
 | goldens `removed/kitchen-typed-options`, `config/kitchen-plain` (existing form) | S67, S68 | P4-1 |
 | goldens `removed/alias-spec` (a `Mixture` and an `Assembly`), `decl/alias` (existing) | S69, S70 | P4-2 |
@@ -1276,7 +1282,7 @@ each registered code shown by a golden).
 | P3-2 | P3-1 | `stdlib/prelude.ozen`, `tests/golden/**`, `tests/golden/actiondef/consumed-param.*`, `reference/language.md` (examples), `reference/std.md`, `reference/ai-guide.md`, `tests/golden/actions`, `tests/golden/dish` |
 | P3-3 | P3-2 | `stdlib/prelude.ozen`, `core/src/sema.c`, `tests/golden/people`, `tests/golden/**/*.out` |
 | P3-4 | P3-3 | `stdlib/prelude.ozen`, `spec/coverage/concept-lists.yaml`, `reference/std.md`, `reference/ai-guide.md`, `tests/golden/**/*.out` (definitions) |
-| P3-5 | P3-4 | the 11 goldens of §3, `reference/language.md` (two examples), `reference/ai-guide.md`, `tests/golden/**/*.out` (`debug ast`, the bundle) |
+| P3-5 | P3-4 | the 11 goldens of §3, `reference/language.md` (two examples), `reference/ai-guide.md`, no `.out` (only the `debug ast` contexts of `G-DT-SAME` change) |
 | P3-6 | P3-5 | `core/src/defs.c` (the definitions' writer), `tools/stdcheck/common.py` (if §3.1 asks), `tests/golden/defs`, `tests/golden/**/*.out` (definitions) |
 | P3-7 | P3-1–P3-6 | — (push) |
 | P4-1 | P3-7 | `core/src/removed.def`, `core/src/parse.c`, `core/src/resolve.c`, `reference/language.md` (table of removed forms), `tests/golden/removed`, `tests/golden/config` |
@@ -1442,6 +1448,39 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/people/pick-kind.ozen | * | new golden: a file that declares a dish beside the picks (S60)
 - Changed output: tests/golden/people/pick-kind.ozen --entry lunch --options today | * | new golden: a pick that names a menu, a vessel, a kind, a trait or a dish is TYP013 with Pick, and gives no TYP031 (S60)
 - Changed output: tests/golden/actiondef/duplicate.ozen | * | the std loses trait Dish, so the position of its action mix, which the duplicate names, moves up a line (S63)
+- Changed output: tests/golden/config/typed-options-cooks-zero.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/config/typed-options-cooks-zero.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/config/typed-options-cooks-zero.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/config/typed-options-servings.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/config/typed-options-servings.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/config/typed-options-servings.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/defs/kitchen-forms.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/defs/kitchen-forms.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/defs/kitchen-forms.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/diag/check-codes.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/diag/check-codes.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/diag/check-codes.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-diamond.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-diamond.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-diamond.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-form.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-form.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-form.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-fuel.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-fuel.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-fuel.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-many.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-many.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-many.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-no-code.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-no-code.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-no-code.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-operand.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-operand.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-operand.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
+- Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
 
 ---
 
