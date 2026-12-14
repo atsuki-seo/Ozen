@@ -1317,6 +1317,12 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/serve-frozen.ozen | * | new golden: serve: frozen gives TYP042 for a chilled leaf (S42)
 - Changed output: tests/golden/dish/serve-held.ozen | * | new golden: a plate held @chilled does not chill its food, so it still gives TYP042 (S43)
 - Changed output: tests/golden/dish/serve-leaves.ozen | * | new golden: a leaf without temp and a seasoning are not judged, and cornflakes added after chilling are TYP042 (S93)
+- Changed output: tests/golden/dish/serve-hold.ozen | * | new golden: a plate of a value of a dish with serve: chilled waits in the fridge, so two such plates and a fridge of one unit give SCH005 (S44)
+- Changed output: tests/golden/dish/serve-hold.ozen --kitchen home --options today | * | new golden: the schedule as JSON holds both plates in the fridge of one unit, which is SCH005 (S44)
+- Changed output: tests/golden/dish/serve-hold.ozen --entry dinner --kitchen home --options today | * | new golden: the schedule holds both plates in the fridge (S44)
+- Changed output: tests/golden/dish/serve-annotation.ozen | * | new golden: @frozen and @keepWarm on a plate of a chilled dish are TYP042 at the annotation, and @piping and @chilled add nothing (S45, S90)
+- Changed output: tests/golden/serve/chilled-no-dish.ozen | * | new golden: a hot soup of no dish plated @chilled passes and is held in the fridge (S46)
+- Changed output: tests/golden/serve/chilled-no-dish.ozen --entry dinner --kitchen home --options today | * | new golden: the schedule of the soup held in the fridge (S46)
 
 ---
 
