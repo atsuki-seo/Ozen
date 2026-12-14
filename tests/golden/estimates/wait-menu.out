@@ -4,6 +4,9 @@ info SCH009 criticalPath wait-menu.ozen:7:6-7:12 args=["11340 s"]: critical path
 warning EST014 hazardWait wait-menu.ozen:9:16-9:32 args=["Chicken", "10800 s", "7200 s"]: hazard wait
 info SCH009 criticalPath wait-menu.ozen:14:6-14:11 args=["540 s"]: critical path
 info SCH008 longWait wait-menu.ozen:21:36-21:42 args=["second", "10860 s"]: long wait
+info SCH009 criticalPath wait-menu.ozen:24:8-24:18 args=["11280 s"]: critical path
+info SCH009 criticalPath wait-menu.ozen:31:8-31:21 args=["5880 s"]: critical path
+info SCH009 criticalPath wait-menu.ozen:36:6-36:13 args=["11340 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=1 infos=5
+result ok errors=0 warnings=1 infos=8
 exit 0
