@@ -79,11 +79,11 @@ onion |> peel |> cut(dice, 10 mm) |> simmer(until: doneness >= done)	480..900 s
 onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)	480..900 s
 onion |> peel |> cut(roughChop, 3 mm) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(dice, size: 15 mm) |> simmer(until: doneness >= done)	705..1275 s
-onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)	1920..3300 s
-onion |> peel |> cut(rollCut) |> simmer(until: doneness >= done)	1425..2475 s
+onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)	316..627 s
+onion |> peel |> cut(rollCut) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(dice) |> simmer(until: doneness >= done)	316..627 s
 onion |> peel |> cut(roughChop, 20 mm) |> cut(dice) |> simmer(until: doneness >= done)	316..627 s
-onion |> peel |> cut(rollCut, 10 mm) |> cut(biteSize) |> simmer(until: doneness >= done)	1425..2475 s
+onion |> peel |> cut(rollCut, 10 mm) |> cut(biteSize) |> simmer(until: doneness >= done)	316..627 s
 TSV
 }
 
@@ -126,8 +126,8 @@ sed -i 's/at: 1 cm/at: 20 mm/' "$work/pkg/ingredients.ozen"
 expect at 'oracle: 13 cases, 10 differ' 1 -
 
 fresh
-sed -i 's/roughChop: 30 mm/roughChop: 3 cm/' "$work/pkg/prelude.ozen"
-expect nominal-unit 'oracle: 13 cases, 0 differ' 0 -
+sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
+expect nominal-unread 'oracle: 13 cases, 0 differ' 0 -
 
 fresh
 rm "$work/pkg/ingredients.ozen"

@@ -24,11 +24,11 @@ CUTS = [
     ("cut(roughChop, 10 mm)", "10 mm"),
     ("cut(roughChop, 3 mm)", "3 mm"),
     ("cut(dice, size: 15 mm)", "15 mm"),
-    ("cut(roughChop)", "roughChop"),
-    ("cut(rollCut)", "rollCut"),
+    ("cut(roughChop)", "default"),
+    ("cut(rollCut)", "default"),
     ("cut(dice)", "default"),
     ("cut(roughChop, 20 mm) |> cut(dice)", "default"),
-    ("cut(rollCut, 10 mm) |> cut(biteSize)", "biteSize"),
+    ("cut(rollCut, 10 mm) |> cut(biteSize)", "default"),
 ]
 DEFAULT_CUT = "3 mm"
 
@@ -73,15 +73,10 @@ def amount(text):
 
 
 def package(folder):
-    sections, nominal = [], {}
+    sections = []
     for path in sorted(glob.glob(os.path.join(folder, "*.ozen"))):
         with open(path, encoding="utf-8") as f:
             text = f.read()
-        m = re.search(r"property nominalCutSize\s*=\s*\{([^}]*)\}", strip(text))
-        if m:
-            for part in m.group(1).split(","):
-                key, _, val = part.partition(":")
-                nominal[key.strip()] = amount(val)[0]
         for header, body in tree(text).items():
             words = (header or "").split()
             if len(words) != 3 or words[:2] != ["extend", "ingredient"]:
@@ -89,7 +84,7 @@ def package(folder):
             heating = body.get("estimates", {}).get("heating", {})
             for action, fields in heating.items():
                 sections.append((words[2], action, {k: amount(v) for k, v in fields.items()}))
-    return sections, nominal
+    return sections
 
 
 def whole(lo, hi):
@@ -97,7 +92,7 @@ def whole(lo, hi):
     return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
 
 
-def cases(sections, nominal):
+def cases(sections):
     out = []
     for name, action, fields in sections:
         for stage, (lo, hi) in fields.items():
@@ -108,16 +103,7 @@ def cases(sections, nominal):
             continue
         up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
         for text, size in CUTS:
-            if size is None:
-                thick = at
-            elif size == "default":
-                thick = amount(DEFAULT_CUT)[0]
-            elif size in nominal:
-                thick = nominal[size]
-            elif size[0].isdigit():
-                thick = amount(size)[0]
-            else:
-                thick = amount(DEFAULT_CUT)[0]
+            thick = at if size is None else amount(DEFAULT_CUT if size == "default" else size)[0]
             r2 = (thick / at) ** 2
             out.append((name, action, text, "done", whole(up[0] * r2 + soften[0], up[1] * r2 + soften[1])))
     return out
@@ -144,8 +130,7 @@ def main():
     ap.add_argument("--ozen", required=True)
     ap.add_argument("package")
     a = ap.parse_args()
-    sections, nominal = package(a.package)
-    found = cases(sections, nominal)
+    found = cases(package(a.package))
     text, at = program(found)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:

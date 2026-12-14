@@ -1248,9 +1248,7 @@ void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, con
       if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, pieces))) {
         const value_arg *size = args_size(st->args);
         parts[i].cut = true;
-        parts[i].style = args_style(st->args);
         parts[i].size = size != nullptr ? size->v.q : (ozni_qty){0};
-        parts[i].written = size != nullptr && size->given;
       }
     }
   }

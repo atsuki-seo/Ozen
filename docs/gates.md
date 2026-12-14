@@ -135,8 +135,7 @@ instead of the package `estimates` of `REV`.
 `scripts/check-estimates-layer.py` (`G-API-ESTIMATES-LAYER`) checks that the estimates change
 only `ASM010`, the codes of `EST` and the times: it compares each input with the estimates on
 and off, and with `--variant NAME=OZEN` with a program built with other data. `--make-variants
-DIR` writes the packages `empty`, `scaled`, `broken`, `no-nominal` (without the nominal cut
-sizes) and `typo-key` (a key of the nominal cut sizes misspelled) for those programs, and
+DIR` writes the packages `empty`, `scaled` and `broken` for those programs, and
 `--blank-input` compares each input with a copy whose estimates sections are blanked. The goal
 also wants `ozen debug std-check` of the `broken` program to report its one `EST008`. The
 codes that read a time are the lines of `core/src/diag_times.def`; the estimates may lower them

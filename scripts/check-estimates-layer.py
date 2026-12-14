@@ -30,7 +30,6 @@ SPAN = re.compile(r"^(.*):(\d+):(\d+)-\d+:\d+$")
 AT_FIELD = re.compile(r"\bat:\s*[0-9.]+(?:\.\.[0-9.]+)?\s*(?:mm|cm)\b")
 TIME_VALUE = re.compile(r"(?<![\w.])([0-9]+(?:\.[0-9]+)?)(?:\.\.([0-9]+(?:\.[0-9]+)?))?(\s*)(min|s|h)\b")
 TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
-NOMINAL = re.compile(r"property nominalCutSize = \{([^}]*)\}")
 
 
 LAYERS = {}
@@ -384,12 +383,9 @@ def make_variants(package, out):
     if not any(found.values()):
         sys.exit(f"check-estimates-layer: no estimates section in {package}")
     broken_done = False
-    made = {"empty": {}, "scaled": {}, "broken": {}, "no-nominal": {}, "typo-key": {}}
+    made = {"empty": {}, "scaled": {}, "broken": {}}
     for n in names:
         text, spans = texts[n], found[n]
-        made["no-nominal"][n] = re.sub(r"^property nominalCutSize = \{[^}]*\}[^\n]*\n?", "", text, flags=re.M)
-        made["typo-key"][n] = NOMINAL.sub(lambda m: m.group(0).replace(
-            m.group(1), re.sub(r"(\w+):", r"\1Typo:", m.group(1), count=1), 1), text)
         drop = [blk for blk in top_blocks(text) if any(blk[0] <= a < blk[1] for a, _ in spans)]
         empty, last = "", 0
         for a, b in drop:
@@ -415,7 +411,7 @@ def make_variants(package, out):
         for n, text in files.items():
             with open(os.path.join(out, kind, n), "w", encoding="utf-8") as f:
                 f.write(text)
-    print(f"variants: {len(names)} files in {out}: empty, scaled, broken, no-nominal, typo-key")
+    print(f"variants: {len(names)} files in {out}: empty, scaled, broken")
     return 0
 
 

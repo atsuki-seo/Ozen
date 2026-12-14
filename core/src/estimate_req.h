@@ -11,9 +11,7 @@ typedef struct ozni_est_part {
   ozni_index file;
   ozni_index node;
   bool cut;
-  ozni_index style;
   ozni_qty size;
-  bool written;
 } ozni_est_part;
 
 typedef struct ozni_est_leaf {

@@ -1,4 +1,4 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 OZNI_LANG(Hardness, enum, _, "The enum of the hardness of an ingredient, from soft to hard; a heated leaf added to a harder raw leaf is reported.")
-OZNI_LANG(nominalCutSize, property, _, "The size of a cut style that states no size.")
+OZNI_LANG(nominalCutSize, property, _, "Sizes of cut styles, which no estimate reads; kept and checked because the language sees its name.")
 OZNI_LANG(CutStyle, enum, _, "The enum of the cut styles of the std; a key of nominalCutSize must be one of its values.")

@@ -359,9 +359,6 @@ variants() {
   for k in empty scaled broken; do
     cmp -s "$work/pkg/prelude.ozen" "$v/$k/prelude.ozen" && cmp -s "$work/pkg/package.ozen" "$v/$k/package.ozen" || return 1
   done
-  for k in no-nominal typo-key; do
-    cmp -s "$work/pkg/ingredients.ozen" "$v/$k/ingredients.ozen" || return 1
-  done
   ! grep -qE 'estimates|ingredient' "$v/empty/ingredients.ozen" && grep -qx '// header' "$v/empty/ingredients.ozen" &&
     grep -qF 'heatUp: 21..45 min @source(x)' "$v/scaled/ingredients.ozen" && grep -qF 'soften: 28..36 min' "$v/scaled/ingredients.ozen" &&
     grep -qF 'done: 210..270 s' "$v/scaled/ingredients.ozen" && grep -qF 'done: 70..108 min' "$v/scaled/ingredients.ozen" &&
@@ -371,12 +368,6 @@ variants() {
 }
 cases=$((cases + 1))
 variants || { echo "FAIL make-variants"; failed=$((failed + 1)); }
-cases=$((cases + 1))
-{ ! grep -q nominalCutSize "$work/vars/no-nominal/prelude.ozen" && [ -f "$work/vars/no-nominal/prelude.ozen" ]; } ||
-  { echo "FAIL no-nominal"; failed=$((failed + 1)); }
-cases=$((cases + 1))
-grep -qF 'property nominalCutSize = {diceTypo: 10 mm}' "$work/vars/typo-key/prelude.ozen" ||
-  { echo "FAIL typo-key"; failed=$((failed + 1)); }
 mkdir -p "$work/nopkg"
 cp "$work/pkg/package.ozen" "$work/nopkg/"
 cases=$((cases + 1))

@@ -5,7 +5,9 @@
 recipe does not write:
 
 - [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, and
-  `property nominalCutSize`, the size of a cut style that a recipe writes without a size.
+  `property nominalCutSize`, sizes of cut styles. No estimate reads it: a cut written without
+  a size is estimated at the default size of `cut`. It stays because its name is visible to
+  the language.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `hardness` of an ingredient and its `heating` times for
   each action.

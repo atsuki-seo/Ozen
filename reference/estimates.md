@@ -110,8 +110,9 @@ result ok errors=0 warnings=0 infos=0
   `at`; `soften` is added whatever the size; `direct` is a time that does not depend on the
   size, and no model reads it now. A value of `doneness`, such as `par: 1..2 min`, is the time
   to reach it.
-- `property nominalCutSize` of the package gives the size of a cut style that a recipe writes
-  without a size, such as `roughChop: 30 mm`. A project may replace it (`NAM006`, an info).
+- `property nominalCutSize` of the package lists a size for some cut styles, such as
+  `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
+  it stays in the package, with its checks, because its name is visible to the language.
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
@@ -123,9 +124,7 @@ no action is `EST005 unknownEstimatesMethod`. A time or `at` whose lower end is 
 has one of them has no data in that run: a step with `until:` on it is `SCH012`, as for an
 ingredient without data. A value of `nominalCutSize`, the package's or the project's, that is
 not a length with its lower end above 0 is `EST010 cutSizeValue`, and so is a `nominalCutSize`
-that is not a record; a cut of that style with no written size then takes the default size of
-`cut`, as for a style that is not listed. `ozen debug std-check` runs the same checks on the
-package `estimates`.
+that is not a record. `ozen debug std-check` runs the same checks on the package `estimates`.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
 module, such as one of `std`; it holds nothing but `estimates`. The data of the project replaces
@@ -146,9 +145,10 @@ those inside a mixture included, that have a `heating` section for its action:
 - if the section has a time for the target value, such as `par`, that time;
 - for the target `done` without one, `heatUp × (thickness ÷ at)² + soften`.
 
-The thickness is the size written in the last cut of the ingredient. A cut written without a
-size uses the `nominalCutSize` of its style, or else the default size of `cut`; an uncut
-ingredient counts as `at` thick. The time of the step goes from the smallest lower end to the
+The thickness is the size of the ingredient's pieces as the checked recipe gives it: the size
+written in its last cut, or the default size of `cut` when the cut writes none, so that
+`cut(roughChop)` is estimated as `cut(roughChop, 3 mm)`. An uncut ingredient, and one in pieces
+without a size (`tear`), counts as `at` thick. The time of the step goes from the smallest lower end to the
 largest upper end over its ingredients. An onion cut `cut(roughChop, 10 mm)` and simmered
 `until: doneness >= done` takes `3..5 min × (10 ÷ 10)² + 5..10 min`, so the step is reported as
 `ASM010` with the arguments `simmer`, `480..900 s` and `heating`. The range of the argument is

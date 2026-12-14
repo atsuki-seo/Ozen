@@ -86,6 +86,11 @@ static bool member(const ozni_node *n) {
          n->kind == OZNI_N_Takes || n->kind == OZNI_N_Variant || n->kind == OZNI_N_Steps;
 }
 
+static bool cut_size(const ozni_qty *q, const ozni_dimvec *length) {
+  return q->known && memcmp(q->d.e, length->e, sizeof length->e) == 0 && ozni_rat_cmp(q->v.lo, ozni_rat_int(0)) > 0 &&
+         ozni_rat_cmp(q->v.lo, q->v.hi) <= 0;
+}
+
 static bool zero_amount(ozni_str amount) {
   for (uint32_t i = 0; i < amount.len && amount.p[i] != '/' && !(amount.p[i] == '.' && i + 1 < amount.len &&
                                                                amount.p[i + 1] == '.');
@@ -348,7 +353,7 @@ static void sizes_of(struct sema *s, est_check *e, ozni_index property, const oz
       continue;
     }
     ozni_qty q;
-    if (!ozni_sema_quantity(s, e->k.file, c, &q) || !ozni_estimate_cut_size(&q, length)) {
+    if (!ozni_sema_quantity(s, e->k.file, c, &q) || !cut_size(&q, length)) {
       ozni_str args[2] = {key, source_text(e, own(e, v))};
       report(e, OZNI_D_EST_cutSizeValue, own(e, v)->span.start, own(e, v)->span.end, args, 2);
     }
