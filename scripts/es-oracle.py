@@ -179,7 +179,7 @@ def written(found):
         if heat or lo < 3:
             continue
         for time, short in ((f"{lo - 1} s", True), (f"{lo} s", False), (f"1..{lo - 1} s", True),
-                            (f"{lo - 1}..{lo} s", False)):
+                            (f"{lo - 1}..{lo} s", False), (f"{lo - 1}.5 s", False)):
             out.append((name, action, cut, stage, time, [action, name, time, want] if short else None))
     return out
 

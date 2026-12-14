@@ -329,7 +329,8 @@ void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, 
     ozni_est_sources used = {0};
     ozni_ival v;
     if (parts[i].stage == 0 || !ozni_estimate_leaf_time(s, c, pr, action, parts[i].stage, &parts[i], &used, &v) ||
-        ozni_rat_cmp(time.hi, ozni_rat_floor(v.lo)) >= 0 || (out->found && ozni_rat_cmp(v.lo, out->range.lo) <= 0)) {
+        ozni_rat_cmp(ozni_rat_ceil(time.hi), ozni_rat_floor(v.lo)) >= 0 ||
+        (out->found && ozni_rat_cmp(v.lo, out->range.lo) <= 0)) {
       continue;
     }
     *out = (ozni_est_written){.found = true, .leaf = i, .range = v, .used = used};

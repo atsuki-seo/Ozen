@@ -10,16 +10,16 @@ trap 'rm -rf "$work"' EXIT
 
 # A fake ozen: for each step of oracle.ozen whose text is a line of $work/answers ("TEXT<TAB>RANGE"), it
 # prints the ASM010 of that range once, or $work/times times; for a step written with a time, it prints EST013
-# when the time's upper end is below the lower end of the range its until: form answers (or, with
-# $work/short, below the end that file names); for a step that adds a raw food to one heated with `let first`, it
-# prints EST001 when the heated food's upper end is at most the raw food's lower end, as printed (or, with
-# $work/order, its upper end), and never with $work/order set to "none"; for a run of rests of one food, it
-# prints EST014 at the run's last rest when the summed time is above the package's waitLimit (with $work/wait
-# set to "at", at or above it; set to "each", each rest judged alone); with $work/sources, it prints the line
-# `estimates` naming the sources that file holds.
+# when the time's upper end, rounded up to a whole second, is below the lower end of the range its until: form
+# answers (or, with $work/short, below the end that file names; with "exact", not rounded up); for a step that
+# adds a raw food to one heated with `let first`, it prints EST001 when the heated food's upper end is at most the
+# raw food's lower end, as printed (or, with $work/order, its upper end), and never with $work/order set to
+# "none"; for a run of rests of one food, it prints EST014 at the run's last rest when the summed time is above the
+# package's waitLimit (with $work/wait set to "at", at or above it; set to "each", each rest judged alone); with
+# $work/sources, it prints the line `estimates` naming the sources that file holds.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
-import os, re, sys
+import math, os, re, sys
 work = os.environ["ORACLE_WORK"]
 answers = dict(l.rstrip("\n").split("\t") for l in open(os.path.join(work, "answers")) if l.strip())
 times = int(open(os.path.join(work, "times")).read()) if os.path.exists(os.path.join(work, "times")) else 1
@@ -33,12 +33,14 @@ for n, line in enumerate(open(sys.argv[-1]), 1):
         action = re.search(r"(\w+)\(until:", m.group(1)).group(1)
         for _ in range(times):
             print(f'info ASM010 estimatedDuration {sys.argv[-1]}:{n}:13-{n}:60 args=["{action}", "{answers[m.group(1)]}", "{kind}"]: estimated duration')
-    t = re.match(r"  let out = (.*) \|> (\w+)\(time: ((\d+)(?:\.\.(\d+))? s)(?:, until: doneness >= (\w+))?\)$", line)
+    t = re.match(r"  let out = (.*) \|> (\w+)\(time: ((\d+(?:\.\d+)?)(?:\.\.(\d+))? s)(?:, until: doneness >= (\w+))?\)$",
+                 line)
     key = t and f"{t.group(1)} |> {t.group(2)}(until: doneness >= {t.group(6) or 'done'})"
     if t and key in answers:
         ends = answers[key].split()[0].split("..")
         end = int(ends[-1] if short == "hi" else ends[0])
-        if int(t.group(5) or t.group(4)) < end:
+        written = float(t.group(5) or t.group(4))
+        if (written if short == "exact" else math.ceil(written)) < end:
             name = t.group(1).split()[0].capitalize()
             print(f'warning EST013 shortHeating {sys.argv[-1]}:{n}:13-{n}:60 args=["{t.group(2)}", "{name}", "{t.group(3)}", "{answers[key]}"]: short heating')
     h = re.match(r"  let first = (.*) \|> (\w+)\(time: 1 s\)$", line)
@@ -165,57 +167,61 @@ expect() {
 }
 
 fresh
-expect same 'oracle: 125 cases, 0 differ' 0 -
+expect same 'oracle: 142 cases, 0 differ' 0 -
 echo provisional > "$work/sources"
-expect sourced 'oracle: 125 cases, 0 differ' 0 -
+expect sourced 'oracle: 142 cases, 0 differ' 0 -
 echo provisional,unsourced > "$work/sources"
-expect unsourced 'oracle: 125 cases, 1 differ' 1 '^sources: want no unsourced, got provisional,unsourced$'
+expect unsourced 'oracle: 142 cases, 1 differ' 1 '^sources: want no unsourced, got provisional,unsourced$'
 fresh
 
 fresh
 sed -i 's/388\.\.747 s/388..748 s/' "$work/answers"
-expect wrong-range 'oracle: 125 cases, 3 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
+expect wrong-range 'oracle: 142 cases, 3 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
 
 fresh
 sed -i 's/^\(cabbage .*cut(roughChop, 20 mm).*\t\)180\.\.360 s$/\1540..1080 s/' "$work/answers"
-expect done-scaled 'oracle: 125 cases, 5 differ' 1 '^Cabbage simmer cut\(roughChop, 20 mm\) until done: want \["simmer", "180\.\.360 s", "heating"\]'
+expect done-scaled 'oracle: 142 cases, 6 differ' 1 '^Cabbage simmer cut\(roughChop, 20 mm\) until done: want \["simmer", "180\.\.360 s", "heating"\]'
 
 fresh
 sed -i '/cut(rollCut) |>/d' "$work/answers"
-expect missing 'oracle: 125 cases, 3 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
+expect missing 'oracle: 142 cases, 3 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
 
 fresh
 echo hi > "$work/short"
-expect short-upper 'oracle: 125 cases, 34 differ' 1 '^Onion simmer cut\(dice, 7 mm\) to done for 388 s: want \[\], got \[\["simmer", "Onion", "388 s", "388\.\.747 s"\]\]$'
+expect short-upper 'oracle: 142 cases, 51 differ' 1 '^Onion simmer cut\(dice, 7 mm\) to done for 388 s: want \[\], got \[\["simmer", "Onion", "388 s", "388\.\.747 s"\]\]$'
+
+fresh
+echo exact > "$work/short"
+expect written-exact 'oracle: 142 cases, 17 differ' 1 '^Onion simmer cut\(dice, 7 mm\) to done for 387\.5 s: want \[\], got \[\["simmer", "Onion", "387\.5 s", "388\.\.747 s"\]\]$'
 
 fresh
 echo hi > "$work/order"
-expect order-upper 'oracle: 125 cases, 12 differ' 1 '^Onion cut\(roughChop, 3 mm\) heated, Onion cut\(dice, 13\.4 mm\) raw, by simmer: want \[\], got \[\["Onion", "Onion"\]\]$'
+expect order-upper 'oracle: 142 cases, 12 differ' 1 '^Onion cut\(roughChop, 3 mm\) heated, Onion cut\(dice, 13\.4 mm\) raw, by simmer: want \[\], got \[\["Onion", "Onion"\]\]$'
 
 fresh
 echo none > "$work/order"
-expect order-none 'oracle: 125 cases, 13 differ' 1 '^Cabbage uncut heated, Onion cut\(dice, 5\.8 mm\) raw, by simmer: want \[\["Cabbage", "Onion"\]\], got \[\]$'
+expect order-none 'oracle: 142 cases, 13 differ' 1 '^Cabbage uncut heated, Onion cut\(dice, 5\.8 mm\) raw, by simmer: want \[\["Cabbage", "Onion"\]\], got \[\]$'
 
 fresh
 echo 2 > "$work/times"
-expect twice 'oracle: 125 cases, 17 differ' 1 -
+expect twice 'oracle: 142 cases, 17 differ' 1 -
 
 fresh
 echo model > "$work/kind"
-expect kind 'oracle: 125 cases, 17 differ' 1 -
+expect kind 'oracle: 142 cases, 17 differ' 1 -
 
 fresh
 sed -i 's/at: 1 cm/at: 20 mm/' "$work/pkg/ingredients.ozen"
-expect at 'oracle: 139 cases, 59 differ' 1 -
+expect at 'oracle: 156 cases, 69 differ' 1 -
 
 fresh
 thick
 sed -i 's/^\(onion |> peel |> simmer(until: doneness >= done)\t\)480\.\.900 s$/\13180..5400 s/' "$work/answers"
-expect whole-thickness 'oracle: 137 cases, 0 differ' 0 -
+expect whole-thickness 'oracle: 154 cases, 0 differ' 0 -
 
 fresh
 thick
-expect whole-at 'oracle: 137 cases, 7 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
+expect whole-at 'oracle: 154 cases, 7 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
 
 fresh
 printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
@@ -225,7 +231,7 @@ cat >> "$work/answers" <<'TSV'
 [onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	780..1200 s
 [cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..660 s
 TSV
-expect rise 'oracle: 129 cases, 0 differ' 0 -
+expect rise 'oracle: 146 cases, 0 differ' 0 -
 
 fresh
 printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
@@ -235,25 +241,25 @@ cat >> "$work/answers" <<'TSV'
 [onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..900 s
 [cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	180..360 s
 TSV
-expect rise-unadded 'oracle: 129 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
+expect rise-unadded 'oracle: 146 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
 
 fresh
 printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
-expect wait 'oracle: 145 cases, 0 differ' 0 -
+expect wait 'oracle: 162 cases, 0 differ' 0 -
 
 fresh
 printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
 echo at > "$work/wait"
-expect wait-at-limit 'oracle: 145 cases, 10 differ' 1 '^Chicken rested 7200 s: want \[\], got \[\["Chicken", "7200 s", "7200 s"\]\]$'
+expect wait-at-limit 'oracle: 162 cases, 10 differ' 1 '^Chicken rested 7200 s: want \[\], got \[\["Chicken", "7200 s", "7200 s"\]\]$'
 
 fresh
 printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
 echo each > "$work/wait"
-expect wait-each 'oracle: 145 cases, 5 differ' 1 '^Chicken rested 3600 s then 3601 s: want \[\["Chicken", "7201 s", "7200 s"\]\], got \[\]$'
+expect wait-each 'oracle: 162 cases, 5 differ' 1 '^Chicken rested 3600 s then 3601 s: want \[\["Chicken", "7201 s", "7200 s"\]\], got \[\]$'
 
 fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
-expect nominal-unread 'oracle: 125 cases, 0 differ' 0 -
+expect nominal-unread 'oracle: 142 cases, 0 differ' 0 -
 
 fresh
 rm "$work/pkg/ingredients.ozen"
