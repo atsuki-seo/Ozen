@@ -45,7 +45,10 @@ blob = "\n".join(texts)
 codes = [e[0] for e in entries]
 full = [f"{e[1]}:{e[2]}" for e in entries]
 dup_codes = len(codes) - len(set(codes))
-dup_names = len(full) - len(set(full))
+plain = [e[2] for e in entries]
+dup_names = len(plain) - len(set(plain))
+for n in sorted({n for n in plain if plain.count(n) > 1}):
+    print(f"shared name: {n} " + " ".join(e[0] for e in entries if e[2] == n), file=sys.stderr)
 bad = 0
 for code, cat, _ in entries:
     if not re.fullmatch(r"[A-Z]{3}[0-9]{3}", code) or cat not in cats or not code.startswith(cat):

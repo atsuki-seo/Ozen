@@ -115,7 +115,7 @@ G-VOCAB-CHECK-FAST	lint2,checks	all	py:yaml,py:jsonschema	python3 -B scripts/rul
 G-VOCAB-FROZEN	lint	all	-	python3 -B scripts/rules_build.py vocab-frozen	^vocab-frozen: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 # core
 G-CORE-ARENA-ACCESS	lint	all	-	python3 -B scripts/rules_core.py arena-access	^arena-access: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-CORE-DIAG-REGISTRY	lint	all	-	scripts/check-diag-registry.sh	^diag: ([1-9][0-9]*) codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$	^(bad code|unlisted|bad retired code|retired but shown|unused): 
+G-CORE-DIAG-REGISTRY	lint	all	-	scripts/check-diag-registry.sh	^diag: ([1-9][0-9]*) codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused$	^(bad code|unlisted|shared name|bad retired code|retired but shown|unused): 
 G-CORE-DIAG-REGISTRY	lint	all	-	python3 -B scripts/rules_core.py diag-registry	^diag-registry: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-DIAG-APPEND	lint	all	-	python3 -B scripts/rules_core.py diag-append	^diag-append: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-ESTIMATES-SEPARATE	lint	all	-	python3 -B scripts/check-estimates-separate.py scripts/estimates-separate-exceptions.txt	^separate: ([1-9][0-9]*) files, [0-9]+ lines, 0 not excepted, 0 stale, 0 ambiguous, 0 malformed$	^(not excepted|stale|ambiguous): |: want FILE
