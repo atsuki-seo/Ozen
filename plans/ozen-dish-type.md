@@ -601,6 +601,10 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   A `TYP026` is reported at its `contains` when the type is written after `->` and at the recipe's `-> NAME` when it
   is a dish's, so two recipes that fail one `contains` give a line each. `ozni_written_sound` is also false for a type
   whose name is undefined, so a `food` (or a result type) naming an undefined type gives its `NAM001` alone.
+- P2-4 (found): a value of a dish is a food whose `made_node` is a recipe whose result type names a dish (a `make`
+  in a menu, as the IR's label `dish=` reads it); `ozni_sema_dish_liquid` of `core/src/ledger.c` (a line of
+  `scripts/ledger-functions.txt`) reads the dish's `liquid: true`, and the vessel check makes no flow request for such a
+  value, so the estimates neither decide nor repeat it.
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
@@ -1261,6 +1265,11 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/made-twice.ozen | * | new golden: the dish is judged at each make with its arguments (S16)
 - Changed output: tests/golden/dish/food-undefined.ozen | * | new golden: food is resolved and its written states checked, and a food with an error is not compared (S17)
 - Changed output: tests/golden/dish/entry.ozen | * | new golden: a recipe run as the entry is judged with its own servings (S87)
+- Changed output: tests/golden/dish/liquid-flat.ozen | * | new golden: a value of a dish with liquid: true on a flat plate is TYP014 with the estimates on or off, and no EST002 (S18, S19, S22)
+- Changed output: tests/golden/dish/liquid-order.ozen | * | new golden: the same value on a property vesselOrder(dryOnly: true) is TYP014 (S23)
+- Changed output: tests/golden/dish/liquid-bowl.ozen | * | new golden: the same value in a soup bowl gives nothing (S20)
+- Changed output: tests/golden/dish/not-liquid.ozen | * | new golden: a dish with liquid: false or without the field leaves the onion soup's EST002 to the estimates (S21)
+- Changed output: tests/golden/dish/liquid-false-water.ozen | * | new golden: liquid: false keeps the TYP014 of boiled water on a flat plate (S89)
 
 ---
 

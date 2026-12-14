@@ -13,6 +13,7 @@ ozni_sema_plate_capacities
 liquid_diag
 queue_flow
 liquid_order
+ozni_sema_dish_liquid
 ozni_sema_check_vessels
 doneness_rank
 written_rank

@@ -423,10 +423,33 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
   }
 }
 
+bool ozni_sema_dish_liquid(sema *s, const food *f) {
+  if (f->made_node == 0) {
+    return false;
+  }
+  ozni_index output = 0, df, dn;
+  for (ozni_index c = nd(s, f->made_file, f->made_node)->first; c != 0; c = nd(s, f->made_file, c)->next) {
+    output = nd(s, f->made_file, c)->kind == OZNI_N_Output ? nd(s, f->made_file, c)->first : output;
+  }
+  if (output == 0 || nd(s, f->made_file, output)->kind != OZNI_N_TypeRef ||
+      !ozni_sema_find_from(s, f->made_file, nd(s, f->made_file, output)->text, &df, &dn) ||
+      nd(s, df, dn)->kind != OZNI_N_Dish) {
+    return false;
+  }
+  for (ozni_index c = nd(s, df, dn)->first; c != 0; c = nd(s, df, c)->next) {
+    const ozni_node *cn = nd(s, df, c);
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), "liquid") && cn->first != 0 &&
+        nd(s, df, cn->first)->kind == OZNI_N_Bool && str_is(S(s, nd(s, df, cn->first)->text), "true")) {
+      return true;
+    }
+  }
+  return false;
+}
+
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold) {
-  bool single = !composite(f);
-  bool liquid = single && ozni_sema_food_has(s, f, named(s, LANG(Liquid))), lower = false;
-  s->flow_request = !single && s->c->est.on ? queue_flow(s, f) : 0;
+  bool single = !composite(f), declared = ozni_sema_dish_liquid(s, f);
+  bool liquid = declared || (single && ozni_sema_food_has(s, f, named(s, LANG(Liquid)))), lower = false;
+  s->flow_request = !single && !declared && s->c->est.on ? queue_flow(s, f) : 0;
   liquid = liquid || s->flow_request != 0;
   ozni_diag_id id = OZNI_D_TYP_vesselLiquid;
   for (ozni_index vs = on != 0 ? nd(s, s->file, on)->first : 0; vs != 0; vs = nd(s, s->file, vs)->next) {
