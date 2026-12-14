@@ -1,4 +1,4 @@
 warning EST003 unknownEstimatesField section-unknown-field.ozen:6:5-6:10 args=["ingredient.estimates", "color"]: unknown estimates field
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=0
 exit 0

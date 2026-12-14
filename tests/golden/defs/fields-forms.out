@@ -26,6 +26,6 @@ error TYP001 dimension fields-forms.ozen:55:15-55:19 args=["Length", "Time"]: di
 error TYP028 effectForm fields-forms.ozen:58:13-58:23 args=["mash", "xs: [Food]"]: effect form
 error TYP015 type fields-forms.ozen:59:15-59:16 args=["Bool", "Quantity"]: type
 error NAM023 unknownField fields-forms.ozen:64:3-64:9 args=["action", "effort"]: unknown field
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=23 warnings=5 infos=0
 exit 1

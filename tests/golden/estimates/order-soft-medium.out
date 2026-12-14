@@ -1,5 +1,5 @@
 info SCH009 criticalPath order-soft-medium.ozen:2:8-2:19 args=["1080 s"]: critical path
 warning EST001 unevenAddition order-soft-medium.ozen:10:14-10:46 args=["Cabbage", "Onion"]: uneven addition
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=1 infos=1
 exit 0

@@ -3,6 +3,6 @@ warning EST001 unevenAddition order-medium.ozen:10:14-10:47 args=["Onion", "Carr
 error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: soil served
 info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
 error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result error errors=2 warnings=1 infos=2
 exit 1

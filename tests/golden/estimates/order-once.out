@@ -1,6 +1,6 @@
 info SCH009 criticalPath order-once.ozen:2:8-2:14 args=["1200 s"]: critical path
 warning EST001 unevenAddition order-once.ozen:15:13-15:76 args=["Cabbage", "Carrot"]: uneven addition
 error SAF007 soilServed order-once.ozen:15:13-15:76 args=["Carrot"]: soil served
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result error errors=1 warnings=1 infos=1
 exit 1

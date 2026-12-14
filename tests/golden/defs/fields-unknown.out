@@ -15,6 +15,6 @@ error NAM023 unknownField fields-unknown.ozen:51:3-51:11 args=["vessel", "materi
 error NAM023 unknownField fields-unknown.ozen:56:3-56:9 args=["action", "effort"]: unknown field
 error NAM023 unknownField fields-unknown.ozen:63:5-63:11 args=["variant", "effort"]: unknown field
 error NAM023 unknownField fields-unknown.ozen:64:5-64:9 args=["variant", "meta"]: unknown field
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=16 warnings=1 infos=0
 exit 1

@@ -22,6 +22,6 @@ info ASM010 estimatedDuration unknown-time-far.ozen:12:14-12:58 args=["simmer", 
 info SCH006 washInserted unknown-time-far.ozen:16:16-16:48 args=["board#1", "rawMeat"]: wash inserted
 info SCH006 washInserted unknown-time-far.ozen:16:16-16:48 args=["knife#1", "rawMeat"]: wash inserted
 info ASM007 provisionalValue unknown-time-far.ozen:22:5-22:41 args=["plate"]: provisional value
-estimates version=0.1.0 sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result ok errors=0 warnings=0 infos=6
 exit 0

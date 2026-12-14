@@ -2,6 +2,6 @@ warning EST004 estimatesFieldType section-dims.ozen:8:17-8:22 args=["heatUp", "T
 warning EST004 estimatesFieldType section-dims.ozen:9:13-9:18 args=["at", "Length", "Time"]: estimates field type
 warning EST004 estimatesFieldType section-dims.ozen:10:17-10:20 args=["soften", "Time", "Mass"]: estimates field type
 warning EST004 estimatesFieldType section-dims.ozen:11:15-11:19 args=["done", "Time", "Volume"]: estimates field type
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=4 infos=0
 exit 0

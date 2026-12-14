@@ -6,7 +6,7 @@ schedule softEgg level=0
 info SCH009 criticalPath schedule-range.ozen:3:8-3:15 args=["210 s"]: critical path
 info ASM010 estimatedDuration schedule-range.ozen:5:16-5:70 args=["simmer", "60..120 s", "heating"]: estimated duration
 warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked
-estimates version=0.1.0 sources=provisional
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0
 warning SAF006 lightlyCooked schedule-range.ozen:5:16-5:70 args=["Egg"]: lightly cooked

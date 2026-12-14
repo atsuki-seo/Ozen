@@ -6,6 +6,6 @@ recipe softEgg
 info SCH009 criticalPath pipe.ozen:2:8-2:15 args=["210 s"]: critical path
 info ASM010 estimatedDuration pipe.ozen:4:16-4:67 args=["fry", "60..120 s", "heating"]: estimated duration
 warning SAF006 lightlyCooked pipe.ozen:4:16-4:67 args=["Egg"]: lightly cooked
-estimates version=0.1.0 sources=provisional
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

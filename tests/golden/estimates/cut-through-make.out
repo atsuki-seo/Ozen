@@ -7,6 +7,6 @@ info ASM010 estimatedDuration cut-through-make.ozen:33:14-33:53 args=["simmer", 
 info ASM010 estimatedDuration cut-through-make.ozen:34:14-34:53 args=["simmer", "480..900 s", "heating"]: estimated duration
 info ASM010 estimatedDuration cut-through-make.ozen:36:16-36:55 args=["simmer", "180..360 s", "heating"]: estimated duration
 info ASM007 provisionalValue cut-through-make.ozen:40:5-40:44 args=["plate"]: provisional value
-estimates version=0.1.0 sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result ok errors=0 warnings=0 infos=9
 exit 0

@@ -5,7 +5,7 @@ result ok errors=0 warnings=1 infos=2
 exit 0
 bundle {
   std: "{{STD_VERSION}}"
-  estimates: "0.1.0"
+  estimates: "{{ESTIMATES_VERSION}}"
   entry: dinner
   from: book "1.0.0"
 }

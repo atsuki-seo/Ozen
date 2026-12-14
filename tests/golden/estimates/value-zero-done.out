@@ -6,6 +6,6 @@ warning EST008 estimatesValueRange value-zero-done.ozen:35:15-35:23 args=["done"
 warning SCH012 durationUnknown value-zero-done.ozen:42:14-42:73 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown value-zero-done.ozen:46:14-46:72 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown value-zero-done.ozen:50:14-50:74 args=["simmer"]: duration unknown
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=8 infos=0
 exit 0

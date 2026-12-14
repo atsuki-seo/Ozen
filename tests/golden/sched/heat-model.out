@@ -10,6 +10,6 @@ info SCH009 criticalPath heat-model.ozen:2:8-2:17 args=["2340 s"]: critical path
 info ASM010 estimatedDuration heat-model.ozen:7:19-7:84 args=["simmer", "720..1080 s", "heating"]: estimated duration
 info ASM010 estimatedDuration heat-model.ozen:9:19-9:84 args=["simmer", "1440..2160 s", "heating"]: estimated duration
 error SAF007 soilServed heat-model.ozen:9:19-9:84 args=["Carrot"]: soil served
-estimates version=0.1.0 sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result error errors=1 warnings=0 infos=3
 exit 1

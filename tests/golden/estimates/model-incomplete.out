@@ -9,6 +9,6 @@ info SCH009 criticalPath model-incomplete.ozen:56:8-56:18 args=["480 s"]: critic
 info ASM010 estimatedDuration model-incomplete.ozen:58:14-58:74 args=["simmer", "300 s", "heating"]: estimated duration
 info SCH009 criticalPath model-incomplete.ozen:60:8-60:18 args=["281 s"]: critical path
 info ASM010 estimatedDuration model-incomplete.ozen:62:15-62:72 args=["fry", "101 s", "heating"]: estimated duration
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=7 infos=4
 exit 0

@@ -4,6 +4,6 @@ warning SCH012 durationUnknown value-zero-at.ozen:43:14-43:73 args=["simmer"]: d
 info SCH009 criticalPath value-zero-at.ozen:45:8-45:15 args=["96300 s"]: critical path
 info ASM010 estimatedDuration value-zero-at.ozen:47:14-47:72 args=["simmer", "48060..96120 s", "heating"]: estimated duration
 warning SCH012 durationUnknown value-zero-at.ozen:51:14-51:74 args=["simmer"]: duration unknown
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=4 infos=2
 exit 0

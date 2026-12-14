@@ -1,6 +1,6 @@
 info SCH009 criticalPath until-mixture-hull.ozen:2:8-2:21 args=["1380 s"]: critical path
 info ASM010 estimatedDuration until-mixture-hull.ozen:9:14-9:64 args=["simmer", "480..1080 s", "heating"]: estimated duration
 error SAF007 soilServed until-mixture-hull.ozen:9:14-9:64 args=["Carrot"]: soil served
-estimates version=0.1.0 sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result error errors=1 warnings=0 infos=2
 exit 1

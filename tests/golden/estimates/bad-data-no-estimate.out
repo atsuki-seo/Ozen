@@ -12,6 +12,6 @@ warning EST008 estimatesValueRange bad-data-no-estimate.ozen:103:17-103:20 args=
 warning EST009 incompleteModel bad-data-no-estimate.ozen:115:7-115:13 args=["Turnip", "simmer", "soften"]: incomplete model
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:125:14-125:76 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:129:14-129:75 args=["simmer"]: duration unknown
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=12 infos=2
 exit 0

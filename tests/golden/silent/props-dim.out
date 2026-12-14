@@ -8,6 +8,6 @@ warning EST004 estimatesFieldType props-dim.ozen:15:15-15:19 args=["done", "Time
 error TYP001 dimension props-dim.ozen:22:16-22:21 args=["Time", "Dimensionless"]: dimension
 error TYP001 dimension props-dim.ozen:29:15-29:18 args=["Mass", "Time"]: dimension
 error TYP001 dimension props-dim.ozen:30:18-30:24 args=["Volume", "Time"]: dimension
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=6 warnings=4 infos=0
 exit 1

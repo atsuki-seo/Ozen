@@ -8,6 +8,6 @@ info SCH009 criticalPath section-inline.ozen:14:8-14:16 args=["1440 s"]: critica
 info ASM010 estimatedDuration section-inline.ozen:19:16-19:53 args=["simmer", "600..840 s", "heating"]: estimated duration
 warning EST001 unevenAddition section-inline.ozen:20:14-20:46 args=["Taro", "Carrot"]: uneven addition
 error SAF007 soilServed section-inline.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version=0.1.0 sources=unsourced
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result error errors=1 warnings=1 infos=2
 exit 1

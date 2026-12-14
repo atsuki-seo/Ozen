@@ -1,5 +1,5 @@
 info SCH009 criticalPath liquid-equal.ozen:2:8-2:13 args=["360 s"]: critical path
 warning EST002 liquidOnDryVessel liquid-equal.ozen:9:36-9:41 args=["syrup", "FlatPlate"]: liquid on dry vessel
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=1
 exit 0

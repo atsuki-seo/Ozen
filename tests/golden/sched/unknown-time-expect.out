@@ -8,6 +8,6 @@ info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:52 args=["cut"]: pr
 info ASM007 provisionalValue unknown-time-expect.ozen:9:13-9:26 args=["peel"]: provisional value
 info ASM010 estimatedDuration unknown-time-expect.ozen:10:14-10:58 args=["simmer", "480..900 s", "heating"]: estimated duration
 info ASM007 provisionalValue unknown-time-expect.ozen:20:5-20:41 args=["plate"]: provisional value
-estimates version=0.1.0 sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
 result ok errors=0 warnings=0 infos=4
 exit 0

@@ -6,6 +6,6 @@ error TYP015 type fields-sort.ozen:18:16-18:21 args=["Bool", "String"]: type
 error TYP015 type fields-sort.ozen:23:15-23:16 args=["Bool", "Quantity"]: type
 error TYP015 type fields-sort.ozen:26:13-26:18 args=["Bool", "Quantity"]: type
 error TYP015 type fields-sort.ozen:30:12-30:17 args=["Bool", "String"]: type
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result error errors=7 warnings=1 infos=0
 exit 1

@@ -1,4 +1,4 @@
 warning EST006 duplicateEstimates inline-and-extend.ozen:2:1-6:2 args=["Taro"]: duplicate estimates
-estimates version=0.1.0 sources=
+estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=0
 exit 0
