@@ -7,3 +7,7 @@ recipe belowFloor {
   ingredients { onion: 1 pcs }
   let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(424 s)
 }
+recipe fractionBelow {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(424.5 s)
+}
