@@ -1,0 +1,2 @@
+property waitLimit = 1 h
+property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
