@@ -251,7 +251,9 @@ git push origin main v0.2.0
 
 `scripts/bump-version.sh` changes `VERSION` and the version of `std` only; golden
 expectations write the version as `{{STD_VERSION}}`. The package `estimates` has a version of
-its own, raised by hand when a model or a value changes ([estimates/README.md](../estimates/README.md)). A pushed `v*` tag runs
+its own, raised by hand when a model or a value changes ([estimates/README.md](../estimates/README.md)); golden
+expectations write it as `{{ESTIMATES_VERSION}}`, which `scripts/run-golden.sh` replaces with the `version` of
+`estimates/package.ozen`, and `G-REPO-VERSION` refuses a literal one. A pushed `v*` tag runs
 [`.github/workflows/release.yml`](../.github/workflows/release.yml): it checks the tag
 against `VERSION`, packs the Linux, macOS and WebAssembly archives with
 `scripts/make-release.sh`, runs each of them, and publishes them with `SHA256SUMS` on

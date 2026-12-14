@@ -342,6 +342,8 @@ def version(r):
     r.grep0("literal ozenVersion in golden outputs", r'"ozenVersion":"[0-9]', "tests/golden")
     r.grep0("literal SARIF tool version in golden outputs", r'"name":"ozen","version":"[0-9]', "tests/golden")
     r.eq("SARIF placeholder", 1, hits("tests/golden/api/sarif-mapping.out", re.escape("{{STD_VERSION}}")))
+    r.grep0("literal estimates version in golden outputs and bundle headers",
+            r'estimates version=[0-9]|"estimates":\{[^}]*"version":"[0-9]|^ *estimates: *"[0-9]', "tests/golden/*.out")
 
 
 def tools(r):
