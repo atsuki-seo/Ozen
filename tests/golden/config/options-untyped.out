@@ -1,0 +1,7 @@
+error NAM013 unknownArgument options-untyped.ozen:7:3-7:13 args=["Options", "serving"]: unknown argument
+info ASM002 noPlating options-untyped.ozen:9:8-9:13 args=["gohan"]: no plating
+info ASM004 unlimitedEquipment options-untyped.ozen:9:8-9:13: unlimited equipment
+info ASM005 defaultServings options-untyped.ozen:9:8-9:13 args=["2"]: default servings
+info ASM007 provisionalValue options-untyped.ozen:13:16-13:30 args=["peel"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1

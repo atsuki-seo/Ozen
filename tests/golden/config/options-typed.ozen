@@ -1,0 +1,21 @@
+// args: check --entry gohan --options today
+// args: check --entry gohan --options base
+type MyOptions : Options {
+  spice: Count = 1
+  check OZN901 crew: cooks >= 2 else warn
+  check OZN902 hot: spice <= 2 else warn
+}
+options today : MyOptions {
+  cooks: 1
+  spice: 3
+  serving: 3
+}
+options base : Options {
+  cooks: 2
+}
+recipe gohan(servings: Count = 2) {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let peeled = carrot |> peel
+}

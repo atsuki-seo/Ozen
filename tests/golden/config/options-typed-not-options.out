@@ -1,0 +1,6 @@
+error TYP015 type options-typed-not-options.ozen:5:16-5:20 args=["Options", "Trip"]: type
+error TYP015 type options-typed-not-options.ozen:8:15-8:20 args=["Options", "Onion"]: type
+error TYP015 type options-typed-not-options.ozen:11:17-11:24 args=["Options", "Kitchen"]: type
+error NAM001 undefined options-typed-not-options.ozen:14:16-14:22 args=["Nosuch"]: undefined
+result error errors=4 warnings=0 infos=0
+exit 1

@@ -1,0 +1,16 @@
+// args: check
+type Trip {
+  nights: Count = 1
+}
+options tent : Trip {
+  nights: 2
+}
+options hut : Onion {
+  cooks: 2
+}
+options cabin : Kitchen {
+  cooks: 2
+}
+options shed : Nosuch {
+  cooks: 2
+}
