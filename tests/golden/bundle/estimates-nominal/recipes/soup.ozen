@@ -1,0 +1,9 @@
+property nominalCutSize = { roughChop: 12 mm }
+
+recipe soup {
+  ingredients {
+    onion: Onion 200 g
+    water: Water 500 ml
+  }
+  let simmered = [onion |> wash |> peel |> cut(roughChop), water] |> simmer(10 min)
+}

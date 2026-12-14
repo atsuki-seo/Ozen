@@ -1,0 +1,34 @@
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "{{ESTIMATES_VERSION}}"
+  entry: soup
+  from: book "1.0.0"
+}
+
+module book.recipes.soup {
+recipe soup {
+  ingredients {
+    onion: Onion 200 g
+    water: Water 500 ml
+  }
+  let simmered = [onion |> wash |> peel |> cut(roughChop), water] |> simmer(10 min)
+}
+}
+exit 0
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "{{ESTIMATES_VERSION}}"
+  entry: soup
+  from: book "1.0.0"
+}
+
+module book.recipes.soup {
+recipe soup {
+  ingredients {
+    onion: Onion 200 g
+    water: Water 500 ml
+  }
+  let simmered = [onion |> wash |> peel |> cut(roughChop), water] |> simmer(10 min)
+}
+}
+exit 0
