@@ -1,0 +1,8 @@
+// args: check
+// args: debug ir
+menu dinner {
+  let diced = buy Carrot<form: pieces(dice, 10 mm), surface lacks soil> 1 pcs
+  serve diced {
+    plate perPerson on FlatPlate { diced }
+  }
+}
