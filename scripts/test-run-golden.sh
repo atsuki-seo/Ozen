@@ -82,5 +82,33 @@ cases=$((cases + 1))
 grep -qF -- '--estimates on two.ozen' "$work/json/runs-two.result.json" 2>/dev/null \
   || { echo "FAIL json-flags: the JSON run lacks --estimates" >&2; failed=$((failed + 1)); }
 
+es="$work/es"
+mkdir -p "$es/est"
+printf '// args: estimates\n' > "$es/est/line.ozen"
+printf 'args: estimates line.ozen\ncwd: est\nstd {{STD_VERSION}} estimates version={{ESTIMATES_VERSION}}\nexit 0\n' > "$es/est/line.out"
+cat > "$work/fake-es" <<'SH'
+#!/bin/sh
+echo "args: $*"
+echo "cwd: $(basename "$PWD")"
+echo "std 9.8.7 estimates version=$FAKE_ES"
+exit 0
+SH
+chmod +x "$work/fake-es"
+# expect_es NAME WANT FAKE-ES [ARG...]
+expect_es() {
+  local name=$1 want=$2 got
+  cases=$((cases + 1))
+  got=$(FAKE_ES=$3 "$here/run-golden.sh" "$work/fake-es" "$es" --std-version 9.8.7 "${@:4}" 2>/dev/null | tail -n 1) || true
+  [ "$got" = "$want" ] || { echo "FAIL $name: got '$got'" >&2; failed=$((failed + 1)); }
+}
+pkg_es=$(sed -n 's/^ *version: *"\(.*\)".*/\1/p' "$here/../estimates/package.ozen")
+expect_es estimates-version "golden: 1 passed, 0 failed, 0 timed out" 5.4.3 --estimates-version 5.4.3
+expect_es estimates-version-wrong "golden: 0 passed, 1 failed, 0 timed out" 5.4.3 --estimates-version 5.4.4
+expect_es estimates-version-not-std "golden: 0 passed, 1 failed, 0 timed out" 9.8.7 --estimates-version 5.4.3
+[ -n "$pkg_es" ] || { echo "FAIL estimates-version-package: no version in estimates/package.ozen" >&2; failed=$((failed + 1)); }
+expect_es estimates-version-package "golden: 1 passed, 0 failed, 0 timed out" "${pkg_es:-none}"
+printf 'args: estimates line.ozen\ncwd: est\nstd {{STD_VERSION}} estimates version=0.0.1\nexit 0\n' > "$es/est/line.out"
+expect_es estimates-version-literal "golden: 0 passed, 1 failed, 0 timed out" 5.4.3 --estimates-version 5.4.3
+
 echo "test-run-golden: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

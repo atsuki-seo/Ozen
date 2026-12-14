@@ -238,21 +238,34 @@ run_release release-no-guide "$ASSETS" "9 success" "" 1 '^release-published: 4 c
 run_release release-empty-input "" "" "" 1 '^release-published: 4 checks, [1-4] failed$'
 
 # ---- version ----
+# version_repo STD SARIF-OUT BINARY [ESTIMATES-OUT [BUNDLE-HEADER-LINE]]
 version_repo() {
-  local r; r=$(new_repo); mkdir -p "$r/stdlib" "$r/tests/golden/api" "$r/build/core-gcc-release"
+  local r; r=$(new_repo); mkdir -p "$r/stdlib" "$r/tests/golden/api" "$r/tests/golden/bundle/head" "$r/build/core-gcc-release"
   echo 0.1.0 > "$r/VERSION"
   printf 'package std\n  version: "%s"\n' "$1" > "$r/stdlib/package.ozen"
   echo '{"x":1}' > "$r/tests/golden/a.out"
+  printf '%s\n' "${4-estimates version={{ESTIMATES_VERSION}} sources=}" > "$r/tests/golden/es.out"
+  printf 'bundle {\n  std: "{{STD_VERSION}}"\n%s\n}\n' "${5-  estimates: \"{{ESTIMATES_VERSION}}\"}" \
+    > "$r/tests/golden/bundle/head/expected.out"
+  printf 'bundle {\n  std: "0.1.0"\n  estimates: "0.1.0"\n}\n' > "$r/tests/golden/bundle/input.ozen"
   echo "$2" > "$r/tests/golden/api/sarif-mapping.out"
   printf '#!/bin/sh\necho "ozen %s"\n' "$3" > "$r/build/core-gcc-release/ozen"; chmod +x "$r/build/core-gcc-release/ozen"
   commit "$r"
   printf '%s\n' "$r"
 }
-expect version-good "$(version_repo 0.1.0 '"version":"{{STD_VERSION}}"' 0.1.0)" version 0 '^version: 5 checks, 0 failed$'
-expect version-binary-differs "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.2.0)" version 1 '^version: 5 checks, 1 failed$' '^FAIL  ozen --version'
-expect version-stdlib-differs "$(version_repo 0.2.0 '{{STD_VERSION}}' 0.1.0)" version 1 '^version: 5 checks, 1 failed$' '^FAIL  stdlib version'
-expect version-literal-in-golden "$(version_repo 0.1.0 '"name":"ozen","version":"0.1.0" {{STD_VERSION}}' 0.1.0)" version 1 '^version: 5 checks, 1 failed$' '^FAIL  literal SARIF'
-expect version-no-placeholder "$(version_repo 0.1.0 'none' 0.1.0)" version 1 '^version: 5 checks, 1 failed$' '^FAIL  SARIF placeholder'
+expect version-good "$(version_repo 0.1.0 '"version":"{{STD_VERSION}}"' 0.1.0)" version 0 '^version: 6 checks, 0 failed$'
+expect version-binary-differs "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.2.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  ozen --version'
+expect version-stdlib-differs "$(version_repo 0.2.0 '{{STD_VERSION}}' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  stdlib version'
+expect version-literal-in-golden "$(version_repo 0.1.0 '"name":"ozen","version":"0.1.0" {{STD_VERSION}}' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal SARIF'
+expect version-no-placeholder "$(version_repo 0.1.0 'none' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  SARIF placeholder'
+ES_JSON='{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}'
+expect estimates-placeholder-in-json "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 "$ES_JSON")" version 0 '^version: 6 checks, 0 failed$'
+expect estimates-literal-in-golden "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 'estimates version=0.1.0 sources=provisional')" \
+  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
+expect estimates-literal-in-json "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 "${ES_JSON/'{{ESTIMATES_VERSION}}'/0.1.0}")" \
+  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
+expect estimates-literal-in-bundle-header "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 x '  estimates: "0.1.0"')" \
+  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
 expect version-empty-input "$(new_repo)" version 1 '^version: [0-9]+ checks, [1-9][0-9]* failed$'
 
 # ---- tools, selftests ----
