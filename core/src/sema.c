@@ -3893,13 +3893,18 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   return result;
 }
 
-static ozni_index heat_argument(sema *s, const value *params, uint32_t np) {
-  const char *const heats[] = {LANG_OF(Heat, low), LANG_OF(Heat, medium), LANG_OF(Heat, high)};
+static bool std_heat(sema *s, ozni_index afile, ozni_index pnode) {
+  ozni_index type = field_type_node(s, afile, pnode), df, dn;
+  return type != 0 && ozni_sema_find_from(s, afile, nd(s, afile, type)->text, &df, &dn) &&
+         nd(s, df, dn)->kind == OZNI_N_Enum && str_is(S(s, nd(s, df, dn)->text), LANG_OWNER(Heat, low)) &&
+         mod_at(s, mod_of_file(s, df))->is_std;
+}
+
+static ozni_index heat_argument(sema *s, ozni_index afile, const ozni_index *pnodes, const value *params,
+                                uint32_t np) {
   for (uint32_t k = 0; k < np; k++) {
-    for (size_t h = 0; params[k].kind == V_ENUM && h < sizeof heats / sizeof heats[0]; h++) {
-      if (str_is(S(s, params[k].name), heats[h])) {
-        return params[k].name;
-      }
+    if (params[k].kind == V_ENUM && std_heat(s, afile, pnodes[k])) {
+      return params[k].name;
     }
   }
   return 0;
@@ -4610,7 +4615,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       ozni_est_request *r = ozni_table_at(s->est_requests, s->until_request - 1);
       r->file = file;
       r->at = call;
-      r->heat = heat_argument(s, params, np);
+      r->heat = heat_argument(s, afile, pnodes, params, np);
     }
   }
   for (uint32_t k = 0; heated != nullptr && out != nullptr && k < np; k++) {

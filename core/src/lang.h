@@ -45,6 +45,9 @@ bool ozni_lang_reserved(ozni_str name);
 #define LANG_ID(name) OZNI_LANG_ID(name, _)
 #define LANG(name) ozni_lang_name(LANG_ID(name))
 #define LANG_OF(owner, name) ozni_lang_name(OZNI_LANG_ID(name, owner))
+// The owner of a value item, such as the enum Heat of low: an owner is not an item of its own, so its name is not
+// reserved.
+#define LANG_OWNER(owner, name) ((void)OZNI_LANG_ID(name, owner), #owner)
 #define LANG_STR(name) ozni_lang_str(LANG_ID(name))
 #define LANG_INDEX(owner, first, name) (OZNI_LANG_ID(name, owner) - OZNI_LANG_ID(first, owner))
 #define LANG_NTH(owner, first, k) ozni_lang_name((ozni_lang)(OZNI_LANG_ID(first, owner) + (k)))

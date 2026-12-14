@@ -1186,7 +1186,8 @@ ozni_est_part ozni_sema_est_part(sema *s, const food *c) {
       part.doneness = true;
       part.heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
     }
-    int boil = st->kind != AX_SET ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
+    bool temp = st->kind != AX_SET && str_is(S(s, st->axis), LANG_OWNER(temp, boiling));
+    int boil = temp ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
     int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
     part.hot = part.hot || (now >= 0 && now >= boil);
     part.cold = part.cold || (now >= 0 && now < boil);
