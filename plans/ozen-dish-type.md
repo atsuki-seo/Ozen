@@ -1383,6 +1383,9 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
 - Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
 - Changed output: tests/golden/api/signatures-json.ozen | as-written: check --format json --emit signatures | the std gains freeze (S92)
+- Changed output: tests/golden/state/whipped-plate.ozen | * | a whipped cream, bought or whipped, is foam and so no liquid on a flat plate: no TYP014 (S24)
+- Changed output: tests/golden/vessels/frozen-liquid.ozen | * | new golden: a frozen milk, made by freeze or bought frozen, is no liquid on a flat plate, and a chilled milk still is (S25)
+- Changed output: tests/golden/vessels/boiled-water-flat.ozen | * | new golden: boiled and plain water on a flat plate keep their TYP014 (S26)
 
 ---
 
