@@ -710,6 +710,12 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   definitions (`alias_of_mixture` of `core/src/defcheck.c`) gives `SYN018` at each `TypeRef` of the target, alone or a
   candidate of a union, named `Mixture` or `Assembly` (lang items); the alias keeps its meaning after the error. The
   kind `ALIAS` is an enumerator of `core/src/ast.h`; `core/src/parse.c` does not change.
+- P5-1 (found): two sentences of `reference/language.md` outside the new section were stale after Phases 2 and 3:
+  the table of axes did not list `freeze` among the steps that change `temp` (P2-8), and "Water, oil and absorbed
+  foods" named the seasoning of `season` as a consumed parameter (P3-2). Both are fixed with the prose, and the
+  section says how a seasoned food counted in `pcs` gets a mass (R1) and that a hold does not chill (R6). The section
+  "Dishes" holds four examples that run (`G-DOCS-EXAMPLES`: 41 examples); `reference/ai-guide.md` changes only in its
+  quick syntax.
 
 ---
 
