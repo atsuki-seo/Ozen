@@ -556,6 +556,8 @@ void ozni_sema_no_plating(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_wrap_entry(sema *s, ozni_index file, const ozni_node *entry);
 void ozni_sema_check_diners(sema *s, const ozni_node *entry);
 void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param);
+void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f, ozni_index file,
+                            const ozni_node *at);
 void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
 bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry);
 bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);

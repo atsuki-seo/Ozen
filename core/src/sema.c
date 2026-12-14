@@ -6772,25 +6772,26 @@ static void diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node
   diag_once_at(s, id, file, n->span.start, n->span.end, args, nargs);
 }
 
-static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni_index type, const food *f) {
+void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_index type, const food *f, ozni_index file,
+                            const ozni_node *at) {
   if (f == nullptr || f->file == NONE) {
     return;
   }
   uint32_t nalts = 0;
   ozni_index only = 0;
-  for (ozni_index ta = nd(s, file, type)->first; ta != 0; ta = nd(s, file, ta)->next) {
-    for (ozni_index alt = nd(s, file, ta)->kind == OZNI_N_TypeArgs ? nd(s, file, ta)->first : 0; alt != 0;
-         alt = nd(s, file, alt)->next) {
+  for (ozni_index ta = nd(s, tfile, type)->first; ta != 0; ta = nd(s, tfile, ta)->next) {
+    for (ozni_index alt = nd(s, tfile, ta)->kind == OZNI_N_TypeArgs ? nd(s, tfile, ta)->first : 0; alt != 0;
+         alt = nd(s, tfile, alt)->next) {
       nalts++;
       only = alt;
     }
   }
   match_verdict whole =
-      ozni_sema_matches(s, f, f, file, type, MATCH_RESULT | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
+      ozni_sema_matches(s, f, f, tfile, type, MATCH_RESULT | (nalts == 1 ? MATCH_NO_CONTAINS : 0), 0);
   bool parts = true;
-  for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
+  for (ozni_index a = nalts == 1 ? nd(s, tfile, only)->first : 0; a != 0; a = nd(s, tfile, a)->next) {
     parts = parts &&
-            (nd(s, file, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, file, a) == MATCH_HOLDS);
+            (nd(s, tfile, a)->kind != OZNI_N_ContainsArg || ozni_sema_contains_ok(s, f, tfile, a) == MATCH_HOLDS);
   }
   if (whole == MATCH_HOLDS && parts) {
     return;
@@ -6805,19 +6806,19 @@ static void output_mismatch(sema *s, ozni_index file, const ozni_node *rec, ozni
   ozni_str shown = {b.p, (uint32_t)b.len};
   if (whole != MATCH_HOLDS) {
     ozni_index from = ozni_table_count(s->c->diags);
-    ozni_str args[2] = {S(s, rec->text), shown};
-    diag_once(s, OZNI_D_TYP_outputMismatch, file, nd(s, file, type), args, 2);
+    ozni_str args[2] = {S(s, name), shown};
+    diag_once(s, OZNI_D_TYP_outputMismatch, file, at, args, 2);
     if (whole == MATCH_SOME) {
       ozni_sema_possible_since(s, from);
     }
   }
-  for (ozni_index a = nalts == 1 ? nd(s, file, only)->first : 0; a != 0; a = nd(s, file, a)->next) {
-    const ozni_node *an = nd(s, file, a);
-    match_verdict holds = an->kind == OZNI_N_ContainsArg ? ozni_sema_contains_ok(s, f, file, a) : MATCH_HOLDS;
+  for (ozni_index a = nalts == 1 ? nd(s, tfile, only)->first : 0; a != 0; a = nd(s, tfile, a)->next) {
+    const ozni_node *an = nd(s, tfile, a);
+    match_verdict holds = an->kind == OZNI_N_ContainsArg ? ozni_sema_contains_ok(s, f, tfile, a) : MATCH_HOLDS;
     if (holds != MATCH_HOLDS) {
       ozni_index from = ozni_table_count(s->c->diags);
-      ozni_str args[3] = {S(s, rec->text), src_text(s, file, an), shown};
-      diag_once(s, OZNI_D_TYP_containsMismatch, file, an, args, 3);
+      ozni_str args[3] = {S(s, name), src_text(s, tfile, an), shown};
+      diag_once(s, OZNI_D_TYP_containsMismatch, tfile, an, args, 3);
       if (holds == MATCH_SOME) {
         ozni_sema_possible_since(s, from);
       }
@@ -6854,7 +6855,7 @@ void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *re
     return;
   }
   if (on->kind == OZNI_N_TypeRef && made.kind == V_FOOD) {
-    output_mismatch(s, file, rec, output, made.f);
+    ozni_sema_check_result(s, rec->text, file, output, made.f, file, on);
     return;
   }
   if (on->kind == OZNI_N_TupleType && made.kind == V_TUPLE && wanted == given) {
@@ -6862,7 +6863,7 @@ void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *re
     for (ozni_index k = 0; k < given; k++, t = nd(s, file, t)->next) {
       const value *item = ozni_table_get(made.items, k);
       if (item->kind == V_FOOD && result_kind_fits(s, file, t)) {
-        output_mismatch(s, file, rec, t, item->f);
+        ozni_sema_check_result(s, rec->text, file, t, item->f, file, nd(s, file, t));
       }
     }
     return;

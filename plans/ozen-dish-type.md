@@ -562,6 +562,15 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - P1-2: where the result check (`TYP019`, `TYP026`) is made and whether one function can take a written type, a food
   and the position to report (`ozni_sema_check_result`), for the recipe's result and a dish's `food`, comparing
   through `ozni_sema_matches` and `ozni_sema_contains_ok` (`G-CORE-STATE`); the places it replaces are written here.
+  Found (P1-2): the check was the static `output_mismatch` of `core/src/sema.c`, called by
+  `ozni_sema_check_recipe_output` for a single result type and for each type of a tuple, which runs for the entry
+  (`core/src/run.c`) and at each `make` (`eval_make`). It is now `ozni_sema_check_result(s, name, tfile, type, f,
+  file, at)` in `core/src/sema.c`, declared in `core/src/sema_int.h`: `type` in `tfile` is the written type, `f` the
+  food, `name` the recipe named in the message, and `TYP019` is reported at the node `at` of `file` (the recipe passes
+  the type itself, a dish will pass the name after `->`); a `TYP026` is reported at its `contains` argument in `tfile`.
+  Two other `TYP019` stay outside it: the shape of a result (a tuple against a single food, or a value that is not a
+  food) in `ozni_sema_check_recipe_output`, and an action's body against its output (`call_composite`, an action
+  with a body), which is not a recipe's result.
 - P2-1: how many goldens write an alias or a result type with a name that is no axis or a value not of its axis, and
   so gain `NAM001` or `TYP013` (expected: a few of `silent/` and `typeargs/`); the count is written here.
 - P2-2: which field kind of `core/src/fields.def` holds `food` (a type, written as after `->`) and `concentration` (a
