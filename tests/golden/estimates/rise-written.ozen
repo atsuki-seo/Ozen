@@ -4,3 +4,7 @@ recipe written {
   ingredients { onion: 1 pcs, water: 500 ml }
   let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(10 min)
 }
+recipe writtenUntil {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(10 min, until: doneness >= done)
+}

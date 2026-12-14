@@ -4,8 +4,15 @@ schedule written level=0
   300..300 (300) %5 combine
   300..900 (900) %6 simmer
   total 900
+schedule writtenUntil level=0
+  0..120 (60) %2 peel
+  120..300 (180) %3 cut
+  300..300 (300) %5 combine
+  300..900 (900) %6 simmer
+  total 900
 info EST007 estimatesOverride rise-written.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
 info SCH009 criticalPath rise-written.ozen:3:8-3:15 args=["900 s"]: critical path
+info SCH009 criticalPath rise-written.ozen:7:8-7:20 args=["900 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+result ok errors=0 warnings=0 infos=3
 exit 0
