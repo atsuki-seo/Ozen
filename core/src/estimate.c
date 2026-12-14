@@ -225,32 +225,38 @@ static bool heating_model(const reading *r, ozni_index file, ozni_index m, const
          ozni_ival_add(scaled, soften.v, out) == OZNI_OK;
 }
 
+bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
+                             const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out) {
+  reading r = {s, c, pr, used};
+  ozni_index file, section;
+  if (part->file == UINT32_MAX || !ozni_project_estimates(pr, part->file, part->node, &file, &section)) {
+    return false;
+  }
+  ozni_index heat = child_named(&r, file, section, OZNI_N_Section, "heating");
+  ozni_index m = heat != 0 ? child(&r, file, heat, OZNI_N_Section, action) : 0;
+  if (m == 0) {
+    return false;
+  }
+  uint32_t kept = used->n;
+  ozni_qty at_stage;
+  if (field_qty(&r, file, child(&r, file, m, OZNI_N_Field, stage), &at_stage)) {
+    *out = at_stage.v;
+    return true;
+  }
+  used->n = kept;
+  if (text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, m, part, out)) {
+    return true;
+  }
+  used->n = kept;
+  return false;
+}
+
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                          const ozni_est_part *parts, uint32_t n, ozni_est_until *out) {
   *out = (ozni_est_until){.first = UINT32_MAX};
-  reading r = {s, c, pr, &out->used};
   for (uint32_t i = 0; i < n; i++) {
-    ozni_index file, section;
-    if (parts[i].file == UINT32_MAX || !ozni_project_estimates(pr, parts[i].file, parts[i].node, &file, &section)) {
-      continue;
-    }
-    ozni_index heat = child_named(&r, file, section, OZNI_N_Section, "heating");
-    ozni_index m = heat != 0 ? child(&r, file, heat, OZNI_N_Section, action) : 0;
-    if (m == 0) {
-      continue;
-    }
-    uint32_t kept = out->used.n;
-    ozni_qty at_stage;
     ozni_ival v;
-    bool ok = field_qty(&r, file, child(&r, file, m, OZNI_N_Field, stage), &at_stage);
-    if (ok) {
-      v = at_stage.v;
-    } else {
-      out->used.n = kept;
-      ok = text_is(&r, stage, LANG_OF(doneness, done)) && heating_model(&r, file, m, &parts[i], &v);
-    }
-    if (!ok) {
-      out->used.n = kept;
+    if (!ozni_estimate_leaf_time(s, c, pr, action, stage, &parts[i], &out->used, &v)) {
       continue;
     }
     if (!out->found) {

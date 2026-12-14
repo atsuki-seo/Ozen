@@ -33,6 +33,8 @@ typedef struct ozni_est_order {
 bool ozni_estimates_code(ozni_diag_id id);
 void ozni_estimates_line(const ozni_ctx *c, ozni_buf *b);
 void ozni_estimates_json(const ozni_ctx *c, ozni_buf *b);
+bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
+                             const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out);
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                          const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
 uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args);
