@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entry: lunch
+runs:
+  - name: kitchen
+    kitchen: home
+    expect:
+      errors: 0
+      warnings: 0
+      level: 2
+      diagnostics:
+        include:
+          - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %]}
+        exclude: [vesselLiquid, serveTemperature, massUnknown]
+      schedule:
+        tasks: [chill, simmer, dissolve, plate]
+        usesKind: [[plate, SoupBowl], [plate, SmallBowl]]
+        holds: [[tofu, Fridge]]
+  - name: strict
+    kitchen: home
+    args: [--strict]
+    expect:
+      errors: 0
+      warnings: 1
+      diagnostics:
+        include:
+          - {name: concentrationMismatch, args: [misoSoup, Miso]}

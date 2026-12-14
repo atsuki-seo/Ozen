@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import dishes.{MisoSoup}
+
+recipe misoSoup(servings: 2) -> MisoSoup {
+  ingredients {
+    onion: Onion 0.5 pcs per serving
+    dashi: Dashi 150 ml per serving
+    miso: Miso 15 g per serving
+  }
+  let sliced = onion |> peel |> cut(slice, 3 mm)
+  let simmered = simmer([sliced, dashi], 5 min)
+  let soup = dissolve([simmered, miso])
+}

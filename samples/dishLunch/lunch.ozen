@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import misoSoup.{misoSoup}
+import coldTofu.{coldTofu}
+
+menu lunch(people: 2) {
+  let soup = make misoSoup
+  let tofu = make coldTofu
+  serve main {
+    plate perPerson on SoupBowl { soup }
+    plate perPerson on SmallBowl { tofu }
+  }
+}

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: CC-BY-4.0
+import dishes.{ColdTofu}
+
+recipe coldTofu(servings: 2) -> ColdTofu {
+  ingredients {
+    tofu: Tofu 150 g per serving
+  }
+  let cubes = tofu |> cut(dice, 30 mm)
+  let cold = cubes |> chill(30 min)
+}
