@@ -1,0 +1,48 @@
+// args: check
+property riseTime = { low: 10 min/L, medium: 6 min/L }
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+      stew {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+ingredient Broth : Liquid {
+  axes: temp
+  initial: { temp: room }
+}
+action stew(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+recipe noHeat {
+  ingredients { taro: 300 g, water: 500 ml }
+  let soft = [taro |> cut(dice, 10 mm), water] |> stew(until: doneness >= done)
+}
+recipe noLiquid {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}
+recipe unknownVolume {
+  ingredients { taro: 300 g, water: 500 ml, broth: 300 g }
+  let soft = [taro |> cut(dice, 10 mm), water, broth] |> simmer(until: doneness >= done)
+}
+recipe unknownVolumeAlone {
+  ingredients { taro: 300 g, broth: 300 g }
+  let soft = [taro |> cut(dice, 10 mm), broth] |> simmer(until: doneness >= done)
+}
+recipe noKey {
+  ingredients { taro: 300 g, water: 500 ml }
+  let soft = [taro |> cut(dice, 10 mm), water] |> simmer(until: doneness >= done, heat: high)
+}

@@ -1,0 +1,7 @@
+info EST007 estimatesOverride rise-heated-pot.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
+info SCH009 criticalPath rise-heated-pot.ozen:3:8-3:17 args=["1680 s"]: critical path
+info ASM010 estimatedDuration rise-heated-pot.ozen:6:14-6:96 args=["simmer", "480..1080 s", "heating"]: estimated duration
+warning EST001 unevenAddition rise-heated-pot.ozen:6:14-6:96 args=["Onion", "Carrot"]: uneven addition
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=3
+exit 0

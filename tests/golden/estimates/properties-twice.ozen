@@ -1,0 +1,10 @@
+// args: check
+property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
+recipe twice {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
+}
+recipe once {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done, heat: medium)
+}

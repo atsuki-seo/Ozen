@@ -1,0 +1,6 @@
+// args: check
+property riseTime = 10 min/L
+recipe notRecord {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
+}

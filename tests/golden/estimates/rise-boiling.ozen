@@ -1,0 +1,10 @@
+// args: check
+property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
+recipe boiledWater {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water |> boilWater] |> simmer(until: doneness >= done)
+}
+recipe absorbedSeasoning {
+  ingredients { cabbage: 1 pcs, dashi: 100 ml }
+  let soft = cabbage |> cut(roughChop) |> season(with: dashi) |> simmer(until: doneness >= done)
+}

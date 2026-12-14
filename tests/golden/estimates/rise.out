@@ -1,0 +1,18 @@
+info EST007 estimatesOverride rise.ozen:3:1-3:70 args=["riseTime", "estimates.prelude"]: estimates override
+info SCH009 criticalPath rise.ozen:4:8-4:15 args=["1500 s"]: critical path
+info ASM010 estimatedDuration rise.ozen:6:14-6:96 args=["simmer", "780..1200 s", "heating"]: estimated duration
+info SCH009 criticalPath rise.ozen:8:8-8:16 args=["1320 s"]: critical path
+info ASM010 estimatedDuration rise.ozen:10:14-10:108 args=["simmer", "600..1020 s", "heating"]: estimated duration
+info SCH009 criticalPath rise.ozen:12:8-12:18 args=["1380 s"]: critical path
+info ASM010 estimatedDuration rise.ozen:14:14-14:116 args=["simmer", "660..1080 s", "heating"]: estimated duration
+info SCH009 criticalPath rise.ozen:16:8-16:17 args=["1980 s"]: critical path
+info ASM010 estimatedDuration rise.ozen:18:14-18:137 args=["simmer", "1080..1680 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=0 infos=9
+exit 0
+warning SCH012 durationUnknown rise.ozen:6:14-6:96 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown rise.ozen:10:14-10:108 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown rise.ozen:14:14-14:116 args=["simmer"]: duration unknown
+warning SCH012 durationUnknown rise.ozen:18:14-18:137 args=["simmer"]: duration unknown
+result ok errors=0 warnings=4 infos=0
+exit 0

@@ -1,0 +1,19 @@
+// args: check
+// args: check --estimates off
+property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
+recipe lowHeat {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done)
+}
+recipe highHeat {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water] |> simmer(until: doneness >= done, heat: high)
+}
+recipe twoLiquids {
+  ingredients { onion: 1 pcs, water: 300 ml, milk: 200 ml }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), water, milk] |> simmer(until: doneness >= done, heat: medium)
+}
+recipe twoLeaves {
+  ingredients { onion: 1 pcs, carrot: 1 pcs, water: 1 L }
+  let soup = [onion |> peel |> cut(roughChop, 10 mm), carrot |> peel |> cut(roughChop, 20 mm), water] |> simmer(until: doneness >= done)
+}

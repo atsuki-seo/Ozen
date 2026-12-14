@@ -1,0 +1,6 @@
+// args: check
+property riseTime = { low: 100000000000000000 min/L, medium: 6 min/L, high: 4 min/L }
+recipe overflow {
+  ingredients { cabbage: 1 pcs, water: 5 L }
+  let soup = [cabbage |> cut(roughChop), water] |> simmer(until: doneness >= done)
+}
