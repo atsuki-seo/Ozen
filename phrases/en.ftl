@@ -361,13 +361,13 @@ diag-duplicate-estimates = { $arg1 } has more than one estimates section, so it 
 diag-estimates-override = The estimates of { $arg1 } here replace those of { $arg2 }
 diag-estimates-value-range = { $arg1 } in the estimates is { $arg2 }, which is not above 0, so this ingredient has no estimates
 diag-incomplete-model = The estimates of { $arg1 } for { $arg2 } have no { $arg3 }, so this ingredient has no estimates
-diag-cut-size-value = { $arg2 } for { $arg1 } is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
+diag-cut-size-value = { $arg2 } for { $arg1 } is not a length above 0 in a record of cut styles; no estimate reads these sizes
 diag-reversed-range = The range { $arg1 } runs from high to low; write the smaller end first
 diag-trait-argument-ignored = The arguments { $arg2 } of { $arg1 } are not read, since { $arg1 } declares no parameters; a trait that declares them takes its arguments in angle brackets, as Allergen<…>
 diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std
 diag-internal-limit = This input reaches the limit { $arg1 } of { $arg2 } inside the checker, so the result is not complete
 diag-reversed-data = The range { $arg2 } of { $arg1 } in the estimates runs from high to low, so the estimates do not use it
-diag-cut-size-key = The key { $arg1 } of nominalCutSize is not a cut style written once; the estimates use { $arg2 }
+diag-cut-size-key = The key { $arg1 } of the sizes of cut styles is not a cut style written once; no estimate reads these sizes
 diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 diag-effect-missing = { $arg1 } declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same parameters, output, uses, leaves, marks and variants; call { $arg2 }, or take the time as a parameter

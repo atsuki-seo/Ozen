@@ -31,7 +31,7 @@ const expected = {
     'MyOptions の check は診断を指していません（none）。check には番号が要ります。自分の型では 900〜999、std では登録された番号を書きます',
     'この入力は検査の内部の上限 diners（64）に達したため、結果は完全ではありません',
     '推定のデータの heatUp の範囲 4..2 min は大きい方から書かれているため、推定では使いません',
-    'nominalCutSize の鍵 dice は、1 度だけ書いた切り方ではありません。推定は 8 mm を使います',
+    '切り方ごとの大きさの鍵 dice は、1 度だけ書いた切り方ではありません。この大きさを読む推定はありません',
     'check exact には == は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります。料理の check が読めるのは数、servings、mass、volume、mass(型) だけで、check が動くのは料理と Options を継ぐ型の中だけです',
   ],
   en: [
@@ -40,7 +40,7 @@ const expected = {
     'The check in MyOptions names no diagnostic (none); a check needs a code: one of 900 to 999 in your own types, or a code of the registry in the std',
     'This input reaches the limit diners of 64 inside the checker, so the result is not complete',
     'The range 4..2 min of heatUp in the estimates runs from high to low, so the estimates do not use it',
-    'The key dice of nominalCutSize is not a cut style written once; the estimates use 8 mm',
+    'The key dice of the sizes of cut styles is not a cut style written once; no estimate reads these sizes',
     'The check exact cannot use ==; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options',
   ],
 };

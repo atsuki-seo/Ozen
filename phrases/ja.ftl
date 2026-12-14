@@ -372,13 +372,13 @@ diag-duplicate-estimates = { $arg1 } に推定のデータの節が複数ある�
 diag-estimates-override = { $arg1 } の推定のデータは、{ $arg2 } のものをここで置き換えます
 diag-estimates-value-range = 推定のデータの { $arg1 } が { $arg2 } で 0 より大きくないため、この食材の推定のデータは使いません
 diag-incomplete-model = { $arg1 } の { $arg2 } の推定のデータに { $arg3 } がないため、この食材の推定のデータは使いません
-diag-cut-size-value = { $arg1 } の { $arg2 } は切り方ごとの記録の中の 0 より大きい長さではないため、推定では目安の大きさを使いません
+diag-cut-size-value = { $arg1 } の { $arg2 } は切り方ごとの記録の中の 0 より大きい長さではありません。この大きさを読む推定はありません
 diag-reversed-range = 範囲 { $arg1 } は大きい方から書かれています。小さい方を先に書きます
 diag-trait-argument-ignored = { $arg1 } は引数を宣言していないので、引数 { $arg2 } は読みません。引数を宣言した trait には、Allergen<…> のように山かっこで引数を書きます
 diag-check-code = { $arg1 } の check は診断を指していません（{ $arg2 }）。check には番号が要ります。自分の型では 900〜999、std では登録された番号を書きます
 diag-internal-limit = この入力は検査の内部の上限 { $arg1 }（{ $arg2 }）に達したため、結果は完全ではありません
 diag-reversed-data = 推定のデータの { $arg1 } の範囲 { $arg2 } は大きい方から書かれているため、推定では使いません
-diag-cut-size-key = nominalCutSize の鍵 { $arg1 } は、1 度だけ書いた切り方ではありません。推定は { $arg2 } を使います
+diag-cut-size-key = 切り方ごとの大きさの鍵 { $arg1 } は、1 度だけ書いた切り方ではありません。この大きさを読む推定はありません
 diag-check-form = check { $arg1 } には { $arg2 } は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります。料理の check が読めるのは数、servings、mass、volume、mass(型) だけで、check が動くのは料理と Options を継ぐ型の中だけです
 diag-effect-missing = 「{ $arg1 }」は効果を宣言していません。出力で変わる軸も、2 つ以上の食材も、joins も、置き場所も、待つこともありません。出力で変わる状態か、waits: true を書きます
 diag-duplicate-action = 「{ $arg1 }」は「{ $arg2 }」と同じことを宣言しています（引数、出力、uses、leaves、印、variant が同じです）。「{ $arg2 }」を呼ぶか、時間を引数にします

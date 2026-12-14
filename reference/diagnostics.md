@@ -819,7 +819,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: EST
 - Severity: warning
-- Message: <arg2> for <arg1> is not a length above 0 in a record of cut styles, so the estimates use no nominal size for it
+- Message: <arg2> for <arg1> is not a length above 0 in a record of cut styles; no estimate reads these sizes
 
 ## TYP033 `reversedRange`
 
@@ -861,7 +861,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: EST
 - Severity: warning
-- Message: The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2>
+- Message: The key <arg1> of the sizes of cut styles is not a cut style written once; no estimate reads these sizes
 
 ## TYP037 `checkForm`
 
