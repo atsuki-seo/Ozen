@@ -197,6 +197,7 @@ property-just-before-serve = just before serving
 property-strict = strictly
 property-nominal-cut-size = nominal cut size
 property-rise-time = time to bring to the boil
+property-wait-limit = longest wait of a hazardous food
 
 ## Diagnostics
 diag-invalid-utf8 = The file contains bytes that are not valid UTF-8
@@ -387,6 +388,7 @@ diag-serve-temperature = { $arg4 ->
    *[food] { $arg1 } is to be served { $arg2 } by its dish, but a food in it is { $arg3 }; chill or freeze it before plating
 }
 diag-short-heating = { $arg1 } for { $arg3 } is shorter than the { $arg4 } that the { $arg2 } needs by the estimates; heat it longer, or check that it is cooked through
+diag-hazard-wait = { $arg1 } waits { $arg2 } in a row, longer than the { $arg3 } that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
 
 ## Text parts
 heading-ingredients = Ingredients

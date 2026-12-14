@@ -786,6 +786,8 @@ food *ozni_sema_food_copy(sema *s, const food *src) {
   f->irpart = 0;
   f->irdiv = 0;
   f->in_label = 0;
+  f->waiting = false;
+  f->wait_request = 0;
   if (!ozni_sema_copy_axes(s, f, src)) {
     return f;
   }
@@ -4615,6 +4617,13 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     if ((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known) {
       ozni_sema_written_time(s, file, call, act, heated, out, params[k].q.v);
     }
+  }
+  if (heated != nullptr && out != nullptr && field_on(s, afile, anode, "waits")) {
+    uint32_t k = 0;
+    while (k < np && !((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known)) {
+      k++;
+    }
+    ozni_sema_wait(s, file, call, heated, out, k < np, k < np ? params[k].q.v : (ozni_ival){0});
   }
   ozni_index hk = holding_kind(s, afile, anode);
   ozni_index prev = 0;

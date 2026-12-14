@@ -208,6 +208,7 @@ property-just-before-serve = 出す直前に
 property-strict = 厳密に
 property-nominal-cut-size = 切る大きさの目安
 property-rise-time = 沸くまでの時間
+property-wait-limit = 傷みやすい食材を置いておける時間
 
 ## 診断
 diag-invalid-utf8 = UTF-8 として読めない文字があります
@@ -398,6 +399,7 @@ diag-serve-temperature = { $arg4 ->
    *[food] { $arg1 }は{ $arg2 }で出す料理ですが、温度が「{ $arg3 }」の食材が入っています。盛り付ける前に冷やすか凍らせてください
 }
 diag-short-heating = { $arg1 }の { $arg3 } は、推定で{ $arg2 }に火が通るまでの { $arg4 } より短くなっています。長く加熱するか、中まで火が通ったかを確かめてください
+diag-hazard-wait = { $arg1 }を続けて { $arg2 } 置いており、推定で傷みやすい食材を置いておける { $arg3 } を超えています。冷蔵しておくか、待ちを短くしてください
 
 ## 文章の部品
 heading-ingredients = 材料

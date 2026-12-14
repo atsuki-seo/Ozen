@@ -166,3 +166,4 @@ TYP:concentrationMismatch
 ASM:massUnknown
 TYP:serveTemperature
 EST:shortHeating
+EST:hazardWait

@@ -1337,6 +1337,40 @@ void ozni_sema_written_time(sema *s, ozni_index file, const ozni_node *call, con
   r->time = time;
 }
 
+void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food *in, food *out, bool known,
+                    ozni_ival time) {
+  out->waited = time;
+  out->waiting = known && (!in->waiting || ozni_ival_add(in->waited, time, &out->waited) == OZNI_OK);
+  out->wait_request = 0;
+  if (!out->waiting) {
+    return;
+  }
+  if (in->wait_request != 0) {
+    ((ozni_est_request *)ozni_table_at(s->est_requests, in->wait_request - 1))->continued = true;
+  }
+  ozni_index hazard = named(s, LANG(Hazard));
+  uint32_t i = 0;
+  while (s->c->est.on && i < leaves(out) && !ozni_sema_food_has(s, leaf(out, i), hazard)) {
+    i++;
+  }
+  if (!s->c->est.on || i == leaves(out)) {
+    return;
+  }
+  ozni_index *types = ozni_arena_alloc(s->c->arena, sizeof *types);
+  ozni_est_request *r = types != nullptr ? ozni_sema_est_request(s, OZNI_EST_WAIT) : nullptr;
+  if (r == nullptr) {
+    s->c->oom = true;
+    return;
+  }
+  types[0] = leaf(out, i)->type;
+  r->file = file;
+  r->at = call;
+  r->time = out->waited;
+  r->types = types;
+  r->n = 1;
+  out->wait_request = ozni_table_count(s->est_requests);
+}
+
 static bool effect_reaches(sema *s, ozni_index file, ozni_index action, ozni_index type, ozni_index axis,
                            ozni_index wanted) {
   const ozni_node *t = nd(s, file, type);

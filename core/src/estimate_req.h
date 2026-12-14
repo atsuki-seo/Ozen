@@ -28,7 +28,7 @@ typedef struct ozni_est_volume {
   bool liquid;
 } ozni_est_volume;
 
-enum { OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID, OZNI_EST_WRITTEN };
+enum { OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID, OZNI_EST_WRITTEN, OZNI_EST_WAIT };
 
 typedef struct ozni_est_request {
   uint8_t kind;
@@ -39,6 +39,7 @@ typedef struct ozni_est_request {
   bool found;
   bool estimated;
   bool lowered;
+  bool continued;
   ozni_index trail;
   ozni_index mod;
   ozni_index scope;

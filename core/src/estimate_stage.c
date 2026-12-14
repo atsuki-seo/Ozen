@@ -91,6 +91,18 @@ static void estimate_written(sema *s, ozni_est_request *r) {
   }
 }
 
+static void estimate_wait(sema *s, ozni_est_request *r) {
+  ozni_est_wait w;
+  r->found = !r->continued && ozni_estimate_wait(s, s->c, s->pr, r->time, &w);
+  if (!r->found) {
+    return;
+  }
+  ozni_str args[3] = {S(s, r->types[0]), ozni_estimate_seconds(s->c, r->time), ozni_estimate_seconds(s->c, w.limit)};
+  if (emit(s, r, OZNI_D_EST_hazardWait, args, 3)) {
+    ozni_estimates_note(s->c, &w.used);
+  }
+}
+
 static void estimate_liquid(sema *s, const ozni_est_request *r) {
   const ozni_est_request *f = ozni_table_get(s->est_requests, r->flow);
   if (!f->found) {
@@ -119,6 +131,8 @@ void ozni_sema_estimate_stage(sema *s) {
       r->lowered = flow == OZNI_EST_FLOW_MAY;
     } else if (r->kind == OZNI_EST_WRITTEN) {
       estimate_written(s, r);
+    } else if (r->kind == OZNI_EST_WAIT) {
+      estimate_wait(s, r);
     } else {
       estimate_liquid(s, r);
     }

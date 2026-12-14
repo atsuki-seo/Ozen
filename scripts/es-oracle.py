@@ -18,6 +18,7 @@ VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? ([\w/]+)$")
 ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST001 = re.compile(r"^warning EST001 unevenAddition \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+EST014 = re.compile(r"^warning EST014 hazardWait \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 
 CUTS = [
     ("", None),
@@ -37,6 +38,8 @@ STAGE_CUT = "cut(roughChop, 20 mm)"
 WATER = 500
 RISE = re.compile(r"^property riseTime = \{([^}]*)\}", re.M)
 HEATED = re.compile(r"^action (\w+)\(.*\bheat: Heat\b.*\) ->", re.M)
+LIMIT = re.compile(r"^property waitLimit = ([^\n]*)$", re.M)
+HAZARD = re.compile(r"^ingredient (\w+)\s*:[^{\n]*\bHazard\b", re.M)
 
 
 def strip(text):
@@ -87,6 +90,23 @@ def rise_times(folder):
             key, _, val = part.partition(":")
             rates[key.strip()] = amount(val)
     return rates
+
+
+def wait_limit(folder):
+    for path in sorted(glob.glob(os.path.join(folder, "*.ozen"))):
+        with open(path, encoding="utf-8") as f:
+            m = LIMIT.search(strip(f.read()))
+        if m:
+            return amount(m.group(1))
+    return None
+
+
+def hazards(std):
+    names = set()
+    for path in glob.glob(os.path.join(std, "*.ozen")):
+        with open(path, encoding="utf-8") as f:
+            names |= set(HAZARD.findall(f.read()))
+    return names
 
 
 def heated_actions(std):
@@ -163,6 +183,19 @@ def written(found):
     return out
 
 
+def waits(limit, names):
+    if limit is None:
+        return []
+    lo, hi = math.floor(limit[0]), math.floor(limit[1])
+    runs = [[hi + 1], [hi], [hi // 2, hi - hi // 2 + 1], [hi // 2, hi - hi // 2]] + ([[lo + 1]] if lo < hi else [])
+    out = []
+    for name in sorted(names):
+        for times in runs:
+            total = sum(times)
+            out.append((name, times, [name, f"{total} s", whole(*limit)] if total > limit[1] else None))
+    return out
+
+
 def orders(sections):
     leaves = {}
     for name, action, fields, thickness in sections:
@@ -198,8 +231,16 @@ def food_of(var, name, action, cut):
     return " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
 
 
-def program(found, timed=(), pairs=()):
-    lines, at, wat, oat = [], {}, {}, {}
+def program(found, timed=(), pairs=(), waited=()):
+    lines, at, wat, oat, rat = [], {}, {}, {}, {}
+    for k, (name, times, _) in enumerate(waited):
+        prev = name[0].lower() + name[1:]
+        lines += [f"recipe wait{k} {{", f"  ingredients {{ {prev}: 1 pcs }}"]
+        for j, t in enumerate(times):
+            lines.append(f"  let w{j} = {prev} |> rest(time: {t} s)")
+            rat[len(lines)] = k
+            prev = f"w{j}"
+        lines.append("}")
     for k, (action, hname, hcut, rname, rcut, _) in enumerate(pairs):
         hvar = hname[0].lower() + hname[1:]
         rvar = rname[0].lower() + rname[1:] + "2"
@@ -225,7 +266,7 @@ def program(found, timed=(), pairs=()):
             have = f"{var}: 1 pcs"
         lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
-    return "\n".join(lines) + "\n", at, wat, oat
+    return "\n".join(lines) + "\n", at, wat, oat, rat
 
 
 def main():
@@ -238,13 +279,14 @@ def main():
     found = cases(sections, rise_times(a.package), heated_actions(a.std))
     timed = written(found)
     pairs = orders(sections)
-    text, at, wat, oat = program(found, timed, pairs)
+    waited = waits(wait_limit(a.package), hazards(a.std))
+    text, at, wat, oat, rat = program(found, timed, pairs, waited)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
             f.write(text)
         out = subprocess.run([os.path.abspath(a.ozen), "check", "oracle.ozen"], cwd=tmp, capture_output=True,
                              text=True).stdout
-    got, short, uneven = {}, {}, {}
+    got, short, uneven, long = {}, {}, {}, {}
     for line in out.splitlines():
         m = ASM010.match(line)
         if m and int(m.group(1)) in at:
@@ -255,6 +297,9 @@ def main():
         m = EST001.match(line)
         if m and int(m.group(1)) in oat:
             uneven.setdefault(oat[int(m.group(1))], []).append(json.loads(m.group(2)))
+        m = EST014.match(line)
+        if m and int(m.group(1)) in rat:
+            long.setdefault(rat[int(m.group(1))], []).append((int(m.group(1)), json.loads(m.group(2))))
     differ = 0
     for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
@@ -275,7 +320,16 @@ def main():
             label = f"{hname} {hcut or 'uncut'} heated, {rname} {rcut or 'uncut'} raw, by {action}"
             print(f"{label}: want {json.dumps([[hname, rname]] if want else [])}, got {json.dumps(args)}",
                   file=sys.stderr)
-    print(f"oracle: {len(found) + len(timed) + len(pairs)} cases, {differ} differ")
+    last = {}
+    for line, k in rat.items():
+        last[k] = max(last.get(k, 0), line)
+    for k, (name, times, want) in enumerate(waited):
+        args = [a if line == last[k] else ["at an earlier step", *a] for line, a in long.get(k, [])]
+        if args != ([want] if want else []):
+            differ += 1
+            label = f"{name} rested " + " then ".join(f"{t} s" for t in times)
+            print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
+    print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
 

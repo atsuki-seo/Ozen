@@ -8,7 +8,8 @@ recipe does not write:
   reads since the order of adding compares heating times; `property nominalCutSize`, sizes of
   cut styles, which no estimate reads either: a cut written without a size is estimated at the
   default size of `cut`. Both stay because their names are visible to the language. And
-  `property riseTime`, the time to bring a liquid to the boil at each heat.
+  `property riseTime`, the time to bring a liquid to the boil at each heat; and `property
+  waitLimit`, the longest time a hazardous food may wait in waiting steps in a row.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
   each action.
@@ -33,7 +34,8 @@ traced to the data that gave it.
 
 ## Where the values come from
 
-Every time here, each size of `nominalCutSize` and each rate of `riseTime` is a provisional value,
+Every time here, each size of `nominalCutSize`, each rate of `riseTime` and `waitLimit` is a
+provisional value,
 `@source(provisional)`, a source declared in
 [`stdlib/sources.ozen`](../stdlib/sources.ozen). The search for a primary source of each value
 is recorded in [`spec/sources/search-log.yaml`](../spec/sources/search-log.yaml), under keys

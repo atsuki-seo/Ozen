@@ -376,19 +376,22 @@ static bool heat_value(ozni_str key) {
   return is(key, LANG_OF(Heat, low)) || is(key, LANG_OF(Heat, medium)) || is(key, LANG_OF(Heat, high));
 }
 
-static void rate_value(struct sema *s, est_check *e, ozni_index entry, ozni_str key, const ozni_dimvec *rate) {
-  const ozni_node *v = own(e, value_of(e, entry));
+static void property_value(struct sema *s, est_check *e, ozni_index holder, ozni_str key, const char *over,
+                           const char *under, const ozni_dimvec *want) {
+  const ozni_node *v = own(e, value_of(e, holder));
   ozni_qty q;
-  ozni_est_fault fault = ozni_estimate_value(s, e->k.file, entry, rate, &q);
+  ozni_est_fault fault = ozni_estimate_value(s, e->k.file, holder, want, &q);
   if (fault == OZNI_EST_FAULT_KIND) {
     ozni_buf type = {.a = e->k.pr->c->allocator}, b = {.a = e->k.pr->c->allocator};
-    ozni_buf_puts(&type, LANG(Time));
-    ozni_buf_puts(&type, "/");
-    ozni_buf_puts(&type, LANG(Volume));
+    ozni_buf_puts(&type, over);
+    if (under != nullptr) {
+      ozni_buf_puts(&type, "/");
+      ozni_buf_puts(&type, under);
+    }
     ozni_buf_put(&type, "", 1);
     ozni_str got = word(ozni_defcheck_sort_word(v->kind));
     if (!type.failed) {
-      ozni_defcheck_quantity(&e->k, type.p, value_of(e, entry), true, &b, &got);
+      ozni_defcheck_quantity(&e->k, type.p, value_of(e, holder), true, &b, &got);
       mistyped(e, key, type.p, got, v, v->span.end);
     } else {
       e->k.pr->c->oom = true;
@@ -428,7 +431,14 @@ static void rates_of(struct sema *s, est_check *e, ozni_index property) {
       report(e, OZNI_D_EST_unknownEstimatesField, cn->span.start, cn->span.start + key.len, args, 2);
       continue;
     }
-    rate_value(s, e, c, key, &rate);
+    property_value(s, e, c, key, LANG(Time), LANG(Volume), &rate);
+  }
+}
+
+static void limit_of(struct sema *s, est_check *e, ozni_index property) {
+  ozni_dimvec time;
+  if (value_of(e, property) != 0 && ozni_sema_dims(s, LANG(Time), nullptr, &time)) {
+    property_value(s, e, property, word(ITEM_waitLimit), LANG(Time), nullptr, &time);
   }
 }
 
@@ -449,6 +459,8 @@ void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
         sizes_of(s, &e, d, &length);
       } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
         rates_of(s, &e, d);
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_waitLimit)) {
+        limit_of(s, &e, d);
       }
       for (ozni_index c = n->kind == OZNI_N_Ingredient || n->kind == OZNI_N_Extend ? n->first : 0; c != 0;
            c = own(&e, c)->next) {

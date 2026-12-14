@@ -2,3 +2,4 @@
 enum Hardness { soft, medium, hard }
 property nominalCutSize = { roughChop: 30 mm, rollCut: 25 mm, biteSize: 25 mm } @source(provisional)
 property riseTime = { low: 8..15 min/L, medium: 4..8 min/L, high: 3..5 min/L } @source(provisional)
+property waitLimit = 2 h @source(provisional)

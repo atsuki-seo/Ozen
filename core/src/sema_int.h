@@ -101,6 +101,9 @@ typedef struct food {
   ozni_index held_kind;
   ozni_index held_irn;
   uint32_t held_seq;
+  bool waiting;
+  ozni_ival waited;
+  uint32_t wait_request;
 } food;
 
 typedef enum vkind : uint8_t {
@@ -648,6 +651,8 @@ bool ozni_sema_check_food_arg(sema *s, const food *whole, const food *pf, ozni_i
 const ozni_node *ozni_sema_ordered_output_arg(sema *s, ozni_index afile, ozni_index anode, ozni_index axis);
 void ozni_sema_written_time(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act, const food *in,
                             const food *out, ozni_ival time);
+void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food *in, food *out, bool known,
+                    ozni_ival time);
 void ozni_sema_apply_until(sema *s, ozni_index file, const ozni_node *until, const ozni_node *act, ozni_index afile,
                            ozni_index anode, const food *in, food *out, bool has_time, bool timed);
 void ozni_sema_check_output(sema *s, ozni_index file, ozni_index anode, ozni_index out);

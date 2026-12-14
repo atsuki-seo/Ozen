@@ -336,6 +336,22 @@ void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, 
   }
 }
 
+bool ozni_estimate_wait(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_ival wait, ozni_est_wait *out) {
+  *out = (ozni_est_wait){0};
+  reading r = {s, c, pr, &out->used};
+  ozni_index pf, pn;
+  ozni_dimvec time;
+  ozni_qty limit;
+  if (!ozni_sema_find(s, ITEM_waitLimit, &pf, &pn) || node_at(&r, pf, pn)->kind != OZNI_N_Property ||
+      !ozni_sema_dims(s, LANG(Time), nullptr, &time) ||
+      ozni_estimate_value(s, pf, pn, &time, &limit) != OZNI_EST_FAULT_NONE || ozni_rat_cmp(wait.lo, limit.v.hi) <= 0) {
+    return false;
+  }
+  note_source(&r, pf, pn);
+  out->limit = limit.v;
+  return true;
+}
+
 void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                          const ozni_est_part *parts, uint32_t n, ozni_est_order *out) {
   *out = (ozni_est_order){0};

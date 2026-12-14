@@ -299,6 +299,7 @@ export const ARG_KINDS = {
   massUnknown: ['ingredient', 'name'],
   serveTemperature: ['name', 'value', 'value'],
   shortHeating: ['action', 'ingredient', 'duration', 'duration'],
+  hazardWait: ['ingredient', 'duration', 'duration'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

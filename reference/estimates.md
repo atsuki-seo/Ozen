@@ -2,8 +2,8 @@
 
 The language checks what a recipe writes. The estimates guess what it leaves out: the time of
 a heating step written with `until:` and no time, whether a written heating time is long enough
-for its food, whether the ingredients added to a pot cook evenly, and whether a plated mixture
-holds enough liquid to spill. They are a stage of their
+for its food, whether the ingredients added to a pot cook evenly, whether a hazardous food waits
+too long, and whether a plated mixture holds enough liquid to spill. They are a stage of their
 own: it runs after each dish is checked and before its schedule, reads the values and the
 plates, and reports only its own diagnostics. Turning it off changes nothing else that `ozen`
 reports.
@@ -16,14 +16,15 @@ reports.
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient whose estimated time starts after that of one already heated ends |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
 | `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` a key that is no value of `Heat` or is written twice |
-| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime`, has a value of the wrong kind, dimension or value |
+| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime` or `waitLimit`, has a value of the wrong kind, dimension or value |
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
-| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime`, whose lower end is not above 0 |
+| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime` or `waitLimit`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 | `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
+| `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -115,6 +116,9 @@ result ok errors=0 warnings=0 infos=0
 - `property riseTime` of the package gives, for each value of `Heat`, the time to bring a
   volume of liquid to the boil, such as `low: 8..15 min/L` (a `Time / Volume`). A project's
   `property riseTime` replaces the package's (`EST007`, an info).
+- `property waitLimit` of the package is the longest time a food with a `Hazard` ingredient may
+  wait in waiting steps in a row, such as `2 h` (a `Time`). A project's `property waitLimit`
+  replaces the package's (`EST007`, an info).
 - `property nominalCutSize` of the package lists a size for some cut styles, such as
   `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
   it stays in the package, with its checks, because its name is visible to the language.
@@ -135,6 +139,9 @@ that is not a record. A key of `riseTime` that is no value of `Heat`, or that is
 (at its second), is `EST003`; a value of another kind or dimension, or a `riseTime` that is not
 a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
 from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
+A `waitLimit` of another kind or dimension is `EST004`, one whose lower end is not above 0
+`EST008`, and a range written from high to low `EST011`; such a limit is not used, and no wait
+is judged.
 `ozen debug std-check` runs the same checks on the package `estimates`.
 
 `extend ingredient NAME { estimates { ... } }` gives the data for an ingredient of another
@@ -217,6 +224,20 @@ time, and a time that fails its own check is not compared. With the record check
 comparison is made as without them. An onion cut `cut(roughChop, 10 mm)` and simmered for `1 s`
 is `EST013` with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 min`, with
 `240..420 s` in place of `1 s`; simmered for `8 min` or `5..9 min`, it gives nothing.
+
+### Waits (`EST014`)
+
+A waiting step is a step of an action with `waits: true`, such as `rest`. Waiting steps in a row
+on one value make a run: a step that does not wait ends it, and so does a waiting step without a
+written time that passes its own check. The run's time is the sum of its written times. If the
+value holds an ingredient with the trait `Hazard` and the run's lower end is above the upper end
+of `waitLimit`, the last step of the run is `EST014 hazardWait`, a warning, with the first such
+ingredient, the run's time and the limit, both in whole seconds as for `ASM010`. A run that
+reaches the limit and no more gives nothing. A waiting step holds no temperature, so the
+ingredient's `temp` is not read: a chilled food rested counts. The waits the schedule makes,
+between a dish and its plate, are not counted. A fried chicken rested for `5 h` is `EST014`
+with `Chicken`, `18000 s` and the package's `7200 s`; rested for `1 h` and then `1.5 h`, with
+`9000 s`; rested for `1 h` twice, or with a step between two rests of `1.5 h`, it gives nothing.
 
 ### The order of adding (`EST001`)
 

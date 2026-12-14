@@ -13,7 +13,9 @@ trap 'rm -rf "$work"' EXIT
 # when the time's upper end is below the lower end of the range its until: form answers (or, with
 # $work/short, below the end that file names); for a step that adds a raw food to one heated with `let first`, it
 # prints EST001 when the heated food's upper end is at most the raw food's lower end, as printed (or, with
-# $work/order, its upper end), and never with $work/order set to "none".
+# $work/order, its upper end), and never with $work/order set to "none"; for a run of rests of one food, it
+# prints EST014 at the run's last rest when the summed time is above the package's waitLimit (with $work/wait
+# set to "at", at or above it; set to "each", each rest judged alone).
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import os, re, sys
@@ -48,6 +50,21 @@ for n, line in enumerate(open(sys.argv[-1]), 1):
         ends = answers[raw].split()[0].split("..")
         if hi <= int(ends[-1] if order == "hi" else ends[0]):
             print(f'warning EST001 unevenAddition {sys.argv[-1]}:{n}:13-{n}:60 args=["{first.split()[0].capitalize()}", "{r.group(1).capitalize()}"]: uneven addition')
+prelude = os.path.join(work, "pkg", "prelude.ozen")
+limit = re.search(r"^property waitLimit = (\d+) h", open(prelude).read(), re.M) if os.path.exists(prelude) else None
+wait = open(os.path.join(work, "wait")).read().strip() if os.path.exists(os.path.join(work, "wait")) else "sum"
+src = open(sys.argv[-1]).read().split("\n")
+run, name = 0, ""
+for n, line in enumerate(src, 1):
+    w = re.match(r"  let w(\d+) = (\w+) \|> rest\(time: (\d+) s\)$", line)
+    if not w or limit is None:
+        continue
+    name = w.group(2).capitalize() if w.group(1) == "0" else name
+    run = int(w.group(3)) + (run if w.group(1) != "0" and wait != "each" else 0)
+    last = n == len(src) or not re.match(r"  let w\d+ = w", src[n])
+    lim = int(limit.group(1)) * 3600
+    if (last or wait == "each") and (run >= lim if wait == "at" else run > lim):
+        print(f'warning EST014 hazardWait {sys.argv[-1]}:{n}:13-{n}:60 args=["{name}", "{run} s", "{lim} s"]: hazard wait')
 print("result ok errors=0 warnings=0 infos=0")
 STUB
 chmod +x "$work/ozen"
@@ -57,7 +74,7 @@ cases=0
 failed=0
 
 fresh() {
-  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order"
+  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order" "$work/wait"
   mkdir -p "$work/pkg"
   cat > "$work/pkg/ingredients.ozen" <<'OZEN'
 extend ingredient Egg {
@@ -211,6 +228,20 @@ cat >> "$work/answers" <<'TSV'
 [cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	180..360 s
 TSV
 expect rise-unadded 'oracle: 129 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
+
+fresh
+printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+expect wait 'oracle: 145 cases, 0 differ' 0 -
+
+fresh
+printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+echo at > "$work/wait"
+expect wait-at-limit 'oracle: 145 cases, 10 differ' 1 '^Chicken rested 7200 s: want \[\], got \[\["Chicken", "7200 s", "7200 s"\]\]$'
+
+fresh
+printf 'property waitLimit = 2 h @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+echo each > "$work/wait"
+expect wait-each 'oracle: 145 cases, 5 differ' 1 '^Chicken rested 3600 s then 3601 s: want \[\["Chicken", "7201 s", "7200 s"\]\], got \[\]$'
 
 fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
