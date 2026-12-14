@@ -1,0 +1,5 @@
+info SCH009 criticalPath order-many.ozen:30:8-30:18 args=["3180 s"]: critical path
+warning EST001 unevenAddition order-many.ozen:106:13-106:49 args=["Taro", "Yam"]: uneven addition
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=1 infos=1
+exit 0

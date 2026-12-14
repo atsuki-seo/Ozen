@@ -1,0 +1,18 @@
+// args: check
+// args: check --estimates off
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    hardness: hard
+    heating {
+      simmer {
+        done: 20..30 min
+      }
+    }
+  }
+}
+recipe soup {
+  ingredients { taro: 300 g }
+  let out = taro |> cut(dice, 10 mm) |> simmer(until: doneness >= done)
+}

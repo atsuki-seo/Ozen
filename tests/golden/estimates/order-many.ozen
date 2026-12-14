@@ -1,0 +1,107 @@
+// args: check
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        done: 20..30 min
+      }
+    }
+  }
+}
+ingredient Gourd : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+recipe manyLeaves {
+  ingredients {
+    taro: 300 g
+    yam: 300 g
+    g01: Gourd 10 g
+    g02: Gourd 10 g
+    g03: Gourd 10 g
+    g04: Gourd 10 g
+    g05: Gourd 10 g
+    g06: Gourd 10 g
+    g07: Gourd 10 g
+    g08: Gourd 10 g
+    g09: Gourd 10 g
+    g10: Gourd 10 g
+    g11: Gourd 10 g
+    g12: Gourd 10 g
+    g13: Gourd 10 g
+    g14: Gourd 10 g
+    g15: Gourd 10 g
+    g16: Gourd 10 g
+    g17: Gourd 10 g
+    g18: Gourd 10 g
+    g19: Gourd 10 g
+    g20: Gourd 10 g
+    g21: Gourd 10 g
+    g22: Gourd 10 g
+    g23: Gourd 10 g
+    g24: Gourd 10 g
+    g25: Gourd 10 g
+    g26: Gourd 10 g
+    g27: Gourd 10 g
+    g28: Gourd 10 g
+    g29: Gourd 10 g
+    g30: Gourd 10 g
+    g31: Gourd 10 g
+    g32: Gourd 10 g
+    g33: Gourd 10 g
+    g34: Gourd 10 g
+    g35: Gourd 10 g
+    g36: Gourd 10 g
+    g37: Gourd 10 g
+    g38: Gourd 10 g
+    g39: Gourd 10 g
+    g40: Gourd 10 g
+    g41: Gourd 10 g
+    g42: Gourd 10 g
+    g43: Gourd 10 g
+    g44: Gourd 10 g
+    g45: Gourd 10 g
+    g46: Gourd 10 g
+    g47: Gourd 10 g
+    g48: Gourd 10 g
+    g49: Gourd 10 g
+    g50: Gourd 10 g
+    g51: Gourd 10 g
+    g52: Gourd 10 g
+    g53: Gourd 10 g
+    g54: Gourd 10 g
+    g55: Gourd 10 g
+    g56: Gourd 10 g
+    g57: Gourd 10 g
+    g58: Gourd 10 g
+    g59: Gourd 10 g
+    g60: Gourd 10 g
+    g61: Gourd 10 g
+    g62: Gourd 10 g
+    g63: Gourd 10 g
+    g64: Gourd 10 g
+  }
+  let pile = mix([
+    g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, g13, g14, g15, g16,
+    g17, g18, g19, g20, g21, g22, g23, g24, g25, g26, g27, g28, g29, g30, g31, g32,
+    g33, g34, g35, g36, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48,
+    g49, g50, g51, g52, g53, g54, g55, g56, g57, g58, g59, g60, g61, g62, g63, g64
+  ])
+  let first = taro |> cut(dice, 10 mm) |> simmer(20 min)
+  let all = [pile, first, yam] |> simmer(30 min)
+}

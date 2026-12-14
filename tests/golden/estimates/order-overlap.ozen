@@ -1,0 +1,37 @@
+// args: check
+ingredient Leek : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        done: 10..20 min
+      }
+    }
+  }
+}
+ingredient Yam : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        done: 20..30 min
+      }
+    }
+  }
+}
+recipe overlap {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let onions = onion |> peel |> cut(dice, 10 mm) |> simmer(15 min)
+  let carrots = carrot |> peel |> cut(dice, 10 mm)
+  let both = [onions, carrots] |> simmer(15 min)
+}
+recipe equalEnds {
+  ingredients { leek: 300 g, yam: 300 g }
+  let first = leek |> simmer(20 min)
+  let both = [first, yam] |> simmer(30 min)
+}
