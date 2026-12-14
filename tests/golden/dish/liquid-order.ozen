@@ -1,0 +1,18 @@
+// args: check
+// args: check --estimates off
+dish CabbageSoup {
+  liquid: true
+}
+recipe cabbageSoup -> CabbageSoup {
+  ingredients {
+    cabbage: 200 g
+    water: 400 ml
+  }
+  let soup = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+}
+menu dinner {
+  let soup = make cabbageSoup
+  serve soup {
+    plate perPerson on smallBowl { soup }
+  }
+}
