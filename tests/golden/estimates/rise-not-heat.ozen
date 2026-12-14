@@ -1,0 +1,46 @@
+// args: check
+property riseTime = { low: 10 min/L, medium: 6 min/L, high: 4 min/L }
+enum Level { low, high }
+axis fizz : ordered { flat, boiling }
+action poach(x: Food, time: Time in 0 s<.., level: Level = high) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action braise(x: Food, time: Time in 0 s<.., firmness: Hardness = medium) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      poach { heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min }
+      braise { heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min }
+      simmer { heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min }
+    }
+  }
+}
+ingredient Soda : Liquid {
+  axes: fizz, temp
+  initial: { fizz: boiling, temp: room }
+  props { density: 1 g/ml }
+}
+recipe otherEnum {
+  ingredients { taro: 300 g, water: 1 L }
+  let soft = [taro |> cut(dice, 10 mm), water] |> poach(until: doneness >= done)
+}
+recipe hardness {
+  ingredients { taro: 300 g, water: 1 L }
+  let soft = [taro |> cut(dice, 10 mm), water] |> braise(until: doneness >= done)
+}
+recipe otherAxis {
+  ingredients { taro: 300 g, soda: 500 ml }
+  let soft = [taro |> cut(dice, 10 mm), soda] |> simmer(until: doneness >= done)
+}
