@@ -1,4 +1,4 @@
-warning EST004 estimatesFieldType section-hardness-value.ozen:6:15-6:22 args=["hardness", "Hardness", "crunchy"]: estimates field type
+warning EST003 unknownEstimatesField section-hardness-value.ozen:6:5-6:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 estimates version={{ESTIMATES_VERSION}} sources=
 result ok errors=0 warnings=1 infos=0
 exit 0

@@ -1,5 +1,7 @@
+warning EST003 unknownEstimatesField section-annotations.ozen:6:5-6:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 error NAM001 undefined section-annotations.ozen:6:28-6:35 args=["nowhere"]: undefined
 error NAM022 unknownAnnotation section-annotations.ozen:9:26-9:45 args=["sauce"]: unknown annotation
 error NAM017 unknownDiagnostic section-annotations.ozen:10:26-10:37 args=["nosuchThing"]: unknown diagnostic
-result error errors=3 warnings=0 infos=0
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=3 warnings=1 infos=0
 exit 1

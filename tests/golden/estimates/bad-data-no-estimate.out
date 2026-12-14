@@ -1,5 +1,5 @@
 warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:6:5-6:10 args=["ingredient.estimates", "color"]: unknown estimates field
-warning EST004 estimatesFieldType bad-data-no-estimate.ozen:20:15-20:22 args=["hardness", "Hardness", "crunchy"]: estimates field type
+warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:20:5-20:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 warning EST005 unknownEstimatesMethod bad-data-no-estimate.ozen:35:7-35:12 args=["simmr"]: unknown estimates method
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:61:14-61:73 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:65:14-65:72 args=["simmer"]: duration unknown
@@ -7,11 +7,12 @@ warning SCH012 durationUnknown bad-data-no-estimate.ozen:69:14-69:74 args=["simm
 info SCH009 criticalPath bad-data-no-estimate.ozen:71:8-71:16 args=["540 s"]: critical path
 info ASM010 estimatedDuration bad-data-no-estimate.ozen:73:14-73:76 args=["simmer", "180..360 s", "heating"]: estimated duration
 warning EST006 duplicateEstimates bad-data-no-estimate.ozen:88:1-92:2 args=["Celeriac"]: duplicate estimates
+warning EST003 unknownEstimatesField bad-data-no-estimate.ozen:90:5-90:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:95:14-95:77 args=["simmer"]: duration unknown
 warning EST008 estimatesValueRange bad-data-no-estimate.ozen:103:17-103:20 args=["heatUp", "0 s"]: estimates value range
 warning EST009 incompleteModel bad-data-no-estimate.ozen:115:7-115:13 args=["Turnip", "simmer", "soften"]: incomplete model
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:125:14-125:76 args=["simmer"]: duration unknown
 warning SCH012 durationUnknown bad-data-no-estimate.ozen:129:14-129:75 args=["simmer"]: duration unknown
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=12 infos=2
+result ok errors=0 warnings=13 infos=2
 exit 0

@@ -1,5 +1,5 @@
 warning EST004 estimatesFieldType section-forms.ozen:6:14-6:19 args=["heating", "Section", "Quantity"]: estimates field type
-warning EST004 estimatesFieldType section-forms.ozen:7:5-7:13 args=["hardness", "Hardness", "Section"]: estimates field type
+warning EST003 unknownEstimatesField section-forms.ozen:7:5-7:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 warning EST004 estimatesFieldType section-forms.ozen:17:9-17:15 args=["heatUp", "Time", "Section"]: estimates field type
 info EST007 estimatesOverride section-forms.ozen:25:1-35:2 args=["Onion", "estimates.ingredients"]: estimates override
 warning EST008 estimatesValueRange section-forms.ozen:29:17-29:20 args=["heatUp", "0 s"]: estimates value range

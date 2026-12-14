@@ -1,4 +1,6 @@
 warning EST006 duplicateEstimates inline-and-extend.ozen:2:1-6:2 args=["Taro"]: duplicate estimates
+warning EST003 unknownEstimatesField inline-and-extend.ozen:4:5-4:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+warning EST003 unknownEstimatesField inline-and-extend.ozen:11:5-11:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=0
+result ok errors=0 warnings=3 infos=0
 exit 0

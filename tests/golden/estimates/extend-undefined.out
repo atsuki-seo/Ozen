@@ -1,4 +1,7 @@
 error NAM001 undefined extend-undefined.ozen:2:19-2:26 args=["Nothing"]: undefined
+warning EST003 unknownEstimatesField extend-undefined.ozen:4:5-4:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 error NAM001 undefined extend-undefined.ozen:7:19-7:25 args=["simmer"]: undefined
-result error errors=2 warnings=0 infos=0
+warning EST003 unknownEstimatesField extend-undefined.ozen:9:5-9:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=2 infos=0
 exit 1
