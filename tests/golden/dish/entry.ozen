@@ -1,7 +1,9 @@
 // args: check
+// args: check --entry sliced
 // args: check --entry sliced -s 4
 dish CutOnion {
   food: Onion<form: pieces>
+  check OZN901 forMany: servings >= 3 else warn
 }
 recipe whole(servings: 2) -> CutOnion {
   ingredients { onion: 1 pcs per serving }

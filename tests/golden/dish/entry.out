@@ -1,11 +1,22 @@
-info SCH009 criticalPath entry.ozen:6:8-6:13 args=["120 s"]: critical path
-error TYP019 outputMismatch entry.ozen:6:30-6:38 args=["whole", "Onion<skin: removed>"]: output mismatch
-info SCH009 criticalPath entry.ozen:10:8-10:14 args=["300 s"]: critical path
-result error errors=1 warnings=0 infos=2
+info SCH009 criticalPath entry.ozen:8:8-8:13 args=["120 s"]: critical path
+warning OZN901 forMany entry.ozen:8:30-8:38: for many
+error TYP019 outputMismatch entry.ozen:8:30-8:38 args=["whole", "Onion<skin: removed>"]: output mismatch
+info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: critical path
+warning OZN901 forMany entry.ozen:12:31-12:39: for many
+result error errors=1 warnings=2 infos=2
 exit 1
-info ASM002 noPlating entry.ozen:10:8-10:14 args=["sliced"]: no plating
-info ASM004 unlimitedEquipment entry.ozen:10:8-10:14: unlimited equipment
-info ASM007 provisionalValue entry.ozen:12:13-12:47 args=["cut"]: provisional value
-info ASM007 provisionalValue entry.ozen:12:13-12:26 args=["peel"]: provisional value
+info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: no plating
+info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: unlimited equipment
+info ASM005 defaultServings entry.ozen:12:8-12:14 args=["2"]: default servings
+info SCH009 criticalPath entry.ozen:12:8-12:14 args=["300 s"]: critical path
+warning OZN901 forMany entry.ozen:12:31-12:39: for many
+info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: provisional value
+result ok errors=0 warnings=1 infos=6
+exit 0
+info ASM002 noPlating entry.ozen:12:8-12:14 args=["sliced"]: no plating
+info ASM004 unlimitedEquipment entry.ozen:12:8-12:14: unlimited equipment
+info ASM007 provisionalValue entry.ozen:14:13-14:47 args=["cut"]: provisional value
+info ASM007 provisionalValue entry.ozen:14:13-14:26 args=["peel"]: provisional value
 result ok errors=0 warnings=0 infos=4
 exit 0
