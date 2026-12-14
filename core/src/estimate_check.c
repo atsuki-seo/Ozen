@@ -10,7 +10,7 @@
 #include "estimate_items.def"
 #undef OZNI_LANG
 
-typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_VALUE, EST_SORT_QUANTITY } est_sort;
+typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_QUANTITY } est_sort;
 
 typedef struct est_row {
   const char *owner;
@@ -114,7 +114,7 @@ static bool not_positive(const est_check *e, const ozni_node *v) {
   return true;
 }
 
-static void value(est_check *e, est_sort sort, const char *type, ozni_index field) {
+static void value(est_check *e, const char *type, ozni_index field) {
   ozni_str name = text(e, own(e, field)->text);
   for (ozni_index c = own(e, field)->first; c != 0; c = own(e, c)->next) {
     const ozni_node *v = own(e, c);
@@ -123,11 +123,9 @@ static void value(est_check *e, est_sort sort, const char *type, ozni_index fiel
     }
     ozni_buf b = {.a = e->k.pr->c->allocator};
     ozni_str got;
-    ozni_value_fault fault = sort == EST_SORT_QUANTITY ? ozni_defcheck_quantity(&e->k, type, c, true, &b, &got)
-                                                       : ozni_defcheck_one_of(&e->k, type, c, &got);
-    if (fault != OZNI_FAULT_NONE) {
+    if (ozni_defcheck_quantity(&e->k, type, c, true, &b, &got) != OZNI_FAULT_NONE) {
       mistyped(e, name, type, got, v, v->span.end);
-    } else if (sort == EST_SORT_QUANTITY && not_positive(e, v)) {
+    } else if (not_positive(e, v)) {
       ozni_str args[2] = {name, source_text(e, v)};
       report(e, OZNI_D_EST_estimatesValueRange, v->span.start, v->span.end, args, 2);
     }
@@ -198,14 +196,14 @@ static void fields(est_check *e, ozni_index holder, const char *owner, bool stag
     bool stage = row == nullptr && n->kind == OZNI_N_Field && stages && e->known &&
                  ozni_defcheck_axis_has(&e->k, e->levels, n->text);
     if (stage) {
-      value(e, EST_SORT_QUANTITY, LANG(Time), c);
+      value(e, LANG(Time), c);
     } else if (row == nullptr) {
       unknown(e, owner, n, name);
     } else if (n->kind == OZNI_N_Field && row->sort == EST_SORT_HEATING) {
       const ozni_node *v = own(e, n->first);
       mistyped(e, name, row->type, word(ozni_defcheck_sort_word(v->kind)), v, v->span.end);
     } else if (n->kind == OZNI_N_Field) {
-      value(e, row->sort, row->type, c);
+      value(e, row->type, c);
     } else if (row->sort != EST_SORT_HEATING) {
       mistyped(e, name, row->type, word("Section"), n, n->span.start + name.len);
     } else {

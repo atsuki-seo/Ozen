@@ -58,8 +58,8 @@ uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str actio
 ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v);
 typedef enum ozni_est_flow : uint8_t { OZNI_EST_FLOW_NONE, OZNI_EST_FLOW_MAY, OZNI_EST_FLOW_SURE } ozni_est_flow;
 
-void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, const ozni_est_leaf *leaves, uint32_t n,
-                         ozni_est_order *out);
+void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
+                         const ozni_est_part *parts, uint32_t n, ozni_est_order *out);
 void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used);
 ozni_est_flow ozni_estimate_flow(const ozni_est_volume *leaves, uint32_t n);
 void ozni_sema_estimate_stage(struct sema *s);

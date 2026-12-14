@@ -12,6 +12,7 @@ typedef struct ozni_est_part {
   ozni_index node;
   bool cut;
   bool whole;
+  bool doneness;
   bool heated;
   bool liquid;
   bool cold;
@@ -20,13 +21,6 @@ typedef struct ozni_est_part {
   ozni_qty size;
   ozni_qty volume;
 } ozni_est_part;
-
-typedef struct ozni_est_leaf {
-  ozni_index file;
-  ozni_index node;
-  bool doneness;
-  bool heated;
-} ozni_est_leaf;
 
 typedef struct ozni_est_volume {
   ozni_ival v;
@@ -61,7 +55,6 @@ typedef struct ozni_est_request {
   uint32_t n;
   ozni_ival time;
   const ozni_est_part *parts;
-  const ozni_est_leaf *leaves;
   const ozni_est_volume *volumes;
   const ozni_index *types;
 } ozni_est_request;

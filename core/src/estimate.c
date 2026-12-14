@@ -336,54 +336,31 @@ void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, 
   }
 }
 
-static int hardness(const reading *r, const ozni_est_leaf *leaf) {
-  ozni_index file, section, ef, en;
-  if (!leaf->doneness || leaf->file == UINT32_MAX ||
-      !ozni_project_estimates(r->pr, leaf->file, leaf->node, &file, &section) ||
-      !ozni_sema_find(r->s, ITEM_Hardness, &ef, &en)) {
-    return -1;
-  }
-  ozni_index field = child_named(r, file, section, OZNI_N_Field, "hardness");
-  ozni_index value = field != 0 ? node_at(r, file, field)->first : 0;
-  int rank = 0;
-  for (ozni_index v = node_at(r, ef, en)->first; value != 0 && v != 0; v = node_at(r, ef, v)->next) {
-    if (node_at(r, ef, v)->kind != OZNI_N_Value) {
-      continue;
-    }
-    if (node_at(r, ef, v)->text == node_at(r, file, value)->text) {
-      note_source(r, file, field);
-      return rank;
-    }
-    rank++;
-  }
-  return -1;
-}
-
-void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, const ozni_est_leaf *leaves, uint32_t n,
-                         ozni_est_order *out) {
+void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
+                         const ozni_est_part *parts, uint32_t n, ozni_est_order *out) {
   *out = (ozni_est_order){0};
-  reading r = {s, c, pr, &out->used};
+  ozni_ival *times = ozni_arena_alloc(c->arena, (n + 1) * sizeof *times);
+  ozni_est_sources *used = ozni_arena_alloc(c->arena, (n + 1) * sizeof *used);
+  bool *timed = ozni_arena_alloc(c->arena, (n + 1) * sizeof *timed);
+  if (times == nullptr || used == nullptr || timed == nullptr) {
+    c->oom = true;
+    return;
+  }
+  for (uint32_t i = 0; i < n; i++) {
+    used[i] = (ozni_est_sources){0};
+    timed[i] = parts[i].doneness && ozni_estimate_leaf_time(s, c, pr, action, stage, &parts[i], &used[i], &times[i]);
+  }
   for (uint32_t a = 0; a < n; a++) {
-    if (!leaves[a].heated) {
-      continue;
-    }
-    ozni_est_sources kept = out->used;
-    int soft = hardness(&r, &leaves[a]);
-    for (uint32_t b = 0; soft >= 0 && b < n; b++) {
-      if (leaves[b].heated) {
+    for (uint32_t b = 0; timed[a] && parts[a].heated && b < n; b++) {
+      if (!timed[b] || parts[b].heated || ozni_rat_cmp(times[a].hi, times[b].lo) >= 0) {
         continue;
       }
-      ozni_est_sources before = out->used;
-      int hard = hardness(&r, &leaves[b]);
-      if (hard > soft) {
-        out->found = true;
-        out->heated = a;
-        out->raw = b;
-        return;
+      *out = (ozni_est_order){.found = true, .heated = a, .raw = b, .used = used[a]};
+      for (uint32_t k = 0; k < used[b].n; k++) {
+        add_source(&out->used, used[b].names[k]);
       }
-      out->used = before;
+      return;
     }
-    out->used = kept;
   }
 }
 

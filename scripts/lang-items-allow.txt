@@ -3,7 +3,6 @@ combine # the field combine of an action, which says that the action mixes a lis
 discard # the field discard of a part of an ingredient; the core does not name the action discard
 form # the key form of a type that is not a reference in the definitions; the axis form and its value foam are reached through the table
 frozen # the serving annotation @frozen and its property constructor; the value frozen of the axis temp is reached through the table
-Hardness # the type of the field hardness in estimate_fields.def; the analysis reads the name through its own table estimate_items.def, not through lang_items.def
 Length # the type of the field at of ingredient.heating in estimate_fields.def, which the analysis reads as text; the core does not name the dimension Length
 min # the built-in function min; the core does not name the unit min
 mix # the replacement that SYN018 names for a call of toss in core/src/removed.def; the core does not name the action mix

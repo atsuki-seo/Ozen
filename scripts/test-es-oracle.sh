@@ -11,7 +11,9 @@ trap 'rm -rf "$work"' EXIT
 # A fake ozen: for each step of oracle.ozen whose text is a line of $work/answers ("TEXT<TAB>RANGE"), it
 # prints the ASM010 of that range once, or $work/times times; for a step written with a time, it prints EST013
 # when the time's upper end is below the lower end of the range its until: form answers (or, with
-# $work/short, below the end that file names).
+# $work/short, below the end that file names); for a step that adds a raw food to one heated with `let first`, it
+# prints EST001 when the heated food's upper end is at most the raw food's lower end, as printed (or, with
+# $work/order, its upper end), and never with $work/order set to "none".
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import os, re, sys
@@ -20,6 +22,8 @@ answers = dict(l.rstrip("\n").split("\t") for l in open(os.path.join(work, "answ
 times = int(open(os.path.join(work, "times")).read()) if os.path.exists(os.path.join(work, "times")) else 1
 kind = open(os.path.join(work, "kind")).read().strip() if os.path.exists(os.path.join(work, "kind")) else "heating"
 short = open(os.path.join(work, "short")).read().strip() if os.path.exists(os.path.join(work, "short")) else "lo"
+order = open(os.path.join(work, "order")).read().strip() if os.path.exists(os.path.join(work, "order")) else "lo"
+first = None
 for n, line in enumerate(open(sys.argv[-1]), 1):
     m = re.match(r"  let out = (.*)$", line)
     if m and m.group(1) in answers:
@@ -34,6 +38,16 @@ for n, line in enumerate(open(sys.argv[-1]), 1):
         if int(t.group(5) or t.group(4)) < end:
             name = t.group(1).split()[0].capitalize()
             print(f'warning EST013 shortHeating {sys.argv[-1]}:{n}:13-{n}:60 args=["{t.group(2)}", "{name}", "{t.group(3)}", "{answers[key]}"]: short heating')
+    h = re.match(r"  let first = (.*) \|> (\w+)\(time: 1 s\)$", line)
+    if h:
+        first = f"{h.group(1)} |> {h.group(2)}(until: doneness >= done)"
+    r = re.match(r"  let out = \[first, (\w+?)2( .*)?\] \|> (\w+)\(time: 1 s\)$", line)
+    raw = r and f"{r.group(1)}{r.group(2) or ''} |> {r.group(3)}(until: doneness >= done)"
+    if r and first in answers and raw in answers and order != "none":
+        hi = int(answers[first].split()[0].split("..")[-1])
+        ends = answers[raw].split()[0].split("..")
+        if hi <= int(ends[-1] if order == "hi" else ends[0]):
+            print(f'warning EST001 unevenAddition {sys.argv[-1]}:{n}:13-{n}:60 args=["{first.split()[0].capitalize()}", "{r.group(1).capitalize()}"]: uneven addition')
 print("result ok errors=0 warnings=0 infos=0")
 STUB
 chmod +x "$work/ozen"
@@ -43,7 +57,7 @@ cases=0
 failed=0
 
 fresh() {
-  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short"
+  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order"
   mkdir -p "$work/pkg"
   cat > "$work/pkg/ingredients.ozen" <<'OZEN'
 extend ingredient Egg {
@@ -58,7 +72,6 @@ extend ingredient Egg {
 }
 extend ingredient Onion {
   estimates {
-    hardness: medium
     heating {
       simmer {
         heatUp: 3..5 min @source(provisional)
@@ -99,7 +112,21 @@ onion |> peel |> cut(roughChop, 20 mm) |> cut(dice) |> simmer(until: doneness >=
 onion |> peel |> cut(rollCut, 10 mm) |> cut(biteSize) |> simmer(until: doneness >= done)	316..627 s
 cabbage |> peel |> simmer(until: doneness >= done)	180..360 s
 cabbage |> peel |> cut(roughChop, 20 mm) |> simmer(until: doneness >= done)	180..360 s
+onion |> peel |> cut(dice, 5.7 mm) |> simmer(until: doneness >= done)	358..698 s
+onion |> peel |> cut(dice, 5.8 mm) |> simmer(until: doneness >= done)	360..701 s
+onion |> peel |> cut(dice, 13.4 mm) |> simmer(until: doneness >= done)	623..1139 s
+onion |> peel |> cut(dice, 13.5 mm) |> simmer(until: doneness >= done)	628..1147 s
+onion |> peel |> cut(dice, 15.7 mm) |> simmer(until: doneness >= done)	743..1340 s
+onion |> peel |> cut(dice, 15.8 mm) |> simmer(until: doneness >= done)	749..1349 s
+onion |> peel |> cut(dice, 18.2 mm) |> simmer(until: doneness >= done)	896..1594 s
+onion |> peel |> cut(dice, 18.3 mm) |> simmer(until: doneness >= done)	902..1605 s
+onion |> peel |> cut(dice, 23.2 mm) |> simmer(until: doneness >= done)	1268..2215 s
+onion |> peel |> cut(dice, 23.3 mm) |> simmer(until: doneness >= done)	1277..2229 s
 TSV
+}
+
+thick() {
+  sed -i '/^extend ingredient Onion/,/^}/ s/^  estimates {$/  estimates {\n    thickness: 40 mm @source(provisional)/' "$work/pkg/ingredients.ozen"
 }
 
 # expect NAME LAST_LINE EXIT PATTERN: the oracle's last line, its exit status and, unless PATTERN is -,
@@ -118,44 +145,52 @@ expect() {
 }
 
 fresh
-expect same 'oracle: 85 cases, 0 differ' 0 -
+expect same 'oracle: 125 cases, 0 differ' 0 -
 
 fresh
 sed -i 's/388\.\.747 s/388..748 s/' "$work/answers"
-expect wrong-range 'oracle: 85 cases, 3 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
+expect wrong-range 'oracle: 125 cases, 3 differ' 1 '^Onion simmer cut\(dice, 7 mm\) until done: want \["simmer", "388\.\.747 s", "heating"\]'
 
 fresh
 sed -i 's/^\(cabbage .*cut(roughChop, 20 mm).*\t\)180\.\.360 s$/\1540..1080 s/' "$work/answers"
-expect done-scaled 'oracle: 85 cases, 5 differ' 1 '^Cabbage simmer cut\(roughChop, 20 mm\) until done: want \["simmer", "180\.\.360 s", "heating"\]'
+expect done-scaled 'oracle: 125 cases, 5 differ' 1 '^Cabbage simmer cut\(roughChop, 20 mm\) until done: want \["simmer", "180\.\.360 s", "heating"\]'
 
 fresh
 sed -i '/cut(rollCut) |>/d' "$work/answers"
-expect missing 'oracle: 85 cases, 3 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
+expect missing 'oracle: 125 cases, 3 differ' 1 'cut\(rollCut\) until done: .*got \[\]$'
 
 fresh
 echo hi > "$work/short"
-expect short-upper 'oracle: 85 cases, 34 differ' 1 '^Onion simmer cut\(dice, 7 mm\) to done for 388 s: want \[\], got \[\["simmer", "Onion", "388 s", "388\.\.747 s"\]\]$'
+expect short-upper 'oracle: 125 cases, 34 differ' 1 '^Onion simmer cut\(dice, 7 mm\) to done for 388 s: want \[\], got \[\["simmer", "Onion", "388 s", "388\.\.747 s"\]\]$'
+
+fresh
+echo hi > "$work/order"
+expect order-upper 'oracle: 125 cases, 12 differ' 1 '^Onion cut\(roughChop, 3 mm\) heated, Onion cut\(dice, 13\.4 mm\) raw, by simmer: want \[\], got \[\["Onion", "Onion"\]\]$'
+
+fresh
+echo none > "$work/order"
+expect order-none 'oracle: 125 cases, 13 differ' 1 '^Cabbage uncut heated, Onion cut\(dice, 5\.8 mm\) raw, by simmer: want \[\["Cabbage", "Onion"\]\], got \[\]$'
 
 fresh
 echo 2 > "$work/times"
-expect twice 'oracle: 85 cases, 17 differ' 1 -
+expect twice 'oracle: 125 cases, 17 differ' 1 -
 
 fresh
 echo model > "$work/kind"
-expect kind 'oracle: 85 cases, 17 differ' 1 -
+expect kind 'oracle: 125 cases, 17 differ' 1 -
 
 fresh
 sed -i 's/at: 1 cm/at: 20 mm/' "$work/pkg/ingredients.ozen"
-expect at 'oracle: 85 cases, 50 differ' 1 -
+expect at 'oracle: 139 cases, 59 differ' 1 -
 
 fresh
-sed -i 's/^    hardness: medium$/    thickness: 40 mm @source(provisional)/' "$work/pkg/ingredients.ozen"
+thick
 sed -i 's/^\(onion |> peel |> simmer(until: doneness >= done)\t\)480\.\.900 s$/\13180..5400 s/' "$work/answers"
-expect whole-thickness 'oracle: 85 cases, 0 differ' 0 -
+expect whole-thickness 'oracle: 137 cases, 0 differ' 0 -
 
 fresh
-sed -i 's/^    hardness: medium$/    thickness: 40 mm @source(provisional)/' "$work/pkg/ingredients.ozen"
-expect whole-at 'oracle: 85 cases, 3 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
+thick
+expect whole-at 'oracle: 137 cases, 7 differ' 1 '^Onion simmer uncut until done: want \["simmer", "3180\.\.5400 s", "heating"\]'
 
 fresh
 printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
@@ -165,7 +200,7 @@ cat >> "$work/answers" <<'TSV'
 [onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	780..1200 s
 [cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..660 s
 TSV
-expect rise 'oracle: 89 cases, 0 differ' 0 -
+expect rise 'oracle: 129 cases, 0 differ' 0 -
 
 fresh
 printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
@@ -175,11 +210,11 @@ cat >> "$work/answers" <<'TSV'
 [onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..900 s
 [cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	180..360 s
 TSV
-expect rise-unadded 'oracle: 89 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
+expect rise-unadded 'oracle: 129 cases, 4 differ' 1 '^Onion simmer uncut until done with water, heat low: want \["simmer", "780\.\.1200 s", "heating"\]'
 
 fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
-expect nominal-unread 'oracle: 85 cases, 0 differ' 0 -
+expect nominal-unread 'oracle: 125 cases, 0 differ' 0 -
 
 fresh
 rm "$work/pkg/ingredients.ozen"

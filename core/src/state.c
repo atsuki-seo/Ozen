@@ -1172,6 +1172,30 @@ static bool is_cue(sema *s, ozni_index name) {
   return false;
 }
 
+ozni_est_part ozni_sema_est_part(sema *s, const food *c) {
+  ozni_est_part part = {.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
+  for (uint32_t k = 0; k < c->naxes; k++) {
+    const axis_state *st = &c->axes[k];
+    if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, pieces))) {
+      const value_arg *size = args_size(st->args);
+      part.cut = true;
+      part.size = size != nullptr ? size->v.q : (ozni_qty){0};
+    } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, whole))) {
+      part.whole = true;
+    } else if (str_is(S(s, st->axis), LANG(doneness))) {
+      part.doneness = true;
+      part.heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
+    }
+    int boil = st->kind != AX_SET ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
+    int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
+    part.hot = part.hot || (now >= 0 && now >= boil);
+    part.cold = part.cold || (now >= 0 && now < boil);
+  }
+  part.liquid = ozni_sema_runny(s, c);
+  part.volume.known = ozni_sema_to_volume(s, c, &part.volume, nullptr);
+  return part;
+}
+
 static ozni_est_part *est_parts(sema *s, const food *in, uint32_t n) {
   ozni_est_part *parts = ozni_arena_alloc(s->c->arena, (n + 1) * sizeof *parts);
   if (parts == nullptr) {
@@ -1179,26 +1203,7 @@ static ozni_est_part *est_parts(sema *s, const food *in, uint32_t n) {
     return nullptr;
   }
   for (uint32_t i = 0; i < n; i++) {
-    const food *c = in->comps != nullptr ? *(food *const *)ozni_table_get(in->comps, i) : in;
-    parts[i] = (ozni_est_part){.file = c->comps == nullptr ? c->file : NONE, .node = c->node};
-    for (uint32_t k = 0; k < c->naxes; k++) {
-      const axis_state *st = &c->axes[k];
-      if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, pieces))) {
-        const value_arg *size = args_size(st->args);
-        parts[i].cut = true;
-        parts[i].size = size != nullptr ? size->v.q : (ozni_qty){0};
-      } else if (str_is(S(s, st->axis), LANG(form)) && str_is(S(s, st->value), LANG_OF(form, whole))) {
-        parts[i].whole = true;
-      } else if (str_is(S(s, st->axis), LANG(doneness))) {
-        parts[i].heated = ozni_sema_axis_value_index(s, st, st->value) > 0;
-      }
-      int boil = st->kind != AX_SET ? ozni_sema_axis_value_index(s, st, named(s, LANG_OF(temp, boiling))) : -1;
-      int now = boil >= 0 ? ozni_sema_axis_value_index(s, st, st->value) : -1;
-      parts[i].hot = parts[i].hot || (now >= 0 && now >= boil);
-      parts[i].cold = parts[i].cold || (now >= 0 && now < boil);
-    }
-    parts[i].liquid = ozni_sema_runny(s, c);
-    parts[i].volume.known = ozni_sema_to_volume(s, c, &parts[i].volume, nullptr);
+    parts[i] = ozni_sema_est_part(s, in->comps != nullptr ? *(food *const *)ozni_table_get(in->comps, i) : in);
   }
   return parts;
 }

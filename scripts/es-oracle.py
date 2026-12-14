@@ -17,6 +17,7 @@ MODEL = ("heatUp", "at", "soften")
 VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? ([\w/]+)$")
 ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+EST001 = re.compile(r"^warning EST001 unevenAddition \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 
 CUTS = [
     ("", None),
@@ -117,25 +118,33 @@ def whole(lo, hi):
     return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
 
 
+def modeled(fields, thick):
+    up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
+    return up[0] * (thick[0] / at) ** 2 + soften[0], up[1] * (thick[1] / at) ** 2 + soften[1]
+
+
+def leaf_times(fields, thickness):
+    times = []
+    for stage, (lo, hi) in fields.items():
+        if stage in MODEL:
+            continue
+        times.append(("", stage, lo, hi))
+        times.append((STAGE_CUT, stage, lo, hi))
+    if all(k in fields for k in MODEL):
+        at = fields["at"][0]
+        for text, size in CUTS:
+            if size is None:
+                thick = thickness or (at, at)
+            else:
+                thick = (amount(DEFAULT_CUT if size == "default" else size)[0],) * 2
+            times.append((text, "done", *modeled(fields, thick)))
+    return times
+
+
 def cases(sections, rates=None, heated=()):
     out = []
     for name, action, fields, thickness in sections:
-        times = []
-        for stage, (lo, hi) in fields.items():
-            if stage in MODEL:
-                continue
-            times.append(("", stage, lo, hi))
-            times.append((STAGE_CUT, stage, lo, hi))
-        if all(k in fields for k in MODEL):
-            up, at, soften = fields["heatUp"], fields["at"][0], fields["soften"]
-            for text, size in CUTS:
-                if size is None:
-                    thick = thickness or (at, at)
-                else:
-                    thick = (amount(DEFAULT_CUT if size == "default" else size)[0],) * 2
-                lo, hi = (thick[0] / at) ** 2, (thick[1] / at) ** 2
-                times.append((text, "done", up[0] * lo + soften[0], up[1] * hi + soften[1]))
-        for cut, stage, lo, hi in times:
+        for cut, stage, lo, hi in leaf_times(fields, thickness):
             out.append((name, action, cut, stage, whole(lo, hi), None))
             for heat, (rlo, rhi) in sorted((rates or {}).items()) if action in heated and not cut else ():
                 out.append((name, action, cut, stage, whole(lo + WATER * rlo, hi + WATER * rhi), heat))
@@ -154,14 +163,50 @@ def written(found):
     return out
 
 
+def orders(sections):
+    leaves = {}
+    for name, action, fields, thickness in sections:
+        for cut, stage, lo, hi in leaf_times(fields, thickness):
+            if stage == "done" and all((n, a, b) != (name, lo, hi) for n, _, a, b in leaves.get(action, [])):
+                leaves.setdefault(action, []).append((name, cut, lo, hi))
+    out = []
+    for action, found in leaves.items():
+        for i, (hname, hcut, _, hhi) in enumerate(found):
+            for j, (rname, rcut, rlo, _) in enumerate(found):
+                if i != j:
+                    out.append((action, hname, hcut, rname, rcut, hhi < rlo))
+            for rname, raction, fields, thickness in sections:
+                if raction != action or not all(k in fields for k in MODEL) or hhi <= fields["soften"][0]:
+                    continue
+                size = fields["at"][0] * math.sqrt((hhi - fields["soften"][0]) / fields["heatUp"][0])
+                if thickness and size >= thickness[0]:
+                    continue
+                for tenth in (math.floor(size * 10), math.floor(size * 10) + 1):
+                    cut = Fraction(tenth, 10)
+                    rlo = modeled(fields, (cut, cut))[0]
+                    out.append((action, hname, hcut, rname, f"cut(dice, {float(cut):g} mm)", hhi < rlo))
+    return out
+
+
 def prep(name, action):
     if name == "Egg":
         return [] if action == "boil" else ["crack"]
     return ["peel"]
 
 
-def program(found, timed=()):
-    lines, at, wat = [], {}, {}
+def food_of(var, name, action, cut):
+    return " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
+
+
+def program(found, timed=(), pairs=()):
+    lines, at, wat, oat = [], {}, {}, {}
+    for k, (action, hname, hcut, rname, rcut, _) in enumerate(pairs):
+        hvar = hname[0].lower() + hname[1:]
+        rvar = rname[0].lower() + rname[1:] + "2"
+        lines += [f"recipe order{k} {{", f"  ingredients {{ {hvar}: {hname} 1 pcs, {rvar}: {rname} 1 pcs }}",
+                  f"  let first = {food_of(hvar, hname, action, hcut)} |> {action}(time: 1 s)",
+                  f"  let out = [first, {food_of(rvar, rname, action, rcut)}] |> {action}(time: 1 s)", "}"]
+        oat[len(lines) - 1] = k
     for k, (name, action, cut, stage, time, _) in enumerate(timed):
         var = name[0].lower() + name[1:]
         food = " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
@@ -180,7 +225,7 @@ def program(found, timed=()):
             have = f"{var}: 1 pcs"
         lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
-    return "\n".join(lines) + "\n", at, wat
+    return "\n".join(lines) + "\n", at, wat, oat
 
 
 def main():
@@ -189,15 +234,17 @@ def main():
     ap.add_argument("--std", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "stdlib"))
     ap.add_argument("package")
     a = ap.parse_args()
-    found = cases(package(a.package), rise_times(a.package), heated_actions(a.std))
+    sections = package(a.package)
+    found = cases(sections, rise_times(a.package), heated_actions(a.std))
     timed = written(found)
-    text, at, wat = program(found, timed)
+    pairs = orders(sections)
+    text, at, wat, oat = program(found, timed, pairs)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
             f.write(text)
         out = subprocess.run([os.path.abspath(a.ozen), "check", "oracle.ozen"], cwd=tmp, capture_output=True,
                              text=True).stdout
-    got, short = {}, {}
+    got, short, uneven = {}, {}, {}
     for line in out.splitlines():
         m = ASM010.match(line)
         if m and int(m.group(1)) in at:
@@ -205,6 +252,9 @@ def main():
         m = EST013.match(line)
         if m and int(m.group(1)) in wat:
             short.setdefault(wat[int(m.group(1))], []).append(json.loads(m.group(2)))
+        m = EST001.match(line)
+        if m and int(m.group(1)) in oat:
+            uneven.setdefault(oat[int(m.group(1))], []).append(json.loads(m.group(2)))
     differ = 0
     for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
@@ -218,7 +268,14 @@ def main():
             differ += 1
             label = f"{name} {action} {cut or 'uncut'} to {stage} for {time}"
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
-    print(f"oracle: {len(found) + len(timed)} cases, {differ} differ")
+    for k, (action, hname, hcut, rname, rcut, want) in enumerate(pairs):
+        args = uneven.get(k, [])
+        if args != ([[hname, rname]] if want else []):
+            differ += 1
+            label = f"{hname} {hcut or 'uncut'} heated, {rname} {rcut or 'uncut'} raw, by {action}"
+            print(f"{label}: want {json.dumps([[hname, rname]] if want else [])}, got {json.dumps(args)}",
+                  file=sys.stderr)
+    print(f"oracle: {len(found) + len(timed) + len(pairs)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
 

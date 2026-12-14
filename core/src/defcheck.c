@@ -877,7 +877,7 @@ static void quantity(checker *k, const char *type, ozni_index value, bool comput
   ozni_buf_discard(&b);
 }
 
-ozni_value_fault ozni_defcheck_one_of(checker *k, const char *type, ozni_index value, ozni_str *got) {
+static ozni_value_fault one_of_fault(checker *k, const char *type, ozni_index value, ozni_str *got) {
   const ozni_node *v = own(k, value);
   decl_ref set;
   if (v->kind != OZNI_N_Name) {
@@ -896,7 +896,7 @@ ozni_value_fault ozni_defcheck_one_of(checker *k, const char *type, ozni_index v
 
 static void one_of(checker *k, const char *type, ozni_index value) {
   ozni_str got;
-  ozni_value_fault fault = ozni_defcheck_one_of(k, type, value, &got);
+  ozni_value_fault fault = one_of_fault(k, type, value, &got);
   if (fault == OZNI_FAULT_SORT) {
     mistyped(k, type, own(k, value));
   } else if (fault == OZNI_FAULT_VALUE) {

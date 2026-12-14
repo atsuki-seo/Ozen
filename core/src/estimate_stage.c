@@ -66,12 +66,14 @@ static void estimate_until(sema *s, ozni_est_request *r) {
 
 static void estimate_order(sema *s, ozni_est_request *r) {
   ozni_est_order order;
-  ozni_estimate_order(s, s->c, s->pr, r->leaves, r->n, &order);
+  ozni_estimate_order(s, s->c, s->pr, r->action, r->stage, r->parts, r->n, &order);
   r->found = order.found;
-  if (order.found) {
+  if (!order.found) {
+    return;
+  }
+  ozni_str args[2] = {S(s, r->types[order.heated]), S(s, r->types[order.raw])};
+  if (emit(s, r, OZNI_D_EST_unevenAddition, args, 2)) {
     ozni_estimates_note(s->c, &order.used);
-    ozni_str args[2] = {S(s, r->types[order.heated]), S(s, r->types[order.raw])};
-    emit(s, r, OZNI_D_EST_unevenAddition, args, 2);
   }
 }
 

@@ -615,6 +615,7 @@ void ozni_sema_put_json_rat(ozni_buf *b, ozni_rat r);
 void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n);
 void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
+ozni_est_part ozni_sema_est_part(sema *s, const food *c);
 food *ozni_sema_food_copy(sema *s, const food *src);
 void ozni_sema_put_value(sema *s, ozni_buf *b, const value *v);
 bool ozni_sema_part_is(sema *s, ozni_index ofile, ozni_index odecl, ozni_index pfile, ozni_index pnode, ozni_index name,

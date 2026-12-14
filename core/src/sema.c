@@ -3908,37 +3908,30 @@ static void uneven_addition(sema *s, const value *items, uint32_t n, ozni_index 
   if (!s->c->est.on || ozni_sema_ordered_output_arg(s, afile, anode, named(s, LANG(doneness))) == nullptr) {
     return;
   }
-  ozni_est_leaf parts[64];
-  const food *of[64];
   uint32_t m = 0;
   for (uint32_t i = 0; i < n; i++) {
-    for (uint32_t k = 0; items[i].kind == V_FOOD && k < leaves(items[i].f) && m < 64; k++) {
-      const food *l = leaf(items[i].f, k);
-      ozni_est_leaf p = {.file = l->file, .node = l->node};
-      for (uint32_t x = 0; x < l->naxes; x++) {
-        if (str_is(S(s, l->axes[x].axis), LANG(doneness))) {
-          p.doneness = true;
-          p.heated = ozni_sema_axis_value_index(s, &l->axes[x], l->axes[x].value) > 0;
-        }
-      }
-      of[m] = l;
-      parts[m++] = p;
-    }
+    m += items[i].kind == V_FOOD ? leaves(items[i].f) : 0;
   }
-  ozni_est_leaf *kept = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *kept);
+  ozni_est_part *parts = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *parts);
   ozni_index *types = ozni_arena_alloc(s->c->arena, (m + 1) * sizeof *types);
-  ozni_est_request *r = kept != nullptr && types != nullptr ? ozni_sema_est_request(s, OZNI_EST_ORDER) : nullptr;
+  ozni_est_request *r = parts != nullptr && types != nullptr ? ozni_sema_est_request(s, OZNI_EST_ORDER) : nullptr;
   if (r == nullptr) {
     s->c->oom = true;
     return;
   }
-  for (uint32_t i = 0; i < m; i++) {
-    kept[i] = parts[i];
-    types[i] = of[i]->type;
+  uint32_t j = 0;
+  for (uint32_t i = 0; i < n; i++) {
+    for (uint32_t k = 0; items[i].kind == V_FOOD && k < leaves(items[i].f); k++) {
+      const food *l = leaf(items[i].f, k);
+      parts[j] = ozni_sema_est_part(s, l);
+      types[j++] = l->type;
+    }
   }
   r->file = file;
   r->at = call;
-  r->leaves = kept;
+  r->action = nd(s, afile, anode)->text;
+  r->stage = named(s, LANG_OF(doneness, done));
+  r->parts = parts;
   r->types = types;
   r->n = m;
 }

@@ -1506,7 +1506,7 @@ ingredient Taro : Vegetable, Peelable {
     unitWeight: 40..60 g/pcs
   }
   estimates {
-    hardness: hard
+    thickness: 30..50 mm
   }
   parts {
     flesh {
@@ -1922,7 +1922,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `steps { ... }` inside a `variant` | `steps in variant` | `takes` | the duration of the variant with `takes` |
 | a `kitchen` declared with the type `Options` or a type that extends it | `kitchen : Options` | `options` | `options NAME { ... }`, or `options NAME : TYPE { ... }` for a type of one's own |
 | `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
-| `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
+| `hardness: soft` inside `props` | `props.hardness` | `estimates` | the heating times in `estimates { heating { ... } }`, by which the estimates compare the order of adding |
 | `takes heating(x, simmer, 2)` | `heating()` | `until:` | `until:` on the heating step, whose time the estimates give |
 | `shape: whole` in a type, `axes: shape` | `shape` | `form, skin, shell` | the new axes: `form: whole`, `skin: removed`, `shell: intact`, `form: pieces(dice)`; a program's own `axis shape` stays its axis |
 | `prep has washed` in a type, `axes: prep` | `prep` | `surface, hydration` | `surface has wet`, `hydration: soaked(30 min)`, `surface has coated(Salt)`; a program's own `axis prep` stays its axis |

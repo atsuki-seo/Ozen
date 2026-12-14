@@ -4,12 +4,13 @@
 [`std`](../stdlib/README.md). It holds the data of the approximate models that estimate what a
 recipe does not write:
 
-- [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, and
-  `property nominalCutSize`, sizes of cut styles. No estimate reads it: a cut written without
-  a size is estimated at the default size of `cut`. It stays because its name is visible to
-  the language; and `property riseTime`, the time to bring a liquid to the boil at each heat.
+- [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, which no estimate
+  reads since the order of adding compares heating times; `property nominalCutSize`, sizes of
+  cut styles, which no estimate reads either: a cut written without a size is estimated at the
+  default size of `cut`. Both stay because their names are visible to the language. And
+  `property riseTime`, the time to bring a liquid to the boil at each heat.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
-  given with `extend ingredient`: the `hardness` of an ingredient and its `heating` times for
+  given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
   each action.
 
 What the estimates do with this data, and their diagnostics, are described in

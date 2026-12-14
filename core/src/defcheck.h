@@ -31,6 +31,5 @@ bool ozni_defcheck_axis_has(const checker *k, decl_ref axis, ozni_index value);
 const char *ozni_defcheck_sort_word(ozni_node_kind kind);
 ozni_value_fault ozni_defcheck_quantity(checker *k, const char *type, ozni_index value, bool computed, ozni_buf *b,
                                         ozni_str *got);
-ozni_value_fault ozni_defcheck_one_of(checker *k, const char *type, ozni_index value, ozni_str *got);
 
 #endif

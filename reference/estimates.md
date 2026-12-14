@@ -13,7 +13,7 @@ reports.
 | Code | Name | Level | Reported when |
 | --- | --- | --- | --- |
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
-| `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient that is harder than one already heated |
+| `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient whose estimated time starts after that of one already heated ends |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
 | `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` a key that is no value of `Heat` or is written twice |
 | `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime`, has a value of the wrong kind, dimension or value |
@@ -78,7 +78,7 @@ the same rule when the volumes only overlap (below).
 
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
 which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
-`estimates` is reserved for it. Its other names, such as `Hardness`, are not reserved: a
+`estimates` is reserved for it. Its other names, such as `riseTime`, are not reserved: a
 definition of the project with the same name replaces the package's, as for any package. An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
@@ -90,7 +90,6 @@ ingredient Taro : Vegetable, Peelable {
     unitWeight: 40..60 g/pcs
   }
   estimates {
-    hardness: hard
     heating {
       simmer {
         heatUp: 3..5 min
@@ -107,7 +106,6 @@ ingredient Taro : Vegetable, Peelable {
 result ok errors=0 warnings=0 infos=0
 ```
 
-- `hardness`: a value of `enum Hardness { soft, medium, hard }`, read in that order.
 - `thickness`: the thickness of the whole ingredient (its smallest dimension), a length, such
   as `thickness: 30..40 mm`.
 - `heating`: a section for each action. `heatUp` is the time to heat through at the thickness
@@ -120,11 +118,13 @@ result ok errors=0 warnings=0 infos=0
 - `property nominalCutSize` of the package lists a size for some cut styles, such as
   `roughChop: 30 mm`. No estimate reads it, the package's or a project's (`EST007`, an info):
   it stays in the package, with its checks, because its name is visible to the language.
+- `enum Hardness` of the package stays for the same reason, and no estimate reads it; a field
+  `hardness` is not one of the fields above.
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
-`EST003 unknownEstimatesField`, a value of the wrong kind (a time where a time is wanted, a
-value of `Hardness`) is `EST004 estimatesFieldType`, and a section of `heating` whose name is
+`EST003 unknownEstimatesField`, a value of the wrong kind (a length where a time is wanted) is
+`EST004 estimatesFieldType`, and a section of `heating` whose name is
 no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose lower end is not above 0 is
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
 `soften` is `EST009 incompleteModel`, which names the first missing. An ingredient whose section
@@ -221,11 +221,16 @@ is `EST013` with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 m
 ### The order of adding (`EST001`)
 
 A step that sets `doneness` on its output and combines values compares the ingredients it
-combines, those inside the mixtures it is given included. If an ingredient that is already
-heated (its `doneness` is above `raw`) has a lower `hardness` than one that is still `raw`, the
-step is `EST001`, with the heated ingredient and the raw one: the softer one will be overcooked
-before the harder one is done. A step gets at most one, for the first such pair. Ingredients of
-equal hardness, and an ingredient without `hardness` or without `doneness`, are not compared.
+combines, all of those inside the mixtures it is given included. Each one's time is its time to
+`done` by the step's action, read from the same data as the time of `until:`, without the rise
+of a liquid. If an ingredient that is already heated (its `doneness` is above `raw`) has a time
+whose upper end is below the lower end of the time of one that is still `raw`, the step is
+`EST001`, with the heated ingredient and the raw one: the heated one will be overcooked before
+the raw one is done. A step gets at most one, for the first such pair. Times that overlap, or
+whose ends are equal, give nothing, and an ingredient without data for the action or without
+`doneness` is not compared. A heated onion cut `cut(slice, 3 mm)` (`316..627 s` by `simmer`)
+simmered with a raw carrot cut `cut(roughChop, 20 mm)` (`720..1080 s`) is `EST001` with `Onion`
+and `Carrot`; with a raw carrot cut `cut(roughChop, 10 mm)` (`540..810 s`), it gives nothing.
 
 ### Liquid mixtures (`EST002`)
 
