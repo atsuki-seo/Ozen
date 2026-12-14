@@ -124,25 +124,20 @@ static void take_global(bundler *b) {
   }
 }
 
-static const struct {
-  const char *name, *kind;
-} estimates_items[] = {
-#define OZNI_LANG(name, kind, owner, use) {#name, #kind},
+#define OZNI_LANG(name, kind, owner, use) static const char *const ITEM_##name = #name;
 #include "estimate_items.def"
 #undef OZNI_LANG
-};
 
 /* The estimates read their properties by name from the module of each step, so no name in a recipe
-   leads to a module's own property; a bundle keeps the one each kept module would read. */
+   leads to a module's own property; a bundle keeps the ones each kept module would read. */
 static void take_estimates(bundler *b) {
+  const char *const read[] = {ITEM_riseTime, ITEM_waitLimit};
   for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {
     if (!user_module(b, mi) || !module_used(b, mi)) {
       continue;
     }
-    for (size_t k = 0; k < sizeof estimates_items / sizeof estimates_items[0]; k++) {
-      if (ozni_strcmp(estimates_items[k].kind, "property") == 0) {
-        take_name(b, mi, intern(b->c, estimates_items[k].name, strlen(estimates_items[k].name)));
-      }
+    for (size_t k = 0; k < sizeof read / sizeof read[0]; k++) {
+      take_name(b, mi, intern(b->c, read[k], strlen(read[k])));
     }
   }
   while (b->nwork > 0) {
