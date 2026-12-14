@@ -1,7 +1,7 @@
 # OWNER<TAB>NAME<TAB>WHY: a field of core/src/fields.def or estimate_fields.def that no code of the core reads,
 # with the plan that will read it or the reason it is kept (G-CORE-UNREAD-FIELDS).
-ingredient.props	refuse	plan 4 (the dish: the amounts that are eaten) reads the refuse of an ingredient
-part.props	refuse	plan 4 (the dish: the amounts that are eaten) reads the refuse of a part
+ingredient.props	refuse	kept for the food composition table: the std writes it as `fct(…)`, a reference to data the core does not hold; the amounts the language compares are the amounts bought
+part.props	refuse	kept for the food composition table: the std writes it as `fct(…)`, a reference to data the core does not hold; the amounts the language compares are the amounts bought
 source	title	kept for people: part of the record of a source
 source	publisher	kept for people: part of the record of a source
 source	url	kept for people: part of the record of a source
