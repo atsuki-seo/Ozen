@@ -5,7 +5,6 @@ import argparse
 import concurrent.futures
 import importlib.util
 import json
-import math
 import os
 import re
 import shutil
@@ -31,9 +30,7 @@ SPAN = re.compile(r"^(.*):(\d+):(\d+)-\d+:\d+$")
 AT_FIELD = re.compile(r"\bat:\s*[0-9.]+(?:\.\.[0-9.]+)?\s*(?:mm|cm)\b")
 TIME_VALUE = re.compile(r"(?<![\w.])([0-9]+(?:\.[0-9]+)?)(?:\.\.([0-9]+(?:\.[0-9]+)?))?(\s*)(min|s|h)\b")
 TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
-CUT = re.compile(r" op cut %\d+ style=(\w+) size=([0-9./]+) (mm|cm) ")
 NOMINAL = re.compile(r"property nominalCutSize = \{([^}]*)\}")
-SIZE = re.compile(r"(\w+): *([0-9.]+) *(mm|cm)")
 
 
 LAYERS = {}
@@ -164,10 +161,6 @@ def unknown_time(line):
     return "?" in time_parts(line)[1]
 
 
-def until_without_time(line):
-    return " op " in line and " until=" in line and " time=" not in line
-
-
 def time_losses(label, ozen, rundir, base, timeout):
     _, ir_on = run(ozen, rundir, ["debug", "ir", *base[1:], "--estimates", "on"], timeout)
     _, ir_off = run(ozen, rundir, ["debug", "ir", *base[1:], "--estimates", "off"], timeout)
@@ -253,118 +246,6 @@ def schedule_differs(label, ozen, rundir, base, timeout):
     if not denied and on_status != off_status:
         return f"{label}: debug schedule exits {on_status} with the estimates on and {off_status} off"
     return None
-
-
-def changed_paths(since):
-    try:
-        root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True,
-                              text=True, check=True).stdout.strip()
-        names = subprocess.run(["git", "diff", "--name-only", since, "--", "."], cwd=root, capture_output=True,
-                               text=True, check=True).stdout.split()
-        added = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=root,
-                               capture_output=True, text=True, check=True).stdout.split()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print(f"estimates-layer: git diff --name-only {since} failed")
-        sys.exit(2)
-    return {os.path.join(root, n) for n in names + added}
-
-
-def job_paths(job):
-    label, rundir, argv = job
-    if label.startswith("samples/") or os.path.isdir(label.split(" ")[0]):
-        return os.path.abspath(rundir), True
-    return os.path.abspath(label), False
-
-
-def compare_base(job, ozen, timeout, base_dir, changed):
-    label, rundir, argv = job
-    key = label.replace("/", "%").replace(" ", "@") + ".ir"
-    path, folder = job_paths(job)
-    touched = any(p == path or (folder and p.startswith(path + os.sep)) for p in changed)
-    record = os.path.join(base_dir, key)
-    if touched or not os.path.isfile(record):
-        return "changed", None
-    _, now = run(ozen, rundir, ["debug", "ir", *without_estimates(argv[1:]), "--estimates", "on"], timeout)
-    if now is None:
-        return "differ", f"{label}: timed out"
-    with open(record, encoding="utf-8") as f:
-        text = f.read()
-    then, now = ir_lines(text), ir_lines(now)
-    untimed = sum(1 for m in map(DIAG.match, text.splitlines()) if m and m.group(2) == "TYP022")
-    if len(then) != len(now):
-        return "differ", f"{label}: {len(now)} IR lines, {len(then)} in the record"
-    for x, y in zip(then, now):
-        if x == y or (until_without_time(x) and masked(x) == masked(y)):
-            continue
-        if untimed and masked(x) == masked(y) and "0 s" in time_parts(x)[1] and unknown_time(y):
-            untimed -= 1
-            continue
-        return "differ", f"{label}: {y}"
-    return "same", None
-
-
-def input_touched(job, changed):
-    path, folder = job_paths(job)
-    return any(p == path or (folder and p.startswith(path + os.sep)
-                             and (p.endswith(".ozen") or os.path.basename(p) == "args")) for p in changed)
-
-
-def millimetres(value, unit):
-    return Fraction(value) * (10 if unit == "cm" else 1)
-
-
-def nominal_sizes(package):
-    sizes = {}
-    for name in sorted(os.listdir(package)):
-        if not name.endswith(".ozen"):
-            continue
-        with open(os.path.join(package, name), encoding="utf-8") as f:
-            for m in NOMINAL.finditer(f.read()):
-                sizes.update({k: millimetres(v, u) for k, v, u in SIZE.findall(m.group(1))})
-    return sizes
-
-
-def whole_seconds(text):
-    lo, _, hi = text.removesuffix(" s").partition("..")
-    lo, hi = math.floor(Fraction(lo)), math.ceil(Fraction(hi or lo))
-    return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
-
-
-def until_rows(path):
-    rows = []
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            if line.strip() and not line.startswith("#"):
-                rows.append(tuple(line.rstrip("\n").split("\t")))
-    return rows
-
-
-def compare_until(row, job, ozen, timeout, changed, nominal):
-    label, span, then, mode = row
-    if job is None:
-        return "differ", f"{label}: no such input"
-    if input_touched(job, changed):
-        return "changed", None
-    _, rundir, argv = job
-    _, out = run(ozen, rundir, [*without_estimates(argv), "--estimates", "on"], timeout)
-    if out is None:
-        return "differ", f"{label}: timed out"
-    here = [m for m in map(DIAG.match, out.splitlines()) if m and m.group(4) == span]
-    estimated = [m for m in here if m.group(2) == "ASM010"]
-    if mode == "record":
-        if estimated or not any(m.group(2) == "SCH012" for m in here):
-            return "differ", f"{label}: {span}: no SCH012, or an ASM010, with the record checks"
-        return "record", None
-    if len(estimated) != 1:
-        return "differ", f"{label}: {span}: {len(estimated)} ASM010"
-    got, want = json.loads(estimated[0].group(5))[1], whole_seconds(then)
-    if got == want:
-        return "same", None
-    _, ir = run(ozen, rundir, ["debug", "ir", *without_estimates(argv[1:]), "--estimates", "on"], timeout)
-    for m in (CUT.search(l) for l in ir_lines(ir or "")):
-        if m and m.group(1) in nominal and nominal[m.group(1)] != millimetres(m.group(2), m.group(3)):
-            return "written", None
-    return "differ", f"{label}: {span}: {got}, {want} in the record"
 
 
 def skip_quoted(text, i):
@@ -707,10 +588,7 @@ def main():
     ap.add_argument("--ozen")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=30)
-    ap.add_argument("--ir-base")
-    ap.add_argument("--until-base")
     ap.add_argument("--package", default=os.path.join(HERE, "..", "estimates"))
-    ap.add_argument("--since")
     ap.add_argument("--layers", default=os.path.join(HERE, "..", "core", "src", "diag_layers.def"))
     ap.add_argument("--time-codes", default=os.path.join(HERE, "..", "core", "src", "diag_times.def"))
     ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
@@ -724,8 +602,6 @@ def main():
         ap.error("--ozen and at least one folder are wanted")
     read_layers(a.layers)
     TIME_CODES.update(re.findall(r"\b[A-Z]{3}[0-9]{3}\b", read_text(a.time_codes)))
-    if (a.ir_base or a.until_base) and not a.since:
-        ap.error("--ir-base and --until-base want --since")
     ozen = os.path.abspath(a.ozen)
     other = None
     if a.variant:
@@ -736,30 +612,6 @@ def main():
             return 2
     jobs = jobs_of(a.dirs)
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        if a.until_base:
-            changed = changed_paths(a.since)
-            nominal = nominal_sizes(a.package)
-            by_label = {j[0]: j for j in jobs}
-            counts = {"same": 0, "differ": 0, "written": 0, "changed": 0, "record": 0}
-            rows = until_rows(a.until_base)
-            for kind, problem in pool.map(
-                    lambda r: compare_until(r, by_label.get(r[0]), ozen, a.timeout, changed, nominal), rows):
-                counts[kind] += 1
-                if problem:
-                    print(problem, file=sys.stderr)
-            print(f"until-same: {counts['same']} same, {counts['differ']} differ, {counts['written']} written-size, "
-                  f"{counts['changed']} changed inputs, {counts['record']} record checks")
-            return 0 if counts["differ"] == 0 and rows else 1
-        if a.ir_base:
-            changed = changed_paths(a.since)
-            base_dir = os.path.abspath(a.ir_base)
-            counts = {"same": 0, "differ": 0, "changed": 0}
-            for kind, problem in pool.map(lambda j: compare_base(j, ozen, a.timeout, base_dir, changed), jobs):
-                counts[kind] += 1
-                if problem:
-                    print(problem, file=sys.stderr)
-            print(f"ir-base: {counts['same']} same, {counts['differ']} differ, {counts['changed']} changed inputs")
-            return 0 if counts["differ"] == 0 and counts["same"] > 0 else 1
         if a.blank_input:
             counts = {"same": 0, "differ": 0, "skipped": 0}
             for kind, problem in pool.map(lambda j: compare_blank(j, ozen, a.timeout), jobs):
