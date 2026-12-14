@@ -604,12 +604,21 @@ static void know_fields(checker *k, decl_ref type, uint32_t depth) {
   }
 }
 
+static bool descends(const checker *k, decl_ref type, const char *root, ozni_node_kind via, uint32_t depth);
+
 static void checks(checker *k, ozni_index decl) {
   defaults(k, decl);
   know_fields(k, (decl_ref){k->mod, k->file, decl}, 0);
+  ozni_str name = text(k, own(k, decl)->text);
+  bool runs = is(name, LANG(Options)) || descends(k, (decl_ref){k->mod, k->file, decl}, LANG(Options), OZNI_N_Type, 0);
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
-    if (own(k, c)->kind == OZNI_N_Check) {
-      each_expr(k, c);
+    if (own(k, c)->kind != OZNI_N_Check) {
+      continue;
+    }
+    each_expr(k, c);
+    if (!runs && own(k, c)->text2 != 0) {
+      ozni_str args[2] = {text(k, own(k, c)->text), name};
+      report(k, OZNI_D_TYP_checkForm, own(k, c), args, 2);
     }
   }
 }

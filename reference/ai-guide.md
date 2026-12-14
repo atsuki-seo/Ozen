@@ -265,7 +265,7 @@ recipe salad(servings: 2) {
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
 | EST012 | `cutSizeKey` | The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2> |
-| TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE) |
+| TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options |
 | TYP038 | `effectMissing` | <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true |
 | TYP039 | `duplicateAction` | <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter |
 | SAF006 | `lightlyCooked` | The <arg1> is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to |

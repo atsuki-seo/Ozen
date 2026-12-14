@@ -366,7 +366,7 @@ diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a chec
 diag-internal-limit = This input reaches the limit { $arg1 } of { $arg2 } inside the checker, so the result is not complete
 diag-reversed-data = The range { $arg2 } of { $arg1 } in the estimates runs from high to low, so the estimates do not use it
 diag-cut-size-key = The key { $arg1 } of nominalCutSize is not a cut style written once; the estimates use { $arg2 }
-diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE)
+diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 diag-effect-missing = { $arg1 } declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same parameters, output, uses, leaves, marks and variants; call { $arg2 }, or take the time as a parameter
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)

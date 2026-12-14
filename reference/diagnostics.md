@@ -867,7 +867,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: TYP
 - Severity: error
-- Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE)
+- Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, a check of a dish reads only numbers, servings, mass, volume and mass(TYPE), and a check runs only in a dish or in a type that extends Options
 
 ## TYP038 `effectMissing`
 

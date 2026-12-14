@@ -647,6 +647,11 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   (`report_check`, factored out of `run_checks`), at the recipe's `-> NAME`, once per position and check name. The
   levels collect the checks of dishes beside those of types (`core/src/levels.c`), so `--allow NAME` and `@allow(NAME)`
   select them.
+- P2-10 (found): the checker of definitions (`checks` of `core/src/defcheck.c`) gives `TYP037` with the check's name
+  and the type's at each check with a code of a type that is not `Options` and does not extend it (`descends`, the
+  test of `kitchen NAME : TYPE`); a reserved type is not judged by that checker at all, so a user's `type Options` or
+  `type Kitchen` gives its `NAM024` alone (`defs/check-reserved-type`, green when added). No other golden, sample or
+  example writes a coded check in such a type. The phrase of `TYP037` says where a check runs.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 

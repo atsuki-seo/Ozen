@@ -123,13 +123,17 @@ static const char expected[] =
     "error TYP015 type std/prelude.ozen:66:66-66:71 args=[\"Heat\", \"Quantity\"]: type\n"
     "error TYP036 checkCode std/prelude.ozen:71:3-71:39 args=[\"Tray\", \"none\"]: check code\n"
     "error TYP036 checkCode std/prelude.ozen:72:3-72:46 args=[\"Tray\", \"ZZZ123\"]: check code\n"
+    "error TYP037 checkForm std/prelude.ozen:72:3-72:46 args=[\"light\", \"Tray\"]: check form\n"
+    "error TYP037 checkForm std/prelude.ozen:73:3-73:48 args=[\"inRange\", \"Tray\"]: check form\n"
     "error TYP037 checkForm std/prelude.ozen:74:3-74:46 args=[\"exact\", \"==\"]: check form\n"
+    "error TYP037 checkForm std/prelude.ozen:74:3-74:46 args=[\"exact\", \"Tray\"]: check form\n"
+    "error TYP037 checkForm std/prelude.ozen:75:3-75:47 args=[\"typo\", \"Tray\"]: check form\n"
     "error TYP037 checkForm std/prelude.ozen:75:3-75:47 args=[\"typo\", \"nosuch\"]: check form\n"
     "error TYP038 effectMissing std/prelude.ozen:77:8-77:12 args=[\"idle\"]: effect missing\n"
     "error TYP039 duplicateAction std/prelude.ozen:80:8-80:13 args=[\"poach\", \"simmer\"] via "
     "std/prelude.ozen:11:8-11:14: duplicate action\n"
     "estimates version= sources=\n"
-    "result error errors=24 warnings=3 infos=0\n";
+    "result error errors=28 warnings=3 infos=0\n";
 
 // A linker takes an embedded table out of the static library only to resolve a name that is still missing, so
 // defining the names of both tables here makes the core read this std and no estimates package.
