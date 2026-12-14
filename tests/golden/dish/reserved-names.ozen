@@ -1,0 +1,4 @@
+// args: check
+type Pick {}
+enum ServeTemp { hot }
+trait Seasoning {}

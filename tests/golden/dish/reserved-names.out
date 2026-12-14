@@ -1,0 +1,5 @@
+error NAM024 reservedName reserved-names.ozen:2:1-2:13 args=["Pick"]: reserved name
+error NAM024 reservedName reserved-names.ozen:3:1-3:23 args=["ServeTemp"]: reserved name
+error NAM024 reservedName reserved-names.ozen:4:1-4:19 args=["Seasoning"]: reserved name
+result error errors=3 warnings=0 infos=0
+exit 1
