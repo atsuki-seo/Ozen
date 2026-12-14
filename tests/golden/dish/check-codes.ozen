@@ -1,0 +1,23 @@
+// args: check
+type MyOptions : Options {
+  check OZN902 crew: cooks >= 1 else warn
+}
+dish CabbageSoup {
+  check portion: mass <= 400 g else warn
+  check OZN899 low: mass >= 1 g else warn
+  check OZN901 first: mass >= 1 g else warn
+  check OZN901 again: mass >= 1 g else warn
+  check OZN902 shared: mass >= 1 g else warn
+  check TYP001 registry: mass >= 1 g else warn
+  check OZN903 exact: mass == 350 g else warn
+  check OZN904 level: mass >= 1 g else nosuch
+}
+recipe soup(servings: 2) -> CabbageSoup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(style: slice)
+  let simmered = simmer([leaves, water, salt], 10 min)
+}

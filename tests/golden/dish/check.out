@@ -1,0 +1,4 @@
+info SCH009 criticalPath check.ozen:7:8-7:12 args=["960 s"]: critical path
+warning OZN902 hearty check.ozen:7:29-7:40: hearty
+result ok errors=0 warnings=1 infos=1
+exit 0

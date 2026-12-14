@@ -1,0 +1,32 @@
+// args: check
+dish CabbageSoup {
+  check OZN901 portion: mass <= 400 g else warn
+  check OZN902 filling: mass >= 300 g else warn
+  check OZN903 salted: mass(Salt) <= 2 g else warn
+  check OZN904 seasoned: mass(Seasoning) >= 1 g else warn
+  check OZN905 forMany: servings >= 3 else info
+  check OZN906 crew: cooks <= 2
+  check OZN907 floor: kitchen.floor.capacity >= 1
+  check OZN908 nosuch: mass(Nosuch) <= 1 g
+  check OZN909 bowl: mass(SoupBowl) <= 1 g
+}
+dish Broth {
+  check OZN910 cup: volume <= 250 ml else warn
+  check OZN911 sip: volume >= 150 ml else warn
+}
+recipe soup(servings: 2) -> CabbageSoup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(style: slice)
+  let simmered = simmer([leaves, water, salt], 10 min)
+}
+recipe broth(servings: 2) -> Broth {
+  ingredients {
+    water: 400 ml
+    dashi: 20 ml
+  }
+  let mixed = combine([water, dashi])
+}

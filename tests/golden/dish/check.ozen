@@ -1,0 +1,15 @@
+// args: check
+dish CabbageSoup {
+  food: Mixture<contains Cabbage<doneness: done>>
+  check OZN901 portion: mass <= 400 g else warn
+  check OZN902 hearty: mass >= 380 g else warn
+}
+recipe soup(servings: 2) -> CabbageSoup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(style: slice)
+  let simmered = simmer([leaves, water, salt], 10 min)
+}

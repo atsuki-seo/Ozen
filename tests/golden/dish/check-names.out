@@ -1,0 +1,9 @@
+error TYP037 checkForm check-names.ozen:8:3-8:32 args=["crew", "cooks"]: check form
+error TYP037 checkForm check-names.ozen:9:3-9:50 args=["floor", "kitchen.floor.capacity"]: check form
+error NAM001 undefined check-names.ozen:10:29-10:35 args=["Nosuch"]: undefined
+error TYP029 declarationKind check-names.ozen:11:27-11:35 args=["SoupBowl", "ingredient, alias, trait", "vessel"]: declaration kind
+info SCH009 criticalPath check-names.ozen:17:8-17:12 args=["960 s"]: critical path
+info OZN905 forMany check-names.ozen:17:29-17:40: for many
+info SCH009 criticalPath check-names.ozen:26:8-26:13 args=["0 s"]: critical path
+result error errors=4 warnings=0 infos=3
+exit 1

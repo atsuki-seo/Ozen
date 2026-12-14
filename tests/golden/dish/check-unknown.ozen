@@ -1,0 +1,27 @@
+// args: check
+dish Soup {
+  check OZN901 tiny: volume <= 1 ml else warn
+  check OZN902 light: mass <= 1 g else warn
+  check OZN903 forMany: servings >= 3 else warn
+}
+recipe cabbageSoup(servings: 2) -> Soup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+  }
+  let leaves = cabbage |> wash |> cut(style: slice)
+  let simmered = simmer([leaves, water], 10 min)
+}
+recipe misoSoup(servings: 2) -> Soup {
+  ingredients {
+    miso: 20 ml
+    water: 400 ml
+  }
+  let mixed = combine([water, miso])
+}
+recipe broth -> Soup {
+  ingredients {
+    water: 400 ml
+  }
+  let mixed = combine([water])
+}

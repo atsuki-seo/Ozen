@@ -1,0 +1,12 @@
+info SCH009 criticalPath check-unknown.ozen:7:8-7:19 args=["960 s"]: critical path
+info ASM011 volumeUnknown check-unknown.ozen:7:36-7:40 args=["Cabbage", "cabbageSoup"]: volume unknown
+warning OZN902 light check-unknown.ozen:7:36-7:40: light
+warning OZN903 forMany check-unknown.ozen:7:36-7:40: for many
+info SCH009 criticalPath check-unknown.ozen:15:8-15:16 args=["0 s"]: critical path
+info ASM012 massUnknown check-unknown.ozen:15:33-15:37 args=["Miso", "misoSoup"]: mass unknown
+warning OZN901 tiny check-unknown.ozen:15:33-15:37: tiny
+warning OZN903 forMany check-unknown.ozen:15:33-15:37: for many
+info SCH009 criticalPath check-unknown.ozen:22:8-22:13 args=["0 s"]: critical path
+error TYP020 servingsUnknown check-unknown.ozen:22:17-22:21: servings unknown
+result error errors=1 warnings=4 infos=5
+exit 1

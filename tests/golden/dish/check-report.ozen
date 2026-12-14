@@ -1,0 +1,23 @@
+// args: check
+// args: check --entry dinner
+dish CabbageSoup {
+  check OZN901 hearty: mass >= 400 g
+  check OZN902 filling: mass >= 380 g else warn
+}
+recipe soup(servings: 2) -> CabbageSoup {
+  ingredients {
+    cabbage: 297 g
+    water: 400 ml
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(style: slice)
+  let simmered = simmer([leaves, water, salt], 10 min)
+}
+menu dinner {
+  let small = make soup
+  let large = make soup(servings: 4)
+  serve small {
+    plate perPerson on SoupBowl { small }
+    plate perPerson on SoupBowl { large }
+  }
+}
