@@ -791,7 +791,10 @@ so cabbage of 200 g seasoned with 3 g of salt weighs 203 g, and the salt counts 
 `concentration` of a dish ([Dishes](#dishes)). A food counted in `pcs` is summed through its
 `unitWeight` (a tomato of 1 pcs seasoned with 3 g of salt weighs `153..203 g`); one without a
 `unitWeight` is `densityMissing` (TYP002) when it is seasoned, and its amount written in grams,
-or a `unitWeight` in its `props`, gives it a mass. A food parameter that is neither the subject nor
+or a `unitWeight` in its `props`, gives it a mass. The seasoning is summed the same way: salt
+written as `1 tsp` (no `density`) or `1 pcs` (no `unitWeight`), or miso written in `ml`, is
+`densityMissing` naming the seasoning, as a mixing step's food is; write it in grams. A food
+parameter that is neither the subject nor
 named by `separates` or `absorbs` is consumed by the step and adds nothing to the result's
 amount. A food the subject absorbs or consumes stays
 in it for safety as a leaf of its own, checked at its own doneness and with its own soil: it

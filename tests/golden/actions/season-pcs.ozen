@@ -14,3 +14,17 @@ recipe wakame {
   }
   let seasoned = season(wakame |> wash, with: salt)
 }
+recipe spoon {
+  ingredients {
+    cabbage: 200 g
+    salt: 1 tsp
+  }
+  let seasoned = season(cabbage |> cut(style: julienne), with: salt)
+}
+recipe misoByVolume {
+  ingredients {
+    cabbage: 200 g
+    miso: 20 ml
+  }
+  let seasoned = season(cabbage |> cut(style: julienne), with: miso)
+}

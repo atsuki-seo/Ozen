@@ -9,13 +9,31 @@ ir wakame
   %2 = op wash %1 : Wakame -> Wakame<surface has wet> 1 pcs [hands, Washing; 60..180 s]
   %3 = in salt : Salt 3 g
   %4 = op season %2, %3 : Wakame<surface has wet>, Salt -> Wakame<surface has wet, surface has coated(Salt)> [hands; 12..30 s]
+ir spoon
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op cut %1 style=julienne size=3 mm : Cabbage -> Cabbage<form: pieces(julienne, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in salt : Salt 5 ml
+  %4 = op season %2, %3 : Cabbage<form: pieces(julienne, 3 mm)>, Salt -> Cabbage<form: pieces(julienne, 3 mm), surface has coated(Salt)> [hands; 12..30 s]
+ir misoByVolume
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op cut %1 style=julienne size=3 mm : Cabbage -> Cabbage<form: pieces(julienne, 3 mm)> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = in miso : Miso 20 ml
+  %4 = op season %2, %3 : Cabbage<form: pieces(julienne, 3 mm)>, Miso -> Cabbage<form: pieces(julienne, 3 mm), surface has coated(Miso)> [hands; 12..30 s]
 info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
-result error errors=1 warnings=0 infos=2
+info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: density missing
+info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: density missing
+result error errors=3 warnings=0 infos=4
 exit 1
 info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
 info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
 error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
-result error errors=1 warnings=0 infos=2
+info SCH009 criticalPath season-pcs.ozen:17:8-17:13 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:22:64-22:68 args=["Salt"]: density missing
+info SCH009 criticalPath season-pcs.ozen:24:8-24:20 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:29:64-29:68 args=["Miso"]: density missing
+result error errors=3 warnings=0 infos=4
 exit 1
