@@ -1,0 +1,59 @@
+// args: check
+dish Slaw {
+  concentration { Salt: 0.9..1.5 % }
+  check OZN901 salted: mass(Salt) >= 1 g else warn
+}
+recipe slaw(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    salt: 3 g
+  }
+  let salted = season(cabbage |> cut(style: julienne), with: salt)
+}
+recipe salad(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    carrot: 100 g
+    salt: 3 g
+  }
+  let salted = season(cabbage |> cut(style: julienne), with: salt)
+  let mixed = [salted, carrot |> peel |> cut(style: julienne)] |> mix
+}
+recipe dressed(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    carrot: 100 g
+    salt: 3 g
+  }
+  let mixed = [cabbage |> cut(style: julienne), carrot |> peel |> cut(style: julienne)] |> mix
+  let salted = season(mixed, with: salt)
+}
+recipe topped(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    carrot: 100 g
+    onion: 100 g
+    salt: 3 g
+  }
+  let mixed = [cabbage |> cut(style: julienne), carrot |> peel |> cut(style: julienne)] |> mix
+  let salted = season(mixed, with: salt)
+  let all = [salted, onion |> peel |> cut(style: slice)] |> mix
+}
+recipe halved(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    salt: 3 g
+    pinch: Salt 1 g
+  }
+  let salted = season(cabbage |> cut(style: julienne), with: salt)
+  let (half, rest) = split(salted, 101.5 g)
+  discard(rest)
+  let both = season(half, with: pinch)
+}
+recipe scant(servings: 2) -> Slaw {
+  ingredients {
+    cabbage: 200 g
+    salt: 1 g
+  }
+  let salted = season(cabbage |> cut(style: julienne), with: salt)
+}

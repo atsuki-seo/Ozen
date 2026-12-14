@@ -1,0 +1,19 @@
+// args: debug ir
+// args: check
+recipe salted {
+  ingredients {
+    cabbage: 200 g
+    salt: 3 g
+  }
+  let leaves = cabbage |> wash |> cut(style: roughChop)
+  let seasoned = season(leaves, with: salt)
+}
+recipe twice {
+  ingredients {
+    cabbage: 200 g
+    salt: 3 g
+    pepper: 1 g
+  }
+  let leaves = cabbage |> wash |> cut(style: roughChop)
+  let seasoned = season(season(leaves, with: salt), with: pepper)
+}

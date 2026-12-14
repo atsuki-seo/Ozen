@@ -1,0 +1,22 @@
+ir salted
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op wash %1 : Cabbage -> Cabbage<surface has wet> 200 g [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=roughChop size=3 mm : Cabbage<surface has wet> -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in salt : Salt 3 g
+  %5 = op season %3, %4 : Cabbage<form: pieces(roughChop, 3 mm), surface has wet>, Salt -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt)> 203 g [hands; 12..30 s]
+ir twice
+  %1 = in cabbage : Cabbage 200 g
+  %2 = op wash %1 : Cabbage -> Cabbage<surface has wet> 200 g [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=roughChop size=3 mm : Cabbage<surface has wet> -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet> 200 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in salt : Salt 3 g
+  %5 = op season %3, %4 : Cabbage<form: pieces(roughChop, 3 mm), surface has wet>, Salt -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt)> 203 g [hands; 12..30 s]
+  %6 = in pepper : Pepper 1 g
+  %7 = op season %5, %6 : Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt)>, Pepper -> Cabbage<form: pieces(roughChop, 3 mm), surface has wet, surface has coated(Salt), surface has coated(Pepper)> 204 g [hands; 12..30 s]
+info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: critical path
+info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+info SCH009 criticalPath season-absorbs.ozen:3:8-3:14 args=["390 s"]: critical path
+info SCH009 criticalPath season-absorbs.ozen:11:8-11:13 args=["420 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

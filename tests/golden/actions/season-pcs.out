@@ -1,0 +1,21 @@
+ir tomato
+  %1 = in tomato : Tomato 1 pcs
+  %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = op cut %2 style=dice size=3 mm : Tomato<surface has wet> -> Tomato<form: pieces(dice, 3 mm), surface has wet> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %4 = in salt : Salt 3 g
+  %5 = op season %3, %4 : Tomato<form: pieces(dice, 3 mm), surface has wet>, Salt -> Tomato<form: pieces(dice, 3 mm), surface has wet, surface has coated(Salt)> 153..203 g [hands; 12..30 s]
+ir wakame
+  %1 = in wakame : Wakame 1 pcs
+  %2 = op wash %1 : Wakame -> Wakame<surface has wet> 1 pcs [hands, Washing; 60..180 s]
+  %3 = in salt : Salt 3 g
+  %4 = op season %2, %3 : Wakame<surface has wet>, Salt -> Wakame<surface has wet, surface has coated(Salt)> [hands; 12..30 s]
+info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
+info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
+result error errors=1 warnings=0 infos=2
+exit 1
+info SCH009 criticalPath season-pcs.ozen:3:8-3:14 args=["390 s"]: critical path
+info SCH009 criticalPath season-pcs.ozen:10:8-10:14 args=["210 s"]: critical path
+error TYP002 densityMissing season-pcs.ozen:15:47-15:51 args=["Wakame"]: density missing
+result error errors=1 warnings=0 infos=2
+exit 1

@@ -1,0 +1,12 @@
+info SCH009 criticalPath concentration-seasoned.ozen:6:8-6:12 args=["210 s"]: critical path
+info SCH009 criticalPath concentration-seasoned.ozen:13:8-13:13 args=["420 s"]: critical path
+info SCH009 criticalPath concentration-seasoned.ozen:22:8-22:15 args=["450 s"]: critical path
+info SCH009 criticalPath concentration-seasoned.ozen:31:8-31:14 args=["570 s"]: critical path
+error TYP041 concentrationMismatch concentration-seasoned.ozen:31:31-31:35 args=["topped", "Salt", "0.9..1.5 %", "0.744 %"]: concentration mismatch
+info SCH009 criticalPath concentration-seasoned.ozen:42:8-42:14 args=["240 s"]: critical path
+error TYP041 concentrationMismatch concentration-seasoned.ozen:42:31-42:35 args=["halved", "Salt", "0.9..1.5 %", "2.439 %"]: concentration mismatch
+info SCH009 criticalPath concentration-seasoned.ozen:53:8-53:13 args=["210 s"]: critical path
+warning OZN901 salted concentration-seasoned.ozen:53:30-53:34: salted
+error TYP041 concentrationMismatch concentration-seasoned.ozen:53:30-53:34 args=["scant", "Salt", "0.9..1.5 %", "0.498 %"]: concentration mismatch
+result error errors=3 warnings=1 infos=6
+exit 1

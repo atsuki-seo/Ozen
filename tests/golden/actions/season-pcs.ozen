@@ -1,0 +1,16 @@
+// args: debug ir
+// args: check
+recipe tomato {
+  ingredients {
+    tomato: 1 pcs
+    salt: 3 g
+  }
+  let seasoned = season(tomato |> wash |> cut(style: dice), with: salt)
+}
+recipe wakame {
+  ingredients {
+    wakame: 1 pcs
+    salt: 3 g
+  }
+  let seasoned = season(wakame |> wash, with: salt)
+}
