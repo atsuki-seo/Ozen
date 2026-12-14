@@ -2,7 +2,7 @@ info ASM004 unlimitedEquipment dish-bundled.ozen:22:6-22:12: unlimited equipment
 info SCH009 criticalPath dish-bundled.ozen:22:6-22:12 args=["960 s"]: critical path
 info ASM007 provisionalValue dish-bundled.ozen:25:5-25:42 args=["plate"]: provisional value
 error TYP014 vesselLiquid dish-bundled.ozen:25:36-25:40 args=["soup", "FlatPlate"]: vessel liquid
-error TYP042 serveTemperature dish-bundled.ozen:25:36-25:40 args=["soup", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature dish-bundled.ozen:25:36-25:40 args=["soup", "chilled", "room", "food"]: serve temperature
 warning OZN901 big dish-bundled.ozen:33:42-33:51 via dish-bundled.ozen:23:14-23:28: big
 error TYP041 concentrationMismatch dish-bundled.ozen:33:42-33:51 args=["onionSoup", "Salt", "0.3..1.2 %", "4.386..5.172 %"] via dish-bundled.ozen:23:14-23:28: concentration mismatch
 info ASM007 provisionalValue dish-bundled.ozen:39:22-39:56 args=["cut"]: provisional value

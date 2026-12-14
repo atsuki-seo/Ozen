@@ -530,7 +530,7 @@ written one.
 **`serve: chilled`** or **`serve: frozen`** says how cold the dish is served. At each plate of a
 value of the dish, every food in it that has the axis `temp` and is not a `Seasoning` must be at
 that temperature or colder; one above it is `serveTemperature` (TYP042), an error at the plated
-value, with the temperature the food has. The temperature is the one the steps give: `chill` and
+value, with the temperature the food has and the last argument `food`. The temperature is the one the steps give: `chill` and
 `freeze` make a food `chilled` and `frozen`, and a food starts at its `initial` value. Holding a
 plate in a fridge does not chill its food: a jelly set in the fridge writes `chill` in its
 steps. A food at room temperature mixed in after `chill`
@@ -576,14 +576,16 @@ menu lunch {
 info SCH009 criticalPath salad.ozen:5:8-5:20 args=["2190 s"]: critical path
 info SCH009 criticalPath salad.ozen:14:8-14:17 args=["360 s"]: critical path
 info SCH009 criticalPath salad.ozen:21:6-21:11 args=["2250 s"]: critical path
-error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature salad.ozen:26:36-26:40 args=["room", "chilled", "room", "food"]: serve temperature
 result error errors=1 warnings=0 infos=3
 ```
 
 A plated value of a dish with `serve:` waits for its serving in a fridge (`chilled`) or a
 freezer (`frozen`), as `@chilled` and `@frozen` make it wait ([Annotations](#annotations)). An
 annotation on its plate that asks for another hold (`@frozen` for a chilled dish, `@chilled` for
-a frozen one, or `@keepWarm`) is `serveTemperature` at the annotation; `@serveWithin` and the
+a frozen one, or `@keepWarm`) is `serveTemperature` at the annotation, with the hold the
+annotation asks for and the last argument `annotation`, so the message says that the annotation,
+not the food, disagrees with the dish; `@serveWithin` and the
 properties made from it, such as `@piping`, are times and are not compared.
 
 **`check CODE name: CONDITION else LEVEL`** in a dish runs on each value of the dish, after

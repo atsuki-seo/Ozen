@@ -1,5 +1,5 @@
 info SCH009 criticalPath serve-held.ozen:5:8-5:19 args=["360 s"]: critical path
 info SCH009 criticalPath serve-held.ozen:11:6-11:11 args=["420 s"]: critical path
-error TYP042 serveTemperature serve-held.ozen:14:36-14:41 args=["salad", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature serve-held.ozen:14:36-14:41 args=["salad", "chilled", "room", "food"]: serve temperature
 result error errors=1 warnings=0 infos=2
 exit 1

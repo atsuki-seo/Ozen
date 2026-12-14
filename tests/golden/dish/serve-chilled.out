@@ -4,9 +4,9 @@ info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: critical
 info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: critical path
 info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: critical path
 info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: critical path
-error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room"]: serve temperature
-error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room"]: serve temperature
-error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room", "food"]: serve temperature
 result error errors=3 warnings=0 infos=6
 exit 1
 ir tomatoSalad
@@ -89,8 +89,8 @@ info SCH009 criticalPath serve-chilled.ozen:26:8-26:19 args=["2160 s"]: critical
 info SCH009 criticalPath serve-chilled.ozen:33:8-33:12 args=["60 s"]: critical path
 info SCH009 criticalPath serve-chilled.ozen:39:8-39:17 args=["900 s"]: critical path
 info SCH009 criticalPath serve-chilled.ozen:46:6-46:11 args=["2220 s"]: critical path
-error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room"]: serve temperature
-error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room"]: serve temperature
-error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:53:36-53:39 args=["raw", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:55:36-55:40 args=["half", "chilled", "room", "food"]: serve temperature
+error TYP042 serveTemperature serve-chilled.ozen:57:35-57:39 args=["soup", "chilled", "room", "food"]: serve temperature
 result error errors=3 warnings=0 infos=6
 exit 1

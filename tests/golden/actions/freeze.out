@@ -1,7 +1,7 @@
 info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
 info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
 info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled"]: serve temperature
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: serve temperature
 result error errors=1 warnings=0 infos=3
 exit 1
 ir frozenCream
@@ -25,6 +25,6 @@ ir dessert
 info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
 info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
 info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
-error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled"]: serve temperature
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled", "food"]: serve temperature
 result error errors=1 warnings=0 infos=3
 exit 1
