@@ -8,8 +8,8 @@ info SCH009 criticalPath cut-size-values.ozen:8:8-8:20 args=["927 s"]: critical 
 info ASM010 estimatedDuration cut-size-values.ozen:10:14-10:78 args=["simmer", "316..627 s", "heating"]: estimated duration
 info SCH009 criticalPath cut-size-values.ozen:12:8-12:20 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-size-values.ozen:14:14-14:79 args=["simmer", "316..627 s", "heating"]: estimated duration
-info SCH009 criticalPath cut-size-values.ozen:16:8-16:17 args=["903 s"]: critical path
-info ASM010 estimatedDuration cut-size-values.ozen:18:14-18:75 args=["simmer", "301..603 s", "heating"]: estimated duration
+info SCH009 criticalPath cut-size-values.ozen:16:8-16:17 args=["927 s"]: critical path
+info ASM010 estimatedDuration cut-size-values.ozen:18:14-18:75 args=["simmer", "316..627 s", "heating"]: estimated duration
 info SCH009 criticalPath cut-size-values.ozen:20:8-20:16 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-size-values.ozen:22:14-22:76 args=["simmer", "316..627 s", "heating"]: estimated duration
 estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
