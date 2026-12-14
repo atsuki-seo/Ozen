@@ -1279,6 +1279,20 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/liquid-bowl.ozen | * | new golden: the same value in a soup bowl gives nothing (S20)
 - Changed output: tests/golden/dish/not-liquid.ozen | * | new golden: a dish with liquid: false or without the field leaves the onion soup's EST002 to the estimates (S21)
 - Changed output: tests/golden/dish/liquid-false-water.ozen | * | new golden: liquid: false keeps the TYP014 of boiled water on a flat plate (S89)
+- Changed output: * | check.emit-definitions | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | check.emit-all | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | check.mask-bindings | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | check.mask-bindings-types | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | check.mask-golden-json | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | debug.definitions | the registry gains TYP041 and ASM012 (S74)
+- Changed output: * | render | the registry gains TYP041 and ASM012 (S74)
+- Changed output: tests/golden/dish/concentration-field.ozen | * | new golden: a key of concentration that is undefined (NAM001), of another kind (TYP029) or with a range of another dimension (TYP001) (S27)
+- Changed output: tests/golden/dish/concentration.ozen | * | new golden: a share apart from the range is TYP041, one that overlaps it in part TYP041 as an info, a warning with --strict (S28, S29, S30)
+- Changed output: tests/golden/dish/concentration-bounds.ozen | * | new golden: a share inside the range or with its ends gives nothing, and the bounds come from the two masses (S31, S32)
+- Changed output: tests/golden/dish/concentration-media.ozen | * | new golden: a separated medium is not part of the result's mass, and a simmered or absorbed water is (S33)
+- Changed output: tests/golden/dish/concentration-unknown.ozen | * | new golden: a leaf of unknown mass gives ASM012, and the keys are not judged (S34)
+- Changed output: tests/golden/dish/concentration-trait.ozen | * | new golden: a trait key counts every leaf that has the trait (S35)
+- Changed output: tests/golden/dish/concentration-alias.ozen | * | new golden: an alias key counts the leaves its type matches, a state alias and a candidate alias (S91)
 
 ---
 

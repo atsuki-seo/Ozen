@@ -427,6 +427,8 @@
 {"code":"ASM011","name":"volumeUnknown"},
 {"code":"SCH013","name":"equipmentOverflow"},
 {"code":"TYP040","name":"cutLarger"},
-{"code":"SAF007","name":"soilServed"}
+{"code":"SAF007","name":"soilServed"},
+{"code":"TYP041","name":"concentrationMismatch"},
+{"code":"ASM012","name":"massUnknown"}
 ]}}
 exit 0
