@@ -1,0 +1,27 @@
+// args: check
+alias OnionSoup = Mixture<contains Onion<form: pieces, doneness: done>>
+local alias Layered = Assembly<contains Rice>
+alias Either = Pork | Mixture<contains Onion>
+alias Meats = Pork | Beef
+alias Belly = Pork<belly>
+alias SlicedOnion = Onion<form: pieces>
+recipe soup -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let cut = onion |> peel |> cut(slice, 3 mm)
+  let soup = combine([cut, water]) |> simmer(10 min)
+}
+recipe pork -> Meats {
+  ingredients {
+    belly: Belly 200 g
+  }
+  let cooked = belly |> fry(5 min)
+}
+recipe sliced -> SlicedOnion {
+  ingredients {
+    onion: 1 pcs
+  }
+  let cut = onion |> peel |> cut(slice, 3 mm)
+}
