@@ -1,5 +1,5 @@
 info SCH009 criticalPath concentration-alias.ozen:9:8-9:12 args=["180 s"]: critical path
-error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %"]: concentration mismatch
+error TYP041 concentrationMismatch concentration-alias.ozen:9:16-9:26 args=["bowl", "CookedRice", "50..55 %", "57.143 %", "definite"]: concentration mismatch
 error SAF001 undercooked concentration-alias.ozen:16:14-16:72 args=["Rice", "raw"]: undercooked
 result error errors=2 warnings=0 infos=1
 exit 1

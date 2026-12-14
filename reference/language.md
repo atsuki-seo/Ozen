@@ -484,8 +484,9 @@ evaporates is not seen ([Water, oil and absorbed foods](#water-oil-and-absorbed-
 lowest share takes the least of the key's foods against the most of the others, and the highest
 the reverse. The share is judged in three values, as a value argument is
 ([Value arguments](#value-arguments)): outside the range, `concentrationMismatch` (TYP041), an
-error at the recipe's `-> NAME` with the share; partly inside, an info of the same code, which
-`--strict` raises to a warning; inside, nothing. A food whose mass is not known, such as one
+error at the recipe's `-> NAME` with the share and the last argument `definite`; partly inside,
+an info of the same code with `possible`, whose message says the share may fall outside the
+range, and which `--strict` raises to a warning; inside, nothing. A food whose mass is not known, such as one
 counted in `pcs` without a `unitWeight`, is `massUnknown` (ASM012), and the key is not judged.
 An undefined key is `undefined`, a key of another kind `declarationKind` (TYP029), a range in
 another unit (`3 g`, `10 ml`) `dimension` (TYP001), and a number without `%` (`0.02..0.03`)
@@ -519,9 +520,9 @@ recipe salty -> OnionSoup {
 <!-- run: ozen check --strict soup.ozen -->
 ```text
 info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: critical path
-warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %"]: concentration mismatch
+warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
 info SCH009 criticalPath soup.ozen:14:8-14:13 args=["900 s"]: critical path
-error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "4.412..5.188 %"]: concentration mismatch
+error TYP041 concentrationMismatch soup.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "4.412..5.188 %", "definite"]: concentration mismatch
 result error errors=1 warnings=1 infos=2
 ```
 

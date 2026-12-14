@@ -1,6 +1,6 @@
 info SCH009 criticalPath concentration-bounds.ozen:14:8-14:14 args=["900 s"]: critical path
 info SCH009 criticalPath concentration-bounds.ozen:22:8-22:12 args=["0 s"]: critical path
 info SCH009 criticalPath concentration-bounds.ozen:29:8-29:13 args=["900 s"]: critical path
-error TYP041 concentrationMismatch concentration-bounds.ozen:29:17-29:26 args=["point", "Salt", "0.725..1.2 %", "0.307..0.724 %"]: concentration mismatch
+error TYP041 concentrationMismatch concentration-bounds.ozen:29:17-29:26 args=["point", "Salt", "0.725..1.2 %", "0.307..0.724 %", "definite"]: concentration mismatch
 result error errors=1 warnings=0 infos=3
 exit 1

@@ -9,7 +9,7 @@ runs:
       level: 2
       diagnostics:
         include:
-          - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %]}
+          - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %, possible]}
         exclude: [vesselLiquid, serveTemperature, massUnknown]
       schedule:
         tasks: [chill, simmer, dissolve, plate]
@@ -23,4 +23,4 @@ runs:
       warnings: 1
       diagnostics:
         include:
-          - {name: concentrationMismatch, args: [misoSoup, Miso]}
+          - {name: concentrationMismatch, args: [misoSoup, Miso, 5..6 %, 5.146..6.25 %, possible]}
