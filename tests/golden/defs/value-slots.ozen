@@ -1,0 +1,11 @@
+// args: check --format json --emit definitions
+axis glaze : { plain, brushed(with: Food<Seasoning>, depth: Length), dusted(with: Food) }
+enum Finish { matte, shiny }
+action brush(x: Food, with: Food<Seasoning>, depth: Length = 1 mm) -> x<glaze: brushed(with, depth)> {
+  uses hands
+  takes 1 min
+}
+action dust(x: Food, with: Food) -> x<glaze: dusted(with)> {
+  uses hands
+  takes 1 min
+}
