@@ -240,7 +240,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **Decision:** `concentration { TYPE: RANGE, … }` in a dish writes, for each key, the share by mass of the leaves
   whose type the key matches, as `contains` matches it (an ingredient, a trait that the leaf has, an alias of a state
   for the leaves in that state, an alias of candidates for each candidate; `NAM001` for an undefined name, `TYP029`
-  for another kind) in the value of the dish, a `Dimensionless` range (`TYP001` otherwise). The share is `n / (n + r)`,
+  for another kind) in the value of the dish, a `Dimensionless` range written with `%` (`TYP001` for a unit of
+  another dimension; `TYP015` for a number without a unit, found at P5-3, which was accepted and never judged). The share is `n / (n + r)`,
   with `n` the mass of those leaves and `r` the mass of the other leaves of the result, through `ozni_sema_to_mass`
   (`G-CORE-LEDGER`): a separated medium is not in the result (plan 3's D12), an absorbed food is (D13 of plan 3),
   evaporation is not seen. The bounds are `nlo / (nlo + rhi)` and `nhi / (nhi + rlo)`, not the quotient of two
@@ -393,8 +394,9 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 
 - **Decision:** the registry gains, after `SAF007`, in this order:
   - `OZNI_DIAG(TYP041, TYP, concentrationMismatch, ERROR)`: a share outside the written range (D9); args: recipe,
-    key, written range, share. A possible violation is lowered to an info (a warning with `--strict`), as plan 3's
-    `TYP040` is.
+    key, written range, share, and `definite` or `possible`, which the phrases select on so that a possible
+    violation's message says the share may fall outside the range (the last argument added at P5-3). A possible
+    violation is lowered to an info (a warning with `--strict`), as plan 3's `TYP040` is.
   - `OZNI_DIAG(ASM012, ASM, massUnknown, INFO)`: a leaf whose mass is unknown where a dish reads masses (D9, D11);
     args: ingredient, recipe.
   - `OZNI_DIAG(TYP042, TYP, serveTemperature, ERROR)`: a leaf above the written serving temperature, or an annotation
@@ -784,7 +786,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 
 - **S27** `concentration { TYPE: RANGE }` accepts a key that is an ingredient, an alias or a trait and a
   `Dimensionless` range; an undefined key is `NAM001`, a key of another kind `TYP029`, a range of another dimension
-  `TYP001`.
+  `TYP001` (`g`, `ml`, `pcs`), and a number or a range of numbers without `%` `TYP015` (S109).
 - **S28** The share of a key is the mass of the leaves it matches over the mass of the result: 3 g of salt with 400 ml
   of water and an onion (probe 12a's `right`) is about `0.459..0.544 %` (`3 / (3 + 649.988)` to `3 / (3 + 548.26)`).
 - **S29** A share disjoint from the written range gives `TYP041` (error) at the recipe's `-> NAME` with the recipe, the
@@ -961,6 +963,18 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S107** A dish named like an ingredient of the std (`dish Onion`) overrides it (`NAM006`), and the ingredient
   named after it in the same file then names the dish (`TYP029`).
 - **S108** A recipe run as the entry is not plated, so neither `serve:` nor `liquid: true` of its dish is judged.
+- **S109** A key of `concentration` whose value is a number or a range of numbers without `%` (`Salt: 0.02..0.03`,
+  `Seasoning: 2..3`, `Miso: 1`) is `TYP015` (`Quantity`, `Number`) and is not judged; before P5-3 a range of numbers
+  was accepted and never judged, and a single number was judged as a ratio. A range in another unit keeps its
+  `TYP001` and is not judged either.
+- **S110** `TYP041`'s last argument is `definite` for a share apart from the written range and `possible` for one
+  that overlaps it in part, and the message of a possible violation says that the share may fall outside the range,
+  in ja and en; a definite one keeps its message.
+- **S111** A key that matches no leaf of the value is a share of `0 %`, which is `TYP041` (error) for a range above
+  zero.
+- **S112** A value whose result fails the dish's `food` is still judged by `concentration` and by the dish's checks,
+  and the lines at the recipe's `-> NAME` come in the order of their codes (`ASM012`, the check's code, `TYP019`,
+  `TYP026`, `TYP041`).
 
 ### 4.12 The changed outputs (predicted; §9 holds the lines)
 
@@ -982,6 +996,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | new goldens of P5-3 (`dish/reserved-names`, `dish/value-after-menu-step`, `dish/field-values`, `dish/dish-names`, `dish/ingredient-name`, `dish/entry-unplated`, `actions/freeze-misuse`, `people/pick-alias`, `bundle/dish-bundled`) and the sample `dishLunch` | pin what the dish does, found by the audit; a user's `type Pick`, `enum ServeTemp` or `trait Seasoning` is `NAM024` | 5 | S86, S98–S108 |
 | the goldens of the dish that P5-3 widens (`dish/serve-leaves`, `dish/modules`, `bundle/dish`, `dish/entry`, `dish/serve-hold`, `dish/serve-annotation`, `dish/made-twice`, `dish/check-levels`, `actions/season-pcs`) | more cases in the same files | 5 | S16, S38, S44, S45, S52, S85–S87, S93 |
 | every output that reports `TYP042` | the last argument `food` or `annotation` | 5 | S101 |
+| every output that reports `TYP041` | the last argument `definite` or `possible` | 5 | S110 |
+| `dish/concentration-unitless` (new) | `TYP015` for a share written without `%` | 5 | S109 |
 
 ---
 
@@ -1138,7 +1154,7 @@ is red when added, before the declaration exists, and needs no line.
 | S24 | normal | golden `state/whipped-plate` (existing, changed) | keep `Liquid` alone as the test | P3-1 |
 | S25 | normal | golden `vessels/frozen-liquid` | read `form` only | P3-1 |
 | S26 | not applied | golden `vessels/boiled-water-flat` | treat every food with `temp` as not liquid | P3-1 |
-| S27 | not applied | golden `dish/concentration-field` (an undefined key, a vessel, `3 g`) | accept any key | P2-5 |
+| S27 | not applied | golden `dish/concentration-field` (an undefined key, a vessel, `3 g`); golden `dish/concentration-unitless` (added at P5-3) | accept any key | P2-5, P5-3 |
 | S28 | normal | golden `dish/concentration` (the share in the arguments of a possible violation) | divide by the subject's mass | P2-5 |
 | S29 | normal | golden `dish/concentration` (`salty`) | report as a warning | P2-5 |
 | S30 | bounds | golden `dish/concentration` with and without `--strict` | report a possible violation as definite | P2-5 |
@@ -1220,6 +1236,10 @@ is red when added, before the declaration exists, and needs no line.
 | S106 | data | golden `dish/definitions` (its `local dish Hidden` is not in the output) | list the local dishes | P2-2, P5-3 |
 | S107 | not applied | golden `dish/ingredient-name` | register a dish in a scope of its own | P5-3 |
 | S108 | not applied | golden `dish/entry-unplated` (`check`, and `--entry` of each recipe) | judge the entry's result as a plate | P5-3 |
+| S109 | not applied | golden `dish/concentration-unitless` (two ranges and a number without `%`; ranges in `g`, `ml` and `pcs`) | accept a number as `Dimensionless` | P5-3 |
+| S110 | normal | `renderers/test/dt-concentration-text.test.mjs` (both cases in ja and en); the goldens that report `TYP041` (the last argument); the sample `dishLunch` (`possible`) | give a possible violation the argument `definite` | P5-3 |
+| S111 | bounds | golden `dish/decl` (no salt against `Salt: 0.6..1.2 %`); golden `dish/dish-names` | skip a key that matches no leaf | P2-5, P5-3 |
+| S112 | path | golden `dish/dish-names` (a make that fails `food`, its `concentration` and its check at one position) | stop judging a dish after `TYP019` | P5-3 |
 
 Coverage checks (run after P0 and at P5-3; the output is empty and 0):
 
@@ -1285,9 +1305,16 @@ the table, 3 not added):
   `dish/serve-annotation`).
 - L2, "one report per position and code" is wrong, since the arguments count too: added; §3 and D11 say "per
   position, code and arguments" (S16, golden `dish/made-twice`).
-- L3, the values a dish's fields take (`liquid` not a `Bool`, an open range of `concentration`): added (S102, golden
+- L3, the diagnostics given together at one position and the judging that goes on after a failed `food`: added
+  (S112, golden `dish/dish-names`); the values a dish's fields take are added beside it (S102, golden
   `dish/field-values`).
-- L4, a dish named inside a dish or in a tuple result: added (S103, golden `dish/dish-names`).
+- L4, a key that matches no leaf is a share of `0 %` and `TYP041`: added (S111, goldens `dish/decl` and
+  `dish/dish-names`); a dish named inside a dish or in a tuple result is added beside it (S103).
+
+After the audit, two defects it led to were fixed (decided by recommendation in the campaign, 2026-12-14): a share of
+`concentration` written without `%` was accepted and never judged, and is `TYP015` (S109); the message of a possible
+violation of `TYP041` read as a definite one, and the last argument `possible` selects a message of its own
+(S110).
 - L5, `--warn` of a dish's check: added (S52, golden `dish/check-levels`).
 - L6, the misuses of `freeze`: added (S104, golden `actions/freeze-misuse`).
 - L7, a pick that names an alias: added (S105, golden `people/pick-alias`).
@@ -1626,7 +1653,7 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/entry-unplated.ozen --entry salad | * | new golden: the recipe of a chilled dish run as the entry is not judged by serve: (S108)
 - Changed output: tests/golden/dish/entry-unplated.ozen --entry soup | * | new golden: the recipe of a liquid dish run as the entry is not judged by liquid: (S108)
 - Changed output: tests/golden/dish/field-values.ozen | * | new golden: liquid takes a Bool and a range of concentration is closed, TYP015 otherwise (S102)
-- Changed output: tests/golden/dish/dish-names.ozen | * | new golden: a dish named inside a dish is TYP029, and a dish in a tuple result is judged at the make (S103)
+- Changed output: tests/golden/dish/dish-names.ozen | * | new golden: a dish named inside a dish is TYP029, and a dish in a tuple result is judged at the make, by its food, a key that matches no leaf (0 %) and its check, in the order of the codes (S103, S111, S112)
 - Changed output: tests/golden/bundle/dish-bundled.ozen | * | new golden: a bundle file judges its dish's liquid, concentration, serve and check, the check's code without the package's prefix (S86)
 - Changed output: tests/golden/dish/entry.ozen --entry sliced | * | new golden: the recipe run as the entry with its own 2 servings fails the dish's check on servings (S87)
 - Changed output: tests/golden/dish/check-levels.ozen --warn hearty | * | new golden: --warn selects a dish's check by its name (S52)
@@ -1634,6 +1661,7 @@ change §3, §4 and §5 directly.
 - Changed output: samples/dishLunch/dishes.ozen | * | new sample: the dishes of dishLunch, read as a file of their own (S100)
 - Changed output: samples/dishLunch --kitchen home --entry lunch | * | new sample: the soup's share of miso is a possible violation (TYP041 as an info), and the chilled tofu waits in the fridge (S100)
 - Changed output: samples/dishLunch --kitchen home --entry lunch --strict | * | new sample: with --strict the possible violation is a warning (S100)
+- Changed output: tests/golden/dish/concentration-unitless.ozen | * | new golden: a share of concentration written without % is TYP015 and not judged, and one in g, ml or pcs TYP001 (S109)
 
 ---
 
