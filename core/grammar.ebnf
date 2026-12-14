@@ -61,7 +61,7 @@ param         := IDENT ':' ( quantity | literal | unstated_value | type [ '=' ex
 recipe        := 'recipe' IDENT [ '(' [ params ] ')' ] [ '->' type ] annotations block ;
 menu          := 'menu' IDENT [ '(' [ params ] ')' ] annotations block ;
 kitchen       := 'kitchen' IDENT [ ':' type_ref ] annotations decl_body ;
-options       := 'options' IDENT annotations decl_body ;
+options       := 'options' IDENT [ ':' type_ref ] annotations decl_body ;
 type_decl     := 'type' IDENT [ ':' type_list ] annotations type_body ;
 type_body     := '{' { SEP } [ type_member { list_sep type_member } ] { SEP } '}' ;
 type_member   := check | type_field ;

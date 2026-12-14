@@ -1576,6 +1576,18 @@ static void kitchen(checker *k, ozni_index decl) {
   }
 }
 
+static void options_type(checker *k, ozni_index decl) {
+  ozni_index first = own(k, decl)->first;
+  const ozni_node *type = first != 0 && own(k, first)->kind == OZNI_N_TypeRef ? own(k, first) : nullptr;
+  decl_ref named;
+  if (type != nullptr && !is(text(k, type->text), LANG(Options)) && !copied(k, decl) &&
+      ozni_defcheck_find_decl(k, k->mod, type->text, &named) &&
+      !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), OZNI_N_Type, 0))) {
+    ozni_str args[2] = {word(LANG(Options)), text(k, type->text)};
+    report(k, OZNI_D_TYP_type, type, args, 2);
+  }
+}
+
 static void extension(checker *k, ozni_index decl) {
   const field_row *row = row_of("ingredient", word("estimates"), false);
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
@@ -1643,6 +1655,8 @@ static void declaration(checker *k, ozni_index decl) {
     defaults(k, decl);
   } else if (kind == OZNI_N_Kitchen) {
     kitchen(k, decl);
+  } else if (kind == OZNI_N_Options) {
+    options_type(k, decl);
   } else if (kind == OZNI_N_Alias) {
     ozni_index target = own(k, decl)->first;
     while (target != 0 && own(k, target)->kind == OZNI_N_Annotation) {

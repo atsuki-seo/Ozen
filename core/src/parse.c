@@ -2141,6 +2141,10 @@ static ozni_index decl(parser *p) {
     ozni_index n = node_here(p, OZNI_N_Options);
     advance(p);
     set_text(p, n, name_of(p, n));
+    if (at(p, OZNI_T_COLON) && !p->failed) {
+      advance(p);
+      add(p, n, type_ref(p));
+    }
     annotations(p, n);
     body_into(p, n, BODY_PLAIN);
     return p->failed ? 0 : finish(p, n);

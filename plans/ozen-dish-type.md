@@ -652,6 +652,12 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   test of `kitchen NAME : TYPE`); a reserved type is not judged by that checker at all, so a user's `type Options` or
   `type Kitchen` gives its `NAM024` alone (`defs/check-reserved-type`, green when added). No other golden, sample or
   example writes a coded check in such a type. The phrase of `TYP037` says where a check runs.
+- P2-11 (found): the parser gives `options NAME` an optional `: TYPE`, a `TypeRef` as the block's first child, the form
+  that `kitchen NAME : TYPE` already has, so the selection of the block (`ozni_sema_setup_configs`), its fields, its
+  checks and `ozni_config_decl` read it unchanged. The checker of definitions (`options_type` of
+  `core/src/defcheck.c`) gives `TYP015` with `Options` and the type for a type that is not `Options` and does not
+  extend it (an ingredient, `Kitchen`, a plain type), as `kitchen` does with `Kitchen`; an undefined type stays
+  `NAM001`.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 
