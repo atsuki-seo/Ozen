@@ -1,0 +1,24 @@
+// args: check
+dish ColdSalad {
+  serve: chilled
+}
+recipe tomatoSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let salad = tomato |> wash |> cut(style: slice) |> chill(30 min)
+}
+menu dinner {
+  let frozenPlate = make tomatoSalad
+  let warmPlate = make tomatoSalad
+  let pipingPlate = make tomatoSalad
+  let chilledPlate = make tomatoSalad
+  let frozenItem = make tomatoSalad
+  serve main {
+    plate perPerson on SmallBowl { frozenPlate } @frozen
+    plate perPerson on SmallBowl { warmPlate } @keepWarm(on: Stove)
+    plate perPerson on SmallBowl { pipingPlate } @piping
+    plate perPerson on SmallBowl { chilledPlate } @chilled
+    plate perPerson on SmallBowl { frozenItem @frozen }
+  }
+}

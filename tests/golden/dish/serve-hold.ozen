@@ -1,0 +1,33 @@
+// args: check --kitchen home --options today --format json --emit schedule
+// args: debug schedule --entry dinner --kitchen home --options today
+dish ColdSalad {
+  serve: chilled
+}
+recipe tomatoSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let salad = tomato |> wash |> chill(30 min)
+}
+recipe cucumberSalad -> ColdSalad {
+  ingredients {
+    cucumber: 1 pcs
+  }
+  let salad = cucumber |> wash |> chill(30 min)
+}
+menu dinner {
+  let tomatoes = make tomatoSalad
+  let cucumbers = make cucumberSalad
+  serve main {
+    plate perPerson on SmallBowl { tomatoes }
+    plate perPerson on SmallBowl { cucumbers }
+  }
+}
+kitchen home {
+  places {
+    fridge: Fridge { capacity: 1 }
+  }
+}
+options today {
+  cooks: 1
+}
