@@ -1351,6 +1351,7 @@ change §3, §4 and §5 directly.
 - Phase gate P0: push `5f87b920` (the start); ci.yml run 49288407226 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EM-SAME` `compare: 2288 contexts, 71619 runs, 0 differ, 0 allowed, 0 stale`; `G-EM-LANG` `lang: 0`; `G-EM-TIME` `time: ok`; push `ee309ba9`; ci.yml run 49304531020 and agents.yml run 49304530718 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EM-SAME` `compare: 2306 contexts, 72417 runs, 0 differ, 11208 allowed, 0 stale`; `G-EM-LANG` `lang: 0`; `G-EM-TIME` `time: ok`; push `52623400`; ci.yml run 49341301998 and agents.yml run 49341301994 succeeded.
+- Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EM-SAME` `compare: 2341 contexts, 73593 runs, 0 differ, 14159 allowed, 0 stale`; `G-EM-LANG` `lang: 0`; `G-EM-TIME` `time: ok`; push `3f97c8c8`; ci.yml run 49388696910 and agents.yml run 49388697075 succeeded.
 - Changed output: tests/golden/estimates/cut-unsized.ozen | * | new golden: a cut without a size is estimated at the IR's 3 mm, as `cut(roughChop, 3 mm)`, and a written size as written (D6, S7, S8)
 - Changed output: tests/golden/estimates/cut-nominal.ozen | * | `cut(roughChop)` is estimated at the IR's 3 mm, not at the 30 mm of `nominalCutSize`: `ASM010`, `SCH009` and the times (D6, S7)
 - Changed output: tests/golden/estimates/cut-recut.ozen | * | the re-cut `cut(biteSize)` is estimated at the IR's 3 mm, not at the 25 mm of `nominalCutSize` (D6, S7)
