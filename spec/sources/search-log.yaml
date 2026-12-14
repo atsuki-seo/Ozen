@@ -601,3 +601,35 @@ searches:
     reason: "常温に置いてよい時間の上限は、米国農務省の一次情報が 2 時間と示している。出典を宣言する estimates/sources.ozen と引用の照合は P4-1 で作るので、それまでは同じ 2 時間を暫定の値とする"
     covers:
       - property.waitLimit
+  - date: "2026-12-15"
+    queries:
+      - "日本食品標準成分表2020 調理方法の概要及び重量変化率表 たまねぎ ゆで 分"
+      - "extension vegetable cooking timetable boiling whole potatoes minutes whole onions minutes whole carrots minutes"
+      - "農林水産省 ゆで卵 沸騰 固ゆで 分 半熟 分 作り方"
+    consulted:
+      - "文部科学省「日本食品標準成分表2020年版（八訂）」第 2 章 表 12 調理方法の概要および重量変化率表（PDF を取得。たまねぎのゆでは 20 g 程度に分割、にんじんのゆでは長さ 5 cm の 2 分割か 4 分割、キャベツの油いためは長さ 3 cm・幅 0.5 cm のように切り方と水の量はあるが、加熱の時間は無い）"
+      - "米国退役軍人省の Simple Guide to Vegetable Preparation（va.gov、PDF を取得。ソテーの時間にキャベツ 5～10 分（薄切り）、たまねぎ 5～7 分。指導用の台所の料理の手引きで、D18 が受け入れない料理書の類に当たる。たまねぎは大きさが無く、中まで温まる時間と柔らかくなる時間に分かれていない。ゆでる時間の列は無い）"
+      - "イリノイ大学エクステンションの The Whys and Hows of Cooking Vegetables（PDF を取得。色と風味の説明だけで、時間の数は無い）"
+      - "農林水産省が公式の X で紹介した、水 1 cm で卵を蒸しゆでにする方法の紹介記事（たっぷりの湯でゆでる時間ではなく、出どころも記事の引用）"
+    reason: "食材と調理法ごとの、基準の厚さで中まで温まる時間と柔らかくなる時間、厚さによらない仕上がりまでの時間、卵をゆでる時間を、数を引いて示す一次情報は見つからなかった。基準の厚さ（at）も、その時間を測った厚さを示す一次情報が無いので、暫定の値とする"
+    covers:
+      - ingredients.Egg.estimates.heating.simmer.par
+      - ingredients.Egg.estimates.heating.simmer.done
+      - ingredients.Egg.estimates.heating.fry.par
+      - ingredients.Egg.estimates.heating.fry.done
+      - ingredients.Egg.estimates.heating.boil.done
+      - ingredients.Onion.estimates.heating.simmer.heatUp
+      - ingredients.Onion.estimates.heating.simmer.at
+      - ingredients.Onion.estimates.heating.simmer.soften
+      - ingredients.Onion.estimates.heating.fry.heatUp
+      - ingredients.Onion.estimates.heating.fry.at
+      - ingredients.Onion.estimates.heating.fry.soften
+      - ingredients.Carrot.estimates.heating.simmer.heatUp
+      - ingredients.Carrot.estimates.heating.simmer.at
+      - ingredients.Carrot.estimates.heating.simmer.soften
+      - ingredients.Potato.estimates.heating.simmer.heatUp
+      - ingredients.Potato.estimates.heating.simmer.at
+      - ingredients.Potato.estimates.heating.simmer.soften
+      - ingredients.Cabbage.estimates.heating.fry.done
+      - ingredients.Cabbage.estimates.heating.simmer.done
+      - ingredients.BeanSprouts.estimates.heating.fry.done

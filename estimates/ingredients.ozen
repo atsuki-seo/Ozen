@@ -22,12 +22,12 @@ extend ingredient Onion {
     heating {
       simmer {
         heatUp: 3..5 min @source(provisional)
-        at: 10 mm
+        at: 10 mm @source(provisional)
         soften: 5..10 min @source(provisional)
       }
       fry {
         heatUp: 2..4 min @source(provisional)
-        at: 3 mm
+        at: 3 mm @source(provisional)
         soften: 3..8 min @source(provisional)
       }
     }
@@ -39,7 +39,7 @@ extend ingredient Carrot {
     heating {
       simmer {
         heatUp: 4..6 min @source(provisional)
-        at: 20 mm
+        at: 20 mm @source(provisional)
         soften: 8..12 min @source(provisional)
       }
     }
@@ -51,7 +51,7 @@ extend ingredient Potato {
     heating {
       simmer {
         heatUp: 4..6 min @source(provisional)
-        at: 20 mm
+        at: 20 mm @source(provisional)
         soften: 8..12 min @source(provisional)
       }
     }
