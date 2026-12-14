@@ -1,5 +1,6 @@
+info NAM006 localOverride level-axis.ozen:9:1-9:58 args=["freeze", "std.prelude"]: local override
 error NAM013 unknownArgument level-axis.ozen:18:28-18:46 args=["heatUp", "until"]: unknown argument
 error TYP023 untilTarget level-axis.ozen:20:36-20:47 args=["cookHot", "heat >= hot"]: until target
 warning SCH012 durationUnknown level-axis.ozen:22:18-22:45 args=["simmer"]: duration unknown
-result error errors=2 warnings=1 infos=0
+result error errors=2 warnings=1 infos=1
 exit 1

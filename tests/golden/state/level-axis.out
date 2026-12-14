@@ -1,3 +1,4 @@
+info NAM006 localOverride level-axis.ozen:9:1-9:58 args=["freeze", "std.prelude"]: local override
 info SCH009 criticalPath level-axis.ozen:11:8-11:13 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

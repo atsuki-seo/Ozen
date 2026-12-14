@@ -25,6 +25,7 @@
 {"name":"season","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null},{"name":"with","type":"Food<Seasoning>","default":null}],"output":"x<surface has coated(with)>","requires":["hands"],"variants":[],"provisional":true},
 {"name":"blend","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x<form: blended>","requires":["Blending"],"variants":[],"provisional":true},
 {"name":"chill","module":"std.prelude","params":[{"name":"x","type":"Food","default":null},{"name":"time","type":"Time in 0 s<..","default":null}],"output":"x<temp: chilled>","requires":["Chilling"],"variants":[],"provisional":false},
+{"name":"freeze","module":"std.prelude","params":[{"name":"x","type":"Food","default":null},{"name":"time","type":"Time in 0 s<..","default":null}],"output":"x<temp: frozen>","requires":["Freezing"],"variants":[],"provisional":false},
 {"name":"rest","module":"std.prelude","params":[{"name":"x","type":"Food","default":null},{"name":"time","type":"Time in 0 s<..","default":null}],"output":"x","requires":[],"variants":[],"provisional":false},
 {"name":"plate","module":"std.prelude","params":[{"name":"x","type":"Food","default":null}],"output":null,"requires":["hands","Vessel"],"variants":[],"provisional":true},
 {"name":"layer","module":"std.prelude","params":[{"name":"x","type":"Food<shell != intact>","default":null}],"output":"x","requires":["hands","Vessel"],"variants":[],"provisional":true},

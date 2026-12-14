@@ -1,3 +1,4 @@
+info NAM006 localOverride temperature-negative.ozen:1:1-4:2 args=["freeze", "std.prelude"]: local override
 info SCH009 criticalPath temperature-negative.ozen:5:8-5:17 args=["0 s"]: critical path
-result ok errors=0 warnings=0 infos=1
+result ok errors=0 warnings=0 infos=2
 exit 0

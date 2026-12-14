@@ -1,5 +1,6 @@
+info NAM006 localOverride level-compare.ozen:9:1-9:58 args=["freeze", "std.prelude"]: local override
 info SCH009 criticalPath level-compare.ozen:13:8-13:13 args=["150 s"]: critical path
 error TYP006 stateRequired level-compare.ozen:20:18-20:29 args=["serveHot", "x", "a |> reheat"]: state required
 error TYP006 stateRequired level-compare.ozen:26:18-26:19 args=["serveCold", "x", "d"]: state required
-result error errors=2 warnings=0 infos=1
+result error errors=2 warnings=0 infos=2
 exit 1
