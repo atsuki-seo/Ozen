@@ -1,0 +1,31 @@
+// args: check
+dish CabbageSoup {
+  liquid: true
+}
+dish ColdSalad {
+  serve: chilled
+}
+recipe cabbageSoup -> CabbageSoup {
+  ingredients {
+    cabbage: 200 g
+    water: 400 ml
+  }
+  let soup = simmer([cabbage |> cut(style: roughChop), water], 10 min)
+}
+recipe tomatoSalad -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+  }
+  let salad = tomato |> wash |> cut(style: slice) |> chill(30 min)
+}
+menu dinner {
+  let rested = make cabbageSoup |> rest(1 min)
+  let flakes = buy Cornflakes 10 g
+  let topped = combine([make tomatoSalad, flakes])
+  let plain = make tomatoSalad
+  serve main {
+    plate perPerson on FlatPlate { rested }
+    plate perPerson on FlatPlate { topped }
+    plate perPerson on FlatPlate { plain }
+  }
+}
