@@ -1670,6 +1670,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `toss(x)`, or `toss` after a pipe | `toss()` | `mix` | `mix(x)` |
 | `safeDoneness: par` inside `props` | `props.safeDoneness` | `minDoneness` | the field `minDoneness: par`; an ingredient that writes neither is served safely at `done` when it is `Hazard` and at `raw` otherwise |
 | `ingredient Nori : Vegetable, RawEdible`, a `trait`'s supertrait `RawEdible`, or `traits: RawEdible` in a part | `RawEdible` | `minDoneness: raw` | `minDoneness: raw` in the `props` of the ingredient or the part; `RawEdible` in `Food<RawEdible>` and in a `rule` stays, and holds for a food whose `minDoneness` is `raw` |
+| `alias OnionSoup = Mixture<contains Onion>`, or an alias of `Assembly<...>` | `alias of a mixture` | `dish` | a dish whose `food` is the type, named after `->`: `dish OnionSoup { food: Mixture<contains Onion> }`; an alias of one food with states or parts, or of candidates, stays |
 
 The forms of action definitions changed too, without a diagnostic of their own: a food
 parameter is `x: Food<...>` instead of a one-letter type, the output names the parameter

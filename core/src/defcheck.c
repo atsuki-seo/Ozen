@@ -1610,6 +1610,18 @@ static void extension(checker *k, ozni_index decl) {
   }
 }
 
+static void alias_of_mixture(checker *k, ozni_index target) {
+  bool union_type = own(k, target)->kind == OZNI_N_UnionType;
+  for (ozni_index c = union_type ? own(k, target)->first : target; c != 0; c = union_type ? own(k, c)->next : 0) {
+    const ozni_node *n = own(k, c);
+    ozni_str name = text(k, n->text);
+    if (n->kind == OZNI_N_TypeRef && (is(name, LANG(Mixture)) || is(name, LANG(Assembly)))) {
+      ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_ALIAS_SPEC);
+      report_at(k, OZNI_D_SYN_removedSyntax, n->span.start, n->span.start + name.len, removed.args, 2);
+    }
+  }
+}
+
 static void declaration(checker *k, ozni_index decl) {
   ozni_node_kind kind = own(k, decl)->kind;
   if (kind == OZNI_N_Extend && own(k, decl)->text2 != 0) {
@@ -1669,6 +1681,7 @@ static void declaration(checker *k, ozni_index decl) {
       target = own(k, target)->next;
     }
     if (target != 0) {
+      alias_of_mixture(k, target);
       written_type(k, target);
     }
   }
