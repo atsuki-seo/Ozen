@@ -18,7 +18,7 @@ test('until is written as the stage the food reaches, with the estimated time', 
 });
 
 test('the subject of until in a mixture is its first ingredient below the stage', () => {
-  assert.match(recipe('ja', 'eggSoup'), /^\d\. 溶き卵、水を、卵が半熟になるまで弱火で煮る（約 1〜2 分）。$/m);
+  assert.match(recipe('ja', 'eggSoup'), /^\d\. 溶き卵、水を、卵が半熟になるまで弱火で煮る（約 156〜300 秒）。$/m);
 });
 
 test('the parameter until of a signature is not an argument of the step', () => {
