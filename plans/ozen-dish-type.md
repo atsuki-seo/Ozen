@@ -1341,6 +1341,7 @@ change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gates P0 and P1 (one push): `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2172 contexts, 64315 runs, 0 differ, 0 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `d3a986b6`; ci.yml run 49186790805 and agents.yml run 49186790849 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2237 contexts, 66753 runs, 0 differ, 13481 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `6857516f`; ci.yml run 49214101253 and agents.yml run 49214101259 succeeded.
+- Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2258 contexts, 67513 runs, 0 differ, 14039 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `633f7601`; ci.yml run 49234976853 and agents.yml run 49234976781 succeeded.
 - Changed output: tests/golden/typeargs/alias-states.ozen | * | new golden: an alias's target names no axis (NAM001), a value not of its axis or has on an axis that is not a set (TYP013), also inside contains (S82)
 - Changed output: tests/golden/result/written-states.ozen | * | new golden: a result type with a name that is no axis or a value not of its axis gives NAM001 or TYP013 and no TYP019 or TYP026 (S83)
 - Changed output: tests/golden/menus/buy-states.ozen | * | new golden: the states of a buy in a body are checked, the axis and value names (NAM001, TYP013) and the arguments of a value (NAM001, TYP001) (S58)
