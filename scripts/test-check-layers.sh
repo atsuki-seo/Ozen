@@ -194,6 +194,11 @@ printf 'dir\tcore/src/chk.c\tozni_out\tP3\tthe plan of the ledger moved its site
 expect plan-p3-refused 1 ' 1 malformed$'
 
 fresh
+printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
+printf 'dir\tcore/src/chk.c\tozni_out\tP4\tthe plan of the dish type has ended\n' >> "$r/scripts/layer-exceptions.txt"
+expect plan-p4-refused 1 ' 1 malformed$'
+
+fresh
 printf 'core/src/base.c\tbase\n' >> "$r/scripts/layers.txt"
 expect layers-duplicate 1 ' [1-9][0-9]* malformed$' "core/src/base.c: listed twice"
 
