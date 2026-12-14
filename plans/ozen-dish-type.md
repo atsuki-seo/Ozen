@@ -1331,6 +1331,10 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/state/level-compare.ozen | * | the golden declares an action freeze of its own, which now overrides the std's freeze (NAM006) (S92)
 - Changed output: tests/golden/state/level-effect-lower.ozen | * | the golden declares an action freeze of its own, which now overrides the std's freeze (NAM006) (S92)
 - Changed output: tests/golden/until/level-axis.ozen | * | the golden declares an action freeze of its own, which now overrides the std's freeze (NAM006) (S92)
+- Changed output: tests/golden/actiondef/signature-until.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
+- Changed output: tests/golden/api/local-not-listed.ozen | as-written: check --format json --emit definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
+- Changed output: tests/golden/estimates/definitions-section.ozen | as-written: debug definitions | the registry gains TYP041 and ASM012 (S74); then the registry gains TYP042 and the std gains enum ServeTemp (S39, S74); then the std gains freeze (S92)
+- Changed output: tests/golden/api/signatures-json.ozen | as-written: check --format json --emit signatures | the std gains freeze (S92)
 
 ---
 
