@@ -2,6 +2,6 @@
 type MyOptions : Options {
   check bigCrew: cooks <= 2 else warn
 }
-kitchen today : MyOptions {
+options today : MyOptions {
   cooks: 3
 }

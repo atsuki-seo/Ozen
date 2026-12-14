@@ -6,7 +6,7 @@ type MyOptions : Options {
 type Kid : Diner {
   avoid: [Egg]
 }
-kitchen today : MyOptions {
+options today : MyOptions {
   cooks: 1
   spice: 2
   diners: [Kid, Diner]

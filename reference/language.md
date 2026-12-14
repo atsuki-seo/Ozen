@@ -1375,7 +1375,7 @@ default (`= 1`), as `type Options` in `std`. A type can extend another
 
 A check runs on the options block that `--options` selects, when the block's type is the type
 of the check or extends it. An options block of your own type is written
-`kitchen NAME : TYPE { ... }`. The condition compares two values with `<`, `<=`, `>` or `>=`; a
+`options NAME : TYPE { ... }`. The condition compares two values with `<`, `<=`, `>` or `>=`; a
 value is a number, a quantity, a field of the block such as `cooks` (its default when the block
 leaves it out), or `kitchen.ENTRY.FIELD`. A check that reads `kitchen` runs only with a kitchen.
 When the condition does not hold, the check reports a diagnostic with its own code and name at
@@ -1398,7 +1398,7 @@ type HomeOptions : Options {
   check TYP901 bigCrew: cooks <= 2 else warn
 }
 
-kitchen today : HomeOptions {
+options today : HomeOptions {
   cooks: 3
 }
 ```
@@ -1415,7 +1415,7 @@ type HomeOptions : Options {
   check bigCrew: cooks <= 2 else warn
 }
 
-kitchen today : HomeOptions {
+options today : HomeOptions {
   cooks: 3
 }
 ```

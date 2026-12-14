@@ -5,6 +5,6 @@ type Base : Options {
 type Left : Base {}
 type Right : Base {}
 type Both : Left, Right {}
-kitchen today : Both {
+options today : Both {
   cooks: 3
 }

@@ -5,6 +5,6 @@ type MyOptions : Options {
   check TYP903 noOven: kitchen.has(Oven) else warn
   check TYP904 fine: cooks <= 2 else info
 }
-kitchen today : MyOptions {
+options today : MyOptions {
   cooks: 3
 }

@@ -4,7 +4,7 @@ type Base : Options {
 }
 type Mine : Base {
 }
-kitchen today : Mine {
+options today : Mine {
   cooks: 1
 }
 kitchen home {
