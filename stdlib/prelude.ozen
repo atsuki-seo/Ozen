@@ -109,7 +109,6 @@ trait RoundFish : Fish {
     }
   }
 }
-trait Dish
 trait Liquid
 trait Sauce : Liquid
 trait HoldsLiquid

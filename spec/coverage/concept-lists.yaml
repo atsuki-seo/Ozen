@@ -76,7 +76,6 @@ entries:
   - {kind: trait, id: Light}
   - {kind: trait, id: Fatty}
   - {kind: trait, id: RoundFish}
-  - {kind: trait, id: Dish}
   - {kind: trait, id: Liquid}
   - {kind: trait, id: Sauce}
   - {kind: trait, id: HoldsLiquid}
