@@ -1658,7 +1658,7 @@ reserved, and a name spelled like one of them is `reservedWord`.
 | `before any use` in a `rule` | `before any use` | `wash` | the case without a target: `rule r after Hazard: wash` |
 | a `uses` line that ends with `for 2 min` | `uses for` | `takes` | `takes 2 min` on its own line |
 | `steps { ... }` inside a `variant` | `steps in variant` | `takes` | the duration of the variant with `takes` |
-| a `kitchen` declared with the type `Options` | `kitchen : Options` | `options` | `options NAME { ... }` |
+| a `kitchen` declared with the type `Options` or a type that extends it | `kitchen : Options` | `options` | `options NAME { ... }`, or `options NAME : TYPE { ... }` for a type of one's own |
 | `heating { ... }` inside `props` | `props.heating` | `estimates` | the section in `estimates { heating { ... } }` |
 | `hardness: soft` inside `props` | `props.hardness` | `estimates` | the field in `estimates { hardness: soft }` |
 | `takes heating(x, simmer, 2)` | `heating()` | `until:` | `until:` on the heating step, whose time the estimates give |

@@ -1557,8 +1557,14 @@ static void kitchen(checker *k, ozni_index decl) {
     return;
   }
   if (type != nullptr && !is(text(k, type->text), LANG(Kitchen))) {
-    if (ozni_defcheck_find_decl(k, k->mod, type->text, &named) &&
-        !(nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), OZNI_N_Type, 0))) {
+    if (!ozni_defcheck_find_decl(k, k->mod, type->text, &named)) {
+      return;
+    }
+    if (nd(k, named.file, named.node)->kind == OZNI_N_Type && descends(k, named, LANG(Options), OZNI_N_Type, 0)) {
+      ozni_removed_row_args removed = ozni_removed_args(OZNI_RM_KITCHEN_OPTIONS);
+      uint32_t start = own(k, decl)->span.start, end = start + (uint32_t)strlen(ozni_decl_word(OZNI_N_Kitchen));
+      report_at(k, OZNI_D_SYN_removedSyntax, start, end, removed.args, 2);
+    } else {
       ozni_str args[2] = {word(LANG(Kitchen)), text(k, type->text)};
       report(k, OZNI_D_TYP_type, type, args, 2);
     }
