@@ -9,8 +9,10 @@ recipe diced(size: Length = 4 mm) -> FineDice {
 menu dinner {
   let fine = make diced
   let coarse = make diced(size: 8 mm)
+  let coarser = make diced(size: 10 mm)
   serve fine {
     plate perPerson on FlatPlate { fine }
     plate perPerson on FlatPlate { coarse }
+    plate perPerson on FlatPlate { coarser }
   }
 }

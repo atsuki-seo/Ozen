@@ -1,5 +1,6 @@
 info SCH009 criticalPath made-twice.ozen:5:8-5:13 args=["300 s"]: critical path
+error TYP019 outputMismatch made-twice.ozen:5:38-5:46 args=["diced", "Carrot<form: pieces(dice, 10 mm), skin: removed>"] via made-twice.ozen:12:17-12:40: output mismatch
 error TYP019 outputMismatch made-twice.ozen:5:38-5:46 args=["diced", "Carrot<form: pieces(dice, 8 mm), skin: removed>"] via made-twice.ozen:11:16-11:38: output mismatch
 info SCH009 criticalPath made-twice.ozen:9:6-9:12 args=["360 s"]: critical path
-result error errors=1 warnings=0 infos=2
+result error errors=2 warnings=0 infos=2
 exit 1
