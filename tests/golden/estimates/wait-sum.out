@@ -5,6 +5,13 @@ info SCH009 criticalPath wait-sum.ozen:9:8-9:18 args=["9480 s"]: critical path
 warning EST014 hazardWait wait-sum.ozen:14:15-14:35 args=["Chicken", "9000 s", "7200 s"]: hazard wait
 info SCH009 criticalPath wait-sum.ozen:16:8-16:14 args=["18480 s"]: critical path
 warning EST014 hazardWait wait-sum.ozen:20:16-20:37 args=["Chicken", "9000..18000 s", "7200 s"]: hazard wait
+info SCH009 criticalPath wait-sum.ozen:22:8-22:16 args=["14880 s"]: critical path
+warning EST014 hazardWait wait-sum.ozen:26:16-26:32 args=["Chicken", "14400 s", "7200 s"]: hazard wait
+info SCH009 criticalPath wait-sum.ozen:28:8-28:15 args=["22680 s"]: critical path
+warning EST014 hazardWait wait-sum.ozen:31:15-31:31 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+warning EST014 hazardWait wait-sum.ozen:33:16-33:31 args=["Chicken", "10800 s", "7200 s"]: hazard wait
+info SCH009 criticalPath wait-sum.ozen:35:8-35:18 args=["11430 s"]: critical path
+warning EST014 hazardWait wait-sum.ozen:39:14-39:42 args=["Egg", "10800 s", "7200 s"]: hazard wait
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
-result ok errors=0 warnings=3 infos=4
+result ok errors=0 warnings=7 infos=7
 exit 0
