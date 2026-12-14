@@ -171,7 +171,7 @@ its section's `thickness` thick, and `at` thick when the section has none; one i
 a size (`tear`), and one of another form (blended, dissolved, clumped, foam), counts as `at`
 thick. The time of the step goes from the smallest lower end to the
 largest upper end over its ingredients. An onion cut `cut(roughChop, 10 mm)` and simmered
-`until: doneness >= done` takes `3..5 min × (10 ÷ 10)² + 5..10 min`, so the step is reported as
+`until: doneness >= done` takes `1..1.5 min × (10 ÷ 10)² + 7..13.5 min`, so the step is reported as
 `ASM010` with the arguments `simmer`, `480..900 s` and `heating`. The range of the argument is
 in whole seconds, rounded outward; the step keeps the exact value.
 
@@ -249,9 +249,9 @@ whose upper end is below the lower end of the time of one that is still `raw`, t
 `EST001`, with the heated ingredient and the raw one: the heated one will be overcooked before
 the raw one is done. A step gets at most one, for the first such pair. Times that overlap, or
 whose ends are equal, give nothing, and an ingredient without data for the action or without
-`doneness` is not compared. A heated onion cut `cut(slice, 3 mm)` (`316..627 s` by `simmer`)
-simmered with a raw carrot cut `cut(roughChop, 20 mm)` (`720..1080 s`) is `EST001` with `Onion`
-and `Carrot`; with a raw carrot cut `cut(roughChop, 10 mm)` (`540..810 s`), it gives nothing.
+`doneness` is not compared. A heated onion cut `cut(slice, 3 mm)` (`425..819 s` by `simmer`)
+simmered with a raw carrot cut `cut(roughChop, 25 mm)` (`855..1283 s`) is `EST001` with `Onion`
+and `Carrot`; with a raw carrot cut `cut(roughChop, 20 mm)` (`720..1080 s`), it gives nothing.
 
 ### Liquid mixtures (`EST002`)
 

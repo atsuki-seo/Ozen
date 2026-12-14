@@ -21,14 +21,14 @@ extend ingredient Onion {
     thickness: 60..80 mm @source(provisional)
     heating {
       simmer {
-        heatUp: 3..5 min @source(provisional)
+        heatUp: 1..1.5 min @source(provisional)
         at: 10 mm @source(provisional)
-        soften: 5..10 min @source(provisional)
+        soften: 7..13.5 min @source(provisional)
       }
       fry {
-        heatUp: 2..4 min @source(provisional)
+        heatUp: 5..10 s @source(provisional)
         at: 3 mm @source(provisional)
-        soften: 3..8 min @source(provisional)
+        soften: 295..710 s @source(provisional)
       }
     }
   }

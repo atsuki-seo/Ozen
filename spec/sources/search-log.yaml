@@ -643,3 +643,20 @@ searches:
     reason: "常温に置いてよい時間の上限 2 時間を、政府の指針の CDC が数を引いて示している。estimates/sources.ozen の cdcPreventingFoodPoisoning として宣言し、waitLimit の出典にした。FSIS の同じ 2 時間は本文を引けなかったので出典にしない"
     covers:
       - property.waitLimit
+  - date: "2026-12-15"
+    queries:
+      - "じゃがいも 丸ごと 水から ゆでる 分 農林水産省 OR 農畜産業振興機構 OR 北海道庁"
+      - "whole potato boiling time to center temperature minutes measured diameter mm heat penetration study"
+    consulted:
+      - "農林水産省のいももちのレシピとソラニンの解説（maff.go.jp。竹串で柔らかさを確かめるとだけあり、丸ごとゆでる時間の数は無い）"
+      - "レシピサイトの丸ごとのじゃがいものゆで方（沸騰後に弱中火で約 25 分。レシピサイトで一次情報ではない）"
+      - "ペルーのじゃがいもを 70 ℃の液で温めた研究（熱拡散率 約 1.49×10⁻⁷ m²/s を測ったが、液は沸騰していない）、Yang ら 2015 Food Chemistry（皮つきの丸ごとを 100 ℃で 50 分か 60 分ゆでた条件で、大きさと中まで温まる時間は無い）"
+    reason: "丸ごとのたまねぎ・にんじん・じゃがいもを煮る時間を数で示す一次情報は見つからなかった。太さ（thickness）は暫定のまま。たまねぎの暫定の値は、時間の大半を厚さの 2 乗で伸びる heatUp に置いていたので、丸ごと煮ると 6780..19800 s、丸ごと炒めると 48180..171147 s になっていた。野菜の熱拡散率（約 1.4〜1.5×10⁻⁷ m²/s）では、厚さ 10 mm の薄切りの中まで温まる時間は約 1 分、3 mm を返しながら炒めると数秒なので、基準の厚さでの合計（煮る 8..15 min、炒める 300..720 s）を変えずに heatUp を 1..1.5 min と 5..10 s にし、残りを soften に移した。丸ごと煮ると 2580..6570 s、丸ごと炒めると 2295..7821 s になる。計算から決めた値で一次情報ではないので、暫定とする"
+    covers:
+      - ingredients.Onion.estimates.heating.simmer.heatUp
+      - ingredients.Onion.estimates.heating.simmer.soften
+      - ingredients.Onion.estimates.heating.fry.heatUp
+      - ingredients.Onion.estimates.heating.fry.soften
+      - ingredients.Onion.estimates.thickness
+      - ingredients.Carrot.estimates.thickness
+      - ingredients.Potato.estimates.thickness

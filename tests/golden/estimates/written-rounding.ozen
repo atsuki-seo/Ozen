@@ -1,9 +1,9 @@
 // args: check
 recipe atFloor {
   ingredients { onion: 1 pcs }
-  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(316 s)
+  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(425 s)
 }
 recipe belowFloor {
   ingredients { onion: 1 pcs }
-  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(315 s)
+  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(424 s)
 }
