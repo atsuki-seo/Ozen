@@ -1,8 +1,9 @@
 # The estimates
 
 The language checks what a recipe writes. The estimates guess what it leaves out: the time of
-a heating step written with `until:` and no time, whether the ingredients added to a pot cook
-evenly, and whether a plated mixture holds enough liquid to spill. They are a stage of their
+a heating step written with `until:` and no time, whether a written heating time is long enough
+for its food, whether the ingredients added to a pot cook evenly, and whether a plated mixture
+holds enough liquid to spill. They are a stage of their
 own: it runs after each dish is checked and before its schedule, reads the values and the
 plates, and reports only its own diagnostics. Turning it off changes nothing else that `ozen`
 reports.
@@ -22,6 +23,7 @@ reports.
 | `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 | `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize` that is not a length above 0 |
+| `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -198,6 +200,23 @@ A step whose ingredients have no such data, or whose `until:` names a vague valu
 has no time: `SCH012`, with the estimates on or off. `ozen debug record` gives a time estimated
 this way the origin `estimate`; with the record checks on (`--record`), no time is estimated,
 and such a step is `SCH012`.
+
+### Written times (`EST013`)
+
+A heating step written with a time, such as `simmer(5 min)`, is compared with the time of each
+ingredient it heats whose `doneness` before the step is below the value the step gives it, read
+from the same data as the time of `until:`: the field named by that value, or the model for
+`done`. The rise of a liquid is not added. If the written time's upper end is below an
+ingredient's lower end, rounded down to a whole second, the step is `EST013 shortHeating`, a
+warning, with the action, the ingredient, the written time and the ingredient's time, both in
+whole seconds as for `ASM010`. Among such ingredients the one with the largest lower end is
+named, and a step gets one `EST013`. A written time that reaches the lower end gives nothing,
+however long it is; an ingredient already at the value, or without data for the action and the
+value, is not compared. A step written with a time and `until:` is compared with its written
+time, and a time that fails its own check is not compared. With the record checks on, the
+comparison is made as without them. An onion cut `cut(roughChop, 10 mm)` and simmered for `1 s`
+is `EST013` with `simmer`, `Onion`, `1 s` and `480..900 s`; simmered for `4..7 min`, with
+`240..420 s` in place of `1 s`; simmered for `8 min` or `5..9 min`, it gives nothing.
 
 ### The order of adding (`EST001`)
 

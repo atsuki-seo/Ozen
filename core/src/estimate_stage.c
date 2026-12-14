@@ -75,6 +75,18 @@ static void estimate_order(sema *s, ozni_est_request *r) {
   }
 }
 
+static void estimate_written(sema *s, ozni_est_request *r) {
+  ozni_est_written w;
+  ozni_estimate_written(s, s->c, s->pr, r->action, r->parts, r->n, r->time, &w);
+  r->found = w.found;
+  if (w.found) {
+    ozni_estimates_note(s->c, &w.used);
+    ozni_str args[4] = {S(s, r->action), S(s, r->types[w.leaf]), ozni_estimate_seconds(s->c, r->time),
+                        ozni_estimate_seconds(s->c, w.range)};
+    emit(s, r, OZNI_D_EST_shortHeating, args, 4);
+  }
+}
+
 static void estimate_liquid(sema *s, const ozni_est_request *r) {
   const ozni_est_request *f = ozni_table_get(s->est_requests, r->flow);
   if (!f->found) {
@@ -101,6 +113,8 @@ void ozni_sema_estimate_stage(sema *s) {
       ozni_est_flow flow = ozni_estimate_flow(r->volumes, r->n);
       r->found = flow != OZNI_EST_FLOW_NONE;
       r->lowered = flow == OZNI_EST_FLOW_MAY;
+    } else if (r->kind == OZNI_EST_WRITTEN) {
+      estimate_written(s, r);
     } else {
       estimate_liquid(s, r);
     }

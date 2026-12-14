@@ -23,6 +23,13 @@ typedef struct ozni_est_until {
   ozni_est_sources used;
 } ozni_est_until;
 
+typedef struct ozni_est_written {
+  bool found;
+  uint32_t leaf;
+  ozni_ival range;
+  ozni_est_sources used;
+} ozni_est_written;
+
 typedef struct ozni_est_order {
   bool found;
   uint32_t heated;
@@ -37,6 +44,8 @@ bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr
                              const ozni_est_part *part, ozni_est_sources *used, ozni_ival *out);
 void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
                          ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
+void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
+                           const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_written *out);
 typedef enum ozni_est_fault : uint8_t {
   OZNI_EST_FAULT_NONE,
   OZNI_EST_FAULT_KIND,
@@ -46,6 +55,7 @@ typedef enum ozni_est_fault : uint8_t {
 ozni_est_fault ozni_estimate_value(struct sema *s, ozni_index file, ozni_index holder, const ozni_dimvec *want,
                                    ozni_qty *out);
 uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args);
+ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v);
 typedef enum ozni_est_flow : uint8_t { OZNI_EST_FLOW_NONE, OZNI_EST_FLOW_MAY, OZNI_EST_FLOW_SURE } ozni_est_flow;
 
 void ozni_estimate_order(struct sema *s, ozni_ctx *c, const ozni_project *pr, const ozni_est_leaf *leaves, uint32_t n,

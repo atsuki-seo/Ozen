@@ -165,3 +165,4 @@ SAF:soilServed
 TYP:concentrationMismatch
 ASM:massUnknown
 TYP:serveTemperature
+EST:shortHeating

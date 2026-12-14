@@ -322,6 +322,20 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
   }
 }
 
+void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
+                           const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_written *out) {
+  *out = (ozni_est_written){0};
+  for (uint32_t i = 0; i < n; i++) {
+    ozni_est_sources used = {0};
+    ozni_ival v;
+    if (parts[i].stage == 0 || !ozni_estimate_leaf_time(s, c, pr, action, parts[i].stage, &parts[i], &used, &v) ||
+        ozni_rat_cmp(time.hi, ozni_rat_floor(v.lo)) >= 0 || (out->found && ozni_rat_cmp(v.lo, out->range.lo) <= 0)) {
+      continue;
+    }
+    *out = (ozni_est_written){.found = true, .leaf = i, .range = v, .used = used};
+  }
+}
+
 static int hardness(const reading *r, const ozni_est_leaf *leaf) {
   ozni_index file, section, ef, en;
   if (!leaf->doneness || leaf->file == UINT32_MAX ||
@@ -397,9 +411,8 @@ void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used) {
   }
 }
 
-uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
-  ozni_estimates_note(c, &e->used);
-  ozni_rat lo = ozni_rat_floor(e->range.lo), hi = ozni_rat_ceil(e->range.hi);
+ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v) {
+  ozni_rat lo = ozni_rat_floor(v.lo), hi = ozni_rat_ceil(v.hi);
   ozni_buf b = {.a = c->allocator};
   put_whole(&b, lo);
   if (ozni_rat_cmp(lo, hi) != 0) {
@@ -412,8 +425,13 @@ uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str actio
     c->oom = true;
   }
   ozni_buf_discard(&b);
+  return ozni_intern_get(c->names, range);
+}
+
+uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
+  ozni_estimates_note(c, &e->used);
   args[0] = action;
-  args[1] = ozni_intern_get(c->names, range);
+  args[1] = ozni_estimate_seconds(c, e->range);
   args[2] = (ozni_str){"heating", 7};
   return 3;
 }

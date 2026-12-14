@@ -298,6 +298,7 @@ export const ARG_KINDS = {
   concentrationMismatch: ['name', 'ingredient', 'quantity', 'quantity'],
   massUnknown: ['ingredient', 'name'],
   serveTemperature: ['name', 'value', 'value'],
+  shortHeating: ['action', 'ingredient', 'duration', 'duration'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 155 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 156 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -934,6 +934,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: TYP
 - Severity: error
 - Message: <arg1> is to be served <arg2> by its dish, but a food in it is <arg3>; chill or freeze it before plating
+
+## EST013 `shortHeating`
+
+- Category: EST
+- Severity: warning
+- Message: <arg1> for <arg3> is shorter than the <arg4> that the <arg2> needs by the estimates; heat it longer, or check that it is cooked through
 
 ## Retired codes
 

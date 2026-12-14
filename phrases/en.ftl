@@ -386,6 +386,7 @@ diag-serve-temperature = { $arg4 ->
     [annotation] { $arg1 } is to be served { $arg2 } by its dish, but an annotation of its plate holds it { $arg3 }; remove the annotation, or write the one that agrees with the dish
    *[food] { $arg1 } is to be served { $arg2 } by its dish, but a food in it is { $arg3 }; chill or freeze it before plating
 }
+diag-short-heating = { $arg1 } for { $arg3 } is shorter than the { $arg4 } that the { $arg2 } needs by the estimates; heat it longer, or check that it is cooked through
 
 ## Text parts
 heading-ingredients = Ingredients

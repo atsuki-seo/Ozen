@@ -16,6 +16,7 @@ UNITS = {"s": 1, "min": 60, "h": 3600, "mm": 1, "cm": 10, "min/L": Fraction(60, 
 MODEL = ("heatUp", "at", "soften")
 VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? ([\w/]+)$")
 ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 
 CUTS = [
     ("", None),
@@ -141,14 +142,33 @@ def cases(sections, rates=None, heated=()):
     return out
 
 
+def written(found):
+    out = []
+    for name, action, cut, stage, want, heat in found:
+        lo = int(want.split("..")[0].split()[0])
+        if heat or lo < 3:
+            continue
+        for time, short in ((f"{lo - 1} s", True), (f"{lo} s", False), (f"1..{lo - 1} s", True),
+                            (f"{lo - 1}..{lo} s", False)):
+            out.append((name, action, cut, stage, time, [action, name, time, want] if short else None))
+    return out
+
+
 def prep(name, action):
     if name == "Egg":
         return [] if action == "boil" else ["crack"]
     return ["peel"]
 
 
-def program(found):
-    lines, at = [], {}
+def program(found, timed=()):
+    lines, at, wat = [], {}, {}
+    for k, (name, action, cut, stage, time, _) in enumerate(timed):
+        var = name[0].lower() + name[1:]
+        food = " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
+        until = "" if stage == "done" else f", until: doneness >= {stage}"
+        lines += [f"recipe timed{k} {{", f"  ingredients {{ {var}: 1 pcs }}",
+                  f"  let out = {food} |> {action}(time: {time}{until})", "}"]
+        wat[len(lines) - 1] = k
     for k, (name, action, cut, stage, _, heat) in enumerate(found):
         var = name[0].lower() + name[1:]
         food = " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
@@ -160,7 +180,7 @@ def program(found):
             have = f"{var}: 1 pcs"
         lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
-    return "\n".join(lines) + "\n", at
+    return "\n".join(lines) + "\n", at, wat
 
 
 def main():
@@ -170,17 +190,21 @@ def main():
     ap.add_argument("package")
     a = ap.parse_args()
     found = cases(package(a.package), rise_times(a.package), heated_actions(a.std))
-    text, at = program(found)
+    timed = written(found)
+    text, at, wat = program(found, timed)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
             f.write(text)
         out = subprocess.run([os.path.abspath(a.ozen), "check", "oracle.ozen"], cwd=tmp, capture_output=True,
                              text=True).stdout
-    got = {}
+    got, short = {}, {}
     for line in out.splitlines():
         m = ASM010.match(line)
         if m and int(m.group(1)) in at:
             got.setdefault(at[int(m.group(1))], []).append(json.loads(m.group(2)))
+        m = EST013.match(line)
+        if m and int(m.group(1)) in wat:
+            short.setdefault(wat[int(m.group(1))], []).append(json.loads(m.group(2)))
     differ = 0
     for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
@@ -188,7 +212,13 @@ def main():
             differ += 1
             label = f"{name} {action} {cut or 'uncut'} until {stage}" + (f" with water, heat {heat}" if heat else "")
             print(f"{label}: want {json.dumps([action, want, 'heating'])}, got {json.dumps(args)}", file=sys.stderr)
-    print(f"oracle: {len(found)} cases, {differ} differ")
+    for k, (name, action, cut, stage, time, want) in enumerate(timed):
+        args = short.get(k, [])
+        if args != ([want] if want else []):
+            differ += 1
+            label = f"{name} {action} {cut or 'uncut'} to {stage} for {time}"
+            print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
+    print(f"oracle: {len(found) + len(timed)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
 

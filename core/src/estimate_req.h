@@ -16,6 +16,7 @@ typedef struct ozni_est_part {
   bool liquid;
   bool cold;
   bool hot;
+  ozni_index stage;
   ozni_qty size;
   ozni_qty volume;
 } ozni_est_part;
@@ -33,7 +34,7 @@ typedef struct ozni_est_volume {
   bool liquid;
 } ozni_est_volume;
 
-enum { OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID };
+enum { OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID, OZNI_EST_WRITTEN };
 
 typedef struct ozni_est_request {
   uint8_t kind;
@@ -58,6 +59,7 @@ typedef struct ozni_est_request {
   uint32_t flow;
   uint32_t first;
   uint32_t n;
+  ozni_ival time;
   const ozni_est_part *parts;
   const ozni_est_leaf *leaves;
   const ozni_est_volume *volumes;

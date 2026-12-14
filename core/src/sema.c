@@ -4523,6 +4523,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   }
   food *out = nullptr;
   bool no_value = false, lost = false;
+  const food *heated = nullptr;
   ozni_index output = 0;
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Output) {
@@ -4570,6 +4571,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       lost = true;
     } else if (out != nullptr) {
       ozni_sema_apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
+      heated = params[from].f;
       ozni_sema_absorb(s, out, from, afile, anode, params, pnames, argnodes, np, file, call);
       ozni_sema_hold_inputs(s, out, params[from].f, from, afile, anode, params, pnames, pnodes, np);
       out->altered = true;
@@ -4614,6 +4616,11 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       r->file = file;
       r->at = call;
       r->heat = heat_argument(s, params, np);
+    }
+  }
+  for (uint32_t k = 0; heated != nullptr && out != nullptr && k < np; k++) {
+    if ((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known) {
+      ozni_sema_written_time(s, file, call, act, heated, out, params[k].q.v);
     }
   }
   ozni_index hk = holding_kind(s, afile, anode);
