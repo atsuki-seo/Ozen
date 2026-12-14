@@ -13,6 +13,7 @@ failed=0
 
 fresh() {
   libraries=(--std "$work/case/std")
+  tables=(--table "$work/case/table.def")
   rm -rf "$work/case"
   mkdir -p "$work/case/std/units" "$work/case/core"
   cat > "$work/case/std/prelude.ozen" <<'EOF'
@@ -98,7 +99,7 @@ check() {
   local out status=0
   git -C "$work/case" add -A
   git -C "$work/case" rm -q --cached --ignore-unmatch core/untracked.c
-  out=$(python3 -B "$checker" --table "$work/case/table.def" "${libraries[@]}" --core "$work/case/core" \
+  out=$(python3 -B "$checker" "${tables[@]}" "${libraries[@]}" --core "$work/case/core" \
     --allow "$work/case/allow.txt" 2> "$work/err") || status=$?
   if [ "$status" != "$want_exit" ] || [ "$(tail -n 1 <<< "$out")" != "$want_line" ] ||
      { [ -n "$want_err" ] && ! grep -qF -- "$want_err" "$work/err"; }; then
@@ -166,6 +167,40 @@ libraries+=(--std "$work/case/estimates")
 echo 'static bool f(Str name) { return str_is(name, "medium"); }' >> "$work/case/core/sema.c"
 check "a literal that names a value of the second folder" 1 \
   "lang-items: 20 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "medium"'
+
+second_table() {
+  mkdir -p "$work/case/estimates"
+  printf 'enum Hardness { soft, medium, hard }\nproperty riseTime = { low: 10 min/L }\n' > "$work/case/estimates/prelude.ozen"
+  printf '%s\n' 'OZNI_LANG(riseTime, property, _, "the time to boil a volume")' > "$work/case/core/estimate_items.def"
+  libraries+=(--std "$work/case/estimates")
+  tables+=(--table "$work/case/core/estimate_items.def")
+}
+
+fresh
+second_table
+echo 'static const char *rise = "riseTime";' >> "$work/case/core/sema.c"
+check "a literal that names a row of the second table" 1 \
+  "lang-items: 18 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "riseTime"'
+
+fresh
+second_table
+check "the rows of a second table" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+
+fresh
+second_table
+echo 'OZNI_LANG(waitLimit, property, _, "the longest wait")' >> "$work/case/core/estimate_items.def"
+check "a row of the second table that the library does not declare" 1 \
+  "lang-items: 19 rows, 1 not declared, 0 literals outside the table and the allow list" "not declared: waitLimit (property)"
+
+fresh
+second_table
+echo 'OZNI_LANG(strict, property, _, "listed in both tables")' >> "$work/case/core/estimate_items.def"
+check "a row listed in both tables" 2 "" "strict is listed twice"
+
+fresh
+second_table
+: > "$work/case/core/estimate_items.def"
+check "a second table without rows" 2 "" "no row in $work/case/core/estimate_items.def"
 
 fresh
 libraries+=(--std "$work/case/estimates")

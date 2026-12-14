@@ -45,8 +45,8 @@ def lines_of(path, seen=()):
             yield path, n, line
 
 
-def rows_of(table):
-    rows = []
+def rows_of(table, rows):
+    before = len(rows)
     for path, n, line in lines_of(table):
         if not line.strip() or line.lstrip().startswith("//"):
             continue
@@ -61,7 +61,7 @@ def rows_of(table):
         if (name, kind, owner) in rows or (kind != "value" and any(name == n and k != "value" for n, k, _ in rows)):
             fail(f"{path}:{n}: {name} is listed twice")
         rows.append((name, kind, owner))
-    if not rows:
+    if len(rows) == before:
         fail(f"no row in {table}")
     return rows
 
@@ -164,13 +164,15 @@ def literals(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--table", required=True)
+    ap.add_argument("--table", required=True, action="append", help="a table of items; give it again for each table")
     ap.add_argument("--std", required=True, action="append", help="a library folder; give it again for each folder")
     ap.add_argument("--core", required=True)
     ap.add_argument("--allow", required=True)
     args = ap.parse_args()
 
-    rows = rows_of(args.table)
+    rows = []
+    for table in args.table:
+        rows_of(table, rows)
     decls, values = set(), {}
     for folder in args.std:
         found, found_values = library(folder)
@@ -208,9 +210,9 @@ def main():
                             capture_output=True, text=True)
     if listed.returncode != 0:
         fail(f"git ls-files failed in {args.core}")
-    table = os.path.realpath(args.table)
+    tables = {os.path.realpath(t) for t in args.table}
     files = sorted(p for p in (os.path.join(args.core, f) for f in listed.stdout.split("\n") if f and "/" not in f)
-                   if os.path.isfile(p) and os.path.realpath(p) != table)
+                   if os.path.isfile(p) and os.path.realpath(p) not in tables)
     if not any(p.endswith((".c", ".h")) for p in files):
         fail(f"no C file in {args.core}")
     in_table = {name for name, _, _ in rows}
