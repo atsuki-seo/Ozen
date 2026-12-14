@@ -2,7 +2,7 @@ error NAM001 undefined alias-states.ozen:2:24-2:30 args=["nosuch"]: undefined
 error TYP013 axisValue alias-states.ozen:3:33-3:39 args=["form", "nosuch"]: axis value
 error TYP013 axisValue alias-states.ozen:4:24-4:39 args=["form", "has pieces"]: axis value
 error TYP013 axisValue alias-states.ozen:5:43-5:49 args=["form", "nosuch"]: axis value
-error NAM001 undefined alias-states.ozen:6:39-6:45 args=["nosuch"]: undefined
+error NAM001 undefined alias-states.ozen:6:44-6:50 args=["nosuch"]: undefined
 info SCH009 criticalPath alias-states.ozen:8:8-8:11 args=["360 s"]: critical path
 result error errors=5 warnings=0 infos=1
 exit 1
