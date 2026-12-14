@@ -86,8 +86,11 @@ which `ozen` holds beside `std`. Its definitions are visible in every module, an
 `estimates` is reserved for it. Its other names, such as `riseTime`, are not reserved by the
 language, but a project does best to treat them as reserved: a definition of the project with
 the same name replaces the package's (`EST007`, an info), and so changes the estimates, and a
-later version of the package may add a name that one of the project's meets. An ingredient's
-data is its `estimates` section:
+later version of the package may add a name that one of the project's meets. The names stay
+visible with the estimates off: `property limit = waitLimit` passes with `--estimates off`, and
+the sources the package declares in `estimates/sources.ozen` can be named by the `@source` of
+a project's own data, so a name the package gains turns a reference that was `NAM001` into one
+that passes. An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
 ```ozen
