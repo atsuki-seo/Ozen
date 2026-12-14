@@ -1213,6 +1213,7 @@ change §3, §4 and §5 directly.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gates P0 and P1 (one push): `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2172 contexts, 64315 runs, 0 differ, 0 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `d3a986b6`; ci.yml run 49186790805 and agents.yml run 49186790849 succeeded.
 
 ---
 
