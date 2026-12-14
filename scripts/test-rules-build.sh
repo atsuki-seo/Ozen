@@ -216,7 +216,7 @@ import os, sys
 a = sys.argv[1:]
 if "--make-variants" in a:
     d = a[a.index("--make-variants") + 1]
-    for v in ("empty", "scaled", "broken"):
+    for v in ("empty", "scaled", "broken", "no-properties", "typo-key"):
         os.makedirs(os.path.join(d, v))
     sys.exit(0)
 target = a[-1]
@@ -238,6 +238,8 @@ kind=new
   echo '#!/bin/sh'
   if [ "$kind" = broken ] && [ -z "$FAKE_BROKEN_CLEAN" ]; then
     echo 'echo "warning EST008 x"; echo "result ok errors=0 warnings=1 infos=0"'
+  elif [ "$kind" = typo-key ] && [ -z "$FAKE_TYPO_CLEAN" ]; then
+    echo 'echo "warning EST003 x"; echo "result ok errors=0 warnings=1 infos=0"'
   else
     echo 'echo "result ok errors=0 warnings=0 infos=0"'
   fi
@@ -245,9 +247,10 @@ kind=new
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 16 checks, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 16 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 16 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-pass 0 "api-estimates-layer: 24 checks, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 24 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 24 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 24 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
 expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new

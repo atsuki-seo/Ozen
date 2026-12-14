@@ -239,7 +239,7 @@ def api_estimates_layer(r):
         steps = [["python3", "-B", "scripts/check-estimates-layer.py", "--make-variants", w + "/v"],
                  ["scripts/build-plain.sh", "HEAD", w + "/new"]]
         steps += [["scripts/build-plain.sh", "--estimates", "%s/v/%s" % (w, v), "HEAD", "%s/%s" % (w, v)]
-                  for v in ("empty", "scaled", "broken")]
+                  for v in ("empty", "scaled", "broken", "no-properties", "typo-key")]
         for s in steps:
             out, status = run(s)
             if status != 0:
@@ -249,19 +249,22 @@ def api_estimates_layer(r):
         broken, _ = run([w + "/broken/ozen", "debug", "std-check"])
         r.eq("EST008 of the broken package", 1, sum(1 for l in broken.split("\n") if " EST008 " in l))
         r.eq("broken package", "result ok errors=0 warnings=1 infos=0", last_line(broken))
+        typo, _ = run([w + "/typo-key/ozen", "debug", "std-check"])
+        r.eq("EST003 of the typo-key package", 1, sum(1 for l in typo.split("\n") if " EST003 " in l))
+        r.eq("typo-key package", "result ok errors=0 warnings=1 infos=0", last_line(typo))
         n = sum(1 for _, _, fs in os.walk("tests/golden") for f in fs if f.endswith(".out"))
         r.ge1("golden outputs", n)
         layer = r"^layer: ([1-9][0-9]*) inputs, 0 differ$"
         blank = r"^layer: ([1-9][0-9]*) inputs, 0 differ, [0-9]+ skipped$"
         script = ["python3", "-B", "scripts/check-estimates-layer.py"]
         counted(r, "goldens", script + ["--ozen", OZ, "tests/golden"], layer, r"^tests/", want=n)
-        for v in ("empty", "scaled"):
+        for v in ("empty", "scaled", "no-properties", "typo-key"):
             counted(r, "goldens, variant " + v, script + ["--ozen", w + "/new/ozen", "--variant", "%s=%s/%s/ozen" % (v, w, v),
                                                           "tests/golden"], layer, r"^tests/", want=n)
         r.last("goldens, blanked inputs", script + ["--ozen", w + "/new/ozen", "--blank-input", "tests/golden"], blank, r"^tests/")
         _, got = counted(r, "samples", script + ["--ozen", OZ, "samples"], layer, r"^samples/")
         r.want("sample runs >= samples", got is not None and got >= len(glob.glob("samples/**/expect.yaml", recursive=True)), got)
-        for v in ("empty", "scaled"):
+        for v in ("empty", "scaled", "no-properties", "typo-key"):
             r.last("samples, variant " + v, script + ["--ozen", w + "/new/ozen", "--variant", "%s=%s/%s/ozen" % (v, w, v),
                                                       "samples"], layer, r"^samples/")
         r.last("samples, blanked inputs", script + ["--ozen", w + "/new/ozen", "--blank-input", "samples"], layer.replace("$", ", [0-9]+ skipped$"), r"^samples/")

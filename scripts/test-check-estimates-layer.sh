@@ -345,7 +345,8 @@ expect summary-last "$ok" 0 '^layer: '
 # The variants of a package.
 mkdir -p "$work/pkg"
 printf 'package est {\n  version: "0.1.0"\n}\n' > "$work/pkg/package.ozen"
-printf 'property nominalCutSize = {dice: 10 mm}\n' > "$work/pkg/prelude.ozen"
+printf 'property nominalCutSize = {dice: 10 mm}\nproperty riseTime = { low: 10 min/L, high: 4 min/L }\n' \
+  > "$work/pkg/prelude.ozen"
 {
   printf '// header\nextend ingredient Onion {\n  estimates {\n    heating {\n      simmer {\n'
   printf '        heatUp: 3..5 min @source(x)\n        at: 10 mm\n        soften: 4 min\n      }\n'
@@ -368,6 +369,19 @@ variants() {
 }
 cases=$((cases + 1))
 variants || { echo "FAIL make-variants"; failed=$((failed + 1)); }
+cases=$((cases + 1))
+{ ! grep -q riseTime "$work/vars/no-properties/prelude.ozen" && grep -qF 'property nominalCutSize = {dice: 10 mm}' \
+    "$work/vars/no-properties/prelude.ozen" && cmp -s "$work/pkg/ingredients.ozen" "$work/vars/no-properties/ingredients.ozen"; } ||
+  { echo "FAIL no-properties"; failed=$((failed + 1)); }
+cases=$((cases + 1))
+{ grep -qF 'property riseTime = { lowTypo: 10 min/L, high: 4 min/L }' "$work/vars/typo-key/prelude.ozen" &&
+    cmp -s "$work/pkg/ingredients.ozen" "$work/vars/typo-key/ingredients.ozen"; } ||
+  { echo "FAIL typo-key"; failed=$((failed + 1)); }
+mkdir -p "$work/norise"
+cp "$work/pkg/package.ozen" "$work/pkg/ingredients.ozen" "$work/norise/"
+cases=$((cases + 1))
+(cd "$work" && python3 -B "$checker" --make-variants "$work/norisevars" --package "$work/norise") >/dev/null 2>&1 \
+  && { echo "FAIL make-variants-no-rise-time"; failed=$((failed + 1)); }
 mkdir -p "$work/nopkg"
 cp "$work/pkg/package.ozen" "$work/nopkg/"
 cases=$((cases + 1))

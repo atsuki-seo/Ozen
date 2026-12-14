@@ -30,6 +30,8 @@ SPAN = re.compile(r"^(.*):(\d+):(\d+)-\d+:\d+$")
 AT_FIELD = re.compile(r"\bat:\s*[0-9.]+(?:\.\.[0-9.]+)?\s*(?:mm|cm)\b")
 TIME_VALUE = re.compile(r"(?<![\w.])([0-9]+(?:\.[0-9]+)?)(?:\.\.([0-9]+(?:\.[0-9]+)?))?(\s*)(min|s|h)\b")
 TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
+PROPERTY = re.compile(r"^property (?:riseTime|waitLimit) = [^\n]*\n?", re.M)
+RISE_KEY = re.compile(r"^(property riseTime = \{\s*)(\w+):", re.M)
 
 
 LAYERS = {}
@@ -382,10 +384,13 @@ def make_variants(package, out):
     found = {n: sections(t) for n, t in texts.items()}
     if not any(found.values()):
         sys.exit(f"check-estimates-layer: no estimates section in {package}")
-    broken_done = False
-    made = {"empty": {}, "scaled": {}, "broken": {}}
+    broken_done = typo_done = False
+    made = {"empty": {}, "scaled": {}, "broken": {}, "no-properties": {}, "typo-key": {}}
     for n in names:
         text, spans = texts[n], found[n]
+        made["no-properties"][n] = PROPERTY.sub("", text)
+        made["typo-key"][n] = RISE_KEY.sub(lambda m: f"{m.group(1)}{m.group(2)}Typo:", text, count=1)
+        typo_done = typo_done or made["typo-key"][n] != text
         drop = [blk for blk in top_blocks(text) if any(blk[0] <= a < blk[1] for a, _ in spans)]
         empty, last = "", 0
         for a, b in drop:
@@ -406,12 +411,14 @@ def make_variants(package, out):
         made["broken"][n] = broken + text[last:]
     if not broken_done:
         sys.exit(f"check-estimates-layer: no at field in {package}")
+    if not typo_done:
+        sys.exit(f"check-estimates-layer: no key of property riseTime in {package}")
     for kind, files in made.items():
         os.makedirs(os.path.join(out, kind), exist_ok=True)
         for n, text in files.items():
             with open(os.path.join(out, kind, n), "w", encoding="utf-8") as f:
                 f.write(text)
-    print(f"variants: {len(names)} files in {out}: empty, scaled, broken")
+    print(f"variants: {len(names)} files in {out}: empty, scaled, broken, no-properties, typo-key")
     return 0
 
 
@@ -589,7 +596,7 @@ def main():
     ap.add_argument("--time-codes", default=os.path.join(HERE, "..", "core", "src", "diag_times.def"))
     ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
     ap.add_argument("--blank-input", action="store_true", help="compare each input with its estimates sections blanked")
-    ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled and broken into DIR")
+    ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled, broken, no-properties and typo-key into DIR")
     ap.add_argument("dirs", nargs="*")
     a = ap.parse_args()
     if a.make_variants:
