@@ -1,0 +1,18 @@
+// args: check
+dish Soup {
+  concentration {
+    Salt: 0.5..1.5 %
+    Seasoning: 0.5..3 %
+    CookedRice: 0..10 %
+    Nosuch: 1..2 %
+    SoupBowl: 1..2 %
+    Miso: 3 g
+  }
+}
+recipe soup -> Soup {
+  ingredients {
+    water: 400 ml
+    salt: 4 g
+  }
+  let mixed = combine([water, salt])
+}

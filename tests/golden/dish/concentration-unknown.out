@@ -1,0 +1,6 @@
+info SCH009 criticalPath concentration-unknown.ozen:8:8-8:12 args=["0 s"]: critical path
+info ASM012 massUnknown concentration-unknown.ozen:8:16-8:24 args=["Miso", "soup"]: mass unknown
+info SCH009 criticalPath concentration-unknown.ozen:15:8-15:14 args=["180 s"]: critical path
+info ASM012 massUnknown concentration-unknown.ozen:15:18-15:26 args=["Wakame", "wakame"]: mass unknown
+result ok errors=0 warnings=0 infos=4
+exit 0

@@ -1,0 +1,14 @@
+info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+info TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %"]: concentration mismatch
+info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %"]: concentration mismatch
+info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+result error errors=1 warnings=0 infos=4
+exit 1
+info SCH009 criticalPath concentration.ozen:6:8-6:13 args=["900 s"]: critical path
+warning TYP041 concentrationMismatch concentration.ozen:6:17-6:26 args=["right", "Salt", "0.5..1.2 %", "0.459..0.544 %"]: concentration mismatch
+info SCH009 criticalPath concentration.ozen:14:8-14:13 args=["900 s"]: critical path
+error TYP041 concentrationMismatch concentration.ozen:14:17-14:26 args=["salty", "Salt", "0.5..1.2 %", "31.579..35.367 %"]: concentration mismatch
+info SCH009 criticalPath concentration.ozen:22:6-22:12 args=["960 s"]: critical path
+result error errors=1 warnings=1 infos=3
+exit 1

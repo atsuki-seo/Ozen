@@ -1,0 +1,36 @@
+// args: check
+dish OnionSoup {
+  concentration { Salt: 0.4..1.2 % }
+}
+dish Syrup {
+  concentration {
+    Salt: 1..2 %
+    Sugar: 98..99 %
+  }
+}
+dish PointSoup {
+  concentration { Salt: 0.725..1.2 % }
+}
+recipe inside -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 3 g
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+}
+recipe ends -> Syrup {
+  ingredients {
+    sugar: 99 g
+    salt: 1 g
+  }
+  let mixed = combine([sugar, salt])
+}
+recipe point -> PointSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 2..4 g
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+}

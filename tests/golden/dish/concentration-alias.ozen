@@ -1,0 +1,17 @@
+// args: check
+alias Meats = Pork | Beef
+dish MeatOnRice {
+  concentration {
+    CookedRice: 50..55 %
+    Meats: 25..30 %
+  }
+}
+recipe bowl -> MeatOnRice {
+  ingredients {
+    pork: 100 g
+    beef: 100 g
+  }
+  let cooked = buy CookedRice 400 g
+  let raw = buy Rice 100 g
+  let both = combine([cooked, raw, fry(pork, 3 min), fry(beef, 3 min)])
+}

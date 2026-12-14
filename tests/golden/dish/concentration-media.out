@@ -1,0 +1,7 @@
+info SCH009 criticalPath concentration-media.ozen:8:8-8:14 args=["900 s"]: critical path
+info SCH009 criticalPath concentration-media.ozen:18:8-18:16 args=["660 s"]: critical path
+error TYP041 concentrationMismatch concentration-media.ozen:18:20-18:32 args=["simmered", "Salt", "0.9..1.1 %", "0.332..0.333 %"]: concentration mismatch
+info SCH009 criticalPath concentration-media.ozen:26:8-26:12 args=["3180 s"]: critical path
+info SCH003 variantChosen concentration-media.ozen:32:16-32:49 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=1 warnings=0 infos=4
+exit 1

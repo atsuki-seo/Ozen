@@ -1,0 +1,29 @@
+// args: check
+// args: check --strict
+dish OnionSoup {
+  concentration { Salt: 0.5..1.2 % }
+}
+recipe right -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 3 g
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+}
+recipe salty -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 300 g
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), water, salt], 10 min)
+}
+menu dinner {
+  let mild = make right
+  let briny = make salty
+  serve mild {
+    plate perPerson on SoupBowl { mild }
+    plate perPerson on SoupBowl { briny }
+  }
+}

@@ -1,0 +1,34 @@
+// args: check
+dish SaltedCarrot {
+  concentration { Salt: 0.9..1.1 % }
+}
+dish SaltedRice {
+  concentration { Salt: 0.8..0.9 % }
+}
+recipe boiled -> SaltedCarrot {
+  ingredients {
+    carrot: 200 g
+    water: 400 ml
+    salt: 2 g
+  }
+  let hot = boilWater(water)
+  let cooked = boil(carrot |> wash |> cut(style: dice), hot, 5 min)
+  let dressed = combine([cooked, salt])
+}
+recipe simmered -> SaltedCarrot {
+  ingredients {
+    carrot: 200 g
+    water: 400 ml
+    salt: 2 g
+  }
+  let cooked = simmer([carrot |> wash |> cut(style: dice), water, salt], 5 min)
+}
+recipe rice -> SaltedRice {
+  ingredients {
+    rice: 150 g
+    water: 200 ml
+    salt: 3 g
+  }
+  let cooked = cookRice(soak(wash(rice)), water)
+  let dressed = combine([cooked, salt])
+}
