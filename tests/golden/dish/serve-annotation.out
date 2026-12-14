@@ -1,7 +1,9 @@
 info SCH009 criticalPath serve-annotation.ozen:5:8-5:19 args=["2160 s"]: critical path
-info SCH009 criticalPath serve-annotation.ozen:11:6-11:12 args=["2220 s"]: critical path
-error TYP042 serveTemperature serve-annotation.ozen:18:50-18:57 args=["frozenPlate", "chilled", "frozen"]: serve temperature
-error TYP042 serveTemperature serve-annotation.ozen:19:48-19:68 args=["warmPlate", "chilled", "warm"]: serve temperature
-error TYP042 serveTemperature serve-annotation.ozen:22:47-22:54 args=["frozenItem", "chilled", "frozen"]: serve temperature
-result error errors=3 warnings=0 infos=2
+info SCH009 criticalPath serve-annotation.ozen:14:8-14:16 args=["60 s"]: critical path
+info SCH009 criticalPath serve-annotation.ozen:20:6-20:12 args=["2220 s"]: critical path
+error TYP042 serveTemperature serve-annotation.ozen:29:50-29:57 args=["frozenPlate", "chilled", "frozen"]: serve temperature
+error TYP042 serveTemperature serve-annotation.ozen:30:48-30:68 args=["warmPlate", "chilled", "warm"]: serve temperature
+error TYP042 serveTemperature serve-annotation.ozen:33:47-33:54 args=["frozenItem", "chilled", "frozen"]: serve temperature
+error TYP042 serveTemperature serve-annotation.ozen:34:49-34:57 args=["chilledIce", "frozen", "chilled"]: serve temperature
+result error errors=4 warnings=0 infos=3
 exit 1

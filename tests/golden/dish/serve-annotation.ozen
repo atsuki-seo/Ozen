@@ -8,17 +8,30 @@ recipe tomatoSalad -> ColdSalad {
   }
   let salad = tomato |> wash |> cut(style: slice) |> chill(30 min)
 }
+dish IceDessert {
+  serve: frozen
+}
+recipe iceCream -> IceDessert {
+  ingredients {
+    ice: VanillaIce 100 g
+  }
+  let scooped = rest(ice, 1 min)
+}
 menu dinner {
   let frozenPlate = make tomatoSalad
   let warmPlate = make tomatoSalad
   let pipingPlate = make tomatoSalad
   let chilledPlate = make tomatoSalad
   let frozenItem = make tomatoSalad
+  let chilledIce = make iceCream
+  let frozenIce = make iceCream
   serve main {
     plate perPerson on SmallBowl { frozenPlate } @frozen
     plate perPerson on SmallBowl { warmPlate } @keepWarm(on: Stove)
     plate perPerson on SmallBowl { pipingPlate } @piping
     plate perPerson on SmallBowl { chilledPlate } @chilled
     plate perPerson on SmallBowl { frozenItem @frozen }
+    plate perPerson on SmallBowl { chilledIce } @chilled
+    plate perPerson on SmallBowl { frozenIce } @frozen
   }
 }

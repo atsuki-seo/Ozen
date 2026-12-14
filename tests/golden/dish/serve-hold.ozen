@@ -15,17 +15,29 @@ recipe cucumberSalad -> ColdSalad {
   }
   let salad = cucumber |> wash |> chill(30 min)
 }
+dish IceDessert {
+  serve: frozen
+}
+recipe iceCream -> IceDessert {
+  ingredients {
+    ice: VanillaIce 100 g
+  }
+  let scooped = rest(ice, 1 min)
+}
 menu dinner {
   let tomatoes = make tomatoSalad
   let cucumbers = make cucumberSalad
+  let dessert = make iceCream
   serve main {
     plate perPerson on SmallBowl { tomatoes }
     plate perPerson on SmallBowl { cucumbers }
+    plate perPerson on SmallBowl { dessert }
   }
 }
 kitchen home {
   places {
     fridge: Fridge { capacity: 1 }
+    freezer: Freezer { capacity: 1 }
   }
 }
 options today {
