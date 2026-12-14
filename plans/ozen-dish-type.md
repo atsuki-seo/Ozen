@@ -443,8 +443,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
     `p4now/t11`); two recipes share one alias (probe 09c).
   - Plan 2 made `alias` the name of a state of one food: the std writes `alias CookedRice = Rice<doneness: done>` and
     `alias WhippedCream = Cream<form: foam>` (`stdlib/prelude.ozen:667`, `:591`) beside the candidate aliases
-    `Komagire` and `Karubi` (`:674`, `:675`). No tracked input writes an alias of `Mixture` or `Assembly`; 16 inputs
-    outside the std write an alias (candidates, states and parts).
+    `Komagire` and `Karubi` (`:674`, `:675`). No tracked input writes an alias of `Mixture` or `Assembly` (P2-1
+    then added one, moved at P4-2); 16 inputs outside the std write an alias (candidates, states and parts).
   - A check without a code is `TYP036` (C2; probe 10c); `check` in a recipe is still `SYN009` (probe 10a). A `check`
     in a type that does not extend `Options` never runs and gives nothing (probe `p4now/t5`); one golden has such a
     type with a coded check (`defs/check-no-code`, its check `smallCrew`, beside `bigCrew` without a code, `TYP036`),
@@ -699,6 +699,17 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   input change, and the only `.out` that change are the four that print the definitions. No renderer reads an axis's
   values or members, so `G-REND-TESTS` passes whatever they hold; `render --kind settings` of `samples/menuD` is the
   same before and after, byte for byte.
+- P4-1 (found): the parser keeps skipping `kitchen NAME : Options`; the checker of definitions (`kitchen` of
+  `core/src/defcheck.c`) gives the same `SYN018` of the row `KITCHEN_OPTIONS` at the word `kitchen` when the type
+  extends `Options` (`descends`), where it gave nothing, and the block keeps its meaning of an options block after the
+  error, as a removed conversion keeps its step (`removed/conversion`). The row's word and replacement stay, so only
+  the first and last cells of the reference's row change. `core/src/parse.c` and `core/src/resolve.c` do not change.
+- P4-2 (found): one tracked input wrote an alias of a mixture, against §3: `typeargs/alias-states`, added at P2-1
+  (`alias Inner = Mixture<contains Carrot<nosuch: x>>`, an undefined axis inside `contains`). It moves to the food of a
+  dish, which the same check of written types reads, so its `NAM001` stays and moves five columns. The checker of
+  definitions (`alias_of_mixture` of `core/src/defcheck.c`) gives `SYN018` at each `TypeRef` of the target, alone or a
+  candidate of a union, named `Mixture` or `Assembly` (lang items); the alias keeps its meaning after the error. The
+  kind `ALIAS` is an enumerator of `core/src/ast.h`; `core/src/parse.c` does not change.
 
 ---
 
@@ -922,6 +933,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 | goldens whose `picks` name a menu, a vessel, a kind or a trait | none at the range start (§3) | 3 | S60 |
 | the 11 goldens written `kitchen NAME : TYPE` with a type of options | the word `options`, same positions; their `debug ast` contexts print an options block | 3 | S64 |
 | `removed/*` goldens added for D12 and D14 | `SYN018` with the replacement | 4 | S67, S69 |
+| `typeargs/alias-states` (found at P4-2) | its alias of a mixture moves to a dish's `food`: the `NAM001` inside `contains` moves five columns | 4 | S71 |
 
 ---
 
@@ -1036,7 +1048,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | `G-DT-SAME` (the moved goldens have no line but their `debug ast` contexts); `git grep -nE '^kitchen [A-Za-z]+ *: *[A-Z]' -- '*.ozen' ':!tests/golden/removed'` lists only the blocks of `config/kitchen-annotation` and `defs/kitchen-forms` typed with `Kitchen`, `Cleanup`, `Trip`, `Nosuch` or `Onion` | S64 | P3-5 |
 | golden `defs/value-slots` (`--format json --emit definitions`); `G-API-SCHEMA`; `G-STD-STATIC`; `G-STD-LISTS`; `G-REND-TESTS` (the settings page) | S65, S66 | P3-6 |
 | goldens `removed/kitchen-typed-options`, `config/kitchen-plain` (existing form) | S67, S68 | P4-1 |
-| goldens `removed/alias-spec` (a `Mixture` and an `Assembly`), `decl/alias` (existing) | S69, S70 | P4-2 |
+| goldens `removed/alias-spec` (a `Mixture`, an `Assembly` and a candidate `Mixture`, beside aliases of a state, a part and candidates), `decl/alias` (existing) | S69, S70 | P4-2 |
 | `G-CORE-CURRENT-SYNTAX` | S71 | P4-1, P4-2 |
 
 The goldens that are green when added, because they pin a behaviour the plan keeps (S20's
@@ -1120,7 +1132,7 @@ is red when added, before the declaration exists, and needs no line.
 | S67 | not applied | golden `removed/kitchen-typed-options` | keep the row for `Options` only | P4-1 |
 | S68 | not applied | golden `config/kitchen-plain` | refuse every typed kitchen | P4-1 |
 | S69 | not applied | golden `removed/alias-spec` | skip the row for `Assembly` | P4-2 |
-| S70 | not applied | golden `decl/alias` (existing); the std's `CookedRice` and `Komagire` through `G-STD-CHECK` | refuse every alias with states | P4-2 |
+| S70 | not applied | golden `removed/alias-spec` (the aliases beside); golden `decl/alias` (existing; its `debug ast` prints no diagnostic of the checker); the std's `CookedRice` and `Komagire` through `G-STD-CHECK` | refuse every alias with states | P4-2 |
 | S71 | data | `G-CORE-CURRENT-SYNTAX` | leave one moved input in the old form | P4-1, P4-2 |
 | S72 | docs | `G-DOCS-EXAMPLES`; `grep -c '^## Dishes' reference/language.md` is 1 | an example whose output differs | P5-1 |
 | S73 | docs | `G-DOCS-REFERENCE` | edit `reference/diagnostics.md` by hand | P2-5, P2-6, P2-8, P3-2 |
@@ -1294,8 +1306,8 @@ each registered code shown by a golden).
 | P3-5 | P3-4 | the 11 goldens of §3, `reference/language.md` (two examples), `reference/ai-guide.md`, no `.out` (only the `debug ast` contexts of `G-DT-SAME` change) |
 | P3-6 | P3-5 | `core/src/defs.c` (the definitions' writer), `tools/stdcheck/common.py` (if §3.1 asks), `tests/golden/defs`, `tests/golden/**/*.out` (definitions) |
 | P3-7 | P3-1–P3-6 | — (push) |
-| P4-1 | P3-7 | `core/src/removed.def`, `core/src/parse.c`, `core/src/resolve.c`, `reference/language.md` (table of removed forms), `tests/golden/removed`, `tests/golden/config` |
-| P4-2 | P4-1 | `core/src/removed.def`, `core/src/parse.c`, `core/src/defcheck.c`, `reference/language.md` (table of removed forms), `tests/golden/removed` |
+| P4-1 | P3-7 | `core/src/defcheck.c`, `reference/language.md` (table of removed forms), `scripts/red-first-exceptions.txt`, `tests/golden/removed`, `tests/golden/config` |
+| P4-2 | P4-1 | `core/src/removed.def`, `core/src/ast.h`, `core/src/defcheck.c`, `reference/language.md` (table of removed forms), `tests/golden/removed`, `tests/golden/typeargs/alias-states.*` |
 | P4-3 | P4-1, P4-2 | — (push) |
 | P5-1 | P4-3 | `reference/language.md` (prose), `reference/ai-guide.md` (regenerated) |
 | P5-2 | P5-1 | `reference/estimates.md`, `docs/concept.md` |
@@ -1342,7 +1354,7 @@ change §3, §4 and §5 directly.
 - Phase gates P0 and P1 (one push): `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2172 contexts, 64315 runs, 0 differ, 0 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `d3a986b6`; ci.yml run 49186790805 and agents.yml run 49186790849 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2237 contexts, 66753 runs, 0 differ, 13481 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `6857516f`; ci.yml run 49214101253 and agents.yml run 49214101259 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DT-SAME` `compare: 2258 contexts, 67513 runs, 0 differ, 14039 allowed, 0 stale`; `G-DT-TIME` `time: ok`; push `633f7601`; ci.yml run 49234976853 and agents.yml run 49234976781 succeeded.
-- Changed output: tests/golden/typeargs/alias-states.ozen | * | new golden: an alias's target names no axis (NAM001), a value not of its axis or has on an axis that is not a set (TYP013), also inside contains (S82)
+- Changed output: tests/golden/typeargs/alias-states.ozen | * | new golden: an alias's target names no axis (NAM001), a value not of its axis or has on an axis that is not a set (TYP013), and a dish's food the same inside contains, written as an alias of a mixture until P4-2 (S82)
 - Changed output: tests/golden/result/written-states.ozen | * | new golden: a result type with a name that is no axis or a value not of its axis gives NAM001 or TYP013 and no TYP019 or TYP026 (S83)
 - Changed output: tests/golden/menus/buy-states.ozen | * | new golden: the states of a buy in a body are checked, the axis and value names (NAM001, TYP013) and the arguments of a value (NAM001, TYP001) (S58)
 - Changed output: tests/golden/removed/axis-prep.ozen | * | the result type writes the removed axis prep, so it is not compared and loses its TYP019 (D16, S83)
@@ -1492,6 +1504,8 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
 - Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast.no-spans | the options block is written options NAME : TYPE, so the AST prints an Options node where it printed Kitchen (S64)
 - Changed output: tests/golden/kitchen/check-package/crew.ozen | debug.ast.rules | the options block is written options NAME : TYPE, so the rules the parse used name options where they named kitchen (S64)
+- Changed output: tests/golden/removed/kitchen-typed-options.ozen | * | new golden: kitchen NAME : TYPE with a type that extends Options is SYN018 naming options, where the range start read it as an options block and options NAME : TYPE was SYN003 (S67)
+- Changed output: tests/golden/removed/alias-spec.ozen | * | new golden: an alias of Mixture or Assembly, alone or a candidate, is SYN018 naming dish, beside aliases of a state, a part and candidates that pass (S69, S70)
 
 ---
 
