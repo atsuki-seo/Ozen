@@ -79,11 +79,13 @@ static void estimate_written(sema *s, ozni_est_request *r) {
   ozni_est_written w;
   ozni_estimate_written(s, s->c, s->pr, r->action, r->parts, r->n, r->time, &w);
   r->found = w.found;
-  if (w.found) {
+  if (!w.found) {
+    return;
+  }
+  ozni_str args[4] = {S(s, r->action), S(s, r->types[w.leaf]), ozni_estimate_seconds(s->c, r->time),
+                      ozni_estimate_seconds(s->c, w.range)};
+  if (emit(s, r, OZNI_D_EST_shortHeating, args, 4)) {
     ozni_estimates_note(s->c, &w.used);
-    ozni_str args[4] = {S(s, r->action), S(s, r->types[w.leaf]), ozni_estimate_seconds(s->c, r->time),
-                        ozni_estimate_seconds(s->c, w.range)};
-    emit(s, r, OZNI_D_EST_shortHeating, args, 4);
   }
 }
 
