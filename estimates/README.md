@@ -7,7 +7,9 @@ recipe does not write:
 - [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, which no estimate
   reads since the order of adding compares heating times; `property nominalCutSize`, sizes of
   cut styles, which no estimate reads either: a cut written without a size is estimated at the
-  default size of `cut`. Both stay because their names are visible to the language. And
+  default size of `cut`. Both stay, and `nominalCutSize` keeps its checks (`EST010`,
+  `EST012`), because the package's names are visible to the language in every module, with
+  the estimates off too: removing one would change what a project that names it gets. And
   `property riseTime`, the time to bring a liquid to the boil at each heat; and `property
   waitLimit`, the longest time a hazardous food may wait in waiting steps in a row.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
