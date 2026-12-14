@@ -1,0 +1,6 @@
+info SCH009 criticalPath written-default.ozen:17:8-17:19 args=["181 s"]: critical path
+info SCH009 criticalPath written-default.ozen:21:8-21:19 args=["181 s"]: critical path
+warning EST013 shortHeating written-default.ozen:23:14-23:56 args=["quickBoil", "Taro", "1 s", "660..1020 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=unsourced
+result ok errors=0 warnings=1 infos=2
+exit 0

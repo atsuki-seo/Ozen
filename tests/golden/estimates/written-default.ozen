@@ -1,0 +1,24 @@
+// args: check
+action quickBoil(x: Food, time: Time in 0 s<.. = 1 s) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      quickBoil { heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min }
+    }
+  }
+}
+recipe defaultTime {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> quickBoil
+}
+recipe writtenTime {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> quickBoil(1 s)
+}
