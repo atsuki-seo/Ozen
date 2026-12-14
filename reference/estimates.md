@@ -62,7 +62,8 @@ estimates version=0.1.0 sources=provisional
 ```
 
 `version` is the version of the package `estimates`. `sources` names the `source` of each value
-that a reported diagnostic used, sorted: `provisional` for a value of the package that no
+that a diagnostic of the estimates used, sorted, including a diagnostic that a level such as
+`@allow` hides: `provisional` for a value of the package that no
 primary source gives yet, the name of a source declared in `estimates/sources.ozen` for one that
 a source gives (`waitLimit` cites `cdcPreventingFoodPoisoning`), and `unsourced` for a value of
 the project without `@source`; every value of the package has one. Values of `std`, such as
