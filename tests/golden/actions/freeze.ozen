@@ -1,0 +1,25 @@
+// args: check
+// args: debug ir
+dish IceDessert {
+  serve: frozen
+}
+recipe frozenCream -> IceDessert {
+  ingredients {
+    cream: 100 ml
+  }
+  let frozen = cream |> whip |> freeze(2 h)
+}
+recipe chilledCream -> IceDessert {
+  ingredients {
+    cream: 100 ml
+  }
+  let chilled = cream |> whip |> chill(2 h)
+}
+menu dessert {
+  let iced = make frozenCream
+  let cooled = make chilledCream
+  serve iced {
+    plate perPerson on SmallBowl { iced }
+    plate perPerson on SmallBowl { cooled }
+  }
+}

@@ -1,0 +1,30 @@
+info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled"]: serve temperature
+result error errors=1 warnings=0 infos=3
+exit 1
+ir frozenCream
+  %1 = in cream : Cream 100 ml
+  %2 = op whip %1 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
+  %3 = op freeze %2 time=7200 s : Cream<form: foam> -> Cream<form: foam, temp: frozen> 100 ml [Freezing; 7200 s; unattended]
+ir chilledCream
+  %1 = in cream : Cream 100 ml
+  %2 = op whip %1 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
+  %3 = op chill %2 time=7200 s : Cream<form: foam> -> Cream<form: foam> 100 ml [Chilling; 7200 s; unattended]
+ir dessert
+  %1 = in cream : Cream 100 ml
+  %2 = op whip %1 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
+  %3 = op freeze %2 time=7200 s : Cream<form: foam> -> Cream<form: foam, temp: frozen> 100 ml [Freezing; 7200 s; unattended]
+  %4 = in cream : Cream 100 ml
+  %5 = op whip %4 : Cream -> Cream<form: foam> 100 ml [hands, Whisk, MixingBowl; 180..360 s]
+  %6 = op chill %5 time=7200 s : Cream<form: foam> -> Cream<form: foam> 100 ml [Chilling; 7200 s; unattended]
+  wave 1
+  %7 = plate perPerson %3 dish=frozenCream on SmallBowl [hands, Vessel; 18..60 s]
+  %8 = plate perPerson %6 dish=chilledCream on SmallBowl [hands, Vessel; 18..60 s]
+info SCH009 criticalPath freeze.ozen:6:8-6:19 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:12:8-12:20 args=["7560 s"]: critical path
+info SCH009 criticalPath freeze.ozen:18:6-18:13 args=["7620 s"]: critical path
+error TYP042 serveTemperature freeze.ozen:23:36-23:42 args=["cooled", "frozen", "chilled"]: serve temperature
+result error errors=1 warnings=0 infos=3
+exit 1
