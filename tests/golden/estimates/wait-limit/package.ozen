@@ -1,3 +1,6 @@
 package limits {
   version: "1.0.0"
+  requires: {
+    rules: "1.0"
+  }
 }
