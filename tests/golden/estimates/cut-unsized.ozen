@@ -1,0 +1,13 @@
+// args: check
+recipe unsized {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)
+}
+recipe defaultSize {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 3 mm) |> simmer(until: doneness >= done)
+}
+recipe writtenSize {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
+}
