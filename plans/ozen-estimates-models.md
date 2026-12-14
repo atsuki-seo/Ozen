@@ -1303,7 +1303,7 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/done-any-size.ozen | * | new golden: the std's cabbage cut without a size or at 40 mm, simmered or fried until done, and bean sprouts fried, take their `done:` time whatever the size (D7, S10)
 - Changed output: tests/golden/estimates/direct-field.ozen | * | new golden: a project's `direct` is `EST003` with the estimates on and nothing with them off (D7, S11)
 - Changed output: tests/golden/sched/heat-direct-attribute.ozen | * | cabbage simmered until done is `ASM010` `180..360 s`, not `SCH012`: `SCH009`, the IR's time, the schedules and the JSON's sources (D7, S10)
-- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen | * | the cabbage's `done: 3..6 min` joins the step's `ASM010` (`180..840 s`, was `600..840 s`) and the schedule's slack (D7, S10)
+- Changed output: tests/golden/estimates/schedule-lowered-wash.ozen --kitchen home --options today --warn washInserted | * | the cabbage's `done: 3..6 min` joins the step's `ASM010` (`180..840 s`, was `600..840 s`) and the schedule's slack (D7, S10)
 - Changed output: tests/golden/defs/fields-forms.ozen | * | its `direct: 2 cm` is `EST003`, no longer `EST004`, with the estimates on; the input keeps it (D7, D22, S11)
 - Changed output: tests/golden/defs/fields-known.ozen | * | its `direct: 4..6 min` is `EST003` with the estimates on, with the line `estimates`; the input keeps it (D7, D22, S11)
 - Changed output: tests/golden/estimates/value-zero-done.ozen | * | its `direct: 0 min` is `EST003`, no longer `EST008`, with the estimates on; the input keeps it (D7, D22, S11)
