@@ -1,0 +1,4 @@
+error TYP037 checkForm check-plain-type.ozen:4:3-4:42 args=["crew", "Spec"]: check form
+error TYP037 checkForm check-plain-type.ozen:5:3-5:32 args=["pair", "Spec"]: check form
+result error errors=2 warnings=0 infos=0
+exit 1

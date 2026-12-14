@@ -1,0 +1,9 @@
+// args: check
+type Options {
+  cooks: Count = 1
+  check OZN901 crew: cooks >= 2 else warn
+}
+type Kitchen {
+  burners: Count = 1
+  check OZN902 burners: burners >= 2 else warn
+}

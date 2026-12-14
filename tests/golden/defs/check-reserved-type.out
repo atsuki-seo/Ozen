@@ -1,0 +1,4 @@
+error NAM024 reservedName check-reserved-type.ozen:2:1-5:2 args=["Options"]: reserved name
+error NAM024 reservedName check-reserved-type.ozen:6:1-9:2 args=["Kitchen"]: reserved name
+result error errors=2 warnings=0 infos=0
+exit 1

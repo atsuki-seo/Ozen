@@ -1,0 +1,12 @@
+// args: check
+type Spec {
+  cooks: Count = 1
+  check OZN901 crew: cooks >= 2 else warn
+  check OZN902 pair: cooks <= 2
+}
+type Base : Options {
+  check OZN903 base: cooks >= 1 else warn
+}
+type Mine : Base {
+  check OZN904 mine: cooks >= 1 else warn
+}
