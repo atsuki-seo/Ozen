@@ -1,7 +1,8 @@
 info SCH009 criticalPath decl.ozen:11:8-11:17 args=["900 s"]: critical path
 error TYP041 concentrationMismatch decl.ozen:11:34-11:43 args=["onionSoup", "Salt", "0.6..1.2 %", "0 %"]: concentration mismatch
 info SCH009 criticalPath decl.ozen:19:6-19:12 args=["960 s"]: critical path
-result error errors=1 warnings=0 infos=2
+error TYP042 serveTemperature decl.ozen:22:35-22:39 args=["soup", "chilled", "room"]: serve temperature
+result error errors=2 warnings=0 infos=2
 exit 1
 File decl.ozen
   Dish OnionSoup 3:1-10:2
