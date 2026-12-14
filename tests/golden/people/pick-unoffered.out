@@ -1,0 +1,6 @@
+info ASM004 unlimitedEquipment pick-unoffered.ozen:14:6-14:11: unlimited equipment
+error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["1", "salad", "Naan"]: pick unmatched
+error TYP031 pickUnmatched pick-unoffered.ozen:15:16-15:68 args=["2", "salad", "Naan"]: pick unmatched
+info ASM007 provisionalValue pick-unoffered.ozen:17:5-17:44 args=["plate"]: provisional value
+result error errors=2 warnings=0 infos=2
+exit 1
