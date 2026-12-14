@@ -590,7 +590,9 @@ here, by name:
 - Golden expectations write the std's version as `{{STD_VERSION}}` (`scripts/run-golden.sh:144`), and the estimates'
   literally: 89 outputs print `estimates version=0.1.0`, and the JSON of 81 outputs prints `"version":"0.1.0"` (the
   estimates' among others); the header of 15 bundle goldens prints `estimates: "0.1.0"`
-  (`tests/golden/bundle/*/expected.out:3`). Outside the goldens, `reference/estimates.md:56` and `:171` print the line
+  (14 `tests/golden/bundle/*/expected.out` and `tests/golden/estimates/bundle-extend/expected.out`), 180 output files
+  in all. The input `tests/golden/bundle/dish-bundled.ozen:4` writes a bundle header `estimates: "0.1.0"` too, which an
+  input keeps, so the commands of P1-4 read the outputs (`'tests/golden/*.out'`) only. Outside the goldens, `reference/estimates.md:56` and `:171` print the line
   (with `sources=provisional,unsourced`), `cli/README.md:167` prints a bundle header, and
   `tests/cli/es-line-build.sh:17` pins `estimates version=0.1.0 sources=provisional,unsourced` (`G-CLI-TESTS`); the
   bindings' and renderers' expectations do not.
@@ -641,7 +643,11 @@ here, by name:
 - P1-3: that no workflow, goal or script but `scripts/test-check-estimates-layer.sh` passes `--ir-base` or
   `--until-base` (`git grep -n -- '--ir-base\|--until-base'`); expected: none.
 - P1-4: whether a tool other than `scripts/run-golden.sh` reads a golden's expected output literally (`G-PLAT-WASM`'s
-  digest compares two programs' outputs, not the files); expected: none.
+  digest compares two programs' outputs, not the files); expected: none. Confirmed at P1-4: none.
+  `scripts/check-red-first.sh` runs `scripts/run-golden.sh`; `renderers/test/settings-servings-min.test.mjs` parses the
+  JSON of `tests/golden/api/types-json.out` and reads its `types`, not the version (the placeholder stays a JSON
+  string); `scripts/check-site-examples.py` matches lines of a golden output that print no estimates version;
+  `scripts/check-diag-registry.sh` reads the codes; the bindings compare with the native program's output.
 - P1-5: whether `scripts/compare-outputs.py`'s table of paths is checked against another list (the header's emits,
   `scripts/test-compare-outputs.sh`); the new paths are added wherever it is.
 - P2-1: the goldens and samples whose `ASM010`, `SCH009` or schedule changes when the size of a cut is the IR's
@@ -966,7 +972,7 @@ the package's data, independently of the goldens.
 | `scripts/test-check-layers.sh` cases `plan-p5-refused` (new), `exception-plan-p3`, `exception-used`, `exception-stale` (now naming `P6`) | S1 | P1-1 |
 | `G-EM-SAME` with no line; `G-EST-ORACLE`; `git grep -n 'ozni_estimate_leaf_time(' -- core/src` shows its definition and its call in `ozni_estimate_until` | S2, S6 | P1-2 |
 | S3's command (`git grep -n -- '--ir-base\|--until-base' -- scripts` lists nothing; `git grep -n 'nominal_sizes\|compare_until' -- scripts` lists nothing; `git grep -ln 'nominalCutSize\|heatUp' -- 'scripts/*.py'` lists `scripts/check-estimates-layer.py` (the variants that rewrite the text), `scripts/es-oracle.py` (the one reader of the values) and `scripts/rules_core.py` (the pattern of `G-CORE-ESTIMATES-SEPARATE`), and no other); `scripts/test-check-estimates-layer.sh` without the cases `base-*` and `until-*` | S3 | P1-3 |
-| `scripts/test-run-golden.sh` case `estimates-version` (a placeholder passes, a wrong literal fails); `scripts/test-rules-repo.sh` case `estimates-literal-in-golden` | S4 | P1-4 |
+| `scripts/test-run-golden.sh` cases `estimates-version` (a placeholder passes), `estimates-version-wrong`, `estimates-version-not-std`, `estimates-version-package` (the version of `estimates/package.ozen` without `--estimates-version`), `estimates-version-literal` (a wrong literal fails); `scripts/test-rules-repo.sh` cases `estimates-literal-in-golden`, `estimates-literal-in-json`, `estimates-literal-in-bundle-header`, `estimates-placeholder-in-json` (an input's bundle header is not read) | S4 | P1-4 |
 | `scripts/test-compare-outputs.sh` case `estimates-off-paths` (a program whose `check --record --estimates off` differs is reported on the path `check.record.estimates-off`) | S5 | P1-5 |
 | goldens `estimates/cut-unsized` (S7, S8 in one input), `estimates/cut-size-*` (their estimates without `nominalCutSize`), `estimates/nominal-name` (a project's `property mine = nominalCutSize` and `@allow(cutSizeKey)`, with and without `--estimates off`); `G-EST-ORACLE` | S7–S9 | P2-1 |
 | goldens `estimates/done-any-size` (the std's cabbage), `estimates/direct-field` (`EST003`) | S10, S11 | P2-2 |
@@ -1160,7 +1166,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P1-1 | `P5` leaves `PLANS`, the comment of `scripts/layer-exceptions.txt` and the cases of `scripts/test-check-layers.sh`; the case `plan-p5-refused` first (D20, S1) | its case fails at the parent and passes; `G-EM-NO-P5`; `G-CORE-LAYERS`; `G-REPO-SELFTESTS` |
 | P1-2 | `ozni_estimate_leaf_time` in `core/src/estimate.c`, called by `ozni_estimate_until` (D9, S2) | the grep of §5.2; `G-EST-ORACLE`; `G-API-ESTIMATES-LAYER`; `G-EM-SAME` with no line |
 | P1-3 | The modes `--ir-base` and `--until-base` leave `scripts/check-estimates-layer.py`, with their cases; the confirmation of §3.1 (D9, S3) | S3's command; `scripts/test-check-estimates-layer.sh`; `G-API-ESTIMATES-LAYER`; `G-REPO-SELFTEST-COVERAGE` |
-| P1-4 | The placeholder `{{ESTIMATES_VERSION}}`: `scripts/run-golden.sh`, `scripts/rules_repo.py` (`G-REPO-VERSION`), their self-tests, then the golden outputs and bundle headers; `tests/cli/es-line-build.sh` reads the version; the confirmation of §3.1 (D19, S4) | the cases of §5.2 fail at their parent and pass; `git grep -c 'estimates version=0\.1\.0' -- 'tests/golden/*.out'` and `git grep -l 'estimates: "0\.1\.0"' -- tests/golden` give nothing; `G-CLI-TESTS`; `G-CORE-GOLDEN`; `G-REPO-VERSION`; `G-EM-SAME` with no line |
+| P1-4 | The placeholder `{{ESTIMATES_VERSION}}`: `scripts/run-golden.sh`, `scripts/rules_repo.py` (`G-REPO-VERSION`), their self-tests, then the golden outputs and bundle headers; `tests/cli/es-line-build.sh` reads the version; the confirmation of §3.1 (D19, S4) | the cases of §5.2 fail at their parent and pass; `git grep -c 'estimates version=0\.1\.0' -- 'tests/golden/*.out'` and `git grep -l 'estimates: "0\.1\.0"' -- 'tests/golden/*.out'` give nothing (the input `tests/golden/bundle/dish-bundled.ozen` keeps its header, §3); `G-CLI-TESTS`; `G-CORE-GOLDEN`; `G-REPO-VERSION`; `G-EM-SAME` with no line |
 | P1-5 | The paths `check.record.estimates-off` and `build.estimates-off` of `scripts/compare-outputs.py`, with the case of its self-test and their sentence in `docs/gates.md`; the confirmation of §3.1 (D3, S5, S72) | its case fails at the parent and passes; `G-REPO-SELFTESTS`; `G-EM-LANG` (`lang: 0`) |
 | P1-6 | Phase gate | `G-EM-PUSH`, `G-EM-SAME` with no line, `G-EM-LANG`, `G-EM-TIME`, `G-EM-CI` |
 
@@ -1204,7 +1210,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P1-1 | P0-2 | `scripts/check-layers.py`, `scripts/layer-exceptions.txt`, `scripts/test-check-layers.sh` |
 | P1-2 | P0-2 | `core/src/estimate.c`, `core/src/estimate.h` |
 | P1-3 | P0-2 | `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh` |
-| P1-4 | P0-2 | `scripts/run-golden.sh`, `scripts/test-run-golden.sh`, `scripts/rules_repo.py`, `scripts/test-rules-repo.sh`, `tests/golden/**/*.out`, `tests/golden/bundle/*/expected.out`, `tests/cli/es-line-build.sh` |
+| P1-4 | P0-2 | `scripts/run-golden.sh`, `scripts/test-run-golden.sh`, `scripts/rules_repo.py`, `scripts/test-rules-repo.sh`, `tests/golden/**/*.out`, `tests/golden/bundle/*/expected.out`, `tests/cli/es-line-build.sh`, `docs/gates.md` (one sentence) |
 | P1-5 | P0-2 | `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `docs/gates.md` |
 | P1-6 | P1-1–P1-5 | — (push) |
 | P2-1 | P1-6 | `core/src/estimate.c`, `core/src/estimate_req.h`, `core/src/state.c`, `scripts/es-oracle.py`, `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
@@ -1222,8 +1228,8 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P4-4 | P4-3 | this file (the record) |
 | P4-5 | P4-4 | `estimates/package.ozen`, `reference/estimates.md` (two lines), `cli/README.md` (one line); then this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files |
 
-P1-1, P1-3, P1-4 and P1-5 touch files of their own and can run beside P1-2 (P1-5 and P2-4 both touch
-`docs/gates.md`, in different phases). From Phase 2 on, most tasks change `core/src/estimate.c`, the package, the
+P1-1, P1-3, P1-4 and P1-5 touch files of their own and can run beside P1-2 (P1-4 and P1-5 touch different paragraphs
+of `docs/gates.md`, and P2-4 touches it in a later phase). From Phase 2 on, most tasks change `core/src/estimate.c`, the package, the
 oracle or the goldens, and run in order. Each task that adds a golden green at its addition writes its line in
 `scripts/red-first-exceptions.txt` in a later commit (D4).
 
