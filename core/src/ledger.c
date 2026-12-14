@@ -423,27 +423,59 @@ static void liquid_order(sema *s, const ozni_node *item, ozni_index pf, ozni_ind
   }
 }
 
-bool ozni_sema_dish_liquid(sema *s, const food *f) {
+static bool dish_of(sema *s, const food *f, ozni_index *df, ozni_index *dn) {
   if (f->made_node == 0) {
     return false;
   }
-  ozni_index output = 0, df, dn;
+  ozni_index output = 0;
   for (ozni_index c = nd(s, f->made_file, f->made_node)->first; c != 0; c = nd(s, f->made_file, c)->next) {
     output = nd(s, f->made_file, c)->kind == OZNI_N_Output ? nd(s, f->made_file, c)->first : output;
   }
-  if (output == 0 || nd(s, f->made_file, output)->kind != OZNI_N_TypeRef ||
-      !ozni_sema_find_from(s, f->made_file, nd(s, f->made_file, output)->text, &df, &dn) ||
-      nd(s, df, dn)->kind != OZNI_N_Dish) {
-    return false;
-  }
+  return output != 0 && nd(s, f->made_file, output)->kind == OZNI_N_TypeRef &&
+         ozni_sema_find_from(s, f->made_file, nd(s, f->made_file, output)->text, df, dn) &&
+         nd(s, *df, *dn)->kind == OZNI_N_Dish;
+}
+
+static const ozni_node *dish_field(sema *s, ozni_index df, ozni_index dn, const char *name) {
   for (ozni_index c = nd(s, df, dn)->first; c != 0; c = nd(s, df, c)->next) {
     const ozni_node *cn = nd(s, df, c);
-    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), "liquid") && cn->first != 0 &&
-        nd(s, df, cn->first)->kind == OZNI_N_Bool && str_is(S(s, nd(s, df, cn->first)->text), "true")) {
-      return true;
+    if (cn->kind == OZNI_N_Field && str_is(S(s, cn->text), name) && cn->first != 0) {
+      return nd(s, df, cn->first);
     }
   }
-  return false;
+  return nullptr;
+}
+
+bool ozni_sema_dish_liquid(sema *s, const food *f) {
+  ozni_index df, dn;
+  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "liquid") : nullptr;
+  return v != nullptr && v->kind == OZNI_N_Bool && str_is(S(s, v->text), "true");
+}
+
+ozni_index ozni_sema_dish_serve(sema *s, const food *f) {
+  ozni_index df, dn;
+  const ozni_node *v = dish_of(s, f, &df, &dn) ? dish_field(s, df, dn, "serve") : nullptr;
+  return v != nullptr && v->kind == OZNI_N_Name &&
+                 (str_is(S(s, v->text), LANG_OF(temp, chilled)) || str_is(S(s, v->text), LANG_OF(temp, frozen)))
+             ? v->text
+             : 0;
+}
+
+void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f) {
+  ozni_index want = ozni_sema_dish_serve(s, f), seasoning = named(s, LANG(Seasoning));
+  for (uint32_t k = 0; want != 0 && k < leaves(f); k++) {
+    const food *one = leaf(f, k);
+    uint32_t naxes = ozni_sema_food_has(s, one, seasoning) ? 0 : one->naxes;
+    for (uint32_t a = 0; a < naxes; a++) {
+      const axis_state *st = &one->axes[a];
+      int limit = st->kind == AX_SET ? -1 : ozni_sema_axis_value_index(s, st, want);
+      if (limit < 0 || ozni_sema_axis_value_index(s, st, st->value) <= limit) {
+        continue;
+      }
+      ozni_str args[3] = {src_text(s, s->file, item), S(s, want), S(s, st->value)};
+      ozni_sema_diag_once(s, OZNI_D_TYP_serveTemperature, s->file, item, args, 3);
+    }
+  }
 }
 
 static bool put_share(ozni_buf *b, ozni_rat share) {

@@ -386,6 +386,7 @@ diag-cut-larger = { $arg1 }を { $arg2 } に切る指定が、丸ごとの大き
 diag-soil-served = { $arg1 }に土が付いたままです。洗うか皮をむいてから出してください
 diag-concentration-mismatch = { $arg1 }の{ $arg2 }の重さの割合は { $arg4 } で、料理の { $arg3 } に収まりません。分量か範囲を見直してください
 diag-mass-unknown = { $arg1 }の重さが分からないので、{ $arg2 }の重さの割合は判断していません。分量を重さで書くか、1 個の重さを与えてください
+diag-serve-temperature = { $arg1 }は{ $arg2 }で出す料理ですが、{ $arg3 }になっています。盛り付ける前に冷やすか凍らせて、料理の指定どおりに置いてください
 
 ## 文章の部品
 heading-ingredients = 材料

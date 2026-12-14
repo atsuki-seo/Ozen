@@ -270,7 +270,8 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   plate, with the value, the written temperature and the leaf's; a leaf without the axis is not judged. The ledger
   reads the declared effects only: a food is chilled by `chill`, frozen by `freeze`, or by its initial value, and a
   plate held in a fridge does not chill it. A leaf at room temperature mixed into a chilled food after `chill`
-  (a dressing) is `TYP042` until the mixture is chilled; a seasoning is not judged, so salting a chilled salad is not.
+  (cornflakes on a chilled salad) is `TYP042` until the mixture is chilled; a seasoning is not judged, so salting or
+  dressing a chilled salad is not (the std's `Dressing` is a `Seasoning`, §3).
   The std gains `action freeze(x: Food, time: Time in 0 s<..) -> x<temp: frozen>` (`uses Freezing`, `takes time
   @unattended`), as `chill` is for `chilled`. A plate of a value of a dish with `serve: chilled` waits in a `Chilling`
   unit as `@chilled` makes it wait, and `serve: frozen` as `@frozen`; an annotation on such a plate that disagrees
@@ -451,7 +452,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   - Plan 2's D12 gives a `temp` effect to `chill`, `warm` and `boilWater` only: a simmered soup and a fried pork print
     no `temp` (`room`, their initial value), a chilled tomato prints `temp: chilled`, warmed tofu `temp: warm` (probe
     `p4now/t1`). No action of the std freezes a food; `chill` of a food without the axis `temp` is `TYP027` (probe
-    `audit6/temp`). `Salt` and `Dressing` start `room`. A soup plated `@chilled` still passes (probe 11a); with
+    `audit6/temp`). `Salt` and `Dressing` start `room`, and both are `Seasoning`s (`stdlib/prelude.ozen:525`, `:566`). A soup plated `@chilled` still passes (probe 11a); with
     `-k home` the two `@chilled` plates hold the one-unit fridge and give `SCH005` (probe 11a's second and third
     runs). `piping` is `serveWithin(0..3 min)` and a chilled salad may be `@piping` (probe 11b).
   - 300 g of salt in 400 ml of water still passes (probe 12a): the mixture is `848.26..949.988 g`, and with 3 g of
@@ -613,6 +614,14 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   and the rest's for the lower. The share is printed in percent to three decimals; `TYP041` and `ASM012` are
   reported at the recipe's `-> NAME`, once per position and arguments. A food held after `absorbs:` is not yet a leaf
   of its own: its mass is in its holder's until P3-2 (S37).
+- P2-6 (found): the std's `Dressing` is a `Seasoning`, so the leaf of D10 added after chilling is not a dressing
+  (§4's S93 and §8 now name cornflakes). `serve` is a field of the kind `VALUE` whose type is the enum `ServeTemp`
+  (`TYP013` for another word). `ozni_sema_check_serve_temp` of `core/src/ledger.c` runs at each plated item after the
+  vessel check and reports `TYP042` at the item, as `TYP014` is, once per item and arguments. The lang items are the
+  values `chilled` and `frozen` of `temp`, the enum `ServeTemp` (its name is the type of the field in
+  `core/src/fields.def`) and the trait `Seasoning`; the axis `temp` is not one, since a row reserves its name
+  (`NAM024`) and `modules/import-shadows-axis` imports a user's action named `temp`: the axis judged is the leaf's
+  axis that is not a set and has the written value.
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
@@ -816,7 +825,7 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S92** `freeze(x, time)` gives `x<temp: frozen>`, uses a `Freezing` unit, and gives no `TYP039` beside `chill`
   (`debug std-check`).
 - **S93** A leaf without the axis `temp` and a `Seasoning` leaf are not judged by `serve:`: a chilled salad salted
-  after chilling gives no `TYP042`, and a dressing mixed in after chilling does.
+  or dressed after chilling gives no `TYP042`, and cornflakes mixed in after chilling do.
 - **S94** A check in a type whose name is reserved (`NAM024`) gives no `TYP037`.
 - **S95** A dish's check that reads `mass` of a value with a leaf of unknown mass gives `ASM012`, and the check does
   not run.
@@ -937,7 +946,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | goldens `dish/food-mismatch`, `dish/food-contains`, `dish/shared`, `dish/made-twice`, `dish/food-undefined`, `dish/entry` (`check`, and `check --entry` with `-s 4`; `build` of every check context is `G-API-EMIT-SAME`'s, since a golden that builds writes `out/`) | S13–S17, S87 | P2-3 |
 | goldens `dish/liquid-flat` (with and without `--estimates off`), `dish/liquid-bowl`, `dish/not-liquid`, `dish/liquid-order`, `dish/liquid-false-water` | S18–S23, S80, S89 | P2-4 |
 | goldens `dish/concentration-field`, `dish/concentration` (probe 12a's two recipes; `--strict`), `dish/concentration-bounds`, `dish/concentration-media`, `dish/concentration-unknown`, `dish/concentration-trait`, `dish/concentration-alias` | S27–S35, S91 | P2-5 |
-| goldens `dish/serve-field`, `dish/serve-chilled`, `dish/serve-frozen`, `dish/serve-held`, `dish/serve-leaves` (a leaf without `temp`, a salt and a dressing added after `chill`) | S39–S43, S93 | P2-6 |
+| goldens `dish/serve-field`, `dish/serve-chilled`, `dish/serve-frozen`, `dish/serve-held`, `dish/serve-leaves` (a leaf without `temp`, a salt and a dressing added after `chill`, and cornflakes) | S39–S43, S93 | P2-6 |
 | goldens `dish/serve-hold` (`-k home`, `--emit schedule`, `debug schedule`), `dish/serve-annotation` (`@frozen`, `@keepWarm`, `@piping`), `serve/chilled-no-dish` (probe 11a) | S44–S46, S90 | P2-7 |
 | golden `actions/freeze`; `G-STD-CHECK`; `G-STD-PHRASES`; `G-STD-LISTS` | S92 | P2-8 |
 | goldens `dish/check`, `dish/check-names`, `dish/check-report`, `dish/check-codes`, `dish/check-levels`, `dish/check-unknown` (a volume and a mass) | S47–S52, S54, S95 | P2-9 |
@@ -1226,8 +1235,8 @@ none of the identifiers of §3.1 is left alone.
 
 - Whether a dish served hot should be judged by the language, which needs `temp` effects on the heating actions that plan 2's D12 refused as a model of heating, or stay with the time windows and the estimates of plan 5 as D10 decides — Reason a command cannot decide: it is a choice of the language's layers (what the ledger holds against what the estimates predict), not a fact an output shows.
   - `serve: hot` and `serve: warm` are `TYP013` (golden `dish/serve-field`); a simmered soup prints no `temp` (`ozen debug ir` of the golden `dish/serve-chilled`'s soup).
-- Whether a chilled dish to which a room-temperature food is added after chilling (a dressing poured on a chilled salad) should be an error, as D10 makes it, and whether seasonings are rightly left out of the judgement — Reason a command cannot decide: whether a cold dish stays cold enough after a spoon of dressing is a preference of cooking, which no declared value records.
-  - A dressing mixed in after `chill` is `TYP042`, salt is not (golden `dish/serve-leaves`).
+- Whether a chilled dish to which a room-temperature food is added after chilling (cornflakes on a chilled salad) should be an error, as D10 makes it, and whether seasonings, the std's `Dressing` among them, are rightly left out of the judgement — Reason a command cannot decide: whether a cold dish stays cold enough after a spoon of dressing or a handful of cornflakes is a preference of cooking, which no declared value records.
+  - Cornflakes mixed in after `chill` are `TYP042`, salt and a dressing are not (golden `dish/serve-leaves`).
 - Whether the names decided by recommendation read well to a person writing a recipe: the declaration `dish` and its fields `food`, `liquid`, `concentration`, `serve`, the types `Pick` and `ServeTemp`, the action `freeze`, the codes `concentrationMismatch`, `massUnknown` and `serveTemperature`, and the file `core/src/run.c` — Reason a command cannot decide: the names are a matter of reading, which no output settles.
 - Whether `refuse` should be read by the language later, with the numbers of the food composition table brought into the std in place of `fct(…)` (D15) — Reason a command cannot decide: it is a choice of where the data of the table lives and what "the amount of a dish" means to the owner, not a fact of the code.
 

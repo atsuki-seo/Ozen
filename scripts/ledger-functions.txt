@@ -13,7 +13,11 @@ ozni_sema_plate_capacities
 liquid_diag
 queue_flow
 liquid_order
+dish_of
+dish_field
 ozni_sema_dish_liquid
+ozni_sema_dish_serve
+ozni_sema_check_serve_temp
 put_share
 share_of
 judge_share

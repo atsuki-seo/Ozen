@@ -297,6 +297,7 @@ export const ARG_KINDS = {
   duplicateAction: ['action', 'action'],
   concentrationMismatch: ['name', 'ingredient', 'quantity', 'quantity'],
   massUnknown: ['ingredient', 'name'],
+  serveTemperature: ['name', 'value', 'value'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 154 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 155 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -928,6 +928,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: ASM
 - Severity: info
 - Message: The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece
+
+## TYP042 `serveTemperature`
+
+- Category: TYP
+- Severity: error
+- Message: <arg1> is to be served <arg2> by its dish, but it is <arg3>; chill or freeze it before plating, and hold the plate as the dish asks
 
 ## Retired codes
 

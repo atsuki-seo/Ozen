@@ -375,6 +375,7 @@ diag-cut-larger = The { $arg1 } is cut to { $arg2 }, larger than the whole food 
 diag-soil-served = The { $arg1 } still has soil on it; wash or peel it before serving
 diag-concentration-mismatch = In { $arg1 }, the share of { $arg2 } by mass is { $arg4 }, not within the dish's { $arg3 }; change the amounts or the range
 diag-mass-unknown = The mass of { $arg1 } is not known, so the shares by mass of { $arg2 } are not judged; write its amount by weight, or give it a weight per piece
+diag-serve-temperature = { $arg1 } is to be served { $arg2 } by its dish, but it is { $arg3 }; chill or freeze it before plating, and hold the plate as the dish asks
 
 ## Text parts
 heading-ingredients = Ingredients

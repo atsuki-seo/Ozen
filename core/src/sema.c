@@ -6415,6 +6415,7 @@ static void eval_serve(sema *s, const ozni_node *serve) {
           plated[nplated++] = one.f;
         }
         ozni_sema_check_vessels(s, item, on, one.f, hold);
+        ozni_sema_check_serve_temp(s, item, one.f);
       }
     }
     if (!vessel && !bad) {

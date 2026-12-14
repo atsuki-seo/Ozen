@@ -14,6 +14,7 @@ OZNI_LANG(Count, dimension, _, "The dimension of pieces: a number without a unit
 OZNI_LANG(Hazard, trait, _, "Gives done as the minDoneness of an ingredient that writes none, and makes a raw food leave the dirt that the dirt rules wash off.")
 OZNI_LANG(Allergen, trait, _, "A food or a dirt that carries an allergen kind into the mixtures and the tools it touches.")
 OZNI_LANG(RawEdible, trait, _, "Holds for a food whose minDoneness is raw and for a mixture whose leaves all have it; rules and requirements read it so.")
+OZNI_LANG(Seasoning, trait, _, "A food that a dish's serve: does not judge, since a seasoning added to a cold dish does not warm it.")
 OZNI_LANG(Liquid, trait, _, "A food that makes its mixture a liquid, which needs a vessel that holds liquid.")
 OZNI_LANG(Staining, trait, _, "A dirt that is reported as a stain when it is left on a tool.")
 OZNI_LANG(HoldsLiquid, trait, _, "A vessel that a liquid dish may be plated on.")
@@ -38,6 +39,7 @@ OZNI_LANG(Cleanup, enum, _, "The enum of the option that says when the tools are
 OZNI_LANG(Preference, enum, _, "The enum of the option that orders the schedules to prefer.")
 OZNI_LANG(StrictMode, enum, _, "The enum of the option that turns the strict diagnostics into errors.")
 OZNI_LANG(EstimatesMode, enum, _, "The enum of the option that turns the estimates on or off.")
+OZNI_LANG(ServeTemp, enum, _, "The enum of the field serve of a dish, whose values are values of temp.")
 
 OZNI_LANG(Mixture, ingredient, _, "The type of the food that combining foods makes.")
 OZNI_LANG(Assembly, ingredient, _, "The type of the food that assembling layers makes.")
@@ -64,6 +66,8 @@ OZNI_LANG(FridgeSpec, type, _, "The fields of a kitchen entry of the kind Fridge
 OZNI_LANG(FreezerSpec, type, _, "The fields of a kitchen entry of the kind Freezer, found by the suffix Spec.")
 
 OZNI_LANG(done, value, doneness, "The state a hazardous food must reach.")
+OZNI_LANG(chilled, value, temp, "The temperature that a dish with serve: chilled is served at or below.")
+OZNI_LANG(frozen, value, temp, "The temperature that a dish with serve: frozen is served at.")
 OZNI_LANG(pieces, value, form, "The state whose style and size give the thickness of the pieces.")
 OZNI_LANG(soil, value, surface, "The item of surface that a food that leaves soil starts with, and that makes a served food soilServed.")
 OZNI_LANG(none, value, cleaning, "The level of a rule case that asks for no cleaning.")

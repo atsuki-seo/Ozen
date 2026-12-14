@@ -541,6 +541,8 @@ void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozn
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req);
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);
 bool ozni_sema_dish_liquid(sema *s, const food *f);
+ozni_index ozni_sema_dish_serve(sema *s, const food *f);
+void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f);
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
                                    ozni_index file, const ozni_node *at);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);

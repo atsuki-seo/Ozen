@@ -892,6 +892,7 @@ type Kitchen {
 }
 enum StrictMode { off, on }
 enum EstimatesMode { on, off }
+enum ServeTemp { chilled, frozen }
 type DiagnosticName {
 }
 type Diner {

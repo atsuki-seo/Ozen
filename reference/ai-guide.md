@@ -275,6 +275,7 @@ recipe salad(servings: 2) {
 | SAF007 | `soilServed` | The <arg1> still has soil on it; wash or peel it before serving |
 | TYP041 | `concentrationMismatch` | In <arg1>, the share of <arg2> by mass is <arg4>, not within the dish's <arg3>; change the amounts or the range |
 | ASM012 | `massUnknown` | The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece |
+| TYP042 | `serveTemperature` | <arg1> is to be served <arg2> by its dish, but it is <arg3>; chill or freeze it before plating, and hold the plate as the dish asks |
 
 ## Work loop
 
