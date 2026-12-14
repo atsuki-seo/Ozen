@@ -387,7 +387,10 @@ diag-volume-unknown = { $arg1 }の体積が分からないので、{ $arg2 }で�
 diag-equipment-overflow = { $arg1 }に入りきりません（{ $arg3 } に対して { $arg2 }）。大きいものを使うか、分けて作ってください
 diag-cut-larger = { $arg1 }を { $arg2 } に切る指定が、丸ごとの大きさ（{ $arg3 }）より大きくなっています。切る大きさを確かめてください
 diag-soil-served = { $arg1 }に土が付いたままです。洗うか皮をむいてから出してください
-diag-concentration-mismatch = { $arg1 }の{ $arg2 }の重さの割合は { $arg4 } で、料理の { $arg3 } に収まりません。分量か範囲を見直してください
+diag-concentration-mismatch = { $arg5 ->
+    [possible] { $arg1 }の{ $arg2 }の重さの割合は { $arg4 } で、料理の { $arg3 } に収まらないかもしれません。分量の幅を狭めるか、範囲を広げてください
+   *[definite] { $arg1 }の{ $arg2 }の重さの割合は { $arg4 } で、料理の { $arg3 } に収まりません。分量か範囲を見直してください
+}
 diag-mass-unknown = { $arg1 }の重さが分からないので、{ $arg2 }の重さの割合と、重さを読む料理の check は判断していません。分量を重さで書くか、1 個の重さを与えてください
 diag-serve-temperature = { $arg4 ->
     [annotation] { $arg1 }は{ $arg2 }で出す料理ですが、盛り付けの注記は「{ $arg3 }」で置くように書かれています。注記を外すか、料理に合う注記にしてください

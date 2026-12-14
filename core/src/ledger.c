@@ -605,9 +605,9 @@ static void judge_share(sema *s, ozni_index name, ozni_index dfile, const ozni_n
     s->c->oom = true;
   } else if (shown) {
     ozni_index from = ozni_table_count(s->c->diags);
-    ozni_str args[4] = {S(s, name), S(s, key->text), src_text(s, dfile, nd(s, dfile, key->first)),
-                        {b.p, (uint32_t)b.len}};
-    ozni_sema_diag_once(s, OZNI_D_TYP_concentrationMismatch, file, at, args, 4);
+    ozni_str args[5] = {S(s, name), S(s, key->text), src_text(s, dfile, nd(s, dfile, key->first)),
+                        {b.p, (uint32_t)b.len}, apart ? (ozni_str){"definite", 8} : (ozni_str){"possible", 8}};
+    ozni_sema_diag_once(s, OZNI_D_TYP_concentrationMismatch, file, at, args, 5);
     if (!apart) {
       ozni_sema_possible_since(s, from);
     }
