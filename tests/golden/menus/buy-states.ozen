@@ -1,0 +1,16 @@
+// args: check
+// args: debug ir
+recipe side {
+  let bought = buy Carrot<form: pieces(wat, 3 kg), nosuch: x> 1 pcs
+  let washed = bought |> wash
+}
+menu dinner {
+  let wrongForm = buy Carrot<form: nosuch> 1 pcs
+  let wrongSurface = buy Carrot<surface has nosuch> 1 pcs
+  let made = make side
+  serve made {
+    plate perPerson on FlatPlate { wrongForm }
+    plate perPerson on FlatPlate { wrongSurface }
+    plate perPerson on FlatPlate { made }
+  }
+}

@@ -1,0 +1,18 @@
+// args: check
+recipe wrongValue -> Carrot<form: nosuch> {
+  ingredients { carrot: 1 pcs }
+  let washed = carrot |> wash
+}
+recipe unknownAxis -> Carrot<nosuch: x> {
+  ingredients { carrot: 1 pcs }
+  let washed = carrot |> wash
+}
+recipe inContains -> Mixture<contains Carrot<form: nosuch>> {
+  ingredients { carrot: 1 pcs
+    dashi: 200 ml }
+  let soup = simmer([carrot |> wash, dashi], 5 min)
+}
+recipe stillCompared -> Carrot<form: pieces> {
+  ingredients { carrot: 1 pcs }
+  let washed = carrot |> wash
+}

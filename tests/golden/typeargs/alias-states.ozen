@@ -1,0 +1,11 @@
+// args: check
+alias Unknown = Carrot<nosuch: x>
+alias WrongValue = Carrot<form: nosuch>
+alias NotASet = Carrot<form has pieces>
+alias Either = Carrot<form: whole | form: nosuch>
+alias Inner = Mixture<contains Carrot<nosuch: x>>
+alias Fine = Carrot<form: pieces(dice), surface lacks soil>
+recipe raw -> Fine {
+  ingredients { carrot: 1 pcs }
+  let cubes = carrot |> wash |> cut(dice, 8 mm)
+}
