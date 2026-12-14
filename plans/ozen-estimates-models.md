@@ -779,6 +779,13 @@ here, by name:
   rounding (S28); `estimates/line-unsourced` loses its `EST001` (its heated onion, `422..814 s`, overlaps the raw
   carrot). The outputs that report `EST013` stay 69 golden outputs: the whole onion simmered for `10 min` is still
   short, now against `2580..6570 s`. FSIS's pages refuse automated retrieval; the CDC's do not.
+- P4-2 (found there): the messages of `EST010` and `EST012` said that the estimates use a nominal size, or the later
+  value of a key written twice (`the estimates use { $arg2 }`), which stopped being true at P2-1; they now say that
+  no estimate reads these sizes, name no identifier, and drop `EST012`'s second argument from the text (its argument
+  stays). `reference/diagnostics.md`, `reference/ai-guide.md` and `renderers/test/jc-diag-kinds.test.mjs` follow; no
+  golden, sample or renderer output prints a message, so no output changes. The table of codes of
+  `reference/estimates.md` lacked `EST011` and `EST012`; `docs/concept.md` also named the order by hardness at `:1215`
+  and `:1247` and left the rise out of `until:` at `:649`.
 - P4-5: whether `G-REPO-SEPARATION` counts the lines of `reference/estimates.md` and `cli/README.md` as expected
   outputs; if it does, they are a commit before the bump of `estimates/package.ozen`.
 
@@ -1317,7 +1324,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | ID | Task | Done when |
 | --- | --- | --- |
 | P4-1 | The search of a source for every value of the package, each logged; `estimates/sources.ozen` for the accepted ones; `@source(provisional)` on `at` and every other value without one; `tools/stdcheck/provenance.py --module estimates` counts every quantity (`at` and the properties' values through `tools/stdcheck/common.py`), and `tools/stdcheck/sources.py` matches a record's quote with each value, with their cases; the lines `sources=` of `reference/estimates.md` and `tests/cli/es-line-build.sh` (D18, S63–S66) | `G-STD-PROVENANCE`; `G-STD-SOURCES`; `G-EST-ORACLE` (its recipes print no `unsourced`); `G-DOCS-EXAMPLES`; `G-CLI-TESTS`; `G-EM-LANG`; the lines in §9 |
-| P4-2 | The prose of `reference/estimates.md` (the models, the data, the properties, the codes; its two examples, or a new one with the count of `ci/goals.tsv:19` in the same commit), `estimates/README.md` (`:33`, `enum Hardness` and `nominalCutSize` kept, read by no estimate), `docs/concept.md` (`:127`, `:141`, `:143`, `:146`, `:161`, `:182`, `:1589`) (S69, S71) | S69's and S71's commands; `G-DOCS-EXAMPLES`; `G-DOCS-STRUCTURE` |
+| P4-2 | The prose of `reference/estimates.md` (the models, the data, the properties, the codes; its two examples, or a new one with the count of `ci/goals.tsv:19` in the same commit), `estimates/README.md` (`:33`, `enum Hardness` and `nominalCutSize` kept, read by no estimate), `docs/concept.md` (`:127`, `:141`, `:143`, `:146`, `:161`, `:182`, `:649`, `:1215`, `:1247`, `:1589`); the messages of `EST010` and `EST012` in both languages, with the generated documents and the renderers' test of their text (§3.1) (S69, S71) | S69's and S71's commands; `G-DOCS-EXAMPLES`; `G-DOCS-STRUCTURE`; `G-DOCS-REFERENCE`; `G-STD-PHRASES`; `G-REND-TESTS`; `G-REND-OUTPUTS` |
 | P4-3 | Audit: a subagent reads §1, §4, §8, the registered lists and the tests written, and lists claims and aspects missing from §5.3 and items of §8 a command could decide; each is added or answered at the end of §5.3 | the two commands of §5.3 give nothing and 0 |
 | P4-4 | Last gate before the bump, in this order: `G-EM-PUSH`, `G-EM-SAME`, `G-EM-LANG`, `G-EM-SURFACE` (count 0), `G-EM-TIME`, `G-EM-NO-P5`, `G-EM-GONE`; push | the seven goals; `G-EM-CI` |
 | P4-5 | The bump: `estimates/package.ozen` to `0.2.0`, the two lines of `reference/estimates.md` and the bundle header of `cli/README.md` (the confirmation of §3.1); then the commit that records the end in §9, moves the plan to a line of `plans/README.md` and removes the overview item; push (D2, D19, S73, S79) | `G-EM-BUMP`, `G-EM-SURFACE` (count 1), `G-CORE-GOLDEN`, `G-DOCS-EXAMPLES` and `G-EM-PUSH` before the move; `G-EM-CI` after it |
@@ -1346,7 +1353,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P3-3 | P3-2 | `scripts/check-diag-registry.sh`, `scripts/test-check-diag-registry.sh`, `ci/goals.tsv`, `core/src/bundle.c`, `core/src/sema_int.h`, `core/src/state.c`, `scripts/deciders.txt`, `scripts/test-es-oracle.sh`, `estimates/README.md`, `core/src/estimate.c`, `core/src/estimate_req.h`, `core/src/estimate_stage.c`, `core/src/estimate_check.c`, `core/src/estimate_items.def`, `core/src/sema.c`, `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `phrases/*.ftl`, `renderers/lib/names.mjs`, `estimates/prelude.ozen`, `spec/sources/search-log.yaml`, `scripts/es-oracle.py`, `reference/diagnostics.md`, `reference/ai-guide.md`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/bundle`, `tests/golden/**/*.out` |
 | P3-4 | P3-1–P3-3 | — (push) |
 | P4-1 | P3-4 | `estimates/*.ozen`, `estimates/sources.ozen` (new), `spec/sources/search-log.yaml`, `tools/stdcheck/provenance.py`, `tools/stdcheck/common.py`, `tools/stdcheck/sources.py`, the self-tests of `tools/stdcheck`, `scripts/es-oracle.py`, `reference/estimates.md` (the lines `sources=`), `tests/cli/es-line-build.sh`, `tests/golden/**/*.out` |
-| P4-2 | P4-1 | `reference/estimates.md`, `estimates/README.md`, `docs/concept.md` |
+| P4-2 | P4-1 | `reference/estimates.md`, `estimates/README.md`, `docs/concept.md`, `phrases/*.ftl`, `reference/diagnostics.md`, `reference/ai-guide.md`, `renderers/test/jc-diag-kinds.test.mjs` |
 | P4-3 | P4-2 | this file |
 | P4-4 | P4-3 | this file (the record) |
 | P4-5 | P4-4 | `estimates/package.ozen`, `reference/estimates.md` (two lines), `cli/README.md` (one line); then this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files |
