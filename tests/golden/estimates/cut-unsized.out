@@ -4,6 +4,6 @@ info SCH009 criticalPath cut-unsized.ozen:6:8-6:19 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-unsized.ozen:8:14-8:86 args=["simmer", "316..627 s", "heating"]: estimated duration
 info SCH009 criticalPath cut-unsized.ozen:10:8-10:19 args=["1200 s"]: critical path
 info ASM010 estimatedDuration cut-unsized.ozen:12:14-12:87 args=["simmer", "480..900 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=6
 exit 0

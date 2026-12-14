@@ -10,6 +10,6 @@ schedule porkSoup level=2 cooks=1
   total 1530
 warning EST013 shortHeating held.ozen:21:16-21:55 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
 warning EST013 shortHeating held.ozen:23:14-23:59 args=["simmer", "Onion", "300 s", "6780..19800 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=2 infos=0
 exit 0

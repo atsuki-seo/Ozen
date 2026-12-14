@@ -7,6 +7,6 @@ error TYP013 axisValue written-states.ozen:10:52-10:58 args=["form", "nosuch"]: 
 warning EST013 shortHeating written-states.ozen:13:14-13:52 args=["simmer", "Carrot", "300 s", "1020..2160 s"]: short heating
 info SCH009 criticalPath written-states.ozen:15:8-15:21 args=["180 s"]: critical path
 error TYP019 outputMismatch written-states.ozen:15:25-15:45 args=["stillCompared", "Carrot<surface has wet>"]: output mismatch
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=4 warnings=1 infos=4
 exit 1

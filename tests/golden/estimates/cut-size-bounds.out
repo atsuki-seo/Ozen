@@ -10,6 +10,6 @@ info SCH009 criticalPath cut-size-bounds.ozen:8:8-8:22 args=["927 s"]: critical 
 info ASM010 estimatedDuration cut-size-bounds.ozen:10:14-10:76 args=["simmer", "316..627 s", "heating"]: estimated duration
 info SCH009 criticalPath cut-size-bounds.ozen:12:8-12:17 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-size-bounds.ozen:14:14-14:79 args=["simmer", "316..627 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=5 infos=7
 exit 0

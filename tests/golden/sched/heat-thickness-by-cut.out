@@ -15,6 +15,6 @@ info ASM010 estimatedDuration heat-thickness-by-cut.ozen:8:19-8:85 args=["simmer
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:10:18-10:83 args=["simmer", "540..810 s", "heating"]: estimated duration
 info ASM010 estimatedDuration heat-thickness-by-cut.ozen:12:19-12:89 args=["simmer", "540..810 s", "heating"]: estimated duration
 error SAF007 soilServed heat-thickness-by-cut.ozen:12:19-12:89 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=0 infos=4
 exit 1

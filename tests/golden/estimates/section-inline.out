@@ -8,6 +8,6 @@ warning EST003 unknownEstimatesField section-inline.ozen:6:5-6:13 args=["ingredi
 warning SCH012 durationUnknown section-inline.ozen:19:16-19:53 args=["simmer"]: duration unknown
 warning EST013 shortHeating section-inline.ozen:20:14-20:46 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating
 error SAF007 soilServed section-inline.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=3 infos=0
 exit 1

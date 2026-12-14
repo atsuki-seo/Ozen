@@ -4,7 +4,7 @@ info SCH009 criticalPath levels.ozen:7:8-7:17 args=["18480 s"]: critical path
 warning EST014 hazardWait levels.ozen:10:16-10:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
 info SCH009 criticalPath levels.ozen:12:8-12:21 args=["301 s"]: critical path
 info SCH009 criticalPath levels.ozen:16:8-16:18 args=["18480 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=2 infos=4
 exit 0
 info SCH009 criticalPath levels.ozen:3:8-3:20 args=["301 s"]: critical path
@@ -13,6 +13,6 @@ info SCH009 criticalPath levels.ozen:7:8-7:17 args=["18480 s"]: critical path
 error EST014 hazardWait levels.ozen:10:16-10:32 args=["Chicken", "18000 s", "7200 s"]: hazard wait
 info SCH009 criticalPath levels.ozen:12:8-12:21 args=["301 s"]: critical path
 info SCH009 criticalPath levels.ozen:16:8-16:18 args=["18480 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=0 infos=4
 exit 1

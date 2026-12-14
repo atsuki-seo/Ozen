@@ -3,6 +3,6 @@ warning EST012 cutSizeKey cut-size-keys.ozen:2:29-2:38 args=["roughchop", "none"
 warning EST012 cutSizeKey cut-size-keys.ozen:2:47-2:51 args=["dice", "8 mm"]: cut size key
 info SCH009 criticalPath cut-size-keys.ozen:3:8-3:13 args=["927 s"]: critical path
 info ASM010 estimatedDuration cut-size-keys.ozen:5:14-5:75 args=["simmer", "316..627 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=2 infos=3
 exit 0

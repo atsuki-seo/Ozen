@@ -63,6 +63,6 @@ warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: du
 error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: position missing
 warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: position missing
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=11 warnings=4 infos=0
 exit 1

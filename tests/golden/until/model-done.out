@@ -5,6 +5,6 @@ ir stewedOnion
   %4 = op simmer %3 heat=low until=doneness >= done : Onion<form: pieces(dice, 20 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 20 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 1020..1800 s]
 info SCH009 criticalPath model-done.ozen:2:8-2:19 args=["2100 s"]: critical path
 info ASM010 estimatedDuration model-done.ozen:5:16-5:56 args=["simmer", "1020..1800 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=2
 exit 0

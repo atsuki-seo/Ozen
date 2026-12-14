@@ -15,6 +15,6 @@ warning EST013 shortHeating schedule-kept.ozen:22:16-22:72 args=["simmer", "Onio
 info ASM007 provisionalValue schedule-kept.ozen:29:5-29:56 args=["plate"]: provisional value
 error SCH005 capacityShortage schedule-kept.ozen:30:5-30:55 args=["Fridge", "2", "1"]: capacity shortage
 warning SCH010 serveWithinMissed schedule-kept.ozen:31:36-31:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=2 infos=2
 exit 1

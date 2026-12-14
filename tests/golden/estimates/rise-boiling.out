@@ -3,6 +3,6 @@ info SCH009 criticalPath rise-boiling.ozen:3:8-3:19 args=["1500 s"]: critical pa
 info ASM010 estimatedDuration rise-boiling.ozen:5:14-5:109 args=["simmer", "480..900 s", "heating"]: estimated duration
 info SCH009 criticalPath rise-boiling.ozen:7:8-7:25 args=["570 s"]: critical path
 info ASM010 estimatedDuration rise-boiling.ozen:9:14-9:97 args=["simmer", "180..360 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=5
 exit 0

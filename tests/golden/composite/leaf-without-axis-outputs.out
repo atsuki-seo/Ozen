@@ -20,6 +20,6 @@ info SCH009 criticalPath leaf-without-axis-outputs.ozen:87:8-87:16 args=["900 s"
 error TYP019 outputMismatch leaf-without-axis-outputs.ozen:87:20-87:40 args=["sweetOut", "Mixture<contains Onion<doneness: done>, contains Sugar>"]: output mismatch
 info SCH009 criticalPath leaf-without-axis-outputs.ozen:96:6-96:11 args=["960 s"]: critical path
 error TYP006 stateRequired leaf-without-axis-outputs.ozen:101:28-101:34 args=["soup", "base", "second"]: state required
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=10 warnings=3 infos=9
 exit 1

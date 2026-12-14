@@ -4,6 +4,6 @@ info SCH009 criticalPath std-whole.ozen:6:8-6:19 args=["2280 s"]: critical path
 info ASM010 estimatedDuration std-whole.ozen:8:14-8:63 args=["simmer", "1020..2160 s", "heating"]: estimated duration
 info SCH009 criticalPath std-whole.ozen:10:8-10:19 args=["4080 s"]: critical path
 info ASM010 estimatedDuration std-whole.ozen:12:14-12:63 args=["simmer", "1695..3960 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=0 infos=6
 exit 0

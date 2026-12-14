@@ -1,6 +1,6 @@
 info SCH009 criticalPath written-menu.ozen:2:8-2:12 args=["300 s"]: critical path
 info SCH009 criticalPath written-menu.ozen:6:6-6:12 args=["361 s"]: critical path
 warning EST013 shortHeating written-menu.ozen:8:14-8:32 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

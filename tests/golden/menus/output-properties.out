@@ -9,6 +9,6 @@ menu lunch
 info SCH009 criticalPath output-properties.ozen:2:8-2:17 args=["720 s"]: critical path
 warning EST013 shortHeating output-properties.ozen:8:18-8:48 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
 info SCH009 criticalPath output-properties.ozen:10:6-10:11 args=["720 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

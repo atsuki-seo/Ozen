@@ -5,6 +5,6 @@ error SAF007 soilServed order-medium.ozen:10:14-10:47 args=["Carrot"]: soil serv
 info SCH009 criticalPath order-medium.ozen:12:8-12:19 args=["1080 s"]: critical path
 warning EST013 shortHeating order-medium.ozen:19:16-19:38 args=["simmer", "Carrot", "300 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-medium.ozen:20:14-20:46 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=3 infos=2
 exit 1

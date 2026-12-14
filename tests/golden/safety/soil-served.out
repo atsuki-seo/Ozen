@@ -19,7 +19,7 @@ error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil serve
 info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
 info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=8 warnings=1 infos=12
 exit 1
 info SAF002 fixedSeverity soil-served.ozen:1:1-1:1 args=["soilServed"]: fixed severity
@@ -44,6 +44,6 @@ error SAF007 soilServed soil-served.ozen:56:36-56:42 args=["Potato"]: soil serve
 info SCH009 criticalPath soil-served.ozen:59:8-59:20 args=["360 s"]: critical path
 info SCH009 criticalPath soil-served.ozen:63:8-63:13 args=["480 s"]: critical path
 error SAF007 soilServed soil-served.ozen:68:16-68:92 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=8 warnings=1 infos=13
 exit 1

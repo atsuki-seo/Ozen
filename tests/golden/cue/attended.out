@@ -4,6 +4,6 @@ schedule boilingCarrot level=1 cooks=1
   total 480
 warning EST013 shortHeating attended.ozen:7:18-7:77 args=["simmer", "Carrot", "300 s", "485..729 s"]: short heating
 error SAF007 soilServed attended.ozen:7:18-7:77 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=1 infos=0
 exit 1

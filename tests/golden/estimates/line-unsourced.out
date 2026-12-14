@@ -3,6 +3,6 @@ warning EST013 shortHeating line-unsourced.ozen:9:15-9:47 args=["fry", "Onion", 
 warning EST001 unevenAddition line-unsourced.ozen:10:16-10:48 args=["Onion", "Carrot"]: uneven addition
 warning EST013 shortHeating line-unsourced.ozen:10:16-10:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed line-unsourced.ozen:10:16-10:48 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=3 infos=1
 exit 1

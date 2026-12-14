@@ -3,6 +3,6 @@ info SCH009 criticalPath shared.ozen:12:8-12:14 args=["720 s"]: critical path
 error TYP026 containsMismatch shared.ozen:12:18-12:27 args=["chunky", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Dashi<doneness: done>>"]: contains mismatch
 warning EST013 shortHeating shared.ozen:17:14-17:52 args=["simmer", "Onion", "600 s", "6780..19800 s"]: short heating
 info SCH009 criticalPath shared.ozen:19:6-19:12 args=["960 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=1 infos=3
 exit 1

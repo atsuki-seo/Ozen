@@ -29,6 +29,6 @@ error SAF007 soilServed effect-raise.ozen:9:3-9:57 args=["Carrot"]: soil served
 info SCH009 criticalPath effect-raise.ozen:11:8-11:17 args=["1380 s"]: critical path
 error SAF007 soilServed effect-raise.ozen:19:3-19:60 args=["Carrot"]: soil served
 info SCH009 criticalPath effect-raise.ozen:21:8-21:18 args=["420 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=2 warnings=1 infos=3
 exit 1

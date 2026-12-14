@@ -1,6 +1,6 @@
 info SCH009 criticalPath written-short.ozen:4:8-4:13 args=["301 s"]: critical path
 warning EST013 shortHeating written-short.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0
 info SCH009 criticalPath written-short.ozen:4:8-4:13 args=["301 s"]: critical path
@@ -13,6 +13,6 @@ error REC004 positionMissing written-short.ozen:5:17-5:29 args=["onion"]: positi
 error REC004 positionMissing written-short.ozen:6:3-6:67 args=["peel"]: position missing
 warning EST013 shortHeating written-short.ozen:6:14-6:67 args=["simmer", "Onion", "1 s", "480..900 s"]: short heating
 error REC002 defaultArgument written-short.ozen:6:14-6:67 args=["simmer", "heat", "low"]: default argument
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=5 warnings=1 infos=1
 exit 1

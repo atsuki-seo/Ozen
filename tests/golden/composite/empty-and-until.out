@@ -17,6 +17,6 @@ info SCH009 criticalPath empty-and-until.ozen:40:8-40:19 args=["1200 s"]: critic
 error TYP027 effectLost empty-and-until.ozen:47:10-47:23 args=["simmer", "Mixture<contains Sugar, contains Salt>"]: effect lost
 error LIN001 doubleUse empty-and-until.ozen:49:17-49:22 args=["sugar"]: double use
 error TYP023 untilTarget empty-and-until.ozen:49:32-49:47 args=["simmer", "doneness >= par"]: until target
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=12 warnings=2 infos=5
 exit 1

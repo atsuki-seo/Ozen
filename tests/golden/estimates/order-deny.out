@@ -5,6 +5,6 @@ error SAF007 soilServed order-deny.ozen:10:16-10:48 args=["Carrot"]: soil served
 info SCH009 criticalPath order-deny.ozen:12:8-12:15 args=["1080 s"]: critical path
 warning EST013 shortHeating order-deny.ozen:20:16-20:48 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed order-deny.ozen:20:16-20:48 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=3 warnings=2 infos=2
 exit 1

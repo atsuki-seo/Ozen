@@ -1,6 +1,6 @@
 info SCH009 criticalPath written-rounding.ozen:2:8-2:15 args=["616 s"]: critical path
 info SCH009 criticalPath written-rounding.ozen:6:8-6:18 args=["615 s"]: critical path
 warning EST013 shortHeating written-rounding.ozen:8:14-8:64 args=["simmer", "Onion", "315 s", "316..627 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=2
 exit 0

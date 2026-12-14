@@ -9,6 +9,6 @@ ir soup
 info SCH009 criticalPath qualified-call.ozen:4:8-4:12 args=["900 s"]: critical path
 warning EST013 shortHeating qualified-call.ozen:11:14-11:53 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed qualified-call.ozen:11:14-11:53 args=["Carrot"]: soil served
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=1 infos=1
 exit 1

@@ -15,6 +15,6 @@ info ASM010 estimatedDuration schedule-lowered.ozen:22:16-22:64 args=["simmer", 
 info ASM007 provisionalValue schedule-lowered.ozen:29:5-29:56 args=["plate"]: provisional value
 error SCH005 capacityShortage schedule-lowered.ozen:30:5-30:55 args=["Fridge", "2", "1"]: capacity shortage
 info SCH010 serveWithinMissed schedule-lowered.ozen:31:36-31:44 args=["stewBowl", "420 s", "30 s"]: serve within missed
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result error errors=1 warnings=0 infos=4
 exit 1

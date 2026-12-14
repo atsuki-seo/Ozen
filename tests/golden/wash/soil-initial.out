@@ -9,11 +9,11 @@ ir roots
   %8 = op store %7 : Mixture<contains Carrot<doneness: done, surface has soil>, contains Potato<doneness: done, surface has soil>, contains Burdock<doneness: done, surface has soil>, contains Onion<doneness: done, skin: removed>> [hands, Chilling; 18..60 s]
 info SCH009 criticalPath soil-initial.ozen:11:8-11:13 args=["1380 s"]: critical path
 warning EST013 shortHeating soil-initial.ozen:18:14-18:70 args=["simmer", "Onion", "1200 s", "6780..19800 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0
 info SCH009 criticalPath soil-initial.ozen:11:8-11:13 args=["1380 s"]: critical path
 warning EST013 shortHeating soil-initial.ozen:18:14-18:70 args=["simmer", "Onion", "1200 s", "6780..19800 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+estimates version={{ESTIMATES_VERSION}} sources=provisional
 result ok errors=0 warnings=1 infos=1
 exit 0
