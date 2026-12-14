@@ -1265,6 +1265,7 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/dish/made-twice.ozen | * | new golden: the dish is judged at each make with its arguments (S16)
 - Changed output: tests/golden/dish/food-undefined.ozen | * | new golden: food is resolved and its written states checked, and a food with an error is not compared (S17)
 - Changed output: tests/golden/dish/entry.ozen | * | new golden: a recipe run as the entry is judged with its own servings (S87)
+- Changed output: tests/golden/dish/entry.ozen --entry sliced -s 4 | * | new golden: the recipe that holds its dish, run as the entry with 4 servings (S87)
 - Changed output: tests/golden/dish/liquid-flat.ozen | * | new golden: a value of a dish with liquid: true on a flat plate is TYP014 with the estimates on or off, and no EST002 (S18, S19, S22)
 - Changed output: tests/golden/dish/liquid-order.ozen | * | new golden: the same value on a property vesselOrder(dryOnly: true) is TYP014 (S23)
 - Changed output: tests/golden/dish/liquid-bowl.ozen | * | new golden: the same value in a soup bowl gives nothing (S20)
