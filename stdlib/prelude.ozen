@@ -900,8 +900,10 @@ enum EstimatesMode { on, off }
 enum ServeTemp { chilled, frozen }
 type DiagnosticName {
 }
+type Pick {
+}
 type Diner {
-  picks: [Dish] = []
+  picks: [Pick] = []
   allergies: [AllergenKind] = []
 }
 type Options {

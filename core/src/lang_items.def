@@ -53,6 +53,7 @@ OZNI_LANG(wipe, action, _, "An action that needs no duration of its own, and the
 
 OZNI_LANG(Kitchen, type, _, "The type that the sections of a kitchen are checked against.")
 OZNI_LANG(Options, type, _, "The type that the fields of an options block are checked against.")
+OZNI_LANG(Pick, type, _, "The type of the elements of a diner's picks, each a name of a recipe or of a bought food.")
 OZNI_LANG(EquipmentSpec, type, _, "The fields of a kitchen entry whose kind has no type of its own.")
 OZNI_LANG(VesselSpec, type, _, "The fields of a tableware entry whose vessel has no type of its own.")
 OZNI_LANG(FloorSpec, type, _, "The fields of a kitchen entry of the kind Floor, found by the suffix Spec.")
