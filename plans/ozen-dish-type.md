@@ -633,6 +633,20 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   of the plate or of the item whose hold (`chilled`, `frozen`, or `warm` for `keepWarm`, the lang item `warm` of
   `temp`) is not the dish's. A plated value held in the fridge is no longer a long wait (`SCH008`), as with
   `@chilled` (`dish/serve-chilled`).
+- P2-9 (found): a dish's checks run in `check_one_result` of `core/src/sema.c` after the concentration, at each
+  `make` and for the entry. An operand is a number or a quantity, `servings`, `mass`, `volume` or `mass(TYPE)`; another
+  name, a member (`kitchen.…`) or another call is `TYP037` at the check with the operand (checked with the codes, in
+  `check_codes`, which now walks the dishes too, so `PKG014` sees the codes of types and dishes together), and the
+  `TYPE` of `mass(TYPE)` is resolved as a key of `concentration` (`NAM001`; `TYP029` with the place `CONCENTRATION`).
+  The masses are the leaves' (`ozni_sema_mass_split` of `core/src/ledger.c`, which the concentration now uses too),
+  the volume is `ozni_sema_to_volume` of the value, and each is divided by the servings of the `make`, read as
+  `TYP020`'s amounts per serving are (`serving_count`): a recipe whose servings are not known gives `TYP020` at its
+  `-> NAME` and its checks that read the value do not run (S96). `ozni_sema_dish_weighed` reports `ASM012` or
+  `ASM011` for each leaf whose mass or volume is unknown, with the leaf and the recipe; the phrases of `ASM011`,
+  `ASM012` and `TYP037` name the checks of a dish. The report of a failed check is the one of an options check
+  (`report_check`, factored out of `run_checks`), at the recipe's `-> NAME`, once per position and check name. The
+  levels collect the checks of dishes beside those of types (`core/src/levels.c`), so `--allow NAME` and `@allow(NAME)`
+  select them.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one
   does, it skips the entries of kind `axis`, or, if that touches `tools/vocabcheck`, D17 moves out (D17).
 
@@ -838,6 +852,10 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
 - **S94** A check in a type whose name is reserved (`NAM024`) gives no `TYP037`.
 - **S95** A dish's check that reads `mass` of a value with a leaf of unknown mass gives `ASM012`, and the check does
   not run.
+- **S96** A dish's check that reads `servings`, `mass`, `volume` or `mass(TYPE)` of a recipe whose servings are not
+  known gives `TYP020` at the recipe's `-> NAME`, and the check does not run (found at P2-9).
+- **S97** The `TYPE` of `mass(TYPE)` in a dish's check is a key of `concentration`: undefined, `NAM001`; of another
+  kind, `TYP029`; and the check does not run (found at P2-9).
 
 ### 4.12 The changed outputs (predicted; §9 holds the lines)
 
@@ -959,7 +977,7 @@ the hold run `check -k home --emit schedule` and `debug schedule -k home` (S44),
 | goldens `dish/serve-field`, `dish/serve-chilled`, `dish/serve-frozen`, `dish/serve-held`, `dish/serve-leaves` (a leaf without `temp`, a salt and a dressing added after `chill`, and cornflakes) | S39–S43, S93 | P2-6 |
 | goldens `dish/serve-hold` (`-k home`, `--emit schedule`, `debug schedule`), `dish/serve-annotation` (`@frozen`, `@keepWarm`, `@piping`), `serve/chilled-no-dish` (probe 11a) | S44–S46, S90 | P2-7 |
 | golden `actions/freeze`; `G-STD-CHECK`; `G-STD-PHRASES`; `G-STD-LISTS` | S92 | P2-8 |
-| goldens `dish/check`, `dish/check-names`, `dish/check-report`, `dish/check-codes`, `dish/check-levels`, `dish/check-unknown` (a volume and a mass) | S47–S52, S54, S95 | P2-9 |
+| goldens `dish/check`, `dish/check-names`, `dish/check-report`, `dish/check-codes`, `dish/check-levels`, `dish/check-unknown` (a volume, a mass and a recipe without servings) | S47–S52, S54, S95–S97 | P2-9 |
 | golden `defs/check-no-code` (existing, changed); goldens `defs/check-plain-type`, `defs/check-reserved-type` | S53, S94 | P2-10 |
 | goldens `config/options-typed`, `config/options-typed-not-options`, `config/options-untyped` (existing form) | S55–S57 | P2-11 |
 | golden `state/whipped-plate` (existing, changed); goldens `vessels/frozen-liquid`, `vessels/boiled-water-flat` | S24–S26 | P3-1 |
@@ -1079,6 +1097,8 @@ is red when added, before the declaration exists, and needs no line.
 | S93 | not applied | golden `dish/serve-leaves` | judge the seasonings | P2-6 |
 | S94 | not applied | golden `defs/check-reserved-type` | judge the checks of a reserved type | P2-10 |
 | S95 | not applied | golden `dish/check-unknown` (a mass) | run the check on the known sum | P2-9 |
+| S96 | not applied | golden `dish/check-unknown` (a recipe without servings) | read the whole amount when the servings are not known | P2-9 |
+| S97 | not applied | golden `dish/check-names` (`mass(Nosuch)`, `mass(SoupBowl)`) | leave the key unresolved | P2-9 |
 
 Coverage checks (run after P0 and at P5-3; the output is empty and 0):
 
@@ -1159,7 +1179,7 @@ each registered code shown by a golden).
 | P2-6 | `serve:` with `enum ServeTemp` in the std and `TYP042` at the plate for the leaves with `temp` that are not seasonings; the lang items `chilled` and `frozen` and their lines of `scripts/lang-items-allow.txt`; the registry, names, phrases, argument kinds; the generated documents (D10, D18, S39–S43, S73, S74, S93) | its goldens; `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `G-STD-CHECK`, `G-CORE-LANG-ITEMS`, `G-DOCS-REFERENCE`; the lines in §9 |
 | P2-7 | The hold of `serve:` as `@chilled` and `@frozen`; `TYP042` for an annotation that disagrees (`@keepWarm` included) (D10, S44–S46, S90) | its goldens; `G-API-EMIT-SAME` |
 | P2-8 | The std's `freeze`, its phrases and its line of `spec/coverage/std-lists.yaml`; the generated documents (D10, S73, S92) | its golden; `G-STD-CHECK`; `G-STD-PHRASES`; `G-STD-LISTS`; `G-DOCS-REFERENCE`; the lines in §9 |
-| P2-9 | `check` lines in a dish and the names they read; one report per position (D11, S47–S52, S54, S95) | its goldens; `G-CORE-LEDGER`; `G-CORE-STATE`; `G-CORE-UNKNOWNS`; `G-API-EMIT-SAME` |
+| P2-9 | `check` lines in a dish and the names they read; one report per position (D11, S47–S52, S54, S95–S97) | its goldens; `G-CORE-LEDGER`; `G-CORE-STATE`; `G-CORE-UNKNOWNS`; `G-API-EMIT-SAME` |
 | P2-10 | `TYP037` for a check with a code in a type that no options block selects; `defs/check-no-code` changes (D11, S53, S94) | its goldens; the line in §9 |
 | P2-11 | `options NAME : TYPE { … }` beside `kitchen NAME : TYPE`; `TYP015` for a type that is not of options; `core/grammar.ebnf` (D14, S55–S57) | its goldens; `G-CORE-GRAMMAR`; `G-DT-SAME` (no line for the untyped blocks) |
 | P2-12 | Phase gate | `G-DT-PUSH`, `G-DT-SAME`, `G-DT-CI` |

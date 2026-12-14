@@ -2749,6 +2749,71 @@ static void unjudged(sema *s, ozni_index file, const ozni_node *cn, const ozni_n
   diag_once_at(s, OZNI_D_TYP_checkForm, file, cn->span.start, cn->span.end, args, 2);
 }
 
+static int check_verdict(sema *s, const ozni_node *expr, ozni_qty l, ozni_qty r) {
+  int count = dim_named(s, LANG(Count));
+  if (count >= 0 && ozni_sema_dimensionless(r.d) && l.d.e[count] == 1) {
+    r.d = l.d;
+  } else if (count >= 0 && ozni_sema_dimensionless(l.d) && r.d.e[count] == 1) {
+    l.d = r.d;
+  }
+  if (!dims_equal(l.d, r.d)) {
+    return -1;
+  }
+  ozni_str op = S(s, expr->text);
+  int lo = ozni_rat_cmp(l.v.hi, r.v.lo), hi = ozni_rat_cmp(l.v.lo, r.v.hi);
+  return str_is(op, "<=") ? lo <= 0 : str_is(op, "<") ? lo < 0 : str_is(op, ">=") ? hi >= 0 : str_is(op, ">") ? hi > 0 : 1;
+}
+
+static bool reported_check(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, ozni_index name) {
+  for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
+    const ozni_diag *d = ozni_table_get(s->c->diags, k);
+    if (d->id == id && d->span.file == file && d->span.start == start && d->span.end == end &&
+        (d->name_text == 0 || d->name_text == name + 1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni_index file, uint32_t start, uint32_t end,
+                         bool once) {
+  ozni_diag_id id;
+  ozni_str code = S(s, cn->text2);
+  bool user = tfile < s->c->nuser;
+  if (cn->text2 == 0 || (!user && !ozni_diag_lookup(code.p, code.len, &id))) {
+    return;
+  }
+  id = user ? OZNI_D_TYP_type : id;
+  if (once && reported_check(s, id, file, start, end, cn->text)) {
+    return;
+  }
+  uint32_t before = ozni_table_count(s->c->diags);
+  ozni_sema_diag(s, id, file, start, end, nullptr, 0);
+  if (ozni_table_count(s->c->diags) == before) {
+    return;
+  }
+  ozni_diag *d = ozni_table_at(s->c->diags, before);
+  if (user) {
+    ozni_buf b = {.a = s->c->allocator};
+    if (s->pr->root_pkg != NONE) {
+      const ozni_package *pkg = ozni_table_get(s->pr->packages, s->pr->root_pkg);
+      ozni_str pname = S(s, pkg->name);
+      ozni_buf_put(&b, pname.p, pname.len);
+      ozni_buf_puts(&b, ":");
+    }
+    ozni_buf_put(&b, code.p, code.len);
+    if (b.failed) {
+      s->c->oom = true;
+    } else {
+      d->code_text = ozni_sema_intern(s, b.p, b.len) + 1;
+      d->name_text = cn->text + 1;
+    }
+    ozni_buf_discard(&b);
+  }
+  ozni_str sev = S(s, cn->text3);
+  d->severity = str_is(sev, "warn") ? OZNI_SEV_WARNING : str_is(sev, "info") ? OZNI_SEV_INFO : OZNI_SEV_ERROR;
+}
+
 static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);
@@ -2769,58 +2834,14 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
       continue;
     }
     ozni_qty l, r;
-    if (!check_operand(s, tfile, expr->first, &l) || !check_operand(s, tfile, nd(s, tfile, expr->first)->next, &r)) {
+    int holds = check_operand(s, tfile, expr->first, &l) && check_operand(s, tfile, nd(s, tfile, expr->first)->next, &r)
+                    ? check_verdict(s, expr, l, r)
+                    : -1;
+    if (holds < 0) {
       unjudged(s, tfile, cn, expr);
-      continue;
-    }
-    int count = dim_named(s, LANG(Count));
-    if (count >= 0 && ozni_sema_dimensionless(r.d) && l.d.e[count] == 1) {
-      r.d = l.d;
-    } else if (count >= 0 && ozni_sema_dimensionless(l.d) && r.d.e[count] == 1) {
-      l.d = r.d;
-    }
-    if (!dims_equal(l.d, r.d)) {
-      unjudged(s, tfile, cn, expr);
-      continue;
-    }
-    ozni_str op = S(s, expr->text);
-    int lo = ozni_rat_cmp(l.v.hi, r.v.lo), hi = ozni_rat_cmp(l.v.lo, r.v.hi);
-    bool holds = str_is(op, "<=") ? lo <= 0 : str_is(op, "<") ? lo < 0 : str_is(op, ">=") ? hi >= 0
-               : str_is(op, ">") ? hi > 0 : true;
-    if (holds) {
-      continue;
-    }
-    ozni_diag_id id;
-    ozni_str code = S(s, cn->text2);
-    bool user = tfile < s->c->nuser;
-    if (cn->text2 == 0 || (!user && !ozni_diag_lookup(code.p, code.len, &id))) {
-      continue;
-    }
-    const ozni_node *on = nd(s, s->ofile, s->onode);
-    ozni_sema_diag(s, user ? OZNI_D_TYP_type : id, s->ofile, on->name_start, on->name_end, nullptr, 0);
-    if (user && ozni_table_count(s->c->diags) > 0) {
-      ozni_diag *d = ozni_table_at(s->c->diags, ozni_table_count(s->c->diags) - 1);
-      ozni_buf b = {.a = s->c->allocator};
-      if (s->pr->root_pkg != NONE) {
-        const ozni_package *pkg = ozni_table_get(s->pr->packages, s->pr->root_pkg);
-        ozni_str pname = S(s, pkg->name);
-        ozni_buf_put(&b, pname.p, pname.len);
-        ozni_buf_puts(&b, ":");
-      }
-      ozni_buf_put(&b, code.p, code.len);
-      if (b.failed) {
-        s->c->oom = true;
-      } else {
-        d->code_text = ozni_sema_intern(s, b.p, b.len) + 1;
-        d->name_text = cn->text + 1;
-      }
-      ozni_buf_discard(&b);
-    }
-    ozni_str sev = S(s, cn->text3);
-    uint32_t nd_count = ozni_table_count(s->c->diags);
-    if (nd_count > 0) {
-      ozni_diag *d = ozni_table_at(s->c->diags, nd_count - 1);
-      d->severity = str_is(sev, "warn") ? OZNI_SEV_WARNING : str_is(sev, "info") ? OZNI_SEV_INFO : OZNI_SEV_ERROR;
+    } else if (holds == 0) {
+      const ozni_node *on = nd(s, s->ofile, s->onode);
+      report_check(s, tfile, cn, s->ofile, on->name_start, on->name_end, false);
     }
   }
 }
@@ -6858,6 +6879,114 @@ ozni_index ozni_sema_dish_food(const sema *s, ozni_index dfile, ozni_index dish)
   return 0;
 }
 
+typedef enum dish_read : uint8_t { READ_OTHER, READ_SERVINGS, READ_MASS, READ_VOLUME, READ_MASS_OF, READ_NONE } dish_read;
+
+static dish_read dish_operand(const sema *s, ozni_index file, ozni_index node) {
+  const ozni_node *n = nd(s, file, node);
+  if (n->kind == OZNI_N_Name) {
+    ozni_str x = S(s, n->text);
+    return str_is(x, "servings") ? READ_SERVINGS : str_is(x, "mass") ? READ_MASS : str_is(x, "volume") ? READ_VOLUME
+                                                                                                    : READ_NONE;
+  }
+  if (n->kind == OZNI_N_Call) {
+    const ozni_node *callee = n->first != 0 ? nd(s, file, n->first) : nullptr;
+    const ozni_node *arg = callee != nullptr && callee->next != 0 ? nd(s, file, callee->next) : nullptr;
+    return callee != nullptr && callee->kind == OZNI_N_Name && str_is(S(s, callee->text), "mass") && arg != nullptr &&
+                   arg->kind == OZNI_N_Name && arg->next == 0
+               ? READ_MASS_OF
+               : READ_NONE;
+  }
+  return n->kind == OZNI_N_Member ? READ_NONE : READ_OTHER;
+}
+
+static ozni_index mass_key(const sema *s, ozni_index dfile, ozni_index node) {
+  return dish_operand(s, dfile, node) == READ_MASS_OF ? nd(s, dfile, nd(s, dfile, node)->first)->next : 0;
+}
+
+static bool weighed_key(sema *s, ozni_index dfile, ozni_index key) {
+  ozni_index kf, kn;
+  if (key == 0 || !ozni_sema_find_from(s, dfile, nd(s, dfile, key)->text, &kf, &kn)) {
+    return key == 0;
+  }
+  ozni_node_kind kind = nd(s, kf, kn)->kind;
+  return kind == OZNI_N_Ingredient || kind == OZNI_N_Alias || kind == OZNI_N_Trait;
+}
+
+static bool dish_amount(sema *s, ozni_index dfile, ozni_index node, const food *f, ozni_qty servings, ozni_qty *out) {
+  dish_read read = dish_operand(s, dfile, node);
+  if (read == READ_OTHER) {
+    return ozni_sema_value_qty(s, dfile, node, out);
+  }
+  if (read == READ_SERVINGS) {
+    *out = servings;
+    return true;
+  }
+  ozni_qty whole;
+  if (read == READ_VOLUME) {
+    if (!ozni_sema_to_volume(s, f, &whole, nullptr)) {
+      return false;
+    }
+  } else {
+    ozni_index key = mass_key(s, dfile, node);
+    ozni_ival sums[3];
+    int mass = dim_named(s, LANG(Mass));
+    if (mass < 0 || !ozni_sema_mass_split(s, f, dfile, key, sums)) {
+      return false;
+    }
+    whole = (ozni_qty){sums[0], {{0}}, true};
+    whole.d.e[mass] = 1;
+    if (ozni_rat_add(sums[0].hi, sums[1].hi, &whole.v.hi) != OZNI_OK) {
+      return false;
+    }
+  }
+  *out = (ozni_qty){whole.v, whole.d, true};
+  return ival_divide(whole.v, servings.v, &out->v);
+}
+
+static void dish_checks(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f, ozni_index file,
+                        const ozni_node *at) {
+  for (ozni_index c = f != nullptr ? nd(s, dfile, dish)->first : 0; c != 0; c = nd(s, dfile, c)->next) {
+    const ozni_node *cn = nd(s, dfile, c);
+    const ozni_node *expr = cn->kind == OZNI_N_Check && cn->first != 0 ? nd(s, dfile, cn->first) : nullptr;
+    if (expr == nullptr || cn->text2 == 0 || check_form(s, dfile, cn).p != nullptr) {
+      continue;
+    }
+    dish_read reads[2] = {dish_operand(s, dfile, expr->first), dish_operand(s, dfile, nd(s, dfile, expr->first)->next)};
+    bool mass = false, volume = false, per = false;
+    for (uint32_t k = 0; k < 2; k++) {
+      mass = mass || reads[k] == READ_MASS || reads[k] == READ_MASS_OF;
+      volume = volume || reads[k] == READ_VOLUME;
+      per = per || reads[k] != READ_OTHER;
+    }
+    ozni_qty servings = {0};
+    ozni_index right = nd(s, dfile, expr->first)->next;
+    if (reads[0] == READ_NONE || reads[1] == READ_NONE || !weighed_key(s, dfile, mass_key(s, dfile, expr->first)) ||
+        !weighed_key(s, dfile, mass_key(s, dfile, right))) {
+      continue;
+    }
+    if (per && !serving_count(s, &servings)) {
+      if (!s->servings_bad) {
+        ozni_sema_diag_once(s, OZNI_D_TYP_servingsUnknown, file, at, nullptr, 0);
+      }
+      continue;
+    }
+    if ((mass && !ozni_sema_dish_weighed(s, f, false, name, file, at)) ||
+        (volume && !ozni_sema_dish_weighed(s, f, true, name, file, at))) {
+      continue;
+    }
+    ozni_qty l, r;
+    int holds = dish_amount(s, dfile, expr->first, f, servings, &l) &&
+                        dish_amount(s, dfile, right, f, servings, &r)
+                    ? check_verdict(s, expr, l, r)
+                    : -1;
+    if (holds < 0) {
+      unjudged(s, dfile, cn, expr);
+    } else if (holds == 0) {
+      report_check(s, dfile, cn, file, at->span.start, at->span.end, true);
+    }
+  }
+}
+
 static void check_one_result(sema *s, const ozni_node *rec, ozni_index file, ozni_index type, const food *f) {
   ozni_index df, dn;
   if (ozni_sema_find_from(s, file, nd(s, file, type)->text, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Dish) {
@@ -6866,6 +6995,7 @@ static void check_one_result(sema *s, const ozni_node *rec, ozni_index file, ozn
       ozni_sema_check_result(s, rec->text, df, want, f, file, nd(s, file, type));
     }
     ozni_sema_check_concentration(s, rec->text, df, dn, f, file, nd(s, file, type));
+    dish_checks(s, rec->text, df, dn, f, file, nd(s, file, type));
     return;
   }
   ozni_sema_check_result(s, rec->text, file, type, f, file, nd(s, file, type));
@@ -8487,7 +8617,8 @@ static void check_codes(sema *s, bool std) {
       continue;
     }
     for (ozni_index d = nd(s, m->file, m->root)->first; d != 0; d = nd(s, m->file, d)->next) {
-      if (nd(s, m->file, d)->kind != OZNI_N_Type || (!std && ozni_project_reserved(s->pr, m, nd(s, m->file, d)))) {
+      ozni_node_kind kind = nd(s, m->file, d)->kind;
+      if ((kind != OZNI_N_Type && kind != OZNI_N_Dish) || (!std && ozni_project_reserved(s->pr, m, nd(s, m->file, d)))) {
         continue;
       }
       for (ozni_index c = nd(s, m->file, d)->first; c != 0; c = nd(s, m->file, c)->next) {
@@ -8505,6 +8636,13 @@ static void check_codes(sema *s, bool std) {
         if (form.p != nullptr) {
           ozni_str args[2] = {S(s, cn->text), form};
           diag_node(s, OZNI_D_TYP_checkForm, m->file, cn, args, 2);
+        }
+        for (ozni_index o = form.p == nullptr && kind == OZNI_N_Dish ? nd(s, m->file, cn->first)->first : 0; o != 0;
+             o = nd(s, m->file, o)->next) {
+          if (dish_operand(s, m->file, o) == READ_NONE) {
+            ozni_str args[2] = {S(s, cn->text), src_text(s, m->file, nd(s, m->file, o))};
+            diag_node(s, OZNI_D_TYP_checkForm, m->file, cn, args, 2);
+          }
         }
         if (std) {
           continue;

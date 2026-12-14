@@ -867,7 +867,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: TYP
 - Severity: error
-- Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error
+- Message: The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE)
 
 ## TYP038 `effectMissing`
 
@@ -897,7 +897,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: ASM
 - Severity: info
-- Message: The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only
+- Message: The volume of <arg1> is not known, so the volume for the <arg2> is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 
 ## SCH013 `equipmentOverflow`
 
@@ -927,7 +927,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: ASM
 - Severity: info
-- Message: The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece
+- Message: The mass of <arg1> is not known, so the shares by mass of <arg2> and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 
 ## TYP042 `serveTemperature`
 

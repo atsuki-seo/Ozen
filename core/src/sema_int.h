@@ -547,6 +547,9 @@ ozni_index ozni_sema_dish_serve(sema *s, const food *f);
 void ozni_sema_check_serve_temp(sema *s, const ozni_node *item, const food *f);
 uint8_t ozni_sema_dish_hold(sema *s, const food *f);
 void ozni_sema_check_serve_hold(sema *s, ozni_index plate, ozni_index item, const food *f);
+bool ozni_sema_dish_weighed(sema *s, const food *f, bool volume, ozni_index name, ozni_index file,
+                            const ozni_node *at);
+bool ozni_sema_mass_split(sema *s, const food *f, ozni_index kfile, ozni_index key, ozni_ival sums[3]);
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
                                    ozni_index file, const ozni_node *at);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);

@@ -265,17 +265,17 @@ recipe salad(servings: 2) {
 | MAC005 | `internalLimit` | This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete |
 | EST011 | `reversedData` | The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it |
 | EST012 | `cutSizeKey` | The key <arg1> of nominalCutSize is not a cut style written once; the estimates use <arg2> |
-| TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error |
+| TYP037 | `checkForm` | The check <arg1> cannot use <arg2>; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE) |
 | TYP038 | `effectMissing` | <arg1> declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true |
 | TYP039 | `duplicateAction` | <arg1> declares what <arg2> declares: the same parameters, output, uses, leaves, marks and variants; call <arg2>, or take the time as a parameter |
 | SAF006 | `lightlyCooked` | The <arg1> is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to |
 | LIN006 | `unended` | <arg1> (<arg2>) never ends: serve it, give it to a step, store it or discard it |
-| ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so whether the food fits in the <arg2> is judged from the other foods only |
+| ASM011 | `volumeUnknown` | The volume of <arg1> is not known, so the volume for the <arg2> is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all |
 | SCH013 | `equipmentOverflow` | The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches |
 | TYP040 | `cutLarger` | The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut |
 | SAF007 | `soilServed` | The <arg1> still has soil on it; wash or peel it before serving |
 | TYP041 | `concentrationMismatch` | In <arg1>, the share of <arg2> by mass is <arg4>, not within the dish's <arg3>; change the amounts or the range |
-| ASM012 | `massUnknown` | The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece |
+| ASM012 | `massUnknown` | The mass of <arg1> is not known, so the shares by mass of <arg2> and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece |
 | TYP042 | `serveTemperature` | <arg1> is to be served <arg2> by its dish, but it is <arg3>; chill or freeze it before plating, and hold the plate as the dish asks |
 
 ## Work loop

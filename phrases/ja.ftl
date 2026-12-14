@@ -377,18 +377,18 @@ diag-check-code = { $arg1 } の check は診断を指していません（{ $arg
 diag-internal-limit = この入力は検査の内部の上限 { $arg1 }（{ $arg2 }）に達したため、結果は完全ではありません
 diag-reversed-data = 推定のデータの { $arg1 } の範囲 { $arg2 } は大きい方から書かれているため、推定では使いません
 diag-cut-size-key = nominalCutSize の鍵 { $arg1 } は、1 度だけ書いた切り方ではありません。推定は { $arg2 } を使います
-diag-check-form = check { $arg1 } には { $arg2 } は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります
+diag-check-form = check { $arg1 } には { $arg2 } は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります。料理の check が読めるのは数、servings、mass、volume、mass(型) だけです
 diag-effect-missing = 「{ $arg1 }」は効果を宣言していません。出力で変わる軸も、2 つ以上の食材も、joins も、置き場所も、待つこともありません。出力で変わる状態か、waits: true を書きます
 diag-duplicate-action = 「{ $arg1 }」は「{ $arg2 }」と同じことを宣言しています（引数、出力、uses、leaves、印、variant が同じです）。「{ $arg2 }」を呼ぶか、時間を引数にします
 diag-undetermined-value = { $arg1 } の値が決まりません（0 で割っているか、大きさが 0 より大きくない単位です）
 diag-lightly-cooked = { $arg1 }は火が通りきっていません。この加減でも出せますが、中まで火を通さずに出すつもりかを確かめてください
 diag-unended = { $arg1 }（{ $arg2 }）の行き先がありません。盛り付けるか、手順に使うか、保存するか、捨ててください
-diag-volume-unknown = { $arg1 }の体積が分からないので、{ $arg2 }に収まるかはほかの食材だけで判断しています
+diag-volume-unknown = { $arg1 }の体積が分からないので、{ $arg2 }で読む体積には含めていません。器に収まるかはほかの食材だけで判断し、体積を読む料理の check は判断していません
 diag-equipment-overflow = { $arg1 }に入りきりません（{ $arg3 } に対して { $arg2 }）。大きいものを使うか、分けて作ってください
 diag-cut-larger = { $arg1 }を { $arg2 } に切る指定が、丸ごとの大きさ（{ $arg3 }）より大きくなっています。切る大きさを確かめてください
 diag-soil-served = { $arg1 }に土が付いたままです。洗うか皮をむいてから出してください
 diag-concentration-mismatch = { $arg1 }の{ $arg2 }の重さの割合は { $arg4 } で、料理の { $arg3 } に収まりません。分量か範囲を見直してください
-diag-mass-unknown = { $arg1 }の重さが分からないので、{ $arg2 }の重さの割合は判断していません。分量を重さで書くか、1 個の重さを与えてください
+diag-mass-unknown = { $arg1 }の重さが分からないので、{ $arg2 }の重さの割合と、重さを読む料理の check は判断していません。分量を重さで書くか、1 個の重さを与えてください
 diag-serve-temperature = { $arg1 }は{ $arg2 }で出す料理ですが、{ $arg3 }になっています。盛り付ける前に冷やすか凍らせて、料理の指定どおりに置いてください
 
 ## 文章の部品

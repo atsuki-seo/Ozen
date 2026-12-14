@@ -26,6 +26,8 @@ put_share
 share_of
 judge_share
 concentration_key
+ozni_sema_dish_weighed
+ozni_sema_mass_split
 ozni_sema_check_concentration
 ozni_sema_check_vessels
 doneness_rank

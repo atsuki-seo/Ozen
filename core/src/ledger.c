@@ -587,6 +587,37 @@ static bool concentration_key(sema *s, ozni_index dfile, const ozni_node *key, o
          ozni_sema_value_qty(s, dfile, key->first, want) && want->known && ozni_sema_dimensionless(want->d);
 }
 
+bool ozni_sema_dish_weighed(sema *s, const food *f, bool volume, ozni_index name, ozni_index file,
+                            const ozni_node *at) {
+  bool known = true;
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    ozni_qty q;
+    if (volume ? !ozni_sema_to_volume(s, leaf(f, k), &q, nullptr) : !ozni_sema_to_mass(s, leaf(f, k), &q)) {
+      ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, name)};
+      ozni_sema_diag_once(s, volume ? OZNI_D_ASM_volumeUnknown : OZNI_D_ASM_massUnknown, file, at, args, 2);
+      known = false;
+    }
+  }
+  return known;
+}
+
+bool ozni_sema_mass_split(sema *s, const food *f, ozni_index kfile, ozni_index key, ozni_ival sums[3]) {
+  for (uint32_t k = 0; k < 3; k++) {
+    sums[k] = (ozni_ival){ozni_rat_int(0), ozni_rat_int(0)};
+  }
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    ozni_qty m;
+    match_verdict v = key == 0                    ? MATCH_HOLDS
+                      : leaf(f, k)->file == NONE ? MATCH_FAILS
+                                                 : ozni_sema_matches(s, leaf(f, k), leaf(f, k), kfile, key, MATCH_NAME, 0);
+    ozni_ival *into = &sums[v == MATCH_HOLDS ? 0 : v == MATCH_SOME ? 1 : 2];
+    if (!ozni_sema_to_mass(s, leaf(f, k), &m) || ozni_ival_add(*into, m.v, into) != OZNI_OK) {
+      return false;
+    }
+  }
+  return true;
+}
+
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
                                    ozni_index file, const ozni_node *at) {
   ozni_index section = 0;
@@ -597,33 +628,13 @@ void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, o
   if (section == 0 || nd(s, dfile, section)->first == 0 || f == nullptr) {
     return;
   }
-  bool weighed = true;
-  for (uint32_t k = 0; k < leaves(f); k++) {
-    ozni_qty m;
-    if (!ozni_sema_to_mass(s, leaf(f, k), &m)) {
-      ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, name)};
-      ozni_sema_diag_once(s, OZNI_D_ASM_massUnknown, file, at, args, 2);
-      weighed = false;
-    }
-  }
+  bool weighed = ozni_sema_dish_weighed(s, f, false, name, file, at);
   for (ozni_index c = weighed ? nd(s, dfile, section)->first : 0; c != 0; c = nd(s, dfile, c)->next) {
     const ozni_node *key = nd(s, dfile, c);
     ozni_qty want;
-    if (!concentration_key(s, dfile, key, &want)) {
-      continue;
-    }
-    ozni_ival sums[3] = {{ozni_rat_int(0), ozni_rat_int(0)}, {ozni_rat_int(0), ozni_rat_int(0)},
-                         {ozni_rat_int(0), ozni_rat_int(0)}};
-    bool summed = true;
-    for (uint32_t k = 0; k < leaves(f) && summed; k++) {
-      ozni_qty m;
-      match_verdict v = leaf(f, k)->file == NONE ? MATCH_FAILS
-                                                 : ozni_sema_matches(s, leaf(f, k), leaf(f, k), dfile, c, MATCH_NAME, 0);
-      ozni_ival *into = &sums[v == MATCH_HOLDS ? 0 : v == MATCH_SOME ? 1 : 2];
-      summed = ozni_sema_to_mass(s, leaf(f, k), &m) && ozni_ival_add(*into, m.v, into) == OZNI_OK;
-    }
-    ozni_ival share;
-    if (summed && share_of(sums[0], sums[1], sums[2], &share)) {
+    ozni_ival sums[3], share;
+    if (concentration_key(s, dfile, key, &want) && ozni_sema_mass_split(s, f, dfile, c, sums) &&
+        share_of(sums[0], sums[1], sums[2], &share)) {
       judge_share(s, name, dfile, key, share, want.v, file, at);
     }
   }

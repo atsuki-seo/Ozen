@@ -32,7 +32,7 @@ const expected = {
     'この入力は検査の内部の上限 diners（64）に達したため、結果は完全ではありません',
     '推定のデータの heatUp の範囲 4..2 min は大きい方から書かれているため、推定では使いません',
     'nominalCutSize の鍵 dice は、1 度だけ書いた切り方ではありません。推定は 8 mm を使います',
-    'check exact には == は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります',
+    'check exact には == は書けません。check は <、<=、>、>= で比べ、else warn、else info、else error で終わります。料理の check が読めるのは数、servings、mass、volume、mass(型) だけです',
   ],
   en: [
     'The range 300..100 g runs from high to low; write the smaller end first',
@@ -41,7 +41,7 @@ const expected = {
     'This input reaches the limit diners of 64 inside the checker, so the result is not complete',
     'The range 4..2 min of heatUp in the estimates runs from high to low, so the estimates do not use it',
     'The key dice of nominalCutSize is not a cut style written once; the estimates use 8 mm',
-    'The check exact cannot use ==; a check compares with <, <=, > or >= and ends in else warn, else info or else error',
+    'The check exact cannot use ==; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE)',
   ],
 };
 

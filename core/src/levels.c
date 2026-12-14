@@ -148,7 +148,7 @@ static void collect_groups(levels *l, bool std) {
     const ozni_module *m = ozni_project_module(l->pr, mi);
     for (ozni_index c = nd(l, m->file, m->root)->first; c != 0; c = nd(l, m->file, c)->next) {
       const ozni_node *n = nd(l, m->file, c);
-      if (n->kind == OZNI_N_Type) {
+      if (n->kind == OZNI_N_Type || n->kind == OZNI_N_Dish) {
         for (ozni_index k = n->first; k != 0; k = nd(l, m->file, k)->next) {
           check e = {nd(l, m->file, k)->text, nd(l, m->file, k)->text2};
           if (nd(l, m->file, k)->kind == OZNI_N_Check && !ozni_table_push(l->checks, &e, nullptr)) {

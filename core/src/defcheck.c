@@ -424,9 +424,30 @@ static void concentration_keys(checker *k, ozni_index section) {
   }
 }
 
+static void mass_keys(checker *k, ozni_index check) {
+  const ozni_node *expr = own(k, check)->first != 0 ? own(k, own(k, check)->first) : nullptr;
+  for (ozni_index o = expr != nullptr && expr->kind == OZNI_N_Binary ? expr->first : 0; o != 0; o = own(k, o)->next) {
+    ozni_index callee = own(k, o)->kind == OZNI_N_Call ? own(k, o)->first : 0;
+    ozni_index key = callee != 0 ? own(k, callee)->next : 0;
+    if (key == 0 || own(k, callee)->kind != OZNI_N_Name || !is(text(k, own(k, callee)->text), "mass") ||
+        own(k, key)->kind != OZNI_N_Name) {
+      continue;
+    }
+    decl_ref named;
+    if (!ozni_defcheck_find_decl(k, k->mod, own(k, key)->text, &named)) {
+      ozni_resolve_undefined(&k->r, own(k, key)->text, own(k, key)->span.start, own(k, key)->span.end);
+    } else {
+      kind_at(k, OZNI_REF_CONCENTRATION, key);
+    }
+  }
+}
+
 static void dish_fields(checker *k, ozni_index decl) {
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *f = own(k, c);
+    if (f->kind == OZNI_N_Check) {
+      mass_keys(k, c);
+    }
     if (f->kind == OZNI_N_Section && is(text(k, f->text), "concentration")) {
       concentration_keys(k, c);
     }

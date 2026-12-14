@@ -366,18 +366,18 @@ diag-check-code = The check in { $arg1 } names no diagnostic ({ $arg2 }); a chec
 diag-internal-limit = This input reaches the limit { $arg1 } of { $arg2 } inside the checker, so the result is not complete
 diag-reversed-data = The range { $arg2 } of { $arg1 } in the estimates runs from high to low, so the estimates do not use it
 diag-cut-size-key = The key { $arg1 } of nominalCutSize is not a cut style written once; the estimates use { $arg2 }
-diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error
+diag-check-form = The check { $arg1 } cannot use { $arg2 }; a check compares with <, <=, > or >= and ends in else warn, else info or else error, and a check of a dish reads only numbers, servings, mass, volume and mass(TYPE)
 diag-effect-missing = { $arg1 } declares no effect: its output changes no axis, it takes no two foods and joins none, it puts the food in no place, and it does not wait; write the state that its output changes, or waits: true
 diag-duplicate-action = { $arg1 } declares what { $arg2 } declares: the same parameters, output, uses, leaves, marks and variants; call { $arg2 }, or take the time as a parameter
 diag-undetermined-value = The value of { $arg1 } cannot be determined (a division by zero, or a unit whose size is not above 0)
 diag-lightly-cooked = The { $arg1 } is lightly cooked: it may be served this way, but it is not cooked through; serve it so only if you mean to
 diag-unended = { $arg1 } ({ $arg2 }) never ends: serve it, give it to a step, store it or discard it
-diag-volume-unknown = The volume of { $arg1 } is not known, so whether the food fits in the { $arg2 } is judged from the other foods only
+diag-volume-unknown = The volume of { $arg1 } is not known, so the volume for the { $arg2 } is judged without it: the fit in a vessel from the other foods only, and a check of a dish that reads the volume not at all
 diag-equipment-overflow = The food does not fit in the { $arg1 } ({ $arg2 } for { $arg3 }); use a larger one or cook it in batches
 diag-cut-larger = The { $arg1 } is cut to { $arg2 }, larger than the whole food ({ $arg3 }); check the size of the cut
 diag-soil-served = The { $arg1 } still has soil on it; wash or peel it before serving
 diag-concentration-mismatch = In { $arg1 }, the share of { $arg2 } by mass is { $arg4 }, not within the dish's { $arg3 }; change the amounts or the range
-diag-mass-unknown = The mass of { $arg1 } is not known, so the shares by mass of { $arg2 } are not judged; write its amount by weight, or give it a weight per piece
+diag-mass-unknown = The mass of { $arg1 } is not known, so the shares by mass of { $arg2 } and the checks of its dish that read a mass are not judged; write its amount by weight, or give it a weight per piece
 diag-serve-temperature = { $arg1 } is to be served { $arg2 } by its dish, but it is { $arg3 }; chill or freeze it before plating, and hold the plate as the dish asks
 
 ## Text parts
