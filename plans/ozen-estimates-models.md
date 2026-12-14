@@ -224,8 +224,8 @@ here, by name:
   (`nominalCutSize`, `CutStyle`) and its checks (`EST010`, `EST012`), as at the range start, and `estimates/README.md`
   and `reference/estimates.md` say that no estimate reads it; a project's own `property nominalCutSize` changes no
   estimate. The variants `no-nominal` and `typo-key` of `G-API-ESTIMATES-LAYER` are replaced (D16).
-  `cut(roughChop)` of an onion simmered `until: doneness >= done` is estimated at `316..627 s`, as `cut(roughChop,
-  3 mm)` is. (Decided by recommendation in the campaign, 2026-12-14; reason: plan 2's D11 sent N-5 here because the
+  `cut(roughChop)` of an onion simmered `until: doneness >= done` is estimated at `316..627 s` (`425..819 s` with
+  P4-1's data, D8), as `cut(roughChop, 3 mm)` is. (Decided by recommendation in the campaign, 2026-12-14; reason: plan 2's D11 sent N-5 here because the
   std may not hold model data (`G-CORE-ESTIMATES-SEPARATE`) and an estimate may not set the IR's size, which `TYP007`
   and `TYP040` read; so of the two sizes of one cut (the IR's `3 mm` and the estimates' `30 mm`, probe nom) the one
   the language decided is kept, the estimates read only the checked IR (the layer rule 1 of the review), and a cook who
@@ -262,6 +262,21 @@ here, by name:
   recommendation in the campaign, 2026-12-14: plan 3's `size` (D15 of plan 3) is the longest dimension, chosen so that
   a 40 mm roll cut of a 30 mm wide carrot is not reported, and the square law read with a carrot's length would give
   hours; the thickness is a fact only the model reads, so it is the estimates' data, not the std's.)
+- **The onion's data (P4-1, R1, R2):** no primary source gives the time to cook a whole onion, carrot or potato
+  (`spec/sources/search-log.yaml`, 2026-12-15), so the values stay provisional, and the model keeps its form. The
+  onion's provisional data put most of its time in `heatUp`, which the square law scales: with a thickness of
+  `60..80 mm`, a whole onion took `6780..19800 s` simmered and `48180..171147 s` fried, against about 40 to 60 minutes
+  a cook would simmer one. A vegetable's thermal diffusivity (about 1.4 to 1.5 × 10⁻⁷ m²/s, the value a study of whole
+  potatoes measured) heats a 10 mm slice through in about a minute and a 3 mm slice turned in a pan in seconds, so the
+  onion's `heatUp` becomes `1..1.5 min` (`simmer`, `at: 10 mm`) and `5..10 s` (`fry`, `at: 3 mm`), and `soften` takes
+  the rest (`7..13.5 min`, `295..710 s`), so the time at `at` stays `8..15 min` and `300..720 s`. A whole onion then
+  takes `2580..6570 s` simmered and `2295..7822 s` fried; a 3 mm slice simmered takes `425..819 s` (was `316..627 s`)
+  and a 5 mm slice fried `308..738 s` (was `513..1147 s`). The carrot (`1020..2160 s` whole) and the potato
+  (`1695..3960 s`) stay: their `heatUp` at `20 mm` is close to what the diffusivity gives, and their whole times are
+  near a cook's 20 to 40 minutes. A whole onion simmered for `10 min` is still `EST013`, as it should be. (Decided by
+  recommendation at P4-1, 2026-12-15; reason: the rule stays and only the data's ranges are reviewed, as R1 says; the
+  time at the reference thickness, which the earlier provisional ranges described, is kept, so the goldens at `at`
+  do not move; another thickness would misstate the food, and a field holding whole times would change the model.)
 
 ### D9. One time of a leaf, in the core and in the scripts [decided]
 
@@ -337,7 +352,8 @@ here, by name:
   `estimates`); its row of the removed forms in `reference/language.md` names the heating times in place of
   `estimates { hardness: soft }`. Probe ord (a heated onion `10 mm`, `480..900 s`, and a raw carrot `10 mm`,
   `540..810 s`) gives no `EST001`; a heated onion `3 mm` (`316..627 s`) and a raw carrot `20 mm` (`720..1080 s`) give
-  it (probe `p5now/order`). (2026-12-12, P56-Q4: each leaf's heating time, `Hardness` out, a food without a time not
+  it (probe `p5now/order`); with P4-1's data (D8) the onion is `425..819 s`, so a raw carrot `25 mm` (`855..1283 s`)
+  gives it and one of `20 mm` does not. (2026-12-12, P56-Q4: each leaf's heating time, `Hardness` out, a food without a time not
   compared; decided by recommendation in the campaign, 2026-12-14: the time includes the size, so a small carrot no
   longer counts as hard; definite only, as D11; `enum Hardness` kept on the second review, as the coordinator decided
   on 2026-12-14: a name is removed only when `G-EM-LANG` passes without it; the visibility goes to plan 6's list of
@@ -439,6 +455,18 @@ here, by name:
   `nisshinOillioOilQa`), and the 2026-10-26 and 2026-11-01 searches found no primary source for the heating times,
   while a regression (Kosai and Shimada 1985) gives a computed value, not a quoted one; the absence of a source stops
   no task; a new source's name is visible in every module, which P4-1's `G-EM-LANG` checks.)
+- **Found at P4-1 (2026-12-15):** one source is accepted: `waitLimit = 2 h` cites `cdcPreventingFoodPoisoning` (the
+  CDC's "Preventing Food Poisoning", which says to refrigerate perishable food within 2 hours), declared in
+  `estimates/sources.ozen`. P3-3's candidate, the 2-hour rule of USDA FSIS, states the same value, but FSIS's pages
+  refused automated retrieval (HTTP 403), so its text could not be read and quoted; the CDC's guidance, a
+  government's, is quoted in its place. The other 29 values stay `@source(provisional)` with their searches: the
+  MEXT food composition tables list how each cooked food was cut, not for how long; the U.S. Department of Veterans
+  Affairs' "Simple Guide to Vegetable Preparation" gives sautéing times (cabbage `5 - 10 minutes (thinly sliced)`,
+  onions `5 - 7 minutes`), but it is a teaching kitchen's cooking guide, a cookbook's kind of source, its onion time
+  has no size and does not split `heatUp` from `soften`, and it has no column for boiling, so it is not accepted;
+  no primary source gives the rise of a liquid per heat, the nominal cut sizes or a whole food's thickness. A record
+  property's entries are separate values (`property.riseTime.low`), each searched and, for a primary source, each
+  matched with the quote.
 
 ### D19. The estimates' version in the goldens, and the bump (P56-Q12) [decided]
 
@@ -739,6 +767,18 @@ here, by name:
   `estimates/wait-limit` holds a module whose `waitLimit` is `1..2 h` with a rest of `1.5 h`, and the oracle adds the
   lower end plus 1 s when the limit is a range. `scripts/check-diag-registry.sh` prints each shared name as `shared
   name:`, which the row of `G-CORE-DIAG-REGISTRY` refuses.
+- P4-1 (found there): the package has 30 quantities: 19 times and thicknesses, 4 `at`, the three entries of
+  `nominalCutSize`, the three of `riseTime` and `waitLimit`; `walk_values` of `tools/stdcheck/common.py` reached no
+  property, so a property's value is now walked as one path per record entry (`property.riseTime.low`), and the old
+  search keys `property.riseTime`, `property.waitLimit` and `property.nominalCutSize` stay in the log as history.
+  `provenance.py` skipped `at` for every module; the std has no `at`, so its count stays 110. With every `at` sourced,
+  no output of the package's data names `unsourced` (99 golden outputs changed); 25 goldens still print `unsourced`,
+  each from a project's own data, which `reference/estimates.md` describes. The onion's data change (D8) moves 53
+  golden outputs, the two samples' `EST013` (`T4`: `308..738 s`; `dishLunch`: `425..819 s`; their counts of warnings
+  stay) and `estimates/written-rounding`, whose written times move to `425 s` and `424 s` so that it still tests the
+  rounding (S28); `estimates/line-unsourced` loses its `EST001` (its heated onion, `422..814 s`, overlaps the raw
+  carrot). The outputs that report `EST013` stay 69 golden outputs: the whole onion simmered for `10 min` is still
+  short, now against `2580..6570 s`. FSIS's pages refuse automated retrieval; the CDC's do not.
 - P4-5: whether `G-REPO-SEPARATION` counts the lines of `reference/estimates.md` and `cli/README.md` as expected
   outputs; if it does, they are a commit before the bump of `estimates/package.ozen`.
 
@@ -765,8 +805,8 @@ here, by name:
 ### 4.2 The inputs of the model
 
 - **S7** A leaf cut without a written size is estimated at the size in the IR: an onion `cut(roughChop)` simmered
-  `until: doneness >= done` gives `ASM010 ["simmer", "316..627 s", "heating"]`, as `cut(roughChop, 3 mm)` does (probe
-  nom).
+  `until: doneness >= done` gives `ASM010 ["simmer", "425..819 s", "heating"]` with P4-1's data (D8), as
+  `cut(roughChop, 3 mm)` does (probe nom).
 - **S8** A written size is used as at the range start: `cut(roughChop, 10 mm)` gives `480..900 s` (probe soup).
 - **S9** No estimate reads `nominalCutSize`: a project's `property nominalCutSize` changes no estimate; the package
   keeps the property and its checks (`EST010`, `EST012`), so a project's `property mine = nominalCutSize` and
@@ -809,8 +849,8 @@ here, by name:
 - **S27** A written time that is a range is compared by its upper end: `simmer(4..7 min)` of the same onion gives
   `EST013`, and `simmer(5..9 min)` gives nothing.
 - **S28** The lower end of a leaf's time is compared rounded down to a whole second, the value its argument prints: an
-  onion `cut(slice, 3 mm)` (`316.2..627 s`) `simmer(316 s)` gives nothing, and `simmer(315 s)` gives `EST013` with
-  `"316..627 s"`.
+  onion `cut(slice, 3 mm)` (`425.4..818.1 s` with P4-1's data, D8) `simmer(425 s)` gives nothing, and
+  `simmer(424 s)` gives `EST013` with `"425..819 s"`.
 - **S29** A step written with a time and `until:` is compared with its written time: `simmer(1 min, until: doneness
   >= done)` gives `EST013` (probe written2).
 - **S30** A leaf whose `doneness` before the step is at or above the target, and a leaf without a time for the action,
@@ -827,7 +867,8 @@ here, by name:
 
 - **S37** A step that combines a heated leaf whose time to `done` has an upper end below the lower end of a raw leaf's
   gives `EST001` with the heated and the raw ingredient: a heated onion `cut(slice, 3 mm)` and a raw carrot
-  `cut(roughChop, 20 mm)` simmered together (probe `p5now/order`).
+  `cut(roughChop, 25 mm)` simmered together (`cut(roughChop, 20 mm)` before P4-1's data, D8, D12; probe
+  `p5now/order`).
 - **S38** Overlapping times give nothing: probe ord (onion `10 mm`, `480..900 s`; carrot `10 mm`, `540..810 s`).
 - **S39** A heated leaf whose upper end equals a raw leaf's lower end gives no `EST001`.
 - **S40** A leaf without a time for the step's action is not compared.
@@ -1062,7 +1103,7 @@ the package's data, independently of the goldens.
 | goldens `estimates/written-short` (S25, `--estimates off`, `--record`), `estimates/written-enough`, `estimates/written-range`, `estimates/written-rounding`, `estimates/written-until`, `estimates/written-leaves` (a done leaf, a leaf without data, two short leaves), `estimates/written-par`, `estimates/written-no-rise`, `estimates/written-menu`; `samples/T4/expect.yaml`, `samples/dishLunch/expect.yaml` | S25–S36 | P3-1 |
 | goldens `estimates/order-time`, `estimates/order-overlap` (probe ord; equal ends), `estimates/order-no-data`, `estimates/order-many`, `estimates/hardness-field` (`EST003`), the existing `estimates/order-*` (changed outputs); `G-EM-LANG` (S42's two inputs) | S37–S44 | P3-2 |
 | `scripts/test-check-diag-registry.sh` case `shared-name`; goldens `estimates/wait-long` (probe 08a; `--estimates off`, `--record`), `estimates/wait-sum`, `estimates/wait-short` (one rest of 1 h; a break between two; a sum at the limit), `estimates/wait-no-hazard`, `estimates/wait-chilled`, `estimates/wait-user-action`, `estimates/wait-menu`, `estimates/wait-limit` (a project's `waitLimit`, one module per fault, a range), `bundle/estimates-properties` with `bundle/estimates-properties-bundled`, `estimates/levels` (`--deny`, `@allow` of both new codes); `scripts/test-es-oracle.sh` cases `wait`, `wait-at-limit`, `wait-each` | S45–S58, S62, S68 | P3-3 |
-| `G-STD-PROVENANCE`; `G-STD-SOURCES`; the cases of `tools/stdcheck` for a property's values and a record's quote; the line `sources=` of the goldens and of `G-EST-ORACLE` (no `unsourced` from the package) | S63–S66 | P4-1 |
+| `G-STD-PROVENANCE`; `G-STD-SOURCES`; the cases of `tools/stdcheck` for a property's values and a record's quote (`scripts/test-stdcheck.sh`: `provenance-estimates-at`, `provenance-estimates-record`, `sources-estimates-property-quote`, `sources-estimates-no-quote`, `sources-estimates-unsearched`); the line `sources=` of the goldens and of `G-EST-ORACLE` (no `unsourced` from the package; `scripts/test-es-oracle.sh` cases `sourced` and `unsourced`) | S63–S66 | P4-1 |
 
 The goldens that are green when added, because they pin a behaviour the plan keeps (S13's `whole-at`, S17's
 `rise-boiling`, S18's to S20's `rise-none`, S21's `rise-overflow`, S22's `rise-written`, S23's `rise-heated-pot`, S26's
@@ -1322,7 +1363,7 @@ oracle or the goldens, and run in order. Each task that adds a golden green at i
 - Whether the provisional values the plan adds or keeps are plausible for the owner's kitchen: the thickness of a whole onion, carrot and potato, `riseTime` for each heat, and `waitLimit` while it is `@source(provisional)` (`git grep -n 'waitLimit' -- estimates` shows its source) — Reason a command cannot decide: they are facts of produce, pots and burners, which a search log records but no check confirms.
   - The values and their searches are `git grep -n 'thickness\|riseTime\|waitLimit' -- estimates` and the entries of
     `spec/sources/search-log.yaml` dated in the range.
-- Whether the warnings on the samples `T4` (an onion sliced `5 mm` fried for `5 min`, which the data's `fry` estimate puts at `513..1147 s`) and `dishLunch` (an onion sliced `3 mm` simmered for `5 min`, `316..627 s`) read as a fault of the recipe or of the data — Reason a command cannot decide: whether five minutes cooks a 5 mm onion "done" is a cook's judgement about the target, which the provisional data only approximate.
+- Whether the warnings on the samples `T4` (an onion sliced `5 mm` fried for `5 min`, which the data's `fry` estimate puts at `308..738 s` after P4-1, D8) and `dishLunch` (an onion sliced `3 mm` simmered for `5 min`, `425..819 s`) read as a fault of the recipe or of the data — Reason a command cannot decide: whether five minutes cooks a 5 mm onion "done" is a cook's judgement about the target, which the provisional data only approximate.
 - Whether the models this plan does not make should be a later plan: the lid and evaporation (sent to plan 6's list of candidates), the heating data keyed by medium, the rise in a written time, a model of cooling with whether a dish is still hot and boiled water that cools, the waits the schedule makes — Reason a command cannot decide: it is a choice of scope and of where the layers stop, not a fact an output shows.
 - Whether the package `estimates` should stay visible to the language with the estimates off, which keeps `enum Hardness` and `nominalCutSize` in the package unread and `EST010` and `EST012` registered (sent to plan 6's list of candidates) — Reason a command cannot decide: it is a choice of the layers (whether a project may name the estimates' definitions), which the outputs show but do not decide.
 - Whether a chilled hazardous food rested at room temperature should be counted from the start of the rest, as D13 counts it — Reason a command cannot decide: how fast a chilled food warms on a counter depends on the room, which no value records.
@@ -1359,14 +1400,14 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/cut-size-bounds.ozen | * | the project's `slice: 3 mm..5 mm` is not read: `slice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-keys.ozen | * | the project's `dice: 5 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST007` and `EST012` stay (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-values.ozen | * | the project's `dice: 1 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
-- Changed output: <global> | debug.embedded-estimates | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | check.emit-definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | check.emit-all | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | check.mask-bindings | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | check.mask-bindings-types | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | check.mask-golden-json | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | debug.definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
-- Changed output: * | render | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41)
+- Changed output: <global> | debug.embedded-estimates | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | check.emit-definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | check.emit-all | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | check.mask-bindings | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | check.mask-bindings-types | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | check.mask-golden-json | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | debug.definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
+- Changed output: * | render | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56), and the registry `EST014` (D17, S67); the package's ingredients lose `hardness` (D12, S41); every `at` gains `@source(provisional)`, `waitLimit` cites `cdcPreventingFoodPoisoning` of the new file `estimates/sources.ozen`, and the onion's `heatUp` and `soften` are rebalanced (D8, D18, P4-1)
 - Changed output: tests/golden/actiondef/signature-until.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56); the package's ingredients lose `hardness` (D12, S41); and the registry, `EST013` and `EST014` (D17, S67)
 - Changed output: tests/golden/api/local-not-listed.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56); the package's ingredients lose `hardness` (D12, S41); and the registry, `EST013` and `EST014` (D17, S67)
 - Changed output: tests/golden/defs/value-slots.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56) and `property waitLimit` (D13, D16, S56); the package's ingredients lose `hardness` (D12, S41); and the registry, `EST013` and `EST014` (D17, S67)
@@ -1383,10 +1424,10 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/whole-at.ozen | * | new golden: a whole food without `thickness`, a torn leaf and a dissolved food count as `at` thick (D8, S13)
 - Changed output: tests/golden/estimates/thickness-field.ozen | * | new golden: a `thickness` in grams is `EST004`, `0 mm` and `0..40 mm` are `EST008`, and the ingredient has no data (D8, S14)
 - Changed output: tests/golden/estimates/std-whole.ozen | * | new golden: the std's onion, carrot and potato simmered whole take their `thickness` (D8, S15)
-- Changed output: tests/golden/estimates/until-uncut.ozen | * | the whole onion simmered until done is `6780..19800 s` at its `thickness` `60..80 mm`, not `480..900 s` at `at`: `ASM010`, `SCH009` and the IR's time (D8, S15)
-- Changed output: tests/golden/estimates/schedule-per-dish.ozen | * | the whole onion of `soupA` is `6780..19800 s` at its `thickness`: `ASM010`, `SCH009` and the schedule (D8, S15)
-- Changed output: tests/golden/estimates/schedule-lowered.ozen --entry dinner --kitchen home --options today | * | the whole onion is `6780..19800 s` at its `thickness`: `ASM010` and the schedule (D8, S15)
-- Changed output: tests/golden/sched/unknown-time-certain.ozen --entry dinner --kitchen home | * | the whole onion is `6780..19800 s` at its `thickness`: `ASM010`, the schedule, and the dish waits long enough for `SCH008` (D8, S15)
+- Changed output: tests/golden/estimates/until-uncut.ozen | * | the whole onion simmered until done is `2580..6570 s` at its `thickness` `60..80 mm`, not `480..900 s` at `at`: `ASM010`, `SCH009` and the IR's time (D8, S15)
+- Changed output: tests/golden/estimates/schedule-per-dish.ozen | * | the whole onion of `soupA` is `2580..6570 s` at its `thickness`: `ASM010`, `SCH009` and the schedule (D8, S15)
+- Changed output: tests/golden/estimates/schedule-lowered.ozen --entry dinner --kitchen home --options today | * | the whole onion is `2580..6570 s` at its `thickness`: `ASM010` and the schedule (D8, S15)
+- Changed output: tests/golden/sched/unknown-time-certain.ozen --entry dinner --kitchen home | * | the whole onion is `2580..6570 s` at its `thickness`: `ASM010`, the schedule, and the dish waits long enough for `SCH008` (D8, S15)
 - Changed output: tests/golden/estimates/rise.ozen | * | new golden: a project's `riseTime` (`EST007`) adds the rise of the step's heat and liquids: `780..1200 s` at low, `600..1020 s` at high, two liquids, two leaves (D10, S16, S56)
 - Changed output: tests/golden/estimates/rise-boiling.ozen | * | new golden: boiled water and a seasoning absorbed by `season` add no rise (D10, S17)
 - Changed output: tests/golden/estimates/rise-none.ozen | * | new golden: no heat, no liquid, a liquid of unknown volume and a heat without a key add no rise (D10, S18-S20)
@@ -1397,27 +1438,27 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/properties.ozen | * | new golden: a project's `riseTime` with a value not above 0 (`EST008`), a reversed range (`EST011`), a value of another dimension (`EST004`) and a key that is no value of `Heat` (`EST003`), none used (D16, S56-S58)
 - Changed output: tests/golden/estimates/properties-twice.ozen | * | new golden: a key of `riseTime` written twice is `EST003` at its second and not used (D16, S58)
 - Changed output: tests/golden/estimates/properties-record.ozen | * | new golden: a `riseTime` that is not a record is `EST004` and not used (D16, S58)
-- Changed output: tests/golden/until/water-first.ozen | * | the onion simmered with `300 ml` of water until done adds the package's rise at low: `2064..3570 s`, was `1920..3300 s` (D10, S16)
+- Changed output: tests/golden/until/water-first.ozen | * | the onion simmered with `300 ml` of water until done adds the package's rise at low: `1104..1890 s`, was `1920..3300 s` (D10, S16)
 - Changed output: tests/golden/until/nested-list.ozen | * | the custard simmered with milk and water until par adds the package's rise at low: `273..478 s`, was `60..120 s` (D10, S16)
 - Changed output: renderers/test/inputs/until.ozen | * | the egg soup simmered with `200 ml` of water until par adds the package's rise at low: `156..300 s`, was `60..120 s` (D10, S16)
 - Changed output: tests/golden/args/composite.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Egg for `60 s` against `120..240 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/args/range-equal.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/args/range-reversed-amount.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`; `simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/args/range-equal.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/args/range-reversed-amount.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`; `simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/bounds/small-positive.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Egg for `1 s` against `120..240 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/composite/effect-partial.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/composite/empty-and-until.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `6780..19800 s`; `simmer` of Onion for `180 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/composite/leaf-without-axis-outputs.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/composite/effect-partial.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/composite/empty-and-until.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `2580..6570 s`; `simmer` of Onion for `180 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/composite/leaf-without-axis-outputs.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/cue/attended.ozen --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `485..729 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/cue/fragrant.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `60 s` against `233..587 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/cue/json.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `60 s` against `48180..171147 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/cue/fragrant.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `60 s` against `297..715 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/cue/json.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `60 s` against `2295..7822 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/deepfry/after-simmer.ozen --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/dish/concentration-media.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `485..729 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/dish/empty.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/dish/food-contains.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/dish/shared.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/dish/empty.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/dish/food-contains.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/dish/shared.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/egg/no-shell-value.ozen | * | its written heating time is below a leaf's time: `EST013` (`boil` of Egg for `180 s` against `600..720 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/estimates/line-unsourced.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `233..587 s`; `simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/estimates/liquid-dry.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `233..587 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/estimates/line-unsourced.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `297..715 s`; `simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25); its `EST001` leaves: the heated onion's `422..814 s` by `simmer` overlaps the raw carrot's `720..1080 s` (D12, D18)
+- Changed output: tests/golden/estimates/liquid-dry.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `297..715 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/order-deny-category.ozen --deny EST | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/order-deny-flag.ozen --deny unevenAddition | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/order-deny-options.ozen --options careful | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
@@ -1430,48 +1471,48 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/order-off.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/order-once.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `480..900 s`; `simmer` of Potato for `600 s` against `1020..1530 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/order-second.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `720..1080 s`; `simmer` of Potato for `600 s` against `1020..1530 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/estimates/schedule-kept.ozen --entry dinner --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `900 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/estimates/schedule-kept.ozen --entry dinner --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `900 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/section-inline.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/estimates/written-leaves.ozen | * | new golden: a done leaf and a leaf without data are not compared, and of two short leaves the one with the larger lower end is named, in either order (D11, S30, S32)
 - Changed output: tests/golden/estimates/written-menu.ozen | * | new golden: a heating step written in a menu is `EST013` as in a recipe (D11, S36)
 - Changed output: tests/golden/estimates/written-no-rise.ozen | * | new golden: the time compared with a written time adds no rise (D10, D11, S33)
 - Changed output: tests/golden/estimates/written-par.ozen | * | new golden: `parboil` and a time written with `until: doneness >= par` compare with the `par:` field, and a leaf without one is not compared (D11, S31)
 - Changed output: tests/golden/estimates/written-range.ozen | * | new golden: a written `4..7 min` is `EST013` by its upper end, and `5..9 min` gives nothing (D11, S27)
-- Changed output: tests/golden/estimates/written-rounding.ozen | * | new golden: against `316.2..627 s`, `316 s` gives nothing and `315 s` is `EST013` with `316..627 s` (D11, S28)
+- Changed output: tests/golden/estimates/written-rounding.ozen | * | new golden: against `425.4..818.1 s`, `425 s` gives nothing and `424 s` is `EST013` with `425..819 s`; P4-1 moved its two written times with the onion's data (D11, S28)
 - Changed output: tests/golden/estimates/written-short.ozen | * | new golden: an onion simmered `1 s` is `EST013` against `480..900 s`, with the estimates on and with `--record`, and nothing with them off (D11, S25, S34)
 - Changed output: tests/golden/estimates/written-until.ozen | * | new golden: a time written with `until:` or with a cue is compared with its time (D11, S29)
 - Changed output: tests/golden/linear/unused-composite.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Cabbage for `60 s` against `180..360 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/menus/output-contains.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`; `simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/menus/output-properties.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/menus/output-contains.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`; `simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/menus/output-properties.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/modules/qualified-call.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `720..1080 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/names/arity-duplicate.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `48180..171147 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/names/arity-unknown.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `48180..171147 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/names/unit-recipe-name.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `120 s` against `48180..171147 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/names/arity-duplicate.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `2295..7822 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/names/arity-unknown.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `2295..7822 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/names/unit-recipe-name.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `120 s` against `2295..7822 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/record/origin-duration.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `120 s` against `300..720 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/record/vague-argument-off.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `300..720 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/record/vague-argument.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `300..720 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/result/written-states.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/safety/soil-served.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Potato for `1200 s` against `1695..3960 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/safety/soil-served.ozen --allow soilServed | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Potato for `1200 s` against `1695..3960 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/samepot/held.ozen --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `1020..2160 s`; `simmer` of Onion for `300 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/samepot/held.ozen --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `300 s` against `1020..2160 s`; `simmer` of Onion for `300 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/sched/hardness-order-warn.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/serve/chilled-no-dish.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/serve/chilled-no-dish.ozen --entry dinner --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/silent/mixture-effects.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `48180..171147 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/stages/make-entry-only.ozen --entry dinner | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `1200 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/until/axis-not-declared.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `316..627 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/serve/chilled-no-dish.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/serve/chilled-no-dish.ozen --entry dinner --kitchen home --options today | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/silent/mixture-effects.ozen | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `180 s` against `2295..7822 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/stages/make-entry-only.ozen --entry dinner | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `1200 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/until/axis-not-declared.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `425..819 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/until/same-value.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Egg for `120 s` against `180..300 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/vessels/mixture-overflow.ozen --kitchen home | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/wash/soil-initial.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `1200 s` against `6780..19800 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/vessels/mixture-overflow.ozen --kitchen home | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `600 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
+- Changed output: tests/golden/wash/soil-initial.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `1200 s` against `2580..6570 s`), with the line `estimates` (D11, S25)
 - Changed output: tests/golden/wash/soil-removed.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Carrot for `600 s` against `1020..2160 s`), with the line `estimates` (D11, S25)
-- Changed output: samples/T4 --entry karubiDon | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `513..1147 s`), with the line `estimates` (D11, S25)
-- Changed output: samples/T4 --kitchen home --entry karubiDon | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `513..1147 s`), with the line `estimates` (D11, S25)
-- Changed output: samples/T4 --entry rawKarubi | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `513..1147 s`), with the line `estimates` (D11, S25)
-- Changed output: samples/dishLunch --kitchen home --entry lunch | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `316..627 s`), with the line `estimates` (D11, S25)
-- Changed output: samples/dishLunch --kitchen home --entry lunch --strict | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `316..627 s`), with the line `estimates` (D11, S25)
+- Changed output: samples/T4 --entry karubiDon | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `308..738 s`), with the line `estimates` (D11, S25)
+- Changed output: samples/T4 --kitchen home --entry karubiDon | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `308..738 s`), with the line `estimates` (D11, S25)
+- Changed output: samples/T4 --entry rawKarubi | * | its written heating time is below a leaf's time: `EST013` (`fry` of Onion for `300 s` against `308..738 s`), with the line `estimates` (D11, S25)
+- Changed output: samples/dishLunch --kitchen home --entry lunch | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `425..819 s`), with the line `estimates` (D11, S25)
+- Changed output: samples/dishLunch --kitchen home --entry lunch --strict | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `425..819 s`), with the line `estimates` (D11, S25)
 - Changed output: renderers/test/inputs/same-pot.ozen | * | its written heating time is below a leaf's time: `EST013` (`simmer` of Onion for `300 s` against `345..675 s`), with the line `estimates` (D11, S25)
-- Changed output: tests/golden/composite/effect-raise.ozen | * | `EST001` by heating time: the boiled whole carrot (`1020..2160 s` by `simmer`) ends before the raw whole onion starts (`6780..19800 s`), with the line `estimates` (D12, S37)
-- Changed output: tests/golden/until/food-first-below.ozen | * | `EST001` by heating time: the boiled whole carrot (`1020..2160 s` by `simmer`) ends before the raw whole onion starts (`6780..19800 s`), with the JSON's sources (D12, S37)
+- Changed output: tests/golden/composite/effect-raise.ozen | * | `EST001` by heating time: the boiled whole carrot (`1020..2160 s` by `simmer`) ends before the raw whole onion starts (`2580..6570 s`), with the line `estimates` (D12, S37)
+- Changed output: tests/golden/until/food-first-below.ozen | * | `EST001` by heating time: the boiled whole carrot (`1020..2160 s` by `simmer`) ends before the raw whole onion starts (`2580..6570 s`), with the JSON's sources (D12, S37)
 - Changed output: tests/golden/estimates/order-medium.ozen | * | no `EST001` by heating time: the heated onion of 10 mm (`480..900 s`) overlaps the raw carrot of 20 mm (`720..1080 s`); its `EST013` stays (D12, S38)
 - Changed output: tests/golden/estimates/rise-heated-pot.ozen | * | no `EST001` by heating time: the heated onion of 10 mm (`480..900 s`) overlaps the raw carrot of 20 mm (`720..1080 s`) (D12, S38)
 - Changed output: tests/golden/estimates/order-soft-medium.ozen | * | `EST001` by heating time, as before (the heated cabbage's `180..360 s` ends before the raw onion's `480..900 s`), and its sources are those of the two times: `provisional,unsourced` (D12, S37)
@@ -1510,6 +1551,33 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/levels.ozen --deny shortHeating --deny hazardWait | * | new golden: `--deny shortHeating --deny hazardWait` makes `EST013` and `EST014` errors (D17, S62)
 - Changed output: tests/golden/bundle/estimates-properties | * | new golden: a module's `waitLimit` is `EST014` against 1 h, and the bundle keeps the property (D13, S55)
 - Changed output: tests/golden/bundle/estimates-properties-bundled.ozen | * | new golden: the bundle of `bundle/estimates-properties` gives the same `EST014` (D13, S55)
+- Changed output: tests/golden/estimates/cut-default.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/estimates/cut-explicit-default.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/estimates/cut-size-not-property.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/estimates/cut-size-not-record.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/estimates/until-fraction.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give its onion `449..855 s` by `simmer`, not `388..747 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/limits/steps-unknown-time.ozen --entry dinner --kitchen home --options today --max-steps 100 | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-possible.ozen --entry dinner --kitchen home --options today --deny washInserted | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give a 3 mm onion `425..819 s` by `simmer`, not `316..627 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/until/model-done.ozen | * | the onion's rebalanced `heatUp` and `soften` (D8, D18) give its onion `660..1170 s` by `simmer`, not `1020..1800 s`: `ASM010` and the schedules; and `unsourced` leaves the line `estimates` (D18, S66)
+- Changed output: tests/golden/estimates/expect-off.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/line-allowed.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/cut-named-size.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/cut-written.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/nominal-name.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-estimated.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-mixture-hull.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-nested.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-off.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-record-origin.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/estimates/until-record.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/record/schedule-estimate.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/heat-model.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/heat-thickness-by-cut.ozen | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-expect.ozen --entry dinner --kitchen home --options today | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-far.ozen --entry dinner --kitchen home --options today --deny washInserted | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
+- Changed output: tests/golden/sched/unknown-time-long.ozen --entry dinner --kitchen home --options today | * | the package's `at` has a source, so the line `estimates`, the JSON field `estimates.sources` and SARIF no longer name `unsourced` (D18, S66)
 
 ---
 
@@ -1518,10 +1586,12 @@ change §3, §4 and §5 directly.
 - **R1. New warnings on the samples and on users' recipes**: the provisional data give long times, so `EST013` may
   report recipes that cooks find right (`T4`, `dishLunch`, §3). Only a definite shortfall is reported (D11); the sample's
   `expect.yaml` counts it, and §8 hands the reading to the owner. If P3-1 finds more than the samples of §3 reporting
-  it, the data's ranges are reviewed in P4-1 rather than the rule loosened.
+  it, the data's ranges are reviewed in P4-1 rather than the rule loosened. P4-1 reviewed them (D8, "The onion's
+  data"): the hours-long ranges of a whole onion left, and the warnings that remain are definite at the data.
 - **R2. The square law with a whole thickness**: `heatUp × (thickness ÷ at)²` grows fast, so a whole potato may be
   estimated at an hour. The std's `thickness` values are the smallest dimension (D8), and the golden of S15 pins what
-  they give, so a change of a value shows in `G-EM-SAME`.
+  they give, so a change of a value shows in `G-EM-SAME`. The onion's `heatUp` held most of its time and gave a whole
+  onion hours; P4-1 moved that time to `soften` (D8).
 - **R3. A request for every heating step**: D11 makes a request at every heating step, not only those with `until:`
   (587 inputs heat), and D12 drops the cap of 64 leaves. `G-EM-TIME` measures `samples/T1` and C2 at each gate; above
   1.5 times, the leaves' times are computed once per step.
