@@ -298,6 +298,47 @@ static void dish_members(const jw *w, ozni_index parent) {
   ozni_buf_puts(w->b, "]");
 }
 
+static void value_slots(const jw *w, ozni_index axis) {
+  ozni_buf_puts(w->b, "[");
+  bool first = true;
+  for (ozni_index v = nd(w, axis)->first; v != 0; v = nd(w, v)->next) {
+    if (nd(w, v)->kind != OZNI_N_Value) {
+      continue;
+    }
+    bool fs = true;
+    for (ozni_index p = nd(w, v)->first; p != 0; p = nd(w, p)->next) {
+      if (nd(w, p)->kind != OZNI_N_Param) {
+        continue;
+      }
+      if (fs) {
+        ozni_buf_puts(w->b, first ? "{\"section\":" : ",{\"section\":");
+        first = false;
+        jid(w, nd(w, v)->text);
+        ozni_buf_puts(w->b, ",\"members\":[");
+      }
+      ozni_buf_puts(w->b, fs ? "{\"field\":" : ",{\"field\":");
+      fs = false;
+      jid(w, nd(w, p)->text);
+      ozni_buf_puts(w->b, ",\"values\":[");
+      for (ozni_index t = nd(w, p)->first; t != 0; t = nd(w, t)->next) {
+        if (nd(w, t)->kind != OZNI_N_Default && nd(w, t)->kind != OZNI_N_Annotation) {
+          expr(w, t);
+          break;
+        }
+      }
+      ozni_buf_puts(w->b, "],\"annotations\":");
+      annotations(w, p);
+      ozni_buf_puts(w->b, "}");
+    }
+    if (!fs) {
+      ozni_buf_puts(w->b, "],\"annotations\":");
+      annotations(w, v);
+      ozni_buf_puts(w->b, "}");
+    }
+  }
+  ozni_buf_puts(w->b, "]");
+}
+
 static bool ordered_axis(const jw *w, ozni_index mod, ozni_index name) {
   ozni_index m, d;
   if (!ozni_project_find(w->pr, mod, name, &m, &d)) {
@@ -496,6 +537,8 @@ static void definition(const jw *w, ozni_index mod, const ozni_module *m, const 
   key(w, "members", &first);
   if (n->kind == OZNI_N_Dish) {
     dish_members(w, d->node);
+  } else if (n->kind == OZNI_N_Axis) {
+    value_slots(w, d->node);
   } else {
     members(w, d->node);
   }
