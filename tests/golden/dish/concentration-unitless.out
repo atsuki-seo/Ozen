@@ -1,0 +1,10 @@
+error TYP015 type concentration-unitless.ozen:4:11-4:21 args=["Quantity", "Number"]: type
+error TYP015 type concentration-unitless.ozen:5:16-5:20 args=["Quantity", "Number"]: type
+error TYP015 type concentration-unitless.ozen:6:11-6:12 args=["Quantity", "Number"]: type
+error TYP001 dimension concentration-unitless.ozen:11:11-11:17 args=["Mass", "Dimensionless"]: dimension
+error TYP001 dimension concentration-unitless.ozen:12:11-12:20 args=["Volume", "Dimensionless"]: dimension
+error TYP001 dimension concentration-unitless.ozen:13:16-13:24 args=["Count", "Dimensionless"]: dimension
+info SCH009 criticalPath concentration-unitless.ozen:16:8-16:13 args=["0 s"]: critical path
+info SCH009 criticalPath concentration-unitless.ozen:23:8-23:15 args=["0 s"]: critical path
+result error errors=6 warnings=0 infos=2
+exit 1

@@ -1,0 +1,29 @@
+// args: check
+dish Brine {
+  concentration {
+    Salt: 0.02..0.03
+    Seasoning: 2..3
+    Miso: 1
+  }
+}
+dish Weighed {
+  concentration {
+    Salt: 2..3 g
+    Miso: 10..20 ml
+    Seasoning: 1..2 pcs
+  }
+}
+recipe brine -> Brine {
+  ingredients {
+    water: 400 ml
+    salt: 3 g
+  }
+  let mixed = combine([water, salt])
+}
+recipe weighed -> Weighed {
+  ingredients {
+    water: 400 ml
+    salt: 3 g
+  }
+  let mixed = combine([water, salt])
+}
