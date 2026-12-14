@@ -1,0 +1,6 @@
+// args: check
+// args: check --format json
+recipe hidden {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(roughChop, 10 mm) |> simmer(1 s) @allow(shortHeating)
+}
