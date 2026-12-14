@@ -27,13 +27,23 @@ recipe crunchy -> ColdSalad {
   }
   let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), cornflakes])
 }
+recipe brothy -> ColdSalad {
+  ingredients {
+    tomato: 1 pcs
+    dashi: 400 ml
+    oil: 15 ml
+  }
+  let salad = combine([tomato |> wash |> cut(style: slice) |> chill(30 min), dashi, oil])
+}
 menu lunch {
   let jelly = make withJelly
   let seasoned = make salted
   let topped = make crunchy
+  let soaked = make brothy
   serve jelly {
     plate perPerson on FlatPlate { jelly }
     plate perPerson on FlatPlate { seasoned }
     plate perPerson on FlatPlate { topped }
+    plate perPerson on SoupBowl { soaked }
   }
 }
