@@ -664,9 +664,29 @@ here, by name:
   print the definitions as written, and seven goldens (`sched/heat-direct-attribute`,
   `estimates/schedule-lowered-wash`, the three inputs that write `direct:`, and the two new ones); no sample's or
   renderer input's other paths.
+- P2-3 (found there): a field with a fault makes its whole `estimates` section unusable (`mark_unusable` of
+  `core/src/estimate_check.c`, `estimates/value-zero-done`, the phrase of `EST008`: "this ingredient has no
+  estimates"), so a bad `thickness` leaves the ingredient without data rather than at `at` (S14 follows that rule). The
+  std's thickness (onion `60..80 mm`, carrot `30..40 mm`, potato `45..60 mm`, the smallest dimension that fits
+  `unitWeight` and `size`) puts a whole onion simmered until done at `6780..19800 s` (R2); the changed outputs are the
+  definitions' paths and four goldens that simmer a whole onion, no sample and no renderer input.
 - P2-4: whether `scripts/check-lang-items.py` takes a second `--table` (for `core/src/estimate_items.def`); if not, the
   row of `ci/goals.tsv` for it is a second row of `G-CORE-LANG-ITEMS`; and which of a project's module and a dependency
-  wins when both write `waitLimit` (expected: the project's, as for `nominalCutSize`, `EST007`).
+  wins when both write `waitLimit` (expected: the project's, as for `nominalCutSize`, `EST007`). Confirmed at P2-4: it
+  took one; a second row would read the literals of `core/src/estimate_fields.def` (`Time`, `Length`) as names outside
+  its table, so `--table` may be given again (its self-test's cases of a second table) and the row of
+  `G-CORE-LANG-ITEMS` names both tables. The property is found by the language's lookup from the step's module (probe
+  `p5now/dep`, `riseTime`): the module's own definition (`EST007`), else one it imports from a dependency (no
+  `EST007`: a dependency's modules are not the project's), else the package's.
+- P2-4 (found there): a step's heat is the argument whose value is a value of `Heat` (`low`, `medium`, `high`, lang
+  items; `Heat` itself is no item, D16), default arguments included. A step with a written time takes no request
+  unless it also writes `until:`, so S22's golden holds a step with both. A liquid whose `temp` is unknown counts as a
+  liquid of unknown volume (no rise). The package's `riseTime` (`low: 8..15`, `medium: 4..8`, `high: 3..5 min/L`,
+  provisional; a search found water boiled at medium in about 4 min/L, quoted second-hand) changes the definitions'
+  paths and two goldens that simmer with water (`until/water-first`, `until/nested-list`); no sample, since
+  `samples/T2`'s pot is heated (S23). `ozni_estimate_value` decides whether a value of a property is used, for the
+  check and for the rise (`scripts/deciders.txt`). The rise added to each leaf's time and the rise added once to the
+  step's range give the same range, so S16's break counts the first liquid only.
 - P3-1: where the heating effect is applied, so that the request of a written time (D11) is made there, with the
   leaves' `doneness` before the step and the target, and only when the estimates are on; not through
   `ozni_sema_apply_until` (`core/src/state.c:1175`), which changes the language's state.
@@ -713,7 +733,8 @@ here, by name:
 - **S13** A whole leaf of an ingredient without `thickness`, a leaf in pieces without a size, and a leaf of another
   form count as `at` thick: the same taro without `thickness` gives `660..1020 s`.
 - **S14** A `thickness` of another kind is `EST004`, and one whose lower end is not above 0 is `EST008`; that
-  ingredient's whole leaves then count as `at` thick.
+  ingredient's section is then not used, as for any field with a fault (`estimates/value-zero-done`): its steps with
+  `until:` are `SCH012`.
 - **S15** The std's estimates give `thickness` to `Onion`, `Carrot` and `Potato`, each with `@source` and a line of
   `spec/sources/search-log.yaml`.
 - **S16** The time of an `until:` step with a `heat` argument adds the volume of its liquids below `boiling` times the
@@ -990,7 +1011,7 @@ the package's data, independently of the goldens.
 | goldens `estimates/done-any-size` (the std's cabbage), `estimates/direct-field` (`EST003`) | S10, S11 | P2-2 |
 | goldens `estimates/whole-thickness`, `estimates/whole-at`, `estimates/thickness-field` (`EST004`, `EST008`), `estimates/std-whole` (the std's onion, carrot and potato) | S12–S15 | P2-3 |
 | goldens `estimates/rise`, `estimates/rise-boiling`, `estimates/rise-none` (no heat, no liquid, one liquid of unknown volume, a heat without a key), `estimates/rise-overflow`, `estimates/rise-written`, `estimates/rise-heated-pot`, `estimates/rise-fry`; `tests/cli/es-sample-t2.sh` | S16–S24 | P2-4 |
-| golden `estimates/properties` (`EST007`, `EST003`, `EST004`, `EST008`, `EST011`); `debug std-check` of the variants `broken` and `typo-key`; `scripts/test-check-estimates-layer.sh` cases of the variants `no-properties` and `typo-key`; `G-API-ESTIMATES-LAYER`; `scripts/test-rules-core.sh` case naming `waitLimit` in a std file | S56–S61 | P2-4 |
+| goldens `estimates/properties` (`EST007`, `EST003`, `EST004`, `EST008`, `EST011`), `estimates/properties-twice` (a key twice), `estimates/properties-record` (not a record); `debug std-check` of the variants `broken` and `typo-key`; `scripts/test-check-lang-items.sh` cases of a second table; `scripts/test-check-estimates-layer.sh` cases of the variants `no-properties` and `typo-key`; `G-API-ESTIMATES-LAYER`; `scripts/test-rules-core.sh` case naming `waitLimit` in a std file | S56–S61 | P2-4 |
 | goldens `estimates/written-short` (S25, `--estimates off`, `--record`), `estimates/written-enough`, `estimates/written-range`, `estimates/written-rounding`, `estimates/written-until`, `estimates/written-leaves` (a done leaf, a leaf without data, two short leaves), `estimates/written-par`, `estimates/written-no-rise`, `estimates/written-menu`; `samples/T4/expect.yaml`, `samples/dishLunch/expect.yaml` | S25–S36 | P3-1 |
 | goldens `estimates/order-time`, `estimates/order-overlap` (probe ord; equal ends), `estimates/order-no-data`, `estimates/order-many`, `estimates/hardness-field` (`EST003`), the existing `estimates/order-*` (changed outputs); `G-EM-LANG` (S42's two inputs) | S37–S44 | P3-2 |
 | `scripts/test-check-diag-registry.sh` case `shared-name`; goldens `estimates/wait-long` (probe 08a; `--estimates off`, `--record`), `estimates/wait-sum`, `estimates/wait-short` (one rest of 1 h; a break between two; a sum at the limit), `estimates/wait-no-hazard`, `estimates/wait-chilled`, `estimates/wait-user-action`, `estimates/wait-menu`, `bundle/estimates-properties`, `estimates/levels` (`--deny`, `@allow` of both new codes) | S45–S55, S62, S68 | P3-3 |
@@ -1000,7 +1021,8 @@ The goldens that are green when added, because they pin a behaviour the plan kee
 `rise-boiling`, S18's to S20's `rise-none`, S21's `rise-overflow`, S22's `rise-written`, S23's `rise-heated-pot`, S26's
 `written-enough`, S40's `order-no-data`, S47's and S48's `wait-short`, S49's `wait-no-hazard`, S9's `nominal-name`, and
 any other that its parent passes), get their lines in
-`scripts/red-first-exceptions.txt`, with their reasons, in a commit after the one that adds them (D4).
+`scripts/red-first-exceptions.txt`, with their reasons, in a commit after the one that adds them (D4). The goldens of
+P2-4 write a project's `riseTime`, whose `EST007` is new, so they are red at their addition and need no line.
 
 ### 5.3 Coverage
 
@@ -1022,13 +1044,13 @@ any other that its parent passes), get their lines in
 | S13 | bounds | golden `estimates/whole-at` | give a whole leaf without `thickness` no time | P2-3 |
 | S14 | not applied | golden `estimates/thickness-field` | accept a `thickness` of `0 mm` | P2-3 |
 | S15 | data | golden `estimates/std-whole`; `G-STD-PROVENANCE`; `G-STD-SOURCES` | drop `thickness` from `Potato` | P2-3 |
-| S16 | normal | golden `estimates/rise`; `G-EST-ORACLE` (a step with water) | add the rise once per step in place of to each leaf, with two leaves of different times | P2-4 |
+| S16 | normal | golden `estimates/rise`; `G-EST-ORACLE` (a step with water) | count the first liquid only, with two liquids | P2-4 |
 | S17 | not applied | golden `estimates/rise-boiling` (boiled water; a seasoning absorbed by `season`) | add the rise for every liquid leaf, held ones included | P2-4 |
 | S18 | not applied | golden `estimates/rise-none` (no heat, no liquid) | read `riseTime` of `low` for a step without `heat` | P2-4 |
 | S19 | not applied | golden `estimates/rise-none` (one liquid of unknown volume) | add the rise of the known liquids | P2-4 |
 | S20 | not applied | golden `estimates/rise-none` (a `riseTime` without `high`) | read `low` for a missing key | P2-4 |
 | S21 | bounds | golden `estimates/rise-overflow` (a `riseTime` near the largest rational) | let an overflowed product be the range `0..0` | P2-4 |
-| S22 | not applied | golden `estimates/rise-written` (`debug schedule`) | add the rise to a timed step | P2-4 |
+| S22 | not applied | golden `estimates/rise-written` (`debug schedule`, a step with a time and `until:`) | take a step written with a time and `until:` as untimed | P2-4 |
 | S23 | not applied | `tests/cli/es-sample-t2.sh`; golden `estimates/rise-heated-pot` | add the rise whatever the leaves' `doneness` | P2-4 |
 | S24 | path | golden `estimates/rise-fry` | read the rise for `simmer` only | P2-4 |
 | S25 | normal | golden `estimates/written-short`; `G-EST-ORACLE` (the lower end minus 1 s) | compare with the upper end of the leaf's time | P3-1 |
@@ -1064,7 +1086,7 @@ any other that its parent passes), get their lines in
 | S55 | path | golden `bundle/estimates-properties` | drop the package's own properties from a bundle's checks | P3-3 |
 | S56 | normal | golden `estimates/properties` (a project's `waitLimit`, `EST007`); `G-STD-PHRASES` | read the package's property before the project's | P2-4 |
 | S57 | not applied | golden `estimates/properties` | use a value of the wrong dimension | P2-4 |
-| S58 | not applied | golden `estimates/properties` (a key twice, a reversed range, a number) | accept the last of two keys in silence | P2-4 |
+| S58 | not applied | goldens `estimates/properties` (a reversed range), `estimates/properties-twice` (a key twice), `estimates/properties-record` (a quantity) | accept the last of two keys in silence | P2-4 |
 | S59 | path | `debug std-check` of the variants `broken` and `typo-key` (`G-API-ESTIMATES-LAYER`) | check the properties only in projects | P2-4 |
 | S60 | data | `G-API-ESTIMATES-LAYER`; `test-check-estimates-layer.sh` | let the variant `typo-key` change a `TYP` code | P2-4 |
 | S61 | data | `G-CORE-ESTIMATES-SEPARATE`; its case in `test-rules-core.sh` | drop `waitLimit` from the rule | P2-4 |
@@ -1228,7 +1250,7 @@ or the estimates' requests runs `G-EM-LANG` after its commits, since the block b
 | P2-1 | P1-6 | `core/src/estimate.c`, `core/src/estimate_req.h`, `core/src/state.c`, `scripts/es-oracle.py`, `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
 | P2-2 | P2-1 | `estimates/ingredients.ozen`, `core/src/estimate_fields.def`, `scripts/unread-fields.txt`, `spec/sources/search-log.yaml`, `scripts/es-oracle.py`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
 | P2-3 | P2-2 | `core/src/estimate.c`, `core/src/estimate_check.c`, `core/src/estimate_fields.def`, `core/src/lang_items.def`, `core/src/state.c`, `estimates/ingredients.ozen`, `spec/sources/search-log.yaml`, `scripts/es-oracle.py`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
-| P2-4 | P2-3 | `core/src/estimate.c`, `core/src/estimate_check.c`, `core/src/estimate_req.h`, `core/src/estimate_items.def`, `core/src/lang_items.def`, `core/src/state.c`, `estimates/prelude.ozen`, `phrases/*.ftl`, `spec/sources/search-log.yaml`, `scripts/es-oracle.py`, `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `scripts/check-lang-items.py` or `ci/goals.tsv`, `docs/gates.md`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
+| P2-4 | P2-3 | `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_check.c`, `core/src/estimate_req.h`, `core/src/estimate_stage.c`, `core/src/estimate_items.def`, `core/src/lang_items.def`, `core/src/state.c`, `core/src/sema.c`, `core/src/sema_int.h`, `core/src/ledger.c` (the test of a liquid, shared), `scripts/deciders.txt`, `scripts/check-lang-items.py`, `scripts/test-check-lang-items.sh`, `scripts/test-rules-build.sh`, `scripts/test-es-oracle.sh`, `estimates/README.md`, `estimates/prelude.ozen`, `phrases/*.ftl`, `spec/sources/search-log.yaml`, `scripts/es-oracle.py`, `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `scripts/check-lang-items.py` or `ci/goals.tsv`, `docs/gates.md`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
 | P2-5 | P2-1–P2-4 | — (push) |
 | P3-1 | P2-5 | `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_req.h`, `core/src/estimate_stage.c`, `core/src/state.c`, `core/src/sema.c`, `core/src/diag_codes.def`, `core/tests/diag-names.txt`, `phrases/*.ftl`, `renderers/lib/names.mjs`, `scripts/es-oracle.py`, `samples/T4/expect.yaml`, `samples/dishLunch/expect.yaml`, `reference/diagnostics.md`, `reference/ai-guide.md`, `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
 | P3-2 | P3-1 | `core/src/estimate.c`, `core/src/estimate_req.h`, `core/src/estimate_fields.def`, `core/src/estimate_items.def`, `core/src/sema.c`, `estimates/ingredients.ozen`, `estimates/README.md` (one sentence), `scripts/es-oracle.py`, `scripts/lang-items-allow.txt`, `reference/language.md` (an example, a row of the removed forms), `reference/estimates.md`, `tests/golden/estimates`, `tests/golden/**/*.out` |
@@ -1287,19 +1309,19 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/estimates/cut-size-bounds.ozen | * | the project's `slice: 3 mm..5 mm` is not read: `slice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-keys.ozen | * | the project's `dice: 5 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST007` and `EST012` stay (D6, S9)
 - Changed output: tests/golden/estimates/cut-size-values.ozen | * | the project's `dice: 1 mm` is not read: `dice` is estimated at the IR's 3 mm; `EST010` stays (D6, S9)
-- Changed output: <global> | debug.embedded-estimates | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | check.emit-definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | check.emit-all | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | check.mask-bindings | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | check.mask-bindings-types | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | check.mask-golden-json | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | debug.definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: * | render | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: tests/golden/actiondef/signature-until.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: tests/golden/api/local-not-listed.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: tests/golden/defs/value-slots.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: tests/golden/dish/definitions.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
-- Changed output: tests/golden/estimates/definitions-section.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11)
+- Changed output: <global> | debug.embedded-estimates | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | check.emit-definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | check.emit-all | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | check.mask-bindings | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | check.mask-bindings-types | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | check.mask-golden-json | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | debug.definitions | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: * | render | the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: tests/golden/actiondef/signature-until.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: tests/golden/api/local-not-listed.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: tests/golden/defs/value-slots.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: tests/golden/dish/definitions.ozen | * | its written `check --emit definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
+- Changed output: tests/golden/estimates/definitions-section.ozen | * | its written `debug definitions` prints the package: the package's `Cabbage` (`fry`, `simmer`) and `BeanSprouts` (`fry`) write `done:` in place of `direct` (D7, S11); `Onion`, `Carrot` and `Potato` gain `thickness` (D8, S15); the package gains `property riseTime` (D10, D16, S56)
 - Changed output: tests/golden/estimates/done-any-size.ozen | * | new golden: the std's cabbage cut without a size or at 40 mm, simmered or fried until done, and bean sprouts fried, take their `done:` time whatever the size (D7, S10)
 - Changed output: tests/golden/estimates/direct-field.ozen | * | new golden: a project's `direct` is `EST003` with the estimates on and nothing with them off (D7, S11)
 - Changed output: tests/golden/sched/heat-direct-attribute.ozen | * | cabbage simmered until done is `ASM010` `180..360 s`, not `SCH012`: `SCH009`, the IR's time, the schedules and the JSON's sources (D7, S10)
@@ -1307,6 +1329,27 @@ change §3, §4 and §5 directly.
 - Changed output: tests/golden/defs/fields-forms.ozen | * | its `direct: 2 cm` is `EST003`, no longer `EST004`, with the estimates on; the input keeps it (D7, D22, S11)
 - Changed output: tests/golden/defs/fields-known.ozen | * | its `direct: 4..6 min` is `EST003` with the estimates on, with the line `estimates`; the input keeps it (D7, D22, S11)
 - Changed output: tests/golden/estimates/value-zero-done.ozen | * | its `direct: 0 min` is `EST003`, no longer `EST008`, with the estimates on; the input keeps it (D7, D22, S11)
+- Changed output: tests/golden/estimates/whole-thickness.ozen | * | new golden: a project's whole taro and yam are estimated at their `thickness` (`3360..5520 s`, `2100..8220 s`), a cut one at its size (D8, S12)
+- Changed output: tests/golden/estimates/whole-at.ozen | * | new golden: a whole food without `thickness`, a torn leaf and a dissolved food count as `at` thick (D8, S13)
+- Changed output: tests/golden/estimates/thickness-field.ozen | * | new golden: a `thickness` in grams is `EST004`, `0 mm` and `0..40 mm` are `EST008`, and the ingredient has no data (D8, S14)
+- Changed output: tests/golden/estimates/std-whole.ozen | * | new golden: the std's onion, carrot and potato simmered whole take their `thickness` (D8, S15)
+- Changed output: tests/golden/estimates/until-uncut.ozen | * | the whole onion simmered until done is `6780..19800 s` at its `thickness` `60..80 mm`, not `480..900 s` at `at`: `ASM010`, `SCH009` and the IR's time (D8, S15)
+- Changed output: tests/golden/estimates/schedule-per-dish.ozen | * | the whole onion of `soupA` is `6780..19800 s` at its `thickness`: `ASM010`, `SCH009` and the schedule (D8, S15)
+- Changed output: tests/golden/estimates/schedule-lowered.ozen --entry dinner --kitchen home --options today | * | the whole onion is `6780..19800 s` at its `thickness`: `ASM010` and the schedule (D8, S15)
+- Changed output: tests/golden/sched/unknown-time-certain.ozen --entry dinner --kitchen home | * | the whole onion is `6780..19800 s` at its `thickness`: `ASM010`, the schedule, and the dish waits long enough for `SCH008` (D8, S15)
+- Changed output: tests/golden/estimates/rise.ozen | * | new golden: a project's `riseTime` (`EST007`) adds the rise of the step's heat and liquids: `780..1200 s` at low, `600..1020 s` at high, two liquids, two leaves (D10, S16, S56)
+- Changed output: tests/golden/estimates/rise-boiling.ozen | * | new golden: boiled water and a seasoning absorbed by `season` add no rise (D10, S17)
+- Changed output: tests/golden/estimates/rise-none.ozen | * | new golden: no heat, no liquid, a liquid of unknown volume and a heat without a key add no rise (D10, S18-S20)
+- Changed output: tests/golden/estimates/rise-overflow.ozen | * | new golden: a rise that overflows adds nothing and names no source (D10, S21)
+- Changed output: tests/golden/estimates/rise-written.ozen | * | new golden: a written time, with or without `until:`, takes no rise (D10, S22)
+- Changed output: tests/golden/estimates/rise-heated-pot.ozen | * | new golden: a step with a heated leaf adds no rise (D10, S23)
+- Changed output: tests/golden/estimates/rise-fry.ozen | * | new golden: a `fry` with `until:` and water adds the rise of `medium` (D10, S24)
+- Changed output: tests/golden/estimates/properties.ozen | * | new golden: a project's `riseTime` with a value not above 0 (`EST008`), a reversed range (`EST011`), a value of another dimension (`EST004`) and a key that is no value of `Heat` (`EST003`), none used (D16, S56-S58)
+- Changed output: tests/golden/estimates/properties-twice.ozen | * | new golden: a key of `riseTime` written twice is `EST003` at its second and not used (D16, S58)
+- Changed output: tests/golden/estimates/properties-record.ozen | * | new golden: a `riseTime` that is not a record is `EST004` and not used (D16, S58)
+- Changed output: tests/golden/until/water-first.ozen | * | the onion simmered with `300 ml` of water until done adds the package's rise at low: `2064..3570 s`, was `1920..3300 s` (D10, S16)
+- Changed output: tests/golden/until/nested-list.ozen | * | the custard simmered with milk and water until par adds the package's rise at low: `273..478 s`, was `60..120 s` (D10, S16)
+- Changed output: renderers/test/inputs/until.ozen | * | the egg soup simmered with `200 ml` of water until par adds the package's rise at low: `156..300 s`, was `60..120 s` (D10, S16)
 
 ---
 
