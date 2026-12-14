@@ -117,6 +117,24 @@ static bool field_names(sema *s, ozni_index afile, ozni_index anode, const char 
   return false;
 }
 
+static void rescale_held(food *f) {
+  ozni_ival ratio;
+  if (ozni_rat_cmp(f->amount.v.lo, f->sum_amount.v.lo) == 0 && ozni_rat_cmp(f->amount.v.hi, f->sum_amount.v.hi) == 0) {
+    return;
+  }
+  if (!f->amount.known || !f->sum_amount.known || !dims_equal(f->amount.d, f->sum_amount.d) ||
+      !ival_divide(f->amount.v, f->sum_amount.v, &ratio) || !ozni_sema_ival_mul(f->own_mass.v, ratio, &f->own_mass.v)) {
+    f->own_mass.known = false;
+    return;
+  }
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    food *held = *(food **)ozni_table_at(f->inner, i);
+    if (held->adds_mass && held->amount.known && !ozni_sema_ival_mul(held->amount.v, ratio, &held->amount.v)) {
+      held->amount.known = false;
+    }
+  }
+}
+
 void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
                       const ozni_index *pnames, const ozni_index *argnodes, uint32_t np, ozni_index file,
                       const ozni_node *call) {
@@ -131,6 +149,11 @@ void ozni_sema_absorb(sema *s, food *out, uint32_t from, ozni_index afile, ozni_
                  ozni_sema_to_volume(s, params[k].f, &more, nullptr) && dims_equal(volume.d, more.d) &&
                  ozni_ival_add(volume.v, more.v, &volume.v) == OZNI_OK;
     volume.known = volume.known && whole;
+    if (out->absorbed) {
+      rescale_held(out);
+    } else if (!ozni_sema_to_mass(s, out, &out->own_mass)) {
+      out->own_mass.known = false;
+    }
     ozni_sema_amount_sum(s, both, 2, file, argnodes[k] != 0 ? nd(s, file, argnodes[k]) : call, &sum);
     out->amount = sum;
     out->absorbed = true;
@@ -601,14 +624,88 @@ static bool concentration_key(sema *s, ozni_index dfile, const ozni_node *key, o
          ozni_sema_value_qty(s, dfile, key->first, want) && want->known && ozni_sema_dimensionless(want->d);
 }
 
+typedef struct mass_walk {
+  ozni_index kfile;
+  ozni_index key;
+  ozni_ival *sums;
+  ozni_index name;
+  ozni_index file;
+  const ozni_node *at;
+} mass_walk;
+
+static bool has_held_mass(const food *f) {
+  for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    if ((*(food *const *)ozni_table_get(f->inner, i))->adds_mass) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool mass_part(sema *s, const food *f, bool known, ozni_ival m, const mass_walk *w) {
+  if (!known) {
+    if (w->at != nullptr) {
+      ozni_str args[2] = {S(s, f->type), S(s, w->name)};
+      ozni_sema_diag_once(s, OZNI_D_ASM_massUnknown, w->file, w->at, args, 2);
+    }
+    return false;
+  }
+  if (w->sums == nullptr) {
+    return true;
+  }
+  match_verdict v = w->key == 0     ? MATCH_HOLDS
+                    : f->file == NONE ? MATCH_FAILS
+                                      : ozni_sema_matches(s, f, f, w->kfile, w->key, MATCH_NAME, 0);
+  ozni_ival *into = &w->sums[v == MATCH_HOLDS ? 0 : v == MATCH_SOME ? 1 : 2];
+  return ozni_ival_add(*into, m, into) == OZNI_OK;
+}
+
+static bool walk_masses(sema *s, const food *f, ozni_ival scale, const mass_walk *w) {
+  bool known = true;
+  if (composite(f) || has_held_mass(f)) {
+    ozni_ival ratio = scale;
+    bool same = f->amount.known && f->sum_amount.known && ozni_rat_cmp(f->amount.v.lo, f->sum_amount.v.lo) == 0 &&
+                ozni_rat_cmp(f->amount.v.hi, f->sum_amount.v.hi) == 0;
+    ozni_ival part;
+    if (!composite(f) && !same &&
+        (!f->amount.known || !f->sum_amount.known || !dims_equal(f->amount.d, f->sum_amount.d) ||
+         !ival_divide(f->amount.v, f->sum_amount.v, &part) || !ozni_sema_ival_mul(scale, part, &ratio))) {
+      return mass_part(s, f, false, scale, w);
+    }
+    for (uint32_t k = 0; composite(f) && k < leaves(f); k++) {
+      known = walk_masses(s, leaf(f, k), ratio, w) && known;
+    }
+    if (!composite(f)) {
+      ozni_ival own;
+      bool weighed = f->own_mass.known && ozni_sema_ival_mul(f->own_mass.v, ratio, &own);
+      known = mass_part(s, f, weighed, weighed ? own : ratio, w) && known;
+    }
+    for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+      const food *held = *(food *const *)ozni_table_get(f->inner, i);
+      if (held->adds_mass) {
+        known = walk_masses(s, held, ratio, w) && known;
+      }
+    }
+    return known;
+  }
+  ozni_qty m;
+  ozni_ival v;
+  bool weighed = ozni_sema_to_mass(s, f, &m) && ozni_sema_ival_mul(m.v, scale, &v);
+  return mass_part(s, f, weighed, weighed ? v : scale, w);
+}
+
 bool ozni_sema_dish_weighed(sema *s, const food *f, bool volume, ozni_index name, ozni_index file,
                             const ozni_node *at) {
+  if (!volume) {
+    mass_walk w = {0, 0, nullptr, name, file, at};
+    return walk_masses(s, f, (ozni_ival){ozni_rat_int(1), ozni_rat_int(1)}, &w);
+  }
   bool known = true;
   for (uint32_t k = 0; k < leaves(f); k++) {
     ozni_qty q;
-    if (volume ? !ozni_sema_to_volume(s, leaf(f, k), &q, nullptr) : !ozni_sema_to_mass(s, leaf(f, k), &q)) {
+    if (!ozni_sema_to_volume(s, leaf(f, k), &q, nullptr)) {
       ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, name)};
-      ozni_sema_diag_once(s, volume ? OZNI_D_ASM_volumeUnknown : OZNI_D_ASM_massUnknown, file, at, args, 2);
+      ozni_sema_diag_once(s, OZNI_D_ASM_volumeUnknown, file, at, args, 2);
       known = false;
     }
   }
@@ -619,17 +716,8 @@ bool ozni_sema_mass_split(sema *s, const food *f, ozni_index kfile, ozni_index k
   for (uint32_t k = 0; k < 3; k++) {
     sums[k] = (ozni_ival){ozni_rat_int(0), ozni_rat_int(0)};
   }
-  for (uint32_t k = 0; k < leaves(f); k++) {
-    ozni_qty m;
-    match_verdict v = key == 0                    ? MATCH_HOLDS
-                      : leaf(f, k)->file == NONE ? MATCH_FAILS
-                                                 : ozni_sema_matches(s, leaf(f, k), leaf(f, k), kfile, key, MATCH_NAME, 0);
-    ozni_ival *into = &sums[v == MATCH_HOLDS ? 0 : v == MATCH_SOME ? 1 : 2];
-    if (!ozni_sema_to_mass(s, leaf(f, k), &m) || ozni_ival_add(*into, m.v, into) != OZNI_OK) {
-      return false;
-    }
-  }
-  return true;
+  mass_walk w = {kfile, key, sums, 0, 0, nullptr};
+  return walk_masses(s, f, (ozni_ival){ozni_rat_int(1), ozni_rat_int(1)}, &w);
 }
 
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
@@ -793,26 +881,29 @@ void ozni_sema_carry_input(sema *s, food *into, const food *from) {
   carry_into(into, ozni_sema_min_doneness(s, from), soil_of(s, from));
 }
 
-static void hold_one(sema *s, food *holder, const food *f) {
+static void hold_one(sema *s, food *holder, const food *f, bool adds_mass) {
   food *copy = ozni_sema_food_copy(s, f);
   if (holder->inner == nullptr) {
     holder->inner = ozni_table_new(s->c->arena, sizeof(food *));
   }
   if (copy == nullptr || holder->inner == nullptr || !ozni_table_push(holder->inner, &copy, nullptr)) {
     s->c->oom = true;
+    return;
   }
+  copy->adds_mass = adds_mass;
 }
 
-static void hold_food(sema *s, food *holder, const food *f) {
+static void hold_food(sema *s, food *holder, const food *f, bool absorbed) {
   if (!composite(f)) {
-    hold_one(s, holder, f);
+    hold_one(s, holder, f, absorbed);
     return;
   }
   for (uint32_t k = 0; k < leaves(f); k++) {
-    hold_one(s, holder, leaf(f, k));
+    hold_one(s, holder, leaf(f, k), absorbed);
   }
   for (ozni_index i = 0; f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
-    hold_one(s, holder, *(food *const *)ozni_table_get(f->inner, i));
+    const food *held = *(food *const *)ozni_table_get(f->inner, i);
+    hold_one(s, holder, held, absorbed && held->adds_mass);
   }
 }
 
@@ -843,12 +934,21 @@ static void raise_held(sema *s, food *f, ozni_index level) {
   }
 }
 
+void ozni_sema_keep_held_mass(sema *s, food *into, const food *f) {
+  for (ozni_index i = 0; composite(f) && f->inner != nullptr && i < ozni_table_count(f->inner); i++) {
+    const food *held = *(food *const *)ozni_table_get(f->inner, i);
+    if (held->adds_mass) {
+      hold_one(s, into, held, true);
+    }
+  }
+}
+
 void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
                            const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
   for (uint32_t k = 0; k < np; k++) {
     if (k != from && params[k].kind == V_FOOD && params[k].f != nullptr && ozni_sema_food_param(s, afile, pnodes[k]) &&
         !field_names(s, afile, anode, "separates", pnames[k])) {
-      hold_food(s, out, params[k].f);
+      hold_food(s, out, params[k].f, field_names(s, afile, anode, "absorbs", pnames[k]));
     }
   }
   for (uint32_t k = 0; k < leaves(out) && k < leaves(before); k++) {

@@ -802,6 +802,7 @@ action whip(x: Food<Liquid, shell != intact>) -> x<form: foam> {
 action season(x: Food<shell != intact>, with: Food<Seasoning>) -> x<surface has coated(with)> {
   uses hands
   takes 0.2..0.5 min @source(provisional)
+  absorbs: with
 }
 action blend(x: Food<shell != intact>) -> x<form: blended> {
   uses Blending

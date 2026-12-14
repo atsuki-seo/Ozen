@@ -1789,6 +1789,7 @@ static void gather(sema *s, food *into, const value *items, uint32_t n) {
         s->c->oom = true;
       }
     }
+    ozni_sema_keep_held_mass(s, into, f);
   }
   if (all_raw) {
     add_derived(s, into, raw_edible);

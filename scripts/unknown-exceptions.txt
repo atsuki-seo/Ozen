@@ -6,3 +6,6 @@ core/src/sema.c	o->amount.known = false;	a part with no yield in the data: the a
 core/src/sema.c	outs[k]->amount.known = false;	the amounts of the parts cannot be split from the whole: a part has no yield in the data, or the arithmetic overflows
 core/src/sema.c	s->servings = (ozni_qty){0};	a servings value that failed its range check (TYP012), or the servings of a made dish before its arguments are read
 core/src/sema.c	out->amount.known = false;	a sum of amounts that overflows the 64-bit arithmetic, which the limit on numbers in the lexer keeps out of reach
+core/src/ledger.c	f->own_mass.known = false;	the own mass of a food that absorbed others, which is not a written value: its amount was not a mass, or the scaling overflows; a dish that reads it reports ASM012 for the food
+core/src/ledger.c	held->amount.known = false;	a held food whose share of its holder overflows the 64-bit arithmetic when the holder is scaled; a dish that reads it reports ASM012 for the food
+core/src/ledger.c	out->own_mass.known = false;	the own mass of a food that absorbed others, when its amount does not convert to a mass; a dish that reads it reports ASM012 for the food
