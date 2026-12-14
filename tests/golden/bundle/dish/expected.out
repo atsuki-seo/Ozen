@@ -1,6 +1,7 @@
-info SCH009 criticalPath menus/dinner.ozen:3:6-3:12 args=["960 s"]: critical path
-info SCH009 criticalPath recipes/soup.ozen:3:8-3:17 args=["900 s"]: critical path
-result ok errors=0 warnings=0 infos=2
+info SCH009 criticalPath menus/dinner.ozen:3:6-3:12 args=["2760 s"]: critical path
+info SCH009 criticalPath recipes/soup.ozen:3:8-3:17 args=["2700 s"]: critical path
+warning book:OZN901 big recipes/soup.ozen:3:42-3:51 via menus/dinner.ozen:4:14-4:28: big
+result ok errors=0 warnings=1 infos=2
 exit 0
 bundle {
   std: "{{STD_VERSION}}"
@@ -12,6 +13,9 @@ bundle {
 module book.dishes.soup {
 dish OnionSoup {
   liquid: true
+  concentration { Salt: 0.3..1.2 % }
+  serve: chilled
+  check OZN901 big: mass >= 1000 g else warn
   meta { note: "kept by the bundle" }
 }
 }
@@ -34,8 +38,9 @@ recipe onionSoup(servings: Count = 2) -> OnionSoup {
   ingredients {
     onion: 1 pcs
     dashi: 400 ml
+    salt: 3 g
   }
-  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) |> chill(30 min)
 }
 }
 exit 0

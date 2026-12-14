@@ -4,6 +4,7 @@ recipe onionSoup(servings: Count = 2) -> OnionSoup {
   ingredients {
     onion: 1 pcs
     dashi: 400 ml
+    salt: 3 g
   }
-  let soup = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min) |> chill(30 min)
 }

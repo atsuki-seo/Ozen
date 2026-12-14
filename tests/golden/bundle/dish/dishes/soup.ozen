@@ -1,5 +1,8 @@
 dish OnionSoup {
   liquid: true
+  concentration { Salt: 0.3..1.2 % }
+  serve: chilled
+  check OZN901 big: mass >= 1000 g else warn
   meta { note: "kept by the bundle" }
 }
 

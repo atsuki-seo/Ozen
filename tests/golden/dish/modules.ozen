@@ -1,16 +1,28 @@
 // args: check
 module kitchenware {
-  dish Soup {}
+  dish Soup {
+    liquid: true
+    check OZN901 big: mass >= 1000 g else warn
+  }
   local dish Secret {}
 }
 module cooking {
   import kitchenware.{Soup}
-  recipe soup -> Soup {
-    ingredients { onion: 1 pcs }
-    let peeled = onion |> peel
+  recipe soup(servings: 2) -> Soup {
+    ingredients {
+      onion: 1 pcs
+      dashi: 400 ml
+    }
+    let simmered = simmer([onion |> peel |> cut(style: slice), dashi], 10 min)
   }
   recipe hidden -> kitchenware.Secret {
     ingredients { onion: 1 pcs }
     let peeled = onion |> peel
+  }
+  menu dinner {
+    let bowl = make soup
+    serve bowl {
+      plate perPerson on FlatPlate { bowl }
+    }
   }
 }

@@ -1,0 +1,41 @@
+// args: check
+bundle {
+  std: "0.1.0"
+  estimates: "0.1.0"
+  entry: dinner
+  from: book "1.0.0"
+}
+
+module book.dishes.soup {
+dish OnionSoup {
+  liquid: true
+  concentration { Salt: 0.3..1.2 % }
+  serve: chilled
+  check OZN901 big: mass >= 1000 g else warn
+  meta { note: "kept by the bundle" }
+}
+}
+
+module book.menus.dinner {
+import recipes.soup.{onionSoup}
+
+menu dinner(people: 2) {
+  let soup = make onionSoup
+  serve main {
+    plate perPerson on FlatPlate { soup }
+  }
+}
+}
+
+module book.recipes.soup {
+import dishes.soup.{OnionSoup}
+
+recipe onionSoup(servings: Count = 2) -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    dashi: 400 ml
+    salt: 30 g
+  }
+  let soup = simmer([onion |> peel |> cut(style: slice), dashi, salt], 10 min)
+}
+}
