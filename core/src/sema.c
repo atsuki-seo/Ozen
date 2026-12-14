@@ -6767,8 +6767,8 @@ static void made_from(sema *s, food *o, const ozni_table *made) {
   collect_allergens(s, o);
 }
 
-static void diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
-                      uint16_t nargs) {
+void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
+                         uint16_t nargs) {
   diag_once_at(s, id, file, n->span.start, n->span.end, args, nargs);
 }
 
@@ -6807,7 +6807,7 @@ void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_ind
   if (whole != MATCH_HOLDS) {
     ozni_index from = ozni_table_count(s->c->diags);
     ozni_str args[2] = {S(s, name), shown};
-    diag_once(s, OZNI_D_TYP_outputMismatch, file, at, args, 2);
+    ozni_sema_diag_once(s, OZNI_D_TYP_outputMismatch, file, at, args, 2);
     if (whole == MATCH_SOME) {
       ozni_sema_possible_since(s, from);
     }
@@ -6818,7 +6818,7 @@ void ozni_sema_check_result(sema *s, ozni_index name, ozni_index tfile, ozni_ind
     if (holds != MATCH_HOLDS) {
       ozni_index from = ozni_table_count(s->c->diags);
       ozni_str args[3] = {S(s, name), src_text(s, tfile, an), shown};
-      diag_once(s, OZNI_D_TYP_containsMismatch, at == nd(s, tfile, type) ? tfile : file,
+      ozni_sema_diag_once(s, OZNI_D_TYP_containsMismatch, at == nd(s, tfile, type) ? tfile : file,
                 at == nd(s, tfile, type) ? an : at, args, 3);
       if (holds == MATCH_SOME) {
         ozni_sema_possible_since(s, from);
@@ -6855,6 +6855,7 @@ static void check_one_result(sema *s, const ozni_node *rec, ozni_index file, ozn
     if (want != 0 && result_kind_fits(s, df, want)) {
       ozni_sema_check_result(s, rec->text, df, want, f, file, nd(s, file, type));
     }
+    ozni_sema_check_concentration(s, rec->text, df, dn, f, file, nd(s, file, type));
     return;
   }
   ozni_sema_check_result(s, rec->text, file, type, f, file, nd(s, file, type));
@@ -6911,7 +6912,7 @@ void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *re
     s->c->oom = true;
   } else {
     ozni_str args[2] = {S(s, rec->text), {b.p != nullptr ? b.p : "", (uint32_t)b.len}};
-    diag_once(s, OZNI_D_TYP_outputMismatch, file, on, args, 2);
+    ozni_sema_diag_once(s, OZNI_D_TYP_outputMismatch, file, on, args, 2);
   }
   ozni_buf_discard(&b);
 }

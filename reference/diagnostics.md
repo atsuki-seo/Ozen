@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 152 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 154 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -916,6 +916,18 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: SAF
 - Severity: error
 - Message: The <arg1> still has soil on it; wash or peel it before serving
+
+## TYP041 `concentrationMismatch`
+
+- Category: TYP
+- Severity: error
+- Message: In <arg1>, the share of <arg2> by mass is <arg4>, not within the dish's <arg3>; change the amounts or the range
+
+## ASM012 `massUnknown`
+
+- Category: ASM
+- Severity: info
+- Message: The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece
 
 ## Retired codes
 

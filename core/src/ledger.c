@@ -446,6 +446,110 @@ bool ozni_sema_dish_liquid(sema *s, const food *f) {
   return false;
 }
 
+static bool put_share(ozni_buf *b, ozni_rat share) {
+  ozni_rat scaled, half;
+  if (ozni_rat_mul(share, ozni_rat_int(100000), &scaled) != OZNI_OK || ozni_rat_make(1, 2, &half) != OZNI_OK ||
+      ozni_rat_add(scaled, half, &scaled) != OZNI_OK) {
+    return false;
+  }
+  ozni_rat thousandths = ozni_rat_floor(scaled), shown;
+  if (ozni_rat_div(thousandths, ozni_rat_int(1000), &shown) != OZNI_OK) {
+    return false;
+  }
+  ozni_sema_put_rat(b, shown);
+  return true;
+}
+
+static bool share_of(ozni_ival n, ozni_ival maybe, ozni_ival rest, ozni_ival *out) {
+  ozni_rat low_all, high_n, high_all;
+  if (ozni_rat_add(n.lo, maybe.hi, &low_all) != OZNI_OK || ozni_rat_add(low_all, rest.hi, &low_all) != OZNI_OK ||
+      ozni_rat_add(n.hi, maybe.hi, &high_n) != OZNI_OK || ozni_rat_add(high_n, rest.lo, &high_all) != OZNI_OK ||
+      ozni_rat_cmp(low_all, ozni_rat_int(0)) <= 0 || ozni_rat_cmp(high_all, ozni_rat_int(0)) <= 0) {
+    return false;
+  }
+  return ozni_rat_div(n.lo, low_all, &out->lo) == OZNI_OK && ozni_rat_div(high_n, high_all, &out->hi) == OZNI_OK;
+}
+
+static void judge_share(sema *s, ozni_index name, ozni_index dfile, const ozni_node *key, ozni_ival share,
+                        ozni_ival want, ozni_index file, const ozni_node *at) {
+  bool apart = ozni_rat_cmp(share.hi, want.lo) < 0 || ozni_rat_cmp(share.lo, want.hi) > 0;
+  bool inside = ozni_rat_cmp(share.lo, want.lo) >= 0 && ozni_rat_cmp(share.hi, want.hi) <= 0;
+  if (inside) {
+    return;
+  }
+  ozni_buf b = {.a = s->c->allocator};
+  bool shown = put_share(&b, share.lo);
+  if (shown && ozni_rat_cmp(share.lo, share.hi) != 0) {
+    ozni_buf_puts(&b, "..");
+    shown = put_share(&b, share.hi);
+  }
+  ozni_buf_puts(&b, " %");
+  if (b.failed) {
+    s->c->oom = true;
+  } else if (shown) {
+    ozni_index from = ozni_table_count(s->c->diags);
+    ozni_str args[4] = {S(s, name), S(s, key->text), src_text(s, dfile, nd(s, dfile, key->first)),
+                        {b.p, (uint32_t)b.len}};
+    ozni_sema_diag_once(s, OZNI_D_TYP_concentrationMismatch, file, at, args, 4);
+    if (!apart) {
+      ozni_sema_possible_since(s, from);
+    }
+  }
+  ozni_buf_discard(&b);
+}
+
+static bool concentration_key(sema *s, ozni_index dfile, const ozni_node *key, ozni_qty *want) {
+  ozni_index kf, kn;
+  if (key->kind != OZNI_N_Field || key->first == 0 || !ozni_sema_find_from(s, dfile, key->text, &kf, &kn)) {
+    return false;
+  }
+  ozni_node_kind kind = nd(s, kf, kn)->kind;
+  return (kind == OZNI_N_Ingredient || kind == OZNI_N_Alias || kind == OZNI_N_Trait) &&
+         ozni_sema_value_qty(s, dfile, key->first, want) && want->known && ozni_sema_dimensionless(want->d);
+}
+
+void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
+                                   ozni_index file, const ozni_node *at) {
+  ozni_index section = 0;
+  for (ozni_index c = nd(s, dfile, dish)->first; c != 0; c = nd(s, dfile, c)->next) {
+    const ozni_node *cn = nd(s, dfile, c);
+    section = cn->kind == OZNI_N_Section && str_is(S(s, cn->text), "concentration") ? c : section;
+  }
+  if (section == 0 || nd(s, dfile, section)->first == 0 || f == nullptr) {
+    return;
+  }
+  bool weighed = true;
+  for (uint32_t k = 0; k < leaves(f); k++) {
+    ozni_qty m;
+    if (!ozni_sema_to_mass(s, leaf(f, k), &m)) {
+      ozni_str args[2] = {S(s, leaf(f, k)->type), S(s, name)};
+      ozni_sema_diag_once(s, OZNI_D_ASM_massUnknown, file, at, args, 2);
+      weighed = false;
+    }
+  }
+  for (ozni_index c = weighed ? nd(s, dfile, section)->first : 0; c != 0; c = nd(s, dfile, c)->next) {
+    const ozni_node *key = nd(s, dfile, c);
+    ozni_qty want;
+    if (!concentration_key(s, dfile, key, &want)) {
+      continue;
+    }
+    ozni_ival sums[3] = {{ozni_rat_int(0), ozni_rat_int(0)}, {ozni_rat_int(0), ozni_rat_int(0)},
+                         {ozni_rat_int(0), ozni_rat_int(0)}};
+    bool summed = true;
+    for (uint32_t k = 0; k < leaves(f) && summed; k++) {
+      ozni_qty m;
+      match_verdict v = leaf(f, k)->file == NONE ? MATCH_FAILS
+                                                 : ozni_sema_matches(s, leaf(f, k), leaf(f, k), dfile, c, MATCH_NAME, 0);
+      ozni_ival *into = &sums[v == MATCH_HOLDS ? 0 : v == MATCH_SOME ? 1 : 2];
+      summed = ozni_sema_to_mass(s, leaf(f, k), &m) && ozni_ival_add(*into, m.v, into) == OZNI_OK;
+    }
+    ozni_ival share;
+    if (summed && share_of(sums[0], sums[1], sums[2], &share)) {
+      judge_share(s, name, dfile, key, share, want.v, file, at);
+    }
+  }
+}
+
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold) {
   bool single = !composite(f), declared = ozni_sema_dish_liquid(s, f);
   bool liquid = declared || (single && ozni_sema_food_has(s, f, named(s, LANG(Liquid)))), lower = false;

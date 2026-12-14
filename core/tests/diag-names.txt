@@ -162,3 +162,5 @@ ASM:volumeUnknown
 SCH:equipmentOverflow
 TYP:cutLarger
 SAF:soilServed
+TYP:concentrationMismatch
+ASM:massUnknown

@@ -295,6 +295,8 @@ export const ARG_KINDS = {
   checkForm: [],
   effectMissing: ['action'],
   duplicateAction: ['action', 'action'],
+  concentrationMismatch: ['name', 'ingredient', 'quantity', 'quantity'],
+  massUnknown: ['ingredient', 'name'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

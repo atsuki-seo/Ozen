@@ -75,6 +75,7 @@ typedef struct ozni_project {
   X(DIRT_PARENT, "trait", OZNI_N_Trait)                                                                     \
   X(AXES, "axis", OZNI_N_Axis)                                                                              \
   X(FOOD, "ingredient, alias", OZNI_N_Ingredient, OZNI_N_Alias)                                             \
+  X(CONCENTRATION, "ingredient, alias, trait", OZNI_N_Ingredient, OZNI_N_Alias, OZNI_N_Trait)             \
   X(PARAM, "dimension, enum, ingredient, alias, trait, kind", OZNI_N_Name, OZNI_N_Enum, OZNI_N_Ingredient,  \
     OZNI_N_Alias, OZNI_N_Trait, OZNI_N_Kind)                                                                \
   X(USES, "trait, kind, hands", OZNI_N_Trait, OZNI_N_Kind)                                                  \

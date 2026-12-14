@@ -404,9 +404,32 @@ static void results(checker *k, ozni_index decl) {
   }
 }
 
-static void dish_food(checker *k, ozni_index decl) {
+static void quantity(checker *k, const char *type, ozni_index value, bool computed);
+
+static void concentration_keys(checker *k, ozni_index section) {
+  for (ozni_index c = own(k, section)->first; c != 0; c = own(k, c)->next) {
+    const ozni_node *key = own(k, c);
+    decl_ref named;
+    if (key->kind != OZNI_N_Field) {
+      continue;
+    }
+    if (!ozni_defcheck_find_decl(k, k->mod, key->text, &named)) {
+      ozni_resolve_undefined(&k->r, key->text, key->span.start, key->span.start + text(k, key->text).len);
+    } else {
+      kind_at(k, OZNI_REF_CONCENTRATION, c);
+    }
+    if (key->first != 0) {
+      quantity(k, "Dimensionless", key->first, false);
+    }
+  }
+}
+
+static void dish_fields(checker *k, ozni_index decl) {
   for (ozni_index c = own(k, decl)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *f = own(k, c);
+    if (f->kind == OZNI_N_Section && is(text(k, f->text), "concentration")) {
+      concentration_keys(k, c);
+    }
     if (f->kind != OZNI_N_Field || !is(text(k, f->text), "food") || f->first == 0) {
       continue;
     }
@@ -1602,7 +1625,7 @@ static void declaration(checker *k, ozni_index decl) {
   if (kind == OZNI_N_Recipe || kind == OZNI_N_Menu) {
     bought(k, decl, 0);
   } else if (kind == OZNI_N_Dish) {
-    dish_food(k, decl);
+    dish_fields(k, decl);
   }
 }
 

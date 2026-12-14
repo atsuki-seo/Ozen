@@ -373,6 +373,8 @@ diag-volume-unknown = The volume of { $arg1 } is not known, so whether the food 
 diag-equipment-overflow = The food does not fit in the { $arg1 } ({ $arg2 } for { $arg3 }); use a larger one or cook it in batches
 diag-cut-larger = The { $arg1 } is cut to { $arg2 }, larger than the whole food ({ $arg3 }); check the size of the cut
 diag-soil-served = The { $arg1 } still has soil on it; wash or peel it before serving
+diag-concentration-mismatch = In { $arg1 }, the share of { $arg2 } by mass is { $arg4 }, not within the dish's { $arg3 }; change the amounts or the range
+diag-mass-unknown = The mass of { $arg1 } is not known, so the shares by mass of { $arg2 } are not judged; write its amount by weight, or give it a weight per piece
 
 ## Text parts
 heading-ingredients = Ingredients

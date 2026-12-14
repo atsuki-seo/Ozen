@@ -273,6 +273,8 @@ recipe salad(servings: 2) {
 | SCH013 | `equipmentOverflow` | The food does not fit in the <arg1> (<arg2> for <arg3>); use a larger one or cook it in batches |
 | TYP040 | `cutLarger` | The <arg1> is cut to <arg2>, larger than the whole food (<arg3>); check the size of the cut |
 | SAF007 | `soilServed` | The <arg1> still has soil on it; wash or peel it before serving |
+| TYP041 | `concentrationMismatch` | In <arg1>, the share of <arg2> by mass is <arg4>, not within the dish's <arg3>; change the amounts or the range |
+| ASM012 | `massUnknown` | The mass of <arg1> is not known, so the shares by mass of <arg2> are not judged; write its amount by weight, or give it a weight per piece |
 
 ## Work loop
 

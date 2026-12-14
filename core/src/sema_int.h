@@ -44,7 +44,7 @@ typedef struct set_item {
   const value_args *args;
 } set_item;
 
-enum { MATCH_NO_CONTAINS = 1, MATCH_RESULT = 2, MATCH_NO_TYPE = 4 };
+enum { MATCH_NO_CONTAINS = 1, MATCH_RESULT = 2, MATCH_NO_TYPE = 4, MATCH_NAME = 8 };
 
 typedef enum match_verdict : uint8_t { MATCH_FAILS, MATCH_SOME, MATCH_HOLDS } match_verdict;
 
@@ -495,6 +495,8 @@ ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
 void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, const ozni_str *args,
                     uint16_t nargs);
 void ozni_sema_possible_since(sema *s, ozni_index from);
+void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
+                         uint16_t nargs);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_ival_mul(ozni_ival a, ozni_ival b, ozni_ival *out);
 int ozni_sema_dim_index(const sema *s, ozni_index name);
@@ -539,6 +541,8 @@ void ozni_sema_volume_unknown(sema *s, const ozni_node *item, const food *f, ozn
 void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req *req);
 bool ozni_sema_unit_holds(sema *s, const kentry *e, const ozni_ir_req *req, ozni_qty *load, ozni_qty *cap);
 bool ozni_sema_dish_liquid(sema *s, const food *f);
+void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
+                                   ozni_index file, const ozni_node *at);
 void ozni_sema_check_vessels(sema *s, const ozni_node *item, ozni_index on, const food *f, ozni_index hold);
 void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, ozni_index on, const plate_info *info,
                                 ozni_qty per);

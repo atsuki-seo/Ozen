@@ -605,6 +605,14 @@ temperature, `alias`, `picks` and typed options) and what plans 2 and 3 sent her
   in a menu, as the IR's label `dish=` reads it); `ozni_sema_dish_liquid` of `core/src/ledger.c` (a line of
   `scripts/ledger-functions.txt`) reads the dish's `liquid: true`, and the vessel check makes no flow request for such a
   value, so the estimates neither decide nor repeat it.
+- P2-5 (found): the keys of `concentration` are checked by the checker of definitions (`NAM001`; `TYP029` with a
+  place of their own, `CONCENTRATION`, "ingredient, alias, trait"; `TYP001` against `Dimensionless`). The share is
+  `ozni_sema_check_concentration` of `core/src/ledger.c`, called by the result check of a dish after its `food`, at
+  each `make` and for the entry; a leaf is matched with a key through `ozni_sema_matches` in a mode `MATCH_NAME` (the
+  key's name, as `contains` names it), and a leaf that matches in part (candidates) is the key's for the upper bound
+  and the rest's for the lower. The share is printed in percent to three decimals; `TYP041` and `ASM012` are
+  reported at the recipe's `-> NAME`, once per position and arguments. A food held after `absorbs:` is not yet a leaf
+  of its own: its mass is in its holder's until P3-2 (S37).
 - P2-7: how the hold of `@chilled` is attached to a plate (`core/src/annotations.def`, `plan.c`), so that `serve:`
   attaches the same.
 - P3-6: whether a check of `tools/stdcheck` walks an axis's sections as data (`tools/stdcheck/common.py:84`); if one

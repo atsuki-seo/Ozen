@@ -604,6 +604,9 @@ match_verdict ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_
   if ((mode & MATCH_NO_TYPE) != 0) {
     return alts_ok(s, whole, f, afile, type, mode);
   }
+  if ((mode & MATCH_NAME) != 0) {
+    return type_fits(s, whole, afile, type, depth);
+  }
   if (t->kind != OZNI_N_TypeRef) {
     return MATCH_HOLDS;
   }
