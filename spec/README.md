@@ -39,7 +39,9 @@ Refuse rates come from the Standard Tables of Food Composition in Japan
 ([`data/mext-fct-2023/`](../data/mext-fct-2023/), re-extracted with
 `tools/fct/extract.py --check --xlsx <file>`). Values without a primary source are
 provisional ranges, and [`spec/sources/search-log.yaml`](sources/search-log.yaml)
-records the search for each of them.
+records the search for each of them. A search's `reason` is written in English, and
+`tools/stdcheck/sources.py` refuses one that is not; its queries and consulted titles stay as
+they were typed and read.
 
 [`spec/notes/prior-work.md`](notes/prior-work.md) maps the models of four papers to
 Ozen.
