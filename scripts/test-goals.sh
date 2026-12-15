@@ -27,7 +27,7 @@ cat > "$work/bin/gh" <<'SH'
 case "$1 $2" in
   "run list") cat "$FAKE_GH/runs.json" ;;
   "run view") cat "$FAKE_GH/view.json" ;;
-  "run download") mkdir -p "$7" && cp "$FAKE_GH/results.txt" "$7/checks.txt" ;;
+  "run download") mkdir -p "$7" && cp "$FAKE_GH/results.txt" "$7/${5#goals-}.txt" ;;
   *) exit 2 ;;
 esac
 SH
@@ -43,7 +43,7 @@ new_repo() {
   mkdir -p "$r/scripts" "$r/ci" "$r/.github/workflows"
   cp "$here/goals.py" "$r/scripts/"
   printf 'git\tused by every gate\n' > "$r/scripts/base-tools.txt"
-  printf 'checks ci.yml push\nlinux ci.yml push\n' > "$r/ci/jobs.txt"
+  printf 'checks ci.yml push\nlinux ci.yml push\noom-1 ci.yml push\noom-2 ci.yml push\n' > "$r/ci/jobs.txt"
   printf 'on:\n  push:\n    paths-ignore:\n      - plans/**\n' > "$r/.github/workflows/ci.yml"
   printf '%s\n' "$@" > "$r/ci/goals.tsv"
   git -C "$r" add -A
@@ -180,6 +180,14 @@ printf '{"jobs": [{"name": "checks", "conclusion": "success"}]}\n' > "$work/gh/v
 printf 'G-A-CI pass\n' > "$work/gh/results.txt"
 expect ci-result-read "$r" 0 '^ok    G-A-CI in CI job checks, run 7$' G-A-CI
 expect ci-result-local "$r" 1 'never run here' --local G-A-CI
+r=$(new_repo "$(row G-A-SPLIT oom-1,oom-2 all - "say 1 'never run here'" "$OKRE" -)")
+printf '[{"databaseId": 7, "headSha": "%s", "status": "completed", "conclusion": "success", "event": "push"}]\n' \
+  "$(git -C "$r" rev-parse HEAD)" > "$work/gh/runs.json"
+printf 'G-A-SPLIT pass\n' > "$work/gh/results.txt"
+printf '{"jobs": [{"name": "oom-1", "conclusion": "success"}, {"name": "oom-2", "conclusion": "success"}]}\n' > "$work/gh/view.json"
+expect ci-result-every-job "$r" 0 '^ok    G-A-SPLIT in CI job oom-2, run 7$' G-A-SPLIT
+printf '{"jobs": [{"name": "oom-1", "conclusion": "success"}, {"name": "oom-2", "conclusion": "failure"}]}\n' > "$work/gh/view.json"
+expect ci-result-one-job-failed "$r" 1 '^FAIL  G-A-SPLIT runs in CI job oom-2, and no successful run' G-A-SPLIT
 printf '[]\n' > "$work/gh/runs.json"
 r=$(new_repo "$(row G-A-CI checks all - "say 1 'never run here'" "$OKRE" -)")
 expect ci-result-none "$r" 1 'no successful run of it covers HEAD \(gh workflow run ci.yml, or --local\)$' G-A-CI
