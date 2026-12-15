@@ -31,7 +31,7 @@ ENVV=(X=1)
 
 # expect NAME REPO WANT_STATUS WANT_LAST SUBCOMMAND [ARG...]: runs in REPO with the variables of ENVV
 expect() {
-  local name=$1 repo=$2 want_status=$3 want_last=$4 got st
+  local name=$1 repo=$2 want_status=$3 want_last=$4 st
   shift 4
   cases=$((cases + 1))
   set +e
@@ -40,6 +40,15 @@ expect() {
   set -e
   if [ "$st" -ne "$want_status" ] || [ "$(tail -n 1 <<< "$got")" != "$want_last" ]; then
     echo "FAIL $name: status $st, got '$(tr '\n' ';' <<< "$got" | cut -c1-400)'" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+# saw NAME LINE: the output of the last expect has LINE
+saw() {
+  cases=$((cases + 1))
+  if ! grep -qxF -- "$2" <<< "$got"; then
+    echo "FAIL $1: no line '$2' in '$(tr '\n' ';' <<< "$got" | cut -c1-400)'" >&2
     failed=$((failed + 1))
   fi
 }
@@ -199,20 +208,68 @@ expect noint128-match "$r" 1 "noint128: 1 checks, 1 failed" noint128
 r=$(new_repo)
 expect noint128-empty-input "$r" 1 "noint128: 1 checks, 1 failed" noint128
 
-# oom
-r=$(new_repo); mkdir -p "$r/tests/golden/a/deep"; echo x > "$r/tests/golden/a/one.ozen"; echo x > "$r/tests/golden/a/deep/two.ozen"
-fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *deep/two.ozen*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
-expect oom-every-depth "$r" 0 "oom: 3 checks, 0 failed" oom
-r=$(new_repo); mkdir -p "$r/tests/golden/a"; echo x > "$r/tests/golden/a/one.ozen"
-fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case ":$ASAN_OPTIONS:" in *:detect_stack_use_after_return=1:*verbosity=0:*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
-ENVV=(ASAN_OPTIONS=verbosity=0)
-expect oom-stack-return "$r" 0 "oom: 3 checks, 0 failed" oom
+# oom: the fake tests that record append their arguments, one call per line, to build/core-gcc-debug-san/calls
+record='echo "$*" >> "$(dirname "$0")/calls"'
+oom_repo() {
+  local r f
+  r=$(new_repo); mkdir -p "$r/tests/golden"
+  for f in "$@"; do mkdir -p "$(dirname "$r/tests/golden/$f")"; echo x > "$r/tests/golden/$f"; done
+  printf '%s\n' "$r"
+}
+
+# calls_are NAME REPO WANT_CALLS WANT_FILES: the number of calls, and the files the calls named, sorted
+calls_are() {
+  local name=$1 log="$2/build/core-gcc-debug-san/calls" calls files
+  cases=$((cases + 1))
+  calls=$(grep -c '' "$log" 2>/dev/null || true)
+  files=$( (tr ' ' '\n' < "$log" | grep -v '^$' | sort | tr '\n' ' ') 2>/dev/null || true)
+  if [ "$calls" != "$3" ] || [ "$files" != "$4" ]; then
+    echo "FAIL $name: $calls calls naming '$files', want $3 naming '$4'" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+for j in 1 3; do
+  ENVV=(OZEN_OOM_JOBS=$j)
+  r=$(oom_repo a/one.ozen a/deep/two.ozen)
+  fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
+  expect oom-every-depth-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  calls_are oom-every-depth-$j-files "$r" "$((j < 2 ? j : 2))" "tests/golden/a/deep/two.ozen tests/golden/a/one.ozen "
+  r=$(oom_repo a/one.ozen)
+  fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case ":$ASAN_OPTIONS:" in *:detect_stack_use_after_return=1:*verbosity=0:*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
+  ENVV=(OZEN_OOM_JOBS=$j ASAN_OPTIONS=verbosity=0)
+  expect oom-stack-return-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  ENVV=(OZEN_OOM_JOBS=$j)
+  fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 1 files, 3 points, 2 failures"'
+  expect oom-failures-$j "$r" 1 "oom: 3 checks, 1 failed" oom
+  r=$(oom_repo)
+  fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 0 files, 0 points, 0 failures"'
+  expect oom-empty-input-$j "$r" 1 "oom: 2 checks, 2 failed" oom
+done
+ENVV=(OZEN_OOM_JOBS=3)
+r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
+expect oom-parallel "$r" 0 "oom: 3 checks, 0 failed" oom
+calls_are oom-parallel-files "$r" 3 \
+  "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
+r=$(oom_repo a.ozen b.ozen c.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *c.ozen*) n=1 ;; *) n=0 ;; esac; echo "oom: $# files, 3 points, $n failures"'
+expect oom-one-fails "$r" 1 "oom: 3 checks, 1 failed" oom
+saw oom-one-fails-line "FAIL  oom: 3 processes: oom: 3 files, 9 points, 1 failures"
+ENVV=(OZEN_OOM_JOBS=2)
+r=$(oom_repo a.ozen b.ozen c.ozen d.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *d.ozen*) n=$(($# - 1)) ;; *) n=$# ;; esac; echo "oom: $n files, 3 points, 0 failures"'
+expect oom-short "$r" 1 "oom: 3 checks, 1 failed" oom
+saw oom-short-line "FAIL  files run: got 'process 2 ran 1 of 2', want '4'"
+ENVV=(OZEN_OOM_JOBS=8)
+r=$(oom_repo a.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
+expect oom-more-jobs-than-inputs "$r" 0 "oom: 3 checks, 0 failed" oom
+calls_are oom-more-jobs-than-inputs-files "$r" 1 "tests/golden/a.ozen "
+ENVV=(OZEN_OOM_JOBS=none)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
+expect oom-jobs-not-a-number "$r" 1 "oom: 2 checks, 1 failed" oom
 ENVV=(X=1)
-fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 1 files, 3 points, 2 failures"'
-expect oom-failures "$r" 1 "oom: 3 checks, 1 failed" oom
-r=$(new_repo); mkdir -p "$r/tests/golden"
-fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 0 files, 0 points, 0 failures"'
-expect oom-empty-input "$r" 1 "oom: 2 checks, 2 failed" oom
 
 # pure
 r=$(new_repo)
