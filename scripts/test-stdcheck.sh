@@ -223,32 +223,35 @@ expect sources-estimates-no-quote ' 1 missing fields, 1 quote mismatches,' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 SUM='^sources: [0-9]+ primary, 0 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$'
 expect_exit sources-fct-ok 0 "$SUM" '' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+g=$("${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml" 2>/dev/null |
+  sed -n 's/^sources: [0-9]* primary, \([0-9]*\) guide, .*/\1/p') || true
+g=${g:-0}
 mutate cdc-guide
-expect_exit sources-guide-ok 0 '^sources: 0 primary, 1 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches,' '' \
+expect_exit sources-guide-ok 0 "^sources: 0 primary, $((g + 1)) guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches," '' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-guide:no-location
-expect_exit sources-guide-missing-field 1 ' 1 guide, [0-9]+ provisional, 1 missing fields,' \
+expect_exit sources-guide-missing-field 1 " $((g + 1)) guide, [0-9]+ provisional, 1 missing fields," \
   'missing field: cdcPreventingFoodPoisoning.location' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-guide:no-publisher
-expect_exit sources-guide-missing-publisher 1 ' 1 guide, [0-9]+ provisional, 1 missing fields,' \
+expect_exit sources-guide-missing-publisher 1 " $((g + 1)) guide, [0-9]+ provisional, 1 missing fields," \
   'missing field: cdcPreventingFoodPoisoning.publisher' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-primary:no-publisher
-expect_exit sources-primary-no-publisher 0 '^sources: 1 primary, 0 guide, [0-9]+ provisional, 0 missing fields,' '' \
+expect_exit sources-primary-no-publisher 0 "^sources: 1 primary, $g guide, [0-9]+ provisional, 0 missing fields," '' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-guide:host
-expect_exit sources-guide-host 1 ' 1 guide, ' 'guide host: cdcPreventingFoodPoisoning example.com' \
+expect_exit sources-guide-host 1 " $((g + 1)) guide, " 'guide host: cdcPreventingFoodPoisoning example.com' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-guide:upper
-expect_exit sources-guide-mismatch 1 ' 1 guide, [0-9]+ provisional, 0 missing fields, 1 quote mismatches,' \
+expect_exit sources-guide-mismatch 1 " $((g + 1)) guide, [0-9]+ provisional, 0 missing fields, 1 quote mismatches," \
   "quote mismatch: property.waitLimit = '2..4 h'" \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-blog
-expect_exit sources-unknown-kind 1 '^sources: 0 primary, 0 guide, ' 'unknown kind: property.waitLimit blog' \
+expect_exit sources-unknown-kind 1 "^sources: 0 primary, $g guide, " 'unknown kind: property.waitLimit blog' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate cdc-calculation
-expect_exit sources-calculation-ok 0 '^sources: 0 primary, 0 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches,' '' \
+expect_exit sources-calculation-ok 0 "^sources: 0 primary, $g guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches," '' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 sed -i '/property\.riseTime\.high$/d; /ingredients\.Potato\.estimates\.thickness$/d' "$work/log.yaml"
 expect sources-estimates-unsearched ' 2 provisional without search,' \
