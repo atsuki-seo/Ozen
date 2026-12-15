@@ -77,8 +77,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
   a line of the output, not an error or a type; left as it is.
 - **A name inside an estimates section that resolves to nothing** (`@source(nosuch)` in a section is `NAM001` with
   the estimates on and off, probe `p7now/hv`): an error the package can decide only through a source it declares;
-  no variant of `G-API-ESTIMATES-LAYER` removes a source, and the section is the estimates' own place (D10); left as
-  it is and named in §8.
+  the section is the estimates' own place, so the comparison of a variant of `G-API-ESTIMATES-LAYER` leaves out a
+  diagnostic at an annotation inside a section (D10, found at P3-1); left as it is and named in §8.
 - **A default of a field typed `AllergenKind` in a project's `type`** (`avoid: [AllergenKind] = [wheet]` gives no
   diagnostic, probe `p7now/ak`): found while writing this plan; a check of a type's defaults is a change of every
   type's declaration, outside the four parts; named in §8.
@@ -294,6 +294,15 @@ warnings are searched again against a wider kind of source, and recorded. The re
   names decide differs in that variant. `tests/cli/es-names-off.sh`
   leaves: its input becomes the golden `estimates/names-hidden`, which the variants can now hold, with the estimates
   on and off. `enum Hardness` and `property nominalCutSize` stay in the package (§1, §8).
+- **Widened at P3-1:** the variant `no-names` drops the sources a section may cite, so a section's
+  `@source(cdcPreventingFoodPoisoning)` (`estimates/names-in-section`) is `NAM001` in it; the comparison of a variant
+  (`compare_variant` of `scripts/check-estimates-layer.py`) leaves out a diagnostic at an annotation inside an
+  estimates section, as the blanked comparison already skips such an input, since the section is the estimates'
+  place. The checker of definitions reads a section's annotations (`annotated`, and `std_declares` for a source of
+  the std or the package), so `core/src/defcheck.c` joins §4.6 and `G-JR-SURFACE`'s list: the place is the flag
+  `estimates` of the checker's resolver, set inside a section. `core/src/estimate.c` and `core/src/bundle.c` need no
+  change: the stage's lookups go through `ozni_sema_find`, and a bundle takes only what a project's own modules and
+  bindings name.
 - (Decided by recommendation, 2026-12-15; reason: the overview's layer rule says an estimate never decides whether
   there is an error, and at the range start a project's `type Texture { firmness: Hardness = hard }` passes only
   because the package declares `Hardness` (four goldens and one CLI case change when the package loses its names,
@@ -485,6 +494,13 @@ warnings are searched again against a wider kind of source, and recorded. The re
   soup ends in `simmered |> mix` (probes, scratch folder), so the fault predates the plan; T2 meets it because its
   soup's last step now consumes the simmered soup directly, where `dissolve([simmered, miso])` had a structural
   `combine` between. D6 is widened (S60).
+- **Found at P3-1** (builds of `e14445fa` and of `239b8ade`, each with its variant `no-names`): at `e14445fa` the
+  variant differs on the four goldens of the estimates' names below and on nothing else of `tests/golden` and
+  `samples` (1663 inputs). With the names hidden, the variant differs only on `estimates/names-in-section`, whose
+  section cites the CDC source that `no-names` drops (D10, widened). An import of a package's module that a project
+  writes gives `NAM007 unknownModule` with the module's name, as `import nosuch.prelude` does. `pickable` is reached
+  only for a name `defined_anywhere` finds, and the package declares no recipe, ingredient or alias, so its skip of
+  the package's modules shows in no output; `defined_anywhere`'s does (S55).
 - **A default of a type's field** (probe `p7now/ak`): `type Guest { avoid: [AllergenKind] = [wheet], one:
   AllergenKind = mlk }` gives no diagnostic (out of scope, §1).
 - **The estimates' names** (probe `p7now/nonames`: a build of `HEAD` with `--estimates` a copy of the package without
@@ -553,7 +569,19 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `core/src/bundle.c`), the imports (`:969`, `:1900`), `pr->values`, `defined_anywhere` and `pickable`; which of them
   the estimate stage uses (they keep the package); the code an import of an unknown module gives; and the inputs
   whose outputs change (expected: the four of §3 and the new goldens). A file outside §4.6 is added to it and to
-  `G-JR-SURFACE` with its reason.
+  `G-JR-SURFACE` with its reason. Confirmed at P3-1: `ozni_project_find`, `ozni_project_find_unit` and the
+  resolver's `find_global` consult the package only from its own modules or with the flag `estimates` of the
+  resolver, which the checker of definitions sets inside an estimates section; `ozni_sema_find_def` and
+  `ozni_sema_find_from` (and so every `ozni_sema_find_*` of `core/src/sema.c`, `core/src/state.c` and
+  `core/src/ledger.c`) go through `ozni_project_find`; the callers of `ozni_project_find` in `core/src/defs.c`,
+  `core/src/defcheck.c` and `core/src/resolve.c` look up names of the language; `ozni_project_candidates` reads a
+  module's own definitions and bindings only, and no binding reaches the package from a project now; the estimate
+  stage's only lookups by name are `ozni_sema_find` (`riseTime`, `waitLimit`, `CutStyle`), which keeps the package
+  through `ozni_project_find_estimates`, and `package_override`, which reads the package's modules directly; the
+  values of the package's enums are a table of their own (`pr->packaged_values`), read only from the estimates'
+  places; `std_declares` of `core/src/defcheck.c` (a source of the std named by `@source`) skips the package's
+  modules outside a section, a file outside §4.6 (added, D10). The outputs that change are the four of §3 and the
+  three red goldens (§9); `estimates/names-in-section` is the same at the parent and after.
 - P4-2: each candidate's page can be fetched and quoted (a page that refuses automated retrieval is a `consulted` entry
   with that reason, as FSIS's was in plan 5).
 
@@ -700,7 +728,7 @@ warnings are searched again against a wider kind of source, and recorded. The re
 | D6, D8 (the std, the words) | `stdlib/prelude.ozen`, `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md` (at P2-1, the std's line that an example's output names), `reference/std.md`, `reference/ai-guide.md` (generated) |
 | D7 | the seven samples of §3, the four golden inputs of D7 |
 | D9 | `core/src/sema.c` (`check_value` sets `fixed`), `core/src/lang_items.def` (`AllergenKind`, `Diner`), `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` needs a line |
-| D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed) |
+| D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups; unchanged at P3-1, they go through `ozni_sema_find`), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/defcheck.c` (a section's annotations and `std_declares`, added at P3-1, D10), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1; it did not), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`, and a variant's diagnostics at a section's annotations left out), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed) |
 | D12 to D14 | `tools/stdcheck/sources.py`, `scripts/test-stdcheck.sh`, `scripts/rules_build.py` (`SOURCES`, `:150`, and the pick, `:166`), `scripts/test-rules-build.sh` (`:90`–`:100`), `estimates/ingredients.ozen`, `estimates/prelude.ozen`, `estimates/sources.ozen`, `estimates/package.ozen`, `spec/sources/search-log.yaml`, `estimates/README.md`, `spec/README.md`, `docs/concept.md` |
 | D6, widened at P2-2 (a schedule kept) | `core/src/sched.c` (`pull_forward`: a failed backward pass reverts to the round's rank) |
 | D2 | `VERSION`, `stdlib/package.ozen`, `cli/README.md` (`scripts/bump-version.sh`) |
@@ -764,7 +792,7 @@ START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$JR")
 a=$(git diff --name-only "$START" HEAD -- cli/src schemas bindings renderers spec/vocab spec/coverage/concept-lists.yaml tools/vocabcheck | wc -l)
 b=$(git diff --name-only "$START" HEAD -- core ':!core/README.md' ':!core/src/sema.c' ':!core/src/ledger.c' \
   ':!core/src/resolve.c' ':!core/src/resolve.h' ':!core/src/sema_int.h' ':!core/src/estimate.c' \
-  ':!core/src/lang_items.def' ':!core/src/sched.c' | wc -l)
+  ':!core/src/lang_items.def' ':!core/src/sched.c' ':!core/src/defcheck.c' | wc -l)
 echo "surface: $a $b"
 ```
 
@@ -885,7 +913,7 @@ green when added is a commit of its own (D1).
 | `G-DOCS-EXAMPLES`; `grep -c 'joins' reference/language.md` at least 1 more than at `START`; `python3 -B tools/refgen/refgen.py --check` (or the row of `G-DOCS-REFERENCE` that runs it) | S16 | P2-2 |
 | `G-JR-EVAL` | S15 | P2-3, P5-2 |
 | red goldens `estimates/names-hidden` (S24–S26, S31, on and off; the input of `tests/cli/es-names-off.sh`, a project's `enum Hardness` and `source cdcPreventingFoodPoisoning`), `modules/estimates-import` (S54), `people/picks-estimates-name` (S55); green golden `estimates/names-in-section` (S28, a project's section and an `extend ingredient` citing the CDC source); the outputs of `argcheck/enum-other-enum` (S27), `estimates/package-visible`, `estimates/nominal-name`, `estimates/rise-not-heat` (S24, S25, S31) | S24–S28, S31, S33, S54, S55 | P3-1 |
-| `scripts/test-check-estimates-layer.sh`: `no-names` (the variant drops `enum Hardness`, the properties and the package's sources, and keeps the sections); `scripts/test-rules-build.sh`: the layer's comparisons include `no-names`; `ozen debug std-check` before and after (the same last line); `G-API-ESTIMATES-LAYER` with its variants | S29, S30, S32, S56 | P3-1 |
+| `scripts/test-check-estimates-layer.sh`: `no-names` (the variant drops `enum Hardness`, the properties and the package's sources, and keeps the sections), `variant-section-annotation`, `variant-section-value` and `variant-outside-section` (a variant's diagnostic at an annotation inside a section is left out, one on a section's value or outside it is not; D10, widened at P3-1); `scripts/test-rules-build.sh`: the layer's comparisons include `no-names` (`api-estimates-layer-no-names-differs`); `ozen debug std-check` before and after (the same last line); `G-API-ESTIMATES-LAYER` with its variants | S29, S30, S32, S56 | P3-1 |
 | `scripts/test-stdcheck.sh`: `sources-guide-ok` (a value citing a `guide` with its numbers passes, counted in `G guide`), `sources-guide-missing-field` (no `location` fails; no `publisher` fails), `sources-guide-host` (a guide at `example.com` fails), `sources-guide-mismatch` (the upper number not in the quote fails), `sources-unknown-kind` (`kind: blog` fails), `sources-fct-ok` and `sources-calculation-ok` (the two kinds pass); `scripts/test-rules-build.sh`: its fake line of `std-sources` in the new form | S35–S38, S57 | P4-1 |
 | `grep -c 'guide' estimates/README.md spec/README.md docs/concept.md` each at least 1 more than at `START` | S39 | P4-1 |
 | `G-JR-SEARCHED`; `G-STD-SOURCES` | S40, S41 | P4-2 |
@@ -944,7 +972,7 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S31 | path | the output of `estimates/rise-not-heat` (`EST007` and the project's rise); golden `estimates/names-hidden` (`enum Hardness` gives `EST007`) | refuse a project's declaration of a package name | P3-1 |
 | S32 | path | `G-API-ESTIMATES-LAYER` (the variants on `estimates/names-hidden`) | decide the place by what the package declares | P3-1 |
 | S54 | path | golden `modules/estimates-import` | read an import's bindings before the place's check | P3-1 |
-| S55 | path | golden `people/picks-estimates-name` | let `pickable` visit the package's modules | P3-1 |
+| S55 | path | golden `people/picks-estimates-name` | let `defined_anywhere` visit the package's modules (`pickable` is asked only after it, §3) | P3-1 |
 | S56 | normal | `test-check-estimates-layer.sh` `no-names`; `G-API-ESTIMATES-LAYER` (with the fix of S54 undone, the variant `no-names` differs on `modules/estimates-import`) | leave `no-names` out of `api_estimates_layer`'s list | P3-1 |
 | S33 | data | `test ! -e tests/cli/es-names-off.sh`; golden `estimates/names-hidden` | keep the CLI case | P3-1 |
 | S34 | documents | `grep -c 'NAM001' reference/estimates.md` at least 1 more than at `START`; `G-DOCS-EXAMPLES` | leave `:91` saying the names pass with the estimates off | P3-2 |
@@ -1241,3 +1269,10 @@ working change §3, §4 and §5 directly.
   message names the tools' file hashes, not their paths.
 - **R7. The release's CI time**: the tag's `ci.yml` run must succeed before `release.yml` publishes (its `publish` job
   waits, `scripts/check-ci-green.sh --wait`); since plan 6 the longest job takes about 11 minutes, within the wait.
+- Changed output: tests/golden/argcheck/enum-other-enum.ozen | * | `fry(pork, 3 min, heat: hard)` is `NAM001 ["hard"]` in place of `TYP013 ["Heat", "hard"]`: the values of the package's `Hardness` are no values of the language outside the estimates' places (D10, S27)
+- Changed output: tests/golden/estimates/nominal-name.ozen | * | a project's `property mine = nominalCutSize` is `NAM001 ["nominalCutSize"]`, with the estimates on and off (D10, S25)
+- Changed output: tests/golden/estimates/package-visible.ozen | * | a project's `type Texture { firmness: Hardness = hard }` is `NAM001 ["Hardness"]`, with the estimates on and off (D10, S24)
+- Changed output: tests/golden/estimates/rise-not-heat.ozen | * | a project action's parameter `firmness: Hardness` is `NAM001 ["Hardness"]`; the project's `riseTime` still replaces the package's (`EST007`) and every estimated time is as before (D10, D11, S24, S31)
+- Changed output: tests/golden/estimates/names-hidden | * | new golden: the input of `tests/cli/es-names-off.sh` with `Hardness`, `nominalCutSize` and a project's own `enum Hardness`, `property waitLimit` and `source cdcPreventingFoodPoisoning`: each name of the package is `NAM001` outside the estimates' places, the project's `@source(cdcPreventingFoodPoisoning)` on `props` and on its `waitLimit` included, with the estimates on and off, and the project's declarations give `EST007` (D10, D11, S24–S26, S31, S33)
+- Changed output: tests/golden/modules/estimates-import.ozen | * | new golden: `import estimates.prelude.{Hardness}`, `.{waitLimit}`, `import estimates.prelude` and `import estimates.sources.{cdcPreventingFoodPoisoning}` are each `NAM007 unknownModule`, with the estimates on and off (D10, S54)
+- Changed output: tests/golden/people/picks-estimates-name.ozen --entry lunch --options today | * | new golden: a diner's `picks: [waitLimit]` and `picks: [riseTime, Naan]` are `NAM001` in place of `TYP013 ["Pick", …]`, with the estimates on and off (D10, S55)
