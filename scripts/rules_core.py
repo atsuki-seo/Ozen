@@ -183,8 +183,15 @@ def oom(r):
     if asked and not (asked.isdigit() and int(asked) >= 1):
         r.want("OZEN_OOM_JOBS", False, "got '%s', want a number of at least 1" % asked)
         return
+    shard = os.environ.get("OZEN_OOM_SHARD", "")
+    m = re.fullmatch(r"([1-9][0-9]*)/([1-9][0-9]*)", shard)
+    if shard and not (m and int(m.group(1)) <= int(m.group(2))):
+        r.want("OZEN_OOM_SHARD", False, "got '%s', want K/N with 1 <= K <= N" % shard)
+        return
+    if m:
+        files = files[int(m.group(1)) - 1::int(m.group(2))]
     if not files:
-        r.want("oom", False, "no inputs")
+        r.want("oom", False, "no inputs" + (" in shard " + shard if shard else ""))
         return
     # sched_getaffinity reads the CPUs a container allows, where os.cpu_count() reads the host's.
     jobs = min(int(asked) if asked else len(os.sched_getaffinity(0)), len(files))
@@ -203,7 +210,8 @@ def oom(r):
                 short.append("process %d ran %s of %d" % (k, m.group(1), len(share)))
         else:
             short.append("process %d ran none of %d" % (k, len(share)))
-    summary = "%d processes: oom: %d files, %d points, %d failures" % (jobs, sums[0], sums[1], sums[2])
+    summary = "%s%d processes: oom: %d files, %d points, %d failures" % (
+        "shard %s, " % shard if shard else "", jobs, sums[0], sums[1], sums[2])
     r.want("oom", not bad and sums[0] >= 1, summary)
     for k, out, status in bad:
         lines = nonempty(out)
