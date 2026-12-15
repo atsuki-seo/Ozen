@@ -1,4 +1,5 @@
 // args: check
+enum AllergenKind { k1, k2, k3, k4, k5, k6, k7, k8, k9, k10, k11, k12, k13, k14, k15, k16, k17 }
 ingredient Odd : Grain, Allergen<k1>, Allergen<k2>, Allergen<k3>, Allergen<k4>, Allergen<k5>, Allergen<k6>, Allergen<k7>, Allergen<k8>, Allergen<k9>, Allergen<k10>, Allergen<k11>, Allergen<k12>, Allergen<k13>, Allergen<k14>, Allergen<k15>, Allergen<k16> {
   axes: doneness, form, surface, temp
   initial: { temp: room }
