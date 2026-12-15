@@ -91,13 +91,13 @@ expect_exit() {
   fi
 }
 
-expect_refused() {
-  local name=$1 want=$2 got status=0
-  shift 2
+expect_stderr() {
+  local name=$1 code=$2 want=$3 got status=0
+  shift 3
   cases=$((cases + 1))
   got=$("$@" 2>&1 >/dev/null) || status=$?
-  if [ "$status" -ne 1 ] || ! grep -qxF -- "$want" <<< "$got"; then
-    echo "FAIL $name: ended with $status, want 1 and the line '$want'" >&2
+  if [ "$status" -ne "$code" ] || [ "$got" != "$want" ]; then
+    echo "FAIL $name: ended with $status and '$got', want $code and '$want'" >&2
     failed=$((failed + 1))
   fi
 }
@@ -213,12 +213,11 @@ sed -i '/ingredients\.ChocolateSauce\.props\.density/d' "$work/log.yaml"
 expect sources-unsearched ' 1 provisional without search,' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 sed -E 's/^    reason: .*/    reason: "No primary source was found."/' "$root/spec/sources/search-log.yaml" > "$work/log.yaml"
 sed -i '0,/^      - .*/s//      - "食品 密度 比重 一覧 公的"/' "$work/log.yaml"
-expect sources-query-japanese ' 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$' \
-  "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
-awk '/^    reason: / && ++n == 3 { $0 = "    reason: \"一次情報は見つからなかった\"" } 1' "$work/log.yaml" > "$work/ja.yaml"
+expect_stderr sources-query-japanese 0 '' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+awk '/^    reason: / && ++n == 3 { $0 = "    reason: \"一次情報不明\"" } 1' "$work/log.yaml" > "$work/ja.yaml"
 line=$(grep -n '^    reason: "一次' "$work/ja.yaml" | cut -d: -f1)
 date=$(head -n "$line" "$work/ja.yaml" | sed -n 's/^  - date: "\(.*\)"$/\1/p' | tail -n 1)
-expect_refused sources-reason-japanese "reason not in English: $line $date" \
+expect_stderr sources-reason-japanese 1 "reason not in English: $line $date" \
   "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/ja.yaml"
 cp "$root/spec/sources/search-log.yaml" "$work/log.yaml"
 
