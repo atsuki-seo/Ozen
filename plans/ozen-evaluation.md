@@ -368,10 +368,15 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   a value of another enum (`Allergen<red>`) and an argument that is not one name (`Allergen<wheat | milk>`, the text as
   written) are the same `TYP013`. An argument beyond the parameters (`Allergen<wheat, milk>`) or named by no parameter
   (`Allergen<knd: wheat>`) is `NAM013 unknownArgument` with the trait and the argument (`["Allergen", "milk"]`). The
-  allergen a food carries is the checked value, so `ozni_sema_allergen_kind` reads the parsed argument; a food whose
-  argument is refused carries no allergen from it. The check runs in `parents` of `core/src/defcheck.c`, once per
+  allergen a food carries is the checked value, read from the parsed argument (`allergen_written` in
+  `core/src/sema.c`); a food whose argument is refused carries no allergen from it (`Allergen<wheat, milk>` carries
+  `wheat`, whose argument is not refused), and a mixture inherits the trait as `Allergen<KIND>`.
+  `ozni_sema_allergen_kind` keeps its signature and reads only the texts the core writes itself (`Allergen<KIND>`,
+  `allergicPerson(KIND)`): its declaration in `core/src/sema_int.h` and its caller in `core/src/plan.c` are outside
+  `G-EV-SURFACE`. The check runs in `parents` of `core/src/defcheck.c`, once per
   declaration, in the declaring module, with the estimates on and off. An argument whose parameter's type is not an
-  enum (an axis, a quantity) is not checked here, as at the range start; a capability's modes (`HeatSource<stovetop>`)
+  enum (a quantity, `trait Warmed<t: Temperature>`; an axis is not a parameter's type, `TYP029`) is not checked here,
+  as at the range start; a capability's modes (`HeatSource<stovetop>`)
   are not arguments of a declared parameter and are not read. A trait written in a type's requirement (`dish NoWheat {
   food: Allergen<wheet> }`, where the argument is not read at all) is not a parent and stays as at the range start
   (§4.6, L16). No code is added. (Decided by recommendation in the campaign, 2026-12-15; reason: a diner's
@@ -545,7 +550,10 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   `scripts/layer-exceptions.txt` (`git grep -n 'layer-exceptions' -- ':!plans'`); expected: the two documents of §3, `scripts/check-layers.py:95` and
   thirteen lines of `scripts/test-check-layers.sh`.
 - P2-1: the inputs whose outputs D19 changes (counted by `G-EV-SAME`; expected the three `limits` inputs, §3), and that `HeatSource<stovetop>` and the other modes of a capability are not read as trait
-  arguments of a declared parameter (`tools/stdcheck/lists.py`'s `capabilityParam` names them).
+  arguments of a declared parameter (`tools/stdcheck/lists.py`'s `capabilityParam` names them). Confirmed at P2-1: `G-EV-SAME`
+  without allowed lines shows the three `limits` inputs and the eight red goldens of §5.2 (which the range start's
+  build runs without the check), and no other input, once the goldens of a project's traits are in `defs/` (§5.2); no
+  mode of a capability is read (`HeatSource` declares no parameter, so `parents` does not check it).
 - P2-2: that the list parameter of `core/src/sema.c:4407`–`:4437` is the only path that takes a bound list's foods by
   its name (the pipe `both |> combine` included; `:5154` and `:7415` take no list by a name), and the inputs whose
   outputs change (counted by `G-EV-SAME`; expected `linear/bound-list-ended` and `composite/part-forms`, §3).
@@ -705,11 +713,13 @@ Left for the next review, the rest, the safety holes first:
 - **S43** A project's `trait Tinted<c: Color>` with `Tinted<blue>` is `TYP013 ["Color", "blue"]`, and `Tinted<red>`
   gives nothing.
 - **S44** `Allergen<wheat>`, `Allergen<milk>` and `Allergen<egg>`, two allergens on one food, `Allergen<kind: wheat>`,
-  `Allergen< wheat >` and a capability's mode (`HeatSource<stovetop>`) give no new diagnostic, and the IR's allergens
-  are as at the range start (`wheat` for both forms of the third).
+  `Allergen< wheat >` and a capability's mode (`HeatSource<stovetop>`) give no new diagnostic; the IR's allergens of
+  the first three and of two on one food are as at the range start, and `Allergen<kind: wheat>` and `Allergen< wheat >`
+  carry `wheat`, so a diner allergic to wheat gets `SAF004` (at the range start they carried `kind: wheat` and
+  ` wheat `, which no allergy matched).
 - **S55** `Allergen<wheat, milk>` is `NAM013 ["Allergen", "milk"]`, `Allergen<knd: wheat>` `NAM013 ["Allergen",
   "knd"]`, and `Allergen<wheat | milk>` `TYP013 ["AllergenKind", "wheat | milk"]`.
-- **S56** An argument whose parameter's type is not an enum (`trait T<t: temp>`) and an `Allergen<…>` in a type's
+- **S56** An argument whose parameter's type is not an enum (`trait Warmed<t: Temperature>`) and an `Allergen<…>` in a type's
   requirement (`dish NoWheat { food: Allergen<wheet> }`) give no new diagnostic.
 - **S45** The `TYP013` of a parent's argument is reported once, in the module that declares the ingredient, when a
   recipe of another module uses it, and through a bundle, with the estimates on and off; in a dependency's package it is
@@ -841,7 +851,7 @@ tool, recorded in the commit message of the task's §9 lines.
 | `scripts/test-stdcheck.sh`: `sources-reason-japanese` (a `reason` with Japanese fails, naming its line), `sources-query-japanese` (a Japanese query with an English reason passes) | S12, S13 | P3-2 |
 | `scripts/test-rules-docs.sh`: `std-check-codes-ok`, `std-check-codes-wrong` (`TYP901 tooManyCooks` against the std's `SCH101` fails), `std-check-codes-own` (`OZN901 portion` passes), `std-check-codes-name` (`SCH101 bigCrew` fails), `std-check-codes-reference` (a wrong line in a file of `reference/` fails), `std-check-codes-site` (a wrong line in `site/index.html` fails), `std-check-codes-empty` (a std without checks fails: no check read) | S15–S17, S38 | P3-3 |
 | `scripts/test-rules-core.sh`, run with `OZEN_OOM_JOBS=1` and `OZEN_OOM_JOBS=3`: the four existing cases (`oom-every-depth`, whose fake test now fails a process holding `deep/two.ozen` only for that file; `oom-stack-return`, `oom-failures`, `oom-empty-input`) with the same last lines at both counts; `oom-parallel` (a fake test that records its arguments: the union of the processes' files is every input, each once), `oom-one-fails` (one process of several reports a failure), `oom-short` (one process runs fewer files than given), `oom-more-jobs-than-inputs` (one input, `OZEN_OOM_JOBS=8`: one process) | S18, S19, S36 | P3-4 |
-| red goldens `safety/allergen-kind-unknown` (S41, with a diner allergic to `wheat`; `--estimates off`; `--format json`), `safety/allergen-kind-other-enum` (S42), `decl/trait-enum-arg` (S43), `safety/allergen-kind-forms` (S55), `modules/allergen-kind-dep` (S45), `bundle/allergen-kind` (S45); green goldens `safety/allergen-kind-known` (S44), `decl/trait-arg-not-enum` (S56), `packages/dep-allergen-kind` (S45, the dependency's check shows `TYP013`, the project's does not); the three `limits/internal-allergens-*` outputs (S57) | S41–S45, S54–S57 | P2-1 |
+| red goldens `safety/allergen-kind-unknown` (S41, with a diner allergic to `wheat`; `--estimates off`; `--format json`), `safety/allergen-kind-other-enum` (S42), `defs/trait-enum-arg` (S43), `safety/allergen-kind-forms` (S55), `safety/allergen-kind-named` (S44, `Allergen<kind: wheat>` and `Allergen< wheat >` with a diner allergic to `wheat`), `modules/allergen-kind-dep` (S45), `bundle/allergen-kind` (S45), `packages/dep-allergen-kind` (S45, the dependency's check shows `TYP013`, the project's does not; red, since the dependency's check gave nothing at the range start); green goldens `safety/allergen-kind-known` (S44), `defs/trait-arg-not-enum` (S56); the three `limits/internal-allergens-*` outputs (S57). The goldens of a project's traits are in `defs/`, not `decl/`: `tests/golden/decl/package.ozen` makes `decl/` one package, so a new file there changes the `build` and `render` of `decl/recipe`, `decl/menu` and `decl/axis-shape-user` (`G-EV-SAME`) | S41–S45, S54–S57 | P2-1 |
 | red goldens `linear/list-item-used` (S46; `--estimates off`; `--emit schedule`), `linear/list-used-twice` (S47), `linear/list-by-name` (S51: `mix`, `simmer`, a pipe), `linear/list-alias` (S60), `linear/list-portions` (S52, with `LIN002`), `linear/list-mixture-used` (S50, the mixture used later), `safety/list-raw` (S59); green goldens `linear/list-bound-after-use` (S58), `linear/list-after-combine` (S48), `linear/list-literal-used` (S49), `linear/list-once` (S50, the list alone); the output of `composite/part-forms`, and that of `linear/bound-list-ended` unchanged (§3.1) | S46–S54, S58–S60 | P2-2 |
 | `G-DOCS-EXAMPLES`; `grep -c 'TYP013' reference/language.md`, `grep -c 'bound list' reference/language.md` and `grep -c 'bound list' docs/concept.md` each at least 1 more than at `START` | S53 | P2-1, P2-2 |
 | `eval.sh --lines` on v0.3.0 and plan 5 against S29's lines; on a copy of `ozen-mutate2.py` whose off run drops `--estimates off`, `layer:` still says 0 and the off line equals the plain one (the break shows in S21's lines, not in S22's) | S21, S22, S29 | P4-1 |
@@ -897,12 +907,12 @@ tool, recorded in the commit message of the task's §9 lines.
 | S41 | normal | golden `safety/allergen-kind-unknown` | skip the check for the std's traits | P2-1 |
 | S41 | path | golden `safety/allergen-kind-unknown` (`--format json`, a diner allergic to `wheat`) | report at the ingredient's name in place of the argument | P2-1 |
 | S42 | not applied | golden `safety/allergen-kind-other-enum` | accept a value of any enum | P2-1 |
-| S43 | normal | golden `decl/trait-enum-arg` | check `Allergen` by name only | P2-1 |
-| S43 | bounds | golden `decl/trait-enum-arg` (`Tinted<red>` gives nothing) | report every argument | P2-1 |
+| S43 | normal | golden `defs/trait-enum-arg` | check `Allergen` by name only | P2-1 |
+| S43 | bounds | golden `defs/trait-enum-arg` (`Tinted<red>` gives nothing) | report every argument | P2-1 |
 | S44 | not applied | golden `safety/allergen-kind-known`; `G-EV-SAME` (the 11 inputs with `Allergen<…>`, the inputs with `HeatSource<stovetop>`) | read a capability's mode as an argument | P2-1 |
-| S44 | path | golden `safety/allergen-kind-known` (`Allergen<kind: wheat>` and `Allergen< wheat >` carry `wheat`) | keep reading the text between the brackets | P2-1 |
+| S44 | path | golden `safety/allergen-kind-named` (`Allergen<kind: wheat>` and `Allergen< wheat >` carry `wheat`: `SAF004` for a diner allergic to `wheat`) | keep reading the text between the brackets | P2-1 |
 | S55 | not applied | golden `safety/allergen-kind-forms` | check only the first argument | P2-1 |
-| S56 | not applied | golden `decl/trait-arg-not-enum` | check a requirement's trait too | P2-1 |
+| S56 | not applied | golden `defs/trait-arg-not-enum` | check a requirement's trait too | P2-1 |
 | S57 | data | `G-EV-SAME` (the three lines of §9) | leave the `limits` outputs as they were | P2-1 |
 | S45 | path | goldens `modules/allergen-kind-dep`, `bundle/allergen-kind` | check in the module that uses the ingredient | P2-1 |
 | S45 | path | golden `packages/dep-allergen-kind` | show a dependency's `TYP013` to the project | P2-1 |
@@ -1008,7 +1018,7 @@ green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D4).
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P2-1 | D19: the red goldens of §5.2, then the green ones, each in a commit; the check in `parents` of `core/src/defcheck.c` and the kind read from the parsed argument (`ozni_sema_allergen_kind`); the line of the green commit in `scripts/red-first-exceptions.txt`; the sentences of `reference/language.md` and `docs/concept.md`; the changed outputs (the three `limits` inputs) as `- Changed output:` lines of §9; the confirmation of §3.1 (D19, S41–S45, S53–S57) | its goldens fail at the parent and pass; `G-CORE-GOLDEN`; `G-REPO-RED-FIRST`; `G-REPO-SEPARATION`; `G-DOCS-EXAMPLES`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-EV-SAME` with the lines of §9 |
+| P2-1 | D19: the red goldens of §5.2, then the green ones, each in a commit; the check in `parents` of `core/src/defcheck.c` and the kind read from the parsed argument (`allergen_written` in `core/src/sema.c`); the line of the green commit in `scripts/red-first-exceptions.txt`; the sentences of `reference/language.md` and `docs/concept.md`; the changed outputs (the three `limits` inputs and the red goldens) as `- Changed output:` lines of §9; the confirmation of §3.1 (D19, S41–S45, S53–S57) | its goldens fail at the parent and pass; `G-CORE-GOLDEN`; `G-REPO-RED-FIRST`; `G-REPO-SEPARATION`; `G-DOCS-EXAMPLES`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-EV-SAME` with the lines of §9 |
 | P2-2 | D20: the red goldens of §5.2, then the green ones, each in a commit; in `core/src/sema.c`, the item nodes kept in a bound list's value, the list's argument as the position of each food in `combine`, the stop at the first food used, the skip of a food reported at the binding, and no `consume` of a list parameter's mixture (`:4519`); the line of the green commit; the sentences of `reference/language.md` and `docs/concept.md`; the changed outputs in §9; the confirmation of §3.1 (D20, S46–S54, S58–S60) | its goldens fail at the parent and pass; `G-CORE-GOLDEN`; `G-CORE-LEDGER`; `G-CORE-STATE`; `G-REPO-RED-FIRST`; `G-REPO-SEPARATION`; `G-DOCS-EXAMPLES`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-EV-SAME` with the lines of §9 |
 | P2-3 | Phase gate | `G-EV-PUSH`, `G-EV-SAME`, `G-EV-SURFACE`, `G-EV-TIME`, `G-EV-PUBLIC`, `G-EV-CI` |
 
@@ -1053,7 +1063,7 @@ green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D4).
 | P1-2 | P0-2 | `scripts/check-estimates-separate.py`, `scripts/test-check-estimates-separate.sh`, `scripts/estimates-separate-exceptions.txt`, `ci/goals.tsv` (the row of `G-CORE-ESTIMATES-SEPARATE`) |
 | P1-3 | P0-2 | `scripts/plan-labels.tsv`, `scripts/japanese-allowed.txt` |
 | P1-4 | P1-1–P1-3 | — (push) |
-| P2-1 | P1-4 | `core/src/defcheck.c`, `core/src/sema.c` (`ozni_sema_allergen_kind`), `tests/golden/safety`, `tests/golden/decl`, `tests/golden/modules`, `tests/golden/bundle`, `tests/golden/packages`, `tests/golden/limits/internal-allergens-*.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
+| P2-1 | P1-4 | `core/src/defcheck.c`, `core/src/sema.c` (`allergen_written`, the callers of `ozni_sema_allergen_kind`), `tests/golden/safety`, `tests/golden/defs`, `tests/golden/modules`, `tests/golden/bundle`, `tests/golden/packages`, `tests/golden/limits/internal-allergens-*.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
 | P2-2 | P2-1 | `core/src/sema.c`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/composite/part-forms.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
 | P2-3 | P2-1, P2-2 | — (push) |
 | P3-1 | P2-3 | `tools/stdcheck/lists.py`, `scripts/test-stdcheck.sh`, `spec/coverage/std-lists.yaml`, `ci/goals.tsv` (a row of `G-STD-LISTS`) |
@@ -1117,6 +1127,18 @@ working change §3, §4 and §5 directly.
 - Changed output: tests/golden/linear/list-portions.ozen | * | new golden: a bound list holding `pork / 2` beside the other half gives nothing; one holding the whole `pork` after `pork / 2` was used is `LIN002 ["pork", "100 g", "50 g"]` at `both` (D20, S52)
 - Changed output: tests/golden/linear/list-mixture-used.ozen | * | new golden: the mixture `combine(both)` makes, simmered later, gives no `LIN001` (D20, S50)
 - Changed output: tests/golden/safety/list-raw.ozen | * | new golden: a raw `Sprout` that only a bound list combines is `SAF001`, with the estimates on and off (D20, S59)
+- Changed output: tests/golden/limits/internal-allergens-exact.ozen | * | its 16 made-up kinds `Allergen<k1>` to `Allergen<k16>` are each `TYP013 axisValue ["AllergenKind", "kN"]` and carry no allergen, so the limit of 16 allergens is not reached (D19, S57, R6: an input written to break the rule the fix adds)
+- Changed output: tests/golden/limits/internal-allergens-over.ozen | * | its 17 made-up kinds are each `TYP013` and carry no allergen; the `MAC005` of the limit is gone (D19, S57, R6)
+- Changed output: tests/golden/limits/internal-allergens-twice.ozen | * | the 34 made-up kinds of its two ingredients are each `TYP013` and carry no allergen; the `MAC005` of the limit is gone (D19, S57, R6)
+- Changed output: tests/golden/safety/allergen-kind-unknown.ozen --options wheatFree | * | new golden: `Allergen<wheet>` is `TYP013 ["AllergenKind", "wheet"]` and the food carries no allergen (D19, S41)
+- Changed output: tests/golden/safety/allergen-kind-other-enum.ozen | * | new golden: `Allergen<red>` of a project's `enum Color` is `TYP013 ["AllergenKind", "red"]` (D19, S42)
+- Changed output: tests/golden/defs/trait-enum-arg.ozen | * | new golden: a project's `Tinted<blue>` is `TYP013 ["Color", "blue"]` as a parent of an ingredient and of a trait (D19, S43)
+- Changed output: tests/golden/safety/allergen-kind-forms.ozen | * | new golden: `Allergen<wheat, milk>` and `Allergen<knd: wheat>` are `NAM013`, and two alternatives in one argument (`wheat`, `milk`) are `TYP013` (D19, S55)
+- Changed output: tests/golden/safety/allergen-kind-named.ozen --options wheatFree | * | new golden: `Allergen<kind: wheat>` and `Allergen< wheat >` carry `wheat`, so a diner allergic to wheat gets `SAF004` (D19, S44)
+- Changed output: tests/golden/modules/allergen-kind-dep | * | new golden: the `TYP013` of an ingredient used by two recipes of another module is reported once, in its module (D19, S45)
+- Changed output: tests/golden/bundle/allergen-kind.ozen | * | new golden: the `TYP013` is reported once through a bundle (D19, S45)
+- Changed output: tests/golden/packages/dep-allergen-kind | * | new golden: a dependency's own check shows its `TYP013`, the project's check does not (D19, S45, L17)
+- Changed output: tests/golden/packages/dep-allergen-kind deps/bakery/bread.ozen | * | new golden: the dependency's file checked on its own is `TYP013` (D19, S45)
 
 ---
 
