@@ -58,7 +58,7 @@ When at least one diagnostic of the estimates is reported, after `@allow` and th
 levels, the text output of `check` and `build` has one line just before the result line:
 
 ```text
-estimates version=0.1.0 sources=provisional
+estimates version=0.2.0 sources=provisional
 ```
 
 `version` is the version of the package `estimates`. `sources` names the `source` of each value
@@ -204,7 +204,7 @@ recipe onionSoup {
 ```text
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["1200 s"]: critical path
 info ASM010 estimatedDuration soup.ozen:5:14-5:87 args=["simmer", "480..900 s", "heating"]: estimated duration
-estimates version=0.1.0 sources=provisional
+estimates version=0.2.0 sources=provisional
 result ok errors=0 warnings=0 infos=2
 ```
 
