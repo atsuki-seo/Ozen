@@ -288,6 +288,8 @@ def compare(base, new, run):
 
 
 INFO_ONLY = re.compile(r"^info-only ([A-Z]{3}[0-9]{3}(?:,[A-Z]{3}[0-9]{3})*):")
+EXCEPT = re.compile(r"^except (.+?): ")
+STATUS_PARTS = {"status", "bundle status"}
 TEXT_INFO = re.compile(r"^info ([A-Z]{3}[0-9]{3}) ")
 TEXT_RESULT = re.compile(r"^(result \S+ errors=\d+ warnings=\d+ infos=)(\d+)$")
 
@@ -385,8 +387,22 @@ def infos_only(base, new, codes):
     return True
 
 
+def except_only(base, new, pattern):
+    if "timeout" in base or "timeout" in new or set(base) != set(new):
+        return False
+    for part in base:
+        if part in STATUS_PARTS:
+            if base[part] != new[part]:
+                return False
+            continue
+        old = base[part].decode("utf-8", "surrogateescape")
+        if pattern.sub("", new[part].decode("utf-8", "surrogateescape")) != old:
+            return False
+    return True
+
+
 def read_changed(path):
-    allowed, bad = {}, []
+    allowed, excepts, bad = {}, {}, []
     with open(path, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
             if not line.strip():
@@ -394,9 +410,20 @@ def read_changed(path):
             parts = [p.strip() for p in line.rstrip("\n").split(" | ")]
             if len(parts) != 3 or not all(parts):
                 bad.append(f"changed: line {n}: want CONTEXT | PATH | REASON")
-            else:
-                allowed[(parts[0], parts[1])] = parts[2]
-    return allowed, bad
+                continue
+            key, reason = (parts[0], parts[1]), parts[2]
+            excepts.pop(key, None)
+            if reason.startswith("except "):
+                m = EXCEPT.match(reason)
+                if m is None:
+                    bad.append(f"changed: line {n}: want except REGEX: REASON")
+                    continue
+                try:
+                    excepts[key] = re.compile(m.group(1))
+                except re.error as e:
+                    fail(f"changed: line {n}: the regular expression {m.group(1)!r} does not compile: {e}")
+            allowed[key] = reason
+    return allowed, excepts, bad
 
 
 def usage_modes(program, env):
@@ -421,7 +448,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes; a reason 'except REGEX: ...' allows only an output that removing every match of REGEX from each part of the second build's output makes the first's")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -438,7 +465,7 @@ def main():
     for p in programs:
         if not os.access(p, os.X_OK):
             fail(f"not a program: {p}")
-    allowed, bad = read_changed(a.changed) if a.changed else ({}, [])
+    allowed, excepts, bad = read_changed(a.changed) if a.changed else ({}, {}, [])
     work = tempfile.mkdtemp(prefix="compare-")
     try:
         tree = os.path.join(work, "tree")
@@ -498,8 +525,15 @@ def main():
             key = next((k for k in ((run.context, run.path), ("*", run.path), (run.context, "*"), ("*", "*"))
                         if k in allowed), None)
             m = INFO_ONLY.match(allowed.get(key) or "")
-            infos_ok = bool(lines) and m is not None and infos_only(*out, set(m.group(1).split(",")))
-            return run, lines, key, key is not None and (m is None or infos_ok)
+            if not lines or key is None:
+                kind_ok = key is not None
+            elif m is not None:
+                kind_ok = infos_only(*out, set(m.group(1).split(",")))
+            elif key in excepts:
+                kind_ok = except_only(*out, excepts[key])
+            else:
+                kind_ok = True
+            return run, lines, key, kind_ok
 
         differ = allowed_n = 0
         found = set()

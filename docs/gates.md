@@ -120,7 +120,12 @@ where `*` as the context or as the path stands for every one; the exact line is 
 a line that no run counts for is reported as stale, so a `CONTEXT | *` whose runs all differ by a
 narrower line is stale too. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
 the output only when the second build adds infos of those codes and changes nothing else, the
-counts of the summary included. When the inputs themselves change between the two commits,
+counts of the summary included. A reason that begins with `except REGEX: ` (the regular
+expression ends at the first colon followed by a space) accepts the output only when removing
+every match of `REGEX` from the second build's stdout, stderr and each file it writes gives the
+first build's exactly, with the same exit status and the same files; a pattern that does not
+compile stops the comparison with the line's number. A run that such a line takes and refuses is
+reported as differing, not passed on to a wider line. When the inputs themselves change between the two commits,
 `--base-inputs DIR` runs the first build on the inputs under `DIR` (a worktree of the first
 commit) and the second on those of the working tree, paired by their path: an input that is
 only in the working tree is run by both builds on that copy, and one that is only under `DIR`
