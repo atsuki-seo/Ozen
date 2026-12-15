@@ -179,10 +179,39 @@ def noint128(r):
 def oom(r):
     files = sorted(os.path.join(d, f) for d, _, fs in os.walk("tests/golden") for f in fs if f.endswith(".ozen"))
     r.ge1("inputs", len(files))
-    out = r.last("oom", ["build/core-gcc-debug-san/ozen_oom_test"] + files,
-                 r"oom: ([1-9][0-9]*) files, [0-9]+ points, 0 failures", pick=r": failing allocation |: the run without failures |^cannot read ")
-    if files:
-        r.eq("files run", len(files), last_count(out, r"oom: ([0-9]+) files.*") or "none")
+    asked = os.environ.get("OZEN_OOM_JOBS", "")
+    if asked and not (asked.isdigit() and int(asked) >= 1):
+        r.want("OZEN_OOM_JOBS", False, "got '%s', want a number of at least 1" % asked)
+        return
+    if not files:
+        r.want("oom", False, "no inputs")
+        return
+    # sched_getaffinity reads the CPUs a container allows, where os.cpu_count() reads the host's.
+    jobs = min(int(asked) if asked else len(os.sched_getaffinity(0)), len(files))
+    shares = [files[i::jobs] for i in range(jobs)]
+    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+        runs = list(pool.map(lambda share: run_any(["build/core-gcc-debug-san/ozen_oom_test"] + share), shares))
+    rx = re.compile(r"oom: ([0-9]+) files, ([0-9]+) points, ([0-9]+) failures")
+    sums, bad, short = [0, 0, 0], [], []
+    for k, (share, (out, status)) in enumerate(zip(shares, runs), 1):
+        m = rx.fullmatch(rulelib.last_line(out))
+        if status != 0 or not m or m.group(3) != "0":
+            bad.append((k, out, status))
+        if m:
+            sums = [s + int(g) for s, g in zip(sums, m.groups())]
+            if int(m.group(1)) != len(share):
+                short.append("process %d ran %s of %d" % (k, m.group(1), len(share)))
+        else:
+            short.append("process %d ran none of %d" % (k, len(share)))
+    summary = "%d processes: oom: %d files, %d points, %d failures" % (jobs, sums[0], sums[1], sums[2])
+    r.want("oom", not bad and sums[0] >= 1, summary)
+    for k, out, status in bad:
+        lines = nonempty(out)
+        print("      | process %d of %d: exit %d, '%s'" % (k, jobs, status, rulelib.last_line(out)))
+        picked = [l for l in lines if re.search(r": failing allocation |: the run without failures |^cannot read ", l)]
+        for l in (picked or lines)[:40]:
+            print("      | " + l)
+    r.eq("files run", len(files), "; ".join(short) if short else sums[0])
 
 
 def pure(r):
