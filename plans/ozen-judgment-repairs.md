@@ -200,6 +200,18 @@ warnings are searched again against a wider kind of source, and recorded. The re
   call would otherwise pass and dissolve the soup's cut tofu again, silently undoing the fix; its cost is that a cut
   food is not dissolved directly, which no input of the repository does (§3).)
 
+- **Widened at P2-2** (by recommendation, 2026-12-16; facts in §3): a schedule whose pass that moves the steps toward
+  the serving (the backward schedule of `pull_forward`, `core/src/sched.c`) cannot place a step keeps the forward
+  schedule of that round, as a round that does not shorten the schedule already does, in place of dropping the
+  whole schedule with no diagnostic. `core/src/sched.c` joins §4.6 and leaves `G-JR-SURFACE`'s count (S60).
+  (Reason: T2's soup now ends in a step straight after its simmer, with no structural `combine` between, and with
+  the scaled package of `G-API-ESTIMATES-LAYER` its dinner hit this fault of the range start, so the variant printed
+  no schedule and the layer check saw a `SCH003` only with the program; the fault is the scheduler's, since the
+  range start's build drops the same dinner's schedule when its soup ends in `simmered |> mix` and oyakodon's last
+  step is an attended 18 minutes; dropping a schedule that exists is worse than keeping a forward one, and the
+  change reaches only an input whose backward pass fails, which no other output of the repository meets
+  (`G-JR-SAME`).)
+
 ### D7. The calls of `dissolve` in the repository [decided]
 
 - **Decision:** the seven samples write `let soup = miso |> dissolve(into: simmered)` (T2, T3a, T3b, menuC and
@@ -463,6 +475,16 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `G-JR-SURFACE` keeps out, so the words are §8's. T2's schedule moves with the new step, and the menu's `topping`
   waits 2010 s (`SCH008 longWait`), which the rendered pages show by its name; the sample's phrases gain
   `name-topping` (`G-REND-OUTPUTS`, `render-phrases`), as they had `name-soup`.
+- **Found at P2-2** (`G-API-ESTIMATES-LAYER` on a build of `6a5adbec`): `samples/T2 --options mixedUp` reported
+  `SCH003 variantChosen` only with the program; with the variant `scaled` its dinner had no schedule at all.
+  `ozni_schedule_best` (`core/src/sched.c`) returned `OZNI_SCHED_OUT_OF_FUEL` from its attempt `pull_forward`, whose
+  backward `schedule_once` found no step to place and no time to wait for (`run`, the branch `!found`), and
+  `schedule_steps` (`core/src/plan.c`) then drops the schedule with no diagnostic. The scaled package makes
+  oyakodon's last step (`simmer(until:)`, attended) 420..1080 s; an attended 18-minute step written in its place
+  gives the same with the std's estimates, and the range start's build drops the same dinner's schedule when the
+  soup ends in `simmered |> mix` (probes, scratch folder), so the fault predates the plan; T2 meets it because its
+  soup's last step now consumes the simmered soup directly, where `dissolve([simmered, miso])` had a structural
+  `combine` between. D6 is widened (S60).
 - **A default of a type's field** (probe `p7now/ak`): `type Guest { avoid: [AllergenKind] = [wheet], one:
   AllergenKind = mlk }` gives no diagnostic (out of scope, §1).
 - **The estimates' names** (probe `p7now/nonames`: a build of `HEAD` with `--estimates` a copy of the package without
@@ -564,6 +586,9 @@ warnings are searched again against a wider kind of source, and recorded. The re
 - **S50** In a project's action with `joins: true`, a time parameter and a joined food, the written time, `until:`
   and the step's wait read the subject alone: its `ASM010`, `EST013` and schedule are those of the same call without
   the joined food.
+- **S60** A menu whose backward pass of `pull_forward` cannot place a step keeps a schedule: T2's dinner with the
+  soup of `dissolve(into:)` and an attended 18-minute last step of oyakodon prints its forward schedule
+  (`sched/pull-forward-fallback`), and the variant `scaled` of `G-API-ESTIMATES-LAYER` gives T2 a schedule.
 - **S9** An action with `joins: true` and one food parameter (`mix`), and an action with two food parameters and no
   `joins: true` (`boil`, `season`, `cookRice`, a project's `dress(x, y) -> x`), give the outputs they give at the
   range start.
@@ -677,6 +702,7 @@ warnings are searched again against a wider kind of source, and recorded. The re
 | D9 | `core/src/sema.c` (`check_value` sets `fixed`), `core/src/lang_items.def` (`AllergenKind`, `Diner`), `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` needs a line |
 | D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed) |
 | D12 to D14 | `tools/stdcheck/sources.py`, `scripts/test-stdcheck.sh`, `scripts/rules_build.py` (`SOURCES`, `:150`, and the pick, `:166`), `scripts/test-rules-build.sh` (`:90`–`:100`), `estimates/ingredients.ozen`, `estimates/prelude.ozen`, `estimates/sources.ozen`, `estimates/package.ozen`, `spec/sources/search-log.yaml`, `estimates/README.md`, `spec/README.md`, `docs/concept.md` |
+| D6, widened at P2-2 (a schedule kept) | `core/src/sched.c` (`pull_forward`: a failed backward pass reverts to the round's rank) |
 | D2 | `VERSION`, `stdlib/package.ozen`, `cli/README.md` (`scripts/bump-version.sh`) |
 
 `core/README.md` may name the new rule of `joins` and the lookup of the package's names; it is in `G-JR-SURFACE`'s
@@ -738,7 +764,7 @@ START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$JR")
 a=$(git diff --name-only "$START" HEAD -- cli/src schemas bindings renderers spec/vocab spec/coverage/concept-lists.yaml tools/vocabcheck | wc -l)
 b=$(git diff --name-only "$START" HEAD -- core ':!core/README.md' ':!core/src/sema.c' ':!core/src/ledger.c' \
   ':!core/src/resolve.c' ':!core/src/resolve.h' ':!core/src/sema_int.h' ':!core/src/estimate.c' \
-  ':!core/src/lang_items.def' | wc -l)
+  ':!core/src/lang_items.def' ':!core/src/sched.c' | wc -l)
 echo "surface: $a $b"
 ```
 
@@ -854,6 +880,7 @@ green when added is a commit of its own (D1).
 | --- | --- | --- |
 | red goldens `safety/diner-allergy-kept` (a folder, for `--options FILE`; S18, S19: `--allow axisValue`, `--warn axisValue`, `--allow TYP`, an options' `allow:` and `warn:`, `--options FILE`, `@allow`, `@warn` and `@expect` on the options block, on `diners` and on one item, a project's group with `--allow g`; `--estimates off`), `safety/diner-allergy-options-type` (S20, a project's options type with `guests: [AllergenKind]` and `host: AllergenKind?`), `safety/diner-allergy-fields` (S53: `allergy: [milk]` and `allergies: milk` with a dish of milk, under `--allow unknownArgument`, `--allow type`, `--allow NAM`, `--allow TYP`), `safety/diner-allergy-record` (S58), `packages/dep-diner-allergy` (S52, a dependency's options selected, with and without `--allow axisValue`, and with the estimates off); the expected output of `safety/allergen-kind-local-enum` (S59); green goldens `safety/diner-allergy-other-enum` (S21, a project's enum and `cleanup:` hidden and lowered), `linear/list-allow-double-use` (S22: `--allow doubleUse` and an options' `allow:`) | S18–S23, S52, S53, S58, S59 | P1-1 |
 | red goldens `state/dissolve-into` (S2, S3; `--format json --emit ir`, `--estimates off`), `state/dissolve-requirement` (S4, S48), `result/dissolve-declared` (S5: T2's soup declared with the cut, the cut removed, the size changed), `actions/dissolve-one-food` (S6), `actiondef/joins-second-food` (S7, S8: an `absorbs` and a `separates` parameter), `actiondef/joins-timed` (S50: a project's joining action with a time and `until:`), `linear/joins-used-again` (S10), `safety/joins-raw` (S11), `safety/joins-allergen` (S51), `sched/dissolve-step` (S12, `--emit schedule`); green goldens `actiondef/joins-not-marked` (S9: `boil`, `season`, `cookRice`, a project's `dress`, `mix`), `actiondef/joins-not-joining` (S49: `steps`, `combine: true`, a tuple output); `G-SAMPLE-CHECK` (S14) | S2–S12, S14, S17, S48–S51 | P2-1 |
+| red golden `sched/pull-forward-fallback` (S60); `G-API-ESTIMATES-LAYER` (the variant `scaled` on `samples/T2`) | S60 | P2-2 |
 | `G-STD-PHRASES`; the render of `samples/T2` in both languages through `renderers/cli.mjs` (`grep -c 'Dissolve miso in'` and `grep -c 'に溶き入れる'`, each at least 1) | S13 | P2-2 |
 | `G-DOCS-EXAMPLES`; `grep -c 'joins' reference/language.md` at least 1 more than at `START`; `python3 -B tools/refgen/refgen.py --check` (or the row of `G-DOCS-REFERENCE` that runs it) | S16 | P2-2 |
 | `G-JR-EVAL` | S15 | P2-3, P5-2 |
@@ -886,6 +913,7 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S8 | not applied | golden `actiondef/joins-second-food` (an `absorbs` parameter is held and a `separates` one ends, neither joined) | join every food parameter | P2-1 |
 | S49 | not applied | golden `actiondef/joins-not-joining` | join in an action with `steps` or `combine: true` | P2-1 |
 | S50 | time | golden `actiondef/joins-timed` | join before the written time and `until:` are read | P2-1 |
+| S60 | path | golden `sched/pull-forward-fallback`; `G-API-ESTIMATES-LAYER` | return `OZNI_SCHED_OUT_OF_FUEL` on a failed backward pass, as at the range start | P2-2 |
 | S9 | not applied | golden `actiondef/joins-not-marked`; `G-JR-SAME` (no output of `boil`, `season`, `cookRice`, `mix` changes) | join without `joins: true` | P2-1 |
 | S10 | side effects | golden `linear/joins-used-again`; golden `state/dissolve-into` (the IR's amount is the sum) | skip `consume` of a joined food | P2-1 |
 | S11 | path | golden `safety/joins-raw` | keep the joined food out of the leaves the safety check reads | P2-1 |
@@ -1037,7 +1065,7 @@ and the green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D1).
 | P1-1 | P0-2 | `core/src/sema.c` (`check_value`), `core/src/lang_items.def`, `tests/golden/safety`, `tests/golden/packages/dep-diner-allergy`, `tests/golden/linear/list-allow-double-use.*`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9; §3, D9, §4.2 and §5 for the facts found at the task) |
 | P1-2 | P1-1 | — (push) |
 | P2-1 | P1-2 | `core/src/sema.c` (the output of a call), `core/src/ledger.c`, `core/src/sema_int.h`, `scripts/ledger-functions.txt`, `reference/language.md` (the std's line in an example's output), `stdlib/prelude.ozen`, the seven samples, `tests/golden/state`, `tests/golden/result`, `tests/golden/actions`, `tests/golden/actiondef`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/sched`, `tests/golden/estimates/whole-at.*`, the six outputs of §3 that print the signature, `tests/golden/actiondef/duplicate.out` (the std's line of `mix`), `scripts/red-first-exceptions.txt`, this file (§9) |
-| P2-2 | P2-1 | `phrases/en.ftl`, `phrases/ja.ftl`, `samples/T2/phrases/en.ftl` and `ja.ftl` (`name-topping`, §3), `reference/language.md`, `reference/std.md`, `reference/ai-guide.md`, this file (§9) |
+| P2-2 | P2-1 | `core/src/sched.c` and `tests/golden/sched/pull-forward-fallback.*` (S60, §3), `phrases/en.ftl`, `phrases/ja.ftl`, `samples/T2/phrases/en.ftl` and `ja.ftl` (`name-topping`, §3), `reference/language.md`, `reference/std.md`, `reference/ai-guide.md`, this file (§9) |
 | P2-3 | P2-2 | this file (§9); outside the repository, `$EVAL` (read only) |
 | P3-1 | P2-3 | `core/src/resolve.c`, `core/src/resolve.h` or `core/src/sema_int.h`, `core/src/estimate.c`, `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `scripts/test-rules-build.sh`, `tests/golden/estimates`, `tests/golden/modules/estimates-import`, `tests/golden/people/picks-estimates-name.*`, `tests/golden/argcheck/enum-other-enum.out`, `tests/cli/es-names-off.sh`, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P3-2 | P3-1 | `reference/estimates.md`, `estimates/README.md` |
@@ -1174,6 +1202,7 @@ working change §3, §4 and §5 directly.
 - Changed output: samples/menuD --kitchen home --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
 - Changed output: samples/menuD | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
 - Changed output: samples/menuD/curry.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
+- Changed output: tests/golden/sched/pull-forward-fallback.ozen | * | new golden: T2's dinner whose backward pass of `pull_forward` cannot place a step keeps its forward schedule, where the range start printed none (D6 widened at P2-2, S60)
 
 ---
 
