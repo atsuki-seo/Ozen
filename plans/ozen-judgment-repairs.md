@@ -1118,6 +1118,19 @@ working change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `c47427e4` (the start); ci.yml run 49568017995 and agents.yml run 49568017835 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2459 contexts, 77125 runs, 0 differ, 1101 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; push `619fdc60`; ci.yml run 49586320409 and agents.yml run 49586320464 succeeded.
+- Evaluation: plan7 3506c08f | plain | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 14 | 186 | 0 | 51
+- Evaluation: plan7 3506c08f | off | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 4 | 196 | 0 | -
+- Evaluation: plan7 3506c08f | declared | 505 | 86 | 91 | 16 | 18 | 0 | 5 | 122 | 13 | 1 | 153 | 0 | -
+- Evaluation: plan7 3506c08f | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
+- Evaluation check: plan7 3506c08f | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan7 3506c08f | plain | files no entry reaches: none
+- Evaluation check: plan7 3506c08f | declared | recipes declared: 32; not declared: none
+- Evaluation check: plan7 3506c08f | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
+- Evaluation layer: plan7 3506c08f | 622 mutants, 0 changed by the estimates
+- Evaluation pairs: plan6 -> plan7 | plain | 483 | 0 | 0 | 0
+- Evaluation pairs: plan6 -> plan7 | off | 483 | 0 | 0 | 0
+- Evaluation pairs: plan6 -> plan7 | declared | 483 | 12 | 12 | 0
+- Evaluation pairs: plan6 -> plan7 | amounts | 248 | 0 | 0 | 0
 - Changed output: tests/golden/safety/allergen-kind-local-enum.ozen --options wheatFree | * | a program's `enum AllergenKind` is `NAM024 reservedName` (an error) in place of `NAM006 localOverride`, since `AllergenKind` is a lang item; `Allergen<wheet>` is still `TYP013` against the std's enum (D9, S59)
 - Changed output: tests/golden/safety/diner-allergy-kept --options today --allow axisValue main.ozen | * | new golden: under `--allow axisValue`, also with the estimates off, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
 - Changed output: tests/golden/safety/diner-allergy-kept --options today --warn axisValue main.ozen | * | new golden: under `--warn axisValue`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
