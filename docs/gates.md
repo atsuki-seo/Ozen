@@ -116,8 +116,9 @@ commit without CMake, and the script runs two builds on the inputs it is given, 
 context and output path, and compares their outputs. A change that is meant to change some
 outputs lists them in a file given with `--changed`, one `CONTEXT | PATH | REASON` per line,
 where `*` as the context or as the path stands for every one; the exact line is taken first, then
-`CONTEXT | *`, then `* | PATH`, then `* | *`. A listed output that does not differ is
-reported as stale. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
+`* | PATH`, then `CONTEXT | *`, then `* | *`. A run that differs counts only for the line taken, and
+a line that no run counts for is reported as stale, so a `CONTEXT | *` whose runs all differ by a
+narrower line is stale too. A reason that begins with `info-only CODES:` (codes separated by commas) accepts
 the output only when the second build adds infos of those codes and changes nothing else, the
 counts of the summary included. When the inputs themselves change between the two commits,
 `--base-inputs DIR` runs the first build on the inputs under `DIR` (a worktree of the first

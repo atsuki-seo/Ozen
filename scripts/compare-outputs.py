@@ -495,20 +495,19 @@ def main():
             out = [execute(p, run, t, scratch, env, a.timeout) for p, t in zip(programs, trees)]
             shutil.rmtree(scratch, ignore_errors=True)
             lines = compare(*out, run)
-            reason = next((allowed[k] for k in ((run.context, run.path), (run.context, "*"), ("*", run.path), ("*", "*"))
-                           if k in allowed), None)
-            m = INFO_ONLY.match(reason or "")
+            key = next((k for k in ((run.context, run.path), ("*", run.path), (run.context, "*"), ("*", "*"))
+                        if k in allowed), None)
+            m = INFO_ONLY.match(allowed.get(key) or "")
             infos_ok = bool(lines) and m is not None and infos_only(*out, set(m.group(1).split(",")))
-            return run, lines, reason is not None and (m is None or infos_ok)
+            return run, lines, key, key is not None and (m is None or infos_ok)
 
         differ = allowed_n = 0
         found = set()
         with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
-            for run, lines, kind_ok in ex.map(one, enumerate(runs), chunksize=8):
+            for run, lines, key, kind_ok in ex.map(one, enumerate(runs), chunksize=8):
                 if not lines:
                     continue
-                key = (run.context, run.path)
-                found.update((key, (run.context, "*"), ("*", run.path), ("*", "*")))
+                found.add(key)
                 if kind_ok:
                     allowed_n += 1
                     continue
