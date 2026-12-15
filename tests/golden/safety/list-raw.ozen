@@ -1,0 +1,17 @@
+// args: check
+// args: check --estimates off
+ingredient Sprout : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+  }
+}
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+    sprout: Sprout 50 g
+  }
+  let both = [lettuce, sprout]
+  let dish = combine(both)
+}

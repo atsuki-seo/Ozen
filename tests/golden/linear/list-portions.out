@@ -1,0 +1,5 @@
+info SCH009 criticalPath list-portions.ozen:2:8-2:14 args=["900 s"]: critical path
+info SCH009 criticalPath list-portions.ozen:12:8-12:13 args=["900 s"]: critical path
+error LIN002 insufficient list-portions.ozen:20:30-20:34 args=["pork", "100 g", "50 g"]: insufficient
+result error errors=1 warnings=0 infos=2
+exit 1

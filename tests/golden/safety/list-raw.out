@@ -1,0 +1,8 @@
+info SCH009 criticalPath list-raw.ozen:10:8-10:13 args=["0 s"]: critical path
+error SAF001 undercooked list-raw.ozen:16:14-16:27 args=["Sprout", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1
+info SCH009 criticalPath list-raw.ozen:10:8-10:13 args=["0 s"]: critical path
+error SAF001 undercooked list-raw.ozen:16:14-16:27 args=["Sprout", "raw"]: undercooked
+result error errors=1 warnings=0 infos=1
+exit 1

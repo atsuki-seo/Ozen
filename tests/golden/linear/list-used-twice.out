@@ -1,0 +1,6 @@
+info SCH009 criticalPath list-used-twice.ozen:2:8-2:12 args=["300 s"]: critical path
+error LIN006 unended list-used-twice.ozen:9:7-9:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: unended
+error SAF001 undercooked list-used-twice.ozen:10:15-10:28 args=["Pork", "raw"]: undercooked
+error LIN001 doubleUse list-used-twice.ozen:10:23-10:27 args=["diced"]: double use
+result error errors=3 warnings=0 infos=1
+exit 1

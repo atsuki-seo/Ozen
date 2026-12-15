@@ -1,0 +1,12 @@
+// args: check
+recipe stew(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    pork: 100 g
+  }
+  let diced = onion |> peel |> cut(dice)
+  let both = [diced, pork]
+  let same = both
+  let fried = fry(pork, 5 min)
+  let stew = combine(same)
+}
