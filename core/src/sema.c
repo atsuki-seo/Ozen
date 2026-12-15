@@ -1782,11 +1782,30 @@ static ozni_index allergen_written(sema *s, ozni_index file, ozni_index ref) {
   return 0;
 }
 
-static void add_allergen_trait(sema *s, food *into, ozni_index file, ozni_index ref) {
-  ozni_index kind = allergen_written(s, file, ref);
-  if (kind == 0) {
-    return;
+static uint32_t add_allergen(sema *s, ozni_index *out, uint32_t n, uint32_t cap, ozni_index k);
+
+static uint32_t decl_allergens(sema *s, ozni_index file, ozni_index decl, ozni_index *out, uint32_t n, uint32_t cap,
+                               uint32_t depth) {
+  if (depth > OZNI_LV_typeDepth) {
+    ozni_limit_hit(s->c, OZNI_LI_typeDepth);
+    return n;
   }
+  for (ozni_index c = nd(s, file, decl)->first; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    ozni_index tf, tn;
+    if (cn->kind != OZNI_N_TypeRef) {
+      continue;
+    }
+    if (str_is(S(s, cn->text), LANG(Allergen))) {
+      n = add_allergen(s, out, n, cap, allergen_written(s, file, c));
+    } else if (ozni_sema_find_from(s, file, cn->text, &tf, &tn) && nd(s, tf, tn)->kind == OZNI_N_Trait) {
+      n = decl_allergens(s, tf, tn, out, n, cap, depth + 1);
+    }
+  }
+  return n;
+}
+
+static void add_allergen_kind(sema *s, food *into, ozni_index kind) {
   ozni_buf b = {.a = s->c->allocator};
   ozni_str k = S(s, kind);
   ozni_buf_puts(&b, LANG(Allergen));
@@ -1794,6 +1813,14 @@ static void add_allergen_trait(sema *s, food *into, ozni_index file, ozni_index 
   ozni_buf_put(&b, k.p, k.len);
   ozni_buf_puts(&b, ">");
   add_derived(s, into, ir_text(s, &b));
+}
+
+static void add_decl_allergens(sema *s, food *into, ozni_index file, ozni_index decl) {
+  ozni_index kinds[OZNI_LV_allergens];
+  uint32_t n = decl_allergens(s, file, decl, kinds, 0, OZNI_LV_allergens, 0);
+  for (uint32_t k = 0; k < n; k++) {
+    add_allergen_kind(s, into, kinds[k]);
+  }
 }
 
 static void inherit_traits(sema *s, food *into, const food *from) {
@@ -1812,12 +1839,7 @@ static void inherit_traits(sema *s, food *into, const food *from) {
   if (from->file == NONE) {
     return;
   }
-  for (ozni_index c = nd(s, from->file, from->node)->first; c != 0; c = nd(s, from->file, c)->next) {
-    const ozni_node *cn = nd(s, from->file, c);
-    if (cn->kind == OZNI_N_TypeRef && str_is(S(s, cn->text), LANG(Allergen))) {
-      add_allergen_trait(s, into, from->file, c);
-    }
-  }
+  add_decl_allergens(s, into, from->file, from->node);
 }
 
 static void add_contains_traits(sema *s, food *f, ozni_index file, ozni_index decl, uint32_t depth) {
@@ -1838,12 +1860,7 @@ static void add_contains_traits(sema *s, food *f, ozni_index file, ozni_index de
     if (ozni_sema_decl_has_trait(s, cf, cn, hazard, 0)) {
       add_derived(s, f, hazard);
     }
-    for (ozni_index c = nd(s, cf, cn)->first; c != 0; c = nd(s, cf, c)->next) {
-      const ozni_node *tn = nd(s, cf, c);
-      if (tn->kind == OZNI_N_TypeRef && str_is(S(s, tn->text), LANG(Allergen))) {
-        add_allergen_trait(s, f, cf, c);
-      }
-    }
+    add_decl_allergens(s, f, cf, cn);
     add_contains_traits(s, f, cf, cn, depth + 1);
   }
 }
@@ -3400,13 +3417,7 @@ static uint32_t add_allergen(sema *s, ozni_index *out, uint32_t n, uint32_t cap,
 }
 
 static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap) {
-  uint32_t n = 0;
-  for (ozni_index c = f->file != NONE ? nd(s, f->file, f->node)->first : 0; c != 0; c = nd(s, f->file, c)->next) {
-    const ozni_node *cn = nd(s, f->file, c);
-    if (cn->kind == OZNI_N_TypeRef && str_is(S(s, cn->text), LANG(Allergen))) {
-      n = add_allergen(s, out, n, cap, allergen_written(s, f->file, c));
-    }
-  }
+  uint32_t n = f->file != NONE ? decl_allergens(s, f->file, f->node, out, 0, cap, 0) : 0;
   for (ozni_index d = 0; f->allergens != nullptr && d < ozni_table_count(f->allergens); d++) {
     n = add_allergen(s, out, n, cap, *(const ozni_index *)ozni_table_get(f->allergens, d));
   }
