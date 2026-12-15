@@ -1364,7 +1364,12 @@ static int pull_forward(ozni_arena *ar, ozni_sched *p, const ozni_sched_policy *
     p->backward = false;
     p->serve_at = ozni_rat_int(0);
     if (!ok) {
-      return OZNI_SCHED_OUT_OF_FUEL;
+      rank_valid = prev_valid;
+      for (uint32_t i = 0; i < n; i++) {
+        rank[i] = prev_rank[i];
+      }
+      reverting = true;
+      continue;
     }
     for (uint32_t i = 0; i < n; i++) {
       if (ozni_rat_sub(now_total, p->tasks[i].start, &rank[i]) != OZNI_OK) {
