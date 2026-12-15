@@ -231,6 +231,16 @@ def workflows(r):
     r.want("platforms: needs", set((jobs.get("platforms") or {}).get("needs") or []) == {"linux", "ios", "android"})
     r.want("tools: needs every other job", set((jobs.get("tools") or {}).get("needs") or []) == set(jobs) - {"tools"})
     r.want("tools: if", (jobs.get("tools") or {}).get("if") == "${{ !cancelled() }}")
+    oom = sorted((j for j in jobs if re.fullmatch(r"oom-[0-9]+", j)), key=lambda j: int(j[4:]))
+    shards = [((jobs.get(j) or {}).get("env") or {}).get("OZEN_OOM_SHARD") for j in oom]
+    gates = [l.split("\t")[1] for l in text_lines("ci/goals.tsv") if l.startswith("G-CORE-OOM\t")]
+    n = len(oom)
+    r.want("oom: the jobs oom-1 to oom-N run the shards 1/N to N/N of G-CORE-OOM, and are its gates",
+           n >= 1 and oom == ["oom-%d" % k for k in range(1, n + 1)]
+           and shards == ["%d/%d" % (k, n) for k in range(1, n + 1)] and bool(gates)
+           and all(g.split(",") == oom for g in gates),
+           "jobs %s, shards %s, gates %s" % (",".join(oom) or "none", ",".join(map(str, shards)) or "none",
+                                             " ".join(gates) or "none"))
     for j in ("platforms", "tools"):
         r.want(j + ": OZEN_ARTIFACTS", "OZEN_ARTIFACTS" in ((jobs.get(j) or {}).get("env") or {}))
     r.want("android: emulator log under out/", "emulator.log" not in "".join(steps(jobs, "android")).replace("out/emulator.log", ""))
