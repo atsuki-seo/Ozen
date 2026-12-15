@@ -1118,6 +1118,7 @@ working change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `c47427e4` (the start); ci.yml run 49568017995 and agents.yml run 49568017835 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2459 contexts, 77125 runs, 0 differ, 1101 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; push `619fdc60`; ci.yml run 49586320409 and agents.yml run 49586320464 succeeded.
+- Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2474 contexts, 77714 runs, 0 differ, 14570 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; `G-JR-EVAL` `eval-pairs: ok` (declared 483, 12 caught, 12 now errors, 0 lost); push `d97ce187`; ci.yml run 49608168949 and agents.yml run 49608169242 succeeded.
 - Evaluation: plan7 3506c08f | plain | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 14 | 186 | 0 | 51
 - Evaluation: plan7 3506c08f | off | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 4 | 196 | 0 | -
 - Evaluation: plan7 3506c08f | declared | 505 | 86 | 91 | 16 | 18 | 0 | 5 | 122 | 13 | 1 | 153 | 0 | -
