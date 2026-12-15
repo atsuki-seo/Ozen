@@ -12,6 +12,26 @@ from common import Defs, fmt, quantity, source_of, take_module, walk_values
 
 REQUIRED = ("url", "title", "retrieved", "location", "quote")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+JAPANESE = re.compile("[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
+                      "\uff00-\uffef\U00020000-\U0003ffff]")
+
+
+def node_value(mapping, key):
+    return next((v for k, v in mapping.value if k.value == key), None)
+
+
+def japanese_reasons(text):
+    root = yaml.compose(text)
+    searches = node_value(root, "searches") if isinstance(root, yaml.MappingNode) else None
+    found = []
+    for entry in searches.value if isinstance(searches, yaml.SequenceNode) else []:
+        if not isinstance(entry, yaml.MappingNode):
+            continue
+        reason = node_value(entry, "reason")
+        if isinstance(reason, yaml.ScalarNode) and JAPANESE.search(reason.value):
+            date = node_value(entry, "date")
+            found.append((reason.start_mark.line + 1, date.value if isinstance(date, yaml.ScalarNode) else ""))
+    return found
 
 
 def quote_numbers(text):
@@ -42,11 +62,16 @@ def main(argv):
         print(f"no definitions in module {module}", file=sys.stderr)
     table = sources(defs)
     covered = set()
+    refused = []
     if os.path.exists(args[2]):
         with open(args[2], encoding="utf-8") as f:
-            for entry in (yaml.safe_load(f) or {}).get("searches") or []:
-                if all(entry.get(k) for k in ("date", "queries", "consulted", "reason")):
-                    covered.update(entry.get("covers") or [])
+            text = f.read()
+        for entry in (yaml.safe_load(text) or {}).get("searches") or []:
+            if all(entry.get(k) for k in ("date", "queries", "consulted", "reason")):
+                covered.update(entry.get("covers") or [])
+        refused = japanese_reasons(text)
+        for line, date in refused:
+            print(f"reason not in English: {line} {date}", file=sys.stderr)
     primary = provisional = missing = mismatches = unsearched = 0
     checked = set()
     for d in defs.all:
@@ -80,7 +105,7 @@ def main(argv):
     pdfs = subprocess.run(["git", "ls-files", "*.pdf"], capture_output=True, text=True, cwd=ROOT).stdout.split()
     print(f"sources: {primary} primary, {provisional} provisional, {missing} missing fields, "
           f"{mismatches} quote mismatches, {unsearched} provisional without search, {len(pdfs)} pdf in repo")
-    return 1 if missing or mismatches or unsearched or pdfs or empty else 0
+    return 1 if missing or mismatches or unsearched or pdfs or empty or refused else 0
 
 
 if __name__ == "__main__":

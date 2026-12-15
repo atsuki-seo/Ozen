@@ -163,7 +163,7 @@ def std_sources(r):
                   last if status == 0 else "%s (exit %d)" % (last, status)):
             continue
         lines = [l for l in out.split("\n") if l.strip()]
-        picked = [l for l in lines if re.search(r"^(provisional without search|missing field|quote mismatch): |^no definitions |Error", l)] or lines
+        picked = [l for l in lines if re.search(r"^(provisional without search|missing field|quote mismatch|reason not in English): |^no definitions |Error", l)] or lines
         for l in picked[:40]:
             print("      | " + l)
 
