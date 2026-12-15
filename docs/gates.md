@@ -63,7 +63,8 @@ Locally the goals need only gcc, node and Python. The goals whose gates name a C
 the tools pinned for CI (CMake, clang, Swift, Java, Emscripten, Chrome), so they run in that
 job. Elsewhere `scripts/goals.sh`
 reads their result from CI: from the newest successful run of `ci.yml` that covers `HEAD`,
-from the push run of `agents.yml` at `HEAD`, or from the newest release run; `--local`
+from the push run of `agents.yml` at `HEAD`, or from the newest release run; a goal whose
+gates name more than one job passes only when each of them does. `--local`
 runs them on this machine instead. In the same way, a self-test whose line in
 `scripts/selftests.txt` names a job (`@gate`, `@wasm`) runs only in that job.
 

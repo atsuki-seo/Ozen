@@ -204,7 +204,8 @@ class Runner:
         if not self.local and not in_ci():
             jobs = self.ci_jobs_of(goal)
             if jobs:
-                return self.ci_result(goal, jobs[0])
+                failed = sum(self.ci_result(goal, job) != "pass" for job in jobs)
+                return "pass" if failed == 0 else "fail:%d" % failed
         missing = [t for t in head.tools if not tool_present(t)]
         if missing:
             if skip_missing:
