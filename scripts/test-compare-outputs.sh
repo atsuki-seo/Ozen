@@ -248,6 +248,16 @@ compare "$work/ctxall.out" --changed "$work/ctxall" "$work/ref" "$work/kitchen" 
 ok changed-context-all-paths last_is "$work/ctxall.out" ' 0 differ, 1 allowed, 0 stale$'
 compare "$work/ctxallstale.out" --changed "$work/ctxall" "$work/ref" "$work/ref" g s
 ok changed-context-all-paths-stale last_is "$work/ctxallstale.out" ' 0 differ, 0 allowed, 1 stale$'
+# a run that differs counts for the one most specific line that allows it, so a line with the path * that every run
+# of its context leaves to a narrower line is stale
+printf 'g/a.ozen --kitchen home | check | the kitchen run\ng/a.ozen --kitchen home | * | the kitchen run changes\n' > "$work/ctxshadow"
+compare "$work/ctxshadow.out" --changed "$work/ctxshadow" "$work/ref" "$work/kitchen" g s
+ok changed-context-star-shadowed-stale last_is "$work/ctxshadow.out" ' 0 differ, 1 allowed, 1 stale$'
+ok changed-context-star-shadowed-stale-named has_line "$work/ctxshadow.out" "stale: g/a.ozen --kitchen home | *"
+printf '* | debug.ast.rules | every context\ng/b.ozen | * | the rules of b change\n' > "$work/pathshadow"
+compare "$work/pathshadow.out" --changed "$work/pathshadow" "$work/ref" "$work/rules" g s
+ok changed-context-star-path-shadowed-stale has_line "$work/pathshadow.out" "stale: g/b.ozen | *"
+ok changed-context-star-path-shadowed-kept lacks_line "$work/pathshadow.out" "stale: * | debug.ast.rules"
 printf '* | * | info-only SCH009,ASM007: every pair\n' > "$work/allall"
 compare "$work/allall.out" --changed "$work/allall" "$work/infobase" "$work/infonew" g s
 ok changed-all-pairs-info-only last_is "$work/allall.out" ' 0 differ, 4 allowed, 0 stale$'
