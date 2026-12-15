@@ -8,8 +8,10 @@ recipe does not write:
   reads since the order of adding compares heating times; `property nominalCutSize`, sizes of
   cut styles, which no estimate reads either: a cut written without a size is estimated at the
   default size of `cut`. Both stay, and `nominalCutSize` keeps its checks (`EST010`,
-  `EST012`), because the package's names are visible to the language in every module, with
-  the estimates off too: removing one would change what a project that names it gets. And
+  `EST012`), until a version of the package removes them: the language no longer sees the
+  package's names outside the estimates' places (below), so a project that names either gets
+  `NAM001` whether they stay or not, and removing a name and two codes is a choice of what the
+  package keeps, made apart from the rule that hides them. And
   `property riseTime`, the time to bring a liquid to the boil at each heat; and `property
   waitLimit`, the longest time a hazardous food may wait in waiting steps in a row.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
@@ -20,8 +22,13 @@ recipe does not write:
 What the estimates do with this data, and their diagnostics, are described in
 [reference/estimates.md](../reference/estimates.md).
 
-Its definitions are visible in every module, as those of `std` are, and the name `estimates`
-is reserved for it. A project gives the data of its own ingredients in an `estimates` section,
+Its names are seen only in the estimates' places: its own modules, and the inside of an
+`estimates` section, of an ingredient or of an `extend ingredient`, where a value's `@source` may
+name a source of `sources.ozen`. Elsewhere a name of the package is `NAM001 undefined`, with the
+estimates on and off, and an import of one of its modules is `NAM007 unknownModule`, so the data
+of the package decides no error of the language. The name `estimates` is reserved for it. A
+project's own definition with a name of the package is the project's, and its `riseTime`,
+`waitLimit` or source replaces the package's for the estimates (`EST007`). A project gives the data of its own ingredients in an `estimates` section,
 or with `extend ingredient` for an ingredient of another module; the data of the project
 replaces that of the package.
 

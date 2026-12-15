@@ -136,9 +136,12 @@ instead of the package `estimates` of `REV`.
 only `ASM010`, the codes of `EST` and the times: it compares each input with the estimates on
 and off, and with `--variant NAME=OZEN` with a program built with other data. `--make-variants
 DIR` writes the packages `empty`, `scaled`, `broken`, `no-properties` (without the estimates'
-properties `riseTime` and `waitLimit`) and `typo-key` (a key of `riseTime` misspelled) for those
-programs, and `--blank-input` compares each input with a copy whose estimates sections are
-blanked. The goal also wants `ozen debug std-check` of the `broken` program to report its one
+properties `riseTime` and `waitLimit`), `typo-key` (a key of `riseTime` misspelled) and
+`no-names` (without the names the package declares: its enums, properties and sources but
+`provisional`, each citation of a dropped source made `provisional`) for those programs, and
+`--blank-input` compares each input with a copy whose estimates sections are blanked. The
+comparison with a variant leaves out a diagnostic at an annotation inside an estimates section,
+the estimates' own place, where what a `@source` names may change with the package. The goal also wants `ozen debug std-check` of the `broken` program to report its one
 `EST008`, and of the `typo-key` program its one `EST003`. The
 codes that read a time are the lines of `core/src/diag_times.def`; the estimates may lower them
 from a warning to an info, and the check reads the list from there.

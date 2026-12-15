@@ -83,15 +83,19 @@ the same rule when the volumes only overlap (below).
 ## The data
 
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
-which `ozen` holds beside `std`. Its definitions are visible in every module, and the name
-`estimates` is reserved for it. Its other names, such as `riseTime`, are not reserved by the
-language, but a project does best to treat them as reserved: a definition of the project with
-the same name replaces the package's (`EST007`, an info), and so changes the estimates, and a
-later version of the package may add a name that one of the project's meets. The names stay
-visible with the estimates off: `property limit = waitLimit` passes with `--estimates off`, and
-the sources the package declares in `estimates/sources.ozen` can be named by the `@source` of
-a project's own data, so a name the package gains turns a reference that was `NAM001` into one
-that passes. An ingredient's data is its `estimates` section:
+which `ozen` holds beside `std`, and the name `estimates` is reserved for it. Its names, such as
+`riseTime`, `waitLimit` or the sources it declares in `estimates/sources.ozen`, are seen only in
+the estimates' places: the package's own modules, and the inside of an `estimates` section, of an
+ingredient or of an `extend ingredient`, whose values and annotations may name them (a section's
+`@source(cdcPreventingFoodPoisoning)`). Anywhere else a name of the package is a name no module
+declares, `NAM001 undefined`, with the estimates on and off: `property limit = waitLimit` is
+`NAM001`, and so are `@source(cdcPreventingFoodPoisoning)` on a project's `props`, a type's field
+`firmness: Hardness` and the value `hard` of the package's `Hardness` written as an argument of
+`Heat`. An import of a module of the package, such as `import estimates.prelude.{waitLimit}`, is
+`NAM007 unknownModule`. So the data of the package decides no error of the language, whatever it
+holds. A project may declare a name the package declares: the definition is the project's own,
+seen as any of its names, and a project's `riseTime`, `waitLimit` or source replaces the
+package's for the estimates (`EST007`, an info). An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -132,10 +136,10 @@ result ok errors=0 warnings=0 infos=0
   replaces the package's (`EST007`, an info).
 - `property nominalCutSize` of the package, which no estimate reads, lists a size for some cut
   styles, such as `roughChop: 30 mm`. A cut is estimated at its own size (below), so a project's
-  property of that name changes no estimate either (`EST007`). It stays, with its checks, because
-  its name is visible to the language.
-- `enum Hardness` of the package stays for the same reason; no estimate reads `Hardness`, and a
-  field `hardness` is not one of the fields above: the order of adding compares heating times.
+  property of that name changes no estimate either (`EST007`). The language does not see it
+  (above); it stays in the package, with its checks, until a version of the package removes it.
+- `enum Hardness` of the package stays in the same way; no estimate reads `Hardness`, and a field
+  `hardness` is not one of the fields above: the order of adding compares heating times.
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
