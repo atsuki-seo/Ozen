@@ -1,0 +1,54 @@
+// args: debug ir
+// args: check --estimates off
+action fold(x: Food, into: Food) -> Mixture {
+  joins: true
+  steps {
+    let blended = x |> blend
+    let both = combine([into, blended])
+  }
+}
+action gatherInto(xs: [Food], into: Food) -> Mixture {
+  joins: true
+  combine: true
+}
+action gutInto(x: Food, into: Food) -> (x<back>, x<guts>, x<scales>) {
+  joins: true
+  uses hands, Knife
+  takes 1 min
+}
+action pour(x: Food, into: Food) -> Mixture {
+  joins: true
+  uses hands
+  takes 1 min
+}
+recipe folded {
+  ingredients {
+    cream: 200 ml
+    berries: Strawberry 100 g
+  }
+  let mixed = berries |> fold(into: cream)
+}
+recipe gathered {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+    cream: 50 ml
+  }
+  let bowl = gatherInto([lettuce |> tear, tomato |> cut(dice)], into: cream)
+  let mixed = bowl |> mix
+}
+recipe gutted {
+  ingredients {
+    buri: 2000 g
+    salt: 10 g
+  }
+  let (back, guts, scales) = buri |> gutInto(into: salt)
+  let sashimi = cut(back, style: slice)
+}
+recipe poured {
+  ingredients {
+    milk: Milk 200 ml
+    cream: 50 ml
+  }
+  let mixed = milk |> pour(into: cream)
+}

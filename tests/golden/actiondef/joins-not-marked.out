@@ -1,0 +1,44 @@
+ir boiled
+  %1 = in water : Water 1000 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 1000 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = in pork : Pork 200 g
+  %4 = op boil %3, %2 time=600 s : Pork, Water<temp: boiling> -> Pork<doneness: done> 200 g [HeatSource<stovetop>, Pot; 600 s; unattended]
+ir seasoned
+  %1 = in cabbage : Cabbage 100 g
+  %2 = in salt : Salt 1 g
+  %3 = op season %1, %2 : Cabbage, Salt -> Cabbage<surface has coated(Salt)> 101 g [hands; 12..30 s]
+ir rice
+  %1 = in rice : Rice 180 ml
+  %2 = op wash %1 : Rice -> Rice<surface has wet> 180 ml [hands, Washing; 60..180 s]
+  %3 = op soak %2 time=1800 s : Rice<surface has wet> -> Rice<surface has wet, hydration: soaked(1800 s)> 180 ml [Container; 1800 s; unattended]
+  %4 = in riceWater : Water 216 ml
+  %5 = choose cookRice %3, %4 : Rice<surface has wet, hydration: soaked(1800 s)>, Water -> Rice<doneness: done, surface has wet, hydration: soaked(1800 s)> 353.6604..372.59352 g { cooker [RiceCooking; 2520..3240 s; unattended] | pot [hands, HeatSource<stovetop>, Pot; 1500..2100 s] | microwave [HeatSource<microwave>, Container; 900..1200 s; unattended] }
+ir dressed
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
+  %3 = in tomato : Tomato 1 pcs
+  %4 = op cut %3 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op dress %2, %4 : Lettuce<form: pieces(biteSize)>, Tomato<form: pieces(dice, 3 mm)> -> Lettuce<form: pieces(biteSize)> 100 g [hands; 60 s]
+ir mixed
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
+  %3 = in tomato : Tomato 1 pcs
+  %4 = op cut %3 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op combine %2, %4 : Lettuce<form: pieces(biteSize)>, Tomato<form: pieces(dice, 3 mm)> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [0 s]
+  %6 = op mix %5 : Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [hands, MixingBowl; 30..120 s]
+info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:21:8-21:12 args=["3180 s"]: critical path
+info SCH003 variantChosen joins-not-marked.ozen:27:16-27:45 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath joins-not-marked.ozen:29:8-29:15 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:38:8-38:13 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=6
+exit 0
+info SCH009 criticalPath joins-not-marked.ozen:7:8-7:14 args=["1200 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:14:8-14:16 args=["30 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:21:8-21:12 args=["3180 s"]: critical path
+info SCH003 variantChosen joins-not-marked.ozen:27:16-27:45 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+info SCH009 criticalPath joins-not-marked.ozen:29:8-29:15 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-marked.ozen:38:8-38:13 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=6
+exit 0

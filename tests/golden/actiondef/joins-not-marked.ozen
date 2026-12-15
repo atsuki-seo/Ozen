@@ -1,0 +1,46 @@
+// args: debug ir
+// args: check --estimates off
+action dress(x: Food, y: Food) -> x {
+  uses hands
+  takes 1 min
+}
+recipe boiled {
+  ingredients {
+    pork: Pork 200 g
+    water: 1000 ml
+  }
+  let cooked = boil(pork, boilWater(water), 10 min)
+}
+recipe seasoned {
+  ingredients {
+    cabbage: 100 g
+    salt: 1 g
+  }
+  let salted = season(cabbage, with: salt)
+}
+recipe rice {
+  ingredients {
+    rice: 1 gou
+    riceWater: Water 1.2 gou
+  }
+  let soaked = rice |> wash |> soak(30 min)
+  let cooked = soaked |> cookRice(riceWater)
+}
+recipe dressed {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let leaves = lettuce |> tear
+  let cubes = tomato |> cut(dice)
+  let salad = dress(leaves, cubes)
+}
+recipe mixed {
+  ingredients {
+    lettuce: 100 g
+    tomato: 1 pcs
+  }
+  let leaves = lettuce |> tear
+  let cubes = tomato |> cut(dice)
+  let bowl = [leaves, cubes] |> mix
+}

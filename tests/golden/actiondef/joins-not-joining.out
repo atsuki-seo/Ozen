@@ -1,0 +1,33 @@
+ir folded
+  %1 = in berries : Strawberry 100 g
+  %2 = op blend %1 : Strawberry -> Strawberry<form: blended> 100 g [Blending; 30..90 s]
+  %3 = in cream : Cream 200 ml
+  %4 = op combine %3, %2 : Cream, Strawberry<form: blended> -> Mixture<contains Cream, contains Strawberry<form: blended>> 310 g with Allergen<milk>, RawEdible [0 s]
+ir gathered
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
+  %3 = in tomato : Tomato 1 pcs
+  %4 = op cut %3 style=dice size=3 mm : Tomato -> Tomato<form: pieces(dice, 3 mm)> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %5 = op combine %2, %4 : Lettuce<form: pieces(biteSize)>, Tomato<form: pieces(dice, 3 mm)> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [0 s]
+  %6 = op mix %5 : Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> -> Mixture<contains Lettuce<form: pieces(biteSize)>, contains Tomato<form: pieces(dice, 3 mm)>> 250..300 g with RawEdible [hands, MixingBowl; 30..120 s]
+ir gutted
+  %1 = in buri : Buri 2000 g
+  %2 = in salt : Salt 10 g
+  %3 = op gutInto %1, %2 : Buri, Salt -> (Buri<back> 500..600 g, Buri<guts> 160..240 g, Buri<scales> 20..40 g) [hands, Knife; 60 s]
+  %4 = op cut %3.1 style=slice size=3 mm : Buri<back> -> Buri<back, form: pieces(slice, 3 mm)> 500..600 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+ir poured
+  %1 = in milk : Milk 200 ml
+  %2 = in cream : Cream 50 ml
+  %3 = op pour %1, %2 : Milk, Cream -> Mixture 200 ml with Allergen<milk> [hands; 60 s]
+info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=4
+exit 0
+info SCH009 criticalPath joins-not-joining.ozen:24:8-24:14 args=["90 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:31:8-31:16 args=["300 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:40:8-40:14 args=["240 s"]: critical path
+info SCH009 criticalPath joins-not-joining.ozen:48:8-48:14 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=4
+exit 0
