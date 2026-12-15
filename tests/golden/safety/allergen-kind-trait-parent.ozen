@@ -1,0 +1,40 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+// args: check --options wheatFree --format json --emit ir
+trait Gluten : Allergen<wheat>
+trait Wheaten : Gluten
+ingredient Bar : Grain, Gluten {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Roll : Grain, Wheaten {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Filled : Grain {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+  contains: { Roll: 100 % }
+}
+recipe mixture(servings: 1) {
+  ingredients {
+    bar: Bar 10 g
+    salt: Salt 1 g
+  }
+  let mixed = combine([bar, salt])
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  let roll = buy Roll 1 pcs
+  let filled = buy Filled 1 pcs
+  let mixed = make mixture
+  serve main {
+    plate perPerson on Platter { bar }
+    plate perPerson on Platter { roll }
+    plate perPerson on Platter { filled }
+    plate perPerson on Bowl { mixed }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
