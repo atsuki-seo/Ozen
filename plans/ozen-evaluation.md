@@ -394,8 +394,11 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   the campaign, 2026-12-15; reason: changing what a project sees of a dependency is a rule of the levels for every
   code, which `G-EV-SURFACE` keeps out of this plan.)
 - The goldens `limits/internal-allergens-exact`, `-over` and `-twice` write `Allergen<k1>` to `Allergen<k17>` (67
-  arguments) to reach the limit of 16 allergens (`core/src/limits.def:12`); they become `TYP013` and are lines of §9.
-  With nine values in `AllergenKind`, no correct input reaches the limit; L3 records it.
+  arguments) to reach the limit of 16 allergens (`core/src/limits.def:12`); with the check of
+  D19 their made-up kinds would be `TYP013` and the limit would not be reached, which `G-CORE-LIMIT-PAIRS` refuses
+  (found at the gate P2-3). They declare a project's `enum AllergenKind { k1, …, k17 }` instead, which overrides the
+  std's (`NAM006`) and keeps the limit reachable; their outputs gain that `NAM006` and move one line, lines of §9.
+  With the std's nine values alone, no input reaches the limit; L3 records it.
 
 ### D20. A bound list's foods are used when the list is [decided]
 
@@ -724,8 +727,9 @@ Left for the next review, the rest, the safety holes first:
 - **S45** The `TYP013` of a parent's argument is reported once, in the module that declares the ingredient, when a
   recipe of another module uses it, and through a bundle, with the estimates on and off; in a dependency's package it is
   shown by the package's own check and not to the project that depends on it.
-- **S57** The goldens `limits/internal-allergens-exact`, `-over` and `-twice` give `TYP013` for each kind outside
-  `AllergenKind`, lines of §9.
+- **S57** The goldens `limits/internal-allergens-exact`, `-over` and `-twice` declare their own `enum AllergenKind`
+  of 17 values (`NAM006`), so their kinds stay allergens and `G-CORE-LIMIT-PAIRS` still finds the limit of 16
+  reached exactly and exceeded by one; lines of §9.
 - **S46** `let both = [diced, pork]`, `fry(pork, 5 min)`, `combine(both)` is `LIN001 doubleUse ["pork"]` at `both` of
   `combine(both)`.
 - **S47** `combine(both)` twice is one `LIN001` at the second `both`, naming the list's first food.
@@ -1127,9 +1131,9 @@ working change §3, §4 and §5 directly.
 - Changed output: tests/golden/linear/list-portions.ozen | * | new golden: a bound list holding `pork / 2` beside the other half gives nothing; one holding the whole `pork` after `pork / 2` was used is `LIN002 ["pork", "100 g", "50 g"]` at `both` (D20, S52)
 - Changed output: tests/golden/linear/list-mixture-used.ozen | * | new golden: the mixture `combine(both)` makes, simmered later, gives no `LIN001` (D20, S50)
 - Changed output: tests/golden/safety/list-raw.ozen | * | new golden: a raw `Sprout` that only a bound list combines is `SAF001`, with the estimates on and off (D20, S59)
-- Changed output: tests/golden/limits/internal-allergens-exact.ozen | * | its 16 made-up kinds `Allergen<k1>` to `Allergen<k16>` are each `TYP013 axisValue ["AllergenKind", "kN"]` and carry no allergen, so the limit of 16 allergens is not reached (D19, S57, R6: an input written to break the rule the fix adds)
-- Changed output: tests/golden/limits/internal-allergens-over.ozen | * | its 17 made-up kinds are each `TYP013` and carry no allergen; the `MAC005` of the limit is gone (D19, S57, R6)
-- Changed output: tests/golden/limits/internal-allergens-twice.ozen | * | the 34 made-up kinds of its two ingredients are each `TYP013` and carry no allergen; the `MAC005` of the limit is gone (D19, S57, R6)
+- Changed output: tests/golden/limits/internal-allergens-exact.ozen | * | declares `enum AllergenKind` of 17 values, so the `NAM006` of the override is added and its lines move by one; its 16 kinds stay allergens and reach the limit exactly (D19, S57, R6)
+- Changed output: tests/golden/limits/internal-allergens-over.ozen | * | declares `enum AllergenKind` of 17 values, so the `NAM006` of the override is added and its lines move by one; its 17 kinds still exceed the limit with `MAC005` (D19, S57, R6)
+- Changed output: tests/golden/limits/internal-allergens-twice.ozen | * | declares `enum AllergenKind` of 17 values, so the `NAM006` of the override is added and its lines move by one; its kinds still exceed the limit with `MAC005` (D19, S57, R6)
 - Changed output: tests/golden/safety/allergen-kind-unknown.ozen --options wheatFree | * | new golden: `Allergen<wheet>` is `TYP013 ["AllergenKind", "wheet"]` and the food carries no allergen (D19, S41)
 - Changed output: tests/golden/safety/allergen-kind-other-enum.ozen | * | new golden: `Allergen<red>` of a project's `enum Color` is `TYP013 ["AllergenKind", "red"]` (D19, S42)
 - Changed output: tests/golden/defs/trait-enum-arg.ozen | * | new golden: a project's `Tinted<blue>` is `TYP013 ["Color", "blue"]` as a parent of an ingredient and of a trait (D19, S43)
