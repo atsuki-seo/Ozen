@@ -585,6 +585,10 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   removed form of a trait's argument, `Allergen(egg)`, `Allergen(kind)` and `Allergen(k)` (`:1580`, `:1607`, `:1612`);
   they are `Allergen<egg>`, `Allergen<kind>` and `Allergen<k>` now, in a commit of their own. `G-REPO-NO-OLD-FORMS`'s
   pattern does not read this form; no gate is added for it here.
+- P3-5 (found there): the runner of `ubuntu-24.04` has 4 CPUs (the step `nproc` of the job `oom-1`, run
+  49526132416); with the OOM jobs, linux takes 11 minutes, oom-1 11 and oom-2 10. `G-EV-CI-TIME`'s block reads the
+  newest push run whose commit has `HEAD`'s files outside `plans/`, since the last commit outside `plans/` is not
+  always the head of a push.
 - P3-4: the number of CPUs of the CI's `ubuntu-24.04` runner (`nproc` in the job's log, or a step that prints it);
   expected: 4. With fewer than 3, `G-CORE-OOM` moves to a job `oom` of its own (`ci/jobs.txt`, `ci.yml`, the goal's
   gate column) in the same task, and `G-EV-CI-TIME` reads the longer of the two jobs.
