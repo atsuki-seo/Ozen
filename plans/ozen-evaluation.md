@@ -94,7 +94,8 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   `G-STD-SOURCES`; the overview names the search log's queries and titles among the exceptions (D8).
 - **The code of a std check in the documents** (plan 4's P5): `docs/concept.md`'s `TYP901 tooManyCooks` is the std's
   `SCH101`, held by a row of `G-DOCS-REFERENCE` (D9).
-- **The time of `G-CORE-OOM`** (findings, plan 5's R5): the golden inputs run in parallel processes (D10).
+- **The time of `G-CORE-OOM`** (findings, plan 5's R5): the golden inputs run in parallel processes, in two CI jobs
+  of halves outside the linux job (D10).
 - **The evaluation** (6-2 to 6-5, W5, P56-Q9): the split with `--estimates off`, the infos, `ozen-mutate3.py`, the
   amounts, the pairs across revisions, on the six revisions and the range end (D11 to D14).
 - **The record**: the readability candidates as rows of `plans/ozen-authoring-support.md` (D15); the rest in §4.6, the
@@ -260,6 +261,12 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   it, and needs no new job in `ci.yml`; the runner of a public repository has 4 CPUs (to confirm, §3.1), so the goal
   falls to about 11 minutes. If the runner has fewer, the goal moves to a job of its own in `ci/jobs.txt` and
   `ci.yml` (§3.1).)
+  Changed after P3-4's push (decided by recommendation, 2026-12-15; reason: in run 49509576194 the parallel goal still
+  took about 29 of the linux job's 40 minutes, §3.1): `G-CORE-OOM` leaves the linux job for the push-class jobs
+  `oom-1` and `oom-2` of `ci.yml`, which build only `core-gcc-debug-san` and run the goal on `OZEN_OOM_SHARD=1/2` and
+  `2/2`: the sorted inputs split round robin into N shards, of which the K-th runs, so the two jobs run every input
+  once. `G-REPO-WORKFLOWS` holds the jobs to the shards and to the goal's gates, and `scripts/goals.sh` passes a goal
+  read from CI only when each of its jobs passed. `G-EV-CI-TIME` reads the longest of `linux`, `oom-1` and `oom-2`.
 
 ### D11. The evaluation: the split, the infos, the declared table, the revisions (6-2, 6-3) [decided]
 
@@ -587,6 +594,12 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
   linux job's log of its push, and with fewer than 3 the move to the job `oom` is done there before the gate passes.
   On a machine of 16 CPUs the goal took 1598 s in one process, 424 s at `OZEN_OOM_JOBS=4` and 280 s at 16 (both
   `1732 files, 59400 points, 0 failures`); at the CI's 41.5 minutes, 4 processes would take about 11.
+  Found after P3-4's push (ci.yml run 49509576194): the linux job took 40 minutes (09:37 to 10:17), of which
+  `G-CORE-GOLDEN` about 8 and `G-CORE-OOM` about 29, against 41.5 before; the log shows only the goal's last line, so
+  the processes, and with them the runner's CPUs, are not read there. Without a count of 3 or more the goal moves out
+  (D10): `G-CORE-OOM` runs in the jobs `oom-1` and `oom-2` on half of the inputs each (`OZEN_OOM_SHARD`), each job
+  prints `nproc` in a step of its own, and the linux job keeps the rest. P3-5 reads the CPUs in those steps and the
+  three jobs' minutes (`G-EV-CI-TIME`).
 - P4-1: that `ozen-mutate2.py` and `ozen-mutate3.py` run at each of the six revisions with the samples of that
   revision (`samples/*/args`, `expect.yaml`'s `entry:`); a revision where one fails has the line `- Evaluation: LABEL
   SHA8 | TABLE | not measured: REASON` instead.
@@ -634,13 +647,18 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
 - **S17** A `check CODE NAME:` line whose `NAME` is no std check's is not read by `std-check-codes`.
 - **S18** `scripts/rules_core.py oom` runs the golden inputs in `OZEN_OOM_JOBS` parallel processes (by default one per
   usable CPU), at least one and at most one per input, and its count of files run is the number of golden inputs.
-  An `OZEN_OOM_JOBS` that is not a number of at least 1 fails the goal (found at P3-4).
+  An `OZEN_OOM_JOBS` that is not a number of at least 1 fails the goal (found at P3-4). With `OZEN_OOM_SHARD=K/N`
+  it runs only the K-th of N shards of the sorted inputs, taken round robin, and its count is that shard's; the N
+  shards together run every input once. A value that is not `K/N` with 1 ≤ K ≤ N, or a shard without inputs, fails
+  the goal (after P3-4's push).
 - **S36** The goal's last line is `oom: N checks, 0 failed` whatever the number of processes, and the sanitizers'
   options reach every process.
 - **S19** A failing allocation in any one process fails `G-CORE-OOM`, and so does a process that runs fewer files than
-  its share.
-- **S20** The CI job `linux` takes at most 30 minutes on the last commit of this plan outside `plans/` (P3-5, read again at
-  P5-4).
+  its share. In CI the goal runs in the jobs `oom-1` to `oom-N` of `ci.yml` (N is 2), whose `OZEN_OOM_SHARD` are `1/N`
+  to `N/N`; `G-REPO-WORKFLOWS` fails when a shard is lost or repeated or the goal's gates are not those jobs, and the
+  goal read from CI (`scripts/goals.sh` without `--local`) passes only when each job passed.
+- **S20** The CI jobs `linux`, `oom-1` and `oom-2` each take at most 30 minutes on the last commit of this plan outside
+  `plans/` (P3-5, read again at P5-4).
 
 ### 4.3 The evaluation (outside the repository)
 
@@ -788,7 +806,7 @@ commands run from the repository root, by hand, at the tasks and phase gates of 
 | `G-EV-TIME` | the first block below | `time: ok` (S35) |
 | `G-EV-SURFACE` | `git diff --stat START HEAD -- core cli stdlib estimates schemas bindings renderers phrases samples VERSION ':!core/README.md' ':!core/src/defcheck.c' ':!core/src/sema.c'` | empty (S34) |
 | `G-EV-GONE` | the second block below | `gone: 0 0` (S1, S3, S5) |
-| `G-EV-CI-TIME` | the third block below | `linux: N min ok` (S20), read on the `ci.yml` run of the last commit outside `plans/` |
+| `G-EV-CI-TIME` | the third block below | `ci-time: N min (JOB) ok` (S20), with JOB the longest of `linux`, `oom-1` and `oom-2`, read on the `ci.yml` run of the last commit outside `plans/` |
 | `G-EV-PUBLIC` | `git log START..HEAD --format=%B \| grep -cE '/home/\|ipsj89'`; `git diff START HEAD -- ':!plans' \| grep '^+' \| grep -cE '/home/\|ipsj89'` | `0` and `0`: no personal path in a commit message or an added line (S40) |
 | `G-EV-EVAL` | `OZEN="$PWD" "$EVAL/eval.sh" --check plans/ozen-evaluation.md` | the last two lines are `eval: N lines, N reproduced, 0 differ` and `layer: R revisions, M mutants, K changed by the estimates`, with `K` the sum of the `- Evaluation layer:` lines of §9 (11, all at v0.3.0), with `R` the revisions of §9 (S22, S28, S37) |
 
@@ -828,14 +846,19 @@ echo "gone: $gone $(git grep -nE 'layer-exceptions|estimates-separate-exceptions
 ```
 
 ```bash
-# G-EV-CI-TIME (S20): the minutes of the job linux of the ci.yml run of the last commit outside plans/
+# G-EV-CI-TIME (S20): the minutes of the longest of the jobs linux, oom-1 and oom-2 of the ci.yml run of the last
+# commit outside plans/; each must have succeeded
 B=$(git log -1 --format=%H -- ':!plans')
 run=$(gh run list --workflow ci.yml --commit "$B" --json databaseId -q '.[0].databaseId')
-test -n "$run" || echo "linux: no ci.yml run for $B"
-gh run view "$run" --json jobs -q '.jobs[] | select(.name == "linux") | [.startedAt, .completedAt, .conclusion] | @tsv' |
+test -n "$run" || echo "ci-time: no ci.yml run for $B"
+gh run view "$run" --json jobs -q '.jobs[] | select(.name == "linux" or (.name | test("^oom-[0-9]+$"))) | [.name, .startedAt, .completedAt, .conclusion] | @tsv' |
   python3 -c 'import sys, datetime as d
-a, b, c = sys.stdin.read().split(); f = lambda s: d.datetime.fromisoformat(s.replace("Z", "+00:00"))
-m = (f(b) - f(a)).total_seconds() / 60; print("linux: %.0f min %s" % (m, "ok" if c == "success" and m <= 30 else "slow or failed"))'
+f = lambda s: d.datetime.fromisoformat(s.replace("Z", "+00:00"))
+rows = [l.split("\t") for l in sys.stdin.read().splitlines() if l.strip()]
+m = {r[0]: (f(r[2]) - f(r[1])).total_seconds() / 60 for r in rows if len(r) == 4}
+ok = sorted(m) == ["linux", "oom-1", "oom-2"] and all(r[3] == "success" for r in rows)
+top = max(m, key=m.get) if m else "none"
+print("ci-time: %.0f min (%s) %s" % (m.get(top, 0), top, "ok" if ok and m[top] <= 30 else "slow or failed"))'
 ```
 
 ### 5.1 Standing goals this plan adds or changes
@@ -847,7 +870,8 @@ m = (f(b) - f(a)).total_seconds() / 60; print("linux: %.0f min %s" % (m, "ok" if
 | `G-STD-LISTS` | `checks` | S7–S11: a third row, `python3 -B tools/stdcheck/lists.py --unlisted spec/coverage/concept-lists.yaml spec/coverage/std-lists.yaml build/definitions.json`, pass `^unlisted: ([1-9][0-9]*) definitions, 0 unlisted$` |
 | `G-STD-SOURCES` | `checks` | S12, S13: a search's `reason` in English |
 | `G-DOCS-REFERENCE` | `checks` | S15–S17, S38: a row `python3 -B scripts/rules_docs.py std-check-codes`, pass `^std-check-codes: ([1-9][0-9]*) checks, 0 failed$` |
-| `G-CORE-OOM` | `linux` | S18, S19: the inputs in parallel, every input once |
+| `G-CORE-OOM` | `oom-1,oom-2` | S18, S19: the inputs in parallel, every input once; in CI, each job on its shard (`OZEN_OOM_SHARD`) |
+| `G-REPO-WORKFLOWS` | `lint2,checks` | S19: the jobs `oom-1` to `oom-N` run the shards `1/N` to `N/N` and are the gates of `G-CORE-OOM` |
 | `G-DOCS-ENGLISH` | `lint` | S5: `scripts/japanese-allowed.txt` without the line of `scripts/plan-labels.tsv` |
 | `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | the cases of §5.2 |
 | `G-VOCAB-FROZEN` | `lint` | `spec/vocab`, `spec/coverage/concept-lists.yaml` and `tools/vocabcheck` unchanged |
@@ -873,7 +897,8 @@ tool, recorded in the commit message of the task's §9 lines.
 | `G-STD-LISTS` with the third row | S11 | P3-1 |
 | `scripts/test-stdcheck.sh`: `sources-reason-japanese` (a `reason` with Japanese fails, naming its line), `sources-query-japanese` (a Japanese query with an English reason passes, with exit 0 and nothing on stderr). Both are on logs the case writes, so they do not depend on the translation; the first fails at the parent, while the second, a bound, passes there, since the parent reads no `reason`, and fails only under S12's break | S12, S13 | P3-2 |
 | `scripts/test-rules-docs.sh`: `std-check-codes-ok`, `std-check-codes-wrong` (`TYP901 tooManyCooks` against the std's `SCH101` fails), `std-check-codes-own` (`OZN901 portion` passes), `std-check-codes-name` (`SCH101 bigCrew` fails), `std-check-codes-reference` (a wrong line in a file of `reference/` fails), `std-check-codes-site` (a wrong line in `site/index.html` fails), `std-check-codes-readme` (a wrong line in `cli/README.md` fails), `std-check-codes-empty` (a std without checks fails: no check read), `std-check-codes-empty-input` | S15–S17, S38 | P3-3 |
-| `scripts/test-rules-core.sh`, run with `OZEN_OOM_JOBS=1` and `OZEN_OOM_JOBS=3`: the four existing cases (`oom-every-depth`, whose fake test now records its arguments, and the files of the calls are `a/one.ozen` and `a/deep/two.ozen`, in one call at 1 and two at 3; `oom-stack-return`, `oom-failures`, `oom-empty-input`) with the same last lines at both counts; `oom-parallel` (a fake test that records its arguments: the union of the processes' files is every input, each once, in 3 calls), `oom-one-fails` (the third of three processes reports a failure; the `FAIL` line is the `oom` line), `oom-short` (the second of two processes runs fewer files than given; the `FAIL` line names it), `oom-more-jobs-than-inputs` (one input, `OZEN_OOM_JOBS=8`: one process), `oom-jobs-not-a-number` (`OZEN_OOM_JOBS=none` fails). Found at P3-4: the last line alone does not tell a failing process from a short count (both are `oom: 3 checks, 1 failed`), so `oom-one-fails` and `oom-short` also read their `FAIL` line | S18, S19, S36 | P3-4 |
+| `scripts/test-rules-core.sh`, run with `OZEN_OOM_JOBS=1` and `OZEN_OOM_JOBS=3`: the four existing cases (`oom-every-depth`, whose fake test now records its arguments, and the files of the calls are `a/one.ozen` and `a/deep/two.ozen`, in one call at 1 and two at 3; `oom-stack-return`, `oom-failures`, `oom-empty-input`) with the same last lines at both counts; `oom-parallel` (a fake test that records its arguments: the union of the processes' files is every input, each once, in 3 calls), `oom-one-fails` (the third of three processes reports a failure; the `FAIL` line is the `oom` line), `oom-short` (the second of two processes runs fewer files than given; the `FAIL` line names it), `oom-more-jobs-than-inputs` (one input, `OZEN_OOM_JOBS=8`: one process), `oom-jobs-not-a-number` (`OZEN_OOM_JOBS=none` fails). Found at P3-4: the last line alone does not tell a failing process from a short count (both are `oom: 3 checks, 1 failed`), so `oom-one-fails` and `oom-short` also read their `FAIL` line. After P3-4's push, at `OZEN_OOM_JOBS=1` and `3`: `oom-shard-first` (five inputs, `OZEN_OOM_SHARD=1/2`: the first, third and fifth, and the `oom` line names `shard 1/2`), `oom-shard-second` and `oom-shard-every-input-once` (then `2/2` on the same log: every input once over both shards); `oom-shard-not-k-of-n` (`0/2`, `3/2`, `1/0`, `2`, `x/2`, `1/2/3`, ` 1/2` each fail), `oom-shard-empty` (one input, `2/2` fails) | S18, S19, S36 | P3-4 |
+| `scripts/test-rules-repo.sh`: `workflows-oom-shard-lost` (`oom-2` runs `1/2` again), `workflows-oom-shard-count` (`1/3` and `2/3`), `workflows-oom-gates` (the gates of `G-CORE-OOM` name only `oom-1`) each fail with an `oom` line; `scripts/test-goals.sh`: `ci-result-every-job` (a goal of the jobs `oom-1,oom-2` read from CI names both), `ci-result-one-job-failed` (the second job failed: the goal fails) | S19 | P3-4 |
 | red goldens `safety/allergen-kind-unknown` (S41, with a diner allergic to `wheat`; `--estimates off`; `--format json`), `safety/allergen-kind-other-enum` (S42), `defs/trait-enum-arg` (S43), `safety/allergen-kind-forms` (S55), `safety/allergen-kind-named` (S44, `Allergen<kind: wheat>` and `Allergen< wheat >` with a diner allergic to `wheat`), `modules/allergen-kind-dep` (S45), `bundle/allergen-kind` (S45), `packages/dep-allergen-kind` (S45, the dependency's check shows `TYP013`, the project's does not; red, since the dependency's check gave nothing at the range start); green goldens `safety/allergen-kind-known` (S44), `defs/trait-arg-not-enum` (S56); the three `limits/internal-allergens-*` outputs (S57). The goldens of a project's traits are in `defs/`, not `decl/`: `tests/golden/decl/package.ozen` makes `decl/` one package, so a new file there changes the `build` and `render` of `decl/recipe`, `decl/menu` and `decl/axis-shape-user` (`G-EV-SAME`) | S41–S45, S54–S57 | P2-1 |
 | red goldens `linear/list-item-used` (S46; `--estimates off`; `--emit schedule`), `linear/list-used-twice` (S47), `linear/list-by-name` (S51: `mix`, `simmer`, a pipe), `linear/list-alias` (S60), `linear/list-portions` (S52, with `LIN002`), `linear/list-mixture-used` (S50, the mixture used later), `safety/list-raw` (S59); green goldens `linear/list-bound-after-use` (S58), `linear/list-after-combine` (S48), `linear/list-literal-used` (S49), `linear/list-once` (S50, the list alone); the output of `composite/part-forms`, and that of `linear/bound-list-ended` unchanged (§3.1) | S46–S54, S58–S60 | P2-2 |
 | `G-DOCS-EXAMPLES`; `grep -c 'TYP013' reference/language.md`, `grep -c 'bound list' reference/language.md` and `grep -c 'bound list' docs/concept.md` each at least 1 more than at `START` | S53 | P2-1, P2-2 |
@@ -910,6 +935,10 @@ tool, recorded in the commit message of the task's §9 lines.
 | S19 | not applied | `test-rules-core.sh` `oom-one-fails`, `oom-short` | read the first process's line only | P3-4 |
 | S18 | bounds | `test-rules-core.sh` `oom-more-jobs-than-inputs` | start `OZEN_OOM_JOBS` processes whatever the inputs | P3-4 |
 | S18 | not applied | `test-rules-core.sh` `oom-jobs-not-a-number` | read a count that is not a number as one per CPU | P3-4 |
+| S18 | normal | `test-rules-core.sh` `oom-shard-first`, `oom-shard-every-input-once` | ignore `OZEN_OOM_SHARD`, or take contiguous slices | P3-4 |
+| S18 | not applied | `test-rules-core.sh` `oom-shard-not-k-of-n`, `oom-shard-empty` | run every input when the shard is not `K/N`, or pass an empty shard | P3-4 |
+| S19 | path | `test-rules-repo.sh` `workflows-oom-shard-lost`, `workflows-oom-shard-count`, `workflows-oom-gates`; `G-REPO-WORKFLOWS` | drop a shard's job, or leave the goal in `linux` | P3-4 |
+| S19 | path | `test-goals.sh` `ci-result-every-job`, `ci-result-one-job-failed` | read the first CI job of the goal only | P3-4 |
 | S36 | path | `test-rules-core.sh`'s existing four cases at `OZEN_OOM_JOBS=1` and `3`; `oom-stack-return` | drop `ASAN_OPTIONS` from the processes' environment | P3-4 |
 | S20 | time | `G-EV-CI-TIME` | run the processes one after another | P3-5, P5-4 |
 | S21 | normal | `eval.sh --lines` (§5.2); `G-EV-EVAL` | print the all-mutants row in place of the deduplicated one | P4-1 |
@@ -1053,7 +1082,7 @@ green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D4).
 | P3-1 | `tools/stdcheck/lists.py --unlisted` with its cases first; the eight entries of `spec/coverage/std-lists.yaml`; the third row of `G-STD-LISTS` (D7, S7–S11) | its cases fail at the parent and pass; `G-STD-LISTS`; `G-VOCAB-FROZEN`; `G-REPO-SELFTESTS`; `G-REPO-SELFTEST-COVERAGE` |
 | P3-2 | The check of a `reason` in `tools/stdcheck/sources.py` with its cases first; the 41 `reason` lines in English; the pick of `scripts/rules_build.py`; the sentence of `spec/README.md`; the overview's exception item, generated (D8, S12–S14) | its cases fail at the parent and pass; `G-STD-SOURCES`; S13's and S14's commands; `G-DOCS-ENGLISH`; `G-REPO-RULESYNC` |
 | P3-3 | `scripts/rules_docs.py std-check-codes` with its cases first; `docs/concept.md:571`; the row of `G-DOCS-REFERENCE`; the confirmation of §3.1 (D9, S15–S17, S38) | its cases fail at the parent and pass; `G-DOCS-REFERENCE`; `G-REPO-SELFTESTS` |
-| P3-4 | `G-CORE-OOM` in parallel processes, with its cases first; the confirmation of §3.1 (and, with fewer than 3 CPUs, the job `oom`) (D10, S18, S19) | its cases fail at the parent and pass; `G-CORE-OOM` on this machine (its time before and after in the commit message); `G-REPO-SELFTESTS` |
+| P3-4 | `G-CORE-OOM` in parallel processes, with its cases first; the confirmation of §3.1; after its push, the shards and the jobs `oom-1` and `oom-2`, with their cases first (D10, S18, S19) | its cases fail at the parent and pass; `G-CORE-OOM` on this machine (its time before and after in the commit message), with and without `OZEN_OOM_SHARD`; `G-REPO-SELFTESTS`; `G-REPO-WORKFLOWS`; `G-REPO-SELFTEST-COVERAGE` |
 | P3-5 | Phase gate | `G-EV-PUSH`, `G-EV-SAME`, `G-EV-SURFACE`, `G-EV-TIME`, `G-EV-CI`, `G-EV-CI-TIME` |
 
 ### Phase 4 — the evaluation (outside the repository, and §9)
@@ -1093,7 +1122,7 @@ green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D4).
 | P3-1 | P2-3 | `tools/stdcheck/lists.py`, `scripts/test-stdcheck.sh`, `spec/coverage/std-lists.yaml`, `ci/goals.tsv` (a row of `G-STD-LISTS`) |
 | P3-2 | P3-1 | `tools/stdcheck/sources.py`, `scripts/rules_build.py` (the pick of `std-sources`, `:166`), `scripts/test-stdcheck.sh`, `spec/sources/search-log.yaml`, `spec/README.md` (one sentence), `.rulesync/rules/overview.md`, the generated agent files |
 | P3-3 | P2-3 | `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `docs/concept.md`, `ci/goals.tsv` (a row of `G-DOCS-REFERENCE`) |
-| P3-4 | P2-3 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`; with fewer than 3 CPUs, `ci/jobs.txt`, `.github/workflows/ci.yml` and the row of `G-CORE-OOM` |
+| P3-4 | P2-3 | `scripts/rules_core.py`, `scripts/test-rules-core.sh`; after its push, `ci/jobs.txt`, `.github/workflows/ci.yml`, the row of `G-CORE-OOM`, `scripts/rules_repo.py`, `scripts/test-rules-repo.sh`, `scripts/goals.py`, `scripts/test-goals.sh`, `docs/gates.md`, `CONTRIBUTING.md` |
 | P3-5 | P3-1–P3-4 | — (push) |
 | P4-1 | P3-5 | outside the repository: `$EVAL/eval.sh`, `$EVAL/../../scripts/ozen-mutate2.py` (the file of added diagnostics, the amounts) |
 | P4-2 | P4-1 | outside the repository: `$EVAL/eval.sh`, `$EVAL/../../scripts/ozen-mutate3.py` (read only, called as it is) |
@@ -1249,7 +1278,8 @@ working change §3, §4 and §5 directly.
   with the row is red.
 - **R2. The runner's CPUs**: if the CI's runner has fewer CPUs than expected, the parallel `G-CORE-OOM` gains little;
   §3.1 confirms at P3-4, and the fallback is a job of its own, which keeps the linux job short and adds one job to the
-  wall time of a push.
+  wall time of a push. Taken after P3-4's push: two jobs of halves (D10); if one still takes more than 30 minutes,
+  a third shard is a job `oom-3` and `3` in the jobs' `OZEN_OOM_SHARD`, which `G-REPO-WORKFLOWS` holds.
 - **R3. Memory of parallel sanitized runs**: four processes of `ozen_oom_test` under sanitizers at once may exceed the
   runner's memory. P3-4 reads the job's log at the gate; if a process is killed, the step of the linux job sets
   `OZEN_OOM_JOBS` to half the CPUs, and `G-EV-CI-TIME` decides whether that is fast enough.
