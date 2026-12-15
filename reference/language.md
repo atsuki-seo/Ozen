@@ -926,8 +926,12 @@ A diagnostic of `SAF` keeps its severity: `allow`, `warn` and the options lower 
 `undercooked` and `soilServed` nor hide the warning `lightlyCooked`, and an `allow` or a `warn`
 that tries is `fixedSeverity` (SAF002), at the annotation or, for a flag or the options, at the
 start of the file. So do the `axisValue`, `unknownArgument` and `arity` of the argument of the
-std's `Allergen` (`Allergen<wheet>`), and a dependency's is shown to the project, as its `SAF`
-errors are.
+std's `Allergen` (`Allergen<wheet>`), and the errors that would drop a diner's allergy: the
+`axisValue` of a value of the std's `AllergenKind` (a diner's `allergies: [wheet]`, or a field of
+a program's options type typed `[AllergenKind]`), the `type` (TYP015) of a value that is not a list
+where `[AllergenKind]` is wanted (`allergies: milk`), and the `unknownArgument` of a field that
+`Diner` has not (`Diner { allergy: [milk] }`), also in a diner written as a record without
+`Diner`. A dependency's is shown to the project, as its `SAF` errors are.
 
 ## Whole sizes
 
@@ -1607,8 +1611,8 @@ value of that enum is `axisValue` (TYP013), with the enum and the argument as wr
 food carries no allergen from it; an argument beyond the parameters, or named by none, is
 `unknownArgument` (NAM013); a parameter that no argument gives (a parent `Allergen`, or a
 part's `traits: Allergen`) is `arity` (NAM012) at the trait, and the food carries no allergen
-from it. The enum is the one the trait's module sees, so a program's own `enum AllergenKind`
-does not widen the std's. These three diagnostics of the std's `Allergen` keep their severity
+from it. The enum is the one the trait's module sees, and a program cannot declare its own
+`AllergenKind` (`reservedName`), so the std's is not widened. These three diagnostics of the std's `Allergen` keep their severity
 as a diagnostic of `SAF` does ([Annotations](#annotations)); those of a program's own trait do
 not. An argument whose parameter's type is not an enum is not checked, and a trait written in a
 requirement (a dish's `food: Allergen<egg>`) is not read. The allergen of a trait's parent
@@ -1905,8 +1909,8 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
 `strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
-([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, or of the argument of
-`Allergen`, keeps its severity (`fixedSeverity`, SAF002).
+([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, of the argument of
+`Allergen`, or of a diner's allergies, keeps its severity (`fixedSeverity`, SAF002).
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
 takes one of them. On a recipe they apply where its dish is plated. `@chilled` and `@frozen`
