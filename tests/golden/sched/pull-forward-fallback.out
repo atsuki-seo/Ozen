@@ -1,0 +1,50 @@
+schedule dinner level=2 cooks=1
+  0..120 (60) %9 peel by cook1 [counter#1]
+  0..0 (0) %29 combine unattended
+  0..600 (300) %36 boilWater unattended [stove#1, pot#1]
+  120..300 (180) %10 cut by cook1 [counter#1, board#1, knife#1]
+  300..480 (360) %7+%22 cut by cook1 [counter#1, board#1, knife#1]
+  480..480 (480) %14 combine unattended
+  480..1080 (1080) %15 simmer unattended [stove#2, pot#2]
+  480..510 (492) %17 crack by cook1 [bowl#1]
+  510..570 (540) %18 beat by cook1 [bowl#1]
+  570..750 (630) %2 wash by cook1 [sink#1]
+  750..2550 (2550) %3 soak unattended [pot#3]
+  750..870 (810) wash board#1 after rawMeat by cook1 [sink#1, board#1]
+  870..930 (900) wash knife#1 after rawMeat by cook1 [sink#1, knife#1]
+  930..1110 (990) %34 cut by cook1 [counter#1, board#1, knife#1]
+  1080..1080 (1080) %19 combine unattended
+  1110..2190 (2190) %20 simmerWatched by cook1 [stove#1, pot#2]
+  1110..1110 (1110) %39 combine unattended
+  1110..1290 (1290) %40 simmer unattended [stove#2, pot#1]
+  2190..2310 (2250) %24 peel by cook1 [counter#1]
+  2310..2490 (2370) %25 cut by cook1 [counter#1, board#1, knife#1]
+  2490..2670 (2550) %42 dissolve by cook1 [stove#1, ladle#1]
+  2670..2730 (2688) %44 plate perPerson by cook1 [soupBowl#1, soupBowl#2, soupBowl#3, soupBowl#4]
+  2730..2790 (2760) wash bowl#1 after rawEgg by cook1 [sink#1, bowl#1]
+  2790..2910 (2820) %30 mix by cook1 [bowl#1]
+  2910..5010 (4410) %5 cookRice/pot by cook1 [stove#1, pot#1]
+  2910..2910 (2910) %31 combine unattended
+  2910..3510 (3510) %32 simmer unattended [stove#2, pot#2]
+  5010..5070 (5028) %43 plate perPerson by cook1 [donburi#1, donburi#2, donburi#3, donburi#4]
+  serve main at 5070
+  total 5070
+info ASM007 provisionalValue pull-forward-fallback.ozen:29:16-29:28 args=["wash"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:30:16-30:45 args=["cookRice"]: provisional value
+info SCH003 variantChosen pull-forward-fallback.ozen:30:16-30:45 args=["cookRice", "pot", "cooker", "earlier"]: variant chosen
+info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:51 args=["cut"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:42:18-42:31 args=["peel"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:36 args=["beat"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:44:16-44:28 args=["crack"]: provisional value
+warning SAF006 lightlyCooked pull-forward-fallback.ozen:45:17-45:58 args=["Egg"]: lightly cooked
+info ASM007 provisionalValue pull-forward-fallback.ozen:57:15-57:41 args=["mix"]: provisional value
+info SCH006 washInserted pull-forward-fallback.ozen:57:15-57:41 args=["bowl#1", "rawEgg"]: wash inserted
+info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted pull-forward-fallback.ozen:68:17-68:41 args=["knife#1", "rawMeat"]: wash inserted
+info ASM007 provisionalValue pull-forward-fallback.ozen:69:16-69:34 args=["boilWater"]: provisional value
+info ASM007 provisionalValue pull-forward-fallback.ozen:71:14-71:46 args=["dissolve"]: provisional value
+info SCH008 longWait pull-forward-fallback.ozen:79:40-79:47 args=["topping", "2880 s"]: long wait
+info ASM007 provisionalValue pull-forward-fallback.ozen:80:5-80:41 args=["plate"]: provisional value
+info SCH008 longWait pull-forward-fallback.ozen:80:35-80:39 args=["soup", "2520 s"]: long wait
+result ok errors=0 warnings=1 infos=16
+exit 0
