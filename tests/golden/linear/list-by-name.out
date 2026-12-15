@@ -9,5 +9,13 @@ info SCH009 criticalPath list-by-name.ozen:22:8-22:13 args=["300 s"]: critical p
 error LIN006 unended list-by-name.ozen:29:7-29:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
 error LIN001 doubleUse list-by-name.ozen:30:14-30:18 args=["pork"]: double use
 error SAF001 undercooked list-by-name.ozen:30:14-30:29 args=["Pork", "raw"]: undercooked
-result error errors=8 warnings=0 infos=3
+info SCH009 criticalPath list-by-name.ozen:32:8-32:14 args=["330 s"]: critical path
+error LIN001 doubleUse list-by-name.ozen:40:11-40:15 args=["pork"]: double use
+info SCH009 criticalPath list-by-name.ozen:42:8-42:14 args=["360 s"]: critical path
+error LIN001 doubleUse list-by-name.ozen:50:9-50:13 args=["pork"]: double use
+info SCH009 criticalPath list-by-name.ozen:52:8-52:14 args=["300 s"]: critical path
+error LIN006 unended list-by-name.ozen:59:7-59:12 args=["fried", "Pork<doneness: done, browning: light>"]: unended
+error SAF001 undercooked list-by-name.ozen:60:14-60:24 args=["Pork", "raw"]: undercooked
+error LIN001 doubleUse list-by-name.ozen:60:19-60:23 args=["pork"]: double use
+result error errors=13 warnings=0 infos=6
 exit 1

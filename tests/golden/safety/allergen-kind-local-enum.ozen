@@ -1,0 +1,16 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+enum AllergenKind { wheet }
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

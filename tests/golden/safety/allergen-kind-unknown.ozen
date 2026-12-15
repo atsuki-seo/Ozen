@@ -6,8 +6,12 @@ ingredient Bar : Grain, Allergen<wheet> {
   initial: { doneness: done, temp: room }
 }
 recipe snack(servings: 1) {
-  ingredients { bar: Bar 1 pcs }
+  ingredients {
+    bar: Bar 50 g
+    salt: Salt 1 g
+  }
   let sliced = cut(bar, style: slice)
+  let mixed = combine([sliced, salt])
 }
 menu lunch(people: 1) {
   let plated = make snack

@@ -1,0 +1,8 @@
+info NAM006 localOverride allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind", "std.prelude"]: local override
+error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=0 infos=1
+exit 1
+info NAM006 localOverride allergen-kind-local-enum.ozen:3:1-3:28 args=["AllergenKind", "std.prelude"]: local override
+error TYP013 axisValue allergen-kind-local-enum.ozen:4:34-4:39 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=0 infos=1
+exit 1

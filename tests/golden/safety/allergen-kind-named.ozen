@@ -11,11 +11,43 @@ ingredient Spaced : Grain, Allergen< wheat > {
 menu lunch(people: 1) {
   let named = buy Named 1 pcs
   let spaced = buy Spaced 1 pcs
+  let namedIn = buy NamedIn 1 pcs
+  let spacedIn = buy SpacedIn 1 pcs
+  let namedMix = make namedMixture
+  let spacedMix = make spacedMixture
   serve main {
     plate perPerson on Platter { named }
     plate perPerson on Platter { spaced }
+    plate perPerson on Platter { namedIn }
+    plate perPerson on Platter { spacedIn }
+    plate perPerson on Bowl { namedMix }
+    plate perPerson on Bowl { spacedMix }
   }
 }
 options wheatFree {
   diners: [Diner { allergies: [wheat] }]
+}
+ingredient NamedIn : Grain {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+  contains: { Named: 100 % }
+}
+ingredient SpacedIn : Grain {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+  contains: { Spaced: 100 % }
+}
+recipe namedMixture(servings: 1) {
+  ingredients {
+    named: Named 10 g
+    salt: Salt 1 g
+  }
+  let mixed = combine([named, salt])
+}
+recipe spacedMixture(servings: 1) {
+  ingredients {
+    spaced: Spaced 10 g
+    salt: Salt 1 g
+  }
+  let mixed = combine([spaced, salt])
 }

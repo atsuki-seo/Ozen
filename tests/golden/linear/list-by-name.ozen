@@ -29,3 +29,38 @@ recipe piped(servings: 1) {
   let fried = fry(pork, 5 min)
   let stew = both |> combine
 }
+recipe thrown(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    pork: 100 g
+  }
+  let diced = onion |> peel |> cut(dice)
+  let both = [diced, pork]
+  let fried = fry(pork, 5 min)
+  discard(both)
+}
+recipe stored(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    pork: 100 g
+  }
+  let diced = onion |> peel |> cut(dice)
+  let both = [diced, pork]
+  let fried = fry(pork, 5 min)
+  store(both)
+}
+recipe heaped(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    pork: 100 g
+  }
+  let diced = onion |> peel |> cut(dice)
+  let both = [diced, pork]
+  let fried = fry(pork, 5 min)
+  let stew = heap(both)
+}
+action heap(xs: [Food]) -> Mixture {
+  combine: true
+  uses hands
+  takes 1 min
+}

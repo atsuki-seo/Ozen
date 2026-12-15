@@ -1,0 +1,10 @@
+import a.{Tinted}
+enum Color { blue }
+ingredient Berry : Vegetable, Tinted<blue> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Beet : Vegetable, Tinted<red> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
