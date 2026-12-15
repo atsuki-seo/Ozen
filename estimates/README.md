@@ -44,8 +44,16 @@ traced to the data that gave it.
 
 ## Where the values come from
 
-Every value of the package carries `@source`. `waitLimit` cites a primary source declared in
-[`sources.ozen`](sources.ozen), whose `quote` holds the value's numbers. Every other value
+Every value of the package carries `@source`. A source declared in [`sources.ozen`](sources.ozen)
+is of the kind `primary` (a measurement, a specification, a standard or a public body's table of
+data) or `guide`: a cooking guide that a government, a public body or a university (its
+extension service included) publishes. A guide names its `publisher`, and the host of its `url`
+ends with a public body's suffix that `tools/stdcheck/sources.py` lists (`.gov`, `.edu`,
+`.go.jp`, `.ac.jp`, `.lg.jp`, `.gov.uk`, `.ac.uk`, `.gc.ca`); a cookbook, a recipe site, a
+magazine's test kitchen and an encyclopedia are not guides. Either kind's `quote` holds the
+numbers of each value that cites it. A guide gives a total time for a food prepared one way, so
+its time becomes a section's `soften` (or `done` without a model), and `heatUp` stays
+provisional. `waitLimit` cites a primary source, whose `quote` holds the value's numbers. Every other value
 (each time, `at`, `thickness`, and each entry of `nominalCutSize` and `riseTime`) is
 `@source(provisional)`, a source declared in [`stdlib/sources.ozen`](../stdlib/sources.ozen),
 until a primary source is found. The search for a primary source of each value is recorded in

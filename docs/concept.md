@@ -1579,11 +1579,12 @@ Worked back from the 5 reference menus (§12.1).
   - Storage: must be refrigerated, must be frozen (this affects the schedule, e.g. ice cream stays in the freezer until just before serving)
   - Allergens: a trait that takes the kind as an argument (such as `Allergen<egg>`). The standard kinds start from the items Japan requires on labels
 - **Where the standard library's data comes from (priority order)**: values such as heating time, yield and density get their source in the following order. Measuring ourselves is not assumed (there is no setup for it).
-  1. **Primary sources**: official information from makers of appliances and cookware (manuals, technical documents, etc.), documents from public bodies (the "Standard Tables of Food Composition in Japan", etc.), and data from research and papers
-  2. **Calculation**: when there is no primary source, numerical heat conduction calculations using parameters with a source (thermal properties of ingredients, surface heat transfer coefficients per cooking method, etc.). The calculation conditions and sources are recorded with the value
-  3. **Provisional**: a tentative value when neither exists (with a wide range)
+  1. **Primary sources**: official information from makers of appliances and cookware (manuals, technical documents, etc.), standards, a public body's tables of data (the "Standard Tables of Food Composition in Japan", etc.), and measurements from research and papers
+  2. **Guides**: a cooking guide that a government, a public body or a university (its extension service included) publishes, such as a guide's cooking time for a food prepared one way. A guide's time is a practical cooking time, not a measurement, so it is a kind of its own (`guide`); it names its publisher, and its address is on a public body's domain. A cookbook, a recipe site, a magazine's test kitchen and an encyclopedia are not guides
+  3. **Calculation**: when there is no primary source, numerical heat conduction calculations using parameters with a source (thermal properties of ingredients, surface heat transfer coefficients per cooking method, etc.). The calculation conditions and sources are recorded with the value
+  4. **Provisional**: a tentative value when none of these exists (with a wide range)
   - Web calculators and summary articles with unclear sources are not used.
-  - Each value records its source (primary, calculation or provisional), and a schedule that uses a "provisional" value is listed in the list of assumptions (§5.1). Calculated and provisional values are replaced as soon as a primary source is found.
+  - Each value records its source (primary, guide, calculation or provisional), and a schedule that uses a "provisional" value is listed in the list of assumptions (§5.1). Calculated and provisional values are replaced as soon as a primary source is found.
 - **Standard items of properties (`props`)**
   - Quantity conversion: density, approximate weight per piece
   - Heating guide: not a property of the standard library but the data of the estimates (an `estimates` section in the package `estimates`): per cooking method, ranges for "time to heat through to the center (at a reference thickness)" and "time that does not depend on size", and the thickness of the whole food (the heating time model in §4.1)
