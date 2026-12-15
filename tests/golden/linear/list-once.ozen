@@ -1,0 +1,10 @@
+// args: check
+recipe salad(servings: 1) {
+  ingredients {
+    onion: 1 pcs
+    tomato: 1 pcs
+  }
+  let diced = onion |> peel |> cut(dice)
+  let both = [diced, tomato]
+  let salad = combine(both)
+}
