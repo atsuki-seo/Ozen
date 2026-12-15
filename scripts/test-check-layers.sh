@@ -43,16 +43,16 @@ EOF
   printf '#include "agents_template.h"\nint main(void) { return ozni_out() + ozni_std_file_count; }\n' > "$r/cli/src/main.c"
   printf 'core/src/base.h\tbase\ncore/src/base.c\tbase\ncore/src/base2.c\tbase\ncore/src/diag_codes.def\tbase\ncore/src/diag_layers.def\tbase\ncore/src/chk.c\tcheck\ncore/src/est.c\tanalysis\ncore/src/out.h\toutput\ncore/src/out.c\toutput\ncore/include/ozen.h\tentry\ncli/src/main.c\tentry\ngen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' \
     > "$r/scripts/layers.txt"
-  printf '# RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON\n' > "$r/scripts/layer-exceptions.txt"
   printf '# NAME<TAB>CALLS<TAB>REASON\n' > "$r/scripts/deciders.txt"
 }
 
-# expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT]
+# expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT [ARG...]]
 expect() {
   local name=$1 want_status=$2 want=$3 want_text=${4:-} status
+  shift $(($# < 4 ? $# : 4))
   cases=$((cases + 1))
   git -C "$r" add -A
-  (cd "$r" && python3 -B "$here/check-layers.py") > "$work/out" 2>&1
+  (cd "$r" && python3 -B "$here/check-layers.py" "$@") > "$work/out" 2>&1
   status=$?
   if ! tail -n 1 "$work/out" | grep -qE -- "$want" || [ "$status" -ne "$want_status" ] ||
      { [ -n "$want_text" ] && ! grep -qF -- "$want_text" "$work/out"; }; then
@@ -60,7 +60,7 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-pass_line='^layers: 11 files, [1-9][0-9]* edges, 0 findings, 0 excepted, 0 stale, 0 malformed$'
+pass_line='^layers: 11 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
 fresh
 expect edge-left 0 "$pass_line"
@@ -77,8 +77,9 @@ expect edge-right 1 ' 1 findings, ' "dir	core/src/chk.c	ozni_out	"
 
 fresh
 printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tP6\tthe call moves with the split\n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-used 0 ' 0 findings, 1 excepted, 0 stale, 0 malformed$'
+printf 'dir\tcore/src/chk.c\tozni_out\tP6\tthe call moves with the split\n' > "$r/scripts/old-exceptions.txt"
+expect finding-fails 1 ' 1 findings, 0 malformed$' "dir	core/src/chk.c	ozni_out	"
+expect no-exceptions-option 2 'unrecognized arguments: --exceptions' '' --exceptions scripts/old-exceptions.txt
 
 fresh
 printf 'static inline int ozni_twice(void) { return 2 * ozni_chk(); }\n' >> "$r/core/src/base.h"
@@ -158,52 +159,6 @@ printf 'gen:other\tcheck\n' >> "$r/scripts/layers.txt"
 expect gen-unknown 1 ' [1-9][0-9]* malformed$' "gen:other"
 
 fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tP6\tnothing uses it\n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-stale 1 ' 0 findings, 0 excepted, 1 stale, 0 malformed$'
-
-fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tP6\n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-malformed 1 ' 0 stale, 1 malformed$'
-
-fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tC\tthe plan of the estimates\n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-plan-c 1 ' 0 stale, 1 malformed$'
-
-fresh
-printf 'dir\tcore/src/chk.c\tozni_out\tP6\t \n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-no-reason 1 ' 0 stale, 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tB\tthe plan of the moves has ended\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-b-malformed 1 ' 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tC1\tthe plan of the rest of the boundary has ended\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-c1-malformed 1 ' 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tP2\tthe plan of the states and effects has ended\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-p2-refused 1 ' 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tP3\tthe plan of the ledger moved its site\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-p3-refused 1 ' 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tP4\tthe plan of the dish type has ended\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-p4-refused 1 ' 1 malformed$'
-
-fresh
-printf 'int ozni_chk2(void) { return ozni_out(); }\n' >> "$r/core/src/chk.c"
-printf 'dir\tcore/src/chk.c\tozni_out\tP5\tthe plan of the models of the estimates has ended\n' >> "$r/scripts/layer-exceptions.txt"
-expect plan-p5-refused 1 ' 1 malformed$'
-
-fresh
 printf 'core/src/base.c\tbase\n' >> "$r/scripts/layers.txt"
 expect layers-duplicate 1 ' [1-9][0-9]* malformed$' "core/src/base.c: listed twice"
 
@@ -218,17 +173,10 @@ printf 'int ozni_chk4(void) { return OZNI_D_SCH_staleWait; }\n' >> "$r/core/src/
 expect diag-outside-layer 1 ' 1 findings, ' "at	core/src/chk.c	OZNI_D_SCH_staleWait	"
 
 fresh
-printf 'OZNI_DIAG(SCH001, SCH, staleWait, ERROR)\n' >> "$r/core/src/diag_codes.def"
-printf 'OZNI_DIAG_LAYER(SCH, SCHEDULE)\n' >> "$r/core/src/diag_layers.def"
-printf 'int ozni_chk4(void) { return OZNI_D_SCH_staleWait; }\n' >> "$r/core/src/chk.c"
-printf 'at\tcore/src/chk.c\tOZNI_D_SCH_staleWait\tP6\tplan 6 moves the check of the schedule\n' >> "$r/scripts/layer-exceptions.txt"
-expect exception-plan-p3 0 ' 0 findings, 1 excepted, 0 stale, 0 malformed$'
-
-fresh
 cp "$here/../core/src/diag_codes.def" "$here/../core/src/diag_layers.def" "$r/core/src/"
 printf 'int ozni_sch(void) { return OZNI_D_ASM_provisionalValue; }\n' > "$r/core/src/sch.c"
 printf 'core/src/sch.c\tschedule\n' >> "$r/scripts/layers.txt"
-expect code-layer-asm007 0 '^layers: 12 files, [1-9][0-9]* edges, 0 findings, 0 excepted, 0 stale, 0 malformed$'
+expect code-layer-asm007 0 '^layers: 12 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
 fresh
 cp "$here/../core/src/diag_codes.def" "$here/../core/src/diag_layers.def" "$r/core/src/"
@@ -265,7 +213,7 @@ sed -i -e '/#include/d' -e 's/ + ozni_est()//' "$r/core/src/out.c"
 printf 'int main(void) { return 0; }\n' > "$r/cli/src/main.c"
 printf '' > "$r/core/src/base.h"
 printf '' > "$r/core/src/out.h"
-expect no-edges 1 '^layers: 11 files, 0 edges, 0 findings, 0 excepted, 0 stale, 0 malformed$'
+expect no-edges 1 '^layers: 11 files, 0 edges, 0 findings, 0 malformed$'
 
 echo "test-check-layers: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
