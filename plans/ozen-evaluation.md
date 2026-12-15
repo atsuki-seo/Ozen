@@ -1380,6 +1380,19 @@ working change §3, §4 and §5 directly.
 - Evaluation pairs: plan4 -> plan5 | off | 508 | 0 | 0 | 0
 - Evaluation pairs: plan4 -> plan5 | declared | 508 | 4 | 0 | 0
 - Evaluation pairs: plan4 -> plan5 | amounts | 248 | 0 | 0 | 0
+- Evaluation: plan6 f74e1b73 | plain | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 14 | 186 | 0 | 47
+- Evaluation: plan6 f74e1b73 | off | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 4 | 196 | 0 | -
+- Evaluation: plan6 f74e1b73 | declared | 508 | 83 | 91 | 16 | 21 | 0 | 5 | 113 | 13 | 6 | 160 | 0 | -
+- Evaluation: plan6 f74e1b73 | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
+- Evaluation check: plan6 f74e1b73 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan6 f74e1b73 | plain | files no entry reaches: none
+- Evaluation check: plan6 f74e1b73 | declared | recipes declared: 32; not declared: none
+- Evaluation check: plan6 f74e1b73 | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
+- Evaluation layer: plan6 f74e1b73 | 627 mutants, 0 changed by the estimates
+- Evaluation pairs: plan5 -> plan6 | plain | 508 | 0 | 0 | 0
+- Evaluation pairs: plan5 -> plan6 | off | 508 | 0 | 0 | 0
+- Evaluation pairs: plan5 -> plan6 | declared | 508 | 0 | 0 | 0
+- Evaluation pairs: plan5 -> plan6 | amounts | 248 | 0 | 0 | 0
 - Changed output: tests/golden/composite/part-forms.ozen | * | `boundC`'s mixture of its bound list `xs` is no longer used by `combine(xs)`, so the raw rice it holds is `SAF001 ["Rice", "raw"]` at `combine(xs)`, as `caseH`'s written list is (D20, S59, R6's second kind)
 - Changed output: tests/golden/linear/list-item-used.ozen | * | new golden: `combine(both)` after `fry(pork, 5 min)` is `LIN001 ["pork"]` at `both`, and the raw pork of the mixture `SAF001`, with the estimates off and with `--emit schedule` (D20, S46, S54)
 - Changed output: tests/golden/linear/list-used-twice.ozen | * | new golden: a second `combine(both)` is one `LIN001 ["diced"]` at `both` (D20, S47)
