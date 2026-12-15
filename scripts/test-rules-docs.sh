@@ -240,6 +240,38 @@ expect min-table-unknown-ingredient "$d" 1 "min-doneness-table: 4 checks, 1 fail
 d=$(new_repo)
 expect min-table-empty-input "$d" 1 "min-doneness-table: 4 checks, 4 failed" min-doneness-table
 
+std_check_repo() {
+  local d f
+  d=$(new_repo)
+  mkdir -p "$d/stdlib" "$d/docs" "$d/reference" "$d/site" "$d/cli"
+  printf 'type Options {\n  check SCH101 tooManyCooks: cooks <= kitchen.floor.capacity else warn\n}\n' > "$d/stdlib/prelude.ozen"
+  printf '  type Options {\n    check SCH101 tooManyCooks: cooks <= kitchen.floor.capacity  else warn\n  }\n' > "$d/docs/concept.md"
+  for f in README.md cli/README.md reference/language.md site/index.html; do
+    printf 'clean\n' > "$d/$f"
+  done
+  printf '%s\n' "$d"
+}
+wrong_check='  check TYP901 tooManyCooks: cooks <= 2 else warn'
+
+d=$(std_check_repo)
+expect std-check-codes-ok "$d" 0 "std-check-codes: 2 checks, 0 failed" std-check-codes
+d=$(std_check_repo); printf '%s\n' "$wrong_check" > "$d/docs/concept.md"
+expect std-check-codes-wrong "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(std_check_repo); printf '  check OZN901 portion: mass <= 400 g else warn\n' > "$d/docs/concept.md"
+expect std-check-codes-own "$d" 0 "std-check-codes: 2 checks, 0 failed" std-check-codes
+d=$(std_check_repo); printf '  check SCH101 bigCrew: cooks <= 2 else warn\n' >> "$d/docs/concept.md"
+expect std-check-codes-name "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(std_check_repo); printf '%s\n' "$wrong_check" >> "$d/reference/language.md"
+expect std-check-codes-reference "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(std_check_repo); printf '<pre>%s</pre>\n' "$wrong_check" >> "$d/site/index.html"
+expect std-check-codes-site "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(std_check_repo); printf '%s\n' "$wrong_check" >> "$d/cli/README.md"
+expect std-check-codes-readme "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(std_check_repo); printf 'type Options {\n}\n' > "$d/stdlib/prelude.ozen"
+expect std-check-codes-empty "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+d=$(new_repo)
+expect std-check-codes-empty-input "$d" 1 "std-check-codes: 2 checks, 2 failed" std-check-codes
+
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
   echo "FAIL unknown-subcommand: exit 0" >&2
