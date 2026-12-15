@@ -333,8 +333,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
   provisional, M missing fields, Q quote mismatches, U provisional without search, F pdf in repo`, and a value that
   cites a source whose kind is none of `primary`, `guide`, `calculation`, `fct` and `provisional` fails (`unknown
   kind: KEY KIND`). A `guide` also needs `publisher`, and its `url`'s host ends with one of the suffixes the checker
-  lists (`.gov`, `.edu`, `.go.jp`, `.ac.jp`, `.lg.jp`, `.gov.uk`, `.ac.uk`, `.gc.ca`), else `guide host: KEY HOST`; a
-  later guide of another country adds its suffix in a commit that names it. The checker's last line is read by
+  lists (`.gov`, `.edu`, `.go.jp`, `.ac.jp`, `.lg.jp`, `.gov.uk`, `.ac.uk`, `.gc.ca`), else `guide host: SOURCE
+  HOST` (once per source, as `missing field:`; fixed at P4-1, the draft said `KEY`); a later guide of another country adds its suffix in a commit that names it. The checker's last line is read by
   `scripts/rules_build.py` (`SOURCES`, `:150`; the pick, `:166`), whose pattern and pick take the new line and the
   new refusals, and `scripts/test-rules-build.sh` (`:90`–`:100`) writes its fake line in the new form. The rule is
   written in `estimates/README.md`, `spec/README.md`'s paragraph on the search log and `docs/concept.md` §12.3,
@@ -583,7 +583,21 @@ warnings are searched again against a wider kind of source, and recorded. The re
   modules outside a section, a file outside §4.6 (added, D10). The outputs that change are the four of §3 and the
   three red goldens (§9); `estimates/names-in-section` is the same at the parent and after.
 - P4-2: each candidate's page can be fetched and quoted (a page that refuses automated retrieval is a `consulted` entry
-  with that reason, as FSIS's was in plan 5).
+  with that reason, as FSIS's was in plan 5). Confirmed at P4-2 (the four searches of 2026-12-16 in the log): the
+  Oregon State page is fetched, but its `3 to 5 minutes` is for crisp-tender onions and its cook time of 15 minutes
+  includes browning; the VA guide is a PDF and was not retrieved. Accepted: NDSU Extension's "A Pocket Guide to
+  Preparing Fruits and Vegetables" (FN1955, reviewed June 2025, HTML), "cook sliced onions for 5 to 7 minutes until
+  tender", as `ndsuPreparingFruitsVegetables`, the source of `Onion`'s `fry.soften: 5..7 min` (was `295..710 s`);
+  `fry.heatUp` and `fry.at` stay provisional (D13: a total time, no thickness in mm or cm). Refused or not usable:
+  New Mexico State's onion page (`6 to 9 minutes` sautéed, for `¼-inch` slices, and the boiling times of whole
+  onions, which D13 keeps out of a section with a model), UMass Amherst's onion page (HTTP 403), the recipes of
+  USDA MyPlate Kitchen, MAFF and cities (recipes, not guides), the energy-saving pages of public bodies (no time to
+  the boil), a page on a university's domain with no author (not a guide), and the prefectures' shipping standards
+  (PDF, by weight). Nothing was found for `simmer.soften`, `simmer.heatUp`, `riseTime.high` or the three
+  thicknesses, which stay provisional with their searches. The language has no inch unit, so a guide's size in
+  inches cannot be written as the guide writes it (D13). With the guide's total in `soften` and the provisional
+  `heatUp` of `5..10 s` added, a 3 mm onion fried for 5 minutes gets `EST013` (`305..430 s`), where the range start
+  gave nothing (`300..720 s`).
 
 ---
 
@@ -1100,7 +1114,7 @@ and the green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D1).
 | P3-3 | P3-1, P3-2 | — (push) |
 | P4-1 | P3-3 | `tools/stdcheck/sources.py`, `scripts/test-stdcheck.sh`, `scripts/rules_build.py` (`SOURCES`, the pick), `scripts/test-rules-build.sh`, `estimates/README.md`, `spec/README.md`, `docs/concept.md` (one paragraph each) |
 | P4-2 | P4-1 | `spec/sources/search-log.yaml`, `estimates/sources.ozen`, `estimates/ingredients.ozen`, `estimates/prelude.ozen` |
-| P4-3 | P4-2 | the expected outputs the values move, this file (§9) |
+| P4-3 | P4-2 | the expected outputs the values move (24 outputs of `tests/golden`, `samples/T4/expect.yaml`), this file (§9) |
 | P4-4 | P4-3 | — (push) |
 | P5-1 | P4-4 | this file; for its findings, the files of the part they concern |
 | P5-2 | P5-1 | this file (§9) |
@@ -1119,7 +1133,7 @@ run beside P3-1 once P3-1's behaviour is fixed (its documents name only the rule
 
 - The words a cook reads for `dissolve`, in English and Japanese (D8; the render of `samples/T2`, rendered `Dissolve miso in water, dashi, tofu, wakame.` and `味噌を水、だし、豆腐、わかめに溶き入れる。`; a sentence naming the step, `in step 14`, needs a change of the renderer); that the diner's errors stay is pinned by `safety/diner-allergy-kept` — Reason a command cannot decide: whether a sentence reads well to a cook is a person's reading, which the goldens pin but do not judge.
 - Whether to remove `enum Hardness` and `property nominalCutSize` from the package now that the language does not see them, with the codes that check `nominalCutSize` (`EST010`, `EST012`) — Reason a command cannot decide: a removal of a name and of two codes is the owner's choice of what the package keeps (§1, D10).
-- Each guide accepted in P4-2 and each refused: whether the page is a cooking guide in D12's sense and one the owner trusts for a cooking time — Reason a command cannot decide: `G-STD-SOURCES` checks the fields, the host's suffix and the quote's numbers, not what kind of page a host serves.
+- Each guide accepted in P4-2 and each refused (§3.1, P4-2: NDSU Extension's guide accepted for the fried onion; Oregon State's and New Mexico State's onion pages not used): whether the page is a cooking guide in D12's sense and one the owner trusts for a cooking time — Reason a command cannot decide: `G-STD-SOURCES` checks the fields, the host's suffix and the quote's numbers, not what kind of page a host serves.
 - A default of a field typed `AllergenKind` in a project's `type` is not checked (§3, probe `p7now/ak`), and a name inside an estimates section that resolves to nothing is `NAM001` whatever the estimates' setting (§1): whether a later plan takes them — Reason a command cannot decide: both are choices of scope for the next plan.
 - The judging sheet of the plain table at the range end (`$EVAL/eval.sh --sheet HEAD`), as plan 6 handed on — Reason a command cannot decide: whether a rewrite is a plausible mistake is a person's judgement.
 
@@ -1156,6 +1170,31 @@ working change §3, §4 and §5 directly.
 - Evaluation check: plan7 3506c08f | declared | recipes declared: 32; not declared: none
 - Evaluation check: plan7 3506c08f | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
 - Evaluation layer: plan7 3506c08f | 622 mutants, 0 changed by the estimates
+- Changed output: <global> | debug.embedded-estimates | the package prints the new source `ndsuPreparingFruitsVegetables` and the fried onion's `soften: 5..7 min` cited to it (D13, D14, S41)
+- Changed output: renderers/test/inputs/until.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: samples/T4 --entry karubiDon | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: samples/T4 --entry rawKarubi | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: samples/T4 --kitchen home --entry karubiDon | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/actions/requires-auto.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/cue/fragrant.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/cue/json.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/estimates/line-unsourced.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/estimates/liquid-dry.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/estimates/rise-fry.ozen | * | the `ASM010` time of the fried onion and the schedule's critical path move (`305..430 s` at 3 mm, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/estimates/written-until.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/ir/text-dump-format.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/names/arity-duplicate.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/names/arity-unknown.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/names/unit-recipe-name.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/pipe/first-arg.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/pipe/named-only.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/record/origin-duration.ozen | * | the range of the fried onion's `EST013` and its `ASM010` time move (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/record/schedule-estimate.ozen | * | the `ASM010` time of the fried onion and the schedule's critical path move (`305..430 s` at 3 mm, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/record/vague-argument-off.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/record/vague-argument.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/silent/mixture-effects.ozen | * | the range of the fried onion's `EST013` moves (at 3 mm `305..430 s`, was `300..720 s`); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/std/prelude-contents.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
+- Changed output: tests/golden/until/fry-golden.ozen | * | a 3 mm onion fried for `300 s` is now `EST013` (`305..430 s`; the range start's `300..720 s` reached it); the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`), so the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables` (D13, D14, S41)
 - Evaluation pairs: plan6 -> plan7 | plain | 483 | 0 | 0 | 0
 - Evaluation pairs: plan6 -> plan7 | off | 483 | 0 | 0 | 0
 - Evaluation pairs: plan6 -> plan7 | declared | 483 | 12 | 12 | 0
