@@ -12,7 +12,9 @@ import yaml
 from common import Defs, fmt, quantity, source_of, take_module, walk_values
 
 REQUIRED = {"primary": ("url", "title", "retrieved", "location", "quote"),
-            "guide": ("url", "title", "retrieved", "location", "quote", "publisher")}
+            "guide": ("url", "title", "retrieved", "location", "quote", "publisher"),
+            "calculation": ("title", "basis")}
+NUMBERS = {"primary": "quote", "guide": "quote", "calculation": "basis"}
 KINDS = ("primary", "guide", "calculation", "fct", "provisional")
 GUIDE_HOSTS = (".gov", ".edu", ".go.jp", ".ac.jp", ".lg.jp", ".gov.uk", ".ac.uk", ".gc.ca")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -76,7 +78,7 @@ def main(argv):
         refused = japanese_reasons(text)
         for line, date in refused:
             print(f"reason not in English: {line} {date}", file=sys.stderr)
-    counts = {"primary": 0, "guide": 0}
+    counts = {"primary": 0, "guide": 0, "calculation": 0}
     provisional = missing = mismatches = unsearched = unknown = hosts = 0
     checked = set()
     for d in defs.all:
@@ -110,12 +112,13 @@ def main(argv):
                         hosts += 1
                         print(f"guide host: {src} {host or '-'}", file=sys.stderr)
                 q = quantity(value["text"])
-                nums = quote_numbers(entry.get("quote", ""))
+                nums = quote_numbers(entry.get(NUMBERS[kind], ""))
                 if q is None or q[0] not in nums or q[1] not in nums:
                     mismatches += 1
                     print(f"quote mismatch: {key} = {value['text']!r}", file=sys.stderr)
     pdfs = subprocess.run(["git", "ls-files", "*.pdf"], capture_output=True, text=True, cwd=ROOT).stdout.split()
-    print(f"sources: {counts['primary']} primary, {counts['guide']} guide, {provisional} provisional, "
+    print(f"sources: {counts['primary']} primary, {counts['guide']} guide, {counts['calculation']} calculation, "
+          f"{provisional} provisional, "
           f"{missing} missing fields, {mismatches} quote mismatches, {unsearched} provisional without search, "
           f"{len(pdfs)} pdf in repo")
     return 1 if missing or mismatches or unsearched or pdfs or empty or refused or unknown or hosts else 0

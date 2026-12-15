@@ -41,7 +41,8 @@ Refuse rates come from the Standard Tables of Food Composition in Japan
 provisional ranges, and [`spec/sources/search-log.yaml`](sources/search-log.yaml)
 records the search for each of them. A primary source, or a cooking guide that a
 government, a public body or a university publishes (a source of the kind `guide`), replaces a
-provisional range when its quote holds the value's numbers. A search's `reason` is written in
+provisional range when its quote holds the value's numbers; a calculation (a source of the kind
+`calculation`) does when its `basis`, the sentence of the calculation, holds them. A search's `reason` is written in
 English, and `tools/stdcheck/sources.py` refuses one that is not; its queries and consulted
 titles stay as they were typed and read.
 

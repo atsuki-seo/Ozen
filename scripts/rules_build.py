@@ -147,12 +147,12 @@ def sched_check(r):
            r"^schedcheck: ([1-9][0-9]*) schedules, 0 violations$", r"^violation: |Error")
 
 
-SOURCES = (r"^sources: ([0-9]+) primary, ([0-9]+) guide, ([0-9]+) provisional, 0 missing fields, "
+SOURCES = (r"^sources: ([0-9]+) primary, ([0-9]+) guide, ([0-9]+) calculation, ([0-9]+) provisional, 0 missing fields, "
            r"0 quote mismatches, 0 provisional without search, 0 pdf in repo$")
 
 
 def std_sources(r):
-    """The sources of the standard library and of the estimates: at least one value is sourced, primary, guide or provisional."""
+    """The sources of the standard library and of the estimates: at least one value is sourced, primary, guide, calculation or provisional."""
     definitions(r)
     for label, extra in (("sources", []), ("sources of estimates", ["--module", "estimates"])):
         out, status = run(["python3", "-B", "tools/stdcheck/sources.py"] + extra +

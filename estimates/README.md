@@ -51,7 +51,8 @@ extension service included) publishes. A guide names its `publisher`, and the ho
 ends with a public body's suffix that `tools/stdcheck/sources.py` lists (`.gov`, `.edu`,
 `.go.jp`, `.ac.jp`, `.lg.jp`, `.gov.uk`, `.ac.uk`, `.gc.ca`); a cookbook, a recipe site, a
 magazine's test kitchen and an encyclopedia are not guides. Either kind's `quote` holds the
-numbers of each value that cites it. A guide gives a total time for a food prepared one way, so
+numbers of each value that cites it; a source of the kind `calculation` names its `title` and
+its `basis`, the sentence of the calculation, which holds them in the same way. A guide gives a total time for a food prepared one way, so
 its time becomes a section's `soften` (or `done` without a model), and `heatUp` stays
 provisional. `waitLimit` cites a primary source, whose `quote` holds the value's numbers. Every other value
 (each time, `at`, `thickness`, and each entry of `nominalCutSize` and `riseTime`) is
