@@ -30,7 +30,7 @@ ozni_index ozni_defcheck_intern(checker *k, const char *z) {
 
 bool ozni_defcheck_find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out) {
   ozni_index m, d;
-  if (!ozni_project_find(k->pr, from, name, &m, &d)) {
+  if (!(k->r.estimates ? ozni_project_find_estimates : ozni_project_find)(k->pr, from, name, &m, &d)) {
     return false;
   }
   const ozni_module *dm = ozni_project_module(k->pr, m);
@@ -1258,7 +1258,8 @@ static bool allows(const annotation_row *row, annotation_target at) {
 static bool std_declares(const checker *k, ozni_index name, const char *type) {
   for (ozni_index mi = 0; mi < ozni_table_count(k->pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(k->pr, mi);
-    for (ozni_index d = 0; m->is_std && d < ozni_table_count(m->defs); d++) {
+    bool seen = m->is_std && (k->r.estimates || !ozni_project_packaged(k->pr, mi));
+    for (ozni_index d = 0; seen && d < ozni_table_count(m->defs); d++) {
       const ozni_def *def = ozni_table_get(m->defs, d);
       if (def->name == name && ozni_strcmp(ozni_decl_word(nd(k, m->file, def->node)->kind), type) == 0) {
         return true;
@@ -1379,8 +1380,11 @@ static void annotated(checker *k, ozni_index node, ozni_index parent, bool props
     if (cn->kind == OZNI_N_Annotation) {
       annotation(k, c, target_of(k, node, parent, props), record, &serving);
     } else if (depth < 256 && !(cn->kind == OZNI_N_Section && is(name, "meta"))) {
-      bool values = cn->kind == OZNI_N_Section && (is(name, "props") || is(name, "estimates"));
+      bool section = cn->kind == OZNI_N_Section && is(name, "estimates"), outer = k->r.estimates;
+      bool values = cn->kind == OZNI_N_Section && (is(name, "props") || section);
+      k->r.estimates = outer || section;
       annotated(k, c, node, props || values, record, depth + 1);
+      k->r.estimates = outer;
     }
   }
 }

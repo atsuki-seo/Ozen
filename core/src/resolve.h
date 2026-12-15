@@ -57,6 +57,7 @@ typedef struct ozni_project {
   ozni_table *modules;
   ozni_table *packages;
   ozni_table *values;
+  ozni_table *packaged_values;
   ozni_table *sections;
   ozni_index root_pkg;
   ozni_index std_pkg;
@@ -104,6 +105,7 @@ typedef struct ozni_resolver {
   ozni_table *scope;
   bool in_entry;
   uint32_t depth;
+  bool estimates;
 } ozni_resolver;
 
 [[nodiscard]] bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_project *pr);
@@ -111,6 +113,9 @@ const ozni_module *ozni_project_module(const ozni_project *pr, ozni_index i);
 bool ozni_render_modules(const ozni_project *pr, ozni_buf *b);
 bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                        ozni_index *out_def);
+bool ozni_project_find_estimates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+                                 ozni_index *out_def);
+bool ozni_project_packaged(const ozni_project *pr, ozni_index mod);
 bool ozni_project_find_unit(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                             ozni_index *out_def);
 bool ozni_project_estimates(const ozni_project *pr, ozni_index file, ozni_index node, ozni_index *out_file,

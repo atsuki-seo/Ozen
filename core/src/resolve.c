@@ -486,10 +486,16 @@ static void report_reserved(ozni_project *pr, ozni_index file, const ozni_node *
   diag_node(pr, OZNI_D_NAM_reservedName, file, n, &name, 1);
 }
 
-static void collect_values(ozni_project *pr, ozni_index file, const ozni_node *decl) {
+bool ozni_project_packaged(const ozni_project *pr, ozni_index mod) {
+  return pr->estimates_from != NONE && mod >= pr->estimates_from &&
+         (pr->estimates_to == NONE || mod < pr->estimates_to);
+}
+
+static void collect_values(ozni_project *pr, ozni_index mi, ozni_index file, const ozni_node *decl) {
+  ozni_table *to = ozni_project_packaged(pr, mi) ? pr->packaged_values : pr->values;
   for (ozni_index v = decl->first; v != 0; v = node(pr, file, v)->next) {
     const ozni_node *vn = node(pr, file, v);
-    if (vn->kind == OZNI_N_Value && !ozni_table_push(pr->values, &vn->text, nullptr)) {
+    if (vn->kind == OZNI_N_Value && !ozni_table_push(to, &vn->text, nullptr)) {
       pr->c->oom = true;
     }
   }
@@ -533,7 +539,7 @@ static void collect_item(ozni_project *pr, ozni_index mi, ozni_index file, ozni_
     M(pr, mi)->has_menu = true;
   }
   if (n->kind == OZNI_N_Axis || n->kind == OZNI_N_Enum) {
-    collect_values(pr, file, n);
+    collect_values(pr, mi, file, n);
   }
   if (names_decl(n->kind) && n->text != 0) {
     add_def(pr, mi, n->text, item, n->local);
@@ -598,6 +604,9 @@ static void resolve_imports(ozni_project *pr, ozni_index mi) {
     }
     ozni_str q = str_of(c, imp->text);
     ozni_index target = resolve_module_name(pr, mi, q);
+    if (target != NONE && ozni_project_packaged(pr, target) && !ozni_project_packaged(pr, mi)) {
+      target = NONE;
+    }
     if (target == NONE) {
       diag_node(pr, OZNI_D_NAM_unknownModule, file, imp, &q, 1);
       continue;
@@ -967,6 +976,15 @@ static bool scope_has(const walker *w, ozni_index name) {
   return false;
 }
 
+static bool has_value(const ozni_table *values, ozni_index name) {
+  for (ozni_index v = 0; v < ozni_table_count(values); v++) {
+    if (*(const ozni_index *)ozni_table_get(values, v) == name) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static found find_global(const walker *w, ozni_index name, ozni_index *other_mod) {
   const ozni_project *pr = w->pr;
   const ozni_module *m = ozni_table_get(pr->modules, w->mod);
@@ -1000,17 +1018,16 @@ static found find_global(const walker *w, ozni_index name, ozni_index *other_mod
       return (found){F_DEF, pr->prelude, d};
     }
   }
-  ozni_index em = packaged_def(pr, w->mod, name, &d);
+  bool estimates = w->estimates || ozni_project_packaged(pr, w->mod);
+  ozni_index em = estimates ? packaged_def(pr, w->mod, name, &d) : NONE;
   if (em != NONE) {
     return (found){F_DEF, em, d};
   }
   if (is_builtin(str_of(pr->c, name))) {
     return (found){F_OTHER, NONE, NONE};
   }
-  for (ozni_index v = 0; v < ozni_table_count(pr->values); v++) {
-    if (*(const ozni_index *)ozni_table_get(pr->values, v) == name) {
-      return (found){F_OTHER, NONE, NONE};
-    }
+  if (has_value(pr->values, name) || (estimates && has_value(pr->packaged_values, name))) {
+    return (found){F_OTHER, NONE, NONE};
   }
   return (found){F_NONE, NONE, NONE};
 }
@@ -1563,7 +1580,7 @@ static void bind_extended(walker *w, const ozni_node *n) {
 
 static void resolve_bodies(ozni_project *pr, ozni_index mi) {
   ozni_module *m = M(pr, mi);
-  walker w = {pr, mi, &pr->asts[m->file], nullptr, false, 0};
+  walker w = {pr, mi, &pr->asts[m->file], nullptr, false, 0, false};
   for (ozni_index d = 0; d < ozni_table_count(m->defs) && !pr->c->oom; d++) {
     ozni_index dn = def_at(m, d)->node;
     const ozni_node *n = node(pr, m->file, dn);
@@ -1602,7 +1619,7 @@ static void resolve_bodies(ozni_project *pr, ozni_index mi) {
 
 bool ozni_resolver_init(ozni_project *pr, ozni_index mod, ozni_resolver *r) {
   ozni_table *scope = ozni_table_new(pr->c->arena, sizeof(scope_entry));
-  *r = (ozni_resolver){pr, mod, &pr->asts[M(pr, mod)->file], scope, false, 0};
+  *r = (ozni_resolver){pr, mod, &pr->asts[M(pr, mod)->file], scope, false, 0, false};
   if (scope == nullptr) {
     pr->c->oom = true;
   }
@@ -1742,9 +1759,10 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   pr->modules = ozni_table_new(c->arena, sizeof(ozni_module));
   pr->packages = ozni_table_new(c->arena, sizeof(ozni_package));
   pr->values = ozni_table_new(c->arena, sizeof(ozni_index));
+  pr->packaged_values = ozni_table_new(c->arena, sizeof(ozni_index));
   pr->sections = ozni_table_new(c->arena, sizeof(ozni_estimates_section));
   if (all == nullptr || pr->asts == nullptr || pr->modules == nullptr || pr->packages == nullptr ||
-      pr->values == nullptr || pr->sections == nullptr) {
+      pr->values == nullptr || pr->packaged_values == nullptr || pr->sections == nullptr) {
     return false;
   }
   for (size_t i = 0; i < nuser; i++) {
@@ -1885,8 +1903,8 @@ static bool find_qualified(const ozni_project *pr, const ozni_module *m, ozni_st
   return false;
 }
 
-static bool find_named(const ozni_project *pr, ozni_index mod, ozni_index name, bool unit, ozni_index *out_mod,
-                       ozni_index *out_def) {
+static bool find_named(const ozni_project *pr, ozni_index mod, ozni_index name, bool unit, bool estimates,
+                       ozni_index *out_mod, ozni_index *out_def) {
   const ozni_module *m = ozni_table_get(pr->modules, mod);
   ozni_str q = str_of(pr->c, name);
   if (ozni_memchr(q.p, '.', q.len) != nullptr) {
@@ -1922,7 +1940,7 @@ static bool find_named(const ozni_project *pr, ozni_index mod, ozni_index name, 
       return true;
     }
   }
-  ozni_index em = packaged_def(pr, mod, name, &d);
+  ozni_index em = estimates || ozni_project_packaged(pr, mod) ? packaged_def(pr, mod, name, &d) : NONE;
   if (em != NONE && (!unit || is_unit(pr, em, d))) {
     *out_mod = em;
     *out_def = d;
@@ -1933,12 +1951,17 @@ static bool find_named(const ozni_project *pr, ozni_index mod, ozni_index name, 
 
 bool ozni_project_find(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                        ozni_index *out_def) {
-  return find_named(pr, mod, name, false, out_mod, out_def);
+  return find_named(pr, mod, name, false, false, out_mod, out_def);
+}
+
+bool ozni_project_find_estimates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
+                                 ozni_index *out_def) {
+  return find_named(pr, mod, name, false, true, out_mod, out_def);
 }
 
 bool ozni_project_find_unit(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *out_mod,
                             ozni_index *out_def) {
-  return find_named(pr, mod, name, true, out_mod, out_def);
+  return find_named(pr, mod, name, true, false, out_mod, out_def);
 }
 
 size_t ozni_project_candidates(const ozni_project *pr, ozni_index mod, ozni_index name, ozni_index *mods,

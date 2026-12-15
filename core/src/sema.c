@@ -734,7 +734,7 @@ static bool defined_anywhere(sema *s, ozni_index name) {
   bool found = false;
   for (ozni_index mi = 0; !found && mi < ozni_table_count(s->pr->modules); mi++) {
     s->mod = mi;
-    found = ozni_sema_find_def(s, name, &file, &node);
+    found = !ozni_project_packaged(s->pr, mi) && ozni_sema_find_def(s, name, &file, &node);
   }
   s->mod = saved;
   return found;
@@ -3190,7 +3190,9 @@ static bool pickable(sema *s, ozni_index name) {
   bool found = false;
   for (ozni_index mi = 0; !found && mi < ozni_table_count(s->pr->modules); mi++) {
     s->mod = mi;
-    ozni_node_kind kind = ozni_sema_find_def(s, name, &file, &node) ? nd(s, file, node)->kind : OZNI_N_Name;
+    ozni_node_kind kind = !ozni_project_packaged(s->pr, mi) && ozni_sema_find_def(s, name, &file, &node)
+                              ? nd(s, file, node)->kind
+                              : OZNI_N_Name;
     found = kind == OZNI_N_Recipe || kind == OZNI_N_Ingredient || kind == OZNI_N_Alias;
   }
   s->mod = saved;
@@ -5170,7 +5172,13 @@ bool ozni_sema_dims(sema *s, const char *over, const char *under, ozni_dimvec *o
 }
 
 bool ozni_sema_find(sema *s, const char *name, ozni_index *file, ozni_index *node) {
-  return ozni_sema_find_def(s, named(s, name), file, node);
+  ozni_index m, d;
+  if (!ozni_project_find_estimates(s->pr, s->mod, named(s, name), &m, &d)) {
+    return false;
+  }
+  *file = mod_at(s, m)->file;
+  *node = def_at(s, m, d)->node;
+  return true;
 }
 
 static bool kitchen_read(const sema *s, const ozni_node *n) {
