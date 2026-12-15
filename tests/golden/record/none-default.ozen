@@ -1,0 +1,31 @@
+// args: check --record
+enum Shade { light, dark }
+action steep(x: Food, time: Time, cover: Shade? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+action warmMaybe(x: Food, time: Time? = 1 min) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes 1 min
+}
+action tidy(x: Food, mode: Cleanup = none) -> x {
+  uses hands; takes 1 min
+  waits: true
+}
+action warmFor(x: Food, time: Time? = none, heat: Heat) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+recipe steeped(servings: 2) {
+  ingredients {
+    milk: 200 ml
+    pork: 200 g
+    carrot: 1 pcs
+    onion: 1 pcs
+    chicken: 200 g
+  }
+  let left = steep(milk, 5 min)
+  let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+  let ranged = warmMaybe(cut(peel(carrot), slice, size: 3 mm))
+  let tidied = tidy(cut(peel(onion), slice, size: 3 mm))
+  let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+  let untimed = warmFor(tidied, heat: low)
+  let dish = mix([left, written, ranged, timed, untimed])
+}

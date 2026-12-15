@@ -1,0 +1,21 @@
+error REC004 positionMissing none-default.ozen:16:8-16:15 args=["servings"]: position missing
+error REC005 sourceMissing none-default.ozen:16:8-16:15 args=["steeped"]: source missing
+error REC004 positionMissing none-default.ozen:18:5-18:17 args=["milk"]: position missing
+error REC004 positionMissing none-default.ozen:19:5-19:16 args=["pork"]: position missing
+error REC004 positionMissing none-default.ozen:20:5-20:18 args=["carrot"]: position missing
+error REC004 positionMissing none-default.ozen:21:5-21:17 args=["onion"]: position missing
+error REC004 positionMissing none-default.ozen:22:5-22:19 args=["chicken"]: position missing
+error REC004 positionMissing none-default.ozen:24:3-24:32 args=["steep"]: position missing
+error REC004 positionMissing none-default.ozen:25:3-25:72 args=["cut"]: position missing
+error REC004 positionMissing none-default.ozen:26:3-26:63 args=["peel"]: position missing
+error REC002 defaultArgument none-default.ozen:26:16-26:63 args=["warmMaybe", "time", "1 min"]: default argument
+error REC004 positionMissing none-default.ozen:27:3-27:57 args=["peel"]: position missing
+error REC002 defaultArgument none-default.ozen:27:16-27:57 args=["tidy", "mode", "none"]: default argument
+error REC004 positionMissing none-default.ozen:28:3-28:91 args=["cut"]: position missing
+error REC002 defaultArgument none-default.ozen:28:15-28:91 args=["warmFor", "time", "none"]: default argument
+warning SCH012 durationUnknown none-default.ozen:28:15-28:91 args=["warmFor"]: duration unknown
+error REC004 positionMissing none-default.ozen:29:3-29:43 args=["warmFor"]: position missing
+error REC002 defaultArgument none-default.ozen:29:17-29:43 args=["warmFor", "time", "none"]: default argument
+error REC004 positionMissing none-default.ozen:30:3-30:58 args=["mix"]: position missing
+result error errors=18 warnings=1 infos=0
+exit 1
