@@ -925,7 +925,9 @@ result error errors=1 warnings=0 infos=1
 A diagnostic of `SAF` keeps its severity: `allow`, `warn` and the options lower neither
 `undercooked` and `soilServed` nor hide the warning `lightlyCooked`, and an `allow` or a `warn`
 that tries is `fixedSeverity` (SAF002), at the annotation or, for a flag or the options, at the
-start of the file.
+start of the file. So do the `axisValue`, `unknownArgument` and `arity` of the argument of the
+std's `Allergen` (`Allergen<wheet>`), and a dependency's is shown to the project, as its `SAF`
+errors are.
 
 ## Whole sizes
 
@@ -1603,8 +1605,15 @@ A parent gives one argument per parameter, bare or named by the parameter
 (`Allergen<kind: wheat>`). An argument whose parameter's type is an enum and that is not one
 value of that enum is `axisValue` (TYP013), with the enum and the argument as written, and the
 food carries no allergen from it; an argument beyond the parameters, or named by none, is
-`unknownArgument` (NAM013). An argument whose parameter's type is not an enum is not checked,
-and a trait written in a requirement (a dish's `food: Allergen<egg>`) is not read:
+`unknownArgument` (NAM013); a parameter that no argument gives (a parent `Allergen`, or a
+part's `traits: Allergen`) is `arity` (NAM012) at the trait, and the food carries no allergen
+from it. The enum is the one the trait's module sees, so a program's own `enum AllergenKind`
+does not widen the std's. These three diagnostics of the std's `Allergen` keep their severity
+as a diagnostic of `SAF` does ([Annotations](#annotations)); those of a program's own trait do
+not. An argument whose parameter's type is not an enum is not checked, and a trait written in a
+requirement (a dish's `food: Allergen<egg>`) is not read. The allergen of a trait's parent
+reaches every food of the trait: with `trait Gluten : Allergen<wheat>`, a food `: Grain, Gluten`
+carries `wheat`, as it would carry `Hazard`:
 
 <!-- file: bars.ozen -->
 ```ozen
@@ -1614,13 +1623,17 @@ ingredient Bar : Grain, Allergen<wheet> {
 ingredient Wafer : Grain, Allergen<wheat, milk> {
   axes: doneness, form, surface, temp
 }
+ingredient Roll : Grain, Allergen {
+  axes: doneness, form, surface, temp
+}
 ```
 
 <!-- run: ozen check bars.ozen -->
 ```text
 error TYP013 axisValue bars.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
 error NAM013 unknownArgument bars.ozen:4:43-4:47 args=["Allergen", "milk"]: unknown argument
-result error errors=2 warnings=0 infos=0
+error NAM012 arity bars.ozen:7:26-7:34 args=["Allergen", "kind"]: arity
+result error errors=3 warnings=0 infos=0
 ```
 
 **`axis`**: `axis NAME : { values }` declares an axis whose food has one value at a time, and
@@ -1892,8 +1905,8 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
 `strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
-([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF` keeps its severity
-(`fixedSeverity`, SAF002).
+([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, or of the argument of
+`Allergen`, keeps its severity (`fixedSeverity`, SAF002).
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
 takes one of them. On a recipe they apply where its dish is plated. `@chilled` and `@frozen`
