@@ -39,6 +39,7 @@ OZNI_LANG(Cleanup, enum, _, "The enum of the option that says when the tools are
 OZNI_LANG(Preference, enum, _, "The enum of the option that orders the schedules to prefer.")
 OZNI_LANG(StrictMode, enum, _, "The enum of the option that turns the strict diagnostics into errors.")
 OZNI_LANG(EstimatesMode, enum, _, "The enum of the option that turns the estimates on or off.")
+OZNI_LANG(AllergenKind, enum, _, "The enum of the kinds of allergen: a value checked against it that it lacks keeps its severity, as SAF's do.")
 OZNI_LANG(ServeTemp, enum, _, "The enum of the field serve of a dish, whose values are values of temp.")
 
 OZNI_LANG(Mixture, ingredient, _, "The type of the food that combining foods makes.")
@@ -54,6 +55,7 @@ OZNI_LANG(wipe, action, _, "An action that needs no duration of its own, and the
 OZNI_LANG(Kitchen, type, _, "The type that the sections of a kitchen are checked against.")
 OZNI_LANG(Options, type, _, "The type that the fields of an options block are checked against.")
 OZNI_LANG(Pick, type, _, "The type of the elements of a diner's picks, each a name of a recipe or of a bought food.")
+OZNI_LANG(Diner, type, _, "The type of a diner: a field it lacks keeps its severity, so a misspelt allergies is not hidden.")
 OZNI_LANG(EquipmentSpec, type, _, "The fields of a kitchen entry whose kind has no type of its own.")
 OZNI_LANG(VesselSpec, type, _, "The fields of a tableware entry whose vessel has no type of its own.")
 OZNI_LANG(FloorSpec, type, _, "The fields of a kitchen entry of the kind Floor, found by the suffix Spec.")

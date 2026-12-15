@@ -2412,15 +2412,38 @@ static bool optional_type(const sema *s, ozni_index tfile, ozni_index tnode) {
   return false;
 }
 
+static bool std_decl(sema *s, ozni_index df, ozni_index dn, ozni_node_kind kind, const char *lang) {
+  return nd(s, df, dn)->kind == kind && str_is(S(s, nd(s, df, dn)->text), lang) &&
+         mod_at(s, mod_of_file(s, df))->is_std;
+}
+
+static bool allergen_kind_type(sema *s, ozni_index tfile, ozni_index tnode) {
+  ozni_index range, df, dn;
+  const ozni_node *bn = nd(s, tfile, base_type(s, tfile, tnode, &range));
+  return bn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, tfile, bn->text, &df, &dn) &&
+         std_decl(s, df, dn, OZNI_N_Enum, LANG(AllergenKind));
+}
+
+static void fixed_since(sema *s, ozni_index from) {
+  for (ozni_index k = from; k < ozni_table_count(s->c->diags); k++) {
+    ((ozni_diag *)ozni_table_at(s->c->diags, k))->fixed = true;
+  }
+}
+
 static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index tfile, ozni_index tnode,
                         ozni_index name) {
   const ozni_node *tn = nd(s, tfile, tnode), *vn = nd(s, vfile, vnode);
+  ozni_index from = ozni_table_count(s->c->diags);
   if (vn->kind == OZNI_N_Unstated || vn->kind == OZNI_N_Vague) {
     return true;
   }
   if (tn->kind == OZNI_N_ListType) {
     if (vn->kind != OZNI_N_List) {
-      return sort_mismatch(s, "List", vfile, vnode);
+      sort_mismatch(s, "List", vfile, vnode);
+      if (allergen_kind_type(s, tfile, tn->first)) {
+        fixed_since(s, from);
+      }
+      return false;
     }
     bool all = true;
     for (ozni_index c = vn->first; c != 0; c = nd(s, vfile, c)->next) {
@@ -2449,13 +2472,14 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
   if (ozni_sema_dim_index(s, bn->text) >= 0 && not_quantity(s, vfile, vn)) {
     return sort_mismatch(s, "Quantity", vfile, vnode);
   }
-  if (vn->kind == OZNI_N_Construct && declared && nd(s, df, dn)->kind == OZNI_N_Type) {
+  if ((vn->kind == OZNI_N_Construct || vn->kind == OZNI_N_Record) && declared && nd(s, df, dn)->kind == OZNI_N_Type) {
     const ozni_node *rec = nd(s, vfile, vnode);
-    if (!defined_anywhere(s, rec->text)) {
+    if (vn->kind == OZNI_N_Construct && !defined_anywhere(s, rec->text)) {
       ozni_str arg = S(s, rec->text);
       ozni_sema_diag(s, OZNI_D_NAM_undefined, vfile, rec->span.start, rec->span.start + arg.len, &arg, 1);
       return false;
     }
+    bool diner = std_decl(s, df, dn, OZNI_N_Type, LANG(Diner));
     for (ozni_index c = rec->first; c != 0; c = nd(s, vfile, c)->next) {
       const ozni_node *cn = nd(s, vfile, c);
       ozni_index ff, fn;
@@ -2464,7 +2488,11 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
       }
       if (!type_field(s, df, dn, cn->text, &ff, &fn, 0)) {
         ozni_str args[2] = {S(s, bn->text), S(s, cn->text)};
+        ozni_index at = ozni_table_count(s->c->diags);
         diag_node(s, OZNI_D_NAM_unknownArgument, vfile, cn, args, 2);
+        if (diner) {
+          fixed_since(s, at);
+        }
       } else if (cn->first != 0 && field_type_node(s, ff, fn) != 0) {
         check_value(s, vfile, cn->first, ff, field_type_node(s, ff, fn), cn->text);
       }
@@ -2486,6 +2514,9 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
     if (!found) {
       ozni_str args[2] = {S(s, bn->text), src_text(s, vfile, vn)};
       diag_node(s, OZNI_D_TYP_axisValue, vfile, vn, args, 2);
+      if (std_decl(s, df, dn, OZNI_N_Enum, LANG(AllergenKind))) {
+        fixed_since(s, from);
+      }
       return false;
     }
   }
