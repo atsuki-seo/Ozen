@@ -4203,6 +4203,20 @@ static bool param_has_default(sema *s, ozni_index afile, ozni_index pnode) {
   return false;
 }
 
+static bool none_default(sema *s, ozni_index afile, ozni_index pnode) {
+  ozni_index ptype = field_type_node(s, afile, pnode);
+  if (ptype == 0 || !optional_type(s, afile, ptype)) {
+    return false;
+  }
+  for (ozni_index c = nd(s, afile, pnode)->first; c != 0; c = nd(s, afile, c)->next) {
+    if (nd(s, afile, c)->kind == OZNI_N_Default && nd(s, afile, c)->first != 0) {
+      const ozni_node *v = nd(s, afile, nd(s, afile, c)->first);
+      return v->kind == OZNI_N_Name && str_is(S(s, v->text), "none");
+    }
+  }
+  return false;
+}
+
 static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until_time) {
   if (!set) {
     return has_default ? RO_DEFINITION : until_time ? RO_UNSTATED : RO_NULL;
@@ -4222,10 +4236,10 @@ static void rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_inde
   uint8_t time_origin = RO_NULL;
   bool has_time = false;
   for (uint32_t k = 0; k < np; k++) {
-    if (!quantity_param(s, afile, pnodes[k])) {
+    bool is_time = (dur >> k & 1) != 0;
+    if (!quantity_param(s, afile, pnodes[k]) || (!set[k] && !is_time && none_default(s, afile, pnodes[k]))) {
       continue;
     }
-    bool is_time = (dur >> k & 1) != 0;
     uint8_t o = arg_origin(set[k], &params[k], param_has_default(s, afile, pnodes[k]), is_time && until != nullptr);
     ozni_sema_rslot_add(s, (rslot){RS_ARGUMENT, o, act->text, pnames[k], number, sfile, src});
     if (is_time) {
@@ -4568,7 +4582,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
           params[k] = unknown();
         }
         s->quiet--;
-        if (in_recipe_body(s) && ozni_sema_record_on(s, mod_at(s, s->mod)) && quantity_param(s, afile, pnodes[k])) {
+        if (in_recipe_body(s) && ozni_sema_record_on(s, mod_at(s, s->mod)) && quantity_param(s, afile, pnodes[k]) &&
+            ((dur >> k & 1) != 0 || !none_default(s, afile, pnodes[k]))) {
           ozni_str args[3] = {S(s, act->text), S(s, pnames[k]), src_text(s, afile, nd(s, afile, nd(s, afile, c)->first))};
           diag_node(s, OZNI_D_REC_defaultArgument, file, call, args, 3);
         }
