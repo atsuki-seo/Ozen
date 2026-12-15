@@ -782,8 +782,9 @@ prints `est-version: ok` (11 definitions of `estimates.*`, the same at both buil
 # G-JR-CI, G-JR-PUBLIC, G-JR-RELEASE
 JR=plans/ozen-judgment-repairs.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$JR")
-# G-JR-CI: the ci.yml run of the last commit outside plans/, and the agents.yml run of HEAD
-B=$(git log -1 --format=%H -- ':!plans')
+# G-JR-CI: the ci.yml run of the newest pushed commit with HEAD's files outside plans/, and the agents.yml run of HEAD
+B=""; for c in $(gh run list --workflow ci.yml --branch main --event push -L 20 --json headSha -q '.[].headSha'); do
+  git merge-base --is-ancestor "$c" HEAD 2>/dev/null && git diff --quiet "$c" HEAD -- ':!plans' && { B=$c; break; }; done
 scripts/check-ci-green.sh --sha "$B" --ref refs/heads/main --wait 3000 >/dev/null && c1=ok || c1=failed
 c2=$(gh run list --workflow agents.yml --commit "$(git rev-parse HEAD)" --json conclusion -q '.[0].conclusion')
 [ "$c1" = ok ] && [ "$c2" = success ] && echo "ci: ok" || echo "ci: ci.yml $c1, agents.yml $c2"
