@@ -251,18 +251,19 @@ Parameters:
 ## `dissolve`
 
 ```
-dissolve(x: Food<shell != intact>) -> x<form: dissolved>
+dissolve(x: Food<shell != intact, form != pieces>, into: Food) -> x<form: dissolved>
 ```
 
-Recipe text: "Dissolve <x>"
+Recipe text: "Dissolve <x> in <into>"
 
 Parameters:
 
-- `x`: `Food<shell != intact>`
+- `x`: `Food<shell != intact, form != pieces>`
+- `into`: `Food`
 
 Requires:
 
-- `x` is `shell != intact`
+- `x` is `shell != intact, form != pieces`
 
 - Uses `hands`, `HeatSource<stovetop>`, `Ladle`
 - Takes `1..3 min`

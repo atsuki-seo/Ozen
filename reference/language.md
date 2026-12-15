@@ -1434,10 +1434,53 @@ place of both fixes them.
 | `combine` | `true` for an action that combines a list into one value, such as `combine`; a parameter `xs: [Food]` needs it |
 | `structural` | `true` for an action that only regroups values and is not a step of its own |
 | `waits` | `true` for an action whose effect is that time passes and nothing else changes, such as `rest` |
-| `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix` |
+| `joins` | `true` for an action that is the step where the foods given to it become one, such as `mix`; in an action whose output names a food parameter, each other parameter of type `Food` or `Food?` (given) that `separates` and `absorbs` do not name is joined: the result is the mixture of the joined foods, in the order of the parameters, and then the subject after its effect, as `dissolve` puts the dissolved food into the food it dissolves into (the example below the table); an action with `steps`, `combine: true` or an output of parts joins nothing |
 | `separates` | the food parameters whose foods the step drains off and discards, such as the water a food is boiled in: that food ends at the step and its amount is not part of the output; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
 | `absorbs` | the food parameters whose foods the subject takes in, such as the water of cooked rice: that food ends at the step, and the output keeps the subject's type and states with the two amounts summed by mass (`densityMissing`, TYP002, where their dimensions differ and a mass is unknown) and the two volumes summed; it names a food parameter other than the first (`effectForm`, TYP028, otherwise) |
 | `meta` | free data; it must parse, and nothing in it is read |
+
+A food that an action with `joins: true` joins keeps its states: the effect of the output, the written time,
+`until:` and the wait read the subject alone, and the joined food is put in last. A joined food is used, as an argument is (`doubleUse` if it is
+used again), and its hazards and allergens reach the result. `dissolve` takes the food that dissolves as its
+subject and refuses a cut one, so writing the soup as the subject is `stateRequired` (TYP006):
+
+<!-- file: soup.ozen -->
+```ozen
+dish Soup {
+  food: Mixture<contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Miso<form: dissolved>>
+}
+
+recipe misoSoup -> Soup {
+  ingredients {
+    tofu: Tofu 150 g
+    water: 600 ml
+    miso: Miso 50 g
+  }
+  let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
+  let soup = miso |> dissolve(into: simmered)
+}
+
+recipe reversed {
+  ingredients {
+    tofu: Tofu 150 g
+    water: 600 ml
+    miso: Miso 50 g
+  }
+  let simmered = simmer([water |> boilWater, tofu |> cut(dice, 15 mm)], 3 min)
+  let soup = simmered |> dissolve(into: miso)
+}
+```
+
+<!-- run: ozen check soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:5:8-5:16 args=["960 s"]: critical path
+info SCH009 criticalPath soup.ozen:15:8-15:16 args=["960 s"]: critical path
+error TYP006 stateRequired soup.ozen:22:14-22:22 args=["dissolve", "x", "simmered"]: state required
+result error errors=1 warnings=0 infos=2
+```
+
+The soup of `misoSoup` is `Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done, form: pieces(dice,
+15 mm)>, contains Miso<form: dissolved>>`: the tofu keeps its cut, so the dish's type holds it.
 
 An action needs a `takes`, in itself or in each variant, unless it has `steps` or
 `combine: true` (`durationMissing` otherwise); `clean` and `wipe` of `std` take their time
