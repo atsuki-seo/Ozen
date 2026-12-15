@@ -539,8 +539,29 @@ def compare_variant(job, ozen, other, timeout):
     irs = [run(p, rundir, [*json_argv(base), "--estimates", "on"], timeout)[1] for p in (ozen, other)]
     if None in outs or None in irs:
         return f"{label}: timed out"
+    outs = [outside_annotations(out, rundir) for out in outs]
     problem = diag_difference(*outs, "the variant", irs) or ir_difference(*irs)
     return f"{label}: {problem}" if problem else None
+
+
+def outside_annotations(out, rundir):
+    texts, kept = {}, []
+    for line in out.splitlines():
+        m = DIAG.match(line)
+        where = SPAN.match(m.group(4)) if m else None
+        path = os.path.join(rundir, where.group(1)) if where else None
+        if path and path not in texts:
+            text = read_bytes(path) if os.path.isfile(path) else ""
+            texts[path] = text, sections(text)
+        if not where or not in_annotation(*texts[path], int(where.group(2)), int(where.group(3))):
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def in_annotation(text, spans, line, col):
+    return any(position(text, a) <= (line, col) < position(text, b) and
+               any(position(text, x) <= (line, col) < position(text, y) for x, y in annotations(text, a, b))
+               for a, b in spans)
 
 
 def ozen_files(rundir):
@@ -557,13 +578,11 @@ def blocked(out, texts, spans):
             continue
         text = texts[where.group(1)]
         line, col = int(where.group(2)), int(where.group(3))
-        for a, b in spans[where.group(1)]:
-            if not (position(text, a) <= (line, col) < position(text, b)):
-                continue
-            if m.group(2).startswith("SYN"):
-                return True
-            if any(position(text, x) <= (line, col) < position(text, y) for x, y in annotations(text, a, b)):
-                return True
+        if in_annotation(text, spans[where.group(1)], line, col):
+            return True
+        if m.group(2).startswith("SYN") and any(position(text, a) <= (line, col) < position(text, b)
+                                                for a, b in spans[where.group(1)]):
+            return True
     return False
 
 
