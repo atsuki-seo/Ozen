@@ -1,0 +1,4 @@
+# A row of core/src/limits.def that the values of a std enum bound: the core cannot reach it, so it has no pair
+# of goldens; the check wants the enum to have no more values than the limit.
+# ROW<TAB>FILE<TAB>ENUM<TAB>REASON
+allergens	stdlib/prelude.ozen	AllergenKind	an allergen kind is a value of AllergenKind (D19 of the evaluation plan), so a food has at most as many kinds as the enum has values

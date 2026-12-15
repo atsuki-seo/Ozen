@@ -37,18 +37,47 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ozen", required=True)
     ap.add_argument("--limits", default="core/src/limits.def")
+    ap.add_argument("--bounds", default="scripts/limit-bounds.txt")
     ap.add_argument("golden")
     a = ap.parse_args()
     ozen = os.path.abspath(a.ozen)
     pairs = bad = 0
-    rows = re.findall(r"^OZNI_LIMIT\((\w+),", open(a.limits, encoding="utf-8").read(), re.M)
+    values = dict(re.findall(r"^OZNI_LIMIT\((\w+),\s*(\d+)\)", open(a.limits, encoding="utf-8").read(), re.M))
+    rows = list(values)
+    bounded = set()
+    for n, line in enumerate(open(a.bounds, encoding="utf-8") if os.path.exists(a.bounds) else [], 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.rstrip("\n").split("\t")
+        bounded.add(parts[0])
+        pairs += parts[0] in values
+        if len(parts) != 4 or not parts[3].strip():
+            bad += 1
+            print(f"not exact: {a.bounds}:{n}: want ROW<TAB>FILE<TAB>ENUM<TAB>REASON", file=sys.stderr)
+            continue
+        row, path, enum = parts[:3]
+        text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+        m = re.search(r"^enum %s \{([^}]*)\}" % re.escape(enum), text, re.M)
+        if row not in values:
+            bad += 1
+            print(f"not exact: {a.bounds}:{n}: no row {row} in {a.limits}", file=sys.stderr)
+        elif m is None:
+            bad += 1
+            print(f"not exact: {a.bounds}:{n}: no enum {enum} in {path}", file=sys.stderr)
+        elif len([v for v in m.group(1).split(",") if v.strip()]) > int(values[row]):
+            bad += 1
+            print(f"not exact: {a.bounds}:{n}: enum {enum} has more values than the limit {row} {values[row]}",
+                  file=sys.stderr)
     folder = os.path.join(a.golden, "limits")
     named = {re.sub(r"^internal-(\w+)-(exact|over)\.ozen$", r"\1", f) for f in
              (os.listdir(folder) if os.path.isdir(folder) else []) if re.match(r"^internal-\w+-(exact|over)\.ozen$", f)}
+    named -= bounded
     for name in sorted(named - set(rows)):
         bad += 1
         print(f"not exact: limits/internal-{name}-*: no row {name} in {a.limits}", file=sys.stderr)
     for name in rows:
+        if name in bounded:
+            continue
         pairs += 1
         for side, want in (("exact", False), ("over", True)):
             entry = os.path.join(folder, f"internal-{name}-{side}.ozen")

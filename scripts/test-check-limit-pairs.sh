@@ -119,6 +119,7 @@ expect bounded-no-reason "limit-pairs: 5 pairs, 1 not exact" 1
 reset
 printf 'nosuch\t%s\tKind\tno row\n' "$work/prelude.ozen" > "$work/bounds.txt"
 expect bounded-no-row "limit-pairs: 4 pairs, 1 not exact" 1
+: > "$work/bounds.txt"
 rm -rf "$work/golden"
 mkdir -p "$work/golden"
 : > "$work/limits.def"
