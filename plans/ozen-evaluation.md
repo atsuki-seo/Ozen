@@ -396,6 +396,11 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
 - The goldens `limits/internal-allergens-exact`, `-over` and `-twice` write `Allergen<k1>` to `Allergen<k17>` (67
   arguments) to reach the limit of 16 allergens (`core/src/limits.def:12`); they become `TYP013` and are lines of §9.
   With nine values in `AllergenKind`, no correct input reaches the limit; L3 records it.
+  At the gate P2-3, `G-CORE-LIMIT-PAIRS` refused the pair, whose `-over` golden no longer gives `MAC005`. A
+  project cannot widen the std's enum (an `enum AllergenKind` of its own does not change the parameter of the std's
+  `trait Allergen`, which is reserved), so the check gained `scripts/limit-bounds.txt`: a row that a std enum bounds
+  has no pair of goldens, and the check wants the enum (`AllergenKind`, nine values) to have no more values than the
+  limit (16). The three goldens stay as goldens of `TYP013`.
 
 ### D20. A bound list's foods are used when the list is [decided]
 
