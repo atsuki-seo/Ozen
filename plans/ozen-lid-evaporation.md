@@ -395,7 +395,12 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   origin `null` exists (`core/src/record_out.c:9`). No input declares a quantity or enum parameter with the default
   `none`: the inputs with `? = none` are `Food? = none` parameters of projects' actions and a field `host:
   AllergenKind? = none` of an options type (`git grep -n '? = none' -- '*.ozen'`). The IR prints a default `none`
-  (`%2 = op trim %1 prev=none`, `tests/golden/cleanup/none.ozen`).
+  (`%2 = op trim %1 prev=none`, `tests/golden/cleanup/none.ozen`). Confirmed by P1-1 at the range start:
+  `arg_origin` is the only source of an argument's origin `definition` and the `REC002` of `:4571` the only report of
+  a default, and the two take the same parameters (`quantity_param`); a dry run does not evaluate a default, so a
+  default `none` is read from the parameter's default node (a `Name` `none` under `optional_type`, as `check_value`
+  reads it, `:2505`), not from the value `V_ENUM` of `:4417`. A step's `time: Time? = none` left out is `REC002
+  ["ACTION", "time", "none"]` with the slot `definition`, with `until:` (and `SCH012`) and without it.
 - **The prototype** (first a scratch clone of `8edff77a` with `enum Lid` after `enum Heat`; taken again by P0-1 on a
   copy of the range start's sources with `enum Lid { uncovered, covered }` after `enum Preference` (D6), `lid: Lid? =
   none` on `simmer`, and, for a parameter of an optional type whose default is `none` and that is not the step's
@@ -480,7 +485,7 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   v0.7.0`); that the range start is `HEAD~1` of the commit that starts this plan; the facts of §3 retaken at the range
   start (the counts of the prototype by path, the lines of the std, `quantity_param` and `arg_origin`), with §3, §4
   and D2 (the estimates' version plan 7 leaves) corrected where they moved.
-- P1-1: that `arg_origin` and the `REC002` of `:4523` are the only places that decide a default's record, and how a
+- P1-1: that `arg_origin` and the `REC002` of `:4571` are the only places that decide a default's record, and how a
   default `none` is seen there (the value `V_ENUM` named `none`, as `core/src/sema.c:4417` reads it, or the default's
   node); that no output of the range start's inputs changes (`G-LE-SAME` with only the new goldens' lines).
 - P2-1: that `G-STD-LISTS`, `G-STD-STATIC` and `G-VOCAB-CHECK` ask nothing for `enum Lid` (if one does, its list gains
@@ -1132,6 +1137,9 @@ and §5 directly.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Changed output: tests/golden/record/none-default.ozen | * | new golden: with the record checks on, a project's `steep` that leaves out `cover: Shade? = none` gets no `REC002` (the range start gives `REC002 ["steep", "cover", "none"]`); `time: Time? = 1 min`, `mode: Cleanup = none` and a step's `time: Time? = none`, with `until:` and without, keep theirs; only the paths that run with the record checks differ (D7, S1, S3, S74)
+- Changed output: tests/golden/record/none-default-origin.ozen | * | new golden: with the record checks on, the record has no slot `argument %N cover` for a `cover: Shade? = none` left out (the range start gives it the origin `definition`) and no `REC002` for it; a written `cover: none` stays `stated` and an `until:` step's `time: Time? = none` stays `definition`; only the paths that run with the record checks differ (D7, S2, S4, S74)
+- Changed output: tests/golden/record/none-default-plain.ozen | * | new golden: its own run, without `--record`, is the same at the range start; the comparison's paths that turn the record checks on lose the `REC002` and the record slot of `cover: Shade? = none` left out, as `record/none-default` (D7, S5)
 
 ---
 
