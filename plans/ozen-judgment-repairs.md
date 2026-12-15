@@ -1064,6 +1064,7 @@ working change §3, §4 and §5 directly.
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `c47427e4` (the start); ci.yml run 49568017995 and agents.yml run 49568017835 succeeded.
+- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2459 contexts, 77125 runs, 0 differ, 1101 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; push `619fdc60`; ci.yml run 49586320409 and agents.yml run 49586320464 succeeded.
 - Changed output: tests/golden/safety/allergen-kind-local-enum.ozen --options wheatFree | * | a program's `enum AllergenKind` is `NAM024 reservedName` (an error) in place of `NAM006 localOverride`, since `AllergenKind` is a lang item; `Allergen<wheet>` is still `TYP013` against the std's enum (D9, S59)
 - Changed output: tests/golden/safety/diner-allergy-kept --options today --allow axisValue main.ozen | * | new golden: under `--allow axisValue`, also with the estimates off, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
 - Changed output: tests/golden/safety/diner-allergy-kept --options today --warn axisValue main.ozen | * | new golden: under `--warn axisValue`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
