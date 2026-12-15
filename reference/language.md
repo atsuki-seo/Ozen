@@ -929,9 +929,13 @@ start of the file. So do the `axisValue`, `unknownArgument` and `arity` of the a
 std's `Allergen` (`Allergen<wheet>`), and the errors that would drop a diner's allergy: the
 `axisValue` of a value of the std's `AllergenKind` (a diner's `allergies: [wheet]`, or a field of
 a program's options type typed `[AllergenKind]`), the `type` (TYP015) of a value that is not a list
-where `[AllergenKind]` is wanted (`allergies: milk`), and the `unknownArgument` of a field that
-`Diner` has not (`Diner { allergy: [milk] }`), also in a diner written as a record without
-`Diner`. A dependency's is shown to the project, as its `SAF` errors are.
+where `[AllergenKind]` is wanted (`allergies: milk`), the `unstatedPlace` (TYP024) of
+`allergies: [unstated]` and the `type` of `allergies: [any amount]`, the `type` of an item of
+`diners` that is not a record and of a diner written without the list, and the `unknownArgument`
+of a field that `Diner` has not (`Diner { allergy: [milk] }`), also in a diner written as a record
+without `Diner`. A dependency's is shown to the project, as its `SAF` errors are. A list of diners
+with an item that is not a record keeps its other diners, and a diner written without the list is
+read as one diner, so their allergies are still checked.
 
 ## Whole sizes
 

@@ -530,6 +530,7 @@ bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out);
 void ozni_sema_check_kitchens(sema *s);
 ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index block, ozni_index id);
 ozni_index ozni_sema_diners_list(sema *s, uint32_t *count);
+ozni_index ozni_sema_diner_next(const sema *s, ozni_index diners, ozni_index diner);
 void ozni_sema_setup_configs(sema *s);
 bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                        uint32_t np);

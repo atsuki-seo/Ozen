@@ -299,10 +299,8 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
     if (ozni_sema_after_head(text, LANG(allergicPerson), '(').len > 0) {
       ozni_index kind = ozni_sema_allergen_kind(s, text);
       uint32_t who = 0;
-      for (ozni_index p = people != 0 && nd(s, s->ofile, people)->kind == OZNI_N_List
-                              ? nd(s, s->ofile, people)->first
-                              : 0;
-           p != 0 && !hit; p = nd(s, s->ofile, p)->next, who++) {
+      for (ozni_index p = people != 0 ? ozni_sema_diner_next(s, people, 0) : 0; p != 0 && !hit;
+           p = ozni_sema_diner_next(s, people, p), who++) {
         hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->ofile, p, kind);
       }
     } else {

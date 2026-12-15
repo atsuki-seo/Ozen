@@ -2451,9 +2451,25 @@ static bool allergen_kind_type(sema *s, ozni_index tfile, ozni_index tnode) {
          std_decl(s, df, dn, OZNI_N_Enum, LANG(AllergenKind));
 }
 
+static bool diner_type(sema *s, ozni_index tfile, ozni_index tnode) {
+  ozni_index range, df, dn;
+  const ozni_node *bn = nd(s, tfile, base_type(s, tfile, tnode, &range));
+  return bn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, tfile, bn->text, &df, &dn) &&
+         std_decl(s, df, dn, OZNI_N_Type, LANG(Diner));
+}
+
 static void fixed_since(sema *s, ozni_index from) {
   for (ozni_index k = from; k < ozni_table_count(s->c->diags); k++) {
     ((ozni_diag *)ozni_table_at(s->c->diags, k))->fixed = true;
+  }
+}
+
+static void fixed_at(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n) {
+  for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
+    ozni_diag *d = ozni_table_at(s->c->diags, k);
+    if (d->id == id && d->span.file == file && d->span.start == n->span.start && d->span.end == n->span.end) {
+      d->fixed = true;
+    }
   }
 }
 
@@ -2461,13 +2477,18 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
                         ozni_index name) {
   const ozni_node *tn = nd(s, tfile, tnode), *vn = nd(s, vfile, vnode);
   ozni_index from = ozni_table_count(s->c->diags);
-  if (vn->kind == OZNI_N_Unstated || vn->kind == OZNI_N_Vague) {
+  if ((vn->kind == OZNI_N_Unstated || vn->kind == OZNI_N_Vague) &&
+      !allergen_kind_type(s, tfile, tn->kind == OZNI_N_ListType ? tn->first : tnode)) {
     return true;
+  }
+  if (vn->kind == OZNI_N_Unstated) {
+    fixed_at(s, OZNI_D_TYP_unstatedPlace, vfile, vn);
+    return false;
   }
   if (tn->kind == OZNI_N_ListType) {
     if (vn->kind != OZNI_N_List) {
       sort_mismatch(s, "List", vfile, vnode);
-      if (allergen_kind_type(s, tfile, tn->first)) {
+      if (allergen_kind_type(s, tfile, tn->first) || diner_type(s, tfile, tn->first)) {
         fixed_since(s, from);
       }
       return false;
@@ -2491,7 +2512,11 @@ static bool check_value(sema *s, ozni_index vfile, ozni_index vnode, ozni_index 
     return vn->kind == OZNI_N_Name || sort_mismatch(s, "Name", vfile, vnode);
   }
   if (declared && nd(s, df, dn)->kind == OZNI_N_Type && vn->kind != OZNI_N_Construct && vn->kind != OZNI_N_Record) {
-    return sort_mismatch(s, "Record", vfile, vnode);
+    sort_mismatch(s, "Record", vfile, vnode);
+    if (std_decl(s, df, dn, OZNI_N_Type, LANG(Diner))) {
+      fixed_since(s, from);
+    }
+    return false;
   }
   if (declared && nd(s, df, dn)->kind == OZNI_N_Trait && vn->kind != OZNI_N_Name) {
     return sort_mismatch(s, "Name", vfile, vnode);
@@ -2793,19 +2818,42 @@ ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index bloc
   return found;
 }
 
+static bool diner_record(const sema *s, ozni_index node) {
+  ozni_node_kind k = nd(s, s->ofile, node)->kind;
+  return k == OZNI_N_Construct || k == OZNI_N_Record;
+}
+
+// A diner written as a record in place of the list, and the records of a list that also holds other values, are
+// read as the diners: the value that is no record is an error of its own, and the allergies of the others stay.
+ozni_index ozni_sema_diner_next(const sema *s, ozni_index diners, ozni_index diner) {
+  if (nd(s, s->ofile, diners)->kind != OZNI_N_List) {
+    return diner == 0 ? diners : 0;
+  }
+  ozni_index p = diner == 0 ? nd(s, s->ofile, diners)->first : nd(s, s->ofile, diner)->next;
+  while (p != 0 && !diner_record(s, p)) {
+    p = nd(s, s->ofile, p)->next;
+  }
+  return p;
+}
+
+static bool diners_all_records(const sema *s, ozni_index list) {
+  for (ozni_index p = nd(s, s->ofile, list)->first; nd(s, s->ofile, list)->kind == OZNI_N_List && p != 0;
+       p = nd(s, s->ofile, p)->next) {
+    if (!diner_record(s, p)) {
+      return false;
+    }
+  }
+  return nd(s, s->ofile, list)->kind == OZNI_N_List;
+}
+
 ozni_index ozni_sema_diners_list(sema *s, uint32_t *count) {
   ozni_index file = s->ofile;
   ozni_index list = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "diners", 6), &file) : 0;
   *count = 0;
-  if (list == 0 || file != s->ofile || nd(s, s->ofile, list)->kind != OZNI_N_List) {
+  if (list == 0 || file != s->ofile || (nd(s, s->ofile, list)->kind != OZNI_N_List && !diner_record(s, list))) {
     return 0;
   }
-  for (ozni_index p = nd(s, s->ofile, list)->first; p != 0; p = nd(s, s->ofile, p)->next) {
-    ozni_node_kind k = nd(s, s->ofile, p)->kind;
-    if (k != OZNI_N_Construct && k != OZNI_N_Record) {
-      *count = 0;
-      return 0;
-    }
+  for (ozni_index p = ozni_sema_diner_next(s, list, 0); p != 0; p = ozni_sema_diner_next(s, list, p)) {
     ++*count;
   }
   return *count != 0 ? list : 0;
@@ -3202,7 +3250,7 @@ static bool pickable(sema *s, ozni_index name) {
 static void check_picks(sema *s) {
   uint32_t diners;
   ozni_index list = ozni_sema_diners_list(s, &diners);
-  for (ozni_index p = list != 0 ? nd(s, s->ofile, list)->first : 0; p != 0; p = nd(s, s->ofile, p)->next) {
+  for (ozni_index p = list != 0 ? ozni_sema_diner_next(s, list, 0) : 0; p != 0; p = ozni_sema_diner_next(s, list, p)) {
     for (ozni_index e = nd(s, s->ofile, p)->first; e != 0; e = nd(s, s->ofile, e)->next) {
       const ozni_node *en = nd(s, s->ofile, e);
       if (en->kind != OZNI_N_Entry || !str_is(S(s, en->text), "picks") || en->first == 0) {
@@ -6550,7 +6598,7 @@ static void plate_allergens(sema *s, const ozni_node *plate, const ozni_node *it
   uint32_t nk = list != 0 ? food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;
   for (uint32_t a = 0; a < nk; a++) {
     bool listed = false;
-    for (ozni_index p = nd(s, s->ofile, list)->first; !listed && p != 0; p = nd(s, s->ofile, p)->next) {
+    for (ozni_index p = ozni_sema_diner_next(s, list, 0); !listed && p != 0; p = ozni_sema_diner_next(s, list, p)) {
       listed = ozni_sema_person_allergic(s, s->ofile, p, kinds[a]);
     }
     if (listed) {
@@ -6885,7 +6933,7 @@ void ozni_sema_check_diners(sema *s, const ozni_node *entry) {
   uint32_t diners;
   ozni_index list = ozni_sema_diners_list(s, &diners);
   bool compared = s->c->set.entry != nullptr ? s->is_entry : entry->kind == OZNI_N_Menu;
-  if (list == 0 || !compared || s->options_servings_bad) {
+  if (list == 0 || !compared || s->options_servings_bad || !diners_all_records(s, list)) {
     return;
   }
   value people;
@@ -7794,7 +7842,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
   ozni_index people = ozni_sema_diners_list(s, &diners);
   if (people != 0) {
     uint32_t who = 0;
-    for (ozni_index p = nd(s, s->ofile, people)->first; p != 0; p = nd(s, s->ofile, p)->next) {
+    for (ozni_index p = ozni_sema_diner_next(s, people, 0); p != 0; p = ozni_sema_diner_next(s, people, p)) {
       bool refused;
       uint32_t pick = diner_pick(s, p, names, k, &refused);
       who++;
@@ -7864,7 +7912,7 @@ static value eval_choose(sema *s, const ozni_node *n) {
   }
   if (people != 0) {
     uint64_t reported[16] = {0};
-    for (ozni_index p = nd(s, s->ofile, people)->first; p != 0; p = nd(s, s->ofile, p)->next) {
+    for (ozni_index p = ozni_sema_diner_next(s, people, 0); p != 0; p = ozni_sema_diner_next(s, people, p)) {
       bool refused;
       uint32_t pick = diner_pick(s, p, names, k, &refused);
       ozni_index kinds[OZNI_LV_allergens];
