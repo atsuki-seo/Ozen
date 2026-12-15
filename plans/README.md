@@ -39,6 +39,7 @@ make Ozen easier to write for people and agents).
 | `ozen-ledger-safety.md` | `G-LS-*` | `5b2ac2f7` | `b0ccedbc` | The ledger of amounts and safety: every value ends, media and absorption, capacity, whole sizes, `minDoneness` and soil (plan 3) |
 | `ozen-dish-type.md` | `G-DT-*` | `31365d04` | `fcd5d98d` | The dish type: `dish` with `food`, `liquid`, `concentration`, `serve` and `check`; `season` absorbs, `freeze`, `Pick`, typed options; aliases of mixtures are `SYN018` (plan 4) |
 | `ozen-estimates-models.md` | `G-EM-*` | `ef8b4ed0` | `df4497c2` | The models of the estimates: the cut's size from the IR, `done:`, `thickness`, the rise of liquids, `EST013` for a short written heating, the order by each leaf's time, `EST014` for a long wait; sources; estimates 0.2.0 (plan 5) |
+| `ozen-evaluation.md` | `G-EV-*` | `054c8e89` | `4d1d8fb2` | The evaluation and the summary of the campaign: exceptions removed, the allergen and bound-list holes fixed, four gates added, `G-CORE-OOM` in two jobs, the evaluation of seven revisions (plan 6) |
 
 The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
 2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
