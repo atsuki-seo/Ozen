@@ -1,4 +1,6 @@
 linux ci.yml push
+oom-1 ci.yml push
+oom-2 ci.yml push
 checks ci.yml push
 wasm ci.yml push
 determinism ci.yml push

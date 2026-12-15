@@ -107,6 +107,88 @@ jobs:
         if: ${{ always() }}
         run: bash scripts/check-clean-tree.sh
 
+  oom-1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OZEN_OOM_SHARD: 1/2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print the CPUs of the runner
+        run: nproc
+      - name: Install the pinned CMake
+        run: |
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|cmake|python3) ' | tee out/tools/tools.txt
+
+      - name: Build the sanitized gcc configuration
+        run: bash scripts/build-core.sh --only core-gcc-debug-san
+
+      - name: Run the goals of this job (ci/goals.tsv)
+        if: ${{ !cancelled() }}
+        run: bash scripts/goals.sh --job oom-1
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-oom-1
+          path: out/goals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-oom-1
+          path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
+  oom-2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OZEN_OOM_SHARD: 2/2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print the CPUs of the runner
+        run: nproc
+      - name: Install the pinned CMake
+        run: |
+          want=$(awk '$1 == "cmake" { print $2 }' toolchain.txt)
+          pipx install "cmake==$want"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Record the tool versions
+        run: |
+          mkdir -p out/tools
+          bash scripts/check-tools.sh --print | grep -E '^(gcc|cmake|python3) ' | tee out/tools/tools.txt
+
+      - name: Build the sanitized gcc configuration
+        run: bash scripts/build-core.sh --only core-gcc-debug-san
+
+      - name: Run the goals of this job (ci/goals.tsv)
+        if: ${{ !cancelled() }}
+        run: bash scripts/goals.sh --job oom-2
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: goals-oom-2
+          path: out/goals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tools-oom-2
+          path: out/tools
+      - name: Check that the job left the tree clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -336,7 +418,7 @@ jobs:
         run: bash scripts/check-clean-tree.sh
 
   tools:
-    needs: [linux, checks, wasm, determinism, gate, fuzz, ios, android, platforms]
+    needs: [linux, oom-1, oom-2, checks, wasm, determinism, gate, fuzz, ios, android, platforms]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15

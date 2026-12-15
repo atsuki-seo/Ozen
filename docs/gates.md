@@ -205,6 +205,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml):
 
 - `linux` (push): the four configurations, the tests and the `linux` goals on Linux, and the digest of the outputs
+- `oom-1`, `oom-2` (push): `G-CORE-OOM` on the sanitized gcc build, each on half of the golden inputs (`OZEN_OOM_SHARD`), so that together they run every input once
 - `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests
 - `wasm` (push): the native and WebAssembly cores, compared with each other, and the renderer in a browser
 - `determinism` (push): the same outputs from the four configurations

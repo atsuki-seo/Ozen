@@ -134,7 +134,7 @@ G-CORE-UNKNOWNS	lint	all	-	python3 -B scripts/check-unknowns.py	^unknowns: ([1-9
 G-CORE-NOFLOAT	lint2,checks	all	gcc	python3 -B scripts/rules_core.py nofloat	^nofloat: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-UNIT	linux	all	-	python3 -B scripts/rules_core.py unit	^unit: ([1-9][0-9]*) checks, 0 failed$	^FAIL |\*\*\*|^\s+[0-9]+ - 
 G-CORE-GOLDEN	linux	all	-	python3 -B scripts/rules_core.py golden	^golden: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
-G-CORE-OOM	linux	all	-	python3 -B scripts/rules_core.py oom	^oom: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
+G-CORE-OOM	oom-1,oom-2	all	-	python3 -B scripts/rules_core.py oom	^oom: ([1-9][0-9]*) checks, 0 failed$	^FAIL 
 G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
 G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-clang-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
 G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-release/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error

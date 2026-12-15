@@ -42,8 +42,8 @@ runs the rules of the repository in a few seconds; the pre-commit hook runs them
 commit. `scripts/goals.sh GOAL-ID` runs one goal, and `scripts/goals.sh --list` lists them.
 Fix what they report; do not skip the hook.
 
-A pull request runs the push class of CI (`linux`, `checks`, `wasm`, `determinism`, `gate`,
-`tools` and `agents`), about ten minutes. A failing goal prints the lines that tell why. The
+A pull request runs the push class of CI (`linux`, `oom-1`, `oom-2`, `checks`, `wasm`,
+`determinism`, `gate`, `tools` and `agents`), within about 30 minutes. A failing goal prints the lines that tell why. The
 pull request is squashed into one commit when it is taken.
 
 ## Where things are
