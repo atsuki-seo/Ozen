@@ -1,0 +1,10 @@
+error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1
+error TYP013 axisValue foods.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+info SCH009 criticalPath main.ozen:2:8-2:13 args=["180 s"]: critical path
+info SCH009 criticalPath main.ozen:6:8-6:12 args=["180 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1

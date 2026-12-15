@@ -1,0 +1,20 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+// args: check --options wheatFree --format json --emit ir
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+recipe snack(servings: 1) {
+  ingredients { bar: Bar 1 pcs }
+  let sliced = cut(bar, style: slice)
+}
+menu lunch(people: 1) {
+  let plated = make snack
+  serve main {
+    plate perPerson on Platter { plated }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

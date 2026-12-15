@@ -1,0 +1,16 @@
+// args: check
+enum Color { red, green }
+trait Tinted<c: Color>
+trait Bluish : Tinted<blue>
+ingredient Beet : Vegetable, Tinted<red> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Berry : Vegetable, Tinted<blue> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Plum : Vegetable, Tinted<c: green> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}

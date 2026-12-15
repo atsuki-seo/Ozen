@@ -1,0 +1,4 @@
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}

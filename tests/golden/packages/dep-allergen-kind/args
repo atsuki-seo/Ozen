@@ -1,0 +1,3 @@
+check
+check --estimates off
+check deps/bakery/bread.ozen

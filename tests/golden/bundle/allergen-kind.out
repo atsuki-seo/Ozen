@@ -1,0 +1,14 @@
+error TYP013 axisValue allergen-kind.ozen:11:34-11:39 args=["AllergenKind", "wheet"]: axis value
+info ASM004 unlimitedEquipment allergen-kind.ozen:20:6-20:11: unlimited equipment
+info SCH009 criticalPath allergen-kind.ozen:20:6-20:11 args=["240 s"]: critical path
+info ASM007 provisionalValue allergen-kind.ozen:23:5-23:42 args=["plate"]: provisional value
+info ASM007 provisionalValue allergen-kind.ozen:33:16-33:38 args=["cut"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1
+error TYP013 axisValue allergen-kind.ozen:11:34-11:39 args=["AllergenKind", "wheet"]: axis value
+info ASM004 unlimitedEquipment allergen-kind.ozen:20:6-20:11: unlimited equipment
+info SCH009 criticalPath allergen-kind.ozen:20:6-20:11 args=["240 s"]: critical path
+info ASM007 provisionalValue allergen-kind.ozen:23:5-23:42 args=["plate"]: provisional value
+info ASM007 provisionalValue allergen-kind.ozen:33:16-33:38 args=["cut"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1

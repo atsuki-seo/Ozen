@@ -1,0 +1,8 @@
+error SAF004 allergen allergen-kind-named.ozen:15:5-15:41 args=["wheat", "named"]: allergen
+error SAF004 allergen allergen-kind-named.ozen:16:5-16:42 args=["wheat", "spaced"]: allergen
+result error errors=2 warnings=0 infos=0
+exit 1
+error SAF004 allergen allergen-kind-named.ozen:15:5-15:41 args=["wheat", "named"]: allergen
+error SAF004 allergen allergen-kind-named.ozen:16:5-16:42 args=["wheat", "spaced"]: allergen
+result error errors=2 warnings=0 infos=0
+exit 1

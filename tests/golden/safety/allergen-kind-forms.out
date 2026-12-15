@@ -1,0 +1,10 @@
+error NAM013 unknownArgument allergen-kind-forms.ozen:3:46-3:50 args=["Allergen", "milk"]: unknown argument
+error NAM013 unknownArgument allergen-kind-forms.ozen:7:39-7:42 args=["Allergen", "knd"]: unknown argument
+error TYP013 axisValue allergen-kind-forms.ozen:11:37-11:49 args=["AllergenKind", "wheat | milk"]: axis value
+result error errors=3 warnings=0 infos=0
+exit 1
+error NAM013 unknownArgument allergen-kind-forms.ozen:3:46-3:50 args=["Allergen", "milk"]: unknown argument
+error NAM013 unknownArgument allergen-kind-forms.ozen:7:39-7:42 args=["Allergen", "knd"]: unknown argument
+error TYP013 axisValue allergen-kind-forms.ozen:11:37-11:49 args=["AllergenKind", "wheat | milk"]: axis value
+result error errors=3 warnings=0 infos=0
+exit 1

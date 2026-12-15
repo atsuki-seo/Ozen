@@ -1,0 +1,4 @@
+error TYP013 axisValue trait-enum-arg.ozen:4:23-4:27 args=["Color", "blue"]: axis value
+error TYP013 axisValue trait-enum-arg.ozen:9:38-9:42 args=["Color", "blue"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1

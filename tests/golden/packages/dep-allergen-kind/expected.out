@@ -1,0 +1,9 @@
+info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0
+info SCH009 criticalPath snack.ozen:2:8-2:13 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0
+error TYP013 axisValue deps/bakery/bread.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

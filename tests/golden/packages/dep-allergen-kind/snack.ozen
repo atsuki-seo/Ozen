@@ -1,0 +1,5 @@
+import bakery.bread.{Bar}
+recipe snack(servings: 1) {
+  ingredients { bar: Bar 1 pcs }
+  let sliced = cut(bar, style: slice)
+}

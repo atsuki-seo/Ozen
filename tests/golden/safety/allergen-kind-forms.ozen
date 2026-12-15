@@ -1,0 +1,14 @@
+// args: check
+// args: check --estimates off
+ingredient TwoKinds : Grain, Allergen<wheat, milk> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Misnamed : Grain, Allergen<knd: wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Either : Grain, Allergen<wheat | milk> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}

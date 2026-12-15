@@ -1,0 +1,9 @@
+import foods.{Bar}
+recipe snack(servings: 1) {
+  ingredients { bar: Bar 1 pcs }
+  let sliced = cut(bar, style: slice)
+}
+recipe more(servings: 1) {
+  ingredients { bar: Bar 2 pcs }
+  let sliced = cut(bar, style: slice)
+}

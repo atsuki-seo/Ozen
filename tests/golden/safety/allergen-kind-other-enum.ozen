@@ -1,0 +1,12 @@
+// args: check
+enum Color { red, green }
+ingredient Bar : Grain, Allergen<red> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+  }
+}

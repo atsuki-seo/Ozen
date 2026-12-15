@@ -1,0 +1,35 @@
+// args: check
+// args: check --estimates off
+bundle {
+  std: "0.1.0"
+  estimates: "0.1.0"
+  entry: lunch
+  from: book "1.0.0"
+}
+
+module book.foods {
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+}
+
+module book.menus.lunch {
+import recipes.snack.{snack}
+
+menu lunch(people: 1) {
+  let plated = make snack
+  serve main {
+    plate perPerson on Platter { plated }
+  }
+}
+}
+
+module book.recipes.snack {
+import foods.{Bar}
+
+recipe snack(servings: 1) {
+  ingredients { bar: Bar 1 pcs }
+  let sliced = cut(bar, style: slice)
+}
+}

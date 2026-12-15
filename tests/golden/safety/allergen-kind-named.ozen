@@ -1,0 +1,21 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+ingredient Named : Grain, Allergen<kind: wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Spaced : Grain, Allergen< wheat > {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+menu lunch(people: 1) {
+  let named = buy Named 1 pcs
+  let spaced = buy Spaced 1 pcs
+  serve main {
+    plate perPerson on Platter { named }
+    plate perPerson on Platter { spaced }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
