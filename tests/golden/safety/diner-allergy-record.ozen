@@ -1,0 +1,20 @@
+// args: check --options typo
+// args: check --options typo --allow axisValue
+// args: check --options misnamed --allow unknownArgument
+// args: check --options plain
+// args: check --options typo --estimates off
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options typo {
+  diners: [{ allergies: [mlk] }]
+}
+options misnamed {
+  diners: [{ allergy: [milk] }]
+}
+options plain {
+  diners: [{ allergies: [milk] }]
+}

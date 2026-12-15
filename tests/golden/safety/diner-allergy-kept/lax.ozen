@@ -1,0 +1,4 @@
+options fileLax {
+  allow: [axisValue]
+  diners: [Diner { allergies: [wheet] }]
+}

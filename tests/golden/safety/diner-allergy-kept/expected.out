@@ -1,0 +1,129 @@
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=0
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["TYP"]: fixed severity
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["hush"]: fixed severity
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:13:32-13:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:17:32-17:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:21:32-21:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:23:20-23:37 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:24:32-24:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:26:19-26:35 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:27:32-27:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:29:21-29:39 args=["axisValue"]: fixed severity
+error TYP013 axisValue main.ozen:30:32-30:37 args=["AllergenKind", "wheet"]: axis value
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=2 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:33:32-33:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:33:42-33:59 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:36:32-36:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:36:42-36:58 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:39:32-39:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:39:42-39:60 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=2 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:42:32-42:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:42:41-42:58 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:45:32-45:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:45:41-45:57 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+result error errors=1 warnings=3 infos=1
+exit 1
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue main.ozen:48:32-48:37 args=["AllergenKind", "wheet"]: axis value
+info SAF002 fixedSeverity main.ozen:48:41-48:59 args=["axisValue"]: fixed severity
+result error errors=1 warnings=2 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=3 infos=1
+exit 1
+info SAF002 fixedSeverity main.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+warning NAM018 expectUnfulfilled main.ozen:29:21-29:39 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:39:42-39:60 args=["axisValue"]: expect unfulfilled
+warning NAM018 expectUnfulfilled main.ozen:48:41-48:59 args=["axisValue"]: expect unfulfilled
+error TYP013 axisValue <options>:3:32-3:37 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=3 infos=1
+exit 1

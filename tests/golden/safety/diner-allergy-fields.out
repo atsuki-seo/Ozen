@@ -1,0 +1,26 @@
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+result error errors=1 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["unknownArgument"]: fixed severity
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM013 unknownArgument diner-allergy-fields.ozen:15:20-15:35 args=["Diner", "allergy"]: unknown argument
+result error errors=1 warnings=0 infos=1
+exit 1
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: fixed severity
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["TYP"]: fixed severity
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-fields.ozen:1:1-1:1 args=["type"]: fixed severity
+error TYP015 type diner-allergy-fields.ozen:18:31-18:35 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=1
+exit 1

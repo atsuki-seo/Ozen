@@ -1,0 +1,21 @@
+// args: check --options today
+// args: check --options today --allow axisValue
+// args: check --options flat --allow axisValue --allow type
+// args: check --options today --allow axisValue --estimates off
+type HomeOptions : Options {
+  guests: [AllergenKind] = []
+  host: AllergenKind? = none
+}
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options today : HomeOptions {
+  guests: [mlk]
+  host: eg
+}
+options flat : HomeOptions {
+  guests: milk
+}

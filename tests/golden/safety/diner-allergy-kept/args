@@ -1,0 +1,19 @@
+check --options today main.ozen
+check --options today --allow axisValue main.ozen
+check --options today --warn axisValue main.ozen
+check --options today --allow TYP main.ozen
+check --options today --allow hush main.ozen
+check --options today --allow axisValue --estimates off main.ozen
+check --options laxAllow main.ozen
+check --options laxWarn main.ozen
+check --options blockAllow main.ozen
+check --options blockWarn main.ozen
+check --options blockExpect main.ozen
+check --options fieldAllow main.ozen
+check --options fieldWarn main.ozen
+check --options fieldExpect main.ozen
+check --options itemAllow main.ozen
+check --options itemWarn main.ozen
+check --options itemExpect main.ozen
+check --options lax.ozen main.ozen
+check --options lax.ozen --estimates off main.ozen

@@ -1,0 +1,10 @@
+ingredient Bar : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
+options misspelt {
+  diners: [Diner { allergies: [wheet] }]
+}

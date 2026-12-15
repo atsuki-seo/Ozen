@@ -1,0 +1,19 @@
+// args: check --options misnamed
+// args: check --options misnamed --allow unknownArgument
+// args: check --options misnamed --allow NAM
+// args: check --options bare
+// args: check --options bare --allow type
+// args: check --options bare --allow TYP
+// args: check --options bare --estimates off --allow type
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options misnamed {
+  diners: [Diner { allergy: [milk] }]
+}
+options bare {
+  diners: [Diner { allergies: milk }]
+}

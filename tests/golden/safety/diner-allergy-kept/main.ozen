@@ -1,0 +1,49 @@
+ingredient Bar : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+property hush = diagnostics(axisValue)
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+  }
+}
+options today {
+  diners: [Diner { allergies: [wheet] }]
+}
+options laxAllow {
+  allow: [axisValue]
+  diners: [Diner { allergies: [wheet] }]
+}
+options laxWarn {
+  warn: [axisValue]
+  diners: [Diner { allergies: [wheet] }]
+}
+options blockAllow @allow(axisValue) {
+  diners: [Diner { allergies: [wheet] }]
+}
+options blockWarn @warn(axisValue) {
+  diners: [Diner { allergies: [wheet] }]
+}
+options blockExpect @expect(axisValue) {
+  diners: [Diner { allergies: [wheet] }]
+}
+options fieldAllow {
+  diners: [Diner { allergies: [wheet] }] @allow(axisValue)
+}
+options fieldWarn {
+  diners: [Diner { allergies: [wheet] }] @warn(axisValue)
+}
+options fieldExpect {
+  diners: [Diner { allergies: [wheet] }] @expect(axisValue)
+}
+options itemAllow {
+  diners: [Diner { allergies: [wheet] } @allow(axisValue)]
+}
+options itemWarn {
+  diners: [Diner { allergies: [wheet] } @warn(axisValue)]
+}
+options itemExpect {
+  diners: [Diner { allergies: [wheet] } @expect(axisValue)]
+}

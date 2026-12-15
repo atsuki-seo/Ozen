@@ -1,0 +1,17 @@
+error TYP013 axisValue diner-allergy-record.ozen:13:26-13:29 args=["AllergenKind", "mlk"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-allergy-record.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue diner-allergy-record.ozen:13:26-13:29 args=["AllergenKind", "mlk"]: axis value
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-record.ozen:1:1-1:1 args=["unknownArgument"]: fixed severity
+error NAM013 unknownArgument diner-allergy-record.ozen:16:14-16:29 args=["Diner", "allergy"]: unknown argument
+result error errors=1 warnings=0 infos=1
+exit 1
+error SAF004 allergen diner-allergy-record.ozen:9:5-9:37 args=["milk", "milk"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1
+error TYP013 axisValue diner-allergy-record.ozen:13:26-13:29 args=["AllergenKind", "mlk"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

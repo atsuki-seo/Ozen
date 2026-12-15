@@ -1,0 +1,18 @@
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+result error errors=2 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["type"]: fixed severity
+error TYP015 type diner-allergy-options-type.ozen:20:11-20:15 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-allergy-options-type.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue diner-allergy-options-type.ozen:16:12-16:15 args=["AllergenKind", "mlk"]: axis value
+error TYP013 axisValue diner-allergy-options-type.ozen:17:9-17:11 args=["AllergenKind", "eg"]: axis value
+result error errors=2 warnings=0 infos=1
+exit 1
