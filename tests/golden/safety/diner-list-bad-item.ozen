@@ -1,0 +1,21 @@
+// args: check --options named
+// args: check --options named --allow type
+// args: check --options counted --allow TYP
+// args: check --options single
+// args: check --options single --allow type
+// args: check --options named --allow type --estimates off
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options named {
+  diners: [Diner { allergies: [milk] }, milk]
+}
+options counted {
+  diners: [Diner { allergies: [milk] }, 3]
+}
+options single {
+  diners: Diner { allergies: [milk] }
+}

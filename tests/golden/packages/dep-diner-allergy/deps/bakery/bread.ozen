@@ -8,3 +8,24 @@ options wheatFree {
 options misspelt {
   diners: [Diner { allergies: [wheet] }]
 }
+options misnamed {
+  diners: [Diner { allergy: [wheat] }]
+}
+options bare {
+  diners: [Diner { allergies: wheat }]
+}
+options record {
+  diners: [{ allergies: [wheet] }]
+}
+options named {
+  diners: [Diner { allergies: [wheat] }, wheat]
+}
+options single {
+  diners: Diner { allergies: [wheat] }
+}
+options unstated {
+  diners: [Diner { allergies: [unstated] }]
+}
+options vague {
+  diners: [Diner { allergies: [any amount] }]
+}

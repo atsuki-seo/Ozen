@@ -2,3 +2,7 @@ check --options wheatFree
 check --options misspelt
 check --options misspelt --allow axisValue
 check --options misspelt --estimates off
+check --options named
+check --options single
+check --options unstated
+check --options vague

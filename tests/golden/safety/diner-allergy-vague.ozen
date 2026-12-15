@@ -1,0 +1,25 @@
+// args: check --options unstated
+// args: check --options unstated --allow unstatedPlace
+// args: check --options unstated --allow TYP
+// args: check --options vague
+// args: check --options vague --allow type
+// args: check --options hostVague --allow axisValue
+// args: check --options vague --allow type --estimates off
+type HomeOptions : Options {
+  host: AllergenKind? = none
+}
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options unstated {
+  diners: [Diner { allergies: [unstated] }]
+}
+options vague {
+  diners: [Diner { allergies: [any amount] }]
+}
+options hostVague : HomeOptions {
+  host: [any amount]
+}

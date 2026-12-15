@@ -1,0 +1,28 @@
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+result error errors=2 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["TYP"]: fixed severity
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:17:41-17:42 args=["Record", "Quantity"]: type
+result error errors=2 warnings=0 infos=1
+exit 1
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+result error errors=2 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:20:11-20:38 args=["List", "Record"]: type
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity diner-list-bad-item.ozen:1:1-1:1 args=["type"]: fixed severity
+error SAF004 allergen diner-list-bad-item.ozen:10:5-10:37 args=["milk", "milk"]: allergen
+error TYP015 type diner-list-bad-item.ozen:14:41-14:45 args=["Record", "Value"]: type
+result error errors=2 warnings=0 infos=1
+exit 1

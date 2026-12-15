@@ -11,3 +11,17 @@ exit 1
 error TYP013 axisValue deps/bakery/bread.ozen:9:32-9:37 args=["AllergenKind", "wheet"]: axis value
 result error errors=1 warnings=0 infos=0
 exit 1
+error TYP015 type deps/bakery/bread.ozen:21:42-21:47 args=["Record", "Value"]: type
+error SAF004 allergen snack.ozen:9:5-9:42 args=["wheat", "plated"]: allergen
+result error errors=2 warnings=0 infos=0
+exit 1
+error TYP015 type deps/bakery/bread.ozen:24:11-24:39 args=["List", "Record"]: type
+error SAF004 allergen snack.ozen:9:5-9:42 args=["wheat", "plated"]: allergen
+result error errors=2 warnings=0 infos=0
+exit 1
+error TYP024 unstatedPlace deps/bakery/bread.ozen:27:31-27:41: unstated place
+result error errors=1 warnings=0 infos=0
+exit 1
+error TYP015 type deps/bakery/bread.ozen:30:31-30:43 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=0
+exit 1
