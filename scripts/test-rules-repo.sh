@@ -153,8 +153,9 @@ expect setup-empty-input "$(new_repo)" setup 1 '^setup: 3 checks, 3 failed$'
 # ---- workflows ----
 wf_repo() {
   local r; r=$(new_repo)
-  mkdir -p "$r/.github/workflows" "$r/scripts"
+  mkdir -p "$r/.github/workflows" "$r/scripts" "$r/ci"
   cp "$here/../.github/workflows/ci.yml" "$here/../.github/workflows/release.yml" "$here/../.github/workflows/agents.yml" "$r/.github/workflows/"
+  cp "$here/../ci/goals.tsv" "$r/ci/"
   cp "$here/check-release-tag.sh" "$r/scripts/"
   git -C "$r" add -A
   printf '%s\n' "$r"
@@ -172,6 +173,12 @@ PY
 expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ checks, 0 failed$'
 r=$(wf_repo); wf_edit "$r" ci.yml "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
 expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  ci: concurrency group'
+r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 1/2"
+expect workflows-oom-shard-lost "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
+r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 1/2" "OZEN_OOM_SHARD: 1/3"; wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 2/3"
+expect workflows-oom-shard-count "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
+r=$(wf_repo); sed -i 's/^\(G-CORE-OOM\t\)oom-1,oom-2\t/\1oom-1\t/' "$r/ci/goals.tsv"
+expect workflows-oom-gates "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ checks, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
