@@ -1,0 +1,37 @@
+ir dish
+  %1 = in w0 : Water 10 ml
+  %2 = in w1 : Water 10 ml
+  %3 = in w2 : Water 10 ml
+  %4 = in w3 : Water 10 ml
+  %5 = in w4 : Water 10 ml
+  %6 = in w5 : Water 10 ml
+  %7 = in w6 : Water 10 ml
+  %8 = in w7 : Water 10 ml
+  %9 = in w8 : Water 10 ml
+  %10 = in w9 : Water 10 ml
+  %11 = in w10 : Water 10 ml
+  %12 = in w11 : Water 10 ml
+  %13 = in w12 : Water 10 ml
+  %14 = in w13 : Water 10 ml
+  %15 = in w14 : Water 10 ml
+  %16 = in w15 : Water 10 ml
+  %17 = in w16 : Water 10 ml
+  %18 = in w17 : Water 10 ml
+  %19 = in w18 : Water 10 ml
+  %20 = in w19 : Water 10 ml
+  %21 = in w20 : Water 10 ml
+  %22 = in w21 : Water 10 ml
+  %23 = in w22 : Water 10 ml
+  %24 = in w23 : Water 10 ml
+  %25 = in w24 : Water 10 ml
+  %26 = in w25 : Water 10 ml
+  %27 = in w26 : Water 10 ml
+  %28 = in w27 : Water 10 ml
+  %29 = in w28 : Water 10 ml
+  %30 = in w29 : Water 10 ml
+  %31 = in w30 : Water 10 ml
+  %32 = in w31 : Water 10 ml
+  %33 = op pour %1, %2, %3, %4, %5, %6, %7, %8, %9, %10, %11, %12, %13, %14, %15, %16, %17, %18, %19, %20, %21, %22, %23, %24, %25, %26, %27, %28, %29, %30, %31, %32 : Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water, Water -> Mixture<contains Water, contains Water<temp: hot>> 318.608..319.9904 g with RawEdible [hands; 60 s]
+info SCH009 criticalPath joins-all-params.ozen:7:8-7:12 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

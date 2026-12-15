@@ -1,0 +1,43 @@
+// args: debug ir
+action pour(x: Food, a1: Food, a2: Food, a3: Food, a4: Food, a5: Food, a6: Food, a7: Food, a8: Food, a9: Food, a10: Food, a11: Food, a12: Food, a13: Food, a14: Food, a15: Food, a16: Food, a17: Food, a18: Food, a19: Food, a20: Food, a21: Food, a22: Food, a23: Food, a24: Food, a25: Food, a26: Food, a27: Food, a28: Food, a29: Food, a30: Food, a31: Food) -> x<temp: hot> {
+  uses hands
+  takes 1 min
+  joins: true
+}
+recipe dish(servings: 1) {
+  ingredients {
+    w0: Water 10 ml
+    w1: Water 10 ml
+    w2: Water 10 ml
+    w3: Water 10 ml
+    w4: Water 10 ml
+    w5: Water 10 ml
+    w6: Water 10 ml
+    w7: Water 10 ml
+    w8: Water 10 ml
+    w9: Water 10 ml
+    w10: Water 10 ml
+    w11: Water 10 ml
+    w12: Water 10 ml
+    w13: Water 10 ml
+    w14: Water 10 ml
+    w15: Water 10 ml
+    w16: Water 10 ml
+    w17: Water 10 ml
+    w18: Water 10 ml
+    w19: Water 10 ml
+    w20: Water 10 ml
+    w21: Water 10 ml
+    w22: Water 10 ml
+    w23: Water 10 ml
+    w24: Water 10 ml
+    w25: Water 10 ml
+    w26: Water 10 ml
+    w27: Water 10 ml
+    w28: Water 10 ml
+    w29: Water 10 ml
+    w30: Water 10 ml
+    w31: Water 10 ml
+  }
+  let poured = pour(w0, a1: w1, a2: w2, a3: w3, a4: w4, a5: w5, a6: w6, a7: w7, a8: w8, a9: w9, a10: w10, a11: w11, a12: w12, a13: w13, a14: w14, a15: w15, a16: w16, a17: w17, a18: w18, a19: w19, a20: w20, a21: w21, a22: w22, a23: w23, a24: w24, a25: w25, a26: w26, a27: w27, a28: w28, a29: w29, a30: w30, a31: w31)
+}
