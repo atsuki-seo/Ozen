@@ -8,6 +8,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cases=0
 failed=0
+unset OZEN_OOM_SHARD
 
 new_repo() {
   local dir
@@ -269,6 +270,32 @@ calls_are oom-more-jobs-than-inputs-files "$r" 1 "tests/golden/a.ozen "
 ENVV=(OZEN_OOM_JOBS=none)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
 expect oom-jobs-not-a-number "$r" 1 "oom: 2 checks, 1 failed" oom
+# OZEN_OOM_SHARD=K/N: the sorted inputs split round robin into N shards, and the K-th runs; the shards together run
+# every input once
+for j in 1 3; do
+  r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
+  fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
+  ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=1/2)
+  expect oom-shard-first-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  calls_are oom-shard-first-$j-files "$r" "$((j < 3 ? 1 : 3))" "tests/golden/a.ozen tests/golden/c.ozen tests/golden/f.ozen "
+  [ "$j" -eq 1 ] && saw oom-shard-first-line "ok    oom: shard 1/2, 1 processes: oom: 3 files, 3 points, 0 failures"
+  ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=2/2)
+  expect oom-shard-second-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  calls_are oom-shard-every-input-once-$j "$r" "$((j < 3 ? 2 : 5))" \
+    "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
+done
+r=$(oom_repo a.ozen b.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
+n=0
+for v in 0/2 3/2 1/0 2 x/2 1/2/3 " 1/2"; do
+  n=$((n + 1))
+  ENVV=(OZEN_OOM_JOBS=1 "OZEN_OOM_SHARD=$v")
+  expect oom-shard-not-k-of-n-$n "$r" 1 "oom: 2 checks, 1 failed" oom
+done
+r=$(oom_repo a.ozen)
+fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
+ENVV=(OZEN_OOM_JOBS=1 OZEN_OOM_SHARD=2/2)
+expect oom-shard-empty "$r" 1 "oom: 2 checks, 1 failed" oom
 ENVV=(X=1)
 
 # pure
