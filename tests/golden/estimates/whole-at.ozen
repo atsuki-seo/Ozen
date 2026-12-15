@@ -1,4 +1,8 @@
 // args: check
+action melt(x: Food) -> x<form: dissolved> {
+  uses hands
+  takes 1 min
+}
 ingredient Taro : Vegetable, SkinEdible {
   axes: doneness, form, surface, temp
   initial: { temp: room }
@@ -35,5 +39,5 @@ recipe tornChard {
 }
 recipe dissolvedTaro {
   ingredients { taro: 300 g }
-  let soft = taro |> dissolve |> simmer(until: doneness >= done)
+  let soft = taro |> melt |> simmer(until: doneness >= done)
 }

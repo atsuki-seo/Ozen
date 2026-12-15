@@ -1,9 +1,9 @@
-info SCH009 criticalPath whole-at.ozen:28:8-28:17 args=["1020 s"]: critical path
-info ASM010 estimatedDuration whole-at.ozen:30:14-30:53 args=["simmer", "660..1020 s", "heating"]: estimated duration
-info SCH009 criticalPath whole-at.ozen:32:8-32:17 args=["1140 s"]: critical path
-info ASM010 estimatedDuration whole-at.ozen:34:14-34:62 args=["simmer", "660..1020 s", "heating"]: estimated duration
-info SCH009 criticalPath whole-at.ozen:36:8-36:21 args=["1200 s"]: critical path
-info ASM010 estimatedDuration whole-at.ozen:38:14-38:65 args=["simmer", "660..1020 s", "heating"]: estimated duration
+info SCH009 criticalPath whole-at.ozen:32:8-32:17 args=["1020 s"]: critical path
+info ASM010 estimatedDuration whole-at.ozen:34:14-34:53 args=["simmer", "660..1020 s", "heating"]: estimated duration
+info SCH009 criticalPath whole-at.ozen:36:8-36:17 args=["1140 s"]: critical path
+info ASM010 estimatedDuration whole-at.ozen:38:14-38:62 args=["simmer", "660..1020 s", "heating"]: estimated duration
+info SCH009 criticalPath whole-at.ozen:40:8-40:21 args=["1080 s"]: critical path
+info ASM010 estimatedDuration whole-at.ozen:42:14-42:61 args=["simmer", "660..1020 s", "heating"]: estimated duration
 estimates version={{ESTIMATES_VERSION}} sources=unsourced
 result ok errors=0 warnings=0 infos=6
 exit 0

@@ -1,0 +1,15 @@
+// args: check
+// args: check --estimates off
+recipe soup {
+  ingredients {
+    pork: Pork 100 g
+    miso: Miso 30 g
+  }
+  let soup = miso |> dissolve(into: pork)
+}
+menu lunch(people: 1) {
+  let soup = make soup
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}

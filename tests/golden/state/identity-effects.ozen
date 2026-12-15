@@ -8,8 +8,11 @@ recipe rinsed {
   let drained = lettuce |> wash |> drain
 }
 recipe soup {
-  ingredients { miso: 30 g }
-  let dissolved = miso |> dissolve
+  ingredients {
+    miso: 30 g
+    water: 300 ml
+  }
+  let dissolved = miso |> dissolve(into: water)
 }
 recipe leftovers {
   ingredients { carrot: 1 pcs }

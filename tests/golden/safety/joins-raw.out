@@ -1,0 +1,10 @@
+info SCH009 criticalPath joins-raw.ozen:3:8-3:12 args=["180 s"]: critical path
+error SAF001 undercooked joins-raw.ozen:8:14-8:42 args=["Pork", "raw"]: undercooked
+info SCH009 criticalPath joins-raw.ozen:10:6-10:11 args=["240 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1
+info SCH009 criticalPath joins-raw.ozen:3:8-3:12 args=["180 s"]: critical path
+error SAF001 undercooked joins-raw.ozen:8:14-8:42 args=["Pork", "raw"]: undercooked
+info SCH009 criticalPath joins-raw.ozen:10:6-10:11 args=["240 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1

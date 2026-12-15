@@ -1,0 +1,14 @@
+// args: check
+// args: check --estimates off
+recipe listed {
+  ingredients {
+    water: 600 ml
+    miso: Miso 50 g
+  }
+  let boiled = water |> boilWater
+  let soup = dissolve([boiled, miso])
+}
+recipe piped {
+  ingredients { miso: Miso 50 g }
+  let soup = miso |> dissolve
+}

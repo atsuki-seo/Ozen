@@ -1,0 +1,14 @@
+info SCH009 criticalPath dissolve-requirement.ozen:3:8-3:15 args=["210 s"]: critical path
+info SCH009 criticalPath dissolve-requirement.ozen:11:8-11:18 args=["210 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:16:15-16:18 args=["dissolve", "x", "egg"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:19:8-19:16 args=["960 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:28:14-28:22 args=["dissolve", "x", "simmered"]: state required
+result error errors=2 warnings=0 infos=3
+exit 1
+info SCH009 criticalPath dissolve-requirement.ozen:3:8-3:15 args=["210 s"]: critical path
+info SCH009 criticalPath dissolve-requirement.ozen:11:8-11:18 args=["210 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:16:15-16:18 args=["dissolve", "x", "egg"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:19:8-19:16 args=["960 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:28:14-28:22 args=["dissolve", "x", "simmered"]: state required
+result error errors=2 warnings=0 infos=3
+exit 1

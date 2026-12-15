@@ -1,0 +1,8 @@
+info SCH009 criticalPath joins-used-again.ozen:3:8-3:12 args=["780 s"]: critical path
+error LIN001 doubleUse joins-used-again.ozen:10:11-10:17 args=["boiled"]: double use
+result error errors=1 warnings=0 infos=1
+exit 1
+info SCH009 criticalPath joins-used-again.ozen:3:8-3:12 args=["780 s"]: critical path
+error LIN001 doubleUse joins-used-again.ozen:10:11-10:17 args=["boiled"]: double use
+result error errors=1 warnings=0 infos=1
+exit 1

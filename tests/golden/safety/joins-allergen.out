@@ -1,0 +1,21 @@
+error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1
+ir soup
+  %1 = in milk : Milk 300 ml
+  %2 = op simmer %1 time=180 s heat=low : Milk -> Milk<doneness: done> 300 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %3 = in miso : Miso 30 g
+  %4 = op dissolve %3, %2 : Miso, Milk<doneness: done> -> Mixture<contains Milk<doneness: done>, contains Miso<form: dissolved>> 338.1..340.5 g with Allergen<milk>, RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+ir lunch
+  %1 = in milk : Milk 300 ml
+  %2 = op simmer %1 time=180 s heat=low : Milk -> Milk<doneness: done> 300 ml [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %3 = in miso : Miso 30 g
+  %4 = op dissolve %3, %2 : Miso, Milk<doneness: done> -> Mixture<contains Milk<doneness: done>, contains Miso<form: dissolved>> 338.1..340.5 g with Allergen<milk>, RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+  wave 1
+  %5 = plate perPerson %4 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
+error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1
+error SAF004 allergen joins-allergen.ozen:15:5-15:41 args=["milk", "soup"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1

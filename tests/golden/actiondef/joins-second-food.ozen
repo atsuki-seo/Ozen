@@ -1,0 +1,42 @@
+// args: debug ir
+// args: check --estimates off
+action fold(x: Food, into: Food) -> x<form: blended> {
+  joins: true
+  uses hands, MixingBowl
+  takes 1 min
+}
+action soakUp(x: Food, sauce: Food, into: Food) -> x<surface has wet> {
+  joins: true
+  uses hands, MixingBowl
+  takes 1 min
+  absorbs: sauce
+}
+action rinseOff(x: Food, water: Water, into: Food) -> x<surface has wet> {
+  joins: true
+  uses hands, MixingBowl
+  takes 1 min
+  separates: water
+}
+recipe folded {
+  ingredients {
+    cream: 200 ml
+    berries: Strawberry 100 g
+  }
+  let mixed = berries |> fold(into: cream)
+}
+recipe absorbed {
+  ingredients {
+    tofu: Tofu 150 g
+    sauce: WorcesterSauce 15 ml
+    cabbage: Cabbage 100 g
+  }
+  let mixed = tofu |> soakUp(sauce, into: cabbage)
+}
+recipe separated {
+  ingredients {
+    lettuce: 100 g
+    water: 500 ml
+    dressing: Dressing 30 ml
+  }
+  let mixed = lettuce |> tear |> rinseOff(water, into: dressing)
+}

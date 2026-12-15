@@ -1,0 +1,20 @@
+// args: check --options today
+// args: debug ir --options today
+// args: check --options today --estimates off
+recipe soup {
+  ingredients {
+    milk: Milk 300 ml
+    miso: Miso 30 g
+  }
+  let warmed = milk |> simmer(3 min)
+  let soup = miso |> dissolve(into: warmed)
+}
+menu lunch(people: 1) {
+  let soup = make soup
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
+options today {
+  diners: [Diner { allergies: [milk] }]
+}

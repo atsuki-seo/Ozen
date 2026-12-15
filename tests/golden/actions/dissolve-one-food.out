@@ -1,0 +1,12 @@
+info SCH009 criticalPath dissolve-one-food.ozen:3:8-3:14 args=["780 s"]: critical path
+error NAM012 arity dissolve-one-food.ozen:9:14-9:38 args=["dissolve", "into"]: arity
+info SCH009 criticalPath dissolve-one-food.ozen:11:8-11:13 args=["180 s"]: critical path
+error NAM012 arity dissolve-one-food.ozen:13:14-13:30 args=["dissolve", "into"]: arity
+result error errors=2 warnings=0 infos=2
+exit 1
+info SCH009 criticalPath dissolve-one-food.ozen:3:8-3:14 args=["780 s"]: critical path
+error NAM012 arity dissolve-one-food.ozen:9:14-9:38 args=["dissolve", "into"]: arity
+info SCH009 criticalPath dissolve-one-food.ozen:11:8-11:13 args=["180 s"]: critical path
+error NAM012 arity dissolve-one-food.ozen:13:14-13:30 args=["dissolve", "into"]: arity
+result error errors=2 warnings=0 infos=2
+exit 1

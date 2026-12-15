@@ -30,8 +30,11 @@ recipe topping {
   let whipped = cream / 2 |> whip
 }
 recipe soup {
-  ingredients { miso: 30 g }
+  ingredients {
+    miso: 30 g
+    water: 300 ml
+  }
   let melted = miso / 2 |> melt
   discard(melted)
-  let dissolved = miso / 2 |> dissolve
+  let dissolved = miso / 2 |> dissolve(into: water)
 }

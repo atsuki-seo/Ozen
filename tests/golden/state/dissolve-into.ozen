@@ -1,0 +1,16 @@
+// args: debug ir
+// args: debug ir --estimates off
+// args: check --format json --emit ir --estimates off
+recipe misoSoup(servings: 4) {
+  ingredients {
+    tofu: Tofu 37.5 g per serving
+    wakame: Wakame 1.25 g per serving
+    water: 150 ml per serving
+    dashi: Dashi 0.25 tsp per serving
+    miso: Miso 12.5 g per serving
+  }
+  let tofuCut = tofu |> cut(dice, 15 mm)
+  let boiled = water |> boilWater
+  let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
+  let soup = miso |> dissolve(into: simmered)
+}

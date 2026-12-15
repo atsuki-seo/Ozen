@@ -1,0 +1,14 @@
+info SCH009 criticalPath dissolve-declared.ozen:6:8-6:16 args=["960 s"]: critical path
+info SCH009 criticalPath dissolve-declared.ozen:19:8-19:13 args=["960 s"]: critical path
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>"]: contains mismatch
+info SCH009 criticalPath dissolve-declared.ozen:31:8-31:15 args=["960 s"]: critical path
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>"]: contains mismatch
+result error errors=2 warnings=0 infos=3
+exit 1
+info SCH009 criticalPath dissolve-declared.ozen:6:8-6:16 args=["960 s"]: critical path
+info SCH009 criticalPath dissolve-declared.ozen:19:8-19:13 args=["960 s"]: critical path
+error TYP026 containsMismatch dissolve-declared.ozen:19:30-19:34 args=["uncut", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done>, contains Wakame, contains Miso<form: dissolved>>"]: contains mismatch
+info SCH009 criticalPath dissolve-declared.ozen:31:8-31:15 args=["960 s"]: critical path
+error TYP026 containsMismatch dissolve-declared.ozen:31:32-31:36 args=["smaller", "contains Tofu<doneness: done, form: pieces(dice, 15 mm)>", "Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 5 mm)>, contains Wakame, contains Miso<form: dissolved>>"]: contains mismatch
+result error errors=2 warnings=0 infos=3
+exit 1

@@ -1,0 +1,79 @@
+// args: check
+// args: debug ir
+// args: debug schedule
+// args: check --estimates off
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      stew {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+      stewAlone {
+        heatUp: 3..5 min
+        at: 10 mm
+        soften: 8..12 min
+      }
+    }
+  }
+}
+action stew(x: Food, time: Time in 0 s<.., into: Food) -> x<doneness: done> {
+  joins: true
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action stewAlone(x: Food, time: Time in 0 s<..) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action steep(x: Food, time: Time in 0 s<.., into: Food) -> x @unattended {
+  joins: true
+  waits: true
+  takes time
+}
+recipe writtenJoined {
+  ingredients {
+    taro: Taro 300 g
+    broth: Dashi 300 ml
+  }
+  let soft = taro |> cut(dice, 10 mm) |> stew(2 min, into: broth)
+}
+recipe writtenAlone {
+  ingredients { taro: Taro 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> stewAlone(2 min)
+}
+recipe untilJoined {
+  ingredients {
+    taro: Taro 300 g
+    broth: Dashi 300 ml
+  }
+  let soft = taro |> cut(dice, 10 mm) |> stew(into: broth, until: doneness >= done)
+}
+recipe untilAlone {
+  ingredients { taro: Taro 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> stewAlone(until: doneness >= done)
+}
+recipe waitJoined {
+  ingredients {
+    water: 500 ml
+    pork: Pork 200 g
+  }
+  let steeped = water |> steep(3 h, into: pork)
+  discard(steeped)
+}
+recipe waitAlone {
+  ingredients { water: 500 ml }
+  let steeped = water |> rest(3 h)
+  discard(steeped)
+}
+recipe waitSubject {
+  ingredients {
+    pork: Pork 200 g
+    water: 500 ml
+  }
+  let steeped = pork |> steep(3 h, into: water)
+  discard(steeped)
+}

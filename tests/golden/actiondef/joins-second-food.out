@@ -1,0 +1,25 @@
+ir folded
+  %1 = in berries : Strawberry 100 g
+  %2 = in cream : Cream 200 ml
+  %3 = op fold %1, %2 : Strawberry, Cream -> Mixture<contains Cream, contains Strawberry<form: blended>> 310 g with Allergen<milk>, RawEdible [hands, MixingBowl; 60 s]
+ir absorbed
+  %1 = in tofu : Tofu 150 g
+  %2 = in sauce : WorcesterSauce 15 ml
+  %3 = in cabbage : Cabbage 100 g
+  %4 = op soakUp %1, %2, %3 : Tofu, WorcesterSauce, Cabbage -> Mixture<contains Cabbage, contains Tofu<surface has wet>> 268 g with RawEdible [hands, MixingBowl; 60 s]
+ir separated
+  %1 = in lettuce : Lettuce 100 g
+  %2 = op tear %1 : Lettuce -> Lettuce<form: pieces(biteSize)> 100 g [hands; 30..120 s]
+  %3 = in water : Water 500 ml
+  %4 = in dressing : Dressing 30 ml
+  %5 = op rinseOff %2, %3, %4 : Lettuce<form: pieces(biteSize)>, Water, Dressing -> Mixture<contains Dressing, contains Lettuce<form: pieces(biteSize), surface has wet>> 130..134 g with RawEdible [hands, MixingBowl; 60 s]
+info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=3
+exit 0
+info SCH009 criticalPath joins-second-food.ozen:20:8-20:14 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:27:8-27:16 args=["60 s"]: critical path
+info SCH009 criticalPath joins-second-food.ozen:35:8-35:17 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=3
+exit 0

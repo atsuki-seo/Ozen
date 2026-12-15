@@ -6,5 +6,5 @@ recipe misoSoup {
   }
   cut(tofu, dice, 15 mm)
   let boiled = boilWater(water)
-  dissolve([boiled, miso])
+  dissolve(miso, into: boiled)
 }

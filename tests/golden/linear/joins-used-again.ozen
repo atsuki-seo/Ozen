@@ -1,0 +1,11 @@
+// args: check
+// args: check --estimates off
+recipe soup {
+  ingredients {
+    water: 600 ml
+    miso: Miso 50 g
+  }
+  let boiled = water |> boilWater
+  let soup = miso |> dissolve(into: boiled)
+  discard(boiled)
+}

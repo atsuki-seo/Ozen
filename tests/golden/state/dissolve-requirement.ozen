@@ -1,0 +1,29 @@
+// args: check
+// args: check --estimates off
+recipe eggInto {
+  ingredients {
+    egg: Egg 1 pcs
+    miso: Miso 10 g
+  }
+  let mixed = miso |> dissolve(into: egg)
+  discard(mixed)
+}
+recipe eggSubject {
+  ingredients {
+    egg: Egg 1 pcs
+    water: 200 ml
+  }
+  let mixed = egg |> dissolve(into: water)
+  discard(mixed)
+}
+recipe reversed {
+  ingredients {
+    tofu: Tofu 150 g
+    water: 600 ml
+    miso: Miso 50 g
+  }
+  let tofuCut = tofu |> cut(dice, 15 mm)
+  let boiled = water |> boilWater
+  let simmered = simmer([boiled, tofuCut], 3 min)
+  let soup = simmered |> dissolve(into: miso)
+}
