@@ -8,7 +8,7 @@ searches:
     consulted:
       - "文部科学省 日本食品標準成分表（八訂）増補2023年（作業時間の項目は無い）"
       - "消費者庁・農林水産省の調理の解説ページ（所要時間の数値は無い）"
-    reason: "手作業の動作（洗う・皮をむく・切る・混ぜるなど）の所要時間を数値で示す一次情報は見つからなかった。家電の仕様は動作の時間を示さない"
+    reason: "No primary source gives the time of manual actions (washing, peeling, cutting, mixing and so on) as numbers. Appliance specifications do not give the time of actions."
     covers:
       - actions.wash.time
       - actions.peel.time
@@ -33,7 +33,7 @@ searches:
     consulted:
       - "パナソニック 炊飯器の仕様（炊飯器のコースだけ）"
       - "日立 電子レンジのレシピの説明（ナンや炊飯の時間は無い）"
-    reason: "鍋と電子レンジでの炊飯の時間を示すメーカーの公式の情報は見つからなかった（容器ごとの説明書に依存し、一般の値が無い）"
+    reason: "No official manufacturer information was found for the time of cooking rice in a pot or a microwave oven (it depends on the manual of each container, and there is no general value)."
     covers:
       - actions.cookRice.variants[1].time
       - actions.cookRice.variants[2].time
@@ -42,7 +42,7 @@ searches:
       - "市販 ナン 温め方 電子レンジ 500W 約 秒 オーブントースター 約 分 メーカー 公式"
     consulted:
       - "日立 電子レンジのレシピの説明 kadenfan.hitachi.co.jp（市販の冷凍食品は包装の表示を目安とする、とだけある）"
-    reason: "ナンの温め時間は商品の包装の表示に依存し、メーカーの一般の値は見つからなかった"
+    reason: "The time to warm naan depends on the label of each product's package; no general value from a manufacturer was found."
     covers:
       - actions.warm.variants[0].time
       - actions.warm.variants[1].time
@@ -52,7 +52,7 @@ searches:
       - "IHクッキングヒーター 湯沸かし 1L 約 分 仕様 公式"
     consulted:
       - "日立 IHクッキングヒーター HT-L シリーズの特長のページ（1.0 L を最大火力で 20 ℃から 95 ℃まで約 2 分 19 秒。特定の機種と火力での値）"
-    reason: "見つかった値は特定の機種の最大火力・1.0 L の 1 点で、量と熱源によらない範囲として使えない。暫定の範囲のままにする"
+    reason: "The value found is one point, for a specific model at maximum power and 1.0 L, and cannot be used as a range that holds whatever the amount and the heat source. The range stays provisional."
     covers:
       - actions.boilWater.time
   - date: "2026-10-26"
@@ -62,7 +62,7 @@ searches:
     consulted:
       - "東京電力 家庭の省エネの調理の調査資料（PDF。取得はしていない）"
       - "メーカーの道具の取扱説明書（洗う時間の数値は無い）"
-    reason: "道具を洗う・場所を拭く時間を数値で示す一次情報は見つからなかった"
+    reason: "No primary source gives the time of washing a tool or wiping a place as numbers."
     covers:
       - kinds.Counter.props.wipeTime
       - kinds.Stove.props.wipeTime
@@ -92,7 +92,7 @@ searches:
       - "文部科学省 日本食品標準成分表（密度の列は無い）"
       - "日本植物油協会の資料（比重の値は無い）"
       - "Columbia University の水の密度の表など（二次的な表。値は 20 ℃で 0.99820 g/cm3）"
-    reason: "食品の密度（かさ密度を含む）を範囲で示す公的機関・メーカーの一次情報は見つからなかった。水の密度は温度ごとの 1 点の値で、範囲としては暫定の値に含まれる"
+    reason: "No primary source from a public body or a manufacturer gives the density of foods (bulk density included) as a range. The density of water is one value per temperature, and as a range it falls within the provisional value."
     covers:
       - ingredients.Rice.props.density
       - ingredients.Pork.props.density
@@ -118,7 +118,7 @@ searches:
     consulted:
       - "乳及び乳製品の成分規格等に関する省令（e-Gov 法令検索の API で本文を取得、sha256 2033db33efc31c4a0873a5c2036206bf8f85858354b189de77729f8f13c881c0）別表\
   \ 二（二）（１）牛乳 成分規格「比重（摂氏一五度において） 一・〇二八以上」"
-    reason: "法令は牛乳の比重の下限（1.028 以上、15 ℃）だけを定め、上限や典型の値を示さない。下限を暫定の範囲の下端に使った"
+    reason: "The ordinance sets only the lower limit of the specific gravity of milk (1.028 or more, at 15 °C) and gives no upper limit or typical value. The lower limit was used as the low end of the provisional range."
     covers:
       - ingredients.Milk.props.density
   - date: "2026-10-26"
@@ -128,7 +128,7 @@ searches:
     consulted:
       - "農畜産業振興機構 野菜情報の調査報告（PDF。取得はしていない）"
       - "JA 全農の出荷規格を引いた記事（二次的な情報）"
-    reason: "1 つあたりの重さを範囲で示す公的機関の一次情報は、HTML のページでは見つからなかった。出荷規格は産地と時期で違い、引用の記事は二次的な情報なので使わない"
+    reason: "No primary source from a public body giving the weight of one item as a range was found on an HTML page. Shipping standards differ by region and season, and the articles that cite them are secondary sources, so they are not used."
     covers:
       - ingredients.SteamedNoodles.props.unitWeight
       - ingredients.Naan.props.unitWeight
@@ -149,7 +149,7 @@ searches:
     consulted:
       - "arXiv:2206.13900（ステーキの熱伝導の解析。野菜の時間は無い）"
       - "文部科学省 日本食品標準成分表（加熱時間の項目は無い）"
-    reason: "食材と調理法ごとの中まで温まる時間・柔らかくなる時間を、この表の書き方（基準の厚さでの範囲）で示す一次情報は見つからなかった"
+    reason: "No primary source gives, per ingredient and cooking method, the time to heat through and the time to soften in the form of this table (a range at a reference thickness)."
     covers:
       - ingredients.Onion.estimates.heating.simmer.heatUp
       - ingredients.Onion.estimates.heating.simmer.soften
@@ -179,7 +179,7 @@ searches:
     consulted:
       - "家電 Watch のパナソニック NP-TS1 のレビュー（給水 20℃ の標準コースが除菌ミスト 6 分・洗い 14〜19 分・すすぎ 29 分・乾燥 30 分。二次情報）"
       - "パナソニック NP-45BD1W の掲載情報（最短コースの約 15 分だけで、標準コースの時間は無い）"
-    reason: "機種をまたいで標準の運転時間を示す一次情報は見つからなかった。レビューの約 80 分を囲む範囲を暫定の値にした"
+    reason: "No primary source gives a standard running time across models. A range around the review's about 80 minutes was made the provisional value."
     covers:
       - kinds.Dishwasher.props.runTime
   - date: "2026-10-26"
@@ -189,7 +189,7 @@ searches:
       - "京都府の魚のさばき方の資料（ツバスの手順だけで、部位の割合は無い）"
       - "本田技研の釣りの図鑑のブリのさばき方（カマ・ハラモの切り分けの手順だけ）"
       - "岩手県水産技術センターの加工の報告（頭・内臓の除去の手順だけ）"
-    reason: "ブリの部位ごとの重量の割合を示す一次情報は見つからなかった。頭・カマ・背身・腹身・中骨・皮・内臓・うろこの和が 100% を含む範囲を暫定の値にした"
+    reason: "No primary source gives the share of the weight of each part of a buri. A range whose sum over head, collar, back, belly, frame, skin, guts and scales includes 100% was made the provisional value."
     covers:
       - traits.RoundFish.parts.head.props.yield
       - traits.RoundFish.parts.collar.props.yield
@@ -205,7 +205,7 @@ searches:
     consulted:
       - "茨城県水産試験場のイナダのさばき方の資料（調理時間 約 10 分。ブリの若魚）"
       - "一般のレシピサイトの三枚おろし（調理時間 30 分。魚の大きさは不明）"
-    reason: "成魚のブリ 1 尾を捌く時間を示す一次情報は見つからなかった。若魚の約 10 分より長い範囲を暫定の値にした"
+    reason: "No primary source gives the time to fillet one adult buri. A range longer than the about 10 minutes for a young fish was made the provisional value."
     covers:
       - actions.fillet.time
   - date: "2026-10-26"
@@ -214,7 +214,7 @@ searches:
     consulted:
       - "農林水産省の告示（鶏卵の規格の外装の表示の要件。重量区分の数値の別表は検索結果に無い）"
       - "日本卵業協会の区分を紹介する解説ページ（M は 58 g 以上 64 g 未満。二次情報）"
-    reason: "鶏卵の重量区分の一次情報（要綱の別表）は確かめられなかった。二次情報の M の区分を暫定の値にした"
+    reason: "The primary source of the weight classes of hen eggs (the appended table of the guidelines) could not be confirmed. The M class of a secondary source was made the provisional value."
     covers:
       - ingredients.Egg.props.unitWeight
   - date: "2026-10-30"
@@ -224,7 +224,7 @@ searches:
     consulted:
       - "パナソニック オーブンレンジの仕様と取扱説明書（NE-SA1・NE-M264。予熱にかかる時間の記載は見つからなかった）"
       - "Whirlpool 製品サポート Long Pre-Heat Times for Oven producthelp.whirlpool.com（350°F まで、見えるヒーターの機種で約 12〜15 分 ±5 分、隠れたヒーターの機種で約 20 分 ±5 分）"
-    reason: "見つかった値は 1 つのメーカーの系列の、1 つの温度（350°F）での目安で、機種と温度によらない範囲として使えない。暫定の範囲のままにする"
+    reason: "The value found is a guide for one manufacturer's line at one temperature (350°F), and cannot be used as a range that holds whatever the model and the temperature. The range stays provisional."
     covers:
       - kinds.Oven.props.preheatTime
       - kinds.OvenRange.props.preheatTime
@@ -237,7 +237,7 @@ searches:
       - "日立 MRO-W1E の特長 kadenfan.hitachi.co.jp（「200℃まで約4分50秒」、周囲温度 23 ℃。1 機種・1 温度の値）"
       - "日立 FAQ「予熱を設定する方法を知りたいです。」（予熱にかかる時間の記載は無い）"
       - "シャープ・東芝・パナソニックの現行のオーブンレンジの製品・仕様・特長のページ（予熱にかかる時間の記載は無い）"
-    reason: "見つかった値は 1 機種・200 ℃・周囲温度 23 ℃ の 1 点で、機種と温度によらない範囲として使えない。日本の上位機種は暫定の下限を下回ることがある。暫定の範囲のままにする"
+    reason: "The value found is one point (one model, 200 °C, ambient temperature 23 °C), and cannot be used as a range that holds whatever the model and the temperature. High-end Japanese models may fall below the provisional lower limit. The range stays provisional."
     covers:
       - kinds.Oven.props.preheatTime
       - kinds.OvenRange.props.preheatTime
@@ -251,7 +251,7 @@ searches:
       - "Zwilling（ストウブ）ラ・ココット de GOHAN の商品ページ（炊飯の時間は無い）"
       - "日立 電子レンジのレシピ「炊飯（ごはん）」（4 人分で 600W 約10分と 200W 20〜25分のリレー加熱の後に蒸らす。合計の時間は無い）"
       - "HARIO・T-fal の炊飯の鍋の取扱説明書、大阪市・岐阜県・大分市の土鍋の炊き方（PDF。取得はしていない）"
-    reason: "鍋と電子レンジで炊く時間の合計を 1 つの数で示すメーカー公式・公的機関の HTML は見つからなかった。段階ごとの時間の足し算は計算になるので使わない"
+    reason: "No HTML page of a manufacturer or a public body gives the total time of cooking rice in a pot or a microwave oven as one number. Adding up the time of each stage would be a calculation, so it is not used."
     covers:
       - actions.cookRice.variants[1].time
       - actions.cookRice.variants[2].time
@@ -262,7 +262,7 @@ searches:
     consulted:
       - "BCN の記事（パナソニック IH の火力 9 で 1 L が約 2 分強。報道で二次情報）"
       - "東京電力 家庭の省エネ 調理の調査資料（PDF。取得はしていない）"
-    reason: "メーカーの値は特定の機種の最大火力の 1 点だけで、量と熱源によらない範囲を示す一次情報の HTML は見つからなかった"
+    reason: "The manufacturer's value is only one point, for a specific model at maximum power; no primary source on an HTML page gives a range that holds whatever the amount and the heat source."
     covers:
       - actions.boilWater.time
   - date: "2026-11-01"
@@ -272,7 +272,7 @@ searches:
     consulted:
       - "無印良品「フライパンでつくる ナン」（生地から焼く商品で、温め直しではない）"
       - "日立 冷凍食品の加熱の目安（ナン固有の値は無い）"
-    reason: "市販のナンの温め時間を示すメーカー公式の HTML は見つからなかった。値は商品ごとの包装の表示に依存する"
+    reason: "No official manufacturer HTML page gives the time to warm store-bought naan. The value depends on the label of each product's package."
     covers:
       - actions.warm.variants[0].time
       - actions.warm.variants[1].time
@@ -284,7 +284,7 @@ searches:
     consulted:
       - "パナソニック ハンドブレンダー MX-S102・MX-S302 の仕様（定格時間 1 分。連続運転の上限で、かくはんの目安ではない）"
       - "T-fal・テスコム・シロカのミキサーの取扱説明書（PDF。取得はしていない）"
-    reason: "かくはんの目安の時間を示すメーカー公式の HTML は見つからなかった"
+    reason: "No official manufacturer HTML page gives a guide time for blending."
     covers:
       - actions.blend.time
   - date: "2026-11-01"
@@ -294,7 +294,7 @@ searches:
     consulted:
       - "Zwilling「調理器具のお手入れ」（煮立てる 5～10 分、重曹で 1 時間・2〜3 時間。水やぬるま湯に浸ける時間は無い）"
       - "三菱電機「炊飯器での洗剤を使ったお手入れ」（浸け置きは無い）"
-    reason: "水やぬるま湯に浸け置く時間を示す鍋のメーカー公式の HTML は見つからなかった。見つかった時間は別の方法（煮立てる・重曹）の時間"
+    reason: "No official HTML page of a pot manufacturer gives the time to soak in water or lukewarm water. The times found are those of other methods (boiling, baking soda)."
     covers:
       - type.EquipmentSpec.soakTime
   - date: "2026-11-01"
@@ -302,7 +302,7 @@ searches:
       - "鶏卵規格取引要綱 M サイズ 58g 64g 農林水産省 重量区分"
     consulted:
       - "農林水産省 告示「畜産物の価格安定に関する法律施行規則の規定に基づく鶏卵の規格」maff.go.jp/j/kokuji_tuti/kokuji/k0000481.html 別表第一（「M 五八グラム以上六四グラム未満」）"
-    reason: "一次情報（告示）で M の区分を確かめ、暫定の値と一致した。ただし本文の数が漢数字で、書き写しの数の照合（アラビア数字だけを読む）を通らないので、暫定のままにする"
+    reason: "The M class was confirmed in the primary source (the notice) and agrees with the provisional value. But the numbers of its text are kanji numerals and do not pass the check of transcribed numbers (which reads Arabic numerals only), so the value stays provisional."
     covers:
       - ingredients.Egg.props.unitWeight
   - date: "2026-11-01"
@@ -315,7 +315,7 @@ searches:
       - "東洋水産 マルちゃん焼そば 塩 3人前（めん 150 g × 3）としょうゆ味（めん 135 g × 3）の商品ページ（2 つのページにまたがる）"
       - "トップバリュ 手のばしナン の商品情報（「1枚は約90g」。1 商品）"
       - "全国豆腐連合会「流通形態、量目、表示項目」（通常 300～350 g。業界団体で、メーカーでも公的機関でもない）"
-    reason: "蒸し麺とナンは 1 商品の値しか無く、メーカーによって違う量を 1 つの資料で示すものが無い。豆腐の量目は業界団体の説明で、一次情報の定義に入らない。暫定の範囲のままにする"
+    reason: "For steamed noodles and naan there is only the value of one product each, and no single document gives the amounts, which differ by manufacturer. The amount of tofu is an industry association's explanation, outside the definition of a primary source. The range stays provisional."
     covers:
       - ingredients.SteamedNoodles.props.unitWeight
       - ingredients.Naan.props.unitWeight
@@ -332,7 +332,7 @@ searches:
       - "山梨県青果物標準出荷規格、国立健康・栄養研究所の重量目安表（PDF。取得はしていない）"
       - "農研機構「そよかの」のプレスリリース（特定の極晩生の品種の平均 1 果重だけ）"
       - "スミフル・日本バナナ輸入組合（可食部の重さだけで、皮付きの重さは無い）"
-    reason: "家庭で買う野菜・果物の 1 つの重さを HTML の数で示す一次情報は見つからなかった。出荷規格と重量目安表は PDF にしか無い"
+    reason: "No primary source gives the weight of one vegetable or fruit bought for a home as a number on an HTML page. The shipping standards and the weight guide tables exist only as PDF."
     covers:
       - ingredients.Onion.props.unitWeight
       - ingredients.Carrot.props.unitWeight
@@ -352,7 +352,7 @@ searches:
       - "東京都中央卸売市場「歩留調査（可食部割合調査）」（令和7年度にぶりを含む 9 魚種を調べたとある。数値は PDF にしか無く、取得はしていない）"
       - "FAO「Yield and nutritional value of the commercially more important fish species」（Seriola grandis のフィレーの歩留まりだけ。ブリの部位の割合は無い）"
       - "東京都中央卸売市場「ぶり（刺身）」のさばき方（手順だけで、時間は無い）"
-    reason: "ブリの部位ごとの割合と、1 尾を捌く時間を HTML で示す一次情報は見つからなかった"
+    reason: "No primary source on an HTML page gives the share of each part of a buri, or the time to fillet one fish."
     covers:
       - traits.RoundFish.parts.head.props.yield
       - traits.RoundFish.parts.collar.props.yield
@@ -381,7 +381,7 @@ searches:
       - "Sakazaki ほか「Powder Characteristics of Granulated Sugar in Japan」Food Science and Technology Research 25(1), 2019（かさ密度を測ったが、表に数は無い）"
       - "Kassama & Ngadi, Food and Nutrition Sciences 7(10), 2016（鶏の胸肉のかさ密度 1.15 g/cm3 が骨格密度より大きく、値が矛盾する）"
       - "Torres-Vargas ほか, Rev. Invest. Univ. Quindío 21(1), 2010（牛・鶏の密度。本文は PDF で、取得はしていない）"
-    reason: "これらの食品の密度を、HTML の本文で確かめられる一次情報は見つからなかった。刻んだ野菜と砂糖のかさ密度は、数を示す資料が無い"
+    reason: "No primary source whose HTML text confirms the density of these foods was found. For the bulk density of chopped vegetables and of sugar, no document gives a number."
     covers:
       - ingredients.Milk.props.density
       - ingredients.Cream.props.density
@@ -406,7 +406,7 @@ searches:
       - "「スチームコンベクションオーブンを用いたジャガイモの最適加熱時間」日本調理科学会大会研究発表要旨集 28:53, 2016（2 cm 角を蒸して 10.2 分。煮た値ではない）"
       - "香西・島田「煮熟によるジャガイモの軟化度と最適加熱時間の予測」日本食品工業学会誌 32(5):360, 1985（大きさから時間を出す回帰式だけで、20 mm の値は計算になる）"
       - "堀江・平本 2009 日本調理科学会誌 42(3):194、遠藤ら 2013 同 46(1):31（抄録に柔らかくなる時間の数は無い）"
-    reason: "野菜と調理法の組み合わせで、基準の厚さでの時間を示す研究は見つからなかった。近い値は切り方か加熱の方法が属性の意味とずれる"
+    reason: "No study gives the time at a reference thickness for a combination of vegetable and cooking method. The close values differ from the meaning of the property in the way of cutting or in the method of heating."
     covers:
       - ingredients.Onion.estimates.heating.simmer.heatUp
       - ingredients.Onion.estimates.heating.simmer.soften
@@ -443,7 +443,7 @@ searches:
       - "パナソニック「手洗いVS食洗機 節約シミュレーション」（食器と小物を合わせた 1 回分の時間だけで、1 枚あたりの値は割り算になる）"
       - "文部科学省「調理場における衛生管理＆調理技術マニュアル」第 3 章（ざく切りの幅の記述は PDF にあり、取得はしていない）"
       - "大阪市「材料の切り方」（乱切りの形の説明だけで、大きさは無い）"
-    reason: "家庭の 1 回の手作業・道具を洗う・場所を拭く・食器 1 枚を洗う時間と、切り方の大きさを HTML の数で示す一次情報は見つからなかった"
+    reason: "No primary source gives, as numbers on an HTML page, the time of one manual action at home, of washing a tool, of wiping a place or of washing one dish, or the sizes of the cuts."
     covers:
       - actions.wash.time
       - actions.peel.time
@@ -492,7 +492,7 @@ searches:
       - "山梨県青果物標準出荷規格 いちご（PDF を取得、sha256 6e11ddf5c6772dc74170ad88adbade6d66aa37a78236cc83a420795c88b1b038。Ｌは「１５ｇ以上」で上限が無い）"
       - "山梨県青果物標準出荷規格 トマト・レタス（PDF を取得。大玉のトマトとレタスは 1 箱の個数で分け、1 個の重さは無い）"
       - "文部科学省「調理場における衛生管理＆調理技術マニュアル」第 3 章（PDF を取得、sha256 bf9fba29d14920f821b45b1cbac1c0dc2f88abaa5fb03fc5015ef0ed1122716b。8 ページに「キャベツや青菜を幅3〜4cmくらいに、ざくざく切る。」。乱切りと一口大の大きさは無い）"
-    reason: "ぶりの部位ごとの割合は無い。キャベツは数の書き方で照合を通らず、いちごは範囲の上限が無く、トマトとレタスは重さで分けていない。ざく切りの幅は見つかったが、nominalCutSize は 3 つの切り方を 1 つの出どころで持つので、ざく切りだけを一次情報にできない"
+    reason: "There is no share for each part of the buri. The cabbage's numbers do not pass the check because of how they are written, the strawberry's range has no upper limit, and the tomato and the lettuce are not classed by weight. The width of a rough chop was found, but nominalCutSize holds three cuts with one source, so the rough chop alone cannot be made primary."
     covers:
       - traits.RoundFish.parts.head.props.yield
       - traits.RoundFish.parts.collar.props.yield
@@ -512,7 +512,7 @@ searches:
       - "卵 割る 溶きほぐす 所要時間 目安 秒"
     consulted:
       - "東芝 電子レンジの料理集、レタスクラブ・デリッシュキッチンなどの料理の解説（ゆで卵の時間と殻の割り方はあるが、割る・溶く手間の時間は無い）"
-    reason: "卵を割る・溶きほぐす手作業の所要時間を数値で示す一次情報は見つからなかった。暫定の範囲のままにする"
+    reason: "No primary source gives the time of the manual work of cracking and beating eggs as numbers. The range stays provisional."
     covers:
       - actions.crack.time
       - actions.beat.time
@@ -522,7 +522,7 @@ searches:
     consulted:
       - "デリッシュキッチン・マカロニの親子丼のレシピ（溶き卵を入れてふたをし、火を止めて余熱で仕上げるとあるが、加熱の時間の数値は無い）"
       - "日立 電子レンジの親子丼のレシピ kadenfan.hitachi.co.jp（600 W で 4 分 20 秒〜5 分。電子レンジで具ごと温める時間で、鍋やフライパンで卵が半熟になるまでの時間ではない）"
-    reason: "鍋やフライパンで溶き卵が半熟・中まで火が通るまでの時間、殻ごとゆでて固ゆでになるまでの時間を、火力と量によらない範囲で示す一次情報は見つからなかった。暫定の範囲のままにする"
+    reason: "No primary source gives, as a range that holds whatever the heat and the amount, the time for beaten egg in a pot or a frying pan to become half-set or cooked through, or the time for an egg boiled in its shell to become hard-boiled. The range stays provisional."
     covers:
       - ingredients.Egg.estimates.heating.simmer.par
       - ingredients.Egg.estimates.heating.simmer.done
@@ -536,7 +536,7 @@ searches:
       - "フィスラー公式オンラインショップ（楽天市場店）のステンレスのフライパンの使い方（何も入れずに中火で 3〜4 分。ステンレスの厚いフライパンに限った説明）"
       - "無印良品のスタッフの記事（鉄のフライパンの油ならしで弱火〜中火で約 3 分）"
       - "ツヴィリングの公式ページ（強火を避けるとだけあり、時間の数値は無い）"
-    reason: "見つかった値はフライパンの材質と火加減を限った 1 点で、家庭のフライパン一般の範囲として使えない。暫定の範囲のままにする"
+    reason: "The value found is one point limited to the material of the pan and the heat, and cannot be used as a range for home frying pans in general. The range stays provisional."
     covers:
       - kinds.FryingPan.props.preheatTime
   - date: "2026-11-03"
@@ -546,7 +546,7 @@ searches:
       - "農林水産省 消費者の部屋（揚げ油の温度の目安。温める時間の数値は無い）"
       - "マカロニの揚げ物の解説（中火で油が動き出してから 1〜2 分で 170〜180 ℃。鍋の材質と油の量で変わる料理の解説で、一次情報ではない）"
       - "東京都の資料（直径 30 cm の中華鍋で油 400 cc を 170 ℃に保った実験。温める時間は無い）"
-    reason: "鍋の油を 170 ℃まで温める時間を、油の量と火力によらない範囲で示す一次情報は見つからなかった。暫定の範囲のままにする"
+    reason: "No primary source gives the time to heat the oil in a pot to 170 °C as a range that holds whatever the amount of oil and the heat. The range stays provisional."
     covers:
       - kinds.Pot.props.preheatTime
   - date: "2026-12-13"
@@ -557,7 +557,7 @@ searches:
       - "山形県青果物等出荷規格集（pref.yamagata.jp、PDF）。きゅうりは長さで分け、SS 18 cm 以上〜L 24 cm 未満。にんじん・ばれいしょは重さ、キャベツは玉の重さ、トマトといちごは個数と重さで分け、長さや直径の階級は無い"
       - "通販の玉ねぎの商品ページ（M〜2L のような階級の表示だけで、直径の数値は無い）"
       - "農畜産業振興機構の野菜の需給の報告（規格の数値は無い）"
-    reason: "丸ごとの野菜・果物の一番長い寸法を範囲で示す一次情報は、きゅうりの長さの階級（山形県の出荷規格、18〜24 cm）のほかには見つからなかった。出荷規格は産地ごとに違い、多くは重さで分けるので、一番長い寸法を暫定の範囲とする。きゅうりは見つかった階級の範囲を使い、ほかは 1 つあたりの重さ（unitWeight）と合う大きさにした"
+    reason: "No primary source gives the longest dimension of a whole vegetable or fruit as a range, other than the length classes of the cucumber (the shipping standards of Yamagata Prefecture, 18-24 cm). Shipping standards differ by region and most class by weight, so the longest dimension is a provisional range. The cucumber uses the range of the classes found, and the others a size that agrees with the weight of one item (unitWeight)."
     covers:
       - ingredients.Onion.props.size
       - ingredients.Carrot.props.size
@@ -576,7 +576,7 @@ searches:
       - "農林水産省の加工・業務用野菜の契約取引の資料（寸法の数値は無い）"
       - "農畜産業振興機構の資料のにんじんの品種の区分（三寸・五寸は根の長さの区分で、太さの数値は無い）"
       - "農研機構の植物遺伝資源の特性調査マニュアル（にんじんの芯の太さを測る項目だけで、値は無い）"
-    reason: "丸ごとのたまねぎ・にんじん・じゃがいもの一番小さい寸法（太さ）を範囲で示す一次情報は見つからなかった。出荷規格は重さで分けるものが多い。1 つあたりの重さ（unitWeight）と一番長い寸法（size）に合う太さを暫定の範囲とする"
+    reason: "No primary source gives the smallest dimension (the thickness) of a whole onion, carrot or potato as a range. Most shipping standards class by weight. A thickness that agrees with the weight of one item (unitWeight) and the longest dimension (size) is the provisional range."
     covers:
       - ingredients.Onion.estimates.thickness
       - ingredients.Carrot.estimates.thickness
@@ -588,7 +588,7 @@ searches:
       - "椙山女学園大学の紀要（ガスコンロとハロゲンヒーターを強火・中火・弱火にして水温の上がり方を測った研究。水の量と始めの温度が家庭の鍋と違い、1 L あたりの時間の数は無い）"
       - "電力会社の実験を引いた記事（水 1 L を中火の鍋で約 4 分。引用で、始めの水温とコンロの火力が書かれていない）"
       - "東京都と富山県のカセットこんろの試験の報告（安全の試験で、沸くまでの時間の範囲は無い）"
-    reason: "水を沸かす時間を火加減ごとに 1 L あたりの範囲で示す一次情報は見つからなかった。コンロの火力、鍋、始めの水温で変わる。見つかった中火の約 4 分を含む広い範囲を暫定の値とする"
+    reason: "No primary source gives the time to boil water per heat level as a range per 1 L. It changes with the stove's power, the pot and the starting water temperature. A wide range that includes the about 4 minutes at medium heat that was found is the provisional value."
     covers:
       - property.riseTime
   - date: "2026-12-15"
@@ -598,7 +598,7 @@ searches:
     consulted:
       - "米国農務省食品安全検査局（FSIS）の Danger Zone の解説と夏の注意の報道発表（4〜60 ℃（40〜140 °F）に 2 時間より長く置かない、32 ℃（90 °F）を超えるときは 1 時間。一次情報）"
       - "厚生労働省の大量調理施設衛生管理マニュアル（調理後は 10 ℃以下か保温して保存する。検索の結果では 2 時間の文言を確かめられなかった）"
-    reason: "常温に置いてよい時間の上限は、米国農務省の一次情報が 2 時間と示している。出典を宣言する estimates/sources.ozen と引用の照合は P4-1 で作るので、それまでは同じ 2 時間を暫定の値とする"
+    reason: "The USDA's primary source gives 2 hours as the upper limit of the time food may be left at room temperature. estimates/sources.ozen, which declares sources, and the check of quotes are made in P4-1, so until then the same 2 hours is the provisional value."
     covers:
       - property.waitLimit
   - date: "2026-12-15"
@@ -611,7 +611,7 @@ searches:
       - "米国退役軍人省の Simple Guide to Vegetable Preparation（va.gov、PDF を取得。ソテーの時間にキャベツ 5～10 分（薄切り）、たまねぎ 5～7 分。指導用の台所の料理の手引きで、D18 が受け入れない料理書の類に当たる。たまねぎは大きさが無く、中まで温まる時間と柔らかくなる時間に分かれていない。ゆでる時間の列は無い）"
       - "イリノイ大学エクステンションの The Whys and Hows of Cooking Vegetables（PDF を取得。色と風味の説明だけで、時間の数は無い）"
       - "農林水産省が公式の X で紹介した、水 1 cm で卵を蒸しゆでにする方法の紹介記事（たっぷりの湯でゆでる時間ではなく、出どころも記事の引用）"
-    reason: "食材と調理法ごとの、基準の厚さで中まで温まる時間と柔らかくなる時間、厚さによらない仕上がりまでの時間、卵をゆでる時間を、数を引いて示す一次情報は見つからなかった。基準の厚さ（at）も、その時間を測った厚さを示す一次情報が無いので、暫定の値とする"
+    reason: "No primary source gives with a quotable number, per ingredient and cooking method, the time to heat through and the time to soften at a reference thickness, the time to finish whatever the thickness, or the time to boil eggs. The reference thickness (at) is also provisional, since no primary source gives the thickness at which those times were measured."
     covers:
       - ingredients.Egg.estimates.heating.simmer.par
       - ingredients.Egg.estimates.heating.simmer.done
@@ -640,7 +640,7 @@ searches:
     consulted:
       - "米国農務省食品安全検査局（FSIS）の Danger Zone の解説と夏の注意の報道発表（fsis.usda.gov。自動の取得を 403 で断り、本文を引けなかった。検索の結果の要約では 2 時間、32 ℃（90 °F）を超えるときは 1 時間）"
       - "米国疾病予防管理センター（CDC）の Preventing Food Poisoning（cdc.gov、本文を取得。Chill の「Refrigerate food promptly」に、傷みやすい食品を 2 時間以内に冷蔵する、32 ℃（90 °F）を超えるところでは 1 時間以内とある。政府の指針で、一次情報として受け入れた）"
-    reason: "常温に置いてよい時間の上限 2 時間を、政府の指針の CDC が数を引いて示している。estimates/sources.ozen の cdcPreventingFoodPoisoning として宣言し、waitLimit の出典にした。FSIS の同じ 2 時間は本文を引けなかったので出典にしない"
+    reason: "The CDC, in government guidance, gives with a quotable number 2 hours as the upper limit of the time food may be left at room temperature. It is declared as cdcPreventingFoodPoisoning in estimates/sources.ozen and made the source of waitLimit. The same 2 hours of the FSIS is not a source, since its text could not be retrieved."
     covers:
       - property.waitLimit
   - date: "2026-12-15"
@@ -651,7 +651,7 @@ searches:
       - "農林水産省のいももちのレシピとソラニンの解説（maff.go.jp。竹串で柔らかさを確かめるとだけあり、丸ごとゆでる時間の数は無い）"
       - "レシピサイトの丸ごとのじゃがいものゆで方（沸騰後に弱中火で約 25 分。レシピサイトで一次情報ではない）"
       - "ペルーのじゃがいもを 70 ℃の液で温めた研究（熱拡散率 約 1.49×10⁻⁷ m²/s を測ったが、液は沸騰していない）、Yang ら 2015 Food Chemistry（皮つきの丸ごとを 100 ℃で 50 分か 60 分ゆでた条件で、大きさと中まで温まる時間は無い）"
-    reason: "丸ごとのたまねぎ・にんじん・じゃがいもを煮る時間を数で示す一次情報は見つからなかった。太さ（thickness）は暫定のまま。たまねぎの暫定の値は、時間の大半を厚さの 2 乗で伸びる heatUp に置いていたので、丸ごと煮ると 6780..19800 s、丸ごと炒めると 48180..171147 s になっていた。野菜の熱拡散率（約 1.4〜1.5×10⁻⁷ m²/s）では、厚さ 10 mm の薄切りの中まで温まる時間は約 1 分、3 mm を返しながら炒めると数秒なので、基準の厚さでの合計（煮る 8..15 min、炒める 300..720 s）を変えずに heatUp を 1..1.5 min と 5..10 s にし、残りを soften に移した。丸ごと煮ると 2580..6570 s、丸ごと炒めると 2295..7821 s になる。計算から決めた値で一次情報ではないので、暫定とする"
+    reason: "No primary source gives the time to simmer a whole onion, carrot or potato as a number. The thickness stays provisional. The onion's provisional values put most of the time in heatUp, which grows with the square of the thickness, so simmering it whole took 6780..19800 s and frying it whole 48180..171147 s. With the thermal diffusivity of vegetables (about 1.4-1.5×10⁻⁷ m²/s), a slice 10 mm thick heats through in about 1 minute, and 3 mm fried while turned in a few seconds, so, keeping the totals at the reference thickness (simmer 8..15 min, fry 300..720 s), heatUp became 1..1.5 min and 5..10 s and the rest moved to soften. Simmering it whole takes 2580..6570 s and frying it whole 2295..7821 s. The values are decided by calculation, not by a primary source, so they are provisional."
     covers:
       - ingredients.Onion.estimates.heating.simmer.heatUp
       - ingredients.Onion.estimates.heating.simmer.soften
@@ -666,7 +666,7 @@ searches:
     consulted:
       - "America's Test Kitchen の 7 台のガスコンロの試験（強火だけで、約 470 ml の水が 2 分 43 秒〜3 分 50 秒。料理雑誌の試験で一次情報ではなく、中火と弱火は無い）"
       - "Tasting Table、Mashed などの記事（ガスで 1 L を 6〜8 分、500 ml を 5 分 9 秒など。測り方が書かれていない記事で、一次情報ではない）"
-    reason: "水を沸かす時間を火加減ごとに 1 L あたりの範囲で示す一次情報は、2026-12-15 の先の検索と同じく見つからなかった。記事の強火の値は 1 L あたり約 6〜8 分で、暫定の high: 3..5 min/L より長い。一次情報ではないので値は変えず、暫定のままにする"
+    reason: "No primary source gives the time to boil water per heat level as a range per 1 L, as in the earlier search of 2026-12-15. The articles' value at high heat is about 6-8 minutes per 1 L, longer than the provisional high: 3..5 min/L. It is not a primary source, so the value does not change and stays provisional."
     covers:
       - property.riseTime.low
       - property.riseTime.medium
@@ -676,7 +676,7 @@ searches:
       - "乱切り 一口大 大きさ cm 学校給食 調理 マニュアル 切り方 寸法"
     consulted:
       - "大阪市・大津市・箕面市・京都市・今治市などの学校給食の衛生管理と調理のマニュアル（PDF。下処理の手順はあるが、ざく切り・乱切り・一口大の寸法は無い）"
-    reason: "ざく切り・乱切り・一口大の大きさを数で示す一次情報は、2026-11-01 の検索と同じく見つからなかった。nominalCutSize はどの推定も読まないが、言語から名前が見えるので値は暫定のまま残す"
+    reason: "No primary source gives the size of a rough chop, a roll cut or a bite size as a number, as in the search of 2026-11-01. No estimate reads nominalCutSize, but the language shows its name, so its value stays provisional."
     covers:
       - property.nominalCutSize.roughChop
       - property.nominalCutSize.rollCut
