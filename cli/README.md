@@ -164,7 +164,7 @@ recipe tea {
 ```text
 bundle {
   std: "0.6.1"
-  estimates: "0.2.0"
+  estimates: "0.3.0"
   entry: soup
   from: kitchenBook "0.1.0"
 }
