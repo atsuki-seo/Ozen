@@ -79,6 +79,78 @@ expect() {
   fi
 }
 
+expect_exit() {
+  local name=$1 status=$2 want=$3 line=$4 got out code=0
+  shift 4
+  cases=$((cases + 1))
+  out=$("$@" 2>&1) || code=$?
+  got=$(printf '%s\n' "$out" | tail -n 1)
+  if [ "$code" -ne "$status" ] || [[ ! $got =~ $want ]] || { [ -n "$line" ] && ! grep -qxF -- "$line" <<<"$out"; }; then
+    echo "FAIL $name: exit $code, got '$got', want exit $status, /$want/${line:+ and the line '$line'}" >&2
+    failed=$((failed + 1))
+  fi
+}
+
+unlisted_defs() {
+  python3 - "$@" <<'PY'
+import json, sys
+dst, extras = sys.argv[1], sys.argv[2:]
+def d(kind, name, module="std.prelude", supers=()):
+    return {"kind": kind, "name": name, "module": module, "supers": [{"name": s} for s in supers]}
+defs = [d("dimension", "Mass"), d("unit", "g"), d("axis", "form"), d("ingredient", "Rice"),
+        d("alias", "CookedRice"), d("action", "wash"), d("kind", "Blender"), d("vessel", "Pot"),
+        d("dirt", "Grease"), d("rule", "washFirst"), d("trait", "Capability")]
+more = {"ignored": [d("enum", "CutStyle"), d("type", "Options"), d("property", "waitLimit"),
+                    d("source", "cdc", "std.sources")],
+        "other": [d("action", "stir", "recipes"), d("trait", "Local", "recipes")],
+        "capability": [d("trait", "Holding", supers=["Capability"])],
+        "module-unit": [d("unit", "cup", "std.units.jp")],
+        "none": None}
+if "none" in extras:
+    defs = []
+for e in extras:
+    defs += more[e] or []
+json.dump({"definitions": defs}, open(dst, "w", encoding="utf-8"))
+PY
+}
+cat > "$work/u1.yaml" <<'YAML'
+entries:
+  - {kind: dimension, id: Mass}
+  - {kind: unit, id: g}
+  - {kind: axis, id: form}
+  - {kind: axisValue, owner: form, id: whole}
+  - {kind: ingredient, id: Rice}
+  - {kind: alias, id: CookedRice}
+YAML
+cat > "$work/u2.yaml" <<'YAML'
+entries:
+  - {kind: action, id: wash}
+  - {kind: kind, id: Blender}
+  - {kind: vessel, id: Pot}
+  - {kind: dirt, id: Grease}
+  - {kind: rule, id: washFirst}
+  - {kind: trait, id: Capability}
+  - {kind: capability, id: Holding}
+  - {kind: unit, id: std.units.jp.cup}
+  - {kind: allergen, id: wheat}
+YAML
+U=(python3 -B "$tools/lists.py" --unlisted "$work/u1.yaml" "$work/u2.yaml")
+unlisted_defs "$work/u.json"
+expect_exit unlisted-ok 0 '^unlisted: 11 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+sed '/id: wash}/d' "$work/u2.yaml" > "$work/u2-no-wash.yaml"
+expect_exit unlisted-action 1 '^unlisted: 11 definitions, 1 unlisted$' 'unlisted: action wash' \
+  python3 -B "$tools/lists.py" --unlisted "$work/u1.yaml" "$work/u2-no-wash.yaml" "$work/u.json"
+unlisted_defs "$work/u.json" ignored
+expect_exit unlisted-enum-ignored 0 '^unlisted: 11 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+unlisted_defs "$work/u.json" other
+expect_exit unlisted-other-module 0 '^unlisted: 11 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+unlisted_defs "$work/u.json" capability
+expect_exit unlisted-capability 0 '^unlisted: 12 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+unlisted_defs "$work/u.json" module-unit
+expect_exit unlisted-module-unit 0 '^unlisted: 12 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+unlisted_defs "$work/u.json" none
+expect_exit unlisted-empty 1 '^unlisted: 0 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
+
 L=(python3 -B "$tools/lists.py" "$root/spec/coverage/concept-lists.yaml" "$root/spec/coverage/concept-relations.yaml")
 expect lists-ok ' 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' "${L[@]}" "$work/defs.json"
 mutate drop-vessel
