@@ -147,23 +147,23 @@ def sched_check(r):
            r"^schedcheck: ([1-9][0-9]*) schedules, 0 violations$", r"^violation: |Error")
 
 
-SOURCES = (r"^sources: ([0-9]+) primary, ([0-9]+) provisional, 0 missing fields, 0 quote mismatches, "
-           r"0 provisional without search, 0 pdf in repo$")
+SOURCES = (r"^sources: ([0-9]+) primary, ([0-9]+) guide, ([0-9]+) provisional, 0 missing fields, "
+           r"0 quote mismatches, 0 provisional without search, 0 pdf in repo$")
 
 
 def std_sources(r):
-    """The sources of the standard library and of the estimates: at least one value is sourced, primary or provisional."""
+    """The sources of the standard library and of the estimates: at least one value is sourced, primary, guide or provisional."""
     definitions(r)
     for label, extra in (("sources", []), ("sources of estimates", ["--module", "estimates"])):
         out, status = run(["python3", "-B", "tools/stdcheck/sources.py"] + extra +
                           ["build/definitions.json", "stdlib/sources.ozen", "spec/sources/search-log.yaml"])
         last = last_line(out)
         m = re.fullmatch(SOURCES, last)
-        if r.want(label, status == 0 and bool(m) and int(m.group(1)) + int(m.group(2)) >= 1,
+        if r.want(label, status == 0 and bool(m) and sum(map(int, m.groups())) >= 1,
                   last if status == 0 else "%s (exit %d)" % (last, status)):
             continue
         lines = [l for l in out.split("\n") if l.strip()]
-        picked = [l for l in lines if re.search(r"^(provisional without search|missing field|quote mismatch|reason not in English): |^no definitions |Error", l)] or lines
+        picked = [l for l in lines if re.search(r"^(provisional without search|missing field|quote mismatch|reason not in English|unknown kind|guide host): |^no definitions |Error", l)] or lines
         for l in picked[:40]:
             print("      | " + l)
 

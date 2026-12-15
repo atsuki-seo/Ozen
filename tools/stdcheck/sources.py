@@ -5,12 +5,16 @@ import subprocess
 import sys
 import unicodedata
 from fractions import Fraction
+from urllib.parse import urlsplit
 
 import yaml
 
 from common import Defs, fmt, quantity, source_of, take_module, walk_values
 
-REQUIRED = ("url", "title", "retrieved", "location", "quote")
+REQUIRED = {"primary": ("url", "title", "retrieved", "location", "quote"),
+            "guide": ("url", "title", "retrieved", "location", "quote", "publisher")}
+KINDS = ("primary", "guide", "calculation", "fct", "provisional")
+GUIDE_HOSTS = (".gov", ".edu", ".go.jp", ".ac.jp", ".lg.jp", ".gov.uk", ".ac.uk", ".gc.ca")
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 JAPANESE = re.compile("[\u3000-\u303f\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
                       "\uff00-\uffef\U00020000-\U0003ffff]")
@@ -72,7 +76,8 @@ def main(argv):
         refused = japanese_reasons(text)
         for line, date in refused:
             print(f"reason not in English: {line} {date}", file=sys.stderr)
-    primary = provisional = missing = mismatches = unsearched = 0
+    counts = {"primary": 0, "guide": 0}
+    provisional = missing = mismatches = unsearched = unknown = hosts = 0
     checked = set()
     for d in defs.all:
         if not d["module"].startswith(module + "."):
@@ -88,24 +93,32 @@ def main(argv):
                 if key not in covered:
                     unsearched += 1
                     print(f"provisional without search: {key}", file=sys.stderr)
-            elif kind == "primary":
-                primary += 1
+            elif kind not in KINDS:
+                unknown += 1
+                print(f"unknown kind: {key} {kind or '-'}", file=sys.stderr)
+            elif kind in counts:
+                counts[kind] += 1
                 entry = table.get(src) or {}
                 if src not in checked:
                     checked.add(src)
-                    for field in REQUIRED:
+                    for field in REQUIRED[kind]:
                         if not entry.get(field):
                             missing += 1
                             print(f"missing field: {src}.{field}", file=sys.stderr)
+                    host = (urlsplit(entry.get("url", "")).hostname or "").lower()
+                    if kind == "guide" and not host.endswith(GUIDE_HOSTS):
+                        hosts += 1
+                        print(f"guide host: {src} {host or '-'}", file=sys.stderr)
                 q = quantity(value["text"])
                 nums = quote_numbers(entry.get("quote", ""))
                 if q is None or q[0] not in nums or q[1] not in nums:
                     mismatches += 1
                     print(f"quote mismatch: {key} = {value['text']!r}", file=sys.stderr)
     pdfs = subprocess.run(["git", "ls-files", "*.pdf"], capture_output=True, text=True, cwd=ROOT).stdout.split()
-    print(f"sources: {primary} primary, {provisional} provisional, {missing} missing fields, "
-          f"{mismatches} quote mismatches, {unsearched} provisional without search, {len(pdfs)} pdf in repo")
-    return 1 if missing or mismatches or unsearched or pdfs or empty or refused else 0
+    print(f"sources: {counts['primary']} primary, {counts['guide']} guide, {provisional} provisional, "
+          f"{missing} missing fields, {mismatches} quote mismatches, {unsearched} provisional without search, "
+          f"{len(pdfs)} pdf in repo")
+    return 1 if missing or mismatches or unsearched or pdfs or empty or refused or unknown or hosts else 0
 
 
 if __name__ == "__main__":
