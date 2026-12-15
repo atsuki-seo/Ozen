@@ -41,7 +41,7 @@ expect() {
   local name=$1 want=$2 want_status=$3 got status
   cases=$((cases + 1))
   set +e
-  got=$(python3 -B "$here/check-limit-pairs.py" --ozen "$work/ozen" --limits "$work/limits.def" "$work/golden" 2>/dev/null | tail -n 1)
+  got=$(python3 -B "$here/check-limit-pairs.py" --ozen "$work/ozen" --limits "$work/limits.def" --bounds "$work/bounds.txt" "$work/golden" 2>/dev/null | tail -n 1)
   status=$?
   set -e
   if [ "$got" != "$want" ] || [ "$status" -ne "$want_status" ]; then
@@ -62,6 +62,14 @@ reset() {
   printf '/* x */\nOZNI_LIMIT(typeDepth, 8)\n' > "$work/limits.def"
   printf '// args: check\n' > "$work/golden/limits/internal-typeDepth-exact.ozen"
   printf '// args: check\n#mac typeDepth\n' > "$work/golden/limits/internal-typeDepth-over.ozen"
+  printf 'enum Kind { a, b, c }\n' > "$work/prelude.ozen"
+  : > "$work/bounds.txt"
+}
+
+# bound ROW LIMIT: a row of limits.def that the three values of the enum Kind of prelude.ozen bound
+bound() {
+  printf '/* x */\nOZNI_LIMIT(typeDepth, 8)\nOZNI_LIMIT(%s, %s)\n' "$1" "$2" > "$work/limits.def"
+  printf '%s\t%s\tKind\tthe kinds are the values of the enum Kind\n' "$1" "$work/prelude.ozen" > "$work/bounds.txt"
 }
 
 reset
@@ -89,6 +97,28 @@ expect no-limit-skipped "limit-pairs: 3 pairs, 0 not exact" 0
 reset
 rm "$work/golden/limits-shared/kitchen-exact/main.ozen" "$work/golden/limits-shared/kitchen-exact/args" "$work/golden/limits-shared/kitchen-exact/expected.out"
 expect fewer-pairs "limit-pairs: 3 pairs, 0 not exact" 0
+reset
+bound kinds 3
+expect bounded "limit-pairs: 5 pairs, 0 not exact" 0
+reset
+bound kinds 2
+expect bounded-over "limit-pairs: 5 pairs, 1 not exact" 1
+reset
+bound kinds 3
+printf '// args: check\n' > "$work/golden/limits/internal-kinds-exact.ozen"
+printf '// args: check\n' > "$work/golden/limits/internal-kinds-over.ozen"
+expect bounded-goldens-ignored "limit-pairs: 5 pairs, 0 not exact" 0
+reset
+bound kinds 3
+printf 'enum Other { a }\n' > "$work/prelude.ozen"
+expect bounded-no-enum "limit-pairs: 5 pairs, 1 not exact" 1
+reset
+bound kinds 3
+printf 'kinds\t%s\tKind\n' "$work/prelude.ozen" > "$work/bounds.txt"
+expect bounded-no-reason "limit-pairs: 5 pairs, 1 not exact" 1
+reset
+printf 'nosuch\t%s\tKind\tno row\n' "$work/prelude.ozen" > "$work/bounds.txt"
+expect bounded-no-row "limit-pairs: 4 pairs, 1 not exact" 1
 rm -rf "$work/golden"
 mkdir -p "$work/golden"
 : > "$work/limits.def"
