@@ -1,0 +1,6 @@
+info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0
+info SCH009 criticalPath trait-arg-not-enum.ozen:11:8-11:11 args=["180 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+exit 0

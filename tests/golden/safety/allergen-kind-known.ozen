@@ -1,0 +1,29 @@
+// args: check --options allergic
+// args: check --options allergic --estimates off
+// args: debug ir
+ingredient Flour : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Butter : Dairy, Allergen<milk> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Custard : Dairy, Allergen<egg>, Allergen<milk> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+kind CampStove : Place, HeatSource<stovetop>
+recipe dough(servings: 1) {
+  ingredients { flour: Flour 100 g, butter: Butter 20 g, custard: Custard 50 g }
+  let mixed = combine([flour, butter, custard])
+}
+menu lunch(people: 1) {
+  let plated = make dough
+  serve main {
+    plate perPerson on Platter { plated }
+  }
+}
+options allergic {
+  diners: [Diner { allergies: [wheat, milk, egg] }]
+}

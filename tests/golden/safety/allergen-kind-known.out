@@ -1,0 +1,26 @@
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: allergen
+result error errors=3 warnings=0 infos=0
+exit 1
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["egg", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["milk", "plated"]: allergen
+error SAF004 allergen allergen-kind-known.ozen:24:5-24:42 args=["wheat", "plated"]: allergen
+result error errors=3 warnings=0 infos=0
+exit 1
+ir dough
+  %1 = in flour : Flour 100 g
+  %2 = in butter : Butter 20 g
+  %3 = in custard : Custard 50 g
+  %4 = op combine %1, %2, %3 : Flour, Butter, Custard -> Mixture<contains Flour, contains Butter, contains Custard> 170 g with Allergen<egg>, Allergen<milk>, Allergen<wheat>, RawEdible [0 s]
+ir lunch
+  %1 = in flour : Flour 100 g
+  %2 = in butter : Butter 20 g
+  %3 = in custard : Custard 50 g
+  %4 = op combine %1, %2, %3 : Flour, Butter, Custard -> Mixture<contains Flour, contains Butter, contains Custard> 170 g with Allergen<egg>, Allergen<milk>, Allergen<wheat>, RawEdible [0 s]
+  wave 1
+  %5 = plate perPerson %4 dish=dough on Platter [hands, Vessel; 18..60 s]
+info SCH009 criticalPath allergen-kind-known.ozen:17:8-17:13 args=["0 s"]: critical path
+info SCH009 criticalPath allergen-kind-known.ozen:21:6-21:11 args=["60 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0

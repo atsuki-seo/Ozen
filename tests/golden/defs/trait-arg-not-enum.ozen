@@ -1,0 +1,14 @@
+// args: check
+// args: check --estimates off
+trait Warmed<t: Temperature>
+ingredient Bun : Grain, Warmed<scalding>, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+dish NoWheat {
+  food: Allergen<wheet>
+}
+recipe bun(servings: 1) -> NoWheat {
+  ingredients { bun: Bun 1 pcs }
+  let sliced = cut(bun, style: slice)
+}
