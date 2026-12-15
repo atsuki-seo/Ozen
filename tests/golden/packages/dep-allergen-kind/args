@@ -1,3 +1,5 @@
 check
 check --estimates off
+check --options wheatFree
+check --options wheatFree --allow axisValue
 check deps/bakery/bread.ozen

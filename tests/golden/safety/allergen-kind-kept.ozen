@@ -1,0 +1,31 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+enum Color { red, green }
+trait Tinted<c: Color>
+ingredient Bar : Grain, Allergen<wheet> @allow(axisValue) {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Roll : Grain, Allergen @warn(arity) {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Pair : Grain, Allergen<wheat, milk> @allow(unknownArgument) {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Berry : Vegetable, Tinted<blue> @allow(axisValue) {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  let roll = buy Roll 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+    plate perPerson on Platter { roll }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

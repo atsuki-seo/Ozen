@@ -1,0 +1,23 @@
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+warning TYP013 axisValue allergen-kind-kept-flags.ozen:15:38-15:42 args=["Color", "blue"]: axis value
+result error errors=2 warnings=1 infos=1
+exit 1
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["NAM"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["TYP"]: fixed severity
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+result error errors=2 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["arity"]: fixed severity
+info SAF002 fixedSeverity allergen-kind-kept-flags.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error TYP013 axisValue allergen-kind-kept-flags.ozen:7:34-7:39 args=["AllergenKind", "wheet"]: axis value
+error NAM012 arity allergen-kind-kept-flags.ozen:11:26-11:34 args=["Allergen", "kind"]: arity
+result error errors=2 warnings=0 infos=2
+exit 1

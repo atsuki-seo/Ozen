@@ -1,0 +1,33 @@
+// args: check --options wheatFree --allow axisValue
+// args: check --options wheatFree --warn axisValue
+// args: check --options wheatFree --allow TYP --allow NAM
+// args: check --options lax
+enum Color { red, green }
+trait Tinted<c: Color>
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Roll : Grain, Allergen {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Berry : Vegetable, Tinted<blue> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  let roll = buy Roll 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+    plate perPerson on Platter { roll }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
+options lax {
+  allow: [axisValue, arity]
+  diners: [Diner { allergies: [wheat] }]
+}
