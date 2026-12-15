@@ -1,0 +1,19 @@
+// args: check --options today
+// args: check --options today --allow axisValue
+// args: check --options today --warn axisValue
+// args: check --options today --allow axisValue --estimates off
+enum Spice { mild, hot }
+type HomeOptions : Options {
+  spice: Spice = mild
+}
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options today : HomeOptions {
+  spice: fiery
+  cleanup: sometimes
+  diners: [Diner { allergies: [egg] }]
+}

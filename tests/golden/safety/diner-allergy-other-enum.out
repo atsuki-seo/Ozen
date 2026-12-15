@@ -1,0 +1,16 @@
+error TYP013 axisValue diner-allergy-other-enum.ozen:16:10-16:15 args=["Spice", "fiery"]: axis value
+error TYP013 axisValue diner-allergy-other-enum.ozen:17:12-17:21 args=["Cleanup", "sometimes"]: axis value
+warning TYP018 optionLevel diner-allergy-other-enum.ozen:17:12-17:21 args=["cleanup"]: option level
+result error errors=2 warnings=1 infos=0
+exit 1
+warning TYP018 optionLevel diner-allergy-other-enum.ozen:17:12-17:21 args=["cleanup"]: option level
+result ok errors=0 warnings=1 infos=0
+exit 0
+warning TYP013 axisValue diner-allergy-other-enum.ozen:16:10-16:15 args=["Spice", "fiery"]: axis value
+warning TYP013 axisValue diner-allergy-other-enum.ozen:17:12-17:21 args=["Cleanup", "sometimes"]: axis value
+warning TYP018 optionLevel diner-allergy-other-enum.ozen:17:12-17:21 args=["cleanup"]: option level
+result ok errors=0 warnings=3 infos=0
+exit 0
+warning TYP018 optionLevel diner-allergy-other-enum.ozen:17:12-17:21 args=["cleanup"]: option level
+result ok errors=0 warnings=1 infos=0
+exit 0

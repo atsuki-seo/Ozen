@@ -1,0 +1,13 @@
+error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: unended
+error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: undercooked
+error LIN001 doubleUse list-allow-double-use.ozen:12:23-12:27 args=["diced"]: double use
+result error errors=3 warnings=0 infos=0
+exit 1
+error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: unended
+error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1
+error LIN006 unended list-allow-double-use.ozen:11:7-11:11 args=["stew", "Mixture<contains Onion<form: pieces(dice, 3 mm), skin: removed>, contains Pork>"]: unended
+error SAF001 undercooked list-allow-double-use.ozen:12:15-12:28 args=["Pork", "raw"]: undercooked
+result error errors=2 warnings=0 infos=0
+exit 1
