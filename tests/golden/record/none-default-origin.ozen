@@ -1,0 +1,20 @@
+// args: debug record --record
+// args: check --record --format json --emit record
+enum Shade { light, dark }
+action steep(x: Food, time: Time, cover: Shade? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+action warmFor(x: Food, time: Time? = none, heat: Heat) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+recipe steeped(servings: 2) {
+  ingredients {
+    milk: 200 ml
+    pork: 200 g
+    chicken: 200 g
+  }
+  let left = steep(milk, 5 min)
+  let written = steep(cut(pork, slice, size: 3 mm), 5 min, cover: none)
+  let timed = warmFor(cut(chicken, slice, size: 3 mm), heat: low, until: doneness >= done)
+  let dish = mix([left, written, timed])
+}
