@@ -653,9 +653,12 @@ amounts of D12. The revisions are v0.3.0 `7ec73d2a`, C2 `a51bfe06`, plan 2 `5b2a
 
 - **S21** `eval.sh --lines REV LABEL` prints, for one revision, one `- Evaluation:` line for each of the tables plain,
   off, declared and amounts, from the deduplicated rows.
-- **S22** At every revision, every mutant's added diagnostics other than `ASM010` and the codes of `EST` (severity,
-  code and arguments) are the same with the estimates on and off (the layer rule of the overview, on the mutants);
-  `eval.sh --lines` prints `layer: LABEL: M mutants, 0 changed by the estimates`. This needs the tools to keep each
+- **S22** At every revision from C2 on, every mutant's added diagnostics other than the codes of times
+  (`core/src/diag_times.def`: `ASM007`, `ASM010`, `SCH006` to `SCH012`) and the codes of `EST` (severity, code and
+  arguments) are the same with the estimates on and off (the layer rule of the overview, on the mutants, read as
+  `G-API-ESTIMATES-LAYER` reads it); at v0.3.0, 11 mutants differ by the info `SCH003` (the choice of a tool), which
+  the layer check of that version excepted and C2's `c5036f1b` no longer does. §9 has one `- Evaluation layer:` line
+  per revision with its count (found at P4-1). This needs the tools to keep each
   mutant's added diagnostics with their arguments and infos (`ozen-mutate2.py:150` keeps codes without arguments and
   drops infos), which P4-1 adds to a file of their own beside `mutants.tsv`.
 - **S23** The column `infos` counts the mutants whose added infos differ between the estimates on and off.
@@ -669,7 +672,8 @@ amounts of D12. The revisions are v0.3.0 `7ec73d2a`, C2 `a51bfe06`, plan 2 `5b2a
 - **S28** `eval.sh --check plans/ozen-evaluation.md` reruns every revision of §9 and prints `eval: N lines, N
   reproduced, 0 differ`.
 - **S29** The plain line of v0.3.0 is `473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | I`, and that of plan 5
-  `508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 14 | 186 | 0 | I`, as in the evaluation's record (`I`, the infos, is new).
+  `508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 14 | 186 | 0 | I`, as in the evaluation's record (`I`, the infos, is new:
+  46 at v0.3.0, 47 at plan 5).
 - **S30** At the range end, `eval.sh --sheet` writes `judge-sheet.tsv` and `judge-key.tsv` of the plain table to
   `$EVAL/eval-out/`, the sheet without classes and in an order the key restores (the tool's sample, stratified by kind
   and class with a fixed seed).
@@ -786,7 +790,7 @@ commands run from the repository root, by hand, at the tasks and phase gates of 
 | `G-EV-GONE` | the second block below | `gone: 0 0` (S1, S3, S5) |
 | `G-EV-CI-TIME` | the third block below | `linux: N min ok` (S20), read on the `ci.yml` run of the last commit outside `plans/` |
 | `G-EV-PUBLIC` | `git log START..HEAD --format=%B \| grep -cE '/home/\|ipsj89'`; `git diff START HEAD -- ':!plans' \| grep '^+' \| grep -cE '/home/\|ipsj89'` | `0` and `0`: no personal path in a commit message or an added line (S40) |
-| `G-EV-EVAL` | `OZEN="$PWD" "$EVAL/eval.sh" --check plans/ozen-evaluation.md` | the last two lines are `eval: N lines, N reproduced, 0 differ` and `layer: R revisions, M mutants, 0 changed by the estimates` (the sum of S22's lines), with `R` the revisions of §9 (S22, S28, S37) |
+| `G-EV-EVAL` | `OZEN="$PWD" "$EVAL/eval.sh" --check plans/ozen-evaluation.md` | the last two lines are `eval: N lines, N reproduced, 0 differ` and `layer: R revisions, M mutants, K changed by the estimates`, with `K` the sum of the `- Evaluation layer:` lines of §9 (11, all at v0.3.0), with `R` the revisions of §9 (S22, S28, S37) |
 
 ```bash
 EV=plans/ozen-evaluation.md
@@ -1141,6 +1145,80 @@ working change §3, §4 and §5 directly.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2356 contexts, 73911 runs, 0 differ, 0 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; `G-EV-GONE` `gone: 0 0`; push `8e143edc`; ci.yml run 49464925914 and agents.yml run 49464926010 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2388 contexts, 74952 runs, 0 differ, 759 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; `G-EV-PUBLIC` `0` and `0`; push `bb1fec43`; ci.yml run 49489747209 and agents.yml run 49489747109 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2388 contexts, 74952 runs, 0 differ, 759 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; push `a0a786cf`; ci.yml run 49509576194 and agents.yml run 49509576126 succeeded; `G-EV-CI-TIME` `linux: 40 min slow or failed` (`G-CORE-OOM` 29 min of it), so `G-CORE-OOM` moves to jobs of its own before the last gate.
+- Evaluation: v0.3.0 7ec73d2a | plain | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | 46
+- Evaluation: v0.3.0 7ec73d2a | off | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | -
+- Evaluation: v0.3.0 7ec73d2a | declared | 473 | 74 | 83 | 17 | 20 | 0 | 2 | 113 | 8 | 11 | 145 | 0 | -
+- Evaluation: v0.3.0 7ec73d2a | amounts | 220 | 0 | 0 | 0 | 0 | 0 | 0 | - | 0 | 0 | 220 | 0 | -
+- Evaluation check: v0.3.0 7ec73d2a | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: v0.3.0 7ec73d2a | plain | files no entry reaches: none
+- Evaluation check: v0.3.0 7ec73d2a | declared | recipes declared: 30; not declared: none
+- Evaluation check: v0.3.0 7ec73d2a | declared | before the rewrites: the declarations change no folder's diagnostics
+- Evaluation layer: v0.3.0 7ec73d2a | 579 mutants, 11 changed by the estimates (info SCH003)
+- Evaluation: C2 a51bfe06 | plain | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | 46
+- Evaluation: C2 a51bfe06 | off | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | -
+- Evaluation: C2 a51bfe06 | declared | 473 | 74 | 83 | 17 | 20 | 0 | 2 | 113 | 8 | 11 | 145 | 0 | -
+- Evaluation: C2 a51bfe06 | amounts | 220 | 0 | 0 | 0 | 0 | 0 | 0 | - | 0 | 0 | 220 | 0 | -
+- Evaluation check: C2 a51bfe06 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: C2 a51bfe06 | plain | files no entry reaches: none
+- Evaluation check: C2 a51bfe06 | declared | recipes declared: 30; not declared: none
+- Evaluation check: C2 a51bfe06 | declared | before the rewrites: the declarations change no folder's diagnostics
+- Evaluation layer: C2 a51bfe06 | 579 mutants, 0 changed by the estimates
+- Evaluation: plan2 5b2ac2f7 | plain | 473 | 76 | 83 | 17 | 20 | 0 | 2 | - | 16 | 68 | 191 | 0 | 46
+- Evaluation: plan2 5b2ac2f7 | off | 473 | 76 | 83 | 17 | 20 | 0 | 2 | - | 16 | 68 | 191 | 0 | -
+- Evaluation: plan2 5b2ac2f7 | declared | 473 | 76 | 83 | 17 | 20 | 0 | 2 | 111 | 9 | 3 | 152 | 0 | -
+- Evaluation: plan2 5b2ac2f7 | amounts | 220 | 0 | 0 | 0 | 0 | 0 | 0 | - | 0 | 0 | 220 | 0 | -
+- Evaluation check: plan2 5b2ac2f7 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan2 5b2ac2f7 | plain | files no entry reaches: none
+- Evaluation check: plan2 5b2ac2f7 | declared | recipes declared: 30; not declared: none
+- Evaluation check: plan2 5b2ac2f7 | declared | before the rewrites: the declarations change no folder's diagnostics
+- Evaluation layer: plan2 5b2ac2f7 | 579 mutants, 0 changed by the estimates
+- Evaluation: plan3 fb88e8d2 | plain | 476 | 78 | 84 | 15 | 20 | 0 | 5 | - | 85 | 4 | 185 | 0 | 48
+- Evaluation: plan3 fb88e8d2 | off | 476 | 78 | 84 | 15 | 20 | 0 | 5 | - | 85 | 4 | 185 | 0 | -
+- Evaluation: plan3 fb88e8d2 | declared | 476 | 78 | 84 | 15 | 20 | 0 | 5 | 108 | 13 | 2 | 151 | 0 | -
+- Evaluation: plan3 fb88e8d2 | amounts | 232 | 0 | 0 | 0 | 0 | 0 | 0 | - | 0 | 0 | 232 | 0 | -
+- Evaluation check: plan3 fb88e8d2 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan3 fb88e8d2 | plain | files no entry reaches: none
+- Evaluation check: plan3 fb88e8d2 | declared | recipes declared: 30; not declared: none
+- Evaluation check: plan3 fb88e8d2 | declared | before the rewrites: the declarations change no folder's diagnostics
+- Evaluation layer: plan3 fb88e8d2 | 582 mutants, 0 changed by the estimates
+- Evaluation: plan4 70b73ed6 | plain | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 4 | 196 | 0 | 47
+- Evaluation: plan4 70b73ed6 | off | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 4 | 196 | 0 | -
+- Evaluation: plan4 70b73ed6 | declared | 508 | 83 | 91 | 16 | 21 | 0 | 5 | 113 | 13 | 2 | 164 | 0 | -
+- Evaluation: plan4 70b73ed6 | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
+- Evaluation check: plan4 70b73ed6 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan4 70b73ed6 | plain | files no entry reaches: none
+- Evaluation check: plan4 70b73ed6 | declared | recipes declared: 32; not declared: none
+- Evaluation check: plan4 70b73ed6 | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
+- Evaluation layer: plan4 70b73ed6 | 627 mutants, 0 changed by the estimates
+- Evaluation: plan5 c6ec49a7 | plain | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 14 | 186 | 0 | 47
+- Evaluation: plan5 c6ec49a7 | off | 508 | 83 | 91 | 16 | 21 | 0 | 5 | - | 92 | 4 | 196 | 0 | -
+- Evaluation: plan5 c6ec49a7 | declared | 508 | 83 | 91 | 16 | 21 | 0 | 5 | 113 | 13 | 6 | 160 | 0 | -
+- Evaluation: plan5 c6ec49a7 | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
+- Evaluation check: plan5 c6ec49a7 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan5 c6ec49a7 | plain | files no entry reaches: none
+- Evaluation check: plan5 c6ec49a7 | declared | recipes declared: 32; not declared: none
+- Evaluation check: plan5 c6ec49a7 | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
+- Evaluation layer: plan5 c6ec49a7 | 627 mutants, 0 changed by the estimates
+- Evaluation pairs: v0.3.0 -> C2 | plain | 473 | 0 | 0 | 0
+- Evaluation pairs: v0.3.0 -> C2 | off | 473 | 0 | 0 | 0
+- Evaluation pairs: v0.3.0 -> C2 | declared | 473 | 0 | 0 | 0
+- Evaluation pairs: v0.3.0 -> C2 | amounts | 220 | 0 | 0 | 0
+- Evaluation pairs: C2 -> plan2 | plain | 467 | 4 | 2 | 0
+- Evaluation pairs: C2 -> plan2 | off | 467 | 4 | 2 | 0
+- Evaluation pairs: C2 -> plan2 | declared | 467 | 28 | 13 | 12
+- Evaluation pairs: C2 -> plan2 | amounts | 220 | 0 | 0 | 0
+- Evaluation pairs: plan2 -> plan3 | plain | 470 | 75 | 70 | 0
+- Evaluation pairs: plan2 -> plan3 | off | 470 | 75 | 70 | 0
+- Evaluation pairs: plan2 -> plan3 | declared | 470 | 8 | 4 | 0
+- Evaluation pairs: plan2 -> plan3 | amounts | 220 | 0 | 0 | 0
+- Evaluation pairs: plan3 -> plan4 | plain | 475 | 0 | 0 | 0
+- Evaluation pairs: plan3 -> plan4 | off | 475 | 0 | 0 | 0
+- Evaluation pairs: plan3 -> plan4 | declared | 475 | 0 | 0 | 0
+- Evaluation pairs: plan3 -> plan4 | amounts | 232 | 0 | 0 | 0
+- Evaluation pairs: plan4 -> plan5 | plain | 508 | 10 | 0 | 0
+- Evaluation pairs: plan4 -> plan5 | off | 508 | 0 | 0 | 0
+- Evaluation pairs: plan4 -> plan5 | declared | 508 | 4 | 0 | 0
+- Evaluation pairs: plan4 -> plan5 | amounts | 248 | 0 | 0 | 0
 - Changed output: tests/golden/composite/part-forms.ozen | * | `boundC`'s mixture of its bound list `xs` is no longer used by `combine(xs)`, so the raw rice it holds is `SAF001 ["Rice", "raw"]` at `combine(xs)`, as `caseH`'s written list is (D20, S59, R6's second kind)
 - Changed output: tests/golden/linear/list-item-used.ozen | * | new golden: `combine(both)` after `fry(pork, 5 min)` is `LIN001 ["pork"]` at `both`, and the raw pork of the mixture `SAF001`, with the estimates off and with `--emit schedule` (D20, S46, S54)
 - Changed output: tests/golden/linear/list-used-twice.ozen | * | new golden: a second `combine(both)` is one `LIN001 ["diced"]` at `both` (D20, S47)
