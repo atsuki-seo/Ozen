@@ -1577,7 +1577,7 @@ Worked back from the 5 reference menus (§12.1).
   - Kind of food: vegetable, root vegetable, leafy vegetable, meat, fish, grain, noodles, dairy, fruit, seasoning
   - Handling: can be peeled (`Peelable`), skin can be eaten (`SkinEdible`), can be eaten raw (`RawEdible`, which follows `minDoneness: raw`), needs hygiene care (`Hazard`)
   - Storage: must be refrigerated, must be frozen (this affects the schedule, e.g. ice cream stays in the freezer until just before serving)
-  - Allergens: a trait that takes the kind as an argument (such as `Allergen(egg)`). The standard kinds start from the items Japan requires on labels
+  - Allergens: a trait that takes the kind as an argument (such as `Allergen<egg>`). The standard kinds start from the items Japan requires on labels
 - **Where the standard library's data comes from (priority order)**: values such as heating time, yield and density get their source in the following order. Measuring ourselves is not assumed (there is no setup for it).
   1. **Primary sources**: official information from makers of appliances and cookware (manuals, technical documents, etc.), documents from public bodies (the "Standard Tables of Food Composition in Japan", etc.), and data from research and papers
   2. **Calculation**: when there is no primary source, numerical heat conduction calculations using parameters with a source (thermal properties of ingredients, surface heat transfer coefficients per cooking method, etc.). The calculation conditions and sources are recorded with the value
@@ -1604,12 +1604,12 @@ Worked back from the 5 reference menus (§12.1).
   | Color transfer | `Staining` | Curry, tomato |
   | Scorching | `Burnt` | Food burnt onto pots or frying pans |
   | Light dirt | `Light` | Mild-smelling vegetables, water |
-  | Allergen | `Allergen(kind)` | Tools that handled egg, milk, wheat, etc. (carried over from the ingredient's trait) |
+  | Allergen | `Allergen<kind>` | Tools that handled egg, milk, wheat, etc. (carried over from the ingredient's trait) |
 
 - **Ways of washing**: nothing < rinse < wash with detergent < soak and then wash (an ordered enum)
 - **Compatibility rules (what the tool is used for next decides how it must be washed)**
   - After `Hazard`: wash with detergent whatever it is used for next. But if the same ingredient in the same state is handled again in a row (cutting raw pork again), it can be used as is
-  - After `Allergen(k)`: wash with detergent before using it for the portion of a person with that allergy. No condition otherwise
+  - After `Allergen<k>`: wash with detergent before using it for the portion of a person with that allergy. No condition otherwise
   - After `Soiled`: wash before using it for something eaten raw (`RawEdible`). Rinse if the next thing is cooked
   - After `Smelly`: rinse before using it for something eaten raw or for dessert. It can be used as is for a cooked dish (carrot after onion, for example)
   - After `Greasy`: wash cutting boards and dishes with detergent. A frying pan used again for stir-frying can be used as is
