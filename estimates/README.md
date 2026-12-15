@@ -17,7 +17,8 @@ recipe does not write:
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
   each action.
-- [`sources.ozen`](sources.ozen): the primary sources the package's values cite.
+- [`sources.ozen`](sources.ozen): the sources the package's values cite, primary sources and
+  guides (below).
 
 What the estimates do with this data, and their diagnostics, are described in
 [reference/estimates.md](../reference/estimates.md).
