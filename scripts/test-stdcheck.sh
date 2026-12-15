@@ -56,6 +56,26 @@ elif what == "estimates-property-quote":
 elif what == "estimates-no-quote":
     src = find("source", "cdcPreventingFoodPoisoning")
     src["members"] = [m for m in src["members"] if m.get("field") != "quote"]
+elif what.startswith("cdc-"):
+    src = find("source", "cdcPreventingFoodPoisoning")
+    def put(name, text):
+        m = next((m for m in src["members"] if m.get("field") == name), None)
+        if m is None:
+            m = {"field": name, "values": [{"text": text, "annotations": []}], "annotations": []}
+            src["members"].append(m)
+        m["values"][0]["text"] = text
+    def drop(name):
+        src["members"] = [m for m in src["members"] if m.get("field") != name]
+    kind, _, change = what[4:].partition(":")
+    put("kind", kind)
+    if change == "no-location":
+        drop("location")
+    elif change == "no-publisher":
+        drop("publisher")
+    elif change == "host":
+        put("url", '"https://example.com/food-safety/prevention/index.html"')
+    elif change == "upper":
+        find("property", "waitLimit")["value"]["text"] = "2..4 h"
 elif what == "min-doneness-missing":
     props = field(find("ingredient", "Rice")["members"], "minDoneness")
     rice = next(m for m in find("ingredient", "Rice")["members"] if m.get("section") == "props")
@@ -200,6 +220,35 @@ expect sources-estimates-property-quote ' 1 quote mismatches,' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 mutate estimates-no-quote
 expect sources-estimates-no-quote ' 1 missing fields, 1 quote mismatches,' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+SUM='^sources: [0-9]+ primary, 0 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo$'
+expect_exit sources-fct-ok 0 "$SUM" '' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-guide
+expect_exit sources-guide-ok 0 '^sources: 0 primary, 1 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches,' '' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-guide:no-location
+expect_exit sources-guide-missing-field 1 ' 1 guide, [0-9]+ provisional, 1 missing fields,' \
+  'missing field: cdcPreventingFoodPoisoning.location' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-guide:no-publisher
+expect_exit sources-guide-missing-publisher 1 ' 1 guide, [0-9]+ provisional, 1 missing fields,' \
+  'missing field: cdcPreventingFoodPoisoning.publisher' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-primary:no-publisher
+expect_exit sources-primary-no-publisher 0 '^sources: 1 primary, 0 guide, [0-9]+ provisional, 0 missing fields,' '' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-guide:host
+expect_exit sources-guide-host 1 ' 1 guide, ' 'guide host: cdcPreventingFoodPoisoning example.com' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-guide:upper
+expect_exit sources-guide-mismatch 1 ' 1 guide, [0-9]+ provisional, 0 missing fields, 1 quote mismatches,' \
+  "quote mismatch: property.waitLimit = '2..4 h'" \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-blog
+expect_exit sources-unknown-kind 1 '^sources: 0 primary, 0 guide, ' 'unknown kind: property.waitLimit blog' \
+  "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
+mutate cdc-calculation
+expect_exit sources-calculation-ok 0 '^sources: 0 primary, 0 guide, [1-9][0-9]* provisional, 0 missing fields, 0 quote mismatches,' '' \
   "${S[@]}" --module estimates "$work/m.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 sed -i '/property\.riseTime\.high$/d; /ingredients\.Potato\.estimates\.thickness$/d' "$work/log.yaml"
 expect sources-estimates-unsearched ' 2 provisional without search,' \
