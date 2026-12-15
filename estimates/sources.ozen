@@ -8,3 +8,12 @@ source cdcPreventingFoodPoisoning {
   location: "Prevention steps and strategies, Chill: Refrigerate food promptly"
   quote: "Refrigerate perishable food (meat, seafood, dairy, cut fruit, some vegetables, and cooked leftovers) within 2 hours."
 }
+source ndsuPreparingFruitsVegetables {
+  kind: guide
+  title: "A Pocket Guide to Preparing Fruits and Vegetables (FN1955, Reviewed June 2025)"
+  publisher: "North Dakota State University Extension (NDSU Extension)"
+  url: "https://www.ndsu.edu/agriculture/extension/publications/pocket-guide-preparing-fruits-and-vegetables"
+  retrieved: "2026-12-16"
+  location: "Onions, Sauté"
+  quote: "Spread olive oil over a pan and cook sliced onions for 5 to 7 minutes until tender."
+}

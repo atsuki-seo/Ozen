@@ -681,3 +681,63 @@ searches:
       - property.nominalCutSize.roughChop
       - property.nominalCutSize.rollCut
       - property.nominalCutSize.biteSize
+  - date: "2026-12-16"
+    queries:
+      - "extension service sauteed onions cook time minutes until tender"
+      - "VA \"Simple Guide to Vegetable Preparation\" onions minutes"
+      - "myplate.gov kitchen onion cook \"until tender\" minutes sauté onion recipe skillet medium heat"
+      - "sliced onions simmer minutes until tender extension guide cooking vegetables onions \"slices\" boiling water minutes"
+    consulted:
+      - "NDSU Extension, A Pocket Guide to Preparing Fruits and Vegetables (FN1955, Reviewed June 2025), HTML, Onions, Sauté: sliced onions 5 to 7 minutes until tender"
+      - "Oregon State University Extension Service, Sautéed Onions (Feb 2020), HTML: one medium onion sliced or chopped, cook time 15 minutes; 3 to 5 minutes for crisp-tender, longer cooking browns them"
+      - "New Mexico State University, onion.nmsu.edu Recipes & Tips, HTML, Quick Tips on Cooking and Using Onions: ¼-inch slices sautéed 6 to 9 minutes or until tender"
+      - "UMass Amherst, Produce Spotlight: Onions (HTTP 403 to automated retrieval; the search result names 3 to 5 minutes for chopped onions until tender)"
+      - "USDA MyPlate Kitchen and nutrition.gov recipes (onion times inside recipes of other dishes; recipes, not guides)"
+      - "U.S. Department of Veterans Affairs, Simple Guide to Cooking Vegetables (PDF, not retrieved)"
+    reason: "NDSU Extension's guide gives 5 to 7 minutes for sliced onions sautéed until tender, a guide's total time for a food prepared one way. It is declared as ndsuPreparingFruitsVegetables in estimates/sources.ozen and is the source of the fried onion's soften (5..7 min, before 295..710 s). The guide gives no thickness, so at stays 3 mm, and it does not split heating through from softening, so heatUp (5..10 s at 3 mm) stays provisional. Oregon State's 3 to 5 minutes is for crisp-tender onions and its cook time of 15 minutes includes browning; New Mexico State's 6 to 9 minutes is a recipe page's tip for slices given in inches, which the language has no unit for."
+    covers:
+      - ingredients.Onion.estimates.heating.fry.soften
+      - ingredients.Onion.estimates.heating.fry.heatUp
+      - ingredients.Onion.estimates.heating.fry.at
+  - date: "2026-12-16"
+    queries:
+      - "extension onions \"boil\" whole onions minutes until tender how to cook onions"
+      - "extension vegetable cooking time chart boiling minutes onions whole small \"onions\" steaming boiling table .edu"
+      - "\"onions\" \"boil\" OR \"simmer\" \"minutes\" \"until tender\" extension fact sheet how to prepare onions cook quartered"
+      - "玉ねぎ 煮る 分 やわらかくなるまで 調理 ガイド 農林水産省 OR 保健所 OR 大学"
+    consulted:
+      - "New Mexico State University, onion.nmsu.edu Recipes & Tips, HTML: boil small onions 15 to 20 minutes, large onions 30 to 35 minutes or until tender (whole onions)"
+      - "Montana State University Extension, Onions food fact sheet (search result): sliced, quartered or large diced onions steamed or boiled until tender (no time)"
+      - "NDSU Extension, A Pocket Guide to Preparing Fruits and Vegetables, HTML (onions sautéed, caramelized and grilled; no simmering)"
+      - "農林水産省 丸ごと新玉ねぎのだし汁、レンチン！丸ごと玉ねぎ（レシピ。丸ごとの玉ねぎ）"
+      - "市川市・栗東市・宇都宮市などのレシピ（PDF。レシピであり手引きではない）"
+    reason: "No guide or primary source gives the time to simmer onion pieces in a liquid. New Mexico State's boiling times are for whole onions (small 15 to 20 minutes, large 30 to 35 minutes), and a total time for a whole food sources only a section without a model, so the simmered onion's heatUp and soften stay provisional. For a later search: the provisional model gives a whole onion 43..110 min of simmering, longer than those times."
+    covers:
+      - ingredients.Onion.estimates.heating.simmer.soften
+      - ingredients.Onion.estimates.heating.simmer.heatUp
+      - ingredients.Onion.estimates.heating.simmer.at
+  - date: "2026-12-16"
+    queries:
+      - "水 1リットル 沸騰 分 強火 ガスコンロ 省エネ 資源エネルギー庁 OR 消費者庁 OR 国民生活センター"
+      - "how long to bring 1 quart OR 1 liter of water to a boil on high heat minutes stovetop extension OR university guide"
+    consulted:
+      - "資源エネルギー庁 省エネポータル キッチン（HTTP 403。検索結果では、水 1 L を強火から中火にしたときのガスの削減量だけで、沸騰までの時間は無い）"
+      - "北海道 省エネガイド キッチン、省エネ性能カタログ ガスこんろ（検索結果。ガス代と熱効率だけで、時間は無い）"
+      - "CDC と州の保健部局の boil water advisory（沸騰を続ける時間だけで、沸騰までの時間は無い）"
+      - "explore.st-aug.edu の記事（大学のドメインにある出所の分からない記事で、手引きではない）"
+    reason: "No guide or primary source gives the time to bring water to the boil at high heat per litre. The public bodies' pages on saving energy give the gas saved by medium heat, not a time, and the boil-water advisories give how long to keep the boil. A page on a university's domain that gives a time has no author or body behind it, so it is not a guide. riseTime.high stays provisional."
+    covers:
+      - property.riseTime.high
+  - date: "2026-12-16"
+    queries:
+      - "たまねぎ 規格 直径 cm L M 出荷規格 にんじん じゃがいも 太さ"
+    consulted:
+      - "岩国市 主要野菜の標準出荷規格表（PDF。たまねぎは重さで区分）"
+      - "福島県・新潟県の青果物標準出荷規格（PDF。取得はしていない）"
+      - "農畜産業振興機構 ベジ探 兵庫県のたまねぎの出荷動向（2L・L・M・S の出荷量の比較で、寸法は無い）"
+      - "農林水産省 青果物の出荷規格の見直しの資料（PDF。区分の名前だけ）"
+    reason: "No guide or primary source on an HTML page gives the smallest dimension of a whole onion, carrot or potato in millimetres or centimetres. The shipping standards found class by weight and exist only as PDF, and the guides of other countries give sizes in inches, which the language has no unit for. The three thicknesses stay provisional."
+    covers:
+      - ingredients.Onion.estimates.thickness
+      - ingredients.Carrot.estimates.thickness
+      - ingredients.Potato.estimates.thickness
