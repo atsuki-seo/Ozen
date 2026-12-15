@@ -4,7 +4,5 @@ recipe friedOnion
   %2 = cut(%1, slice, 3 mm) : Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs
   %3 = fry(%2, 300 s, until: browning >= golden) : Onion<doneness: done, browning: golden, form: pieces(slice, 3 mm), skin: removed> 1 pcs
 info SCH009 criticalPath fry-golden.ozen:2:8-2:18 args=["600 s"]: critical path
-warning EST013 shortHeating fry-golden.ozen:5:15-5:62 args=["fry", "Onion", "300 s", "305..430 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=0 infos=1
 exit 0

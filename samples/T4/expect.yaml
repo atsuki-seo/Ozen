@@ -17,9 +17,7 @@ runs:
       errors: 0
       level: 2
       diagnostics:
-        include:
-          - {name: shortHeating, args: [fry, Onion, 300 s, 313..448 s]}
-        exclude: [aliasCandidates]
+        exclude: [aliasCandidates, shortHeating]
   - name: raw-karubi
     entry: rawKarubi
     expect:

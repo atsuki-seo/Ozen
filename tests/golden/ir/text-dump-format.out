@@ -7,7 +7,5 @@ ir tamanegiItame
   %6 = op discard %5 : Rice<surface has wet, hydration: soaked(1800 s)> [hands; 6..30 s]
   %7 = op fry %3 time=300 s heat=medium : Onion<form: pieces(dice, 3 mm), skin: removed> -> Onion<doneness: done, browning: light, form: pieces(dice, 3 mm), skin: removed> 1 pcs [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 300 s]
 info SCH009 criticalPath text-dump-format.ozen:2:8-2:21 args=["1830 s"]: critical path
-warning EST013 shortHeating text-dump-format.ozen:11:15-11:32 args=["fry", "Onion", "300 s", "305..430 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=0 infos=1
 exit 0

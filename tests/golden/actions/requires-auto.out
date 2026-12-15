@@ -1,7 +1,5 @@
 recipe onionSaute
   requires CuttingSurface, FryingPan<heated: heat>, HeatSource<stovetop>, Knife, WorkSurface
 info SCH009 criticalPath requires-auto.ozen:2:8-2:18 args=["600 s"]: critical path
-warning EST013 shortHeating requires-auto.ozen:4:15-4:63 args=["fry", "Onion", "300 s", "305..430 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
-result ok errors=0 warnings=1 infos=1
+result ok errors=0 warnings=0 infos=1
 exit 0
