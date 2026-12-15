@@ -216,13 +216,15 @@ import os, sys
 a = sys.argv[1:]
 if "--make-variants" in a:
     d = a[a.index("--make-variants") + 1]
-    for v in ("empty", "scaled", "broken", "no-properties", "typo-key"):
+    for v in ("empty", "scaled", "broken", "no-properties", "typo-key", "no-names"):
         os.makedirs(os.path.join(d, v))
     sys.exit(0)
 target = a[-1]
 n = sum(1 for _, _, fs in os.walk(target) for f in fs if f.endswith(".out")) if target == "tests/golden" else 1
 if any(x.startswith("scaled=") for x in a) and os.environ.get("FAKE_SCALED_N"):
     n = int(os.environ["FAKE_SCALED_N"])
+if any(x.startswith("no-names=") for x in a) and os.environ.get("FAKE_NO_NAMES_N"):
+    n = int(os.environ["FAKE_NO_NAMES_N"])
 blank = "--blank-input" in a
 if target == "tests/golden" and "--variant" not in a and not blank:
     print("schedule codes: " + os.environ.get("FAKE_CODES", "MAC001, SCH003, SCH005, SCH006, SCH007, SCH008, SCH009, SCH010, SCH011"))
@@ -247,10 +249,11 @@ kind=new
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 24 checks, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 24 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 24 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 24 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-pass 0 "api-estimates-layer: 27 checks, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 27 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 27 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 27 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 27 checks, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
 expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new

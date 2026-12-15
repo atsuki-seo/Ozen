@@ -345,11 +345,14 @@ expect summary-last "$ok" 0 '^layer: '
 # The variants of a package.
 mkdir -p "$work/pkg"
 printf 'package est {\n  version: "0.1.0"\n}\n' > "$work/pkg/package.ozen"
-printf 'property nominalCutSize = {dice: 10 mm}\nproperty riseTime = { low: 10 min/L, high: 4 min/L }\n' \
+printf 'enum Hardness { soft, hard }\nproperty nominalCutSize = {dice: 10 mm}\nproperty riseTime = { low: 10 min/L, high: 4 min/L }\n' \
   > "$work/pkg/prelude.ozen"
+printf 'property waitLimit = 2 h @source(cdc)\n' >> "$work/pkg/prelude.ozen"
+printf 'source cdc {\n  kind: primary\n  title: "A { brace"\n}\nsource provisional {\n  kind: provisional\n}\n' \
+  > "$work/pkg/sources.ozen"
 {
   printf '// header\nextend ingredient Onion {\n  estimates {\n    heating {\n      simmer {\n'
-  printf '        heatUp: 3..5 min @source(x)\n        at: 10 mm\n        soften: 4 min\n      }\n'
+  printf '        heatUp: 3..5 min @source(x)\n        at: 10 mm\n        soften: 4 min @source(cdc)\n      }\n'
   printf '      fry {\n        at: 1.5 cm\n        done: 30 s\n      }\n    }\n  }\n}\n'
   printf 'extend ingredient Egg {\n  estimates {\n    heating { boil { done: 10..12 min } }\n  }\n}\n'
 } > "$work/pkg/ingredients.ozen"
@@ -377,6 +380,14 @@ cases=$((cases + 1))
 { grep -qF 'property riseTime = { lowTypo: 10 min/L, high: 4 min/L }' "$work/vars/typo-key/prelude.ozen" &&
     cmp -s "$work/pkg/ingredients.ozen" "$work/vars/typo-key/ingredients.ozen"; } ||
   { echo "FAIL typo-key"; failed=$((failed + 1)); }
+cases=$((cases + 1))
+{ ! grep -qE '^(enum|property)|soft' "$work/vars/no-names/prelude.ozen" &&
+    ! grep -q 'source cdc' "$work/vars/no-names/sources.ozen" && grep -qx 'source provisional {' "$work/vars/no-names/sources.ozen" &&
+    grep -qF 'soften: 4 min @source(provisional)' "$work/vars/no-names/ingredients.ozen" &&
+    grep -qF 'heatUp: 3..5 min @source(x)' "$work/vars/no-names/ingredients.ozen" &&
+    diff <(sed 's/@source(cdc)/@source(provisional)/' "$work/pkg/ingredients.ozen") "$work/vars/no-names/ingredients.ozen" >/dev/null &&
+    cmp -s "$work/pkg/package.ozen" "$work/vars/no-names/package.ozen"; } ||
+  { echo "FAIL no-names"; failed=$((failed + 1)); }
 mkdir -p "$work/norise"
 cp "$work/pkg/package.ozen" "$work/pkg/ingredients.ozen" "$work/norise/"
 cases=$((cases + 1))
