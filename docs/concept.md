@@ -569,7 +569,7 @@ options tonight {
   ```
   type Options {
     ...
-    check TYP901 tooManyCooks: cooks <= kitchen.floor.capacity  else warn
+    check SCH101 tooManyCooks: cooks <= kitchen.floor.capacity  else warn
   }
   ```
 
