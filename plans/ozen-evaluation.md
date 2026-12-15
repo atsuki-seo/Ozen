@@ -846,11 +846,12 @@ echo "gone: $gone $(git grep -nE 'layer-exceptions|estimates-separate-exceptions
 ```
 
 ```bash
-# G-EV-CI-TIME (S20): the minutes of the longest of the jobs linux, oom-1 and oom-2 of the ci.yml run of the last
-# commit outside plans/; each must have succeeded
-B=$(git log -1 --format=%H -- ':!plans')
+# G-EV-CI-TIME (S20): the minutes of the longest of the jobs linux, oom-1 and oom-2 of the newest ci.yml push run
+# of main whose commit has HEAD's files outside plans/; each must have succeeded
+B=""; for c in $(gh run list --workflow ci.yml --branch main --event push -L 20 --json headSha -q '.[].headSha'); do
+  git merge-base --is-ancestor "$c" HEAD 2>/dev/null && git diff --quiet "$c" HEAD -- ':!plans' && { B=$c; break; }; done
 run=$(gh run list --workflow ci.yml --commit "$B" --json databaseId -q '.[0].databaseId')
-test -n "$run" || echo "ci-time: no ci.yml run for $B"
+test -n "$run" || echo "ci-time: no ci.yml run with HEAD's files outside plans/"
 gh run view "$run" --json jobs -q '.jobs[] | select(.name == "linux" or (.name | test("^oom-[0-9]+$"))) | [.name, .startedAt, .completedAt, .conclusion] | @tsv' |
   python3 -c 'import sys, datetime as d
 f = lambda s: d.datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -1174,6 +1175,7 @@ working change §3, §4 and §5 directly.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2356 contexts, 73911 runs, 0 differ, 0 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; `G-EV-GONE` `gone: 0 0`; push `8e143edc`; ci.yml run 49464925914 and agents.yml run 49464926010 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2388 contexts, 74952 runs, 0 differ, 759 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; `G-EV-PUBLIC` `0` and `0`; push `bb1fec43`; ci.yml run 49489747209 and agents.yml run 49489747109 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2388 contexts, 74952 runs, 0 differ, 759 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; push `a0a786cf`; ci.yml run 49509576194 and agents.yml run 49509576126 succeeded; `G-EV-CI-TIME` `linux: 40 min slow or failed` (`G-CORE-OOM` 29 min of it), so `G-CORE-OOM` moves to jobs of its own before the last gate.
+- Phase gate P3, after the OOM jobs, and P4 (one push): `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-EVAL` `eval: 74 lines, 74 reproduced, 0 differ` and `layer: 6 revisions, 3573 mutants, 11 changed by the estimates`; push `6eda7bcb`; ci.yml run 49526132416 and agents.yml run 49526132196 succeeded; `G-EV-CI-TIME` `ci-time: 11 min (linux) ok` (oom-1 11 min, oom-2 10 min; the runner has 4 CPUs).
 - Evaluation: v0.3.0 7ec73d2a | plain | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | 46
 - Evaluation: v0.3.0 7ec73d2a | off | 473 | 74 | 83 | 17 | 20 | 0 | 2 | - | 16 | 69 | 192 | 0 | -
 - Evaluation: v0.3.0 7ec73d2a | declared | 473 | 74 | 83 | 17 | 20 | 0 | 2 | 113 | 8 | 11 | 145 | 0 | -
