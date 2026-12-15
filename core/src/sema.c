@@ -1639,51 +1639,72 @@ static void insufficient(sema *s, ozni_str name, ozni_qty need, ozni_qty have, o
   ozni_buf_discard(&hb);
 }
 
-static void consume(sema *s, const value *v, ozni_index file, ozni_index argnode) {
+/* sema_int.h's value has no room for where an item was written, and every reader of a list's items reads an element
+   as a value, so the node follows the value inside the element. */
+typedef struct list_item {
+  value v;
+  ozni_index file;
+  ozni_index node;
+  bool reported;
+} list_item;
+
+static ozni_table *list_new(sema *s) {
+  return ozni_table_new(s->c->arena, sizeof(list_item));
+}
+
+static void list_push(sema *s, ozni_table *items, const value *v, ozni_index file, ozni_index node) {
+  list_item it = {.v = *v, .file = file, .node = node};
+  if (!ozni_table_push(items, &it, nullptr)) {
+    s->c->oom = true;
+  }
+}
+
+static bool use_food(sema *s, const value *v, ozni_index file, const ozni_node *at, ozni_index nfile,
+                     const ozni_node *name) {
   if (v->kind != V_FOOD || v->f == nullptr) {
-    return;
+    return false;
   }
   food *f = v->f;
   if (f->divided) {
     ozni_qty have;
-    if (argnode != 0 && amount_left(f, &have)) {
-      insufficient(s, src_text(s, file, nd(s, file, argnode)), f->amount, have, file, nd(s, file, argnode));
+    bool shown = at != nullptr && amount_left(f, &have);
+    if (shown) {
+      insufficient(s, src_text(s, nfile, name), f->amount, have, file, at);
     }
     f->used = ozni_rat_int(1);
     f->consumed = true;
-    return;
+    return shown;
   }
   if (f->consumed) {
-    if (argnode == 0) {
-      return;
+    if (at == nullptr) {
+      return false;
     }
-    const ozni_node *n = nd(s, file, argnode);
-    ozni_str arg = src_text(s, file, n);
-    diag_node(s, OZNI_D_LIN_doubleUse, file, n, &arg, 1);
-    return;
+    ozni_str arg = src_text(s, nfile, name);
+    diag_node(s, OZNI_D_LIN_doubleUse, file, at, &arg, 1);
+    return true;
   }
   f->consumed = true;
+  return false;
+}
+
+static void consume(sema *s, const value *v, ozni_index file, ozni_index argnode) {
+  const ozni_node *at = argnode != 0 ? nd(s, file, argnode) : nullptr;
+  use_food(s, v, file, at, file, at);
 }
 
 static void report_ended_items(sema *s, ozni_index list_node, const value *v) {
   if (list_node == 0 || nd(s, s->file, list_node)->kind != OZNI_N_List || v->kind != V_LIST || v->items == nullptr) {
     return;
   }
-  ozni_index item_node = nd(s, s->file, list_node)->first;
   for (ozni_index k = 0; k < ozni_table_count(v->items); k++) {
-    while (item_node != 0 && nd(s, s->file, item_node)->kind == OZNI_N_Annotation) {
-      item_node = nd(s, s->file, item_node)->next;
+    list_item *item = ozni_table_at(v->items, k);
+    if (item->node != 0 && item->v.kind == V_FOOD && item->v.f != nullptr && item->v.f->consumed &&
+        !item->v.f->divided) {
+      const ozni_node *at = nd(s, item->file, item->node);
+      ozni_str arg = src_text(s, item->file, at);
+      diag_node(s, OZNI_D_LIN_doubleUse, item->file, at, &arg, 1);
+      item->reported = true;
     }
-    if (item_node == 0) {
-      return;
-    }
-    const value *item = ozni_table_get(v->items, k);
-    if (item->kind == V_FOOD && item->f != nullptr && item->f->consumed && !item->f->divided) {
-      const ozni_node *at = nd(s, s->file, item_node);
-      ozni_str arg = src_text(s, s->file, at);
-      diag_node(s, OZNI_D_LIN_doubleUse, s->file, at, &arg, 1);
-    }
-    item_node = nd(s, s->file, item_node)->next;
   }
 }
 
@@ -1854,30 +1875,40 @@ bool ozni_sema_amount_sum(sema *s, const value *items, uint32_t n, ozni_index fi
   return ok && n > 0;
 }
 
-static value combine(sema *s, const value *items, uint32_t n, ozni_index file, const ozni_node *at) {
+static value combine(sema *s, const value *items, uint32_t n, const ozni_table *taken, ozni_index file,
+                     const ozni_node *at, const ozni_node *use) {
   food *mix = food_new(s, named(s, LANG(Mixture)));
   if (mix == nullptr) {
     return unknown();
   }
   ozni_sema_amount_sum(s, items, n, file, at, &mix->amount);
-  ozni_index item_node = at->kind == OZNI_N_List ? at->first : 0;
-  for (uint32_t k = 0; k < n; k++) {
-    while (item_node != 0 && nd(s, file, item_node)->kind == OZNI_N_Annotation) {
-      item_node = nd(s, file, item_node)->next;
+  if (use == nullptr || use->kind == OZNI_N_List) {
+    ozni_index item_node = at->kind == OZNI_N_List ? at->first : 0;
+    for (uint32_t k = 0; k < n; k++) {
+      while (item_node != 0 && nd(s, file, item_node)->kind == OZNI_N_Annotation) {
+        item_node = nd(s, file, item_node)->next;
+      }
+      consume(s, &items[k], file, item_node != 0 ? item_node : 0);
+      if (item_node != 0) {
+        item_node = nd(s, file, item_node)->next;
+      }
     }
-    consume(s, &items[k], file, item_node != 0 ? item_node : 0);
-    if (item_node != 0) {
-      item_node = nd(s, file, item_node)->next;
+  } else {
+    bool shown = false;
+    for (uint32_t k = 0; k < n; k++) {
+      const list_item *it = ozni_table_get(taken, k);
+      bool quiet = shown || it->reported;
+      shown = use_food(s, &items[k], file, quiet ? nullptr : use, it->node != 0 ? it->file : file,
+                       it->node != 0 ? nd(s, it->file, it->node) : use) ||
+              shown;
     }
   }
   gather(s, mix, items, n);
   value out = {.kind = V_FOOD, .f = mix};
   value list = {.kind = V_LIST};
-  list.items = ozni_table_new(s->c->arena, sizeof(value));
+  list.items = list_new(s);
   for (uint32_t k = 0; list.items != nullptr && k < n; k++) {
-    if (!ozni_table_push(list.items, &items[k], nullptr)) {
-      s->c->oom = true;
-    }
+    list_push(s, list.items, &items[k], 0, 0);
   }
   out.ref = record_step(s, named(s, LANG(combine)), &list, 1, nullptr, mix, nullptr, 0);
   food *ins[OZNI_LV_combineItems];
@@ -4434,7 +4465,8 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         }
         uneven_addition(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, file, call, afile, anode);
         litems[k] = params[k].items;
-        params[k] = combine(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, file, argn != nullptr ? argn : call);
+        params[k] = combine(s, items, n < OZNI_LV_combineItems ? n : OZNI_LV_combineItems, litems[k], file,
+                            argn != nullptr ? argn : call, argnodes[k] != 0 ? nd(s, file, argnodes[k]) : nullptr);
         if (shown_of[k] < nshown) {
           shown[shown_of[k]] = params[k];
         }
@@ -4516,7 +4548,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     }
   }
   for (uint32_t k = 0; k < np; k++) {
-    if (params[k].kind == V_FOOD && argnodes[k] != 0 && nd(s, file, argnodes[k])->kind != OZNI_N_List) {
+    if (params[k].kind == V_FOOD && argnodes[k] != 0 && litems[k] == nullptr) {
       consume(s, &params[k], file, argnodes[k]);
     }
     mention(&refused[k]);
@@ -5361,15 +5393,13 @@ static value eval_inner(sema *s, ozni_index node) {
   }
   if (n->kind == OZNI_N_List) {
     value v = {.kind = V_LIST};
-    v.items = ozni_table_new(s->c->arena, sizeof(value));
+    v.items = list_new(s);
     for (ozni_index c = n->first; v.items != nullptr && c != 0; c = nd(s, s->file, c)->next) {
       if (nd(s, s->file, c)->kind == OZNI_N_Annotation) {
         continue;
       }
       value item = eval(s, c);
-      if (!ozni_table_push(v.items, &item, nullptr)) {
-        s->c->oom = true;
-      }
+      list_push(s, v.items, &item, s->file, c);
     }
     return v;
   }
@@ -6664,11 +6694,11 @@ static value literal_value(sema *s, ozni_index file, ozni_index node, bool items
   if (v.kind != V_LIST || !items) {
     return v;
   }
-  v.items = ozni_table_new(s->c->arena, sizeof(value));
+  v.items = list_new(s);
   for (ozni_index c = n->first; v.items != nullptr && c != 0; c = nd(s, file, c)->next) {
     value item = literal_value(s, file, c, false);
-    if (nd(s, file, c)->kind != OZNI_N_Annotation && !ozni_table_push(v.items, &item, nullptr)) {
-      s->c->oom = true;
+    if (nd(s, file, c)->kind != OZNI_N_Annotation) {
+      list_push(s, v.items, &item, file, c);
     }
   }
   return v;
