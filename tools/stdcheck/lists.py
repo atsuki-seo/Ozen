@@ -173,9 +173,46 @@ class Lists:
         return False
 
 
+NAMED_KINDS = ("dimension", "unit", "axis", "ingredient", "alias", "action", "kind", "vessel", "dirt", "rule",
+               "trait")
+
+
+def unlisted(argv):
+    if len(argv) < 4:
+        print(f"usage: {argv[0]} --unlisted LISTS... DEFINITIONS", file=sys.stderr)
+        return 2
+    defs = Defs(argv[-1])
+    named = set()
+    for path in argv[2:-1]:
+        with open(path, encoding="utf-8") as f:
+            for e in (yaml.safe_load(f) or {}).get("entries") or []:
+                named.add((e.get("kind"), str(e.get("id"))))
+    caps = {c["name"] for c in defs.capabilities()}
+    read = missing = 0
+    for kind in NAMED_KINDS:
+        for x in defs.of_kind(kind, std_only=True):
+            read += 1
+            name, module = x["name"], x["module"]
+            ident = name if module == "std.prelude" else f"{module}.{name}"
+            ids = {(kind, ident), (kind, f"{module}.{name}")}
+            shown = kind
+            if kind == "trait" and name in caps:
+                ids.add(("capability", name))
+                shown = "capability"
+            if not ids & named:
+                missing += 1
+                print(f"unlisted: {shown} {ident}", file=sys.stderr)
+    if not read:
+        print(f"no definitions in {argv[-1]}", file=sys.stderr)
+    print(f"unlisted: {read} definitions, {missing} unlisted")
+    return 1 if missing or not read else 0
+
+
 def main(argv):
+    if len(argv) > 1 and argv[1] == "--unlisted":
+        return unlisted(argv)
     if len(argv) != 4:
-        print(f"usage: {argv[0]} LISTS RELATIONS DEFINITIONS", file=sys.stderr)
+        print(f"usage: {argv[0]} LISTS RELATIONS DEFINITIONS | --unlisted LISTS... DEFINITIONS", file=sys.stderr)
         return 2
     lists = Lists(Defs(argv[3]))
     with open(argv[1], encoding="utf-8") as f:
