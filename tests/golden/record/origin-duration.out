@@ -55,7 +55,7 @@ error REC004 positionMissing origin-duration.ozen:5:5-5:24 args=["second"]: posi
 error REC004 positionMissing origin-duration.ozen:6:5-6:23 args=["third"]: position missing
 error REC004 positionMissing origin-duration.ozen:7:5-7:16 args=["pork"]: position missing
 error REC004 positionMissing origin-duration.ozen:9:3-9:72 args=["peel"]: position missing
-warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "300..720 s"]: short heating
+warning EST013 shortHeating origin-duration.ozen:9:13-9:72 args=["fry", "Onion", "120 s", "305..430 s"]: short heating
 error REC004 positionMissing origin-duration.ozen:10:3-10:91 args=["peel"]: position missing
 warning SCH012 durationUnknown origin-duration.ozen:10:13-10:91 args=["fry"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:11:3-11:79 args=["peel"]: position missing
@@ -63,6 +63,6 @@ warning SCH012 durationUnknown origin-duration.ozen:11:15-11:79 args=["fry"]: du
 error REC004 positionMissing origin-duration.ozen:12:3-12:62 args=["simmer"]: position missing
 warning SCH012 durationUnknown origin-duration.ozen:12:14-12:62 args=["simmer"]: duration unknown
 error REC004 positionMissing origin-duration.ozen:13:3-13:41 args=["mix"]: position missing
-estimates version={{ESTIMATES_VERSION}} sources=provisional
+estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result error errors=11 warnings=4 infos=0
 exit 1

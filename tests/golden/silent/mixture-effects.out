@@ -5,7 +5,7 @@ recipe vegetablePaste
   %2 = fry(%1, 180 s) : Mixture<contains Onion<doneness: done, browning: light>, contains Cabbage<doneness: done, browning: light>> 250..350 g with RawEdible
   %3 = blend(%2) : Mixture<contains Onion<doneness: done, browning: light, form: blended>, contains Cabbage<doneness: done, browning: light, form: blended>> 250..350 g with RawEdible
 info SCH009 criticalPath mixture-effects.ozen:2:8-2:22 args=["270 s"]: critical path
-warning EST013 shortHeating mixture-effects.ozen:7:3-7:33 args=["fry", "Onion", "180 s", "2295..7822 s"]: short heating
-estimates version={{ESTIMATES_VERSION}} sources=provisional
+warning EST013 shortHeating mixture-effects.ozen:7:3-7:33 args=["fry", "Onion", "180 s", "2300..7532 s"]: short heating
+estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result ok errors=0 warnings=1 infos=1
 exit 0

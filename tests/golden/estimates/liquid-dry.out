@@ -1,6 +1,6 @@
 info SCH009 criticalPath liquid-dry.ozen:2:8-2:18 args=["540 s"]: critical path
-warning EST013 shortHeating liquid-dry.ozen:8:15-8:40 args=["fry", "Onion", "180 s", "297..715 s"]: short heating
+warning EST013 shortHeating liquid-dry.ozen:8:15-8:40 args=["fry", "Onion", "180 s", "302..425 s"]: short heating
 info SCH009 criticalPath liquid-dry.ozen:14:8-14:12 args=["960 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=provisional
+estimates version={{ESTIMATES_VERSION}} sources=ndsuPreparingFruitsVegetables,provisional
 result ok errors=0 warnings=1 infos=2
 exit 0
