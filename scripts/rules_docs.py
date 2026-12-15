@@ -285,6 +285,31 @@ def min_doneness_table(r):
     r.none("ingredients of the std missing from the table", len(std), sorted(n for n in std if n not in table))
 
 
+CHECK_LINE = re.compile(r"\bcheck ([A-Z]{3}[0-9]{3}) ([A-Za-z][A-Za-z0-9]*):")
+
+
+def check_lines(paths):
+    for path in paths:
+        for i, line in enumerate(text_lines(path), 1):
+            for m in CHECK_LINE.finditer(line):
+                yield path, i, m.group(1), m.group(2)
+
+
+def std_check_codes(r):
+    std = list(check_lines(rulelib.tracked("stdlib/*.ozen")))
+    code_of = {name: code for _, _, code, name in std}
+    name_of = {code: name for _, _, code, name in std}
+    r.ge1("checks of the std", len(std))
+    docs = rulelib.tracked(["docs/concept.md", "reference/*.md", "site/index.html"] + DOCS)
+    wrong = []
+    for path, i, code, name in check_lines(docs):
+        if name in code_of and code_of[name] != code:
+            wrong.append("%s:%d: check %s %s: the std's %s is %s" % (path, i, code, name, name, code_of[name]))
+        elif code in name_of and name_of[code] != name:
+            wrong.append("%s:%d: check %s %s: the std's %s is %s" % (path, i, code, name, code, name_of[code]))
+    r.none("check lines whose code or name differs from the std's", docs, wrong)
+
+
 COMMANDS = {
     "claudemd": claudemd,
     "links": links,
@@ -296,6 +321,7 @@ COMMANDS = {
     "std-only": std_only,
     "unused": unused,
     "min-doneness-table": min_doneness_table,
+    "std-check-codes": std_check_codes,
 }
 
 if __name__ == "__main__":
