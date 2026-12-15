@@ -1,0 +1,15 @@
+property limit = waitLimit
+property rise = riseTime
+property mine = nominalCutSize
+type Texture {
+  firmness: Hardness = hard
+}
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props { density: 1.1 g/ml @source(cdcPreventingFoodPoisoning) }
+}
+recipe soup {
+  ingredients { taro: 300 g }
+  let soft = taro |> cut(dice, 10 mm) |> simmer(10 min)
+}

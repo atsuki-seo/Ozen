@@ -1,8 +1,10 @@
+error NAM001 undefined package-visible.ozen:4:13-4:21 args=["Hardness"]: undefined
 info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: critical path
-result ok errors=0 warnings=0 infos=1
-exit 0
+result error errors=1 warnings=0 infos=1
+exit 1
+error NAM001 undefined package-visible.ozen:4:13-4:21 args=["Hardness"]: undefined
 warning EST003 unknownEstimatesField package-visible.ozen:10:5-10:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 info SCH009 criticalPath package-visible.ozen:13:8-13:16 args=["600 s"]: critical path
 estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=1 infos=1
-exit 0
+result error errors=1 warnings=1 infos=1
+exit 1

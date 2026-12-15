@@ -1,0 +1,10 @@
+// args: check
+// args: check --estimates off
+import estimates.prelude.{Hardness}
+import estimates.prelude.{waitLimit}
+import estimates.prelude
+import estimates.sources.{cdcPreventingFoodPoisoning}
+recipe plain {
+  ingredients { onion: 1 pcs }
+  let peeled = onion |> peel
+}

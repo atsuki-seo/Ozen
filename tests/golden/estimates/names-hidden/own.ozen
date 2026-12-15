@@ -1,0 +1,5 @@
+enum Hardness { firm, tender }
+property waitLimit = 1 h @source(cdcPreventingFoodPoisoning)
+type Bite {
+  firmness: Hardness = firm
+}
