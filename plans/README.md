@@ -44,3 +44,4 @@ make Ozen easier to write for people and agents).
 The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
 2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
 decided, and bring it to 5,656 lines (2,016 fewer). The owner chose to keep those smoke cases (2026-12-12).
+| `ozen-judgment-repairs.md` | `G-JR-*` | `3af14e6b` | `fe25309a` | The judgment repairs: a dissolved soup keeps its cuts (the 12 lost declared rewrites are errors again), a diner's allergies keep their severity past a bad or vague item, the estimates' names are seen only in their places, guide and calculation sources, the stale lines of the output comparison, v0.7.0 with the estimates 0.3.0 (plan 7) |
