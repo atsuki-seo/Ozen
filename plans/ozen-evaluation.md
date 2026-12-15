@@ -549,6 +549,13 @@ summary), the items 6-1 to 6-5 of review plan56, and what the campaign sent here
 - P2-2: that the list parameter of `core/src/sema.c:4407`–`:4437` is the only path that takes a bound list's foods by
   its name (the pipe `both |> combine` included; `:5154` and `:7415` take no list by a name), and the inputs whose
   outputs change (counted by `G-EV-SAME`; expected `linear/bound-list-ended` and `composite/part-forms`, §3).
+  Confirmed at P2-2: the pipe parses as a call whose first argument is the list's name, so it reaches the same list
+  parameter; the builtin's arguments (`:5154`) are each one food, and `assemble` (`:7415`) evaluates its items one by
+  one and refuses a list. Found at P2-2: `composite/part-forms` changes (R6's second kind: its `boundC` gains the
+  `SAF001` of the raw rice its bound list combines, as `caseH`'s written list has), and `linear/bound-list-ended` does
+  not: its `mix(both)` uses only a food reported at the binding, which S58 does not report again (the prototype of §3
+  had no such skip). `G-EV-SAME` also shows the seven red goldens of P2-2, which the range start's build runs on
+  `HEAD`'s copy; each is a `new golden:` line of §9, as plan 5's were.
 - P3-3: whether one goal's rows may run at different gates; if not, the row of `std-check-codes` runs at `checks`, as
   the other rows of `G-DOCS-REFERENCE`.
 - P3-4: the number of CPUs of the CI's `ubuntu-24.04` runner (`nproc` in the job's log, or a step that prints it);
@@ -835,7 +842,7 @@ tool, recorded in the commit message of the task's §9 lines.
 | `scripts/test-rules-docs.sh`: `std-check-codes-ok`, `std-check-codes-wrong` (`TYP901 tooManyCooks` against the std's `SCH101` fails), `std-check-codes-own` (`OZN901 portion` passes), `std-check-codes-name` (`SCH101 bigCrew` fails), `std-check-codes-reference` (a wrong line in a file of `reference/` fails), `std-check-codes-site` (a wrong line in `site/index.html` fails), `std-check-codes-empty` (a std without checks fails: no check read) | S15–S17, S38 | P3-3 |
 | `scripts/test-rules-core.sh`, run with `OZEN_OOM_JOBS=1` and `OZEN_OOM_JOBS=3`: the four existing cases (`oom-every-depth`, whose fake test now fails a process holding `deep/two.ozen` only for that file; `oom-stack-return`, `oom-failures`, `oom-empty-input`) with the same last lines at both counts; `oom-parallel` (a fake test that records its arguments: the union of the processes' files is every input, each once), `oom-one-fails` (one process of several reports a failure), `oom-short` (one process runs fewer files than given), `oom-more-jobs-than-inputs` (one input, `OZEN_OOM_JOBS=8`: one process) | S18, S19, S36 | P3-4 |
 | red goldens `safety/allergen-kind-unknown` (S41, with a diner allergic to `wheat`; `--estimates off`; `--format json`), `safety/allergen-kind-other-enum` (S42), `decl/trait-enum-arg` (S43), `safety/allergen-kind-forms` (S55), `modules/allergen-kind-dep` (S45), `bundle/allergen-kind` (S45); green goldens `safety/allergen-kind-known` (S44), `decl/trait-arg-not-enum` (S56), `packages/dep-allergen-kind` (S45, the dependency's check shows `TYP013`, the project's does not); the three `limits/internal-allergens-*` outputs (S57) | S41–S45, S54–S57 | P2-1 |
-| red goldens `linear/list-item-used` (S46; `--estimates off`; `--emit schedule`), `linear/list-used-twice` (S47), `linear/list-by-name` (S51: `mix`, `simmer`, a pipe), `linear/list-alias` (S60), `linear/list-portions` (S52, with `LIN002`), `linear/list-mixture-used` (S50, the mixture used later), `safety/list-raw` (S59); green goldens `linear/list-bound-after-use` (S58), `linear/list-after-combine` (S48), `linear/list-literal-used` (S49), `linear/list-once` (S50, the list alone); the outputs of `linear/bound-list-ended` and `composite/part-forms` | S46–S54, S58–S60 | P2-2 |
+| red goldens `linear/list-item-used` (S46; `--estimates off`; `--emit schedule`), `linear/list-used-twice` (S47), `linear/list-by-name` (S51: `mix`, `simmer`, a pipe), `linear/list-alias` (S60), `linear/list-portions` (S52, with `LIN002`), `linear/list-mixture-used` (S50, the mixture used later), `safety/list-raw` (S59); green goldens `linear/list-bound-after-use` (S58), `linear/list-after-combine` (S48), `linear/list-literal-used` (S49), `linear/list-once` (S50, the list alone); the output of `composite/part-forms`, and that of `linear/bound-list-ended` unchanged (§3.1) | S46–S54, S58–S60 | P2-2 |
 | `G-DOCS-EXAMPLES`; `grep -c 'TYP013' reference/language.md`, `grep -c 'bound list' reference/language.md` and `grep -c 'bound list' docs/concept.md` each at least 1 more than at `START` | S53 | P2-1, P2-2 |
 | `eval.sh --lines` on v0.3.0 and plan 5 against S29's lines; on a copy of `ozen-mutate2.py` whose off run drops `--estimates off`, `layer:` still says 0 and the off line equals the plain one (the break shows in S21's lines, not in S22's) | S21, S22, S29 | P4-1 |
 | `eval.sh --check` on §9 | S27, S28 | P4-3 |
@@ -901,7 +908,7 @@ tool, recorded in the commit message of the task's §9 lines.
 | S45 | path | golden `packages/dep-allergen-kind` | show a dependency's `TYP013` to the project | P2-1 |
 | S46 | normal | golden `linear/list-item-used` | keep the position 0 for a list by name | P2-2 |
 | S47 | bounds | golden `linear/list-used-twice` | report every food of the list at one position | P2-2 |
-| S58 | bounds | golden `linear/list-bound-after-use`; the output of `linear/bound-list-ended` | report a food at the binding and again at the use | P2-2 |
+| S58 | bounds | golden `linear/list-bound-after-use`; the output of `linear/bound-list-ended`, unchanged | report a food at the binding and again at the use | P2-2 |
 | S59 | path | golden `safety/list-raw` | keep `consume` of the mixture at `:4519` | P2-2 |
 | S60 | path | golden `linear/list-alias` | name the food by the list's argument text | P2-2 |
 | S48 | path | golden `linear/list-after-combine` | mark the foods used when the list is bound | P2-2 |
@@ -1047,7 +1054,7 @@ green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D4).
 | P1-3 | P0-2 | `scripts/plan-labels.tsv`, `scripts/japanese-allowed.txt` |
 | P1-4 | P1-1–P1-3 | — (push) |
 | P2-1 | P1-4 | `core/src/defcheck.c`, `core/src/sema.c` (`ozni_sema_allergen_kind`), `tests/golden/safety`, `tests/golden/decl`, `tests/golden/modules`, `tests/golden/bundle`, `tests/golden/packages`, `tests/golden/limits/internal-allergens-*.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
-| P2-2 | P2-1 | `core/src/sema.c`, `tests/golden/linear`, `tests/golden/linear/bound-list-ended.out`, `tests/golden/composite/part-forms.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
+| P2-2 | P2-1 | `core/src/sema.c`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/composite/part-forms.out`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
 | P2-3 | P2-1, P2-2 | — (push) |
 | P3-1 | P2-3 | `tools/stdcheck/lists.py`, `scripts/test-stdcheck.sh`, `spec/coverage/std-lists.yaml`, `ci/goals.tsv` (a row of `G-STD-LISTS`) |
 | P3-2 | P3-1 | `tools/stdcheck/sources.py`, `scripts/rules_build.py` (the pick of `std-sources`, `:166`), `scripts/test-stdcheck.sh`, `spec/sources/search-log.yaml`, `spec/README.md` (one sentence), `.rulesync/rules/overview.md`, the generated agent files |
@@ -1102,6 +1109,14 @@ working change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `aa74fe3f` (the start); ci.yml run 49452598531 and agents.yml run 49452598516 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-EV-SAME` `compare: 2356 contexts, 73911 runs, 0 differ, 0 allowed, 0 stale`; `G-EV-SURFACE` empty; `G-EV-TIME` `time: ok`; `G-EV-GONE` `gone: 0 0`; push `8e143edc`; ci.yml run 49464925914 and agents.yml run 49464926010 succeeded.
+- Changed output: tests/golden/composite/part-forms.ozen | * | `boundC`'s mixture of its bound list `xs` is no longer used by `combine(xs)`, so the raw rice it holds is `SAF001 ["Rice", "raw"]` at `combine(xs)`, as `caseH`'s written list is (D20, S59, R6's second kind)
+- Changed output: tests/golden/linear/list-item-used.ozen | * | new golden: `combine(both)` after `fry(pork, 5 min)` is `LIN001 ["pork"]` at `both`, and the raw pork of the mixture `SAF001`, with the estimates off and with `--emit schedule` (D20, S46, S54)
+- Changed output: tests/golden/linear/list-used-twice.ozen | * | new golden: a second `combine(both)` is one `LIN001 ["diced"]` at `both` (D20, S47)
+- Changed output: tests/golden/linear/list-by-name.ozen | * | new golden: `mix(both)`, `simmer(both, 10 min)` and `both |> combine` after `fry(pork, 5 min)` are `LIN001 ["pork"]` at `both` (D20, S51)
+- Changed output: tests/golden/linear/list-alias.ozen | * | new golden: `combine(same)` after `let same = both` names the food `pork`, its text in `both`'s literal (D20, S60)
+- Changed output: tests/golden/linear/list-portions.ozen | * | new golden: a bound list holding `pork / 2` beside the other half gives nothing; one holding the whole `pork` after `pork / 2` was used is `LIN002 ["pork", "100 g", "50 g"]` at `both` (D20, S52)
+- Changed output: tests/golden/linear/list-mixture-used.ozen | * | new golden: the mixture `combine(both)` makes, simmered later, gives no `LIN001` (D20, S50)
+- Changed output: tests/golden/safety/list-raw.ozen | * | new golden: a raw `Sprout` that only a bound list combines is `SAF001`, with the estimates on and off (D20, S59)
 
 ---
 
