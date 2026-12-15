@@ -1599,6 +1599,29 @@ fish its cuts), `modes` (the modes of a capability, such as `stovetop` and `oven
 `trait Allergen<kind: AllergenKind>`, and a parent gives them the same way:
 `ingredient Udon : Noodle, Allergen<wheat>`, and `Allergen<wheat>, Allergen<milk>` for two.
 Arguments given to a trait that declares no parameters are `traitArgumentIgnored` (TYP035).
+A parent gives one argument per parameter, bare or named by the parameter
+(`Allergen<kind: wheat>`). An argument whose parameter's type is an enum and that is not one
+value of that enum is `axisValue` (TYP013), with the enum and the argument as written, and the
+food carries no allergen from it; an argument beyond the parameters, or named by none, is
+`unknownArgument` (NAM013). An argument whose parameter's type is not an enum is not checked,
+and a trait written in a requirement (a dish's `food: Allergen<egg>`) is not read:
+
+<!-- file: bars.ozen -->
+```ozen
+ingredient Bar : Grain, Allergen<wheet> {
+  axes: doneness, form, surface, temp
+}
+ingredient Wafer : Grain, Allergen<wheat, milk> {
+  axes: doneness, form, surface, temp
+}
+```
+
+<!-- run: ozen check bars.ozen -->
+```text
+error TYP013 axisValue bars.ozen:1:34-1:39 args=["AllergenKind", "wheet"]: axis value
+error NAM013 unknownArgument bars.ozen:4:43-4:47 args=["Allergen", "milk"]: unknown argument
+result error errors=2 warnings=0 infos=0
+```
 
 **`axis`**: `axis NAME : { values }` declares an axis whose food has one value at a time, and
 the word `ordered`, `level` or `set` before `{` gives the other kinds
