@@ -6,3 +6,6 @@ check --options named
 check --options single
 check --options unstated
 check --options vague
+check --options misnamed
+check --options bare
+check --options record

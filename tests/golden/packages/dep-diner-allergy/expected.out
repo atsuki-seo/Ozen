@@ -25,3 +25,12 @@ exit 1
 error TYP015 type deps/bakery/bread.ozen:30:31-30:43 args=["List", "Value"]: type
 result error errors=1 warnings=0 infos=0
 exit 1
+error NAM013 unknownArgument deps/bakery/bread.ozen:12:20-12:36 args=["Diner", "allergy"]: unknown argument
+result error errors=1 warnings=0 infos=0
+exit 1
+error TYP015 type deps/bakery/bread.ozen:15:31-15:36 args=["List", "Value"]: type
+result error errors=1 warnings=0 infos=0
+exit 1
+error TYP013 axisValue deps/bakery/bread.ozen:18:26-18:31 args=["AllergenKind", "wheet"]: axis value
+result error errors=1 warnings=0 infos=0
+exit 1

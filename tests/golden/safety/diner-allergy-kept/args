@@ -17,3 +17,5 @@ check --options itemWarn main.ozen
 check --options itemExpect main.ozen
 check --options lax.ozen main.ozen
 check --options lax.ozen --estimates off main.ozen
+check --options today --allow axisValue --format sarif main.ozen
+check --options today --allow axisValue --format json main.ozen
