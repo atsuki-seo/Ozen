@@ -32,6 +32,8 @@ TIME_VALUE = re.compile(r"(?<![\w.])([0-9]+(?:\.[0-9]+)?)(?:\.\.([0-9]+(?:\.[0-9
 TIME = re.compile(r"^(?:\?|[0-9./]+(?:\.\.[0-9./]+)? s)$")
 PROPERTY = re.compile(r"^property (?:riseTime|waitLimit) = [^\n]*\n?", re.M)
 RISE_KEY = re.compile(r"^(property riseTime = \{\s*)(\w+):", re.M)
+DECLARED = re.compile(r"^(?!extend\b|package\b)[a-z]+\s+([A-Za-z_]\w*)", re.M)
+CITATION = re.compile(r"@source\(\s*([A-Za-z_]\w*)\s*\)")
 
 
 LAYERS = {}
@@ -378,6 +380,23 @@ def scaled_time(m):
     return f"{number(lo * 7)}..{number(hi * 9)}{m.group(3)}{m.group(4)}"
 
 
+def without_names(text):
+    kept, dropped, last = "", [], 0
+    for m in DECLARED.finditer(text):
+        if m.start() < last or m.group(1) == "provisional":
+            continue
+        end = text.find("\n", m.end())
+        end = len(text) if end < 0 else end
+        brace = text.find("{", m.end(), end)
+        if brace >= 0:
+            end = text.find("\n", closing(text, brace))
+            end = len(text) if end < 0 else end
+        kept += text[last:m.start()]
+        last = min(end + 1, len(text))
+        dropped.append(m.group(1))
+    return kept + text[last:], dropped
+
+
 def make_variants(package, out):
     names = sorted(n for n in os.listdir(package) if n.endswith(".ozen")) if os.path.isdir(package) else []
     texts = {n: read_text(os.path.join(package, n)) for n in names}
@@ -385,8 +404,14 @@ def make_variants(package, out):
     if not any(found.values()):
         sys.exit(f"check-estimates-layer: no estimates section in {package}")
     broken_done = typo_done = False
-    made = {"empty": {}, "scaled": {}, "broken": {}, "no-properties": {}, "typo-key": {}}
+    made = {"empty": {}, "scaled": {}, "broken": {}, "no-properties": {}, "typo-key": {}, "no-names": {}}
+    dropped = set()
     for n in names:
+        made["no-names"][n], gone = without_names(texts[n])
+        dropped.update(gone)
+    for n in names:
+        made["no-names"][n] = CITATION.sub(
+            lambda m: "@source(provisional)" if m.group(1) in dropped else m.group(0), made["no-names"][n])
         text, spans = texts[n], found[n]
         made["no-properties"][n] = PROPERTY.sub("", text)
         made["typo-key"][n] = RISE_KEY.sub(lambda m: f"{m.group(1)}{m.group(2)}Typo:", text, count=1)
@@ -418,7 +443,7 @@ def make_variants(package, out):
         for n, text in files.items():
             with open(os.path.join(out, kind, n), "w", encoding="utf-8") as f:
                 f.write(text)
-    print(f"variants: {len(names)} files in {out}: empty, scaled, broken, no-properties, typo-key")
+    print(f"variants: {len(names)} files in {out}: empty, scaled, broken, no-properties, typo-key, no-names")
     return 0
 
 
@@ -596,7 +621,7 @@ def main():
     ap.add_argument("--time-codes", default=os.path.join(HERE, "..", "core", "src", "diag_times.def"))
     ap.add_argument("--variant", help="NAME=OZEN: compare the program with a program built with other estimates data")
     ap.add_argument("--blank-input", action="store_true", help="compare each input with its estimates sections blanked")
-    ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled, broken, no-properties and typo-key into DIR")
+    ap.add_argument("--make-variants", metavar="DIR", help="write the packages empty, scaled, broken, no-properties, typo-key and no-names into DIR")
     ap.add_argument("dirs", nargs="*")
     a = ap.parse_args()
     if a.make_variants:
