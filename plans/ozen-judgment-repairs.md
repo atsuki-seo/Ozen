@@ -125,6 +125,14 @@ warnings are searched again against a wider kind of source, and recorded. The re
   repository (D15). The plan's goals run by hand at the tasks and the phase gates; none is a row of `ci/goals.tsv`,
   and they leave with this file. (Decided by recommendation, 2026-12-15; reason: the form of plan 6's D3, which ran
   green through six gates.)
+- **Widened at P5-1** (by recommendation, 2026-12-16): `scripts/compare-outputs.py` credits a run that differs to the
+  one line that allows it, taken in the order exact, `* | PATH`, `CONTEXT | *`, `* | *`, where it credited all four
+  keys; the reason is taken in the same order, and `docs/gates.md` says so. A `CONTEXT | *` line whose runs all
+  differ by a narrower line is therefore `stale` (S67). (Reason: the audit added a false `CONTEXT | *` line for an
+  input whose outputs change only by the std's signatures, which `* | check.emit-definitions` and its kin already
+  allow, and the comparison did not report it, so a line of §9 could outlive its cause; a `* | PATH` line names the
+  cause of a whole kind of output, so it is the narrower line for a run of that path. Under the new credit no line of
+  §9 is stale.)
 
 ### D4. Order of the stages [decided]
 
@@ -211,6 +219,15 @@ warnings are searched again against a wider kind of source, and recorded. The re
   step is an attended 18 minutes; dropping a schedule that exists is worse than keeping a forward one, and the
   change reaches only an input whose backward pass fails, which no other output of the repository meets
   (`G-JR-SAME`).)
+- **Widened at P5-1** (by recommendation, 2026-12-16; the audit's probes): the join's bound (`join_inputs`,
+  `core/src/sema.c`) is the limit of an action's parameters (`OZNI_LV_actionParams`) in place of a literal 32 of its
+  own. An action takes at most 32 parameters, one of them the subject, so the range start dropped no food, and the
+  golden `actiondef/joins-all-params` pins the most an action joins (S65). The reversed call with a whole food in the
+  soup (`simmered |> dissolve(into: miso)` with an uncut tofu) passes and gives the tofu `form: dissolved`, since
+  `form != pieces` refuses only a cut leaf; `state/dissolve-requirement` prints its IR (S64), and whether the subject
+  should refuse a mixture is §8's. (Reason: the audit asked for the `MAC005` of `combineItems` at the bound, as
+  `combine` gives; the bound cannot be reached while the parameters' limit holds, so a diagnostic there would have no
+  input that reaches it, and tying the two limits removes the silent drop a raised limit would bring.)
 
 ### D7. The calls of `dissolve` in the repository [decided]
 
@@ -267,6 +284,20 @@ warnings are searched again against a wider kind of source, and recorded. The re
   record without its name where a type is wanted (`G-JR-SAME`); a program that shadows the std's allergen enum or
   diner type cannot widen or narrow what a diner's allergies mean, which is the point of D9, and every other lang
   item is reserved the same way.)
+- **Widened at P5-1** (by recommendation, 2026-12-16; the audit's probes): a list of diners with an item that is not
+  a record (`diners: [Diner { allergies: [milk] }, milk]`, `…, 3]`) was dropped whole (`ozni_sema_diners_list`), so
+  the other diners' `SAF004` went with it, and `--allow type` or a dependency's options left no diagnostic at all; a
+  diner written without the list (`diners: Diner { … }`) was dropped the same way. The diners are now the records of
+  the list, or the one record written in its place (`ozni_sema_diner_next`), read so by the allergen checks, the
+  picks and the plan's targets of an allergic person (`core/src/plan.c`, which joins §4.6 and `G-JR-SURFACE`'s
+  exclusions); the diners are compared with the menu's people only when every item is a record, so the bad item adds
+  no `TYP030` (`config/options-sort-diner-items` holds it). The `TYP015` at a `Diner` place (an item of `[Diner]`, or
+  a value that is not a list there) carries `fixed`. `allergies: [unstated]`, whose `TYP024` the syntactic check
+  gives before the options are checked, is marked `fixed` where the value meets an `AllergenKind` place, and
+  `[any amount]` there, which the range start accepted with no diagnostic, is `TYP015` where a list is wanted and
+  `TYP013` where one value is, both `fixed`; no code is added (S61–S63). (Reason: each drops a diner's allergy with
+  no error the flags cannot hide, the hole D9 closes; skipping the bad item rather than the list keeps every allergy
+  written correctly, and one record in place of the list is one diner by any reading.)
 
 ### D10. The estimates' names are seen only in the estimates' places [decided]
 
@@ -303,6 +334,9 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `estimates` of the checker's resolver, set inside a section. `core/src/estimate.c` and `core/src/bundle.c` need no
   change: the stage's lookups go through `ozni_sema_find`, and a bundle takes only what a project's own modules and
   bindings name.
+- **Widened at P5-1:** the description of `nominalCutSize` in `core/src/estimate_items.def` said the language sees
+  its name; it now says the language does not, so the file joins §4.6 and `G-JR-SURFACE`'s exclusions, and the line
+  of `sources.ozen` in `estimates/README.md` names the guides it holds (S34).
 - (Decided by recommendation, 2026-12-15; reason: the overview's layer rule says an estimate never decides whether
   there is an error, and at the range start a project's `type Texture { firmness: Hardness = hard }` passes only
   because the package declares `Hardness` (four goldens and one CLI case change when the package loses its names,
@@ -346,6 +380,14 @@ warnings are searched again against a wider kind of source, and recorded. The re
   or a specification, and a kind of its own keeps that visible to a reader and to a later plan, at the cost of one
   word in the checker's line; `calculation` is accepted because `docs/concept.md` names it as a kind; the host and
   `publisher` make part of the criterion a command's, as the audit asked, while whether a page is a guide stays §8's.)
+- **Widened at P5-1** (by recommendation, 2026-12-16): a source of the kind `calculation` names `title` and `basis`,
+  the sentence of its calculation; the numbers of each value that cites it are matched in the basis as a primary's
+  are in its quote, and the checker's last line counts them: `sources: P primary, G guide, C calculation, V
+  provisional, …`, which `SOURCES` of `scripts/rules_build.py` reads (S66). `fct` keeps the check it has: a value of
+  the tables is written `fct(…)`, which `tools/stdcheck/static.py` requires (`fct-inline`, `G-STD-STATIC`). (Reason:
+  the audit found that a value citing a `calculation` passed with no field at all, so the third kind of
+  `docs/concept.md` §12.3 could carry any number; the basis is a calculation's quote. No source of the repository is
+  a calculation yet, so no value changes.)
 
 ### D13. How a guide's time becomes a value [decided]
 
@@ -625,6 +667,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `into` is not refused, and one given as the subject is `TYP006`.
 - **S48** The reversed call `simmered |> dissolve(into: miso)`, whose subject holds a cut tofu, is `TYP006` at the
   subject.
+- **S64** The reversed call with a whole tofu in the soup passes, and the tofu of its result is `form: dissolved`
+  (the IR of `reversedWhole` in `state/dissolve-requirement`); §8 asks whether the subject should refuse a mixture.
 - **S5** Declared with the computed type, T2's `misoSoup` gives `TYP026` when its cut is removed and when its size
   changes (`cut(dice, 5 mm)`), with the estimates on and off.
 - **S6** `dissolve([simmered, miso])` and `miso |> dissolve` are `NAM012 arity ["dissolve", "into"]` at the call.
@@ -643,6 +687,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
 - **S9** An action with `joins: true` and one food parameter (`mix`), and an action with two food parameters and no
   `joins: true` (`boil`, `season`, `cookRice`, a project's `dress(x, y) -> x`), give the outputs they give at the
   range start.
+- **S65** A project's action with `joins: true`, a subject and 31 more food parameters, the most an action takes,
+  joins every one: the step has 32 inputs and the amount is their sum (`actiondef/joins-all-params`).
 - **S10** The result's amount is the sum of the joined foods and the subject, as `combine` sums a list; a food joined
   and then used again is `LIN001`.
 - **S11** A raw `Hazard` food joined by `dissolve` and served is `SAF001`, as one combined by a list is.
@@ -661,13 +707,15 @@ warnings are searched again against a wider kind of source, and recorded. The re
 ### 4.2 A diner's allergy (D9)
 
 - **S18** A diner's `allergies: [wheet]` is `TYP013 axisValue ["AllergenKind", "wheet"]`, an error, under `--allow
-  axisValue`, `--warn axisValue` and `--allow TYP`, each with `SAF002 fixedSeverity`.
+  axisValue`, `--warn axisValue` and `--allow TYP`, each with `SAF002 fixedSeverity`, and in SARIF and JSON as in
+  text.
 - **S19** The same under an options' `allow: [axisValue]` and `warn: [axisValue]`, `--options FILE` holding them,
   `@allow(axisValue)`, `@warn(axisValue)` and `@expect(axisValue)` on the options block, on its `diners` field and on
   one item of the list, and a project's group (`property g = diagnostics(axisValue)`, `--allow g`), each with
   `SAF002` at the annotation, or at the start of the file for a flag, a group or the options' field.
 - **S52** A dependency's options selected by `--options` with a diner's `allergies: [wheet]` show its `TYP013` to the
-  project, with and without `--allow axisValue`.
+  project, with and without `--allow axisValue`, and its `Diner { allergy: [wheat] }` (`NAM013`), `allergies: wheat`
+  (`TYP015`) and `[{ allergies: [wheet] }]` (`TYP013`) are shown the same way.
 - **S53** Inside a record of the std's `Diner`, `allergy: [milk]` (`NAM013`) and `allergies: milk` (`TYP015`) stay
   errors under `--allow unknownArgument`, `--allow type` and `--allow NAM`, with `SAF002`.
 - **S20** A field of a project's options type typed `[AllergenKind]` (`type HomeOptions : Options { guests:
@@ -678,6 +726,15 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `--allow axisValue` and `--allow unknownArgument`, with `SAF002`, and with the estimates off.
 - **S59** A program's own `enum AllergenKind` is `NAM024 reservedName ["AllergenKind"]`, an error, and `Allergen`'s
   argument is still read against the std's enum.
+- **S61** A list of diners with an item that is not a record (`[Diner { allergies: [milk] }, milk]`, `…, 3]`) keeps
+  its other diners: their `SAF004` is reported, the item's `TYP015` stays an error under `--allow type` and `--allow
+  TYP` with `SAF002`, and no `TYP030` is added for the count; a diner written without the list (`diners: Diner { …
+  }`) is read as one diner, with its `TYP015` kept the same way; with the estimates off too.
+- **S62** A diner's `allergies: [unstated]` is `TYP024` and `allergies: [any amount]` is `TYP015 ["List", "Value"]`,
+  and a project's options field typed `AllergenKind?` written `[any amount]` is `TYP013`; each stays an error under
+  `--allow` of its code or category, with `SAF002`.
+- **S63** A dependency's options selected by `--options` show the `TYP015` of S61 beside the other diner's
+  `SAF004`, and the `TYP024` and `TYP015` of S62.
 - **S21** A value checked against another enum (a project's `enum Spice` in its options type, `cleanup: sometimes`)
   is still hidden by `--allow axisValue` and lowered by `--warn axisValue`.
 - **S22** `--allow doubleUse` still hides the `LIN001` of a bound list used twice (D5).
@@ -709,18 +766,23 @@ warnings are searched again against a wider kind of source, and recorded. The re
 - **S33** `tests/cli/es-names-off.sh` is gone, and the golden `estimates/names-hidden` holds its input with the
   estimates on and off.
 - **S34** `reference/estimates.md` (its paragraph on the package's names, `:85`–`:94`) and `estimates/README.md` say
-  that the package's names are seen only in the estimates' places, with `NAM001` elsewhere.
+  that the package's names are seen only in the estimates' places, with `NAM001` elsewhere; the description of
+  `nominalCutSize` in `core/src/estimate_items.def` says the language does not see it, and `estimates/README.md`'s
+  line of `sources.ozen` names its guides.
 
 ### 4.4 The estimates' sources (D12 to D14)
 
-- **S35** `tools/stdcheck/sources.py` counts the values that cite a `guide` and prints `sources: P primary, G guide, V
-  provisional, M missing fields, Q quote mismatches, U provisional without search, F pdf in repo`.
+- **S35** `tools/stdcheck/sources.py` counts the values that cite a `guide` and prints `sources: P primary, G guide, C
+  calculation, V provisional, M missing fields, Q quote mismatches, U provisional without search, F pdf in repo` (the
+  count of `calculation` added at P5-1, S66).
 - **S36** A `guide` without one of `url`, `title`, `retrieved`, `location`, `quote` fails with `missing field:`.
 - **S37** A value citing a `guide` whose quote lacks the value's lower or upper number fails with `quote mismatch:`.
 - **S38** A value citing a source of another kind than `primary`, `guide`, `calculation`, `fct` and `provisional`
   fails with `unknown kind:`.
 - **S57** A `guide` without `publisher` fails with `missing field:`, and one whose `url`'s host ends with none of the
   checker's suffixes fails with `guide host:`.
+- **S66** A `calculation` without `basis` fails with `missing field:`, one whose basis lacks the value's lower or
+  upper number fails with `quote mismatch:`, and the values citing a calculation are counted as `C calculation`.
 - **S39** `estimates/README.md`, `spec/README.md` and `docs/concept.md` §12.3 state the criterion of a guide.
 - **S40** Each key of D14 is covered by a search that the range adds to `spec/sources/search-log.yaml` (an entry
   absent at the range start), with a `reason` in English.
@@ -733,6 +795,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
 
 - **S43** Every output of the goldens, the samples and the renderer inputs that differs between the range start and
   `HEAD` is a `- Changed output:` line of §9, every such line differs, and nothing else differs (`G-JR-SAME`).
+- **S67** A run that differs counts only for the most specific line that allows it (exact, `* | PATH`, `CONTEXT | *`,
+  `* | *`), so a line no run counts for is stale, a `CONTEXT | *` left unused by narrower lines included.
 - **S44** No file of `cli/src`, `schemas/`, `bindings/`, `renderers/`, `spec/vocab/`,
   `spec/coverage/concept-lists.yaml` or `tools/vocabcheck/` changes, and no file of `core/` outside §4.6's list
   (`G-JR-SURFACE`).
@@ -750,11 +814,12 @@ warnings are searched again against a wider kind of source, and recorded. The re
 | D6 (`joins` with a second food) | `core/src/sema.c` (the output of a call, `:4641`–`:4673`), `core/src/ledger.c` (`ozni_sema_hold_inputs` skips a joined food; the amounts of the mixture), `scripts/ledger-functions.txt` (a new function of the ledger), `core/src/sema_int.h` (its declaration) |
 | D6, D8 (the std, the words) | `stdlib/prelude.ozen`, `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md` (at P2-1, the std's line that an example's output names), `reference/std.md`, `reference/ai-guide.md` (generated) |
 | D7 | the seven samples of §3, the four golden inputs of D7 |
-| D9 | `core/src/sema.c` (`check_value` sets `fixed`), `core/src/lang_items.def` (`AllergenKind`, `Diner`), `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` needs a line |
-| D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups; unchanged at P3-1, they go through `ozni_sema_find`), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/defcheck.c` (a section's annotations and `std_declares`, added at P3-1, D10), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1; it did not), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`, and a variant's diagnostics at a section's annotations left out), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed) |
+| D9 | `core/src/sema.c` (`check_value` sets `fixed`; at P5-1 the diners' records, `ozni_sema_diner_next`), `core/src/lang_items.def` (`AllergenKind`, `Diner`), `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` needs a line, `core/src/sema_int.h` and `core/src/plan.c` (at P5-1: the declaration of `ozni_sema_diner_next`, and the plan's targets of an allergic person read through it) |
+| D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups; unchanged at P3-1, they go through `ozni_sema_find`), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/defcheck.c` (a section's annotations and `std_declares`, added at P3-1, D10), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1; it did not), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`, and a variant's diagnostics at a section's annotations left out), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed), `core/src/estimate_items.def` (at P5-1, the description of `nominalCutSize`) |
 | D12 to D14 | `tools/stdcheck/sources.py`, `scripts/test-stdcheck.sh`, `scripts/rules_build.py` (`SOURCES`, `:150`, and the pick, `:166`), `scripts/test-rules-build.sh` (`:90`–`:100`), `estimates/ingredients.ozen`, `estimates/prelude.ozen`, `estimates/sources.ozen`, `estimates/package.ozen`, `spec/sources/search-log.yaml`, `estimates/README.md`, `spec/README.md`, `docs/concept.md` |
 | D6, widened at P2-2 (a schedule kept) | `core/src/sched.c` (`pull_forward`: a failed backward pass reverts to the round's rank) |
 | D2 | `VERSION`, `stdlib/package.ozen`, `cli/README.md` (`scripts/bump-version.sh`) |
+| D3, widened at P5-1 (the comparison's credit) | `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `docs/gates.md` |
 
 `core/README.md` may name the new rule of `joins` and the lookup of the package's names; it is in `G-JR-SURFACE`'s
 list.
@@ -815,7 +880,8 @@ START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$JR")
 a=$(git diff --name-only "$START" HEAD -- cli/src schemas bindings renderers spec/vocab spec/coverage/concept-lists.yaml tools/vocabcheck | wc -l)
 b=$(git diff --name-only "$START" HEAD -- core ':!core/README.md' ':!core/src/sema.c' ':!core/src/ledger.c' \
   ':!core/src/resolve.c' ':!core/src/resolve.h' ':!core/src/sema_int.h' ':!core/src/estimate.c' \
-  ':!core/src/lang_items.def' ':!core/src/sched.c' ':!core/src/defcheck.c' | wc -l)
+  ':!core/src/lang_items.def' ':!core/src/sched.c' ':!core/src/defcheck.c' ':!core/src/plan.c' \
+  ':!core/src/estimate_items.def' | wc -l)
 echo "surface: $a $b"
 ```
 
@@ -943,6 +1009,7 @@ green when added is a commit of its own (D1).
 | `G-JR-EST-VERSION` | S42 | P5-3 |
 | `G-JR-SAME`, `G-JR-SURFACE`, `G-JR-PUBLIC`, `G-JR-TIME` at each gate | S43–S46 | every gate |
 | `G-JR-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | S47 | P5-4 |
+| red goldens `safety/diner-list-bad-item` (S61), `safety/diner-allergy-vague` (S62) and the runs `named`, `single`, `unstated`, `vague` of `packages/dep-diner-allergy` (S63); the expected output of `config/options-sort-diner-items` kept (S61); green: the runs `misnamed`, `bare`, `record` of `packages/dep-diner-allergy` (S52), the SARIF and JSON runs of `safety/diner-allergy-kept` (S18), the IR of `reversedWhole` in `state/dissolve-requirement` (S64), the golden `actiondef/joins-all-params` (S65); `scripts/test-stdcheck.sh`: `sources-calculation-ok`, `sources-calculation-no-basis`, `sources-calculation-mismatch`, and the line with `calculation` in the others; `scripts/test-rules-build.sh`: `std-sources-calculation-only` (S66); `scripts/test-compare-outputs.sh`: `changed-context-star-shadowed-stale`, `changed-context-star-path-shadowed-stale` (S67) | S18, S34, S52, S61–S67 | P5-1 |
 
 The machine checks cover the four parts, their documents and the release; §8 holds what a person reads: the words of
 the new sentences, which guide is trustworthy, and the removals the plan leaves.
@@ -958,6 +1025,8 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S4 | not applied | golden `state/dissolve-requirement` (an egg in its shell as `into` passes) | check the requirement on every parameter | P2-1 |
 | S4 | normal | golden `state/dissolve-requirement` (the egg as the subject is `TYP006`) | drop the requirement from the std | P2-1 |
 | S48 | not applied | golden `state/dissolve-requirement` (the reversed call is `TYP006`) | drop `form != pieces` from the subject's requirement | P2-1 |
+| S64 | data | golden `state/dissolve-requirement` (the IR of `reversedWhole`) | drop the effect `form: dissolved` from the std's `dissolve` | P5-1 |
+| S65 | bounds | golden `actiondef/joins-all-params` (the amount of 32 foods) | bound the join at half the parameters' limit | P5-1 |
 | S5 | path | golden `result/dissolve-declared`; `G-JR-EVAL` (declared `caught` ≥ 12) | keep the one-food `dissolve` | P2-1, P2-3 |
 | S6 | bounds | golden `actions/dissolve-one-food` | give `into` a default (`into: Food? = none`) | P2-1 |
 | S7 | normal | golden `actiondef/joins-second-food` | join only for the std's `dissolve` | P2-1 |
@@ -978,6 +1047,12 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S18 | normal | golden `safety/diner-allergy-kept` | mark only the `TYP013` of `core/src/defcheck.c` | P1-1 |
 | S19 | path | golden `safety/diner-allergy-kept` (the options' `allow:`, the annotations) | fix the severity for flags only | P1-1 |
 | S20 | path | golden `safety/diner-allergy-options-type` | mark by the field's name `allergies` | P1-1 |
+| S61 | normal | golden `safety/diner-list-bad-item` | drop the list whole when an item is not a record, as at the range start | P5-1 |
+| S61 | bounds | golden `config/options-sort-diner-items` (no `TYP030` beside the bad item) | compare the diners with the menu's people whatever the items | P5-1 |
+| S62 | normal | golden `safety/diner-allergy-vague` | return before the place's type for `unstated` and `[any amount]`, as at the range start | P5-1 |
+| S63 | path | golden `packages/dep-diner-allergy` (`named`, `single`, `unstated`, `vague`) | drop the list whole when an item is not a record | P5-1 |
+| S52 | path | golden `packages/dep-diner-allergy` (`misnamed`, `bare`, `record`) | drop `fixed` from the `NAM013` of a field `Diner` has not | P5-1 |
+| S18 | path | golden `safety/diner-allergy-kept` (`--format sarif` and `--format json`) | drop `fixed` from the `TYP013` of `AllergenKind` | P5-1 |
 | S21 | not applied | golden `safety/diner-allergy-other-enum` | mark every `TYP013` of `check_value` | P1-1 |
 | S22 | not applied | golden `linear/list-allow-double-use` | mark `LIN001` too | P1-1 |
 | S23 | path | golden `safety/diner-allergy-kept` with `--estimates off` | set the mark in the estimates' stage | P1-1 |
@@ -999,17 +1074,20 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S56 | normal | `test-check-estimates-layer.sh` `no-names`; `G-API-ESTIMATES-LAYER` (with the fix of S54 undone, the variant `no-names` differs on `modules/estimates-import`) | leave `no-names` out of `api_estimates_layer`'s list | P3-1 |
 | S33 | data | `test ! -e tests/cli/es-names-off.sh`; golden `estimates/names-hidden` | keep the CLI case | P3-1 |
 | S34 | documents | `grep -c 'NAM001' reference/estimates.md` at least 1 more than at `START`; `G-DOCS-EXAMPLES` | leave `:91` saying the names pass with the estimates off | P3-2 |
+| S34 | documents | `grep -c 'the language does not see' core/src/estimate_items.def` is 1; `grep -c 'primary sources and' estimates/README.md` is 1 | leave the description saying the language sees the name | P5-1 |
 | S35 | normal | `test-stdcheck.sh` `sources-guide-ok`; `G-STD-SOURCES` | count a guide as provisional | P4-1 |
 | S36 | not applied | `test-stdcheck.sh` `sources-guide-missing-field` | check the fields of `primary` only | P4-1 |
 | S37 | not applied | `test-stdcheck.sh` `sources-guide-mismatch` | match the lower number only | P4-1 |
 | S38 | bounds | `test-stdcheck.sh` `sources-unknown-kind`, `sources-fct-ok`, `sources-calculation-ok` | ignore an unknown kind, as at the range start | P4-1 |
+| S66 | not applied | `test-stdcheck.sh` `sources-calculation-no-basis`, `sources-calculation-mismatch`, `sources-calculation-ok`; `test-rules-build.sh` `std-sources-calculation-only` | require no field of a calculation, as at the range start | P5-1 |
 | S57 | not applied | `test-stdcheck.sh` `sources-guide-missing-field` (no `publisher`), `sources-guide-host` | check a guide's fields as a primary's only | P4-1 |
 | S39 | documents | §5.2's grep | leave `docs/concept.md` §12.3 as it is | P4-1 |
 | S40 | data | `G-JR-SEARCHED` (`0 unsearched`); `G-STD-SOURCES` (the English reasons) | add no search in the range (the three searches of 2026-12-15 at the range start cover the keys, and the goal counts only the entries the range adds) | P4-2 |
 | S41 | data | `G-STD-SOURCES` (every `heatUp` provisional is covered by a search; every guide's value matches its quote) | cite `heatUp` to the guide | P4-2 |
 | S42 | data | `G-JR-EST-VERSION`; `G-REPO-VERSION` | change a value and leave the version | P5-3 |
 | S43 | path | `G-JR-SAME` at each gate | change a phrase of another action | every gate |
-| S44 | data | `G-JR-SURFACE` at each gate; `G-VOCAB-FROZEN` | touch `core/src/plan.c` | every gate |
+| S67 | bounds | `test-compare-outputs.sh` `changed-context-star-shadowed-stale`, `changed-context-star-path-shadowed-stale` | credit a run to all four keys, as at the range start | P5-1 |
+| S44 | data | `G-JR-SURFACE` at each gate; `G-VOCAB-FROZEN` | touch `core/src/parse.c` | every gate |
 | S45 | data | `G-JR-PUBLIC` at each gate | name `$EVAL`'s real path in P2-3's commit message | every gate |
 | S46 | time | `G-JR-TIME` | build the range end with `-O0` | every gate |
 | S47 | path | `G-JR-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | tag before `scripts/bump-version.sh` | P5-4 |
@@ -1043,6 +1121,24 @@ findings (7 high, 11 medium, 10 low). All were taken:
   `G-JR-PUBLIC`, `G-JR-CI` and `G-JR-RELEASE` in a block, unescaped (23): §5. `separates` in S8, an allergen in S51
   (24). `Dissolve miso in step` (25): §5.2. A project's own source (26): D11, S31. The release's commit found by a
   command (27): `G-JR-RELEASE`. `scripts/ledger-functions.txt` (28): §4.6, §3.1.
+
+The audit of P5-1 (2026-12-16, a subagent that read §1, §4, §8, the lists of §3, the goldens and cases, and ran
+probes on the range end) gave 11 findings. Each was taken or answered:
+
+- Fixed, test first: a list of diners with a bad item, and a diner without the list, lost every diner (high): D9,
+  S61, S63. A diner's `allergies: [unstated]` and `[any amount]` were silent under a flag or in a dependency
+  (medium): D9, S62, S63. `G-JR-SAME` credited a run to all four keys, so a `CONTEXT | *` line was never stale
+  (medium): D3, S67; no line of §9 is stale under the new credit. A `calculation` passed with no field (medium): D12,
+  S66; `fct` keeps `G-STD-STATIC`'s `fct-inline`. The description of `nominalCutSize` and the line of `sources.ozen`
+  were stale (low): D10, S34.
+- Pinned as they are: a dependency's `allergy:`, `allergies: wheat` and a diner without its type's name (S52); the
+  SARIF and JSON of a kept allergy (S18); the reversed call with a whole food (S64, and §8).
+- Answered without a fix: the join dropped foods beyond 32 (low). It cannot: an action takes at most 32 parameters,
+  one the subject (`call_action` stops at `OZNI_LV_actionParams` with `MAC005`), so the bound is tied to that limit
+  and `actiondef/joins-all-params` pins the most (D6, S65); a `MAC005` of `combineItems` at the join would have no
+  input that reaches it, so `G-CORE-LIMIT-PAIRS` could not pair it, and `internal-actionParams-exact` and `-over` are
+  the pair that holds. A diner in the default of a project's options type is not read (medium), as no default of
+  such a type is: §8. The quote's numbers are matched without units or dates (low): §8.
 
 ---
 
@@ -1144,6 +1240,9 @@ run beside P3-1 once P3-1's behaviour is fixed (its documents name only the rule
 - Whether to remove `enum Hardness` and `property nominalCutSize` from the package now that the language does not see them, with the codes that check `nominalCutSize` (`EST010`, `EST012`) — Reason a command cannot decide: a removal of a name and of two codes is the owner's choice of what the package keeps (§1, D10).
 - Each guide accepted in P4-2 and each refused (§3.1, P4-2: NDSU Extension's guide accepted for the fried onion, with the provisional `heatUp` lowered to `0.1..10 s` so that its 5 minutes are not short; Oregon State's and New Mexico State's onion pages not used): whether the page is a cooking guide in D12's sense and one the owner trusts for a cooking time — Reason a command cannot decide: `G-STD-SOURCES` checks the fields, the host's suffix and the quote's numbers, not what kind of page a host serves.
 - A default of a field typed `AllergenKind` in a project's `type` is not checked (§3, probe `p7now/ak`), and a name inside an estimates section that resolves to nothing is `NAM001` whatever the estimates' setting (§1): whether a later plan takes them — Reason a command cannot decide: both are choices of scope for the next plan.
+- A diner written in the default of a project's options type (`type HomeOptions : Options { diners: [Diner] = [Diner { allergies: [milk] }] }`) is not read, as no default of a project's options type is: an options block of that type that leaves out `cleanup:` takes no `cleanup` from the type's default (the probe of P5-1 gives no `TYP018`, which the same value written in the block gives), and `ozni_sema_options_field` reads the defaults of the std's `Options` only; whether a later plan reads them, the diners first — Reason a command cannot decide: which defaults an options type gives is a choice of the language's design, beyond the repairs of this plan.
+- The quote's numbers are matched without their units or dates (`quote_numbers` of `tools/stdcheck/sources.py` reads the numbers alone), so a quote that says `2 hours` matches a value of `2 min`, and a year in the quote can match a value; whether the checker reads units — Reason a command cannot decide: which forms a quote may write (`5 - 7 minutes`, `1 1/2 hours`, `2 h`) and how each maps to a value is a rule a person sets with the sources in hand.
+- Whether the std's `dissolve` refuses a mixture as its subject: `simmered |> dissolve(into: miso)` with an uncut tofu passes and gives the tofu `form: dissolved` (S64, pinned by `state/dissolve-requirement`) — Reason a command cannot decide: such a requirement would also refuse dissolving a ready mixture (a roux of several foods into a stew), a choice of what the std's action means.
 - The judging sheet of the plain table at the range end (`$EVAL/eval.sh --sheet HEAD`), as plan 6 handed on — Reason a command cannot decide: whether a rewrite is a plausible mistake is a person's judgement.
 
 ---
@@ -1260,6 +1359,7 @@ working change §3, §4 and §5 directly.
 - Changed output: tests/golden/state/axes-reached.ozen | * | the input writes `miso / 2 |> dissolve(into: water)` with a `water: 300 ml` added; the step joins the water (D7)
 - Changed output: tests/golden/state/dissolve-into.ozen | * | new golden: T2's soup computes `Mixture<…, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, …, contains Miso<form: dissolved>>`, the soup's leaves first and the miso last, the amount the sum, with the estimates on and off (D6, S2, S3, S10, S17)
 - Changed output: tests/golden/state/dissolve-requirement.ozen | * | new golden: an egg in its shell as `into` passes, as the subject is `TYP006`, and the reversed call `simmered |> dissolve(into: miso)` is `TYP006` (D6, S4, S48)
+- Changed output: tests/golden/state/dissolve-requirement.ozen --entry reversedWhole | * | new golden run: the reversed call with an uncut tofu passes and its IR gives the tofu `form: dissolved` (D6 widened at P5-1, S64)
 - Changed output: tests/golden/state/identity-effects.ozen | * | the input writes `miso |> dissolve(into: water)` with a `water: 300 ml` added; the step joins the water and the lines below move by three (D7)
 - Changed output: samples/T1 --kitchen home --entry buriDinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
 - Changed output: samples/T1 | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
@@ -1289,6 +1389,31 @@ working change §3, §4 and §5 directly.
 - Changed output: samples/menuD/curry.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow; the rendered step names the food it dissolves into (`Dissolve miso in water, dashi, tofu, wakame.`, `味噌を水、だし、豆腐、わかめに溶き入れる。`, D8, S13), and T2's `topping` waits long enough for `SCH008` and has its name in the sample's phrases
 - Changed output: tests/golden/sched/pull-forward-fallback.ozen --kitchen home --options family --entry dinner | * | new golden: T2's dinner whose backward pass of `pull_forward` cannot place a step keeps its forward schedule, where the range start printed none (D6 widened at P2-2, S60)
 
+- Changed output: tests/golden/argcheck/enum-other-enum.ozen | * | `fry(pork, 3 min, heat: hard)` is `NAM001 ["hard"]` in place of `TYP013 ["Heat", "hard"]`: the values of the package's `Hardness` are no values of the language outside the estimates' places (D10, S27)
+- Changed output: tests/golden/estimates/nominal-name.ozen | * | a project's `property mine = nominalCutSize` is `NAM001 ["nominalCutSize"]`, with the estimates on and off (D10, S25)
+- Changed output: tests/golden/estimates/package-visible.ozen | * | a project's `type Texture { firmness: Hardness = hard }` is `NAM001 ["Hardness"]`, with the estimates on and off (D10, S24)
+- Changed output: tests/golden/estimates/rise-not-heat.ozen | * | a project action's parameter `firmness: Hardness` is `NAM001 ["Hardness"]`; the project's `riseTime` still replaces the package's (`EST007`) and every estimated time is as before (D10, D11, S24, S31)
+- Changed output: tests/golden/estimates/names-hidden | * | new golden: the input of `tests/cli/es-names-off.sh` with `Hardness`, `nominalCutSize` and a project's own `enum Hardness`, `property waitLimit` and `source cdcPreventingFoodPoisoning`: each name of the package is `NAM001` outside the estimates' places, the project's `@source(cdcPreventingFoodPoisoning)` on `props` and on its `waitLimit` included, with the estimates on and off, and the project's declarations give `EST007` (D10, D11, S24–S26, S31, S33)
+- Changed output: tests/golden/modules/estimates-import.ozen | * | new golden: `import estimates.prelude.{Hardness}`, `.{waitLimit}`, `import estimates.prelude` and `import estimates.sources.{cdcPreventingFoodPoisoning}` are each `NAM007 unknownModule`, with the estimates on and off (D10, S54)
+- Changed output: tests/golden/people/picks-estimates-name.ozen --entry lunch --options today | * | new golden: a diner's `picks: [waitLimit]` and `picks: [riseTime, Naan]` are `NAM001` in place of `TYP013 ["Pick", …]`, with the estimates on and off (D10, S55)
+- Changed output: tests/golden/safety/diner-list-bad-item.ozen --options named | * | new golden: a list of diners with an item that is not a record keeps the other diner, so the milk's `SAF004` is reported beside the item's `TYP015`, where the range start dropped the list and reported the `TYP015` alone (D9 widened at P5-1, S61)
+- Changed output: tests/golden/safety/diner-list-bad-item.ozen --options named --allow type | * | new golden: under `--allow type`, also with the estimates off, the item's `TYP015` stays an error with `SAF002` and the other diner's `SAF004` is reported, where the range start gave `result ok` (D9 widened at P5-1, S61)
+- Changed output: tests/golden/safety/diner-list-bad-item.ozen --options counted --allow TYP | * | new golden: under `--allow TYP`, an item `3` in the list is `TYP015 ["Record", "Quantity"]`, kept with `SAF002`, beside the other diner's `SAF004` (D9 widened at P5-1, S61)
+- Changed output: tests/golden/safety/diner-list-bad-item.ozen --options single | * | new golden: a diner written without the list is read as one diner, so its `SAF004` is reported beside the `TYP015 ["List", "Record"]` (D9 widened at P5-1, S61)
+- Changed output: tests/golden/safety/diner-list-bad-item.ozen --options single --allow type | * | new golden: under `--allow type`, the `TYP015` of a diner written without the list stays an error with `SAF002`, beside its `SAF004` (D9 widened at P5-1, S61)
+- Changed output: tests/golden/safety/diner-allergy-vague.ozen --options unstated --allow unstatedPlace | * | new golden: a diner's `allergies: [unstated]` keeps its `TYP024` under `--allow unstatedPlace`, with `SAF002` (D9 widened at P5-1, S62)
+- Changed output: tests/golden/safety/diner-allergy-vague.ozen --options unstated --allow TYP | * | new golden: a diner's `allergies: [unstated]` keeps its `TYP024` under `--allow TYP`, with `SAF002` (D9 widened at P5-1, S62)
+- Changed output: tests/golden/safety/diner-allergy-vague.ozen --options vague | * | new golden: a diner's `allergies: [any amount]` is `TYP015 ["List", "Value"]`, where the range start gave nothing (D9 widened at P5-1, S62)
+- Changed output: tests/golden/safety/diner-allergy-vague.ozen --options vague --allow type | * | new golden: under `--allow type`, also with the estimates off, the `TYP015` of `allergies: [any amount]` stays an error with `SAF002` (D9 widened at P5-1, S62)
+- Changed output: tests/golden/safety/diner-allergy-vague.ozen --options hostVague --allow axisValue | * | new golden: a project's options field typed `AllergenKind?` written `[any amount]` is `TYP013 ["AllergenKind", "[any amount]"]`, kept under `--allow axisValue` with `SAF002` (D9 widened at P5-1, S62)
+- Changed output: tests/golden/packages/dep-diner-allergy --options named | * | new golden run: a dependency's list of diners with an item that is not a record shows its `TYP015` and the other diner's `SAF004` (D9 widened at P5-1, S63)
+- Changed output: tests/golden/packages/dep-diner-allergy --options single | * | new golden run: a dependency's diner written without the list shows its `TYP015` and its `SAF004` (D9 widened at P5-1, S63)
+- Changed output: tests/golden/packages/dep-diner-allergy --options unstated | * | new golden run: a dependency's `allergies: [unstated]` shows its `TYP024` (D9 widened at P5-1, S63)
+- Changed output: tests/golden/packages/dep-diner-allergy --options vague | * | new golden run: a dependency's `allergies: [any amount]` shows its `TYP015` (D9 widened at P5-1, S63)
+- Changed output: tests/golden/packages/dep-diner-allergy --options misnamed | * | new golden run: a dependency's `Diner { allergy: [wheat] }` shows its `NAM013`, as since P1-1 (D9, S52)
+- Changed output: tests/golden/packages/dep-diner-allergy --options bare | * | new golden run: a dependency's `allergies: wheat` shows its `TYP015`, as since P1-1 (D9, S52)
+- Changed output: tests/golden/packages/dep-diner-allergy --options record | * | new golden run: a dependency's `[{ allergies: [wheet] }]` shows its `TYP013`, as since P1-1 (D9, S52)
+- Changed output: tests/golden/actiondef/joins-all-params.ozen | * | new golden: a project's action with `joins: true`, a subject and 31 more food parameters joins all of them, 32 inputs whose amount is the sum (D6 widened at P5-1, S65)
 ---
 
 ## 10. Risks
@@ -1312,10 +1437,3 @@ working change §3, §4 and §5 directly.
   message names the tools' file hashes, not their paths.
 - **R7. The release's CI time**: the tag's `ci.yml` run must succeed before `release.yml` publishes (its `publish` job
   waits, `scripts/check-ci-green.sh --wait`); since plan 6 the longest job takes about 11 minutes, within the wait.
-- Changed output: tests/golden/argcheck/enum-other-enum.ozen | * | `fry(pork, 3 min, heat: hard)` is `NAM001 ["hard"]` in place of `TYP013 ["Heat", "hard"]`: the values of the package's `Hardness` are no values of the language outside the estimates' places (D10, S27)
-- Changed output: tests/golden/estimates/nominal-name.ozen | * | a project's `property mine = nominalCutSize` is `NAM001 ["nominalCutSize"]`, with the estimates on and off (D10, S25)
-- Changed output: tests/golden/estimates/package-visible.ozen | * | a project's `type Texture { firmness: Hardness = hard }` is `NAM001 ["Hardness"]`, with the estimates on and off (D10, S24)
-- Changed output: tests/golden/estimates/rise-not-heat.ozen | * | a project action's parameter `firmness: Hardness` is `NAM001 ["Hardness"]`; the project's `riseTime` still replaces the package's (`EST007`) and every estimated time is as before (D10, D11, S24, S31)
-- Changed output: tests/golden/estimates/names-hidden | * | new golden: the input of `tests/cli/es-names-off.sh` with `Hardness`, `nominalCutSize` and a project's own `enum Hardness`, `property waitLimit` and `source cdcPreventingFoodPoisoning`: each name of the package is `NAM001` outside the estimates' places, the project's `@source(cdcPreventingFoodPoisoning)` on `props` and on its `waitLimit` included, with the estimates on and off, and the project's declarations give `EST007` (D10, D11, S24–S26, S31, S33)
-- Changed output: tests/golden/modules/estimates-import.ozen | * | new golden: `import estimates.prelude.{Hardness}`, `.{waitLimit}`, `import estimates.prelude` and `import estimates.sources.{cdcPreventingFoodPoisoning}` are each `NAM007 unknownModule`, with the estimates on and off (D10, S54)
-- Changed output: tests/golden/people/picks-estimates-name.ozen --entry lunch --options today | * | new golden: a diner's `picks: [waitLimit]` and `picks: [riseTime, Naan]` are `NAM001` in place of `TYP013 ["Pick", …]`, with the estimates on and off (D10, S55)
