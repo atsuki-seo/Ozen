@@ -1741,6 +1741,61 @@ static void add_derived(sema *s, food *f, ozni_index trait) {
   }
 }
 
+static ozni_index allergen_written(sema *s, ozni_index file, ozni_index ref) {
+  const ozni_node *rn = nd(s, file, ref);
+  ozni_index tf, tn, param = 0;
+  if (!ozni_sema_find_from(s, file, rn->text, &tf, &tn)) {
+    return 0;
+  }
+  for (ozni_index c = nd(s, tf, tn)->first; c != 0 && param == 0; c = nd(s, tf, c)->next) {
+    param = nd(s, tf, c)->kind == OZNI_N_Param ? c : 0;
+  }
+  const ozni_node *args = nullptr;
+  for (ozni_index c = rn->first; c != 0 && args == nullptr; c = nd(s, file, c)->next) {
+    ozni_node_kind kind = nd(s, file, c)->kind;
+    args = kind == OZNI_N_TypeArgs || kind == OZNI_N_CallArgs ? nd(s, file, c) : nullptr;
+  }
+  const ozni_node *one = args != nullptr && args->first != 0 ? nd(s, file, args->first) : nullptr;
+  if (param == 0 || one == nullptr || one->next != 0) {
+    return 0;
+  }
+  if (args->kind == OZNI_N_TypeArgs) {
+    one = one->first != 0 ? nd(s, file, one->first) : nullptr;
+    bool named = one != nullptr && one->kind == OZNI_N_StateArg && str_is(S(s, one->text2), ":") &&
+                 one->text == nd(s, tf, param)->text;
+    one = named && one->first != 0 ? nd(s, file, one->first) : one;
+    one = one != nullptr && (one->kind == OZNI_N_BareArg || (named && one->kind == OZNI_N_Name)) ? one : nullptr;
+  } else if (one->kind != OZNI_N_Name) {
+    return 0;
+  }
+  const ozni_node *type = nd(s, tf, param)->first != 0 ? nd(s, tf, nd(s, tf, param)->first) : nullptr;
+  ozni_index ef, en;
+  if (one == nullptr || type == nullptr || type->kind != OZNI_N_TypeRef ||
+      !ozni_sema_find_from(s, tf, type->text, &ef, &en) || nd(s, ef, en)->kind != OZNI_N_Enum) {
+    return 0;
+  }
+  for (ozni_index v = nd(s, ef, en)->first; v != 0; v = nd(s, ef, v)->next) {
+    if (nd(s, ef, v)->kind == OZNI_N_Value && nd(s, ef, v)->text == one->text) {
+      return one->text;
+    }
+  }
+  return 0;
+}
+
+static void add_allergen_trait(sema *s, food *into, ozni_index file, ozni_index ref) {
+  ozni_index kind = allergen_written(s, file, ref);
+  if (kind == 0) {
+    return;
+  }
+  ozni_buf b = {.a = s->c->allocator};
+  ozni_str k = S(s, kind);
+  ozni_buf_puts(&b, LANG(Allergen));
+  ozni_buf_puts(&b, "<");
+  ozni_buf_put(&b, k.p, k.len);
+  ozni_buf_puts(&b, ">");
+  add_derived(s, into, ir_text(s, &b));
+}
+
 static void inherit_traits(sema *s, food *into, const food *from) {
   ozni_index hazard = named(s, LANG(Hazard));
   if (ozni_sema_food_has(s, from, hazard)) {
@@ -1760,8 +1815,7 @@ static void inherit_traits(sema *s, food *into, const food *from) {
   for (ozni_index c = nd(s, from->file, from->node)->first; c != 0; c = nd(s, from->file, c)->next) {
     const ozni_node *cn = nd(s, from->file, c);
     if (cn->kind == OZNI_N_TypeRef && str_is(S(s, cn->text), LANG(Allergen))) {
-      ozni_str text = src_text(s, from->file, cn);
-      add_derived(s, into, ozni_sema_intern(s, text.p, text.len));
+      add_allergen_trait(s, into, from->file, c);
     }
   }
 }
@@ -1787,8 +1841,7 @@ static void add_contains_traits(sema *s, food *f, ozni_index file, ozni_index de
     for (ozni_index c = nd(s, cf, cn)->first; c != 0; c = nd(s, cf, c)->next) {
       const ozni_node *tn = nd(s, cf, c);
       if (tn->kind == OZNI_N_TypeRef && str_is(S(s, tn->text), LANG(Allergen))) {
-        ozni_str text = src_text(s, cf, tn);
-        add_derived(s, f, ozni_sema_intern(s, text.p, text.len));
+        add_allergen_trait(s, f, cf, c);
       }
     }
     add_contains_traits(s, f, cf, cn, depth + 1);
@@ -3351,7 +3404,7 @@ static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t
   for (ozni_index c = f->file != NONE ? nd(s, f->file, f->node)->first : 0; c != 0; c = nd(s, f->file, c)->next) {
     const ozni_node *cn = nd(s, f->file, c);
     if (cn->kind == OZNI_N_TypeRef && str_is(S(s, cn->text), LANG(Allergen))) {
-      n = add_allergen(s, out, n, cap, ozni_sema_allergen_kind(s, src_text(s, f->file, cn)));
+      n = add_allergen(s, out, n, cap, allergen_written(s, f->file, c));
     }
   }
   for (ozni_index d = 0; f->allergens != nullptr && d < ozni_table_count(f->allergens); d++) {
