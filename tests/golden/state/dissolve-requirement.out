@@ -1,14 +1,31 @@
-info SCH009 criticalPath dissolve-requirement.ozen:3:8-3:15 args=["210 s"]: critical path
-info SCH009 criticalPath dissolve-requirement.ozen:11:8-11:18 args=["210 s"]: critical path
-error TYP006 stateRequired dissolve-requirement.ozen:16:15-16:18 args=["dissolve", "x", "egg"]: state required
-info SCH009 criticalPath dissolve-requirement.ozen:19:8-19:16 args=["960 s"]: critical path
-error TYP006 stateRequired dissolve-requirement.ozen:28:14-28:22 args=["dissolve", "x", "simmered"]: state required
-result error errors=2 warnings=0 infos=3
+info SCH009 criticalPath dissolve-requirement.ozen:4:8-4:15 args=["210 s"]: critical path
+info SCH009 criticalPath dissolve-requirement.ozen:12:8-12:18 args=["210 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:17:15-17:18 args=["dissolve", "x", "egg"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:20:8-20:16 args=["960 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:29:14-29:22 args=["dissolve", "x", "simmered"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:31:8-31:21 args=["960 s"]: critical path
+result error errors=2 warnings=0 infos=4
 exit 1
-info SCH009 criticalPath dissolve-requirement.ozen:3:8-3:15 args=["210 s"]: critical path
-info SCH009 criticalPath dissolve-requirement.ozen:11:8-11:18 args=["210 s"]: critical path
-error TYP006 stateRequired dissolve-requirement.ozen:16:15-16:18 args=["dissolve", "x", "egg"]: state required
-info SCH009 criticalPath dissolve-requirement.ozen:19:8-19:16 args=["960 s"]: critical path
-error TYP006 stateRequired dissolve-requirement.ozen:28:14-28:22 args=["dissolve", "x", "simmered"]: state required
-result error errors=2 warnings=0 infos=3
+info SCH009 criticalPath dissolve-requirement.ozen:4:8-4:15 args=["210 s"]: critical path
+info SCH009 criticalPath dissolve-requirement.ozen:12:8-12:18 args=["210 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:17:15-17:18 args=["dissolve", "x", "egg"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:20:8-20:16 args=["960 s"]: critical path
+error TYP006 stateRequired dissolve-requirement.ozen:29:14-29:22 args=["dissolve", "x", "simmered"]: state required
+info SCH009 criticalPath dissolve-requirement.ozen:31:8-31:21 args=["960 s"]: critical path
+result error errors=2 warnings=0 infos=4
 exit 1
+ir reversedWhole
+  %1 = in water : Water 600 ml
+  %2 = op boilWater %1 : Water -> Water<temp: boiling> 600 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
+  %3 = in tofu : Tofu 150 g
+  %4 = op combine %2, %3 : Water<temp: boiling>, Tofu -> Mixture<contains Water<temp: boiling>, contains Tofu> 747.39..749.982 g with RawEdible [0 s]
+  %5 = op simmer %4 time=180 s heat=low : Mixture<contains Water<temp: boiling>, contains Tofu> -> Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done>> 747.39..749.982 g with RawEdible [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %6 = in miso : Miso 50 g
+  %7 = op dissolve %5, %6 : Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done>>, Miso -> Mixture<contains Miso, contains Water<temp: boiling>, contains Tofu<doneness: done, form: dissolved>> 797.39..799.982 g with RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
+info ASM002 noPlating dissolve-requirement.ozen:31:8-31:21 args=["reversedWhole"]: no plating
+info ASM004 unlimitedEquipment dissolve-requirement.ozen:31:8-31:21: unlimited equipment
+info SCH009 criticalPath dissolve-requirement.ozen:31:8-31:21 args=["960 s"]: critical path
+info ASM007 provisionalValue dissolve-requirement.ozen:37:16-37:34 args=["boilWater"]: provisional value
+info ASM007 provisionalValue dissolve-requirement.ozen:39:14-39:46 args=["dissolve"]: provisional value
+result ok errors=0 warnings=0 infos=5
+exit 0
