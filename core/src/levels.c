@@ -352,7 +352,7 @@ bool ozni_apply_levels(ozni_project *pr) {
       best->used = best->used || best->level == OZNI_LEVEL_EXPECT;
     }
     ozni_str code = diag_code(&l, d);
-    bool saf = code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0 && base != OZNI_SEV_INFO;
+    bool saf = ((code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0) || d->fixed) && base != OZNI_SEV_INFO;
     if (saf && (hide || sev > base)) {
       hide = false;
       sev = base;

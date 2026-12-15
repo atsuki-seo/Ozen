@@ -88,6 +88,20 @@ static void removed_trait(checker *k, ozni_index at) {
   }
 }
 
+static bool std_allergen(const checker *k, decl_ref trait) {
+  return ozni_project_module(k->pr, trait.mod)->is_std &&
+         is(text(k, nd(k, trait.file, trait.node)->text), LANG(Allergen));
+}
+
+static void report_kept(checker *k, bool kept, ozni_diag_id id, uint32_t start, uint32_t end, const ozni_str *args,
+                        uint16_t nargs) {
+  ozni_index at = ozni_table_count(k->pr->c->diags);
+  report_at(k, id, start, end, args, nargs);
+  if (kept && ozni_table_count(k->pr->c->diags) > at) {
+    ((ozni_diag *)ozni_table_at(k->pr->c->diags, at))->fixed = true;
+  }
+}
+
 static uint32_t trait_params(const checker *k, decl_ref trait, const ozni_node **params) {
   uint32_t np = 0;
   for (ozni_index c = nd(k, trait.file, trait.node)->first; c != 0 && np < 32; c = nd(k, trait.file, c)->next) {
@@ -105,7 +119,8 @@ static void missing_args(checker *k, ozni_index ref, decl_ref trait, uint32_t ta
   for (uint32_t p = 0; p < np; p++) {
     if ((taken >> p & 1) == 0) {
       ozni_str args[2] = {text(k, rn->text), text(k, params[p]->text)};
-      report_at(k, OZNI_D_NAM_arity, rn->span.start, rn->span.start + args[0].len, args, 2);
+      report_kept(k, std_allergen(k, trait), OZNI_D_NAM_arity, rn->span.start, rn->span.start + args[0].len, args,
+                  2);
     }
   }
 }
@@ -153,7 +168,7 @@ static void enum_value(checker *k, decl_ref trait, const ozni_node *param, uint3
     return;
   }
   ozni_str args[2] = {text(k, type->text), value};
-  report_at(k, OZNI_D_TYP_axisValue, start, end, args, 2);
+  report_kept(k, std_allergen(k, trait), OZNI_D_TYP_axisValue, start, end, args, 2);
 }
 
 static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
@@ -184,8 +199,8 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
     if (p >= np || (taken >> p & 1) != 0) {
       ozni_str args[2] = {text(k, own(k, ref)->text),
                           named ? text(k, an->text) : written(k, an->span.start, an->span.end)};
-      report_at(k, OZNI_D_NAM_unknownArgument, an->span.start,
-                named ? an->span.start + args[1].len : an->span.end, args, 2);
+      report_kept(k, std_allergen(k, trait), OZNI_D_NAM_unknownArgument, an->span.start,
+                  named ? an->span.start + args[1].len : an->span.end, args, 2);
       continue;
     }
     taken |= UINT32_C(1) << p;
