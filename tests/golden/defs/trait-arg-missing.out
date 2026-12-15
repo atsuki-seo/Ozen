@@ -1,0 +1,14 @@
+error NAM012 arity trait-arg-missing.ozen:5:17-5:23 args=["Tinted", "c"]: arity
+error NAM012 arity trait-arg-missing.ozen:6:30-6:36 args=["Tinted", "c"]: arity
+error NAM012 arity trait-arg-missing.ozen:14:29-14:35 args=["Tinted", "c"]: arity
+error NAM013 unknownArgument trait-arg-missing.ozen:14:36-14:39 args=["Tinted", "knd"]: unknown argument
+error NAM012 arity trait-arg-missing.ozen:23:15-23:21 args=["Tinted", "c"]: arity
+result error errors=5 warnings=0 infos=0
+exit 1
+error NAM012 arity trait-arg-missing.ozen:5:17-5:23 args=["Tinted", "c"]: arity
+error NAM012 arity trait-arg-missing.ozen:6:30-6:36 args=["Tinted", "c"]: arity
+error NAM012 arity trait-arg-missing.ozen:14:29-14:35 args=["Tinted", "c"]: arity
+error NAM013 unknownArgument trait-arg-missing.ozen:14:36-14:39 args=["Tinted", "knd"]: unknown argument
+error NAM012 arity trait-arg-missing.ozen:23:15-23:21 args=["Tinted", "c"]: arity
+result error errors=5 warnings=0 infos=0
+exit 1

@@ -1,0 +1,30 @@
+// args: check
+// args: check --estimates off
+enum Color { red, green }
+trait Tinted<c: Color>
+trait Reddish : Tinted
+ingredient Beet : Vegetable, Tinted {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Plum : Vegetable, Tinted<red> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Fig : Vegetable, Tinted<knd: red> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Cherry : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  parts {
+    skin {
+      traits: Tinted
+      props { yield: 10 % }
+    }
+    flesh {
+      props { yield: 90 % }
+    }
+  }
+}

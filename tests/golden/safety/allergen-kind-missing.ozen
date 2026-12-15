@@ -1,0 +1,41 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --estimates off
+ingredient Bar : Grain, Allergen {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+trait Gluten : Allergen
+ingredient Roll : Grain, Gluten {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Loaf : Grain {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+  parts {
+    crust {
+      traits: Allergen
+      props { yield: 50 % }
+    }
+    crumb {
+      props { yield: 50 % }
+    }
+  }
+}
+ingredient Bun : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+menu lunch(people: 1) {
+  let bar = buy Bar 1 pcs
+  let roll = buy Roll 1 pcs
+  let bun = buy Bun 1 pcs
+  serve main {
+    plate perPerson on Platter { bar }
+    plate perPerson on Platter { roll }
+    plate perPerson on Platter { bun }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
