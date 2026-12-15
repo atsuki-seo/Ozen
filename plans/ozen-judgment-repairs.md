@@ -444,6 +444,18 @@ warnings are searched again against a wider kind of source, and recorded. The re
   (`scripts/check-estimates-layer.py:386`–`:404`). `G-STD-SOURCES` reads the checker's line in
   `scripts/rules_build.py:150`, not in `ci/goals.tsv`. The search log already holds three searches dated 2026-12-15
   covering the eight keys of D14, the date of the range start's commit.
+- **Found at P2-1** (a build of `972c4e8c` with the change): the joining is one function of the core,
+  `join_inputs` in `core/src/sema.c` (a static function beside `combine`, whose `gather` it reuses), called after the
+  wait; which parameter is joined is `ozni_sema_joined` in `core/src/ledger.c`, declared in `core/src/sema_int.h`
+  (already in `G-JR-SURFACE`'s list; added to §4.6's D6 row), and read by `ozni_sema_hold_inputs` too. `until:` read the
+  first food parameter, not the subject; for an action with `joins: true` it now reads the subject. The line
+  `joins: true` added to the std's `dissolve` moves the std's later lines by one: `actiondef/duplicate`'s related
+  span and the example of `reference/language.md` that names `mix`'s line (`G-DOCS-EXAMPLES`) follow. The outputs
+  that print the std's definitions or signatures (`check.emit-definitions`, `-signatures`, `-all`, the three
+  `check.mask-*`, `debug.definitions`, `render`, `debug.embedded-std`) differ for every input, as for a std change of
+  plan 6. `Food?` with `= none` is what "a default" means for a food parameter: `into: Food?` without it still asks
+  for the argument (`NAM012`). Putting the subject before the joined foods changes no expectation of the samples;
+  `state/dissolve-into`'s IR decides it.
 - **A default of a type's field** (probe `p7now/ak`): `type Guest { avoid: [AllergenKind] = [wheet], one:
   AllergenKind = mlk }` gives no diagnostic (out of scope, §1).
 - **The estimates' names** (probe `p7now/nonames`: a build of `HEAD` with `--estimates` a copy of the package without
@@ -499,7 +511,13 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `scripts/ledger-functions.txt` (`G-CORE-LEDGER`). That no gate compares `spec/vocab/actions.yaml`'s parameters with the std's (`git grep -n 'vocab/actions'
   -- scripts tools ci`, expected: only `scripts/vocab-frozen.txt`); that the renderer passes a call's parameters to
   the phrase by name (`renderers/lib/recipe.mjs`), so `{ $into }` needs no renderer change; if it does, the change is
-  in `renderers/lib/` and `G-JR-SURFACE` excepts that file with its reason.
+  in `renderers/lib/` and `G-JR-SURFACE` excepts that file with its reason. Confirmed at P2-1: the effect, `absorbs`,
+  `ozni_sema_hold_inputs`, the written time, `until:` and the wait read the subject, and the joining comes after
+  them (`actiondef/joins-timed`); no core file outside §4.6 and `core/src/sema_int.h` changed; `ozni_sema_joined` is
+  a line of `scripts/ledger-functions.txt`; `git grep -n 'vocab/actions' -- scripts tools ci` names only
+  `scripts/vocab-frozen.txt`; `renderers/lib/recipe.mjs` gives a step's inputs to the phrase by the action's
+  parameter names (`stepValues`), and the IR lists the subject's input before `into`'s, so `{ $into }` needs no
+  renderer change.
 - P3-1: every lookup that can reach the package: `ozni_sema_find`, `ozni_sema_find_def` and `ozni_sema_find_from`
   (about 93 calls), the callers of `ozni_project_find` (`core/src/defs.c`, `core/src/defcheck.c`,
   `core/src/resolve.c:1149`, `:1441`, `:1480`, `:1680`), `find_unit`, `ozni_project_candidates` (`take_name` of
@@ -646,8 +664,8 @@ warnings are searched again against a wider kind of source, and recorded. The re
 
 | Part | Files |
 | --- | --- |
-| D6 (`joins` with a second food) | `core/src/sema.c` (the output of a call, `:4641`–`:4673`), `core/src/ledger.c` (`ozni_sema_hold_inputs` skips a joined food; the amounts of the mixture), `scripts/ledger-functions.txt` (a new function of the ledger) |
-| D6, D8 (the std, the words) | `stdlib/prelude.ozen`, `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md`, `reference/std.md`, `reference/ai-guide.md` (generated) |
+| D6 (`joins` with a second food) | `core/src/sema.c` (the output of a call, `:4641`–`:4673`), `core/src/ledger.c` (`ozni_sema_hold_inputs` skips a joined food; the amounts of the mixture), `scripts/ledger-functions.txt` (a new function of the ledger), `core/src/sema_int.h` (its declaration) |
+| D6, D8 (the std, the words) | `stdlib/prelude.ozen`, `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md` (at P2-1, the std's line that an example's output names), `reference/std.md`, `reference/ai-guide.md` (generated) |
 | D7 | the seven samples of §3, the four golden inputs of D7 |
 | D9 | `core/src/sema.c` (`check_value` sets `fixed`), `core/src/lang_items.def` (`AllergenKind`, `Diner`), `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` needs a line |
 | D10, D11 | `core/src/resolve.c` (the lookups, the imports, `pr->values`), `core/src/resolve.h` or `core/src/sema_int.h` (a declaration), `core/src/estimate.c` (the stage's lookups), `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `core/src/bundle.c` if `ozni_project_candidates` needs it (§3.1), `scripts/check-estimates-layer.py` and `scripts/test-check-estimates-layer.sh` (the variant `no-names`), `scripts/rules_build.py` and `scripts/test-rules-build.sh` (its comparisons), `reference/estimates.md`, `estimates/README.md`, `tests/cli/es-names-off.sh` (removed) |
@@ -850,13 +868,13 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | --- | --- | --- | --- | --- |
 | S1 | data | `G-STD-PHRASES`; golden `actions/dissolve-one-food` (the arity names `into`) | name the parameter `in` | P2-1 |
 | S2 | normal | golden `state/dissolve-into` (the IR's type) | apply the effect to every leaf of the result | P2-1 |
-| S2 | path | `G-SAMPLE-CHECK`; `G-JR-EVAL` | put the subject before the joined foods | P2-2, P2-3 |
+| S2 | path | golden `state/dissolve-into` (the IR's type lists the soup's leaves first); `G-SAMPLE-CHECK`; `G-JR-EVAL` | put the subject before the joined foods | P2-1, P2-3 |
 | S3 | not applied | golden `state/dissolve-into` (the tofu keeps `pieces(dice, 15 mm)`) | call `ozni_sema_apply_effects` on the mixture after joining | P2-1 |
 | S4 | not applied | golden `state/dissolve-requirement` (an egg in its shell as `into` passes) | check the requirement on every parameter | P2-1 |
 | S4 | normal | golden `state/dissolve-requirement` (the egg as the subject is `TYP006`) | drop the requirement from the std | P2-1 |
 | S48 | not applied | golden `state/dissolve-requirement` (the reversed call is `TYP006`) | drop `form != pieces` from the subject's requirement | P2-1 |
 | S5 | path | golden `result/dissolve-declared`; `G-JR-EVAL` (declared `caught` ≥ 12) | keep the one-food `dissolve` | P2-1, P2-3 |
-| S6 | bounds | golden `actions/dissolve-one-food` | give `into` a default | P2-1 |
+| S6 | bounds | golden `actions/dissolve-one-food` | give `into` a default (`into: Food? = none`) | P2-1 |
 | S7 | normal | golden `actiondef/joins-second-food` | join only for the std's `dissolve` | P2-1 |
 | S8 | not applied | golden `actiondef/joins-second-food` (an `absorbs` parameter is held and a `separates` one ends, neither joined) | join every food parameter | P2-1 |
 | S49 | not applied | golden `actiondef/joins-not-joining` | join in an action with `steps` or `combine: true` | P2-1 |
@@ -1011,7 +1029,7 @@ and the green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D1).
 | P0-2 | P0-1 | — (push) |
 | P1-1 | P0-2 | `core/src/sema.c` (`check_value`), `core/src/lang_items.def`, `tests/golden/safety`, `tests/golden/packages/dep-diner-allergy`, `tests/golden/linear/list-allow-double-use.*`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9; §3, D9, §4.2 and §5 for the facts found at the task) |
 | P1-2 | P1-1 | — (push) |
-| P2-1 | P1-2 | `core/src/sema.c` (the output of a call), `core/src/ledger.c`, `scripts/ledger-functions.txt`, `stdlib/prelude.ozen`, the seven samples, `tests/golden/state`, `tests/golden/result`, `tests/golden/actions`, `tests/golden/actiondef`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/sched`, `tests/golden/estimates/whole-at.*`, the six outputs of §3 that print the signature, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P2-1 | P1-2 | `core/src/sema.c` (the output of a call), `core/src/ledger.c`, `core/src/sema_int.h`, `scripts/ledger-functions.txt`, `reference/language.md` (the std's line in an example's output), `stdlib/prelude.ozen`, the seven samples, `tests/golden/state`, `tests/golden/result`, `tests/golden/actions`, `tests/golden/actiondef`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/sched`, `tests/golden/estimates/whole-at.*`, the six outputs of §3 that print the signature, `tests/golden/actiondef/duplicate.out` (the std's line of `mix`), `scripts/red-first-exceptions.txt`, this file (§9) |
 | P2-2 | P2-1 | `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md`, `reference/std.md`, `reference/ai-guide.md`, this file (§9) |
 | P2-3 | P2-2 | this file (§9); outside the repository, `$EVAL` (read only) |
 | P3-1 | P2-3 | `core/src/resolve.c`, `core/src/resolve.h` or `core/src/sema_int.h`, `core/src/estimate.c`, `core/src/sema.c` (`ozni_sema_find`, `defined_anywhere`, `pickable`, `value_name`), `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_build.py`, `scripts/test-rules-build.sh`, `tests/golden/estimates`, `tests/golden/modules/estimates-import`, `tests/golden/people/picks-estimates-name.*`, `tests/golden/argcheck/enum-other-enum.out`, `tests/cli/es-names-off.sh`, `scripts/red-first-exceptions.txt`, this file (§9) |
@@ -1093,6 +1111,62 @@ working change §3, §4 and §5 directly.
 - Changed output: tests/golden/safety/diner-allergy-record.ozen --options misnamed --allow unknownArgument | * | new golden: `{ allergy: [milk] }` is `NAM013 ["Diner", "allergy"]` and stays an error under `--allow unknownArgument`, with `SAF002` (D9, S58)
 - Changed output: tests/golden/packages/dep-diner-allergy --options misspelt | * | new golden: a dependency's options selected by `--options`, with a diner's `allergies: [wheet]`, show its `TYP013` to the project, also with the estimates off, where the range start gave nothing (D9, S52)
 - Changed output: tests/golden/packages/dep-diner-allergy --options misspelt --allow axisValue | * | new golden: the dependency's `TYP013` stays an error under `--allow axisValue`, with `SAF002` (D9, S52)
+- Changed output: * | check.emit-definitions | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | check.emit-signatures | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | check.emit-all | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | check.mask-bindings | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | check.mask-bindings-types | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | check.mask-golden-json | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | debug.definitions | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | render | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: * | debug.embedded-std | the std's `dissolve` takes `into: Food`, refuses a cut subject (`form != pieces`) and has `joins: true`, so every output that prints the std's definitions or signatures prints the new one (D6, S1)
+- Changed output: tests/golden/actiondef/duplicate.ozen | * | the std's `mix` is one line later (`joins: true` added to `dissolve`), so `TYP039`'s related span names line 791 (D6)
+- Changed output: tests/golden/actiondef/joins-second-food.ozen | * | new golden: a project's two-food action with `joins: true` returns the mixture of the second food and the subject; a food that `absorbs` names is held and one that `separates` names ends (D6, S7, S8)
+- Changed output: tests/golden/actiondef/joins-timed.ozen | * | new golden: a project's joining action reads its written time (`EST013`), `until:` (`ASM010`) and wait (`EST014`) from the subject alone, as the same call without the joined food (D6, S50)
+- Changed output: tests/golden/actiondef/signature-until.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/actions/dissolve-one-food.ozen | * | new golden: `dissolve([boiled, miso])` and `miso |> dissolve` are `NAM012 arity ["dissolve", "into"]` (D6, S6)
+- Changed output: tests/golden/api/local-not-listed.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/api/signatures-json.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/defs/value-slots.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/dish/definitions.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/estimates/definitions-section.ozen | * | prints the std's signature of `dissolve` (D6, S1)
+- Changed output: tests/golden/estimates/whole-at.ozen | * | the input declares its own one-food `action melt(x: Food) -> x<form: dissolved>` and writes `taro |> melt`, so its lines move by four and its estimate reads a dissolved taro alone, as before (D7)
+- Changed output: tests/golden/linear/joins-used-again.ozen | * | new golden: a food joined by `dissolve` and used again is `LIN001` (D6, S10)
+- Changed output: tests/golden/linear/unused-expr.ozen | * | the input writes `dissolve(miso, into: boiled)`; its unused result is the mixture of the water and the miso (D7)
+- Changed output: tests/golden/result/dissolve-declared.ozen | * | new golden: T2's soup declared with the computed type passes, and gives `TYP026` when its cut is removed and when its size changes, with the estimates on and off (D6, S5)
+- Changed output: tests/golden/safety/joins-allergen.ozen --options today | * | new golden: a milk joined by `dissolve` and served to a diner allergic to milk is `SAF004`, and the mixture carries `Allergen<milk>` (D6, S51)
+- Changed output: tests/golden/safety/joins-raw.ozen | * | new golden: a raw pork joined by `dissolve` and served is `SAF001` (D6, S11)
+- Changed output: tests/golden/sched/dissolve-step.ozen | * | new golden: the step of `dissolve` has both foods as inputs and is scheduled after both (D6, S12)
+- Changed output: tests/golden/state/axes-reached.ozen | * | the input writes `miso / 2 |> dissolve(into: water)` with a `water: 300 ml` added; the step joins the water (D7)
+- Changed output: tests/golden/state/dissolve-into.ozen | * | new golden: T2's soup computes `Mixture<…, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, …, contains Miso<form: dissolved>>`, the soup's leaves first and the miso last, the amount the sum, with the estimates on and off (D6, S2, S3, S10, S17)
+- Changed output: tests/golden/state/dissolve-requirement.ozen | * | new golden: an egg in its shell as `into` passes, as the subject is `TYP006`, and the reversed call `simmered |> dissolve(into: miso)` is `TYP006` (D6, S4, S48)
+- Changed output: tests/golden/state/identity-effects.ozen | * | the input writes `miso |> dissolve(into: water)` with a `water: 300 ml` added; the step joins the water and the lines below move by three (D7)
+- Changed output: samples/T1 --kitchen home --entry buriDinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T1 | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T1/araNi.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T2 --kitchen home --options family --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T2 --kitchen home --options mixedUp --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T2 | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T2/misoSoup.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3a --kitchen noCooker --entry curryRice | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3a --kitchen noCooker --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3a/misoSoup.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3b --kitchen withDishwasher --entry curryRice --cleanup afterMeal | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3b --kitchen withDishwasher --entry dinner --cleanup afterMeal | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3b --kitchen withDishwasher --cleanup afterMeal --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/T3b/misoSoup.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/dishLunch --kitchen home --entry lunch | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/dishLunch --kitchen home --entry lunch --strict | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/dishLunch | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/dishLunch/misoSoup.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuC --kitchen home --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuC --kitchen home --cooks 2 --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuC | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuC/misoSoup.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuD --kitchen home --options family --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuD --kitchen home --entry dinner | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuD | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
+- Changed output: samples/menuD/curry.ozen | * | the sample writes `X |> dissolve(into: simmered)` (D7, S14): the dissolved food is a step input of its own, the soup keeps its other foods' states (a cut tofu, onion or carrot keeps its cut), the step's span and `ASM007`'s span cover the new call, and the schedule, IR, steps, bundle, build and AST follow
 
 ---
 
