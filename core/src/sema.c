@@ -1998,9 +1998,9 @@ static value combine(sema *s, const value *items, uint32_t n, const ozni_table *
 static food *join_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
                          const ozni_index *pnames, const ozni_index *pnodes, uint32_t np, ozni_index file,
                          const ozni_node *call) {
-  value items[33];
+  value items[OZNI_LV_actionParams + 1];
   uint32_t n = 0;
-  for (uint32_t k = 0; k < np && n < 32; k++) {
+  for (uint32_t k = 0; k < np && n < OZNI_LV_actionParams; k++) {
     if (ozni_sema_joined(s, k, from, afile, anode, params, pnames, pnodes)) {
       items[n++] = params[k];
     }
