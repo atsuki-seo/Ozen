@@ -283,6 +283,24 @@ printf '{"ir":[{"name":"a","nodes":[{"id":1,"time":{"lo":1},"timeUnknown":true,"
 vtest variant-hidden-estimate "$ok" 0 -
 rm "$g/one.vjson-on"
 vtest variant-hidden-without-unknown "$one" 1 'only with the variant: warning SCH012 '
+# An annotation inside an estimates section is the estimates' place: what it names may differ with the package.
+sectioned() {
+  vfresh
+  {
+    printf '// args: debug schedule --estimates off --kitchen home\ningredient Taro : Vegetable {\n  estimates {\n'
+    printf '    thickness: 30 mm @source(x)\n  }\n}\nrecipe a {}\n'
+  } > "$g/one.ozen"
+  cp "$g/one.on" "$g/one.von"
+}
+sectioned
+printf 'error NAM001 undefined one.ozen:4:30-4:31 args=["x"]: undefined\n' >> "$g/one.von"
+vtest variant-section-annotation "$ok" 0 -
+sectioned
+printf 'error NAM001 undefined one.ozen:4:16-4:21 args=["mm"]: undefined\n' >> "$g/one.von"
+vtest variant-section-value "$one" 1 'only with the variant: error NAM001 '
+sectioned
+printf 'error NAM001 undefined one.ozen:7:8-7:9 args=["a"]: undefined\n' >> "$g/one.von"
+vtest variant-outside-section "$one" 1 'only with the variant: error NAM001 '
 vfresh
 expect variant-missing 'check-estimates-layer: not a program: '"$work"'/nothing' 2 - --variant "v=$work/nothing"
 
