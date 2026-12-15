@@ -1824,7 +1824,9 @@ annotation that is neither built in nor a `property` that names a built-in annot
 `debug record` (`ozen debug record FILE`) prints, for each recipe, the source, the declared lines, one line per
 slot and one line per source line. The slots are `servings`, `ingredient`, `amount`, `step`,
 `argument` and `duration`; each has an origin: `stated`, `statedVague`, `unstated`, `supplied`
-or `definition` (`null` when nothing gives it). Quantities of intermediate values, such as the
+or `definition` (`null` when nothing gives it). An argument left out whose parameter is of an optional type
+with the default `none` has no slot and, with the record checks on, no `REC002`, since nothing gives it a value;
+the parameter that gives a step its time keeps both. Quantities of intermediate values, such as the
 amount of a mixture or a converted amount, are not slots: they come from the definitions. A source line is `referred`, `notRecorded` or
 `uncovered`. The value `record` of `--emit` (`ozen check --format json --emit record`) adds the same content as the top-level
 array `record` of the result JSON. In the `ir` of the result JSON, a node may have the keys
