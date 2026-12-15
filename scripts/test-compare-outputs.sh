@@ -267,6 +267,69 @@ printf '* | * | info-only SCH009,ASM007: every pair\ng/a.ozen --kitchen home | c
 compare "$work/allexact.out" --changed "$work/allexact" "$work/infobase" "$work/infowarn" g s
 ok changed-exact-before-all lacks_line "$work/allexact.out" "differ: g/a.ozen --kitchen home | check"
 
+# except lines: the new output is the old one once every match of the pattern is removed from each of its parts
+fake exref 'echo "args: $*"; case "$1" in build) mkdir -p out && echo r > out/r.txt ;; esac; exit 0'
+lid_rest='  build*) echo "args: $*; lid=none"; mkdir -p out && echo "r; lid=none" > out/r.txt ;;
+  debug*) echo "args: $*; lid=none"; printf "; lid=none" >&2 ;;
+  *) echo "args: $*; lid=none" ;;
+esac
+exit 0'
+lid_fake() { fake "$1" "$(printf '%s\n' 'case "$*" in' "${@:2}" "$lid_rest")"; }
+lid_fake expass
+lid_fake exother '  "check --kitchen home a.ozen") echo "other; lid=none" ;;'
+lid_fake exstderr '  "check --kitchen home a.ozen") echo "args: $*; lid=none"; echo x >&2 ;;'
+lid_fake exstatus '  "check --kitchen home a.ozen") echo "args: $*; lid=none"; exit 1 ;;'
+lid_fake exfile '  init) echo "args: $*; lid=none"; printf "; lid=none" > notes.txt ;;'
+printf '* | * | except ; lid=none: the lid on every run\n' > "$work/except"
+compare "$work/expass.out" --changed "$work/except" "$work/exref" "$work/expass" g s
+every_run_allowed() {
+  grep -qE '^compare: [0-9]+ contexts, ([1-9][0-9]*) runs, 0 differ, \1 allowed, 0 stale$' "$1"
+}
+ok except-pass every_run_allowed "$work/expass.out"
+ok except-pass-status status_is "$work/expass.out" 0
+compare "$work/exother.out" --changed "$work/except" "$work/exref" "$work/exother" g s
+ok except-other has_line "$work/exother.out" "differ: g/a.ozen --kitchen home | check"
+ok except-other-status status_is "$work/exother.out" 1
+compare "$work/exstderr.out" --changed "$work/except" "$work/exref" "$work/exstderr" g s
+ok except-stderr has_line "$work/exstderr.out" "differ: g/a.ozen --kitchen home | check"
+compare "$work/exstatus.out" --changed "$work/except" "$work/exref" "$work/exstatus" g s
+ok except-status has_line "$work/exstatus.out" "differ: g/a.ozen --kitchen home | check"
+compare "$work/exfile.out" --changed "$work/except" "$work/exref" "$work/exfile" g s
+ok except-file-one-side has_line "$work/exfile.out" "differ: <global> | init"
+compare "$work/exstale.out" --changed "$work/except" "$work/exref" "$work/exref" g s
+ok except-stale has_line "$work/exstale.out" "stale: * | *"
+ok except-stale-status status_is "$work/exstale.out" 1
+fake excolonref 'case "$*" in "check --format json"*) echo "{\"a\":1}" ;; *) echo "args: $*" ;; esac'
+fake excolon 'case "$*" in "check --format json"*) echo "{\"a\":1,\"lid\":\"none\"}" ;; *) echo "args: $*" ;; esac'
+printf '* | * | except ,"lid":"none": the lid in JSON\n' > "$work/excolon.txt"
+compare "$work/excolon.out" --changed "$work/excolon.txt" "$work/excolonref" "$work/excolon" g s
+ok except-colon last_is "$work/excolon.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+printf '* | check.strict | except ; lid=none: the lid\n* | check | except a(b: a pattern that does not compile\n' \
+  > "$work/exbad"
+compare "$work/exbad.out" --changed "$work/exbad" "$work/exref" "$work/exother" g s
+ok except-bad-regex has "$work/exbad.out" "changed: line 2: "
+ok except-bad-regex-status status_is "$work/exbad.out" 2
+ok except-bad-regex-no-trace sh -c '! grep -q Traceback "$1"' - "$work/exbad.out"
+printf '* | check | except ; lid=none\n' > "$work/exnoreason"
+compare "$work/exnoreason.out" --changed "$work/exnoreason" "$work/exref" "$work/expass" g s
+ok except-no-reason has "$work/exnoreason.out" "changed: line 1: want except REGEX: REASON"
+ok except-no-reason-status status_is "$work/exnoreason.out" 1
+fake exstrict 'case "$*" in
+  "check --strict --kitchen home a.ozen") echo other ;;
+  "check --strict --format "*) echo "args: $*" ;;
+  "check --strict "*) echo "args: $*; lid=none" ;;
+  *) echo "args: $*" ;;
+esac'
+printf '* | check.strict | except ; lid=none: the lid\ng/a.ozen --kitchen home | check.strict | the kitchen run\n' \
+  > "$work/exexact"
+compare "$work/exexact.out" --changed "$work/exexact" "$work/ref" "$work/exstrict" g s
+ok except-exact-first last_is "$work/exexact.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+printf '* | check.strict | except ; lid=none: the lid\ng/a.ozen --kitchen home | * | the kitchen run changes\n' \
+  > "$work/exfallback"
+compare "$work/exfallback.out" --changed "$work/exfallback" "$work/ref" "$work/exstrict" g s
+ok except-no-fallback has_line "$work/exfallback.out" "differ: g/a.ozen --kitchen home | check.strict"
+ok except-no-fallback-status status_is "$work/exfallback.out" 1
+
 fake estoff 'case "$*" in
   "check --record --estimates off --max-nodes 50 b.ozen"|"build --estimates off --max-nodes 50 b.ozen") echo other ;;
   *) echo "args: $*" ;; esac'
