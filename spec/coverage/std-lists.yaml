@@ -33,3 +33,11 @@ entries:
   - {kind: alias, id: WhippedCream}
   - {kind: action, id: boilFromCold}
   - {kind: action, id: freeze}
+  - {kind: action, id: fillet}
+  - {kind: action, id: parboil}
+  - {kind: ingredient, id: Assembly}
+  - {kind: unit, id: cc, value: "1 ml"}
+  - {kind: trait, id: Capability}
+  - {kind: trait, id: Place}
+  - {kind: trait, id: Tool}
+  - {kind: capability, id: Holding}
