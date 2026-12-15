@@ -30,7 +30,9 @@ ozni_index ozni_defcheck_intern(checker *k, const char *z) {
 
 bool ozni_defcheck_find_decl(const checker *k, ozni_index from, ozni_index name, decl_ref *out) {
   ozni_index m, d;
-  if (!(k->r.estimates ? ozni_project_find_estimates : ozni_project_find)(k->pr, from, name, &m, &d)) {
+  bool found = k->r.estimates ? ozni_project_find_estimates(k->pr, from, name, &m, &d)
+                              : ozni_project_find(k->pr, from, name, &m, &d);
+  if (!found) {
     return false;
   }
   const ozni_module *dm = ozni_project_module(k->pr, m);
