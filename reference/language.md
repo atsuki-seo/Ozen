@@ -335,6 +335,13 @@ after `let half = pork / 2` and a step that uses `half`, the other half of `pork
 at `pork`. `allow`, `warn` and `deny` select the code by its name, as for any
 `LIN` code: `--warn unended` makes it a warning. A value that has ended cannot end again: an
 item of `[a, b]` that was discarded, stored or given to a step before is `doubleUse`.
+The foods of a bound list are used when the list is: after `let both = [diced, pork]`, a step
+that takes `both` by its name (`combine(both)`, `mix(both)`, `both |> combine`) uses each food
+at `both`. A food used before, as in `fry(pork, 5 min)` or an earlier `combine(both)`, is
+`doubleUse` there, named as the list writes it (`["pork"]`), and a whole food whose portion
+was used is `insufficient` (LIN002). One use of a bound list reports one food, and a food
+reported where the list was bound is not reported again. The mixture the list makes is a new
+value, which a later step may use.
 
 ## Result types
 

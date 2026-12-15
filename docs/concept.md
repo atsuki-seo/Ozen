@@ -113,6 +113,7 @@ iOS and others do not allow JIT or dynamic code generation on the device, but th
 3. **Linear types (consumed resources)**
    - Once an ingredient is consumed, it cannot be reused. The total amount is preserved.
    - Consuming the same name twice, or not having enough, is an error.
+   - A bound list's foods are used when the list is: after `let both = [diced, pork]`, `combine(both)` uses `diced` and `pork` at `both`, so a food used in between (`fry(pork, 5 min)`) is `LIN001` there, and a whole food whose portion was used elsewhere is `LIN002`.
    - `let` binds only once (SSA). This fits well with linear types.
 
 **Ingredient representation: what becomes a type and what becomes an attribute**
