@@ -1271,15 +1271,15 @@ working change §3, §4 and §5 directly.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2474 contexts, 77714 runs, 0 differ, 14570 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; `G-JR-EVAL` `eval-pairs: ok` (declared 483, 12 caught, 12 now errors, 0 lost); push `d97ce187`; ci.yml run 49608168949 and agents.yml run 49608169242 succeeded.
 - Phase gate P3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run` (after `a867839b`, which calls the two finds of a declaration directly: choosing them by address read the global offset table, which `G-CORE-PURE` refused); `G-JR-SAME` `compare: 2483 contexts, 77907 runs, 0 differ, 14837 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-PUBLIC` `public: 0 0`; push `a867839b`; ci.yml run 49628274044 and agents.yml run 49628274001 succeeded.
 - Phase gate P4: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-JR-SAME` `compare: 2483 contexts, 77907 runs, 0 differ, 15242 allowed, 0 stale`; `G-JR-SURFACE` `surface: 0 0`; `G-JR-TIME` `time: ok`; `G-JR-SEARCHED` `searched: 8 keys, 0 unsearched`; `G-JR-PUBLIC` `public: 0 0`; push `8edff77a`; ci.yml run 49635713323 and agents.yml run 49635712869 succeeded.
-- Evaluation: plan7 3506c08f | plain | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 14 | 186 | 0 | 51
-- Evaluation: plan7 3506c08f | off | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 4 | 196 | 0 | -
-- Evaluation: plan7 3506c08f | declared | 505 | 86 | 91 | 16 | 18 | 0 | 5 | 122 | 13 | 1 | 153 | 0 | -
-- Evaluation: plan7 3506c08f | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
-- Evaluation check: plan7 3506c08f | plain | folders with errors before any rewrite: T4 (2 errors)
-- Evaluation check: plan7 3506c08f | plain | files no entry reaches: none
-- Evaluation check: plan7 3506c08f | declared | recipes declared: 32; not declared: none
-- Evaluation check: plan7 3506c08f | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
-- Evaluation layer: plan7 3506c08f | 622 mutants, 0 changed by the estimates
+- Evaluation: plan7 0e602c99 | plain | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 11 | 189 | 0 | 51
+- Evaluation: plan7 0e602c99 | off | 505 | 86 | 91 | 16 | 18 | 0 | 5 | - | 89 | 4 | 196 | 0 | -
+- Evaluation: plan7 0e602c99 | declared | 505 | 86 | 91 | 16 | 18 | 0 | 5 | 122 | 13 | 1 | 153 | 0 | -
+- Evaluation: plan7 0e602c99 | amounts | 248 | 0 | 0 | 0 | 0 | 0 | 0 | - | 11 | 0 | 237 | 0 | -
+- Evaluation check: plan7 0e602c99 | plain | folders with errors before any rewrite: T4 (2 errors)
+- Evaluation check: plan7 0e602c99 | plain | files no entry reaches: none
+- Evaluation check: plan7 0e602c99 | declared | recipes declared: 32; not declared: none
+- Evaluation check: plan7 0e602c99 | declared | before the rewrites: dishLunch: the declarations change the diagnostics: added nothing; removed info TYP041 ["misoSoup", "Miso", "5..6 %", "5.146..6.25 %", "possible"]
+- Evaluation layer: plan7 0e602c99 | 622 mutants, 0 changed by the estimates
 - Changed output: <global> | debug.embedded-estimates | the package prints the new source `ndsuPreparingFruitsVegetables`, the fried onion's `soften: 5..7 min` cited to it and its provisional `heatUp: 0.1..10 s` (D13, D14, S41)
 - Changed output: samples/T4 --entry karubiDon | * | the dinner's fried onion, fried `300 s`, is no longer `EST013` (was `308..738 s`; now `300..448 s`), so the warning and the estimates' line `sources=provisional` go: the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`) and its provisional `heatUp` `0.1..10 s` (was `5..10 s`) (D13, D14, S41)
 - Changed output: samples/T4 --entry rawKarubi | * | the build of the entry `karubiDon` beside it loses the fried onion's `EST013` (was `308..738 s`): the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`) and its provisional `heatUp` `0.1..10 s` (was `5..10 s`) (D13, D14, S41)
@@ -1298,7 +1298,7 @@ working change §3, §4 and §5 directly.
 - Changed output: tests/golden/record/vague-argument-off.ozen | * | the range of the fried onion's `EST013` moves to `300..430 s` (was `300..720 s`); the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables`: the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`) and its provisional `heatUp` `0.1..10 s` (was `5..10 s`) (D13, D14, S41)
 - Changed output: tests/golden/record/vague-argument.ozen | * | the range of the fried onion's `EST013` moves to `300..430 s` (was `300..720 s`); the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables`: the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`) and its provisional `heatUp` `0.1..10 s` (was `5..10 s`) (D13, D14, S41)
 - Changed output: tests/golden/silent/mixture-effects.ozen | * | the range of the whole fried onion's `EST013` moves to `340..7532 s` (was `2295..7822 s`); the estimates' line `sources=` and the JSON's `estimates.sources` name `ndsuPreparingFruitsVegetables`: the fried onion's `soften` is `5..7 min` cited to NDSU Extension's guide (was `295..710 s`) and its provisional `heatUp` `0.1..10 s` (was `5..10 s`) (D13, D14, S41)
-- Evaluation pairs: plan6 -> plan7 | plain | 483 | 0 | 0 | 0
+- Evaluation pairs: plan6 -> plan7 | plain | 483 | 3 | 0 | 0
 - Evaluation pairs: plan6 -> plan7 | off | 483 | 0 | 0 | 0
 - Evaluation pairs: plan6 -> plan7 | declared | 483 | 12 | 12 | 0
 - Evaluation pairs: plan6 -> plan7 | amounts | 248 | 0 | 0 | 0
