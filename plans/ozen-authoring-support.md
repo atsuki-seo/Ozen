@@ -81,6 +81,8 @@ result error errors=2 warnings=1 infos=0
 | C5 | テキスト出力にソースの行と印（`^~~~`）を出す | Rust・Elm の形 | 小 |
 | C6 | 構文エラーで、期待した記号や書き方を言う | 「`water` と `3 min` の間に `,` が要ります」 | 中 |
 | C7 | `ozen explain <コード\|名前>`: 診断ごとに、意味・悪い例・直した例を出す。例は golden で検査して古くならないようにする | `ozen explain stateRequired` | 中 |
+| C26 | Make the message of `TYP036 checkCode` match how diagnostics are chosen: it puts the code first, while `--allow`, `--warn`, `--deny` and `@allow` choose a diagnostic by its name (found by C2, the ended plan `ozen-judgment-consistency.md` of `plans/README.md`) | `--deny TYP901` gives `NAM017 unknownDiagnostic` | small |
+| C27 | Give each trait of the std a Japanese and an English word: none has one, so a trait's name is shown as written (L9 of plan 4, the ended plan `ozen-dish-type.md` of `plans/README.md`) | `LeafyVegetable` is shown as `LeafyVegetable` in both languages | small |
 
 ### B. 直しを機械で当てられるようにする
 
@@ -98,6 +100,9 @@ result error errors=2 warnings=1 infos=0
 | C12 | `ozen doc [名前]`: `std` の動作・食材・道具を引く。引数、要る状態、できる状態、例。`--format json` も | `ozen doc cut` → 「皮をむいた物を切る。`cut(how, size)`」 | 中 |
 | C13 | AI 向けの手引きを 1 ファイルにまとめる: 文法の要約、動作の一覧、よくある誤りと直し方。C12・C7 と同じ源から生成し、手で書かない | 文書と開発環境の洗い出し（`plans/ozen-dev-environment.md`）へ移した | 中 |
 | C14 | 書きかけの穴（`_` など）を許し、そこで使える動作と、要る状態を返す | `onion \|> _` → 「`peel`・`cut`（皮をむいた後）…」 | 大 |
+| C28 | Print a `type`'s fields and checks in the definitions: they are printed as `members: []` now (D5 of plan 4, the ended plan `ozen-dish-type.md` of `plans/README.md`) | `ozen debug definitions` lists a `type`'s fields and its `check` lines | small |
+
+Note (2026-12-15): C11 (`--help`) was done by C2, the ended plan `ozen-judgment-consistency.md` of `plans/README.md`; its row stays as written.
 
 ### D. 書いた結果を確かめられるようにする
 
