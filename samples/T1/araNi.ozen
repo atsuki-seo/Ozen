@@ -6,5 +6,5 @@ recipe araNi(ara: Buri<frame>, servings: 4) {
     miso: Miso 9 g per serving
   }
   let simmered = simmer([ara, water, sugar], 20 min)
-  let seasoned = dissolve([simmered, miso])
+  let seasoned = miso |> dissolve(into: simmered)
 }

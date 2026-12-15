@@ -1414,7 +1414,7 @@ recipe salad {
 <!-- run: ozen check stir.ozen -->
 ```text
 error TYP038 effectMissing stir.ozen:1:8-1:12 args=["stir"]: effect missing
-error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:790:8-790:11: duplicate action
+error TYP039 duplicateAction stir.ozen:7:8-7:12 args=["fold", "mix"] via std/prelude.ozen:791:8-791:11: duplicate action
 info SCH009 criticalPath stir.ozen:20:8-20:13 args=["600 s"]: critical path
 result error errors=2 warnings=0 infos=1
 ```

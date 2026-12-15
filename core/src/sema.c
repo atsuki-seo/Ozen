@@ -1995,6 +1995,33 @@ static value combine(sema *s, const value *items, uint32_t n, const ozni_table *
   return out;
 }
 
+static food *join_inputs(sema *s, food *out, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                         const ozni_index *pnames, const ozni_index *pnodes, uint32_t np, ozni_index file,
+                         const ozni_node *call) {
+  value items[33];
+  uint32_t n = 0;
+  for (uint32_t k = 0; k < np && n < 32; k++) {
+    if (ozni_sema_joined(s, k, from, afile, anode, params, pnames, pnodes)) {
+      items[n++] = params[k];
+    }
+  }
+  if (n == 0) {
+    return out;
+  }
+  items[n++] = (value){.kind = V_FOOD, .f = out};
+  food *mix = food_new(s, named(s, LANG(Mixture)));
+  if (mix == nullptr) {
+    return out;
+  }
+  ozni_sema_amount_sum(s, items, n, file, call, &mix->amount);
+  gather(s, mix, items, n);
+  mix->altered = true;
+  mix->waiting = out->waiting;
+  mix->waited = out->waited;
+  mix->wait_request = out->wait_request;
+  return mix;
+}
+
 static bool food_ref(sema *s, ozni_index file, ozni_index name) {
   ozni_index df, dn;
   if (ozni_sema_find_from(s, file, name, &df, &dn)) {
@@ -4651,6 +4678,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
   food *out = nullptr;
   bool no_value = false, lost = false;
   const food *heated = nullptr;
+  uint32_t joined_from = 0;
   ozni_index output = 0;
   for (ozni_index c = act->first; c != 0; c = nd(s, afile, c)->next) {
     if (nd(s, afile, c)->kind == OZNI_N_Output) {
@@ -4699,6 +4727,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
     } else if (out != nullptr) {
       ozni_sema_apply_effects(s, out, afile, output, params, pnames, set, np, file, call);
       heated = params[from].f;
+      joined_from = from;
       ozni_sema_absorb(s, out, from, afile, anode, params, pnames, argnodes, np, file, call);
       ozni_sema_hold_inputs(s, out, params[from].f, from, afile, anode, params, pnames, pnodes, np);
       out->altered = true;
@@ -4737,6 +4766,7 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       in = in == nullptr && params[k].kind == V_FOOD ? params[k].f : in;
       timed = timed || ((dur >> k & 1) != 0 && set[k]);
     }
+    in = heated != nullptr && field_on(s, afile, anode, "joins") ? heated : in;
     ozni_sema_apply_until(s, file, until, act, afile, anode, in, out, dur != 0, timed);
     if (s->until_request != 0) {
       ozni_est_request *r = ozni_table_at(s->est_requests, s->until_request - 1);
@@ -4756,6 +4786,9 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       k++;
     }
     ozni_sema_wait(s, file, call, heated, out, k < np, k < np ? params[k].q.v : (ozni_ival){0});
+  }
+  if (heated != nullptr && out != nullptr) {
+    out = join_inputs(s, out, joined_from, afile, anode, params, pnames, pnodes, np, file, call);
   }
   ozni_index hk = holding_kind(s, afile, anode);
   ozni_index prev = 0;

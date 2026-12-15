@@ -7,6 +7,7 @@
 ozni_sema_to_mass mass
 ozni_sema_to_volume volume
 ozni_sema_absorb
+ozni_sema_joined
 ozni_sema_keep_held_mass
 ozni_sema_check_whole_size
 plate_capacity

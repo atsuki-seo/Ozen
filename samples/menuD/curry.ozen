@@ -11,5 +11,5 @@ recipe curry(servings: 4) {
   let carrotCut = carrot |> peel |> cut(rollCut, 20 mm)
   let fried = fry([pork, onionCut, carrotCut], 5 min)
   let simmered = simmer([fried, water], 15 min)
-  let curry = dissolve([simmered, roux])
+  let curry = roux |> dissolve(into: simmered)
 }

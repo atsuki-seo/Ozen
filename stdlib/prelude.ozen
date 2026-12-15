@@ -769,7 +769,8 @@ action boilWater(x: Water) -> x<temp: boiling> {
   uses HeatSource<stovetop>, Pot
   takes 5..10 min @unattended @source(provisional)
 }
-action dissolve(x: Food<shell != intact>) -> x<form: dissolved> {
+action dissolve(x: Food<shell != intact, form != pieces>, into: Food) -> x<form: dissolved> {
+  joins: true
   uses hands, HeatSource<stovetop>, Ladle
   takes 1..3 min @source(provisional)
 }

@@ -9,5 +9,5 @@ recipe misoSoup(servings: 2) -> MisoSoup {
   }
   let sliced = onion |> peel |> cut(slice, 3 mm)
   let simmered = simmer([sliced, dashi], 5 min)
-  let soup = dissolve([simmered, miso])
+  let soup = miso |> dissolve(into: simmered)
 }

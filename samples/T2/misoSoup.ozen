@@ -10,5 +10,5 @@ recipe misoSoup(servings: 4) {
   let tofuCut = tofu |> cut(dice, 15 mm)
   let boiled = water |> boilWater
   let simmered = simmer([boiled, dashi, tofuCut, wakame], 3 min)
-  let soup = dissolve([simmered, miso])
+  let soup = miso |> dissolve(into: simmered)
 }

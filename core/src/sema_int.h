@@ -567,6 +567,8 @@ void ozni_sema_check_soil(sema *s, const food *f, ozni_index node);
 int ozni_sema_min_doneness(sema *s, const food *f);
 void ozni_sema_carry_input(sema *s, food *into, const food *from);
 void ozni_sema_keep_held_mass(sema *s, food *into, const food *f);
+bool ozni_sema_joined(sema *s, uint32_t k, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                      const ozni_index *pnames, const ozni_index *pnodes);
 void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
                            const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np);
 void ozni_sema_report_left(sema *s);

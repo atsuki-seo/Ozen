@@ -945,11 +945,19 @@ void ozni_sema_keep_held_mass(sema *s, food *into, const food *f) {
   }
 }
 
+bool ozni_sema_joined(sema *s, uint32_t k, uint32_t from, ozni_index afile, ozni_index anode, const value *params,
+                      const ozni_index *pnames, const ozni_index *pnodes) {
+  return k != from && params[k].kind == V_FOOD && params[k].f != nullptr && field_on(s, afile, anode, "joins") &&
+         (ozni_sema_food_param(s, afile, pnodes[k]) || ozni_sema_food_optional_param(s, afile, pnodes[k])) &&
+         !field_names(s, afile, anode, "separates", pnames[k]) && !field_names(s, afile, anode, "absorbs", pnames[k]);
+}
+
 void ozni_sema_hold_inputs(sema *s, food *out, const food *before, uint32_t from, ozni_index afile, ozni_index anode,
                            const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np) {
   for (uint32_t k = 0; k < np; k++) {
     if (k != from && params[k].kind == V_FOOD && params[k].f != nullptr && ozni_sema_food_param(s, afile, pnodes[k]) &&
-        !field_names(s, afile, anode, "separates", pnames[k])) {
+        !field_names(s, afile, anode, "separates", pnames[k]) &&
+        !ozni_sema_joined(s, k, from, afile, anode, params, pnames, pnodes)) {
       hold_food(s, out, params[k].f, field_names(s, afile, anode, "absorbs", pnames[k]));
     }
   }
