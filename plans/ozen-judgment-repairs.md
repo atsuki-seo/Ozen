@@ -243,6 +243,18 @@ warnings are searched again against a wider kind of source, and recorded. The re
   `core/src/defcheck.c:96`; the `NAM013` and `TYP015` were added on the audit, which found that `allergy: [milk]`
   with `--allow unknownArgument` and `allergies: milk` with `--allow type` serve milk to a diner allergic to it with
   no diagnostic, the same hole by another field's error.)
+- **Widened at P1-1** (by recommendation, 2026-12-16; facts in §3): the `TYP015` is keyed, as the `TYP013` is, by the
+  std's enum: a value that is not a list where `[AllergenKind]` is wanted, so a diner's `allergies: milk` and a
+  project's options field `guests: milk` are both held. A record written without its type's name (`diners: [{
+  allergies: [wheet] }]`), which the range start reads as a diner but whose fields it never checked, is checked
+  against the field's type as `Diner { … }` is, so its `TYP013` and `NAM013` are reported and held (S58). `AllergenKind`
+  and `Diner` as lang items are reserved names, so a program's own `enum AllergenKind` or `type Diner` is `NAM024
+  reservedName` (an error) where the range start gave `NAM006 localOverride` (an info) (S59). (Reason: a misspelt
+  allergy that gives no diagnostic at all is the hole D9 closes, by a form the audit did not try; checking a record
+  by the field's type is the rule a `Construct` already follows, and no other input of the repository writes a
+  record without its name where a type is wanted (`G-JR-SAME`); a program that shadows the std's allergen enum or
+  diner type cannot widen or narrow what a diner's allergies mean, which is the point of D9, and every other lang
+  item is reserved the same way.)
 
 ### D10. The estimates' names are seen only in the estimates' places [decided]
 
@@ -410,6 +422,14 @@ warnings are searched again against a wider kind of source, and recorded. The re
   run at writing (§3.1). The value is checked by `check_value` (`core/src/sema.c:2480`), which calls `diag_node`; the
   mark `fixed` is set only in `core/src/defcheck.c` (`report_kept`, `:96`) and read in `core/src/levels.c:355`.
   `allergies` is read by `ozni_sema_person_allergic` (`core/src/sema.c:7641`), which matches the text only.
+- **Found at P1-1** (probes on a build of `2f829d66`): a diner written as a record without its type's name, `diners:
+  [{ allergies: [wheet] }]`, gives no diagnostic at all, with no relaxation; `[{ allergies: [milk] }]` gives `SAF004`,
+  so it is read as a diner (`ozni_sema_diners_list`, `core/src/sema.c:2747`, accepts `OZNI_N_Record`), but
+  `check_value` checks the fields of a `Construct` only, and `{ allergy: [milk] }` is silent too. A lang item is a
+  reserved name outside `std` (`reserved_name`, `core/src/resolve.c:472`), so adding `AllergenKind` and `Diner` makes
+  `enum AllergenKind { wheet }` of `safety/allergen-kind-local-enum` `NAM024 reservedName` in place of `NAM006
+  localOverride`; no other input of `tests/golden`, `samples`, `renderers/test/inputs` or the documents declares
+  either name (`git grep -nE '(enum|type|ingredient|trait|kind|alias|property) (AllergenKind|Diner)\b'`).
 - **Found by the audit** (probes in its scratch folder): a dependency's `options depopt { diners: [Diner {
   allergies: [wheet] }] }` selected by `--options depopt` gives nothing, since a dependency's non-`SAF` diagnostics
   are hidden (`core/src/levels.c:374`), while one with `wheat` gives `SAF004`; `Diner { allergies: milk }` is
@@ -466,7 +486,13 @@ warnings are searched again against a wider kind of source, and recorded. The re
   facts of §3 are retaken there.
 - P1-1: that `check_value` is the only path of a diner's `allergies` to `TYP013`, `TYP015` and `NAM013` (`--emit`,
   `--estimates off`, a bundle and a dependency's options alike), and where `NAM013` and `TYP015` of a `Diner` record
-  are reported (`core/src/sema.c:2400`–`:2470`).
+  are reported (`core/src/sema.c:2400`–`:2470`). Confirmed at P1-1: the three are reported by `check_value` alone
+  (the `NAM013` in its loop over a record's fields, the `TYP015` by `sort_mismatch` at its list type), reached from
+  `check_options` for a block's field and recursively for a `Diner`'s fields; with the marks of `check_value` undone
+  every new golden of P1-1 fails, in the runs with `--estimates off`, `--options FILE` and a dependency's options
+  alike, and `G-API-EMIT-SAME` reads the same diagnostics whatever `--emit` asks. `ozen bundle` leaves a project's options
+  blocks out; a bundle checked with `--options FILE` reads the block by the same path, and its misspelt allergy and
+  `allergy:` stay errors under `--allow TYP --allow NAM` (probe). A record without its type's name was not checked (§3).
 - P2-1: that the joining fits after `ozni_sema_hold_inputs`, the written time, `until:` and the wait, each reading
   the subject alone (D6); a file of `core/` outside §4.6 that the joining needs is added to §4.6 and to
   `G-JR-SURFACE` with its reason; a new function of `core/src/ledger.c` gets its line in
@@ -544,11 +570,17 @@ warnings are searched again against a wider kind of source, and recorded. The re
 - **S53** Inside a record of the std's `Diner`, `allergy: [milk]` (`NAM013`) and `allergies: milk` (`TYP015`) stay
   errors under `--allow unknownArgument`, `--allow type` and `--allow NAM`, with `SAF002`.
 - **S20** A field of a project's options type typed `[AllergenKind]` (`type HomeOptions : Options { guests:
-  [AllergenKind] = [] }`, `guests: [mlk]`) keeps its `TYP013` under `--allow axisValue`.
+  [AllergenKind] = [] }`, `guests: [mlk]`) keeps its `TYP013` under `--allow axisValue`, and one typed
+  `AllergenKind?` (`host: eg`) too; `guests: milk` keeps its `TYP015` under `--allow type`.
+- **S58** A diner written as a record without its type's name, `diners: [{ allergies: [mlk] }]`, is `TYP013
+  ["AllergenKind", "mlk"]`, and `[{ allergy: [milk] }]` is `NAM013 ["Diner", "allergy"]`; both stay errors under
+  `--allow axisValue` and `--allow unknownArgument`, with `SAF002`, and with the estimates off.
+- **S59** A program's own `enum AllergenKind` is `NAM024 reservedName ["AllergenKind"]`, an error, and `Allergen`'s
+  argument is still read against the std's enum.
 - **S21** A value checked against another enum (a project's `enum Spice` in its options type, `cleanup: sometimes`)
   is still hidden by `--allow axisValue` and lowered by `--warn axisValue`.
 - **S22** `--allow doubleUse` still hides the `LIN001` of a bound list used twice (D5).
-- **S23** S18 to S20 hold with the estimates off.
+- **S23** S18 to S20 and S58 hold with the estimates off.
 
 ### 4.3 The estimates' names (D10, D11)
 
@@ -794,7 +826,7 @@ green when added is a commit of its own (D1).
 
 | Test | What it decides | Task |
 | --- | --- | --- |
-| red goldens `safety/diner-allergy-kept` (S18, S19: `--allow axisValue`, `--warn axisValue`, `--allow TYP`, an options' `allow:` and `warn:`, `--options FILE`, `@allow`, `@warn` and `@expect` on the options block, on `diners` and on one item, a project's group with `--allow g`; `--estimates off`), `safety/diner-allergy-options-type` (S20, a project's options type with `guests: [AllergenKind]`), `safety/diner-allergy-fields` (S53: `allergy: [milk]` and `allergies: milk` with a dish of milk, under `--allow unknownArgument`, `--allow type`, `--allow NAM`), `packages/dep-diner-allergy` (S52, a dependency's options selected, with and without `--allow axisValue`); green goldens `safety/diner-allergy-other-enum` (S21, a project's enum and `cleanup:` hidden and lowered), `linear/list-allow-double-use` (S22) | S18–S23, S52, S53 | P1-1 |
+| red goldens `safety/diner-allergy-kept` (a folder, for `--options FILE`; S18, S19: `--allow axisValue`, `--warn axisValue`, `--allow TYP`, an options' `allow:` and `warn:`, `--options FILE`, `@allow`, `@warn` and `@expect` on the options block, on `diners` and on one item, a project's group with `--allow g`; `--estimates off`), `safety/diner-allergy-options-type` (S20, a project's options type with `guests: [AllergenKind]` and `host: AllergenKind?`), `safety/diner-allergy-fields` (S53: `allergy: [milk]` and `allergies: milk` with a dish of milk, under `--allow unknownArgument`, `--allow type`, `--allow NAM`, `--allow TYP`), `safety/diner-allergy-record` (S58), `packages/dep-diner-allergy` (S52, a dependency's options selected, with and without `--allow axisValue`, and with the estimates off); the expected output of `safety/allergen-kind-local-enum` (S59); green goldens `safety/diner-allergy-other-enum` (S21, a project's enum and `cleanup:` hidden and lowered), `linear/list-allow-double-use` (S22: `--allow doubleUse` and an options' `allow:`) | S18–S23, S52, S53, S58, S59 | P1-1 |
 | red goldens `state/dissolve-into` (S2, S3; `--format json --emit ir`, `--estimates off`), `state/dissolve-requirement` (S4, S48), `result/dissolve-declared` (S5: T2's soup declared with the cut, the cut removed, the size changed), `actions/dissolve-one-food` (S6), `actiondef/joins-second-food` (S7, S8: an `absorbs` and a `separates` parameter), `actiondef/joins-timed` (S50: a project's joining action with a time and `until:`), `linear/joins-used-again` (S10), `safety/joins-raw` (S11), `safety/joins-allergen` (S51), `sched/dissolve-step` (S12, `--emit schedule`); green goldens `actiondef/joins-not-marked` (S9: `boil`, `season`, `cookRice`, a project's `dress`, `mix`), `actiondef/joins-not-joining` (S49: `steps`, `combine: true`, a tuple output); `G-SAMPLE-CHECK` (S14) | S2–S12, S14, S17, S48–S51 | P2-1 |
 | `G-STD-PHRASES`; the render of `samples/T2` in both languages through `renderers/cli.mjs` (`grep -c 'Dissolve miso in step'` and `grep -c 'に溶き入れる'`, each at least 1) | S13 | P2-2 |
 | `G-DOCS-EXAMPLES`; `grep -c 'joins' reference/language.md` at least 1 more than at `START`; `python3 -B tools/refgen/refgen.py --check` (or the row of `G-DOCS-REFERENCE` that runs it) | S16 | P2-2 |
@@ -846,6 +878,8 @@ the new sentences, which guide is trustworthy, and the removals the plan leaves.
 | S23 | path | golden `safety/diner-allergy-kept` with `--estimates off` | set the mark in the estimates' stage | P1-1 |
 | S52 | path | golden `packages/dep-diner-allergy` | mark only a project's own options | P1-1 |
 | S53 | normal | golden `safety/diner-allergy-fields` | mark the `TYP013` of `AllergenKind` only | P1-1 |
+| S58 | normal | golden `safety/diner-allergy-record` | check the fields of a `Construct` only, as at the range start | P1-1 |
+| S59 | data | the output of `safety/allergen-kind-local-enum` | leave `AllergenKind` out of the reserved names | P1-1 |
 | S24 | normal | golden `estimates/names-hidden`; the output of `estimates/package-visible` | keep `packaged_def` in `ozni_project_find` | P3-1 |
 | S25 | normal | golden `estimates/names-hidden` | hide types only | P3-1 |
 | S26 | path | golden `estimates/names-hidden` (`props` and a project's `waitLimit`) | resolve annotations through the package | P3-1 |
@@ -928,7 +962,7 @@ and the green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D1).
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P1-1 | D9: the red goldens of §5.2, then the green ones, each in a commit; the lang items `AllergenKind` and `Diner`, and the mark `fixed` in `check_value` for the three diagnostics of D9; the line of the green commit; a sentence of `reference/language.md` (its rule that the `Hazard` and `Allergen` rules cannot be relaxed names a diner's allergies) and of `docs/concept.md`; the changed outputs (the new goldens) in §9; the confirmation of §3.1 (S18–S23, S52, S53) | its goldens fail at the parent and pass; `G-CORE-GOLDEN`; `G-CORE-LANG-ITEMS`; `G-REPO-RED-FIRST`; `G-REPO-SEPARATION`; `G-DOCS-EXAMPLES`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-JR-SAME` with the lines of §9 |
+| P1-1 | D9: the red goldens of §5.2, then the green ones, each in a commit; the lang items `AllergenKind` and `Diner`, and the mark `fixed` in `check_value` for the three diagnostics of D9; the line of the green commit; a sentence of `reference/language.md` (its rule that the `Hazard` and `Allergen` rules cannot be relaxed names a diner's allergies) and of `docs/concept.md`; the changed outputs (the new goldens and `safety/allergen-kind-local-enum`) in §9; the confirmation of §3.1 (S18–S23, S52, S53, S58, S59) | its goldens fail at the parent and pass; `G-CORE-GOLDEN`; `G-CORE-LANG-ITEMS`; `G-REPO-RED-FIRST`; `G-REPO-SEPARATION`; `G-DOCS-EXAMPLES`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-JR-SAME` with the lines of §9 |
 | P1-2 | Phase gate | `G-JR-PUSH`, `G-JR-SAME`, `G-JR-SURFACE`, `G-JR-TIME`, `G-JR-PUBLIC`, `G-JR-CI` |
 
 ### Phase 2 — a dissolved soup
@@ -974,7 +1008,7 @@ and the green commit's SHA is a line of `scripts/red-first-exceptions.txt` (D1).
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2 | `core/src/sema.c` (`check_value`), `core/src/lang_items.def`, `tests/golden/safety`, `tests/golden/packages/dep-diner-allergy`, `tests/golden/linear/list-allow-double-use.*`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9) |
+| P1-1 | P0-2 | `core/src/sema.c` (`check_value`), `core/src/lang_items.def`, `tests/golden/safety`, `tests/golden/packages/dep-diner-allergy`, `tests/golden/linear/list-allow-double-use.*`, `scripts/red-first-exceptions.txt`, `reference/language.md`, `docs/concept.md` (one sentence each), this file (§9; §3, D9, §4.2 and §5 for the facts found at the task) |
 | P1-2 | P1-1 | — (push) |
 | P2-1 | P1-2 | `core/src/sema.c` (the output of a call), `core/src/ledger.c`, `scripts/ledger-functions.txt`, `stdlib/prelude.ozen`, the seven samples, `tests/golden/state`, `tests/golden/result`, `tests/golden/actions`, `tests/golden/actiondef`, `tests/golden/linear`, `tests/golden/safety`, `tests/golden/sched`, `tests/golden/estimates/whole-at.*`, the six outputs of §3 that print the signature, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P2-2 | P2-1 | `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md`, `reference/std.md`, `reference/ai-guide.md`, this file (§9) |
@@ -1029,6 +1063,34 @@ working change §3, §4 and §5 directly.
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `c47427e4` (the start); ci.yml run 49568017995 and agents.yml run 49568017835 succeeded.
+- Changed output: tests/golden/safety/allergen-kind-local-enum.ozen --options wheatFree | * | a program's `enum AllergenKind` is `NAM024 reservedName` (an error) in place of `NAM006 localOverride`, since `AllergenKind` is a lang item; `Allergen<wheet>` is still `TYP013` against the std's enum (D9, S59)
+- Changed output: tests/golden/safety/diner-allergy-kept --options today --allow axisValue main.ozen | * | new golden: under `--allow axisValue`, also with the estimates off, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options today --warn axisValue main.ozen | * | new golden: under `--warn axisValue`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options today --allow TYP main.ozen | * | new golden: under the category `--allow TYP`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options today --allow hush main.ozen | * | new golden: under a project's group `property hush = diagnostics(axisValue)` with `--allow hush`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options laxAllow main.ozen | * | new golden: under an options' `allow: [axisValue]`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options laxWarn main.ozen | * | new golden: under an options' `warn: [axisValue]`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options blockAllow main.ozen | * | new golden: under `@allow(axisValue)` on the options block, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options blockWarn main.ozen | * | new golden: under `@warn(axisValue)` on the options block, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options blockExpect main.ozen | * | new golden: under `@expect(axisValue)` on the options block, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options fieldAllow main.ozen | * | new golden: under `@allow(axisValue)` on the field `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options fieldWarn main.ozen | * | new golden: under `@warn(axisValue)` on the field `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options fieldExpect main.ozen | * | new golden: under `@expect(axisValue)` on the field `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options itemAllow main.ozen | * | new golden: under `@allow(axisValue)` on one item of `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options itemWarn main.ozen | * | new golden: under `@warn(axisValue)` on one item of `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options itemExpect main.ozen | * | new golden: under `@expect(axisValue)` on one item of `diners`, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-kept --options lax.ozen main.ozen | * | new golden: under an options file whose block has `allow: [axisValue]`, also with the estimates off, a diner's `allergies: [wheet]` stays `TYP013 ["AllergenKind", "wheet"]`, an error, with `SAF002 fixedSeverity` for the one that tries (D9, S18, S19, S23)
+- Changed output: tests/golden/safety/diner-allergy-fields.ozen --options misnamed --allow unknownArgument | * | new golden: under `--allow unknownArgument`, `Diner { allergy: [milk] }` stays `NAM013 ["Diner", "allergy"]`, an error, with `SAF002`; the range start hid it and served milk to the diner (D9, S53)
+- Changed output: tests/golden/safety/diner-allergy-fields.ozen --options misnamed --allow NAM | * | new golden: under `--allow NAM`, `Diner { allergy: [milk] }` stays `NAM013 ["Diner", "allergy"]`, an error, with `SAF002`; the range start hid it and served milk to the diner (D9, S53)
+- Changed output: tests/golden/safety/diner-allergy-fields.ozen --options bare --allow type | * | new golden: under `--allow type`, also with the estimates off, `Diner { allergies: milk }` stays `TYP015 ["List", "Value"]`, an error, with `SAF002`; the range start hid it and served milk to the diner (D9, S53)
+- Changed output: tests/golden/safety/diner-allergy-fields.ozen --options bare --allow TYP | * | new golden: under `--allow TYP`, `Diner { allergies: milk }` stays `TYP015 ["List", "Value"]`, an error, with `SAF002`; the range start hid it and served milk to the diner (D9, S53)
+- Changed output: tests/golden/safety/diner-allergy-options-type.ozen --options today --allow axisValue | * | new golden: a project's options fields `guests: [mlk]` (`[AllergenKind]`) and `host: eg` (`AllergenKind?`) stay `TYP013` under `--allow axisValue`, also with the estimates off, with `SAF002` (D9, S20, S23)
+- Changed output: tests/golden/safety/diner-allergy-options-type.ozen --options flat --allow axisValue --allow type | * | new golden: `guests: milk` where `[AllergenKind]` is wanted stays `TYP015` under `--allow type`, with `SAF002` (D9, S20)
+- Changed output: tests/golden/safety/diner-allergy-record.ozen --options typo | * | new golden: a diner written `{ allergies: [mlk] }` without `Diner` is `TYP013 ["AllergenKind", "mlk"]`, also with the estimates off, where the range start gave nothing (D9, S58)
+- Changed output: tests/golden/safety/diner-allergy-record.ozen --options typo --allow axisValue | * | new golden: the record's `TYP013` stays an error under `--allow axisValue`, with `SAF002` (D9, S58)
+- Changed output: tests/golden/safety/diner-allergy-record.ozen --options misnamed --allow unknownArgument | * | new golden: `{ allergy: [milk] }` is `NAM013 ["Diner", "allergy"]` and stays an error under `--allow unknownArgument`, with `SAF002` (D9, S58)
+- Changed output: tests/golden/packages/dep-diner-allergy --options misspelt | * | new golden: a dependency's options selected by `--options`, with a diner's `allergies: [wheet]`, show its `TYP013` to the project, also with the estimates off, where the range start gave nothing (D9, S52)
+- Changed output: tests/golden/packages/dep-diner-allergy --options misspelt --allow axisValue | * | new golden: the dependency's `TYP013` stays an error under `--allow axisValue`, with `SAF002` (D9, S52)
 
 ---
 
