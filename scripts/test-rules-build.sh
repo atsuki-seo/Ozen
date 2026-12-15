@@ -89,17 +89,19 @@ expect std-preheat-empty-input 1 "std-preheat: 1 checks, 1 failed" std-preheat F
 new
 put tools/stdcheck/sources.py <<'PY'
 import os
-print(os.environ.get("FAKE_SRC", "sources: 3 primary, 0 guide, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"))
+print(os.environ.get("FAKE_SRC", "sources: 3 primary, 0 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"))
 PY
 expect std-sources-pass 0 "std-sources: 4 checks, 0 failed" std-sources
 expect std-sources-provisional-only 0 "std-sources: 4 checks, 0 failed" std-sources \
-  FAKE_SRC="sources: 0 primary, 0 guide, 2 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+  FAKE_SRC="sources: 0 primary, 0 guide, 0 calculation, 2 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
 expect std-sources-guide-only 0 "std-sources: 4 checks, 0 failed" std-sources \
-  FAKE_SRC="sources: 0 primary, 2 guide, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+  FAKE_SRC="sources: 0 primary, 2 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+expect std-sources-calculation-only 0 "std-sources: 4 checks, 0 failed" std-sources \
+  FAKE_SRC="sources: 0 primary, 0 guide, 2 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
 expect std-sources-none 1 "std-sources: 4 checks, 2 failed" std-sources \
-  FAKE_SRC="sources: 0 primary, 0 guide, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+  FAKE_SRC="sources: 0 primary, 0 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
 expect std-sources-missing-field 1 "std-sources: 4 checks, 2 failed" std-sources \
-  FAKE_SRC="sources: 3 primary, 0 guide, 0 provisional, 1 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
+  FAKE_SRC="sources: 3 primary, 0 guide, 0 calculation, 0 provisional, 1 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
 
 # --- sched-check, est-oracle
 new
