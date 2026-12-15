@@ -89,9 +89,7 @@ the push range, and ends with `push-local: N goals, P passed, F failed, S not ru
 Each file of the core and the command belongs to a layer of
 [scripts/layers.txt](../scripts/layers.txt) (see [core/README.md](../core/README.md#layers)).
 `scripts/check-layers.py` (`G-CORE-LAYERS`) checks that a file uses only its own layer and
-the layers to its left; a use that a later plan removes is a line of
-[scripts/layer-exceptions.txt](../scripts/layer-exceptions.txt) with that plan and its reason,
-and a line that no longer matches fails. A new file of `core/src` or `cli/src` needs its
+the layers to its left, with no file of exceptions. A new file of `core/src` or `cli/src` needs its
 line in `scripts/layers.txt`. `scripts/check-tables.py` (`G-CORE-TABLES`) compares the
 tables of the core with the tables of the reference and the bindings that repeat them.
 `scripts/rules_core.py state` (`G-CORE-STATE`) keeps the split of the check between

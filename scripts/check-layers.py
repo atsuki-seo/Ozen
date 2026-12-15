@@ -15,9 +15,6 @@ GENERATED = {
     "gen:agents_template": ("agents_template.h", ["agents_template"]),
 }
 FOLDERS = ["core/src", "core/include", "cli/src"]
-RULES = ("dir", "diag", "ask", "est", "own", "at")
-# The plans of the campaign that may hold an exception until they move the site.
-PLANS = ("P6",)
 # The functions that report a diagnostic: an output file that calls one chooses a diagnostic through a variable.
 REPORTERS = re.compile(r"\b(ozni_diag_add|ozni_sema_diag|ozni_sema_limit_diag_at)\s*\(")
 # A file of these layers reports only the codes of its own layer (est and own cover the analysis).
@@ -92,7 +89,6 @@ def use_text(path, text):
 def main():
     ap = argparse.ArgumentParser(description="Check that the files of the compiler use only their layer and those left of it.")
     ap.add_argument("--layers", default="scripts/layers.txt")
-    ap.add_argument("--exceptions", default="scripts/layer-exceptions.txt")
     ap.add_argument("--diag-codes", default="core/src/diag_codes.def")
     ap.add_argument("--diag-layers", default="core/src/diag_layers.def")
     ap.add_argument("--deciders", default="scripts/deciders.txt")
@@ -137,15 +133,6 @@ def main():
         if p not in layer:
             bad(f"{p}: not in {a.layers}")
 
-    exceptions = {}
-    for n, line in data_lines(a.exceptions):
-        parts = line.split("\t")
-        if len(parts) != 5 or parts[0] not in RULES or parts[3] not in PLANS or not parts[4].strip() or not parts[2]:
-            bad(f"{a.exceptions}:{n}: want RULE<TAB>FILE<TAB>NAME<TAB>PLAN<TAB>REASON, a rule of {', '.join(RULES)}"
-                f" and a plan of {', '.join(PLANS)}")
-            continue
-        exceptions[tuple(parts[:3])] = 0
-
     sources = [p for p in files if p.endswith((".c", ".h", ".def")) and p in layer]
     text = {}
     for p in sources:
@@ -187,10 +174,7 @@ def main():
     seen_requests = set()
 
     def hit(rule, p, name, what):
-        key = (rule, p, name)
-        if key in exceptions:
-            exceptions[key] += 1
-        elif key not in [f[:3] for f in findings]:
+        if (rule, p, name) not in [f[:3] for f in findings]:
             findings.append((rule, p, name, what))
 
     for p in sources:
@@ -261,16 +245,11 @@ def main():
         for name in REQUESTS:
             if name not in seen_requests:
                 bad(f"ask: {name} is found nowhere in the sources; the list of output requests is out of date")
-    stale = [k for k, v in exceptions.items() if v == 0]
     for rule, p, name, what in findings:
         print(f"{rule}\t{p}\t{name}\t{what}")
-    for k in stale:
-        print(f"stale exception: {chr(9).join(k)}")
-    used = sum(1 for v in exceptions.values() if v)
     count = len([p for p in layer if not p.startswith("gen:")])
-    print(f"layers: {count} files, {edges} edges, {len(findings)} findings, {used} excepted, {len(stale)} stale, "
-          f"{malformed} malformed")
-    return 0 if sources and edges and not (findings or stale or malformed) else 1
+    print(f"layers: {count} files, {edges} edges, {len(findings)} findings, {malformed} malformed")
+    return 0 if sources and edges and not (findings or malformed) else 1
 
 
 if __name__ == "__main__":

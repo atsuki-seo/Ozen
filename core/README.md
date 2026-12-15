@@ -30,11 +30,9 @@ A file may include and call only what its own layer and the layers to its left d
 output files report no diagnostic and call no function that reports one, the check does not read
 which outputs were asked for, a file of the base, check or schedule layer reports only the codes of its own layer
 (`diag_layers.def`), the analysis reports only its own codes, and no other layer names them.
-`scripts/check-layers.py` checks these rules, `scripts/rules_core.py state` (`G-CORE-STATE`)
-keeps the functions of the states in `state.c`, `scripts/rules_core.py ledger` (`G-CORE-LEDGER`)
-keeps the functions of the ledger in `ledger.c`, and
-[`scripts/layer-exceptions.txt`](../scripts/layer-exceptions.txt) lists the uses that are
-allowed until a later plan removes them.
+`scripts/check-layers.py` checks these rules and allows no exception, `scripts/rules_core.py state`
+(`G-CORE-STATE`) keeps the functions of the states in `state.c`, and `scripts/rules_core.py ledger`
+(`G-CORE-LEDGER`) keeps the functions of the ledger in `ledger.c`.
 
 The check reads the text of the sources, so three uses pass it unseen:
 
