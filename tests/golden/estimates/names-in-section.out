@@ -1,0 +1,9 @@
+info EST007 estimatesOverride names-in-section.ozen:17:1-21:2 args=["Carrot", "estimates.ingredients"]: estimates override
+info SCH009 criticalPath names-in-section.ozen:22:8-22:12 args=["2220 s"]: critical path
+info ASM010 estimatedDuration names-in-section.ozen:24:14-24:118 args=["simmer", "1140..1920 s", "heating"]: estimated duration
+estimates version={{ESTIMATES_VERSION}} sources=cdcPreventingFoodPoisoning,provisional
+result ok errors=0 warnings=0 infos=3
+exit 0
+warning SCH012 durationUnknown names-in-section.ozen:24:14-24:118 args=["simmer"]: duration unknown
+result ok errors=0 warnings=1 infos=0
+exit 0

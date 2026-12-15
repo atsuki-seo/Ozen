@@ -1,0 +1,25 @@
+// args: check
+// args: check --estimates off
+ingredient Taro : Vegetable, SkinEdible {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    thickness: 30..40 mm @source(cdcPreventingFoodPoisoning)
+    heating {
+      simmer {
+        heatUp: 3..5 min @source(cdcPreventingFoodPoisoning)
+        at: 10 mm @source(cdcPreventingFoodPoisoning)
+        soften: 8..12 min @source(cdcPreventingFoodPoisoning)
+      }
+    }
+  }
+}
+extend ingredient Carrot {
+  estimates {
+    thickness: 20..30 mm @source(cdcPreventingFoodPoisoning)
+  }
+}
+recipe stew {
+  ingredients { taro: 300 g, carrot: 1 pcs, water: 1 L }
+  let soft = [taro |> cut(dice, 10 mm), carrot |> peel |> cut(dice, 10 mm), water] |> simmer(until: doneness >= done)
+}
