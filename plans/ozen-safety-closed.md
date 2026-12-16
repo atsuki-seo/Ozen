@@ -39,11 +39,11 @@
 - Each task ends in a command whose result decides it. The goals `G-SC-*` (§5) check only what the plan reaches; they
   run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1): this plan
   adds `G-CORE-SAFETY-SWEEP` (CI, `checks`), `G-STD-ALLERGEN-DIRT` (lint) and unit tests of `G-CORE-UNIT`.
-- §2 has 24 decisions: 10 are settled by the owner's answers, the brief of the review or the repository's rules
-  (**[decided]**), 14 are **[open]** with a recommendation, its alternatives and the tasks whose content they change
-  (§7). P0-1 does not start until every one is decided. Plans A and B1 are written with their own open decisions
-  (A's D7 to D21, B1's D7 to D16); this plan assumes each was decided as recommended, and P0-1 takes the facts again
-  where one was not (§3.1).
+- §2 has 24 decisions, all **[decided]**: 10 were settled by the owner's answers, the brief of the review or the
+  repository's rules, and 14 (D6 to D13, D16, D17, D19 to D22) were decided by the owner as recommended on
+  2026-12-17, each with the alternatives set aside and its reason. P0-1 checks them again against the facts at the
+  range start (§3.1). Plans A and B1 were decided as recommended too (A's D7 to D21, B1's D7 to D16, 2026-12-17);
+  this plan rests on that, and P0-1 takes the facts again where one was carried out otherwise (§3.1).
 - The independent audit of the draft (34 findings, 32 taken, 2 answered; §5.3, end) added `buy`, the comparisons and
   `and`/`or`, the declarations that take a std ingredient's name, the order of the marks, the dependency's own
   `SAF008`, the CLI cases of the outputs not written, the layer of the estimates, and the sweep's own check of
@@ -115,7 +115,8 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 - **The wording of the new codes beyond what §4 states**: a person's reading (§8).
 - **The split of `core/src/sema.c`** (plan D) and the one judgement of units and people (plan E): later plans; this plan
   adds its code where the present functions are.
-- **The estimates' version**: the package `estimates` gains no definition, so it stays `0.4.0` (D2).
+- **The estimates' version**: the package `estimates` gains no definition here, so it stays at `0.5.0`, the version
+  plan G gave it (D2).
 
 ---
 
@@ -136,10 +137,12 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `scripts/bump-version.sh 0.9.0`, in the commit `Release 0.9.0` after the last `G-SC-SAME`; the tag `v0.9.0` at that
   commit runs `.github/workflows/release.yml`, and `G-REPO-RELEASE-PUBLISHED` (its `publish` job) and `gh release
   view v0.9.0` confirm it, as plan 8's P4-4 did. The std changes (D15: eight `leaves: allergen` removed and the dirt
-  `allergen` a lang item), so its version moves with `VERSION`. The package `estimates` gains no definition and
-  stays `0.4.0`; plan A's `G-REPO-EST-VERSION` checks it at the release commit. The commit after the tag (the end,
-  D24) removes the lines of `scripts/red-first-exceptions.txt` the tag made dead, as plan A's D10 asks of the plan
-  that pushes a release tag. (2026-12-17, the owner's Q7; the form of plan 8's D2.)
+  `allergen` a lang item), so its version moves with `VERSION`. The package `estimates` gains no definition here
+  and stays `0.5.0`, the version plan G raised it to when it removed the estimates' unused data, so `0.9.0` carries
+  the estimates `0.5.0`; plan A's `G-REPO-EST-VERSION` checks it at the release commit. The commit after the tag (the
+  end, D24) removes the lines of `scripts/red-first-exceptions.txt` the tag made dead, as plan A's D10 asks of the plan
+  that pushes a release tag. (2026-12-17, the owner's Q7; the form of plan 8's D2; the estimates' version as the
+  owner decided across plans G, B2 and F on 2026-12-17: G raises it to `0.5.0`, F's release `0.10.0` carries `0.6.0`.)
 
 ### D3. Goal prefix, range start, the comparison and the form of the goals [decided]
 
@@ -152,9 +155,9 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   §4.12's files. When plan A made standing goals of the time and of the personal paths (`G-CORE-SPEED`,
   `G-REPO-PUBLIC`), `G-SC-PUSH` runs them and this plan has no `*-TIME` or `*-PUBLIC` block; otherwise P0-1 copies
   B1's two blocks into §5 as `G-SC-TIME` and `G-SC-PUBLIC`. Likewise, if A made no `G-REPO-EST-VERSION`, P0-1 adds
-  plan 8's `G-LE-EST-VERSION` block as `G-SC-EST-VERSION` (wanting the range start's version, since the package's
-  definitions do not change), and if A made no `G-REPO-EXCEPTIONS`, the sweep's own stale-line rule (S86) is the
-  only gate of its list. The plan's goals run by hand at the tasks and the phase
+  plan 8's `G-LE-EST-VERSION` block as `G-SC-EST-VERSION` (wanting the range start's version, `0.5.0`, since the
+  package's definitions do not change), and if A made no `G-REPO-EXCEPTIONS`, the sweep's own stale-line rule (S86)
+  is the only gate of its list. The plan's goals run by hand at the tasks and the phase
   gates and leave with this file; the standing goals it adds are rows of `ci/goals.tsv` (§5.1). (2026-12-17, the form
   of plans 7, 8 and B1.)
 
@@ -174,10 +177,10 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   items of §1 "Out of scope" are left as they are and named in §8 where a person decides them. (2026-12-17, the
   review's split of R8.6: B2 is U6, all of it.)
 
-### D6. The stops in the fixed table [open]
+### D6. The stops in the fixed table [decided]
 
 - **Settled by Q1** (2026-12-17): every `SYN` error and every `MAC` code is fixed.
-- **Recommendation:** B1's `core/src/diag_fixed.def` gains a second row form, `OZNI_DIAG_FIXED_CATEGORY(CAT,
+- **Decision:** B1's `core/src/diag_fixed.def` gains a second row form, `OZNI_DIAG_FIXED_CATEGORY(CAT,
   "REASON")`, with two rows, `SYN` and `MAC`; `core/src/levels.c` treats a diagnostic whose category has a row as it
   treats a listed code. A new `SYN` or `MAC` code is fixed without a new row. `scripts/check-tables.py` refuses a
   category row whose category has no live code in `core/src/diag_codes.def` and a code row whose category already has
@@ -185,6 +188,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   The unit test `test_levels_fixed_stops` (`core/tests/unit/test_levels.c`) relaxes a `SYN003`, a `SYN018` and a
   `MAC003` by name, by category, by `--warn`, by an annotation and by an options block and wants each kept with one
   `SAF002`, and relaxes `NAM013` by name and wants it lowered (R8.4.3's row "U6 the stops cannot be relaxed").
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) one row per code (15 live `SYN` codes and 5 `MAC` codes, B1's row form only), with a rule of
   `check-tables.py` that every live code of `SYN` and `MAC` has a row: explicit, but a new code needs two lines in two
   tables. (b) fix only the codes that stop the checks (the parser's and the limits'), and leave `SYN018
@@ -192,12 +196,11 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   relaxed drops `SAF001`) then rests on `SAF008` alone.
 - **Reason:** Q1 names the categories; a category row keeps one fact in one place (U3) and covers a future code; the
   category `SYN` holds only errors and `MAC` only limits (§3), so no code is fixed by accident.
-- **Tasks it changes:** P1-2.
 
-### D7. The code that says a safety judgement cannot be made [open]
+### D7. The code that says a safety judgement cannot be made [decided]
 
 - **Settled by Q1** (2026-12-17): a new `SAF` code, an error that cannot be relaxed.
-- **Recommendation:** `OZNI_DIAG(SAF008, SAF, safetyUnknown, ERROR)`, appended after the last line of
+- **Decision:** `OZNI_DIAG(SAF008, SAF, safetyUnknown, ERROR)`, appended after the last line of
   `core/src/diag_codes.def` (`G-CORE-DIAG-APPEND`), with the arguments `[WHAT, CAUSE]`: `WHAT` is the food's name as
   the ingredients line or the type writes it (`Prok`, `Kidney`) or `diners` (D10), `CAUSE` the code of the diagnostic
   that removed the material (`NAM001`, `NAM023`, `TYP013`, …; the first when there are several, below). Its
@@ -208,16 +211,16 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   that does not exist, so it is printed as written), with a case of a new `renderers/test/sc-diag-kinds.test.mjs`
   (the form of `ls-diag-kinds.test.mjs`). When the causes lie in several files, the first is the first by the order
   the project loads its files (the project's modules, then the dependencies', then the std's), then by position.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) the name `materialUnknown` or `unjudged`; (b) one argument, the food, and the cause only in the
   message's span (the cause is then not machine-readable); (c) no new code: mark each causing diagnostic fixed in a
   safety context (Q1's rejected alternative).
 - **Reason:** the name says what the reader must know (safety, not judged); the cause in the arguments answers R8.7's
   weakness ("the message must name the cause"), so the reader goes to the one place to fix.
-- **Tasks it changes:** P2-1, P2-2.
 
-### D8. What makes a safety material unknown [open]
+### D8. What makes a safety material unknown [decided]
 
-- **Recommendation:** two rules, both structural, so that a new kind of error closes without a new rule (Q1, "a new
+- **Decision:** two rules, both structural, so that a new kind of error closes without a new rule (Q1, "a new
   error closes by itself"):
   - **A type that does not resolve**: a food whose type is unknown (`food.file == NONE`, `core/src/sema.c:760`–`:763`:
     `pork: Prok 200 g`, an implicit `prok: 200 g`, a dish's `food: Prok`).
@@ -233,6 +236,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   one inside an `estimates { … }` section, an `extend ingredient` or the estimates package, so `SAF008` is the same
   with the estimates on and off (the overview's layer rule). A recipe's own
   errors (a step's `TYP015`, an `LIN006`) mark nothing: they are not material (`+` is D20's, a list result D18's).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) a list of `(code, field)` pairs that break a material (`NAM023` in `props`, `TYP013` in
   `minDoneness`, …): narrower and exact, but each new error needs a line, which Q1's recommendation set aside;
   (b) mark the food only when the error lies in a field the safety checks read (`leaves`, `props.minDoneness`,
@@ -241,18 +245,17 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   the side table anyway.
 - **Reason:** the span of a diagnostic is the one link the core has between an error and a declaration (§3); a
   declaration with an error is one that cannot be trusted whole, and a food that does not use one is not marked.
-- **Tasks it changes:** P2-1.
 
-### D9. Where `SAF008` is reported [open]
+### D9. Where `SAF008` is reported [decided]
 
-- **Recommendation:** at the use, once per food and run: at the ingredients line (the line's span) of a recipe that
+- **Decision:** at the use, once per food and run: at the ingredients line (the line's span) of a recipe that
   holds a broken food or a food of unknown type, at a menu's `buy` of such a type (`buy Prok 200 g`), and at the
   `food:` of a dish. A recipe of a dependency is evaluated as the user's are, so its ingredients line gets its own
   `SAF008`, shown to the user since it is a `SAF` error (`levels.c:374`, as `packages/dep-saf-shown` shows a
   dependency's `SAF001`); the user's `make` of that recipe gets none, and the dependency's `PKG015` (D13) is the line
   in the user's own file. A declaration nobody uses gives no `SAF008`. The other safety judgements of a broken food are made as today with what
   is known (a `SAF001` of a food whose `minDoneness` is misspelt still follows from its `Hazard`), so `SAF008` adds an
-  error and never replaces one.
+  error and never replaces one. (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) at the declaration, once: one error per broken declaration, in the file of the error, and a
   declaration nobody uses gives one too. (c) also at the user's `make` of a dependency's recipe: the user's own file
   holds it, but one broken food gives two `SAF008`.
@@ -260,37 +263,36 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   judgement, but one error becomes many.
 - **Reason:** the user reads the error where the food is used, in their own file; one per food keeps the count of
   errors small (R8.7).
-- **Tasks it changes:** P2-1, P3-1.
 
-### D10. The diners of an options block with an error (N8-18) [open]
+### D10. The diners of an options block with an error (N8-18) [decided]
 
-- **Recommendation:** an options block (or a program's options type's block) is a declaration of D8's second rule for
+- **Decision:** an options block (or a program's options type's block) is a declaration of D8's second rule for
   its field `diners`: an error inside the block whose span is not inside another field (an unknown field such as
   `diner:` of `r08g`, `NAM013` at `core/src/sema.c:3207`–`:3210`), or inside `diners` (plan 7's fixed diagnostics of
   `Diner`), makes the run's diners unknown, and the run gets `SAF008 ["diners", CODE]` at the block's name, once. The
   other fields of the block (`cooks:`, `allow:`) do not break the diners: an error in `cooks:` stays relaxable.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) mark the unknown field's `NAM013` of an options block fixed (plan 7's per-diagnostic form):
   closes `r08g` but not the next field name; (b) every error of an options block gives `SAF008`.
 - **Reason:** an unknown field may be the diners misspelt, which the checker cannot tell; a field it knows is not.
-- **Tasks it changes:** P2-2.
 
-### D11. The requirements' `Allergen<k>` (L16) [open]
+### D11. The requirements' `Allergen<k>` (L16) [decided]
 
-- **Recommendation:** in a dish's `food:` and a recipe's result type, `Allergen<k>` reads `k` as a value of the std's
+- **Decision:** in a dish's `food:` and a recipe's result type, `Allergen<k>` reads `k` as a value of the std's
   `AllergenKind`, as a parent's `Allergen<k>` does: an unknown value is `TYP013 axisValue`, fixed as plan 7 fixed the
   parent's (`report_kept`, `core/src/defcheck.c:98`–`:104`); a food matches `Allergen<k>` when its allergen kinds
   (`food_allergens`, `core/src/sema.c:3527`) hold `k`, and `Allergen` without an argument when it has any. A food that
   does not match is `TYP019 outputMismatch` as for any other trait. `defs/trait-arg-not-enum`'s `food: Allergen<wheet>`
   becomes `TYP013`, and a dish `food: Allergen<egg>` given `Naan` becomes `TYP019` (probe `b2now/l16`).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** refuse `Allergen<…>` with an argument in a requirement (a new error), since no golden or sample uses
   it but `defs/trait-arg-not-enum`.
 - **Reason:** U1 (one meaning of `Allergen<k>`): the parent's and the requirement's read the same enum.
-- **Tasks it changes:** P2-3.
 
-### D12. The std's ingredients shadowed (Q4) [open]
+### D12. The std's ingredients shadowed (Q4) [decided]
 
 - **Settled by Q4** (2026-12-17): an `ingredient` with the name of a std ingredient is an error that cannot be relaxed.
-- **Recommendation:** the code is `NAM024 reservedName` (plan 7's code for `AllergenKind`, `core/src/resolve.c:486`),
+- **Decision:** the code is `NAM024 reservedName` (plan 7's code for `AllergenKind`, `core/src/resolve.c:486`),
   with the arguments `[NAME]`, at the declaration, in place of `NAM006 localOverride`, and listed in the fixed table
   by code (`OZNI_DIAG_FIXED(NAM024, …)`), which also fixes the reserved lang items. It covers a declaration of any
   kind of a project or a dependency whose name is that of a std ingredient (`ingredient Carrot`, and `dish Onion` of
@@ -301,19 +303,19 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   shadowed (traits, dirts, rules, actions, enums) keep `NAM006`. The goldens whose input takes a std ingredient's
   name change (§3): the two of `safety/` rename their `Egg` to `HouseEgg`, since what they check is the allergen
   bowl, not the override; `dish/ingredient-name` and `langitems/other-name-override` take the new error.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) a new code `NAM025 stdIngredientShadowed`: a message of its own, one more code; (b) extend the
   rule to the std's dirts and traits whose descendants carry `Hazard` or `Allergen` (U6 asks it; Q4 does not; P5-1
   measures what it would close, §8); (c) only an `ingredient` declaration: `dish Onion` then still hides the std's
   food.
 - **Reason:** the phrase of `NAM024` already says "a name the compiler knows, so a definition outside std cannot take
   it", which is what Q4 decides; one code for one rule.
-- **Tasks it changes:** P2-4.
 
-### D13. A dependency's errors in one line (Q3) [open]
+### D13. A dependency's errors in one line (Q3) [decided]
 
 - **Settled by Q3** (2026-12-17): a dependency with errors makes the user's result an error, with one line naming the
   dependency and the count, that cannot be relaxed; its warnings and infos stay hidden.
-- **Recommendation:** a new code `OZNI_DIAG(PKG015, PKG, dependencyErrors, ERROR)`, appended after D7's `SAF008`, with
+- **Decision:** a new code `OZNI_DIAG(PKG015, PKG, dependencyErrors, ERROR)`, appended after D7's `SAF008`, with
   the arguments `[PACKAGE, COUNT]`, listed in the fixed table, at the `requires` entry of the user's `package.ozen`
   that names the package (or at the start of the first file of the project when the package is reached only through
   another dependency), one per dependency with at least one error. `COUNT` counts the dependency's diagnostics whose
@@ -324,12 +326,11 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   dependency's diagnostics they count, either way (`--allow` does not lower the count, and `--deny` or `--strict`
   does not raise a warning into it), since the dependency's own annotations decided them. Each package counts its
   own diagnostics only: a package reached by two paths gives one line, and an indirect dependency's errors are its
-  own line, not part of the package between.
+  own line, not part of the package between. (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) hide every diagnostic of the dependency, its `SAF` errors too, behind the one line: shorter, but
   a dependency's unsafe recipe is then not named; (b) show every error of the dependency (Q3's rejected alternative).
 - **Reason:** the user cannot fix the dependency, but must know their result rests on a broken one (U6); the line is
   where the dependency is named.
-- **Tasks it changes:** P3-1.
 
 ### D14. The allergen kinds as a set (I8-1) [decided]
 
@@ -356,33 +357,31 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `Allergen` (R8.4.3: "no hand-written `leaves: allergen` in the std"). (2026-12-17, the owner's Q5; the lang item and
   the lint's place by the form of plan 8's `uncovered` and B1's `duplicates`.)
 
-### D16. Which foods the dirt from the trait reaches [open]
+### D16. Which foods the dirt from the trait reaches [decided]
 
-- **Recommendation:** every food with allergen kinds, whatever gave them: its declaration's parents, a trait's parents
+- **Decision:** every food with allergen kinds, whatever gave them: its declaration's parents, a trait's parents
   (`Gluten : Allergen<wheat>`), the contents of a mixture or a `contains` type (`Mixture<contains Naan, …>`, whose
   allergens `combine` carries), and a part. So a `mix([torn, leaf])` of `Naan` and lettuce in a bowl gets the bowl
   washed before an allergic diner's food (probe `b2now/mix-list-naan`: no wash at the range start), as `mix(torn)` of
-  `Naan` alone does.
+  `Naan` alone does. (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** only the foods whose declaration has `Allergen<k>` (the std's eight and their like): the smallest
   change, but a mixture of an allergen food leaves no allergen dirt, the hole the probe shows.
 - **Reason:** the safety judgement of the plate already reads a mixture's allergens (`SAF004` on `Mixture`); the wash
   must read the same set (U1).
-- **Tasks it changes:** P4-2.
 
-### D17. A bound alternative of `choose` (N8-11) [open]
+### D17. A bound alternative of `choose` (N8-11) [decided]
 
-- **Recommendation:** a food made by `make` carries the range of IR nodes its recipe produced (`food` gains
+- **Decision:** a food made by `make` carries the range of IR nodes its recipe produced (`food` gains
   `ir_from`, `ir_to`, set by `eval_make`, `core/src/sema.c:7378`, kept by `ozni_sema_food_copy`); `eval_choose`
   (`:7929`–`:7969`) takes that range for an alternative that produced no node of its own (a name bound by an earlier
   `let`), so the `pick_range` of the allergic diner covers the bound recipe's steps and `task_targets`
   (`core/src/plan.c:288`–`:316`) gives them `allergicPerson(k)`. An alternative bound to a food not made by `make`
-  (an ingredient) keeps no range, as today.
+  (an ingredient) keeps no range, as today. (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (b) `task_targets` reads the steps upstream of the chosen alternative's node (`choice_opt.irn`) by
   the IR's dependencies instead of a range: also covers a step shared by two alternatives, but changes how every pick
   is targeted.
 - **Reason:** the smallest change that makes the bound and the written alternative the same (probe `b2now/choose-bound`:
   `lunch1` and `lunch3` print the same IR but schedule differently); (b) is a wider rule for a case no input has.
-- **Tasks it changes:** P4-3.
 
 ### D18. A `make` whose recipe ends in a list (N8-8) [decided]
 
@@ -391,20 +390,19 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `Nothing`. `TYP019`'s second argument names the list's type (`:7347`–`:7358` printed it empty). (2026-12-17, the
   review's R8.5 row of N8-8, "carry each item's allergens", which the brief names.)
 
-### D19. A plate whose value is not a food [open]
+### D19. A plate whose value is not a food [decided]
 
-- **Recommendation:** `plate_allergens` (`core/src/sema.c:6631`) judges the allergens of every food a plate's value
+- **Decision:** `plate_allergens` (`core/src/sema.c:6631`) judges the allergens of every food a plate's value
   holds when the value is a list or a tuple, besides its `TYP015 ["Food", "List"]`: `let both = [x, y]` plated with
   an allergic diner gives `SAF004` beside the `TYP015`, so `--allow type` leaves the `SAF004` (probe
-  `b2now/plate-list`: `result ok` at the range start).
+  `b2now/plate-list`: `result ok` at the range start). (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** make the plate's `TYP015` fixed when the value holds a food with allergens (the per-diagnostic form).
 - **Reason:** the judgement, not the type error, is what must survive; the same rule as D9 (the other judgements are
   made with what is known).
-- **Tasks it changes:** P4-4.
 
-### D20. Arithmetic on foods (N8-3, L4) [open]
+### D20. Arithmetic on foods (N8-3, L4) [decided]
 
-- **Recommendation:** a new code `OZNI_DIAG(TYP043, TYP, foodArithmetic, ERROR)`, appended after `PKG015`, listed in the
+- **Decision:** a new code `OZNI_DIAG(TYP043, TYP, foodArithmetic, ERROR)`, appended after `PKG015`, listed in the
   fixed table, with the arguments `[OPERATOR, KIND]` (`["+", "Food"]`), at the expression, for every binary operator
   (`+`, `-`, `*`, `/`, the comparisons `==`, `!=`, `<`, `<=`, `>`, `>=`, and `and`, `or`) with an operand that is a
   food, a list or a choice, but a food divided by a quantity (`divide_food`, `core/src/sema.c:5062`–`:5064`); `KIND`
@@ -413,17 +411,17 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   drop a food as `+` does (`mix(miso == pork)` relaxed by `--allow unended` loses the raw pork's `SAF001`, audit
   probe). Its phrase: "{ $arg1 } does not combine foods; use mix([a, b]) or another action". `args/range-reversed-size`
   (`mix(diced + carrotDice)`) and `diag/depth-exceeded` (`rice + rice + rice + rice`) change (§3).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** `TYP015 type ["Quantity", "Food"]` with the per-diagnostic fixed mark (`fixed_at`): no new code, but
   `TYP015` would be fixed in one context and relaxable in the others.
 - **Reason:** a fault of its own gets a code of its own, as plans 2 to 8 did; fixed because the dropped food's safety
   judgements are lost when it is relaxed (N8-3).
-- **Tasks it changes:** P4-5.
 
-### D21. The sweep: one tool, its kinds and B1's sweep [open]
+### D21. The sweep: one tool, its kinds and B1's sweep [decided]
 
 - **Settled by R8.4.3** (2026-12-17): the sweep of the safety material runs in CI as `G-CORE-SAFETY-SWEEP`; it passes
   with 0 silent losses, each exception a line with its reason.
-- **Recommendation:** one tool, `tests/props/safety_sweep.py --ozen build/core-gcc-release/ozen`, beside the property
+- **Decision:** one tool, `tests/props/safety_sweep.py --ozen build/core-gcc-release/ozen`, beside the property
   tests (`G-CORE-PROPS`'s form and plan A's self-test of them), whose last line is `safety_sweep: N cases, M mutants,
   S silent, E excused, K closed`. It takes B1's `G-DU-SWEEP` kinds (eleven) and the review's (§4.13's table), runs each
   golden's `check` lines and each sample's runs that show a safety judgement, and judges each mutant as is and with
@@ -434,22 +432,21 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `ozen` (a script that prints fixed JSON) and wants a silent mutant found, an excused one excused, a stale line
   failing and an empty tree failing. The row has the gate `plan:plans/ozen-safety-closed.md` from P1-1 and `checks`
   from P5-1. Its wall time in CI is recorded at P1-1 (§3.1); over 10 minutes, it moves to its own job of
-  `ci/jobs.txt` (§10, R2).
+  `ci/jobs.txt` (§10, R2). (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) extend B1's `G-DU-SWEEP` block into a script and keep the kinds of each plan apart: two
   places to add a kind; (b) a tool under `scripts/` (`scripts/safety-sweep.py`): the property tests already have the
   harness, the `--ozen` form and A's self-test.
 - **Reason:** R8.7 warns that a new syntax needs a new kind; one list of kinds in one tool is the place to add it.
-- **Tasks it changes:** P1-1, P5-1.
 
-### D22. A wash made lighter counts as lost [open]
+### D22. A wash made lighter counts as lost [decided]
 
-- **Recommendation:** the sweep compares wash tasks by `(resource, method, dirt)`, not by their number, so a mutant
+- **Decision:** the sweep compares wash tasks by `(resource, method, dirt)`, not by their number, so a mutant
   whose wash becomes a `rinse` (the findings' `n17-leaves-dup`: `wash board#1 after rawMeat` becomes `rinse board#1
   after odor`) or whose allergen kind changes counts as a lost judgement.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** count the wash tasks only (the review's sweep): the "rinse" case is then missed, as the findings
   noted.
 - **Reason:** a lighter wash after raw meat is the unsafe side (U6); the findings named it as the sweep's gap.
-- **Tasks it changes:** P1-1.
 
 ### D23. The dependency golden's table [decided]
 
@@ -477,8 +474,9 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
-  and moves with them (P0-1 takes them again). The probes are the findings' inputs run again on that build (same
-  outputs as the findings) and inputs written for this plan.
+  and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
+  The probes are the findings' inputs run again on that build (same outputs as the findings) and inputs written for
+  this plan.
 - **The order of a check** (`core/src/check.c:58`–`:79`): `ozni_project_load` parses, resolves and runs
   `ozni_defcheck` (`core/src/resolve.c:1873`); `ozni_sema_run` runs only when `!pr.syntax_errors && !c.limit_hit`
   (`check.c:67`; the JSON path `:134`); `ozni_apply_levels` (`core/src/levels.c:306`) then sets each diagnostic's
@@ -608,10 +606,12 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 ### 3.1 To confirm at the start of a phase
 
 - P0-1: that plans A, G and B1 ended (`grep -c 'ozen-gate-exceptions.md\|ozen-docs-one-place.md\|ozen-duplicates.md'
-  plans/README.md` is 3) and that `v0.8.0` is the newest tag; how their open decisions were decided (A's D7 line
-  form, D10 red-first form, D11 the list of lists, D12 the comparison's rules, D13 and D15 standing goals; B1's D7 the
-  fixed table's form, D8 the walk, D9 what is read after a key twice); where one was not decided as recommended, the
-  §2, §4 and §5 of this file are corrected in the same commit; the facts of §3 at the range start (line numbers that
+  plans/README.md` is 3), that `v0.8.0` is the newest tag and that `estimates/package.ozen` is `0.5.0` (plan G); that
+  their decisions, all decided as recommended on 2026-12-17, were carried out as written (A's D7 line form, D10
+  red-first form, D11 the list of lists, D12 the comparison's rules, D13 and D15 standing goals; B1's D7 the fixed
+  table's form, D8 the walk, D9 what is read after a key twice); where one was carried out otherwise, the §2, §4 and
+  §5 of this file are corrected in the same commit; this plan's own decisions (decided on 2026-12-17) checked again
+  against the facts at the range start; the facts of §3 at the range start (line numbers that
   moved are corrected).
 - P1-1: the sweep's wall time on the `checks` runner (the first push's run) and its cases, mutants and silent losses
   at the range start, recorded in §3 (the baseline that Phases 2 to 4 lower).
@@ -852,7 +852,8 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   (`G-SC-SURFACE`).
 - **S94** `VERSION` and `stdlib/package.ozen` are `0.9.0` at the commit of the tag `v0.9.0`, and the release
   `v0.9.0` is published with its assets (`G-SC-RELEASE`, `G-REPO-RELEASE-PUBLISHED`).
-- **S95** `estimates/package.ozen` stays `0.4.0` (`G-REPO-EST-VERSION`, plan A).
+- **S95** `estimates/package.ozen` stays `0.5.0`, the version plan G gave it, so `0.9.0` carries the estimates
+  `0.5.0` (`G-REPO-EST-VERSION`, plan A).
 - **S96** `build` of `samples/T1` and `check` of `tests/golden/menus/output-contains.ozen` take at most 1.5 times as
   long as at `v0.8.0` (`G-CORE-SPEED`, plan A).
 
@@ -1262,7 +1263,7 @@ kinds in `renderers/lib/names.mjs` with a case of `renderers/test/sc-diag-kinds.
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | With every decision of §2 decided: commit this file and the overview item (``- `plans/ozen-safety-closed.md`: safety closed, a judgement that cannot be made is a fixed error, and the release 0.9.0 (plan B2); goals `G-SC-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's blocks added if plan A made no standing goals of the time and the personal paths) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-safety-closed.md` is 24, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-safety-closed.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-safety-closed.md` is 24; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-SC-LINT` |
+| P0-1 | Every decision of §2 was decided on 2026-12-17; P0-1 checks them again against the facts at the range start (§3.1). Commit this file and the overview item (``- `plans/ozen-safety-closed.md`: safety closed, a judgement that cannot be made is a fixed error, and the release 0.9.0 (plan B2); goals `G-SC-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's blocks added if plan A made no standing goals of the time and the personal paths) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-safety-closed.md` is 24, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-safety-closed.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-safety-closed.md` is 24; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-SC-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-SC-CI` |
 
 ### Phase 1 — the stops and the sweep
@@ -1330,21 +1331,21 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-safety-closed.md | grep '^- ' | grep -v
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2; D21, D22 | `tests/props/safety_sweep.py`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt`, `scripts/check-gates.py` (the list's key), `ci/goals.tsv` (`G-CORE-SAFETY-SWEEP`), `docs/gates.md`, this file (§3) |
-| P1-2 | P0-2; D6 | `core/src/diag_fixed.def`, `core/src/levels.c`, `core/tests/unit/test_levels.c`, `core/tests/unit/tests.def`, `tests/golden/levels/stops-*`, `tests/golden/packages/dep-syntax-fixed/`, `tests/cli/sc-stops-fixed.sh`, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `tools/refgen/refgen.py`, `scripts/test-refgen.sh`, `reference/diagnostics.md`, `reference/ai-guide.md`, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P1-1 | P0-2 | `tests/props/safety_sweep.py`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt`, `scripts/check-gates.py` (the list's key), `ci/goals.tsv` (`G-CORE-SAFETY-SWEEP`), `docs/gates.md`, this file (§3) |
+| P1-2 | P0-2 | `core/src/diag_fixed.def`, `core/src/levels.c`, `core/tests/unit/test_levels.c`, `core/tests/unit/tests.def`, `tests/golden/levels/stops-*`, `tests/golden/packages/dep-syntax-fixed/`, `tests/cli/sc-stops-fixed.sh`, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `tools/refgen/refgen.py`, `scripts/test-refgen.sh`, `reference/diagnostics.md`, `reference/ai-guide.md`, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P1-3 | P1-1, P1-2 | this file (§9) |
-| P2-1 | P1-3; D7, D8, D9 | `core/src/diag_codes.def`, `core/src/safety.c`, `core/src/safety.h`, `core/tests/unit/test_safety.c`, `core/tests/unit/tests.def`, `tests/cli/sc-safety-unknown.sh`, `core/src/resolve.h`, `core/src/run.c`, `core/src/sema.c`, `core/src/sema_int.h`, `core/CMakeLists.txt`, `core/README.md`, `scripts/layers.txt`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/safety/unknown-*`, `tests/golden/safety/unknown-cause-files/`, the expected outputs §3.1 lists, `scripts/red-first-exceptions.txt`, this file (§3, §4.16, §9) |
-| P2-2 | P2-1; D10 | `core/src/safety.c`, `core/src/sema.c`, `tests/golden/safety/options-diners-typo*`, `tests/golden/config/options-cooks-error.*`, the expected outputs of plan 7's diner goldens, `scripts/red-first-exceptions.txt`, this file (§9) |
-| P2-3 | P2-2 (both change `core/src/sema.c`); D11 | `core/src/defcheck.c`, `core/src/sema.c`, `core/src/state.c`, `tests/golden/safety/requirement-allergen.*`, `tests/golden/defs/trait-arg-not-enum.out`, this file (§9) |
-| P2-4 | P2-1 (the fixed table's reader); D12 | `core/src/resolve.c`, `core/src/diag_fixed.def`, `tests/golden/names/std-ingredient-reserved.*`, `tests/golden/names/reserved-fixed.*`, `tests/golden/packages/dep-shadow-std/`, `tests/golden/dish/ingredient-name.out`, `tests/golden/langitems/other-name-override.out`, `tests/golden/langitems/reserved-each-kind.out` (unchanged; read), `tests/golden/safety/allergen-bowl.*`, `tests/golden/safety/allergen-in-portion.*`, `reference/diagnostics.md`, `reference/ai-guide.md`, this file (§9) |
+| P2-1 | P1-3 | `core/src/diag_codes.def`, `core/src/safety.c`, `core/src/safety.h`, `core/tests/unit/test_safety.c`, `core/tests/unit/tests.def`, `tests/cli/sc-safety-unknown.sh`, `core/src/resolve.h`, `core/src/run.c`, `core/src/sema.c`, `core/src/sema_int.h`, `core/CMakeLists.txt`, `core/README.md`, `scripts/layers.txt`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/safety/unknown-*`, `tests/golden/safety/unknown-cause-files/`, the expected outputs §3.1 lists, `scripts/red-first-exceptions.txt`, this file (§3, §4.16, §9) |
+| P2-2 | P2-1 | `core/src/safety.c`, `core/src/sema.c`, `tests/golden/safety/options-diners-typo*`, `tests/golden/config/options-cooks-error.*`, the expected outputs of plan 7's diner goldens, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P2-3 | P2-2 (both change `core/src/sema.c`) | `core/src/defcheck.c`, `core/src/sema.c`, `core/src/state.c`, `tests/golden/safety/requirement-allergen.*`, `tests/golden/defs/trait-arg-not-enum.out`, this file (§9) |
+| P2-4 | P2-1 (the fixed table's reader) | `core/src/resolve.c`, `core/src/diag_fixed.def`, `tests/golden/names/std-ingredient-reserved.*`, `tests/golden/names/reserved-fixed.*`, `tests/golden/packages/dep-shadow-std/`, `tests/golden/dish/ingredient-name.out`, `tests/golden/langitems/other-name-override.out`, `tests/golden/langitems/reserved-each-kind.out` (unchanged; read), `tests/golden/safety/allergen-bowl.*`, `tests/golden/safety/allergen-in-portion.*`, `reference/diagnostics.md`, `reference/ai-guide.md`, this file (§9) |
 | P2-5 | P2-3, P2-4 | this file (§9) |
-| P3-1 | P2-5; D9, D13 | `core/src/diag_codes.def`, `core/src/diag_fixed.def`, `core/src/levels.c`, `core/src/sema.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `core/src/safety.c`, `tests/golden/packages/dep-*`, `tests/golden/bundle/dep-error-bundled/`, `tests/cli/sc-dep-error-bundle.sh`, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P3-1 | P2-5 | `core/src/diag_codes.def`, `core/src/diag_fixed.def`, `core/src/levels.c`, `core/src/sema.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `core/src/safety.c`, `tests/golden/packages/dep-*`, `tests/golden/bundle/dep-error-bundled/`, `tests/cli/sc-dep-error-bundle.sh`, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P3-2 | P3-1 | this file (§9) |
 | P4-1 | P3-2 | `core/src/sema.c`, `core/src/sema_int.h`, `core/src/plan.c`, `core/src/plan.h`, `core/src/plan_out.c`, `tests/golden/wash/allergen-long-dirt.*` |
-| P4-2 | P4-1; D16 | `core/src/lang_items.def`, `core/src/sema.c`, `stdlib/prelude.ozen`, `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `ci/goals.tsv` (`G-STD-ALLERGEN-DIRT`), `reference/std.md`, `tests/golden/wash/allergen-*`, `tests/golden/names/dirt-allergen-reserved.*`, the expected outputs §3.1 lists for P4-2, this file (§9) |
-| P4-3 | P4-2 (both change `core/src/sema.c`); D17 | `core/src/sema.c`, `core/src/sema_int.h`, `tests/golden/wash/choose-bound*`, `scripts/red-first-exceptions.txt`, this file (§9) |
-| P4-4 | P4-3 (`eval_make`); D19 | `core/src/sema.c`, `tests/golden/safety/make-list-allergen.*`, `tests/golden/safety/plate-list-allergen.*`, this file (§9) |
-| P4-5 | P4-4 (`core/src/sema.c`); D20 | `core/src/diag_codes.def`, `core/src/diag_fixed.def`, `core/src/sema.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/args/food-arithmetic.*`, `tests/golden/args/quantity-arithmetic.*`, `tests/golden/args/range-reversed-size.out`, `tests/golden/diag/depth-exceeded.out`, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P4-2 | P4-1 | `core/src/lang_items.def`, `core/src/sema.c`, `stdlib/prelude.ozen`, `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `ci/goals.tsv` (`G-STD-ALLERGEN-DIRT`), `reference/std.md`, `tests/golden/wash/allergen-*`, `tests/golden/names/dirt-allergen-reserved.*`, the expected outputs §3.1 lists for P4-2, this file (§9) |
+| P4-3 | P4-2 (both change `core/src/sema.c`) | `core/src/sema.c`, `core/src/sema_int.h`, `tests/golden/wash/choose-bound*`, `scripts/red-first-exceptions.txt`, this file (§9) |
+| P4-4 | P4-3 (`eval_make`) | `core/src/sema.c`, `tests/golden/safety/make-list-allergen.*`, `tests/golden/safety/plate-list-allergen.*`, this file (§9) |
+| P4-5 | P4-4 (`core/src/sema.c`) | `core/src/diag_codes.def`, `core/src/diag_fixed.def`, `core/src/sema.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/args/food-arithmetic.*`, `tests/golden/args/quantity-arithmetic.*`, `tests/golden/args/range-reversed-size.out`, `tests/golden/diag/depth-exceeded.out`, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P4-6 | P4-5 | this file (§9) |
 | P5-1 | P4-6 | `scripts/safety-sweep-exceptions.txt`, `ci/goals.tsv`; for a fault it finds, the files of the part it concerns and a golden |
 | P5-2 | P4-6 | `reference/language.md`, `reference/std.md` |
@@ -1393,8 +1394,9 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   side Q1 chose; the error names its cause, and fixing that error removes both.
 - **R4. A dependency's author sees nothing new**: `PKG015` is shown to the user, not in the dependency's own check,
   which already shows its errors; no change there.
-- **R5. Plans A and B1 decided otherwise**: this plan rests on A's line forms and B1's fixed table; P0-1 reads both
-  (§3.1) and corrects §2, §4 and §5 before the range starts.
+- **R5. Plans A and B1 carried out otherwise**: their decisions were taken as recommended (2026-12-17), and this plan
+  rests on A's line forms and B1's fixed table as built; P0-1 reads both (§3.1) and corrects §2, §4 and §5 before the
+  range starts.
 - **R6. The sweep's reach**: the kinds are text patterns; a safety material written in a form no kind matches is
   held by the goldens alone. A new syntax of a safety material adds a kind to `tests/props/safety_sweep.py` (R8.7);
   P5-3's audit reads the kinds against `core/src/fields.def`'s safety fields.
