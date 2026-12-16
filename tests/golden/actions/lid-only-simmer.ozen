@@ -1,0 +1,49 @@
+// args: check
+recipe simmered {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
+}
+recipe boiled {
+  ingredients {
+    pork: 200 g
+    water: Water 1000 ml
+  }
+  let cooked = boil(pork, boilWater(water), 10 min, lid: covered)
+}
+recipe boiledFromCold {
+  ingredients {
+    potato: 1 pcs
+    water: Water 1000 ml
+  }
+  let cooked = boilFromCold(peel(potato), water, 20 min, lid: covered)
+}
+recipe parboiled {
+  ingredients {
+    carrot: 1 pcs
+    water: Water 1000 ml
+  }
+  let blanched = parboil(peel(carrot), boilWater(water), 5 min, lid: covered)
+}
+recipe fried {
+  ingredients {
+    pork: 200 g
+  }
+  let cooked = fry(pork, 3 min, lid: covered)
+}
+recipe deepFried {
+  ingredients {
+    chicken: 300 g
+    oil: 500 ml
+  }
+  let fried = deepFry(chicken |> cut(biteSize), oil, 5 min, lid: covered)
+}
+recipe gohan {
+  ingredients {
+    rice: 300 g
+    water: Water 400 ml
+  }
+  let cooked = cookRice(soak(wash(rice)), water, lid: covered)
+}
