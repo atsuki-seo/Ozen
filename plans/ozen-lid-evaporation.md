@@ -745,6 +745,7 @@ repository root, by hand, at the tasks and phase gates of §6.
 LE=plans/ozen-lid-evaporation.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$LE")
 - Phase gate P0: push `3cd41561` (the start); ci.yml run 49679327300 and agents.yml run 49679327468 succeeded.
+- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-LE-SAME` `compare: 2508 contexts, 78873 runs, 0 differ, 21 allowed, 0 stale`; `G-LE-SURFACE` `surface: 0 0 0`; `G-LE-TIME` `time: ok`; `G-LE-PUBLIC` `public: 0 0`; push `cf3d3f9c`; ci.yml run 49684461659 and agents.yml run 49684461652 succeeded.
 w=$(mktemp -d)
 scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null
 git worktree add --detach "$w/start" "$START" >/dev/null
