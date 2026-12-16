@@ -293,6 +293,47 @@ the target on that axis, in the order of the leaves; the JSON IR names its type 
 estimates does not change the choice. A step with `until:` and no time takes its time from the
 [estimates](estimates.md#the-time-of-until-asm010).
 
+`simmer` can say whether its pot is covered: `lid: covered` or `lid: uncovered`, the values of
+the std's `enum Lid`. Its parameter is `lid: Lid? = none`, so a `simmer` that writes no lid, or
+writes `lid: none`, does not say, and with the record checks on (`--record`) it is not asked for
+one: a lid left out gets no `defaultArgument` (REC002) and no slot in the record
+([Records](#records)). The lid changes no type, state, amount, time or schedule; the rendered
+recipe says it. A name that is no value of `Lid` is `undefined` (NAM001), a value of another enum
+`axisValue` (TYP013), and `lid:` on another action `unknownArgument` (NAM013).
+
+<!-- file: pots.ozen -->
+```ozen
+recipe twoPots {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    a: Water 200 ml
+    b: Water 200 ml
+  }
+  let onionSoup = simmer([onion |> peel |> cut(slice, 3 mm), a], 10 min, lid: covered)
+  let carrotSoup = simmer([carrot |> peel |> cut(rollCut, 20 mm), b], 15 min, lid: uncovered)
+  let soup = mix([onionSoup, carrotSoup])
+}
+```
+
+<!-- run: ozen render --kind recipe --lang en pots.ozen -->
+```text
+# two pots
+
+## Ingredients
+- onion, 1
+- carrot, 1
+- water, 200 ml
+- water, 200 ml
+
+## Steps
+1. Peel onion, then cut into slices (3 mm).
+2. Cover and simmer onion, water over low heat for 10 min.
+3. Peel carrot, then cut into rolling wedges (20 mm).
+4. Simmer carrot, water uncovered over low heat for 15 min.
+5. Mix onion, water, carrot, water.
+```
+
 ## Ending values
 
 Every value of a recipe or a menu ends exactly once. A value ends when it is:
