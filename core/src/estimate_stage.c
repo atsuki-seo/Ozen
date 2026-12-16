@@ -110,7 +110,7 @@ static void estimate_evaporation(sema *s, ozni_est_request *r) {
   if (!e.found) {
     return;
   }
-  ozni_str args[3] = {S(s, r->action), ozni_estimate_seconds(s->c, r->time), ozni_estimate_seconds(s->c, e.range)};
+  ozni_str args[3] = {S(s, r->action), ozni_estimate_seconds(s->c, r->time), ozni_estimate_minutes(s->c, e.range)};
   if (emit(s, r, OZNI_D_EST_liquidBoilsAway, args, 3)) {
     ozni_estimates_note(s->c, &e.used);
   }

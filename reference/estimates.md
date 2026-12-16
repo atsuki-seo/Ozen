@@ -281,8 +281,10 @@ of those liquids to the boil added as for the time of `until:`. The volumes are 
 checked recipe, so `--servings` scales them; the kitchen's calibration is not read. If the
 written time's lower end, rounded down to a whole second, is above the boil-away time's upper
 end, rounded up to a whole second, the step is `EST015 liquidBoilsAway`, a warning, with the
-action, the written time and the boil-away time, both in whole seconds as for `ASM010`. A step
-gets at most one `EST015`.
+action, the written time in whole seconds, and the boil-away time rounded outward, each end of a
+minute or more to a whole minute and a shorter end to a whole second, so that a renderer prints it
+in the unit of a written time; the comparison reads the boil-away time to the second. A step gets
+at most one `EST015`.
 
 A lid `covered`, not written or written `lid: none` is not judged: the estimates do not take an
 open pot for a recipe that does not say so. Nor is a step with `until:` and no time, whose time is
@@ -296,9 +298,9 @@ action whose parameter of the std's `Lid` has another name is judged.
 
 An onion cut `cut(slice, 3 mm)` simmered uncovered with `500 ml` of water at `heat: low` keeps
 its water for `500 ml ÷ 2..8 ml/min = 62.5..250 min`, and its rise adds `0.5 L × 8..15 min/L =
-4..7.5 min`: simmered for `258 min`, it is `EST015` with `simmer`, `15480 s` and `3990..15450 s`;
-for `257.5 min` or `250..260 min`, nothing. The same onion already simmered adds no rise, so
-`251 min` is `EST015` with `15060 s` and `3750..15000 s`.
+4..7.5 min`, so `66.5..257.5 min`: simmered for `258 min`, it is `EST015` with `simmer`, `15480 s`
+and `3960..15480 s` (`66..258 min`); for `257.5 min` or `250..260 min`, nothing. The same onion
+already simmered adds no rise, so `251 min` is `EST015` with `15060 s` and `3720..15000 s`.
 
 <!-- file: broth.ozen -->
 ```ozen
@@ -314,7 +316,7 @@ recipe broth {
 <!-- run: ozen check broth.ozen -->
 ```text
 info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: critical path
-warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3960..15480 s"]: liquid boils away
 estimates version=0.3.0 sources=provisional
 result ok errors=0 warnings=1 infos=1
 ```

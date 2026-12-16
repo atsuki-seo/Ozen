@@ -446,8 +446,7 @@ void ozni_estimates_note(ozni_ctx *c, const ozni_est_sources *used) {
   }
 }
 
-ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v) {
-  ozni_rat lo = ozni_rat_floor(v.lo), hi = ozni_rat_ceil(v.hi);
+static ozni_str seconds_text(ozni_ctx *c, ozni_rat lo, ozni_rat hi) {
   ozni_buf b = {.a = c->allocator};
   put_whole(&b, lo);
   if (ozni_rat_cmp(lo, hi) != 0) {
@@ -461,6 +460,21 @@ ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v) {
   }
   ozni_buf_discard(&b);
   return ozni_intern_get(c->names, range);
+}
+
+ozni_str ozni_estimate_seconds(ozni_ctx *c, ozni_ival v) {
+  return seconds_text(c, ozni_rat_floor(v.lo), ozni_rat_ceil(v.hi));
+}
+
+ozni_str ozni_estimate_minutes(ozni_ctx *c, ozni_ival v) {
+  ozni_rat lo = ozni_rat_floor(v.lo), hi = ozni_rat_ceil(v.hi);
+  if (lo.num >= 60) {
+    lo.num -= lo.num % 60;
+  }
+  if (hi.num >= 60 && hi.num % 60 != 0 && hi.num <= INT64_MAX - 60) {
+    hi.num += 60 - hi.num % 60;
+  }
+  return seconds_text(c, lo, hi);
 }
 
 uint16_t ozni_estimate_used(ozni_ctx *c, const ozni_est_until *e, ozni_str action, ozni_str *args) {
