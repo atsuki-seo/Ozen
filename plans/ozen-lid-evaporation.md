@@ -499,6 +499,20 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   `not-recorded*`, …).
 - `spec/coverage/std-lists.yaml` lists axes and their values, actions, aliases, an ingredient, a unit, traits and a
   capability, no enum (`Heat` and `Cue` are in no list), so `G-STD-LISTS` asks nothing for `enum Lid` (§3.1).
+- Confirmed by P3-2 (§3.1): `std_heat` reads a parameter's type node as written, so it does not see through `?`; the
+  lid is found through `base_type` (`uncovered_lid`, `core/src/sema.c`), and `std_heat` keeps its reading. The
+  request reads the parts of the step's food parameter before its effects and before the joining of plan 7's D6
+  (`simmer` joins nothing). `G-CORE-STATE` asks no line of `scripts/state-functions.txt` for
+  `ozni_sema_evaporation`. The allow list of `G-CORE-LANG-ITEMS` allowed a literal in every file of the core, so
+  S57's break (the literal `"uncovered"` in `core/src/sema.c`) passed; an allow line may now name the files it
+  allows (`uncovered record_out.c`), and the break fails. `G-CORE-DIAG-APPEND` reads the registry's committed
+  history and sees no deleted line when `EST015` is inserted before `EST014`, so S46's break passes it; the five
+  goldens that print the registry (`actiondef/signature-until`, `api/local-not-listed`, `defs/value-slots`,
+  `dish/definitions`, `estimates/definitions-section`) fail on it. A `reference/estimates.md` without the table
+  row of `EST015` passes `G-DOCS-EXAMPLES`, `G-DOCS-REFERENCE` and a count of `EST015`, so S66's grep reads the
+  row. Of the paths that print the definitions, all but the signatures (`check.emit-signatures` and `check --format
+  json --emit signatures`) list `EST015`. With the package's three rates the oracle gives `oracle: 827 cases, 0
+  differ` (815 before), and S79's command rewrites 29 calls of `simmer` and gives no `EST015` in 83 runs.
 
 ### 3.1 To confirm at the start of a phase
 
@@ -707,9 +721,9 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   run counts only for its most specific line and the `except` refuses an output that is an error at the range start
   (D3).
 - Phase 3 (P3-1, P3-2): `<global> | debug.embedded-estimates` (`debug.std-check` prints only its result line and does
-  not change); `debug.definitions` and the paths of the definitions where they print the package (their line
-  of Phase 2 gains the reason); the new goldens by context, with their exact lines on the paths of the `except`
-  lines (D3).
+  not change); `debug.definitions` and the paths of the definitions where they print the package, and, but the
+  signatures, the registry with `EST015` (their line of Phase 2 gains the reasons); the new goldens by context,
+  with their exact lines on the paths of the `except` lines (D3).
 
 ### 4.11 Where the code goes
 
@@ -912,10 +926,10 @@ arithmetic of D10 for `EST015`), not copied from the build that passes.
 | red goldens `state/simmer-lid` (`--format json --emit ir`, and `--estimates off`: `lid: covered`, `lid: uncovered` and no lid on one recipe, the same types, amounts and IR but the argument; S8, S15), `argcheck/lid-values` (S11–S13), `actions/lid-only-simmer` (S14), `names/lid-local-enum` (S16), `record/simmer-lid` (`check --record`: a `simmer` without a lid and one with `lid: covered`, no `REC002` for `lid`; S10), `sched/simmer-lid` (`--emit schedule`: the same schedule with and without a lid; S15); `G-SAMPLE-CHECK`; the outputs of `actiondef/duplicate` unchanged (S6) | S6–S16 | P2-1 |
 | `renderers/test/lid-text.test.mjs` (the render of `simmer` with `lid: covered`, `lid: uncovered`, `lid: none` and no lid, in English and Japanese, through `renderers/cli.mjs`, as a recipe's step, as the `.next` and `.until` forms and in a schedule; S18–S21, S23); `G-REND-TESTS` (`recipe-text.test.mjs`) and `G-REND-OUTPUTS` with `renderers/test/expected` unchanged (S22); `G-STD-PHRASES` (S23); `G-DOCS-EXAMPLES` and `grep -c 'lid:' reference/language.md` at least 2 more than at `START` (S24) | S18–S24 | P2-2 |
 | red golden `estimates/evaporation-rate-faults` (a project's `evaporationRate` with an unknown key, a key twice, `low: 2 min/L`, `medium: 0..5 ml/min`, `high: 30..10 ml/min`, and a property that is no record; S39, S48–S51; a package of two modules, since a module declares the property once); green golden `estimates/evaporation-name-hidden` (`property r = evaporationRate`, on and off: `NAM001` at the parent too; S55); a package golden `bundle/estimates-evaporation` (S77: a project's `low: 20..40 ml/min` and a `simmer` uncovered for `60 min` on `500 ml`, which P3-2's `EST015` judges by the project's rate and not by the package's); `ozen debug std-check`'s last line before and after (S53); `scripts/test-rules-core.sh` `estimates-separate-evaporation` (S54); `scripts/test-check-estimates-layer.sh` `no-properties-evaporation` (the variant drops the property; S58); `G-STD-PHRASES` (S56); `G-STD-SOURCES`, `G-LE-SEARCHED` (S47, S64, S65) | S47–S56, S58, S64, S65, S77 | P3-1 |
-| red goldens `estimates/evaporation-uncovered` (S25–S27: `258 min`, `257.5 min`, `250..260 min`, and `555 ml` at the rounded end), `estimates/evaporation-until-timed` (S32, a time and `until:`), `estimates/evaporation-heated` (S35), `estimates/evaporation-two-liquids` (S38), `estimates/evaporation-rate-twice` (S52, a key written twice whose second value would give `EST015`), `estimates/evaporation-servings` (S76, `--servings` and a calibrated kitchen), `estimates/evaporation-override` (S39), `estimates/evaporation-other-enum` (S40), `estimates/evaporation-levels` (S41: `@allow`, and runs with `--allow`, `--deny liquidBoilsAway`, `--deny EST`), `estimates/evaporation-same` (S42: the recipe of S25 covered and uncovered, `--format json --emit ir`), `estimates/evaporation-menu` (S43), `estimates/evaporation-json` (S44, `--format json`), `estimates/evaporation-record` (S31, `--record`), and the expected output of P3-1's `bundle/estimates-evaporation` with the project's `EST015` (S77); green goldens (they give no `EST015`, so they pass at the parent) `estimates/evaporation-off` (S30, `--estimates off`), `estimates/evaporation-not-judged` (S28, S29, S32, S33, S34: covered, no lid, `lid: none`, `until:` without a time, a liquid of unknown volume, no liquid), `estimates/evaporation-heat-missing` (S36, a project's rate without `high`), `estimates/evaporation-overflow` (S45), `estimates/evaporation-per-step` (S75); the variants `no-properties` and `no-names` built with `scripts/build-plain.sh --estimates` and run on `estimates/evaporation-uncovered`: no `EST015` (S37); `renderers/test/em-diag-kinds.test.mjs` (S46); `G-CORE-DIAG-APPEND`, `G-CORE-LANG-ITEMS` (S46, S57); `G-API-ESTIMATES-LAYER` (S37, S58) | S25–S46, S57, S58, S75, S76 | P3-2 |
+| red goldens `estimates/evaporation-uncovered` (S25–S27: `258 min`, `257.5 min`, `250..260 min`, and `555 ml` at the rounded end), `estimates/evaporation-until-timed` (S32, a time and `until:`), `estimates/evaporation-heated` (S35), `estimates/evaporation-two-liquids` (S38), `estimates/evaporation-rate-twice` (S52, a key written twice whose second value would give `EST015`, beside a step at `medium` that gives one, so that it fails at its parent), `estimates/evaporation-servings` (S76, `--servings` and a calibrated kitchen), `estimates/evaporation-override` (S39), `estimates/evaporation-other-enum` (S40), `estimates/evaporation-levels` (S41: `@allow`, and runs with `--allow`, `--deny liquidBoilsAway`, `--deny EST`), `estimates/evaporation-same` (S42: the recipe of S25 covered and uncovered, `--format json --emit ir`), `estimates/evaporation-menu` (S43), `estimates/evaporation-json` (S44, `--format json`), `estimates/evaporation-record` (S31, `--record`), and the expected output of P3-1's `bundle/estimates-evaporation` with the project's `EST015` (S77), and the expected outputs of the five goldens that print the registry (S46, §3); green goldens (they give no `EST015`, so they pass at the parent) `estimates/evaporation-off` (S30, `--estimates off`), `estimates/evaporation-not-judged` (S28, S29, S32, S33, S34: covered, no lid, `lid: none`, `until:` without a time, a liquid of unknown volume, no liquid), `estimates/evaporation-heat-missing` (S36, a project's rate without `high`), `estimates/evaporation-overflow` (S45), `estimates/evaporation-per-step` (S75); the variants `no-properties` and `no-names` built with `scripts/build-plain.sh --estimates` and run on `estimates/evaporation-uncovered`: no `EST015` (S37); `renderers/test/em-diag-kinds.test.mjs` (S46); `G-CORE-DIAG-APPEND`, `G-CORE-LANG-ITEMS` (S46, S57); `G-API-ESTIMATES-LAYER` (S37, S58) | S25–S46, S57, S58, S75, S76 | P3-2 |
 | `scripts/es-oracle.py`'s cases of `EST015` and its check of the rates' data, and `scripts/test-es-oracle.sh` `evaporation-broken` (a want of the wrong time fails) and `evaporation-rates-unordered` (a package whose `medium` is above `high` fails); `G-EST-ORACLE` with its least count raised | S60, S78 | P3-2 |
 | copies of `samples` and `renderers/test/inputs` in a scratch folder with `lid: uncovered` added to every `simmer(` (a `sed` of the call's closing parenthesis), checked: `grep -c EST015` is 0 | S79 | P3-2 |
-| `G-DOCS-EXAMPLES`, `G-DOCS-REFERENCE`; `grep -c 'EST015' reference/estimates.md` at least 2, and `G-DOCS-EXAMPLES` at `readme: 3 examples` and `grep -c 'evaporationRate' estimates/README.md` at least 1 | S66, S67 | P3-1, P3-2 |
+| `G-DOCS-EXAMPLES`, `G-DOCS-REFERENCE`; `grep -c '^| `EST015` |' reference/estimates.md` is 1, `grep -c 'EST015' reference/estimates.md` at least 2, and `G-DOCS-EXAMPLES` at `readme: 3 examples` and `grep -c 'evaporationRate' estimates/README.md` at least 1 | S66, S67 | P3-1, P3-2 |
 | `G-LE-LANG` | S30, S59 | P3-3, P4-2 |
 | `G-LE-EST-VERSION` | S73 | P4-3 |
 | `G-LE-SAME`, `G-LE-SURFACE`, `G-LE-PUBLIC`, `G-LE-TIME` at each gate | S17, S68–S71 | every gate |
@@ -985,7 +999,7 @@ plausible, and the choice of judging only a written lid.
 | S43 | path | golden `estimates/evaporation-menu` | make the request only in a recipe's own run | P3-2 |
 | S44 | data | golden `estimates/evaporation-json` (`estimates.sources`) | leave the rate's source out of `ozni_estimates_note` | P3-2 |
 | S45 | bounds | golden `estimates/evaporation-overflow` | ignore the status of `ozni_ival_div` | P3-2 |
-| S46 | data | `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `em-diag-kinds.test.mjs`, `G-DOCS-REFERENCE` | insert `EST015` before `EST014` | P3-2 |
+| S46 | data | `G-CORE-GOLDEN` (the five goldens that print the registry, §3), `G-CORE-DIAG-APPEND`, `G-CORE-DIAG-REGISTRY`, `G-STD-PHRASES`, `em-diag-kinds.test.mjs`, `G-DOCS-REFERENCE` | insert `EST015` before `EST014` | P3-2 |
 | S47 | data | `G-STD-PROVENANCE`; `G-STD-SOURCES` | leave the property without `@source` | P3-1 |
 | S48 | bounds | golden `estimates/evaporation-rate-faults` (an unknown key; a key twice) | skip the keys' check | P3-1 |
 | S49 | bounds | golden `estimates/evaporation-rate-faults` (`min/L`; not a record) | check the kind of `riseTime` | P3-1 |
@@ -996,7 +1010,7 @@ plausible, and the choice of judging only a written lid.
 | S54 | data | `test-rules-core.sh` `estimates-separate-evaporation`; `G-CORE-ESTIMATES-SEPARATE` | leave the name out of the rule's list | P3-1 |
 | S55 | path | golden `estimates/evaporation-name-hidden` | declare the property in `stdlib/` | P3-1 |
 | S56 | data | `G-STD-PHRASES` | leave `property-evaporation-rate` out of `phrases/ja.ftl` | P3-1 |
-| S57 | data | `G-CORE-LANG-ITEMS` | write `"uncovered"` in `core/src/sema.c` | P3-2 |
+| S57 | data | `G-CORE-LANG-ITEMS` (the allow line of `uncovered` names `record_out.c` only, §3); `test-check-lang-items.sh` `allow-other-file` | write `"uncovered"` in `core/src/sema.c` | P3-2 |
 | S58 | path | `test-check-estimates-layer.sh` `no-properties-evaporation`; `G-API-ESTIMATES-LAYER` | leave `evaporationRate` out of `PROPERTY` | P3-1 |
 | S59 | path | `G-LE-LANG` | report `EST015` with the estimates off | P3-3, P4-2 |
 | S60 | path | `G-EST-ORACLE`; `test-es-oracle.sh` `evaporation-broken` | leave the rise out of the core's `B` | P3-2 |
@@ -1004,7 +1018,7 @@ plausible, and the choice of judging only a written lid.
 | S79 | not applied | §5.2's command on copies of the samples and renderer inputs | judge `until:` steps by their estimated time | P3-2 |
 | S64 | data | `G-LE-SEARCHED` | add no search entry | P3-1 |
 | S65 | data | `G-STD-SOURCES` | cite a source whose quote lacks the upper number | P3-1 |
-| S66 | documents | `G-DOCS-EXAMPLES`; §5.2's greps | leave the table row of `EST015` out | P3-2 |
+| S66 | documents | `G-DOCS-EXAMPLES`; §5.2's greps (the table row) | leave the table row of `EST015` out | P3-2 |
 | S67 | documents | `G-DOCS-REFERENCE` | edit `reference/diagnostics.md` by hand | P3-2 |
 | S68 | path | `G-LE-SAME` at each gate | change `fry`'s default heat to `high` (a phrase is not seen by the comparison, whose renderer is a stand-in) | every gate |
 | S69 | data | `G-LE-SURFACE` at each gate; `G-VOCAB-FROZEN` | add `lid` to `spec/vocab/actions.yaml` | every gate |
@@ -1115,7 +1129,7 @@ its code are separate commits, in that order, and the green commit's SHA is a li
 | P2-2 | P2-1 | `renderers/lib/recipe.mjs`, `renderers/test/lid-text.test.mjs`, `phrases/en.ftl`, `phrases/ja.ftl`, `reference/language.md` (the lid's paragraph) |
 | P2-3 | P2-2 | this file (§9) |
 | P3-1 | P2-3 | `spec/sources/search-log.yaml`, `estimates/sources.ozen` (if a source is accepted), `estimates/prelude.ozen`, `core/src/estimate_items.def`, `core/src/estimate_check.c`, `core/src/bundle.c`, `tests/golden/bundle/estimates-evaporation`, `scripts/check-estimates-layer.py`, `scripts/test-check-estimates-layer.sh`, `scripts/rules_core.py`, `scripts/test-rules-core.sh`, `phrases/en.ftl`, `phrases/ja.ftl` (the property's phrase), `tests/golden/estimates/evaporation-rate-faults/`, `tests/golden/estimates/evaporation-name-hidden.*`, `reference/estimates.md` (the property), `estimates/README.md`, `docs/gates.md` (the variant), this file (§9) |
-| P3-2 | P3-1 | `ci/goals.tsv` (`G-DOCS-EXAMPLES`'s count), `core/src/diag_codes.def`, `core/src/lang_items.def`, `core/src/sema.c`, `core/src/sema_int.h`, `core/src/state.c`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_req.h`, `core/src/estimate_stage.c`, `core/tests/diag-names.txt`, `scripts/state-functions.txt` (if asked), `phrases/en.ftl`, `phrases/ja.ftl` (the diagnostic's phrase), `renderers/lib/names.mjs`, `renderers/test/em-diag-kinds.test.mjs`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/rules_build.py`, `scripts/test-rules-build.sh` (if its fake oracle needs it), `tests/golden/estimates/evaporation-*` (but P3-1's), `tests/golden/bundle/estimates-evaporation/expected.out`, `scripts/red-first-exceptions.txt`, `reference/estimates.md` (the model, the table), `reference/diagnostics.md`, `reference/ai-guide.md`, this file (§9) |
+| P3-2 | P3-1 | `ci/goals.tsv` (`G-DOCS-EXAMPLES`'s count), `core/src/diag_codes.def`, `core/src/lang_items.def`, `core/src/sema.c`, `core/src/sema_int.h`, `core/src/state.c`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_req.h`, `core/src/estimate_stage.c`, `core/tests/diag-names.txt`, `scripts/state-functions.txt` (if asked), `phrases/en.ftl`, `phrases/ja.ftl` (the diagnostic's phrase), `renderers/lib/names.mjs`, `renderers/test/em-diag-kinds.test.mjs`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/rules_build.py`, `scripts/test-rules-build.sh` (if its fake oracle needs it), `tests/golden/estimates/evaporation-*` (but P3-1's), `tests/golden/bundle/estimates-evaporation/expected.out`, the expected outputs of the five goldens that print the registry (§3), `scripts/check-lang-items.py`, `scripts/test-check-lang-items.sh`, `scripts/lang-items-allow.txt`, `scripts/rules_core.py` and `scripts/test-rules-core.sh` (an allow line names its files, §3), `scripts/red-first-exceptions.txt`, `reference/estimates.md` (the model, the table), `reference/diagnostics.md`, `reference/ai-guide.md`, this file (§3, §4.10, §5, §9) |
 | P3-3 | P3-2 | — (push) |
 | P4-1 | P3-3 | this file; for its findings, the files of the part they concern |
 | P4-2 | P4-1 | this file (§9) |
