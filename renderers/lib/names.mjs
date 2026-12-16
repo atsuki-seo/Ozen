@@ -300,6 +300,7 @@ export const ARG_KINDS = {
   serveTemperature: ['name', 'value', 'value'],
   shortHeating: ['action', 'ingredient', 'duration', 'duration'],
   hazardWait: ['ingredient', 'duration', 'duration'],
+  liquidBoilsAway: ['action', 'duration', 'duration'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

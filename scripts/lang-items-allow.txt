@@ -12,4 +12,4 @@ on # the word on of a plate statement and of a kitchen entry, the argument on of
 plate # the word plate of a plate statement and the kind plate of an IR node; the action plate is reached through the table
 soak # the kind of the schedule task that soaks a tool; the core does not name the action soak, which soaks a food
 strict # the field strict of the type Options; the property strict is reached through the table
-uncovered record_out.c # the status of a line of the record's coverage that no slot refers to and no @notRecorded names; the core does not name the value uncovered of Lid
+uncovered record_out.c # the status of a line of the record's coverage that no slot refers to and no @notRecorded names; the value uncovered of Lid is reached through the table

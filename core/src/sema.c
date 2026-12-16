@@ -4096,11 +4096,27 @@ static value call_composite(sema *s, ozni_index file, const ozni_node *call, ozn
   return result;
 }
 
-static bool std_heat(sema *s, ozni_index afile, ozni_index pnode) {
-  ozni_index type = field_type_node(s, afile, pnode), df, dn;
+static bool std_enum(sema *s, ozni_index afile, ozni_index type, const char *name) {
+  ozni_index df, dn;
   return type != 0 && ozni_sema_find_from(s, afile, nd(s, afile, type)->text, &df, &dn) &&
-         nd(s, df, dn)->kind == OZNI_N_Enum && str_is(S(s, nd(s, df, dn)->text), LANG_OWNER(Heat, low)) &&
+         nd(s, df, dn)->kind == OZNI_N_Enum && str_is(S(s, nd(s, df, dn)->text), name) &&
          mod_at(s, mod_of_file(s, df))->is_std;
+}
+
+static bool std_heat(sema *s, ozni_index afile, ozni_index pnode) {
+  return std_enum(s, afile, field_type_node(s, afile, pnode), LANG_OWNER(Heat, low));
+}
+
+static bool uncovered_lid(sema *s, ozni_index afile, const ozni_index *pnodes, const value *params, uint32_t np) {
+  for (uint32_t k = 0; k < np; k++) {
+    ozni_index type = field_type_node(s, afile, pnodes[k]), range;
+    if (params[k].kind == V_ENUM && type != 0 &&
+        std_enum(s, afile, base_type(s, afile, type, &range), LANG_OWNER(Lid, uncovered)) &&
+        str_is(S(s, params[k].name), LANG_OF(Lid, uncovered))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 static ozni_index heat_argument(sema *s, ozni_index afile, const ozni_index *pnodes, const value *params,
@@ -4840,9 +4856,14 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
       r->heat = heat_argument(s, afile, pnodes, params, np);
     }
   }
+  bool uncovered = heated != nullptr && out != nullptr && uncovered_lid(s, afile, pnodes, params, np);
   for (uint32_t k = 0; heated != nullptr && out != nullptr && k < np; k++) {
     if ((dur >> k & 1) != 0 && set[k] && !qfailed[k] && params[k].kind == V_QTY && params[k].q.known) {
       ozni_sema_written_time(s, file, call, act, heated, out, params[k].q.v);
+      if (uncovered) {
+        ozni_sema_evaporation(s, file, call, act, heated, heat_argument(s, afile, pnodes, params, np), params[k].q.v);
+        uncovered = false;
+      }
     }
   }
   if (heated != nullptr && out != nullptr && field_on(s, afile, anode, "waits")) {

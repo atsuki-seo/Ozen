@@ -1338,6 +1338,27 @@ void ozni_sema_written_time(sema *s, ozni_index file, const ozni_node *call, con
   r->time = time;
 }
 
+void ozni_sema_evaporation(sema *s, ozni_index file, const ozni_node *call, const ozni_node *act, const food *in,
+                           ozni_index heat, ozni_ival time) {
+  if (!s->c->est.on) {
+    return;
+  }
+  uint32_t n = leaves(in);
+  ozni_est_part *parts = est_parts(s, in, n);
+  ozni_est_request *r = parts != nullptr ? ozni_sema_est_request(s, OZNI_EST_EVAPORATION) : nullptr;
+  if (r == nullptr) {
+    s->c->oom = true;
+    return;
+  }
+  r->file = file;
+  r->at = call;
+  r->action = act->text;
+  r->heat = heat;
+  r->parts = parts;
+  r->n = n;
+  r->time = time;
+}
+
 void ozni_sema_wait(sema *s, ozni_index file, const ozni_node *call, const food *in, food *out, bool known,
                     ozni_ival time) {
   out->waited = time;

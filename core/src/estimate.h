@@ -35,6 +35,12 @@ typedef struct ozni_est_wait {
   ozni_est_sources used;
 } ozni_est_wait;
 
+typedef struct ozni_est_evaporation {
+  bool found;
+  ozni_ival range;
+  ozni_est_sources used;
+} ozni_est_evaporation;
+
 typedef struct ozni_est_order {
   bool found;
   uint32_t heated;
@@ -51,6 +57,8 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
                          ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_est_until *out);
 void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action,
                            const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_written *out);
+void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index heat,
+                               const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_evaporation *out);
 bool ozni_estimate_wait(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_ival wait, ozni_est_wait *out);
 typedef enum ozni_est_fault : uint8_t {
   OZNI_EST_FAULT_NONE,

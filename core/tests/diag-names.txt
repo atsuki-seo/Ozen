@@ -167,3 +167,4 @@ ASM:massUnknown
 TYP:serveTemperature
 EST:shortHeating
 EST:hazardWait
+EST:liquidBoilsAway

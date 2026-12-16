@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 157 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 158 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -946,6 +946,12 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: <arg1> waits <arg2> in a row, longer than the <arg3> that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait
+
+## EST015 `liquidBoilsAway`
+
+- Category: EST
+- Severity: warning
+- Message: <arg1> uncovered for <arg2> boils its liquid away, which lasts <arg3> by the estimates; cover the pot, add liquid, or shorten the time
 
 ## Retired codes
 

@@ -28,7 +28,9 @@ typedef struct ozni_est_volume {
   bool liquid;
 } ozni_est_volume;
 
-enum { OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID, OZNI_EST_WRITTEN, OZNI_EST_WAIT };
+enum {
+  OZNI_EST_UNTIL, OZNI_EST_ORDER, OZNI_EST_FLOW, OZNI_EST_LIQUID, OZNI_EST_WRITTEN, OZNI_EST_WAIT, OZNI_EST_EVAPORATION
+};
 
 typedef struct ozni_est_request {
   uint8_t kind;

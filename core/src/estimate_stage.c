@@ -103,6 +103,19 @@ static void estimate_wait(sema *s, ozni_est_request *r) {
   }
 }
 
+static void estimate_evaporation(sema *s, ozni_est_request *r) {
+  ozni_est_evaporation e;
+  ozni_estimate_evaporation(s, s->c, s->pr, r->heat, r->parts, r->n, r->time, &e);
+  r->found = e.found;
+  if (!e.found) {
+    return;
+  }
+  ozni_str args[3] = {S(s, r->action), ozni_estimate_seconds(s->c, r->time), ozni_estimate_seconds(s->c, e.range)};
+  if (emit(s, r, OZNI_D_EST_liquidBoilsAway, args, 3)) {
+    ozni_estimates_note(s->c, &e.used);
+  }
+}
+
 static void estimate_liquid(sema *s, const ozni_est_request *r) {
   const ozni_est_request *f = ozni_table_get(s->est_requests, r->flow);
   if (!f->found) {
@@ -133,6 +146,8 @@ void ozni_sema_estimate_stage(sema *s) {
       estimate_written(s, r);
     } else if (r->kind == OZNI_EST_WAIT) {
       estimate_wait(s, r);
+    } else if (r->kind == OZNI_EST_EVAPORATION) {
+      estimate_evaporation(s, r);
     } else {
       estimate_liquid(s, r);
     }

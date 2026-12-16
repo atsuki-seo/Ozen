@@ -286,6 +286,7 @@ recipe salad(servings: 2) {
 | TYP042 | `serveTemperature` | <arg1> is to be served <arg2> by its dish, but a food in it is <arg3>; chill or freeze it before plating |
 | EST013 | `shortHeating` | <arg1> for <arg3> is shorter than the <arg4> that the <arg2> needs by the estimates; heat it longer, or check that it is cooked through |
 | EST014 | `hazardWait` | <arg1> waits <arg2> in a row, longer than the <arg3> that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait |
+| EST015 | `liquidBoilsAway` | <arg1> uncovered for <arg2> boils its liquid away, which lasts <arg3> by the estimates; cover the pot, add liquid, or shorten the time |
 
 ## Work loop
 

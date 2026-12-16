@@ -80,6 +80,7 @@ OZNI_LANG(soil, value, surface, "The item of surface that a food that leaves soi
 OZNI_LANG(low, value, Heat, "A heat of a step, the key of the estimates' riseTime that the step reads.")
 OZNI_LANG(medium, value, Heat, "A heat of a step, the key of the estimates' riseTime that the step reads.")
 OZNI_LANG(high, value, Heat, "A heat of a step, the key of the estimates' riseTime that the step reads.")
+OZNI_LANG(uncovered, value, Lid, "The lid of a step whose liquid the estimates judge by evaporationRate for liquidBoilsAway.")
 OZNI_LANG(none, value, cleaning, "The level of a rule case that asks for no cleaning.")
 OZNI_LANG(rinse, value, cleaning, "The level of a rule case that asks for a rinse, and the word of that task in the schedule.")
 OZNI_LANG(wash, value, cleaning, "The level of a rule case that asks for a wash, and the word of that task in the schedule.")
