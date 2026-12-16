@@ -163,7 +163,7 @@ recipe tea {
 <!-- run: ozen bundle --entry soup -->
 ```text
 bundle {
-  std: "0.7.0"
+  std: "0.8.0"
   estimates: "0.4.0"
   entry: soup
   from: kitchenBook "0.1.0"
