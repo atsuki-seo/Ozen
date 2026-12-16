@@ -170,7 +170,7 @@ def std_sources(r):
 
 def est_oracle(r):
     counted(r, "oracle", ["python3", "-B", "scripts/es-oracle.py", "--ozen", OZ, "estimates"],
-            r"^oracle: ([1-9][0-9]*) cases, 0 differ$", r": want \[", ge=48)
+            r"^oracle: ([1-9][0-9]*) cases, 0 differ$", r": want \[", ge=60)
 
 
 def exported(cmd, skip=None):
