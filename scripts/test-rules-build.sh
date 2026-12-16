@@ -126,10 +126,10 @@ expect sched-check-empty-input 1 "sched-check: 1 checks, 1 failed" sched-check F
 new
 put scripts/es-oracle.py <<'PY'
 import os
-print("oracle: %s cases, 0 differ" % os.environ.get("FAKE_N", "36"))
+print("oracle: %s cases, 0 differ" % os.environ.get("FAKE_N", "48"))
 PY
 expect est-oracle-pass 0 "est-oracle: 2 checks, 0 failed" est-oracle
-expect est-oracle-fewer 1 "est-oracle: 2 checks, 1 failed" est-oracle FAKE_N=35
+expect est-oracle-fewer 1 "est-oracle: 2 checks, 1 failed" est-oracle FAKE_N=47
 
 # --- api
 new
