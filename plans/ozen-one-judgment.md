@@ -34,10 +34,11 @@
   deciders of `scripts/deciders.txt` (`G-CORE-LAYERS`), the built-ins' cases (`G-CORE-TABLES`), the arrays' bounds
   (`G-CORE-BOUNDS`, D18), the heating steps' temperature (`G-STD-HEAT-TEMP`, D20), the one writer (`G-CORE-WRITERS`)
   and the limits' pairs (`G-CORE-LIMIT-PAIRS`).
-- Decisions that only the owner's preference settles are `[open]` in §2, each with a recommendation, the alternative
-  and the reason; the others are `[decided]` with the rule or fact that settles them. The tasks an open decision
-  changes are named in §7. This file assumes the recommendations of the earlier plans' open decisions (plan B2's
-  `MAC005` fixed, plan D's parts and files); P0-1 takes them again where they were decided otherwise (§3.1).
+- Every decision of §2 is `[decided]`. The five that only the owner's preference settled (D13, D15, D16, D18, D20) were
+  decided by the owner on 2026-12-17, all as recommended, with no question asked one by one; each keeps its reason and
+  the alternative not taken, and P0-1 checks them again against the facts at the range start. The others are settled
+  by the rule or fact each names. The tasks a decision changes are named in §7. This file assumes the recommendations
+  of the earlier plans' open decisions (plan B2's `MAC005` fixed, plan D's parts and files); P0-1 takes them again where they were decided otherwise (§3.1).
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates, the changed outputs and the end.
 - Words: a **judgment** is a question the check answers about a written program (the dimension of a unit, an entry's
@@ -302,22 +303,23 @@ is released at the end of plan F (Q7).
   resolution would let `bundle` pack such a project. (Settled by
   the brief's scope, the two checks of a default (`defcheck.c:609`, `sema.c:9101`), and U3.)
 
-### D13. The defaults of an options type's fields [open]
+### D13. The defaults of an options type's fields [decided]
 
+- **Decision:** an options block reads a field it does not write from the nearest type that gives the field a
+  default (its own type, then that type's parents, then `Options`), through the one function that reads an options
+  value (`options_value`, `config.c` after plan D); `options home` below then gives the same `SAF004` as
+  `homeWritten`, and the diners it reads count as people (D9: `people_differ` and the plates see one diner). A count
+  of a type's default (`cooks: Count = 2.5`) is read by the count function of D15 and D16 like a written one, and its
+  diagnostic is at the default. (Decided by the owner, as recommended, 2026-12-17.)
 - Measured at writing (the findings' `p24`, probe `oj/avoid`): `type HomeOptions : Options { diners: [Diner] =
   [Diner { allergies: [wheat] }] }` and `options home : HomeOptions {}` give `result ok` for a toast of naan, where
   `options homeWritten : HomeOptions { diners: [Diner { allergies: [wheat] }] }` gives `SAF004 allergen ["wheat",
   "t"]`: the options block reads a field it does not write from `Options`' own defaults, not from its type's. Plan 7's
   §8 handed it to the owner.
-- **Recommended:** an options block reads a field it does not write from the nearest type that gives the field a
-  default (its own type, then that type's parents, then `Options`), through the one function that reads an options
-  value (`options_value`, `config.c` after plan D); `options home` above then gives the same `SAF004` as
-  `homeWritten`, and the diners it reads count as people (D9: `people_differ` and the plates see one diner). A count
-  of a type's default (`cooks: Count = 2.5`) is read by the count function of D15 and D16 like a written one, and its
-  diagnostic is at the default. Reason: a default written in a type is written, and dropping it is U5's breach; a
-  diner list dropped in silence hides an allergy (U6).
-- **Alternative:** leave it; a type's field default is checked (D12) but not applied, and §8 keeps naming it. No
-  output of an input that writes no such default changes, but the safety gap stays open.
+- **Reason:** a default written in a type is written, and dropping it is U5's breach; a diner list dropped in silence
+  hides an allergy (U6).
+- **Alternative (not taken):** leave it; a type's field default is checked (D12) but not applied, and §8 keeps naming
+  it. No output of an input that writes no such default changes, but the safety gap stays open.
 - **Tasks it changes:** P1-3.
 
 ### D14. Names and keys without a fixed length [decided]
@@ -335,40 +337,41 @@ is released at the end of plan F (Q7).
   from the arena always. (Settled by U5 and the brief's scope, which names the name buffers, and plan D's §4.9, which left the 512
   and 256 bytes to this plan; the lexer has no limit on a name's length, `core/src/limits.def`.)
 
-### D15. The counts read from a quantity and their rows [open]
+### D15. The counts read from a quantity and their rows [decided]
 
-- Measured at writing: a tool's `count` is cast to 32 bits (`plan.c:637`, `sema.c:6436`), so `count: 4294967297` is one
-  board (the findings' `i01b`); a kitchen entry gets at most 99 units (`u < 100`, `plan.c:641`) whatever `count` ×
-  `burners` says; `cooks` is cast the same way (`plan.c:654`); `people` passes only below 10,000 for the plates and
-  below 100,000 for a choice (D9). The std types `count: Count in 0.. = 1`, `burners: Count in 1.. = 1` and `cooks:
-  Count in 1.. = 1` (`stdlib/prelude.ozen:854`, `:864`, `:912`) bound them below and not above.
-- **Recommended:** one function, `ozni_sema_count(sema *s, ozni_qty q, ozni_limit_id row, uint32_t *out)`, reads every
+- **Decision:** one function, `ozni_sema_count(sema *s, ozni_qty q, ozni_limit_id row, uint32_t *out)`, reads every
   count, and four rows join `core/src/limits.def`: `people` 9999, `kitchenUnits` 99 (the units of one kitchen tool or
   place, `count` × `burners`), `tableware` 9999 (the count of one entry of `tableware`, `sema.c:6436`, which plates
   for as many people as `people` allows) and `cooks` 99. Past its row a count is `MAC005 internalLimit [ROW, LIMIT]`
   (not relaxable, plan B2), and the run goes on with the count unknown: an entry of a kitchen gives no unit (a step
   that needs it is `KIT002` as for a kitchen without it), a tableware entry no plate, and the cooks the default of
-  `Options` (1). `MAC005` stops no run (`limits.c:30`–`:40`). Reason: the values keep the range start's effective
-  bounds where one exists (9,999 people for the plates, 99 units), so no input under them changes; `cooks` and
-  tableware had none but the 32-bit cast, and 99 matches the units a kitchen can give the cooks work on, 9,999 the
-  plates of the most people.
-- **Alternative:** lift the bounds: units and cooks grow as tables, and only a value that does not fit 32 bits is an
-  error. No row to choose, but a written `count: 100000` makes a schedule of 100,000 units, whose cost is the
-  scheduler's fuel (`MAC001`) rather than a named limit.
+  `Options` (1). `MAC005` stops no run (`limits.c:30`–`:40`). (Decided by the owner, as recommended, 2026-12-17.)
+- Measured at writing: a tool's `count` is cast to 32 bits (`plan.c:637`, `sema.c:6436`), so `count: 4294967297` is one
+  board (the findings' `i01b`); a kitchen entry gets at most 99 units (`u < 100`, `plan.c:641`) whatever `count` ×
+  `burners` says; `cooks` is cast the same way (`plan.c:654`); `people` passes only below 10,000 for the plates and
+  below 100,000 for a choice (D9). The std types `count: Count in 0.. = 1`, `burners: Count in 1.. = 1` and `cooks:
+  Count in 1.. = 1` (`stdlib/prelude.ozen:854`, `:864`, `:912`) bound them below and not above.
+- **Reason:** the values keep the range start's effective bounds where one exists (9,999 people for the plates, 99
+  units), so no input under them changes; `cooks` and tableware had none but the 32-bit cast, and 99 matches the
+  units a kitchen can give the cooks work on, 9,999 the plates of the most people.
+- **Alternative (not taken):** lift the bounds: units and cooks grow as tables, and only a value that does not fit 32
+  bits is an error. No row to choose, but a written `count: 100000` makes a schedule of 100,000 units, whose cost is
+  the scheduler's fuel (`MAC001`) rather than a named limit.
 - **Tasks it changes:** P2-2, P3-1.
 
-### D16. A count that is not a whole number [open]
+### D16. A count that is not a whole number [decided]
 
+- **Decision:** the count function of D15 refuses a value that is not a whole number with a new error,
+  `TYP0xx wholeCount [FIELD, VALUE]` ("FIELD counts things and takes a whole number, not VALUE"), at the value; the
+  code is the next of `TYP` at the range start (`TYP044` if plan B2 adds `TYP043 foodArithmetic`, else `TYP043`),
+  assigned at P0-1. (Decided by the owner, as recommended, 2026-12-17.)
 - Measured at writing (probe `oj/frac`): `count: 1.5` is one board, `cooks: 2.5` is one cook (`schedule … cooks=1`),
   and `people: 2.5` falls through to the diners or to one person, each with no diagnostic (`den == 1` tests,
   `plan.c:637`, `:654`, `sema.c:6355`).
-- **Recommended:** the count function of D15 refuses a value that is not a whole number with a new error,
-  `TYP0xx wholeCount [FIELD, VALUE]` ("FIELD counts things and takes a whole number, not VALUE"), at the value; the
-  code is the next of `TYP` at the range start (`TYP044` if plan B2 adds `TYP043 foodArithmetic`, else `TYP043`). Reason:
-  U5: a written 1.5 becomes 1 with no word; the types say `Count`, which is a dimension and takes 1.5, so the check
-  of the type cannot say it.
-- **Alternative:** leave fractions as they are and name them in §8. No new code, no change of an input that writes a
-  whole number.
+- **Reason:** U5: a written 1.5 becomes 1 with no word; the types say `Count`, which is a dimension and takes 1.5, so
+  the check of the type cannot say it.
+- **Alternative (not taken):** leave fractions as they are and name them in §8. No new code, no change of an input
+  that writes a whole number.
 - **Tasks it changes:** P3-1.
 
 ### D17. A cycle of kinds named [decided]
@@ -380,31 +383,32 @@ is released at the end of plan F (Q7).
   per cycle by the load (as `TYP004 unitCycle` names a cycle of
   units, `sema.c:513`–`:535`); the walks of the parents (`descends`, `ozni_sema_decl_has_trait`) stop at a declaration of
   a cycle without `MAC005 typeDepth`. A chain of parents deeper than `typeDepth` (32) and with no cycle keeps its
-  `MAC005` (`limits/internal-typeDepth-over` unchanged). The code is the next of `TYP` after D16's (or the next at the
-  range start if D16 adds none). At writing a cycle is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing
+  `MAC005` (`limits/internal-typeDepth-over` unchanged). The code is the next of `TYP` after D16's `wholeCount`. At
+  writing a cycle is `MAC005 internalLimit ["typeDepth", "32"]` at `1:1` and nothing
   else (L3, probe `oj/typecycle`, the findings' `p04`; the audit's probe gives the same for kinds, types and a cycle of
   three); a cycle of ingredients is `TYP029 declarationKind` already and stays so. (Settled by the brief's scope, a cycle named by a diagnostic of its own, and the form
   of `unitCycle`.)
 
-### D18. Arrays bounded by a literal [open]
+### D18. Arrays bounded by a literal [decided]
 
-- Measured at writing (probe `oj/arrays`): 128 arrays of `core/src` have a literal bound above 8 (`char buf[256]`,
-  `ozni_ival frac[16]`, `position ps[64]`, `ozni_str args[32]`, …); some are guarded by a row of `limits.def` written
-  as a number (`value params[32]` beside `actionParams` 32), some fall back in silence (`frac[16]`: a `contains` of 17
-  items has no property, `sema.c:1101`; `args[32]`: a cycle of 33 units is named by its first 32), and some are digit
-  buffers (`char num[24]`).
-- **Recommended:** a standing lint `G-CORE-BOUNDS` (`scripts/rules_core.py bounds`, gate `lint`) refuses, in `core/src`,
+- **Decision:** a standing lint `G-CORE-BOUNDS` (`scripts/rules_core.py bounds`, gate `lint`) refuses, in `core/src`,
   an array whose bound is a literal above 8, except the digits of a 64-bit integer, written with the constant
   `OZNI_U64_DIGITS` (20, `buf.h`); an array bounded by a row's constant (`OZNI_LV_actionParams`) passes. A parameter
   declared as an array counts too (plan D's `ozni_u64_digits(char out[20], …)` becomes `out[OZNI_U64_DIGITS]`). The
   lint ties an array to its row and no more: that each such array is guarded before it overflows is P3-3's review of
   each array, with a golden where an input can reach the row (`G-CORE-LIMIT-PAIRS` proves one `MAC005` per row, not
   every array's guard). Every array of the inventory is changed by P3-3 to one of the three forms (a row's constant,
-  the digits constant, or a table that grows), with no file of exceptions.
-  Reason: a literal bound is the form every silent limit of the findings took; a rule on the form, not on a list,
+  the digits constant, or a table that grows), with no file of exceptions. (Decided by the owner, as recommended,
+  2026-12-17.)
+- Measured at writing (probe `oj/arrays`): 128 arrays of `core/src` have a literal bound above 8 (`char buf[256]`,
+  `ozni_ival frac[16]`, `position ps[64]`, `ozni_str args[32]`, …); some are guarded by a row of `limits.def` written
+  as a number (`value params[32]` beside `actionParams` 32), some fall back in silence (`frac[16]`: a `contains` of 17
+  items has no property, `sema.c:1101`; `args[32]`: a cycle of 33 units is named by its first 32), and some are digit
+  buffers (`char num[24]`).
+- **Reason:** a literal bound is the form every silent limit of the findings took; a rule on the form, not on a list,
   holds the next one.
-- **Alternative:** change only the arrays the findings name (`frac[16]`, `args[32]` of the unit cycle, the name buffers
-  of D14) and add no lint; fewer edits, but a new literal bound passes unseen.
+- **Alternative (not taken):** change only the arrays the findings name (`frac[16]`, `args[32]` of the unit cycle, the
+  name buffers of D14) and add no lint; fewer edits, but a new literal bound passes unseen.
 - **Tasks it changes:** P3-3.
 
 ### D19. One writer of a JSON string [decided]
@@ -424,14 +428,9 @@ is released at the end of plan F (Q7).
   outputs already print (the IR, the record and the schedule's names), so it changes the fewest outputs; P4-1 counts
   the outputs each form would change and writes the numbers in its commit message.)
 
-### D20. The heating steps declare the temperature they leave (L8) [open]
+### D20. The heating steps declare the temperature they leave (L8) [decided]
 
-- Measured at writing (the findings' `p08`, probe `oj/temp`): `simmer([water, sliced], 15 min)` leaves `Water` with no
-  `temp` and the onion `doneness: done` only; `reference/language.md:589` says "`simmer`, `fry` and the other steps that
-  cook a food do not change its `temp`". A project's action whose output is `x<doneness: done, temp: hot>` already
-  sets `temp: hot` on every leaf that has the axis (`Mixture<contains Water<temp: hot>, contains Onion<…, temp: hot>>`),
-  so the change needs no core code.
-- **Recommended:** the std's actions that cook a food over a heat source, the seven whose output sets `doneness` and
+- **Decision:** the std's actions that cook a food over a heat source, the seven whose output sets `doneness` and
   whose `uses` (the action's own or one of its variants') names `HeatSource` (`simmer`, `boil`, `boilFromCold`,
   `parboil`, `fry`, `deepFry`, `cookRice`; `cookRice` writes `uses` in its variants, and its variant `cooker` uses
   `RiceCooking`, but its one output line is the action's), add `temp: hot` to their output; `boilWater` keeps `temp:
@@ -439,15 +438,19 @@ is released at the end of plan F (Q7).
   `G-STD-HEAT-TEMP` (`scripts/rules_docs.py heat-temp`, gate `lint`, no build) refuses an action of
   `stdlib/prelude.ozen` whose output sets `doneness` and whose `uses`, or one of whose variants' `uses`, names
   `HeatSource`, but whose output does not set `temp`. `reference/language.md` (the table of `temp`'s actions and the paragraph of
-  `serve:`) and `docs/concept.md` (the reason of `serve:`) say it. Reason: it is a declared result, as `chill` declares
-  `chilled`, in the ledger and not a prediction (the layer rule); every leaf of a heated pot is hot, so the axis is set
-  on every leaf that has it, liquids included; the value `hot` is the one level the std has between `warm` and
-  `boiling`.
-- **Alternative:** the liquids only (a heated solid keeps its `temp`): the output of an action cannot name the leaves
-  of one trait, so it needs a new form of the language, outside this plan's boundary.
-- **Alternative:** `boiling` for the actions in water (`boil`, `boilFromCold`, `parboil`, `simmer`) and `hot` for the
-  others: closer for a pot at a boil, but `simmer` is below a boil and `boil` drains its water (`separates: water`), so
-  the food left is hot, not boiling.
+  `serve:`) and `docs/concept.md` (the reason of `serve:`) say it. (Decided by the owner, as recommended, 2026-12-17.)
+- Measured at writing (the findings' `p08`, probe `oj/temp`): `simmer([water, sliced], 15 min)` leaves `Water` with no
+  `temp` and the onion `doneness: done` only; `reference/language.md:589` says "`simmer`, `fry` and the other steps that
+  cook a food do not change its `temp`". A project's action whose output is `x<doneness: done, temp: hot>` already
+  sets `temp: hot` on every leaf that has the axis (`Mixture<contains Water<temp: hot>, contains Onion<…, temp: hot>>`),
+  so the change needs no core code.
+- **Reason:** it is a declared result, as `chill` declares `chilled`, in the ledger and not a prediction (the layer
+  rule); every leaf of a heated pot is hot, so the axis is set on every leaf that has it, liquids included; the value
+  `hot` is the one level the std has between `warm` and `boiling`.
+- **Alternatives (not taken):** the liquids only (a heated solid keeps its `temp`): the output of an action cannot name
+  the leaves of one trait, so it needs a new form of the language, outside this plan's boundary. `boiling` for the
+  actions in water (`boil`, `boilFromCold`, `parboil`, `simmer`) and `hot` for the others: closer for a pot at a boil,
+  but `simmer` is below a boil and `boil` drains its water (`separates: water`), so the food left is hot, not boiling.
 - **Tasks it changes:** P4-2.
 
 ### D21. What plan D left for plan E [decided]
@@ -464,8 +467,8 @@ is released at the end of plan F (Q7).
 ### D22. The end [decided]
 
 - **Decision:** the end commit records the result in §9, moves this file to a line of `plans/README.md` and removes the
-  overview item; the plan's `plan:` rows have become `lint` rows (`G-CORE-BOUNDS` if D18 keeps it, `G-STD-HEAT-TEMP`
-  if D20 keeps it) or left; the `G-OJ-*` goals leave with the file. (Settled by the overview's Plans.)
+  overview item; the plan's `plan:` rows have become `lint` rows (`G-CORE-BOUNDS` of D18, `G-STD-HEAT-TEMP` of
+  D20) or left; the `G-OJ-*` goals leave with the file. (Settled by the overview's Plans.)
 
 ---
 ## 3. Facts (2026-12-17, at writing, `HEAD` `7afe2769`; taken again by P0-1 at the range start)
@@ -580,7 +583,8 @@ is released at the end of plan F (Q7).
 - P0-1: that plan D has ended and the range start is `HEAD~1` of the commit that starts this plan; the map of §3 taken
   again at the range start (the functions of each judgment and their files after plan D, the members of the part
   `unitset`, the callers of `ozni_project_find_unit`, the arrays of the inventory with B2's, C's and D's changes,
-  `G-OJ-ONE`'s numbers), with §3, §4 and D6 to D19 corrected where they moved; plan D's §4.9 at its end (D21); which
+  `G-OJ-ONE`'s numbers), with §3, §4 and D6 to D19 corrected where they moved; D13, D15, D16, D18 and D20 (decided on
+  2026-12-17) checked again against the facts at the range start; plan D's §4.9 at its end (D21); which
   of the earlier plans' open decisions were decided otherwise than this file assumes (B2's fixed `MAC005`, D's parts
   and files, A's comparison rules and standing goals) and the tasks they change; the next free codes of `TYP` (D16,
   D17).
@@ -664,11 +668,11 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   (`scripts/deciders.txt`; `G-OJ-ONE` h = 0).
 - **S18** On every input of the comparison, the diagnostics of the defaults of parameters are as at the range start in
   every command (`G-OJ-SAME`: no line for them).
-- **S19** (D13 recommended) `options home : HomeOptions {}`, whose type's `diners` default holds a diner allergic to
+- **S19** (D13) `options home : HomeOptions {}`, whose type's `diners` default holds a diner allergic to
   wheat, gives `SAF004 allergen ["wheat", "t"]` for a toast of naan, as `homeWritten` gives at the range start, and
   its one diner counts as the menu's people (`people: 2` beside it is `TYP030 peopleCount`) (golden
   `safety/options-type-default`).
-- **S20** (D13 recommended) A field written in the block wins over its type's default: `options light : HomeOptions {
+- **S20** (D13) A field written in the block wins over its type's default: `options light : HomeOptions {
   diners: [Diner {}] }` gives no `SAF004` (same golden).
 
 ### 4.4 One table of the built-ins (D10)
@@ -723,7 +727,7 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   `kitchen/cooks-huge`); `--cooks 100` the same (golden `kitchen/cli-cooks-over`, `// args: check --cooks 100 …`).
 - **S74** A tableware entry `FlatPlate { count: 9999 }` gives no `MAC005` and `count: 10000` gives `MAC005 ["tableware",
   "9999"]` (goldens `limits/internal-tableware-exact`, a pin, and `-over`).
-- **S37** (D16 recommended) `count: 1.5`, `burners: 1.5`, `cooks: 2.5`, `people: 2.5` and `--cooks 2.5` are each
+- **S37** (D16) `count: 1.5`, `burners: 1.5`, `cooks: 2.5`, `people: 2.5` and `--cooks 2.5` are each
   `TYP0xx wholeCount [FIELD, VALUE]` at the value (golden `kitchen/count-not-whole`), and an options type's default
   `cooks: Count = 2.5` read by a block that does not write `cooks` gives it at the default (D13); a whole count is
   unchanged.
@@ -756,7 +760,7 @@ code, and each of its differences from the old `.out` is one that a line of §9 
   unchanged; `G-OJ-SAME`).
 - **S47** Each row of `limits.def` added by this plan has its pair of goldens: `G-CORE-LIMIT-PAIRS` prints `N pairs, 0
   not exact` with `N` the range start's plus the new rows.
-- **S48** (D18 recommended) `G-CORE-BOUNDS` prints `bounds: N arrays, 0 findings`: no array of `core/src` has a literal
+- **S48** (D18) `G-CORE-BOUNDS` prints `bounds: N arrays, 0 findings`: no array of `core/src` has a literal
   bound above 8 but the digits constant; a literal bound of 16 in a `.c` file fails it, one in a header fails it, one
   in a parameter (`char out[20]`) fails it, one of 8 passes, a row's constant passes and `OZNI_U64_DIGITS` passes
   (self-tests `bounds-literal`, `bounds-header`, `bounds-param`, `bounds-eight-ok`, `bounds-row-ok`,
@@ -821,7 +825,7 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 - **S64** No file of `bindings/`, `schemas/`, `spec/`, `tools/`, `cli/` or `estimates/` changes, nor `VERSION` or
   `stdlib/package.ozen`; of `stdlib/`, only `prelude.ozen`'s outputs of the seven actions and `README.md`; of
   `renderers/`, only `lib/names.mjs` (`G-OJ-SURFACE`).
-- **S65** Each new code of this plan (`kindCycle`, and `wholeCount` if D16) is appended to its category with its phrases in
+- **S65** Each new code of this plan (`kindCycle` of D17 and `wholeCount` of D16) is appended to its category with its phrases in
   both languages, its line of `core/tests/diag-names.txt`, its name in `renderers/lib/names.mjs` and its generated
   reference (`G-CORE-DIAG-REGISTRY`, `G-CORE-DIAG-APPEND`).
 - **S66** The lints of this plan each run in under 1 s, and `scripts/goals.sh --lint` stays under 10 s
@@ -835,8 +839,8 @@ code, and each of its differences from the old `.out` is one that a line of §9 
 
 | Kind | IDs and paths |
 | --- | --- |
-| Diagnostic codes | `TYP0xx kindCycle` (D17); `TYP0xx wholeCount` (D16, if kept); numbers assigned at P0-1 |
-| Rows of `core/src/limits.def` | `people` 9999, `kitchenUnits` 99, `tableware` 9999, `cooks` 99 (D15's recommended values) |
+| Diagnostic codes | `TYP0xx kindCycle` (D17); `TYP0xx wholeCount` (D16); numbers assigned at P0-1 |
+| Rows of `core/src/limits.def` | `people` 9999, `kitchenUnits` 99, `tableware` 9999, `cooks` 99 (D15) |
 | Columns of `core/src/builtins.def` | `RESULT` and the row's identifier (D10); its readers `eval.c`, `decl.c` and `resolve.c`'s `is_builtin` |
 | Lines of `scripts/deciders.txt` | `ozni_project_find_unit` 1, `ozni_builtin_find` 2, `ozni_sema_people` K, `ozni_decl_min_doneness` 2, `ozni_decl_default` 1, `ozni_sema_count` K; `scripts/ledger-functions.txt`'s role `default` names `ozni_decl_min_doneness` |
 | Lint rules | `check-tables.py builtins` (`G-CORE-TABLES`), `rules_core.py bounds` (`G-CORE-BOUNDS`, D18), `rules_docs.py heat-temp` (`G-STD-HEAT-TEMP`, D20), `rules_core.py writers`' escape rule (`G-CORE-WRITERS`) |
@@ -1035,8 +1039,8 @@ copy, written as one line of the commit message.
 | `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-CORE-SAFETY-SWEEP` at each gate; `G-OJ-LINT-TIME` from P3-4 | S63, S64, S66, S67 | every gate |
 
 The new goldens add about 45 inputs to `tests/golden` (`G-CORE-GOLDEN`'s count grows by them). The machine checks
-cover every claim of §4; §8 holds what a person reads: the open decisions and whether the messages of the new codes
-read well.
+cover every claim of §4; §8 holds what a person reads: whether the messages of the new codes read well, the outputs'
+caps out of scope, and whether the dishes P4-2's comparison lists are hot.
 
 ### 5.3 Coverage
 
@@ -1162,7 +1166,7 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | The owner decides D13, D15, D16, D18 and D20, written in §2 (each `[open]` becomes `[decided]` with its `- **Decision:**` line, and the tasks of §7 that depend on it are corrected); commit this file and the overview item (``- `plans/ozen-one-judgment.md`: one decider for each judgment of units, people, built-ins, definitions and limits, with the outputs that change listed (plan E); goals `G-OJ-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1, with §3, §4 and §2 corrected, and D21's reading of plan D's §4.9 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-one-judgment.md` is 22 and `grep -c '\[open\]$' plans/ozen-one-judgment.md` is 0; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-OJ-LINT` |
+| P0-1 | With every decision of §2 decided (D13, D15, D16, D18 and D20 by the owner on 2026-12-17, as recommended; this task checks them again against the facts at the range start, and a fact that has moved is corrected in §2 and in the tasks of §7 that depend on it): commit this file and the overview item (``- `plans/ozen-one-judgment.md`: one decider for each judgment of units, people, built-ins, definitions and limits, with the outputs that change listed (plan E); goals `G-OJ-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1, with §3, §4 and §2 corrected, and D21's reading of plan D's §4.9 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-one-judgment.md` is 22, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-one-judgment.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-one-judgment.md` is 22; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-OJ-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-OJ-SAME` (`0 differ, 0 allowed` against itself); `G-OJ-CI` |
 
 ### Phase 1 — the definitions
@@ -1171,7 +1175,7 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 | --- | --- | --- |
 | P1-1 | D6, D7: the confirmation of §3.1 for P1-1; the goldens of S1–S4, S7, S9, S70, S71, S79 first (a commit, red at its parent); the one unit table (`ozni_units_build` and its callers in the order of D6), `defcheck.c`'s dimension code removed, the estimates' data check after the table, the recipes' check reading the table; the line of `scripts/deciders.txt`; the lines of §9 for S7 and for any input P1-1 finds (S1–S9) | the goldens fail at the parent and pass; `G-OJ-ONE` a is 0; `G-CORE-LAYERS`; `G-STD-CHECK`; `G-CORE-UNIT`; `G-OJ-SAME` |
 | P1-2 | D11: the goldens of S10, S11, S72 first; `ozni_decl_min_doneness` and its two callers, the walks of `defcheck.c` removed, `lowest_leaf_doneness`; the role line of `scripts/ledger-functions.txt`; the ranks' harness run before the old code is deleted in the same task; the line of `scripts/deciders.txt`; §9's lines (S10–S14) | the golden fails at the parent and passes; the harness's 0 stops (commit message); `G-OJ-ONE` d and e are 0; `G-CORE-LAYERS`; `G-OJ-SAME` |
-| P1-3 | D12, D13: the goldens of S15, S19, S20 first and the pin of S16; `ozni_decl_default` for parameters and type fields, `check_defaults` removed, the load's resolution of names extended to type fields; the options' field defaults from the type (if D13 keeps it); the line of `scripts/deciders.txt`; §9's lines for `debug definitions` and the options (S15–S20) | the goldens fail at the parent and pass; `G-OJ-ONE` h is 0; `G-CORE-LAYERS`; `G-CORE-SAFETY-SWEEP`; `G-OJ-SAME` |
+| P1-3 | D12, D13: the goldens of S15, S19, S20 first and the pin of S16; `ozni_decl_default` for parameters and type fields, `check_defaults` removed, the load's resolution of names extended to type fields; the options' field defaults from the type (D13); the line of `scripts/deciders.txt`; §9's lines for `debug definitions` and the options (S15–S20) | the goldens fail at the parent and pass; `G-OJ-ONE` h is 0; `G-CORE-LAYERS`; `G-CORE-SAFETY-SWEEP`; `G-OJ-SAME` |
 | P1-4 | D17: the goldens of S45 and S76 first; the code `kindCycle` with its registry (S65); the cycle found at load and the walks stopping at it (S45, S46) | the golden fails at the parent and passes; `G-CORE-DIAG-REGISTRY`; `G-CORE-DIAG-APPEND`; `G-OJ-SAME` |
 | P1-5 | Phase gate | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-CI` |
 
@@ -1187,9 +1191,9 @@ that accepts it (`G-OJ-SAME` run on the scratch build first, with 0 differ); the
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P3-1 | D15, D16: the goldens of S34–S37, S74 first and the pins of S33, S36, S74; `ozni_sema_count` and its callers (`count` of tools, places and tableware, `burners`, `cooks`, and `ozni_sema_people`), the rows `kitchenUnits`, `tableware` and `cooks` (or D15's alternative), the code `wholeCount` with its registry (if D16 keeps it); the line of `scripts/deciders.txt` (S33–S38, S47, S65) | the goldens fail at the parent and pass; `G-OJ-ONE` i is 0; `G-CORE-LIMIT-PAIRS`; `G-CORE-DIAG-REGISTRY`; `G-CORE-LAYERS`; `G-OJ-SAME` |
+| P3-1 | D15, D16: the goldens of S34–S37, S74 first and the pins of S33, S36, S74; `ozni_sema_count` and its callers (`count` of tools, places and tableware, `burners`, `cooks`, and `ozni_sema_people`), the rows `kitchenUnits`, `tableware` and `cooks`, the code `wholeCount` with its registry (D16); the line of `scripts/deciders.txt` (S33–S38, S47, S65) | the goldens fail at the parent and pass; `G-OJ-ONE` i is 0; `G-CORE-LIMIT-PAIRS`; `G-CORE-DIAG-REGISTRY`; `G-CORE-LAYERS`; `G-OJ-SAME` |
 | P3-2 | D14: the goldens of S39, S40, S43, S44, S75 first; `ozni_intern_join` and the 23 buffers of §3 (less those B2 and D removed) composed without a fixed length; the lexer's buffer; plan D's key conditions removed, its two pins' lines of §9; `frac[16]` and `args[32]` made tables (S39–S44) | the goldens fail at the parent and pass; `G-OJ-ONE` g is 0; `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
-| P3-3 | D18: the confirmation of §3.1 for P3-3; the cases of `bounds` first; each array of the inventory changed to a row's constant, `OZNI_U64_DIGITS` or a table; `rules_core.py bounds` and its row of `ci/goals.tsv` (gate `plan:plans/ozen-one-judgment.md`); the paragraph of `docs/gates.md` (S48, S49). With D18's alternative: only the arrays S43 and S44 name, done in P3-2, and this task is empty | the cases fail at the parent and pass; `G-CORE-BOUNDS` (`bounds: N arrays, 0 findings`); `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
+| P3-3 | D18: the confirmation of §3.1 for P3-3; the cases of `bounds` first; each array of the inventory changed to a row's constant, `OZNI_U64_DIGITS` or a table; `rules_core.py bounds` and its row of `ci/goals.tsv` (gate `plan:plans/ozen-one-judgment.md`); the paragraph of `docs/gates.md` (S48, S49) | the cases fail at the parent and pass; `G-CORE-BOUNDS` (`bounds: N arrays, 0 findings`); `G-CORE-OOM` (`scripts/goals.sh --local G-CORE-OOM`); `G-OJ-SAME` |
 | P3-4 | Phase gate, with `G-OJ-LINT-TIME` and the fuzz job started by `gh workflow run ci.yml --ref main` | `G-OJ-PUSH`, `G-OJ-SAME`, `G-OJ-SURFACE`, `G-REPO-PUBLIC`, `G-CORE-SPEED`, `G-OJ-LINT-TIME`, `G-OJ-CI`; the started run's `fuzz` job succeeded (`gh run view RUN --json jobs`) |
 
 ### Phase 4 — the outputs and the std
@@ -1254,11 +1258,10 @@ P4-1's writer.
 
 ## 8. Handed to the user
 
-- The five open decisions of §2, answered at P0-1: D13 (an options type's field defaults applied, or left), D15 (the rows `people` 9999, `kitchenUnits` 99 and `cooks` 99, or the bounds lifted), D16 (a new error for a count that is not whole, or left), D18 (the bounds lint over every array, or the named arrays only), D20 (the seven actions leave `temp: hot`, or another value or set) — Reason a command cannot decide: each is a choice between forms that the checks of §5 can each hold; which one the owner wants (a value of a limit, a word of the std, the size of the change) is a preference.
 - Whether the messages of the new codes (`kindCycle`, `wholeCount`) and of `MAC005` for the new rows read well in both languages — Reason a command cannot decide: the checks prove the phrases exist and are used; whether a sentence is clear to a cook is a reading.
 - The record's coverage, which stops at line 10,000 of a file (§1) — Reason a command cannot decide: it is a cap of an output, which no golden reaches; whether a longer file is worth a change of the record's form is the owner's choice.
 - `repeat`'s argument `Range` in `TYP015 type ["Count", "Range"]` for `repeat 2.5` and `repeat 100001` (§1, out of scope) — Reason a command cannot decide: it reports and changes nothing; whether a better word is worth a change of that diagnostic's arguments is the owner's choice.
-- For the inputs that P4-2's comparison lists as gaining a `TYP042`, a thawed `Liquid` or another diagnostic from `temp: hot` (the exact lines of §9, which the comparison enumerates), whether the new judgment is the right one for that dish (D20's recommended form sets `temp` on every leaf of a heated pot) — Reason a command cannot decide: the comparison lists the inputs whose judgment changed; whether a cook would call that dish hot is a reading of the dish.
+- For the inputs that P4-2's comparison lists as gaining a `TYP042`, a thawed `Liquid` or another diagnostic from `temp: hot` (the exact lines of §9, which the comparison enumerates), whether the new judgment is the right one for that dish (D20 sets `temp` on every leaf of a heated pot) — Reason a command cannot decide: the comparison lists the inputs whose judgment changed; whether a cook would call that dish hot is a reading of the dish.
 
 ---
 
