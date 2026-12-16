@@ -16,7 +16,10 @@ trap 'rm -rf "$work"' EXIT
 # raw food's lower end, as printed (or, with $work/order, its upper end), and never with $work/order set to
 # "none"; for a run of rests of one food, it prints EST014 at the run's last rest when the summed time is above the
 # package's waitLimit (with $work/wait set to "at", at or above it; set to "each", each rest judged alone); with
-# $work/sources, it prints the line `estimates` naming the sources that file holds.
+# $work/sources, it prints the line `estimates` naming the sources that file holds; for an uncovered simmer of 500 ml
+# of water written with a time, it prints EST015 when the time is above the boil-away time, rounded up to a whole
+# second, from the package's evaporationRate and, for a raw pot, its riseTime (with $work/boil set to "norise", the
+# rise is left out).
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import math, os, re, sys
@@ -68,6 +71,27 @@ for n, line in enumerate(src, 1):
     lim = int(limit.group(1)) * 3600
     if (last or wait == "each") and (run >= lim if wait == "at" else run > lim):
         print(f'warning EST014 hazardWait {sys.argv[-1]}:{n}:13-{n}:60 args=["{name}", "{run} s", "{lim} s"]: hazard wait')
+from fractions import Fraction
+def table(name):
+    m = re.search(r"^property " + name + r" = \{([^}]*)\}", open(prelude).read(), re.M) if os.path.exists(prelude) else None
+    out = {}
+    for part in re.split(r",\s*", m.group(1).strip()) if m else ():
+        key, _, val = part.partition(":")
+        ends = val.split()[0].split("..")
+        out[key.strip()] = (Fraction(ends[0]), Fraction(ends[-1]))
+    return out
+rates, rises = table("evaporationRate"), table("riseTime")
+boil = open(os.path.join(work, "boil")).read().strip() if os.path.exists(os.path.join(work, "boil")) else "rise"
+for n, line in enumerate(src, 1):
+    b = re.match(r"  let out = (.*) \|> simmer\(time: (\d+) s, heat: (\w+), lid: uncovered\)$", line)
+    if not b or b.group(3) not in rates:
+        continue
+    lo, hi = 500 * 60 / rates[b.group(3)][1], 500 * 60 / rates[b.group(3)][0]
+    if b.group(1).startswith("[") and b.group(3) in rises and boil != "norise":
+        lo, hi = lo + 30 * rises[b.group(3)][0], hi + 30 * rises[b.group(3)][1]
+    if int(b.group(2)) > math.ceil(hi):
+        span = f"{math.floor(lo)} s" if math.floor(lo) == math.ceil(hi) else f"{math.floor(lo)}..{math.ceil(hi)} s"
+        print(f'warning EST015 liquidBoilsAway {sys.argv[-1]}:{n}:13-{n}:60 args=["simmer", "{b.group(2)} s", "{span}"]: liquid boils away')
 if os.path.exists(os.path.join(work, "sources")):
     print(f"estimates version=0.1.0 sources={open(os.path.join(work, 'sources')).read().strip()}")
 print("result ok errors=0 warnings=0 infos=0")
@@ -79,7 +103,7 @@ cases=0
 failed=0
 
 fresh() {
-  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order" "$work/wait" "$work/sources"
+  rm -rf "$work/pkg" "$work/times" "$work/kind" "$work/short" "$work/order" "$work/wait" "$work/sources" "$work/boil"
   mkdir -p "$work/pkg"
   cat > "$work/pkg/ingredients.ozen" <<'OZEN'
 extend ingredient Egg {
@@ -274,6 +298,35 @@ expect thickness-size-equal 'oracle: 154 cases, 7 differ' 1 -
 fresh
 sed -i 's/roughChop: 30 mm/roughChop: 10 mm/' "$work/pkg/prelude.ozen"
 expect nominal-unread 'oracle: 142 cases, 0 differ' 0 -
+
+boiling() {
+  printf 'property riseTime = { low: 10 min/L } @source(provisional)\n' >> "$work/pkg/prelude.ozen"
+  printf 'property evaporationRate = { low: 2..8 ml/min%s } @source(provisional)\n' "${1:-}" >> "$work/pkg/prelude.ozen"
+  cat >> "$work/answers" <<'TSV'
+[egg |> crack, water] |> simmer(until: doneness >= par, heat: low)	360..420 s
+[egg |> crack, water] |> simmer(until: doneness >= done, heat: low)	480..600 s
+[onion |> peel, water] |> simmer(until: doneness >= done, heat: low)	780..1200 s
+[cabbage |> peel, water] |> simmer(until: doneness >= done, heat: low)	480..660 s
+TSV
+}
+
+fresh
+boiling
+expect evaporation 'oracle: 150 cases, 0 differ' 0 -
+
+fresh
+boiling
+echo norise > "$work/boil"
+expect evaporation-broken 'oracle: 150 cases, 2 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15300 s: want \[\], got \[\["simmer", "15300 s", "3750\.\.15000 s"\]\]$'
+
+fresh
+boiling ', medium: 5..15 ml/min, high: 4..12 ml/min'
+expect evaporation-rates-unordered 'oracle: 158 cases, 2 differ' 1 '^data: evaporationRate: the lower end of medium is above the lower end of high$'
+
+fresh
+boiling
+sed -i 's/low: 2\.\.8 ml\/min/low: 2..15 ml\/min/' "$work/pkg/prelude.ozen"
+expect evaporation-rate-bound 'oracle: 150 cases, 1 differ' 1 '^data: evaporationRate: the upper end of low is not below the 14\.8 ml/min that riseTime.s power evaporates$'
 
 fresh
 rm "$work/pkg/ingredients.ozen"

@@ -12,13 +12,15 @@ import sys
 import tempfile
 from fractions import Fraction
 
-UNITS = {"s": 1, "min": 60, "h": 3600, "mm": 1, "cm": 10, "min/L": Fraction(60, 1000), "s/L": Fraction(1, 1000)}
+UNITS = {"s": 1, "min": 60, "h": 3600, "mm": 1, "cm": 10, "min/L": Fraction(60, 1000), "s/L": Fraction(1, 1000),
+         "ml/min": Fraction(1, 60), "L/min": Fraction(1000, 60), "ml/s": 1}
 MODEL = ("heatUp", "at", "soften")
 VALUE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:\.\.(-?\d+(?:\.\d+)?))? ([\w/]+)$")
 ASM010 = re.compile(r"^info ASM010 estimatedDuration \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST013 = re.compile(r"^warning EST013 shortHeating \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST001 = re.compile(r"^warning EST001 unevenAddition \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 EST014 = re.compile(r"^warning EST014 hazardWait \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
+EST015 = re.compile(r"^warning EST015 liquidBoilsAway \S+?:(\d+):\d+-\d+:\d+ args=(\[.*\]): ")
 SOURCES = re.compile(r"^estimates version=\S* sources=(\S*)$")
 
 CUTS = [
@@ -38,6 +40,10 @@ DEFAULT_CUT = "3 mm"
 STAGE_CUT = "cut(roughChop, 20 mm)"
 WATER = 500
 RISE = re.compile(r"^property riseTime = \{([^}]*)\}", re.M)
+EVAPORATION = re.compile(r"^property evaporationRate = \{([^}]*)\}", re.M)
+BOIL_CUT = "cut(slice, 3 mm)"
+WATER_TO_BOIL = 4186 * 80
+LATENT_HEAT = 2257
 HEATED = re.compile(r"^action (\w+)\(.*\bheat: Heat\b.*\) ->", re.M)
 LIMIT = re.compile(r"^property waitLimit = ([^\n]*)$", re.M)
 HAZARD = re.compile(r"^ingredient (\w+)\s*:[^{\n]*\bHazard\b", re.M)
@@ -85,11 +91,11 @@ def amount(text):
     return lo, hi
 
 
-def rise_times(folder):
+def rise_times(folder, pattern=RISE):
     rates = {}
     for path in sorted(glob.glob(os.path.join(folder, "*.ozen"))):
         with open(path, encoding="utf-8") as f:
-            m = RISE.search(strip(f.read()))
+            m = pattern.search(strip(f.read()))
         for part in re.split(r",\s*", m.group(1).strip()) if m else ():
             key, _, val = part.partition(":")
             rates[key.strip()] = amount(val)
@@ -124,18 +130,52 @@ def sizes(std):
     return out
 
 
-def data_faults(sections, rates, size):
+def data_faults(sections, rates, size, evaporation=None):
     faults = []
     heats = [h for h in HEATS if h in rates]
     for a, b in zip(heats, heats[1:]):
         for end, i in (("lower", 0), ("upper", 1)):
             if rates[a][i] < rates[b][i]:
                 faults.append(f"riseTime: the {end} end of {a} is below the {end} end of {b}")
+    evaporation = evaporation or {}
+    heats = [h for h in HEATS if h in evaporation]
+    for a, b in zip(heats, heats[1:]):
+        for end, i in (("lower", 0), ("upper", 1)):
+            if evaporation[a][i] > evaporation[b][i]:
+                faults.append(f"evaporationRate: the {end} end of {a} is above the {end} end of {b}")
+    for heat in heats:
+        if heat in rates and evaporation[heat][1] >= boiled_off(rates[heat][0]):
+            faults.append(f"evaporationRate: the upper end of {heat} is not below the "
+                          f"{float(boiled_off(rates[heat][0]) * 60):.1f} ml/min that riseTime's power evaporates")
     for name in sorted({name for name, _, _, thickness in sections if thickness}):
         thickness = next(t for n, _, _, t in sections if n == name and t)
         if name in size and thickness[1] > size[name][1]:
             faults.append(f"{name}: the upper end of thickness is above the upper end of the std's size")
     return faults
+
+
+def boiled_off(rise):
+    return Fraction(WATER_TO_BOIL) / (rise * 1000) / LATENT_HEAT
+
+
+def boil_away(rates, rises, heat, raw):
+    lo, hi = Fraction(WATER) / rates[heat][1], Fraction(WATER) / rates[heat][0]
+    if raw and heat in rises:
+        lo, hi = lo + WATER * rises[heat][0], hi + WATER * rises[heat][1]
+    return lo, hi
+
+
+def boils(rates, rises):
+    out = []
+    for heat in HEATS:
+        if heat not in rates or not 0 < rates[heat][0] <= rates[heat][1]:
+            continue
+        for raw in (True, False):
+            lo, hi = boil_away(rates, rises, heat, raw)
+            end = math.ceil(hi)
+            out.append((heat, raw, end + 1, ["simmer", f"{end + 1} s", whole(lo, hi)]))
+            out.append((heat, raw, end, None))
+    return out
 
 
 def heated_actions(std):
@@ -260,8 +300,16 @@ def food_of(var, name, action, cut):
     return " |> ".join([var, *prep(name, action), *([cut] if cut else [])])
 
 
-def program(found, timed=(), pairs=(), waited=()):
-    lines, at, wat, oat, rat = [], {}, {}, {}, {}
+def program(found, timed=(), pairs=(), waited=(), boiled=()):
+    lines, at, wat, oat, rat, bat = [], {}, {}, {}, {}, {}
+    for k, (heat, raw, time, _) in enumerate(boiled):
+        food = f"[onion |> peel |> {BOIL_CUT}, water]"
+        lines += [f"recipe boil{k} {{", f"  ingredients {{ onion: 1 pcs, water: {WATER} ml }}"]
+        if not raw:
+            lines.append(f"  let base = {food} |> simmer(time: 20 min)")
+            food = "base"
+        lines += [f"  let out = {food} |> simmer(time: {time} s, heat: {heat}, lid: uncovered)", "}"]
+        bat[len(lines) - 1] = k
     for k, (name, times, _) in enumerate(waited):
         prev = name[0].lower() + name[1:]
         lines += [f"recipe wait{k} {{", f"  ingredients {{ {prev}: 1 pcs }}"]
@@ -295,7 +343,7 @@ def program(found, timed=(), pairs=(), waited=()):
             have = f"{var}: 1 pcs"
         lines += [f"recipe case{k} {{", f"  ingredients {{ {have} }}", f"  let out = {line}", "}"]
         at[len(lines) - 1] = k
-    return "\n".join(lines) + "\n", at, wat, oat, rat
+    return "\n".join(lines) + "\n", at, wat, oat, rat, bat
 
 
 def main():
@@ -305,18 +353,20 @@ def main():
     ap.add_argument("package")
     a = ap.parse_args()
     sections = package(a.package)
-    faults = data_faults(sections, rise_times(a.package), sizes(a.std))
+    evaporation = rise_times(a.package, EVAPORATION)
+    faults = data_faults(sections, rise_times(a.package), sizes(a.std), evaporation)
     found = cases(sections, rise_times(a.package), heated_actions(a.std))
     timed = written(found)
     pairs = orders(sections)
     waited = waits(wait_limit(a.package), hazards(a.std))
-    text, at, wat, oat, rat = program(found, timed, pairs, waited)
+    boiled = boils(evaporation, rise_times(a.package))
+    text, at, wat, oat, rat, bat = program(found, timed, pairs, waited, boiled)
     with tempfile.TemporaryDirectory() as tmp:
         with open(os.path.join(tmp, "oracle.ozen"), "w", encoding="utf-8") as f:
             f.write(text)
         out = subprocess.run([os.path.abspath(a.ozen), "check", "oracle.ozen"], cwd=tmp, capture_output=True,
                              text=True).stdout
-    got, short, uneven, long = {}, {}, {}, {}
+    got, short, uneven, long, away = {}, {}, {}, {}, {}
     for line in out.splitlines():
         m = ASM010.match(line)
         if m and int(m.group(1)) in at:
@@ -330,6 +380,9 @@ def main():
         m = EST014.match(line)
         if m and int(m.group(1)) in rat:
             long.setdefault(rat[int(m.group(1))], []).append((int(m.group(1)), json.loads(m.group(2))))
+        m = EST015.match(line)
+        if m and int(m.group(1)) in bat:
+            away.setdefault(bat[int(m.group(1))], []).append(json.loads(m.group(2)))
     differ = 0
     for k, (name, action, cut, stage, want, heat) in enumerate(found):
         args = got.get(k, [])
@@ -359,6 +412,12 @@ def main():
             differ += 1
             label = f"{name} rested " + " then ".join(f"{t} s" for t in times)
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
+    for k, (heat, raw, time, want) in enumerate(boiled):
+        args = away.get(k, [])
+        if args != ([want] if want else []):
+            differ += 1
+            label = f"Onion {BOIL_CUT} {'raw' if raw else 'simmered'} in water, uncovered at {heat} for {time} s"
+            print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
     for line in out.splitlines():
         m = SOURCES.match(line)
         if m and "unsourced" in m.group(1).split(","):
@@ -367,7 +426,7 @@ def main():
     for fault in faults:
         differ += 1
         print(f"data: {fault}", file=sys.stderr)
-    print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited)} cases, {differ} differ")
+    print(f"oracle: {len(found) + len(timed) + len(pairs) + len(waited) + len(boiled)} cases, {differ} differ")
     return 0 if differ == 0 and found else 1
 
 
