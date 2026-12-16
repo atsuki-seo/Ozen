@@ -1,0 +1,8 @@
+info SCH009 criticalPath lid-values.ozen:2:8-2:15 args=["900 s"]: critical path
+error NAM001 undefined lid-values.ozen:7:74-7:78 args=["ajar"]: undefined
+info SCH009 criticalPath lid-values.ozen:9:8-9:14 args=["900 s"]: critical path
+error TYP013 axisValue lid-values.ozen:14:74-14:77 args=["Lid", "low"]: axis value
+info SCH009 criticalPath lid-values.ozen:16:8-16:15 args=["900 s"]: critical path
+error TYP015 type lid-values.ozen:21:74-21:83 args=["Lid", "String"]: type
+result error errors=3 warnings=0 infos=3
+exit 1

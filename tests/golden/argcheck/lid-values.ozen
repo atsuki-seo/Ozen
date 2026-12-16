@@ -1,0 +1,22 @@
+// args: check
+recipe ajarPot {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: ajar)
+}
+recipe lowPot {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: low)
+}
+recipe textPot {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: "covered")
+}
