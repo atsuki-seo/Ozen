@@ -131,7 +131,7 @@ static void take_global(bundler *b) {
 /* The estimates read their properties by name from the module of each step, so no name in a recipe
    leads to a module's own property; a bundle keeps the ones each kept module would read. */
 static void take_estimates(bundler *b) {
-  const char *const read[] = {ITEM_riseTime, ITEM_waitLimit};
+  const char *const read[] = {ITEM_riseTime, ITEM_evaporationRate, ITEM_waitLimit};
   for (ozni_index mi = 0; mi < ozni_table_count(b->pr->modules); mi++) {
     if (!user_module(b, mi) || !module_used(b, mi)) {
       continue;
