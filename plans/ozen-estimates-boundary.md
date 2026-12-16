@@ -3,20 +3,22 @@
 - Written: 2026-12-17
 - Source: plan F of the owner's eighth revision of the structure review, decided on 2026-12-17 (its questions Q1 to
   Q14, all as recommended). This plan carries the review's finding I8-4 (the check builds seven kinds of request to
-  the estimates and chooses their models, and the estimates' language items live in the base table), the criterion
-  U4 ("a part that is unknown is shown": an analysis that did not judge for want of data says so), the finding N8-7
+  the estimates and chooses their models, and the estimates' language items live in the base table), the criterion U4
+  ("a part that is unknown is shown": an analysis that did not judge for want of data says so), the finding N8-7
   (chicken, pork, beef and yellowtail heated for one second give nothing, with the estimates on or off), and the
   answers Q6 (an info for a heating step not judged, the four meats' data with sources or `provisional`, and a lint
-  that keeps a `Hazard` ingredient of the std with data) and Q7 (the release `0.10.0` with the estimates `0.5.0` at
-  the end of this plan). Facts of the review outside the repository are cited as "findings" by their identifiers
-  (I8-4, N8-7, L9 to L11) and "the registry" (its table of the std, which marks the four meats); probes written for
-  this plan are cited as "probe `ebnow/NAME`", kept in a scratch folder, not in the repository.
+  that keeps a `Hazard` ingredient of the std with data) and Q7 (the release `0.10.0` with the estimates' next minor
+  version at the end of this plan; Q7 named `0.5.0`, and the owner's decision X1 across the plans, 2026-12-17, makes
+  it `0.6.0`, since plan G raises the estimates to `0.5.0` and `0.9.0` carries them). Facts of the review outside the
+  repository are cited as "findings" by their identifiers (I8-4, N8-7, L9 to L11) and "the registry" (its table of the
+  std, which marks the four meats); probes written for this plan are cited as "probe `ebnow/NAME`", kept in a scratch
+  folder, not in the repository.
 - Repository: `atsuki-seo/Ozen`, on `main`. The plan runs last in the chain A, G, B1, B2, `0.9.0`, C, D, E, F,
   `0.10.0` (Q8, Q14): after plan D (`plans/ozen-core-split.md`), whose files and parts it is written against (D's
   §4.3, §4.4), and after plan E (`plans/ozen-one-judgment.md`), which changes the units, the people, the built-ins,
   the limits and the liquids' temperature (L8) and may touch the same `core/src/state.c`. At writing, none of the
-  earlier plans' files is on `main`; their open decisions are assumed decided as recommended, and P0-1 takes the
-  facts again where one was not (§3.1).
+  earlier plans' files is on `main`; their open decisions were decided by the owner as recommended on 2026-12-17,
+  and P0-1 takes the facts again at the range start (§3.1).
 - Rules: `.rulesync/rules/overview.md` (language, layers, "every new check runs at a gate", plans, publishing),
   `docs/gates.md` (goals, tiers, the comparison of outputs, red-first, separation, releases, the layers of the core),
   `reference/estimates.md` (the estimates' layer). The standing goals of the earlier plans are prerequisites and are
@@ -42,9 +44,10 @@
   run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1): this plan
   adds `G-STD-HAZARD-HEATING` (lint), a rule of `G-CORE-LANG-ITEMS` (lint), the analysis and the schedule to the rule
   `write` of `G-CORE-LAYERS` (lint), and cases of `G-EST-ORACLE`.
-- §2 has 16 decisions: 9 are settled by the owner's answers, the review's split of the plans, the brief of the plan,
-  plan D's hand-over or the repository's rules (**[decided]**), 7 are **[open]** with a recommendation, its
-  alternatives and the tasks whose content they change (§7). P0-1 does not start until every one is decided.
+- §2 has 16 decisions, all **[decided]**: 9 are settled by the owner's answers, the review's split of the plans, the
+  brief of the plan, plan D's hand-over or the repository's rules; the other 7 (D6 to D8, D11 to D13, D16) were
+  decided by the owner on 2026-12-17 as recommended, all at once with no question asked one by one; their
+  alternatives stay beside them. P0-1 checks them again against the facts at the range start.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the not-run list, the phase gates, the changed outputs and the end.
 - Words: a **step record** is what the check keeps of a call of an action for the estimates (D6); a **model** is one
@@ -63,8 +66,8 @@ the core finds every model of the estimates, and every reason a model applies to
 hazardous food that waits, the heat of a step), in the files of the analysis, and finds the check writing one record
 per step that names no model. A cook who heats chicken, pork, beef or yellowtail for too short a time is warned, and
 a cook whose step the estimates cannot judge for want of data is told so, instead of hearing nothing. The release
-`0.10.0` carries this plan with plans C, D and E, and the estimates `0.5.0` carry the meats' data with plan G's
-removal of the data no estimate read.
+`0.10.0` carries this plan with plans C, D and E, and the estimates `0.6.0` carry the meats' data (plan G's removal
+of the data no estimate read was the estimates `0.5.0`, which `0.9.0` carries).
 
 ### In scope
 
@@ -86,8 +89,9 @@ removal of the data no estimate read.
   `spec/sources/search-log.yaml`.
 - **The lint of the `Hazard` ingredients' data** (R8.4.3, Q6, D13): `G-STD-HAZARD-HEATING`, a lint that needs no
   build.
-- **The estimates' version and the release** (Q7, D2): estimates `0.5.0`, which also covers plan G's removal of
-  `Hardness`, `nominalCutSize`, `EST010` and `EST012` (G's D20 as recommended), and `0.10.0`.
+- **The estimates' version and the release** (Q7, X1, D2): estimates `0.6.0`, the next minor after the `0.5.0` that
+  plan G gives them when it removes `Hardness`, `nominalCutSize`, `EST010` and `EST012` (G's D20, X1) and that
+  `0.9.0` carries; and `0.10.0`.
 
 ### Out of scope (why)
 
@@ -123,14 +127,16 @@ removal of the data no estimate read.
 ### D2. Version and release [decided]
 
 - **Decision:** after the last `G-EB-SAME`, one commit raises `estimates/package.ozen` to the next minor version of
-  the estimates at the tag `v0.9.0` (`0.5.0` when `v0.9.0` keeps `0.4.0`, as plan G's D20 and plan B2's D2
-  recommend), with the lines `estimates version=` of `reference/estimates.md` and the bundle header of
+  the estimates at the tag `v0.9.0`: `0.6.0`, since plan G raises the estimates from `0.4.0` to `0.5.0` when it
+  removes the data no estimate read (G's D20) and `v0.9.0` carries `0.5.0` (plan B2's D2; the owner's X1,
+  2026-12-17), with the lines `estimates version=` of `reference/estimates.md` and the bundle header of
   `cli/README.md`; then `scripts/bump-version.sh 0.10.0` makes the commit `Release 0.10.0`, whose tag `v0.10.0` runs
   `.github/workflows/release.yml`; `G-REPO-RELEASE-PUBLISHED` (its `publish` job), `G-EB-RELEASE` and `gh release view
   v0.10.0` confirm it, as plan 8's P4-3 and P4-4 did. `VERSION` and `stdlib/package.ozen` move together; the std
   itself gains no definition in this plan, and the release carries plans C, D and E, which raised no version (Q7).
-  Plan A's `G-REPO-EST-VERSION` holds the estimates' version at the release commit. (2026-12-17, the owner's Q7; the
-  form of plan 8's D2; the estimates' number follows `v0.9.0` so that a version is never given twice, R6.)
+  Plan A's `G-REPO-EST-VERSION` (A's D14) holds the estimates' version at the release commit. (2026-12-17, the
+  owner's Q7, with the number of the owner's X1 across the plans G, B2 and F; the form of plan 8's D2; the
+  estimates' number follows `v0.9.0` so that a version is never given twice, R6.)
 
 ### D3. Goal prefix, range start, the comparison and the form of the goals [decided]
 
@@ -166,13 +172,9 @@ removal of the data no estimate read.
   I8-2) is read again at the range start (§3.1), and this plan's tasks change only the code that makes and reads the
   requests. (2026-12-17, the review's split of R8.6 and R8.5: F is I8-4, U4's info and N8-7; the brief of the plan.)
 
-### D6. The step record: what the check keeps for the estimates [open]
+### D6. The step record: what the check keeps for the estimates [decided]
 
-- **Question:** what does the check leave for the estimates, in place of the seven kinds of request it builds now
-  (`OZNI_EST_UNTIL`, `ORDER`, `FLOW`, `LIQUID`, `WRITTEN`, `WAIT`, `EVAPORATION`, `core/src/estimate_req.h:35`),
-  each made where the check has already chosen the model (`core/src/state.c:1271`–`:1398`,
-  `core/src/sema.c:4110`–`:4130`, `:4842`–`:4914`, `core/src/ledger.c:381`–`:436`)?
-- **Recommended:** a **step record**, made once per call of an action that takes a food, with the estimates on or
+- **Decision:** a **step record**, made once per call of an action that takes a food, with the estimates on or
   off, after the call's IR node and its record slots are made (after `rslot_call`, `core/src/sema.c:4914`–`:4916`,
   plan D's `ir_record.c`), holding the facts of the
   call and nothing of a model: the call's place (file, node, `quiet`, `trail`, module, scope); the action and its
@@ -207,24 +209,21 @@ removal of the data no estimate read.
   of the `food` is the state the check had, not a value a model chose, and read functions are already the analysis'
   way into the check (`core/src/estimate_req.h:68`–`:73`); a record made with the estimates off too removes the last
   place where the check's path depends on the estimates (U2: one judgement whatever the setting), at a cost
-  `G-CORE-SPEED` and `G-CORE-OOM` measure (R2).
+  `G-CORE-SPEED` and `G-CORE-OOM` measure (R2). (Decided by the owner, as recommended, 2026-12-17.)
+- Question: what does the check leave for the estimates, in place of the seven kinds of request it builds now
+  (`OZNI_EST_UNTIL`, `ORDER`, `FLOW`, `LIQUID`, `WRITTEN`, `WAIT`, `EVAPORATION`, `core/src/estimate_req.h:35`),
+  each made where the check has already chosen the model (`core/src/state.c:1271`–`:1398`,
+  `core/src/sema.c:4110`–`:4130`, `:4842`–`:4914`, `core/src/ledger.c:381`–`:436`)?
 - Alternative A: keep one request per model, but with neutral contents (the check still chooses which kinds to make,
   the analysis computes the parts and the heat). A smaller change, but the check still decides that a waiting food
   with `Hazard` or an uncovered lid is worth a request, which is the choice I8-4 moves.
 - Alternative B: the step record, but made only for the calls the range start made requests for (a time set, a
   doneness raised, `waits`, `until:`, a combine with an ordered doneness, a plate), and only with the estimates on but
   for `until:`. Cheaper in memory, but the filter is the models' list written in the check again.
-- Tasks whose content it changes: P1-1 (the pins follow the functions that move), P1-2.
 
-### D7. Where the estimates' results live, and who reads them [open]
+### D7. Where the estimates' results live, and who reads them [decided]
 
-- **Question:** the analysis now writes its results into the check's parts: the time of a step estimated for
-  `until:` into the IR node, its variants and the time slots (`place_time`, `core/src/estimate_stage.c:16`–`:46`),
-  the origin `estimate` of a record slot (`:62`–`:64`), and the estimated steps; the schedule empties the check's
-  list of unstated times (`ozni_table_truncate`, `core/src/plan.c:1207`–`:1209`). Plan D handed these writes to this
-  plan (D's §4.9) and widens the rule `write` to the analysis and the schedule once they are gone (D's D21). Where do
-  the results go?
-- **Recommended:** the analysis keeps its results in its own part `settled` (D's §4.4): for each step record it
+- **Decision:** the analysis keeps its results in its own part `settled` (D's §4.4): for each step record it
   estimated, the range of its time and whether the time stays unknown, and the record slots whose origin is
   `estimate`; one function of the analysis (`ozni_estimate_step_time`, `core/src/estimate.h`) gives the time of an
   IR node, the written one or the estimated one, and the schedule, the IR's outputs (`ir_out.c`, the steps' JSON)
@@ -232,27 +231,32 @@ removal of the data no estimate read.
   check wrote. The list of unstated times is emptied by the check when an entry ends (`ozni_sema_end_entry`, D's
   §4.4), and the schedule only reads it. Reason: one fact in one place (U3): the estimated time is the analysis'
   result, and the readers are all to its right (the schedule and the outputs), so the layers' order allows them to
-  read it; the IR keeps what the recipe says.
+  read it; the IR keeps what the recipe says. (Decided by the owner, as recommended, 2026-12-17.)
+- Question: the analysis now writes its results into the check's parts: the time of a step estimated for
+  `until:` into the IR node, its variants and the time slots (`place_time`, `core/src/estimate_stage.c:16`–`:46`),
+  the origin `estimate` of a record slot (`:62`–`:64`), and the estimated steps; the schedule empties the check's
+  list of unstated times (`ozni_table_truncate`, `core/src/plan.c:1207`–`:1209`). Plan D handed these writes to this
+  plan (D's §4.9) and widens the rule `write` to the analysis and the schedule once they are gone (D's D21). Where do
+  the results go?
 - Alternative: the check gives the analysis a function that writes the estimated time into the IR node
   (`ozni_sema_settle_time`), as plan D's `ozni_sema_site_enter` gives the place of a diagnostic. Fewer readers
   change, and the rule `write` passes, but the analysis still changes the check's product through a door made for it.
-- Tasks whose content it changes: P1-4.
 
-### D8. The chain of waiting steps [open]
+### D8. The chain of waiting steps [decided]
 
-- **Question:** the wait model (`EST014`) adds the times of waiting steps in a row on a food; the check now keeps the
-  sum on the food (`waiting`, `waited`, `wait_request`, `core/src/sema_int.h:104`–`:106`) and links the requests
-  (`continued`, `core/src/state.c:1374`–`:1376`). How does the analysis find the chain once the check keeps no model's
-  sum?
-- **Recommended:** each leaf of a step record names the step record whose output it is (a field `made_by` of
+- **Decision:** each leaf of a step record names the step record whose output it is (a field `made_by` of
   `food`, set by the check where it makes an output, 0 for a food no step made); the analysis follows `made_by`
   backwards from each waiting step and sums as the check did, and reports at the last step of a chain, as
   `continued` did. The three members leave `food`. Reason: which step made a food is a fact of the recipe, not of a
   model, so it is the neutral replacement of the model's sum; it is one integer, written where the output is made.
+  (Decided by the owner, as recommended, 2026-12-17.)
+- Question: the wait model (`EST014`) adds the times of waiting steps in a row on a food; the check now keeps the
+  sum on the food (`waiting`, `waited`, `wait_request`, `core/src/sema_int.h:104`–`:106`) and links the requests
+  (`continued`, `core/src/state.c:1374`–`:1376`). How does the analysis find the chain once the check keeps no model's
+  sum?
 - Alternative: follow the IR's inputs (`%2 = op rest %1`) from the step's IR node. No new field, but the IR's edges
   and the food's flow are not shown to be the same at writing (bindings, `carry`, a list), so the pins would have to
   prove it.
-- Tasks whose content it changes: P1-2.
 
 ### D9. The estimates' language items [decided]
 
@@ -278,12 +282,9 @@ removal of the data no estimate read.
   layer check has none. (2026-12-17, plan D's D21 and §4.9: "the rule covers the analysis and the schedule when F has
   moved them".)
 
-### D11. The info of a heating step not judged [open]
+### D11. The info of a heating step not judged [decided]
 
-- **Question:** Q6 asks an info where the estimates did not judge a heating step for want of data (U4). The written
-  time model (`EST013`) skips a leaf "without data for the action and the value" (`reference/estimates.md:253`–`:254`).
-  Which leaves does the info name, and how?
-- **Recommended:** a new code `EST016 heatingNotJudged`, an info, appended after the last code of `EST`
+- **Decision:** a new code `EST016 heatingNotJudged`, an info, appended after the last code of `EST`
   (`G-CORE-DIAG-APPEND`), reported at a step with a written time (the steps `EST013` compares: a time parameter set
   and known, not a default) for each type of leaf whose doneness the step raises and for which the estimates find no
   time for the action and the value it reaches (`ozni_estimate_leaf_time` gives none), with the arguments the action,
@@ -301,7 +302,10 @@ removal of the data no estimate read.
   not change a result, and the category `EST` hides it with the estimates off; one per type keeps a pot of two dashi
   leaves to one line. Probe `ebnow/unjudged` (§3): at writing, 392 pairs of a leaf type and an action in 330 of the
   1,636 inputs run, 140 of them `simmer` of `Dashi`; the samples `T1` to `T4`, `dishLunch`, `menuA`, `menuC` and
-  `menuD` gain it.
+  `menuD` gain it. (Decided by the owner, as recommended, 2026-12-17.)
+- Question: Q6 asks an info where the estimates did not judge a heating step for want of data (U4). The written
+  time model (`EST013`) skips a leaf "without data for the action and the value" (`reference/estimates.md:253`–`:254`).
+  Which leaves does the info name, and how?
 - Alternative A: only leaves of a food with `Hazard` (126 pairs in 112 inputs at writing, fewer once the meats have
   data). Quieter, and the gap that matters for safety; but U4 names no trait, and a vegetable left raw by too short a
   step is not judged either.
@@ -310,15 +314,10 @@ removal of the data no estimate read.
   rule of the estimates.
 - Alternative C (beside any of the three): the info does not print the line `estimates version=`, so the comparison
   needs no change. But the line would then say "no estimate reported" beside an estimate's info.
-- Tasks whose content it changes: P2-1 (its goldens, the oracle, the comparison's rule), P2-2 (which infos the data
-  removes).
 
-### D12. The meats' data: which actions, and in what form [open]
+### D12. The meats' data: which actions, and in what form [decided]
 
-- **Question:** `estimates/ingredients.ozen` gives heating data to six ingredients (`Egg`, `Onion`, `Carrot`, `Potato`,
-  `Cabbage`, `BeanSprouts`), none to `Chicken`, `Pork`, `Beef` and `Buri`, which are `Hazard` (the registry; N8-7).
-  For which actions do they get data, and in which fields?
-- **Recommended:** for each of the four, the std's actions with a time and a `doneness` output (`fry`, `simmer`,
+- **Decision:** for each of the four, the std's actions with a time and a `doneness` output (`fry`, `simmer`,
   `boil`, `parboil`, `boilFromCold`, `deepFry`) that the repository's inputs apply to it, counted by P2-2 from the
   probe's command (at writing: `fry` and `simmer` for all four, `boil` for `Pork`, `deepFry` for `Chicken`; §3); each
   as a stage value (`done: A..B min`, the form `Egg` and `Cabbage` use), since a guide gives a total time for a piece
@@ -333,17 +332,18 @@ removal of the data no estimate read.
   to warn a sample). Reason: the data closes the gap the inputs show; a value no input reads would be checked by no
   golden; the stage form is the one a guide's number fits; a sample is a recipe the project calls correct, so a
   guess must not contradict it, while a source may, and then a person decides.
+  (Decided by the owner, as recommended, 2026-12-17.)
+- Question: `estimates/ingredients.ozen` gives heating data to six ingredients (`Egg`, `Onion`, `Carrot`, `Potato`,
+  `Cabbage`, `BeanSprouts`), none to `Chicken`, `Pork`, `Beef` and `Buri`, which are `Hazard` (the registry; N8-7).
+  For which actions do they get data, and in which fields?
 - Alternative A: every one of the six actions for each of the four (24 sections). The lint and the info then never
   name a std meat with a std action, at the cost of provisional values that no recipe of the repository reads.
 - Alternative B: only `simmer` and `fry`, the actions of the samples. Fewer values, but `boil` of pork and
   `deepFry` of chicken (10 inputs at writing) stay not judged.
-- Tasks whose content it changes: P2-2.
 
-### D13. The lint of the `Hazard` ingredients' data [open]
+### D13. The lint of the `Hazard` ingredients' data [decided]
 
-- **Question:** R8.4.3 asks a lint, with no build, that holds every `Hazard` ingredient of the std with heating data
-  of the estimates. What does it require, and where does it live?
-- **Recommended:** `G-STD-HAZARD-HEATING`, a subcommand `hazard-heating` of `scripts/rules_docs.py` beside
+- **Decision:** `G-STD-HAZARD-HEATING`, a subcommand `hazard-heating` of `scripts/rules_docs.py` beside
   `min-doneness-table` (which already reads the std's text without a build): each `ingredient` of `stdlib/*.ozen`
   whose traits include `Hazard`, written or through a `trait` whose ancestors include it, has an `extend ingredient`
   of the same name in `estimates/*.ozen` with an `estimates` section whose `heating` section names at least one
@@ -351,12 +351,13 @@ removal of the data no estimate read.
   search). Its self-tests in `scripts/test-rules-docs.sh`: an ingredient with `Hazard` and no section, one with
   `Hazard` through a trait, one with an empty `heating`, and an ingredient with data that passes. Reason: the rule of
   R8.4.3 as written; at least one action, since the info of D11 shows the actions without data, and a list of
-  actions per food would be a second list of the recipes.
+  actions per food would be a second list of the recipes. (Decided by the owner, as recommended, 2026-12-17.)
+- Question: R8.4.3 asks a lint, with no build, that holds every `Hazard` ingredient of the std with heating data
+  of the estimates. What does it require, and where does it live?
 - Alternative: require every one of the six timed doneness actions for each `Hazard` ingredient (D12's
   alternative A). Stronger, but then the lint decides the data's scope that D12 leaves to the inputs.
 - Alternative: put it in `scripts/rules_core.py` beside `estimates-separate`, which reads `stdlib/` and `estimates/`
   for the core's rule. Same check, another file; `rules_docs.py` already parses the std's ingredients.
-- Tasks whose content it changes: P2-3.
 
 ### D14. The pins of the refactoring [decided]
 
@@ -375,17 +376,16 @@ removal of the data no estimate read.
   and removes the overview item, with `scripts/rulesync.sh generate`; the goals `G-EB-*` leave with the file; the
   standing goals of §5.1 stay. (Settled by the overview's Plans and plan A's D10.)
 
-### D16. A `Hazard` food that may be eaten raw: `Buri` [open]
+### D16. A `Hazard` food that may be eaten raw: `Buri` [decided]
 
-- **Question:** `Buri` is `Hazard` with `minDoneness: raw` (sashimi; the registry). D12 gives it data and D13's lint
+- **Decision:** a heated `Buri` is judged: it gets data like the meats and the lint holds it, since a recipe that
+  heats it says it means to cook it, and a step too short for that is worth a warning; a recipe that serves it raw
+  writes no heating step and is not judged. (Decided by the owner, as recommended, 2026-12-17.)
+- Question: `Buri` is `Hazard` with `minDoneness: raw` (sashimi; the registry). D12 gives it data and D13's lint
   requires it. Should a food that may be eaten raw be judged for a short heating at all?
-- **Recommended:** yes: `Buri` gets data like the meats and the lint holds it, since a recipe that heats it says it
-  means to cook it, and a step too short for that is worth a warning; a recipe that serves it raw writes no heating
-  step and is not judged.
 - Alternative: the lint and D12 leave out a `Hazard` ingredient whose `minDoneness` is `raw`; `Buri` stays without
   data and its heated steps get D11's info. Fewer provisional values, but N8-7 names `Buri` among the foods that
   give nothing.
-- Tasks whose content it changes: P2-2, P2-3.
 
 ---
 
@@ -496,17 +496,19 @@ removal of the data no estimate read.
   `flow_request`), `settled` (`est_done`, `estimated_steps`), `sched` (`time_done`, `unknown_time`), and the note
   `until_note` (`until_request`, `until_pending`, …) passed as an argument.
 - **Versions**: `VERSION` and `stdlib/package.ozen` `0.8.0`, `estimates/package.ozen` `0.4.0`; `reference/estimates.md`
-  prints `estimates version=` in its examples (G-DOCS-EXAMPLES runs three, `ci/goals.tsv:19`).
+  prints `estimates version=` in its examples (G-DOCS-EXAMPLES runs three, `ci/goals.tsv:19`). Plan G raises the
+  estimates to `0.5.0` (G's D20), `v0.9.0` carries them, and this plan raises them to `0.6.0` (D2, X1).
 
 ### 3.1 To confirm at the start of a phase
 
 - P0-1: that plans A, G, B1, B2, C, D and E have ended (their files are lines of `plans/README.md`) and `v0.9.0` is
-  published (`gh release view v0.9.0`); the estimates' version at `v0.9.0` (D2); which of plan A's standing goals
-  exist (`G-CORE-SPEED`, `G-REPO-PUBLIC`, `G-REPO-EST-VERSION`, `G-REPO-EXCEPTIONS`) and the line form of
-  `scripts/compare-outputs.py` (D3); plan D's files, parts and names of the functions §3 lists, and whether D's rule
-  `write` exists with a scope list; plan E's changes to `core/src/state.c`, `core/src/estimate*.c` and the liquids'
-  `temp` (L8, which changes the parts' `hot` and `cold`); the facts of §3 retaken at the range start, with §3, §4 and
-  §5 (the function list of `G-EB-PINS`, the files of `G-EB-SURFACE`) corrected where they moved.
+  published (`gh release view v0.9.0`); the estimates' version at `v0.9.0`, `0.5.0` by X1, written in §3 (D2, R6);
+  which of plan A's standing goals exist (`G-CORE-SPEED`, `G-REPO-PUBLIC`, `G-REPO-EST-VERSION`, `G-REPO-EXCEPTIONS`)
+  and the line form of `scripts/compare-outputs.py` (D3); plan D's files, parts and names of the functions §3 lists,
+  and whether D's rule `write` exists with a scope list; plan E's changes to `core/src/state.c`,
+  `core/src/estimate*.c` and the liquids' `temp` (L8, which changes the parts' `hot` and `cold`); the facts of §3
+  retaken at the range start, with §3, §4 and §5 (the function list of `G-EB-PINS`, the files of `G-EB-SURFACE`)
+  corrected where they moved; the decisions of §2 (decided on 2026-12-17) read again against those facts.
 - P1-1: that `G-EB-PINS`'s coverage build links and writes its counts with `scripts/build-plain.sh` at the range start
   (a wrapper `CC`; if the script cannot take one, the block compiles the same sources itself); the coverage of its
   functions, and for each line not reached, an input that reaches it or the reason it is an allocation's failure.
@@ -602,7 +604,7 @@ removal of the data no estimate read.
   `ozni_table_truncate(s->asks.unstated_times, 0)` in `plan.c`, and passes on the analysis writing `s->settled->…`
   (self-tests `write-analysis`, `write-schedule`, `write-analysis-own-ok`).
 
-### 4.5 The info of a step not judged (D11, recommended form)
+### 4.5 The info of a step not judged (D11)
 
 - **S24** A step with a written time that raises the doneness of a leaf with no time in the estimates for the action
   and the value reached is `EST016 heatingNotJudged ["ACTION", "TYPE", "VALUE"]`, an info, at the step: `simmer([t,
@@ -647,7 +649,7 @@ removal of the data no estimate read.
 - **S40** `reference/estimates.md` describes the info in "Written times" in place of "without data … is not
   compared", with an example that runs (`G-DOCS-EXAMPLES`).
 
-### 4.6 The meats' data (D12, recommended form)
+### 4.6 The meats' data (D12, D16)
 
 - **S41** `estimates/ingredients.ozen` has an `extend ingredient` for `Chicken`, `Pork`, `Beef` and `Buri`, each with
   a `heating` section for the actions D12 names, each value citing a source of `estimates/sources.ozen` or
@@ -671,7 +673,7 @@ removal of the data no estimate read.
 - **S48** A part (`Pork<loin>`) and an alias (`Komagire`, `Karubi`) of a meat read the meat's data: a short step is
   `EST013`, not `EST016`.
 
-### 4.7 The lint (D13, recommended form)
+### 4.7 The lint (D13, D16)
 
 - **S49** `G-STD-HAZARD-HEATING` passes at the end: each of the five `Hazard` ingredients of the std has heating data.
 - **S50** It fails on an ingredient with `Hazard` and no data (self-test `hazard-no-data`), with `Hazard` through a
@@ -698,7 +700,7 @@ removal of the data no estimate read.
   `renderers/test/expected/`, and no file of `core/` outside §4.10's list (`G-EB-SURFACE`).
 - **S55** No commit message of the range and no line it adds outside `plans/` names a personal path
   (`G-REPO-PUBLIC`).
-- **S56** The estimates' version is the next minor of `v0.9.0`'s at the commit `Release 0.10.0`
+- **S56** The estimates' version is the next minor of `v0.9.0`'s, `0.6.0`, at the commit `Release 0.10.0`
   (`G-REPO-EST-VERSION`).
 - **S57** `VERSION` and `stdlib/package.ozen` are `0.10.0` at the commit of the tag `v0.10.0`, and the release is
   published with its assets (`G-EB-RELEASE`, `G-REPO-RELEASE-PUBLISHED`).
@@ -1032,7 +1034,7 @@ meats' values are plausible and whether a page is a guide.
 | S53 | does not apply | `G-EB-LANG` | print `EST016` with the estimates off | P2-4, P3-2 |
 | S54 | structure | `G-EB-SURFACE` | change a file of `stdlib/` | every gate |
 | S55 | publishing | `G-REPO-PUBLIC` | a home path in a commit message | every gate |
-| S56 | versions | `G-REPO-EST-VERSION` | leave the estimates at `v0.9.0`'s version | P3-3 |
+| S56 | versions | `G-REPO-EST-VERSION`; `estimates/package.ozen`'s `version: "0.6.0"` | leave the estimates at `v0.9.0`'s `0.5.0` | P3-3 |
 | S57 | release | `G-EB-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | tag the commit before `Release 0.10.0` | P3-4 |
 | S58 | structure | `G-EB-BOUNDARY` `f` | keep `uneven_addition`'s read of `est.on` | P1-2 |
 | S59 | time and order | `G-EB-SAME-P1` (the goldens of a `joins` action with `until:`, `EST013` and `EST015`) | take the leaves after `join_inputs` | P1-2 |
@@ -1084,7 +1086,7 @@ its code are separate commits, in that order, and the green commit's SHA is a li
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | With every decision of §2 decided: commit this file and the overview item (``- `plans/ozen-estimates-boundary.md`: the check records and the estimates choose, an info for a heating step not judged, the meats' heating data, and the release 0.10.0 (plan F); goals `G-EB-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's blocks added if plan A made no standing goals of the time, the personal paths or the estimates' version; `G-EB-PINS`'s `FUNCS` and `G-EB-SURFACE`'s files set to plan D's names) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-estimates-boundary.md` is 16, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-estimates-boundary.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-estimates-boundary.md` is 16; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-EB-LINT` |
+| P0-1 | The decisions of §2 were decided on 2026-12-17 (§0); check them again against the facts at the range start (§3.1), correcting a decision a fact contradicts with its reason; commit this file and the overview item (``- `plans/ozen-estimates-boundary.md`: the check records and the estimates choose, an info for a heating step not judged, the meats' heating data, and the release 0.10.0 (plan F); goals `G-EB-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's blocks added if plan A made no standing goals of the time, the personal paths or the estimates' version; `G-EB-PINS`'s `FUNCS` and `G-EB-SURFACE`'s files set to plan D's names) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-estimates-boundary.md` is 16, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-estimates-boundary.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-estimates-boundary.md` is 16; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-EB-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-EB-CI` |
 
 ### Phase 1 — the boundary (no output changes)
@@ -1112,7 +1114,7 @@ its code are separate commits, in that order, and the green commit's SHA is a li
 | --- | --- | --- |
 | P3-1 | Audit: a subagent reads §1, §3, §4, §8, the pins, the goldens and cases written and the step record's type, and lists claims and aspects missing from §5.3 and items of §8 a command could decide; each finding gets a row of §5.3 or a sentence at its end, and a fault it finds is fixed with its test first | the two commands of the end of §6 give nothing and 0; each finding is named at the end of §5.3; the goals of each fix |
 | P3-2 | Last gate: `G-EB-PUSH`, `G-EB-SAME`, `G-EB-SAME-P1`, `G-EB-SURFACE`, `G-EB-LANG`, `G-EB-BOUNDARY`; push | the six goals; `G-EB-CI` |
-| P3-3 | The estimates' version to the next minor of `v0.9.0`'s (D2), in one commit with `reference/estimates.md`'s lines `estimates version=` and `cli/README.md`'s bundle header (S56) | `G-REPO-EST-VERSION` (with `VERSION` still `v0.9.0`'s, it passes as "no release prepared"; it is read again at P3-4); `G-REPO-VERSION`; `G-DOCS-EXAMPLES` |
+| P3-3 | The estimates' version from `v0.9.0`'s `0.5.0` to the next minor, `0.6.0` (D2, X1), in one commit with `reference/estimates.md`'s lines `estimates version=` and `cli/README.md`'s bundle header (S56) | `grep -c '^ *version: "0.6.0"' estimates/package.ozen` is 1; `G-REPO-EST-VERSION` (with `VERSION` still `v0.9.0`'s, it passes as "no release prepared"; it is read again at P3-4); `G-REPO-VERSION`; `G-DOCS-EXAMPLES` |
 | P3-4 | The release: `scripts/bump-version.sh 0.10.0`, the commit `Release 0.10.0`, push, `G-EB-CI` on it; the tag `v0.10.0` at it, pushed; the `release.yml` run read (S56, S57) | `G-EB-PUSH` before the tag; `G-REPO-EST-VERSION`; `G-EB-CI`; `G-EB-RELEASE` |
 | P3-5 | The commit that records the end in §9, removes the lines of `scripts/red-first-exceptions.txt` the tag made dead, moves this file to a line of `plans/README.md` and removes the overview item; push (D15) | after it, `test ! -e plans/ozen-estimates-boundary.md`, `grep -c 'ozen-estimates-boundary' .rulesync/rules/overview.md` is 0, `grep -c 'ozen-estimates-boundary.md' plans/README.md` is 1, `grep -c 'G-EB-\|plan:plans/ozen-estimates-boundary' ci/goals.tsv` is 0, `grep -cP '^G-STD-HAZARD-HEATING\tlint\t' ci/goals.tsv` is at least 1, `scripts/check-red-first.sh --lint` passes, `G-REPO-PUBLIC`, and `G-EB-CI` |
 
@@ -1134,14 +1136,14 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-estimates-boundary.md | grep '^- ' | gr
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2; D6 (the functions pinned) | `tests/golden/estimates/pin-*`, `scripts/red-first-exceptions.txt`, this file (§3 for the facts found) |
-| P1-2 | P1-1; D6, D8 | `core/src/step_record.h`, `core/src/estimate_req.h` (removed), `scripts/layers.txt`, D's `core/src/sema.c`, `core/src/call.c`, `core/src/ir_record.c`, `core/src/state.c`, `core/src/ledger.c`, `core/src/sema_int.h`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_stage.c`, `core/src/plan.c` (its read of the requests), `scripts/ledger-functions.txt`, `core/README.md`, this file (§3, §4) |
+| P1-1 | P0-2 | `tests/golden/estimates/pin-*`, `scripts/red-first-exceptions.txt`, this file (§3 for the facts found) |
+| P1-2 | P1-1 | `core/src/step_record.h`, `core/src/estimate_req.h` (removed), `scripts/layers.txt`, D's `core/src/sema.c`, `core/src/call.c`, `core/src/ir_record.c`, `core/src/state.c`, `core/src/ledger.c`, `core/src/sema_int.h`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_stage.c`, `core/src/plan.c` (its read of the requests), `scripts/ledger-functions.txt`, `core/README.md`, this file (§3, §4) |
 | P1-3 | P1-2 | `core/src/lang_items.def`, `core/src/estimate_items.def`, `core/src/lang.h`, `core/src/estimate.c`, `core/src/estimate_check.c`, `core/src/bundle.c`, `scripts/check-lang-items.py`, `scripts/test-check-lang-items.sh`, `scripts/lang-items-allow.txt`, `ci/goals.tsv` (`:127`), `scripts/red-first-exceptions.txt` |
-| P1-4 | P1-3; D7 | `core/src/estimate_stage.c`, `core/src/estimate.h`, `core/src/estimate.c`, `core/src/plan.c`, `core/src/ir_out.c`, `core/src/record_out.c`, `core/src/sema.h`, `core/src/run.c`, `core/src/plan_out.c`, `core/src/sched.c`, D's `core/src/entry.c`, `core/src/sema_int.h`, `scripts/check-layers.py`, `scripts/test-check-layers.sh`, `docs/gates.md` |
+| P1-4 | P1-3 | `core/src/estimate_stage.c`, `core/src/estimate.h`, `core/src/estimate.c`, `core/src/plan.c`, `core/src/ir_out.c`, `core/src/record_out.c`, `core/src/sema.h`, `core/src/run.c`, `core/src/plan_out.c`, `core/src/sched.c`, D's `core/src/entry.c`, `core/src/sema_int.h`, `scripts/check-layers.py`, `scripts/test-check-layers.sh`, `docs/gates.md` |
 | P1-5 | P1-4 | this file (§9) |
-| P2-1 | P1-5; D11 | `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `docs/gates.md` (the comparison), `core/src/diag_codes.def`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_stage.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/eb-diag-kinds.test.mjs`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/rules_build.py`, `tests/golden/estimates/not-judged*`, `tests/golden/packages/not-judged-dependency`, the expected outputs §4.9 names, `scripts/red-first-exceptions.txt`, `reference/estimates.md`, `reference/diagnostics.md`, `reference/ai-guide.md`, `ci/goals.tsv` (`G-DOCS-EXAMPLES`'s count), `scripts/test-rules-build.sh`, `tests/golden/bundle/not-judged-bundled`, `reference/language.md`, `README.md`, `renderers/README.md`, `cli/README.md`, `site/index.html` (the examples that change), this file (§8, §9) |
-| P2-2 | P2-1; D12, D16 | `spec/sources/search-log.yaml`, `estimates/sources.ozen`, `estimates/ingredients.ozen`, `estimates/README.md`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `tests/golden/estimates/meat-*`, the expected outputs of the contexts that change, `renderers/test/expected/`, the documents' examples that change, `scripts/red-first-exceptions.txt`, this file (§8, §9) |
-| P2-3 | P2-2; D13, D16 | `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `ci/goals.tsv` (the new row), `docs/gates.md` (the lint's line) |
+| P2-1 | P1-5 | `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `docs/gates.md` (the comparison), `core/src/diag_codes.def`, `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_stage.c`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/eb-diag-kinds.test.mjs`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `scripts/rules_build.py`, `tests/golden/estimates/not-judged*`, `tests/golden/packages/not-judged-dependency`, the expected outputs §4.9 names, `scripts/red-first-exceptions.txt`, `reference/estimates.md`, `reference/diagnostics.md`, `reference/ai-guide.md`, `ci/goals.tsv` (`G-DOCS-EXAMPLES`'s count), `scripts/test-rules-build.sh`, `tests/golden/bundle/not-judged-bundled`, `reference/language.md`, `README.md`, `renderers/README.md`, `cli/README.md`, `site/index.html` (the examples that change), this file (§8, §9) |
+| P2-2 | P2-1 | `spec/sources/search-log.yaml`, `estimates/sources.ozen`, `estimates/ingredients.ozen`, `estimates/README.md`, `scripts/es-oracle.py`, `scripts/test-es-oracle.sh`, `tests/golden/estimates/meat-*`, the expected outputs of the contexts that change, `renderers/test/expected/`, the documents' examples that change, `scripts/red-first-exceptions.txt`, this file (§8, §9) |
+| P2-3 | P2-2 | `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `ci/goals.tsv` (the new row), `docs/gates.md` (the lint's line) |
 | P2-4 | P2-3 | this file (§9) |
 | P3-1 | P2-4 | this file; for its findings, the files of the part they concern |
 | P3-2 | P3-1 | this file (§9) |
@@ -1160,7 +1162,7 @@ P2-2.
 
 ## 8. Handed to the user
 
-- The words of `EST016` in English and Japanese (D11), and whether an info for every leaf not judged (a pot of dashi) reads as help or as noise in the samples' outputs; the count of each sample's `EST016`, written here by P2-1 (§3.1), is a command's — Reason a command cannot decide: whether a line helps a cook is a person's reading, and D11's scope is the owner's choice.
+- The words of `EST016` in English and Japanese (D11), and whether an info for every leaf not judged (a pot of dashi) reads as help or as noise in the samples' outputs; the count of each sample's `EST016`, written here by P2-1 (§3.1), is a command's — Reason a command cannot decide: whether a line helps a cook is a person's reading, and narrowing D11's scope (its alternatives A and B) after reading the counts is the owner's choice.
 - Whether the meats' values (D12) are plausible for a home kitchen, and each source P2-2 accepts or refuses as a guide; their numbers in the quote are `G-STD-SOURCES`'s — Reason a command cannot decide: the checker reads numbers in a quote, not whether the page is a guide in plan 7's sense or whether the numbers describe a home cook's piece of meat.
 - Each step of a sample, a golden or `site/index.html` that an accepted (sourced) value of D12 makes `EST013`, written here by P2-2 with the count (S68): whether the recipe or the value is wrong — Reason a command cannot decide: the count is a command's, but whether a recipe the project calls correct undercooks its meat is a cook's reading of the source against the recipe.
 
@@ -1184,18 +1186,19 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   and `G-CORE-OOM` (each new allocation failed in turn, a longer CI job) bound it; if it fails, D6's
   alternative B (records only for the calls with a time, `until:`, `waits`, a combine or a plate) is the fallback,
   written in §2 with its reason.
-- **R3. Many outputs gain an info**: D11's recommended scope adds `EST016` to about 330 inputs (§3), most for dashi.
+- **R3. Many outputs gain an info**: D11's scope adds `EST016` to about 330 inputs (§3), most for dashi.
   The lines of §9 are `info-only` by path, which refuses any other change; the samples are read in §8.
 - **R4. No source for a meat**: plans 5, 7 and 8 found few guides with times; R8.7 expects `provisional`. A provisional
   value still closes N8-7's silence, and its search is recorded; §8 asks for a reading of the values.
 - **R5. Plan E changed the same code**: E's L8 changes the `temp` of a heated liquid, which the parts' `hot` and
   `cold` read, and E may change `core/src/state.c` and `core/src/estimate*.c` (I8-2). P0-1 takes §3 again at the range
   start; the pins of P1-1 are measured on E's result.
-- **R6. The estimates' version at `v0.9.0`**: plan G removes data of the package and recommends leaving `0.4.0`
-  (G's D20), plan B2 leaves `0.4.0` at `v0.9.0` (B2's D2), and plan A's `G-REPO-EST-VERSION` as recommended wants a
-  greater version at a release commit whose estimates' definitions differ from the previous tag's. If those meet at
-  `v0.9.0` and the estimates take `0.5.0` there, this plan's D2 gives `0.6.0`, not Q7's `0.5.0`; P0-1 reads the
-  version at `v0.9.0` and writes it in §3 (not in §9's range start line, which holds the SHA alone).
+- **R6. The estimates' version at `v0.9.0`**: plan A's `G-REPO-EST-VERSION` (A's D14) wants a greater version at a
+  release commit whose estimates' definitions differ from the previous tag's, and plan G removes data of the package.
+  The owner's X1 (2026-12-17) settles it: plan G raises the estimates to `0.5.0` (G's D20), `v0.9.0` carries `0.5.0`
+  (B2's D2), and this plan's D2 gives `0.6.0`, not Q7's `0.5.0`, so that no version is given twice. P0-1 reads the
+  version at `v0.9.0` and writes it in §3 (not in §9's range start line, which holds the SHA alone); if it is not
+  `0.5.0`, D2 takes the next minor of the version found, and §1, §4 (S56), §5.3 and P3-3 are corrected with it.
 - **R7. A pin cannot be written**: a line of a request function that only an allocation's failure or a limit reaches;
   `G-EB-PINS` leaves out the allocation's failure, and a line a limit reaches is pinned by a golden at the limit, as
   `tests/golden/limits` does.
