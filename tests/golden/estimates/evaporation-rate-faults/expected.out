@@ -1,0 +1,13 @@
+info EST007 estimatesOverride faults.ozen:1:1-1:120 args=["evaporationRate", "estimates.prelude"]: estimates override
+warning EST004 estimatesFieldType faults.ozen:1:35-1:42 args=["low", "Volume/Time", "Time/Volume"]: estimates field type
+warning EST008 estimatesValueRange faults.ozen:1:52-1:63 args=["medium", "0..5 ml/min"]: estimates value range
+warning EST011 reversedData faults.ozen:1:71-1:84 args=["high", "30..10 ml/min"]: reversed data
+warning EST003 unknownEstimatesField faults.ozen:1:86-1:90 args=["evaporationRate", "lowe"]: unknown estimates field
+warning EST003 unknownEstimatesField faults.ozen:1:102-1:108 args=["evaporationRate", "medium"]: unknown estimates field
+info EST007 estimatesOverride scalar.ozen:1:1-1:36 args=["evaporationRate", "estimates.prelude"]: estimates override
+warning EST004 estimatesFieldType scalar.ozen:1:28-1:36 args=["evaporationRate", "Record", "Quantity"]: estimates field type
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=6 infos=2
+exit 0
+result ok errors=0 warnings=0 infos=0
+exit 0
