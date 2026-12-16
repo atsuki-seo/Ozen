@@ -1,20 +1,20 @@
 // args: check --format json --emit schedule
 // args: check --format json --emit schedule --estimates off
-recipe covered(servings: 2) {
+recipe coveredPot(servings: 2) {
   ingredients {
     onion: Onion 1 pcs
     water: Water 200 ml
   }
   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
 }
-recipe uncovered(servings: 2) {
+recipe uncoveredPot(servings: 2) {
   ingredients {
     onion: Onion 1 pcs
     water: Water 200 ml
   }
   let soup = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: uncovered)
 }
-recipe unsaid(servings: 2) {
+recipe unsaidPot(servings: 2) {
   ingredients {
     onion: Onion 1 pcs
     water: Water 200 ml
