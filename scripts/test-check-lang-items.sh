@@ -373,5 +373,14 @@ grep '^OZNI_LANG(Hazard,' "$work/case/table.def" > "$work/case/more.def"
 sed -i 's/^OZNI_LANG(Hazard,.*/#include "more.def"/' "$work/case/table.def"
 check def-include 0 "$ok"
 
+fresh
+printf 'min ozni.h # the built-in function min, named in ozni.h only\n' > "$work/case/allow.txt"
+check allow-other-file 1 \
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:6: "min"'
+
+fresh
+printf 'min ozni.h sema.c # the built-in function min, named in ozni.h and sema.c\n' > "$work/case/allow.txt"
+check allow-own-file 0 "$ok"
+
 echo "test-check-lang-items: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
