@@ -1,0 +1,10 @@
+info EST007 estimatesOverride estimates-evaporation-bundled.ozen:10:1-10:50 args=["evaporationRate", "estimates.prelude"]: estimates override
+info ASM002 noPlating estimates-evaporation-bundled.ozen:12:8-12:12 args=["soup"]: no plating
+info ASM004 unlimitedEquipment estimates-evaporation-bundled.ozen:12:8-12:12: unlimited equipment
+info SCH009 criticalPath estimates-evaporation-bundled.ozen:12:8-12:12 args=["3900 s"]: critical path
+warning EST015 liquidBoilsAway estimates-evaporation-bundled.ozen:17:14-17:90 args=["simmer", "3600 s", "960..1980 s"]: liquid boils away
+info ASM007 provisionalValue estimates-evaporation-bundled.ozen:17:15-17:48 args=["cut"]: provisional value
+info ASM007 provisionalValue estimates-evaporation-bundled.ozen:17:15-17:28 args=["peel"]: provisional value
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=6
+exit 0
