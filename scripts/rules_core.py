@@ -56,6 +56,30 @@ def diag_append(r):
     deleted = [l for l in log.split("\n") if re.match(r"-[^-]", l)] if st2 == 0 else ["git log failed: " + log[:200]]
     r.none("deleted registry lines", commits, deleted)
     r.ge1("registry commits", commits)
+    order_out, st3 = run_any(["git", "log", "--format=%H", "HEAD", "--", files[0]])
+    shas = order_out.split() if st3 == 0 else []
+    excused = {l.split()[0] for l in rulelib.lines("scripts/diag-order-exceptions.txt") if l.strip() and l[0] != "#"}
+    found, used = [], set()
+    for sha in shas:
+        parents, _ = run_any(["git", "rev-parse", sha + "^@"])
+        for parent in parents.split():
+            old, new = registry_codes(parent, files[0]), registry_codes(sha, files[0])
+            for cat in sorted(c for c in old if new.get(c, [])[:len(old[c])] != old[c]):
+                if sha in excused:
+                    used.add(sha)
+                else:
+                    found.append("%s %s: %s -> %s" % (sha, cat, " ".join(old[cat]), " ".join(new.get(cat, []))))
+    found += ["%s is excused in scripts/diag-order-exceptions.txt but inserts no code" % x for x in sorted(excused - used)]
+    r.none("codes inserted before a later code of their category", shas, found)
+
+
+def registry_codes(rev, path):
+    """The codes of each category of the registry at rev, in the order of the file."""
+    text, st = run_any(["git", "show", "%s:%s" % (rev, path)])
+    codes = {}
+    for m in re.finditer(r"^\s*OZNI_DIAG\(([A-Z]{3}[0-9]{3}),\s*([A-Z]+),", text if st == 0 else "", re.M):
+        codes.setdefault(m.group(2), []).append(m.group(1))
+    return codes
 
 
 def diag_registry(r):

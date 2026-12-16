@@ -1,0 +1,6 @@
+# Commits that inserted a code of the registry before a later code of its category, with the reason; G-CORE-DIAG-APPEND
+# (scripts/rules_core.py diag-append) excuses them and fails on an exception that excuses no insertion.
+9605987e1e1e2d5b726487ae2fdb12328a3bf659 placed TYP029 by its number before TYP032, which an earlier commit had added; no code changed its name or level, and it was committed before the order was checked
+b7bb65eafc44f795448650274cdd8ab6a6acad5b placed NAM023 by its number before NAM024, which an earlier commit had added; no code changed its name or level, and it was committed before the order was checked
+30ffaf9715b479b397a76e968d2f724fe6e87a2c placed TYP027 by its number before TYP028, which an earlier commit had added; no code changed its name or level, and it was committed before the order was checked
+b78bc8a732e6d140c5f848439f175b9068642d99 placed TYP030 and TYP031 by their numbers before TYP032, which an earlier commit had added; no code changed its name or level, and it was committed before the order was checked
