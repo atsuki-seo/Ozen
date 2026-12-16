@@ -1,0 +1,5 @@
+// args: check
+recipe waterAndDashi {
+  ingredients { onion: 1 pcs, water: 300 ml, dashi: 200 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water, dashi] |> simmer(258 min, lid: uncovered)
+}
