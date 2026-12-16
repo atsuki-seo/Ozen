@@ -17,9 +17,12 @@ typedef struct ozni_est_part {
   bool liquid;
   bool cold;
   bool hot;
+  bool oil;
+  bool solid;
   ozni_index stage;
   ozni_qty size;
   ozni_qty volume;
+  ozni_qty mass;
 } ozni_est_part;
 
 typedef struct ozni_est_volume {

@@ -350,16 +350,23 @@ void ozni_estimate_written(struct sema *s, ozni_ctx *c, const ozni_project *pr, 
 void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index heat,
                                const ozni_est_part *parts, uint32_t n, ozni_ival time, ozni_est_evaporation *out) {
   *out = (ozni_est_evaporation){0};
-  ozni_ival volume = {ozni_rat_int(0), ozni_rat_int(0)};
+  ozni_ival volume = {ozni_rat_int(0), ozni_rat_int(0)}, mass = volume;
   bool any = false;
   for (uint32_t i = 0; i < n; i++) {
-    if (!parts[i].liquid) {
+    if (parts[i].solid && parts[i].mass.known && ozni_ival_add(mass, parts[i].mass.v, &mass) != OZNI_OK) {
+      return;
+    }
+    if (!parts[i].liquid || parts[i].oil) {
       continue;
     }
     if (!parts[i].volume.known || ozni_ival_add(volume, parts[i].volume.v, &volume) != OZNI_OK) {
       return;
     }
     any = true;
+  }
+  // The std's base units are g and ml, so the two values compare a gram with a millilitre.
+  if (!any || ozni_rat_cmp(mass.hi, volume.lo) > 0) {
+    return;
   }
   reading r = {s, c, pr, &out->used};
   ozni_qty rate;

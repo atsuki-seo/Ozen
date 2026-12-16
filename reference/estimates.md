@@ -290,8 +290,13 @@ A lid `covered`, not written or written `lid: none` is not judged: the estimates
 open pot for a recipe that does not say so. Nor is a step with `until:` and no time, whose time is
 itself an estimate (a step with a time and `until:` is judged by its written time), a step without
 a liquid, with a liquid whose volume is unknown, whose heat has no usable value in
-`evaporationRate`, or whose arithmetic overflows. With the record checks on, the step is judged
-as without them. Each step is judged alone: the ledger does not lower a liquid by what it loses,
+`evaporationRate`, or whose arithmetic overflows, the rise's included. Nor is a step whose foods
+that are not `Liquid` may weigh more than its liquids hold, a gram counted as a millilitre (the
+upper end of their summed mass, of the foods whose mass is known, above the lower end of the
+liquids' volume): the liquid of such a pot comes mostly from its foods, as from tomatoes, which the
+ledger does not count. `Oil` does not boil away, so it is left out of the liquids whose volume is
+divided by the rate, though not of the rise; a `Sauce` counts as a liquid and a frozen liquid as
+neither. With the record checks on, the step is judged as without them. Each step is judged alone: the ledger does not lower a liquid by what it loses,
 so two uncovered steps in a row do not add up, and no amount, volume or concentration of the
 language reads evaporation. A parameter named `lid` of another enum is no lid, and a project's
 action whose parameter of the std's `Lid` has another name is judged.

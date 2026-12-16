@@ -1193,7 +1193,10 @@ ozni_est_part ozni_sema_est_part(sema *s, const food *c) {
     part.cold = part.cold || (now >= 0 && now < boil);
   }
   part.liquid = ozni_sema_runny(s, c);
+  part.oil = part.liquid && ozni_sema_food_has(s, c, named(s, LANG(Oil)));
+  part.solid = !ozni_sema_food_has(s, c, named(s, LANG(Liquid)));
   part.volume.known = ozni_sema_to_volume(s, c, &part.volume, nullptr);
+  part.mass.known = part.solid && ozni_sema_to_mass(s, c, &part.mass);
   return part;
 }
 
