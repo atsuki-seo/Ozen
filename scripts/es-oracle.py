@@ -39,6 +39,13 @@ CUTS = [
 DEFAULT_CUT = "3 mm"
 STAGE_CUT = "cut(roughChop, 20 mm)"
 WATER = 500
+OIL = 100
+POTS = {
+    "plain": ("onion: 1 pcs", ""),
+    "even": (f"onion: {WATER} g", ""),
+    "heavy": (f"onion: {WATER + 1} g", ""),
+    "oil": ("onion: 1 pcs", f", oil: {OIL} ml"),
+}
 RISE = re.compile(r"^property riseTime = \{([^}]*)\}", re.M)
 EVAPORATION = re.compile(r"^property evaporationRate = \{([^}]*)\}", re.M)
 BOIL_CUT = "cut(slice, 3 mm)"
@@ -158,10 +165,11 @@ def boiled_off(rise):
     return Fraction(WATER_TO_BOIL) / (rise * 1000) / LATENT_HEAT
 
 
-def boil_away(rates, rises, heat, raw):
+def boil_away(rates, rises, heat, raw, pot="plain"):
     lo, hi = Fraction(WATER) / rates[heat][1], Fraction(WATER) / rates[heat][0]
+    liquid = WATER + (OIL if pot == "oil" else 0)
     if raw and heat in rises:
-        lo, hi = lo + WATER * rises[heat][0], hi + WATER * rises[heat][1]
+        lo, hi = lo + liquid * rises[heat][0], hi + liquid * rises[heat][1]
     return lo, hi
 
 
@@ -173,8 +181,16 @@ def boils(rates, rises):
         for raw in (True, False):
             lo, hi = boil_away(rates, rises, heat, raw)
             end = math.ceil(hi)
-            out.append((heat, raw, end + 1, ["simmer", f"{end + 1} s", minutes(lo, hi)]))
-            out.append((heat, raw, end, None))
+            out.append((heat, raw, end + 1, ["simmer", f"{end + 1} s", minutes(lo, hi)], "plain"))
+            out.append((heat, raw, end, None, "plain"))
+        lo, hi = boil_away(rates, rises, heat, True)
+        end = math.ceil(hi)
+        out.append((heat, True, end + 1, ["simmer", f"{end + 1} s", minutes(lo, hi)], "even"))
+        out.append((heat, True, end + 1, None, "heavy"))
+        lo, hi = boil_away(rates, rises, heat, True, "oil")
+        end = math.ceil(hi)
+        out.append((heat, True, end + 1, ["simmer", f"{end + 1} s", minutes(lo, hi)], "oil"))
+        out.append((heat, True, end, None, "oil"))
     return out
 
 
@@ -309,9 +325,10 @@ def food_of(var, name, action, cut):
 
 def program(found, timed=(), pairs=(), waited=(), boiled=()):
     lines, at, wat, oat, rat, bat = [], {}, {}, {}, {}, {}
-    for k, (heat, raw, time, _) in enumerate(boiled):
-        food = f"[onion |> peel |> {BOIL_CUT}, water]"
-        lines += [f"recipe boil{k} {{", f"  ingredients {{ onion: 1 pcs, water: {WATER} ml }}"]
+    for k, (heat, raw, time, _, pot) in enumerate(boiled):
+        onion, oil = POTS[pot]
+        food = f"[onion |> peel |> {BOIL_CUT}, water{', oil' if oil else ''}]"
+        lines += [f"recipe boil{k} {{", f"  ingredients {{ {onion}, water: {WATER} ml{oil} }}"]
         if not raw:
             lines.append(f"  let base = {food} |> simmer(time: 20 min)")
             food = "base"
@@ -419,11 +436,13 @@ def main():
             differ += 1
             label = f"{name} rested " + " then ".join(f"{t} s" for t in times)
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
-    for k, (heat, raw, time, want) in enumerate(boiled):
+    for k, (heat, raw, time, want, pot) in enumerate(boiled):
         args = away.get(k, [])
         if args != ([want] if want else []):
             differ += 1
-            label = f"Onion {BOIL_CUT} {'raw' if raw else 'simmered'} in water, uncovered at {heat} for {time} s"
+            onion, oil = POTS[pot]
+            label = (f"Onion {BOIL_CUT} {'raw' if raw else 'simmered'} in water, uncovered at {heat} for {time} s"
+                     + ("" if pot == "plain" else f" ({onion}{oil})"))
             print(f"{label}: want {json.dumps([want] if want else [])}, got {json.dumps(args)}", file=sys.stderr)
     for line in out.splitlines():
         m = SOURCES.match(line)

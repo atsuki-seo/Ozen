@@ -1,0 +1,29 @@
+// args: check
+recipe tomatoPot {
+  ingredients { tomato: 1000 g, water: 100 ml }
+  let soup = [tomato |> cut(biteSize), water] |> simmer(60 min, lid: uncovered)
+}
+recipe fewTomatoes {
+  ingredients { tomato: 200 g, water: 300 ml }
+  let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
+}
+recipe evenPot {
+  ingredients { tomato: 300 g, water: 300 ml }
+  let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
+}
+recipe heavierPot {
+  ingredients { tomato: 301 g, water: 300 ml }
+  let soup = [tomato |> cut(biteSize), water] |> simmer(200 min, lid: uncovered)
+}
+recipe twoOnions {
+  ingredients { onion: 2 pcs, water: 400 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(300 min, lid: uncovered)
+}
+recipe oiledPot {
+  ingredients { onion: 1 pcs, water: 500 ml, oil: 100 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water, oil] |> simmer(260 min, lid: uncovered)
+}
+recipe oilOnly {
+  ingredients { onion: 1 pcs, oil: 100 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), oil] |> simmer(60 min, lid: uncovered)
+}

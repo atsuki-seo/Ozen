@@ -19,7 +19,9 @@ trap 'rm -rf "$work"' EXIT
 # $work/sources, it prints the line `estimates` naming the sources that file holds; for an uncovered simmer of 500 ml
 # of water written with a time, it prints EST015 when the time is above the boil-away time, rounded up to a whole
 # second, from the package's evaporationRate and, for a raw pot, its riseTime (with $work/boil set to "norise", the
-# rise is left out), with the boil-away time's ends of a minute or more rounded outward to whole minutes.
+# rise is left out), with the boil-away time's ends of a minute or more rounded outward to whole minutes; a pot
+# whose onion weighs more than its 500 ml of water is not judged (with $work/boil set to "released", it is), and
+# its oil is left out of the evaporating volume but not of the rise (with $work/boil set to "oil", it evaporates).
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import math, os, re, sys
@@ -82,13 +84,21 @@ def table(name):
     return out
 rates, rises = table("evaporationRate"), table("riseTime")
 boil = open(os.path.join(work, "boil")).read().strip() if os.path.exists(os.path.join(work, "boil")) else "rise"
+pot = ""
 for n, line in enumerate(src, 1):
+    pot = line if line.startswith("  ingredients {") else pot
     b = re.match(r"  let out = (.*) \|> simmer\(time: (\d+) s, heat: (\w+), lid: uncovered\)$", line)
     if not b or b.group(3) not in rates:
         continue
+    mass, oil = re.search(r"onion: (\d+) g", pot), re.search(r"oil: (\d+) ml", pot)
+    if mass and int(mass.group(1)) > 500 and boil != "released":
+        continue
+    liquid = 500 + (int(oil.group(1)) if oil else 0)
     lo, hi = 500 * 60 / rates[b.group(3)][1], 500 * 60 / rates[b.group(3)][0]
+    if boil == "oil" and oil:
+        lo, hi = liquid * 60 / rates[b.group(3)][1], liquid * 60 / rates[b.group(3)][0]
     if b.group(1).startswith("[") and b.group(3) in rises and boil != "norise":
-        lo, hi = lo + 30 * rises[b.group(3)][0], hi + 30 * rises[b.group(3)][1]
+        lo, hi = lo + Fraction(liquid * 60, 1000) * rises[b.group(3)][0], hi + Fraction(liquid * 60, 1000) * rises[b.group(3)][1]
     if int(b.group(2)) > math.ceil(hi):
         lo, hi = math.floor(lo), math.ceil(hi)
         lo, hi = lo - lo % 60 if lo >= 60 else lo, hi + (60 - hi % 60) % 60 if hi >= 60 else hi
@@ -314,21 +324,31 @@ TSV
 
 fresh
 boiling
-expect evaporation 'oracle: 150 cases, 0 differ' 0 -
+expect evaporation 'oracle: 154 cases, 0 differ' 0 -
 
 fresh
 boiling
 echo norise > "$work/boil"
-expect evaporation-broken 'oracle: 150 cases, 2 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15300 s: want \[\], got \[\["simmer", "15300 s", "3720\.\.15000 s"\]\]$'
+expect evaporation-broken 'oracle: 154 cases, 5 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15300 s: want \[\], got \[\["simmer", "15300 s", "3720\.\.15000 s"\]\]$'
+
+fresh
+boiling
+echo released > "$work/boil"
+expect evaporation-released-judged 'oracle: 154 cases, 1 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15301 s \(onion: 501 g\): want \[\], got \[\["simmer", "15301 s", "4020\.\.15300 s"\]\]$'
+
+fresh
+boiling
+echo oil > "$work/boil"
+expect evaporation-oil-evaporates 'oracle: 154 cases, 1 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15361 s \(onion: 1 pcs, oil: 100 ml\): want \[\["simmer", "15361 s", "4080\.\.15360 s"\]\], got \[\]$'
 
 fresh
 boiling ', medium: 5..15 ml/min, high: 4..12 ml/min'
-expect evaporation-rates-unordered 'oracle: 158 cases, 2 differ' 1 '^data: evaporationRate: the lower end of medium is above the lower end of high$'
+expect evaporation-rates-unordered 'oracle: 170 cases, 2 differ' 1 '^data: evaporationRate: the lower end of medium is above the lower end of high$'
 
 fresh
 boiling
 sed -i 's/low: 2\.\.8 ml\/min/low: 2..15 ml\/min/' "$work/pkg/prelude.ozen"
-expect evaporation-rate-bound 'oracle: 150 cases, 1 differ' 1 '^data: evaporationRate: the upper end of low is not below the 14\.8 ml/min that riseTime.s power evaporates$'
+expect evaporation-rate-bound 'oracle: 154 cases, 1 differ' 1 '^data: evaporationRate: the upper end of low is not below the 14\.8 ml/min that riseTime.s power evaporates$'
 
 fresh
 rm "$work/pkg/ingredients.ozen"

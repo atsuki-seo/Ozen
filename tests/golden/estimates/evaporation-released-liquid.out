@@ -1,0 +1,13 @@
+info SCH009 criticalPath evaporation-released-liquid.ozen:2:8-2:17 args=["3780 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:6:8-6:19 args=["12180 s"]: critical path
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:8:14-8:81 args=["simmer", "12000 s", "2340..9300 s"]: liquid boils away
+info SCH009 criticalPath evaporation-released-liquid.ozen:10:8-10:15 args=["12180 s"]: critical path
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:12:14-12:81 args=["simmer", "12000 s", "2340..9300 s"]: liquid boils away
+info SCH009 criticalPath evaporation-released-liquid.ozen:14:8-14:18 args=["12180 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:18:8-18:17 args=["18300 s"]: critical path
+info SCH009 criticalPath evaporation-released-liquid.ozen:22:8-22:16 args=["15900 s"]: critical path
+warning EST015 liquidBoilsAway evaporation-released-liquid.ozen:24:14-24:96 args=["simmer", "15600 s", "4020..15540 s"]: liquid boils away
+info SCH009 criticalPath evaporation-released-liquid.ozen:26:8-26:15 args=["3900 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=3 infos=7
+exit 0
