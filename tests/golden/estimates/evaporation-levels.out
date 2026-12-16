@@ -1,0 +1,22 @@
+info SCH009 criticalPath evaporation-levels.ozen:5:8-5:13 args=["15780 s"]: critical path
+warning EST015 liquidBoilsAway evaporation-levels.ozen:7:14-7:91 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+info SCH009 criticalPath evaporation-levels.ozen:9:8-9:14 args=["15780 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=1 infos=2
+exit 0
+info SCH009 criticalPath evaporation-levels.ozen:5:8-5:13 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-levels.ozen:9:8-9:14 args=["15780 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
+info SCH009 criticalPath evaporation-levels.ozen:5:8-5:13 args=["15780 s"]: critical path
+error EST015 liquidBoilsAway evaporation-levels.ozen:7:14-7:91 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+info SCH009 criticalPath evaporation-levels.ozen:9:8-9:14 args=["15780 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result error errors=1 warnings=0 infos=2
+exit 1
+info SCH009 criticalPath evaporation-levels.ozen:5:8-5:13 args=["15780 s"]: critical path
+error EST015 liquidBoilsAway evaporation-levels.ozen:7:14-7:91 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+info SCH009 criticalPath evaporation-levels.ozen:9:8-9:14 args=["15780 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result error errors=1 warnings=0 infos=2
+exit 1

@@ -1,0 +1,12 @@
+// args: check
+// args: check --allow liquidBoilsAway
+// args: check --deny liquidBoilsAway
+// args: check --deny EST
+recipe shown {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+}
+recipe hidden {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered) @allow(liquidBoilsAway)
+}
