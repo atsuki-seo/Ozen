@@ -178,7 +178,13 @@ def main():
         found, found_values = library(folder)
         decls |= found
         values.update(found_values)
-    allowed = {line.split()[0] for line in read(args.allow).splitlines() if line.split()}
+    allowed = {}
+    for line in read(args.allow).splitlines():
+        words = line.split("#")[0].split()
+        if not words:
+            continue
+        before = allowed.get(words[0], set())
+        allowed[words[0]] = None if len(words) == 1 or before is None else before | set(words[1:])
 
     missing = []
     for name, kind, owner in rows:
@@ -219,7 +225,8 @@ def main():
     for path in files:
         for line, text in literals(path):
             # A .def file gives the types of fields and arguments as text; a name of the table is read through it.
-            if text in names and text not in allowed and not (path.endswith(".def") and text in in_table):
+            free = text in allowed and (allowed[text] is None or os.path.basename(path) in allowed[text])
+            if text in names and not free and not (path.endswith(".def") and text in in_table):
                 outside.append(f'literal: {path}:{line}: "{text}"')
 
     for message in missing + outside:

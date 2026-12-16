@@ -141,7 +141,8 @@ def header_names(r):
 
 def lang_items(r):
     lines = rulelib.lines("scripts/lang-items-allow.txt")
-    r.none("allow lines without a reason", lines, [l for l in lines if not re.match(r"[A-Za-z]+ +# .+", l)])
+    r.none("allow lines without a reason", lines,
+           [l for l in lines if not re.match(r"[A-Za-z]+( +[\w.-]+\.(c|h|def))* +# .+", l)])
 
 
 def nofloat(r):
