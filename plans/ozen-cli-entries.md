@@ -38,9 +38,9 @@
 - Each task ends in a command whose result decides it. The goals `G-CE-*` (§5) check only what the plan reaches;
   they run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1); the new
   lint `G-CLI-FLAGS` is the standing gate that R8.4.3 of the review asks for this part ("U5, the CLI's arguments").
-- Decisions that only the owner's preference settles are `[open]` in §2, each with a recommendation, the alternative
-  and the reason; the others are `[decided]` with the rule or fact that settles them. The tasks an open decision
-  changes are named in §7.
+- Every decision of §2 is `[decided]`. The six that only the owner's preference settles (D7, D11, D14, D17, D18,
+  D24) were decided by the owner on 2026-12-17, all as recommended, with no question asked one by one; each keeps the
+  alternative not taken. The others are settled by the rule or fact they name.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates, the changed outputs and the end.
 - Words: a **flag** is an argument that begins with `-` (`--kitchen`, `-k`, `--strict`); a **valued** flag takes the
@@ -187,9 +187,9 @@ its cases, so a new flag cannot arrive without them.
   cases are an oracle apart from the implementation; the loop over the commands a flag does not apply to is derived
   from the registry and checks only that the refusal is made everywhere, not where.)
 
-### D7. A flag given twice [open]
+### D7. A flag given twice [decided]
 
-- **Recommended:** every flag may be given once. A second occurrence of the same flag, in its long or short form, is
+- **Decision:** every flag may be given once. A second occurrence of the same flag, in its long or short form, is
   refused before anything runs: `cli: --options given twice`, exit 2, for valued flags and switches alike
   (`--strict --strict`); `--help` is read before every refusal and ends the command (S64), so `--help --help` prints
   the usage. The three flags `--allow`, `--warn` and `--deny` take one diagnostic name
@@ -200,13 +200,11 @@ its cases, so a new flag cannot arrive without them.
   diagnostic (`--allow ASM --deny ASM010`, a category and a code) keep their present meaning. Reason: one rule with
   no exception but the three list flags is the easiest to state and to keep, and it matches Q2's rule for the
   language ("every duplicate is one error"); a repeated switch loses nothing today, but refusing it costs nothing
-  either and keeps the lint's `twice` aspect free of `n/a` lines.
-- Alternative: refuse a second valued flag only, and accept a repeated switch as the same switch (the registry's
-  `REPEAT` gains `idempotent`). It keeps `--strict --strict` working for a script that adds the switch twice; no input
-  of the repository does (§3).
-- Alternative: report a repeated flag as a diagnostic of the result (`NAM014` with a span in `<options>`), as the
-  language will. It would put the command's own arguments in the result's diagnostics, which today hold only what
-  the core checked; the command's other refusals are `cli:` lines with exit 2.
+  either and keeps the lint's `twice` aspect free of `n/a` lines. (Decided by the owner, as recommended, 2026-12-17.)
+- Not taken: refusing a second valued flag only and accepting a repeated switch (`REPEAT` gaining `idempotent`),
+  which keeps `--strict --strict` working though no input of the repository gives it (§3); and reporting a repeated
+  flag as a diagnostic of the result (`NAM014` with a span in `<options>`), which would put the command's own
+  arguments among the diagnostics the core checked, while its other refusals are `cli:` lines with exit 2.
 
 ### D8. A value that names nothing [decided]
 
@@ -278,18 +276,18 @@ its cases, so a new flag cannot arrive without them.
   `select_entries` and `pick_entry`) is removed. (Settled by the brief's scope and R8.4.1: "the entry is decided by
   one API of the core" (I8-5); the rule for the default is today's, so `render` and `bundle` keep their default.)
 
-### D11. The error of a spec that names no entry [open]
+### D11. The error of a spec that names no entry [decided]
 
-- **Recommended:** the core's diagnostics: a spec that names no entry is `NAM010 noEntry` with the spec as its
+- **Decision:** the core's diagnostics: a spec that names no entry is `NAM010 noEntry` with the spec as its
   argument, and one that names several is `NAM009 ambiguousEntry` with every qualified name, both errors, printed as
   the result of the command in its format (text, JSON, SARIF) with exit 1, as `debug entry --entry nosuch` and
   `bundle --entry nosuch` print today. `build`, `render` and `bundle`'s `cli: no entry matches X` and `cli: several
   entries; choose one of: …` (exit 2) become the same diagnostics. Reason: one answer whatever the command and the
   format (U2); the bindings, which have no `cli:` line, get the same error; the codes exist, so no code is added.
-- Alternative: a command-line error, `cli: no entry matches X` with exit 2, for every command, and the core's
-  `NAM010` only for the bindings and the package's `entry:` field. It keeps the messages of `build` and `render` and
-  the exit 2 of a usage error, but `check --format json` would then print no JSON for a wrong target, and the same
-  spec would give two kinds of error depending on where it was written.
+  (Decided by the owner, as recommended, 2026-12-17.)
+- Not taken: a command-line error, `cli: no entry matches X` with exit 2, for every command, and `NAM010` only for
+  the bindings and the package's `entry:` field; `check --format json` would then print no JSON for a wrong target,
+  and the same spec would give two kinds of error depending on where it was written.
 
 ### D12. Where the entry API lives [decided]
 
@@ -313,14 +311,14 @@ its cases, so a new flag cannot arrive without them.
   every entry's result that error (`core/src/check.c` skips the analysis when `pr.syntax_errors`), so stopping loses
   nothing and does not print `build: 0 entries` with exit 0.)
 
-### D14. `build` with several FILEs outside a package [open]
+### D14. `build` with several FILEs outside a package [decided]
 
-- **Recommended:** outside a package, `build FILE...` reads every FILE named, as one project whose modules are the
+- **Decision:** outside a package, `build FILE...` reads every FILE named, as one project whose modules are the
   files, and builds the entries of each (the usage says `ozen build [OPTIONS] [ENTRY|FILE...]`). Reason: the usage
   promises it, and the two files of the finding are simply dropped today with a message that says no FILE was given.
-- Alternative: `build` takes one FILE outside a package; two are refused with `cli: build takes one FILE outside a
-  package`, exit 2, and the usage becomes `ozen build [OPTIONS] [ENTRY...|FILE]`. It is the smaller change and
-  matches `check`, which takes one FILE; a person with two files makes a package.
+  (Decided by the owner, as recommended, 2026-12-17.)
+- Not taken: one FILE outside a package, two refused with `cli: build takes one FILE outside a package` (exit 2) and
+  the usage `ozen build [OPTIONS] [ENTRY...|FILE]`; the smaller change, matching `check`.
 
 ### D15. `render`'s errors [decided]
 
@@ -344,29 +342,27 @@ its cases, so a new flag cannot arrive without them.
   exit 0 wrongly is `debug ir --entry nosuch` (`result ok`, nothing printed), which D10 and D11 make `NAM010`.
   (Settled by the probes and by U5: a result that says error with exit 0 drops it for a script.)
 
-### D17. `--fail-alloc-at` out of the usage [open]
+### D17. `--fail-alloc-at` out of the usage [decided]
 
-- **Recommended:** the flag stays, with its row marked hidden in the registry: `--help` and `cli/README.md` do not
+- **Decision:** the flag stays, with its row marked hidden in the registry: `--help` and `cli/README.md` do not
   print it, and it keeps working for `tests/golden/diag/out-of-memory.ozen` and the comparison tools that name it
   (`scripts/compare-outputs.py:20`, `scripts/check-format-same.py:16`, `:21`). Its cases are rows of
   `flag-cases.tsv` like any flag. Reason: Q9 decided that it leaves the usage; a hidden row keeps the one place a flag
-  is defined and changes no input or tool.
-- Alternative: an environment variable `OZEN_FAIL_ALLOC_AT` read by the command, and the flag removed. It takes the
-  hook out of the arguments entirely, but rewrites the golden's `// args:` line, the three tools and the oom jobs'
-  inputs, and a variable is a second channel the lint does not see.
+  is defined and changes no input or tool. (Decided by the owner, as recommended, 2026-12-17.)
+- Not taken: an environment variable `OZEN_FAIL_ALLOC_AT` in place of the flag, which rewrites the golden's `//
+  args:` line, the three tools and the oom jobs' inputs, and is a second channel the lint does not see.
 
-### D18. `--emit schedule` and the key `schedules` [open]
+### D18. `--emit schedule` and the key `schedules` [decided]
 
-- **Recommended:** keep both names and say the pair where the names are documented: `cli/README.md` gains a table of
+- **Decision:** keep both names and say the pair where the names are documented: `cli/README.md` gains a table of
   the values of `--emit` with the key each adds to the result (`schedule` adds `schedules`, the list of every
   schedule of the entry), read from `core/src/emit.def` by a case (S51). Reason: the key is in
   `schemas/result.schema.json`, `renderers/lib/schedule.mjs:21` and the bindings; renaming it is a new
-  `schemaVersion` for every reader, while the value names one section and the key holds a list.
-- Alternative: accept `--emit schedules` as the value's name, keep `schedule` as a refused old name with a message
-  pointing to it, and leave the key. One word for both, at the cost of the scripts that write `--emit schedule` (96
-  uses of `--emit` in tests and samples, §3).
-- Alternative: rename the key to `schedule` and raise `schemaVersion` to 4. The result then says what was asked, but
-  the renderers, the bindings and the schema change with it, which is plan E's or a later plan's size of change.
+  `schemaVersion` for every reader, while the value names one section and the key holds a list. (Decided by the
+  owner, as recommended, 2026-12-17.)
+- Not taken: the value renamed `--emit schedules` with `schedule` refused as an old name (the scripts that write
+  `--emit schedule` change; 96 uses of `--emit` in tests and samples, §3); and the key renamed `schedule` with
+  `schemaVersion` 4 (the renderers, the bindings and the schema change with it, a later plan's size of change).
 
 ### D19. A schema of `out/index.json` [decided]
 
@@ -401,15 +397,19 @@ its cases, so a new flag cannot arrive without them.
   the comparison on thousands of runs (its H2: 453 runs of `debug.definitions` and of `debug.entry` with a context's
   `--kitchen` or `--options`, 222 with `--entry`).)
 
-### D22. `run-cli-tests.sh --only` [decided]
+### D22. Red-first for the CLI cases and the case table [decided]
 
 - **Decision:** `scripts/check-red-first.sh` runs one CLI case with `scripts/run-cli-tests.sh OZEN tests/cli --only
   NAME` (`:94`), but `run-cli-tests.sh` has no `--only` and exits 2 on it (probe `ce/only`), so every new CLI case
-  counts as red whatever it does. If plan A has not changed this by the range start (§3.1), P1-1 adds `--only NAME`
-  (run that case alone; an unknown name fails) with cases of `scripts/test-run-cli-tests.sh`, and
+  counts as red whatever it does. Plan A mends it before this plan's range start: its D21 (decided by the owner, as
+  recommended, 2026-12-17) gives `run-cli-tests.sh` `--only NAME` (its S105: that case alone; an unknown name fails)
+  and makes `check-red-first.sh` run each new test at its own commit before its parent, reporting `cannot run` when
+  it does not pass there (its S106), in its P2-1. This plan adds what plan A cannot, since the table is this plan's:
   `scripts/check-red-first.sh`'s `expectation_kind` (`:51`–`:61`) learns `tests/cli/flag-cases.tsv`, run through
-  `flag-matrix.sh` with only the lines the commit adds, so a new line must fail at its parent (the audit's M5). (Settled by the fact:
-  this plan adds most of its tests as CLI cases, and red-first must see them.)
+  `flag-matrix.sh` with only the lines the commit adds, at the commit and at the parent as plan A runs a new case, so
+  a new line must pass at its commit and fail at its parent (the audit's M5). P0-1 confirms plan A's change at the
+  range start (§3.1); if it is missing, P1-1 adds `--only` as plan A's S105 states, with plan A's cases. (Settled by
+  the fact and plan A's D21: this plan adds most of its tests as CLI cases, and red-first must see them.)
 
 ### D23. `--version` [decided]
 
@@ -420,19 +420,19 @@ its cases, so a new flag cannot arrive without them.
   (`take_options` passes it as a positional, `cli/src/main.c:329`; the audit's H5). (Settled by U5: each of the three
   drops or misreads an argument.)
 
-### D24. A FILE target [open]
+### D24. A FILE target [decided]
 
-- **Recommended:** outside a package, a FILE target is the project itself, as today: `check FILE` checks the whole
+- **Decision:** outside a package, a FILE target is the project itself, as today: `check FILE` checks the whole
   file whatever the number of its entries (1,081 single-file goldens have one entry, 434 more than one and 115 none),
   and `render FILE` takes the default entry. Inside a package, a FILE target reads the whole package and names the
   file's module, as `MODULE` does (one entry: that entry; several: `NAM009`; none: `NAM010`), for every command.
   Reason: today `check FILE` in a package reads that file alone, so its imports are `NAM007 unknownModule` (probe on
   `samples/T1`: `check buriDinner.ozen` gives 3 `NAM007` among 9 errors), while `render FILE` in the same folder
   takes the module's entry, so the two commands disagree (U2); reading the package and naming the module makes
-  `check`, `render`, `bundle` and `debug` agree.
-- Alternative: inside a package, a FILE target keeps reading the file alone for every command (`render` and `bundle`
-  included), as a quick check of one file; the imports' `NAM007` is then the documented answer, and the module form
-  (`MODULE`) is the way to check a file with its package.
+  `check`, `render`, `bundle` and `debug` agree. (Decided by the owner, as recommended, 2026-12-17.)
+- Not taken: inside a package, a FILE target reading the file alone for every command (`render` and `bundle`
+  included), with the imports' `NAM007` as the documented answer and `MODULE` as the way to check a file with its
+  package.
 
 ### D25. The end [decided]
 
@@ -577,8 +577,8 @@ its cases, so a new flag cannot arrive without them.
   `side`, D10), `lr-emits-same.sh:39` (`check --emit ir` in text) and `record-emit.sh:24` (`--format sarif --emit
   record`), both refused by D9, and `jc-help.sh` (`check soup.ozen --help` exits 0, kept). `scripts/run-cli-tests.sh` takes exactly two arguments
   (and `--tools FILE`); `scripts/check-red-first.sh:94` passes `--only NAME`, which makes it print the usage and exit
-  2 (probe `ce/only`). `scripts/check-red-first.sh`'s `expectation_kind` (`:51`–`:61`) knows `tests/cli/*.sh` and
-  the golden files, not a table a case reads.
+  2 (probe `ce/only`); plan A's D21 mends it before the range start (D22). `scripts/check-red-first.sh`'s
+  `expectation_kind` (`:51`–`:61`) knows `tests/cli/*.sh` and the golden files, not a table a case reads.
 - **The documents' examples**: `ci/goals.tsv:16` wants `^readme: (2) examples` of `cli/README.md`
   (`G-DOCS-EXAMPLES`).
 - **The layers**: `scripts/layers.txt:71`–`:74` give the files of `cli/src` the layer `entry`; a new file of
@@ -593,8 +593,9 @@ its cases, so a new flag cannot arrive without them.
 - P0-1: that plan B2 has ended and `v0.9.0` is published (`gh release view v0.9.0`); the range start is `HEAD~1` of
   the commit that starts this plan; the facts of §3 taken again at the range start (the lines of `cli/src/main.c` and
   of `core/src/resolve.c`'s entry code after B1 and B2, the count of CLI cases, the 31 flags), with §3, §4 and §4.14
-  corrected where they moved; whether plan A changed `scripts/run-cli-tests.sh` (D22), the form of
-  `scripts/red-first-exceptions.txt` and the gate of the comparison's `*-TIME` successor (Q12), and §5 follows it.
+  corrected where they moved; that plan A's `run-cli-tests.sh --only` and red-first's run at the commit (its S105,
+  S106) are on `main` (D22), the form of `scripts/red-first-exceptions.txt` and the gate of the comparison's `*-TIME`
+  successor (Q12), and §5 follows it.
 - P1-2: that `put_usage` from the registry prints byte for byte the range start's usage (`<global> | usage` with no
   line in §9 yet).
 - P2-1: that the readers of §3 are the only places that compare an entry with a name (`grep -nE
@@ -647,11 +648,11 @@ its cases, so a new flag cannot arrive without them.
 - **S7** `G-CLI-FLAGS` is a row of `ci/goals.tsv` with the gate `lint` and no tools after P3-3, and passes with
   `cli-flags: N flags, 4N aspects, 0 missing, 0 stale, 0 unregistered`.
 - **S8** An `n/a` line has a reason; an `n/a` line without one fails the lint.
-- **S61** `scripts/run-cli-tests.sh OZEN DIR --only NAME` runs the case `NAME` alone, and fails when no case has that
-  name; `scripts/check-red-first.sh` runs a commit's new lines of `tests/cli/flag-cases.tsv` alone through
-  `flag-matrix.sh` and reports a line green at the parent as not red.
+- **S61** `scripts/check-red-first.sh` runs a commit's new lines of `tests/cli/flag-cases.tsv` alone through
+  `flag-matrix.sh`, at the commit and at the parent, as plan A's form runs a new CLI case (`run-cli-tests.sh --only`,
+  plan A's S105 and S106), and reports a line green at the parent as not red.
 
-### 4.3 A flag given twice (D7, recommended form)
+### 4.3 A flag given twice (D7)
 
 - **S9** A valued flag given twice, in any mix of its long and short forms (`-k a --kitchen b`), is refused with
   `cli: --kitchen given twice` and exit 2; the message names the long form whichever was typed.
@@ -726,7 +727,7 @@ cell by cell. A flag given to a command not in its row is refused.
 - **S69** `debug schedule --format json` prints the same JSON as at the range start (`G-SCHED-CHECK` and the
   comparison's path `debug.schedule.json`), and `debug schedule --format sarif` is refused.
 
-### 4.7 Entries (D10, D11 recommended form, D12, D24 recommended form)
+### 4.7 Entries (D10, D11, D12, D24)
 
 - **S28** A run whose entry spec names no entry gives `NAM010 noEntry` with the spec as its argument, an error, at the
   position the code gives today (the first file's `1:1`), in `check` (text, JSON, SARIF), `build`, `render`, `bundle`
@@ -774,7 +775,7 @@ cell by cell. A flag given to a command not in its row is refused.
   `bundle` and `debug` alike: `check buriDinner.ozen` on a copy of `samples/T1` gives no `NAM007` and checks
   `buriDinner`.
 
-### 4.8 `build` with several FILEs (D14, recommended form)
+### 4.8 `build` with several FILEs (D14)
 
 - **S42** Outside a package, `build A.ozen B.ozen` reads both files as one project and builds the entries of both;
   `out/index.json` lists them.
@@ -795,12 +796,12 @@ cell by cell. A flag given to a command not in its row is refused.
   the result has an error and 0 when it has none; `debug ir --entry nosuch` exits 1 with `NAM010`; `debug std-check
   --fail-alloc-at 5` exits 1.
 
-### 4.11 `--fail-alloc-at` (D17, recommended form)
+### 4.11 `--fail-alloc-at` (D17)
 
 - **S49** `ozen --help` and `cli/README.md` do not print `--fail-alloc-at`; the flag works as at the range start
   (`tests/golden/diag/out-of-memory` unchanged).
 
-### 4.12 Outputs and documents (D18 recommended form, D19, D20)
+### 4.12 Outputs and documents (D18, D19, D20)
 
 - **S50** `out/index.json` of each sample's build validates against `schemas/index.schema.json`.
 - **S51** The schema refuses an index without `entries`, with an entry lacking `status`, or with a key it does not
@@ -855,7 +856,7 @@ cell by cell. A flag given to a command not in its row is refused.
 | --- | --- |
 | D5, D23 | `cli/src/flags.def` (new: flags, commands, renderer arguments), `cli/src/main.c` (`put_usage`, `take_options`, `unread_flag`, `main`'s dispatch from the table), `scripts/layers.txt` |
 | D6, D21 | `scripts/cli_flags.py` (new), `scripts/check-cli-flags.py` (new), `scripts/test-check-cli-flags.sh` (new), `scripts/selftests.txt`, `ci/goals.tsv` (`G-CLI-FLAGS`), `tests/cli/flag-cases.tsv` (new), `tests/cli/flag-matrix.sh` (new), `docs/gates.md` (the lint's paragraph) |
-| D22 | `scripts/run-cli-tests.sh`, `scripts/test-run-cli-tests.sh`, `scripts/check-red-first.sh`, `scripts/test-check-red-first.sh` |
+| D22 | `scripts/check-red-first.sh`, `scripts/test-check-red-first.sh` (and `scripts/run-cli-tests.sh`, `scripts/test-run-cli-tests.sh` only if plan A's `--only` is missing, §3.1) |
 | D10 to D13, D16, D24 | `core/src/resolve.c` (the resolution and the list, replacing `ozni_render_entry`), `core/src/resolve.h`, `core/src/ozni.h`, `core/src/check.c` (the run's resolution, `OZNI_MODE_ENTRY`, `std-check`'s status), `core/src/run.c` (`is_entry` by definition), `core/src/sema.c` (`ozni_sema_entry_reached`), `core/src/bundle.c` (`:406`, `:465`, `:509`, `:565`), `core/tests/unit/test_api.c`, `cli/src/main.c` (`check`, `build`, `render`, `bundle`, `debug` through the core; the scan removed; `load_project`'s FILE in a package), `tests/golden/modules/entry-*` (new), `tests/cli/entry-*.sh` |
 | D14 | `cli/src/main.c` (`build`'s FILEs), `tests/cli/build-files.sh` (new) |
 | D15 | `cli/src/main.c` (`render`), `renderers/cli.mjs` (the guard), `renderers/test/cli-guard.test.mjs` (new), `scripts/check-format-same.py` (a lane comparing `render`'s error output with `check`'s), `scripts/test-check-format-same.sh` |
@@ -960,8 +961,8 @@ goal's command and records it in §9.
 | `G-SCHED-CHECK` | `checks` | S69: `debug schedule --format json` read by `scripts/collect-schedules.sh` |
 | `G-DOCS-EXAMPLES` | `checks` | S55: `cli/README.md`'s example of a target naming no entry (its count 3) |
 | `G-REND-TESTS`, `G-REND-OUTPUTS` | `checks` | S46, S47: `cli-guard.test.mjs`; the rendered outputs unchanged |
-| `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | the cases of `test-check-cli-flags.sh`, `test-run-cli-tests.sh`, `test-check-red-first.sh`, `test-compare-outputs.sh`, `test-check-format-same.sh`, `test-check-emit-same.sh`, `test-rules-build.sh` |
-| `G-REPO-RED-FIRST`, `G-REPO-SEPARATION` | `checks`, `lint` | the cases, the table's lines and the goldens red at their parent (with D22's `--only` and table kind); the green ones in `scripts/red-first-exceptions.txt` |
+| `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | the cases of `test-check-cli-flags.sh`, `test-check-red-first.sh`, `test-compare-outputs.sh`, `test-check-format-same.sh`, `test-check-emit-same.sh`, `test-rules-build.sh` |
+| `G-REPO-RED-FIRST`, `G-REPO-SEPARATION` | `checks`, `lint` | the cases, the table's lines and the goldens red at their parent (with plan A's `--only` and D22's table kind); the green ones in `scripts/red-first-exceptions.txt` |
 | `G-CORE-LAYERS` | `lint` | `cli/src/flags.def`'s line in `scripts/layers.txt` |
 | `G-API-HEADER`, `G-API-EXPORTS` | `lint2`, `linux` | `core/include/ozen.h` and the exports unchanged (D12) |
 
@@ -975,7 +976,7 @@ not copied from the build that passes.
 
 | Test | What it decides | Task |
 | --- | --- | --- |
-| `scripts/test-run-cli-tests.sh`: `only-one` (`--only pass` runs one case: `cli: 1 cases, 0 failed`), `only-unknown` (`--only nosuch` fails naming it), `only-fail` (`--only fail` exits 1); `scripts/test-check-red-first.sh` `table-line-green` (a commit adding a line of `flag-cases.tsv` that passes at its parent is reported not red) | S61 | P1-1 |
+| `scripts/test-check-red-first.sh` `table-line-green` (a commit adding a line of `flag-cases.tsv` that passes at its parent is reported not red); the cases of `--only` are plan A's (`test-run-cli-tests.sh`, its S105) | S61 | P1-1 |
 | `scripts/test-check-cli-flags.sh`: `ok` (a registry of 2 flags and a complete table: passes), `missing-aspect` (a flag without `empty`: fails naming it), `stale-line` (a line of a flag not in the registry), `bad-aspect` (`twize`), `na-without-reason`, `literal-in-c` (a `"--kitchen"` in a `.c` file beside the registry), `tool-unregistered` (a tool's role set naming `--bogus`), `golden-runner-unregistered` (`run-golden.sh`'s `case` naming `--bogus`), `command-not-in-usage` (a command row the usage lacks), `renderer-arg-unknown` (a renderer argument `renderers/cli.mjs` does not accept) | S1, S3, S4, S6, S8, S62, S63 | P1-3 |
 | CLI case `tests/cli/help-registry.sh`: every non-hidden registry flag is in `--help`, in order; `--fail-alloc-at` is not (from P3-3); CLI case `help-first.sh` (S64: `check --format bogus --help`, `check --lang en --help`, `--help --help`, `check --kitchen a --kitchen b --help` exit 0 with the usage; `check --bogus --help` exits 2); CLI case `version.sh` (S65) | S2, S49, S64, S65 | P1-2, P3-1, P3-3 |
 | `tests/cli/flag-cases.tsv` and `tests/cli/flag-matrix.sh`: the lines of Phase 1 pin the range start's behaviour of the `unknown` aspect and the render-only `unread` lines; Phase 2 adds `--entry`'s lines, Phase 3 every `twice`, `empty` (with the missing and swallowed value, S67) and `unread` line (S9–S26, S69), lines for the code-and-name alias (S13), for 65 different `--deny` names (S66) and for the order of two refusals (S68); the driver's loop over the commands outside each row (S20) | S5, S9–S26, S66–S69 | P1-3, P2-2, P3-1, P3-2 |
@@ -990,7 +991,7 @@ not copied from the build that passes.
 
 The machine checks cover the registry, the four aspects of every flag, the resolution of every form of entry spec in
 every command, `render`'s errors, the debug status, the schema and the documents' tables; §8 holds what a person
-reads: the wording of the messages and the open decisions.
+reads: the wording of the messages and the paragraph of `cli/README.md` on the rules.
 
 ### 5.3 Coverage
 
@@ -1091,7 +1092,7 @@ reads: the wording of the messages and the open decisions.
 | S75 | not applicable | `entry-file-target.sh` (two entries outside a package checked whole); `G-CE-SAME` on the single-file goldens | resolve a FILE outside a package to its module's entry | P2-2 |
 | S76 | normal | `entry-file-target.sh` (`check buriDinner.ozen` in a copy of T1: no `NAM007`) | read the FILE alone in a package as today | P2-2 |
 | S77 | boundary | `out-index-escape.sh` | write the module with `%s` as today | P4-1 |
-| S61 | normal | `test-run-cli-tests.sh` `only-one`, `only-unknown`, `only-fail`; `test-check-red-first.sh` `table-line-green` | ignore `--only`; leave the table out of `expectation_kind` | P1-1 |
+| S61 | normal | `test-check-red-first.sh` `table-line-green` | leave the table out of `expectation_kind` | P1-1 |
 
 The independent audit of the draft is recorded below this line, each finding added above or answered.
 
@@ -1101,7 +1102,7 @@ made 24 findings; all were taken:
 - High: `debug schedule --format json` is read (H1): D9, §4.6, S69, §3. The comparison tools pass a context's flags
   to every path, so D9 would refuse thousands of runs (H2): D21 (the tools drop what a command does not read), S27,
   §3. `--fixes` and `--emit` would break `G-API-FORMATS`, `G-API-EMIT-SAME` and two CLI cases (H3): D9, D21, S21,
-  S27, §4.15. A FILE target's meaning (H4): D24 (open), S75, S76. The lint of S1 meets the renderer's arguments and
+  S27, §4.15. A FILE target's meaning (H4): D24, S75, S76. The lint of S1 meets the renderer's arguments and
   `--version` (H5): D5's renderer list and S63, D23 and S65.
 - Medium: a value that swallows the next flag (M1): D8, S67. §4.6's cells against the code (M2): the table split
   (`--record`, `--options`, the limit flags, `--fail-alloc-at`) and "reads" defined in §0 and D9; the project's debug
@@ -1139,14 +1140,14 @@ order, and the green commit's SHA is a line of `scripts/red-first-exceptions.txt
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | The owner decides D7, D11, D14, D17, D18 and D24, written in §2 (each `[open]` becomes `[decided]` with its `- **Decision:**` line, and the tasks of §7 that depend on it are corrected); commit this file and the overview item (``- `plans/ozen-cli-entries.md`: the command's flags given twice, naming nothing or unread are refused, and one function of the core chooses the entry (plan C); goals `G-CE-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-cli-entries.md` is 25 and `grep -c '\[open\]$' plans/ozen-cli-entries.md` is 0; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-CE-LINT` |
+| P0-1 | D7, D11, D14, D17, D18 and D24 were decided by the owner on 2026-12-17, as recommended (§2); P0-1 checks them again against the facts at the range start, and a decision a fact contradicts goes back to the owner before the commit; commit this file and the overview item (``- `plans/ozen-cli-entries.md`: the command's flags given twice, naming nothing or unread are refused, and one function of the core chooses the entry (plan C); goals `G-CE-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-cli-entries.md` is 25, `grep -c '\[open\]$' plans/ozen-cli-entries.md` is 0 and `grep -c '^- \*\*Decision:' plans/ozen-cli-entries.md` is 25; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-CE-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-CE-CI` |
 
 ### Phase 1 — the registry and its gate
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P1-1 | D22, if plan A left it: the cases of `scripts/test-run-cli-tests.sh` and `scripts/test-check-red-first.sh` first; `--only NAME` in `scripts/run-cli-tests.sh`, and `tests/cli/flag-cases.tsv` as a kind of `expectation_kind` in `scripts/check-red-first.sh` (S61) | the self-tests fail at the parent and pass; `G-REPO-SELFTESTS`; `scripts/check-red-first.sh` on a commit adding a green case reports it not red |
+| P1-1 | D22: the case `table-line-green` of `scripts/test-check-red-first.sh` first; `tests/cli/flag-cases.tsv` as a kind of `expectation_kind` in `scripts/check-red-first.sh`, run at the commit and at the parent in plan A's form (S61); only if §3.1 found plan A's `--only` missing, `--only NAME` in `scripts/run-cli-tests.sh` with plan A's cases first | the self-tests fail at the parent and pass; `G-REPO-SELFTESTS`; `scripts/check-red-first.sh` on a commit adding a line of `flag-cases.tsv` green at its parent reports it not red |
 | P1-2 | D5: `cli/src/flags.def` with the 31 flag rows (`COMMANDS` as §4.6, `REPEAT` and `HIDDEN` unused until Phase 3), the command rows and the renderer's arguments; `put_usage`, `take_options`, `unread_flag` and `main`'s dispatch from it, `--help`, `--no-spans`, `--rules` and `init`'s `--name` through it, the renderer's arguments from its list; its line in `scripts/layers.txt`; `help-registry.sh`; the confirmation of §3.1 (S1, S2, S62) | `G-CE-SAME` with no line of §9; `G-CORE-LAYERS`; `G-CE-CLI`; `G-CORE-BUILD` |
 | P1-3 | D6, D21: the self-test cases first, then `scripts/cli_flags.py` and `scripts/check-cli-flags.py`, its line of `scripts/selftests.txt`, the row `G-CLI-FLAGS` with the gate `plan:plans/ozen-cli-entries.md`, `tests/cli/flag-cases.tsv` with the `unknown` lines and the render-only `unread` lines at the range start's behaviour and every other pair `n/a: until Phase 3` (the lint accepts such a reason; P3-3 removes them), `tests/cli/flag-matrix.sh`; the valued flags of `compare-outputs.py`, `check-format-same.py`, `check-emit-same.py` and `check-ir-invariant.py` from `cli_flags.py`; the lint's paragraph in `docs/gates.md` (S3–S6, S8, S18, S63) | the self-test fails at the parent and passes; `G-CE-FLAGS` passes with the count of `n/a: until Phase 3` lines printed; `G-CE-SAME` with no line; `G-API-FORMATS`; `G-API-EMIT-SAME`; `G-CE-CLI`; `G-REPO-SELFTEST-COVERAGE` |
 | P1-4 | Phase gate | `G-CE-PUSH`, `G-CE-SAME`, `G-CE-SURFACE`, `G-CE-TIME`, `G-CE-PUBLIC`, `G-CE-CLI`, `G-CE-FLAGS`, `G-CE-CI` |
@@ -1194,19 +1195,19 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-cli-entries.md | grep '^- ' | grep -vc 
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2 | `scripts/run-cli-tests.sh`, `scripts/test-run-cli-tests.sh`, `scripts/check-red-first.sh`, `scripts/test-check-red-first.sh` |
+| P1-1 | P0-2 | `scripts/check-red-first.sh`, `scripts/test-check-red-first.sh` (and `scripts/run-cli-tests.sh`, `scripts/test-run-cli-tests.sh` only if plan A's `--only` is missing) |
 | P1-2 | P0-2 | `cli/src/flags.def`, `cli/src/main.c`, `scripts/layers.txt`, `tests/cli/help-registry.sh` |
 | P1-3 | P1-2 | `scripts/cli_flags.py`, `scripts/check-cli-flags.py`, `scripts/test-check-cli-flags.sh`, `scripts/selftests.txt`, `ci/goals.tsv`, `tests/cli/flag-cases.tsv`, `tests/cli/flag-matrix.sh`, `scripts/compare-outputs.py`, `scripts/check-format-same.py`, `scripts/check-emit-same.py`, `scripts/check-ir-invariant.py` (their valued flags), `docs/gates.md` |
 | P1-4 | P1-1, P1-3 | this file (§9) |
 | P2-1 | P1-4 | `core/src/resolve.c`, `core/src/resolve.h`, `core/src/ozni.h`, `core/src/check.c`, `core/src/run.c`, `core/src/sema.c`, `core/src/bundle.c`, `core/tests/unit/test_api.c`, `tests/golden/modules/entry-*`, `scripts/red-first-exceptions.txt`, this file (§9; §3 for the facts found) |
-| P2-2 | P2-1; D11, D14, D24 | `cli/src/main.c`, `tests/cli/entry-*.sh` (`entry-forms.sh`, `entry-ambiguous.sh` changed), `tests/cli/build-entries.sh`, `tests/cli/build-files.sh`, `tests/cli/bundle-qualified.sh`, `tests/cli/debug-status.sh`, `tests/cli/flag-cases.tsv` (`--entry`), `scripts/red-first-exceptions.txt`, this file (§9) |
-| P2-3 | P2-2; D11 | `cli/src/main.c` (`render`), `renderers/cli.mjs`, `renderers/test/cli-guard.test.mjs`, `scripts/check-format-same.py`, `scripts/test-check-format-same.sh`, `tests/cli/render-errors.sh`, this file (§9) |
+| P2-2 | P2-1 | `cli/src/main.c`, `tests/cli/entry-*.sh` (`entry-forms.sh`, `entry-ambiguous.sh` changed), `tests/cli/build-entries.sh`, `tests/cli/build-files.sh`, `tests/cli/bundle-qualified.sh`, `tests/cli/debug-status.sh`, `tests/cli/flag-cases.tsv` (`--entry`), `scripts/red-first-exceptions.txt`, this file (§9) |
+| P2-3 | P2-2 | `cli/src/main.c` (`render`), `renderers/cli.mjs`, `renderers/test/cli-guard.test.mjs`, `scripts/check-format-same.py`, `scripts/test-check-format-same.sh`, `tests/cli/render-errors.sh`, this file (§9) |
 | P2-4 | P2-3 | this file (§9) |
-| P3-1 | P2-4; D7 | `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/flag-cases.tsv`, `tests/cli/help-first.sh` |
+| P3-1 | P2-4 | `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/flag-cases.tsv`, `tests/cli/help-first.sh` |
 | P3-2 | P3-1 | `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/flag-cases.tsv`, `scripts/cli_flags.py`, `scripts/compare-outputs.py`, `scripts/test-compare-outputs.sh`, `scripts/check-format-same.py`, `scripts/test-check-format-same.sh`, `scripts/check-emit-same.py`, `scripts/test-check-emit-same.sh`, `scripts/check-ir-invariant.py`, `tests/cli/lr-emits-same.sh`, `tests/cli/record-emit.sh`, `ci/goals.tsv` (if `G-API-EMIT-SAME`'s pattern names a count), this file (§4.6) |
-| P3-3 | P3-2; D17 | `cli/src/flags.def`, `cli/src/main.c` (`put_usage`, `--version`), `tests/cli/help-registry.sh`, `tests/cli/version.sh`, `ci/goals.tsv` (`G-CLI-FLAGS`'s gate), `tests/cli/flag-cases.tsv`, this file (§9) |
+| P3-3 | P3-2 | `cli/src/flags.def`, `cli/src/main.c` (`put_usage`, `--version`), `tests/cli/help-registry.sh`, `tests/cli/version.sh`, `ci/goals.tsv` (`G-CLI-FLAGS`'s gate), `tests/cli/flag-cases.tsv`, this file (§9) |
 | P3-4 | P3-3 | this file (§9) |
-| P4-1 | P3-4; D18 | `schemas/index.schema.json`, `cli/src/main.c` (`build_one`), `scripts/rules_build.py`, `scripts/test-rules-build.sh`, `cli/README.md`, `ci/goals.tsv` (`G-DOCS-EXAMPLES`), `reference/language.md` (one row), `docs/concept.md` (if §3.1 finds a rule), `tests/cli/readme-usage.sh`, `tests/cli/readme-emit.sh`, `tests/cli/out-index-escape.sh` |
+| P4-1 | P3-4 | `schemas/index.schema.json`, `cli/src/main.c` (`build_one`), `scripts/rules_build.py`, `scripts/test-rules-build.sh`, `cli/README.md`, `ci/goals.tsv` (`G-DOCS-EXAMPLES`), `reference/language.md` (one row), `docs/concept.md` (if §3.1 finds a rule), `tests/cli/readme-usage.sh`, `tests/cli/readme-emit.sh`, `tests/cli/out-index-escape.sh` |
 | P4-2 | P4-1 | this file; for its findings, the files of the part they concern |
 | P4-3 | P4-2 | this file (§9) |
 | P4-4 | P4-3 | this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files, `ci/goals.tsv` (no `plan:` row left) |
@@ -1219,7 +1220,6 @@ and P2-2 its caller; P2-3 reads the entry P2-2 resolves.
 
 ## 8. Handed to the user
 
-- The six open decisions of §2, answered at P0-1: D7 (a repeated switch refused or accepted), D11 (an entry that names nothing as the core's `NAM010` or as a `cli:` error), D14 (`build` with several FILEs outside a package read or refused), D17 (`--fail-alloc-at` hidden or an environment variable), D18 (`schedule` and `schedules` kept and documented, or renamed), D24 (a FILE target inside a package naming its module with the package read, or read alone) — Reason a command cannot decide: each is a choice between two behaviours that both pass every check of §5; which one users should meet is the owner's preference.
 - The wording of the new messages (`cli: --X given twice`, `cli: --X names nothing`, `cli: --X names ITEM twice`, `cli: --X needs a value`, `cli: --emit applies to check --format json only`, `cli: --fixes applies to text output only`, `cli: build takes --format sarif only`, `cli: --version takes no other argument`); their form (`cli: --X applies to A, B and C only`) follows `jc-flags.sh` — Reason a command cannot decide: whether a sentence reads clearly to a person is a person's reading; the cases pin the text once chosen.
 - The paragraph of `cli/README.md` on the rules and the table of the emit names — Reason a command cannot decide: the cases check that the table covers `emit.def` and that the example runs, not that the paragraph is clear.
 
@@ -1256,5 +1256,7 @@ while working change §3, §4 and §5 directly.
   command does not read; a wrong cell of §4.6 would then hide a flag from a path that does read it, on both builds.
   P3-2 confirms each cell (§3.1), and `G-CE-SAME` runs the same argv on both builds, so the drop cannot itself make a
   difference appear or vanish between them.
-- **R7. Red-first for the CLI cases**: until D22's `--only` exists, `scripts/check-red-first.sh` counts every new CLI
-  case as red; P1-1 comes before the first case of the plan, and P0-1 checks whether plan A already fixed it.
+- **R7. Red-first for the CLI cases**: until plan A's `--only` (its D21) is on `main`, `scripts/check-red-first.sh`
+  counts every new CLI case as red, and until D22's table kind exists it does not see a line of `flag-cases.tsv`;
+  P0-1 confirms plan A's change, and P1-1 comes before the first case of the plan (and adds `--only` itself only if
+  plan A's is missing).
