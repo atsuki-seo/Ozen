@@ -27,13 +27,14 @@
   `beforeMelts`, `@group` on an ingredient line, the estimates' `Hardness`, `nominalCutSize`, `EST010` and `EST012`,
   and the phrase of `NAM020` (D11 to D13, D18, D21). **The documents** (Phase 3): `docs/concept.md` cut to its
   reasons with its rules carried to `reference/`, a lint that keeps it so, the fixes of the reference and the
-  READMEs, and the candidates file brought up to date (D14 to D19). Phase 4 audits and ends.
+  READMEs, and the candidates file brought up to date (D14 to D19). Phase 4 audits, raises the estimates' version to
+  `0.5.0` after the last comparison (D20) and ends.
 - Each task ends in a command whose result decides it. The goals `G-DX-*` (§5) check only what the plan reaches; they
   run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1).
-- Nineteen decisions of §2 were decided by the repository's rules, the owner's answers or what the facts allow, each
-  with its reason. Three are open, each with a recommendation and its alternatives: D10 (the prior work), D15 (the
-  examples kept in `docs/concept.md`) and D20 (the estimates' version). P0-1 settles them; only the tasks §7 names
-  wait for them.
+- The 22 decisions of §2 are decided, each with its reason: nineteen by the repository's rules, the owner's answers or
+  what the facts allow, and D10 (the prior work), D15 (the examples kept in `docs/concept.md`) and D20 (the
+  estimates' version) by the owner, as recommended, on 2026-12-17. P0-1 checks them again against the facts at the
+  range start.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates, the changed outputs and the end.
 - Words: a **reason** is a sentence that says why the language is as it is; a **rule** says what a recipe may write
@@ -66,6 +67,8 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   user's description of `--emit`, `--fixes` and `--max-*`; the three meanings of `level` (I8-16).
 - **The candidates file** `plans/ozen-authoring-support.md`: its stale §2 and §3 corrected and the state of C1 to C28
   written, in English (D19).
+- **The estimates' version**: `0.4.0` to `0.5.0`, since D13 changes the package's definitions; the release `0.9.0` of
+  plan B2 carries it (D20).
 - **Gates** (the review's gate table, R8.4.3): the check of the documents' examples reaches the concept, and a lint
   keeps the norm in `reference/` (D16).
 
@@ -107,8 +110,8 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
 - **Decision:** `VERSION` and `stdlib/package.ozen` stay `0.8.0` through the range; the plan makes no release. The
   std loses two definitions (D11) and an annotation a target (D12), which the next minor version says; Q7 publishes
   `0.9.0` at the end of plan B2, after this plan, and that release carries them. `schemas` and `bindings` do not
-  change. The estimates' version is D20. (Decided by the owner's Q7 and Q14, 2026-12-17: this plan runs before B1 and
-  B2, and the next release is B2's.)
+  change. The estimates' version goes to `0.5.0` in this plan, and `0.9.0` carries it (D20). (Decided by the owner's
+  Q7 and Q14, 2026-12-17: this plan runs before B1 and B2, and the next release is B2's.)
 
 ### D3. Goal prefix, range start, the comparison and the form of the goals [decided]
 
@@ -192,21 +195,20 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   where its values come from. The lint of D16 wants no diagnostic code in `estimates/README.md`. (Decided by Q9,
   2026-12-17.)
 
-### D10. The prior work [open]
+### D10. The prior work [decided]
 
-- **Question:** `spec/notes/prior-work.md` (121 lines: the elements of four papers' models and Ozen's counterpart,
-  citing sections of the concept) and `prior-work-elements.yaml` (534 lines: the elements with page numbers, checked
-  by `tools/vocabcheck/priorwork.py`, which D6 removes) cover the same subject as the concept's §11. Where does the
-  prior work live?
-- **Recommended:** one document, `docs/prior-work.md`: the concept's §11 (the comparison, what seems new, the
-  cautions, the references) and the mapping table of `spec/notes/prior-work.md`, its "Basis" column pointing to
-  sections of `reference/` instead of the concept's numbers, and its "No counterpart" rows kept as candidates. The
-  YAML leaves (its page numbers stay readable at `v0.8.0`); the concept keeps one paragraph on what is new and links
-  there. Reason: the prior work is the reason the language exists, but it is 40 lines of the concept and 655 of
-  notes; one document under `docs/` is found where the design is, and the concept stays near 300 lines.
-- Alternative A: the concept's §11 stays as it is, and `spec/notes/` leaves whole (readable at `v0.8.0`); the mapping's
-  "No counterpart" candidates are lost from the tree.
-- Alternative B: `spec/notes/` stays with its YAML, unchecked once `priorwork.py` leaves; two places remain (U3).
+- **Decision:** the prior work is one document, `docs/prior-work.md`: the concept's §11 (the comparison, what seems
+  new, the cautions, the references) and the mapping table of `spec/notes/prior-work.md`, its "Basis" column pointing
+  to sections of `reference/` instead of the concept's numbers, and its "No counterpart" rows kept as candidates. The
+  YAML `spec/notes/prior-work-elements.yaml` leaves with `spec/notes/` (its page numbers stay readable at `v0.8.0`);
+  the concept keeps one paragraph on what is new and links there. (Decided by the owner, as recommended, 2026-12-17.)
+- Reason: `spec/notes/prior-work.md` (121 lines: the elements of four papers' models and Ozen's counterpart, citing
+  sections of the concept) and `prior-work-elements.yaml` (534 lines, checked only by `tools/vocabcheck/priorwork.py`,
+  which D6 removes) cover the concept's §11; the prior work is the reason the language exists, but it is 40 lines of
+  the concept and 655 of notes; one document under `docs/` is found where the design is, and the concept stays near
+  300 lines.
+- Not taken: the concept's §11 kept as it is and `spec/notes/` removed whole (the "No counterpart" candidates lost
+  from the tree); `spec/notes/` kept with its YAML, unchecked once `priorwork.py` leaves (two places, U3).
 
 ### D11. The std's unused definitions [decided]
 
@@ -265,17 +267,17 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   `§4.1`–`§4.7`, `§5.1`, `§5.2`, `§6.1` (about 1,100 lines) in `reference/language.md`, `cli/README.md` and
   `reference/diagnostics.md`, and none of the concept's 30 blocks run at a gate (findings `d01`, `d02`).)
 
-### D15. Examples in the concept [open]
+### D15. Examples in the concept [decided]
 
-- **Question:** the concept explains reasons; an example shows what a reason buys. Does it keep any?
-- **Recommended:** a few, each a checked example (`<!-- file: -->`, an `ozen` block, `<!-- run: -->` and the `text`
-  of its output), at most one per reason that an output shows: a unit error (dimension types), a missing state (state
-  types), a value used twice (linear types), raw pork served (safety), a schedule with a kitchen (levels). A row of
-  `G-DOCS-EXAMPLES` runs them (`readme: N examples, 0 mismatches`, with `N` fixed in the row). Reason: the concept is
-  read first; a reader who sees one error the compiler gives believes the reason, and a checked example cannot go
-  stale as `import std.units` did (D8-9).
-- Alternative: no example; the concept links to the reference's examples, and the lint of D16 refuses any code block
-  in it. Shorter and nothing to run, but the reasons stand without a demonstration.
+- **Decision:** the concept keeps a few examples, each a checked example (`<!-- file: -->`, an `ozen` block,
+  `<!-- run: -->` and the `text` of its output), at most one per reason that an output shows: a unit error (dimension
+  types), a missing state (state types), a value used twice (linear types), raw pork served (safety), a schedule with
+  a kitchen (levels). A row of `G-DOCS-EXAMPLES` runs them (`readme: N examples, 0 mismatches`, with `N` fixed in the
+  row). (Decided by the owner, as recommended, 2026-12-17.)
+- Reason: the concept explains reasons and is read first; a reader who sees one error the compiler gives believes the
+  reason, and a checked example cannot go stale as `import std.units` did (D8-9).
+- Not taken: no example, the concept linking to the reference's examples and the lint of D16 refusing any code block
+  in it (shorter and nothing to run, but the reasons stand without a demonstration).
 
 ### D16. The guard of "rules only in reference" [decided]
 
@@ -344,20 +346,25 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   evidence, from the findings' table of the candidates, taken again at `HEAD` by P3-3. (Decided by the overview's
   Language rule and the owner's Q13, 2026-12-17.)
 
-### D20. The estimates' version [open]
+### D20. The estimates' version [decided]
 
-- **Question:** removing `Hardness` and `nominalCutSize` (D13) changes the package `estimates` (`0.4.0`). Its README
-  raises the version "whenever a model or a value changes, so that an estimate can be traced to the data that gave
-  it" (`estimates/README.md`, Version). Q7 releases `0.9.0` after this plan, and estimates `0.5.0` with `0.10.0` at
-  the end of plan F.
-- **Recommended:** leave `0.4.0`; plan F's `0.5.0` covers this removal and F's data in one step, as Q7 wrote. Reason:
-  no estimate reads the removed data, so every estimate of `0.9.0` is traced to the same data as `0.8.0`'s; one
-  version for the estimates' next change keeps Q7's numbers; `G-DX-SAME`'s lines name the outputs that differ.
-- Alternative A: raise the estimates to `0.5.0` in this plan's Phase 4 (one commit with `reference/estimates.md`'s
-  `estimates version=` lines and `cli/README.md`'s bundle header, as plan 8's P4-3); plan F then takes `0.6.0`, which
-  changes Q7's number.
-- Alternative B: leave the removal of the estimates' data and codes to plan F, which raises the version once; this
-  plan keeps only the documents of D9.
+- **Decision:** the package `estimates` goes from `0.4.0` to the next minor, `0.5.0`, in this plan: one commit (P4-3)
+  after the last `G-DX-SAME` (P4-2) raises `estimates/package.ozen` with the three lines `estimates version=` of
+  `reference/estimates.md` and the bundle header of `cli/README.md` (`estimates: "0.4.0"`), as plan 8's P4-3 did.
+  `G-DX-EST-VERSION` (§5) holds it as plan 8's `G-LE-EST-VERSION` did: the next minor of START's version, since the
+  package's definitions differ (S34). Plan A's `G-REPO-EST-VERSION` (A's D14), once landed, passes through this plan
+  (`VERSION` stays the tag's, so no release is prepared) and, at plan B2's commit `Release 0.9.0`, wants the
+  estimates' version greater than `v0.8.0`'s, which `0.5.0` is. `0.9.0` (the end of plan B2) carries estimates
+  `0.5.0`; plan F's `0.10.0` carries estimates `0.6.0` (the cross-plan decision X1 of the review). (Decided by the
+  owner, as recommended, 2026-12-17.)
+- Reason: removing `Hardness` and `nominalCutSize` (D13) changes the package's definitions, and its README raises
+  the version "whenever a model or a value changes, so that an estimate can be traced to the data that gave it"
+  (`estimates/README.md`, Version); the release that first carries the removal then names a version of its own, and
+  `G-REPO-EST-VERSION` at `Release 0.9.0` would refuse `0.4.0` with definitions that differ from `v0.8.0`'s. Raising
+  it after the last comparison keeps `G-DX-SAME` from listing every output that prints the version (plan 8's D2).
+- Not taken: leaving `0.4.0` for plan F's next version to cover (keeps Q7's numbers, but `0.9.0` would carry changed
+  definitions under an old version); leaving the removal of the estimates' data and codes to plan F (this plan would
+  keep only the documents of D9).
 
 ### D21. Accepting the removals in the comparison [decided]
 
@@ -473,6 +480,10 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   `estimates/README.md:7`–`:14`, `:60`; the phrases `property-nominal-cut-size` (`en.ftl:210`) and
   `diag-cut-size-*` (`:377`, `:383`); `renderers/lib/names.mjs:191`, `:294` and
   `renderers/test/jc-diag-kinds.test.mjs:23` name the two codes, as they name the other retired ones.
+- **The estimates' version**: `estimates/package.ozen:3` is `0.4.0`; it is printed by the three lines
+  `estimates version=0.4.0 sources=provisional` of `reference/estimates.md` (`:63`, `:220`, `:325`) and the bundle
+  header of `cli/README.md` (`:167`, `estimates: "0.4.0"`); `core/src/estimate.c:62` prints it in each code of
+  `EST`.
 - **The candidates file**: its §2 says `diag-*` are "about 110" (both phrase files have 170, and
   `core/src/diag_codes.def` 170 rows); its §3's example, checked at `HEAD`, gives `info SCH009`, `error LIN006 unended`
   for `water`, `error TYP006`, `error NAM001` and `result error errors=3 warnings=0 infos=1` (probe `a.ozen`), not
@@ -494,6 +505,8 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
 - P2-3: whether removing `CutStyle` from the estimates' lang items touches `scripts/lang-items-allow.txt`. (The
   list of diagnostics the definitions print has all 170 codes, the retired ones included, so retiring `EST010` and
   `EST012` does not change it.)
+- P4-3: the lines that print the estimates' version (`git grep -n '0\.4\.0' -- ':!plans'`), and whether plan A's
+  `G-REPO-EST-VERSION` has landed (it then runs in `G-DX-PUSH`).
 
 ---
 
@@ -541,8 +554,8 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   differs also by the two entries D13 retires (P2-3) and `NAM020`'s message (P2-4).
 - **S16** `estimates/README.md` names no diagnostic code and links `reference/estimates.md#the-data` for where the
   package's names are seen.
-- **S17** The prior work is in the place D10 decides, and no tracked file names a section of the concept by its
-  number in a place the concept no longer has.
+- **S17** The prior work is one document, `docs/prior-work.md`, and `spec/notes/` is not tracked (D10); no tracked
+  file names a section of the concept by its number in a place the concept no longer has.
 
 ### 4.3 Unused definitions (D11 to D13, D18's phrase)
 
@@ -574,7 +587,10 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   `renderers/lib/names.mjs` is unchanged.
 - **S31** `diag-not-callable` names no macro in either language, and its text holds for both of `NAM020`'s places:
   a call of a name that is no action, and `make` of a name that is no recipe (`args` `["peel", "action"]`).
-- **S32** `VERSION` and `stdlib/package.ozen` are START's (`0.8.0`); `estimates/package.ozen` is what D20 decides.
+- **S32** `VERSION` and `stdlib/package.ozen` are START's (`0.8.0`) through the range.
+- **S64** `estimates/package.ozen` is START's (`0.4.0`) until P4-3 and then `0.5.0`, the next minor of START's, since
+  the package's definitions differ (S34); `reference/estimates.md`'s lines `estimates version=` and `cli/README.md`'s
+  bundle header print the same version (D20).
 - **S33** Every output that differs between START and `HEAD` is named by a `- Changed output:` line of §9, and no
   line is stale.
 - **S34** The definitions of START's build and `HEAD`'s, without `file`, `span` and `annotations`, differ by exactly
@@ -588,7 +604,7 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
 - **S38** Every fenced block in it opens with a line that is exactly `` ```ozen `` or `` ```text `` (no indented fence,
   no `~~~`), and each `ozen` group is followed by a `text` block before the next heading.
 - **S39** `scripts/check-readme-example.sh --readme docs/concept.md` runs its examples with 0 mismatches, and a row of
-  `G-DOCS-EXAMPLES` names their count (under D15's recommendation; under its alternative, S38 holds with no block).
+  `G-DOCS-EXAMPLES` names their count (D15).
 - **S40** It has no section of a roadmap, open questions or the first prototype's scope (no heading
   `Development roadmap`, `Open questions`, `Scope`).
 - **S41** It has none of the stale statements: `import std.units` alone or with `{`, `recipe_build(`,
@@ -599,7 +615,7 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   output shows it, with an example the gates run.
 - **S62** §4.11 maps each of START's concept sections `§4.1`–`§4.7`, `§5.1`, `§5.2`, `§6.1` to sections of `reference/`
   or `cli/README.md` whose headings exist.
-- **S63** Under D15's recommendation, the concept's `text` blocks show `TYP001` (a unit error), `TYP006` (a missing
+- **S63** The concept's `text` blocks show `TYP001` (a unit error), `TYP006` (a missing
   state), `LIN001` (a value used twice) and `SAF001` (raw meat served), and one of its runs gives `-k`.
 - **S44** `scripts/check-tables.py` reads no `docs/concept.md`, and `G-CORE-TABLES` passes with `tables: 10 tables`.
 - **S45** `spec/coverage` holds `lists.yaml` and `relations.yaml` only; `G-STD-LISTS` reads them, and its counts are
@@ -664,6 +680,8 @@ The names S42 accepts as dropped, each with its reason (P3-2 adds a name it drop
   and S28, by context (the `cut-size-*` goldens removed are `removed` unless a line names them as a context).
 - P2-4: the outputs of `render` that print `NAM020`'s phrase, if any input renders one.
 - Phase 3: none: it changes documents, the coverage lists and gate scripts.
+- P4-3: every output that prints the estimates' version (`estimates version=`, the bundle's `estimates:`); it comes
+  after the last `G-DX-SAME` (P4-2), so §9 has no line for it (D20, as plan 8's P4-3).
 
 ### 4.10 Where the changes go
 
@@ -678,6 +696,7 @@ The names S42 accepts as dropped, each with its reason (P3-2 adds a name it drop
 | The concept (D14 to D17) | `docs/concept.md`; `docs/prior-work.md` (D10); `spec/notes/` (D10); `reference/language.md`, `reference/estimates.md`, `cli/README.md` (the rules carried); `reference/ai-guide.md`, `reference/std.md`, `reference/diagnostics.md` (generated); `spec/coverage/lists.yaml`, `relations.yaml`; `ci/goals.tsv` (`G-STD-LISTS`, `G-DOCS-EXAMPLES`, `G-DOCS-ONE-PLACE`); `scripts/test-stdcheck.sh:190`; `scripts/check-tables.py`, `scripts/test-check-tables.sh`; `scripts/check-english.sh`, `scripts/test-check-english.sh`, `scripts/japanese-allowed.txt`; `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`; `CONTRIBUTING.md` |
 | The fixes (D18) | `reference/language.md`, `reference/estimates.md`, `cli/README.md`, `renderers/README.md`, `phrases/en.ftl`, `phrases/ja.ftl` (`diag-not-callable`) |
 | The candidates (D19) | `plans/ozen-authoring-support.md` |
+| The estimates' version (D20) | `estimates/package.ozen`, `reference/estimates.md` (the three lines `estimates version=`), `cli/README.md` (the bundle header) |
 
 `core/` changes only in `core/src/annotations.def`, `core/src/estimate_items.def`, `core/src/estimate_check.c`,
 `core/src/diag_retired.def`, `core/tests/diag-retired.txt` (removed) and the header of
@@ -708,9 +727,10 @@ file (S62).
 | `G-DX-GONE` | the third block below | `gone: 0 0` (S1–S4, S9, S13) |
 | `G-DX-KEPT` | the third block below | `kept: N names, 0 lost` (S42) |
 | `G-DX-MAP` | the third block below | `map: 10 sections, 0 missing, 0 bad anchors` (S62); from P3-2 on |
-| `G-DX-CONCEPT` | the third block below | `concept: ok` (S35, S40, S41, S63; under D15's alternative the loop of codes is left out) |
+| `G-DX-CONCEPT` | the third block below | `concept: ok` (S35, S40, S41, S63) |
 | `G-DX-CANDIDATES` | the third block below | `candidates: 28 rows, 0 sections, ok` and `readme: 1 examples, 0 mismatches` (S54–S56) |
 | `G-DX-PUBLIC` | the fourth block below | `public: 0 0` (S60) |
+| `G-DX-EST-VERSION` | the fifth block below | `est-version: ok` (S64); from P4-3 on (before it, `est-version: 0.4.0, want 0.5.0` once P2-3 is in) |
 
 ```bash
 DX=plans/ozen-docs-one-place.md
@@ -802,7 +822,7 @@ c=docs/concept.md
 n=$(wc -l < "$c")
 h=$(grep -cE '^#+ .*(Development roadmap|Open questions)|^#+ ([0-9.]+ )?Scope$' "$c")
 s=$(grep -cE 'import std\.units( |\.\{|$)|recipe_build\(|recipe_free_string|same as `--deny strict`' "$c")
-e=0; for k in TYP001 TYP006 LIN001 SAF001; do grep -q "^[a-z]* $k " "$c" || e=$((e + 1)); done  # D15's recommendation
+e=0; for k in TYP001 TYP006 LIN001 SAF001; do grep -q "^[a-z]* $k " "$c" || e=$((e + 1)); done  # D15
 [ "$n" -le 400 ] && [ "$h" -eq 0 ] && [ "$s" -eq 0 ] && [ "$e" -eq 0 ] && echo "concept: ok" ||
   echo "concept: $n lines, $h headings, $s stale, $e codes missing"
 # G-DX-CANDIDATES (S54-S56): the state table, no concept section by number, the count of diag-*, the example runs
@@ -840,13 +860,38 @@ p2=$(git diff "$START" HEAD -- ':!plans' | grep '^+' | grep -cE '/hom[e]/|ipsj[8
 echo "public: $p1 $p2"
 ```
 
+```bash
+# G-DX-EST-VERSION (S64): the package's version is the next minor of START's when its definitions differ, else START's
+DX=plans/ozen-docs-one-place.md
+START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$DX")
+w=$(mktemp -d)
+scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null
+for b in base new; do (cd "$w" && "$w/$b/ozen" debug definitions) | python3 -B -c 'import json, sys
+d = json.load(sys.stdin)["definitions"]
+def keep(v):
+    if isinstance(v, dict):
+        return {k: keep(x) for k, x in v.items() if k not in ("annotations", "file", "span")}
+    return [keep(x) for x in v] if isinstance(v, list) else v
+print(json.dumps(sorted([keep(x) for x in d if x["module"].startswith("estimates.") and x["kind"] != "source"],
+      key=json.dumps), sort_keys=True))' > "$w/$b.json"; done
+s=$(git show "$START:estimates/package.ozen" | sed -n 's/^ *version: "\(.*\)"$/\1/p')
+v=$(sed -n 's/^ *version: "\(.*\)"$/\1/p' estimates/package.ozen)
+if cmp -s "$w/base.json" "$w/new.json"; then want=$s
+else want=$(python3 -c 'import sys; a, b, _ = sys.argv[1].split("."); print("%s.%d.0" % (a, int(b) + 1))' "$s"); fi
+[ "$v" = "$want" ] && echo "est-version: ok" || echo "est-version: $v, want $want"
+rm -rf "$w"
+```
+
 `G-DX-SAME` runs the range start's build with `HEAD`'s `scripts/build-plain.sh`, which builds a commit before the
 template moved (S11); without S11 the first block fails at its first line. `G-DX-DEFS` reads both kinds of
 definitions, the std's and the estimates' (`debug definitions` prints both). `G-DX-GONE` leaves out
 `scripts/build-plain.sh` and its self-test, which name the template's old path to build an old commit (D7);
 `data/mext-fct-2023/README.md`, which names the extractor at the tag `v0.8.0` (S6), is left out too. `G-DX-CANDIDATES` reads
-the candidates file, which is a document of the repository and not this plan. Before P0-2 records the range start,
-the blocks have no `START` and are not run.
+the candidates file, which is a document of the repository and not this plan. `G-DX-EST-VERSION` is plan 8's
+`G-LE-EST-VERSION` with this plan's `START`: it compares the package's definitions without their `source`
+declarations and annotations, which D13 makes differ, so it wants `0.5.0`; plan A's `G-REPO-EST-VERSION` holds the
+same version at plan B2's release commit (D20). Before P0-2 records the range start, the blocks have no `START` and
+are not run.
 
 ### 5.1 Standing goals this plan adds or changes
 
@@ -872,6 +917,7 @@ the blocks have no `START` and are not run.
 | `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | S5, S11, S14, S57: no line for a removed checker; the new cases |
 | `G-REPO-TOOLS` | CI | S5: no `openpyxl` |
 | `G-STD-STATIC` | `checks` | S61: the std's `fct(...)` food numbers are rows of `refuse.csv` |
+| `G-REPO-VERSION`; `G-REPO-EST-VERSION` (plan A's D14, once landed) | `checks`; `lint` | S64: the versions in step; the estimates' `0.5.0` at plan B2's release commit |
 | `G-VOCAB-CHECK`, `G-VOCAB-CHECK-FAST`, `G-VOCAB-FROZEN` | removed | S3 |
 
 A failing test is not weakened; its cause is found, and a disagreement with §4 is fixed in §4 with its reason.
@@ -933,7 +979,7 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S16 | normal | `G-DOCS-ONE-PLACE` (`one-place-concept`'s README part) | leave `NAM001` in the README | P1-5, P3-2 |
 | S16 | data | `G-DOCS-LINKS` (the anchor `#the-data`) | link a missing anchor | P1-5 |
 | S17 | normal | `git grep -nE 'concept §[0-9]' -- ':!plans'` gives nothing (after P3-2, when the concept's numbers change) | leave the mapping's "Basis" citing `concept §4.2` | P1-5, P3-2 |
-| S17 | data | under D10's recommendation, each element id that begins a row of START's `spec/notes/prior-work.md` (`` | `id` | ``) is in `docs/prior-work.md` | drop a "No counterpart" row | P1-5 |
+| S17 | data | each element id that begins a row of START's `spec/notes/prior-work.md` (`` | `id` | ``) is in `docs/prior-work.md` | drop a "No counterpart" row | P1-5 |
 | S18 | normal | `G-DX-DEFS` | keep `beforeMelts` | P2-1 |
 | S19 | normal | golden `names/std-removed-unused` | keep `ChocolateSauce` | P2-1 |
 | S20 | data | `grep -cE '^(ingredient-chocolate-sauce\|property-before-melts) ' phrases/en.ftl phrases/ja.ftl` is 0 for each (`G-STD-PHRASES` does not see an extra key, `renderers/tools/phrases-check.mjs:75`–`:108`) | keep the key | P2-1 |
@@ -952,7 +998,8 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S30 | data | `grep -c '^property-nominal-cut-size ' phrases/en.ftl phrases/ja.ftl` is 0 for each | keep the key | P2-3 |
 | S31 | normal | `grep -n 'diag-not-callable' phrases/*.ftl \| grep -ci 'macro'` is 0 (the English line; the Japanese line is read in §8); `G-DOCS-REFERENCE` | regenerate without the phrase | P2-4 |
 | S31 | path | §8 (the wording item names both places) | §8 | P2-4 |
-| S32 | normal | `git diff --exit-code START -- VERSION stdlib/package.ozen`; under D20's recommendation also `estimates/package.ozen` | bump the std's version | P2-5, P4-2 |
+| S32 | normal | `git diff --exit-code START -- VERSION stdlib/package.ozen` | bump the std's version | P2-5, P4-3 |
+| S64 | data | `G-DX-EST-VERSION`; `G-REPO-VERSION` (the versions in step); `G-DOCS-EXAMPLES` (the three lines `estimates version=` and the bundle header) | remove the data and leave `0.4.0`, or raise only `estimates/package.ozen` | P4-3 |
 | S33 | normal | `G-DX-SAME` | leave a line of §9 out | every gate |
 | S33 | stale | `G-DX-SAME` (`stale:`) | write a line for a path that does not differ | every gate |
 | S34 | normal | `G-DX-DEFS` | change a std definition beside the removals | P2-1, P2-3 |
@@ -968,7 +1015,7 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S42 | data | `G-DX-KEPT` | drop `--serve-at` from `cli/README.md` | P3-1, P3-2 |
 | S43 | doc | §8 (the first item); the audit of P4-1 | §8 | P3-2, P4-1 |
 | S62 | data | `G-DX-MAP` | map `§4.2` to an anchor that is no heading | P3-2 |
-| S63 | normal | `G-DX-CONCEPT`'s codes (under D15's recommendation) | drop the example of `LIN001` | P3-2 |
+| S63 | normal | `G-DX-CONCEPT`'s codes | drop the example of `LIN001` | P3-2 |
 | S44 | normal | `G-CORE-TABLES` at `tables: 10 tables`; `grep -c concept scripts/check-tables.py` is 0 | keep the section read | P3-2 |
 | S45 | data | `G-STD-LISTS` with its counts fixed in the row (`(296) listed`, values `(20)`, relations `(56)` at writing: START's 258 + 39 listed less `ChocolateSauce`, 13 + 7 values, 44 + 12 relations; P3-2 confirms them); `scripts/test-stdcheck.sh` | drop a value or a relation while merging | P3-2 |
 | S45 | data | `git ls-files spec/coverage` is `spec/coverage/lists.yaml` and `spec/coverage/relations.yaml` | leave `std-lists.yaml` | P3-2 |
@@ -1046,7 +1093,7 @@ separate commits, in that order.
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | The owner settles D10, D15 and D20; each is written `[decided]` with its `- **Decision:**` line | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-docs-one-place.md` is 22, `grep -c '\[open\]' plans/ozen-docs-one-place.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-docs-one-place.md` is 22 |
+| P0-1 | D10, D15 and D20 were decided by the owner, as recommended, on 2026-12-17 (D20 with the review's X1: estimates `0.5.0` here, `0.6.0` in plan F); P0-1 checks them again against the facts at the range start, and each is written `[decided]` with its `- **Decision:**` line | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-docs-one-place.md` is 22, `grep -c '\[open\]' plans/ozen-docs-one-place.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-docs-one-place.md` is 22 |
 | P0-2 | Commit this file and the overview item (``- `plans/ozen-docs-one-place.md`: the documents in one place: the concept keeps the reasons, the rules live in reference/, the frozen vocabulary and the ended documents leave, and unused definitions of the std and the estimates leave (plan G); goals `G-DX-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-2 | the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3 give nothing and 0; `G-DX-LINT` |
 | P0-3 | Phase gate (push of the start) | `G-DX-CI` |
 
@@ -1058,7 +1105,7 @@ separate commits, in that order.
 | P1-2 | D6: the frozen vocabulary, its tools, goals, subcommands, self-tests and every line of §4.10's row "Out"; `spec/README.md` and `data/mext-fct-2023/README.md` rewritten; the overview's exception and `scripts/rulesync.sh generate` (S2–S8, S61) | the cases `fct-unknown`, `fct-empty-csv` fail at the parent and pass; `G-STD-STATIC`; `G-DX-GONE`'s first number counts only `reference/agents-template.md` and `core/tests/diag-retired.txt` (P1-3, P1-4), and its second only the files that name them; `G-DX-LINT`; `G-DOCS-ENGLISH`; `G-REPO-SELFTESTS`; `G-REPO-README-LICENSE`; `G-DOCS-EMPTY-PARENS`; `G-REPO-CLAUDEMD` |
 | P1-3 | D7: `scripts/test-build-plain.sh` first (red); `git mv` the template; the readers of §4.10's row "The template"; `build-plain.sh` reads whichever path the commit holds (S9–S12) | the case fails at the parent and passes; `G-CLI-TESTS` (`init-basic`, `init-rebuild`); `scripts/test-build-configs.sh`; `G-DOCS-STRUCTURE`; `G-DX-SAME` with no line of §9 |
 | P1-4 | D8: the cases of `test-rules-core.sh`, `test-rules-docs.sh` and `check-diag-registry.sh` first (red); remove `core/tests/diag-retired.txt`; the readers read the `.def`; `rules_core.py`'s comparison of the two lists removed; `reference/diagnostics.md` regenerated (S13–S15) | the cases fail at the parent and pass; `G-CORE-DIAG-REGISTRY`; `G-DOCS-REFERENCE`; `G-DOCS-ESTIMATES`; `G-DX-GONE` is `gone: 0 0` once P1-2 and P1-3 are in |
-| P1-5 | D9 and D10: `estimates/README.md`'s paragraph to one sentence and a link; the prior work as D10 decides, its "Basis" column pointing to `reference/` (S16, S17) | `G-DOCS-LINKS`; `G-DOCS-ESTIMATES`; `grep -cE '\b[A-Z]{3}[0-9]{3}\b' estimates/README.md` is 0; under D10's recommendation `git ls-files spec/notes \| wc -l` is 0 and `docs/prior-work.md` is tracked |
+| P1-5 | D9 and D10: `estimates/README.md`'s paragraph to one sentence and a link; `docs/prior-work.md` from the concept's §11 and `spec/notes/prior-work.md`, its "Basis" column pointing to `reference/`, and `spec/notes/` removed (S16, S17) | `G-DOCS-LINKS`; `G-DOCS-ESTIMATES`; `grep -cE '\b[A-Z]{3}[0-9]{3}\b' estimates/README.md` is 0; `git ls-files spec/notes \| wc -l` is 0 and `docs/prior-work.md` is tracked |
 | P1-6 | Phase gate | `G-DX-PUSH`, `G-DX-SAME` (`K` 0), `G-DX-DEFS` (`0 removed, 0 added, 0 changed`), `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-PUBLIC`, `G-DX-CI` |
 
 ### Phase 2 — unused definitions
@@ -1080,13 +1127,13 @@ separate commits, in that order.
 | P3-3 | D19: the candidates file: §2's facts, §3's checked example and its stumbles, the section "State at 0.8.0" from the findings taken again at `HEAD` (S54–S56) | `G-DX-CANDIDATES`; `G-DOCS-ENGLISH` |
 | P3-4 | Phase gate | `G-DX-PUSH`, `G-DX-SAME`, `G-DX-DEFS`, `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-KEPT`, `G-DX-MAP`, `G-DX-CONCEPT`, `G-DX-CANDIDATES`, `G-DX-PUBLIC`, `G-DX-CI` |
 
-### Phase 4 — the audit and the end
+### Phase 4 — the audit, the estimates' version and the end
 
 | ID | Task | Done when |
 | --- | --- | --- |
 | P4-1 | Audit: a subagent reads §1, §4, §8, START's concept and `HEAD`'s concept, `reference/` and `cli/README.md`, and lists rules of START's concept that reached no document, claims and aspects missing from §5.3, and items of §8 a command could decide; each is added or answered at the end of §5.3, and a fault it finds is fixed with its test first | the two commands of §5.3 give nothing and 0; the goals of each fix |
-| P4-2 | D20 as decided: under its recommendation, nothing (S32: `estimates/package.ozen` unchanged); under alternative A, the estimates' version to `0.5.0` with `reference/estimates.md`'s `estimates version=` lines and `cli/README.md`'s bundle header | `git diff --exit-code START -- estimates/package.ozen` (recommendation) or `G-REPO-VERSION` and `G-DOCS-EXAMPLES` (alternative A) |
-| P4-3 | Last gate: `G-DX-PUSH`, `G-DX-SAME`, `G-DX-DEFS`, `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-KEPT`, `G-DX-MAP`, `G-DX-CONCEPT`, `G-DX-CANDIDATES`, `G-DX-PUBLIC`; push | the ten goals; `G-DX-CI` |
+| P4-2 | Last gate of the comparison: `G-DX-PUSH`, `G-DX-SAME`, `G-DX-DEFS`, `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-KEPT`, `G-DX-MAP`, `G-DX-CONCEPT`, `G-DX-CANDIDATES`, `G-DX-PUBLIC`; push | the ten goals; `G-DX-CI` |
+| P4-3 | D20: the confirmation of §3.1 for P4-3; the estimates' version to `0.5.0`, in one commit with `reference/estimates.md`'s three lines `estimates version=` and `cli/README.md`'s bundle header; `G-DX-PUSH`; push (S32, S64) | `G-DX-EST-VERSION`; `G-REPO-VERSION`; `G-DOCS-EXAMPLES`; `git diff --exit-code START -- VERSION stdlib/package.ozen`; `G-REPO-EST-VERSION` if plan A has landed it (`est-version: N files, no release prepared`); `G-DX-SURFACE`; `G-DX-PUBLIC`; `G-DX-CI` |
 | P4-4 | The commit that records the end in §9, moves this file to a line of `plans/README.md` and removes the overview item; push (D22) | after it, `test ! -e plans/ozen-docs-one-place.md`, `grep -c 'ozen-docs-one-place' .rulesync/rules/overview.md` is 0, `grep -c 'ozen-docs-one-place.md' plans/README.md` is 1, `grep -c 'G-DX-' ci/goals.tsv` is 0, `G-DX-PUBLIC`, and `G-DX-CI` |
 
 ---
@@ -1102,7 +1149,7 @@ separate commits, in that order.
 | P1-2 | P0-3 | §4.10's row "Out" but `scripts/rules_docs.py` |
 | P1-3 | P1-1, P1-2 | §4.10's row "The template" (`scripts/rules_docs.py`'s `structure`, `scripts/selftests.txt`) |
 | P1-4 | P1-3 | §4.10's row "Retired codes" but `core/src/diag_retired.def`'s new lines (P2-3) |
-| P1-5 | P1-2, D10 | `estimates/README.md`, `docs/concept.md` (§11, under D10), `docs/prior-work.md`, `spec/notes/` |
+| P1-5 | P1-2 | `estimates/README.md`, `docs/concept.md` (§11, D10), `docs/prior-work.md`, `spec/notes/` |
 | P1-6 | P1-4, P1-5 | this file (§9) |
 | P2-1 | P1-6 | §4.10's row "The std", this file (§9; §3 for the facts found) |
 | P2-2 | P2-1 | §4.10's row "`@group`", this file (§9) |
@@ -1110,12 +1157,12 @@ separate commits, in that order.
 | P2-4 | P2-3 | `phrases/en.ftl`, `phrases/ja.ftl`, `reference/diagnostics.md`, `reference/ai-guide.md`, this file (§9) |
 | P2-5 | P2-4 | this file (§9) |
 | P3-1 | P2-5 | `scripts/rules_docs.py`, `scripts/test-rules-docs.sh`, `ci/goals.tsv`, `reference/language.md`, `reference/estimates.md`, `cli/README.md`, `renderers/README.md`, `reference/ai-guide.md` |
-| P3-2 | P3-1, D15 | §4.10's row "The concept", this file (§4.8, §4.11) |
+| P3-2 | P3-1 | §4.10's row "The concept", this file (§4.8, §4.11) |
 | P3-3 | P2-5 | `plans/ozen-authoring-support.md` |
 | P3-4 | P3-2, P3-3 | this file (§9) |
 | P4-1 | P3-4 | this file; for its findings, the files of the part they concern |
-| P4-2 | P4-1, D20 | `estimates/package.ozen`, `reference/estimates.md`, `cli/README.md` (alternative A only) |
-| P4-3 | P4-2 | this file (§9) |
+| P4-2 | P4-1 | this file (§9) |
+| P4-3 | P4-2 | `estimates/package.ozen`, `reference/estimates.md`, `cli/README.md` |
 | P4-4 | P4-3 | this file, `plans/README.md`, `.rulesync/rules/overview.md`, the generated agent files |
 
 P1-1 and P1-2 touch no file in common and run beside each other, each in its own worktree; P1-5 runs beside P1-3
@@ -1165,3 +1212,7 @@ hexadecimal digits) and the goals `G-DX-PUSH` does not run on this machine.
   10 seconds for all commit-time goals.
 - **R7. The facts move before P0-2**: plan A may land first and move line numbers of `ci/goals.tsv` and `scripts/`;
   P0-2 takes §3 again (§3.1).
+- **R8. The estimates' number given twice or skipped** (D20, the review's X1): this plan takes `0.5.0`, so plan F
+  takes `0.6.0` and plan B2's `0.9.0` carries `0.5.0`. `G-DX-EST-VERSION` holds the next minor of START's here, and
+  plan A's `G-REPO-EST-VERSION` holds it again at `Release 0.9.0`; if A has not landed it by then, plan B2's P0-1
+  adds plan 8's block as `G-SC-EST-VERSION` (B2's D3).
