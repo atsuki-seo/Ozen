@@ -44,7 +44,7 @@ ir onionSoup
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
   %5 = op combine %3, %4 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [0 s]
-  %6 = op simmer %5 time=600 s heat=low : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %6 = op simmer %5 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
 ir lunch
   %1 = in tomato : Tomato 1 pcs
   %2 = op wash %1 : Tomato -> Tomato<surface has wet> 1 pcs [hands, Washing; 60..180 s]
@@ -76,7 +76,7 @@ ir lunch
   %28 = op cut %27 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %29 = in water : Water 400 ml
   %30 = op combine %28, %29 : Onion<form: pieces(slice, 3 mm), skin: removed>, Water -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [0 s]
-  %31 = op simmer %30 time=600 s heat=low : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %31 = op simmer %30 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Water> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
   wave 1
   %32 = plate perPerson %7 dish=tomatoSalad on FlatPlate [hands, Vessel; 18..60 s]
   %33 = plate perPerson %15 dish=chilledSalad on FlatPlate [hands, Vessel; 18..60 s]

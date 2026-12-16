@@ -8,7 +8,7 @@ ir peeled
   %3 = op store %2 : Potato<skin: removed> [hands, Chilling; 18..60 s]
 ir simmered
   %1 = in carrot : Carrot<surface has soil> 1 pcs
-  %2 = op simmer %1 time=600 s heat=low : Carrot<surface has soil> -> Carrot<doneness: done, surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %2 = op simmer %1 time=600 s heat=low lid=none : Carrot<surface has soil> -> Carrot<doneness: done, surface has soil> 1 pcs [HeatSource<stovetop>, Pot; 600 s; unattended]
   %3 = op store %2 : Carrot<doneness: done, surface has soil> [hands, Chilling; 18..60 s]
 ir fried
   %1 = in potato : Potato<surface has soil> 1 pcs

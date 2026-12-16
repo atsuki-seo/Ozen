@@ -19,7 +19,7 @@ ir reversedWhole
   %2 = op boilWater %1 : Water -> Water<temp: boiling> 600 ml [HeatSource<stovetop>, Pot; 300..600 s; unattended]
   %3 = in tofu : Tofu 150 g
   %4 = op combine %2, %3 : Water<temp: boiling>, Tofu -> Mixture<contains Water<temp: boiling>, contains Tofu> 747.39..749.982 g with RawEdible [0 s]
-  %5 = op simmer %4 time=180 s heat=low : Mixture<contains Water<temp: boiling>, contains Tofu> -> Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done>> 747.39..749.982 g with RawEdible [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %5 = op simmer %4 time=180 s heat=low lid=none : Mixture<contains Water<temp: boiling>, contains Tofu> -> Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done>> 747.39..749.982 g with RawEdible [HeatSource<stovetop>, Pot; 180 s; unattended]
   %6 = in miso : Miso 50 g
   %7 = op dissolve %5, %6 : Mixture<contains Water<temp: boiling>, contains Tofu<doneness: done>>, Miso -> Mixture<contains Miso, contains Water<temp: boiling>, contains Tofu<doneness: done, form: dissolved>> 797.39..799.982 g with RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
 info ASM002 noPlating dissolve-requirement.ozen:31:8-31:21 args=["reversedWhole"]: no plating

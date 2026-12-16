@@ -4,7 +4,7 @@ ir carrotSoup
   %3 = op cut %2 style=dice size=10 mm : Carrot<skin: removed> -> Carrot<form: pieces(dice, 10 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 300 ml
   %5 = op combine %3, %4 : Carrot<form: pieces(dice, 10 mm), skin: removed>, Water -> Mixture<contains Carrot<form: pieces(dice, 10 mm), skin: removed>, contains Water> 448.695..499.991 g with RawEdible [0 s]
-  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Carrot<form: pieces(dice, 10 mm), skin: removed>, contains Water> -> Mixture<contains Carrot<doneness: done, form: pieces(dice, 10 mm), skin: removed>, contains Water> 448.695..499.991 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %6 = op simmer %5 time=900 s heat=low lid=none : Mixture<contains Carrot<form: pieces(dice, 10 mm), skin: removed>, contains Water> -> Mixture<contains Carrot<doneness: done, form: pieces(dice, 10 mm), skin: removed>, contains Water> 448.695..499.991 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
 info SCH009 criticalPath simmer-keeps-liquid.ozen:3:8-3:18 args=["1200 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 exit 0

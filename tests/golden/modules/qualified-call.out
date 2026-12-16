@@ -5,7 +5,7 @@ ir soup
   %4 = in carrot : Carrot<surface has soil> 1 pcs
   %5 = op cut %4 style=rollCut size=20 mm : Carrot<surface has soil> -> Carrot<form: pieces(rollCut, 20 mm), surface has soil> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %6 = op combine %3, %5 : Onion<form: pieces(slice, 3 mm), skin: removed>, Carrot<form: pieces(rollCut, 20 mm), surface has soil> -> Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Carrot<form: pieces(rollCut, 20 mm), surface has soil>> 300..450 g with RawEdible [0 s]
-  %7 = op simmer %6 time=600 s heat=low : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Carrot<form: pieces(rollCut, 20 mm), surface has soil>> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Carrot<doneness: done, form: pieces(rollCut, 20 mm), surface has soil>> 300..450 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %7 = op simmer %6 time=600 s heat=low lid=none : Mixture<contains Onion<form: pieces(slice, 3 mm), skin: removed>, contains Carrot<form: pieces(rollCut, 20 mm), surface has soil>> -> Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Carrot<doneness: done, form: pieces(rollCut, 20 mm), surface has soil>> 300..450 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
 info SCH009 criticalPath qualified-call.ozen:4:8-4:12 args=["900 s"]: critical path
 warning EST013 shortHeating qualified-call.ozen:11:14-11:53 args=["simmer", "Carrot", "600 s", "720..1080 s"]: short heating
 error SAF007 soilServed qualified-call.ozen:11:14-11:53 args=["Carrot"]: soil served

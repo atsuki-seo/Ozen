@@ -1,9 +1,9 @@
 ir taroStew
   %1 = in taro : Taro 300 g
-  %2 = op simmer %1 heat=low until=doneness >= done : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Pot; ?]
+  %2 = op simmer %1 heat=low lid=none until=doneness >= done : Taro -> Taro<doneness: done> 300 g [HeatSource<stovetop>, Pot; ?]
   %3 = in carrot : Carrot<surface has soil> 1 pcs
   %4 = op combine %2, %3 : Taro<doneness: done>, Carrot<surface has soil> -> Mixture<contains Taro<doneness: done>, contains Carrot<surface has soil>> 450..500 g with RawEdible [0 s]
-  %5 = op simmer %4 time=600 s heat=low : Mixture<contains Taro<doneness: done>, contains Carrot<surface has soil>> -> Mixture<contains Taro<doneness: done>, contains Carrot<doneness: done, surface has soil>> 450..500 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
+  %5 = op simmer %4 time=600 s heat=low lid=none : Mixture<contains Taro<doneness: done>, contains Carrot<surface has soil>> -> Mixture<contains Taro<doneness: done>, contains Carrot<doneness: done, surface has soil>> 450..500 g with RawEdible [HeatSource<stovetop>, Pot; 600 s; unattended]
 warning EST003 unknownEstimatesField section-inline.ozen:6:5-6:13 args=["ingredient.estimates", "hardness"]: unknown estimates field
 warning SCH012 durationUnknown section-inline.ozen:19:16-19:53 args=["simmer"]: duration unknown
 warning EST013 shortHeating section-inline.ozen:20:14-20:46 args=["simmer", "Carrot", "600 s", "1020..2160 s"]: short heating

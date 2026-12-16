@@ -19,7 +19,7 @@ ir misoSoup
   %5 = in dashi : Dashi 5 ml
   %6 = in wakame : Wakame 5 g
   %7 = op combine %4, %5, %2, %6 : Water<temp: boiling>, Dashi, Tofu<form: pieces(dice, 15 mm)>, Wakame -> Mixture<contains Water<temp: boiling>, contains Dashi, contains Tofu<form: pieces(dice, 15 mm)>, contains Wakame> 757.39..760.032 g with RawEdible [0 s]
-  %8 = op simmer %7 time=180 s heat=low : Mixture<contains Water<temp: boiling>, contains Dashi, contains Tofu<form: pieces(dice, 15 mm)>, contains Wakame> -> Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame> 757.39..760.032 g with RawEdible [HeatSource<stovetop>, Pot; 180 s; unattended]
+  %8 = op simmer %7 time=180 s heat=low lid=none : Mixture<contains Water<temp: boiling>, contains Dashi, contains Tofu<form: pieces(dice, 15 mm)>, contains Wakame> -> Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame> 757.39..760.032 g with RawEdible [HeatSource<stovetop>, Pot; 180 s; unattended]
   %9 = in miso : Miso 50 g
   %10 = op dissolve %9, %8 : Miso, Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame> -> Mixture<contains Water<temp: boiling>, contains Dashi<doneness: done>, contains Tofu<doneness: done, form: pieces(dice, 15 mm)>, contains Wakame, contains Miso<form: dissolved>> 807.39..810.032 g with RawEdible [hands, HeatSource<stovetop>, Ladle; 60..180 s]
 info SCH009 criticalPath dissolve-step.ozen:4:8-4:16 args=["960 s"]: critical path

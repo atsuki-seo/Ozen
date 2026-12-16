@@ -2,7 +2,7 @@ ir stewedOnion
   %1 = in onion : Onion 1 pcs
   %2 = op peel %1 : Onion -> Onion<skin: removed> 1 pcs [hands, WorkSurface; 60..120 s]
   %3 = op cut %2 style=dice size=20 mm : Onion<skin: removed> -> Onion<form: pieces(dice, 20 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %4 = op simmer %3 heat=low until=doneness >= done : Onion<form: pieces(dice, 20 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 20 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 660..1170 s]
+  %4 = op simmer %3 heat=low lid=none until=doneness >= done : Onion<form: pieces(dice, 20 mm), skin: removed> -> Onion<doneness: done, form: pieces(dice, 20 mm), skin: removed> 1 pcs [HeatSource<stovetop>, Pot; 660..1170 s]
 info SCH009 criticalPath model-done.ozen:2:8-2:19 args=["1470 s"]: critical path
 info ASM010 estimatedDuration model-done.ozen:5:16-5:56 args=["simmer", "660..1170 s", "heating"]: estimated duration
 estimates version={{ESTIMATES_VERSION}} sources=provisional
