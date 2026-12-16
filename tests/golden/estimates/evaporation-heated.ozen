@@ -1,0 +1,11 @@
+// args: check
+recipe heatedLonger {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let base = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(20 min)
+  let soup = base |> simmer(251 min, lid: uncovered)
+}
+recipe heatedAtTheEnd {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let base = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(20 min)
+  let soup = base |> simmer(250 min, lid: uncovered)
+}
