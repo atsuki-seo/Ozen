@@ -30,9 +30,10 @@
 - Each task ends in a command whose result decides it. The goals `G-DU-*` (§5) check only what the plan reaches; they
   run by hand and leave with this file. A rule that outlives the plan is a row of `ci/goals.tsv` (§5.1); this plan
   adds one, `G-CORE-DUPLICATES` (lint).
-- §2 has 18 decisions: 10 are settled by the owner's answers or the repository's rules (**[decided]**), 8 are
-  **[open]** with a recommendation, its alternatives and the tasks whose content they change (§7). P0-1 does not start
-  until every one is decided.
+- §2 has 18 decisions, all **[decided]**: 10 settled by the owner's answers or the repository's rules, and 8 (D7 to
+  D13, D16) decided by the owner as recommended on 2026-12-17, with no question asked one by one; each keeps its
+  alternatives and the tasks whose content it changes (§7). P0-1 checks them again against the facts at the range
+  start.
 - The independent audit of the draft (24 findings, all taken; §5.3, end) made `action.variant` a keyed `EACH` field,
   rewrote the sweep's kinds, moved the annotations' check to where a `property` is resolved, replaced the bundle's
   round trip by a refusal, added the layer check's exclusion of D13, and added seven existing goldens to §4.8.
@@ -92,7 +93,7 @@ checked.
   (`core/src/render.c:311`–`:317`); a new kind is a change of `schemas/`, left to the candidate C3 of
   `plans/ozen-authoring-support.md`.
 - **`EST010`, `EST012`'s other use, `nominalCutSize` and `Hardness`** (Q9 removes them): plan F; this plan moves only
-  the duplicate part of `EST012` if D13 says so.
+  the duplicate part of `EST012` (D13).
 - **The sources the CLI and the bindings compose** (`<options>` from `--cooks`, `--servings` and the other flags beside
   an options block, `cli/src/main.c:626`–`:690`; `<kitchen>` and `<options>` copies of a block a binding names,
   `core/src/defcheck.c:1414`–`:1430`): the walk skips them, since the precedence of a flag over a block's field is
@@ -176,9 +177,9 @@ checked.
   `props` (`:1534`, removed in favour of the one check with the same output) and a name in two of `allow`/`warn`/`deny`
   (`core/src/sema.c:3151`). (2026-12-17, the owner's Q2; the uses that remain were read at writing, §3.)
 
-### D7. The form of the fixed mark [open]
+### D7. The form of the fixed mark [decided]
 
-- **Recommendation:** a table `core/src/diag_fixed.def` of rows `OZNI_DIAG_FIXED(CODE, "REASON")`, one per code,
+- **Decision:** a table `core/src/diag_fixed.def` of rows `OZNI_DIAG_FIXED(CODE, "REASON")`, one per code,
   included by `core/src/levels.c`, which treats a diagnostic of a listed code as it treats `SAF` today (`levels.c:355`:
   no relaxation lowers or hides it, the relaxation that tries gives `SAF002 fixedSeverity` at the annotation or at the
   start of the file, and a dependency's error of the code is not hidden, `:374`). B1's table holds one row, `NAM014`.
@@ -189,7 +190,7 @@ checked.
   `reference/diagnostics.md`; a unit test in `core/tests/unit/test_levels.c` asserts the table's codes (B2 extends it
   for `SYN` and `MAC`, R8.4.3). The per-diagnostic mark of plans 6 and 7 (`ozni_diag.fixed`, `core/src/ctx.h:31`, set
   by `report_kept` and `fixed_at`) stays for the diagnostics that are fixed only in a context (a diner's allergy, the
-  std's `Allergen`'s argument).
+  std's `Allergen`'s argument). (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) set `ozni_diag.fixed` at each site that reports `NAM014` (plan 7's D9 form): no new table, but
   every new site must remember the mark, and B2 would repeat it for every `SYN` and `MAC` site. (b) a fifth column of
   `OZNI_DIAG` in `core/src/diag_codes.def`: one place per code, but every reader of the registry (`check-tables.py`,
@@ -199,9 +200,9 @@ checked.
   is the place B2 needs for whole categories; the context-level mark keeps its narrower job.
 - **Tasks it changes:** P1-1.
 
-### D8. The one check and the registry [open]
+### D8. The one check and the registry [decided]
 
-- **Recommendation:** one function, `ozni_check_keys` in a new file `core/src/keys.c` (layer `check`), walks every
+- **Decision:** one function, `ozni_check_keys` in a new file `core/src/keys.c` (layer `check`), walks every
   file the user wrote or a package holds (the project's modules, the dependencies', the std, the estimates package, a
   file given to `--options` or `--kitchen`, a package manifest, a bundle file) once, after parsing and before
   `ozni_defcheck`'s declarations (`core/src/defcheck.c:1814`), and reports each key written twice in a keyed place.
@@ -229,7 +230,7 @@ checked.
   (`core/src/defcheck.c`'s `annotation()`, which resolves a `property` that stands for an annotation, such as
   `property whileHot = serveWithin(0..5 min)`, `:1342`–`:1351`, before it knows the annotation's mark). A named argument
   written twice is reported by the walk only, and the call sites skip it. `G-CORE-DUPLICATES` (D17) wants, for each row,
-  a golden that writes the key twice and expects the code.
+  a golden that writes the key twice and expects the code. (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) a check in each reader (the present form, widened): 40-odd sites, each with its own loop,
   which is how the places came to disagree. (b) the check in the parser (`core/src/parse.c`): one pass, but the parser
   reports only `SYN` and has no registry of fields; a `NAM` code from it would cross the stage order of
@@ -239,15 +240,15 @@ checked.
   keeps one row per field; listing the unkeyed kinds with a reason makes a new node kind a decision the lint asks for.
 - **Tasks it changes:** P1-2, P2-1, P2-2.
 
-### D9. What the later stages read after a key written twice [open]
+### D9. What the later stages read after a key written twice [decided]
 
-- **Recommendation:** every reader of a keyed place reads the first written, through the accessors `field_first`
+- **Decision:** every reader of a keyed place reads the first written, through the accessors `field_first`
   (`core/src/sema_int.h:741`) and a new `ozni_key_first` for records, type arguments and the other keyed children;
   the readers that keep the last, merge or read both change (§4.3 lists them with their lines). The result is already
   an error (`NAM014`, fixed); one reading makes the diagnostics behind it the same at every place: a kitchen's entry
   written twice is one resource, a concentration key written twice is judged once, the first `diners:` is the one the
   safety checks read (so a first diner without allergies and a second with them give no `SAF004` behind the
-  `NAM014`, S50).
+  `NAM014`, S50). (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) leave the readers as they are: the error decides the result, and the plan touches fewer lines,
   but the secondary diagnostics keep the 53 places' different rules (a later `diners:` still hides the allergic diner
   behind the error, resources are listed twice in the schedule). (b) read none of the occurrences: a reader sees the
@@ -256,9 +257,9 @@ checked.
   against 7 last and 5 merged).
 - **Tasks it changes:** P3-1.
 
-### D10. A value repeated in a list that means a set [open]
+### D10. A value repeated in a list that means a set [decided]
 
-- **Recommendation:** a list whose items form a set is a keyed place whose key is the item: the names of a `NAMES`
+- **Decision:** a list whose items form a set is a keyed place whose key is the item: the names of a `NAMES`
   field (`axes:`, an ingredient's `leaves:`, `modes:`, `traits:`, `extends:`, `separates:`, `absorbs:`), an
   ingredient's, trait's or kind's parents (the same type written twice with the same arguments:
   `Allergen<egg>, Allergen<egg>`), an import's names (`import m.{cup, cup}`), `smallTools` (read as membership only,
@@ -266,7 +267,8 @@ checked.
   `deny`, `prefer`) and a diner's `allergies` and `picks`, the names of one `@allow`, `@warn`, `@deny` or `@expect`
   (`@allow(a, a)`), a `has` type argument with the same value twice, and an action's `leaves:` lines with the same
   dirt and target. Each repeat is `NAM014`. Lists whose items count stay as they are: a plate's items (`LIN001`), an
-  action's `uses` requirements, a call's list argument, and the positions inside one `@source` (S41).
+  action's `uses` requirements, a call's list argument, and the positions inside one `@source` (S41). (Decided by the
+  owner, as recommended, 2026-12-17.)
 - **Alternatives:** leave the set-like lists alone: a repeat changes nothing a set means (the registry calls
   `Allergen<egg>` twice and `leaves: rawMeat, rawMeat` "harmless"), so U5's "drops nothing" holds without an error.
 - **Reason:** U5 as widened asks for the same diagnostic wherever something is written twice; a repeat in a set is most
@@ -275,23 +277,23 @@ checked.
   changes (§4.8).
 - **Tasks it changes:** P1-2, P2-1, P2-2.
 
-### D11. Names bound twice inside one construct: a kitchen's entries and a menu's serve blocks [open]
+### D11. Names bound twice inside one construct: a kitchen's entries and a menu's serve blocks [decided]
 
-- **Recommendation:** a kitchen's entry name written twice, in one section or across `places`, `tools` and `tableware`
+- **Decision:** a kitchen's entry name written twice, in one section or across `places`, `tools` and `tableware`
   (`NAM004` at `core/src/defcheck.c:1632` today, with both entries kept as resources), is `NAM014` with the arguments
   `[KITCHEN, ENTRY]` (Q2 names the kitchen). A serve block's name written twice in one recipe or menu (`NAM004` at
   `core/src/sema.c:9141`) is `NAM014` too, with `[RECIPE, SERVE]`. `NAM004` keeps the declarations of a module
   (`core/src/resolve.c:463`). A parameter and an ingredients line of the same name, or a `let` and either, are two
-  places binding one name and stay `NAM003` (S25).
+  places binding one name and stay `NAM003` (S25). (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** keep `NAM004` for the serve blocks (a serve block is a named definition, like a declaration), and
   move only the kitchen's entries that Q2 names.
 - **Reason:** both are a name chosen by the writer inside one construct, which is what `NAM014` now means; `NAM004`
   then means one thing, a module's declaration written twice.
 - **Tasks it changes:** P2-1, P2-2.
 
-### D12. Annotations written twice on one target [open]
+### D12. Annotations written twice on one target [decided]
 
-- **Recommendation:** each annotation of `core/src/annotations.def` has a repeat mark, and `annotation()` of
+- **Decision:** each annotation of `core/src/annotations.def` has a repeat mark, and `annotation()` of
   `core/src/defcheck.c` reports a second one on one target through D8's helper, after it has resolved a `property`
   that stands for an annotation (`property whileHot = serveWithin(0..5 min)`, and the std's `whileWarm`, `piping`,
   `justBeforeServe`), so a property counts as the annotation it names:
@@ -309,6 +311,7 @@ checked.
     `@source` may repeat, `@source(step: 1, step: 3)` covering two lines as in `record/coverage-uncovered`),
     `notRecorded` (keyed by its kind and position). Two with the same key are `NAM014`; with different keys they are
     not duplicates (`record/position-several`, `record/source-undefined`, `record/not-recorded-twice`).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** (a) only the same annotation twice is `NAM014`; two different serving annotations stay `TYP017`
   (a conflict of meanings rather than a repeat). (b) leave `TYP025`'s "duplicate" as it is (a record's mark has its
   own code), and report the record's marks only with the record checks on.
@@ -316,9 +319,9 @@ checked.
   same rule under another code, which U5 asks to remove.
 - **Tasks it changes:** P1-2, P2-1, P2-2.
 
-### D13. Keys written twice in the estimates' places [open]
+### D13. Keys written twice in the estimates' places [decided]
 
-- **Recommendation:** a key written twice in an `estimates { … }` section (`thickness:` twice, `heating` twice) or in
+- **Decision:** a key written twice in an `estimates { … }` section (`thickness:` twice, `heating` twice) or in
   the record of a project's `riseTime`, `evaporationRate` or `nominalCutSize` is `NAM014`, an error, with the estimates
   on and off alike, as a name that does not resolve in a section is `NAM001` on and off (plan 7's D10). The duplicate
   parts of `EST003 unknownEstimatesField` (`core/src/estimate_check.c:426`–`:433`, a key of `riseTime` or
@@ -328,7 +331,7 @@ checked.
   language only with the program (`scripts/check-estimates-layer.py`'s `core_lines`, `:461`–`:470`), so its `blocked`
   (`:574`–`:586`), which already leaves out an annotation's and a `SYN` diagnostic in a section, leaves out a `NAM014`
   in a section too, with its reason in `docs/gates.md`; `reference/estimates.md`'s rows of `EST003` and `EST012`
-  (`:19`, `:28`) lose "written twice" and "written once".
+  (`:19`, `:28`) lose "written twice" and "written once". (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** the estimates' places keep their own codes (`EST003` warnings, neither value used, plan 8's S52), and
   the walk skips them; a duplicate in a section with the estimates off then gives nothing, since the estimates' checks
   do not run (`core/src/run.c:229`), and the layer check is unchanged.
@@ -352,12 +355,13 @@ checked.
   then the error is shown at its place in the dependency's file. (2026-12-17, a consequence of D6's "fixed" and of
   `levels.c`'s present rule; Q3 is B2's.)
 
-### D16. The words of `NAM014` [open]
+### D16. The words of `NAM014` [decided]
 
-- **Recommendation:** the phrase `diag-duplicate-argument` becomes `{ $arg2 } of { $arg1 } is written twice`
+- **Decision:** the phrase `diag-duplicate-argument` becomes `{ $arg2 } of { $arg1 } is written twice`
   (`phrases/en.ftl:277`) and `{ $arg1 } の { $arg2 } を 2 回書いています` (`phrases/ja.ftl:288`), since the key is no
   longer only an argument; `reference/diagnostics.md` and `reference/ai-guide.md` follow by `tools/refgen/refgen.py`.
   The name `duplicateArgument` stays (the text and SARIF outputs print the name's words, `duplicate argument`; §3).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** keep `The argument { $arg2 } of { $arg1 } is given twice`, which reads oddly for a field or an
   annotation (`The argument diners of Options is given twice`).
 - **Reason:** the message says what the code now means; the name is the output's contract and stays.
@@ -521,7 +525,7 @@ checked.
 - P0-1: that plans A and G ended (`grep -c 'ozen-gate-exceptions.md\|ozen-docs-one-place.md' plans/README.md` is 2);
   the last line form of `scripts/rulelib.py` and the line form `scripts/compare-outputs.py` accepts after A; whether A's
   §5.1 has standing goals for the time and the personal paths (D3); the facts of §3 at the range start (line numbers
-  that moved are corrected).
+  that moved are corrected), and that none of them contradicts a decision of §2.
 - P1-2: every reader of the three tables (`git grep -n 'fields.def\|estimate_fields.def\|annotations.def\|OZNI_FIELD\|OZNI_ANNOTATION'`),
   each changed with the new column; `ozen debug fields` and `ozen debug annotations` print what the green goldens of
   P1-2 pinned before the change.
@@ -1222,7 +1226,7 @@ commits, in that order, and the green commit's SHA is a line of `scripts/red-fir
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | With every decision of §2 decided: commit this file and the overview item (``- `plans/ozen-duplicates.md`: a key written twice is one fixed error, `NAM014` (plan B1); goals `G-DU-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's two blocks replaced if A made them standing) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-duplicates.md` is 18, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-duplicates.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-duplicates.md` is 18; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-DU-LINT` |
+| P0-1 | The decisions of §2 were decided on 2026-12-17; check them again against the facts at the range start (a fact that contradicts one goes to the owner before the work goes on); commit this file and the overview item (``- `plans/ozen-duplicates.md`: a key written twice is one fixed error, `NAM014` (plan B1); goals `G-DU-*`. In progress.``, generated files by `scripts/rulesync.sh generate`); record the range start and the not-run goals in §9; the confirmations of §3.1 for P0-1 (D3's two blocks replaced if A made them standing) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-duplicates.md` is 18, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-duplicates.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-duplicates.md` is 18; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of the end of §6 give nothing and 0; `G-DU-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-DU-CI` |
 
 ### Phase 1 — the fixed mark and the registry
