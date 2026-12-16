@@ -1,0 +1,25 @@
+// args: check
+recipe coveredPot {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: covered)
+}
+recipe noLid {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min)
+}
+recipe lidNone {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: none)
+}
+recipe untilOnly {
+  ingredients { onion: 1 pcs, water: 10 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(until: doneness >= done, lid: uncovered)
+}
+recipe volumeUnknown {
+  ingredients { onion: 1 pcs, dashi: 1 pcs }
+  let soup = [onion |> peel |> cut(slice, 3 mm), dashi] |> simmer(258 min, lid: uncovered)
+}
+recipe noLiquid {
+  ingredients { onion: 1 pcs }
+  let soup = onion |> peel |> cut(slice, 3 mm) |> simmer(258 min, lid: uncovered)
+}

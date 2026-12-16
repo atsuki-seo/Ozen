@@ -1,0 +1,10 @@
+info SCH009 criticalPath evaporation-not-judged.ozen:2:8-2:18 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-not-judged.ozen:6:8-6:13 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-not-judged.ozen:10:8-10:15 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-not-judged.ozen:14:8-14:17 args=["1127.1 s"]: critical path
+info ASM010 estimatedDuration evaporation-not-judged.ozen:16:14-16:107 args=["simmer", "430..828 s", "heating"]: estimated duration
+info SCH009 criticalPath evaporation-not-judged.ozen:18:8-18:21 args=["15780 s"]: critical path
+info SCH009 criticalPath evaporation-not-judged.ozen:22:8-22:16 args=["15780 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result ok errors=0 warnings=0 infos=7
+exit 0

@@ -1,0 +1,6 @@
+// args: check
+recipe twoSteps {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let first = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(200 min, lid: uncovered)
+  let second = first |> simmer(200 min, lid: uncovered)
+}
