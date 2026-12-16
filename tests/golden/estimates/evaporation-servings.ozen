@@ -1,0 +1,20 @@
+// args: check --entry soup
+// args: check --entry soup --servings 2
+// args: check --entry soup --kitchen calibrated
+kitchen calibrated {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+  }
+  calibration {
+    stovetop: 2
+  }
+}
+recipe soup(servings: 1) {
+  ingredients { onion: 1 pcs per serving, water: 500 ml per serving }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+}
