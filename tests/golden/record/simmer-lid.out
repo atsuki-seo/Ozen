@@ -1,0 +1,14 @@
+error REC004 positionMissing simmer-lid.ozen:2:8-2:15 args=["servings"]: position missing
+error REC005 sourceMissing simmer-lid.ozen:2:8-2:15 args=["twoPots"]: source missing
+info SCH009 criticalPath simmer-lid.ozen:2:8-2:15 args=["1020 s"]: critical path
+error REC004 positionMissing simmer-lid.ozen:4:5-4:19 args=["a"]: position missing
+error REC004 positionMissing simmer-lid.ozen:5:5-5:19 args=["b"]: position missing
+error REC004 positionMissing simmer-lid.ozen:6:5-6:21 args=["wa"]: position missing
+error REC004 positionMissing simmer-lid.ozen:7:5-7:21 args=["wb"]: position missing
+error REC004 positionMissing simmer-lid.ozen:9:3-9:63 args=["peel"]: position missing
+error REC002 defaultArgument simmer-lid.ozen:9:16-9:63 args=["simmer", "heat", "low"]: default argument
+error REC004 positionMissing simmer-lid.ozen:10:3-10:78 args=["peel"]: position missing
+error REC002 defaultArgument simmer-lid.ozen:10:17-10:78 args=["simmer", "heat", "low"]: default argument
+error REC004 positionMissing simmer-lid.ozen:11:3-11:36 args=["mix"]: position missing
+result error errors=11 warnings=0 infos=1
+exit 1

@@ -1,0 +1,12 @@
+// args: check --record
+recipe twoPots(servings: 2) {
+  ingredients {
+    a: Onion 1 pcs
+    b: Onion 1 pcs
+    wa: Water 200 ml
+    wb: Water 200 ml
+  }
+  let unsaid = simmer([cut(peel(a), slice, 3 mm), wa], 10 min)
+  let covered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: covered)
+  let dish = mix([unsaid, covered])
+}
