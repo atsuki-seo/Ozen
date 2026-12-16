@@ -1,0 +1,21 @@
+// args: check
+recipe longer {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+}
+recipe atTheEnd {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(257.5 min, lid: uncovered)
+}
+recipe across {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(250..260 min, lid: uncovered)
+}
+recipe roundedEnd {
+  ingredients { onion: 1 pcs, water: 555 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(17150 s, lid: uncovered)
+}
+recipe aboveRoundedEnd {
+  ingredients { onion: 1 pcs, water: 555 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(17151 s, lid: uncovered)
+}
