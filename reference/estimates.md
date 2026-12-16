@@ -3,7 +3,8 @@
 The language checks what a recipe writes. The estimates guess what it leaves out: the time of
 a heating step written with `until:` and no time, whether a written heating time is long enough
 for its food, whether the ingredients added to a pot cook evenly, whether a hazardous food waits
-too long, and whether a plated mixture holds enough liquid to spill. They are a stage of their
+too long, whether an uncovered pot boils its liquid away, and whether a plated mixture holds
+enough liquid to spill. They are a stage of their
 own: it runs after each dish is checked and before its schedule, reads the values and the
 plates, and reports only its own diagnostics. Turning it off changes nothing else that `ozen`
 reports.
@@ -27,6 +28,7 @@ reports.
 | `EST012` | `cutSizeKey` | warning | a key of `nominalCutSize`, which no estimate reads, that is not a cut style written once |
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 | `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
+| `EST015` | `liquidBoilsAway` | warning | an uncovered step's written time is longer than its liquids last at the `evaporationRate` of its heat |
 
 No code of the category `EST` is an error by default. `@deny`, `deny:` in the options and
 `--deny` raise them as they raise any code, and `--deny EST` names the whole category.
@@ -268,6 +270,54 @@ ingredient's `temp` is not read: a chilled food rested counts. The waits the sch
 between a dish and its plate, are not counted. A fried chicken rested for `5 h` is `EST014`
 with `Chicken`, `18000 s` and the package's `7200 s`; rested for `1 h` and then `1.5 h`, with
 `9000 s`; rested for `1 h` twice, or with a step between two rests of `1.5 h`, it gives nothing.
+
+### Evaporation (`EST015`)
+
+A step written with a time whose argument of the std's `enum Lid` is `uncovered`, such as
+`simmer(20 min, lid: uncovered)`, is compared with the time its liquids take to boil away: the
+volume of the liquids it heats, those inside a mixture included, divided by the
+`evaporationRate` of the step's `heat`, and, when none of its ingredients is heated yet, the rise
+of those liquids to the boil added as for the time of `until:`. The volumes are those of the
+checked recipe, so `--servings` scales them; the kitchen's calibration is not read. If the
+written time's lower end, rounded down to a whole second, is above the boil-away time's upper
+end, rounded up to a whole second, the step is `EST015 liquidBoilsAway`, a warning, with the
+action, the written time and the boil-away time, both in whole seconds as for `ASM010`. A step
+gets at most one `EST015`.
+
+A lid `covered`, not written or written `lid: none` is not judged: the estimates do not take an
+open pot for a recipe that does not say so. Nor is a step with `until:` and no time, whose time is
+itself an estimate (a step with a time and `until:` is judged by its written time), a step without
+a liquid, with a liquid whose volume is unknown, whose heat has no usable value in
+`evaporationRate`, or whose arithmetic overflows. With the record checks on, the step is judged
+as without them. Each step is judged alone: the ledger does not lower a liquid by what it loses,
+so two uncovered steps in a row do not add up, and no amount, volume or concentration of the
+language reads evaporation. A parameter named `lid` of another enum is no lid, and a project's
+action whose parameter of the std's `Lid` has another name is judged.
+
+An onion cut `cut(slice, 3 mm)` simmered uncovered with `500 ml` of water at `heat: low` keeps
+its water for `500 ml ÷ 2..8 ml/min = 62.5..250 min`, and its rise adds `0.5 L × 8..15 min/L =
+4..7.5 min`: simmered for `258 min`, it is `EST015` with `simmer`, `15480 s` and `3990..15450 s`;
+for `257.5 min` or `250..260 min`, nothing. The same onion already simmered adds no rise, so
+`251 min` is `EST015` with `15060 s` and `3750..15000 s`.
+
+<!-- file: broth.ozen -->
+```ozen
+recipe broth {
+  ingredients {
+    onion: 1 pcs
+    water: 500 ml
+  }
+  let broth = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
+}
+```
+
+<!-- run: ozen check broth.ozen -->
+```text
+info SCH009 criticalPath broth.ozen:1:8-1:13 args=["15780 s"]: critical path
+warning EST015 liquidBoilsAway broth.ozen:6:15-6:92 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+estimates version=0.3.0 sources=provisional
+result ok errors=0 warnings=1 infos=1
+```
 
 ### The order of adding (`EST001`)
 
