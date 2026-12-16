@@ -243,28 +243,37 @@ static bool heat_rate(const reading *r, const char *item, const char *over, cons
   return true;
 }
 
-static bool rise_of(const reading *r, ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_ival *out) {
+typedef enum rise_kind { RISE_NONE, RISE_FOUND, RISE_OVERFLOW } rise_kind;
+
+static rise_kind rise_of(const reading *r, ozni_index heat, const ozni_est_part *parts, uint32_t n, ozni_ival *out) {
   ozni_ival volume = {ozni_rat_int(0), ozni_rat_int(0)};
   bool any = false;
   for (uint32_t i = 0; i < n; i++) {
     if (parts[i].heated) {
-      return false;
+      return RISE_NONE;
     }
     if (!parts[i].liquid || parts[i].hot) {
       continue;
     }
-    if (!parts[i].cold || !parts[i].volume.known || ozni_ival_add(volume, parts[i].volume.v, &volume) != OZNI_OK) {
-      return false;
+    if (!parts[i].cold || !parts[i].volume.known) {
+      return RISE_NONE;
+    }
+    if (ozni_ival_add(volume, parts[i].volume.v, &volume) != OZNI_OK) {
+      return RISE_OVERFLOW;
     }
     any = true;
   }
   uint32_t kept = r->used->n;
   ozni_qty rate;
-  if (!any || !heat_rate(r, ITEM_riseTime, LANG(Time), LANG(Volume), heat, &rate) || !ival_mul(volume, rate.v, out)) {
+  if (!any || !heat_rate(r, ITEM_riseTime, LANG(Time), LANG(Volume), heat, &rate)) {
     r->used->n = kept;
-    return false;
+    return RISE_NONE;
   }
-  return true;
+  if (!ival_mul(volume, rate.v, out)) {
+    r->used->n = kept;
+    return RISE_OVERFLOW;
+  }
+  return RISE_FOUND;
 }
 
 bool ozni_estimate_leaf_time(struct sema *s, ozni_ctx *c, const ozni_project *pr, ozni_index action, ozni_index stage,
@@ -299,7 +308,7 @@ void ozni_estimate_until(struct sema *s, ozni_ctx *c, const ozni_project *pr, oz
   ozni_est_sources risen = {0};
   reading r = {s, c, pr, &risen};
   ozni_ival rise;
-  bool rising = rise_of(&r, heat, parts, n, &rise);
+  bool rising = rise_of(&r, heat, parts, n, &rise) == RISE_FOUND;
   for (uint32_t i = 0; i < n; i++) {
     ozni_ival v;
     if (!ozni_estimate_leaf_time(s, c, pr, action, stage, &parts[i], &out->used, &v)) {
@@ -359,8 +368,9 @@ void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *
       !ival_divide(volume, rate.v, &away)) {
     return;
   }
-  ozni_ival rise;
-  if ((rise_of(&r, heat, parts, n, &rise) && ozni_ival_add(away, rise, &away) != OZNI_OK) ||
+  ozni_ival added;
+  rise_kind risen = rise_of(&r, heat, parts, n, &added);
+  if (risen == RISE_OVERFLOW || (risen == RISE_FOUND && ozni_ival_add(away, added, &away) != OZNI_OK) ||
       ozni_rat_cmp(ozni_rat_floor(time.lo), ozni_rat_ceil(away.hi)) <= 0) {
     return;
   }
