@@ -1,0 +1,18 @@
+// args: check
+enum Cover { uncovered, covered }
+action steep(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Cover? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+action stew(x: Food, time: Time in 0 s<.., heat: Heat = low, cover: Lid? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+recipe otherEnum {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> steep(258 min, lid: uncovered)
+}
+recipe otherName {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> stew(258 min, cover: uncovered)
+}
