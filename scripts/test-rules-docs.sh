@@ -272,6 +272,37 @@ expect std-check-codes-empty "$d" 1 "std-check-codes: 2 checks, 1 failed" std-ch
 d=$(new_repo)
 expect std-check-codes-empty-input "$d" 1 "std-check-codes: 2 checks, 2 failed" std-check-codes
 
+est_docs_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/core/src" "$d/core/tests" "$d/reference" "$d/estimates"
+  printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\nOZNI_DIAG(EST002, EST, oldCheck, WARNING)\nOZNI_DIAG(EST003, EST, liquidBoilsAway, WARNING)\n' \
+    > "$d/core/src/diag_codes.def"
+  printf 'EST002\n' > "$d/core/tests/diag-retired.txt"
+  printf 'property riseTime = { low: 8..15 min/L } @source(provisional)\nproperty waitLimit = 2 h @source(provisional)\n' \
+    > "$d/estimates/prelude.ozen"
+  printf '# Estimates\n\n| Code | Name | Level | When |\n| --- | --- | --- | --- |\n| `EST001` | `unevenAddition` | warning | x |\n| `EST003` | `liquidBoilsAway` | warning | y |\n\n`riseTime` and `waitLimit`.\n' \
+    > "$d/reference/estimates.md"
+  printf '# estimates\n\n- `riseTime`\n- `waitLimit`\n' > "$d/estimates/README.md"
+  printf '%s\n' "$d"
+}
+d=$(est_docs_repo)
+expect estimates-docs-clean "$d" 0 "estimates-docs: 4 checks, 0 failed" estimates-docs
+d=$(est_docs_repo); sed -i '/EST003/d' "$d/reference/estimates.md"
+expect estimates-docs-row-missing "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(est_docs_repo); printf '| `EST002` | `oldCheck` | warning | z |\n' >> "$d/reference/estimates.md"
+expect estimates-docs-row-retired "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(est_docs_repo); printf '| `EST003` | `liquidBoilsAway` | warning | twice |\n' >> "$d/reference/estimates.md"
+expect estimates-docs-row-twice "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(est_docs_repo); sed -i 's/| `liquidBoilsAway` |/| `liquidGone` |/' "$d/reference/estimates.md"
+expect estimates-docs-row-name "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(est_docs_repo); sed -i '/waitLimit/d' "$d/estimates/README.md"
+expect estimates-docs-property-readme "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(est_docs_repo); sed -i 's/ and `waitLimit`//' "$d/reference/estimates.md"
+expect estimates-docs-property-reference "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+d=$(new_repo)
+expect estimates-docs-empty-input "$d" 1 "estimates-docs: 4 checks, 4 failed" estimates-docs
+
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
   echo "FAIL unknown-subcommand: exit 0" >&2
