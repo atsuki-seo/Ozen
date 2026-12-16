@@ -32,7 +32,8 @@
   every check this plan adds is a row of `ci/goals.tsv` with a gate (§5.1), as the eighth revision's placement of the
   gates asks.
 - §2 holds 22 decisions: 7 settled by the repository's rules, the owner's answers of 2026-12-17 and the plan's brief,
-  and 15 left `[open]` with a recommendation, an alternative and the reason; the owner decides them in P0-1.
+  and 15 (D7 to D21) decided by the owner on 2026-12-17 as recommended, each with its alternatives and the reason;
+  P0-1 checks them again against the facts at the range start.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates, the changed outputs (none are expected) and the end.
 - Words: an **exception list** is a file of lines, each of which takes something out of a rule (a commit out of
@@ -109,9 +110,13 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
 
 ### D2. Versions and release [decided]
 
-- **Decision:** `VERSION`, `stdlib/package.ozen` (`0.8.0`) and `estimates/package.ozen` (`0.4.0`) do not change, and
-  the plan makes no release; `G-GX-VERSIONS` checks it. (2026-12-17, settled by the plan's brief: the product's
-  outputs and versions do not change; Q7 puts the next release `0.9.0` at the end of plan B2.)
+- **Decision:** no commit of this plan changes `VERSION`, `stdlib/package.ozen` (`0.8.0`) or `estimates/package.ozen`
+  (`0.4.0`), and the plan makes no release; `G-GX-VERSIONS` checks it. Plan G, beside this plan, raises the
+  estimates to `0.5.0` when it removes their unused data (the cross-plan decision X1, 2026-12-17); the release
+  `0.9.0` at the end of plan B2 carries estimates `0.5.0`, and plan F's `0.10.0` estimates `0.6.0`. So
+  `G-GX-VERSIONS`, like `G-GX-SURFACE`, leaves out the commits that touch plan G's folders. (2026-12-17, settled by
+  the plan's brief: the product's outputs and versions do not change; Q7 puts the next release `0.9.0` at the end of
+  plan B2.)
 
 ### D3. Goal prefix, range start, the comparison and the form of the goals [decided]
 
@@ -166,9 +171,9 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   run, inside `rules_core.py diag-registry`, keeps the whole pass pattern and the first row leaves (S53).
   (2026-12-17, settled by the brief's scope for plan A and Q10 to Q12.)
 
-### D7. The count of a subcommand (K8-1) [open]
+### D7. The count of a subcommand (K8-1) [decided]
 
-- **Recommended:** a subcommand's summary becomes `NAME: N items, F failed`, where `N` sums the items each primitive
+- **Decision:** a subcommand's summary becomes `NAME: N items, F failed`, where `N` sums the items each primitive
   examined: `none` its `examined`, `grep0` the files it read, `ge1` its number, `last` the count its pattern captured,
   `eq` and `same` 1, `want` its new argument `of` (1 unless given), `exits0` 0. `finish` fails when `N` is 0
   (`NAME: 0 items, 0 failed` exits 1), and a `want` given `of=0` fails as "examined nothing". `G-REPO-RULES-COUNT`
@@ -181,16 +186,16 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   `std-embed` and `bundle-stable` the files they compared, `rend-vendor` the vendored files. Reason: the runner's
   "count of at least 1" (`scripts/goals.py:179-184`) then means a count of things for every row, which A4 meant by G2;
   the hole is exactly the `want` over a collection whose `all(...)` is true on an empty one, and the scan closes it
-  where it is written; the 73 subcommands keep their structure.
+  where it is written; the 73 subcommands keep their structure. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: every primitive takes a mandatory `examined` argument (`want(label, cond, of)` for all 78 calls), and
   the summary keeps `checks`. Every check states its count, but 78 call sites change, and a `want` about one file
   must write `of=1`, which says nothing.
 - Alternative: keep `checks` and add a self-test case per subcommand on an empty target (73 cases). Each case pins
   one subcommand, but a new subcommand without its case is not refused.
 
-### D8. Where the commit-time budget is measured (Q12, the lint run twice in `agents`) [open]
+### D8. Where the commit-time budget is measured (Q12, the lint run twice in `agents`) [decided]
 
-- **Recommended:** `scripts/goals.sh --lint` ends with `lint: N goals, T ms`. The pre-commit hook prints
+- **Decision:** `scripts/goals.sh --lint` ends with `lint: N goals, T ms`. The pre-commit hook prints
   `pre-commit: the lint took T ms, over the budget of 10000 ms; move a goal to lint2 or CI (docs/gates.md)` when `T`
   exceeds 10,000, and does not stop the commit for it. The budget is read from `OZEN_LINT_BUDGET_MS` (default 10,000), so the hook's
   self-test can lower it. The `agents` job runs the lint once, writing `HEAD`'s SHA and the lint's time to
@@ -200,14 +205,15 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   s here (§3). Reason: the budget is the maintainer's waiting time at a commit, which only the maintainer's machine
   measures; a notice there keeps the commit going while it names the fix; the runner's own limit catches a lint that
   grew past any machine's budget, and the one run removes K8-3's duplicate.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: fail the commit when the lint exceeds 10 s. The budget is held at once, but the hook then depends on
   the machine's load, and a busy machine refuses a commit for a reason that is not in the change.
 - Alternative: measure only on the runner, with 10 s. One number for every machine, but the runner took 9 s before
   this plan's five lint goals, so the first of them would fail it.
 
-### D9. CI's variables under `--push-local` (K8-10) [open]
+### D9. CI's variables under `--push-local` (K8-10) [decided]
 
-- **Recommended:** `--push-local` runs each check's command and each self-test with `GITHUB_ACTIONS=true`, `CI=true`,
+- **Decision:** `--push-local` runs each check's command and each self-test with `GITHUB_ACTIONS=true`, `CI=true`,
   `GITHUB_REPOSITORY=atsuki-seo/Ozen` and `GITHUB_EVENT_NAME=push` in its environment, and with
   `OZEN_CI_SKIPS_OK=1`, which `scripts/check-selftests.sh` and `scripts/run-cli-tests.sh` read so that a skip for a
   missing tool stays a skip here (in CI, where it is unset, a skip fails as before). The runner's own choices
@@ -218,18 +224,18 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   `G-REPO-WORKFLOWS` refuses `OZEN_CI_SKIPS_OK` in any workflow. Reason: two of the five failures of the gates that
   `--push-local` could have caught were a self-test that read `GITHUB_ACTIONS` (the inventory, K8-10); giving every
   command the same variables as CI catches that kind, and the one escape variable keeps a contributor's machine
-  without Swift usable.
+  without Swift usable. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: run the self-tests twice under `--push-local`, once with and once without the variables. Catches the
   same failures at twice the self-tests' time (197 s in CI).
 - Alternative: remove the reads of `GITHUB_ACTIONS` from the checkers, keeping one in `scripts/goals.py`. Removes the
   kind at its root, but the "a skip fails in CI" rule of `check-selftests.sh` and `run-cli-tests.sh` must then come
   from an argument the workflows pass, a change of every job's call.
 
-### D10. The red-first list: when a line is dead, and its reason (Q11) [open]
+### D10. The red-first list: when a line is dead, and its reason (Q11) [decided]
 
 - Settled by Q11 (2026-12-17): the 176 dead lines leave, a dead line fails, and a line's reason says why the test
   cannot fail first.
-- **Recommended:** `--since-success` starts its range at the newer of the newest commit of `main` whose `ci.yml` push
+- **Decision:** `--since-success` starts its range at the newer of the newest commit of `main` whose `ci.yml` push
   run succeeded and the newest `v*` tag that is an ancestor of `HEAD` (a tag is made after its commit's run is green,
   `docs/gates.md`'s Releases), so a commit older than the newest release is never read again. A line is dead when its
   commit is an ancestor of that tag, or when its commit adds no expectation (none of the kinds of
@@ -242,6 +248,7 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   lines dead at one moment the owner chooses (a release) instead of after every green run, when the next push of
   anyone, plan G's included, would fail for lines it did not write (the audit's finding H3); the fixed lead makes the
   reason a sentence about failing first, which a bare kind word ("golden") is not.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: a line is dead when its commit is an ancestor of the start of the range of `--since-success` (the last
   green run), checked in CI by `G-REPO-RED-FIRST`. Lines leave sooner, but after each green run the next push, by
   whoever makes it, fails until someone removes them.
@@ -250,9 +257,9 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   can no longer be mended, so a list would come back for it; and this replaces Q11's lint, so the owner revisits Q11
   to choose it.
 
-### D11. The dead lines of the other lists, and the list of lists (G7, Q10) [open]
+### D11. The dead lines of the other lists, and the list of lists (G7, Q10) [decided]
 
-- **Recommended:** each checker of an exception list reports a dead line of its own list and fails, by the rule of
+- **Decision:** each checker of an exception list reports a dead line of its own list and fails, by the rule of
   §4.4's table; the lists whose checkers already do (`unknown-exceptions.txt`, `diag-order-exceptions.txt`,
   `workflow-exceptions.txt`, `unread-fields.txt`, `core-libc-allowed.txt`, `japanese-allowed.txt`) keep theirs, and
   six lists gain one (`red-first-exceptions.txt` D10, `selftest-exceptions.txt`, `plan-deps-exceptions.txt`,
@@ -267,19 +274,19 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   row of `core/src/limits.def`, or a row that has its pair of goldens, is dead), and `scripts/separation-rules.txt` a
   named policy. Reason: whether a line is dead depends on what the rule examines, so
   only the checker that reads the list can tell; the table makes a new list without that rule a finding at commit
-  time, which a convention alone would not.
+  time, which a convention alone would not. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: one exception file for all rules (`ci/exceptions.tsv`, `RULE<TAB>KEY<TAB>REASON`) read through one
   helper. One format and one place to count, but every checker (bash and Python) is rewritten to read it, and the
   red-first list's history moves.
 - Alternative: no table; only the per-list rules. Less code, but the next list is held to nothing.
 
-### D12. The comparison's wide lines (K8-9) [open]
+### D12. The comparison's wide lines (K8-9) [decided]
 
 - A use to serve (plan G's writer, 2026-12-17): plan G removes definitions of the std (`ChocolateSauce`,
   `beforeMelts`, Q9), which moves the spans of every later std definition in every output that prints them, so G
   needs lines of every context for those paths; G checks the definitions themselves outside the comparison
   (`G-DX-DEFS`) and reads this plan's form when it starts (G's D21 and R2).
-- **Recommended:** a `--changed` line whose context is `*` (any path, `*` included) needs a rule: its reason begins
+- **Decision:** a `--changed` line whose context is `*` (any path, `*` included) needs a rule: its reason begins
   with `except REGEX: `, `info-only CODES: `, or one of two new rules, `same-diff: ` and `mask REGEX: `; another reason
   is a bad line (`changed: line N: a line of every context needs except, info-only, same-diff or mask`, exit 1).
   `same-diff:` accepts the runs it takes only when each has the same difference: the same exit status, and, for
@@ -294,6 +301,7 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   plan G's removal adds spans that move, which differ by context only where a context prints a std span, and a mask
   of the span's numbers, followed by `same-diff` for the removed definitions, states exactly that; an `except`
   pattern cannot cross the lines of a multi-line output and removes text from one side only.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: keep a plain line of context `*` but give it a cap: `at most N runs: REASON`, which fails when more
   runs differ. Simple to write, and plan G could count its runs; but within the cap any change passes, which is the
   width K8-9 names.
@@ -302,9 +310,9 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   could not be written at all.
 - Alternative: keep the plain line and print the share only. The share shows the width but does not refuse it.
 
-### D13. Personal paths: the patterns and the gate at push (K8-5, K8-7) [open]
+### D13. Personal paths: the patterns and the gate at push (K8-5, K8-7) [decided]
 
-- **Recommended:** a new list `scripts/personal-patterns.txt` (`REGEX<TAB>REASON`, extended regular expressions,
+- **Decision:** a new list `scripts/personal-patterns.txt` (`REGEX<TAB>REASON`, extended regular expressions,
   each written so that it does not match its own line: `/hom[e]/`, the review folder's name with one letter in
   brackets) is read by `rules_repo.py public` (`G-REPO-PUBLIC`, lint: no tracked file but the list matches; with
   `OZEN_PUSH_RANGE`, no commit message of the range matches) and by `scripts/check-push-range.sh` (an added line or a
@@ -316,15 +324,15 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   runs: `scripts/goals.sh --prepush` runs them, and the hook names no goal; `G-REPO-NOREPLY`,
   `G-REPO-NO-THIRD-PARTY` and `G-REPO-PUBLIC` get it. Reason: a personal path is not a third party's name, and its
   own list keeps each reason true; the gate makes the hook's goals a column of the table (K8-7) and lets a later rule
-  join the push with one row.
+  join the push with one row. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: add the patterns to `scripts/rc-third-party.txt`, which both checks already read. No new file or hook
   change, but the list then says "third-party names" of things that are not.
 - Alternative: keep the hook's two goal names and add `G-REPO-PUBLIC` as a third name. No new gate, but K8-7's
   hand-written list stays.
 
-### D14. The estimates' version as a lint (K8-5) [open]
+### D14. The estimates' version as a lint (K8-5) [decided]
 
-- **Recommended:** `G-REPO-EST-VERSION` (lint, `rules_repo.py est-version`) compares `HEAD` with the newest `v*` tag
+- **Decision:** `G-REPO-EST-VERSION` (lint, `rules_repo.py est-version`) compares `HEAD` with the newest `v*` tag
   that is an ancestor of `HEAD`. When `VERSION` is the tag's, no release is being prepared and the goal passes
   (`est-version: N files, no release prepared`). When `VERSION` differs (the release commit of
   `scripts/bump-version.sh`), and the estimates' definitions (every `estimates/*.ozen` but `package.ozen` and
@@ -333,16 +341,16 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   (`est-version: no v* tag; fetch the tags`). Reason:
   plans 7 and 8 raise the estimates' version after the last comparison, just before the release (plan 8's D2), so a
   rule that held at every commit would fail in the middle of a plan; the release commit is where the version must be
-  right, and it is a commit, so the lint holds it without a build.
+  right, and it is a commit, so the lint holds it without a build. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: compare the definitions printed by two builds (`debug definitions`, as plan 8's `G-LE-EST-VERSION`)
   in a CI job. Exact, but it needs two builds, and it fails only after the release commit is pushed.
 - Alternative: also count the model code (`core/src/estimate*.c`). Closer to `estimates/README.md:43-45` ("a model or a
   value"), but a refactor that keeps every estimate would demand a version.
 
-### D15. The speed comparison (K8-5, Q12) [open]
+### D15. The speed comparison (K8-5, Q12) [decided]
 
 - Settled by Q12: in CI, within 1.5 times the previous version.
-- **Recommended:** `G-CORE-SPEED` (CI `gate`, `rules_core.py speed`) builds the newest `v*` tag that is an ancestor of
+- **Decision:** `G-CORE-SPEED` (CI `gate`, `rules_core.py speed`) builds the newest `v*` tag that is an ancestor of
   `HEAD` and is not at `HEAD` (`scripts/build-plain.sh`) and `HEAD`, and times, best of 5 each, `build` in
   `samples/T1` and `check tests/golden/menus/output-contains.ozen`, each build on its own commit's inputs (a worktree
   of the tag); it passes when each time of `HEAD` is at most 1.5 times the tag's plus 0.01 s and the exit statuses
@@ -351,14 +359,15 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   other goal shares its CPUs. Reason: the two commands are plan 8's `G-LE-TIME`, which ran at every gate of
   plans 7 and 8; the `gate` job is the shortest push-class job that already checks out the history (median 8.3 min
   against `checks`' 18.1, §3), so the added builds do not lengthen the run.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: run it in `checks`, beside the other goals of the built command. One job fewer to set up, but `checks`
   is the run's longest push-class job.
 - Alternative: compare with the range start of the plan in progress. Closer to the plans' goals, but a gate may not
   read a plan (`G-REPO-NO-PLAN-DEPS`).
 
-### D16. The age of the scheduled run (K8-2) [open]
+### D16. The age of the scheduled run (K8-2) [decided]
 
-- **Recommended:** `scripts/check-schedule-age.sh` becomes the goal `G-REPO-SCHEDULE-AGE` (gate `agents`, tool `gh`),
+- **Decision:** `scripts/check-schedule-age.sh` becomes the goal `G-REPO-SCHEDULE-AGE` (gate `agents`, tool `gh`),
   replacing the step of `.github/workflows/agents.yml:42-44`. It reads the newest successful `ci.yml` run on `main`
   whose event is `schedule` or `workflow_dispatch` (a hand run runs the schedule class too, `docs/gates.md:245-249`)
   and fails when it is more than 14 days old (whole days, rounded down, computed in Python rather than GNU `date`),
@@ -368,13 +377,13 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   checks (fuzz, iOS, Android) are the only ones the push runs skip; 14 days allows one missed Monday (a runner
   shortage, K8-11) and fails on the second (P3-4 counts, from `gh run list --event schedule`, how often the gap between
   successes exceeded 14 days since November, and writes it in §3); a gate that passes when it cannot ask is the check
-  that could not fail.
+  that could not fail. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: on a `gh` failure, warn and pass. A GitHub outage then does not turn every push red, but the check
   can again pass without having checked.
 
-### D17. The release's wait (K8-4) [open]
+### D17. The release's wait (K8-4) [decided]
 
-- **Recommended:** the wait of `release.yml`'s `publish` (`scripts/check-ci-green.sh --wait`) is derived from
+- **Decision:** the wait of `release.yml`'s `publish` (`scripts/check-ci-green.sh --wait`) is derived from
   `ci.yml`: at least 60 times the longest chain of `timeout-minutes` over the jobs that run on a tag, following
   `needs` (a job without `timeout-minutes` counts GitHub's 360; a job whose `if` does not run on a tag is left out),
   plus 600 seconds for the queue; with `HEAD`'s jobs that chain is `ios` or `android` (90) → `platforms` (15)
@@ -382,16 +391,16 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   minutes. `G-REPO-WORKFLOWS` computes the chain from `ci.yml` and checks both numbers, instead of the literal
   `--wait 3600` (`scripts/rules_repo.py:253`). Reason: the tag runs took 51 to 73 minutes (§3), and the one that
   failed the release was the longest; a bound from the timeouts cannot be passed by a run that GitHub does not cancel,
-  and it moves with a job's `timeout-minutes` without a second edit.
+  and it moves with a job's `timeout-minutes` without a second edit. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: the wait from the measured runs: 1.5 times the longest tag run (110 minutes). Closer to reality, but
   the number must be measured again when a job grows.
 - Alternative: start the release from the tag's `ci.yml` run (`on: workflow_run`), so nothing waits. No wait at all,
   but the release workflow's trigger, its checks in `G-REPO-WORKFLOWS` and `scripts/check-release-tag.sh`'s first
   steps all change.
 
-### D18. Determinism beside golden (K8-3) [open]
+### D18. Determinism beside golden (K8-3) [decided]
 
-- **Recommended:** P3-6 measures, at the range start's builds, (a) the runs of `scripts/digest.sh` that
+- **Decision:** P3-6 measures, at the range start's builds, (a) the runs of `scripts/digest.sh` that
   `G-CORE-GOLDEN` also compares in all four configurations (the same input and the same arguments), and (b) the time
   of `G-CORE-DETERMINISM` with `digest.sh --jobs N`. Then: `G-CORE-DETERMINISM` keeps its two runs per configuration
   (the only check of run-to-run differences) and `samples`, runs `digest.sh` with `--jobs` set to the runner's CPUs,
@@ -399,12 +408,13 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   runs; otherwise it keeps them and only gains `--jobs`. The measured counts are written in §3. Reason: a golden input
   whose expected output all four configurations match is already the same in all four; the job (1,040 s, the push run's
   longest at times) is serial today (`digest.sh` defaults to one job).
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: keep `G-CORE-DETERMINISM` as it is and only add `--jobs`. No measurement and no lost coverage, but the
   four configurations still digest each golden run that `G-CORE-GOLDEN` compares.
 
-### D19. Lists made from their registries (K8-7) [open]
+### D19. Lists made from their registries (K8-7) [decided]
 
-- **Recommended:** (1) `G-CORE-PROPS` becomes one row, `scripts/run-props.sh`, which runs every `tests/props/*.py`
+- **Decision:** (1) `G-CORE-PROPS` becomes one row, `scripts/run-props.sh`, which runs every `tests/props/*.py`
   but the helper `irprops.py` and ends `props: N tests, C cases, 0 differences`; (2) the four configurations are the
   lines of a new `scripts/core-configs.txt` (`NAME<TAB>CC<TAB>STD`), read by `scripts/build-core.sh`,
   `scripts/build-configs.sh` (its compiler and standard), `scripts/goals.py` (`CCFGS` and the compiler of each),
@@ -415,19 +425,20 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   pre-push hook's goals are the gate `prepush` (D13). The fixed literals with no registry stay (§1's "Out of scope").
   Reason: each is a list written twice where one copy can be left behind (plan 8 edited `ci/goals.tsv` to count its
   examples); a property test added to `tests/props` runs without a row.
+  (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: only (1) and (4). Fewer files touched; the configurations stay in four places.
 
-### D20. The index of ended plans (K8-12) [open]
+### D20. The index of ended plans (K8-12) [decided]
 
-- **Recommended:** move the paragraph on the gate simplification plan (`plans/README.md:44-46`) above the table, so
+- **Decision:** move the paragraph on the gate simplification plan (`plans/README.md:44-46`) above the table, so
   the rows of plans 7 and 8 join it and the next row is appended at the end of the file; and add
   `G-REPO-PLANS-INDEX` (lint, `scripts/check-gates.py ended`): under `## Ended plans` there is one table of five cells
   per row, no line beginning with `| ` outside it, and no file it names is a file of `plans/`. Reason: the table broke
   because the last line of the file was not a row; with the paragraph above, appending is right, and the check holds
-  it at the commit that ends a plan.
+  it at the commit that ends a plan. (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: fix the table only. No new goal, but the next plan's end may break it again.
 
-### D21. Red-first's runners that cannot run a test [open]
+### D21. Red-first's runners that cannot run a test [decided]
 
 - Found while plan C was written (2026-12-17) and confirmed here at `HEAD`: `check-red-first.sh:94` passes `--only` to
   `scripts/run-cli-tests.sh`, which takes no such argument and exits 2 with its usage (`run-cli-tests.sh:6,16`), and
@@ -435,12 +446,12 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   check counts any non-zero exit at the parent as red (`:127`), so every new CLI case and every new sample has been
   "red" whatever it pins. The kind `fixture` counts a `unittest` run that selected no test (exit 5) as red the same
   way. Plan C's D22 fixes it in C's P1-1 if this plan has not; this plan fixes it in P2-1, so C's D22 finds it done.
-- **Recommended:** `run-cli-tests.sh` gains `--only NAME` (S105); the kind `sample` copies the new sample alone into a
+- **Decision:** `run-cli-tests.sh` gains `--only NAME` (S105); the kind `sample` copies the new sample alone into a
   scratch folder for `check.py` (S107), since `tests/` is outside this plan's folders; and `check-red-first.sh` runs
   each new test at its own commit first and reports `cannot run` when it does not pass there (S106). Reason: the
   first two mend the two runners; the third closes the kind of hole (a check that cannot fail is counted as one that
   failed), whatever the next runner's arguments are, at the cost of one more run per new test (the check took 4.7 s in
-  CI).
+  CI). (Decided by the owner, as recommended, 2026-12-17.)
 - Alternative: mend the two runners only. Fewer runs, but the next runner whose arguments drift is counted red again.
 
 ### D22. The end [decided]
@@ -548,7 +559,8 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
 ### 3.1 To confirm at the start of a phase
 
 - P0-1: the facts above at the range start; plan G's state (in progress or not, its §9's `Changed output:` lines),
-  and which shared files of D5 it has changed since `7afe2769`.
+  and which shared files of D5 it has changed since `7afe2769`; that D7 to D21, decided on 2026-12-17, still hold
+  against those facts (a decision a fact overturns goes back to the owner before P0-2).
 - P1-2: the runner's lint time at the range start's `agents` run; if it exceeds 15 s, D8's CI limit is raised to the
   nearest 5 s above 1.5 times it, written in §4.2.
 - P2-2: whether any line of the lists of §3's table is dead at the range start under §4.4's rules (each is removed in
@@ -756,7 +768,8 @@ Each claim that can be checked is one item `S<n>`.
 
 - **S72** No output of the product differs between the range start and `HEAD` (`G-GX-SAME`).
 - **S73** No file outside this plan's and plan G's folders changes in a commit of this plan (`G-GX-SURFACE`).
-- **S74** `VERSION`, `stdlib/package.ozen` and `estimates/package.ozen` are as at the range start.
+- **S74** No commit of this plan changes `VERSION`, `stdlib/package.ozen` or `estimates/package.ozen`; plan G's
+  raise of the estimates to `0.5.0` (D2) is a commit that touches plan G's folders and is left out.
 - **S75** The lint takes at most 10,000 ms on the maintainer's machine at the end, and has at most 6 more goals than at
   the range start (Q12).
 - **S76** No commit message of the range and no line it adds outside `plans/` holds a personal path.
@@ -833,8 +846,14 @@ for c in $(git rev-list "$START..HEAD"); do
     ':!.github/workflows' ':!docs/gates.md' ':!plans' ':!.rulesync' $(sed 's/^/:!/' scripts/agent-outputs.txt) | wc -l)))
 done
 echo "surface: $n, mixed: $mx"
-# G-GX-VERSIONS (S74)
-v=0; for f in VERSION stdlib/package.ozen estimates/package.ozen; do git diff --quiet "$START" HEAD -- "$f" || v=$((v + 1)); done
+# G-GX-VERSIONS (S74): the three files of the versions, changed by a commit that touches none of plan G's folders
+v=0
+for c in $(git rev-list "$START..HEAD"); do
+  [ -n "$(git diff-tree --no-commit-id --name-only -r "$c" -- docs reference spec tools plans/ozen-docs-one-place.md \
+    plans/ozen-authoring-support.md ':!docs/gates.md')" ] && continue
+  v=$((v + $(git diff-tree --no-commit-id --name-only -r "$c" -- VERSION stdlib/package.ozen estimates/package.ozen \
+    | wc -l)))
+done
 echo "versions: 3 files, $v changed"
 # G-GX-LINT-TIME (S75): the middle of three runs of the lint, and the count of lint goals
 t=$(for i in 1 2 3; do scripts/goals.sh --lint | sed -n 's/^lint: [0-9]* goals, \([0-9]*\) ms$/\1/p'; done | sort -n | sed -n 2p)
@@ -1110,7 +1129,7 @@ its rule.
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | The owner decides D7 to D21, written into §2 (each `[open]` → `[decided]` with a `- **Decision:**` line); commit this file and the overview item (``- `plans/ozen-gate-exceptions.md`: the gates' exceptions, dead lines, counts of items and the rules the plans made again (plan A); goals `G-GX-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; §3.1's confirmation for P0-1 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-gate-exceptions.md` is 22, `grep -c '^### D[0-9]*\. .*\[open\]'` on the same is 0, `grep -c '^- \*\*Decision:\*\*'` is 22; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-GX-LINT` |
+| P0-1 | D7 to D21 were decided on 2026-12-17 (§2); P0-1 checks them again against the facts at the range start (§3.1); commit this file and the overview item (``- `plans/ozen-gate-exceptions.md`: the gates' exceptions, dead lines, counts of items and the rules the plans made again (plan A); goals `G-GX-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; §3.1's confirmation for P0-1 | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-gate-exceptions.md` is 22, `grep -c '^### D[0-9]*\. .*\[open\]'` on the same is 0, `grep -c '^- \*\*Decision:\*\*'` is 22; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-GX-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-GX-CI` |
 
 ### Phase 1 — the count and the runner
