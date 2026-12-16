@@ -246,18 +246,25 @@ kind=new
     echo 'echo "warning EST008 x"; echo "result ok errors=0 warnings=1 infos=0"'
   elif [ "$kind" = typo-key ] && [ -z "$FAKE_TYPO_CLEAN" ]; then
     echo 'echo "warning EST003 x"; echo "result ok errors=0 warnings=1 infos=0"'
+  elif [ "$kind" = no-properties ] || [ "$kind" = no-names ]; then
+    echo "[ \"\$1\" != check ] || [ \"\$FAKE_KEEPS_RATE\" != $kind ] || echo \"warning EST015 liquidBoilsAway x\""
+    echo 'echo "result ok errors=0 warnings=0 infos=0"'
   else
+    echo '[ "$1" != check ] || [ -n "$FAKE_NO_EST015" ] || echo "warning EST015 liquidBoilsAway x"'
     echo 'echo "result ok errors=0 warnings=0 infos=0"'
   fi
 } > "$dst/ozen"
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 27 checks, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 27 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 27 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 27 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
-expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 27 checks, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
+expect api-estimates-layer-pass 0 "api-estimates-layer: 30 checks, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 30 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 30 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
+expect api-estimates-layer-no-properties-keeps-rate 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-properties
+expect api-estimates-layer-no-names-keeps-rate 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-names
+expect api-estimates-layer-no-est015 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_NO_EST015=1
 expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new
