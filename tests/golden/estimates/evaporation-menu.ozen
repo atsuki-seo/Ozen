@@ -1,0 +1,12 @@
+// args: check
+recipe prep {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let pot = combine([onion |> peel |> cut(slice, 3 mm), water])
+}
+menu dinner {
+  let raw = make prep
+  let soup = raw |> simmer(258 min, lid: uncovered)
+  serve main {
+    plate perPerson on SoupBowl { soup }
+  }
+}
