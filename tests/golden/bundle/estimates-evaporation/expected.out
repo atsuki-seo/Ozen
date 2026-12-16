@@ -1,7 +1,8 @@
 info EST007 estimatesOverride recipes/soup.ozen:1:1-1:50 args=["evaporationRate", "estimates.prelude"]: estimates override
 info SCH009 criticalPath recipes/soup.ozen:3:8-3:12 args=["3900 s"]: critical path
-estimates version={{ESTIMATES_VERSION}} sources=
-result ok errors=0 warnings=0 infos=2
+warning EST015 liquidBoilsAway recipes/soup.ozen:8:14-8:90 args=["simmer", "3600 s", "990..1950 s"]: liquid boils away
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=2
 exit 0
 bundle {
   std: "{{STD_VERSION}}"
