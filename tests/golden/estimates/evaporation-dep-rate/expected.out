@@ -1,0 +1,6 @@
+info SCH009 criticalPath recipes/imported.ozen:3:8-3:20 args=["3900 s"]: critical path
+warning EST015 liquidBoilsAway recipes/imported.ozen:5:14-5:90 args=["simmer", "3600 s", "960..1980 s"]: liquid boils away
+info SCH009 criticalPath recipes/soup.ozen:1:8-1:12 args=["3900 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=1 infos=2
+exit 0
