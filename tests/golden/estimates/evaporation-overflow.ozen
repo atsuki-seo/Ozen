@@ -1,5 +1,6 @@
 // args: check
 property evaporationRate = { low: 0.00000000000000001..8 ml/min, medium: 5..15 ml/min, high: 10..30 ml/min }
+property riseTime = { low: 8..15 min/L, medium: 4..8 min/L, high: 3..9000000000000000000 min/L }
 recipe slowRate {
   ingredients { onion: 1 pcs, water: 500 ml }
   let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, lid: uncovered)
@@ -7,4 +8,8 @@ recipe slowRate {
 recipe largeVolumes {
   ingredients { onion: 1 pcs, water: 5000000000000000 L, dashi: 5000000000000000 L }
   let soup = [onion |> peel |> cut(slice, 3 mm), water, dashi] |> simmer(258 min, heat: medium, lid: uncovered)
+}
+recipe slowRise {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, heat: high, lid: uncovered)
 }
