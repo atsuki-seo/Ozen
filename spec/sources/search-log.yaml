@@ -741,3 +741,21 @@ searches:
       - ingredients.Onion.estimates.thickness
       - ingredients.Carrot.estimates.thickness
       - ingredients.Potato.estimates.thickness
+  - date: "2026-12-16"
+    queries:
+      - "evaporation rate simmering water uncovered pot ml per minute low medium high heat measured"
+      - "煮物 蒸発量 ふたなし 弱火 中火 強火 1分あたり ml 測定"
+      - "extension OR university cooking guide water evaporation simmer uncovered \"per minute\" OR \"per hour\" amount lost"
+      - "鍋 ふた 有無 蒸発量 加熱 実験 g/min 調理科学 煮汁"
+    consulted:
+      - "Heat Losses in a Cook Pot at Constant Temperature (Aprovecho Research Center; evaporation is about 78 to 85% of the heat a pot loses at 98 °C, given as shares of a power, not as a volume per minute)"
+      - "University of Illinois, Physics Van: What Limits Boiling Rate? and Evaporation Rate Calculation (the rate follows the heat that flows in; no rate of a pot at a heat level)"
+      - "桐生大学紀要の煮物の煮汁の残量の論文（core.ac.uk の PDF。煮上がりの煮汁の残りで、火加減ごとの蒸発の速さは無い）"
+      - "日本調理科学会誌の鍋の加熱特性の論文（J-STAGE、横浜国立大学。鍋ごとの蒸発速度を求めたとあるが、検索結果に火加減ごとの数は無い）"
+      - "ハウス食品のカレーの Q&A（ふたをしない鍋の蒸発を見込んだ水の量とあるだけで、速さの数は無い）"
+      - "Homebrewers Association and HomeBrewTalk forums (a kettle's boil-off of about 1 to 1.5 gallons an hour; forums, not a primary source, and no simmer of a home pot)"
+    reason: "No primary source or guide gives the volume an uncovered pot loses per minute at low, medium and high heat. The studies of a pot's heat losses give the share of evaporation, not a rate per heat level, and the cooking guides and a maker's answer say only that an uncovered pot loses liquid. The three values of evaporationRate stay provisional; each upper end is kept below what the power of the same heat in riseTime would evaporate if all of it went to evaporation (about 18, 37 and 50 ml a minute)."
+    covers:
+      - property.evaporationRate.low
+      - property.evaporationRate.medium
+      - property.evaporationRate.high
