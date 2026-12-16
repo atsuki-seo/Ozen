@@ -82,15 +82,29 @@ registry() {
   printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(TYP, CHECK)\n' > "$1/core/src/diag_layers.def"; commit "$1" layers
 }
 r=$(new_repo); registry "$r"
-expect diag-append-first-commit "$r" 0 "diag-append: 2 checks, 0 failed" diag-append
+expect diag-append-first-commit "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
 printf 'OZNI_DIAG_LAYER(LIN, CHECK)\n' >> "$r/core/src/diag_layers.def"; commit "$r"
-expect diag-append-appended "$r" 0 "diag-append: 2 checks, 0 failed" diag-append
+expect diag-append-appended "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
 sed -i '/(TYP,/d' "$r/core/src/diag_layers.def"; commit "$r"
-expect diag-append-deleted-line "$r" 1 "diag-append: 2 checks, 1 failed" diag-append
+expect diag-append-deleted-line "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
 r=$(new_repo); registry "$r"; sed -i 's/ERROR/WARNING/' "$r/core/src/diag_codes.def"; commit "$r"
-expect diag-append-changed-line "$r" 1 "diag-append: 2 checks, 1 failed" diag-append
+expect diag-append-changed-line "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
 r=$(new_repo); echo x > "$r/a"; commit "$r"
-expect diag-append-empty-input "$r" 1 "diag-append: 2 checks, 2 failed" diag-append
+expect diag-append-empty-input "$r" 1 "diag-append: 3 checks, 3 failed" diag-append
+# A code appended to its category is in order even when a line of another category follows it in the file.
+r=$(new_repo); registry "$r"
+printf 'OZNI_DIAG(TYP001, TYP, badType, ERROR)\n' >> "$r/core/src/diag_codes.def"; commit "$r"
+sed -i '/SYN001/a OZNI_DIAG(SYN002, SYN, badChar, ERROR)' "$r/core/src/diag_codes.def"; commit "$r"
+expect diag-append-other-category-after "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+sed -i '/SYN001/a OZNI_DIAG(SYN003, SYN, badDigit, ERROR)' "$r/core/src/diag_codes.def"; commit "$r" inserted
+expect diag-append-inserted-in-category "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
+saw diag-append-inserted-names-commit "      | $(git -C "$r" rev-parse HEAD) SYN: SYN001 SYN002 -> SYN001 SYN003 SYN002"
+mkdir -p "$r/scripts"
+printf '# Commits that inserted a code before a later code of its category.\n%s a test of the excused insertion\n' \
+  "$(git -C "$r" rev-parse HEAD)" > "$r/scripts/diag-order-exceptions.txt"; commit "$r"
+expect diag-append-inserted-excused "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+echo "$(git -C "$r" rev-parse HEAD~2) a commit that inserted nothing" >> "$r/scripts/diag-order-exceptions.txt"; commit "$r"
+expect diag-append-excuse-unused "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
 
 # diag-registry
 diag_repo() {
