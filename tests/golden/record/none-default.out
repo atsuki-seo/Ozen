@@ -17,5 +17,16 @@ warning SCH012 durationUnknown none-default.ozen:28:15-28:91 args=["warmFor"]: d
 error REC004 positionMissing none-default.ozen:29:3-29:43 args=["warmFor"]: position missing
 error REC002 defaultArgument none-default.ozen:29:17-29:43 args=["warmFor", "time", "none"]: default argument
 error REC004 positionMissing none-default.ozen:30:3-30:58 args=["mix"]: position missing
-result error errors=18 warnings=1 infos=0
+error REC004 positionMissing none-default.ozen:39:8-39:14 args=["servings"]: position missing
+error REC005 sourceMissing none-default.ozen:39:8-39:14 args=["tinted"]: source missing
+info SCH009 criticalPath none-default.ozen:39:8-39:14 args=["600 s"]: critical path
+error REC004 positionMissing none-default.ozen:41:5-41:17 args=["milk"]: position missing
+error REC004 positionMissing none-default.ozen:42:5-42:16 args=["pork"]: position missing
+error REC004 positionMissing none-default.ozen:44:3-44:37 args=["tint"]: position missing
+error REC002 defaultArgument none-default.ozen:44:20-44:37 args=["tint", "cover", "pale"]: default argument
+error REC004 positionMissing none-default.ozen:45:3-45:55 args=["cut"]: position missing
+error REC002 defaultArgument none-default.ozen:45:16-45:55 args=["steepRest", "time", "5 min"]: default argument
+error REC004 positionMissing none-default.ozen:46:3-46:39 args=["mix"]: position missing
+info SCH009 criticalPath none-default.ozen:48:6-48:12 args=["960 s"]: critical path
+result error errors=27 warnings=1 infos=2
 exit 1

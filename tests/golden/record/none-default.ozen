@@ -29,3 +29,26 @@ recipe steeped(servings: 2) {
   let untimed = warmFor(tidied, heat: low)
   let dish = mix([left, written, ranged, timed, untimed])
 }
+enum Tint { pale, deep }
+action tint(x: Food, time: Time, cover: Tint? = pale) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+action steepRest(x: Food, rest: Time? = none, time: Time = 5 min) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+recipe tinted(servings: 2) {
+  ingredients {
+    milk: 200 ml
+    pork: 200 g
+  }
+  let tintedMilk = tint(milk, 5 min)
+  let rested = steepRest(cut(pork, slice, size: 3 mm))
+  let dish = mix([tintedMilk, rested])
+}
+menu dinner(people: 2) {
+  let base = make tinted
+  let warm = base |> steep(5 min)
+  serve main {
+    plate perPerson on SoupBowl { warm }
+  }
+}
