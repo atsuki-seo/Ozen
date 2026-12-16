@@ -359,18 +359,9 @@ void ozni_estimate_evaporation(struct sema *s, ozni_ctx *c, const ozni_project *
       !ival_divide(volume, rate.v, &away)) {
     return;
   }
-  ozni_est_sources risen = {0};
-  reading rising = {s, c, pr, &risen};
   ozni_ival rise;
-  if (rise_of(&rising, heat, parts, n, &rise)) {
-    if (ozni_ival_add(away, rise, &away) != OZNI_OK) {
-      return;
-    }
-    for (uint32_t k = 0; k < risen.n; k++) {
-      add_source(&out->used, risen.names[k]);
-    }
-  }
-  if (ozni_rat_cmp(ozni_rat_floor(time.lo), ozni_rat_ceil(away.hi)) <= 0) {
+  if ((rise_of(&r, heat, parts, n, &rise) && ozni_ival_add(away, rise, &away) != OZNI_OK) ||
+      ozni_rat_cmp(ozni_rat_floor(time.lo), ozni_rat_ceil(away.hi)) <= 0) {
     return;
   }
   out->found = true;
