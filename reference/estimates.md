@@ -15,15 +15,15 @@ reports.
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient whose estimated time starts after that of one already heated ends |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
-| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` a key that is no value of `Heat` or is written twice |
-| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime` or `waitLimit`, has a value of the wrong kind, dimension or value |
+| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` or `evaporationRate` a key that is no value of `Heat` or is written twice |
+| `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, has a value of the wrong kind, dimension or value |
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
-| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime` or `waitLimit`, whose lower end is not above 0 |
+| `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
 | `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize`, which no estimate reads, that is not a length above 0 |
-| `EST011` | `reversedData` | warning | a range of an `estimates` section, or a value of `riseTime` or `waitLimit`, written from high to low |
+| `EST011` | `reversedData` | warning | a range of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, written from high to low |
 | `EST012` | `cutSizeKey` | warning | a key of `nominalCutSize`, which no estimate reads, that is not a cut style written once |
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 | `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
@@ -84,7 +84,7 @@ the same rule when the volumes only overlap (below).
 
 The data of the estimates is the package `estimates` in [`estimates/`](../estimates/README.md),
 which `ozen` holds beside `std`, and the name `estimates` is reserved for it. Its names, such as
-`riseTime`, `waitLimit` or the sources it declares in `estimates/sources.ozen`, are seen only in
+`riseTime`, `evaporationRate`, `waitLimit` or the sources it declares in `estimates/sources.ozen`, are seen only in
 the estimates' places: the package's own modules, and the inside of an `estimates` section, of an
 ingredient or of an `extend ingredient`, whose values and annotations may name them (a section's
 `@source(cdcPreventingFoodPoisoning)`). Anywhere else a name of the package is a name no module
@@ -94,7 +94,7 @@ declares, `NAM001 undefined`, with the estimates on and off: `property limit = w
 `Heat`. An import of a module of the package, such as `import estimates.prelude.{waitLimit}`, is
 `NAM007 unknownModule`. So the data of the package decides no error of the language, whatever it
 holds. A project may declare a name the package declares: the definition is the project's own,
-seen as any of its names, and a project's `riseTime`, `waitLimit` or source replaces the
+seen as any of its names, and a project's `riseTime`, `evaporationRate`, `waitLimit` or source replaces the
 package's for the estimates (`EST007`, an info). An ingredient's data is its `estimates` section:
 
 <!-- file: taro.ozen -->
@@ -131,6 +131,11 @@ result ok errors=0 warnings=0 infos=0
 - `property riseTime` of the package gives, for each value of `Heat`, the time to bring a
   volume of liquid to the boil, such as `low: 8..15 min/L` (a `Time / Volume`). A project's
   `property riseTime` replaces the package's (`EST007`, an info).
+- `property evaporationRate` of the package gives, for each value of `Heat`, the volume an
+  uncovered pot loses in a time, such as `low: 2..8 ml/min` (a `Volume / Time`). Its values are
+  provisional: no source found gives them (`spec/sources/search-log.yaml`). A project's
+  `property evaporationRate` replaces the package's (`EST007`, an info), and a bundle keeps it
+  as it keeps `riseTime` and `waitLimit`.
 - `property waitLimit` of the package is the longest time a food with a `Hazard` ingredient may
   wait in waiting steps in a row, such as `2 h` (a `Time`). A project's `property waitLimit`
   replaces the package's (`EST007`, an info).
@@ -158,6 +163,8 @@ a property, are `EST012`. A key of `riseTime` that is no value of `Heat`, or tha
 (at its second), is `EST003`; a value of another kind or dimension, or a `riseTime` that is not
 a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
 from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
+`evaporationRate` is checked in the same way, with values of the dimension `Volume / Time`, and
+a value it refuses is not used either.
 A `waitLimit` of another kind or dimension is `EST004`, one whose lower end is not above 0
 `EST008`, and a range written from high to low `EST011`; such a limit is not used, and no wait
 is judged.
