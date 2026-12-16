@@ -1,0 +1,8 @@
+info EST007 estimatesOverride evaporation-rate-twice.ozen:2:1-2:92 args=["evaporationRate", "estimates.prelude"]: estimates override
+warning EST003 unknownEstimatesField evaporation-rate-twice.ozen:2:48-2:51 args=["evaporationRate", "low"]: unknown estimates field
+info SCH009 criticalPath evaporation-rate-twice.ozen:3:8-3:18 args=["3900 s"]: critical path
+info SCH009 criticalPath evaporation-rate-twice.ozen:7:8-7:20 args=["3900 s"]: critical path
+warning EST015 liquidBoilsAway evaporation-rate-twice.ozen:9:14-9:104 args=["simmer", "3600 s", "420..840 s"]: liquid boils away
+estimates version={{ESTIMATES_VERSION}} sources=provisional,unsourced
+result ok errors=0 warnings=2 infos=3
+exit 0
