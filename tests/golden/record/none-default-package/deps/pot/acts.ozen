@@ -1,0 +1,7 @@
+enum Shade { light, dark }
+action steep(x: Food, time: Time, cover: Shade? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}
+action tint(x: Food, time: Time, cover: Shade? = light) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot; takes time
+}

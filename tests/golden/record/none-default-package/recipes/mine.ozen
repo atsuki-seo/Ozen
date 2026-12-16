@@ -1,0 +1,11 @@
+import pot.acts.{steep, tint}
+
+recipe mine(servings: 2) {
+  ingredients {
+    milk: 200 ml
+    dashi: 200 ml
+  }
+  let steeped = steep(milk, 5 min)
+  let tinted = tint(dashi, 5 min)
+  let dish = mix([steeped, tinted])
+}
