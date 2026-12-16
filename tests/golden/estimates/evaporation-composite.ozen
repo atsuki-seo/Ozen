@@ -1,0 +1,18 @@
+// args: check
+action reduce(x: Food, time: Time in 0 s<..) -> x {
+  steps {
+    let reduced = x |> simmer(time, lid: uncovered)
+  }
+}
+action dryPot(x: Food, time: Time in 0 s<.., lid: Lid? = none) -> x<doneness: done> {
+  uses HeatSource<stovetop>, Pot
+  takes time @unattended
+}
+recipe viaComposite {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> combine |> reduce(258 min)
+}
+recipe noHeatParam {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> dryPot(258 min, lid: uncovered)
+}
