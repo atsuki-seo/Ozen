@@ -1,0 +1,6 @@
+error NAM001 undefined evaporation-name-hidden.ozen:3:14-3:29 args=["evaporationRate"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1
+error NAM001 undefined evaporation-name-hidden.ozen:3:14-3:29 args=["evaporationRate"]: undefined
+result error errors=1 warnings=0 infos=0
+exit 1
