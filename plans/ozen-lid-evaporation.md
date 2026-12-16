@@ -257,7 +257,14 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   warning, at the step. Nothing is reported: for a lid `covered` or not written (`none`); for a step with `until:`
   and no time (a step with a time and `until:` is judged by its written time); for a step without a free liquid, with
   a free liquid whose volume is unknown, whose heat has no usable value in `evaporationRate` (D11), or whose
-  arithmetic overflows; with the estimates off. With `--record`, the step is judged as without it (a written lid and
+  arithmetic overflows, the rise's included (an overflow of the rise is told apart from no rise: a heated leaf, no
+  cold liquid, or a heat that `riseTime` does not give add no rise and the step is judged without it); for a step
+  whose foods without the trait `Liquid` may weigh more than its free liquids hold, a gram counted as a millilitre
+  (the upper end of the summed mass of those whose mass is known above the lower end of the free liquids' volume):
+  such a pot is wet mostly with what its foods give out, as tomatoes do, which the ledger does not count, so the
+  estimates do not warn (P4-1); with the estimates off. `Oil` does not boil away: an oil is not a free liquid of the
+  volume `V`, though the rise still reads it; a `Sauce` stays a free liquid and a frozen liquid is neither a free
+  liquid nor a food of that mass. With `--record`, the step is judged as without it (a written lid and
   a written time are stated values). A step gets at most one `EST015`. A parameter named `lid` of another enum is no
   lid; a project's action with a parameter of the std's `Lid` under another name is judged. The request is made
   beside the call of `ozni_sema_written_time` (`core/src/sema.c:4830`), from the same written time and the food the
@@ -269,8 +276,8 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   the rise does not read it. A written `lid: none` is no lid. Example
   (with D11's values): an onion `cut(slice, 3 mm)` simmered uncovered with `500 ml` of water at `heat: low`: `V =
   500 ml`, `500 ml ÷ 2..8 ml/min = 62.5..250 min`, the rise `0.5 L × 8..15 min/L = 4..7.5 min`, `B = 66.5..257.5
-  min = 3990..15450 s`; for `258 min` (`15480 s`) it is `EST015 ["simmer", "15480 s", "3990..15450 s"]`; for `257.5
-  min` or `250..260 min`, nothing. The same onion already simmered (a heated pot): no rise, `B = 3750..15000 s`.
+  min = 3990..15450 s`; for `258 min` (`15480 s`) it is `EST015 ["simmer", "15480 s", "3960..15480 s"]` (`B` printed
+  rounded outward to whole minutes, D12); for `257.5 min` or `250..260 min`, nothing. The same onion already simmered (a heated pot): no rise, `B = 3750..15000 s`.
   (Decided by recommendation, 2026-12-16; reason: the owner's scope, "an uncovered `simmer` whose liquid is estimated
   to run out"; definite only, as `EST013` and `EST014` (plan 5's D11, D13), since the rate is provisional; a lid that
   is not written is not judged, as plan 5's D15 refused to state for a recipe what it did not write: the estimates
@@ -304,8 +311,11 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 ### D12. The code `EST015` [decided]
 
 - **Decision:** the registry gains `OZNI_DIAG(EST015, EST, liquidBoilsAway, WARNING)` after `EST014`
-  (`G-CORE-DIAG-APPEND`), with the arguments: the action, the written time and the boil-away time, both in whole
-  seconds rounded outward as `ASM010`'s (`ozni_estimate_seconds`). Its phrase, `diag-liquid-boils-away`: "{ $arg1 }
+  (`G-CORE-DIAG-APPEND`), with the arguments: the action, the written time in whole seconds rounded outward as
+  `ASM010`'s (`ozni_estimate_seconds`), and the boil-away time rounded outward with each end of a minute or more at a
+  whole minute and a shorter end at a whole second (`ozni_estimate_minutes`, P4-1), so that a renderer prints it in
+  the unit of a written time (`66..258 min`, not `3990..15450 s` beside `258 min`); the comparison still reads `B` to
+  the second, so the printed upper end may equal the written time (§8). Its phrase, `diag-liquid-boils-away`: "{ $arg1 }
   uncovered for { $arg2 } boils its liquid away, which lasts { $arg3 } by the estimates; cover the pot, add liquid, or
   shorten the time", and in Japanese the same; `renderers/lib/names.mjs` gives its arguments the kinds `['action', 'duration',
   'duration']` (`EST013`'s are `['action', 'ingredient', 'duration', 'duration']`, `:301`), with a case of `renderers/test/em-diag-kinds.test.mjs`; `core/tests/diag-names.txt` gains the
@@ -440,7 +450,11 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   P2-1 has no green golden and no line of `scripts/red-first-exceptions.txt`. `G-CORE-LANG-ITEMS` reads the record's
   coverage status `"uncovered"` (`core/src/record_out.c:109`) as a literal of the new std name (D6). Of the two
   goldens of S15, a covered `simmer` made to take half its time fails `state/simmer-lid` (its IR's times), while
-  `sched/simmer-lid` still passes: the schedule does not read the time that the break changed.
+  `sched/simmer-lid` as P2-1 wrote it still passed: its recipes were named `covered` and `uncovered`, which hid the
+  values of `Lid`, so both lids were `TYP015 ["Lid", "Definition"]`, no step read a lid, and the expected outputs
+  held the two errors. P4-1 named the recipes `coveredPot`, `uncoveredPot` and `unsaidPot`: the expected outputs have
+  no error and the break fails both goldens. No other golden the range adds names a recipe after a value of an enum
+  (`TYP015` with `Definition` in no other expected output the range adds).
 - `scripts/compare-outputs.py` shows at most 20 lines of a unified diff per part (`:286`), so a check of what
   differs cannot read its report; since plan 7 it takes for a run the one most specific line in the order exact,
   `* | PATH`, `CONTEXT | *`, `* | *` (`:498`), and the run counts only for that line (`found`, `:510`), so a line
@@ -539,13 +553,16 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 ### 4.1 An absent argument (D7)
 
 - **S1** With `--record`, a recipe's call that leaves out an argument whose parameter is optional with the default
-  `none` gets no `REC002` (a project's `steep(x: Food, time: Time, cover: Shade? = none)` called without `cover`).
+  `none` gets no `REC002` (a project's `steep(x: Food, time: Time, cover: Shade? = none)` called without `cover`), in a
+  recipe's body and in a menu's, for a dependency's action as for a project's, and for an optional `Time` that does
+  not give the step its time (`rest: Time? = none` beside `time: Time = 5 min`).
 - **S2** The record has no slot for that argument: `debug record` prints no line `argument %N cover`, and the record's
   JSON has no slot named `cover`; `G-API-SCHEMA` passes on `tests/golden/record`.
 - **S3** A default other than `none` of an optional type keeps its `REC002` and its slot with the origin
   `definition`: `time: Time? = 1 min` (`record/default-ranged`) and `flame: Flame = weak`
   (`record/default-every-dimension`) print as at the range start, and `mode: Cleanup = none` (a value `none` of an
-  enum that is not optional) keeps its `REC002`.
+  enum that is not optional) keeps its `REC002`, as do `cover: Tint? = pale`, a dependency's `cover: Shade? = light`
+  and the step's `time: Time = 5 min` beside `rest: Time? = none`.
 - **S4** A written `none` (`cover: none`) has the origin `stated` and no `REC002`.
 - **S5** Without `--record`, a call that leaves out such an argument gives no diagnostic, as at the range start.
 - **S74** A step's time parameter with the default `none` (`time: Time? = none`) keeps its `REC002` and its slot, and
@@ -590,10 +607,10 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 ### 4.4 Evaporation (D10, D12)
 
 - **S25** An onion `cut(slice, 3 mm)` simmered with `500 ml` of water at `heat: low`, `lid: uncovered`, for `258 min`
-  is `EST015 liquidBoilsAway ["simmer", "15480 s", "3990..15450 s"]`, a warning, at the step.
+  is `EST015 liquidBoilsAway ["simmer", "15480 s", "3960..15480 s"]`, a warning, at the step.
 - **S26** The same for `257.5 min` (the written time equal to `B`'s upper end) gives no `EST015`; with `555 ml` of
   water, whose `B`'s upper end is not a whole second (`277.5 min` and `8.325 min` of rise, `17149.5 s`), `17150 s`
-  gives no `EST015` and `17151 s` gives `EST015 ["simmer", "17151 s", "4428..17150 s"]`: the end is rounded up.
+  gives no `EST015` and `17151 s` gives `EST015 ["simmer", "17151 s", "4380..17160 s"]`: the end is rounded up.
 - **S27** The same for `250..260 min` (a written range whose lower end is below `B`'s upper end) gives no `EST015`.
 - **S28** The same with `lid: covered` gives no `EST015`.
 - **S29** The same without a lid, or with `lid: none` written, gives no `EST015`.
@@ -606,7 +623,7 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   `EST015`.
 - **S34** A step without a free liquid (an onion simmered alone) gives no `EST015`.
 - **S35** A step whose leaves are already heated adds no rise: the onion already simmered, with `500 ml` of water,
-  `lid: uncovered`, at low for `251 min` is `EST015 ["simmer", "15060 s", "3750..15000 s"]`; for `250 min`, nothing.
+  `lid: uncovered`, at low for `251 min` is `EST015 ["simmer", "15060 s", "3720..15000 s"]`; for `250 min`, nothing.
 - **S36** A step whose heat has no usable value in `evaporationRate` (a project's property without `high`, a step at
   `heat: high`) gives no `EST015`.
 - **S37** Without `evaporationRate` (the variants `no-properties` and `no-names` of the package; `empty` keeps the
@@ -618,6 +635,22 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   `EST015`; a kitchen whose heat source has a calibration gives the same `EST015` as without.
 - **S77** A bundle keeps a project's `evaporationRate`, and the bundle checked gives the project's `EST015` as the
   project does.
+- **S82** A step whose foods without the trait `Liquid` may weigh more than its free liquids hold, a gram counted as a
+  millilitre, is not judged: `1000 g` of tomato simmered uncovered with `100 ml` of water for `60 min` gives no
+  `EST015`, nor do `301 g` of tomato on `300 ml` or two onions (`300..500 g`) on `400 ml`; `200 g` or `300 g` of tomato
+  on `300 ml` for `200 min` is `EST015 ["simmer", "12000 s", "2340..9300 s"]`.
+- **S83** `Oil` does not boil away: a pot of an onion, `500 ml` of water and `100 ml` of oil is judged by the water,
+  with the rise of both (`260 min` is `EST015 ["simmer", "15600 s", "4020..15540 s"]`), and a pot of an onion and oil
+  alone is not judged.
+- **S84** `EST015` prints the boil-away time rounded outward with each end of a minute or more at a whole minute
+  (`3960..15480 s`, rendered `66–258 min`), and the written time in whole seconds; the comparison reads the
+  boil-away time to the second.
+- **S85** A project's action with a parameter of the std's `Lid` and none of the std's `Heat` is not judged, since
+  `evaporationRate` is keyed by the heat.
+- **S86** A composite action whose steps simmer uncovered gives the `EST015` of a call at the line of the step in
+  the action's body.
+- **S87** A dependency's `property evaporationRate` judges only the steps of a module that imports it; a project's
+  module that does not import it is judged by the package's rate.
 - **S39** A project's `property evaporationRate` replaces the package's: `EST007`, and the step is judged by the
   project's values.
 - **S40** A project's action whose parameter `lid` is of another enum gives no `EST015`; one whose parameter of the
@@ -630,10 +663,14 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 - **S44** When `EST015` is reported, the line `estimates version=… sources=…` names the rate's source (`provisional`
   at writing), and the JSON's `estimates.sources` holds it.
 - **S45** A volume or a rate whose division or sum overflows the rational arithmetic gives no `EST015` and no other
-  diagnostic of the estimates.
+  diagnostic of the estimates; so does a rise that overflows (a project's `riseTime` whose `high` upper end overflows
+  the rise of `500 ml`), while a heat that `riseTime` does not give adds no rise and the step is judged without it.
 - **S46** The registry has `EST015 liquidBoilsAway` (warning) after `EST014`, with its phrase in both languages, the
   kinds of its arguments in `renderers/lib/names.mjs`, and its row in `reference/diagnostics.md` and
-  `reference/estimates.md`.
+  `reference/estimates.md`. `G-CORE-DIAG-APPEND` refuses a commit that inserts a code before a later code of its
+  category: the parent's codes of each category are the first codes of that category in the commit; the four
+  commits of the history that did so are excused in `scripts/diag-order-exceptions.txt` with their reasons, and an
+  exception that excuses nothing fails (P4-1).
 
 ### 4.5 The property (D11)
 
@@ -677,6 +714,9 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 - **S81** An `except` line takes its place in the order of the lines: an exact line `CONTEXT | PATH` takes its run
   before a `* | PATH | except …` line, and a run that an `except` line takes and refuses is `differ:`, not passed on
   to a `CONTEXT | *` line of the same context.
+- **S88** An `except` line whose regular expression matches the empty text (`.*`) or may consume a line break (`\s`,
+  `[^a]`, `(?s).`) is a bad line of the comparison, named with its number (exit 1); the 27 `except` lines of §9 are
+  not refused.
 
 ### 4.8 Sources and documents (D14)
 
@@ -685,7 +725,9 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 - **S65** `G-STD-SOURCES` passes: each provisional value of `evaporationRate` has its search, and an accepted
   source's quote (a calculation's `basis`) holds its numbers.
 - **S66** `reference/estimates.md` describes the property, its checks and the model of `EST015` with an example that
-  runs, and `estimates/README.md` lists the property.
+  runs, and `estimates/README.md` lists the property. Each live code of `EST` has exactly one row of the table of
+  `reference/estimates.md`, with its name, no row names another code, and each `property` of
+  `estimates/prelude.ozen` is named in `reference/estimates.md` and `estimates/README.md` (`G-DOCS-ESTIMATES`, P4-1).
 - **S67** `reference/diagnostics.md`, `reference/ai-guide.md` and `reference/std.md` are as `tools/refgen/refgen.py`
   writes them (`G-DOCS-REFERENCE`).
 
@@ -724,6 +766,10 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   not change); `debug.definitions` and the paths of the definitions where they print the package, and, but the
   signatures, the registry with `EST015` (their line of Phase 2 gains the reasons); the new goldens by context,
   with their exact lines on the paths of the `except` lines (D3).
+- Phase 4 (P4-1): the fixes of the audit change only the outputs of goldens the range adds (`EST015`'s boil-away
+  time in whole minutes, no error in `sched/simmer-lid`, the cases added to `record/none-default` and
+  `estimates/evaporation-overflow`), whose lines of §9 already name them by context, and add new goldens by context,
+  with their exact lines on the paths of the `except` lines (D3).
 
 ### 4.11 Where the code goes
 
@@ -741,6 +787,12 @@ its liquid can last, the estimates say so with a warning, and that warning decid
 | D2 | `estimates/package.ozen`, `reference/estimates.md` (each line `estimates version=`), `cli/README.md`; `VERSION`, `stdlib/package.ozen`, `cli/README.md` (`scripts/bump-version.sh`) |
 
 `core/README.md` may name the lid and the request of `EST015`; it is in `G-LE-SURFACE`'s list.
+
+P4-1's fixes stay in the files above: `core/src/estimate.c`, `core/src/estimate.h`, `core/src/estimate_req.h`,
+`core/src/estimate_stage.c`, `core/src/state.c` and `core/src/lang_items.def` (`Oil`) for the core; its gates are
+scripts and documents outside `G-LE-SURFACE`'s folders: `scripts/rules_core.py`, `scripts/diag-order-exceptions.txt`
+(new), `scripts/rules_docs.py`, `scripts/rules_build.py`, `scripts/compare-outputs.py`, `scripts/es-oracle.py`,
+their self-tests, `ci/goals.tsv` (`G-DOCS-ESTIMATES`) and `docs/gates.md`.
 
 ---
 
@@ -882,7 +934,9 @@ n=$(gh release view v0.8.0 --json assets -q '.assets | length')
 `build.estimates-off`, `bundle.estimates-off`) and each command written in a golden with `--estimates off`. Both builds run on the inputs of P2's push only: an
 input added in Phase 3 may name `EST015` (`--allow liquidBoilsAway`), which P2's build refuses (`NAM017`), so it is
 held by its own goldens with the estimates off, not here. Before the phase gate P2 is recorded, the
-block has no `P2` and is not run.
+block has no `P2` and is not run. `G-LE-LANG` does not see the language's outputs with the estimates on, which also
+print the codes of `EST`: that they change only those codes is `G-API-ESTIMATES-LAYER`'s, which compares every
+input with the estimates on and off and with the package's variants (S42, S59).
 
 `G-LE-EST-VERSION` compares the package's definitions without their `source` declarations and annotations, as
 plan 7's `G-JR-EST-VERSION`; the new property makes them differ, so it wants the next minor.
@@ -910,6 +964,14 @@ plan 7's `G-JR-EST-VERSION`; the new property makes them differ, so it wants the
 | `G-REPO-VERSION` | `checks` | S72, S73: no literal version in a golden; the versions in step |
 | `G-REPO-RELEASE-PUBLISHED` | `publish` | S72: the release `v0.8.0` |
 | `G-VOCAB-FROZEN` | `lint` | `spec/vocab` unchanged (S69) |
+| `G-CORE-DIAG-APPEND` | `lint` | S46: no code inserted before a later code of its category; `scripts/diag-order-exceptions.txt` (P4-1) |
+| `G-DOCS-ESTIMATES` (new) | `lint` | S66: the rows of `EST` in `reference/estimates.md` and the properties in both documents (P4-1) |
+| `G-API-ESTIMATES-LAYER` | `checks` | S37: no `EST015` on `estimates/evaporation-uncovered` with the variants `no-properties` and `no-names` (P4-1) |
+| `G-REPO-SELFTESTS` | `checks` | S88: `test-compare-outputs.sh` `except-newline`, `except-empty-match`, `except-any`; the cases of `test-rules-core.sh`, `test-rules-docs.sh`, `test-rules-build.sh` and `test-es-oracle.sh` that P4-1 adds |
+
+`9c7a983b` (before the phase gate P2) changed a standing goal: `tests/props/std_copy.py`'s `shadows` leaves out of
+`G-CORE-PROPS`'s copy of the std a project that declares a name the copy uses, since `names/lid-local-enum`'s local
+`enum Lid` broke the property while the compiler was right; the goal's inputs went from 788 to 786.
 
 A failing test is not weakened; its cause is found, and a disagreement with §4 is fixed in §4 with its reason.
 
@@ -934,6 +996,7 @@ arithmetic of D10 for `EST015`), not copied from the build that passes.
 | `G-LE-EST-VERSION` | S73 | P4-3 |
 | `G-LE-SAME`, `G-LE-SURFACE`, `G-LE-PUBLIC`, `G-LE-TIME` at each gate | S17, S68–S71 | every gate |
 | `G-LE-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | S72 | P4-4 |
+| red golden `estimates/evaporation-released-liquid` (S82, S83) and the oracle's cases of a pot's food and oil with `test-es-oracle.sh` `evaporation-released-judged` and `evaporation-oil-evaporates`; the case of a rise that overflows added to `estimates/evaporation-overflow` (S45); the expected outputs of `EST015` in whole minutes, `em-diag-kinds.test.mjs` and the oracle (S84); `sched/simmer-lid` without the recipes that hid `Lid` (S15); green goldens `bundle/estimates-evaporation-bundled` (S77), `estimates/evaporation-composite` (S85, S86), `estimates/evaporation-rate-twice-reversed` (S52), `estimates/evaporation-dep-rate` (S87), `record/none-default-package` and the cases added to `record/none-default` (S1, S3); `test-rules-core.sh` (S46), `test-rules-docs.sh` (S66), `test-compare-outputs.sh` (S88), `test-rules-build.sh` (S37) | S1, S3, S15, S37, S45, S46, S52, S66, S77, S82–S88 | P4-1 |
 
 The machine checks cover the record's rule, the lid, the model, the property, the layer, the documents and the
 release; §8 holds what a person reads: the words of the lid and of `EST015`, whether the provisional rates are
@@ -965,7 +1028,7 @@ plausible, and the choice of judging only a written lid.
 | S12 | bounds | golden `argcheck/lid-values` | type `lid` as `Heat?` | P2-1 |
 | S13 | bounds | golden `argcheck/lid-values` | type `lid` as `String?` | P2-1 |
 | S14 | not applied | golden `actions/lid-only-simmer` (each of the six actions) | add `lid` to `boilFromCold` | P2-1 |
-| S15 | not applied | goldens `state/simmer-lid`, `sched/simmer-lid` (with the estimates on and off) | make a covered `simmer` take half its time | P2-1 |
+| S15 | not applied | goldens `state/simmer-lid`, `sched/simmer-lid` (with the estimates on and off; 0 errors, its recipes named `coveredPot`, `uncoveredPot` and `unsaidPot` since P4-1) | make a covered `simmer` take half its time | P2-1, P4-1 |
 | S16 | path | golden `names/lid-local-enum` | resolve `simmer`'s `Lid` in the project | P2-1 |
 | S17 | data | `G-LE-SAME`; S17's `git diff --diff-filter=M` lists only the five files | write `lid: covered` in `samples/T2/misoSoup.ozen` | every gate |
 | S18 | normal | `lid-text.test.mjs` (the values `stepValues` gives) | give a food's kind only | P2-2 |
@@ -995,7 +1058,7 @@ plausible, and the choice of judging only a written lid.
 | S39 | path | goldens `estimates/evaporation-override`, `estimates/evaporation-rate-faults` (`EST007`) | read the package's property only | P3-1, P3-2 |
 | S40 | path | golden `estimates/evaporation-other-enum` | find the lid by the parameter's name | P3-2 |
 | S41 | path | golden `estimates/evaporation-levels`; `G-API-EMIT-SAME` | report `EST015` at the level `ERROR` | P3-2 |
-| S42 | not applied | golden `estimates/evaporation-same` (the IR's amounts equal, covered and uncovered) | lower the liquid's volume in the ledger | P3-2 |
+| S42 | not applied | golden `estimates/evaporation-same` (the IR's amounts equal, covered and uncovered); `G-API-ESTIMATES-LAYER` (every input with the estimates on and off) | lower the liquid's volume in the ledger | P3-2 |
 | S43 | path | golden `estimates/evaporation-menu` | make the request only in a recipe's own run | P3-2 |
 | S44 | data | golden `estimates/evaporation-json` (`estimates.sources`) | leave the rate's source out of `ozni_estimates_note` | P3-2 |
 | S45 | bounds | golden `estimates/evaporation-overflow` | ignore the status of `ozni_ival_div` | P3-2 |
@@ -1012,7 +1075,7 @@ plausible, and the choice of judging only a written lid.
 | S56 | data | `G-STD-PHRASES` | leave `property-evaporation-rate` out of `phrases/ja.ftl` | P3-1 |
 | S57 | data | `G-CORE-LANG-ITEMS` (the allow line of `uncovered` names `record_out.c` only, §3); `test-check-lang-items.sh` `allow-other-file` | write `"uncovered"` in `core/src/sema.c` | P3-2 |
 | S58 | path | `test-check-estimates-layer.sh` `no-properties-evaporation`; `G-API-ESTIMATES-LAYER` | leave `evaporationRate` out of `PROPERTY` | P3-1 |
-| S59 | path | `G-LE-LANG` | report `EST015` with the estimates off | P3-3, P4-2 |
+| S59 | path | `G-LE-LANG`; `G-API-ESTIMATES-LAYER` (the outputs with the estimates on, which `G-LE-LANG` does not read) | report `EST015` with the estimates off | P3-3, P4-2 |
 | S60 | path | `G-EST-ORACLE`; `test-es-oracle.sh` `evaporation-broken` | leave the rise out of the core's `B` | P3-2 |
 | S78 | data | `G-EST-ORACLE`; `test-es-oracle.sh` `evaporation-rates-unordered` | write the package's `high` as `40..60 ml/min` | P3-1 |
 | S79 | not applied | §5.2's command on copies of the samples and renderer inputs | judge `until:` steps by their estimated time | P3-2 |
@@ -1026,6 +1089,22 @@ plausible, and the choice of judging only a written lid.
 | S71 | time | `G-LE-TIME` | build the range end with `-O0` | every gate |
 | S72 | path | `G-LE-RELEASE`; `G-REPO-RELEASE-PUBLISHED` | tag before `scripts/bump-version.sh` | P4-4 |
 | S73 | data | `G-LE-EST-VERSION`; `G-REPO-VERSION` | add the property and leave the version | P4-3 |
+| S1 | path | golden `record/none-default` (a menu's body; `rest: Time? = none`), golden `record/none-default-package` (a dependency's action) | exempt only the actions of the recipe's own module | P4-1 |
+| S3 | not applied | golden `record/none-default` (`cover: Tint? = pale`, the step's `time: Time = 5 min`), golden `record/none-default-package` (`cover: Shade? = light`) | exempt every optional parameter | P4-1 |
+| S37 | not applied | `G-API-ESTIMATES-LAYER` (the variants on `estimates/evaporation-uncovered`); `test-rules-build.sh` `api-estimates-layer-no-properties-keeps-rate`, `-no-names-keeps-rate`, `-no-est015` | leave `evaporationRate` out of `PROPERTY` | P4-1 |
+| S45 | bounds | golden `estimates/evaporation-overflow` (`slowRise`: a `riseTime` whose `high` overflows the rise) | read an overflow of the rise as no rise | P4-1 |
+| S46 | data | `G-CORE-DIAG-APPEND` (the order of each category); `test-rules-core.sh` `diag-append-inserted-in-category`, `diag-append-inserted-excused`, `diag-append-excuse-unused`, `diag-append-other-category-after` | insert `EST015` before `EST014`; compare the whole file's order instead of each category's | P4-1 |
+| S52 | not applied | golden `estimates/evaporation-rate-twice-reversed` | use the first value of a key written twice | P4-1 |
+| S66 | documents | `G-DOCS-ESTIMATES`; `test-rules-docs.sh` `estimates-docs-row-missing`, `-row-twice`, `-row-name`, `-row-retired`, `-property-readme`, `-property-reference` | leave the table row of `EST015` out; drop `evaporationRate` from `estimates/README.md` | P4-1 |
+| S77 | path | golden `bundle/estimates-evaporation-bundled` (the bundled file checked) | read the package's `evaporationRate` in place of the module's | P4-1 |
+| S82 | not applied | golden `estimates/evaporation-released-liquid` (`tomatoPot`, `heavierPot`, `twoOnions`); `G-EST-ORACLE` (`501 g` of onion); `test-es-oracle.sh` `evaporation-released-judged` | judge every pot whatever its food weighs | P4-1 |
+| S82 | bounds | golden `estimates/evaporation-released-liquid` (`evenPot`: `300 g` on `300 ml` is judged; `twoOnions`: a mass that may exceed); `G-EST-ORACLE` (`500 g` of onion) | skip a pot whose mass equals its liquid; skip only a mass whose lower end is above the liquid's upper end | P4-1 |
+| S83 | normal | golden `estimates/evaporation-released-liquid` (`oiledPot`, `oilOnly`); `G-EST-ORACLE` (the pot with oil); `test-es-oracle.sh` `evaporation-oil-evaporates` | count oil as boiling away | P4-1 |
+| S84 | data | the goldens that print `EST015`; `em-diag-kinds.test.mjs`; `G-EST-ORACLE` | print the boil-away time with `ozni_estimate_seconds` | P4-1 |
+| S85 | not applied | golden `estimates/evaporation-composite` (`noHeatParam`) | read the heat as `low` when the action has no `Heat` | P4-1 |
+| S86 | path | golden `estimates/evaporation-composite` (`viaComposite`) | report the composite's `EST015` at the recipe's call | P4-1 |
+| S87 | path | golden `estimates/evaporation-dep-rate` | read a dependency's `evaporationRate` for every module | P4-1 |
+| S88 | bounds | `test-compare-outputs.sh` `except-newline`, `except-empty-match`, `except-any` | drop the test of a line break; drop the test of the empty text | P4-1 |
 
 The coverage check (after P0-1 and at P4-1; nothing and 0):
 
@@ -1059,6 +1138,29 @@ medium, 13 low). 25 were taken; one is answered:
 - Answered (26): a line `* | PATH` for a path that prints the definitions and the IR together (`check.emit-all`,
   `check.mask-*`) accepts any change of the IR in it — the same context's `check.emit-ir` and `debug.ir` are
   `except` lines, which fail on any IR change but the lid, so a change of the IR is still reported there.
+
+The audit of P4-1 (2026-12-16, a subagent that read §1, §4, §8, the lists of §3 and §4.10, the goldens and cases
+written, and ran probes on a build of the range) gave 18 findings (2 high, 5 medium, 9 low, and 2 checks that ran at
+no gate). Each fault was fixed with its test first; each finding is a row of the table above or answered here:
+
+- High: `sched/simmer-lid` checked nothing, its recipes `covered` and `uncovered` hiding the values of `Lid` (1):
+  the recipes renamed, the expected outputs with no error, S15's row, §3; no other golden the range adds hides a value
+  of an enum. A pot of `1000 g` of tomato and `100 ml` of water was `EST015` (2): D10, S82, S83, R4, §8, the golden
+  `estimates/evaporation-released-liquid` and the oracle's cases.
+- Medium: a rise that overflows was read as no rise (3): D10, S45. A bundled file checked (4): S77's row. The
+  variants without `evaporationRate` ran at no gate (5): S37's row, `G-API-ESTIMATES-LAYER`. `EST015`'s text mixed
+  minutes and seconds (6): D12, S84, §8. `G-LE-LANG` does not read the outputs with the estimates on (7): §5, the
+  rows of S42 and S59.
+- Low: an absent argument in a menu's body, of a dependency's action, of an optional `Time` that is not the step's
+  time, and an optional default that is a value (8): S1, S3. A key written twice in the other order (9): S52. A
+  `Lid` without a `Heat` (10): S85. A composite action's `simmer` (11): S86. A dependency's `evaporationRate` (12):
+  S87. `render` beside the paths of R8 (13): R8. `9c7a983b` (14): §5.1. An `except` line whose pattern matches a line
+  break or anything (15): S88.
+- Gates: the order of the registry in its history (16): S46, `G-CORE-DIAG-APPEND`. The rows of `EST` and the
+  properties in the estimates' documents (17): S66, `G-DOCS-ESTIMATES`.
+- Answered (18): an `except` pattern that matches any text that is not empty (`.+`) is not refused by S88's rule;
+  the 27 lines of §9 are plain texts, and a wider rule would need to guess which patterns are too wide, so it is
+  left for a later plan that writes a pattern of that kind.
 
 ---
 
@@ -1147,6 +1249,8 @@ P3-1 adds.
 ## 8. Handed to the user
 
 - The words a cook reads for the lid, in English and Japanese (D9: `Cover and simmer …`, `Simmer … uncovered …`, `ふたをして`, `ふたをせずに`), and for `EST015` (D12); that the sentences are chosen by the lid is pinned by `lid-text.test.mjs` — Reason a command cannot decide: whether a sentence reads well to a cook is a person's reading.
+- Whether `EST015` reads well with its boil-away time in whole minutes (D12, S84): `simmer uncovered for 258 min boils its liquid away, which lasts 66–258 min by the estimates`; the comparison reads the time to the second (`257.5 min`), so the printed upper end may equal the written time; the alternative is to compare with the printed upper end, which drops the warnings within its last minute — Reason a command cannot decide: whether a sentence reads well to a cook is a person's reading, and the alternative changes the model the goldens of S25 and S26 pin.
+- Whether D10's rule for a pot whose liquid comes from its food is the right line (S82: the foods without `Liquid` that may weigh more than the liquids, a gram as a millilitre; S83: oil does not boil away): a pot of less food than liquid whose food gives out water may still be warned, and one of more food than liquid that gives out little is not — Reason a command cannot decide: how much water a food gives out in a pot is a datum no source of the plan gives, and where the line falls is a choice of how wary the estimates are.
 - Whether D11's provisional rates (`low: 2..8`, `medium: 5..15`, `high: 10..30 ml/min`) are plausible for a home pot, and each source P3-1 accepts or refuses; their order and their bound by `riseTime` are `G-EST-ORACLE`'s (S78) — Reason a command cannot decide: `G-STD-SOURCES` checks that a quote or a calculation's `basis` holds the numbers, not that the numbers describe a home kitchen's pot or that a page is a guide in plan 7's sense.
 - Whether a lid that is not written should be judged as uncovered (D10's alternative: at D11's rates it adds no warning to any sample or renderer input, S79, but it states for a recipe a lid it did not write) — Reason a command cannot decide: it is a choice of what the estimates may assume, not a fact an output shows.
 - Whether a later plan gives the lid to `boilFromCold` or a value `ajar`, or lets a covered pot shorten the rise (D5) — Reason a command cannot decide: each needs a datum no source gives yet, and the scope is the owner's choice.
@@ -1175,7 +1279,7 @@ and §5 directly.
 - Phase gate P0: push `3cd41561` (the start); ci.yml run 49679327300 and agents.yml run 49679327468 succeeded.
 - Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-LE-SAME` `compare: 2508 contexts, 78873 runs, 0 differ, 21 allowed, 0 stale`; `G-LE-SURFACE` `surface: 0 0 0`; `G-LE-TIME` `time: ok`; `G-LE-PUBLIC` `public: 0 0`; push `cf3d3f9c`; ci.yml run 49684461659 and agents.yml run 49684461652 succeeded.
 - Phase gate P2: `push-local: 52 goals, 52 passed, 0 failed, 11 not run` (after `9c7a983b`, which leaves out of `G-CORE-PROPS`'s std copy a project that declares a name the copy uses: `names/lid-local-enum`'s local `enum Lid` broke it while the compiler was right); `G-LE-SAME` `compare: 2514 contexts, 79140 runs, 0 differ, 16326 allowed, 0 stale`; `G-LE-SURFACE` `surface: 0 0 0`; `G-LE-TIME` `time: ok`; `G-LE-PUBLIC` `public: 0 0`; push `9c7a983b0056fe785b27e605286a08c1f906e6fa`; ci.yml run 49694873138 and agents.yml run 49694873146 succeeded.
-- Changed output: tests/golden/record/none-default.ozen | * | new golden: with the record checks on, a project's `steep` that leaves out `cover: Shade? = none` gets no `REC002` (the range start gives `REC002 ["steep", "cover", "none"]`); `time: Time? = 1 min`, `mode: Cleanup = none` and a step's `time: Time? = none`, with `until:` and without, keep theirs; only the paths that run with the record checks differ (D7, S1, S3, S74)
+- Changed output: tests/golden/record/none-default.ozen | * | new golden: with the record checks on, a project's `steep` that leaves out `cover: Shade? = none` gets no `REC002` (the range start gives `REC002 ["steep", "cover", "none"]`); `time: Time? = 1 min`, `mode: Cleanup = none`, `cover: Tint? = pale` and a step's time, `time: Time? = none` with `until:` and without or `time: Time = 5 min`, keep theirs, while `rest: Time? = none` and a menu's `steep` get none; only the paths that run with the record checks differ (D7, S1, S3, S74)
 - Changed output: tests/golden/record/none-default-origin.ozen | * | new golden: with the record checks on, the record has no slot `argument %N cover` for a `cover: Shade? = none` left out (the range start gives it the origin `definition`) and no `REC002` for it; a written `cover: none` stays `stated` and an `until:` step's `time: Time? = none` stays `definition`; only the paths that run with the record checks differ (D7, S2, S4, S74)
 - Changed output: tests/golden/record/none-default-plain.ozen | * | new golden: its own run, without `--record`, is the same at the range start; the comparison's paths that turn the record checks on lose the `REC002` and the record slot of `cover: Shade? = none` left out, as `record/none-default` (D7, S5)
 - Changed output: * | check.emit-signatures | the std's definitions print enum Lid and simmer's parameter lid: Lid? = none (D6, D8, S7)
@@ -1267,15 +1371,15 @@ and §5 directly.
 - Changed output: tests/golden/estimates/evaporation-rate-faults | check.emit-ir | new golden: a project's evaporationRate with a key that is no value of Heat, a key twice, a value of another dimension, a lower end of 0, a range from high to low and a value that is no record gives EST003, EST004, EST008, EST011 and EST007; the range start gives no diagnostic (D11, S39, S48-S51)
 - Changed output: tests/golden/estimates/evaporation-rate-faults | check.emit-steps | new golden: a project's evaporationRate with a key that is no value of Heat, a key twice, a value of another dimension, a lower end of 0, a range from high to low and a value that is no record gives EST003, EST004, EST008, EST011 and EST007; the range start gives no diagnostic (D11, S39, S48-S51)
 - Changed output: tests/golden/estimates/evaporation-rate-faults | debug.ir | new golden: a project's evaporationRate with a key that is no value of Heat, a key twice, a value of another dimension, a lower end of 0, a range from high to low and a value that is no record gives EST003, EST004, EST008, EST011 and EST007; the range start gives no diagnostic (D11, S39, S48-S51)
-- Changed output: tests/golden/bundle/estimates-evaporation | * | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | check.emit-ir | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | check.emit-steps | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | check.json.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | debug.ir | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | debug.ir.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | build | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | build.sarif | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
-- Changed output: tests/golden/bundle/estimates-evaporation | build.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 990..1950 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | * | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | check.emit-ir | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | check.emit-steps | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | check.json.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | debug.ir | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | debug.ir.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | build | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | build.sarif | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation | build.estimates-off | new golden: a bundle keeps a project's evaporationRate, which replaces the package's (EST007) and gives the project's EST015 with 960..1980 s (P3-2); the range start gives NAM013 unknownArgument and NAM001 for the lid, and its bundle stops at the error (D11, D12, S39, S77)
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | * | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | build | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | build.estimates-off | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
@@ -1285,12 +1389,12 @@ and §5 directly.
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | check.json.estimates-off | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | debug.ir | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
 - Changed output: tests/golden/estimates/evaporation-heat-missing.ozen | debug.ir.estimates-off | new golden: a heat without a value in a project's evaporationRate gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S36)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | * | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.emit-ir | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.emit-steps | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.json.estimates-off | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | debug.ir | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
-- Changed output: tests/golden/estimates/evaporation-heated.ozen | debug.ir.estimates-off | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3750..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | * | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.emit-ir | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.emit-steps | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | check.json.estimates-off | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | debug.ir | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
+- Changed output: tests/golden/estimates/evaporation-heated.ozen | debug.ir.estimates-off | new golden: a pot already simmered adds no rise, 251 min is EST015 with 3720..15000 s and 250 min nothing; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S35)
 - Changed output: tests/golden/estimates/evaporation-json.ozen | * | new golden: with EST015 the JSON's estimates.sources names provisional; the range start gives NAM013 unknownArgument and NAM001 for the lid (D12, S44)
 - Changed output: tests/golden/estimates/evaporation-json.ozen | build | new golden: with EST015 the JSON's estimates.sources names provisional; the range start gives NAM013 unknownArgument and NAM001 for the lid (D12, S44)
 - Changed output: tests/golden/estimates/evaporation-json.ozen | build.estimates-off | new golden: with EST015 the JSON's estimates.sources names provisional; the range start gives NAM013 unknownArgument and NAM001 for the lid (D12, S44)
@@ -1351,21 +1455,21 @@ and §5 directly.
 - Changed output: tests/golden/estimates/evaporation-other-enum.ozen | check.json.estimates-off | new golden: a project's lid of its own enum gives no EST015 and a parameter of the std's Lid named cover gives EST015; the range start has no std Lid and gives NAM001 for it (D10, S40)
 - Changed output: tests/golden/estimates/evaporation-other-enum.ozen | debug.ir | new golden: a project's lid of its own enum gives no EST015 and a parameter of the std's Lid named cover gives EST015; the range start has no std Lid and gives NAM001 for it (D10, S40)
 - Changed output: tests/golden/estimates/evaporation-other-enum.ozen | debug.ir.estimates-off | new golden: a project's lid of its own enum gives no EST015 and a parameter of the std's Lid named cover gives EST015; the range start has no std Lid and gives NAM001 for it (D10, S40)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | * | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.emit-ir | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.emit-steps | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.json.estimates-off | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | debug.ir | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-overflow.ozen | debug.ir.estimates-off | new golden: a rate or a sum of volumes that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | * | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | build | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | build.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | build.sarif | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | check.emit-ir | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | check.emit-steps | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | check.json.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | debug.ir | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
-- Changed output: tests/golden/estimates/evaporation-override.ozen | debug.ir.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 990..1950 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | * | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.emit-ir | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.emit-steps | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | check.json.estimates-off | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | debug.ir | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-overflow.ozen | debug.ir.estimates-off | new golden: a rate, a sum of volumes or a rise that overflows gives no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S45)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | * | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | build | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | build.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | build.sarif | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | check.emit-ir | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | check.emit-steps | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | check.json.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | debug.ir | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
+- Changed output: tests/golden/estimates/evaporation-override.ozen | debug.ir.estimates-off | new golden: a project's evaporationRate replaces the package's (EST007) and gives EST015 with 960..1980 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S39)
 - Changed output: tests/golden/estimates/evaporation-per-step.ozen | * | new golden: two uncovered steps of 200 min in a row on 500 ml are each judged alone and give no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S75)
 - Changed output: tests/golden/estimates/evaporation-per-step.ozen | build | new golden: two uncovered steps of 200 min in a row on 500 ml are each judged alone and give no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S75)
 - Changed output: tests/golden/estimates/evaporation-per-step.ozen | build.estimates-off | new golden: two uncovered steps of 200 min in a row on 500 ml are each judged alone and give no EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S75)
@@ -1433,12 +1537,12 @@ and §5 directly.
 - Changed output: tests/golden/estimates/evaporation-two-liquids.ozen | check.json.estimates-off | new golden: 300 ml of water and 200 ml of dashi are summed and give one EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S38)
 - Changed output: tests/golden/estimates/evaporation-two-liquids.ozen | debug.ir | new golden: 300 ml of water and 200 ml of dashi are summed and give one EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S38)
 - Changed output: tests/golden/estimates/evaporation-two-liquids.ozen | debug.ir.estimates-off | new golden: 300 ml of water and 200 ml of dashi are summed and give one EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S38)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | * | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.emit-ir | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.emit-steps | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.json.estimates-off | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | debug.ir | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
-- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | debug.ir.estimates-off | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3990..15450 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4428..17150 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | * | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.emit-ir | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.emit-steps | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | check.json.estimates-off | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | debug.ir | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
+- Changed output: tests/golden/estimates/evaporation-uncovered.ozen | debug.ir.estimates-off | new golden: 500 ml of water simmered uncovered at low for 258 min is EST015 ["simmer", "15480 s", "3960..15480 s"], 257.5 min and 250..260 min give nothing, and with 555 ml 17150 s gives nothing and 17151 s EST015 with 4380..17160 s; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S25-S27)
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | * | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | build | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | build.estimates-off | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
@@ -1448,6 +1552,43 @@ and §5 directly.
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | check.json.estimates-off | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | debug.ir | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
 - Changed output: tests/golden/estimates/evaporation-until-timed.ozen | debug.ir.estimates-off | new golden: a step with 258 min and until: is judged by its written time, EST015; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S32)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | * | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | build | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | build.estimates-off | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | build.sarif | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | check.emit-ir | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | check.emit-steps | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | check.json.estimates-off | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | debug.ir | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/bundle/estimates-evaporation-bundled.ozen | debug.ir.estimates-off | new golden: a bundled file whose module declares evaporationRate, checked, gives the project's EST015 at the project's rate; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S77)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | * | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | check.emit-ir | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | check.emit-steps | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | check.json.estimates-off | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | debug.ir | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-composite.ozen | debug.ir.estimates-off | new golden: a composite action's uncovered simmer gives its EST015 at the step in the action's body, and an action with a Lid and no Heat is not judged; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S85, S86)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | * | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | build | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | build.estimates-off | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | build.sarif | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | check.emit-ir | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | check.emit-steps | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | check.json.estimates-off | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | debug.ir | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-dep-rate | debug.ir.estimates-off | new golden: a dependency's evaporationRate judges only the module that imports it; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S87)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | * | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | check.emit-ir | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | check.emit-steps | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | check.json.estimates-off | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | debug.ir | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | debug.ir.estimates-off | new golden: neither value of a key of evaporationRate written twice is used, the first one either; the range start gives NAM013 unknownArgument and NAM001 for the lid (D11, S52)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | * | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | check.emit-ir | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | check.emit-steps | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | check.json.estimates-off | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | debug.ir | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/estimates/evaporation-released-liquid.ozen | debug.ir.estimates-off | new golden: a pot whose food may weigh more than its liquid is not judged and oil does not boil away, so 1000 g of tomato on 100 ml of water gives no EST015 and 200 g on 300 ml gives one; the range start gives NAM013 unknownArgument and NAM001 for the lid (D10, S82, S83)
+- Changed output: tests/golden/record/none-default-package | * | new golden: with the record checks on, a dependency's action that leaves out cover: Shade? = none gets no REC002 and one whose cover defaults to light keeps it; only the paths that run with the record checks differ (D7, S1, S3)
 
 ---
 
@@ -1463,16 +1604,20 @@ and §5 directly.
   parameter `X? = none` loses it; no input of the repository has one (§3), and S1 pins the new behaviour.
 - **R4. A false warning**: a recipe that simmers uncovered for hours with little liquid on purpose (a reduction) gets
   `EST015`. It is a warning of the estimates, definite only, and `@allow(liquidBoilsAway)` or `lid: covered` says
-  otherwise; no sample writes a lid.
+  otherwise; no sample writes a lid. A pot whose liquid comes from its foods (tomatoes, which give out water the
+  ledger does not count) was a false warning the audit of P4-1 found: a step whose foods without `Liquid` may weigh
+  more than its liquids is not judged (D10, S82), and oil, which does not boil away, is not counted (S83). A pot of
+  less food than liquid whose food still gives out water may still be warned.
 - **R5. No source is found**: P3-1 may accept none; the search is still recorded, the values stay provisional, and
   `G-STD-SOURCES` passes with the search (D14).
 - **R6. The evaluation is not run**: the campaign's tables are those of plan 7's end; a later plan that rewrites the
   samples with a lid runs them again.
 - **R7. The release's CI time**: the tag's `ci.yml` run must succeed before `release.yml` publishes (its `publish` job
   waits, `scripts/check-ci-green.sh --wait`); since plan 6 the longest job takes about 11 minutes, within the wait.
-- **R8. A path that prints the definitions and the IR together** (`check.emit-all`, `check.mask-*`) is allowed by
-  path, so a change of the IR in it is not refused there; the same context's `check.emit-ir` and `debug.ir` are
-  `except` lines and refuse it (§5.3, the audit's finding 26).
+- **R8. A path that prints the definitions and the IR together** (`check.emit-all`, `check.mask-*`, and `render`,
+  whose renderer's input holds the definitions and the steps) is allowed by path, so a change of the IR in it is not
+  refused there; the same context's `check.emit-ir` and `debug.ir` are `except` lines and refuse it (§5.3, the audit's
+  finding 26).
 - **R9. Plan 7 changed the facts**: plan 7's Phase 4 and Phase 5 landed after this draft; P0-1 took §3 again at the
   range start and corrected the line numbers and counts that moved (§3's first item); a fact that moves later is
   corrected where a task finds it.
