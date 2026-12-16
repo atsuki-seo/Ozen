@@ -123,7 +123,7 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   `CONTEXT | *` line for the other paths, and a `CONTEXT | *` line that no run counts for is stale and is left out.
   The lid's lines of §9 use it, path by path, so that the 427 contexts whose arguments print the lid (§3) are each
   checked to differ only by it. `G-LE-SURFACE` wants no change in the folders the plan does not touch and, in `core/`,
-  none outside the files of §4.9. `G-LE-LANG` compares the phase gate P2's push with `HEAD` on the paths with the
+  none outside the files of §4.11. `G-LE-LANG` compares the phase gate P2's push with `HEAD` on the paths with the
   estimates off (D13). `G-LE-TIME` times the range start on its own inputs. The plan's goals run by hand at the tasks
   and the phase gates; none is a row of `ci/goals.tsv`, and they leave with this file. (Decided by recommendation,
   2026-12-16; reason: the form of plan 7's D3, which ran green through its gates; a line `* | debug.ir` alone would
@@ -502,8 +502,8 @@ its liquid can last, the estimates say so with a warning, and that warning decid
   default `none` is seen there (the value `V_ENUM` named `none`, as `core/src/sema.c:4417` reads it, or the default's
   node); that no output of the range start's inputs changes (`G-LE-SAME` with only the new goldens' lines).
 - P2-1: that `G-STD-LISTS`, `G-STD-STATIC` and `G-VOCAB-CHECK` ask nothing for `enum Lid` (if one does, its list gains
-  the line in the same task); that the outputs differ only as the prototype's (§3); a file outside §4.9 that the
-  change needs is added to §4.9 and to `G-LE-SURFACE` with its reason.
+  the line in the same task); that the outputs differ only as the prototype's (§3); a file outside §4.11 that the
+  change needs is added to §4.11 and to `G-LE-SURFACE` with its reason.
 - P2-2: that the renderer's `node.args` holds the name `none` for a `lid` not written, so `$lid-kind` falls to the
   other branch; that `renderers/test/expected` does not change.
 - P3-2: whether `std_heat`'s check of the type sees through `?` (a parameter `lid: Lid?`) or needs `base_type`; that
