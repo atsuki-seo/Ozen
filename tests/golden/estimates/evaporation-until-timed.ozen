@@ -1,0 +1,5 @@
+// args: check
+recipe timedUntil {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(258 min, until: doneness >= done, lid: uncovered)
+}
