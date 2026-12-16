@@ -1,0 +1,24 @@
+info EST007 estimatesOverride recipes/soup.ozen:1:1-1:50 args=["evaporationRate", "estimates.prelude"]: estimates override
+info SCH009 criticalPath recipes/soup.ozen:3:8-3:12 args=["3900 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result ok errors=0 warnings=0 infos=2
+exit 0
+bundle {
+  std: "{{STD_VERSION}}"
+  estimates: "{{ESTIMATES_VERSION}}"
+  entry: soup
+  from: book "1.0.0"
+}
+
+module book.recipes.soup {
+property evaporationRate = { low: 20..40 ml/min }
+
+recipe soup {
+  ingredients {
+    onion: 1 pcs
+    water: 500 ml
+  }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+}
+}
+exit 0
