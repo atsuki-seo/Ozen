@@ -133,6 +133,8 @@ r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property waitLimit = 2 h' > "$r/stdli
 expect estimates-separate-wait-limit "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property riseTime = { low: 10 min/L }' > "$r/stdlib/a.ozen"; commit "$r"
 expect estimates-separate-rise-time "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property evaporationRate = { low: 2..8 ml/min }' > "$r/stdlib/a.ozen"; commit "$r"
+expect estimates-separate-evaporation "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
 r=$(new_repo)
 expect estimates-separate-empty-input "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
 
