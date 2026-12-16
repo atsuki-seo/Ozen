@@ -310,6 +310,29 @@ def std_check_codes(r):
     r.none("check lines whose code or name differs from the std's", docs, wrong)
 
 
+def estimates_docs(r):
+    """reference/estimates.md has one row for each live code of EST, with its name, and none for another code; each
+    property of the estimates' package is named in reference/estimates.md and estimates/README.md."""
+    retired = {l.strip() for l in rulelib.lines("core/tests/diag-retired.txt") if l.strip() and l.strip()[0] != "#"}
+    live = {m.group(1): m.group(2) for m in (re.match(r"\s*OZNI_DIAG\((EST[0-9]{3}),\s*EST,\s*([A-Za-z0-9_]+),", l)
+                                              for l in rulelib.lines("core/src/diag_codes.def"))
+            if m and m.group(1) not in retired}
+    reference = rulelib.read("reference/estimates.md", "")
+    rows = re.findall(r"^\| `(EST[0-9]{3})` \| `([A-Za-z0-9_]+)` \|", reference, re.M)
+    r.ge1("live codes of EST", len(live))
+    r.none("live codes of EST without one row of reference/estimates.md with their name", len(live),
+           sorted("%s %s: rows %s" % (c, n, ", ".join(rn for rc, rn in rows if rc == c) or "none")
+                  for c, n in live.items() if [rn for rc, rn in rows if rc == c] != [n]))
+    r.none("rows of reference/estimates.md that name no live code of EST", len(rows),
+           sorted("%s %s" % (c, n) for c, n in rows if c not in live))
+    props = re.findall(r"^property ([A-Za-z][A-Za-z0-9]*)\b", rulelib.read("estimates/prelude.ozen", ""), re.M)
+    readme = rulelib.read("estimates/README.md", "")
+    r.none("properties of estimates/prelude.ozen missing from reference/estimates.md or estimates/README.md",
+           len(props), ["%s: %s" % (p, path) for p in props
+                        for path, text in (("reference/estimates.md", reference), ("estimates/README.md", readme))
+                        if not re.search(r"\b%s\b" % p, text)])
+
+
 COMMANDS = {
     "claudemd": claudemd,
     "links": links,
@@ -322,6 +345,7 @@ COMMANDS = {
     "unused": unused,
     "min-doneness-table": min_doneness_table,
     "std-check-codes": std_check_codes,
+    "estimates-docs": estimates_docs,
 }
 
 if __name__ == "__main__":

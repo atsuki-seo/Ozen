@@ -109,6 +109,10 @@ one that converts it to a mass, and no other function of either file names `dens
 the lang item `Hazard`, which only the function of the default of `minDoneness` reads.
 `scripts/rules_docs.py min-doneness-table` (`G-STD-MIN-DONENESS-TABLE`) compares the table of
 `minDoneness` in `stdlib/README.md` with the values `stdlib/prelude.ozen` writes, both ways.
+`scripts/rules_docs.py estimates-docs` (`G-DOCS-ESTIMATES`) wants one row of the table of
+`reference/estimates.md` for each live code of `EST`, with its name, and none for another code,
+and each `property` of `estimates/prelude.ozen` named in `reference/estimates.md` and
+`estimates/README.md`.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
