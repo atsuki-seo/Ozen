@@ -39,9 +39,21 @@ action-fry = { $x }を{ $heat }で{ $time }炒める
     .next = { $heat }で{ $time }炒める
     .until = { $heat }で炒める
     .name = 炒める
-action-simmer = { $x }を{ $heat }で{ $time }煮込む
-    .next = { $heat }で{ $time }煮込む
-    .until = { $heat }で煮る
+action-simmer = { $lid-kind ->
+        [covered] { $x }にふたをして{ $heat }で{ $time }煮込む
+        [uncovered] { $x }をふたをせずに{ $heat }で{ $time }煮込む
+       *[other] { $x }を{ $heat }で{ $time }煮込む
+    }
+    .next = { $lid-kind ->
+        [covered] ふたをして{ $heat }で{ $time }煮込む
+        [uncovered] ふたをせずに{ $heat }で{ $time }煮込む
+       *[other] { $heat }で{ $time }煮込む
+    }
+    .until = { $lid-kind ->
+        [covered] ふたをして{ $heat }で煮る
+        [uncovered] ふたをせずに{ $heat }で煮る
+       *[other] { $heat }で煮る
+    }
     .name = 煮込む
 action-deep-fry = { $x }を{ $temp }の油で{ $time }揚げる
     .next = { $temp }の油で{ $time }揚げる

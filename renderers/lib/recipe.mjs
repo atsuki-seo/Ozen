@@ -4,6 +4,7 @@ import { foodName, quantityText, durationText, joinList, orList, kindOf, words }
 
 const STRUCTURAL = new Set(['combine']);
 const OMIT = '\u0001';
+const NAME = /^[a-z][A-Za-z0-9]*$/;
 const OMIT_EN = /\s*(?:over\s+\u0001\s+heat|(?:for|at|into|in)\s+\u0001|\(\u0001\))/g;
 const OMIT_JA = /\u0001(?:で|の)?/g;
 
@@ -56,7 +57,7 @@ function argValue(ph, arg) {
   if (temp) {
     return ph.format('temperature', { n: temp[1] });
   }
-  if (/^[a-z][A-Za-z0-9]*$/.test(arg.value) && ph.has(keyFor('value', arg.value))) {
+  if (NAME.test(arg.value) && ph.has(keyFor('value', arg.value))) {
     return ph.format(keyFor('value', arg.value));
   }
   return arg.value;
@@ -77,6 +78,9 @@ function stepValues(ph, defs, nodes, node, opts) {
   });
   for (const arg of node.args) {
     values[arg.name] = argValue(ph, arg);
+    if (NAME.test(arg.value)) {
+      values[`${arg.name}-kind`] = arg.value;
+    }
     shown.push(values[arg.name]);
   }
   for (const name of [...(Array.isArray(node.unstated) ? node.unstated : []), ...(node.vague || [])]) {

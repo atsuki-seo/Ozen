@@ -38,9 +38,21 @@ action-fry = Fry { $x } over { $heat } heat for { $time }
     .next = fry over { $heat } heat for { $time }
     .until = Fry { $x } over { $heat } heat
     .name = fry
-action-simmer = Simmer { $x } over { $heat } heat for { $time }
-    .next = simmer over { $heat } heat for { $time }
-    .until = Simmer { $x } over { $heat } heat
+action-simmer = { $lid-kind ->
+        [covered] Cover and simmer { $x } over { $heat } heat for { $time }
+        [uncovered] Simmer { $x } uncovered over { $heat } heat for { $time }
+       *[other] Simmer { $x } over { $heat } heat for { $time }
+    }
+    .next = { $lid-kind ->
+        [covered] cover and simmer over { $heat } heat for { $time }
+        [uncovered] simmer uncovered over { $heat } heat for { $time }
+       *[other] simmer over { $heat } heat for { $time }
+    }
+    .until = { $lid-kind ->
+        [covered] Cover and simmer { $x } over { $heat } heat
+        [uncovered] Simmer { $x } uncovered over { $heat } heat
+       *[other] Simmer { $x } over { $heat } heat
+    }
     .name = simmer
 action-deep-fry = Deep-fry { $x } in oil at { $temp } for { $time }
     .next = deep-fry in oil at { $temp } for { $time }
