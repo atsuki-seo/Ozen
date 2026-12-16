@@ -442,6 +442,7 @@
 {"code":"ASM012","name":"massUnknown"},
 {"code":"TYP042","name":"serveTemperature"},
 {"code":"EST013","name":"shortHeating"},
-{"code":"EST014","name":"hazardWait"}
+{"code":"EST014","name":"hazardWait"},
+{"code":"EST015","name":"liquidBoilsAway"}
 ]}}
 exit 0
