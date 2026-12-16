@@ -314,6 +314,18 @@ printf '* | check | except ; lid=none\n' > "$work/exnoreason"
 compare "$work/exnoreason.out" --changed "$work/exnoreason" "$work/exref" "$work/expass" g s
 ok except-no-reason has "$work/exnoreason.out" "changed: line 1: want except REGEX: REASON"
 ok except-no-reason-status status_is "$work/exnoreason.out" 1
+# A pattern that can match a line break or the empty text could remove more than the text its line names.
+printf '* | check | except ;\\s+lid=none: the lid after any space\n' > "$work/exnewline"
+compare "$work/exnewline.out" --changed "$work/exnewline" "$work/exref" "$work/expass" g s
+ok except-newline has "$work/exnewline.out" "changed: line 1: the regular expression ';\\\\s+lid=none' may match a line break"
+ok except-newline-status status_is "$work/exnewline.out" 1
+printf '* | check | except ; lid=none: the lid\n* | debug.ir | except (; lid=none)?: the lid if any\n' > "$work/exempty"
+compare "$work/exempty.out" --changed "$work/exempty" "$work/exref" "$work/expass" g s
+ok except-empty-match has "$work/exempty.out" "changed: line 2: the regular expression '(; lid=none)?' matches the empty text"
+ok except-empty-match-status status_is "$work/exempty.out" 1
+printf '* | check | except .*: anything\n' > "$work/exany"
+compare "$work/exany.out" --changed "$work/exany" "$work/exref" "$work/expass" g s
+ok except-any has "$work/exany.out" "changed: line 1: the regular expression '.*' matches the empty text"
 fake exstrict 'case "$*" in
   "check --strict --kitchen home a.ozen") echo other ;;
   "check --strict --format "*) echo "args: $*" ;;
