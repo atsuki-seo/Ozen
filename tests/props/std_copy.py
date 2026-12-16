@@ -34,6 +34,15 @@ def used(text, defs):
     return [defs["action"][n] for n in sorted(calls) if n in defs.get("action", {}) and n not in local]
 
 
+def shadows(text, copies):
+    # A copy resolves its names in the project, so a project that declares a name the copied
+    # definitions use (a local `enum Lid`) is not a case of this property: the std's own action
+    # still sees the std's name there.
+    names = {m.group(2) for m in re.finditer(r"^(enum|type|trait|unit|kind)\s+(\w+)", text, re.M)}
+    body = "".join(copies)
+    return any(re.search(rf"\b{re.escape(n)}\b", body) for n in names)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ozen", required=True)
@@ -44,7 +53,7 @@ def main():
         plain, copied = os.path.join(tmp, "plain"), os.path.join(tmp, "copied")
         for rel, text, flags in irprops.corpus():
             copies = used(text, defs)
-            if not copies:
+            if not copies or shadows(text, copies):
                 continue
             for d in (plain, copied):
                 os.makedirs(d, exist_ok=True)
