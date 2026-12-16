@@ -154,7 +154,9 @@ properties `riseTime`, `evaporationRate` and `waitLimit`), `typo-key` (a key of 
 `--blank-input` compares each input with a copy whose estimates sections are blanked. The
 comparison with a variant leaves out a diagnostic at an annotation inside an estimates section,
 the estimates' own place, where what a `@source` names may change with the package. The goal also wants `ozen debug std-check` of the `broken` program to report its one
-`EST008`, and of the `typo-key` program its one `EST003`. The
+`EST008`, and of the `typo-key` program its one `EST003`, and `tests/golden/estimates/evaporation-uncovered.ozen`
+checked to give `EST015` with the package and none with the `no-properties` and `no-names`
+programs, which have no `evaporationRate`. The
 codes that read a time are the lines of `core/src/diag_times.def`; the estimates may lower them
 from a warning to an info, and the check reads the list from there.
 

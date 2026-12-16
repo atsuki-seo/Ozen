@@ -252,6 +252,13 @@ def api_estimates_layer(r):
         typo, _ = run([w + "/typo-key/ozen", "debug", "std-check"])
         r.eq("EST003 of the typo-key package", 1, sum(1 for l in typo.split("\n") if " EST003 " in l))
         r.eq("typo-key package", "result ok errors=0 warnings=1 infos=0", last_line(typo))
+        probe = "tests/golden/estimates/evaporation-uncovered.ozen"
+        full, _ = run([w + "/new/ozen", "check", probe])
+        r.ge1("EST015 of the package on " + probe, sum(1 for l in full.split("\n") if " EST015 " in l))
+        for v in ("no-properties", "no-names"):
+            out, _ = run(["%s/%s/ozen" % (w, v), "check", probe])
+            r.want("no EST015 without evaporationRate, variant " + v,
+                   last_line(out).startswith("result ") and " EST015 " not in out, last_line(out))
         n = sum(1 for _, _, fs in os.walk("tests/golden") for f in fs if f.endswith(".out"))
         r.ge1("golden outputs", n)
         layer = r"^layer: ([1-9][0-9]*) inputs, 0 differ$"
