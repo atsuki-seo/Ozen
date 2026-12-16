@@ -1,0 +1,16 @@
+// args: check
+enum Lid { open, shut }
+recipe soup {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let covered = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: covered)
+}
+recipe localValue {
+  ingredients {
+    onion: 1 pcs
+    water: Water 200 ml
+  }
+  let shut = simmer([cut(peel(onion), slice, 3 mm), water], 10 min, lid: shut)
+}
