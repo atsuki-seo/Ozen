@@ -128,7 +128,9 @@ counts of the summary included. A reason that begins with `except REGEX: ` (the 
 expression ends at the first colon followed by a space) accepts the output only when removing
 every match of `REGEX` from the second build's stdout, stderr and each file it writes gives the
 first build's exactly, with the same exit status and the same files; a pattern that does not
-compile stops the comparison with the line's number. A run that such a line takes and refuses is
+compile stops the comparison with the line's number, and a pattern that matches the empty text
+(`.*`) or may consume a line break (`\s`, `[^a]`, `(?s).`) is a bad line, since it could remove
+more than the text the line names. A run that such a line takes and refuses is
 reported as differing, not passed on to a wider line. When the inputs themselves change between the two commits,
 `--base-inputs DIR` runs the first build on the inputs under `DIR` (a worktree of the first
 commit) and the second on those of the working tree, paired by their path: an input that is

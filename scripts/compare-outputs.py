@@ -401,6 +401,53 @@ def except_only(base, new, pattern):
     return True
 
 
+def may_match_newline(pattern):
+    """Whether a text a match of pattern consumes may hold a line break, read from the parsed pattern: no sample text
+    decides it, since a pattern matches a line break only beside the text around it."""
+    try:
+        import re._parser as parser
+    except ImportError:
+        import sre_parse as parser
+    parsed = parser.parse(pattern)
+
+    def in_class(items):
+        hit, negate = False, False
+        for op, av in items:
+            name = str(op)
+            if name == "NEGATE":
+                negate = True
+            elif name == "LITERAL":
+                hit = hit or av == 10
+            elif name == "RANGE":
+                hit = hit or av[0] <= 10 <= av[1]
+            elif name == "CATEGORY":
+                c = str(av)
+                hit = hit or (("SPACE" in c or "LINEBREAK" in c) and "NOT_" not in c) or \
+                    "NOT_DIGIT" in c or "NOT_WORD" in c
+        return hit != negate
+
+    def walk(items, dotall):
+        for op, av in items:
+            name = str(op)
+            if name == "LITERAL" and av == 10 or name == "NOT_LITERAL" and av != 10 or name == "ANY" and dotall:
+                return True
+            if name == "IN" and in_class(av):
+                return True
+            if name == "SUBPATTERN" and walk(av[3], (dotall or bool(av[1] & re.S)) and not av[2] & re.S):
+                return True
+            if name in ("MAX_REPEAT", "MIN_REPEAT", "POSSESSIVE_REPEAT") and walk(av[2], dotall):
+                return True
+            if name == "BRANCH" and any(walk(b, dotall) for b in av[1]):
+                return True
+            if name == "ATOMIC_GROUP" and walk(av, dotall):
+                return True
+            if name == "GROUPREF_EXISTS" and any(walk(b, dotall) for b in av[1:] if b is not None):
+                return True
+        return False
+
+    return walk(parsed, bool(parsed.state.flags & re.S))
+
+
 def read_changed(path):
     allowed, excepts, bad = {}, {}, []
     with open(path, encoding="utf-8") as f:
@@ -419,9 +466,16 @@ def read_changed(path):
                     bad.append(f"changed: line {n}: want except REGEX: REASON")
                     continue
                 try:
-                    excepts[key] = re.compile(m.group(1))
+                    rx = re.compile(m.group(1))
                 except re.error as e:
                     fail(f"changed: line {n}: the regular expression {m.group(1)!r} does not compile: {e}")
+                if rx.fullmatch(""):
+                    bad.append(f"changed: line {n}: the regular expression {m.group(1)!r} matches the empty text")
+                    continue
+                if may_match_newline(m.group(1)):
+                    bad.append(f"changed: line {n}: the regular expression {m.group(1)!r} may match a line break")
+                    continue
+                excepts[key] = rx
             allowed[key] = reason
     return allowed, excepts, bad
 
