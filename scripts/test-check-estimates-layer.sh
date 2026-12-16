@@ -406,6 +406,16 @@ cases=$((cases + 1))
     diff <(sed 's/@source(cdc)/@source(provisional)/' "$work/pkg/ingredients.ozen") "$work/vars/no-names/ingredients.ozen" >/dev/null &&
     cmp -s "$work/pkg/package.ozen" "$work/vars/no-names/package.ozen"; } ||
   { echo "FAIL no-names"; failed=$((failed + 1)); }
+mkdir -p "$work/evap"
+cp "$work/pkg/"*.ozen "$work/evap/"
+printf 'property evaporationRate = { low: 2..8 ml/min, high: 10..30 ml/min } @source(provisional)\n' >> "$work/evap/prelude.ozen"
+cases=$((cases + 1))
+{ (cd "$work" && python3 -B "$checker" --make-variants "$work/evapvars" --package "$work/evap") >/dev/null 2>&1 &&
+    ! grep -qE 'evaporationRate|riseTime|waitLimit' "$work/evapvars/no-properties/prelude.ozen" &&
+    grep -qF 'property nominalCutSize = {dice: 10 mm}' "$work/evapvars/no-properties/prelude.ozen" &&
+    grep -qF 'property evaporationRate = { low: 2..8 ml/min, high: 10..30 ml/min }' "$work/evapvars/scaled/prelude.ozen" &&
+    ! grep -q evaporationRate "$work/evapvars/no-names/prelude.ozen"; } ||
+  { echo "FAIL no-properties-evaporation"; failed=$((failed + 1)); }
 mkdir -p "$work/norise"
 cp "$work/pkg/package.ozen" "$work/pkg/ingredients.ozen" "$work/norise/"
 cases=$((cases + 1))
