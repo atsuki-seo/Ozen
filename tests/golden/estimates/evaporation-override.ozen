@@ -1,0 +1,6 @@
+// args: check
+property evaporationRate = { low: 20..40 ml/min, medium: 5..15 ml/min, high: 10..30 ml/min }
+recipe projectRate {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let soup = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+}
