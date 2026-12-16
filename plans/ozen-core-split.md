@@ -41,9 +41,9 @@
   harness), that the timed recipe had left the path that succeeds (§5's generator), and that several goals could pass
   without checking (`G-CS-MOVE`'s declarations and renames, `G-CS-ORDER`'s helpers, `G-CS-SHAPE`'s `g`, the lints'
   false findings on keywords, fraction digits and the existing `-Icore/src` of `nofloat`).
-- Decisions that only the owner's preference settles are `[open]` in §2, each with a recommendation, the alternative
-  and the reason; the others are `[decided]` with the rule or fact that settles them. The tasks an open decision
-  changes are named in §7.
+- Every decision of §2 is `[decided]`. The six that only the owner's preference settled (D7, D9, D12, D14, D16,
+  D20) were decided by the owner on 2026-12-17, as recommended, with the alternative and the reason kept; the others
+  carry the rule or fact that settles them. P0-1 checks the six again against the facts at the range start.
 - A mutation check is kept as a self-test case, or as one line of the commit message when it breaks the
   implementation. §9 holds only the range start, the phase gates and the end.
 - Words: a **move commit** changes where functions are, not what they do: every function of its parent is in the
@@ -122,8 +122,9 @@ one job are gone, so plans E and F change one place where they would have change
 ### D2. Version and release [decided]
 
 - **Decision:** no version changes: `VERSION`, `stdlib/package.ozen` and `estimates/package.ozen` stay as plan C leaves
-  them, and `G-CS-SURFACE` holds them. (Settled by R8.6, whose row for plan D keeps the version, and Q7: `0.10.0` at the
-  end of F.)
+  them (the estimates at `0.5.0`, which plan G sets and `0.9.0` carries), and `G-CS-SURFACE` holds them. (Settled by
+  R8.6, whose row for plan D keeps the version, Q7: `0.10.0` at the end of F, with the estimates `0.6.0`, and the
+  owner's decision X1 of 2026-12-17 on the estimates' versions.)
 
 ### D3. Goal prefix, range start, the comparison and the form of the goals [decided]
 
@@ -171,17 +172,17 @@ one job are gone, so plans E and F change one place where they would have change
   changed signature of an `ozni_` function the unit tests call would not build. (Settled by the playbook's step 1,
   "Type check and lint are not a pin", and R8.6's "no difference, nothing allowed".)
 
-### D7. The comparison beyond the repository's inputs [open]
+### D7. The comparison beyond the repository's inputs [decided]
 
-- **Recommended:** at each phase gate from Phase 2 on, `G-CS-MUTANTS` runs the comparison of `G-CS-SAME` over the
+- **Decision:** at each phase gate from Phase 2 on, `G-CS-MUTANTS` runs the comparison of `G-CS-SAME` over the
   mutants that plan B2's safety sweep (`G-CORE-SAFETY-SWEEP`) makes from the goldens, written to a scratch folder,
   and passes at `0 differ, 0 allowed`; P0-1 writes its block from the sweep tool's interface at the range start
-  (§3.1). Reason: the goldens hold the forms their authors thought of; the findings' sweep made 2,678 mutants of
-  which 729 changed a safety judgment, so the mutants reach error paths and orders of diagnostics that the goldens
-  do not, and the files and parts of Phases 2 and 3 rewire exactly those paths.
-- **Alternative:** the goldens, the samples and the renderer's inputs only (`G-CS-SAME`). It is what plans 7, 8 and
-  C compared, and costs nothing more; a fault on a path no golden reaches would be found later, by B2's sweep in CI
-  only when it changes a safety judgment.
+  (§3.1). (Decided by the owner, as recommended, 2026-12-17; reason: the goldens hold the forms their authors thought
+  of; the findings' sweep made 2,678 mutants of which 729 changed a safety judgment, so the mutants reach error paths
+  and orders of diagnostics that the goldens do not, and the files and parts of Phases 2 and 3 rewire exactly those
+  paths; the alternative, the goldens, the samples and the renderer's inputs only, is what plans 7, 8 and C compared
+  and costs nothing more, but a fault on a path no golden reaches would be found later, by B2's sweep in CI only when
+  it changes a safety judgment.)
 - **Tasks it changes:** P0-1 (the block), every phase gate from P2-4.
 
 ### D8. The files of the check [decided]
@@ -203,19 +204,20 @@ one job are gone, so plans E and F change one place where they would have change
   files, the findings' map of the split, and the repository's conventions: short lower-case file names of one concern,
   `state.c` and `ledger.c` declared in `sema_int.h`, the `ozni_` prefix.)
 
-### D9. The shape of the parts [open]
+### D9. The shape of the parts [decided]
 
-- **Recommended:** `struct sema` holds `pr`, `c` and the parts of §4.4 and nothing else. The parts of the check layer
+- **Decision:** `struct sema` holds `pr`, `c` and the parts of §4.4 and nothing else. The parts of the check layer
   (`eval`, `unitset`, `config`, `irb`, `recs`, `asks`, `plates`, `washing`, `narration`) are members by value whose
   types are defined in `core/src/sema_int.h`. The parts of the layers to its right are pointers to types the check
   does not define: `settled` (`struct sema_estimates *`, defined in `core/src/estimate.h`, analysis), `sched` (`struct
   sema_sched *`, defined in `core/src/plan.h`, schedule) and `outputs` (`struct sema_outputs *`, defined in
   `core/src/run.c`, driver). A check file that reads a member of `settled`, `sched` or `outputs` does not compile,
   since `sema_int.h` declares those types and does not define them; the output functions take the buffer they write
-  as an argument instead of reading `s->out`. Reason: the compiler then enforces what the layer check reads from the
-  text today (the `ask` rule over `s->steps`, `s->requires`, `s->ir_print`, `s->schedule`, `s->record_print` and
-  `s->ir_keep`, `scripts/check-layers.py:23`), the change is one type per part and one prefix per member access, and
-  plans E and F can name a part where they would name a member.
+  as an argument instead of reading `s->out`. (Decided by the owner, as recommended, 2026-12-17; reason: the
+  compiler then enforces what the layer check reads from the text today (the `ask` rule over `s->steps`,
+  `s->requires`, `s->ir_print`, `s->schedule`, `s->record_print` and `s->ir_keep`, `scripts/check-layers.py:23`),
+  the change is one type per part and one prefix per member access, and plans E and F can name a part where they
+  would name a member.)
 - **Alternative:** every part by value in `sema_int.h`, and the layer check alone refuses a file that names a part of
   a layer to its right. Fewer pointers, but the rule is a text scan only, which `core/README.md` says misses a part
   passed as an argument.
@@ -254,16 +256,15 @@ one job are gone, so plans E and F change one place where they would have change
   output is not made (D5). (Settled by the brief's scope, which cuts the long functions as far as no output changes,
   with 250 as the line that holds the two functions it names and the four others that pass it.)
 
-### D12. A cap on a file's size [open]
+### D12. A cap on a file's size [decided]
 
-- **Recommended:** a standing lint `G-CORE-SIZE` (`scripts/rules_core.py size`, gate `lint`) refuses a `.c` file
+- **Decision:** a standing lint `G-CORE-SIZE` (`scripts/rules_core.py size`, gate `lint`) refuses a `.c` file
   of `core/src` or `cli/src` longer than 2,500 lines, with no list of exceptions, and prints the longest file and the
-  longest function. Reason: the split is undone a function at a time, and a cap that names the file on the day it
-  passes is cheaper than a second split; 2,500 holds every file after the split (§3: `parse.c` has 2,461 lines,
-  `resolve.c` 2,105, `state.c` 2,048, and §4.3's largest new file about 1,300), so the lint is green on its first
-  day.
-- **Alternative:** no cap (Q10 set no budget of lines for the gates' code, and the same spirit leaves the core's
-  files to review); `G-CORE-LAYERS` prints the longest file in its last line so a reader sees the size grow.
+  longest function. (Decided by the owner, as recommended, 2026-12-17; reason: the split is undone a function at a
+  time, and a cap that names the file on the day it passes is cheaper than a second split; 2,500 holds every file
+  after the split (§3: `parse.c` has 2,461 lines, `resolve.c` 2,105, `state.c` 2,048, and §4.3's largest new file
+  about 1,300), so the lint is green on its first day; the alternative, no cap, with `G-CORE-LAYERS` printing the
+  longest file in its last line, followed Q10's spirit of no budget of lines but leaves the size to review.)
 - **Tasks it changes:** P5-1.
 
 ### D13. The order of `run.c` [decided]
@@ -282,23 +283,21 @@ one job are gone, so plans E and F change one place where they would have change
   gains a rule for the driver's order only if every call moved (P3-4 decides it by the result; the rule is then a row of
   D21's self-tests). (Settled by the brief's scope, one order as far as no output changes, and D5.)
 
-### D14. The narration of the steps [open]
+### D14. The narration of the steps [decided]
 
 - Measured at writing (probe `cs/narration`): a build whose `narrating()` (`core/src/sema.c:78`) returns false
   takes 0.0268 s against 0.0272 s for `check` of a recipe of 40 chains in one pot, 0.0689 s against 0.0678 s for 80
   chains in two pots of 40 (both exit 0; §5's generator), and 0.0117 s against 0.0120 s for
   `tests/golden/menus/output-contains.ozen` (best of 5): the narration's cost is within the timings' noise, at most
   2.5 % of a check.
-- **Recommended:** keep building the narration on every check, in the check's part `narration` (an `ozni_buf`),
+- **Decision:** keep building the narration on every check, in the check's part `narration` (an `ozni_buf`),
   and leave its printing to the driver as today; the cost is measured, and the check still does not read which
-  outputs were asked for. Reason: the waste the findings name (I8-14) is within the noise of the timings, and either
-  other form either reads the request under another name (a buffer given only when `--emit steps` is asked: the
-  second blind spot of `core/README.md`'s layer check) or rewrites the narration's 7 writers as records and a
-  printer.
-- **Alternative:** the check records each step as a row of values (the action, the arguments, the outputs, the
-  serve headers) in its part, and the output layer prints the narration from the rows when it is asked. The text
-  leaves the check (the third blind spot of the layer check), at the cost of a printer that must give the same bytes
-  for every golden's `debug steps` and `--emit steps`.
+  outputs were asked for. (Decided by the owner, as recommended, 2026-12-17; reason: the waste the findings name
+  (I8-14) is within the noise of the timings, and either other form either reads the request under another name (a
+  buffer given only when `--emit steps` is asked: the second blind spot of `core/README.md`'s layer check) or
+  rewrites the narration's 7 writers as records and a printer; the alternative, rows of values in the check's part
+  printed by the output layer when asked, takes the text out of the check (the third blind spot of the layer check)
+  at the cost of a printer that must give the same bytes for every golden's `debug steps` and `--emit steps`.)
 - **Tasks it changes:** P4-4.
 
 ### D15. Keys of values [decided]
@@ -317,13 +316,13 @@ one job are gone, so plans E and F change one place where they would have change
   The dirt mark's name (`dirt_marks`, `sema.c:3625`–`:3634`: `dname(kind)` written into `char buf[256]`, the mark
   dropped when it does not fit) is I8-1, which plan B2 changes; if it is still text at the range start, P4-1 keys it
   by the dirt and the kind as values with the same condition. The text key and the new key, and the burner by text
-  and by value, are compared on every comparison input (and on D7's mutants if kept) before the text forms are
+  and by value, are compared on every comparison input (and on D7's mutants) before the text forms are
   deleted (P4-1's harness, a scratch build that computes both and stops on a disagreement), and the text forms are
   deleted in the same task. (Settled by the brief's scope, keys with structure and no output changed, and D5.)
 
-### D16. Field names from the tables [open]
+### D16. Field names from the tables [decided]
 
-- **Recommended:** each row of `core/src/fields.def` and `core/src/estimate_fields.def` gains an identifier column
+- **Decision:** each row of `core/src/fields.def` and `core/src/estimate_fields.def` gains an identifier column
   (`ingredient_props_density` for `("ingredient.props", "density")`: the owner with its dots as underscores, then
   the name; the owner's last segment alone would make `props_density` twice, since `ingredient.props` and
   `part.props` both have `density`, `unitWeight`, `refuse` and `minDoneness`), from which an enum `ozni_field_id`
@@ -335,13 +334,13 @@ one job are gone, so plans E and F change one place where they would have change
   of a field accessor or of a text comparison (`str_is`, `str_eq`, `ozni_strcmp`) in a `.c` file of the check,
   analysis, schedule or driver layer, outside `core/src/lex.c` and `core/src/parse.c`, whose literals are the
   grammar's keywords (`at_kw(p, "uses")`); a diagnostic's argument (`estimate.c:491`'s `"heating"`) and a table of
-  names in a header (`resolve.h:87`'s `"kind"`) are not such arguments. Reason: the brief asks for the names to be made
-  from the table, and only a type makes a wrong name an error before it runs; an identifier column is one more
-  column of a table whose columns plan B1 already extends (`ONCE`/`EACH`).
-- **Alternative:** the tables stay as they are, the accessors keep taking `const char *`, and `G-CORE-FIELD-NAMES`
-  refuses a literal at an accessor's call that is not a name of the tables. No change of the tables or of the
-  scripts that read them (`scripts/rules_core.py unread-fields`, `rules_docs.py`, `tools/refgen`), but a wrong name
-  is caught at commit, not at compile, and the owner is not checked.
+  names in a header (`resolve.h:87`'s `"kind"`) are not such arguments. (Decided by the owner, as recommended,
+  2026-12-17; reason: the brief asks for the names to be made from the table, and only a type makes a wrong name an
+  error before it runs; an identifier column is one more column of a table whose columns plan B1 already extends
+  (`ONCE`/`EACH`); the alternative, the tables as they are with `G-CORE-FIELD-NAMES` refusing a literal that is not a
+  name of the tables, changes neither the tables nor the scripts that read them (`scripts/rules_core.py
+  unread-fields`, `rules_docs.py`, `tools/refgen`), but catches a wrong name at commit, not at compile, and does not
+  check the owner.)
 - **Tasks it changes:** P4-2.
 
 ### D17. One writer [decided]
@@ -389,7 +388,7 @@ one job are gone, so plans E and F change one place where they would have change
   `minDoneness`, I8-8's defaults at `defcheck.c:609` and `sema.c:9101`) is §4.9's list for plan E. (Settled by the
   brief's scope, the part of I8-8 that changes no output, and D5.)
 
-### D20. The cost of the check, kept [open]
+### D20. The cost of the check, kept [decided]
 
 - Measured at writing (probe `cs/scale`, §5's generator: N chains `onionK |> peel |> cut(slice, 3 mm)` simmered in
   pots of at most 40, the pots simmered together; `check`, best of 5, every run exit 0): 0.0100 s for 10 chains,
@@ -397,13 +396,13 @@ one job are gone, so plans E and F change one place where they would have change
   in that range. Past it the run leaves the path it measures: one `simmer` of more than 64 items is `MAC005`
   (`combineItems`), and 160 chains in pots of 40 exhaust the scheduler's fuel (`MAC001`, 1,000,000), each exit 1;
   `tests/golden/menus/output-contains.ozen` itself exits 1.
-- **Recommended:** plan A's `G-CORE-SPEED` (`scripts/rules_core.py speed`, CI `gate`) gains a third command, `check`
+- **Decision:** plan A's `G-CORE-SPEED` (`scripts/rules_core.py speed`, CI `gate`) gains a third command, `check`
   of the recipe of 80 chains, generated by the goal into a scratch folder (no tracked input), with the same rule (at
-  most 1.5 times the previous tag's plus 0.01 s) and its exit status 0 required. Reason: the two commands it times
-  take about 0.012 s and 0.023 s, where a regression of the check's cost is within the noise; a recipe of 80 chains
-  measures the ledger's cost (L13) where it shows, on the path that succeeds.
-- **Alternative:** the plan's `G-CS-TIME` (§5) times the recipe of 80 chains at each gate and leaves with the plan;
-  `G-CORE-SPEED` keeps its two commands.
+  most 1.5 times the previous tag's plus 0.01 s) and its exit status 0 required. (Decided by the owner, as
+  recommended, 2026-12-17; reason: the two commands it times take about 0.012 s and 0.023 s, where a regression of
+  the check's cost is within the noise; a recipe of 80 chains measures the ledger's cost (L13) where it shows, on the
+  path that succeeds; the alternative, the plan's `G-CS-TIME` alone timing the recipe of 80 chains at each gate and
+  leaving with the plan, would keep `G-CORE-SPEED` blind to that cost after the plan.)
 - **Tasks it changes:** P5-1.
 
 ### D21. The layer check over the parts [decided]
@@ -438,7 +437,7 @@ one job are gone, so plans E and F change one place where they would have change
 
 - **Decision:** the end commit records the result in §9, moves this file to a line of `plans/README.md` and removes
   the overview item; the plan's `plan:` rows have become `lint` rows (`G-CORE-FIELD-NAMES`, `G-CORE-WRITERS`,
-  `G-CORE-INCLUDES`, `G-CORE-SIZE` if D12 keeps it) or left; the `G-CS-*` goals leave with the file. (Settled by the
+  `G-CORE-INCLUDES`, `G-CORE-SIZE`) or left; the `G-CS-*` goals leave with the file. (Settled by the
   overview's Plans.)
 
 ---
@@ -579,7 +578,8 @@ one job are gone, so plans E and F change one place where they would have change
   §4.3, §4.4 and D10 corrected where they moved; which of plan A's goals exist (`G-CORE-SPEED`, `G-REPO-PUBLIC`, the
   comparison's refusal of wide lines, the form of `scripts/red-first-exceptions.txt`), so that `G-CS-TIME`,
   `G-CS-PUBLIC` and D1 use them (D3); for D7, the interface of B2's sweep tool and whether it can write its mutants
-  to a folder.
+  to a folder; that D7, D9, D12, D14, D16 and D20, decided on 2026-12-17, still fit the facts at the range start
+  (D12's 2,500 lines against the longest file, D20's `G-CORE-SPEED` as plan A left it, D16's tables as B1 left them).
 - P1-1: that inputs reach a cut whose text key is 511 and 512 bytes long and a wash mark whose `TYPE/STATE` is 256
   and 257 bytes long; a limit no input can reach gets no pin, and P1-1 writes in §4.6 that the condition is kept
   unreached.
@@ -617,7 +617,7 @@ Nothing a user sees changes; §4 states the structure the plan reaches and the r
   bytes, kept as two, as at the range start) and `wash/food-key-long` (wash marks of foods whose `TYPE/STATE` is 256
   bytes, keyed by type and state, and 257 bytes, keyed by the type alone, as at the range start); their expected
   outputs are the range start's, read against §4.6 before they are committed.
-- **S7** (D7, recommended form) The comparison of S1 holds on the mutants of plan B2's sweep (`G-CS-MUTANTS`).
+- **S7** (D7) The comparison of S1 holds on the mutants of plan B2's sweep (`G-CS-MUTANTS`).
 - **S8** `build` in `samples/T1`, `check tests/golden/menus/output-contains.ozen` and `check` of a generated recipe
   of 80 chains in two pots each take at most 1.2 times the range start's time plus 0.005 s, best of 5, with the same
   exit statuses, and the generated recipe exits 0 on both builds (`G-CS-TIME`, L13).
@@ -717,19 +717,18 @@ two files use them.
 | `outputs` | `struct sema_outputs *` | driver | `run.c` | `out`, `steps`, `requires`, `ir_print`, `schedule`, `record_print`, `ir_keep` |
 | — (notes, D10) | `until_note`, `vessel_hint`, `alt_note`, `need_note` | check | `sema_int.h` | `attend`, `until_unknown`, `until_pending`, `until_request`, `until_axis`, `until_value`, `until_text`, `until_food`, `time_unstated`; `vessel_file`, `vessel_node`, `vessel_note`, `vessel_ok`; `alt_assigned`, `alt_diners`; `volume_bound`, `volume_missing`, `req_missing` |
 
-The table is D9's recommended form; its alternatives keep the same groups (all by value, or as separate
-arguments). P3-1 sets each member's part by its writers (§3.1) and corrects the table: a member a right layer writes
-belongs to that layer's part. The part names are member names of no other struct of `core/src` at writing (`eval`,
-`unitset`, `config`, `irb`, `recs`, `asks`, `plates`, `washing`, `settled`, `sched` and `outputs` appear nowhere as
-`->NAME` or `.NAME`; `narration` only as this member).
+The table is D9's decided form. P3-1 sets each member's part by its writers (§3.1) and corrects the table: a member
+a right layer writes belongs to that layer's part. The part names are member names of no other struct of `core/src`
+at writing (`eval`, `unitset`, `config`, `irb`, `recs`, `asks`, `plates`, `washing`, `settled`, `sched` and
+`outputs` appear nowhere as `->NAME` or `.NAME`; `narration` only as this member).
 
 - **S25** The members of `struct sema` are `pr`, `c` and the 12 parts of the table, each once (`G-CORE-LAYERS`, rule
   `parts`).
 - **S26** None of the 18 notes is a member of `struct sema` or of a part's type; each group is a struct of its own
   passed by pointer from the function that makes it to those that read it (`G-CS-SHAPE` `d`), and each read gives
   the value the member gave at the range start, nested calls included (P3-2's harness: the members kept beside the
-  arguments in a scratch build that stops when they differ, run over the comparison's inputs and D7's mutants if
-  kept, 0 stops; one line of the commit message).
+  arguments in a scratch build that stops when they differ, run over the comparison's inputs and D7's mutants, 0
+  stops; one line of the commit message).
 - **S27** `sema_int.h` declares `struct sema_estimates`, `struct sema_sched` and `struct sema_outputs` and does not
   define them; `estimate.h`, `plan.h` and `run.c` define them, each once (`G-CS-SHAPE`).
 - **S28** A file of the check that reads a member of `settled`, `sched` or `outputs` does not compile (P3-1's
@@ -785,7 +784,7 @@ belongs to that layer's part. The part names are member names of no other struct
   schedule or driver layer outside `lex.c` and `parse.c` (`G-CORE-FIELD-NAMES`; self-tests `field-literal`,
   `field-literal-lex-ok`, `field-literal-keyword-ok` for `parse.c`'s `at_kw`, `field-literal-diag-arg-ok` for a
   diagnostic's argument, `field-literal-output-ok`).
-- **S42** (D16, recommended form) Each row of the two tables has an identifier made of its whole owner (dots as
+- **S42** (D16) Each row of the two tables has an identifier made of its whole owner (dots as
   underscores) and its name, unique among the rows; `scripts/check-tables.py` refuses one that is not so made and two
   rows of one identifier (self-tests `field-id-mismatch`, `field-id-collision`), and the accessors take an
   `ozni_field_id`.
@@ -797,7 +796,7 @@ belongs to that layer's part. The part names are member names of no other struct
 - **S45** No loop that stores `'0' + V % 10` and divides `V /= 10` is outside `core/src/buf.c`; one in `plan.c` fails
   `G-CORE-WRITERS`, and a fraction's digits (`sema.c:245`'s form) pass (self-tests `writers-digits`,
   `writers-buf-ok`, `writers-fraction-ok`).
-- **S46** (D14, recommended form) The narration is the check's part `narration`; only `run.c` prints it, and it is
+- **S46** (D14) The narration is the check's part `narration`; only `run.c` prints it, and it is
   reset through `ozni_sema_end_entry` (`G-CORE-LAYERS`, rules `reach` and `write`).
 
 ### 4.7 The definition checks (D19)
@@ -809,9 +808,9 @@ belongs to that layer's part. The part names are member names of no other struct
 
 ### 4.8 The gate and the cost (D12, D20, D21)
 
-- **S48** (D12, recommended form) `G-CORE-SIZE` fails on a `.c` file of `core/src` or `cli/src` longer than 2,500
+- **S48** (D12) `G-CORE-SIZE` fails on a `.c` file of `core/src` or `cli/src` longer than 2,500
   lines and prints the longest file and function (self-tests `size-over`, `size-ok`).
-- **S49** (D20, recommended form) `G-CORE-SPEED` times `check` of the generated recipe of 80 chains beside its two
+- **S49** (D20) `G-CORE-SPEED` times `check` of the generated recipe of 80 chains beside its two
   commands and wants it to exit 0 on both builds.
 - **S50** Each lint the plan adds runs in under 1 s and exits 0, and `scripts/goals.sh --lint` stays under 10 s
   (`G-CS-LINT-TIME`).
@@ -836,7 +835,7 @@ any; at writing `G-CS-ORDER` counts 22 late calls (§3), and the target is 0.
 | D6 | `tests/golden/sched/cut-key-long.*`, `tests/golden/wash/food-key-long.*` (new), `scripts/red-first-exceptions.txt` |
 | D8 | `core/src/sema.c`, the new files of §4.3, `core/src/ledger.c`, `core/src/sema_int.h`, `scripts/layers.txt`, `scripts/rules_core.py` (`state`, `ledger`), `scripts/test-rules-core.sh`, `scripts/state-functions.txt`, `scripts/ledger-functions.txt`, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `scripts/unknown-exceptions.txt`, `core/README.md`, `docs/gates.md` |
 | D9, D10, D13 | the files of the check, `core/src/estimate.h`, `core/src/estimate_stage.c`, `core/src/estimate.c`, `core/src/plan.h`, `core/src/plan.c`, `core/src/ir_out.c`, `core/src/record_out.c`, `core/src/plan_out.c`, `core/src/run.c`, `core/src/state.c`, `scripts/unknown-exceptions.txt` (the texts Phase 3 rewrites) |
-| D14 | `core/src/ir_record.c`, `core/src/eval.c`, `core/src/serve.c`, `core/src/dish.c` (the narration's writers), `core/src/run.c`; with D14's alternative, an output file for the printer and its line of `scripts/layers.txt` |
+| D14 | `core/src/ir_record.c`, `core/src/eval.c`, `core/src/serve.c`, `core/src/dish.c` (the narration's writers), `core/src/run.c` |
 | D11 | `core/src/plan.c`, `core/src/call.c`, `core/src/plan_out.c`, `core/src/dish.c`, `core/src/sched.c`, `core/src/ir_out.c` |
 | D15 | `core/src/plan.c`, `core/src/require.c`, `core/src/allergen.c` (the dirt mark, if B2 left it text), `core/src/lang_items.def`, `scripts/lang-items-allow.txt` if `G-CORE-LANG-ITEMS` asks |
 | D16 | `core/src/fields.def`, `core/src/estimate_fields.def`, the files that read them, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `scripts/rules_core.py` (`field-names`, `unread-fields`), `scripts/test-rules-core.sh`, the other readers §3.1's P4-2 finds, `ci/goals.tsv` |
@@ -862,7 +861,7 @@ of §6. `G-CS-SHAPE` prints one number per structural target; a task's done cond
 | `G-CS-CI` | the fifth block below | `ci: ok`; for a push of `plans/` only (`ci.yml` ignores `plans/**`), the `agents.yml` run of `HEAD` and the `ci.yml` run of the last commit outside `plans/` |
 | `G-CS-SAME` | the first block below; at the gates of Phases 3 and 5 also with `CC=clang` in the environment (`scripts/build-plain.sh` reads `CC`) | exactly one line, `compare: N contexts, M runs, 0 differ, 0 allowed, 0 stale` (S1, S2, S6, S13, S38, S40, S53) |
 | `G-CS-TIME` | the first block below | `time: ok` (S8) |
-| `G-CS-MUTANTS` | written by P0-1 if D7 keeps it: the comparison of `G-CS-SAME` over the mutants of B2's sweep in a scratch folder | the same line as `G-CS-SAME` (S7) |
+| `G-CS-MUTANTS` | written by P0-1 (D7): the comparison of `G-CS-SAME` over the mutants of B2's sweep in a scratch folder | the same line as `G-CS-SAME` (S7) |
 | `G-CS-SURFACE` | the second block below | `surface: 0 0 0 0 0` (S3–S5) |
 | `G-CS-SHAPE` | the second block below | `shape: 0 0 0 0 0 0 0 0 0 0` at the last gate; each task names its letters (S17, S19, S24, S26, S27, S36, S37, S39, S40, S47, S52) |
 | `G-CS-EXTERN` | the second block below | `extern: N functions, 0 only in their own file` (S10) |
@@ -1163,7 +1162,7 @@ hand from §4.
 | the line `ozni_decl_check 2 …` of `scripts/deciders.txt` and a case `decider-decl-third` (a third call fails); `G-CS-SHAPE` `j` | S47 | P2-3 |
 | `scripts/test-check-layers.sh`: `parts-ok`, `parts-unlisted`, `parts-twice`, `parts-not-member`, `parts-name-shared`, `parts-no-struct`, `parts-none-listed`, `reach-right`, `reach-left-ok`, `write-assign`, `write-increment`, `write-address`, `write-value-struct`, `write-table-call`, `write-own-ok`, `ask-out-gone-ok` | S25, S29–S34 | P3-1, P3-3 |
 | the build broken by `s->sched->time_done` in `eval.c` (one line of P3-1's commit message); `G-CS-SHAPE` `e`, `i` | S27, S28, S52 | P3-1 |
-| the notes' harness: a scratch build of P3-2's work with the 18 members kept beside the note structs and `abort()` where a read differs, run with `scripts/run-golden.sh` over `tests/golden`, `samples` and `renderers/test/inputs` (and D7's mutants if kept): 0 aborts (one line of the commit message); `G-CS-SHAPE` `d` | S26 | P3-2 |
+| the notes' harness: a scratch build of P3-2's work with the 18 members kept beside the note structs and `abort()` where a read differs, run with `scripts/run-golden.sh` over `tests/golden`, `samples` and `renderers/test/inputs` and D7's mutants: 0 aborts (one line of the commit message); `G-CS-SHAPE` `d` | S26 | P3-2 |
 | `G-CS-ORDER` | S35 | P3-4 |
 | `G-CS-SHAPE` `c` | S36 | P3-5 |
 | the keys' harness: a scratch build of P4-1's parent with both keys and both burner tests computed and `abort()` on a disagreement, run the same way: 0 aborts (one line of the commit message); `G-CS-SHAPE` `f`; the pins | S37–S40 | P4-1 |
@@ -1171,7 +1170,7 @@ hand from §4.
 | `scripts/test-rules-core.sh`: `writers-json-name-copy` (the range start's `json_name`), `writers-digits`, `writers-buf-ok`, `writers-fraction-ok` | S44, S45 | P4-3 |
 | `G-CORE-LAYERS` with `narration` a part (D14) | S46 | P4-4 |
 | `scripts/test-rules-core.sh`: `size-over`, `size-ok` (D12); `speed-chains` (D20: the third command is timed and must exit 0, and a stand-in build 2 times slower on it fails) | S48, S49 | P5-1 |
-| `G-CS-SAME`, `G-CS-SURFACE`, `G-CS-TIME`, `G-CS-PUBLIC` (and `G-CS-MUTANTS` if D7) at each gate; `G-CS-SAME` with `CC=clang` at P3-6 and P5-3; `G-CS-LINT-TIME` from P4-5 | S1–S9, S50, S53 | every gate |
+| `G-CS-SAME`, `G-CS-SURFACE`, `G-CS-TIME`, `G-CS-PUBLIC` at each gate, and `G-CS-MUTANTS` at each gate from P2-4 (D7); `G-CS-SAME` with `CC=clang` at P3-6 and P5-3; `G-CS-LINT-TIME` from P4-5 | S1–S9, S50, S53 | every gate |
 
 The machine checks cover the outputs, the moves, the parts and their layers, the order of the driver, the lengths,
 the keys, the names, the writers, the include folders and the cost; §8 holds what a person reads: whether the
@@ -1278,7 +1277,7 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
 ## 6. Phases and tasks
 
 Each phase gate runs `G-CS-PUSH`, `G-CS-SAME`, `G-CS-SURFACE`, `G-CS-TIME`, `G-CS-PUBLIC` (and `G-CS-MUTANTS` from
-P2-4 if D7 keeps it), `scripts/goals.sh G-REPO-NOREPLY`, pushes, and reads `G-CS-CI` before the next phase. Reports
+P2-4, D7), `scripts/goals.sh G-REPO-NOREPLY`, pushes, and reads `G-CS-CI` before the next phase. Reports
 name each platform: "Linux: goals pass. macOS, iOS, Android, WebAssembly: in CI". A test's mutation check (§5.3,
 "Break it by") is part of each task's done condition: the break makes the test fail and the undo makes it pass,
 recorded as a self-test case or one line of the commit message. No task writes a `- Changed output:` line: a task
@@ -1288,7 +1287,7 @@ whose step changes an output undoes the step and names it in §4.9 (D5).
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P0-1 | The owner decides D7, D9, D12, D14, D16 and D20, written in §2 (each `[open]` becomes `[decided]` with its `- **Decision:**` line, and the tasks of §7 that depend on it are corrected); commit this file and the overview item (``- `plans/ozen-core-split.md`: the core's check split into files and parts by layer, with no output changed (plan D); goals `G-CS-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1, with §3, §4.3, §4.4 and D10 corrected; `G-CS-MUTANTS`' block if D7 keeps it | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-core-split.md` is 22 and `grep -c '\[open\]$' plans/ozen-core-split.md` is 0; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-CS-LINT` |
+| P0-1 | With every decision of §2 decided (D7, D9, D12, D14, D16 and D20 by the owner on 2026-12-17, as recommended; P0-1 checks them again against the facts at the range start, §3.1): commit this file and the overview item (``- `plans/ozen-core-split.md`: the core's check split into files and parts by layer, with no output changed (plan D); goals `G-CS-*`. In progress.``, generated files included); record the range start and the not-run goals in §9; the confirmation of §3.1 for P0-1, with §3, §4.3, §4.4 and D10 corrected; `G-CS-MUTANTS`' block (D7) | `grep -c '^### D[0-9]*\. .*\[decided\]' plans/ozen-core-split.md` is 22, `grep -c '^### D[0-9]*\. .*\[open\]' plans/ozen-core-split.md` is 0, `grep -c '^- \*\*Decision:\*\*' plans/ozen-core-split.md` is 22; the range start equals `git rev-parse HEAD~1` at that commit; the two commands of §5.3's check give nothing and 0; `G-CS-LINT` |
 | P0-2 | Phase gate (push of the start) | `G-CS-SAME` (`0 differ, 0 allowed` against itself); `G-CS-CI` |
 
 ### Phase 1 — pins, subtraction and the include folders
@@ -1325,16 +1324,16 @@ whose step changes an output undoes the step and names it in §4.9 (D5).
 | ID | Task | Done when |
 | --- | --- | --- |
 | P4-1 | D15: the item `stovetop` in `core/src/lang_items.def`; the cut's key, the burner, the wash mark's food and (if B2 left it text) the dirt mark from values; the harness, with the burner, run before the text forms are deleted in the same task (S37–S40) | the harness's 0 aborts (commit message); `G-CS-SHAPE` `f` is 0; the pins; `G-CORE-LANG-ITEMS`; `G-CS-SAME` |
-| P4-2 | D16: the confirmation of §3.1 for P4-2; the cases first; the field identifiers (or the lint alone, by D16), the accessors, `unread-fields`, `rules_core.py field-names` and its row (S41–S43) | the cases fail at the parent and pass; `G-CORE-FIELD-NAMES`; `G-CORE-TABLES`; `G-CORE-UNREAD-FIELDS`; `G-CS-SAME` |
+| P4-2 | D16: the confirmation of §3.1 for P4-2; the cases first; the field identifiers, the accessors, `unread-fields`, `rules_core.py field-names` and its row (S41–S43) | the cases fail at the parent and pass; `G-CORE-FIELD-NAMES`; `G-CORE-TABLES`; `G-CORE-UNREAD-FIELDS`; `G-CS-SAME` |
 | P4-3 | D17: the cases first; `ozni_u64_digits` and its callers, `ozni_out_json_name`, `rules_core.py writers` and its row (S44, S45) | the cases fail at the parent and pass; `G-CORE-WRITERS`; `G-CS-SAME` |
-| P4-4 | D14: the narration as the decision says (the part `narration`, or the rows and their printer) (S46) | `G-CORE-LAYERS`; `G-CS-SAME`; `G-CS-TIME` |
+| P4-4 | D14: the narration as the check's part `narration`, printed only by `run.c` (S46) | `G-CORE-LAYERS`; `G-CS-SAME`; `G-CS-TIME` |
 | P4-5 | Phase gate, with `G-CS-LINT-TIME` | `G-CS-PUSH`, `G-CS-SAME`, `G-CS-SURFACE`, `G-CS-TIME`, `G-CS-PUBLIC`, `G-CS-LINT-TIME`, `G-CS-CI` |
 
 ### Phase 5 — measure, audit and end
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P5-1 | D12, D20: the cases first; `rules_core.py size` and its row (if D12 keeps it); `G-CORE-SPEED`'s third command (if D20 keeps it); `docs/gates.md` (S48, S49) | the cases fail at the parent and pass; `G-CORE-SIZE`; `scripts/goals.sh --local G-CORE-SPEED` |
+| P5-1 | D12, D20: the cases first; `rules_core.py size` and its row (D12); `G-CORE-SPEED`'s third command (D20); `docs/gates.md` (S48, S49) | the cases fail at the parent and pass; `G-CORE-SIZE`; `scripts/goals.sh --local G-CORE-SPEED` |
 | P5-2 | Audit: a subagent reads §1, §4, §8, the tables of §4.3 and §4.4, the cases and the pins written, and lists claims and aspects missing from §5.3 and items of §8 a command could decide; each is added or answered at the end of §5.3, and a fault it finds is fixed with its test first | the two commands of §5.3's check give nothing and 0; the goals of each fix |
 | P5-3 | Last gate | `G-CS-PUSH`, `G-CS-SAME` (gcc and clang), `G-CS-SURFACE`, `G-CS-SHAPE` all 0, `G-CS-EXTERN`, `G-CS-ORDER`, `G-CS-TIME`, `G-CS-PUBLIC`, `G-CS-LINT-TIME`, `G-CS-CI` |
 
@@ -1373,7 +1372,7 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-core-split.md | grep '^- ' | grep -vc '
 | P4-1 | P3-6 | `core/src/plan.c`, `core/src/require.c`, `core/src/allergen.c` (if B2 left the dirt mark text), `core/src/lang_items.def`, `scripts/lang-items-allow.txt` (if asked) |
 | P4-2 | P4-1; D16 | `core/src/fields.def`, `core/src/estimate_fields.def`, every file of `core/src` with a literal field name, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `scripts/rules_core.py` (`field-names`, `unread-fields`), `scripts/test-rules-core.sh`, the readers §3.1 finds, `ci/goals.tsv` |
 | P4-3 | P4-2 | `core/src/buf.c`, `core/src/buf.h`, the 15 loops' files, `core/src/ir_out.c`, `core/src/record_out.c`, `scripts/rules_core.py` (`writers`), `scripts/test-rules-core.sh`, `ci/goals.tsv` |
-| P4-4 | P4-3; D14 | the files that write the narration (`core/src/ir_record.c`, `eval.c`, `serve.c`, `dish.c`), `core/src/run.c`; with D14's alternative, an output file of the printer and `scripts/layers.txt` |
+| P4-4 | P4-3; D14 | the files that write the narration (`core/src/ir_record.c`, `eval.c`, `serve.c`, `dish.c`), `core/src/run.c` |
 | P4-5 | P4-4 | this file (§9) |
 | P5-1 | P4-5; D12, D20 | `scripts/rules_core.py` (`size`, `speed`), `scripts/test-rules-core.sh`, `ci/goals.tsv`, `docs/gates.md` |
 | P5-2 | P5-1 | this file; for its findings, the files of the part they concern |
@@ -1389,7 +1388,6 @@ the check; a task's commits rebase onto the last before it starts. P3-1 and P3-3
 
 ## 8. Handed to the user
 
-- The six open decisions of §2, answered at P0-1: D7 (the comparison over B2's mutants or the repository's inputs only), D9 (the parts with opaque pointers, all by value, or separate arguments), D12 (a cap of 2,500 lines or none), D14 (the narration kept as text or made rows with a printer), D16 (field identifiers or a lint on literals), D20 (the recipe of 80 chains in `G-CORE-SPEED` or in the plan's goal only) — Reason a command cannot decide: each is a choice between two forms that both keep every output and pass every check of §5; which one the owner wants to maintain is a preference.
 - Whether the files of §4.3 and the parts of §4.4 are the concerns a reader looks for (a person opening `call.c` to read what a call does); which parts a file names is decided by the rules `reach` and `write` — Reason a command cannot decide: the checks prove that the code moved without a change and that the layers hold; whether a split lowers a reader's load is a reading, which the playbook's step 7 asks a person to confirm.
 - The names of §4.3 and §4.4 (`ir_record.c`, `irb`, `asks`, `settled`), which plans E and F will use — Reason a command cannot decide: a name's clarity is a person's reading; the checks only keep the names unique.
 
@@ -1431,13 +1429,13 @@ Only three kinds of line: the range start, the phase gates and the end. This pla
   points.
 - **R8. The pre-commit limit and the size of Phase 2**: P2-2's move commits can pass 30 unpushed commits; the task
   pushes when it nears the limit, after `G-CS-MOVE` and `G-CS-SAME` hold, rather than using `OZEN_UNPUSHED_OK`.
-- **R9. The field identifiers meet plan B1's column**: B1 adds a column to `fields.def` (`ONCE`/`EACH`), and D16's
-  recommended form adds another; P4-2 reads the table as B1 left it, and the readers §3.1 lists change in the same
+- **R9. The field identifiers meet plan B1's column**: B1 adds a column to `fields.def` (`ONCE`/`EACH`), and D16 adds
+  another; P4-2 reads the table as B1 left it, and the readers §3.1 lists change in the same
   commit.
 - **R10. A note's lifetime crosses nested calls**: a member set by one statement and cleared by a nested block
   (`eval_make` calling `ozni_sema_eval_block`, D10) is read differently when it becomes an argument that the nested
   call does not clear. P3-2's harness keeps the members beside the arguments and stops where a read differs, over the
-  comparison's inputs and D7's mutants if kept; a note struct left unset where the member was zero shows under
+  comparison's inputs and D7's mutants; a note struct left unset where the member was zero shows under
   clang (S53).
 - **R11. The interning order changes**: dropping the text keys (D15) interns fewer names and in another order, so
   names get other identifiers; no output orders by a name's identifier (P4-1 confirms with the harness and
