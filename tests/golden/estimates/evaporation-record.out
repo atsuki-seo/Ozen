@@ -1,0 +1,11 @@
+error REC003 servingsMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: servings missing
+error REC005 sourceMissing evaporation-record.ozen:2:8-2:14 args=["longer"]: source missing
+info SCH009 criticalPath evaporation-record.ozen:2:8-2:14 args=["15780 s"]: critical path
+error REC004 positionMissing evaporation-record.ozen:3:17-3:29 args=["onion"]: position missing
+error REC004 positionMissing evaporation-record.ozen:3:31-3:44 args=["water"]: position missing
+error REC004 positionMissing evaporation-record.ozen:4:3-4:91 args=["peel"]: position missing
+warning EST015 liquidBoilsAway evaporation-record.ozen:4:14-4:91 args=["simmer", "15480 s", "3990..15450 s"]: liquid boils away
+error REC002 defaultArgument evaporation-record.ozen:4:14-4:91 args=["simmer", "heat", "low"]: default argument
+estimates version={{ESTIMATES_VERSION}} sources=provisional
+result error errors=6 warnings=1 infos=1
+exit 1
