@@ -752,8 +752,6 @@ repository root, by hand, at the tasks and phase gates of §6.
 ```bash
 LE=plans/ozen-lid-evaporation.md
 START=$(sed -n 's/^- Range start: \([0-9a-f]\{40\}\)$/\1/p' "$LE")
-- Phase gate P0: push `3cd41561` (the start); ci.yml run 49679327300 and agents.yml run 49679327468 succeeded.
-- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-LE-SAME` `compare: 2508 contexts, 78873 runs, 0 differ, 21 allowed, 0 stale`; `G-LE-SURFACE` `surface: 0 0 0`; `G-LE-TIME` `time: ok`; `G-LE-PUBLIC` `public: 0 0`; push `cf3d3f9c`; ci.yml run 49684461659 and agents.yml run 49684461652 succeeded.
 w=$(mktemp -d)
 scripts/build-plain.sh "$START" "$w/base" >/dev/null && scripts/build-plain.sh HEAD "$w/new" >/dev/null
 git worktree add --detach "$w/start" "$START" >/dev/null
@@ -1160,6 +1158,8 @@ and §5 directly.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0: push `3cd41561` (the start); ci.yml run 49679327300 and agents.yml run 49679327468 succeeded.
+- Phase gate P1: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-LE-SAME` `compare: 2508 contexts, 78873 runs, 0 differ, 21 allowed, 0 stale`; `G-LE-SURFACE` `surface: 0 0 0`; `G-LE-TIME` `time: ok`; `G-LE-PUBLIC` `public: 0 0`; push `cf3d3f9c`; ci.yml run 49684461659 and agents.yml run 49684461652 succeeded.
 - Changed output: tests/golden/record/none-default.ozen | * | new golden: with the record checks on, a project's `steep` that leaves out `cover: Shade? = none` gets no `REC002` (the range start gives `REC002 ["steep", "cover", "none"]`); `time: Time? = 1 min`, `mode: Cleanup = none` and a step's `time: Time? = none`, with `until:` and without, keep theirs; only the paths that run with the record checks differ (D7, S1, S3, S74)
 - Changed output: tests/golden/record/none-default-origin.ozen | * | new golden: with the record checks on, the record has no slot `argument %N cover` for a `cover: Shade? = none` left out (the range start gives it the origin `definition`) and no `REC002` for it; a written `cover: none` stays `stated` and an `until:` step's `time: Time? = none` stays `definition`; only the paths that run with the record checks differ (D7, S2, S4, S74)
 - Changed output: tests/golden/record/none-default-plain.ozen | * | new golden: its own run, without `--record`, is the same at the range start; the comparison's paths that turn the record checks on lose the `REC002` and the record slot of `cover: Shade? = none` left out, as `record/none-default` (D7, S5)
