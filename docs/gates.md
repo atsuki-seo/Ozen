@@ -142,7 +142,7 @@ instead of the package `estimates` of `REV`.
 only `ASM010`, the codes of `EST` and the times: it compares each input with the estimates on
 and off, and with `--variant NAME=OZEN` with a program built with other data. `--make-variants
 DIR` writes the packages `empty`, `scaled`, `broken`, `no-properties` (without the estimates'
-properties `riseTime` and `waitLimit`), `typo-key` (a key of `riseTime` misspelled) and
+properties `riseTime`, `evaporationRate` and `waitLimit`), `typo-key` (a key of `riseTime` misspelled) and
 `no-names` (without the names the package declares: its enums, properties and sources but
 `provisional`, each citation of a dropped source made `provisional`) for those programs, and
 `--blank-input` compares each input with a copy whose estimates sections are blanked. The
