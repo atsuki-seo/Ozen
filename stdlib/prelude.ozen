@@ -739,7 +739,7 @@ action fry(x: Food<shell != intact>, time: Time in 0 s<.., heat: Heat = medium) 
   takes time
   leaves: oil on FryingPan
 }
-action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low) -> x<doneness: done> {
+action simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
   leaves: x on Pot
@@ -849,6 +849,7 @@ action combine(xs: [Food]) -> Mixture {
 }
 enum Cleanup { none, beforeMeal, afterMeal }
 enum Preference { fewerWashes, lessWaiting, fewerTools, steadyPace }
+enum Lid { uncovered, covered }
 type EquipmentSpec {
   count: Count in 0.. = 1
   soakTime: Time = 10..30 min @source(provisional)

@@ -1000,7 +1000,7 @@ ir lunch
   %3 = op cut %2 style=slice size=3 mm : Onion<skin: removed> -> Onion<form: pieces(slice, 3 mm), skin: removed> 1 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
   %4 = in water : Water 400 ml
   %5 = op combine %4, %3 : Water, Onion<form: pieces(slice, 3 mm), skin: removed> -> Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [0 s]
-  %6 = op simmer %5 time=900 s heat=low : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
+  %6 = op simmer %5 time=900 s heat=low lid=none : Mixture<contains Water, contains Onion<form: pieces(slice, 3 mm), skin: removed>> -> Mixture<contains Water, contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>> 548.26..649.988 g with RawEdible [HeatSource<stovetop>, Pot; 900 s; unattended]
   wave 1
   %7 = plate perPerson %6 dish=soup on SoupBowl [hands, Vessel; 18..60 s]
 info ASM007 provisionalValue lunch.ozen:6:18-6:51 args=["cut"]: provisional value
@@ -1279,7 +1279,7 @@ options today {
 ir lunch
   %1 = in rice : Rice 300 g
   %2 = op wash %1 : Rice -> Rice<surface has wet> 300 g [hands, Washing; 60..180 s]
-  %3 = op simmer %2 time=1200 s heat=low : Rice<surface has wet> -> Rice<doneness: done, surface has wet> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
+  %3 = op simmer %2 time=1200 s heat=low lid=none : Rice<surface has wet> -> Rice<doneness: done, surface has wet> 300 g [HeatSource<stovetop>, Pot; 1200 s; unattended]
   %4 = buy Naan : Naan 2 pcs
   wave 1
   %5 = plate perPerson choice { %3 dish=plainRice: 2, %4: 1 } on FlatPlate [hands, Vessel; 18..60 s]
@@ -1605,7 +1605,7 @@ ir nimono
   %2 = op wash %1 : Taro<surface has soil> -> Taro<surface has wet> 6 pcs [hands, Washing; 60..180 s]
   %3 = op pare %2 : Taro<surface has wet> -> (Taro<flesh, surface has wet> 4.8..5.4 pcs, Taro<skin, surface has wet> 0.6..1.2 pcs) [hands, WorkSurface; 60..120 s]
   %4 = op cut %3.1 style=roughChop size=30 mm : Taro<flesh, surface has wet> -> Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
-  %5 = op simmer %4 time=2400 s heat=low until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
+  %5 = op simmer %4 time=2400 s heat=low lid=none until=doneness >= done : Taro<flesh, form: pieces(roughChop, 30 mm), surface has wet> -> Taro<flesh, doneness: done, form: pieces(roughChop, 30 mm), surface has wet> 4.8..5.4 pcs [HeatSource<stovetop>, Pot; 2400 s]
 info SCH009 criticalPath taro.ozen:32:8-32:14 args=["2880 s"]: critical path
 result ok errors=0 warnings=0 infos=1
 ```

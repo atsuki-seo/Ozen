@@ -496,7 +496,7 @@ Requires:
 ## `simmer`
 
 ```
-simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, until: until doneness) -> x<doneness: done>
+simmer(x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none, until: until doneness) -> x<doneness: done>
 ```
 
 Recipe text: "Simmer <x> over <heat> heat for <time>"
@@ -506,6 +506,7 @@ Parameters:
 - `x`: `Food`
 - `time`: `Time in 0 s<..`
 - `heat`: `Heat`, default `low`
+- `lid`: `Lid?`, default `none`
 - `until`: `until doneness`
 
 - Uses `HeatSource<stovetop>`, `Pot`

@@ -116,7 +116,7 @@ recipe salad(servings: 2) {
 | `plate` | `x: Food` | any |
 | `rest` | `x: Food, time: Time in 0 s<..` | any |
 | `season` | `x: Food<shell != intact>, with: Food<Seasoning>` | x: shell != intact; with: Seasoning |
-| `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low, until: until doneness` | any |
+| `simmer` | `x: Food, time: Time in 0 s<.., heat: Heat = low, lid: Lid? = none, until: until doneness` | any |
 | `soak` | `x: Food, time: Time in 0 s<.. = 30 min` | any |
 | `store` | `x: Food` | any |
 | `tear` | `x: Food<LeafyVegetable>` | x: LeafyVegetable |
