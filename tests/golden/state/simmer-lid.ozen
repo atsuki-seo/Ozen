@@ -1,0 +1,17 @@
+// args: debug ir
+// args: check --format json --emit ir
+// args: check --format json --emit ir --estimates off
+recipe threePots(servings: 2) {
+  ingredients {
+    a: Onion 1 pcs
+    b: Onion 1 pcs
+    c: Onion 1 pcs
+    wa: Water 200 ml
+    wb: Water 200 ml
+    wc: Water 200 ml
+  }
+  let covered = simmer([cut(peel(a), slice, 3 mm), wa], 10 min, lid: covered)
+  let uncovered = simmer([cut(peel(b), slice, 3 mm), wb], 10 min, lid: uncovered)
+  let unsaid = simmer([cut(peel(c), slice, 3 mm), wc], 10 min)
+  let dish = mix([covered, uncovered, unsaid])
+}
