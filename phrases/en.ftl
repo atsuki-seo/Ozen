@@ -209,6 +209,7 @@ property-just-before-serve = just before serving
 property-strict = strictly
 property-nominal-cut-size = nominal cut size
 property-rise-time = time to bring to the boil
+property-evaporation-rate = rate an uncovered pot boils away
 property-wait-limit = longest wait of a hazardous food
 
 ## Diagnostics

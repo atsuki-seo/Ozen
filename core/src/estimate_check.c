@@ -405,15 +405,16 @@ static void property_value(struct sema *s, est_check *e, ozni_index holder, ozni
   }
 }
 
-static void rates_of(struct sema *s, est_check *e, ozni_index property) {
+static void rates_of(struct sema *s, est_check *e, ozni_index property, const char *name, const char *over,
+                     const char *under) {
   ozni_index record = value_of(e, property);
   ozni_dimvec rate;
-  if (record == 0 || !ozni_sema_dims(s, LANG(Time), LANG(Volume), &rate)) {
+  if (record == 0 || !ozni_sema_dims(s, over, under, &rate)) {
     return;
   }
   const ozni_node *rn = own(e, record);
   if (rn->kind != OZNI_N_Record) {
-    mistyped(e, word(ITEM_riseTime), "Record", word(ozni_defcheck_sort_word(rn->kind)), rn, rn->span.end);
+    mistyped(e, word(name), "Record", word(ozni_defcheck_sort_word(rn->kind)), rn, rn->span.end);
     return;
   }
   for (ozni_index c = rn->first; c != 0; c = own(e, c)->next) {
@@ -427,11 +428,11 @@ static void rates_of(struct sema *s, est_check *e, ozni_index property) {
       again = own(e, d)->kind == OZNI_N_Entry && own(e, d)->text == cn->text;
     }
     if (again || !heat_value(key)) {
-      ozni_str args[2] = {word(ITEM_riseTime), key};
+      ozni_str args[2] = {word(name), key};
       report(e, OZNI_D_EST_unknownEstimatesField, cn->span.start, cn->span.start + key.len, args, 2);
       continue;
     }
-    property_value(s, e, c, key, LANG(Time), LANG(Volume), &rate);
+    property_value(s, e, c, key, over, under, &rate);
   }
 }
 
@@ -458,7 +459,9 @@ void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
       if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
         sizes_of(s, &e, d, &length);
       } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
-        rates_of(s, &e, d);
+        rates_of(s, &e, d, ITEM_riseTime, LANG(Time), LANG(Volume));
+      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_evaporationRate)) {
+        rates_of(s, &e, d, ITEM_evaporationRate, LANG(Volume), LANG(Time));
       } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_waitLimit)) {
         limit_of(s, &e, d);
       }

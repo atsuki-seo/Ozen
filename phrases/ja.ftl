@@ -220,6 +220,7 @@ property-just-before-serve = 出す直前に
 property-strict = 厳密に
 property-nominal-cut-size = 切る大きさの目安
 property-rise-time = 沸くまでの時間
+property-evaporation-rate = ふたをしない鍋から煮汁が減る速さ
 property-wait-limit = 傷みやすい食材を置いておける時間
 
 ## 診断
