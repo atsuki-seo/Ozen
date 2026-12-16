@@ -19,7 +19,7 @@ trap 'rm -rf "$work"' EXIT
 # $work/sources, it prints the line `estimates` naming the sources that file holds; for an uncovered simmer of 500 ml
 # of water written with a time, it prints EST015 when the time is above the boil-away time, rounded up to a whole
 # second, from the package's evaporationRate and, for a raw pot, its riseTime (with $work/boil set to "norise", the
-# rise is left out).
+# rise is left out), with the boil-away time's ends of a minute or more rounded outward to whole minutes.
 cat > "$work/ozen" <<'STUB'
 #!/usr/bin/env python3
 import math, os, re, sys
@@ -90,7 +90,9 @@ for n, line in enumerate(src, 1):
     if b.group(1).startswith("[") and b.group(3) in rises and boil != "norise":
         lo, hi = lo + 30 * rises[b.group(3)][0], hi + 30 * rises[b.group(3)][1]
     if int(b.group(2)) > math.ceil(hi):
-        span = f"{math.floor(lo)} s" if math.floor(lo) == math.ceil(hi) else f"{math.floor(lo)}..{math.ceil(hi)} s"
+        lo, hi = math.floor(lo), math.ceil(hi)
+        lo, hi = lo - lo % 60 if lo >= 60 else lo, hi + (60 - hi % 60) % 60 if hi >= 60 else hi
+        span = f"{lo} s" if lo == hi else f"{lo}..{hi} s"
         print(f'warning EST015 liquidBoilsAway {sys.argv[-1]}:{n}:13-{n}:60 args=["simmer", "{b.group(2)} s", "{span}"]: liquid boils away')
 if os.path.exists(os.path.join(work, "sources")):
     print(f"estimates version=0.1.0 sources={open(os.path.join(work, 'sources')).read().strip()}")
@@ -317,7 +319,7 @@ expect evaporation 'oracle: 150 cases, 0 differ' 0 -
 fresh
 boiling
 echo norise > "$work/boil"
-expect evaporation-broken 'oracle: 150 cases, 2 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15300 s: want \[\], got \[\["simmer", "15300 s", "3750\.\.15000 s"\]\]$'
+expect evaporation-broken 'oracle: 150 cases, 2 differ' 1 '^Onion cut\(slice, 3 mm\) raw in water, uncovered at low for 15300 s: want \[\], got \[\["simmer", "15300 s", "3720\.\.15000 s"\]\]$'
 
 fresh
 boiling ', medium: 5..15 ml/min, high: 4..12 ml/min'

@@ -173,7 +173,7 @@ def boils(rates, rises):
         for raw in (True, False):
             lo, hi = boil_away(rates, rises, heat, raw)
             end = math.ceil(hi)
-            out.append((heat, raw, end + 1, ["simmer", f"{end + 1} s", whole(lo, hi)]))
+            out.append((heat, raw, end + 1, ["simmer", f"{end + 1} s", minutes(lo, hi)]))
             out.append((heat, raw, end, None))
     return out
 
@@ -204,6 +204,13 @@ def package(folder):
 
 def whole(lo, hi):
     lo, hi = math.floor(lo), math.ceil(hi)
+    return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
+
+
+def minutes(lo, hi):
+    lo, hi = math.floor(lo), math.ceil(hi)
+    lo = lo - lo % 60 if lo >= 60 else lo
+    hi = hi + (60 - hi % 60) % 60 if hi >= 60 else hi
     return f"{lo} s" if lo == hi else f"{lo}..{hi} s"
 
 
