@@ -435,6 +435,26 @@ printf '* | check.emit-definitions | mask prelude\\.ozen:[0-9:-]+: same-diff: B 
 compare "$work/mksd.out" --changed "$work/masksd" "$work/mksdbase" "$work/mksdnew" g s
 ok mask-same-diff last_is "$work/mksd.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 ok mask-same-diff-status status_is "$work/mksd.out" 0
+# A context that prints no definition sees only the spans move: the mask makes it equal, and same-diff neither compares
+# it nor takes it as the first run, whether it is g/b.ozen or g/a.ozen, the smallest by context and path.
+mask_only_fake() {
+  fake "$1" "case \"\$*\" in
+  \"$2\") printf '%s at prelude.ozen:$3:1-$3:5\n' \"\$*\" ;;
+  \"check --format json --emit definitions \"*) printf '$4%s at prelude.ozen:$3:1-$3:5\n' \"\$*\" ;;
+  *) echo \"args: \$*\" ;;
+esac"
+}
+for ctx in "--max-nodes 50 b.ozen" "a.ozen"; do
+  name=${ctx##* }
+  mask_only_fake "mobase-$name" "check --format json --emit definitions $ctx" 30 \
+    'def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n'
+  mask_only_fake "monew-$name" "check --format json --emit definitions $ctx" 25 'def A at prelude.ozen:10:1-10:5\n'
+  compare "$work/mo-$name.out" --changed "$work/masksd" "$work/mobase-$name" "$work/monew-$name" g s
+done
+ok mask-same-diff-mask-only last_is "$work/mo-b.ozen.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok mask-same-diff-mask-only-status status_is "$work/mo-b.ozen.out" 0
+ok mask-same-diff-mask-only-first last_is "$work/mo-a.ozen.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok mask-same-diff-mask-only-first-status status_is "$work/mo-a.ozen.out" 0
 printf '* | check | mask .*: anything\n* | debug.ir | mask ;\\s+lid=none: the lid after any space\n' > "$work/maskbad"
 compare "$work/maskbad.out" --changed "$work/maskbad" "$work/exref" "$work/expass" g s
 mask_bad_pattern() {
