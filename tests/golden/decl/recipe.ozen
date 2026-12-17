@@ -4,7 +4,7 @@ recipe curryRice(servings: Count in 1..20 = 4) -> Curry @warn(staining) {
     rice: 600 g
     roux: CurryRoux 100 g
     salt: [any amount]
-    onion: Onion 1/4 pcs @group(onionPrep)
+    onion: Onion 1/4 pcs @warn(vagueAmount)
   }
   let soaked = soak(wash(rice), 30 min) @unattended
   let fried = fry(cut(peel(onion), style: slice), 1 h 30 min, heat: medium)

@@ -36,7 +36,7 @@ action settle(x: Food) -> x {
 }
 recipe steamedTaro(servings: Count = 2) @source(kitchenNotes) @vessel(Bowl) @serveWithin(10 min) {
   ingredients {
-    taro: Taro 300 g @group(prep) @source(kitchenNotes)
+    taro: Taro 300 g @warn(vagueAmount) @source(kitchenNotes)
     dashi: Dashi 200 ml @warn(unended)
   }
   let steamed = steam(taro, 15 min) @group(prep) @useWithin(10 min) @newVessel @source(kitchenNotes)

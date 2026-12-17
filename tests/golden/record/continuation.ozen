@@ -4,7 +4,7 @@ recipe trialBowl(servings: Count = 2)
   @deny(vagueAmount) {
   ingredients {
     rice: 300 g
-      @group(base)
+      @warn(vagueAmount)
     egg: 2 pcs
   }
   let soaked = soak(wash(rice), 30 min)

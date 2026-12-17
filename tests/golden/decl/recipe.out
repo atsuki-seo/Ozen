@@ -22,8 +22,8 @@ File recipe.ozen
         Item onion
           TypeRef Onion
           Quantity 1/4 pcs
-          Annotation group
-            Name onionPrep
+          Annotation warn
+            Name vagueAmount
       Let soaked
         Call
           Name soak

@@ -10,8 +10,8 @@ File continuation-ast.ozen
       Ingredients
         Item rice
           Quantity 300 g
-          Annotation group
-            Name base
+          Annotation warn
+            Name vagueAmount
       Let soaked
         Call
           Name soak

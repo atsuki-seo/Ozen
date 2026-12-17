@@ -12,8 +12,8 @@ File continuation.ozen
       Ingredients
         Item rice
           Quantity 300 g
-          Annotation group
-            Name base
+          Annotation warn
+            Name vagueAmount
         Item egg
           Quantity 2 pcs
       Let soaked
