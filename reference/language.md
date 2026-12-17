@@ -3823,8 +3823,8 @@ its sections (`name: value`, `name { ... }` and a bare `name` are one key), a ke
 or of a construct (`Pot { count: 1 }`), an axis of type arguments (`Onion<doneness: raw>`), a
 named argument of a call or of an annotation, a parameter, a name of `let (...)`, an
 ingredients line, a `serve` block, a field of an options block, an entry of a kitchen, a field
-of a type, a value of an enum or an axis, a `finer` line, the name of a `check`, a name an
-`import` brings, and an item of a list that means a set (`axes:`, an ingredient's `leaves:`,
+of a type, a value of an enum or an axis, a `finer` line, the name of a `check`, a case of a
+`rule` (its target, or the level without a target), a name an `import` brings, and an item of a list that means a set (`axes:`, an ingredient's `leaves:`,
 `modes:`, `traits:`, the parents, `allow:`, `warn:`, `deny:`, `prefer:`, a diner's `allergies`
 and `picks`, `smallTools`, the names of one `@allow`). Writing one twice in its place is
 `duplicateArgument` (NAM014), an error at each occurrence after the first, which no option,
