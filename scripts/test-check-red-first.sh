@@ -137,6 +137,24 @@ commit_file "$r" tools/vocabcheck/impl.txt ok
 expect cannot-run-at-commit "$r" "red-first: 4 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 1 \
   "cannot run: cli tests/cli/new-case.sh at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
 
+# S106: a new test that a later commit of the range removes is reported gone, neither run nor counted.
+r=$(new_repo)
+commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" tools/vocabcheck/impl.txt ok
+git -C "$r" rm -q spec/fixtures/vocab-ng/undefined-trait.yaml
+git -C "$r" commit -q -m "remove the fixture"
+expect removed-later-in-range "$r" "red-first: 3 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 \
+  "gone: fixture spec/fixtures/vocab-ng/undefined-trait.yaml at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
+
+# A rename adds no expectation: the test was already red at the commit that added it.
+r=$(new_repo)
+commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" tools/vocabcheck/impl.txt ok
+git -C "$r" mv spec/fixtures/vocab-ng/undefined-trait.yaml spec/fixtures/vocab-ng/renamed-trait.yaml
+git -C "$r" commit -q -m "rename the fixture"
+expect renamed-later-in-range "$r" "red-first: 3 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 \
+  "gone: fixture spec/fixtures/vocab-ng/undefined-trait.yaml at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
+
 # S107: the kind sample runs tests/samples/check.py on a folder that holds the new sample alone.
 r=$(new_repo)
 fake_build "$r"
