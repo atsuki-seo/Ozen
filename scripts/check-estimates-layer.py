@@ -583,6 +583,9 @@ def blocked(out, texts, spans):
         if (m.group(2).startswith("SYN") or m.group(2) == "NAM014") and any(
                 position(text, a) <= (line, col) < position(text, b) for a, b in spans[where.group(1)]):
             return True
+        # A field beside an estimates section of the same name: blanking removes the section, one of the two.
+        if m.group(2) == "NAM014" and (m.group(5) or "").endswith(', "estimates"]'):
+            return True
     return False
 
 
