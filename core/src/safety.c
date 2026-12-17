@@ -144,15 +144,21 @@ bool ozni_safety_broken(const ozni_project *pr, ozni_index file, ozni_index decl
   return false;
 }
 
-bool ozni_safety_cause_in(const ozni_project *pr, ozni_span within, ozni_safety_cause *cause) {
+bool ozni_safety_cause_except(const ozni_project *pr, ozni_span within, ozni_safety_skip skip, const void *ctx,
+                              ozni_safety_cause *cause) {
   bool found = false;
   for (ozni_index i = 0; i < ozni_table_count(pr->c->diags); i++) {
     const ozni_diag *d = ozni_table_get(pr->c->diags, i);
     ozni_safety_cause here = {d->id, d->span};
-    if (marks_material(d) && holds(within, d->span) && (!found || ozni_safety_before(pr, &here, cause))) {
+    if (marks_material(d) && holds(within, d->span) && (skip == nullptr || !skip(ctx, d->span)) &&
+        (!found || ozni_safety_before(pr, &here, cause))) {
       *cause = here;
       found = true;
     }
   }
   return found;
+}
+
+bool ozni_safety_cause_in(const ozni_project *pr, ozni_span within, ozni_safety_cause *cause) {
+  return ozni_safety_cause_except(pr, within, nullptr, nullptr, cause);
 }

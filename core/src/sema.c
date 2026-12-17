@@ -3298,6 +3298,46 @@ static void check_picks(sema *s) {
   }
 }
 
+typedef struct options_fields {
+  sema *s;
+  ozni_index file;
+  ozni_index block;
+} options_fields;
+
+static bool other_field(const void *ctx, ozni_span span) {
+  const options_fields *o = ctx;
+  sema *s = o->s;
+  ozni_index ff, fn;
+  for (ozni_index c = nd(s, o->file, o->block)->first; c != 0; c = nd(s, o->file, c)->next) {
+    const ozni_node *cn = nd(s, o->file, c);
+    if (cn->kind == OZNI_N_Field && cn->span.start <= span.start && span.end <= cn->span.end &&
+        !str_is(S(s, cn->text), "diners") && type_field(s, s->otfile, s->otnode, cn->text, &ff, &fn, 0)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static void options_diners_unknown(sema *s) {
+  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->onode, s->oflags}, files[2] = {s->ofile, s->offile};
+  ozni_safety_cause cause, other;
+  bool found = false;
+  for (uint32_t k = 0; k < 2; k++) {
+    options_fields o = {s, files[k], blocks[k]};
+    if (blocks[k] != 0 && ozni_safety_cause_except(s->pr, nd(s, files[k], blocks[k])->span, other_field, &o, &other) &&
+        (!found || ozni_safety_before(s->pr, &other, &cause))) {
+      cause = other;
+      found = true;
+    }
+  }
+  if (found) {
+    const ozni_node *on = nd(s, s->ofile, s->onode);
+    const char *code = ozni_diag_code(cause.id);
+    ozni_str args[2] = {{"diners", 6}, {code, (uint32_t)strlen(code)}};
+    diag_once_at(s, OZNI_D_SAF_safetyUnknown, s->ofile, on->name_start, on->name_end, args, 2);
+  }
+}
+
 void ozni_sema_setup_configs(sema *s) {
   s->kentries = ozni_table_new(s->c->arena, sizeof(kentry));
   if (s->kentries == nullptr) {
@@ -3336,6 +3376,7 @@ void ozni_sema_setup_configs(sema *s) {
   check_options(s, s->ofile, s->onode);
   check_options(s, s->offile, only_flags(s) ? 0 : s->oflags);
   check_picks(s);
+  options_diners_unknown(s);
   run_checks(s, tf, tn, 0);
 }
 
