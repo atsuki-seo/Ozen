@@ -524,6 +524,10 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   `unread-listed-read` (`:489`), `workflow-exception-unused` (`test-check-gates.sh:295`); `test-check-libc-calls.sh`
   has no case of a function called by no file.
 
+- **Found by P2-1.** The 176 lines held one pair for one commit (a short and a full SHA); all are ancestors of
+  `v0.8.0`. Removing them made the line `red-first-exceptions.txt	at lb-start` of `plan-deps-exceptions.txt` dead, and
+  P2-1 removed it with them (D5). `check-red-first.sh --lint` ends `red-first-exceptions: F files, L lines, R refused,
+  S stale` (the list may be empty, so its count is the files); `--since-success` reads push runs only.
 - **K8-3.** `G-CORE-DIAG-REGISTRY` is two rows (`ci/goals.tsv:121-122`): `scripts/check-diag-registry.sh`, and
   `rules_core.py diag-registry`, which runs the same script again and reads its count only (`rules_core.py:85-87`),
   besides its own checks of the `EST` codes' weight, the names and the retired codes (`:88-110`).
@@ -652,7 +656,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S23** A commit in the range that a line excuses is still not run (as at `HEAD`).
 - **S105** `scripts/run-cli-tests.sh OZEN DIR --only NAME` runs only the case `NAME` and fails when no case has that
   name.
-- **S106** `check-red-first.sh` runs each new test at its own commit before its parent; a test that does not pass at
+- **S106** `check-red-first.sh` runs each new test at the end of its range (usually `HEAD`, where it must pass; P2-1:
+  the commit that adds a case fails it by red-first) before the commit that adds it; a test that does not pass at
   its commit is reported `cannot run: KIND PATH at SHA` and fails the check, so a runner that cannot run it (a usage
   error, no test selected) is never counted as red.
 - **S107** The kind `sample` runs `tests/samples/check.py` on a scratch folder that holds only the new sample.
