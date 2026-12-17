@@ -20,6 +20,20 @@ if [ "$(tail -n 1 <<< "$out")" != "cli: 0 cases, 0 failed, 0 skipped" ] || [ "$s
   echo "FAIL empty-input: got '$(tail -n 1 <<< "$out")' (status $status)" >&2
   failed=$((failed + 1))
 fi
+only_case() {
+  local name=$1 want=$2 want_status=$3 want_line=$4 got st
+  shift 4
+  cases=$((cases + 1))
+  out=$("$root/scripts/run-cli-tests.sh" /bin/true "$root/tests/cli-selftest" "$@" 2>&1)
+  st=$?
+  got=$(tail -n 1 <<< "$out")
+  if [ "$got" != "$want" ] || [ "$st" -ne "$want_status" ] || { [ "$want_line" != - ] && ! grep -qxF -- "$want_line" <<< "$out"; }; then
+    echo "FAIL $name: got '$got' (status $st), want '$want' (status $want_status) and '$want_line': $(tr '\n' ';' <<< "$out")" >&2
+    failed=$((failed + 1))
+  fi
+}
+only_case only-case "cli: 1 cases, 0 failed, 0 skipped" 0 - --only pass
+only_case only-unknown "cli: 0 cases, 0 failed, 0 skipped" 1 "no case nosuch in $root/tests/cli-selftest" --only nosuch
 # scripts/cli-case-tools.txt (S1973)
 tools_case() {
   local name=$1 tools=$2 want=$3 want_status=$4 want_line=$5 d got st
