@@ -92,8 +92,8 @@ checked.
 - **A related span that points at the first occurrence**: `related` has the kind `via` only
   (`core/src/render.c:311`–`:317`); a new kind is a change of `schemas/`, left to the candidate C3 of
   `plans/ozen-authoring-support.md`.
-- **`EST010`, `EST012`'s other use, `nominalCutSize` and `Hardness`** (Q9 removes them): plan F; this plan moves only
-  the duplicate part of `EST012` (D13).
+- **`EST010`, `EST012`, `nominalCutSize` and `Hardness`** (Q9 removes them): plan G removed them all before this plan
+  started; nothing of `EST012` is left to move (D13).
 - **The sources the CLI and the bindings compose** (`<options>` from `--cooks`, `--servings` and the other flags beside
   an options block, `cli/src/main.c:626`–`:690`; `<kitchen>` and `<options>` copies of a block a binding names,
   `core/src/defcheck.c:1414`–`:1430`): the walk skips them, since the precedence of a flag over a block's field is
@@ -134,7 +134,9 @@ checked.
   the line form plan A leaves the script (G7: no `* | PATH` line without a pattern; P0-1 reads it). `G-DU-SURFACE`
   wants no change in the folders the plan does not touch and, in `core/`, none outside §4.10's files. `G-DU-TIME` and
   `G-DU-PUBLIC` are plan 8's forms; when plan A's §5.1 made standing goals of the time and of the personal paths
-  (R8.4.3), P0-1 replaces these two blocks with a line naming A's goals, which `G-DU-PUSH` then runs. The plan's goals
+  (R8.4.3), P0-1 replaces these two blocks with a line naming A's goals, which `G-DU-PUSH` then runs. (P0-1, 2026-12-17:
+  A made `G-CORE-SPEED`, against the newest tag, and `G-REPO-PUBLIC`; §5's rows of `G-DU-TIME` and `G-DU-PUBLIC` run
+  them.) The plan's goals
   run by hand at the tasks and the phase gates and leave with this file; the one standing goal it adds is
   `G-CORE-DUPLICATES` (D17). (2026-12-17, the form of plans 7 and 8, which ran green through their gates.)
 
@@ -322,16 +324,16 @@ checked.
 ### D13. Keys written twice in the estimates' places [decided]
 
 - **Decision:** a key written twice in an `estimates { … }` section (`thickness:` twice, `heating` twice) or in
-  the record of a project's `riseTime`, `evaporationRate` or `nominalCutSize` is `NAM014`, an error, with the estimates
+  the record of a project's `riseTime` or `evaporationRate` is `NAM014`, an error, with the estimates
   on and off alike, as a name that does not resolve in a section is `NAM001` on and off (plan 7's D10). The duplicate
   parts of `EST003 unknownEstimatesField` (`core/src/estimate_check.c:426`–`:433`, a key of `riseTime` or
-  `evaporationRate` written twice) and of `EST012 cutSizeKey` (`:339`–`:346`) move to it; each keeps its other uses.
+  `evaporationRate` written twice) moves to it, and `EST003` keeps its other uses (re-decided in the campaign, 2026-12-17; plan G retired `EST010` and `EST012` and removed `Hardness` and `nominalCutSize` before this plan started).
   The estimates read the first (D9). `EST006` (two sections for one ingredient, two `extend ingredient`) stays: two
   declarations. `G-API-ESTIMATES-LAYER`'s `--blank-input` run blanks the sections and keeps a diagnostic of the
   language only with the program (`scripts/check-estimates-layer.py`'s `core_lines`, `:461`–`:470`), so its `blocked`
   (`:574`–`:586`), which already leaves out an annotation's and a `SYN` diagnostic in a section, leaves out a `NAM014`
-  in a section too, with its reason in `docs/gates.md`; `reference/estimates.md`'s rows of `EST003` and `EST012`
-  (`:19`, `:28`) lose "written twice" and "written once". (Decided by the owner, as recommended, 2026-12-17.)
+  in a section too, with its reason in `docs/gates.md`; `reference/estimates.md`'s row of `EST003` loses "written
+  twice". (Decided by the owner, as recommended, 2026-12-17.)
 - **Alternatives:** the estimates' places keep their own codes (`EST003` warnings, neither value used, plan 8's S52), and
   the walk skips them; a duplicate in a section with the estimates off then gives nothing, since the estimates' checks
   do not run (`core/src/run.c:229`), and the layer check is unchanged.
@@ -401,6 +403,18 @@ checked.
 
 ## 3. Facts (2026-12-17, at writing; taken again by P0-1 at the range start)
 
+- **At the range start** (P0-1, `7bcf5971`): plans A and G ended (`plans/README.md` names both). The line numbers below
+  are `7afe2769`'s; A changed only the gates and G the documents, the std's two unused definitions, `@group` on an
+  ingredient line and the estimates' unused data, so each task finds a place by its name. What moved: every subcommand
+  of `scripts/rules_*.py` ends `NAME: N items, F failed` and fails on 0 items, and a `want` over a collection takes
+  `of=` (`G-REPO-RULES-COUNT`); `scripts/compare-outputs.py` refuses a `--changed` line of context `*` whose reason is
+  not `except REGEX:`, `info-only CODES:`, `same-diff:` or `mask REGEX:`; a dead line of any exception list fails
+  (`G-REPO-EXCEPTIONS`), and a line of `scripts/red-first-exceptions.txt` is `SHA cannot fail first because REASON`;
+  A's standing `G-CORE-SPEED` and `G-REPO-PUBLIC` replace `G-DU-TIME` and `G-DU-PUBLIC` (D3); plan G retired `EST010`
+  and `EST012`, removed `nominalCutSize`, `Hardness`, `ChocolateSauce` and `beforeMelts` and the goldens
+  `estimates/cut-size-*`, so D13 moves `EST003`'s duplicate part only (re-decided); the estimates are `0.5.0`, which
+  this plan leaves (D2); `G-DOCS-ONE-PLACE` and `G-DOCS-LINKS` hold the documents (a rule goes to `reference/`, not to
+  `docs/concept.md`). No other fact of this section contradicts a decision of §2.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; the probes are the findings' inputs run again on that build (same outputs as the findings), and the
   audit's probes of the draft.
@@ -440,7 +454,7 @@ checked.
     already fixed through `report_kept`); `TYP017` (`core/src/defcheck.c:1368`, a second serving annotation, a
     `property` that stands for one resolved at `:1342`–`:1351`); `TYP008` (`core/src/state.c:1522`, an axis value
     twice, by chance); `TYP025` "duplicate" (`core/src/sema.c:8559`, `:8588`); `EST003`
-    (`core/src/estimate_check.c:432`) and `EST012` (`:345`) in the estimates' properties; `EST006` (`:256`).
+    (`core/src/estimate_check.c`) in the estimates' properties (plan G retired `EST012`); `EST006` (`:256`).
   - No reader at all: a `source`'s field twice (printed by `debug definitions`, `core/src/defs.c:185`–`:202`).
 - **`NAM014` is relaxable today**: probe `b1now/r01` with `--allow NAM` gives `result ok` for five `NAM014`; with
   `--allow duplicateArgument`, `Bean2`'s `minDoneness` twice leaves only the `SAF001`s (probe `b1now/r02`).
@@ -500,8 +514,8 @@ checked.
   argument"`), not the phrase; the phrase `diag-duplicate-argument` reaches `reference/diagnostics.md:338`–`:342` and
   `reference/ai-guide.md` through `tools/refgen/refgen.py`, and the renderers. `reference/language.md` names `NAM014`
   at `:702` (a call's slot) and `:893` (`minDoneness`), the fixed diagnostics at `:966`–`:975` and `:2003`, and
-  `TYP025`'s reasons, `duplicate` among them, at `:1861`; `reference/estimates.md:19` and `:28` say `EST003` and
-  `EST012` take a key written twice.
+  `TYP025`'s reasons, `duplicate` among them, at `:1861`; `reference/estimates.md` says `EST003` takes a key written
+  twice (plan G retired `EST012`).
 - **The sweep of the review** (findings, `u6/`): of 2,678 mutants of the golden and sample inputs that show a safety
   judgement, the duplicate kinds (type arguments, `initial:`, a record's key, `leaves:`, `diners:`, `allergies:`) lost a
   judgement silently in 16/6 (`initial:` and record keys), 13/8 (`diners:`), 12/2 (type arguments) and 19/0 (`leaves:`)
@@ -656,10 +670,10 @@ checked.
 - **S43** An action's or variant's `leaves:` lines are keyed by their dirt and target: two lines with different dirt or
   target are no duplicate (`defs/kind-leaves-lines` unchanged), the same pair twice is `NAM014`.
 - **S44** A key written twice in an `estimates { … }` section or in the record of a project's `riseTime`,
-  `evaporationRate` or `nominalCutSize` is `NAM014`, with the estimates on and off (D13).
+  or `evaporationRate` is `NAM014`, with the estimates on and off (D13).
 - **S86** `G-API-ESTIMATES-LAYER` leaves out a `NAM014` in an `estimates { … }` section from its `--blank-input`
   comparison, and `docs/gates.md` gives the reason (D13).
-- **S45** `EST003` and `EST012` keep their uses other than a key written twice; `EST006` stays for two sections or two
+- **S45** `EST003` keeps its uses other than a key written twice; `EST006` stays for two sections or two
   `extend ingredient`.
 - **S46** `PKG014` is unchanged.
 
@@ -721,8 +735,7 @@ checked.
 - **S67** `reference/language.md` states the rule once (a section `### Writing twice` in [Checking](#checking), with an
   example run by `G-DOCS-EXAMPLES`), its two sentences on the fixed diagnostics (`:966`–`:975`, `:2003`) name
   `duplicateArgument`, and `TYP025`'s list of problems (`:1861`) no longer names `duplicate`.
-- **S88** `reference/estimates.md`'s rows of `EST003` and `EST012` (`:19`, `:28`) no longer say a key written twice
-  (D13).
+- **S88** `reference/estimates.md`'s row of `EST003` no longer says a key written twice (D13).
 
 ### 4.7 The sweep (D17)
 
@@ -746,8 +759,8 @@ checked.
 - `defs/annotation-forms`, `control/untaken-annotation`: new `NAM014` for `@vessel` and `@useWithin` twice (S37).
 - `defs/fields-forms`: new `NAM014` for `axes` and `props` written as a field and as a section (S75).
 - `config/severity-same-list`: a new `NAM014` for `deny: [unended, unended]` (S84).
-- `estimates/evaporation-rate-twice`, `-twice-reversed`, `estimates/properties-twice`, `estimates/cut-size-keys`,
-  `estimates/evaporation-rate-faults`: the duplicate's `EST003` or `EST012` becomes `NAM014` and the result an error
+- `estimates/evaporation-rate-twice`, `-twice-reversed`, `estimates/properties-twice`,
+  `estimates/evaporation-rate-faults`: the duplicate's `EST003` becomes `NAM014` and the result an error
   (S44, D13).
 - Any golden whose input relaxes a moving code (§3.1, P2-2).
 - `reference/diagnostics.md`, `reference/ai-guide.md` (generated), `reference/language.md` and
@@ -771,7 +784,7 @@ checked.
 | `core/src/levels.c` | read the table beside the `SAF` prefix |
 | `core/src/keys.def`, `core/src/keys.c` (new), `core/src/keys.h` (new, if the helper is shared) | D8's registry and walk, the helper that reports `NAM014` |
 | `core/src/fields.def`, `core/src/estimate_fields.def`, `core/src/annotations.def` | the new columns |
-| `core/src/defcheck.c`, `core/src/estimate_check.c` | the tables' macros; the annotations' check (D12); the moved `NAM013`, `TYP017`, `NAM004` and `minDoneness` sites; `EST003`/`EST012`'s duplicate part (D13) |
+| `core/src/defcheck.c`, `core/src/estimate_check.c` | the tables' macros; the annotations' check (D12); the moved `NAM013`, `TYP017`, `NAM004` and `minDoneness` sites; `EST003`'s duplicate part (D13) |
 | `core/src/resolve.c` | `NAM003`'s duplicate parts; the walk's call; the manifest's `version` |
 | `core/src/sema.c`, `core/src/sema_int.h`, `core/src/state.c`, `core/src/ledger.c`, `core/src/plan.c` | `TYP025`'s and `NAM004`'s duplicate parts, `TYP008`'s; the call sites' skip; the readers of §4.3; `ozni_key_first` |
 | `core/src/bundle.c` | a bundle file's header read first (S76, D9) |
@@ -799,10 +812,10 @@ checked.
 | `G-DU-PUSH` | `scripts/goals.sh --push-local` | `push-local: N goals, N passed, 0 failed, S not run`, and the `not run:` lines are those of §9 |
 | `G-DU-CI` | the fourth block below | `ci: ok`; for a push of `plans/` only, the `agents.yml` run of `HEAD` and the `ci.yml` run of the last commit outside `plans/` |
 | `G-DU-SAME` | the first block below | one line `compare: N contexts, M runs, 0 differ, K allowed, 0 stale`, with no `removed:` or `stale:` line (S69); `K` is 0 before Phase 1's goldens |
-| `G-DU-TIME` | the first block below | `time: ok` (S72) |
+| `G-DU-TIME` | `scripts/goals.sh --local G-CORE-SPEED` (plan A's standing goal, D3) | `goal G-CORE-SPEED: pass` (S72) |
 | `G-DU-SURFACE` | the second block below | `surface: 0 0 0` (S70, S73) |
 | `G-DU-SWEEP` | the third block below | `sweep: C cases, M mutants, 0 silent, 0 without NAM014, Y syntax` with `C` and `M` at least 1 (S68); from the phase gate P3 on |
-| `G-DU-PUBLIC` | the fourth block below | `public: 0 0` (S71) |
+| `G-DU-PUBLIC` | `OZEN_PUSH_RANGE="$START..HEAD" scripts/goals.sh G-REPO-PUBLIC` (plan A's standing goal, D3) | `goal G-REPO-PUBLIC: pass` (S71) |
 
 ```bash
 DU=plans/ozen-duplicates.md
@@ -816,18 +829,7 @@ sed -n 's/^- Changed output: //p' "$DU" > "$w/changed.txt"
 python3 -B scripts/compare-outputs.py --base-inputs "$w/start" --changed "$w/changed.txt" \
   "$w/base/ozen" "$w/new/ozen" tests/golden samples renderers/test/inputs | grep -E '^(removed|stale|compare): '
 
-# G-DU-TIME (S72): 5 runs each of build on samples/T1 and of check on menus/output-contains; best time of each
-big=tests/golden/menus/output-contains.ozen
-t() { python3 -c 'import subprocess,sys,time
-b=min((lambda s:(subprocess.run(sys.argv[1:],capture_output=True),time.perf_counter()-s)[1])(time.perf_counter()) for _ in range(5)); print(b)' "$@"; }
-tb=$(cd "$w/start/samples/T1" && t "$w/base/ozen" build) tn=$(cd samples/T1 && t "$w/new/ozen" build)
-gb=$(cd "$w/start" && t "$w/base/ozen" check "$big") gn=$(t "$w/new/ozen" check "$big")
-(cd "$w/start/samples/T1" && "$w/base/ozen" build >/dev/null 2>&1); eb=$?
-(cd samples/T1 && "$w/new/ozen" build >/dev/null 2>&1); en=$?
-(cd "$w/start" && "$w/base/ozen" check "$big" >/dev/null 2>&1); cb=$?
-"$w/new/ozen" check "$big" >/dev/null 2>&1; cn=$?
-rm -rf samples/T1/out "$w/start/samples/T1/out"
-python3 -c "import sys; a=list(map(float,sys.argv[1:5])); e=sys.argv[5:]; ok=e[0]=='0' and e[1]=='0' and e[2]==e[3]; print('time: ok' if ok and a[1]<=1.5*a[0]+0.01 and a[3]<=1.5*a[2]+0.01 else 'time: slow or failed %s %s' % (a, e))" "$tb" "$tn" "$gb" "$gn" "$eb" "$en" "$cb" "$cn"
+# G-DU-TIME is plan A's G-CORE-SPEED (the table above, D3)
 git worktree remove --force "$w/start"
 rm -rf "$w"
 ```
@@ -1007,10 +1009,7 @@ B=""; for c in $(gh run list --workflow ci.yml --branch main --event push -L 20 
 scripts/check-ci-green.sh --sha "$B" --ref refs/heads/main --wait 3000 >/dev/null && c1=ok || c1=failed
 c2=$(gh run list --workflow agents.yml --commit "$(git rev-parse HEAD)" --json conclusion -q '.[0].conclusion')
 [ "$c1" = ok ] && [ "$c2" = success ] && echo "ci: ok" || echo "ci: ci.yml $c1, agents.yml $c2"
-# G-DU-PUBLIC (S71): no personal path in a commit message or in a line the range adds outside plans/
-p1=$(git log "$START..HEAD" --format=%B | grep -cE '/hom[e]/|ipsj[8]9')
-p2=$(git diff "$START" HEAD -- ':!plans' | grep '^+' | grep -cE '/hom[e]/|ipsj[8]9')
-echo "public: $p1 $p2"
+# G-DU-PUBLIC is plan A's G-REPO-PUBLIC over the range (the table above, D3)
 ```
 
 `G-DU-SWEEP` runs the build of `HEAD`; it reads each golden's `check` lines (other commands are left out, as they print
@@ -1064,7 +1063,7 @@ menus and `let`s have two letters or more (`G-REPO-TEST-NAMES`).
 | red goldens `tests/golden/duplicates/fields-OWNER` for the 16 owners (`ingredient`, `ingredient-props`, `ingredient-estimates`, `ingredient-heating`, `part`, `part-props`, `trait`, `kind`, `kind-props`, `vessel`, `action`, `variant`, `kitchen`, `source`, `dish`, and the folder `fields-package`), each `ONCE` field written twice (one of them three times), a field as `name:` and as `name { }`, `EACH` fields with the same key; `tests/golden/duplicates/NAME` for each row of `core/src/keys.def` (records, constructs with `Pot` and `Diner`, type arguments in the five places of S16 and the forms of S17, S18, calls, annotation arguments, parameters of the five declarations, `let (…)`, ingredients lines in one block and two, two `ingredients` blocks, serve blocks, options fields with each field of S26 in a block and in a `--options FILE` run with and without `--cooks 2`, kitchen entries in one section and across, calibration keys, type fields, enum and axis values, `finer`, `check` names, variants, imports, concentration keys, part names, the set-like lists of S42 and S84, a bundle file's header, `estimates-properties`); `tests/golden/duplicates/annotations` (each `ONCE` and group annotation twice, two different serving annotations, a serving `property` beside a serving annotation, the `BY` pairs of S41 with the same key, `@supplied` twice with `--record` and without); `tests/golden/duplicates/syntax-first` (a syntax error beside a key twice: `SYN` only); each with `--format json`, one with `--format sarif`, `--estimates off`, `--record`, and a `build`, `render` and `debug ir` line; and the expected outputs of §4.8's existing goldens | S1–S4, S7–S46, S63, S74–S86 | P2-1 |
 | green goldens (they give the same at the parent): `duplicates/not-duplicates` (S7, S8, S41, S43, S79, S83, S85: what is no duplicate), `duplicates/rebind-stays` (S25, S80), `duplicates/codes-stay` (S33, S35, S39, S45, S46: the other uses of `TYP008`, `NAM004`, `TYP017`, `EST003`, `EST006`, `PKG014`), `duplicates/allow-lists` (S27), `duplicates/bundle-refused` (`bundle` of a project with a key twice: exit 1, no file; S77) | S7, S8, S25, S27, S33, S35, S39, S41, S43, S45, S46, S77, S79, S80, S83, S85 | P2-1 |
 | `scripts/test-check-estimates-layer.sh` `blank-input-duplicate` (a `NAM014` in a section is left out; any other non-`EST` diagnostic in a section still differs); `G-API-ESTIMATES-LAYER` on `duplicates/fields-ingredient-estimates` and `duplicates/estimates-properties` (on, off and the package's variants) | S44, S86 | P2-2 |
-| `G-STD-PHRASES`; `G-DOCS-REFERENCE`; `G-DOCS-EXAMPLES` with "Writing twice"'s example; `grep -c 'is written twice' reference/diagnostics.md` is 1; `grep -c '^### Writing twice$' reference/language.md` is 1; `grep -c 'duplicateArgument' reference/language.md` is at least 3 more than at `START`; `grep -c 'duplicate' reference/estimates.md` and `grep -c 'written twice\|written once' reference/estimates.md` give no line of `EST003` or `EST012` | S65–S67, S88 | P2-2 |
+| `G-STD-PHRASES`; `G-DOCS-REFERENCE`; `G-DOCS-EXAMPLES` with "Writing twice"'s example; `grep -c 'is written twice' reference/diagnostics.md` is 1; `grep -c '^### Writing twice$' reference/language.md` is 1; `grep -c 'duplicateArgument' reference/language.md` is at least 3 more than at `START`; `grep -c 'duplicate' reference/estimates.md` and `grep -c 'written twice\|written once' reference/estimates.md` give no line of `EST003` | S65–S67, S88 | P2-2 |
 | red goldens `duplicates/read-first-kitchen` (`--format json --emit schedule`: one `pot#1`), `duplicates/read-first-concentration` (one `TYP041`), `duplicates/read-first-diners` (the allergic diner first: `SAF004`; second: none), `duplicates/read-first-doneness` (`SAF001` of a first `raw`, in `initial` and in type arguments), `duplicates/read-first-options` (the first `cooks:` in the schedule's `cooks`), `duplicates/read-first-lines` (an ingredients line twice: `LIN006` at the second) | S47–S51, S87 | P3-1 |
 | `G-DU-SWEEP` | S68 | P3-2, P4-2 |
 | `G-DU-SAME`, `G-DU-SURFACE`, `G-DU-PUBLIC`, `G-DU-TIME` at each gate | S64, S69–S73 | every gate |
@@ -1171,7 +1170,7 @@ choices of D9, D10 and D12 read as a writer expects.
 | S65 | documents | `G-STD-PHRASES`; `G-DOCS-REFERENCE`; §5.2's grep | leave the phrase as it is | P2-2 |
 | S66 | documents | `G-STD-PHRASES` (both languages) | leave `ja.ftl` as it is | P2-2 |
 | S67 | documents | `G-DOCS-EXAMPLES` (the example of "Writing twice"); §5.2's greps | drop the section | P2-2 |
-| S88 | documents | §5.2's grep of `reference/estimates.md` | leave the rows of `EST003` and `EST012` | P2-2 |
+| S88 | documents | §5.2's grep of `reference/estimates.md` | leave the row of `EST003` | P2-2 |
 | S68 | path | `G-DU-SWEEP` | read the last `diners:` and remove `NAM014` from the table | P3-2, P4-2 |
 | S69 | data | `G-DU-SAME` | change an output without a line of §9 | every gate |
 | S70 | boundary | `G-DU-SURFACE` (first two numbers) | touch `cli/src` | every gate |
@@ -1242,7 +1241,7 @@ commits, in that order, and the green commit's SHA is a line of `scripts/red-fir
 | ID | Task | Done when |
 | --- | --- | --- |
 | P2-1 | D10–D13: the red goldens of `tests/golden/duplicates/` and the expected outputs of §4.8's existing goldens in one commit; the green goldens in another, named in `scripts/red-first-exceptions.txt` (S1–S4, S7–S46, S63, S74–S86) | `python3 -B scripts/rules_core.py duplicates` passes; `G-REPO-TEST-NAMES`; `G-CORE-GOLDEN` fails on each red golden and on no other input at that commit |
-| P2-2 | D6, D8, D11–D13, D16: `core/src/keys.c` (the walk and the helper) and its call, `core/CMakeLists.txt`, its rows in `scripts/layers.txt` and `core/README.md`; the annotations' check in `core/src/defcheck.c`; the moved sites (`NAM003` in `core/src/resolve.c`, `NAM004` in `core/src/defcheck.c` and `core/src/sema.c`, `TYP008` in `core/src/state.c`, `TYP017` and `NAM013` in `core/src/defcheck.c`, `TYP025` in `core/src/sema.c`, `EST003`/`EST012` in `core/src/estimate_check.c`), `minDoneness`'s site removed, the call sites' skip; the case of `scripts/test-check-estimates-layer.sh` first, then `blocked` in `scripts/check-estimates-layer.py` and its reason in `docs/gates.md`; the phrases; "Writing twice" and `TYP025`'s list in `reference/language.md`; the rows of `EST003` and `EST012` in `reference/estimates.md`; `reference/diagnostics.md` and `reference/ai-guide.md` regenerated; `G-CORE-DUPLICATES` moved to `lint`; the lines of §9; the confirmation of §3.1 for P2-2 (S5–S46, S60, S62–S67, S74–S86, S88) | P2-1's goldens pass; `G-CORE-GOLDEN`; `G-CORE-DUPLICATES` at `lint`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-REPO-SELFTESTS`; `G-STD-PHRASES`; `G-STD-CHECK`; `G-DOCS-REFERENCE`; `G-DOCS-EXAMPLES`; `G-CORE-PROPS`; §5.2's greps of the documents; `G-DU-SAME` with the lines of §9 |
+| P2-2 | D6, D8, D11–D13, D16: `core/src/keys.c` (the walk and the helper) and its call, `core/CMakeLists.txt`, its rows in `scripts/layers.txt` and `core/README.md`; the annotations' check in `core/src/defcheck.c`; the moved sites (`NAM003` in `core/src/resolve.c`, `NAM004` in `core/src/defcheck.c` and `core/src/sema.c`, `TYP008` in `core/src/state.c`, `TYP017` and `NAM013` in `core/src/defcheck.c`, `TYP025` in `core/src/sema.c`, `EST003` in `core/src/estimate_check.c`), `minDoneness`'s site removed, the call sites' skip; the case of `scripts/test-check-estimates-layer.sh` first, then `blocked` in `scripts/check-estimates-layer.py` and its reason in `docs/gates.md`; the phrases; "Writing twice" and `TYP025`'s list in `reference/language.md`; the rows of `EST003` in `reference/estimates.md`; `reference/diagnostics.md` and `reference/ai-guide.md` regenerated; `G-CORE-DUPLICATES` moved to `lint`; the lines of §9; the confirmation of §3.1 for P2-2 (S5–S46, S60, S62–S67, S74–S86, S88) | P2-1's goldens pass; `G-CORE-GOLDEN`; `G-CORE-DUPLICATES` at `lint`; `G-API-EMIT-SAME`; `G-API-ESTIMATES-LAYER`; `G-REPO-SELFTESTS`; `G-STD-PHRASES`; `G-STD-CHECK`; `G-DOCS-REFERENCE`; `G-DOCS-EXAMPLES`; `G-CORE-PROPS`; §5.2's greps of the documents; `G-DU-SAME` with the lines of §9 |
 | P2-3 | Phase gate | `G-DU-PUSH`, `G-DU-SAME`, `G-DU-SURFACE`, `G-DU-TIME`, `G-DU-PUBLIC`, `G-DU-CI` |
 
 ### Phase 3 — what is read, and the sweep
@@ -1313,6 +1312,20 @@ exclusions with its reason. Every task of Phases 1 to 3 runs after the one befor
 Only five kinds of line: the range start, the goals not run on this machine, the phase gates, the changed outputs
 (`- Changed output: CONTEXT | PATH | REASON`, the order `scripts/compare-outputs.py` reads, written by the task that
 changes them) and the end. Facts found while working change §3, §4 and §5 directly.
+
+- Range start: 7bcf59719af2bae02cc6cc7f78e5e2bb77fa3681
+- Not run on this machine (`G-DU-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 
 ---
 
