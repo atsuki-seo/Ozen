@@ -536,6 +536,8 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
                        uint32_t np);
 uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap);
 ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text);
+bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind);
+bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type);
 void ozni_sema_rslot_add(sema *s, rslot r);
 void ozni_sema_label(food *f, ozni_index name, ozni_span span);
 void ozni_sema_eval_block(sema *s, ozni_index block);

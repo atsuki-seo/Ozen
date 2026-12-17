@@ -162,19 +162,22 @@ static ozni_str written(const checker *k, uint32_t start, uint32_t end) {
   return (ozni_str){k->pr->c->srcs[k->file].text + start, end - start};
 }
 
-static void enum_value(checker *k, decl_ref trait, const ozni_node *param, uint32_t start, uint32_t end,
-                       ozni_str value, ozni_index name) {
+static bool enum_value(checker *k, decl_ref trait, const ozni_node *param, uint32_t start, uint32_t end,
+                       ozni_str value, ozni_index name, bool tell) {
   const ozni_node *type = param->first != 0 ? nd(k, trait.file, param->first) : nullptr;
   decl_ref set;
   if (type == nullptr || type->kind != OZNI_N_TypeRef || !ozni_defcheck_find_decl(k, trait.mod, type->text, &set) ||
       nd(k, set.file, set.node)->kind != OZNI_N_Enum || (name != 0 && ozni_defcheck_axis_has(k, set, name))) {
-    return;
+    return true;
   }
   ozni_str args[2] = {text(k, type->text), value};
-  report_kept(k, std_allergen(k, trait), OZNI_D_TYP_axisValue, start, end, args, 2);
+  if (tell) {
+    report_kept(k, std_allergen(k, trait), OZNI_D_TYP_axisValue, start, end, args, 2);
+  }
+  return false;
 }
 
-static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
+static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait, bool tell, bool *sound) {
   const ozni_node *params[32];
   uint32_t np = trait_params(k, trait, params);
   ozni_index ta = child_of_kind(k, ref, OZNI_N_TypeArgs);
@@ -188,7 +191,8 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
     for (ozni_index alt = first->next; alt != 0; alt = own(k, alt)->next) {
       end = own(k, alt)->span.end;
     }
-    enum_value(k, trait, params[0], first->span.start, end, written(k, first->span.start, end), 0);
+    *sound = enum_value(k, trait, params[0], first->span.start, end, written(k, first->span.start, end), 0, tell) &&
+             *sound;
     return 1;
   }
   uint32_t taken = 0;
@@ -200,26 +204,35 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
       p++;
     }
     if (named && p < np && (taken >> p & 1) != 0 && ozni_key_first(k->pr, k->file, first->first, a)) {
-      ozni_key_twice(k->pr->c, (ozni_span){k->file, an->span.start, an->span.end}, text(k, own(k, ref)->text),
-                     text(k, an->text));
+      *sound = false;
+      if (tell) {
+        ozni_key_twice(k->pr->c, (ozni_span){k->file, an->span.start, an->span.end}, text(k, own(k, ref)->text),
+                       text(k, an->text));
+      }
       continue;
     }
     if (p >= np || (taken >> p & 1) != 0) {
       if (!named || p >= np) {
+        *sound = false;
         ozni_str args[2] = {text(k, own(k, ref)->text),
                             named ? text(k, an->text) : written(k, an->span.start, an->span.end)};
-        report_kept(k, std_allergen(k, trait), OZNI_D_NAM_unknownArgument, an->span.start,
-                    named ? an->span.start + args[1].len : an->span.end, args, 2);
+        if (tell) {
+          report_kept(k, std_allergen(k, trait), OZNI_D_NAM_unknownArgument, an->span.start,
+                      named ? an->span.start + args[1].len : an->span.end, args, 2);
+        }
       }
       continue;
     }
     taken |= UINT32_C(1) << p;
     const ozni_node *v = named && an->first != 0 ? own(k, an->first) : an;
     if (an->kind == OZNI_N_BareArg || (named && v->kind == OZNI_N_Name)) {
-      enum_value(k, trait, params[p], v->span.start, v->span.start + text(k, v->text).len, text(k, v->text),
-                 v->text);
+      *sound = enum_value(k, trait, params[p], v->span.start, v->span.start + text(k, v->text).len,
+                          text(k, v->text), v->text, tell) &&
+               *sound;
     } else {
-      enum_value(k, trait, params[p], v->span.start, v->span.end, written(k, v->span.start, v->span.end), 0);
+      *sound = enum_value(k, trait, params[p], v->span.start, v->span.end, written(k, v->span.start, v->span.end), 0,
+                          tell) &&
+               *sound;
     }
   }
   return taken;
@@ -242,7 +255,8 @@ static void parents(checker *k, ozni_index decl, ozni_ref_place place, bool args
     bool takes = declares_params(k, own(k, c)->text), read = args_read || takes;
     decl_ref trait;
     if (takes && ozni_defcheck_find_decl(k, k->mod, own(k, c)->text, &trait)) {
-      uint32_t taken = enum_args(k, c, trait);
+      bool sound = true;
+      uint32_t taken = enum_args(k, c, trait, true, &sound);
       if ((place == OZNI_REF_INGREDIENT_PARENT || place == OZNI_REF_TRAIT_PARENT) && call == 0) {
         missing_args(k, c, trait, taken);
       }
@@ -411,6 +425,12 @@ static bool part_declared(const checker *k, ozni_index name) {
 
 static bool written_states(checker *k, ozni_index type, bool tell, uint32_t depth) {
   bool sound = true;
+  decl_ref trait;
+  if (own(k, type)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, type)->text, &trait) &&
+      std_allergen(k, trait)) {
+    enum_args(k, type, trait, tell, &sound);
+    return sound;
+  }
   for (ozni_index ta = own(k, type)->first; ta != 0; ta = own(k, ta)->next) {
     for (ozni_index alt = own(k, ta)->kind == OZNI_N_TypeArgs ? own(k, ta)->first : 0; alt != 0;
          alt = own(k, alt)->next) {
@@ -521,11 +541,15 @@ static void results(checker *k, ozni_index decl) {
   bool tuple = output != 0 && own(k, output)->kind == OZNI_N_TupleType;
   for (ozni_index t = tuple ? own(k, output)->first : output; t != 0; t = tuple ? own(k, t)->next : 0) {
     decl_ref named;
-    if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
-        nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
+    if (own(k, t)->kind != OZNI_N_TypeRef || !ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named)) {
+      continue;
+    }
+    if (nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
       if (nd(k, named.file, named.node)->kind != OZNI_N_Dish || own(k, decl)->kind != OZNI_N_Recipe) {
         kind_at(k, OZNI_REF_FOOD, t);
       }
+      written_states(k, t, true, 0);
+    } else if (std_allergen(k, named)) {
       written_states(k, t, true, 0);
     }
   }
@@ -588,9 +612,13 @@ static void dish_fields(checker *k, ozni_index decl) {
     ozni_index t = f->first;
     ozni_resolve_type(&k->r, t);
     decl_ref named;
-    if (own(k, t)->kind == OZNI_N_TypeRef && ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named) &&
-        nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
+    if (own(k, t)->kind != OZNI_N_TypeRef || !ozni_defcheck_find_decl(k, k->mod, own(k, t)->text, &named)) {
+      continue;
+    }
+    if (nd(k, named.file, named.node)->kind != OZNI_N_Trait) {
       kind_at(k, OZNI_REF_FOOD, t);
+    }
+    if (nd(k, named.file, named.node)->kind != OZNI_N_Trait || std_allergen(k, named)) {
       written_states(k, t, true, 0);
     }
   }

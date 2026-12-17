@@ -3608,6 +3608,23 @@ static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t
   return n;
 }
 
+bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind) {
+  ozni_index kinds[OZNI_LV_allergens];
+  uint32_t n = food_allergens(s, f, kinds, OZNI_LV_allergens);
+  for (uint32_t k = 0; k < n; k++) {
+    if (kind == 0 || kinds[k] == kind) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type) {
+  ozni_index df, dn;
+  return nd(s, file, type)->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, nd(s, file, type)->text, &df, &dn) &&
+         std_decl(s, df, dn, OZNI_N_Trait, LANG(Allergen));
+}
+
 static void collect_allergens(sema *s, const food *f) {
   ozni_index kinds[OZNI_LV_allergens];
   uint32_t n = s->allergens != nullptr ? food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;

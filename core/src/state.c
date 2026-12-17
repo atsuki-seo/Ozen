@@ -556,6 +556,29 @@ static match_verdict satisfies_alt(sema *s, const food *whole, const food *f, oz
   return all;
 }
 
+static match_verdict allergen_alts(sema *s, const food *f, ozni_index afile, ozni_index type) {
+  for (ozni_index ta = nd(s, afile, type)->first; ta != 0; ta = nd(s, afile, ta)->next) {
+    if (nd(s, afile, ta)->kind != OZNI_N_TypeArgs) {
+      continue;
+    }
+    for (ozni_index alt = nd(s, afile, ta)->first; alt != 0; alt = nd(s, afile, alt)->next) {
+      bool all = true;
+      for (ozni_index a = nd(s, afile, alt)->first; all && a != 0; a = nd(s, afile, a)->next) {
+        const ozni_node *an = nd(s, afile, a);
+        ozni_index kind = an->kind == OZNI_N_BareArg                     ? an->text
+                          : an->kind == OZNI_N_StateArg && an->first != 0 ? nd(s, afile, an->first)->text
+                                                                          : 0;
+        all = kind != 0 && ozni_sema_food_allergen(s, f, kind);
+      }
+      if (all) {
+        return MATCH_HOLDS;
+      }
+    }
+    return MATCH_FAILS;
+  }
+  return verdict_of(ozni_sema_food_allergen(s, f, 0), true);
+}
+
 static match_verdict alts_ok(sema *s, const food *whole, const food *f, ozni_index afile, ozni_index type,
                              unsigned mode) {
   for (ozni_index ta = nd(s, afile, type)->first; ta != 0; ta = nd(s, afile, ta)->next) {
@@ -611,6 +634,9 @@ match_verdict ozni_sema_matches(sema *s, const food *whole, const food *f, ozni_
   }
   if (t->kind != OZNI_N_TypeRef) {
     return MATCH_HOLDS;
+  }
+  if ((mode & MATCH_RESULT) != 0 && ozni_sema_allergen_req(s, afile, type)) {
+    return allergen_alts(s, whole, afile, type);
   }
   match_verdict kind = MATCH_HOLDS;
   if ((mode & MATCH_RESULT) != 0) {
