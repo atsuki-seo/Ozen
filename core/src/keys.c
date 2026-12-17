@@ -21,7 +21,8 @@ typedef enum key_rule : uint8_t {
   KEY_OPTIONS_LIST_ITEM,
   KEY_DINER_LIST_ITEM,
   KEY_SMALL_TOOL,
-  KEY_LEVEL_NAME
+  KEY_LEVEL_NAME,
+  KEY_RULE_CASE
 } key_rule;
 
 typedef enum key_owner : uint8_t {
@@ -36,7 +37,8 @@ typedef enum key_owner : uint8_t {
   OWNER_KITCHEN,
   OWNER_MODULE,
   OWNER_FIELD,
-  OWNER_BUNDLE
+  OWNER_BUNDLE,
+  OWNER_RULE
 } key_owner;
 
 typedef struct key_row {
@@ -291,6 +293,7 @@ static bool applies(const walk *w, const place *at, const key_row *row) {
   case KEY_KIND:
   case KEY_CHECK_NAME:
   case KEY_WRITTEN:
+  case KEY_RULE_CASE:
     return true;
   }
   return false;
@@ -317,6 +320,9 @@ static bool key_of(const walk *w, const place *at, const key_row *row, ozni_inde
     return true;
   case KEY_LEVEL_NAME:
     return c->kind == OZNI_N_Name || c->kind == OZNI_N_String;
+  case KEY_RULE_CASE:
+    *out = c->first != 0 ? (key){written(w, nd(w, c->first)), true} : (key){word(""), false};
+    return true;
   case KEY_NAME:
   case KEY_LINE_NAME:
   case KEY_KITCHEN_ENTRY:
@@ -358,6 +364,8 @@ static ozni_str owner_of(const walk *w, const place *at, const key_row *row) {
     return n->kind == OZNI_N_Field ? text(w, n->text) : text(w, nd(w, at->up->node)->text);
   case OWNER_BUNDLE:
     return word("bundle");
+  case OWNER_RULE:
+    return n->text != 0 ? text(w, n->text) : word("rule");
   }
   return word("");
 }
@@ -409,13 +417,18 @@ static bool written_before(const walk *w, const place *at, const key_row *row, o
   return false;
 }
 
+// A rule's case without a target is its default level, named by the type the rule comes after.
+static ozni_str shown(const walk *w, const place *at, const key_row *row, key k) {
+  return row->key == KEY_RULE_CASE && k.text.len == 0 ? written(w, nd(w, nd(w, at->node)->first)) : k.text;
+}
+
 static void check_row(const walk *w, const place *at, const key_row *row) {
   for (ozni_index c = items_of(w, at->node, row); c != 0 && !w->pr->c->oom; c = nd(w, c)->next) {
     const key_row *cr = row_for(w, at, row, c);
     key k;
     if (cr != nullptr && key_of(w, at, cr, c, &k) && written_before(w, at, row, c, k)) {
       ozni_key_twice(w->pr->c, (ozni_span){w->file, nd(w, c)->span.start, nd(w, c)->span.end}, owner_of(w, at, cr),
-                     k.text);
+                     shown(w, at, cr, k));
     }
   }
 }
