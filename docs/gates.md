@@ -166,7 +166,10 @@ without changing, such as the numbers of a span of `stdlib/prelude.ozen`, and it
 each has the same difference as the first of them, in the order of context and then path whatever
 `--jobs` is: for each part, the exit status included, the same lines removed and the same lines
 added, counted as multisets; `mask REGEX: same-diff: REASON` masks both outputs first, so a removed
-definition of the std that moves the spans after it is one difference in every context. A run that
+definition of the std that moves the spans after it is one difference in every context, and a run
+that the mask makes equal, with the same exit status, is accepted and is neither compared nor
+the first, so a context that prints only the moved spans passes beside one that prints the removed
+definition. A run that
 such a line takes and refuses is reported as differing, not passed on to a wider line. A line of
 the context `*` (`* | *` included) needs one of these four rules, and with a plain reason it is a
 bad line, since a plain reason accepts any difference of every run of its path; plain reasons stay
