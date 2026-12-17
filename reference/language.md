@@ -462,7 +462,10 @@ the target on that axis, in the order of the leaves; the JSON IR names its type 
 estimates does not change the choice. A step with `until:` and no time takes its time from the
 [estimates](estimates.md#the-time-of-until-asm010).
 
-A target that every leaf with the axis has reached already is `untilTarget` (TYP023) too. A
+A target that every leaf with the axis has reached already is `untilTarget` (TYP023) too, and
+so are a target on an `ordered` axis that the action does not raise
+(`simmer(until: browning >= light)`), a comparison other than `>=` (`doneness <= done`) and a
+value that is neither a comparison nor a cue (`until: done`, `until: 30 min`). A
 cue, a value of the std's `enum Cue` (`fragrant`, `translucent`, `boiling`, `thickened`) or of
 an enum marked `@cue`, changes no state and needs a time: a step with a cue and no time is
 `durationUnknown` (SCH012), a warning.
@@ -477,13 +480,32 @@ recipe soup {
   let cooked = simmer([onion |> peel |> cut(slice), water], 10 min)
   let again = cooked |> simmer(5 min, until: doneness >= done)
 }
+
+recipe stews {
+  ingredients {
+    a: Carrot 1 pcs
+    b: Carrot 1 pcs
+    c: Carrot 1 pcs
+    d: Carrot 1 pcs
+  }
+  let browned = a |> wash |> simmer(30 min, until: browning >= light)
+  let below = b |> wash |> simmer(30 min, until: doneness <= done)
+  let bare = c |> wash |> simmer(30 min, until: done)
+  let timed = d |> wash |> simmer(until: 30 min)
+  let pot = mix([browned, below, bare, timed])
+}
 ```
 
 <!-- run: ozen check reach.ozen -->
 ```text
 info SCH009 criticalPath reach.ozen:1:8-1:12 args=["1200 s"]: critical path
 error TYP023 untilTarget reach.ozen:7:46-7:62 args=["simmer", "doneness >= done"]: until target
-result error errors=1 warnings=0 infos=1
+info SCH009 criticalPath reach.ozen:10:8-10:13 args=["2100 s"]: critical path
+error TYP023 untilTarget reach.ozen:17:52-17:69 args=["simmer", "browning >= light"]: until target
+error TYP023 untilTarget reach.ozen:18:50-18:66 args=["simmer", "doneness <= done"]: until target
+error TYP023 untilTarget reach.ozen:19:49-19:53 args=["simmer", "done"]: until target
+error TYP023 untilTarget reach.ozen:20:42-20:48 args=["simmer", "30 min"]: until target
+result error errors=5 warnings=0 infos=2
 ```
 
 `simmer` can say whether its pot is covered: `lid: covered` or `lid: uncovered`, the values of
