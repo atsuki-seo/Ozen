@@ -419,6 +419,11 @@ r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.1.0 note
 expect est-version-comment-only "$r" est-version 0 '^est-version: 2 items, 0 failed$'
 r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.1.0 new
 expect est-version-new-file "$r" est-version 1 '^est-version: 3 items, 1 failed$' '^FAIL  .*estimates/rise\.ozen'
+r=$(est_repo ""); est_change "$r" 0.9.0 0.9.0 none; git -C "$r" tag v0.9.0
+est_change "$r" 0.10.0 0.10.0 def; git -C "$r" tag v0.10.0; est_change "$r" 0.10.0 0.10.0 none
+expect est-version-two-digit "$r" est-version 0 '^est-version: 2 items, 0 failed$' '^ok    .*VERSION 0\.10\.0 is v0\.10\.0.s, no release prepared'
+r=$(est_repo ""); est_change "$r" 0.9.0 0.9.0 none; git -C "$r" tag v0.9.0; est_change "$r" 0.10.0 0.10.0 def
+expect est-version-two-digit-raised "$r" est-version 0 '^est-version: 2 items, 0 failed$' '^ok    estimates version raised with its definitions'
 r=$(est_repo ""); est_change "$r" 0.2.0 0.2.0 def
 expect est-version-no-tag "$r" est-version 1 '^est-version: 1 items, 1 failed$' '^FAIL  .*no v\* tag; fetch the tags'
 
