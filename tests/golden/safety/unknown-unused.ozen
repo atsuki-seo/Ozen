@@ -1,0 +1,33 @@
+// args: check
+trait Fatty
+ingredient Bread : Grain, Alergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Chop : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawMeat
+  props {
+    minDoneness: done @expect(undefined)
+  }
+}
+ingredient Lard : Fatty {
+  axes: form, temp
+  initial: { temp: room }
+}
+recipe chopSlices {
+  ingredients {
+    chop: Chop 100 g
+    lard: Lard 10 g
+  }
+  let sliced = cut(chop, style: slice)
+  let fried = cut(lard, 5 min)
+  discard(fried)
+}
+recipe lardCubes {
+  ingredients {
+    lard: Lard 10 g
+  }
+  let cubed = dise(lard)
+}

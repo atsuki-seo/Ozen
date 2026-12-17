@@ -1,0 +1,12 @@
+info NAM006 localOverride unknown-unused.ozen:2:1-2:12 args=["Fatty", "std.prelude"]: local override
+error NAM001 undefined unknown-unused.ozen:3:27-3:41 args=["Alergen"]: undefined
+error TYP035 traitArgumentIgnored unknown-unused.ozen:3:34-3:41 args=["Alergen", "<wheat>"]: trait argument ignored
+warning NAM018 expectUnfulfilled unknown-unused.ozen:12:23-12:41 args=["undefined"]: expect unfulfilled
+info SCH009 criticalPath unknown-unused.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF001 undercooked unknown-unused.ozen:24:16-24:39 args=["Chop", "raw"]: undercooked
+error TYP015 type unknown-unused.ozen:25:25-25:30 args=["CutStyle", "Quantity"]: type
+info SCH009 criticalPath unknown-unused.ozen:28:8-28:17 args=["0 s"]: critical path
+error LIN006 unended unknown-unused.ozen:30:5-30:9 args=["lard", "Lard"]: unended
+error NAM001 undefined unknown-unused.ozen:32:15-32:19 args=["dise"]: undefined
+result error errors=6 warnings=1 infos=3
+exit 1
