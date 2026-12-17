@@ -156,6 +156,7 @@ G-CORE-PROPS	checks	all	-	python3 -B tests/props/std_copy.py --ozen build/core-g
 G-CORE-PROPS	checks	all	-	python3 -B tests/props/bundle_roundtrip.py --ozen build/core-gcc-release/ozen	^bundle_roundtrip: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
 G-CORE-STD-EMBED	checks	all	-	python3 -B scripts/rules_core.py std-embed	^std-embed: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-CORE-DETERMINISM	determinism	all	-	python3 -B scripts/rules_core.py determinism	^determinism: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-CORE-SPEED	gate	all	gcc	python3 -B scripts/rules_core.py speed	^speed: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-CORE-FUZZ	fuzz	all	cmake,clang	python3 -B scripts/rules_core.py fuzz	^fuzz: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-BUNDLE-STABLE	checks	all	-	python3 -B scripts/rules_core.py bundle-stable	^bundle-stable: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-BUNDLE-STABLE	checks	all	-	scripts/run-golden.sh build/core-gcc-release/ozen tests/golden --only bundle/order-by-name	^golden: (1) passed, 0 failed, 0 timed out$	^(FAIL|TIMEOUT) |^[<>] 
