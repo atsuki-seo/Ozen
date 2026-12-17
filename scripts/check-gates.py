@@ -736,7 +736,76 @@ def cmd_rules(repo):
     return wants, "%d wants" % wants, findings
 
 
-COMMANDS = {"lists": cmd_lists, "plans": cmd_plans, "rules": cmd_rules, "workflows": cmd_workflows}
+# ---------------------------------------------------------------- exceptions
+
+# Each list of exceptions, with the goal whose checker reads it. Whether a line is dead depends on what the rule
+# examines, so only that checker can tell; this table makes a new list without such a rule a finding.
+EXCEPTION_LISTS = {
+    "scripts/core-libc-allowed.txt": ("G-CORE-LIBC-CALLS", "scripts/check-libc-calls.py"),
+    "scripts/diag-order-exceptions.txt": ("G-CORE-DIAG-APPEND", "scripts/rules_core.py"),
+    "scripts/empty-parens-exceptions.txt": ("G-REPO-TEST-NAMES", "scripts/check-test-names.py"),
+    "scripts/japanese-allowed.txt": ("G-DOCS-ENGLISH", "scripts/check-english.sh"),
+    "scripts/lang-items-allow.txt": ("G-CORE-LANG-ITEMS", "scripts/check-lang-items.py"),
+    "scripts/limit-bounds.txt": ("G-CORE-LIMIT-PAIRS", "scripts/check-limit-pairs.py"),
+    "scripts/plan-deps-exceptions.txt": ("G-REPO-NO-PLAN-DEPS", "scripts/check-gates.py"),
+    "scripts/red-first-exceptions.txt": ("G-REPO-EXCEPTIONS", "scripts/check-red-first.sh"),
+    "scripts/selftest-exceptions.txt": ("G-REPO-SELFTEST-COVERAGE", "scripts/check-selftests.sh"),
+    "scripts/test-names-exceptions.txt": ("G-REPO-TEST-NAMES", "scripts/check-test-names.py"),
+    "scripts/unknown-exceptions.txt": ("G-CORE-UNKNOWNS", "scripts/check-unknowns.py"),
+    "scripts/unread-fields.txt": ("G-CORE-UNREAD-FIELDS", "scripts/rules_core.py"),
+    "scripts/workflow-exceptions.txt": ("G-REPO-SETUP", "scripts/check-gates.py"),
+}
+# The lists that state a policy rather than excuse findings of a rule.
+POLICY_LISTS = {
+    "scripts/agent-allow.txt": "the agents' permissions",
+    "scripts/email-allowed.txt": "the addresses that a commit, a tag or a tracked file may hold",
+    "scripts/separation-rules.txt": "the rules of separation, whose third field takes paths out of both sides",
+}
+LIST_NAME = re.compile(r"scripts/[^/]+-(?:exceptions|allow|allowed)\.txt|scripts/unread-fields\.txt")
+
+
+def cmd_exceptions(repo):
+    """Each list of exceptions is a key of EXCEPTION_LISTS whose goal runs its checker at a gate and whose checker's
+    self-test has a case stale-STEM; every other list is a policy of POLICY_LISTS."""
+    findings = []
+    for f in sorted(repo.tracked):
+        if LIST_NAME.fullmatch(f) and f not in EXCEPTION_LISTS and f not in POLICY_LISTS:
+            findings.append("%s: neither a key of EXCEPTION_LISTS nor a policy of POLICY_LISTS in "
+                            "scripts/check-gates.py" % f)
+    for f in sorted(POLICY_LISTS):
+        if f not in repo.tracked:
+            findings.append("%s: not a tracked file" % f)
+    ci_jobs = {s.split()[0] for _, s in data_lines(repo, "ci/jobs.txt")}
+    rows = {}
+    for _, s in data_lines(repo, TABLE):
+        parts = s.split("\t")
+        if len(parts) >= 5:
+            rows.setdefault(parts[0], []).append((set(parts[1].split(",")), parts[4]))
+    tests = {}
+    for checker, _, _, cmd in selftest_lines(repo):
+        tests.setdefault(checker, []).extend(w for w in cmd.split() if w in repo.tracked)
+    lines = 0
+    for f, (goal, checker) in sorted(EXCEPTION_LISTS.items()):
+        if f not in repo.tracked:
+            findings.append("%s: not a tracked file" % f)
+        else:
+            lines += len(list(data_lines(repo, f)))
+        if goal not in rows:
+            findings.append("%s: the goal %s has no row in %s" % (f, goal, TABLE))
+            continue
+        if not any(gates & ({"lint", "lint2"} | ci_jobs) for gates, _ in rows[goal]):
+            findings.append("%s: the goal %s has no lint, lint2 or CI gate" % (f, goal))
+        if not any(checker in cmd.split() for _, cmd in rows[goal]):
+            findings.append("%s: no row of %s runs %s" % (f, goal, checker))
+        case = "stale-" + os.path.basename(f)[:-len(".txt")]
+        named = re.compile(r"(?<![\w-])%s(?![\w-])" % re.escape(case))
+        if not any(named.search(repo.read(t) or "") for t in tests.get(checker, [])):
+            findings.append("%s: the self-test of %s has no case %s" % (f, checker, case))
+    return len(EXCEPTION_LISTS), "%d lists, %d lines" % (len(EXCEPTION_LISTS), lines), findings
+
+
+COMMANDS = {"exceptions": cmd_exceptions, "lists": cmd_lists, "plans": cmd_plans, "rules": cmd_rules,
+            "workflows": cmd_workflows}
 
 
 def main():
