@@ -143,7 +143,7 @@ Making everything a type makes writing painful, so only "things that should be e
   - **Time independent of size**: for example, the time for vegetables to soften (pectin breakdown, a chemical reaction that proceeds after the heat has arrived). Kept as an attribute per ingredient and cooking method.
   - The thickness is the size the checked recipe gives the pieces: the size written in the last cut (slices: the thickness; dice: the side length; rolling cut and rough chop: the typical size), or the default size of `cut` (3 mm) when the cut writes none; no estimate reads a size per cut style. An uncut food is as thick as the `thickness` of its `estimates` section (its smallest dimension). For things with irregular shapes, such as leafy vegetables, the formula is not used and the time to reach a value of doneness is kept (`done:`), whatever the size.
   - Both are kept as ranges and can be overridden per ingredient.
-  - Basis: the time for heat to reach the center is proportional to the square of the thickness (heat conduction, Fourier number). But when heat enters the surface poorly (small Biot number, grilling in air, etc.), the power is smaller than 2, and vegetable softening proceeds as a first-order reaction independent of size. References are in §11.4.
+  - Basis: the time for heat to reach the center is proportional to the square of the thickness (heat conduction, Fourier number). But when heat enters the surface poorly (small Biot number, grilling in air, etc.), the power is smaller than 2, and vegetable softening proceeds as a first-order reaction independent of size. References are in [prior-work.md](prior-work.md#references-including-some-that-need-rechecking).
 - **The order of adding compares heating times**: the estimates compare each ingredient's time to cook through by the step's action, its size included, with no attribute of hardness (`EST001`, e.g. a warning if thin onion slices already heated go into the pot before large pieces of raw carrot that take longer).
 - **Heating time is kept as a range**: the actual time depends on the pot and the heat, so it is not fixed at compile time. This follows the "separate the timing of values" policy in §4.3.
 
@@ -1448,56 +1448,7 @@ Shared recipes and extension libraries (via AirDrop or file sharing) are treated
 
 ## 11. Relation to existing work (analysis of novelty)
 
-> A survey as of October 2026. **Looked at part by part, almost everything has prior examples**. In particular, scheduling several dishes with the kitchen's equipment and number of people in mind (including washing up) has been studied in Japanese research for more than 10 years. What is new in this language is not the parts but **the combination: putting them into a statically type-checked language and allowing step-by-step verification by injecting the kitchen and conditions**.
-
-### 11.1 Comparison with existing work
-
-| Category | Examples | Where it overlaps | How this language differs |
-|---|---|---|---|
-| Recipe markup | Cooklang | Describing ingredients, equipment and time, scaling by servings, shopping list, recipe references, menus (`.menu`), LSP | Annotations on text. No type check, resources or scheduling (an idea for a type checker is mentioned on the official blog) |
-| "Finish at the same time" apps | Chef's Multi-Dish Timer, Cooking Time Planner, MealTime, and many more | Working back from the finish time, sharing the oven | Do not handle competition for hands, burners and the sink, or the internal structure of recipes |
-| Cooking scheduling research | Matsushima, Funabiki et al. (2011–2015), Nakabe et al. (NAIST, 2021), Yamabuki et al., Kayahara et al. (2017) | A kitchen model of cooks, pots, cutting boards, burners and the sink; cooking steps that include "wash"; tool state transitions; taking washing into account; formulation as RCPSP; dynamic rescheduling; finishing temperature | The kitchen is input data for an algorithm. No language, type check, or user extension |
-| Formal representation and robots | MILK (2008), FOON, action graph DSL (2025), Cook2LTL | Typed predicates, graphs of objects and actions, state, representing the environment and concurrency | The aims are extracting structure from text, ontologies, and robot planning. A static-checking compiler for home use is not the subject (for the 2025 DSL only the abstract was checked; the full text still needs checking) |
-| Guided cooking appliances | Thermomix (Cookidoo) | Treats recipes as step data a machine can run (overlaps with the future picture of an IR for robots) | Linear steps for one device. A closed ecosystem |
-| Others | schema.org/Recipe, Chef (esoteric language), Bwyd (cooking-notes DSL), Corel (graduation project on a cooking DSL) | Structuring, the form of a DSL | No type check, resources or scheduling, or small in scale |
-
-### 11.2 Points that seem novel
-
-**The biggest strength: writers can define and extend types and steps, vocabulary and all.** The type system, injecting the kitchen and so on are positioned as things built on top of this extensible mechanism.
-
-1. **Writers can grow the vocabulary itself**: every prior example has a fixed vocabulary (in the research the kinds of cooking steps are decided in advance; FOON and MILK annotate with a vocabulary chosen by the researchers; Thermomix can only be written within the functions the maker provides; Cooklang also has a fixed notation and leaves meaning to each tool). This language writes its standard library in the same language, so there is no privileged built-in vocabulary. An `ingredient` or `action` defined by a writer is type-checked the same way as the standard ones.
-   - Writers can add Japanese dashi and fermentation, regional units (the Japanese `cup`), appliances only their home has, and even new kinds of dirt and dishes.
-   - Definitions can be shared as source (passed on like sharing food with neighbors), and knowledge spreads from person to person.
-   - Safety devices for extension are already designed: checks at definition time (contradictory state transitions, circular units, unreachable states), compile-time evaluation that always stops (fuel), and diagnostics with expansion history (§4.3, §10).
-2. **A combination of static type systems for cooking**: the compiler checks dimension types, state types and linear types, and makes missing steps, too little quantity and double use errors. As far as we looked, this combination does not exist elsewhere. The same checks apply to extended vocabulary.
-3. **Separating requirements, equipment and today's conditions, and matching them by type**: in research, the kitchen was input data for an algorithm. A language design where a recipe's needs come from the `uses` of its actions and the kitchen spec is matched by type is new (§4.2). Writers can also extend the types of kitchen specs and conditions.
-4. **Verification levels and stating assumptions**: verification gets deeper with the amount of input, and diagnostics never decrease (monotonicity). This brings the thinking of compilers and build systems into cooking (§5.1).
-5. **A single core that runs offline and deterministically**: an engineering difference rather than novelty. A strength research prototypes do not have (§8).
-
-**Positioning (a phrasing that does not exaggerate)**: the results of cooking scheduling research turned into a typed language and compiler whose vocabulary writers can extend.
-
-### 11.3 Cautions
-
-- **Do not claim scheduling itself as novel**. The models of earlier research (classification of cooking steps, handling of washing, tool state transitions) are used as a starting point for the action signature table in §13.
-- **Term collision**: Cooklang uses `pantry.conf` to mean "the stock of ingredients currently in the kitchen". This differs from this language's "pantry" (definitions and libraries). The file extension is only `.ozen`, and `pantry` is just a conventional folder name, so there is no collision in file names (§4.6). Take care not to mix them up when explaining terms.
-- **Balancing the effort of writing against the value**: Cooklang's strength is the ease of "adding marks little by little to ordinary text". The first samples need to show clearly that the value (checks and scheduling) is worth the effort of writing with types.
-- **Vocabulary split**: if everyone defines their own `onion`, recipes can no longer be mixed. Grow the standard library as a common base, and recommend that custom definitions extend it (add traits, override properties). This is supported by the design of namespaces and `import` (§4.3).
-- **No integration with Cooklang**: no importer is made. Cooklang lacks the strictness of state, equipment and quantity, so a conversion would only give a skeleton, and rewriting would take as much effort as writing from scratch. Keeping up with its spec would also be a large burden, and the intended users (§2) can write in this language from the start. Reconsider if demand clearly appears (§12 non-goals).
-
-### 11.4 References (including some that need rechecking)
-
-- Cooklang: https://cooklang.org/ , spec https://cooklang.org/docs/spec/ , conventions (`.menu`, pantry) https://cooklang.org/docs/conventions/
-- Matsushima, Funabiki, Nakanishi, "A Proposal of Cooking Model and Cooking Step Scheduling Algorithm for Multiple Dishes", IMECS 2011
-- Nakabe, Mizumoto, Suwa, Yasumoto, "Optimal Cooking Procedure Presentation System for Multiple Recipes and Investigating Its Effect", Algorithms 14(2), 2021 https://www.mdpi.com/1999-4893/14/2/67
-- Kayahara, Kuwabara, Kunieda, "Dynamic Scheduling Method of Cooking Process Considering The Finishing Temperature of Dishes", IEICE Tech. Rep. MVE2017-21
-- Tasse, Smith, MILK / CURD corpus (2008)
-- Paulius, Sun et al., FOON (Functional Object-Oriented Network)
-- Kumbhakern et al., "Towards an Action-Centric Ontology for Cooking Procedures Using Temporal Graphs", arXiv:2509.04159 (2025)
-- Thermomix Guided Cooking (Cookidoo)
-- Example heat transfer coefficients for cooking by searing: heat conduction analysis of how to cook steaks and patties, arXiv:2206.13900 (heated surface 900, air side 60 W/m²℃)
-- Basis for the heating time model: Alan Davidson's (1980) rule for cooking time (square of the thickness); "Boiling, steaming or rinsing? (physics of the Chinese cuisine)" arXiv:1806.09912 (time to heat a slab ∝ L², discussion of estimation errors); "Kinetic analysis of the softening of daikon radish and the degradation of pectin by heating" (Hiroshima University Institutional Repository https://ir.lib.hiroshima-u.ac.jp/00030155 . Softening follows a first-order rate equation. Authors and journal need checking)
-- References for the design of diagnostics: rustc lint levels (allow / warn / deny / forbid / expect, `--cap-lints`) https://doc.rust-lang.org/rustc/lints/levels.html , Ruff's rule selection and suppression (selection by prefix, unused-noqa) https://docs.astral.sh/ruff/linter/ , SARIF 2.1.0 https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html
-- Sources for yield: MEXT, "Standard Tables of Food Composition in Japan (Eighth Revised Edition), Supplement 2023" (refuse rate and refuse parts, weight change rate from cooking); "Comparison of measured food refuse rates in food service practice with the values of the Standard Tables of Food Composition in Japan (Report 1)" (measured values can be higher than the table values)
+Looked at part by part, almost everything in this language has prior examples: scheduling several dishes with the kitchen's equipment and number of people in mind (including washing up) has been studied in Japanese research for more than 10 years. What is new is the combination: putting the parts into a statically type-checked language whose vocabulary writers can extend, and allowing step-by-step verification by injecting the kitchen and conditions. [prior-work.md](prior-work.md) holds the comparison with existing work, the points that seem novel, the cautions, the references and the correspondence with the models of four papers.
 
 ## 12. Scope
 
@@ -1703,11 +1654,11 @@ The reference menus cover the menu links, but they do not include the following 
 - Modeling positions, paths of movement and travel distances inside the kitchen
 - Scheduling meal plans for many days, nested courses, pacing per plate, scheduling dishes cooked continuously at the table (yakiniku, hot pot, etc.)
 - Warming dishes, the look of plating, matching the formality of dishes and food
-- Integration with Cooklang (importer, export). Reconsider if demand clearly appears (§11.3)
+- Integration with Cooklang (importer, export). Reconsider if demand clearly appears ([prior-work.md](prior-work.md#cautions))
 
 ## 13. Development roadmap (draft)
 
-1. **Action signature table** (the actions needed for the reference menus; §12.1) and type definitions for quantity, state and resources. Also include definitions of tools, places, dirt, dishes and cuts. Use the models of cooking scheduling research (§11.3) as a starting point. Property values are collected by the source priority in §12.3 (primary source > calculation > provisional). This does not depend on the choice of language, so it can be written first.
+1. **Action signature table** (the actions needed for the reference menus; §12.1) and type definitions for quantity, state and resources. Also include definitions of tools, places, dirt, dishes and cuts. Use the models of cooking scheduling research ([prior-work.md](prior-work.md#cautions)) as a starting point. Property values are collected by the source priority in §12.3 (primary source > calculation > provisional). This does not depend on the choice of language, so it can be written first.
 2. **Prototype of the evaluator** (C-family language): `if` / `for` / `quote` / fuel. A prototype to decide how to implement it, not to cut the scope.
 3. **Review the prototype results** (the check items in §9).
 4. Parser + arena + diagnostics foundation.
@@ -1766,6 +1717,6 @@ Sorted by when they must be decided (before which stage of the roadmap in §13).
 | State types are too fine-grained and make writing unpleasant | Make state a combination of independent axes to avoid a combinatorial explosion. Treat a mixture as a new value and do not track the state of each ingredient in it (§14.1) |
 | Floating point gives different results on different platforms | Rationals / fixed point |
 | Shared recipes or extensions become malicious input | Fuel, limits, sanitizing, fuzzing |
-| Mistaken novelty (overlap with research and existing work) | Following the analysis in §11, present the combination as a language, not scheduling itself, as the novelty. Check the full text of close research such as the 2025 action graph DSL |
+| Mistaken novelty (overlap with research and existing work) | Following the analysis in [prior-work.md](prior-work.md), present the combination as a language, not scheduling itself, as the novelty. Check the full text of close research such as the 2025 action graph DSL |
 | Vocabulary split (everyone defines their own, and recipes can no longer be mixed) | Grow the standard library as a common base. Recommend writing custom definitions as extensions of the standard. Manage collisions with namespaces, `import`, and overrides per scope |
 | Inserting washing up makes the scheduler complex | Treat it as setup (changeover) time. Design the mechanism and the vocabulary together from the start, to avoid rebuilding when it is added later |

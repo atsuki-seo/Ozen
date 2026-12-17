@@ -3,6 +3,9 @@
 `spec/` holds what the standard library `std` is checked against: the lists of what it
 must define, and the record of where its values come from.
 
+The comparison with prior work, and the elements of four papers' models that Ozen has no
+counterpart for, are in [docs/prior-work.md](../docs/prior-work.md).
+
 ## Coverage lists
 
 [`spec/coverage/`](coverage/) lists the concepts the std must define and the relations
