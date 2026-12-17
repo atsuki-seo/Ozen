@@ -83,7 +83,7 @@ option_paths() {
 ok option-paths option_paths
 
 compare "$work/same.out" "$work/ref" "$work/ref" g s
-ok same-programs last_is "$work/same.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale$'
+ok same-programs last_is "$work/same.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale, 0\.0% allowed$'
 ok same-programs-status status_is "$work/same.out" 0
 fake stdout 'echo "args: $* x"'
 compare "$work/stdout.out" "$work/ref" "$work/stdout" g s
@@ -160,10 +160,10 @@ ok entries-count-status status_is "$work/entries.out" 1
 fake alloc 'if [ "$*" = "check --format json --max-nodes 50 b.ozen" ]; then echo other; else echo "args: $*"; fi'
 printf 'g/b.ozen --max-nodes 50 | check.json | allocations\n' > "$work/changed"
 compare "$work/allowed.out" --changed "$work/changed" "$work/ref" "$work/alloc" g s
-ok changed-allowed last_is "$work/allowed.out" ' 0 differ, 1 allowed, 0 stale$'
+ok changed-allowed last_is "$work/allowed.out" ' 0 differ, 1 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 ok changed-allowed-status status_is "$work/allowed.out" 0
 compare "$work/stale.out" --changed "$work/changed" "$work/ref" "$work/ref" g s
-ok changed-stale last_is "$work/stale.out" ' 0 differ, 0 allowed, 1 stale$'
+ok changed-stale last_is "$work/stale.out" ' 0 differ, 0 allowed, 1 stale, [0-9]+\.[0-9]% allowed$'
 ok changed-stale-status status_is "$work/stale.out" 1
 printf 'g/b.ozen --max-nodes 50 | check.json | \n' > "$work/noreason"
 compare "$work/noreason.out" --changed "$work/noreason" "$work/ref" "$work/alloc" g s
@@ -172,24 +172,24 @@ ok changed-no-reason-status status_is "$work/noreason.out" 1
 fake kitchen 'if [ "$*" = "check --kitchen home a.ozen" ]; then echo other; else echo "args: $*"; fi'
 printf 'g/a.ozen --kitchen home | check | a changed output\n' > "$work/anyctx"
 compare "$work/anyctx.out" --changed "$work/anyctx" "$work/ref" "$work/kitchen" g s
-ok changed-any-context last_is "$work/anyctx.out" ' 0 differ, 1 allowed, 0 stale$'
+ok changed-any-context last_is "$work/anyctx.out" ' 0 differ, 1 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 ok changed-any-context-status status_is "$work/anyctx.out" 0
-fake rules 'case "$*" in "debug ast --rules "*) echo other ;; *) echo "args: $*" ;; esac'
-printf '* | debug.ast.rules | every context\n' > "$work/star"
+fake rules 'case "$*" in "debug ast --rules "*) echo "args: $*"; echo other ;; *) echo "args: $*" ;; esac'
+printf '* | debug.ast.rules | same-diff: every context\n' > "$work/star"
 compare "$work/star.out" --changed "$work/star" "$work/ref" "$work/rules" g s
 star_allowed() {
   local n
   n=$(grep -c ' | debug.ast.rules | ' "$work/list.out")
-  [ "$n" -ge 2 ] && last_is "$work/star.out" " 0 differ, $n allowed, 0 stale\$"
+  [ "$n" -ge 2 ] && last_is "$work/star.out" " 0 differ, $n allowed, 0 stale, [0-9]+\\.[0-9]% allowed\$"
 }
 ok changed-star-allowed star_allowed
 ok changed-star-allowed-status status_is "$work/star.out" 0
 compare "$work/starstale.out" --changed "$work/star" "$work/ref" "$work/ref" g s
-ok changed-star-stale last_is "$work/starstale.out" ' 0 differ, 0 allowed, 1 stale$'
+ok changed-star-stale last_is "$work/starstale.out" ' 0 differ, 0 allowed, 1 stale, [0-9]+\.[0-9]% allowed$'
 ok changed-star-stale-status status_is "$work/starstale.out" 1
 ok changed-star-stale-named has "$work/starstale.out" "stale: * | debug.ast.rules"
 compare "$work/starkitchen.out" --changed "$work/star" "$work/ref" "$work/kitchen" g s
-ok changed-star-other-path last_is "$work/starkitchen.out" ' 1 differ, 0 allowed, 1 stale$'
+ok changed-star-other-path last_is "$work/starkitchen.out" ' 1 differ, 0 allowed, 1 stale, [0-9]+\.[0-9]% allowed$'
 
 # info-only lines: the new output is the old one plus info diagnostics of the named codes
 fake infobase 'case "$*" in
@@ -222,7 +222,7 @@ fake infofilebad 'case "$*" in
   *) echo "args: $*" ;; esac'
 printf 'g/a.ozen --kitchen home | check | info-only SCH009,ASM007: the schedule on every run\ng/a.ozen --kitchen home | check.json | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | check.sarif | info-only SCH009: the schedule on every run\ng/a.ozen --kitchen home | as-written: check --format json --kitchen home | info-only SCH009: the schedule on every run\n' > "$work/infoonly"
 compare "$work/infopass.out" --changed "$work/infoonly" "$work/infobase" "$work/infonew" g s
-ok info-only-pass last_is "$work/infopass.out" ' 0 differ, 4 allowed, 0 stale$'
+ok info-only-pass last_is "$work/infopass.out" ' 0 differ, 4 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 printf 'g/a.ozen --kitchen home | check | info-only SCH009: the schedule on every run\n' > "$work/infoother"
 compare "$work/infoother.out" --changed "$work/infoother" "$work/infobase" "$work/infonew" g s
 ok info-only-other-code has_line "$work/infoother.out" "differ: g/a.ozen --kitchen home | check"
@@ -233,34 +233,34 @@ compare "$work/inforemoved.out" --changed "$work/infoother" "$work/infobase" "$w
 ok info-only-removed has_line "$work/inforemoved.out" "differ: g/a.ozen --kitchen home | check"
 printf '* | build | info-only SCH009: the schedule on every run\n* | build.estimates-off | info-only SCH009: the schedule on every run\n' > "$work/infobuild"
 compare "$work/infobuild.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofile" g s
-ok info-only-build-file last_is "$work/infobuild.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+ok info-only-build-file last_is "$work/infobuild.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 compare "$work/infobuildbad.out" --changed "$work/infobuild" "$work/infofilebase" "$work/infofilebad" g s
 ok info-only-build-file-bad has_line "$work/infobuildbad.out" "differ: g/a.ozen | build"
 printf '* | check | info-only SCH009,ASM007: every context\n* | check.json | info-only SCH009: every context\n* | check.sarif | info-only SCH009: every context\n* | as-written: check --format json --kitchen home | info-only SCH009: every context\n' > "$work/infostar"
 compare "$work/infostar.out" --changed "$work/infostar" "$work/infobase" "$work/infonew" g s
-ok info-only-star last_is "$work/infostar.out" ' 0 differ, 4 allowed, 0 stale$'
+ok info-only-star last_is "$work/infostar.out" ' 0 differ, 4 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 compare "$work/infostale.out" --changed "$work/infoonly" "$work/infobase" "$work/infobase" g s
-ok info-only-stale last_is "$work/infostale.out" ' 0 differ, 0 allowed, 4 stale$'
+ok info-only-stale last_is "$work/infostale.out" ' 0 differ, 0 allowed, 4 stale, [0-9]+\.[0-9]% allowed$'
 
 # a line with the path * covers every path of its context; * | * every pair
 printf 'g/a.ozen --kitchen home | * | the kitchen run changes\n' > "$work/ctxall"
 compare "$work/ctxall.out" --changed "$work/ctxall" "$work/ref" "$work/kitchen" g s
-ok changed-context-all-paths last_is "$work/ctxall.out" ' 0 differ, 1 allowed, 0 stale$'
+ok changed-context-all-paths last_is "$work/ctxall.out" ' 0 differ, 1 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 compare "$work/ctxallstale.out" --changed "$work/ctxall" "$work/ref" "$work/ref" g s
-ok changed-context-all-paths-stale last_is "$work/ctxallstale.out" ' 0 differ, 0 allowed, 1 stale$'
+ok changed-context-all-paths-stale last_is "$work/ctxallstale.out" ' 0 differ, 0 allowed, 1 stale, [0-9]+\.[0-9]% allowed$'
 # a run that differs counts for the one most specific line that allows it, so a line with the path * that every run
 # of its context leaves to a narrower line is stale
 printf 'g/a.ozen --kitchen home | check | the kitchen run\ng/a.ozen --kitchen home | * | the kitchen run changes\n' > "$work/ctxshadow"
 compare "$work/ctxshadow.out" --changed "$work/ctxshadow" "$work/ref" "$work/kitchen" g s
-ok changed-context-star-shadowed-stale last_is "$work/ctxshadow.out" ' 0 differ, 1 allowed, 1 stale$'
+ok changed-context-star-shadowed-stale last_is "$work/ctxshadow.out" ' 0 differ, 1 allowed, 1 stale, [0-9]+\.[0-9]% allowed$'
 ok changed-context-star-shadowed-stale-named has_line "$work/ctxshadow.out" "stale: g/a.ozen --kitchen home | *"
-printf '* | debug.ast.rules | every context\ng/b.ozen | * | the rules of b change\n' > "$work/pathshadow"
+printf '* | debug.ast.rules | same-diff: every context\ng/b.ozen | * | the rules of b change\n' > "$work/pathshadow"
 compare "$work/pathshadow.out" --changed "$work/pathshadow" "$work/ref" "$work/rules" g s
 ok changed-context-star-path-shadowed-stale has_line "$work/pathshadow.out" "stale: g/b.ozen | *"
 ok changed-context-star-path-shadowed-kept lacks_line "$work/pathshadow.out" "stale: * | debug.ast.rules"
 printf '* | * | info-only SCH009,ASM007: every pair\n' > "$work/allall"
 compare "$work/allall.out" --changed "$work/allall" "$work/infobase" "$work/infonew" g s
-ok changed-all-pairs-info-only last_is "$work/allall.out" ' 0 differ, 4 allowed, 0 stale$'
+ok changed-all-pairs-info-only last_is "$work/allall.out" ' 0 differ, 4 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 compare "$work/allallwarn.out" --changed "$work/allall" "$work/infobase" "$work/infowarn" g s
 ok changed-all-pairs-info-only-warning has_line "$work/allallwarn.out" "differ: g/a.ozen --kitchen home | check"
 printf '* | * | info-only SCH009,ASM007: every pair\ng/a.ozen --kitchen home | check | a warning of the kitchen run\n' > "$work/allexact"
@@ -283,7 +283,7 @@ lid_fake exfile '  init) echo "args: $*; lid=none"; printf "; lid=none" > notes.
 printf '* | * | except ; lid=none: the lid on every run\n' > "$work/except"
 compare "$work/expass.out" --changed "$work/except" "$work/exref" "$work/expass" g s
 every_run_allowed() {
-  grep -qE '^compare: [0-9]+ contexts, ([1-9][0-9]*) runs, 0 differ, \1 allowed, 0 stale$' "$1"
+  grep -qE '^compare: [0-9]+ contexts, ([1-9][0-9]*) runs, 0 differ, \1 allowed, 0 stale, [0-9]+\.[0-9]% allowed$' "$1"
 }
 ok except-pass every_run_allowed "$work/expass.out"
 ok except-pass-status status_is "$work/expass.out" 0
@@ -303,7 +303,7 @@ fake excolonref 'case "$*" in "check --format json"*) echo "{\"a\":1}" ;; *) ech
 fake excolon 'case "$*" in "check --format json"*) echo "{\"a\":1,\"lid\":\"none\"}" ;; *) echo "args: $*" ;; esac'
 printf '* | * | except ,"lid":"none": the lid in JSON\n' > "$work/excolon.txt"
 compare "$work/excolon.out" --changed "$work/excolon.txt" "$work/excolonref" "$work/excolon" g s
-ok except-colon last_is "$work/excolon.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+ok except-colon last_is "$work/excolon.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 printf '* | check.strict | except ; lid=none: the lid\n* | check | except a(b: a pattern that does not compile\n' \
   > "$work/exbad"
 compare "$work/exbad.out" --changed "$work/exbad" "$work/exref" "$work/exother" g s
@@ -335,12 +335,122 @@ esac'
 printf '* | check.strict | except ; lid=none: the lid\ng/a.ozen --kitchen home | check.strict | the kitchen run\n' \
   > "$work/exexact"
 compare "$work/exexact.out" --changed "$work/exexact" "$work/ref" "$work/exstrict" g s
-ok except-exact-first last_is "$work/exexact.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale$'
+ok except-exact-first last_is "$work/exexact.out" ' 0 differ, [1-9][0-9]* allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 printf '* | check.strict | except ; lid=none: the lid\ng/a.ozen --kitchen home | * | the kitchen run changes\n' \
   > "$work/exfallback"
 compare "$work/exfallback.out" --changed "$work/exfallback" "$work/ref" "$work/exstrict" g s
 ok except-no-fallback has_line "$work/exfallback.out" "differ: g/a.ozen --kitchen home | check.strict"
 ok except-no-fallback-status status_is "$work/exfallback.out" 1
+
+# A line of every context needs a rule: a plain reason there would allow any change of every run of its path.
+printf '* | debug.ast.rules | every context\n' > "$work/starplain"
+compare "$work/starplain.out" --changed "$work/starplain" "$work/ref" "$work/rules" g s
+ok star-plain-refused has_line "$work/starplain.out" \
+  "changed: line 1: a line of every context needs except, info-only, same-diff or mask"
+ok star-plain-refused-status status_is "$work/starplain.out" 1
+printf '* | * | every pair\n' > "$work/starstarplain"
+compare "$work/starstarplain.out" --changed "$work/starstarplain" "$work/ref" "$work/rules" g s
+ok star-star-plain-refused has_line "$work/starstarplain.out" \
+  "changed: line 1: a line of every context needs except, info-only, same-diff or mask"
+ok star-star-plain-refused-status status_is "$work/starstarplain.out" 1
+printf 'g/b.ozen --max-nodes 50 | check.json | allocations\ng/b.ozen --max-nodes 50 | check.json | allocations again\n' \
+  > "$work/twice"
+compare "$work/twice.out" --changed "$work/twice" "$work/ref" "$work/alloc" g s
+ok key-twice has_line "$work/twice.out" "changed: line 2: g/b.ozen --max-nodes 50 | check.json is written twice"
+ok key-twice-status status_is "$work/twice.out" 1
+
+# same-diff lines: every run the line takes differs as the first one does, in the order of context and path
+defs_fake() {
+  fake "$1" "case \"\$*\" in
+$2
+  \"check --format json --emit definitions \"*) printf '$3for %s\\n' \"\$*\" ;;
+  *) echo \"args: \$*\" ;;
+esac"
+}
+defs_fake sdbase '' 'def A\ndef B\n'
+defs_fake sdpass '' 'def A\n'
+defs_fake sdother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "for %s\n" "$*" ;;' 'def A\n'
+defs_fake sdstatus '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "def A\nfor %s\n" "$*"; exit 1 ;;' \
+  'def A\n'
+defs_fake sdorder '  "check --format json --emit definitions a.ozen") sleep 1; printf "def B\nfor %s\n" "$*" ;;' 'def A\n'
+printf '* | check.emit-definitions | same-diff: B leaves the std\n' > "$work/samediff"
+compare "$work/sdpass.out" --changed "$work/samediff" "$work/sdbase" "$work/sdpass" g s
+ok same-diff-pass last_is "$work/sdpass.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok same-diff-pass-status status_is "$work/sdpass.out" 0
+compare "$work/sdother.out" --changed "$work/samediff" "$work/sdbase" "$work/sdother" g s
+ok same-diff-other has_line "$work/sdother.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
+ok same-diff-other-count last_is "$work/sdother.out" ' 1 differ, 4 allowed, 0 stale, '
+ok same-diff-other-status status_is "$work/sdother.out" 1
+compare "$work/sdstatus.out" --changed "$work/samediff" "$work/sdbase" "$work/sdstatus" g s
+ok same-diff-status has_line "$work/sdstatus.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
+ok same-diff-status-count last_is "$work/sdstatus.out" ' 1 differ, 4 allowed, 0 stale, '
+# The runs are listed with g/a.ozen --kitchen home before g/a.ozen, and the run of g/a.ozen ends last: the first run
+# is g/a.ozen all the same, so the four others differ from it.
+compare "$work/sdorder4.out" --changed "$work/samediff" "$work/sdbase" "$work/sdorder" g s
+compare "$work/sdorder1.out" --changed "$work/samediff" --jobs 1 "$work/sdbase" "$work/sdorder" g s
+same_diff_order() {
+  lacks_line "$work/sdorder4.out" "differ: g/a.ozen | check.emit-definitions" &&
+    has_line "$work/sdorder4.out" "differ: g/a.ozen --kitchen home | check.emit-definitions" &&
+    last_is "$work/sdorder4.out" ' 4 differ, 1 allowed, 0 stale, ' &&
+    cmp -s "$work/sdorder4.out" "$work/sdorder1.out"
+}
+ok same-diff-order same_diff_order
+
+# mask lines: every match of the pattern leaves both builds' outputs before they are compared
+defs_fake mkbase '' 'def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n'
+defs_fake mkshift '' 'def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n'
+defs_fake mkother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "def A at prelude.ozen:12:1-12:5\ndef C at prelude.ozen:22:1-22:5\nfor %s\n" "$*" ;;' \
+  'def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n'
+printf '* | check.emit-definitions | mask prelude\\.ozen:[0-9:-]+: the spans of the std move\n' > "$work/mask"
+compare "$work/mkshift.out" --changed "$work/mask" "$work/mkbase" "$work/mkshift" g s
+ok mask-span-shift last_is "$work/mkshift.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok mask-span-shift-status status_is "$work/mkshift.out" 0
+compare "$work/mkother.out" --changed "$work/mask" "$work/mkbase" "$work/mkother" g s
+ok mask-other-change has_line "$work/mkother.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
+ok mask-other-change-count last_is "$work/mkother.out" ' 1 differ, 4 allowed, 0 stale, '
+ok mask-other-change-status status_is "$work/mkother.out" 1
+# B leaves and the span of every later definition moves: the mask hides the spans, same-diff the removed line.
+fake mksdbase 'case "$*" in
+  "check --format json --emit definitions "*) printf "def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n%s at prelude.ozen:30:1-30:5\n" "$*" ;;
+  *) echo "args: $*" ;;
+esac'
+fake mksdnew 'case "$*" in
+  "check --format json --emit definitions "*) printf "def A at prelude.ozen:10:1-10:5\n%s at prelude.ozen:25:1-25:5\n" "$*" ;;
+  *) echo "args: $*" ;;
+esac'
+printf '* | check.emit-definitions | mask prelude\\.ozen:[0-9:-]+: same-diff: B leaves the std\n' > "$work/masksd"
+compare "$work/mksd.out" --changed "$work/masksd" "$work/mksdbase" "$work/mksdnew" g s
+ok mask-same-diff last_is "$work/mksd.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok mask-same-diff-status status_is "$work/mksd.out" 0
+printf '* | check | mask .*: anything\n* | debug.ir | mask ;\\s+lid=none: the lid after any space\n' > "$work/maskbad"
+compare "$work/maskbad.out" --changed "$work/maskbad" "$work/exref" "$work/expass" g s
+mask_bad_pattern() {
+  has_line "$work/maskbad.out" "changed: line 1: the regular expression '.*' matches the empty text" &&
+    has_line "$work/maskbad.out" "changed: line 2: the regular expression ';\\\\s+lid=none' may match a line break"
+}
+ok mask-bad-pattern mask_bad_pattern
+ok mask-bad-pattern-status status_is "$work/maskbad.out" 1
+
+# The summary ends with the share of the runs allowed, to one decimal.
+share_line() {
+  local m p
+  m=$(sed -n 's/^compare: [0-9]* contexts, \([0-9]*\) runs, 0 differ, 1 allowed, 0 stale, .*/\1/p' "$work/allowed.out")
+  [ -n "$m" ] || return 1
+  p=$(python3 -c "print(f'{100 / $m:.1f}')")
+  has_line "$work/allowed.out" "compare: $(cut -d' ' -f2 <<< "$(tail -n 1 "$work/allowed.out")") contexts, $m runs, 0 differ, 1 allowed, 0 stale, $p% allowed"
+}
+ok share-line share_line
+mkdir -p "$work/in/one"
+printf 'recipe x {}\n' > "$work/in/one/x.ozen"
+fake third 'case "$*" in
+  "debug ast x.ozen"|"debug ast --no-spans x.ozen") echo other ;;
+  *x.ozen) echo "args: $*" ;;
+  *) echo other ;;
+esac'
+printf '<global> | * | every global run\none/x.ozen | debug.ast | the tree\none/x.ozen | debug.ast.no-spans | the tree\n' \
+  > "$work/third"
+compare "$work/third.out" --changed "$work/third" "$work/ref" "$work/third" one
+ok share-rounding last_is "$work/third.out" '^compare: 2 contexts, 63 runs, 0 differ, 21 allowed, 0 stale, 33\.3% allowed$'
 
 fake estoff 'case "$*" in
   "check --record --estimates off --max-nodes 50 b.ozen"|"build --estimates off --max-nodes 50 b.ozen") echo other ;;
@@ -435,7 +545,7 @@ fake reads-new 'f=${@: -1}; if [ $# -gt 0 ] && [ -f "$f" ]; then cat "$f"; else 
 compare "$work/base-off.out" "$work/reads-old" "$work/reads-new" g s
 ok base-inputs-needed last_is "$work/base-off.out" ' [1-9][0-9]* differ, '
 compare "$work/base-on.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
-ok base-inputs-pair last_is "$work/base-on.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale$'
+ok base-inputs-pair last_is "$work/base-on.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 ok base-inputs-pair-status status_is "$work/base-on.out" 0
 printf 'recipe c {}\n' > "$work/in/g/c.ozen"
 compare "$work/base-new-only.out" --base-inputs "$work/old" "$work/reads-old" "$work/reads-new" g s
