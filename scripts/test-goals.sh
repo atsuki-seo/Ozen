@@ -236,6 +236,7 @@ pl_repo() {
   r=$(new_repo "$(row G-A-LINT lint all - "$OK" "$OKRE" -)" "$@")
   cp "$here/goals.sh" "$r/scripts/"
   printf '#!/bin/sh\nexit 0\n' > "$r/scripts/build-configs.sh"
+  cp "$here/core-configs.txt" "$r/scripts/"
   printf '#!/bin/sh\n. scripts/ci-env.sh\necho "skip: env $ENV" >&2\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"\n' \
     > "$r/scripts/check-selftests.sh"
   printf 'ENV="GA=${GITHUB_ACTIONS:-} CI=${CI:-} R=${GITHUB_REPOSITORY:-} E=${GITHUB_EVENT_NAME:-} OK=${OZEN_CI_SKIPS_OK:-} M=${OZEN_MAINTAINER:-} S=${OZEN_SIMULATE_CI:-}"\n' \
@@ -262,6 +263,15 @@ r=$(pl_repo "$(row G-A-NEED checks all no-such-tool "$OK" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-skip "$r" 0 '^not run: G-A-NEED \(need no-such-tool\)$' --push-local
 r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)" "$(row G-A-T2 lint2,fuzz all git "say 1 'lint2 ran'" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-lint2 "$r" 1 '^      \| lint2 ran$' --push-local
+# The configurations built are those of the list, each with its compiler.
+r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)")
+printf 'core-x-release\tno-such-cc\tc2x\ncore-y-release\tgit\tc2x\n' > "$r/scripts/core-configs.txt"
+git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -am configs
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-configs-cc "$r" 0 '^not run: build core-x-release \(need no-such-cc\)$' --push-local
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-configs-built "$r" 0 '^built core-y-release$' --push-local
+printf '# none\n' > "$r/scripts/core-configs.txt"
+git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -am none
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-configs-empty "$r" 1 '^FAIL build: scripts/core-configs.txt: no configuration$' --push-local
 # G-CORE-SPEED runs after the other goals and the self-tests, with none of them running beside it.
 marks=$(mktemp -p "$work")
 r=$(pl_repo "$(row G-CORE-SPEED checks all - "scripts/mark.sh speed" "$OKRE" -)" \

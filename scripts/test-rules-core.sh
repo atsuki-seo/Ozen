@@ -28,6 +28,9 @@ fake() {
 
 commit() { git -C "$1" add -A && git -C "$1" commit -q -m "${2:-c}"; }
 
+# configs REPO: the repository's list of the core's configurations, in the fixture
+configs() { mkdir -p "$1/scripts" && cp "$here/core-configs.txt" "$1/scripts/"; }
+
 ENVV=(X=1)
 
 # expect NAME REPO WANT_STATUS WANT_LAST SUBCOMMAND [ARG...]: runs in REPO with the variables of ENVV
@@ -67,7 +70,7 @@ r=$(new_repo)
 expect empty-input "$r" 1 "arena-access: 1 items, 2 failed" arena-access
 
 # determinism
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" scripts/digest.sh 'echo same'
 expect determinism-clean "$r" 0 "determinism: 1 items, 0 failed" determinism
 fake "$r" scripts/digest.sh 'echo "$1"'
@@ -77,6 +80,14 @@ expect determinism-empty-input "$r" 1 "determinism: 1 items, 1 failed" determini
 # G-CORE-GOLDEN compares every run of tests/golden in all four configurations, so only the samples are digested.
 fake "$r" scripts/digest.sh 'case " $* " in *" tests/golden "*) exit 3 ;; *" samples --jobs "[1-9]*) echo same ;; *) exit 4 ;; esac'
 expect determinism-samples-jobs "$r" 0 "determinism: 1 items, 0 failed" determinism
+# The configurations are those of the list: one configuration gives the same digest from its two runs.
+fake "$r" scripts/digest.sh 'echo "$1"'
+printf 'core-x-release\tgcc\tc2x\n' > "$r/scripts/core-configs.txt"
+expect determinism-listed-configs "$r" 0 "determinism: 1 items, 0 failed" determinism
+printf '# no configuration\n' > "$r/scripts/core-configs.txt"
+expect configs-empty-list "$r" 1 "scripts/core-configs.txt: no configuration" determinism
+printf 'core-x-release gcc c2x\n' > "$r/scripts/core-configs.txt"
+expect configs-bad-line "$r" 1 "scripts/core-configs.txt:1: want NAME<TAB>CC<TAB>STD" determinism
 
 # diag-append
 registry() {
@@ -178,14 +189,14 @@ r=$(new_repo); fake "$r" scripts/fuzz-core.sh 'exit 0'
 expect fuzz-empty-input "$r" 1 "fuzz: 2 items, 3 failed" fuzz 100
 
 # golden
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" scripts/golden-entries.sh "printf 'a\nb\n'"
 fake "$r" scripts/run-golden.sh 'echo "golden: ${FAKE_N:-2} passed, 0 failed, 0 timed out"'
 expect golden-clean "$r" 0 "golden: 14 items, 0 failed" golden
 ENVV=(FAKE_N=3)
 expect golden-count-differs "$r" 1 "golden: 18 items, 4 failed" golden
 ENVV=(X=1)
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" scripts/golden-entries.sh 'exit 0'
 fake "$r" scripts/run-golden.sh 'echo "golden: 0 passed, 0 failed, 0 timed out"'
 expect golden-empty-input "$r" 1 "golden: 0 items, 5 failed" golden
@@ -378,7 +389,7 @@ r=$(new_repo)
 expect state-empty-input "$r" 1 "state: 1 items, 5 failed" state
 
 # unit with ctest
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_b ...   Passed\n\n100%% tests passed out of 2\n\nTotal Test time (real) = 0.01 sec\n"'
 ENVV=(PATH="$r/bin:$PATH")
@@ -390,7 +401,7 @@ fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 3"; exit 0 ;; esac
 printf "100%% tests passed out of 2\n"'
 expect unit-ctest-count "$r" 1 "unit: 7 items, 4 failed" unit
 # a ctest that fails its version probe sends the check to scripts/run-unit.sh
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" bin/ctest 'exit 1'
 fake "$r" scripts/run-unit.sh 'if [ "$1" = --list ]; then printf "a ozen_unit a\nb ozen_unit b\nwill_fail_with_sanitizers x\n"; exit 0; fi
 echo "unit: 2 tests, 0 failed"'
