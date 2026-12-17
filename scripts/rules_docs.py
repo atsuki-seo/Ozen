@@ -80,20 +80,38 @@ def claudemd(r):
     r.ge1("Japanese rule", rulelib.count("japanese|\u65e5\u672c\u8a9e", text, re.M | re.I))
 
 
+def anchors(path):
+    """The anchors of the headings of a Markdown file outside its fences, as GitHub makes them."""
+    out, fenced = set(), False
+    for line in text_lines(path):
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+        elif not fenced and re.match(r"#{1,6} ", line):
+            a = re.sub(r"[^a-z0-9 _-]", "", line.lstrip("#").strip().lower()).replace(" ", "-")
+            n = 0
+            while (a if n == 0 else "%s-%d" % (a, n)) in out:
+                n += 1
+            out.add(a if n == 0 else "%s-%d" % (a, n))
+    return out
+
+
 def links(r):
     found = []
-    for f in DOCS:
+    for f in DOCS + rulelib.tracked("docs/*.md"):
         for line in text_lines(f):
             for m in re.findall(r"\]\([^)]+\)", line):
-                p = re.sub(r" .*$", "", re.sub(r"#.*$", "", re.sub(r"\)$", "", re.sub(r"^\]\(", "", m))))
-                if p and not re.match(r"(https?:|mailto:)", p):
-                    found.append((f, p))
+                target = re.sub(r" .*$", "", re.sub(r"\)$", "", re.sub(r"^\]\(", "", m)))
+                p, _, anchor = target.partition("#")
+                if (p or anchor) and not re.match(r"(https?:|mailto:)", p):
+                    found.append((f, p, anchor))
     dead = []
-    for f, p in found:
-        x = os.path.relpath(os.path.realpath(os.path.join(os.path.dirname(f), p)))
+    for f, p, anchor in found:
+        x = os.path.relpath(os.path.realpath(os.path.join(os.path.dirname(f), p))) if p else f
         ignored = subprocess.run(["git", "check-ignore", "-q", x], capture_output=True).returncode == 0
         if not os.path.exists(x) or ignored:
             dead.append("%s: %s" % (f, p))
+        elif anchor and (not x.endswith(".md") or anchor not in anchors(x)):
+            dead.append("%s: %s#%s: no such heading" % (f, p, anchor))
     r.none("dead links", len(found), dead)
 
 
@@ -408,6 +426,50 @@ def one_place_names(r):
            "allow", len(table), wrong)
 
 
+CODE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}[0-9]{3}(?![0-9])")
+
+
+def one_place_concept(r, path="docs/concept.md"):
+    """The concept holds reasons and checked examples only: no table; no fence but a line that is exactly ```ozen or
+    ```text (check-readme-example.sh reads no other); each ozen block followed by a text block before the next
+    heading; no diagnostic code outside a text block. estimates/README.md names no diagnostic code."""
+    lines = text_lines(path)
+    tables, fences, unrun, codes = [], [], [], []
+    kind, opener, pending = None, None, None
+    for i, line in enumerate(lines, 1):
+        where = "%s:%d: %s" % (path, i, line)
+        if line.lstrip().startswith(("```", "~~~")):
+            if line != line.lstrip() or line.startswith("~~~"):
+                fences.append(where)
+            if kind is None:
+                kind, opener = line.strip()[3:] or "bare", where
+                if line not in ("```ozen", "```text"):
+                    fences.append(where)
+            else:
+                if kind == "ozen":
+                    pending = pending or opener
+                elif kind == "text":
+                    pending = None
+                kind = None
+            continue
+        if kind is None and re.match(r"#{1,6} ", line) and pending:
+            unrun.append(pending)
+            pending = None
+        if kind is None and re.match(r"\s*\|", line):
+            tables.append(where)
+        if kind != "text" and CODE.search(line):
+            codes.append(where)
+    if pending:
+        unrun.append(pending)
+    r.none("tables in %s" % path, len(lines), tables)
+    r.none("fences of %s that are not exactly ```ozen or ```text" % path, len(lines), fences)
+    r.none("ozen blocks of %s with no text block before the next heading" % path, len(lines), unrun)
+    r.none("diagnostic codes outside the text blocks of %s" % path, len(lines), codes)
+    readme = text_lines("estimates/README.md")
+    r.none("diagnostic codes in estimates/README.md", len(readme),
+           ["estimates/README.md:%d: %s" % (i, l) for i, l in enumerate(readme, 1) if CODE.search(l)])
+
+
 COMMANDS = {
     "claudemd": claudemd,
     "links": links,
@@ -422,6 +484,7 @@ COMMANDS = {
     "std-check-codes": std_check_codes,
     "estimates-docs": estimates_docs,
     "one-place-names": one_place_names,
+    "one-place-concept": one_place_concept,
 }
 
 if __name__ == "__main__":
