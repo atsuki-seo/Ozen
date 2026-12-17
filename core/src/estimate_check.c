@@ -86,11 +86,6 @@ static bool member(const ozni_node *n) {
          n->kind == OZNI_N_Takes || n->kind == OZNI_N_Variant || n->kind == OZNI_N_Steps;
 }
 
-static bool cut_size(const ozni_qty *q, const ozni_dimvec *length) {
-  return q->known && memcmp(q->d.e, length->e, sizeof length->e) == 0 && ozni_rat_cmp(q->v.lo, ozni_rat_int(0)) > 0 &&
-         ozni_rat_cmp(q->v.lo, q->v.hi) <= 0;
-}
-
 static bool zero_amount(ozni_str amount) {
   for (uint32_t i = 0; i < amount.len && amount.p[i] != '/' && !(amount.p[i] == '.' && i + 1 < amount.len &&
                                                                amount.p[i + 1] == '.');
@@ -301,61 +296,10 @@ void ozni_estimate_check(ozni_project *pr, bool bundled) {
       if (n->kind == OZNI_N_Ingredient || (n->kind == OZNI_N_Extend && n->text2 != 0)) {
         e.ingredient = text(&e, n->text);
         sections(&e, d);
-      } else if (n->kind != OZNI_N_Property && n->text != 0 && is(text(&e, n->text), ITEM_nominalCutSize)) {
-        ozni_str args[2] = {text(&e, n->text), word("none")};
-        report(&e, OZNI_D_EST_cutSizeKey, n->span.start, n->span.start + args[0].len, args, 2);
       }
     }
   }
   origins(pr);
-}
-
-static bool cut_style(struct sema *s, ozni_index key) {
-  ozni_index ef, en;
-  if (!ozni_sema_find(s, ITEM_CutStyle, &ef, &en)) {
-    return false;
-  }
-  return ozni_sema_enum_has(s, ef, en, key);
-}
-
-static void sizes_of(struct sema *s, est_check *e, ozni_index property, const ozni_dimvec *length) {
-  ozni_index record = value_of(e, property);
-  if (record == 0) {
-    return;
-  }
-  if (own(e, record)->kind != OZNI_N_Record) {
-    ozni_str args[2] = {word(ITEM_nominalCutSize), source_text(e, own(e, record))};
-    report(e, OZNI_D_EST_cutSizeValue, own(e, record)->span.start, own(e, record)->span.end, args, 2);
-    return;
-  }
-  for (ozni_index c = own(e, record)->first; c != 0; c = own(e, c)->next) {
-    const ozni_node *cn = own(e, c);
-    ozni_index v = cn->kind == OZNI_N_Entry ? value_of(e, c) : 0;
-    if (v == 0) {
-      continue;
-    }
-    ozni_str key = text(e, cn->text);
-    uint32_t key_end = cn->span.start + key.len;
-    ozni_index later = 0;
-    for (ozni_index d = cn->next; d != 0; d = own(e, d)->next) {
-      later = own(e, d)->kind == OZNI_N_Entry && own(e, d)->text == cn->text ? d : later;
-    }
-    if (later != 0 && value_of(e, later) != 0) {
-      ozni_str args[2] = {key, source_text(e, own(e, value_of(e, later)))};
-      report(e, OZNI_D_EST_cutSizeKey, cn->span.start, key_end, args, 2);
-      continue;
-    }
-    if (!cut_style(s, cn->text)) {
-      ozni_str args[2] = {key, word("none")};
-      report(e, OZNI_D_EST_cutSizeKey, cn->span.start, key_end, args, 2);
-      continue;
-    }
-    ozni_qty q;
-    if (!ozni_sema_quantity(s, e->k.file, c, &q) || !cut_size(&q, length)) {
-      ozni_str args[2] = {key, source_text(e, own(e, v))};
-      report(e, OZNI_D_EST_cutSizeValue, own(e, v)->span.start, own(e, v)->span.end, args, 2);
-    }
-  }
 }
 
 static void reversed_in(struct sema *s, est_check *e, ozni_index section, uint32_t depth) {
@@ -444,10 +388,6 @@ static void limit_of(struct sema *s, est_check *e, ozni_index property) {
 }
 
 void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
-  ozni_dimvec length;
-  if (!ozni_sema_length(s, &length)) {
-    return;
-  }
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules) && !pr->c->oom; mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
     if (m->is_std != bundled) {
@@ -456,9 +396,7 @@ void ozni_estimate_check_sizes(struct sema *s, ozni_project *pr, bool bundled) {
     est_check e = {.k = {.pr = pr, .mod = mi, .file = m->file}};
     for (ozni_index d = own(&e, m->root)->first; d != 0 && !pr->c->oom; d = own(&e, d)->next) {
       const ozni_node *n = own(&e, d);
-      if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_nominalCutSize)) {
-        sizes_of(s, &e, d, &length);
-      } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
+      if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_riseTime)) {
         rates_of(s, &e, d, ITEM_riseTime, LANG(Time), LANG(Volume));
       } else if (n->kind == OZNI_N_Property && is(text(&e, n->text), ITEM_evaporationRate)) {
         rates_of(s, &e, d, ITEM_evaporationRate, LANG(Volume), LANG(Time));

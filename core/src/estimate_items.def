@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-OZNI_LANG(nominalCutSize, property, _, "Sizes of cut styles, which no estimate reads and the language does not see; checked by EST010 and EST012 until a version of the package removes it.")
 OZNI_LANG(riseTime, property, _, "The time to bring a volume of liquid to the boil at each value of Heat, which a step with until: adds to the time of its leaves.")
 OZNI_LANG(evaporationRate, property, _, "The volume an uncovered pot loses in a time at each value of Heat, which the estimates read for a step whose lid is uncovered.")
 OZNI_LANG(waitLimit, property, _, "The longest time a food with the trait Hazard may wait in a run of waiting steps before EST014 reports it.")
-OZNI_LANG(CutStyle, enum, _, "The enum of the cut styles of the std; a key of nominalCutSize must be one of its values.")

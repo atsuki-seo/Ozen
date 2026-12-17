@@ -4,16 +4,10 @@
 [`std`](../stdlib/README.md). It holds the data of the approximate models that estimate what a
 recipe does not write:
 
-- [`prelude.ozen`](prelude.ozen): `enum Hardness { soft, medium, hard }`, which no estimate
-  reads since the order of adding compares heating times; `property nominalCutSize`, sizes of
-  cut styles, which no estimate reads either: a cut written without a size is estimated at the
-  default size of `cut`. Both stay, and `nominalCutSize` keeps its checks, until a version of
-  the package removes them: a project cannot name either, since the package's names are seen
-  only in the estimates' places (below), so removing them is a choice of what the package
-  keeps, made apart from the rule that hides them. And
-  `property riseTime`, the time to bring a liquid to the boil at each heat; `property
-  evaporationRate`, the volume an uncovered pot loses in a minute at each heat; and `property
-  waitLimit`, the longest time a hazardous food may wait in waiting steps in a row.
+- [`prelude.ozen`](prelude.ozen): `property riseTime`, the time to bring a liquid to the boil at
+  each heat; `property evaporationRate`, the volume an uncovered pot loses in a minute at each
+  heat; and `property waitLimit`, the longest time a hazardous food may wait in waiting steps in
+  a row.
 - [`ingredients.ozen`](ingredients.ozen): an `estimates` section for ingredients of `std`,
   given with `extend ingredient`: the `thickness` of an ingredient and its `heating` times for
   each action.
@@ -50,7 +44,7 @@ numbers of each value that cites it; a source of the kind `calculation` names it
 its `basis`, the sentence of the calculation, which holds them in the same way. A guide gives a total time for a food prepared one way, so
 its time becomes a section's `soften` (or `done` without a model), and `heatUp` stays
 provisional. `waitLimit` cites a primary source, whose `quote` holds the value's numbers. Every other value
-(each time, `at`, `thickness`, and each entry of `nominalCutSize`, `riseTime` and `evaporationRate`) is
+(each time, `at`, `thickness`, and each entry of `riseTime` and `evaporationRate`) is
 `@source(provisional)`, a source declared in [`stdlib/sources.ozen`](../stdlib/sources.ozen),
 until a primary source is found. The search for a primary source of each value is recorded in
 [`spec/sources/search-log.yaml`](../spec/sources/search-log.yaml), under keys such as

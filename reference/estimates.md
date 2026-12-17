@@ -91,11 +91,10 @@ the estimates' places: the package's own modules, and the inside of an `estimate
 ingredient or of an `extend ingredient`, whose values and annotations may name them (a section's
 `@source(cdcPreventingFoodPoisoning)`). Anywhere else a name of the package is a name no module
 declares, `NAM001 undefined`, with the estimates on and off: `property limit = waitLimit` is
-`NAM001`, and so are `@source(cdcPreventingFoodPoisoning)` on a project's `props`, a type's field
-`firmness: Hardness` and the value `hard` of the package's `Hardness` written as an argument of
-`Heat`. An import of a module of the package, such as `import estimates.prelude.{waitLimit}`, is
-`NAM007 unknownModule`. So the data of the package decides no error of the language, whatever it
-holds. A project may declare a name the package declares: the definition is the project's own,
+`NAM001`, and so are `@source(cdcPreventingFoodPoisoning)` on a project's `props` and a type's
+field `firmness: waitLimit`. An import of a module of the package, such as
+`import estimates.prelude.{waitLimit}`, is `NAM007 unknownModule`. So the data of the package
+decides no error of the language, whatever it holds. A project may declare a name the package declares: the definition is the project's own,
 seen as any of its names, and a project's `riseTime`, `evaporationRate`, `waitLimit` or source replaces the
 package's for the estimates (`EST007`, an info). An ingredient's data is its `estimates` section:
 
@@ -141,12 +140,6 @@ result ok errors=0 warnings=0 infos=0
 - `property waitLimit` of the package is the longest time a food with a `Hazard` ingredient may
   wait in waiting steps in a row, such as `2 h` (a `Time`). A project's `property waitLimit`
   replaces the package's (`EST007`, an info).
-- `property nominalCutSize` of the package, which no estimate reads, lists a size for some cut
-  styles, such as `roughChop: 30 mm`. A cut is estimated at its own size (below), so a project's
-  property of that name changes no estimate either (`EST007`). The language does not see it
-  (above); it stays in the package, with its checks, until a version of the package removes it.
-- `enum Hardness` of the package stays in the same way; no estimate reads `Hardness`, and a field
-  `hardness` is not one of the fields above: the order of adding compares heating times.
 
 The estimates check these fields, and only when they are on; the language checks the syntax
 of the section and the annotations written inside it. A field that is not listed above is
@@ -156,14 +149,9 @@ no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose 
 `EST008 estimatesValueRange`, and a section of `heating` with one or two of `heatUp`, `at` and
 `soften` is `EST009 incompleteModel`, which names the first missing, and a range written from
 high to low is `EST011 reversedData`. An ingredient whose section has one of them has no data
-in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data.
-`EST010 cutSizeValue` and `EST012 cutSizeKey` check the sizes of cut styles, the package's or
-the project's, though no estimate reads `nominalCutSize`: a value that is not a length with its
-lower end above 0, or a property that is not a record, is `EST010`; a key that is no value of
-`CutStyle`, or that is written twice (at its first), and a declaration of that name that is not
-a property, are `EST012`. A key of `riseTime` that is no value of `Heat`, or that is written twice
-(at its second), is `EST003`; a value of another kind or dimension, or a `riseTime` that is not
-a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
+in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data. A key
+of `riseTime` that is no value of `Heat`, or that is written twice (at its second), is `EST003`;
+a value of another kind or dimension, or a `riseTime` that is not a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
 from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
 `evaporationRate` is checked in the same way, with values of the dimension `Volume / Time`, and
 a value it refuses is not used either.
