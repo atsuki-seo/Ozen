@@ -2264,6 +2264,60 @@ info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=2
 ```
 
+The steps of an action are checked once, where they are written, against the types of its
+parameters, so a diagnostic inside them names no call. A name bound inside the steps is not
+visible to the caller, which sees only the output: when the result of the steps is not the
+declared output, each call is `outputMismatch` (TYP019).
+
+<!-- file: prep.ozen -->
+```ozen
+action prepOnion(x: Food<Peelable, form: whole>) -> x<form: pieces(dice, 3 mm)> {
+  steps {
+    let peeled = peel(x)
+    let cubed = cut(peeled, dice)
+  }
+}
+
+action prepSlices(x: Food<Peelable, form: whole>) -> x<form: pieces(slice)> {
+  steps {
+    x |> peel |> cut(dice)
+  }
+}
+
+action prepAny(x: Food) -> x<form: pieces> {
+  steps {
+    x |> cut(dice)
+  }
+}
+
+recipe onions {
+  ingredients {
+    a: Onion 1 pcs
+    b: Onion 1 pcs
+    c: Onion 1 pcs
+    d: Onion 1 pcs
+  }
+  let diced = a |> prepOnion
+  let sliced = b |> prepSlices
+  let more = c |> prepSlices
+  let any = d |> prepAny
+  let bowl = mix([diced, sliced, more, any, peeled])
+}
+```
+
+<!-- run: ozen check prep.ozen -->
+```text
+error TYP006 stateRequired prep.ozen:16:5-16:6 args=["cut", "x", "x"]: state required
+info SCH009 criticalPath prep.ozen:20:8-20:14 args=["300 s"]: critical path
+error TYP019 outputMismatch prep.ozen:28:16-28:31 args=["prepSlices", "Onion<form: pieces(dice, 3 mm), skin: removed>"]: output mismatch
+error TYP019 outputMismatch prep.ozen:29:14-29:29 args=["prepSlices", "Onion<form: pieces(dice, 3 mm), skin: removed>"]: output mismatch
+error NAM001 undefined prep.ozen:31:45-31:51 args=["peeled"]: undefined
+result error errors=4 warnings=0 infos=1
+```
+
+`prepAny` cuts a food that may still have its skin, which is reported once in its steps and
+not at its call.
+
 `extend action NAME { variant ... }` adds variants to an action of another module, after the
 action's own. Of the variants the kitchen can do, the schedule takes the one that ends earliest
 at that point, and the one written first on a tie; `variantChosen` (SCH003) names it and why.
