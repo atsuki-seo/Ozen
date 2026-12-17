@@ -3,7 +3,7 @@
 
 set -uo pipefail
 
-usage() { echo "usage: $0 [--tools FILE] OZEN DIR" >&2; exit 2; }
+usage() { echo "usage: $0 [--tools FILE] OZEN DIR [--only NAME]" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 tools_file=$here/cli-case-tools.txt
 listed_dir=$here/../tests/cli
@@ -13,7 +13,12 @@ if [ "${1:-}" = --tools ]; then
   listed_dir=""
   shift 2
 fi
-[ $# -eq 2 ] || usage
+only=""
+if [ $# -eq 4 ] && [ "$3" = --only ] && [ -n "$4" ]; then
+  only=$4
+elif [ $# -ne 2 ]; then
+  usage
+fi
 ozen=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 dir=${2%/}
 listed_dir=${listed_dir:-$dir}
@@ -50,6 +55,7 @@ for t in "$dir"/*.sh; do
   [ -f "$t" ] || continue
   name=$(basename "$t" .sh)
   [ "$name" = lib ] && continue
+  [ -z "$only" ] || [ "$name" = "$only" ] || continue
   missing=""
   for tool in ${tools_of[$name]:+${tools_of[$name]//,/ }}; do
     runs "$tool" || { missing=$tool; break; }
@@ -65,6 +71,10 @@ for t in "$dir"/*.sh; do
     echo "FAIL $name: $(tail -n 1 <<< "$out")" >&2
   fi
 done
-[ "$cases" -gt 0 ] || echo "no tests in $dir" >&2
+if [ -n "$only" ] && [ ! -f "$dir/$only.sh" ]; then
+  echo "no case $only in $dir" >&2
+elif [ "$cases" -eq 0 ]; then
+  echo "no tests in $dir" >&2
+fi
 echo "cli: $cases cases, $failed failed, $skipped skipped"
 [ "$failed" -eq 0 ] && [ "$unknown" -eq 0 ] && [ "$cases" -gt 0 ] && { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ] || [ "${OZEN_CI_SKIPS_OK:-}" = 1 ]; }
