@@ -1447,7 +1447,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/levels/stops-fixed --max-depth 2 --allow MAC limits.ozen | * | MAC is fixed (D6, S4): the depth limit relaxed by the category stays an error, with SAF002
 - Changed output: tests/golden/levels/stops-fixed --max-steps 1 --allow MAC limits.ozen | * | MAC is fixed (D6, S4): the fuel limit relaxed by the category stays an error, with SAF002
 - Changed output: tests/golden/levels/stops-fixed --max-input-bytes 20 --allow SYN limits.ozen | * | SYN is fixed (D6, S4): inputTooLarge relaxed by the category stays an error, with SAF002
-- Changed output: tests/golden/removed/stops-fixed.ozen | * | SYN is fixed (D6, S5): SYN018 removedSyntax relaxed by name stays an error, with SAF002
+- Changed output: tests/golden/removed/stops-fixed.ozen --allow removedSyntax | * | SYN is fixed (D6, S5): SYN018 removedSyntax relaxed by name stays an error, with SAF002
 - Changed output: tests/golden/levels/stops-fixed --allow internalLimit cycle.ozen | * | MAC is fixed (D6, S6): MAC005 internalLimit relaxed by name stays an error, with SAF002
 - Changed output: tests/golden/levels/stops-fixed --allow MAC cycle.ozen | * | MAC is fixed (D6, S6): MAC005 internalLimit relaxed by the category stays an error, with SAF002
 - Changed output: tests/golden/packages/dep-syntax-fixed --allow SYN | * | SYN is fixed (D6, S8): a dependency's syntax error relaxed by the category stays shown as an error, with SAF002
