@@ -1225,7 +1225,7 @@ Its fields are the fields of `type Options` in `std`:
 | `serveAt` | the time to serve; the schedule ends there | `-t` |
 | `prefer` | what the schedule favours: `fewerWashes`, `lessWaiting`, `fewerTools`, `steadyPace` | `--prefer` |
 | `diners` | the list of diners, each a `Diner { picks, allergies }` | |
-| `strict` | `on` turns the diagnostic group `strict` (vague amounts) into errors | `--strict` |
+| `strict` | `on` does two things: it turns the diagnostic group `strict` (vague amounts) into errors, and it raises a `possible` info, a check that may fail, to a warning | `--strict` |
 | `estimates` | `off` turns the estimates off: no `EST` diagnostic and no `ASM010`, and a step whose time only they give has none ([estimates.md](estimates.md#turning-them-off)) | `--estimates` |
 | `allow`, `warn`, `deny` | lists of diagnostic names whose severity to change, written as names: `allow: [vagueAmount]` | `--allow`, `--warn`, `--deny` |
 | `longWait` | the time a finished food may wait for its plate before the schedule reports `SCH008`; `30 min` by default | |
@@ -1239,6 +1239,55 @@ wins: its default, the block, the flags, the innermost annotation in the code. A
 `allow`, `warn` or `deny` that is no diagnostic, category or group is `unknownDiagnostic`
 (NAM017) at the name, also in a block that `--options` does not select. An options
 block or a condition flag makes the level 1 when there is no kitchen.
+
+`--strict` is not the same as `--deny strict`. `deny: [strict]`, `--deny strict` and
+`@deny(strict)` name the group, so they only turn `vagueAmount` (TYP003) into an error; a
+`possible` info stays an info. Here the salt of `mild` may fall outside its range, and
+`pickle` has a vague amount:
+
+<!-- file: soup.ozen -->
+```ozen
+dish OnionSoup {
+  concentration { Salt: 0.5..1.2 % }
+}
+
+recipe mild -> OnionSoup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+    salt: 3 g
+  }
+  let soup = simmer([onion |> peel |> cut(slice), water, salt], 10 min)
+}
+
+recipe pickle {
+  ingredients {
+    cucumber: 1 pcs
+    salt: [any amount]
+  }
+  let salted = mix([cucumber |> wash |> cut(slice), salt])
+}
+```
+
+<!-- run: ozen check --deny strict soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: critical path
+info TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+info SCH009 criticalPath soup.ozen:14:8-14:14 args=["480 s"]: critical path
+error TYP003 vagueAmount soup.ozen:17:11-17:23 args=["salt"]: vague amount
+result error errors=1 warnings=0 infos=3
+```
+
+`--strict` (or `strict: on`) also raises the `possible` `TYP041` to a warning:
+
+<!-- run: ozen check --strict soup.ozen -->
+```text
+info SCH009 criticalPath soup.ozen:5:8-5:12 args=["900 s"]: critical path
+warning TYP041 concentrationMismatch soup.ozen:5:16-5:25 args=["mild", "Salt", "0.5..1.2 %", "0.459..0.544 %", "possible"]: concentration mismatch
+info SCH009 criticalPath soup.ozen:14:8-14:14 args=["480 s"]: critical path
+error TYP003 vagueAmount soup.ozen:17:11-17:23 args=["salt"]: vague amount
+result error errors=1 warnings=1 infos=2
+```
 
 `diners` lists the people at the table. Its length must be the number of people
 (`peopleCount` otherwise). Each `Diner` has `picks`, the names it chooses, and `allergies`,
@@ -1965,7 +2014,7 @@ result error errors=2 warnings=0 infos=1
 
 ## Annotations
 
-An annotation is `@name` or `@name(arguments)` after the item it describes.
+An annotation is `@NAME` or `@NAME(ARGUMENTS)` after the item it describes.
 `ozen debug annotations` lists the built-in annotations with the places each can be attached
 to. A statement is a `let` or an expression statement; an item is a dish inside `plate { ... }`
 or `assemble { ... }`. An annotation in another place is `annotationTarget` (TYP017); a missing
@@ -2034,13 +2083,28 @@ warning SCH011 useWithinMissed cream.ozen:5:29-5:47 args=["whipped", "1200 s", "
 result ok errors=0 warnings=1 infos=0
 ```
 
+## Reserved words
+
+These words cannot be names. A name spelled like one of them, such as a `let` named `quote`,
+is `reservedWord` (SYN009), an error:
+
+`and`, `assemble`, `branch`, `buy`, `check`, `choose`, `else`, `false`, `finer`, `for`,
+`if`, `import`, `in`, `ingredients`, `let`, `local`, `macro`, `make`, `module`, `not`, `or`,
+`package`, `parallel`, `phrases`, `quote`, `repeat`, `requires`, `serve`, `steps`, `takes`,
+`true`, `uses`, `variant`, `where`.
+
+Seven of them, `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where`, are
+reserved because they belonged to syntax that is removed ([Removed syntax](#removed-syntax));
+no construct of the language uses them now. The others are words of the current syntax.
+
 ## Removed syntax
 
 Some syntax of earlier versions of Ozen is gone. Each removed construct is the error `SYN018`
 (`removedSyntax`), whose first argument is the word below and whose second is the
 replacement. The parser skips the construct and goes on, so one run reports every place
 to change. `branch`, `for`, `macro`, `parallel`, `quote`, `requires` and `where` stay
-reserved, and a name spelled like one of them is `reservedWord`.
+reserved ([Reserved words](#reserved-words)), and a name spelled like one of them is
+`reservedWord`.
 
 | Construct | Word | Replacement | Write instead |
 | --- | --- | --- | --- |
@@ -2131,6 +2195,15 @@ result ok errors=0 warnings=0 infos=1
 `ozen check FILE` prints one line per diagnostic and a result line, and exits 1 when there
 is an error. `ozen check --format json FILE` prints the same as JSON, which is easier for
 tools and agents to read. [diagnostics.md](diagnostics.md) lists every diagnostic.
+
+The word `level` has two meanings in Ozen, and one it does not have. It is a kind of axis,
+whose effects may lower a value (`axis temp : level { ... }`,
+[Steps and states](#steps-and-states)). It is the depth of a check: level 0 checks a recipe
+alone, level 1 adds today's conditions, and level 2 a kitchen with a full schedule
+(`schedule lunch level=2`, [Kitchens and schedules](#kitchens-and-schedules)). It is never the
+weight of a diagnostic: that is its **severity**, `error`, `warning` or `info`, which
+`allow`, `warn`, `deny`, `--strict` and the annotations change
+([Options and diners](#options-and-diners)).
 
 `ozen debug MODE` prints what the compiler sees, for finding out why a check reports what it
 does. Without `FILE`, a mode reads the package in the current folder.

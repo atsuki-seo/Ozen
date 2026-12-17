@@ -11,7 +11,7 @@ reports.
 
 ## Diagnostics
 
-| Code | Name | Level | Reported when |
+| Code | Name | Severity | Reported when |
 | --- | --- | --- | --- |
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient whose estimated time starts after that of one already heated ends |
@@ -55,15 +55,15 @@ With the estimates off:
 ## What the output says
 
 When at least one diagnostic of the estimates is reported, after `@allow` and the other
-levels, the text output of `check` and `build` has one line just before the result line:
+changes of severity, the text output of `check` and `build` has one line just before the result line:
 
 ```text
 estimates version=0.4.0 sources=provisional
 ```
 
 `version` is the version of the package `estimates`. `sources` names the `source` of each value
-that a diagnostic of the estimates used, sorted, including a diagnostic that a level such as
-`@allow` hides: `provisional` for a value of the package that no
+that a diagnostic of the estimates used, sorted, including a diagnostic that `@allow` or
+another change of severity hides: `provisional` for a value of the package that no
 primary source gives yet, the name of a source declared in `estimates/sources.ozen` for one that
 a source gives (`waitLimit` cites `cdcPreventingFoodPoisoning`), and `unsourced` for a value of
 the project without `@source`; every value of the package has one. Values of `std`, such as
@@ -73,10 +73,10 @@ The JSON result (`schemaVersion` 3) always has the field `estimates`, with `on`,
 `sources` (an empty array when nothing was used); SARIF has the same object in
 `runs[0].properties.estimates`.
 
-## Lower levels
+## Lower severity
 
 When the schedule of a dish or a menu uses a time of `ASM010`, each diagnostic of that
-schedule is reported one step below its level: an error becomes a warning, and a warning an
+schedule is reported one step below its severity: an error becomes a warning, and a warning an
 info. Such a schedule rests on an estimate, so it does not decide an error. `EST002` follows
 the same rule when the volumes only overlap (below).
 
@@ -336,7 +336,7 @@ of the ingredient, or a count through its `unitWeight` and `density`. An ingredi
 - If every value of `L` is at least every value of `R` (`L = R` and `R = 0` included), the
   mixture is liquid: `EST002`, a warning, for each vessel without `HoldsLiquid` that the plate
   may use.
-- If the ranges only overlap, `EST002` is reported one step below its level: an info, or a
+- If the ranges only overlap, `EST002` is reported one step below its severity: an info, or a
   warning under `deny`.
 - If a volume cannot be computed, nothing is said.
 
