@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 import argparse
+import ast
 import os
 import re
 import subprocess
@@ -300,16 +301,21 @@ def plan_hits(text, tags=None):
 
 # ---------------------------------------------------------------- the table
 
-def load_table(repo):
-    """The goals of ci/goals.tsv in order, each with its gates, tier and tools, and the findings of the runner."""
+def read_checks(repo):
+    """The checks of ci/goals.tsv in order, and the findings of the runner."""
     sys.path.insert(0, repo.path("scripts"))
     import goals as runner
     here = os.getcwd()
     os.chdir(repo.root)
     try:
-        checks, findings = runner.read_table(runner.read_jobs())
+        return runner.read_table(runner.read_jobs())
     finally:
         os.chdir(here)
+
+
+def load_table(repo):
+    """The goals of ci/goals.tsv in order, each with its gates, tier and tools, and the findings of the runner."""
+    checks, findings = read_checks(repo)
     order, by = [], {}
     for c in checks:
         if c.goal not in by:
@@ -337,8 +343,17 @@ def plans_in_progress(repo, findings):
     return progress
 
 
+RULES_SCRIPT = re.compile(r"(?:^|/)scripts/rules_\w+\.py$")
+
+
 def cmd_lists(repo):
     order, by, findings = load_table(repo)
+    for c in read_checks(repo)[0]:
+        at = [k for k, a in enumerate(c.command) if RULES_SCRIPT.search(a)]
+        if at and at[0] + 1 < len(c.command):
+            want = "^%s: ([1-9][0-9]*) items, 0 failed$" % c.command[at[0] + 1]
+            if c.passing != want:
+                findings.append("%s:%d: %s: passes on %s, want %s" % (TABLE, c.line, c.goal, c.passing, want))
     jobs = read_jobs(repo, findings)
     classes = {j: cls for _, j, _, cls in jobs}
     progress = plans_in_progress(repo, findings)
@@ -630,7 +645,84 @@ def cmd_workflows(repo):
 
 
 
-COMMANDS = {"lists": cmd_lists, "plans": cmd_plans, "workflows": cmd_workflows}
+# ---------------------------------------------------------------- rules
+
+COLLECTIONS = (ast.List, ast.Set, ast.Dict, ast.Tuple, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+COLLECTION_CALLS = ("list", "set", "dict", "tuple", "sorted")
+
+
+def call_name(node):
+    return node.func.id if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) else None
+
+
+def collection_names(func):
+    """The names a function binds to a list, a set, a dict or a comprehension."""
+    names = set()
+    for node in ast.walk(func):
+        if isinstance(node, ast.Assign) and (isinstance(node.value, COLLECTIONS) or
+                                             call_name(node.value) in COLLECTION_CALLS):
+            names.update(t.id for t in node.targets if isinstance(t, ast.Name))
+    return names
+
+
+def len_eq_k(node):
+    """len(...) == K with K at least 1, which fails on an empty collection."""
+    return (isinstance(node, ast.Compare) and call_name(node.left) == "len" and len(node.ops) == 1 and
+            isinstance(node.ops[0], ast.Eq) and isinstance(node.comparators[0], ast.Constant) and
+            type(node.comparators[0].value) is int and node.comparators[0].value >= 1)
+
+
+def empty_true(node, names):
+    """What in a condition is true on an empty collection: all(, a comprehension, or not NAME of a collection."""
+    if call_name(node) == "any" or len_eq_k(node):
+        return None
+    if call_name(node) == "all":
+        return "all("
+    if isinstance(node, COMPREHENSIONS):
+        return "a comprehension"
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not) and isinstance(node.operand, ast.Name) and \
+            node.operand.id in names:
+        return "not %s" % node.operand.id
+    for child in ast.iter_child_nodes(node):
+        why = empty_true(child, names)
+        if why:
+            return why
+    return None
+
+
+def cmd_rules(repo):
+    """Each want of the checkers whose condition is true on an empty collection states the collection's size (of=)."""
+    findings = []
+    wants = 0
+    for rel in sorted(f for f in repo.tracked if re.fullmatch(r"scripts/rules_\w+\.py", f)):
+        try:
+            tree = ast.parse(repo.read(rel) or "", rel)
+        except SyntaxError as e:
+            findings.append("%s:%s: %s" % (rel, e.lineno, e.msg))
+            continue
+        funcs = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        scope = {}
+        for func in funcs:
+            for node in ast.walk(func):
+                scope[id(node)] = func
+        for node in ast.walk(tree):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "want"):
+                continue
+            wants += 1
+            if any(k.arg == "of" for k in node.keywords):
+                continue
+            cond = node.args[1] if len(node.args) > 1 else next((k.value for k in node.keywords if k.arg == "cond"), None)
+            if cond is None:
+                continue
+            func = scope.get(id(node))
+            why = empty_true(cond, collection_names(func) if func else set())
+            if why:
+                findings.append("%s:%d: a want over a collection without of= (%s)" % (rel, node.lineno, why))
+    return wants, "wants", findings
+
+
+COMMANDS = {"lists": cmd_lists, "plans": cmd_plans, "rules": cmd_rules, "workflows": cmd_workflows}
 
 
 def main():
