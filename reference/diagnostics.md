@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 157 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 158 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -974,6 +974,13 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Severity: error
 - Fixed: yes
 - Message: The safety of <arg1> cannot be checked because of the error <arg2>; fix that error
+
+## PKG015 `dependencyErrors`
+
+- Category: PKG
+- Severity: error
+- Fixed: yes
+- Message: The package <arg1> has <arg2> errors; check it on its own (ozen check in its folder)
 
 ## Retired codes
 

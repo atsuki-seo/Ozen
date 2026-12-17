@@ -229,7 +229,7 @@ static void collect_notes(levels *l, ozni_index mod, ozni_index file, ozni_index
   }
 }
 
-static bool dependency_at(const levels *l, ozni_span at) {
+static ozni_index dependency_at(const levels *l, ozni_span at) {
   const ozni_module *best = nullptr;
   uint32_t width = UINT32_MAX;
   for (ozni_index mi = 0; mi < ozni_table_count(l->pr->modules); mi++) {
@@ -244,8 +244,9 @@ static bool dependency_at(const levels *l, ozni_span at) {
       width = inside ? r->span.end - r->span.start : UINT32_MAX;
     }
   }
-  return best != nullptr && !best->is_std && l->pr->root_pkg != NONE && best->pkg != NONE &&
-         best->pkg != l->pr->root_pkg;
+  bool dep = best != nullptr && !best->is_std && l->pr->root_pkg != NONE && best->pkg != NONE &&
+             best->pkg != l->pr->root_pkg;
+  return dep ? best->pkg : NONE;
 }
 
 static int apply_level(int level, ozni_severity *sev) {
@@ -328,12 +329,98 @@ static note *innermost(const levels *l, const ozni_diag *d) {
   return best;
 }
 
+static bool kept(const levels *l, const ozni_diag *d, ozni_severity base) {
+  ozni_str code = diag_code(l, d);
+  return ((code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0) || fixed_code(code) || d->fixed) &&
+         base != OZNI_SEV_INFO;
+}
+
+static bool own_error(const levels *l, const ozni_diag *d) {
+  ozni_severity base = d->severity, sev = d->possible ? OZNI_SEV_INFO : base;
+  bool hide = false;
+  const note *best = innermost(l, d);
+  if (best != nullptr) {
+    hide = apply_level(best->level, &sev);
+  }
+  if (kept(l, d, base) && (hide || sev > base)) {
+    hide = false;
+    sev = base;
+  }
+  if (d->lowered) {
+    sev = sev == OZNI_SEV_ERROR ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
+  }
+  return !hide && sev == OZNI_SEV_ERROR;
+}
+
+static ozni_span requires_entry(const levels *l, ozni_index pkg) {
+  const ozni_package *root = ozni_table_get(l->pr->packages, l->pr->root_pkg);
+  ozni_index name = ((const ozni_package *)ozni_table_get(l->pr->packages, pkg))->name;
+  for (ozni_index f = nd(l, root->file, root->decl)->first; f != 0; f = nd(l, root->file, f)->next) {
+    const ozni_node *fn = nd(l, root->file, f);
+    if (fn->kind != OZNI_N_Field || !same(text_of(l->c, fn->text), "requires") || fn->first == 0 ||
+        nd(l, root->file, fn->first)->kind != OZNI_N_Record) {
+      continue;
+    }
+    for (ozni_index e = nd(l, root->file, fn->first)->first; e != 0; e = nd(l, root->file, e)->next) {
+      if (nd(l, root->file, e)->kind == OZNI_N_Entry && nd(l, root->file, e)->text == name) {
+        return nd(l, root->file, e)->span;
+      }
+    }
+  }
+  return (ozni_span){root->file, 0, 0};
+}
+
+static uint32_t decimal(uint32_t v, char *num) {
+  char rev[12];
+  uint32_t len = 0;
+  do {
+    rev[len++] = (char)('0' + v % 10);
+    v /= 10;
+  } while (v != 0);
+  for (uint32_t k = 0; k < len; k++) {
+    num[k] = rev[len - 1 - k];
+  }
+  return len;
+}
+
+static void report_dependencies(levels *l) {
+  ozni_project *pr = l->pr;
+  ozni_index total = ozni_table_count(pr->c->diags), np = ozni_table_count(pr->packages);
+  uint32_t *errors = ozni_arena_alloc(pr->c->arena, ((size_t)np + 1) * sizeof *errors);
+  if (errors == nullptr) {
+    pr->c->oom = true;
+    return;
+  }
+  for (ozni_index p = 0; p < np; p++) {
+    errors[p] = 0;
+  }
+  for (ozni_index i = 0; i < total; i++) {
+    const ozni_diag *d = ozni_table_get(pr->c->diags, i);
+    ozni_index pkg = d->hidden ? NONE : dependency_at(l, d->span);
+    if (pkg != NONE && own_error(l, d)) {
+      errors[pkg]++;
+    }
+  }
+  for (ozni_index p = 0; p < np && !pr->c->oom; p++) {
+    if (errors[p] == 0) {
+      continue;
+    }
+    char num[12];
+    ozni_str args[2] = {text_of(pr->c, ((const ozni_package *)ozni_table_get(pr->packages, p))->name),
+                        {num, decimal(errors[p], num)}};
+    if (!ozni_diag_add(pr->c, OZNI_D_PKG_dependencyErrors, requires_entry(l, p), 0, args, 2)) {
+      pr->c->oom = true;
+    }
+  }
+}
+
 bool ozni_apply_levels(ozni_project *pr) {
   levels l = {pr, pr->c, nullptr, nullptr, nullptr};
-  ozni_index total = ozni_table_count(pr->c->diags);
   if (!collect(&l, false)) {
     return false;
   }
+  report_dependencies(&l);
+  ozni_index total = ozni_table_count(pr->c->diags);
   const ozni_settings *set = &pr->c->set;
   for (size_t k = 0; k < set->nlevels; k++) {
     ozni_str sel = {set->level_names[k], (uint32_t)strlen(set->level_names[k])};
@@ -372,9 +459,7 @@ bool ozni_apply_levels(ozni_project *pr) {
       hide = apply_level(best->level, &sev);
       best->used = best->used || best->level == OZNI_LEVEL_EXPECT;
     }
-    ozni_str code = diag_code(&l, d);
-    bool saf = ((code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0) || fixed_code(code) || d->fixed) &&
-               base != OZNI_SEV_INFO;
+    bool saf = kept(&l, d, base);
     if (saf && (hide || sev > base)) {
       hide = false;
       sev = base;
@@ -393,7 +478,7 @@ bool ozni_apply_levels(ozni_project *pr) {
     if (d->lowered) {
       sev = sev == OZNI_SEV_ERROR ? OZNI_SEV_WARNING : OZNI_SEV_INFO;
     }
-    if (dependency_at(&l, d->span) && !(saf && sev == OZNI_SEV_ERROR)) {
+    if (dependency_at(&l, d->span) != NONE && !(saf && sev == OZNI_SEV_ERROR)) {
       hide = true;
     }
     d->severity = sev;

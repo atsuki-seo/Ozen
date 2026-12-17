@@ -286,6 +286,7 @@ recipe salad(servings: 2) {
 | EST014 | `hazardWait` | <arg1> waits <arg2> in a row, longer than the <arg3> that a hazardous food may wait by the estimates; keep it chilled, or shorten the wait |
 | EST015 | `liquidBoilsAway` | <arg1> uncovered for <arg2> boils its liquid away, which lasts <arg3> by the estimates; cover the pot, add liquid, or shorten the time |
 | SAF008 | `safetyUnknown` | The safety of <arg1> cannot be checked because of the error <arg2>; fix that error |
+| PKG015 | `dependencyErrors` | The package <arg1> has <arg2> errors; check it on its own (ozen check in its folder) |
 
 ## Work loop
 
