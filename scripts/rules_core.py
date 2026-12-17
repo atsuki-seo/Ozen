@@ -181,6 +181,11 @@ def lang_items(r):
     lines = rulelib.lines("scripts/lang-items-allow.txt")
     r.none("allow lines without a reason", lines,
            [l for l in lines if not re.match(r"[A-Za-z]+( +[\w.-]+\.(c|h|def))* +# .+", l)])
+    # A row's ITEM_ constant comes from a .def that the C files include, where GCC does not report it unused.
+    rows = [m.group(1) for m in (re.match(r"OZNI_LANG\((\w+),", l) for l in rulelib.lines("core/src/estimate_items.def")) if m]
+    code = "\n".join(rulelib.read(p, "") for p in sorted(glob.glob("core/src/*.[ch]")))
+    r.none("rows of core/src/estimate_items.def that no file of core/src reads as ITEM_NAME", rows,
+           [n for n in rows if not re.search(r"\bITEM_%s\b" % re.escape(n), code)])
 
 
 def nofloat(r):

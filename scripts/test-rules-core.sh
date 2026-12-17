@@ -205,16 +205,32 @@ fake "$r" scripts/run-golden.sh 'echo "golden: 0 passed, 0 failed, 0 timed out"'
 expect golden-empty-input "$r" 1 "golden: 0 items, 5 failed" golden
 
 # lang-items
-r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-clean "$r" 0 "lang-items: 1 items, 0 failed" lang-items
+# estimate_items REPO: one row of the estimates' lang items, read by a file of the core
+estimate_items() {
+  mkdir -p "$1/core/src"
+  printf 'OZNI_LANG(riseTime, property, _, "the time to boil a volume")\n' > "$1/core/src/estimate_items.def"
+  printf 'static const char *read(void) { return ITEM_riseTime; }\n' > "$1/core/src/estimate.c"
+}
+r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n' > "$r/scripts/lang-items-allow.txt"; estimate_items "$r"
+expect lang-items-clean "$r" 0 "lang-items: 2 items, 0 failed" lang-items
 printf 'discard\n' >> "$r/scripts/lang-items-allow.txt"
-expect lang-items-no-reason "$r" 1 "lang-items: 2 items, 1 failed" lang-items
+expect lang-items-no-reason "$r" 1 "lang-items: 3 items, 1 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; printf 'min sema.c # the built-in function min, in sema.c\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-files "$r" 0 "lang-items: 1 items, 0 failed" lang-items
+estimate_items "$r"
+expect lang-items-files "$r" 0 "lang-items: 2 items, 0 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-blank-line "$r" 1 "lang-items: 2 items, 1 failed" lang-items
-r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/lang-items-allow.txt"
-expect lang-items-empty-input "$r" 1 "lang-items: 0 items, 1 failed" lang-items
+estimate_items "$r"
+expect lang-items-blank-line "$r" 1 "lang-items: 3 items, 1 failed" lang-items
+r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/lang-items-allow.txt"; estimate_items "$r"
+expect lang-items-empty-input "$r" 1 "lang-items: 1 items, 1 failed" lang-items
+r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n' > "$r/scripts/lang-items-allow.txt"; estimate_items "$r"
+printf 'OZNI_LANG(CutStyle, enum, _, "the cut styles")\n' >> "$r/core/src/estimate_items.def"
+expect lang-items-unread-row "$r" 1 "lang-items: 3 items, 1 failed" lang-items
+saw lang-items-unread-row-shown "      | CutStyle"
+printf 'static const char *style = ITEM_CutStyleName;\n' >> "$r/core/src/estimate.c"
+expect lang-items-row-prefix "$r" 1 "lang-items: 3 items, 1 failed" lang-items
+r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n' > "$r/scripts/lang-items-allow.txt"
+expect lang-items-no-estimate-items "$r" 1 "lang-items: 1 items, 1 failed" lang-items
 
 # nofloat
 core_sources() {
