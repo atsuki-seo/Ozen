@@ -1,4 +1,4 @@
-property nominalCutSize = { roughChop: 12 mm }
+property chopSize = { roughChop: 12 mm }
 
 recipe soup {
   ingredients {

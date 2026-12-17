@@ -1,7 +1,7 @@
 // args: check --estimates off
 // args: check
 type Texture {
-  firmness: Hardness = hard
+  firmness: waitLimit = hard
 }
 ingredient Taro : Vegetable {
   axes: doneness, form, surface, temp

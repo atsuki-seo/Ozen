@@ -1,8 +1,8 @@
 property limit = waitLimit
 property rise = riseTime
-property mine = nominalCutSize
+property mine = evaporationRate
 type Texture {
-  firmness: Hardness = hard
+  firmness: waitLimit = hard
 }
 ingredient Taro : Vegetable, SkinEdible {
   axes: doneness, form, surface, temp

@@ -1,5 +1,5 @@
 info EST007 estimatesOverride rise-not-heat.ozen:2:1-2:70 args=["riseTime", "estimates.prelude"]: estimates override
-error NAM001 undefined rise-not-heat.ozen:9:56-9:64 args=["Hardness"]: undefined
+error NAM001 undefined rise-not-heat.ozen:9:56-9:65 args=["waitLimit"]: undefined
 info SCH009 criticalPath rise-not-heat.ozen:35:8-35:17 args=["1200 s"]: critical path
 info ASM010 estimatedDuration rise-not-heat.ozen:37:14-37:81 args=["poach", "660..1020 s", "heating"]: estimated duration
 info SCH009 criticalPath rise-not-heat.ozen:39:8-39:16 args=["1200 s"]: critical path

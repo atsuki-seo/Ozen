@@ -6,7 +6,7 @@ action poach(x: Food, time: Time in 0 s<.., level: Level = high) -> x<doneness: 
   uses HeatSource<stovetop>, Pot
   takes time @unattended
 }
-action braise(x: Food, time: Time in 0 s<.., firmness: Hardness = medium) -> x<doneness: done> {
+action braise(x: Food, time: Time in 0 s<.., firmness: waitLimit = medium) -> x<doneness: done> {
   uses HeatSource<stovetop>, Pot
   takes time @unattended
 }

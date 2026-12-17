@@ -1,7 +1,7 @@
 // args: check
 // args: check --estimates off
-property mine = nominalCutSize
-recipe soup @allow(cutSizeKey) {
+property mine = riseTime
+recipe soup {
   ingredients { onion: 1 pcs }
   let soft = onion |> peel |> cut(roughChop, 10 mm) |> simmer(until: doneness >= done)
 }

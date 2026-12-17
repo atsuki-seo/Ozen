@@ -3,7 +3,7 @@ File enum.ozen
     Value none
     Value beforeMeal
     Value afterMeal
-  Enum Hardness ordered
+  Enum Firmness ordered
     Value soft
     Value medium
     Value hard

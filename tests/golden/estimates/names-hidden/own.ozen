@@ -1,5 +1,3 @@
-enum Hardness { firm, tender }
+property riseTime = { low: 10 min/L }
 property waitLimit = 1 h @source(cdcPreventingFoodPoisoning)
-type Bite {
-  firmness: Hardness = firm
-}
+property rise = riseTime
