@@ -1,6 +1,0 @@
-// args: check
-property nominalCutSize = { roughchop: 10 mm, dice: 5 mm, dice: 8 mm, slice: 2 mm }
-recipe twice {
-  ingredients { onion: 1 pcs }
-  let soft = onion |> peel |> cut(dice) |> simmer(until: doneness >= done)
-}

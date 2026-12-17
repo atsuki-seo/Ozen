@@ -2,7 +2,7 @@
 
 # Diagnostics
 
-`ozen check` reports 158 kinds of diagnostics. Each has a code, a name, a category
+`ozen check` reports 156 kinds of diagnostics. Each has a code, a name, a category
 and a default severity; `<arg1>` and the like stand for the values in the message.
 
 ## SYN001 `invalidUtf8`
@@ -815,12 +815,6 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Severity: warning
 - Message: The estimates of <arg1> for <arg2> have no <arg3>, so this ingredient has no estimates
 
-## EST010 `cutSizeValue`
-
-- Category: EST
-- Severity: warning
-- Message: <arg2> for <arg1> is not a length above 0 in a record of cut styles; no estimate reads these sizes
-
 ## TYP033 `reversedRange`
 
 - Category: TYP
@@ -856,12 +850,6 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: EST
 - Severity: warning
 - Message: The range <arg2> of <arg1> in the estimates runs from high to low, so the estimates do not use it
-
-## EST012 `cutSizeKey`
-
-- Category: EST
-- Severity: warning
-- Message: The key <arg1> of the sizes of cut styles is not a cut style written once; no estimate reads these sizes
 
 ## TYP037 `checkForm`
 
@@ -969,3 +957,5 @@ These codes are no longer reported; they are kept so that old outputs can be rea
 - LIN005 `unusedValue`
 - SAF005 `lightlyCookedEgg`
 - TYP022 `untilTime`
+- EST010 `cutSizeValue`
+- EST012 `cutSizeKey`

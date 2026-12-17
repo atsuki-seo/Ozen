@@ -1,6 +1,0 @@
-// args: check
-enum nominalCutSize { thin, thick }
-recipe plain {
-  ingredients { onion: 1 pcs }
-  let soft = onion |> peel |> cut(roughChop) |> simmer(until: doneness >= done)
-}

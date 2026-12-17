@@ -23,9 +23,7 @@ reports.
 | `EST007` | `estimatesOverride` | info | a section of the project replaces the package's for an ingredient |
 | `EST008` | `estimatesValueRange` | warning | a time, `at` or `thickness` of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, whose lower end is not above 0 |
 | `EST009` | `incompleteModel` | warning | a section of `heating` has one or two of `heatUp`, `at` and `soften` |
-| `EST010` | `cutSizeValue` | warning | a value of `nominalCutSize`, which no estimate reads, that is not a length above 0 |
 | `EST011` | `reversedData` | warning | a range of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, written from high to low |
-| `EST012` | `cutSizeKey` | warning | a key of `nominalCutSize`, which no estimate reads, that is not a cut style written once |
 | `EST013` | `shortHeating` | warning | a heating step's written time is shorter than an ingredient's estimated time |
 | `EST014` | `hazardWait` | warning | waiting steps in a row on a food with a `Hazard` ingredient last longer than `waitLimit` |
 | `EST015` | `liquidBoilsAway` | warning | an uncovered step's written time is longer than its liquids last at the `evaporationRate` of its heat |

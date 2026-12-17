@@ -1,7 +1,0 @@
-info EST007 estimatesOverride cut-size-not-property.ozen:2:1-2:36 args=["nominalCutSize", "estimates.prelude"]: estimates override
-warning EST012 cutSizeKey cut-size-not-property.ozen:2:1-2:15 args=["nominalCutSize", "none"]: cut size key
-info SCH009 criticalPath cut-size-not-property.ozen:3:8-3:13 args=["1118.1 s"]: critical path
-info ASM010 estimatedDuration cut-size-not-property.ozen:5:14-5:80 args=["simmer", "425..819 s", "heating"]: estimated duration
-estimates version={{ESTIMATES_VERSION}} sources=provisional
-result ok errors=0 warnings=1 infos=3
-exit 0
