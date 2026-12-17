@@ -95,8 +95,8 @@ self-tests of the checkers whose files are staged. In the same way,
 tools of the CLI cases that need one, and `scripts/run-cli-tests.sh` skips those cases.
 
 Before a push of a phase of work, `scripts/goals.sh --push-local` runs the push class here:
-it makes a temporary worktree of `HEAD`, builds the four configurations there without CMake
-(`scripts/build-configs.sh`), runs every goal of a push-class job whose tools are
+it makes a temporary worktree of `HEAD`, builds there without CMake (`scripts/build-configs.sh`)
+each configuration of `scripts/core-configs.txt` whose compiler is present, runs every goal of a push-class job whose tools are
 present, 8 at a time (`-j N`), and the self-tests of the `gate` and `wasm` jobs; before the
 goals it runs the lint with the push range, which writes the file that `G-REPO-LINT-BUDGET`
 reads. Each check and each self-test runs as in CI, with `GITHUB_ACTIONS=true`, `CI=true`,
@@ -283,11 +283,11 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml):
 
-- `linux` (push): the four configurations, the tests and the `linux` goals on Linux, and the digest of the outputs
+- `linux` (push): the configurations of [scripts/core-configs.txt](../scripts/core-configs.txt) (`NAME<TAB>CC<TAB>STD`, the one list that the build scripts, the runner, `G-CORE-FLAGS` and the goals of the outputs read), the tests and the `linux` goals on Linux, and the digest of the outputs; `G-CORE-BUILD` wants `core-build: N configs of N listed, 0 failed`
 - `oom-1`, `oom-2` (push): `G-CORE-OOM` on the sanitized gcc build, each on half of the golden inputs (`OZEN_OOM_SHARD`), so that together they run every input once
-- `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests
+- `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests, and `G-CORE-PROPS`, which runs every property test of `tests/props` but the helper `irprops.py` (`scripts/run-props.sh`), so a new test needs no row
 - `wasm` (push): the native and WebAssembly cores, compared with each other, and the renderer in a browser
-- `determinism` (push): the same outputs of `samples`, run twice in each of the four configurations, with `scripts/digest.sh --jobs` set to the runner's CPUs; the golden inputs are left out, since `G-CORE-GOLDEN` compares every run of them with its expected output in all four
+- `determinism` (push): the same outputs of `samples`, run twice in each listed configuration, with `scripts/digest.sh --jobs` set to the runner's CPUs; the golden inputs are left out, since `G-CORE-GOLDEN` compares every run of them with its expected output in each configuration
 - `gate` (push): the self-tests of the platform checks and of the release scripts, and `G-CORE-SPEED`: the newest `v*` tag in the history of `HEAD` that is not at `HEAD`, and `HEAD`, each built by `scripts/build-plain.sh` and run in a worktree of its own commit, time `build` in `samples/T1` and `check tests/golden/menus/output-contains.ozen`, best of 5; each time of `HEAD` is at most 1.5 times the tag's plus 0.01 s, with the same exit status. `--push-local` runs `G-CORE-SPEED` alone, after the other goals and the self-tests
 - `tools` (push): the tool versions of every job that ran, against `toolchain.txt`
 - `fuzz` (schedule): each fuzz target for 600 seconds
