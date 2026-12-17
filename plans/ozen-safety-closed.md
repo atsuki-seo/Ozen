@@ -421,7 +421,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 
 - **Settled by R8.4.3** (2026-12-17): the sweep of the safety material runs in CI as `G-CORE-SAFETY-SWEEP`; it passes
   with 0 silent losses, each exception a line with its reason.
-- **Decision:** one tool, `tests/props/safety_sweep.py --ozen build/core-gcc-release/ozen`, beside the property
+- **Decision:** one tool, `scripts/safety-sweep.py --ozen build/core-gcc-release/ozen`, beside the property
   tests (`G-CORE-PROPS`'s form and plan A's self-test of them), whose last line is `safety_sweep: N cases, M mutants,
   S silent, E excused, K closed`. It takes B1's `G-DU-SWEEP` kinds (eleven) and the review's (§4.13's table), runs each
   golden's `check` lines and each sample's runs that show a safety judgement, and judges each mutant as is and with
@@ -432,7 +432,12 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   `ozen` (a script that prints fixed JSON) and wants a silent mutant found, an excused one excused, a stale line
   failing and an empty tree failing. The row has the gate `plan:plans/ozen-safety-closed.md` from P1-1 and `checks`
   from P5-1. Its wall time in CI is recorded at P1-1 (§3.1); over 10 minutes, it moves to its own job of
-  `ci/jobs.txt` (§10, R2). (Decided by the owner, as recommended, 2026-12-17.)
+  `ci/jobs.txt` (§10, R2). (Decided by the owner, as recommended, 2026-12-17.) (Re-decided in the campaign,
+  2026-12-18: the tool is `scripts/safety-sweep.py`, alternative (b), since plan A's D19 made every
+  `tests/props/*.py` a property test that `scripts/run-props.sh` runs under `G-CORE-PROPS` and `scripts/test-props.sh`
+  wants a fake for; and `check-gates.py lists` wants a goal of a plan gate to carry the plan's prefix, as plan B1
+  found, so the row is `G-SC-SAFETY-SWEEP` with the gate `plan:plans/ozen-safety-closed.md` from P1-1 and becomes
+  `G-CORE-SAFETY-SWEEP` with the gate `checks` at P5-1.)
 - **Alternatives:** (a) extend B1's `G-DU-SWEEP` block into a script and keep the kinds of each plan apart: two
   places to add a kind; (b) a tool under `scripts/` (`scripts/safety-sweep.py`): the property tests already have the
   harness, the `--ozen` form and A's self-test.
@@ -472,6 +477,24 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 
 ## 3. Facts (2026-12-17, at writing; taken again by P0-1 at the range start)
 
+- **At the range start** (P0-1, `55c5a212`): plans A, G and B1 ended (`plans/README.md` names all three); `v0.8.0` is
+  the newest tag and the estimates are `0.5.0`. Their decisions were carried out as written, with these differences,
+  which this file follows: every subcommand of `scripts/rules_*.py` ends `NAME: N items, F failed`; a line of
+  `scripts/red-first-exceptions.txt` is `SHA cannot fail first because REASON` (40 digits, at least 6 words) and
+  names a commit after the one that adds it; a `--changed` line of every context needs `except`, `info-only`,
+  `same-diff:` or `mask REGEX:`; A's standing `G-CORE-SPEED` and `G-REPO-PUBLIC` exist, so this plan has no `G-SC-TIME`
+  or `G-SC-PUBLIC` block (D3), and `G-REPO-EST-VERSION` and `G-REPO-EXCEPTIONS` exist; `G-CORE-PROPS` runs every
+  `tests/props/*.py` (so the sweep is `scripts/safety-sweep.py`, D21 re-decided); a plan gate's goal carries the plan's
+  prefix (`G-SC-SAFETY-SWEEP` until P5-1). B1's fixed table is `core/src/diag_fixed.def` (`NAM014`), B1's walk runs in
+  `ozni_project_load` (`core/src/resolve.c`) and reports at load, so a key written twice stops `debug definitions`,
+  `render` and `bundle`; every later stage reads the first written (`ozni_key_first`, `ozni_annotation_first`); a
+  rule's case written twice is keyed. B1's `G-DU-SWEEP` (eleven kinds) is in `git show f4c62d55:plans/ozen-duplicates.md`,
+  §5's third block; it ended `sweep: 328 cases, 401 mutants, 0 silent, 0 without NAM014, 1 syntax`. Plan G retired
+  `EST010` and `EST012`, removed `Hardness`, `nominalCutSize`, `ChocolateSauce` and `beforeMelts`, and a rule of the
+  language is written in `reference/` (held by `G-DOCS-ONE-PLACE`). The line numbers below are `7afe2769`'s; each task
+  finds a place by its name. Two findings of B1's audit fall here: `collect_notes` of `core/src/levels.c` recurses
+  without a bound (a stack overflow under AddressSanitizer on a chain of 45000 operators; the release stops at
+  `MAC002`), a stop this plan's D6 makes fixed; and `NAM014` stays beside every reader that reads the first.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
   and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
@@ -924,7 +947,7 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 | D17 | `core/src/sema.c` (`eval_make`, `eval_choose`, `ozni_sema_food_copy`), `core/src/sema_int.h` (`food`) |
 | D18, D19 | `core/src/sema.c` (`eval_make`, `ozni_sema_check_recipe_output`, `plate_allergens`) |
 | D20 | `core/src/diag_codes.def` (`TYP043`), `core/src/sema.c` (`eval_binary`), `core/src/diag_fixed.def` |
-| D21, D22 | `tests/props/safety_sweep.py`, `scripts/safety-sweep-exceptions.txt`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt` (the tool and its self-test), `scripts/check-gates.py` (the exception list's key), `ci/goals.tsv`, `docs/gates.md` |
+| D21, D22 | `scripts/safety-sweep.py`, `scripts/safety-sweep-exceptions.txt`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt` (the tool and its self-test), `scripts/check-gates.py` (the exception list's key), `ci/goals.tsv`, `docs/gates.md` |
 | All codes | `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `reference/language.md` |
 | D2 | `VERSION`, `stdlib/package.ozen`, `cli/README.md` (`scripts/bump-version.sh`) |
 
@@ -983,7 +1006,7 @@ echo "surface: $a $b $c"
 KINDS="syntax-elsewhere,limit,typearg-first,typearg-last,allergen-kind,initial-before,record-key,leaves-before,leaves-after,diners-after,diners-before,allergies-after,allergies-before"
 # from the phase gate P2 on, add: food-typo:type,food-typo:implicit,food-typo:buy,trait-typo:Allergen,trait-typo:Hazard,kind-typo:trait,kind-typo:diner,field-typo:minDoneness,field-typo:leaves,value-typo:minDoneness,value-typo:leaves,options-typo:diners,shadow:traits,shadow:leaves,shadow:both,redeclare
 # from the phase gate P4 on, add: plus,compare (and every kind is then closed: the tool is run with no --kinds)
-python3 -B tests/props/safety_sweep.py --ozen build/core-gcc-release/ozen --kinds "$KINDS" | tail -n 1
+python3 -B scripts/safety-sweep.py --ozen build/core-gcc-release/ozen --kinds "$KINDS" | tail -n 1
 ```
 
 ```bash
@@ -1008,7 +1031,7 @@ u=$(gh run list --workflow release.yml --branch v0.9.0 --json conclusion -q '.[0
 # G-SC-LIST-KINDS (S83, S104): the tool's default kinds against §4.13's table (but the kinds S112 leaves out)
 SC=plans/ozen-safety-closed.md
 t=$(mktemp) u=$(mktemp)
-python3 -B tests/props/safety_sweep.py --list-kinds | sort > "$t"
+python3 -B scripts/safety-sweep.py --list-kinds | sort > "$t"
 sed -n '/^### 4\.13/,/^### 4\.14/p' "$SC" | grep '^| `' | grep -v 'not in the default set' | cut -d'|' -f2 |
   grep -oE '`[^`]+`' | tr -d '`' | sort > "$u"
 echo "kinds: $(diff "$t" "$u" | grep -c '^[<>]') differ"
@@ -1026,7 +1049,7 @@ as `G-SC-TIME` and `G-SC-PUBLIC`, with this file's path.
 
 | Goal | Gate | What it checks after this plan |
 | --- | --- | --- |
-| `G-CORE-SAFETY-SWEEP` (new) | `checks` (from P5-1; `plan:plans/ozen-safety-closed.md` from P1-1) | S82–S88: `python3 -B tests/props/safety_sweep.py --ozen build/core-gcc-release/ozen`, passing on `^safety_sweep: ([1-9][0-9]*) cases, [1-9][0-9]* mutants, 0 silent, [0-9]+ excused, [0-9]+ closed$` |
+| `G-CORE-SAFETY-SWEEP` (new) | `checks` (from P5-1; `plan:plans/ozen-safety-closed.md` from P1-1) | S82–S88: `python3 -B scripts/safety-sweep.py --ozen build/core-gcc-release/ozen`, passing on `^safety_sweep: ([1-9][0-9]*) cases, [1-9][0-9]* mutants, 0 silent, [0-9]+ excused, [0-9]+ closed$` |
 | `G-STD-ALLERGEN-DIRT` (new) | `lint` (from P4-2) | S62: `python3 -B scripts/rules_core.py allergen-dirt`, passing on `^allergen-dirt: ([1-9][0-9]*) items, 0 failed$` (plan A's line form; the items are the declarations read) |
 | `G-CORE-UNIT`, `G-CORE-UNIT-LIST` | `linux`, `lint` | S1–S4, S11: `test_levels_fixed_stops`; S30, S31: `test_safety_marks_once` |
 | `G-CORE-GOLDEN` | `linux` | S1–S81: the goldens of §5.2 and the changed outputs of §9 |
@@ -1270,7 +1293,7 @@ kinds in `renderers/lib/names.mjs` with a case of `renderers/test/sc-diag-kinds.
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P1-1 | D21, D22: the cases of `scripts/test-safety-sweep.sh` first; then `tests/props/safety_sweep.py` (the kinds of §4.13, the relaxations, the comparison of wash tasks, the check of `SAF008`'s cause, `--kinds`, `--list-kinds`, the exceptions), its line of `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt` (empty but its header), its key in plan A's table of `scripts/check-gates.py`, the row `G-CORE-SAFETY-SWEEP` with the gate `plan:plans/ozen-safety-closed.md`, a paragraph of `docs/gates.md`; the sweep run at the range start's build and its counts and time recorded in §3 (§3.1) (S82–S88, S104, S111, S112) | the script fails at the parent (each case) and passes; `G-SC-LIST-KINDS`; `G-REPO-SELFTESTS`; `G-REPO-SELFTEST-COVERAGE`; `G-REPO-EXCEPTIONS`; on `HEAD`'s build, the tool's last line matches `^safety_sweep: [1-9][0-9]* cases, [1-9][0-9]* mutants, [0-9]+ silent, 0 excused, [0-9]+ closed$` |
+| P1-1 | D21, D22: the cases of `scripts/test-safety-sweep.sh` first; then `scripts/safety-sweep.py` (the kinds of §4.13, the relaxations, the comparison of wash tasks, the check of `SAF008`'s cause, `--kinds`, `--list-kinds`, the exceptions), its line of `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt` (empty but its header), its key in plan A's table of `scripts/check-gates.py`, the row `G-CORE-SAFETY-SWEEP` with the gate `plan:plans/ozen-safety-closed.md`, a paragraph of `docs/gates.md`; the sweep run at the range start's build and its counts and time recorded in §3 (§3.1) (S82–S88, S104, S111, S112) | the script fails at the parent (each case) and passes; `G-SC-LIST-KINDS`; `G-REPO-SELFTESTS`; `G-REPO-SELFTEST-COVERAGE`; `G-REPO-EXCEPTIONS`; on `HEAD`'s build, the tool's last line matches `^safety_sweep: [1-9][0-9]* cases, [1-9][0-9]* mutants, [0-9]+ silent, 0 excused, [0-9]+ closed$` |
 | P1-2 | D6: the unit test, the red goldens `levels/stops-fixed` and `packages/dep-syntax-fixed`, the red CLI case `tests/cli/sc-stops-fixed.sh`, the green golden `levels/stops-annotation` (its own commit), and the cases of `scripts/test-check-tables.sh` and `scripts/test-refgen.sh` first; then the category rows of `core/src/diag_fixed.def` and their reading in `core/src/levels.c`, `scripts/check-tables.py`, `tools/refgen/refgen.py`, `reference/diagnostics.md` and `reference/ai-guide.md` regenerated; the lines of §9 (S1–S11, S106) | its tests fail at the parent and pass (but the green golden); `G-CLI-TESTS`; `G-CORE-UNIT`; `G-CORE-UNIT-LIST`; `G-CORE-GOLDEN`; `G-CORE-TABLES`; `G-REPO-SELFTESTS`; `G-DOCS-REFERENCE`; `G-SC-SAME` with the lines of §9 |
 | P1-3 | Phase gate, with `G-SC-KINDS` at `syntax-elsewhere`, `limit` and B1's eleven kinds | `G-SC-PUSH`, `G-SC-SAME`, `G-SC-SURFACE`, `G-SC-KINDS`, `G-SC-CI` |
 
@@ -1331,7 +1354,7 @@ sed -n '/^## 8\./,/^## 9\./p' plans/ozen-safety-closed.md | grep '^- ' | grep -v
 | --- | --- | --- |
 | P0-1 | — | this file, `.rulesync/rules/overview.md`, the generated agent files |
 | P0-2 | P0-1 | — (push) |
-| P1-1 | P0-2 | `tests/props/safety_sweep.py`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt`, `scripts/check-gates.py` (the list's key), `ci/goals.tsv` (`G-CORE-SAFETY-SWEEP`), `docs/gates.md`, this file (§3) |
+| P1-1 | P0-2 | `scripts/safety-sweep.py`, `scripts/test-safety-sweep.sh`, `scripts/selftests.txt`, `scripts/safety-sweep-exceptions.txt`, `scripts/check-gates.py` (the list's key), `ci/goals.tsv` (`G-CORE-SAFETY-SWEEP`), `docs/gates.md`, this file (§3) |
 | P1-2 | P0-2 | `core/src/diag_fixed.def`, `core/src/levels.c`, `core/tests/unit/test_levels.c`, `core/tests/unit/tests.def`, `tests/golden/levels/stops-*`, `tests/golden/packages/dep-syntax-fixed/`, `tests/cli/sc-stops-fixed.sh`, `scripts/check-tables.py`, `scripts/test-check-tables.sh`, `tools/refgen/refgen.py`, `scripts/test-refgen.sh`, `reference/diagnostics.md`, `reference/ai-guide.md`, `scripts/red-first-exceptions.txt`, this file (§9) |
 | P1-3 | P1-1, P1-2 | this file (§9) |
 | P2-1 | P1-3 | `core/src/diag_codes.def`, `core/src/safety.c`, `core/src/safety.h`, `core/tests/unit/test_safety.c`, `core/tests/unit/tests.def`, `tests/cli/sc-safety-unknown.sh`, `core/src/resolve.h`, `core/src/run.c`, `core/src/sema.c`, `core/src/sema_int.h`, `core/CMakeLists.txt`, `core/README.md`, `scripts/layers.txt`, `core/tests/diag-names.txt`, `phrases/en.ftl`, `phrases/ja.ftl`, `renderers/lib/names.mjs`, `renderers/test/sc-diag-kinds.test.mjs`, `reference/diagnostics.md`, `reference/ai-guide.md`, `tests/golden/safety/unknown-*`, `tests/golden/safety/unknown-cause-files/`, the expected outputs §3.1 lists, `scripts/red-first-exceptions.txt`, this file (§3, §4.16, §9) |
@@ -1379,6 +1402,20 @@ Only five kinds of line: the range start, the goals not run on this machine, the
 (`- Changed output: CONTEXT | PATH | REASON`, the order `scripts/compare-outputs.py` reads, written by the task that
 changes them) and the end. Facts found while working change §3, §4 and §5 directly.
 
+- Range start: 55c5a21274c2dbc306d3d5bb350cde0c3a4291a5
+- Not run on this machine (`G-SC-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+
 ---
 
 ## 10. Risks
@@ -1398,7 +1435,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   rests on A's line forms and B1's fixed table as built; P0-1 reads both (§3.1) and corrects §2, §4 and §5 before the
   range starts.
 - **R6. The sweep's reach**: the kinds are text patterns; a safety material written in a form no kind matches is
-  held by the goldens alone. A new syntax of a safety material adds a kind to `tests/props/safety_sweep.py` (R8.7);
+  held by the goldens alone. A new syntax of a safety material adds a kind to `scripts/safety-sweep.py` (R8.7);
   P5-3's audit reads the kinds against `core/src/fields.def`'s safety fields.
 - **R7. The allergen dirt reaches more steps**: D15 and D16 add marks where the std's eight foods did not need them
   (mixtures, project foods without `leaves: allergen`), so a schedule gains washes. Each is a changed output of §9

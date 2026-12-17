@@ -23,9 +23,9 @@
 
 Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule get a gate of their own in `ci/goals.tsv`, the rest are removed from it, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here with the words `In progress.`; its goals run by hand, as the commands of its §5 or as rows of `ci/goals.tsv` with the gate `plan:PLAN-FILE`.
 
+- `plans/ozen-safety-closed.md`: safety closed, a judgement that cannot be made is a fixed error, and the release 0.9.0 (plan B2); goals `G-SC-*`. In progress.
 - `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
 - The plans of the eighth structure review, written and not started; they run on `main` in the order A and G (side by side), B1, B2 (release `0.9.0`), C, D, E, F (release `0.10.0`), each decided at its P0-1:
-  - `plans/ozen-safety-closed.md` (B2): a safety judgement is never dropped by an error, a relaxed diagnostic, a dependency or a shadowing name.
   - `plans/ozen-cli-entries.md` (C): the CLI's arguments that select nothing or drop a value are errors; one way to find the entries.
   - `plans/ozen-core-split.md` (D): `sema.c` and `struct sema` split by layer, with no change of output.
   - `plans/ozen-one-judgment.md` (E): units, people, built-ins, definitions and limits each judged in one place.
