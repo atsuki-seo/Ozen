@@ -1282,6 +1282,7 @@ REASON`; none are expected, D2) and the end. Facts found while working change §
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0: push `e078f8a9` (the start); ci.yml run 49947585237 and agents.yml run 49947585378 succeeded.
+- Phase gate P1-4: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-GX-SAME` `compare: 2561 contexts, 80582 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-GX-SURFACE` `surface: 0, mixed: 0`; `G-GX-VERSIONS` `versions: 3 files, 0 changed`; `G-GX-PUBLIC` `public: 0 0`; `G-GX-LINT-TIME` `lint-time: 6677 ms, 44 -> 45 goals`; push `f63a68ac`; ci.yml run 49969430518 and agents.yml run 49969430560 succeeded.
 
 ---
 
