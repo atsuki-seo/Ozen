@@ -215,18 +215,21 @@ def main():
         defined |= d
         calls += [(f.rel, no, name) for no, name in c]
     called = set()
+    excused = 0
     for rel, no, name in calls:
         if name in defined:
             continue
         called.add(name)
-        if name not in allowed:
+        if name in allowed:
+            excused += 1
+        else:
             findings.append("%s:%d: %s" % (rel, no, name))
     for name, (i, reason) in sorted(allowed.items(), key=lambda kv: kv[1][0]):
         if files and name not in called and not reason.startswith(EMITTED):
             findings.append("%s:%d: %s is called by no file of the core" % (args.allowed, i, name))
     for f in findings:
         print(f)
-    print("libc-calls: %d files, %d findings" % (len(files), len(findings)))
+    print("libc-calls: %d files, %d excused, %d findings" % (len(files), excused, len(findings)))
     return 0 if files and not findings else 1
 
 

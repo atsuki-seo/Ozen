@@ -25,7 +25,7 @@ G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh	^core-build: (4) co
 G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh --only core-gcc-release	^core-build: (1) configs, 0 failed$	^(build failed:|unknown config) |[Ee]rror
 G-CORE-C23-SUBSET	lint2,checks	all	gcc,clang	scripts/check-c23-subset.sh core/src cli/src	^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$	^(probe failed|banned|unreadable CI result): |^no \.c or \.h file 
 G-CORE-GRAMMAR	checks	all	-	python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden	^grammar: ([1-9][0-9]*) rules, 0 not covered$	^(not covered|unknown rule): 
-G-CORE-LIBC-CALLS	lint	all	-	python3 -B scripts/check-libc-calls.py	^libc-calls: ([1-9][0-9]*) files, 0 findings$	^(core|scripts)/[^ ]+:[0-9]+: 
+G-CORE-LIBC-CALLS	lint	all	-	python3 -B scripts/check-libc-calls.py	^libc-calls: ([1-9][0-9]*) files, [0-9]+ excused, 0 findings$	^(core|scripts)/[^ ]+:[0-9]+: 
 G-CORE-NOGLOBAL	linux	all	objdump	python3 -B scripts/check-noglobal.py build/core-gcc-release/libozen.a build/core-clang-release/libozen.a	^noglobal: ([1-9][0-9]*) objects, 0 writable sections$	^writable section: |Error|^usage: 
 G-TYPE-SEVERITY-TABLE	lint	all	-	python3 -B scripts/check-severity-table.py core/tests/severity-examples.txt core/src/diag_codes.def stdlib	^severity: ([1-9][0-9]*) examples, 0 mismatched; categories: [0-9]+ examples, 0 mismatched; std checks: [1-9][0-9]* checks, 0 mismatched$	^(mismatch|std check): |^no examples 
 G-CLI-TESTS	linux	all	-	scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli	^cli: ([1-9][0-9]*) cases, 0 failed(?:, [0-9]+ skipped)?$	^FAIL |^no tests |^skip: |no case 
