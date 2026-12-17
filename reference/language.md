@@ -1983,7 +1983,7 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 | `@source(...)` | `takes` line, field of `props` or `estimates`, `property`, action, variant, recipe, ingredient line, statement, plate | where a value comes from ([Defining actions](#defining-actions), [Records](#records)) |
 | `@deprecated` | unit | using the unit is `deprecated` (PKG012) |
 | `@needs(kitchen)` | field of a type | setting the field in an options block without a kitchen is `optionLevel` (TYP018), as `cleanup` of `Options` |
-| `@group(NAME)` | `let`, ingredient line | on a `let`, the steps of the statement are shown under the heading `NAME` in the recipe; on an ingredient line it changes nothing yet; the checks do not change |
+| `@group(NAME)` | `let` | the steps of the statement are shown under the heading `NAME` in the recipe; the checks do not change |
 | `@useWithin(TIME)` | `let`, expression statement | the value is used within `TIME` after its step ends; the schedule keeps to it, or reports `useWithinMissed` (SCH011) |
 | `@sameVessel` | `let` | the step continues in the vessel that holds its input; a step that cannot is `annotationTarget` |
 | `@newVessel` | `let` | the step takes another vessel, or the same one washed, instead of the one that holds its input |
