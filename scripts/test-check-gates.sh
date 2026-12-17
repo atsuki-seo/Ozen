@@ -465,6 +465,8 @@ r=$(ended_repo); sed -i '12c\| `older.md` | `G-OL-*` | `cccccccc` | The older pl
 expect ended-cells "$r" ended 1 '^plans/README.md:12: 4 cells, want 5$'
 r=$(ended_repo); sed -i '12s/`older.md`/`q.md`/' "$r/plans/README.md"
 expect ended-file-present "$r" ended 1 '^plans/README.md:12: q.md is a file of plans/, which an ended plan leaves$'
+r=$(ended_repo); printf '%s\n' '| `esc.md` | `G-EE-*` | `eeeeeeee` | `ffffffff` | The plan of `a\|b` |' >> "$r/plans/README.md"
+expect ended-escaped-bar "$r" ended 0 '^ended: 3 plans, 0 findings$'
 r=$(ended_repo); sed -i '5,$d' "$r/plans/README.md"
 expect empty-input-ended "$r" ended 1 '^ended: 0 plans, '
 
