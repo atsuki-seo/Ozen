@@ -1351,9 +1351,9 @@ written into one `Assembly<contains ...>`, a step with hands and a vessel; an it
 `buy NAME AMOUNT`, a food bought ready.
 
 A menu serves its courses in waves. `serve NAME after EARLIER + TIME { ... }` serves a course
-`TIME` after `EARLIER`, a `serve` written before it in the same menu; an `EARLIER` written later
-is `undefined` (NAM001). The time between is the meal: the cook's hands are at the table, and
-only the steps that need no cook run then:
+at least `TIME` after `EARLIER`, a `serve` written before it in the same menu; an `EARLIER`
+written later is `undefined` (NAM001). The time between is the meal: the cook's hands are at
+the table, and only the steps that need no cook run then:
 
 <!-- file: dinner.ozen -->
 ```ozen
@@ -1403,9 +1403,9 @@ result ok errors=0 warnings=0 infos=4
 ```
 
 A recipe that is the entry is scheduled up to its last step, and plated only when it writes a
-`serve`: without one it is `noPlating` (ASM002), an info, as is a menu without `serve`. A food
-parameter of a recipe that is the entry is taken as made elsewhere (`externalIngredient`,
-ASM003).
+`serve` or has `@vessel` ([Annotations](#annotations)): without either it is `noPlating`
+(ASM002), an info, as is a menu without `serve`. A food parameter of a recipe that is the entry
+is taken as made elsewhere (`externalIngredient`, ASM003).
 
 ## Kitchens and schedules
 
@@ -1460,9 +1460,12 @@ entry, such as `count`, `burners` and `capacity`; every entry has `soakTime`, th
 tableware entry `washTime`, the wash of one piece, each with a default that the entry may override.
 Another section, or another field written directly in the kitchen, is `unknownField`.
 
-`-k NAME` names a kitchen declared in the files that are checked; `-k FILE` reads one from a
-file. A kitchen is used only when `-k` names it. A schedule with a kitchen is level 2; one
-without a kitchen is level 0 or 1, and assumes enough equipment.
+`-k NAME` names a kitchen declared where the command reads: in the file when the target is a
+`FILE`, and in every module of the package, `local` kitchens included, when the target is a
+module path or there is none. `-k FILE` reads one from a file. A name that no declaration has,
+or that two have, is an error of the command line: `ozen` prints it and exits 2 with no check.
+A kitchen is used only when `-k` names it. A schedule with a kitchen is level 2; one without a
+kitchen is level 0 or 1, and assumes enough equipment.
 
 `kitchen NAME : Kitchen` is the same as `kitchen NAME`, and another type is `type` (TYP015). A
 vessel under `tools` is `declarationKind` (TYP029), and two entries of one name are
@@ -1763,8 +1766,9 @@ info, a warning with `--strict`.
 
 ## Options and diners
 
-An `options` block gives today's conditions. `--options NAME` selects one block; another
-block in the same file changes nothing.
+An `options` block gives today's conditions. `--options NAME` selects one block, `local` or
+not, found as `-k NAME` finds a kitchen ([Kitchens and schedules](#kitchens-and-schedules));
+another block changes nothing.
 
 <!-- file: tea.ozen -->
 ```ozen
@@ -3077,10 +3081,10 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 
 | Annotation | Attached to | Meaning |
 | --- | --- | --- |
-| `@allow(NAME, ...)` | anything | hides the diagnostics it names inside the item |
-| `@warn(NAME, ...)` | anything | makes them warnings |
-| `@deny(NAME, ...)` | anything | makes them errors |
-| `@expect(NAME, ...)` | anything | hides them, and is `expectUnfulfilled` (NAM018) when none of them occurs |
+| `@allow(NAME, ...)` | a declaration other than `package` and `import`, a statement, an item | hides the diagnostics it names inside the item |
+| `@warn(NAME, ...)` | a declaration other than `package` and `import`, a statement, an item | makes them warnings |
+| `@deny(NAME, ...)` | a declaration other than `package` and `import`, a statement, an item | makes them errors |
+| `@expect(NAME, ...)` | a declaration other than `package` and `import`, a statement, an item | hides them, and is `expectUnfulfilled` (NAM018) when none of them occurs |
 | `@unattended` | action, variant, `takes` line | the step needs no attention while it runs ([Defining actions](#defining-actions)) |
 | `@source(...)` | `takes` line, field of `props` or `estimates`, `property`, action, variant, recipe, ingredient line, statement, plate | where a value comes from ([Defining actions](#defining-actions), [Records](#records)) |
 | `@deprecated` | unit | using the unit is `deprecated` (PKG012) |
