@@ -541,6 +541,12 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   No gate holds that `reference/language.md` no longer names a removed definition (S21); `G-STD-MIN-DONENESS-TABLE`
   reads `stdlib/README.md` and `G-STD-LISTS` the coverage entries. P3-1's `one-place-names` or the audit P4-1 closes it.
 
+- **Found by P2-2.** `ON_INGREDIENT` out of `annotations.def` alone gives `TYP017` (`defcheck.c`'s `target_of()` and
+  `allows()` read the table; `sema.c`'s `group_of()` reads `@group` on statements only), so no core line outside
+  §4.10 changed. The five inputs write `@warn(vagueAmount)` instead; `defs/annotation-targets.out` did not change.
+  No gate holds S24's row of `reference/language.md` (`reference-names` checks the names, not the targets); with S21's
+  row it is left to P3-1's `one-place-names` or the audit P4-1.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -1273,6 +1279,20 @@ hexadecimal digits) and the goals `G-DX-PUSH` does not run on this machine.
 - Changed output: tests/golden/names/std-removed-unused.ozen | check.mask-golden-json | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
 - Changed output: tests/golden/names/std-removed-unused.ozen | debug.definitions | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
 - Changed output: tests/golden/names/std-removed-unused.ozen | render | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: <global> | debug.annotations | group takes let as its only target; ingredient line leaves its targets (D12, S24)
+- Changed output: tests/golden/decl/recipe.ozen | * | the ingredient line onion writes @warn(vagueAmount) instead of @group(onionPrep): the tree names the annotation warn, and the spans that end at that line end one column later (D12, S25)
+- Changed output: tests/golden/defs/annotation-targets.ozen | * | the ingredient line taro writes @warn(vagueAmount) instead of @group(prep): the tree names the annotation warn, and the spans after it on that line move six columns (D12, S25)
+- Changed output: tests/golden/record/continuation.ozen | * | the ingredient line rice writes @warn(vagueAmount) instead of @group(base) on its continuation line: the tree names the annotation warn, and the spans that end there end six columns later (D12, S25)
+- Changed output: tests/golden/record/continuation-ast.ozen | * | the ingredient line rice writes @warn(vagueAmount) instead of @group(base) on its continuation line: the tree names the annotation warn, and the spans that end there end six columns later (D12, S25)
+- Changed output: tests/golden/record/continuation-one-line.ozen | * | the ingredient line rice writes @warn(vagueAmount) instead of @group(base): the tree names the annotation warn, and the spans that end at that line end six columns later (D12, S25)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | * | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | check.emit-definitions | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | check.emit-all | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | check.mask-bindings | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | check.mask-bindings-types | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | check.mask-golden-json | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | debug.definitions | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
+- Changed output: tests/golden/defs/group-ingredient-line.ozen | render | new golden: @group(prep) on an ingredient line is TYP017 annotationTarget and on a let is taken; the range start takes both (D12, S22, S23)
 
 ---
 
