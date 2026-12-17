@@ -670,14 +670,45 @@ def call_name(node):
     return node.func.id if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) else None
 
 
+def is_collection(value, names):
+    """A list, a set, a dict, a comprehension, a call that makes one, a name of one, or arithmetic on one. The %
+    of a string is formatting, whatever its right side."""
+    if isinstance(value, COLLECTIONS) or call_name(value) in COLLECTION_CALLS:
+        return True
+    if isinstance(value, ast.Name):
+        return value.id in names
+    return isinstance(value, ast.BinOp) and not isinstance(value.op, ast.Mod) and \
+        (is_collection(value.left, names) or is_collection(value.right, names))
+
+
+def bindings(node):
+    """The pairs (target, value) of an assignment, a tuple of targets taken element by element."""
+    if isinstance(node, ast.Assign):
+        pairs = [(t, node.value) for t in node.targets]
+    elif isinstance(node, ast.AnnAssign) and node.value is not None:
+        pairs = [(node.target, node.value)]
+    else:
+        return []
+    out = []
+    while pairs:
+        target, value = pairs.pop()
+        if isinstance(target, (ast.Tuple, ast.List)) and isinstance(value, (ast.Tuple, ast.List)) and \
+                len(target.elts) == len(value.elts):
+            pairs += zip(target.elts, value.elts)
+        elif isinstance(target, ast.Name):
+            out.append((target.id, value))
+    return out
+
+
 def collection_names(func):
-    """The names a function binds to a list, a set, a dict or a comprehension."""
+    """The names a function and the functions in it bind to a collection (is_collection)."""
+    pairs = [p for node in ast.walk(func) for p in bindings(node)]
     names = set()
-    for node in ast.walk(func):
-        if isinstance(node, ast.Assign) and (isinstance(node.value, COLLECTIONS) or
-                                             call_name(node.value) in COLLECTION_CALLS):
-            names.update(t.id for t in node.targets if isinstance(t, ast.Name))
-    return names
+    while True:
+        more = {n for n, v in pairs if is_collection(v, names)} - names
+        if not more:
+            return names
+        names |= more
 
 
 def len_eq_k(node):
@@ -687,17 +718,35 @@ def len_eq_k(node):
             type(node.comparators[0].value) is int and node.comparators[0].value >= 1)
 
 
+def len_of_name(node, names):
+    """len(NAME) with NAME bound to a collection."""
+    return call_name(node) == "len" and len(node.args) == 1 and isinstance(node.args[0], ast.Name) and \
+        node.args[0].id in names
+
+
 def empty_true(node, names):
-    """What in a condition is true on an empty collection: all(, a comprehension, or not NAME of a collection."""
+    """What in a condition is true on an empty collection: all(, a comprehension, not NAME or len(NAME) == 0 of a
+    collection, or the negation of what fails on an empty one."""
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        operand = node.operand
+        if call_name(operand) == "any":
+            return "not any("
+        if len_eq_k(operand):
+            return "not len(...) == K"
+        if isinstance(operand, ast.Name) and operand.id in names:
+            return "not %s" % operand.id
+        if len_of_name(operand, names):
+            return "not len(%s)" % operand.args[0].id
     if call_name(node) == "any" or len_eq_k(node):
         return None
     if call_name(node) == "all":
         return "all("
     if isinstance(node, COMPREHENSIONS):
         return "a comprehension"
-    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not) and isinstance(node.operand, ast.Name) and \
-            node.operand.id in names:
-        return "not %s" % node.operand.id
+    if isinstance(node, ast.Compare) and len_of_name(node.left, names) and len(node.ops) == 1 and \
+            isinstance(node.ops[0], ast.Eq) and isinstance(node.comparators[0], ast.Constant) and \
+            type(node.comparators[0].value) is int and node.comparators[0].value == 0:
+        return "len(%s) == 0" % node.left.args[0].id
     for child in ast.iter_child_nodes(node):
         why = empty_true(child, names)
         if why:
@@ -715,9 +764,8 @@ def cmd_rules(repo):
         except SyntaxError as e:
             findings.append("%s:%s: %s" % (rel, e.lineno, e.msg))
             continue
-        funcs = [n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
         scope = {}
-        for func in funcs:
+        for func in reversed([n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]):
             for node in ast.walk(func):
                 scope[id(node)] = func
         for node in ast.walk(tree):
