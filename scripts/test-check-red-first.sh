@@ -205,6 +205,18 @@ write_list "$r" "$old $why"
 expect stale-red-first-exceptions "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
   "stale: $list:2: $old is an ancestor of v0.1.0" --lint
 
+# S21: of two tags, the newest by version (v0.10.0 after v0.9.0) is the one read.
+r=$(new_repo)
+git -C "$r" tag v0.9.0
+commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+old=$(sha_of "$r" HEAD)
+commit_file "$r" tools/vocabcheck/impl.txt ok
+git -C "$r" tag v0.10.0
+commit_file "$r" tools/vocabcheck/other.txt later
+write_list "$r" "$old $why"
+expect stale-red-first-exceptions-newest-tag "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
+  "stale: $list:2: $old is an ancestor of v0.10.0" --lint
+
 # S85: a line whose commit adds no expectation is stale.
 r=$(new_repo)
 commit_file "$r" tools/vocabcheck/impl.txt ok
