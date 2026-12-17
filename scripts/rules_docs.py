@@ -427,6 +427,7 @@ def one_place_names(r):
 
 
 CODE = re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}[0-9]{3}(?![0-9])")
+TABLE_DELIMITER = re.compile(r"\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*")
 
 
 def one_place_concept(r, path="docs/concept.md"):
@@ -455,7 +456,7 @@ def one_place_concept(r, path="docs/concept.md"):
         if kind is None and re.match(r"#{1,6} ", line) and pending:
             unrun.append(pending)
             pending = None
-        if kind is None and re.match(r"\s*\|", line):
+        if kind is None and (re.match(r"\s*\|", line) or TABLE_DELIMITER.fullmatch(line)):
             tables.append(where)
         if kind != "text" and CODE.search(line):
             codes.append(where)
