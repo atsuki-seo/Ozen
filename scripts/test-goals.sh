@@ -259,6 +259,8 @@ GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-ci-vars "$r"
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-selftest-vars "$r" 1 "^not run: self-test env of gate $CIVARS\$" --push-local
 r=$(pl_repo "$(row G-A-M checks maintainer - "$OK" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-contributor "$r" 0 "^not run: G-A-M \(the maintainer's rule\)\$" --push-local
+r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)" "$(row G-A-ML lint maintainer - "$OK" "$OKRE" -)")
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-lint-maintainer "$r" 0 "^not run: G-A-ML in the lint \(the maintainer's rule\)\$" --push-local
 r=$(pl_repo "$(row G-A-NEED checks all no-such-tool "$OK" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-skip "$r" 0 '^not run: G-A-NEED \(need no-such-tool\)$' --push-local
 r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)" "$(row G-A-T2 lint2,fuzz all git "say 1 'lint2 ran'" "$OKRE" -)")
