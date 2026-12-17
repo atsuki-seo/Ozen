@@ -485,6 +485,14 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   subcommands use no counting primitive: `lint-budget` (`exits0`, `want`), `std-embed` and `bundle-stable` (`want`,
   `same`), `api-header` (`exits0`), `rend-vendor` (`want`). `scripts/test-rulelib.sh` runs 19 cases
   (`test-rulelib: 19 cases, 0 failed`), among them `empty-input` (`nothing: 0 checks`).
+- **K8-1, found by P1-1.** The `ast` scan finds 9 `want`s that need `of=`, not 18 and 3: most of the 18 are `len(…) == K`,
+  `any(…)` or an `all` with no comprehension inside, and `rules_build.py`'s `not miss` is a bool. The 9: `noreply`'s
+  taggers, three of `workflows` (needles, oom, the release's first steps), `rulesync`'s pins, `reference`'s codes,
+  `fuzz`'s `not bad`, `nofloat`'s `not failed` and plan G's `vocab-frozen` (`of=len(files)`, one argument beyond D5's
+  pass pattern, since `G-REPO-RULES-COUNT` refuses it otherwise). `noreply` reads the taggers only when an annotated
+  tag exists (a shallow clone has none). `std-embed` and `bundle-stable` count their files with `want(…, of=N)` in
+  place of `same`; `api-header` is one `want` per compiler and standard; `lint-budget` counts the lint's goals plus
+  its time until P1-2 rewrites it.
 - **K8-2.** `scripts/check-schedule-age.sh:6-22` exits 0 on every path (a `gh` failure, no run, an unreadable time,
   more than 14 days); its self-test `scripts/test-check-schedule-age.sh:35-37` pins those passes. It is a step of
   `.github/workflows/agents.yml:42-44`, not a goal. `scripts/check-red-first.sh:13-31` reads only the commits after
