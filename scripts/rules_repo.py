@@ -304,9 +304,9 @@ def workflows(r):
     r.grep0("agents: generate check step", r"generate --check", a)
     r.grep0("ci: lint step", r"goals\.sh --lint", c)
     r.grep0("OZEN_CI_SKIPS_OK outside the runner, the two scripts that read it and the self-tests", r"OZEN_CI_SKIPS_OK",
-            [".github/workflows", "scripts", "ci", ".githooks", ":(exclude)scripts/goals.py",
-             ":(exclude)scripts/check-selftests.sh", ":(exclude)scripts/run-cli-tests.sh", ":(exclude)scripts/rules_repo.py",
-             ":(exclude,glob)scripts/test-*.sh"])
+            [".github/workflows", "scripts", "ci", ".githooks"],
+            exclude=["scripts/goals.py", "scripts/check-selftests.sh", "scripts/run-cli-tests.sh", "scripts/rules_repo.py",
+                     "scripts/test-*.sh"])
 
     def steps(jobs, j):
         return [yaml.safe_dump(st) for st in (jobs.get(j) or {}).get("steps") or []]
