@@ -1,0 +1,7 @@
+# NAME<TAB>CC<TAB>STD: the configurations of the core, built in build/NAME. A name ending in -debug-san is a debug
+# build with the sanitizers, one ending in -release an optimized build. STD is the -std= that CMake gives CC for
+# C23 (core/CMakeLists.txt). The build scripts, the runner and the goals read this list.
+core-gcc-debug-san	gcc	c2x
+core-clang-debug-san	clang	c23
+core-gcc-release	gcc	c2x
+core-clang-release	clang	c23
