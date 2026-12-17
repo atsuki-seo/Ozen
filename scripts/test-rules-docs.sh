@@ -307,6 +307,52 @@ expect estimates-docs-property-reference "$d" 1 "estimates-docs: 8 items, 1 fail
 d=$(new_repo)
 expect estimates-docs-empty-input "$d" 1 "estimates-docs: 0 items, 4 failed" estimates-docs
 
+one_place_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/core/src" "$d/cli/src" "$d/reference" "$d/renderers" "$d/stdlib"
+  printf 'static const char *const reserved[] = {\n    "and", "if",\n};\n' > "$d/core/src/lex.c"
+  printf '} flag_rows[] = {\n    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},\n    {"render:  ", "--kind", nullptr, "recipe|html", nullptr, FLAG_VALUE, &opt.kind},\n};\n' \
+    > "$d/cli/src/main.c"
+  printf 'OZNI_EMIT(ir, 1, "ir")\nOZNI_EMIT(schedule, 2, "schedules")\n' > "$d/core/src/emit.def"
+  printf 'OZNI_TARGET(LET, "let")\nOZNI_TARGET(INGREDIENT, "ingredient line")\nOZNI_ANNOTATION("group", PLAIN, OZNI_ARGS(),\n                ON_LET)\n' \
+    > "$d/core/src/annotations.def"
+  printf 'property whileWarm = @serveWithin(10 min)\n' > "$d/stdlib/prelude.ozen"
+  printf '# Language\n\n## Reserved words\n\n`and`, `if`\n\n## Annotations\n\n| Annotation | Attached to | Meaning |\n| --- | --- | --- |\n| `@group(NAME)` | `let` | a heading |\n\n`std` has `@whileWarm`.\n' \
+    > "$d/reference/language.md"
+  printf '# ozen\n\n`-k`, `--kitchen` and `--kind`.\n\n| Value | Key |\n| --- | --- |\n| `ir` | `ir` |\n| `schedule` | `schedules` |\n' \
+    > "$d/cli/README.md"
+  printf '# renderer\n\n`recipe` and `html`.\n' > "$d/renderers/README.md"
+  printf '%s\n' "$d"
+}
+
+d=$(one_place_repo)
+expect one-place-names-clean "$d" 0 "one-place-names: 13 items, 0 failed" one-place-names
+d=$(one_place_repo); sed -i 's/"and", "if",/"and", "if", "let",/' "$d/core/src/lex.c"
+expect reserved-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); sed -i 's/^`and`, `if`$/`and`, `if`, `let`/' "$d/reference/language.md"
+expect reserved-extra "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); printf 'static const char *const reserved[] = {\n};\n' > "$d/core/src/lex.c"
+expect names-empty "$d" 1 "one-place-names: 11 items, 2 failed" one-place-names
+d=$(one_place_repo); sed -i 's/^};$/    {nullptr, "--lang", nullptr, "ja|en", nullptr, FLAG_VALUE, \&opt.lang},\n};/' "$d/cli/src/main.c"
+expect flag-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); sed -i 's/`--kitchen`/`--kitchens`/' "$d/cli/README.md"
+expect flag-prefix "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
+d=$(one_place_repo); printf 'OZNI_EMIT(types, 32, "types")\n' >> "$d/core/src/emit.def"
+expect emit-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); sed -i 's/^| `schedule` | `schedules` |$/| `schedule` | a schedule |/' "$d/cli/README.md"
+expect emit-key-missing "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
+d=$(one_place_repo); sed -i 's/recipe|html/recipe|html|book/' "$d/cli/src/main.c"
+expect kind-missing "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); printf 'It also had `@beforeMelts`.\n' >> "$d/reference/language.md"
+expect annotation-undefined "$d" 1 "one-place-names: 14 items, 1 failed" one-place-names
+d=$(one_place_repo); printf '```ozen\nproperty beforeMelts = 5 min\nlet x = y @beforeMelts\n```\n' >> "$d/reference/language.md"
+expect annotation-declared-in-example "$d" 0 "one-place-names: 14 items, 0 failed" one-place-names
+d=$(one_place_repo); sed -i 's/| `let` | a heading |/| `let`, ingredient line | a heading |/' "$d/reference/language.md"
+expect annotation-target "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
+d=$(new_repo)
+expect one-place-names-empty-input "$d" 1 "one-place-names: 0 items, 7 failed" one-place-names
+
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
   echo "FAIL unknown-subcommand: exit 0" >&2
