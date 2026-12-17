@@ -591,7 +591,8 @@ Every value of a recipe or a menu ends exactly once. A value ends when it is:
 A part with `discard: true`, such as the skin of the taro in [Definitions](#definitions), ends
 by itself at the step that makes it. Any other value that does not end, whether a `let`, an
 ingredient never used or a part of a tuple, is `unended` (LIN006), an error at the place that
-binds it, with its name and type:
+binds it, with its name and type. The value of an expression statement that binds no name is
+`unended` at the statement, named by the text of its expression:
 
 <!-- file: salad.ozen -->
 ```ozen
@@ -599,10 +600,12 @@ recipe salad {
   ingredients {
     lettuce: 100 g
     tomato: 1 pcs
+    cucumber: 1 pcs
     dressing: Dressing 1 tbsp
   }
   let leaves = lettuce |> wash |> tear
   let cubes = tomato |> wash |> cut(dice)
+  cucumber |> wash
   let bowl = mix([leaves, cubes])
 }
 ```
@@ -610,12 +613,13 @@ recipe salad {
 <!-- run: ozen check salad.ozen -->
 ```text
 info SCH009 criticalPath salad.ozen:1:8-1:13 args=["480 s"]: critical path
-error LIN006 unended salad.ozen:5:5-5:13 args=["dressing", "Dressing"]: unended
-result error errors=1 warnings=0 infos=1
+error LIN006 unended salad.ozen:6:5-6:13 args=["dressing", "Dressing"]: unended
+error LIN006 unended salad.ozen:10:3-10:19 args=["cucumber |> wash", "Cucumber<surface has wet>"]: unended
+result error errors=2 warnings=0 infos=1
 ```
 
 Seasoning the bowl with the dressing ends both, and `store(dressing)` or `discard(dressing)`
-would end the dressing alone. A food divided with `/` ends when its shares add up to the whole:
+would end the dressing alone; the washed cucumber ends when a step takes it. A food divided with `/` ends when its shares add up to the whole:
 after `let half = pork / 2` and a step that uses `half`, the other half of `pork` is `unended`
 at `pork`. `allow`, `warn` and `deny` select the code by its name, as for any
 `LIN` code: `--warn unended` makes it a warning. A value that has ended cannot end again: an
