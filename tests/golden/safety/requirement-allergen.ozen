@@ -1,0 +1,51 @@
+// args: check
+// args: check --allow axisValue
+dish NoWheat {
+  food: Allergen<wheet>
+}
+dish EggOnly {
+  food: Allergen<egg>
+}
+dish AnyAllergen {
+  food: Allergen
+}
+dish WheatDish {
+  food: Allergen<wheat>
+}
+recipe naanEgg -> EggOnly {
+  ingredients { naan: Naan 1 pcs }
+  let torn = cut(naan, style: slice)
+}
+recipe eggEgg -> EggOnly {
+  ingredients { egg: Egg 1 pcs }
+  let cracked = crack(egg)
+}
+recipe cabbageAny -> AnyAllergen {
+  ingredients { cabbage: Cabbage 100 g }
+  let sliced = cut(cabbage, style: slice)
+}
+recipe naanAny -> AnyAllergen {
+  ingredients { naan: Naan 1 pcs }
+  let torn = cut(naan, style: slice)
+}
+recipe naanResult -> Allergen<egg> {
+  ingredients { naan: Naan 1 pcs }
+  let torn = cut(naan, style: slice)
+}
+recipe mixed -> WheatDish {
+  ingredients {
+    naan: Naan 1 pcs
+    cabbage: Cabbage 100 g
+  }
+  let torn = cut(naan, style: slice)
+  let sliced = cut(cabbage, style: slice)
+  let both = mix([torn, sliced])
+}
+recipe misspelt -> NoWheat {
+  ingredients { naan: Naan 1 pcs }
+  let torn = cut(naan, style: slice)
+}
+recipe misspeltResult -> Allergen<wheet> {
+  ingredients { naan: Naan 1 pcs }
+  let torn = cut(naan, style: slice)
+}
