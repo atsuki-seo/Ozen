@@ -1,0 +1,10 @@
+import dashi.base.{Katsuobushi}
+
+recipe clearSoup {
+  ingredients { bonito: Katsuobushi 10 g }
+  discard(bonito)
+}
+recipe misoSoup {
+  ingredients { miso: 30 g }
+  discard(miso)
+}

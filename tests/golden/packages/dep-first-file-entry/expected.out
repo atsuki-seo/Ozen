@@ -1,0 +1,7 @@
+error NAM009 ambiguousEntry deps/dashi/base.ozen:1:1-1:1 args=["clearSoup", "misoSoup"]: ambiguous entry
+result error errors=1 warnings=0 infos=0
+exit 1
+info SCH009 criticalPath soups.ozen:3:8-3:17 args=["30 s"]: critical path
+info SCH009 criticalPath soups.ozen:7:8-7:16 args=["30 s"]: critical path
+result ok errors=0 warnings=0 infos=2
+exit 0
