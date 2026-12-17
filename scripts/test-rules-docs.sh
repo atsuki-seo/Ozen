@@ -53,13 +53,13 @@ SH
 }
 
 d=$(new_repo); printf 'Documents under docs/ are written in English, not Japanese.\n' > "$d/CLAUDE.md"
-expect claudemd-clean "$d" 0 "claudemd: 2 checks, 0 failed" claudemd
+expect claudemd-clean "$d" 0 "claudemd: 2 items, 0 failed" claudemd
 d=$(new_repo); printf 'Documents are written in English, not Japanese.\n' > "$d/CLAUDE.md"
-expect claudemd-no-docs-rule "$d" 1 "claudemd: 2 checks, 1 failed" claudemd
+expect claudemd-no-docs-rule "$d" 1 "claudemd: 1 items, 1 failed" claudemd
 d=$(new_repo); printf 'Documents under docs/ are written in English.\n' > "$d/CLAUDE.md"
-expect claudemd-no-japanese-rule "$d" 1 "claudemd: 2 checks, 1 failed" claudemd
+expect claudemd-no-japanese-rule "$d" 1 "claudemd: 1 items, 1 failed" claudemd
 d=$(new_repo)
-expect empty-input "$d" 1 "claudemd: 2 checks, 2 failed" claudemd
+expect empty-input "$d" 1 "claudemd: 0 items, 2 failed" claudemd
 
 docs_repo() {
   local d f
@@ -74,13 +74,13 @@ docs_repo() {
 }
 
 d=$(docs_repo)
-expect links-clean "$d" 0 "links: 1 checks, 0 failed" links
+expect links-clean "$d" 0 "links: 1 items, 0 failed" links
 d=$(docs_repo); printf '[gone](missing.md#a)\n' >> "$d/core/README.md"
-expect links-dead "$d" 1 "links: 1 checks, 1 failed" links
+expect links-dead "$d" 1 "links: 2 items, 1 failed" links
 d=$(docs_repo); printf 'tmp/\n' > "$d/.gitignore"; mkdir "$d/tmp"; printf 'x\n' > "$d/tmp/f"; printf '[o](../tmp/f)\n' >> "$d/core/README.md"
-expect links-ignored-target "$d" 1 "links: 1 checks, 1 failed" links
+expect links-ignored-target "$d" 1 "links: 2 items, 1 failed" links
 d=$(new_repo)
-expect links-empty-input "$d" 1 "links: 1 checks, 1 failed" links
+expect links-empty-input "$d" 1 "links: 0 items, 1 failed" links
 
 structure_repo() {
   (cd "$repo" && cp -r --parents README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
@@ -92,17 +92,17 @@ structure_repo() {
 }
 
 d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'
-expect structure-job-class "$d" 0 "structure: 28 checks, 0 failed" structure
+expect structure-job-class "$d" 0 "structure: 361 items, 0 failed" structure
 d=$(new_repo); structure_repo "$d" 'A sweep of every goal runs on a schedule.'
-expect structure-job-common-word "$d" 1 "structure: 28 checks, 1 failed" structure
+expect structure-job-common-word "$d" 1 "structure: 361 items, 1 failed" structure
 d=$(new_repo); structure_repo "$d" "$(printf -- '- `sweep`: a sweep of every goal\n\nIt runs on a schedule.')"
-expect structure-job-without-class "$d" 1 "structure: 28 checks, 1 failed" structure
+expect structure-job-without-class "$d" 1 "structure: 361 items, 1 failed" structure
 d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'; printf '\nSee [plans](plans/x.md).\n' >> "$d/README.md"
-expect structure-readme-link-into-plans "$d" 1 "structure: 28 checks, 1 failed" structure
+expect structure-readme-link-into-plans "$d" 1 "structure: 369 items, 1 failed" structure
 d=$(new_repo); structure_repo "$d" '- `sweep` (schedule): a sweep of every goal'; rm "$d/reference/std.md"
-expect structure-reference-names "$d" 1 "structure: 28 checks, 1 failed" structure
+expect structure-reference-names "$d" 1 "structure: 361 items, 1 failed" structure
 d=$(new_repo)
-expect structure-empty-input "$d" 1 "structure: 28 checks, 28 failed" structure
+expect structure-empty-input "$d" 1 "structure: 38 items, 28 failed" structure
 
 reference_repo() {
   local d
@@ -131,38 +131,38 @@ names_repo() {
 }
 
 d=$(names_repo)
-expect reference-names-clean "$d" 0 "reference-names: 4 checks, 0 failed" reference-names
+expect reference-names-clean "$d" 0 "reference-names: 6 items, 0 failed" reference-names
 d=$(names_repo); printf 'OZNI_BUILTIN(floor, 1, QTY, NONE)\n' >> "$d/core/src/builtins.def"
-expect reference-missing-builtin "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+expect reference-missing-builtin "$d" 1 "reference-names: 7 items, 1 failed" reference-names
 d=$(names_repo); printf 'OZNI_ANNOTATION("warn", PLAIN, OZNI_ARGS(), ON_ANY)\n' >> "$d/core/src/annotations.def"
-expect reference-missing-annotation "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+expect reference-missing-annotation "$d" 1 "reference-names: 7 items, 1 failed" reference-names
 d=$(names_repo); printf '        "       ozen debug fields\\n"\n' >> "$d/cli/src/main.c"
-expect reference-missing-debug-mode "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+expect reference-missing-debug-mode "$d" 1 "reference-names: 7 items, 1 failed" reference-names
 d=$(names_repo); printf '`ast` and `steps` and `ir` in the text\n| `ceil(q)` | `@allow(NAME)` | `check CODE name: CONDITION else warn` |\n' > "$d/reference/language.md"
-expect reference-mode-word-only "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+expect reference-mode-word-only "$d" 1 "reference-names: 6 items, 1 failed" reference-names
 d=$(names_repo); printf '| `ast FILE` |\n| `steps [FILE]` |\n| `ir [FILE]` |\n`ceil(q)` `@allow(NAME)`\n' > "$d/reference/language.md"
-expect reference-missing-check-form "$d" 1 "reference-names: 4 checks, 1 failed" reference-names
+expect reference-missing-check-form "$d" 1 "reference-names: 5 items, 1 failed" reference-names
 d=$(new_repo)
-expect reference-names-empty-input "$d" 1 "reference-names: 4 checks, 4 failed" reference-names
+expect reference-names-empty-input "$d" 1 "reference-names: 0 items, 4 failed" reference-names
 
 d=$(reference_repo)
-expect reference-clean "$d" 0 "reference: 6 checks, 0 failed" reference ./ozen
+expect reference-clean "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
 d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
-expect reference-std-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect reference-std-entries "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf '## SYN003 z\n' >> "$d/reference/diagnostics.md"
-expect reference-diagnostic-entries "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect reference-diagnostic-entries "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"
-expect retired-heading "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect retired-heading "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf '# note\nSYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN001 x\n' > "$d/reference/diagnostics.md"
-expect retired-comment "$d" 0 "reference: 6 checks, 0 failed" reference ./ozen
+expect retired-comment "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
 d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN002 y\n' > "$d/reference/diagnostics.md"
-expect heading-swapped "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect heading-swapped "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
-expect reference-guide-size "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect reference-guide-size "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf '`f1`\n' > "$d/reference/language.md"
-expect reference-field-missing "$d" 1 "reference: 6 checks, 1 failed" reference ./ozen
+expect reference-field-missing "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(new_repo)
-expect reference-empty-input "$d" 1 "reference: 6 checks, 5 failed" reference ./ozen
+expect reference-empty-input "$d" 1 "reference: 2 items, 6 failed" reference ./ozen
 
 old_forms_repo() {
   local d f
@@ -177,15 +177,15 @@ old_forms_repo() {
 }
 
 d=$(old_forms_repo)
-expect old-forms-clean "$d" 0 "no-old-forms: 2 checks, 0 failed" no-old-forms
+expect old-forms-clean "$d" 0 "no-old-forms: 16 items, 0 failed" no-old-forms
 d=$(old_forms_repo); printf 'let x: T<int>\n' > "$d/a.ozen"
-expect old-forms-found "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+expect old-forms-found "$d" 1 "no-old-forms: 16 items, 1 failed" no-old-forms
 d=$(old_forms_repo); rm "$d/tests/golden/people/diner-type.ozen"
-expect old-forms-exclude-gone "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+expect old-forms-exclude-gone "$d" 1 "no-old-forms: 16 items, 1 failed" no-old-forms
 d=$(old_forms_repo); rm "$d/site/index.html"
-expect old-forms-pathspec-missing "$d" 1 "no-old-forms: 2 checks, 1 failed" no-old-forms
+expect old-forms-pathspec-missing "$d" 1 "no-old-forms: 15 items, 1 failed" no-old-forms
 d=$(new_repo)
-expect old-forms-empty-input "$d" 1 "no-old-forms: 2 checks, 2 failed" no-old-forms
+expect old-forms-empty-input "$d" 1 "no-old-forms: 10 items, 2 failed" no-old-forms
 
 syntax_repo() {
   local d
@@ -200,27 +200,27 @@ syntax_repo() {
 }
 
 d=$(syntax_repo)
-expect current-syntax-clean "$d" 0 "current-syntax: 4 checks, 0 failed" current-syntax "$d/ozen"
+expect current-syntax-clean "$d" 0 "current-syntax: 8 items, 0 failed" current-syntax "$d/ozen"
 d=$(syntax_repo); printf 'BAD\n' > "$d/b.ozen"
-expect current-syntax-old-form "$d" 1 "current-syntax: 4 checks, 1 failed" current-syntax "$d/ozen"
+expect current-syntax-old-form "$d" 1 "current-syntax: 8 items, 1 failed" current-syntax "$d/ozen"
 d=$(syntax_repo); printf 'WORSE\n' > "$d/b.ozen"
-expect current-syntax-annotation "$d" 1 "current-syntax: 4 checks, 2 failed" current-syntax "$d/ozen"
+expect current-syntax-annotation "$d" 1 "current-syntax: 5 items, 2 failed" current-syntax "$d/ozen"
 d=$(new_repo); mkdir -p "$d/scripts"; cp "$here/check-annotations.sh" "$d/scripts/"; fake_ozen "$d"
-expect current-syntax-empty-input "$d" 1 "current-syntax: 4 checks, 4 failed" current-syntax "$d/ozen"
+expect current-syntax-empty-input "$d" 1 "current-syntax: 1 items, 4 failed" current-syntax "$d/ozen"
 
 d=$(new_repo); mkdir "$d/samples"; printf 'recipe soup\n' > "$d/samples/a.ozen"
-expect std-only-clean "$d" 0 "std-only: 1 checks, 0 failed" std-only
+expect std-only-clean "$d" 0 "std-only: 1 items, 0 failed" std-only
 d=$(new_repo); mkdir "$d/samples"; printf '  local ingredient x\n' > "$d/samples/a.ozen"
-expect std-only-declaration "$d" 1 "std-only: 1 checks, 1 failed" std-only
+expect std-only-declaration "$d" 1 "std-only: 1 items, 1 failed" std-only
 d=$(new_repo)
-expect std-only-empty-input "$d" 1 "std-only: 1 checks, 1 failed" std-only
+expect std-only-empty-input "$d" 1 "std-only: 0 items, 1 failed" std-only
 
 d=$(new_repo); fake_ozen "$d"; mkdir -p "$d/samples/a" "$d/samples/b"
-expect unused-clean "$d" 0 "unused: 3 checks, 0 failed" unused "$d/ozen"
+expect unused-clean "$d" 0 "unused: 5 items, 0 failed" unused "$d/ozen"
 d=$(new_repo); fake_ozen "$d"; mkdir -p "$d/samples/a" "$d/samples/b"; : > "$d/samples/b/unused"
-expect unused-value "$d" 1 "unused: 3 checks, 1 failed" unused "$d/ozen"
+expect unused-value "$d" 1 "unused: 5 items, 1 failed" unused "$d/ozen"
 d=$(new_repo); fake_ozen "$d"
-expect unused-empty-input "$d" 1 "unused: 3 checks, 2 failed" unused "$d/ozen"
+expect unused-empty-input "$d" 1 "unused: 1 items, 2 failed" unused "$d/ozen"
 
 min_table() {
   mkdir -p "$1/stdlib"
@@ -230,15 +230,15 @@ min_table() {
     > "$1/stdlib/prelude.ozen"
 }
 d=$(new_repo); min_table "$d" $'| `Pork` | `done` | cook |\n| `Salt` | `raw` | as bought |'
-expect min-table-clean "$d" 0 "min-doneness-table: 4 checks, 0 failed" min-doneness-table
+expect min-table-clean "$d" 0 "min-doneness-table: 8 items, 0 failed" min-doneness-table
 d=$(new_repo); min_table "$d" $'| `Pork` | `surface` | cook |\n| `Salt` | `raw` | as bought |'
-expect min-table-differs "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+expect min-table-differs "$d" 1 "min-doneness-table: 8 items, 1 failed" min-doneness-table
 d=$(new_repo); min_table "$d" $'| `Pork` | `done` | cook |'
-expect min-table-missing-row "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+expect min-table-missing-row "$d" 1 "min-doneness-table: 5 items, 1 failed" min-doneness-table
 d=$(new_repo); min_table "$d" $'| `Pork`, `Beef` | `done` | cook |\n| `Salt` | `raw` | as bought |'
-expect min-table-unknown-ingredient "$d" 1 "min-doneness-table: 4 checks, 1 failed" min-doneness-table
+expect min-table-unknown-ingredient "$d" 1 "min-doneness-table: 11 items, 1 failed" min-doneness-table
 d=$(new_repo)
-expect min-table-empty-input "$d" 1 "min-doneness-table: 4 checks, 4 failed" min-doneness-table
+expect min-table-empty-input "$d" 1 "min-doneness-table: 0 items, 4 failed" min-doneness-table
 
 std_check_repo() {
   local d f
@@ -254,23 +254,23 @@ std_check_repo() {
 wrong_check='  check TYP901 tooManyCooks: cooks <= 2 else warn'
 
 d=$(std_check_repo)
-expect std-check-codes-ok "$d" 0 "std-check-codes: 2 checks, 0 failed" std-check-codes
+expect std-check-codes-ok "$d" 0 "std-check-codes: 6 items, 0 failed" std-check-codes
 d=$(std_check_repo); printf '%s\n' "$wrong_check" > "$d/docs/concept.md"
-expect std-check-codes-wrong "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-wrong "$d" 1 "std-check-codes: 6 items, 1 failed" std-check-codes
 d=$(std_check_repo); printf '  check OZN901 portion: mass <= 400 g else warn\n' > "$d/docs/concept.md"
-expect std-check-codes-own "$d" 0 "std-check-codes: 2 checks, 0 failed" std-check-codes
+expect std-check-codes-own "$d" 0 "std-check-codes: 6 items, 0 failed" std-check-codes
 d=$(std_check_repo); printf '  check SCH101 bigCrew: cooks <= 2 else warn\n' >> "$d/docs/concept.md"
-expect std-check-codes-name "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-name "$d" 1 "std-check-codes: 6 items, 1 failed" std-check-codes
 d=$(std_check_repo); printf '%s\n' "$wrong_check" >> "$d/reference/language.md"
-expect std-check-codes-reference "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-reference "$d" 1 "std-check-codes: 6 items, 1 failed" std-check-codes
 d=$(std_check_repo); printf '<pre>%s</pre>\n' "$wrong_check" >> "$d/site/index.html"
-expect std-check-codes-site "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-site "$d" 1 "std-check-codes: 6 items, 1 failed" std-check-codes
 d=$(std_check_repo); printf '%s\n' "$wrong_check" >> "$d/cli/README.md"
-expect std-check-codes-readme "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-readme "$d" 1 "std-check-codes: 6 items, 1 failed" std-check-codes
 d=$(std_check_repo); printf 'type Options {\n}\n' > "$d/stdlib/prelude.ozen"
-expect std-check-codes-empty "$d" 1 "std-check-codes: 2 checks, 1 failed" std-check-codes
+expect std-check-codes-empty "$d" 1 "std-check-codes: 5 items, 1 failed" std-check-codes
 d=$(new_repo)
-expect std-check-codes-empty-input "$d" 1 "std-check-codes: 2 checks, 2 failed" std-check-codes
+expect std-check-codes-empty-input "$d" 1 "std-check-codes: 0 items, 2 failed" std-check-codes
 
 est_docs_repo() {
   local d
@@ -287,21 +287,21 @@ est_docs_repo() {
   printf '%s\n' "$d"
 }
 d=$(est_docs_repo)
-expect estimates-docs-clean "$d" 0 "estimates-docs: 4 checks, 0 failed" estimates-docs
+expect estimates-docs-clean "$d" 0 "estimates-docs: 8 items, 0 failed" estimates-docs
 d=$(est_docs_repo); sed -i '/EST003/d' "$d/reference/estimates.md"
-expect estimates-docs-row-missing "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-row-missing "$d" 1 "estimates-docs: 7 items, 1 failed" estimates-docs
 d=$(est_docs_repo); printf '| `EST002` | `oldCheck` | warning | z |\n' >> "$d/reference/estimates.md"
-expect estimates-docs-row-retired "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-row-retired "$d" 1 "estimates-docs: 9 items, 1 failed" estimates-docs
 d=$(est_docs_repo); printf '| `EST003` | `liquidBoilsAway` | warning | twice |\n' >> "$d/reference/estimates.md"
-expect estimates-docs-row-twice "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-row-twice "$d" 1 "estimates-docs: 9 items, 1 failed" estimates-docs
 d=$(est_docs_repo); sed -i 's/| `liquidBoilsAway` |/| `liquidGone` |/' "$d/reference/estimates.md"
-expect estimates-docs-row-name "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-row-name "$d" 1 "estimates-docs: 8 items, 1 failed" estimates-docs
 d=$(est_docs_repo); sed -i '/waitLimit/d' "$d/estimates/README.md"
-expect estimates-docs-property-readme "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-property-readme "$d" 1 "estimates-docs: 8 items, 1 failed" estimates-docs
 d=$(est_docs_repo); sed -i 's/ and `waitLimit`//' "$d/reference/estimates.md"
-expect estimates-docs-property-reference "$d" 1 "estimates-docs: 4 checks, 1 failed" estimates-docs
+expect estimates-docs-property-reference "$d" 1 "estimates-docs: 8 items, 1 failed" estimates-docs
 d=$(new_repo)
-expect estimates-docs-empty-input "$d" 1 "estimates-docs: 4 checks, 4 failed" estimates-docs
+expect estimates-docs-empty-input "$d" 1 "estimates-docs: 0 items, 4 failed" estimates-docs
 
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then

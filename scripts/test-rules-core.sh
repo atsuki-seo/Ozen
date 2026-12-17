@@ -58,22 +58,22 @@ saw() {
 r=$(new_repo); mkdir -p "$r/core/src"
 echo 'struct ozni_arena { int x; };' > "$r/core/src/arena.c"
 echo 'static_assert(sizeof(ozni_index) == 4, "x");' > "$r/core/src/arena.h"; commit "$r"
-expect arena-access-clean "$r" 0 "arena-access: 2 checks, 0 failed" arena-access
+expect arena-access-clean "$r" 0 "arena-access: 2 items, 0 failed" arena-access
 echo 'struct ozni_arena_x {' > "$r/core/src/other.c"; commit "$r"
-expect arena-access-struct-outside "$r" 1 "arena-access: 2 checks, 1 failed" arena-access
+expect arena-access-struct-outside "$r" 1 "arena-access: 3 items, 1 failed" arena-access
 r=$(new_repo); mkdir -p "$r/core/src"; echo 'struct ozni_arena { int x; };' > "$r/core/src/arena.c"; echo 'int y;' > "$r/core/src/b.c"; commit "$r"
-expect arena-access-no-assert "$r" 1 "arena-access: 2 checks, 1 failed" arena-access
+expect arena-access-no-assert "$r" 1 "arena-access: 2 items, 1 failed" arena-access
 r=$(new_repo)
-expect empty-input "$r" 1 "arena-access: 2 checks, 2 failed" arena-access
+expect empty-input "$r" 1 "arena-access: 1 items, 2 failed" arena-access
 
 # determinism
 r=$(new_repo)
 fake "$r" scripts/digest.sh 'echo same'
-expect determinism-clean "$r" 0 "determinism: 1 checks, 0 failed" determinism
+expect determinism-clean "$r" 0 "determinism: 1 items, 0 failed" determinism
 fake "$r" scripts/digest.sh 'echo "$1"'
-expect determinism-differs "$r" 1 "determinism: 1 checks, 1 failed" determinism
+expect determinism-differs "$r" 1 "determinism: 1 items, 1 failed" determinism
 fake "$r" scripts/digest.sh 'exit 0'
-expect determinism-empty-input "$r" 1 "determinism: 1 checks, 1 failed" determinism
+expect determinism-empty-input "$r" 1 "determinism: 1 items, 1 failed" determinism
 
 # diag-append
 registry() {
@@ -82,29 +82,29 @@ registry() {
   printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(TYP, CHECK)\n' > "$1/core/src/diag_layers.def"; commit "$1" layers
 }
 r=$(new_repo); registry "$r"
-expect diag-append-first-commit "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+expect diag-append-first-commit "$r" 0 "diag-append: 5 items, 0 failed" diag-append
 printf 'OZNI_DIAG_LAYER(LIN, CHECK)\n' >> "$r/core/src/diag_layers.def"; commit "$r"
-expect diag-append-appended "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+expect diag-append-appended "$r" 0 "diag-append: 7 items, 0 failed" diag-append
 sed -i '/(TYP,/d' "$r/core/src/diag_layers.def"; commit "$r"
-expect diag-append-deleted-line "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
+expect diag-append-deleted-line "$r" 1 "diag-append: 9 items, 1 failed" diag-append
 r=$(new_repo); registry "$r"; sed -i 's/ERROR/WARNING/' "$r/core/src/diag_codes.def"; commit "$r"
-expect diag-append-changed-line "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
+expect diag-append-changed-line "$r" 1 "diag-append: 8 items, 1 failed" diag-append
 r=$(new_repo); echo x > "$r/a"; commit "$r"
-expect diag-append-empty-input "$r" 1 "diag-append: 3 checks, 3 failed" diag-append
+expect diag-append-empty-input "$r" 1 "diag-append: 0 items, 3 failed" diag-append
 # A code appended to its category is in order even when a line of another category follows it in the file.
 r=$(new_repo); registry "$r"
 printf 'OZNI_DIAG(TYP001, TYP, badType, ERROR)\n' >> "$r/core/src/diag_codes.def"; commit "$r"
 sed -i '/SYN001/a OZNI_DIAG(SYN002, SYN, badChar, ERROR)' "$r/core/src/diag_codes.def"; commit "$r"
-expect diag-append-other-category-after "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+expect diag-append-other-category-after "$r" 0 "diag-append: 11 items, 0 failed" diag-append
 sed -i '/SYN001/a OZNI_DIAG(SYN003, SYN, badDigit, ERROR)' "$r/core/src/diag_codes.def"; commit "$r" inserted
-expect diag-append-inserted-in-category "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
+expect diag-append-inserted-in-category "$r" 1 "diag-append: 14 items, 1 failed" diag-append
 saw diag-append-inserted-names-commit "      | $(git -C "$r" rev-parse HEAD) SYN: SYN001 SYN002 -> SYN001 SYN003 SYN002"
 mkdir -p "$r/scripts"
 printf '# Commits that inserted a code before a later code of its category.\n%s a test of the excused insertion\n' \
   "$(git -C "$r" rev-parse HEAD)" > "$r/scripts/diag-order-exceptions.txt"; commit "$r"
-expect diag-append-inserted-excused "$r" 0 "diag-append: 3 checks, 0 failed" diag-append
+expect diag-append-inserted-excused "$r" 0 "diag-append: 14 items, 0 failed" diag-append
 echo "$(git -C "$r" rev-parse HEAD~2) a commit that inserted nothing" >> "$r/scripts/diag-order-exceptions.txt"; commit "$r"
-expect diag-append-excuse-unused "$r" 1 "diag-append: 3 checks, 1 failed" diag-append
+expect diag-append-excuse-unused "$r" 1 "diag-append: 14 items, 1 failed" diag-append
 
 # diag-registry
 diag_repo() {
@@ -120,78 +120,78 @@ diag_repo() {
   commit "$r"
 }
 r=$(new_repo); diag_repo "$r"
-expect diag-registry-clean "$r" 0 "diag-registry: 5 checks, 0 failed" diag-registry
+expect diag-registry-clean "$r" 0 "diag-registry: 7 items, 0 failed" diag-registry
 sed -i 's/hot, WARNING/hot, ERROR/' "$r/core/src/diag_codes.def"
-expect diag-registry-est-error "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect diag-registry-est-error "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'SYN003 x' >> "$r/core/tests/diag-names.txt"
-expect diag-registry-names-differ "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect diag-registry-names-differ "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'int e = OZNI_D_SYN_oldName;' > "$r/cli/src/a.c"; commit "$r"
-expect diag-registry-retired-named "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect diag-registry-retired-named "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SCH999)' >> "$r/core/src/diag_times.def"; commit "$r"
-expect time-code-unregistered "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect time-code-unregistered "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SYN002)' >> "$r/core/src/diag_times.def"; commit "$r"
-expect time-code-retired "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect time-code-retired "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; printf '/* retired */\n' > "$r/core/src/diag_retired.def"; commit "$r"
-expect retired-def-missing "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect retired-def-missing "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_RETIRED(SYN001)' >> "$r/core/src/diag_retired.def"; commit "$r"
-expect retired-def-extra "$r" 1 "diag-registry: 5 checks, 1 failed" diag-registry
+expect retired-def-extra "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
 r=$(new_repo)
-expect diag-registry-empty-input "$r" 1 "diag-registry: 5 checks, 5 failed" diag-registry
+expect diag-registry-empty-input "$r" 1 "diag-registry: 1 items, 5 failed" diag-registry
 
 # estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'ingredient Rice : Grain {}' > "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-clean "$r" 0 "estimates-separate: 1 checks, 0 failed" estimates-separate
+expect estimates-separate-clean "$r" 0 "estimates-separate: 1 items, 0 failed" estimates-separate
 echo 'enum Hardness { soft }' >> "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-enum "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+expect estimates-separate-enum "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property waitLimit = 2 h' > "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-wait-limit "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+expect estimates-separate-wait-limit "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property riseTime = { low: 10 min/L }' > "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-rise-time "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+expect estimates-separate-rise-time "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property evaporationRate = { low: 2..8 ml/min }' > "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-evaporation "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+expect estimates-separate-evaporation "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo)
-expect estimates-separate-empty-input "$r" 1 "estimates-separate: 1 checks, 1 failed" estimates-separate
+expect estimates-separate-empty-input "$r" 1 "estimates-separate: 0 items, 1 failed" estimates-separate
 
 # fuzz
 r=$(new_repo)
 fake "$r" scripts/fuzz-core.sh 'for t in ${FAKE_TARGETS:-parse typecheck schedule bundle kitchen}; do echo "fuzz-$t: 900 execs in ${FAKE_SECS:-$1} s, 3 seeds, ${FAKE_CRASHES:-0} crashes, 0 leaks, 0 timeouts"; done'
-expect fuzz-long "$r" 0 "fuzz: 4 checks, 0 failed" fuzz 100
+expect fuzz-long "$r" 0 "fuzz: 12 items, 0 failed" fuzz 100
 ENVV=(FAKE_TARGETS="parse bundle")
-expect fuzz-two-targets "$r" 1 "fuzz: 4 checks, 1 failed" fuzz 100
+expect fuzz-two-targets "$r" 1 "fuzz: 6 items, 1 failed" fuzz 100
 ENVV=(FAKE_SECS=60)
-expect fuzz-short "$r" 1 "fuzz: 4 checks, 1 failed" fuzz 100
+expect fuzz-short "$r" 1 "fuzz: 12 items, 1 failed" fuzz 100
 ENVV=(FAKE_CRASHES=1)
-expect fuzz-crash "$r" 1 "fuzz: 4 checks, 1 failed" fuzz 100
+expect fuzz-crash "$r" 1 "fuzz: 12 items, 1 failed" fuzz 100
 ENVV=(X=1)
 mkdir -p "$r/build/fuzz-core/artifacts"; : > "$r/build/fuzz-core/artifacts/parse-crash-1"
-expect fuzz-artifact "$r" 1 "fuzz: 4 checks, 1 failed" fuzz 100
+expect fuzz-artifact "$r" 1 "fuzz: 12 items, 1 failed" fuzz 100
 r=$(new_repo); fake "$r" scripts/fuzz-core.sh 'exit 0'
-expect fuzz-empty-input "$r" 1 "fuzz: 4 checks, 3 failed" fuzz 100
+expect fuzz-empty-input "$r" 1 "fuzz: 2 items, 3 failed" fuzz 100
 
 # golden
 r=$(new_repo)
 fake "$r" scripts/golden-entries.sh "printf 'a\nb\n'"
 fake "$r" scripts/run-golden.sh 'echo "golden: ${FAKE_N:-2} passed, 0 failed, 0 timed out"'
-expect golden-clean "$r" 0 "golden: 9 checks, 0 failed" golden
+expect golden-clean "$r" 0 "golden: 14 items, 0 failed" golden
 ENVV=(FAKE_N=3)
-expect golden-count-differs "$r" 1 "golden: 9 checks, 4 failed" golden
+expect golden-count-differs "$r" 1 "golden: 18 items, 4 failed" golden
 ENVV=(X=1)
 r=$(new_repo)
 fake "$r" scripts/golden-entries.sh 'exit 0'
 fake "$r" scripts/run-golden.sh 'echo "golden: 0 passed, 0 failed, 0 timed out"'
-expect golden-empty-input "$r" 1 "golden: 5 checks, 5 failed" golden
+expect golden-empty-input "$r" 1 "golden: 0 items, 5 failed" golden
 
 # lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-clean "$r" 0 "lang-items: 1 checks, 0 failed" lang-items
+expect lang-items-clean "$r" 0 "lang-items: 1 items, 0 failed" lang-items
 printf 'discard\n' >> "$r/scripts/lang-items-allow.txt"
-expect lang-items-no-reason "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
+expect lang-items-no-reason "$r" 1 "lang-items: 2 items, 1 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; printf 'min sema.c # the built-in function min, in sema.c\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-files "$r" 0 "lang-items: 1 checks, 0 failed" lang-items
+expect lang-items-files "$r" 0 "lang-items: 1 items, 0 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; printf 'min # the built-in function min\n\n' > "$r/scripts/lang-items-allow.txt"
-expect lang-items-blank-line "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
+expect lang-items-blank-line "$r" 1 "lang-items: 2 items, 1 failed" lang-items
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/lang-items-allow.txt"
-expect lang-items-empty-input "$r" 1 "lang-items: 1 checks, 1 failed" lang-items
+expect lang-items-empty-input "$r" 1 "lang-items: 0 items, 1 failed" lang-items
 
 # nofloat
 core_sources() {
@@ -201,31 +201,31 @@ core_sources() {
   printf 'int api(void);\n' > "$1/core/include/ozen.h"
 }
 r=$(new_repo); core_sources "$r"
-expect nofloat-clean "$r" 0 "nofloat: 3 checks, 0 failed" nofloat
+expect nofloat-clean "$r" 0 "nofloat: 7 items, 0 failed" nofloat
 printf 'double api(void);\n' > "$r/core/include/ozen.h"
-expect nofloat-header "$r" 1 "nofloat: 3 checks, 1 failed" nofloat
+expect nofloat-header "$r" 1 "nofloat: 7 items, 1 failed" nofloat
 r=$(new_repo); core_sources "$r"; rm -r "$r/core/include"
-expect nofloat-no-headers "$r" 1 "nofloat: 3 checks, 1 failed" nofloat
+expect nofloat-no-headers "$r" 1 "nofloat: 6 items, 1 failed" nofloat
 r=$(new_repo)
-expect nofloat-empty-input "$r" 1 "nofloat: 3 checks, 3 failed" nofloat
+expect nofloat-empty-input "$r" 1 "nofloat: 3 items, 3 failed" nofloat
 
 # header-names
 r=$(new_repo); mkdir -p "$r/core/src" "$r/cli/src"; echo x > "$r/core/src/limit.h"; echo x > "$r/cli/src/main.h"; commit "$r"
-expect header-names-clean "$r" 0 "header-names: 1 checks, 0 failed" header-names
+expect header-names-clean "$r" 0 "header-names: 2 items, 0 failed" header-names
 echo x > "$r/core/src/limits.h"; commit "$r"
-expect header-names-limits "$r" 1 "header-names: 1 checks, 1 failed" header-names
+expect header-names-limits "$r" 1 "header-names: 3 items, 1 failed" header-names
 r=$(new_repo); mkdir -p "$r/core/src/sys"; echo x > "$r/core/src/sys/stat.h"; echo x > "$r/core/src/stat.h"; commit "$r"
-expect header-names-subdir "$r" 1 "header-names: 1 checks, 1 failed" header-names
+expect header-names-subdir "$r" 1 "header-names: 2 items, 1 failed" header-names
 r=$(new_repo)
-expect header-names-empty-input "$r" 1 "header-names: 1 checks, 1 failed" header-names
+expect header-names-empty-input "$r" 1 "header-names: 0 items, 1 failed" header-names
 
 # noint128
 r=$(new_repo); mkdir -p "$r/core" "$r/cli"; echo 'int a;' > "$r/core/a.c"; echo 'int b;' > "$r/cli/b.c"; commit "$r"
-expect noint128-clean "$r" 0 "noint128: 1 checks, 0 failed" noint128
+expect noint128-clean "$r" 0 "noint128: 2 items, 0 failed" noint128
 echo '__int128 a;' > "$r/core/a.c"; commit "$r"
-expect noint128-match "$r" 1 "noint128: 1 checks, 1 failed" noint128
+expect noint128-match "$r" 1 "noint128: 2 items, 1 failed" noint128
 r=$(new_repo)
-expect noint128-empty-input "$r" 1 "noint128: 1 checks, 1 failed" noint128
+expect noint128-empty-input "$r" 1 "noint128: 0 items, 1 failed" noint128
 
 # oom: the fake tests that record append their arguments, one call per line, to build/core-gcc-debug-san/calls
 record='echo "$*" >> "$(dirname "$0")/calls"'
@@ -252,53 +252,53 @@ for j in 1 3; do
   ENVV=(OZEN_OOM_JOBS=$j)
   r=$(oom_repo a/one.ozen a/deep/two.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
-  expect oom-every-depth-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  expect oom-every-depth-$j "$r" 0 "oom: 4 items, 0 failed" oom
   calls_are oom-every-depth-$j-files "$r" "$((j < 2 ? j : 2))" "tests/golden/a/deep/two.ozen tests/golden/a/one.ozen "
   r=$(oom_repo a/one.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case ":$ASAN_OPTIONS:" in *:detect_stack_use_after_return=1:*verbosity=0:*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
   ENVV=(OZEN_OOM_JOBS=$j ASAN_OPTIONS=verbosity=0)
-  expect oom-stack-return-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  expect oom-stack-return-$j "$r" 0 "oom: 3 items, 0 failed" oom
   ENVV=(OZEN_OOM_JOBS=$j)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 1 files, 3 points, 2 failures"'
-  expect oom-failures-$j "$r" 1 "oom: 3 checks, 1 failed" oom
+  expect oom-failures-$j "$r" 1 "oom: 3 items, 1 failed" oom
   r=$(oom_repo)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: 0 files, 0 points, 0 failures"'
-  expect oom-empty-input-$j "$r" 1 "oom: 2 checks, 2 failed" oom
+  expect oom-empty-input-$j "$r" 1 "oom: 1 items, 2 failed" oom
 done
 ENVV=(OZEN_OOM_JOBS=3)
 r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
-expect oom-parallel "$r" 0 "oom: 3 checks, 0 failed" oom
+expect oom-parallel "$r" 0 "oom: 7 items, 0 failed" oom
 calls_are oom-parallel-files "$r" 3 \
   "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
 r=$(oom_repo a.ozen b.ozen c.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *c.ozen*) n=1 ;; *) n=0 ;; esac; echo "oom: $# files, 3 points, $n failures"'
-expect oom-one-fails "$r" 1 "oom: 3 checks, 1 failed" oom
+expect oom-one-fails "$r" 1 "oom: 5 items, 1 failed" oom
 saw oom-one-fails-line "FAIL  oom: 3 processes: oom: 3 files, 9 points, 1 failures"
 ENVV=(OZEN_OOM_JOBS=2)
 r=$(oom_repo a.ozen b.ozen c.ozen d.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *d.ozen*) n=$(($# - 1)) ;; *) n=$# ;; esac; echo "oom: $n files, 3 points, 0 failures"'
-expect oom-short "$r" 1 "oom: 3 checks, 1 failed" oom
+expect oom-short "$r" 1 "oom: 6 items, 1 failed" oom
 saw oom-short-line "FAIL  files run: got 'process 2 ran 1 of 2', want '4'"
 ENVV=(OZEN_OOM_JOBS=8)
 r=$(oom_repo a.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
-expect oom-more-jobs-than-inputs "$r" 0 "oom: 3 checks, 0 failed" oom
+expect oom-more-jobs-than-inputs "$r" 0 "oom: 3 items, 0 failed" oom
 calls_are oom-more-jobs-than-inputs-files "$r" 1 "tests/golden/a.ozen "
 ENVV=(OZEN_OOM_JOBS=none)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
-expect oom-jobs-not-a-number "$r" 1 "oom: 2 checks, 1 failed" oom
+expect oom-jobs-not-a-number "$r" 1 "oom: 2 items, 1 failed" oom
 # OZEN_OOM_SHARD=K/N: the sorted inputs split round robin into N shards, and the K-th runs; the shards together run
 # every input once
 for j in 1 3; do
   r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
   ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=1/2)
-  expect oom-shard-first-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  expect oom-shard-first-$j "$r" 0 "oom: 7 items, 0 failed" oom
   calls_are oom-shard-first-$j-files "$r" "$((j < 3 ? 1 : 3))" "tests/golden/a.ozen tests/golden/c.ozen tests/golden/f.ozen "
   [ "$j" -eq 1 ] && saw oom-shard-first-line "ok    oom: shard 1/2, 1 processes: oom: 3 files, 3 points, 0 failures"
   ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=2/2)
-  expect oom-shard-second-$j "$r" 0 "oom: 3 checks, 0 failed" oom
+  expect oom-shard-second-$j "$r" 0 "oom: 7 items, 0 failed" oom
   calls_are oom-shard-every-input-once-$j "$r" "$((j < 3 ? 2 : 5))" \
     "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
 done
@@ -308,34 +308,34 @@ n=0
 for v in 0/2 3/2 1/0 2 x/2 1/2/3 " 1/2"; do
   n=$((n + 1))
   ENVV=(OZEN_OOM_JOBS=1 "OZEN_OOM_SHARD=$v")
-  expect oom-shard-not-k-of-n-$n "$r" 1 "oom: 2 checks, 1 failed" oom
+  expect oom-shard-not-k-of-n-$n "$r" 1 "oom: 3 items, 1 failed" oom
 done
 r=$(oom_repo a.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'echo "oom: $# files, 3 points, 0 failures"'
 ENVV=(OZEN_OOM_JOBS=1 OZEN_OOM_SHARD=2/2)
-expect oom-shard-empty "$r" 1 "oom: 2 checks, 1 failed" oom
+expect oom-shard-empty "$r" 1 "oom: 2 items, 1 failed" oom
 ENVV=(X=1)
 
 # pure
 r=$(new_repo)
 fake "$r" scripts/check-pure.sh 'echo "pure: 0 disallowed symbols, 0 disallowed includes"'
-expect pure-clean "$r" 0 "pure: 2 checks, 0 failed" pure
+expect pure-clean "$r" 0 "pure: 4 items, 0 failed" pure
 fake "$r" scripts/check-pure.sh 'echo "disallowed symbol: build/core-gcc-release/libozen.a: fopen" >&2; echo "pure: 1 disallowed symbols, 0 disallowed includes"; exit 1'
-expect pure-symbol "$r" 1 "pure: 2 checks, 2 failed" pure
+expect pure-symbol "$r" 1 "pure: 4 items, 2 failed" pure
 fake "$r" scripts/check-pure.sh 'echo "pure: 0 disallowed symbols, 0 disallowed includes"; [ "$1" = --san ] && exit 1; exit 0'
-expect pure-sanitizer-only "$r" 1 "pure: 2 checks, 1 failed" pure
+expect pure-sanitizer-only "$r" 1 "pure: 4 items, 1 failed" pure
 fake "$r" scripts/check-pure.sh 'exit 0'
-expect pure-empty-input "$r" 1 "pure: 2 checks, 2 failed" pure
+expect pure-empty-input "$r" 1 "pure: 4 items, 2 failed" pure
 
 # std-embed
 r=$(new_repo)
-fake "$r" build/core-gcc-release/ozen 'echo "// file: a"'
-fake "$r" scripts/concat-std.sh 'echo "// file: a"'
-expect std-embed-clean "$r" 0 "std-embed: 2 checks, 0 failed" std-embed
-fake "$r" scripts/concat-std.sh '[ "$1" = stdlib ] && echo "// file: b" || echo "// file: a"'
-expect std-embed-differs "$r" 1 "std-embed: 2 checks, 1 failed" std-embed
+fake "$r" build/core-gcc-release/ozen 'printf "// file: a\\nx\\n// file: b\\ny\\n"'
+fake "$r" scripts/concat-std.sh 'printf "// file: a\\nx\\n// file: b\\ny\\n"'
+expect std-embed-clean "$r" 0 "std-embed: 4 items, 0 failed" std-embed
+fake "$r" scripts/concat-std.sh '[ "$1" = stdlib ] && printf "// file: a\\nz\\n// file: b\\ny\\n" || printf "// file: a\\nx\\n// file: b\\ny\\n"'
+expect std-embed-differs "$r" 1 "std-embed: 4 items, 1 failed" std-embed
 fake "$r" scripts/concat-std.sh 'exit 0'
-expect std-embed-empty-input "$r" 1 "std-embed: 2 checks, 2 failed" std-embed
+expect std-embed-empty-input "$r" 1 "std-embed: 0 items, 2 failed" std-embed
 
 # state
 state_repo() {
@@ -350,49 +350,49 @@ state_repo() {
   printf '%s\n' "$r"
 }
 r=$(state_repo)
-expect state-clean "$r" 0 "state: 5 checks, 0 failed" state
+expect state-clean "$r" 0 "state: 13 items, 0 failed" state
 r=$(state_repo); printf 'void ozni_sema_apply_until(sema *s, int x) {\n}\n' >> "$r/core/src/sema.c"
-expect state-defined-in-sema "$r" 1 "state: 5 checks, 1 failed" state
+expect state-defined-in-sema "$r" 1 "state: 13 items, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n}\n' > "$r/core/src/state.c"
-expect state-not-in-state "$r" 1 "state: 5 checks, 1 failed" state
+expect state-not-in-state "$r" 1 "state: 13 items, 1 failed" state
 r=$(state_repo); printf 'static void leaf_effects(sema *s) {\n  if (str_is(S(s, name), "size")) {\n  }\n}\n' >> "$r/core/src/state.c"
-expect state-literal-arg "$r" 1 "state: 5 checks, 1 failed" state
+expect state-literal-arg "$r" 1 "state: 13 items, 1 failed" state
 r=$(state_repo); printf 'static void put(sema *s) {\n  /* "time" */ puts("with: \\"x\\"");\n}\n' >> "$r/core/src/sema.c"
-expect state-literal-in-comment "$r" 0 "state: 5 checks, 0 failed" state
+expect state-literal-in-comment "$r" 0 "state: 13 items, 0 failed" state
 r=$(state_repo); printf 'bool ozni_sema_output_satisfies(sema *s, unsigned mode) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/state.c"
-expect state-two-matchers "$r" 1 "state: 5 checks, 1 failed" state
+expect state-two-matchers "$r" 1 "state: 13 items, 1 failed" state
 r=$(state_repo); printf 'static bool output_fits(sema *s) {\n  return alts_ok(s);\n}\n' >> "$r/core/src/sema.c"
-expect state-part-called-in-sema "$r" 1 "state: 5 checks, 1 failed" state
+expect state-part-called-in-sema "$r" 1 "state: 13 items, 1 failed" state
 r=$(state_repo); printf 'leaf_effects matcher\n' >> "$r/scripts/state-functions.txt"
-expect state-two-listed-matchers "$r" 1 "state: 5 checks, 1 failed" state
+expect state-two-listed-matchers "$r" 1 "state: 15 items, 1 failed" state
 r=$(new_repo)
-expect state-empty-input "$r" 1 "state: 5 checks, 5 failed" state
+expect state-empty-input "$r" 1 "state: 1 items, 5 failed" state
 
 # unit with ctest
 r=$(new_repo)
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_b ...   Passed\n\n100%% tests passed out of 2\n\nTotal Test time (real) = 0.01 sec\n"'
 ENVV=(PATH="$r/bin:$PATH")
-expect unit-ctest "$r" 0 "unit: 5 checks, 0 failed" unit
+expect unit-ctest "$r" 0 "unit: 6 items, 0 failed" unit
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 2"; exit 0 ;; *--version*) exit 0 ;; esac
 printf "1/2 Test #1: unit_a ...   Passed\n2/2 Test #2: unit_parse ...***Failed\n\n50%% tests passed, 1 tests failed out of 2\n\nThe following tests FAILED:\n    2 - unit_parse (Failed)\n"; exit 8'
-expect unit-ctest-fails "$r" 1 "unit: 5 checks, 4 failed" unit
+expect unit-ctest-fails "$r" 1 "unit: 6 items, 4 failed" unit
 fake "$r" bin/ctest 'case "$*" in *-N*) echo "Total Tests: 3"; exit 0 ;; esac
 printf "100%% tests passed out of 2\n"'
-expect unit-ctest-count "$r" 1 "unit: 5 checks, 4 failed" unit
+expect unit-ctest-count "$r" 1 "unit: 7 items, 4 failed" unit
 # a ctest that fails its version probe sends the check to scripts/run-unit.sh
 r=$(new_repo)
 fake "$r" bin/ctest 'exit 1'
 fake "$r" scripts/run-unit.sh 'if [ "$1" = --list ]; then printf "a ozen_unit a\nb ozen_unit b\nwill_fail_with_sanitizers x\n"; exit 0; fi
 echo "unit: 2 tests, 0 failed"'
 ENVV=(PATH="$r/bin:$PATH")
-expect unit-without-ctest "$r" 0 "unit: 9 checks, 0 failed" unit
+expect unit-without-ctest "$r" 0 "unit: 14 items, 0 failed" unit
 fake "$r" scripts/run-unit.sh 'if [ "$1" = --list ]; then printf "a ozen_unit a\nb ozen_unit b\n"; exit 0; fi
 case "$1" in *-san) echo "FAIL b"; echo "unit: 2 tests, 1 failed"; exit 1 ;; esac
 echo "unit: 2 tests, 0 failed"'
-expect unit-without-ctest-fails "$r" 1 "unit: 9 checks, 2 failed" unit
+expect unit-without-ctest-fails "$r" 1 "unit: 10 items, 2 failed" unit
 fake "$r" scripts/run-unit.sh 'exit 0'
-expect unit-empty-input "$r" 1 "unit: 5 checks, 5 failed" unit
+expect unit-empty-input "$r" 1 "unit: 0 items, 5 failed" unit
 ENVV=(X=1)
 
 # unit-list
@@ -406,30 +406,30 @@ unit_list_repo() {
   printf '%s\n' "$r"
 }
 r=$(unit_list_repo)
-expect unit-list-ok "$r" 0 "unit-list: 1 checks, 0 failed" unit-list
+expect unit-list-ok "$r" 0 "unit-list: 31 items, 0 failed" unit-list
 r=$(unit_list_repo); printf 'add_test(NAME extra_one COMMAND ozen_unit extra_one)\n' >> "$r/core/CMakeLists.txt"
-expect unit-list-extra "$r" 1 "unit-list: 1 checks, 1 failed" unit-list
+expect unit-list-extra "$r" 1 "unit-list: 32 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i '/^add_test(NAME std_check_other_std /d' "$r/core/CMakeLists.txt"
-expect unit-list-missing "$r" 1 "unit-list: 1 checks, 1 failed" unit-list
+expect unit-list-missing "$r" 1 "unit-list: 30 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i 's/ozen_unit ${t} ${OZN_GOLDEN_INPUTS})/ozen_unit ${t})/' "$r/core/CMakeLists.txt"
-expect unit-list-args "$r" 1 "unit-list: 1 checks, 1 failed" unit-list
+expect unit-list-args "$r" 1 "unit-list: 31 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i 's/(arena_poison|stack_return)_detects/(arena_poison)_detects/' "$r/core/CMakeLists.txt"
-expect unit-list-will-fail "$r" 1 "unit-list: 1 checks, 1 failed" unit-list
+expect unit-list-will-fail "$r" 1 "unit-list: 31 items, 1 failed" unit-list
 r=$(unit_list_repo); printf 'OZN_TEST(new_one)\n' >> "$r/core/tests/unit/tests.def"
-expect unit-list-new-test "$r" 0 "unit-list: 1 checks, 0 failed" unit-list
+expect unit-list-new-test "$r" 0 "unit-list: 32 items, 0 failed" unit-list
 r=$(new_repo); fake "$r" scripts/run-unit.sh 'exit 0'
-expect unit-list-empty-input "$r" 1 "unit-list: 1 checks, 1 failed" unit-list
+expect unit-list-empty-input "$r" 1 "unit-list: 0 items, 1 failed" unit-list
 
 # bundle-stable
 r=$(new_repo)
 fake "$r" build/core-gcc-release/ozen 'echo "bundle {" > "$4"'
-expect bundle-stable-clean "$r" 0 "bundle-stable: 1 checks, 0 failed" bundle-stable
+expect bundle-stable-clean "$r" 0 "bundle-stable: 2 items, 0 failed" bundle-stable
 fake "$r" build/core-gcc-release/ozen 'echo "$$" > "$4"'
-expect bundle-stable-differs "$r" 1 "bundle-stable: 1 checks, 1 failed" bundle-stable
+expect bundle-stable-differs "$r" 1 "bundle-stable: 2 items, 1 failed" bundle-stable
 fake "$r" build/core-gcc-release/ozen ': > "$4"'
-expect bundle-stable-empty-input "$r" 1 "bundle-stable: 1 checks, 1 failed" bundle-stable
+expect bundle-stable-empty-input "$r" 1 "bundle-stable: 0 items, 1 failed" bundle-stable
 fake "$r" build/core-gcc-release/ozen 'exit 3'
-expect bundle-stable-exit "$r" 1 "bundle-stable: 1 checks, 1 failed" bundle-stable
+expect bundle-stable-exit "$r" 1 "bundle-stable: 1 items, 1 failed" bundle-stable
 
 # ledger
 ledger_repo() {
@@ -446,23 +446,23 @@ ledger_repo() {
   printf '%s\n' "$r"
 }
 r=$(ledger_repo)
-expect ledger-clean "$r" 0 "ledger: 7 checks, 0 failed" ledger
+expect ledger-clean "$r" 0 "ledger: 23 items, 0 failed" ledger
 r=$(ledger_repo); printf 'static void report_unused(sema *s) {\n}\n' >> "$r/core/src/sema.c"
-expect ledger-defined-in-sema "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-defined-in-sema "$r" 1 "ledger: 24 items, 1 failed" ledger
 r=$(ledger_repo); sed -i 's/^static void report_unused(/static void report_other(/' "$r/core/src/ledger.c"
-expect ledger-not-in-ledger "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-not-in-ledger "$r" 1 "ledger: 23 items, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  ozni_qty d;\n  if (dim_named(s, LANG(Volume)) >= 0 && ozni_sema_food_prop(s, f, "density", &d)) {\n  }\n}\n' >> "$r/core/src/sema.c"
-expect ledger-two-volumes "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-two-volumes "$r" 1 "ledger: 24 items, 1 failed" ledger
 r=$(ledger_repo); printf 'report_unused volume\n' >> "$r/scripts/ledger-functions.txt"
-expect ledger-two-marked-volumes "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-two-marked-volumes "$r" 1 "ledger: 25 items, 1 failed" ledger
 r=$(ledger_repo); printf 'static void plate_capacity(sema *s, const food *f) {\n  /* the density of LANG(Volume) */\n  ozni_sema_to_volume(s, f);\n}\n' >> "$r/core/src/sema.c"
-expect ledger-volume-in-comment "$r" 0 "ledger: 7 checks, 0 failed" ledger
+expect ledger-volume-in-comment "$r" 0 "ledger: 24 items, 0 failed" ledger
 r=$(ledger_repo); sed -i 's/  ozni_sema_min_doneness(s, f);/  ozni_sema_food_has(s, f, named(s, LANG(Hazard)));/' "$r/core/src/ledger.c"
-expect ledger-hazard-in-edibility "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-hazard-in-edibility "$r" 1 "ledger: 23 items, 1 failed" ledger
 r=$(ledger_repo); printf 'report_unused default\n' >> "$r/scripts/ledger-functions.txt"
-expect ledger-two-defaults "$r" 1 "ledger: 7 checks, 1 failed" ledger
+expect ledger-two-defaults "$r" 1 "ledger: 25 items, 1 failed" ledger
 r=$(new_repo)
-expect ledger-empty-input "$r" 1 "ledger: 7 checks, 7 failed" ledger
+expect ledger-empty-input "$r" 1 "ledger: 3 items, 7 failed" ledger
 
 cases=$((cases + 1))
 r=$(new_repo)
@@ -478,17 +478,17 @@ printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$
 printf 'static const char *k = "axes";\n' > "$r/core/src/sema.c"
 printf '# OWNER<TAB>NAME<TAB>WHY\ningredient\tstructural\tkept for people\ningredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"
 commit "$r"
-expect unread-clean "$r" 0 "unread-fields: 3 checks, 0 failed" unread-fields
+expect unread-clean "$r" 0 "unread-fields: 8 items, 0 failed" unread-fields
 printf 'OZNI_FIELD("ingredient", "refuse", QUANTITY, "Dimensionless", "")\n' >> "$r/core/src/fields.def"; commit "$r"
-expect unread-not-listed "$r" 1 "unread-fields: 3 checks, 1 failed" unread-fields
+expect unread-not-listed "$r" 1 "unread-fields: 10 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
 printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\n' > "$r/core/src/fields.def"
 printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
 printf 'static const char *k = "axes", *d = "direct";\n' > "$r/core/src/sema.c"
 printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"; commit "$r"
-expect unread-listed-read "$r" 1 "unread-fields: 3 checks, 1 failed" unread-fields
+expect unread-listed-read "$r" 1 "unread-fields: 5 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit "$r"
-expect unread-empty-input "$r" 1 "unread-fields: 3 checks, 3 failed" unread-fields
+expect unread-empty-input "$r" 1 "unread-fields: 0 items, 3 failed" unread-fields
 
 echo "test-rules-core: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

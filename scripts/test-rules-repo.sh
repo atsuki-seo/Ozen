@@ -50,13 +50,13 @@ spdx_repo() {
   chmod +x "$r/scripts/check-spdx.sh"
   printf '%s\n' "$r"
 }
-expect spdx-good "$(spdx_repo 3)" spdx 0 '^spdx: 2 checks, 0 failed$'
-expect spdx-count-differs "$(spdx_repo 4)" spdx 1 '^spdx: 2 checks, 1 failed$' '^FAIL  spdx --list count'
+expect spdx-good "$(spdx_repo 3)" spdx 0 '^spdx: 4 items, 0 failed$'
+expect spdx-count-differs "$(spdx_repo 4)" spdx 1 '^spdx: 5 items, 1 failed$' '^FAIL  spdx --list count'
 r=$(spdx_repo 3); sed -i 's/^echo "spdx: .*/echo "spdx: 3 files checked, 1 missing, 0 wrong"; exit 1/' "$r/scripts/check-spdx.sh"
-expect spdx-missing-header "$r" spdx 1 '^spdx: 2 checks, 1 failed$' '^FAIL  spdx: '
+expect spdx-missing-header "$r" spdx 1 '^spdx: 1 items, 1 failed$' '^FAIL  spdx: '
 r=$(new_repo); mkdir -p "$r/scripts"
 printf '#!/bin/sh\n[ "${1:-}" = --list ] && exit 0\necho "spdx: 0 files checked, 0 missing, 0 wrong"\n' > "$r/scripts/check-spdx.sh"; chmod +x "$r/scripts/check-spdx.sh"
-expect spdx-empty-input "$r" spdx 1 '^spdx: 2 checks, 2 failed$'
+expect spdx-empty-input "$r" spdx 1 '^spdx: 1 items, 2 failed$'
 
 # ---- license-text, readme-license, notice ----
 licenses() {
@@ -66,12 +66,12 @@ licenses() {
   commit "$1"
 }
 r=$(new_repo); licenses "$r"
-expect license-good "$r" license-text 0 '^license-text: 5 checks, 0 failed$'
+expect license-good "$r" license-text 0 '^license-text: 5 items, 0 failed$'
 r=$(new_repo); licenses "$r"; printf 'Copyright (c) <year> <copyright holders>\n' >> "$r/LICENSE-MIT"; commit "$r"
-expect license-placeholder "$r" license-text 1 '^license-text: 5 checks, 1 failed$' '^FAIL  MIT placeholders'
+expect license-placeholder "$r" license-text 1 '^license-text: 5 items, 1 failed$' '^FAIL  MIT placeholders'
 r=$(new_repo); licenses "$r"; printf 'Apache\n' > "$r/LICENSE-APACHE"; commit "$r"
-expect license-apache-version "$r" license-text 1 '^license-text: 5 checks, 1 failed$' '^FAIL  Apache version'
-expect license-empty-input "$(new_repo)" license-text 1 '^license-text: 5 checks, 5 failed$'
+expect license-apache-version "$r" license-text 1 '^license-text: 4 items, 1 failed$' '^FAIL  Apache version'
+expect license-empty-input "$(new_repo)" license-text 1 '^license-text: 0 items, 5 failed$'
 
 readme_license() {
   local r; r=$(new_repo)
@@ -83,9 +83,9 @@ readme_license() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect readme-license-good "$(readme_license ok)" readme-license 0 '^readme-license: 3 checks, 0 failed$'
-expect readme-license-no-docs-row "$(readme_license nodocs)" readme-license 1 '^readme-license: 3 checks, 1 failed$' '^FAIL  docs row'
-expect readme-license-empty-input "$(new_repo)" readme-license 1 '^readme-license: 3 checks, 3 failed$'
+expect readme-license-good "$(readme_license ok)" readme-license 0 '^readme-license: 3 items, 0 failed$'
+expect readme-license-no-docs-row "$(readme_license nodocs)" readme-license 1 '^readme-license: 2 items, 1 failed$' '^FAIL  docs row'
+expect readme-license-empty-input "$(new_repo)" readme-license 1 '^readme-license: 0 items, 3 failed$'
 
 notice_repo() {
   local r; r=$(new_repo); mkdir -p "$r/data/mext-fct-2023"
@@ -98,9 +98,9 @@ notice_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect notice-good "$(notice_repo ok)" notice 0 '^notice: 6 checks, 0 failed$'
-expect notice-no-sha "$(notice_repo nosha)" notice 1 '^notice: 6 checks, 1 failed$' '^FAIL  SHA-256'
-expect notice-empty-input "$(new_repo)" notice 1 '^notice: 6 checks, 6 failed$'
+expect notice-good "$(notice_repo ok)" notice 0 '^notice: 6 items, 0 failed$'
+expect notice-no-sha "$(notice_repo nosha)" notice 1 '^notice: 5 items, 1 failed$' '^FAIL  SHA-256'
+expect notice-empty-input "$(new_repo)" notice 1 '^notice: 0 items, 6 failed$'
 
 # ---- no-third-party ----
 third_party() {
@@ -111,11 +111,11 @@ third_party() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect third-party-clean "$(third_party vendor20 'plain text')" no-third-party 0 '^no-third-party: 2 checks, 0 failed$'
-expect third-party-match "$(third_party vendor20 'uses Vendor7 inside')" no-third-party 1 '^no-third-party: 2 checks, 1 failed$' '^FAIL  matches: 1 of'
-expect third-party-broken-pattern "$(third_party 'vendor20(' 'plain text')" no-third-party 1 '^no-third-party: 2 checks, 1 failed$' 'do not compile'
-expect third-party-few-patterns "$(third_party '' 'plain text')" no-third-party 1 '^no-third-party: 2 checks, 1 failed$' '^FAIL  patterns >= 20'
-expect third-party-empty-input "$(new_repo)" no-third-party 1 '^no-third-party: [0-9]+ checks, [1-9][0-9]* failed$'
+expect third-party-clean "$(third_party vendor20 'plain text')" no-third-party 0 '^no-third-party: 2 items, 0 failed$'
+expect third-party-match "$(third_party vendor20 'uses Vendor7 inside')" no-third-party 1 '^no-third-party: 2 items, 1 failed$' '^FAIL  matches: 1 of'
+expect third-party-broken-pattern "$(third_party 'vendor20(' 'plain text')" no-third-party 1 '^no-third-party: 2 items, 1 failed$' 'do not compile'
+expect third-party-few-patterns "$(third_party '' 'plain text')" no-third-party 1 '^no-third-party: 2 items, 1 failed$' '^FAIL  patterns >= 20'
+expect third-party-empty-input "$(new_repo)" no-third-party 1 '^no-third-party: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- agent-settings ----
 agent_repo() {
@@ -131,9 +131,9 @@ agent_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 4 checks, 0 failed$'
-expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 4 checks, 1 failed$' '^FAIL  writing commands'
-expect agent-empty-input "$(new_repo)" agent-settings 1 '^agent-settings: [0-9]+ checks, [1-9][0-9]* failed$'
+expect agent-good "$(agent_repo ok)" agent-settings 0 '^agent-settings: 5 items, 0 failed$'
+expect agent-allow-writes "$(agent_repo writes)" agent-settings 1 '^agent-settings: 4 items, 1 failed$' '^FAIL  writing commands'
+expect agent-empty-input "$(new_repo)" agent-settings 1 '^agent-settings: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- setup ----
 setup_repo() {
@@ -146,9 +146,9 @@ setup_repo() {
   git -C "$r" -c user.name=t -c user.email=$NR -c core.hooksPath=/dev/null commit -q -m base
   printf '%s\n' "$r"
 }
-expect setup-good "$(setup_repo 'git config core.hooksPath .githooks')" setup 0 '^setup: 3 checks, 0 failed$'
-expect setup-installs "$(setup_repo 'sudo apt-get install foo')" setup 1 '^setup: 3 checks, 1 failed$' '^FAIL  install commands'
-expect setup-empty-input "$(new_repo)" setup 1 '^setup: 3 checks, 3 failed$'
+expect setup-good "$(setup_repo 'git config core.hooksPath .githooks')" setup 0 '^setup: 3 items, 0 failed$'
+expect setup-installs "$(setup_repo 'sudo apt-get install foo')" setup 1 '^setup: 3 items, 1 failed$' '^FAIL  install commands'
+expect setup-empty-input "$(new_repo)" setup 1 '^setup: 2 items, 3 failed$'
 
 # ---- workflows ----
 wf_repo() {
@@ -170,16 +170,16 @@ if a not in s:
 open(p, "w").write(s.replace(a, b))
 PY
 }
-expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ checks, 0 failed$'
+expect workflows-good "$(wf_repo)" workflows 0 '^workflows: [0-9]+ items, 0 failed$'
 r=$(wf_repo); wf_edit "$r" ci.yml "group: ci-\${{ github.ref }}-\${{ github.event_name }}-\${{ github.event_name == 'push' && 'push' || github.run_id }}" "group: ci-\${{ github.ref }}-\${{ github.event_name }}"
-expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  ci: concurrency group'
+expect workflows-concurrency "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  ci: concurrency group'
 r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 1/2"
-expect workflows-oom-shard-lost "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
+expect workflows-oom-shard-lost "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  oom: '
 r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 1/2" "OZEN_OOM_SHARD: 1/3"; wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 2/2" "OZEN_OOM_SHARD: 2/3"
-expect workflows-oom-shard-count "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
+expect workflows-oom-shard-count "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  oom: '
 r=$(wf_repo); sed -i 's/^\(G-CORE-OOM\t\)oom-1,oom-2\t/\1oom-1\t/' "$r/ci/goals.tsv"
-expect workflows-oom-gates "$r" workflows 1 '^workflows: [0-9]+ checks, 1 failed$' '^FAIL  oom: '
-expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ checks, [1-9][0-9]* failed$'
+expect workflows-oom-gates "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  oom: '
+expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
 budget_repo() {
@@ -187,9 +187,11 @@ budget_repo() {
   printf '#!/bin/sh\n%s\n' "$1" > "$r/scripts/goals.sh"; chmod +x "$r/scripts/goals.sh"
   printf '%s\n' "$r"
 }
-expect lint-budget-within "$(budget_repo 'exit 0')" "lint-budget 60000" 0 '^lint-budget: 2 checks, 0 failed$'
-expect lint-budget-slow "$(budget_repo 'sleep 1')" "lint-budget 200" 1 '^lint-budget: 2 checks, 1 failed$' '^FAIL  lint time'
-expect lint-budget-empty-input "$(new_repo)" "lint-budget 60000" 1 '^lint-budget: [0-9]+ checks, [1-9][0-9]* failed$'
+LINT_OUT="printf 'goal G-A-ONE: pass (1 checks)\\ngoal G-A-TWO: pass (2 checks)\\n'"
+expect lint-budget-within "$(budget_repo "$LINT_OUT")" "lint-budget 60000" 0 '^lint-budget: 3 items, 0 failed$'
+expect lint-budget-slow "$(budget_repo "sleep 1; $LINT_OUT")" "lint-budget 200" 1 '^lint-budget: 3 items, 1 failed$' '^FAIL  lint time'
+expect lint-budget-no-goals "$(budget_repo 'exit 0')" "lint-budget 60000" 1 '^lint-budget: 1 items, 1 failed$' '^FAIL  lint goals: examined nothing$'
+expect lint-budget-empty-input "$(new_repo)" "lint-budget 60000" 1 '^lint-budget: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- rulesync ----
 rulesync_repo() {
@@ -203,9 +205,9 @@ rulesync_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect rulesync-good "$(rulesync_repo 'exit 0')" rulesync 0 '^rulesync: 8 checks, 0 failed$'
-expect rulesync-check-fails "$(rulesync_repo '[ "$2" = --check ] && exit 1; exit 0')" rulesync 1 '^rulesync: 8 checks, 1 failed$' '^FAIL  generate --check'
-expect rulesync-empty-input "$(new_repo)" rulesync 1 '^rulesync: [0-9]+ checks, [1-9][0-9]* failed$'
+expect rulesync-good "$(rulesync_repo 'exit 0')" rulesync 0 '^rulesync: 9 items, 0 failed$'
+expect rulesync-check-fails "$(rulesync_repo '[ "$2" = --check ] && exit 1; exit 0')" rulesync 1 '^rulesync: 9 items, 1 failed$' '^FAIL  generate --check'
+expect rulesync-empty-input "$(new_repo)" rulesync 1 '^rulesync: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- release-published ----
 mkdir -p "$work/bin" "$work/dl/pkg/ozen-0.1.0/bin"
@@ -238,11 +240,11 @@ run_release() {
   r=$(release_repo)
   PATH="$work/bin:$PATH" FAKE_DL="$work/dl" FAKE_ASSETS=$2 FAKE_RUN=$3 FAKE_GUIDE=$4 expect "$name" "$r" release-published "$5" "$6" "${7-}"
 }
-run_release release-good "$ASSETS" "9 success" reference/ai-guide.md 0 '^release-published: 4 checks, 0 failed$'
-run_release release-missing-asset "ozen-0.1.0-linux-x86_64.tar.gz SHA256SUMS" "9 success" reference/ai-guide.md 1 '^release-published: 4 checks, 1 failed$' '^FAIL  assets'
-run_release release-run-failed "$ASSETS" "9 failure" reference/ai-guide.md 1 '^release-published: 4 checks, 1 failed$' '^FAIL  release run'
-run_release release-no-guide "$ASSETS" "9 success" "" 1 '^release-published: 4 checks, 1 failed$' '^FAIL  guide at the tag'
-run_release release-empty-input "" "" "" 1 '^release-published: 4 checks, [1-4] failed$'
+run_release release-good "$ASSETS" "9 success" reference/ai-guide.md 0 '^release-published: 4 items, 0 failed$'
+run_release release-missing-asset "ozen-0.1.0-linux-x86_64.tar.gz SHA256SUMS" "9 success" reference/ai-guide.md 1 '^release-published: 4 items, 1 failed$' '^FAIL  assets'
+run_release release-run-failed "$ASSETS" "9 failure" reference/ai-guide.md 1 '^release-published: 4 items, 1 failed$' '^FAIL  release run'
+run_release release-no-guide "$ASSETS" "9 success" "" 1 '^release-published: 4 items, 1 failed$' '^FAIL  guide at the tag'
+run_release release-empty-input "" "" "" 1 '^release-published: [0-9]+ items, [1-4] failed$'
 
 # ---- version ----
 # version_repo STD SARIF-OUT BINARY [ESTIMATES-OUT [BUNDLE-HEADER-LINE]]
@@ -260,20 +262,20 @@ version_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect version-good "$(version_repo 0.1.0 '"version":"{{STD_VERSION}}"' 0.1.0)" version 0 '^version: 6 checks, 0 failed$'
-expect version-binary-differs "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.2.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  ozen --version'
-expect version-stdlib-differs "$(version_repo 0.2.0 '{{STD_VERSION}}' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  stdlib version'
-expect version-literal-in-golden "$(version_repo 0.1.0 '"name":"ozen","version":"0.1.0" {{STD_VERSION}}' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal SARIF'
-expect version-no-placeholder "$(version_repo 0.1.0 'none' 0.1.0)" version 1 '^version: 6 checks, 1 failed$' '^FAIL  SARIF placeholder'
+expect version-good "$(version_repo 0.1.0 '"version":"{{STD_VERSION}}"' 0.1.0)" version 0 '^version: 17 items, 0 failed$'
+expect version-binary-differs "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.2.0)" version 1 '^version: 17 items, 1 failed$' '^FAIL  ozen --version'
+expect version-stdlib-differs "$(version_repo 0.2.0 '{{STD_VERSION}}' 0.1.0)" version 1 '^version: 16 items, 1 failed$' '^FAIL  stdlib version'
+expect version-literal-in-golden "$(version_repo 0.1.0 '"name":"ozen","version":"0.1.0" {{STD_VERSION}}' 0.1.0)" version 1 '^version: 17 items, 1 failed$' '^FAIL  literal SARIF'
+expect version-no-placeholder "$(version_repo 0.1.0 'none' 0.1.0)" version 1 '^version: 17 items, 1 failed$' '^FAIL  SARIF placeholder'
 ES_JSON='{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}'
-expect estimates-placeholder-in-json "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 "$ES_JSON")" version 0 '^version: 6 checks, 0 failed$'
+expect estimates-placeholder-in-json "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 "$ES_JSON")" version 0 '^version: 17 items, 0 failed$'
 expect estimates-literal-in-golden "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 'estimates version=0.1.0 sources=provisional')" \
-  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
+  version 1 '^version: 17 items, 1 failed$' '^FAIL  literal estimates version'
 expect estimates-literal-in-json "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 "${ES_JSON/'{{ESTIMATES_VERSION}}'/0.1.0}")" \
-  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
+  version 1 '^version: 17 items, 1 failed$' '^FAIL  literal estimates version'
 expect estimates-literal-in-bundle-header "$(version_repo 0.1.0 '{{STD_VERSION}}' 0.1.0 x '  estimates: "0.1.0"')" \
-  version 1 '^version: 6 checks, 1 failed$' '^FAIL  literal estimates version'
-expect version-empty-input "$(new_repo)" version 1 '^version: [0-9]+ checks, [1-9][0-9]* failed$'
+  version 1 '^version: 17 items, 1 failed$' '^FAIL  literal estimates version'
+expect version-empty-input "$(new_repo)" version 1 '^version: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- tools, selftests ----
 tools_repo() {
@@ -283,9 +285,9 @@ tools_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect tools-good "$(tools_repo 'echo "tools: 2 checked, 0 mismatched"')" tools 0 '^tools: 2 checks, 0 failed$'
-expect tools-count-differs "$(tools_repo 'echo "tools: 3 checked, 0 mismatched"')" tools 1 '^tools: 2 checks, 1 failed$' '^FAIL  tools count'
-expect tools-empty-input "$(new_repo)" tools 1 '^tools: [0-9]+ checks, [1-9][0-9]* failed$'
+expect tools-good "$(tools_repo 'echo "tools: 2 checked, 0 mismatched"')" tools 0 '^tools: 3 items, 0 failed$'
+expect tools-count-differs "$(tools_repo 'echo "tools: 3 checked, 0 mismatched"')" tools 1 '^tools: 4 items, 1 failed$' '^FAIL  tools count'
+expect tools-empty-input "$(new_repo)" tools 1 '^tools: [0-9]+ items, [1-9][0-9]* failed$'
 
 selftests_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts"
@@ -294,9 +296,9 @@ selftests_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"')" selftests 0 '^selftests: 2 checks, 0 failed$'
-expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1')" selftests 1 '^selftests: 2 checks, 1 failed$' '^      \| failed: scripts/a.sh'
-expect selftests-empty-input "$(new_repo)" selftests 1 '^selftests: [0-9]+ checks, [1-9][0-9]* failed$'
+expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"')" selftests 0 '^selftests: 4 items, 0 failed$'
+expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1')" selftests 1 '^selftests: 2 items, 1 failed$' '^      \| failed: scripts/a.sh'
+expect selftests-empty-input "$(new_repo)" selftests 1 '^selftests: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- tools-ci ----
 tools_ci() {
@@ -319,9 +321,9 @@ tci() {
   local name=$1 r=$2 ran=$3 art=$4 status=$5 last=$6 grep=${7-}
   PATH="$work/bin:$PATH" FAKE_RAN=$ran OZEN_ARTIFACTS=$art GITHUB_RUN_ID=77 expect "$name" "$r" tools-ci "$status" "$last" "$grep"
 }
-r=$(tools_ci); tci tools-ci-ran "$r" "linux ios agents" "$r/art" 0 '^tools-ci: 3 checks, 0 failed$'
-r=$(tools_ci); echo 'gcc 14.1.0' > "$r/art/tools-linux/tools.txt"; tci tools-ci-mismatch "$r" "linux ios" "$r/art" 1 '^tools-ci: 3 checks, 1 failed$' '^FAIL  ci-tools'
-r=$(tools_ci); tci tools-ci-empty-input "$r" "" "$r/art" 1 '^tools-ci: 3 checks, 2 failed$'
+r=$(tools_ci); tci tools-ci-ran "$r" "linux ios agents" "$r/art" 0 '^tools-ci: 6 items, 0 failed$'
+r=$(tools_ci); echo 'gcc 14.1.0' > "$r/art/tools-linux/tools.txt"; tci tools-ci-mismatch "$r" "linux ios" "$r/art" 1 '^tools-ci: 4 items, 1 failed$' '^FAIL  ci-tools'
+r=$(tools_ci); tci tools-ci-empty-input "$r" "" "$r/art" 1 '^tools-ci: 2 items, 2 failed$'
 
 # ---- noreply ----
 home=$(mktemp -d -p "$work")
@@ -334,39 +336,39 @@ nr_repo() { # NOTES-CONTENT [LIST-CONTENT]; the list defaults to the real one
   git -C "$r" config --local user.email "$NR"
   printf '%s\n' "$r"
 }
-NRL='^noreply: 7 checks, 0 failed$'
+NRL='^noreply: 15 items, 0 failed$'
 expect noreply-good "$(nr_repo notes)" noreply 0 "$NRL" '^ok    addresses in tracked files: 0 found, all allowed$'
 expect noreply-allowed-addresses "$(nr_repo "write to t@example.org or noreply@github.com or $NR")" noreply 0 "$NRL" '^ok    addresses in tracked files: 3 found, all allowed$'
-expect noreply-address-not-allowed "$(nr_repo "write to $OTHER")" noreply 1 '^noreply: 7 checks, 1 failed$' "^FAIL  address not allowed: notes.txt:1:$OTHER\$"
-expect noreply-partial-pattern "$(nr_repo 'write to me@example.org' "$(printf 'example\\.org\ta part of an address')")" noreply 1 '^noreply: [0-9]+ checks, [1-9][0-9]* failed$' '^FAIL  address not allowed: notes.txt:1:me@example.org$'
-expect noreply-list-no-reason "$(nr_repo notes '[A-Za-z]+@example\.org')" noreply 1 '^noreply: [0-9]+ checks, [1-9][0-9]* failed$' '^FAIL  lines of scripts/email-allowed.txt: 1 of 1'
+expect noreply-address-not-allowed "$(nr_repo "write to $OTHER")" noreply 1 '^noreply: 15 items, 1 failed$' "^FAIL  address not allowed: notes.txt:1:$OTHER\$"
+expect noreply-partial-pattern "$(nr_repo 'write to me@example.org' "$(printf 'example\\.org\ta part of an address')")" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  address not allowed: notes.txt:1:me@example.org$'
+expect noreply-list-no-reason "$(nr_repo notes '[A-Za-z]+@example\.org')" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  lines of scripts/email-allowed.txt: 1 of 1'
 bad_list=$(printf '(broken\ta line that is no regular expression\n[A-Za-z0-9._%%+-]+@example\\.org\texamples')
-expect noreply-list-bad-regex "$(nr_repo notes "$bad_list")" noreply 1 '^noreply: [0-9]+ checks, [1-9][0-9]* failed$' 'not an extended regular expression|^FAIL  addresses in tracked files'
-expect noreply-list-no-lines "$(nr_repo notes '# REGEX<TAB>REASON')" noreply 1 '^noreply: [0-9]+ checks, [1-9][0-9]* failed$' '^FAIL  allowed addresses: '
+expect noreply-list-bad-regex "$(nr_repo notes "$bad_list")" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' 'not an extended regular expression|^FAIL  addresses in tracked files'
+expect noreply-list-no-lines "$(nr_repo notes '# REGEX<TAB>REASON')" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  allowed addresses: '
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email="$OTHER" commit -q --allow-empty -m other
-expect noreply-commit-email-not-allowed "$r" noreply 1 '^noreply: 7 checks, 1 failed$' '^FAIL  commit emails not allowed: 1 of 2'
+expect noreply-commit-email-not-allowed "$r" noreply 1 '^noreply: 16 items, 1 failed$' '^FAIL  commit emails not allowed: 1 of 2'
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email="$OTHER" tag -a v1 -m v1
-expect noreply-tagger-not-allowed "$r" noreply 1 '^noreply: 7 checks, 1 failed$' "^FAIL  annotated tags with a tagger not allowed: .*$OTHER"
+expect noreply-tagger-not-allowed "$r" noreply 1 '^noreply: 16 items, 1 failed$' "^FAIL  annotated tags with a tagger not allowed: .*$OTHER"
 r=$(nr_repo notes); git -C "$r" -c user.name=t -c user.email=$NR tag -a v1 -m v1; git -C "$r" tag v2
-expect noreply-lightweight-tag "$r" noreply 0 "$NRL"
+expect noreply-lightweight-tag "$r" noreply 0 '^noreply: 16 items, 0 failed$'
 r=$(nr_repo notes); git -C "$r" config --local user.email "$OTHER"
-expect noreply-local-email-not-allowed "$r" noreply 1 '^noreply: 7 checks, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-local-email-not-allowed "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
 r=$(nr_repo notes); git -C "$r" config --local --unset user.email
-expect noreply-local-email-missing "$r" noreply 1 '^noreply: 7 checks, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-local-email-missing "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true OZEN_MAINTAINER="
 r=$(nr_repo notes); git -C "$r" config --local --unset user.email
-expect noreply-actions-no-local-email "$r" noreply 0 '^noreply: 6 checks, 0 failed$' '^skip  local user.email'
+expect noreply-actions-no-local-email "$r" noreply 0 '^noreply: 14 items, 0 failed$' '^skip  local user.email'
 r=$(nr_repo notes); git -C "$r" config --local user.email "$OTHER"
-expect noreply-actions-other-local-email "$r" noreply 1 '^noreply: 7 checks, 1 failed$' '^FAIL  local user.email not allowed'
+expect noreply-actions-other-local-email "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email not allowed'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
 r=$(nr_repo notes); git -C "$r" config --local user.email 12345+someone@users.noreply.github.com
 expect noreply-contributor-other-noreply "$r" noreply 0 "$NRL"
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER=1"
-expect noreply-maintainer-other-noreply "$r" noreply 1 '^noreply: 7 checks, 1 failed$' '^FAIL  local user.email of the maintainer'
+expect noreply-maintainer-other-noreply "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email of the maintainer'
 expect noreply-maintainer-own-noreply "$(nr_repo notes)" noreply 0 "$NRL" '^ok    local user.email of the maintainer: '
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
 r=$(new_repo); git -C "$r" -c user.name=t -c user.email=$NR commit -q --allow-empty -m base
-expect noreply-empty-input "$r" noreply 1 '^noreply: [0-9]+ checks, [1-9][0-9]* failed$' '^FAIL  (tracked files|allowed addresses)'
+expect noreply-empty-input "$r" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  (tracked files|allowed addresses)'
 E="X=1"
 
 echo "test-rules-repo: $cases cases, $failed failed"

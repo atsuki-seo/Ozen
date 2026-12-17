@@ -64,16 +64,16 @@ expect() {
 
 # --- definitions, std-check, std-preheat, std-sources
 new
-expect definitions-pass 0 "definitions: 2 checks, 0 failed" definitions
-expect definitions-empty-input 1 "definitions: 2 checks, 1 failed" definitions FAKE_DEFS='{"definitions":[]}'
-expect types-pass 0 "types: 1 checks, 0 failed" types
-expect types-empty-input 1 "types: 1 checks, 1 failed" types FAKE_TYPES='{"types":{"kitchen":[]}}'
+expect definitions-pass 0 "definitions: 2 items, 0 failed" definitions
+expect definitions-empty-input 1 "definitions: 1 items, 1 failed" definitions FAKE_DEFS='{"definitions":[]}'
+expect types-pass 0 "types: 1 items, 0 failed" types
+expect types-empty-input 1 "types: 0 items, 1 failed" types FAKE_TYPES='{"types":{"kitchen":[]}}'
 
 new
-expect std-check-pass 0 "std-check: 3 checks, 0 failed" std-check
-expect std-check-warning 1 "std-check: 3 checks, 2 failed" std-check FAKE_STD='warning STD001 x
+expect std-check-pass 0 "std-check: 3 items, 0 failed" std-check
+expect std-check-warning 1 "std-check: 3 items, 2 failed" std-check FAKE_STD='warning STD001 x
 result ok errors=0 warnings=1 infos=0' FAKE_STD_EXIT=1
-expect std-check-empty-input 1 "std-check: 3 checks, 1 failed" std-check FAKE_STD=
+expect std-check-empty-input 1 "std-check: 3 items, 1 failed" std-check FAKE_STD=
 
 new
 put scripts/check-std-preheat.py <<'PY'
@@ -82,25 +82,25 @@ print(os.environ.get("FAKE_PRE", "oven kinds: 2, with preheatTime: 2"))
 if os.environ.get("FAKE_PRE_MISSING"):
     print("no preheatTime: oven")
 PY
-expect std-preheat-pass 0 "std-preheat: 3 checks, 0 failed" std-preheat
-expect std-preheat-missing 1 "std-preheat: 3 checks, 1 failed" std-preheat FAKE_PRE="oven kinds: 2, with preheatTime: 1" FAKE_PRE_MISSING=1
-expect std-preheat-empty-input 1 "std-preheat: 1 checks, 1 failed" std-preheat FAKE_PRE=
+expect std-preheat-pass 0 "std-preheat: 5 items, 0 failed" std-preheat
+expect std-preheat-missing 1 "std-preheat: 5 items, 1 failed" std-preheat FAKE_PRE="oven kinds: 2, with preheatTime: 1" FAKE_PRE_MISSING=1
+expect std-preheat-empty-input 1 "std-preheat: 1 items, 1 failed" std-preheat FAKE_PRE=
 
 new
 put tools/stdcheck/sources.py <<'PY'
 import os
 print(os.environ.get("FAKE_SRC", "sources: 3 primary, 0 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"))
 PY
-expect std-sources-pass 0 "std-sources: 4 checks, 0 failed" std-sources
-expect std-sources-provisional-only 0 "std-sources: 4 checks, 0 failed" std-sources \
+expect std-sources-pass 0 "std-sources: 4 items, 0 failed" std-sources
+expect std-sources-provisional-only 0 "std-sources: 4 items, 0 failed" std-sources \
   FAKE_SRC="sources: 0 primary, 0 guide, 0 calculation, 2 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
-expect std-sources-guide-only 0 "std-sources: 4 checks, 0 failed" std-sources \
+expect std-sources-guide-only 0 "std-sources: 4 items, 0 failed" std-sources \
   FAKE_SRC="sources: 0 primary, 2 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
-expect std-sources-calculation-only 0 "std-sources: 4 checks, 0 failed" std-sources \
+expect std-sources-calculation-only 0 "std-sources: 4 items, 0 failed" std-sources \
   FAKE_SRC="sources: 0 primary, 0 guide, 2 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
-expect std-sources-none 1 "std-sources: 4 checks, 2 failed" std-sources \
+expect std-sources-none 1 "std-sources: 4 items, 2 failed" std-sources \
   FAKE_SRC="sources: 0 primary, 0 guide, 0 calculation, 0 provisional, 0 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
-expect std-sources-missing-field 1 "std-sources: 4 checks, 2 failed" std-sources \
+expect std-sources-missing-field 1 "std-sources: 4 items, 2 failed" std-sources \
   FAKE_SRC="sources: 3 primary, 0 guide, 0 calculation, 0 provisional, 1 missing fields, 0 quote mismatches, 0 provisional without search, 0 pdf in repo"
 
 # --- sched-check, est-oracle
@@ -119,17 +119,17 @@ if any("bad" in open(f).read() for f in sys.argv[1:]):
     sys.exit(1)
 print("schedcheck: %d schedules, 0 violations" % (len(sys.argv) - 1))
 PY
-expect sched-check-pass 0 "sched-check: 2 checks, 0 failed" sched-check
-expect sched-check-violation 1 "sched-check: 2 checks, 1 failed" sched-check FAKE_BAD=1
-expect sched-check-empty-input 1 "sched-check: 1 checks, 1 failed" sched-check FAKE_NONE=1
+expect sched-check-pass 0 "sched-check: 2 items, 0 failed" sched-check
+expect sched-check-violation 1 "sched-check: 2 items, 1 failed" sched-check FAKE_BAD=1
+expect sched-check-empty-input 1 "sched-check: 0 items, 1 failed" sched-check FAKE_NONE=1
 
 new
 put scripts/es-oracle.py <<'PY'
 import os
 print("oracle: %s cases, 0 differ" % os.environ.get("FAKE_N", "60"))
 PY
-expect est-oracle-pass 0 "est-oracle: 2 checks, 0 failed" est-oracle
-expect est-oracle-fewer 1 "est-oracle: 2 checks, 1 failed" est-oracle FAKE_N=59
+expect est-oracle-pass 0 "est-oracle: 61 items, 0 failed" est-oracle
+expect est-oracle-fewer 1 "est-oracle: 60 items, 1 failed" est-oracle FAKE_N=59
 
 # --- api
 new
@@ -143,9 +143,9 @@ echo "0000 T ozni_internal"
 echo "         U malloc"
 [ -z "$FAKE_EXTRA" ] || echo "0000 T $FAKE_EXTRA"
 SH
-expect api-exports-pass 0 "api-exports: 1 checks, 0 failed" api-exports
-expect api-exports-extra 1 "api-exports: 1 checks, 1 failed" api-exports FAKE_EXTRA=helper
-expect api-exports-empty-input 1 "api-exports: 1 checks, 1 failed" api-exports FAKE_NONE=1 FAKE_EXTRA=
+expect api-exports-pass 0 "api-exports: 1 items, 0 failed" api-exports
+expect api-exports-extra 1 "api-exports: 1 items, 1 failed" api-exports FAKE_EXTRA=helper
+expect api-exports-empty-input 1 "api-exports: 1 items, 1 failed" api-exports FAKE_NONE=1 FAKE_EXTRA=
 
 new
 for cc in gcc clang; do
@@ -154,9 +154,9 @@ for cc in gcc clang; do
 [ -z "$FAKE_BAD_STD" ] || case " $* " in *" -std=$FAKE_BAD_STD "*) exit 1 ;; esac
 SH
 done
-expect api-header-pass 0 "api-header: 4 checks, 0 failed" api-header
-expect api-header-gcc-c2x 1 "api-header: 4 checks, 1 failed" api-header FAKE_BAD_STD=c2x
-expect api-header-clang-c23 1 "api-header: 4 checks, 1 failed" api-header FAKE_BAD_STD=c23
+expect api-header-pass 0 "api-header: 4 items, 0 failed" api-header
+expect api-header-gcc-c2x 1 "api-header: 4 items, 1 failed" api-header FAKE_BAD_STD=c2x
+expect api-header-clang-c23 1 "api-header: 4 items, 1 failed" api-header FAKE_BAD_STD=c23
 
 new
 cp "$here/golden-entries.sh" "$repo/scripts/golden-entries.sh"
@@ -166,17 +166,17 @@ put scripts/check-format-same.py <<'PY'
 import os
 print("formats: %s inputs, 0 differ" % os.environ.get("FAKE_N", "2"))
 PY
-expect api-formats-pass 0 "api-formats: 2 checks, 0 failed" api-formats
-expect api-formats-fewer 1 "api-formats: 2 checks, 1 failed" api-formats FAKE_N=1
-expect api-formats-empty-input 1 "api-formats: 2 checks, 2 failed" api-formats FAKE_N=0
+expect api-formats-pass 0 "api-formats: 3 items, 0 failed" api-formats
+expect api-formats-fewer 1 "api-formats: 2 items, 1 failed" api-formats FAKE_N=1
+expect api-formats-empty-input 1 "api-formats: 1 items, 2 failed" api-formats FAKE_N=0
 
 new
 put scripts/check-ir-invariant.py <<'PY'
 import os
 print("ir-invariant: %s results, 0 problems" % os.environ.get("FAKE_N", "300"))
 PY
-expect api-ir-invariant-pass 0 "api-ir-invariant: 2 checks, 0 failed" api-ir-invariant
-expect api-ir-invariant-fewer 1 "api-ir-invariant: 2 checks, 1 failed" api-ir-invariant FAKE_N=299
+expect api-ir-invariant-pass 0 "api-ir-invariant: 301 items, 0 failed" api-ir-invariant
+expect api-ir-invariant-fewer 1 "api-ir-invariant: 300 items, 1 failed" api-ir-invariant FAKE_N=299
 
 new
 put scripts/run-golden.sh <<'SH'
@@ -187,8 +187,8 @@ put tools/jsoncheck/validate.py <<'PY'
 import os
 print("sarif: %s files, 0 invalid" % os.environ.get("FAKE_N", "2"))
 PY
-expect api-sarif-pass 0 "api-sarif: 1 checks, 0 failed" api-sarif
-expect api-sarif-empty-input 1 "api-sarif: 1 checks, 1 failed" api-sarif FAKE_N=0
+expect api-sarif-pass 0 "api-sarif: 2 items, 0 failed" api-sarif
+expect api-sarif-empty-input 1 "api-sarif: 0 items, 1 failed" api-sarif FAKE_N=0
 
 new
 put scripts/run-golden.sh <<'SH'
@@ -206,9 +206,9 @@ put scripts/check-record-origins.py <<'PY'
 import os
 print("record-origins: %s outputs, 0 problems, 0 enumeration values unseen" % os.environ.get("FAKE_R", "20"))
 PY
-expect api-schema-pass 0 "api-schema: 4 checks, 0 failed" api-schema
-expect api-schema-few-records 1 "api-schema: 4 checks, 1 failed" api-schema FAKE_R=19
-expect api-schema-empty-input 1 "api-schema: 4 checks, 1 failed" api-schema FAKE_N=0
+expect api-schema-pass 0 "api-schema: 25 items, 0 failed" api-schema
+expect api-schema-few-records 1 "api-schema: 24 items, 1 failed" api-schema FAKE_R=19
+expect api-schema-empty-input 1 "api-schema: 23 items, 1 failed" api-schema FAKE_N=0
 
 new
 mkdir -p "$repo/tests/golden/a" "$repo/samples/s"
@@ -257,19 +257,19 @@ kind=new
 chmod +x "$dst/ozen"
 [ -z "$FAKE_BUILD_FAILS" ] || exit 1
 SH
-expect api-estimates-layer-pass 0 "api-estimates-layer: 30 checks, 0 failed" api-estimates-layer
-expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 30 checks, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
-expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 30 checks, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
-expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_SCALED_N=1
-expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
-expect api-estimates-layer-no-properties-keeps-rate 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-properties
-expect api-estimates-layer-no-names-keeps-rate 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-names
-expect api-estimates-layer-no-est015 1 "api-estimates-layer: 30 checks, 1 failed" api-estimates-layer FAKE_NO_EST015=1
-expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
+expect api-estimates-layer-pass 0 "api-estimates-layer: 38 items, 0 failed" api-estimates-layer
+expect api-estimates-layer-broken-clean 1 "api-estimates-layer: 38 items, 2 failed" api-estimates-layer FAKE_BROKEN_CLEAN=1
+expect api-estimates-layer-typo-clean 1 "api-estimates-layer: 38 items, 2 failed" api-estimates-layer FAKE_TYPO_CLEAN=1
+expect api-estimates-layer-variant-differs 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_SCALED_N=1
+expect api-estimates-layer-no-names-differs 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_NO_NAMES_N=1
+expect api-estimates-layer-no-properties-keeps-rate 1 "api-estimates-layer: 38 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-properties
+expect api-estimates-layer-no-names-keeps-rate 1 "api-estimates-layer: 38 items, 1 failed" api-estimates-layer FAKE_KEEPS_RATE=no-names
+expect api-estimates-layer-no-est015 1 "api-estimates-layer: 37 items, 1 failed" api-estimates-layer FAKE_NO_EST015=1
+expect api-estimates-layer-build-fails 1 "api-estimates-layer: 1 items, 1 failed" api-estimates-layer FAKE_BUILD_FAILS=1
 
 new
 mkdir -p "$repo/tests/golden"
-expect api-estimates-layer-empty-input 1 "api-estimates-layer: 1 checks, 1 failed" api-estimates-layer
+expect api-estimates-layer-empty-input 1 "api-estimates-layer: 1 items, 1 failed" api-estimates-layer
 
 # --- platforms
 new
@@ -281,8 +281,8 @@ echo "0000 T recipe_free_string"
 echo "0000 T _init"
 [ -z "$FAKE_EXTRA" ] || echo "0000 T $FAKE_EXTRA"
 SH
-expect plat-linux-pass 0 "plat-linux: 1 checks, 0 failed" plat-linux
-expect plat-linux-extra 1 "plat-linux: 1 checks, 1 failed" plat-linux FAKE_EXTRA=helper
+expect plat-linux-pass 0 "plat-linux: 1 items, 0 failed" plat-linux
+expect plat-linux-extra 1 "plat-linux: 1 items, 1 failed" plat-linux FAKE_EXTRA=helper
 
 new
 cp "$here/golden-entries.sh" "$repo/scripts/golden-entries.sh"
@@ -295,9 +295,9 @@ put scripts/digest.sh <<'SH'
 #!/bin/sh
 case "$1" in node*) echo "${FAKE_WASM-d1}" ;; *) echo d1 ;; esac
 SH
-expect plat-wasm-pass 0 "plat-wasm: 4 checks, 0 failed" plat-wasm
-expect plat-wasm-digest-differs 1 "plat-wasm: 4 checks, 1 failed" plat-wasm FAKE_WASM=d2
-expect plat-wasm-count-differs 1 "plat-wasm: 4 checks, 1 failed" plat-wasm FAKE_GOLDEN=2
+expect plat-wasm-pass 0 "plat-wasm: 4 items, 0 failed" plat-wasm
+expect plat-wasm-digest-differs 1 "plat-wasm: 4 items, 1 failed" plat-wasm FAKE_WASM=d2
+expect plat-wasm-count-differs 1 "plat-wasm: 5 items, 1 failed" plat-wasm FAKE_GOLDEN=2
 
 new
 put bin/unzip <<'SH'
@@ -310,13 +310,13 @@ mkdir -p "$repo/art/digest-linux" "$repo/art/digest-ios" "$repo/art/swift-macos"
 echo d1 > "$repo/art/digest-linux/digest.txt"
 echo d1 > "$repo/art/digest-ios/digest.txt"
 echo "swift: 3 inputs, 0 mismatches" > "$repo/art/swift-macos/result.txt"
-expect plat-ios-pass 0 "plat-ios: 4 checks, 0 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
-expect plat-ios-unset 1 "plat-ios: 1 checks, 1 failed" plat-ios OZEN_ARTIFACTS=
-expect plat-ios-two-slices 1 "plat-ios: 4 checks, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art" FAKE_TWO=1
+expect plat-ios-pass 0 "plat-ios: 4 items, 0 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
+expect plat-ios-unset 1 "plat-ios: 1 items, 1 failed" plat-ios OZEN_ARTIFACTS=
+expect plat-ios-two-slices 1 "plat-ios: 4 items, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art" FAKE_TWO=1
 echo d2 > "$repo/art/digest-ios/digest.txt"
-expect plat-ios-digest-differs 1 "plat-ios: 4 checks, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
+expect plat-ios-digest-differs 1 "plat-ios: 4 items, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
 rm "$repo/art/digest-ios/digest.txt"
-expect plat-ios-digest-missing 1 "plat-ios: 4 checks, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
+expect plat-ios-digest-missing 1 "plat-ios: 4 items, 1 failed" plat-ios OZEN_ARTIFACTS="$repo/art"
 
 new
 mkdir -p "$repo/art/digest-linux" "$repo/art/digest-android"
@@ -326,30 +326,36 @@ for abi in arm64-v8a armeabi-v7a x86 x86_64; do
 done
 echo d1 > "$repo/art/digest-linux/digest.txt"
 echo d1 > "$repo/art/digest-android/digest.txt"
-expect plat-android-pass 0 "plat-android: 3 checks, 0 failed" plat-android OZEN_ARTIFACTS="$repo/art"
-expect plat-android-unset 1 "plat-android: 1 checks, 1 failed" plat-android OZEN_ARTIFACTS=
+expect plat-android-pass 0 "plat-android: 3 items, 0 failed" plat-android OZEN_ARTIFACTS="$repo/art"
+expect plat-android-unset 1 "plat-android: 1 items, 1 failed" plat-android OZEN_ARTIFACTS=
 rm -r "$repo/art/android-libs/x86"
-expect plat-android-abi-missing 1 "plat-android: 3 checks, 1 failed" plat-android OZEN_ARTIFACTS="$repo/art"
+expect plat-android-abi-missing 1 "plat-android: 3 items, 1 failed" plat-android OZEN_ARTIFACTS="$repo/art"
 echo d2 > "$repo/art/digest-android/digest.txt"
-expect plat-android-digest-differs 1 "plat-android: 3 checks, 2 failed" plat-android OZEN_ARTIFACTS="$repo/art"
+expect plat-android-digest-differs 1 "plat-android: 3 items, 2 failed" plat-android OZEN_ARTIFACTS="$repo/art"
 
 # --- renderers
 new
 touchf renderers/lib/a.mjs "export const a = 1;"
-expect rend-browser-safe-pass 0 "rend-browser-safe: 1 checks, 0 failed" rend-browser-safe
+expect rend-browser-safe-pass 0 "rend-browser-safe: 1 items, 0 failed" rend-browser-safe
 touchf renderers/lib/b.mjs "import fs from 'node:fs';"
-expect rend-browser-safe-node-import 1 "rend-browser-safe: 1 checks, 1 failed" rend-browser-safe
+expect rend-browser-safe-node-import 1 "rend-browser-safe: 2 items, 1 failed" rend-browser-safe
 new
 touchf renderers/lib/c.mjs "const t = process.argv;"
-expect rend-browser-safe-process 1 "rend-browser-safe: 1 checks, 1 failed" rend-browser-safe
+expect rend-browser-safe-process 1 "rend-browser-safe: 1 items, 1 failed" rend-browser-safe
 new
-expect rend-browser-safe-empty-input 1 "rend-browser-safe: 1 checks, 1 failed" rend-browser-safe
+expect rend-browser-safe-empty-input 1 "rend-browser-safe: 0 items, 1 failed" rend-browser-safe
 
 new
 touchf renderers/vendor/fluent-bundle/LICENSE
-expect rend-vendor-pass 0 "rend-vendor: 1 checks, 0 failed" rend-vendor
+touchf renderers/vendor/fluent-bundle/index.js
+touchf renderers/vendor/fluent-bundle/package.json
+expect rend-vendor-pass 0 "rend-vendor: 3 items, 0 failed" rend-vendor
 new
-expect rend-vendor-no-license 1 "rend-vendor: 1 checks, 1 failed" rend-vendor
+touchf renderers/vendor/fluent-bundle/index.js
+touchf renderers/vendor/fluent-bundle/package.json
+expect rend-vendor-no-license 1 "rend-vendor: 2 items, 1 failed" rend-vendor
+new
+expect rend-vendor-empty-input 1 "rend-vendor: 0 items, 1 failed" rend-vendor
 
 new
 put scripts/run-golden.sh <<'SH'
@@ -372,9 +378,9 @@ if os.environ.get("FAKE_EXT"):
     sys.exit(1)
 print("selfcontained: 8 files, 0 external references")
 PY
-expect rend-outputs-pass 0 "rend-outputs: 3 checks, 0 failed" rend-outputs
-expect rend-outputs-external 1 "rend-outputs: 3 checks, 1 failed" rend-outputs FAKE_EXT=1
-expect rend-outputs-empty-input 1 "rend-outputs: 3 checks, 1 failed" rend-outputs FAKE_N=0
+expect rend-outputs-pass 0 "rend-outputs: 20 items, 0 failed" rend-outputs
+expect rend-outputs-external 1 "rend-outputs: 12 items, 1 failed" rend-outputs FAKE_EXT=1
+expect rend-outputs-empty-input 1 "rend-outputs: 16 items, 1 failed" rend-outputs FAKE_N=0
 
 new
 put renderers/test/a.test.mjs <<'JS'
@@ -394,21 +400,21 @@ put bin/node <<'SH'
 #!/bin/sh
 printf '# tests %s\n# pass 5\n# fail %s\n# skipped 0\n# todo 0\n' "${FAKE_TESTS-5}" "${FAKE_FAIL-0}"
 SH
-expect rend-tests-pass 0 "rend-tests: 4 checks, 0 failed" rend-tests
-expect rend-tests-count-differs 1 "rend-tests: 4 checks, 1 failed" rend-tests FAKE_TESTS=4
-expect rend-tests-failing 1 "rend-tests: 4 checks, 1 failed" rend-tests FAKE_FAIL=1
+expect rend-tests-pass 0 "rend-tests: 12 items, 0 failed" rend-tests
+expect rend-tests-count-differs 1 "rend-tests: 11 items, 1 failed" rend-tests FAKE_TESTS=4
+expect rend-tests-failing 1 "rend-tests: 7 items, 1 failed" rend-tests FAKE_FAIL=1
 put renderers/test/b.test.mjs <<'JS'
 for (const c of load()) {
   test(c, () => {});
 }
 JS
-expect rend-tests-loop-unknown 1 "rend-tests: 4 checks, 1 failed" rend-tests FAKE_TESTS=5
+expect rend-tests-loop-unknown 1 "rend-tests: 13 items, 1 failed" rend-tests FAKE_TESTS=5
 new
 put bin/node <<'SH'
 #!/bin/sh
 printf '# tests 0\n# fail 0\n# skipped 0\n# todo 0\n'
 SH
-expect rend-tests-empty-input 1 "rend-tests: 3 checks, 3 failed" rend-tests
+expect rend-tests-empty-input 1 "rend-tests: 0 items, 3 failed" rend-tests
 
 # --- vocabulary
 vocab_fixture() {
@@ -429,44 +435,44 @@ PY
   echo "ran ${1:-1} skipped 0" > "$repo/scripts/vocab-frozen.txt"
 }
 vocab_fixture
-expect vocab-check-pass 0 "vocab-check: 6 checks, 0 failed" vocab-check
-expect vocab-check-errors 1 "vocab-check: 6 checks, 1 failed" vocab-check FAKE_CHECK="check: 2 errors, 0 warnings, 0 infos"
+expect vocab-check-pass 0 "vocab-check: 11 items, 0 failed" vocab-check
+expect vocab-check-errors 1 "vocab-check: 11 items, 1 failed" vocab-check FAKE_CHECK="check: 2 errors, 0 warnings, 0 infos"
 vocab_fixture 2
-expect vocab-check-ran-less 1 "vocab-check: 6 checks, 1 failed" vocab-check
+expect vocab-check-ran-less 1 "vocab-check: 12 items, 1 failed" vocab-check
 vocab_fixture 0
-expect vocab-check-ran-zero 1 "vocab-check: 5 checks, 1 failed" vocab-check
+expect vocab-check-ran-zero 1 "vocab-check: 9 items, 1 failed" vocab-check
 vocab_fixture
 touchf spec/vocab/paper.pdf
-expect vocab-check-pdf 1 "vocab-check: 6 checks, 1 failed" vocab-check
+expect vocab-check-pdf 1 "vocab-check: 13 items, 1 failed" vocab-check
 vocab_fixture
 rm "$repo/spec/vocab/a.yaml"
-expect vocab-check-empty-input 1 "vocab-check: 6 checks, 1 failed" vocab-check
+expect vocab-check-empty-input 1 "vocab-check: 9 items, 1 failed" vocab-check
 
 stubs=$work/stubs
 mkdir -p "$stubs"
 : > "$stubs/openpyxl.py"
 vocab_fixture
 commit_all
-expect vocab-check-fast-unstaged 0 "vocab-check-fast: 3 checks, 0 failed" vocab-check-fast
+expect vocab-check-fast-unstaged 0 "vocab-check-fast: 3 items, 0 failed" vocab-check-fast
 echo changed >> "$repo/spec/vocab/a.yaml"
 git -C "$repo" add -A
-expect vocab-check-fast-staged 0 "vocab-check-fast: 6 checks, 0 failed" vocab-check-fast PYTHONPATH="$stubs"
+expect vocab-check-fast-staged 0 "vocab-check-fast: 6 items, 0 failed" vocab-check-fast PYTHONPATH="$stubs"
 echo "ran 2 skipped 0" > "$repo/scripts/vocab-frozen.txt"
-expect vocab-check-fast-staged-ran-less 1 "vocab-check-fast: 6 checks, 1 failed" vocab-check-fast PYTHONPATH="$stubs"
+expect vocab-check-fast-staged-ran-less 1 "vocab-check-fast: 7 items, 1 failed" vocab-check-fast PYTHONPATH="$stubs"
 vocab_fixture
 commit_all
-expect vocab-check-fast-errors 1 "vocab-check-fast: 3 checks, 1 failed" vocab-check-fast FAKE_CHECK="check: 1 errors, 0 warnings, 0 infos"
+expect vocab-check-fast-errors 1 "vocab-check-fast: 3 items, 1 failed" vocab-check-fast FAKE_CHECK="check: 1 errors, 0 warnings, 0 infos"
 
 new
 touchf spec/vocab/a.yaml
 touchf tools/vocabcheck/x.py
 git -C "$repo" add -A
 { echo "ran 1 skipped 0"; git -C "$repo" ls-files -s -- spec/vocab tools/vocabcheck; } > "$repo/scripts/vocab-frozen.txt"
-expect vocab-frozen-pass 0 "vocab-frozen: 2 checks, 0 failed" vocab-frozen
+expect vocab-frozen-pass 0 "vocab-frozen: 4 items, 0 failed" vocab-frozen
 echo changed > "$repo/spec/vocab/a.yaml"
-expect vocab-frozen-changed 1 "vocab-frozen: 2 checks, 1 failed" vocab-frozen
+expect vocab-frozen-changed 1 "vocab-frozen: 4 items, 1 failed" vocab-frozen
 git -C "$repo" rm -q -f spec/vocab/a.yaml tools/vocabcheck/x.py
-expect empty-input 1 "vocab-frozen: 2 checks, 2 failed" vocab-frozen
+expect empty-input 1 "vocab-frozen: 0 items, 2 failed" vocab-frozen
 
 # --- the runner of the subcommands
 cases=$((cases + 1))
