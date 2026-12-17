@@ -518,6 +518,58 @@ if (cd "$r" && python3 -B "$here/rules_core.py" no-such >/dev/null 2>&1); then
   failed=$((failed + 1))
 fi
 
+# duplicates
+# nam014 FILE OWNER KEY: a line of an expected output with duplicateArgument
+nam014() { printf 'error NAM014 duplicateArgument main.ozen:2:3-2:9 args=["%s", "%s"]: duplicate argument\n' "$2" "$3" >> "$1"; }
+dup_repo() {
+  local r g
+  r=$(new_repo); g=$r/tests/golden/duplicates
+  mkdir -p "$r/core/src" "$g/fields-package"
+  printf '#define OZNI_NODE_KINDS(X) \\\n  X(File) X(Record) X(Entry) X(Field)\n\ntypedef int kind;\n' > "$r/core/src/ast.h"
+  printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE)\n' > "$r/core/src/fields.def"
+  printf 'OZNI_FIELD("action", "variant", LINE, "Variant", "variant", EACH)\n' >> "$r/core/src/fields.def"
+  printf 'OZNI_FIELD("package", "version", STRING, "String", "", ONCE)\n' >> "$r/core/src/fields.def"
+  printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "", ONCE)\n' > "$r/core/src/estimate_fields.def"
+  printf 'OZNI_KEYS("records", Record, Entry, NAME, DECLARATION)\nOZNI_UNKEYED(File, "its children are declarations")\n' \
+    > "$r/core/src/keys.def"
+  printf 'OZNI_ANNOTATION("allow", PLAIN, BY, OZNI_ARGS(OZNI_SOME("name", LEVEL, "")), ON_ANY)\n' > "$r/core/src/annotations.def"
+  printf 'OZNI_ANNOTATION("vessel", PLAIN, ONCE, OZNI_ARGS(), ON_RECIPE)\n' >> "$r/core/src/annotations.def"
+  nam014 "$g/fields-ingredient.out" Kelp axes
+  nam014 "$g/fields-action.out" peel variant
+  nam014 "$g/fields-package/expected.out" book version
+  nam014 "$g/fields-ingredient-heating.out" Kelp at
+  nam014 "$g/records.out" Kelp temp
+  nam014 "$g/annotations.out" soup vessel
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(dup_repo)
+expect duplicates-pass "$r" 0 "duplicates: 33 items, 0 failed" duplicates
+r=$(dup_repo); rm "$r/tests/golden/duplicates/records.out"; commit "$r"
+expect duplicates-row-without-golden "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+saw duplicates-row-without-golden-name "      | records: no golden tests/golden/duplicates/records"
+r=$(dup_repo); sed -i 's/^error NAM014/warning TYP003/' "$r/tests/golden/duplicates/records.out"; commit "$r"
+expect duplicates-golden-without-code "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+r=$(dup_repo); : > "$r/tests/golden/duplicates/fields-ingredient-heating.out"; commit "$r"
+expect duplicates-field-without-code "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+saw duplicates-field-without-code-name \
+  "      | ingredient.heating.at: no NAM014 naming it in tests/golden/duplicates/fields-ingredient-heating"
+r=$(dup_repo); sed -i 's/, EACH)$/)/' "$r/core/src/fields.def"; commit "$r"
+expect duplicates-field-unmarked "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+r=$(dup_repo); sed -i 's/X(Field)/X(Field) X(Plate)/' "$r/core/src/ast.h"; commit "$r"
+expect duplicates-kind-unlisted "$r" 1 "duplicates: 35 items, 1 failed" duplicates
+saw duplicates-kind-unlisted-name "      | Plate"
+r=$(dup_repo); printf 'OZNI_UNKEYED(Gone, "a kind that was removed")\n' >> "$r/core/src/keys.def"; commit "$r"
+expect duplicates-dead-row "$r" 1 "duplicates: 36 items, 1 failed" duplicates
+saw duplicates-dead-row-name "      | Gone"
+r=$(dup_repo); printf 'OZNI_ANNOTATION("cue", RECORD, OZNI_ARGS(), ON_ENUM)\n' >> "$r/core/src/annotations.def"; commit "$r"
+expect duplicates-annotation-unmarked "$r" 1 "duplicates: 35 items, 1 failed" duplicates
+r=$(dup_repo); printf 'OZNI_ANNOTATION("fixed", PLAIN, ONCE, OZNI_ARGS(), ON_RULE)\n' >> "$r/core/src/annotations.def"; commit "$r"
+expect duplicates-annotation-without-code "$r" 1 "duplicates: 36 items, 1 failed" duplicates
+saw duplicates-annotation-without-code-name "      | fixed"
+r=$(new_repo)
+expect duplicates-empty "$r" 1 "duplicates: 0 items, 10 failed" duplicates
+
 # unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
 printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\nOZNI_FIELD("ingredient", "structural", BOOL, "Bool", "")\n' > "$r/core/src/fields.def"
