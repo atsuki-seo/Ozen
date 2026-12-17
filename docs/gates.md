@@ -16,6 +16,14 @@ process:
   pull request is squashed into one commit of `main`, so its own commits are not held to
   them. In CI they run on the pushes to `main` of `atsuki-seo/Ozen`, not on pull requests.
   Elsewhere `scripts/goals.sh` prints `goal ID: not run (the maintainer's rule)`.
+  `G-REPO-RED-FIRST` reads the commits after the newer of the newest green push run of
+  `ci.yml` and the newest `v*` tag before `HEAD`. It runs each new test first at the end of
+  that range, and a test that does not pass there is `cannot run`, not red. A commit whose
+  test cannot fail first is a line `SHA cannot fail first because REASON` of
+  `scripts/red-first-exceptions.txt`, with the full SHA and a reason of at least 6 words.
+  `scripts/check-red-first.sh --lint` (`G-REPO-EXCEPTIONS`, a lint goal of both tiers)
+  refuses any other form and fails on a stale line: one whose commit adds no expectation or
+  is an ancestor of the newest `v*` tag, so the commit after a release removes those lines.
 - The owner's noreply address as the local `user.email`.
 - The pre-commit limit on commits not pushed, and the pre-push check of red `main`.
 - The plans: a plan in progress, its goals, and `scripts/goals.sh --push-local` and the CI
