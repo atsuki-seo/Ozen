@@ -1,0 +1,10 @@
+trait Husk : Chaff
+trait Chaff : Husk
+ingredient Spelt : Meat, Hazard, Husk {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+}
+recipe speltSlices {
+  ingredients { spelt: Spelt 200 g }
+  let sliced = cut(spelt, style: slice)
+}

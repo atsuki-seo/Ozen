@@ -1,0 +1,3 @@
+check
+check --allow SYN
+check --allow unexpectedToken

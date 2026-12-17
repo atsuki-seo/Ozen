@@ -1,0 +1,11 @@
+error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity deps/dashi/package.ozen:1:1-1:1 args=["SYN"]: fixed severity
+error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity deps/dashi/package.ozen:1:1-1:1 args=["unexpectedToken"]: fixed severity
+error SYN003 unexpectedToken deps/dashi/stock.ozen:4:40-4:41 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=1
+exit 1

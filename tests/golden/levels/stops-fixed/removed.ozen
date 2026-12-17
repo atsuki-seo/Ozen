@@ -1,0 +1,11 @@
+ingredient Scallop : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    safeDoneness: done
+  }
+}
+recipe scallopSlices {
+  ingredients { scallop: Scallop 200 g }
+  let sliced = cut(scallop, style: slice)
+}

@@ -1,0 +1,7 @@
+options home {
+  cooks: 1 2
+}
+recipe porkSlices {
+  ingredients { pork: 200 g }
+  let sliced = cut(pork, style: slice)
+}

@@ -123,6 +123,21 @@ check fixed-mark "[ \"\$(fixed_of SYN001)\" = '- Category: SYN;- Severity: error
   fixed_of SAF009 | grep -q -- '- Severity: warning;- Fixed: yes;' && ! fixed_of SAF002 | grep -q Fixed &&
   ! fixed_of EST001 | grep -q Fixed && [ \"\$(grep -c '^- Fixed: yes$' $work/f/diagnostics.md)\" -eq 2 ]"
 
+printf 'OZNI_DIAG(SYN001, SYN, invalidUtf8, ERROR)\nOZNI_DIAG(MAC001, MAC, fuelExhausted, ERROR)\n' > "$work/diag-cat.def"
+printf 'OZNI_DIAG(MAC009, MAC, limitNoted, INFO)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\n' >> "$work/diag-cat.def"
+printf 'OZNI_DIAG_FIXED_CATEGORY(SYN, "a reason")\nOZNI_DIAG_FIXED_CATEGORY(MAC, "a reason")\n' > "$work/fixed-cat.def"
+python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag-cat.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --retired "$work/retired-none.def" --fixed "$work/fixed-cat.def" --out "$work/c" \
+  > /dev/null 2>&1 || true
+fixed_cat_of() {
+  [ -f "$work/c/diagnostics.md" ] || return 0
+  awk -v h="## $1 " 'index($0, h) == 1 { on = 1; next } /^## / { on = 0 } on && /^- / { print }' \
+    "$work/c/diagnostics.md" | tr '\n' ';'
+}
+check fixed-category "fixed_cat_of SYN001 | grep -q -- '- Severity: error;- Fixed: yes;' &&
+  fixed_cat_of MAC001 | grep -q -- '- Severity: error;- Fixed: yes;' && ! fixed_cat_of MAC009 | grep -q Fixed &&
+  ! fixed_cat_of EST001 | grep -q Fixed && [ \"\$(grep -c '^- Fixed: yes$' $work/c/diagnostics.md)\" -eq 2 ]"
+
 printf '{"schemaVersion":1,"definitions":[]}\n' > "$work/no-defs.json"
 : > "$work/no-diag.def"
 set +e

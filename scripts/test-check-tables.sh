@@ -170,6 +170,24 @@ printf 'OZNI_DIAG_FIXED(SYN001, "the same code again")\n' >> "$r/core/src/diag_f
 expect fixed-twice 1 "$one" "fixed codes: core/src/diag_fixed.def lists SYN001 2 times"
 
 fresh
+printf 'OZNI_DIAG_FIXED_CATEGORY(EST, "an estimate is never relaxed")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-category-live 0 ' 0 differences$'
+
+fresh
+printf 'OZNI_DIAG_FIXED_CATEGORY(PKG, "no code of this category")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-category-dead 1 "$one" \
+  "fixed codes: core/src/diag_fixed.def has a row for the category PKG, which has no live code in core/src/diag_codes.def"
+
+fresh
+printf 'OZNI_DIAG_FIXED(EST001, "a code row")\nOZNI_DIAG_FIXED_CATEGORY(EST, "a category row")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-code-under-category 1 "$one" \
+  "fixed codes: core/src/diag_fixed.def lists EST001, whose category EST has a row"
+
+fresh
+printf 'OZNI_DIAG_FIXED_CATEGORY(EST, "one")\nOZNI_DIAG_FIXED_CATEGORY(EST, "two")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-category-twice 1 "$one" "fixed codes: core/src/diag_fixed.def lists the category EST 2 times"
+
+fresh
 : > "$r/core/src/removed.def"
 expect table-empty 1 ' [0-9]+ differences$' "removed syntax: 0 rows read"
 
