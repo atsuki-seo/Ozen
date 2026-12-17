@@ -118,6 +118,64 @@ def no_third_party(r):
     r.grep0("matches", "|".join("(?:%s)" % p for p in pats) or "(?!)", ".", re.I, exclude=["scripts/rc-third-party.txt"])
 
 
+PERSONAL_LIST = "scripts/personal-patterns.txt"
+# grep -E and Python's re read these two forms alike, so the list means the same to both of its readers.
+PERSONAL_FORM = re.compile(r"(?:[^\]\[\\.()*+?{}|^$]|\[[^\]\[\\^]+\])+")
+
+
+def push_range_messages(spec):
+    """The commit messages of OZEN_PUSH_RANGE, (short SHA, line) each; the range's end alone when its start is not an
+    ancestor, as for the first push of a branch."""
+    start, _, end = spec.partition("..")
+    if not end or re.fullmatch("0+", start) or sh(["git", "merge-base", "--is-ancestor", start, end])[1] != 0:
+        args = ["-1", end or spec]
+    else:
+        args = [spec]
+    out, status = sh(["git", "log", "--format=%x01%h%n%B"] + args)
+    if status != 0:
+        return None
+    lines, sha = [], None
+    for line in out.split("\n"):
+        if line.startswith("\x01"):
+            sha = line[1:]
+            lines.append((sha, None))
+        elif sha and line:
+            lines.append((sha, line))
+    return lines
+
+
+def public(r):
+    rows = [(n, l) for n, l in enumerate(text_lines(PERSONAL_LIST), 1) if l and not l.startswith("#")]
+    problems, pats = [], []
+    for n, line in rows:
+        f = line.split("\t")
+        where = "%s:%d" % (PERSONAL_LIST, n)
+        if len(f) != 2 or f[0] == "" or f[1] == "":
+            problems.append("%s: want REGEX<TAB>REASON" % where)
+        elif not PERSONAL_FORM.fullmatch(f[0]):
+            problems.append("%s: not literal characters and bracket expressions: %s" % (where, f[0]))
+        else:
+            try:
+                pats.append(re.compile(f[0]))
+            except re.error as e:
+                problems.append("%s: does not compile: %s" % (where, e))
+    if not r.none("lines of " + PERSONAL_LIST, len(rows), problems):
+        return
+    listed = text_lines(PERSONAL_LIST)
+    r.none("lines of the list that a pattern matches", len(listed),
+           ["%s:%d:%s" % (PERSONAL_LIST, n, l) for n, l in enumerate(listed, 1) if any(p.search(l) for p in pats)])
+    r.grep0("tracked files with a personal path", "|".join("(?:%s)" % p.pattern for p in pats), ".",
+            exclude=[PERSONAL_LIST])
+    spec = os.environ.get("OZEN_PUSH_RANGE", "")
+    if spec:
+        lines = push_range_messages(spec)
+        if lines is None:
+            r.want("commit messages of " + spec, False, "not a range")
+            return
+        r.none("commit messages of " + spec, len([x for x in lines if x[1] is None]),
+               ["%s %s" % x for x in lines if x[1] is not None and any(p.search(x[1]) for p in pats)])
+
+
 # ---- licenses ----
 
 def license_text(r):
@@ -422,6 +480,7 @@ COMMANDS = {
     "spdx": spdx,
     "noreply": noreply,
     "no-third-party": no_third_party,
+    "public": public,
     "license-text": license_text,
     "readme-license": readme_license,
     "notice": notice,

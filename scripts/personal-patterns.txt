@@ -1,0 +1,6 @@
+# REGEX<TAB>REASON: a personal path or name that no tracked file but this list, no added line and no commit message
+# may hold. REGEX is an extended regular expression of literal characters and bracket expressions only, which grep -E
+# and Python read alike, written so that it matches no line of this list: a bracket around one letter of the name.
+# G-REPO-PUBLIC and scripts/check-push-range.sh fail on any match, and on a list that is empty or holds another form.
+/hom[e]/	a home folder on Linux, which names the account of the person who works in it
+ipsj[8]9	the owner's folder of design reviews, kept outside the repository
