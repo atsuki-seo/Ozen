@@ -103,8 +103,9 @@ mkdir -p "$r/scripts"
 printf '# Commits that inserted a code before a later code of its category.\n%s a test of the excused insertion\n' \
   "$(git -C "$r" rev-parse HEAD)" > "$r/scripts/diag-order-exceptions.txt"; commit "$r"
 expect diag-append-inserted-excused "$r" 0 "diag-append: 14 items, 0 failed" diag-append
+saw diag-append-excused-count "ok    codes inserted before a later code of their category, 1 excused: 0 of 4"
 echo "$(git -C "$r" rev-parse HEAD~2) a commit that inserted nothing" >> "$r/scripts/diag-order-exceptions.txt"; commit "$r"
-expect diag-append-excuse-unused "$r" 1 "diag-append: 14 items, 1 failed" diag-append
+expect stale-diag-order-exceptions "$r" 1 "diag-append: 14 items, 1 failed" diag-append
 
 # diag-registry
 diag_repo() {
@@ -479,6 +480,7 @@ printf 'static const char *k = "axes";\n' > "$r/core/src/sema.c"
 printf '# OWNER<TAB>NAME<TAB>WHY\ningredient\tstructural\tkept for people\ningredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"
 commit "$r"
 expect unread-clean "$r" 0 "unread-fields: 8 items, 0 failed" unread-fields
+saw unread-excused-count "ok    unread fields not listed, 2 excused: 0 of 3"
 printf 'OZNI_FIELD("ingredient", "refuse", QUANTITY, "Dimensionless", "")\n' >> "$r/core/src/fields.def"; commit "$r"
 expect unread-not-listed "$r" 1 "unread-fields: 10 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
@@ -486,7 +488,7 @@ printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\n' > "$r/core/src/f
 printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
 printf 'static const char *k = "axes", *d = "direct";\n' > "$r/core/src/sema.c"
 printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"; commit "$r"
-expect unread-listed-read "$r" 1 "unread-fields: 5 items, 1 failed" unread-fields
+expect stale-unread-fields "$r" 1 "unread-fields: 5 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit "$r"
 expect unread-empty-input "$r" 1 "unread-fields: 0 items, 3 failed" unread-fields
 

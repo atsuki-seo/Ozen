@@ -39,52 +39,52 @@ allow() {
 }
 
 r=$(new_repo); printf 'A note.\n' > "$r/notes.md"
-expect english-only "$r" "english: 2 files, 0 allowed, 0 findings" 0
+expect english-only "$r" "english: 2 files, 0 excused, 0 findings" 0
 
 r=$(new_repo); printf 'A note.\n日本語の行\n' > "$r/notes.md"
-expect japanese-line "$r" "english: 2 files, 0 allowed, 1 findings" 1
+expect japanese-line "$r" "english: 2 files, 0 excused, 1 findings" 1
 
 r=$(new_repo); printf 'A note.\nA fullwidth comma，\n' > "$r/notes.md"
-expect fullwidth-punctuation "$r" "english: 2 files, 0 allowed, 1 findings" 1
+expect fullwidth-punctuation "$r" "english: 2 files, 0 excused, 1 findings" 1
 
 r=$(new_repo); printf '日本語の行\n' > "$r/notes.md"; allow "$r" notes.md test-data
-expect allowed "$r" "english: 3 files, 1 allowed, 0 findings" 0
+expect allowed "$r" "english: 3 files, 1 excused, 0 findings" 0
 
 r=$(new_repo); mkdir -p "$r/t"; printf '日本語\n' > "$r/t/a.txt"; printf '日本語\n' > "$r/t/b.txt"; allow "$r" 't/*.txt' test-data
-expect glob-allowed "$r" "english: 4 files, 2 allowed, 0 findings" 0
+expect glob-allowed "$r" "english: 4 files, 2 excused, 0 findings" 0
 
 r=$(new_repo); printf '日本語の行\n' > "$r/notes.md"; allow "$r" notes.md because
-expect unknown-reason "$r" "english: 3 files, 1 allowed, 1 findings" 1
+expect unknown-reason "$r" "english: 3 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); printf '日本語の行\n' > "$r/notes.md"; allow "$r" notes.md test-data; allow "$r" 'gone/*' test-data
-expect stale-pathspec "$r" "english: 3 files, 1 allowed, 1 findings" 1
+expect stale-japanese-allowed "$r" "english: 3 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); printf '日本語の行\n' > "$r/notes.md"; printf 'plain\n' > "$r/plain.txt"; allow "$r" notes.md test-data; allow "$r" plain.txt test-data
-expect pathspec-without-japanese "$r" "english: 4 files, 1 allowed, 1 findings" 1
+expect pathspec-without-japanese "$r" "english: 4 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); printf '日本語の行\n' > "$r/notes.md"; printf '日本語\n' >> "$r/README.md"; allow "$r" '*.md' test-data
-expect glob-matches-readme "$r" "english: 3 files, 2 allowed, 1 findings" 1
+expect glob-matches-readme "$r" "english: 3 files, 2 excused, 1 findings" 1
 
 r=$(new_repo); mkdir -p "$r/reference"; printf '日本語\n' > "$r/reference/a.md"; allow "$r" 'reference/a.md' test-data
-expect reference-allowed "$r" "english: 3 files, 1 allowed, 1 findings" 1
+expect reference-allowed "$r" "english: 3 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); mkdir -p "$r/data/x"; printf 'Source: 出典\n' > "$r/data/x/README.md"; allow "$r" 'data/x/README.md' mext
-expect mext-other-readme "$r" "english: 3 files, 1 allowed, 1 findings" 1
+expect mext-other-readme "$r" "english: 3 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); mkdir -p "$r/data/mext-fct-2023"; printf 'Source: 出典\n' > "$r/data/mext-fct-2023/README.md"; allow "$r" 'data/mext-fct-2023/README.md' mext
-expect mext-fct-readme "$r" "english: 3 files, 1 allowed, 0 findings" 0
+expect mext-fct-readme "$r" "english: 3 files, 1 excused, 0 findings" 0
 
 r=$(new_repo); mkdir -p "$r/docs"; printf '日本語\n' > "$r/docs/concept.md"; allow "$r" docs/concept.md test-data
-expect concept-not-example "$r" "english: 3 files, 1 allowed, 1 findings" 1
+expect concept-not-example "$r" "english: 3 files, 1 excused, 1 findings" 1
 
 r=$(new_repo); mkdir -p "$r/docs"; printf '日本語\n' > "$r/docs/concept.md"; allow "$r" docs/concept.md ja-example
-expect concept-example "$r" "english: 3 files, 1 allowed, 0 findings" 0
+expect concept-example "$r" "english: 3 files, 1 excused, 0 findings" 0
 
 r=$(new_repo); printf '\x00\x01日本語\x00' > "$r/blob.bin"
-expect binary-skipped "$r" "english: 1 files, 0 allowed, 0 findings" 0
+expect binary-skipped "$r" "english: 1 files, 0 excused, 0 findings" 0
 
 r=$(mktemp -d); git -C "$r" init -q
-expect empty-input "$r" "english: 0 files, 0 allowed, 0 findings" 1
+expect empty-input "$r" "english: 0 files, 0 excused, 0 findings" 1
 
 prose() {
   local name=$1 file=$2 want=$3 got

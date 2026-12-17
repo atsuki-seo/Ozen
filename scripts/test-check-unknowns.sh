@@ -48,24 +48,24 @@ expect() {
 }
 
 fresh
-expect clean 0 '^unknowns: 1 sites, 0 unexcused, 0 stale$'
+expect clean 0 '^unknowns: 1 sites, 0 excused, 0 unexcused, 0 stale$'
 
 fresh
 printf 'static void drop(ozni_qty *q) {\n  q->known = false;\n}\n' >> "$r/core/src/sema.c"
-expect known-false 1 ' 1 unexcused, 0 stale$' "core/src/sema.c: drop: q->known = false;"
+expect known-false 1 ' 0 excused, 1 unexcused, 0 stale$' "core/src/sema.c: drop: q->known = false;"
 
 fresh
 printf 'static void reset(sema *s) {\n  s->servings = (ozni_qty){0};\n}\n' >> "$r/core/src/sema.c"
-expect zero-init 1 ' 1 unexcused, 0 stale$' "core/src/sema.c: reset: s->servings = (ozni_qty){0};"
+expect zero-init 1 ' 0 excused, 1 unexcused, 0 stale$' "core/src/sema.c: reset: s->servings = (ozni_qty){0};"
 
 fresh
 printf 'static void reset(sema *s) {\n  s->servings = (ozni_qty){0};\n}\n' >> "$r/core/src/sema.c"
 printf 'core/src/sema.c\ts->servings = (ozni_qty){0};\tthe servings of a dish start unknown\n' >> "$r/scripts/unknown-exceptions.txt"
-expect excused 0 '^unknowns: 2 sites, 0 unexcused, 0 stale$'
+expect excused 0 '^unknowns: 2 sites, 1 excused, 0 unexcused, 0 stale$'
 
 fresh
 printf 'core/src/sema.c\tq->known = false; // gone\tnothing matches it\n' >> "$r/scripts/unknown-exceptions.txt"
-expect stale 1 ' 0 unexcused, 1 stale$'
+expect stale-unknown-exceptions 1 '^unknowns: 1 sites, 0 excused, 0 unexcused, 1 stale$'
 
 fresh
 printf 'core/src/sema.c\ts->x = 1;\n' >> "$r/scripts/unknown-exceptions.txt"
