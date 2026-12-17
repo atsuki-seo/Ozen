@@ -113,7 +113,7 @@ def structure(r):
     references_into(r, "README links into the docs and plans folders",
                     r"\]\((https://github\.com/atsuki-seo/Ozen/(blob|tree)/[^/)]+/|\./|\.\./|/)?(docs|plans)(/|\)|#)", readme)
     references_into(r, "design and plan file names in README",
-                    r"docs/concept\.md|docs/prototype-report\.md|plans/ozen-[a-z-]+\.md", readme)
+                    r"docs/concept\.md|plans/ozen-[a-z-]+\.md", readme)
     references_into(r, "repository URLs into the docs and plans folders in README",
                     r"atsuki-seo/Ozen/(blob|tree)/[^/ )>]+/(docs|plans)\b", readme)
     references_into(r, "reference links into the docs and plans folders in README",
