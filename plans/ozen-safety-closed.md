@@ -545,6 +545,18 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   at evaluation (`TYP030`) are not counted. With `--options FILE` it is at `<options>:L:C`; a dependency's block puts
   it in the dependency's file. D11 changed `MATCH_RESULT` only (a dish's `food:`, a recipe's result type): a bare
   `Allergen` means any allergen, a mixture is judged by its whole kinds, and `-> Allergen<wheet>` is `TYP013`.
+- **Found by P2-4 and the sweep's mend.** The sweep maps a code to its name from the registry (`ozen check --format
+  json --emit definitions` on an empty file, once), so a cause relaxed by name is no missing cause; 15 `cause missing`
+  stay, every one in a dependency's files (until P3-1's `PKG015`), and 2 more in `packages/dep-shadow-std`.
+  `check_overrides` reports a declaration named as a std ingredient, of any kind, `NAM024` (`report_reserved`, new
+  `is_std_ingredient`) and keeps it, so its use gives `SAF008 [NAME, "NAM024"]`; `extend ingredient` makes no
+  definition, so S45 holds whatever `extends_group` is. Beyond §4.16: `decl/ingredient` (`ingredient Pork` is now
+  `NAM024`, every output but `debug ast` changes) and `decl/recipe`, `decl/menu`, `decl/axis-shape-user` (the folder's
+  build and render). `dish/ingredient-name` keeps `SAF008 ["Onion", "TYP029"]` beside its `NAM024` (a dish is no kind
+  of D8). §5.2's command of S105 also masks `infos=` (the removed `NAM006` changes the count). S100's break as written
+  (report the two at one span) is merged by the output; reporting the second at the name's span fails
+  `reserved-each-kind`. With every change of Phase 2, the sweep of Phase 2's kinds leaves `options-typo:diners` to
+  none and `shadow:*` to none.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
   and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
@@ -1497,7 +1509,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/defs/value-slots.ozen | * | the definitions list the diagnostic SAF008 safetyUnknown (D7, S29)
 - Changed output: tests/golden/dish/definitions.ozen | * | the definitions list the diagnostic SAF008 safetyUnknown (D7, S29)
 - Changed output: tests/golden/dish/food-undefined.ozen | * | gains SAF008 safetyUnknown ["FlatPlate", "TYP029"], ["Nosuch", "NAM001"] at the use of each food whose safety material the named error leaves unknown (D7, D8, D9)
-- Changed output: tests/golden/dish/ingredient-name.ozen | * | gains SAF008 safetyUnknown ["Onion", "TYP029"] at the use of each food whose safety material the named error leaves unknown (D7, D8, D9)
+- Changed output: tests/golden/dish/ingredient-name.ozen | * | dish Onion gives NAM024 ["Onion"], an error, in place of NAM006 (D12, S99), and SAF008 safetyUnknown ["Onion", "TYP029"] at the use of the food whose safety material the named error leaves unknown (D7, D8, D9)
 - Changed output: tests/golden/dish/name-out-of-place.ozen | * | gains SAF008 safetyUnknown ["Soup", "TYP029"] at the use of each food whose safety material the named error leaves unknown (D7, D8, D9)
 - Changed output: tests/golden/duplicates/bundle-refused | * | gains SAF008 safetyUnknown ["Clam", "NAM014"] at the use of each food whose safety material the named error leaves unknown (D7, D8, D9)
 - Changed output: tests/golden/duplicates/read-first-doneness.ozen | * | gains SAF008 safetyUnknown ["Hamhock", "NAM014"], ["Hamshank", "NAM014"] at the use of each food whose safety material the named error leaves unknown (D7, D8, D9)
@@ -1850,6 +1862,106 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/safety/requirement-allergen.ozen | debug.definitions | the definitions list the diagnostic SAF008 safetyUnknown (D7, S29) beside the change that the line of this context gives
 - Changed output: tests/golden/safety/requirement-allergen.ozen | render | the definitions list the diagnostic SAF008 safetyUnknown (D7, S29) beside the change that the line of this context gives
 - Changed output: tests/golden/silent/picks-undefined.ozen --entry lunch --options today | render | the definitions list the diagnostic SAF008 safetyUnknown (D7, S29) beside the change that the line of this context gives
+- Changed output: tests/golden/decl/axis-shape-user.ozen | * | the folder's decl/ingredient.ozen declares ingredient Pork, a std ingredient's name, so NAM024 ["Pork"] joins the diagnostics of the build and the render of the folder (D12, S42)
+- Changed output: tests/golden/decl/axis-shape-user.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | * | the input's ingredient Pork takes a std ingredient's name: NAM024 ["Pork"], an error, in place of NAM006 in every path but its debug ast (D12, S42)
+- Changed output: tests/golden/decl/ingredient.ozen | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/ingredient.ozen | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/menu.ozen | * | the folder's decl/ingredient.ozen declares ingredient Pork, a std ingredient's name, so NAM024 ["Pork"] joins the diagnostics of the build and the render of the folder (D12, S42)
+- Changed output: tests/golden/decl/menu.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/decl/recipe.ozen | * | the folder's decl/ingredient.ozen declares ingredient Pork, a std ingredient's name, so NAM024 ["Pork"] joins the diagnostics of the build and the render of the folder (D12, S42)
+- Changed output: tests/golden/decl/recipe.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/dish/ingredient-name.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | * | the project's ingredient Onion gives NAM024 ["Onion"], an error, in place of NAM006 and SAF008 ["Onion", "NAM024"] at its use; peel and Fatty keep NAM006 (D12, S42, S46)
+- Changed output: tests/golden/langitems/other-name-override.ozen | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/langitems/other-name-override.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | * | new golden: enum AllergenKind relaxed by --allow reservedName keeps its NAM024, now fixed, with SAF002 (D12, S47)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/reserved-fixed.ozen --allow reservedName | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | * | new golden: a project's ingredient Carrot gives NAM024 ["Carrot"] at the declaration, kept with SAF002 when relaxed by name or by NAM, and SAF008 ["Carrot", "NAM024"] at its use; extend ingredient Carrot gives none (D12, S42, S43, S45)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | * | new golden: a project's ingredient Carrot gives NAM024 ["Carrot"] at the declaration, kept with SAF002 when relaxed by name or by NAM, and SAF008 ["Carrot", "NAM024"] at its use; extend ingredient Carrot gives none (D12, S42, S43, S45)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow reservedName | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | * | new golden: a project's ingredient Carrot gives NAM024 ["Carrot"] at the declaration, kept with SAF002 when relaxed by name or by NAM, and SAF008 ["Carrot", "NAM024"] at its use; extend ingredient Carrot gives none (D12, S42, S43, S45)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/names/std-ingredient-reserved.ozen --allow NAM | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | * | new golden: a dependency's ingredient Pork without Hazard gives NAM024 ["Pork"] in the dependency and SAF008 ["Pork", "NAM024"] at the user's make of its recipe, kept when relaxed (D12, S44)
+- Changed output: tests/golden/packages/dep-shadow-std | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | * | new golden: a dependency's ingredient Pork without Hazard gives NAM024 ["Pork"] in the dependency and SAF008 ["Pork", "NAM024"] at the user's make of its recipe, kept when relaxed (D12, S44)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow reservedName | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | * | new golden: a dependency's ingredient Pork without Hazard gives NAM024 ["Pork"] in the dependency and SAF008 ["Pork", "NAM024"] at the user's make of its recipe, kept when relaxed (D12, S44)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/packages/dep-shadow-std --allow NAM | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | * | the input's Egg is renamed HouseEgg, since a std ingredient's name is now NAM024 and the golden checks the allergen bowl, not the override; its NAM006 line leaves (D12, S105)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen --entry lunch --kitchen home --options today | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-bowl.ozen | * | the input's Egg is renamed HouseEgg, since a std ingredient's name is now NAM024 and the golden checks the allergen bowl, not the override; its NAM006 line leaves (D12, S105)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | * | the input's Egg is renamed HouseEgg, since a std ingredient's name is now NAM024 and the golden checks the allergen bowl, not the override; its NAM006 line leaves (D12, S105)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | check.emit-definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | check.emit-all | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | check.mask-bindings | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | check.mask-bindings-types | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | check.mask-golden-json | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | debug.definitions | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen --entry lunch --options today | render | the change of this context's line of every path, beside the definitions that list SAF008 safetyUnknown (D7, S29)
+- Changed output: tests/golden/safety/allergen-in-portion.ozen | * | the input's Egg is renamed HouseEgg, since a std ingredient's name is now NAM024 and the golden checks the allergen bowl, not the override; its NAM006 line leaves (D12, S105)
 
 ---
 
