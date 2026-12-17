@@ -42,7 +42,7 @@ G-REPO-SETUP	lint	all	-	python3 -B scripts/check-gates.py lists	^lists: ([1-9][0
 G-REPO-SETUP	lint	all	-	python3 -B scripts/check-gates.py workflows	^workflows: ([1-9][0-9]*) jobs, 0 findings$	^[^ ]+: |^Traceback|Error
 G-REPO-RULES-COUNT	lint	all	-	python3 -B scripts/check-gates.py rules	^rules: ([1-9][0-9]*) wants, 0 findings$	^[^ ]+: |^Traceback|Error
 G-REPO-WORKFLOWS	lint2,checks	all	py:yaml	python3 -B scripts/rules_repo.py workflows	^workflows: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget	^lint-budget: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget 20000	^lint-budget: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-RULESYNC	agents	all	node,npx	python3 -B scripts/rules_repo.py rulesync	^rulesync: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-RELEASE-PUBLISHED	publish	all	gh	python3 -B scripts/rules_repo.py release-published	^release-published: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: ([1-9][0-9]*) items, 0 failed$	^FAIL 

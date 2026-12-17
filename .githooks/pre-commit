@@ -27,7 +27,14 @@ mkdir "$work/tree" || exit 1
 export GIT_DIR=$gitdir GIT_WORK_TREE=$work/tree GIT_INDEX_FILE=$work/index
 git checkout-index -a --prefix="$work/tree/" || exit 1
 git update-index -q --refresh >/dev/null
-if out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1); then
+out=$("$work/tree/scripts/goals.sh" --root "$work/tree" --lint 2>&1)
+lint=$?
+budget=${OZEN_LINT_BUDGET_MS:-10000}
+ms=$(tail -n 1 <<< "$out" | sed -nE 's/^lint: [0-9]+ goals, ([0-9]+) ms$/\1/p')
+if [ -n "$ms" ] && [ "$ms" -gt "$budget" ]; then
+  echo "pre-commit: the lint took $ms ms, over the budget of $budget ms; move a goal to lint2 or CI (docs/gates.md)" >&2
+fi
+if [ "$lint" -eq 0 ]; then
   grep -E '^goal .*: skipped ' <<< "$out" >&2
   [ -x "$work/tree/scripts/check-selftests.sh" ] || exit 0
   mapfile -t staged < <(git diff --cached --name-only HEAD 2>/dev/null || git ls-files)

@@ -10,7 +10,6 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rulelib  # noqa: E402
@@ -197,6 +196,11 @@ def workflows(r):
     d = yaml.safe_load(rulelib.read(c, ""))
     rel = yaml.safe_load(rulelib.read(f, ""))
     ag = yaml.safe_load(rulelib.read(a, ""))
+    agents = raw(ag.get("jobs") or {}, "agents")
+    lint = [i for i, st in enumerate(agents) if str(st.get("run", "")).strip() == "bash scripts/goals.sh --lint"]
+    job = [i for i, st in enumerate(agents) if str(st.get("run", "")).strip() == "bash scripts/goals.sh --job agents"]
+    r.want("agents: one lint step, before the job's goals, which read its time from out/goals/lint-time.txt",
+           len(lint) == 1 and len(job) == 1 and lint[0] < job[0], "lint %s, job %s" % (lint, job))
     on = d.get("on", d.get(True)) or {}
     push = on.get("push") or {}
     jobs = d.get("jobs") or {}
@@ -273,15 +277,20 @@ def workflows(r):
     r.eq("release: publish waits for every build", "[linux, macos, wasm]", "\n".join(needs))
 
 
-def lint_budget(r, budget_ms="60000"):
-    start = time.monotonic()
-    out, status = rulelib.run(["scripts/goals.sh", "--lint"])
-    ms = int((time.monotonic() - start) * 1000)
-    goals = rulelib.count(r"^goal \S+: (?:pass|FAIL) ", out)
-    if not r.want("lint goals", status == 0, "exit %d" % status if status else "%d goals" % goals, of=goals):
-        for l in [l for l in out.split("\n") if l.strip()][:40]:
-            print("      | " + l)
-    r.want("lint time <= %s ms (%d ms)" % (budget_ms, ms), ms <= int(budget_ms))
+def lint_budget(r, limit_ms):
+    """The time of the lint's one run of this commit, which the lint writes to out/goals/lint-time.txt."""
+    path = "out/goals/lint-time.txt"
+    text = rulelib.lines(path)
+    if not text:
+        r.want("%s: missing; scripts/goals.sh --lint writes it" % path, False, of=0)
+        return
+    m = re.fullmatch(r"lint: ([0-9]+) goals, ([0-9]+) ms", text[1] if len(text) > 1 else "")
+    if not m:
+        r.want("lint line", False, "'%s'" % (text[1] if len(text) > 1 else ""))
+        return
+    r.want("%s names HEAD" % path, text[0] == git_out("rev-parse", "HEAD").strip(), text[0])
+    r.want("lint goals", True, "%s goals" % m.group(1), of=int(m.group(1)))
+    r.want("lint time <= %s ms (%s ms)" % (limit_ms, m.group(2)), int(m.group(2)) <= int(limit_ms))
 
 
 # ---- rulesync ----

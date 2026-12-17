@@ -32,7 +32,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Check commit addresses
         run: bash scripts/goals.sh G-REPO-NOREPLY
-      - name: Run the lint goals (gates lint and lint2 of ci/goals.tsv) on the commits of the push
+      - name: Run the lint goals (gates lint and lint2 of ci/goals.tsv) on the commits of the push; they write their time to out/goals/lint-time.txt
         env:
           OZEN_PUSH_RANGE: ${{ github.event.before }}..${{ github.sha }}
         run: bash scripts/goals.sh --lint

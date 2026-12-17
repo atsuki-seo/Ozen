@@ -9,12 +9,14 @@ import sys
 import concurrent.futures
 import json
 import tempfile
+import time
 
 TABLE = "ci/goals.tsv"
 JOBS = "ci/jobs.txt"
 TIERS = ("all", "maintainer")
 CCFGS = ("core-gcc-debug-san", "core-clang-debug-san", "core-gcc-release", "core-clang-release")
 DETAIL_LINES = int(os.environ.get("OZEN_DETAIL_LINES", "40"))
+LINT_TIME = "out/goals/lint-time.txt"
 
 
 class Check:
@@ -254,8 +256,10 @@ def base_tools_present(here):
 
 
 def run_ids(runner, ids, opts, tier2=(), results=None, logdir=None):
+    """The exit status, and the number of goals that ran (passed or failed)."""
     status = 0
     passed = 0
+    ran = 0
     left = 0
     for goal in ids:
         skip_missing = opts.skip_missing
@@ -284,6 +288,7 @@ def run_ids(runner, ids, opts, tier2=(), results=None, logdir=None):
         if st.startswith("skip:"):
             print("%s skipped" % goal if opts.summary else "goal %s: skipped (need %s)" % (goal, st[5:]))
             continue
+        ran += 1
         if st == "pass":
             passed += 1
             print("%s pass" % goal if opts.summary else "goal %s: pass (%d checks)" % (goal, n))
@@ -298,7 +303,17 @@ def run_ids(runner, ids, opts, tier2=(), results=None, logdir=None):
     if passed == 0 and status == 0 and not (tier2 and in_ci() and left):
         print("goals: no goal passed")
         status = 1
-    return status
+    return status, ran
+
+
+def write_lint_time(ran, ms):
+    """The lint's last line, kept with HEAD's SHA for G-REPO-LINT-BUDGET, which reads it instead of running the lint."""
+    line = "lint: %d goals, %d ms" % (ran, ms)
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    os.makedirs(os.path.dirname(LINT_TIME), exist_ok=True)
+    with open(LINT_TIME, "w", encoding="utf-8") as fh:
+        fh.write("%s\n%s\n" % (head, line))
+    print(line)
 
 
 def gh_json(args):
@@ -366,8 +381,9 @@ def artifact(run, name):
 
 
 def push_local(runner, opts, here):
-    """The push class here: the four builds in a worktree of HEAD, then each push-class goal, the self-tests of
-    the gate and wasm jobs, and the lint with the push range."""
+    """The push class here: the four builds in a worktree of HEAD, the lint with the push range, which writes the
+    lint's time that G-REPO-LINT-BUDGET reads, then each push-class goal and the self-tests of the gate and wasm
+    jobs."""
     goals = [g for g in runner.order
              if any(runner.jobs.get(x, ("", ""))[1] == "push" for x in runner.by[g][0].gates if x in runner.jobs)]
     if not goals:
@@ -436,6 +452,15 @@ def push_local(runner, opts, here):
                 print("FAIL build " + c)
                 for l in open(log, encoding="utf-8", errors="replace").read().split("\n")[-20:]:
                     print("      | " + l)
+        log = os.path.join(logs, "lint.log")
+        with open(log, "w") as fh:
+            st = subprocess.run(["scripts/goals.sh", "--root", t, "--lint"], cwd=t, stdout=fh, stderr=subprocess.STDOUT,
+                                env=dict(env, OZEN_PUSH_RANGE="origin/main..HEAD")).returncode
+        report("lint", "pass" if st == 0 else "fail", log)
+        for l in open(log, encoding="utf-8", errors="replace"):
+            m = re.match(r"^goal (G-[A-Z0-9-]+): skipped \(need (.*)\)$", l.strip())
+            if m:
+                notrun.append("not run: %s in the lint (need %s)" % (m.group(1), m.group(2)))
         if "G-CORE-BUILD" in goals:
             g, log = run_one("G-CORE-BUILD")
             report(g, goal_status(g, log), log)
@@ -454,15 +479,6 @@ def push_local(runner, opts, here):
                 parts = l.split(None, 2)
                 if parts[:1] == ["skip:"] and len(parts) == 3:
                     notrun.append("not run: self-test %s of %s %s" % (parts[1], job, parts[2].strip()))
-        log = os.path.join(logs, "lint.log")
-        with open(log, "w") as fh:
-            st = subprocess.run(["scripts/goals.sh", "--root", t, "--lint"], cwd=t, stdout=fh, stderr=subprocess.STDOUT,
-                                env=dict(env, OZEN_PUSH_RANGE="origin/main..HEAD")).returncode
-        report("lint", "pass" if st == 0 else "fail", log)
-        for l in open(log, encoding="utf-8", errors="replace"):
-            m = re.match(r"^goal (G-[A-Z0-9-]+): skipped \(need (.*)\)$", l.strip())
-            if m:
-                notrun.append("not run: %s in the lint (need %s)" % (m.group(1), m.group(2)))
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", t], capture_output=True)
         shutil.rmtree(w, ignore_errors=True)
@@ -473,6 +489,7 @@ def push_local(runner, opts, here):
 
 
 def main(argv=None):
+    start = time.monotonic()
     ap = argparse.ArgumentParser(prog="scripts/goals.sh")
     ap.add_argument("--root")
     ap.add_argument("--list", action="store_true")
@@ -539,10 +556,13 @@ def main(argv=None):
         return 1
     sys.stdout.flush()
     try:
-        return run_ids(runner, ids, opts, tier2, results, logdir)
+        status, ran = run_ids(runner, ids, opts, tier2, results, logdir)
     finally:
         if results:
             results.close()
+    if opts.lint:
+        write_lint_time(ran, int((time.monotonic() - start) * 1000))
+    return status
 
 
 if __name__ == "__main__":
