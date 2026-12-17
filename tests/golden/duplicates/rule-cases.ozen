@@ -1,0 +1,47 @@
+// args: check --kitchen home --options today
+// args: check --format json --kitchen home --options today
+trait Muddy
+trait Sandy
+trait Dusty
+dirt mud : Muddy
+dirt sand : Sandy
+dirt dust : Dusty
+rule afterMuddy after Muddy: none, none before RawEdible, wash before RawEdible
+rule afterSandy after Sandy: rinse, wash
+rule after Dusty: none, wash before sameTool, wash before  sameTool
+ingredient Turnip : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  leaves: mud
+}
+ingredient Nori : Vegetable {
+  axes: form, surface, temp
+  initial: { temp: room }
+  props {
+    minDoneness: raw
+  }
+}
+action mark(x: Food) -> x {
+  uses hands, CuttingSurface; takes 1 min
+  leaves: x on CuttingSurface
+  waits: true
+}
+action garnish(x: Food<RawEdible>, prev: Food? = none) -> x {
+  uses hands, CuttingSurface; takes 1 min
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+  }
+}
+recipe noriAfterMud {
+  ingredients {
+    turnip: Turnip 100 g
+    nori: Nori 10 g
+  }
+  let marked = mark(turnip)
+  let topped = garnish(nori, marked)
+}
+options today {
+  cooks: 1
+}
