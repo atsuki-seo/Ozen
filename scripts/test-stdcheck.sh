@@ -191,7 +191,7 @@ L=(python3 -B "$tools/lists.py" "$root/spec/coverage/concept-lists.yaml" "$root/
 expect lists-ok ' 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' "${L[@]}" "$work/defs.json"
 mutate drop-vessel
 expect lists-missing ' 1 missing;' "${L[@]}" "$work/m.json"
-expect static-ok ' 0 naming, 0 provisional-point, 0 fct-inline, 0 capability-unprovided, 0 min-doneness-missing$' python3 -B "$tools/static.py" "$work/defs.json"
+expect static-ok ' 0 naming, 0 provisional-point, 0 fct-inline, 0 fct-unknown, 0 capability-unprovided, 0 min-doneness-missing$' python3 -B "$tools/static.py" "$work/defs.json"
 mutate upper-action
 expect static-naming ' 1 naming,' python3 -B "$tools/static.py" "$work/m.json"
 mutate provisional-point
@@ -202,6 +202,13 @@ mutate unprovided
 expect static-unprovided ' 1 capability-unprovided,' python3 -B "$tools/static.py" "$work/m.json"
 mutate min-doneness-missing
 expect static-min-doneness ' 1 min-doneness-missing$' python3 -B "$tools/static.py" "$work/m.json"
+csv=$root/data/mext-fct-2023/refuse.csv
+grep -v '^12004,' "$csv" > "$work/fct.csv"
+expect_exit fct-unknown 1 ' 1 fct-unknown,' 'fct-unknown: ingredients.Egg.props.refuse 12004' \
+  python3 -B "$tools/static.py" --fct "$work/fct.csv" "$work/defs.json"
+head -n 1 "$csv" > "$work/fct.csv"
+expect_exit fct-empty-csv 1 " $(grep -o 'fct(mextFct2023' "$work/defs.json" | wc -l) fct-unknown," '' \
+  python3 -B "$tools/static.py" --fct "$work/fct.csv" "$work/defs.json"
 expect provenance-ok ' 0 without source$' python3 -B "$tools/provenance.py" "$work/defs.json"
 mutate no-source
 expect provenance-missing ' 1 without source$' python3 -B "$tools/provenance.py" "$work/m.json"
