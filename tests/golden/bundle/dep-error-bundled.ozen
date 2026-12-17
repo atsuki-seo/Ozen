@@ -1,0 +1,31 @@
+// args: check
+// args: check --allow NAM
+bundle {
+  std: "0.1.0"
+  estimates: "0.1.0"
+  entry: dinner
+  from: book "1.0.0"
+  from: butcher "1.0.0"
+}
+
+module butcher.meat {
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+recipe hamSlices {
+  ingredients { ham: Ham 200 g }
+  let sliced = cut(ham, style: slice)
+}
+}
+
+module book.menus.dinner {
+import butcher.meat.{hamSlices}
+
+menu dinner(people: 1) {
+  let sliced = make hamSlices
+  serve main {
+    plate perPerson on Platter { sliced }
+  }
+}
+}
