@@ -55,3 +55,18 @@ recipe soup(servings: 2) {
 Phrases are layered as `std`, then the dependencies, then the project's own
 `phrases/<lang>.ftl`; a missing phrase falls back to English and then to
 a name made from the identifier. The phrases of `std` are in [`phrases/`](../phrases/).
+
+A phrase's key is the kind of the definition and its name in kebab case: `ingredient-buri`,
+`action-cut`, `diag-unended`. A part of an ingredient takes `ingredient-TYPE-PART`
+(`ingredient-buri-collar`) when there is one, and otherwise the ingredient's phrase and the
+part's. `--lang` is `ja` (the default) or `en`; `--stage` (`adult` by default) and `--dialect`
+(`kanto` by default) choose among the variants of a name, such as the names of a fish by its
+size and region. `node renderers/tools/phrases-check.mjs` reports the actions without a phrase
+and the arguments of a phrase that are not in the action's signature.
+
+## Texts
+
+The recipe text makes one sentence of the steps done one after another on the same food, as
+in the example above. The schedule heads each course `Serve NAME (TIME)`; the work done between
+courses, which needs no cook, goes under `During the meal`, and the work before the first
+course is split into `Preparation` and `Cooking` at 30 minutes before it is served.
