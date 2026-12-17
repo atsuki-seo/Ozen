@@ -72,6 +72,10 @@ r=$(new_repo); commit "$r" "read $personal/notes"
 expect personal-line "$r" 1 "^[0-9a-f]+ notes.txt: a personal path: read $personal/notes\$" HEAD~1..HEAD
 r=$(new_repo); commit "$r" hello "copied from $personal"
 expect personal-message "$r" 1 "^[0-9a-f]+ message: a personal path: copied from $personal\$" HEAD~1..HEAD
+r=$(new_repo); commit "$r" "G-X"$'\t'"lint"$'\t'"cat $personal/x"
+expect personal-after-tab "$r" 1 "^[0-9a-f]+ notes.txt: a personal path: G-X"$'\t'"lint"$'\t'"cat $personal/x\$" HEAD~1..HEAD
+r=$(new_repo); commit "$r" "G-X"$'\t'"lint"$'\t'"mail $other"
+expect address-after-tab "$r" 1 "^[0-9a-f]+ notes.txt: an address that no line allows: $other\$" HEAD~1..HEAD
 checker=$(with_personal)
 r=$(new_repo); commit "$r" hello
 expect personal-empty-list "$r" 2 '^push-range: .*/personal-patterns.txt: no pattern$' HEAD~1..HEAD
