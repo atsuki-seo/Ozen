@@ -1,0 +1,30 @@
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+info SAF002 fixedSeverity deps/broken/package.ozen:1:1-1:1 args=["SYN"]: fixed severity
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity deps/broken/package.ozen:1:1-1:1 args=["SYN"]: fixed severity
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity deps/broken/package.ozen:1:1-1:1 args=["SYN"]: fixed severity
+error SYN003 unexpectedToken deps/broken/pantry.ozen:4:19-4:20 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=1
+exit 1

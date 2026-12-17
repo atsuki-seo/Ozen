@@ -1,0 +1,9 @@
+check --entry brokenLunch --options wheatFree
+check --entry brokenLunch
+debug schedule --entry brokenLunch --kitchen home --options wheatFree
+check --entry brokenLunch --options wheatFree --allow NAM
+check --entry brokenLunch --allow NAM
+debug schedule --entry brokenLunch --kitchen home --options wheatFree --allow NAM
+check --entry brokenLunch --options wheatFree --allow SYN
+check --entry brokenLunch --allow SYN
+debug schedule --entry brokenLunch --kitchen home --options wheatFree --allow SYN

@@ -1,0 +1,26 @@
+import broken.pantry.{Bacon}
+
+recipe baconSlices {
+  ingredients { bacon: Bacon 100 g }
+  let sliced = cut(bacon, style: slice)
+}
+recipe salad {
+  ingredients { cabbage: Cabbage 100 g }
+  let chopped = cut(cabbage, style: roughChop)
+}
+menu brokenLunch(people: 1) {
+  let main = make baconSlices
+  let side = make salad
+  serve main {
+    plate perPerson on Platter { main, side }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}

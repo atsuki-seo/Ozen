@@ -1,0 +1,5 @@
+ingredient Bacon : Meat, Hazard, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  leaves: rawMeat 2
+}
