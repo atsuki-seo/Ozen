@@ -1,0 +1,5 @@
+error NAM014 duplicateArgument variants.ozen:14:3-17:4 args=["steamRice", "variant"]: duplicate argument
+result error errors=1 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["variants.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":14,"column":3},"end":{"line":17,"column":4}},"args":["steamRice","variant"],"related":[],"fixes":[]}]}
+exit 1

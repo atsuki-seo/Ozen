@@ -1,0 +1,18 @@
+// args: check
+// args: check --format json
+action steamRice(x: Food) -> x<doneness: done> {
+  uses hands
+  takes 1 min
+  variant pot {
+    uses HeatSource<stovetop>, Pot
+    takes 25 min
+  }
+  variant cooker {
+    uses RiceCooker
+    takes 40 min
+  }
+  variant pot {
+    uses HeatSource<stovetop>, Pot
+    takes 30 min
+  }
+}

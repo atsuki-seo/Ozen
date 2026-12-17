@@ -2,6 +2,7 @@ info ASM002 noPlating untaken-annotation.ozen:2:8-2:12 args=["main"]: no plating
 info ASM004 unlimitedEquipment untaken-annotation.ozen:2:8-2:12: unlimited equipment
 info SCH009 criticalPath untaken-annotation.ozen:2:8-2:12 args=["180 s"]: critical path
 error NAM011 unknownUnit untaken-annotation.ozen:8:62-8:68 args=["nope"]: unknown unit
+error NAM014 duplicateArgument untaken-annotation.ozen:8:70-8:86 args=["fig", "useWithin"]: duplicate argument
 error NAM001 undefined untaken-annotation.ozen:8:81-8:85 args=["nope"]: undefined
 error TYP017 annotationTarget untaken-annotation.ozen:8:87-8:104 args=["vessel"]: annotation target
 error TYP015 type untaken-annotation.ozen:8:95-8:103 args=["Name", "Value"]: type
@@ -9,5 +10,5 @@ error NAM017 unknownDiagnostic untaken-annotation.ozen:9:35-9:42 args=["nope(1)"
 error NAM017 unknownDiagnostic untaken-annotation.ozen:9:44-9:51 args=["wash(3)"]: unknown diagnostic
 info ASM007 provisionalValue untaken-annotation.ozen:11:18-11:28 args=["wash"]: provisional value
 error SAF001 undercooked untaken-annotation.ozen:11:18-11:28 args=["Rice", "raw"]: undercooked
-result error errors=7 warnings=0 infos=4
+result error errors=8 warnings=0 infos=4
 exit 1

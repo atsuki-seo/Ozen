@@ -1,0 +1,6 @@
+error NAM014 duplicateArgument bundle-header.ozen:6:3-6:13 args=["bundle", "entry"]: duplicate argument
+error NAM014 duplicateArgument bundle-header.ozen:8:3-8:21 args=["bundle", "book"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":"nosuch","files":["bundle-header.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":6,"column":3},"end":{"line":6,"column":13}},"args":["bundle","entry"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":8,"column":3},"end":{"line":8,"column":21}},"args":["bundle","book"],"related":[],"fixes":[]}]}
+exit 1

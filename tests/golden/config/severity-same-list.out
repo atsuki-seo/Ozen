@@ -1,4 +1,5 @@
 error LIN006 unended severity-same-list.ozen:6:17-6:21 args=["rest", "Rice"]: unended
 error SAF001 undercooked severity-same-list.ozen:7:16-7:29 args=["Rice", "raw"]: undercooked
-result error errors=2 warnings=0 infos=0
+error NAM014 duplicateArgument severity-same-list.ozen:10:19-10:26 args=["Options", "unended"]: duplicate argument
+result error errors=3 warnings=0 infos=0
 exit 1

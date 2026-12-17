@@ -1,0 +1,16 @@
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: duplicate argument
+warning EST009 incompleteModel fields-ingredient-heating.ozen:17:7-17:13 args=["Burdock", "simmer", "heatUp"]: incomplete model
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: duplicate argument
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=4 warnings=1 infos=0
+exit 1
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:11:9-11:22 args=["Burdock", "heatUp"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:13:9-13:17 args=["Burdock", "at"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:15:9-15:23 args=["Burdock", "soften"]: duplicate argument
+error NAM014 duplicateArgument fields-ingredient-heating.ozen:17:7-19:8 args=["Burdock", "simmer"]: duplicate argument
+result error errors=4 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["fields-ingredient-heating.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":4,"warnings":1,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":11,"column":9},"end":{"line":11,"column":22}},"args":["Burdock","heatUp"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":13,"column":9},"end":{"line":13,"column":17}},"args":["Burdock","at"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":15,"column":9},"end":{"line":15,"column":23}},"args":["Burdock","soften"],"related":[],"fixes":[]},{"code":"EST009","name":"incompleteModel","category":"EST","severity":"warning","defaultSeverity":"warning","span":{"file":0,"start":{"line":17,"column":7},"end":{"line":17,"column":13}},"args":["Burdock","simmer","heatUp"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":17,"column":7},"end":{"line":19,"column":8}},"args":["Burdock","simmer"],"related":[],"fixes":[]}]}
+exit 1

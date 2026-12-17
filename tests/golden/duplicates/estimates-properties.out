@@ -1,0 +1,15 @@
+info EST007 estimatesOverride estimates-properties.ozen:4:1-4:70 args=["riseTime", "estimates.prelude"]: estimates override
+error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: duplicate argument
+info EST007 estimatesOverride estimates-properties.ozen:5:1-5:95 args=["evaporationRate", "estimates.prelude"]: estimates override
+error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: duplicate argument
+info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=2 warnings=0 infos=3
+exit 1
+error NAM014 duplicateArgument estimates-properties.ozen:4:55-4:68 args=["riseTime", "low"]: duplicate argument
+error NAM014 duplicateArgument estimates-properties.ozen:5:72-5:93 args=["evaporationRate", "medium"]: duplicate argument
+info SCH009 criticalPath estimates-properties.ozen:6:8-6:12 args=["3900 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["estimates-properties.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":3},"diagnostics":[{"code":"EST007","name":"estimatesOverride","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":4,"column":1},"end":{"line":4,"column":70}},"args":["riseTime","estimates.prelude"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":4,"column":55},"end":{"line":4,"column":68}},"args":["riseTime","low"],"related":[],"fixes":[]},{"code":"EST007","name":"estimatesOverride","category":"EST","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":5,"column":1},"end":{"line":5,"column":95}},"args":["evaporationRate","estimates.prelude"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":5,"column":72},"end":{"line":5,"column":93}},"args":["evaporationRate","medium"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":6,"column":8},"end":{"line":6,"column":12}},"args":["3900 s"],"related":[],"fixes":[]}]}
+exit 1

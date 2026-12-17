@@ -1,0 +1,7 @@
+info SCH009 criticalPath let-names.ozen:3:8-3:12 args=["30 s"]: critical path
+error NAM014 duplicateArgument let-names.ozen:7:14-7:18 args=["eggs", "yolk"]: duplicate argument
+error NAM001 undefined let-names.ozen:7:45-7:56 args=["separateEgg"]: undefined
+result error errors=2 warnings=0 infos=1
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["let-names.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":8},"end":{"line":3,"column":12}},"args":["30 s"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":14},"end":{"line":7,"column":18}},"args":["eggs","yolk"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":45},"end":{"line":7,"column":56}},"args":["separateEgg"],"related":[],"fixes":[]}]}
+exit 1

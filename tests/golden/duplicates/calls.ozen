@@ -1,0 +1,20 @@
+// args: check
+// args: check --format json
+recipe broth(servings: Count = 2, salt: Mass = 1 g) {
+  ingredients {
+    water: 500 ml
+  }
+  let hot = water |> simmer(5 min, time: 6 min)
+  let warm = water |> simmer(5 min, heat: low, heat: high)
+}
+menu lunch {
+  let soup = make broth(servings: 2, servings: 3)
+  let other = make broth(2, servings: 3)
+  serve main {
+    plate perPerson on Bowl { soup, other }
+  }
+}
+ingredient Radish : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room, form: pieces(style: dice, style: slice) }
+}

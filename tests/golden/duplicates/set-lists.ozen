@@ -1,0 +1,47 @@
+// args: check
+// args: check --format json
+trait Hairy
+trait Pungent : Vegetable, Vegetable {
+  modes: stovetop, stovetop
+}
+kind Skillet : Tool, Tool
+vessel Saucer : FlatPlate, FlatPlate
+dirt grease : Soiled, Soiled
+ingredient Shallot : Vegetable, Allergen<egg>, Allergen< egg > {
+  axes: doneness, form, doneness, surface, temp
+  initial: { temp: room }
+  leaves: soil, soil
+  parts {
+    skin
+    bulb {
+      extends: skin, skin
+      traits: Hairy, Hairy
+    }
+  }
+}
+action render(x: Food) -> x<doneness: done> {
+  uses Pot
+  takes 10 min
+  separates: oil, oil
+  absorbs: water, water
+}
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  smallTools: [Peeler, Whisk, Peeler]
+}
+options lunch {
+  diners: [Diner { allergies: [wheat, egg, wheat], picks: [soup, soup] }]
+  allow: [unended, unended]
+  warn: [vagueAmount, vagueAmount]
+  deny: [doubleUse, doubleUse]
+  prefer: [fewerWashes, fewerWashes]
+}
+recipe shallots {
+  ingredients {
+    shallot: Shallot 2 pcs
+  }
+  let peeled = shallot |> peel @allow(unended, unended) @warn(vagueAmount, vagueAmount)
+  let sliced = peeled |> cut(slice, 2 mm) @deny(doubleUse, doubleUse) @expect(unended, unended)
+}

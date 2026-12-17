@@ -1,0 +1,15 @@
+// args: check
+// args: check --format json
+action poach(x: Food) -> x<doneness: done> {
+  uses Pot
+  takes 10 min
+  variant gentle {
+    uses Pot
+    uses hands, Pot
+    takes 15 min
+    takes 20 min
+    leaves: starch on Pot
+    leaves: oil on Pot
+    leaves: starch on Pot
+  }
+}

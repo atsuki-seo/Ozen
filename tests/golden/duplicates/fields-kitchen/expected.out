@@ -1,0 +1,16 @@
+error NAM014 duplicateArgument home.ozen:5:3-7:4 args=["home", "places"]: duplicate argument
+error NAM014 duplicateArgument home.ozen:11:3-13:4 args=["home", "tools"]: duplicate argument
+error NAM014 duplicateArgument home.ozen:17:3-19:4 args=["home", "tableware"]: duplicate argument
+error NAM014 duplicateArgument home.ozen:23:3-25:4 args=["home", "calibration"]: duplicate argument
+error NAM014 duplicateArgument home.ozen:27:3-27:22 args=["home", "smallTools"]: duplicate argument
+result error errors=5 warnings=0 infos=0
+exit 1
+error NAM014 duplicateArgument <kitchen>:5:3-7:4 args=["home", "places"]: duplicate argument
+error NAM014 duplicateArgument <kitchen>:11:3-13:4 args=["home", "tools"]: duplicate argument
+error NAM014 duplicateArgument <kitchen>:17:3-19:4 args=["home", "tableware"]: duplicate argument
+error NAM014 duplicateArgument <kitchen>:23:3-25:4 args=["home", "calibration"]: duplicate argument
+error NAM014 duplicateArgument <kitchen>:27:3-27:22 args=["home", "smallTools"]: duplicate argument
+result error errors=5 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":null,"files":["tea.ozen","<kitchen>"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":5,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":5,"column":3},"end":{"line":7,"column":4}},"args":["home","places"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":11,"column":3},"end":{"line":13,"column":4}},"args":["home","tools"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":17,"column":3},"end":{"line":19,"column":4}},"args":["home","tableware"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":23,"column":3},"end":{"line":25,"column":4}},"args":["home","calibration"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":27,"column":3},"end":{"line":27,"column":22}},"args":["home","smallTools"],"related":[],"fixes":[]}]}
+exit 1

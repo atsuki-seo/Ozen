@@ -1,0 +1,6 @@
+// args: check
+// args: check --format json
+dish Broth {
+  liquid: true
+  concentration { Salt: 0.5..1 %, Salt: 1..2 % }
+}

@@ -1,0 +1,6 @@
+error NAM014 duplicateArgument type-fields.ozen:5:3-5:20 args=["GrillSpec", "grates"]: duplicate argument
+error NAM014 duplicateArgument type-fields.ozen:7:47-7:61 args=["grill", "height"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["type-fields.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":5,"column":3},"end":{"line":5,"column":20}},"args":["GrillSpec","grates"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":7,"column":47},"end":{"line":7,"column":61}},"args":["grill","height"],"related":[],"fixes":[]}]}
+exit 1

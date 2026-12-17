@@ -1,0 +1,8 @@
+// args: check
+// args: check --format json
+recipe eggs {
+  ingredients {
+    egg: 2 pcs
+  }
+  let (yolk, yolk, white) = egg |> crack |> separateEgg
+}

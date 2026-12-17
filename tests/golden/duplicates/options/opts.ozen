@@ -1,0 +1,26 @@
+options lunch {
+  diners: [Diner { allergies: [wheat] }]
+  diners: [Diner {}]
+  cooks: 1
+  cooks: 2
+  servings: 2
+  servings: 3
+  serveAt: 60 min
+  serveAt: 90 min
+  cleanup: none
+  cleanup: afterMeal
+  prefer: [fewerWashes]
+  prefer: [lessWaiting]
+  strict: off
+  strict: on
+  estimates: on
+  estimates: off
+  longWait: 30 min
+  longWait: 40 min
+  allow: [unended]
+  allow: [vagueAmount]
+  warn: [doubleUse]
+  warn: [effectLost]
+  deny: [densityMissing]
+  deny: [stateRequired]
+}

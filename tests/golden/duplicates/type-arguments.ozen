@@ -1,0 +1,24 @@
+// args: check
+// args: check --format json
+ingredient Wheatcake : Grain, Allergen<kind: wheat, kind: egg> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Eggcake : Grain, Allergen<wheat, kind: egg> {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+dish Stew {
+  food: Mixture<contains Onion<doneness: raw, doneness: done>>
+}
+action sear(x: Food<doneness: raw, doneness: raw>) -> x<browning: light, browning: golden> {
+  uses hands, FryingPan<heated: low, heated: high>
+  takes 2 min
+}
+recipe searedOnion {
+  ingredients {
+    onion: Onion<doneness: raw, doneness: done, surface has wet, surface has wet> 1 pcs
+  }
+  let seared = onion |> sear
+  let bought = buy Onion<temp: room, temp: chilled> 1 pcs
+}

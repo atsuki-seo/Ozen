@@ -1,5 +1,6 @@
 error NAM023 unknownField unknown-field.ozen:3:3-3:9 args=["dish", "liquid"]: unknown field
 error NAM023 unknownField unknown-field.ozen:4:3-4:7 args=["dish", "salt"]: unknown field
+error NAM014 duplicateArgument unknown-field.ozen:5:3-5:15 args=["Soup", "liquid"]: duplicate argument
 info SCH009 criticalPath unknown-field.ozen:7:8-7:12 args=["120 s"]: critical path
-result error errors=2 warnings=0 infos=1
+result error errors=3 warnings=0 infos=1
 exit 1

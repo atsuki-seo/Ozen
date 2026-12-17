@@ -1,0 +1,14 @@
+// args: check
+// args: check --format json
+recipe stew {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    onion: 2 pcs
+  }
+  ingredients {
+    carrot: 2 pcs
+    potato: 1 pcs
+  }
+  let mixed = mix([onion, carrot, potato])
+}

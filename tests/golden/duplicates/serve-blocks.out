@@ -1,0 +1,6 @@
+info SCH009 criticalPath serve-blocks.ozen:3:6-3:12 args=["60 s"]: critical path
+error NAM014 duplicateArgument serve-blocks.ozen:10:3-12:4 args=["dinner", "main"]: duplicate argument
+result error errors=1 warnings=0 infos=1
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["serve-blocks.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":1},"diagnostics":[{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":3,"column":6},"end":{"line":3,"column":12}},"args":["60 s"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":10,"column":3},"end":{"line":12,"column":4}},"args":["dinner","main"],"related":[],"fixes":[]}]}
+exit 1

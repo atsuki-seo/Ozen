@@ -1,0 +1,14 @@
+// args: check
+// args: check --format json
+kind Griddle : Tool {
+  abstract: false
+  abstract: true
+  props {
+    wipeTime: 1 min
+  }
+  props {
+    wipeTime: 2 min
+  }
+  meta { note: "first" }
+  meta { note: "second" }
+}

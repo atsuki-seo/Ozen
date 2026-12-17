@@ -10,11 +10,12 @@ error TYP017 annotationTarget annotation-targets.ozen:52:62-52:72 args=["newVess
 error TYP017 annotationTarget annotation-targets.ozen:54:22-54:33 args=["sameVessel"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:54:34-54:42 args=["chilled"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:57:37-57:56 args=["serveWithin"]: annotation target
+error NAM014 duplicateArgument annotation-targets.ozen:57:57-57:64 args=["steamed", "frozen"]: duplicate argument
 error TYP017 annotationTarget annotation-targets.ozen:57:57-57:64 args=["frozen"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:58:33-58:66 args=["keepWarm"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:38-61:51 args=["vessel"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:52-61:64 args=["group"]: annotation target
 error TYP017 annotationTarget annotation-targets.ozen:61:65-61:82 args=["useWithin"]: annotation target
 info SCH009 criticalPath annotation-targets.ozen:64:8-64:18 args=["0 s"]: critical path
-result error errors=14 warnings=0 infos=4
+result error errors=15 warnings=0 infos=4
 exit 1

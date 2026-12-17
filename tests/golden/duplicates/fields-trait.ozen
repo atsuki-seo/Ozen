@@ -1,0 +1,14 @@
+// args: check
+// args: check --format json
+trait Bulbous {
+  parts {
+    bulb
+  }
+  parts {
+    sprout
+  }
+  modes: stovetop
+  modes: oven
+  meta { note: "first" }
+  meta { note: "second" }
+}

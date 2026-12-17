@@ -1,0 +1,10 @@
+// args: check
+// args: check --format json
+type GrillSpec : EquipmentSpec {
+  grates: Count = 1
+  grates: Count = 2
+}
+action grill(x: Food, rack: { height: Length, height: Length }) -> x<doneness: done> {
+  uses hands
+  takes 5 min
+}

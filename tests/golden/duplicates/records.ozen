@@ -1,0 +1,16 @@
+// args: check
+// args: check --format json
+// args: check --format sarif
+// args: render
+// args: debug ir
+ingredient Cod : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled, doneness: raw, temp: room, temp: frozen }
+  contains: { Starch: 1..2 %, Starch: 2..3 % }
+}
+recipe codSoup {
+  ingredients {
+    cod: Cod 1 pcs
+  }
+  let simmered = cod |> simmer(10 min)
+}

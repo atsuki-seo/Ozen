@@ -1,0 +1,14 @@
+// args: check
+// args: check --format json
+dish Broth {
+  food: Mixture<contains Onion>
+  food: Mixture<contains Leek>
+  liquid: true
+  liquid: false
+  concentration { Salt: 0.5..1 % }
+  concentration { Salt: 1..2 % }
+  serve: frozen
+  serve: chilled
+  meta { note: "first" }
+  meta { note: "second" }
+}

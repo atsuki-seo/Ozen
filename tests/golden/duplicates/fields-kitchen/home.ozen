@@ -1,0 +1,28 @@
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  places {
+    oven: Oven
+  }
+  tools {
+    pot: Pot
+  }
+  tools {
+    pan: FryingPan
+  }
+  tableware {
+    bowl: SoupBowl
+  }
+  tableware {
+    plate: FlatPlate
+  }
+  calibration {
+    stovetop: 1
+  }
+  calibration {
+    oven: 1.1
+  }
+  smallTools: [Peeler]
+  smallTools: [Whisk]
+}

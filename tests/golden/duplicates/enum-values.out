@@ -1,0 +1,5 @@
+error NAM014 duplicateArgument enum-values.ozen:3:30-3:36 args=["Grind", "coarse"]: duplicate argument
+result error errors=1 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["enum-values.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":3,"column":30},"end":{"line":3,"column":36}},"args":["Grind","coarse"],"related":[],"fixes":[]}]}
+exit 1

@@ -1,0 +1,18 @@
+// args: check
+// args: check --format json
+ingredient Turnip : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  props {
+    density: 1.0 g/ml
+    density: 1.1 g/ml
+    unitWeight: 100 g/pcs
+    unitWeight: 120 g/pcs
+    minDoneness: raw
+    minDoneness: done
+    size: 5 cm
+    size: 6 cm
+    refuse: 10 %
+    refuse: 20 %
+  }
+}

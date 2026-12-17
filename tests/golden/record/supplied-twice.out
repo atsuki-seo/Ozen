@@ -1,5 +1,5 @@
 info SCH009 criticalPath supplied-twice.ozen:5:8-5:13 args=["420 s"]: critical path
 error REC004 positionMissing supplied-twice.ozen:8:5-8:100 args=["salt"]: position missing
-error TYP025 recordMark supplied-twice.ozen:8:64-8:100 args=["supplied", "duplicate"]: record mark
+error NAM014 duplicateArgument supplied-twice.ozen:8:64-8:100 args=["salt", "supplied"]: duplicate argument
 result error errors=2 warnings=0 infos=1
 exit 1

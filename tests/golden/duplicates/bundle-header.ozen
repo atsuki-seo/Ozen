@@ -1,0 +1,18 @@
+// args: check
+// args: check --format json
+bundle {
+  std: "0.1.0"
+  entry: nosuch
+  entry: tea
+  from: book "1.0.0"
+  from: book "1.0.0"
+}
+
+module book.tea {
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}
+}

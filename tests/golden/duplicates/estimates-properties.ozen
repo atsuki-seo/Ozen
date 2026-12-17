@@ -1,0 +1,9 @@
+// args: check
+// args: check --estimates off
+// args: check --format json
+property riseTime = { low: 10 min/L, medium: 6 min/L, low: 20 min/L }
+property evaporationRate = { low: 2..8 ml/min, medium: 50..100 ml/min, medium: 60..90 ml/min }
+recipe soup {
+  ingredients { onion: 1 pcs, water: 500 ml }
+  let simmered = [onion |> peel |> cut(slice, 3 mm), water] |> simmer(60 min, lid: uncovered)
+}

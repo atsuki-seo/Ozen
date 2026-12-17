@@ -1,0 +1,6 @@
+error NAM014 duplicateArgument part-names.ozen:13:5-13:11 args=["Mackerel", "fillet"]: duplicate argument
+error NAM014 duplicateArgument part-names.ozen:14:5-18:6 args=["Mackerel", "head"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["part-names.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":13,"column":5},"end":{"line":13,"column":11}},"args":["Mackerel","fillet"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":14,"column":5},"end":{"line":18,"column":6}},"args":["Mackerel","head"],"related":[],"fixes":[]}]}
+exit 1

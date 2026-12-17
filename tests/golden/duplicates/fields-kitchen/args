@@ -1,0 +1,3 @@
+check home.ozen
+check --kitchen home.ozen tea.ozen
+check --format json --kitchen home.ozen tea.ozen

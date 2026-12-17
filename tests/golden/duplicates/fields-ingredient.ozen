@@ -1,0 +1,35 @@
+// args: check
+// args: check --format json
+ingredient Leek : Vegetable {
+  axes: doneness, form, surface, temp
+  axes: doneness, form, surface, temp
+  axes { doneness }
+  initial: { temp: room }
+  initial: { temp: chilled }
+  leaves: soil
+  leaves: soil
+  contains: { Starch: 10..20 % }
+  contains: { Starch: 20..30 % }
+  structural: true
+  structural: false
+  props {
+    density: 1.0 g/ml
+  }
+  props {
+    density: 1.1 g/ml
+  }
+  estimates {
+    thickness: 2 cm
+  }
+  estimates {
+    thickness: 3 cm
+  }
+  parts {
+    stem
+  }
+  parts {
+    leaf
+  }
+  meta { note: "first" }
+  meta { note: "second" }
+}

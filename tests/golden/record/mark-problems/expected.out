@@ -1,7 +1,7 @@
 info SCH009 criticalPath broth.ozen:4:8-4:13 args=["420 s"]: critical path
 error TYP025 recordMark broth.ozen:6:42-6:74 args=["supplied", "kind"]: record mark
 error TYP025 recordMark broth.ozen:7:43-7:64 args=["supplied", "reason"]: record mark
-error TYP025 recordMark broth.ozen:8:82-8:119 args=["supplied", "duplicate"]: record mark
+error NAM014 duplicateArgument broth.ozen:8:82-8:119 args=["pepper", "supplied"]: duplicate argument
 error TYP025 recordMark broth.ozen:9:52-9:87 args=["supplied", "amount"]: record mark
 error TYP025 recordMark broth.ozen:10:44-10:77 args=["supplied", "split"]: record mark
 error TYP025 recordMark broth.ozen:12:71-12:108 args=["supplied", "target"]: record mark

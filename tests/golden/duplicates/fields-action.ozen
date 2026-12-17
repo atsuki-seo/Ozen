@@ -1,0 +1,42 @@
+// args: check
+// args: check --format json
+action braise(x: Food) -> x<doneness: done> {
+  uses hands, Pot
+  uses Pot
+  takes 10 min
+  takes 20 min
+  leaves: oil on Pot
+  leaves: starch on Pot
+  leaves: oil on Pot
+  combine: false
+  combine: true
+  structural: false
+  structural: true
+  waits: false
+  waits: true
+  joins: false
+  joins: true
+  separates: water
+  separates: oil
+  absorbs: water
+  absorbs: oil
+  meta { note: "first" }
+  meta { note: "second" }
+  variant quick {
+    takes 5 min
+  }
+  variant slow {
+    takes 30 min
+  }
+  variant quick {
+    takes 6 min
+  }
+}
+action stew(x: Food) -> x<doneness: done> {
+  steps {
+    let softened = x |> simmer(10 min)
+  }
+  steps {
+    let softened = x |> simmer(20 min)
+  }
+}

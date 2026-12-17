@@ -1,0 +1,13 @@
+type TeaOptions : Options {
+  sugar: Count = 1
+}
+options teaTime : TeaOptions {
+  sugar: 1
+  sugar: 2
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}

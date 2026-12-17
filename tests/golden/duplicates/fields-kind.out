@@ -1,0 +1,7 @@
+error NAM014 duplicateArgument fields-kind.ozen:5:3-5:17 args=["Griddle", "abstract"]: duplicate argument
+error NAM014 duplicateArgument fields-kind.ozen:9:3-11:4 args=["Griddle", "props"]: duplicate argument
+error NAM014 duplicateArgument fields-kind.ozen:13:3-13:26 args=["Griddle", "meta"]: duplicate argument
+result error errors=3 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["fields-kind.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":3,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":5,"column":3},"end":{"line":5,"column":17}},"args":["Griddle","abstract"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":9,"column":3},"end":{"line":11,"column":4}},"args":["Griddle","props"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":13,"column":3},"end":{"line":13,"column":26}},"args":["Griddle","meta"],"related":[],"fixes":[]}]}
+exit 1

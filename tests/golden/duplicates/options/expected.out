@@ -1,0 +1,54 @@
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+info SCH009 criticalPath tea.ozen:8:8-8:11 args=["600 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1
+error NAM014 duplicateArgument opts.ozen:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument opts.ozen:25:3-25:24 args=["Options", "deny"]: duplicate argument
+result error errors=12 warnings=0 infos=0
+exit 1
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: duplicate argument
+result error errors=13 warnings=2 infos=0
+exit 1
+error NAM014 duplicateArgument tea.ozen:6:3-6:11 args=["TeaOptions", "sugar"]: duplicate argument
+error NAM014 duplicateArgument <options>:3:3-3:21 args=["Options", "diners"]: duplicate argument
+error NAM014 duplicateArgument <options>:5:3-5:11 args=["Options", "cooks"]: duplicate argument
+error NAM014 duplicateArgument <options>:7:3-7:14 args=["Options", "servings"]: duplicate argument
+error NAM014 duplicateArgument <options>:9:3-9:18 args=["Options", "serveAt"]: duplicate argument
+warning TYP018 optionLevel <options>:10:12-10:16 args=["cleanup"]: option level
+error NAM014 duplicateArgument <options>:11:3-11:21 args=["Options", "cleanup"]: duplicate argument
+warning TYP018 optionLevel <options>:11:12-11:21 args=["cleanup"]: option level
+error NAM014 duplicateArgument <options>:13:3-13:24 args=["Options", "prefer"]: duplicate argument
+error NAM014 duplicateArgument <options>:15:3-15:13 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument <options>:17:3-17:17 args=["Options", "estimates"]: duplicate argument
+error NAM014 duplicateArgument <options>:19:3-19:19 args=["Options", "longWait"]: duplicate argument
+error NAM014 duplicateArgument <options>:21:3-21:23 args=["Options", "allow"]: duplicate argument
+error NAM014 duplicateArgument <options>:23:3-23:21 args=["Options", "warn"]: duplicate argument
+error NAM014 duplicateArgument <options>:25:3-25:24 args=["Options", "deny"]: duplicate argument
+result error errors=13 warnings=2 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":1,"entry":null,"files":["tea.ozen","<options>"],"estimates":{"on":false,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":13,"warnings":2,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":6,"column":3},"end":{"line":6,"column":11}},"args":["TeaOptions","sugar"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":3,"column":3},"end":{"line":3,"column":21}},"args":["Options","diners"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":5,"column":3},"end":{"line":5,"column":11}},"args":["Options","cooks"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":7,"column":3},"end":{"line":7,"column":14}},"args":["Options","servings"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":9,"column":3},"end":{"line":9,"column":18}},"args":["Options","serveAt"],"related":[],"fixes":[]},{"code":"TYP018","name":"optionLevel","category":"TYP","severity":"warning","defaultSeverity":"warning","span":{"file":1,"start":{"line":10,"column":12},"end":{"line":10,"column":16}},"args":["cleanup"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":11,"column":3},"end":{"line":11,"column":21}},"args":["Options","cleanup"],"related":[],"fixes":[]},{"code":"TYP018","name":"optionLevel","category":"TYP","severity":"warning","defaultSeverity":"warning","span":{"file":1,"start":{"line":11,"column":12},"end":{"line":11,"column":21}},"args":["cleanup"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":13,"column":3},"end":{"line":13,"column":24}},"args":["Options","prefer"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":15,"column":3},"end":{"line":15,"column":13}},"args":["Options","strict"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":17,"column":3},"end":{"line":17,"column":17}},"args":["Options","estimates"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":19,"column":3},"end":{"line":19,"column":19}},"args":["Options","longWait"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":21,"column":3},"end":{"line":21,"column":23}},"args":["Options","allow"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":23,"column":3},"end":{"line":23,"column":21}},"args":["Options","warn"],"related":[],"fixes":[]},{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":1,"start":{"line":25,"column":3},"end":{"line":25,"column":24}},"args":["Options","deny"],"related":[],"fixes":[]}]}
+exit 1

@@ -1,0 +1,11 @@
+// args: check
+// args: check --format json
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  calibration {
+    stovetop: 0.9
+    stovetop: 1.1
+  }
+}

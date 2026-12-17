@@ -1,0 +1,5 @@
+check tea.ozen
+check opts.ozen
+check --options opts.ozen tea.ozen
+check --options opts.ozen --cooks 2 tea.ozen
+check --format json --options opts.ozen --cooks 2 tea.ozen

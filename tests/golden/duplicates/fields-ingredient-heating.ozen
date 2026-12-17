@@ -1,0 +1,22 @@
+// args: check
+// args: check --estimates off
+// args: check --format json
+ingredient Burdock : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2 min
+        heatUp: 3 min
+        at: 1 cm
+        at: 2 cm
+        soften: 10 min
+        soften: 20 min
+      }
+      simmer {
+        soften: 30 min
+      }
+    }
+  }
+}

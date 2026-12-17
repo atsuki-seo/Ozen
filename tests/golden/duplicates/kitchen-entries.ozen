@@ -1,0 +1,16 @@
+// args: check
+// args: check --format json
+kitchen home {
+  places {
+    stove: IHStove
+    stove: GasStove
+  }
+  tools {
+    pot: Pot
+    pan: FryingPan
+  }
+  tableware {
+    pot: SoupBowl
+    bowl: SoupBowl
+  }
+}

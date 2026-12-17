@@ -1,0 +1,14 @@
+// args: check
+// args: check --format json
+kind Smoker : Place {
+  props {
+    washTime: 5 min
+    washTime: 6 min
+    wipeTime: 1 min
+    wipeTime: 2 min
+    runTime: 10 min
+    runTime: 20 min
+    preheatTime: 5 min
+    preheatTime: 8 min
+  }
+}

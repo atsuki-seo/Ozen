@@ -1,0 +1,11 @@
+// args: check
+// args: check --format json
+type CrewOptions : Options {
+  check OZN901 crew: cooks >= 1 else warn
+  check OZN902 crew: cooks <= 4 else warn
+}
+dish Broth {
+  liquid: true
+  check OZN903 big: mass >= 100 g else warn
+  check OZN904 big: mass <= 900 g else warn
+}

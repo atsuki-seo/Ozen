@@ -1,0 +1,9 @@
+// args: check
+// args: check --format json
+import std.units.jp.{cup, cup}
+recipe rice {
+  ingredients {
+    rice: 1 cup
+  }
+  let washed = rice |> wash
+}

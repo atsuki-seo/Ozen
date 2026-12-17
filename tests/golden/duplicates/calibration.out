@@ -1,0 +1,5 @@
+error NAM014 duplicateArgument calibration.ozen:9:5-9:18 args=["home", "stovetop"]: duplicate argument
+result error errors=1 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["calibration.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM014","name":"duplicateArgument","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":9,"column":5},"end":{"line":9,"column":18}},"args":["home","stovetop"],"related":[],"fixes":[]}]}
+exit 1

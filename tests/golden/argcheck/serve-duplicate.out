@@ -1,5 +1,5 @@
 info SCH009 criticalPath serve-duplicate.ozen:2:6-2:11 args=["60 s"]: critical path
 info SCH009 criticalPath serve-duplicate.ozen:7:6-7:12 args=["60 s"]: critical path
-error NAM004 duplicateDefinition serve-duplicate.ozen:14:9-14:13 args=["main"]: duplicate definition
+error NAM014 duplicateArgument serve-duplicate.ozen:14:3-16:4 args=["dinner", "main"]: duplicate argument
 result error errors=1 warnings=0 infos=2
 exit 1

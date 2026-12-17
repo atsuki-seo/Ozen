@@ -1,0 +1,48 @@
+// args: check
+// args: check --record
+// args: check --format json
+source kitchenNotes {
+  kind: "notebook"
+}
+unit dl : Volume = 100 ml @deprecated @deprecated
+enum Glaze { shiny, dull } @cue @cue
+type StoveOptions : Options {
+  flames: Count = 1 @needs(kitchen) @needs(kitchen)
+}
+rule afterSticky after Sticky: rinse, wash before RawEdible @fixed @fixed
+action glaze(x: Food) -> x<surface has wet> @unattended @unattended {
+  uses hands
+  takes 1 min
+}
+recipe glazed(servings: 1) @vessel(Bowl) @vessel(FlatPlate) @lines(heading: 1, step: 2) @lines(heading: 1)
+  @source(kitchenNotes, step: 1) @source(kitchenNotes, step: 1)
+  @notRecorded(step: 2, kind: advice) @notRecorded(step: 2, kind: advice, reason: "again")
+  @serveWithin(5 min) @serveWithin(10 min) {
+  ingredients {
+    carrot: 1 pcs @supplied(ingredient, reason: "added") @supplied(amount, reason: "a guess")
+    potato: Potato 300 g
+  }
+  let glazedCarrot = carrot |> glaze @group(prep) @group(prep) @useWithin(5 min) @useWithin(10 min)
+    @allow(unended) @allow(unended)
+  let boiled = simmer(potato, 5 min) @sameVessel @sameVessel
+  let rinsed = boiled |> rinse @newVessel @newVessel
+  let peeled = rinsed |> peel @sameVessel @newVessel
+}
+menu lunch {
+  let dish = make glazed
+  serve main {
+    plate perPerson on Bowl { dish } @keepWarm(on: Stove) @keepWarm(on: Stove)
+  }
+  serve cold {
+    plate perPerson on Bowl { buy Tomato 1 pcs } @chilled @chilled
+  }
+  serve frosty {
+    plate perPerson on Bowl { buy Banana 1 pcs } @frozen @frozen
+  }
+  serve mixed {
+    plate perPerson on Bowl { buy Lettuce 50 g } @whileWarm @frozen
+  }
+  serve other {
+    plate perPerson on Bowl { buy Lettuce 60 g } @serveWithin(5 min) @chilled
+  }
+}

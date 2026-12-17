@@ -1,0 +1,25 @@
+// args: check
+// args: check --format json
+trait Hairy
+trait Waxy
+ingredient Celeriac : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  parts {
+    skin
+    root {
+      extends: skin
+      extends: skin
+      traits: Hairy
+      traits: Waxy
+      discard: false
+      discard: true
+      props {
+        yield: 80 %
+      }
+      props {
+        yield: 70 %
+      }
+    }
+  }
+}

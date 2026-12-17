@@ -1,0 +1,21 @@
+// args: check
+// args: check --estimates off
+// args: check --format json
+ingredient Daikon : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    thickness: 2 cm
+    thickness: 3 cm
+    heating {
+      simmer {
+        soften: 10 min
+      }
+    }
+    heating {
+      simmer {
+        soften: 20 min
+      }
+    }
+  }
+}

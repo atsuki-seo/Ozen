@@ -1,0 +1,20 @@
+// args: check
+// args: check --format json
+axis crisp : { soft, coated(with: Food, with: Food) }
+trait Seasoned<kind: AllergenKind, kind: AllergenKind>
+action dress(x: Food, x: Food) -> x {
+  uses hands
+  takes 1 min
+}
+recipe salad(servings: Count = 2, servings: Count = 3) {
+  ingredients {
+    lettuce: 1 pcs
+  }
+  let washed = lettuce |> wash
+}
+menu dinner(people: 2, people: 3) {
+  let dish = make salad
+  serve main {
+    plate perPerson on Bowl { dish }
+  }
+}

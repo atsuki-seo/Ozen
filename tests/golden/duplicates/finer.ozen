@@ -1,0 +1,8 @@
+// args: check
+// args: check --format json
+enum Grind {
+  coarse, medium, fine
+  finer coarse -> medium, fine
+  finer medium -> fine
+  finer coarse -> fine
+}

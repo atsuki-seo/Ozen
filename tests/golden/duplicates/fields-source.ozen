@@ -1,0 +1,18 @@
+// args: check
+// args: check --format json
+source fieldNotes {
+  kind: primary
+  kind: secondary
+  title: "Notes"
+  title: "More notes"
+  publisher: "Home"
+  publisher: "Away"
+  url: "https://example.com/a"
+  url: "https://example.com/b"
+  retrieved: "2026-01-01"
+  retrieved: "2026-02-01"
+  location: "page 1"
+  location: "page 2"
+  quote: "first"
+  quote: "second"
+}

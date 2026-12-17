@@ -1,0 +1,7 @@
+// args: check
+// args: check --format json
+axis crust : ordered { soft, crisp, soft }
+action bake(x: Food) -> x<crust: crisp> {
+  uses Oven
+  takes 20 min
+}

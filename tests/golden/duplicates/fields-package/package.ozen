@@ -1,0 +1,15 @@
+package pantry {
+  version: "1.0.0"
+  version: "2.0.0"
+  requires: {
+    std: "0.1"
+    std: "0.2"
+  }
+  requires: {
+    std: "0.1"
+  }
+  license: "MIT"
+  license: "Apache-2.0"
+  record: off
+  record: off
+}
