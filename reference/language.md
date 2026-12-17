@@ -107,10 +107,60 @@ package kitchenBook {
 
 The fields of `package` are `version`, `requires` (the packages it depends on, with their
 versions), `license` and `record` (`on` or `off`, see [Records](#records)). Another field is
-the error `PKG004`.
+the error `PKG004`, and a package without `version` is `missingPackageField` (PKG011).
+A version has three numbers (`"0.1.0"`; another form is `badVersion`, PKG010). In `requires`,
+`"1.3"` asks for 1.3 or a later version of the same major version: an older one is
+`requiresNewer` (PKG006), another major version `requiresIncompatible` (PKG007), and a range
+such as `">=1.3"` is `requiresRange` (PKG008). A project that holds two versions of one package
+is `twoVersions` (PKG009).
 
-`import soup.{soup}` makes the recipe `soup` of the module `soup` visible; `import jp` with
-`jp.cup` uses a unit from the module `jp`. The standard library `std` is always visible.
+A module's name is its package's name and its folder path, such as `kitchenBook.pantry.fish`
+for `pantry/fish.ozen`. Inside its own package an import leaves the package's name out
+(`import pantry.fish`); the modules of another package start with its name. A dependency is
+copied into `deps/NAME/`, and a top folder of the package named like a dependency is
+`topFolderClash` (PKG003).
+
+`import soup.{soup}` makes the recipe `soup` of the module `soup` visible, and `import M`
+makes the names of `M` visible as `M.name`; `import M as A` names them `A.name`. A unit of
+another module is written with its module and no space: `1 jp.cup`. `std.prelude` is always
+visible, and the modules `std.units.jp` and `std.units.us`, each of which declares a `cup`
+(200 ml and 240 ml), are imported by name:
+
+<!-- file: cups.ozen -->
+```ozen
+import std.units.jp as japan
+import std.units.us.{cup}
+
+recipe drinks {
+  ingredients {
+    milk: 1 japan.cup
+    water: 1 cup
+  }
+  let chai = simmer([milk, water |> boilWater], 3 min)
+}
+```
+
+<!-- run: ozen debug steps cups.ozen -->
+```text
+recipe drinks
+  milk : Milk 200 ml
+  water : Water 240 ml
+  %1 = boilWater(water) : Water<temp: boiling> 240 ml
+  %2 = combine([milk, %1]) : Mixture<contains Milk, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
+  %3 = simmer(%2, 180 s) : Mixture<contains Milk<doneness: done>, contains Water<temp: boiling>> 444.356..446.9928 g with Allergen<milk>, RawEdible
+info SCH009 criticalPath cups.ozen:4:8-4:14 args=["780 s"]: critical path
+result ok errors=0 warnings=0 infos=1
+```
+
+Declarations may come in any order. A name that two imports make visible is `ambiguous`
+(NAM002) where it is used, not where it is imported, and a definition of the file wins over an
+import, with the info `localOverride` (NAM006). `import M.*` is `importStar` (SYN015). A
+definition marked `local` is visible only in its module: importing it is `importLocal`
+(NAM005), also inside a bundle. A module of recipes that imports a module of menus is
+`recipeImportsMenu` (PKG002), modules that import each other are `importCycle` (PKG001), and a
+recipe or a menu that names a kitchen is `kitchenReference` (NAM008): the kitchen is given
+by `-k`. The diagnostics of a dependency's files are not shown, but for its `SAF` errors and the
+allergy errors that keep their severity ([Annotations](#annotations)).
 
 ## Recipes and ingredients
 
@@ -141,6 +191,72 @@ recipe greenTea(servings: 2) {
 An ingredient can name its type before the amount (`salt: Salt 1 pinch`); this is needed
 when the name is not an ingredient of `std`. A recipe can also take an ingredient that a
 menu passes to it, such as `recipe kamaYaki(kama: Buri<collar>, servings: 4)`.
+
+An amount is a number and a unit. `1/4 pcs` is a fraction, and amounts of one dimension
+written in a row are summed: `1 h 30 min`, `1 jp.cup 1/2 tbsp`. An amount written
+`per serving` needs the number of servings: the recipe's `servings`, the `people` of the menu
+that makes it, or `-s`; without one it is `servingsUnknown` (TYP020):
+
+<!-- file: rice.ozen -->
+```ozen
+recipe gohan {
+  ingredients {
+    rice: 75 g per serving
+    water: Water 100 ml per serving
+  }
+  let cooked = rice |> wash |> soak(30 min) |> cookRice(water)
+}
+```
+
+<!-- run: ozen check rice.ozen -->
+```text
+info SCH009 criticalPath rice.ozen:1:8-1:13 args=["3180 s"]: critical path
+error TYP020 servingsUnknown rice.ozen:3:11-3:27: servings unknown
+error TYP020 servingsUnknown rice.ozen:4:18-4:36: servings unknown
+info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result error errors=2 warnings=0 infos=2
+```
+
+<!-- run: ozen check -s 2 rice.ozen -->
+```text
+info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
+result ok errors=0 warnings=0 infos=1
+```
+
+## Statements and calls
+
+Blocks are written in braces, and indentation has no meaning. A newline ends a statement, and
+`;` puts several on one line. A string is `"..."`, or `"""..."""` over several lines, and a
+name is ASCII (`nonAsciiIdent`, SYN002). `recipe r` and `make r` may write `()`.
+
+Only an action is called, and only a recipe is made with `make`: `negi.cut(...)` is
+`methodCall` (NAM019; write `negi |> cut(...)`), `Onion(negi)` is `notCallable` (NAM020), and a
+value has no fields (`c.size` is `valueField`, NAM021). A `let` name is bound once (`rebind`,
+NAM003). Positional arguments come before the named ones (`argumentOrder`, SYN017).
+
+<!-- file: calls.ozen -->
+```ozen
+recipe negiMiso {
+  ingredients {
+    negi: Onion 1 pcs
+  }
+  let a = negi.cut(slice, 2 mm)
+  let b = Onion(negi)
+  let c = negi |> peel |> cut(slice)
+  let d = c.size
+  let c = fry(c, 8 min, heat: high)
+}
+```
+
+<!-- run: ozen check calls.ozen -->
+```text
+info SCH009 criticalPath calls.ozen:1:8-1:16 args=["780 s"]: critical path
+error NAM019 methodCall calls.ozen:5:11-5:19 args=["negi", "cut"]: method call
+error NAM020 notCallable calls.ozen:6:11-6:16 args=["Onion", "ingredient"]: not callable
+error NAM021 valueField calls.ozen:8:11-8:17 args=["c", "size"]: value field
+error NAM003 rebind calls.ozen:9:7-9:8 args=["c"]: rebind
+result error errors=4 warnings=0 infos=1
+```
 
 ## Steps and states
 
@@ -222,6 +338,37 @@ The kind of an axis says how its values change and compare:
   and `lacks` on an axis of another kind are `effectForm` (TYP028) in an effect and
   `axisValue` (TYP013) in a requirement.
 
+A food without the axis of a requirement meets `axis != value` and `axis lacks item`, and
+fails any other requirement on that axis: water, which has only `temp`, may be given where
+`shell != intact` is asked, and an egg may not until it is cracked:
+
+<!-- file: absent.ozen -->
+```ozen
+action stir(x: Food<shell != intact, surface lacks soil>) -> x {
+  uses hands, MixingBowl
+  takes 1 min
+  joins: true
+}
+
+recipe sauce {
+  ingredients {
+    water: 100 ml
+    egg: Egg 1 pcs
+  }
+  let plain = water |> stir
+  let eggy = egg |> stir
+  discard(plain)
+  discard(eggy)
+}
+```
+
+<!-- run: ozen check absent.ozen -->
+```text
+info SCH009 criticalPath absent.ozen:7:8-7:13 args=["90 s"]: critical path
+error TYP006 stateRequired absent.ozen:13:14-13:17 args=["stir", "x", "egg"]: state required
+result error errors=1 warnings=0 infos=1
+```
+
 Every ingredient of `std` but `Water` has `form`, `surface` and `temp`, and `Water` has `temp`
 only. A `Peelable` ingredient has `skin` and `Egg` has `shell`; `hydration`, `doneness` and
 `browning` belong to the foods that can be soaked, cooked and browned, and
@@ -292,6 +439,30 @@ the target on that axis, in the order of the leaves; the JSON IR names its type 
 `until.food`. A leaf that has reached the target already is not followed, and the data of the
 estimates does not change the choice. A step with `until:` and no time takes its time from the
 [estimates](estimates.md#the-time-of-until-asm010).
+
+A target that every leaf with the axis has reached already is `untilTarget` (TYP023) too. A
+cue, a value of the std's `enum Cue` (`fragrant`, `translucent`, `boiling`, `thickened`) or of
+an enum marked `@cue`, changes no state and needs a time: a step with a cue and no time is
+`durationUnknown` (SCH012), a warning.
+
+<!-- file: reach.ozen -->
+```ozen
+recipe soup {
+  ingredients {
+    onion: 1 pcs
+    water: 400 ml
+  }
+  let cooked = simmer([onion |> peel |> cut(slice), water], 10 min)
+  let again = cooked |> simmer(5 min, until: doneness >= done)
+}
+```
+
+<!-- run: ozen check reach.ozen -->
+```text
+info SCH009 criticalPath reach.ozen:1:8-1:12 args=["1200 s"]: critical path
+error TYP023 untilTarget reach.ozen:7:46-7:62 args=["simmer", "doneness >= done"]: until target
+result error errors=1 warnings=0 infos=1
+```
 
 `simmer` can say whether its pot is covered: `lid: covered` or `lid: uncovered`, the values of
 the std's `enum Lid`. Its parameter is `lid: Lid? = none`, so a `simmer` that writes no lid, or
@@ -419,7 +590,8 @@ The type of a mixture lists the ingredients in it, each with its state, as in
 `Mixture<contains Onion<doneness: done, form: pieces(slice, 3 mm), skin: removed>, contains Water>`.
 A result type can ask for some of them: `contains Onion<form: pieces>` holds when the
 mixture has at least one onion and every onion in it is cut. The other ingredients are not
-checked. A `contains` that does not hold is `containsMismatch`:
+checked. Mixing mixtures gives one flat list, in which an ingredient in the same state is
+listed once. A `contains` that does not hold is `containsMismatch`:
 
 <!-- file: soup.ozen -->
 ```ozen
@@ -438,6 +610,35 @@ recipe onionSoup -> Mixture<contains Onion<form: pieces>> {
 info SCH009 criticalPath soup.ozen:1:8-1:17 args=["720 s"]: critical path
 error TYP026 containsMismatch soup.ozen:1:29-1:57 args=["onionSoup", "contains Onion<form: pieces>", "Mixture<contains Onion<doneness: done, skin: removed>, contains Water>"]: contains mismatch
 result error errors=1 warnings=0 infos=1
+```
+
+A recipe with several results declares them in parentheses, `-> (A, B)`, and its last step
+gives them; `let (a, b) = make r` binds them in a menu:
+
+<!-- file: rice.ozen -->
+```ozen
+recipe rice -> (CookedRice, CookedRice) {
+  ingredients {
+    rice: 450 g
+  }
+  let cooked = rice |> wash |> simmer(20 min)
+  let (now, later) = split(cooked, 300 g)
+}
+
+menu dinner(people: 2) {
+  let (now, later) = make rice
+  store(later)
+  serve main {
+    plate perPerson on RiceBowl { now }
+  }
+}
+```
+
+<!-- run: ozen check rice.ozen -->
+```text
+info SCH009 criticalPath rice.ozen:1:8-1:12 args=["1380 s"]: critical path
+info SCH009 criticalPath rice.ozen:9:6-9:12 args=["1440 s"]: critical path
+result ok errors=0 warnings=0 infos=2
 ```
 
 A type written after `->` checks the one recipe that writes it. A dish that several recipes
@@ -1064,6 +1265,71 @@ plate shows it (`dish=soup` above, and the key `dish` of the plated input in the
 JSON). It stays on the value through an action that returns its parameter, and a value made
 by `combine`, by `assemble` or by an action that gives another ingredient has no label.
 
+The result of `make` carries the allergens of every food in it, so a plate checks its diners
+against all of them ([Options and diners](#options-and-diners)). `plate perPerson on A or B`
+plates on `A` and, when the kitchen has fewer `A` than people, on `B` for the rest: the info
+`vesselSubstituted` (KIT004) says how many; when all of them together are fewer than the
+people, it is `vesselShortage` (KIT003). `assemble { a, b, c }` layers its items in the order
+written into one `Assembly<contains ...>`, a step with hands and a vessel; an item may be
+`buy NAME AMOUNT`, a food bought ready.
+
+A menu serves its courses in waves. `serve NAME after EARLIER + TIME { ... }` serves a course
+`TIME` after `EARLIER`, a `serve` written before it in the same menu; an `EARLIER` written later
+is `undefined` (NAM001). The time between is the meal: the cook's hands are at the table, and
+only the steps that need no cook run then:
+
+<!-- file: dinner.ozen -->
+```ozen
+recipe salad {
+  ingredients {
+    lettuce: 100 g
+  }
+  let torn = tear(lettuce)
+}
+
+recipe sweet {
+  ingredients {
+    cream: 200 ml
+  }
+  let chilled = chill(cream, 20 min)
+  let whipped = whip(chilled)
+}
+
+menu dinner(people: 2) {
+  let saladPlate = make salad
+  let sweetPlate = make sweet
+  serve main {
+    plate perPerson on FlatPlate { saladPlate }
+  }
+  serve dessert after main + 30 min {
+    plate perPerson on Glass { sweetPlate }
+  }
+}
+```
+
+<!-- run: ozen debug schedule --entry dinner -c 1 dinner.ozen -->
+```text
+schedule dinner level=1 cooks=1
+  0..120 (30) %2 tear by cook1
+  0..1200 (1200) %4 chill unattended
+  120..180 (138) %6 plate perPerson by cook1
+  1980..2340 (2160) %5 whip by cook1
+  2340..2400 (2358) %7 plate perPerson by cook1
+  serve main at 180
+  serve dessert at 2400
+  total 2400
+info ASM007 provisionalValue dinner.ozen:5:14-5:27 args=["tear"]: provisional value
+info ASM007 provisionalValue dinner.ozen:13:17-13:30 args=["whip"]: provisional value
+info ASM004 unlimitedEquipment dinner.ozen:16:6-16:12: unlimited equipment
+info ASM007 provisionalValue dinner.ozen:20:5-20:48 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=4
+```
+
+A recipe that is the entry is scheduled up to its last step, and plated only when it writes a
+`serve`: without one it is `noPlating` (ASM002), an info, as is a menu without `serve`. A food
+parameter of a recipe that is the entry is taken as made elsewhere (`externalIngredient`,
+ASM003).
+
 ## Kitchens and schedules
 
 A kitchen lists the equipment. With a kitchen, `ozen` checks that the equipment is enough
@@ -1118,8 +1384,208 @@ tableware entry `washTime`, the wash of one piece, each with a default that the 
 Another section, or another field written directly in the kitchen, is `unknownField`.
 
 `-k NAME` names a kitchen declared in the files that are checked; `-k FILE` reads one from a
-file. A schedule with a kitchen is level 2; one without a kitchen is level 0 or 1, and
-assumes enough equipment.
+file. A kitchen is used only when `-k` names it. A schedule with a kitchen is level 2; one
+without a kitchen is level 0 or 1, and assumes enough equipment.
+
+`kitchen NAME : Kitchen` is the same as `kitchen NAME`, and another type is `type` (TYP015). A
+vessel under `tools` is `declarationKind` (TYP029), and two entries of one name are
+`duplicateDefinition` (NAM004).
+
+### Planning the schedule
+
+An entry gives `count` units, 1 by default, and a stove `count` times `burners`; the schedule
+numbers them `name#1`, `name#2`. A unit takes one step at a time, also a unit whose kind has
+two capabilities, such as `OvenRange`. A kitchen has one counter and one sink (`counter#1`,
+`sink#1`) unless its `places` name its own. The schedule counts units only: a counter's
+`workSpots` and the floor's `capacity` do not limit it (the floor's `capacity` is read by the
+check of `cooks` in `type Options`).
+
+A step needs a cook for its whole time when its `uses` names `hands` and it is not
+`@unattended`; the cook free earliest takes it, the lowest number on a tie. Any other step runs
+without a cook and shows `unattended`.
+
+A step can start when the steps whose values it takes have ended and its cook and units are
+free. Of the steps that can start, the one with the longest path to the end of the schedule
+goes first, the path counted with the upper end of each time and the first variant of each
+action. Steps whose paths are equally long go in the order of their `%` numbers, the order in
+which the statements first use their foods. Here the potato is written after the cucumber, but
+its peel goes first, since 30 minutes of simmering follow it:
+
+<!-- file: lunch.ozen -->
+```ozen
+recipe lunch(servings: 2) {
+  ingredients {
+    cucumber: 1 pcs
+    potato: 2 pcs
+    water: 1 L
+  }
+  let salad = cucumber |> wash |> cut(slice)
+  let stew = simmer([potato |> peel, water], 30 min)
+  serve main {
+    plate shared on Bowl { stew }
+    plate shared on Platter { salad }
+  }
+}
+
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+    mixing: MixingBowl
+  }
+  tableware {
+    bowl: Bowl
+    platter: Platter
+  }
+}
+```
+
+<!-- run: ozen debug schedule -k home lunch.ozen -->
+```text
+schedule lunch level=2 cooks=1
+  0..120 (60) %5 peel by cook1 [counter#1]
+  120..300 (180) %2 wash by cook1 [sink#1]
+  120..120 (120) %7 combine unattended
+  120..1920 (1920) %8 simmer unattended [stove#1, pot#1]
+  300..480 (360) %3 cut by cook1 [counter#1, board#1, knife#1]
+  480..540 (498) %10 plate shared by cook1 [platter#1]
+  1920..1980 (1938) %9 plate shared by cook1 [bowl#1]
+  serve main at 1980
+  total 1980
+result ok errors=0 warnings=0 infos=0
+```
+
+The scheduler also plans the ties in the reverse order, plans that reuse the units already
+used, and a plan packed again from its end, and keeps the one that meets `@serveWithin` and
+`@useWithin`, then the one that ends earliest, then the best by `prefer` in its order
+([Options and diners](#options-and-diners)), and on a full tie the first it planned. Without
+`serveAt` the schedule starts at 0 and ends as early as it can; with `serveAt` it is planned
+back from that time, and each step starts as late as it can.
+
+When the dirt that earlier steps left on a unit must be cleaned before the next step, by the
+`rule` declarations of its dirt ([Definitions](#definitions)), the schedule inserts the
+cleaning just before that step: a wash or a rinse takes the sink and a cook for the unit's
+`washTime`, and a soak runs unattended for its `soakTime` first. The line names the unit and
+the dirt, and the step reports `washInserted` (SCH006). The washing is not in the IR. Of the
+units free at the same time, one that needs no cleaning goes first, then the order the kitchen
+lists them. Here the raw chicken leaves `rawMeat` on the board and the knife, which must be
+washed before they cut the cabbage, eaten raw:
+
+<!-- file: dinner.ozen -->
+```ozen
+recipe dinner(servings: 2) {
+  ingredients {
+    chicken: 300 g
+    cabbage: 0.25 pcs
+    water: 600 ml
+  }
+  let salad = cabbage |> wash |> cut(julienne, 2 mm)
+  let stew = simmer([chicken |> cut(dice, 20 mm), water], 30 min)
+  serve main {
+    plate shared on Bowl { stew }
+    plate shared on Platter { salad }
+  }
+}
+
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+    mixing: MixingBowl
+  }
+  tableware {
+    bowl: Bowl
+    platter: Platter
+  }
+}
+```
+
+<!-- run: ozen debug schedule -k home dinner.ozen -->
+```text
+schedule dinner level=2 cooks=1
+  0..180 (60) %5 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %2 wash by cook1 [sink#1]
+  180..180 (180) %7 combine unattended
+  180..1980 (1980) %8 simmer unattended [stove#1, pot#1]
+  360..480 (420) wash board#1 after rawMeat by cook1 [sink#1, board#1]
+  480..540 (510) wash knife#1 after rawMeat by cook1 [sink#1, knife#1]
+  540..720 (600) %3 cut by cook1 [counter#1, board#1, knife#1]
+  720..780 (738) %10 plate shared by cook1 [platter#1]
+  1980..2040 (1998) %9 plate shared by cook1 [bowl#1]
+  serve main at 2040
+  total 2040
+info SCH006 washInserted dinner.ozen:7:15-7:53 args=["board#1", "rawMeat"]: wash inserted
+info SCH006 washInserted dinner.ozen:7:15-7:53 args=["knife#1", "rawMeat"]: wash inserted
+result ok errors=0 warnings=0 infos=2
+```
+
+Of two steps with equally long paths that share a unit, the one whose dirt would make the
+other wait for a cleaning goes second. The onion is written first, but its cut leaves `odor`,
+which needs a rinse before a food eaten raw, so the carrot is cut first and nothing is washed:
+
+<!-- file: raw.ozen -->
+```ozen
+recipe salad(servings: 2) {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+  }
+  let salad = mix([onion |> peel |> cut(slice), carrot |> peel |> cut(julienne, 2 mm)])
+}
+
+kitchen home {
+  places {
+    stove: IHStove
+  }
+  tools {
+    board: CuttingBoard
+    knife: Knife
+    pot: Pot
+    mixing: MixingBowl
+  }
+  tableware {
+    bowl: Bowl
+    platter: Platter
+  }
+}
+```
+
+<!-- run: ozen debug schedule -k home raw.ozen -->
+```text
+schedule salad level=2 cooks=1
+  0..120 (60) %2 peel by cook1 [counter#1]
+  120..240 (180) %5 peel by cook1 [counter#1]
+  240..420 (300) %6 cut by cook1 [counter#1, board#1, knife#1]
+  420..600 (480) %3 cut by cook1 [counter#1, board#1, knife#1]
+  600..600 (600) %7 combine unattended
+  600..720 (630) %8 mix by cook1 [mixing#1]
+  total 720
+result ok errors=0 warnings=0 infos=0
+```
+
+A `uses` of `K<heated: T>` preheats the unit: an unattended `preheat` line, as long as the
+kind's `preheatTime`, ends when the step starts, and from then on the unit, and the burner
+under a pan or a pot, are kept for the step. A unit heated to `T` or above already is not
+preheated again. For a `FryingPan`, `T` is a `Heat`; a unit whose `maxTemp` is below `T` is
+`requiresUnmet` (KIT002).
+
+The result of a step that uses a holding tool (`Pot`, `FryingPan`, `MixingBowl`, `Blender`)
+stays in that unit, also through a step that uses no such tool, such as `season`. The next step
+that uses the same kind of tool continues there, with no washing, no preheating and no other
+step in between; `@newVessel` and `@sameVessel` change this ([Annotations](#annotations)).
+Two cuts of one ingredient in the same style and size, made straight from the ingredient
+list, are one step of the schedule (`%2+%5`).
+
+The kitchen and the cooks change only the schedule: the IR is the same with or without them,
+but where a recipe reads `kitchen` ([Conditions and repeats](#conditions-and-repeats)).
 
 ### Capacities
 
@@ -1234,10 +1700,22 @@ Its fields are the fields of `type Options` in `std`:
 it (`type`, TYP015, otherwise): its fields are those of `TYPE`, and the checks of `TYPE` run on
 it ([Definitions](#definitions), `type`). `options NAME { ... }` is of the type `Options`.
 
+`serveAt` is a time from the start, such as `60 min`, and the schedule is planned back from it
+([Planning the schedule](#planning-the-schedule)). `prefer` chooses only among plans that end at
+the same time, its values in the order given: `fewerWashes` counts the washes, rinses and soaks
+inserted, `lessWaiting` the time a cook is idle between their first and last step, `fewerTools`
+the tool units used, and `steadyPace` the time two or more steps run at once. `cleanup: none`
+inserts only the washing the steps need; `beforeMeal` also washes the tools and wipes the
+places used before a serving, which waits for them, and leaves the tableware; `afterMeal`
+cleans everything after the last serving, the tableware included. A field the type does not
+have is `unknownArgument` (NAM013), and a name in two of `allow`, `warn` and `deny` is
+`duplicateArgument` (NAM014).
+
 A flag replaces the same field of the block. A severity is decided in this order, later
 wins: its default, the block, the flags, the innermost annotation in the code. A name in
-`allow`, `warn` or `deny` that is no diagnostic, category or group is `unknownDiagnostic`
-(NAM017) at the name, also in a block that `--options` does not select. An options
+`allow`, `warn` or `deny` that is no diagnostic, category or group, a retired name
+([diagnostics.md](diagnostics.md#retired-codes)) included, is `unknownDiagnostic` (NAM017) at the name, also
+in a block that `--options` does not select. An options
 block or a condition flag makes the level 1 when there is no kitchen.
 
 `--strict` is not the same as `--deny strict`. `deny: [strict]`, `--deny strict` and
@@ -1636,7 +2114,10 @@ info SCH009 criticalPath steam.ozen:18:8-18:16 args=["1380 s"]: critical path
 result ok errors=0 warnings=0 infos=2
 ```
 
-`extend action NAME { variant ... }` adds variants to an action of another module.
+`extend action NAME { variant ... }` adds variants to an action of another module, after the
+action's own. Of the variants the kitchen can do, the schedule takes the one that ends earliest
+at that point, and the one written first on a tie; `variantChosen` (SCH003) names it and why.
+Without a kitchen, every variant counts as one the kitchen can do.
 
 ## Definitions
 
@@ -1645,6 +2126,11 @@ A library declares what recipes use: `dimension`, `unit`, `axis`, `enum`, `trait
 `type`, and `dish` ([Dishes](#dishes)). Each kind of declaration has a fixed list of fields;
 another field, or a bare word in the body, is `unknownField`. `ozen debug fields` prints the
 list with the type of each field. Every name in a definition must resolve, also in a definition that nothing uses.
+
+A name has one definition in a module: a second one, also with other parameter types, is
+`duplicateDefinition` (NAM004). There is no overloading; actions that apply to several foods
+take a trait. A definition that takes the name of a definition of another module overrides it,
+with the info `localOverride` (NAM006).
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -1735,6 +2221,9 @@ for one ingredient (`EST006`) ([estimates.md](estimates.md)).
 `extends` (another part whose properties it shares), `traits` (traits the part adds),
 `discard` (`true` for a part that is thrown away) and `props` with `yield` (its share of the
 whole), `refuse`, `density`, `unitWeight` and `minDoneness` (read before the ingredient's).
+A bare name in `<...>`, with no `:` and no comparison, names a part (`Pork<belly>`) or a
+trait; a part the ingredient does not have is `partless` (TYP009), and a part and a trait may
+not share a name (`partTraitClash`, NAM015).
 
 **`trait`**: `parts` (parts that every ingredient with the trait has, as `RoundFish` gives a
 fish its cuts), `modes` (the modes of a capability, such as `stovetop` and `oven` of
@@ -1793,9 +2282,94 @@ axis `axisValue` (TYP013). A parameter `x: Rice<...>` takes an alias of `Rice`, 
 (`alias OnionSoup = Mixture<contains Onion>`) is `removedSyntax`: a dish names it, with the type
 as its `food` ([Dishes](#dishes)).
 
-**`unit`**: `unit min : Time = 60 s` declares a unit of a dimension. A unit is looked up only
-after a number (`5 min`), so a recipe, a value or a parameter named like a unit does not
-hide it.
+**`dimension`** and **`unit`**: `dimension Energy` declares a dimension, and
+`unit kcal : Energy = base` its base unit. `unit min : Time = 60 s` declares a unit of a
+dimension, and its value may be a range (`unit pinch : Mass = 0.3..0.5 g`). Units defined
+through each other are `unitCycle` (TYP004), and a second base unit of a dimension is
+`baseUnitChanged` (TYP005). A unit is looked up only after a number (`5 min`), so a recipe, a
+value or a parameter named like a unit does not hide it:
+
+<!-- file: units.ozen -->
+```ozen
+import std.units.jp
+
+dimension Energy
+unit kcal : Energy = base
+unit spoonful : Volume = 10..15 ml
+unit aa : Mass = 2 bb
+unit bb : Mass = 3 aa
+
+recipe soup {
+  ingredients {
+    water: 1 jp.cup 1/2 tbsp
+    cabbage: 1/4 pcs
+    stock: Dashi 1 spoonful
+  }
+  let pot = simmer([water, cabbage |> wash |> cut(roughChop), stock], 1 h 30 min)
+}
+```
+
+<!-- run: ozen debug steps units.ozen -->
+```text
+recipe soup
+  water : Water 207.5 ml
+  cabbage : Cabbage 0.25 pcs
+  stock : Dashi 10..15 ml
+  %1 = wash(cabbage) : Cabbage<surface has wet> 0.25 pcs
+  %2 = cut(%1, roughChop) : Cabbage<form: pieces(roughChop, 3 mm), surface has wet> 0.25 pcs
+  %3 = combine([water, %2, stock]) : Mixture<contains Water, contains Cabbage<form: pieces(roughChop, 3 mm), surface has wet>, contains Dashi> 466.597375..547.643775 g with RawEdible
+  %4 = simmer(%3, 5400 s) : Mixture<contains Water, contains Cabbage<doneness: done, form: pieces(roughChop, 3 mm), surface has wet>, contains Dashi<doneness: done>> 466.597375..547.643775 g with RawEdible
+error TYP004 unitCycle units.ozen:6:1-6:22 args=["aa", "bb", "aa"]: unit cycle
+info SCH009 criticalPath units.ozen:9:8-9:12 args=["5760 s"]: critical path
+result error errors=1 warnings=0 infos=1
+```
+
+**`enum`**: `enum NAME { a, b, c }` declares the values of a parameter or of a value argument,
+and `enum NAME : ordered { ... }` orders them. A line `finer a -> b, c` in its body says that
+`b` and `c` are finer than `a`: an effect that replaces such an argument with one that is not
+finer is `cutCoarser` (TYP007), so food cut in dice is not cut in slices, nor in larger dice:
+
+<!-- file: grind.ozen -->
+```ozen
+enum Grind {
+  coarse, medium, fine
+  finer coarse -> medium, fine
+  finer medium -> fine
+}
+axis grind : { whole, ground(size: Grind) }
+ingredient Bean : Vegetable {
+  axes: grind, temp
+}
+action mill(x: Food<grind: whole | grind: ground>, size: Grind) -> x<grind: ground(size)> {
+  uses hands
+  takes 2 min
+}
+recipe coffee {
+  ingredients {
+    bean: Bean 20 g
+  }
+  let fine = bean |> mill(fine)
+  let back = fine |> mill(coarse)
+}
+```
+
+<!-- run: ozen check grind.ozen -->
+```text
+info SCH009 criticalPath grind.ozen:14:8-14:14 args=["240 s"]: critical path
+error TYP007 cutCoarser grind.ozen:19:14-19:34 args=["fine", "coarse"]: cut coarser
+result error errors=1 warnings=0 infos=1
+```
+
+**`rule`**: `rule NAME after TRAIT: LEVEL, LEVEL before TARGET` says how a unit is cleaned after
+a dirt with the trait `TRAIT`: the first level always, the second before the target. The
+target is a trait of the next food (`RawEdible`), `sameFoodSameState`, `sameTool` (the next
+step leaves the same dirt) or `allergicPerson`. A level is a value of the std's
+`axis cleaning`: `none`, `rinse`, `wash`, `soakThenWash`. The std writes
+`rule afterSmelly after Smelly: none, rinse before RawEdible`
+([Planning the schedule](#planning-the-schedule)).
+
+**A range** of a field or a parameter is `a..b`, `a..` or `..b`, its ends included, and
+`a<..` or `a<..b` leaves `a` out. A value outside it is `rangeViolation` (TYP012).
 
 **`kind`**: a kind of equipment. `abstract` is `true` for a kind that only groups others
 (`Stove`), which tools do not offer as equipment. `props` holds the times the schedule adds:
@@ -2012,6 +2586,48 @@ error SAF001 undercooked gohan.ozen:11:16-11:47 args=["Rice", "raw"]: undercooke
 result error errors=2 warnings=0 infos=1
 ```
 
+## Conditions and repeats
+
+`if CONDITION { ... } else { ... }` and `repeat COUNT { ... }` are evaluated when the recipe is
+evaluated, with its arguments. The condition is a boolean known then, and the count a whole
+number of zero or more; another value is `type` (TYP015). Every branch is checked for its names
+and arguments, and the checks of states and amounts run on the branch taken. An expression may
+read `servings` and the kitchen: `kitchen.ENTRY.FIELD` and `kitchen.has(KIND)`. Without a
+kitchen, a statement that reads it is not evaluated (`kitchenDependent`, SCH002, an info), and
+`cooks` is not a value in a recipe.
+
+<!-- file: pork.ozen -->
+```ozen
+recipe porkGinger(servings: 2) {
+  ingredients {
+    pork: 150 g per serving
+  }
+  if servings > 4 {
+    let batches = ceil(servings / 4)
+    repeat batches {
+      let fried = fry(pork / batches, 8 min)
+    }
+    let late = fry(beef, 1 min)
+  } else {
+    let fried = fry(pork, 8 min)
+  }
+  if 5 min {
+    let x = 1 g
+  }
+}
+```
+
+<!-- run: ozen check pork.ozen -->
+```text
+info SCH009 criticalPath pork.ozen:1:8-1:18 args=["480 s"]: critical path
+error NAM001 undefined pork.ozen:10:20-10:24 args=["beef"]: undefined
+error TYP015 type pork.ozen:14:6-14:11 args=["Bool", "Quantity"]: type
+result error errors=2 warnings=0 infos=1
+```
+
+The `else` branch is taken, and the first branch is still checked: `beef` is `undefined`, and
+a quantity is no condition.
+
 ## Annotations
 
 An annotation is `@NAME` or `@NAME(ARGUMENTS)` after the item it describes.
@@ -2050,6 +2666,10 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
 ([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, of the argument of
 `Allergen`, or of a diner's allergies, keeps its severity (`fixedSeverity`, SAF002).
+
+`property NAME = diagnostics(NAME, ...)` declares a group of diagnostics that `allow`, `warn`
+and `deny` select by its name: `property loose = diagnostics(unended)` and `@allow(loose)`
+hide `unended`. The std declares `strict` as `diagnostics(vagueAmount)`.
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
 takes one of them. On a recipe they apply where its dish is plated. `@chilled` and `@frozen`
@@ -2195,6 +2815,57 @@ result ok errors=0 warnings=0 infos=1
 `ozen check FILE` prints one line per diagnostic and a result line, and exits 1 when there
 is an error. `ozen check --format json FILE` prints the same as JSON, which is easier for
 tools and agents to read. [diagnostics.md](diagnostics.md) lists every diagnostic.
+
+The entry of a file is its only menu, or with no menu its only recipe; with several, a command
+that needs one entry is `ambiguousEntry` (NAM009), and `--entry NAME` chooses. `ozen check`
+without `--entry` checks every recipe and menu; with `--entry`, it checks the entry and what it
+makes. Every definition is checked either way. Here `rice` is checked only without `--entry`,
+and the action `rinse`, which has no time, both ways:
+
+<!-- file: tea.ozen -->
+```ozen
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}
+
+recipe rice {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}
+
+action rinse(x: Food) -> x<surface has wet> {
+  uses hands
+}
+```
+
+<!-- run: ozen check --entry tea tea.ozen -->
+```text
+info ASM002 noPlating tea.ozen:1:8-1:11 args=["tea"]: no plating
+info ASM004 unlimitedEquipment tea.ozen:1:8-1:11: unlimited equipment
+info SCH009 criticalPath tea.ozen:1:8-1:11 args=["600 s"]: critical path
+info ASM007 provisionalValue tea.ozen:5:13-5:31 args=["boilWater"]: provisional value
+error TYP032 durationMissing tea.ozen:15:8-15:13 args=["rinse"]: duration missing
+result error errors=1 warnings=0 infos=4
+```
+
+<!-- run: ozen check tea.ozen -->
+```text
+info SCH009 criticalPath tea.ozen:1:8-1:11 args=["600 s"]: critical path
+info SCH009 criticalPath tea.ozen:8:8-8:12 args=["180 s"]: critical path
+error SAF001 undercooked tea.ozen:12:16-12:26 args=["Rice", "raw"]: undercooked
+error TYP032 durationMissing tea.ozen:15:8-15:13 args=["rinse"]: duration missing
+result error errors=2 warnings=0 infos=2
+```
+
+A diagnostic inside a recipe that a `make` evaluates ends with `via` and the place of each
+`make` that led to it, innermost first (`related` in the JSON, as `kind: via`). With the same
+severities, a kitchen or today's conditions only add diagnostics, but for the `ASM` infos,
+`servingsUnknown` and `peopleCount`, which say what the deeper check no longer assumes.
 
 The word `level` has two meanings in Ozen, and one it does not have. It is a kind of axis,
 whose effects may lower a value (`axis temp : level { ... }`,
