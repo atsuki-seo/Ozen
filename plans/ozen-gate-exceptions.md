@@ -544,6 +544,16 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   jobs ran at every push). `G-REPO-WORKFLOWS` checks the row of `G-REPO-SCHEDULE-AGE` (gate, tier, tool), since
   `G-REPO-SETUP`'s checkers read no tier. The chain of tag jobs is `linux -> platforms -> tools`, 120 minutes, so
   `release.yml` waits 7,800 s with `timeout-minutes: 140`.
+- **Found by P3-6 and P3-7 (D18's measurement).** No file of `core cli tests/golden samples stdlib estimates` changed
+  since the range start, so `HEAD`'s builds were measured. (a) The golden inputs are 1,678 and their runs of
+  `digest.sh` 1,949; `run-golden.sh --keep` left all 1,678 outputs in each of the four configurations and
+  `digest.sh --reuse` of them matched fresh digests, so golden compares 1,949 of 1,949 (all) in all four
+  configurations, and D18's rule leaves the golden inputs out: `G-CORE-DETERMINISM` digests `samples` (12 inputs)
+  twice per configuration with `--jobs` the CPUs. (b) Golden and samples together took 117.2 s with `--jobs 4` and
+  71.9 s with 16 here; samples alone 5.8 s and 4.0 s. `rules_docs.py structure` also read a configuration's name (from
+  `build-core.sh`) and now reads the list. `rules_core.py` still names `core-gcc-debug-san` twice, each a choice of one
+  configuration (the OOM test binary, the `ctest` listing), not a copy of the list; S65's check is that no file names
+  all four.
 - **K8-3.** `G-CORE-DIAG-REGISTRY` is two rows (`ci/goals.tsv:121-122`): `scripts/check-diag-registry.sh`, and
   `rules_core.py diag-registry`, which runs the same script again and reads its count only (`rules_core.py:85-87`),
   besides its own checks of the `EST` codes' weight, the names and the retired codes (`:88-110`).
