@@ -62,7 +62,7 @@ scripts/check-english.sh fast scripts/test-check-english.sh
 scripts/check-clean-tree.sh fast scripts/test-check-clean-tree.sh
 scripts/check-schedule-age.sh fast scripts/test-check-schedule-age.sh
 scripts/compare-outputs.py !gcc scripts/test-compare-outputs.sh
-scripts/build-plain.sh !gcc scripts/test-compare-outputs.sh
+scripts/build-plain.sh !gcc scripts/test-build-plain.sh
 scripts/check-estimates-separate.py fast scripts/test-check-estimates-separate.sh
 scripts/check-layers.py fast scripts/test-check-layers.sh
 scripts/check-emit-same.py fast scripts/test-check-emit-same.sh
