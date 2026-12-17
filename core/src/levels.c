@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "keys.h"
 #include "lang.h"
 #include "resolve.h"
 #include "text.h"
@@ -191,9 +192,12 @@ static void add_diag(levels *l, ozni_diag_id id, ozni_index file, uint32_t start
   }
 }
 
-static void collect_notes(levels *l, ozni_index file, ozni_index node, ozni_index parent) {
+static void collect_notes(levels *l, ozni_index mod, ozni_index file, ozni_index node, ozni_index parent) {
   const ozni_node *n = nd(l, file, node);
   if (n->kind == OZNI_N_Annotation && parent != 0) {
+    if (!ozni_annotation_first(l->pr, mod, file, parent, node)) {
+      return;
+    }
     ozni_str name = text_of(l->c, n->text);
     int level = same(name, "allow") ? OZNI_LEVEL_ALLOW : same(name, "warn") ? OZNI_LEVEL_WARN
               : same(name, "deny")  ? OZNI_LEVEL_DENY  : same(name, "expect") ? OZNI_LEVEL_EXPECT : -1;
@@ -201,7 +205,7 @@ static void collect_notes(levels *l, ozni_index file, ozni_index node, ozni_inde
     for (ozni_index a = n->first; level >= 0 && a != 0; a = nd(l, file, a)->next) {
       const ozni_node *an = nd(l, file, a);
       ozni_str written = {l->c->srcs[file].text + an->span.start, an->span.end - an->span.start};
-      if (an->kind == OZNI_N_NamedArg) {
+      if (an->kind == OZNI_N_NamedArg || (an->kind == OZNI_N_Name && !ozni_key_first(l->pr, file, n->first, a))) {
         continue;
       }
       if (an->kind != OZNI_N_Name || !known(l, written)) {
@@ -217,7 +221,7 @@ static void collect_notes(levels *l, ozni_index file, ozni_index node, ozni_inde
   }
   for (ozni_index c = n->first; c != 0; c = nd(l, file, c)->next) {
     if (nd(l, file, c)->kind != OZNI_N_Module) {
-      collect_notes(l, file, c, node);
+      collect_notes(l, mod, file, c, node);
     }
   }
 }
@@ -284,7 +288,7 @@ static bool collect(levels *l, bool std) {
   for (ozni_index mi = 0; mi < ozni_table_count(pr->modules); mi++) {
     const ozni_module *m = ozni_project_module(pr, mi);
     if (m->is_std == std) {
-      collect_notes(l, m->file, m->root, 0);
+      collect_notes(l, mi, m->file, m->root, 0);
     }
   }
   for (ozni_index k = 0; k < ozni_table_count(l->groups); k++) {
