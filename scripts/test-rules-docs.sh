@@ -84,7 +84,7 @@ expect links-empty-input "$d" 1 "links: 0 items, 1 failed" links
 
 structure_repo() {
   (cd "$repo" && cp -r --parents README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
-    scripts/build-core.sh scripts/core-configs.txt reference site/index.html cli/README.md core/README.md stdlib/README.md estimates/README.md \
+    scripts/core-configs.txt reference site/index.html cli/README.md core/README.md stdlib/README.md estimates/README.md \
     renderers/README.md bindings/README.md spec/README.md site/README.md "$1")
   mkdir -p "$1/ci"
   printf 'sweep ci.yml schedule\n' > "$1/ci/jobs.txt"
