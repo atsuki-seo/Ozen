@@ -73,57 +73,66 @@ bound() {
 }
 
 reset
-expect exact "limit-pairs: 4 pairs, 0 not exact" 0
+expect exact "limit-pairs: 4 pairs, 0 excused, 0 not exact, 0 stale" 0
 printf '// args: check\n#mac typeDepth\n' > "$work/golden/limits/internal-typeDepth-exact.ozen"
-expect core-limit "limit-pairs: 4 pairs, 1 not exact" 1
+expect core-limit "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 printf '// args: check\n' > "$work/golden/limits/internal-typeDepth-over.ozen"
-expect core-limit-over "limit-pairs: 4 pairs, 1 not exact" 1
+expect core-limit-over "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 printf '// args: check\n' > "$work/golden/limits/internal-aliasDepth-exact.ozen"
-expect core-limit-unlisted "limit-pairs: 4 pairs, 1 not exact" 1
+expect core-limit-unlisted "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 rm "$work/golden/limits/internal-typeDepth-over.ozen"
-expect core-limit-no-golden "limit-pairs: 4 pairs, 1 not exact" 1
+expect core-limit-no-golden "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 printf '// args: check --max-nodes 5\n#need 4\n#code MAC003\n' > "$work/golden/limits/nodes-exact.ozen"
-expect not-exact "limit-pairs: 4 pairs, 1 not exact" 1
+expect not-exact "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 printf '// args: check --max-steps 9\n#need 9\n#code TYP001\n' > "$work/golden/eval/fuel-exact.ozen"
-expect wrong-code "limit-pairs: 4 pairs, 1 not exact" 1
+expect wrong-code "limit-pairs: 4 pairs, 0 excused, 1 not exact, 0 stale" 1
 reset
 printf '// args: check\n#need 9\n#code MAC001\n' > "$work/golden/eval/fuel-exact.ozen"
-expect no-limit-skipped "limit-pairs: 3 pairs, 0 not exact" 0
+expect no-limit-skipped "limit-pairs: 3 pairs, 0 excused, 0 not exact, 0 stale" 0
 reset
 rm "$work/golden/limits-shared/kitchen-exact/main.ozen" "$work/golden/limits-shared/kitchen-exact/args" "$work/golden/limits-shared/kitchen-exact/expected.out"
-expect fewer-pairs "limit-pairs: 3 pairs, 0 not exact" 0
+expect fewer-pairs "limit-pairs: 3 pairs, 0 excused, 0 not exact, 0 stale" 0
 reset
 bound kinds 3
-expect bounded "limit-pairs: 5 pairs, 0 not exact" 0
+expect bounded "limit-pairs: 5 pairs, 1 excused, 0 not exact, 0 stale" 0
 reset
 bound kinds 2
-expect bounded-over "limit-pairs: 5 pairs, 1 not exact" 1
+expect bounded-over "limit-pairs: 5 pairs, 1 excused, 1 not exact, 0 stale" 1
 reset
 bound kinds 3
 printf '// args: check\n' > "$work/golden/limits/internal-kinds-exact.ozen"
 printf '// args: check\n' > "$work/golden/limits/internal-kinds-over.ozen"
-expect bounded-goldens-ignored "limit-pairs: 5 pairs, 0 not exact" 0
+expect bounded-goldens-not-reaching "limit-pairs: 5 pairs, 1 excused, 0 not exact, 0 stale" 0
+reset
+bound kinds 3
+printf '// args: check\n' > "$work/golden/limits/internal-kinds-exact.ozen"
+printf '// args: check\n#mac kinds\n' > "$work/golden/limits/internal-kinds-over.ozen"
+expect stale-limit-bounds "limit-pairs: 5 pairs, 0 excused, 0 not exact, 1 stale" 1
+reset
+bound kinds 3
+printf '// args: check\n' > "$work/golden/limits/internal-kinds-exact.ozen"
+expect bounded-one-golden "limit-pairs: 5 pairs, 1 excused, 0 not exact, 0 stale" 0
 reset
 bound kinds 3
 printf 'enum Other { a }\n' > "$work/prelude.ozen"
-expect bounded-no-enum "limit-pairs: 5 pairs, 1 not exact" 1
+expect bounded-no-enum "limit-pairs: 5 pairs, 1 excused, 1 not exact, 0 stale" 1
 reset
 bound kinds 3
 printf 'kinds\t%s\tKind\n' "$work/prelude.ozen" > "$work/bounds.txt"
-expect bounded-no-reason "limit-pairs: 5 pairs, 1 not exact" 1
+expect bounded-no-reason "limit-pairs: 5 pairs, 1 excused, 1 not exact, 0 stale" 1
 reset
 printf 'nosuch\t%s\tKind\tno row\n' "$work/prelude.ozen" > "$work/bounds.txt"
-expect bounded-no-row "limit-pairs: 4 pairs, 1 not exact" 1
+expect stale-limit-bounds-no-row "limit-pairs: 4 pairs, 0 excused, 0 not exact, 1 stale" 1
 : > "$work/bounds.txt"
 rm -rf "$work/golden"
 mkdir -p "$work/golden"
 : > "$work/limits.def"
-expect empty-input "limit-pairs: 0 pairs, 0 not exact" 1
+expect empty-input "limit-pairs: 0 pairs, 0 excused, 0 not exact, 0 stale" 1
 
 echo "test-check-limit-pairs: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
