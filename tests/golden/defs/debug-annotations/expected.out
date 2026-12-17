@@ -1,0 +1,23 @@
+allow: any declaration, statement or item
+warn: any declaration, statement or item
+deny: any declaration, statement or item
+expect: any declaration, statement or item
+unattended: action, variant, takes line
+source: takes line, field of props or estimates, field of a type, property, action, variant, recipe, ingredient line, statement, plate
+deprecated: unit
+needs: field of a type
+group: let
+useWithin: let, expression statement
+sameVessel: let
+newVessel: let
+serveWithin: recipe, plate, item of a plate or of an assemble
+keepWarm: recipe, plate, item of a plate or of an assemble
+chilled: recipe, plate, item of a plate or of an assemble
+frozen: recipe, plate, item of a plate or of an assemble
+vessel: recipe
+fixed: rule
+supplied: recipe, ingredient line, statement, plate
+lines: recipe
+notRecorded: recipe
+cue: enum
+exit 0
