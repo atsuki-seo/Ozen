@@ -1,0 +1,10 @@
+// args: check --options lunch
+options lunch {
+  diners: [{ allergies: [wheat, egg, wheat], picks: [tea, tea] }]
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}

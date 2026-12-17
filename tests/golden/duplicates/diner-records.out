@@ -1,0 +1,4 @@
+error NAM014 duplicateArgument diner-records.ozen:3:38-3:43 args=["allergies", "wheat"]: duplicate argument
+error NAM014 duplicateArgument diner-records.ozen:3:59-3:62 args=["picks", "tea"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1
