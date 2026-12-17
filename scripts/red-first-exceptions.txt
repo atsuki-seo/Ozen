@@ -10,3 +10,6 @@ f1fc5314583b4a683be317368a1204b4cf083ff4 cannot fail first because these goldens
 283d546b5fa5a50a4f3423c738709fedc27d84e4 cannot fail first because it moves a case of levels/stops-fixed, whose fix came before, into the folder of removed syntax
 c1b893e7213955283eabc22872e5bca857edd295 cannot fail first because no declaration that no recipe uses, warns or holds a recipe error gave SAF008 before, and the golden pins that SAF008 leaves them so
 92b0bdb6d3650c404f14145febcf6feff7203a9c cannot fail first because an error in a known field other than diners never gave SAF008, and the golden pins that the diners stay known
+1f686e32df7479db81bfb26cbdac79d87441f669 cannot fail first because no dependency gave a line before PKG015, and the golden pins that warnings alone still give none
+e76a21ec60d19c83c6c356a5f2cec839789482ba cannot fail first because a dependency's syntax error stops the checks before PKG015 is counted, and P1-2 already kept it fixed
+b73de65cf6d6a9825df9701b4e0a240b26bd4782 cannot fail first because a bundle file has no root package, so P2-1's marks already showed SAF008 for its dependency's module
