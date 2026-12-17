@@ -33,7 +33,7 @@ a quantity, so they carry no `@source`:
 | `SteamedNoodles`, `Naan`, `CurryRoux` | `done` | sold cooked; they start `done` |
 | `Onion`, `Carrot`, `Cabbage`, `Tomato` | `raw` | eaten raw in salads; soil is checked apart (`soilServed`) |
 | `Tofu`, `Milk`, `Dashi` | `raw` | sold ready to eat or drink (milk pasteurised under Japan's milk ordinance) |
-| `Lettuce`, `Cucumber`, `Wakame`, `Strawberry`, `Banana`, `Cornflakes`, `Cream`, `VanillaIce`, `ChocolateSauce`, `Dressing`, `Ice`, `Water` | `raw` | eaten as bought; no axis `doneness` |
+| `Lettuce`, `Cucumber`, `Wakame`, `Strawberry`, `Banana`, `Cornflakes`, `Cream`, `VanillaIce`, `Dressing`, `Ice`, `Water` | `raw` | eaten as bought; no axis `doneness` |
 | `Miso`, `Salt`, `Pepper`, `Oil`, `WorcesterSauce`, `Sugar` | `raw` | seasonings eaten as bought |
 
 An error of `SAF` cannot be lowered, so a value set too high blocks a recipe; a change of

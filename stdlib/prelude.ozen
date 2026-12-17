@@ -627,15 +627,6 @@ ingredient Cornflakes : Grain {
     minDoneness: raw
   }
 }
-ingredient ChocolateSauce : Sauce, Allergen<milk> {
-  axes: form, surface, temp
-  initial: { temp: room }
-  leaves: starch, allergen
-  props {
-    minDoneness: raw
-    density: 1.20..1.40 g/ml @source(provisional)
-  }
-}
 ingredient Milk : Dairy, Liquid, Refrigerated, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
@@ -924,7 +915,6 @@ type Options {
 }
 property whileWarm = serveWithin(5..15 min)
 property piping = serveWithin(0..3 min)
-property beforeMelts = serveWithin(0..5 min)
 property justBeforeServe = serveWithin(2 min)
 property strict = diagnostics(vagueAmount)
 unit cc : Volume = 1 ml @deprecated

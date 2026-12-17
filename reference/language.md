@@ -2006,7 +2006,7 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 takes one of them. On a recipe they apply where its dish is plated. `@chilled` and `@frozen`
 hold a food cold and do not chill it; a dish that must be served cold says so with `serve:`
 ([Dishes](#dishes)). A `property` whose value is a
-serving annotation can be written as one: `std` has `@whileWarm`, `@piping`, `@beforeMelts` and
+serving annotation can be written as one: `std` has `@whileWarm`, `@piping` and
 `@justBeforeServe`. With a kitchen, a held dish occupies its equipment in the schedule
 (`hold` lines).
 

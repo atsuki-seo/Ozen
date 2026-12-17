@@ -111,7 +111,6 @@ entries:
   - {kind: ingredient, id: Strawberry}
   - {kind: ingredient, id: Banana}
   - {kind: ingredient, id: Cornflakes}
-  - {kind: ingredient, id: ChocolateSauce}
   - {kind: ingredient, id: Milk}
   - {kind: ingredient, id: Ice}
   - {kind: ingredient, id: Water}

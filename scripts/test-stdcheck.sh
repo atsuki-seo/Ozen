@@ -34,7 +34,7 @@ def field(members, name):
 if what == "upper-action":
     find("action", "wash")["name"] = "Wash"
 elif what == "provisional-point":
-    field(find("ingredient", "ChocolateSauce")["members"], "density")["values"][0]["text"] = "1.30 g/ml"
+    field(find("ingredient", "Dashi")["members"], "density")["values"][0]["text"] = "1.005 g/ml"
 elif what == "fct-inline":
     chicken = find("ingredient", "Chicken")
     parts = next(m for m in chicken["members"] if m.get("section") == "parts")
@@ -281,7 +281,7 @@ sed -i 's/ingredients\.Onion\.estimates\.heating\.simmer\.heatUp$/ingredients.On
 expect sources-estimates-old-key ' [1-9] provisional without search,' \
   "${S[@]}" --module estimates "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 cp "$root/spec/sources/search-log.yaml" "$work/log.yaml"
-sed -i '/ingredients\.ChocolateSauce\.props\.density/d' "$work/log.yaml"
+sed -i '/ingredients\.Dashi\.props\.density/d' "$work/log.yaml"
 expect sources-unsearched ' 1 provisional without search,' "${S[@]}" "$work/defs.json" "$root/stdlib/sources.ozen" "$work/log.yaml"
 sed -E 's/^    reason: .*/    reason: "No primary source was found."/' "$root/spec/sources/search-log.yaml" > "$work/log.yaml"
 sed -i '0,/^      - .*/s//      - "食品 密度 比重 一覧 公的"/' "$work/log.yaml"
