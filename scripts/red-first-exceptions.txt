@@ -9,3 +9,4 @@ f1fc5314583b4a683be317368a1204b4cf083ff4 cannot fail first because these goldens
 00652f97f62f4f6a7819f87af863955672f9b74c cannot fail first because an annotation or options block already left a stop unrelaxed at the range start, and this golden pins that the category rows keep it so
 283d546b5fa5a50a4f3423c738709fedc27d84e4 cannot fail first because it moves a case of levels/stops-fixed, whose fix came before, into the folder of removed syntax
 c1b893e7213955283eabc22872e5bca857edd295 cannot fail first because no declaration that no recipe uses, warns or holds a recipe error gave SAF008 before, and the golden pins that SAF008 leaves them so
+92b0bdb6d3650c404f14145febcf6feff7203a9c cannot fail first because an error in a known field other than diners never gave SAF008, and the golden pins that the diners stay known
