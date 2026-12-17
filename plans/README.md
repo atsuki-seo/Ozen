@@ -16,6 +16,10 @@ make Ozen easier to write for people and agents).
 
 ## Ended plans
 
+The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
+2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
+decided, and bring it to 5,656 lines (2,016 fewer). The owner chose to keep those smoke cases (2026-12-12).
+
 | File | Goals | Range start | Range end | What it did |
 | --- | --- | --- | --- | --- |
 | `ozen-roadmap.md` | `G-*` | `plan-start` | — | The implementation plan of the core, the CLI, the standard library and the renderers |
@@ -40,9 +44,5 @@ make Ozen easier to write for people and agents).
 | `ozen-dish-type.md` | `G-DT-*` | `31365d04` | `fcd5d98d` | The dish type: `dish` with `food`, `liquid`, `concentration`, `serve` and `check`; `season` absorbs, `freeze`, `Pick`, typed options; aliases of mixtures are `SYN018` (plan 4) |
 | `ozen-estimates-models.md` | `G-EM-*` | `ef8b4ed0` | `df4497c2` | The models of the estimates: the cut's size from the IR, `done:`, `thickness`, the rise of liquids, `EST013` for a short written heating, the order by each leaf's time, `EST014` for a long wait; sources; estimates 0.2.0 (plan 5) |
 | `ozen-evaluation.md` | `G-EV-*` | `054c8e89` | `4d1d8fb2` | The evaluation and the summary of the campaign: exceptions removed, the allergen and bound-list holes fixed, four gates added, `G-CORE-OOM` in two jobs, the evaluation of seven revisions (plan 6) |
-
-The gate simplification plan ended with `G-GS-SMALLER` short (7,672 to 5,854 lines of gate code, want at least
-2,000 fewer). `270954a9` and `27b460c8` cut the self-tests of the gate and process checks to smoke cases, as QS5
-decided, and bring it to 5,656 lines (2,016 fewer). The owner chose to keep those smoke cases (2026-12-12).
 | `ozen-judgment-repairs.md` | `G-JR-*` | `3af14e6b` | `fe25309a` | The judgment repairs: a dissolved soup keeps its cuts (the 12 lost declared rewrites are errors again), a diner's allergies keep their severity past a bad or vague item, the estimates' names are seen only in their places, guide and calculation sources, the stale lines of the output comparison, v0.7.0 with the estimates 0.3.0 (plan 7) |
 | `ozen-lid-evaporation.md` | `G-LE-*` | `c8b854e5` | `14d9a08b` | The lid and evaporation: `simmer`'s optional lid, a default `none` that `--record` does not ask for, the comparison's `except` lines, `evaporationRate` and `EST015` for a liquid that boils away, two lasting gates, v0.8.0 with the estimates 0.4.0 (plan 8) |
