@@ -137,8 +137,21 @@ every match of `REGEX` from the second build's stdout, stderr and each file it w
 first build's exactly, with the same exit status and the same files; a pattern that does not
 compile stops the comparison with the line's number, and a pattern that matches the empty text
 (`.*`) or may consume a line break (`\s`, `[^a]`, `(?s).`) is a bad line, since it could remove
-more than the text the line names. A run that such a line takes and refuses is
-reported as differing, not passed on to a wider line. When the inputs themselves change between the two commits,
+more than the text the line names. A reason that begins with `mask REGEX: ` removes every match
+of `REGEX` from both builds' outputs, each part but the exit status, and accepts the output only
+when they are then equal, with the same exit status and the same files; it masks text that moves
+without changing, such as the numbers of a span of `stdlib/prelude.ozen`, and its pattern follows
+`except`'s rules. A reason that begins with `same-diff: ` accepts the runs the line takes only when
+each has the same difference as the first of them, in the order of context and then path whatever
+`--jobs` is: for each part, the exit status included, the same lines removed and the same lines
+added, counted as multisets; `mask REGEX: same-diff: REASON` masks both outputs first, so a removed
+definition of the std that moves the spans after it is one difference in every context. A run that
+such a line takes and refuses is reported as differing, not passed on to a wider line. A line of
+the context `*` (`* | *` included) needs one of these four rules, and with a plain reason it is a
+bad line, since a plain reason accepts any difference of every run of its path; plain reasons stay
+for `CONTEXT | *` and exact lines. A key, the context and the path, written twice is a bad line. A
+bad line fails the comparison. The summary ends with the share of the runs allowed,
+`compare: N contexts, M runs, D differ, K allowed, S stale, P% allowed`, `P` to one decimal. When the inputs themselves change between the two commits,
 `--base-inputs DIR` runs the first build on the inputs under `DIR` (a worktree of the first
 commit) and the second on those of the working tree, paired by their path: an input that is
 only in the working tree is run by both builds on that copy, and one that is only under `DIR`
