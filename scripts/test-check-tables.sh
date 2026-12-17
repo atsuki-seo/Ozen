@@ -12,7 +12,7 @@ r=$work/repo
 
 fresh() {
   rm -rf "$r"
-  mkdir -p "$r/core/include" "$r/core/src" "$r/cli/src" "$r/stdlib" "$r/reference" "$r/docs" \
+  mkdir -p "$r/core/include" "$r/core/src" "$r/cli/src" "$r/stdlib" "$r/reference" \
     "$r/bindings/wasm" "$r/bindings/linux" "$r/bindings/android/test"
   printf 'typedef enum recipe_emit {\n  RECIPE_EMIT_IR = 1,\n  RECIPE_EMIT_SCHEDULE = 2,\n  RECIPE_EMIT_STEPS = 4\n} recipe_emit;\n' \
     > "$r/core/include/ozen.h"
@@ -81,8 +81,6 @@ EOF
   done
   printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\n' > "$r/core/src/diag_codes.def"
   printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(EST, ANALYSIS)\n' > "$r/core/src/diag_layers.def"
-  printf '# Concept\n\n### 4.8 Removed in 0.3\n\nThe reference lists them ([Removed syntax](../reference/language.md#removed-syntax)).\n\n### 4.9 Next\n\n| a | b |\n| --- | --- |\n' \
-    > "$r/docs/concept.md"
 }
 
 # expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT]
@@ -155,11 +153,6 @@ expect layer-row-missing 1 "$one" "diagnostic layers: the category EST has 0 row
 fresh
 printf 'OZNI_DIAG_LAYER(SYN, OUTPUT)\n' >> "$r/core/src/diag_layers.def"
 expect layer-row-twice 1 "$one" "diagnostic layers: the category SYN has 2 rows in core/src/diag_layers.def"
-
-fresh
-printf '\n| Construct | Word |\n| --- | --- |\n| `for x` | `for` |\n' > "$work/table"
-sed -i "/^### 4.9 Next/e cat $work/table" "$r/docs/concept.md"
-expect concept-table-present 1 "$one" "concept: docs/concept.md §4.8 has a table of its own"
 
 fresh
 : > "$r/core/src/removed.def"

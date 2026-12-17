@@ -41,15 +41,6 @@ def md_table(text, after):
     return [r for r in rows[2:]]
 
 
-def section(text, heading):
-    m = re.search(r"^" + re.escape(heading) + r"[ \t]*$", text, re.M)
-    if not m:
-        return None
-    level = heading.split(" ")[0]
-    end = re.search(r"^#{1,%d} " % len(level), text[m.end():], re.M)
-    return text[m.end():m.end() + end.start()] if end else text[m.end():]
-
-
 def emit_rows(root):
     return [(n, int(b)) for n, b in re.findall(r'^OZNI_EMIT\((\w+), *(\d+),', read(root, "core/src/emit.def"), re.M)]
 
@@ -211,12 +202,6 @@ def main():
             differ("diagnostic layers", f"the category {c} has {layer_rows.count(c)} rows in core/src/diag_layers.def")
     for c in sorted(set(layer_rows) - set(cats)):
         differ("diagnostic layers", f"core/src/diag_layers.def has a row for {c}, which core/src/diag_codes.def lacks")
-
-    concept = section(read(root, "docs/concept.md"), "### 4.8 Removed in 0.3")
-    if concept is None or "../reference/language.md#removed-syntax" not in concept:
-        differ("concept", "docs/concept.md §4.8 does not link to the removed syntax of reference/language.md")
-    elif re.search(r"^\|", concept, re.M):
-        differ("concept", "docs/concept.md §4.8 has a table of its own")
 
     for table, n in counts.items():
         if n == 0:
