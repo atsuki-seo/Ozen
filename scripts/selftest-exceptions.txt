@@ -10,15 +10,7 @@ coverage renderers/tools/bundle.mjs build bundles the renderers for the browser
 coverage renderers/tools/render-all.mjs helper renders the goldens and samples for the renderer goals
 coverage scripts/build-core.sh build builds the configurations of the core
 coverage scripts/build-wasm.sh build builds the WebAssembly core with Emscripten
-coverage tests/props/bundle_roundtrip.py test a property test that G-CORE-PROPS runs
-coverage tests/props/display_only.py test a property test that G-CORE-PROPS runs
-coverage tests/props/ir_invariant.py test a property test that G-CORE-PROPS runs
 coverage tests/props/irprops.py library the helpers of the property tests
-coverage tests/props/meta_ignored.py test a property test that G-CORE-PROPS runs
-coverage tests/props/monotonic.py test a property test that G-CORE-PROPS runs
-coverage tests/props/reindent.py test a property test that G-CORE-PROPS runs
-coverage tests/props/split_merge.py test a property test that G-CORE-PROPS runs
-coverage tests/props/std_copy.py test a property test that G-CORE-PROPS runs
 coverage tools/std-from-vocab/convert.py helper converted the vocabulary table into std once; frozen
 coverage tools/stdcheck/common.py library the helpers of the std checks
 coverage tools/vocabcheck/qty.py library tested through tools/vocabcheck/test_qty.py

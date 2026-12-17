@@ -82,3 +82,11 @@ scripts/rules_repo.py fast scripts/test-rules-repo.sh
 scripts/rules_docs.py fast scripts/test-rules-docs.sh
 scripts/rules_build.py fast scripts/test-rules-build.sh
 scripts/rules_core.py !gcc scripts/test-rules-core.sh
+tests/props/bundle_roundtrip.py fast scripts/test-props.sh bundle_roundtrip
+tests/props/display_only.py fast scripts/test-props.sh display_only
+tests/props/ir_invariant.py fast scripts/test-props.sh ir_invariant
+tests/props/meta_ignored.py fast scripts/test-props.sh meta_ignored
+tests/props/monotonic.py fast scripts/test-props.sh monotonic
+tests/props/reindent.py fast scripts/test-props.sh reindent
+tests/props/split_merge.py fast scripts/test-props.sh split_merge
+tests/props/std_copy.py fast scripts/test-props.sh std_copy
