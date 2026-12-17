@@ -52,14 +52,25 @@ recipe soup(servings: 2) {
 
 ## Phrases
 
-Phrases are layered as `std`, then the dependencies, then the project's own
-`phrases/<lang>.ftl`; a missing phrase falls back to English and then to
-a name made from the identifier. The phrases of `std` are in [`phrases/`](../phrases/).
+Phrases are layered as `std`, then the dependencies in the order of their package names, then
+the project's own `phrases/<lang>.ftl`, and a later layer replaces a phrase of the same key; a
+missing phrase falls back to English and then to a name made from the identifier. The phrases of
+`std` are in [`phrases/`](../phrases/).
 
 A phrase's key is the kind of the definition and its name in kebab case: `ingredient-buri`,
 `action-cut`, `diag-unended`. A part of an ingredient takes `ingredient-TYPE-PART`
 (`ingredient-buri-collar`) when there is one, and otherwise the ingredient's phrase and the
-part's. `--lang` is `ja` (the default) or `en`; `--stage` (`adult` by default) and `--dialect`
+part's. A count (`pcs`) takes the counter `counter-TYPE` (`counter-carrot`) after the number,
+or `counter-default` when there is none; the English counters are empty. The heading of a group
+of steps (`@group(NAME)`) is the phrase `group-NAME`, or NAME split into words when there is
+none.
+
+The phrase of an action receives, beside each food argument `PARAM`, its kind as `PARAM-kind`:
+`noodle`, `grain`, `root`, `leafy-vegetable`, `vegetable`, `meat`, `fish`, `fruit`, `dairy` or
+`seasoning` from the food's traits, `egg` for an egg, and otherwise `other`. A phrase chooses its
+words by it, as `action-wash` says `Rinse` for a grain.
+
+`--lang` is `ja` (the default) or `en`; `--stage` (`adult` by default) and `--dialect`
 (`kanto` by default) choose among the variants of a name, such as the names of a fish by its
 size and region. `node renderers/tools/phrases-check.mjs` reports the actions without a phrase
 and the arguments of a phrase that are not in the action's signature.
@@ -70,3 +81,5 @@ The recipe text makes one sentence of the steps done one after another on the sa
 in the example above. The schedule heads each course `Serve NAME (TIME)`; the work done between
 courses, which needs no cook, goes under `During the meal`, and the work before the first
 course is split into `Preparation` and `Cooking` at 30 minutes before it is served.
+
+The shopping list adds up the amounts of the same food across the recipes of a menu.
