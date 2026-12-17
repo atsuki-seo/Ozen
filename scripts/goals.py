@@ -496,9 +496,10 @@ def push_local(runner, opts, here):
                                 env=dict(env, OZEN_PUSH_RANGE="origin/main..HEAD")).returncode
         report("lint", "pass" if st == 0 else "fail", log)
         for l in open(log, encoding="utf-8", errors="replace"):
-            m = re.match(r"^goal (G-[A-Z0-9-]+): skipped \(need (.*)\)$", l.strip())
+            m = re.match(r"^goal (G-[A-Z0-9-]+): (?:skipped \((need .*)\)|not run \((the maintainer's rule)\))$",
+                         l.strip())
             if m:
-                notrun.append("not run: %s in the lint (need %s)" % (m.group(1), m.group(2)))
+                notrun.append("not run: %s in the lint (%s)" % (m.group(1), m.group(2) or m.group(3)))
         if "G-CORE-BUILD" in goals:
             g, log = run_one("G-CORE-BUILD")
             report(g, goal_status(g, log), log)
