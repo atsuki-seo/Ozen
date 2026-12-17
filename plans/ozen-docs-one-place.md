@@ -570,6 +570,18 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   catches a lost flag only after P3-2; `@name` became `@NAME` in the reference, so P3-2 adds `@name` to §4.8 as a
   placeholder, not a name.
 
+- **Found by P3-2.** The concept has 382 lines and six examples (a kitchen's example runs with no kitchen and with
+  `-k home`); `reference/language.md` has 62 examples; `G-STD-LISTS` is three rows with fixed counts (296, 20, 56).
+  `one-place-concept` also refuses an indented closing fence and a diagnostic code in `estimates/README.md`;
+  `links` reads `docs/*.md` and checks each anchor against its target's headings (GitHub's slugs). Two errors of the
+  documents were mended on the way: `import jp` with `jp.cup` (it is `NAM007`; the module is `std.units.jp`) and the
+  schedule's number in parentheses, an earliest end, not a latest start. Behaviour that disagreed with START's concept
+  and stayed as it is (the product does not change here): with `--entry`, `ASM006 firstVariant` names the first
+  candidate while `SCH003` chooses the earliest end; `records` says a dish gets no schedule (`SCH012`) while
+  `debug schedule` prints one of 0 s; a counter's `workSpots` and a floor's `capacity` do not bind the schedule (the
+  reference now says only units count); `cooks` cannot be read in a recipe (`NAM001`). They are in the campaign's
+  findings for the plans that own those checks. Naming conventions are not enforced, so they were dropped as no rule.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -742,7 +754,10 @@ The names S42 accepts as dropped, each with its reason (P3-2 adds a name it drop
 
 - Dropped name: `--cap-lints` — rustc's flag, cited by §11.4 as prior art of the diagnostics; it stays in the prior
   work (D10).
-- Dropped name: `--kit` — the concept says Ozen has no such flag.
+- Dropped name: `--kit` — the concept said Ozen has no such flag; `cli/README.md` now names it as a long option
+  that may not be shortened (`--kit` exits 2), so the name is kept there too.
+- Dropped name: `@name` — START's concept wrote `@name` or `@name(args)` as the form of an annotation, a
+  placeholder and not an annotation; the reference writes the placeholder `@NAME`.
 
 ### 4.9 The changed outputs (predicted; §9 holds the lines)
 
@@ -786,6 +801,17 @@ P3-2 writes here one line for each section of START's concept that held rules (`
 `§6.1`): `- Moved: §N → PATH#ANCHOR[, PATH#ANCHOR...]`, naming the sections of `reference/` or `cli/README.md` that hold
 its rules after the plan. `G-DX-MAP` wants a line for each of the ten sections and each anchor to be a heading of its
 file (S62).
+
+- Moved: §4.1 → `reference/language.md#steps-and-states`, `reference/language.md#ending-values`, `reference/language.md#serving-safely`, `reference/language.md#result-types`, `reference/language.md#definitions`
+- Moved: §4.2 → `reference/language.md#kitchens-and-schedules`, `reference/language.md#planning-the-schedule`, `reference/language.md#capacities`, `reference/language.md#options-and-diners`
+- Moved: §4.3 → `reference/language.md#defining-actions`, `reference/language.md#definitions`, `reference/language.md#conditions-and-repeats`, `reference/language.md#built-in-functions`, `cli/README.md#output-flags`
+- Moved: §4.4 → `reference/language.md#quick-syntax`, `reference/language.md#statements-and-calls`, `reference/language.md#recipes-and-ingredients`, `reference/language.md#reserved-words`
+- Moved: §4.5 → `reference/language.md#menus-and-serving`, `reference/language.md#result-types`, `reference/language.md#dishes`
+- Moved: §4.6 → `reference/language.md#files-packages-and-imports`, `reference/language.md#checking`
+- Moved: §4.7 → `reference/language.md#files-packages-and-imports`, `cli/README.md#bundles`
+- Moved: §5.1 → `cli/README.md#check-levels`, `reference/language.md#checking`, `reference/language.md#options-and-diners`
+- Moved: §5.2 → `cli/README.md#commands`, `cli/README.md#check-levels`, `cli/README.md#output-flags`
+- Moved: §6.1 → `reference/language.md#annotations`, `reference/language.md#options-and-diners`, `reference/language.md#checking`
 
 ---
 
