@@ -86,9 +86,17 @@ def registry_codes(rev, path):
     return codes
 
 
+DIAG_PASS = r"diag: ([1-9][0-9]*) codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 0 unused"
+DIAG_FINDING = r"(bad code|unlisted|shared name|bad retired code|retired but shown|unused): "
+
+
 def diag_registry(r):
-    out, st = run_any(["scripts/check-diag-registry.sh"])
+    out, st, err = stdout_of(["scripts/check-diag-registry.sh"])
     got = last_count(out, r"diag: ([0-9]+) codes, .*")
+    findings = [l for l in nonempty(out + "\n" + err) if re.match(DIAG_FINDING, l)]
+    if st != 0 or last_count(out, DIAG_PASS) is None:
+        findings.append("exit %d, last line '%s'" % (st, rulelib.last_line(out + "\n" + err)))
+    r.none("findings of scripts/check-diag-registry.sh", int(got or 0), findings)
     defs = [l for l in rulelib.lines("core/src/diag_codes.def") if l.strip()]
     bad = [l for l in defs if re.match(r"OZNI_DIAG\([A-Z0-9]+, EST,", l) and not re.search(r", (WARNING|INFO)\)$", l)]
     r.none("EST codes that are errors", defs, bad)
