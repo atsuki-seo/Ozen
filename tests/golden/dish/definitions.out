@@ -437,6 +437,7 @@
 {"code":"TYP042","name":"serveTemperature"},
 {"code":"EST013","name":"shortHeating"},
 {"code":"EST014","name":"hazardWait"},
-{"code":"EST015","name":"liquidBoilsAway"}
+{"code":"EST015","name":"liquidBoilsAway"},
+{"code":"SAF008","name":"safetyUnknown"}
 ]}}
 exit 1

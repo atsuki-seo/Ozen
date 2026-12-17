@@ -1,5 +1,7 @@
 info SCH009 criticalPath kind-untyped-line.ozen:2:8-2:12 args=["120 s"]: critical path
+error SAF008 safetyUnknown kind-untyped-line.ozen:4:5-4:15 args=["Pot", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-untyped-line.ozen:4:5-4:8 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+error SAF008 safetyUnknown kind-untyped-line.ozen:5:5-5:21 args=["Vegetable", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-untyped-line.ozen:5:5-5:14 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
-result error errors=2 warnings=0 infos=1
+result error errors=4 warnings=0 infos=1
 exit 1

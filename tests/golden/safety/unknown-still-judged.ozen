@@ -1,0 +1,19 @@
+// args: check
+// args: check --allow NAM
+ingredient Ham : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leavs: rawMeat
+  props {
+    minDoneness: done
+  }
+}
+recipe hamSlices {
+  ingredients {
+    ham: Ham 100 g
+  }
+  let sliced = cut(ham, style: slice)
+  serve main {
+    plate perPerson on Platter { sliced }
+  }
+}

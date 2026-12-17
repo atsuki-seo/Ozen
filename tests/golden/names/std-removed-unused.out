@@ -1,6 +1,7 @@
 info SCH009 criticalPath std-removed-unused.ozen:1:8-1:14 args=["180 s"]: critical path
+error SAF008 safetyUnknown std-removed-unused.ozen:4:5-4:32 args=["ChocolateSauce", "NAM001"]: safety unknown
 error NAM001 undefined std-removed-unused.ozen:4:12-4:26 args=["ChocolateSauce"]: undefined
 info SCH009 criticalPath std-removed-unused.ozen:8:6-8:13 args=["240 s"]: critical path
 error NAM022 unknownAnnotation std-removed-unused.ozen:11:41-11:53 args=["beforeMelts"]: unknown annotation
-result error errors=2 warnings=0 infos=2
+result error errors=3 warnings=0 infos=2
 exit 1

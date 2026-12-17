@@ -1,7 +1,9 @@
 info SCH009 criticalPath undefined-leaf.ozen:7:8-7:19 args=["990 s"]: critical path
+error SAF008 safetyUnknown undefined-leaf.ozen:10:5-10:19 args=["Foo", "NAM001"]: safety unknown
 error NAM001 undefined undefined-leaf.ozen:10:10-10:13 args=["Foo"]: undefined
 error NAM001 undefined undefined-leaf.ozen:11:5-11:8 args=["Bar"]: undefined
+error SAF008 safetyUnknown undefined-leaf.ozen:11:5-11:15 args=["Bar", "NAM001"]: safety unknown
 error LIN001 doubleUse undefined-leaf.ozen:15:24-15:27 args=["foo"]: double use
 error LIN001 doubleUse undefined-leaf.ozen:17:12-17:15 args=["bar"]: double use
-result error errors=4 warnings=0 infos=1
+result error errors=6 warnings=0 infos=1
 exit 1

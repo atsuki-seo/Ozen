@@ -1,0 +1,14 @@
+// args: check
+// args: check --allow undefined
+dirt grime : Hazzard
+ingredient Mussel : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  leaves: grime
+}
+recipe musselSlices {
+  ingredients {
+    mussel: Mussel 100 g
+  }
+  let sliced = cut(mussel, style: slice)
+}

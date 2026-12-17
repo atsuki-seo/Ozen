@@ -1,6 +1,7 @@
 info SAF002 fixedSeverity stops-fixed.ozen:1:1-1:1 args=["removedSyntax"]: fixed severity
 error SYN018 removedSyntax stops-fixed.ozen:6:5-6:17 args=["props.safeDoneness", "minDoneness"]: removed syntax
 info SCH009 criticalPath stops-fixed.ozen:9:8-9:21 args=["180 s"]: critical path
+error SAF008 safetyUnknown stops-fixed.ozen:10:17-10:39 args=["Scallop", "SYN018"]: safety unknown
 error SAF001 undercooked stops-fixed.ozen:11:16-11:42 args=["Scallop", "raw"]: undercooked
-result error errors=2 warnings=0 infos=2
+result error errors=3 warnings=0 infos=2
 exit 1

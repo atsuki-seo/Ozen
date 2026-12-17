@@ -1,4 +1,5 @@
 error TYP001 dimension whole-size-field.ozen:15:11-15:16 args=["Mass", "Length"]: dimension
 info SCH009 criticalPath whole-size-field.ozen:18:8-18:14 args=["180 s"]: critical path
-result error errors=1 warnings=0 infos=1
+error SAF008 safetyUnknown whole-size-field.ozen:21:5-21:25 args=["Turnip", "TYP001"]: safety unknown
+result error errors=2 warnings=0 infos=1
 exit 1

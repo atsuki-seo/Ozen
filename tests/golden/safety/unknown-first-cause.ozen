@@ -1,0 +1,16 @@
+// args: check
+// args: check --allow NAM --allow TYP
+ingredient Squid : Fish, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  leaves: rawFsh
+  props {
+    minDoneness: dne
+  }
+}
+recipe squidSlices {
+  ingredients {
+    squid: Squid 100 g
+  }
+  let sliced = cut(squid, style: slice)
+}

@@ -1,0 +1,11 @@
+error NAM023 unknownField unknown-still-judged.ozen:6:3-6:8 args=["ingredient", "leavs"]: unknown field
+info SCH009 criticalPath unknown-still-judged.ozen:11:8-11:17 args=["240 s"]: critical path
+error SAF008 safetyUnknown unknown-still-judged.ozen:13:5-13:19 args=["Ham", "NAM023"]: safety unknown
+error SAF001 undercooked unknown-still-judged.ozen:17:34-17:40 args=["Ham", "raw"]: undercooked
+result error errors=3 warnings=0 infos=1
+exit 1
+info SCH009 criticalPath unknown-still-judged.ozen:11:8-11:17 args=["240 s"]: critical path
+error SAF008 safetyUnknown unknown-still-judged.ozen:13:5-13:19 args=["Ham", "NAM023"]: safety unknown
+error SAF001 undercooked unknown-still-judged.ozen:17:34-17:40 args=["Ham", "raw"]: undercooked
+result error errors=2 warnings=0 infos=1
+exit 1

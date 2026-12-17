@@ -2,6 +2,7 @@ error NAM005 importLocal local-import-rejected.ozen:12:16-12:25 args=["HouseSalt
 info ASM002 noPlating local-import-rejected.ozen:14:8-14:12 args=["soup"]: no plating
 info ASM004 unlimitedEquipment local-import-rejected.ozen:14:8-14:12: unlimited equipment
 info SCH009 criticalPath local-import-rejected.ozen:14:8-14:12 args=["300 s"]: critical path
+error SAF008 safetyUnknown local-import-rejected.ozen:17:5-17:24 args=["HouseSalt", "NAM001"]: safety unknown
 error NAM001 undefined local-import-rejected.ozen:17:11-17:20 args=["HouseSalt"]: undefined
-result error errors=2 warnings=0 infos=3
+result error errors=3 warnings=0 infos=3
 exit 1

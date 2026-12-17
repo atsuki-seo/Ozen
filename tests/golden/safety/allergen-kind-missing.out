@@ -1,12 +1,16 @@
 error NAM012 arity allergen-kind-missing.ozen:3:25-3:33 args=["Allergen", "kind"]: arity
 error NAM012 arity allergen-kind-missing.ozen:7:16-7:24 args=["Allergen", "kind"]: arity
 error NAM012 arity allergen-kind-missing.ozen:17:15-17:23 args=["Allergen", "kind"]: arity
+error SAF008 safetyUnknown allergen-kind-missing.ozen:30:13-30:26 args=["Bar", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-missing.ozen:31:14-31:28 args=["Roll", "NAM012"]: safety unknown
 error SAF004 allergen allergen-kind-missing.ozen:36:5-36:39 args=["wheat", "bun"]: allergen
-result error errors=4 warnings=0 infos=0
+result error errors=6 warnings=0 infos=0
 exit 1
 error NAM012 arity allergen-kind-missing.ozen:3:25-3:33 args=["Allergen", "kind"]: arity
 error NAM012 arity allergen-kind-missing.ozen:7:16-7:24 args=["Allergen", "kind"]: arity
 error NAM012 arity allergen-kind-missing.ozen:17:15-17:23 args=["Allergen", "kind"]: arity
+error SAF008 safetyUnknown allergen-kind-missing.ozen:30:13-30:26 args=["Bar", "NAM012"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-missing.ozen:31:14-31:28 args=["Roll", "NAM012"]: safety unknown
 error SAF004 allergen allergen-kind-missing.ozen:36:5-36:39 args=["wheat", "bun"]: allergen
-result error errors=4 warnings=0 infos=0
+result error errors=6 warnings=0 infos=0
 exit 1

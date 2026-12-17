@@ -1,0 +1,5 @@
+dirt crumbs : Light
+dirt flour : Light
+dirt bran : Light
+trait Baked
+trait Gluten : Baked, Alergen<wheat>

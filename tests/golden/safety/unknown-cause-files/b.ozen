@@ -1,0 +1,6 @@
+import a.{Gluten}
+ingredient Roll : Grain, Gluten {
+  leaves: Naan
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}

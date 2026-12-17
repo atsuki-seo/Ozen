@@ -1,0 +1,44 @@
+// args: check
+// args: check --allow undefined
+// args: check --allow NAM
+// args: check --allow NAM --allow SAF
+// args: check --format json
+// args: check --format sarif
+// args: check --estimates off
+ingredient Yam : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        heatUp: 3..5 min @source(nowhere)
+      }
+    }
+  }
+}
+recipe porkStrips {
+  ingredients {
+    pork: Prok 200 g
+  }
+  let sliced = cut(pork, style: slice)
+}
+recipe porkCubes {
+  ingredients {
+    pork: Prok 100 g
+    prok: 100 g
+  }
+  let mixed = mix([pork, prok])
+}
+recipe yamSlices {
+  ingredients {
+    yam: Yam 100 g
+  }
+  let sliced = cut(yam, style: slice)
+}
+menu lunch {
+  let strips = make porkStrips
+  let raw = buy Prok 200 g
+}
+menu dinner {
+  let strips = make porkStrips
+}

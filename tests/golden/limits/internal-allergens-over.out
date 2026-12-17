@@ -16,5 +16,6 @@ error TYP013 axisValue internal-allergens-over.ozen:2:235-2:238 args=["AllergenK
 error TYP013 axisValue internal-allergens-over.ozen:2:250-2:253 args=["AllergenKind", "k16"]: axis value
 error TYP013 axisValue internal-allergens-over.ozen:2:265-2:268 args=["AllergenKind", "k17"]: axis value
 info SCH009 criticalPath internal-allergens-over.ozen:6:8-6:12 args=["780 s"]: critical path
-result error errors=17 warnings=0 infos=1
+error SAF008 safetyUnknown internal-allergens-over.ozen:7:17-7:31 args=["Odd", "TYP013"]: safety unknown
+result error errors=18 warnings=0 infos=1
 exit 1

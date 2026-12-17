@@ -1,0 +1,83 @@
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: undefined
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: undefined
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: undefined
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: undefined
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=10 warnings=1 infos=5
+exit 1
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=1 infos=5
+exit 1
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=1 infos=5
+exit 1
+info SAF002 fixedSeverity unknown-type.ozen:1:1-1:1 args=["SAF"]: fixed severity
+warning EST009 incompleteModel unknown-type.ozen:13:7-13:13 args=["Yam", "simmer", "at"]: incomplete model
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+estimates version={{ESTIMATES_VERSION}} sources=
+result error errors=5 warnings=1 infos=6
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["unknown-type.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":10,"warnings":1,"infos":5},"diagnostics":[{"code":"EST009","name":"incompleteModel","category":"EST","severity":"warning","defaultSeverity":"warning","span":{"file":0,"start":{"line":13,"column":7},"end":{"line":13,"column":13}},"args":["Yam","simmer","at"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":14,"column":34},"end":{"line":14,"column":41}},"args":["nowhere"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":19,"column":8},"end":{"line":19,"column":18}},"args":["180 s"],"related":[],"fixes":[]},{"code":"SAF008","name":"safetyUnknown","category":"SAF","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":21,"column":5},"end":{"line":21,"column":21}},"args":["Prok","NAM001"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":21,"column":11},"end":{"line":21,"column":15}},"args":["Prok"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":25,"column":8},"end":{"line":25,"column":17}},"args":["120 s"],"related":[],"fixes":[]},{"code":"SAF008","name":"safetyUnknown","category":"SAF","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":27,"column":5},"end":{"line":27,"column":21}},"args":["Prok","NAM001"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":27,"column":11},"end":{"line":27,"column":15}},"args":["Prok"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":28,"column":5},"end":{"line":28,"column":9}},"args":["Prok"],"related":[],"fixes":[]},{"code":"SAF008","name":"safetyUnknown","category":"SAF","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":28,"column":5},"end":{"line":28,"column":16}},"args":["Prok","NAM001"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":32,"column":8},"end":{"line":32,"column":17}},"args":["180 s"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":38,"column":6},"end":{"line":38,"column":11}},"args":["180 s"],"related":[],"fixes":[]},{"code":"LIN006","name":"unended","category":"LIN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":39,"column":7},"end":{"line":39,"column":13}},"args":["strips","Prok"],"related":[],"fixes":[]},{"code":"SAF008","name":"safetyUnknown","category":"SAF","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":40,"column":13},"end":{"line":40,"column":27}},"args":["Prok","NAM001"],"related":[],"fixes":[]},{"code":"NAM001","name":"undefined","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":40,"column":17},"end":{"line":40,"column":21}},"args":["Prok"],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":42,"column":6},"end":{"line":42,"column":12}},"args":["180 s"],"related":[],"fixes":[]}]}
+exit 1
+{"$schema":"https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json","version":"2.1.0","runs":[{"tool":{"driver":{"name":"ozen","version":"{{STD_VERSION}}","informationUri":"https://github.com/atsuki-seo/Ozen","rules":[{"id":"EST009","name":"incompleteModel","shortDescription":{"text":"incomplete model"},"defaultConfiguration":{"level":"warning"}},{"id":"NAM001","name":"undefined","shortDescription":{"text":"undefined"},"defaultConfiguration":{"level":"error"}},{"id":"SCH009","name":"criticalPath","shortDescription":{"text":"critical path"},"defaultConfiguration":{"level":"note"}},{"id":"SAF008","name":"safetyUnknown","shortDescription":{"text":"safety unknown"},"defaultConfiguration":{"level":"error"}},{"id":"LIN006","name":"unended","shortDescription":{"text":"unended"},"defaultConfiguration":{"level":"error"}}]}},"artifacts":[{"location":{"uri":"unknown-type.ozen"}}],"results":[{"ruleId":"EST009","ruleIndex":0,"level":"warning","message":{"text":"incomplete model","arguments":["Yam","simmer","at"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":13,"startColumn":7,"endLine":13,"endColumn":13}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["nowhere"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":14,"startColumn":34,"endLine":14,"endColumn":41}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":19,"startColumn":8,"endLine":19,"endColumn":18}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":21,"startColumn":5,"endLine":21,"endColumn":21}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":21,"startColumn":11,"endLine":21,"endColumn":15}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["120 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":25,"startColumn":8,"endLine":25,"endColumn":17}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":27,"startColumn":5,"endLine":27,"endColumn":21}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":27,"startColumn":11,"endLine":27,"endColumn":15}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":28,"startColumn":5,"endLine":28,"endColumn":9}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":28,"startColumn":5,"endLine":28,"endColumn":16}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":32,"startColumn":8,"endLine":32,"endColumn":17}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":38,"startColumn":6,"endLine":38,"endColumn":11}}}]},{"ruleId":"LIN006","ruleIndex":4,"level":"error","message":{"text":"unended","arguments":["strips","Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":39,"startColumn":7,"endLine":39,"endColumn":13}}}]},{"ruleId":"SAF008","ruleIndex":3,"level":"error","message":{"text":"safety unknown","arguments":["Prok","NAM001"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":40,"startColumn":13,"endLine":40,"endColumn":27}}}]},{"ruleId":"NAM001","ruleIndex":1,"level":"error","message":{"text":"undefined","arguments":["Prok"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":40,"startColumn":17,"endLine":40,"endColumn":21}}}]},{"ruleId":"SCH009","ruleIndex":2,"level":"note","message":{"text":"critical path","arguments":["180 s"]},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"unknown-type.ozen","index":0},"region":{"startLine":42,"startColumn":6,"endLine":42,"endColumn":12}}}]}],"properties":{"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]}}}]}
+exit 1
+error NAM001 undefined unknown-type.ozen:14:34-14:41 args=["nowhere"]: undefined
+info SCH009 criticalPath unknown-type.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:21:5-21:21 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:21:11-21:15 args=["Prok"]: undefined
+info SCH009 criticalPath unknown-type.ozen:25:8-25:17 args=["120 s"]: critical path
+error SAF008 safetyUnknown unknown-type.ozen:27:5-27:21 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:27:11-27:15 args=["Prok"]: undefined
+error NAM001 undefined unknown-type.ozen:28:5-28:9 args=["Prok"]: undefined
+error SAF008 safetyUnknown unknown-type.ozen:28:5-28:16 args=["Prok", "NAM001"]: safety unknown
+info SCH009 criticalPath unknown-type.ozen:32:8-32:17 args=["180 s"]: critical path
+info SCH009 criticalPath unknown-type.ozen:38:6-38:11 args=["180 s"]: critical path
+error LIN006 unended unknown-type.ozen:39:7-39:13 args=["strips", "Prok"]: unended
+error SAF008 safetyUnknown unknown-type.ozen:40:13-40:27 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined unknown-type.ozen:40:17-40:21 args=["Prok"]: undefined
+info SCH009 criticalPath unknown-type.ozen:42:6-42:12 args=["180 s"]: critical path
+result error errors=10 warnings=0 infos=5
+exit 1

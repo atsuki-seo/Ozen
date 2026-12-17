@@ -1,7 +1,11 @@
 info SCH009 criticalPath kind-food-type.ozen:6:8-6:12 args=["120 s"]: critical path
+error SAF008 safetyUnknown kind-food-type.ozen:10:5-10:28 args=["Vegetable", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-food-type.ozen:10:13-10:22 args=["Vegetable", "ingredient, alias", "trait"]: declaration kind
+error SAF008 safetyUnknown kind-food-type.ozen:11:5-11:20 args=["Heat", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-food-type.ozen:11:12-11:16 args=["Heat", "ingredient, alias", "enum"]: declaration kind
+error SAF008 safetyUnknown kind-food-type.ozen:12:5-12:21 args=["Pot", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-food-type.ozen:12:12-12:15 args=["Pot", "ingredient, alias", "kind"]: declaration kind
+error SAF008 safetyUnknown kind-food-type.ozen:15:15-15:30 args=["Fatty", "TYP029"]: safety unknown
 error TYP029 declarationKind kind-food-type.ozen:15:19-15:24 args=["Fatty", "ingredient, alias", "trait"]: declaration kind
-result error errors=4 warnings=0 infos=1
+result error errors=8 warnings=0 infos=1
 exit 1

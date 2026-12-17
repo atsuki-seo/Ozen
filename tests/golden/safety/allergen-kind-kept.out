@@ -4,7 +4,9 @@ error NAM012 arity allergen-kind-kept.ozen:9:26-9:34 args=["Allergen", "kind"]: 
 info SAF002 fixedSeverity allergen-kind-kept.ozen:9:35-9:47 args=["arity"]: fixed severity
 error NAM013 unknownArgument allergen-kind-kept.ozen:13:42-13:46 args=["Allergen", "milk"]: unknown argument
 info SAF002 fixedSeverity allergen-kind-kept.ozen:13:48-13:71 args=["unknownArgument"]: fixed severity
-result error errors=3 warnings=0 infos=3
+error SAF008 safetyUnknown allergen-kind-kept.ozen:22:13-22:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept.ozen:23:14-23:28 args=["Roll", "NAM012"]: safety unknown
+result error errors=5 warnings=0 infos=3
 exit 1
 error TYP013 axisValue allergen-kind-kept.ozen:5:34-5:39 args=["AllergenKind", "wheet"]: axis value
 info SAF002 fixedSeverity allergen-kind-kept.ozen:5:41-5:58 args=["axisValue"]: fixed severity
@@ -12,5 +14,7 @@ error NAM012 arity allergen-kind-kept.ozen:9:26-9:34 args=["Allergen", "kind"]: 
 info SAF002 fixedSeverity allergen-kind-kept.ozen:9:35-9:47 args=["arity"]: fixed severity
 error NAM013 unknownArgument allergen-kind-kept.ozen:13:42-13:46 args=["Allergen", "milk"]: unknown argument
 info SAF002 fixedSeverity allergen-kind-kept.ozen:13:48-13:71 args=["unknownArgument"]: fixed severity
-result error errors=3 warnings=0 infos=3
+error SAF008 safetyUnknown allergen-kind-kept.ozen:22:13-22:26 args=["Bar", "TYP013"]: safety unknown
+error SAF008 safetyUnknown allergen-kind-kept.ozen:23:14-23:28 args=["Roll", "NAM012"]: safety unknown
+result error errors=5 warnings=0 infos=3
 exit 1

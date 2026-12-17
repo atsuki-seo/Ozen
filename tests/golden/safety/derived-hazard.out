@@ -3,5 +3,6 @@ info SCH009 criticalPath derived-hazard.ozen:23:8-23:13 args=["180 s"]: critical
 error SAF001 undercooked derived-hazard.ozen:30:36-30:41 args=["Paste", "raw"]: undercooked
 error TYP013 axisValue derived-hazard.ozen:33:12-33:19 args=["doneness", "done"]: axis value
 info SCH009 criticalPath derived-hazard.ozen:38:8-38:15 args=["60 s"]: critical path
-result error errors=2 warnings=0 infos=3
+error SAF008 safetyUnknown derived-hazard.ozen:40:5-40:27 args=["Tartare", "TYP013"]: safety unknown
+result error errors=3 warnings=0 infos=3
 exit 1

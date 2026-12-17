@@ -1,0 +1,11 @@
+error NAM001 undefined a.ozen:5:23-5:37 args=["Alergen"]: undefined
+error TYP035 traitArgumentIgnored a.ozen:5:30-5:37 args=["Alergen", "<wheat>"]: trait argument ignored
+error TYP029 declarationKind b.ozen:3:11-3:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: safety unknown
+result error errors=4 warnings=0 infos=1
+exit 1
+info SCH009 criticalPath main.ozen:2:8-2:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown main.ozen:4:5-4:21 args=["Roll", "NAM001"]: safety unknown
+result error errors=1 warnings=0 infos=1
+exit 1

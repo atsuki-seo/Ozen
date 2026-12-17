@@ -1,0 +1,47 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --allow NAM
+trait Gluten : Alergen<wheat>
+ingredient Bread : Grain, Alergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  props {
+    minDoneness: done
+  }
+}
+ingredient Roll : Grain, Gluten {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+recipe breadSlices {
+  ingredients {
+    bread: Bread 1 pcs
+  }
+  let sliced = cut(bread, style: slice)
+}
+recipe hamSlices {
+  ingredients {
+    ham: Ham 100 g
+  }
+  let sliced = cut(ham, style: slice)
+}
+recipe rollSlices {
+  ingredients {
+    roll: Roll 1 pcs
+  }
+  let sliced = cut(roll, style: slice)
+}
+menu lunch(people: 1) {
+  let bread = make breadSlices
+  let roll = make rollSlices
+  serve main {
+    plate perPerson on Platter { bread }
+    plate perPerson on Platter { roll }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

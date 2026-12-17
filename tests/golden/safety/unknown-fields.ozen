@@ -1,0 +1,92 @@
+// args: check
+// args: check --entry fieldMisspelt --allow unknownField
+// args: check --entry valueMisspelt --allow axisValue
+// args: check --entry leavesMisspelt --allow unknownField
+// args: check --entry dirtMisspelt --allow undefined
+// args: check --entry dirtNotDirt --allow declarationKind
+// args: check --entry fieldTwice --allow duplicateArgument
+ingredient Ham : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawMeat
+  props {
+    minDonenes: done
+  }
+}
+ingredient Bacon : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawMeat
+  props {
+    minDoneness: dne
+  }
+}
+ingredient Brisket : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leavs: rawMeat
+  props {
+    minDoneness: done
+  }
+}
+ingredient Loin : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawMet
+  props {
+    minDoneness: done
+  }
+}
+ingredient Shank : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: Naan
+  props {
+    minDoneness: done
+  }
+}
+ingredient Cheek : Meat, Hazard {
+  axes: doneness, browning, form, surface, hydration, temp
+  initial: { temp: room }
+  leaves: rawMeat
+  props {
+    minDoneness: done
+    minDoneness: done
+  }
+}
+recipe fieldMisspelt {
+  ingredients {
+    ham: Ham 100 g
+  }
+  let sliced = cut(ham, style: slice)
+}
+recipe valueMisspelt {
+  ingredients {
+    bacon: Bacon 100 g
+  }
+  let sliced = cut(bacon, style: slice)
+}
+recipe leavesMisspelt {
+  ingredients {
+    brisket: Brisket 100 g
+  }
+  let sliced = cut(brisket, style: slice)
+}
+recipe dirtMisspelt {
+  ingredients {
+    loin: Loin 100 g
+  }
+  let sliced = cut(loin, style: slice)
+}
+recipe dirtNotDirt {
+  ingredients {
+    shank: Shank 100 g
+  }
+  let sliced = cut(shank, style: slice)
+}
+recipe fieldTwice {
+  ingredients {
+    cheek: Cheek 100 g
+  }
+  let sliced = cut(cheek, style: slice)
+}

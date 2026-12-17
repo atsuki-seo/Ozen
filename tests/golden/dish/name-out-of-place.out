@@ -3,6 +3,7 @@ error TYP029 declarationKind name-out-of-place.ozen:7:26-7:30 args=["Soup", "ing
 error TYP029 declarationKind name-out-of-place.ozen:12:15-12:19 args=["Soup", "trait, kind, hands", "dish"]: declaration kind
 info SCH009 criticalPath name-out-of-place.ozen:15:8-15:14 args=["120 s"]: critical path
 error LIN006 unended name-out-of-place.ozen:17:7-17:11 args=["bowl", "Soup"]: unended
+error SAF008 safetyUnknown name-out-of-place.ozen:17:14-17:28 args=["Soup", "TYP029"]: safety unknown
 error TYP029 declarationKind name-out-of-place.ozen:17:18-17:22 args=["Soup", "ingredient, alias", "dish"]: declaration kind
-result error errors=5 warnings=0 infos=1
+result error errors=6 warnings=0 infos=1
 exit 1

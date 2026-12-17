@@ -8,6 +8,7 @@ error TYP027 effectLost effect-lost-forms.ozen:38:10-38:15 args=["simmer", "Suga
 error TYP027 effectLost effect-lost-forms.ozen:39:7-39:11 args=["fry", "Salt"]: effect lost
 error TYP027 effectLost effect-lost-forms.ozen:40:22-40:25 args=["fry", "Oil"]: effect lost
 info SCH009 criticalPath effect-lost-forms.ozen:42:8-42:19 args=["900 s"]: critical path
+error SAF008 safetyUnknown effect-lost-forms.ozen:44:5-44:18 args=["Foo", "NAM001"]: safety unknown
 error NAM001 undefined effect-lost-forms.ozen:44:10-44:13 args=["Foo"]: undefined
 info SCH009 criticalPath effect-lost-forms.ozen:52:8-52:16 args=["3000 s"]: critical path
 info SCH003 variantChosen effect-lost-forms.ozen:58:15-58:54 args=["cookRice", "microwave", "cooker", "earlier"]: variant chosen
@@ -17,5 +18,5 @@ error TYP006 stateRequired effect-lost-forms.ozen:72:13-72:24 args=["boilWater",
 info SCH009 criticalPath effect-lost-forms.ozen:78:8-78:13 args=["180 s"]: critical path
 error TYP027 effectLost effect-lost-forms.ozen:84:22-84:29 args=["fry", "Lettuce"]: effect lost
 error TYP027 effectLost effect-lost-forms.ozen:85:29-85:33 args=["twice", "Salt"]: effect lost
-result error errors=11 warnings=0 infos=8
+result error errors=12 warnings=0 infos=8
 exit 1

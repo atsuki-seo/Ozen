@@ -1,0 +1,19 @@
+error NAM001 undefined unknown-parent.ozen:3:16-3:30 args=["Alergen"]: undefined
+error TYP035 traitArgumentIgnored unknown-parent.ozen:3:23-3:30 args=["Alergen", "<wheat>"]: trait argument ignored
+error NAM001 undefined unknown-parent.ozen:4:27-4:41 args=["Alergen"]: undefined
+error TYP035 traitArgumentIgnored unknown-parent.ozen:4:34-4:41 args=["Alergen", "<wheat>"]: trait argument ignored
+error NAM001 undefined unknown-parent.ozen:8:24-8:31 args=["Hazzard"]: undefined
+error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-parent.ozen:27:5-27:19 args=["Ham", "NAM001"]: safety unknown
+error SAF001 undercooked unknown-parent.ozen:29:16-29:38 args=["Ham", "raw"]: undercooked
+error SAF008 safetyUnknown unknown-parent.ozen:33:5-33:21 args=["Roll", "NAM001"]: safety unknown
+result error errors=9 warnings=0 infos=0
+exit 1
+error TYP035 traitArgumentIgnored unknown-parent.ozen:3:23-3:30 args=["Alergen", "<wheat>"]: trait argument ignored
+error TYP035 traitArgumentIgnored unknown-parent.ozen:4:34-4:41 args=["Alergen", "<wheat>"]: trait argument ignored
+error SAF008 safetyUnknown unknown-parent.ozen:21:5-21:23 args=["Bread", "NAM001"]: safety unknown
+error SAF008 safetyUnknown unknown-parent.ozen:27:5-27:19 args=["Ham", "NAM001"]: safety unknown
+error SAF001 undercooked unknown-parent.ozen:29:16-29:38 args=["Ham", "raw"]: undercooked
+error SAF008 safetyUnknown unknown-parent.ozen:33:5-33:21 args=["Roll", "NAM001"]: safety unknown
+result error errors=6 warnings=0 infos=0
+exit 1

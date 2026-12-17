@@ -1,0 +1,22 @@
+// args: check --options wheatFree
+// args: check --options wheatFree --allow duplicateDefinition
+ingredient Roll : Grain {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+ingredient Roll : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+}
+recipe rollSlices {
+  ingredients {
+    roll: Roll 1 pcs
+  }
+  let sliced = cut(roll, style: slice)
+  serve main {
+    plate perPerson on Platter { sliced }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}

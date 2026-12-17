@@ -1,0 +1,9 @@
+error NAM001 undefined unknown-dirt.ozen:3:14-3:21 args=["Hazzard"]: undefined
+info SCH009 criticalPath unknown-dirt.ozen:9:8-9:20 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-dirt.ozen:11:5-11:25 args=["Mussel", "NAM001"]: safety unknown
+result error errors=2 warnings=0 infos=1
+exit 1
+info SCH009 criticalPath unknown-dirt.ozen:9:8-9:20 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-dirt.ozen:11:5-11:25 args=["Mussel", "NAM001"]: safety unknown
+result error errors=1 warnings=0 infos=1
+exit 1

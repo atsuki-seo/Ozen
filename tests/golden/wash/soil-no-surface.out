@@ -1,4 +1,5 @@
 error TYP013 axisValue soil-no-surface.ozen:2:12-2:16 args=["surface", "soil"]: axis value
 info SCH009 criticalPath soil-no-surface.ozen:12:8-12:15 args=["60 s"]: critical path
-result error errors=1 warnings=0 infos=1
+error SAF008 safetyUnknown soil-no-surface.ozen:14:5-14:21 args=["Clay", "TYP013"]: safety unknown
+result error errors=2 warnings=0 infos=1
 exit 1

@@ -1,0 +1,7 @@
+import b.{Roll}
+recipe rollSlices {
+  ingredients {
+    roll: Roll 1 pcs
+  }
+  let sliced = cut(roll, style: slice)
+}

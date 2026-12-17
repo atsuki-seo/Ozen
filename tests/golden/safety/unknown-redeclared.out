@@ -1,0 +1,7 @@
+error NAM004 duplicateDefinition unknown-redeclared.ozen:7:1-10:2 args=["Roll"]: duplicate definition
+error SAF008 safetyUnknown unknown-redeclared.ozen:13:5-13:21 args=["Roll", "NAM004"]: safety unknown
+result error errors=2 warnings=0 infos=0
+exit 1
+error SAF008 safetyUnknown unknown-redeclared.ozen:13:5-13:21 args=["Roll", "NAM004"]: safety unknown
+result error errors=1 warnings=0 infos=0
+exit 1

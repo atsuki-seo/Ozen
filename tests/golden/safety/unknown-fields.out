@@ -1,0 +1,104 @@
+error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info SCH009 criticalPath unknown-fields.ozen:57:8-57:21 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:59:5-59:19 args=["Ham", "NAM023"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: undercooked
+info SCH009 criticalPath unknown-fields.ozen:63:8-63:21 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:65:5-65:23 args=["Bacon", "TYP013"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: undercooked
+info SCH009 criticalPath unknown-fields.ozen:69:8-69:22 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:71:5-71:27 args=["Brisket", "NAM023"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: undercooked
+info SCH009 criticalPath unknown-fields.ozen:75:8-75:20 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:77:5-77:21 args=["Loin", "NAM001"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: undercooked
+info SCH009 criticalPath unknown-fields.ozen:81:8-81:19 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:83:5-83:23 args=["Shank", "TYP029"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: undercooked
+info SCH009 criticalPath unknown-fields.ozen:87:8-87:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:89:5-89:23 args=["Cheek", "NAM014"]: safety unknown
+error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: undercooked
+result error errors=18 warnings=0 infos=6
+exit 1
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:57:8-57:21 args=["fieldMisspelt"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:57:8-57:21: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:57:8-57:21 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:59:5-59:19 args=["Ham", "NAM023"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:61:16-61:38 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:61:16-61:38 args=["Ham", "raw"]: undercooked
+result error errors=6 warnings=0 infos=4
+exit 1
+error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:63:8-63:21 args=["valueMisspelt"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:63:8-63:21: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:63:8-63:21 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:65:5-65:23 args=["Bacon", "TYP013"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:67:16-67:40 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:67:16-67:40 args=["Bacon", "raw"]: undercooked
+result error errors=7 warnings=0 infos=4
+exit 1
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:69:8-69:22 args=["leavesMisspelt"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:69:8-69:22: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:69:8-69:22 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:71:5-71:27 args=["Brisket", "NAM023"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:73:16-73:42 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:73:16-73:42 args=["Brisket", "raw"]: undercooked
+result error errors=6 warnings=0 infos=4
+exit 1
+error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:75:8-75:20 args=["dirtMisspelt"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:75:8-75:20: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:75:8-75:20 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:77:5-77:21 args=["Loin", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:79:16-79:39 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:79:16-79:39 args=["Loin", "raw"]: undercooked
+result error errors=7 warnings=0 infos=4
+exit 1
+error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:81:8-81:19 args=["dirtNotDirt"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:81:8-81:19: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:81:8-81:19 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:83:5-83:23 args=["Shank", "TYP029"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:85:16-85:40 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:85:16-85:40 args=["Shank", "raw"]: undercooked
+result error errors=7 warnings=0 infos=4
+exit 1
+info SAF002 fixedSeverity unknown-fields.ozen:1:1-1:1 args=["duplicateArgument"]: fixed severity
+error NAM023 unknownField unknown-fields.ozen:13:5-13:15 args=["ingredient.props", "minDonenes"]: unknown field
+error TYP013 axisValue unknown-fields.ozen:21:18-21:21 args=["doneness", "dne"]: axis value
+error NAM023 unknownField unknown-fields.ozen:27:3-27:8 args=["ingredient", "leavs"]: unknown field
+error NAM001 undefined unknown-fields.ozen:35:11-35:17 args=["rawMet"]: undefined
+error TYP029 declarationKind unknown-fields.ozen:43:11-43:15 args=["Naan", "dirt", "ingredient"]: declaration kind
+error NAM014 duplicateArgument unknown-fields.ozen:54:5-54:22 args=["Cheek", "minDoneness"]: duplicate argument
+info ASM002 noPlating unknown-fields.ozen:87:8-87:18 args=["fieldTwice"]: no plating
+info ASM004 unlimitedEquipment unknown-fields.ozen:87:8-87:18: unlimited equipment
+info SCH009 criticalPath unknown-fields.ozen:87:8-87:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-fields.ozen:89:5-89:23 args=["Cheek", "NAM014"]: safety unknown
+info ASM007 provisionalValue unknown-fields.ozen:91:16-91:40 args=["cut"]: provisional value
+error SAF001 undercooked unknown-fields.ozen:91:16-91:40 args=["Cheek", "raw"]: undercooked
+result error errors=8 warnings=0 infos=5
+exit 1
