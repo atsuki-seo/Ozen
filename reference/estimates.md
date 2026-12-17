@@ -16,7 +16,7 @@ reports.
 | `ASM010` | `estimatedDuration` | info | a step with `until:` and no time gets its time from the heating model |
 | `EST001` | `unevenAddition` | warning | a step that heats adds a raw ingredient whose estimated time starts after that of one already heated ends |
 | `EST002` | `liquidOnDryVessel` | warning | a plated mixture holds at least as much liquid as other food, on a vessel without `HoldsLiquid` |
-| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` or `evaporationRate` a key that is no value of `Heat` or is written twice |
+| `EST003` | `unknownEstimatesField` | warning | an `estimates` section has a field that is not listed below, or `riseTime` or `evaporationRate` a key that is no value of `Heat` |
 | `EST004` | `estimatesFieldType` | warning | a field of an `estimates` section, or a value of `riseTime`, `evaporationRate` or `waitLimit`, has a value of the wrong kind, dimension or value |
 | `EST005` | `unknownEstimatesMethod` | warning | a section of `heating` names no action |
 | `EST006` | `duplicateEstimates` | warning | an ingredient has two `estimates` sections of the same origin |
@@ -140,7 +140,8 @@ result ok errors=0 warnings=0 infos=0
   replaces the package's (`EST007`, an info).
 
 The estimates check these fields, and only when they are on; the language checks the syntax
-of the section and the annotations written inside it. A field that is not listed above is
+of the section, the annotations written inside it, and a key written twice in it
+(`duplicateArgument`, NAM014). A field that is not listed above is
 `EST003 unknownEstimatesField`, a value of the wrong kind (a length where a time is wanted) is
 `EST004 estimatesFieldType`, and a section of `heating` whose name is
 no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose lower end is not above 0 is
@@ -148,7 +149,9 @@ no action is `EST005 unknownEstimatesMethod`. A time, `at` or `thickness` whose 
 `soften` is `EST009 incompleteModel`, which names the first missing, and a range written from
 high to low is `EST011 reversedData`. An ingredient whose section has one of them has no data
 in that run: a step with `until:` on it is `SCH012`, as for an ingredient without data. A key
-of `riseTime` that is no value of `Heat`, or that is written twice (at its second), is `EST003`;
+of `riseTime` that is no value of `Heat` is `EST003`;
+a key of it written twice is `duplicateArgument` (NAM014), an error of the language with the estimates
+on and off ([Writing twice](language.md#writing-twice));
 a value of another kind or dimension, or a `riseTime` that is not a record, is `EST004`; a value whose lower end is not above 0 is `EST008`, and a range written
 from high to low `EST011`. Such a value is not used: a step that would read it gets no rise.
 `evaporationRate` is checked in the same way, with values of the dimension `Volume / Time`, and

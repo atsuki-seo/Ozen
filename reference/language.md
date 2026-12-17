@@ -1621,8 +1621,8 @@ A kitchen is used only when `-k` names it. A schedule with a kitchen is level 2;
 kitchen is level 0 or 1, and assumes enough equipment.
 
 `kitchen NAME : Kitchen` is the same as `kitchen NAME`, and another type is `type` (TYP015). A
-vessel under `tools` is `declarationKind` (TYP029), and two entries of one name are
-`duplicateDefinition` (NAM004).
+vessel under `tools` is `declarationKind` (TYP029), and two entries of one name, in one section
+or in two, are `duplicateArgument` (NAM014, [Writing twice](#writing-twice)).
 
 ### Planning the schedule
 
@@ -3273,7 +3273,8 @@ annotations `@source`, `@lines`, `@supplied`, `@notRecorded` and `@cue` carry th
 - A line that starts with `@` continues the annotations of the item before it.
 
 A mark with a problem is `TYP025` (`recordMark`), whose second argument names the problem: `kind`,
-`reason`, `target`, `duplicate`, `amount`, `split`, `part`, `number`, `range` or `value`. An
+`reason`, `target`, `amount`, `split`, `part`, `number`, `range` or `value`; a mark written twice is
+`duplicateArgument` ([Writing twice](#writing-twice)). An
 annotation that is neither built in nor a `property` that names a built-in annotation is `NAM022`.
 
 `debug record` (`ozen debug record FILE`) prints, for each recipe, the source, the declared lines, one line per
@@ -3494,7 +3495,7 @@ and `deny` select by its name: `property loose = diagnostics(unended)` and `@all
 hide `unended`. The std declares `strict` as `diagnostics(vagueAmount)`.
 
 `@serveWithin`, `@keepWarm`, `@chilled` and `@frozen` are the serving annotations; each place
-takes one of them. On a recipe they apply where its dish is plated, and one on a plate or an
+takes one of them, and a second is `duplicateArgument` ([Writing twice](#writing-twice)). On a recipe they apply where its dish is plated, and one on a plate or an
 item replaces the recipe's. `@chilled` and `@frozen`
 hold a food cold and do not chill it; a dish that must be served cold says so with `serve:`
 ([Dishes](#dishes)). A `property` whose value is a
@@ -3814,3 +3815,49 @@ does. Without `FILE`, a mode reads the package in the current folder.
 | `annotations` | each built-in annotation and its targets |
 | `fields` | each field of each kind of declaration, with its type |
 | `std-check` | the result of the definition checks over the embedded `std` |
+
+### Writing twice
+
+A key the writer chooses names one thing in its place: a field of a declaration or of one of
+its sections (`name: value`, `name { ... }` and a bare `name` are one key), a key of a record
+or of a construct (`Pot { count: 1 }`), an axis of type arguments (`Onion<doneness: raw>`), a
+named argument of a call or of an annotation, a parameter, a name of `let (...)`, an
+ingredients line, a `serve` block, a field of an options block, an entry of a kitchen, a field
+of a type, a value of an enum or an axis, a `finer` line, the name of a `check`, a name an
+`import` brings, and an item of a list that means a set (`axes:`, an ingredient's `leaves:`,
+`modes:`, `traits:`, the parents, `allow:`, `warn:`, `deny:`, `prefer:`, a diner's `allergies`
+and `picks`, `smallTools`, the names of one `@allow`). Writing one twice in its place is
+`duplicateArgument` (NAM014), an error at each occurrence after the first, which no option,
+annotation or flag lowers (`fixedSeverity`, SAF002). Two `ingredients` blocks in one recipe are
+written twice, as are two serving annotations on one place, or two of `@sameVessel` and
+`@newVessel`; the other annotations are taken once on a place, but `@allow`, `@warn`, `@deny`,
+`@expect`, `@source` and `@notRecorded`, which are written twice only with the same names or
+positions. An action's variants and its `leaves:` lines are keyed by the variant's name and by
+the dirt and its place. What is not a key may repeat: the items of a plate (each a use of a
+value, `doubleUse` LIN001), the requirements of `uses`, a list given to a call, and the
+positions inside one `@source`. A declaration written twice in a module stays
+`duplicateDefinition` (NAM004), and a `let` that binds a name bound before, or a parameter and
+an ingredients line of one name, `rebind` (NAM003).
+
+<!-- file: twice.ozen -->
+```ozen
+kitchen home {
+  tools {
+    pot: Pot { count: 1, count: 3 }
+  }
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater @useWithin(5 min) @useWithin(10 min)
+}
+```
+
+<!-- run: ozen check twice.ozen -->
+```text
+error NAM014 duplicateArgument twice.ozen:3:26-3:34 args=["Pot", "count"]: duplicate argument
+info SCH009 criticalPath twice.ozen:6:8-6:11 args=["600 s"]: critical path
+error NAM014 duplicateArgument twice.ozen:10:50-10:68 args=["hot", "useWithin"]: duplicate argument
+result error errors=2 warnings=0 infos=1
+```
