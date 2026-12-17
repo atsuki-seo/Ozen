@@ -392,6 +392,8 @@ d=$(one_concept_repo); sed -i 's/^## Next$/```ozen\nrecipe b {}\n```\n## Next/' 
 expect concept-unrun-ozen "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
 d=$(one_concept_repo); printf '```ozen\nrecipe b {}\n```\n' >> "$d/docs/concept.md"
 expect concept-unrun-ozen-at-end "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '```ozen\nrecipe b {}\n' >> "$d/docs/concept.md"
+expect concept-unclosed-ozen "$d" 1 "one-place-concept: 67 items, 1 failed" one-place-concept
 d=$(one_concept_repo); printf 'It says TYP001.\n' >> "$d/docs/concept.md"
 expect concept-code "$d" 1 "one-place-concept: 63 items, 1 failed" one-place-concept
 d=$(one_concept_repo); printf 'It gives NAM001.\n' >> "$d/estimates/README.md"
