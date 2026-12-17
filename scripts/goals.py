@@ -59,7 +59,7 @@ def read_table(jobs):
             findings.append("%s: %r is not a goal ID" % (where, goal))
         gate_list = gates.split(",")
         for g in gate_list:
-            if g in ("lint", "lint2") or g in jobs:
+            if g in ("lint", "lint2", "prepush") or g in jobs:
                 continue
             if g.startswith("plan:plans/") and g.endswith(".md"):
                 continue
@@ -515,6 +515,7 @@ def main(argv=None):
     ap.add_argument("--job")
     ap.add_argument("--lint", action="store_true")
     ap.add_argument("--push-local", action="store_true")
+    ap.add_argument("--prepush", action="store_true")
     ap.add_argument("-j", type=int, default=8)
     ap.add_argument("--skip-missing", action="store_true")
     ap.add_argument("ids", nargs="*")
@@ -560,6 +561,12 @@ def main(argv=None):
         tier2 = {g for g in ids if "lint2" in runner.by[g][0].gates}
     else:
         ids = opts.ids
+        if opts.prepush:
+            rows = [g for g in runner.order if "prepush" in runner.by[g][0].gates]
+            if not rows:
+                print("goals: no goal has the gate prepush")
+                return 1
+            ids = rows + [g for g in dict.fromkeys(ids) if g not in rows]
         unknown = [g for g in ids if g not in runner.by]
         if unknown:
             print("unknown goal: %s" % " ".join(unknown), file=sys.stderr)
