@@ -357,6 +357,27 @@ r=$(new_repo); printf 'def one(r, xs):\n    r.want("x", any(x > 0 for x in xs))\
 expect rules-want-any-len "$r" rules 0 '^rules: 2 wants, 0 findings$'
 r=$(new_repo); printf 'def one(r, xs):\n    r.want("y", len([x for x in xs if x]) == 0)\n' > "$r/scripts/rules_x.py"
 expect rules-want-len-zero "$r" rules 1 '^scripts/rules_x.py:2: a want over a collection without of= \(a comprehension\)$'
+# not NAME finds NAME bound to a collection by any form of binding in its function or an enclosing one
+rules_bound() {
+  local r
+  r=$(new_repo)
+  printf 'def one(r, xs):\n    %s\n    r.want("x", %s)\n' "$1" "$2" > "$r/scripts/rules_x.py"
+  printf '%s\n' "$r"
+}
+BOUND='^scripts/rules_x.py:3: a want over a collection without of= '
+expect rules-want-tuple "$(rules_bound 'bad, other = [], []' 'not bad')" rules 1 "$BOUND\\(not bad\\)$"
+expect rules-want-annotated "$(rules_bound 'bad: list = []' 'not bad')" rules 1 "$BOUND\\(not bad\\)$"
+expect rules-want-binop "$(rules_bound 'bad = [x for x in xs if x < 0] + []' 'not bad')" rules 1 "$BOUND\\(not bad\\)$"
+expect rules-want-binop-set "$(rules_bound 'bad = set(xs) - {1}' 'not bad')" rules 1 "$BOUND\\(not bad\\)$"
+r=$(new_repo); printf 'def one(r, xs):\n    bad = [x for x in xs if x < 0]\n\n    def inner():\n        r.want("x", not bad)\n' > "$r/scripts/rules_x.py"
+expect rules-want-nested "$r" rules 1 '^scripts/rules_x.py:5: a want over a collection without of= \(not bad\)$'
+# the negation of what fails on an empty collection is true on it
+r=$(new_repo); printf 'def one(r, xs):\n    r.want("x", not any(x < 0 for x in xs))\n' > "$r/scripts/rules_x.py"
+expect rules-want-not-any "$r" rules 1 '^scripts/rules_x.py:2: a want over a collection without of= \(not any\(\)$'
+expect rules-want-not-len-eq "$(rules_bound 'bad = 1' 'not len(xs) == 1')" rules 1 "$BOUND\\(not len\\(\\.\\.\\.\\) == K\\)$"
+expect rules-want-len-zero-name "$(rules_bound 'bad = [x for x in xs if x < 0]' 'len(bad) == 0')" rules 1 "$BOUND\\(len\\(bad\\) == 0\\)$"
+expect rules-want-not-len "$(rules_bound 'bad = [x for x in xs if x < 0]' 'not len(bad)')" rules 1 "$BOUND\\(not len\\(bad\\)\\)$"
+expect rules-want-format "$(rules_bound 'msg = "%s" % (xs,)' 'not msg')" rules 0 '^rules: 1 wants, 0 findings$'
 r=$(new_repo)
 expect rules-empty-input "$r" rules 1 '^rules: 0 wants, 0 findings$'
 
