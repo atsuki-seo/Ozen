@@ -48,11 +48,18 @@ GOAL<TAB>GATES<TAB>TIER<TAB>TOOLS<TAB>COMMAND<TAB>PASS<TAB>PICK
 The rows of one goal agree on gates, tier and tools, and run in order. A check that is more
 than one command, such as a comparison of files or a count against a list, is a subcommand of
 a checker in Python: `scripts/rules_repo.py`, `rules_docs.py`, `rules_core.py` or
-`rules_build.py`, on `scripts/rulelib.py`. A subcommand ends with `NAME: N checks, F failed`;
-its `none` and `grep0` fail when nothing was examined, and its `eq` refuses a wanted 0.
+`rules_build.py`, on `scripts/rulelib.py`. A subcommand ends with `NAME: N items, F failed`,
+and its row passes on `^NAME: ([1-9][0-9]*) items, 0 failed$`. `N` sums the items its
+primitives examined: `none` its count, `grep0` the files it read, `ge1` its number, `last` the
+count its pattern captured, `eq` and `same` 1, `want` its argument `of` (1 unless given),
+`exits0` 0. A subcommand that examined no item fails; `none` and `grep0` fail when nothing was
+examined, `want` fails on `of=0`, and `eq` refuses a wanted 0. A `want` whose condition is true
+on an empty collection (`all(…)`, a comprehension, `not NAME` of a list) gives `of=`, the
+collection's size; `scripts/check-gates.py rules` (`G-REPO-RULES-COUNT`) refuses one without it.
 `scripts/check-gates.py lists` (`G-REPO-SETUP`) checks the gates against `ci/jobs.txt` and the
-workflows, and `scripts/check-gates.py plans` (`G-REPO-NO-PLAN-DEPS`) that no gate reads a plan
-or a tag but `v*`.
+workflows and refuses a row of a subcommand that wants another summary, and
+`scripts/check-gates.py plans` (`G-REPO-NO-PLAN-DEPS`) that no gate reads a plan or a tag but
+`v*`.
 
 A plan is in progress while its item in the list of plans of `.rulesync/rules/overview.md`
 ends with `In progress.`; its range starts at the commit recorded in its §9. When a plan ends,
