@@ -17,7 +17,6 @@ scripts/test-rules-docs.sh	See [plans](plans/x.md).	a link of the fixture README
 scripts/rules_repo.py	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which G-REPO-WORKFLOWS checks; it reads no plan
 scripts/rules_repo.py	push.get("paths-ignore") == ["plans/**"]	the paths-ignore of ci.yml, which G-REPO-WORKFLOWS checks; it reads no plan
 scripts/japanese-allowed.txt	plans/ozen-	the plans in which check-english.sh allows Japanese; it reads no plan
-scripts/red-first-exceptions.txt	at lb-start	the reason of an exception names the tag in words; no gate reads it
 scripts/test-check-gates.sh	plan-path-in-script	the finding that this case expects
 scripts/test-check-gates.sh	plan-path-in-table	the finding that this case expects
 scripts/test-check-gates.sh	the form of a plan gate	the exception of the fixture repository for its copy of scripts/goals.py
