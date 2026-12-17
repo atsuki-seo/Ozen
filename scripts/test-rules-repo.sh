@@ -137,6 +137,8 @@ expect public-file "$(public_repo '/fixture-hom[e]/' "see $PERSONAL/notes")" pub
 r=$(public_repo '/fixture-hom[e]/' 'plain text'); commit "$r" "copied from $PERSONAL"
 E="OZEN_PUSH_RANGE=HEAD~1..HEAD"
 expect public-message "$r" public 1 '^public: [1-9][0-9]* items, 1 failed$' "^      \| [0-9a-f]+ copied from $PERSONAL\$"
+commit "$r" later; E="OZEN_PUSH_RANGE=HEAD~2..HEAD"
+expect public-message-older "$r" public 1 '^public: [1-9][0-9]* items, 1 failed$' "^      \| [0-9a-f]+ copied from $PERSONAL\$"
 E="X=1"
 expect public-self "$(public_repo '/fixture-home/' 'plain text')" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
   '^      \| scripts/personal-patterns.txt:2:/fixture-home/'
