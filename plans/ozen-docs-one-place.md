@@ -510,6 +510,14 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   `plans/README.md` is one table, which `G-REPO-PLANS-INDEX` holds; the pre-push hook runs the gate `prepush`
   (`G-REPO-NOREPLY`, `G-REPO-NO-THIRD-PARTY`, `G-REPO-PUBLIC`).
 
+- **Found by P1-2.** `tools/__init__.py` served only the removed unit tests and left with them; `check-red-first.sh`
+  lost its kinds `fixture` and `vocab-sample`; `vocab-check`'s check of no PDF in the repository is also
+  `G-STD-SOURCES`' (`0 pdf in repo`), so no check is lost; `test-rules-build.sh`'s plain `empty-input` case was
+  vocab-frozen's, and `rend-tests-empty-input` was renamed `empty-input`. `tools/stdcheck/static.py` checks each `fct`
+  food number of the std against `data/mext-fct-2023/refuse.csv` (`fct-unknown`), which `tools/fct` did before.
+  `data/mext-fct-2023/README.md` points to `v0.8.0`'s extractor (`--xlsx` is required). `spec/README.md` describes
+  `spec/coverage` and `spec/sources` only, until P1-5 adds `docs/prior-work.md`.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -969,7 +977,7 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | --- | --- | --- | --- | --- |
 | S1 | normal | `G-DX-GONE` | restore `docs/prototype-report.md` | P1-1 |
 | S2 | normal | `G-DX-GONE` | restore `tools/fct/extract.py` | P1-2 |
-| S3 | data | `G-DX-GONE` (`G-VOCAB-` in `ci/goals.tsv`); `G-REPO-SETUP` | keep one row of `G-VOCAB-CHECK-FAST` | P1-2 |
+| S3 | data | `G-DX-GONE` (`G-VOCAB-` in `ci/goals.tsv`); `scripts/goals.sh --lint` (the lint2 row fails without its tools) | keep one row of `G-VOCAB-CHECK-FAST` | P1-2 |
 | S3 | path | `scripts/goals.sh --list` names no `G-VOCAB-` | keep the subcommand `vocab-frozen` and its row | P1-2 |
 | S4 | data | `G-DX-GONE`'s second number | leave `spec/README.md`'s line `tools/vocabcheck` | P1-2 |
 | S5 | data | `G-DOCS-ENGLISH` | keep `scripts/japanese-allowed.txt`'s line `spec/fixtures/*` (dead line: `matches no tracked file`) | P1-2 |
@@ -982,7 +990,7 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S61 | normal | `G-STD-STATIC` with `0 fct-unknown` in its row; the case `fct-unknown` of `scripts/test-stdcheck.sh` (a food number absent from a copy of the CSV) | skip the comparison | P1-2 |
 | S61 | boundary | the case `fct-empty-csv` (a CSV with its header only fails every value) | pass an empty CSV | P1-2 |
 | S7 | normal | `G-DX-GONE`; `G-DOCS-LINKS`; `G-DOCS-EMPTY-PARENS` at 10 sources | leave `spec/README.md` naming `spec/vocab/` | P1-2 |
-| S8 | normal | `G-REPO-CLAUDEMD` (`rules_docs.py claudemd`); `grep -c 'spec/vocab' .rulesync/rules/overview.md` is 0 | edit the overview without generating | P1-2 |
+| S8 | normal | `G-REPO-RULESYNC` (job `agents`; `G-REPO-CLAUDEMD` reads two points only); `grep -c 'spec/vocab' .rulesync/rules/overview.md` is 0 | edit the overview without generating | P1-2 |
 | S9 | normal | `G-DOCS-STRUCTURE`; `G-DX-GONE` | leave `reference/agents-template.md` beside the new file | P1-3 |
 | S10 | path | `tests/cli/init-basic.sh`, `init-rebuild.sh` (`G-CLI-TESTS`) | point `cli/CMakeLists.txt` at a missing path | P1-3 |
 | S11 | normal | `scripts/test-build-plain.sh` | archive only the new path | P1-3 |
