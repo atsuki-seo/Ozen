@@ -1,4 +1,5 @@
 // args: check --options today
+property riseTime = { low: 10 min/L, tepid: 20 min/L }
 axis ripeness : ordered { green, ripe, overripe }
 ingredient Papaya : Fruit {
   axes: ripeness, form, surface, temp

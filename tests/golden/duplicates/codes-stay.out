@@ -1,13 +1,15 @@
-error TYP008 axisDefinition codes-stay.ozen:2:40-2:48 args=["unreachable", "ripeness", "overripe"]: axis definition
-warning EST003 unknownEstimatesField codes-stay.ozen:9:9-9:13 args=["ingredient.heating", "rest"]: unknown estimates field
-warning EST006 duplicateEstimates codes-stay.ozen:14:1-18:2 args=["Papaya"]: duplicate estimates
-warning EST006 duplicateEstimates codes-stay.ozen:19:1-23:2 args=["Papaya"]: duplicate estimates
-error TYP008 axisDefinition codes-stay.ozen:25:1-25:78 args=["contradiction", "ripeness", "green"]: axis definition
-error PKG014 checkCodeDuplicate codes-stay.ozen:28:3-28:43 args=["TYP900"]: check code duplicate
-error TYP017 annotationTarget codes-stay.ozen:37:30-37:37 args=["frozen"]: annotation target
-error TYP006 stateRequired codes-stay.ozen:38:16-38:20 args=["peel", "x", "ripe"]: state required
-error TYP017 annotationTarget codes-stay.ozen:38:29-38:40 args=["sameVessel"]: annotation target
-error NAM004 duplicateDefinition codes-stay.ozen:40:1-45:2 args=["papaya"]: duplicate definition
+info EST007 estimatesOverride codes-stay.ozen:2:1-2:55 args=["riseTime", "estimates.prelude"]: estimates override
+warning EST003 unknownEstimatesField codes-stay.ozen:2:38-2:43 args=["riseTime", "tepid"]: unknown estimates field
+error TYP008 axisDefinition codes-stay.ozen:3:40-3:48 args=["unreachable", "ripeness", "overripe"]: axis definition
+warning EST003 unknownEstimatesField codes-stay.ozen:10:9-10:13 args=["ingredient.heating", "rest"]: unknown estimates field
+warning EST006 duplicateEstimates codes-stay.ozen:15:1-19:2 args=["Papaya"]: duplicate estimates
+warning EST006 duplicateEstimates codes-stay.ozen:20:1-24:2 args=["Papaya"]: duplicate estimates
+error TYP008 axisDefinition codes-stay.ozen:26:1-26:78 args=["contradiction", "ripeness", "green"]: axis definition
+error PKG014 checkCodeDuplicate codes-stay.ozen:29:3-29:43 args=["TYP900"]: check code duplicate
+error TYP017 annotationTarget codes-stay.ozen:38:30-38:37 args=["frozen"]: annotation target
+error TYP006 stateRequired codes-stay.ozen:39:16-39:20 args=["peel", "x", "ripe"]: state required
+error TYP017 annotationTarget codes-stay.ozen:39:29-39:40 args=["sameVessel"]: annotation target
+error NAM004 duplicateDefinition codes-stay.ozen:41:1-46:2 args=["papaya"]: duplicate definition
 estimates version={{ESTIMATES_VERSION}} sources=
-result error errors=7 warnings=3 infos=0
+result error errors=7 warnings=4 infos=1
 exit 1
