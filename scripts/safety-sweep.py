@@ -363,6 +363,19 @@ def lost(base, m):
     return any(m["safety"][k] < v for k, v in base["safety"].items())
 
 
+def registry(ozen, tmp):
+    d = os.path.join(tmp, "registry")
+    os.makedirs(d)
+    open(os.path.join(d, "registry.ozen"), "w").close()
+    p = subprocess.run([ozen, "check", "--format", "json", "--emit", "definitions", "registry.ozen"], cwd=d,
+                       capture_output=True)
+    try:
+        defs = json.loads(p.stdout.decode("utf-8", "replace")).get("definitions") or {}
+    except ValueError:
+        defs = {}
+    return {x.get("code"): x.get("name") for x in defs.get("diagnostics") or []}
+
+
 def cause_missing(m, flags, names):
     codes = {x.get("code") for x in m["diags"]}
     allowed = {flags[i + 1] for i in range(len(flags) - 1) if flags[i] == "--allow"}
@@ -459,6 +472,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         p = subprocess.run([ozen, "debug", "embedded-std"], cwd=tmp, capture_output=True)
         std = Std(p.stdout.decode("utf-8", "replace") if p.returncode == 0 else "")
+        # A relaxation by name drops the diagnostic it allows, so a run's own output cannot name its causes.
+        names = registry(ozen, tmp)
         with ThreadPoolExecutor(a.jobs) as ex:
             all_cases = cases()
             bases = list(ex.map(lambda c: sweep.measure(c[1], c[3]), all_cases))
@@ -467,8 +482,7 @@ def main():
         for n, ((name, src, files, flags), b) in enumerate(shown):
             root = os.path.join(tmp, "c%d" % n)
             copy_case(src, files, root)
-            names = {x.get("code"): x.get("name") for x in b["diags"]}
-            problems += ["cause missing: %s %s: %s" % (name, " ".join(flags), p) for p in cause_missing(b, flags, names)]
+            problems +=["cause missing: %s %s: %s" % (name, " ".join(flags), p) for p in cause_missing(b, flags, names)]
             rels = sorted(os.path.relpath(os.path.join(d, f), root) for d, _, fs in os.walk(root) for f in fs
                           if f.endswith(".ozen") and f != "package.ozen")
             texts = {rel: open(os.path.join(root, rel), encoding="utf-8", errors="replace").read() for rel in rels}
@@ -493,8 +507,6 @@ def main():
                 rs = sweep.runs(mdir, flags + extra)
             finally:
                 shutil.rmtree(mdir, ignore_errors=True)
-            names = {x.get("code"): x.get("name") for _, _, m in rs if m for x in m["diags"]}
-            names.update({x.get("code"): x.get("name") for x in b["diags"]})
             # A relaxed run hides the cause it allowed, so only the run as is must show it.
             missing = cause_missing(rs[0][2], flags + extra, names) if rs[0][2] else []
             silent = [w for w, _, m in rs if m is not None and m["status"] == "ok" and lost(b, m)]
