@@ -111,7 +111,8 @@ def diag_registry(r):
         r.eq("diag codes = names", len(names), got if got is not None else "none")
     else:
         r.want("diag codes = names", False, "no names listed")
-    retired = [l.strip() for l in rulelib.lines("core/tests/diag-retired.txt") if not re.match(r"\s*(#|$)", l)]
+    retired = [m.group(1) for m in (re.match(r"\s*OZNI_DIAG_RETIRED\(([A-Z0-9]+)\)", l)
+                                    for l in rulelib.lines("core/src/diag_retired.def")) if m]
     named = []
     for c in retired:
         m = re.search(r"^\s*OZNI_DIAG\(%s, *([A-Z]+), *([A-Za-z0-9_]+)" % re.escape(c), "\n".join(defs), re.M)
@@ -121,12 +122,6 @@ def diag_registry(r):
             if found == 0:
                 named.append(c)
     r.none("retired codes named in the code", len(retired), named)
-    compiled = [m.group(1) for m in (re.match(r"\s*OZNI_DIAG_RETIRED\(([A-Z0-9]+)\)", l)
-                                     for l in rulelib.lines("core/src/diag_retired.def")) if m]
-    differ = ["only in core/tests/diag-retired.txt: %s" % c for c in retired if c not in compiled] + \
-             ["only in core/src/diag_retired.def: %s" % c for c in compiled if c not in retired]
-    r.none("retired codes that differ between diag-retired.txt and diag_retired.def", len(set(retired) | set(compiled)),
-           differ)
     live = {m.group(1) for m in (re.match(r"\s*OZNI_DIAG\(([A-Z]{3}[0-9]{3}),", l) for l in defs) if m} - set(retired)
     timed = [m.group(1) for m in (re.match(r"\s*OZNI_DIAG_TIME\(([A-Z0-9]+)\)", l)
                                   for l in rulelib.lines("core/src/diag_times.def")) if m]

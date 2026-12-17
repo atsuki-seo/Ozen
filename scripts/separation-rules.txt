@@ -1,4 +1,4 @@
 # EXPECT-RE<TAB>IMPL-RE[<TAB>EXCEPT-RE]: a change that adds or edits a file of the first side must not touch a file of the
-# second; a file that matches EXCEPT-RE is on neither side. core/src/diag_retired.def repeats core/tests/diag-retired.txt
-# and changes with the outputs a retirement updates (plans/ozen-ledger-safety.md, D6).
+# second; a file that matches EXCEPT-RE is on neither side. core/src/diag_retired.def, the list of retired codes,
+# changes with the outputs a retirement updates (plans/ozen-ledger-safety.md, D6).
 ^tests/golden/.*\.out$	^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/	^core/src/diag_retired\.def$

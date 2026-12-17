@@ -177,6 +177,11 @@ def structure(r):
     r.eq("site: link texts", 2, len({m for l in site for m in re.findall(r">(?:Reference|Releases)</a>", l)}))
 
 
+def retired_codes():
+    return {m.group(1) for m in (re.match(r"\s*OZNI_DIAG_RETIRED\(([A-Z0-9]+)\)", l)
+                                 for l in rulelib.lines("core/src/diag_retired.def")) if m}
+
+
 def reference(r, ozen=OZ):
     entries = ""
     try:
@@ -187,7 +192,7 @@ def reference(r, ozen=OZ):
     r.want("std entries", entries != "" and entries == len(matching("reference/std.md", r"^## `")), entries)
     codes = [re.match(r"OZNI_DIAG\((\w+)", l).group(1) for l in matching("core/src/diag_codes.def", r"^OZNI_DIAG\(")]
     r.ge1("diagnostic codes", len(codes))
-    retired = {l.strip() for l in matching("core/tests/diag-retired.txt", r"^[^#\s]")}
+    retired = retired_codes()
     headings = [l.split()[1] for l in matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")]
     r.want("diagnostic entries", sorted(c for c in codes if c not in retired) == sorted(headings),
            "%d codes, %d retired, %d headings" % (len(codes), len(retired), len(headings)), of=len(codes))
@@ -313,7 +318,7 @@ def std_check_codes(r):
 def estimates_docs(r):
     """reference/estimates.md has one row for each live code of EST, with its name, and none for another code; each
     property of the estimates' package is named in reference/estimates.md and estimates/README.md."""
-    retired = {l.strip() for l in rulelib.lines("core/tests/diag-retired.txt") if l.strip() and l.strip()[0] != "#"}
+    retired = retired_codes()
     live = {m.group(1): m.group(2) for m in (re.match(r"\s*OZNI_DIAG\((EST[0-9]{3}),\s*EST,\s*([A-Za-z0-9_]+),", l)
                                               for l in rulelib.lines("core/src/diag_codes.def"))
             if m and m.group(1) not in retired}

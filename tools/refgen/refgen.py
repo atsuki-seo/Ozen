@@ -163,7 +163,7 @@ def diag_text(name, phrases):
 
 def gen_diagnostics(diags, retired, phrases):
     live = [d for d in diags if d[0] not in retired]
-    out = [HEADER.format(sources="`core/src/diag_codes.def`, `core/tests/diag-retired.txt` and `phrases/en.ftl`"), "",
+    out = [HEADER.format(sources="`core/src/diag_codes.def`, `core/src/diag_retired.def` and `phrases/en.ftl`"), "",
            "# Diagnostics", "",
            f"`ozen check` reports {len(live)} kinds of diagnostics. Each has a code, a name, a category",
            "and a default severity; `<arg1>` and the like stand for the values in the message.", ""]
@@ -225,7 +225,7 @@ def main():
     ap.add_argument("--definitions")
     ap.add_argument("--diag", default=os.path.join(ROOT, "core/src/diag_codes.def"))
     ap.add_argument("--phrases", default=os.path.join(ROOT, "phrases/en.ftl"))
-    ap.add_argument("--retired", default=os.path.join(ROOT, "core/tests/diag-retired.txt"))
+    ap.add_argument("--retired", default=os.path.join(ROOT, "core/src/diag_retired.def"))
     ap.add_argument("--language", default=os.path.join(ROOT, "reference/language.md"))
     ap.add_argument("--out", default=os.path.join(ROOT, "reference"))
     ap.add_argument("--check", action="store_true")
@@ -233,7 +233,7 @@ def main():
 
     phrases = read_phrases(args.phrases)
     diags = read_diags(args.diag)
-    retired = {l.strip() for l in open(args.retired, encoding="utf-8") if l.strip() and not l.startswith("#")}
+    retired = set(re.findall(r"^\s*OZNI_DIAG_RETIRED\(\s*([A-Z0-9]+)\s*\)", open(args.retired, encoding="utf-8").read(), re.M))
     defs = read_definitions(args)
     if not std_actions(defs) or not diags:
         print("refgen: no standard actions or no diagnostics in the input", file=sys.stderr)

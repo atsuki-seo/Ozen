@@ -6,7 +6,7 @@ set -uo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 registry="$root/core/src/diag_codes.def"
 names="$root/core/tests/diag-names.txt"
-retired="$root/core/tests/diag-retired.txt"
+retired="$root/core/src/diag_retired.def"
 outputs="$root/tests/golden"
 layers="$root/core/src/diag_layers.def"
 while [ $# -gt 0 ]; do
@@ -32,7 +32,7 @@ for line in open(registry, encoding="utf-8"):
     m = re.match(r"^\s*OZ[PN]I_DIAG\(\s*([^,\s]+)\s*,\s*([^,\s]+)\s*,\s*([^,)\s]+)\s*(?:,\s*[A-Z]+\s*)?\)", line)
     if m:
         entries.append(m.groups())
-retired = [l.strip() for l in open(retired_path, encoding="utf-8") if l.strip() and not l.startswith("#")] \
+retired = re.findall(r"^\s*OZNI_DIAG_RETIRED\(\s*([^)\s]+)\s*\)", open(retired_path, encoding="utf-8").read(), re.M) \
     if os.path.exists(retired_path) else []
 listed = [l.strip() for l in open(names_path, encoding="utf-8") if l.strip() and not l.startswith("#")] \
     if os.path.exists(names_path) else []
