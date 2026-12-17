@@ -17,6 +17,7 @@ G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme cli/REA
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme renderers/README.md --ozen build/core-gcc-release/ozen	^readme: (1) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/language.md --ozen build/core-gcc-release/ozen	^readme: (62) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme reference/estimates.md --ozen build/core-gcc-release/ozen	^readme: (3) examples, 0 mismatches$	^example [0-9]+ 
+G-DOCS-EXAMPLES	checks	all	node	scripts/check-readme-example.sh --readme docs/concept.md --ozen build/core-gcc-release/ozen	^readme: (6) examples, 0 mismatches$	^example [0-9]+ 
 G-DOCS-SITE	checks	all	node	python3 -B scripts/check-site-examples.py --ozen build/core-gcc-release/ozen site/index.html	^site-examples: ([1-9][0-9]*) examples, 0 mismatched, 0 unmapped$	^(unmapped|mismatched) (code|output): 
 G-REPO-SELFTEST-COVERAGE	lint	all	-	scripts/check-selftests.sh --no-run	^selftests: ([1-9][0-9]*) scripts, 0 without test, 0 without empty-input, [0-9]+ excused, 0 failed(?:, [0-9]+ skipped)?$	^(stale|without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: 
 G-REPO-RED-FIRST	checks	maintainer	node,gh,cmake,gcc,clang,py:yaml,py:jsonschema	scripts/check-red-first.sh --since-success	^red-first: ([1-9][0-9]*) commits, [0-9]+ with expectations, [0-9]+ excused, 0 not red, 0 stale$	^(not red|cannot run|stale): |^scripts/red-first-exceptions\.txt:|^red-first: [a-z]
@@ -66,6 +67,7 @@ G-DOCS-STRUCTURE	lint	all	-	python3 -B scripts/rules_docs.py structure	^structur
 G-STD-MIN-DONENESS-TABLE	lint	all	-	python3 -B scripts/rules_docs.py min-doneness-table	^min-doneness-table: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-DOCS-ESTIMATES	lint	all	-	python3 -B scripts/rules_docs.py estimates-docs	^estimates-docs: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-DOCS-ONE-PLACE	lint	all	-	python3 -B scripts/rules_docs.py one-place-names	^one-place-names: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-DOCS-ONE-PLACE	lint	all	-	python3 -B scripts/rules_docs.py one-place-concept	^one-place-concept: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-CLAUDEMD	lint	all	-	python3 -B scripts/rules_docs.py claudemd	^claudemd: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-NO-OLD-FORMS	lint	all	-	python3 -B scripts/rules_docs.py no-old-forms	^no-old-forms: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-CORE-CURRENT-SYNTAX	checks	all	-	python3 -B scripts/rules_docs.py current-syntax	^current-syntax: ([1-9][0-9]*) items, 0 failed$	^FAIL 

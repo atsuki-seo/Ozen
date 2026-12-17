@@ -1,6 +1,6 @@
 # PATHSPEC<TAB>REASON: tracked files that may hold Japanese (scripts/check-english.sh). Each pathspec is evaluated
 # with git ls-files; reasons: ja-phrases, site, mext, japanese-plan, source-quote, test-data, checker-literal,
-# plan-record, ja-example.
+# plan-record.
 NOTICE	mext
 data/mext-fct-2023/README.md	mext
 data/mext-fct-2023/refuse.csv	mext
@@ -20,6 +20,5 @@ scripts/test-*.sh	test-data
 scripts/check-site-examples.py	checker-literal
 plans/ozen-authoring-support.md	japanese-plan
 plans/ozen-*.md	plan-record
-docs/concept.md	ja-example
 scripts/rules_repo.py	checker-literal
 scripts/test-rules-repo.sh	test-data

@@ -148,7 +148,13 @@ of `flag_rows` in `cli/src/main.c`, and each value of `core/src/emit.def` on one
 JSON key; `renderers/README.md` names each value of `--kind`; each `@NAME` of
 `reference/language.md` is a built-in annotation or a `property` of `std`, the estimates or an
 example of the file; and a row of its table of annotations names no target that
-`core/src/annotations.def` does not give the annotation.
+`core/src/annotations.def` does not give the annotation. `scripts/rules_docs.py
+one-place-concept`, its second row, keeps [docs/concept.md](concept.md) to reasons and
+checked examples: no table, no fence but `` ```ozen `` and `` ```text ``, each `ozen` block
+followed by its output, which a row of `G-DOCS-EXAMPLES` runs, and no diagnostic code outside a
+`text` block; and `estimates/README.md` names no diagnostic code. `scripts/rules_docs.py links`
+(`G-DOCS-LINKS`) wants each link of the READMEs, `CONTRIBUTING.md` and `docs/*.md` to reach a
+tracked file, and its anchor a heading of that file.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a
