@@ -25,6 +25,17 @@ know prints the usage to standard error and exits 2. `ozen --version` prints `oz
 version. The flags `--kind`, `--lang`, `--dialect`
 and `--stage` belong to `render`, and `--output` (`-o`) to `render`, `bundle` and `unbundle`:
 given to another command, they are refused with exit 2 instead of being ignored.
+A long option is written whole: `--kit` is an unknown option, not `--kitchen`, and exits 2.
+
+`ENTRY` is a module path (`menus.dinner`) or a module path and the name of an entry in it
+(`menus.meals.lunch`); a file is chosen with `FILE` and `--entry NAME`, and `FILE:NAME` is refused
+with exit 2. Without a target, `ozen check` and `ozen build` read the package in the current
+folder, and a folder or a module path as the target reads the entries in it, in the order of
+their module names; a module that holds only definitions is checked and builds nothing.
+`ozen build` empties `out/` and writes, for each entry, `out/MODULE/` (with `ENTRY/` below it
+when the module has several entries) holding `schedule.json`, `ir.txt` and `diagnostics.json`,
+and `out/index.json` lists the entries with their status. It goes on after an entry that
+fails, ends with `build: N entries, M passed`, and exits 1 when any entry has an error.
 
 A cookbook written from a source can be checked as a record: `--record` (or `record: on` in
 `package.ozen`) turns on the record checks, which ask every ingredient line and step for its
@@ -103,8 +114,9 @@ info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional va
 result ok errors=0 warnings=0 infos=3
 ```
 
-Times are in seconds. Each step line shows start..end, the latest start in
-parentheses, the step, the cook (or `unattended`), and the equipment.
+Times are in seconds. Each step line shows start..end, the earliest end (the start and the
+shortest time) in parentheses, the step, the cook (or `unattended`), and the equipment.
+`-k NAME` that names no kitchen, or more than one, exits 2.
 
 Today's conditions are an `options` block, with the fields of `type Options` in `std`:
 
@@ -130,8 +142,9 @@ result JSON.
 ## Output flags
 
 `--format text|json|sarif` chooses the form of the diagnostics of `check`: one line each and a
-result line (the default), the result JSON, or SARIF. `ozen build --format sarif` also writes
-`diagnostics.sarif` beside each entry's `diagnostics.json`.
+result line (the default), the result JSON, or SARIF, where the severity `info` is the level
+`note`. `ozen build --format sarif` also writes `diagnostics.sarif` beside each entry's
+`diagnostics.json`.
 
 `--emit LIST` adds sections to the result JSON of `ozen check --format json`, one for each
 value of the list, separated by commas; a value not in this table is refused with exit 2. On
@@ -215,6 +228,13 @@ recipe tea {
   let tea = water |> boilWater
 }
 ```
+
+The header has one `from:` line for each package, with its version, and a `license:` line; the
+phrases of the packages go into one `phrases LANG """ ... """` block for each language, split
+by `### PACKAGE` lines, and the modules are written in the order of their names. Checking a
+bundle compares its `std` with the installed one as `requires` does (`requiresNewer`,
+`requiresIncompatible`), refuses a module named `std` (`stdReserved`, PKG005), and keeps a
+`local` definition in its module.
 
 `ozen bundle --entry soup` leaves out `tea`, which the entry does not use:
 
