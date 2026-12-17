@@ -417,6 +417,36 @@ expect exceptions-missing-policy "$r" exceptions 1 '^scripts/separation-rules.tx
 r=$(new_repo); rm "$r/scripts/plan-deps-exceptions.txt"
 expect empty-input-exceptions "$r" exceptions 1 '^exceptions: [0-9]+ lists, 0 lines, [1-9][0-9]* findings$'
 
+# ended: plans/README.md has one table under ## Ended plans, five cells a row, naming no file of plans/
+ended_repo() {
+  local r
+  r=$(new_repo)
+  cat > "$r/plans/README.md" <<'EOF'
+# Plans
+
+An ended plan leaves this folder.
+
+## Ended plans
+
+A note above the table.
+
+| File | Goals | Range start | Range end | What it did |
+| --- | --- | --- | --- | --- |
+| `old.md` | `G-OO-*` | `aaaaaaaa` | `bbbbbbbb` | The old plan |
+| `older.md` | `G-OL-*` | `cccccccc` | `dddddddd` | The older plan |
+EOF
+  printf '%s\n' "$r"
+}
+expect ended-ok "$(ended_repo)" ended 0 '^ended: 2 plans, 0 findings$'
+r=$(ended_repo); printf '\nA note after the table.\n| `new.md` | `G-NN-*` | `eeeeeeee` | `ffffffff` | The new plan |\n' >> "$r/plans/README.md"
+expect ended-row-outside "$r" ended 1 '^plans/README.md:15: a row outside the table$'
+r=$(ended_repo); sed -i '12c\| `older.md` | `G-OL-*` | `cccccccc` | The older plan |' "$r/plans/README.md"
+expect ended-cells "$r" ended 1 '^plans/README.md:12: 4 cells, want 5$'
+r=$(ended_repo); sed -i '12s/`older.md`/`q.md`/' "$r/plans/README.md"
+expect ended-file-present "$r" ended 1 '^plans/README.md:12: q.md is a file of plans/, which an ended plan leaves$'
+r=$(ended_repo); sed -i '5,$d' "$r/plans/README.md"
+expect empty-input-ended "$r" ended 1 '^ended: 0 plans, '
+
 # empty-input: an empty table, and workflows without jobs
 r=$(new_repo); : > "$r/ci/goals.tsv"
 expect empty-input "$r" lists 1 '^lists: 0 goals, '
