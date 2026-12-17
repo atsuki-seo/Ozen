@@ -137,6 +137,17 @@ printf '#!/bin/sh\necho %s\n' "$green" > "$r/fake-bin/gh"
 chmod +x "$r/fake-bin/gh"
 expect since-success-after-run "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - --since-success
 
+# S86: only push runs are read; the fake gh knows a green run only when asked for push runs.
+r=$(new_repo)
+commit_file "$r" tools/vocabcheck/other.txt green
+green=$(sha_of "$r" HEAD)
+commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" tools/vocabcheck/impl.txt ok
+mkdir -p "$r/fake-bin"
+printf '#!/bin/sh\ncase " $* " in *" --event push "*) echo %s ;; esac\n' "$green" > "$r/fake-bin/gh"
+chmod +x "$r/fake-bin/gh"
+expect since-success-push-runs "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - --since-success
+
 # S106: a runner that cannot run the new test (here a usage error everywhere) is not counted as red.
 r=$(new_repo)
 fake_build "$r"
