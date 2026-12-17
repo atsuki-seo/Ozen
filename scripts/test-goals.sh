@@ -262,6 +262,21 @@ r=$(pl_repo "$(row G-A-NEED checks all no-such-tool "$OK" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-skip "$r" 0 '^not run: G-A-NEED \(need no-such-tool\)$' --push-local
 r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)" "$(row G-A-T2 lint2,fuzz all git "say 1 'lint2 ran'" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-lint2 "$r" 1 '^      \| lint2 ran$' --push-local
+# G-CORE-SPEED runs after the other goals and the self-tests, with none of them running beside it.
+marks=$(mktemp -p "$work")
+r=$(pl_repo "$(row G-CORE-SPEED checks all - "scripts/mark.sh speed" "$OKRE" -)" \
+  "$(row G-A-SLOW checks all - "scripts/mark.sh slow" "$OKRE" -)")
+printf '#!/bin/sh\necho "start $1" >> %s\nsleep 0.3\necho "end $1" >> %s\necho "a: 1 items, 0 bad"\n' "$marks" "$marks" \
+  > "$r/scripts/mark.sh"
+printf '#!/bin/sh\nscripts/mark.sh "selftests $2" >/dev/null\necho "selftests: 1 scripts, 0 failed"\n' > "$r/scripts/check-selftests.sh"
+chmod +x "$r/scripts/mark.sh" "$r/scripts/check-selftests.sh"
+git -C "$r" add -A
+git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -m marks
+(cd "$r" && GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 python3 -B scripts/goals.py --push-local >/dev/null 2>&1) || true
+cases=$((cases + 1))
+if [ "$(tail -n 2 "$marks" | tr '\n' ';')" != "start speed;end speed;" ]; then
+  echo "FAIL push-local-speed-alone: the marks end '$(tr '\n' ';' < "$marks")'" >&2; failed=$((failed + 1))
+fi
 
 r=$(new_repo "")
 expect empty-input "$r" 1 'ci/goals.tsv: no checks' --list
