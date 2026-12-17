@@ -283,7 +283,7 @@ bundle compares its `std` with the installed one as `requires` does (`requiresNe
 ```text
 bundle {
   std: "0.8.0"
-  estimates: "0.4.0"
+  estimates: "0.5.0"
   entry: soup
   from: kitchenBook "0.1.0"
 }
@@ -338,7 +338,7 @@ tea-bundle.ozen` checks only `tea`, though the module also holds `soup`:
 ```ozen
 bundle {
   std: "0.8.0"
-  estimates: "0.4.0"
+  estimates: "0.5.0"
   entry: tea
   from: kitchenBook "0.1.0"
 }
