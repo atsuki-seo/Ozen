@@ -2021,7 +2021,8 @@ result ok errors=0 warnings=0 infos=1
 - A piece of equipment: a trait or a kind alone, such as `t: Tool`.
 
 The name of a parameter has no meaning of its own: `time` is a duration only because
-`takes time` says so.
+`takes time` says so. A default is checked where it is written, as an argument is:
+`heat: Heat = hgih` is `axisValue` (TYP013) and `wait: Time = 3 g` is `dimension` (TYP001).
 
 **Output.** `-> x<effects>` names a food parameter: the result of the call is the value
 passed for `x` with the effects applied. An effect is `axis: value`, `axis has item`,
@@ -2030,7 +2031,8 @@ passed for `x` with the effects applied. An effect is `axis: value`, `axis has i
 ([Steps and states](#steps-and-states)); a time argument does not change it, so
 `fry(x, 10 s)` and `fry(x, 10 min)` give the same state. `-> x` returns the value with no
 state changed. `-> (x<flesh>, x<skin>)` splits the value into its parts. An action without
-`->`, such as `plate` or `discard`, gives no value.
+`->`, such as `plate` or `discard`, gives no value. Alternatives joined with `|`, `contains` and
+a trait are not effects, and each is `effectForm` (TYP028) in an output.
 
 An output that names another type makes a new food in its initial state. Only an action with
 `combine: true` or `structural: true` (`combine(xs: [Food]) -> Mixture`) or with two or more
@@ -2039,7 +2041,8 @@ allergens of what went in, and is a hazard when something that went in was one. 
 does not become another: a cooked food is a state of it, written as an effect, and an alias
 names that state (`cookRice` gives `x<doneness: done>`, which the alias
 `CookedRice = Rice<doneness: done>` names). An action of one food whose output names another
-type is `removedSyntax` ([Removed syntax](#removed-syntax)).
+type is `removedSyntax` ([Removed syntax](#removed-syntax)), and `<...>` after the new type
+(`-> Mixture<form: blended>`) is `effectForm` (TYP028).
 
 **Effects.** Every action declares an effect, of one or more of four kinds, which is read
 from its declaration alone:
@@ -2108,8 +2111,8 @@ place of both fixes them.
 
 | Field | Meaning |
 | --- | --- |
-| `uses` | the equipment and hands the step needs: traits and kinds such as `hands`, `Pot`, `HeatSource<stovetop>` (a mode), `FryingPan<heated: heat>` (preheated) |
-| `takes` | the duration: a time, a range, a parameter, or an expression such as `time / 2`; it is evaluated for each call |
+| `uses` | the equipment and hands the step needs: traits and kinds such as `hands`, `Pot`, `HeatSource<stovetop>` (a mode), `FryingPan<heated: heat>` (preheated); `K<...>` takes a mode that `K` declares (`undefined`, NAM001, otherwise) and no named argument but `heated` (`unknownArgument`, NAM013) |
+| `takes` | the duration: a time, a range, a parameter, or an expression such as `time / 2`; it is evaluated for each call, and a quantity of another dimension is `dimension` (TYP001) |
 | `leaves` | dirt left on equipment: `leaves: oil on FryingPan`, or `leaves: x on Pot` for the dirt that the ingredient itself leaves |
 | `variant` | one way to do the step, with its own `uses`, `takes` and `leaves`; the scheduler picks one that the kitchen can do |
 | `steps` | a body of steps on the parameters, which the action stands for |
@@ -2182,6 +2185,43 @@ action knead(x: Food, minutes: Time) -> x<form: clumped> {
 error TYP032 durationMissing knead.ozen:1:8-1:13 args=["knead"]: duration missing
 result error errors=1 warnings=0 infos=0
 ```
+
+The defaults, the output, `uses` and `takes` are checked where the action is written, also when
+no recipe calls it:
+
+<!-- file: ladle.ozen -->
+```ozen
+action ladle(x: Food, heat: Heat = hgih, wait: Time = 3 g) -> x<temp: hot> {
+  uses hands, SoupBowl
+  takes 1 min
+}
+
+action grill(x: Food) -> x<doneness: done | doneness: par> {
+  uses HeatSource<grill>, Pot<size: 3>
+  takes 1 min + 3 g
+}
+
+action glaze(x: Food) -> x<contains Sugar> { uses hands; takes 1 min }
+action label(x: Food) -> x<Vegetable> { uses hands; takes 1 min }
+action whisk(x: Egg, y: Milk) -> Mixture<form: blended> { uses hands; takes 1 min }
+```
+
+<!-- run: ozen check ladle.ozen -->
+```text
+error TYP013 axisValue ladle.ozen:1:36-1:40 args=["Heat", "hgih"]: axis value
+error TYP001 dimension ladle.ozen:1:55-1:58 args=["Mass", "Time"]: dimension
+error TYP029 declarationKind ladle.ozen:2:15-2:23 args=["SoupBowl", "trait, kind, hands", "vessel"]: declaration kind
+error TYP028 effectForm ladle.ozen:6:27-6:59 args=["grill", "<doneness: done | doneness: par>"]: effect form
+error NAM001 undefined ladle.ozen:7:19-7:24 args=["grill"]: undefined
+error NAM013 unknownArgument ladle.ozen:7:31-7:38 args=["Pot", "size"]: unknown argument
+error TYP001 dimension ladle.ozen:8:17-8:20 args=["Time", "Mass"]: dimension
+error TYP028 effectForm ladle.ozen:11:28-11:42 args=["glaze", "contains Sugar"]: effect form
+error TYP028 effectForm ladle.ozen:12:28-12:37 args=["label", "Vegetable"]: effect form
+error TYP028 effectForm ladle.ozen:13:41-13:56 args=["whisk", "<form: blended>"]: effect form
+result error errors=10 warnings=0 infos=0
+```
+
+`SoupBowl` is a vessel, which `uses` does not take ([Definitions](#definitions)).
 
 Variants and steps:
 
