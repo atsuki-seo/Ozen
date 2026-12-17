@@ -1,9 +1,16 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
+import argparse
+import csv
+import os
+import re
 import sys
 
 from common import LOWER, UNIT_NAME, UPPER, Defs, fields, parts, quantity, section, source_of, walk_values
 
 FCT_FIELDS = {"refuse", "weightChange"}
+FCT_FOOD = re.compile(r'^fct\(mextFct2023, food: "([0-9]+)"')
+FCT_CSV = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                       "data", "mext-fct-2023", "refuse.csv")
 
 
 def naming(defs):
@@ -53,6 +60,20 @@ def fct_inline(defs):
     return bad
 
 
+def fct_unknown(defs, path):
+    with open(path, encoding="utf-8", newline="") as f:
+        foods = {row["food"] for row in csv.DictReader(f)}
+    bad = []
+    for d in defs.all:
+        if not d["module"].startswith("std."):
+            continue
+        for p, value in walk_values(d):
+            m = FCT_FOOD.match(value["text"])
+            if m and m.group(1) not in foods:
+                bad.append(".".join(p) + " " + m.group(1))
+    return bad
+
+
 def unprovided(defs):
     provided = set()
     kinds = {k["name"]: k for k in defs.of_kind("kind")}
@@ -84,12 +105,14 @@ def min_doneness_missing(defs):
 
 
 def main(argv):
-    if len(argv) != 2:
-        print(f"usage: {argv[0]} DEFINITIONS", file=sys.stderr)
-        return 2
-    defs = Defs(argv[1])
+    ap = argparse.ArgumentParser(prog=argv[0])
+    ap.add_argument("--fct", default=FCT_CSV)
+    ap.add_argument("definitions")
+    args = ap.parse_args(argv[1:])
+    defs = Defs(args.definitions)
     checks = [("naming", naming(defs)), ("provisional-point", provisional_points(defs)),
-              ("fct-inline", fct_inline(defs)), ("capability-unprovided", unprovided(defs)),
+              ("fct-inline", fct_inline(defs)), ("fct-unknown", fct_unknown(defs, args.fct)),
+              ("capability-unprovided", unprovided(defs)),
               ("min-doneness-missing", min_doneness_missing(defs))]
     for label, items in checks:
         for item in items:
