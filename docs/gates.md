@@ -79,7 +79,7 @@ A line of `scripts/selftests.txt` is `CHECKER [!TOOL[,TOOL…]] [@JOB] [fast] CO
 field `!TOOL` names the tools the self-test needs beyond the base tools (`ozen-release` and
 `ozen-wasm` stand for the files of those builds); `scripts/check-selftests.sh` skips a line
 whose tool is missing or does not run (`skip: CHECKER (need TOOL)`), and in CI a skip is a
-failure. A `fast` self-test ends within 5 seconds; the pre-commit hook runs the fast
+failure (but under `--push-local`, below). A `fast` self-test ends within 5 seconds; the pre-commit hook runs the fast
 self-tests of the checkers whose files are staged. In the same way,
 [scripts/cli-case-tools.txt](../scripts/cli-case-tools.txt) (`CASE<TAB>TOOL[,TOOL…]`) names the
 tools of the CLI cases that need one, and `scripts/run-cli-tests.sh` skips those cases.
@@ -89,8 +89,16 @@ it makes a temporary worktree of `HEAD`, builds the four configurations there wi
 (`scripts/build-configs.sh`), runs every goal of a push-class job whose tools are
 present, 8 at a time (`-j N`), and the self-tests of the `gate` and `wasm` jobs; before the
 goals it runs the lint with the push range, which writes the file that `G-REPO-LINT-BUDGET`
-reads. It ends with `push-local: N goals, P passed, F failed, S not run` and a
-`not run:` line for each goal left out. `scripts/run-unit.sh` runs the unit tests of
+reads. Each check and each self-test runs as in CI, with `GITHUB_ACTIONS=true`, `CI=true`,
+`GITHUB_REPOSITORY=atsuki-seo/Ozen` and `GITHUB_EVENT_NAME=push`, and with `OZEN_MAINTAINER`
+set to this clone's tier, so a contributor's clone still runs no maintainer-tier goal. It also
+sets `OZEN_CI_SKIPS_OK=1`, with which `scripts/check-selftests.sh` and
+`scripts/run-cli-tests.sh` let a skip for a missing tool pass; no workflow and no other script
+of the gates sets it (`G-REPO-WORKFLOWS`), so in CI a skip still fails. The runner's own
+choices (the tier, `--skip-missing`, the `lint2` goals of the lint) do not read those
+variables. It ends with `push-local: N goals, P passed, F failed, S not run` and a
+`not run:` line for each goal left out, a maintainer-tier goal in a contributor's clone
+among them. `scripts/run-unit.sh` runs the unit tests of
 `core/CMakeLists.txt` without CTest; `G-CORE-UNIT-LIST` keeps its list in step.
 
 ## Layers and tables
