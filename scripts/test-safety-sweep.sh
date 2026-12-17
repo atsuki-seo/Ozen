@@ -15,7 +15,8 @@ why="the loss is outside the criterion of this plan"
 # rinse when another leaves: comes first); Alergen< and Hazzard are NAM001. `cooks: 1 2` and --max-nodes stop the
 # checks; SAF, SYN and MAC keep their severity when relaxed. The line `// fake: WORDS` asks for more: `closed` adds
 # a fixed SAF008 to each NAM001, `nocause` a SAF008 whose cause is not shown, and `rounds N` makes a mutant show an
-# error named roundK, K the number of names roundJ allowed, and drop its SAF004 once K reaches N.
+# error named roundK, K the number of names roundJ allowed, and drop its SAF004 once K reaches N. With
+# `--emit definitions` it prints its registry of diagnostics, as ozen does.
 cat > "$work/ozen" <<'FAKE'
 #!/usr/bin/env python3
 import json
@@ -116,8 +117,14 @@ if kept:
     out.append({"code": "SAF002", "name": "fixedSeverity", "category": "SAF", "severity": "info", "args": []})
 status = "error" if any(d["severity"] == "error" for d in out) else "ok"
 tasks = [{"kind": c["level"], "cleans": c} for c in cleans]
-print(json.dumps({"outcome": {"status": status}, "diagnostics": out,
-                  "schedules": [] if stopped else [{"name": "dish", "schedule": {"tasks": tasks}}]}))
+doc = {"outcome": {"status": status}, "diagnostics": out,
+       "schedules": [] if stopped else [{"name": "dish", "schedule": {"tasks": tasks}}]}
+if "definitions" in args:
+    doc["definitions"] = {"diagnostics": [{"code": c, "name": n} for c, n in (
+        ("SYN003", "unexpectedToken"), ("MAC003", "nodeLimit"), ("NAM001", "undefined"), ("NAM006", "localOverride"),
+        ("TYP013", "axisValue"), ("SCH006", "washInserted"), ("SAF001", "undercooked"), ("SAF002", "fixedSeverity"),
+        ("SAF004", "allergenServed"), ("SAF007", "soilServed"), ("SAF008", "safetyUnknown"))]}
+print(json.dumps(doc))
 FAKE
 chmod +x "$work/ozen"
 
@@ -242,6 +249,18 @@ recipe prok {
 }"
 expect sweep-cause-missing "$t" "safety_sweep: 1 cases, 1 mutants, 0 silent, 0 excused, 1 closed" 1 \
   'cause missing: tests/golden/prok.ozen prok.ozen: SAF008 ["Prok", "NAM001"]' "${oz[@]}" --kinds limit
+
+# A case relaxed by name hides the cause it allows from every run, so the code's name comes from the registry.
+t=$(tree)
+printf '// args: check --allow undefined\n// fake: closed\n%s\n%s\n' "${pork/Hazard/Hazzard}" "${roll/Roll/Bun}" \
+  > "$t/tests/golden/hazzard.ozen"
+expect sweep-cause-allowed-base "$t" "safety_sweep: 1 cases, 1 mutants, 0 silent, 0 excused, 1 closed" 0 - \
+  "${oz[@]}" --kinds limit
+
+t=$(tree)
+printf '// args: check --allow undefined\n// fake: closed\n%s\n' "$pork" > "$t/tests/golden/pork.ozen"
+expect sweep-cause-allowed-mutant "$t" "safety_sweep: 1 cases, 1 mutants, 0 silent, 0 excused, 1 closed" 0 - \
+  "${oz[@]}" --kinds trait-typo:Hazard
 
 t=$(tree)
 golden "$t" pork "$pork"
