@@ -474,6 +474,10 @@ def unit_list(r):
     if will_fail != runner_fail:
         differ.append("differs: WILL_FAIL with sanitizers: core/CMakeLists.txt %s, scripts/run-unit.sh %s"
                       % (sorted(will_fail), sorted(runner_fail)))
+    for path in sorted(glob.glob("core/tests/unit/*.c")):
+        differ += ["%s: test_%s is not a line of core/tests/unit/tests.def" % (path, t)
+                   for t in re.findall(r"^void test_([a-z0-9_]+)\(void\)", rulelib.read(path, ""), re.M)
+                   if t not in names]
     r.none("unit list", len(listed), differ)
 
 
