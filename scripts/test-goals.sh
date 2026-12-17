@@ -199,6 +199,44 @@ r=$(new_repo "$(row G-A-ONE lint all - "$OK" "$OKRE" -)")
 printf 'no-such-base-tool\tx\n' > "$r/scripts/base-tools.txt"
 expect base-tool-missing "$r" 1 '^need: base tool no-such-base-tool missing$' --lint
 
+last_of() { (cd "$1" && shift && python3 -B scripts/goals.py "$@" 2>&1 | tail -n 1) || true; }
+r=$(new_repo "$(row G-A-ONE lint all - "$OK" "$OKRE" -)" "$(row G-A-TWO checks all - "$OK" "$OKRE" -)")
+got=$(last_of "$r" --lint)
+cases=$((cases + 1))
+if ! grep -qxE 'lint: 1 goals, [0-9]+ ms' <<< "$got"; then echo "FAIL lint-time-line: last line '$got'" >&2; failed=$((failed + 1)); fi
+cases=$((cases + 1))
+want="$(git -C "$r" rev-parse HEAD)"$'\n'"$got"
+if [ "$(cat "$r/out/goals/lint-time.txt" 2>/dev/null)" != "$want" ]; then
+  echo "FAIL lint-time-file: got '$(tr '\n' ';' 2>/dev/null < "$r/out/goals/lint-time.txt")', want '$(tr '\n' ';' <<< "$want")'" >&2
+  failed=$((failed + 1))
+fi
+r=$(new_repo "$(row G-A-ONE lint all - "$OK" "$OKRE" -)" "$(row G-A-T2 lint2,checks all git "$OK" "$OKRE" -)" \
+  "$(row G-A-T3 lint2,checks all no-such-tool "$OK" "$OKRE" -)" "$(row G-A-M lint maintainer - "$OK" "$OKRE" -)")
+got=$(last_of "$r" --lint)
+cases=$((cases + 1))
+if ! grep -qxE 'lint: 2 goals, [0-9]+ ms' <<< "$got"; then echo "FAIL lint-time-lint2: last line '$got'" >&2; failed=$((failed + 1)); fi
+got=$(GITHUB_ACTIONS=true last_of "$r" --lint)
+cases=$((cases + 1))
+if ! grep -qxE 'lint: 1 goals, [0-9]+ ms' <<< "$got"; then echo "FAIL lint-time-ci: last line '$got'" >&2; failed=$((failed + 1)); fi
+
+# pl_repo ROW...: a repository where --push-local runs, with a lint goal, fake builds and fake self-tests
+pl_repo() {
+  local r
+  r=$(new_repo "$(row G-A-LINT lint all - "$OK" "$OKRE" -)" "$@")
+  cp "$here/goals.sh" "$r/scripts/"
+  printf '#!/bin/sh\nexit 0\n' > "$r/scripts/build-configs.sh"
+  printf '#!/bin/sh\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped"\n' > "$r/scripts/check-selftests.sh"
+  printf '#!/bin/sh\n[ "$(head -n 1 out/goals/lint-time.txt 2>/dev/null)" = "$(git rev-parse HEAD)" ] || exit 1\necho "a: 1 items, 0 bad"\n' \
+    > "$r/scripts/read-time.sh"
+  chmod +x "$r/scripts/"*.sh
+  printf 'fuzz ci.yml schedule\n' >> "$r/ci/jobs.txt"
+  git -C "$r" add -A
+  git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -m scripts
+  printf '%s\n' "$r"
+}
+r=$(pl_repo "$(row G-A-BUDGET checks all - scripts/read-time.sh "$OKRE" -)")
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-lint-budget "$r" 0 '^pass G-A-BUDGET$' --push-local
+
 r=$(new_repo "")
 expect empty-input "$r" 1 'ci/goals.tsv: no checks' --list
 

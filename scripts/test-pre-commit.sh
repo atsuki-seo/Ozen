@@ -62,5 +62,38 @@ if g commit -q -m empty >/dev/null 2>&1 || [ "$(g rev-parse HEAD)" != "$before" 
   failed=$((failed + 1))
 fi
 
+g checkout -q HEAD -- ci/goals.tsv
+NOTICE='^pre-commit: the lint took [0-9]+ ms, over the budget of %s ms; move a goal to lint2 or CI \(docs/gates\.md\)$'
+# budget NAME BUDGET WANT-NOTICE(yes|no): commits one change with OZEN_LINT_BUDGET_MS=BUDGET (empty: unset)
+budget() {
+  local name=$1 b=$2 want=$3 msg st before re
+  cases=$((cases + 1))
+  before=$(g rev-parse HEAD)
+  echo "$name" > "$clone/y.txt"
+  g add -A
+  set +e
+  if [ -n "$b" ]; then msg=$(OZEN_LINT_BUDGET_MS=$b g commit -q -m "$name" 2>&1 >/dev/null); else msg=$(g commit -q -m "$name" 2>&1 >/dev/null); fi
+  st=$?
+  set -e
+  # shellcheck disable=SC2059
+  re=$(printf "$NOTICE" "${b:-10000}")
+  if [ "$st" -ne 0 ] || [ "$(g rev-parse HEAD)" = "$before" ]; then
+    echo "FAIL $name: the commit was refused (status $st): $(tr '\n' ';' <<< "$msg")" >&2
+    failed=$((failed + 1))
+  elif [ "$want" = yes ] && ! grep -qE -- "$re" <<< "$msg"; then
+    echo "FAIL $name: no notice /$re/ in: $(tr '\n' ';' <<< "$msg")" >&2
+    failed=$((failed + 1))
+  elif [ "$want" = no ] && grep -q 'over the budget' <<< "$msg"; then
+    echo "FAIL $name: a notice within the budget: $(tr '\n' ';' <<< "$msg")" >&2
+    failed=$((failed + 1))
+  fi
+}
+printf '#!/bin/sh\nsleep 0.3\necho "slow: 1 items, 0 failed"\n' > "$clone/scripts/slow.sh"
+chmod +x "$clone/scripts/slow.sh"
+printf 'G-X-SLOW\tlint\tall\t-\tscripts/slow.sh\t^slow: ([0-9]+) items, 0 failed$\t-\n' >> "$clone/ci/goals.tsv"
+budget budget-notice 100 yes
+printf '#!/bin/sh\necho "lint: 2 goals, 500 ms"\n' > "$clone/scripts/goals.sh"
+budget budget-over-by-one 499 yes
+
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

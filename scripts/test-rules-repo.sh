@@ -179,19 +179,31 @@ r=$(wf_repo); wf_edit "$r" ci.yml "OZEN_OOM_SHARD: 1/2" "OZEN_OOM_SHARD: 1/3"; w
 expect workflows-oom-shard-count "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  oom: '
 r=$(wf_repo); sed -i 's/^\(G-CORE-OOM\t\)oom-1,oom-2\t/\1oom-1\t/' "$r/ci/goals.tsv"
 expect workflows-oom-gates "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  oom: '
+r=$(wf_repo); wf_edit "$r" agents.yml "run: bash scripts/goals.sh --lint" "run: @LINT@"
+wf_edit "$r" agents.yml "run: bash scripts/goals.sh --job agents" "run: bash scripts/goals.sh --lint"; wf_edit "$r" agents.yml "run: @LINT@" "run: bash scripts/goals.sh --job agents"
+expect workflows-lint-after-job "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  agents: one lint step'
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
-budget_repo() {
+budget_repo() { # LINT-TIME-CONTENT (@HEAD: the commit's SHA; none: no file); its goals.sh leaves a mark if run
   local r; r=$(new_repo); mkdir -p "$r/scripts"
-  printf '#!/bin/sh\n%s\n' "$1" > "$r/scripts/goals.sh"; chmod +x "$r/scripts/goals.sh"
+  printf '#!/bin/sh\ntouch ran\nexit 1\n' > "$r/scripts/goals.sh"; chmod +x "$r/scripts/goals.sh"
+  commit "$r"
+  mkdir -p "$r/out/goals"
+  [ "$1" = none ] || printf '%s\n' "${1//@HEAD/$(git -C "$r" rev-parse HEAD)}" > "$r/out/goals/lint-time.txt"
   printf '%s\n' "$r"
 }
-LINT_OUT="printf 'goal G-A-ONE: pass (1 checks)\\ngoal G-A-TWO: pass (2 checks)\\n'"
-expect lint-budget-within "$(budget_repo "$LINT_OUT")" "lint-budget 60000" 0 '^lint-budget: 3 items, 0 failed$'
-expect lint-budget-slow "$(budget_repo "sleep 1; $LINT_OUT")" "lint-budget 200" 1 '^lint-budget: 3 items, 1 failed$' '^FAIL  lint time'
-expect lint-budget-no-goals "$(budget_repo 'exit 0')" "lint-budget 60000" 1 '^lint-budget: 1 items, 1 failed$' '^FAIL  lint goals: examined nothing$'
-expect lint-budget-empty-input "$(new_repo)" "lint-budget 60000" 1 '^lint-budget: [0-9]+ items, [1-9][0-9]* failed$'
+r=$(budget_repo $'@HEAD\nlint: 2 goals, 500 ms')
+expect lint-budget-file "$r" "lint-budget 20000" 0 '^lint-budget: 4 items, 0 failed$' '^ok    lint time <= 20000 ms \(500 ms\)$'
+cases=$((cases + 1))
+if [ -e "$r/ran" ]; then echo "FAIL lint-budget-no-lint: lint-budget ran the lint" >&2; failed=$((failed + 1)); fi
+expect lint-budget-over "$(budget_repo $'@HEAD\nlint: 2 goals, 500 ms')" "lint-budget 400" 1 '^lint-budget: 4 items, 1 failed$' '^FAIL  lint time <= 400 ms \(500 ms\)$'
+expect lint-budget-missing "$(budget_repo none)" "lint-budget 20000" 1 '^lint-budget: 0 items, 1 failed$' '^FAIL  out/goals/lint-time.txt: missing'
+expect lint-budget-stale "$(budget_repo $'0123456789012345678901234567890123456789\nlint: 2 goals, 500 ms')" "lint-budget 20000" 1 \
+  '^lint-budget: 4 items, 1 failed$' '^FAIL  out/goals/lint-time.txt names HEAD: 0123456789012345678901234567890123456789$'
+expect lint-budget-no-goals "$(budget_repo $'@HEAD\nlint: 0 goals, 500 ms')" "lint-budget 20000" 1 '^lint-budget: 2 items, 1 failed$' '^FAIL  lint goals: examined nothing$'
+expect lint-budget-unreadable "$(budget_repo $'@HEAD\nlint goals')" "lint-budget 20000" 1 '^lint-budget: 1 items, 1 failed$' "^FAIL  lint line: 'lint goals'$"
+expect lint-budget-empty-input "$(new_repo)" "lint-budget 20000" 1 '^lint-budget: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- rulesync ----
 rulesync_repo() {
