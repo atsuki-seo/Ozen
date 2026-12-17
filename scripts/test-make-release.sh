@@ -40,7 +40,7 @@ check empty-input "! '$here/make-release.sh' sums --out '$work/empty' > /dev/nul
 tgz="$work/dist/ozen-$v-linux-x86_64.tar.gz"
 check linux-name "[ -f '$tgz' ]"
 list=$(tar tzf "$tgz" 2>/dev/null || true)
-check linux-contents "for p in bin/ozen renderers/cli.mjs phrases/en.ftl reference/ai-guide.md LICENSE-MIT LICENSE-APACHE \
+check linux-contents "for p in bin/ozen renderers/cli.mjs phrases/en.ftl reference/ai-guide.md agents-template.md LICENSE-MIT LICENSE-APACHE \
   LICENSE-CC-BY-4.0 NOTICE README.md; do grep -qx \"ozen-$v/\$p\" <<< \"\$list\" || exit 1; done"
 check linux-shared-files "[ -z \"\$(comm -3 <(cd '$root' && git ls-files phrases reference | sort) <(grep -oE '^ozen-$v/(phrases|reference)/.+[^/]$' <<< \"\$list\" | sed 's|^ozen-$v/||' | sort))\" ]"
 check linux-no-tests "! grep -q '^ozen-$v/renderers/test/' <<< \"\$list\""
