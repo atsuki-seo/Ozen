@@ -223,6 +223,35 @@ info SCH003 variantChosen rice.ozen:6:16-6:63 args=["cookRice", "microwave", "co
 result ok errors=0 warnings=0 infos=1
 ```
 
+`servings` is a number with no dimension, so `4 min * servings` is a time. A quantity of a
+dimension other than the one asked is `dimension` (TYP001): in a sum (`wait + 2 g`), in amounts
+written in a row (`20 g 2 tbsp`) and in a `takes` ([Defining actions](#defining-actions)):
+
+<!-- file: sweet.ozen -->
+```ozen
+recipe sweetPork(servings: 2) {
+  ingredients {
+    pork: 150 g per serving
+    sugar: Sugar 20 g 2 tbsp
+  }
+  let fried = pork |> cut(slice, 2 mm) |> fry(4 min * servings)
+  let glazed = season(fried, with: sugar)
+}
+```
+
+<!-- run: ozen debug ir sweet.ozen -->
+```text
+ir sweetPork
+  %1 = in pork : Pork 300 g
+  %2 = op cut %1 style=slice size=2 mm : Pork -> Pork<form: pieces(slice, 2 mm)> 300 g [hands, WorkSurface, CuttingSurface, Knife; 60..180 s]
+  %3 = op fry %2 time=480 s heat=medium : Pork<form: pieces(slice, 2 mm)> -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)> 300 g [hands, HeatSource<stovetop>, FryingPan<heated: heat>; 480 s]
+  %4 = in sugar : Sugar
+  %5 = op season %3, %4 : Pork<doneness: done, browning: light, form: pieces(slice, 2 mm)>, Sugar -> Pork<doneness: done, browning: light, form: pieces(slice, 2 mm), surface has coated(Sugar)> [hands; 12..30 s]
+info SCH009 criticalPath sweet.ozen:1:8-1:17 args=["690 s"]: critical path
+error TYP001 dimension sweet.ozen:4:18-4:29 args=["Mass", "Volume"]: dimension
+result error errors=1 warnings=0 infos=1
+```
+
 ## Statements and calls
 
 Blocks are written in braces, and indentation has no meaning. A newline ends a statement, and
