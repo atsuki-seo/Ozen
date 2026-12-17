@@ -363,7 +363,7 @@ expect summary-last "$ok" 0 '^layer: '
 # The variants of a package.
 mkdir -p "$work/pkg"
 printf 'package est {\n  version: "0.1.0"\n}\n' > "$work/pkg/package.ozen"
-printf 'enum Hardness { soft, hard }\nproperty nominalCutSize = {dice: 10 mm}\nproperty riseTime = { low: 10 min/L, high: 4 min/L }\n' \
+printf 'enum Firmness { soft, hard }\nproperty pieceSize = {dice: 10 mm}\nproperty riseTime = { low: 10 min/L, high: 4 min/L }\n' \
   > "$work/pkg/prelude.ozen"
 printf 'property waitLimit = 2 h @source(cdc)\n' >> "$work/pkg/prelude.ozen"
 printf 'source cdc {\n  kind: primary\n  title: "A { brace"\n}\nsource provisional {\n  kind: provisional\n}\n' \
@@ -391,7 +391,7 @@ variants() {
 cases=$((cases + 1))
 variants || { echo "FAIL make-variants"; failed=$((failed + 1)); }
 cases=$((cases + 1))
-{ ! grep -q riseTime "$work/vars/no-properties/prelude.ozen" && grep -qF 'property nominalCutSize = {dice: 10 mm}' \
+{ ! grep -q riseTime "$work/vars/no-properties/prelude.ozen" && grep -qF 'property pieceSize = {dice: 10 mm}' \
     "$work/vars/no-properties/prelude.ozen" && cmp -s "$work/pkg/ingredients.ozen" "$work/vars/no-properties/ingredients.ozen"; } ||
   { echo "FAIL no-properties"; failed=$((failed + 1)); }
 cases=$((cases + 1))
@@ -412,7 +412,7 @@ printf 'property evaporationRate = { low: 2..8 ml/min, high: 10..30 ml/min } @so
 cases=$((cases + 1))
 { (cd "$work" && python3 -B "$checker" --make-variants "$work/evapvars" --package "$work/evap") >/dev/null 2>&1 &&
     ! grep -qE 'evaporationRate|riseTime|waitLimit' "$work/evapvars/no-properties/prelude.ozen" &&
-    grep -qF 'property nominalCutSize = {dice: 10 mm}' "$work/evapvars/no-properties/prelude.ozen" &&
+    grep -qF 'property pieceSize = {dice: 10 mm}' "$work/evapvars/no-properties/prelude.ozen" &&
     grep -qF 'property evaporationRate = { low: 2..8 ml/min, high: 10..30 ml/min }' "$work/evapvars/scaled/prelude.ozen" &&
     ! grep -q evaporationRate "$work/evapvars/no-names/prelude.ozen"; } ||
   { echo "FAIL no-properties-evaporation"; failed=$((failed + 1)); }

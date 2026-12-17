@@ -39,8 +39,8 @@ fresh
 expect clean 0 "separate: 2 files, 0 found"
 
 fresh
-printf 'int nominalCutSize;\n' > "$work/repo/core/src/sema.c"
-expect found 1 "separate: 3 files, 1 found" "found: core/src/sema.c: int nominalCutSize;"
+printf 'int hardness;\n' > "$work/repo/core/src/sema.c"
+expect found 1 "separate: 3 files, 1 found" "found: core/src/sema.c: int hardness;"
 
 fresh
 printf 'static int heating(void) { return 0; }\n' >> "$work/repo/core/src/a.c"
@@ -48,17 +48,17 @@ printf 'static int heating(void) { return 0; }\n' >> "$work/repo/core/src/a.c"
 expect found-twice 1 "separate: 2 files, 2 found" "found: core/src/a.c: static int heating(void) { return 0; }"
 
 fresh
-printf 'int Hardness;\n' >> "$work/repo/cli/src/main.c"
-expect found-cli 1 "separate: 2 files, 1 found" "found: cli/src/main.c: int Hardness;"
+printf 'int hardness;\n' >> "$work/repo/cli/src/main.c"
+expect found-cli 1 "separate: 2 files, 1 found" "found: cli/src/main.c: int hardness;"
 
 fresh
-printf 'int Hardness;\n' >> "$work/repo/cli/src/main.c"
-printf 'cli/src/main.c\tint Hardness;\tC2\tan old exception\n' > "$work/repo/old-exceptions.txt"
-expect stray-file 1 "separate: 2 files, 1 found" "found: cli/src/main.c: int Hardness;"
+printf 'int hardness;\n' >> "$work/repo/cli/src/main.c"
+printf 'cli/src/main.c\tint hardness;\tC2\tan old exception\n' > "$work/repo/old-exceptions.txt"
+expect stray-file 1 "separate: 2 files, 1 found" "found: cli/src/main.c: int hardness;"
 
 fresh
-printf 'int Hardness;\n' >> "$work/repo/cli/src/main.c"
-printf 'cli/src/main.c\tint Hardness;\tC2\tan old exception\n' > "$work/repo/old-exceptions.txt"
+printf 'int hardness;\n' >> "$work/repo/cli/src/main.c"
+printf 'cli/src/main.c\tint hardness;\tC2\tan old exception\n' > "$work/repo/old-exceptions.txt"
 args=(old-exceptions.txt)
 expect no-file 2 "" "usage: "
 

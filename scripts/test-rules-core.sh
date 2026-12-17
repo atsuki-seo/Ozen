@@ -164,8 +164,8 @@ expect diag-registry-empty-input "$r" 1 "diag-registry: 1 items, 5 failed" diag-
 # estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'ingredient Rice : Grain {}' > "$r/stdlib/a.ozen"; commit "$r"
 expect estimates-separate-clean "$r" 0 "estimates-separate: 1 items, 0 failed" estimates-separate
-echo 'enum Hardness { soft }' >> "$r/stdlib/a.ozen"; commit "$r"
-expect estimates-separate-enum "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
+printf 'ingredient Taro : Vegetable {\n  hardness: soft\n}\n' >> "$r/stdlib/a.ozen"; commit "$r"
+expect estimates-separate-hardness "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property waitLimit = 2 h' > "$r/stdlib/a.ozen"; commit "$r"
 expect estimates-separate-wait-limit "$r" 1 "estimates-separate: 1 items, 1 failed" estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'property riseTime = { low: 10 min/L }' > "$r/stdlib/a.ozen"; commit "$r"

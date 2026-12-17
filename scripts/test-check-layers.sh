@@ -196,7 +196,7 @@ fresh
 printf 'ozni_chk\t1\tthe one decision of the fixture\n' >> "$r/scripts/deciders.txt"
 expect decider-ok 0 "$pass_line"
 printf 'int ozni_out5(void) { return ozni_chk(); }\n' >> "$r/core/src/est.c"
-expect cut-size-callers 1 ' 1 findings, ' "calls	ozni_chk	"
+expect decider-callers 1 ' 1 findings, ' "calls	ozni_chk	"
 
 fresh
 printf 'ozni_gone\t1\tnothing defines it\n' >> "$r/scripts/deciders.txt"

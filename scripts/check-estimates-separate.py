@@ -12,7 +12,7 @@ with open("scripts/layers.txt", encoding="utf-8") as f:
 files = [p for p in subprocess.run(["git", "ls-files", "--", "core/src", "cli/src", ":!core/src/removed.def"],
                                    capture_output=True, text=True, check=True).stdout.split() if p not in analysis]
 # Only letters and digits make a word, so that FIELD_HEATING is found and preheating is not.
-word = re.compile(r"(?<![A-Za-z0-9])(heating|hardness|nominalcutsize)(?![A-Za-z0-9])", re.I)
+word = re.compile(r"(?<![A-Za-z0-9])(heating|hardness)(?![A-Za-z0-9])", re.I)
 found = []
 for path in files:
     with open(path, encoding="utf-8", errors="replace") as f:

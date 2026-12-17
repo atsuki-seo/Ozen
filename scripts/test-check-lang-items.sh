@@ -144,9 +144,9 @@ check "a declaration in another file of the library" 0 \
 
 second_library() {
   mkdir -p "$work/case/estimates"
-  printf 'enum Hardness { soft, medium, hard }\nproperty nominalCutSize = { slice: 3 mm }\n' > "$work/case/estimates/prelude.ozen"
-  printf '%s\n' 'OZNI_LANG(Hardness, enum, _, "the hardness of an ingredient")' \
-    'OZNI_LANG(soft, value, Hardness, "a soft food")' 'OZNI_LANG(nominalCutSize, property, _, "the size of a style")' \
+  printf 'enum Firmness { soft, medium, hard }\nproperty waitLimit = 2 h\n' > "$work/case/estimates/prelude.ozen"
+  printf '%s\n' 'OZNI_LANG(Firmness, enum, _, "the firmness of an ingredient")' \
+    'OZNI_LANG(soft, value, Firmness, "a soft food")' 'OZNI_LANG(waitLimit, property, _, "the longest wait")' \
     >> "$work/case/table.def"
 }
 
@@ -159,7 +159,7 @@ check "declarations in a second library folder" 0 \
 fresh
 second_library
 check "declarations in a library folder that is not given" 1 \
-  "lang-items: 20 rows, 3 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: soft (a value of Hardness)"
+  "lang-items: 20 rows, 3 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: soft (a value of Firmness)"
 
 fresh
 second_library
@@ -170,7 +170,7 @@ check "a literal that names a value of the second folder" 1 \
 
 second_table() {
   mkdir -p "$work/case/estimates"
-  printf 'enum Hardness { soft, medium, hard }\nproperty riseTime = { low: 10 min/L }\n' > "$work/case/estimates/prelude.ozen"
+  printf 'enum Firmness { soft, medium, hard }\nproperty riseTime = { low: 10 min/L }\n' > "$work/case/estimates/prelude.ozen"
   printf '%s\n' 'OZNI_LANG(riseTime, property, _, "the time to boil a volume")' > "$work/case/core/estimate_items.def"
   libraries+=(--std "$work/case/estimates")
   tables+=(--table "$work/case/core/estimate_items.def")

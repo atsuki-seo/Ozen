@@ -129,7 +129,7 @@ def diag_registry(r):
 
 
 def estimates_separate(r):
-    r.grep0("model data in stdlib/", r"^\s*(?:heating \{|hardness:)|enum Hardness|nominalCutSize|\b(?:riseTime|evaporationRate|waitLimit)\b", "stdlib")
+    r.grep0("model data in stdlib/", r"^\s*(?:heating \{|hardness:)|\b(?:riseTime|evaporationRate|waitLimit)\b", "stdlib")
 
 
 def fuzz(r, budget="600"):

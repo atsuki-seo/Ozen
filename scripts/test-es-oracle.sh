@@ -149,8 +149,7 @@ extend ingredient Cabbage {
   }
 }
 OZEN
-  printf 'property nominalCutSize = { roughChop: 30 mm, rollCut: 25 mm, biteSize: 25 mm } @source(provisional)\n' \
-    > "$work/pkg/prelude.ozen"
+  printf '// SPDX-License-Identifier: MIT OR Apache-2.0\n' > "$work/pkg/prelude.ozen"
   # heatUp x (thickness / 10 mm)^2 + soften, in seconds, rounded outward.
   cat > "$work/answers" <<'TSV'
 egg |> crack |> simmer(until: doneness >= par)	60..120 s
