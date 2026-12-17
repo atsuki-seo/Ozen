@@ -1,0 +1,4 @@
+error NAM014 duplicateArgument options-forms.ozen:4:3-4:14 args=["Options", "strict"]: duplicate argument
+error NAM014 duplicateArgument options-forms.ozen:6:3-6:16 args=["Options", "estimates"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1

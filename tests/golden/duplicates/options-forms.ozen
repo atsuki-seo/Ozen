@@ -1,0 +1,13 @@
+// args: check --options lunch
+options lunch {
+  strict
+  strict: off
+  estimates { on: true }
+  estimates: on
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}
