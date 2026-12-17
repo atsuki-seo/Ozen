@@ -2319,9 +2319,64 @@ result error errors=4 warnings=0 infos=1
 not at its call.
 
 `extend action NAME { variant ... }` adds variants to an action of another module, after the
-action's own. Of the variants the kitchen can do, the schedule takes the one that ends earliest
-at that point, and the one written first on a tie; `variantChosen` (SCH003) names it and why.
-Without a kitchen, every variant counts as one the kitchen can do.
+action's own, in the order of the names of the modules that add them. Of the variants the
+kitchen can do, the schedule takes the one that ends earliest at that point, and the one written
+first on a tie; `variantChosen` (SCH003) names it and why. Without a kitchen, every variant
+counts as one the kitchen can do. When the kitchen can do no variant of an action, the call is
+`noVariant` (KIT001), which lists the variants in their order. Here the module `oven` adds its
+variant before the module `steamer`, though `main` imports `steamer` first:
+
+<!-- file: package.ozen -->
+```ozen
+package leftovers {
+  version: "0.1.0"
+}
+```
+
+<!-- file: steamer.ozen -->
+```ozen
+extend action warm {
+  variant steamer {
+    uses HeatSource<stovetop>, Pot
+    takes 4 min
+  }
+}
+```
+
+<!-- file: oven.ozen -->
+```ozen
+extend action warm {
+  variant oven {
+    uses HeatSource<oven>
+    takes 5 min @unattended
+  }
+}
+```
+
+<!-- file: main.ozen -->
+```ozen
+import steamer
+import oven
+
+recipe reheat {
+  ingredients {
+    rice: CookedRice 150 g
+  }
+  let hot = rice |> warm
+}
+
+kitchen bare {
+  tools {
+    pot: Pot
+  }
+}
+```
+
+<!-- run: ozen check -k bare main -->
+```text
+error KIT001 noVariant main.ozen:8:13-8:25 args=["warm", "microwave, toaster, pan, oven, steamer"]: no variant
+result error errors=1 warnings=0 infos=0
+```
 
 ## Definitions
 
