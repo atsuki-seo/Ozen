@@ -187,6 +187,8 @@ wf_repo() {
   cp "$here/../.github/workflows/ci.yml" "$here/../.github/workflows/release.yml" "$here/../.github/workflows/agents.yml" "$r/.github/workflows/"
   cp "$here/../ci/goals.tsv" "$r/ci/"
   cp "$here/check-release-tag.sh" "$r/scripts/"
+  touch "$r/scripts/goals.py" "$r/scripts/check-selftests.sh" "$r/scripts/run-cli-tests.sh" "$r/scripts/rules_repo.py" \
+    "$r/scripts/test-x.sh"
   git -C "$r" add -A
   printf '%s\n' "$r"
 }
@@ -219,6 +221,9 @@ r=$(wf_repo); printf '#!/bin/sh\nOZEN_CI_SKIPS_OK=1 scripts/check-selftests.sh\n
 expect workflows-skips-ok-script "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^      \| scripts/run-x\.sh:2:OZEN_CI_SKIPS_OK=1 '
 r=$(wf_repo); printf '#!/bin/sh\n[ "${OZEN_CI_SKIPS_OK:-}" = 1 ]\n' > "$r/scripts/check-selftests.sh"; git -C "$r" add -A
 expect workflows-skips-ok-allowed "$r" workflows 0 '^workflows: [0-9]+ items, 0 failed$'
+r=$(wf_repo); rm "$r/scripts/run-cli-tests.sh"; git -C "$r" add -A
+expect workflows-skips-ok-stale-exclude "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' \
+  '^      \| exclude scripts/run-cli-tests\.sh matches no file$'
 r=$(wf_repo); wf_edit "$r" agents.yml "      - uses: actions/upload-artifact@v4" "      - run: bash scripts/check-schedule-age.sh
       - uses: actions/upload-artifact@v4"
 expect workflows-schedule-step "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' \
