@@ -2384,7 +2384,9 @@ A library declares what recipes use: `dimension`, `unit`, `axis`, `enum`, `trait
 `ingredient`, `kind`, `vessel`, `dirt`, `alias`, `rule`, `property`, `source`, `action`,
 `type`, and `dish` ([Dishes](#dishes)). Each kind of declaration has a fixed list of fields;
 another field, or a bare word in the body, is `unknownField`. `ozen debug fields` prints the
-list with the type of each field. Every name in a definition must resolve, also in a definition that nothing uses.
+list with the type of each field. Every name in a definition must resolve, also in a definition that nothing uses,
+and must name a declaration of a kind that its place takes: a vessel in `uses` is
+`declarationKind` (TYP029).
 
 A name has one definition in a module: a second one, also with other parameter types, is
 `duplicateDefinition` (NAM004). There is no overloading; actions that apply to several foods
