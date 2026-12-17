@@ -1,0 +1,17 @@
+property loose = diagnostics(duplicateArgument)
+ingredient Mussel : Fish @allow(duplicateArgument) {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+    minDoneness: raw
+  }
+}
+recipe salad @expect(duplicateArgument) {
+  ingredients { cucumber: 1 pcs }
+  let sliced = cut(cucumber, style: slice, style: dice)
+}
+recipe slaw @allow(loose) {
+  ingredients { cabbage: 1 pcs }
+  let shredded = cut(cabbage, style: slice, style: dice)
+}

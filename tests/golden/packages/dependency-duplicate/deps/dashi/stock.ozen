@@ -1,0 +1,9 @@
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+ingredient Sardine : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+    minDoneness: raw
+  }
+}

@@ -1,0 +1,12 @@
+ingredient Mussel : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+    minDoneness: raw
+  }
+}
+recipe salad {
+  ingredients { cucumber: 1 pcs }
+  let sliced = cut(cucumber, style: slice, style: dice)
+}

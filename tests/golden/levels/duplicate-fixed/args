@@ -1,0 +1,7 @@
+check plain.ozen
+check --allow duplicateArgument plain.ozen
+check --allow NAM plain.ozen
+check --warn duplicateArgument plain.ozen
+check --options relaxed.ozen plain.ozen
+check annotated.ozen
+check --format json --allow duplicateArgument plain.ozen
