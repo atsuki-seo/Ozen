@@ -7,7 +7,7 @@ ingredient Leek : Vegetable {
   initial: { temp: room }
   initial: { temp: chilled }
   leaves: soil
-  leaves: soil
+  leaves: rawMeat
   contains: { Starch: 10..20 % }
   contains: { Starch: 20..30 % }
   structural: true
