@@ -408,6 +408,15 @@ same_diff_order() {
     cmp -s "$work/sdorder4.out" "$work/sdorder1.out"
 }
 ok same-diff-order same_diff_order
+# The run of g/b.ozen exits 1 in both builds and the others exit 0: the exit status does not change, so each run has
+# the same difference.
+defs_fake sdmixbase '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@"; printf "def A\ndef B\n"; exit 1 ;;' \
+  'def A\ndef B\n'
+defs_fake sdmixnew '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@"; echo "def A"; exit 1 ;;' \
+  'def A\n'
+compare "$work/sdmix.out" --changed "$work/samediff" "$work/sdmixbase" "$work/sdmixnew" g s
+ok same-diff-status-mixed last_is "$work/sdmix.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
+ok same-diff-status-mixed-status status_is "$work/sdmix.out" 0
 
 # mask lines: every match of the pattern leaves both builds' outputs before they are compared
 defs_fake mkbase '' 'def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n'
