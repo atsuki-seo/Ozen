@@ -8,24 +8,25 @@ bundle {
   from: butcher "1.0.0"
 }
 
-module butcher.meat {
-ingredient Ham : Meat, Hazzard {
-  axes: doneness, form, surface, temp
-  initial: { temp: room }
-}
+module book.menus.dinner {
+import butcher.meat.{Ham}
+
 recipe hamSlices {
   ingredients { ham: Ham 200 g }
   let sliced = cut(ham, style: slice)
 }
-}
-
-module book.menus.dinner {
-import butcher.meat.{hamSlices}
 
 menu dinner(people: 1) {
   let sliced = make hamSlices
   serve main {
     plate perPerson on Platter { sliced }
   }
+}
+}
+
+module butcher.meat {
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
 }
 }
