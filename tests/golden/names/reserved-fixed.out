@@ -1,0 +1,9 @@
+error NAM024 reservedName reserved-fixed.ozen:3:1-3:33 args=["AllergenKind"]: reserved name
+info SCH009 criticalPath reserved-fixed.ozen:4:8-4:13 args=["120 s"]: critical path
+result error errors=1 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity reserved-fixed.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+error NAM024 reservedName reserved-fixed.ozen:3:1-3:33 args=["AllergenKind"]: reserved name
+info SCH009 criticalPath reserved-fixed.ozen:4:8-4:13 args=["120 s"]: critical path
+result error errors=1 warnings=0 infos=2
+exit 1

@@ -1,0 +1,22 @@
+// args: check
+// args: check --allow reservedName
+// args: check --allow NAM
+ingredient Carrot : Root {
+  axes: form, surface, temp
+  initial: { temp: room }
+}
+extend ingredient Carrot {
+  estimates {
+    heating {
+      simmer {
+        heatUp: 2 min
+        at: 10 mm
+        soften: 1 min
+      }
+    }
+  }
+}
+recipe salad {
+  ingredients { carrot: 1 pcs }
+  let sliced = cut(carrot, style: slice)
+}

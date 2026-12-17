@@ -1,0 +1,17 @@
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+result error errors=2 warnings=0 infos=1
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+result error errors=2 warnings=0 infos=2
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:1:1-4:2 args=["Pork"]: reserved name
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:28 args=["Pork", "NAM024"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+result error errors=2 warnings=0 infos=2
+exit 1

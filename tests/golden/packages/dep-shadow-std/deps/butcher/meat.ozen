@@ -1,0 +1,8 @@
+ingredient Pork : Meat {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+recipe porkSlices {
+  ingredients { pork: 200 g }
+  let sliced = cut(pork, style: slice)
+}

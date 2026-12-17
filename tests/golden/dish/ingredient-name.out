@@ -1,6 +1,6 @@
-info NAM006 localOverride ingredient-name.ozen:2:1-4:2 args=["Onion", "std.prelude"]: local override
+error NAM024 reservedName ingredient-name.ozen:2:1-4:2 args=["Onion"]: reserved name
 info SCH009 criticalPath ingredient-name.ozen:5:8-5:14 args=["120 s"]: critical path
 error SAF008 safetyUnknown ingredient-name.ozen:7:5-7:17 args=["Onion", "TYP029"]: safety unknown
 error TYP029 declarationKind ingredient-name.ozen:7:5-7:10 args=["Onion", "ingredient, alias", "dish"]: declaration kind
-result error errors=2 warnings=0 infos=2
+result error errors=3 warnings=0 infos=1
 exit 1

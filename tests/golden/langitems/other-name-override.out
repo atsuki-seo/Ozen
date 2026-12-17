@@ -1,6 +1,7 @@
-info NAM006 localOverride other-name-override.ozen:2:1-5:2 args=["Onion", "std.prelude"]: local override
+error NAM024 reservedName other-name-override.ozen:2:1-5:2 args=["Onion"]: reserved name
 info NAM006 localOverride other-name-override.ozen:6:1-9:2 args=["peel", "std.prelude"]: local override
 info NAM006 localOverride other-name-override.ozen:10:1-10:12 args=["Fatty", "std.prelude"]: local override
 info SCH009 criticalPath other-name-override.ozen:11:8-11:13 args=["60 s"]: critical path
-result ok errors=0 warnings=0 infos=4
-exit 0
+error SAF008 safetyUnknown other-name-override.ozen:13:5-13:17 args=["Onion", "NAM024"]: safety unknown
+result error errors=2 warnings=0 infos=3
+exit 1

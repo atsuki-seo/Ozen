@@ -1,12 +1,12 @@
 // args: debug schedule --entry lunch --kitchen home --options today
-ingredient Egg : Allergen<egg> {
+ingredient HouseEgg : Allergen<egg> {
   axes: form, surface, temp
   initial: { temp: room }
   leaves: allergen
 }
 recipe eggSalad {
   ingredients {
-    egg: 2 pcs
+    egg: HouseEgg 2 pcs
   }
   let mixed = mix(egg)
 }

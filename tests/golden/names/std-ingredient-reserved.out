@@ -1,0 +1,17 @@
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["reservedName"]: fixed severity
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+result error errors=2 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity std-ingredient-reserved.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName std-ingredient-reserved.ozen:4:1-7:2 args=["Carrot"]: reserved name
+info SCH009 criticalPath std-ingredient-reserved.ozen:19:8-19:13 args=["180 s"]: critical path
+error SAF008 safetyUnknown std-ingredient-reserved.ozen:20:17-20:30 args=["Carrot", "NAM024"]: safety unknown
+result error errors=2 warnings=0 infos=2
+exit 1
