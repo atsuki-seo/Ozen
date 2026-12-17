@@ -69,25 +69,6 @@ while read -r mode _ _ path; do
   mode_of[$path]=$mode
 done < <(git ls-files -s)
 
-failed=0
-if [ -z "$job" ] && [ "$fast" -eq 0 ] && [ -f "$exceptions" ]; then
-  n=0
-  while read -r kind path reason _; do
-    n=$((n + 1))
-    case "$kind" in ''|'#'*) continue ;; esac
-    if [ -z "${mode_of[$path]:-}" ]; then
-      echo "$exceptions:$n: $path is not a tracked file" >&2
-      failed=$((failed + 1))
-      continue
-    fi
-    case "$kind:$reason" in
-      coverage:library|coverage:helper|coverage:build|coverage:test) cover_exc[$path]=1 ;;
-      empty-input:no-input|empty-input:frozen) empty_exc[$path]=1 ;;
-      *) echo "$exceptions:$n: unknown kind or reason: $kind $reason" >&2; failed=$((failed + 1)) ;;
-    esac
-  done < "$exceptions"
-fi
-
 runnable() {
   local base=${1##*/}
   case "$base" in
@@ -99,10 +80,68 @@ runnable() {
   [ "${mode_of[$1]}" = 100755 ]
 }
 
+in_dirs() {
+  local d
+  for d in $dirs; do
+    case "$1" in "$d"/*) return 0 ;; esac
+  done
+  return 1
+}
+
+has_empty_input() {
+  grep -qE '(^|[^[:alnum:]_-]|test_)empty[-_]input([^[:alnum:]_-]|$)' "$1"
+}
+
+failed=0
+excused=0
+if [ -z "$job" ] && [ "$fast" -eq 0 ] && [ -f "$exceptions" ]; then
+  n=0
+  while read -r kind path reason words; do
+    n=$((n + 1))
+    case "$kind" in ''|'#'*) continue ;; esac
+    if [ -z "${mode_of[$path]:-}" ]; then
+      echo "$exceptions:$n: $path is not a tracked file" >&2
+      failed=$((failed + 1))
+      continue
+    fi
+    read -ra why <<< "$words"
+    if [ "${#why[@]}" -lt 3 ]; then
+      echo "$exceptions:$n: want KIND PATH REASON and at least 3 words that say why" >&2
+      failed=$((failed + 1))
+      continue
+    fi
+    case "$kind:$reason" in
+      coverage:library|coverage:helper|coverage:build|coverage:test)
+        if [ -n "${test_of[$path]:-}" ]; then
+          echo "stale: $exceptions:$n: $path has a line in $list" >&2
+          failed=$((failed + 1))
+        elif ! in_dirs "$path" || ! runnable "$path"; then
+          echo "stale: $exceptions:$n: $path is not a runnable file of the self-tests' folders" >&2
+          failed=$((failed + 1))
+        else
+          cover_exc[$path]=1
+        fi ;;
+      empty-input:no-input|empty-input:frozen)
+        if has_empty_input "$path"; then
+          echo "stale: $exceptions:$n: $path has an empty-input case" >&2
+          failed=$((failed + 1))
+        else
+          empty_exc[$path]=1
+        fi ;;
+      *) echo "$exceptions:$n: unknown kind or reason: $kind $reason" >&2; failed=$((failed + 1)) ;;
+    esac
+  done < "$exceptions"
+fi
+
 declare -A all=()
 if [ -z "$job" ] && [ "$fast" -eq 0 ]; then
   while IFS= read -r f; do
-    runnable "$f" && [ -z "${cover_exc[$f]:-}" ] && all[$f]=1
+    runnable "$f" || continue
+    if [ -n "${cover_exc[$f]:-}" ]; then
+      excused=$((excused + 1))
+    else
+      all[$f]=1
+    fi
   done < <(git ls-files -- $dirs)
 fi
 for f in "${!test_of[@]}"; do
@@ -133,8 +172,8 @@ if [ -z "$job" ] && [ "$fast" -eq 0 ]; then
     for t in $(test_files "${test_of[$f]}"); do
       [ -z "${seen[$t]:-}" ] || continue
       seen[$t]=1
-      [ -z "${empty_exc[$t]:-}" ] || continue
-      if ! grep -qE '(^|[^[:alnum:]_-]|test_)empty[-_]input([^[:alnum:]_-]|$)' "$t"; then
+      [ -z "${empty_exc[$t]:-}" ] || { excused=$((excused + 1)); continue; }
+      if ! has_empty_input "$t"; then
         echo "without empty-input: $t" >&2
         no_empty=$((no_empty + 1))
       fi
@@ -204,6 +243,6 @@ for f in $(printf '%s\n' "${!all[@]}" | sort); do
   fi
 done
 
-echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed, $skipped skipped"
+echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $excused excused, $failed failed, $skipped skipped"
 { [ "$scripts" -ge 1 ] || [ "$fast" -eq 1 ]; } && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ] &&
   { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ] || [ "${OZEN_CI_SKIPS_OK:-}" = 1 ]; }

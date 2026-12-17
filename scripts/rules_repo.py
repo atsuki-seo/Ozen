@@ -389,8 +389,8 @@ def tools(r):
 
 def selftests(r):
     out = r.last("selftests", ["scripts/check-selftests.sh"],
-                 r"selftests: ([1-9][0-9]*) scripts, 0 without test, 0 without empty-input, 0 failed(?:, [0-9]+ skipped)?",
-                 pick=r"^(failed|without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: |^FAIL ")
+                 r"selftests: ([1-9][0-9]*) scripts, 0 without test, 0 without empty-input, [0-9]+ excused, 0 failed(?:, [0-9]+ skipped)?",
+                 pick=r"^(stale|failed|without test|without empty-input|listed but missing|test missing|not executable|unknown CI job|not run in CI): |^scripts/[a-z.-]+:[0-9]+: |^FAIL ")
     last = out.strip().split("\n")[-1] if out.strip() else ""
     m = re.search(r", ([0-9]+) skipped$", last)
     skipped = int(m.group(1)) if m else 0
