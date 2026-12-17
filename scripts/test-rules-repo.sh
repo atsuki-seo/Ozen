@@ -228,6 +228,46 @@ expect workflows-schedule-tier "$r" workflows 1 '^workflows: [0-9]+ items, 1 fai
 r=$(wf_repo); sed -i '/^G-REPO-SCHEDULE-AGE\t/d' "$r/ci/goals.tsv"
 expect workflows-schedule-no-row "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  G-REPO-SCHEDULE-AGE: '
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ items, [1-9][0-9]* failed$'
+# job_set REPO WORKFLOW JOB KEY VALUE: sets the job's top-level key (none removes it); publish's wait is the key wait.
+job_set() {
+  python3 - "$1/.github/workflows/$2" "$3" "$4" "$5" <<'PY'
+import re, sys
+p, job, key, value = sys.argv[1:]
+s = open(p).read()
+if key == "wait":
+    s, n = re.subn(r"(check-ci-green\.sh .*--wait )[0-9]+", r"\g<1>" + value, s)
+    if n != 1:
+        sys.exit("no single wait in " + p)
+    open(p, "w").write(s)
+    sys.exit()
+m = re.search(r"^  %s:\n((?:    .*\n|\s*\n)*)" % re.escape(job), s, re.M)
+if not m:
+    sys.exit("no job %s in %s" % (job, p))
+body = re.sub(r"^    %s: .*\n" % re.escape(key), "", m.group(1), flags=re.M)
+if value != "none":
+    body = "    %s: %s\n" % (key, value) + body
+open(p, "w").write(s[:m.start(1)] + body + s[m.end(1):])
+PY
+}
+wait_repo() { # WAIT PUBLISH-TIMEOUT
+  local r; r=$(wf_repo)
+  job_set "$r" release.yml publish wait "$1"; job_set "$r" release.yml publish timeout-minutes "$2"
+  printf '%s\n' "$r"
+}
+W="^ok    release: publish's --wait"
+expect wait-ok "$(wait_repo 7800 140)" workflows 0 '^workflows: [0-9]+ items, 0 failed$' "$W 7800 >= 60 x 120 \+ 600 .*tools\$"
+r=$(wait_repo 7800 140); job_set "$r" ci.yml tools timeout-minutes 30
+expect wait-short "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  release: publish's --wait 7800 >= 60 x 135 \+ 600 "
+expect publish-timeout-short "$(wait_repo 7800 139)" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  release: publish's timeout-minutes 139 "
+expect publish-timeout-none "$(wait_repo 7800 none)" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  release: publish's timeout-minutes None "
+r=$(wait_repo 28500 485); job_set "$r" ci.yml tools timeout-minutes none
+expect wait-no-timeout "$r" workflows 0 '^workflows: [0-9]+ items, 0 failed$' "$W 28500 >= 60 x 465 \+ 600 "
+r=$(wait_repo 7800 140); job_set "$r" ci.yml gate timeout-minutes 600; job_set "$r" ci.yml gate if "github.event_name == 'schedule'"
+expect wait-tag-if "$r" workflows 0 '^workflows: [0-9]+ items, 0 failed$' "$W 7800 >= 60 x 120 \+ 600 "
+r=$(wait_repo 7800 140); job_set "$r" ci.yml gate timeout-minutes 600; job_set "$r" ci.yml gate if "\${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') }}"
+expect wait-tag-if-runs "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  release: publish's --wait 7800 >= 60 x 615 \+ 600 "
+r=$(wait_repo 7800 140); job_set "$r" ci.yml gate if "github.actor == 'someone'"
+expect wait-if-unread "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' "^FAIL  ci: the if of gate, read on a v\* tag: "
 
 # ---- lint-budget ----
 budget_repo() { # LINT-TIME-CONTENT (@HEAD: the commit's SHA; none: no file); its goals.sh leaves a mark if run
