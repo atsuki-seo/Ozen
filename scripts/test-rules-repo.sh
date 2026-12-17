@@ -326,6 +326,47 @@ expect estimates-literal-in-bundle-header "$(version_repo 0.1.0 '{{STD_VERSION}}
   version 1 '^version: 17 items, 1 failed$' '^FAIL  literal estimates version'
 expect version-empty-input "$(new_repo)" version 1 '^version: [0-9]+ items, [1-9][0-9]* failed$'
 
+# ---- est-version ----
+# est_repo TAG: a commit of VERSION 0.1.0, estimates 0.1.0 and two definition files, tagged TAG unless it is empty.
+est_repo() {
+  local r; r=$(new_repo); mkdir -p "$r/estimates"
+  echo 0.1.0 > "$r/VERSION"
+  printf 'package estimates {\n  version: "0.1.0"\n}\n' > "$r/estimates/package.ozen"
+  printf 'source cdc { kind: primary, url: "https://example.org/a" }\n' > "$r/estimates/sources.ozen"
+  printf '// the wait\nproperty waitLimit = 2 h @source(cdc)\n' > "$r/estimates/prelude.ozen"
+  printf 'ingredient Egg {\n  done: 3..5 min @source(provisional)\n}\n' > "$r/estimates/ingredients.ozen"
+  commit "$r"
+  [ -z "$1" ] || git -C "$r" tag "$1"
+  printf '%s\n' "$r"
+}
+# est_change REPO VERSION ESTIMATES-VERSION EDIT: a second commit; EDIT is def (a definition), note (a comment and a
+# source), new (a new definition file) or none.
+est_change() {
+  echo "$2" > "$1/VERSION"
+  sed -i "s/version: \"[^\"]*\"/version: \"$3\"/" "$1/estimates/package.ozen"
+  case $4 in
+    def) sed -i 's/2 h/3 h/' "$1/estimates/prelude.ozen" ;;
+    note) printf '/* the wait, by the\n   guide */\n// the wait\nproperty waitLimit =   2 h @source(other, location: "page (3)")\n' \
+      > "$1/estimates/prelude.ozen" ;;
+    new) printf 'property riseTime = 4..8 min/L @source(provisional)\n' > "$1/estimates/rise.ozen" ;;
+  esac
+  commit "$1" change
+}
+r=$(est_repo v0.1.0); est_change "$r" 0.1.0 0.1.0 def
+expect est-version-no-release "$r" est-version 0 '^est-version: 2 items, 0 failed$' '^ok    .*no release prepared'
+r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.2.0 def
+expect est-version-raised "$r" est-version 0 '^est-version: 2 items, 0 failed$'
+r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.1.0 def
+expect est-version-not-raised "$r" est-version 1 '^est-version: 2 items, 1 failed$' '^FAIL  .*estimates/prelude\.ozen'
+r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.2.0 none
+expect est-version-raised-alone "$r" est-version 1 '^est-version: 2 items, 1 failed$' '^FAIL  .*0\.2\.0'
+r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.1.0 note
+expect est-version-comment-only "$r" est-version 0 '^est-version: 2 items, 0 failed$'
+r=$(est_repo v0.1.0); est_change "$r" 0.2.0 0.1.0 new
+expect est-version-new-file "$r" est-version 1 '^est-version: 3 items, 1 failed$' '^FAIL  .*estimates/rise\.ozen'
+r=$(est_repo ""); est_change "$r" 0.2.0 0.2.0 def
+expect est-version-no-tag "$r" est-version 1 '^est-version: 1 items, 1 failed$' '^FAIL  .*no v\* tag; fetch the tags'
+
 # ---- tools, selftests ----
 tools_repo() {
   local r; r=$(new_repo); mkdir -p "$r/scripts"
