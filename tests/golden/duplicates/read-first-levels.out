@@ -1,0 +1,10 @@
+info SCH009 criticalPath read-first-levels.ozen:1:8-1:14 args=["600 s"]: critical path
+warning NAM018 expectUnfulfilled read-first-levels.ozen:5:32-5:50 args=["doubleUse"]: expect unfulfilled
+info SCH009 criticalPath read-first-levels.ozen:7:8-7:14 args=["600 s"]: critical path
+warning NAM018 expectUnfulfilled read-first-levels.ozen:11:32-11:61 args=["doubleUse"]: expect unfulfilled
+error NAM014 duplicateArgument read-first-levels.ozen:11:51-11:60 args=["expect", "doubleUse"]: duplicate argument
+info SCH009 criticalPath read-first-levels.ozen:13:8-13:16 args=["600 s"]: critical path
+warning NAM018 expectUnfulfilled read-first-levels.ozen:17:32-17:50 args=["doubleUse"]: expect unfulfilled
+error NAM014 duplicateArgument read-first-levels.ozen:17:51-17:69 args=["hot", "expect"]: duplicate argument
+result error errors=2 warnings=3 infos=3
+exit 1

@@ -1,0 +1,18 @@
+recipe teaOne {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater @expect(doubleUse)
+}
+recipe teaTwo {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater @expect(doubleUse, doubleUse)
+}
+recipe teaThree {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater @expect(doubleUse) @expect(doubleUse)
+}
