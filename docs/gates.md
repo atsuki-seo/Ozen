@@ -231,6 +231,26 @@ of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its 
 `core/src/fields.def` and `core/src/estimate_fields.def` to be read by the core, or to be a line of
 [scripts/unread-fields.txt](../scripts/unread-fields.txt) with its reason.
 
+`scripts/safety-sweep.py --ozen OZEN` checks that no error in the safety material makes a
+safety judgement disappear while the run says `result ok`. A case is a `check` line of a golden
+or a run of a sample whose output shows a judgement: a diagnostic of `SAF` but `SAF002`, an
+`SCH006 washInserted`, or a cleaning task of a schedule. Each kind of `--list-kinds` (a type, a
+trait, a field or a value misspelt, a std ingredient written again without its safety traits or
+dirts, a syntax error elsewhere, a limit, a key written twice, `+` on foods, …) changes each
+`.ozen` file of the case, `deps/` included, at most at its first two matches. Each mutant runs as
+is, with every name it shows allowed, with every category it shows allowed and with every name
+it shows warned (but `SAF` and `washInserted`, four rounds each), and is silent when a run ends
+`result ok` with fewer of a judgement than its case; the cleaning tasks count by resource and
+method, so a wash made a rinse is a loss. A mutant that loses a judgement only in runs that end
+in an error is closed. A `SAF008` of a run as is must name a cause that the same output shows or
+a `PKG015` of it stands for. A silent mutant outside the criterion is a line of
+[scripts/safety-sweep-exceptions.txt](../scripts/safety-sweep-exceptions.txt)
+(`CASE<TAB>KIND<TAB>REASON`); the sweep fails on a line that excuses nothing, and `--lint`
+(`G-REPO-EXCEPTIONS`) on a line of another form, kind or case. `--kinds` runs the kinds named,
+`shadow:dirt` and `shadow:trait` among them, which are not in the default set. The sweep ends
+`safety_sweep: N cases, M mutants, S silent, E excused, K closed`; the plan of safety closed
+(plan B2) runs it as `G-SC-SAFETY-SWEEP` until its silent mutants are none.
+
 ## Writing goals
 
 - A new check is a row of `ci/goals.tsv`. When the command already ends in a summary line
