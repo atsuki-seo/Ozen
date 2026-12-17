@@ -378,6 +378,8 @@ d=$(one_concept_repo)
 expect one-place-concept-clean "$d" 0 "one-place-concept: 59 items, 0 failed" one-place-concept
 d=$(one_concept_repo); printf '| a | b |\n' >> "$d/docs/concept.md"
 expect concept-table "$d" 1 "one-place-concept: 63 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf 'a | b\n--- | :---:\n1 | 2\n' >> "$d/docs/concept.md"
+expect concept-table-no-outer-pipes "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
 d=$(one_concept_repo); printf '```\nx\n```\n' >> "$d/docs/concept.md"
 expect concept-bare-fence "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
 d=$(one_concept_repo); printf '~~~\nx\n~~~\n' >> "$d/docs/concept.md"
