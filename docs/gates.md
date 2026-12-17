@@ -212,6 +212,14 @@ of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its 
 - A new check is a row of `ci/goals.tsv`. When the command already ends in a summary line
   with a count, the row calls it; otherwise the check is a subcommand of a `rules_*.py`
   checker, with a case in its self-test that fails on one planted violation.
+- The lines a rule excuses are a list of the rule's checker, `scripts/STEM.txt` (named
+  `*-exceptions.txt`, `*-allow.txt` or `*-allowed.txt`), each line with its reason. The
+  checker fails on a dead line, one that excuses nothing the rule examines, and its summary
+  counts what the list excused (`K excused`); its self-test has a case `stale-STEM`. A new list
+  is a key of `EXCEPTION_LISTS` in `scripts/check-gates.py`, with the goal that runs its
+  checker at a lint, lint2 or CI gate, or, when it states a policy rather than excuses
+  findings, a line of `POLICY_LISTS`; `scripts/check-gates.py exceptions`
+  (`G-REPO-EXCEPTIONS`) refuses any other.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).
