@@ -492,5 +492,29 @@ expect stale-unread-fields "$r" 1 "unread-fields: 5 items, 1 failed" unread-fiel
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit "$r"
 expect unread-empty-input "$r" 1 "unread-fields: 0 items, 3 failed" unread-fields
 
+# speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
+# speed_repo HEAD_BODY: a tag v0.1.0 whose command sleeps 0.05 s, then HEAD, whose command runs HEAD_BODY
+speed_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/samples/T1" "$r/tests/golden/menus"
+  echo 'x' > "$r/samples/T1/package.ozen"; echo 'x' > "$r/tests/golden/menus/output-contains.ozen"
+  fake "$r" scripts/build-plain.sh 'mkdir -p "$2" && git show "$1:ozen.sh" > "$2/ozen" && chmod +x "$2/ozen"'
+  printf '#!/bin/sh\nsleep 0.05\n' > "$r/ozen.sh"; commit "$r"
+  git -C "$r" tag v0.1.0
+  printf '#!/bin/sh\n%s\n' "$1" > "$r/ozen.sh"; commit "$r"
+  printf '%s\n' "$r"
+}
+# One run in five is as fast as the tag, the other four slow: the best of 5 passes, a sum or a mean would not.
+n=$(mktemp -p "$work")
+r=$(speed_repo "k=\$(cat $n); k=\$((\${k:-0} + 1)); echo \$k > $n; if [ \$((k % 5)) -eq 0 ]; then sleep 0.05; else sleep 0.3; fi")
+expect speed-ok "$r" 0 "speed: 2 items, 0 failed" speed
+r=$(speed_repo 'if [ "$1" = build ]; then sleep 0.2; else sleep 0.05; fi')
+expect speed-slower "$r" 1 "speed: 2 items, 1 failed" speed
+r=$(speed_repo 'sleep 0.05; [ "$1" = build ]')
+expect speed-status "$r" 1 "speed: 2 items, 1 failed" speed
+# No v* tag before HEAD: one at HEAD and another name before it.
+r=$(speed_repo 'exit 0'); git -C "$r" tag -d v0.1.0 >/dev/null; git -C "$r" tag baseline HEAD~1; git -C "$r" tag v0.2.0
+expect speed-no-tag "$r" 1 "speed: 1 items, 1 failed" speed
+
 echo "test-rules-core: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
