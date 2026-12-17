@@ -532,6 +532,15 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   of the retired codes read the `OZNI_DIAG_RETIRED(...)` lines of `core/src/diag_retired.def`; `reference/diagnostics.md`
   differs from START only in its first line (the source's name).
 
+- **Found by P2-1.** Plan A's refusal of a plain line of every context had landed: §9's lines of context `*` take
+  `mask REGEX: same-diff:` or `same-diff:`. The std's file has another index (`"file":N`) by context, so the lines mask
+  it, and the via spans into `std/prelude.ozen` move up nine lines after `ChocolateSauce`; `render` differs too (1,213
+  contexts), `check.emit-signatures` only in `actiondef/duplicate`, `debug.std-check` not at all; `debug definitions`
+  prints no span. The new golden ends in an error and prints no definitions, so its seven paths are exact lines.
+  `reference/std.md` and `reference/ai-guide.md` list no std ingredient or property, so `refgen` changed neither.
+  No gate holds that `reference/language.md` no longer names a removed definition (S21); `G-STD-MIN-DONENESS-TABLE`
+  reads `stdlib/README.md` and `G-STD-LISTS` the coverage entries. P3-1's `one-place-names` or the audit P4-1 closes it.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -1243,6 +1252,25 @@ hexadecimal digits) and the goals `G-DX-PUSH` does not run on this machine.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Changed output: * | check.emit-definitions | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | check.emit-all | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | check.mask-bindings | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | check.mask-bindings-types | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | check.mask-golden-json | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | debug.definitions | mask "module":"std\.prelude","file":[0-9]+: same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context) (D11, D21, S18)
+- Changed output: * | render | mask "module":"std\.prelude","file":[0-9]+|"kind":"via","span":\{"file":[0-9]+,"start":\{"line":[0-9]+,"column":[0-9]+\},"end":\{"line":[0-9]+: same-diff: the renderer's input holds the std's definitions, which no longer print ingredient ChocolateSauce and property beforeMelts (the mask hides the index of the std's file, which differs by context, and the lines of a via span into std/prelude.ozen, which move up nine lines after ChocolateSauce) (D11, D21, S18)
+- Changed output: * | as-written: debug definitions | same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (D11, D21, S18)
+- Changed output: * | as-written: check --format json --emit definitions | same-diff: the std's definitions no longer print ingredient ChocolateSauce and property beforeMelts (D11, D21, S18)
+- Changed output: <global> | debug.embedded-std | the embedded std no longer declares ingredient ChocolateSauce and property beforeMelts (D11)
+- Changed output: tests/golden/actiondef/duplicate.ozen | * | the duplicate action's via span points at std's mix, which moves from std/prelude.ozen:791 to :782 once ChocolateSauce's nine lines leave the prelude (D11)
+- Changed output: tests/golden/names/std-removed-unused.ozen | * | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | check.emit-definitions | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | check.emit-all | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | check.mask-bindings | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | check.mask-bindings-types | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | check.mask-golden-json | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | debug.definitions | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
+- Changed output: tests/golden/names/std-removed-unused.ozen | render | new golden: ChocolateSauce 100 g in a recipe is NAM001 undefined and @beforeMelts on a plate is NAM022 unknownAnnotation; the range start accepts both (D11, S19)
 
 ---
 
