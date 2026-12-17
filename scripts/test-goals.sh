@@ -34,7 +34,7 @@ SH
 chmod +x "$work/bin/"*
 export PATH="$work/bin:$PATH" FAKE_GH="$work/gh"
 mkdir -p "$work/gh"
-unset GITHUB_ACTIONS OZEN_MAINTAINER OZEN_GOALS_LOCAL GITHUB_REPOSITORY GITHUB_EVENT_NAME
+unset GITHUB_ACTIONS OZEN_MAINTAINER OZEN_GOALS_LOCAL GITHUB_REPOSITORY GITHUB_EVENT_NAME CI OZEN_CI_SKIPS_OK OZEN_SIMULATE_CI
 
 new_repo() {
   local r
@@ -225,7 +225,11 @@ pl_repo() {
   r=$(new_repo "$(row G-A-LINT lint all - "$OK" "$OKRE" -)" "$@")
   cp "$here/goals.sh" "$r/scripts/"
   printf '#!/bin/sh\nexit 0\n' > "$r/scripts/build-configs.sh"
-  printf '#!/bin/sh\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped"\n' > "$r/scripts/check-selftests.sh"
+  printf '#!/bin/sh\n. scripts/ci-env.sh\necho "skip: env $ENV" >&2\necho "selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"\n' \
+    > "$r/scripts/check-selftests.sh"
+  printf 'ENV="GA=${GITHUB_ACTIONS:-} CI=${CI:-} R=${GITHUB_REPOSITORY:-} E=${GITHUB_EVENT_NAME:-} OK=${OZEN_CI_SKIPS_OK:-} M=${OZEN_MAINTAINER:-} S=${OZEN_SIMULATE_CI:-}"\n' \
+    > "$r/scripts/ci-env.sh"
+  printf '#!/bin/sh\n. scripts/ci-env.sh\necho "env: $ENV"\necho "a: 1 items, 0 bad"\n[ "${GITHUB_ACTIONS:-}" != true ]\n' > "$r/scripts/not-in-ci.sh"
   printf '#!/bin/sh\n[ "$(head -n 1 out/goals/lint-time.txt 2>/dev/null)" = "$(git rev-parse HEAD)" ] || exit 1\necho "a: 1 items, 0 bad"\n' \
     > "$r/scripts/read-time.sh"
   chmod +x "$r/scripts/"*.sh
@@ -236,6 +240,13 @@ pl_repo() {
 }
 r=$(pl_repo "$(row G-A-BUDGET checks all - scripts/read-time.sh "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-lint-budget "$r" 0 '^pass G-A-BUDGET$' --push-local
+CIVARS='GA=true CI=true R=atsuki-seo/Ozen E=push OK=1 M=0 S='
+r=$(pl_repo "$(row G-A-CIENV checks all - scripts/not-in-ci.sh "$OKRE" -)")
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-ci-env "$r" 1 '^FAIL G-A-CIENV$' --push-local
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-ci-vars "$r" 1 "^      \| env: $CIVARS\$" --push-local
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-selftest-vars "$r" 1 "^not run: self-test env of gate $CIVARS\$" --push-local
+r=$(pl_repo "$(row G-A-M checks maintainer - "$OK" "$OKRE" -)")
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-contributor "$r" 0 "^not run: G-A-M \(the maintainer's rule\)\$" --push-local
 
 r=$(new_repo "")
 expect empty-input "$r" 1 'ci/goals.tsv: no checks' --list

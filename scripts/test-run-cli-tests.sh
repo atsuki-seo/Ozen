@@ -4,7 +4,7 @@
 set -uo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-unset GITHUB_ACTIONS
+unset GITHUB_ACTIONS OZEN_CI_SKIPS_OK
 cases=4
 out=$("$root/scripts/run-cli-tests.sh" /bin/true "$root/tests/cli-selftest" 2>&1)
 status=$?
@@ -43,6 +43,7 @@ printf '#!/bin/sh\nexit 0\n' > "$bin/faketool-ok"; chmod +x "$bin/faketool-ok"
 tools_case case-tool-missing 'b\tnosuchtool-x\n' "cli: 1 cases, 0 failed, 1 skipped" 0 "skip: b (need nosuchtool-x)"
 tools_case case-tool-present 'b\tfaketool-ok,sh\n' "cli: 2 cases, 1 failed, 0 skipped" 1 "FAIL b: FAIL: b" PATH="$bin:$PATH"
 tools_case case-tool-ci-fails 'b\tnosuchtool-x\n' "cli: 1 cases, 0 failed, 1 skipped" 1 "skip: b (need nosuchtool-x)" GITHUB_ACTIONS=true
+tools_case ci-skip-ok 'b\tnosuchtool-x\n' "cli: 1 cases, 0 failed, 1 skipped" 0 "skip: b (need nosuchtool-x)" GITHUB_ACTIONS=true OZEN_CI_SKIPS_OK=1
 tools_case case-tool-unknown-case 'b\tnosuchtool-x\nzzz\tnode\n' "cli: 1 cases, 0 failed, 1 skipped" 1 "@D/tools.txt:2: no case zzz"
 
 echo "test-run-cli-tests: $cases cases, $failed failed"

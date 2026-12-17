@@ -182,6 +182,11 @@ expect workflows-oom-gates "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$
 r=$(wf_repo); wf_edit "$r" agents.yml "run: bash scripts/goals.sh --lint" "run: @LINT@"
 wf_edit "$r" agents.yml "run: bash scripts/goals.sh --job agents" "run: bash scripts/goals.sh --lint"; wf_edit "$r" agents.yml "run: @LINT@" "run: bash scripts/goals.sh --job agents"
 expect workflows-lint-after-job "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  agents: one lint step'
+r=$(wf_repo); wf_edit "$r" agents.yml "      GH_TOKEN: \${{ github.token }}" "      GH_TOKEN: \${{ github.token }}
+      OZEN_CI_SKIPS_OK: 1"
+expect workflows-skips-ok "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^      \| \.github/workflows/agents\.yml:[0-9]+: +OZEN_CI_SKIPS_OK: 1$'
+r=$(wf_repo); printf '#!/bin/sh\nOZEN_CI_SKIPS_OK=1 scripts/check-selftests.sh\n' > "$r/scripts/run-x.sh"; git -C "$r" add -A
+expect workflows-skips-ok-script "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^      \| scripts/run-x\.sh:2:OZEN_CI_SKIPS_OK=1 '
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
@@ -378,6 +383,9 @@ expect noreply-contributor-other-noreply "$r" noreply 0 "$NRL"
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER=1"
 expect noreply-maintainer-other-noreply "$r" noreply 1 '^noreply: 15 items, 1 failed$' '^FAIL  local user.email of the maintainer'
 expect noreply-maintainer-own-noreply "$(nr_repo notes)" noreply 0 "$NRL" '^ok    local user.email of the maintainer: '
+E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS=true CI=true GITHUB_REPOSITORY=atsuki-seo/Ozen GITHUB_EVENT_NAME=push OZEN_CI_SKIPS_OK=1 OZEN_MAINTAINER=0"
+r=$(nr_repo notes); git -C "$r" config --local user.email 12345+someone@users.noreply.github.com
+expect noreply-simulated-ci "$r" noreply 0 "$NRL" '^ok    local user\.email not allowed: 0 of 1$'
 E="HOME=$home GIT_CONFIG_NOSYSTEM=1 GITHUB_ACTIONS= OZEN_MAINTAINER="
 r=$(new_repo); git -C "$r" -c user.name=t -c user.email=$NR commit -q --allow-empty -m base
 expect noreply-empty-input "$r" noreply 1 '^noreply: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  (tracked files|allowed addresses)'

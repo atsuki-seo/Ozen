@@ -8,7 +8,7 @@ checker="$here/check-selftests.sh"
 
 cases=0
 failed=0
-unset GITHUB_ACTIONS
+unset GITHUB_ACTIONS OZEN_CI_SKIPS_OK
 
 new_repo() {
   local dir
@@ -48,6 +48,15 @@ r=$(new_repo)
 script "$r" scripts/check-a.sh 0; script "$r" scripts/run-b.sh 0; script "$r" scripts/test-check-a.sh 0
 printf 'scripts/check-a.sh scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
 expect unlisted-script "$r" "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 failed, 0 skipped" 1
+
+skip_repo() {
+  local r; r=$(new_repo)
+  script "$r" scripts/check-a.sh 0; script "$r" scripts/test-check-a.sh 0
+  printf 'scripts/check-a.sh !nosuchtool-x scripts/test-check-a.sh\n' > "$r/scripts/selftests.txt"
+  printf '%s\n' "$r"
+}
+SKIPPED="selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"
+GITHUB_ACTIONS=true OZEN_CI_SKIPS_OK=1 expect ci-skip-ok "$(skip_repo)" "$SKIPPED" 0
 
 r=$(new_repo)
 expect empty-input "$r" "selftests: 0 scripts, 0 without test, 0 without empty-input, 0 failed, 0 skipped" 1
