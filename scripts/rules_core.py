@@ -127,7 +127,8 @@ def fuzz(r, budget="600"):
     rx = re.compile(r"fuzz-[a-z]+: [1-9][0-9]* execs in ([0-9]+) s, [1-9][0-9]* seeds, 0 crashes, 0 leaks, 0 timeouts")
     lines = nonempty(out)
     bad = [l for l in lines if not (rx.fullmatch(l) and int(rx.fullmatch(l).group(1)) >= int(budget))]
-    r.want("fuzz-core", lines and not bad, lines[-1] if not bad and lines else "got '%s'" % ";".join(bad or lines))
+    r.want("fuzz-core", lines and not bad, lines[-1] if not bad and lines else "got '%s'" % ";".join(bad or lines),
+           of=len(lines))
     artifacts = os.listdir("build/fuzz-core/artifacts") if os.path.isdir("build/fuzz-core/artifacts") else []
     r.none("fuzz artifacts", len(fuzz_lines), artifacts)
 
@@ -180,7 +181,8 @@ def nofloat(r):
     # -O0 keeps every float type that the source names, and compiles in a fraction of the -O2 time.
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
         failed = [f for f in ex.map(compile_one, sources) if f]
-    r.want("nofloat compile", sources and not failed, "%d files%s" % (len(sources), ", failed: " + " ".join(failed) if failed else ""))
+    r.want("nofloat compile", sources and not failed, "%d files%s" % (len(sources), ", failed: " + " ".join(failed) if failed else ""),
+           of=len(sources))
     files, missing = [], []
     for pat in ("core/src/*.c", "core/src/*.h", "core/include/*.h"):
         hit = sorted(glob.glob(pat))
@@ -349,7 +351,7 @@ def std_embed(r):
         if sa != 0 or sb != 0:
             r.want(label, False, "exit %d and %d: %s" % (sa, sb, (ea + eb).strip()[:200]))
         else:
-            r.same(label, a, b)
+            r.want(label, a == b, "differs" if a != b else "", of=rulelib.count(r"^// file: ", b))
 
 
 def ctest_summary(out):
@@ -467,7 +469,7 @@ def bundle_stable(r):
             r.want("bundle %s" % n, False, "exit %d: %s" % (st, text.strip()[:200]))
             return
         outs.append(rulelib.read(path, ""))
-    r.same("bundle twice identical", outs[0], outs[1])
+    r.want("bundle twice identical", outs[0] == outs[1], "differs" if outs[0] != outs[1] else "", of=len([o for o in outs if o]))
 
 
 def unread_fields(r):

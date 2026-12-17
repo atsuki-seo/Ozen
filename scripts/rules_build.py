@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """The checks of the build area (API, standard library, vocabulary, renderers, platforms) that are more than one command.
 
-Each subcommand ends with `NAME: N checks, F failed`; its row in ci/goals.tsv passes on
-`^NAME: ([1-9][0-9]*) checks, 0 failed$` and picks the lines that start with `FAIL `.
+Each subcommand ends with `NAME: N items, F failed`; its row in ci/goals.tsv passes on
+`^NAME: ([1-9][0-9]*) items, 0 failed$` and picks the lines that start with `FAIL `.
 """
 import difflib
 import glob
@@ -48,10 +48,11 @@ def last_of(r, label, out, pattern, pick="-", status=0):
     last = last_line(out)
     m = re.fullmatch(pattern, last)
     n = m.group(1) if m and m.re.groups >= 1 else None
-    if status == 0 and n is not None and n.isdigit() and int(n) >= 1:
-        r._ok("%s: %s" % (label, last))
+    items = int(n) if n is not None and n.isdigit() else 0
+    if status == 0 and items >= 1:
+        r._ok("%s: %s" % (label, last), items)
         return True
-    r._fail("%s: got '%s', want /%s/%s" % (label, last, pattern, "" if status == 0 else " (exit %d)" % status))
+    r._fail("%s: got '%s', want /%s/%s" % (label, last, pattern, "" if status == 0 else " (exit %d)" % status), items)
     nonempty = [l for l in out.split("\n") if l.strip()]
     picked = [l for l in nonempty if pick != "-" and re.search(pick, l)] or nonempty
     for l in picked[:40]:
@@ -191,8 +192,10 @@ def api_exports(r):
 def api_header(r):
     for cc in ("gcc", "clang"):
         for std in ("c17", "c2x" if cc == "gcc" else "c23"):
-            r.exits0("header %s -std=%s" % (cc, std),
-                     [cc, "-std=" + std, "-pedantic-errors", "-Werror", "-fsyntax-only", "-x", "c", "core/include/ozen.h"])
+            out, status = run([cc, "-std=" + std, "-pedantic-errors", "-Werror", "-fsyntax-only", "-x", "c", "core/include/ozen.h"])
+            if not r.want("header %s -std=%s" % (cc, std), status == 0, "" if status == 0 else "exit %d" % status):
+                for l in [l for l in out.split("\n") if l.strip()][:40]:
+                    print("      | " + l)
 
 
 def sample_runs():
@@ -338,7 +341,8 @@ def rend_browser_safe(r):
 
 
 def rend_vendor(r):
-    r.want("fluent license", os.path.isfile("renderers/vendor/fluent-bundle/LICENSE"))
+    files = tracked("renderers/vendor/fluent-bundle")
+    r.want("fluent license", "renderers/vendor/fluent-bundle/LICENSE" in files, "%d vendored files" % len(files), of=len(files))
 
 
 def rend_outputs(r):
@@ -488,7 +492,8 @@ def vocab_frozen(r):
         return
     want = text.split("\n", 1)[1] if "\n" in text else ""
     diff = list(difflib.unified_diff(want.split("\n"), listed.split("\n"), "vocab-frozen.txt", "git ls-files -s", lineterm="", n=0))
-    r.want("frozen files changed", not diff, "none" if not diff else "%d differing lines: %s" % (len(diff), "; ".join(diff[2:5])))
+    r.want("frozen files changed", not diff, "none" if not diff else "%d differing lines: %s" % (len(diff), "; ".join(diff[2:5])),
+           of=len(files))
 
 
 COMMANDS = {

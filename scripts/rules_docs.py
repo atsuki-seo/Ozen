@@ -190,7 +190,7 @@ def reference(r, ozen=OZ):
     retired = {l.strip() for l in matching("core/tests/diag-retired.txt", r"^[^#\s]")}
     headings = [l.split()[1] for l in matching("reference/diagnostics.md", r"^## [A-Z]{3}[0-9]{3} ")]
     r.want("diagnostic entries", sorted(c for c in codes if c not in retired) == sorted(headings),
-           "%d codes, %d retired, %d headings" % (len(codes), len(retired), len(headings)))
+           "%d codes, %d retired, %d headings" % (len(codes), len(retired), len(headings)), of=len(codes))
     size = os.path.getsize("reference/ai-guide.md") if os.path.exists("reference/ai-guide.md") else None
     r.want("guide size", size is not None and size <= 65536, "ok")
     printed = ozen_stdout(ozen, ["debug", "fields"]).split("\n")

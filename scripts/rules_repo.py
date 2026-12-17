@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 """The checks of the repository's own rules: publishing, licenses, agents, setup, workflows, release, versions, tools.
 
-Each subcommand takes a Report, runs from the repository root, and ends with `NAME: N checks, F failed`.
+Each subcommand takes a Report, runs from the repository root, and ends with `NAME: N items, F failed`.
 """
 import glob
 import json
@@ -80,7 +80,9 @@ def noreply(r):
         if len(f) >= 3 and f[0] == "tag":
             tags.add(f[2].strip("<>"))
     bad_tags = sorted(t for t in tags if not allowed(t))
-    r.want("annotated tags with a tagger not allowed", not bad_tags, " ".join(bad_tags) if bad_tags else "%d taggers" % len(tags))
+    if tags:
+        r.want("annotated tags with a tagger not allowed", not bad_tags, " ".join(bad_tags) if bad_tags else "%d taggers" % len(tags),
+               of=len(tags))
     r.ge1("tracked files", len(rulelib.tracked(".")))
     r.ge1("allowed addresses", examined)
     r.none("lines of " + EMAIL_LIST, examined, problems)
@@ -225,8 +227,8 @@ def workflows(r):
     build_at = [i for i, st in enumerate(ck) if "build-core.sh" in str(st.get("run", ""))]
     r.want("checks: the step of fail_job=checks-build comes before the build", len(fail_at) == 1 and bool(build_at) and fail_at[0] < build_at[0])
     chk = "".join(steps(jobs, "checks"))
-    r.want("checks: history, builds and goals",
-           all(w in chk for w in ("fetch-depth: 0", "core-gcc-release", "core-clang-release", "goals.sh --job checks")))
+    needles = ("fetch-depth: 0", "core-gcc-release", "core-clang-release", "goals.sh --job checks")
+    r.want("checks: history, builds and goals", all(w in chk for w in needles), of=len(needles))
     r.want("fuzz: timeout-minutes 90", (jobs.get("fuzz") or {}).get("timeout-minutes") == 90)
     r.want("platforms: needs", set((jobs.get("platforms") or {}).get("needs") or []) == {"linux", "ios", "android"})
     r.want("tools: needs every other job", set((jobs.get("tools") or {}).get("needs") or []) == set(jobs) - {"tools"})
@@ -240,7 +242,7 @@ def workflows(r):
            and shards == ["%d/%d" % (k, n) for k in range(1, n + 1)] and bool(gates)
            and all(g.split(",") == oom for g in gates),
            "jobs %s, shards %s, gates %s" % (",".join(oom) or "none", ",".join(map(str, shards)) or "none",
-                                             " ".join(gates) or "none"))
+                                             " ".join(gates) or "none"), of=n)
     for j in ("platforms", "tools"):
         r.want(j + ": OZEN_ARTIFACTS", "OZEN_ARTIFACTS" in ((jobs.get(j) or {}).get("env") or {}))
     r.want("android: emulator log under out/", "emulator.log" not in "".join(steps(jobs, "android")).replace("out/emulator.log", ""))
@@ -264,7 +266,7 @@ def workflows(r):
     out, status = rulelib.run(["scripts/check-release-tag.sh", "--workflow-first-step", f])
     out_lines = [l for l in out.split("\n") if l.strip()]
     r.want("release: first steps", status == 0 and bool(out_lines) and all(re.fullmatch(r"ok [A-Za-z0-9_-]+", l) for l in out_lines),
-           out_lines[-1] if out_lines else "no output")
+           out_lines[-1] if out_lines else "no output", of=len(out_lines))
     r.eq("release: contents: write", 1, hits(f, r"^  contents: write"))
     r.grep0("release: other secrets", r"secrets(?!(?-i:\.GITHUB_TOKEN)\b)(\.[a-z0-9_]+|\[[^]]*\])", f, re.I)
     needs = [m.group(1) for l in text_lines(f) for m in [re.match(r"^    needs: (.*)$", l)] if m]
@@ -273,8 +275,12 @@ def workflows(r):
 
 def lint_budget(r, budget_ms="60000"):
     start = time.monotonic()
-    r.exits0("lint goals", ["scripts/goals.sh", "--lint"])
+    out, status = rulelib.run(["scripts/goals.sh", "--lint"])
     ms = int((time.monotonic() - start) * 1000)
+    goals = rulelib.count(r"^goal \S+: (?:pass|FAIL) ", out)
+    if not r.want("lint goals", status == 0, "exit %d" % status if status else "%d goals" % goals, of=goals):
+        for l in [l for l in out.split("\n") if l.strip()][:40]:
+            print("      | " + l)
     r.want("lint time <= %s ms (%d ms)" % (budget_ms, ms), ms <= int(budget_ms))
 
 
@@ -298,7 +304,8 @@ def rulesync(r):
     r.none("untracked outputs", len(outputs), untracked)
     rows = [l.split() for l in text_lines("toolchain.txt") if l.split()[:1] == ["rulesync"]]
     pins = ["%s %s" % (x[1], x[2]) if len(x) >= 3 else "" for x in rows]
-    r.want("rulesync line in toolchain.txt", bool(pins) and all(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+ npx", p) for p in pins), "; ".join(pins))
+    r.want("rulesync line in toolchain.txt", bool(pins) and all(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+ npx", p) for p in pins), "; ".join(pins),
+           of=len(pins))
     node = [l.split() for l in text_lines("toolchain.txt") if l.split()[:1] == ["node"]]
     ok = False
     if node and len(node[0]) >= 2:

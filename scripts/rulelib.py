@@ -9,55 +9,60 @@ import sys
 class Report:
     def __init__(self, name):
         self.name = name
-        self.checks = 0
+        self.items = 0
         self.fails = 0
 
-    def _ok(self, text):
-        self.checks += 1
+    def _ok(self, text, items):
+        self.items += items
         print("ok    " + text)
 
-    def _fail(self, text):
-        self.checks += 1
+    def _fail(self, text, items=0):
+        self.items += items
         self.fails += 1
         print("FAIL  " + text)
 
-    def want(self, label, cond, detail=""):
+    def want(self, label, cond, detail="", of=1):
+        """cond holds over the of items it examined; a condition that is true on an empty collection gives of."""
+        if of < 1:
+            self._fail("%s: examined nothing" % label)
+            return False
+        text = "%s%s" % (label, ": " + str(detail) if detail != "" else "")
         if cond:
-            self._ok("%s%s" % (label, ": " + str(detail) if detail != "" else ""))
+            self._ok(text, of)
         else:
-            self._fail("%s%s" % (label, ": " + str(detail) if detail != "" else ""))
+            self._fail(text, of)
         return bool(cond)
 
     def eq(self, label, want, got):
         if want == 0 or want == "0":
             raise ValueError("%s: eq with a wanted 0; use none or grep0, which fail when nothing was examined" % label)
         if str(got) == str(want):
-            self._ok("%s: %s" % (label, got))
+            self._ok("%s: %s" % (label, got), 1)
             return True
-        self._fail("%s: got '%s', want '%s'" % (label, got, want))
+        self._fail("%s: got '%s', want '%s'" % (label, got, want), 1)
         return False
 
     def same(self, label, want, got):
         """Two texts that must be equal; neither may be empty."""
         if want == "" or got == "":
-            self._fail("%s: nothing to compare (want '%s', got '%s')" % (label, want, got))
+            self._fail("%s: nothing to compare (want '%s', got '%s')" % (label, want, got), 1)
             return False
         if want == got:
-            self._ok("%s: %s" % (label, got.split("\n")[0]))
+            self._ok("%s: %s" % (label, got.split("\n")[0]), 1)
             return True
-        self._fail("%s: got '%s', want '%s'" % (label, got, want))
+        self._fail("%s: got '%s', want '%s'" % (label, got, want), 1)
         return False
 
     def ge1(self, label, n):
         try:
-            ok = int(n) >= 1
+            n_int = int(n)
         except (TypeError, ValueError):
-            ok = False
-        if ok:
-            self._ok("%s: %s" % (label, n))
-        else:
-            self._fail("%s: got '%s', want >= 1" % (label, n))
-        return ok
+            n_int = 0
+        if n_int >= 1:
+            self._ok("%s: %s" % (label, n), n_int)
+            return True
+        self._fail("%s: got '%s', want >= 1" % (label, n))
+        return False
 
     def none(self, label, examined, found):
         examined = examined if isinstance(examined, int) else len(examined)
@@ -66,9 +71,9 @@ class Report:
             self._fail("%s: examined nothing" % label)
             return False
         if not found:
-            self._ok("%s: 0 of %d" % (label, examined))
+            self._ok("%s: 0 of %d" % (label, examined), examined)
             return True
-        self._fail("%s: %d of %d" % (label, len(found), examined))
+        self._fail("%s: %d of %d" % (label, len(found), examined), examined)
         for f in found[:40]:
             print("      | %s" % f)
         if len(found) > 40:
@@ -93,25 +98,28 @@ class Report:
 
     def last(self, label, args, pattern, pick="-", **kw):
         """A command run without a shell passes when it exits 0 and its last non-empty line fully matches pattern,
-        whose one group is a count of at least 1. Returns the output."""
+        whose one group is a count of at least 1; the count is the items. Returns the output."""
         out, status = run(args, **kw)
         nonempty = [l for l in out.split("\n") if l.strip()]
         last = last_line(out)
         m = re.fullmatch(pattern, last)
         n = m.group(1) if m and m.re.groups >= 1 else None
-        if status == 0 and n is not None and n.isdigit() and int(n) >= 1:
-            self._ok("%s: %s" % (label, last))
+        items = int(n) if n is not None and n.isdigit() else 0
+        if status == 0 and items >= 1:
+            self._ok("%s: %s" % (label, last), items)
         else:
-            self._fail("%s: got '%s', want /%s/%s" % (label, last, pattern, "" if status == 0 else " (exit %d)" % status))
+            self._fail("%s: got '%s', want /%s/%s" % (label, last, pattern, "" if status == 0 else " (exit %d)" % status),
+                       items)
             picked = [l for l in nonempty if pick != "-" and re.search(pick, l)] or nonempty
             for l in picked[:40]:
                 print("      | " + l)
         return out
 
     def exits0(self, label, args, **kw):
+        """A command exits 0; it examines no item, so a subcommand also needs a primitive that counts."""
         out, status = run(args, **kw)
         if status == 0:
-            self._ok(label)
+            self._ok(label, 0)
         else:
             self._fail("%s: exit %d" % (label, status))
             for l in [l for l in out.split("\n") if l.strip()][:40]:
@@ -119,8 +127,8 @@ class Report:
         return status == 0
 
     def finish(self):
-        print("%s: %d checks, %d failed" % (self.name, self.checks, self.fails))
-        return 0 if self.fails == 0 and self.checks > 0 else 1
+        print("%s: %d items, %d failed" % (self.name, self.items, self.fails))
+        return 0 if self.fails == 0 and self.items > 0 else 1
 
 
 def tracked(*pathspec):
