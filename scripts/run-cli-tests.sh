@@ -67,4 +67,4 @@ for t in "$dir"/*.sh; do
 done
 [ "$cases" -gt 0 ] || echo "no tests in $dir" >&2
 echo "cli: $cases cases, $failed failed, $skipped skipped"
-[ "$failed" -eq 0 ] && [ "$unknown" -eq 0 ] && [ "$cases" -gt 0 ] && { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ]; }
+[ "$failed" -eq 0 ] && [ "$unknown" -eq 0 ] && [ "$cases" -gt 0 ] && { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ] || [ "${OZEN_CI_SKIPS_OK:-}" = 1 ]; }

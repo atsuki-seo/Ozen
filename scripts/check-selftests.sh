@@ -206,4 +206,4 @@ done
 
 echo "selftests: $scripts scripts, $without without test, $no_empty without empty-input, $failed failed, $skipped skipped"
 { [ "$scripts" -ge 1 ] || [ "$fast" -eq 1 ]; } && [ "$without" -eq 0 ] && [ "$no_empty" -eq 0 ] && [ "$failed" -eq 0 ] &&
-  { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ]; }
+  { [ "$skipped" -eq 0 ] || [ "${GITHUB_ACTIONS:-}" != true ] || [ "${OZEN_CI_SKIPS_OK:-}" = 1 ]; }

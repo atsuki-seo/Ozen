@@ -17,6 +17,8 @@ TIERS = ("all", "maintainer")
 CCFGS = ("core-gcc-debug-san", "core-clang-debug-san", "core-gcc-release", "core-clang-release")
 DETAIL_LINES = int(os.environ.get("OZEN_DETAIL_LINES", "40"))
 LINT_TIME = "out/goals/lint-time.txt"
+CI_VARIABLES = {"GITHUB_ACTIONS": "true", "CI": "true", "GITHUB_REPOSITORY": "atsuki-seo/Ozen",
+                "GITHUB_EVENT_NAME": "push", "OZEN_CI_SKIPS_OK": "1"}
 
 
 class Check:
@@ -114,13 +116,22 @@ def in_ci():
 
 
 def maintainer():
-    if os.environ.get("OZEN_MAINTAINER") == "1":
-        return True
+    given = os.environ.get("OZEN_MAINTAINER")
+    if given in ("0", "1"):
+        return given == "1"
     out = subprocess.run(["git", "config", "--bool", "ozen.maintainer"], capture_output=True, text=True)
     if out.stdout.strip() == "true":
         return True
     return in_ci() and os.environ.get("GITHUB_REPOSITORY") == "atsuki-seo/Ozen" and \
         os.environ.get("GITHUB_EVENT_NAME") != "pull_request"
+
+
+def ci_env(base, is_maintainer):
+    """The environment of a check run as CI runs it, for --push-local: CI's variables, with the tier the runner
+    decided, so that a contributor's clone stays a contributor's."""
+    env = dict(base, OZEN_MAINTAINER="1" if is_maintainer else "0", **CI_VARIABLES)
+    env.pop("OZEN_SIMULATE_CI", None)
+    return env
 
 
 def tool_present(t):
@@ -165,11 +176,12 @@ class Runner:
         self.order, self.by = goals_of(checks)
         self.local = opts.local or bool(opts.job) or opts.lint or os.environ.get("OZEN_GOALS_LOCAL") == "1"
         self.maintainer = maintainer()
+        self.env = ci_env(os.environ, self.maintainer) if os.environ.get("OZEN_SIMULATE_CI") == "1" else None
 
     def run_check(self, c, n, logdir):
         try:
             p = subprocess.run(c.command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                               errors="replace", stdin=subprocess.DEVNULL)
+                               errors="replace", stdin=subprocess.DEVNULL, env=self.env)
             out, status = p.stdout, p.returncode
         except OSError as e:
             out, status = "%s: %s" % (c.command[0], e), 127
@@ -383,7 +395,8 @@ def artifact(run, name):
 def push_local(runner, opts, here):
     """The push class here: the four builds in a worktree of HEAD, the lint with the push range, which writes the
     lint's time that G-REPO-LINT-BUDGET reads, then each push-class goal and the self-tests of the gate and wasm
-    jobs."""
+    jobs. Each check and self-test runs with CI's variables; the child runners get only OZEN_SIMULATE_CI, so their
+    own choices (the tier, --skip-missing, the lint2 goals) stay this machine's."""
     goals = [g for g in runner.order
              if any(runner.jobs.get(x, ("", ""))[1] == "push" for x in runner.by[g][0].gates if x in runner.jobs)]
     if not goals:
@@ -399,7 +412,7 @@ def push_local(runner, opts, here):
         return 1
     n = p = f = 0
     notrun = []
-    env = dict(os.environ, OZEN_GOALS_LOCAL="1")
+    env = dict(os.environ, OZEN_GOALS_LOCAL="1", OZEN_SIMULATE_CI="1")
 
     def report(name, st, log):
         nonlocal n, p, f
@@ -407,6 +420,8 @@ def push_local(runner, opts, here):
             n += 1
             p += 1
             print("pass " + name)
+        elif st == "maintainer":
+            notrun.append("not run: %s (the maintainer's rule)" % name)
         elif st.startswith("skip:"):
             notrun.append("not run: %s (need %s)" % (name, st[5:]))
         else:
@@ -425,6 +440,8 @@ def push_local(runner, opts, here):
                 last = l.strip()
         if last.startswith("goal %s: pass " % goal):
             return "pass"
+        if last == "goal %s: not run (the maintainer's rule)" % goal:
+            return "maintainer"
         m = re.match(r"goal \S+: skipped \(need (.*)\)$", last)
         return "skip:" + m.group(1) if m else "fail"
 
@@ -473,7 +490,7 @@ def push_local(runner, opts, here):
             log = os.path.join(logs, "selftests-%s.log" % job)
             with open(log, "w") as fh:
                 st = subprocess.run(["scripts/check-selftests.sh", "--job", job], cwd=t, stdout=fh,
-                                    stderr=subprocess.STDOUT, env=env).returncode
+                                    stderr=subprocess.STDOUT, env=ci_env(env, runner.maintainer)).returncode
             report("self-tests of " + job, "pass" if st == 0 else "fail", log)
             for l in open(log, encoding="utf-8", errors="replace"):
                 parts = l.split(None, 2)
