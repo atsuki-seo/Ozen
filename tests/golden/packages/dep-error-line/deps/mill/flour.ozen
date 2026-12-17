@@ -1,0 +1,4 @@
+ingredient Semolina : Grain { axes: doneness, form, surface, temp; initial: { doneness: done, temp: room } }
+recipe grind {
+  ingredients { wheat: Semolina 1 kg }
+}

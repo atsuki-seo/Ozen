@@ -1,0 +1,16 @@
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+result error errors=2 warnings=0 infos=1
+exit 1
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+result error errors=2 warnings=0 infos=1
+exit 1
+info SAF002 fixedSeverity deps/butcher/meat.ozen:1:1-1:1 args=["SAF"]: fixed severity
+error SAF008 safetyUnknown deps/butcher/meat.ozen:6:17-6:31 args=["Ham", "NAM001"]: safety unknown
+info SCH009 criticalPath dinner.ozen:3:6-3:12 args=["240 s"]: critical path
+error PKG015 dependencyErrors package.ozen:5:5-5:19 args=["butcher", "2"]: dependency errors
+result error errors=2 warnings=0 infos=2
+exit 1

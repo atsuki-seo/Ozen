@@ -8,30 +8,34 @@ import { stdPhrases } from './helpers.mjs';
 const added = [
   { code: 'SAF008', name: 'safetyUnknown', args: ['Prok', 'NAM001'] },
   { code: 'SAF008', name: 'safetyUnknown', args: ['diners', 'NAM013'] },
+  { code: 'PKG015', name: 'dependencyErrors', args: ['bakery', '3'] },
 ];
 
 test('each diagnostic of the plan of safety closed names the kinds of its arguments', () => {
   assert.deepEqual(added.filter((diag) => ARG_KINDS[diag.name]?.length !== diag.args.length), []);
   assert.deepEqual(ARG_KINDS.safetyUnknown, ['name', 'name']);
+  assert.deepEqual(ARG_KINDS.dependencyErrors, ['name', 'value']);
 });
 
 const expected = {
   ja: [
     'prok の安全を確かめられません（nam001 の誤りのため）。その誤りを直してください',
     'diners の安全を確かめられません（nam013 の誤りのため）。その誤りを直してください',
+    'パッケージ bakery に誤りが 3 件あります。そのフォルダで ozen check を実行して、単独で確かめてください',
   ],
   en: [
     'The safety of prok cannot be checked because of the error nam001; fix that error',
     'The safety of diners cannot be checked because of the error nam013; fix that error',
+    'The package bakery has 3 errors; check it on its own (ozen check in its folder)',
   ],
 };
 
-const userNames = added.flatMap((diag) => ARG_KINDS[diag.name] ?? []).filter((kind) => kind === 'name').length;
+const userWords = added.flatMap((diag) => ARG_KINDS[diag.name] ?? []).filter((kind) => kind === 'name' || kind === 'value').length;
 
 for (const lang of ['ja', 'en']) {
   test(`each diagnostic of the plan of safety closed has its own text in ${lang}`, () => {
     const ph = new Phrases([stdPhrases()], { lang });
     assert.deepEqual(added.map((diag) => diagText(ph, diag)), expected[lang]);
-    assert.deepEqual(ph.stats, { fallbacks: userNames, errors: 0, unresolved: 0 });
+    assert.deepEqual(ph.stats, { fallbacks: userWords, errors: 0, unresolved: 0 });
   });
 }

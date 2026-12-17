@@ -1,0 +1,9 @@
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  leaves: rawMeat
+}
+ingredient Pork : Meat {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}

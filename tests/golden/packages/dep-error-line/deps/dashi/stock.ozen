@@ -1,0 +1,10 @@
+import mill.flour.{Semolina}
+
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+recipe stockBase {
+  ingredients {
+    kombu: Wakame [any amount]
+    semolina: Semolina 10 g
+  }
+  discard(semolina)
+}

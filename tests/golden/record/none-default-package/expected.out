@@ -1,3 +1,4 @@
+error PKG015 dependencyErrors package.ozen:4:5-4:15 args=["pot", "2"]: dependency errors
 error REC004 positionMissing recipes/mine.ozen:3:8-3:12 args=["servings"]: position missing
 error REC005 sourceMissing recipes/mine.ozen:3:8-3:12 args=["mine"]: source missing
 info SCH009 criticalPath recipes/mine.ozen:3:8-3:12 args=["420 s"]: critical path
@@ -7,5 +8,5 @@ error REC004 positionMissing recipes/mine.ozen:8:3-8:35 args=["steep"]: position
 error REC004 positionMissing recipes/mine.ozen:9:3-9:34 args=["tint"]: position missing
 error REC002 defaultArgument recipes/mine.ozen:9:16-9:34 args=["tint", "cover", "light"]: default argument
 error REC004 positionMissing recipes/mine.ozen:10:3-10:36 args=["mix"]: position missing
-result error errors=8 warnings=0 infos=1
+result error errors=9 warnings=0 infos=1
 exit 1

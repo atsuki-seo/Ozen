@@ -1,0 +1,8 @@
+import butcher.meat.{hamSlices}
+
+menu dinner(people: 1) {
+  let sliced = make hamSlices
+  serve main {
+    plate perPerson on Platter { sliced }
+  }
+}

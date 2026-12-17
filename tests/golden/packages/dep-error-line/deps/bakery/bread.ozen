@@ -1,0 +1,10 @@
+import mill.flour.{Semolina}
+
+ingredient Rusk : Grain { axes: doneness, form, surface, temp; initial: { doneness: done, temp: room } }
+recipe rusks {
+  ingredients {
+    semolina: Semolina 100 g
+    rusk: Rusk 2 pcs
+  }
+  discard(rusk)
+}

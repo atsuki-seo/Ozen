@@ -1,0 +1,3 @@
+check
+check --allow NAM
+check --allow SAF

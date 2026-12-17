@@ -1,0 +1,9 @@
+package book {
+  version: "1.0.0"
+  requires: {
+    std: "0.1"
+    bakery: "1.0"
+    butcher: "1.0"
+    farm: "1.0"
+  }
+}

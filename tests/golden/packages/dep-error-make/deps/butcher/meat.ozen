@@ -1,0 +1,8 @@
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+recipe hamSlices {
+  ingredients { ham: Ham 200 g }
+  let sliced = cut(ham, style: slice)
+}

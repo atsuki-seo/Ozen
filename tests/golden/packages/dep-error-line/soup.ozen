@@ -1,0 +1,14 @@
+import dashi.stock.{Katsuobushi}
+import bakery.bread.{Rusk}
+
+recipe soup {
+  ingredients { bonito: Katsuobushi 10 g }
+  discard(bonito)
+}
+recipe toast {
+  ingredients { rusk: Rusk 1 pcs }
+  discard(rusk)
+}
+options lax {
+  allow: [PKG]
+}

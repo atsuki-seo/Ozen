@@ -1,0 +1,27 @@
+check --entry bakeryLunch --options wheatFree
+check --entry bakeryLunch
+debug schedule --entry bakeryLunch --kitchen home --options wheatFree
+check --entry bakeryLunch --options wheatFree --allow NAM
+check --entry bakeryLunch --allow NAM
+debug schedule --entry bakeryLunch --kitchen home --options wheatFree --allow NAM
+check --entry bakeryLunch --options wheatFree --allow SYN
+check --entry bakeryLunch --allow SYN
+debug schedule --entry bakeryLunch --kitchen home --options wheatFree --allow SYN
+check --entry butcherLunch --options wheatFree
+check --entry butcherLunch
+debug schedule --entry butcherLunch --kitchen home --options wheatFree
+check --entry butcherLunch --options wheatFree --allow NAM
+check --entry butcherLunch --allow NAM
+debug schedule --entry butcherLunch --kitchen home --options wheatFree --allow NAM
+check --entry butcherLunch --options wheatFree --allow SYN
+check --entry butcherLunch --allow SYN
+debug schedule --entry butcherLunch --kitchen home --options wheatFree --allow SYN
+check --entry farmLunch --options wheatFree
+check --entry farmLunch
+debug schedule --entry farmLunch --kitchen home --options wheatFree
+check --entry farmLunch --options wheatFree --allow NAM
+check --entry farmLunch --allow NAM
+debug schedule --entry farmLunch --kitchen home --options wheatFree --allow NAM
+check --entry farmLunch --options wheatFree --allow SYN
+check --entry farmLunch --allow SYN
+debug schedule --entry farmLunch --kitchen home --options wheatFree --allow SYN

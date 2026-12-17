@@ -1,0 +1,6 @@
+package bakery {
+  version: "2.0.1"
+  requires: {
+    mill: "1.0"
+  }
+}

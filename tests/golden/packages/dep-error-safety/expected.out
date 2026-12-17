@@ -1,0 +1,345 @@
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+schedule bakeryLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=5
+exit 1
+schedule bakeryLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:24:6-24:17: unlimited equipment
+info SCH009 criticalPath meals.ozen:24:6-24:17 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+schedule bakeryLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:6:17-6:33 args=["Loaf", "NAM001"]: safety unknown
+info ASM007 provisionalValue meals.ozen:7:16-7:39 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:28:5-28:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=2
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=4
+exit 1
+schedule butcherLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %7 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=4
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=5
+exit 1
+schedule butcherLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %7 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:14:16-14:46 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:31:6-31:18: unlimited equipment
+info SCH009 criticalPath meals.ozen:31:6-31:18 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=4
+exit 1
+schedule butcherLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..180 (60) %6 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %7 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:11:5-11:19 args=["Ham", "NAM001"]: safety unknown
+error SAF008 safetyUnknown meals.ozen:12:5-12:21 args=["Pork", "NAM024"]: safety unknown
+info ASM007 provisionalValue meals.ozen:22:18-22:48 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:35:5-35:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=6 warnings=0 infos=2
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+schedule farmLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=5
+exit 1
+schedule farmLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["NAM"]: fixed severity
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=3
+exit 1
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM004 unlimitedEquipment meals.ozen:38:6-38:15: unlimited equipment
+info SCH009 criticalPath meals.ozen:38:6-38:15 args=["240 s"]: critical path
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=4
+exit 1
+schedule farmLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  180..360 (240) %4 cut by cook1 [counter#1, board#1, knife#1]
+  360..420 (378) %5 plate perPerson by cook1
+  serve main at 420
+  total 420
+error NAM024 reservedName deps/butcher/meat.ozen:6:1-9:2 args=["Pork"]: reserved name
+error SAF008 safetyUnknown meals.ozen:17:17-17:39 args=["Burdock", "NAM023"]: safety unknown
+info ASM007 provisionalValue meals.ozen:18:16-18:45 args=["cut"]: provisional value
+info ASM007 provisionalValue meals.ozen:42:5-42:46 args=["plate"]: provisional value
+error PKG015 dependencyErrors package.ozen:5:5-5:18 args=["bakery", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:19 args=["butcher", "2"]: dependency errors
+error PKG015 dependencyErrors package.ozen:7:5-7:16 args=["farm", "1"]: dependency errors
+result error errors=5 warnings=0 infos=2
+exit 1

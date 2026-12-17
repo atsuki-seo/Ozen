@@ -1,0 +1,5 @@
+ingredient Burdock : Root {
+  axes: form, surface, temp
+  initial: { temp: room }
+  leavs: soil
+}

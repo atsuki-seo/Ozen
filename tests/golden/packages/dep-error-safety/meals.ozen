@@ -1,0 +1,53 @@
+import bakery.bread.{Loaf}
+import butcher.meat.{Ham, Pork}
+import farm.roots.{Burdock}
+
+recipe loafSlices {
+  ingredients { loaf: Loaf 1 pcs }
+  let sliced = cut(loaf, style: slice)
+}
+recipe hamSlices {
+  ingredients {
+    ham: Ham 100 g
+    pork: Pork 100 g
+  }
+  let sliced = cut([ham, pork], style: slice)
+}
+recipe burdockSticks {
+  ingredients { burdock: Burdock 100 g }
+  let sticks = cut(burdock, style: julienne)
+}
+recipe salad {
+  ingredients { cabbage: Cabbage 100 g }
+  let shredded = cut(cabbage, style: roughChop)
+}
+menu bakeryLunch(people: 1) {
+  let main = make loafSlices
+  let side = make salad
+  serve main {
+    plate perPerson on Platter { main, side }
+  }
+}
+menu butcherLunch(people: 1) {
+  let main = make hamSlices
+  let side = make salad
+  serve main {
+    plate perPerson on Platter { main, side }
+  }
+}
+menu farmLunch(people: 1) {
+  let main = make burdockSticks
+  let side = make salad
+  serve main {
+    plate perPerson on Platter { main, side }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}

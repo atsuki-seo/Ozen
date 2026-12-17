@@ -1,0 +1,50 @@
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=2
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["dependencyErrors"]: fixed severity
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=3
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: fixed severity
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=3
+exit 1
+info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["PKG"]: fixed severity
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+result error errors=3 warnings=0 infos=1
+exit 1
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=2
+exit 1
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=2
+exit 1
+error PKG015 dependencyErrors package.ozen:1:1-1:1 args=["mill", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:5:5-5:17 args=["dashi", "1"]: dependency errors
+error PKG015 dependencyErrors package.ozen:6:5-6:18 args=["bakery", "1"]: dependency errors
+info SCH009 criticalPath soup.ozen:4:8-4:12 args=["30 s"]: critical path
+info SCH009 criticalPath soup.ozen:8:8-8:13 args=["30 s"]: critical path
+result error errors=3 warnings=0 infos=2
+exit 1

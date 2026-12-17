@@ -1,0 +1,7 @@
+check
+check --allow dependencyErrors
+check --allow PKG
+check --options lax
+check --allow unended
+check --deny vagueAmount
+check --strict
