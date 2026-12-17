@@ -395,7 +395,7 @@ def artifact(run, name):
 def push_local(runner, opts, here):
     """The push class here: the four builds in a worktree of HEAD, the lint with the push range, which writes the
     lint's time that G-REPO-LINT-BUDGET reads, then each push-class goal and the self-tests of the gate and wasm
-    jobs. Each check and self-test runs with CI's variables; the child runners get only OZEN_SIMULATE_CI, so their
+    jobs, and last G-CORE-SPEED alone, so that nothing shares its CPUs while it times. Each check and self-test runs with CI's variables; the child runners get only OZEN_SIMULATE_CI, so their
     own choices (the tier, --skip-missing, the lint2 goals) stay this machine's."""
     goals = [g for g in runner.order
              if any(runner.jobs.get(x, ("", ""))[1] == "push" for x in runner.by[g][0].gates if x in runner.jobs)]
@@ -481,7 +481,7 @@ def push_local(runner, opts, here):
         if "G-CORE-BUILD" in goals:
             g, log = run_one("G-CORE-BUILD")
             report(g, goal_status(g, log), log)
-        rest = [g for g in goals if g != "G-CORE-BUILD"]
+        rest = [g for g in goals if g not in ("G-CORE-BUILD", "G-CORE-SPEED")]
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, opts.j)) as pool:
             done = list(pool.map(run_one, rest))
         for g, log in done:
@@ -496,6 +496,9 @@ def push_local(runner, opts, here):
                 parts = l.split(None, 2)
                 if parts[:1] == ["skip:"] and len(parts) == 3:
                     notrun.append("not run: self-test %s of %s %s" % (parts[1], job, parts[2].strip()))
+        if "G-CORE-SPEED" in goals:
+            g, log = run_one("G-CORE-SPEED")
+            report(g, goal_status(g, log), log)
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", t], capture_output=True)
         shutil.rmtree(w, ignore_errors=True)
