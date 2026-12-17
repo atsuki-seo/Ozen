@@ -341,7 +341,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 - Category: NAM
 - Severity: error
 - Fixed: yes
-- Message: The argument <arg2> of <arg1> is given twice
+- Message: <arg2> of <arg1> is written twice
 
 ## NAM015 `partTraitClash`
 

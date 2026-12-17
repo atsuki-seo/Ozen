@@ -184,7 +184,7 @@ recipe salad(servings: 2) {
 | TYP011 | `aliasCandidates` | The candidate <arg4> of <arg3> does not fit <arg2> of <arg1> |
 | NAM012 | `arity` | <arg1> is missing the argument <arg2> |
 | NAM013 | `unknownArgument` | <arg1> has no argument named <arg2> |
-| NAM014 | `duplicateArgument` | The argument <arg2> of <arg1> is given twice |
+| NAM014 | `duplicateArgument` | <arg2> of <arg1> is written twice |
 | NAM015 | `partTraitClash` | <arg1> is both a part and a trait |
 | TYP012 | `rangeViolation` | The value <arg2> of <arg1> is outside <arg3> |
 | TYP013 | `axisValue` | <arg1> has no value <arg2> |
