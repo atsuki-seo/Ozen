@@ -436,6 +436,12 @@ compare "$work/mkother.out" --changed "$work/mask" "$work/mkbase" "$work/mkother
 ok mask-other-change has_line "$work/mkother.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
 ok mask-other-change-count last_is "$work/mkother.out" ' 1 differ, 4 allowed, 0 stale, '
 ok mask-other-change-status status_is "$work/mkother.out" 1
+defs_fake mkstatus '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@"; printf "def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n"; exit 1 ;;' \
+  'def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n'
+compare "$work/mkstatus.out" --changed "$work/mask" "$work/mkbase" "$work/mkstatus" g s
+ok mask-status has_line "$work/mkstatus.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
+ok mask-status-count last_is "$work/mkstatus.out" ' 1 differ, 4 allowed, 0 stale, '
+ok mask-status-status status_is "$work/mkstatus.out" 1
 # B leaves and the span of every later definition moves: the mask hides the spans, same-diff the removed line.
 fake mksdbase 'case "$*" in
   "check --format json --emit definitions "*) printf "def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n%s at prelude.ozen:30:1-30:5\n" "$*" ;;
