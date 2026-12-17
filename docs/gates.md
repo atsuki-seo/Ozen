@@ -295,7 +295,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 
 [`.github/workflows/agents.yml`](../.github/workflows/agents.yml):
 
-- `agents` (push): the addresses of every commit, the lint goals, run once, which write `HEAD`'s SHA and their last line to `out/goals/lint-time.txt`, where `G-REPO-LINT-BUDGET` reads their time and wants at most 20000 ms, twice the commit-time budget; the agent files against `.rulesync/`, and a warning when the last scheduled run of `ci.yml` is more than 14 days old
+- `agents` (push): the addresses of every commit, the lint goals, run once, which write `HEAD`'s SHA and their last line to `out/goals/lint-time.txt`, where `G-REPO-LINT-BUDGET` reads their time and wants at most 20000 ms, twice the commit-time budget; the agent files against `.rulesync/`, and `G-REPO-SCHEDULE-AGE` (the maintainer's tier), which fails when the newest successful scheduled or hand run of `ci.yml` on `main` is more than 14 whole days old, when there is none, and when `gh` fails or answers something it cannot read; 14 days allow one missed Monday. When it fails, start the schedule class by hand (`gh workflow run ci.yml --ref main`, below)
 
 [`.github/workflows/release.yml`](../.github/workflows/release.yml):
 
