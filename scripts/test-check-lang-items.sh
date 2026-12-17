@@ -108,7 +108,7 @@ check() {
   fi
 }
 
-ok="lang-items: 17 rows, 0 not declared, 0 literals outside the table and the allow list"
+ok="lang-items: 17 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 check "a table that matches the library and the core" 0 "$ok"
@@ -116,31 +116,31 @@ check "a table that matches the library and the core" 0 "$ok"
 fresh
 echo 'OZNI_LANG(Assembly, ingredient, _, "the result of assembling")' >> "$work/case/table.def"
 check "a row that the library does not declare" 1 \
-  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list" "not declared: Assembly (ingredient)"
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: Assembly (ingredient)"
 
 fresh
 sed -i 's/^OZNI_LANG(Hazard, trait,/OZNI_LANG(Hazard, kind,/' "$work/case/table.def"
 check "a row declared with another kind" 1 \
-  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" "not declared: Hazard (kind)"
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: Hazard (kind)"
 
 fresh
 echo 'OZNI_LANG(Commented, trait, _, "a name that only a comment declares")' >> "$work/case/table.def"
 check "a declaration inside a comment" 1 \
-  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list" "not declared: Commented (trait)"
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: Commented (trait)"
 
 fresh
 echo 'OZNI_LANG(stir, action, _, "a local action")' >> "$work/case/table.def"
-check "a declaration marked local" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+check "a declaration marked local" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 echo 'OZNI_LANG(Time, dimension, _, "the second name of a dimension line")' >> "$work/case/table.def"
 check "the second name of a dimension line" 0 \
-  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 echo 'OZNI_LANG(gou, unit, _, "a unit of another file of the library")' >> "$work/case/table.def"
 check "a declaration in another file of the library" 0 \
-  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 second_library() {
   mkdir -p "$work/case/estimates"
@@ -154,19 +154,19 @@ fresh
 second_library
 libraries+=(--std "$work/case/estimates")
 check "declarations in a second library folder" 0 \
-  "lang-items: 20 rows, 0 not declared, 0 literals outside the table and the allow list"
+  "lang-items: 20 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 second_library
 check "declarations in a library folder that is not given" 1 \
-  "lang-items: 20 rows, 3 not declared, 0 literals outside the table and the allow list" "not declared: soft (a value of Hardness)"
+  "lang-items: 20 rows, 3 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: soft (a value of Hardness)"
 
 fresh
 second_library
 libraries+=(--std "$work/case/estimates")
 echo 'static bool f(Str name) { return str_is(name, "medium"); }' >> "$work/case/core/sema.c"
 check "a literal that names a value of the second folder" 1 \
-  "lang-items: 20 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "medium"'
+  "lang-items: 20 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" 'sema.c:7: "medium"'
 
 second_table() {
   mkdir -p "$work/case/estimates"
@@ -180,17 +180,17 @@ fresh
 second_table
 echo 'static const char *rise = "riseTime";' >> "$work/case/core/sema.c"
 check "a literal that names a row of the second table" 1 \
-  "lang-items: 18 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "riseTime"'
+  "lang-items: 18 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" 'sema.c:7: "riseTime"'
 
 fresh
 second_table
-check "the rows of a second table" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+check "the rows of a second table" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 second_table
 echo 'OZNI_LANG(waitLimit, property, _, "the longest wait")' >> "$work/case/core/estimate_items.def"
 check "a row of the second table that the library does not declare" 1 \
-  "lang-items: 19 rows, 1 not declared, 0 literals outside the table and the allow list" "not declared: waitLimit (property)"
+  "lang-items: 19 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" "not declared: waitLimit (property)"
 
 fresh
 second_table
@@ -208,69 +208,69 @@ check "a second library folder without files" 2 "" "no .ozen file in $work/case/
 
 fresh
 echo 'OZNI_LANG(cut, value, shape, "a value with parameters")' >> "$work/case/table.def"
-check "a value with parameters" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+check "a value with parameters" 0 "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 echo 'OZNI_LANG(style, value, shape, "the parameter of a value")' >> "$work/case/table.def"
 check "the parameter of a value is not a value" 1 \
-  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: style (a value of shape)"
 
 fresh
 echo 'OZNI_LANG(finer, value, CutStyle, "the word of an order")' >> "$work/case/table.def"
 check "the word finer is not a value" 1 \
-  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: finer (a value of CutStyle)"
 
 fresh
 echo 'OZNI_LANG(mince, value, CutStyle, "a value named again after finer")' >> "$work/case/table.def"
 check "a value of an enum with an order" 0 \
-  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 echo 'OZNI_LANG(done, value, shape, "a value of another axis")' >> "$work/case/table.def"
 check "a value row that names another axis" 1 \
-  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 18 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: done (a value of shape)"
 
 fresh
 sed -i 's/^enum Preference { fewerWashes, lessWaiting }/enum Preference { fewerWashes, lessWaiting, speed }/' \
   "$work/case/std/prelude.ozen"
 check "a value of Preference that only the library has" 1 \
-  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: the value speed of Preference has no row"
 
 fresh
 sed -i 's/^axis cleaning : ordered { none, rinse, wash }/axis cleaning : ordered { none, rinse, wash, soak }/' \
   "$work/case/std/prelude.ozen"
 check "a value of cleaning that only the library has" 1 \
-  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: the value soak of cleaning has no row"
 
 fresh
 sed -i '/^OZNI_LANG(afterMeal, value, Cleanup,/d' "$work/case/table.def"
 check "a value of Cleanup without a row" 1 \
-  "lang-items: 16 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 16 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: the value afterMeal of Cleanup has no row"
 
 fresh
 sed -i 's/^axis cleaning : ordered { none, rinse, wash }/axis cleaning : ordered { none, wash, rinse }/' \
   "$work/case/std/prelude.ozen"
 check "the values of cleaning in another order" 1 \
-  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: the rows of cleaning are not in the order of its declaration"
 
 fresh
 printf 'type StoveSpec {\n  burners: Count\n}\n' >> "$work/case/std/prelude.ozen"
 check "a type of the library named Spec without a row" 1 \
-  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list" \
+  "lang-items: 17 rows, 1 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale" \
   "not declared: the type StoveSpec has no row"
 
 fresh
 printf 'type StoveSpec {\n  burners: Count\n}\n' >> "$work/case/std/prelude.ozen"
 echo 'OZNI_LANG(StoveSpec, type, _, "the fields of a stove")' >> "$work/case/table.def"
 check "a type of the library named Spec with a row" 0 \
-  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list"
+  "lang-items: 18 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 fresh
 sed -i 's/^axis doneness : ordered { raw, done }/axis doneness : ordered { raw, par, done }/' "$work/case/std/prelude.ozen"
@@ -279,22 +279,22 @@ check "a value of an axis that the core does not read whole" 0 "$ok"
 fresh
 echo 'static bool f(Str name) { return str_is(name, "Hazard"); }' >> "$work/case/core/sema.c"
 check "a literal that names a definition" 1 \
-  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:7: "Hazard"'
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" 'sema.c:7: "Hazard"'
 
 fresh
 echo 'static bool f(Str name) { return str_is(name, "pureed") || str_is(name, "lessWaiting"); }' >> "$work/case/core/sema.c"
 check "literals that name an axis value and an enum value" 1 \
-  "lang-items: 17 rows, 0 not declared, 2 literals outside the table and the allow list" '"lessWaiting"'
+  "lang-items: 17 rows, 0 not declared, 2 literals outside the table and the allow list, 1 excused, 0 stale" '"lessWaiting"'
 
 fresh
 echo '#define SINK "Sink"' >> "$work/case/core/ozni.h"
 check "a literal in a header" 1 \
-  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" 'ozni.h:2: "Sink"'
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" 'ozni.h:2: "Sink"'
 
 fresh
 : > "$work/case/allow.txt"
 check "a literal that the allow list does not name" 1 \
-  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:6: "min"'
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 0 excused, 0 stale" 'sema.c:6: "min"'
 
 fresh
 echo 'static const char *text = "Hazard and \"Onion\" in a sentence";' >> "$work/case/core/sema.c"
@@ -352,12 +352,12 @@ check "empty-input" 2 "" "no row in"
 
 fresh
 printf 'OZNI_FIELD("ingredient", "kind", VALUE, "Vegetable", "")\n' > "$work/case/core/fields.def"
-check def-read 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" \
+check def-read 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" \
   'fields.def:1: "Vegetable"'
 
 fresh
 printf 'OZNI_ANNOTATION("slicing", PLAIN, OZNI_ARGS(OZNI_ONE("style", DECLARED, "CutStyle")), ON_LET)\n' > "$work/case/core/annotations.def"
-check def-literal-undeclared 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" \
+check def-literal-undeclared 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" \
   'annotations.def:1: "CutStyle"'
 
 fresh
@@ -376,11 +376,24 @@ check def-include 0 "$ok"
 fresh
 printf 'min ozni.h # the built-in function min, named in ozni.h only\n' > "$work/case/allow.txt"
 check allow-other-file 1 \
-  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list" 'sema.c:6: "min"'
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 0 excused, 1 stale" 'sema.c:6: "min"'
+check stale-lang-items-allow-named-file 1 \
+  "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 0 excused, 1 stale" \
+  'stale: '"$work"'/case/allow.txt:1: "min" is a string literal of no file it names'
 
 fresh
 printf 'min ozni.h sema.c # the built-in function min, named in ozni.h and sema.c\n' > "$work/case/allow.txt"
 check allow-own-file 0 "$ok"
+
+# A line whose literal no file it names (any file of the core, when it names none) holds is stale.
+fresh
+printf 'discard # the field discard of a part\n' >> "$work/case/allow.txt"
+check stale-lang-items-allow 1 "lang-items: 17 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 1 stale" \
+  'stale: '"$work"'/case/allow.txt:2: "discard" is a string literal of no file of the core'
+fresh
+echo 'static const char *label = "discard";' >> "$work/case/core/sema.c"
+printf 'discard # the field discard of a part, a literal but not a name of the library\n' >> "$work/case/allow.txt"
+check allow-literal-not-a-name 0 "lang-items: 17 rows, 0 not declared, 0 literals outside the table and the allow list, 1 excused, 0 stale"
 
 echo "test-check-lang-items: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
