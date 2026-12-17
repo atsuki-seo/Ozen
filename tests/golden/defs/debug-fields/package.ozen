@@ -1,0 +1,4 @@
+// debug fields and debug annotations read no file: this package is the input the API checks read.
+package tables {
+  version: "1.0.0"
+}
