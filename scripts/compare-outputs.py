@@ -288,7 +288,8 @@ def compare(base, new, run):
 
 
 INFO_ONLY = re.compile(r"^info-only ([A-Z]{3}[0-9]{3}(?:,[A-Z]{3}[0-9]{3})*):")
-EXCEPT = re.compile(r"^except (.+?): ")
+PATTERN_RULE = re.compile(r"^(?:except|mask) (.+?): ")
+SAME_DIFF = "same-diff: "
 STATUS_PARTS = {"status", "bundle status"}
 TEXT_INFO = re.compile(r"^info ([A-Z]{3}[0-9]{3}) ")
 TEXT_RESULT = re.compile(r"^(result \S+ errors=\d+ warnings=\d+ infos=)(\d+)$")
@@ -387,7 +388,7 @@ def infos_only(base, new, codes):
     return True
 
 
-def except_only(base, new, pattern):
+def equal_after(base, new, pattern, both):
     if "timeout" in base or "timeout" in new or set(base) != set(new):
         return False
     for part in base:
@@ -396,9 +397,35 @@ def except_only(base, new, pattern):
                 return False
             continue
         old = base[part].decode("utf-8", "surrogateescape")
+        if both:
+            old = pattern.sub("", old)
         if pattern.sub("", new[part].decode("utf-8", "surrogateescape")) != old:
             return False
     return True
+
+
+def difference(base, new, mask):
+    if "timeout" in base or "timeout" in new:
+        return None
+
+    def lines(data, part):
+        if data is None:
+            return ["(missing)"]
+        text = data.decode("utf-8", "surrogateescape")
+        return (mask.sub("", text) if mask is not None and part not in STATUS_PARTS else text).splitlines()
+
+    out = []
+    for part in sorted(set(base) | set(new)):
+        a, b = lines(base.get(part), part), lines(new.get(part), part)
+        if a == b:
+            continue
+        removed, added = [], []
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+            if tag != "equal":
+                removed += a[i1:i2]
+                added += b[j1:j2]
+        out.append((part, tuple(sorted(removed)), tuple(sorted(added))))
+    return tuple(out)
 
 
 def may_match_newline(pattern):
@@ -448,8 +475,44 @@ def may_match_newline(pattern):
     return walk(parsed, bool(parsed.state.flags & re.S))
 
 
+def pattern_of(text, n, bad):
+    try:
+        rx = re.compile(text)
+    except re.error as e:
+        fail(f"changed: line {n}: the regular expression {text!r} does not compile: {e}")
+    if rx.fullmatch(""):
+        bad.append(f"changed: line {n}: the regular expression {text!r} matches the empty text")
+        return None
+    if may_match_newline(text):
+        bad.append(f"changed: line {n}: the regular expression {text!r} may match a line break")
+        return None
+    return rx
+
+
+def rule_of(reason, n, bad):
+    for word in ("except", "mask"):
+        if not reason.startswith(word + " "):
+            continue
+        m = PATTERN_RULE.match(reason)
+        if m is None:
+            bad.append(f"changed: line {n}: want {word} REGEX: REASON")
+            return None
+        rx = pattern_of(m.group(1), n, bad)
+        if rx is None:
+            return None
+        if word == "mask" and reason[m.end():].startswith(SAME_DIFF):
+            return "same-diff", rx
+        return word, rx
+    m = INFO_ONLY.match(reason)
+    if m is not None:
+        return "info-only", set(m.group(1).split(","))
+    if reason.startswith(SAME_DIFF):
+        return "same-diff", None
+    return "plain", None
+
+
 def read_changed(path):
-    allowed, excepts, bad = {}, {}, []
+    allowed, seen, bad = {}, set(), []
     with open(path, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
             if not line.strip():
@@ -459,25 +522,18 @@ def read_changed(path):
                 bad.append(f"changed: line {n}: want CONTEXT | PATH | REASON")
                 continue
             key, reason = (parts[0], parts[1]), parts[2]
-            excepts.pop(key, None)
-            if reason.startswith("except "):
-                m = EXCEPT.match(reason)
-                if m is None:
-                    bad.append(f"changed: line {n}: want except REGEX: REASON")
-                    continue
-                try:
-                    rx = re.compile(m.group(1))
-                except re.error as e:
-                    fail(f"changed: line {n}: the regular expression {m.group(1)!r} does not compile: {e}")
-                if rx.fullmatch(""):
-                    bad.append(f"changed: line {n}: the regular expression {m.group(1)!r} matches the empty text")
-                    continue
-                if may_match_newline(m.group(1)):
-                    bad.append(f"changed: line {n}: the regular expression {m.group(1)!r} may match a line break")
-                    continue
-                excepts[key] = rx
-            allowed[key] = reason
-    return allowed, excepts, bad
+            if key in seen:
+                bad.append(f"changed: line {n}: {key[0]} | {key[1]} is written twice")
+                continue
+            seen.add(key)
+            rule = rule_of(reason, n, bad)
+            if rule is None:
+                continue
+            if rule[0] == "plain" and key[0] == "*":
+                bad.append(f"changed: line {n}: a line of every context needs except, info-only, same-diff or mask")
+                continue
+            allowed[key] = rule
+    return allowed, bad
 
 
 def usage_modes(program, env):
@@ -502,7 +558,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes; a reason 'except REGEX: ...' allows only an output that removing every match of REGEX from each part of the second build's output makes the first's")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes; a reason 'except REGEX: ...' allows only an output that removing every match of REGEX from each part of the second build's output makes the first's; a reason 'mask REGEX: ...' allows only outputs that removing every match of REGEX from each part of both builds' outputs makes equal; a reason 'same-diff: ...' allows only runs whose removed and added lines of each part, and exit status, are those of the first run the line takes in the order of context and path, and 'mask REGEX: same-diff: ...' masks first; a line of the context * needs one of these rules")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -519,7 +575,7 @@ def main():
     for p in programs:
         if not os.access(p, os.X_OK):
             fail(f"not a program: {p}")
-    allowed, excepts, bad = read_changed(a.changed) if a.changed else ({}, {}, [])
+    allowed, bad = read_changed(a.changed) if a.changed else ({}, [])
     work = tempfile.mkdtemp(prefix="compare-")
     try:
         tree = os.path.join(work, "tree")
@@ -550,7 +606,7 @@ def main():
 
         runs, read = plan_runs(a.inputs, tree)
         if read == 0:
-            print("compare: 0 contexts, 0 runs, 0 differ, 0 allowed, 0 stale")
+            print("compare: 0 contexts, 0 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed")
             return 1
         listed = subprocess.run(["bash", a.entries_script, *a.inputs], capture_output=True, text=True)
         expected = len([line for line in listed.stdout.splitlines() if line.strip()])
@@ -578,31 +634,40 @@ def main():
             lines = compare(*out, run)
             key = next((k for k in ((run.context, run.path), ("*", run.path), (run.context, "*"), ("*", "*"))
                         if k in allowed), None)
-            m = INFO_ONLY.match(allowed.get(key) or "")
+            kind, arg = allowed.get(key, (None, None))
             if not lines or key is None:
-                kind_ok = key is not None
-            elif m is not None:
-                kind_ok = infos_only(*out, set(m.group(1).split(",")))
-            elif key in excepts:
-                kind_ok = except_only(*out, excepts[key])
-            else:
-                kind_ok = True
-            return run, lines, key, kind_ok
+                return run, lines, key, key is not None
+            if kind == "info-only":
+                return run, lines, key, infos_only(*out, arg)
+            if kind in ("except", "mask"):
+                return run, lines, key, equal_after(*out, arg, both=kind == "mask")
+            if kind == "same-diff":
+                return run, lines, key, difference(*out, arg)
+            return run, lines, key, True
 
+        with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
+            results = list(ex.map(one, enumerate(runs), chunksize=8))
+        first = {}
+        for run, lines, key, verdict in results:
+            if lines and key is not None and allowed[key][0] == "same-diff":
+                order = (run.context, run.path)
+                if key not in first or order < first[key][0]:
+                    first[key] = order, verdict
         differ = allowed_n = 0
         found = set()
-        with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
-            for run, lines, key, kind_ok in ex.map(one, enumerate(runs), chunksize=8):
-                if not lines:
-                    continue
-                found.add(key)
-                if kind_ok:
-                    allowed_n += 1
-                    continue
-                differ += 1
-                print(f"differ: {run.context} | {run.path}")
-                for line in lines:
-                    print(line)
+        for run, lines, key, verdict in results:
+            if not lines:
+                continue
+            found.add(key)
+            if key is not None and allowed[key][0] == "same-diff":
+                verdict = verdict is not None and verdict == first[key][1]
+            if verdict:
+                allowed_n += 1
+                continue
+            differ += 1
+            print(f"differ: {run.context} | {run.path}")
+            for line in lines:
+                print(line)
         for rel in removed:
             found.update((k for k in allowed if k[0] == rel))
             if not any(k[0] == rel for k in allowed):
@@ -616,7 +681,9 @@ def main():
         contexts = len({r.context for r in runs})
         if not runs:
             print("compare: no context or no run")
-        print(f"compare: {contexts} contexts, {len(runs)} runs, {differ} differ, {allowed_n} allowed, {len(stale)} stale")
+        share = 100 * allowed_n / len(runs) if runs else 0
+        print(f"compare: {contexts} contexts, {len(runs)} runs, {differ} differ, {allowed_n} allowed, {len(stale)} stale, "
+              f"{share:.1f}% allowed")
         return 1 if differ or stale or bad or not runs or not contexts else 0
     finally:
         shutil.rmtree(work, ignore_errors=True)
