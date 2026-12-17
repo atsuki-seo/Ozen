@@ -2457,7 +2457,7 @@ traits and kinds for a `kind`, traits and vessels for a `vessel`.
 | `axes` | the axes whose state is tracked, such as `doneness, form, surface, temp` |
 | `initial` | the values at the start that are not the first value of their axis, such as `{ temp: chilled }` |
 | `leaves` | the dirt it leaves on what it touches |
-| `contains` | the share of each ingredient it is made of; a property it lacks is computed from them |
+| `contains` | the share of each ingredient it is made of, which may be a range (`0..100 %`); a property it lacks is computed from them, and it carries every allergen of them and is a hazard when one of them is |
 | `structural` | `true` for an ingredient that only holds others, such as `Mixture` and `Assembly` |
 | `props` | the properties below |
 | `estimates` | the data of the estimates, below |
@@ -2546,6 +2546,70 @@ axis `axisValue` (TYP013). A parameter `x: Rice<...>` takes an alias of `Rice`, 
 `concentration` counts the foods of an alias. An alias of a mixture or an assembly
 (`alias OnionSoup = Mixture<contains Onion>`) is `removedSyntax`: a dish names it, with the type
 as its `food` ([Dishes](#dishes)).
+
+A food of an alias with candidates is one of them, not known which. It meets a requirement only
+when every candidate meets it, and otherwise is `aliasCandidates` (TYP011), which names the
+first candidate that does not. It is a hazard when one candidate is, a property such as
+`unitWeight` takes the widest range over the candidates, and the diagnostics and the steps call
+it by the alias's name. A food made of several, such as minced meat of two kinds, is an
+`ingredient` with `contains`:
+
+<!-- file: cuts.ozen -->
+```ozen
+trait Marbled
+
+ingredient Lean : Meat, Hazard {
+  axes: doneness, browning, form, surface, temp
+  props { unitWeight: 100 g/pcs }
+}
+ingredient Rich : Meat, Marbled {
+  axes: doneness, browning, form, surface, temp
+  props { minDoneness: raw; unitWeight: 200..250 g/pcs }
+}
+ingredient Minced : Meat {
+  axes: doneness, browning, form, surface, temp
+  contains: { Rich: 0..100 %, Egg: 0..5 % }
+}
+
+alias Cut = Lean | Rich
+
+action render(x: Food<Marbled>) -> x<doneness: done> {
+  uses hands, HeatSource<stovetop>, FryingPan
+  takes 5 min
+}
+
+recipe platter {
+  ingredients {
+    a: Cut 1 pcs
+    b: Cut 1 pcs
+    minced: Minced 200 g
+    salt: 1 g
+  }
+  let dish = season([a |> render, b |> cut(slice, 2 mm), minced], with: salt)
+}
+```
+
+<!-- run: ozen debug steps cuts.ozen -->
+```text
+recipe platter
+  a : Cut 1 pcs
+  b : Cut 1 pcs
+  minced : Minced 200 g with Allergen<egg>, Hazard
+  salt : Salt 1 g
+  %1 = render(a) : Cut<doneness: done> 1 pcs
+  %2 = cut(b, slice, 2 mm) : Cut<form: pieces(slice, 2 mm)> 1 pcs
+  %3 = combine([%1, %2, minced]) : Mixture<contains Cut<doneness: done>, contains Cut<form: pieces(slice, 2 mm)>, contains Minced> 400..700 g with Allergen<egg>, Hazard
+  %4 = season(%3, with: salt) : Mixture<contains Cut<doneness: done, surface has coated(Salt)>, contains Cut<form: pieces(slice, 2 mm), surface has coated(Salt)>, contains Minced<surface has coated(Salt)>> 401..701 g with Allergen<egg>, Hazard
+info SCH009 criticalPath cuts.ozen:23:8-23:15 args=["330 s"]: critical path
+error SAF001 undercooked cuts.ozen:30:14-30:78 args=["Cut", "raw"]: undercooked
+error SAF001 undercooked cuts.ozen:30:14-30:78 args=["Minced", "raw"]: undercooked
+error TYP011 aliasCandidates cuts.ozen:30:22-30:23 args=["render", "x", "a", "Lean"]: alias candidates
+result error errors=3 warnings=0 infos=1
+```
+
+`Lean` is not `Marbled`, so `render` refuses a `Cut`. The raw `Cut` is undercooked because
+`Lean` is a hazard, and the two pieces weigh 100 to 250 g each. `Minced` carries the egg's
+allergen and hazard.
 
 **`dimension`** and **`unit`**: `dimension Energy` declares a dimension, and
 `unit kcal : Energy = base` its base unit. `unit min : Time = 60 s` declares a unit of a
