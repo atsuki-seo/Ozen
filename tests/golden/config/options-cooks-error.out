@@ -1,0 +1,7 @@
+error SAF004 allergen options-cooks-error.ozen:6:5-6:37 args=["milk", "milk"]: allergen
+error TYP015 type options-cooks-error.ozen:10:10-10:15 args=["Quantity", "String"]: type
+result error errors=2 warnings=0 infos=0
+exit 1
+error SAF004 allergen options-cooks-error.ozen:6:5-6:37 args=["milk", "milk"]: allergen
+result error errors=1 warnings=0 infos=0
+exit 1

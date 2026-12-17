@@ -1,0 +1,12 @@
+// args: check --options today
+// args: check --options today --allow type
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options today {
+  cooks: "two"
+  diners: [Diner { allergies: [milk] }]
+}
