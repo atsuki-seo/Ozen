@@ -3,12 +3,15 @@
 ingredient Okra : Vegetable {
   axes: doneness, form, surface, temp
   axes: doneness, form, surface, temp
-  initial: { temp: room
+  initial: { temp: room }
 }
 recipe okra {
   ingredients {
     okra: Okra 3 pcs
     okra: Okra 4 pcs
   }
-  let sliced = okra |> cut(slice, 5 mm
+  let sliced = okra |> cut(slice, 5 mm)
+}
+recipe broken {
+  let cooked = simmer(
 }
