@@ -1,0 +1,4 @@
+recipe porkSlices @allow(unexpectedToken) {
+  ingredients { pork: 200 g }
+  let sliced = cut(pork, style: slice) 2
+}

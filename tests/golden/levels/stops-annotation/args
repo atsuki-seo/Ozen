@@ -1,0 +1,7 @@
+check annotated.ozen
+check options.ozen
+check --options home options.ozen
+check --max-nodes 5 --options home limits.ozen
+check --max-depth 2 --options home limits.ozen
+check --max-steps 1 --options home limits.ozen
+check --max-steps 1 limits.ozen

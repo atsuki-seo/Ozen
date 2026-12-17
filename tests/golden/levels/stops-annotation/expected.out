@@ -1,0 +1,21 @@
+error SYN003 unexpectedToken annotated.ozen:3:40-3:41 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken options.ozen:3:12-3:13 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error SYN003 unexpectedToken options.ozen:3:12-3:13 args=["2"]: unexpected token
+result error errors=1 warnings=0 infos=0
+exit 1
+error MAC003 nodeLimit limits.ozen:2:11-2:11 args=["5"]: node limit
+result error errors=1 warnings=0 infos=0
+exit 1
+error MAC002 depthExceeded limits.ozen:6:33-6:38 args=["2"]: depth exceeded
+result error errors=1 warnings=0 infos=0
+exit 1
+error MAC001 fuelExhausted limits.ozen:6:16-6:19 args=["1"]: fuel exhausted
+result error errors=1 warnings=0 infos=0
+exit 1
+error MAC001 fuelExhausted limits.ozen:6:16-6:19 args=["1"]: fuel exhausted
+result error errors=1 warnings=0 infos=0
+exit 1
