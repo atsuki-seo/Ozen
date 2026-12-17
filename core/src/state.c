@@ -37,7 +37,7 @@ void ozni_sema_food_axes(sema *s, food *f) {
   ozni_index init_rec = initial != 0 ? nd(s, file, initial)->first : 0;
   for (ozni_index v = axes != 0 ? nd(s, file, axes)->first : 0; v != 0; v = nd(s, file, v)->next) {
     const ozni_node *an = nd(s, file, v);
-    if (an->kind != OZNI_N_Name) {
+    if (an->kind != OZNI_N_Name || !ozni_key_first(s->pr, file, nd(s, file, axes)->first, v)) {
       continue;
     }
     ozni_index afile, anode;
@@ -69,7 +69,8 @@ void ozni_sema_food_axes(sema *s, food *f) {
     if (init_rec != 0 && nd(s, file, init_rec)->kind == OZNI_N_Record) {
       for (ozni_index e = nd(s, file, init_rec)->first; e != 0; e = nd(s, file, e)->next) {
         const ozni_node *en = nd(s, file, e);
-        if (en->text == an->text && en->first != 0 && nd(s, file, en->first)->kind == OZNI_N_Name) {
+        if (en->text == an->text && en->first != 0 && nd(s, file, en->first)->kind == OZNI_N_Name &&
+            ozni_key_first(s->pr, file, nd(s, file, init_rec)->first, e)) {
           st->value = nd(s, file, en->first)->text;
         }
       }
@@ -766,7 +767,7 @@ static void leaf_effects(sema *s, food *f, ozni_index afile, ozni_index output_t
     ozni_index alt = nd(s, afile, ta)->first;
     for (ozni_index a = alt != 0 ? nd(s, afile, alt)->first : 0; a != 0; a = nd(s, afile, a)->next) {
       const ozni_node *an = nd(s, afile, a);
-      if (an->kind != OZNI_N_StateArg || an->first == 0) {
+      if (an->kind != OZNI_N_StateArg || an->first == 0 || !ozni_key_first(s->pr, afile, nd(s, afile, alt)->first, a)) {
         continue;
       }
       axis_state *st = nullptr;
@@ -1444,7 +1445,8 @@ static bool value_reachable(sema *s, ozni_index axis, ozni_index wanted) {
         for (ozni_index e = rec != 0 && nd(s, m->file, rec)->kind == OZNI_N_Record ? nd(s, m->file, rec)->first : 0;
              e != 0; e = nd(s, m->file, e)->next) {
           const ozni_node *en = nd(s, m->file, e);
-          if (en->text == axis && en->first != 0 && nd(s, m->file, en->first)->text == wanted) {
+          if (en->text == axis && en->first != 0 && nd(s, m->file, en->first)->text == wanted &&
+              ozni_key_first(s->pr, m->file, nd(s, m->file, rec)->first, e)) {
             return true;
           }
         }
@@ -1478,7 +1480,8 @@ static void check_contradictions(sema *s, ozni_index mi, ozni_index axis, ozni_i
         ozni_index alt = nd(s, m->file, ta)->first;
         for (ozni_index a = alt != 0 ? nd(s, m->file, alt)->first : 0; a != 0; a = nd(s, m->file, a)->next) {
           const ozni_node *an = nd(s, m->file, a);
-          if (an->kind != OZNI_N_StateArg || an->text != axis || an->first == 0) {
+          if (an->kind != OZNI_N_StateArg || an->text != axis || an->first == 0 ||
+              !ozni_key_first(s->pr, m->file, nd(s, m->file, alt)->first, a)) {
             continue;
           }
           ozni_index v = nd(s, m->file, an->first)->text;
@@ -1518,7 +1521,7 @@ void ozni_sema_check_axes(sema *s) {
           continue;
         }
         bool set_axis = str_is(S(s, n->text2), "set");
-        if ((!first || set_axis) && !ozni_key_named_before(&s->pr->asts[m->file], n->first, v) &&
+        if ((!first || set_axis) && ozni_key_first(s->pr, m->file, n->first, v) &&
             !value_reachable(s, n->text, vn->text)) {
           ozni_str args[3] = {{"unreachable", 11}, S(s, n->text), S(s, vn->text)};
           diag_node(s, OZNI_D_TYP_axisDefinition, m->file, vn, args, 3);
@@ -1615,7 +1618,8 @@ static ozni_node_kind output_kind(sema *s, ozni_index file, ozni_index anode, co
 static bool uses_vessel(sema *s, ozni_index file, ozni_index holder) {
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
-    for (ozni_index r = cn->kind == OZNI_N_Uses ? cn->first : 0; r != 0; r = nd(s, file, r)->next) {
+    bool first = cn->kind == OZNI_N_Uses && ozni_key_first(s->pr, file, nd(s, file, holder)->first, c);
+    for (ozni_index r = first ? cn->first : 0; r != 0; r = nd(s, file, r)->next) {
       if (nd(s, file, r)->kind == OZNI_N_TypeRef && str_is(S(s, nd(s, file, r)->text), LANG(Vessel))) {
         return true;
       }
@@ -1688,10 +1692,13 @@ typedef struct {
   ozni_index file, node;
 } decl_at;
 
+// An action's `leaves:` lines are keyed by their dirt and target, so each is a member of its own.
 static ozni_index next_member(sema *s, decl_at d, ozni_index c, ozni_node_kind kind, const char *field) {
+  bool lines = field != nullptr && ozni_strcmp(field, "leaves") == 0;
   for (c = c == 0 ? nd(s, d.file, d.node)->first : nd(s, d.file, c)->next; c != 0; c = nd(s, d.file, c)->next) {
     const ozni_node *cn = nd(s, d.file, c);
-    if (cn->kind == kind && (field == nullptr || str_is(S(s, cn->text), field))) {
+    if (cn->kind == kind && (field == nullptr || str_is(S(s, cn->text), field)) &&
+        (lines || ozni_key_first(s->pr, d.file, nd(s, d.file, d.node)->first, c))) {
       return c;
     }
   }
@@ -1848,11 +1855,11 @@ void ozni_sema_check_medium_fields(sema *s, ozni_index file, ozni_index anode) {
     }
   }
   for (ozni_index c = nd(s, file, anode)->first; c != 0; c = nd(s, file, c)->next) {
-    if (!medium_field(s, nd(s, file, c))) {
+    if (!medium_field(s, nd(s, file, c)) || !ozni_key_first(s->pr, file, nd(s, file, anode)->first, c)) {
       continue;
     }
     for (ozni_index v = nd(s, file, c)->first; v != 0; v = nd(s, file, v)->next) {
-      if (nd(s, file, v)->kind != OZNI_N_Name) {
+      if (nd(s, file, v)->kind != OZNI_N_Name || !ozni_key_first(s->pr, file, nd(s, file, c)->first, v)) {
         continue;
       }
       ozni_index param = 0;
@@ -2004,7 +2011,7 @@ static void check_state_call(sema *s, ozni_index file, ozni_index anode, const o
       ozni_str name = S(s, nd(s, file, v->first)->text);
       diag_node(s, OZNI_D_NAM_arity, file, nd(s, file, arg), &name, 1);
     } else if (slot < 64 && (filled >> slot & 1) != 0) {
-      if (!ozni_key_named_before(&s->pr->asts[file], nd(s, file, v->first)->next, arg)) {
+      if (ozni_key_first(s->pr, file, nd(s, file, v->first)->next, arg)) {
         ozni_str args[2] = {S(s, nd(s, file, v->first)->text), S(s, nd(s, xf, param)->text)};
         diag_node(s, OZNI_D_NAM_duplicateArgument, file, nd(s, file, arg), args, 2);
       }

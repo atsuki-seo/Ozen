@@ -79,7 +79,7 @@ static const field_key field_keys[] = {
 };
 
 typedef struct walk {
-  ozni_project *pr;
+  const ozni_project *pr;
   ozni_index file;
   const ozni_ast *ast;
 } walk;
@@ -143,15 +143,31 @@ void ozni_key_twice(ozni_ctx *c, ozni_span at, ozni_str owner, ozni_str written_
   }
 }
 
-bool ozni_key_named_before(const ozni_ast *ast, ozni_index first, ozni_index arg) {
-  const ozni_node *an = ozni_node_get(ast, arg);
-  for (ozni_index a = first; a != 0 && a != arg; a = ozni_node_get(ast, a)->next) {
-    const ozni_node *n = ozni_node_get(ast, a);
-    if (n->kind == an->kind && n->text == an->text) {
-      return true;
+// A type argument is keyed by its axis written with `:` and by its whole text with `has`; `>=`, `<=`, `!=` and
+// `lacks` make no key. Any other child is keyed by its kind and name.
+static bool sibling_key(const walk *w, ozni_index child, key *out) {
+  const ozni_node *c = nd(w, child);
+  if (c->kind != OZNI_N_StateArg) {
+    *out = (key){text(w, c->text), false};
+    return true;
+  }
+  ozni_str op = text(w, c->text2);
+  *out = is(op, "has") ? (key){written(w, c), true} : (key){text(w, c->text), false};
+  return is(op, ":") || is(op, "has");
+}
+
+bool ozni_key_first(const ozni_project *pr, ozni_index file, ozni_index first, ozni_index child) {
+  walk w = {.pr = pr, .file = file, .ast = &pr->asts[file]};
+  key k, ek;
+  if (!sibling_key(&w, child, &k)) {
+    return true;
+  }
+  for (ozni_index e = first; e != 0 && e != child; e = nd(&w, e)->next) {
+    if (nd(&w, e)->kind == nd(&w, child)->kind && sibling_key(&w, e, &ek) && same_key(ek, k)) {
+      return false;
     }
   }
-  return false;
+  return true;
 }
 
 static const field_key *field_row(const char *owner, ozni_str name) {

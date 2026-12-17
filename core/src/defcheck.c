@@ -199,7 +199,7 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
     while (named && p < np && params[p]->text != an->text) {
       p++;
     }
-    if (named && p < np && (taken >> p & 1) != 0 && !ozni_key_named_before(&k->pr->asts[k->file], first->first, a)) {
+    if (named && p < np && (taken >> p & 1) != 0 && ozni_key_first(k->pr, k->file, first->first, a)) {
       ozni_key_twice(k->pr->c, (ozni_span){k->file, an->span.start, an->span.end}, text(k, own(k, ref)->text),
                      text(k, an->text));
       continue;
@@ -1473,17 +1473,28 @@ static ozni_str target_name(const checker *k, ozni_index node, annotation_target
   return n->kind != OZNI_N_Plate && n->text != 0 ? text(k, n->text) : word(target_words[on]);
 }
 
-static void annotated_twice(checker *k, ozni_index node, ozni_index at, annotation_target on) {
+static bool repeated(checker *k, ozni_index node, ozni_index at) {
   bool renamed;
   const annotation_row *row = annotation_row_of(k, at, &renamed);
   for (ozni_index e = own(k, node)->first; row != nullptr && e != at; e = own(k, e)->next) {
     const annotation_row *before = own(k, e)->kind == OZNI_N_Annotation ? annotation_row_of(k, e, &renamed) : nullptr;
     if (before != nullptr && repeats(k, row, at, before, e)) {
-      ozni_key_twice(k->pr->c, (ozni_span){k->file, own(k, at)->span.start, own(k, at)->span.end},
-                     target_name(k, node, on), text(k, own(k, at)->text));
-      return;
+      return true;
     }
   }
+  return false;
+}
+
+static void annotated_twice(checker *k, ozni_index node, ozni_index at, annotation_target on) {
+  if (repeated(k, node, at)) {
+    ozni_key_twice(k->pr->c, (ozni_span){k->file, own(k, at)->span.start, own(k, at)->span.end},
+                   target_name(k, node, on), text(k, own(k, at)->text));
+  }
+}
+
+bool ozni_annotation_first(ozni_project *pr, ozni_index mod, ozni_index file, ozni_index node, ozni_index at) {
+  checker k = {.pr = pr, .mod = mod, .file = file};
+  return !repeated(&k, node, at);
 }
 
 static void annotated(checker *k, ozni_index node, ozni_index parent, bool props, bool record, uint32_t depth) {

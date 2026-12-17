@@ -248,6 +248,9 @@ static void load_manifest(ozni_project *pr, ozni_index file, const char *prefix,
   for (ozni_index i = d->first; i != 0; i = node(pr, file, i)->next) {
     const ozni_node *f = node(pr, file, i);
     ozni_str name = str_of(c, f->text);
+    if (f->kind == OZNI_N_Field && !ozni_key_first(pr, file, d->first, i)) {
+      continue;
+    }
     if (f->kind == OZNI_N_Field && str_eq(name, "version")) {
       pkg.version = string_value(pr, file, i);
       version v;
@@ -325,6 +328,9 @@ static void load_bundle(ozni_project *pr, ozni_index file) {
     for (ozni_index k = b->first; k != 0; k = node(pr, file, k)->next) {
       const ozni_node *f = node(pr, file, k);
       ozni_str name = str_of(c, f->text);
+      if (!ozni_key_first(pr, file, b->first, k)) {
+        continue;
+      }
       if (f->kind == OZNI_N_BundleFrom) {
         version v;
         ozni_str ver = f->text2 != 0 ? str_of(c, f->text2) : (ozni_str){"", 0};
@@ -851,7 +857,8 @@ static void check_requires(ozni_project *pr) {
   for (ozni_index e = rec != 0 ? node(pr, root->file, rec)->first : 0; e != 0; e = node(pr, root->file, e)->next) {
     const ozni_node *en = node(pr, root->file, e);
     const ozni_node *val = en->first != 0 ? node(pr, root->file, en->first) : nullptr;
-    if (en->kind != OZNI_N_Entry || val == nullptr || val->kind != OZNI_N_String) {
+    if (en->kind != OZNI_N_Entry || val == nullptr || val->kind != OZNI_N_String ||
+        !ozni_key_first(pr, root->file, node(pr, root->file, rec)->first, e)) {
       continue;
     }
     ozni_str want = str_of(c, val->text);
@@ -1435,7 +1442,7 @@ static void resolve_stmt(walker *w, ozni_index file, ozni_index i) {
       }
     }
     for (ozni_index c = n->first; c != 0; c = node(w->pr, file, c)->next) {
-      if (node(w->pr, file, c)->kind == OZNI_N_BindName && !ozni_key_named_before(&w->pr->asts[file], n->first, c)) {
+      if (node(w->pr, file, c)->kind == OZNI_N_BindName && ozni_key_first(w->pr, file, n->first, c)) {
         bind(w, node(w->pr, file, c)->text, file, node(w->pr, file, c), false);
       }
     }
@@ -1571,7 +1578,7 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
 static void bind_params(walker *w, ozni_index file, ozni_index d) {
   for (ozni_index c = node(w->pr, file, d)->first; c != 0; c = node(w->pr, file, c)->next) {
     const ozni_node *cn = node(w->pr, file, c);
-    if (cn->kind == OZNI_N_Param && !ozni_key_named_before(&w->pr->asts[file], node(w->pr, file, d)->first, c)) {
+    if (cn->kind == OZNI_N_Param && ozni_key_first(w->pr, file, node(w->pr, file, d)->first, c)) {
       bind(w, cn->text, file, cn, true);
     }
   }

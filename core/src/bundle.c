@@ -801,7 +801,8 @@ char *ozni_unbundle_text(const ozni_allocator *a, const ozni_limits *lim, const 
     if (n->kind == OZNI_N_Bundle && bundle_node == 0) {
       bundle_node = i;
       for (ozni_index k = n->first; k != 0; k = un_nd(&u, k)->next) {
-        if (un_nd(&u, k)->kind == OZNI_N_BundleFrom && u.nfrom < 64) {
+        if (un_nd(&u, k)->kind == OZNI_N_BundleFrom && u.nfrom < 64 &&
+            un_from(&u, str_of(u.c, un_nd(&u, k)->text)) == NONE) {
           u.froms[u.nfrom++] = k;
         }
       }

@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
+#include "keys.h"
 #include "lang.h"
 #include "limit.h"
 #include "resolve.h"
@@ -725,9 +726,9 @@ bool ozni_sema_mass_split(sema *s, const food *f, ozni_index kfile, ozni_index k
 void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, ozni_index dish, const food *f,
                                    ozni_index file, const ozni_node *at) {
   ozni_index section = 0;
-  for (ozni_index c = nd(s, dfile, dish)->first; c != 0; c = nd(s, dfile, c)->next) {
+  for (ozni_index c = nd(s, dfile, dish)->first; c != 0 && section == 0; c = nd(s, dfile, c)->next) {
     const ozni_node *cn = nd(s, dfile, c);
-    section = cn->kind == OZNI_N_Section && str_is(S(s, cn->text), "concentration") ? c : section;
+    section = cn->kind == OZNI_N_Section && str_is(S(s, cn->text), "concentration") ? c : 0;
   }
   if (section == 0 || nd(s, dfile, section)->first == 0 || f == nullptr) {
     return;
@@ -737,8 +738,8 @@ void ozni_sema_check_concentration(sema *s, ozni_index name, ozni_index dfile, o
     const ozni_node *key = nd(s, dfile, c);
     ozni_qty want;
     ozni_ival sums[3], share;
-    if (concentration_key(s, dfile, key, &want) && ozni_sema_mass_split(s, f, dfile, c, sums) &&
-        share_of(sums[0], sums[1], sums[2], &share)) {
+    if (ozni_key_first(s->pr, dfile, nd(s, dfile, section)->first, c) && concentration_key(s, dfile, key, &want) &&
+        ozni_sema_mass_split(s, f, dfile, c, sums) && share_of(sums[0], sums[1], sums[2], &share)) {
       judge_share(s, name, dfile, key, share, want.v, file, at);
     }
   }
