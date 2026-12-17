@@ -6,3 +6,4 @@
 # ancestor of HEAD, so the commit after a release tag removes the lines the tag made stale.
 833aafaf60be5a0fedd6bf599559203b593d7dff cannot fail first because the goldens pin the printed lines of debug fields and debug annotations, which the new columns of the tables must leave as they are
 f1fc5314583b4a683be317368a1204b4cf083ff4 cannot fail first because these goldens pin outputs that the one check of keys written twice must leave unchanged
+00652f97f62f4f6a7819f87af863955672f9b74c cannot fail first because an annotation or options block already left a stop unrelaxed at the range start, and this golden pins that the category rows keep it so
