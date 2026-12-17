@@ -3,7 +3,7 @@
 - 作成日: 2026-11-02
 - 種類: **洗い出し**（実装計画ではない）。ここで候補と順番を決め、決まったものから `verifiable-plan` で実装計画（`plans/ozen-<slug>.md`、`G-*` のゴールつき）を別に作る。
 - 要求: 人と AI がレシピを書く・直す（AI に任せて書かせる「VibeCoding」を含む）ときに、効率よく、ストレスなく進められるよう、Ozen が提供すべきものを計画したい（2026-11-02、ユーザーがチャットで依頼）。
-- 確かめた事実: 2026-11-02 に `18e8e43` のファイルを読み、`build/core-gcc-release/ozen` で間違いを入れたレシピを検査して確かめた（§2・§3）。2026-11-03 に `47292bc`（利用者のフィードバックの計画を実装した後）からビルドし直し、§3 の例と、二重消費・構文エラー・`--lang ja`・`--help` の出力が変わっていないことを確かめた。
+- 確かめた事実: 2026-11-02 に `18e8e43` のファイルを読み、`build/core-gcc-release/ozen` で間違いを入れたレシピを検査して確かめた（§2・§3）。2026-11-03 に `47292bc`（利用者のフィードバックの計画を実装した後）からビルドし直し、§3 の例と、二重消費・構文エラー・`--lang ja`・`--help` の出力が変わっていないことを確かめた。 On 2026-12-17 plan G (`plans/ozen-docs-one-place.md`, P3-3) took §2 and §3 again at `89c13aef` (`ozen 0.8.0`, after plan 8's release) and added the section "State at 0.8.0"; §3's example is now checked by `scripts/check-readme-example.sh --readme plans/ozen-authoring-support.md`.
 - 番号: 候補は **C1** から、決めることは **Q1** から付ける。既存の計画の D・S の番号とは別で、実装計画にするときに D・S の番号を振り直す。
 
 ---
@@ -22,19 +22,20 @@
 | 領域 | 今あるもの | 場所 |
 | --- | --- | --- |
 | 診断の形 | コード・名前・重さ・span・引数・関連する位置・直し方の候補。`--format json` と `--format sarif` | `ozen check`、`schemas/result.schema.json` |
-| 直し方の候補 | 一部の診断に文字列で付く（例 `peel(onion)`）。テキストでは `--fixes` で表示 | `core/src/sema.c` ほか |
-| 診断の文面 | `phrases/ja.ftl`・`en.ftl` に `diag-*` が約 110 件。レンダラーの `diagText` が使う | `renderers/lib/names.mjs` |
-| 重さの設定 | `--allow`・`--warn`・`--deny`・`--strict`、`@allow`・`@expect` など | concept §6.1 |
-| 文章に戻す | `ozen render --kind recipe\|schedule\|shopping\|html` | `renderers/` |
+| 直し方の候補 | A string on one diagnostic only, `TYP006 stateRequired` (as `peel(onion)`); the text output shows it with `--fixes` | `core/src/state.c` (`suggest_fix`) |
+| 診断の文面 | `diag-*` phrases: 170 in each of `phrases/ja.ftl` and `en.ftl`, one for each row of `core/src/diag_codes.def`; the renderer's `diagText` uses them, `ozen check` does not | `renderers/lib/names.mjs` |
+| 重さの設定 | `--allow`・`--warn`・`--deny`・`--strict`、`@allow`・`@expect` など | `reference/language.md` (sections "Options and diners" and "Annotations"), `cli/README.md` ("Check levels") |
+| 文章に戻す | `ozen render --kind recipe\|schedule\|shopping\|html\|settings` | `renderers/` |
 | 中を見る | `ozen debug ast\|definitions\|steps\|ir\|schedule\|embedded-std` ほか | `cli/src/main.c` |
 | 構文エラーの回復 | 1 回の検査で複数の構文エラーを出す | `golden/syntax/recover-multiple` |
 | 出力の安定 | 同じ入力なら同じ出力（golden で比較） | `tests/` |
-| エディタ連携 | なし。LSP・構文ハイライトは concept §12 で後回し | — |
+| エディタ連携 | None. LSP and syntax highlighting were deferred by the concept's scope (its list "Deferred" in `docs/concept.md` at `v0.8.0`) | — |
 
 ## 3. 今のつまずき（実際に試した例）
 
 次のレシピには間違いが 2 つある（玉ねぎの皮をむいていない、`simmer` を `simer` と打ち間違えた）。
 
+<!-- file: a.ozen -->
 ```ozen
 recipe soup(servings: 2) {
   ingredients {
@@ -46,23 +47,25 @@ recipe soup(servings: 2) {
 }
 ```
 
+<!-- run: ozen check a.ozen -->
 ```text
-warning LIN005 unusedValue a.ozen:3:5-3:10 args=["water", "Water"]: unused value
+info SCH009 criticalPath a.ozen:1:8-1:12 args=["180 s"]: critical path
+error LIN006 unended a.ozen:3:5-3:10 args=["water", "Water"]: unended
 error TYP006 stateRequired a.ozen:6:18-6:23 args=["cut", "x", "onion"]: state required
 error NAM001 undefined a.ozen:7:14-7:19 args=["simer"]: undefined
-result error errors=2 warnings=1 infos=0
+result error errors=3 warnings=0 infos=1
 ```
 
 ここから見えるつまずき:
 
-1. **文面が短く英語だけ**: 「state required」「undefined」だけで、何をすればよいかが書いていない。`phrases/ja.ftl` には「cut の x に、onion は今の状態では渡せません」があるのに、`ozen check` は使わない。`--lang ja` も効かない。
+1. **文面が短く英語だけ**: 「state required」「undefined」だけで、何をすればよいかが書いていない。`phrases/ja.ftl` には「cut の x に、onion は今の状態では渡せません」があるのに、`ozen check` は使わない。 `ozen check --lang ja` exits 2 with `cli: --lang applies to render only`.
 2. **似た名前を出さない**: `simer` に「`simmer` ではありませんか」と言わない。
-3. **余計な診断が連鎖する**: `simer` が分からないせいで、`water` に「使われない値」の警告が出る。直すべきは 1 か所なのに 3 件に見える。
+3. **余計な診断が連鎖する**: because `simer` is unknown, `water` is never used, and at 0.8.0 that is the error `LIN006 unended`, not a warning: two mistakes give three errors.
 4. **直し方の候補がどこをどう直すかを言わない**: 候補は `peel(onion)` という文字列だけで、置き換える範囲がない。しかも書き方が `onion |> peel` ではなく関数呼び出しの形で、サンプルの書き方と合わない。
 5. **関連する位置が空**: 同じ水を 2 回使う（`LIN001 doubleUse`）と、2 回目の位置だけが出て、1 回目の位置が出ない。
 6. **構文エラーが期待した記号を言わない**: `boil(water 3 min)` は「unexpected token 3」で、「`,` が要ります」とは言わない。
 7. **テキスト出力にソースの抜粋がない**: 行と列の数字だけで、どこを指すかを目で追えない。
-8. **`--help` がない**: `ozen --help` は「unknown option」になる。
+8. **`--help` がない**: done since this list was written (C11): `ozen --help` prints the usage. Each command's `--help` (`ozen check --help`) prints that same usage, not one of its own.
 9. **書く前に調べる手段が少ない**: `std` の動作と、それぞれに要る状態・できる状態を一覧で引くコマンドがない（`debug embedded-std` は `std` のソースそのもの）。
 10. **エディタの助けがない**: 補完・ホバー・その場の診断がない。
 
@@ -146,7 +149,7 @@ AI との往復は、すでに JSON の診断で回る。足りないのは診�
 
 | ID | 問い | 推奨 | 決定 |
 | --- | --- | --- | --- |
-| Q1 | concept §12 で後回しにした LSP・構文ハイライトを、範囲に戻すか | 戻す。ただし第 3 弾にする | 推奨どおり（2026-11-02） |
+| Q1 | Whether to bring back LSP and syntax highlighting, which the concept's scope deferred (its list "Deferred" in `docs/concept.md` at `v0.8.0`) | 戻す。ただし第 3 弾にする | 推奨どおり（2026-11-02） |
 | Q2 | `ozen check` の文面の既定の言語 | 英語のまま。`--lang ja` で日本語 | 推奨どおり（2026-11-02） |
 | Q3 | 直し方の候補を自動で当てる範囲 | 1 つに決まる候補だけ。`SAF` の直しは当てない | 推奨どおり（2026-11-02） |
 | Q4 | AI 向けの手引き（C13）の置き場所と形 | `ozen doc --all` で生成し、`docs/` に生成物として置く | `plans/ozen-dev-environment.md` へ移す（EQ3〜EQ5）。2026-11-03 に、手引きは英語だけに狭めた（`plans/ozen-dev-setup.md` の §1） |
@@ -165,3 +168,42 @@ AI との往復は、すでに JSON の診断で回る。足りないのは診�
 
 1. ~~§6 の Q1〜Q7 を決める。~~ 2026-11-02〜03 に決めた。文書と開発環境の構成は `plans/ozen-dev-environment.md` と `plans/ozen-dev-setup.md` で決めた。
 2. `plans/ozen-dev-setup.md` の実装が終わった後（Q7）、第 1 弾を `verifiable-plan` で英語の実装計画にする（`plans/ozen-diagnostics-clarity.md` など）。
+
+## State at 0.8.0
+
+Each candidate's state, taken on 2026-12-17 at `89c13aef` (`ozen 0.8.0`, estimates `0.4.0`) with
+`build/core-gcc-release/ozen`: the structure review's findings, run again. The probes are §3's recipe (`a.ozen`), a
+double use of `water` (`p14`), `boil(water 3 min)` (`p15`), a `type HomeOptions : Options` with a field and a `check`
+(`p16`) and `cut(peel(onion), slice, 3 mm)` with `carrot |> _` (`p17`); they are kept outside the repository. A state is
+`done`, `partly done`, `applies` (still wanted and not made) or `decided not to make`.
+
+| C | State | Evidence |
+| --- | --- | --- |
+| C1 | applies | `simer` gives `NAM001 undefined` and nothing more (§3) |
+| C2 | applies | `water` after the unknown `simer` is now the error `LIN006 unended`, so the cascade is worse: three errors (§3) |
+| C3 | partly done | `TYP039 duplicateAction` gives the earlier action as a related span, and `TYP006` inside a `make` a `via` span (`tests/golden/stages/make-trail-json.out`); `LIN001 doubleUse` gives `related: []` (`p14`) |
+| C4 | applies | `ozen check --lang ja` exits 2 (`cli: --lang applies to render only`); the 170 `diag-*` phrases are used only by the renderer |
+| C5 | applies | the text output has no source line and no marks |
+| C6 | applies | `boil(water 3 min)` gives `SYN003 unexpectedToken` with `args=["3"]` only (`p15`) |
+| C7 | applies | no `ozen explain` (it prints the usage, exit 2); `reference/diagnostics.md` gives each code's severity and message, with no bad or fixed example |
+| C8 | applies | a fix is a string (`schemas/result.schema.json`, `fixes.items` of type `string`), with no range |
+| C9 | applies | no `ozen fix` (the usage, exit 2) and no `--apply-fixes` (`unknown option`) |
+| C10 | applies | the one fix is written as a call, `peel(onion)` (§3 with `--fixes`) |
+| C11 | done | `ozen --help` prints the usage (exit 0); a command's `--help` prints the same usage |
+| C12 | applies | no `ozen doc` (the usage, exit 2); `reference/std.md`, generated, lists the std's actions with their parameters, required states and results |
+| C13 | done | `reference/ai-guide.md` (moved to `plans/ozen-dev-environment.md`, Q4) |
+| C14 | applies | `carrot \|> _` gives `NAM001 undefined` for `_` (`p17`) |
+| C15 | partly done | `ozen debug ir` prints each step's input and output types; no list of each value's type, and `--emit types` lists the fields of the kitchen, the options, the equipment and the vessels, not the values |
+| C16 | applies | no command compares two versions of a recipe as text |
+| C17 | applies | `ozen check --watch` is `unknown option` (exit 2) |
+| C18 | applies | no `ozen fmt` (the usage, exit 2) |
+| C19 | applies | `cut(peel(onion), slice, 3 mm)` gives no diagnostic on the call form (`p17`) |
+| C20 | applies | no `ozen new` (the usage, exit 2); the cookbook folder is made by `ozen init`, as the candidate says |
+| C21 | applies | no `ozen lsp` (the usage, exit 2) and no language server in the repository |
+| C22 | applies | no tree-sitter or TextMate grammar is tracked |
+| C23 | done | `ozen init` writes `AGENTS.md` from `cli/agents-template.md` (moved to `plans/ozen-dev-environment.md`) |
+| C24 | decided not to make | Q5: no MCP server until `ozen init`'s `AGENTS.md` shows the CLI and JSON are not enough |
+| C25 | partly done | `reference/diagnostics.md`'s "Retired codes" keeps every retired code so old outputs can be read, and `reference/estimates.md` names the JSON's `schemaVersion` 3; no document promises the stability of codes, names, the schema and the outputs in one place |
+| C26 | applies | `--deny TYP901` gives `NAM017 unknownDiagnostic` (`p16`), while `TYP036`'s message (`diag-check-code`) still asks for a code |
+| C27 | applies | `phrases/*.ftl` have no word for any trait (no `trait-` key), so `LeafyVegetable` is shown as written |
+| C28 | applies | `ozen debug definitions` prints `HomeOptions` with `"members":[]` (`p16`) |
