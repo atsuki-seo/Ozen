@@ -201,6 +201,22 @@ expect no-job-step "$r" lists 1 '^linux: no step runs scripts/goals.sh --job lin
 r=$(new_repo); swap_line "$r/.github/workflows/ci.yml" '          name: goals-linux' '          name: goals'
 expect no-artifact "$r" lists 1 '^linux: no artifact goals-linux'
 
+# A goal of the gate job, whose steps run only its self-tests.
+r=$(new_repo); printf 'gate ci.yml push\n' >> "$r/ci/jobs.txt"
+row G-CORE-SPEED gate all gcc 'python3 -B scripts/rules_core.py speed' '^speed: ([1-9][0-9]*) items, 0 failed$' '^FAIL ' >> "$r/ci/goals.tsv"
+cat >> "$r/.github/workflows/ci.yml" <<'EOF'
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the self-tests of this job
+        run: bash scripts/check-selftests.sh --job gate
+      - name: Check that the working tree is clean
+        if: ${{ always() }}
+        run: bash scripts/check-clean-tree.sh
+EOF
+expect gate-job-without-goals "$r" lists 1 '^gate: no step runs scripts/goals.sh --job gate$'
+
 r=$(new_repo)
 swap_line "$r/.github/workflows/ci.yml" '    runs-on: ubuntu-24.04' "    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04"
