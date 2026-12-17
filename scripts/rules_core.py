@@ -70,7 +70,7 @@ def diag_append(r):
                 else:
                     found.append("%s %s: %s -> %s" % (sha, cat, " ".join(old[cat]), " ".join(new.get(cat, []))))
     found += ["%s is excused in scripts/diag-order-exceptions.txt but inserts no code" % x for x in sorted(excused - used)]
-    r.none("codes inserted before a later code of their category", shas, found)
+    r.none("codes inserted before a later code of their category, %d excused" % len(used), shas, found)
 
 
 def registry_codes(rev, path):
@@ -491,8 +491,8 @@ def unread_fields(r):
         code += re.sub(r"/\*.*?\*/|//[^\n]*", "", rulelib.read(f, "") or "", flags=re.S)
     read = {row for row in rows if '"%s"' % row[1] in code}
     r.ge1("rows of the field tables", len(rows))
-    r.none("unread fields not listed", len(rows),
-           ["%s.%s" % row for row in rows if row not in read and not listed.get(row)])
+    r.none("unread fields not listed, %d excused" % len([row for row in rows if row not in read and listed.get(row)]),
+           len(rows), ["%s.%s" % row for row in rows if row not in read and not listed.get(row)])
     r.none("listed fields that are read or not fields", len(listed),
            ["%s.%s" % k for k in listed if k in read or k not in rows])
 
