@@ -337,7 +337,7 @@ expect oom-shard-empty "$r" 1 "oom: 2 items, 1 failed" oom
 ENVV=(X=1)
 
 # pure
-r=$(new_repo)
+r=$(new_repo); configs "$r"
 fake "$r" scripts/check-pure.sh 'echo "pure: 0 disallowed symbols, 0 disallowed includes"'
 expect pure-clean "$r" 0 "pure: 4 items, 0 failed" pure
 fake "$r" scripts/check-pure.sh 'echo "disallowed symbol: build/core-gcc-release/libozen.a: fopen" >&2; echo "pure: 1 disallowed symbols, 0 disallowed includes"; exit 1'
@@ -346,6 +346,11 @@ fake "$r" scripts/check-pure.sh 'echo "pure: 0 disallowed symbols, 0 disallowed 
 expect pure-sanitizer-only "$r" 1 "pure: 4 items, 1 failed" pure
 fake "$r" scripts/check-pure.sh 'exit 0'
 expect pure-empty-input "$r" 1 "pure: 4 items, 2 failed" pure
+# The libraries are those of the listed configurations: the release builds plain, the sanitized ones with --san.
+fake "$r" scripts/check-pure.sh 'case "$*" in "core/src build/core-x-release/libozen.a" | "--san core/src build/core-y-debug-san/libozen.a") ;; *) exit 1 ;; esac
+echo "pure: 0 disallowed symbols, 0 disallowed includes"'
+printf 'core-x-release\tgcc\tc2x\ncore-y-debug-san\tclang\tc23\n' > "$r/scripts/core-configs.txt"
+expect pure-listed-configs "$r" 0 "pure: 2 items, 0 failed" pure
 
 # std-embed
 r=$(new_repo)
