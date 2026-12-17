@@ -257,6 +257,10 @@ r=$(pl_repo "$(row G-A-CIENV checks all - scripts/not-in-ci.sh "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-ci-env "$r" 1 '^FAIL G-A-CIENV$' --push-local
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-ci-vars "$r" 1 "^      \| env: $CIVARS\$" --push-local
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-selftest-vars "$r" 1 "^not run: self-test env of gate $CIVARS\$" --push-local
+r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)")
+printf '#!/bin/sh\n[ "${GITHUB_ACTIONS:-}" != true ] || exit 1\necho "selftests: 1 scripts, 0 failed"\n' > "$r/scripts/check-selftests.sh"
+git -C "$r" -c user.name=t -c user.email=t@example.org commit -q -am selftests
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-selftest-ci-fails "$r" 1 '^FAIL self-tests of gate$' --push-local
 r=$(pl_repo "$(row G-A-M checks maintainer - "$OK" "$OKRE" -)")
 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 expect push-local-contributor "$r" 0 "^not run: G-A-M \(the maintainer's rule\)\$" --push-local
 r=$(pl_repo "$(row G-A-TWO checks all - "$OK" "$OKRE" -)" "$(row G-A-ML lint maintainer - "$OK" "$OKRE" -)")
