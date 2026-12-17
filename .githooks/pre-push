@@ -33,16 +33,25 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     case $tool in ''|'#'*) continue ;; esac
     command -v "$tool" >/dev/null 2>&1 || { echo "pre-push: base tool $tool missing" >&2; status=1; }
   done < "$tree/scripts/base-tools.txt"
-  GIT_DIR=$gitdir GIT_WORK_TREE=$tree GIT_INDEX_FILE=$index \
-    "$tree/scripts/goals.sh" --root "$tree" G-REPO-NOREPLY G-REPO-NO-THIRD-PARTY || status=1
-  # The push may weaken its own checker or lists, so a range on top of a known commit is checked with theirs.
-  checker=$tree/scripts/check-push-range.sh
+  # The push may weaken its own checker, lists or table, so a push on top of a known commit is checked with theirs.
+  known=0
   if [ -n "${remote_sha//0/}" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    known=1
+  fi
+  ids=()
+  if [ "$known" -eq 1 ] && git cat-file -e "$remote_sha:ci/goals.tsv" 2>/dev/null; then
+    mapfile -t ids < <(git show "$remote_sha:ci/goals.tsv" |
+      awk -F '\t' '!/^#/ && NF == 7 && ("," $2 ",") ~ /,prepush,/ && !seen[$1]++ { print $1 }')
+  fi
+  GIT_DIR=$gitdir GIT_WORK_TREE=$tree GIT_INDEX_FILE=$index \
+    "$tree/scripts/goals.sh" --root "$tree" --prepush "${ids[@]}" || status=1
+  checker=$tree/scripts/check-push-range.sh
+  if [ "$known" -eq 1 ]; then
     range=("$remote_sha..$local_sha")
     if git cat-file -e "$remote_sha:scripts/check-push-range.sh" 2>/dev/null; then
       checker=$work/base-$refs/check-push-range.sh
       mkdir -p "$work/base-$refs"
-      for f in check-push-range.sh rc-third-party.txt email-allowed.txt; do
+      for f in check-push-range.sh rc-third-party.txt email-allowed.txt personal-patterns.txt; do
         git show "$remote_sha:scripts/$f" > "$work/base-$refs/$f" 2>/dev/null
       done
       chmod +x "$checker"
