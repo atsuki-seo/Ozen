@@ -126,7 +126,7 @@ if [ -z "$job" ] && [ "$fast" -eq 0 ] && [ -f "$exceptions" ]; then
           echo "stale: $exceptions:$n: $path has an empty-input case" >&2
           failed=$((failed + 1))
         else
-          empty_exc[$path]=1
+          empty_exc[$path]=$n
         fi ;;
       *) echo "$exceptions:$n: unknown kind or reason: $kind $reason" >&2; failed=$((failed + 1)) ;;
     esac
@@ -178,6 +178,11 @@ if [ -z "$job" ] && [ "$fast" -eq 0 ]; then
         no_empty=$((no_empty + 1))
       fi
     done
+  done
+  for t in "${!empty_exc[@]}"; do
+    [ -z "${seen[$t]:-}" ] || continue
+    echo "stale: $exceptions:${empty_exc[$t]}: $t is not the test of a line of $list" >&2
+    failed=$((failed + 1))
   done
 fi
 
