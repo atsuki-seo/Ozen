@@ -159,10 +159,12 @@ expect() {
 }
 
 # The fixture itself passes every subcommand.
-for sub in lists plans workflows; do
-  r=$(new_repo)
-  expect "baseline-$sub" "$r" "$sub" 0 "^$sub: [1-9][0-9]* (goals|jobs|files), 0 findings$"
-done
+r=$(new_repo)
+expect baseline-lists "$r" lists 0 '^lists: [1-9][0-9]* goals, 0 findings$'
+r=$(new_repo)
+expect baseline-plans "$r" plans 0 '^plans: [1-9][0-9]* files, 1 excused, 0 findings$'
+r=$(new_repo)
+expect baseline-workflows "$r" workflows 0 '^workflows: [1-9][0-9]* jobs, 0 excused, 0 findings$'
 
 # lists: the gates of the table
 r=$(new_repo); swap_line "$r/ci/goals.tsv" "$ONE_ROW" "$(row G-AA-ONE lint all node scripts/one.sh '^one: ([1-9][0-9]*) files, [0-9]+ skipped$' -)"
@@ -227,7 +229,7 @@ printf '#!/bin/sh\npython3 -m tools.x.lists\n' > "$r/scripts/build.sh"
 expect plan-path-in-named-tool "$r" plans 1 '^tools/x/lists.py: plans/$'
 r=$(new_repo); printf '#!/bin/sh\ngrep -cF "| plans/ |" README.md\n' > "$r/scripts/one.sh"
 printf 'scripts/one.sh\t"| plans/ |"\ttext\n' >> "$r/scripts/plan-deps-exceptions.txt"
-expect text-exception "$r" plans 0 '^plans: [0-9]+ files, 0 findings$'
+expect text-exception "$r" plans 0 '^plans: [0-9]+ files, 2 excused, 0 findings$'
 r=$(new_repo); printf 'scripts/one.sh\t"| plans/ |"\ttext\n' >> "$r/scripts/plan-deps-exceptions.txt"
 expect stale-exception "$r" plans 1 '^scripts/plan-deps-exceptions.txt:2: matches no line'
 tagged_repo() {
@@ -240,10 +242,16 @@ tagged_repo() {
 r=$(tagged_repo baseline 'git rev-list baseline..HEAD | wc -l')
 expect tag-any-name "$r" plans 1 '^scripts/one.sh: baseline$'
 r=$(tagged_repo v1.0.0 'git show v1.0.0:VERSION')
-expect tag-v-ok "$r" plans 0 '^plans: [0-9]+ files, 0 findings$'
+expect tag-v-ok "$r" plans 0 '^plans: [0-9]+ files, 1 excused, 0 findings$'
 r=$(tagged_repo baseline 'git show baseline:VERSION')
 printf 'scripts/one.sh\tbaseline:VERSION\tthe case of an exception\n' >> "$r/scripts/plan-deps-exceptions.txt"
-expect tag-exception-used "$r" plans 0 '^plans: [0-9]+ files, 0 findings$'
+expect tag-exception-used "$r" plans 0 '^plans: [0-9]+ files, 2 excused, 0 findings$'
+# A line whose text is in its file, but on no line that would be a finding without it, is stale.
+r=$(new_repo); printf 'scripts/one.sh\techo "one\tthe summary of the fixture checker\n' >> "$r/scripts/plan-deps-exceptions.txt"
+expect stale-plan-deps-exceptions "$r" plans 1 '^stale: scripts/plan-deps-exceptions.txt:2: no line of scripts/one.sh that holds the text names a plan or a tag$'
+r=$(new_repo); printf 'See plans/p.md.\n' > "$r/README.md"
+printf 'README.md\tplans/p.md\ta file that no gate reads\n' >> "$r/scripts/plan-deps-exceptions.txt"
+expect stale-plan-deps-exceptions-unread "$r" plans 1 '^stale: scripts/plan-deps-exceptions.txt:2: no line of README.md that holds the text names a plan or a tag$'
 
 # workflows (S1566, S1574, S1608, S1609)
 
@@ -290,9 +298,9 @@ expect goals-if-false "$r" lists 1 '^linux: the step of scripts/goals.sh --job l
 
 r=$(new_repo); swap_line "$r/$CI" "$GOALS_RUN" '        run: bash scripts/goals.sh --job linux || true'
 printf '# WORKFLOW<TAB>JOB<TAB>TEXT<TAB>REASON\nci.yml\tlinux\t--job linux || true\tthe case of an allowed line\n' > "$r/scripts/workflow-exceptions.txt"
-expect workflow-exception-used "$r" workflows 0 '^workflows: [0-9]+ jobs, 0 findings$'
+expect workflow-exception-used "$r" workflows 0 '^workflows: [0-9]+ jobs, 1 excused, 0 findings$'
 r=$(new_repo); printf 'ci.yml\tlinux\t|| true\ta line that allows nothing\n' > "$r/scripts/workflow-exceptions.txt"
-expect workflow-exception-unused "$r" workflows 1 '^scripts/workflow-exceptions.txt:1: allows nothing$'
+expect stale-workflow-exceptions "$r" workflows 1 '^scripts/workflow-exceptions.txt:1: allows nothing$'
 
 # the steps after a failed goals step or a failed upstream job (S1942, S1943, S1965)
 r=$(new_repo); swap_line "$r/$CI" '        if: ${{ !cancelled() }}' ''
@@ -335,6 +343,63 @@ r=$(new_repo); printf 'def one(r, xs):\n    r.want("y", len([x for x in xs if x]
 expect rules-want-len-zero "$r" rules 1 '^scripts/rules_x.py:2: a want over a collection without of= \(a comprehension\)$'
 r=$(new_repo)
 expect rules-empty-input "$r" rules 1 '^rules: 0 wants, 0 findings$'
+
+# exceptions: each exception list is a key of the table in check-gates.py, whose goal has a gate and whose
+# checker's self-test has a case stale-STEM; the other lists are named policies.
+exc_repo() {
+  local r
+  r=$(new_repo)
+  python3 - "$checker" "$r" <<'EOF'
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("gates", sys.argv[1])
+gates = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gates)
+root = sys.argv[2]
+tests = {}
+with open(os.path.join(root, "ci/goals.tsv"), "a") as table, open(os.path.join(root, "scripts/selftests.txt"), "a") as st:
+    for path, (goal, checker) in sorted(gates.EXCEPTION_LISTS.items()):
+        full = os.path.join(root, path)
+        if not os.path.exists(full):
+            open(full, "w").write("# A list of the fixture\nx\tthe line of the fixture\n")
+        table.write("\t".join([goal, "lint", "all", "-", "python3 -B " + checker, "^x: ([1-9][0-9]*) items$", "-"]) + "\n")
+        stem = os.path.basename(path)[:-len(".txt")]
+        if checker not in tests:
+            tests[checker] = "scripts/test-fixture-%d.sh" % len(tests)
+            st.write("%s %s\n" % (checker, tests[checker]))
+        with open(os.path.join(root, tests[checker]), "a") as t:
+            t.write("expect stale-%s\n" % stem)
+    for path in gates.POLICY_LISTS:
+        open(os.path.join(root, path), "w").write("x\n")
+EOF
+  printf '%s\n' "$r"
+}
+KEYS=$(python3 -c '
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("gates", sys.argv[1]); g = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(g); print(len(g.EXCEPTION_LISTS))' "$checker" 2>/dev/null || echo none)
+expect exceptions-ok "$(exc_repo)" exceptions 0 "^exceptions: $KEYS lists, $KEYS lines, 0 findings$"
+r=$(exc_repo); printf 'y\tone more line\n# a comment\n\n' >> "$r/scripts/limit-bounds.txt"
+expect exceptions-count "$r" exceptions 0 "^exceptions: $KEYS lists, $((KEYS + 1)) lines, 0 findings$"
+r=$(exc_repo); printf 'x\tnew\n' > "$r/scripts/new-exceptions.txt"
+expect exceptions-unlisted "$r" exceptions 1 '^scripts/new-exceptions.txt: neither a key of EXCEPTION_LISTS nor a policy of POLICY_LISTS in scripts/check-gates.py$'
+r=$(exc_repo); printf 'x\tnew\n' > "$r/scripts/new-allow.txt"
+expect exceptions-unlisted-allow "$r" exceptions 1 '^scripts/new-allow.txt: neither a key of EXCEPTION_LISTS nor a policy '
+r=$(exc_repo); printf 'x\tnew\n' > "$r/scripts/new-allowed.txt"
+expect exceptions-unlisted-allowed "$r" exceptions 1 '^scripts/new-allowed.txt: neither a key of EXCEPTION_LISTS nor a policy '
+r=$(exc_repo); sed -i '/^G-CORE-LIMIT-PAIRS\t/d' "$r/ci/goals.tsv"
+expect exceptions-no-goal "$r" exceptions 1 '^scripts/limit-bounds.txt: the goal G-CORE-LIMIT-PAIRS has no row in ci/goals.tsv$'
+r=$(exc_repo); sed -i 's/^\(G-CORE-LIMIT-PAIRS\t\)lint\t/\1plan:plans\/p.md\t/' "$r/ci/goals.tsv"
+expect exceptions-no-gate "$r" exceptions 1 '^scripts/limit-bounds.txt: the goal G-CORE-LIMIT-PAIRS has no lint, lint2 or CI gate$'
+r=$(exc_repo); sed -i 's/^\(G-CORE-LIMIT-PAIRS\t[^\t]*\t[^\t]*\t[^\t]*\t\)[^\t]*/\1python3 -B scripts\/other.py/' "$r/ci/goals.tsv"
+expect exceptions-other-checker "$r" exceptions 1 '^scripts/limit-bounds.txt: no row of G-CORE-LIMIT-PAIRS runs scripts/check-limit-pairs.py$'
+r=$(exc_repo); sed -i '/stale-limit-bounds/d' "$r"/scripts/test-fixture-*.sh
+expect exceptions-no-stale-case "$r" exceptions 1 '^scripts/limit-bounds.txt: the self-test of scripts/check-limit-pairs.py has no case stale-limit-bounds$'
+r=$(exc_repo); rm "$r/scripts/limit-bounds.txt"
+expect exceptions-missing-list "$r" exceptions 1 '^scripts/limit-bounds.txt: not a tracked file$'
+r=$(exc_repo); rm "$r/scripts/separation-rules.txt"
+expect exceptions-missing-policy "$r" exceptions 1 '^scripts/separation-rules.txt: not a tracked file$'
+r=$(new_repo); rm "$r/scripts/plan-deps-exceptions.txt"
+expect empty-input-exceptions "$r" exceptions 1 '^exceptions: [0-9]+ lists, 0 lines, [1-9][0-9]* findings$'
 
 # empty-input: an empty table, and workflows without jobs
 r=$(new_repo); : > "$r/ci/goals.tsv"
