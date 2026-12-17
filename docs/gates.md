@@ -332,7 +332,13 @@ git push origin main v0.2.0
 expectations write the version as `{{STD_VERSION}}`. The package `estimates` has a version of
 its own, raised by hand when a model or a value changes ([estimates/README.md](../estimates/README.md)); golden
 expectations write it as `{{ESTIMATES_VERSION}}`, which `scripts/run-golden.sh` replaces with the `version` of
-`estimates/package.ozen`, and `G-REPO-VERSION` refuses a literal one. A pushed `v*` tag runs
+`estimates/package.ozen`, and `G-REPO-VERSION` refuses a literal one. `G-REPO-EST-VERSION`
+(commit time) holds that version at the release commit: it compares the files with the newest `v*`
+tag in `HEAD`'s history, and passes with no release prepared while `VERSION` is the tag's. When
+`VERSION` differs, the version of the estimates must be greater than the tag's if a definition
+changed, and the tag's if none did. The definitions are every `estimates/*.ozen` but `package.ozen`
+and `sources.ozen`, a new file included, read without comments and `@source` annotations. A clone
+with no `v*` tag fails it until the tags are fetched. A pushed `v*` tag runs
 [`.github/workflows/release.yml`](../.github/workflows/release.yml): it checks the tag
 against `VERSION`, packs the Linux, macOS and WebAssembly archives with
 `scripts/make-release.sh`, runs each of them, and publishes them with `SHA256SUMS` on
