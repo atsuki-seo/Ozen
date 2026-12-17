@@ -797,6 +797,7 @@ EXCEPTION_LISTS = {
     "scripts/limit-bounds.txt": ("G-CORE-LIMIT-PAIRS", "scripts/check-limit-pairs.py"),
     "scripts/plan-deps-exceptions.txt": ("G-REPO-NO-PLAN-DEPS", "scripts/check-gates.py"),
     "scripts/red-first-exceptions.txt": ("G-REPO-EXCEPTIONS", "scripts/check-red-first.sh"),
+    "scripts/safety-sweep-exceptions.txt": ("G-REPO-EXCEPTIONS", "scripts/safety-sweep.py"),
     "scripts/selftest-exceptions.txt": ("G-REPO-SELFTEST-COVERAGE", "scripts/check-selftests.sh"),
     "scripts/test-names-exceptions.txt": ("G-REPO-TEST-NAMES", "scripts/check-test-names.py"),
     "scripts/unknown-exceptions.txt": ("G-CORE-UNKNOWNS", "scripts/check-unknowns.py"),

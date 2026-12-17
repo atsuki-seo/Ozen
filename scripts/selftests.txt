@@ -58,6 +58,7 @@ scripts/check-gates.py scripts/test-check-gates.sh
 scripts/concat-std.sh fast scripts/test-concat-std.sh
 scripts/golden-entries.sh fast scripts/test-golden-entries.sh
 scripts/fuzz-core.sh fast scripts/test-fuzz-core.sh
+scripts/safety-sweep.py scripts/test-safety-sweep.sh
 scripts/check-english.sh fast scripts/test-check-english.sh
 scripts/check-clean-tree.sh fast scripts/test-check-clean-tree.sh
 scripts/check-schedule-age.sh fast scripts/test-check-schedule-age.sh

@@ -1,0 +1,6 @@
+# The silent mutants of scripts/safety-sweep.py that are outside the criterion of safety, one line per case and kind:
+#   CASE<TAB>KIND<TAB>REASON
+# CASE is a golden (its file, or its folder) or a sample's folder; KIND a kind of `safety-sweep.py --list-kinds`
+# or one that runs only when named; REASON at least 6 words saying why the loss is not a breach. The sweep fails on
+# a line that excuses no silent mutant of a kind it ran, and `safety-sweep.py --lint` (G-REPO-EXCEPTIONS) on a line
+# of another form, of an unknown kind or of a case that is not a golden or a sample.
