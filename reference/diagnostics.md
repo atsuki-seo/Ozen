@@ -728,6 +728,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: NAM
 - Severity: error
+- Fixed: yes
 - Message: <arg1> is a name that the compiler knows, so a definition outside std cannot take it; choose another name
 
 ## TYP027 `effectLost`

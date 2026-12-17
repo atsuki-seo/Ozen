@@ -660,6 +660,11 @@ static bool is_unit(const ozni_project *pr, ozni_index mod, ozni_index def) {
   return node(pr, m->file, def_at(m, def)->node)->kind == OZNI_N_Unit;
 }
 
+static bool is_std_ingredient(const ozni_project *pr, ozni_index mod, ozni_index def) {
+  const ozni_module *m = ozni_table_get(pr->modules, mod);
+  return m->is_std && node(pr, m->file, def_at(m, def)->node)->kind == OZNI_N_Ingredient;
+}
+
 static void check_overrides(ozni_project *pr, ozni_index mi) {
   ozni_module *m = M(pr, mi);
   if (m->is_std) {
@@ -681,7 +686,9 @@ static void check_overrides(ozni_project *pr, ozni_index mi) {
       from_def = defs_find(prelude, e->name);
     }
     bool unit_kept = from != NONE && is_unit(pr, from, from_def) && !is_unit(pr, mi, d);
-    if (from != NONE && !unit_kept && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
+    if (from != NONE && is_std_ingredient(pr, from, from_def)) {
+      report_reserved(pr, m->file, node(pr, m->file, e->node));
+    } else if (from != NONE && !unit_kept && !extends_group(pr, m->file, node(pr, m->file, e->node))) {
       ozni_str args[2] = {str_of(pr->c, e->name), str_of(pr->c, M(pr, from)->name)};
       diag_node(pr, OZNI_D_NAM_localOverride, m->file, node(pr, m->file, e->node), args, 2);
     }
