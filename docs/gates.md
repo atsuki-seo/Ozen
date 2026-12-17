@@ -87,8 +87,9 @@ tools of the CLI cases that need one, and `scripts/run-cli-tests.sh` skips those
 Before a push of a phase of work, `scripts/goals.sh --push-local` runs the push class here:
 it makes a temporary worktree of `HEAD`, builds the four configurations there without CMake
 (`scripts/build-configs.sh`), runs every goal of a push-class job whose tools are
-present, 8 at a time (`-j N`), the self-tests of the `gate` and `wasm` jobs, and the lint with
-the push range, and ends with `push-local: N goals, P passed, F failed, S not run` and a
+present, 8 at a time (`-j N`), and the self-tests of the `gate` and `wasm` jobs; before the
+goals it runs the lint with the push range, which writes the file that `G-REPO-LINT-BUDGET`
+reads. It ends with `push-local: N goals, P passed, F failed, S not run` and a
 `not run:` line for each goal left out. `scripts/run-unit.sh` runs the unit tests of
 `core/CMakeLists.txt` without CTest; `G-CORE-UNIT-LIST` keeps its list in step.
 
@@ -209,7 +210,10 @@ of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its 
 `scripts/setup.sh` turns on two hooks:
 
 - pre-commit: the lint goals on a copy of the index, then the fast self-tests of the staged
-  checkers. In the maintainer's clone it also stops a commit when more than 30 commits are
+  checkers. The lint ends with `lint: N goals, T ms`, the goals it ran and its wall time;
+  when `T` exceeds the budget of 10000 ms (`OZEN_LINT_BUDGET_MS`), the hook prints a notice
+  that names the fix, moving a goal to `lint2` or to CI, and lets the commit through. In the
+  maintainer's clone it also stops a commit when more than 30 commits are
   not pushed (`OZEN_UNPUSHED_OK=1` lets one through). Fix what it reports; do not skip it.
 - pre-push: for each pushed ref, the tree of the pushed commit, read into a temporary
   folder, checks the tools of `scripts/base-tools.txt` and runs `G-REPO-NOREPLY` and
@@ -255,7 +259,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 
 [`.github/workflows/agents.yml`](../.github/workflows/agents.yml):
 
-- `agents` (push): the addresses of every commit, the lint goals within 60 seconds, the agent files against `.rulesync/`, and a warning when the last scheduled run of `ci.yml` is more than 14 days old
+- `agents` (push): the addresses of every commit, the lint goals, run once, which write `HEAD`'s SHA and their last line to `out/goals/lint-time.txt`, where `G-REPO-LINT-BUDGET` reads their time and wants at most 20000 ms, twice the commit-time budget; the agent files against `.rulesync/`, and a warning when the last scheduled run of `ci.yml` is more than 14 days old
 
 [`.github/workflows/release.yml`](../.github/workflows/release.yml):
 
