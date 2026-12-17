@@ -89,6 +89,9 @@ d=$(docs_repo); mkdir "$d/docs"; printf '# A\n\n## Two words\n\n```text\n# not a
 expect links-anchor-in-fence "$d" 1 "links: 4 items, 1 failed" links
 d=$(docs_repo); mkdir "$d/docs"; printf '# A\n\n## Two words\n\n[s](#two-words) [r](../CONTRIBUTING.md#contributingmd)\n' > "$d/docs/a.md"
 expect links-anchor-clean "$d" 0 "links: 3 items, 0 failed" links
+d=$(docs_repo); mkdir "$d/docs" "$d/reference"; printf '# Concept\n' > "$d/docs/concept.md"
+printf '# R\n\n[c](../docs/concept.md#gone)\n' > "$d/reference/a.md"
+expect links-reference-anchor-missing "$d" 1 "links: 2 items, 1 failed" links
 
 structure_repo() {
   (cd "$repo" && cp -r --parents README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
