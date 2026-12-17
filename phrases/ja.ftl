@@ -411,6 +411,7 @@ diag-serve-temperature = { $arg4 ->
 diag-short-heating = { $arg1 }の { $arg3 } は、推定で{ $arg2 }に火が通るまでの { $arg4 } より短くなっています。長く加熱するか、中まで火が通ったかを確かめてください
 diag-hazard-wait = { $arg1 }を続けて { $arg2 } 置いており、推定で傷みやすい食材を置いておける { $arg3 } を超えています。冷蔵しておくか、待ちを短くしてください
 diag-liquid-boils-away = ふたをせずに { $arg2 } { $arg1 }と、推定で { $arg3 } しかもたない液体がなくなります。ふたをするか、液体を足すか、時間を短くしてください
+diag-safety-unknown = { $arg1 } の安全を確かめられません（{ $arg2 } の誤りのため）。その誤りを直してください
 
 ## 文章の部品
 heading-ingredients = 材料

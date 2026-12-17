@@ -4,6 +4,7 @@
 #include "keys.h"
 #include "lang.h"
 #include "limit.h"
+#include "safety.h"
 #include "sema.h"
 #include "sema_int.h"
 #include "text.h"
@@ -5738,6 +5739,69 @@ static bool serving_count(sema *s, ozni_qty *out) {
   return true;
 }
 
+static void take_cause(sema *s, ozni_index file, ozni_index decl, ozni_safety_cause *best, bool *found) {
+  ozni_safety_cause here;
+  if (ozni_safety_broken(s->pr, file, decl, &here) && (!*found || ozni_safety_before(s->pr, &here, best))) {
+    *best = here;
+    *found = true;
+  }
+}
+
+static void broken_walk(sema *s, ozni_index file, ozni_index decl, ozni_safety_cause *best, bool *found,
+                        uint32_t depth) {
+  take_cause(s, file, decl, best, found);
+  const ozni_node *n = nd(s, file, decl);
+  for (ozni_index c = depth <= OZNI_LV_typeDepth ? n->first : 0; c != 0; c = nd(s, file, c)->next) {
+    const ozni_node *cn = nd(s, file, c);
+    ozni_index tf, tn;
+    if (cn->kind == OZNI_N_TypeRef && ozni_sema_find_from(s, file, cn->text, &tf, &tn) &&
+        (nd(s, tf, tn)->kind == OZNI_N_Trait || nd(s, tf, tn)->kind == OZNI_N_Kind)) {
+      broken_walk(s, tf, tn, best, found, depth + 1);
+    }
+  }
+  ozni_index leaves = n->kind == OZNI_N_Ingredient ? field_first(s, file, decl, "leaves") : 0;
+  for (ozni_index d = leaves != 0 ? nd(s, file, leaves)->first : 0; d != 0; d = nd(s, file, d)->next) {
+    ozni_index df, dn;
+    if (nd(s, file, d)->kind == OZNI_N_Name && ozni_sema_find_from(s, file, nd(s, file, d)->text, &df, &dn) &&
+        nd(s, df, dn)->kind == OZNI_N_Dirt) {
+      take_cause(s, df, dn, best, found);
+    }
+  }
+}
+
+static bool decl_cause(sema *s, ozni_index file, ozni_index decl, ozni_safety_cause *cause) {
+  bool found = false;
+  if (ozni_safety_count(s->pr) > 0) {
+    broken_walk(s, file, decl, cause, &found, 0);
+  }
+  return found;
+}
+
+static void report_unknown(sema *s, ozni_index what, ozni_index file, const ozni_node *at,
+                           const ozni_safety_cause *cause) {
+  if (s->quiet > 0) {
+    return;
+  }
+  const char *code = ozni_diag_code(cause->id);
+  ozni_str args[2] = {S(s, what), {code, (uint32_t)strlen(code)}};
+  diag_once_at(s, OZNI_D_SAF_safetyUnknown, file, at->span.start, at->span.end, args, 2);
+}
+
+static void food_unknown(sema *s, const food *f, ozni_index what, const ozni_node *at, ozni_span written) {
+  ozni_safety_cause cause, other;
+  bool found = f->file == NONE ? ozni_safety_cause_in(s->pr, written, &cause) : decl_cause(s, f->file, f->node, &cause);
+  for (uint32_t k = 0; k < f->ncands; k++) {
+    if (f->cands[k].file != NONE && decl_cause(s, f->cands[k].file, f->cands[k].node, &other) &&
+        (!found || ozni_safety_before(s->pr, &other, &cause))) {
+      cause = other;
+      found = true;
+    }
+  }
+  if (found) {
+    report_unknown(s, what, s->file, at, &cause);
+  }
+}
+
 static void eval_ingredients(sema *s, const ozni_node *n) {
   for (ozni_index it = n->first; it != 0 && !s->c->limit_hit; it = nd(s, s->file, it)->next) {
     const ozni_node *item = nd(s, s->file, it);
@@ -5770,6 +5834,10 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     if (f == nullptr) {
       return;
     }
+    uint32_t wstart, wend;
+    name_span(item, S(s, item->text), &wstart, &wend);
+    food_unknown(s, f, tnode != 0 ? nd(s, s->file, tnode)->text : type, item,
+                 tnode != 0 ? nd(s, s->file, tnode)->span : (ozni_span){s->file, wstart, wend});
     if (tnode == 0 && f->file != NONE) {
       add_contains_traits(s, f, f->file, f->node, 0);
     }
@@ -7334,10 +7402,28 @@ static void dish_checks(sema *s, ozni_index name, ozni_index dfile, ozni_index d
   }
 }
 
+static void dish_food_unknown(sema *s, ozni_index file, ozni_index want) {
+  const ozni_node *t = nd(s, file, want);
+  ozni_index tf, tn;
+  ozni_safety_cause cause;
+  bool found = false;
+  if (!ozni_sema_find_from(s, file, t->text, &tf, &tn) || !result_kind_fits(s, file, want)) {
+    found = ozni_safety_cause_in(s->pr, t->span, &cause);
+  } else {
+    found = decl_cause(s, tf, tn, &cause);
+  }
+  if (found) {
+    report_unknown(s, t->text, file, t, &cause);
+  }
+}
+
 static void check_one_result(sema *s, const ozni_node *rec, ozni_index file, ozni_index type, const food *f) {
   ozni_index df, dn;
   if (ozni_sema_find_from(s, file, nd(s, file, type)->text, &df, &dn) && nd(s, df, dn)->kind == OZNI_N_Dish) {
     ozni_index want = ozni_sema_dish_food(s, df, dn);
+    if (want != 0) {
+      dish_food_unknown(s, df, want);
+    }
     if (want != 0 && result_kind_fits(s, df, want)) {
       ozni_sema_check_result(s, rec->text, df, want, f, file, nd(s, file, type));
     }
@@ -7777,6 +7863,7 @@ static value eval_buy(sema *s, const ozni_node *n) {
   if (f == nullptr) {
     return unknown();
   }
+  food_unknown(s, f, nd(s, s->file, tnode)->text, n, nd(s, s->file, tnode)->span);
   if (qnode != 0) {
     value q = eval(s, qnode);
     if (q.kind == V_QTY && q.q.known && !amount_dims(s, q.q.d)) {

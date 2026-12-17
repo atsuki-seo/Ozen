@@ -301,6 +301,7 @@ export const ARG_KINDS = {
   shortHeating: ['action', 'ingredient', 'duration', 'duration'],
   hazardWait: ['ingredient', 'duration', 'duration'],
   liquidBoilsAway: ['action', 'duration', 'duration'],
+  safetyUnknown: ['name', 'name'],
 };
 
 export function termText(ph, kind, x, opts = {}) {

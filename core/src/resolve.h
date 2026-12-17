@@ -65,6 +65,7 @@ typedef struct ozni_project {
   ozni_index estimates_from;
   ozni_index estimates_to;
   ozni_index prelude;
+  struct ozni_safety_table *safety;
   bool syntax_errors;
 } ozni_project;
 

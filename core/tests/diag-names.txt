@@ -168,3 +168,4 @@ TYP:serveTemperature
 EST:shortHeating
 EST:hazardWait
 EST:liquidBoilsAway
+SAF:safetyUnknown

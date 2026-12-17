@@ -5,6 +5,7 @@
 #include "lang.h"
 #include "limit.h"
 #include "plan.h"
+#include "safety.h"
 #include "sema.h"
 #include "sema_int.h"
 #include "text.h"
@@ -229,6 +230,9 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     ozni_estimate_check_sizes(&s, pr, false);
   }
   ozni_sema_load_rules(&s);
+  if (!ozni_safety_marks(pr)) {
+    return false;
+  }
   s.plate_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
   s.use_limits = ozni_table_new(pr->c->arena, sizeof(use_limit));
   s.assemble_infos = ozni_table_new(pr->c->arena, sizeof(plate_info));
