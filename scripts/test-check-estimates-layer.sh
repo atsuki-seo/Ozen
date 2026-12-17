@@ -340,6 +340,9 @@ bfresh
 printf 'error NAM014 duplicateArgument one.ozen:3:5-3:13 args=["Thing", "hardness"]: duplicate argument\n' >> "$g/one.on"
 expect blank-input-duplicate 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --blank-input
 bfresh
+printf 'error NAM014 duplicateArgument one.ozen:6:1-6:20 args=["Thing", "estimates"]: duplicate argument\n' >> "$g/one.on"
+expect blank-input-duplicate-section-key 'layer: 2 inputs, 0 differ, 1 skipped' 0 - --blank-input
+bfresh
 printf 'error SYN001 unexpectedToken one.ozen:6:3-6:4 args=["x"]: unexpected\n' >> "$g/one.on"
 expect blank-syntax-outside 'layer: 2 inputs, 1 differ, 0 skipped' 1 'only with the program: error SYN001 ' --blank-input
 bfresh
