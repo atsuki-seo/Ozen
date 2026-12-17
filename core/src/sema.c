@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "keys.h"
 #include "lang.h"
 #include "limit.h"
 #include "sema.h"
@@ -4540,8 +4541,10 @@ static value call_action(sema *s, ozni_index file, ozni_index callnode, ozni_ind
         }
         known = true;
         if (set[k]) {
-          ozni_str args[2] = {S(s, act->text), S(s, name)};
-          diag_node(s, OZNI_D_NAM_duplicateArgument, file, an, args, 2);
+          if (!ozni_key_named_before(&s->pr->asts[file], nd(s, file, call->first)->next, arg)) {
+            ozni_str args[2] = {S(s, act->text), S(s, name)};
+            diag_node(s, OZNI_D_NAM_duplicateArgument, file, an, args, 2);
+          }
           refuse(s, &v);
           continue;
         }
@@ -7437,7 +7440,7 @@ static value eval_make(sema *s, const ozni_node *mk) {
         known = known || pnames[j] == an->text;
         k = pnames[j] == an->text && !set[j] ? j : k;
       }
-      if (k == np) {
+      if (k == np && !(known && ozni_key_named_before(&s->pr->asts[s->file], nd(s, s->file, callee)->next, arg))) {
         ozni_str args[2] = {S(s, rec->text), S(s, an->text)};
         diag_node(s, known ? OZNI_D_NAM_duplicateArgument : OZNI_D_NAM_unknownArgument, s->file, an, args, 2);
       }
@@ -9116,7 +9119,6 @@ static bool serve_listed(const ozni_table *serves, ozni_index name) {
 }
 
 static void check_serve(sema *s, ozni_index file, const ozni_node *serve, ozni_table *serves) {
-  ozni_str name = S(s, serve->text);
   for (ozni_index c = serve->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *an = nd(s, file, c);
     if (an->kind != OZNI_N_After) {
@@ -9137,9 +9139,7 @@ static void check_serve(sema *s, ozni_index file, const ozni_node *serve, ozni_t
       diag_node(s, OZNI_D_TYP_dimension, file, nd(s, file, an->first), args, 2);
     }
   }
-  if (serve_listed(serves, serve->text)) {
-    ozni_sema_diag(s, OZNI_D_NAM_duplicateDefinition, file, serve->name_start, serve->name_end, &name, 1);
-  } else if (!ozni_table_push(serves, &serve->text, nullptr)) {
+  if (!serve_listed(serves, serve->text) && !ozni_table_push(serves, &serve->text, nullptr)) {
     s->c->oom = true;
   }
 }

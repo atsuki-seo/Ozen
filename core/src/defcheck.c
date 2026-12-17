@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "defcheck.h"
+#include "keys.h"
 #include "lang.h"
 #include "limit.h"
 #include "resolve.h"
@@ -198,11 +199,18 @@ static uint32_t enum_args(checker *k, ozni_index ref, decl_ref trait) {
     while (named && p < np && params[p]->text != an->text) {
       p++;
     }
+    if (named && p < np && (taken >> p & 1) != 0 && !ozni_key_named_before(&k->pr->asts[k->file], first->first, a)) {
+      ozni_key_twice(k->pr->c, (ozni_span){k->file, an->span.start, an->span.end}, text(k, own(k, ref)->text),
+                     text(k, an->text));
+      continue;
+    }
     if (p >= np || (taken >> p & 1) != 0) {
-      ozni_str args[2] = {text(k, own(k, ref)->text),
-                          named ? text(k, an->text) : written(k, an->span.start, an->span.end)};
-      report_kept(k, std_allergen(k, trait), OZNI_D_NAM_unknownArgument, an->span.start,
-                  named ? an->span.start + args[1].len : an->span.end, args, 2);
+      if (!named || p >= np) {
+        ozni_str args[2] = {text(k, own(k, ref)->text),
+                            named ? text(k, an->text) : written(k, an->span.start, an->span.end)};
+        report_kept(k, std_allergen(k, trait), OZNI_D_NAM_unknownArgument, an->span.start,
+                    named ? an->span.start + args[1].len : an->span.end, args, 2);
+      }
       continue;
     }
     taken |= UINT32_C(1) << p;
@@ -808,65 +816,6 @@ static const field_row field_rows[] = {
 #undef OZNI_FIELD
 };
 
-typedef enum key_rule : uint8_t {
-  KEY_NAME,
-  KEY_AXIS,
-  KEY_ONCE_ARGUMENT,
-  KEY_LINE_NAME,
-  KEY_KIND,
-  KEY_KITCHEN_ENTRY,
-  KEY_CALIBRATION_KEY,
-  KEY_CHECK_NAME,
-  KEY_CONCENTRATION_KEY,
-  KEY_PART_NAME,
-  KEY_NAMES_ITEM,
-  KEY_WRITTEN,
-  KEY_OPTIONS_LIST_ITEM,
-  KEY_DINER_LIST_ITEM,
-  KEY_SMALL_TOOL,
-  KEY_LEVEL_NAME
-} key_rule;
-
-typedef enum key_owner : uint8_t {
-  OWNER_DECLARATION,
-  OWNER_PROPERTY,
-  OWNER_CONTAINER,
-  OWNER_TYPE_REF,
-  OWNER_CALLEE,
-  OWNER_ANNOTATION,
-  OWNER_RECIPE,
-  OWNER_OPTIONS_TYPE,
-  OWNER_KITCHEN,
-  OWNER_MODULE,
-  OWNER_FIELD,
-  OWNER_BUNDLE
-} key_owner;
-
-typedef struct key_row {
-  const char *name;
-  ozni_node_kind container;
-  ozni_node_kind child;
-  key_rule key;
-  key_owner owner;
-} key_row;
-
-[[maybe_unused]] static const key_row key_rows[] = {
-#define OZNI_KEYS(name, container, child, key, owner)                                                                 \
-  {name, OZNI_N_##container, OZNI_N_##child, KEY_##key, OWNER_##owner},
-#define OZNI_UNKEYED(kind, reason)
-#include "keys.def"
-#undef OZNI_KEYS
-#undef OZNI_UNKEYED
-};
-
-[[maybe_unused]] static const ozni_node_kind unkeyed_kinds[] = {
-#define OZNI_KEYS(name, container, child, key, owner)
-#define OZNI_UNKEYED(kind, reason) OZNI_N_##kind,
-#include "keys.def"
-#undef OZNI_KEYS
-#undef OZNI_UNKEYED
-};
-
 void ozni_field_lines(ozni_buf *out) {
   for (size_t i = 0; i < sizeof field_rows / sizeof field_rows[0]; i++) {
     ozni_buf_puts(out, field_rows[i].owner);
@@ -1388,10 +1337,12 @@ static void arguments(checker *k, ozni_str name, const annotation_arg *args, con
       i++;
     }
     bool known = i < ANNOTATION_ARGS && args[i].name != nullptr;
+    if (known && named && given[i] && args[i].form != TAKES_SOME) {
+      continue;
+    }
     if (!known || (given[i] && args[i].form != TAKES_SOME)) {
       ozni_str told[2] = {name, named ? text(k, an->text) : word("")};
-      report(k, !named ? OZNI_D_NAM_arity : known ? OZNI_D_NAM_duplicateArgument : OZNI_D_NAM_unknownArgument, an,
-             told, named ? 2 : 1);
+      report(k, !named ? OZNI_D_NAM_arity : OZNI_D_NAM_unknownArgument, an, told, named ? 2 : 1);
       continue;
     }
     given[i] = true;
@@ -1405,6 +1356,19 @@ static void arguments(checker *k, ozni_str name, const annotation_arg *args, con
       report(k, OZNI_D_NAM_arity, at, told, 2);
     }
   }
+}
+
+bool ozni_annotation_once_argument(ozni_str annotation, ozni_str argument) {
+  const annotation_row *row = annotation_named(annotation);
+  if (row == nullptr || (row->use != USE_PLAIN && row->use != USE_SERVING)) {
+    return false;
+  }
+  for (size_t i = 0; i < ANNOTATION_ARGS && row->args[i].name != nullptr; i++) {
+    if ((row->args[i].form == TAKES_NAMED || row->args[i].form == TAKES_OPTION) && is(argument, row->args[i].name)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 static void annotation(checker *k, ozni_index at, annotation_target on, bool record, uint32_t *serving) {
@@ -1591,29 +1555,7 @@ static bool contains_cooked(const checker *k, decl_ref d, ozni_index lowest, uin
   return false;
 }
 
-static void min_doneness_twice(checker *k, ozni_index holder, ozni_index decl) {
-  ozni_index props = child_named(k, holder, OZNI_N_Section, "props");
-  bool seen = false;
-  for (ozni_index c = props != 0 ? own(k, props)->first : 0; c != 0; c = own(k, c)->next) {
-    if (own(k, c)->kind != OZNI_N_Field || !is(text(k, own(k, c)->text), "minDoneness")) {
-      continue;
-    }
-    if (seen) {
-      ozni_str args[2] = {text(k, own(k, decl)->text), text(k, own(k, c)->text)};
-      report(k, OZNI_D_NAM_duplicateArgument, own(k, c), args, 2);
-    }
-    seen = true;
-  }
-}
-
 static void min_doneness(checker *k, ozni_index decl) {
-  min_doneness_twice(k, decl, decl);
-  ozni_index parts_section = child_named(k, decl, OZNI_N_Section, "parts");
-  for (ozni_index part = parts_section != 0 ? own(k, parts_section)->first : 0; part != 0; part = own(k, part)->next) {
-    if (own(k, part)->kind == OZNI_N_Section) {
-      min_doneness_twice(k, part, decl);
-    }
-  }
   ozni_index axes = child_named(k, decl, OZNI_N_Field, "axes");
   for (ozni_index named_axis = axes != 0 ? own(k, axes)->first : 0; named_axis != 0;
        named_axis = own(k, named_axis)->next) {
@@ -1666,39 +1608,19 @@ static const field_row *kitchen_section(const checker *k, ozni_index at) {
   return own(k, at)->kind == OZNI_N_Section ? row_of("kitchen", text(k, own(k, at)->text), false) : nullptr;
 }
 
-static bool entered(const checker *k, ozni_index decl, ozni_index entry) {
-  for (ozni_index s = own(k, decl)->first; s != 0; s = own(k, s)->next) {
-    const field_row *row = kitchen_section(k, s);
-    for (ozni_index f = row != nullptr && row->sort == FIELD_ENTRIES ? own(k, s)->first : 0; f != 0;
-         f = own(k, f)->next) {
-      if (f == entry) {
-        return false;
-      }
-      if (own(k, f)->kind == OZNI_N_Field && own(k, f)->text == own(k, entry)->text) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
 static void misplaced(checker *k, const char *want, const ozni_node *at) {
   ozni_str args[2] = {word(want), word(at->kind == OZNI_N_Section ? "Section" : "Name")};
   report_at(k, OZNI_D_TYP_type, at->span.start, at->span.start + text(k, at->text).len, args, 2);
 }
 
-static void entries(checker *k, ozni_index decl, ozni_index section, ozni_ref_place place) {
+static void entries(checker *k, ozni_index section, ozni_ref_place place) {
   for (ozni_index f = own(k, section)->first; f != 0; f = own(k, f)->next) {
     const ozni_node *n = own(k, f);
-    ozni_str name = text(k, n->text);
     if (n->kind == OZNI_N_Marker || n->kind == OZNI_N_Section) {
       misplaced(k, "Entry", n);
     }
     if (n->kind != OZNI_N_Field) {
       continue;
-    }
-    if (entered(k, decl, f)) {
-      report_at(k, OZNI_D_NAM_duplicateDefinition, n->span.start, n->span.start + name.len, &name, 1);
     }
     const ozni_node *v = n->first != 0 ? own(k, n->first) : nullptr;
     if (v != nullptr && v->kind == OZNI_N_Construct) {
@@ -1763,7 +1685,7 @@ static void kitchen(checker *k, ozni_index decl) {
     const field_row *row = kitchen_section(k, s);
     bool vessels = is(text(k, own(k, s)->text), "tableware");
     if (row != nullptr && row->sort == FIELD_ENTRIES) {
-      entries(k, decl, s, vessels ? OZNI_REF_KITCHEN_TABLEWARE : OZNI_REF_KITCHEN_PLACE);
+      entries(k, s, vessels ? OZNI_REF_KITCHEN_TABLEWARE : OZNI_REF_KITCHEN_PLACE);
     } else if (row != nullptr && row->sort == FIELD_FACTORS) {
       factors(k, s);
     }

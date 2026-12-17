@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "keys.h"
 #include "lang.h"
 #include "resolve.h"
 #include "stdembed.h"
@@ -1348,7 +1349,26 @@ static void resolve_expr_inner(walker *w, ozni_index file, ozni_index i) {
 
 static void resolve_block(walker *w, ozni_index file, ozni_index block, bool new_scope);
 
-static void resolve_ingredients(walker *w, ozni_index file, const ozni_node *n) {
+// A line whose name an earlier line of the recipe's ingredients blocks wrote is a key written twice, which the walk
+// of keys.c reports; it is not bound again.
+static bool line_before(const walker *w, ozni_index file, ozni_index first, ozni_index line) {
+  for (ozni_index s = first; s != 0; s = node(w->pr, file, s)->next) {
+    if (node(w->pr, file, s)->kind != OZNI_N_Ingredients) {
+      continue;
+    }
+    for (ozni_index it = node(w->pr, file, s)->first; it != 0; it = node(w->pr, file, it)->next) {
+      if (it == line) {
+        return false;
+      }
+      if (node(w->pr, file, it)->text == node(w->pr, file, line)->text) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+static void resolve_ingredients(walker *w, ozni_index file, ozni_index first, const ozni_node *n) {
   for (ozni_index it = n->first; it != 0; it = node(w->pr, file, it)->next) {
     const ozni_node *item = node(w->pr, file, it);
     bool typed = false;
@@ -1373,7 +1393,9 @@ static void resolve_ingredients(walker *w, ozni_index file, const ozni_node *n) 
       }
       ozni_resolve_kind(w, OZNI_REF_FOOD, tname, item->name_start, item->name_end);
     }
-    bind(w, item->text, file, item, true);
+    if (!line_before(w, file, first, it)) {
+      bind(w, item->text, file, item, true);
+    }
   }
 }
 
@@ -1413,7 +1435,7 @@ static void resolve_stmt(walker *w, ozni_index file, ozni_index i) {
       }
     }
     for (ozni_index c = n->first; c != 0; c = node(w->pr, file, c)->next) {
-      if (node(w->pr, file, c)->kind == OZNI_N_BindName) {
+      if (node(w->pr, file, c)->kind == OZNI_N_BindName && !ozni_key_named_before(&w->pr->asts[file], n->first, c)) {
         bind(w, node(w->pr, file, c)->text, file, node(w->pr, file, c), false);
       }
     }
@@ -1429,7 +1451,7 @@ static void resolve_stmt(walker *w, ozni_index file, ozni_index i) {
       }
     }
   } else if (k == OZNI_N_Ingredients) {
-    resolve_ingredients(w, file, n);
+    resolve_ingredients(w, file, i, n);
   } else if (k == OZNI_N_Serve) {
     resolve_serve(w, file, n);
   } else {
@@ -1442,8 +1464,13 @@ static void resolve_block(walker *w, ozni_index file, ozni_index block, bool new
   if (new_scope && !push_scope(w, &saved)) {
     return;
   }
-  for (ozni_index s = node(w->pr, file, block)->first; s != 0 && !w->pr->c->oom; s = node(w->pr, file, s)->next) {
-    resolve_stmt(w, file, s);
+  ozni_index first = node(w->pr, file, block)->first;
+  for (ozni_index s = first; s != 0 && !w->pr->c->oom; s = node(w->pr, file, s)->next) {
+    if (node(w->pr, file, s)->kind == OZNI_N_Ingredients) {
+      resolve_ingredients(w, file, first, node(w->pr, file, s));
+    } else {
+      resolve_stmt(w, file, s);
+    }
   }
   w->scope = saved;
 }
@@ -1544,7 +1571,7 @@ static void resolve_decl_types(walker *w, ozni_index file, ozni_index d) {
 static void bind_params(walker *w, ozni_index file, ozni_index d) {
   for (ozni_index c = node(w->pr, file, d)->first; c != 0; c = node(w->pr, file, c)->next) {
     const ozni_node *cn = node(w->pr, file, c);
-    if (cn->kind == OZNI_N_Param) {
+    if (cn->kind == OZNI_N_Param && !ozni_key_named_before(&w->pr->asts[file], node(w->pr, file, d)->first, c)) {
       bind(w, cn->text, file, cn, true);
     }
   }
@@ -1868,6 +1895,9 @@ bool ozni_project_load(ozni_ctx *c, const ozni_source *user, size_t nuser, ozni_
   }
   if (!c->oom) {
     collect_sections(pr);
+  }
+  if (!c->oom) {
+    ozni_check_keys(pr, parsed);
   }
   if (!c->oom) {
     ozni_defcheck(pr, false);

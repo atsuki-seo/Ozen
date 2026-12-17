@@ -375,7 +375,10 @@ static void rates_of(struct sema *s, est_check *e, ozni_index property, const ch
     for (ozni_index d = rn->first; d != c && !again; d = own(e, d)->next) {
       again = own(e, d)->kind == OZNI_N_Entry && own(e, d)->text == cn->text;
     }
-    if (again || !heat_value(key)) {
+    if (again) {
+      continue;
+    }
+    if (!heat_value(key)) {
       ozni_str args[2] = {word(name), key};
       report(e, OZNI_D_EST_unknownEstimatesField, cn->span.start, cn->span.start + key.len, args, 2);
       continue;

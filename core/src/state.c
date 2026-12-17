@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "keys.h"
 #include "lang.h"
 #include "limit.h"
 #include "sema.h"
@@ -1517,7 +1518,8 @@ void ozni_sema_check_axes(sema *s) {
           continue;
         }
         bool set_axis = str_is(S(s, n->text2), "set");
-        if ((!first || set_axis) && !value_reachable(s, n->text, vn->text)) {
+        if ((!first || set_axis) && !ozni_key_named_before(&s->pr->asts[m->file], n->first, v) &&
+            !value_reachable(s, n->text, vn->text)) {
           ozni_str args[3] = {{"unreachable", 11}, S(s, n->text), S(s, vn->text)};
           diag_node(s, OZNI_D_TYP_axisDefinition, m->file, vn, args, 3);
         }
@@ -2002,8 +2004,10 @@ static void check_state_call(sema *s, ozni_index file, ozni_index anode, const o
       ozni_str name = S(s, nd(s, file, v->first)->text);
       diag_node(s, OZNI_D_NAM_arity, file, nd(s, file, arg), &name, 1);
     } else if (slot < 64 && (filled >> slot & 1) != 0) {
-      ozni_str args[2] = {S(s, nd(s, file, v->first)->text), S(s, nd(s, xf, param)->text)};
-      diag_node(s, OZNI_D_NAM_duplicateArgument, file, nd(s, file, arg), args, 2);
+      if (!ozni_key_named_before(&s->pr->asts[file], nd(s, file, v->first)->next, arg)) {
+        ozni_str args[2] = {S(s, nd(s, file, v->first)->text), S(s, nd(s, xf, param)->text)};
+        diag_node(s, OZNI_D_NAM_duplicateArgument, file, nd(s, file, arg), args, 2);
+      }
     } else if (anode != 0 && w.op != 0) {
       const ozni_node *at = nd(s, file, arg);
       effect_form(s, file, anode, at->span.start, at->span.end);
