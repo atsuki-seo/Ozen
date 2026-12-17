@@ -3,7 +3,11 @@ import concurrent.futures
 import glob
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rulelib
@@ -472,6 +476,66 @@ def bundle_stable(r):
     r.want("bundle twice identical", outs[0] == outs[1], "differs" if outs[0] != outs[1] else "", of=len([o for o in outs if o]))
 
 
+SPEED_FACTOR, SPEED_SLACK, SPEED_RUNS = 1.5, 0.01, 5
+SPEED_COMMANDS = (("build of samples/T1", "samples/T1", ["build"]),
+                  ("check of output-contains", ".", ["check", "tests/golden/menus/output-contains.ozen"]))
+
+
+def previous_tag():
+    """The newest v* tag in the history of HEAD that is not at HEAD, or None."""
+    merged, st, _ = stdout_of(["git", "tag", "--merged", "HEAD", "--list", "v*", "--sort=-v:refname"])
+    at_head, st2, _ = stdout_of(["git", "tag", "--points-at", "HEAD", "--list", "v*"])
+    if st != 0 or st2 != 0:
+        return None
+    return next((t for t in merged.split() if t not in at_head.split()), None)
+
+
+def best_time(ozen, cwd, args):
+    """The best time of SPEED_RUNS runs, and the set of their exit statuses."""
+    times, statuses = [], set()
+    for _ in range(SPEED_RUNS):
+        start = time.perf_counter()
+        p = subprocess.run([ozen] + args, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL)
+        times.append(time.perf_counter() - start)
+        statuses.add(p.returncode)
+    return min(times), statuses
+
+
+def speed(r):
+    tag = previous_tag()
+    if tag is None:
+        r.want("a v* tag in the history of HEAD, not at HEAD", False, "none")
+        return
+    w = tempfile.mkdtemp()
+    trees = []
+    try:
+        sides = {}
+        for name, rev in ((tag, tag), ("HEAD", "HEAD")):
+            tree, out = os.path.join(w, name + "-tree"), os.path.join(w, name + "-build")
+            _, st, err = stdout_of(["git", "worktree", "add", "-q", "--detach", tree, rev])
+            if st != 0:
+                r.want("a worktree of %s" % rev, False, err.strip()[:200])
+                return
+            trees.append(tree)
+            log, st = run_any(["scripts/build-plain.sh", rev, out])
+            if st != 0:
+                r.want("build-plain.sh %s" % rev, False, "exit %d: %s" % (st, log.strip()[-200:]))
+                return
+            sides[name] = (os.path.join(out, "ozen"), tree)
+        for label, cwd, args in SPEED_COMMANDS:
+            t_tag, s_tag = best_time(sides[tag][0], os.path.join(sides[tag][1], cwd), args)
+            t_head, s_head = best_time(sides["HEAD"][0], os.path.join(sides["HEAD"][1], cwd), args)
+            limit = SPEED_FACTOR * t_tag + SPEED_SLACK
+            r.want(label, t_head <= limit and s_head == s_tag,
+                   "HEAD %.3f s, %s %.3f s, at most %.3f s; exit %s and %s"
+                   % (t_head, tag, t_tag, limit, "/".join(map(str, sorted(s_head))), "/".join(map(str, sorted(s_tag)))))
+    finally:
+        for tree in trees:
+            run_any(["git", "worktree", "remove", "--force", tree])
+        shutil.rmtree(w, ignore_errors=True)
+
+
 def unread_fields(r):
     rows = []
     for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
@@ -500,7 +564,7 @@ def unread_fields(r):
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names,
-    "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
+    "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
     "unread-fields": unread_fields,
 }
 
