@@ -460,6 +460,8 @@ def one_place_concept(r, path="docs/concept.md"):
             tables.append(where)
         if kind != "text" and CODE.search(line):
             codes.append(where)
+    if kind == "ozen":
+        pending = pending or opener
     if pending:
         unrun.append(pending)
     r.none("tables in %s" % path, len(lines), tables)
