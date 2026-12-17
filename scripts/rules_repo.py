@@ -434,6 +434,88 @@ def version(r):
             r'estimates version=[0-9]|"estimates":\{[^}]*"version":"[0-9]|^ *estimates: *"[0-9]', "tests/golden/*.out")
 
 
+EST_NOT_DEFINITIONS = ("estimates/package.ozen", "estimates/sources.ozen")
+EST_VERSION_RX = re.compile(r'^ *version: *"([0-9]+)\.([0-9]+)\.([0-9]+)"', re.M)
+
+
+def est_definitions(text):
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            out.append(text[i:j + 1])
+            i = j + 1
+        elif text.startswith("//", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+        elif re.match(r"@source\s*\(", text[i:i + 64]):
+            i = text.index("(", i)
+            depth = 0
+            while i < n:
+                if text[i] == '"':
+                    i += 1
+                    while i < n and text[i] != '"':
+                        i += 2 if text[i] == "\\" else 1
+                elif text[i] == "(":
+                    depth += 1
+                elif text[i] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            i += 1
+        elif c.isspace():
+            while i < n and text[i].isspace():
+                i += 1
+            out.append(" ")
+        else:
+            out.append(c)
+            i += 1
+    return re.sub(r" +", " ", "".join(out)).strip()
+
+
+def est_version(r):
+    tags = git_out("tag", "--merged", "HEAD", "--list", "v*", "--sort=-v:refname").split()
+    if not tags:
+        r.want("v* tag in HEAD's history", False, "no v* tag; fetch the tags")
+        return
+    tag = tags[0]
+
+    def defs(paths):
+        return [p for p in paths if os.path.dirname(p) == "estimates" and p.endswith(".ozen")
+                and p not in EST_NOT_DEFINITIONS]
+    here = defs(rulelib.tracked("estimates"))
+    there = defs(git_out("ls-tree", "--name-only", tag, "estimates/").split("\n"))
+    version = (rulelib.read("VERSION", "") or "").strip()
+    if version == tag[1:]:
+        r.want("release", True, "VERSION %s is %s's, no release prepared" % (version, tag), of=len(here))
+        return
+    names = sorted(set(here) | set(there))
+    changed = [p for p in names if est_definitions(rulelib.read(p, "") if p in here else "")
+               != est_definitions(git_out("show", "%s:%s" % (tag, p)) if p in there else "")]
+    m_here = EST_VERSION_RX.search(rulelib.read("estimates/package.ozen", "") or "")
+    m_tag = EST_VERSION_RX.search(git_out("show", tag + ":estimates/package.ozen"))
+    if not m_here or not m_tag:
+        r.want("estimates version", False, "no version in estimates/package.ozen %s" % ("here" if not m_here else "at " + tag),
+               of=len(names))
+        return
+    v_here = tuple(int(x) for x in m_here.groups())
+    v_tag = tuple(int(x) for x in m_tag.groups())
+    shown = "VERSION %s after %s, estimates %s after %s" % (version, tag, ".".join(map(str, v_here)), ".".join(map(str, v_tag)))
+    if changed:
+        r.want("estimates version raised with its definitions", v_here > v_tag,
+               "%s; changed: %s" % (shown, " ".join(changed)), of=len(names))
+    else:
+        r.want("estimates version kept with its definitions", v_here == v_tag, shown + "; no definition changed",
+               of=len(names))
+
+
 def tools(r):
     out = r.last("tools", ["scripts/check-tools.sh"], r"tools: ([1-9][0-9]*) checked, 0 mismatched", pick=r"^(mismatch|no such file): ")
     rows = [l.split() for l in text_lines("toolchain.txt") if l.strip() and not l.lstrip().startswith("#")]
@@ -491,6 +573,7 @@ COMMANDS = {
     "rulesync": rulesync,
     "release-published": release_published,
     "version": version,
+    "est-version": est_version,
     "tools": tools,
     "selftests": selftests,
     "tools-ci": tools_ci,
