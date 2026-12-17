@@ -74,12 +74,6 @@ expect mext-other-readme "$r" "english: 3 files, 1 excused, 1 findings" 1
 r=$(new_repo); mkdir -p "$r/data/mext-fct-2023"; printf 'Source: 出典\n' > "$r/data/mext-fct-2023/README.md"; allow "$r" 'data/mext-fct-2023/README.md' mext
 expect mext-fct-readme "$r" "english: 3 files, 1 excused, 0 findings" 0
 
-r=$(new_repo); mkdir -p "$r/docs"; printf '日本語\n' > "$r/docs/concept.md"; allow "$r" docs/concept.md test-data
-expect concept-not-example "$r" "english: 3 files, 1 excused, 1 findings" 1
-
-r=$(new_repo); mkdir -p "$r/docs"; printf '日本語\n' > "$r/docs/concept.md"; allow "$r" docs/concept.md ja-example
-expect concept-example "$r" "english: 3 files, 1 excused, 0 findings" 0
-
 r=$(new_repo); printf '\x00\x01日本語\x00' > "$r/blob.bin"
 expect binary-skipped "$r" "english: 1 files, 0 excused, 0 findings" 0
 

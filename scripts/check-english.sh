@@ -31,7 +31,7 @@ fi
 [ $# -eq 0 ] || usage
 
 list=scripts/japanese-allowed.txt
-reasons=" ja-phrases site mext japanese-plan source-quote test-data checker-literal plan-record ja-example "
+reasons=" ja-phrases site mext japanese-plan source-quote test-data checker-literal plan-record "
 findings=0
 finding() {
   echo "$1" >&2
@@ -63,9 +63,6 @@ if [ -f "$list" ]; then
         mext:data/mext-fct-2023/README.md) ;;
         *:README.md|*/README.md|*:CONTRIBUTING.md|*:reference/*) finding "$list:$n: $spec matches $f, which must be English" ;;
       esac
-      if [ "$f" = docs/concept.md ] && [ "$reason" != ja-example ]; then
-        finding "$list:$n: docs/concept.md is allowed only as ja-example"
-      fi
       if [ -n "${is_ja[$f]:-}" ]; then
         allowed[$f]=1
         matched=1
