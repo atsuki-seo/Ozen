@@ -560,6 +560,16 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   No output prints `NAM020`'s phrase. Plan B1 was written with `EST012` and `nominalCutSize` live; its P0-1 takes
   that again.
 
+- **Found by P3-1.** `--emit` acts on `check --format json` only; `--fixes` on `check` and on the text of the `debug`
+  modes that print diagnostics (JSON and SARIF carry fixes always); `ozen build --format sarif` also writes
+  `diagnostics.sarif`; `cli/README.md` says so. `one-place-names` (`G-DOCS-ONE-PLACE`) also holds that each `@NAME` of
+  `reference/language.md` is a built-in annotation or a declared property (S21) and that the annotation table names no
+  target `annotations.def` refuses (S24). Two examples were added (`--deny strict` beside `--strict`), so
+  `reference/language.md` has 46. `reference/estimates.md` says severity for a diagnostic's weight everywhere (the
+  column and a heading too). `G-DX-KEPT` sees `--serve-at` in START's concept while the concept still names it, so it
+  catches a lost flag only after P3-2; `@name` became `@NAME` in the reference, so P3-2 adds `@name` to §4.8 as a
+  placeholder, not a name.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
