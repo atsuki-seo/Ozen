@@ -72,7 +72,9 @@ workflows and refuses a row of a subcommand that wants another summary, and
 A plan is in progress while its item in the list of plans of `.rulesync/rules/overview.md`
 ends with `In progress.`; its range starts at the commit recorded in its §9. When a plan ends,
 its goals that keep a lasting rule become rows with a gate, the rest are removed, and its file
-leaves `plans/` for a line in [plans/README.md](../plans/README.md).
+leaves `plans/` for a line in [plans/README.md](../plans/README.md), appended at the end of
+its one table; `scripts/check-gates.py ended` (`G-REPO-PLANS-INDEX`) refuses a row outside
+the table, a row of other than five cells, and a row whose file is still in `plans/`.
 
 Locally the goals need only gcc, node and Python. The goals whose gates name a CI job need
 the tools pinned for CI (CMake, clang, Swift, Java, Emscripten, Chrome), so they run in that
