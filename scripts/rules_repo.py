@@ -232,6 +232,61 @@ def setup(r):
 
 # ---- workflows ----
 
+TAG_CONTEXT = {"github.event_name": "push", "github.ref": "refs/tags/v0.0.0"}
+IF_TOKEN = re.compile(r"\s*(?:('(?:[^']|'')*')|(&&|\|\||==|!=|!|\(|\)|,)|([A-Za-z_][\w.]*))")
+IF_FUNCS = {"startsWith": lambda a, b: str(a).lower().startswith(str(b).lower()),
+            "endsWith": lambda a, b: str(a).lower().endswith(str(b).lower()),
+            "contains": lambda a, b: str(b).lower() in str(a).lower(),
+            "cancelled": lambda: False, "always": lambda: True, "success": lambda: True, "failure": lambda: False}
+
+
+def runs_on_tag(cond):
+    """Whether a job's if: lets it run on a push of a v* tag; None when the expression is beyond this reader."""
+    if cond is None or cond is True:
+        return True
+    text = str(cond).strip()
+    m = re.fullmatch(r"\$\{\{(.*)\}\}", text, re.S)
+    text = (m.group(1) if m else text).strip()
+    py, pos = [], 0
+    while pos < len(text):
+        t = IF_TOKEN.match(text, pos)
+        if not t:
+            return None
+        pos = t.end()
+        lit, op, name = t.groups()
+        if lit is not None:
+            py.append(repr(lit[1:-1].replace("''", "'")))
+        elif op:
+            py.append({"&&": " and ", "||": " or ", "!": " not "}.get(op, op))
+        elif name in ("true", "false"):
+            py.append(name.capitalize())
+        elif name in TAG_CONTEXT:
+            py.append(repr(TAG_CONTEXT[name]))
+        elif name in IF_FUNCS:
+            py.append(name)
+        else:
+            return None
+    try:
+        return bool(eval("".join(py), {"__builtins__": {}}, dict(IF_FUNCS)))
+    except Exception:
+        return None
+
+
+def tag_chain(jobs):
+    """The longest chain of timeout-minutes (GitHub's 360 when unset), following needs, over the jobs that run on a
+    v* tag, as (minutes, the jobs of the chain)."""
+    on_tag = {j for j, job in jobs.items() if runs_on_tag((job or {}).get("if")) is not False}
+    memo = {}
+
+    def walk(j):
+        if j not in memo:
+            needs = (jobs[j] or {}).get("needs") or []
+            best = max((walk(n) for n in ([needs] if isinstance(needs, str) else needs) if n in on_tag), default=(0, []))
+            memo[j] = (int((jobs[j] or {}).get("timeout-minutes", 360)) + best[0], best[1] + [j])
+        return memo[j]
+    return max((walk(j) for j in sorted(on_tag)), default=(0, []))
+
+
 def workflows(r):
     import yaml
     a, f, c = ".github/workflows/agents.yml", ".github/workflows/release.yml", ".github/workflows/ci.yml"
@@ -321,11 +376,22 @@ def workflows(r):
     pub_raw = raw(rel.get("jobs") or {}, "publish")
     made = [i for i, s in enumerate(pub) if "gh release create" in s]
     tag = [i for i, st in enumerate(pub_raw) if "check-release-tag.sh" in str(st.get("run", ""))]
-    wait = [i for i, st in enumerate(pub_raw)
-            if str(st.get("run", "")).strip() == 'bash scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600']
+    wait_run = re.compile(r'bash scripts/check-ci-green\.sh --sha "\$GITHUB_SHA" --ref "\$GITHUB_REF" --wait ([0-9]+)')
+    waits = [(i, int(m.group(1))) for i, st in enumerate(pub_raw) for m in [wait_run.fullmatch(str(st.get("run", "")).strip())] if m]
+    wait = [i for i, _ in waits]
     got = [i for i, st in enumerate(pub_raw) if "download-artifact" in str(st.get("uses", ""))]
     r.want("release: publish waits for the ci.yml run of the tag after the tag check, before the download and the release",
            len(wait) == 1 and bool(tag) and bool(made) and bool(got) and tag[0] < wait[0] < min(got[0], made[0]))
+    for j, job in jobs.items():
+        if "if" in (job or {}):
+            r.want("ci: the if of %s, read on a v* tag" % j, runs_on_tag(job["if"]) is not None, job["if"])
+    chain, path = tag_chain(jobs)
+    secs = waits[0][1] if len(waits) == 1 else None
+    r.want("release: publish's --wait %s >= 60 x %d + 600 for the longest chain of timeout-minutes of ci.yml's jobs on a v* tag"
+           % (secs, chain), secs is not None and chain >= 1 and secs >= 60 * chain + 600, " -> ".join(path))
+    tm = ((rel.get("jobs") or {}).get("publish") or {}).get("timeout-minutes")
+    r.want("release: publish's timeout-minutes %s >= the wait / 60 + 10" % tm,
+           secs is not None and isinstance(tm, int) and 60 * tm >= secs + 600)
     ran = [i for i, s in enumerate(pub) if "goals.sh --job publish" in s]
     r.want("release: --job publish after the release", len(made) == 1 and len(ran) == 1 and made[0] < ran[0])
     r.want("release: goals-publish", bool(ran) and any("goals-publish" in s for s in pub[ran[0]:]))

@@ -153,6 +153,7 @@ jobs:
   publish:
     needs: [linux, macos, wasm]
     runs-on: ubuntu-24.04
+    timeout-minutes: 140
     permissions:
       contents: write
       actions: read
@@ -163,7 +164,7 @@ jobs:
       - name: Check that the tag matches VERSION
         run: bash scripts/check-release-tag.sh "$GITHUB_REF_NAME"
       - name: Wait for the ci.yml run of the tag, and go on only when it succeeded
-        run: bash scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 3600
+        run: bash scripts/check-ci-green.sh --sha "$GITHUB_SHA" --ref "$GITHUB_REF" --wait 7800
       - uses: actions/download-artifact@v4
         with:
           pattern: release-*
