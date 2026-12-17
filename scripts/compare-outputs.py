@@ -558,7 +558,7 @@ def header_kinds(header):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="Run two ozen programs on every context and path and compare.")
-    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes; a reason 'except REGEX: ...' allows only an output that removing every match of REGEX from each part of the second build's output makes the first's; a reason 'mask REGEX: ...' allows only outputs that removing every match of REGEX from each part of both builds' outputs makes equal; a reason 'same-diff: ...' allows only runs whose removed and added lines of each part, and exit status, are those of the first run the line takes in the order of context and path, and 'mask REGEX: same-diff: ...' masks first; a line of the context * needs one of these rules")
+    ap.add_argument("--changed", help="lines CONTEXT | PATH | REASON: pairs allowed to differ; the context * stands for every context and the path * for every path; a reason 'info-only CODE[,CODE...]: ...' allows only added info diagnostics of those codes; a reason 'except REGEX: ...' allows only an output that removing every match of REGEX from each part of the second build's output makes the first's; a reason 'mask REGEX: ...' allows only outputs that removing every match of REGEX from each part of both builds' outputs makes equal; a reason 'same-diff: ...' allows only runs whose removed and added lines of each part, and exit status, are those of the first run the line takes in the order of context and path, and 'mask REGEX: same-diff: ...' allows a run the mask makes equal and applies same-diff to the others; a line of the context * needs one of these rules")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--timeout", type=float, default=60)
     ap.add_argument("--header", default=os.path.join(here, "..", "core", "include", "ozen.h"))
@@ -642,14 +642,20 @@ def main():
             if kind in ("except", "mask"):
                 return run, lines, key, equal_after(*out, arg, both=kind == "mask")
             if kind == "same-diff":
+                if arg is not None and equal_after(*out, arg, both=True):
+                    return run, lines, key, True
                 return run, lines, key, difference(*out, arg)
             return run, lines, key, True
 
         with concurrent.futures.ThreadPoolExecutor(max(1, a.jobs)) as ex:
             results = list(ex.map(one, enumerate(runs), chunksize=8))
+
+        def compared(lines, key, verdict):
+            return lines and key is not None and allowed[key][0] == "same-diff" and verdict is not True
+
         first = {}
         for run, lines, key, verdict in results:
-            if lines and key is not None and allowed[key][0] == "same-diff":
+            if compared(lines, key, verdict):
                 order = (run.context, run.path)
                 if key not in first or order < first[key][0]:
                     first[key] = order, verdict
@@ -659,7 +665,7 @@ def main():
             if not lines:
                 continue
             found.add(key)
-            if key is not None and allowed[key][0] == "same-diff":
+            if compared(lines, key, verdict):
                 verdict = verdict is not None and verdict == first[key][1]
             if verdict:
                 allowed_n += 1
