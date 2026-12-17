@@ -719,7 +719,8 @@ Each claim that can be checked is one item `S<n>`.
 
 - **S40** `G-REPO-PUBLIC` fails when a tracked file other than `scripts/personal-patterns.txt` matches a pattern of it.
 - **S41** With `OZEN_PUSH_RANGE`, `G-REPO-PUBLIC` fails when a commit message of the range matches.
-- **S42** Each pattern of `scripts/personal-patterns.txt` does not match its own line.
+- **S42** No pattern of `scripts/personal-patterns.txt` matches any line of the list (P3-1: wider than its own line, so
+  `check-push-range.sh` need not leave the list out of the added lines).
 - **S90** An empty `personal-patterns.txt`, a pattern that does not compile, or a pattern outside literal characters
   and bracket expressions fails `G-REPO-PUBLIC` and `check-push-range.sh`.
 - **S91** The maintainer's home folder and the clone's path match a pattern (P3-1's done condition, run by hand).
@@ -974,7 +975,7 @@ when added is a commit of its own (D1). Each case's expected line is written by 
 | `G-GX-SAME`, `G-GX-SURFACE`, `G-GX-VERSIONS`, `G-GX-PUBLIC`, `G-GX-LINT-TIME`, `G-GX-DEAD` at each gate | S18, S72–S76 | every gate |
 | `G-GX-STANDING`; `grep -c` of each new goal ID and of `prepush` in `docs/gates.md` at least 1; `grep -cE 'N checks, F failed|within 60 seconds|a warning when the last scheduled run|--wait 3600' docs/gates.md` is 0 | S77, S78, S102 | P4-2 |
 | a hand run of `ci.yml` (`gh workflow run ci.yml --ref main`) after the gate P1-4's push, its `fuzz` and `platforms` jobs read | S104 | P1-4 |
-| `printf '%s\n' "$HOME" "$PWD" \| grep -cEf scripts/personal-patterns.txt` is 2 | S91 | P3-1 |
+| `printf '%s\n' "$HOME" "$PWD" \| grep -cEf <(grep -v '^#' scripts/personal-patterns.txt \| cut -f1)` is 2 | S91 | P3-1 |
 | `grep -lE 'core-gcc-debug-san' -r scripts ci .github/workflows \| xargs grep -lE 'core-clang-debug-san' \| xargs grep -lE 'core-gcc-release' \| xargs grep -lE 'core-clang-release'` lists only `scripts/core-configs.txt` and the self-tests' fixtures | S65 | P3-7 |
 
 
@@ -1187,7 +1188,7 @@ its rule.
 
 | ID | Task | Done when |
 | --- | --- | --- |
-| P3-1 | D13: the cases first; `scripts/personal-patterns.txt`, `rules_repo.py public`, `check-push-range.sh`, the gate `prepush` in `goals.py` and `check-gates.py`, `.githooks/pre-push` (the remote's rows), the rows; `docs/gates.md` (hooks and addresses) (S40–S46, S90–S92) | its cases fail at the parent and pass; `G-REPO-PUBLIC`; `G-REPO-SETUP`; `scripts/goals.sh --prepush`; `printf '%s\n' "$HOME" "$PWD" \| grep -cEf scripts/personal-patterns.txt` is 2 |
+| P3-1 | D13: the cases first; `scripts/personal-patterns.txt`, `rules_repo.py public`, `check-push-range.sh`, the gate `prepush` in `goals.py` and `check-gates.py`, `.githooks/pre-push` (the remote's rows), the rows; `docs/gates.md` (hooks and addresses) (S40–S46, S90–S92) | its cases fail at the parent and pass; `G-REPO-PUBLIC`; `G-REPO-SETUP`; `scripts/goals.sh --prepush`; `printf '%s\n' "$HOME" "$PWD" \| grep -cEf <(grep -v '^#' scripts/personal-patterns.txt \| cut -f1)` is 2 |
 | P3-2 | D14: the cases first; `rules_repo.py est-version` and its row; `docs/gates.md` (releases) (S47–S50) | its cases fail at the parent and pass; `G-REPO-EST-VERSION` |
 | P3-3 | D15: §3.1's confirmation for P3-3; the cases first; `rules_core.py speed`, the row, the steps `goals.sh --job gate` and the upload `goals-gate` in `ci.yml`'s `gate`, `G-CORE-SPEED` alone in `push_local`; `docs/gates.md` (CI) (S51, S52, S95, S96) | its cases fail at the parent and pass; `scripts/goals.sh --local G-CORE-SPEED` |
 | P3-4 | D16: the count of gaps of more than 14 days written in §3; the cases first; `check-schedule-age.sh` (in Python's dates), its row (tier `maintainer`), the step removed from `agents.yml`, `G-REPO-WORKFLOWS`; `docs/gates.md` (the `agents` job) (S54–S58, S97–S99) | its cases fail at the parent and pass; `G-REPO-WORKFLOWS`; `scripts/goals.sh --local G-REPO-SCHEDULE-AGE` |
