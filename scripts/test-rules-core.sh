@@ -74,6 +74,9 @@ fake "$r" scripts/digest.sh 'echo "$1"'
 expect determinism-differs "$r" 1 "determinism: 1 items, 1 failed" determinism
 fake "$r" scripts/digest.sh 'exit 0'
 expect determinism-empty-input "$r" 1 "determinism: 1 items, 1 failed" determinism
+# G-CORE-GOLDEN compares every run of tests/golden in all four configurations, so only the samples are digested.
+fake "$r" scripts/digest.sh 'case " $* " in *" tests/golden "*) exit 3 ;; *" samples --jobs "[1-9]*) echo same ;; *) exit 4 ;; esac'
+expect determinism-samples-jobs "$r" 0 "determinism: 1 items, 0 failed" determinism
 
 # diag-append
 registry() {
