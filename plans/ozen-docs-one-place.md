@@ -492,6 +492,24 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   (`ci/goals.tsv:52`, 10 sources including `spec/README.md`), `G-STD-LISTS` (`:92`–`:95`), `G-CORE-TABLES` (`:10`,
   `tables: 10 tables`), `G-CORE-DIAG-REGISTRY` (`:121`–`:122`), `G-DOCS-ESTIMATES` (`:60`).
 
+- **At the range start** (P0-2, `1a7eebf2`): plan A ended before this plan started (the campaign runs A, then G), so
+  D5's rules for a plan A in progress do not apply; plan A changed only the gates, and every fact above outside
+  `scripts/`, `ci/`, `.githooks/`, `.github/` and `docs/gates.md` holds. What moved with plan A: the rows of
+  `ci/goals.tsv` (found by goal ID; `G-VOCAB-CHECK` now at `:113`–`:118`, `G-VOCAB-CHECK-FAST` at `:119`–`:124`,
+  `G-CORE-DIAG-REGISTRY` one row, `rules_core.py diag-registry`, which runs `check-diag-registry.sh` once); every
+  subcommand ends `NAME: N items, F failed` and a `want` over a collection takes `of=` (`G-REPO-RULES-COUNT`;
+  `vocab-frozen` has `of=len(files)`); `scripts/red-first-exceptions.txt` is empty and a line is
+  `SHA cannot fail first because REASON` (40 digits, at least 6 words), and a line naming a commit that adds no
+  expectation is dead; a line of every exception list that excuses nothing fails, and `G-REPO-EXCEPTIONS` keeps the
+  list of lists (so a removal that makes a line dead removes the line in the same commit); a reason of
+  `selftest-exceptions.txt` has at least 3 words; `G-DOCS-EMPTY-PARENS` no longer passes `empty-parens-exceptions.txt`;
+  `scripts/compare-outputs.py` refuses a `--changed` line of context `*` whose reason is not `except REGEX:`,
+  `info-only CODES:`, `same-diff:` or `mask REGEX:` (so D21's path lines take `same-diff:` or
+  `mask REGEX: same-diff:`, and `docs/gates.md` describes them); `G-REPO-EST-VERSION` is a lint
+  (`est-version: N items, 0 failed`, the `ok` line saying `no release prepared` while `VERSION` is `v0.8.0`'s);
+  `plans/README.md` is one table, which `G-REPO-PLANS-INDEX` holds; the pre-push hook runs the gate `prepush`
+  (`G-REPO-NOREPLY`, `G-REPO-NO-THIRD-PARTY`, `G-REPO-PUBLIC`).
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -1133,7 +1151,7 @@ separate commits, in that order.
 | --- | --- | --- |
 | P4-1 | Audit: a subagent reads §1, §4, §8, START's concept and `HEAD`'s concept, `reference/` and `cli/README.md`, and lists rules of START's concept that reached no document, claims and aspects missing from §5.3, and items of §8 a command could decide; each is added or answered at the end of §5.3, and a fault it finds is fixed with its test first | the two commands of §5.3 give nothing and 0; the goals of each fix |
 | P4-2 | Last gate of the comparison: `G-DX-PUSH`, `G-DX-SAME`, `G-DX-DEFS`, `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-KEPT`, `G-DX-MAP`, `G-DX-CONCEPT`, `G-DX-CANDIDATES`, `G-DX-PUBLIC`; push | the ten goals; `G-DX-CI` |
-| P4-3 | D20: the confirmation of §3.1 for P4-3; the estimates' version to `0.5.0`, in one commit with `reference/estimates.md`'s three lines `estimates version=` and `cli/README.md`'s bundle header; `G-DX-PUSH`; push (S32, S64) | `G-DX-EST-VERSION`; `G-REPO-VERSION`; `G-DOCS-EXAMPLES`; `git diff --exit-code START -- VERSION stdlib/package.ozen`; `G-REPO-EST-VERSION` if plan A has landed it (`est-version: N files, no release prepared`); `G-DX-SURFACE`; `G-DX-PUBLIC`; `G-DX-CI` |
+| P4-3 | D20: the confirmation of §3.1 for P4-3; the estimates' version to `0.5.0`, in one commit with `reference/estimates.md`'s three lines `estimates version=` and `cli/README.md`'s bundle header; `G-DX-PUSH`; push (S32, S64) | `G-DX-EST-VERSION`; `G-REPO-VERSION`; `G-DOCS-EXAMPLES`; `git diff --exit-code START -- VERSION stdlib/package.ozen`; `G-REPO-EST-VERSION` (`est-version: N items, 0 failed`, no release prepared); `G-DX-SURFACE`; `G-DX-PUBLIC`; `G-DX-CI` |
 | P4-4 | The commit that records the end in §9, moves this file to a line of `plans/README.md` and removes the overview item; push (D22) | after it, `test ! -e plans/ozen-docs-one-place.md`, `grep -c 'ozen-docs-one-place' .rulesync/rules/overview.md` is 0, `grep -c 'ozen-docs-one-place.md' plans/README.md` is 1, `grep -c 'G-DX-' ci/goals.tsv` is 0, `G-DX-PUBLIC`, and `G-DX-CI` |
 
 ---
@@ -1189,6 +1207,20 @@ Only four kinds of line: the range start, the phase gates, the changed outputs (
 REASON`, the order `scripts/compare-outputs.py` reads, written by the task that changes them) and the end. Facts
 found while working change §3, §4 and §5 directly. P0-2 writes the range start (`- Range start: SHA`, 40
 hexadecimal digits) and the goals `G-DX-PUSH` does not run on this machine.
+
+- Range start: 1a7eebf2ab424eda20e848877c9ecb7d68c9bf87
+- Not run on this machine (`G-DX-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 
 ---
 
