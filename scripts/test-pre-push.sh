@@ -25,7 +25,9 @@ mkdir -p "$clone/scripts" "$clone/.githooks"
 mkdir -p "$clone/ci"
 cp "$here/goals.sh" "$here/goals.py" "$here/rulelib.py" "$here/rules_repo.py" "$here/rc-third-party.txt" \
   "$here/email-allowed.txt" "$here/check-push-range.sh" "$here/base-tools.txt" "$clone/scripts/"
-grep -E '^G-REPO-(NOREPLY|NO-THIRD-PARTY)	' "$top/ci/goals.tsv" > "$clone/ci/goals.tsv"
+printf '# REGEX<TAB>REASON\n/fixture-hom[e]/\tthe fixture home folder\nfixture-revie[w]\tthe fixture review folder\n' \
+  > "$clone/scripts/personal-patterns.txt"
+grep -E '^G-REPO-(NOREPLY|NO-THIRD-PARTY|PUBLIC)	' "$top/ci/goals.tsv" > "$clone/ci/goals.tsv"
 cp -p "$top/.githooks/pre-push" "$clone/.githooks/pre-push"
 printf 'notes\n' > "$clone/notes.txt"
 g config core.hooksPath .githooks
@@ -37,30 +39,64 @@ g commit -q -m base
 
 remote_refs() { git -C "$work/remote.git" for-each-ref --format='%(refname) %(objectname)'; }
 
-# push_case NAME pass|refuse: pushes main through the hook.
+# push_case NAME pass|refuse [OUTPUT-REGEX]: pushes main through the hook; returns 1 when the case failed.
 push_case() {
-  local name=$1 want=$2 before st
+  local name=$1 want=$2 re=${3-} before st out
   cases=$((cases + 1))
   before=$(remote_refs)
   set +e
-  g push -q origin main >/dev/null 2>&1
+  out=$(g push -q origin main 2>&1)
   st=$?
   set -e
   if [ "$want" = pass ] && { [ "$st" -ne 0 ] || [ "$(remote_refs)" = "$before" ]; }; then
-    echo "FAIL $name: the push was refused" >&2
-    failed=$((failed + 1))
+    echo "FAIL $name: the push was refused: $(tr '\n' ';' <<< "$out")" >&2
   elif [ "$want" = refuse ] && { [ "$st" -eq 0 ] || [ "$(remote_refs)" != "$before" ]; }; then
     echo "FAIL $name: the push went through" >&2
-    failed=$((failed + 1))
+  elif [ -n "$re" ] && ! grep -qE -- "$re" <<< "$out"; then
+    echo "FAIL $name: no line /$re/ in: $(tr '\n' ';' <<< "$out")" >&2
+  else
+    return 0
   fi
+  failed=$((failed + 1))
+  return 1
 }
+reset_to_remote() { g reset -q --hard "$(git -C "$work/remote.git" rev-parse main)"; }
 
-push_case clean-push pass
+push_case clean-push pass || true
+
+export OZEN_TEST_MARK=$work/mark
+printf '#!/bin/sh\ntouch "$OZEN_TEST_MARK"\necho "mark: 1 items"\n' > "$clone/scripts/mark.sh"
+chmod +x "$clone/scripts/mark.sh"
+printf 'G-HOOK-MARK\tprepush\tall\t-\tscripts/mark.sh\t^mark: ([1-9][0-9]*) items$\t-\n' >> "$clone/ci/goals.tsv"
+g add -A
+g commit -q -m "a goal of the gate prepush"
+if push_case prepush-goals pass &&
+   { [ ! -e "$OZEN_TEST_MARK" ] || grep -qE 'G-[A-Z0-9]+-[A-Z0-9]' "$clone/.githooks/pre-push"; }; then
+  echo "FAIL prepush-goals: the hook did not run the goal of the gate prepush, or names a goal" >&2
+  failed=$((failed + 1))
+fi
+reset_to_remote
+
+personal=/fixture-hom; personal=${personal}e/someone
+sed -i '/^\/fixture-hom/d' "$clone/scripts/personal-patterns.txt"
+printf 'read %s/notes\n' "$personal" >> "$clone/notes.txt"
+g add -A
+g commit -q -m "a weaker list of personal patterns"
+push_case remote-patterns refuse ': a personal path: read ' || true
+reset_to_remote
+
+printf '#!/bin/sh\necho "mark: 1 items"\nexit 1\n' > "$clone/scripts/mark.sh"
+sed -i '/^G-HOOK-MARK	/d' "$clone/ci/goals.tsv"
+printf 'G-HOOK-MARK\tlint\tall\t-\tscripts/mark.sh\t^mark: ([1-9][0-9]*) items$\t-\n' >> "$clone/ci/goals.tsv"
+g add -A
+g commit -q -m "drop the gate prepush of a failing goal"
+push_case prepush-gate-dropped refuse '^goal G-HOOK-MARK: FAIL' || true
+reset_to_remote
 
 echo x >> "$clone/notes.txt"
 g add notes.txt
 g -c user.email="$other" commit -q -m "other address"
-push_case other-address-push refuse
+push_case other-address-push refuse || true
 
 cases=$((cases + 1))
 set +e
