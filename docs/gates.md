@@ -211,7 +211,8 @@ properties `riseTime`, `evaporationRate` and `waitLimit`), `typo-key` (a key of 
 `provisional`, each citation of a dropped source made `provisional`) for those programs, and
 `--blank-input` compares each input with a copy whose estimates sections are blanked; an input
 is skipped there when a section holds a syntax error, a diagnostic at an annotation, or a key
-written twice (`duplicateArgument`, NAM014), which blanking removes although the text, not an
+written twice (`duplicateArgument`, NAM014), or when a field `estimates` is written beside an
+estimates section, since blanking removes one of the two places although the text, not an
 estimate, decides it. The comparison with a variant leaves out a diagnostic at an annotation inside an estimates section,
 the estimates' own place, where what a `@source` names may change with the package. The goal also wants `ozen debug std-check` of the `broken` program to report its one
 `EST008`, and of the `typo-key` program its one `EST003`, and `tests/golden/estimates/evaporation-uncovered.ozen`
