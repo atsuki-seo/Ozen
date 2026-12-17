@@ -1255,6 +1255,7 @@ REASON`; none are expected, D2) and the end. Facts found while working change §
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0: push `e078f8a9` (the start); ci.yml run 49947585237 and agents.yml run 49947585378 succeeded.
 
 ---
 
