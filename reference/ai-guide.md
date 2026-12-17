@@ -226,7 +226,7 @@ recipe salad(servings: 2) {
 | TYP020 | `servingsUnknown` | The servings are not known, so an amount per serving has no total |
 | SCH011 | `useWithinMissed` | <arg1> waits <arg2> before it is used, over its limit of <arg3> |
 | NAM019 | `methodCall` | <arg1>.<arg2> is not allowed; chain actions with \|> as in <arg1> \|> <arg2> |
-| NAM020 | `notCallable` | <arg1> is a <arg2> and cannot be called; only actions and macros can, and dishes are made with make |
+| NAM020 | `notCallable` | <arg1> is a <arg2>: only an action can be called, and only a recipe can be made with make |
 | NAM021 | `valueField` | <arg1> has no field <arg2> |
 | TYP021 | `nonPositiveAmount` | The amount <arg2> of <arg1> must be more than zero |
 | TYP023 | `untilTarget` | <arg1> cannot go on until <arg2> |

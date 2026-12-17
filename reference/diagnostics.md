@@ -591,7 +591,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: NAM
 - Severity: error
-- Message: <arg1> is a <arg2> and cannot be called; only actions and macros can, and dishes are made with make
+- Message: <arg1> is a <arg2>: only an action can be called, and only a recipe can be made with make
 
 ## NAM021 `valueField`
 
