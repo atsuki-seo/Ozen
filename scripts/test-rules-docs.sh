@@ -81,6 +81,14 @@ d=$(docs_repo); printf 'tmp/\n' > "$d/.gitignore"; mkdir "$d/tmp"; printf 'x\n' 
 expect links-ignored-target "$d" 1 "links: 2 items, 1 failed" links
 d=$(new_repo)
 expect links-empty-input "$d" 1 "links: 0 items, 1 failed" links
+d=$(docs_repo); mkdir "$d/docs"; printf '# A\n\n[x](missing.md)\n' > "$d/docs/a.md"
+expect links-docs-dead "$d" 1 "links: 2 items, 1 failed" links
+d=$(docs_repo); printf '[c](../CONTRIBUTING.md#nope)\n' >> "$d/core/README.md"
+expect links-anchor-missing "$d" 1 "links: 2 items, 1 failed" links
+d=$(docs_repo); mkdir "$d/docs"; printf '# A\n\n## Two words\n\n```text\n# not a heading\n```\n\n[s](#two-words) [r](../CONTRIBUTING.md#contributingmd) [n](#not-a-heading)\n' > "$d/docs/a.md"
+expect links-anchor-in-fence "$d" 1 "links: 4 items, 1 failed" links
+d=$(docs_repo); mkdir "$d/docs"; printf '# A\n\n## Two words\n\n[s](#two-words) [r](../CONTRIBUTING.md#contributingmd)\n' > "$d/docs/a.md"
+expect links-anchor-clean "$d" 0 "links: 3 items, 0 failed" links
 
 structure_repo() {
   (cd "$repo" && cp -r --parents README.md CONTRIBUTING.md docs/gates.md NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-CC-BY-4.0 \
@@ -352,6 +360,43 @@ d=$(one_place_repo); sed -i 's/| `let` | a heading |/| `let`, ingredient line | 
 expect annotation-target "$d" 1 "one-place-names: 13 items, 1 failed" one-place-names
 d=$(new_repo)
 expect one-place-names-empty-input "$d" 1 "one-place-names: 0 items, 7 failed" one-place-names
+
+one_concept_repo() {
+  local d
+  d=$(new_repo)
+  mkdir -p "$d/docs" "$d/estimates"
+  printf '# Concept\n\nA reason.\n\n<!-- file: a.ozen -->\n```ozen\nrecipe a {}\n```\n<!-- run: ozen check a.ozen -->\n```text\nerror TYP001 dimension a.ozen:1:1-1:2: dimension\n```\n\n## Next\n' \
+    > "$d/docs/concept.md"
+  printf '# estimates\n\nNo codes.\n' > "$d/estimates/README.md"
+  printf '%s\n' "$d"
+}
+
+d=$(one_concept_repo)
+expect one-place-concept-clean "$d" 0 "one-place-concept: 59 items, 0 failed" one-place-concept
+d=$(one_concept_repo); printf '| a | b |\n' >> "$d/docs/concept.md"
+expect concept-table "$d" 1 "one-place-concept: 63 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '```\nx\n```\n' >> "$d/docs/concept.md"
+expect concept-bare-fence "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '~~~\nx\n~~~\n' >> "$d/docs/concept.md"
+expect concept-tilde-fence "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '  ```ozen\n  recipe b {}\n  ```\n  ```text\n  ok\n  ```\n' >> "$d/docs/concept.md"
+expect concept-indented-fence "$d" 1 "one-place-concept: 83 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '```text\nx\n  ```\n' >> "$d/docs/concept.md"
+expect concept-indented-closer "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); sed -i 's/^## Next$/```ozen\nrecipe b {}\n```\n## Next/' "$d/docs/concept.md"
+expect concept-unrun-ozen "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf '```ozen\nrecipe b {}\n```\n' >> "$d/docs/concept.md"
+expect concept-unrun-ozen-at-end "$d" 1 "one-place-concept: 71 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf 'It says TYP001.\n' >> "$d/docs/concept.md"
+expect concept-code "$d" 1 "one-place-concept: 63 items, 1 failed" one-place-concept
+d=$(one_concept_repo); printf 'It gives NAM001.\n' >> "$d/estimates/README.md"
+expect estimates-readme-code "$d" 1 "one-place-concept: 60 items, 1 failed" one-place-concept
+d=$(one_concept_repo); : > "$d/docs/concept.md"
+expect concept-empty "$d" 1 "one-place-concept: 3 items, 4 failed" one-place-concept
+d=$(one_concept_repo); : > "$d/estimates/README.md"
+expect estimates-readme-empty "$d" 1 "one-place-concept: 56 items, 1 failed" one-place-concept
+d=$(new_repo)
+expect one-place-concept-empty-input "$d" 1 "one-place-concept: 0 items, 5 failed" one-place-concept
 
 cases=$((cases + 1))
 if (cd "$work" && python3 -B "$here/rules_docs.py" no-such >/dev/null 2>&1); then
