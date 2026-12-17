@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
+# The relations the std must hold between its definitions (spec/README.md).
 relations:
   - {kind: dirtTraits, dirt: rawMeat, traits: [Hazard]}
   - {kind: dirtTraits, dirt: rawFish, traits: [Hazard, Smelly]}
@@ -47,3 +48,19 @@ relations:
   - {kind: ingredientTraits, ingredient: Chicken, traits: [Hazard]}
   - {kind: ingredientTraits, ingredient: Onion, traits: [Peelable]}
   - {kind: ingredientTraits, ingredient: Carrot, traits: [Root, Peelable, SkinEdible]}
+  - kind: actionSignature
+    action: cookRice
+    requires: [{type: Rice, axes: {hydration: {in: [soaked]}}}]
+    output: x
+    variants: [cooker, pot, microwave]
+  - {kind: actionEffect, action: cookRice, requiresIn: {hydration: [soaked]}, effects: {doneness: done}}
+  - {kind: actionEffect, action: peel, requiresIn: {form: [whole], skin: [intact]}, effects: {skin: removed, shell: open}}
+  - {kind: actionNoEffect, action: fry, axis: form}
+  - {kind: actionSetEffect, action: peel, axis: surface, op: lacks, value: soil}
+  - {kind: actionSetEffect, action: wash, axis: surface, op: lacks, value: soil}
+  - {kind: actionSetEffect, action: wash, axis: surface, op: has, value: wet}
+  - {kind: actionMedium, action: cookRice, field: absorbs, param: water, type: Water}
+  - {kind: actionMedium, action: boil, field: separates, param: water, type: Water}
+  - {kind: actionMedium, action: parboil, field: separates, param: water, type: Water}
+  - {kind: actionMedium, action: boilFromCold, field: separates, param: water, type: Water}
+  - {kind: actionMedium, action: deepFry, field: separates, param: oil, type: Oil}

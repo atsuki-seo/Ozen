@@ -187,7 +187,7 @@ expect_exit unlisted-module-unit 0 '^unlisted: 12 definitions, 0 unlisted$' '' "
 unlisted_defs "$work/u.json" none
 expect_exit unlisted-empty 1 '^unlisted: 0 definitions, 0 unlisted$' '' "${U[@]}" "$work/u.json"
 
-L=(python3 -B "$tools/lists.py" "$root/spec/coverage/concept-lists.yaml" "$root/spec/coverage/concept-relations.yaml")
+L=(python3 -B "$tools/lists.py" "$root/spec/coverage/lists.yaml" "$root/spec/coverage/relations.yaml")
 expect lists-ok ' 0 missing; values: [0-9]+ checked, 0 mismatched; relations: [0-9]+ listed, 0 mismatched$' "${L[@]}" "$work/defs.json"
 mutate drop-vessel
 expect lists-missing ' 1 missing;' "${L[@]}" "$work/m.json"

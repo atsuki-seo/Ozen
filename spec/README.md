@@ -8,12 +8,10 @@ counterpart for, are in [docs/prior-work.md](../docs/prior-work.md).
 
 ## Coverage lists
 
-[`spec/coverage/`](coverage/) lists the concepts the std must define and the relations
-between them. `concept-lists.yaml` and `concept-relations.yaml` hold those of the
-language's design; `std-lists.yaml` and `std-relations.yaml` hold those the std has
-beyond them. `tools/stdcheck/lists.py` compares the lists with the definitions that
-`ozen debug definitions` prints (`G-STD-LISTS`): each listed concept is defined, with the
-listed values and relations, and each definition of the std is listed.
+[`spec/coverage/`](coverage/) lists the concepts the std must define (`lists.yaml`) and the
+relations between them (`relations.yaml`). `tools/stdcheck/lists.py` compares the lists with
+the definitions that `ozen debug definitions` prints (`G-STD-LISTS`): each listed concept is
+defined, with the listed values and relations, and each definition of the std is listed.
 
 ## Sources
 

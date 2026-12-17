@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
+# What the std must define: each entry is a definition that `ozen debug definitions` prints,
+# with its value where one is given; every definition of the std is listed (spec/README.md).
 entries:
   - {kind: dimension, id: Mass}
   - {kind: dimension, id: Volume}
@@ -257,3 +259,42 @@ entries:
   - {kind: allergen, id: egg}
   - {kind: allergen, id: milk}
   - {kind: allergen, id: peanut}
+  - {kind: axis, id: form, value: [whole, clumped, pieces, blended, foam, dissolved]}
+  - {kind: axis, id: skin, value: [intact, removed]}
+  - {kind: axis, id: shell, value: [intact, open]}
+  - {kind: axis, id: surface, value: [soil, wet, coated]}
+  - {kind: axis, id: hydration, value: [dry, soaked]}
+  - {kind: axis, id: temp, value: [frozen, chilled, room, warm, hot, boiling]}
+  - {kind: axisValue, owner: form, id: whole}
+  - {kind: axisValue, owner: form, id: clumped}
+  - {kind: axisValue, owner: form, id: pieces}
+  - {kind: axisValue, owner: form, id: blended}
+  - {kind: axisValue, owner: form, id: foam}
+  - {kind: axisValue, owner: form, id: dissolved}
+  - {kind: axisValue, owner: skin, id: intact}
+  - {kind: axisValue, owner: skin, id: removed}
+  - {kind: axisValue, owner: shell, id: intact}
+  - {kind: axisValue, owner: shell, id: open}
+  - {kind: axisValue, owner: surface, id: soil}
+  - {kind: axisValue, owner: surface, id: wet}
+  - {kind: axisValue, owner: surface, id: coated}
+  - {kind: axisValue, owner: hydration, id: dry}
+  - {kind: axisValue, owner: hydration, id: soaked}
+  - {kind: axisValue, owner: temp, id: frozen}
+  - {kind: axisValue, owner: temp, id: chilled}
+  - {kind: axisValue, owner: temp, id: room}
+  - {kind: axisValue, owner: temp, id: warm}
+  - {kind: axisValue, owner: temp, id: hot}
+  - {kind: axisValue, owner: temp, id: boiling}
+  - {kind: alias, id: CookedRice}
+  - {kind: alias, id: WhippedCream}
+  - {kind: action, id: boilFromCold}
+  - {kind: action, id: freeze}
+  - {kind: action, id: fillet}
+  - {kind: action, id: parboil}
+  - {kind: ingredient, id: Assembly}
+  - {kind: unit, id: cc, value: "1 ml"}
+  - {kind: trait, id: Capability}
+  - {kind: trait, id: Place}
+  - {kind: trait, id: Tool}
+  - {kind: capability, id: Holding}
