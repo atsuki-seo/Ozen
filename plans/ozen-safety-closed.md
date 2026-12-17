@@ -495,6 +495,26 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
   finds a place by its name. Two findings of B1's audit fall here: `collect_notes` of `core/src/levels.c` recurses
   without a bound (a stack overflow under AddressSanitizer on a chain of 45000 operators; the release stops at
   `MAC002`), a stop this plan's D6 makes fixed; and `NAM014` stays beside every reader that reads the first.
+- **The sweep at the range start** (P1-1, §3.1): `scripts/safety-sweep.py` on `55c5a212`'s build and on `HEAD`'s (the
+  same output): `safety_sweep: 328 cases, 2876 mutants, 1202 silent, 0 excused, 335 closed`, 7.1 s wall and 68 s CPU
+  on 16 processors here. Silent by kind: `syntax-elsewhere` 394, `limit` 324, `food-typo:implicit` 207, `shadow:both`
+  82, `shadow:leaves` 73, `food-typo:type` 34, `options-typo:diners` 24, `plus` 11, `compare` 11, `food-typo:buy` 10,
+  `shadow:traits` 9, `trait-typo:Allergen` 7, `value-typo:minDoneness` 5, `field-typo:minDoneness` 5, `redeclare` 5,
+  `trait-typo:Hazard` 1; none of `kind-typo:trait`, `kind-typo:diner`, `field-typo:leaves`, `value-typo:leaves`;
+  B1's eleven kinds alone `328 cases, 401 mutants, 0 silent`. The measured `shadow:dirt` gives 7 mutants and none
+  silent; `shadow:trait` none (no std trait has a `Hazard`, `Allergen` or `Soiled` parent).
+- **Found by P1-1 and P1-2.** `G-REPO-EXCEPTIONS` wants a list's goal at a lint, lint2 or CI gate, so the key
+  `safety-sweep-exceptions.txt` names `G-REPO-EXCEPTIONS` with `scripts/safety-sweep.py --lint` (the form, a reason of
+  six words, a case and a kind that exist), as `check-red-first.sh --lint`; the sweep's own run reports a line that
+  excuses no silent mutant. The schedule's JSON carries no dirt per cleaning task (`cleans.resource`, `cleans.level`),
+  so D22 counts the cleaning tasks by (resource, method) and `SCH006` by (resource, dirt). The cause check (S111) runs
+  on runs as is only, since a relaxed run drops the diagnostic it allows; a case's `--allow` flags excuse a cause, an
+  `@allow` in its file does not. `redeclare` inserts the copy before the original (the first declaration is kept).
+  `diag_fixed.def` holds the category rows `SYN` and `MAC` (`fixed_code` matches a three-letter row as a prefix);
+  options blocks' levels are merged inside sema, which a stop ends, so `allow: [SYN]` is never read (S3, S106 green).
+  At the range start `render --allow SYN` failed with a renderer's error (exit 2) and `bundle --allow SYN` printed
+  `result ok` with exit 1. `MAC005` needs a recipe that uses an ingredient with the cyclic trait. `scripts/test-rules-core.sh`'s
+  `unit-list` case pins the count of unit tests, so a task that adds one (P2-1's `test_safety`) raises it.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; plans A, G and B1 were written but not carried out, so every line number below is that of `7afe2769`
   and moves with them (P0-1 takes them again), and plan G raises the estimates to `0.5.0` before the range start.
@@ -656,7 +676,8 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 ### 4.1 The stops (D6)
 
 - **S1** A syntax error relaxed by `--allow SYN` stays an error, the result is `error`, rc 1, and one `SAF002
-  ["SYN"]` is at the start of the file (`n15-syntax-allow`).
+  ["SYN"]` is at the start of the first file the project loads (`n15-syntax-allow`; for a package with a dependency,
+  `deps/NAME/package.ozen`, as `--allow SAF` at the range start).
 - **S2** The same holds for `--allow unexpectedToken` and for `--warn unexpectedToken` (no warning: the error is kept).
 - **S3** A syntax error under an `@allow(unexpectedToken)` or an options block's `allow: [SYN]` stays an error, as at
   the range start.
@@ -666,7 +687,9 @@ in CI, finds no silent loss, and the release `0.9.0` carries this plan and plan 
 - **S5** `SYN018 removedSyntax` relaxed (`r08c`, `--allow removedSyntax`) stays an error.
 - **S6** `MAC005 internalLimit` relaxed (`r08h`, `--allow internalLimit`, `--allow MAC`) stays an error.
 - **S7** `build`, `render`, `bundle` (in a package), `debug schedule`, `debug ir` and `check --record` with `--allow
-  SYN` on a project with a syntax error exit 1; `build` writes no `out/` folder and `bundle` no bundle file.
+  SYN` on a project with a syntax error exit 1; `bundle` writes no bundle file; `build` writes `out/` as a failed build
+  does at the range start, with `index.json`'s status `error` and the `SYN` diagnostic an error in `diagnostics.json`
+  (P1-2: the range start's `build` writes `out/` on any error, and `cli/src` is outside this plan).
 - **S8** A dependency's syntax error relaxed by the user's `--allow SYN` stays shown as an error.
 - **S9** `core/src/diag_fixed.def` has a category row for `SYN` and for `MAC`; `scripts/check-tables.py` refuses a
   category row whose category has no live code, and a code row whose category has a row.
@@ -1127,7 +1150,7 @@ whether D12's line (ingredients only) is where it should be.
 | S4 | bounds | `levels/stops-fixed` (the four limit runs; `SYN010` of `--max-input-bytes`) | drop the `MAC` category row | P1-2 |
 | S5 | normal | `levels/stops-fixed` (`r08c`) | fix only the parser's codes (D6's alternative b) | P1-2 |
 | S6 | normal | `levels/stops-fixed` (`r08h`) | leave `MAC005` out of the category | P1-2 |
-| S7 | path | `tests/cli/sc-stops-fixed.sh`; `levels/stops-fixed` (`debug schedule`, `debug ir`, `check --record`) | let `build` read the outcome before the levels | P1-2 |
+| S7 | path | `tests/cli/sc-stops-fixed.sh`; `levels/stops-fixed` (`debug schedule`, `debug ir`, `check --record`) | drop the category's fixedness on the JSON path only (`!set->api`) | P1-2 |
 | S8 | path | `packages/dep-syntax-fixed` | hide a dependency's fixed error | P1-2 |
 | S9 | data | `scripts/test-check-tables.sh` `fixed-category-dead`, `fixed-code-under-category`; `G-CORE-TABLES` | accept any category name | P1-2 |
 | S10 | documents | `scripts/test-refgen.sh`; `G-DOCS-REFERENCE` | print `- Fixed: yes` for code rows only | P1-2 |
@@ -1415,6 +1438,20 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0-2: push `98183067` (the start); ci.yml run 50132917697 and agents.yml run 50132917862 succeeded.
+- Changed output: tests/golden/levels/stops-fixed --allow SYN syntax.ozen | * | SYN is fixed (D6, S1, S7): --allow of the category keeps the syntax error, the result is error, and SAF002 is at the start of the file
+- Changed output: tests/golden/levels/stops-fixed --allow unexpectedToken syntax.ozen | * | SYN is fixed (D6, S2): --allow by name keeps the syntax error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/stops-fixed --warn unexpectedToken syntax.ozen | * | SYN is fixed (D6, S2): --warn keeps the syntax error an error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/stops-fixed --allow SYN twice.ozen | * | SYN is fixed (D6, S1): two syntax errors relaxed by one flag are both kept, with one SAF002
+- Changed output: tests/golden/levels/stops-fixed --max-nodes 5 --allow nodeLimit limits.ozen | * | MAC is fixed (D6, S4): the node limit relaxed by name stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --max-depth 2 --allow MAC limits.ozen | * | MAC is fixed (D6, S4): the depth limit relaxed by the category stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --max-steps 1 --allow MAC limits.ozen | * | MAC is fixed (D6, S4): the fuel limit relaxed by the category stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --max-input-bytes 20 --allow SYN limits.ozen | * | SYN is fixed (D6, S4): inputTooLarge relaxed by the category stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --allow removedSyntax removed.ozen | * | SYN is fixed (D6, S5): SYN018 removedSyntax relaxed by name stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --allow internalLimit cycle.ozen | * | MAC is fixed (D6, S6): MAC005 internalLimit relaxed by name stays an error, with SAF002
+- Changed output: tests/golden/levels/stops-fixed --allow MAC cycle.ozen | * | MAC is fixed (D6, S6): MAC005 internalLimit relaxed by the category stays an error, with SAF002
+- Changed output: tests/golden/packages/dep-syntax-fixed --allow SYN | * | SYN is fixed (D6, S8): a dependency's syntax error relaxed by the category stays shown as an error, with SAF002
+- Changed output: tests/golden/packages/dep-syntax-fixed --allow unexpectedToken | * | SYN is fixed (D6, S8): a dependency's syntax error relaxed by name stays shown as an error, with SAF002
 
 ---
 
