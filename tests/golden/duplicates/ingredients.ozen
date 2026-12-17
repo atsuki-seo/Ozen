@@ -4,10 +4,10 @@ recipe stew {
   ingredients {
     onion: 1 pcs
     carrot: 1 pcs
-    onion: 2 pcs
+    onion: 1 pcs
   }
   ingredients {
-    carrot: 2 pcs
+    carrot: 1 pcs
     potato: 1 pcs
   }
   let mixed = mix([onion, carrot, potato])
