@@ -121,7 +121,7 @@ def structure(r):
 
     b = section("## Build")
     r.ge1("build command", sum("scripts/build-core.sh --only core-gcc-release" in l for l in b))
-    r.ge1("build config exists", sum("core-gcc-release" in l for l in text_lines("scripts/build-core.sh")))
+    r.ge1("build config listed", sum(l.split("\t")[0] == "core-gcc-release" for l in text_lines("scripts/core-configs.txt")))
     r.ge1("toolchain link", sum("](toolchain.txt)" in l for l in b))
 
     d = "\n".join(section("## Documentation"))

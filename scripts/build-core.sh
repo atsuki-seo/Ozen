@@ -12,18 +12,26 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-configs="core-gcc-debug-san core-clang-debug-san core-gcc-release core-clang-release"
-[ -n "$only" ] && configs="$only"
+declare -A cc_of=()
+listed=()
+while IFS=$'\t' read -r name cc _; do
+  case "$name" in ''|'#'*) continue ;; esac
+  listed+=("$name")
+  cc_of[$name]=$cc
+done < "$root/scripts/core-configs.txt"
+configs=("${listed[@]}")
+[ -n "$only" ] && configs=("$only")
 jobs=$(nproc 2>/dev/null || echo 4)
 total=0
 failed=0
-for cfg in $configs; do
+for cfg in "${configs[@]}"; do
   total=$((total + 1))
-  case "$cfg" in
-    core-gcc-*) cc=gcc ;;
-    core-clang-*) cc=clang ;;
-    *) echo "unknown config $cfg" >&2; failed=$((failed + 1)); continue ;;
-  esac
+  cc=${cc_of[$cfg]:-}
+  if [ -z "$cc" ]; then
+    echo "unknown config $cfg" >&2
+    failed=$((failed + 1))
+    continue
+  fi
   case "$cfg" in
     *-debug-san) type=Debug; san=ON ;;
     *) type=Release; san=OFF ;;
@@ -41,5 +49,5 @@ for cfg in $configs; do
     failed=$((failed + 1))
   fi
 done
-echo "core-build: $total configs, $failed failed"
-[ "$failed" -eq 0 ]
+echo "core-build: $total configs of ${#listed[@]} listed, $failed failed"
+[ "$failed" -eq 0 ] && [ "$total" -ge 1 ]

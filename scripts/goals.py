@@ -14,7 +14,7 @@ import time
 TABLE = "ci/goals.tsv"
 JOBS = "ci/jobs.txt"
 TIERS = ("all", "maintainer")
-CCFGS = ("core-gcc-debug-san", "core-clang-debug-san", "core-gcc-release", "core-clang-release")
+CONFIGS = "scripts/core-configs.txt"
 DETAIL_LINES = int(os.environ.get("OZEN_DETAIL_LINES", "40"))
 LINT_TIME = "out/goals/lint-time.txt"
 CI_VARIABLES = {"GITHUB_ACTIONS": "true", "CI": "true", "GITHUB_REPOSITORY": "atsuki-seo/Ozen",
@@ -132,6 +132,23 @@ def ci_env(base, is_maintainer):
     env = dict(base, OZEN_MAINTAINER="1" if is_maintainer else "0", **CI_VARIABLES)
     env.pop("OZEN_SIMULATE_CI", None)
     return env
+
+
+def read_configs(path):
+    """The (NAME, CC) of each configuration of the list, and what is wrong with the list, if anything."""
+    configs = []
+    try:
+        lines = open(path, encoding="utf-8").read().splitlines()
+    except OSError as e:
+        return [], "%s: %s" % (CONFIGS, e.strerror)
+    for i, raw in enumerate(lines, 1):
+        if not raw.strip() or raw.startswith("#"):
+            continue
+        f = raw.split("\t")
+        if len(f) != 3 or not all(f):
+            return [], "%s:%d: want NAME<TAB>CC<TAB>STD" % (CONFIGS, i)
+        configs.append((f[0], f[1]))
+    return configs, "" if configs else "%s: no configuration" % CONFIGS
 
 
 def tool_present(t):
@@ -453,8 +470,12 @@ def push_local(runner, opts, here):
         return goal, log
 
     try:
-        for c in CCFGS:
-            cc = "clang" if "clang" in c else "gcc"
+        configs, bad = read_configs(os.path.join(t, CONFIGS))
+        if bad:
+            n += 1
+            f += 1
+            print("FAIL build: %s" % bad)
+        for c, cc in configs:
             if not tool_present(cc):
                 notrun.append("not run: build %s (need %s)" % (c, cc))
                 continue

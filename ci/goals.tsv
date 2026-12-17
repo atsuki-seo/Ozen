@@ -22,8 +22,8 @@ G-REPO-SELFTEST-COVERAGE	lint	all	-	scripts/check-selftests.sh --no-run	^selftes
 G-REPO-RED-FIRST	checks	maintainer	node,gh,cmake,gcc,clang,py:yaml,py:jsonschema	scripts/check-red-first.sh --since-success	^red-first: ([1-9][0-9]*) commits, [0-9]+ with expectations, [0-9]+ excused, 0 not red, 0 stale$	^(not red|cannot run|stale): |^scripts/red-first-exceptions\.txt:|^red-first: [a-z]
 G-REPO-EXCEPTIONS	lint	all	-	python3 -B scripts/check-gates.py exceptions	^exceptions: ([1-9][0-9]*) lists, [0-9]+ lines, 0 findings$	^[^ ]+: |^Traceback|Error
 G-REPO-EXCEPTIONS	lint	all	-	scripts/check-red-first.sh --lint	^red-first-exceptions: ([1-9][0-9]*) files, [0-9]+ lines, 0 refused, 0 stale$	^stale: |^scripts/red-first-exceptions\.txt:
-G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh	^core-build: (4) configs, 0 failed$	^(build failed:|unknown config) |[Ee]rror
-G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh --only core-gcc-release	^core-build: (1) configs, 0 failed$	^(build failed:|unknown config) |[Ee]rror
+G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh	^core-build: ([1-9][0-9]*) configs of \1 listed, 0 failed$	^(build failed:|unknown config) |[Ee]rror
+G-CORE-BUILD	linux	all	cmake,gcc,clang	scripts/build-core.sh --only core-gcc-release	^core-build: (1) configs of [1-9][0-9]* listed, 0 failed$	^(build failed:|unknown config) |[Ee]rror
 G-CORE-C23-SUBSET	lint2,checks	all	gcc,clang	scripts/check-c23-subset.sh core/src cli/src	^c23: 12 allowed probes ok on ([2-9]|[1-9][0-9]+) toolchains, 0 banned uses$	^(probe failed|banned|unreadable CI result): |^no \.c or \.h file 
 G-CORE-GRAMMAR	checks	all	-	python3 -B scripts/check-grammar-coverage.py --ozen build/core-gcc-release/ozen core/grammar.ebnf tests/golden	^grammar: ([1-9][0-9]*) rules, 0 not covered$	^(not covered|unknown rule): 
 G-CORE-LIBC-CALLS	lint	all	-	python3 -B scripts/check-libc-calls.py	^libc-calls: ([1-9][0-9]*) files, [0-9]+ excused, 0 findings$	^(core|scripts)/[^ ]+:[0-9]+: 
@@ -142,10 +142,7 @@ G-CORE-NOFLOAT	lint2,checks	all	gcc	python3 -B scripts/rules_core.py nofloat	^no
 G-CORE-UNIT	linux	all	-	python3 -B scripts/rules_core.py unit	^unit: ([1-9][0-9]*) items, 0 failed$	^FAIL |\*\*\*|^\s+[0-9]+ - 
 G-CORE-GOLDEN	linux	all	-	python3 -B scripts/rules_core.py golden	^golden: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-CORE-OOM	oom-1,oom-2	all	-	python3 -B scripts/rules_core.py oom	^oom: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
-G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-clang-debug-san/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
-G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-gcc-release/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
-G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --std-gcc c2x --std-clang c23 --extra -Wswitch-enum build/core-clang-release/compile_commands.json	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
+G-CORE-FLAGS	linux	all	-	python3 -B scripts/check-flags.py --configs scripts/core-configs.txt --extra -Wswitch-enum	^flags: ([1-9][0-9]*) files, 0 missing$	^missing in |Error
 G-CORE-PURE	linux	all	nm	python3 -B scripts/rules_core.py pure	^pure: ([1-9][0-9]*) items, 0 failed$	^FAIL |^      \| 
 G-CORE-PROPS	checks	all	-	python3 -B tests/props/reindent.py --ozen build/core-gcc-release/ozen	^reindent: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 
 G-CORE-PROPS	checks	all	-	python3 -B tests/props/split_merge.py --ozen build/core-gcc-release/ozen	^split_merge: ([1-9][0-9]*) cases, 0 (?:differences|decreases)$	^(difference|decrease): 

@@ -7,11 +7,11 @@ usage() { echo "usage: $0 ROOT CONFIG" >&2; exit 2; }
 [ $# -eq 2 ] || usage
 root=$(cd "$1" 2>/dev/null && pwd) || { echo "build-configs: no folder $1" >&2; exit 2; }
 cfg=$2
-case "$cfg" in
-  core-gcc-release | core-gcc-debug-san) cc=gcc; std=c2x ;;
-  core-clang-release | core-clang-debug-san) cc=clang; std=c23 ;;
-  *) echo "build-configs: unknown config $cfg" >&2; exit 2 ;;
-esac
+cc="" std=""
+while IFS=$'\t' read -r name c s; do
+  [ "$name" = "$cfg" ] && { cc=$c; std=$s; }
+done < "$root/scripts/core-configs.txt"
+[ -n "$cc" ] && [ -n "$std" ] || { echo "build-configs: unknown config $cfg" >&2; exit 2; }
 cd "$root" || exit 2
 lists=core/CMakeLists.txt
 [ -f "$lists" ] || { echo "build-configs: no $lists in $root" >&2; exit 1; }

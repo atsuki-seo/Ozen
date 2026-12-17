@@ -12,7 +12,10 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rulelib
 
-CCFGS = ("core-gcc-debug-san", "core-clang-debug-san", "core-gcc-release", "core-clang-release")
+
+def ccfgs():
+    return [c[0] for c in rulelib.core_configs()]
+
 
 # GCC has no compile-time switch for the stack-use-after-return check, so the runtime option turns it on for
 # both sanitizer builds.
@@ -46,7 +49,7 @@ def determinism(r):
     # those inputs are already the same in all four; the samples have no expected output.
     jobs = str(os.cpu_count() or 1)
     digests = []
-    for c in CCFGS:
+    for c in ccfgs():
         for _ in range(2):
             out, st, err = stdout_of(["scripts/digest.sh", "build/%s/ozen" % c, "samples", "--jobs", jobs])
             if st != 0:
@@ -152,7 +155,7 @@ def golden(r):
     out, st = run_any(["scripts/golden-entries.sh", "tests/golden"])
     n = len(nonempty(out)) if st == 0 else 0
     r.ge1("golden entries", n)
-    for c in CCFGS:
+    for c in ccfgs():
         out = r.last("golden %s" % c, ["scripts/run-golden.sh", "build/%s/ozen" % c, "tests/golden"],
                      r"golden: ([1-9][0-9]*) passed, 0 failed, 0 timed out", pick=r"^(FAIL|TIMEOUT) ")
         if n:
@@ -266,8 +269,9 @@ def oom(r):
 
 def pure(r):
     ok = "pure: 0 disallowed symbols, 0 disallowed includes"
-    variants = (("pure", [], ("core-gcc-release", "core-clang-release")),
-                ("pure with sanitizers", ["--san"], ("core-gcc-debug-san", "core-clang-debug-san")))
+    cfgs = ccfgs()
+    variants = (("pure", [], [c for c in cfgs if c.endswith("-release")]),
+                ("pure with sanitizers", ["--san"], [c for c in cfgs if c.endswith("-debug-san")]))
     for label, flags, cfgs in variants:
         libs = ["build/%s/libozen.a" % c for c in cfgs]
         out, st = run_any(["scripts/check-pure.sh"] + flags + ["core/src"] + libs)
@@ -388,7 +392,7 @@ def unit(r):
         n = int(m.group(1)) if m else 0
         r.ge1("unit tests", n)
         pat = r"unit: ([1-9][0-9]*) tests, 0 failed, 100% passed"
-        for c in CCFGS:
+        for c in ccfgs():
             out, _ = run_any(["ctest", "--test-dir", "build/" + c, "--output-on-failure"])
             summary = ctest_summary(out)
             got = last_count(summary, pat)
@@ -401,7 +405,7 @@ def unit(r):
     out, _ = run_any(["scripts/run-unit.sh", "--list"])
     n = len([l for l in nonempty(out) if not l.startswith("will_fail_with_sanitizers ")])
     r.ge1("unit tests", n)
-    for c in CCFGS:
+    for c in ccfgs():
         out = r.last("unit %s" % c, ["scripts/run-unit.sh", "build/" + c], r"unit: ([1-9][0-9]*) tests, 0 failed")
         if n:
             r.eq("unit %s tests" % c, n, last_count(out, r"unit: ([0-9]+) tests.*") or "none")

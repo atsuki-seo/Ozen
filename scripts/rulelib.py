@@ -153,6 +153,21 @@ def lines(path):
     return [] if text is None else text.splitlines()
 
 
+def core_configs(path="scripts/core-configs.txt"):
+    """The (NAME, CC, STD) of each configuration of the list; stops the program on a line of another form or on none."""
+    rows = []
+    for i, l in enumerate(lines(path), 1):
+        if not l.strip() or l.startswith("#"):
+            continue
+        f = l.split("\t")
+        if len(f) != 3 or not all(f):
+            sys.exit("%s:%d: want NAME<TAB>CC<TAB>STD" % (path, i))
+        rows.append(tuple(f))
+    if not rows:
+        sys.exit("%s: no configuration" % path)
+    return rows
+
+
 def matching(path, pattern, flags=0):
     rx = re.compile(pattern, flags)
     return [l for l in lines(path) if rx.search(l)]
