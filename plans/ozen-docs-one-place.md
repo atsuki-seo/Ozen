@@ -518,6 +518,14 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   `data/mext-fct-2023/README.md` points to `v0.8.0`'s extractor (`--xlsx` is required). `spec/README.md` describes
   `spec/coverage` and `spec/sources` only, until P1-5 adds `docs/prior-work.md`.
 
+- **Found by P1-5.** `G-DOCS-LINKS` (`rules_docs.py links`) reads only the READMEs and `CONTRIBUTING.md` (`DOCS`)
+  and cuts a link at `#`, so it checks neither the links inside `docs/` nor any anchor, though §5.1 gives it S17 and
+  S47. P3-2, which rewrites the concept and its links, also makes `links` read `docs/*.md` and check each anchor
+  against the headings of its target (its case first). The old mapping of `spec/notes/prior-work.md` described
+  removed syntax (`parallel { branch }`, the axes `shape` and `prep`, `--serve-at`); `docs/prior-work.md` describes the
+  current language, and its rows on the scheduler's ties, longest-path priority and inserted washing point to
+  `reference/language.md`'s kitchens until P3-2 carries those rules from the concept's §4.2.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -1149,7 +1157,7 @@ separate commits, in that order.
 | ID | Task | Done when |
 | --- | --- | --- |
 | P3-1 | D16's `one-place-names` and D18: the cases of §5.2 first (red); the subcommand; the reserved words section, the paragraph on `level`, the row `strict` and its example in `reference/language.md`; "severity" in `reference/estimates.md`; the output flags section and the `--fixes` example in `cli/README.md` (and `--servings`, `--cooks`, `--kitchen`, `--serve-at` by their long names, and `--version`); `renderers/README.md`; the row of `G-DOCS-ONE-PLACE` with `one-place-names`, and `G-DOCS-EXAMPLES`'s count for `cli/README.md` (S48–S53, S57) | the cases fail at the parent and pass; `G-DOCS-ONE-PLACE`; `G-DOCS-EXAMPLES` (CI and `--local`); `G-DOCS-REFERENCE`; `G-DX-KEPT` names no flag lost |
-| P3-2 | D14, D15, D17 and D16's `one-place-concept`: the cases of §5.2 first (red); for each section of START's concept, the reasons kept and the rules carried to `reference/language.md`, `reference/estimates.md` or `cli/README.md` with checked examples where an output shows them, the stale statements dropped (a dropped name added to §4.8); the map of §4.11; the concept rewritten; the coverage lists merged and `G-STD-LISTS`' rows; `check-tables.py`'s concept check and its cases removed; `check-english.sh`'s concept rule, its cases and the allowed line removed; `CONTRIBUTING.md`; the second row of `G-DOCS-ONE-PLACE` and the concept's row of `G-DOCS-EXAMPLES` (S35–S47, S57, S58) | the cases fail at the parent and pass; `G-DX-CONCEPT`; `G-DX-KEPT`; `G-DX-MAP`; `G-DOCS-ONE-PLACE` under 1 s; `G-DOCS-EXAMPLES`; `G-STD-LISTS`; `G-CORE-TABLES`; `G-DOCS-ENGLISH`; `G-DOCS-LINKS`; `G-DOCS-REFERENCE`; `G-DX-SAME` |
+| P3-2 | D14, D15, D17 and D16's `one-place-concept`: the cases of §5.2 first (red); for each section of START's concept, the reasons kept and the rules carried to `reference/language.md`, `reference/estimates.md` or `cli/README.md` with checked examples where an output shows them, the stale statements dropped (a dropped name added to §4.8); the map of §4.11; the concept rewritten; the coverage lists merged and `G-STD-LISTS`' rows; `check-tables.py`'s concept check and its cases removed; `check-english.sh`'s concept rule, its cases and the allowed line removed; `CONTRIBUTING.md`; `rules_docs.py links` reads `docs/*.md` and checks anchors (its cases first, §3's "Found by P1-5"); the second row of `G-DOCS-ONE-PLACE` and the concept's row of `G-DOCS-EXAMPLES` (S35–S47, S57, S58) | the cases fail at the parent and pass; `G-DX-CONCEPT`; `G-DX-KEPT`; `G-DX-MAP`; `G-DOCS-ONE-PLACE` under 1 s; `G-DOCS-EXAMPLES`; `G-STD-LISTS`; `G-CORE-TABLES`; `G-DOCS-ENGLISH`; `G-DOCS-LINKS`; `G-DOCS-REFERENCE`; `G-DX-SAME` |
 | P3-3 | D19: the candidates file: §2's facts, §3's checked example and its stumbles, the section "State at 0.8.0" from the findings taken again at `HEAD` (S54–S56) | `G-DX-CANDIDATES`; `G-DOCS-ENGLISH` |
 | P3-4 | Phase gate | `G-DX-PUSH`, `G-DX-SAME`, `G-DX-DEFS`, `G-DX-SURFACE`, `G-DX-GONE`, `G-DX-KEPT`, `G-DX-MAP`, `G-DX-CONCEPT`, `G-DX-CANDIDATES`, `G-DX-PUBLIC`, `G-DX-CI` |
 
