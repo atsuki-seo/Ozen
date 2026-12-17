@@ -178,13 +178,14 @@ def main():
         found, found_values = library(folder)
         decls |= found
         values.update(found_values)
-    allowed = {}
-    for line in read(args.allow).splitlines():
+    allowed, allow_lines = {}, []
+    for n, line in enumerate(read(args.allow).splitlines(), 1):
         words = line.split("#")[0].split()
         if not words:
             continue
         before = allowed.get(words[0], set())
         allowed[words[0]] = None if len(words) == 1 or before is None else before | set(words[1:])
+        allow_lines.append((n, words[0], set(words[1:])))
 
     missing = []
     for name, kind, owner in rows:
@@ -222,18 +223,30 @@ def main():
     if not any(p.endswith((".c", ".h")) for p in files):
         fail(f"no C file in {args.core}")
     in_table = {name for name, _, _ in rows}
+    excused = 0
+    held = set()
     for path in files:
         for line, text in literals(path):
+            held.add((os.path.basename(path), text))
             # A .def file gives the types of fields and arguments as text; a name of the table is read through it.
-            free = text in allowed and (allowed[text] is None or os.path.basename(path) in allowed[text])
-            if text in names and not free and not (path.endswith(".def") and text in in_table):
+            if text not in names or (path.endswith(".def") and text in in_table):
+                continue
+            if text in allowed and (allowed[text] is None or os.path.basename(path) in allowed[text]):
+                excused += 1
+            else:
                 outside.append(f'literal: {path}:{line}: "{text}"')
+    stale = []
+    for n, text, named in allow_lines:
+        if named and not any((f, text) in held for f in named):
+            stale.append(f'stale: {args.allow}:{n}: "{text}" is a string literal of no file it names')
+        elif not named and not any(t == text for _, t in held):
+            stale.append(f'stale: {args.allow}:{n}: "{text}" is a string literal of no file of the core')
 
-    for message in missing + outside:
+    for message in missing + outside + stale:
         sys.stderr.write(message + "\n")
     print(f"lang-items: {len(rows)} rows, {len(missing)} not declared, "
-          f"{len(outside)} literals outside the table and the allow list")
-    return 1 if missing or outside else 0
+          f"{len(outside)} literals outside the table and the allow list, {excused} excused, {len(stale)} stale")
+    return 1 if missing or outside or stale else 0
 
 
 if __name__ == "__main__":
