@@ -69,7 +69,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
@@ -217,7 +217,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
@@ -278,7 +278,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
@@ -340,7 +340,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions
@@ -395,7 +395,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           pin() { awk -v n="$1" '$1 == n { print $2 }' toolchain.txt; }
-          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)" "openpyxl==$(pin openpyxl)"
+          "$RUNNER_TEMP/venv/bin/pip" install -q "pyyaml==$(pin pyyaml)" "jsonschema==$(pin jsonschema)"
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
 
       - name: Record the tool versions

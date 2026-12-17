@@ -43,7 +43,6 @@ probe() {
     python3) python3 -c 'import platform; print(platform.python_version())' 2>/dev/null ;;
     pyyaml) pymod PyYAML ;;
     jsonschema) pymod jsonschema ;;
-    openpyxl) pymod openpyxl ;;
     emcc) "$(emcc_bin)" --version 2>/dev/null | sed -nE '1s/.*\) ([0-9][0-9.]*) .*/\1/p' ;;
     java) java -version 2>&1 | sed -nE '1s/.*version "([0-9][0-9.]*)".*/\1/p' ;;
     swift) swift --version 2>/dev/null | sed -nE 's/.*Swift version ([0-9][0-9.]*).*/\1/p' | head -n 1 ;;

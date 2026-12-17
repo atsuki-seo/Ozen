@@ -53,7 +53,7 @@ G-REPO-RELEASE-PUBLISHED	publish	all	gh	python3 -B scripts/rules_repo.py release
 G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-EST-VERSION	lint	all	-	python3 -B scripts/rules_repo.py est-version	^est-version: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-TOOLS	linux	all	gcc,clang,cmake,node,pinned	python3 -B scripts/rules_repo.py tools	^tools: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-REPO-SELFTESTS	checks	all	gcc,clang,nm,objdump,ar,node,py:yaml,py:jsonschema,py:openpyxl	python3 -B scripts/rules_repo.py selftests	^selftests: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-SELFTESTS	checks	all	gcc,clang,nm,objdump,ar,node,py:yaml,py:jsonschema	python3 -B scripts/rules_repo.py selftests	^selftests: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-TOOLS-CI	tools	all	gh,env:OZEN_ARTIFACTS	python3 -B scripts/rules_repo.py tools-ci	^tools-ci: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 # docs
 G-DOCS-EMPTY-PARENS	lint	all	-	python3 -B scripts/check-test-names.py --empty-parens README.md CONTRIBUTING.md cli/README.md core/README.md stdlib/README.md estimates/README.md renderers/README.md bindings/README.md spec/README.md site/README.md	^empty-parens: (10) sources, 0 found, 0 excused, 0 unlisted exceptions, 0 stale exceptions$	^(exception without a reason|no such file): |^[^ ]+\.[a-z]+: 
