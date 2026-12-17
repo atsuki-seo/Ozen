@@ -2532,7 +2532,11 @@ the word `ordered`, `level` or `set` before `{` gives the other kinds
 ([Steps and states](#steps-and-states)): `axis temp : level { frozen, chilled, room, warm,
 hot, boiling }`. A value may declare arguments with their types, as
 `pieces(style: CutStyle, size: Length)` ([Value arguments](#value-arguments)). A program's
-own axis may take any name the program does not already use, `shape` and `prep` included.
+own axis may take any name the program does not already use, `shape` and `prep` included. It is
+checked where it is defined: a value after the first that no `initial` and no effect sets is
+`axisDefinition` (TYP008, `unreachable`), and an action that asks `>= v` of an `ordered` axis
+and sets a lower value is `axisDefinition` (`contradiction`); the example at the end of this
+section shows both.
 
 **`alias`**: `alias NAME = TYPE` names one food in a state or a part
 (`alias CookedRice = Rice<doneness: done>`, `alias PorkBelly = Pork<belly>`), or candidates
@@ -2709,8 +2713,50 @@ result error errors=1 warnings=0 infos=0
 `action`. Its content must parse, and changing it changes neither the checks nor the
 schedule.
 
-A definition outside `std` must not take a name that the compiler knows, such as `Mixture`
-or `Food` (`reservedName`).
+A definition outside `std` must not take a name that the compiler knows, such as `Mixture`,
+`Food` or `Hazard` (`reservedName`, NAM024). The rule holds for definitions only: a `let`, a
+parameter or an entry of a kitchen may take the name. The axis `proof` below also shows the
+checks of an axis:
+
+<!-- file: proof.ozen -->
+```ozen
+trait Hazard
+
+axis proof : ordered { flat, risen, overproofed }
+
+action punch(x: Food<proof >= risen>) -> x<proof: flat> {
+  uses hands
+  takes 1 min
+}
+
+action dip(x: Food, doneness: Time) -> x<temp: warm> {
+  uses hands
+  takes doneness
+}
+
+recipe onion {
+  ingredients {
+    onion: 1 pcs
+  }
+  let hands = onion |> peel |> dip(1 min)
+}
+
+kitchen home {
+  tools {
+    Mixture: Pot
+  }
+}
+```
+
+<!-- run: ozen check proof.ozen -->
+```text
+error NAM024 reservedName proof.ozen:1:1-1:13 args=["Hazard"]: reserved name
+error TYP008 axisDefinition proof.ozen:3:30-3:35 args=["unreachable", "proof", "risen"]: axis definition
+error TYP008 axisDefinition proof.ozen:3:37-3:48 args=["unreachable", "proof", "overproofed"]: axis definition
+error TYP008 axisDefinition proof.ozen:5:1-8:2 args=["contradiction", "proof", "flat"]: axis definition
+info SCH009 criticalPath proof.ozen:15:8-15:13 args=["180 s"]: critical path
+result error errors=4 warnings=0 infos=1
+```
 
 ## Records
 
