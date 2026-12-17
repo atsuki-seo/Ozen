@@ -1478,8 +1478,41 @@ two capabilities, such as `OvenRange`. A kitchen has one counter and one sink (`
 check of `cooks` in `type Options`).
 
 A step needs a cook for its whole time when its `uses` names `hands` and it is not
-`@unattended`; the cook free earliest takes it, the lowest number on a tie. Any other step runs
-without a cook and shows `unattended`.
+`@unattended`; the cook free earliest takes it, the lowest number on a tie. A step written with
+`until:` needs a cook for its whole time too, even when its `uses` has no `hands`. Any other
+step runs without a cook and shows `unattended`:
+
+<!-- file: watch.ozen -->
+```ozen
+recipe soups {
+  ingredients {
+    a: Onion 1 pcs
+    b: Onion 1 pcs
+    wa: Water 400 ml
+    wb: Water 400 ml
+  }
+  let watched = simmer([a |> peel |> cut(slice, 3 mm), wa], 10 min, until: doneness >= done)
+  let left = simmer([b |> peel |> cut(slice, 3 mm), wb], 10 min)
+  let both = mix([watched, left])
+}
+```
+
+<!-- run: ozen debug schedule -c 1 watch.ozen -->
+```text
+schedule soups level=1 cooks=1
+  0..120 (60) %2 peel by cook1
+  120..240 (180) %8 peel by cook1
+  240..420 (300) %3 cut by cook1
+  420..420 (420) %5 combine unattended
+  420..600 (480) %9 cut by cook1
+  600..1200 (1200) %6 simmer by cook1
+  600..600 (600) %11 combine unattended
+  600..1200 (1200) %12 simmer unattended
+  1200..1200 (1200) %13 combine unattended
+  1200..1320 (1230) %14 mix by cook1
+  total 1320
+result ok errors=0 warnings=0 infos=0
+```
 
 A step can start when the steps whose values it takes have ended and its cook and units are
 free. Of the steps that can start, the one with the longest path to the end of the schedule
