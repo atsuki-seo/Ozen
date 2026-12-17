@@ -2611,9 +2611,11 @@ result error errors=3 warnings=0 infos=1
 `Lean` is a hazard, and the two pieces weigh 100 to 250 g each. `Minced` carries the egg's
 allergen and hazard.
 
-**`dimension`** and **`unit`**: `dimension Energy` declares a dimension, and
-`unit kcal : Energy = base` its base unit. `unit min : Time = 60 s` declares a unit of a
-dimension, and its value may be a range (`unit pinch : Mass = 0.3..0.5 g`). Units defined
+**`dimension`** and **`unit`**: `dimension Energy` declares a dimension, `dimension Energy, Power`
+two, and `unit kcal : Energy = base` its base unit. `unit min : Time = 60 s` declares a unit of
+a dimension, and `unit spoon = 12 ml` takes the dimension of its value. The value may be a range
+(`unit pinch : Mass = 0.3..0.5 g`): an amount in such a unit, as the std's `pinch` and `dash`,
+is not `vagueAmount`, so `--deny strict` passes it. Units defined
 through each other are `unitCycle` (TYP004), and a second base unit of a dimension is
 `baseUnitChanged` (TYP005). A unit is looked up only after a number (`5 min`), so a recipe, a
 value or a parameter named like a unit does not hide it:
@@ -2651,6 +2653,40 @@ recipe soup
 error TYP004 unitCycle units.ozen:6:1-6:22 args=["aa", "bb", "aa"]: unit cycle
 info SCH009 criticalPath units.ozen:9:8-9:12 args=["5760 s"]: critical path
 result error errors=1 warnings=0 infos=1
+```
+
+**`property`**: `property NAME = VALUE` names a group of diagnostics or a serving annotation
+([Annotations](#annotations)), or an order of vessels (`vesselOrder`). A program's own
+`property strict = diagnostics(...)` adds its diagnostics to the std's group `strict`, so
+`--deny strict` turns them into errors with `vagueAmount`. Here the vague pepper and the long
+cut are errors, and the pinch and the dash are not reported:
+
+<!-- file: pickle.ozen -->
+```ozen
+dimension Energy, Power
+unit kcal : Energy = base
+unit spoon = 12 ml
+property strict = diagnostics(cutLarger)
+
+recipe pickle {
+  ingredients {
+    carrot: 1 pcs
+    salt: Salt 2 pinch
+    sugar: Sugar 1 dash
+    water: 1 spoon
+    pepper: Pepper [any amount]
+  }
+  let sticks = carrot |> peel |> cut(rollCut, 250 mm)
+  let pickled = mix([sticks, salt, sugar, water, pepper])
+}
+```
+
+<!-- run: ozen check --deny strict pickle.ozen -->
+```text
+info SCH009 criticalPath pickle.ozen:6:8-6:14 args=["420 s"]: critical path
+error TYP003 vagueAmount pickle.ozen:12:20-12:32 args=["pepper"]: vague amount
+error TYP040 cutLarger pickle.ozen:14:16-14:54 args=["Carrot", "250 mm", "150..200 mm"]: cut larger
+result error errors=2 warnings=0 infos=1
 ```
 
 **`enum`**: `enum NAME { a, b, c }` declares the values of a parameter or of a value argument,
