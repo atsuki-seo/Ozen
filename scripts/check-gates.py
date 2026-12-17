@@ -804,8 +804,55 @@ def cmd_exceptions(repo):
     return len(EXCEPTION_LISTS), "%d lists, %d lines" % (len(EXCEPTION_LISTS), lines), findings
 
 
-COMMANDS = {"exceptions": cmd_exceptions, "lists": cmd_lists, "plans": cmd_plans, "rules": cmd_rules,
-            "workflows": cmd_workflows}
+# ---------------------------------------------------------------- the index of ended plans
+
+INDEX = PLAN_PATH + "README.md"
+ENDED = "## Ended plans"
+ENDED_CELLS = 5
+TABLE_SEPARATOR = re.compile(r"^\|(?:\s*:?-+:?\s*\|)+$")
+CELL_BAR = re.compile(r"(?<!\\)\|")
+ROW_FILE = re.compile(r"`([^`/]+\.md)`")
+
+
+def cmd_ended(repo):
+    """INDEX has one table under ENDED, of ENDED_CELLS cells a row, with no row outside it; no file a row names is
+    still a file of PLAN_PATH."""
+    lines = repo.lines(INDEX)
+    if not lines:
+        return 0, "0 plans", ["%s: missing" % INDEX]
+    if ENDED not in lines:
+        return 0, "0 plans", ["%s: no section %s" % (INDEX, ENDED)]
+    findings = []
+    start = lines.index(ENDED) + 1
+    first = next((i for i in range(start, len(lines)) if lines[i].startswith("|")), None)
+    table = []
+    if first is None:
+        findings.append("%s: no table under %s" % (INDEX, ENDED))
+    else:
+        end = first
+        while end < len(lines) and lines[end].startswith("|"):
+            end += 1
+        table = list(range(first, end))
+    for i, line in enumerate(lines):
+        if line.startswith("|") and i not in table:
+            findings.append("%s:%d: a row outside the table" % (INDEX, i + 1))
+    if len(table) >= 2 and not TABLE_SEPARATOR.match(lines[table[1]]):
+        findings.append("%s:%d: not the separator row of the table" % (INDEX, table[1] + 1))
+    for i in table:
+        cells = len(CELL_BAR.split(lines[i].strip())) - 2
+        if cells != ENDED_CELLS:
+            findings.append("%s:%d: %d cells, want %d" % (INDEX, i + 1, cells, ENDED_CELLS))
+    rows = table[2:]
+    for i in rows:
+        m = ROW_FILE.search(CELL_BAR.split(lines[i])[1])
+        if m and PLAN_PATH + m.group(1) in repo.tracked:
+            findings.append("%s:%d: %s is a file of %s, which an ended plan leaves" % (INDEX, i + 1, m.group(1),
+                                                                                     PLAN_PATH))
+    return len(rows), "%d plans" % len(rows), findings
+
+
+COMMANDS = {"ended": cmd_ended, "exceptions": cmd_exceptions, "lists": cmd_lists, "plans": cmd_plans,
+            "rules": cmd_rules, "workflows": cmd_workflows}
 
 
 def main():
