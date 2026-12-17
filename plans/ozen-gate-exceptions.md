@@ -528,6 +528,12 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   `v0.8.0`. Removing them made the line `red-first-exceptions.txt	at lb-start` of `plan-deps-exceptions.txt` dead, and
   P2-1 removed it with them (D5). `check-red-first.sh --lint` ends `red-first-exceptions: F files, L lines, R refused,
   S stale` (the list may be empty, so its count is the files); `--since-success` reads push runs only.
+- **Found by P2-2.** No line of the lists was dead at the range start. Five cases were renamed `stale-STEM` (the three
+  above, `test-check-english.sh`'s `stale-pathspec` and `test-check-unknowns.sh`'s `stale`); `test-check-libc-calls.sh`'s
+  `allowed-unused` was the dead-line case and was renamed `stale-core-libc-allowed`. `G-DOCS-EMPTY-PARENS` reads the
+  READMEs only, so its row no longer passes `empty-parens-exceptions.txt` (`--exceptions` is optional). The subcommands
+  of `rules_core.py` keep D7's summary and name the excused count in their labels. `rules_repo.py selftests` reads the
+  new summary of `check-selftests.sh`. `G-REPO-EXCEPTIONS` ends `exceptions: 13 lists, 126 lines, 0 findings`.
 - **K8-3.** `G-CORE-DIAG-REGISTRY` is two rows (`ci/goals.tsv:121-122`): `scripts/check-diag-registry.sh`, and
   `rules_core.py diag-registry`, which runs the same script again and reads its count only (`rules_core.py:85-87`),
   besides its own checks of the `EST` codes' weight, the names and the retired codes (`:88-110`).
@@ -675,7 +681,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S24** `check-selftests.sh` reports a dead line of `selftest-exceptions.txt` (`stale: LIST:N: …`) and fails.
 - **S25** A `coverage` or `empty-input` line has a reason of at least 3 words after its kind word.
 - **S87** `check-limit-pairs.py` reports a row of `limit-bounds.txt` that names no row of `core/src/limits.def`, or
-  whose row has its pair of goldens, and fails.
+  whose row has a pair of goldens that reaches the limit exactly, and fails (P2-2: `allergens` has its goldens, but
+  since `9ef90c42` they stop at `TYP013` before `MAC005`, which is why the row is there).
 - **S26** `check-gates.py plans` reports a dead line of `plan-deps-exceptions.txt` and fails.
 - **S27** `check-test-names.py` reports a dead line of the list it was given (`stale exception:`) and fails, in both
   modes.
@@ -1007,11 +1014,11 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S21 | path | `G-REPO-EXCEPTIONS` (its row `--lint`) at commit time | remove the row | P2-1 |
 | S22 | normal | `excused-count` | count excused commits as expecting | P2-1 |
 | S23 | not applying | `excused-count` (the excused commit's test is not run) | run it | P2-1 |
-| S24 | normal | `stale-coverage`, `stale-empty-input` | skip the dead rule | P2-2 |
+| S24 | normal | `stale-selftest-exceptions` and its variants | skip the dead rule | P2-2 |
 | S25 | data | `reason-kind-only` | accept a bare kind | P2-2 |
-| S26 | normal | `plan-deps-stale` | test only that the text is in its file | P2-2 |
-| S27 | normal | `stale-exception` (both modes) | test only in `--empty-parens` | P2-2 |
-| S28 | normal | `stale-allow` | skip literals of named files | P2-2 |
+| S26 | normal | `stale-plan-deps-exceptions` and its `-unread` | test only that the text is in its file | P2-2 |
+| S27 | normal | `stale-test-names-exceptions`, `stale-empty-parens-exceptions` and their `-unread` (both modes) | test only in `--empty-parens` | P2-2 |
+| S28 | normal | `stale-lang-items-allow` and its `-named-file` | skip literals of named files | P2-2 |
 | S29 | data | the excused counts in each self-test; the rows' pass patterns | print 0 excused | P2-2 |
 | S30 | data | `exceptions-unlisted` | match only `*-exceptions.txt` | P2-2 |
 | S31 | data | `exceptions-no-goal`, `exceptions-no-stale-case` | skip the self-test test | P2-2 |
