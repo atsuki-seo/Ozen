@@ -28,7 +28,7 @@ added_expectations() {
   local f
   while IFS= read -r f; do
     [ -n "$f" ] && [ -n "$(expectation_kind "$f")" ] && printf '%s\n' "$f"
-  done < <(git diff-tree --no-commit-id --name-only --diff-filter=A -r --root "$1")
+  done < <(git diff-tree --no-commit-id --name-only --diff-filter=A -M -r --root "$1")
   return 0
 }
 
@@ -222,21 +222,27 @@ while IFS= read -r sha; do
 done < <(git rev-list --reverse "$range")
 
 # A new test runs first where it must pass, at the end of the range, so that a runner that cannot select or run it
-# (a usage error, no test selected) is reported instead of being counted as red at its own commit.
+# (a usage error, no test selected) is reported instead of being counted as red at its own commit. A new test that a
+# later commit of the range removed has no such run, so it is reported gone and not run at all.
 if [ ${#shas[@]} -gt 0 ]; then
   end=$(git rev-list -n 1 --topo-order "$range")
-  all=()
+  present=()
   for sha in "${shas[@]}"; do
-    mapfile -t -O "${#all[@]}" all <<< "${added_of[$sha]}"
+    while IFS= read -r f; do
+      git cat-file -e "$end:$f" 2>/dev/null && present+=("$f")
+    done <<< "${added_of[$sha]}"
   done
-  run_at "$end" "${all[@]}"
+  passed=()
+  [ ${#present[@]} -eq 0 ] || run_at "$end" "${present[@]}"
   declare -A runs_at_end=()
   for f in "${passed[@]+"${passed[@]}"}"; do runs_at_end[$f]=1; done
   for sha in "${shas[@]}"; do
     mapfile -t added <<< "${added_of[$sha]}"
     runnable=()
     for f in "${added[@]}"; do
-      if [ -n "${runs_at_end[$f]:-}" ]; then
+      if ! git cat-file -e "$end:$f" 2>/dev/null; then
+        echo "gone: $(expectation_kind "$f") $f at $(git rev-parse --short "$end")"
+      elif [ -n "${runs_at_end[$f]:-}" ]; then
         runnable+=("$f")
       else
         echo "cannot run: $(expectation_kind "$f") $f at $(git rev-parse --short "$end")"
