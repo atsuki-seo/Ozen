@@ -460,6 +460,8 @@ checked.
   first `estimates: on`). The sweep found nothing at P3-2: `sweep: 328 cases, 401 mutants, 0 silent, 0 without
   NAM014, 1 syntax` (it was 0 and 0 at the end of Phase 2 too; §3's 37 and 384 are `7afe2769`'s). S68's break of the
   table (a row out) leaves an empty array that does not build; the check replaced the row's code instead.
+- **Found by P4-1.** `keys.def` has 44 rows of `OZNI_KEYS` and 52 of `OZNI_UNKEYED`; the walk keeps a stack of its own
+  sized to the largest file's nodes.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; the probes are the findings' inputs run again on that build (same outputs as the findings), and the
   audit's probes of the draft.
@@ -629,6 +631,7 @@ checked.
 | --- | --- |
 | a declaration's field, a field of its sections (`props`, `estimates`, `heating`, `calibration`, `concentration`), a record written as a field's value (`initial`), its parameters, its parents, its `check` names, its variants | the declaration's name (an ingredient's for a part's field, as at the range start) |
 | a construct's key | the construct's type (`Pot`, `Diner`) |
+| a rule's cases | the rule's name, or `rule` for a rule without one |
 | a record written as a property's value | the property's name |
 | a type argument | the type as written (`Chicken`, `Allergen`, `x` for an output `x<…>`) |
 | a call's or an annotation's argument | the callee or the annotation (as at the range start) |
@@ -649,7 +652,8 @@ checked.
 - **S12** Each field of an ingredient (`axes`, `initial`, `leaves`, `contains`, `structural`, `props`, `estimates`,
   `parts`, `meta`) written twice is `NAM014` (N8-5, N8-17).
 - **S75** A field written once as `name: value` and once as `name { … }` is written twice (`defs/fields-forms`:
-  `axes: 3, …` and `axes { doneness }`, `props: 3` and `props { … }`).
+  `axes: 3, …` and `axes { doneness }`, `props: 3` and `props { … }`). In an options block a bare `name`, `name: value`
+  and `name { … }` are one key too (`strict` beside `strict: off`; P4-1).
 - **S13** Each field of `ingredient.props`, `part`, `part.props`, `trait`, `kind`, `kind.props` and `vessel` written
   twice is `NAM014`; `minDoneness` twice in one `props` keeps the output it has today.
 - **S14** An axis written twice in one `initial: { … }` record is `NAM014` (N8-5).
@@ -710,7 +714,13 @@ checked.
 - **S42** A repeated item of a set-like list of a declaration (D10: `axes`, an ingredient's `leaves`, `modes`,
   `traits`, `extends`, `separates`, `absorbs`, the parents, an import's names, a `has` value) is `NAM014`.
 - **S84** A repeated item of an options block's `allow`, `warn`, `deny` or `prefer`, of a diner's `allergies` or
-  `picks`, of `smallTools`, or of one `@allow`, `@warn`, `@deny` or `@expect` is `NAM014` (`config/severity-same-list`).
+  `picks` (a `Diner` construct or a record in an options block's `diners`, P4-1), of `smallTools`, or of one `@allow`, `@warn`, `@deny` or `@expect` is `NAM014` (`config/severity-same-list`).
+- **S89** A case of a `rule` written twice, the same target (`before RawEdible` twice) or a second level without a
+  target, is `NAM014` with `[RULE, TARGET]`, `rule` standing for a rule without a name and the type the rule comes
+  after standing for a level without a target; the scheduler reads the first case (`none before RawEdible, wash before
+  RawEdible` inserts no wash; P4-1).
+- **S90** The walk stops at no depth of its own: a key written twice in a record nested below the parser's depth (127
+  braces, 256 levels of the tree) is `NAM014` (P4-1).
 - **S85** A plate's items (`LIN001`), an action's `uses` requirements and a call's list argument are not keyed.
 - **S43** An action's or variant's `leaves:` lines are keyed by their dirt and target: two lines with different dirt or
   target are no duplicate (`defs/kind-leaves-lines` unchanged), the same pair twice is `NAM014`.
@@ -724,7 +734,9 @@ checked.
 
 ### 4.3 What is read after a key written twice (D9)
 
-- **S47** Every reader of a keyed place reads the first written. The readers that change: `ozni_sema_block_value`
+- **S47** Every reader of a keyed place reads the first written; the names of one `@allow`, `@warn`, `@deny` or
+  `@expect`, and an annotation of the four that repeats a name of an earlier one on the same target, are read once
+  (`core/src/levels.c`: one `expectUnfulfilled` per name; P4-1). The readers that change: `ozni_sema_block_value`
   (`core/src/sema.c:2811`, options), `small_tool` (`:3788`), the concentration section (`core/src/ledger.c:728`), the
   keys of `initial` (`core/src/state.c:68`–`:75`, `core/src/sema.c:848`–`:854`, `value_reachable`
   `core/src/state.c:1443`), `leaf_effects` (`:822`–`:853`) and `check_contradictions` (`:1478`–`:1490`), `heat_of`
@@ -826,7 +838,7 @@ checked.
 | File | What |
 | --- | --- |
 | `core/src/diag_fixed.def` (new) | D7's table |
-| `core/src/levels.c` | read the table beside the `SAF` prefix |
+| `core/src/levels.c` | read the table beside the `SAF` prefix; the first of a level annotation written twice (P4-1) |
 | `core/src/keys.def`, `core/src/keys.c` (new), `core/src/keys.h` (new, if the helper is shared) | D8's registry and walk, the helper that reports `NAM014` |
 | `core/src/fields.def`, `core/src/estimate_fields.def`, `core/src/annotations.def` | the new columns |
 | `core/src/defcheck.c`, `core/src/estimate_check.c` | the tables' macros; the annotations' check (D12); the moved `NAM013`, `TYP017`, `NAM004` and `minDoneness` sites; `EST003`'s duplicate part (D13) |
@@ -1222,6 +1234,26 @@ choices of D9, D10 and D12 read as a writer expects.
 | S71 | boundary | `G-DU-PUBLIC` | add a home path to a commit message | every gate |
 | S72 | cost | `G-DU-TIME` | walk each file once per declaration | every gate |
 | S73 | boundary | `G-DU-SURFACE` (third number) | run `scripts/bump-version.sh` | every gate |
+| S89 | normal | golden `duplicates/rule-cases` (a target twice, a level without a target twice, a rule without a name) | list `Rule` and `RuleCase` as unkeyed | P4-1 |
+| S90 | bounds | golden `duplicates/deep-records` (127 braces) | stop the walk at 256 levels | P4-1 |
+| S84 | path | golden `duplicates/diner-records` (a diner written as a record) | key the lists of a `Diner` construct only | P4-1 |
+| S75 | path | golden `duplicates/options-forms` (`strict` and `strict: off`, `estimates { }` and `estimates: on`) | key an options block's fields only | P4-1 |
+| S47 | path | goldens `duplicates/read-first-levels`, `duplicates/set-lists` (one `expectUnfulfilled`) | read every name of a level annotation | P4-1 |
+
+The audit of P4-1 (2026-12-18, a subagent that read §1, §3, §4, §5.2, §5.3, §8, the registries, `core/src/keys.c` and
+the range's goldens and cases, and probed the build of `c12db6ec`) found five faults, each fixed with its golden first:
+a rule's case written twice was unkeyed and the scheduler read the first, so `none before RawEdible, wash before
+RawEdible` dropped the wash with `result ok` (S89); the walk stopped at 256 levels of the tree, so a key written twice in
+a record 127 braces deep passed (S90); the lists of a diner written as a record were not keyed (S84); an options
+block's bare names and sections were not keyed beside its fields (S75); the levels read every name and every
+annotation of a level annotation written twice, giving `expectUnfulfilled` twice (S47). A mutation of each of the 40
+calls of `ozni_key_first` and `ozni_annotation_first` to `true` showed that the goldens pin the reading of 13 of them;
+the call sites' skips (`defcheck.c`, `sema.c`, `state.c`, four sites) are held by `G-DU-SAME` only, and 23 readers of
+§4.3 give the same goldens either way, some because the mutant is equivalent; each stays beside a `NAM014` error, so
+no safety judgement is lost. S63's std and estimates package are reached by no test, since neither writes a key twice.
+Outside this plan: an options block's bare names and sections are read by nothing even once (`strict` alone is
+silent), and `collect_notes` of `core/src/levels.c` recurses without a bound (a stack overflow under AddressSanitizer
+on a chain of 45000 operators). No item of §8 can move to a command.
 
 Mutation checks that break the implementation are run in a scratch worktree and recorded as one line of the task's
 commit message; those that break an input (a registry without a golden, a table row naming a retired code) are
@@ -1374,6 +1406,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Phase gate P0-2: push `5bbdbe5c` (the start); ci.yml run 50059106660 and agents.yml run 50059106741 succeeded.
 - Phase gate P1-3: the first `push-local` failed `G-API-FORMATS`, `G-API-IR-INVARIANT` and `G-API-SCHEMA` (the goldens `defs/debug-fields` and `defs/debug-annotations` were folders with no package, which those checks run `check` on); `134459d7` gave each a package; then `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DU-SAME` `compare: 2577 contexts, 80903 runs, 0 differ, 229 allowed, 0 stale, 0.3% allowed`; `G-DU-SURFACE` `surface: 0 0 0`; `G-DU-TIME` (`G-CORE-SPEED`) and `G-DU-PUBLIC` (`G-REPO-PUBLIC`) pass; push `134459d7`; ci.yml run 50077076821 and agents.yml run 50077076826 succeeded.
 - Phase gate P2-3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DU-SAME` `compare: 2642 contexts, 83369 runs, 0 differ, 2936 allowed, 0 stale, 3.5% allowed`; `G-DU-SURFACE` `surface: 0 0 0`; `G-DU-TIME` (`G-CORE-SPEED`) and `G-DU-PUBLIC` (`G-REPO-PUBLIC`) pass; push `90f6f3cb`; ci.yml run 50094198852 and agents.yml run 50094198647 succeeded.
+- Phase gate P3-3: `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DU-SAME` `compare: 2652 contexts, 83674 runs, 0 differ, 3187 allowed, 0 stale, 3.8% allowed`; `G-DU-SURFACE` `surface: 0 0 0`; `G-DU-SWEEP` `sweep: 328 cases, 401 mutants, 0 silent, 0 without NAM014, 1 syntax`; `G-DU-TIME` (`G-CORE-SPEED`) and `G-DU-PUBLIC` (`G-REPO-PUBLIC`) pass; push `c12db6ec`; ci.yml run 50104328349 and agents.yml run 50104328354 succeeded.
 - Changed output: tests/golden/levels/duplicate-fixed --allow duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --allow by name keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed --allow NAM plain.ozen | * | NAM014 is fixed (D7, S5): --allow of its category keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed --warn duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --warn keeps the error and gives SAF002 at the start of the file
@@ -1440,7 +1473,7 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/duplicates/read-first-options.ozen --options lunch | * | cooks written twice reads the first (D9, S47): the schedule has one cook
 - Changed output: tests/golden/duplicates/records.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
 - Changed output: tests/golden/duplicates/serve-blocks.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
-- Changed output: tests/golden/duplicates/set-lists.ozen | * | NAM014 for a key written twice (D6, D8, P2-1), and the later stages read the first of a key written twice (D9, P3-1): a name repeated in separates or absorbs gives effectForm once
+- Changed output: tests/golden/duplicates/set-lists.ozen | * | NAM014 for a key written twice (D6, D8, P2-1), and the later stages read the first of a key written twice (D9, P3-1): a name repeated in separates or absorbs gives effectForm once, and a name repeated in @expect gives one expectUnfulfilled (P4-1, S47)
 - Changed output: tests/golden/duplicates/type-arguments.ozen | * | NAM014 for a key written twice (D6, D8, P2-1), and the later stages read the first of a key written twice (D9, P3-1): the onion is raw, which sear accepts, and sear's output keeps the first browning
 - Changed output: tests/golden/duplicates/type-fields.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
 - Changed output: tests/golden/duplicates/variants.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
@@ -1458,6 +1491,11 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
 - Changed output: tests/golden/silent/annotation-two-timings.ozen | * | two serving annotations on one plate, one through property whileHot, are NAM014, not annotationTarget (D12, S38, S81)
 - Changed output: tests/golden/silent/kitchen-entry.ozen | * | a kitchen's entry written twice, in one section or across two, is NAM014 ["home", ENTRY] at the entry, not duplicateDefinition (D11, S30)
 - Changed output: tests/golden/typeargs/value-arg-count.ozen | * | the named argument written twice is reported by the walk while the project loads (D8, S20), so debug definitions, debug entry and render stop at the error; check is unchanged
+- Changed output: tests/golden/duplicates/deep-records.ozen | * | a key written twice in a record nested 127 braces deep is NAM014, since the walk keeps a stack of its own and stops at no depth (P4-1, S90)
+- Changed output: tests/golden/duplicates/diner-records.ozen --options lunch | * | an item repeated in the allergies or picks of a diner written as a record is NAM014, as in a Diner construct (P4-1, S84)
+- Changed output: tests/golden/duplicates/read-first-levels.ozen | * | NAM014 for a name repeated in one @expect or an @expect repeated on one let, and the levels read the first (D9, P4-1, S47): one expectUnfulfilled per name
+- Changed output: tests/golden/duplicates/rule-cases.ozen --kitchen home --options today | * | a rule's case written twice, its target or its level without a target, is NAM014 (P4-1, S89); the scheduler reads the first case, so no wash is inserted
+- Changed output: tests/golden/duplicates/options-forms.ozen --options lunch | * | a bare name or a section of an options block beside a field of the same name is one key written twice, NAM014 (P4-1, S75)
 
 ---
 
