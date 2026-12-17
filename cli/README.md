@@ -116,7 +116,33 @@ result ok errors=0 warnings=0 infos=3
 
 Times are in seconds. Each step line shows start..end, the earliest end (the start and the
 shortest time) in parentheses, the step, the cook (or `unattended`), and the equipment.
-`-k NAME` that names no kitchen, or more than one, exits 2.
+At level 0 the schedule assumes as many cooks as the steps need, and its lines name no cook:
+`ozen debug schedule --entry lunch soup.ozen` peels the onion and the carrot at once.
+
+<!-- run: ozen debug schedule --entry lunch soup.ozen -->
+```text
+schedule lunch level=0
+  0..120 (60) %2 peel
+  0..120 (60) %5 peel
+  120..300 (180) %3 cut
+  120..300 (180) %6 cut
+  300..300 (300) %8 combine
+  300..1200 (1200) %9 simmer
+  1200..1260 (1218) %10 plate perPerson
+  serve main at 1260
+  total 1260
+info ASM007 provisionalValue soup.ozen:7:18-7:51 args=["cut"]: provisional value
+info ASM007 provisionalValue soup.ozen:7:18-7:31 args=["peel"]: provisional value
+info ASM004 unlimitedEquipment soup.ozen:12:6-12:11: unlimited equipment
+info SCH009 criticalPath soup.ozen:12:6-12:11 args=["1260 s"]: critical path
+info ASM007 provisionalValue soup.ozen:15:5-15:44 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=5
+```
+
+`-k NAME` looks for the kitchen of that name among the declarations of the whole package,
+`local` ones included, when the target is a module path or is not given, and among those of
+the file when the target is a `FILE`. A name that matches no kitchen, or more than one, exits 2
+(`cli: kitchen not found: NAME`, `cli: kitchen is ambiguous: NAME (FILE, FILE)`).
 
 Today's conditions are an `options` block, with the fields of `type Options` in `std`:
 
@@ -128,8 +154,9 @@ options today {
 }
 ```
 
-`--options today` reads the block of that name among the declarations of the target, and
-`--options options.ozen` reads it from a file; only the block named is read. `-s`, `-c`,
+`--options today` looks for the block of that name where `-k NAME` looks for a kitchen, with the
+same errors (`cli: options not found: NAME`, `cli: options are ambiguous: NAME (FILE, FILE)`),
+and `--options options.ozen` reads it from a file; only the block named is read. `-s`, `-c`,
 `-t`, `--cleanup`, `--prefer`, `--strict`, and `--estimates` replace the same field of the block,
 and `--allow`, `--warn`, and `--deny` apply after its lists. `ozen debug options` prints the
 block and the condition flags, each as an `options` block.
@@ -142,9 +169,23 @@ result JSON.
 ## Output flags
 
 `--format text|json|sarif` chooses the form of the diagnostics of `check`: one line each and a
-result line (the default), the result JSON, or SARIF, where the severity `info` is the level
-`note`. `ozen build --format sarif` also writes `diagnostics.sarif` beside each entry's
-`diagnostics.json`.
+result line (the default), the result JSON, or SARIF. `ozen build --format sarif` also writes
+`diagnostics.sarif` beside each entry's `diagnostics.json`.
+
+The result JSON follows [`schemas/result.schema.json`](../schemas/result.schema.json)
+(`schemaVersion` 3). It has no floating-point number: a quantity is `{value, unit}`, and a
+value that can be a fraction, such as an amount or a time, is an exact fraction `{num, den}` or a
+range `{lo, hi}` of two. Each node of the IR has an integer `id`, and its `inputs` name other
+nodes by that `id`. Each diagnostic has `code`, `name`, `category`, `severity` (after `--allow`,
+`--warn` and `--deny`), `defaultSeverity`, `span` (the index of its file in `files`, and the
+start and end), `args`, `related` (the other places, each with a `kind` and a `span`) and
+`fixes`.
+
+The SARIF is version 2.1.0. Each code is a rule whose `id` is the code and whose `name` is the
+diagnostic's name; each result's `ruleId` is the code, and its `level` is the severity, with
+`info` written as `note`. The `related` places become `relatedLocations`, and each fix becomes a
+`fixes` entry that replaces the diagnostic's span with the fix's text. The `estimates` field of
+the result JSON goes into the run's `properties`.
 
 `--emit LIST` adds sections to the result JSON of `ozen check --format json`, one for each
 value of the list, separated by commas; a value not in this table is refused with exit 2. On
@@ -255,4 +296,75 @@ recipe soup {
   let soup = simmer(dashi, 15 min)
 }
 }
+```
+
+Before it writes, `ozen bundle` checks the entry as `ozen check --entry` does. When the check
+finds an error, it prints the same diagnostics, writes nothing, and exits 1. With the recipe
+`potatoes` of [Output flags](#output-flags) in a package:
+
+<!-- file: package.ozen -->
+```ozen
+package kitchenBook {
+  version: "0.1.0"
+}
+```
+
+<!-- file: potatoes.ozen -->
+```ozen
+recipe potatoes(servings: 2) {
+  ingredients {
+    potato: 1 pcs per serving
+    water: Water 1 L
+  }
+  let boiled = potato |> peel |> boil(water, 15 min)
+}
+```
+
+<!-- run: ozen bundle --entry potatoes -->
+```text
+info ASM002 noPlating potatoes.ozen:1:8-1:16 args=["potatoes"]: no plating
+info ASM004 unlimitedEquipment potatoes.ozen:1:8-1:16: unlimited equipment
+info ASM005 defaultServings potatoes.ozen:1:8-1:16 args=["2"]: default servings
+info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+info ASM007 provisionalValue potatoes.ozen:6:16-6:30 args=["peel"]: provisional value
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"]: state required
+result error errors=1 warnings=0 infos=5
+```
+
+A bundle checked alone takes the `entry:` of its header as its entry. `ozen check
+tea-bundle.ozen` checks only `tea`, though the module also holds `soup`:
+
+<!-- file: tea-bundle.ozen -->
+```ozen
+bundle {
+  std: "0.8.0"
+  estimates: "0.4.0"
+  entry: tea
+  from: kitchenBook "0.1.0"
+}
+
+module kitchenBook.soup {
+recipe soup {
+  ingredients {
+    dashi: 400 ml
+  }
+  let soup = simmer(dashi, 15 min)
+}
+
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let tea = water |> boilWater
+}
+}
+```
+
+<!-- run: ozen check tea-bundle.ozen -->
+```text
+info ASM002 noPlating tea-bundle.ozen:16:8-16:11 args=["tea"]: no plating
+info ASM004 unlimitedEquipment tea-bundle.ozen:16:8-16:11: unlimited equipment
+info SCH009 criticalPath tea-bundle.ozen:16:8-16:11 args=["600 s"]: critical path
+info ASM007 provisionalValue tea-bundle.ozen:20:13-20:31 args=["boilWater"]: provisional value
+result ok errors=0 warnings=0 infos=4
 ```
