@@ -526,6 +526,12 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   current language, and its rows on the scheduler's ties, longest-path priority and inserted washing point to
   `reference/language.md`'s kitchens until P3-2 carries those rules from the concept's §4.2.
 
+- **Found by P1-3 and P1-4.** The template is `cli/agents-template.md`; the release archive holds it at its top (the
+  self-test `test-make-release.sh` `linux-contents` pins it; inside `reference/` it would fail `linux-shared-files`),
+  and `cli/README.md`'s paragraph on `ozen init` links it, since `reference/README.md` no longer names it. The readers
+  of the retired codes read the `OZNI_DIAG_RETIRED(...)` lines of `core/src/diag_retired.def`; `reference/diagnostics.md`
+  differs from START only in its first line (the source's name).
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
