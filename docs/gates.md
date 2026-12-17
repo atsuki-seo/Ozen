@@ -286,7 +286,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 - `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests
 - `wasm` (push): the native and WebAssembly cores, compared with each other, and the renderer in a browser
 - `determinism` (push): the same outputs from the four configurations
-- `gate` (push): the self-tests of the platform checks and of the release scripts
+- `gate` (push): the self-tests of the platform checks and of the release scripts, and `G-CORE-SPEED`: the newest `v*` tag in the history of `HEAD` that is not at `HEAD`, and `HEAD`, each built by `scripts/build-plain.sh` and run in a worktree of its own commit, time `build` in `samples/T1` and `check tests/golden/menus/output-contains.ozen`, best of 5; each time of `HEAD` is at most 1.5 times the tag's plus 0.01 s, with the same exit status. `--push-local` runs `G-CORE-SPEED` alone, after the other goals and the self-tests
 - `tools` (push): the tool versions of every job that ran, against `toolchain.txt`
 - `fuzz` (schedule): each fuzz target for 600 seconds
 - `ios` (schedule): the XCFramework, called from Swift on macOS and on the iOS simulator
