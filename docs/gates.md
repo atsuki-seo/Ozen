@@ -240,12 +240,15 @@ of [scripts/unknown-exceptions.txt](../scripts/unknown-exceptions.txt) with its 
   maintainer's clone it also stops a commit when more than 30 commits are
   not pushed (`OZEN_UNPUSHED_OK=1` lets one through). Fix what it reports; do not skip it.
 - pre-push: for each pushed ref, the tree of the pushed commit, read into a temporary
-  folder, checks the tools of `scripts/base-tools.txt` and runs `G-REPO-NOREPLY` and
-  `G-REPO-NO-THIRD-PARTY`, and [scripts/check-push-range.sh](../scripts/check-push-range.sh)
-  reads the lines that every pushed commit adds and the commit messages. Neither reads the
-  working tree or the index, so a fix that is not committed does not count. When the
-  remote already has the branch, the range is checked with the `check-push-range.sh` and
-  the lists of the remote's commit, so a change to them counts from the next push. For the
+  folder, checks the tools of `scripts/base-tools.txt` and runs `scripts/goals.sh --prepush`,
+  the goals whose rows have the gate `prepush` (`G-REPO-NOREPLY`, `G-REPO-NO-THIRD-PARTY` and
+  `G-REPO-PUBLIC`; the hook names none, and `--prepush` fails when no row has the gate), and
+  [scripts/check-push-range.sh](../scripts/check-push-range.sh) reads the lines that every
+  pushed commit adds and the commit messages. Neither reads the working tree or the index, so
+  a fix that is not committed does not count. When the remote already has the branch, the
+  hook also runs the goals of the `prepush` rows of the remote's `ci/goals.tsv`, and the
+  range is checked with the `check-push-range.sh` and the lists of the remote's commit, so a
+  push that drops a gate or weakens a list or its checker counts from the next push. For the
   maintainer's push to `main`, [scripts/check-ci-green.sh](../scripts/check-ci-green.sh) reads the newest
   finished push run and the newest finished scheduled or hand run of `ci.yml` on `main`; when
   one is red, the push goes through only with a commit that carries the trailer
@@ -258,6 +261,15 @@ commit message, and the local `user.email`, must match a line of
 account, addresses at `example.org` and `example.invalid`, and the noreply addresses of
 GitHub and of the co-author line. In the maintainer's clone `G-REPO-NOREPLY` also wants the
 local `user.email` to be the owner's noreply address.
+
+No personal path is published either. [scripts/personal-patterns.txt](../scripts/personal-patterns.txt)
+lists the patterns of personal paths and names, such as a home folder, each with its reason
+(`REGEX<TAB>REASON`). A pattern is an extended regular expression of literal characters and
+bracket expressions only, which `grep -E` and Python read alike, written so that it matches no
+line of the list (a bracket around one letter). `G-REPO-PUBLIC` fails when a tracked file other
+than the list matches, and, with `OZEN_PUSH_RANGE` (the `agents` job), when a commit message of
+the range matches; `check-push-range.sh` reports a matching added line or commit message as a
+personal path. Both fail on an empty list or a pattern of another form.
 
 ## CI
 
