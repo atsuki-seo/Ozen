@@ -10,8 +10,8 @@ scripts/test-check-gates.sh	fb-start	a tag range of the fixture repository
 scripts/goals.py	if g.startswith("plan:plans/") and g.endswith(".md"):	the form of the gate of a plan goal, which the runner checks; it reads no plan
 scripts/test-goals.sh	plan:plans/p.md	a plan gate of the fixture table
 scripts/test-goals.sh	      - plans/**	the paths-ignore of the fixture workflow
-scripts/rules_repo.py	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
-scripts/test-rules-repo.sh	| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |	text
+scripts/rules_repo.py	| `docs/`, `plans/` | CC-BY-4.0 |	text
+scripts/test-rules-repo.sh	| `docs/`, `plans/` | CC-BY-4.0 |	text
 scripts/rules_docs.py	plans/ozen-[a-z-]+\.md	text
 scripts/test-rules-docs.sh	See [plans](plans/x.md).	a link of the fixture README into the plans folder
 scripts/rules_repo.py	pr.get("paths-ignore") == ["plans/**"]	the paths-ignore of the pull requests of ci.yml, which G-REPO-WORKFLOWS checks; it reads no plan

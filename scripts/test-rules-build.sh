@@ -414,65 +414,7 @@ put bin/node <<'SH'
 #!/bin/sh
 printf '# tests 0\n# fail 0\n# skipped 0\n# todo 0\n'
 SH
-expect rend-tests-empty-input 1 "rend-tests: 0 items, 3 failed" rend-tests
-
-# --- vocabulary
-vocab_fixture() {
-  new
-  touchf spec/vocab/a.yaml
-  touchf tools/__init__.py ""
-  put tools/test_a.py <<'PY'
-import unittest
-
-class T(unittest.TestCase):
-    def test_a(self):
-        pass
-PY
-  put tools/vocabcheck/vocabcheck.py <<'PY'
-import os
-print(os.environ.get("FAKE_CHECK", "check: 0 errors, 0 warnings, 0 infos"))
-PY
-  echo "ran ${1:-1} skipped 0" > "$repo/scripts/vocab-frozen.txt"
-}
-vocab_fixture
-expect vocab-check-pass 0 "vocab-check: 11 items, 0 failed" vocab-check
-expect vocab-check-errors 1 "vocab-check: 11 items, 1 failed" vocab-check FAKE_CHECK="check: 2 errors, 0 warnings, 0 infos"
-vocab_fixture 2
-expect vocab-check-ran-less 1 "vocab-check: 12 items, 1 failed" vocab-check
-vocab_fixture 0
-expect vocab-check-ran-zero 1 "vocab-check: 9 items, 1 failed" vocab-check
-vocab_fixture
-touchf spec/vocab/paper.pdf
-expect vocab-check-pdf 1 "vocab-check: 13 items, 1 failed" vocab-check
-vocab_fixture
-rm "$repo/spec/vocab/a.yaml"
-expect vocab-check-empty-input 1 "vocab-check: 9 items, 1 failed" vocab-check
-
-stubs=$work/stubs
-mkdir -p "$stubs"
-: > "$stubs/openpyxl.py"
-vocab_fixture
-commit_all
-expect vocab-check-fast-unstaged 0 "vocab-check-fast: 3 items, 0 failed" vocab-check-fast
-echo changed >> "$repo/spec/vocab/a.yaml"
-git -C "$repo" add -A
-expect vocab-check-fast-staged 0 "vocab-check-fast: 6 items, 0 failed" vocab-check-fast PYTHONPATH="$stubs"
-echo "ran 2 skipped 0" > "$repo/scripts/vocab-frozen.txt"
-expect vocab-check-fast-staged-ran-less 1 "vocab-check-fast: 7 items, 1 failed" vocab-check-fast PYTHONPATH="$stubs"
-vocab_fixture
-commit_all
-expect vocab-check-fast-errors 1 "vocab-check-fast: 3 items, 1 failed" vocab-check-fast FAKE_CHECK="check: 1 errors, 0 warnings, 0 infos"
-
-new
-touchf spec/vocab/a.yaml
-touchf tools/vocabcheck/x.py
-git -C "$repo" add -A
-{ echo "ran 1 skipped 0"; git -C "$repo" ls-files -s -- spec/vocab tools/vocabcheck; } > "$repo/scripts/vocab-frozen.txt"
-expect vocab-frozen-pass 0 "vocab-frozen: 4 items, 0 failed" vocab-frozen
-echo changed > "$repo/spec/vocab/a.yaml"
-expect vocab-frozen-changed 1 "vocab-frozen: 4 items, 1 failed" vocab-frozen
-git -C "$repo" rm -q -f spec/vocab/a.yaml tools/vocabcheck/x.py
-expect empty-input 1 "vocab-frozen: 0 items, 2 failed" vocab-frozen
+expect empty-input 1 "rend-tests: 0 items, 3 failed" rend-tests
 
 # --- the runner of the subcommands
 cases=$((cases + 1))

@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
-"""The checks of the build area (API, standard library, vocabulary, renderers, platforms) that are more than one command.
+"""The checks of the build area (API, standard library, renderers, platforms) that are more than one command.
 
 Each subcommand ends with `NAME: N items, F failed`; its row in ci/goals.tsv passes on
 `^NAME: ([1-9][0-9]*) items, 0 failed$` and picks the lines that start with `FAIL `.
 """
-import difflib
 import glob
 import json
 import os
@@ -19,8 +18,6 @@ import rulelib  # noqa: E402
 from rulelib import read, run, tracked  # noqa: E402
 
 OZ = "build/core-gcc-release/ozen"
-FROZEN = ("spec/vocab spec/schema spec/fixtures spec/samples spec/notes tools/vocabcheck tools/fct "
-          "tools/std-from-vocab data/mext-fct-2023").split()
 EXPORTS = "recipe_build recipe_default_config recipe_free_string "
 
 
@@ -439,63 +436,6 @@ def rend_tests(r):
         r.eq("renderer test count", calls, nth_int(summary, 4))
 
 
-def vocab_unit(r):
-    head = (read("scripts/vocab-frozen.txt", "") or "").split("\n")[0].split()
-    ran = int(head[1]) if len(head) >= 4 and head[1].isdigit() else 0
-    skips = head[3] if len(head) >= 4 and head[3].isdigit() else "0"
-    r.ge1("frozen tests", ran)
-    out, _ = run(["python3", "-B", "-m", "unittest", "discover", "-s", "tools", "-t", ".", "-p", "test_*.py"])
-    ran_now = next((m.group(1) for m in [re.match(r"^Ran ([0-9]+) tests? in .*", l) for l in out.split("\n")] if m), "")
-    lines = [l for l in out.split("\n") if l]
-    tail = lines[-1] if lines else ""
-    sk = re.search(r"skipped=([0-9]+)", tail)
-    state = "OK" if re.match(r"^OK( |$)", tail) else "FAILED"
-    summary = "unittest: %s tests ran, %s skipped, %s" % (ran_now, sk.group(1) if sk else "0", state)
-    last_of(r, "unittest", out + "\n" + summary, "^unittest: ([1-9][0-9]*) tests ran, %s skipped, OK$" % re.escape(skips),
-            r"^(FAIL|ERROR): |^[A-Za-z]+Error: ")
-    if ran:
-        r.eq("unittest: tests ran", ran, nth_int(summary))
-
-
-def vocab_check_line(r):
-    r.ge1("vocabulary files", len(tracked("spec/vocab")))
-    p = subprocess.run(["python3", "-B", "tools/vocabcheck/vocabcheck.py", "check"], capture_output=True, text=True)
-    status, last = p.returncode, last_line(p.stdout)
-    r.want("check", status == 0 and last.startswith("check: 0 errors, "), last)
-
-
-def vocab_check(r):
-    vocab_check_line(r)
-    vocab_unit(r)
-    files = tracked(".")
-    r.none("pdf in repo", len(files), [f for f in files if f.endswith(".pdf")])
-
-
-def vocab_check_fast(r):
-    vocab_check_line(r)
-    staged = subprocess.run(["git", "diff", "--cached", "--name-only", "--"] + FROZEN, capture_output=True, text=True).stdout
-    if not staged.strip():
-        r.want("unit tests", True, "run when a frozen folder is staged; none is")
-        return
-    miss = subprocess.run([sys.executable, "-c", "import openpyxl"], capture_output=True).returncode != 0
-    if r.want("need: openpyxl", not miss, "a frozen folder is staged, so the unit tests run"):
-        vocab_unit(r)
-
-
-def vocab_frozen(r):
-    files = tracked(FROZEN)
-    r.ge1("frozen files", len(files))
-    listed = subprocess.run(["git", "ls-files", "-s", "--"] + FROZEN, capture_output=True, text=True).stdout
-    text = read("scripts/vocab-frozen.txt")
-    if text is None:
-        r.want("frozen files changed", False, "scripts/vocab-frozen.txt is missing")
-        return
-    want = text.split("\n", 1)[1] if "\n" in text else ""
-    diff = list(difflib.unified_diff(want.split("\n"), listed.split("\n"), "vocab-frozen.txt", "git ls-files -s", lineterm="", n=0))
-    r.want("frozen files changed", not diff, "none" if not diff else "%d differing lines: %s" % (len(diff), "; ".join(diff[2:5])),
-           of=len(files))
-
-
 COMMANDS = {
     "definitions": definitions,
     "types": types,
@@ -519,9 +459,6 @@ COMMANDS = {
     "rend-vendor": rend_vendor,
     "rend-outputs": rend_outputs,
     "rend-tests": rend_tests,
-    "vocab-check": vocab_check,
-    "vocab-check-fast": vocab_check_fast,
-    "vocab-frozen": vocab_frozen,
 }
 
 if __name__ == "__main__":

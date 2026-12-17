@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# The concepts of the std that the frozen vocabulary of spec/vocab does not have; concept-lists.yaml stays
-# as the vocabulary has it, since the frozen tools/vocabcheck reads it.
+# The concepts of the std that concept-lists.yaml does not list (spec/README.md).
 entries:
   - {kind: axis, id: form, value: [whole, clumped, pieces, blended, foam, dissolved]}
   - {kind: axis, id: skin, value: [intact, removed]}

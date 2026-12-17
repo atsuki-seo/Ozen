@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
-# The relations of the std that the frozen vocabulary of spec/vocab does not have (see std-lists.yaml).
+# The relations of the std that concept-relations.yaml does not list (spec/README.md).
 relations:
   - kind: actionSignature
     action: cookRice

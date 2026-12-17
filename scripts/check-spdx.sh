@@ -38,10 +38,8 @@ expected_id() {
       case "$base" in
         CMakeLists.txt|*.c|*.h|*.def|*.py|*.sh|*.mjs|*.js|*.cmake|*.yml|*.ebnf|*.swift|*.java|*.html) want=$code_id ;;
       esac ;;
-    spec/vocab/*|spec/schema/*|spec/coverage/*|spec/fixtures/*)
+    spec/coverage/*)
       want=$code_id ;;
-    spec/samples/*)
-      want=$docs_id ;;
     estimates/*)
       case "$base" in
         *.ozen) want=$code_id ;;

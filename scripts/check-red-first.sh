@@ -14,8 +14,6 @@ head=$(git rev-parse HEAD)
 
 expectation_kind() {
   case "$1" in
-    spec/fixtures/*) echo fixture ;;
-    spec/samples/*.yaml) echo vocab-sample ;;
     tests/golden/*.out) echo core-golden ;;
     samples/*/expect.yaml) echo sample ;;
     renderers/test/*.test.mjs) echo rtest ;;
@@ -143,14 +141,8 @@ build_once() {
 
 # tests/samples/check.py takes a folder of samples and no selection, so the new sample runs alone in a copy.
 run_one() {
-  local kind=$1 path=$2 name id
+  local kind=$1 path=$2 name
   case "$kind" in
-    fixture)
-      name=$(cut -d/ -f4 <<< "$path")
-      id=test_fx_$(tr '-' '_' <<< "$(cut -d/ -f3 <<< "$path")_${name%.yaml}")
-      python3 -B -m unittest discover -s tools -t . -p 'test_*.py' -k "$id" >/dev/null 2>&1 ;;
-    vocab-sample)
-      python3 -B tools/vocabcheck/vocabcheck.py sample "$path" >/dev/null 2>&1 ;;
     core-golden)
       name=${path#tests/golden/}
       name=${name%/expected.out}

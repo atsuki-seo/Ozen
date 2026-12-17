@@ -41,6 +41,6 @@ this table changes what every recipe may serve.
 
 ## Provisional values
 
-Many vocabulary values are provisional ranges, and the compiler reports them as
+Many values of the std are provisional ranges, and the compiler reports them as
 `provisionalValue` (an info diagnostic). The search for a primary source of each value
-is recorded with the vocabulary table (see [spec/README.md](../spec/README.md)).
+is recorded in `spec/sources/search-log.yaml` (see [spec/README.md](../spec/README.md#sources)).

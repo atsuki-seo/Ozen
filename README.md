@@ -55,7 +55,7 @@ versions of the tools are listed in [toolchain.txt](toolchain.txt).
 - [estimates/README.md](estimates/README.md): the package `estimates`, the data of the estimates
 - [renderers/README.md](renderers/README.md): recipe texts, schedules, HTML, and phrases
 - [bindings/README.md](bindings/README.md): Linux, WebAssembly, iOS, and Android
-- [spec/README.md](spec/README.md): the vocabulary table and its sources
+- [spec/README.md](spec/README.md): the coverage lists of the standard library and the sources of its values
 - [site/README.md](site/README.md): the introduction page
 - [CONTRIBUTING.md](CONTRIBUTING.md): a pull request: setup, builds, tests, and the guide to the gates
 - [Introduction page (Japanese)](https://atsuki-seo.github.io/Ozen/)
@@ -64,9 +64,9 @@ versions of the tools are listed in [toolchain.txt](toolchain.txt).
 
 | Paths | License |
 | --- | --- |
-| `tools/`, `scripts/`, `spec/vocab/`, `spec/schema/`, `spec/coverage/`, `spec/fixtures/` | MIT OR Apache-2.0 |
+| `tools/`, `scripts/`, `spec/coverage/` | MIT OR Apache-2.0 |
 | `core/`, `cli/`, `stdlib/`, `estimates/`, `bindings/`, `renderers/`, `schemas/`, `tests/`, `fuzz/` | MIT OR Apache-2.0 |
-| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |
+| `docs/`, `plans/` | CC-BY-4.0 |
 | `samples/`, `phrases/`, `site/` | CC-BY-4.0 |
 | `data/mext-fct-2023/` | See its README (source data from MEXT, used under MEXT's terms) |
 | `*/vendor/` | The license of each vendored component, kept with it |

@@ -17,41 +17,26 @@ new_repo() {
   git -C "$dir" init -q
   git -C "$dir" config user.email test@example.invalid
   git -C "$dir" config user.name test
-  mkdir -p "$dir/tools/vocabcheck" "$dir/spec/fixtures/vocab-ng"
-  : > "$dir/tools/__init__.py"
-  : > "$dir/tools/vocabcheck/__init__.py"
-  cat > "$dir/tools/vocabcheck/test_vocabcheck.py" <<'PY'
-import glob
-import os
-import unittest
-
-
-class Fixtures(unittest.TestCase):
-    pass
-
-
-def make(path):
-    def test(self):
-        want = open(path).read().strip()
-        impl = "tools/vocabcheck/impl.txt"
-        got = open(impl).read().strip() if os.path.exists(impl) else ""
-        self.assertEqual(want, got)
-    return test
-
-
-for p in glob.glob("spec/fixtures/*/*.yaml"):
-    kind, name = p.split("/")[2], os.path.basename(p)[:-5]
-    setattr(Fixtures, "test_fx_" + (kind + "_" + name).replace("-", "_"), make(p))
-PY
-  git -C "$dir" add -A
-  git -C "$dir" commit -q -m base
+  git -C "$dir" commit -q --allow-empty -m base
   git -C "$dir" tag base
   printf '%s\n' "$dir"
 }
 
 commit_file() {
   mkdir -p "$(dirname "$1/$2")"
-  printf '%s\n' "$3" > "$1/$2"
+  case "$2" in
+    *.test.mjs)
+      cat > "$1/$2" <<JS
+import { test } from "node:test";
+import { existsSync, readFileSync } from "node:fs";
+test("impl", () => {
+  const got = existsSync("lib/impl.txt") ? readFileSync("lib/impl.txt", "utf8").trim() : "";
+  if (got !== "$3") throw new Error("got " + got);
+});
+JS
+      ;;
+    *) printf '%s\n' "$3" > "$1/$2" ;;
+  esac
   git -C "$1" add "$2"
   git -C "$1" commit -q -m "add $2"
 }
@@ -92,13 +77,13 @@ fake_build() {
 }
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" lib/impl.txt ok
 expect expectation-first "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - base..HEAD
 
 r=$(new_repo)
-commit_file "$r" tools/vocabcheck/impl.txt ok
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" lib/impl.txt ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 expect implementation-first "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 1 not red, 0 stale" 1 - base..HEAD
 
 r=$(new_repo)
@@ -106,20 +91,20 @@ expect empty-input "$r" "red-first: 0 commits, 0 with expectations, 0 excused, 0
 
 # S22, S23: an excused commit is counted, and its test is not run.
 r=$(new_repo)
-commit_file "$r" tools/vocabcheck/impl.txt ok
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" spec/fixtures/vocab-ng/other-trait.yaml no
-commit_file "$r" tools/vocabcheck/impl.txt no
+commit_file "$r" lib/impl.txt ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" renderers/test/other-trait.test.mjs no
+commit_file "$r" lib/impl.txt no
 write_list "$r" "$(sha_of "$r" HEAD~2) $why"
 expect excused-count "$r" "red-first: 4 commits, 1 with expectations, 1 excused, 0 not red, 0 stale" 0 - base..HEAD
 
 # S86: the range starts at the newest v* tag when it is newer than the newest green run.
 r=$(new_repo)
-commit_file "$r" tools/vocabcheck/other.txt green
+commit_file "$r" lib/other.txt green
 green=$(sha_of "$r" HEAD)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 git -C "$r" tag v0.1.0
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 mkdir -p "$r/fake-bin"
 printf '#!/bin/sh\necho %s\n' "$green" > "$r/fake-bin/gh"
 chmod +x "$r/fake-bin/gh"
@@ -128,10 +113,10 @@ expect since-success-after-tag "$r" "red-first: 1 commits, 0 with expectations, 
 # S86: the range starts at the newest green run when it is newer than the newest v* tag.
 r=$(new_repo)
 git -C "$r" tag v0.1.0
-commit_file "$r" tools/vocabcheck/other.txt green
+commit_file "$r" lib/other.txt green
 green=$(sha_of "$r" HEAD)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" lib/impl.txt ok
 mkdir -p "$r/fake-bin"
 printf '#!/bin/sh\necho %s\n' "$green" > "$r/fake-bin/gh"
 chmod +x "$r/fake-bin/gh"
@@ -139,10 +124,10 @@ expect since-success-after-run "$r" "red-first: 2 commits, 1 with expectations, 
 
 # S86: only push runs are read; the fake gh knows a green run only when asked for push runs.
 r=$(new_repo)
-commit_file "$r" tools/vocabcheck/other.txt green
+commit_file "$r" lib/other.txt green
 green=$(sha_of "$r" HEAD)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" lib/impl.txt ok
 mkdir -p "$r/fake-bin"
 printf '#!/bin/sh\ncase " $* " in *" --event push "*) echo %s ;; esac\n' "$green" > "$r/fake-bin/gh"
 chmod +x "$r/fake-bin/gh"
@@ -156,27 +141,27 @@ chmod +x "$r/scripts/run-cli-tests.sh"
 git -C "$r" add scripts/run-cli-tests.sh
 git -C "$r" commit -q -m "fake runner"
 commit_file "$r" tests/cli/new-case.sh 'exit 1'
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 expect cannot-run-at-commit "$r" "red-first: 4 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 1 \
   "cannot run: cli tests/cli/new-case.sh at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
 
 # S106: a new test that a later commit of the range removes is reported gone, neither run nor counted.
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
-git -C "$r" rm -q spec/fixtures/vocab-ng/undefined-trait.yaml
-git -C "$r" commit -q -m "remove the fixture"
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" lib/impl.txt ok
+git -C "$r" rm -q renderers/test/undefined-trait.test.mjs
+git -C "$r" commit -q -m "remove the test"
 expect removed-later-in-range "$r" "red-first: 3 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 \
-  "gone: fixture spec/fixtures/vocab-ng/undefined-trait.yaml at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
+  "gone: rtest renderers/test/undefined-trait.test.mjs at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
 
 # A rename adds no expectation: the test was already red at the commit that added it.
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
-git -C "$r" mv spec/fixtures/vocab-ng/undefined-trait.yaml spec/fixtures/vocab-ng/renamed-trait.yaml
-git -C "$r" commit -q -m "rename the fixture"
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
+commit_file "$r" lib/impl.txt ok
+git -C "$r" mv renderers/test/undefined-trait.test.mjs renderers/test/renamed-trait.test.mjs
+git -C "$r" commit -q -m "rename the test"
 expect renamed-later-in-range "$r" "red-first: 3 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 \
-  "gone: fixture spec/fixtures/vocab-ng/undefined-trait.yaml at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
+  "gone: rtest renderers/test/undefined-trait.test.mjs at $(git -C "$r" rev-parse --short HEAD)" base..HEAD
 
 # S107: the kind sample runs tests/samples/check.py on a folder that holds the new sample alone.
 r=$(new_repo)
@@ -193,7 +178,7 @@ parser.add_argument("dir")
 args = parser.parse_args()
 names = sorted(n for n in os.listdir(args.dir) if os.path.isfile(os.path.join(args.dir, n, "expect.yaml")))
 bad = [n for n in names if open(os.path.join(args.dir, n, "expect.yaml")).read().strip() != "ok"
-       or not os.path.exists("tools/vocabcheck/impl.txt")]
+       or not os.path.exists("lib/impl.txt")]
 print(f"samples: {len(names)} samples, {len(names)} expectations, {len(bad)} failed")
 sys.exit(0 if names and not bad else 1)
 PY
@@ -202,16 +187,16 @@ git -C "$r" commit -q -m "fake sample check"
 commit_file "$r" samples/old/expect.yaml broken
 git -C "$r" tag start
 commit_file "$r" samples/new/expect.yaml ok
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 expect sample-alone "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - start..HEAD
 
 # S21: a line whose commit is an ancestor of the newest v* tag is stale.
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 old=$(sha_of "$r" HEAD)
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 git -C "$r" tag v0.1.0
-commit_file "$r" tools/vocabcheck/other.txt later
+commit_file "$r" lib/other.txt later
 write_list "$r" "$old $why"
 expect stale-red-first-exceptions "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
   "stale: $list:2: $old is an ancestor of v0.1.0" --lint
@@ -219,18 +204,18 @@ expect stale-red-first-exceptions "$r" "red-first-exceptions: 1 files, 1 lines, 
 # S21: of two tags, the newest by version (v0.10.0 after v0.9.0) is the one read.
 r=$(new_repo)
 git -C "$r" tag v0.9.0
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 old=$(sha_of "$r" HEAD)
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 git -C "$r" tag v0.10.0
-commit_file "$r" tools/vocabcheck/other.txt later
+commit_file "$r" lib/other.txt later
 write_list "$r" "$old $why"
 expect stale-red-first-exceptions-newest-tag "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
   "stale: $list:2: $old is an ancestor of v0.10.0" --lint
 
 # S85: a line whose commit adds no expectation is stale.
 r=$(new_repo)
-commit_file "$r" tools/vocabcheck/impl.txt ok
+commit_file "$r" lib/impl.txt ok
 write_list "$r" "$(sha_of "$r" HEAD) $why"
 expect stale-no-expectation "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 1 stale" 1 \
   "stale: $list:2: $(sha_of "$r" HEAD) adds no expectation" --lint
@@ -238,22 +223,22 @@ expect stale-no-expectation "$r" "red-first-exceptions: 1 files, 1 lines, 0 refu
 # S19: the form of a line.
 want_form="$list:2: want SHA cannot fail first because REASON (40 hexadecimal digits, 6 words or more)"
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 write_list "$r" "$(sha_of "$r" HEAD) golden"
 expect lint-form-kind-word "$r" "red-first-exceptions: 1 files, 1 lines, 1 refused, 0 stale" 1 "$want_form" --lint
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 write_list "$r" "$(git -C "$r" rev-parse --short=12 HEAD) $why"
 expect lint-short-sha "$r" "red-first-exceptions: 1 files, 1 lines, 1 refused, 0 stale" 1 "$want_form" --lint
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 write_list "$r" "$(sha_of "$r" HEAD) cannot fail first because one two three four five"
 expect lint-five-words "$r" "red-first-exceptions: 1 files, 1 lines, 1 refused, 0 stale" 1 "$want_form" --lint
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 write_list "$r" "$(sha_of "$r" HEAD) cannot fail first because one two three four five six"
 expect lint-six-words "$r" "red-first-exceptions: 1 files, 1 lines, 0 refused, 0 stale" 0 - --lint
 
@@ -265,7 +250,7 @@ expect lint-unknown-sha "$r" "red-first-exceptions: 1 files, 1 lines, 1 refused,
 
 r=$(new_repo)
 git -C "$r" checkout -q -b side
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 side=$(sha_of "$r" HEAD)
 git -C "$r" checkout -q -
 write_list "$r" "$side $why"
@@ -273,15 +258,15 @@ expect lint-not-in-history "$r" "red-first-exceptions: 1 files, 1 lines, 1 refus
   "$list:2: not in HEAD's history: $side" --lint
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 write_list "$r" "$(sha_of "$r" HEAD) $why" "$(sha_of "$r" HEAD) $why"
 expect lint-twice "$r" "red-first-exceptions: 1 files, 2 lines, 1 refused, 0 stale" 1 \
   "$list:3: $(sha_of "$r" HEAD) written twice (line 2)" --lint
 
 r=$(new_repo)
-commit_file "$r" spec/fixtures/vocab-ng/undefined-trait.yaml ok
+commit_file "$r" renderers/test/undefined-trait.test.mjs ok
 git -C "$r" tag v0.1.0
-commit_file "$r" spec/fixtures/vocab-ng/other-trait.yaml ok
+commit_file "$r" renderers/test/other-trait.test.mjs ok
 commit_file "$r" tests/cli/new-case.sh 'exit 0'
 write_list "$r" "$(sha_of "$r" HEAD~1) $why" "" "$(sha_of "$r" HEAD) $why"
 expect lint-ok "$r" "red-first-exceptions: 1 files, 2 lines, 0 refused, 0 stale" 0 - --lint

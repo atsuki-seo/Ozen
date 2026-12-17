@@ -15,7 +15,7 @@ new_repo() {
   git -C "$dir" init -q
   git -C "$dir" config user.email test@example.invalid
   git -C "$dir" config user.name test
-  printf '^spec/fixtures/\t^tools/vocabcheck/\n' > "$dir/rules.txt"
+  printf '^tests/golden/\t^core/src/\n' > "$dir/rules.txt"
   git -C "$dir" commit -q --allow-empty -m base
   git -C "$dir" tag base
   printf '%s\n' "$dir"
@@ -47,18 +47,18 @@ expect() {
   rm -rf "$repo"
 }
 
-r=$(new_repo); commit "$r" spec/fixtures/a.yaml; commit "$r" tools/vocabcheck/v.py
+r=$(new_repo); commit "$r" tests/golden/a.out; commit "$r" core/src/v.c
 expect range-separate "$r" "separation: 2 commits, 1 with expectations, 0 mixed" 0 base..HEAD
 
-r=$(new_repo); commit "$r" spec/fixtures/a.yaml tools/vocabcheck/v.py
+r=$(new_repo); commit "$r" tests/golden/a.out core/src/v.c
 expect range-mixed "$r" "separation: 1 commits, 1 with expectations, 1 mixed" 1 base..HEAD
 
-r=$(new_repo); printf '^spec/fixtures/\t^tools/vocabcheck/\t^tools/vocabcheck/list\\.txt$\n' > "$r/rules.txt"
-commit "$r" spec/fixtures/a.yaml tools/vocabcheck/list.txt
+r=$(new_repo); printf '^tests/golden/\t^core/src/\t^core/src/list\\.def$\n' > "$r/rules.txt"
+commit "$r" tests/golden/a.out core/src/list.def
 expect range-excepted "$r" "separation: 1 commits, 1 with expectations, 0 mixed" 0 base..HEAD
 
-r=$(new_repo); printf '^spec/fixtures/\t^tools/vocabcheck/\t^tools/vocabcheck/list\\.txt$\n' > "$r/rules.txt"
-commit "$r" spec/fixtures/a.yaml tools/vocabcheck/list.txt tools/vocabcheck/v.py
+r=$(new_repo); printf '^tests/golden/\t^core/src/\t^core/src/list\\.def$\n' > "$r/rules.txt"
+commit "$r" tests/golden/a.out core/src/list.def core/src/v.c
 expect range-excepted-and-mixed "$r" "separation: 1 commits, 1 with expectations, 1 mixed" 1 base..HEAD
 
 r=$(new_repo)

@@ -76,8 +76,8 @@ expect license-empty-input "$(new_repo)" license-text 1 '^license-text: 0 items,
 readme_license() {
   local r; r=$(new_repo)
   {
-    echo '| `tools/`, `scripts/`, `spec/vocab/`, `spec/schema/`, `spec/coverage/`, `spec/fixtures/` | MIT OR Apache-2.0 |'
-    [ "$1" = nodocs ] || echo '| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |'
+    echo '| `tools/`, `scripts/`, `spec/coverage/` | MIT OR Apache-2.0 |'
+    [ "$1" = nodocs ] || echo '| `docs/`, `plans/` | CC-BY-4.0 |'
     echo 'Recipes you write in Ozen and the schedules and IR the compiler produces are yours; the Ozen licenses do not apply to them.'
   } > "$r/README.md"
   commit "$r"

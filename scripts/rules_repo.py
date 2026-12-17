@@ -188,8 +188,8 @@ def license_text(r):
 
 def readme_license(r):
     r.ge1("code row", hits("README.md", re.escape(
-        "| `tools/`, `scripts/`, `spec/vocab/`, `spec/schema/`, `spec/coverage/`, `spec/fixtures/` | MIT OR Apache-2.0 |")))
-    r.ge1("docs row", hits("README.md", re.escape("| `docs/`, `plans/`, `spec/samples/` | CC-BY-4.0 |")))
+        "| `tools/`, `scripts/`, `spec/coverage/` | MIT OR Apache-2.0 |")))
+    r.ge1("docs row", hits("README.md", re.escape("| `docs/`, `plans/` | CC-BY-4.0 |")))
     r.ge1("output sentence", hits("README.md", re.escape(
         "Recipes you write in Ozen and the schedules and IR the compiler produces are yours; the Ozen licenses do not apply to them.")))
 

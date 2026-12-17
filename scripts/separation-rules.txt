@@ -2,4 +2,3 @@
 # second; a file that matches EXCEPT-RE is on neither side. core/src/diag_retired.def repeats core/tests/diag-retired.txt
 # and changes with the outputs a retirement updates (plans/ozen-ledger-safety.md, D6).
 ^tests/golden/.*\.out$	^(core/src|core/include|cli/src|stdlib|phrases|schemas|tools/schedcheck|renderers/lib)/	^core/src/diag_retired\.def$
-^spec/(fixtures|samples)/	^tools/vocabcheck/

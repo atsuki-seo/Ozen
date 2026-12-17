@@ -46,14 +46,11 @@ expect line-six "$r" "spdx: 1 files checked, 1 missing, 0 wrong" 1
 r=$(new_repo); put "$r" tools/y.py "$(printf '#\n#\n#\n#\n# %s' "$code")"
 expect line-five "$r" "spdx: 1 files checked, 0 missing, 0 wrong" 0
 
-r=$(new_repo); put "$r" spec/vocab/units.yaml "# $docs"
+r=$(new_repo); put "$r" spec/coverage/lists.yaml "# $docs"
 expect wrong-identifier "$r" "spdx: 1 files checked, 0 missing, 1 wrong" 1
 
-r=$(new_repo); put "$r" spec/schema/vocab.schema.json "$(printf '{\n  "$comment": "%s",\n  "type": "object"\n}' "$code")"
+r=$(new_repo); put "$r" spec/coverage/lists.json "$(printf '{\n  "$comment": "%s",\n  "type": "object"\n}' "$code")"
 expect json-comment "$r" "spdx: 1 files checked, 0 missing, 0 wrong" 0
-
-r=$(new_repo); put "$r" spec/samples/curryRice.yaml "# $code"
-expect sample-wrong "$r" "spdx: 1 files checked, 0 missing, 1 wrong" 1
 
 r=$(new_repo); put "$r" core/src/a.c "no header"; put "$r" cli/src/main.c "/* $code */"; put "$r" core/grammar.ebnf "(* $code *)"
 expect core-and-cli "$r" "spdx: 3 files checked, 1 missing, 0 wrong" 1
@@ -82,9 +79,9 @@ r=$(new_repo); put "$r" .gitignore "build/"; put "$r" core/build/gen.c "no heade
 expect ignored-and-untracked "$r" "spdx: 1 files checked, 1 missing, 0 wrong" 1
 
 cases=$((cases + 1))
-r=$(new_repo); put "$r" scripts/a.sh "# $code"; put "$r" scripts/notes.md "x"; put "$r" spec/samples/s.yaml "# $docs"
+r=$(new_repo); put "$r" scripts/a.sh "# $code"; put "$r" scripts/notes.md "x"; put "$r" phrases/ja.ftl "# $docs"
 listed=$("$checker" --root "$r" --list | sort | tr '\n' ' ')
-if [ "$listed" != "scripts/a.sh spec/samples/s.yaml " ]; then
+if [ "$listed" != "phrases/ja.ftl scripts/a.sh " ]; then
   echo "FAIL list: got '$listed'" >&2
   failed=$((failed + 1))
 fi

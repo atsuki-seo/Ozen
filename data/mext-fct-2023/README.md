@@ -3,10 +3,11 @@
 出典: 日本食品標準成分表（八訂）増補2023年から引用（文部科学省）
 
 `refuse.csv` holds the refuse rate (廃棄率, percent of the purchased weight that is
-discarded) of the foods that the vocabulary table refers to. It is extracted from the
-MEXT Excel file below by `tools/fct/extract.py`, and `tools/fct/extract.py --check`
-re-extracts it and compares. The Excel file itself is not committed; put it in
-`source/` to run the extractor.
+discarded) of the foods that the standard library cites as `fct(mextFct2023, food: "N")`.
+It was extracted from the MEXT Excel file below by `tools/fct/extract.py`, which is no
+longer in the tree; read it at the tag `v0.8.0` (`git show v0.8.0:tools/fct/extract.py`).
+In a checkout of `v0.8.0`, `tools/fct/extract.py --check --xlsx FILE` re-extracts the
+file from the Excel file and compares. The Excel file itself is not committed.
 
 - Source URL: https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html
 - Retrieved: 2026-10-26
