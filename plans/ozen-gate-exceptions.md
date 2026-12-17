@@ -449,7 +449,8 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   way. Plan C's D22 fixes it in C's P1-1 if this plan has not; this plan fixes it in P2-1, so C's D22 finds it done.
 - **Decision:** `run-cli-tests.sh` gains `--only NAME` (S105); the kind `sample` copies the new sample alone into a
   scratch folder for `check.py` (S107), since `tests/` is outside this plan's folders; and `check-red-first.sh` runs
-  each new test at its own commit first and reports `cannot run` when it does not pass there (S106). Reason: the
+  each new test first at the end of its range, where it must pass, then at its own commit, and reports `cannot run`
+  when it does not pass at the end (S106; P2-1 and P4-1). Reason: the
   first two mend the two runners; the third closes the kind of hole (a check that cannot fail is counted as one that
   failed), whatever the next runner's arguments are, at the cost of one more run per new test (the check took 4.7 s in
   CI). (Decided by the owner, as recommended, 2026-12-17.)
@@ -626,12 +627,14 @@ Each claim that can be checked is one item `S<n>`.
 - **S2** A subcommand that examined no item fails with `NAME: 0 items, 0 failed`, exit 1.
 - **S3** `want(label, cond, of=0)` fails with `label: examined nothing`.
 - **S4** `G-REPO-RULES-COUNT` reports each `want` of `scripts/rules_*.py` without `of=` whose condition holds `all(`, a
-  comprehension, or `not NAME` with `NAME` bound to a collection in its function, by file and line, and fails.
+  comprehension, `not any(`, `not len(…) == K`, or `not NAME`, `not len(NAME)` or `len(NAME) == 0` with `NAME` bound
+  to a collection (by an assignment, an annotated assignment, a tuple of targets, or arithmetic on a collection other
+  than `%`) in its outermost function, by file and line, and fails (P4-1).
 - **S79** `G-REPO-RULES-COUNT` does not report a `want` whose condition is `any(…)` or `len(…) == K` with `K` at least 1.
 - **S5** Every row of `ci/goals.tsv` that runs `scripts/rules_*.py` passes on `^NAME: ([1-9][0-9]*) items, 0 failed$`;
   `scripts/check-gates.py lists` reports a row that still wants `checks`.
 - **S6** `api-header`, `lint-budget`, `std-embed`, `bundle-stable` and `rend-vendor` each report the count of the
-  things they examined (`api-header` its compilers times standards, the others their files), not 1 per call.
+  things they examined (`api-header` its compilers times standards, `lint-budget` its lint goals and the two fields of its file, the others their files), not 1 per call.
 - **S7** Each `test-rules-*.sh` and `test-rulelib.sh` passes with the new summary; `test-rulelib.sh` has the cases
   `empty-input` (no primitive), `want-of-zero`, `items-sum` (`none` over 3 and `grep0` over 2 files: `5 items`) and
   `exits0-only` (fails: 0 items).
@@ -686,19 +689,23 @@ Each claim that can be checked is one item `S<n>`.
   the commit that adds a case fails it by red-first) before the commit that adds it; a test that does not pass at
   its commit is reported `cannot run: KIND PATH at SHA` and fails the check, so a runner that cannot run it (a usage
   error, no test selected) is never counted as red.
+- **S111** A new test that a later commit of the range removes is reported `gone: KIND PATH at SHA` and is not run; a
+  rename is not a new test (`git diff-tree -M`) (P4-1).
 - **S107** The kind `sample` runs `tests/samples/check.py` on a scratch folder that holds only the new sample.
 
 ### 4.4 The other lists (G7, Q10, D11)
 
 | List | Dead when |
 | --- | --- |
-| `selftest-exceptions.txt` | a `coverage` line whose path has a line in `scripts/selftests.txt` or is not runnable; an `empty-input` line whose test has an empty-input case |
+| `selftest-exceptions.txt` | a `coverage` line whose path has a line in `scripts/selftests.txt` or is not runnable; an `empty-input` line whose path is not the test of a line of `scripts/selftests.txt`, or whose test has an empty-input case |
 | `plan-deps-exceptions.txt` | a line whose text is in its file, but no line of the file holding it would be a finding without it |
 | `empty-parens-exceptions.txt`, `test-names-exceptions.txt` | a listed source that the run does not read, or in which it finds nothing |
 | `lang-items-allow.txt` | a literal that no file it names (any file of the core, when it names none) holds as a string literal |
 | the six lists already checked (§3) | as at `HEAD` |
 
-- **S24** `check-selftests.sh` reports a dead line of `selftest-exceptions.txt` (`stale: LIST:N: …`) and fails.
+- **S24** `check-selftests.sh` reports a dead line of `selftest-exceptions.txt` (`stale: LIST:N: …`) and fails; an
+  `empty-input` line is dead when its path is not the test of a line of `scripts/selftests.txt` or its test has an
+  empty-input case (P4-1).
 - **S25** A `coverage` or `empty-input` line has a reason of at least 3 words after its kind word.
 - **S87** `check-limit-pairs.py` reports a row of `limit-bounds.txt` that names no row of `core/src/limits.def`, or
   whose row has a pair of goldens that reaches the limit exactly, and fails (P2-2: `allergens` has its goldens, but
@@ -707,8 +714,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S27** `check-test-names.py` reports a dead line of the list it was given (`stale exception:`) and fails, in both
   modes.
 - **S28** `check-lang-items.py` reports a dead line of `lang-items-allow.txt` and fails.
-- **S29** Each checker of §3's table prints the count of what its list excused in its summary (`K excused`), and each
-  row's pass pattern still wants `0` dead lines.
+- **S29** Each checker of §3's table prints the count of what its list excused (`K excused`) in its summary, or, for the
+  subcommands of `rules_core.py`, in a label, and each row's pass pattern still wants `0` dead lines.
 - **S30** `G-REPO-EXCEPTIONS` fails on a tracked file `scripts/*-exceptions.txt`, `*-allow.txt` or `*-allowed.txt`
   that is neither a key of its table nor a named policy list.
 - **S31** `G-REPO-EXCEPTIONS` fails on a key whose goal is missing, has no lint, lint2 or CI gate, or whose checker's
@@ -729,7 +736,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S89** A key (context and path) written twice in `--changed` is a bad line.
 - **S108** A `mask REGEX:` line accepts a run when removing every match of `REGEX` from both builds' outputs, in each
   part, leaves them equal with the same exit status, and reports any other difference as `differ:`.
-- **S109** A `mask REGEX: same-diff: REASON` line masks both outputs and then applies `same-diff`.
+- **S109** A `mask REGEX: same-diff: REASON` line accepts a run that the mask makes equal with the same exit status,
+  and applies `same-diff` to the other runs it takes, the first of them chosen as in S88 (P4-1).
 - **S110** A mask's pattern that matches the empty text or may match a line break is a bad line.
 - **S37** A `same-diff:` line that no run takes is `stale:`.
 - **S38** The summary ends with `P% allowed`, `P` the allowed runs over all runs, one decimal.
@@ -738,7 +746,8 @@ Each claim that can be checked is one item `S<n>`.
 ### 4.6 The rules the plans made again (K8-5, D13 to D15)
 
 - **S40** `G-REPO-PUBLIC` fails when a tracked file other than `scripts/personal-patterns.txt` matches a pattern of it.
-- **S41** With `OZEN_PUSH_RANGE`, `G-REPO-PUBLIC` fails when a commit message of the range matches.
+- **S41** With `OZEN_PUSH_RANGE`, `G-REPO-PUBLIC` fails when a commit message of the range matches; a range whose start
+  is not an ancestor of its end reads the end's message only.
 - **S42** No pattern of `scripts/personal-patterns.txt` matches any line of the list (P3-1: wider than its own line, so
   `check-push-range.sh` need not leave the list out of the added lines).
 - **S90** An empty `personal-patterns.txt`, a pattern that does not compile, or a pattern outside literal characters
@@ -798,7 +807,7 @@ Each claim that can be checked is one item `S<n>`.
   `props: N tests, C cases, 0 differences`.
 - **S64** A file added to `tests/props` runs under `G-CORE-PROPS` with no change of `ci/goals.tsv`.
 - **S65** `scripts/core-configs.txt` (`NAME<TAB>CC<TAB>STD`) is the one list of the four configurations: no other
-  tracked file of `scripts/`, `ci/` or `.github/workflows/` names all four, and `build-configs.sh` and `goals.py` take
+  tracked file of `scripts/`, `ci/` or `.github/workflows/` but the self-tests' fixtures names all four, and `build-configs.sh` and `goals.py` take
   a configuration's compiler and standard from it.
 - **S66** `G-CORE-BUILD`'s first row passes only when the configurations built equal those listed.
 
@@ -820,7 +829,8 @@ Each claim that can be checked is one item `S<n>`.
 ### 4.12 Invariants
 
 - **S72** No output of the product differs between the range start and `HEAD` (`G-GX-SAME`).
-- **S73** No file outside this plan's and plan G's folders changes in a commit of this plan (`G-GX-SURFACE`).
+- **S73** No file outside both plans' folders, `.rulesync/` and the generated agent files changes in a commit of this
+  plan (`G-GX-SURFACE`).
 - **S74** No commit of this plan changes `VERSION`, `stdlib/package.ozen` or `estimates/package.ozen`; plan G's
   raise of the estimates to `0.5.0` (D2) is a commit that touches plan G's folders and is left out.
 - **S75** The lint takes at most 10,000 ms on the maintainer's machine at the end, and has at most 6 more goals than at
@@ -830,7 +840,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S78** `docs/gates.md` names each goal this plan adds and the gate `prepush`.
 - **S102** `docs/gates.md` no longer says `N checks, F failed`, `within 60 seconds`, `a warning when the last
   scheduled run` or `--wait 3600`.
-- **S103** No commit of this plan changes both a file of its folders and a file of plan G's folders.
+- **S103** No commit of this plan changes both a file only this plan writes (`.githooks`, `.github/workflows`,
+  `docs/gates.md`, `plans/README.md`, this file) and a file of plan G's folders.
 - **S104** The rows of the jobs that run only on a schedule or a tag (`G-CORE-FUZZ`, `G-PLAT-IOS`, `G-PLAT-ANDROID`,
   `G-REPO-RELEASE-PUBLISHED`) pass with the summary of S1.
 
@@ -841,8 +852,8 @@ Each claim that can be checked is one item `S<n>`.
 | --- | --- |
 | New goals | `G-REPO-RULES-COUNT`, `G-REPO-EXCEPTIONS`, `G-REPO-PUBLIC`, `G-REPO-EST-VERSION`, `G-REPO-PLANS-INDEX` (lint); `G-REPO-SCHEDULE-AGE` (`agents`); `G-CORE-SPEED` (`gate`) |
 | Changed goals | every row of a `rules_*.py` subcommand (pass pattern), `G-REPO-LINT-BUDGET`, `G-REPO-RED-FIRST`, `G-CORE-DIAG-REGISTRY` (one row), `G-CORE-PROPS` (one row), `G-CORE-FLAGS` (one row), `G-CORE-BUILD`, `G-CORE-DETERMINISM`, `G-REPO-WORKFLOWS`, the rows of the checkers of §4.4 (their summaries), `G-REPO-NOREPLY` and `G-REPO-NO-THIRD-PARTY` (gate `prepush`) |
-| New files | `scripts/personal-patterns.txt`, `scripts/core-configs.txt`, `scripts/run-props.sh`, `scripts/test-props.sh` |
-| Changed files | `scripts/rulelib.py`, `scripts/rules_{repo,docs,core,build}.py` and their self-tests, `scripts/goals.py`, `scripts/check-gates.py`, `scripts/check-red-first.sh`, `scripts/check-selftests.sh`, `scripts/check-test-names.py`, `scripts/check-lang-items.py`, `scripts/check-limit-pairs.py`, `scripts/check-unknowns.py` and the other checkers of §4.4 (summaries), `scripts/check-schedule-age.sh`, `scripts/check-push-range.sh`, `scripts/compare-outputs.py`, `scripts/run-cli-tests.sh`, `scripts/build-core.sh`, `scripts/build-configs.sh`, the lists of §3's table, `scripts/selftests.txt`, `ci/goals.tsv`, `.githooks/pre-commit`, `.githooks/pre-push`, `.github/workflows/agents.yml`, `.github/workflows/release.yml`, `.github/workflows/ci.yml` (`determinism`, `gate`), `docs/gates.md`, `plans/README.md` |
+| New files | `scripts/personal-patterns.txt`, `scripts/core-configs.txt`, `scripts/run-props.sh`, `scripts/test-props.sh`, `scripts/test-run-props.sh` |
+| Changed files | `scripts/rulelib.py`, `scripts/rules_{repo,docs,core,build}.py` and their self-tests, `scripts/goals.py`, `scripts/check-gates.py`, `scripts/check-red-first.sh`, `scripts/check-selftests.sh`, `scripts/check-test-names.py`, `scripts/check-lang-items.py`, `scripts/check-limit-pairs.py`, `scripts/check-unknowns.py` and the other checkers of §4.4 (summaries), `scripts/check-schedule-age.sh`, `scripts/check-push-range.sh`, `scripts/compare-outputs.py`, `scripts/run-cli-tests.sh`, `scripts/build-core.sh`, `scripts/build-configs.sh`, the lists of §3's table, `scripts/selftests.txt`, `ci/goals.tsv`, `.githooks/pre-commit`, `.githooks/pre-push`, `.github/workflows/agents.yml`, `.github/workflows/release.yml`, `.github/workflows/ci.yml` (`gate`), `scripts/check-flags.py`, the self-tests of each changed script, `docs/gates.md`, `plans/README.md`; P0-1's overview item and its generated files (the start and the end, D22) |
 | Removed | the 176 dead lines of `scripts/red-first-exceptions.txt`; the eight `tests/props` lines of `selftest-exceptions.txt`; the step of `check-schedule-age.sh` in `agents.yml`; the first row of `G-CORE-DIAG-REGISTRY`; seven rows of `G-CORE-PROPS` and three of `G-CORE-FLAGS` |
 
 ---
@@ -952,7 +963,7 @@ P3-1 adds `G-REPO-PUBLIC`: the plan's goal reads the whole range at each gate, t
 | `G-REPO-SETUP` | `lint` | S5, S46: `check-gates.py lists` refuses `checks` and knows `prepush` |
 | `G-REPO-SELFTESTS`, `G-REPO-SELFTEST-COVERAGE` | `checks`, `lint` | S7, S15, S24, S25, S67–S69: the cases of every self-test this plan changes |
 | `G-REPO-LINT-BUDGET` | `agents` | S11, S12: the lint's time from its one run (P1-2) |
-| `G-REPO-WORKFLOWS` | `lint2`, `checks` | S17, S58, S60, S61: no `OZEN_CI_SKIPS_OK`; the schedule step gone; the wait from the timeouts |
+| `G-REPO-WORKFLOWS` | `lint2`, `checks` | S17, S58, S60, S61, S99: no `OZEN_CI_SKIPS_OK`; the row of `G-REPO-SCHEDULE-AGE`; the schedule step gone; the wait from the timeouts |
 | `G-REPO-RED-FIRST` | `checks` (maintainer) | S21–S23: stale lines and the excused count (P2-1) |
 | `G-REPO-EXCEPTIONS` (new) | `lint` | S19, S20, S30–S32: the red-first list's form and the list of lists (P2-1, P2-2) |
 | `G-REPO-NO-PLAN-DEPS`, `G-REPO-TEST-NAMES`, `G-CORE-LANG-ITEMS`, `G-CORE-UNKNOWNS`, `G-CORE-DIAG-APPEND`, `G-DOCS-ENGLISH`, `G-CORE-UNREAD-FIELDS`, `G-CORE-LIBC-CALLS` | `lint` | S26–S29: dead lines and the excused count (P2-2) |
@@ -988,7 +999,7 @@ when added is a commit of its own (D1). Each case's expected line is written by 
 | `scripts/test-props.sh` (new): a case per property test with its fake `ozen`, `empty-input`, and `unlisted-test` (a copy of `tests/props` with one more test and no fake: fails) | S67–S69, S101 | P2-4 |
 | `scripts/test-rules-repo.sh`: `public-file`, `public-message`, `public-self`, `public-empty-list`, `public-bad-regex`, `public-outside-subset`, `est-version-no-release`, `est-version-raised`, `est-version-not-raised`, `est-version-raised-alone`, `est-version-comment-only`, `est-version-new-file`, `est-version-no-tag`; `scripts/test-check-push-range.sh` `personal-line`, `personal-message`, `personal-empty-list`; `scripts/test-pre-push.sh` `prepush-goals`, `remote-patterns`, `prepush-gate-dropped`; `scripts/test-goals.sh` `prepush-gate`, `prepush-none` | S40–S50, S90, S92–S94 | P3-1, P3-2 |
 | `scripts/test-rules-core.sh`: `speed-ok`, `speed-slower`, `speed-status`, `speed-no-tag` (fixture builds: scripts that sleep); `scripts/test-goals.sh` `push-local-speed-alone`; `scripts/test-check-gates.sh` `gate-job-without-goals` (a fixture `ci.yml` whose `gate` job lacks `--job gate`: a finding) | S51, S52, S95, S96 | P3-3 |
-| `scripts/test-check-schedule-age.sh`: `recent`, `fourteen-days` (14 days and 23 hours: passes), `old` (15 days: fails), `empty-input` (no run: fails), `gh-fails` (fails), `unreadable` (fails), `hand-run`, `push-run-only` (only a newer push run: fails); `G-REPO-SETUP` (the row's tier) | S54–S57, S97–S99 | P3-4 |
+| `scripts/test-check-schedule-age.sh`: `recent`, `fourteen-days` (14 days and 23 hours: passes), `old` (15 days: fails), `empty-input` (no run: fails), `gh-fails` (fails), `unreadable` (fails), `hand-run`, `push-run-only` (only a newer push run: fails); `test-rules-repo.sh` `workflows-schedule-tier`, `workflows-schedule-no-row` (the row's tier) | S54–S57, S97–S99 | P3-4 |
 | `scripts/test-rules-repo.sh`: `wait-short` (a fixture `ci.yml` whose chain exceeds the wait: fails), `wait-ok`, `publish-timeout-short`, `wait-no-timeout` (a tag job without `timeout-minutes`: 360), `wait-tag-if` (a job that does not run on a tag is left out) | S60–S62, S100 | P3-5 |
 | `scripts/test-rules-core.sh`: `diag-registry-finding` (a fixture script's finding fails the subcommand), and its existing cases of the `EST` weight, the names and the retired codes | S53 | P3-6 |
 | `scripts/test-run-props.sh` (new): `all-tests` (a fixture `tests/props` with two tests: both run), `empty-input`; `scripts/test-build-configs.sh` and `test-rules-core.sh` read the list; `test-goals.sh` reads it | S63–S66 | P3-7 |
@@ -1011,11 +1022,11 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S1 | path | every `rules_*.py` row of `ci/goals.tsv` (`G-GX-LINT`, `G-GX-PUSH`) | leave a row on `checks` | P1-1 |
 | S2 | empty | `test-rulelib.sh` `empty-input`, `exits0-only` | let `finish` pass on 0 items | P1-1 |
 | S3 | boundary | `test-rulelib.sh` `want-of-zero` | ignore `of` | P1-1 |
-| S4 | normal | `test-check-gates.sh` `rules-want-all` | skip comprehensions in the scan | P1-1 |
+| S4 | normal | `test-check-gates.sh` `rules-want-comprehension` | skip comprehensions in the scan | P1-1 |
 | S4 | not applying | `rules-want-of`, `rules-want-plain` | report every `want` | P1-1 |
 | S4 | path | `G-REPO-RULES-COUNT` on `HEAD`'s checkers | remove its row | P1-1 |
 | S5 | data | `test-check-gates.sh` `lists-checks-pattern`; `grep -c 'checks, 0 failed\$' ci/goals.tsv` is 0 | accept `checks` in `lists` | P1-1 |
-| S6 | normal | the five fixture cases of known counts (`api-header: 4 items, 0 failed`) | count `exits0` as 1, or each `same` as its file count 0 | P1-1 |
+| S6 | normal | the five fixture cases of known counts (`api-header: 4 items, 0 failed`) | drop the `of=` given to one of the five | P1-1 |
 | S6 | path | `G-API-HEADER`, `G-REND-VENDOR`, `G-CORE-STD-EMBED`, `G-BUNDLE-STABLE`, `G-REPO-LINT-BUDGET` pass on `HEAD` | remove the counting primitive given to one of the five | P1-1 |
 | S7 | data | the self-tests of the four checkers and `test-rulelib.sh` (`G-REPO-SELFTESTS`) | write `checks` in one expected line | P1-1 |
 | S8 | normal | `test-goals.sh` `lint-time-line` | drop the line | P1-2 |
@@ -1030,7 +1041,7 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S16 | not applying | `ci-skip-fails` in both self-tests | read `OZEN_CI_SKIPS_OK` without `GITHUB_ACTIONS` | P1-3 |
 | S17 | data | `test-rules-repo.sh` `workflows-skips-ok` | drop the rule | P1-3 |
 | S18 | data | `G-GX-DEAD` | keep one old line | P2-1 |
-| S19 | data | `lint-form-kind-word`, `lint-short-sha`, `lint-few-words` | accept a short SHA | P2-1 |
+| S19 | data | `lint-form-kind-word`, `lint-short-sha`, `lint-five-words`, `lint-six-words` | accept a short SHA | P2-1 |
 | S20 | data | `lint-unknown-sha`, `lint-not-in-history`, `lint-twice` | skip the history test | P2-1 |
 | S21 | normal | `test-check-red-first.sh` `stale-red-first-exceptions` | compare with the newest green run instead of the tag | P2-1 |
 | S21 | path | `G-REPO-EXCEPTIONS` (its row `--lint`) at commit time | remove the row | P2-1 |
@@ -1079,7 +1090,7 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S63 | normal | `test-run-props.sh` `all-tests` | skip the second test | P3-7 |
 | S63 | empty | `test-run-props.sh` `empty-input` | pass on no test | P3-7 |
 | S64 | path | `all-tests` (the fixture adds a test with no row) | list the tests in the script | P3-7 |
-| S65 | data | `grep -c 'core-gcc-debug-san' scripts/build-core.sh scripts/goals.py scripts/rules_core.py ci/goals.tsv` all 0 | leave one copy | P3-7 |
+| S65 | data | §5.2's last `grep` lists only `scripts/core-configs.txt` and the self-tests' fixtures (`scripts/test-run-unit.sh`) | leave one copy | P3-7 |
 | S66 | boundary | `test-build-configs.sh` (three of four built: fails) | keep the literal 4 | P3-7 |
 | S67 | normal | `test-props.sh` per test | a fake `ozen` that keeps the property | P2-4 |
 | S68 | empty | `test-props.sh` `empty-input` | let a property test's copy pass with 0 cases | P2-4 |
@@ -1166,6 +1177,39 @@ After the audit, plan C's writer found that `check-red-first.sh` passes `--only`
 every new CLI case and sample was counted red; it is D21, S105 to S107, P2-1. Plan G's writer then named a use of
 the wide lines: its removal of std definitions moves spans in every context; D12 gained `mask` for it (S108 to S110).
 
+| S4 | data | `test-check-gates.sh` `rules-want-tuple`, `rules-want-annotated`, `rules-want-binop`, `rules-want-binop-set`, `rules-want-nested` | bind a name by a plain assignment only, in the innermost function | P4-1 |
+| S4 | boundary | `rules-want-not-any`, `rules-want-not-len-eq`, `rules-want-len-zero-name`, `rules-want-not-len`; `rules-want-format` (a `%` of a string: none) | stop at `any(` without reading the `not` | P4-1 |
+| S15 | path | `test-goals.sh` `push-local-selftest-ci-fails` | report the self-tests as passed | P4-1 |
+| S17 | data | `test-rules-repo.sh` `workflows-skips-ok-stale-exclude` | exclude by a pathspec, which matches nothing silently | P4-1 |
+| S21 | order | `test-check-red-first.sh` `stale-red-first-exceptions-newest-tag` (`v0.9.0`, `v0.10.0`) | sort the tags ascending, or as text | P4-1 |
+| S24 | data | `test-check-selftests.sh` `stale-selftest-exceptions-empty-input-not-a-test` | read an empty-input line only against the tests that have the case | P4-1 |
+| S35 | normal | `test-compare-outputs.sh` `same-diff-status-mixed` | compare the new build's status, not its change | P4-1 |
+| S35 | boundary | `test-compare-outputs.sh` `same-diff-timeout` | give a run that timed out an empty difference | P4-1 |
+| S41 | path | `test-rules-repo.sh` `public-message-older` | read the range's last message only | P4-1 |
+| S43 | data | `test-check-push-range.sh` `personal-after-tab`, `address-after-tab` | keep an added line up to its first tab | P4-1 |
+| S47 | order | `test-rules-repo.sh` `est-version-two-digit` | take the newest tag by text | P4-1 |
+| S48 | boundary | `test-rules-repo.sh` `est-version-two-digit-raised` | compare the versions as text | P4-1 |
+| S59 | normal | `test-rules-core.sh` `determinism-second-run`, `determinism-samples-jobs` | digest once per configuration; drop `--jobs` | P4-1 |
+| S71 | data | `test-check-gates.sh` `ended-escaped-bar` | split the cells on every bar | P4-1 |
+| S83 | path | `test-goals.sh` `push-local-lint-maintainer` | read only the lint's `skipped (need …)` lines | P4-1 |
+| S86 | order | `test-check-red-first.sh` `since-success-after-run`, `since-success-push-runs` | always start at the tag; read the runs of every event | P4-1 |
+| S106 | path | `test-check-red-first.sh` `removed-later-in-range`, `renamed-later-in-range` | run a test that a later commit removed at the end of the range | P4-1 |
+| S108 | boundary | `test-compare-outputs.sh` `mask-status` | skip the exit status when both outputs are masked | P4-1 |
+| S109 | path | `test-compare-outputs.sh` `mask-same-diff-mask-only` (the run the mask makes equal first by (context, path), and not first) | take a run the mask makes equal as a run of `same-diff` | P4-1 |
+| S111 | path | `test-check-red-first.sh` `removed-later-in-range`, `renamed-later-in-range` | run a removed test; count a rename as a new test | P4-1 |
+
+The audit P4-1 (2026-12-17, four subagents over §4.1–§4.12 and the range's code, each break tried in a scratch copy)
+found seven faults, each fixed with its case first: a personal path or an address after a tab of an added line
+(S43); a run the mask makes equal taken as a run of `same-diff` (S109); a new test removed or renamed later in the
+range reported `cannot run` (S106, S111); the lint's maintainer-tier goals missing from `--push-local`'s list (S83); an
+`empty-input` line that excuses no self-test (S24); `want`s over a collection bound by a tuple, an annotation, an
+operation or an outer function, and `not any(`, `not len(`, `len(NAME) == 0` (S4); an exclusion of the
+`OZEN_CI_SKIPS_OK` rule that matches no file (S17). It pinned S15, S21, S35, S41, S47, S48, S59, S71, S86 and S108,
+which a break left green. Left as they are: `v*` names a release tag here, as `release.yml`'s trigger does (S21);
+`lang-items-allow.txt`'s weaker dead rule (S28, `allow-literal-not-a-name`); file names are not read for personal
+paths (S40, none match today); white space inside a string literal of the estimates is normalised (S50); the speed's
+factor and slack are not pinned near the boundary, since a timed case would be noisy (S51, S52); `run-props.sh` passes
+a test with 0 cases when the sum is at least 1, which `test-props.sh`'s `empty-input` holds (S63).
 
 ---
 
