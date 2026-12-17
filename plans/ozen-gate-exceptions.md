@@ -334,7 +334,8 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
 
 - **Decision:** `G-REPO-EST-VERSION` (lint, `rules_repo.py est-version`) compares `HEAD` with the newest `v*` tag
   that is an ancestor of `HEAD`. When `VERSION` is the tag's, no release is being prepared and the goal passes
-  (`est-version: N files, no release prepared`). When `VERSION` differs (the release commit of
+  (the `ok` line says `no release prepared`; the summary is D7's `est-version: N items, 0 failed`, `N` the definition
+  files compared). When `VERSION` differs (the release commit of
   `scripts/bump-version.sh`), and the estimates' definitions (every `estimates/*.ozen` but `package.ozen` and
   `sources.ozen`, with comments and `@source` annotations removed) differ from the tag's, the version of
   `estimates/package.ozen` must be greater than the tag's; when they are the same, it must equal the tag's. With no `v*` tag in `HEAD`'s history it fails
@@ -736,7 +737,8 @@ Each claim that can be checked is one item `S<n>`.
   the tag's.
 - **S49** When `VERSION` differs and the definitions are the same, it fails unless the estimates' version equals the
   tag's.
-- **S50** A change of a comment or of a `@source` annotation is not a change of the definitions.
+- **S50** A change of a comment, of a `@source` annotation or of white space alone (P3-2) is not a change of the
+  definitions.
 - **S93** A new file `estimates/NAME.ozen` is compared as a definition file.
 - **S94** With no `v*` tag in `HEAD`'s history, `G-REPO-EST-VERSION` fails.
 - **S51** `G-CORE-SPEED` passes when each of its two commands is at most 1.5 times the previous tag's plus 0.01 s,
