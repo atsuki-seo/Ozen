@@ -368,20 +368,21 @@ compare "$work/ctxplain.out" --changed "$work/ctxplain" "$work/ref" "$work/ctxex
 ok context-star-plain-ok sh -c '! grep -q "^changed: " "$1"' - "$work/ctxplain.out"
 ok context-star-plain-ok-status status_is "$work/ctxplain.out" 0
 
-# same-diff lines: every run the line takes differs as the first one does, in the order of context and path
+# same-diff lines: every run the line takes differs as the first one does, in the order of context and path. The
+# definitions follow one line per argument, so the same removed line sits at another position in each context.
 defs_fake() {
   fake "$1" "case \"\$*\" in
 $2
-  \"check --format json --emit definitions \"*) printf '$3for %s\\n' \"\$*\" ;;
+  \"check --format json --emit definitions \"*) printf '%s\\n' \"\$@\"; printf '$3' ;;
   *) echo \"args: \$*\" ;;
 esac"
 }
 defs_fake sdbase '' 'def A\ndef B\n'
 defs_fake sdpass '' 'def A\n'
-defs_fake sdother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "for %s\n" "$*" ;;' 'def A\n'
-defs_fake sdstatus '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "def A\nfor %s\n" "$*"; exit 1 ;;' \
+defs_fake sdother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@" ;;' 'def A\n'
+defs_fake sdstatus '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@"; echo "def A"; exit 1 ;;' \
   'def A\n'
-defs_fake sdorder '  "check --format json --emit definitions a.ozen") sleep 1; printf "def B\nfor %s\n" "$*" ;;' 'def A\n'
+defs_fake sdorder '  "check --format json --emit definitions a.ozen") sleep 1; printf "%s\n" "$@"; echo "def B" ;;' 'def A\n'
 printf '* | check.emit-definitions | same-diff: B leaves the std\n' > "$work/samediff"
 compare "$work/sdpass.out" --changed "$work/samediff" "$work/sdbase" "$work/sdpass" g s
 ok same-diff-pass last_is "$work/sdpass.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
@@ -411,7 +412,7 @@ ok same-diff-order same_diff_order
 # mask lines: every match of the pattern leaves both builds' outputs before they are compared
 defs_fake mkbase '' 'def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n'
 defs_fake mkshift '' 'def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n'
-defs_fake mkother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "def A at prelude.ozen:12:1-12:5\ndef C at prelude.ozen:22:1-22:5\nfor %s\n" "$*" ;;' \
+defs_fake mkother '  "check --format json --emit definitions --max-nodes 50 b.ozen") printf "%s\n" "$@"; printf "def A at prelude.ozen:12:1-12:5\ndef C at prelude.ozen:22:1-22:5\n" ;;' \
   'def A at prelude.ozen:12:1-12:5\ndef B at prelude.ozen:22:1-22:5\n'
 printf '* | check.emit-definitions | mask prelude\\.ozen:[0-9:-]+: the spans of the std move\n' > "$work/mask"
 compare "$work/mkshift.out" --changed "$work/mask" "$work/mkbase" "$work/mkshift" g s
