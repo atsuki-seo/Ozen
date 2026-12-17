@@ -84,6 +84,9 @@ expect determinism-samples-jobs "$r" 0 "determinism: 1 items, 0 failed" determin
 fake "$r" scripts/digest.sh 'echo "$1"'
 printf 'core-x-release\tgcc\tc2x\n' > "$r/scripts/core-configs.txt"
 expect determinism-listed-configs "$r" 0 "determinism: 1 items, 0 failed" determinism
+# Each configuration runs twice: a digest that differs from its first run fails.
+fake "$r" scripts/digest.sh 'n=$(($(cat "$0.n" 2>/dev/null || echo 0) + 1)); echo "$n" > "$0.n"; [ "$n" -eq 1 ] && echo a || echo b'
+expect determinism-second-run "$r" 1 "determinism: 1 items, 1 failed" determinism
 printf '# no configuration\n' > "$r/scripts/core-configs.txt"
 expect configs-empty-list "$r" 1 "scripts/core-configs.txt: no configuration" determinism
 printf 'core-x-release gcc c2x\n' > "$r/scripts/core-configs.txt"
