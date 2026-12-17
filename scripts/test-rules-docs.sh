@@ -159,6 +159,8 @@ d=$(reference_repo); printf 'OZNI_DIAG_RETIRED(SYN002)\n' >> "$d/core/src/diag_r
 expect retired-def "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
 d=$(reference_repo); printf 'OZNI_DIAG_RETIRED(SYN002)\n' >> "$d/core/src/diag_retired.def"; printf '## SYN002 y\n' > "$d/reference/diagnostics.md"
 expect heading-swapped "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
+d=$(reference_repo); rm "$d/core/src/diag_retired.def"
+expect no-retired-def-all-live "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
 d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
 expect reference-guide-size "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf '`f1`\n' > "$d/reference/language.md"

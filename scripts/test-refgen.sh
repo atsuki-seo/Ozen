@@ -91,6 +91,15 @@ status=$?
 set -e
 check retired-check "[ $status -eq 1 ] && grep -q 'differs: .*diagnostics.md' <<< \"\$out\""
 
+code=$(sed -n 's/^OZNI_DIAG_RETIRED(\([A-Z0-9]*\))$/\1/p' "$here/../core/src/diag_retired.def" | head -n 1)
+printf 'OZNI_DIAG(SYN001, SYN, invalidUtf8, ERROR)\nOZNI_DIAG(%s, %s, oldOne, ERROR)\n' "$code" "${code:0:3}" > "$work/diag-default.def"
+set +e
+python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag-default.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --out "$work/default" > /dev/null 2>&1
+set -e
+check retired-default "[ -n '$code' ] && ! grep -q '^## $code' $work/default/diagnostics.md &&
+  grep -qx -- '- $code \`oldOne\`' $work/default/diagnostics.md && grep -q '^## SYN001' $work/default/diagnostics.md"
+
 python3 -c 'import sys; print("# L\n\n<!-- ai-guide:begin -->\n" + "word " * 14000 + "\n<!-- ai-guide:end -->")' > "$work/big.md"
 set +e
 out=$(python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag.def" --phrases "$work/en.ftl" \
