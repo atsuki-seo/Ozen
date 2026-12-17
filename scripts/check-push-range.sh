@@ -54,7 +54,7 @@ added=$(git log -p -U0 --no-color --no-ext-diff --no-renames --diff-merges=first
 m=$(grep -c . <<< "$added")
 
 messages=$(git log --format='%x01%h%n%B' "$@")
-labelled=$(printf '%s\n' "$added" | awk -F '\t' '{ print $1 " " $2 "\t" $3 }'
+labelled=$(printf '%s\n' "$added" | sed $'s/\t/ /'
   printf '%s\n' "$messages" | awk '/^\001/ { c = substr($0, 2); next } { print c " message\t" $0 }')
 
 hits=$(grep -nEi -f "$patterns" <(cut -f3- <<< "$added")); [ $? -le 1 ] || { echo "push-range: grep of $patterns failed" >&2; exit 2; }
