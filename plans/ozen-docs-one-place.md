@@ -582,6 +582,23 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   reference now says only units count); `cooks` cannot be read in a recipe (`NAM001`). They are in the campaign's
   findings for the plans that own those checks. Naming conventions are not enforced, so they were dropped as no rule.
 
+- **Found by P4-1.** The audit read START's concept in four parts and compared about 375 rules with `reference/`,
+  `cli/README.md` and `renderers/README.md`, running each it did not find; about 260 had reached a document. 52 were
+  written: 40 in `reference/language.md` with 21 checked examples (83 in all), 6 in `cli/README.md` with 3 (6 in all),
+  4 in `renderers/README.md` without examples, since `rules_docs.py`'s `ozen_example` compares every `ozen` block of
+  that README with `README.md`'s recipe; four sentences of `reference/language.md` that disagreed with `ozen` were
+  matched to it (`-k` and `--options` look in the whole package for a module target, `serve after` is at least
+  `TIME`, an entry with `@vessel` is plated, `@allow`/`@warn`/`@deny`/`@expect` take no `package` or `import`). The
+  dishwasher's cleanup, the std's vocabulary of equipment (`reference/std.md` is generated) and `unended` through
+  `make` were not written. Behaviour that disagreed with START's concept and stays as it is: a menu's `people` does
+  not reach a recipe without `servings` (`TYP020`), a held food's tool is taken by another step, a fridge has a
+  capacity, a folder `std/` in a package is dropped in silence, a program's `property strict` adds to the std's group
+  with no `NAM006`, `finer` is not resolved, `unended` is lost in `make`'s arguments and in `repeat`, a diagnostic in
+  `steps` has no `via`, a recipe's serving annotation is not printed, and `render` ignores a bundle's `entry:`; they
+  are in the campaign's findings. Three holes of the gates were closed with their cases first: `links` reads
+  `reference/*.md`, `one-place-concept` takes a delimiter row without outer pipes as a table and an `ozen` block left
+  open at the end as unrun. 24 live codes that START's concept named are shown by no example of the documents (§8).
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-2: the facts above at the range start (line numbers, counts), and the form plan A has given by then to
@@ -689,7 +706,7 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
 ### 4.4 The concept (D14, D15, D17)
 
 - **S35** `docs/concept.md` has at most 400 lines.
-- **S36** It has no Markdown table.
+- **S36** It has no Markdown table: no line that starts with a pipe and no delimiter row, with or without outer pipes.
 - **S37** It names no diagnostic code outside a `text` block.
 - **S38** Every fenced block in it opens with a line that is exactly `` ```ozen `` or `` ```text `` (no indented fence,
   no `~~~`), and each `ozen` group is followed by a `text` block before the next heading.
@@ -702,7 +719,7 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
 - **S42** Each name of the form `@name`, `--flag` or a diagnostic code in START's concept is named in a file of
   `reference/`, in `cli/README.md` or in `HEAD`'s concept, or is a dropped name of §4.8.
 - **S43** Each rule of START's concept that `reference/` and `cli/README.md` did not hold is written there; where an
-  output shows it, with an example the gates run.
+  output shows it, with an example the gates run (P4-1 wrote 52, §3).
 - **S62** §4.11 maps each of START's concept sections `§4.1`–`§4.7`, `§5.1`, `§5.2`, `§6.1` to sections of `reference/`
   or `cli/README.md` whose headings exist.
 - **S63** The concept's `text` blocks show `TYP001` (a unit error), `TYP006` (a missing
@@ -712,15 +729,15 @@ compiler holds is held for no reader. A check at commit time keeps the concept f
   START's sums less `ChocolateSauce`.
 - **S46** `scripts/japanese-allowed.txt` has no line for `docs/concept.md`, and `scripts/check-english.sh` has no rule
   for it.
-- **S47** Every link into the concept and into `docs/` resolves (`G-DOCS-LINKS`), and `CONTRIBUTING.md` names what
-  `docs/` holds.
+- **S47** Every link of the READMEs, `CONTRIBUTING.md`, `docs/*.md` and `reference/*.md` reaches a tracked file and its
+  anchor a heading of it (`G-DOCS-LINKS`), and `CONTRIBUTING.md` links each file of `docs/`.
 
 ### 4.5 The reference and the READMEs (D18)
 
 - **S48** `reference/language.md` lists the reserved words, and the list equals `core/src/lex.c`'s `reserved[]` both
   ways.
-- **S49** `reference/language.md` says the three meanings of `level`, and `reference/estimates.md` calls a
-  diagnostic's weight its severity.
+- **S49** `reference/language.md` says the two meanings of `level` (a kind of axis, the depth of a check) and that a
+  diagnostic's weight is its severity, not a level; `reference/estimates.md` calls it severity.
 - **S50** The row `strict` of `reference/language.md`'s options says both effects (for `--strict` and for
   `strict: on` of an options block, which raises a `possible` `TYP041` to a warning too), and a checked example shows
   `--deny strict` leaving a `possible` `TYP041` an info where `--strict` makes it a warning.
@@ -1002,12 +1019,12 @@ are not run.
 | Goal | Gate | What it checks after this plan |
 | --- | --- | --- |
 | `G-DOCS-ONE-PLACE` (new) | `lint` | S36–S38, S16, S48, S51, S53: `rules_docs.py one-place-concept` and `one-place-names` (P3-1, P3-2) |
-| `G-DOCS-EXAMPLES` | `checks` | S39: a row for `docs/concept.md` (D15); S50: `reference/language.md`'s new example; S52: `cli/README.md` at 3 |
+| `G-DOCS-EXAMPLES` | `checks` | S39: a row for `docs/concept.md` (D15); S50: `reference/language.md`'s new example; S52: `cli/README.md` at 6 (after P4-1) |
 | `G-DOCS-STRUCTURE` | `lint` | S9: the names of `reference/` without `agents-template.md` |
 | `G-DOCS-REFERENCE` | `checks` | S13–S15, S31: the reference generated from the one list of retired codes and the new phrase |
 | `G-DOCS-ESTIMATES` | `lint` | S29: no row of `EST010` or `EST012`; the properties without `nominalCutSize` |
 | `G-DOCS-ENGLISH` | `lint` | S5, S46: no dead line of `scripts/japanese-allowed.txt` |
-| `G-DOCS-LINKS` | `lint` | S17, S47: the links into `docs/` and `reference/` |
+| `G-DOCS-LINKS` | `lint` | S17, S47: the links of the READMEs, `docs/` and `reference/`, with their anchors |
 | `G-DOCS-EMPTY-PARENS` | `lint` | S7: `spec/README.md` stays one of its 10 sources |
 | `G-CORE-TABLES` | `lint` | S44: without the concept's §4.8 |
 | `G-CORE-DIAG-REGISTRY` | `lint` | S13, S14, S26: the one list; `EST010`, `EST012` retired and shown by no golden |
@@ -1128,9 +1145,9 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S48 | normal | cases `reserved-missing`, `reserved-extra` | compare one way | P3-1 |
 | S48 | boundary | case `names-empty` | pass an empty list | P3-1 |
 | S49 | doc | `grep -c 'severity' reference/estimates.md` is at least 2 and `grep -cE 'one step below its level' reference/estimates.md` is 0 | — (a sentence; §8 reads it) | P3-1 |
-| S50 | doc | `G-DOCS-EXAMPLES` (the example of `--deny strict`), its row for `reference/language.md` fixed at the count P3-1 leaves (45 at writing) | give the example `--strict`'s output, or remove it | P3-1 |
+| S50 | doc | `G-DOCS-EXAMPLES` (the example of `--deny strict`), its row for `reference/language.md` fixed at the count P3-1 leaves (83 after P4-1) | give the example `--strict`'s output, or remove it | P3-1 |
 | S51 | data | cases `flag-missing`, `emit-missing` | skip `flag_rows`' last row | P3-1 |
-| S52 | doc | `G-DOCS-EXAMPLES` row of `cli/README.md` at 3 | leave the count at 2 | P3-1 |
+| S52 | doc | `G-DOCS-EXAMPLES` row of `cli/README.md` at 6 (3 after P3-1) | leave the count at 2 | P3-1 |
 | S53 | data | case `kind-missing`; `grep -c 'a book of all entries' renderers/README.md` is 0 | keep the old sentence | P3-1 |
 | S54 | doc | `G-DX-CANDIDATES` (`readme: 1 examples, 0 mismatches`) | keep `LIN005` in the output | P3-3 |
 | S55 | data | `G-DX-CANDIDATES` (28 rows) | leave out `C24` | P3-3 |
@@ -1140,6 +1157,15 @@ whether each rule the concept held reached the reference in sense, and the wordi
 | S58 | time | `time scripts/goals.sh G-DOCS-ONE-PLACE` under 1 s | — (measured) | P3-2 |
 | S59 | normal | `G-DX-SURFACE` | change `renderers/lib/names.mjs` | every gate |
 | S60 | normal | `G-DX-PUBLIC` | put a home path in a commit message | every gate |
+| S21 | doc | `git grep -nE 'ChocolateSauce|beforeMelts' -- reference stdlib/README.md spec/coverage` gives nothing; `G-DOCS-ONE-PLACE` (case `annotation-undefined`) | write `ChocolateSauce` back into `reference/language.md` | P4-1 |
+| S24 | doc | `G-DOCS-ONE-PLACE` (`one-place-names`, case `annotation-target`) | name an ingredient line in `@group`'s row | P3-1 |
+| S36 | path | case `concept-table-no-outer-pipes` (a delimiter row without outer pipes) | take a table only by a line that starts with a pipe | P4-1 |
+| S38 | path | cases `concept-tilde-fence`, `concept-indented-closer` | accept `~~~` or an indented closer | P3-2 |
+| S38 | boundary | cases `concept-unrun-ozen-at-end`, `concept-unclosed-ozen` | look for the text block only before a heading, or only after a closed block | P3-2, P4-1 |
+| S43 | doc | the audit of P4-1 (§3, "Found by P4-1"); `G-DOCS-EXAMPLES` at 83 for `reference/language.md` and 6 for `cli/README.md` | change an output in one of the new examples | P4-1 |
+| S47 | path | case `links-reference-anchor-missing` (`links` reads `reference/*.md`) | read the READMEs and `docs/` only | P4-1 |
+| S47 | doc | `for f in $(git ls-files 'docs/*.md'); do grep -q "]($f)" CONTRIBUTING.md || echo "$f"; done` gives nothing | drop the link to `docs/gates.md` | P3-2 |
+| S63 | normal | `grep -cE '^<!-- run: ozen .*(-k|--kitchen) ' docs/concept.md` is at least 1 (`G-DX-CONCEPT` reads the codes only) | drop `-k` from the kitchen's run | P3-2 |
 
 Rows of the kind "— (…)" in "Break it by" are measurements or sentences: S49's sentence is read in §8, and S58's time
 is a measurement whose failure is a slow lint, not a wrong one.
