@@ -94,6 +94,9 @@ printf 'G-X-SLOW\tlint\tall\t-\tscripts/slow.sh\t^slow: ([0-9]+) items, 0 failed
 budget budget-notice 100 yes
 printf '#!/bin/sh\necho "lint: 2 goals, 500 ms"\n' > "$clone/scripts/goals.sh"
 budget budget-over-by-one 499 yes
+budget budget-exact 500 no
+cp "$here/goals.sh" "$clone/scripts/goals.sh"
+budget budget-quiet "" no
 
 echo "pre-commit: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
