@@ -56,6 +56,7 @@ skip_repo() {
   printf '%s\n' "$r"
 }
 SKIPPED="selftests: 1 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"
+GITHUB_ACTIONS=true expect ci-skip-fails "$(skip_repo)" "$SKIPPED" 1
 GITHUB_ACTIONS=true OZEN_CI_SKIPS_OK=1 expect ci-skip-ok "$(skip_repo)" "$SKIPPED" 0
 
 r=$(new_repo)
