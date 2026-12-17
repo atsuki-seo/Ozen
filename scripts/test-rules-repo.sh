@@ -219,6 +219,14 @@ r=$(wf_repo); printf '#!/bin/sh\nOZEN_CI_SKIPS_OK=1 scripts/check-selftests.sh\n
 expect workflows-skips-ok-script "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^      \| scripts/run-x\.sh:2:OZEN_CI_SKIPS_OK=1 '
 r=$(wf_repo); printf '#!/bin/sh\n[ "${OZEN_CI_SKIPS_OK:-}" = 1 ]\n' > "$r/scripts/check-selftests.sh"; git -C "$r" add -A
 expect workflows-skips-ok-allowed "$r" workflows 0 '^workflows: [0-9]+ items, 0 failed$'
+r=$(wf_repo); wf_edit "$r" agents.yml "      - uses: actions/upload-artifact@v4" "      - run: bash scripts/check-schedule-age.sh
+      - uses: actions/upload-artifact@v4"
+expect workflows-schedule-step "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' \
+  '^      \| \.github/workflows/agents\.yml:[0-9]+:.*check-schedule-age\.sh$'
+r=$(wf_repo); sed -i 's/^\(G-REPO-SCHEDULE-AGE\tagents\t\)maintainer\t/\1all\t/' "$r/ci/goals.tsv"
+expect workflows-schedule-tier "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  G-REPO-SCHEDULE-AGE: '
+r=$(wf_repo); sed -i '/^G-REPO-SCHEDULE-AGE\t/d' "$r/ci/goals.tsv"
+expect workflows-schedule-no-row "$r" workflows 1 '^workflows: [0-9]+ items, 1 failed$' '^FAIL  G-REPO-SCHEDULE-AGE: '
 expect workflows-empty-input "$(new_repo)" workflows 1 '^workflows: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- lint-budget ----
