@@ -1,2 +1,4 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 OZNI_DIAG_FIXED(NAM014, "a key written twice leaves one of its values unread, so a relaxed run could drop a diner or a state")
+OZNI_DIAG_FIXED_CATEGORY(SYN, "a syntax error stops the checks or leaves a removed form unread, so a relaxed run would drop the judgements it hides")
+OZNI_DIAG_FIXED_CATEGORY(MAC, "a limit stops or cuts the checks, so a relaxed run would drop the judgements they did not reach")

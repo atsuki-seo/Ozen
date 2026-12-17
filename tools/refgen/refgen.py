@@ -173,7 +173,7 @@ def gen_diagnostics(diags, retired, fixed, phrases):
         out.append("")
         out.append(f"- Category: {cat}")
         out.append(f"- Severity: {sev.lower()}")
-        if code in fixed or (cat == "SAF" and sev != "INFO"):
+        if code in fixed or ((cat == "SAF" or "category:" + cat in fixed) and sev != "INFO"):
             out.append("- Fixed: yes")
         out.append(f"- Message: {diag_text(name, phrases)}")
         out.append("")
@@ -238,7 +238,9 @@ def main():
     phrases = read_phrases(args.phrases)
     diags = read_diags(args.diag)
     retired = set(re.findall(r"^\s*OZNI_DIAG_RETIRED\(\s*([A-Z0-9]+)\s*\)", open(args.retired, encoding="utf-8").read(), re.M))
-    fixed = set(re.findall(r"^\s*OZNI_DIAG_FIXED\(\s*([A-Z0-9]+)\s*,", open(args.fixed, encoding="utf-8").read(), re.M))
+    fixed_text = open(args.fixed, encoding="utf-8").read()
+    fixed = set(re.findall(r"^\s*OZNI_DIAG_FIXED\(\s*([A-Z0-9]+)\s*,", fixed_text, re.M))
+    fixed |= {"category:" + c for c in re.findall(r"^\s*OZNI_DIAG_FIXED_CATEGORY\(\s*([A-Z]{3})\s*,", fixed_text, re.M)}
     defs = read_definitions(args)
     if not std_actions(defs) or not diags:
         print("refgen: no standard actions or no diagnostics in the input", file=sys.stderr)

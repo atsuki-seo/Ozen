@@ -9,84 +9,98 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The file contains bytes that are not valid UTF-8
 
 ## SYN002 `nonAsciiIdent`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The identifier <arg1> contains non-ASCII characters
 
 ## SYN003 `unexpectedToken`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: <arg1> is not expected here
 
 ## SYN004 `unexpectedCharacter`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The character <arg1> is not expected here
 
 ## SYN005 `unterminatedString`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The string is not terminated
 
 ## SYN006 `unterminatedComment`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The comment is not terminated
 
 ## SYN007 `badEscape`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: <arg1> is not a valid escape
 
 ## SYN008 `numberTooLarge`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The number is too large
 
 ## SYN009 `reservedWord`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: <arg1> is a reserved word and cannot be a name
 
 ## SYN010 `inputTooLarge`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The input is too large (<arg1> bytes, limit <arg2>)
 
 ## SYN011 `nestingTooDeep`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: The nesting is too deep (limit <arg1>)
 
 ## SYN015 `importStar`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: import * is not allowed; list the names instead
 
 ## SYN016 `memberPlacement`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: <arg1> cannot be written here
 
 ## SYN017 `argumentOrder`
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: Positional arguments cannot follow named arguments
 
 ## NAM001 `undefined`
@@ -219,24 +233,28 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: MAC
 - Severity: error
+- Fixed: yes
 - Message: Evaluation reached its step limit (<arg1>)
 
 ## MAC002 `depthExceeded`
 
 - Category: MAC
 - Severity: error
+- Fixed: yes
 - Message: Evaluation reached its depth limit (<arg1>)
 
 ## MAC003 `nodeLimit`
 
 - Category: MAC
 - Severity: error
+- Fixed: yes
 - Message: The node limit (<arg1>) was reached
 
 ## MAC004 `outOfMemory`
 
 - Category: MAC
 - Severity: error
+- Fixed: yes
 - Message: Out of memory
 
 ## TYP001 `dimension`
@@ -697,6 +715,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: SYN
 - Severity: error
+- Fixed: yes
 - Message: <arg1> is no longer part of the language; use <arg2> instead
 
 ## NAM023 `unknownField`
@@ -847,6 +866,7 @@ and a default severity; `<arg1>` and the like stand for the values in the messag
 
 - Category: MAC
 - Severity: error
+- Fixed: yes
 - Message: This input reaches the limit <arg1> of <arg2> inside the checker, so the result is not complete
 
 ## EST011 `reversedData`

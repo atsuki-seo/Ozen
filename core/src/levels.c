@@ -76,11 +76,14 @@ static ozni_str diag_code(const levels *l, const ozni_diag *d) {
 static bool fixed_code(ozni_str code) {
   static const char *const rows[] = {
 #define OZNI_DIAG_FIXED(code, reason) #code,
+#define OZNI_DIAG_FIXED_CATEGORY(category, reason) #category,
 #include "diag_fixed.def"
+#undef OZNI_DIAG_FIXED_CATEGORY
 #undef OZNI_DIAG_FIXED
   };
   for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
-    if (same(code, rows[k])) {
+    size_t n = strlen(rows[k]);
+    if (same(code, rows[k]) || (n == 3 && code.len >= 3 && ozni_strncmp(code.p, rows[k], 3) == 0)) {
       return true;
     }
   }

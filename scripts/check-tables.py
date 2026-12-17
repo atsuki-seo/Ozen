@@ -205,8 +205,17 @@ def main():
 
     codes = re.findall(r"^OZNI_DIAG\(([A-Z]{3}\d{3}),", read(root, "core/src/diag_codes.def"), re.M)
     retired = re.findall(r"^OZNI_DIAG_RETIRED\(([A-Z]{3}\d{3})\)", read(root, "core/src/diag_retired.def"), re.M)
-    fixed = re.findall(r'^OZNI_DIAG_FIXED\((\w+), "[^"]+"\)', read(root, "core/src/diag_fixed.def"), re.M)
-    counts["fixed codes"] = len(fixed)
+    fixed_text = read(root, "core/src/diag_fixed.def")
+    fixed = re.findall(r'^OZNI_DIAG_FIXED\((\w+), "[^"]+"\)', fixed_text, re.M)
+    fixed_cats = re.findall(r'^OZNI_DIAG_FIXED_CATEGORY\((\w+), "[^"]+"\)', fixed_text, re.M)
+    counts["fixed codes"] = len(fixed) + len(fixed_cats)
+    live = [c for c in codes if c not in retired]
+    for c in sorted(set(fixed_cats)):
+        if not any(code[:3] == c for code in live):
+            differ("fixed codes", f"core/src/diag_fixed.def has a row for the category {c}, which has no live code in "
+                   "core/src/diag_codes.def")
+        if fixed_cats.count(c) > 1:
+            differ("fixed codes", f"core/src/diag_fixed.def lists the category {c} {fixed_cats.count(c)} times")
     for c in sorted(set(fixed)):
         if c not in codes:
             differ("fixed codes", f"core/src/diag_fixed.def lists {c}, which core/src/diag_codes.def lacks")
@@ -214,6 +223,8 @@ def main():
             differ("fixed codes", f"core/src/diag_fixed.def lists {c}, which core/src/diag_retired.def retires")
         if fixed.count(c) > 1:
             differ("fixed codes", f"core/src/diag_fixed.def lists {c} {fixed.count(c)} times")
+        if c[:3] in fixed_cats:
+            differ("fixed codes", f"core/src/diag_fixed.def lists {c}, whose category {c[:3]} has a row")
 
     for table, n in counts.items():
         if n == 0:
