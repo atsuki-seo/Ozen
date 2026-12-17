@@ -461,6 +461,9 @@ r=$(unit_list_repo); sed -i 's/(arena_poison|stack_return)_detects/(arena_poison
 expect unit-list-will-fail "$r" 1 "unit-list: 32 items, 1 failed" unit-list
 r=$(unit_list_repo); printf 'OZN_TEST(new_one)\n' >> "$r/core/tests/unit/tests.def"
 expect unit-list-new-test "$r" 0 "unit-list: 33 items, 0 failed" unit-list
+r=$(unit_list_repo); printf 'void test_levels_possible(void) {}\nvoid test_never_run(void) {}\n' > "$r/core/tests/unit/test_x.c"
+expect unit-list-unlisted-test "$r" 1 "unit-list: 32 items, 1 failed" unit-list
+saw unit-list-unlisted-name "      | core/tests/unit/test_x.c: test_never_run is not a line of core/tests/unit/tests.def"
 r=$(new_repo); fake "$r" scripts/run-unit.sh 'exit 0'
 expect unit-list-empty-input "$r" 1 "unit-list: 0 items, 1 failed" unit-list
 
