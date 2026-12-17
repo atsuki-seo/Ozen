@@ -230,6 +230,10 @@ static void collect_notes(levels *l, ozni_index mod, ozni_index file, ozni_index
 }
 
 static ozni_index dependency_at(const levels *l, ozni_span at) {
+  /* A diagnostic with no place is reported at the start of the first file loaded, which may be a dependency's. */
+  if (at.file == 0 && at.start == 0 && at.end == 0) {
+    return NONE;
+  }
   const ozni_module *best = nullptr;
   uint32_t width = UINT32_MAX;
   for (ozni_index mi = 0; mi < ozni_table_count(l->pr->modules); mi++) {
