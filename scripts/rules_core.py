@@ -257,7 +257,7 @@ def oom(r):
             short.append("process %d ran none of %d" % (k, len(share)))
     summary = "%s%d processes: oom: %d files, %d points, %d failures" % (
         "shard %s, " % shard if shard else "", jobs, sums[0], sums[1], sums[2])
-    r.want("oom", not bad and sums[0] >= 1, summary)
+    r.want("oom", not bad and sums[0] >= 1, summary, of=jobs)
     for k, out, status in bad:
         lines = nonempty(out)
         print("      | process %d of %d: exit %d, '%s'" % (k, jobs, status, rulelib.last_line(out)))

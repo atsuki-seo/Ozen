@@ -272,7 +272,7 @@ for j in 1 3; do
   ENVV=(OZEN_OOM_JOBS=$j)
   r=$(oom_repo a/one.ozen a/deep/two.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
-  expect oom-every-depth-$j "$r" 0 "oom: 4 items, 0 failed" oom
+  expect oom-every-depth-$j "$r" 0 "oom: $((j < 2 ? 4 : 5)) items, 0 failed" oom
   calls_are oom-every-depth-$j-files "$r" "$((j < 2 ? j : 2))" "tests/golden/a/deep/two.ozen tests/golden/a/one.ozen "
   r=$(oom_repo a/one.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case ":$ASAN_OPTIONS:" in *:detect_stack_use_after_return=1:*verbosity=0:*) n=0 ;; *) n=1 ;; esac; echo "oom: $# files, 3 points, $n failures"'
@@ -288,17 +288,17 @@ done
 ENVV=(OZEN_OOM_JOBS=3)
 r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
-expect oom-parallel "$r" 0 "oom: 7 items, 0 failed" oom
+expect oom-parallel "$r" 0 "oom: 9 items, 0 failed" oom
 calls_are oom-parallel-files "$r" 3 \
   "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
 r=$(oom_repo a.ozen b.ozen c.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *c.ozen*) n=1 ;; *) n=0 ;; esac; echo "oom: $# files, 3 points, $n failures"'
-expect oom-one-fails "$r" 1 "oom: 5 items, 1 failed" oom
+expect oom-one-fails "$r" 1 "oom: 7 items, 1 failed" oom
 saw oom-one-fails-line "FAIL  oom: 3 processes: oom: 3 files, 9 points, 1 failures"
 ENVV=(OZEN_OOM_JOBS=2)
 r=$(oom_repo a.ozen b.ozen c.ozen d.ozen)
 fake "$r" build/core-gcc-debug-san/ozen_oom_test 'case "$*" in *d.ozen*) n=$(($# - 1)) ;; *) n=$# ;; esac; echo "oom: $n files, 3 points, 0 failures"'
-expect oom-short "$r" 1 "oom: 6 items, 1 failed" oom
+expect oom-short "$r" 1 "oom: 7 items, 1 failed" oom
 saw oom-short-line "FAIL  files run: got 'process 2 ran 1 of 2', want '4'"
 ENVV=(OZEN_OOM_JOBS=8)
 r=$(oom_repo a.ozen)
@@ -314,11 +314,11 @@ for j in 1 3; do
   r=$(oom_repo a.ozen b.ozen c.ozen d/e.ozen f.ozen)
   fake "$r" build/core-gcc-debug-san/ozen_oom_test "$record"'; echo "oom: $# files, 3 points, 0 failures"'
   ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=1/2)
-  expect oom-shard-first-$j "$r" 0 "oom: 7 items, 0 failed" oom
+  expect oom-shard-first-$j "$r" 0 "oom: $((j < 3 ? 7 : 9)) items, 0 failed" oom
   calls_are oom-shard-first-$j-files "$r" "$((j < 3 ? 1 : 3))" "tests/golden/a.ozen tests/golden/c.ozen tests/golden/f.ozen "
   [ "$j" -eq 1 ] && saw oom-shard-first-line "ok    oom: shard 1/2, 1 processes: oom: 3 files, 3 points, 0 failures"
   ENVV=(OZEN_OOM_JOBS=$j OZEN_OOM_SHARD=2/2)
-  expect oom-shard-second-$j "$r" 0 "oom: 7 items, 0 failed" oom
+  expect oom-shard-second-$j "$r" 0 "oom: $((j < 3 ? 7 : 8)) items, 0 failed" oom
   calls_are oom-shard-every-input-once-$j "$r" "$((j < 3 ? 2 : 5))" \
     "tests/golden/a.ozen tests/golden/b.ozen tests/golden/c.ozen tests/golden/d/e.ozen tests/golden/f.ozen "
 done
