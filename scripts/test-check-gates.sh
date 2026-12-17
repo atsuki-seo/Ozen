@@ -307,6 +307,33 @@ r=$(new_repo); cat >> "$r/.github/workflows/release.yml" <<'EOF'
 EOF
 expect release-gh-no-token "$r" workflows 1 '^publish: runs gh without GH_TOKEN'
 
+# lists: every row of a checker of rules_*.py passes on its count of items
+r=$(new_repo); printf '%s\n' "$(row G-AA-RULES lint all - 'python3 -B scripts/rules_x.py one' '^one: ([1-9][0-9]*) checks, 0 failed$' '^FAIL ')" >> "$r/ci/goals.tsv"
+expect lists-checks-pattern "$r" lists 1 '^ci/goals.tsv:5: G-AA-RULES: passes on \^one: \(\[1-9\]\[0-9\]\*\) checks, 0 failed\$, want \^one: \(\[1-9\]\[0-9\]\*\) items, 0 failed\$$'
+
+# rules: a want whose condition is true on an empty collection states its size
+rules_repo() {
+  local r
+  r=$(new_repo)
+  printf 'import rulelib\n\n\ndef one(r, xs):\n    %s\n' "$1" > "$r/scripts/rules_x.py"
+  printf '%s\n' "$r"
+}
+FINDING='^scripts/rules_x.py:5: a want over a collection without of= '
+expect rules-want-all "$(rules_repo 'r.want("x", all(x > 0 for x in xs))')" rules 1 "$FINDING\\(all\\(\\)$"
+expect rules-want-comprehension "$(rules_repo 'r.want("x", sorted(x for x in xs) == sorted(xs))')" rules 1 "$FINDING\\(a comprehension\\)$"
+r=$(new_repo); printf 'def one(r, xs):\n    bad = [x for x in xs if x < 0]\n    r.want("x", not bad)\n' > "$r/scripts/rules_x.py"
+expect rules-want-indirect "$r" rules 1 '^scripts/rules_x.py:3: a want over a collection without of= \(not bad\)$'
+r=$(new_repo); printf 'def one(r, xs):\n    bad = [x for x in xs if x < 0]\n    r.want("x", not bad, of=len(xs))\n    r.want("y", all(x > 0 for x in xs), of=len(xs))\n' > "$r/scripts/rules_x.py"
+expect rules-want-of "$r" rules 0 '^rules: 2 wants, 0 findings$'
+r=$(new_repo); printf 'def one(r, n):\n    done = n > 1\n    r.want("x", n == 3)\n    r.want("y", not done)\n' > "$r/scripts/rules_x.py"
+expect rules-want-plain "$r" rules 0 '^rules: 2 wants, 0 findings$'
+r=$(new_repo); printf 'def one(r, xs):\n    r.want("x", any(x > 0 for x in xs))\n    r.want("y", len([x for x in xs if x]) == 1)\n' > "$r/scripts/rules_x.py"
+expect rules-want-any-len "$r" rules 0 '^rules: 2 wants, 0 findings$'
+r=$(new_repo); printf 'def one(r, xs):\n    r.want("y", len([x for x in xs if x]) == 0)\n' > "$r/scripts/rules_x.py"
+expect rules-want-len-zero "$r" rules 1 '^scripts/rules_x.py:2: a want over a collection without of= \(a comprehension\)$'
+r=$(new_repo)
+expect rules-empty-input "$r" rules 1 '^rules: 0 wants, 0 findings$'
+
 # empty-input: an empty table, and workflows without jobs
 r=$(new_repo); : > "$r/ci/goals.tsv"
 expect empty-input "$r" lists 1 '^lists: 0 goals, '
