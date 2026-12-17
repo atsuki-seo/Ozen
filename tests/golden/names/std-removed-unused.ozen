@@ -1,0 +1,13 @@
+recipe sundae {
+  ingredients {
+    ice: VanillaIce 100 g
+    sauce: ChocolateSauce 100 g
+  }
+  let topped = assemble { ice, sauce }
+}
+menu dessert {
+  let topped = make sundae
+  serve main {
+    plate perPerson on Glass { topped } @beforeMelts
+  }
+}
