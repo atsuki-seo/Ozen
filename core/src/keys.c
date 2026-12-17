@@ -280,7 +280,9 @@ static bool applies(const walk *w, const place *at, const key_row *row) {
     return up != nullptr && up->kind == OZNI_N_Field && up2 != nullptr && up2->kind == OZNI_N_Options &&
            named_in(w, up, lists, 4);
   case KEY_DINER_LIST_ITEM:
-    return up != nullptr && up->kind == OZNI_N_Entry && up2 != nullptr && up2->kind == OZNI_N_Construct &&
+    return up != nullptr && up->kind == OZNI_N_Entry && up2 != nullptr &&
+           (up2->kind == OZNI_N_Construct ||
+            (up2->kind == OZNI_N_Record && decl != nullptr && decl->kind == OZNI_N_Options)) &&
            named_in(w, up, diner, 2);
   case KEY_SMALL_TOOL:
     return up != nullptr && up->kind == OZNI_N_Field && up2 != nullptr && up2->kind == OZNI_N_Kitchen &&
