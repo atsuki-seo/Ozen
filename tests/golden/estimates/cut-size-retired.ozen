@@ -1,0 +1,11 @@
+// args: check
+// args: check --estimates off
+property nominalCutSize = { dice: -3 mm, nosuch: 30 mm }
+enum Hardness { soft, hard }
+type Texture {
+  firmness: Hardness = hard
+}
+recipe soup {
+  ingredients { onion: 1 pcs }
+  let soft = onion |> peel |> cut(dice) |> simmer(until: doneness >= done)
+}
