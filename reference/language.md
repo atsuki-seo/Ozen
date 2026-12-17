@@ -258,6 +258,28 @@ error NAM003 rebind calls.ozen:9:7-9:8 args=["c"]: rebind
 result error errors=4 warnings=0 infos=1
 ```
 
+The right of `|>` is a name or a call, a qualified one included (`onion |> p.peel`); anything
+else is `unexpectedToken` (SYN003):
+
+<!-- file: pipe.ozen -->
+```ozen
+import std.prelude as p
+
+recipe onions {
+  ingredients {
+    onion: 1 pcs
+  }
+  let sliced = onion |> p.peel |> p.cut(slice, 3 mm)
+  let weighed = sliced |> 3 g
+}
+```
+
+<!-- run: ozen check pipe.ozen -->
+```text
+error SYN003 unexpectedToken pipe.ozen:8:27-8:28 args=["3"]: unexpected token
+result error errors=1 warnings=0 infos=0
+```
+
 ## Steps and states
 
 Each step is a call of an action. [std.md](std.md) lists the actions of `std`, with the
