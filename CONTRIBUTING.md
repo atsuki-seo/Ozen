@@ -54,7 +54,7 @@ pull request is squashed into one commit when it is taken.
 | `stdlib/`, `estimates/` | The standard library `std` and the package `estimates` |
 | `renderers/`, `bindings/` | The recipe texts and HTML, and the platforms |
 | `tests/` | The golden tests, the CLI tests and the properties |
-| `docs/` | The design: [concept](docs/concept.md), and [the gates](docs/gates.md): goals, hooks, CI, releases |
+| `docs/` | The design: [concept](docs/concept.md), the reasons of the language, and [prior work](docs/prior-work.md); [the gates](docs/gates.md): goals, hooks, CI, releases |
 | `plans/` | The plan in progress, and the [index](plans/README.md) of ended plans |
 | `reference/` | The reference for writing Ozen, and the guide for AI agents |
 | `.rulesync/` | The source of `CLAUDE.md`, `AGENTS.md` and the other agent files (`scripts/rulesync.sh generate`) |

@@ -1,4 +1,4 @@
-# kind	example (concept §6.1)	diagnostic	severity	phase
+# kind	example	diagnostic	severity	phase
 severity	状態の抜け（皮をむかずに切る）	TYP:stateRequired	error	E
 severity	量の不足	LIN:insufficient	error	E
 severity	二重消費	LIN:doubleUse	error	E
