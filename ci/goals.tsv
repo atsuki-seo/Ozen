@@ -6,7 +6,7 @@
 # PASS: the last line, with one group, the count examined (>= 1). PICK: - or the detail lines on failure.
 G-REPO-NO-PLAN-DEPS	lint	all	-	python3 -B scripts/check-gates.py plans	^plans: ([1-9][0-9]*) files, [0-9]+ excused, 0 findings$	^[^ ]+: 
 G-DOCS-ENGLISH	lint	all	-	scripts/check-english.sh	^english: ([1-9][0-9]*) files, [0-9]+ allowed, 0 findings$	^[^ :]+:[0-9]+:
-G-CORE-LIMIT-PAIRS	checks	all	-	python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden	^limit-pairs: ([1-9][0-9]*) pairs, 0 not exact$	^not exact: 
+G-CORE-LIMIT-PAIRS	checks	all	-	python3 -B scripts/check-limit-pairs.py --ozen build/core-gcc-release/ozen tests/golden	^limit-pairs: ([1-9][0-9]*) pairs, [0-9]+ excused, 0 not exact, 0 stale$	^(not exact|stale): 
 G-CORE-TABLES	lint	all	-	python3 -B scripts/check-tables.py	^tables: 10 tables, ([1-9][0-9]*) rows, 0 differences$	^[a-z][a-z -]*: 
 G-CORE-LAYERS	lint	all	-	python3 -B scripts/check-layers.py	^layers: ([1-9][0-9]*) files, [1-9][0-9]* edges, 0 findings, 0 malformed$	[\x00-\x1f\x7f]|^ask: |: (want |not |no line )
 G-REPO-TEST-NAMES	lint	all	-	python3 -B scripts/check-test-names.py --exceptions scripts/test-names-exceptions.txt tests core/tests/unit bindings/inputs	^names: ([1-9][0-9]*) declarations, [0-9]+ bindings, 0 one-letter, [0-9]+ excused, 0 unlisted exceptions, 0 stale exceptions$	^(exception without a reason|no such file|stale exception): |^[^ ]+\.[a-z]+: |^no sources
