@@ -460,8 +460,8 @@ fake third 'case "$*" in
   *) echo other ;;
 esac'
 printf '<global> | * | every global run\none/x.ozen | debug.ast | the tree\none/x.ozen | debug.ast.no-spans | the tree\n' \
-  > "$work/third"
-compare "$work/third.out" --changed "$work/third" "$work/ref" "$work/third" one
+  > "$work/thirdchanged"
+compare "$work/third.out" --changed "$work/thirdchanged" "$work/ref" "$work/third" one
 ok share-rounding last_is "$work/third.out" '^compare: 2 contexts, 63 runs, 0 differ, 21 allowed, 0 stale, 33\.3% allowed$'
 
 fake estoff 'case "$*" in
