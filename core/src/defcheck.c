@@ -785,18 +785,86 @@ typedef enum field_sort : uint8_t {
   FIELD_OTHER
 } field_sort;
 
+typedef enum key_repeat : uint8_t {
+  REPEAT_ONCE,
+  REPEAT_EACH,
+  REPEAT_GROUP_SERVING,
+  REPEAT_GROUP_VESSEL,
+  REPEAT_BY
+} key_repeat;
+
 typedef struct field_row {
   const char *owner;
   const char *name;
   field_sort sort;
   const char *type;
   const char *inside;
+  key_repeat repeat;
 } field_row;
 
 static const field_row field_rows[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside) {owner, name, FIELD_##sort, type, inside},
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat) {owner, name, FIELD_##sort, type, inside, REPEAT_##repeat},
 #include "fields.def"
 #undef OZNI_FIELD
+};
+
+typedef enum key_rule : uint8_t {
+  KEY_NAME,
+  KEY_AXIS,
+  KEY_ONCE_ARGUMENT,
+  KEY_LINE_NAME,
+  KEY_KIND,
+  KEY_KITCHEN_ENTRY,
+  KEY_CALIBRATION_KEY,
+  KEY_CHECK_NAME,
+  KEY_CONCENTRATION_KEY,
+  KEY_PART_NAME,
+  KEY_NAMES_ITEM,
+  KEY_WRITTEN,
+  KEY_OPTIONS_LIST_ITEM,
+  KEY_DINER_LIST_ITEM,
+  KEY_SMALL_TOOL,
+  KEY_LEVEL_NAME
+} key_rule;
+
+typedef enum key_owner : uint8_t {
+  OWNER_DECLARATION,
+  OWNER_PROPERTY,
+  OWNER_CONTAINER,
+  OWNER_TYPE_REF,
+  OWNER_CALLEE,
+  OWNER_ANNOTATION,
+  OWNER_RECIPE,
+  OWNER_OPTIONS_TYPE,
+  OWNER_KITCHEN,
+  OWNER_MODULE,
+  OWNER_FIELD,
+  OWNER_BUNDLE
+} key_owner;
+
+typedef struct key_row {
+  const char *name;
+  ozni_node_kind container;
+  ozni_node_kind child;
+  key_rule key;
+  key_owner owner;
+} key_row;
+
+[[maybe_unused]] static const key_row key_rows[] = {
+#define OZNI_KEYS(name, container, child, key, owner)                                                                 \
+  {name, OZNI_N_##container, OZNI_N_##child, KEY_##key, OWNER_##owner},
+#define OZNI_UNKEYED(kind, reason)
+#include "keys.def"
+#undef OZNI_KEYS
+#undef OZNI_UNKEYED
+};
+
+[[maybe_unused]] static const ozni_node_kind unkeyed_kinds[] = {
+#define OZNI_KEYS(name, container, child, key, owner)
+#define OZNI_UNKEYED(kind, reason) OZNI_N_##kind,
+#include "keys.def"
+#undef OZNI_KEYS
+#undef OZNI_UNKEYED
 };
 
 void ozni_field_lines(ozni_buf *out) {
@@ -1175,6 +1243,7 @@ constexpr size_t ANNOTATION_TARGETS = 10;
 typedef struct annotation_row {
   const char *name;
   annotation_use use;
+  key_repeat repeat;
   annotation_arg args[ANNOTATION_ARGS];
   annotation_target on[ANNOTATION_TARGETS];
 } annotation_row;
@@ -1195,7 +1264,7 @@ static const annotation_row annotation_rows[] = {
 #define OZNI_SOME(name, sort, type) {name, TAKES_SOME, ARG_##sort, type}
 #define OZNI_NAMED(name, sort, type) {name, TAKES_NAMED, ARG_##sort, type}
 #define OZNI_OPTION(name, sort, type) {name, TAKES_OPTION, ARG_##sort, type}
-#define OZNI_ANNOTATION(name, use, args, ...) {name, USE_##use, args, {__VA_ARGS__}},
+#define OZNI_ANNOTATION(name, use, repeat, args, ...) {name, USE_##use, REPEAT_##repeat, args, {__VA_ARGS__}},
 #include "annotations.def"
 #undef OZNI_TARGET
 #undef OZNI_ARGS

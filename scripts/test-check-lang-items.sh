@@ -351,17 +351,17 @@ printf 'ingredient Mixture\n' > "$work/case/std/prelude.ozen"
 check "empty-input" 2 "" "no row in"
 
 fresh
-printf 'OZNI_FIELD("ingredient", "kind", VALUE, "Vegetable", "")\n' > "$work/case/core/fields.def"
+printf 'OZNI_FIELD("ingredient", "kind", VALUE, "Vegetable", "", ONCE)\n' > "$work/case/core/fields.def"
 check def-read 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" \
   'fields.def:1: "Vegetable"'
 
 fresh
-printf 'OZNI_ANNOTATION("slicing", PLAIN, OZNI_ARGS(OZNI_ONE("style", DECLARED, "CutStyle")), ON_LET)\n' > "$work/case/core/annotations.def"
+printf 'OZNI_ANNOTATION("slicing", PLAIN, ONCE, OZNI_ARGS(OZNI_ONE("style", DECLARED, "CutStyle")), ON_LET)\n' > "$work/case/core/annotations.def"
 check def-literal-undeclared 1 "lang-items: 17 rows, 0 not declared, 1 literals outside the table and the allow list, 1 excused, 0 stale" \
   'annotations.def:1: "CutStyle"'
 
 fresh
-printf 'OZNI_FIELD("ingredient", "safe", VALUE, "doneness", "")\nOZNI_FIELD("ingredient", "unit", QUANTITY, "Mass", "")\n' > "$work/case/core/fields.def"
+printf 'OZNI_FIELD("ingredient", "safe", VALUE, "doneness", "", ONCE)\nOZNI_FIELD("ingredient", "unit", QUANTITY, "Mass", "", ONCE)\n' > "$work/case/core/fields.def"
 check def-literal-declared 0 "$ok"
 
 fresh

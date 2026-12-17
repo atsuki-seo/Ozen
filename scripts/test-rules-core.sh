@@ -575,18 +575,18 @@ expect duplicates-empty "$r" 1 "duplicates: 0 items, 10 failed" duplicates
 
 # unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
-printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\nOZNI_FIELD("ingredient", "structural", BOOL, "Bool", "")\n' > "$r/core/src/fields.def"
-printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
+printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE)\nOZNI_FIELD("ingredient", "structural", BOOL, "Bool", "", ONCE)\n' > "$r/core/src/fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "", ONCE)\n' > "$r/core/src/estimate_fields.def"
 printf 'static const char *k = "axes";\n' > "$r/core/src/sema.c"
 printf '# OWNER<TAB>NAME<TAB>WHY\ningredient\tstructural\tkept for people\ningredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"
 commit "$r"
 expect unread-clean "$r" 0 "unread-fields: 8 items, 0 failed" unread-fields
 saw unread-excused-count "ok    unread fields not listed, 2 excused: 0 of 3"
-printf 'OZNI_FIELD("ingredient", "refuse", QUANTITY, "Dimensionless", "")\n' >> "$r/core/src/fields.def"; commit "$r"
+printf 'OZNI_FIELD("ingredient", "refuse", QUANTITY, "Dimensionless", "", ONCE)\n' >> "$r/core/src/fields.def"; commit "$r"
 expect unread-not-listed "$r" 1 "unread-fields: 10 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
-printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "")\n' > "$r/core/src/fields.def"
-printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "")\n' > "$r/core/src/estimate_fields.def"
+printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE)\n' > "$r/core/src/fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "", ONCE)\n' > "$r/core/src/estimate_fields.def"
 printf 'static const char *k = "axes", *d = "direct";\n' > "$r/core/src/sema.c"
 printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"; commit "$r"
 expect stale-unread-fields "$r" 1 "unread-fields: 5 items, 1 failed" unread-fields

@@ -80,7 +80,7 @@ expect inside-word 0 "separate: 2 files, 0 found"
 
 fresh
 printf 'int heating;\n' > "$work/repo/core/src/estimate_stage.c"
-printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "")\n' > "$work/repo/core/src/estimate_fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "", ONCE)\n' > "$work/repo/core/src/estimate_fields.def"
 printf 'core/src/estimate_stage.c\tanalysis\ncore/src/estimate_fields.def\tanalysis\n' >> "$work/repo/scripts/layers.txt"
 expect estimate-files-skipped 0 "separate: 2 files, 0 found"
 

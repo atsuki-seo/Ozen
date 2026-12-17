@@ -12,16 +12,20 @@
 
 typedef enum est_sort : uint8_t { EST_SORT_HEATING, EST_SORT_QUANTITY } est_sort;
 
+typedef enum est_repeat : uint8_t { EST_REPEAT_ONCE, EST_REPEAT_EACH } est_repeat;
+
 typedef struct est_row {
   const char *owner;
   const char *name;
   est_sort sort;
   const char *type;
   const char *inside;
+  est_repeat repeat;
 } est_row;
 
 static const est_row est_rows[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside) {owner, name, EST_SORT_##sort, type, inside},
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat)                                                          \
+  {owner, name, EST_SORT_##sort, type, inside, EST_REPEAT_##repeat},
 #include "estimate_fields.def"
 #undef OZNI_FIELD
 };

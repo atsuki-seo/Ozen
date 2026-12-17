@@ -138,7 +138,7 @@ names_repo() {
   mkdir -p "$d/reference" "$d/core/src" "$d/cli/src"
   printf '        "       ozen debug ast FILE\\n"\n        "       ozen debug steps|ir [FILE]\\n"\n' > "$d/cli/src/main.c"
   printf 'OZNI_BUILTIN(ceil, 1, QTY, NONE)\n' > "$d/core/src/builtins.def"
-  printf 'OZNI_ANNOTATION("allow", PLAIN, OZNI_ARGS(), ON_ANY)\n' > "$d/core/src/annotations.def"
+  printf 'OZNI_ANNOTATION("allow", PLAIN, BY, OZNI_ARGS(), ON_ANY)\n' > "$d/core/src/annotations.def"
   printf '| `ast FILE` |\n| `steps [FILE]` |\n| `ir [FILE]` |\n`ceil(q)` `@allow(NAME)` `check CODE name: CONDITION else warn`\n' > "$d/reference/language.md"
   printf '%s\n' "$d"
 }
@@ -147,7 +147,7 @@ d=$(names_repo)
 expect reference-names-clean "$d" 0 "reference-names: 6 items, 0 failed" reference-names
 d=$(names_repo); printf 'OZNI_BUILTIN(floor, 1, QTY, NONE)\n' >> "$d/core/src/builtins.def"
 expect reference-missing-builtin "$d" 1 "reference-names: 7 items, 1 failed" reference-names
-d=$(names_repo); printf 'OZNI_ANNOTATION("warn", PLAIN, OZNI_ARGS(), ON_ANY)\n' >> "$d/core/src/annotations.def"
+d=$(names_repo); printf 'OZNI_ANNOTATION("warn", PLAIN, BY, OZNI_ARGS(), ON_ANY)\n' >> "$d/core/src/annotations.def"
 expect reference-missing-annotation "$d" 1 "reference-names: 7 items, 1 failed" reference-names
 d=$(names_repo); printf '        "       ozen debug fields\\n"\n' >> "$d/cli/src/main.c"
 expect reference-missing-debug-mode "$d" 1 "reference-names: 7 items, 1 failed" reference-names
@@ -326,7 +326,7 @@ one_place_repo() {
   printf '} flag_rows[] = {\n    {"options: ", "--kitchen", "-k", "NAME|FILE", nullptr, FLAG_VALUE, &opt.kitchen},\n    {"render:  ", "--kind", nullptr, "recipe|html", nullptr, FLAG_VALUE, &opt.kind},\n};\n' \
     > "$d/cli/src/main.c"
   printf 'OZNI_EMIT(ir, 1, "ir")\nOZNI_EMIT(schedule, 2, "schedules")\n' > "$d/core/src/emit.def"
-  printf 'OZNI_TARGET(LET, "let")\nOZNI_TARGET(INGREDIENT, "ingredient line")\nOZNI_ANNOTATION("group", PLAIN, OZNI_ARGS(),\n                ON_LET)\n' \
+  printf 'OZNI_TARGET(LET, "let")\nOZNI_TARGET(INGREDIENT, "ingredient line")\nOZNI_ANNOTATION("group", PLAIN, ONCE, OZNI_ARGS(),\n                ON_LET)\n' \
     > "$d/core/src/annotations.def"
   printf 'property whileWarm = @serveWithin(10 min)\n' > "$d/stdlib/prelude.ozen"
   printf '# Language\n\n## Reserved words\n\n`and`, `if`\n\n## Annotations\n\n| Annotation | Attached to | Meaning |\n| --- | --- | --- |\n| `@group(NAME)` | `let` | a heading |\n\n`std` has `@whileWarm`.\n' \

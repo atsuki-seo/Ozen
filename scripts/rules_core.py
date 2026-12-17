@@ -555,6 +555,82 @@ def speed(r):
         shutil.rmtree(w, ignore_errors=True)
 
 
+HELD_KINDS = ("Field", "Section", "Marker", "Uses", "Takes", "Variant", "Steps")
+DUPLICATE = re.compile(r'^error NAM014 duplicateArgument .* args=\["[^"]*", "([^"]+)"\]')
+
+
+def duplicate_keys(golden):
+    """The second arguments of the error lines NAM014 of a golden's expected output, None when it has none."""
+    text = rulelib.read(golden + ".out")
+    if text is None:
+        text = rulelib.read(os.path.join(golden, "expected.out"))
+    if text is None:
+        return None
+    return {m.group(1) for m in map(DUPLICATE.match, text.split("\n")) if m}
+
+
+def duplicates(r):
+    """Each keyed place of the registry has a golden of tests/golden/duplicates/ that writes its key twice and
+    expects duplicateArgument, and each node kind of core/src/ast.h is a keyed place, unkeyed with a reason, or a
+    child the field tables hold."""
+    fields = []
+    for path in ("core/src/fields.def", "core/src/estimate_fields.def"):
+        for line in rulelib.matching(path, r"^OZNI_FIELD\("):
+            m = re.match(r'OZNI_FIELD\("([^"]+)", "([^"]+)", \w+, "[^"]*", "[^"]*", (\w+)\)$', line)
+            fields.append((m.group(1), m.group(2), m.group(3)) if m else (None, line, None))
+    keys = [re.match(r'OZNI_KEYS\("([a-z-]+)", (\w+), (\w+), [A-Z_]+, [A-Z_]+\)$', l)
+            for l in rulelib.matching("core/src/keys.def", r"^OZNI_KEYS\(")]
+    unkeyed = [re.match(r'OZNI_UNKEYED\((\w+), "([^"]+)"\)$', l)
+               for l in rulelib.matching("core/src/keys.def", r"^OZNI_UNKEYED\(")]
+    marks = [re.match(r'OZNI_ANNOTATION\("(\w+)", [A-Z]+, ([A-Z_]+),', l)
+             for l in rulelib.matching("core/src/annotations.def", r"^OZNI_ANNOTATION\(")]
+    m = re.search(r"#define OZNI_NODE_KINDS\(X\)(.*?)\n\n", rulelib.read("core/src/ast.h", ""), re.S)
+    kinds = re.findall(r"X\((\w+)\)", m.group(1)) if m else []
+    r.ge1("rows of the registry", len(fields) + len(keys) + len(unkeyed) + len(marks))
+    r.ge1("node kinds of core/src/ast.h", len(kinds))
+
+    r.none("rows of the field tables without ONCE or EACH", len(fields),
+           [f[1] for f in fields if f[2] not in ("ONCE", "EACH")])
+    owners = sorted({f[0] for f in fields if f[0]})
+    missing = []
+    for owner in owners:
+        golden = "tests/golden/duplicates/fields-" + owner.replace(".", "-")
+        got = duplicate_keys(golden)
+        if got is None:
+            missing.append("%s: no golden %s" % (owner, golden))
+            continue
+        missing += ["%s.%s: no NAM014 naming it in %s" % (owner, name, golden)
+                    for o, name, _ in fields if o == owner and name not in got]
+    r.none("fields without a golden that writes them twice", len(fields), missing)
+
+    r.none("rows of core/src/keys.def of another form", len(keys) + len(unkeyed),
+           ["a row of keys.def" for x in keys + unkeyed if x is None])
+    keys = [x for x in keys if x]
+    unkeyed = [x for x in unkeyed if x]
+    missing = []
+    for name in sorted({x.group(1) for x in keys}):
+        got = duplicate_keys("tests/golden/duplicates/" + name)
+        if got is None:
+            missing.append("%s: no golden tests/golden/duplicates/%s" % (name, name))
+        elif not got:
+            missing.append("%s: tests/golden/duplicates/%s has no error NAM014" % (name, name))
+    r.none("rows of core/src/keys.def without a golden", len(keys), missing)
+
+    named = {k for x in keys for k in (x.group(2), x.group(3))} | {x.group(1) for x in unkeyed}
+    r.none("node kinds neither keyed, unkeyed nor held by the field tables", len(kinds),
+           [k for k in kinds if k not in named and k not in HELD_KINDS])
+    r.none("rows of core/src/keys.def naming a kind core/src/ast.h lacks", len(named),
+           sorted(k for k in named if k not in kinds))
+
+    r.none("annotations without ONCE, GROUP_SERVING, GROUP_VESSEL or BY", len(marks),
+           [x.group(1) if x else "a row of annotations.def" for x in marks
+            if not x or x.group(2) not in ("ONCE", "GROUP_SERVING", "GROUP_VESSEL", "BY")])
+    got = duplicate_keys("tests/golden/duplicates/annotations")
+    once = [x.group(1) for x in marks if x and x.group(2) in ("ONCE", "GROUP_SERVING", "GROUP_VESSEL")]
+    r.none("annotations taken once without a NAM014 in tests/golden/duplicates/annotations", len(once),
+           ["no golden tests/golden/duplicates/annotations"] if got is None else [a for a in once if a not in got])
+
+
 def unread_fields(r):
     rows = []
     for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
@@ -584,7 +660,7 @@ COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields,
+    "unread-fields": unread_fields, "duplicates": duplicates,
 }
 
 if __name__ == "__main__":
