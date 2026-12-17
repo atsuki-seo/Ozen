@@ -1,0 +1,2 @@
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
+OZNI_DIAG_FIXED(NAM014, "a key written twice leaves one of its values unread, so a relaxed run could drop a diner or a state")

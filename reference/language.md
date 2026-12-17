@@ -1286,8 +1286,9 @@ result error errors=1 warnings=0 infos=1
 A diagnostic of `SAF` keeps its severity: `allow`, `warn` and the options lower neither
 `undercooked` and `soilServed` nor hide the warning `lightlyCooked`, and an `allow` or a `warn`
 that tries is `fixedSeverity` (SAF002), at the annotation or, for a flag or the options, at the
-start of the file. So do the `axisValue`, `unknownArgument` and `arity` of the argument of the
-std's `Allergen` (`Allergen<wheet>`), and the errors that would drop a diner's allergy: the
+start of the file. So does `duplicateArgument` (NAM014) wherever it is reported, since the value
+written twice may be the one a safety check reads, and so do the `axisValue`, `unknownArgument` and
+`arity` of the argument of the std's `Allergen` (`Allergen<wheet>`), and the errors that would drop a diner's allergy: the
 `axisValue` of a value of the std's `AllergenKind` (a diner's `allergies: [wheet]`, or a field of
 a program's options type typed `[AllergenKind]`), the `type` (TYP015) of a value that is not a list
 where `[AllergenKind]` is wanted (`allergies: milk`), the `unstatedPlace` (TYP024) of
@@ -3484,8 +3485,9 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
 `strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
-([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, of the argument of
-`Allergen`, or of a diner's allergies, keeps its severity (`fixedSeverity`, SAF002).
+([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, `duplicateArgument`
+(NAM014), and a diagnostic of the argument of `Allergen` or of a diner's allergies keep their severity
+(`fixedSeverity`, SAF002).
 
 `property NAME = diagnostics(NAME, ...)` declares a group of diagnostics that `allow`, `warn`
 and `deny` select by its name: `property loose = diagnostics(unended)` and `@allow(loose)`

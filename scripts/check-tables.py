@@ -203,6 +203,18 @@ def main():
     for c in sorted(set(layer_rows) - set(cats)):
         differ("diagnostic layers", f"core/src/diag_layers.def has a row for {c}, which core/src/diag_codes.def lacks")
 
+    codes = re.findall(r"^OZNI_DIAG\(([A-Z]{3}\d{3}),", read(root, "core/src/diag_codes.def"), re.M)
+    retired = re.findall(r"^OZNI_DIAG_RETIRED\(([A-Z]{3}\d{3})\)", read(root, "core/src/diag_retired.def"), re.M)
+    fixed = re.findall(r'^OZNI_DIAG_FIXED\((\w+), "[^"]+"\)', read(root, "core/src/diag_fixed.def"), re.M)
+    counts["fixed codes"] = len(fixed)
+    for c in sorted(set(fixed)):
+        if c not in codes:
+            differ("fixed codes", f"core/src/diag_fixed.def lists {c}, which core/src/diag_codes.def lacks")
+        elif c in retired:
+            differ("fixed codes", f"core/src/diag_fixed.def lists {c}, which core/src/diag_retired.def retires")
+        if fixed.count(c) > 1:
+            differ("fixed codes", f"core/src/diag_fixed.def lists {c} {fixed.count(c)} times")
+
     for table, n in counts.items():
         if n == 0:
             differ(table, "0 rows read")

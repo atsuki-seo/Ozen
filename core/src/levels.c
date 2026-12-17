@@ -72,6 +72,20 @@ static ozni_str diag_code(const levels *l, const ozni_diag *d) {
   return (ozni_str){n, (uint32_t)strlen(n)};
 }
 
+static bool fixed_code(ozni_str code) {
+  static const char *const rows[] = {
+#define OZNI_DIAG_FIXED(code, reason) #code,
+#include "diag_fixed.def"
+#undef OZNI_DIAG_FIXED
+  };
+  for (size_t k = 0; k < sizeof rows / sizeof rows[0]; k++) {
+    if (same(code, rows[k])) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static bool is_category(ozni_str s) {
   if (s.len != 3) {
     return false;
@@ -352,7 +366,8 @@ bool ozni_apply_levels(ozni_project *pr) {
       best->used = best->used || best->level == OZNI_LEVEL_EXPECT;
     }
     ozni_str code = diag_code(&l, d);
-    bool saf = ((code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0) || d->fixed) && base != OZNI_SEV_INFO;
+    bool saf = ((code.len >= 3 && ozni_strncmp(code.p, "SAF", 3) == 0) || fixed_code(code) || d->fixed) &&
+               base != OZNI_SEV_INFO;
     if (saf && (hide || sev > base)) {
       hide = false;
       sev = base;
