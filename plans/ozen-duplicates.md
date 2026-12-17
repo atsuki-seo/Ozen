@@ -429,6 +429,22 @@ checked.
   `reference/diagnostics.md` names the fixed table and marks `- Fixed: yes` (6 lines); `reference/ai-guide.md` does
   not change. The language's two sentences on the fixed diagnostics are in the safety paragraph and after the
   annotations' table.
+- **Found by P2-1 and P2-2.** The walk runs in `ozni_project_load` (`core/src/resolve.c`), after `collect_sections` and
+  before `ozni_defcheck`, so a named argument written twice now stops `debug definitions`, `debug entry`, `render`
+  and `bundle` at the load's error (`check`'s output is the same); the span is the second node whole (several lines
+  for a section, a serve, a variant or an ingredients block). `--options FILE` and `--kitchen FILE` reach the core only
+  as the composed `<options>` and `<kitchen>`, so their `NAM014` is at `<options>:L:C`; the same file given as a file
+  to check is walked and its copy skipped. The composed sources skipped: a binding's copy (`ozni_config_copied`) and
+  the flags' block (`cli` in `<options>`, or a second options block, as `find_config` tells them). `keys.def` gained
+  `("finer", Enum, Finer)`, which the std writes. `core/src/run.c` and `core/src/sema_int.h` changed to drop `nlines`,
+  which served only a second `@lines`; `core/CMakeLists.txt` did not change (it globs the sources). Beyond §4.8:
+  `dish/unknown-field` (bare `liquid` and `liquid: true`), `defs/annotation-targets` (`@serveWithin @frozen` on a let),
+  `actiondef/signature-until` (its output writes `firmness` twice, so `debug definitions` stops: P3-1 mends its input
+  so the golden shows the signature again). Green at the parent besides the four of §5.2: `annotation-arguments`,
+  `syntax-first`, `bundle-refused`. `check` merges a diagnostic reported twice (`ozni_sema_report_once`), so S20's
+  break (the walk and a call site both report) shows in `bundle`, not in `check`. `duplicates/ingredients` writes the
+  same amount twice, since `G-CORE-PROPS`' `display_only` reverses the ingredients' lines. The goldens run no `build`
+  (it writes `out/` into the golden's folder); `G-API-EMIT-SAME` covers S9's build.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; the probes are the findings' inputs run again on that build (same outputs as the findings), and the
   audit's probes of the draft.
@@ -1341,12 +1357,84 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0-2: push `5bbdbe5c` (the start); ci.yml run 50059106660 and agents.yml run 50059106741 succeeded.
+- Phase gate P1-3: the first `push-local` failed `G-API-FORMATS`, `G-API-IR-INVARIANT` and `G-API-SCHEMA` (the goldens `defs/debug-fields` and `defs/debug-annotations` were folders with no package, which those checks run `check` on); `134459d7` gave each a package; then `push-local: 52 goals, 52 passed, 0 failed, 11 not run`; `G-DU-SAME` `compare: 2577 contexts, 80903 runs, 0 differ, 229 allowed, 0 stale, 0.3% allowed`; `G-DU-SURFACE` `surface: 0 0 0`; `G-DU-TIME` (`G-CORE-SPEED`) and `G-DU-PUBLIC` (`G-REPO-PUBLIC`) pass; push `134459d7`; ci.yml run 50077076821 and agents.yml run 50077076826 succeeded.
 - Changed output: tests/golden/levels/duplicate-fixed --allow duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --allow by name keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed --allow NAM plain.ozen | * | NAM014 is fixed (D7, S5): --allow of its category keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed --warn duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --warn keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed --options relaxed.ozen plain.ozen | * | NAM014 is fixed (D7, S5): an options block's allow keeps the error and gives SAF002 at the start of the file
 - Changed output: tests/golden/levels/duplicate-fixed annotated.ozen | * | NAM014 is fixed (D7, S5): @allow, @expect and a property group keep the error and give SAF002 at each annotation
 - Changed output: tests/golden/packages/dependency-duplicate | * | NAM014 is fixed (D7, D15, S6): a dependency's NAM014 is shown to the project as an error
+- Changed output: tests/golden/actiondef/signature-until.ozen | * | the output x<firmness: firm, doneness: done, firmness: firm> writes the axis firmness twice, NAM014 ["x", "firmness"] (S16), and debug definitions stops at the error
+- Changed output: tests/golden/argcheck/serve-duplicate.ozen | * | a serve block written twice is NAM014 ["dinner", "main"] at the block, not duplicateDefinition (D11, S36)
+- Changed output: tests/golden/config/severity-same-list.ozen --options today | * | deny: [unended, unended] repeats an item of a set-like list, NAM014 ["Options", "unended"] (D10, S84)
+- Changed output: tests/golden/control/untaken-annotation.ozen --entry main | * | @useWithin twice on one let is NAM014 (D12, S37)
+- Changed output: tests/golden/control/untaken-checks.ozen | * | the named argument written twice is reported by the walk while the project loads (D8, S20), so debug definitions, debug entry and render stop at the error; check is unchanged
+- Changed output: tests/golden/defs/annotation-forms.ozen | * | @vessel twice and @useWithin twice on one target are NAM014 (D12, S37)
+- Changed output: tests/golden/defs/annotation-targets.ozen | * | @serveWithin and @frozen on one let are two of the serving group, NAM014 beside the annotationTarget of the wrong target (D12, S38)
+- Changed output: tests/golden/defs/fields-forms.ozen | * | axes and props written as a field and as a section are one key written twice, NAM014 (S75)
+- Changed output: tests/golden/dish/unknown-field.ozen | * | liquid written bare and as liquid: true is one field written twice, NAM014 ["Soup", "liquid"] (S10, S75)
+- Changed output: tests/golden/duplicates/annotations.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/axis-values.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/bundle-header.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/calibration.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/calls.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/checks.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/concentration.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/constructs.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/constructs.ozen --kitchen home | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/constructs.ozen --options lunch | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/enum-values.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/estimates-properties.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-action.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-dish.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-ingredient-estimates.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-ingredient-heating.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-ingredient-props.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-ingredient.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-kind-props.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-kind.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-kitchen --kitchen home.ozen tea.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-kitchen home.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-package | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-part-props.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-part.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-source.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-trait.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-variant.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/fields-vessel.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/finer.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/imports.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/ingredients.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/kitchen-entries.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/let-names.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options --options opts.ozen --cooks 2 opts.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options --options opts.ozen --cooks 2 tea.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options --options opts.ozen opts.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options --options opts.ozen tea.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options opts.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/options tea.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/parameters.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/part-names.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/records.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/serve-blocks.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/set-lists.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/type-arguments.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/type-fields.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/duplicates/variants.ozen | * | NAM014 for a key written twice (D6, D8, P2-1): a golden of the one check, whose input the range start checks without the error
+- Changed output: tests/golden/estimates/evaporation-rate-faults | * | a key of evaporationRate written twice is NAM014, an error with the estimates on and off, not unknownEstimatesField (D13, S44)
+- Changed output: tests/golden/estimates/evaporation-rate-twice-reversed.ozen | * | a key of evaporationRate written twice is NAM014, an error, not unknownEstimatesField (D13, S44)
+- Changed output: tests/golden/estimates/evaporation-rate-twice.ozen | * | a key of evaporationRate written twice is NAM014, an error, not unknownEstimatesField (D13, S44)
+- Changed output: tests/golden/estimates/properties-twice.ozen | * | a key of riseTime written twice is NAM014, an error, not unknownEstimatesField (D13, S44)
+- Changed output: tests/golden/levels/duplicate-fixed plain.ozen | * | the named argument written twice is reported by the walk while the project loads (D8, S20), so debug definitions, debug entry and render stop at it as at minDoneness; check is unchanged
+- Changed output: tests/golden/names/arity-duplicate.ozen | * | the named argument written twice is reported by the walk while the project loads (D8, S20), so debug definitions, debug entry and render stop at the error; check is unchanged
+- Changed output: tests/golden/record/lines-bad.ozen | * | @lines twice is NAM014 ["broth", "lines"], not recordMark duplicate (D12, S40)
+- Changed output: tests/golden/record/mark-problems | * | @supplied twice is NAM014 ["pepper", "supplied"], not recordMark duplicate (D12, S40)
+- Changed output: tests/golden/record/marks-off-record.ozen | * | @lines and @supplied twice are NAM014 with the record checks off too, and the result an error (D12, S82)
+- Changed output: tests/golden/record/marks-off.ozen | * | @lines and @supplied twice are NAM014 with the record checks off too, and the result an error (D12, S82)
+- Changed output: tests/golden/record/supplied-twice.ozen | * | @supplied twice is NAM014 ["salt", "supplied"], not recordMark duplicate (D12, S40)
+- Changed output: tests/golden/silent/annotation-two-timings.ozen | * | two serving annotations on one plate, one through property whileHot, are NAM014, not annotationTarget (D12, S38, S81)
+- Changed output: tests/golden/silent/kitchen-entry.ozen | * | a kitchen's entry written twice, in one section or across two, is NAM014 ["home", ENTRY] at the entry, not duplicateDefinition (D11, S30)
+- Changed output: tests/golden/typeargs/value-arg-count.ozen | * | the named argument written twice is reported by the walk while the project loads (D8, S20), so debug definitions, debug entry and render stop at the error; check is unchanged
 
 ---
 
