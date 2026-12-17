@@ -92,6 +92,7 @@ typedef struct place {
   ozni_index decl;
   const field_key *row;
   const char *fields;
+  ozni_index child;
 } place;
 
 typedef struct key {
@@ -500,17 +501,34 @@ static void check_fields(const walk *w, const place *at) {
   }
 }
 
-static void visit(const walk *w, const place *at, uint32_t depth) {
-  if (w->pr->c->oom) {
-    return;
-  }
+static void check_place(const walk *w, const place *at) {
   check_rows(w, at);
   if (at->fields != nullptr && at->decl != 0) {
     check_fields(w, at);
   }
-  for (ozni_index c = depth < 256 ? nd(w, at->node)->first : 0; c != 0; c = nd(w, c)->next) {
-    place cp = enter(w, at, c);
-    visit(w, &cp, depth + 1);
+}
+
+// The walk keeps its own stack, one place for each node at most: a chain of operators or a nest of records can be
+// deeper than the C stack allows, and a walk that stopped at a depth would leave a key written twice unchecked.
+static void visit(const walk *w, place *stack, place top) {
+  uint32_t n = 0;
+  stack[0] = top;
+  stack[0].child = nd(w, top.node)->first;
+  check_place(w, &stack[0]);
+  while (!w->pr->c->oom) {
+    place *at = &stack[n];
+    if (at->child == 0) {
+      if (n == 0) {
+        return;
+      }
+      n--;
+      continue;
+    }
+    ozni_index c = at->child;
+    at->child = nd(w, c)->next;
+    stack[++n] = enter(w, at, c);
+    stack[n].child = nd(w, c)->first;
+    check_place(w, &stack[n]);
   }
 }
 
@@ -534,6 +552,16 @@ static bool composed(const ozni_project *pr, ozni_index file, ozni_index decl, b
 }
 
 void ozni_check_keys(ozni_project *pr, const bool *parsed) {
+  size_t most = 0;
+  for (ozni_index f = 0; f < pr->c->nsrcs; f++) {
+    size_t count = parsed[f] ? ozni_table_count(pr->asts[f].nodes) : 0;
+    most = count > most ? count : most;
+  }
+  place *stack = ozni_arena_alloc(pr->c->arena, (most + 1) * sizeof *stack);
+  if (stack == nullptr) {
+    pr->c->oom = true;
+    return;
+  }
   for (ozni_index f = 0; f < pr->c->nsrcs && !pr->c->oom; f++) {
     if (!parsed[f]) {
       continue;
@@ -543,8 +571,7 @@ void ozni_check_keys(ozni_project *pr, const bool *parsed) {
     bool seen_options = false;
     for (ozni_index d = nd(&w, w.ast->root)->first; d != 0 && !pr->c->oom; d = nd(&w, d)->next) {
       if (!composed(pr, f, d, &seen_options)) {
-        place p = enter(&w, &root, d);
-        visit(&w, &p, 1);
+        visit(&w, stack, enter(&w, &root, d));
       }
     }
   }
