@@ -524,7 +524,7 @@ ok bundle-estimates-off bundle_estimates_off
 
 repo=$work/repo
 mkdir -p "$repo" "$work/clean" "$work/bin"
-git -C "$root" archive HEAD core cli stdlib estimates reference/agents-template.md VERSION | tar -x -C "$repo"
+git -C "$root" archive HEAD core cli stdlib estimates VERSION | tar -x -C "$repo"
 git -C "$repo" init -q
 git -C "$repo" add -A
 git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -q -m snapshot

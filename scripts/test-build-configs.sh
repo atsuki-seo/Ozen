@@ -30,7 +30,7 @@ fixture() {
   local r=$1
   mkdir -p "$r/scripts"
   cp "$top/scripts/core-configs.txt" "$r/scripts/"
-  mkdir -p "$r/core/src" "$r/core/tests/unit/stdcheck" "$r/core/tests/oom" "$r/cli/src" "$r/stdlib/a" "$r/estimates" "$r/reference"
+  mkdir -p "$r/core/src" "$r/core/tests/unit/stdcheck" "$r/core/tests/oom" "$r/cli/src" "$r/stdlib/a" "$r/estimates"
   cp "$top/core/CMakeLists.txt" "$top/core/ozen.map" "$r/core/"
   cp "$top/core/src/stdembed.h" "$r/core/src/"
   printf '#include "stdembed.h"\nint recipe_build(void);\nint recipe_build(void) { return (int)ozni_std_file_count + (int)ozni_estimates_file_count; }\n' \
@@ -43,7 +43,7 @@ fixture() {
     > "$r/cli/src/main.c"
   printf 'int ozni_sarif(void);\nint ozni_sarif(void) { return 0; }\n' > "$r/cli/src/sarif.c"
   printf 'a\n' > "$r/stdlib/a/one.ozen"; printf 'b\n' > "$r/stdlib/two.ozen"; printf 'c\n' > "$r/estimates/three.ozen"
-  printf '# Agents\n' > "$r/reference/agents-template.md"
+  printf '# Agents\n' > "$r/cli/agents-template.md"
   printf '9.9.9\n' > "$r/VERSION"
 }
 

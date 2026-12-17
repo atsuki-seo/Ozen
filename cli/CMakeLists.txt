@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
-set(OZN_TEMPLATE ${CMAKE_CURRENT_SOURCE_DIR}/../reference/agents-template.md)
+set(OZN_TEMPLATE ${CMAKE_CURRENT_SOURCE_DIR}/agents-template.md)
 set(OZN_TEMPLATE_H ${CMAKE_CURRENT_BINARY_DIR}/gen/agents_template.h)
 add_custom_command(OUTPUT ${OZN_TEMPLATE_H}
   COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/gen

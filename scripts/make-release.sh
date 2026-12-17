@@ -48,6 +48,7 @@ native() {
     cp "$root/renderers/$f" "$d/renderers/$f"
   done
   cp -RL "$root/phrases" "$root/reference" "$d/"
+  cp "$root/cli/agents-template.md" "$d/"
   common "$d"
   pack_tar "$name"
 }

@@ -11,5 +11,5 @@ If this folder already has a CLAUDE.md, add the line @AGENTS.md to it." "init ou
 want "$(cat book/package.ozen)" 'package book {
   version: "0.1.0"
 }' "package.ozen"
-want "$(cat book/AGENTS.md)" "$(sed "s/@VERSION@/$version/g" "$root/reference/agents-template.md")" "AGENTS.md"
+want "$(cat book/AGENTS.md)" "$(sed "s/@VERSION@/$version/g" "$root/cli/agents-template.md")" "AGENTS.md"
 exit 0

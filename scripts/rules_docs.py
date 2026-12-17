@@ -168,7 +168,7 @@ def structure(r):
     r.none("run lines missing", len(runs), bad)
 
     names = sorted(os.listdir("reference")) if os.path.isdir("reference") else []
-    r.eq("reference names", "README.md agents-template.md ai-guide.md diagnostics.md estimates.md language.md std.md ",
+    r.eq("reference names", "README.md ai-guide.md diagnostics.md estimates.md language.md std.md ",
          "".join(n + " " for n in names))
     r.eq("guide markers", 2, len(matching("reference/language.md", r"^<!-- ai-guide:(begin|end) -->$")))
     site = text_lines("site/index.html")

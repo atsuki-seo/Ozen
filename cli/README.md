@@ -33,8 +33,8 @@ prints each slot of a recipe with its origin and positions, and `ozen check --fo
 
 `ozen init` starts a cookbook in `DIR` (created if missing) or in the current folder. The
 package name is the folder's name, or `NAME`. It writes `package.ozen` and an `AGENTS.md`
-that points AI agents to the [guide](../reference/ai-guide.md) of the installed version, and
-it never overwrites either file.
+that points AI agents to the [guide](../reference/ai-guide.md) of the installed version (the text of
+[agents-template.md](agents-template.md), built into `ozen`), and it never overwrites either file.
 
 ## Check levels
 
