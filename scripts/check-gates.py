@@ -443,7 +443,7 @@ def cmd_lists(repo):
             if not any(j == job and f == wf for _, j, f, _ in jobs):
                 findings.append("%s: job %s is not in ci/jobs.txt" % (wf, job))
     findings = list(dict.fromkeys(findings))
-    return len(order), "goals", findings
+    return len(order), "%d goals" % len(order), findings
 
 
 PATH_WORD = re.compile(r"[\w.+-]+(?:/[\w.+-]+)+")
@@ -480,20 +480,31 @@ def cmd_plans(repo):
         if not any(text in l for l in repo.lines(f)):
             findings.append("scripts/plan-deps-exceptions.txt:%d: matches no line of %s" % (i, f))
             continue
-        exceptions.append((f, text))
+        exceptions.append((i, f, text))
     tags = repo_tags(repo)
     files = sorted(reached(repo) - {"scripts/plan-deps-exceptions.txt"})
+    used = set()
+    excused = 0
     for f in files:
         seen = set()
         text = repo.read(f) or ""
         if f == TABLE:
             text = "\n".join("\t".join(line.split("\t")[4:]) for line in text.split("\n"))
         for what, line in plan_hits(text, tags):
-            if any(f == ef and t in line for ef, t in exceptions) or (what, f) in seen:
+            by = [i for i, ef, t in exceptions if f == ef and t in line]
+            if by:
+                used.update(by)
+                excused += 1
+                continue
+            if (what, f) in seen:
                 continue
             seen.add((what, f))
             findings.append("%s: %s" % (f, what))
-    return len(files), "files", findings
+    for i, f, _ in exceptions:
+        if i not in used:
+            findings.append("stale: scripts/plan-deps-exceptions.txt:%d: no line of %s that holds the text names a plan "
+                            "or a tag" % (i, f))
+    return len(files), "%d files, %d excused" % (len(files), excused), findings
 
 
 def job_uses_gh(repo, shell):
@@ -525,15 +536,18 @@ def workflow_exceptions(repo, findings):
 
 
 def swallowed(repo, findings):
-    """The findings of continue-on-error and of swallowed failures in every workflow; returns the count of jobs."""
+    """The findings of continue-on-error and of swallowed failures in every workflow; returns the count of jobs and
+    the count of lines the exceptions excused."""
     exceptions = workflow_exceptions(repo, findings)
     used = set()
     count = 0
+    excused = []
 
     def report(wf, job, line, message):
         for i, ewf, ejob, text in exceptions:
             if ewf == wf and ejob == job and text in line:
                 used.add(i)
+                excused.append(line)
                 return
         findings.append(message)
 
@@ -555,12 +569,12 @@ def swallowed(repo, findings):
     for i, _, _, _ in exceptions:
         if i not in used:
             findings.append("%s:%d: allows nothing" % (WORKFLOW_EXCEPTIONS, i))
-    return count
+    return count, len(excused)
 
 
 def cmd_workflows(repo):
     findings = []
-    count = swallowed(repo, findings)
+    count, excused = swallowed(repo, findings)
     listed = []
     for _, s in data_lines(repo, "ci/jobs.txt"):
         parts = s.split()
@@ -640,7 +654,7 @@ def cmd_workflows(repo):
             if n != 1:
                 findings.append("%s: %d steps run scripts/check-selftests.sh --job %s, want 1" % (job, n, job))
     findings = list(dict.fromkeys(findings))
-    return count, "jobs", findings
+    return count, "%d jobs, %d excused" % (count, excused), findings
 
 
 
@@ -719,7 +733,7 @@ def cmd_rules(repo):
             why = empty_true(cond, collection_names(func) if func else set())
             if why:
                 findings.append("%s:%d: a want over a collection without of= (%s)" % (rel, node.lineno, why))
-    return wants, "wants", findings
+    return wants, "%d wants" % wants, findings
 
 
 COMMANDS = {"lists": cmd_lists, "plans": cmd_plans, "rules": cmd_rules, "workflows": cmd_workflows}
@@ -738,10 +752,10 @@ def main():
             return 2
         root = out.stdout.strip()
     repo = Repo(os.path.abspath(root))
-    n, what, findings = COMMANDS[args.command](repo)
+    n, counts, findings = COMMANDS[args.command](repo)
     for f in findings:
         print(f)
-    print("%s: %d %s, %d findings" % (args.command, n, what, len(findings)))
+    print("%s: %s, %d findings" % (args.command, counts, len(findings)))
     return 0 if n > 0 and not findings else 1
 
 
