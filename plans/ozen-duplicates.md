@@ -415,6 +415,20 @@ checked.
   `estimates/cut-size-*`, so D13 moves `EST003`'s duplicate part only (re-decided); the estimates are `0.5.0`, which
   this plan leaves (D2); `G-DOCS-ONE-PLACE` and `G-DOCS-LINKS` hold the documents (a rule goes to `reference/`, not to
   `docs/concept.md`). No other fact of this section contradicts a decision of §2.
+- **Found by P1-1 and P1-2.** `check-gates.py lists` wants a goal of a plan gate to carry the plan's prefix, so the
+  lint's row is `G-DU-DUPLICATES` (gate `plan:plans/ozen-duplicates.md`) until P2-2 replaces it with
+  `G-CORE-DUPLICATES` at `lint` (D17, §5.1, P4-3's grep name the standing name). `OZNI_NODE_KINDS` has 102 kinds, not
+  95. `G-CORE-LIBC-CALLS` counts a macro no file defines as a call, so `core/src/defcheck.c` holds a `[[maybe_unused]]`
+  table `key_rows` of `keys.def`'s rows and `unkeyed_kinds` (the compiler refuses an unknown kind or rule); P2-2 moves
+  it to `keys.c`. `keys.def` has 42 rows of `OZNI_KEYS` (23 golden names) and 54 of `OZNI_UNKEYED`; a row's container
+  is its child's direct parent; `Record`/`Entry` are two rows told apart by their owner; `action.variant` is the field
+  table's `EACH`, not a row (the lint wants `fields-action`). The lint does not tell `ONCE` from `EACH` (a field needs
+  one `NAM014` line naming it). `G-CORE-UNIT-LIST` did not see a unit test missing from `tests.def`; `unit-list` now
+  wants every `test_` function of `core/tests/unit/*.c` listed (its case first). `debug fields` prints the 70 rows of
+  `fields.def` only, and neither debug mode takes a file, so the two goldens are folders (`args`, `expected.out`).
+  `reference/diagnostics.md` names the fixed table and marks `- Fixed: yes` (6 lines); `reference/ai-guide.md` does
+  not change. The language's two sentences on the fixed diagnostics are in the safety paragraph and after the
+  annotations' table.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release` in a
   worktree; the probes are the findings' inputs run again on that build (same outputs as the findings), and the
   audit's probes of the draft.
@@ -1326,6 +1340,13 @@ changes them) and the end. Facts found while working change §3, §4 and §5 dir
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0-2: push `5bbdbe5c` (the start); ci.yml run 50059106660 and agents.yml run 50059106741 succeeded.
+- Changed output: tests/golden/levels/duplicate-fixed --allow duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --allow by name keeps the error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/duplicate-fixed --allow NAM plain.ozen | * | NAM014 is fixed (D7, S5): --allow of its category keeps the error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/duplicate-fixed --warn duplicateArgument plain.ozen | * | NAM014 is fixed (D7, S5): --warn keeps the error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/duplicate-fixed --options relaxed.ozen plain.ozen | * | NAM014 is fixed (D7, S5): an options block's allow keeps the error and gives SAF002 at the start of the file
+- Changed output: tests/golden/levels/duplicate-fixed annotated.ozen | * | NAM014 is fixed (D7, S5): @allow, @expect and a property group keep the error and give SAF002 at each annotation
+- Changed output: tests/golden/packages/dependency-duplicate | * | NAM014 is fixed (D7, D15, S6): a dependency's NAM014 is shown to the project as an error
 
 ---
 
