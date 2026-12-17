@@ -69,7 +69,7 @@ def main():
         print(f"unexcused: {u}")
     for path, text in stale:
         print(f"stale: {path}: {text}")
-    print(f"unknowns: {sites} sites, {len(unexcused)} unexcused, {len(stale)} stale")
+    print(f"unknowns: {sites} sites, {sum(listed.values())} excused, {len(unexcused)} unexcused, {len(stale)} stale")
     return 0 if files and sites and not unexcused and not stale and not malformed else 1
 
 

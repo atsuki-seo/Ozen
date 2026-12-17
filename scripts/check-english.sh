@@ -82,5 +82,5 @@ for f in "${!is_ja[@]}"; do
 done
 
 files=$(git grep -Il -e '' | wc -l)
-echo "english: $files files, ${#allowed[@]} allowed, $findings findings"
+echo "english: $files files, ${#allowed[@]} excused, $findings findings"
 [ "$files" -ge 1 ] && [ "$findings" -eq 0 ]
