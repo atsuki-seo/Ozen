@@ -1,36 +1,46 @@
 error SAF004 allergen snack.ozen:9:5-9:42 args=["wheat", "plated"]: allergen
 result error errors=1 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:8:9-8:17 args=["diners", "TYP013"]: safety unknown
 error TYP013 axisValue deps/bakery/bread.ozen:9:32-9:37 args=["AllergenKind", "wheet"]: axis value
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity deps/bakery/bread.ozen:1:1-1:1 args=["axisValue"]: fixed severity
+error SAF008 safetyUnknown deps/bakery/bread.ozen:8:9-8:17 args=["diners", "TYP013"]: safety unknown
 error TYP013 axisValue deps/bakery/bread.ozen:9:32-9:37 args=["AllergenKind", "wheet"]: axis value
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:8:9-8:17 args=["diners", "TYP013"]: safety unknown
 error TYP013 axisValue deps/bakery/bread.ozen:9:32-9:37 args=["AllergenKind", "wheet"]: axis value
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:20:9-20:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type deps/bakery/bread.ozen:21:42-21:47 args=["Record", "Value"]: type
 error SAF004 allergen snack.ozen:9:5-9:42 args=["wheat", "plated"]: allergen
-result error errors=2 warnings=0 infos=0
+result error errors=3 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:23:9-23:15 args=["diners", "TYP015"]: safety unknown
 error TYP015 type deps/bakery/bread.ozen:24:11-24:39 args=["List", "Record"]: type
 error SAF004 allergen snack.ozen:9:5-9:42 args=["wheat", "plated"]: allergen
+result error errors=3 warnings=0 infos=0
+exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:26:9-26:17 args=["diners", "TYP024"]: safety unknown
+error TYP024 unstatedPlace deps/bakery/bread.ozen:27:31-27:41: unstated place
 result error errors=2 warnings=0 infos=0
 exit 1
-error TYP024 unstatedPlace deps/bakery/bread.ozen:27:31-27:41: unstated place
-result error errors=1 warnings=0 infos=0
-exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:29:9-29:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type deps/bakery/bread.ozen:30:31-30:43 args=["List", "Value"]: type
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:11:9-11:17 args=["diners", "NAM013"]: safety unknown
 error NAM013 unknownArgument deps/bakery/bread.ozen:12:20-12:36 args=["Diner", "allergy"]: unknown argument
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:14:9-14:13 args=["diners", "TYP015"]: safety unknown
 error TYP015 type deps/bakery/bread.ozen:15:31-15:36 args=["List", "Value"]: type
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
+error SAF008 safetyUnknown deps/bakery/bread.ozen:17:9-17:15 args=["diners", "TYP013"]: safety unknown
 error TYP013 axisValue deps/bakery/bread.ozen:18:26-18:31 args=["AllergenKind", "wheet"]: axis value
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1

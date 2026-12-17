@@ -1,0 +1,22 @@
+type House : Options {
+  guests: Count = 0
+}
+menu lunch(people: 1) {
+  let milk = buy Milk 200 ml
+  serve main {
+    plate perPerson on Bowl { milk }
+  }
+}
+options known {
+  diners: [Diner { allergies: [milk] }]
+}
+options misspelt {
+  diner: [Diner { allergies: [milk] }]
+}
+options misnamed {
+  diners: [Diner { allergy: [milk], alergies: [egg] }]
+}
+options typed : House {
+  guests: 1
+  diner: [Diner { allergies: [milk] }]
+}

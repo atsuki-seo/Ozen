@@ -1,6 +1,7 @@
 info ASM004 unlimitedEquipment diner-picks-sorts.ozen:2:6-2:12: unlimited equipment
 info ASM007 provisionalValue diner-picks-sorts.ozen:5:5-5:38 args=["plate"]: provisional value
+error SAF008 safetyUnknown diner-picks-sorts.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type diner-picks-sorts.ozen:9:27-9:28 args=["List", "Quantity"]: type
 error TYP015 type diner-picks-sorts.ozen:9:48-9:53 args=["Name", "Quantity"]: type
-result error errors=2 warnings=0 infos=2
+result error errors=3 warnings=0 infos=2
 exit 1

@@ -1,3 +1,4 @@
+error SAF008 safetyUnknown typed-options-servings.ozen:9:9-9:14 args=["diners", "TYP015"]: safety unknown
 warning TYP900 lowest typed-options-servings.ozen:9:9-9:14: lowest
 error TYP015 type typed-options-servings.ozen:12:12-12:15 args=["Record", "Definition"]: type
 error TYP015 type typed-options-servings.ozen:12:17-12:22 args=["Record", "Definition"]: type
@@ -6,5 +7,5 @@ info ASM002 noPlating typed-options-servings.ozen:15:8-15:13 args=["gohan"]: no 
 info ASM004 unlimitedEquipment typed-options-servings.ozen:15:8-15:13: unlimited equipment
 info ASM007 provisionalValue typed-options-servings.ozen:19:16-19:26 args=["wash"]: provisional value
 error SAF001 undercooked typed-options-servings.ozen:19:16-19:26 args=["Rice", "raw"]: undercooked
-result error errors=4 warnings=1 infos=3
+result error errors=5 warnings=1 infos=3
 exit 1

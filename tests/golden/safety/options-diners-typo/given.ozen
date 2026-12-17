@@ -1,0 +1,3 @@
+options given {
+  diner: [Diner { allergies: [milk] }]
+}

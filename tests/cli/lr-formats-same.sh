@@ -155,6 +155,6 @@ recipe gohan {
 OZEN
 
 same check --options typo gohan.ozen
-want "$(diags text check --options typo gohan.ozen)" "$(printf '%s\n%s' 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' 'SCH003 gohan.ozen:20:16-20:47 ["cookRice", "microwave", "cooker", "earlier"]')" "check --options typo"
+want "$(diags text check --options typo gohan.ozen)" "$(printf '%s\n%s\n%s' 'NAM013 gohan.ozen:12:3-12:13 ["Options", "serving"]' 'SAF008 gohan.ozen:10:9-10:13 ["diners", "NAM013"]' 'SCH003 gohan.ozen:20:16-20:47 ["cookRice", "microwave", "cooker", "earlier"]')" "check --options typo"
 same check --kitchen home gohan.ozen
 want "$(diags text check --kitchen home gohan.ozen)" "" "check --kitchen home"

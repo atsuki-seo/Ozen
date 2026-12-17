@@ -1,22 +1,27 @@
+error SAF008 safetyUnknown diner-allergy-vague.ozen:17:9-17:17 args=["diners", "TYP024"]: safety unknown
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
-result error errors=1 warnings=0 infos=0
+result error errors=2 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity diner-allergy-vague.ozen:1:1-1:1 args=["unstatedPlace"]: fixed severity
+error SAF008 safetyUnknown diner-allergy-vague.ozen:17:9-17:17 args=["diners", "TYP024"]: safety unknown
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity diner-allergy-vague.ozen:1:1-1:1 args=["TYP"]: fixed severity
+error SAF008 safetyUnknown diner-allergy-vague.ozen:17:9-17:17 args=["diners", "TYP024"]: safety unknown
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
-result error errors=1 warnings=0 infos=1
+result error errors=2 warnings=0 infos=1
 exit 1
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
+error SAF008 safetyUnknown diner-allergy-vague.ozen:20:9-20:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type diner-allergy-vague.ozen:21:31-21:43 args=["List", "Value"]: type
-result error errors=2 warnings=0 infos=0
+result error errors=3 warnings=0 infos=0
 exit 1
 info SAF002 fixedSeverity diner-allergy-vague.ozen:1:1-1:1 args=["type"]: fixed severity
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
+error SAF008 safetyUnknown diner-allergy-vague.ozen:20:9-20:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type diner-allergy-vague.ozen:21:31-21:43 args=["List", "Value"]: type
-result error errors=2 warnings=0 infos=1
+result error errors=3 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity diner-allergy-vague.ozen:1:1-1:1 args=["axisValue"]: fixed severity
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
@@ -25,6 +30,7 @@ result error errors=2 warnings=0 infos=1
 exit 1
 info SAF002 fixedSeverity diner-allergy-vague.ozen:1:1-1:1 args=["type"]: fixed severity
 error TYP024 unstatedPlace diner-allergy-vague.ozen:18:31-18:41: unstated place
+error SAF008 safetyUnknown diner-allergy-vague.ozen:20:9-20:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type diner-allergy-vague.ozen:21:31-21:43 args=["List", "Value"]: type
-result error errors=2 warnings=0 infos=1
+result error errors=3 warnings=0 infos=1
 exit 1

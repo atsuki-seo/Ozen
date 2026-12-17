@@ -1,5 +1,6 @@
 info ASM004 unlimitedEquipment pick-undefined.ozen:8:6-8:11: unlimited equipment
 info ASM007 provisionalValue pick-undefined.ozen:11:5-11:44 args=["plate"]: provisional value
+error SAF008 safetyUnknown pick-undefined.ozen:14:9-14:14 args=["diners", "NAM001"]: safety unknown
 error NAM001 undefined pick-undefined.ozen:15:28-15:34 args=["nosuch"]: undefined
-result error errors=1 warnings=0 infos=2
+result error errors=2 warnings=0 infos=2
 exit 1

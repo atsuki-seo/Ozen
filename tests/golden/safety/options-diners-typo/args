@@ -1,0 +1,8 @@
+check --options known main.ozen
+check --options misspelt main.ozen
+check --options misspelt --allow unknownArgument main.ozen
+check --options misnamed main.ozen
+check --options misnamed --allow unknownArgument main.ozen
+check --options typed --allow unknownArgument main.ozen
+check --options given.ozen --allow unknownArgument main.ozen
+check --options misspelt --allow NAM --allow SAF main.ozen

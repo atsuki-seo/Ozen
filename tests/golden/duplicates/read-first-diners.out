@@ -2,14 +2,16 @@ info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: pr
 info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: unlimited equipment
 info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: provisional value
 error SAF004 allergen read-first-diners.ozen:13:5-13:39 args=["milk", "drink"]: allergen
+error SAF008 safetyUnknown read-first-diners.ozen:16:9-16:22 args=["diners", "NAM014"]: safety unknown
 error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: duplicate argument
 error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: duplicate argument
-result error errors=3 warnings=0 infos=3
+result error errors=4 warnings=0 infos=3
 exit 1
 info ASM007 provisionalValue read-first-diners.ozen:8:17-8:38 args=["blend"]: provisional value
 info ASM004 unlimitedEquipment read-first-diners.ozen:10:6-10:11: unlimited equipment
 info ASM007 provisionalValue read-first-diners.ozen:13:5-13:39 args=["plate"]: provisional value
 error NAM014 duplicateArgument read-first-diners.ozen:18:3-18:21 args=["Options", "diners"]: duplicate argument
+error SAF008 safetyUnknown read-first-diners.ozen:20:9-20:23 args=["diners", "NAM014"]: safety unknown
 error NAM014 duplicateArgument read-first-diners.ozen:22:3-22:40 args=["Options", "diners"]: duplicate argument
-result error errors=2 warnings=0 infos=3
+result error errors=3 warnings=0 infos=3
 exit 1

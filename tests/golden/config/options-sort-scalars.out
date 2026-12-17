@@ -1,8 +1,9 @@
 error SAF001 undercooked options-sort-scalars.ozen:6:16-6:28 args=["Rice", "raw"]: undercooked
+error SAF008 safetyUnknown options-sort-scalars.ozen:8:9-8:14 args=["diners", "TYP015"]: safety unknown
 error TYP015 type options-sort-scalars.ozen:9:10-9:15 args=["Quantity", "String"]: type
 error TYP015 type options-sort-scalars.ozen:10:13-10:17 args=["Quantity", "Value"]: type
 error TYP015 type options-sort-scalars.ozen:11:12-11:18 args=["Quantity", "String"]: type
 error TYP015 type options-sort-scalars.ozen:12:11-12:12 args=["List", "Quantity"]: type
 error TYP015 type options-sort-scalars.ozen:13:9-13:16 args=["List", "Value"]: type
-result error errors=6 warnings=0 infos=0
+result error errors=7 warnings=0 infos=0
 exit 1

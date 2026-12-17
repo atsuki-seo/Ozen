@@ -1,5 +1,6 @@
 info ASM004 unlimitedEquipment allergy-undefined-record-fields.ozen:2:6-2:12: unlimited equipment
 info ASM007 provisionalValue allergy-undefined-record-fields.ozen:5:5-5:38 args=["plate"]: provisional value
+error SAF008 safetyUnknown allergy-undefined-record-fields.ozen:8:9-8:14 args=["diners", "NAM001"]: safety unknown
 error NAM001 undefined allergy-undefined-record-fields.ozen:9:22-9:28 args=["Person"]: undefined
-result error errors=1 warnings=0 infos=2
+result error errors=2 warnings=0 infos=2
 exit 1

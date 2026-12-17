@@ -1,9 +1,10 @@
 info ASM004 unlimitedEquipment pick-kind.ozen:10:6-10:11: unlimited equipment
 info ASM007 provisionalValue pick-kind.ozen:13:5-13:44 args=["plate"]: provisional value
+error SAF008 safetyUnknown pick-kind.ozen:16:9-16:14 args=["diners", "TYP013"]: safety unknown
 error TYP013 axisValue pick-kind.ozen:17:28-17:33 args=["Pick", "lunch"]: axis value
 error TYP013 axisValue pick-kind.ozen:17:54-17:63 args=["Pick", "FlatPlate"]: axis value
 error TYP013 axisValue pick-kind.ozen:17:84-17:89 args=["Pick", "Stove"]: axis value
 error TYP013 axisValue pick-kind.ozen:17:110-17:116 args=["Pick", "Liquid"]: axis value
 error TYP013 axisValue pick-kind.ozen:17:137-17:142 args=["Pick", "Curry"]: axis value
-result error errors=5 warnings=0 infos=2
+result error errors=6 warnings=0 infos=2
 exit 1

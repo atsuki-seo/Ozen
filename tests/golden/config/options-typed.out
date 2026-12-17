@@ -1,3 +1,4 @@
+error SAF008 safetyUnknown options-typed.ozen:8:9-8:14 args=["diners", "NAM013"]: safety unknown
 warning OZN901 crew options-typed.ozen:8:9-8:14: crew
 warning OZN902 hot options-typed.ozen:8:9-8:14: hot
 error NAM013 unknownArgument options-typed.ozen:11:3-11:13 args=["MyOptions", "serving"]: unknown argument
@@ -5,7 +6,7 @@ info ASM002 noPlating options-typed.ozen:16:8-16:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment options-typed.ozen:16:8-16:13: unlimited equipment
 info ASM005 defaultServings options-typed.ozen:16:8-16:13 args=["2"]: default servings
 info ASM007 provisionalValue options-typed.ozen:20:16-20:30 args=["peel"]: provisional value
-result error errors=1 warnings=2 infos=4
+result error errors=2 warnings=2 infos=4
 exit 1
 info ASM002 noPlating options-typed.ozen:16:8-16:13 args=["gohan"]: no plating
 info ASM004 unlimitedEquipment options-typed.ozen:16:8-16:13: unlimited equipment
