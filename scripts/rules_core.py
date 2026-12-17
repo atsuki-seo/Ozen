@@ -42,10 +42,13 @@ def arena_access(r):
 
 
 def determinism(r):
+    # G-CORE-GOLDEN compares every run of tests/golden with its expected output in all four configurations, so
+    # those inputs are already the same in all four; the samples have no expected output.
+    jobs = str(os.cpu_count() or 1)
     digests = []
     for c in CCFGS:
         for _ in range(2):
-            out, st, err = stdout_of(["scripts/digest.sh", "build/%s/ozen" % c, "tests/golden", "samples"])
+            out, st, err = stdout_of(["scripts/digest.sh", "build/%s/ozen" % c, "samples", "--jobs", jobs])
             if st != 0:
                 r.want("digest of %s" % c, False, "exit %d: %s" % (st, err.strip()[:200]))
             digests += [l for l in out.split("\n") if l != ""]
