@@ -1,0 +1,10 @@
+error NAM014 duplicateArgument read-first-doneness.ozen:4:44-4:58 args=["Hamhock", "doneness"]: duplicate argument
+error NAM014 duplicateArgument read-first-doneness.ozen:11:45-11:58 args=["Hamshank", "doneness"]: duplicate argument
+info SCH009 criticalPath read-first-doneness.ozen:16:8-16:16 args=["180 s"]: critical path
+error SAF001 undercooked read-first-doneness.ozen:20:16-20:38 args=["Hamhock", "raw"]: undercooked
+info SCH009 criticalPath read-first-doneness.ozen:22:8-22:18 args=["180 s"]: critical path
+info SCH009 criticalPath read-first-doneness.ozen:28:8-28:20 args=["180 s"]: critical path
+error NAM014 duplicateArgument read-first-doneness.ozen:30:37-30:51 args=["Chicken", "doneness"]: duplicate argument
+error SAF001 undercooked read-first-doneness.ozen:32:16-32:42 args=["Chicken", "raw"]: undercooked
+result error errors=5 warnings=0 infos=3
+exit 1

@@ -1,0 +1,8 @@
+error NAM014 duplicateArgument read-first-concentration.ozen:4:33-4:45 args=["SaltyBroth", "Salt"]: duplicate argument
+error NAM014 duplicateArgument read-first-concentration.ozen:9:3-9:33 args=["PlainBroth", "concentration"]: duplicate argument
+info SCH009 criticalPath read-first-concentration.ozen:11:8-11:18 args=["0 s"]: critical path
+error TYP041 concentrationMismatch read-first-concentration.ozen:11:22-11:32 args=["saltyBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: concentration mismatch
+info SCH009 criticalPath read-first-concentration.ozen:18:8-18:18 args=["0 s"]: critical path
+error TYP041 concentrationMismatch read-first-concentration.ozen:18:22-18:32 args=["plainBroth", "Salt", "1..2 %", "0.744..0.748 %", "definite"]: concentration mismatch
+result error errors=4 warnings=0 infos=2
+exit 1

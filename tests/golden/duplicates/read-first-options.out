@@ -1,0 +1,9 @@
+schedule twoPots level=1 cooks=1
+  0..600 (300) %2 boilWater unattended
+  0..600 (300) %4 boilWater unattended
+  600..630 (606) %5 discard by cook1
+  630..660 (636) %6 discard by cook1
+  total 660
+error NAM014 duplicateArgument read-first-options.ozen:4:3-4:11 args=["Options", "cooks"]: duplicate argument
+result error errors=1 warnings=0 infos=0
+exit 1

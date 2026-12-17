@@ -1,0 +1,15 @@
+// args: debug schedule --options lunch
+options lunch {
+  cooks: 1
+  cooks: 2
+}
+recipe twoPots {
+  ingredients {
+    water: Water 500 ml
+    rinse: Water 500 ml
+  }
+  let boiled = water |> boilWater
+  let heated = rinse |> boilWater
+  discard(boiled)
+  discard(heated)
+}

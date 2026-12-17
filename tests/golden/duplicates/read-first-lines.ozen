@@ -1,0 +1,9 @@
+// args: check
+recipe onionStew {
+  ingredients {
+    onion: 1 pcs
+    carrot: 1 pcs
+    onion: 1 pcs
+  }
+  let mixed = mix([onion, carrot])
+}

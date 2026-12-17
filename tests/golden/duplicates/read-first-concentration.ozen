@@ -1,0 +1,24 @@
+// args: check
+dish SaltyBroth {
+  liquid: true
+  concentration { Salt: 1..2 %, Salt: 3..4 % }
+}
+dish PlainBroth {
+  liquid: true
+  concentration { Salt: 1..2 % }
+  concentration { Salt: 3..4 % }
+}
+recipe saltyBroth -> SaltyBroth {
+  ingredients {
+    water: 400 ml
+    salt: 3 g
+  }
+  let cooked = combine([water, salt])
+}
+recipe plainBroth -> PlainBroth {
+  ingredients {
+    water: 400 ml
+    salt: 3 g
+  }
+  let cooked = combine([water, salt])
+}

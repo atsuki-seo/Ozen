@@ -1,0 +1,33 @@
+// args: check
+ingredient Hamhock : Meat, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { doneness: raw, temp: chilled, doneness: done }
+  props {
+    minDoneness: done
+  }
+}
+ingredient Hamshank : Meat, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: chilled, doneness: raw }
+  props {
+    minDoneness: done
+  }
+}
+recipe hamPlate {
+  ingredients {
+    ham: Hamhock 200 g
+  }
+  let sliced = cut(ham, style: slice)
+}
+recipe shankPlate {
+  ingredients {
+    shank: Hamshank 200 g
+  }
+  let sliced = cut(shank, style: slice)
+}
+recipe chickenPlate {
+  ingredients {
+    chicken: Chicken<doneness: raw, doneness: done> 200 g
+  }
+  let sliced = cut(chicken, style: slice)
+}
