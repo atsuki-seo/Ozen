@@ -1,8 +1,16 @@
 # The Ozen renderer
 
-`renderers/` turns the JSON result into a recipe text, a schedule with a Gantt chart,
-a shopping list, a self-contained HTML page with print styles, a book of all entries,
-and a settings form generated from the type definitions.
+`renderers/` turns the JSON result into text and HTML. `ozen render --kind KIND` gives one
+of five kinds:
+
+- `recipe`: a recipe text;
+- `schedule`: a schedule with a Gantt chart;
+- `shopping`: a shopping list;
+- `html`: a self-contained HTML page with print styles (the default);
+- `settings`: a settings form generated from the type definitions.
+
+`renderers/tools/render-all.mjs`, which the gates use to render the samples, also writes a
+book for each sample: one HTML page of every entry of the sample. `ozen render` gives no book.
 
 It is JavaScript with no build step, uses Mozilla's Fluent
 ([`renderers/vendor/fluent-bundle/`](vendor/fluent-bundle/)) for the phrases, and runs

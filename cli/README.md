@@ -21,7 +21,8 @@ ozen debug std-check                    # the definition checks over the embedde
 ```
 
 `ozen --help` (or `-h`) prints this usage to standard output and exits 0; a command it does not
-know prints the usage to standard error and exits 2. The flags `--kind`, `--lang`, `--dialect`
+know prints the usage to standard error and exits 2. `ozen --version` prints `ozen` and the
+version. The flags `--kind`, `--lang`, `--dialect`
 and `--stage` belong to `render`, and `--output` (`-o`) to `render`, `bundle` and `unbundle`:
 given to another command, they are refused with exit 2 instead of being ignored.
 
@@ -38,8 +39,8 @@ that points AI agents to the [guide](../reference/ai-guide.md) of the installed 
 
 ## Check levels
 
-A kitchen spec (`-k`) and today's conditions (`--options`, or `-s`, `-c`, `-t`) deepen
-the check from a recipe alone (level 0) to today's conditions (level 1) and a kitchen with a
+A kitchen spec (`-k`, `--kitchen`) and today's conditions (`--options`, or `-s`
+`--servings`, `-c` `--cooks`, `-t` `--serve-at`) deepen the check from a recipe alone (level 0) to today's conditions (level 1) and a kitchen with a
 full schedule (level 2).
 For example, with these two files:
 
@@ -125,6 +126,63 @@ block and the condition flags, each as an `options` block.
 stage, which reads the package `estimates`. With it off, the checks of the language report the
 same, and `check`, `build`, and `render` record `"on": false` in the `estimates` field of the
 result JSON.
+
+## Output flags
+
+`--format text|json|sarif` chooses the form of the diagnostics of `check`: one line each and a
+result line (the default), the result JSON, or SARIF. `ozen build --format sarif` also writes
+`diagnostics.sarif` beside each entry's `diagnostics.json`.
+
+`--emit LIST` adds sections to the result JSON of `ozen check --format json`, one for each
+value of the list, separated by commas; a value not in this table is refused with exit 2. On
+SARIF, on text output and on other commands it changes nothing.
+
+| Value | Key it adds |
+| --- | --- |
+| `ir` | `ir` |
+| `schedule` | `schedules` |
+| `steps` | `steps` |
+| `signatures` | `signatures` |
+| `definitions` | `definitions` |
+| `types` | `types` |
+| `record` | `record` |
+
+`--fixes` adds the fixes the compiler proposes to each diagnostic line of the text output, as
+`fixes=[...]` before the message; the result JSON and SARIF always carry them. It acts on
+`check` and on the `debug` modes that print diagnostics. With this recipe, whose water has not
+boiled:
+
+<!-- file: potatoes.ozen -->
+```ozen
+recipe potatoes(servings: 2) {
+  ingredients {
+    potato: 1 pcs per serving
+    water: Water 1 L
+  }
+  let boiled = potato |> peel |> boil(water, 15 min)
+}
+```
+
+`ozen check --fixes potatoes.ozen` prints:
+
+<!-- run: ozen check --fixes potatoes.ozen -->
+```text
+info SCH009 criticalPath potatoes.ozen:1:8-1:16 args=["1020 s"]: critical path
+error TYP006 stateRequired potatoes.ozen:6:39-6:44 args=["boil", "water", "water"] fixes=["boilWater(water)"]: state required
+result error errors=1 warnings=0 infos=1
+```
+
+Four limits bound the work of one run; past one, the run reports the error of its row:
+
+| Flag | What it bounds | Default | Error |
+| --- | --- | --- | --- |
+| `--max-input-bytes N` | the size of a source file, in bytes | 1048576 | `inputTooLarge` (SYN010) |
+| `--max-depth N` | the depth of nesting and of evaluation | 256 | `nestingTooDeep` (SYN011), `depthExceeded` (MAC002) |
+| `--max-nodes N` | the nodes the compiler builds | 100000 | `nodeLimit` (MAC003) |
+| `--max-steps N` | the steps of evaluation | 1000000 | `fuelExhausted` (MAC001) |
+
+`--fail-alloc-at N` makes the `N`th allocation fail. It is a hook for the tests of the paths
+that run out of memory, not a flag for use.
 
 ## Bundles
 
