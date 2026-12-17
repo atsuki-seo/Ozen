@@ -338,6 +338,76 @@ def estimates_docs(r):
                         if not re.search(r"\b%s\b" % p, text)])
 
 
+def flag_rows(path="cli/src/main.c"):
+    """The (flag, value) of each row of flag_rows, value None when the row takes none."""
+    text = rulelib.read(path, "")
+    body = text.split("flag_rows[] = {", 1)[1].split("\n};", 1)[0] if "flag_rows[] = {" in text else ""
+    return [(m.group(1), m.group(2)) for m in
+            re.finditer(r'\{\s*(?:nullptr|"[^"]*"),\s*"(--[a-z-]+)",\s*(?:nullptr|"[^"]*"),\s*(?:nullptr|"([^"]*)")', body)]
+
+
+def annotation_targets(path="core/src/annotations.def"):
+    """The descriptions of the targets by name, and the targets of each annotation by name."""
+    text = rulelib.read(path, "")
+    described = dict(re.findall(r'^OZNI_TARGET\((\w+), "([^"]+)"\)', text, re.M))
+    targets = {m.group(1): set(re.findall(r"\bON_(\w+)", m.group(2)))
+               for m in re.finditer(r'^OZNI_ANNOTATION\("(\w+)"(.*?)(?=^OZNI_|\Z)', text, re.M | re.S)}
+    return described, targets
+
+
+def one_place_names(r):
+    """The names the code holds are the names the documents give: the reserved words of core/src/lex.c are the
+    backticked words of the section "Reserved words" of reference/language.md, both ways; cli/README.md names each flag
+    of flag_rows and each value of core/src/emit.def on one line with its JSON key; renderers/README.md names each
+    value of --kind; each @name of reference/language.md is a built-in annotation or a property of the std, the
+    estimates or an example of the file; and a row of its table of annotations names no target the annotation lacks."""
+    lex = rulelib.read("core/src/lex.c", "")
+    body = lex.split("reserved[] = {", 1)[1].split("};", 1)[0] if "reserved[] = {" in lex else ""
+    reserved = re.findall(r'"([^"]+)"', body)
+    words = [w for l in section("## Reserved words", "reference/language.md") for w in re.findall(r"`([a-z]+)`", l)]
+    r.none("reserved words of core/src/lex.c missing from reference/language.md", len(reserved),
+           [w for w in reserved if w not in words])
+    r.none("words of reference/language.md's reserved words that core/src/lex.c does not reserve", len(words),
+           [w for w in words if w not in reserved])
+
+    cli = rulelib.read("cli/README.md", "")
+    rows = flag_rows()
+    r.none("flags of flag_rows missing from cli/README.md", len(rows),
+           [f for f, _ in rows if not re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(f), cli)])
+    emits = re.findall(r'^OZNI_EMIT\((\w+), *[0-9]+, *"([^"]+)"\)', rulelib.read("core/src/emit.def", ""), re.M)
+    r.none("values of --emit without a line of cli/README.md that names their JSON key", len(emits),
+           ["%s (%s)" % (v, k) for v, k in emits
+            if not any("`%s`" % v in l and "`%s`" % k in l for l in cli.split("\n"))])
+    kinds = [k for f, v in rows if f == "--kind" and v for k in v.split("|")]
+    renderers = rulelib.read("renderers/README.md", "")
+    r.none("values of --kind missing from renderers/README.md", len(kinds),
+           [k for k in kinds if "`%s`" % k not in renderers])
+
+    language = rulelib.read("reference/language.md", "")
+    described, targets = annotation_targets()
+    examples = "\n".join(re.findall(r"^```ozen\n(.*?)^```$", language, re.M | re.S))
+    sources = "\n".join(rulelib.read(f, "") for f in rulelib.tracked(["stdlib/*.ozen", "estimates/*.ozen"]))
+    defined = set(targets) | set(re.findall(r"^\s*property\s+([A-Za-z]\w*)", sources + "\n" + examples, re.M))
+    named = sorted(set(re.findall(r"(?<![\w@.-])@([a-z][A-Za-z]*)\b", language)))
+    r.none("annotations of reference/language.md that are neither built in nor a property", len(named),
+           ["@" + a for a in named if a not in defined])
+    table = [l.split("|") for l in language.split("\n") if l.startswith("| `@")]
+    wrong = []
+    for cells in table:
+        attached = cells[2].replace("`", "").lower() if len(cells) > 2 else ""
+        found = set()
+        for name, text in sorted(described.items(), key=lambda d: -len(d[1])):
+            rx = re.compile(r"(?<![a-z])%s(?![a-z])" % re.escape(text))
+            if rx.search(attached):
+                found.add(name)
+                attached = rx.sub(" ", attached)
+        for a in re.findall(r"`@([a-z][A-Za-z]*)", cells[1]):
+            on = targets.get(a, set())
+            wrong += ["@%s: %s" % (a, described[t]) for t in sorted(found) if "ANY" not in on and t not in on]
+    r.none("targets that a row of reference/language.md's annotations names and core/src/annotations.def does not "
+           "allow", len(table), wrong)
+
+
 COMMANDS = {
     "claudemd": claudemd,
     "links": links,
@@ -351,6 +421,7 @@ COMMANDS = {
     "min-doneness-table": min_doneness_table,
     "std-check-codes": std_check_codes,
     "estimates-docs": estimates_docs,
+    "one-place-names": one_place_names,
 }
 
 if __name__ == "__main__":
