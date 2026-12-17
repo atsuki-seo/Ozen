@@ -153,8 +153,8 @@ one-place-concept`, its second row, keeps [docs/concept.md](concept.md) to reaso
 checked examples: no table, no fence but `` ```ozen `` and `` ```text ``, each `ozen` block
 followed by its output, which a row of `G-DOCS-EXAMPLES` runs, and no diagnostic code outside a
 `text` block; and `estimates/README.md` names no diagnostic code. `scripts/rules_docs.py links`
-(`G-DOCS-LINKS`) wants each link of the READMEs, `CONTRIBUTING.md` and `docs/*.md` to reach a
-tracked file, and its anchor a heading of that file.
+(`G-DOCS-LINKS`) wants each link of the READMEs, `CONTRIBUTING.md`, `docs/*.md` and
+`reference/*.md` to reach a tracked file, and its anchor a heading of that file.
 
 A change that must not change any output, such as a move between files, is checked with
 `scripts/compare-outputs.py`: `scripts/build-plain.sh REV DIR` builds the command of a

@@ -97,7 +97,7 @@ def anchors(path):
 
 def links(r):
     found = []
-    for f in DOCS + rulelib.tracked("docs/*.md"):
+    for f in DOCS + rulelib.tracked(["docs/*.md", "reference/*.md"]):
         for line in text_lines(f):
             for m in re.findall(r"\]\([^)]+\)", line):
                 target = re.sub(r" .*$", "", re.sub(r"\)$", "", re.sub(r"^\]\(", "", m)))
