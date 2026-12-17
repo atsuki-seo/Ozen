@@ -358,6 +358,15 @@ printf 'g/b.ozen --max-nodes 50 | check.json | allocations\ng/b.ozen --max-nodes
 compare "$work/twice.out" --changed "$work/twice" "$work/ref" "$work/alloc" g s
 ok key-twice has_line "$work/twice.out" "changed: line 2: g/b.ozen --max-nodes 50 | check.json is written twice"
 ok key-twice-status status_is "$work/twice.out" 1
+fake ctxexact 'case "$*" in
+  "check --kitchen home a.ozen"|"check --format json --max-nodes 50 b.ozen") echo other ;;
+  *) echo "args: $*" ;;
+esac'
+printf 'g/a.ozen --kitchen home | * | the kitchen run changes\ng/b.ozen --max-nodes 50 | check.json | allocations\n' \
+  > "$work/ctxplain"
+compare "$work/ctxplain.out" --changed "$work/ctxplain" "$work/ref" "$work/ctxexact" g s
+ok context-star-plain-ok sh -c '! grep -q "^changed: " "$1"' - "$work/ctxplain.out"
+ok context-star-plain-ok-status status_is "$work/ctxplain.out" 0
 
 # same-diff lines: every run the line takes differs as the first one does, in the order of context and path
 defs_fake() {
@@ -384,6 +393,9 @@ ok same-diff-other-status status_is "$work/sdother.out" 1
 compare "$work/sdstatus.out" --changed "$work/samediff" "$work/sdbase" "$work/sdstatus" g s
 ok same-diff-status has_line "$work/sdstatus.out" "differ: g/b.ozen --max-nodes 50 | check.emit-definitions"
 ok same-diff-status-count last_is "$work/sdstatus.out" ' 1 differ, 4 allowed, 0 stale, '
+compare "$work/sdstale.out" --changed "$work/samediff" "$work/sdbase" "$work/sdbase" g s
+ok same-diff-stale has_line "$work/sdstale.out" "stale: * | check.emit-definitions"
+ok same-diff-stale-status status_is "$work/sdstale.out" 1
 # The runs are listed with g/a.ozen --kitchen home before g/a.ozen, and the run of g/a.ozen ends last: the first run
 # is g/a.ozen all the same, so the four others differ from it.
 compare "$work/sdorder4.out" --changed "$work/samediff" "$work/sdbase" "$work/sdorder" g s
