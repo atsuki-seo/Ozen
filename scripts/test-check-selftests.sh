@@ -82,6 +82,10 @@ expect stale-selftest-exceptions-not-runnable "$(exc_repo 'coverage scripts/test
   "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 excused, 1 failed, 0 skipped" 1
 expect stale-selftest-exceptions-empty-input "$(exc_repo 'empty-input scripts/test-check-a.sh frozen but it has the case')" \
   "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 excused, 1 failed, 0 skipped" 1
+r=$(exc_repo 'empty-input scripts/run-b.sh frozen but no line tests with it')
+sed -i 's/empty-input/nothing/' "$r/scripts/run-b.sh"
+expect stale-selftest-exceptions-empty-input-not-a-test "$r" \
+  "selftests: 2 scripts, 1 without test, 0 without empty-input, 0 excused, 1 failed, 0 skipped" 1
 r=$(exc_repo 'coverage scripts/run-b.sh helper runs the fixture')
 git -C "$r" add -A
 msgs=$("$checker" --root "$r" 2>&1 >/dev/null || true)
