@@ -287,7 +287,7 @@ by hand; the push-class jobs run then too. The tag-class job runs on a release t
 - `oom-1`, `oom-2` (push): `G-CORE-OOM` on the sanitized gcc build, each on half of the golden inputs (`OZEN_OOM_SHARD`), so that together they run every input once
 - `checks` (push): the goals that read the built CLI and the repository: the standard library, the samples, the renderers, the documents and the self-tests
 - `wasm` (push): the native and WebAssembly cores, compared with each other, and the renderer in a browser
-- `determinism` (push): the same outputs from the four configurations
+- `determinism` (push): the same outputs of `samples`, run twice in each of the four configurations, with `scripts/digest.sh --jobs` set to the runner's CPUs; the golden inputs are left out, since `G-CORE-GOLDEN` compares every run of them with its expected output in all four
 - `gate` (push): the self-tests of the platform checks and of the release scripts, and `G-CORE-SPEED`: the newest `v*` tag in the history of `HEAD` that is not at `HEAD`, and `HEAD`, each built by `scripts/build-plain.sh` and run in a worktree of its own commit, time `build` in `samples/T1` and `check tests/golden/menus/output-contains.ozen`, best of 5; each time of `HEAD` is at most 1.5 times the tag's plus 0.01 s, with the same exit status. `--push-local` runs `G-CORE-SPEED` alone, after the other goals and the self-tests
 - `tools` (push): the tool versions of every job that ran, against `toolchain.txt`
 - `fuzz` (schedule): each fuzz target for 600 seconds
