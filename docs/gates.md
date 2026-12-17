@@ -342,4 +342,10 @@ with no `v*` tag fails it until the tags are fetched. A pushed `v*` tag runs
 [`.github/workflows/release.yml`](../.github/workflows/release.yml): it checks the tag
 against `VERSION`, packs the Linux, macOS and WebAssembly archives with
 `scripts/make-release.sh`, runs each of them, and publishes them with `SHA256SUMS` on
-GitHub Releases.
+GitHub Releases. Before it publishes, its `publish` job waits for the `ci.yml` run of the tag
+(`scripts/check-ci-green.sh --wait`, in seconds). `G-REPO-WORKFLOWS` derives the wait from
+`ci.yml`: it follows `needs` over the jobs that run on a `v*` tag (a job whose `if` does not is
+left out) and takes the longest chain of their `timeout-minutes` (a job without one counts
+GitHub's 360). The wait must be at least 60 times that chain plus 600 seconds for the queue,
+and `publish`'s `timeout-minutes` at least the wait in minutes plus 10, so a job given a longer
+timeout fails the goal until the wait grows with it.
