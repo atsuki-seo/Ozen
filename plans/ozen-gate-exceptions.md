@@ -574,7 +574,8 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
 - P0-1: the facts above at the range start; plan G's state (in progress or not, its §9's `Changed output:` lines),
   and which shared files of D5 it has changed since `7afe2769`; that D7 to D21, decided on 2026-12-17, still hold
   against those facts (a decision a fact overturns goes back to the owner before P0-2).
-- P1-2: the runner's lint time at the range start's `agents` run; if it exceeds 15 s, D8's CI limit is raised to the
+- P1-2 (done: agents run 49944810575's lint step took 9 s, 8,941 ms inside `G-REPO-LINT-BUDGET`; the limit stays
+  20,000 ms): the runner's lint time at the range start's `agents` run; if it exceeds 15 s, D8's CI limit is raised to the
   nearest 5 s above 1.5 times it, written in §4.2.
 - P2-2: whether any line of the lists of §3's table is dead at the range start under §4.4's rules (each is removed in
   the commit that adds the rule, with its reason in the commit message).
@@ -611,7 +612,8 @@ Each claim that can be checked is one item `S<n>`.
 - **S9** The pre-commit hook prints the notice of D8 when `T` exceeds the budget (`OZEN_LINT_BUDGET_MS`, default
   10,000) and still exits 0 when the goals pass.
 - **S10** The pre-commit hook prints no notice when `T` is at most the budget, the budget itself included.
-- **S11** The `agents` job runs the lint once; its step writes the lint's last line to `out/goals/lint-time.txt`.
+- **S11** The `agents` job runs the lint once, before `--job agents`; `goals.py --lint` itself writes `HEAD`'s SHA and
+  its last line to `out/goals/lint-time.txt` on every run (P1-2).
 - **S12** `G-REPO-LINT-BUDGET` reads `out/goals/lint-time.txt`, runs no lint, and fails over D8's CI limit or when
   the file is missing.
 - **S80** `out/goals/lint-time.txt` holds `HEAD`'s SHA; `G-REPO-LINT-BUDGET` fails on a file of another commit.
@@ -622,13 +624,15 @@ Each claim that can be checked is one item `S<n>`.
   `GITHUB_REPOSITORY=atsuki-seo/Ozen`, `GITHUB_EVENT_NAME=push` and `OZEN_CI_SKIPS_OK=1`.
 - **S14** Under `--push-local`, the runner's `--skip-missing` still skips a goal whose tool is missing.
 - **S83** Under `--push-local`, a check command sees `OZEN_MAINTAINER` set to the child runner's own decision, so a
-  contributor's clone runs no maintainer-tier goal and `noreply` holds a contributor to the contributor's rule.
+  contributor's clone runs no maintainer-tier goal (listed `not run: GOAL (the maintainer's rule)`) and `noreply`
+  holds a contributor to the contributor's rule; `maintainer()` reads `OZEN_MAINTAINER=0` as well as `1`.
 - **S84** Under `--push-local`, the lint runs its lint2 goals whose tools are present, as at commit time.
 - **S15** A self-test that passes without `GITHUB_ACTIONS` and fails with it makes `--push-local` report it as `FAIL`.
 - **S16** With `GITHUB_ACTIONS=true` and no `OZEN_CI_SKIPS_OK`, a skip still fails `check-selftests.sh` and
   `run-cli-tests.sh`.
 - **S17** No workflow, and no tracked file of `scripts/`, `ci/` or `.githooks/` but `scripts/goals.py`,
-  `scripts/check-selftests.sh` and `scripts/run-cli-tests.sh`, names `OZEN_CI_SKIPS_OK` (`G-REPO-WORKFLOWS`).
+  `scripts/check-selftests.sh`, `scripts/run-cli-tests.sh`, `scripts/rules_repo.py` (the rule's own pattern) and the
+  self-tests `scripts/test-*.sh` (which set and unset it), names `OZEN_CI_SKIPS_OK` (`G-REPO-WORKFLOWS`).
 
 ### 4.3 The red-first list (K8-2, Q11, D10)
 
