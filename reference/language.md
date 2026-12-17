@@ -3001,7 +3001,37 @@ number of zero or more; another value is `type` (TYP015). Every branch is checke
 and arguments, and the checks of states and amounts run on the branch taken. An expression may
 read `servings` and the kitchen: `kitchen.ENTRY.FIELD` and `kitchen.has(KIND)`. Without a
 kitchen, a statement that reads it is not evaluated (`kitchenDependent`, SCH002, an info), and
-`cooks` is not a value in a recipe.
+`cooks` is not a value in a recipe. A run with `--entry` also reports the statement as
+`notEvaluated` (ASM009), an info over the whole statement. An expression may compute with the
+amount of an ingredient, as `ceil(pork / kitchen.pan.capacity)` and `fry(pork / batches, 8 min)`
+do, but a comparison of an amount, such as `if pork > 200 g`, is `type` (TYP015):
+
+<!-- file: batches.ozen -->
+```ozen
+recipe porkBatches {
+  ingredients {
+    pork: 600 g
+  }
+  let batches = ceil(pork / kitchen.pan.capacity)
+  repeat batches {
+    let fried = fry(pork / batches, 8 min)
+  }
+  if pork > 200 g {
+    let x = 1 g
+  }
+}
+```
+
+<!-- run: ozen check --entry porkBatches batches.ozen -->
+```text
+info ASM002 noPlating batches.ozen:1:8-1:19 args=["porkBatches"]: no plating
+info ASM004 unlimitedEquipment batches.ozen:1:8-1:19: unlimited equipment
+info SCH009 criticalPath batches.ozen:1:8-1:19 args=["0 s"]: critical path
+info ASM009 notEvaluated batches.ozen:5:3-5:50 args=["kitchen.pan.capacity"]: not evaluated
+info SCH002 kitchenDependent batches.ozen:5:29-5:49 args=["kitchen.pan.capacity"]: kitchen dependent
+error TYP015 type batches.ozen:9:6-9:18 args=["Bool", "Value"]: type
+result error errors=1 warnings=0 infos=5
+```
 
 <!-- file: pork.ozen -->
 ```ozen
