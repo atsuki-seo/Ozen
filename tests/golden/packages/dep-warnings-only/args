@@ -1,0 +1,3 @@
+check
+check --deny vagueAmount
+check --strict

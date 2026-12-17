@@ -1,0 +1,5 @@
+ingredient Katsuobushi : Seasoning { axes: form, surface, temp; initial: { temp: room } }
+recipe stockBase {
+  ingredients { kombu: Wakame [any amount] }
+  discard(kombu)
+}
