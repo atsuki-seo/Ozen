@@ -1,0 +1,52 @@
+// args: check
+// args: check --record
+source pantryNotes {
+  kind: "notebook"
+}
+source cellarNotes {
+  kind: "notebook"
+}
+ingredient Parsnip : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient Rutabaga : Vegetable {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+action sweat(x: Food<doneness: raw | doneness: done>) -> x<doneness: done> {
+  uses Pot, Pot
+  takes 5 min
+  leaves: oil on Pot
+  leaves: starch on Pot
+  leaves: oil on FryingPan
+  variant quick {
+    takes 2 min
+  }
+  variant slow {
+    takes 9 min
+  }
+  variant gentle {
+    takes 7 min
+  }
+}
+action trim(x: Food<doneness >= raw, doneness <= done>) -> x {
+  uses hands
+  takes 1 min
+}
+recipe roots(servings: 1) @source(pantryNotes, heading: 1) @lines(heading: 1, ingredient: 2, step: 4, note: 2)
+  @notRecorded(note: 1, kind: advice, reason: "a tip") @notRecorded(note: 2, kind: crossReference, reason: "see page 3") {
+  ingredients {
+    parsnip: Parsnip 1 pcs @source(ingredient: 1)
+    rutabaga: Rutabaga<doneness: raw> 1 pcs @source(cellarNotes, ingredient: 1) @source(ingredient: 2)
+  }
+  let sweated = parsnip |> sweat @source(step: 1, step: 3) @allow(unended) @allow(vagueAmount)
+  let trimmed = rutabaga |> trim @source(step: 2) @source(step: 4, note: 1)
+  let both = mix([sweated, trimmed])
+}
+menu supper {
+  let dish = make roots
+  serve main {
+    plate perPerson on Bowl { dish, dish }
+  }
+}

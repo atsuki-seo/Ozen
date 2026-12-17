@@ -1,0 +1,12 @@
+ingredient Clam : Fish {
+  axes: doneness, form, surface, temp
+  initial: { temp: chilled }
+  props {
+    minDoneness: done
+    minDoneness: par
+  }
+}
+recipe clams {
+  ingredients { clam: Clam 6 pcs }
+  let simmered = simmer(clam, 5 min)
+}

@@ -1,0 +1,9 @@
+// args: check
+recipe pickle(onion: Food) {
+  ingredients {
+    onion: 1 pcs
+    water: 50 ml
+  }
+  let sliced = onion |> cut(slice, 2 mm)
+  let sliced = mix([sliced, water])
+}

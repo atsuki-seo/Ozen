@@ -1,0 +1,6 @@
+info SCH009 criticalPath rebind-stays.ozen:2:8-2:14 args=["300 s"]: critical path
+error NAM003 rebind rebind-stays.ozen:4:5-4:10 args=["onion"]: rebind
+error TYP006 stateRequired rebind-stays.ozen:7:16-7:21 args=["cut", "x", "onion"]: state required
+error NAM003 rebind rebind-stays.ozen:8:7-8:13 args=["sliced"]: rebind
+result error errors=3 warnings=0 infos=1
+exit 1

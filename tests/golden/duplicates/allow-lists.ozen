@@ -1,0 +1,12 @@
+// args: check --options both
+options both {
+  allow: [unended]
+  warn: [vagueAmount]
+  deny: [unended, vagueAmount]
+}
+recipe tea {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}

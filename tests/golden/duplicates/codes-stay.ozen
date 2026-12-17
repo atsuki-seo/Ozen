@@ -1,0 +1,45 @@
+// args: check --options today
+axis ripeness : ordered { green, ripe, overripe }
+ingredient Papaya : Fruit {
+  axes: ripeness, form, surface, temp
+  initial: { temp: room }
+  estimates {
+    heating {
+      simmer {
+        rest: 2 min
+      }
+    }
+  }
+}
+extend ingredient Papaya {
+  estimates {
+    thickness: 2 cm
+  }
+}
+extend ingredient Papaya {
+  estimates {
+    thickness: 3 cm
+  }
+}
+action ripen(x: Food) -> x<ripeness: ripe> { takes 0 s }
+action unripen(x: Food<ripeness >= ripe>) -> x<ripeness: green> { takes 0 s }
+type PapayaOptions : Options {
+  check TYP900 lowest: cooks >= 1 else warn
+  check TYP900 again: cooks >= 1 else warn
+}
+options today : PapayaOptions {
+  cooks: 1
+}
+recipe papaya {
+  ingredients {
+    papaya: Papaya 1 pcs
+  }
+  let ripe = papaya |> ripen @frozen
+  let peeled = ripe |> peel @sameVessel
+}
+recipe papaya {
+  ingredients {
+    papaya: Papaya 1 pcs
+  }
+  let ripe = papaya |> ripen
+}

@@ -1,0 +1,4 @@
+error NAM014 duplicateArgument allow-lists.ozen:5:10-5:17 args=["Options", "unended"]: duplicate argument
+error NAM014 duplicateArgument allow-lists.ozen:5:19-5:30 args=["Options", "vagueAmount"]: duplicate argument
+result error errors=2 warnings=0 infos=0
+exit 1

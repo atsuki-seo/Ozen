@@ -1,0 +1,8 @@
+// args: check
+// args: check --format json
+recipe soup @keepWarm(on: Stove, on: Stove, max: 10 min, max: 20 min) {
+  ingredients {
+    water: 300 ml
+  }
+  let hot = water |> boilWater
+}

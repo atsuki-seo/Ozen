@@ -1,0 +1,6 @@
+error SYN003 unexpectedToken syntax-first.ozen:8:8-8:12 args=["okra"]: unexpected token
+error SYN003 unexpectedToken syntax-first.ozen:15:1-15:1 args=["end of input"]: unexpected token
+result error errors=2 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":null,"files":["syntax-first.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":2,"warnings":0,"infos":0},"diagnostics":[{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":8,"column":8},"end":{"line":8,"column":12}},"args":["okra"],"related":[],"fixes":[]},{"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":15,"column":1},"end":{"line":15,"column":1}},"args":["end of input"],"related":[],"fixes":[]}]}
+exit 1
