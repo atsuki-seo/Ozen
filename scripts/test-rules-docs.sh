@@ -115,8 +115,7 @@ reference_repo() {
   printf '## `a`\n' > "$d/reference/std.md"
   printf 'OZNI_DIAG(SYN001, SYN, x, ERROR)\nOZNI_DIAG(SYN002, SYN, y, ERROR)\n' > "$d/core/src/diag_codes.def"
   printf '## SYN001 x\n## SYN002 y\n' > "$d/reference/diagnostics.md"
-  mkdir -p "$d/core/tests"
-  : > "$d/core/tests/diag-retired.txt"
+  printf '/* retired */\n' > "$d/core/src/diag_retired.def"
   printf 'guide\n' > "$d/reference/ai-guide.md"
   printf '`f1` `f2`\n' > "$d/reference/language.md"
   printf '%s\n' "$d"
@@ -154,11 +153,11 @@ d=$(reference_repo); printf '## `b`\n' >> "$d/reference/std.md"
 expect reference-std-entries "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); printf '## SYN003 z\n' >> "$d/reference/diagnostics.md"
 expect reference-diagnostic-entries "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
-d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"
+d=$(reference_repo); printf 'OZNI_DIAG_RETIRED(SYN002)\n' >> "$d/core/src/diag_retired.def"
 expect retired-heading "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
-d=$(reference_repo); printf '# note\nSYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN001 x\n' > "$d/reference/diagnostics.md"
-expect retired-comment "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
-d=$(reference_repo); printf 'SYN002\n' > "$d/core/tests/diag-retired.txt"; printf '## SYN002 y\n' > "$d/reference/diagnostics.md"
+d=$(reference_repo); printf 'OZNI_DIAG_RETIRED(SYN002)\n' >> "$d/core/src/diag_retired.def"; printf '## SYN001 x\n' > "$d/reference/diagnostics.md"
+expect retired-def "$d" 0 "reference: 10 items, 0 failed" reference ./ozen
+d=$(reference_repo); printf 'OZNI_DIAG_RETIRED(SYN002)\n' >> "$d/core/src/diag_retired.def"; printf '## SYN002 y\n' > "$d/reference/diagnostics.md"
 expect heading-swapped "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
 d=$(reference_repo); head -c 70000 /dev/zero | tr '\0' x > "$d/reference/ai-guide.md"
 expect reference-guide-size "$d" 1 "reference: 10 items, 1 failed" reference ./ozen
@@ -278,10 +277,10 @@ expect std-check-codes-empty-input "$d" 1 "std-check-codes: 0 items, 2 failed" s
 est_docs_repo() {
   local d
   d=$(new_repo)
-  mkdir -p "$d/core/src" "$d/core/tests" "$d/reference" "$d/estimates"
+  mkdir -p "$d/core/src" "$d/reference" "$d/estimates"
   printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\nOZNI_DIAG(EST002, EST, oldCheck, WARNING)\nOZNI_DIAG(EST003, EST, liquidBoilsAway, WARNING)\n' \
     > "$d/core/src/diag_codes.def"
-  printf 'EST002\n' > "$d/core/tests/diag-retired.txt"
+  printf '/* retired */\nOZNI_DIAG_RETIRED(EST002)\n' > "$d/core/src/diag_retired.def"
   printf 'property riseTime = { low: 8..15 min/L } @source(provisional)\nproperty waitLimit = 2 h @source(provisional)\n' \
     > "$d/estimates/prelude.ozen"
   printf '# Estimates\n\n| Code | Name | Level | When |\n| --- | --- | --- | --- |\n| `EST001` | `unevenAddition` | warning | x |\n| `EST003` | `liquidBoilsAway` | warning | y |\n\n`riseTime` and `waitLimit`.\n' \
