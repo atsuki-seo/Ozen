@@ -33,8 +33,9 @@ G-CLI-TESTS	linux	all	-	scripts/run-cli-tests.sh build/core-gcc-release/ozen tes
 G-SAMPLE-CHECK	checks	all	py:yaml	python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen --save build/results/json/samples samples	^samples: ([1-9][0-9]*) samples, [0-9]+ expectations, 0 failed$	^FAIL |Error
 # repo
 G-REPO-SPDX	lint	all	-	python3 -B scripts/rules_repo.py spdx	^spdx: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-REPO-NOREPLY	lint	all	-	python3 -B scripts/rules_repo.py noreply	^noreply: ([1-9][0-9]*) items, 0 failed$	^FAIL 
-G-REPO-NO-THIRD-PARTY	lint	all	-	python3 -B scripts/rules_repo.py no-third-party	^no-third-party: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-NOREPLY	lint,prepush	all	-	python3 -B scripts/rules_repo.py noreply	^noreply: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-NO-THIRD-PARTY	lint,prepush	all	-	python3 -B scripts/rules_repo.py no-third-party	^no-third-party: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-PUBLIC	lint,prepush	all	-	python3 -B scripts/rules_repo.py public	^public: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-LICENSE-TEXT	lint	all	-	python3 -B scripts/rules_repo.py license-text	^license-text: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-README-LICENSE	lint	all	-	python3 -B scripts/rules_repo.py readme-license	^readme-license: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-NOTICE	lint	all	-	python3 -B scripts/rules_repo.py notice	^notice: ([1-9][0-9]*) items, 0 failed$	^FAIL 
