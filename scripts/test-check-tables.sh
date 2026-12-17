@@ -79,7 +79,10 @@ EOF
   for f in wasm/worker-test.sh linux/swift-test.sh android/jvm-test.sh android/emulator-test.sh; do
     printf '"$native" check --format json --emit ir,schedule "$(basename "$f")"\n' > "$r/bindings/$f"
   done
-  printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\n' > "$r/core/src/diag_codes.def"
+  printf 'OZNI_DIAG(SYN001, SYN, badEscape, ERROR)\nOZNI_DIAG(SYN002, SYN, oldEscape, ERROR)\n' > "$r/core/src/diag_codes.def"
+  printf 'OZNI_DIAG(EST001, EST, unevenAddition, WARNING)\n' >> "$r/core/src/diag_codes.def"
+  printf 'OZNI_DIAG_RETIRED(SYN002)\n' > "$r/core/src/diag_retired.def"
+  printf 'OZNI_DIAG_FIXED(SYN001, "a bad escape drops the rest of the string")\n' > "$r/core/src/diag_fixed.def"
   printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(EST, ANALYSIS)\n' > "$r/core/src/diag_layers.def"
 }
 
@@ -95,7 +98,7 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-agree='^tables: 10 tables, 28 rows, 0 differences$'
+agree='^tables: 11 tables, 29 rows, 0 differences$'
 one=' 1 differences$'
 
 fresh
@@ -155,12 +158,24 @@ printf 'OZNI_DIAG_LAYER(SYN, OUTPUT)\n' >> "$r/core/src/diag_layers.def"
 expect layer-row-twice 1 "$one" "diagnostic layers: the category SYN has 2 rows in core/src/diag_layers.def"
 
 fresh
+printf 'OZNI_DIAG_FIXED(SYN009, "no such code")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-unknown 1 "$one" "fixed codes: core/src/diag_fixed.def lists SYN009, which core/src/diag_codes.def lacks"
+
+fresh
+printf 'OZNI_DIAG_FIXED(SYN002, "a retired code")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-retired 1 "$one" "fixed codes: core/src/diag_fixed.def lists SYN002, which core/src/diag_retired.def retires"
+
+fresh
+printf 'OZNI_DIAG_FIXED(SYN001, "the same code again")\n' >> "$r/core/src/diag_fixed.def"
+expect fixed-twice 1 "$one" "fixed codes: core/src/diag_fixed.def lists SYN001 2 times"
+
+fresh
 : > "$r/core/src/removed.def"
 expect table-empty 1 ' [0-9]+ differences$' "removed syntax: 0 rows read"
 
 rm -rf "$r"
 mkdir -p "$r"
-expect empty-input 1 '^tables: 10 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
+expect empty-input 1 '^tables: 11 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
 
 echo "test-check-tables: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]

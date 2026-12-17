@@ -108,6 +108,21 @@ status=$?
 set -e
 check guide-limit "[ $status -eq 1 ] && grep -q 'larger than 65536 bytes' <<< \"\$out\" && [ ! -e $work/big ]"
 
+printf 'OZNI_DIAG(SYN001, SYN, invalidUtf8, ERROR)\nOZNI_DIAG(SAF002, SAF, fixedSeverity, INFO)\n' > "$work/diag-fixed.def"
+printf 'OZNI_DIAG(SAF009, SAF, rawFishOnBoard, WARNING)\nOZNI_DIAG(EST001, EST, unevenAddition, WARNING)\n' >> "$work/diag-fixed.def"
+printf '/* fixed */\nOZNI_DIAG_FIXED(SYN001, "a reason")\n' > "$work/fixed.def"
+python3 -B "$refgen" --definitions "$work/defs.json" --diag "$work/diag-fixed.def" --phrases "$work/en.ftl" \
+  --language "$work/language.md" --retired "$work/retired-none.def" --fixed "$work/fixed.def" --out "$work/f" \
+  > /dev/null 2>&1 || true
+fixed_of() {
+  [ -f "$work/f/diagnostics.md" ] || return 0
+  awk -v h="## $1 " 'index($0, h) == 1 { on = 1; next } /^## / { on = 0 } on && /^- / { print }' \
+    "$work/f/diagnostics.md" | tr '\n' ';'
+}
+check fixed-mark "[ \"\$(fixed_of SYN001)\" = '- Category: SYN;- Severity: error;- Fixed: yes;- Message: The file is not valid UTF-8 at <arg1>;' ] &&
+  fixed_of SAF009 | grep -q -- '- Severity: warning;- Fixed: yes;' && ! fixed_of SAF002 | grep -q Fixed &&
+  ! fixed_of EST001 | grep -q Fixed && [ \"\$(grep -c '^- Fixed: yes$' $work/f/diagnostics.md)\" -eq 2 ]"
+
 printf '{"schemaVersion":1,"definitions":[]}\n' > "$work/no-defs.json"
 : > "$work/no-diag.def"
 set +e
