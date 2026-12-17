@@ -43,8 +43,9 @@ GOAL<TAB>GATES<TAB>TIER<TAB>TOOLS<TAB>COMMAND<TAB>PASS<TAB>PICK
 
 - `GATES` says where the goal runs: `lint` (the pre-commit hook and the `agents` job, with the
   base tools only), `lint2` (the same, but it needs other tools: here a missing tool skips it,
-  and CI runs it in the push-class job it also names), a job of `ci/jobs.txt`, or
-  `plan:PLAN-FILE` (a goal of a plan in progress, run by hand).
+  and CI runs it in the push-class job it also names), `prepush` (the pre-push hook, through
+  `scripts/goals.sh --prepush`), a job of `ci/jobs.txt`, or `plan:PLAN-FILE` (a goal of a plan
+  in progress, run by hand).
 - `TIER` is `all` or `maintainer` (see the two tiers above).
 - `TOOLS` is `-` or the tools the goal needs: commands that must run, `py:MODULE`,
   `file:PATH`, `env:NAME` (a variable that is set) or `pinned` (the toolchain of
