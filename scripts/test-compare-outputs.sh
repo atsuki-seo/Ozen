@@ -417,6 +417,11 @@ defs_fake sdmixnew '  "check --format json --emit definitions --max-nodes 50 b.o
 compare "$work/sdmix.out" --changed "$work/samediff" "$work/sdmixbase" "$work/sdmixnew" g s
 ok same-diff-status-mixed last_is "$work/sdmix.out" ' 0 differ, 5 allowed, 0 stale, [0-9]+\.[0-9]% allowed$'
 ok same-diff-status-mixed-status status_is "$work/sdmix.out" 0
+# The run that times out is g/a.ozen, the first by context and path, so no other run's difference decides it.
+defs_fake sdhang '  "check --format json --emit definitions a.ozen") sleep 5 ;;' 'def A\n'
+compare "$work/sdhang.out" --changed "$work/samediff" --timeout 1 "$work/sdbase" "$work/sdhang" g s
+ok same-diff-timeout has_line "$work/sdhang.out" "differ: g/a.ozen | check.emit-definitions"
+ok same-diff-timeout-status status_is "$work/sdhang.out" 1
 
 # mask lines: every match of the pattern leaves both builds' outputs before they are compared
 defs_fake mkbase '' 'def A at prelude.ozen:10:1-10:5\ndef B at prelude.ozen:20:1-20:5\n'
