@@ -1,0 +1,3 @@
+error NAM014 duplicateArgument deep-records.ozen:5:656-5:660 args=["Leek", "k"]: duplicate argument
+result error errors=1 warnings=0 infos=0
+exit 1
