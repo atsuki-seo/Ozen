@@ -310,6 +310,8 @@ expect release-gh-no-token "$r" workflows 1 '^publish: runs gh without GH_TOKEN'
 # lists: every row of a checker of rules_*.py passes on its count of items
 r=$(new_repo); printf '%s\n' "$(row G-AA-RULES lint all - 'python3 -B scripts/rules_x.py one' '^one: ([1-9][0-9]*) checks, 0 failed$' '^FAIL ')" >> "$r/ci/goals.tsv"
 expect lists-checks-pattern "$r" lists 1 '^ci/goals.tsv:5: G-AA-RULES: passes on \^one: \(\[1-9\]\[0-9\]\*\) checks, 0 failed\$, want \^one: \(\[1-9\]\[0-9\]\*\) items, 0 failed\$$'
+r=$(new_repo); printf '%s\n' "$(row G-AA-RULES lint all - 'python3 -B scripts/rules_x.py one' '^one: ([1-9][0-9]*) items, 0 failed$' '^FAIL ')" >> "$r/ci/goals.tsv"
+expect lists-items-pattern "$r" lists 0 '^lists: [1-9][0-9]* goals, 0 findings$'
 
 # rules: a want whose condition is true on an empty collection states its size
 rules_repo() {
