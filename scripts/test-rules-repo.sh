@@ -117,6 +117,36 @@ expect third-party-broken-pattern "$(third_party 'vendor20(' 'plain text')" no-t
 expect third-party-few-patterns "$(third_party '' 'plain text')" no-third-party 1 '^no-third-party: 2 items, 1 failed$' '^FAIL  patterns >= 20'
 expect third-party-empty-input "$(new_repo)" no-third-party 1 '^no-third-party: [0-9]+ items, [1-9][0-9]* failed$'
 
+# ---- public ----
+PERSONAL=/fixture-hom; PERSONAL=${PERSONAL}e/someone
+# public_repo PATTERN TEXT [MESSAGE]: a list of PATTERN and a second pattern, a file of TEXT, one commit of MESSAGE.
+public_repo() {
+  local r; r=$(new_repo); mkdir -p "$r/scripts"
+  {
+    printf '# REGEX<TAB>REASON\n'
+    [ -z "$1" ] || printf '%s\tthe fixture home folder\n' "$1"
+    printf 'fixture-revie[w]\tthe fixture review folder\n'
+  } > "$r/scripts/personal-patterns.txt"
+  printf '%s\n' "$2" > "$r/notes.txt"
+  commit "$r" "${3:-base}"
+  printf '%s\n' "$r"
+}
+expect public-clean "$(public_repo '/fixture-hom[e]/' 'plain text')" public 0 '^public: [1-9][0-9]* items, 0 failed$'
+expect public-file "$(public_repo '/fixture-hom[e]/' "see $PERSONAL/notes")" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
+  "^      \| notes.txt:1:see $PERSONAL/notes\$"
+r=$(public_repo '/fixture-hom[e]/' 'plain text'); commit "$r" "copied from $PERSONAL"
+E="OZEN_PUSH_RANGE=HEAD~1..HEAD"
+expect public-message "$r" public 1 '^public: [1-9][0-9]* items, 1 failed$' "^      \| [0-9a-f]+ copied from $PERSONAL\$"
+E="X=1"
+expect public-self "$(public_repo '/fixture-home/' 'plain text')" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
+  '^      \| scripts/personal-patterns.txt:2:/fixture-home/'
+r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/personal-patterns.txt"; printf 'plain text\n' > "$r/notes.txt"; commit "$r"
+expect public-empty-list "$r" public 1 '^public: [0-9]+ items, [1-9][0-9]* failed$' '^FAIL  lines of scripts/personal-patterns.txt: examined nothing$'
+expect public-bad-regex "$(public_repo '/fixture-hom[z-a]/' 'plain text')" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
+  '^      \| scripts/personal-patterns.txt:2: does not compile'
+expect public-outside-subset "$(public_repo '/fixture-hom.*/' 'plain text')" public 1 '^public: [1-9][0-9]* items, 1 failed$' \
+  '^      \| scripts/personal-patterns.txt:2: not literal characters and bracket expressions'
+
 # ---- agent-settings ----
 agent_repo() {
   local r; r=$(new_repo); mkdir -p "$r/.claude" "$r/scripts"
