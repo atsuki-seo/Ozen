@@ -121,23 +121,28 @@ diag_repo() {
   commit "$r"
 }
 r=$(new_repo); diag_repo "$r"
-expect diag-registry-clean "$r" 0 "diag-registry: 7 items, 0 failed" diag-registry
+expect diag-registry-clean "$r" 0 "diag-registry: 9 items, 0 failed" diag-registry
 sed -i 's/hot, WARNING/hot, ERROR/' "$r/core/src/diag_codes.def"
-expect diag-registry-est-error "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
+expect diag-registry-est-error "$r" 1 "diag-registry: 9 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'SYN003 x' >> "$r/core/tests/diag-names.txt"
-expect diag-registry-names-differ "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
+expect diag-registry-names-differ "$r" 1 "diag-registry: 9 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'int e = OZNI_D_SYN_oldName;' > "$r/cli/src/a.c"; commit "$r"
-expect diag-registry-retired-named "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
+expect diag-registry-retired-named "$r" 1 "diag-registry: 9 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SCH999)' >> "$r/core/src/diag_times.def"; commit "$r"
-expect time-code-unregistered "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
+expect time-code-unregistered "$r" 1 "diag-registry: 10 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_TIME(SYN002)' >> "$r/core/src/diag_times.def"; commit "$r"
-expect time-code-retired "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
+expect time-code-retired "$r" 1 "diag-registry: 10 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; printf '/* retired */\n' > "$r/core/src/diag_retired.def"; commit "$r"
-expect retired-def-missing "$r" 1 "diag-registry: 7 items, 1 failed" diag-registry
+expect retired-def-missing "$r" 1 "diag-registry: 9 items, 1 failed" diag-registry
 r=$(new_repo); diag_repo "$r"; echo 'OZNI_DIAG_RETIRED(SYN001)' >> "$r/core/src/diag_retired.def"; commit "$r"
-expect retired-def-extra "$r" 1 "diag-registry: 8 items, 1 failed" diag-registry
+expect retired-def-extra "$r" 1 "diag-registry: 10 items, 1 failed" diag-registry
+r=$(new_repo); diag_repo "$r"
+fake "$r" scripts/check-diag-registry.sh 'echo "unused: SYN009 SYN:gone" >&2
+echo "diag: 2 codes, 0 duplicate codes, 0 duplicate names, 0 bad codes, 0 unlisted, 1 unused"; exit 1'
+expect diag-registry-finding "$r" 1 "diag-registry: 9 items, 1 failed" diag-registry
+saw diag-registry-finding-shown "      | unused: SYN009 SYN:gone"
 r=$(new_repo)
-expect diag-registry-empty-input "$r" 1 "diag-registry: 1 items, 5 failed" diag-registry
+expect diag-registry-empty-input "$r" 1 "diag-registry: 1 items, 6 failed" diag-registry
 
 # estimates-separate
 r=$(new_repo); mkdir -p "$r/stdlib"; echo 'ingredient Rice : Grain {}' > "$r/stdlib/a.ozen"; commit "$r"
