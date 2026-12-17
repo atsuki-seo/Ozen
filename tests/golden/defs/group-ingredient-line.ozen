@@ -1,0 +1,9 @@
+recipe nimono {
+  ingredients {
+    onion: 1 pcs @group(prep)
+    carrot: 1 pcs
+  }
+  let onionCut = cut(peel(onion), slice, 3 mm) @group(prep)
+  let carrotCut = cut(peel(carrot), rollCut, 20 mm)
+  discard(combine([onionCut, carrotCut]))
+}

@@ -1,0 +1,4 @@
+info SCH009 criticalPath group-ingredient-line.ozen:1:8-1:14 args=["330 s"]: critical path
+error TYP017 annotationTarget group-ingredient-line.ozen:3:18-3:30 args=["group"]: annotation target
+result error errors=1 warnings=0 infos=1
+exit 1
