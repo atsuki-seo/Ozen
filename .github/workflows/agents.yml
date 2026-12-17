@@ -39,9 +39,6 @@ jobs:
       - name: Run the goals of this job (ci/goals.tsv)
         if: ${{ !cancelled() }}
         run: bash scripts/goals.sh --job agents
-      - name: Warn when the last scheduled run of ci.yml is old
-        if: ${{ !cancelled() }}
-        run: bash scripts/check-schedule-age.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -47,6 +47,7 @@ G-REPO-RULES-COUNT	lint	all	-	python3 -B scripts/check-gates.py rules	^rules: ([
 G-REPO-WORKFLOWS	lint2,checks	all	py:yaml	python3 -B scripts/rules_repo.py workflows	^workflows: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-LINT-BUDGET	agents	all	-	python3 -B scripts/rules_repo.py lint-budget 20000	^lint-budget: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-RULESYNC	agents	all	node,npx	python3 -B scripts/rules_repo.py rulesync	^rulesync: ([1-9][0-9]*) items, 0 failed$	^FAIL 
+G-REPO-SCHEDULE-AGE	agents	maintainer	gh	scripts/check-schedule-age.sh	^schedule: ([1-9][0-9]*) runs read, the newest success [0-9]+ days old$	^schedule: 
 G-REPO-RELEASE-PUBLISHED	publish	all	gh	python3 -B scripts/rules_repo.py release-published	^release-published: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-VERSION	checks	all	-	python3 -B scripts/rules_repo.py version	^version: ([1-9][0-9]*) items, 0 failed$	^FAIL 
 G-REPO-EST-VERSION	lint	all	-	python3 -B scripts/rules_repo.py est-version	^est-version: ([1-9][0-9]*) items, 0 failed$	^FAIL 
