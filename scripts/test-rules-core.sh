@@ -550,6 +550,9 @@ expect duplicates-row-without-golden "$r" 1 "duplicates: 33 items, 1 failed" dup
 saw duplicates-row-without-golden-name "      | records: no golden tests/golden/duplicates/records"
 r=$(dup_repo); sed -i 's/^error NAM014/warning TYP003/' "$r/tests/golden/duplicates/records.out"; commit "$r"
 expect duplicates-golden-without-code "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+r=$(dup_repo); rm "$r/tests/golden/duplicates/fields-action.out"; commit "$r"
+expect duplicates-field-golden-missing "$r" 1 "duplicates: 33 items, 1 failed" duplicates
+saw duplicates-field-golden-missing-name "      | action: no golden tests/golden/duplicates/fields-action"
 r=$(dup_repo); : > "$r/tests/golden/duplicates/fields-ingredient-heating.out"; commit "$r"
 expect duplicates-field-without-code "$r" 1 "duplicates: 33 items, 1 failed" duplicates
 saw duplicates-field-without-code-name \
