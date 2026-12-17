@@ -607,7 +607,7 @@ void ozni_sema_check_coverage(sema *s, ozni_index file, ozni_index recnode);
 void ozni_sema_check_positions(sema *s, ozni_index file, ozni_index recnode);
 void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode, ozni_index node, bool statement,
                                     uint32_t depth);
-void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header, uint32_t *nlines);
+void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header);
 void ozni_sema_check_axes(sema *s);
 void ozni_sema_load_rules(sema *s);
 void ozni_sema_check_definitions(sema *s, bool std);

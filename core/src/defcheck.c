@@ -1358,6 +1358,23 @@ static void arguments(checker *k, ozni_str name, const annotation_arg *args, con
   }
 }
 
+static const annotation_row *annotation_row_of(checker *k, ozni_index at, bool *renamed) {
+  const ozni_node *n = own(k, at);
+  const annotation_row *row = annotation_named(text(k, n->text));
+  decl_ref made;
+  *renamed = row == nullptr;
+  if (*renamed && ozni_defcheck_find_decl(k, k->mod, n->text, &made) &&
+      nd(k, made.file, made.node)->kind == OZNI_N_Property) {
+    ozni_index value = nd(k, made.file, made.node)->first;
+    const ozni_node *v = value != 0 ? nd(k, made.file, value) : nullptr;
+    const annotation_row *named = v != nullptr && v->kind == OZNI_N_Call && v->first != 0
+                                      ? annotation_named(text(k, nd(k, made.file, v->first)->text))
+                                      : nullptr;
+    row = named != nullptr && named->use == USE_SERVING ? named : nullptr;
+  }
+  return row;
+}
+
 bool ozni_annotation_once_argument(ozni_str annotation, ozni_str argument) {
   const annotation_row *row = annotation_named(annotation);
   if (row == nullptr || (row->use != USE_PLAIN && row->use != USE_SERVING)) {
@@ -1371,22 +1388,12 @@ bool ozni_annotation_once_argument(ozni_str annotation, ozni_str argument) {
   return false;
 }
 
-static void annotation(checker *k, ozni_index at, annotation_target on, bool record, uint32_t *serving) {
+static void annotation(checker *k, ozni_index at, annotation_target on, bool record) {
   static const annotation_arg none[ANNOTATION_ARGS] = {};
   const ozni_node *n = own(k, at);
   ozni_str name = text(k, n->text);
-  const annotation_row *row = annotation_named(name);
-  bool renamed = row == nullptr, position = false;
-  decl_ref made;
-  if (renamed && ozni_defcheck_find_decl(k, k->mod, n->text, &made) &&
-      nd(k, made.file, made.node)->kind == OZNI_N_Property) {
-    ozni_index value = nd(k, made.file, made.node)->first;
-    const ozni_node *v = value != 0 ? nd(k, made.file, value) : nullptr;
-    const annotation_row *named = v != nullptr && v->kind == OZNI_N_Call && v->first != 0
-                                      ? annotation_named(text(k, nd(k, made.file, v->first)->text))
-                                      : nullptr;
-    row = named != nullptr && named->use == USE_SERVING ? named : nullptr;
-  }
+  bool renamed, position = false;
+  const annotation_row *row = annotation_row_of(k, at, &renamed);
   if (row == nullptr) {
     report(k, OZNI_D_NAM_unknownAnnotation, n, &name, 1);
     return;
@@ -1398,22 +1405,95 @@ static void annotation(checker *k, ozni_index at, annotation_target on, bool rec
   if (row->use == USE_RECORD || (position && !record)) {
     return;
   }
-  if (!allows(row, on) || (row->use == USE_SERVING && *serving > 0)) {
+  if (!allows(row, on)) {
     report(k, OZNI_D_TYP_annotationTarget, n, &name, 1);
   }
-  *serving += row->use == USE_SERVING;
   if (!position) {
     arguments(k, name, renamed ? none : row->args, n, n->first, true);
   }
 }
 
+// A `source` or a `notRecorded` mark is keyed by its names as written and the set of its positions; `reason` and
+// `location` only describe it.
+static bool described(const checker *k, ozni_index arg) {
+  const ozni_node *n = own(k, arg);
+  return n->kind == OZNI_N_NamedArg && (is(text(k, n->text), "reason") || is(text(k, n->text), "location"));
+}
+
+static bool holds_argument(const checker *k, ozni_index mark, ozni_index arg) {
+  const ozni_node *x = own(k, arg);
+  ozni_str xw = written(k, x->span.start, x->span.end);
+  for (ozni_index a = own(k, mark)->first; a != 0; a = own(k, a)->next) {
+    const ozni_node *y = own(k, a);
+    ozni_str yw = written(k, y->span.start, y->span.end);
+    if (y->kind == x->kind && y->text == x->text && yw.len == xw.len && memcmp(yw.p, xw.p, xw.len) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool arguments_within(const checker *k, ozni_index a, ozni_index b) {
+  for (ozni_index x = own(k, a)->first; x != 0; x = own(k, x)->next) {
+    if (!described(k, x) && !holds_argument(k, b, x)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+static bool shares_name(const checker *k, ozni_index a, ozni_index b) {
+  for (ozni_index x = own(k, a)->first; x != 0; x = own(k, x)->next) {
+    if (own(k, x)->kind != OZNI_N_NamedArg && holds_argument(k, b, x)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+static bool repeats(const checker *k, const annotation_row *row, ozni_index at, const annotation_row *before,
+                    ozni_index earlier) {
+  switch (row->repeat) {
+  case REPEAT_ONCE:
+    return before == row;
+  case REPEAT_GROUP_SERVING:
+  case REPEAT_GROUP_VESSEL:
+    return before->repeat == row->repeat;
+  case REPEAT_BY:
+    return before == row && (row->use == USE_PLAIN ? shares_name(k, at, earlier)
+                                                   : arguments_within(k, at, earlier) && arguments_within(k, earlier, at));
+  case REPEAT_EACH:
+    return false;
+  }
+  return false;
+}
+
+static ozni_str target_name(const checker *k, ozni_index node, annotation_target on) {
+  const ozni_node *n = own(k, node);
+  return n->kind != OZNI_N_Plate && n->text != 0 ? text(k, n->text) : word(target_words[on]);
+}
+
+static void annotated_twice(checker *k, ozni_index node, ozni_index at, annotation_target on) {
+  bool renamed;
+  const annotation_row *row = annotation_row_of(k, at, &renamed);
+  for (ozni_index e = own(k, node)->first; row != nullptr && e != at; e = own(k, e)->next) {
+    const annotation_row *before = own(k, e)->kind == OZNI_N_Annotation ? annotation_row_of(k, e, &renamed) : nullptr;
+    if (before != nullptr && repeats(k, row, at, before, e)) {
+      ozni_key_twice(k->pr->c, (ozni_span){k->file, own(k, at)->span.start, own(k, at)->span.end},
+                     target_name(k, node, on), text(k, own(k, at)->text));
+      return;
+    }
+  }
+}
+
 static void annotated(checker *k, ozni_index node, ozni_index parent, bool props, bool record, uint32_t depth) {
-  uint32_t serving = 0;
   for (ozni_index c = own(k, node)->first; c != 0; c = own(k, c)->next) {
     const ozni_node *cn = own(k, c);
     ozni_str name = text(k, cn->text);
     if (cn->kind == OZNI_N_Annotation) {
-      annotation(k, c, target_of(k, node, parent, props), record, &serving);
+      annotation_target on = target_of(k, node, parent, props);
+      annotation(k, c, on, record);
+      annotated_twice(k, node, c, on);
     } else if (depth < 256 && !(cn->kind == OZNI_N_Section && is(name, "meta"))) {
       bool section = cn->kind == OZNI_N_Section && is(name, "estimates"), outer = k->r.estimates;
       bool values = cn->kind == OZNI_N_Section && (is(name, "props") || section);

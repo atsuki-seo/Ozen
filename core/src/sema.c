@@ -8560,7 +8560,6 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
       continue;
     }
     if (++count > 1) {
-      mark_problem(s, file, an, "supplied", "duplicate");
       continue;
     }
     const char *problem = supplied_problem(s, file, an, n, target);
@@ -8586,12 +8585,9 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
   }
 }
 
-void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header, uint32_t *nlines) {
+void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header) {
   const ozni_node *n = nd(s, file, node);
   if (n->kind == OZNI_N_Annotation && str_is(S(s, n->text), "lines") && header) {
-    if (++*nlines == 2) {
-      mark_problem(s, file, n, "lines", "duplicate");
-    }
     for (ozni_index a = n->first; a != 0; a = nd(s, file, a)->next) {
       const ozni_node *an = nd(s, file, a);
       uint64_t lo, hi;
@@ -8660,7 +8656,7 @@ void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, boo
     return;
   }
   for (ozni_index c = n->first; c != 0; c = nd(s, file, c)->next) {
-    ozni_sema_check_source_marks(s, file, c, header && nd(s, file, c)->kind == OZNI_N_Annotation, nlines);
+    ozni_sema_check_source_marks(s, file, c, header && nd(s, file, c)->kind == OZNI_N_Annotation);
   }
 }
 

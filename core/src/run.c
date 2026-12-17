@@ -108,8 +108,7 @@ static void eval_entry(sema *s, ozni_index mi, const ozni_def *d) {
   }
   if (n->kind == OZNI_N_Recipe && ozni_sema_record_on(s, m)) {
     ozni_sema_servings_missing(s, m->file, n);
-    uint32_t nlines = 0;
-    ozni_sema_check_source_marks(s, m->file, d->node, true, &nlines);
+    ozni_sema_check_source_marks(s, m->file, d->node, true);
     ozni_sema_check_supplied_marks(s, m->file, d->node, d->node, false, 0);
     ozni_sema_check_positions(s, m->file, d->node);
     ozni_sema_check_coverage(s, m->file, d->node);
