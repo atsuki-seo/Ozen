@@ -580,8 +580,8 @@ def blocked(out, texts, spans):
         line, col = int(where.group(2)), int(where.group(3))
         if in_annotation(text, spans[where.group(1)], line, col):
             return True
-        if m.group(2).startswith("SYN") and any(position(text, a) <= (line, col) < position(text, b)
-                                                for a, b in spans[where.group(1)]):
+        if (m.group(2).startswith("SYN") or m.group(2) == "NAM014") and any(
+                position(text, a) <= (line, col) < position(text, b) for a, b in spans[where.group(1)]):
             return True
     return False
 
