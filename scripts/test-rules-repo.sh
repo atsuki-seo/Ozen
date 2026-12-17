@@ -315,8 +315,8 @@ selftests_repo() {
   commit "$r"
   printf '%s\n' "$r"
 }
-expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 0 failed, 1 skipped"')" selftests 0 '^selftests: 4 items, 0 failed$'
-expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 1 failed"; exit 1')" selftests 1 '^selftests: 2 items, 1 failed$' '^      \| failed: scripts/a.sh'
+expect selftests-good "$(selftests_repo 'echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 2 excused, 0 failed, 1 skipped"')" selftests 0 '^selftests: 4 items, 0 failed$'
+expect selftests-failing "$(selftests_repo 'echo "failed: scripts/a.sh -> scripts/test-a.sh" >&2; echo "selftests: 3 scripts, 0 without test, 0 without empty-input, 2 excused, 1 failed"; exit 1')" selftests 1 '^selftests: 2 items, 1 failed$' '^      \| failed: scripts/a.sh'
 expect selftests-empty-input "$(new_repo)" selftests 1 '^selftests: [0-9]+ items, [1-9][0-9]* failed$'
 
 # ---- tools-ci ----
