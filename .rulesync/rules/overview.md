@@ -34,9 +34,9 @@ cursor:
 
 Each plan names its goals in its §5; the commands in the §5 code blocks are authoritative. Work happens on `main`. Each plan's history range starts at the commit recorded in its §9. Each phase gate of a plan runs `scripts/goals.sh --push-local`, pushes, and reads the CI runs of that push before the next phase starts; a plan does not leave its first CI run to its last phase. When a plan ends, its §9 records the result, the goals that keep a lasting rule get a gate of their own in `ci/goals.tsv`, the rest are removed from it, and the plan file leaves `plans/` for a line in `plans/README.md`, the index of ended plans. A plan in progress is listed here with the words `In progress.`; its goals run by hand, as the commands of its §5 or as rows of `ci/goals.tsv` with the gate `plan:PLAN-FILE`.
 
+- `plans/ozen-gate-exceptions.md`: the gates' exceptions, dead lines, counts of items and the rules the plans made again (plan A); goals `G-GX-*`. In progress.
 - `plans/ozen-authoring-support.md`: candidates for making Ozen easier to write for people and agents; not started.
 - The plans of the eighth structure review, written and not started; they run on `main` in the order A and G (side by side), B1, B2 (release `0.9.0`), C, D, E, F (release `0.10.0`), each decided at its P0-1:
-  - `plans/ozen-gate-exceptions.md` (A): the gates' exceptions and the rules that each plan made again become lasting gates.
   - `plans/ozen-docs-one-place.md` (G): the rules of the language written only in `reference/`; documents and data no one reads removed.
   - `plans/ozen-duplicates.md` (B1): a key, field, axis or argument written twice is one error everywhere.
   - `plans/ozen-safety-closed.md` (B2): a safety judgement is never dropped by an error, a relaxed diagnostic, a dependency or a shadowing name.

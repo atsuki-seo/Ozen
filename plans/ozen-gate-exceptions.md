@@ -556,6 +556,11 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
 - **CI's jobs** (probe `g06`, 15 push runs): medians `checks` 18.1 min, `oom-2` 13.4, `determinism` 12.0, `oom-1`
   11.1, `linux` 8.4, `gate` 8.3, `wasm` 7.6. `gate` checks out with `fetch-depth: 0` (`ci.yml:376-378`).
 
+- **At the range start** (P0-1, `34560695`): since `7afe2769` only `plans/`, the overview and its generated files
+  changed; `red-first-exceptions.txt` 176 lines, `ci/goals.tsv` 145 rows of 97 goals, as above. Plan G is not in
+  progress: the campaign of the eighth revision runs A before G (not side by side), so D5's rules for a plan G in
+  progress do not apply until G starts; D7 to D21 hold.
+
 ### 3.1 To confirm at the start of a phase
 
 - P0-1: the facts above at the range start; plan G's state (in progress or not, its §9's `Changed output:` lines),
@@ -1236,6 +1241,20 @@ Phase 3's chain P3-1 → P3-2 → P3-4 → P3-5 shares `scripts/rules_repo.py`; 
 
 Only four kinds of line: the range start, the phase gates, the changed outputs (`- Changed output: CONTEXT | PATH |
 REASON`; none are expected, D2) and the end. Facts found while working change §3, §4 and §5 directly.
+
+- Range start: 345606957e9a854738a98afccf4edea4384fafa8
+- Not run on this machine (`G-GX-PUSH`), the 11 goals of CI-only tools:
+  - `G-REPO-TOOLS (need pinned)`
+  - `G-REPO-TOOLS-CI (need env:OZEN_ARTIFACTS)`
+  - `G-PLAT-LINUX (need swiftc java javac)`
+  - `G-PLAT-WASM (need google-chrome)`
+  - `G-REND-BROWSER-SAFE (need google-chrome)`
+  - `self-test bindings/android/emulator-test.sh of gate (need javac)`
+  - `self-test bindings/android/jvm-test.sh of gate (need swiftc)`
+  - `self-test bindings/linux/swift-test.sh of gate (need swiftc)`
+  - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
+  - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
+  - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 
 ---
 
