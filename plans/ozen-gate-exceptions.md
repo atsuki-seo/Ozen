@@ -535,6 +535,15 @@ tag's CI can take, and the commit-time lint stays within 10 seconds or says so.
   READMEs only, so its row no longer passes `empty-parens-exceptions.txt` (`--exceptions` is optional). The subcommands
   of `rules_core.py` keep D7's summary and name the excused count in their labels. `rules_repo.py selftests` reads the
   new summary of `check-selftests.sh`. `G-REPO-EXCEPTIONS` ends `exceptions: 13 lists, 126 lines, 0 findings`.
+- **Found by P3-3 to P3-5.** `G-CORE-SPEED` stays in `gate` (§3.1: ubuntu-24.04 has gcc, the job already builds
+  with gcc and Python, `build-plain.sh` defaults `CC` to gcc and the checkout fetches the tags); its summary is D7's
+  `speed: 2 items, 0 failed`, one `want` per command. `check-gates.py lists` already wants a `--job JOB` step and a
+  `goals-JOB` upload for every job a row names, so the row of `G-CORE-SPEED` is what gives `gate` its step and
+  `check-gates.py` did not change. The gaps between successful scheduled or hand runs of `ci.yml` on `main` since
+  November: none over 14 days (18 successes; the hand runs began on 12-04 and the cron on 12-06; before them the slow
+  jobs ran at every push). `G-REPO-WORKFLOWS` checks the row of `G-REPO-SCHEDULE-AGE` (gate, tier, tool), since
+  `G-REPO-SETUP`'s checkers read no tier. The chain of tag jobs is `linux -> platforms -> tools`, 120 minutes, so
+  `release.yml` waits 7,800 s with `timeout-minutes: 140`.
 - **K8-3.** `G-CORE-DIAG-REGISTRY` is two rows (`ci/goals.tsv:121-122`): `scripts/check-diag-registry.sh`, and
   `rules_core.py diag-registry`, which runs the same script again and reads its count only (`rules_core.py:85-87`),
   besides its own checks of the `EST` codes' weight, the names and the retired codes (`:88-110`).
@@ -1052,7 +1061,7 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S55 | boundary | `recent`, `fourteen-days`, `hand-run` | read only `schedule` runs | P3-4 |
 | S56 | empty | `empty-input` | exit 0 on no run | P3-4 |
 | S57 | not applying | `gh-fails`, `unreadable` | exit 0 on a `gh` failure | P3-4 |
-| S58 | path | `G-REPO-WORKFLOWS` (no step), `G-REPO-SETUP` (the row's gate) | keep the step | P3-4 |
+| S58 | path | `G-REPO-WORKFLOWS` (no step, the row's gate) | keep the step | P3-4 |
 | S59 | path | `G-CORE-DETERMINISM` in the gate P3-9; D18's counts in §3 | drop `--jobs` | P3-6 |
 | S60 | normal | `wait-short`, `wait-ok` | read the literal 3600 | P3-5 |
 | S61 | boundary | `publish-timeout-short` | skip the timeout test | P3-5 |
@@ -1097,7 +1106,7 @@ readings of the numbers (the budget, the 14 days, the wait) and of the reasons w
 | S96 | path | `test-check-gates.sh` `gate-job-without-goals`; the `gate` job's run of the gate P3-9 | drop the step | P3-3 |
 | S97 | not applying | `test-check-schedule-age.sh` `push-run-only` | read every event | P3-4 |
 | S98 | boundary | `fourteen-days` (14 days 23 hours) | round up | P3-4 |
-| S99 | data | `G-REPO-SETUP` reads the row's tier; `grep -P '^G-REPO-SCHEDULE-AGE\tagents\tmaintainer\t' ci/goals.tsv` | give it the tier `all` | P3-4 |
+| S99 | data | `G-REPO-WORKFLOWS` reads the row's tier; `grep -P '^G-REPO-SCHEDULE-AGE\tagents\tmaintainer\t' ci/goals.tsv` | give it the tier `all` | P3-4 |
 | S100 | boundary | `wait-no-timeout`, `wait-tag-if` | count a job without a timeout as 0 | P3-5 |
 | S101 | data | `test-props.sh` `unlisted-test` | list the tests in the script | P2-4 |
 | S102 | documents | §5.2's `grep -cE` of the old phrases | leave `within 60 seconds` | P4-2 |
