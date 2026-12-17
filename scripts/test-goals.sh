@@ -103,6 +103,17 @@ expect shell-refused "$r" 1 'a shell command line' G-A-ONE
 r=$(new_repo "$(row G-A-ONE plan:plans/p.md all - "$OK" "$OKRE" -)")
 expect plan-gate "$r" 0 '^goal G-A-ONE: pass' G-A-ONE
 
+r=$(new_repo "$(row G-A-ONE lint all - "say 1 'lint ran'" "$OKRE" -)" \
+  "$(row G-A-PRE lint,prepush all - "$OK" "$OKRE" -)" "$(row G-A-TWO checks all - "say 1 'job ran'" "$OKRE" -)")
+expect prepush-gate "$r" 0 '^goal G-A-PRE: pass \(1 checks\)$' --prepush
+cases=$((cases + 1))
+if ! out=$(cd "$r" && python3 -B scripts/goals.py --prepush 2>&1) || grep -qE '^goal G-A-(ONE|TWO)' <<< "$out"; then
+  echo "FAIL prepush-gate-only: --prepush failed or ran a goal without the gate prepush" >&2; failed=$((failed + 1))
+fi
+expect prepush-named "$r" 1 '^goal G-A-ONE: FAIL' --prepush G-A-ONE
+r=$(new_repo "$(row G-A-ONE lint all - "$OK" "$OKRE" -)")
+expect prepush-none "$r" 1 '^goals: no goal has the gate prepush$' --prepush
+
 r=$(new_repo "$(row G-A-ZERO lint all - "say 0 'a: 0 items, 0 bad'" "$OKRE" -)")
 expect zero-count "$r" 1 'it examined nothing' G-A-ZERO
 r=$(new_repo "$(row G-A-EXIT lint all - "say 1 'a: 3 items, 0 bad'" "$OKRE" -)")
