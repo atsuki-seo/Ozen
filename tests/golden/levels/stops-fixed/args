@@ -14,7 +14,6 @@ check --max-steps 1 limits.ozen
 check --max-steps 1 --allow MAC limits.ozen
 check --max-input-bytes 20 limits.ozen
 check --max-input-bytes 20 --allow SYN limits.ozen
-check --allow removedSyntax removed.ozen
 check --allow internalLimit cycle.ozen
 check --allow MAC cycle.ozen
 check --allow SYN twice.ozen

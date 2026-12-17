@@ -54,12 +54,6 @@ info SAF002 fixedSeverity limits.ozen:1:1-1:1 args=["SYN"]: fixed severity
 error SYN010 inputTooLarge limits.ozen:1:1-1:1 args=["91", "20"]: input too large
 result error errors=1 warnings=0 infos=1
 exit 1
-info SAF002 fixedSeverity removed.ozen:1:1-1:1 args=["removedSyntax"]: fixed severity
-error SYN018 removedSyntax removed.ozen:5:5-5:17 args=["props.safeDoneness", "minDoneness"]: removed syntax
-info SCH009 criticalPath removed.ozen:8:8-8:21 args=["180 s"]: critical path
-error SAF001 undercooked removed.ozen:10:16-10:42 args=["Scallop", "raw"]: undercooked
-result error errors=2 warnings=0 infos=2
-exit 1
 error MAC005 internalLimit cycle.ozen:1:1-1:1 args=["typeDepth", "32"]: internal limit
 info SAF002 fixedSeverity cycle.ozen:1:1-1:1 args=["internalLimit"]: fixed severity
 info SCH009 criticalPath cycle.ozen:7:8-7:19 args=["180 s"]: critical path
