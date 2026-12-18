@@ -73,7 +73,7 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
 
 bool ozni_sema_narrating(const sema *s) { return s->eval.quiet == 0 && s->eval.make_depth == 0; }
 
-void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit) {
+static void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit) {
   char num[20];
   ozni_str arg = {num, ozni_u64_digits(num, limit)};
   if (!ozni_diag_add(s->c, id, (ozni_span){file, start, end}, s->eval.trail, &arg, 1)) {

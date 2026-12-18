@@ -600,7 +600,6 @@ void ozni_sema_diag_once_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t 
 bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
-void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
 bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n);
 sema_site ozni_sema_site_enter(sema *s, sema_site at);
