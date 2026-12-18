@@ -1,0 +1,25 @@
+// args: debug schedule --entry lunchBought --kitchen home --options wheatFree
+// args: check --format json --emit schedule --entry lunchBought --kitchen home --options wheatFree
+recipe naanPart {
+  ingredients {
+    naan: 1 pcs
+  }
+  let torn = cut(naan, style: slice)
+}
+menu lunchBought(people: 2) {
+  let cuke = buy Cucumber 100 g
+  let sticks = cut(cuke, style: slice)
+  let side = choose perPerson from { make naanPart, sticks }
+  serve main {
+    plate perPerson on Donburi { side }
+  }
+}
+options wheatFree {
+  diners: [Diner { picks: [naanPart] }, Diner { picks: [Cucumber], allergies: [wheat] }]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}
