@@ -512,14 +512,8 @@ void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, u
                     uint16_t nargs);
 void ozni_sema_possible_since(sema *s, ozni_index from);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
+bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
-ozni_index ozni_sema_record_step(sema *s, ozni_index action, const value *args, uint32_t nargs, const ozni_index *names,
-                                 const food *out, food *const *outs, uint32_t nouts);
-ozni_index ozni_sema_ir_text(sema *s, ozni_buf *b);
-const cont_mark *ozni_sema_cont_of(const sema *s, ozni_index irn);
-void ozni_sema_put_time(sema *s, ozni_buf *b, ozni_rat lo, ozni_rat hi);
-ozni_index ozni_sema_ir_simple(sema *s, const char *label, food *const *ins, uint32_t nin, const char *argname,
-                               const value *arg, const food *out, food *const *outs, uint32_t nouts);
 bool ozni_sema_lookup_local(const sema *s, ozni_index name, value *out);
 ozni_table *ozni_sema_list_new(sema *s);
 void ozni_sema_list_push(sema *s, ozni_table *items, const value *v, ozni_index file, ozni_index node);
@@ -541,9 +535,11 @@ value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *
 bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
                        uint32_t np);
 uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap);
+uint32_t ozni_sema_food_allergens(sema *s, const food *f, ozni_index *out, uint32_t cap);
 bool ozni_sema_food_allergen(sema *s, const food *f, ozni_index kind);
 bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type);
-void ozni_sema_rslot_add(sema *s, rslot r);
+void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index anode, const act_ref *vars,
+                           uint32_t nv, const value *params, const ozni_index *pnames, uint32_t np);
 void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
@@ -584,6 +580,7 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
 void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header);
 bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
 void ozni_sema_load_rules(sema *s);
+bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode);
 void ozni_sema_check_definitions(sema *s, bool std);
 bool ozni_sema_entry_listed(ozni_table *refs, ozni_index file, ozni_index node);
 ozni_table *ozni_sema_entry_reached(sema *s);
@@ -664,6 +661,38 @@ bool ozni_sema_value_qty(sema *s, ozni_index file, ozni_index node, ozni_qty *ou
 ozni_index ozni_sema_base_type(const sema *s, ozni_index tfile, ozni_index tnode, ozni_index *range);
 bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
                         uint32_t depth);
+
+/* ir_record.c */
+ozni_index ozni_sema_step_ref(sema *s);
+ozni_index ozni_sema_record_step(sema *s, ozni_index action, const value *args, uint32_t nargs, const ozni_index *names,
+                                 const food *out, food *const *outs, uint32_t nouts);
+ozni_index ozni_sema_ir_add(sema *s, ozni_ir_node node);
+ozni_index ozni_sema_ir_text(sema *s, ozni_buf *b);
+const cont_mark *ozni_sema_cont_of(const sema *s, ozni_index irn);
+void ozni_sema_meta_push(sema *s, ozni_index irn, const food *out, const value *params, const ozni_index *pnames,
+                         uint32_t np);
+ozni_index ozni_sema_ir_source(sema *s, food *f);
+void ozni_sema_ir_put_ref(sema *s, ozni_buf *b, food *f);
+ozni_index ozni_sema_takes_in(const sema *s, ozni_index file, ozni_index holder);
+bool ozni_sema_takes_time(sema *s, ozni_index file, ozni_index expr, const value *params, const ozni_index *pnames,
+                          uint32_t np, ozni_rat *lo, ozni_rat *hi);
+void ozni_sema_put_time(sema *s, ozni_buf *b, ozni_rat lo, ozni_rat hi);
+void ozni_sema_ir_put_uses(sema *s, ozni_buf *b, ozni_index file, ozni_index holder, ozni_index ofile, ozni_index outer,
+                           const value *params, const ozni_index *pnames, uint32_t np, uint32_t variant, ozni_rat *lo,
+                           ozni_rat *hi, bool *unattended, uint32_t *nreqs, bool *provisional);
+ozni_index ozni_sema_ir_simple(sema *s, const char *label, food *const *ins, uint32_t nin, const char *argname,
+                               const value *arg, const food *out, food *const *outs, uint32_t nouts);
+ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode,
+                                    const value *params, const ozni_index *pnames, uint32_t np, const food *out,
+                                    food *const *outs, uint32_t nouts);
+bool ozni_sema_small_tool(sema *s, ozni_index name);
+void ozni_sema_assume_small(sema *s, ozni_index name);
+void ozni_sema_rslot_add(sema *s, rslot r);
+uint32_t ozni_sema_ir_number(const sema *s, ozni_index irn);
+bool ozni_sema_none_default(sema *s, ozni_index afile, ozni_index pnode);
+void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
+                          const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
+                          uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants);
 
 /* ledger.c */
 bool ozni_sema_to_mass(sema *s, const food *f, ozni_qty *out);
