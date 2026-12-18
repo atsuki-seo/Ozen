@@ -1,0 +1,12 @@
+// args: check
+// args: check --allow reservedName
+dirt allergen : Allergen
+recipe allergen {
+  ingredients {
+    carrot: 1 pcs
+  }
+  let peeled = carrot |> peel
+}
+options allergen {
+  cooks: 1
+}

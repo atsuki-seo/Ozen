@@ -1,0 +1,35 @@
+// args: debug schedule --entry naanLunch --kitchen home --options wheatFree
+// args: debug schedule --entry soloLunch --kitchen home --options wheatFree
+recipe naanSalad {
+  ingredients {
+    naan: 1 pcs
+    lettuce: 50 g
+  }
+  let mixed = mix([naan, lettuce])
+}
+recipe naanAlone {
+  ingredients {
+    naan: 1 pcs
+  }
+  let mixed = mix(naan)
+}
+recipe greenSalad {
+  ingredients {
+    cabbage: 100 g
+  }
+  let tossed = cabbage |> rest(5 min) |> mix
+}
+menu naanLunch(people: 2) {
+  let salad = choose perPerson from { make naanSalad, make greenSalad }
+}
+menu soloLunch(people: 2) {
+  let salad = choose perPerson from { make naanAlone, make greenSalad }
+}
+options wheatFree {
+  diners: [Diner { picks: [naanSalad, naanAlone] }, Diner { picks: [greenSalad], allergies: [wheat] }]
+}
+kitchen home {
+  tools {
+    bowl: MixingBowl
+  }
+}

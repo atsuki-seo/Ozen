@@ -25,7 +25,7 @@ schedule dinner level=2 cooks=1
   2790..2910 (2820) %30 mix by cook1 [bowl#1]
   2910..5010 (4410) %5 cookRice/pot by cook1 [stove#1, pot#1]
   2910..2910 (2910) %31 combine unattended
-  2910..3510 (3510) %32 simmer unattended [stove#2, pot#2]
+  2910..3510 (3510) %32 simmer unattended [stove#2, pot#3]
   5010..5070 (5028) %43 plate perPerson by cook1 [donburi#1, donburi#2, donburi#3, donburi#4]
   serve main at 5070
   total 5070

@@ -1,0 +1,64 @@
+schedule breadLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  0..300 (300) %4 rest unattended
+  300..420 (360) wash board#1 after allergen(wheat) by cook1 [sink#1, board#1]
+  420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
+  480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
+  total 660
+info ASM007 provisionalValue allergen-from-trait.ozen:29:16-29:40 args=["cut"]: provisional value
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-from-trait.ozen:51:6-51:16 args=["breadLunch"]: no plating
+result ok errors=0 warnings=0 infos=4
+exit 0
+schedule glutenLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  0..300 (300) %4 rest unattended
+  300..420 (360) wash board#1 after allergen(wheat) by cook1 [sink#1, board#1]
+  420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
+  480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
+  total 660
+info ASM007 provisionalValue allergen-from-trait.ozen:33:16-33:41 args=["cut"]: provisional value
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-from-trait.ozen:54:6-54:17 args=["glutenLunch"]: no plating
+result ok errors=0 warnings=0 infos=4
+exit 0
+schedule crustLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  0..300 (300) %4 rest unattended
+  300..420 (360) wash board#1 after allergen(wheat) by cook1 [sink#1, board#1]
+  420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
+  480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
+  total 660
+info ASM007 provisionalValue allergen-from-trait.ozen:37:16-37:40 args=["cut"]: provisional value
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-from-trait.ozen:57:6-57:16 args=["crustLunch"]: no plating
+result ok errors=0 warnings=0 infos=4
+exit 0
+schedule wrapLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  0..300 (300) %4 rest unattended
+  300..420 (360) wash board#1 after allergen(wheat) by cook1 [sink#1, board#1]
+  420..480 (450) wash knife#1 after allergen(wheat) by cook1 [sink#1, knife#1]
+  480..660 (540) %5 cut by cook1 [counter#1, board#1, knife#1]
+  total 660
+info ASM007 provisionalValue allergen-from-trait.ozen:41:16-41:39 args=["cut"]: provisional value
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["board#1", "allergen(wheat)"]: wash inserted
+info SCH006 washInserted allergen-from-trait.ozen:49:18-49:65 args=["knife#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-from-trait.ozen:60:6-60:15 args=["wrapLunch"]: no plating
+result ok errors=0 warnings=0 infos=4
+exit 0
+schedule tofuLunch level=2 cooks=1
+  0..180 (60) %2 cut by cook1 [counter#1, board#1, knife#1]
+  0..300 (300) %4 rest unattended
+  300..480 (360) %5 cut by cook1 [counter#1, board#1, knife#1]
+  total 480
+info ASM007 provisionalValue allergen-from-trait.ozen:45:16-45:39 args=["cut"]: provisional value
+info ASM002 noPlating allergen-from-trait.ozen:63:6-63:15 args=["tofuLunch"]: no plating
+result ok errors=0 warnings=0 infos=2
+exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":2,"entry":"tofuLunch","files":["allergen-from-trait.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":2},"diagnostics":[{"code":"ASM007","name":"provisionalValue","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":45,"column":16},"end":{"line":45,"column":39}},"args":["cut"],"related":[],"fixes":[]},{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":63,"column":6},"end":{"line":63,"column":15}},"args":["tofuLunch"],"related":[],"fixes":[]}],"schedules":[{"name":"tofuLunch","schedule":{"schemaVersion":1,"cooks":1,"cleanup":"none","rules":[{"dirt":"light","cases":[{"rule":8,"level":"none","when":null}]}],"waves":[],"dishes":[],"resources":[{"id":"board#1","kind":"CuttingBoard","capacity":1,"category":"tool"},{"id":"knife#1","kind":"Knife","capacity":1,"category":"tool"},{"id":"floor#1","kind":"Floor","capacity":1,"category":"fixture"},{"id":"counter#1","kind":"Counter","capacity":1,"category":"place"},{"id":"sink#1","kind":"Sink","capacity":1,"category":"fixture"}],"tasks":[{"id":2,"kind":"op","op":"cut","deps":[],"start":{"num":0,"den":1},"endHi":{"num":180,"den":1},"endLo":{"num":60,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Tofu/raw"},{"resource":"knife#1","dirt":"light","food":"Tofu/raw"}],"food":"Tofu/raw","targets":[],"unattended":false,"wave":null},{"id":4,"kind":"op","op":"rest","deps":[],"start":{"num":0,"den":1},"endHi":{"num":300,"den":1},"endLo":{"num":300,"den":1},"cook":null,"uses":[],"leaves":[],"food":"Cabbage/raw","targets":[],"unattended":true,"wave":null},{"id":5,"kind":"op","op":"cut","deps":[4],"start":{"num":300,"den":1},"endHi":{"num":480,"den":1},"endLo":{"num":360,"den":1},"cook":1,"uses":["counter#1","board#1","knife#1"],"leaves":[{"resource":"board#1","dirt":"light","food":"Cabbage/raw"},{"resource":"knife#1","dirt":"light","food":"Cabbage/raw"}],"food":"Cabbage/raw","targets":[],"unattended":false,"wave":null}],"holds":[]}
+}]}
+exit 0

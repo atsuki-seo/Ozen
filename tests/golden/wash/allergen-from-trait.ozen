@@ -1,0 +1,77 @@
+// args: debug schedule --entry breadLunch --kitchen home --options wheatFree
+// args: debug schedule --entry glutenLunch --kitchen home --options wheatFree
+// args: debug schedule --entry crustLunch --kitchen home --options wheatFree
+// args: debug schedule --entry wrapLunch --kitchen home --options wheatFree
+// args: debug schedule --entry tofuLunch --kitchen home --options wheatFree
+// args: check --format json --emit schedule --entry tofuLunch --kitchen home --options wheatFree
+trait Gluten : Allergen<wheat>
+ingredient Bread : Grain, Allergen<wheat> {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+
+  parts {
+    crust
+  }
+}
+ingredient Seitan : Gluten {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+
+}
+ingredient NaanWrap {
+  axes: doneness, form, surface, temp
+  initial: { doneness: done, temp: room }
+  contains: { Naan: 30..50 % }
+
+}
+recipe breadSlices {
+  ingredients { bread: Bread 1 pcs }
+  let sliced = cut(bread, style: slice)
+}
+recipe glutenSlices {
+  ingredients { seitan: Seitan 100 g }
+  let sliced = cut(seitan, style: slice)
+}
+recipe crustSlices {
+  ingredients { crust: Bread<crust> 50 g }
+  let sliced = cut(crust, style: slice)
+}
+recipe wrapSlices {
+  ingredients { wrap: NaanWrap 1 pcs }
+  let sliced = cut(wrap, style: slice)
+}
+recipe tofuSlices {
+  ingredients { tofu: Tofu 100 g }
+  let sliced = cut(tofu, style: slice)
+}
+recipe salad {
+  ingredients { cabbage: Cabbage 100 g }
+  let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
+}
+menu breadLunch(people: 2) {
+  let main = choose perPerson from { make breadSlices, make salad }
+}
+menu glutenLunch(people: 2) {
+  let main = choose perPerson from { make glutenSlices, make salad }
+}
+menu crustLunch(people: 2) {
+  let main = choose perPerson from { make crustSlices, make salad }
+}
+menu wrapLunch(people: 2) {
+  let main = choose perPerson from { make wrapSlices, make salad }
+}
+menu tofuLunch(people: 2) {
+  let main = choose perPerson from { make tofuSlices, make salad }
+}
+options wheatFree {
+  diners: [
+    Diner { picks: [breadSlices, glutenSlices, crustSlices, wrapSlices, tofuSlices] },
+    Diner { picks: [salad], allergies: [wheat] }
+  ]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}

@@ -1,0 +1,22 @@
+// args: debug schedule --entry dessertLunch --kitchen home --options milkFree
+// args: check --format json --emit schedule --entry dessertLunch --kitchen home --options milkFree
+recipe iceSlices {
+  ingredients { ice: VanillaIce 100 g }
+  let sliced = cut(ice, style: slice)
+}
+recipe salad {
+  ingredients { cabbage: Cabbage 100 g }
+  let shredded = cabbage |> rest(5 min) |> cut(style: roughChop)
+}
+menu dessertLunch(people: 2) {
+  let main = choose perPerson from { make iceSlices, make salad }
+}
+options milkFree {
+  diners: [Diner { picks: [iceSlices] }, Diner { picks: [salad], allergies: [milk] }]
+}
+kitchen home {
+  tools {
+    board: CuttingBoard
+    knife: Knife
+  }
+}

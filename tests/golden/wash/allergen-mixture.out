@@ -1,0 +1,23 @@
+schedule naanLunch level=2 cooks=1
+  0..0 (0) %3 combine unattended
+  0..120 (30) %4 mix by cook1 [bowl#1]
+  0..300 (300) %6 rest unattended
+  300..360 (330) wash bowl#1 after allergen(wheat) by cook1 [sink#1, bowl#1]
+  360..480 (390) %7 mix by cook1 [bowl#1]
+  total 480
+info ASM007 provisionalValue allergen-mixture.ozen:8:15-8:35 args=["mix"]: provisional value
+info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-mixture.ozen:22:6-22:15 args=["naanLunch"]: no plating
+result ok errors=0 warnings=0 infos=3
+exit 0
+schedule soloLunch level=2 cooks=1
+  0..120 (30) %2 mix by cook1 [bowl#1]
+  0..300 (300) %4 rest unattended
+  300..360 (330) wash bowl#1 after allergen(wheat) by cook1 [sink#1, bowl#1]
+  360..480 (390) %5 mix by cook1 [bowl#1]
+  total 480
+info ASM007 provisionalValue allergen-mixture.ozen:14:15-14:24 args=["mix"]: provisional value
+info SCH006 washInserted allergen-mixture.ozen:20:16-20:45 args=["bowl#1", "allergen(wheat)"]: wash inserted
+info ASM002 noPlating allergen-mixture.ozen:25:6-25:15 args=["soloLunch"]: no plating
+result ok errors=0 warnings=0 infos=3
+exit 0

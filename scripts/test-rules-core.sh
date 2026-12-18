@@ -573,6 +573,31 @@ saw duplicates-annotation-without-code-name "      | fixed"
 r=$(new_repo)
 expect duplicates-empty "$r" 1 "duplicates: 0 items, 10 failed" duplicates
 
+# allergen-dirt
+# std_repo: a std that declares the dirt allergen and an allergen food without it in leaves:, and an estimates package
+std_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/stdlib" "$r/estimates"
+  printf 'trait Allergen<kind: AllergenKind>\ntrait Grain\ndirt allergen : Allergen\ndirt starch : Sticky\n' > "$r/stdlib/prelude.ozen"
+  printf 'ingredient Naan : Grain, Allergen<wheat> {\n  leaves: starch\n}\n' >> "$r/stdlib/prelude.ozen"
+  printf 'action cut(x: Food) -> x {\n  leaves: x on CuttingSurface\n}\n' >> "$r/stdlib/prelude.ozen"
+  printf 'property waitTime = 5 min\n' > "$r/estimates/prelude.ozen"
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(std_repo)
+expect allergen-dirt-pass "$r" 0 "allergen-dirt: 7 items, 0 failed" allergen-dirt
+r=$(std_repo); sed -i 's/  leaves: starch$/  leaves: starch, allergen/' "$r/stdlib/prelude.ozen"; commit "$r"
+expect allergen-dirt-hand-written "$r" 1 "allergen-dirt: 7 items, 1 failed" allergen-dirt
+saw allergen-dirt-hand-written-name "      | stdlib/prelude.ozen:6: ingredient Naan leaves allergen"
+r=$(std_repo)
+printf 'trait Gluten : Allergen<wheat>\ndirt crumbs : Gluten\ningredient Roll {\n  leaves: crumbs\n}\n' >> "$r/estimates/prelude.ozen"
+commit "$r"
+expect allergen-dirt-trait-descendant "$r" 1 "allergen-dirt: 10 items, 1 failed" allergen-dirt
+saw allergen-dirt-trait-descendant-name "      | estimates/prelude.ozen:5: ingredient Roll leaves crumbs"
+r=$(new_repo)
+expect allergen-dirt-empty "$r" 1 "allergen-dirt: 0 items, 1 failed" allergen-dirt
+
 # unread-fields
 r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
 printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE)\nOZNI_FIELD("ingredient", "structural", BOOL, "Bool", "", ONCE)\n' > "$r/core/src/fields.def"
