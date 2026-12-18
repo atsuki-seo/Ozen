@@ -1,0 +1,31 @@
+// args: check --entry stirFry
+// args: check --entry stirFry --allow undefined
+// args: check --entry bothMisspelt --allow NAM
+// args: check --entry nestedStir --allow undefined
+// args: check --entry breadLunch --options wheatFree --allow undefined
+alias TofuOrPork = Tofu | Prok
+alias Misspelt = Prok | Beeef
+alias Inner = Tofu | Chiken
+alias Outer = Inner | Cabbage
+alias Bread = Cabbage | Nann
+recipe stirFry {
+  ingredients { protein: TofuOrPork 200 g }
+  let diced = cut(protein, style: dice)
+}
+recipe bothMisspelt {
+  ingredients { protein: Misspelt 200 g }
+  let diced = cut(protein, style: dice)
+}
+recipe nestedStir {
+  ingredients { protein: Outer 200 g }
+  let diced = cut(protein, style: dice)
+}
+menu breadLunch(people: 2) {
+  let side = buy Bread 100 g
+  serve main {
+    plate perPerson on Platter { side }
+  }
+}
+options wheatFree {
+  diners: [Diner { allergies: [wheat] }, Diner {}]
+}

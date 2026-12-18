@@ -1,0 +1,38 @@
+error NAM001 undefined unknown-alias.ozen:6:27-6:31 args=["Prok"]: undefined
+error NAM001 undefined unknown-alias.ozen:7:18-7:22 args=["Prok"]: undefined
+error NAM001 undefined unknown-alias.ozen:7:25-7:30 args=["Beeef"]: undefined
+error NAM001 undefined unknown-alias.ozen:8:22-8:28 args=["Chiken"]: undefined
+error NAM001 undefined unknown-alias.ozen:10:25-10:29 args=["Nann"]: undefined
+info ASM002 noPlating unknown-alias.ozen:11:8-11:15 args=["stirFry"]: no plating
+info ASM004 unlimitedEquipment unknown-alias.ozen:11:8-11:15: unlimited equipment
+info SCH009 criticalPath unknown-alias.ozen:11:8-11:15 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-alias.ozen:12:17-12:42 args=["TofuOrPork", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-alias.ozen:13:15-13:40 args=["cut"]: provisional value
+result error errors=6 warnings=0 infos=4
+exit 1
+info ASM002 noPlating unknown-alias.ozen:11:8-11:15 args=["stirFry"]: no plating
+info ASM004 unlimitedEquipment unknown-alias.ozen:11:8-11:15: unlimited equipment
+info SCH009 criticalPath unknown-alias.ozen:11:8-11:15 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-alias.ozen:12:17-12:42 args=["TofuOrPork", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-alias.ozen:13:15-13:40 args=["cut"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1
+info ASM002 noPlating unknown-alias.ozen:15:8-15:20 args=["bothMisspelt"]: no plating
+info ASM004 unlimitedEquipment unknown-alias.ozen:15:8-15:20: unlimited equipment
+info SCH009 criticalPath unknown-alias.ozen:15:8-15:20 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-alias.ozen:16:17-16:40 args=["Misspelt", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-alias.ozen:17:15-17:40 args=["cut"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1
+info ASM002 noPlating unknown-alias.ozen:19:8-19:18 args=["nestedStir"]: no plating
+info ASM004 unlimitedEquipment unknown-alias.ozen:19:8-19:18: unlimited equipment
+info SCH009 criticalPath unknown-alias.ozen:19:8-19:18 args=["180 s"]: critical path
+error SAF008 safetyUnknown unknown-alias.ozen:20:17-20:37 args=["Outer", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-alias.ozen:21:15-21:40 args=["cut"]: provisional value
+result error errors=1 warnings=0 infos=4
+exit 1
+info ASM004 unlimitedEquipment unknown-alias.ozen:23:6-23:16: unlimited equipment
+error SAF008 safetyUnknown unknown-alias.ozen:24:14-24:29 args=["Bread", "NAM001"]: safety unknown
+info ASM007 provisionalValue unknown-alias.ozen:26:5-26:40 args=["plate"]: provisional value
+result error errors=1 warnings=0 infos=2
+exit 1
