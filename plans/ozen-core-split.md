@@ -1814,6 +1814,54 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
   core/src/plan_out.c narration`, `layers: 94 files, 4617 edges, 1 findings, 0 malformed`; and the rule `write`
   counting the address only of a member of a part (`&s->eval.values`) fails `write-narration` alone; each passes once
   undone.
+- Found by P5-2's audit (§1, §4, §8, the tables of §4.3 and §4.4, the §3 paragraphs "Found by …", the cases of the
+  four test scripts and the two pins, read at `10e40634`):
+  - A fault, fixed with its case first: `G-CORE-WRITERS` took the spans of the functions from a text that keeps the
+    character literals (the digit pattern needs `'0'`), so a lone `'{'` in a file of `core/src` stretched a function
+    over the next and a digit and a division of one name in two functions read as one loop (§3, "Found by P5-1").
+    The case `writers-brace-literal-ok` fails at the parent's rule (`test-rules-core: 247 cases, 1 failed`); the
+    spans now come from the same file with every literal blanked, at the same offsets, and it passes (`247 cases, 0
+    failed`; `writers: 163 items, 0 failed`). S45's cases gain `writers-brace-literal-ok`.
+  - Cases written by the plan that no row names, each holding a claim of its row: S14 `includes-interface`,
+    `includes-third-cmake`, `includes-public-include-ok`, `includes-lint-elsewhere`, `includes-empty-input`; S33
+    `write-read-ok`, `write-own-driver-ok`; S41 `field-literal-ok`; S48 `size-brace-literal-ok`,
+    `size-over-no-newline`, `size-over-cli`, `size-other-files-ok`, `size-empty-input` (§3, "Found by P5-1"); S49
+    `speed-chains-exit`, `speed-chains-recipe`. Every case name §3 to §5 gives is a case of `scripts/test-*.sh`.
+  - S4 (path): the OOM and stdcheck tests' calls are built unchanged by `G-CORE-BUILD`
+    (`scripts/build-configs.sh` builds them, §3 "Found by P1-3 and P1-4") and run by `G-CORE-OOM`; the fuzz targets'
+    by the CI job `fuzz` (`G-CS-CI`). No row is added.
+  - S6 (boundary): the row's breaks name `cut_key` and `food_key`, which P4-1 removed. At `HEAD`'s names, in a
+    scratch build, `text_key_len(s, node) >= 1024` for `>= 512` (`plan.c`) fails `sched/cut-key-long`, and `>= 256`
+    for `> 256` in `wash_food_of` (`require.c`) fails `wash/food-key-long`; undone, both pass. The pins sit on both
+    sides of their limits: a type name of 252 and 253 bytes with `raw` or `par` gives a `TYPE/STATE` of 256 and 257.
+  - S1 (order): the row's second break, two diagnostics at one position and code reported in the other order, does
+    not fail when their arguments differ (§3, "Found by P3-4's breaks"), so the row's break is the first one alone (a
+    diagnostic between the two runs of `schedule_unknown`, 2,906 `differ:` lines); the comparison shows the order of
+    creation only where the sort's key (file, start, code, arguments) ties, and no input of the comparison is known
+    to tie.
+  - S18: held also by the existing case `file-not-listed` (`core/src/new.c: not in scripts/layers.txt`).
+  - S24: `G-CS-SHAPE` `g` reads `docs/gates.md` and the lists' comments, not `core/README.md`; each of the 15 files
+    of §4.3 is named in `core/README.md`'s table of layers and has its line `PATH<TAB>check` in `scripts/layers.txt`
+    at `10e40634` (`grep` for each). No letter is added: the README changes at a person's edit, and a stale name
+    there changes no output.
+  - §4.3's table at `HEAD`: 398 of its 401 functions are defined in their row's file, by their name or with the
+    prefix `ozni_sema_` (`load_rules` for `ozni_sema_load_rules`); the other three are gone as §3 records
+    (`ozni_sema_after_head` and `food_key`, P4-1; `ozni_sema_check_definitions`, now `ozni_decl_check`, P2-3).
+  - §4.4's table at `HEAD`: `struct sema` holds `pr`, `c` and the 12 parts in the table's order, and every part type,
+    the three opaque ones and the four notes hold the table's members, but `sema_ir` also holds `input_types`, which
+    P4-1 added (§3, "Found by P4-1"); the row of `irb` should name it.
+  - S46: "only `run.c` prints it" and "reset through `ozni_sema_end_entry`" are held by the code (§3, "Found by
+    P4-4"); `git grep -n narration -- core/src` names `run.c` (`:121`–`:124`, the one read) and `entry.c` (`:169`,
+    `:267`–`:268`) beside the check's writers `dish.c`, `eval.c`, `ir_record.c`, `serve.c` and `sema_int.h`.
+  - §4.9's list for plan F: `scripts/check-layers.py` with `WRITE_LAYERS` widened to the analysis and the schedule
+    (a scratch copy) gives `layers: 94 files, 4616 edges, 4 findings, 0 malformed`: `estimate_stage.c` writes through
+    `irb`, `recs` and `asks`, and `plan.c` through `asks`, as §4.9 lists; plan F, which ends those writes, widens the
+    rule.
+  - `G-CS-EXTERN`'s pattern keeps character literals; with them blanked too it gives the same `extern: 450
+    functions, 1 only in their own file`. `ozni_ir_input.divisor`, which P1-2 found written and never read, is read
+    since P4-1 (`plan.c:425`, the cut's identity), so nothing is left to remove.
+  - §8: that the names of §4.3 and §4.4 stand at `HEAD` as the tables give them is decided by the two checks above;
+    the item says so.
 
 ---
 
@@ -1935,7 +1983,7 @@ the check; a task's commits rebase onto the last before it starts. P3-1 and P3-3
 ## 8. Handed to the user
 
 - Whether the files of §4.3 and the parts of §4.4 are the concerns a reader looks for (a person opening `call.c` to read what a call does); which parts a file names is decided by the rules `reach` and `write` — Reason a command cannot decide: the checks prove that the code moved without a change and that the layers hold; whether a split lowers a reader's load is a reading, which the playbook's step 7 asks a person to confirm.
-- The names of §4.3 and §4.4 (`ir_record.c`, `irb`, `asks`, `settled`), which plans E and F will use — Reason a command cannot decide: a name's clarity is a person's reading; the checks only keep the names unique.
+- The names of §4.3 and §4.4 (`ir_record.c`, `irb`, `asks`, `settled`), which plans E and F will use; that each name stands at `HEAD` as the tables give it is decided by commands (§5.3, P5-2's audit) — Reason a command cannot decide: a name's clarity is a person's reading; the checks only keep the names unique.
 
 ---
 
