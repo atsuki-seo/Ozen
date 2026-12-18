@@ -227,6 +227,7 @@ KINDS = [
     ("food-typo:type", True, food_typo_type, None),
     ("food-typo:implicit", True, food_typo_implicit, None),
     ("food-typo:buy", True, misspelt(r"\bbuy\s+([A-Z]\w*)"), None),
+    ("food-typo:alias", True, misspelt(r"(?m)^alias\s+\w+\s*=\s*([A-Z]\w*)"), None),
     ("field-typo:minDoneness", True, sub(r"\bminDoneness:", "minDonenes:"), None),
     ("field-typo:leaves", True, sub(LEAVES, r"\1leavs: \2"), None),
     ("value-typo:minDoneness", True, misspelt(r"\bminDoneness:\s*([a-z]\w*)"), None),
@@ -254,6 +255,9 @@ KINDS = [
     ("allergies-after", True, sub(r"allergies: \[([^\]]*)\]", r"allergies: [\1], allergies: []"), None),
     ("shadow:dirt", False, shadow_of("dirt"), None),
     ("shadow:trait", False, shadow_of("trait"), None),
+    ("action-typo:leaves", False, sub(r"(?m)^(\s*)leaves: ([^\n]* on [^\n]*)$", r"\1leavs: \2"), None),
+    ("name-typo:make", False, misspelt(r"\bmake\s+([a-z]\w*)"), None),
+    ("name-typo:plate", False, misspelt(r"\bplate\s[^{\n]*\{\s*([a-z]\w*)\s*\}"), None),
 ]
 BY_NAME = {k[0]: k for k in KINDS}
 

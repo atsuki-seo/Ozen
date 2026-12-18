@@ -247,7 +247,8 @@ a `PKG015` of it stands for. A silent mutant outside the criterion is a line of
 [scripts/safety-sweep-exceptions.txt](../scripts/safety-sweep-exceptions.txt)
 (`CASE<TAB>KIND<TAB>REASON`); the sweep fails on a line that excuses nothing, and `--lint`
 (`G-REPO-EXCEPTIONS`) on a line of another form, kind or case. `--kinds` runs the kinds named,
-`shadow:dirt` and `shadow:trait` among them, which are not in the default set. The sweep ends
+`shadow:dirt`, `shadow:trait`, `action-typo:leaves`, `name-typo:make` and `name-typo:plate` among
+them, which are not in the default set. The sweep ends
 `safety_sweep: N cases, M mutants, S silent, E excused, K closed`, and `G-CORE-SAFETY-SWEEP`
 (the `checks` job) passes when no mutant is silent.
 
