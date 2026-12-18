@@ -351,5 +351,26 @@ fresh
 driver 'void ozni_run(sema *s) { s->outputs->steps = 1; }'
 expect write-own-driver-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
 
+# The narration (D14) is a part by value, a buffer that the check writes and only the driver prints.
+narration() {
+  sed -i 's/^  sema_requests asks;$/&\n  ozni_buf narration;/' "$r/core/src/sema_int.h"
+  printf 'part:narration\tcheck\n' >> "$r/scripts/layers.txt"
+}
+fresh; narration
+printf 'void ozni_out_note(sema *s) { ozni_buf_puts(&s->narration, "schedule\\n"); }\n' >> "$r/core/src/out.c"
+expect write-narration 1 ' 1 findings, ' "write	core/src/out.c	narration	"
+
+fresh; narration
+driver 'void ozni_run(sema *s) { s->narration.len = 0; ozni_buf_discard(&s->narration); }'
+expect write-narration-driver 1 ' 1 findings, ' "write	core/src/run.c	narration	"
+
+fresh; narration
+printf 'void ozni_chk_note(sema *s) { ozni_buf_puts(&s->narration, "peel\\n"); }\n' >> "$r/core/src/chk.c"
+expect narration-check-ok 0 "$pass_line"
+
+fresh; narration
+driver 'void ozni_run(sema *s, ozni_buf *out) { if (!s->narration.failed) { ozni_buf_put(out, s->narration.p, s->narration.len); } }'
+expect narration-print-driver-ok 0 '^layers: 13 files, [1-9][0-9]* edges, 0 findings, 0 malformed$'
+
 echo "test-check-layers: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
