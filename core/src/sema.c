@@ -7549,6 +7549,7 @@ bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry) {
 }
 
 static value eval_make(sema *s, const ozni_node *mk) {
+  ozni_index ir_from = ozni_table_count(s->ir.nodes);
   bool assigned = s->alt_assigned && s->dry == 0;
   uint32_t diners = s->alt_diners;
   if (s->dry == 0) {
@@ -7798,6 +7799,10 @@ static value eval_make(sema *s, const ozni_node *mk) {
       outs[n++] = o;
     }
     ozni_index ref = record_step(s, action, shown, nshown, shown_names, nullptr, outs, n);
+    for (uint32_t k = 0; k < n; k++) {
+      outs[k]->ir_from = ir_from;
+      outs[k]->ir_to = ozni_table_count(s->ir.nodes);
+    }
     return make_tuple(s, ref, outs, n);
   }
   if (last.kind != V_FOOD) {
@@ -7820,6 +7825,8 @@ static value eval_make(sema *s, const ozni_node *mk) {
   o->altered = false;
   value out = {.kind = V_FOOD, .f = o};
   out.ref = record_step(s, action, shown, nshown, shown_names, o, nullptr, 0);
+  o->ir_from = ir_from;
+  o->ir_to = ozni_table_count(s->ir.nodes);
   return out;
 }
 
@@ -8140,7 +8147,11 @@ static value eval_choose(sema *s, const ozni_node *n) {
     }
     for (uint32_t j = 0; j < k && s->picks != nullptr; j++) {
       pick_range r = {ir_from[j], ir_to[j], masks[j]};
-      if (masks[j] != 0 && ir_to[j] > ir_from[j] && !ozni_table_push(s->picks, &r, nullptr)) {
+      if (r.end == r.first && opts[j].kind == V_FOOD) {
+        r.first = opts[j].f->ir_from;
+        r.end = opts[j].f->ir_to;
+      }
+      if (masks[j] != 0 && r.end > r.first && !ozni_table_push(s->picks, &r, nullptr)) {
         s->c->oom = true;
       }
     }

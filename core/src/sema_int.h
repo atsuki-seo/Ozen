@@ -97,6 +97,8 @@ typedef struct food {
   const ozni_table *allergens;
   ozni_index made_file;
   ozni_index made_node;
+  ozni_index ir_from;
+  ozni_index ir_to;
   ozni_table *comps;
   ozni_table *inner;
   ozni_index held_kind;
