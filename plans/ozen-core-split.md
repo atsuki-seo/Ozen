@@ -613,6 +613,18 @@ one job are gone, so plans E and F change one place where they would have change
   unused member, outside P1-2's files: Phase 2 or 3 removes it); `ozni_ir_variant.reserved[2]` is padding that
   `test_ir.c`'s `static_assert` fixes. `ozni_estimate_check_sizes` (`estimate_check.c`) checks no size since
   `d6747273`; its name is left to plan F (outside §4.3).
+- **Found by P1-3 and P1-4.** `scripts/build-configs.sh` and `scripts/build-plain.sh` already passed `-Icore/src`
+  to each part (the core, the command, the unit, oom and stdcheck tests), as D18 wants, and did not change; P1-3 changed
+  `docs/gates.md` beside §7's list. `G-CORE-INCLUDES` (`scripts/rules_core.py includes`, gate `lint`) reads the tracked
+  `*CMakeLists.txt`, `*.cmake`, `scripts/`, `bindings/` and `.github/workflows/`, counts `-I`, `-iquote`, `-isystem`
+  and `-idirafter` before a word ending in `core/src` and CMake's include calls that resolve to it, and allows
+  `nofloat`'s own lines; `ci.yml`'s `check-c23-subset.sh ... core/src` has no `-I` and is not counted
+  (`includes: 216 items, 0 failed`). The fuzz targets configure and build with `OZN_FUZZ=ON`. `G-CORE-SPEED`'s third
+  command writes `chains-80.ozen` in a scratch folder: `track` is called 164 times on it with a table of at most 162
+  rows, so a break that scans the table twice for each value (about 1.4M steps) stays within 1.5 times plus 0.01 s;
+  a scan for each pair of values fails it (`HEAD 0.519 s, v0.9.0 0.102 s`) while the other two commands pass, so
+  S8's break is the pair scan. Times at P1-4: `build` 0.034 s (v0.9.0 0.031 s), `output-contains` 0.015 s (0.014 s),
+  the 80 chains 0.075 s (0.076 s).
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -1323,7 +1335,7 @@ files and parts are the concerns a reader looks for.
 | S5 | data | `G-CS-SURFACE` (fourth and fifth numbers) | add a function to `cli/src/main.c` | P1-3 |
 | S6 | boundary | the pins pass at their parent and at `HEAD` (`G-CORE-GOLDEN`, `G-CS-SAME`), each on both sides of its limit | raise `cut_key`'s 512 to 1024; compare `>= 256` in `food_key` | P1-1 |
 | S7 | path | `G-CS-MUTANTS` (D7) | drop a report of a check that only a mutant reaches | every gate from P2-4 |
-| S8 | cost | `G-CS-TIME` (`G-CORE-SPEED`) | make `track` scan its table twice over for each value; generate 65 chains in one pot (exit 1) | P1-4, every gate from P1-5 |
+| S8 | cost | `G-CS-TIME` (`G-CORE-SPEED`) | make `track` scan its table once for each pair of values; generate 65 chains in one pot (exit 1) | P1-4, every gate from P1-5 |
 | S9 | data | `G-CS-PUBLIC` | a commit message naming a home path, in a scratch clone | every gate |
 | S10 | normal | `G-CS-EXTERN` | remove `static` from a helper used by one file | P1-2, P5-3 |
 | S10 | path | `G-CS-EXTERN` counts a header's `static inline` use | make `ozni_sema_intern` `static` (the build fails, the goal lists nothing) | P1-2 |
