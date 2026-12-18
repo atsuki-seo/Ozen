@@ -474,6 +474,17 @@ its cases, so a new flag cannot arrive without them.
   the end of the range, then at the commit that adds it; blank, `#` and `n/a` lines are no test, a moved line is not
   new, a line removed later is `gone`. So P1-3's lines that pin the range start's behaviour are green at their commit
   and need a line of `scripts/red-first-exceptions.txt` in a later commit.
+- **Found by P1-3.** `scripts/cli_flags.py` is the one reader of `cli/src/flags.def`; `check-cli-flags.py` reads the
+  role sets of the comparison tools by their syntax tree (an upper-case set, tuple or list of strings only), since
+  `compare-outputs.py`'s `CONTEXT_PATHS` and `GLOBAL_PATHS` name `--version` and `--bogus` on purpose;
+  `check-emit-same.py` and `check-ir-invariant.py` hold role sets but no list of valued flags; D21's list of role sets
+  lacks `OUTPUT_FLAGS`. `G-CE-CLI-FLAGS` ends `cli-flags: 31 flags, 124 aspects, 0 missing, 0 stale, 0 unregistered`
+  (a line written badly counts stale and missing); the table's 29 run lines pin the range start (80 `n/a: until
+  Phase 3`, 1 `until Phase 2` for `--entry`). The driver's loop over the commands a flag does not name (S20) waits
+  for P3-2: at the range start `init` refuses the renderer's flags with the usage, not D9's words. `render --lang xx`,
+  `--dialect nosuch` and `--stage nosuch` render with exit 0 (`lang="xx"`), and `render -o nodir/x.html` prints node's
+  stack and exits 1; they are pinned as they are, a silent drop no decision takes up (§8). `flag-matrix.sh` needs
+  node (`scripts/cli-case-tools.txt`); `test-pre-commit.sh` copies `cli_flags.py`.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
