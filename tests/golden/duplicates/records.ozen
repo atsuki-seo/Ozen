@@ -2,6 +2,7 @@
 // args: check --format json
 // args: check --format sarif
 // args: debug ir
+//
 ingredient Cod : Fish {
   axes: doneness, form, surface, temp
   initial: { temp: chilled, doneness: raw, temp: room, temp: frozen }
