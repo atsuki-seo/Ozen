@@ -32,6 +32,11 @@ if (result.outcome?.status === 'error') {
   }
   process.exit(1);
 }
+const ir = Array.isArray(result.ir) ? result.ir : [];
+if (result.entry != null ? !ir.some((d) => d.name === result.entry) : ir.length === 0) {
+  console.error('render: the result has no entry');
+  process.exit(2);
+}
 const phrases = {
   std: opts.std ? phrasesIn(opts.std, 'std') : null,
   deps,
