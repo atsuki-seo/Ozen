@@ -41,6 +41,13 @@ JS
   git -C "$1" commit -q -m "add $2"
 }
 
+append_line() {
+  mkdir -p "$(dirname "$1/$2")"
+  printf '%s\n' "$3" >> "$1/$2"
+  git -C "$1" add "$2"
+  git -C "$1" commit -q -m "add a line to $2"
+}
+
 sha_of() { git -C "$1" rev-parse "$2"; }
 
 write_list() {
@@ -189,6 +196,74 @@ git -C "$r" tag start
 commit_file "$r" samples/new/expect.yaml ok
 commit_file "$r" lib/impl.txt ok
 expect sample-alone "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - start..HEAD
+
+# S61: a line of the case table is a test of its own, run through the driver with a table of that line alone. The
+# fake driver passes a table whose every case line has the ARGS of lib/impl.txt.
+table=tests/cli/flag-cases.tsv
+fake_matrix() {
+  fake_build "$1"
+  mkdir -p "$1/tests/cli"
+  cat > "$1/tests/cli/flag-matrix.sh" <<'SH'
+#!/usr/bin/env bash
+table=${2:-$(dirname "$0")/flag-cases.tsv}
+want=$(cat lib/impl.txt 2>/dev/null)
+while IFS=$'\t' read -r _ _ args _; do
+  case "$args" in n/a*) continue ;; esac
+  [ "$args" = "$want" ] || exit 1
+done < "$table"
+SH
+  git -C "$1" add tests/cli/flag-matrix.sh
+  git -C "$1" commit -q -m "fake matrix"
+}
+line_ok=$'--x\tunknown\tok\t2\tcli: x'
+shown_ok="$table:--x unknown ok 2 cli: x"
+
+r=$(new_repo)
+fake_matrix "$r"
+git -C "$r" tag start
+commit_file "$r" lib/impl.txt ok
+append_line "$r" "$table" "$line_ok"
+expect table-line-green "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 1 not red, 0 stale" 1 \
+  "not red: $(git -C "$r" log -1 --format=%h) add a line to $table: $shown_ok" start..HEAD
+
+# S61: only the lines the commit adds run; an older line the implementation does not pass is not run with them.
+r=$(new_repo)
+fake_matrix "$r"
+append_line "$r" "$table" $'--old\tunknown\told\t2\tcli: old'
+git -C "$r" tag start
+append_line "$r" "$table" "$line_ok"
+commit_file "$r" lib/impl.txt ok
+expect table-line-alone "$r" "red-first: 2 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 - start..HEAD
+
+# S61: an n/a line is not a case and is not run.
+r=$(new_repo)
+fake_matrix "$r"
+git -C "$r" tag start
+commit_file "$r" lib/impl.txt ok
+append_line "$r" "$table" $'--x\tunread\tn/a: a switch has no value'
+expect table-na-line "$r" "red-first: 2 commits, 0 with expectations, 0 excused, 0 not red, 0 stale" 0 - start..HEAD
+
+# S61: lines moved within the table are not new.
+r=$(new_repo)
+fake_matrix "$r"
+commit_file "$r" lib/impl.txt ok
+append_line "$r" "$table" "$line_ok"
+append_line "$r" "$table" $'--y\tunknown\tok\t2\tcli: y'
+git -C "$r" tag start
+printf '%s\n' $'--y\tunknown\tok\t2\tcli: y' "$line_ok" > "$r/$table"
+git -C "$r" commit -q -am "move the lines"
+expect table-line-moved "$r" "red-first: 1 commits, 0 with expectations, 0 excused, 0 not red, 0 stale" 0 - start..HEAD
+
+# S61: a new line that a later commit of the range removes is gone, neither run nor counted.
+r=$(new_repo)
+fake_matrix "$r"
+git -C "$r" tag start
+append_line "$r" "$table" "$line_ok"
+commit_file "$r" lib/impl.txt ok
+: > "$r/$table"
+git -C "$r" commit -q -am "remove the line"
+expect table-line-gone "$r" "red-first: 3 commits, 1 with expectations, 0 excused, 0 not red, 0 stale" 0 \
+  "gone: table $shown_ok at $(git -C "$r" rev-parse --short HEAD)" start..HEAD
 
 # S21: a line whose commit is an ancestor of the newest v* tag is stale.
 r=$(new_repo)
