@@ -85,7 +85,7 @@ static void put_json_reqs(sema *s, ozni_buf *b, uint32_t first, uint32_t n) {
   ozni_buf_puts(b, "]");
 }
 
-static void put_json_name(sema *s, ozni_buf *b, ozni_index name) {
+void ozni_out_json_name(sema *s, ozni_buf *b, ozni_index name) {
   if (name == 0) {
     ozni_buf_puts(b, "null");
     return;
@@ -145,7 +145,7 @@ static void put_json_marks(sema *s, ozni_buf *b, ozni_index k) {
       ozni_buf_puts(b, ",\"value\":");
       ozni_buf_json(b, uv.p, uv.len);
       ozni_buf_puts(b, ",\"food\":");
-      put_json_name(s, b, um->food);
+      ozni_out_json_name(s, b, um->food);
     } else {
       ozni_buf_puts(b, "\"cue\":");
       ozni_buf_json(b, uv.p, uv.len);
@@ -218,9 +218,9 @@ static void put_json_meta(sema *s, ozni_buf *b, const ozni_ir_node *node, const 
     ozni_buf_json(b, an.p, an.len);
   }
   ozni_buf_puts(b, "],\"type\":");
-  put_json_name(s, b, meta != nullptr ? meta->type : 0);
+  ozni_out_json_name(s, b, meta != nullptr ? meta->type : 0);
   ozni_buf_puts(b, ",\"part\":");
-  put_json_name(s, b, meta != nullptr ? meta->part : 0);
+  ozni_out_json_name(s, b, meta != nullptr ? meta->part : 0);
 }
 
 static void put_json_group(sema *s, ozni_buf *b, ozni_index k) {
@@ -230,7 +230,7 @@ static void put_json_group(sema *s, ozni_buf *b, ozni_index k) {
     key = ig->irn == k + 1 ? ig->key : key;
   }
   ozni_buf_puts(b, ",\"group\":");
-  put_json_name(s, b, key);
+  ozni_out_json_name(s, b, key);
 }
 
 static void put_json_notes(sema *s, ozni_buf *b, const ozni_ir_node *node) {
@@ -374,9 +374,9 @@ static void put_json_ingredients(sema *s, ozni_buf *b) {
       ozni_buf_puts(b, "null");
     }
     ozni_buf_puts(b, ",\"type\":");
-    put_json_name(s, b, di->f->type);
+    ozni_out_json_name(s, b, di->f->type);
     ozni_buf_puts(b, ",\"part\":");
-    put_json_name(s, b, di->f->part);
+    ozni_out_json_name(s, b, di->f->part);
     ozni_buf_puts(b, ",\"quantity\":");
     if (di->f->amount.known && !di->f->vague) {
       put_json_qty(s, b, di->f->amount);

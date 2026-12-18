@@ -952,6 +952,7 @@ void ozni_sema_check_duplicates(sema *s, bool std);
 void ozni_sema_check_value_args(sema *s, ozni_index file, ozni_index decl);
 
 /* ir_out.c */
+void ozni_out_json_name(sema *s, ozni_buf *b, ozni_index name);
 void ozni_sema_put_requirements(sema *s, ozni_buf *b);
 void ozni_sema_ir_json(sema *s, ozni_index name);
 void ozni_sema_ir_dump(sema *s, ozni_index name, ozni_buf *b);

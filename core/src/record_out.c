@@ -190,15 +190,6 @@ void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n, oz
   coverage_text(s, m->file, s->eval.entry_node, b);
 }
 
-static void json_name(sema *s, ozni_buf *b, ozni_index name) {
-  if (name == 0) {
-    ozni_buf_puts(b, "null");
-    return;
-  }
-  ozni_str v = S(s, name);
-  ozni_buf_json(b, v.p, v.len);
-}
-
 static void json_string_node(sema *s, ozni_buf *b, ozni_index file, ozni_index node) {
   if (node == 0 || nd(s, file, node)->kind != OZNI_N_String) {
     ozni_buf_puts(b, "null");
@@ -234,7 +225,7 @@ static void json_not_recorded(sema *s, ozni_buf *b, ozni_index file, ozni_index 
     }
   }
   ozni_buf_puts(b, "{\"kind\":");
-  json_name(s, b, kind);
+  ozni_out_json_name(s, b, kind);
   ozni_buf_puts(b, ",\"reason\":");
   json_string_node(s, b, file, reason);
   ozni_buf_puts(b, "}");
@@ -247,7 +238,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
   }
   ozni_index file = m->file;
   ozni_buf_puts(b, "{\"dish\":");
-  json_name(s, b, n->text);
+  ozni_out_json_name(s, b, n->text);
   ozni_buf_puts(b, ozni_sema_record_on(s, m) ? ",\"checks\":true,\"source\":" : ",\"checks\":false,\"source\":");
   ozni_index dsrc = 0, dloc = 0;
   ozni_sema_default_source(s, file, n, &dsrc, &dloc);
@@ -255,7 +246,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     ozni_buf_puts(b, "null");
   } else {
     ozni_buf_puts(b, "{\"name\":");
-    json_name(s, b, dsrc);
+    ozni_out_json_name(s, b, dsrc);
     ozni_buf_puts(b, ",\"location\":");
     json_string_node(s, b, file, dloc);
     ozni_buf_puts(b, "}");
@@ -292,7 +283,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     uint32_t np = r->slot != RS_DURATION && r->src != 0 ? ozni_sema_positions_of(s, r->file, r->src, ps, 64) : 0;
     for (uint32_t i = 0; i < np; i++) {
       ozni_buf_puts(b, i == 0 ? "{\"source\":" : ",{\"source\":");
-      json_name(s, b, ps[i].src != 0 ? ps[i].src : dsrc);
+      ozni_out_json_name(s, b, ps[i].src != 0 ? ps[i].src : dsrc);
       ozni_buf_puts(b, ",\"part\":\"");
       ozni_buf_puts(b, ozni_sema_part_names[ps[i].part]);
       ozni_buf_puts(b, "\",\"from\":");
@@ -304,7 +295,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     ozni_buf_puts(b, "]");
     if (r->slot != RS_SERVINGS) {
       ozni_buf_puts(b, ",\"label\":");
-      json_name(s, b, r->label);
+      ozni_out_json_name(s, b, r->label);
     }
     if (r->slot == RS_STEP || r->slot == RS_ARGUMENT || r->slot == RS_DURATION) {
       ozni_buf_puts(b, ",\"node\":");
@@ -312,7 +303,7 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     }
     if (r->slot == RS_ARGUMENT) {
       ozni_buf_puts(b, ",\"name\":");
-      json_name(s, b, r->name);
+      ozni_out_json_name(s, b, r->name);
     }
     if (ann != 0) {
       ozni_buf_puts(b, ",\"kind\":\"");
