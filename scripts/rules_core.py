@@ -894,7 +894,7 @@ def shape_of(params, body):
 def writers(r):
     rows = [l.split("\t") for l in rulelib.lines("scripts/layers.txt") if l.strip() and not l.startswith("#")]
     outputs = sorted(row[0] for row in rows if len(row) == 2 and row[1] == "output" and row[0].endswith(".c"))
-    defined = [(path, code_of(path, "'\""), f) for path in outputs for f in c_functions(code_of(path))]
+    defined = [(path, code_of(path, "'\""), f) for path in outputs for f in c_functions(code_of(path, ""))]
     one = [(text, f) for _, text, f in defined if f[0] == "ozni_out_json_name"]
     r.ge1("definitions of ozni_out_json_name in the output layer", len(one))
     others = [(path, text, f) for path, text, f in defined if f[0] != "ozni_out_json_name"]
@@ -911,7 +911,7 @@ def writers(r):
     loops = []
     for path in files:
         text = code_of(path)
-        spans = [(f[2], f[3]) for f in c_functions(text)]
+        spans = [(f[2], f[3]) for f in c_functions(code_of(path, ""))]
         for m in digit.finditer(text):
             s, e = next(((s, e) for s, e in spans if s <= m.start() < e), (0, len(text)))
             if re.search(r"\b%s\s*/=\s*10\b" % re.escape(m.group(1)), text[s:e]):
