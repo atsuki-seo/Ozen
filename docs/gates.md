@@ -289,6 +289,13 @@ them, which are not in the default set. The sweep ends
   checker at a lint, lint2 or CI gate, or, when it states a policy rather than excuses
   findings, a line of `POLICY_LISTS`; `scripts/check-gates.py exceptions`
   (`G-REPO-EXCEPTIONS`) refuses any other.
+- `G-CORE-INCLUDES` (`scripts/rules_core.py includes`): `ozen_lib` gives its users no include
+  folder but `core/include`, and no tracked build file (a CMake file, or a file of `scripts/`,
+  `bindings/` or `.github/workflows/`) passes `core/src` as an include folder but
+  `core/CMakeLists.txt`, `cli/CMakeLists.txt`, `scripts/build-configs.sh`,
+  `scripts/build-plain.sh` and the `nofloat` check of `scripts/rules_core.py`, which compiles
+  the core's files alone. A folder of sources to scan, as `ci.yml` passes `core/src` to
+  `scripts/check-c23-subset.sh`, is not an include folder.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).

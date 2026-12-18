@@ -157,8 +157,8 @@ def golden(r):
             r.eq("golden %s entries" % c, n, last_count(out, r"golden: ([0-9]+) passed.*") or "none")
 
 
-# The headers of C23 and of POSIX. A header of ours with one of these names hides the system's on the include
-# path that ozen_lib makes public: the Android NDK's fortified <unistd.h> then lacked SSIZE_MAX.
+# The headers of C23 and of POSIX. A header of ours with one of these names hides the system's in every file
+# compiled with core/src as an include folder: the Android NDK's fortified <unistd.h> then lacked SSIZE_MAX.
 SYSTEM_HEADERS = frozenset("""
 assert.h complex.h ctype.h errno.h fenv.h float.h inttypes.h iso646.h limits.h locale.h math.h setjmp.h signal.h
 stdalign.h stdarg.h stdatomic.h stdbit.h stdbool.h stdckdint.h stddef.h stdint.h stdio.h stdlib.h stdnoreturn.h
@@ -169,6 +169,78 @@ pwd.h regex.h sched.h search.h semaphore.h spawn.h strings.h sys/ipc.h sys/mman.
 sys/select.h sys/sem.h sys/shm.h sys/socket.h sys/stat.h sys/statvfs.h sys/time.h sys/times.h sys/types.h
 sys/uio.h sys/un.h sys/utsname.h sys/wait.h syslog.h tar.h termios.h unistd.h utmpx.h wordexp.h
 """.split())
+
+
+INTERNAL = "core" + "/src"
+INCLUDE_FLAG = re.compile(r"(?:-I|-iquote|-isystem|-idirafter)\s*([^\s;),\]]+)")
+CMAKE_INCLUDES = re.compile(r"\b(target_include_directories|include_directories)\(([^()]*)\)")
+CMAKE_SCOPES = {"PUBLIC", "PRIVATE", "INTERFACE"}
+CMAKE_KEYWORDS = CMAKE_SCOPES | {"SYSTEM", "BEFORE", "AFTER"}
+INCLUDE_OWNERS = ("cli/CMakeLists.txt", "core/CMakeLists.txt", "scripts/build-configs.sh", "scripts/build-plain.sh")
+
+
+def cmake_folder(item, folder):
+    """The repository path of an include folder that a CMake file of folder names."""
+    for var in ("${CMAKE_CURRENT_SOURCE_DIR}", "${CMAKE_CURRENT_LIST_DIR}"):
+        item = item.replace(var, folder)
+    for var in ("${CMAKE_SOURCE_DIR}", "${PROJECT_SOURCE_DIR}"):
+        item = item.replace(var, "core")
+    if not item.startswith(("/", "$")):
+        item = os.path.join(folder, item)
+    return os.path.normpath(item)
+
+
+def cmake_calls(text):
+    """The (command, words) of each include_directories and target_include_directories call."""
+    text = re.sub(r"#[^\n]*", "", text)
+    return [(m.group(1), [w.strip("\"'") for w in m.group(2).split()]) for m in CMAKE_INCLUDES.finditer(text)]
+
+
+def function_lines(text, name):
+    """The first and last line of the top-level Python function name, or None."""
+    m = re.search(r"^def %s\(" % re.escape(name), text, re.M)
+    if not m:
+        return None
+    end = re.compile(r"^\S", re.M).search(text, m.end())
+    return text.count("\n", 0, m.start()) + 1, text.count("\n", 0, end.start()) if end else text.count("\n") + 1
+
+
+def includes(r):
+    """ozen_lib gives its users no include folder but core/include, and no tracked build file passes core/src as an
+    include folder but the ones that build the core's own parts."""
+    core = rulelib.read("core/CMakeLists.txt", "")
+    lib = re.search(r"\badd_library\(\s*ozen_lib\b", core)
+    r.want("ozen_lib in core/CMakeLists.txt", lib, "found" if lib else "none")
+    if lib:
+        folders, scope = [], None
+        for command, words in cmake_calls(core):
+            if command != "target_include_directories" or words[:1] != ["ozen_lib"]:
+                continue
+            for w in words[1:]:
+                if w in CMAKE_SCOPES:
+                    scope = w
+                elif w not in CMAKE_KEYWORDS:
+                    folders.append((scope, w))
+        r.none("include folders of ozen_lib that its users get, other than core/include", len(folders),
+               ["%s %s" % (s, w) for s, w in folders
+                if s in ("PUBLIC", "INTERFACE") and cmake_folder(w, "core") != "core/include"])
+    files = rulelib.tracked("*CMakeLists.txt", "*.cmake", "scripts", "bindings", ".github/workflows")
+    found = []
+    for f in files:
+        if f in INCLUDE_OWNERS:
+            continue
+        text = rulelib.read(f, "")
+        excused = function_lines(text, "nofloat") if f == "scripts/rules_core.py" else None
+        for i, line in enumerate(text.split("\n"), 1):
+            if excused and excused[0] <= i <= excused[1]:
+                continue
+            if any(re.search(r"(?:^|/)%s/?$" % INTERNAL, re.sub(r"[\"']", "", flag)) for flag in INCLUDE_FLAG.findall(line)):
+                found.append("%s:%d:%s" % (f, i, line))
+        if f.endswith(("CMakeLists.txt", ".cmake")):
+            found += ["%s: %s" % (f, w) for _, words in cmake_calls(text) for w in words
+                      if w not in CMAKE_KEYWORDS and cmake_folder(w, os.path.dirname(f)) == INTERNAL]
+    r.none("tracked build files that pass core/src as an include folder, but %s and nofloat"
+           % ", ".join(INCLUDE_OWNERS), files, found)
 
 
 def header_names(r):
@@ -686,7 +758,7 @@ def unread_fields(r):
 
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
-    "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names,
+    "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names, "includes": includes,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
     "unread-fields": unread_fields, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }

@@ -6,7 +6,7 @@ add_custom_command(OUTPUT ${OZN_TEMPLATE_H}
   COMMAND ${CMAKE_COMMAND} -DIN=${OZN_TEMPLATE} -DOUT=${OZN_TEMPLATE_H} -P ${CMAKE_CURRENT_SOURCE_DIR}/src/embed-template.cmake
   DEPENDS ${OZN_TEMPLATE} ${CMAKE_CURRENT_SOURCE_DIR}/src/embed-template.cmake)
 add_executable(ozen ${CMAKE_CURRENT_SOURCE_DIR}/src/main.c ${CMAKE_CURRENT_SOURCE_DIR}/src/sarif.c ${OZN_TEMPLATE_H})
-target_include_directories(ozen PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/gen)
+target_include_directories(ozen PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/gen ${CMAKE_CURRENT_SOURCE_DIR}/../core/src)
 target_link_libraries(ozen PRIVATE ozen_lib)
 set_target_properties(ozen PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/../VERSION OZN_VERSION LIMIT_COUNT 1)

@@ -56,3 +56,11 @@ result as JSON). The JSON outputs follow the schemas in [`schemas/`](../schemas/
 
 `scripts/build-core.sh` builds the core and the `ozen` command. See
 [CONTRIBUTING.md](../CONTRIBUTING.md) for the four configurations and the golden tests.
+
+The library `ozen_lib` gives its users only `include/`: `src/` is a private include folder
+of the library. The parts that use the internal headers name it themselves: the `ozen`
+command (`ozni.h` and `emit.def`), the unit tests, the OOM and std-check tests and the fuzz
+targets in CMake, and `scripts/build-configs.sh` and `scripts/build-plain.sh`, which build
+without CMake. `G-CORE-INCLUDES` (`scripts/rules_core.py includes`) refuses a public include
+folder of `ozen_lib` other than `include/`, and any other tracked build file that passes
+`core/src` as an include folder.
