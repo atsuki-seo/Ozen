@@ -12,6 +12,7 @@ options=$(grep -vE '^(usage: |       )ozen ' <<< "$help")
 
 flag_re='^OZEN_FLAG\("(--[a-z-]+)", (nullptr|"(-[a-z])"), (nullptr|"([^"]*)"), FLAG_[A-Z_]+, [^,]+, [^,]+, REPEAT_[A-Z]+, [^,]+, (USAGE_[A-Z_]+), (nullptr|"([^"]*)")\)$'
 listed=""
+hidden=""
 rows=0
 while IFS= read -r line; do
   case "$line" in OZEN_FLAG\(*) ;; *) continue ;; esac
@@ -33,9 +34,15 @@ while IFS= read -r line; do
     USAGE_IN_COMMAND)
       grep -qE -- "[[ ]$long([] ]|\$)" <<< "$commands" || fail "no command line of the usage names $long"
       ;;
+    USAGE_HIDDEN)
+      grep -qE -- "(^|[ /])$long( |\$)" <<< "$help" && fail "--help prints $long, whose row is hidden"
+      hidden+=" $long"
+      ;;
     *) fail "$long has the usage place $place" ;;
   esac
 done < "$def"
+want "$hidden" " --fail-alloc-at" "the hidden rows of cli/src/flags.def"
+grep -qxF '       ozen bundle [ENTRY|DIR] [-o FILE]' <<< "$commands" || fail "the usage of bundle names no folder"
 want "$rows" 31 "flag rows of cli/src/flags.def"
 [ "$options" = "$listed" ] || fail "the option lines of the usage are not the listed rows of cli/src/flags.def in order:
 $(diff <(printf '%s\n' "$listed") <(printf '%s\n' "$options"))"
