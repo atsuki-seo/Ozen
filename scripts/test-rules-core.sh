@@ -659,13 +659,14 @@ r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit
 expect unread-empty-input "$r" 1 "unread-fields: 0 items, 3 failed" unread-fields
 
 # speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
-# speed_repo HEAD_BODY: a tag v0.1.0 whose command sleeps 0.05 s, then HEAD, whose command runs HEAD_BODY
+# speed_repo HEAD_BODY [TAG_BODY]: a tag v0.1.0 whose command runs TAG_BODY (sleep 0.05 s), then HEAD, whose
+# command runs HEAD_BODY. The third command checks the generated recipe, the one argument that is an absolute path.
 speed_repo() {
   local r
   r=$(new_repo); mkdir -p "$r/samples/T1" "$r/tests/golden/menus"
   echo 'x' > "$r/samples/T1/package.ozen"; echo 'x' > "$r/tests/golden/menus/output-contains.ozen"
   fake "$r" scripts/build-plain.sh 'mkdir -p "$2" && git show "$1:ozen.sh" > "$2/ozen" && chmod +x "$2/ozen"'
-  printf '#!/bin/sh\nsleep 0.05\n' > "$r/ozen.sh"; commit "$r"
+  printf '#!/bin/sh\n# v0.1.0\n%s\n' "${2:-sleep 0.05}" > "$r/ozen.sh"; commit "$r"
   git -C "$r" tag v0.1.0
   printf '#!/bin/sh\n%s\n' "$1" > "$r/ozen.sh"; commit "$r"
   printf '%s\n' "$r"
@@ -673,11 +674,27 @@ speed_repo() {
 # One run in five is as fast as the tag, the other four slow: the best of 5 passes, a sum or a mean would not.
 n=$(mktemp -p "$work")
 r=$(speed_repo "k=\$(cat $n); k=\$((\${k:-0} + 1)); echo \$k > $n; if [ \$((k % 5)) -eq 0 ]; then sleep 0.05; else sleep 0.3; fi")
-expect speed-ok "$r" 0 "speed: 2 items, 0 failed" speed
+expect speed-ok "$r" 0 "speed: 3 items, 0 failed" speed
 r=$(speed_repo 'if [ "$1" = build ]; then sleep 0.2; else sleep 0.05; fi')
-expect speed-slower "$r" 1 "speed: 2 items, 1 failed" speed
+expect speed-slower "$r" 1 "speed: 3 items, 1 failed" speed
 r=$(speed_repo 'sleep 0.05; [ "$1" = build ]')
-expect speed-status "$r" 1 "speed: 2 items, 1 failed" speed
+expect speed-status "$r" 1 "speed: 3 items, 2 failed" speed
+# The third command: HEAD two times slower on the recipe of 80 chains alone fails.
+r=$(speed_repo 'case "$2" in /*) sleep 0.1 ;; *) sleep 0.05 ;; esac')
+expect speed-chains "$r" 1 "speed: 3 items, 1 failed" speed
+cases=$((cases + 1))
+if ! grep -q '^FAIL  check of the recipe of 80 chains: HEAD ' <<< "$got"; then
+  echo "FAIL speed-chains-label: no failed line of the recipe in '$(tr '\n' ';' <<< "$got" | cut -c1-400)'" >&2
+  failed=$((failed + 1))
+fi
+# The recipe must check without an error on both builds, not only with the same exit status.
+both_fail='sleep 0.05; case "$2" in /*) exit 1 ;; esac'
+r=$(speed_repo "$both_fail" "$both_fail")
+expect speed-chains-exit "$r" 1 "speed: 3 items, 1 failed" speed
+# The generated recipe has 80 chains of a peeled and sliced onion, outside the repository.
+chains='sleep 0.05; case "$2" in /*) [ "$(grep -c "^  let s[0-9]* = onion[0-9]* |> peel |> cut(slice, 3 mm)$" "$2")" -eq 80 ] && [ ! -e "$(basename "$2")" ] ;; esac'
+r=$(speed_repo "$chains" "$chains")
+expect speed-chains-recipe "$r" 0 "speed: 3 items, 0 failed" speed
 # No v* tag before HEAD: one at HEAD and another name before it.
 r=$(speed_repo 'exit 0'); git -C "$r" tag -d v0.1.0 >/dev/null; git -C "$r" tag baseline HEAD~1; git -C "$r" tag v0.2.0
 expect speed-no-tag "$r" 1 "speed: 1 items, 1 failed" speed
