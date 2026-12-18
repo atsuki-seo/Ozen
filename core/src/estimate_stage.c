@@ -57,7 +57,7 @@ static void estimate_until(sema *s, ozni_est_request *r) {
     place_time(s, r, &e);
   }
   if (r->estimated && r->rslot != UINT32_MAX) {
-    ((rslot *)ozni_table_at(s->rslots, r->rslot))->origin = RO_ESTIMATE;
+    ((rslot *)ozni_table_at(s->recs.rslots, r->rslot))->origin = RO_ESTIMATE;
   }
 }
 

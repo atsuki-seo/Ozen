@@ -290,6 +290,13 @@ typedef struct sema_ir {
   ozni_table *time_slots;
 } sema_ir;
 
+typedef struct sema_record {
+  ozni_table *rslots;
+  ozni_index stmt_file;
+  ozni_index stmt_node;
+  ozni_table *stmt_counts;
+} sema_record;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -304,14 +311,11 @@ typedef struct sema {
   sema_units unitset;
   sema_config config;
   sema_ir irb;
+  sema_record recs;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
   ozni_buf narration;
-  ozni_table *rslots;
-  ozni_index stmt_file;
-  ozni_index stmt_node;
-  ozni_table *stmt_counts;
   ozni_table *wrules;
   ozni_table *wmarks;
   ozni_table *wnodes;

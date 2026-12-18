@@ -182,9 +182,9 @@ bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *
     return false;
   }
   if (!std) {
-    s->rslots = ozni_table_new(a, sizeof(rslot));
-    s->stmt_counts = ozni_table_new(a, sizeof(stmt_count));
-    if (s->rslots == nullptr || s->stmt_counts == nullptr) {
+    s->recs.rslots = ozni_table_new(a, sizeof(rslot));
+    s->recs.stmt_counts = ozni_table_new(a, sizeof(stmt_count));
+    if (s->recs.rslots == nullptr || s->recs.stmt_counts == nullptr) {
       return false;
     }
   }
@@ -238,11 +238,11 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
   s->irb.ir_count = 0;
   s->irb.ir_base = ozni_table_count(s->irb.graph.nodes);
   s->eval.entry_is_recipe = n->kind == OZNI_N_Recipe;
-  if (s->stmt_counts != nullptr) {
-    ozni_table_truncate(s->stmt_counts, 0);
+  if (s->recs.stmt_counts != nullptr) {
+    ozni_table_truncate(s->recs.stmt_counts, 0);
   }
-  if (s->rslots != nullptr) {
-    ozni_table_truncate(s->rslots, 0);
+  if (s->recs.rslots != nullptr) {
+    ozni_table_truncate(s->recs.rslots, 0);
     ozni_sema_rslot_add(s, (rslot){RS_SERVINGS, ozni_sema_servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
   }
   if (s->irb.wave_names == nullptr) {

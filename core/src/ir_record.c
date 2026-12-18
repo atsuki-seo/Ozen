@@ -528,10 +528,10 @@ void ozni_sema_assume_small(sema *s, ozni_index name) {
 }
 
 void ozni_sema_rslot_add(sema *s, rslot r) {
-  if (s->rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
+  if (s->recs.rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
     return;
   }
-  if (!ozni_table_push(s->rslots, &r, nullptr)) {
+  if (!ozni_table_push(s->recs.rslots, &r, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -575,11 +575,11 @@ static uint8_t arg_origin(bool set, const value *v, bool has_default, bool until
 void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_index afile, const value *params,
                           const ozni_index *pnames, const ozni_index *pnodes, const bool *set, uint32_t np,
                           uint32_t dur, const ozni_node *until, ozni_index irn, bool composite, bool variants) {
-  if (s->rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
+  if (s->recs.rslots == nullptr || !s->eval.entry_is_recipe || s->eval.make_depth > 0 || s->eval.cframe != nullptr) {
     return;
   }
   uint32_t number = ozni_sema_ir_number(s, irn);
-  ozni_index src = s->stmt_node, sfile = s->stmt_file;
+  ozni_index src = s->recs.stmt_node, sfile = s->recs.stmt_file;
   ozni_sema_rslot_add(s, (rslot){RS_STEP, RO_STATED, act->text, 0, number, sfile, src});
   uint8_t time_origin = RO_NULL;
   bool has_time = false;
@@ -607,8 +607,9 @@ void ozni_sema_rslot_call(sema *s, ozni_index file, const ozni_node *act, ozni_i
   uint8_t d = RO_DEFINITION;
   if (!composite && !variants && has_time) {
     d = time_origin;
-    if (time_origin == RO_UNSTATED && s->until_pending && s->rslots != nullptr) {
-      ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->rslot = ozni_table_count(s->rslots);
+    if (time_origin == RO_UNSTATED && s->until_pending && s->recs.rslots != nullptr) {
+      ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->rslot =
+          ozni_table_count(s->recs.rslots);
     }
   }
   ozni_sema_rslot_add(s, (rslot){RS_DURATION, d, act->text, 0, number, 0, 0});

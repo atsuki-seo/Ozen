@@ -269,8 +269,8 @@ void ozni_sema_mark_problem(sema *s, ozni_index file, const ozni_node *at, const
 }
 
 static bool makes_step(const sema *s, ozni_index file, ozni_index node) {
-  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; s->recs.rslots != nullptr && k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     if (r->slot == RS_STEP && r->file == file && r->src == node) {
       return true;
     }
@@ -313,8 +313,8 @@ static bool supplied_as(sema *s, ozni_index file, ozni_index node, supply_target
 }
 
 static ozni_index first_step_label(const sema *s, ozni_index file, ozni_index node) {
-  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; s->recs.rslots != nullptr && k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     if (r->slot == RS_STEP && r->file == file && r->src == node) {
       return r->label;
     }
@@ -381,8 +381,8 @@ static void unknown_positions(sema *s, ozni_index file, ozni_index node, ozni_in
 uint32_t ozni_sema_cover_lines(const sema *s, ozni_index file, ozni_index recnode, cover_line *out, uint32_t cap) {
   uint32_t n = 0;
   out[n++] = (cover_line){file, recnode};
-  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; s->recs.rslots != nullptr && k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     bool seen = r->src == 0 || r->slot == RS_DURATION;
     for (uint32_t i = 0; !seen && i < n; i++) {
       seen = out[i].file == r->file && out[i].node == r->src;

@@ -1210,25 +1210,25 @@ static void use_within(sema *s, ozni_index holder, ozni_index name, const value 
 }
 
 static void count_statement(sema *s, ozni_index file, ozni_index node) {
-  if (s->stmt_counts == nullptr || !s->eval.entry_is_recipe) {
+  if (s->recs.stmt_counts == nullptr || !s->eval.entry_is_recipe) {
     return;
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->stmt_counts); k++) {
-    stmt_count *c = ozni_table_at(s->stmt_counts, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->recs.stmt_counts); k++) {
+    stmt_count *c = ozni_table_at(s->recs.stmt_counts, k);
     if (c->file == file && c->node == node) {
       c->n++;
       return;
     }
   }
   stmt_count c = {file, node, 1};
-  if (!ozni_table_push(s->stmt_counts, &c, nullptr)) {
+  if (!ozni_table_push(s->recs.stmt_counts, &c, nullptr)) {
     s->c->oom = true;
   }
 }
 
 uint32_t ozni_sema_statement_count(const sema *s, ozni_index file, ozni_index node) {
-  for (ozni_index k = 0; s->stmt_counts != nullptr && k < ozni_table_count(s->stmt_counts); k++) {
-    const stmt_count *c = ozni_table_get(s->stmt_counts, k);
+  for (ozni_index k = 0; s->recs.stmt_counts != nullptr && k < ozni_table_count(s->recs.stmt_counts); k++) {
+    const stmt_count *c = ozni_table_get(s->recs.stmt_counts, k);
     if (c->file == file && c->node == node) {
       return c->n;
     }
@@ -1276,8 +1276,8 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
   for (ozni_index st = bn->first; st != 0 && !s->c->oom && !s->c->limit_hit; st = nd(s, s->eval.file, st)->next) {
     const ozni_node *n = nd(s, s->eval.file, st);
     if (s->eval.cframe == nullptr && s->eval.make_depth == 0) {
-      s->stmt_file = s->eval.file;
-      s->stmt_node = st;
+      s->recs.stmt_file = s->eval.file;
+      s->recs.stmt_node = st;
       count_statement(s, s->eval.file, st);
     }
     if (n->kind == OZNI_N_Ingredients) {

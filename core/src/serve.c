@@ -377,8 +377,8 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
   node.text = ozni_sema_ir_text(s, &b);
   ozni_index irn = ozni_sema_ir_add(s, node);
   bool seen = false;
-  for (ozni_index k = 0; s->rslots != nullptr && k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; s->recs.rslots != nullptr && k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     seen = seen || (r->slot == RS_STEP && r->file == s->eval.file && r->src == pidx);
   }
   if (!seen) {

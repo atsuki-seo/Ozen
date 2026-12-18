@@ -153,8 +153,8 @@ void ozni_sema_record_dump(sema *s, const ozni_module *m, const ozni_node *n, oz
     ozni_buf_puts(b, "-");
   }
   ozni_buf_puts(b, "\n");
-  for (ozni_index k = 0; k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     ozni_buf_puts(b, "  ");
     ozni_buf_puts(b, slot_names[r->slot]);
     if (r->slot == RS_STEP || r->slot == RS_ARGUMENT || r->slot == RS_DURATION) {
@@ -272,8 +272,8 @@ void ozni_sema_record_json(sema *s, const ozni_module *m, const ozni_node *n) {
     }
   }
   ozni_buf_puts(b, lines ? "},\"slots\":[" : ",\"slots\":[");
-  for (ozni_index k = 0; k < ozni_table_count(s->rslots); k++) {
-    const rslot *r = ozni_table_get(s->rslots, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->recs.rslots); k++) {
+    const rslot *r = ozni_table_get(s->recs.rslots, k);
     ozni_index ann;
     int kind = 0;
     uint8_t origin = slot_origin(s, r, &ann, &kind);
