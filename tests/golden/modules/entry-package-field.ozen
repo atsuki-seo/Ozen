@@ -1,0 +1,16 @@
+// args: check
+// args: check --entry soup
+bundle {
+  std: "0.1.0"
+  entry: nosuch
+  from: book "1.0.0"
+}
+
+module book.soup {
+recipe soup {
+  ingredients {
+    dashi: 400 ml
+  }
+  let simmered = simmer(dashi, 5 min)
+}
+}

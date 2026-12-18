@@ -1,0 +1,4 @@
+check --entry lunch
+check --entry a.lunch
+check --format json --entry a.lunch
+debug entry --entry b.lunch

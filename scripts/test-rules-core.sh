@@ -450,19 +450,19 @@ unit_list_repo() {
   printf '%s\n' "$r"
 }
 r=$(unit_list_repo)
-expect unit-list-ok "$r" 0 "unit-list: 34 items, 0 failed" unit-list
+expect unit-list-ok "$r" 0 "unit-list: 37 items, 0 failed" unit-list
 r=$(unit_list_repo); printf 'add_test(NAME extra_one COMMAND ozen_unit extra_one)\n' >> "$r/core/CMakeLists.txt"
-expect unit-list-extra "$r" 1 "unit-list: 35 items, 1 failed" unit-list
+expect unit-list-extra "$r" 1 "unit-list: 38 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i '/^add_test(NAME std_check_other_std /d' "$r/core/CMakeLists.txt"
-expect unit-list-missing "$r" 1 "unit-list: 33 items, 1 failed" unit-list
+expect unit-list-missing "$r" 1 "unit-list: 36 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i 's/ozen_unit ${t} ${OZN_GOLDEN_INPUTS})/ozen_unit ${t})/' "$r/core/CMakeLists.txt"
-expect unit-list-args "$r" 1 "unit-list: 34 items, 1 failed" unit-list
+expect unit-list-args "$r" 1 "unit-list: 37 items, 1 failed" unit-list
 r=$(unit_list_repo); sed -i 's/(arena_poison|stack_return)_detects/(arena_poison)_detects/' "$r/core/CMakeLists.txt"
-expect unit-list-will-fail "$r" 1 "unit-list: 34 items, 1 failed" unit-list
+expect unit-list-will-fail "$r" 1 "unit-list: 37 items, 1 failed" unit-list
 r=$(unit_list_repo); printf 'OZN_TEST(new_one)\n' >> "$r/core/tests/unit/tests.def"
-expect unit-list-new-test "$r" 0 "unit-list: 35 items, 0 failed" unit-list
+expect unit-list-new-test "$r" 0 "unit-list: 38 items, 0 failed" unit-list
 r=$(unit_list_repo); printf 'void test_levels_possible(void) {}\nvoid test_never_run(void) {}\n' > "$r/core/tests/unit/test_x.c"
-expect unit-list-unlisted-test "$r" 1 "unit-list: 34 items, 1 failed" unit-list
+expect unit-list-unlisted-test "$r" 1 "unit-list: 37 items, 1 failed" unit-list
 saw unit-list-unlisted-name "      | core/tests/unit/test_x.c: test_never_run is not a line of core/tests/unit/tests.def"
 r=$(new_repo); fake "$r" scripts/run-unit.sh 'exit 0'
 expect unit-list-empty-input "$r" 1 "unit-list: 0 items, 1 failed" unit-list

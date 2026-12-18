@@ -188,3 +188,61 @@ void test_api_emit_same(void) {
   recipe_free_string(&cfg, with);
   CHECK(t.live == 0);
 }
+
+static const char lunch_a_text[] = "recipe lunch {\n"
+                                   "  ingredients {\n"
+                                   "    dashi: 400 ml\n"
+                                   "  }\n"
+                                   "  let simmered = simmer(dashi, 5 min)\n"
+                                   "}\n";
+static const char lunch_b_text[] = "recipe lunch {\n"
+                                   "  ingredients {\n"
+                                   "    rice: 300 g\n"
+                                   "  }\n"
+                                   "  let washed = wash(rice)\n"
+                                   "}\n";
+
+static char *build_entry(const recipe_config *cfg, const char *entry) {
+  recipe_config with = *cfg;
+  with.entry = entry;
+  recipe_source srcs[2] = {{"a.ozen", lunch_a_text, sizeof lunch_a_text - 1},
+                           {"b.ozen", lunch_b_text, sizeof lunch_b_text - 1}};
+  return recipe_build(&with, srcs, 2, nullptr, 0, nullptr, 0);
+}
+
+void test_api_entry_unknown(void) {
+  test_alloc t = {0};
+  recipe_config cfg = config(&t);
+  char *out = build_entry(&cfg, "nosuch");
+  CHECK(out != nullptr && strstr(out, "\"status\":\"error\"") != nullptr);
+  CHECK(out != nullptr && strstr(out, "\"code\":\"NAM010\"") != nullptr);
+  CHECK(out != nullptr && strstr(out, "\"args\":[\"nosuch\"]") != nullptr);
+  recipe_free_string(&cfg, out);
+  CHECK(t.live == 0);
+}
+
+void test_api_entry_ambiguous(void) {
+  test_alloc t = {0};
+  recipe_config cfg = config(&t);
+  char *out = build_entry(&cfg, "lunch");
+  CHECK(out != nullptr && strstr(out, "\"status\":\"error\"") != nullptr);
+  CHECK(out != nullptr && strstr(out, "\"code\":\"NAM009\"") != nullptr);
+  CHECK(out != nullptr && strstr(out, "\"args\":[\"a.lunch\",\"b.lunch\"]") != nullptr);
+  recipe_free_string(&cfg, out);
+  CHECK(t.live == 0);
+}
+
+void test_api_entry_qualified(void) {
+  test_alloc t = {0};
+  recipe_config cfg = config(&t);
+  char *a = build_entry(&cfg, "a.lunch");
+  char *b = build_entry(&cfg, "b.lunch");
+  CHECK(a != nullptr && strstr(a, "\"status\":\"ok\"") != nullptr);
+  CHECK(a != nullptr && strstr(a, "\"entry\":\"lunch\"") != nullptr);
+  CHECK(a != nullptr && strstr(a, "\"code\":\"SAF001\"") == nullptr);
+  CHECK(b != nullptr && strstr(b, "\"code\":\"SAF001\"") != nullptr);
+  CHECK(b != nullptr && strstr(b, "\"args\":[\"300 s\"]") == nullptr);
+  recipe_free_string(&cfg, a);
+  recipe_free_string(&cfg, b);
+  CHECK(t.live == 0);
+}

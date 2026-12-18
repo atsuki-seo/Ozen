@@ -1,0 +1,8 @@
+error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+result error errors=1 warnings=0 infos=0
+exit 1
+error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+result error errors=1 warnings=0 infos=0
+exit 1
+entry recipe lunch
+exit 0

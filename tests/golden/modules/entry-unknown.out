@@ -1,0 +1,5 @@
+error NAM010 noEntry entry-unknown.ozen:1:1-1:1 args=["nosuch"]: no entry
+result error errors=1 warnings=0 infos=0
+exit 1
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":"nosuch","files":["entry-unknown.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"error","errors":1,"warnings":0,"infos":0},"diagnostics":[{"code":"NAM010","name":"noEntry","category":"NAM","severity":"error","defaultSeverity":"error","span":{"file":0,"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"args":["nosuch"],"related":[],"fixes":[]}]}
+exit 1

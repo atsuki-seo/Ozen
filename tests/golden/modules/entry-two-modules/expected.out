@@ -1,0 +1,12 @@
+error NAM009 ambiguousEntry a.ozen:1:1-1:1 args=["a.lunch", "b.lunch"]: ambiguous entry
+result error errors=1 warnings=0 infos=0
+exit 1
+info ASM002 noPlating a.ozen:1:8-1:13 args=["lunch"]: no plating
+info ASM004 unlimitedEquipment a.ozen:1:8-1:13: unlimited equipment
+info SCH009 criticalPath a.ozen:1:8-1:13 args=["300 s"]: critical path
+result ok errors=0 warnings=0 infos=3
+exit 0
+{"schemaVersion":3,"ozenVersion":"{{STD_VERSION}}","level":0,"entry":"lunch","files":["a.ozen","b.ozen","package.ozen"],"estimates":{"on":true,"version":"{{ESTIMATES_VERSION}}","sources":[]},"outcome":{"status":"ok","errors":0,"warnings":0,"infos":3},"diagnostics":[{"code":"ASM002","name":"noPlating","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["lunch"],"related":[],"fixes":[]},{"code":"ASM004","name":"unlimitedEquipment","category":"ASM","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":[],"related":[],"fixes":[]},{"code":"SCH009","name":"criticalPath","category":"SCH","severity":"info","defaultSeverity":"info","span":{"file":0,"start":{"line":1,"column":8},"end":{"line":1,"column":13}},"args":["300 s"],"related":[],"fixes":[]}]}
+exit 0
+entry recipe lunch
+exit 0

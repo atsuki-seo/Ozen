@@ -1,0 +1,6 @@
+recipe soup {
+  ingredients {
+    dashi: 400 ml
+  }
+  let simmered = simmer(dashi, 5 min)
+}

@@ -1,0 +1,3 @@
+debug entry --entry lunch
+check --entry lunch
+debug entry --entry b.lunch
