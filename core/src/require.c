@@ -39,8 +39,8 @@ bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value 
       !ozni_uses_sound(s->pr, ozni_sema_mod_at_node(s, rfile, rnode), rfile, rnode)) {
     return true;
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     ozni_qty count;
     if ((ozni_sema_entry_field(s, e, "count", &count) && ozni_rat_cmp(count.v.hi, ozni_rat_int(0)) <= 0) ||
         !ozni_sema_kind_has(s, e->kfile, e->knode, rfile, req, 0)) {
@@ -347,7 +347,7 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
         continue;
       }
       push_uses(s, afile, c);
-      for (ozni_index r = nd(s, afile, c)->first; s->knode != 0 && r != 0; r = nd(s, afile, r)->next) {
+      for (ozni_index r = nd(s, afile, c)->first; s->config.knode != 0 && r != 0; r = nd(s, afile, r)->next) {
         if (nd(s, afile, r)->kind != OZNI_N_TypeRef) {
           continue;
         }
@@ -371,11 +371,11 @@ void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call
   }
   uint32_t usable = 0;
   for (uint32_t k = 0; k < nv; k++) {
-    if (s->knode == 0 || variant_met(s, vars[k].file, vars[k].node, params, pnames, np)) {
+    if (s->config.knode == 0 || variant_met(s, vars[k].file, vars[k].node, params, pnames, np)) {
       usable |= 1u << k;
     }
   }
-  if (s->knode == 0 && s->eval.is_entry && nv > 1) {
+  if (s->config.knode == 0 && s->eval.is_entry && nv > 1) {
     ozni_buf b = {.a = s->c->allocator};
     for (uint32_t k = 1; k < nv; k++) {
       ozni_buf_puts(&b, k == 1 ? "" : ", ");

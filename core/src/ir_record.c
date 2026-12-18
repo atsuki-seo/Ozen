@@ -481,8 +481,9 @@ ozni_index ozni_sema_ir_record_call(sema *s, const ozni_node *act, ozni_index af
 }
 
 bool ozni_sema_small_tool(sema *s, ozni_index name) {
-  ozni_index field = named(s, "smallTools"), lf = s->kfile, list = 0;
-  for (ozni_index c = s->knode != 0 ? nd(s, lf, s->knode)->first : 0; c != 0 && list == 0; c = nd(s, lf, c)->next) {
+  ozni_index field = named(s, "smallTools"), lf = s->config.kfile, list = 0;
+  for (ozni_index c = s->config.knode != 0 ? nd(s, lf, s->config.knode)->first : 0; c != 0 && list == 0;
+       c = nd(s, lf, c)->next) {
     list = nd(s, lf, c)->kind == OZNI_N_Field && nd(s, lf, c)->text == field ? c : 0;
   }
   ozni_index tf, tn;

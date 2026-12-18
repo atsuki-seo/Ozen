@@ -78,8 +78,8 @@ static bool kind_prop(sema *s, ozni_index kfile, ozni_index knode, const char *k
 }
 
 static const kentry *unit_entry(sema *s, const sched_unit *su) {
-  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     if (e->name == su->entry) {
       return e;
     }
@@ -321,7 +321,7 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
       uint32_t who = 0;
       for (ozni_index p = people != 0 ? ozni_sema_diner_next(s, people, 0) : 0; p != 0 && !hit;
            p = ozni_sema_diner_next(s, people, p), who++) {
-        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->ofile, p, t->allergy);
+        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->config.ofile, p, t->allergy);
       }
     } else {
       hit = wnode_has(s, w, t->name) || wnode_has(s, w, capitalized(s, t->name));
@@ -466,13 +466,14 @@ static ozni_index calibration_for(sema *s, const ozni_ir_req *req) {
   if (!str_is(S(s, rn->text), LANG(HeatSource))) {
     return 0;
   }
-  ozni_index section = ozni_sema_child_section(s, s->kfile, s->knode, "calibration");
+  ozni_index section = ozni_sema_child_section(s, s->config.kfile, s->config.knode, "calibration");
   for (ozni_index ta = rn->first; section != 0 && ta != 0; ta = nd(s, req->file, ta)->next) {
     ozni_index alt = nd(s, req->file, ta)->kind == OZNI_N_TypeArgs ? nd(s, req->file, ta)->first : 0;
     for (ozni_index a = alt != 0 ? nd(s, req->file, alt)->first : 0; a != 0; a = nd(s, req->file, a)->next) {
-      for (ozni_index f = nd(s, s->kfile, section)->first; f != 0; f = nd(s, s->kfile, f)->next) {
-        if (nd(s, s->kfile, f)->kind == OZNI_N_Field && nd(s, s->kfile, f)->text == nd(s, req->file, a)->text) {
-          return nd(s, s->kfile, f)->first;
+      for (ozni_index f = nd(s, s->config.kfile, section)->first; f != 0; f = nd(s, s->config.kfile, f)->next) {
+        if (nd(s, s->config.kfile, f)->kind == OZNI_N_Field &&
+            nd(s, s->config.kfile, f)->text == nd(s, req->file, a)->text) {
+          return nd(s, s->config.kfile, f)->first;
         }
       }
     }
@@ -604,8 +605,8 @@ static_assert((int)OZNI_LANG_N_Preference == OZNI_PREFER_COUNT && OZNI_PREFER_FE
               LANG_INDEX(Preference, fewerWashes, steadyPace) == OZNI_PREFER_STEADY_PACE);
 
 static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
-  for (ozni_index k = 0; req->heated && req->level == 0 && k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; req->heated && req->level == 0 && k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     ozni_qty max;
     if (e->name == su->entry && ozni_sema_entry_field(s, e, "maxTemp", &max) && ozni_rat_cmp(max.v.hi, req->temp) < 0) {
       return false;
@@ -651,8 +652,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
     s->c->oom = true;
     return false;
   }
-  for (ozni_index k = 0; s->level == 2 && k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; s->config.level == 2 && k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     ozni_qty count, burners;
     uint32_t n = ozni_sema_entry_field(s, e, "count", &count) && count.v.lo.den == 1 ? (uint32_t)count.v.lo.num : 1;
     if (ozni_sema_entry_field(s, e, "burners", &burners) && burners.v.lo.den == 1) {
@@ -667,15 +668,15 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   uint32_t cooks = 0;
   ozni_qty q;
-  if (s->level >= 1) {
-    ozni_index cf = s->ofile;
-    ozni_index cv = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "cooks", 5), &cf) : 0;
+  if (s->config.level >= 1) {
+    ozni_index cf = s->config.ofile;
+    ozni_index cv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "cooks", 5), &cf) : 0;
     cooks =
         cv != 0 && ozni_sema_value_qty(s, cf, cv, &q) && q.v.lo.den == 1 && q.v.lo.num > 0 ? (uint32_t)q.v.lo.num : 1;
   }
   uint32_t diners;
-  ozni_index people = ozni_sema_diners_list(s, &diners), cf = s->ofile;
-  ozni_index cleanup = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "cleanup", 7), &cf) : 0;
+  ozni_index people = ozni_sema_diners_list(s, &diners), cf = s->config.ofile;
+  ozni_index cleanup = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "cleanup", 7), &cf) : 0;
   uint8_t cleanup_kind = OZNI_CLEANUP_NONE;
   for (uint8_t k = 0; cleanup != 0 && k < OZNI_LANG_N_Cleanup; k++) {
     cleanup_kind = str_is(S(s, nd(s, cf, cleanup)->text), LANG_NTH(Cleanup, none, k)) ? k : cleanup_kind;
@@ -705,7 +706,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
         uint32_t first_req = var != nullptr ? var->first_req : node->first_req;
         uint32_t nreqs = var != nullptr ? var->nreqs : node->nreqs;
         bool usable = true;
-        for (uint32_t r = 0; pass == 0 && var != nullptr && s->knode != 0 && r < nreqs && usable; r++) {
+        for (uint32_t r = 0; pass == 0 && var != nullptr && s->config.knode != 0 && r < nreqs && usable; r++) {
           const ozni_ir_req *req = ozni_table_get(s->ir.reqs, first_req + r);
           usable =
               str_is(S(s, req->text), LANG(hands)) || ozni_sema_req_met(s, req->file, req->type, nullptr, nullptr, 0);
@@ -726,15 +727,15 @@ static bool schedule_steps(sema *s, sched_out *out) {
             alt.hands = !unattended;
             continue;
           }
-          ozni_index cal = s->knode != 0 ? calibration_for(s, req) : 0;
+          ozni_index cal = s->config.knode != 0 ? calibration_for(s, req) : 0;
           ozni_qty factor;
           ozni_ival scaled;
-          if (cal != 0 && ozni_sema_value_qty(s, s->kfile, cal, &factor) &&
+          if (cal != 0 && ozni_sema_value_qty(s, s->config.kfile, cal, &factor) &&
               ozni_sema_ival_mul((ozni_ival){alt.lo, alt.hi}, factor.v, &scaled)) {
             alt.lo = scaled.lo;
             alt.hi = scaled.hi;
           }
-          if (s->level < 2) {
+          if (s->config.level < 2) {
             continue;
           }
           uint32_t same = 0;
@@ -938,8 +939,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
   for (uint32_t k = 0; k < nunit; k++) {
     unit_array[k] = unit_info_for(s, ozni_table_get(units, k));
   }
-  ozni_index sf = s->ofile;
-  ozni_index serve = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "serveAt", 7), &sf) : 0;
+  ozni_index sf = s->config.ofile;
+  ozni_index serve = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "serveAt", 7), &sf) : 0;
   sched_out o = {.plan = {.tasks = tasks,
                           .ntasks = ntasks,
                           .deps = dep_array,
@@ -952,8 +953,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
                           .serve_at = serve != 0 ? q.v.lo : ozni_rat_int(0),
                           .marks = mark_array,
                           .cases = case_array,
-                          .dirts = s->level == 2 ? dirt_array : nullptr,
-                          .unit_info = s->level == 2 ? unit_array : nullptr,
+                          .dirts = s->config.level == 2 ? dirt_array : nullptr,
+                          .unit_info = s->config.level == 2 ? unit_array : nullptr,
                           .cleanup = cleanup_kind,
                           .steps_used = s->eval.entry_file < s->c->nuser ? &s->c->steps_used : nullptr,
                           .max_steps = s->c->lim.steps},
@@ -1034,8 +1035,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
                            .nwaves = nwaves,
                            .constrained = constrained,
                            .oom = &s->c->oom};
-  ozni_index pf = s->ofile;
-  ozni_index prefer = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
+  ozni_index pf = s->config.ofile;
+  ozni_index prefer = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "prefer", 6), &pf) : 0;
   for (ozni_index v = prefer != 0 && nd(s, pf, prefer)->kind == OZNI_N_List ? nd(s, pf, prefer)->first : 0;
        v != 0 && pol.nprefer < OZNI_PREFER_COUNT; v = nd(s, pf, v)->next) {
     for (uint8_t k = 0; k < OZNI_PREFER_COUNT; k++) {
@@ -1133,7 +1134,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
         }
       } else if (timing == TIMING_CHILLED || timing == TIMING_FROZEN) {
         ozni_index cap = named(s, timing == TIMING_CHILLED ? LANG(Chilling) : LANG(Freezing));
-        for (uint32_t u = nunit; s->level == 2 && u > 0; u--) {
+        for (uint32_t u = nunit; s->config.level == 2 && u > 0; u--) {
           const sched_unit *su = ozni_table_get(units, u - 1);
           h.unit = ozni_sema_kind_is(s, su->kfile, su->knode, cap, 0) ? u - 1 : h.unit;
         }
@@ -1160,8 +1161,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
     const sched_unit *su = ozni_table_get(units, u);
     ozni_qty capacity;
     const kentry *entry = nullptr;
-    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-      const kentry *e = ozni_table_get(s->kentries, k);
+    for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+      const kentry *e = ozni_table_get(s->config.kentries, k);
       entry = e->name == su->entry ? e : entry;
     }
     if (entry == nullptr || !ozni_sema_entry_field(s, entry, "capacity", &capacity) || capacity.v.lo.den != 1 ||
@@ -1193,7 +1194,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   o.nholds = nholds;
   o.plan.unit_info = unit_array;
   o.plan.dirts = dirt_array;
-  if (s->level == 0 && s->eval.entry_node != 0) {
+  if (s->config.level == 0 && s->eval.entry_node != 0) {
     const ozni_node *entry = nd(s, s->eval.entry_file, s->eval.entry_node);
     uint32_t start, end;
     name_span(entry, S(s, entry->text), &start, &end);

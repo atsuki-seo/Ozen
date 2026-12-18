@@ -190,7 +190,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     *outputs.ir_keep = s.ir;
   }
   ozni_sema_end_entry(&s);
-  pr->c->level = s.level;
+  pr->c->level = s.config.level;
   ozni_sema_report_once(pr->c);
   return !pr->c->oom;
 }

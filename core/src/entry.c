@@ -256,7 +256,7 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
     return false;
   }
   s->eval.servings = (ozni_qty){0};
-  s->eval.servings_bad = s->options_servings_bad;
+  s->eval.servings_bad = s->config.options_servings_bad;
   return true;
 }
 

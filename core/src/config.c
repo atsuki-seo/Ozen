@@ -69,8 +69,8 @@ bool ozni_sema_entry_field(sema *s, const kentry *e, const char *fname, ozni_qty
 }
 
 bool ozni_sema_options_field(sema *s, const char *fname, ozni_qty *out) {
-  ozni_index name = ozni_sema_intern(s, fname, strlen(fname)), file = s->ofile;
-  ozni_index v = s->onode != 0 ? options_value(s, name, &file) : 0;
+  ozni_index name = ozni_sema_intern(s, fname, strlen(fname)), file = s->config.ofile;
+  ozni_index v = s->config.onode != 0 ? options_value(s, name, &file) : 0;
   if (v != 0) {
     return ozni_sema_value_qty(s, file, v, out);
   }
@@ -140,14 +140,14 @@ static void add_entry(sema *s, ozni_index name, ozni_index vfile, ozni_index vno
   }
   kentry e = {name, kf, kn, vfile, vnode, 0, 0};
   spec_for(s, kf, kn, &e.sfile, &e.snode);
-  if (!ozni_table_push(s->kentries, &e, nullptr)) {
+  if (!ozni_table_push(s->config.kentries, &e, nullptr)) {
     s->c->oom = true;
   }
 }
 
 static bool entry_loaded(const sema *s, ozni_index name) {
-  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-    if (((const kentry *)ozni_table_get(s->kentries, k))->name == name) {
+  for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+    if (((const kentry *)ozni_table_get(s->config.kentries, k))->name == name) {
       return true;
     }
   }
@@ -155,7 +155,7 @@ static bool entry_loaded(const sema *s, ozni_index name) {
 }
 
 static void load_kitchen(sema *s) {
-  ozni_index kf = s->kfile, kn = s->knode;
+  ozni_index kf = s->config.kfile, kn = s->config.knode;
   for (ozni_index sec = nd(s, kf, kn)->first; sec != 0; sec = nd(s, kf, sec)->next) {
     if (!entry_section(s, kf, sec) || !ozni_key_first(s->pr, kf, nd(s, kf, kn)->first, sec)) {
       continue;
@@ -183,8 +183,8 @@ static void load_kitchen(sema *s) {
     const ozni_node *cn = nd(s, pf, c);
     ozni_index def = cn->kind == OZNI_N_TypeField ? field_default(s, pf, c) : 0;
     bool present = false;
-    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-      present = present || ((const kentry *)ozni_table_get(s->kentries, k))->name == cn->text;
+    for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+      present = present || ((const kentry *)ozni_table_get(s->config.kentries, k))->name == cn->text;
     }
     if (!present && def != 0 && nd(s, pf, def)->kind == OZNI_N_Name) {
       add_entry(s, cn->text, pf, 0, nd(s, pf, def)->text);
@@ -206,38 +206,39 @@ ozni_index ozni_sema_block_value(const sema *s, ozni_index file, ozni_index bloc
 }
 
 static bool diner_record(const sema *s, ozni_index node) {
-  ozni_node_kind k = nd(s, s->ofile, node)->kind;
+  ozni_node_kind k = nd(s, s->config.ofile, node)->kind;
   return k == OZNI_N_Construct || k == OZNI_N_Record;
 }
 
 // A diner written as a record in place of the list, and the records of a list that also holds other values, are
 // read as the diners: the value that is no record is an error of its own, and the allergies of the others stay.
 ozni_index ozni_sema_diner_next(const sema *s, ozni_index diners, ozni_index diner) {
-  if (nd(s, s->ofile, diners)->kind != OZNI_N_List) {
+  if (nd(s, s->config.ofile, diners)->kind != OZNI_N_List) {
     return diner == 0 ? diners : 0;
   }
-  ozni_index p = diner == 0 ? nd(s, s->ofile, diners)->first : nd(s, s->ofile, diner)->next;
+  ozni_index p = diner == 0 ? nd(s, s->config.ofile, diners)->first : nd(s, s->config.ofile, diner)->next;
   while (p != 0 && !diner_record(s, p)) {
-    p = nd(s, s->ofile, p)->next;
+    p = nd(s, s->config.ofile, p)->next;
   }
   return p;
 }
 
 bool ozni_sema_diners_all_records(const sema *s, ozni_index list) {
-  for (ozni_index p = nd(s, s->ofile, list)->first; nd(s, s->ofile, list)->kind == OZNI_N_List && p != 0;
-       p = nd(s, s->ofile, p)->next) {
+  for (ozni_index p = nd(s, s->config.ofile, list)->first; nd(s, s->config.ofile, list)->kind == OZNI_N_List && p != 0;
+       p = nd(s, s->config.ofile, p)->next) {
     if (!diner_record(s, p)) {
       return false;
     }
   }
-  return nd(s, s->ofile, list)->kind == OZNI_N_List;
+  return nd(s, s->config.ofile, list)->kind == OZNI_N_List;
 }
 
 ozni_index ozni_sema_diners_list(sema *s, uint32_t *count) {
-  ozni_index file = s->ofile;
-  ozni_index list = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "diners", 6), &file) : 0;
+  ozni_index file = s->config.ofile;
+  ozni_index list = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "diners", 6), &file) : 0;
   *count = 0;
-  if (list == 0 || file != s->ofile || (nd(s, s->ofile, list)->kind != OZNI_N_List && !diner_record(s, list))) {
+  if (list == 0 || file != s->config.ofile ||
+      (nd(s, s->config.ofile, list)->kind != OZNI_N_List && !diner_record(s, list))) {
     return 0;
   }
   for (ozni_index p = ozni_sema_diner_next(s, list, 0); p != 0; p = ozni_sema_diner_next(s, list, p)) {
@@ -250,10 +251,11 @@ ozni_index ozni_sema_diners_list(sema *s, uint32_t *count) {
 // column and with the flags appended, so a position in it is reported in the source that holds the
 // same block there.
 void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const ozni_str *args, uint16_t nargs) {
-  const ozni_source *given = &s->c->srcs[s->ofile];
-  const ozni_node *flags = s->oflags != 0 && s->offile == s->ofile ? nd(s, s->ofile, s->oflags) : nullptr;
+  const ozni_source *given = &s->c->srcs[s->config.ofile];
+  const ozni_node *flags =
+      s->config.oflags != 0 && s->config.offile == s->config.ofile ? nd(s, s->config.ofile, s->config.oflags) : nullptr;
   bool flagged = flags != nullptr && flags->span.start <= n->span.start && n->span.end <= flags->span.end;
-  const ozni_node *block = flagged ? flags : nd(s, s->ofile, s->onode);
+  const ozni_node *block = flagged ? flags : nd(s, s->config.ofile, s->config.onode);
   uint32_t from = block->span.start, size = block->span.end - from, line = 0, column = from, at = from;
   for (uint32_t i = 0; i < from; i++) {
     if (given->text[i] == '\n') {
@@ -261,7 +263,7 @@ void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const 
       column = from - i - 1;
     }
   }
-  ozni_index file = s->ofile;
+  ozni_index file = s->config.ofile;
   for (size_t f = 0; f < s->c->nsrcs; f++) {
     const ozni_source *src = &s->c->srcs[f];
     size_t start = 0;
@@ -269,7 +271,7 @@ void ozni_sema_diag_options(sema *s, ozni_diag_id id, const ozni_node *n, const 
     while (seen < line && start < src->len) {
       seen += src->text[start++] == '\n' ? 1 : 0;
     }
-    if (f != s->ofile && seen == line && start + column + size <= src->len &&
+    if (f != s->config.ofile && seen == line && start + column + size <= src->len &&
         memcmp(src->text + start + column, given->text + from, size) == 0) {
       file = (ozni_index)f;
       at = (uint32_t)(start + column);
@@ -291,7 +293,7 @@ static bool check_operand(sema *s, ozni_index tfile, ozni_index node, ozni_qty *
     return false;
   }
   if (n->kind == OZNI_N_Name) {
-    ozni_index tf = s->otfile, tn = s->otnode, ff, fn;
+    ozni_index tf = s->config.otfile, tn = s->config.otnode, ff, fn;
     if (tn == 0 || !ozni_sema_type_field(s, tf, tn, n->text, &ff, &fn, 0) || field_type_node(s, ff, fn) == 0) {
       return false;
     }
@@ -307,8 +309,8 @@ static bool check_operand(sema *s, ozni_index tfile, ozni_index node, ozni_qty *
     const ozni_node *inner = nd(s, tfile, n->first);
     if (inner->kind == OZNI_N_Member && inner->first != 0 && nd(s, tfile, inner->first)->kind == OZNI_N_Name &&
         str_is(S(s, nd(s, tfile, inner->first)->text), "kitchen")) {
-      for (ozni_index k = 0; s->kentries != nullptr && k < ozni_table_count(s->kentries); k++) {
-        const kentry *e = ozni_table_get(s->kentries, k);
+      for (ozni_index k = 0; s->config.kentries != nullptr && k < ozni_table_count(s->config.kentries); k++) {
+        const kentry *e = ozni_table_get(s->config.kentries, k);
         if (e->name == inner->text) {
           ozni_str field = S(s, n->text);
           char buf[64];
@@ -444,7 +446,7 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
     const ozni_node *cn = nd(s, tfile, c);
     const ozni_node *expr = cn->kind == OZNI_N_Check && cn->first != 0 ? nd(s, tfile, cn->first) : nullptr;
     if (expr == nullptr || ozni_sema_check_form(s, tfile, cn).p != nullptr ||
-        (refers_kitchen(s, tfile, cn->first) && s->knode == 0) || !ozni_sema_tick(s, tfile, expr)) {
+        (refers_kitchen(s, tfile, cn->first) && s->config.knode == 0) || !ozni_sema_tick(s, tfile, expr)) {
       continue;
     }
     ozni_qty l, r;
@@ -454,8 +456,8 @@ static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t dep
     if (holds < 0) {
       ozni_sema_unjudged(s, tfile, cn, expr);
     } else if (holds == 0) {
-      const ozni_node *on = nd(s, s->ofile, s->onode);
-      ozni_sema_report_check(s, tfile, cn, s->ofile, on->name_start, on->name_end, false);
+      const ozni_node *on = nd(s, s->config.ofile, s->config.onode);
+      ozni_sema_report_check(s, tfile, cn, s->config.ofile, on->name_start, on->name_end, false);
     }
   }
 }
@@ -481,7 +483,7 @@ static ozni_index find_config(sema *s, const char *name, ozni_node_kind kind) {
         found = decl;
       }
       if (by_file && kind == OZNI_N_Options && (decl != found || str_is(S(s, nd(s, m->file, decl)->text), "cli"))) {
-        s->oflags = decl;
+        s->config.oflags = decl;
       }
     }
   }
@@ -497,9 +499,9 @@ static bool level_item(const ozni_node *n) { return n->kind == OZNI_N_String || 
 static bool listed_twice(sema *s, const ozni_index *lists, uint32_t in, ozni_index item, bool *second) {
   bool twice = false;
   for (uint32_t k = 0; k < 3; k++) {
-    for (ozni_index v = k != in && lists[k] != 0 ? nd(s, s->ofile, lists[k])->first : 0; v != 0;
-         v = nd(s, s->ofile, v)->next) {
-      const ozni_node *vn = nd(s, s->ofile, v), *written = nd(s, s->ofile, item);
+    for (ozni_index v = k != in && lists[k] != 0 ? nd(s, s->config.ofile, lists[k])->first : 0; v != 0;
+         v = nd(s, s->config.ofile, v)->next) {
+      const ozni_node *vn = nd(s, s->config.ofile, v), *written = nd(s, s->config.ofile, item);
       if (level_item(vn) && level_item(written) && vn->text == written->text) {
         twice = true;
         *second = *second || vn->span.start < written->span.start;
@@ -517,7 +519,8 @@ static void options_levels(sema *s) {
   }
   static const char *const fields[] = {"allow", "warn", "deny"};
   static const uint8_t kinds[] = {OZNI_LEVEL_ALLOW, OZNI_LEVEL_WARN, OZNI_LEVEL_DENY};
-  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->onode, s->oflags}, files[2] = {s->ofile, s->offile};
+  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->config.onode, s->config.oflags},
+                   files[2] = {s->config.ofile, s->config.offile};
   uint32_t total = 0;
   ozni_index lists[6];
   for (uint32_t k = 0; k < 6; k++) {
@@ -547,7 +550,7 @@ static void options_levels(sema *s) {
       ozni_str text = S(s, nd(s, f, v)->text);
       bool second = false;
       if (k < 3 && listed_twice(s, lists, k, v, &second)) {
-        ozni_str args[2] = {S(s, nd(s, s->otfile, s->otnode)->text), text};
+        ozni_str args[2] = {S(s, nd(s, s->config.otfile, s->config.otnode)->text), text};
         if (second) {
           diag_node(s, OZNI_D_NAM_duplicateArgument, f, nd(s, f, v), args, 2);
         }
@@ -602,7 +605,7 @@ static void check_levels(sema *s, ozni_index file, ozni_index list) {
 }
 
 static void check_options(sema *s, ozni_index file, ozni_index block) {
-  ozni_index tf = s->otfile, tn = s->otnode;
+  ozni_index tf = s->config.otfile, tn = s->config.otnode;
   for (ozni_index c = block != 0 ? nd(s, file, block)->first : 0; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
     ozni_index ff, fn;
@@ -616,9 +619,9 @@ static void check_options(sema *s, ozni_index file, ozni_index block) {
                field_type_node(s, ff, fn) != 0) {
       if (!ozni_sema_check_value(s, file, cn->first, ff, field_type_node(s, ff, fn), cn->text) &&
           str_is(S(s, cn->text), "servings")) {
-        s->options_servings_bad = true;
+        s->config.options_servings_bad = true;
       }
-      for (ozni_index a = nd(s, ff, fn)->first; s->knode == 0 && a != 0; a = nd(s, ff, a)->next) {
+      for (ozni_index a = nd(s, ff, fn)->first; s->config.knode == 0 && a != 0; a = nd(s, ff, a)->next) {
         const ozni_node *an = nd(s, ff, a);
         if (an->kind == OZNI_N_Annotation && str_is(S(s, an->text), "needs") && an->first != 0 &&
             str_is(S(s, nd(s, ff, an->first)->text), "kitchen")) {
@@ -628,8 +631,8 @@ static void check_options(sema *s, ozni_index file, ozni_index block) {
       }
     }
     static const char *const conditions[] = {"servings", "cooks", "serveAt", "cleanup", "prefer"};
-    for (uint32_t k = 0; cn->kind == OZNI_N_Field && s->level < 1 && k < 5; k++) {
-      s->level = str_is(S(s, cn->text), conditions[k]) ? 1 : s->level;
+    for (uint32_t k = 0; cn->kind == OZNI_N_Field && s->config.level < 1 && k < 5; k++) {
+      s->config.level = str_is(S(s, cn->text), conditions[k]) ? 1 : s->config.level;
     }
   }
 }
@@ -652,14 +655,14 @@ static void check_picks(sema *s) {
   uint32_t diners;
   ozni_index list = ozni_sema_diners_list(s, &diners);
   for (ozni_index p = list != 0 ? ozni_sema_diner_next(s, list, 0) : 0; p != 0; p = ozni_sema_diner_next(s, list, p)) {
-    for (ozni_index e = nd(s, s->ofile, p)->first; e != 0; e = nd(s, s->ofile, e)->next) {
-      const ozni_node *en = nd(s, s->ofile, e);
+    for (ozni_index e = nd(s, s->config.ofile, p)->first; e != 0; e = nd(s, s->config.ofile, e)->next) {
+      const ozni_node *en = nd(s, s->config.ofile, e);
       if (en->kind != OZNI_N_Entry || !str_is(S(s, en->text), "picks") || en->first == 0 ||
-          !ozni_key_first(s->pr, s->ofile, nd(s, s->ofile, p)->first, e)) {
+          !ozni_key_first(s->pr, s->config.ofile, nd(s, s->config.ofile, p)->first, e)) {
         continue;
       }
-      for (ozni_index v = nd(s, s->ofile, en->first)->first; v != 0; v = nd(s, s->ofile, v)->next) {
-        const ozni_node *vn = nd(s, s->ofile, v);
+      for (ozni_index v = nd(s, s->config.ofile, en->first)->first; v != 0; v = nd(s, s->config.ofile, v)->next) {
+        const ozni_node *vn = nd(s, s->config.ofile, v);
         if (vn->kind == OZNI_N_Name && !ozni_sema_defined_anywhere(s, vn->text)) {
           ozni_str arg = S(s, vn->text);
           ozni_sema_diag_options(s, OZNI_D_NAM_undefined, vn, &arg, 1);
@@ -685,7 +688,8 @@ static bool other_field(const void *ctx, ozni_span span) {
   for (ozni_index c = nd(s, o->file, o->block)->first; c != 0; c = nd(s, o->file, c)->next) {
     const ozni_node *cn = nd(s, o->file, c);
     if (cn->kind == OZNI_N_Field && cn->span.start <= span.start && span.end <= cn->span.end &&
-        !str_is(S(s, cn->text), "diners") && ozni_sema_type_field(s, s->otfile, s->otnode, cn->text, &ff, &fn, 0)) {
+        !str_is(S(s, cn->text), "diners") &&
+        ozni_sema_type_field(s, s->config.otfile, s->config.otnode, cn->text, &ff, &fn, 0)) {
       return true;
     }
   }
@@ -693,7 +697,8 @@ static bool other_field(const void *ctx, ozni_span span) {
 }
 
 static void options_diners_unknown(sema *s) {
-  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->onode, s->oflags}, files[2] = {s->ofile, s->offile};
+  const ozni_index blocks[2] = {only_flags(s) ? 0 : s->config.onode, s->config.oflags},
+                   files[2] = {s->config.ofile, s->config.offile};
   ozni_safety_cause cause, other;
   bool found = false;
   for (uint32_t k = 0; k < 2; k++) {
@@ -705,50 +710,50 @@ static void options_diners_unknown(sema *s) {
     }
   }
   if (found) {
-    const ozni_node *on = nd(s, s->ofile, s->onode);
+    const ozni_node *on = nd(s, s->config.ofile, s->config.onode);
     const char *code = ozni_diag_code(cause.id);
     ozni_str args[2] = {{"diners", 6}, {code, (uint32_t)strlen(code)}};
-    ozni_sema_diag_once_at(s, OZNI_D_SAF_safetyUnknown, s->ofile, on->name_start, on->name_end, args, 2);
+    ozni_sema_diag_once_at(s, OZNI_D_SAF_safetyUnknown, s->config.ofile, on->name_start, on->name_end, args, 2);
   }
 }
 
 void ozni_sema_setup_configs(sema *s) {
-  s->kentries = ozni_table_new(s->c->arena, sizeof(kentry));
-  if (s->kentries == nullptr) {
+  s->config.kentries = ozni_table_new(s->c->arena, sizeof(kentry));
+  if (s->config.kentries == nullptr) {
     s->c->oom = true;
     return;
   }
-  s->knode = find_config(s, s->c->set.kitchen, OZNI_N_Kitchen);
-  s->kfile = mod_at(s, s->eval.mod)->file;
-  if (s->knode != 0) {
+  s->config.knode = find_config(s, s->c->set.kitchen, OZNI_N_Kitchen);
+  s->config.kfile = mod_at(s, s->eval.mod)->file;
+  if (s->config.knode != 0) {
     load_kitchen(s);
-    s->level = 2;
+    s->config.level = 2;
   }
-  s->onode = find_config(s, s->c->set.options, OZNI_N_Options);
-  s->ofile = s->offile = mod_at(s, s->eval.mod)->file;
-  if (s->onode != 0 && s->c->set.flags != nullptr) {
+  s->config.onode = find_config(s, s->c->set.options, OZNI_N_Options);
+  s->config.ofile = s->config.offile = mod_at(s, s->eval.mod)->file;
+  if (s->config.onode != 0 && s->c->set.flags != nullptr) {
     ozni_index mod = s->eval.mod;
-    s->oflags = find_config(s, s->c->set.flags, OZNI_N_Options);
-    s->offile = mod_at(s, s->eval.mod)->file;
+    s->config.oflags = find_config(s, s->c->set.flags, OZNI_N_Options);
+    s->config.offile = mod_at(s, s->eval.mod)->file;
     s->eval.mod = mod;
   }
   ozni_index tf, tn;
-  ozni_index annot = s->onode != 0 ? nd(s, s->ofile, s->onode)->first : 0;
-  bool typed = annot != 0 && nd(s, s->ofile, annot)->kind == OZNI_N_TypeRef &&
-               ozni_sema_find_from(s, s->ofile, nd(s, s->ofile, annot)->text, &tf, &tn) &&
+  ozni_index annot = s->config.onode != 0 ? nd(s, s->config.ofile, s->config.onode)->first : 0;
+  bool typed = annot != 0 && nd(s, s->config.ofile, annot)->kind == OZNI_N_TypeRef &&
+               ozni_sema_find_from(s, s->config.ofile, nd(s, s->config.ofile, annot)->text, &tf, &tn) &&
                nd(s, tf, tn)->kind == OZNI_N_Type;
-  if (s->onode == 0 || (!typed && !ozni_sema_find_def(s, named(s, LANG(Options)), &tf, &tn))) {
+  if (s->config.onode == 0 || (!typed && !ozni_sema_find_def(s, named(s, LANG(Options)), &tf, &tn))) {
     return;
   }
-  s->otfile = tf;
-  s->otnode = tn;
+  s->config.otfile = tf;
+  s->config.otnode = tn;
   options_levels(s);
   options_estimates(s);
-  if (!only_flags(s) && s->level < 1) {
-    s->level = 1;
+  if (!only_flags(s) && s->config.level < 1) {
+    s->config.level = 1;
   }
-  check_options(s, s->ofile, s->onode);
-  check_options(s, s->offile, only_flags(s) ? 0 : s->oflags);
+  check_options(s, s->config.ofile, s->config.onode);
+  check_options(s, s->config.offile, only_flags(s) ? 0 : s->config.oflags);
   check_picks(s);
   options_diners_unknown(s);
   run_checks(s, tf, tn, 0);

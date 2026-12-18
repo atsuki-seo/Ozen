@@ -5,14 +5,14 @@
 void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *entry) {
   uint32_t start, end;
   name_span(entry, S(s, entry->text), &start, &end);
-  if (s->level < 2) {
+  if (s->config.level < 2) {
     ozni_sema_diag(s, OZNI_D_ASM_unlimitedEquipment, file, start, end, nullptr, 0);
   }
   for (ozni_index c = entry->first; c != 0; c = nd(s, file, c)->next) {
     const ozni_node *cn = nd(s, file, c);
     ozni_index def = cn->kind == OZNI_N_Param && str_is(S(s, cn->text), "servings") ? field_default(s, file, c) : 0;
     ozni_index of;
-    bool given = s->onode != 0 && options_value(s, cn->text, &of) != 0;
+    bool given = s->config.onode != 0 && options_value(s, cn->text, &of) != 0;
     if (def != 0 && nd(s, file, def)->kind != OZNI_N_Unstated && !given) {
       ozni_str arg = src_text(s, file, nd(s, file, def));
       ozni_sema_diag(s, OZNI_D_ASM_defaultServings, file, start, end, &arg, 1);

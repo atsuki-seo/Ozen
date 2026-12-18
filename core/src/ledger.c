@@ -225,11 +225,11 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
   step_load(s, params, np, false, false, &req->volume);
   step_load(s, params, np, true, false, &req->subject);
   step_load(s, params, np, false, true, &req->mass);
-  if (s->knode == 0 || s->ir_call_node == 0) {
+  if (s->config.knode == 0 || s->ir_call_node == 0) {
     return;
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     ozni_qty cap;
     if (!ozni_sema_entry_field(s, e, "capacity", &cap)) {
       continue;
@@ -338,15 +338,15 @@ static void plate_capacity(sema *s, const ozni_node *item, const food *f, const 
 
 void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, ozni_index on, const plate_info *info,
                                 ozni_qty per) {
-  if (s->knode == 0) {
+  if (s->config.knode == 0) {
     return;
   }
   const kentry *done[16];
   uint32_t ndone = 0;
   for (uint32_t u = 0; u < info->nunits && ndone < 16; u++) {
     const plate_unit *pu = ozni_table_get(s->plate_units, info->first_unit + u);
-    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-      const kentry *e = ozni_table_get(s->kentries, k);
+    for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+      const kentry *e = ozni_table_get(s->config.kentries, k);
       bool seen = e->name != pu->entry;
       for (uint32_t j = 0; j < ndone && !seen; j++) {
         seen = done[j] == e;
@@ -367,8 +367,8 @@ void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, o
         !ozni_ref_allowed(s->pr, s->eval.mod, OZNI_REF_PLATE_ON, vn->text)) {
       continue;
     }
-    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-      const kentry *e = ozni_table_get(s->kentries, k);
+    for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+      const kentry *e = ozni_table_get(s->config.kentries, k);
       ozni_qty cap;
       if (nd(s, e->kfile, e->knode)->text == vn->text && ozni_sema_entry_field(s, e, "capacity", &cap)) {
         plate_capacity(s, item, f, e, per);

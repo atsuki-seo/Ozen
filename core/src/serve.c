@@ -111,8 +111,8 @@ static uint32_t plate_people(sema *s) {
       s->eval.servings.v.lo.num < 10000) {
     return (uint32_t)s->eval.servings.v.lo.num;
   }
-  ozni_index sf = s->ofile;
-  ozni_index sv = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
+  ozni_index sf = s->config.ofile;
+  ozni_index sv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
   if (sv != 0 && ozni_sema_value_qty(s, sf, sv, &q) && q.v.lo.den == 1 && q.v.lo.num > 0 && q.v.lo.num < 10000) {
     return (uint32_t)q.v.lo.num;
   }
@@ -167,8 +167,8 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
     }
   }
   bool any = false;
-  for (ozni_index k = 0; s->kentries != nullptr && k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; s->config.kentries != nullptr && k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     any = any || nd(s, e->kfile, e->knode)->kind == OZNI_N_Vessel;
   }
   if (!any || nn == 0 || s->vessel_used == nullptr) {
@@ -178,8 +178,8 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
   info->first_unit = ozni_table_count(s->plate_units);
   for (uint32_t i = 0; i < nn; i++) {
     uint32_t from_this = 0;
-    for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-      const kentry *e = ozni_table_get(s->kentries, k);
+    for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+      const kentry *e = ozni_table_get(s->config.kentries, k);
       if (nd(s, e->kfile, e->knode)->kind != OZNI_N_Vessel || !ozni_sema_kind_is(s, e->kfile, e->knode, names[i], 0)) {
         continue;
       }
@@ -723,7 +723,7 @@ void ozni_sema_people_error(sema *s, ozni_index list, ozni_index node, uint32_t 
   } else {
     ozni_str args[2] = {{db.p, (uint32_t)db.len}, {wb.p != nullptr ? wb.p : "", (uint32_t)wb.len}};
     if (node == 0) {
-      ozni_sema_diag_options(s, OZNI_D_TYP_peopleCount, nd(s, s->ofile, list), args, 2);
+      ozni_sema_diag_options(s, OZNI_D_TYP_peopleCount, nd(s, s->config.ofile, list), args, 2);
     } else {
       diag_node(s, OZNI_D_TYP_peopleCount, s->eval.file, nd(s, s->eval.file, node), args, 2);
     }
@@ -736,7 +736,7 @@ void ozni_sema_check_diners(sema *s, const ozni_node *entry) {
   uint32_t diners;
   ozni_index list = ozni_sema_diners_list(s, &diners);
   bool compared = s->c->set.entry != nullptr ? s->eval.is_entry : entry->kind == OZNI_N_Menu;
-  if (list == 0 || !compared || s->options_servings_bad || !ozni_sema_diners_all_records(s, list)) {
+  if (list == 0 || !compared || s->config.options_servings_bad || !ozni_sema_diners_all_records(s, list)) {
     return;
   }
   value people;
@@ -784,9 +784,9 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
   ozni_index vfile = file, vnode = def;
   bool servings = str_is(S(s, pn->text), "servings");
   bool people = !s->eval.entry_is_recipe && s->eval.make_depth == 0 && str_is(S(s, pn->text), "people");
-  ozni_index of = s->ofile;
+  ozni_index of = s->config.ofile;
   ozni_index over =
-      s->onode != 0 && (servings || people) ? options_value(s, ozni_sema_intern(s, "servings", 8), &of) : 0;
+      s->config.onode != 0 && (servings || people) ? options_value(s, ozni_sema_intern(s, "servings", 8), &of) : 0;
   if (over != 0) {
     vfile = of;
     vnode = over;
@@ -797,7 +797,7 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param) {
   ozni_qty q = {0};
   bool ok = true;
   if (over != 0) {
-    ok = !s->options_servings_bad &&
+    ok = !s->config.options_servings_bad &&
          (!own_range(s, file, type) || ozni_sema_check_value(s, vfile, vnode, file, type, pn->text));
   } else {
     s->eval.quiet++;

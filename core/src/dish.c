@@ -510,7 +510,7 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
   s->eval.last = unknown();
   s->eval.last_node = 0;
   s->eval.servings = (ozni_qty){0};
-  s->eval.servings_bad = s->options_servings_bad;
+  s->eval.servings_bad = s->config.options_servings_bad;
   s->eval.is_entry = false;
   s->eval.broken = false;
   bool outer_missed = s->eval.kitchen_missed;
@@ -787,19 +787,19 @@ static ozni_index alternative_name(sema *s, ozni_index alt) {
 static uint32_t diner_pick(sema *s, ozni_index diner, const ozni_index *names, uint32_t k, bool *refused) {
   uint32_t pick = k, matched = 0;
   *refused = false;
-  for (ozni_index e = nd(s, s->ofile, diner)->first; e != 0; e = nd(s, s->ofile, e)->next) {
-    const ozni_node *en = nd(s, s->ofile, e);
+  for (ozni_index e = nd(s, s->config.ofile, diner)->first; e != 0; e = nd(s, s->config.ofile, e)->next) {
+    const ozni_node *en = nd(s, s->config.ofile, e);
     if (en->kind != OZNI_N_Entry || !str_is(S(s, en->text), "picks") || en->first == 0 ||
-        !ozni_key_first(s->pr, s->ofile, nd(s, s->ofile, diner)->first, e)) {
+        !ozni_key_first(s->pr, s->config.ofile, nd(s, s->config.ofile, diner)->first, e)) {
       continue;
     }
-    for (ozni_index v = nd(s, s->ofile, en->first)->first; v != 0; v = nd(s, s->ofile, v)->next) {
-      *refused =
-          *refused || (nd(s, s->ofile, v)->kind == OZNI_N_Name && !ozni_sema_pickable(s, nd(s, s->ofile, v)->text));
+    for (ozni_index v = nd(s, s->config.ofile, en->first)->first; v != 0; v = nd(s, s->config.ofile, v)->next) {
+      *refused = *refused || (nd(s, s->config.ofile, v)->kind == OZNI_N_Name &&
+                              !ozni_sema_pickable(s, nd(s, s->config.ofile, v)->text));
     }
   }
   for (uint32_t j = 0; j < k; j++) {
-    if (names[j] != 0 && picks_type(s, s->ofile, diner, names[j])) {
+    if (names[j] != 0 && picks_type(s, s->config.ofile, diner, names[j])) {
       pick = matched++ == 0 ? j : pick;
     }
   }
@@ -917,7 +917,7 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
                         ? ozni_sema_food_allergens(s, opts[pick].f, kinds, OZNI_LV_allergens)
                         : 0;
       for (uint32_t a = 0; a < nk; a++) {
-        if ((reported[pick] >> a & 1) == 0 && ozni_sema_person_allergic(s, s->ofile, p, kinds[a])) {
+        if ((reported[pick] >> a & 1) == 0 && ozni_sema_person_allergic(s, s->config.ofile, p, kinds[a])) {
           reported[pick] |= (uint64_t)1 << a;
           ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->eval.file, nd(s, s->eval.file, onodes[pick]))};
           diag_node(s, OZNI_D_SAF_allergen, s->eval.file, n, args, 2);

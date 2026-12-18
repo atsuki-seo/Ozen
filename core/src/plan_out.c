@@ -337,8 +337,8 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
   ozni_buf_puts(b, "schedule ");
   ozni_buf_put(b, nm.p, nm.len);
   ozni_buf_puts(b, " level=");
-  ozni_buf_putu(b, (uint64_t)s->level);
-  if (s->level >= 1) {
+  ozni_buf_putu(b, (uint64_t)s->config.level);
+  if (s->config.level >= 1) {
     ozni_buf_puts(b, " cooks=");
     ozni_buf_putu(b, o->cooks);
   }
@@ -442,7 +442,7 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
       ozni_buf_puts(b, "/");
       ozni_buf_put(b, vn.p, vn.len);
     }
-    if (s->level >= 1) {
+    if (s->config.level >= 1) {
       if (t->cook != 0) {
         ozni_buf_puts(b, " by cook");
         ozni_buf_putu(b, t->cook);

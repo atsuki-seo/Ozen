@@ -365,11 +365,11 @@ static value eval_member(sema *s, const ozni_node *n) {
   const ozni_node *inner = nd(s, s->eval.file, n->first);
   ozni_str read = src_text(s, s->eval.file, n);
   diag_node(s, OZNI_D_SCH_kitchenDependent, s->eval.file, n, &read, 1);
-  if (s->knode == 0) {
+  if (s->config.knode == 0) {
     return unknown();
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->kentries); k++) {
-    const kentry *e = ozni_table_get(s->kentries, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
+    const kentry *e = ozni_table_get(s->config.kentries, k);
     if (e->name != inner->text) {
       continue;
     }
@@ -702,12 +702,12 @@ static value eval_inner(sema *s, ozni_index node) {
       return eval_builtin(s, n, b);
     }
     if (s->eval.dry == 0 && kitchen_read(s, n)) {
-      value out = {.kind = V_BOOL, .b = s->knode == 0};
+      value out = {.kind = V_BOOL, .b = s->config.knode == 0};
       const ozni_node *want = nd(s, s->eval.file, callee->next);
       ozni_str read = src_text(s, s->eval.file, n);
       diag_node(s, OZNI_D_SCH_kitchenDependent, s->eval.file, n, &read, 1);
-      for (ozni_index k = 0; s->knode != 0 && k < ozni_table_count(s->kentries); k++) {
-        const kentry *e = ozni_table_get(s->kentries, k);
+      for (ozni_index k = 0; s->config.knode != 0 && k < ozni_table_count(s->config.kentries); k++) {
+        const kentry *e = ozni_table_get(s->config.kentries, k);
         ozni_qty count;
         bool none = ozni_sema_entry_field(s, e, "count", &count) && ozni_rat_cmp(count.v.hi, ozni_rat_int(0)) <= 0;
         out.b = out.b || (!none && ozni_sema_kind_has(s, e->kfile, e->knode, s->eval.file, want, 0));
@@ -759,8 +759,8 @@ bool ozni_sema_serving_count(sema *s, ozni_qty *out) {
     return false;
   }
   ozni_qty q = s->eval.servings;
-  ozni_index sf = s->ofile;
-  ozni_index sv = s->onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
+  ozni_index sf = s->config.ofile;
+  ozni_index sv = s->config.onode != 0 ? options_value(s, ozni_sema_intern(s, "servings", 8), &sf) : 0;
   if (!q.known && (sv == 0 || !ozni_sema_value_qty(s, sf, sv, &q) || !q.known)) {
     return false;
   }
@@ -1010,7 +1010,7 @@ void ozni_sema_leave_unevaluated(sema *s) {
 static bool kitchen_skips(sema *s, ozni_index stmt, ozni_index expr) {
   ozni_index read = 0;
   bool carried = false;
-  if (s->knode != 0) {
+  if (s->config.knode != 0) {
     return false;
   }
   kitchen_gap(s, expr, false, &read, &carried);

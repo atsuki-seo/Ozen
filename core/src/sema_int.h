@@ -254,6 +254,20 @@ typedef struct sema_units {
   ozni_index deprecated_unit;
 } sema_units;
 
+typedef struct sema_config {
+  ozni_index kfile;
+  ozni_index knode;
+  ozni_table *kentries;
+  ozni_index ofile;
+  ozni_index offile;
+  ozni_index onode;
+  ozni_index oflags;
+  ozni_index otfile;
+  ozni_index otnode;
+  bool options_servings_bad;
+  int level;
+} sema_config;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -266,21 +280,11 @@ typedef struct sema {
   ozni_ctx *c;
   sema_eval eval;
   sema_units unitset;
+  sema_config config;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
   ozni_buf narration;
-  ozni_index kfile;
-  ozni_index knode;
-  ozni_index ofile;
-  ozni_index offile;
-  ozni_index onode;
-  ozni_index oflags;
-  ozni_index otfile;
-  ozni_index otnode;
-  ozni_table *kentries;
-  bool options_servings_bad;
-  int level;
   ozni_table *rslots;
   ozni_index stmt_file;
   ozni_index stmt_node;
@@ -954,12 +958,14 @@ static inline ozni_str src_text(const sema *s, ozni_index file, const ozni_node 
   return (ozni_str){src->text + n->span.start, n->span.end - n->span.start};
 }
 
-static inline bool only_flags(const sema *s) { return s->oflags == s->onode && s->offile == s->ofile; }
+static inline bool only_flags(const sema *s) {
+  return s->config.oflags == s->config.onode && s->config.offile == s->config.ofile;
+}
 
 static inline ozni_index options_value(const sema *s, ozni_index id, ozni_index *file) {
-  ozni_index flag = ozni_sema_block_value(s, s->offile, s->oflags, id);
-  *file = flag != 0 ? s->offile : s->ofile;
-  return flag != 0 || only_flags(s) ? flag : ozni_sema_block_value(s, s->ofile, s->onode, id);
+  ozni_index flag = ozni_sema_block_value(s, s->config.offile, s->config.oflags, id);
+  *file = flag != 0 ? s->config.offile : s->config.ofile;
+  return flag != 0 || only_flags(s) ? flag : ozni_sema_block_value(s, s->config.ofile, s->config.onode, id);
 }
 
 static inline void name_span(const ozni_node *n, ozni_str name, uint32_t *start, uint32_t *end) {

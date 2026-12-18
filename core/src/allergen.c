@@ -138,7 +138,7 @@ void ozni_sema_plate_allergens(sema *s, const ozni_node *plate, const ozni_node 
   for (uint32_t a = 0; a < nk; a++) {
     bool listed = false;
     for (ozni_index p = ozni_sema_diner_next(s, list, 0); !listed && p != 0; p = ozni_sema_diner_next(s, list, p)) {
-      listed = ozni_sema_person_allergic(s, s->ofile, p, kinds[a]);
+      listed = ozni_sema_person_allergic(s, s->config.ofile, p, kinds[a]);
     }
     if (listed) {
       ozni_str args[2] = {S(s, kinds[a]), src_text(s, s->eval.file, item)};
