@@ -1,0 +1,58 @@
+ingredient C0 : Meat, Hazard {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+}
+ingredient C1 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C0: 100 % }
+}
+ingredient C2 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C1: 100 % }
+}
+ingredient C3 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C2: 100 % }
+}
+ingredient C4 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C3: 100 % }
+}
+ingredient C5 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C4: 100 % }
+}
+ingredient C6 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C5: 100 % }
+}
+ingredient C7 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C6: 100 % }
+}
+ingredient C8 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C7: 100 % }
+}
+ingredient C9 {
+  axes: doneness, form, surface, temp
+  initial: { temp: room }
+  contains: { C8: 100 % }
+}
+ingredient C10 {
+  axes: form, surface, temp
+  initial: { temp: room }
+  contains: { C9: 100 % }
+}
+recipe tea {
+  ingredients { water: 200 ml }
+  let poured = water
+}

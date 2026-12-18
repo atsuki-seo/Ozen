@@ -1,0 +1,24 @@
+error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: axis value
+result error errors=10 warnings=0 infos=0
+exit 1
+error MAC005 internalLimit min-doneness-deep.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+error TYP013 axisValue min-doneness-deep.ozen:7:12-7:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:12:12-12:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:17:12-17:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:22:12-22:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:27:12-27:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:32:12-32:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:37:12-37:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:42:12-42:14 args=["doneness", "done"]: axis value
+error TYP013 axisValue min-doneness-deep.ozen:47:12-47:14 args=["doneness", "done"]: axis value
+result error errors=10 warnings=0 infos=0
+exit 1

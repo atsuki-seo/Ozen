@@ -1,0 +1,3 @@
+error MAC005 internalLimit chain.ozen:1:1-1:1 args=["containsDepth", "8"]: internal limit
+result error errors=1 warnings=0 infos=0
+exit 1
