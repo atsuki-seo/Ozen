@@ -370,6 +370,7 @@ one job are gone, so plans E and F change one place where they would have change
   `fields.def` and 5 in `estimate_fields.def`; the identifiers made from the owner and the name are unique over the
   75 rows, and `scripts/rules_core.py` reads both tables (§3). The decision holds.
 - **Tasks it changes:** P4-2.
+- Re-decided at P4-2 (2026-12-19): two enums, `ozni_field_id` (`fields.h`, the check) and `ozni_est_field_id` (`estimate.h`), both prefixed `OZNI_F_`, since a file of the check may not include the analysis's `estimate_fields.def`; the identifier is each row's seventh column; `ozni_sema_entry_field` and `ozni_sema_options_field` keep their names, which read a kitchen entry's spec and the options' fields, not a table's row.
 
 ### D17. One writer [decided]
 
@@ -801,6 +802,66 @@ one job are gone, so plans E and F change one place where they would have change
   order") and no output shows the order of creation. So the break of S1's order row needs two diagnostics that are
   equal in file, start, code and arguments (they differ in the end or the trail), or the row says that the
   comparison shows the order only through the sort's key.
+- **Found by P4-1.** The text key of a cut held more than the label and the arguments: each input's divisor (the
+  `/half` after a reference; the `.N` of a part was dropped with the `%N`), each input's type with its state as
+  `ozni_sema_put_food_type` prints it, the `until=` text, the requirements, the time where no time slot was left
+  (the estimates later write the times of a slot's node, which the text never held) and `; unattended`. The IR held
+  the inputs' types only inside the node's text, so `ozni_sema_ir_put_ref` now interns each input's type into a table
+  beside the IR's inputs (`irb.input_types`, one row per row of `graph.inputs`), and the identity (`cut_id`,
+  `same_cut` in `plan.c`) compares the label, the inputs' divisors and types, `ir_meta`'s arguments and unstated
+  arguments (`ir_args`), the until mark's axis and value, the requirements' texts, the time when there is no slot,
+  and `unattended`. The 512-byte condition is the range start's: `text_key_len` counts the bytes the text key held
+  (the label and the node's text without its `%N` references and its output) and gives no identity at 512 or more.
+  `stovetop` is a mode of the trait `HeatSource` (`modes: stovetop, oven, microwave, toaster`), not a value of an
+  axis or an enum, so `scripts/check-lang-items.py` now reads a trait's `modes:` as its values (cases first:
+  `a mode of a trait`, `a literal that names a mode of a trait`, `a value row that is no mode of the trait`), and the
+  row is `OZNI_LANG(stovetop, value, HeatSource, …)` (a `value` row is not a reserved name, which a `builtin` row
+  would be); `lang-items: 95 rows`. The burner is a `HeatSource` requirement whose type arguments are one
+  alternative of one bare argument `stovetop`; `ozni_sema_after_head` lost its only caller and was removed. The
+  wash food is `wash_food` (the type and the lowest doneness, `NONE` for the type alone), carried to the scheduler as
+  `ozni_sched_food` (`schedule.h`) and printed by `plan_out.c`'s `put_json_food` as `TYPE/STATE`, `TYPE/-` or `TYPE`.
+  The keys' harness (a scratch build with `cut_key`, the text burner and `food_key` computed beside the new forms,
+  aborting where two cuts compared equal one way and not the other, a node got a key one way only, the burners
+  differed, or the printed pair differed from the text key): 0 aborts over the comparison's inputs (2922 contexts,
+  87271 runs) and D7's mutants (mutants: 540 cases, 6148 mutants; 21183 contexts, 286454 runs). A control with the
+  arguments left out of the identity aborts in 367 runs of `tests/golden` and `samples`. After P4-1: `G-CS-SAME`
+  `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CS-SHAPE` `shape: 0 0 0 0 0
+  0 0 0 0 0`; `G-CS-EXTERN` `extern: 446 functions, 1 only in their own file` (still `ozni_sema_limit_diag_at`,
+  P5-3's); `G-CS-SURFACE` `surface: 0 0 0 0 0`.
+- **Found by P4-2** (the confirmation of §3.1, at `a667e2b1`): 191 string literals of 24 `.c` files of `core/src`
+  equalled a field's name (`defcheck.c` 30, `parse.c` 23, `ledger.c` 19, `state.c` 18, `resolve.c` 13, `food.c` 11,
+  `estimate_check.c` 9, `keys.c` 9, `defs.c` 7, `lex.c` 7, `plan.c` 7, `estimate.c` 6, and 12 files with 1 to 5); as
+  arguments, of `child_named` 15, `field_on` 14, `field_first` 14, `str_is` 13, `str_eq` 10, `field_names` 5,
+  `ozni_sema_child_section` 5, `ozni_sema_section_field` 6, `kind_prop` 4, `ref_child` 3, `ozni_strcmp` 3,
+  `written_doneness` 2, `dish_field` 2, `ozni_sema_food_prop` 2, and one each of `field_string`, `un_field`,
+  `same_members`, `ozni_sema_part_prop` and `ozni_sema_entry_field`; the rest are `parse.c`'s `at_kw` and `word`, the
+  checkers' own `is` and `key`, and initializers. The readers of the tables were `defcheck.c`, `estimate_check.c`
+  and `keys.c` (the C macros), `scripts/rules_core.py` (`duplicates`, B1's lint, and `unread-fields`) and
+  `scripts/check-tables.py` (which did not read them before); `scripts/check-lang-items.py` reads a `.def`'s
+  literals, which the identifier column does not add to; `scripts/rules_docs.py` and `tools/refgen` read neither
+  table. The identifiers are a seventh column (`OZNI_FIELD(OWNER, NAME, SORT, TYPE, INSIDE, REPEAT, ID)`), so the
+  readers that match the first columns kept working. A file of the check may not include `estimate_fields.def`
+  (analysis), so the identifiers are two enums with the one prefix `OZNI_F_`: `ozni_field_id` (`fields.h`, a new
+  header of the check) and `ozni_est_field_id` (`estimate.h`), with `ozni_field_name` (`defcheck.c`'s table) and
+  `ozni_est_field_name` (`estimate_check.c`'s), and `FIELD(ID)` and `EST_FIELD(ID)` for a function that takes any
+  name. `ozni_sema_entry_field` and `ozni_sema_options_field` read the fields of a kitchen entry's spec and of
+  `Options`, which the tables do not hold (`plan.c`'s `"washTime"` of an entry is not `kind.props.washTime`), so they
+  keep their names and are not accessors of `G-CORE-FIELD-NAMES`. Two comparisons used a field's word for another
+  thing: `resolve.c`'s bundle fields `std` and `estimates`, the library's packages, now read from one table with the
+  reserved names (`library_packages`), and `record.c`'s `@source` arguments `kind` and `location`, given
+  `FIELD(source_kind)` and `FIELD(source_location)`. An accessor reads a field by its name, so a property read on an
+  ingredient or its part (`ozni_sema_food_prop`) takes the ingredient's row and finds the part's row of the same name;
+  `G-CORE-UNREAD-FIELDS` counts a row read when its name is a literal or the identifier of a row of that name is
+  named (`OZNI_F_ID`, `FIELD(ID)`, `EST_FIELD(ID)`), and the ledger rule's `density` pattern matches an identifier.
+  After P4-2: `G-CORE-FIELD-NAMES` `field-names: 88 items, 0 failed` (58 names, 30 files); `G-CORE-TABLES` `tables:
+  12 tables, 199 rows, 0 differences`; `G-CORE-UNREAD-FIELDS` `unread-fields: 156 items, 0 failed`; `G-CS-EXTERN`
+  `extern: 448 functions, 1 only in their own file`; `G-CORE-LAYERS` `layers: 94 files, 4589 edges, 0 findings, 0
+  malformed`.
+  The confirmation of §3.1 for P4-1 is the harness; the task also changed `scripts/check-lang-items.py` and
+  `scripts/test-check-lang-items.sh` (§7's files for P4-1 gain them, and `core/src/ir_record.c`, `core/src/entry.c`,
+  `core/src/sema_int.h`, `core/src/sema.c`, `core/src/schedule.h`, `core/src/sched.c`, `core/src/plan_out.c`).
+  §7's files for P4-2 gain `core/src/fields.h`, `core/src/estimate.h`, `core/src/estimate_check.c`, `core/src/keys.c`,
+  `core/src/defcheck.c`, `core/src/resolve.c`, `core/src/bundle.c`, `scripts/layers.txt` and `docs/gates.md`.
 - **Red-first**: `scripts/check-red-first.sh` (`G-REPO-RED-FIRST`) reads the expected files a commit adds
   (`:17`–`:35`: goldens' `.out`, samples' `expect.yaml`, the renderer's tests, `tests/cli/*.sh`, `tests/props/*.py`
   and new lines of `tests/cli/flag-cases.tsv`), not the cases added to a `scripts/test-*.sh`; a line of
@@ -1085,6 +1146,20 @@ names of no other struct of `core/src`.
   `writers-buf-ok`, `writers-fraction-ok`).
 - **S46** (D14) The narration is the check's part `narration`; only `run.c` prints it, and it is
   reset through `ozni_sema_end_entry` (`G-CORE-LAYERS`, rules `reach` and `write`).
+- Corrections of S37 to S43 found by P4-1 and P4-2:
+  - S37: "The identity of a cut is made from the IR node's label, its inputs' divisors and types, its arguments and
+    unstated arguments (`ir_args`), its until mark, its requirements, its time where no slot was left and whether it is
+    unattended, as values; `cut_key` and its text buffer are gone …" (the rest as written).
+  - S39: "… compared with the language item `stovetop`, a value of the trait `HeatSource` (one of its `modes:`, which
+    `scripts/check-lang-items.py` reads), and agrees …".
+  - S41: drop `ozni_sema_entry_field` from the accessors named by D16 (it reads a kitchen entry's spec, §3 "Found by
+    P4-2"); the self-tests are `field-literal`, `field-literal-accessor`, `field-literal-lex-ok`,
+    `field-literal-keyword-ok`, `field-literal-diag-arg-ok`, `field-literal-output-ok`, `field-literal-other-word-ok`
+    and `field-names-empty-input`.
+  - S42: "… and the accessors take an `ozni_field_id` (or an `ozni_est_field_id` for `estimate_fields.def`, whose
+    layer the check may not include)"; self-tests `field-id-mismatch`, `field-id-collision`, `field-id-missing`.
+  - S43: "… a row is read when its name is a literal of the core or the identifier of a row of that name is named"
+    (self-test `unread-after-ids`).
 
 ### 4.7 The definition checks (D19)
 
@@ -1149,6 +1224,14 @@ outside P3-4's file, so it is left for plan E (decided at P3-4, 2026-12-19: D13 
 `ozni_sema_level_assumptions` before the estimates; `ozni_sema_finish_entry` before the estimates, with the second
 `settle_estimates` removed; the schedule before the outputs. `G-CS-ORDER` gives `order: 29 calls, 1 late`, so the
 layer check gains no rule for the driver's order (D13).
+
+P4-1 changed no output. The value identity of a cut no longer reads what the text key held by accident, which no
+input of the comparison or of D7's mutants reaches (the harness): the output of a vague or unstated amount from
+`[any amount]` or `[unstated]` up to the requirements (the text key kept it, since `[` ended the output), a `%`,
+`" -> "` or `[` inside an argument's value or an until text, and the spacing of an until text (the identity compares
+the until mark's axis and value). The burner reads the type arguments, so `HeatSource <stovetop>` written with a
+space is a burner where the text was not. `g.on_burner` still asks whether the requirement's text starts with
+`HeatSource`. The limits of 512 and 256 bytes stay as D15 keeps them (`text_key_len`, `wash_food_of`).
 
 ### 4.10 Where the code goes
 
@@ -1647,6 +1730,16 @@ facts, 4 on paths that could change an output, 2 on §8) was taken as follows:
     whose fixtures then name parts to the left).
   - S33: only `=` through `->`: 7 write cases fail (`write-increment`, `write-prefix-compound`, `write-address`,
     `write-value-struct`, `write-designated`, `write-table-call`, `write-table-at`).
+- Found by P4-1's breaks: S37, the arguments left out of the identity: `G-CS-SAME` against `HEAD`'s build `140
+  differ` (the first `tests/golden/estimates/order-time.ozen | check.emit-schedule`), and the harness aborts in 367
+  runs; S38, the 512-byte condition dropped: `sched/cut-key-long` fails; S39, the mode compared with `oven`: `551
+  differ` (the first `tests/golden/control/kitchen-unwritten-field.ozen --kitchen home | check.emit-schedule`);
+  S40, the fallback to the type dropped: `wash/food-key-long` fails; each passes at `HEAD`.
+- Found by P4-2's breaks: S41, `str_is(name, "density")` in `ledger.c`: `field-names: 88 items, 1 failed`; S42, the
+  identifier `ingredient_props_densty`: `tables: 12 tables, 199 rows, 1 differences`, and two rows of
+  `props_density`: `3 differences` (`props_density is the identifier of 2 rows`); S43, the unread rule reading
+  literals only: `unread-after-ids` fails and `ingredient.estimates.thickness` is reported unread; each passes once
+  undone.
 
 ---
 
