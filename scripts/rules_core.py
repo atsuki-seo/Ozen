@@ -919,11 +919,32 @@ def writers(r):
     r.none("integers written as decimal digits by hand outside core/src/buf.c", len(files), loops)
 
 
+SIZE_CAP = 2500
+
+
+def size(r):
+    files = rulelib.tracked("core/src/*.c", "cli/src/*.c")
+    counts, spans = {}, []
+    for path in sorted(files):
+        text = rulelib.read(path, "") or ""
+        counts[path] = text.count("\n") + (text != "" and not text.endswith("\n"))
+        code = code_of(path, "")
+        spans += [(code.count("\n", f[2], f[3]) + 1, f[0], path) for f in c_functions(code)]
+    if counts:
+        path = max(counts, key=counts.get)
+        print("info  the longest file: %s, %d lines" % (path, counts[path]))
+    if spans:
+        n, name, path = max(spans, key=lambda s: s[0])
+        print("info  the longest function: %s of %s, %d lines" % (name, path, n))
+    over = ["%s: %d lines" % (path, n) for path, n in counts.items() if n > SIZE_CAP]
+    r.none(".c files of core/src and cli/src over %d lines" % SIZE_CAP, len(files), over)
+
+
 COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names, "includes": includes,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields, "field-names": field_names, "writers": writers, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
+    "unread-fields": unread_fields, "field-names": field_names, "writers": writers, "size": size, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }
 
 if __name__ == "__main__":

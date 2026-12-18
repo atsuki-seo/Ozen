@@ -323,6 +323,9 @@ them, which are not in the default set. The sweep ends
   No file of `core/src` but `core/src/buf.c` turns an integer into decimal digits by hand (a
   function that stores `'0' + V % 10` and divides `V /= 10`): it calls `ozni_u64_digits`. A
   fraction's digits (`'0' + (frac / sc) % 10`) are another job and pass.
+- `G-CORE-SIZE` (`scripts/rules_core.py size`): no tracked `.c` file of `core/src` or `cli/src`
+  is longer than 2,500 lines, with no list of exceptions. It prints the longest file and the
+  longest function, so a file that nears the cap is seen before it fails.
 - The core calls no C library function but those of
   [scripts/core-libc-allowed.txt](../scripts/core-libc-allowed.txt) (`G-CORE-LIBC-CALLS` reads the
   sources, `G-CORE-PURE` the four libraries).
