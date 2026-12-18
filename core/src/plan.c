@@ -1214,12 +1214,10 @@ static bool schedule_steps(sema *s, sched_out *out) {
 }
 
 void ozni_sema_unknown_times(sema *s) {
-  uint32_t quiet = s->quiet;
-  ozni_index trail = s->trail;
-  s->quiet = 0;
+  sema_site was = {s->mod, s->file, s->trail, s->quiet};
   for (ozni_index k = 0; s->unstated_times != nullptr && k < ozni_table_count(s->unstated_times); k++) {
     const unstated_time *held = ozni_table_get(s->unstated_times, k);
-    s->trail = held->trail;
+    ozni_sema_site_enter(s, (sema_site){was.mod, was.file, held->trail, 0});
     ozni_str arg = S(s, held->action);
     diag_node(s, OZNI_D_SCH_durationUnknown, held->file, held->at, &arg, 1);
   }
@@ -1231,13 +1229,11 @@ void ozni_sema_unknown_times(sema *s) {
     if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
       continue;
     }
-    s->quiet = r->quiet ? 1 : 0;
-    s->trail = r->trail;
+    ozni_sema_site_enter(s, (sema_site){was.mod, was.file, r->trail, r->quiet ? 1 : 0});
     ozni_str arg = S(s, r->action);
     diag_node(s, OZNI_D_SCH_durationUnknown, r->file, r->at, &arg, 1);
   }
-  s->quiet = quiet;
-  s->trail = trail;
+  ozni_sema_site_leave(s, was);
 }
 
 static bool same_place(const ozni_diag *a, const ozni_diag *b) {

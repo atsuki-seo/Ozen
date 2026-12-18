@@ -3,13 +3,10 @@
 #include "sema_int.h"
 
 static bool emit(sema *s, const ozni_est_request *r, ozni_diag_id id, const ozni_str *args, uint16_t nargs) {
-  uint32_t quiet = s->quiet;
-  ozni_index trail = s->trail, from = ozni_table_count(s->c->diags);
-  s->quiet = r->quiet ? 1 : 0;
-  s->trail = r->trail;
+  ozni_index from = ozni_table_count(s->c->diags);
+  sema_site was = ozni_sema_site_enter(s, (sema_site){s->mod, s->file, r->trail, r->quiet ? 1 : 0});
   diag_node(s, id, r->file, r->at, args, nargs);
-  s->quiet = quiet;
-  s->trail = trail;
+  ozni_sema_site_leave(s, was);
   return ozni_table_count(s->c->diags) > from;
 }
 
@@ -129,11 +126,10 @@ static void estimate_liquid(sema *s, const ozni_est_request *r) {
 }
 
 void ozni_sema_estimate_stage(sema *s) {
-  ozni_index mod = s->mod, file = s->file;
+  sema_site was = {s->mod, s->file, s->trail, s->quiet};
   for (; s->est_requests != nullptr && s->est_done < ozni_table_count(s->est_requests); s->est_done++) {
     ozni_est_request *r = ozni_table_at(s->est_requests, s->est_done);
-    s->mod = r->mod;
-    s->file = r->scope;
+    ozni_sema_site_enter(s, (sema_site){r->mod, r->scope, was.trail, was.quiet});
     if (r->kind == OZNI_EST_UNTIL) {
       estimate_until(s, r);
     } else if (r->kind == OZNI_EST_ORDER) {
@@ -152,6 +148,5 @@ void ozni_sema_estimate_stage(sema *s) {
       estimate_liquid(s, r);
     }
   }
-  s->mod = mod;
-  s->file = file;
+  ozni_sema_site_leave(s, was);
 }

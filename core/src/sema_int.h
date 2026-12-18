@@ -208,6 +208,13 @@ typedef struct ir_slot {
   bool timed;
 } ir_slot;
 
+typedef struct sema_site {
+  ozni_index mod;
+  ozni_index file;
+  ozni_index trail;
+  uint32_t quiet;
+} sema_site;
+
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
@@ -550,6 +557,8 @@ bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
 bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n);
+sema_site ozni_sema_site_enter(sema *s, sema_site at);
+void ozni_sema_site_leave(sema *s, sema_site was);
 
 /* units.c */
 bool ozni_sema_ival_parse(const char *p, size_t n, ozni_ival *out);

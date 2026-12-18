@@ -123,3 +123,14 @@ bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n) {
   }
   return !s->c->limit_hit;
 }
+
+sema_site ozni_sema_site_enter(sema *s, sema_site at) {
+  sema_site was = {s->mod, s->file, s->trail, s->quiet};
+  s->mod = at.mod;
+  s->file = at.file;
+  s->trail = at.trail;
+  s->quiet = at.quiet;
+  return was;
+}
+
+void ozni_sema_site_leave(sema *s, sema_site was) { ozni_sema_site_enter(s, was); }
