@@ -22,6 +22,12 @@ $2
 fmt=text
 args=("\$@")
 for ((i = 0; i < \${#args[@]}; i++)); do [ "\${args[i]}" = --format ] && fmt=\${args[i+1]}; done
+if [ -n "\${refuse:-}" ] && [ "\$1" = check ]; then
+  for a in "\$@"; do
+    [ "\$a" = --emit ] && [ "\$fmt" != json ] && { echo "cli: --emit applies to check --format json only" >&2; exit 2; }
+    [ "\$a" = --fixes ] && [ "\$fmt" != text ] && { echo "cli: --fixes applies to text output only" >&2; exit 2; }
+  done
+fi
 if [ "\$1" = build ]; then
   mkdir -p out/a
   printf '{"entry":"a","outcome":{"status":"error"},"diagnostics":[{"code":"%s","severity":"%s","span":{"start":{"line":%s,"column":1},"end":{"line":%s,"column":2}}}]}\n' "\$code" "\$sev" "\$line" "\$line" > out/a/diagnostics.json
@@ -51,7 +57,7 @@ expect() {
 }
 
 fake same ''
-expect same 0 '^emit-same: 1 contexts, 1[0-9] runs, 0 differ$' same g
+expect same 0 '^emit-same: 1 contexts, 8 runs, 0 differ$' same g
 
 fake emitdiff 'case " $* " in *" --emit schedule "*) code=SCH005 ;; esac'
 expect emit-differs 1 ' [1-9][0-9]* differ$' emitdiff g "differs from the run with no --emit"
@@ -66,7 +72,12 @@ mkdir -p "$work/entry/a"
 printf '// args: check --entry a\nrecipe a {}\n' > "$work/entry/a/a.ozen"
 fake entryonce 'n=0; for w in "$@"; do [ "$w" = --entry ] && n=$((n + 1)); done
 [ "$n" -gt 1 ] && { echo "cli: --entry given twice" >&2; exit 2; }'
-expect entry-given-once 0 '^emit-same: 1 contexts, 1[0-9] runs, 0 differ$' entryonce entry
+expect entry-given-once 0 '^emit-same: 1 contexts, 8 runs, 0 differ$' entryonce entry
+
+mkdir -p "$work/fixes/a"
+printf '// args: check --fixes --kitchen home\nrecipe a {}\n' > "$work/fixes/a/a.ozen"
+fake refusing 'refuse=1'
+expect unread-dropped 0 '^emit-same: 1 contexts, 8 runs, 0 differ$' refusing fixes
 
 printf 'OZNI_EMIT(steps, 4, "steps")\n' >> "$work/emit.def"
 expect emit-kind-unlisted 1 ' [1-9][0-9]* differ$' same g "emit kind steps of"

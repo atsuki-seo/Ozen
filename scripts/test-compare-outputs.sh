@@ -34,6 +34,7 @@ last_is() { tail -n 1 "$1" | grep -qE "$2"; }
 has() { grep -qF -- "$2" "$1"; }
 has_line() { grep -qxF -- "$2" "$1"; }
 lacks_line() { ! grep -qxF -- "$2" "$1"; }
+lacks() { ! grep -qF -- "$2" "$1"; }
 
 mkdir -p "$work/in/g" "$work/in/s/pkg/sub" "$work/in/empty" "$work/in/none"
 printf '// args: check --format json --kitchen home\n// args: debug ir\nrecipe a {}\n' > "$work/in/g/a.ozen"
@@ -81,10 +82,16 @@ option_paths() {
   done
 }
 ok option-paths option_paths
+ok no-text-emit-paths lacks "$work/list.out" " | check.text.emit-"
+ok unread-dropped has "$work/list.out" "s/pkg --kitchen home --entry dinner | debug.definitions | debug definitions --kitchen home | s/pkg"
+ok unread-kept has "$work/list.out" "s/pkg --kitchen home --entry dinner | debug.entry | debug entry --kitchen home --entry dinner | s/pkg"
 
 compare "$work/same.out" "$work/ref" "$work/ref" g s
 ok same-programs last_is "$work/same.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, 0 allowed, 0 stale, 0\.0% allowed$'
 ok same-programs-status status_is "$work/same.out" 0
+fake refuse-unread 'if [ "$1 $2" = "debug definitions" ]; then for a; do [ "$a" = --entry ] && { echo "cli: --entry applies to check only" >&2; exit 2; }; done; fi; echo "args: $*"'
+compare "$work/unread.out" "$work/ref" "$work/refuse-unread" g s
+ok unread-not-run last_is "$work/unread.out" '^compare: [1-9][0-9]* contexts, [1-9][0-9]* runs, 0 differ, '
 fake stdout 'echo "args: $* x"'
 compare "$work/stdout.out" "$work/ref" "$work/stdout" g s
 ok stdout-differs last_is "$work/stdout.out" ' [1-9][0-9]* differ, '

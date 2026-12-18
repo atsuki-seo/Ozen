@@ -23,6 +23,12 @@ for ((k = 0; k < $#; k++)); do
   esac
 done
 [ "$1" = bundle ] && key=bundle fmt=text
+if [ "$1" = check ]; then
+  for a in "$@"; do
+    [ "$a" = --emit ] && [ "$fmt" != json ] && { echo "cli: --emit applies to check --format json only" >&2; exit 2; }
+    [ "$a" = --fixes ] && [ "$fmt" != text ] && { echo "cli: --fixes applies to text output only" >&2; exit 2; }
+  done
+fi
 if [ "$1 $2" = "debug entry" ]; then
   echo "entry recipe $key"
   exit 0
@@ -112,7 +118,8 @@ one='formats: 5 inputs, 1 differ'
 fresh
 expect same "$ok" 0 -
 cases=$((cases + 1))
-if ! grep -qxF 'check --emit ir --strict one.ozen --format sarif' "$g/calls.log" \
+if ! grep -qxF 'check --strict one.ozen --format sarif' "$g/calls.log" \
+  || ! grep -qxF 'check --emit ir --strict one.ozen --format json' "$g/calls.log" \
   || ! grep -qxF 'check --kitchen home -c 2 --options today --estimates off two.ozen --format json' "$g/calls.log" \
   || ! grep -qxF 'check --record -s 4 --format text' "$g/pack/calls.log" \
   || ! grep -qxF 'check --kitchen home --cooks 2 --entry dinner --cleanup afterMeal --format json' "$s/calls.log" \
@@ -196,6 +203,19 @@ cases=$((cases + 1))
 if ! grep -qxF 'check three.ozen --format json' "$g/calls.log"; then
   echo "FAIL name-valued commands"
   grep three "$g/calls.log" | sed 's/^/  /'
+  failed=$((failed + 1))
+fi
+
+# Each run gets only the flags its format reads, as the registry says: --emit with JSON, --fixes with text.
+fresh
+printf '// args: check --fixes --emit ir --strict\nrecipe a {}\n' > "$g/one.ozen"
+expect unread-dropped "$ok" 0 -
+cases=$((cases + 1))
+if ! grep -qxF 'check --fixes --strict one.ozen --format text' "$g/calls.log" \
+  || ! grep -qxF 'check --emit ir --strict one.ozen --format json' "$g/calls.log" \
+  || ! grep -qxF 'check --strict one.ozen --format sarif' "$g/calls.log"; then
+  echo "FAIL unread-dropped commands"
+  grep one "$g/calls.log" | sed 's/^/  /'
   failed=$((failed + 1))
 fi
 
