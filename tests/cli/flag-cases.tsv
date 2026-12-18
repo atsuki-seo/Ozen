@@ -7,80 +7,85 @@
 --name	empty	init a --name ""	2	^cli: --name names nothing$
 --name	empty	init a --name	2	^cli: --name needs a value$
 --name	unknown	init --name 1bad	2	^cli: '1bad' cannot be a package name 
---name	unread	n/a: until Phase 3
+--name	unread	check --name x	2	^cli: --name applies to init only$
+--name	unread	debug options --name x	2	^cli: --name applies to init only$
 --no-spans	twice	debug ast --no-spans --no-spans soup.ozen	2	^cli: --no-spans given twice$
 --no-spans	empty	n/a: a switch takes no value
 --no-spans	unknown	n/a: a switch takes no value
---no-spans	unread	n/a: until Phase 3
+--no-spans	unread	debug ir --no-spans	2	^cli: --no-spans applies to debug ast only$
 --rules	twice	debug ast --rules --rules soup.ozen	2	^cli: --rules given twice$
 --rules	empty	n/a: a switch takes no value
 --rules	unknown	n/a: a switch takes no value
---rules	unread	n/a: until Phase 3
+--rules	unread	check --rules	2	^cli: --rules applies to debug ast only$
 --kitchen	twice	check --kitchen a --kitchen b	2	^cli: --kitchen given twice$
 --kitchen	twice	check -k a --kitchen b	2	^cli: --kitchen given twice$
 --kitchen	twice	check --kitchen a --kitchen b --emit ""	2	^cli: --kitchen given twice$
 --kitchen	empty	check --kitchen ""	2	^cli: --kitchen names nothing$
 --kitchen	empty	check --kitchen	2	^cli: --kitchen needs a value$
 --kitchen	unknown	check --kitchen nosuch	2	^cli: kitchen not found: nosuch$
---kitchen	unread	n/a: until Phase 3
+--kitchen	unread	bundle --kitchen home	2	^cli: --kitchen applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
+--kitchen	unread	debug options -k home	2	^cli: --kitchen applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
+--kitchen	unread	init a --kitchen home	2	^cli: --kitchen applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --options	twice	check --options wheatFree --options plain	2	^cli: --options given twice$
 --options	twice	check --options plain --options wheatFree	2	^cli: --options given twice$
 --options	empty	check --options ""	2	^cli: --options names nothing$
 --options	empty	check --options --strict	2	^cli: --options needs a value$
 --options	unknown	check --options nosuch	2	^cli: options not found: nosuch$
---options	unread	n/a: until Phase 3
+--options	unread	bundle --options family	2	^cli: --options applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --entry	twice	build --entry soup --entry soup	2	^cli: --entry given twice$
 --entry	twice	check --entry soup --entry soup	2	^cli: --entry given twice$
 --entry	empty	check --entry ""	2	^cli: --entry names nothing$
 --entry	empty	build --entry ""	2	^cli: --entry names nothing$
 --entry	empty	check --entry --strict	2	^cli: --entry needs a value$
 --entry	unknown	build --entry nosuch	1	^error NAM010 noEntry package\.ozen:1:1-1:1 args=\["nosuch"\]: no entry$
---entry	unread	n/a: until Phase 3
+--entry	unread	debug definitions --entry soup	2	^cli: --entry applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
+--entry	unread	debug modules --entry soup	2	^cli: --entry applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --servings	twice	check --servings 2 --servings 5	2	^cli: --servings given twice$
 --servings	twice	check -s 2 --servings 3	2	^cli: --servings given twice$
 --servings	empty	check --servings ""	2	^cli: --servings names nothing$
 --servings	empty	debug options --servings --strict	2	^cli: --servings needs a value$
 --servings	unknown	check --servings x	1	^error TYP015 type <options>:
---servings	unread	n/a: until Phase 3
+--servings	unread	bundle --servings 3	2	^cli: --servings applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
+--servings	unread	debug ast -s 3 soup.ozen	2	^cli: --servings applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --cooks	twice	check -c 1 --cooks 2	2	^cli: --cooks given twice$
 --cooks	empty	check --cooks ""	2	^cli: --cooks names nothing$
 --cooks	unknown	check --cooks x	1	^error TYP015 type <options>:
---cooks	unread	n/a: until Phase 3
+--cooks	unread	unbundle --cooks 2 b.ozen	2	^cli: --cooks applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --serve-at	twice	check --serve-at 18:00 -t 19:00	2	^cli: --serve-at given twice$
 --serve-at	empty	check -t ""	2	^cli: --serve-at names nothing$
 --serve-at	unknown	check --serve-at x	1	^error TYP015 type <options>:
---serve-at	unread	n/a: until Phase 3
+--serve-at	unread	debug std-check --serve-at 18:00	2	^cli: --serve-at applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --cleanup	twice	check --cleanup a --cleanup b	2	^cli: --cleanup given twice$
 --cleanup	empty	check --cleanup ""	2	^cli: --cleanup names nothing$
 --cleanup	unknown	check --cleanup x	1	^error TYP013 axisValue <options>:
---cleanup	unread	n/a: until Phase 3
+--cleanup	unread	init a --cleanup afterMeal	2	^cli: --cleanup applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --prefer	twice	check --prefer fewerWashes --prefer fewerWashes	2	^cli: --prefer given twice$
 --prefer	empty	check --prefer ""	2	^cli: --prefer names nothing$
 --prefer	empty	check --prefer a,,b	2	^cli: --prefer names nothing$
 --prefer	empty	debug options --prefer ,	2	^cli: --prefer names nothing$
 --prefer	empty	check --prefer fewerWashes,fewerWashes	2	^cli: --prefer names fewerWashes twice$
 --prefer	unknown	check --prefer x	1	^error TYP013 axisValue <options>:
---prefer	unread	n/a: until Phase 3
+--prefer	unread	debug fields --prefer fewerWashes	2	^cli: --prefer applies to check, build, render, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry and debug options only$
 --strict	twice	check --strict --strict	2	^cli: --strict given twice$
 --strict	twice	bundle --strict --strict	2	^cli: --strict given twice$
 --strict	empty	n/a: a switch takes no value
 --strict	unknown	n/a: a switch takes no value
---strict	unread	n/a: until Phase 3
+--strict	unread	debug definitions --strict	2	^cli: --strict applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug options only$
 --record	twice	check --record --record	2	^cli: --record given twice$
 --record	empty	n/a: a switch takes no value
 --record	unknown	n/a: a switch takes no value
---record	unread	n/a: until Phase 3
+--record	unread	debug options --record	2	^cli: --record applies to check, build, render, bundle, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --allow	twice	check --allow criticalPath --allow criticalPath	2	^cli: criticalPath given twice to --allow$
 --allow	twice	check --allow criticalPath --deny criticalPath	2	^cli: criticalPath given to --allow and --deny$
 --allow	twice	check --allow criticalPath --deny SCH009	2	^cli: criticalPath given to --allow and --deny$
 --allow	empty	check --allow ""	2	^cli: --allow names nothing$
 --allow	unknown	check --allow QQQ	1	^error NAM017 unknownDiagnostic 
---allow	unread	n/a: until Phase 3
+--allow	unread	debug modules --allow criticalPath	2	^cli: --allow applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug options only$
 --warn	twice	check --warn criticalPath --warn criticalPath	2	^cli: criticalPath given twice to --warn$
 --warn	twice	check --warn criticalPath --allow criticalPath	2	^cli: criticalPath given to --warn and --allow$
 --warn	empty	check --warn ""	2	^cli: --warn names nothing$
 --warn	unknown	check --warn QQQ	1	^error NAM017 unknownDiagnostic 
---warn	unread	n/a: until Phase 3
+--warn	unread	unbundle --warn criticalPath b.ozen	2	^cli: --warn applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug options only$
 --deny	twice	check --deny criticalPath --allow criticalPath	2	^cli: criticalPath given to --deny and --allow$
 --deny	twice	check --deny SCH009 --allow criticalPath	2	^cli: criticalPath given to --deny and --allow$
 --deny	twice	check --deny SCH009 --deny criticalPath	2	^cli: criticalPath given twice to --deny$
@@ -88,12 +93,16 @@
 --deny	twice	check --allow ASM --deny estimatedDuration	0	^info SCH009 criticalPath 
 --deny	empty	check --deny ""	2	^cli: --deny names nothing$
 --deny	unknown	check --deny QQQ	1	^error NAM017 unknownDiagnostic 
---deny	unread	n/a: until Phase 3
+--deny	unread	debug entry --deny QQQ	2	^cli: --deny applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug options only$
 --format	twice	check --format json --format text	2	^cli: --format given twice$
 --format	empty	check --format ""	2	^cli: --format names nothing$
 --format	empty	check --format	2	^cli: --format needs a value$
 --format	unknown	check --format bogus	2	^usage: ozen 
---format	unread	n/a: until Phase 3
+--format	unread	render --format sarif	2	^cli: --format applies to check, build and debug schedule only$
+--format	unread	debug ir --format json	2	^cli: --format applies to check, build and debug schedule only$
+--format	unread	build --format json	2	^cli: build takes --format sarif only$
+--format	unread	build --format text	2	^cli: build takes --format sarif only$
+--format	unread	debug schedule --format sarif	2	^cli: debug schedule takes --format text and json only$
 --emit	twice	check --format json --emit ir --emit steps	2	^cli: --emit given twice$
 --emit	empty	check --format json --emit ""	2	^cli: --emit names nothing$
 --emit	empty	check --format json --emit ,	2	^cli: --emit names nothing$
@@ -101,39 +110,49 @@
 --emit	empty	check --format json --emit ,ir	2	^cli: --emit names nothing$
 --emit	empty	check --format json --emit ir,ir	2	^cli: --emit names ir twice$
 --emit	unknown	check --format json --emit bogus	2	^usage: ozen 
---emit	unread	n/a: until Phase 3
+--emit	unread	check --emit ir	2	^cli: --emit applies to check --format json only$
+--emit	unread	check --format text --emit ir	2	^cli: --emit applies to check --format json only$
+--emit	unread	check --format sarif --emit record	2	^cli: --emit applies to check --format json only$
+--emit	unread	check --emit ir --format sarif	2	^cli: --emit applies to check --format json only$
+--emit	unread	build --emit record	2	^cli: --emit applies to check only$
+--emit	unread	render --emit ir	2	^cli: --emit applies to check only$
 --fixes	twice	check --fixes --fixes	2	^cli: --fixes given twice$
 --fixes	empty	n/a: a switch takes no value
 --fixes	unknown	n/a: a switch takes no value
---fixes	unread	n/a: until Phase 3
+--fixes	unread	check --format json --fixes	2	^cli: --fixes applies to text output only$
+--fixes	unread	check --fixes --format sarif	2	^cli: --fixes applies to text output only$
+--fixes	unread	debug options --fixes	2	^cli: --fixes applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule and debug record only$
 --estimates	twice	check --estimates on --estimates off	2	^cli: --estimates given twice$
 --estimates	empty	check --estimates ""	2	^cli: --estimates names nothing$
 --estimates	unknown	check --estimates maybe	2	^usage: ozen 
---estimates	unread	n/a: until Phase 3
+--estimates	unread	debug modules --estimates off	2	^cli: --estimates applies to check, build, render, bundle, debug steps, debug requires, debug ir, debug schedule, debug record and debug options only$
 --max-input-bytes	twice	check --max-input-bytes 100000 --max-input-bytes 200000	2	^cli: --max-input-bytes given twice$
 --max-input-bytes	empty	check --max-input-bytes ""	2	^cli: --max-input-bytes names nothing$
 --max-input-bytes	unknown	check --max-input-bytes x	2	^usage: ozen 
---max-input-bytes	unread	n/a: until Phase 3
+--max-input-bytes	unread	debug options --max-input-bytes 10	2	^cli: --max-input-bytes applies to check, build, render, bundle, unbundle, debug ast, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --max-depth	twice	check --max-depth 100 --max-depth 200	2	^cli: --max-depth given twice$
 --max-depth	empty	check --max-depth ""	2	^cli: --max-depth names nothing$
 --max-depth	unknown	check --max-depth x	2	^usage: ozen 
---max-depth	unread	n/a: until Phase 3
+--max-depth	unread	debug ast --max-depth 1 soup.ozen	2	^cli: --max-depth applies to check, build, render, bundle, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
+--max-depth	unread	unbundle --max-depth 1 b.ozen	2	^cli: --max-depth applies to check, build, render, bundle, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --max-nodes	twice	check --max-nodes 100000 --max-nodes 200000	2	^cli: --max-nodes given twice$
 --max-nodes	empty	check --max-nodes ""	2	^cli: --max-nodes names nothing$
 --max-nodes	unknown	check --max-nodes x	2	^usage: ozen 
---max-nodes	unread	n/a: until Phase 3
+--max-nodes	unread	debug std-check --max-nodes 1	2	^cli: --max-nodes applies to check, build, render, bundle, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --max-steps	twice	check --max-steps 100000 --max-steps 200000	2	^cli: --max-steps given twice$
 --max-steps	empty	check --max-steps ""	2	^cli: --max-steps names nothing$
 --max-steps	unknown	check --max-steps x	2	^usage: ozen 
---max-steps	unread	n/a: until Phase 3
+--max-steps	unread	debug fields --max-steps 1	2	^cli: --max-steps applies to check, build, render, bundle, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record and debug entry only$
 --fail-alloc-at	twice	check --fail-alloc-at 1000000000 --fail-alloc-at 1000000000	2	^cli: --fail-alloc-at given twice$
 --fail-alloc-at	empty	check --fail-alloc-at ""	2	^cli: --fail-alloc-at names nothing$
 --fail-alloc-at	unknown	check --fail-alloc-at x	2	^usage: ozen 
---fail-alloc-at	unread	n/a: until Phase 3
+--fail-alloc-at	unread	debug options --fail-alloc-at 5	2	^cli: --fail-alloc-at applies to check, build, render, bundle, unbundle, debug ast, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry, debug embedded-std, debug embedded-estimates, debug annotations, debug fields and debug std-check only$
+--fail-alloc-at	unread	init a --fail-alloc-at 5	2	^cli: --fail-alloc-at applies to check, build, render, bundle, unbundle, debug ast, debug modules, debug definitions, debug steps, debug requires, debug ir, debug schedule, debug record, debug entry, debug embedded-std, debug embedded-estimates, debug annotations, debug fields and debug std-check only$
 --kind	twice	render --kind recipe --kind html	2	^cli: --kind given twice$
 --kind	empty	render --kind ""	2	^cli: --kind names nothing$
 --kind	unknown	render --kind bogus	2	^render: unknown kind: bogus$
 --kind	unread	check --kind recipe	2	^cli: --kind applies to render only$
+--kind	unread	check --kind recipe --kitchen a --kitchen b	2	^cli: --kind applies to render only$
 --lang	twice	render --lang ja --lang en	2	^cli: --lang given twice$
 --lang	empty	render --lang ""	2	^cli: --lang names nothing$
 --lang	unknown	render --lang xx	0	^<!DOCTYPE html>
