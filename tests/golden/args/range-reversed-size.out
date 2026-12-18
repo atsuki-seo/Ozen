@@ -1,4 +1,5 @@
 info SCH009 criticalPath range-reversed-size.ozen:2:8-2:13 args=["300 s"]: critical path
 error TYP033 reversedRange range-reversed-size.ozen:7:41-7:51 args=["5 mm..3 mm"]: reversed range
-result error errors=1 warnings=0 infos=1
+error TYP043 foodArithmetic range-reversed-size.ozen:10:19-10:37 args=["+", "Food"]: food arithmetic
+result error errors=2 warnings=0 infos=1
 exit 1

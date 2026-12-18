@@ -5,9 +5,9 @@ error TYP015 type condition-on-an-error.ozen:10:6-10:10 args=["Bool", "Equipment
 error TYP015 type condition-on-an-error.ozen:11:6-11:10 args=["Bool", "Food"]: type
 error TYP015 type condition-on-an-error.ozen:12:6-12:11 args=["Bool", "String"]: type
 error TYP015 type condition-on-an-error.ozen:13:6-13:9 args=["Bool", "Quantity"]: type
-error TYP015 type condition-on-an-error.ozen:14:6-14:18 args=["Bool", "Value"]: type
+error TYP043 foodArithmetic condition-on-an-error.ozen:14:6-14:18 args=["==", "Food"]: food arithmetic
 error TYP015 type condition-on-an-error.ozen:15:6-15:9 args=["Bool", "Food"]: type
-error TYP015 type condition-on-an-error.ozen:16:6-16:14 args=["Bool", "Value"]: type
+error TYP043 foodArithmetic condition-on-an-error.ozen:16:6-16:14 args=["==", "Food"]: food arithmetic
 error TYP024 unstatedPlace condition-on-an-error.ozen:17:6-17:16: unstated place
 error NAM001 undefined condition-on-an-error.ozen:18:6-18:10 args=["nope"]: undefined
 error NAM001 undefined condition-on-an-error.ozen:19:6-19:10 args=["nope"]: undefined

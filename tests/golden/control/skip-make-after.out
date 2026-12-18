@@ -5,6 +5,6 @@ info SCH009 criticalPath skip-make-after.ozen:27:8-27:12 args=["180 s"]: critica
 info ASM009 notEvaluated skip-make-after.ozen:31:3-31:37 args=["kitchen.stove.burners"]: not evaluated
 info SCH002 kitchenDependent skip-make-after.ozen:31:16-31:37 args=["kitchen.stove.burners"]: kitchen dependent
 info ASM007 provisionalValue skip-make-after.ozen:33:16-33:35 args=["wash"]: provisional value
-error TYP015 type skip-make-after.ozen:33:28-33:34 args=["Quantity", "Nothing"]: type
+error TYP043 foodArithmetic skip-make-after.ozen:33:21-33:34 args=["/", "Food"]: food arithmetic
 result error errors=1 warnings=0 infos=7
 exit 1

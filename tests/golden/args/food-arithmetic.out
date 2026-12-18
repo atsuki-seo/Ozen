@@ -1,0 +1,74 @@
+info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:11:8-11:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:15:14-15:28 args=["-", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:17:8-17:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:21:14-21:25 args=["*", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:23:8-23:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:28:15-28:32 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:30:8-30:22 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:34:15-34:29 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:57:8-57:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:62:16-62:41 args=["+", "List"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"]: food arithmetic
+result error errors=10 warnings=0 infos=12
+exit 1
+info SAF002 fixedSeverity food-arithmetic.ozen:1:1-1:1 args=["foodArithmetic"]: fixed severity
+info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:11:8-11:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:15:14-15:28 args=["-", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:17:8-17:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:21:14-21:25 args=["*", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:23:8-23:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:28:15-28:32 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:30:8-30:22 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:34:15-34:29 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:57:8-57:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:62:16-62:41 args=["+", "List"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"]: food arithmetic
+result error errors=10 warnings=0 infos=13
+exit 1
+info SAF002 fixedSeverity food-arithmetic.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SCH009 criticalPath food-arithmetic.ozen:4:8-4:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:9:18-9:33 args=["+", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:11:8-11:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:15:14-15:28 args=["-", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:17:8-17:19 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:21:14-21:25 args=["*", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:23:8-23:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:28:15-28:32 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:30:8-30:22 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:34:15-34:29 args=["/", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:36:8-36:18 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:41:18-41:30 args=["==", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:43:8-43:17 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:48:18-48:29 args=["<", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:50:8-50:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:55:18-55:31 args=["and", "Food"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:57:8-57:16 args=["0 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:62:16-62:41 args=["+", "List"]: food arithmetic
+info SCH009 criticalPath food-arithmetic.ozen:64:8-64:18 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:70:8-70:20 args=["120 s"]: critical path
+info SCH009 criticalPath food-arithmetic.ozen:76:6-76:16 args=["120 s"]: critical path
+error TYP043 foodArithmetic food-arithmetic.ozen:78:14-78:25 args=["+", "Choice"]: food arithmetic
+result error errors=10 warnings=0 infos=13
+exit 1

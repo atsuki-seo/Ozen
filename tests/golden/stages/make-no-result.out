@@ -1,7 +1,8 @@
 info SCH009 criticalPath make-no-result.ozen:7:8-7:13 args=["30 s"]: critical path
 info SCH009 criticalPath make-no-result.ozen:16:8-16:13 args=["180 s"]: critical path
-error TYP015 type make-no-result.ozen:21:28-21:34 args=["Quantity", "Nothing"]: type
+error TYP043 foodArithmetic make-no-result.ozen:21:21-21:34 args=["/", "Food"]: food arithmetic
 info SCH009 criticalPath make-no-result.ozen:23:8-23:12 args=["180 s"]: critical path
+error TYP043 foodArithmetic make-no-result.ozen:28:21-28:32 args=["/", "Food"]: food arithmetic
 error NAM001 undefined make-no-result.ozen:28:28-28:32 args=["nope"]: undefined
 info SCH009 criticalPath make-no-result.ozen:30:8-30:12 args=["180 s"]: critical path
 error TYP015 type make-no-result.ozen:36:21-36:27 args=["Food", "Nothing"]: type
@@ -9,5 +10,5 @@ info SCH009 criticalPath make-no-result.ozen:38:8-38:12 args=["180 s"]: critical
 error TYP015 type make-no-result.ozen:43:16-43:20 args=["Value", "Definition"]: type
 info SCH009 criticalPath make-no-result.ozen:46:8-46:16 args=["180 s"]: critical path
 error TYP024 unstatedPlace make-no-result.ozen:51:16-51:26: unstated place
-result error errors=5 warnings=0 infos=6
+result error errors=6 warnings=0 infos=6
 exit 1
