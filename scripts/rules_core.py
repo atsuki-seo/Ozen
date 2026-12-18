@@ -631,6 +631,34 @@ def duplicates(r):
            ["no golden tests/golden/duplicates/annotations"] if got is None else [a for a in once if a not in got])
 
 
+DECLARATION = re.compile(r"^(\w+) (\w+)(?:\s*:\s*([^{]*))?")
+
+
+def allergen_dirt(r):
+    """No declaration of the std or the estimates package names in leaves: a dirt with the trait Allergen or a
+    descendant of it, since a food with Allergen<k> leaves the dirt allergen without writing it."""
+    decls = []
+    for f in rulelib.tracked("stdlib/*.ozen", "estimates/*.ozen"):
+        for i, line in enumerate(rulelib.lines(f), 1):
+            m = DECLARATION.match(line)
+            if m:
+                parents = [re.sub(r"<.*", "", p).strip() for p in (m.group(3) or "").split(",")]
+                decls.append({"kind": m.group(1), "name": m.group(2), "parents": parents, "leaves": []})
+            elif decls and re.match(r"\s+leaves:", line):
+                items = line.split(":", 1)[1].split(",")
+                decls[-1]["leaves"] += [("%s:%d" % (f, i), x.split()[0]) for x in items if x.split()]
+    allergen = {"Allergen"}
+    grown = True
+    while grown:
+        more = {d["name"] for d in decls if d["kind"] == "trait" and allergen & set(d["parents"])}
+        grown = not more <= allergen
+        allergen |= more
+    dirts = {d["name"] for d in decls if d["kind"] == "dirt" and allergen & set(d["parents"])}
+    r.none("declarations of stdlib/ and estimates/ whose leaves: name a dirt with the trait Allergen", len(decls),
+           ["%s: %s %s leaves %s" % (at, d["kind"], d["name"], name)
+            for d in decls for at, name in d["leaves"] if name in dirts])
+
+
 def unread_fields(r):
     rows = []
     for d in ("core/src/fields.def", "core/src/estimate_fields.def"):
@@ -660,7 +688,7 @@ COMMANDS = {
     "arena-access": arena_access, "determinism": determinism, "diag-append": diag_append,
     "diag-registry": diag_registry, "estimates-separate": estimates_separate, "fuzz": fuzz, "golden": golden, "header-names": header_names,
     "lang-items": lang_items, "ledger": ledger, "nofloat": nofloat, "noint128": noint128, "oom": oom, "pure": pure, "state": state, "speed": speed, "std-embed": std_embed, "unit": unit, "unit-list": unit_list, "bundle-stable": bundle_stable,
-    "unread-fields": unread_fields, "duplicates": duplicates,
+    "unread-fields": unread_fields, "duplicates": duplicates, "allergen-dirt": allergen_dirt,
 }
 
 if __name__ == "__main__":

@@ -42,6 +42,8 @@ OZNI_LANG(EstimatesMode, enum, _, "The enum of the option that turns the estimat
 OZNI_LANG(AllergenKind, enum, _, "The enum of the kinds of allergen: a value checked against it that it lacks keeps its severity, as SAF's do.")
 OZNI_LANG(ServeTemp, enum, _, "The enum of the field serve of a dish, whose values are values of temp.")
 
+OZNI_LANG(allergen, dirt, _, "The dirt that a food with allergen kinds leaves, one for each kind, wherever an action's leaves: names the food.")
+
 OZNI_LANG(Mixture, ingredient, _, "The type of the food that combining foods makes.")
 OZNI_LANG(Oil, ingredient, _, "A liquid that the estimates leave out of the liquid that boils away, for liquidBoilsAway.")
 OZNI_LANG(Assembly, ingredient, _, "The type of the food that assembling layers makes.")

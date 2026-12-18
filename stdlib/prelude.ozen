@@ -287,7 +287,7 @@ ingredient Rice : Grain {
 ingredient SteamedNoodles : Noodle, Allergen<wheat> {
   axes: doneness, browning, form, surface, hydration, temp
   initial: { doneness: done, form: clumped, temp: room }
-  leaves: starch, allergen
+  leaves: starch
   props {
     minDoneness: done
     unitWeight: 140..160 g/pcs @source(provisional)
@@ -296,7 +296,6 @@ ingredient SteamedNoodles : Noodle, Allergen<wheat> {
 ingredient Naan : Grain, Allergen<wheat>, Allergen<milk> {
   axes: doneness, browning, form, surface, temp
   initial: { doneness: done, temp: room }
-  leaves: allergen
   props {
     minDoneness: done
     unitWeight: 80..120 g/pcs @source(provisional)
@@ -383,7 +382,7 @@ ingredient Beef : Meat, Hazard, SkinEdible {
 ingredient Egg : Hazard, Refrigerated, Allergen<egg> {
   axes: doneness, form, shell, surface, hydration, temp
   initial: { temp: chilled }
-  leaves: rawEgg, allergen
+  leaves: rawEgg
   props {
     minDoneness: par
     refuse: fct(mextFct2023, food: "12004", field: refuse)
@@ -547,7 +546,7 @@ ingredient Oil : Seasoning, Liquid {
 ingredient CurryRoux : Seasoning, Allergen<wheat>, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { doneness: done, temp: room }
-  leaves: stain, oil, allergen
+  leaves: stain, oil
   props {
     minDoneness: done
   }
@@ -573,7 +572,7 @@ ingredient Dressing : Seasoning, Sauce {
 ingredient VanillaIce : Dairy, Frozen, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: frozen }
-  leaves: allergen, starch
+  leaves: starch
   props {
     minDoneness: raw
   }
@@ -581,7 +580,7 @@ ingredient VanillaIce : Dairy, Frozen, Allergen<milk> {
 ingredient Cream : Dairy, Refrigerated, Liquid, Allergen<milk> {
   axes: form, surface, temp
   initial: { temp: chilled }
-  leaves: oil, allergen
+  leaves: oil
   props {
     minDoneness: raw
     density: 210 g/cup @source(nibiohnWeightTable)
@@ -630,7 +629,7 @@ ingredient Cornflakes : Grain {
 ingredient Milk : Dairy, Liquid, Refrigerated, Allergen<milk> {
   axes: doneness, form, surface, temp
   initial: { temp: chilled }
-  leaves: light, allergen
+  leaves: light
   props {
     minDoneness: raw
     density: 1.027..1.035 g/ml @source(mhlwMilkGravity2014)

@@ -3675,11 +3675,11 @@ static void push_mark(sema *s, wmark m) {
   }
 }
 
-static void dirt_marks(sema *s, wmark base, ozni_index from_file, ozni_index name, const food *f) {
-  ozni_index df, dn;
-  if (!ozni_sema_find_from(s, from_file, name, &df, &dn) || nd(s, df, dn)->kind != OZNI_N_Dirt) {
-    return;
-  }
+static bool std_allergen_dirt(sema *s, ozni_index df, ozni_index dn) {
+  return std_decl(s, df, dn, OZNI_N_Dirt, LANG(allergen));
+}
+
+static void dirt_marks(sema *s, wmark base, ozni_index df, ozni_index dn, ozni_index name, const food *f) {
   if (f != nullptr && !food_raw(s, f) && ozni_sema_decl_has_trait(s, df, dn, named(s, LANG(Hazard)), 0)) {
     return;
   }
@@ -3699,6 +3699,10 @@ static void dirt_marks(sema *s, wmark base, ozni_index from_file, ozni_index nam
     base.allergy = kinds[k];
     push_mark(s, base);
   }
+}
+
+static bool dirt_found(sema *s, ozni_index from_file, ozni_index name, ozni_index *df, ozni_index *dn) {
+  return ozni_sema_find_from(s, from_file, name, df, dn) && nd(s, *df, *dn)->kind == OZNI_N_Dirt;
 }
 
 static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index file, ozni_index holder,
@@ -3722,15 +3726,25 @@ static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index f
       for (uint32_t k = 0; k < np && base.food == 0; k++) {
         base.food = params[k].kind == V_FOOD ? food_key(s, params[k].f) : 0;
       }
-      dirt_marks(s, base, file, what, nullptr);
+      ozni_index df, dn;
+      if (dirt_found(s, file, what, &df, &dn)) {
+        dirt_marks(s, base, df, dn, what, nullptr);
+      }
       continue;
     }
     base.food = food_key(s, f);
-    ozni_index own = f->file != NONE ? field_first(s, f->file, f->node, "leaves") : 0;
+    ozni_index own = f->file != NONE ? field_first(s, f->file, f->node, "leaves") : 0, df, dn;
+    bool wrote = false;
     for (ozni_index d = own != 0 ? nd(s, f->file, own)->first : 0; d != 0; d = nd(s, f->file, d)->next) {
-      if (nd(s, f->file, d)->kind == OZNI_N_Name) {
-        dirt_marks(s, base, f->file, nd(s, f->file, d)->text, f);
+      ozni_index name = nd(s, f->file, d)->text;
+      if (nd(s, f->file, d)->kind == OZNI_N_Name && dirt_found(s, f->file, name, &df, &dn)) {
+        dirt_marks(s, base, df, dn, name, f);
+        wrote = wrote || std_allergen_dirt(s, df, dn);
       }
+    }
+    ozni_index allergen = named(s, LANG(allergen));
+    if (!wrote && dirt_found(s, file, allergen, &df, &dn) && std_allergen_dirt(s, df, dn)) {
+      dirt_marks(s, base, df, dn, allergen, f);
     }
   }
 }
