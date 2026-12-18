@@ -185,8 +185,8 @@ static void check_part_names(sema *s, ozni_index file, ozni_index decl) {
 }
 
 static void load_rules(sema *s) {
-  s->wrules = ozni_table_new(s->c->arena, sizeof(wrule));
-  if (s->wrules == nullptr) {
+  s->washing.wrules = ozni_table_new(s->c->arena, sizeof(wrule));
+  if (s->washing.wrules == nullptr) {
     s->c->oom = true;
     return;
   }
@@ -208,8 +208,8 @@ static void load_rules(sema *s) {
                                 str_is(S(s, nd(s, m->file, c)->text), "fixed"));
         }
         bool done = false;
-        for (ozni_index k = 0; k < ozni_table_count(s->wrules) && !done; k++) {
-          wrule *old = ozni_table_at(s->wrules, k);
+        for (ozni_index k = 0; k < ozni_table_count(s->washing.wrules) && !done; k++) {
+          wrule *old = ozni_table_at(s->washing.wrules, k);
           if (old->after != r.after) {
             continue;
           }
@@ -223,7 +223,7 @@ static void load_rules(sema *s) {
             *old = r;
           }
         }
-        if (!done && !ozni_table_push(s->wrules, &r, nullptr)) {
+        if (!done && !ozni_table_push(s->washing.wrules, &r, nullptr)) {
           s->c->oom = true;
         }
       }

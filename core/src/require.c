@@ -236,7 +236,7 @@ static ozni_index food_key(sema *s, const food *f) {
 }
 
 static void push_mark(sema *s, wmark m) {
-  if (!ozni_table_push(s->wmarks, &m, nullptr)) {
+  if (!ozni_table_push(s->washing.wmarks, &m, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -317,7 +317,7 @@ static void leaves_marks(sema *s, ozni_index irn, uint32_t variant, ozni_index f
 
 void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index anode, const act_ref *vars,
                            uint32_t nv, const value *params, const ozni_index *pnames, uint32_t np) {
-  if (s->wmarks == nullptr || s->wnodes == nullptr || irn == 0) {
+  if (s->washing.wmarks == nullptr || s->washing.wnodes == nullptr || irn == 0) {
     return;
   }
   const food *in = nullptr;
@@ -326,7 +326,7 @@ void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index
   }
   wnode w = {irn, food_key(s, in), in != nullptr ? in->file : NONE, in != nullptr ? in->node : 0,
              in != nullptr ? in->derived : nullptr, in != nullptr && ozni_sema_food_has(s, in, named(s, LANG(RawEdible)))};
-  if (!ozni_table_push(s->wnodes, &w, nullptr)) {
+  if (!ozni_table_push(s->washing.wnodes, &w, nullptr)) {
     s->c->oom = true;
   }
   if (nv == 0) {

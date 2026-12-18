@@ -225,8 +225,8 @@ static void dirt_cases(sema *s, const sched_dirt *d, ozni_table *cases, ozni_tab
     if (nd(s, d->dfile, t)->kind != OZNI_N_TypeRef) {
       continue;
     }
-    for (ozni_index r = 0; s->wrules != nullptr && r < ozni_table_count(s->wrules); r++) {
-      const wrule *w = ozni_table_get(s->wrules, r);
+    for (ozni_index r = 0; s->washing.wrules != nullptr && r < ozni_table_count(s->washing.wrules); r++) {
+      const wrule *w = ozni_table_get(s->washing.wrules, r);
       if (w->after != nd(s, d->dfile, t)->text) {
         continue;
       }
@@ -280,8 +280,8 @@ static uint32_t dirt_id(sema *s, ozni_table *dirts, const wmark *m) {
 }
 
 static const wnode *wnode_for(const sema *s, ozni_index irn) {
-  for (ozni_index k = 0; s->wnodes != nullptr && k < ozni_table_count(s->wnodes); k++) {
-    const wnode *w = ozni_table_get(s->wnodes, k);
+  for (ozni_index k = 0; s->washing.wnodes != nullptr && k < ozni_table_count(s->washing.wnodes); k++) {
+    const wnode *w = ozni_table_get(s->washing.wnodes, k);
     if (w->irn == irn) {
       return w;
     }
@@ -801,8 +801,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
           alt.ngroups += g.nunits > 0 ? 1 : 0;
         }
         alt.first_mark = ozni_table_count(marks);
-        for (ozni_index mi = 0; s->wmarks != nullptr && mi < ozni_table_count(s->wmarks); mi++) {
-          const wmark *wm = ozni_table_get(s->wmarks, mi);
+        for (ozni_index mi = 0; s->washing.wmarks != nullptr && mi < ozni_table_count(s->washing.wmarks); mi++) {
+          const wmark *wm = ozni_table_get(s->washing.wmarks, mi);
           if (wm->irn != s->irb.ir_base + k + 1 ||
               (wm->variant != UINT32_MAX && (var == nullptr || wm->variant != v))) {
             continue;

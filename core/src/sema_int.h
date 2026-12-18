@@ -314,6 +314,12 @@ typedef struct sema_plates {
   ozni_table *small_seen;
 } sema_plates;
 
+typedef struct sema_washing {
+  ozni_table *wrules;
+  ozni_table *wmarks;
+  ozni_table *wnodes;
+} sema_washing;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -331,13 +337,11 @@ typedef struct sema {
   sema_record recs;
   sema_requests asks;
   sema_plates plates;
+  sema_washing washing;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
   ozni_buf narration;
-  ozni_table *wrules;
-  ozni_table *wmarks;
-  ozni_table *wnodes;
   bool alt_assigned;
   uint32_t alt_diners;
   bool attend;

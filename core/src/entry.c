@@ -163,13 +163,13 @@ static bool ir_tables(sema *s) {
   s->irb.ir_groups = ozni_table_new(a, sizeof(ir_group));
   s->irb.decl_ings = ozni_table_new(a, sizeof(decl_ing));
   s->irb.choice_opts = ozni_table_new(a, sizeof(choice_opt));
-  s->wmarks = ozni_table_new(a, sizeof(wmark));
-  s->wnodes = ozni_table_new(a, sizeof(wnode));
+  s->washing.wmarks = ozni_table_new(a, sizeof(wmark));
+  s->washing.wnodes = ozni_table_new(a, sizeof(wnode));
   s->narration = (ozni_buf){.a = s->c->allocator};
   return s->irb.graph.nodes != nullptr && s->irb.graph.inputs != nullptr && s->irb.graph.reqs != nullptr &&
          s->irb.graph.variants != nullptr && s->irb.ir_meta != nullptr && s->irb.ir_args != nullptr &&
          s->irb.choices != nullptr && s->irb.ir_groups != nullptr && s->irb.decl_ings != nullptr &&
-         s->irb.choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
+         s->irb.choice_opts != nullptr && s->washing.wmarks != nullptr && s->washing.wnodes != nullptr;
 }
 
 bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *settled, struct sema_sched *sched,
