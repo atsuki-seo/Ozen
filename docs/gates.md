@@ -165,10 +165,9 @@ command reads it (`check` reads `--emit` with JSON only); the command refuses a 
 them before anything runs. The comparison tools take from the registry the flags that take a
 value, and give each run only the flags its command reads in its format
 (`cli_flags.kept_argv`), so a context's flag does not reach a path that would refuse it.
-`scripts/check-cli-flags.py`
-wants, for every flag, a line of `tests/cli/flag-cases.tsv` for each of four aspects: `twice`
-(the flag given twice), `empty` (a value that names nothing), `unknown` (a value that names
-nothing known) and `unread` (a command that does not read the flag). A line is a case,
+`scripts/check-cli-flags.py` (`G-CLI-FLAGS`, a lint goal) wants, for every flag, a line of
+`tests/cli/flag-cases.tsv` for each of four aspects: `twice` (the flag given twice), `empty`
+(a value that names nothing), `unknown` (a value that names nothing known) and `unread` (a command that does not read the flag). A line is a case,
 `FLAG<TAB>ASPECT<TAB>ARGS<TAB>STATUS<TAB>MESSAGE`, or `FLAG<TAB>ASPECT<TAB>n/a: REASON` when
 the aspect cannot occur; it names the flag by its long form, and a case gives the flag in its
 arguments. The lint also wants no flag written as a string in `cli/src/*.c`, the role sets of
