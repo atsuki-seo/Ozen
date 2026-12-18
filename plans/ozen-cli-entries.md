@@ -619,6 +619,68 @@ its cases, so a new flag cannot arrive without them.
     as §7 lists; no file of `core/`.
   - R5 (the cost of the lane): measured above; the lane adds a `debug entry` and a `check` beside each `render`, not
     only a `render`.
+- **Found by P3-1.**
+  - `take_options` (`cli/src/main.c`) reads the registry's `REPEAT`: a row of `REPEAT_ONCE` given twice, in any mix of
+    its long and short forms, is `cli: --X given twice` (the long form); a valued flag that is the last argument, or
+    whose next argument is a registry flag (`find_flag`), is `cli: --X needs a value`; an empty value is `cli: --X names
+    nothing`. `--prefer` is a list like `--emit`: its row's `KIND` is the new `FLAG_LIST`, and an empty item or an item
+    named twice of either is `cli: --X names nothing` or `cli: --X names ITEM twice`; `--emit`'s `list[256]` is gone
+    (the items are read in place). A refusal is printed and the command returns 2 before any command runs, so nothing
+    is written (S19).
+  - `--help` is read by `help_first` in `main` before `take_options`: with `--help` or `-h` anywhere (a valued flag
+    takes the next argument as its value unless it is a registry flag), the usage is printed with exit 0, unless an
+    unknown flag is among the arguments, which is `cli: unknown option: --bogus`, exit 2. `init` is read the same way
+    now: `init --bogus --help` printed the usage with exit 0 at the range start (its own scan for `--help`) and is
+    exit 2 now.
+  - `init` reads `--name` through `take_options` (`opt.name`), so `init a --name x --name y`, `--name ""` and a
+    missing value are the same refusals; another flag given to `init` still prints the usage until P3-2 (S26).
+  - `--allow`, `--warn`, `--deny` keep their names in arrays that grow (`level_names`, `level_kinds`, `level_flags`),
+    with no cap (S66). Two names are the same diagnostic when they are the same text, or when `ozni_diag_lookup`
+    reads one as a code whose name is the other; the message prints the diagnostic's name and the flags in the order
+    given: `cli: criticalPath given to --deny and --allow` for `--deny SCH009 --allow criticalPath`, and `cli:
+    criticalPath given twice to --deny` for `--deny SCH009 --deny criticalPath`.
+  - A code alone is no level name, at the range start and now: `core/src/levels.c`'s `known` reads a diagnostic's
+    name, a category of three capitals, a group or a check, so `check --deny SCH009` is `NAM017 unknownDiagnostic`
+    (exit 1). §3's "`--deny SCH009 --allow criticalPath` denies in either order" is not the range start's behaviour:
+    there the deny is `NAM017` and the allow hides `SCH009`. D7's refusal of a code and its name stands (the two
+    still name one diagnostic). S13's not-applicable example `--allow ASM --deny ASM010` is `NAM017` for the code; the
+    table's line is `--allow ASM --deny estimatedDuration` (ASM010's name), green at its parent and excused in
+    `scripts/red-first-exceptions.txt`.
+  - §3's "none gives a flag twice but `--allow`, `--warn` and `--deny` with different names" missed
+    `tests/golden/safety/cli-allow-saf.ozen`, whose one run gave `--allow SAF --warn SAF` (the same category to two
+    flags), which D7 refuses. The golden runs the two flags apart (`// args: check --allow SAF`, `// args: check --warn
+    SAF`); each run prints what the one run printed, one line lower. Its old context and the two new ones are lines
+    of §9.
+  - `scripts/compare-outputs.py`'s global path `option.missing-value` (`check --kitchen`) printed the usage and now
+    prints `cli: --kitchen needs a value` (exit 2 on both builds); a line of §9.
+  - `tests/cli/flag-matrix.sh` writes `out/kept.txt` in each line's project and wants a line whose status is 2 to
+    leave the folder as it was (S19, S9's side effect); `tests/cli/es-flag-values.sh` wanted the usage for `check
+    rice.ozen --estimates` and wants `cli: --estimates needs a value` now (changed in its own commit before the code).
+  - Red-first: the 83 new run lines of `flag-cases.tsv` (the `twice` and `empty` aspects, 55 `n/a: until Phase 3`
+    lines replaced) and `tests/cli/help-first.sh` fail at their parent; `G-CE-CLI-FLAGS` counts 25 `n/a: until Phase 3`
+    lines left, all `unread`, for P3-2.
+  - `scripts/check-emit-same.py`'s build lane checked each built entry with `check ARGS --format json --entry ENTRY`,
+    where ARGS are the input's own arguments, so the 160 runs of inputs that give `--entry` gave it twice and were
+    refused (`G-API-EMIT-SAME` failed at the code). The lane drops the input's `--entry` first (`without_entry`):
+    `build --entry X` builds X only (S35), so the entry checked is the same. The self-test case
+    `entry-given-once` of `scripts/test-check-emit-same.sh` (a stand-in that refuses a second `--entry`) came first and
+    failed at its parent. The other tools (`compare-outputs.py`, `check-format-same.py`, `check-ir-invariant.py`) give
+    no flag twice: `G-CE-SAME`, `G-API-FORMATS` and `G-API-IR-INVARIANT` pass.
+  - Left as it is, out of this plan's files: `core/src/levels.c` reports `SAF002 fixedSeverity` for a command-line
+    level through a 64-bit mask (`by < 64`), so a SAF selector given as the 65th or a later level name keeps SAF's
+    severity fixed but prints no `SAF002` line. S66 holds (the 65th name is read); the missing line is a silent drop
+    for plan E's one judgment of limits or P4-2's audit.
+  Corrections of §4 found there:
+  - S13: the example `--deny SCH009 --allow criticalPath` holds as a refusal, with the message naming the
+    diagnostic by its name; "where today the deny wins in either order" (D7) is not the range start's behaviour (above).
+    The not-applicable example is `--allow ASM --deny estimatedDuration`.
+  - S64: `init` with an unknown flag beside `--help` exits 2 as every command does (it printed the usage).
+  - §4.14 Phase 3: P3-1 adds `<global> | option.missing-value` and the three lines of `safety/cli-allow-saf`.
+  - §4.15 and `G-CE-SURFACE`: P3-1 touched `cli/src/flags.def`, `cli/src/main.c`, `tests/cli/flag-cases.tsv`,
+    `tests/cli/flag-matrix.sh`, `tests/cli/help-first.sh` (new), `tests/cli/es-flag-values.sh`,
+    `tests/golden/safety/cli-allow-saf.ozen` and `.out`, `scripts/check-emit-same.py`,
+    `scripts/test-check-emit-same.sh`, `scripts/red-first-exceptions.txt`; §7's row of P3-1 lacks the last seven
+    (`check-emit-same.py` and its self-test are in P3-2's row); no file of `core/`.
 - Taken at `7afe2769` (`ozen 0.8.0`, the estimates `0.4.0`) with `scripts/build-core.sh --only core-gcc-release`, on
   copies of `samples/curryRice`, `samples/T1` and of the findings' inputs in a scratch folder. Plans A, G, B1 and B2
   run between this writing and the range start; P0-1 takes these facts again and corrects what moved.
@@ -1407,6 +1469,8 @@ while working change §3, §4 and §5 directly.
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
 - Phase gate P0-2: push `a397a029` (the start); ci.yml run 50255622091 and agents.yml run 50255622252 succeeded.
 - Phase gate P1-4: `push-local: 53 goals, 53 passed, 0 failed, 11 not run`; `G-CE-SAME` `compare: 2891 contexts, 90682 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-CE-SURFACE` `surface: 0 0 0`; `G-CE-CLI-FLAGS` pass; `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `a1772136`; ci.yml run 50270504756 and agents.yml run 50270504736 succeeded.
+- Phase gate P2-4: `push-local: 53 goals, 53 passed, 0 failed, 11 not run`; `G-CE-SAME` `compare: 2915 contexts, 91184 runs, 0 differ, 3293 allowed, 0 stale, 3.6% allowed`; `G-CE-SURFACE` `surface: 0 0 0`; `G-CE-CLI-FLAGS`, `G-CORE-SPEED` and `G-REPO-PUBLIC` pass; push `09833083`; agents.yml run 50288975731 succeeded, ci.yml: see below.
+- Changed output: <global> | option.missing-value | a valued flag that is the last argument is refused with cli: --kitchen needs a value, where the usage was printed (D8)
 - Changed output: tests/golden/decl/package.ozen | * | the golden moved to decl/package/, a folder of its own, since a loose package.ozen made tests/golden/decl a package for every FILE of it (D24)
 - Changed output: renderers/test/inputs/dims.ozen | * | build FILE outside a package reads the file as the project and builds each of its entries, where it refused a file of several or none (D14, D24)
 - Changed output: renderers/test/inputs/eggs.ozen | * | build FILE outside a package reads the file as the project and builds each of its entries, where it refused a file of several or none (D14, D24)
@@ -2588,7 +2652,9 @@ while working change §3, §4 and §5 directly.
 - Changed output: tests/golden/safety/allergen-paren.ozen --options wheatFree | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
 - Changed output: tests/golden/safety/allergen-two.ozen --options both | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
 - Changed output: tests/golden/safety/allow-saf-stays-error.ozen | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
-- Changed output: tests/golden/safety/cli-allow-saf.ozen --allow SAF --warn SAF | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
+- Changed output: tests/golden/safety/cli-allow-saf.ozen | debug.ast | the golden has two args lines where it had one (D7), so its lines are one lower
+- Changed output: tests/golden/safety/cli-allow-saf.ozen --allow SAF | * | its one run with --allow SAF --warn SAF, which D7 refuses as the same diagnostic given to two flags, became two runs, one per flag, so its lines are one lower; render of its error result prints what check --entry prints (D15)
+- Changed output: tests/golden/safety/cli-allow-saf.ozen --warn SAF | * | its one run with --allow SAF --warn SAF, which D7 refuses as the same diagnostic given to two flags, became two runs, one per flag, so its lines are one lower; render of its error result prints what check --entry prints (D15)
 - Changed output: tests/golden/safety/diner-allergy-fields.ozen --options bare | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
 - Changed output: tests/golden/safety/diner-allergy-fields.ozen --options bare --allow TYP | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
 - Changed output: tests/golden/safety/diner-allergy-fields.ozen --options bare --allow type | render | render of an entry whose result has an error prints what check --entry prints for it on standard output and does not start node, where it passed the result to the renderer (D15)
