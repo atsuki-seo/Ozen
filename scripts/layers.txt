@@ -59,6 +59,7 @@ core/src/call.c	check
 core/src/eval.c	check
 core/src/serve.c	check
 core/src/dish.c	check
+core/src/record.c	check
 core/src/sema.h	check
 core/src/sema_int.h	check
 core/src/state.c	check
