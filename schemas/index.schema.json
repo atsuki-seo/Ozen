@@ -1,0 +1,65 @@
+{
+  "$id": "https://github.com/atsuki-seo/Ozen/schemas/index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "out/index.json, which ozen build writes: one item for each entry it built, in the order it built them.",
+  "properties": {
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "dir": {
+            "description": "The entry's folder under out/: the module's path, and the entry's name below it when the module has several entries.",
+            "type": "string"
+          },
+          "entry": {
+            "description": "The entry's name.",
+            "type": "string"
+          },
+          "errors": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "infos": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "module": {
+            "description": "The module that defines the entry.",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "error"
+            ]
+          },
+          "warnings": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "module",
+          "entry",
+          "status",
+          "errors",
+          "warnings",
+          "infos",
+          "dir"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "entries"
+  ],
+  "title": "Ozen build index",
+  "type": "object"
+}

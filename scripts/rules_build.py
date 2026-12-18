@@ -231,6 +231,31 @@ def api_schema(r):
     counted(r, "record-origins", ["python3", "-B", "scripts/check-record-origins.py", "--ozen", OZ, "--schema",
                                   "schemas/result.schema.json", "tests/golden/record"],
             r"^record-origins: ([1-9][0-9]*) outputs, 0 problems, 0 enumeration values unseen$", r"^tests/|^unseen ", ge=20)
+    w = tempfile.mkdtemp()
+    try:
+        samples = built_indexes(w)
+        if r.ge1("samples built", len(samples)):
+            label = "out/index.json of the samples"
+            out = r.last(label, ["python3", "-B", "tools/jsoncheck/validate.py", "--schema", "schemas/index.schema.json",
+                                 w + "/index"], r"^sarif: ([1-9][0-9]*) files, 0 invalid$", r"^invalid: ")
+            m = re.search(r"^sarif: ([0-9]+) files", out, re.M)
+            r.eq(label + ": files", len(samples), m.group(1) if m else None)
+    finally:
+        shutil.rmtree(w, ignore_errors=True)
+
+
+def built_indexes(w):
+    samples = sorted(os.path.dirname(p) for p in glob.glob("samples/*/package.ozen"))
+    os.makedirs(w + "/index")
+    for s in samples:
+        name = os.path.basename(s)
+        copy = os.path.join(w, name)
+        shutil.copytree(s, copy)
+        run([os.path.abspath(OZ), "build"], cwd=copy)
+        index = os.path.join(copy, "out", "index.json")
+        if os.path.isfile(index):
+            shutil.copy(index, os.path.join(w, "index", name + ".json"))
+    return samples
 
 
 def api_estimates_layer(r):
