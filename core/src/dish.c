@@ -677,7 +677,8 @@ value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
   for (uint32_t i = 0; i < nin; i++) {
     info.items[i] = item_nodes[i];
   }
-  if (s->assemble_infos != nullptr && out->irn != 0 && !ozni_table_push(s->assemble_infos, &info, nullptr)) {
+  if (s->plates.assemble_infos != nullptr && out->irn != 0 &&
+      !ozni_table_push(s->plates.assemble_infos, &info, nullptr)) {
     s->c->oom = true;
   }
   value v = {.kind = V_FOOD, .f = out};
@@ -924,13 +925,13 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
         }
       }
     }
-    for (uint32_t j = 0; j < k && s->picks != nullptr; j++) {
+    for (uint32_t j = 0; j < k && s->plates.picks != nullptr; j++) {
       pick_range r = {ir_from[j], ir_to[j], masks[j]};
       if (r.end == r.first && opts[j].kind == V_FOOD) {
         r.first = opts[j].f->ir_from;
         r.end = opts[j].f->ir_to;
       }
-      if (masks[j] != 0 && r.end > r.first && !ozni_table_push(s->picks, &r, nullptr)) {
+      if (masks[j] != 0 && r.end > r.first && !ozni_table_push(s->plates.picks, &r, nullptr)) {
         s->c->oom = true;
       }
     }

@@ -1203,7 +1203,7 @@ static void use_within(sema *s, ozni_index holder, ozni_index name, const value 
       continue;
     }
     use_limit lim = {v->f->irn, q.v.hi, s->eval.file, c, name, holder};
-    if (v->f->irn != 0 && !ozni_table_push(s->use_limits, &lim, nullptr)) {
+    if (v->f->irn != 0 && !ozni_table_push(s->plates.use_limits, &lim, nullptr)) {
       s->c->oom = true;
     }
   }

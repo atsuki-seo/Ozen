@@ -508,15 +508,15 @@ bool ozni_sema_small_tool(sema *s, ozni_index name) {
 }
 
 void ozni_sema_assume_small(sema *s, ozni_index name) {
-  if (s->small_seen == nullptr || s->eval.entry_node == 0) {
+  if (s->plates.small_seen == nullptr || s->eval.entry_node == 0) {
     return;
   }
-  for (ozni_index k = 0; k < ozni_table_count(s->small_seen); k++) {
-    if (*(const ozni_index *)ozni_table_get(s->small_seen, k) == name) {
+  for (ozni_index k = 0; k < ozni_table_count(s->plates.small_seen); k++) {
+    if (*(const ozni_index *)ozni_table_get(s->plates.small_seen, k) == name) {
       return;
     }
   }
-  if (!ozni_table_push(s->small_seen, &name, nullptr)) {
+  if (!ozni_table_push(s->plates.small_seen, &name, nullptr)) {
     s->c->oom = true;
     return;
   }

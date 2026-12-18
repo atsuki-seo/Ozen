@@ -282,8 +282,8 @@ void ozni_sema_ir_json(sema *s, ozni_index name) {
       continue;
     }
     ozni_rat gap = ozni_rat_int(0);
-    for (ozni_index w = 0; s->wave_infos != nullptr && w < ozni_table_count(s->wave_infos); w++) {
-      const wave_info *wi = ozni_table_get(s->wave_infos, w);
+    for (ozni_index w = 0; s->plates.wave_infos != nullptr && w < ozni_table_count(s->plates.wave_infos); w++) {
+      const wave_info *wi = ozni_table_get(s->plates.wave_infos, w);
       gap = wi->irn == k + 1 ? wi->gap : gap;
     }
     ozni_str wn = S(s, node->label);

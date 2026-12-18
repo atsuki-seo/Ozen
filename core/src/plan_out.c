@@ -310,8 +310,8 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o, ozni_buf *b) {
   }
   ozni_buf_puts(b, "]");
   bool any = false;
-  for (ozni_index k = 0; k < ozni_table_count(s->use_limits); k++) {
-    const use_limit *lim = ozni_table_get(s->use_limits, k);
+  for (ozni_index k = 0; k < ozni_table_count(s->plates.use_limits); k++) {
+    const use_limit *lim = ozni_table_get(s->plates.use_limits, k);
     for (uint32_t i = 0; i < p->ntasks; i++) {
       uint32_t r;
       ozni_rat wait;

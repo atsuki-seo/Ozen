@@ -171,11 +171,11 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
     const kentry *e = ozni_table_get(s->config.kentries, k);
     any = any || nd(s, e->kfile, e->knode)->kind == OZNI_N_Vessel;
   }
-  if (!any || nn == 0 || s->vessel_used == nullptr) {
+  if (!any || nn == 0 || s->plates.vessel_used == nullptr) {
     return;
   }
   uint32_t need = str_is(S(s, pn->text), "shared") ? 1 : plate_people(s), got = 0, have = 0;
-  info->first_unit = ozni_table_count(s->plate_units);
+  info->first_unit = ozni_table_count(s->plates.plate_units);
   for (uint32_t i = 0; i < nn; i++) {
     uint32_t from_this = 0;
     for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
@@ -187,18 +187,19 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       uint32_t total =
           ozni_sema_entry_field(s, e, "count", &count) && count.v.lo.den == 1 ? (uint32_t)count.v.lo.num : 1;
       uint32_t *used = nullptr;
-      for (ozni_index u = 0; u + 1 < ozni_table_count(s->vessel_used); u += 2) {
-        if (*(const uint32_t *)ozni_table_get(s->vessel_used, u) == k) {
-          used = ozni_table_at(s->vessel_used, u + 1);
+      for (ozni_index u = 0; u + 1 < ozni_table_count(s->plates.vessel_used); u += 2) {
+        if (*(const uint32_t *)ozni_table_get(s->plates.vessel_used, u) == k) {
+          used = ozni_table_at(s->plates.vessel_used, u + 1);
         }
       }
       if (used == nullptr) {
         uint32_t pair[2] = {k, 0};
-        if (!ozni_table_push(s->vessel_used, &pair[0], nullptr) || !ozni_table_push(s->vessel_used, &pair[1], nullptr)) {
+        if (!ozni_table_push(s->plates.vessel_used, &pair[0], nullptr) ||
+            !ozni_table_push(s->plates.vessel_used, &pair[1], nullptr)) {
           s->c->oom = true;
           return;
         }
-        used = ozni_table_at(s->vessel_used, ozni_table_count(s->vessel_used) - 1);
+        used = ozni_table_at(s->plates.vessel_used, ozni_table_count(s->plates.vessel_used) - 1);
       }
       bool seen = false;
       for (uint32_t j = 0; j < i; j++) {
@@ -210,7 +211,7 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
       have += total;
       while (got < need && *used < total) {
         plate_unit pu = {e->name, ++*used};
-        if (!ozni_table_push(s->plate_units, &pu, nullptr)) {
+        if (!ozni_table_push(s->plates.plate_units, &pu, nullptr)) {
           s->c->oom = true;
         }
         got++;
@@ -274,7 +275,7 @@ static void ir_main_wave(sema *s) {
   ozni_ir_node node = {
       .kind = OZNI_IR_WAVE, .label = pair[0], .wave = s->irb.wave_no, .text = ozni_sema_ir_text(s, &b)};
   wave_info w = {ozni_sema_ir_add(s, node), ozni_rat_int(0)};
-  if (s->wave_infos != nullptr && !ozni_table_push(s->wave_infos, &w, nullptr)) {
+  if (s->plates.wave_infos != nullptr && !ozni_table_push(s->plates.wave_infos, &w, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -315,7 +316,7 @@ static void ir_wave(sema *s, const ozni_node *serve) {
       w.gap = gap.v.lo;
     }
   }
-  if (s->wave_infos != nullptr && !ozni_table_push(s->wave_infos, &w, nullptr)) {
+  if (s->plates.wave_infos != nullptr && !ozni_table_push(s->plates.wave_infos, &w, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -434,8 +435,8 @@ static ozni_qty plate_share(sema *s, const ozni_node *pn) {
 
 void ozni_sema_eval_serve(sema *s, const ozni_node *serve) {
   ozni_index hold = named(s, LANG(HoldsLiquid));
-  if (s->vessel_used != nullptr) {
-    ozni_table_truncate(s->vessel_used, 0);
+  if (s->plates.vessel_used != nullptr) {
+    ozni_table_truncate(s->plates.vessel_used, 0);
   }
   if (ozni_sema_narrating(s)) {
     put_serve_header(s, serve);
@@ -538,7 +539,7 @@ void ozni_sema_eval_serve(sema *s, const ozni_node *serve) {
       ozni_sema_plate_capacities(s, nd(s, s->eval.file, info.items[k]), plated[k], on, &info, per);
     }
     info.irn = ir_plate(s, pn->text, p, on, 0, plated, choices, counts, nplated);
-    if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
+    if (s->plates.plate_infos != nullptr && !ozni_table_push(s->plates.plate_infos, &info, nullptr)) {
       s->c->oom = true;
     }
     ozni_buf_puts(&line, first_item ? "\n" : " }\n");
@@ -599,8 +600,8 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry) {
   if (ann == 0 || s->eval.last.kind != V_FOOD || s->eval.last.f == nullptr) {
     return;
   }
-  if (s->vessel_used != nullptr) {
-    ozni_table_truncate(s->vessel_used, 0);
+  if (s->plates.vessel_used != nullptr) {
+    ozni_table_truncate(s->plates.vessel_used, 0);
   }
   ir_main_wave(s);
   food *plated[1] = {s->eval.last.f};
@@ -613,7 +614,7 @@ void ozni_sema_wrap_plate(sema *s, ozni_index file, ozni_index entry) {
   allocate_vessels(s, nd(s, file, ann), 0, &carrier, &info);
   info.irn =
       ir_plate(s, ozni_sema_intern(s, "perPerson", 9), ann, 0, nd(s, file, ann)->first, plated, nullptr, nullptr, 1);
-  if (s->plate_infos != nullptr && !ozni_table_push(s->plate_infos, &info, nullptr)) {
+  if (s->plates.plate_infos != nullptr && !ozni_table_push(s->plates.plate_infos, &info, nullptr)) {
     s->c->oom = true;
   }
 }

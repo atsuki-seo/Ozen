@@ -193,20 +193,20 @@ bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *
 
 static bool plate_tables(sema *s) {
   ozni_arena *a = s->c->arena;
-  s->plate_infos = ozni_table_new(a, sizeof(plate_info));
-  s->use_limits = ozni_table_new(a, sizeof(use_limit));
-  s->assemble_infos = ozni_table_new(a, sizeof(plate_info));
-  s->plate_units = ozni_table_new(a, sizeof(plate_unit));
-  s->wave_infos = ozni_table_new(a, sizeof(wave_info));
-  s->vessel_used = ozni_table_new(a, sizeof(uint32_t));
-  return s->plate_infos != nullptr && s->use_limits != nullptr && s->plate_units != nullptr &&
-         s->wave_infos != nullptr && s->vessel_used != nullptr && s->assemble_infos != nullptr;
+  s->plates.plate_infos = ozni_table_new(a, sizeof(plate_info));
+  s->plates.use_limits = ozni_table_new(a, sizeof(use_limit));
+  s->plates.assemble_infos = ozni_table_new(a, sizeof(plate_info));
+  s->plates.plate_units = ozni_table_new(a, sizeof(plate_unit));
+  s->plates.wave_infos = ozni_table_new(a, sizeof(wave_info));
+  s->plates.vessel_used = ozni_table_new(a, sizeof(uint32_t));
+  return s->plates.plate_infos != nullptr && s->plates.use_limits != nullptr && s->plates.plate_units != nullptr &&
+         s->plates.wave_infos != nullptr && s->plates.vessel_used != nullptr && s->plates.assemble_infos != nullptr;
 }
 
 bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
   const ozni_module *m = mod_at(s, mi);
   const ozni_node *n = nd(s, m->file, d->node);
-  if (s->plate_infos == nullptr && !plate_tables(s)) {
+  if (s->plates.plate_infos == nullptr && !plate_tables(s)) {
     s->c->oom = true;
     return false;
   }
@@ -220,8 +220,8 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
   }
   s->eval.entry_file = m->file;
   s->eval.entry_node = d->node;
-  s->small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->picks = ozni_table_new(s->c->arena, sizeof(pick_range));
+  s->plates.small_seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->plates.picks = ozni_table_new(s->c->arena, sizeof(pick_range));
   s->eval.scope = ozni_table_new(s->c->arena, sizeof(binding));
   if (s->eval.scope == nullptr) {
     s->c->oom = true;

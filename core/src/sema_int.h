@@ -303,6 +303,17 @@ typedef struct sema_requests {
   uint32_t flow_request;
 } sema_requests;
 
+typedef struct sema_plates {
+  ozni_table *plate_infos;
+  ozni_table *plate_units;
+  ozni_table *assemble_infos;
+  ozni_table *wave_infos;
+  ozni_table *vessel_used;
+  ozni_table *use_limits;
+  ozni_table *picks;
+  ozni_table *small_seen;
+} sema_plates;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -319,6 +330,7 @@ typedef struct sema {
   sema_ir irb;
   sema_record recs;
   sema_requests asks;
+  sema_plates plates;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
@@ -326,16 +338,8 @@ typedef struct sema {
   ozni_table *wrules;
   ozni_table *wmarks;
   ozni_table *wnodes;
-  ozni_table *picks;
-  ozni_table *small_seen;
-  ozni_table *plate_infos;
-  ozni_table *use_limits;
-  ozni_table *plate_units;
-  ozni_table *wave_infos;
-  ozni_table *vessel_used;
   bool alt_assigned;
   uint32_t alt_diners;
-  ozni_table *assemble_infos;
   bool attend;
   bool until_unknown;
   bool until_pending;

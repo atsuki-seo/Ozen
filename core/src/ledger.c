@@ -344,7 +344,7 @@ void ozni_sema_plate_capacities(sema *s, const ozni_node *item, const food *f, o
   const kentry *done[16];
   uint32_t ndone = 0;
   for (uint32_t u = 0; u < info->nunits && ndone < 16; u++) {
-    const plate_unit *pu = ozni_table_get(s->plate_units, info->first_unit + u);
+    const plate_unit *pu = ozni_table_get(s->plates.plate_units, info->first_unit + u);
     for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
       const kentry *e = ozni_table_get(s->config.kentries, k);
       bool seen = e->name != pu->entry;
