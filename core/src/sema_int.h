@@ -517,13 +517,8 @@ ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
-value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
-                        uint32_t np);
-bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
-                       uint32_t np);
-uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap);
-void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index anode, const act_ref *vars,
-                           uint32_t nv, const value *params, const ozni_index *pnames, uint32_t np);
+value ozni_sema_make_tuple(sema *s, ozni_index ref, food *const *outs, uint32_t n);
+value ozni_sema_eval(sema *s, ozni_index node);
 void ozni_sema_eval_block(sema *s, ozni_index block);
 uint8_t ozni_sema_annotation_timing(sema *s, ozni_index file, ozni_index annotation, ozni_rat *limit, ozni_index *on);
 uint8_t ozni_sema_timing_of(sema *s, ozni_index file, ozni_index holder, ozni_rat *limit, ozni_index *on);
@@ -755,6 +750,22 @@ void ozni_sema_report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni
                             uint32_t end, bool once);
 bool ozni_sema_pickable(sema *s, ozni_index name);
 void ozni_sema_setup_configs(sema *s);
+
+/* require.c */
+value ozni_sema_eval_in(sema *s, ozni_index file, ozni_index node, const value *params, const ozni_index *pnames,
+                        uint32_t np);
+bool ozni_sema_req_met(sema *s, ozni_index rfile, ozni_index rnode, const value *params, const ozni_index *pnames,
+                       uint32_t np);
+uint32_t ozni_sema_variant_list(sema *s, ozni_index afile, ozni_index anode, act_ref *out, uint32_t cap);
+uint32_t ozni_sema_duration_params(sema *s, ozni_index afile, ozni_index anode, const ozni_index *pnames, uint32_t np);
+void ozni_sema_wash_record(sema *s, ozni_index irn, ozni_index afile, ozni_index anode, const act_ref *vars,
+                           uint32_t nv, const value *params, const ozni_index *pnames, uint32_t np);
+void ozni_sema_note_requirements(sema *s, ozni_index file, const ozni_node *call, ozni_index afile, ozni_index anode,
+                                 const value *params, const ozni_index *pnames, uint32_t np);
+value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_index anode, ozni_index output,
+                        const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np,
+                        const value *shown, uint32_t nshown, const ozni_index *shown_names, ozni_index file,
+                        const ozni_node *call);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
