@@ -746,6 +746,37 @@ one job are gone, so plans E and F change one place where they would have change
   parent's `check-layers.py`: 37 of 62 fail (it reads a `part:` line as a file, so every fixture is malformed and
   the cases that want malformed lines pass there; the cases `parts-twice`, `parts-no-struct`, `parts-none-listed`
   and `parts-layer-unknown` therefore want exactly one malformed line).
+- **Found by P3-5.** The six functions over 250 lines at P3-4's end (`G-CS-SHAPE` `c` 6) were cut one commit each,
+  every stage a `static` function of the same file and every commit at `G-CS-SAME` `compare: 2922 contexts, 87271
+  runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; no cut was undone. The statements moved unchanged but for the
+  outputs a stage returns or writes through a pointer, and each stage keeps the order of the arena's allocations and
+  of the diagnostics. `ozni_sema_call_action` (`call.c`, 460 lines, now 88) reads as `collect_params`, `bind_args`,
+  `fill_defaults`, `refuse_unfit`, `check_dry_dims`, `combine_lists`, `check_food_args`, `check_quantities`,
+  `call_steps`, `consume_inputs`, `output_type`, `typed_output`, `apply_until_arg`, `apply_written_times`,
+  `held_before`, `note_unstated` and `mark_held` (a stage first named `time_heating` failed
+  `G-CORE-ESTIMATES-SEPARATE`, whose word `heating` the check's files may not name). `ozni_sema_eval_make` (`dish.c`,
+  287, now 53): `refuse_uncallable`, `recipe_params`, `bind_make_args`, `serve_everyone`, `eval_recipe_body`,
+  `made_portions` and `made_food`. `ozni_sema_ir_json` (`ir_out.c`, 264, now 15): `put_json_nodes` (one node
+  through `put_json_inputs`, `put_json_marks`, `put_json_variants`, `meta_of`, `put_json_meta`, `put_json_group` and
+  `put_json_notes`), `put_json_waves`, `put_json_choices` and `put_json_ingredients`. `ozni_sema_schedule_json`
+  (`plan_out.c`, 299, now 27): `put_json_rules`, `put_json_waves`, `put_json_dishes`, `put_json_resources`,
+  `put_json_task` (with `put_json_task_uses`), `put_json_extra`, `put_json_holds` and `put_json_limits`. `run`
+  (`sched.c`, 271, now 56): `alloc_state`, `rank_tasks`, `reset_state`, and in each round `collect_ready`,
+  `order_ready`, `place_task` for each ready task and `next_time`. `schedule_steps` (`plan.c`, 593, now 84): the
+  tables and arrays the plan is built in travel together as one `static` struct of `plan.c`, `plan_build`, which the
+  building stages take (`alloc_build`, `add_kitchen_units`, `count_cooks`, `cleanup_kind_of`, `make_tasks` with
+  `add_alts`, `add_req_groups`, `add_marks`, `add_deps` and `merge_cut`, `link_continuations`, `make_dirts`,
+  `copy_tables`); the stages after the plan is made take the schedule too (`name_waves`, `mark_warm_holds`,
+  `plan_best`, `report_use_limits`, `collect_holds`, `report_hold_capacity`, `report_critical_path`). The longest
+  stage is `bind_make_args` (112 lines); the longest bodies of `core/src` are now `decl` (`parse.c`, 211) and
+  `cleanup` (`sched.c`, 206), which D11 leaves. S36's break as §5.3 writes it does not fail: `bind_args` and
+  `fill_defaults` joined into one body give 112 lines, under 250 (`shape: 0 0 0 0 0 7 0 0 0 0`); the parent's
+  `call.c` put back in the working tree gives `shape: 0 0 1 0 0 7 0 0 0 0`, and `HEAD`'s again `0`, so S36's row
+  needs the break "put back the parent's `ozni_sema_call_action`" (or join its stages until the body passes 250).
+  After P3-5: `G-CS-SHAPE` `shape: 0 0 0 0 0 7 0 0 0 0`; `G-CS-EXTERN` `extern: 447 functions, 1 only in their own
+  file` (still `ozni_sema_limit_diag_at`, P5-3's); `G-CS-SURFACE` `surface: 0 0 0 0 0`; `G-CORE-LAYERS` `layers: 93
+  files, 4562 edges, 0 findings, 0 malformed`; `G-CS-TIME` `speed: 3 items, 0 failed`. The sizes: `call.c` 927 lines,
+  `dish.c` 1,080, `ir_out.c` 465, `plan_out.c` 671, `sched.c` 1,461, `plan.c` 1,490.
 - **Found by P3-4.** The checks that followed the schedule in `eval_entry` (`ozni_sema_wrap_entry`,
   `ozni_sema_no_plating`, `ozni_sema_level_assumptions`, `ozni_sema_finish_entry`) narrate and report diagnostics
   only. They make no estimate request, add no unstated time, tick no step and do not set `limit_hit`, and the second
@@ -1546,7 +1577,7 @@ files and parts are the concerns a reader looks for.
 | S34 | data | `G-CORE-LAYERS`; case `ask-out-gone-ok` | keep the `out` pattern after `outputs` is opaque | P3-1 |
 | S35 | order | `G-CS-ORDER` | call `ozni_sema_level_assumptions` after the schedule | P3-4 |
 | S35 | path | `G-CS-ORDER` (`unknown:`, the buffer writes) | gather the outputs into a new `static` helper of `run.c`; write the heading before the checks | P3-4 |
-| S36 | boundary | `G-CS-SHAPE` `c` | join two stages of `call_action` back into one | P3-5 |
+| S36 | boundary | `G-CS-SHAPE` `c` | join the stages of `ozni_sema_call_action` back until its body passes 250 lines (two joined make 112; P3-5) | P3-5 |
 | S37 | normal | the keys' harness, `G-CS-SAME`, `G-CS-SHAPE` `f` | leave the arguments out of the cut's key | P4-1 |
 | S38 | boundary | pin `sched/cut-key-long` | drop the 512-byte condition | P4-1 |
 | S39 | normal | the keys' harness (the burner), `G-CS-SAME`, `G-CS-SHAPE` `f`, `G-CORE-LANG-ITEMS` | compare the mode with `oven` | P4-1 |
