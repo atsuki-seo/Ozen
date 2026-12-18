@@ -17,4 +17,4 @@ want "$(cat out.txt)" "" "output of --estimates perhaps"
 grep -q '^usage: ' err.txt || fail "--estimates perhaps prints no usage"
 "$ozen" check rice.ozen --estimates > out.txt 2> err.txt
 want "$?" 2 "status of --estimates without a value"
-grep -q '^usage: ' err.txt || fail "--estimates without a value prints no usage"
+want "$(cat err.txt)" "cli: --estimates needs a value" "--estimates without a value"
