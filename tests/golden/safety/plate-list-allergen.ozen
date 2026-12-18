@@ -1,0 +1,31 @@
+// args: check --entry lunchList --options wheatFree
+// args: check --entry lunchList --options wheatFree --allow type
+// args: check --entry lunchTuple --options wheatFree
+// args: check --entry lunchTuple --options wheatFree --allow type
+// args: check --entry lunchPlain --options wheatFree --allow type
+menu lunchList(people: 2) {
+  let bread = buy Naan 1 pcs
+  let greens = buy Cabbage 100 g
+  let both = [bread, greens]
+  serve main {
+    plate perPerson on Donburi { both }
+  }
+}
+menu lunchTuple(people: 2) {
+  let bread = buy Naan 2 pcs
+  let halves = split(bread, 1 pcs)
+  serve main {
+    plate perPerson on Donburi { halves }
+  }
+}
+menu lunchPlain(people: 2) {
+  let greens = buy Cabbage 100 g
+  let cucumbers = buy Cucumber 100 g
+  let both = [greens, cucumbers]
+  serve main {
+    plate perPerson on Donburi { both }
+  }
+}
+options wheatFree {
+  diners: [Diner {}, Diner { allergies: [wheat] }]
+}

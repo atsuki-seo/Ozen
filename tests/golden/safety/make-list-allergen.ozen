@@ -1,0 +1,57 @@
+// args: check --entry lunchMade --options wheatFree
+// args: check --entry lunchMade --options wheatFree --allow type
+// args: check --entry lunchTyped --options wheatFree
+// args: check --entry lunchTyped --options wheatFree --allow type
+// args: debug ir --entry lunchMade --options wheatFree
+// args: check --entry lunchGreens --options wheatFree --allow type
+recipe twoThings {
+  ingredients {
+    naan: 1 pcs
+    cabbage: 100 g
+  }
+  let torn = cut(naan, style: slice)
+  let leaf = cut(cabbage, style: slice)
+  let pair = [torn, leaf]
+}
+recipe twoTyped -> Food {
+  ingredients {
+    naan: 1 pcs
+    cabbage: 100 g
+  }
+  let torn = cut(naan, style: slice)
+  let leaf = cut(cabbage, style: slice)
+  let pair = [torn, leaf]
+}
+recipe greensOnBoard {
+  ingredients {
+    naan: 1 pcs
+    cabbage: 100 g
+    cucumber: 100 g
+  }
+  let torn = cut(naan, style: slice)
+  discard(torn)
+  let leaf = cut(cabbage, style: slice)
+  let sticks = cut(cucumber, style: slice)
+  let pair = [leaf, sticks]
+}
+menu lunchMade(people: 2) {
+  let both = make twoThings
+  serve main {
+    plate perPerson on Donburi { both }
+  }
+}
+menu lunchTyped(people: 2) {
+  let both = make twoTyped
+  serve main {
+    plate perPerson on Donburi { both }
+  }
+}
+menu lunchGreens(people: 2) {
+  let greens = make greensOnBoard
+  serve main {
+    plate perPerson on Donburi { greens }
+  }
+}
+options wheatFree {
+  diners: [Diner {}, Diner { allergies: [wheat] }]
+}

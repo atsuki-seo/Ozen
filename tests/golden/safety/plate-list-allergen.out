@@ -1,0 +1,26 @@
+info ASM004 unlimitedEquipment plate-list-allergen.ozen:6:6-6:15: unlimited equipment
+info ASM007 provisionalValue plate-list-allergen.ozen:11:5-11:40 args=["plate"]: provisional value
+error SAF004 allergen plate-list-allergen.ozen:11:5-11:40 args=["wheat", "both"]: allergen
+error TYP015 type plate-list-allergen.ozen:11:34-11:38 args=["Food", "List"]: type
+result error errors=2 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment plate-list-allergen.ozen:6:6-6:15: unlimited equipment
+info ASM007 provisionalValue plate-list-allergen.ozen:11:5-11:40 args=["plate"]: provisional value
+error SAF004 allergen plate-list-allergen.ozen:11:5-11:40 args=["wheat", "both"]: allergen
+result error errors=1 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment plate-list-allergen.ozen:14:6-14:16: unlimited equipment
+info ASM007 provisionalValue plate-list-allergen.ozen:18:5-18:42 args=["plate"]: provisional value
+error SAF004 allergen plate-list-allergen.ozen:18:5-18:42 args=["wheat", "halves"]: allergen
+error TYP015 type plate-list-allergen.ozen:18:34-18:40 args=["Food", "Tuple"]: type
+result error errors=2 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment plate-list-allergen.ozen:14:6-14:16: unlimited equipment
+info ASM007 provisionalValue plate-list-allergen.ozen:18:5-18:42 args=["plate"]: provisional value
+error SAF004 allergen plate-list-allergen.ozen:18:5-18:42 args=["wheat", "halves"]: allergen
+result error errors=1 warnings=0 infos=2
+exit 1
+info ASM004 unlimitedEquipment plate-list-allergen.ozen:21:6-21:16: unlimited equipment
+info ASM007 provisionalValue plate-list-allergen.ozen:26:5-26:40 args=["plate"]: provisional value
+result ok errors=0 warnings=0 infos=2
+exit 0
