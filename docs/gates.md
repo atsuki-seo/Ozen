@@ -20,7 +20,9 @@ process:
   `ci.yml` and the newest `v*` tag before `HEAD`. It runs each new test first at the end of
   that range, and a test that does not pass there is `cannot run`, not red; a test that a
   later commit of the range removed is `gone`, neither run nor counted, and a renamed test is
-  not a new one. A commit whose test cannot fail first is a line
+  not a new one. A line that a commit adds to `tests/cli/flag-cases.tsv` is a new test of its
+  own: it runs alone, as `tests/cli/flag-matrix.sh OZEN TABLE` with a table of that line; an
+  `n/a` line and a line moved within the table are not new tests. A commit whose test cannot fail first is a line
   `SHA cannot fail first because REASON` of `scripts/red-first-exceptions.txt`, with the full
   SHA and a reason of at least 6 words.
   `scripts/check-red-first.sh --lint` (`G-REPO-EXCEPTIONS`, a lint goal of both tiers)
