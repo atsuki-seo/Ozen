@@ -80,6 +80,17 @@ def verdict_sarif(doc):
     return status, sorted(diags, key=str)
 
 
+def without_entry(args):
+    out, i = [], 0
+    while i < len(args):
+        if args[i] == "--entry":
+            i += 2
+            continue
+        out.append(args[i])
+        i += 1
+    return out
+
+
 def run(ozen, cwd, argv, timeout):
     p = subprocess.run([ozen, *argv], cwd=cwd, capture_output=True, text=True, timeout=timeout)
     return p.returncode, p.stdout
@@ -132,7 +143,8 @@ def one(ozen, kinds, path, args, timeout):
             entry = built.get("entry")
             if not entry:
                 continue
-            code, out = run(ozen, cwd, ["check", *args, "--format", "json", "--entry", entry, name], timeout)
+            code, out = run(ozen, cwd, ["check", *without_entry(args), "--format", "json", "--entry", entry, name],
+                            timeout)
             runs += 1
             try:
                 want = verdict_json(json.loads(out))
