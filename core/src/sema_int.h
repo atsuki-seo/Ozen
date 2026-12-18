@@ -505,6 +505,23 @@ typedef struct list_item {
   bool reported;
 } list_item;
 
+typedef enum sort_kind : uint8_t {
+  SORT_NONE,
+  SORT_FOOD,
+  SORT_QTY,
+  SORT_ENUM,
+  SORT_EQUIPMENT,
+  SORT_FOODS,
+  SORT_LIST,
+  SORT_VALUE
+} sort_kind;
+
+typedef struct sort {
+  sort_kind kind;
+  ozni_index efile, enode;
+  bool optional;
+} sort;
+
 /* sema.c */
 ozni_str ozni_sema_after_head(ozni_str x, const char *name, char open);
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
@@ -766,6 +783,21 @@ value ozni_sema_butcher(sema *s, const ozni_node *act, ozni_index afile, ozni_in
                         const value *params, const ozni_index *pnames, const ozni_index *pnodes, uint32_t np,
                         const value *shown, uint32_t nshown, const ozni_index *shown_names, ozni_index file,
                         const ozni_node *call);
+
+/* call.c */
+bool ozni_sema_in_recipe_body(const sema *s);
+sort ozni_sema_type_sort(sema *s, ozni_index tfile, ozni_index type, bool runnable);
+const char *ozni_sema_kind_word(vkind k);
+bool ozni_sema_value_name(const sema *s, ozni_index name);
+bool ozni_sema_definition_name(sema *s, ozni_index file, ozni_index node, ozni_index *df, ozni_index *dn);
+const char *ozni_sema_found_word(sema *s, ozni_index file, ozni_index node, const value *v);
+void ozni_sema_mention(const value *v);
+void ozni_sema_refuse(const sema *s, const value *v);
+void ozni_sema_sort_error(sema *s, sort want, ozni_index file, ozni_index node, const char *found);
+bool ozni_sema_foods_fit(sema *s, ozni_index file, ozni_index node, const value *v);
+bool ozni_sema_sort_fits(sema *s, sort want, ozni_index file, ozni_index node, const value *v);
+bool ozni_sema_one_fits(sema *s, sort_kind want, ozni_index node, const value *v);
+value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_index afile, ozni_index anode);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
