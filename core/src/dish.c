@@ -316,7 +316,7 @@ static value made_list(sema *s, ozni_index ref, food *const *outs, uint32_t n) {
 }
 
 value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
-  ozni_index ir_from = ozni_table_count(s->ir.nodes);
+  ozni_index ir_from = ozni_table_count(s->irb.graph.nodes);
   bool assigned = s->alt_assigned && s->eval.dry == 0;
   uint32_t diners = s->alt_diners;
   if (s->eval.dry == 0) {
@@ -489,8 +489,8 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
     set[k] = true;
   }
   saved_entry saved = ozni_sema_save_entry(s);
-  ozni_table *outer_allergens = s->allergens;
-  s->allergens = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  ozni_table *outer_allergens = s->irb.allergens;
+  s->irb.allergens = ozni_table_new(s->c->arena, sizeof(ozni_index));
   ozni_index outer_trail = s->eval.trail, via = 0;
   if (ozni_table_push(s->c->trails, &(ozni_trail){{s->eval.file, mk->span.start, mk->span.end}, s->eval.trail}, &via)) {
     s->eval.trail = via + 1;
@@ -545,8 +545,8 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
   ozni_sema_restore_entry(s, &saved);
   bool missed = s->eval.kitchen_missed;
   s->eval.kitchen_missed = outer_missed || missed;
-  ozni_table *made_allergens = s->allergens;
-  s->allergens = outer_allergens;
+  ozni_table *made_allergens = s->irb.allergens;
+  s->irb.allergens = outer_allergens;
   ozni_index action = ozni_sema_prefixed(s, "make ", rec->text);
   bool foods = last.kind == V_LIST && last.items != nullptr && ozni_table_count(last.items) > 0;
   for (ozni_index k = 0; foods && k < ozni_table_count(last.items); k++) {
@@ -577,7 +577,7 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
     ozni_index ref = ozni_sema_record_step(s, action, shown, nshown, shown_names, nullptr, outs, n);
     for (uint32_t k = 0; k < n; k++) {
       outs[k]->ir_from = ir_from;
-      outs[k]->ir_to = ozni_table_count(s->ir.nodes);
+      outs[k]->ir_to = ozni_table_count(s->irb.graph.nodes);
     }
     return foods ? made_list(s, ref, outs, n) : ozni_sema_make_tuple(s, ref, outs, n);
   }
@@ -602,7 +602,7 @@ value ozni_sema_eval_make(sema *s, const ozni_node *mk) {
   value out = {.kind = V_FOOD, .f = o};
   out.ref = ozni_sema_record_step(s, action, shown, nshown, shown_names, o, nullptr, 0);
   o->ir_from = ir_from;
-  o->ir_to = ozni_table_count(s->ir.nodes);
+  o->ir_to = ozni_table_count(s->irb.graph.nodes);
   return out;
 }
 
@@ -647,8 +647,8 @@ value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at) {
   ozni_ir_node node = {.kind = OZNI_IR_OP,
                        .label = ozni_sema_intern(s, "assemble", 8),
                        .ninputs = nin,
-                       .first_input = ozni_table_count(s->ir.inputs),
-                       .first_req = ozni_table_count(s->ir.reqs),
+                       .first_input = ozni_table_count(s->irb.graph.inputs),
+                       .first_req = ozni_table_count(s->irb.graph.reqs),
                        .file = s->eval.file,
                        .src = at};
   ozni_buf b = {.a = s->c->allocator};
@@ -883,11 +883,11 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
       diag_node(s, OZNI_D_ASM_evenChoice, s->eval.file, n, args, 2);
     }
   }
-  ozni_index start = ozni_table_count(s->ir.nodes);
+  ozni_index start = ozni_table_count(s->irb.graph.nodes);
   bool made[16];
   for (uint32_t j = 0; j < k; j++) {
     made[j] = people == 0 || counts[j] != 0;
-    ir_from[j] = ir_to[j] = ozni_table_count(s->ir.nodes);
+    ir_from[j] = ir_to[j] = ozni_table_count(s->irb.graph.nodes);
     opts[j] = unknown();
     if (!made[j]) {
       s->eval.dry = 1;
@@ -902,7 +902,7 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
     s->alt_diners = counts[j];
     opts[j] = ozni_sema_eval(s, onodes[j]);
     s->alt_assigned = false;
-    ir_to[j] = ozni_table_count(s->ir.nodes);
+    ir_to[j] = ozni_table_count(s->irb.graph.nodes);
     if (opts[j].kind != V_FOOD && !ozni_sema_one_fits(s, SORT_FOOD, onodes[j], &opts[j])) {
       ozni_sema_mention(&opts[j]);
     }
@@ -935,8 +935,8 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
       }
     }
   }
-  if (s->choices != nullptr) {
-    choice ch = {start, n->text, ozni_table_count(s->choice_opts), 0};
+  if (s->irb.choices != nullptr) {
+    choice ch = {start, n->text, ozni_table_count(s->irb.choice_opts), 0};
     for (uint32_t j = 0; j < k; j++) {
       const ozni_node *on = nd(s, s->eval.file, onodes[j]);
       ozni_index lab = on->first != 0 ? nd(s, s->eval.file, on->first)->text : 0;
@@ -950,12 +950,12 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
       }
       if (made[j]) {
         ch.nopts++;
-        if (!ozni_table_push(s->choice_opts, &co, nullptr)) {
+        if (!ozni_table_push(s->irb.choice_opts, &co, nullptr)) {
           s->c->oom = true;
         }
       }
     }
-    if (!ozni_table_push(s->choices, &ch, nullptr)) {
+    if (!ozni_table_push(s->irb.choices, &ch, nullptr)) {
       s->c->oom = true;
     }
   }
@@ -963,7 +963,7 @@ value ozni_sema_eval_choose(sema *s, const ozni_node *n) {
   value out = {.kind = V_CHOICE,
                .ref = ozni_sema_step_ref(s),
                .items = ozni_table_new(s->c->arena, sizeof(chosen)),
-               .choice = ++s->choice_no};
+               .choice = ++s->irb.choice_no};
   if (out.items == nullptr) {
     s->c->oom = true;
     return unknown();

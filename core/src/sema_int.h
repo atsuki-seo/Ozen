@@ -268,6 +268,28 @@ typedef struct sema_config {
   int level;
 } sema_config;
 
+typedef struct sema_ir {
+  ozni_ir graph;
+  ozni_index ir_base;
+  uint32_t ir_count;
+  ozni_table *ir_meta;
+  ozni_table *ir_args;
+  ozni_table *ir_groups;
+  ozni_table *choices;
+  ozni_table *choice_opts;
+  uint32_t choice_no;
+  ozni_table *decl_ings;
+  ozni_index group_key;
+  uint32_t wave_no;
+  ozni_table *wave_names;
+  ozni_index ir_call_file;
+  ozni_index ir_call_node;
+  ozni_table *allergens;
+  ozni_table *until_marks;
+  ozni_table *cont_marks;
+  ozni_table *time_slots;
+} sema_ir;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -281,6 +303,7 @@ typedef struct sema {
   sema_eval eval;
   sema_units unitset;
   sema_config config;
+  sema_ir irb;
   struct sema_outputs *outputs;
   struct sema_sched *sched;
   struct sema_estimates *settled;
@@ -289,35 +312,19 @@ typedef struct sema {
   ozni_index stmt_file;
   ozni_index stmt_node;
   ozni_table *stmt_counts;
-  ozni_ir ir;
-  ozni_index ir_base;
-  uint32_t wave_no;
-  ozni_table *wave_names;
-  uint32_t ir_count;
-  ozni_index ir_call_file;
-  ozni_index ir_call_node;
   ozni_table *wrules;
   ozni_table *wmarks;
   ozni_table *wnodes;
   ozni_table *picks;
-  ozni_table *allergens;
   ozni_table *small_seen;
   ozni_table *plate_infos;
   ozni_table *use_limits;
   ozni_table *plate_units;
   ozni_table *wave_infos;
   ozni_table *vessel_used;
-  ozni_table *ir_meta;
-  ozni_table *ir_args;
-  ozni_table *choices;
-  ozni_table *choice_opts;
-  uint32_t choice_no;
   bool alt_assigned;
   uint32_t alt_diners;
   ozni_table *assemble_infos;
-  ozni_table *ir_groups;
-  ozni_table *decl_ings;
-  ozni_index group_key;
   bool attend;
   bool until_unknown;
   bool until_pending;
@@ -329,13 +336,10 @@ typedef struct sema {
   const food *req_missing;
   ozni_table *est_requests;
   ozni_table *unstated_times;
-  ozni_table *time_slots;
   ozni_index until_axis;
   ozni_index until_value;
   ozni_index until_text;
   ozni_index until_food;
-  ozni_table *until_marks;
-  ozni_table *cont_marks;
   ozni_index vessel_file;
   ozni_index vessel_node;
   uint8_t vessel_note;

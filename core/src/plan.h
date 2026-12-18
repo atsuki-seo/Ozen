@@ -78,7 +78,7 @@ static inline const char *clean_word(uint8_t level) { return LANG_NTH(cleaning, 
 static inline const sched_unit *unit_at(const sched_out *o, uint32_t u) { return ozni_table_get(o->units, u); }
 
 static inline const ozni_ir_node *task_node(const sema *s, const sched_out *o, uint32_t i) {
-  return ozni_table_get(s->ir.nodes, s->ir_base + o->node_of[i]);
+  return ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + o->node_of[i]);
 }
 
 ozni_str ozni_sema_dirt_text(sema *s, const sched_out *o, uint32_t dirt);

@@ -89,12 +89,12 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o, ozni_buf *b) {
   for (uint32_t i = 0; i < p->ntasks; i++) {
     const ozni_ir_node *node = task_node(s, o, i);
     const plate_info *pi =
-        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->irb.ir_base + o->node_of[i] + 1) : nullptr;
     bool limited = pi != nullptr && (pi->timing == TIMING_WITHIN ||
                                      (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0));
     for (uint32_t j = 0; limited && j < node->ninputs; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? o->task_of[src - 1 - s->ir_base] : UINT32_MAX;
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + j))->node;
+      uint32_t r = src > s->irb.ir_base ? o->task_of[src - 1 - s->irb.ir_base] : UINT32_MAX;
       if (r == UINT32_MAX) {
         continue;
       }
@@ -300,7 +300,7 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o, ozni_buf *b) {
     ozni_buf_json(b, item.p, item.len);
     ozni_buf_puts(b, ",\"node\":");
     if (hd->irn != 0) {
-      ozni_buf_putu(b, ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, hd->irn - 1))->number);
+      ozni_buf_putu(b, ((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, hd->irn - 1))->number);
     } else {
       ozni_buf_puts(b, "null");
     }
@@ -436,7 +436,7 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
     const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
     uint32_t vindex = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt + t->chosen);
     const ozni_ir_variant *var =
-        vindex != UINT32_MAX ? ozni_table_get(s->ir.variants, node->first_variant + vindex) : nullptr;
+        vindex != UINT32_MAX ? ozni_table_get(s->irb.graph.variants, node->first_variant + vindex) : nullptr;
     if (var != nullptr) {
       ozni_str vn = S(s, var->name);
       ozni_buf_puts(b, "/");
@@ -472,11 +472,11 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
 
 static ozni_index root_label(const sema *s, ozni_index irn) {
   for (uint32_t guard = 0; irn != 0 && guard < 1000; guard++) {
-    const ozni_ir_node *node = ozni_table_get(s->ir.nodes, irn - 1);
+    const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, irn - 1);
     if ((node->kind != OZNI_IR_OP && node->kind != OZNI_IR_CHOOSE) || node->ninputs == 0) {
       return node->label;
     }
-    irn = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input))->node;
+    irn = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input))->node;
   }
   return 0;
 }
@@ -530,13 +530,13 @@ void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name) {
       ozni_str label = S(s, node->kind == OZNI_IR_PLATE ? named(s, LANG(plate)) : node->label);
       ozni_buf_json(b, label.p, label.len);
       const ir_meta *meta = nullptr;
-      for (ozni_index m = 0; s->ir_meta != nullptr && m < ozni_table_count(s->ir_meta); m++) {
-        const ir_meta *mm = ozni_table_get(s->ir_meta, m);
-        meta = mm->irn == s->ir_base + o->node_of[i] + 1 ? mm : meta;
+      for (ozni_index m = 0; s->irb.ir_meta != nullptr && m < ozni_table_count(s->irb.ir_meta); m++) {
+        const ir_meta *mm = ozni_table_get(s->irb.ir_meta, m);
+        meta = mm->irn == s->irb.ir_base + o->node_of[i] + 1 ? mm : meta;
       }
       ozni_buf_puts(b, ",\"args\":[");
       for (uint32_t a = 0; meta != nullptr && a < meta->nargs; a++) {
-        const ir_arg *arg = ozni_table_get(s->ir_args, meta->first_arg + a);
+        const ir_arg *arg = ozni_table_get(s->irb.ir_args, meta->first_arg + a);
         ozni_str an = S(s, arg->name), av = S(s, arg->value);
         ozni_buf_puts(b, a == 0 ? "{\"name\":" : ",{\"name\":");
         ozni_buf_json(b, an.p, an.len);
@@ -546,7 +546,7 @@ void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name) {
       }
       ozni_buf_puts(b, "],\"foods\":[");
       for (uint32_t f = 0; f < node->ninputs; f++) {
-        const ozni_ir_input *in = ozni_table_get(s->ir.inputs, node->first_input + f);
+        const ozni_ir_input *in = ozni_table_get(s->irb.graph.inputs, node->first_input + f);
         ozni_str fl = S(s, root_label(s, in->node));
         ozni_buf_puts(b, f == 0 ? "" : ",");
         ozni_buf_json(b, fl.p, fl.len);

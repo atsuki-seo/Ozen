@@ -225,7 +225,7 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
   step_load(s, params, np, false, false, &req->volume);
   step_load(s, params, np, true, false, &req->subject);
   step_load(s, params, np, false, true, &req->mass);
-  if (s->config.knode == 0 || s->ir_call_node == 0) {
+  if (s->config.knode == 0 || s->irb.ir_call_node == 0) {
     return;
   }
   for (ozni_index k = 0; k < ozni_table_count(s->config.kentries); k++) {
@@ -243,11 +243,11 @@ void ozni_sema_step_load(sema *s, const value *params, uint32_t np, ozni_ir_req 
     if (by_mass ? req->mass.whole : only ? req->subject.whole : req->volume.whole) {
       return;
     }
-    const ozni_node *at = nd(s, s->ir_call_file, s->ir_call_node);
+    const ozni_node *at = nd(s, s->irb.ir_call_file, s->irb.ir_call_node);
     for (uint32_t p = 0, seen = 0; p < np && (seen == 0 || !only); p++) {
       if (params[p].kind == V_FOOD && params[p].f != nullptr) {
         ozni_index saved = s->eval.file;
-        s->eval.file = s->ir_call_file;
+        s->eval.file = s->irb.ir_call_file;
         amount_unknown(s, at, params[p].f, nd(s, e->kfile, e->knode)->text, by_mass);
         s->eval.file = saved;
         seen++;

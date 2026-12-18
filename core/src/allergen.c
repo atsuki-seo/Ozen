@@ -119,13 +119,13 @@ bool ozni_sema_allergen_req(sema *s, ozni_index file, ozni_index type) {
 
 void ozni_sema_collect_allergens(sema *s, const food *f) {
   ozni_index kinds[OZNI_LV_allergens];
-  uint32_t n = s->allergens != nullptr ? ozni_sema_food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;
+  uint32_t n = s->irb.allergens != nullptr ? ozni_sema_food_allergens(s, f, kinds, OZNI_LV_allergens) : 0;
   for (uint32_t k = 0; k < n; k++) {
     bool dup = false;
-    for (ozni_index i = 0; i < ozni_table_count(s->allergens); i++) {
-      dup = dup || *(const ozni_index *)ozni_table_get(s->allergens, i) == kinds[k];
+    for (ozni_index i = 0; i < ozni_table_count(s->irb.allergens); i++) {
+      dup = dup || *(const ozni_index *)ozni_table_get(s->irb.allergens, i) == kinds[k];
     }
-    if (!dup && !ozni_table_push(s->allergens, &kinds[k], nullptr)) {
+    if (!dup && !ozni_table_push(s->irb.allergens, &kinds[k], nullptr)) {
       s->c->oom = true;
     }
   }

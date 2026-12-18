@@ -155,20 +155,21 @@ void ozni_sema_report_once(ozni_ctx *c) {
 
 static bool ir_tables(sema *s) {
   ozni_arena *a = s->c->arena;
-  s->ir = (ozni_ir){ozni_table_new(a, sizeof(ozni_ir_node)), ozni_table_new(a, sizeof(ozni_ir_input)),
-                    ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
-  s->ir_meta = ozni_table_new(a, sizeof(ir_meta));
-  s->ir_args = ozni_table_new(a, sizeof(ir_arg));
-  s->choices = ozni_table_new(a, sizeof(choice));
-  s->ir_groups = ozni_table_new(a, sizeof(ir_group));
-  s->decl_ings = ozni_table_new(a, sizeof(decl_ing));
-  s->choice_opts = ozni_table_new(a, sizeof(choice_opt));
+  s->irb.graph = (ozni_ir){ozni_table_new(a, sizeof(ozni_ir_node)), ozni_table_new(a, sizeof(ozni_ir_input)),
+                           ozni_table_new(a, sizeof(ozni_ir_req)), ozni_table_new(a, sizeof(ozni_ir_variant))};
+  s->irb.ir_meta = ozni_table_new(a, sizeof(ir_meta));
+  s->irb.ir_args = ozni_table_new(a, sizeof(ir_arg));
+  s->irb.choices = ozni_table_new(a, sizeof(choice));
+  s->irb.ir_groups = ozni_table_new(a, sizeof(ir_group));
+  s->irb.decl_ings = ozni_table_new(a, sizeof(decl_ing));
+  s->irb.choice_opts = ozni_table_new(a, sizeof(choice_opt));
   s->wmarks = ozni_table_new(a, sizeof(wmark));
   s->wnodes = ozni_table_new(a, sizeof(wnode));
   s->narration = (ozni_buf){.a = s->c->allocator};
-  return s->ir.nodes != nullptr && s->ir.inputs != nullptr && s->ir.reqs != nullptr && s->ir.variants != nullptr &&
-         s->ir_meta != nullptr && s->ir_args != nullptr && s->choices != nullptr && s->ir_groups != nullptr &&
-         s->decl_ings != nullptr && s->choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
+  return s->irb.graph.nodes != nullptr && s->irb.graph.inputs != nullptr && s->irb.graph.reqs != nullptr &&
+         s->irb.graph.variants != nullptr && s->irb.ir_meta != nullptr && s->irb.ir_args != nullptr &&
+         s->irb.choices != nullptr && s->irb.ir_groups != nullptr && s->irb.decl_ings != nullptr &&
+         s->irb.choice_opts != nullptr && s->wmarks != nullptr && s->wnodes != nullptr;
 }
 
 bool ozni_sema_init(sema *s, ozni_project *pr, bool std, struct sema_estimates *settled, struct sema_sched *sched,
@@ -214,8 +215,8 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
   s->eval.step_no = 0;
   s->eval.is_entry = ozni_project_is_entry(s->pr, mi, d->node);
   s->eval.entry_run = s->eval.is_entry;
-  if (s->decl_ings != nullptr) {
-    ozni_table_truncate(s->decl_ings, 0);
+  if (s->irb.decl_ings != nullptr) {
+    ozni_table_truncate(s->irb.decl_ings, 0);
   }
   s->eval.entry_file = m->file;
   s->eval.entry_node = d->node;
@@ -231,11 +232,11 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
   s->eval.untracked = 0;
   s->eval.reqs = ozni_table_new(s->c->arena, sizeof(ozni_index));
   s->eval.variant_acts = ozni_table_new(s->c->arena, sizeof(act_ref));
-  s->wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
-  s->wave_no = 0;
-  s->choice_no = 0;
-  s->ir_count = 0;
-  s->ir_base = ozni_table_count(s->ir.nodes);
+  s->irb.wave_names = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  s->irb.wave_no = 0;
+  s->irb.choice_no = 0;
+  s->irb.ir_count = 0;
+  s->irb.ir_base = ozni_table_count(s->irb.graph.nodes);
   s->eval.entry_is_recipe = n->kind == OZNI_N_Recipe;
   if (s->stmt_counts != nullptr) {
     ozni_table_truncate(s->stmt_counts, 0);
@@ -244,7 +245,7 @@ bool ozni_sema_begin_entry(sema *s, ozni_index mi, const ozni_def *d) {
     ozni_table_truncate(s->rslots, 0);
     ozni_sema_rslot_add(s, (rslot){RS_SERVINGS, ozni_sema_servings_origin(s, m->file, n), 0, 0, 0, m->file, d->node});
   }
-  if (s->wave_names == nullptr) {
+  if (s->irb.wave_names == nullptr) {
     s->c->oom = true;
     return false;
   }

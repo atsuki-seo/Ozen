@@ -10,8 +10,8 @@
 
 static bool until_marked(const sema *s, ozni_index irn) {
   const until_mark *um = nullptr;
-  for (ozni_index m = 0; s->until_marks != nullptr && m < ozni_table_count(s->until_marks); m++) {
-    const until_mark *mm = ozni_table_get(s->until_marks, m);
+  for (ozni_index m = 0; s->irb.until_marks != nullptr && m < ozni_table_count(s->irb.until_marks); m++) {
+    const until_mark *mm = ozni_table_get(s->irb.until_marks, m);
     um = mm->irn == irn ? mm : um;
   }
   return um != nullptr && um->value != 0;
@@ -344,8 +344,9 @@ const plate_info *ozni_sema_plate_info_for(const sema *s, ozni_index irn) {
 static ozni_index cut_key(sema *s, const ozni_ir_node *node) {
   bool cutting = false;
   for (uint32_t r = 0; r < node->nreqs; r++) {
-    cutting = cutting || str_is(S(s, ((const ozni_ir_req *)ozni_table_get(s->ir.reqs, node->first_req + r))->text),
-                                LANG(CuttingSurface));
+    cutting =
+        cutting || str_is(S(s, ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, node->first_req + r))->text),
+                          LANG(CuttingSurface));
   }
   if (!cutting || node->kind != OZNI_IR_OP) {
     return 0;
@@ -393,17 +394,17 @@ static ozni_str held_text(sema *s, ozni_index file, ozni_index holder) {
 }
 
 static bool use_producer(const sema *s, const sched_out *o, const use_limit *lim, uint32_t i, uint32_t *producer) {
-  uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
-  if (lim->irn <= s->ir_base || lim->irn - 1 - s->ir_base >= total) {
+  uint32_t total = ozni_table_count(s->irb.graph.nodes) - s->irb.ir_base;
+  if (lim->irn <= s->irb.ir_base || lim->irn - 1 - s->irb.ir_base >= total) {
     return false;
   }
-  uint32_t r = o->task_of[lim->irn - 1 - s->ir_base];
+  uint32_t r = o->task_of[lim->irn - 1 - s->irb.ir_base];
   if (r == UINT32_MAX || r == i) {
     return false;
   }
   const ozni_ir_node *node = task_node(s, o, i);
   for (uint32_t j = 0; j < node->ninputs; j++) {
-    if (((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node == lim->irn) {
+    if (((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + j))->node == lim->irn) {
       *producer = r;
       return true;
     }
@@ -443,15 +444,15 @@ static uint32_t plate_waits(const sema *s, const sched_out *o, uint32_t nwaves, 
       plate_wave[i] = node->kind == OZNI_IR_PLATE ? node->wave : 0;
     }
     const plate_info *pi =
-        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + o->node_of[i] + 1) : nullptr;
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->irb.ir_base + o->node_of[i] + 1) : nullptr;
     if (pi == nullptr || node->wave == 0 || node->wave > nwaves) {
       continue;
     }
     bool limited =
         pi->timing == TIMING_WITHIN || (pi->timing == TIMING_WARM && ozni_rat_cmp(pi->limit, ozni_rat_int(0)) > 0);
     for (uint32_t j = 0; (limited || pi->timing == TIMING_WARM) && j < node->ninputs; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? o->task_of[src - 1 - s->ir_base] : UINT32_MAX;
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + j))->node;
+      uint32_t r = src > s->irb.ir_base ? o->task_of[src - 1 - s->irb.ir_base] : UINT32_MAX;
       if (r != UINT32_MAX && out != nullptr) {
         out[n] = (ozni_sched_wait){r, node->wave, pi->limit, limited, pi->timing == TIMING_WARM};
       }
@@ -565,9 +566,9 @@ static void schedule_checks(sema *s, const sched_out *o) {
     const ozni_sched_alt *alt = &p->alts[t->first_alt + t->chosen];
     uint32_t vindex = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt + t->chosen);
     const ozni_ir_variant *var =
-        vindex != UINT32_MAX ? ozni_table_get(s->ir.variants, node->first_variant + vindex) : nullptr;
+        vindex != UINT32_MAX ? ozni_table_get(s->irb.graph.variants, node->first_variant + vindex) : nullptr;
     if (var != nullptr && vindex != 0 && node->src != 0) {
-      const ozni_ir_variant *first = ozni_table_get(s->ir.variants, node->first_variant);
+      const ozni_ir_variant *first = ozni_table_get(s->irb.graph.variants, node->first_variant);
       bool first_usable = *(const uint32_t *)ozni_table_get(o->alt_variant, t->first_alt) == 0;
       const char *why = first_usable ? "earlier" : "unavailable";
       ozni_str args[4] = {S(s, node->label), S(s, var->name), S(s, first->name), {why, (uint32_t)strlen(why)}};
@@ -616,9 +617,9 @@ static bool hot_enough(sema *s, const sched_unit *su, const ozni_ir_req *req) {
 }
 
 static bool unknown_times(const sema *s) {
-  uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
+  uint32_t total = ozni_table_count(s->irb.graph.nodes) - s->irb.ir_base;
   for (uint32_t k = 0; k < total; k++) {
-    if (((const ozni_ir_node *)ozni_table_get(s->ir.nodes, s->ir_base + k))->time_unknown) {
+    if (((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k))->time_unknown) {
       return true;
     }
   }
@@ -626,7 +627,7 @@ static bool unknown_times(const sema *s) {
 }
 
 static bool schedule_steps(sema *s, sched_out *out) {
-  uint32_t total = ozni_table_count(s->ir.nodes) - s->ir_base;
+  uint32_t total = ozni_table_count(s->irb.graph.nodes) - s->irb.ir_base;
   ozni_sched_task *tasks = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *tasks);
   uint32_t *task_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *task_of);
   uint32_t *node_of = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *node_of);
@@ -683,13 +684,13 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   uint32_t ntasks = 0, last_number = 0;
   for (uint32_t k = 0; k < total; k++) {
-    const ozni_ir_node *node = ozni_table_get(s->ir.nodes, s->ir_base + k);
+    const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k);
     task_of[k] = UINT32_MAX;
     last_number = node->number > last_number ? node->number : last_number;
     if (node->kind != OZNI_IR_OP && node->kind != OZNI_IR_CHOOSE && node->kind != OZNI_IR_PLATE) {
       continue;
     }
-    const wnode *wn = wnode_for(s, s->ir_base + k + 1);
+    const wnode *wn = wnode_for(s, s->irb.ir_base + k + 1);
     ozni_sched_task *t = &tasks[ntasks];
     *t = (ozni_sched_task){.first_dep = ozni_table_count(deps),
                            .first_alt = ozni_table_count(alts),
@@ -700,14 +701,13 @@ static bool schedule_steps(sema *s, sched_out *out) {
     bool any_usable = false;
     for (uint32_t pass = 0; pass < 2 && !any_usable; pass++) {
       for (uint32_t v = 0; v < nvar; v++) {
-        const ozni_ir_variant *var = node->kind == OZNI_IR_CHOOSE
-                                         ? ozni_table_get(s->ir.variants, node->first_variant + v)
-                                         : nullptr;
+        const ozni_ir_variant *var =
+            node->kind == OZNI_IR_CHOOSE ? ozni_table_get(s->irb.graph.variants, node->first_variant + v) : nullptr;
         uint32_t first_req = var != nullptr ? var->first_req : node->first_req;
         uint32_t nreqs = var != nullptr ? var->nreqs : node->nreqs;
         bool usable = true;
         for (uint32_t r = 0; pass == 0 && var != nullptr && s->config.knode != 0 && r < nreqs && usable; r++) {
-          const ozni_ir_req *req = ozni_table_get(s->ir.reqs, first_req + r);
+          const ozni_ir_req *req = ozni_table_get(s->irb.graph.reqs, first_req + r);
           usable =
               str_is(S(s, req->text), LANG(hands)) || ozni_sema_req_met(s, req->file, req->type, nullptr, nullptr, 0);
         }
@@ -719,9 +719,9 @@ static bool schedule_steps(sema *s, sched_out *out) {
                               .hi = node->time_unknown ? s->sched->unknown_time : var != nullptr ? var->time_hi : node->time_hi,
                               .first_group = ozni_table_count(groups)};
         bool unattended = var != nullptr ? var->unattended : node->unattended;
-        alt.hands = !unattended && until_marked(s, s->ir_base + k + 1);
+        alt.hands = !unattended && until_marked(s, s->irb.ir_base + k + 1);
         for (uint32_t r = 0; r < nreqs; r++) {
-          const ozni_ir_req *req = ozni_table_get(s->ir.reqs, first_req + r);
+          const ozni_ir_req *req = ozni_table_get(s->irb.graph.reqs, first_req + r);
           ozni_str text = S(s, req->text);
           if (str_is(text, LANG(hands))) {
             alt.hands = !unattended;
@@ -740,10 +740,10 @@ static bool schedule_steps(sema *s, sched_out *out) {
           }
           uint32_t same = 0;
           for (uint32_t r2 = 0; r2 < r; r2++) {
-            same += ((const ozni_ir_req *)ozni_table_get(s->ir.reqs, first_req + r2))->text == req->text ? 1 : 0;
+            same += ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, first_req + r2))->text == req->text ? 1 : 0;
           }
           if (node->kind == OZNI_IR_PLATE && str_is(text, LANG(Vessel))) {
-            const plate_info *pi = ozni_sema_plate_info_for(s, s->ir_base + k + 1);
+            const plate_info *pi = ozni_sema_plate_info_for(s, s->irb.ir_base + k + 1);
             for (uint32_t a = 0; pi != nullptr && a < pi->nunits; a++) {
               const plate_unit *pu = ozni_table_get(s->plate_units, pi->first_unit + a);
               for (ozni_index u = 0; u < ozni_table_count(units); u++) {
@@ -784,7 +784,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
             if (same == g.nunits && node->src != 0) {
               uint32_t needed = same + 1;
               for (uint32_t r2 = r + 1; r2 < nreqs; r2++) {
-                needed += ((const ozni_ir_req *)ozni_table_get(s->ir.reqs, first_req + r2))->text == req->text;
+                needed += ((const ozni_ir_req *)ozni_table_get(s->irb.graph.reqs, first_req + r2))->text == req->text;
               }
               char need_txt[16], have_txt[16];
               size_t nl, hl;
@@ -803,7 +803,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
         alt.first_mark = ozni_table_count(marks);
         for (ozni_index mi = 0; s->wmarks != nullptr && mi < ozni_table_count(s->wmarks); mi++) {
           const wmark *wm = ozni_table_get(s->wmarks, mi);
-          if (wm->irn != s->ir_base + k + 1 || (wm->variant != UINT32_MAX && (var == nullptr || wm->variant != v))) {
+          if (wm->irn != s->irb.ir_base + k + 1 ||
+              (wm->variant != UINT32_MAX && (var == nullptr || wm->variant != v))) {
             continue;
           }
           for (uint32_t gi = 0; gi < alt.ngroups; gi++) {
@@ -827,9 +828,9 @@ static bool schedule_steps(sema *s, sched_out *out) {
       }
     }
     for (uint32_t i = 0; i < node->ninputs; i++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + i))->node;
-      if (src > s->ir_base && task_of[src - 1 - s->ir_base] != UINT32_MAX) {
-        uint32_t d = task_of[src - 1 - s->ir_base];
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + i))->node;
+      if (src > s->irb.ir_base && task_of[src - 1 - s->irb.ir_base] != UINT32_MAX) {
+        uint32_t d = task_of[src - 1 - s->irb.ir_base];
         if (!ozni_table_push(deps, &d, nullptr)) {
           s->c->oom = true;
         }
@@ -862,8 +863,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
     return false;
   }
   for (uint32_t i = 0; i < ntasks; i++) {
-    const cont_mark *cm = ozni_sema_cont_of(s, s->ir_base + node_of[i] + 1);
-    uint32_t kp = cm != nullptr && cm->prev > s->ir_base ? cm->prev - s->ir_base - 1 : UINT32_MAX;
+    const cont_mark *cm = ozni_sema_cont_of(s, s->irb.ir_base + node_of[i] + 1);
+    uint32_t kp = cm != nullptr && cm->prev > s->irb.ir_base ? cm->prev - s->irb.ir_base - 1 : UINT32_MAX;
     uint32_t tp = kp < total ? task_of[kp] : UINT32_MAX;
     if (tp == UINT32_MAX || tp == i || tasks[i].nalts != 1 || tasks[tp].nalts != 1) {
       continue;
@@ -901,7 +902,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   }
   for (uint32_t i = 0; i < ntasks; i++) {
     tasks[i].targets =
-        task_targets(s, targets, s->ir_base + node_of[i], wnode_for(s, s->ir_base + node_of[i] + 1), people);
+        task_targets(s, targets, s->irb.ir_base + node_of[i], wnode_for(s, s->irb.ir_base + node_of[i] + 1), people);
   }
   uint32_t ndep = ozni_table_count(deps), ngroup = ozni_table_count(groups), nlist = ozni_table_count(lists);
   uint32_t nalt = ozni_table_count(alts), nmark = ozni_table_count(marks), ncase = ozni_table_count(cases);
@@ -976,7 +977,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
     wave_names[w] = 0;
   }
   for (uint32_t k = 0; k < total; k++) {
-    const ozni_ir_node *node = ozni_table_get(s->ir.nodes, s->ir_base + k);
+    const ozni_ir_node *node = ozni_table_get(s->irb.graph.nodes, s->irb.ir_base + k);
     if (node->kind != OZNI_IR_WAVE || node->wave == 0 || node->wave > 64) {
       continue;
     }
@@ -984,7 +985,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
     nwaves = node->wave > nwaves ? node->wave : nwaves;
     for (ozni_index w = 0; s->wave_infos != nullptr && w < ozni_table_count(s->wave_infos); w++) {
       const wave_info *wi = ozni_table_get(s->wave_infos, w);
-      gaps[node->wave - 1] = wi->irn == s->ir_base + k + 1 ? wi->gap : gaps[node->wave - 1];
+      gaps[node->wave - 1] = wi->irn == s->irb.ir_base + k + 1 ? wi->gap : gaps[node->wave - 1];
     }
   }
   ozni_sched_task *tmpl = ozni_arena_alloc(s->c->arena, (ntasks + 1) * sizeof *tmpl);
@@ -998,10 +999,10 @@ static bool schedule_steps(sema *s, sched_out *out) {
   for (uint32_t i = 0; i < ntasks; i++) {
     const ozni_ir_node *node = task_node(s, &o, i);
     const plate_info *pi =
-        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->irb.ir_base + node_of[i] + 1) : nullptr;
     for (uint32_t j = 0; pi != nullptr && pi->timing == TIMING_WARM && pi->on != 0 && j < node->ninputs; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? task_of[src - 1 - s->ir_base] : UINT32_MAX;
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + j))->node;
+      uint32_t r = src > s->irb.ir_base ? task_of[src - 1 - s->irb.ir_base] : UINT32_MAX;
       for (uint32_t a = 0; r != UINT32_MAX && a < tmpl[r].nalts; a++) {
         ozni_sched_alt *alt = &alt_array[tmpl[r].first_alt + a];
         for (uint32_t g = 0; g < alt->ngroups && g < 64; g++) {
@@ -1014,7 +1015,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   bool constrained = false;
   for (ozni_index k = 0; s->plate_infos != nullptr && k < ozni_table_count(s->plate_infos); k++) {
     const plate_info *pi = ozni_table_get(s->plate_infos, k);
-    constrained = constrained || (pi->irn > s->ir_base && pi->timing != TIMING_NONE);
+    constrained = constrained || (pi->irn > s->irb.ir_base && pi->timing != TIMING_NONE);
   }
   uint32_t nwait = plate_waits(s, &o, nwaves, nullptr, nullptr), nuse = use_pairs(s, &o, nullptr);
   uint32_t *plate_wave = ozni_arena_alloc(s->c->arena, (ntasks + 1) * sizeof *plate_wave);
@@ -1083,13 +1084,13 @@ static bool schedule_steps(sema *s, sched_out *out) {
   for (uint32_t i = 0; i < ntasks; i++) {
     const ozni_ir_node *node = task_node(s, &o, i);
     const plate_info *pi =
-        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->ir_base + node_of[i] + 1) : nullptr;
+        node->kind == OZNI_IR_PLATE ? ozni_sema_plate_info_for(s, s->irb.ir_base + node_of[i] + 1) : nullptr;
     const plate_info *ai = nullptr;
     for (ozni_index a = 0; node->kind == OZNI_IR_OP && s->assemble_infos != nullptr &&
                            a < ozni_table_count(s->assemble_infos);
          a++) {
       const plate_info *info = ozni_table_get(s->assemble_infos, a);
-      ai = info->irn == s->ir_base + node_of[i] + 1 ? info : ai;
+      ai = info->irn == s->irb.ir_base + node_of[i] + 1 ? info : ai;
     }
     if (ai != nullptr) {
       pi = ai;
@@ -1098,8 +1099,8 @@ static bool schedule_steps(sema *s, sched_out *out) {
     }
     ozni_rat at = ai != nullptr ? tasks[i].start : serves[node->wave - 1];
     for (uint32_t j = 0; j < node->ninputs && j < pi->nitems; j++) {
-      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->ir.inputs, node->first_input + j))->node;
-      uint32_t r = src > s->ir_base ? task_of[src - 1 - s->ir_base] : UINT32_MAX;
+      ozni_index src = ((const ozni_ir_input *)ozni_table_get(s->irb.graph.inputs, node->first_input + j))->node;
+      uint32_t r = src > s->irb.ir_base ? task_of[src - 1 - s->irb.ir_base] : UINT32_MAX;
       ozni_rat from = r != UINT32_MAX ? tasks[r].end_hi : ozni_rat_int(0);
       sched_hold h = {from, at, pi->file, pi->items[j], UINT32_MAX, node->src, src};
       ozni_rat item_limit;
@@ -1328,7 +1329,7 @@ bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
   bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
   bool estimated = false;
   for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps); k++) {
-    estimated = estimated || *(const ozni_index *)ozni_table_get(s->settled->estimated_steps, k) > s->ir_base;
+    estimated = estimated || *(const ozni_index *)ozni_table_get(s->settled->estimated_steps, k) > s->irb.ir_base;
   }
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);

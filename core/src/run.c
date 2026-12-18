@@ -187,7 +187,7 @@ bool ozni_sema_run(ozni_project *pr, ozni_sema_out what, ozni_buf *out, ozni_ir 
     }
   }
   if (outputs.ir_keep != nullptr) {
-    *outputs.ir_keep = s.ir;
+    *outputs.ir_keep = s.irb.graph;
   }
   ozni_sema_end_entry(&s);
   pr->c->level = s.config.level;

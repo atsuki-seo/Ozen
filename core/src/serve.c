@@ -265,13 +265,14 @@ static void allocate_vessels(sema *s, const ozni_node *pn, ozni_index on, const 
 }
 
 static void ir_main_wave(sema *s) {
-  ozni_index pair[2] = {ozni_sema_intern(s, "main", 4), ++s->wave_no};
-  if (!ozni_table_push(s->wave_names, pair, nullptr) || !ozni_table_push(s->wave_names, pair + 1, nullptr)) {
+  ozni_index pair[2] = {ozni_sema_intern(s, "main", 4), ++s->irb.wave_no};
+  if (!ozni_table_push(s->irb.wave_names, pair, nullptr) || !ozni_table_push(s->irb.wave_names, pair + 1, nullptr)) {
     s->c->oom = true;
   }
   ozni_buf b = {.a = s->c->allocator};
-  ozni_buf_putu(&b, s->wave_no);
-  ozni_ir_node node = {.kind = OZNI_IR_WAVE, .label = pair[0], .wave = s->wave_no, .text = ozni_sema_ir_text(s, &b)};
+  ozni_buf_putu(&b, s->irb.wave_no);
+  ozni_ir_node node = {
+      .kind = OZNI_IR_WAVE, .label = pair[0], .wave = s->irb.wave_no, .text = ozni_sema_ir_text(s, &b)};
   wave_info w = {ozni_sema_ir_add(s, node), ozni_rat_int(0)};
   if (s->wave_infos != nullptr && !ozni_table_push(s->wave_infos, &w, nullptr)) {
     s->c->oom = true;
@@ -279,21 +280,21 @@ static void ir_main_wave(sema *s) {
 }
 
 static void ir_wave(sema *s, const ozni_node *serve) {
-  ozni_index pair[2] = {serve->text, ++s->wave_no};
-  if (!ozni_table_push(s->wave_names, pair, nullptr) || !ozni_table_push(s->wave_names, pair + 1, nullptr)) {
+  ozni_index pair[2] = {serve->text, ++s->irb.wave_no};
+  if (!ozni_table_push(s->irb.wave_names, pair, nullptr) || !ozni_table_push(s->irb.wave_names, pair + 1, nullptr)) {
     s->c->oom = true;
   }
   ozni_buf b = {.a = s->c->allocator};
-  ozni_buf_putu(&b, s->wave_no);
+  ozni_buf_putu(&b, s->irb.wave_no);
   for (ozni_index c = serve->first; c != 0; c = nd(s, s->eval.file, c)->next) {
     const ozni_node *cn = nd(s, s->eval.file, c);
     if (cn->kind != OZNI_N_After) {
       continue;
     }
     uint32_t prev = 0;
-    for (ozni_index k = 0; k + 1 < ozni_table_count(s->wave_names); k += 2) {
-      if (*(const ozni_index *)ozni_table_get(s->wave_names, k) == cn->text) {
-        prev = *(const ozni_index *)ozni_table_get(s->wave_names, k + 1);
+    for (ozni_index k = 0; k + 1 < ozni_table_count(s->irb.wave_names); k += 2) {
+      if (*(const ozni_index *)ozni_table_get(s->irb.wave_names, k) == cn->text) {
+        prev = *(const ozni_index *)ozni_table_get(s->irb.wave_names, k + 1);
       }
     }
     ozni_buf_puts(&b, " after ");
@@ -304,7 +305,8 @@ static void ir_wave(sema *s, const ozni_node *serve) {
       ozni_sema_put_qty(s, &b, gap);
     }
   }
-  ozni_ir_node node = {.kind = OZNI_IR_WAVE, .label = serve->text, .wave = s->wave_no, .text = ozni_sema_ir_text(s, &b)};
+  ozni_ir_node node = {
+      .kind = OZNI_IR_WAVE, .label = serve->text, .wave = s->irb.wave_no, .text = ozni_sema_ir_text(s, &b)};
   wave_info w = {ozni_sema_ir_add(s, node), ozni_rat_int(0)};
   for (ozni_index c = serve->first; c != 0; c = nd(s, s->eval.file, c)->next) {
     ozni_qty gap;
@@ -324,10 +326,10 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
                            food *const *items, const uint32_t *choices, const uint32_t *counts, uint32_t n) {
   ozni_ir_node node = {.kind = OZNI_IR_PLATE,
                        .label = label,
-                       .wave = s->wave_no,
+                       .wave = s->irb.wave_no,
                        .ninputs = n,
-                       .first_input = ozni_table_count(s->ir.inputs),
-                       .first_req = ozni_table_count(s->ir.reqs),
+                       .first_input = ozni_table_count(s->irb.graph.inputs),
+                       .first_req = ozni_table_count(s->irb.graph.reqs),
                        .file = s->eval.file,
                        .src = pidx};
   ozni_buf b = {.a = s->c->allocator};
@@ -338,7 +340,7 @@ static ozni_index ir_plate(sema *s, ozni_index label, ozni_index pidx, ozni_inde
       ozni_buf_puts(&b, "choice { ");
     }
     ozni_sema_ir_put_ref(s, &b, items[k]);
-    ozni_ir_input *in = ozni_table_at(s->ir.inputs, ozni_table_count(s->ir.inputs) - 1);
+    ozni_ir_input *in = ozni_table_at(s->irb.graph.inputs, ozni_table_count(s->irb.graph.inputs) - 1);
     if (in != nullptr) {
       in->choice = among;
     }

@@ -941,7 +941,7 @@ static void eval_ingredients(sema *s, const ozni_node *n) {
     uint32_t name_start = item->name_end > item->name_start ? item->name_start : item->span.start;
     ozni_sema_track(s, &fv, (ozni_span){s->eval.file, name_start, name_end}, item->text);
     decl_ing di = {item->text, f};
-    if (s->decl_ings != nullptr && !ozni_table_push(s->decl_ings, &di, nullptr)) {
+    if (s->irb.decl_ings != nullptr && !ozni_table_push(s->irb.decl_ings, &di, nullptr)) {
       s->c->oom = true;
     }
     if (ozni_sema_narrating(s)) {
@@ -1292,8 +1292,8 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
         continue;
       }
       tick_annotations(s, n);
-      ozni_index outer_group = s->group_key;
-      s->group_key = group_of(s, n, outer_group);
+      ozni_index outer_group = s->irb.group_key;
+      s->irb.group_key = group_of(s, n, outer_group);
       ozni_index vessel_ann = 0;
       for (ozni_index c = n->first != 0 ? nd(s, s->eval.file, n->first)->next : 0; c != 0;
            c = nd(s, s->eval.file, c)->next) {
@@ -1318,7 +1318,7 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
       }
       s->vessel_node = 0;
       s->vessel_note = 0;
-      s->group_key = outer_group;
+      s->irb.group_key = outer_group;
       use_within(s, st, n->text, &v);
       s->eval.broken = s->eval.broken || ozni_sema_failed(s, &v);
       if (v.kind == V_FOOD) {
@@ -1346,15 +1346,15 @@ void ozni_sema_eval_block(sema *s, ozni_index block) {
         }
       }
       tick_annotations(s, n);
-      ozni_index outer_group = s->group_key;
-      s->group_key = group_of(s, n, outer_group);
+      ozni_index outer_group = s->irb.group_key;
+      s->irb.group_key = group_of(s, n, outer_group);
       if (expr != 0) {
         v = ozni_sema_eval(s, expr);
       }
       if (expr != 0 && !value_fits(s, expr, &v, true)) {
         v = unknown();
       }
-      s->group_key = outer_group;
+      s->irb.group_key = outer_group;
       s->eval.broken = s->eval.broken || ozni_sema_failed(s, &v);
       if (v.kind == V_TUPLE) {
         s->eval.last = v;

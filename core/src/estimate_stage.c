@@ -11,10 +11,10 @@ static bool emit(sema *s, const ozni_est_request *r, ozni_diag_id id, const ozni
 }
 
 static void place_time(sema *s, const ozni_est_request *r, const ozni_est_until *e) {
-  ozni_ir_node *node = ozni_table_at(s->ir.nodes, r->irn - 1);
+  ozni_ir_node *node = ozni_table_at(s->irb.graph.nodes, r->irn - 1);
   node->time_unknown = !r->estimated && r->unstated;
-  for (ozni_index k = 0; s->time_slots != nullptr && k < ozni_table_count(s->time_slots); k++) {
-    ir_slot *t = ozni_table_at(s->time_slots, k);
+  for (ozni_index k = 0; s->irb.time_slots != nullptr && k < ozni_table_count(s->irb.time_slots); k++) {
+    ir_slot *t = ozni_table_at(s->irb.time_slots, k);
     if (t->node != r->irn - 1 || !t->pending) {
       continue;
     }
@@ -23,7 +23,7 @@ static void place_time(sema *s, const ozni_est_request *r, const ozni_est_until 
       continue;
     }
     if (t->variant != NONE) {
-      ozni_ir_variant *v = ozni_table_at(s->ir.variants, t->variant);
+      ozni_ir_variant *v = ozni_table_at(s->irb.graph.variants, t->variant);
       v->time_lo = e->range.lo;
       v->time_hi = e->range.hi;
     } else {

@@ -609,8 +609,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
       for (uint32_t k = 0; k < np; k++) {
         ozni_sema_mention(&refused[k]);
       }
-      s->ir_call_file = file;
-      s->ir_call_node = callnode;
+      s->irb.ir_call_file = file;
+      s->irb.ir_call_node = callnode;
       ozni_sema_rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until,
                            out.kind == V_FOOD && out.f != nullptr ? out.f->irn : 0, true, false);
       return bad ? unknown() : out;
@@ -760,8 +760,8 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   if (noted && found && s->vessel_note == 1) {
     s->vessel_ok = true;
   }
-  s->ir_call_file = file;
-  s->ir_call_node = callnode;
+  s->irb.ir_call_file = file;
+  s->irb.ir_call_node = callnode;
   s->time_unstated = time_unstated(s, afile, anode, params, pnames, np, dur);
   if (s->until_pending) {
     ((ozni_est_request *)ozni_table_at(s->est_requests, s->until_request - 1))->unstated = s->time_unstated;
@@ -780,14 +780,14 @@ value ozni_sema_call_action(sema *s, ozni_index file, ozni_index callnode, ozni_
   }
   ozni_sema_rslot_call(s, file, act, afile, params, pnames, pnodes, set, np, dur, until, irn, false,
                        irn != 0 &&
-                           ((const ozni_ir_node *)ozni_table_get(s->ir.nodes, irn - 1))->kind == OZNI_IR_CHOOSE);
+                           ((const ozni_ir_node *)ozni_table_get(s->irb.graph.nodes, irn - 1))->kind == OZNI_IR_CHOOSE);
   s->time_unstated = false;
   if (irn != 0 && hk != 0) {
-    if (s->cont_marks == nullptr) {
-      s->cont_marks = ozni_table_new(s->c->arena, sizeof(cont_mark));
+    if (s->irb.cont_marks == nullptr) {
+      s->irb.cont_marks = ozni_table_new(s->c->arena, sizeof(cont_mark));
     }
     cont_mark cm = {irn, prev, hk, fresh};
-    if (s->cont_marks == nullptr || !ozni_table_push(s->cont_marks, &cm, nullptr)) {
+    if (s->irb.cont_marks == nullptr || !ozni_table_push(s->irb.cont_marks, &cm, nullptr)) {
       s->c->oom = true;
     }
   }
