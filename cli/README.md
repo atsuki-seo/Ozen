@@ -37,8 +37,8 @@ What is written on the command line is read or refused, never dropped. Before it
 the command exits 2 with a `cli:` line for:
 
 - a flag given twice, in its long or short form (`cli: --entry given twice`). `--allow`,
-  `--warn` and `--deny` take one diagnostic each and may be repeated, but one diagnostic, by its
-  name or its code, is given once over the three (`cli: criticalPath given to --deny and --allow`);
+  `--warn` and `--deny` take one diagnostic each and may be repeated, but a diagnostic is given
+  once over the three (`cli: criticalPath given to --deny and --allow`);
 - a valued flag that ends the line or is followed by a flag (`cli: --entry needs a value`), an
   empty value or an empty item of a list (`cli: --emit names nothing`), and an item of a list
   named twice (`cli: --emit names ir twice`);
