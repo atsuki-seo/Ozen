@@ -12,8 +12,11 @@ cd "$root"
 list=scripts/red-first-exceptions.txt
 head=$(git rev-parse HEAD)
 
+table=tests/cli/flag-cases.tsv
+
 expectation_kind() {
   case "$1" in
+    "$table":*) echo table ;;
     tests/golden/*.out) echo core-golden ;;
     samples/*/expect.yaml) echo sample ;;
     renderers/test/*.test.mjs) echo rtest ;;
@@ -27,8 +30,26 @@ added_expectations() {
   while IFS= read -r f; do
     [ -n "$f" ] && [ -n "$(expectation_kind "$f")" ] && printf '%s\n' "$f"
   done < <(git diff-tree --no-commit-id --name-only --diff-filter=A -M -r --root "$1")
+  added_lines "$1"
   return 0
 }
+
+# A line is new when the parent's table has no equal line, so a moved line is not new; an n/a line is no case.
+added_lines() {
+  [ -n "$(git diff-tree --no-commit-id --name-only -r --root "$1" -- "$table")" ] || return 0
+  git show "$1:$table" 2>/dev/null |
+    grep -vxF -f <(git show "$1^:$table" 2>/dev/null) |
+    awk -F '\t' -v table="$table" 'NF && $1 !~ /^#/ && $3 !~ /^n\/a/ && !seen[$0]++ { print table ":" $0 }' || true
+}
+
+present_at() {
+  case "$(expectation_kind "$2")" in
+    table) grep -qxF -- "${2#"$table:"}" <(git show "$1:$table" 2>/dev/null) ;;
+    *) git cat-file -e "$1:$2" 2>/dev/null ;;
+  esac
+}
+
+shown() { printf '%s' "${1//$'\t'/ }"; }
 
 merged_tags() {
   git tag --merged HEAD --list 'v*' --sort=-v:refname
@@ -156,6 +177,9 @@ run_one() {
       build_once core && python3 -B tests/samples/check.py --ozen build/core-gcc-release/ozen "$tmp/sample" >/dev/null 2>&1 ;;
     rtest)
       node --test "$path" >/dev/null 2>&1 ;;
+    table)
+      printf '%s\n' "${path#"$table:"}" > "$tmp/lines"
+      build_once core && bash tests/cli/flag-matrix.sh "$PWD/build/core-gcc-release/ozen" "$tmp/lines" >/dev/null 2>&1 ;;
     cli)
       name=${path#tests/cli/}
       build_once core && scripts/run-cli-tests.sh build/core-gcc-release/ozen tests/cli --only "${name%.sh}" >/dev/null 2>&1 ;;
@@ -221,7 +245,7 @@ if [ ${#shas[@]} -gt 0 ]; then
   present=()
   for sha in "${shas[@]}"; do
     while IFS= read -r f; do
-      git cat-file -e "$end:$f" 2>/dev/null && present+=("$f")
+      present_at "$end" "$f" && present+=("$f")
     done <<< "${added_of[$sha]}"
   done
   passed=()
@@ -232,12 +256,12 @@ if [ ${#shas[@]} -gt 0 ]; then
     mapfile -t added <<< "${added_of[$sha]}"
     runnable=()
     for f in "${added[@]}"; do
-      if ! git cat-file -e "$end:$f" 2>/dev/null; then
-        echo "gone: $(expectation_kind "$f") $f at $(git rev-parse --short "$end")"
+      if ! present_at "$end" "$f"; then
+        echo "gone: $(expectation_kind "$f") $(shown "$f") at $(git rev-parse --short "$end")"
       elif [ -n "${runs_at_end[$f]:-}" ]; then
         runnable+=("$f")
       else
-        echo "cannot run: $(expectation_kind "$f") $f at $(git rev-parse --short "$end")"
+        echo "cannot run: $(expectation_kind "$f") $(shown "$f") at $(git rev-parse --short "$end")"
         cannot=$((cannot + 1))
       fi
     done
@@ -245,7 +269,7 @@ if [ ${#shas[@]} -gt 0 ]; then
     run_at "$sha" "${runnable[@]}"
     if [ ${#passed[@]} -gt 0 ]; then
       not_red=$((not_red + 1))
-      echo "not red: $(git log -1 --format='%h %s' "$sha"): ${passed[*]}" >&2
+      echo "not red: $(git log -1 --format='%h %s' "$sha"): $(shown "${passed[*]}")" >&2
     fi
   done
 fi
