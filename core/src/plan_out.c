@@ -43,7 +43,7 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o) {
   for (ozni_index d = 0; d < ozni_table_count(o->dirts); d++) {
     const ozni_sched_dirt *sd = &p->dirts[d];
     ozni_buf_puts(b, d == 0 ? "{\"dirt\":" : ",{\"dirt\":");
-    put_json_str(b, dirt_text(s, o, d));
+    put_json_str(b, ozni_sema_dirt_text(s, o, d));
     ozni_buf_puts(b, ",\"cases\":[");
     for (uint32_t c = 0; c < sd->ncases; c++) {
       const ozni_sched_case *k = &p->cases[sd->first_case + c];
@@ -63,9 +63,7 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o) {
         while (bit < 64 && (k->bits >> bit & 1) == 0) {
           bit++;
         }
-        put_json_str(b, bit < ozni_table_count(o->targets)
-                            ? S(s, *(const ozni_index *)ozni_table_get(o->targets, bit))
-                            : (ozni_str){"", 0});
+        put_json_str(b, ozni_sema_target_text(s, o, bit));
       }
       ozni_buf_puts(b, "}");
     }
@@ -185,7 +183,7 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o) {
       ozni_buf_puts(b, m == 0 ? "{\"resource\":" : ",{\"resource\":");
       put_json_str(b, S(s, unit_at(o, p->groups[alt->first_group + mk->group].pick)->label));
       ozni_buf_puts(b, ",\"dirt\":");
-      put_json_str(b, dirt_text(s, o, mk->dirt));
+      put_json_str(b, ozni_sema_dirt_text(s, o, mk->dirt));
       ozni_buf_puts(b, ",\"food\":");
       if (mk->food != 0) {
         put_json_str(b, S(s, mk->food));
@@ -205,7 +203,7 @@ void ozni_sema_schedule_json(sema *s, const sched_out *o) {
     for (ozni_index k = 0; k < ozni_table_count(o->targets); k++) {
       if ((t->targets >> k & 1) != 0) {
         ozni_buf_puts(b, first ? "" : ",");
-        put_json_str(b, S(s, *(const ozni_index *)ozni_table_get(o->targets, k)));
+        put_json_str(b, ozni_sema_target_text(s, o, k));
         first = false;
       }
     }
@@ -379,7 +377,7 @@ void ozni_sema_schedule_text(sema *s, const sched_out *o, ozni_index name, ozni_
       ozni_buf_puts(b, ") ");
       ozni_buf_puts(b, extra_word(e->kind));
       ozni_buf_puts(b, " ");
-      ozni_str ul = S(s, unit_at(o, e->unit)->label), dt = dirt_text(s, o, e->dirt);
+      ozni_str ul = S(s, unit_at(o, e->unit)->label), dt = ozni_sema_dirt_text(s, o, e->dirt);
       ozni_buf_put(b, ul.p, ul.len);
       if (e->kind == OZNI_EXTRA_PREHEAT && e->heat_level != 0) {
         ozni_str lv = S(s, e->heat_level);
@@ -599,7 +597,7 @@ void ozni_sema_steps_json(sema *s, const sched_out *o, ozni_index name) {
         ozni_buf_json(b, tl.p, tl.len);
       }
       ozni_buf_puts(b, "],\"reason\":");
-      ozni_str why = dirt_text(s, o, e->dirt);
+      ozni_str why = ozni_sema_dirt_text(s, o, e->dirt);
       if (e->kind == OZNI_EXTRA_PREHEAT) {
         ozni_buf_puts(b, "null");
       } else {

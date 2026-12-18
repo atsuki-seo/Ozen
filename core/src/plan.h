@@ -46,6 +46,11 @@ typedef struct sched_unit {
   ozni_index label;
 } sched_unit;
 
+typedef struct sched_target {
+  ozni_index name;
+  ozni_index allergy;
+} sched_target;
+
 typedef struct sched_dirt {
   ozni_index name;
   ozni_index dfile;
@@ -71,9 +76,7 @@ static inline const ozni_ir_node *task_node(const sema *s, const sched_out *o, u
   return ozni_table_get(s->ir.nodes, s->ir_base + o->node_of[i]);
 }
 
-static inline ozni_str dirt_text(sema *s, const sched_out *o, uint32_t dirt) {
-  return dirt != UINT32_MAX ? S(s, ((const sched_dirt *)ozni_table_get(o->dirts, dirt))->name)
-                            : (ozni_str){"use", 3};
-}
+ozni_str ozni_sema_dirt_text(sema *s, const sched_out *o, uint32_t dirt);
+ozni_str ozni_sema_target_text(sema *s, const sched_out *o, uint32_t bit);
 
 #endif

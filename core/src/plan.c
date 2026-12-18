@@ -171,29 +171,49 @@ static ozni_sched_unit unit_info_for(sema *s, const sched_unit *su) {
   return ui;
 }
 
-static uint32_t target_bit(ozni_table *targets, ozni_index name) {
+static uint32_t target_bit(ozni_table *targets, sched_target target) {
   for (ozni_index k = 0; k < ozni_table_count(targets); k++) {
-    if (*(const ozni_index *)ozni_table_get(targets, k) == name) {
+    const sched_target *t = ozni_table_get(targets, k);
+    if (t->name == target.name && t->allergy == target.allergy) {
       return k;
     }
   }
-  if (ozni_table_count(targets) >= 64 || !ozni_table_push(targets, &name, nullptr)) {
+  if (ozni_table_count(targets) >= 64 || !ozni_table_push(targets, &target, nullptr)) {
     return UINT32_MAX;
   }
   return ozni_table_count(targets) - 1;
 }
 
-static ozni_index prefixed_allergy(sema *s, ozni_index allergy) {
-  ozni_str k = S(s, allergy), who = LANG_STR(allergicPerson);
-  char buf[160];
-  if (who.len + k.len + 2 > sizeof buf) {
-    return 0;
+static ozni_str with_kind(sema *s, ozni_index name, ozni_index kind) {
+  if (kind == 0) {
+    return S(s, name);
   }
-  ozni_copy(buf, who.p, who.len);
-  buf[who.len] = '(';
-  ozni_copy(buf + who.len + 1, k.p, k.len);
-  buf[who.len + 1 + k.len] = ')';
-  return ozni_sema_intern(s, buf, who.len + k.len + 2);
+  ozni_buf b = {.a = s->c->allocator};
+  ozni_str n = S(s, name), k = S(s, kind);
+  ozni_buf_put(&b, n.p, n.len);
+  ozni_buf_puts(&b, "(");
+  ozni_buf_put(&b, k.p, k.len);
+  ozni_buf_puts(&b, ")");
+  ozni_index id = b.failed ? 0 : ozni_sema_intern(s, b.p, b.len);
+  s->c->oom = s->c->oom || b.failed;
+  ozni_buf_discard(&b);
+  return S(s, id);
+}
+
+ozni_str ozni_sema_dirt_text(sema *s, const sched_out *o, uint32_t dirt) {
+  if (dirt == UINT32_MAX) {
+    return (ozni_str){"use", 3};
+  }
+  const sched_dirt *d = ozni_table_get(o->dirts, dirt);
+  return with_kind(s, d->name, d->allergy);
+}
+
+ozni_str ozni_sema_target_text(sema *s, const sched_out *o, uint32_t bit) {
+  if (bit >= ozni_table_count(o->targets)) {
+    return (ozni_str){"", 0};
+  }
+  const sched_target *t = ozni_table_get(o->targets, bit);
+  return with_kind(s, t->name, t->allergy);
 }
 
 static void dirt_cases(sema *s, const sched_dirt *d, ozni_table *cases, ozni_table *targets,
@@ -227,9 +247,9 @@ static void dirt_cases(sema *s, const sched_dirt *d, ozni_table *cases, ozni_tab
             k.when = OZNI_WHEN_SAME_TOOL;
           } else {
             k.when = OZNI_WHEN_TARGET;
-            ozni_index name = str_is(tn, LANG(allergicPerson)) ? (d->allergy != 0 ? prefixed_allergy(s, d->allergy) : 0)
-                                                           : target->text;
-            uint32_t bit = name != 0 ? target_bit(targets, name) : UINT32_MAX;
+            bool allergic = str_is(tn, LANG(allergicPerson));
+            sched_target want = {target->text, allergic ? d->allergy : 0};
+            uint32_t bit = !allergic || d->allergy != 0 ? target_bit(targets, want) : UINT32_MAX;
             k.bits = bit < 64 ? (uint64_t)1 << bit : 0;
           }
         }
@@ -244,7 +264,8 @@ static void dirt_cases(sema *s, const sched_dirt *d, ozni_table *cases, ozni_tab
 
 static uint32_t dirt_id(sema *s, ozni_table *dirts, const wmark *m) {
   for (ozni_index k = 0; k < ozni_table_count(dirts); k++) {
-    if (((const sched_dirt *)ozni_table_get(dirts, k))->name == m->dirt) {
+    const sched_dirt *d = ozni_table_get(dirts, k);
+    if (d->name == m->dirt && d->allergy == m->allergy) {
       return k;
     }
   }
@@ -293,18 +314,16 @@ static uint64_t task_targets(sema *s, const ozni_table *targets, ozni_index tabl
     mask |= table_index >= r->first && table_index < r->end ? r->people : 0;
   }
   for (ozni_index b = 0; b < ozni_table_count(targets); b++) {
-    ozni_index name = *(const ozni_index *)ozni_table_get(targets, b);
-    ozni_str text = S(s, name);
+    const sched_target *t = ozni_table_get(targets, b);
     bool hit = false;
-    if (ozni_sema_after_head(text, LANG(allergicPerson), '(').len > 0) {
-      ozni_index kind = ozni_sema_allergen_kind(s, text);
+    if (t->allergy != 0) {
       uint32_t who = 0;
       for (ozni_index p = people != 0 ? ozni_sema_diner_next(s, people, 0) : 0; p != 0 && !hit;
            p = ozni_sema_diner_next(s, people, p), who++) {
-        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->ofile, p, kind);
+        hit = who < 64 && (mask >> who & 1) != 0 && ozni_sema_person_allergic(s, s->ofile, p, t->allergy);
       }
     } else {
-      hit = wnode_has(s, w, name) || wnode_has(s, w, capitalized(s, name));
+      hit = wnode_has(s, w, t->name) || wnode_has(s, w, capitalized(s, t->name));
     }
     out |= hit ? (uint64_t)1 << b : 0;
   }
@@ -532,7 +551,7 @@ static void schedule_checks(sema *s, const sched_out *o) {
       if (e->task != UINT32_MAX && e->kind != OZNI_EXTRA_SOAK && e->kind != OZNI_EXTRA_WIPE &&
           e->kind != OZNI_EXTRA_PREHEAT) {
         const ozni_ir_node *served = task_node(s, o, e->task);
-        ozni_str args[2] = {S(s, unit_at(o, e->unit)->label), dirt_text(s, o, e->dirt)};
+        ozni_str args[2] = {S(s, unit_at(o, e->unit)->label), ozni_sema_dirt_text(s, o, e->dirt)};
         if (served->src != 0) {
           diag_node(s, OZNI_D_SCH_washInserted, served->file, nd(s, served->file, served->src), args, 2);
         }
@@ -557,7 +576,7 @@ static void schedule_checks(sema *s, const sched_out *o) {
       uint32_t unit = p->groups[alt->first_group + mk->group].pick;
       if (((const sched_dirt *)ozni_table_get(o->dirts, mk->dirt))->stain && !stained[unit]) {
         stained[unit] = true;
-        ozni_str args[2] = {S(s, unit_at(o, unit)->label), dirt_text(s, o, mk->dirt)};
+        ozni_str args[2] = {S(s, unit_at(o, unit)->label), ozni_sema_dirt_text(s, o, mk->dirt)};
         diag_node(s, OZNI_D_SCH_stainLeft, node->file, nd(s, node->file, node->src), args, 2);
       }
     }
@@ -618,7 +637,7 @@ static bool schedule_steps(sema *s, sched_out *out) {
   ozni_table *marks = ozni_table_new(s->c->arena, sizeof(ozni_sched_mark));
   ozni_table *dirts = ozni_table_new(s->c->arena, sizeof(sched_dirt));
   ozni_table *cases = ozni_table_new(s->c->arena, sizeof(ozni_sched_case));
-  ozni_table *targets = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  ozni_table *targets = ozni_table_new(s->c->arena, sizeof(sched_target));
   ozni_index *cut_keys = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *cut_keys);
   uint32_t *merged = ozni_arena_alloc(s->c->arena, (total + 1) * sizeof *merged);
   if (cut_keys == nullptr || merged == nullptr) {

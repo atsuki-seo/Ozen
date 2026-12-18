@@ -921,6 +921,18 @@ void ozni_sema_put_value(sema *s, ozni_buf *b, const value *v) {
   }
 }
 
+static ozni_index ir_text(sema *s, ozni_buf *b);
+
+static ozni_index allergen_text(sema *s, ozni_index kind) {
+  ozni_buf b = {.a = s->c->allocator};
+  ozni_str k = S(s, kind);
+  ozni_buf_puts(&b, LANG(Allergen));
+  ozni_buf_puts(&b, "<");
+  ozni_buf_put(&b, k.p, k.len);
+  ozni_buf_puts(&b, ">");
+  return ir_text(s, &b);
+}
+
 static void put_food_line(sema *s, ozni_buf *b, const food *f) {
   ozni_sema_put_food_type(s, b, f);
   if (f->vague) {
@@ -931,10 +943,12 @@ static void put_food_line(sema *s, ozni_buf *b, const food *f) {
     ozni_buf_puts(b, " ");
     ozni_sema_put_qty(s, b, f->amount);
   }
-  ozni_index n = f->derived != nullptr ? ozni_table_count(f->derived) : 0;
+  ozni_index ntraits = f->derived != nullptr ? ozni_table_count(f->derived) : 0;
+  ozni_index n = ntraits + (f->allergen_kinds != nullptr ? ozni_table_count(f->allergen_kinds) : 0);
   ozni_index order[32];
   for (ozni_index k = 0; k < n && k < 32; k++) {
-    order[k] = *(const ozni_index *)ozni_table_get(f->derived, k);
+    order[k] = k < ntraits ? *(const ozni_index *)ozni_table_get(f->derived, k)
+                           : allergen_text(s, *(const ozni_index *)ozni_table_get(f->allergen_kinds, k - ntraits));
     ozni_index j = k;
     while (j > 0) {
       ozni_str x = S(s, order[j - 1]), y = S(s, order[j]);
@@ -1739,23 +1753,25 @@ static void track(sema *s, const value *v, ozni_span span, ozni_index name) {
   }
 }
 
-static void add_derived(sema *s, food *f, ozni_index trait) {
-  if (f->derived == nullptr) {
-    f->derived = ozni_table_new(s->c->arena, sizeof(ozni_index));
-    if (f->derived == nullptr) {
+static void add_once(sema *s, ozni_table **set, ozni_index item) {
+  if (*set == nullptr) {
+    *set = ozni_table_new(s->c->arena, sizeof(ozni_index));
+    if (*set == nullptr) {
       s->c->oom = true;
       return;
     }
   }
-  for (ozni_index k = 0; k < ozni_table_count(f->derived); k++) {
-    if (*(const ozni_index *)ozni_table_get(f->derived, k) == trait) {
+  for (ozni_index k = 0; k < ozni_table_count(*set); k++) {
+    if (*(const ozni_index *)ozni_table_get(*set, k) == item) {
       return;
     }
   }
-  if (!ozni_table_push(f->derived, &trait, nullptr)) {
+  if (!ozni_table_push(*set, &item, nullptr)) {
     s->c->oom = true;
   }
 }
+
+static void add_derived(sema *s, food *f, ozni_index trait) { add_once(s, &f->derived, trait); }
 
 static ozni_index allergen_written(sema *s, ozni_index file, ozni_index ref) {
   const ozni_node *rn = nd(s, file, ref);
@@ -1821,15 +1837,7 @@ static uint32_t decl_allergens(sema *s, ozni_index file, ozni_index decl, ozni_i
   return n;
 }
 
-static void add_allergen_kind(sema *s, food *into, ozni_index kind) {
-  ozni_buf b = {.a = s->c->allocator};
-  ozni_str k = S(s, kind);
-  ozni_buf_puts(&b, LANG(Allergen));
-  ozni_buf_puts(&b, "<");
-  ozni_buf_put(&b, k.p, k.len);
-  ozni_buf_puts(&b, ">");
-  add_derived(s, into, ir_text(s, &b));
-}
+static void add_allergen_kind(sema *s, food *into, ozni_index kind) { add_once(s, &into->allergen_kinds, kind); }
 
 static void add_decl_allergens(sema *s, food *into, ozni_index file, ozni_index decl) {
   ozni_index kinds[OZNI_LV_allergens];
@@ -1844,13 +1852,8 @@ static void inherit_traits(sema *s, food *into, const food *from) {
   if (ozni_sema_food_has(s, from, hazard)) {
     add_derived(s, into, hazard);
   }
-  for (ozni_index k = 0; from->derived != nullptr && k < ozni_table_count(from->derived); k++) {
-    ozni_index tr = *(const ozni_index *)ozni_table_get(from->derived, k);
-    ozni_str ts = S(s, tr);
-    if (ozni_sema_after_head(ts, LANG(Allergen), '(').p != nullptr ||
-        ozni_sema_after_head(ts, LANG(Allergen), '<').p != nullptr) {
-      add_derived(s, into, tr);
-    }
+  for (ozni_index k = 0; from->allergen_kinds != nullptr && k < ozni_table_count(from->allergen_kinds); k++) {
+    add_allergen_kind(s, into, *(const ozni_index *)ozni_table_get(from->allergen_kinds, k));
   }
   if (from->file == NONE) {
     return;
@@ -3570,17 +3573,6 @@ static uint32_t duration_params(sema *s, ozni_index afile, ozni_index anode, con
   return mask;
 }
 
-ozni_index ozni_sema_allergen_kind(sema *s, ozni_str text) {
-  size_t open = 0;
-  while (open < text.len && text.p[open] != '(' && text.p[open] != '<') {
-    open++;
-  }
-  if (open + 2 > text.len || text.p[text.len - 1] != (text.p[open] == '(' ? ')' : '>')) {
-    return 0;
-  }
-  return ozni_sema_intern(s, text.p + open + 1, text.len - open - 2);
-}
-
 static uint32_t add_allergen(sema *s, ozni_index *out, uint32_t n, uint32_t cap, ozni_index k) {
   for (uint32_t i = 0; k != 0 && i < n; i++) {
     k = out[i] == k ? 0 : k;
@@ -3598,12 +3590,8 @@ static uint32_t food_allergens(sema *s, const food *f, ozni_index *out, uint32_t
   for (ozni_index d = 0; f->allergens != nullptr && d < ozni_table_count(f->allergens); d++) {
     n = add_allergen(s, out, n, cap, *(const ozni_index *)ozni_table_get(f->allergens, d));
   }
-  for (ozni_index d = 0; f->derived != nullptr && d < ozni_table_count(f->derived); d++) {
-    ozni_str text = S(s, *(const ozni_index *)ozni_table_get(f->derived, d));
-    if (ozni_sema_after_head(text, LANG(Allergen), '(').len > 0 ||
-        ozni_sema_after_head(text, LANG(Allergen), '<').len > 0) {
-      n = add_allergen(s, out, n, cap, ozni_sema_allergen_kind(s, text));
-    }
+  for (ozni_index d = 0; f->allergen_kinds != nullptr && d < ozni_table_count(f->allergen_kinds); d++) {
+    n = add_allergen(s, out, n, cap, *(const ozni_index *)ozni_table_get(f->allergen_kinds, d));
   }
   return n;
 }
@@ -3707,18 +3695,7 @@ static void dirt_marks(sema *s, wmark base, ozni_index from_file, ozni_index nam
   }
   ozni_index kinds[OZNI_LV_allergens];
   uint32_t n = food_allergens(s, f, kinds, OZNI_LV_allergens);
-  ozni_str dname = S(s, name);
   for (uint32_t k = 0; k < n; k++) {
-    ozni_str kn = S(s, kinds[k]);
-    char buf[256];
-    if (dname.len + kn.len + 2 > sizeof buf) {
-      continue;
-    }
-    ozni_copy(buf, dname.p, dname.len);
-    buf[dname.len] = '(';
-    ozni_copy(buf + dname.len + 1, kn.p, kn.len);
-    buf[dname.len + 1 + kn.len] = ')';
-    base.dirt = ozni_sema_intern(s, buf, dname.len + kn.len + 2);
     base.allergy = kinds[k];
     push_mark(s, base);
   }
