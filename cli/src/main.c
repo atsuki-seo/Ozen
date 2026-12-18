@@ -1799,7 +1799,7 @@ static int check(const ozni_allocator *a, int nargs, char **args, ozni_mode mode
     return 2;
   }
   project p = {0};
-  int rc = load_project(&p, target, target == nullptr && (mode == OZNI_MODE_DEFINITIONS || mode == OZNI_MODE_ENTRY));
+  int rc = load_project(&p, target, target == nullptr && mode == OZNI_MODE_DEFINITIONS);
   if (rc != 0) {
     free_project(&p);
     return rc;
