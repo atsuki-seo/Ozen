@@ -535,6 +535,8 @@ typedef struct saved_entry {
   bool broken;
 } saved_entry;
 
+typedef enum dish_read : uint8_t { READ_OTHER, READ_SERVINGS, READ_MASS, READ_VOLUME, READ_MASS_OF, READ_NONE } dish_read;
+
 /* sema.c */
 ozni_str ozni_sema_after_head(ozni_str x, const char *name, char open);
 ozni_index ozni_sema_intern(sema *s, const char *p, size_t n);
@@ -548,16 +550,6 @@ bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
 bool ozni_sema_tick(sema *s, ozni_index file, const ozni_node *n);
 bool ozni_sema_enter(sema *s, ozni_index file, const ozni_node *n);
-void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
-                         uint16_t nargs);
-void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
-bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry);
-value ozni_sema_eval_make(sema *s, const ozni_node *mk);
-value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at);
-value ozni_sema_eval_buy(sema *s, const ozni_node *n);
-bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
-value ozni_sema_eval_choose(sema *s, const ozni_node *n);
-bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);
 void ozni_sema_level_assumptions(sema *s, ozni_index file, const ozni_node *entry);
 bool ozni_sema_record_on(const sema *s, const ozni_module *m);
 void ozni_sema_servings_missing(sema *s, ozni_index file, const ozni_node *rec);
@@ -839,6 +831,19 @@ void ozni_sema_eval_param(sema *s, ozni_index file, ozni_index param);
 ozni_index ozni_sema_prefixed(sema *s, const char *prefix, ozni_index name);
 saved_entry ozni_sema_save_entry(const sema *s);
 void ozni_sema_restore_entry(sema *s, const saved_entry *d);
+
+/* dish.c */
+void ozni_sema_diag_once(sema *s, ozni_diag_id id, ozni_index file, const ozni_node *n, const ozni_str *args,
+                         uint16_t nargs);
+dish_read ozni_sema_dish_operand(const sema *s, ozni_index file, ozni_index node);
+void ozni_sema_check_recipe_output(sema *s, ozni_index file, const ozni_node *rec, value made);
+bool ozni_sema_stands_alone(sema *s, ozni_index file, ozni_index entry);
+value ozni_sema_eval_make(sema *s, const ozni_node *mk);
+value ozni_sema_eval_assemble(sema *s, const ozni_node *n, ozni_index at);
+value ozni_sema_eval_buy(sema *s, const ozni_node *n);
+bool ozni_sema_person_allergic(sema *s, ozni_index file, ozni_index person, ozni_index kind);
+value ozni_sema_eval_choose(sema *s, const ozni_node *n);
+bool ozni_sema_kind_is(sema *s, ozni_index kfile, ozni_index knode, ozni_index name, uint32_t depth);
 
 /* state.c */
 void ozni_sema_check_axes(sema *s);
