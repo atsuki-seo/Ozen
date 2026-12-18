@@ -34,10 +34,10 @@ static void place_time(sema *s, const ozni_est_request *r, const ozni_est_until 
   if (!r->estimated) {
     return;
   }
-  if (s->estimated_steps == nullptr) {
-    s->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_index));
+  if (s->settled->estimated_steps == nullptr) {
+    s->settled->estimated_steps = ozni_table_new(s->c->arena, sizeof(ozni_index));
   }
-  if (s->estimated_steps == nullptr || !ozni_table_push(s->estimated_steps, &r->irn, nullptr)) {
+  if (s->settled->estimated_steps == nullptr || !ozni_table_push(s->settled->estimated_steps, &r->irn, nullptr)) {
     s->c->oom = true;
   }
 }
@@ -127,8 +127,8 @@ static void estimate_liquid(sema *s, const ozni_est_request *r) {
 
 void ozni_sema_estimate_stage(sema *s) {
   sema_site was = {s->mod, s->file, s->trail, s->quiet};
-  for (; s->est_requests != nullptr && s->est_done < ozni_table_count(s->est_requests); s->est_done++) {
-    ozni_est_request *r = ozni_table_at(s->est_requests, s->est_done);
+  for (; s->est_requests != nullptr && s->settled->est_done < ozni_table_count(s->est_requests); s->settled->est_done++) {
+    ozni_est_request *r = ozni_table_at(s->est_requests, s->settled->est_done);
     ozni_sema_site_enter(s, (sema_site){r->mod, r->scope, was.trail, was.quiet});
     if (r->kind == OZNI_EST_UNTIL) {
       estimate_until(s, r);

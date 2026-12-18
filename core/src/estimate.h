@@ -9,6 +9,11 @@
 
 struct sema;
 
+struct sema_estimates {
+  uint32_t est_done;
+  ozni_table *estimated_steps;
+};
+
 enum { OZNI_EST_SOURCES = 8 };
 
 typedef struct ozni_est_sources {

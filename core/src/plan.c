@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT OR Apache-2.0 */
 #include <string.h>
 
+#include "estimate.h"
 #include "lang.h"
 #include "plan.h"
 #include "sema.h"
@@ -1224,7 +1225,7 @@ void ozni_sema_unknown_times(sema *s) {
   if (s->unstated_times != nullptr) {
     ozni_table_truncate(s->unstated_times, 0);
   }
-  for (; s->est_requests != nullptr && s->time_done < s->est_done; s->time_done++) {
+  for (; s->est_requests != nullptr && s->time_done < s->settled->est_done; s->time_done++) {
     const ozni_est_request *r = ozni_table_get(s->est_requests, s->time_done);
     if (r->kind != OZNI_EST_UNTIL || r->timed || r->estimated || !r->unstated) {
       continue;
@@ -1325,8 +1326,8 @@ bool ozni_sema_schedule_entry(sema *s, sched_out *o) {
   ozni_index from = ozni_table_count(s->c->diags);
   bool made = unknown_times(s) ? schedule_unknown(s, o) : schedule_steps(s, o);
   bool estimated = false;
-  for (ozni_index k = 0; s->estimated_steps != nullptr && k < ozni_table_count(s->estimated_steps); k++) {
-    estimated = estimated || *(const ozni_index *)ozni_table_get(s->estimated_steps, k) > s->ir_base;
+  for (ozni_index k = 0; s->settled->estimated_steps != nullptr && k < ozni_table_count(s->settled->estimated_steps); k++) {
+    estimated = estimated || *(const ozni_index *)ozni_table_get(s->settled->estimated_steps, k) > s->ir_base;
   }
   for (ozni_index k = from; estimated && k < ozni_table_count(s->c->diags); k++) {
     ozni_diag *d = ozni_table_at(s->c->diags, k);

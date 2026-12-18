@@ -208,6 +208,8 @@ typedef struct ir_slot {
   bool timed;
 } ir_slot;
 
+struct sema_estimates;
+
 typedef struct sema_site {
   ozni_index mod;
   ozni_index file;
@@ -218,6 +220,7 @@ typedef struct sema_site {
 typedef struct sema {
   ozni_project *pr;
   ozni_ctx *c;
+  struct sema_estimates *settled;
   ozni_table *dims;
   ozni_index base_unit[OZNI_MAX_DIMS];
   ozni_table *units;
@@ -313,11 +316,9 @@ typedef struct sema {
   bool volume_bound;
   const food *volume_missing;
   const food *req_missing;
-  uint32_t est_done;
   uint32_t time_done;
   ozni_table *est_requests;
   ozni_table *unstated_times;
-  ozni_table *estimated_steps;
   ozni_table *time_slots;
   ozni_index until_axis;
   ozni_index until_value;
