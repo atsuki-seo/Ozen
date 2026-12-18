@@ -545,6 +545,7 @@ void ozni_sema_diag(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, u
 void ozni_sema_possible_since(sema *s, ozni_index from);
 void ozni_sema_diag_once_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end,
                             const ozni_str *args, uint16_t nargs);
+bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind);
 bool ozni_sema_narrating(const sema *s);
 void ozni_sema_limit_diag_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t start, uint32_t end, uint64_t limit);
@@ -624,6 +625,7 @@ bool ozni_sema_type_field(sema *s, ozni_index tfile, ozni_index tnode, ozni_inde
                           ozni_index *fnode, uint32_t depth);
 bool ozni_sema_value_qty(sema *s, ozni_index file, ozni_index node, ozni_qty *out);
 ozni_index ozni_sema_base_type(const sema *s, ozni_index tfile, ozni_index tnode, ozni_index *range);
+bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode);
 bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
                         uint32_t depth);
 
@@ -732,6 +734,7 @@ void ozni_sema_unjudged(sema *s, ozni_index file, const ozni_node *cn, const ozn
 int ozni_sema_check_verdict(sema *s, const ozni_node *expr, ozni_qty l, ozni_qty r);
 void ozni_sema_report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni_index file, uint32_t start,
                             uint32_t end, bool once);
+ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn);
 bool ozni_sema_pickable(sema *s, ozni_index name);
 void ozni_sema_setup_configs(sema *s);
 
@@ -841,10 +844,7 @@ void ozni_sema_check_supplied_marks(sema *s, ozni_index file, ozni_index recnode
 void ozni_sema_check_source_marks(sema *s, ozni_index file, ozni_index node, bool header);
 
 /* decl.c */
-bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n);
 void ozni_sema_load_rules(sema *s);
-ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn);
-bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode);
 void ozni_sema_check_definitions(sema *s, bool std);
 
 /* entry.c */

@@ -412,6 +412,22 @@ void ozni_sema_report_check(sema *s, ozni_index tfile, const ozni_node *cn, ozni
   d->severity = str_is(sev, "warn") ? OZNI_SEV_WARNING : str_is(sev, "info") ? OZNI_SEV_INFO : OZNI_SEV_ERROR;
 }
 
+ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn) {
+  const ozni_node *expr = cn->first != 0 ? nd(s, file, cn->first) : nullptr;
+  if (expr == nullptr) {
+    return (ozni_str){"", 0};
+  }
+  ozni_str op = expr->kind == OZNI_N_Binary ? S(s, expr->text) : src_text(s, file, expr);
+  if (!str_is(op, "<") && !str_is(op, "<=") && !str_is(op, ">") && !str_is(op, ">=")) {
+    return op;
+  }
+  ozni_str sev = S(s, cn->text3);
+  if (cn->text3 != 0 && !str_is(sev, "warn") && !str_is(sev, "info") && !str_is(sev, "error")) {
+    return sev;
+  }
+  return (ozni_str){nullptr, 0};
+}
+
 static void run_checks(sema *s, ozni_index tfile, ozni_index tnode, uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
     ozni_limit_hit(s->c, OZNI_LI_typeDepth);

@@ -83,16 +83,6 @@ static takes_type takes_type_of(sema *s, ozni_index file, ozni_index e, ozni_ind
   return out;
 }
 
-bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n) {
-  for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
-    const ozni_diag *d = ozni_table_get(s->c->diags, k);
-    if (d->span.file == file && d->span.start >= n->span.start && d->span.end <= n->span.end) {
-      return true;
-    }
-  }
-  return false;
-}
-
 static void check_takes(sema *s, ozni_index file, ozni_index holder, ozni_index afile, ozni_index anode) {
   int time = dim_named(s, LANG(Time)), count = dim_named(s, LANG(Count));
   for (ozni_index c = nd(s, file, holder)->first; c != 0; c = nd(s, file, c)->next) {
@@ -241,22 +231,6 @@ void ozni_sema_load_rules(sema *s) {
   }
 }
 
-ozni_str ozni_sema_check_form(sema *s, ozni_index file, const ozni_node *cn) {
-  const ozni_node *expr = cn->first != 0 ? nd(s, file, cn->first) : nullptr;
-  if (expr == nullptr) {
-    return (ozni_str){"", 0};
-  }
-  ozni_str op = expr->kind == OZNI_N_Binary ? S(s, expr->text) : src_text(s, file, expr);
-  if (!str_is(op, "<") && !str_is(op, "<=") && !str_is(op, ">") && !str_is(op, ">=")) {
-    return op;
-  }
-  ozni_str sev = S(s, cn->text3);
-  if (cn->text3 != 0 && !str_is(sev, "warn") && !str_is(sev, "info") && !str_is(sev, "error")) {
-    return sev;
-  }
-  return (ozni_str){nullptr, 0};
-}
-
 static void check_codes(sema *s, bool std) {
   ozni_table *seen = ozni_table_new(s->c->arena, sizeof(ozni_index));
   if (seen == nullptr) {
@@ -319,17 +293,6 @@ static void check_codes(sema *s, bool std) {
       }
     }
   }
-}
-
-bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode) {
-  ozni_index ptype = field_type_node(s, afile, pnode), range, ef, en;
-  if (ptype == 0) {
-    return false;
-  }
-  const ozni_node *bn = nd(s, afile, ozni_sema_base_type(s, afile, ptype, &range));
-  return bn->kind == OZNI_N_TypeRef &&
-         (ozni_sema_dim_index(s, bn->text) >= 0 ||
-          (ozni_sema_find_from(s, afile, bn->text, &ef, &en) && nd(s, ef, en)->kind == OZNI_N_Enum));
 }
 
 static bool unstated_arg_ok(sema *s, ozni_index file, const ozni_node *call, ozni_index arg) {

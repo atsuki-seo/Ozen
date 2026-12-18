@@ -51,6 +51,16 @@ void ozni_sema_diag_once_at(sema *s, ozni_diag_id id, ozni_index file, uint32_t 
   ozni_sema_diag(s, id, file, start, end, args, nargs);
 }
 
+bool ozni_sema_diag_inside(const sema *s, ozni_index file, const ozni_node *n) {
+  for (ozni_index k = 0; k < ozni_table_count(s->c->diags); k++) {
+    const ozni_diag *d = ozni_table_get(s->c->diags, k);
+    if (d->span.file == file && d->span.start >= n->span.start && d->span.end <= n->span.end) {
+      return true;
+    }
+  }
+  return false;
+}
+
 ozni_est_request *ozni_sema_est_request(sema *s, uint8_t kind) {
   if (s->est_requests == nullptr) {
     s->est_requests = ozni_table_new(s->c->arena, sizeof(ozni_est_request));

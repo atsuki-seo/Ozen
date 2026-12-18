@@ -1024,6 +1024,17 @@ ozni_index ozni_sema_base_type(const sema *s, ozni_index tfile, ozni_index tnode
   return tnode;
 }
 
+bool ozni_sema_quantity_param(sema *s, ozni_index afile, ozni_index pnode) {
+  ozni_index ptype = field_type_node(s, afile, pnode), range, ef, en;
+  if (ptype == 0) {
+    return false;
+  }
+  const ozni_node *bn = nd(s, afile, ozni_sema_base_type(s, afile, ptype, &range));
+  return bn->kind == OZNI_N_TypeRef &&
+         (ozni_sema_dim_index(s, bn->text) >= 0 ||
+          (ozni_sema_find_from(s, afile, bn->text, &ef, &en) && nd(s, ef, en)->kind == OZNI_N_Enum));
+}
+
 bool ozni_sema_kind_has(sema *s, ozni_index kfile, ozni_index knode, ozni_index rfile, const ozni_node *req,
                         uint32_t depth) {
   if (depth > OZNI_LV_typeDepth) {
