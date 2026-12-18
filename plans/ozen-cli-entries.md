@@ -1536,6 +1536,59 @@ made 24 findings; all were taken:
 - §8: the item "whether the commands of §4.6 are right" was decidable by the code and moved to P3-2's confirmation;
   the item on messages keeps only their wording, since their form follows `jc-flags.sh`.
 
+The audit of P4-2 (a subagent given §1, §3's lists, §4, §8, the cases and goldens of the range and the build of
+`HEAD`, with probes on a package of three modules, one in a folder, and on a folder of loose files, each run also on
+the range start's build) adds these rows:
+
+| S | Aspect | Test or goal | Break it by | Task |
+| --- | --- | --- | --- | --- |
+| S13 | path | table line `--allow SAF --warn SAF` (a category over two flags) | compare only the names `ozni_diag_lookup` reads | P4-2 |
+| S36 | boundary | `build-limit.sh` (`build --max-input-bytes 10`: `check`'s lines, exit 1, `out/` kept, no index) | list the entries of a project over a limit | P4-2 |
+| S38 | normal | `entry-no-project.sh` (`debug entry` with no package and no FILE refuses as `render` does, exit 2) | load an empty project for `debug entry` | P4-2 |
+| S66 | boundary | table line with `criticalPath` as the 65th `--deny` name: exit 1, `error SCH009` first | read the 65th name and drop it | P4-2 |
+| S76 | path | `entry-file-path.sh` (a package's FILE as an absolute path, `../pkg/soup.ozen` and `side/../soup.ozen`: `check`, `check --format json`, `debug entry`, `debug ir`, `render`, `bundle`, `build` as for `soup.ozen`; a file outside the package is `NAM010`) | match the typed path with the folder walk's path only | P4-2 |
+
+and finds and answers:
+
+- Two faults, each fixed with its case first. A FILE target inside a package typed as an absolute path or through
+  `..` was `NAM010` for every command (the core matched the typed text with the walk's path, and only a leading `./`
+  was dropped), where D24 has it name the file's module; `cli/src/main.c` now rewrites such a target to its path from
+  the package's folder before the core sees it (`package_targets`), resolving the file's folder and not the file, so
+  a linked file keeps its name. `debug entry` with no package and no FILE loaded an empty project and printed `NAM010`
+  at `std/package.ozen` with exit 1 (as at the range start), while `render`, whose entry it prints (D10), and every
+  other command that takes an entry say `ozen: no FILE given and no package.ozen in this folder` with exit 2; only
+  `debug definitions`, which lists std's definitions, keeps the empty project. Neither changes an output of the
+  comparison: no argument line of the inputs names an absolute path or `..`, and no path runs `debug entry` without
+  a file.
+- Three claims held with no case that showed them, now pinned (the rows above, green at their parent and excused in
+  `scripts/red-first-exceptions.txt`): the 65th level name takes effect (S66's line read 65 names, but a 65th dropped
+  silently would pass it), a category given to two flags is refused (S13; `safety/cli-allow-saf` runs its two flags
+  apart since P3-1), and `build` over an input limit prints `check`'s lines (S36; only `G-CE-SAME`'s allowed lines
+  covered it, and an allowed line does not say what the new output is).
+- Answered with no test: a second target (`check a b`, `render a b`, `bundle a b`, `debug entry a b`, `debug ir a b`)
+  and a target of a command that takes none (`debug options foo`, `debug fields foo`, `debug modules soup`, `init a
+  b`, `unbundle a b`) print the usage with exit 2, as at the range start, so no target is dropped; `--kitchen=home`
+  and `--` are `cli: unknown option` with exit 2, so no value is dropped; an empty target (`check ""`, `build ""`,
+  `debug entry ""`) and `--entry " "` are `NAM010` with the text, S32's answer for a target that names no entry (D8's
+  refusal is a flag's value's); `--entry a:b` is `NAM010` while a target `a:b` is `cli: use a module path, not
+  file:name` (`entry-colon.sh`), since the colon rule is a target's and a name with a colon names nothing (D11); a
+  target beside an `--entry` that names nothing in it (`check soup --entry stew`) is `NAM010` with the `--entry`
+  value, the spec of D11; `build --max-depth 2` builds each entry with `MAC002` and exit 1 while
+  `--max-input-bytes 10` stops the listing, since the listing stops for the parse's stops (S36's correction) and a
+  limit of the analysis is an entry's error; `build .` is `NAM010` (the range start's `cli: no entry matches .`),
+  since a folder target is a module's folder and no target builds the project; a FILE outside the package named from
+  inside it (`check ../outside/solo.ozen`) is `NAM010`, as a dependency's FILE is (§3, P2-2); `render` and `bundle`
+  whose entry is `NAM010` write no `-o` file; `out/index.json` writes a byte below 0x20 as `\u00XX`
+  (`put_json_string`), and `out-index-escape.sh` pins `"` and `\` only, since a file name with a control byte is
+  not a module any input has.
+- §8: both items stay with the person; what a command decides of them is pinned (the table's messages,
+  `readme-usage.sh`, `readme-emit.sh`, `G-DOCS-EXAMPLES`). §3's note of P1-3 sends `render --lang xx`, `--dialect
+  nosuch`, `--stage nosuch` and `render -o nodir/x.html` to §8, which has no such item: S18 decides them for this
+  plan (a value that names something unknown keeps the range start's answer, pinned by the `unknown` lines), and
+  whether the renderer refuses them is a question of `renderers/`, outside this plan's files (S57).
+- Outside this plan's files, handed on: `core/src/levels.c`'s 64-bit mask, which prints no `SAF002` for a SAF
+  selector given as the 65th or a later level name (§3, P3-1), to plan E's one judgment of limits.
+
 ---
 
 ## 6. Phases and tasks
