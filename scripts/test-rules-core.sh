@@ -866,6 +866,40 @@ expect writers-two-functions-ok "$r" 0 "writers: 7 items, 0 failed" writers
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
 expect writers-empty-input "$r" 1 "writers: 0 items, 3 failed" writers
 
+# size: no .c file of core/src or cli/src over 2,500 lines
+# size_repo N: core/src/big.c of N lines, whose function grow has 4, and cli/src/main.c, whose main has 5
+size_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core/src" "$r/cli/src"
+  { printf 'int grow(int x) {\n  x += 1;\n  return x;\n}\n'; seq 5 "$1" | sed 's/^/int v/; s/$/;/'; } > "$r/core/src/big.c"
+  printf 'int main(void) {\n  int a = 0;\n  a += 1;\n  return a;\n}\n' > "$r/cli/src/main.c"
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(size_repo 2500)
+expect size-ok "$r" 0 "size: 2 items, 0 failed" size
+saw size-ok-file 'info  the longest file: core/src/big.c, 2500 lines'
+saw size-ok-function 'info  the longest function: main of cli/src/main.c, 5 lines'
+# A brace in a character literal or a string opens no block.
+r=$(size_repo 2500); sed -i "s/int a = 0;/int a = '{' + \"{\"[0];/" "$r/cli/src/main.c"; commit "$r"
+expect size-brace-literal-ok "$r" 0 "size: 2 items, 0 failed" size
+saw size-brace-literal-function 'info  the longest function: main of cli/src/main.c, 5 lines'
+r=$(size_repo 2501)
+expect size-over "$r" 1 "size: 2 items, 1 failed" size
+saw size-over-shown '      | core/src/big.c: 2501 lines'
+# A last line with no newline is a line.
+r=$(size_repo 2500); printf 'int w;' >> "$r/core/src/big.c"; commit "$r"
+expect size-over-no-newline "$r" 1 "size: 2 items, 1 failed" size
+r=$(size_repo 10); seq 2501 | sed 's/^/int c/; s/$/;/' >> "$r/cli/src/main.c"; commit "$r"
+expect size-over-cli "$r" 1 "size: 2 items, 1 failed" size
+saw size-over-cli-shown '      | cli/src/main.c: 2506 lines'
+# Only the .c files: a header and a file of another folder may be longer.
+r=$(size_repo 10); mkdir -p "$r/tests"
+seq 3000 | sed 's/^/int h/; s/$/;/' > "$r/core/src/big.h"; cp "$r/core/src/big.h" "$r/tests/long.c"; commit "$r"
+expect size-other-files-ok "$r" 0 "size: 2 items, 0 failed" size
+r=$(new_repo); echo x > "$r/README"; commit "$r"
+expect size-empty-input "$r" 1 "size: 0 items, 1 failed" size
+
 # speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
 # speed_repo HEAD_BODY [TAG_BODY]: a tag v0.1.0 whose command runs TAG_BODY (sleep 0.05 s), then HEAD, whose
 # command runs HEAD_BODY. The third command checks the generated recipe, the one argument that is an absolute path.
