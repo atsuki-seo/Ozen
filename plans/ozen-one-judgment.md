@@ -723,6 +723,76 @@ is released at the end of plan F (Q7).
   0.0% allowed`; `G-OJ-LINT` exit 0 with no `FAIL` line; `G-OJ-LINT-TIME` `lint-time: ok`; `G-CORE-SPEED` `goal
   G-CORE-SPEED: pass` (`speed: 3 items, 0 failed`). `G-OJ-CI` and `G-REPO-PUBLIC` run from P0-2: the range start's code
   was not pushed when P0-1 took these, and `G-REPO-PUBLIC` over an empty range fails ("examined nothing").
+- **Found by P1-1.**
+  - §3.1's confirmation for P1-1: at the range start the unit diagnostics (`TYP004 unitCycle`, `TYP005 baseUnitChanged`,
+    `TYP001` of a unit's value, and `MAC005 internalLimit` of `dimensions` and `unitDepth`) were reported only by the
+    recipes' check (`ozni_sema_build_units`, called at `run.c:137` for the std and `:158` for a project), so `debug
+    definitions`, `debug entry` and `render` of an input with such an error printed the definitions, the entry or
+    `NAM010 noEntry`. The goldens whose outputs changed under those commands: `dim/unit-cycle`, `dim/base-unit-redefine`,
+    `decl/unit` (its own `g = base` is `TYP005`), `defs/kind-follow-unit` (`TYP001` of `scoop`), `silent/unit-dim`
+    (`TYP001` of `k4` beside its `TYP029`), `limits/internal-dimensions-over`, `limits/internal-unitDepth-over`. No golden
+    runs `debug modules` on a package with a unit error but the new `bundle/unit-error`. The definitions' output changed
+    for `decl/unit` (`tbsp`, `gPerMl`), `defs/kind-unit-dimension` (`sprig`, `glug`) and `silent/unit-dim` (`weird`,
+    whose written `Onion` is no dimension, loses its `"dimension"`). No input of the comparison writes estimates' data in
+    a derived unit (D7: none but the new goldens). The std's units all write their dimension, so no std output changed
+    (`debug std-check`, `debug embedded-std`, `G-STD-CHECK` 268 items).
+  - S70's premise is not the range start's: `bundle` of a project whose unit has an error was refused at the range start
+    too, by the recipes' check that `bundle` runs once the load has no error (`bundle.c:552`–`:555`), with that check's
+    infos (`ASM002`, `ASM004`, `SCH009`) beside the unit's error. After P1-1 the load refuses it with the unit's error
+    alone (golden `bundle/unit-error`).
+  - Where the table is: `ozni_units` (`sema.h`: `dims`, `base_unit`, `units`) in `ozni_project`'s new member `units`,
+    built by `ozni_units_build` (`units.c`), which `ozni_project_load` calls right before `ozni_defcheck` (`resolve.c`);
+    the std's path is the same load (check.c's `debug std-check` loads first), so the estimates' data check runs after
+    the table in both paths with no change of `check.c` or `run.c` but the removal of the two `ozni_sema_build_units`
+    calls. The part `unitset` now holds only `const ozni_units *table`; the walk's `unit_stack[256]` and `unit_depth`
+    became the build's local `ozni_index stack[OZNI_LV_unitDepth]` (an array bounded by a limit row, for D18's
+    inventory) and `deprecated_unit` an out parameter of `ozni_units_path`. `unit_info` moved from `sema_int.h` into
+    `units.c` with a new member `written` (the unit writes a dimension). The readers: `ozni_units_path` (a unit path's
+    factor and dimension; the recipes' check's `ozni_sema_qty_of`, the definition checks and the estimates' data check),
+    `ozni_units_type` (a dimension type written as text, `Mass/Count`), `ozni_units_dim_name` (the dimensions' table
+    order, which `ozni_sema_dim_name_text` now calls), `ozni_units_dimension` (the definitions' output). One loop reads a
+    quantity literal's parts (`qty_parts`) for the recipes' check, which reports through the sema, and for a unit's value
+    in the build, which reports nothing.
+  - `ozni_defcheck_quantity` lost its `ozni_buf *` parameter (the found dimension's name is interned); its callers are
+    `defcheck.c`'s `quantity` and `estimate_check.c`'s two.
+  - A unit whose value names an unknown unit (`unit x : Mass = 2 zork`) is reported by no check, at the range start as
+    after P1-1: the build resolves a unit's value without reporting, so the unit is unresolved in silence. Out of D6's
+    scope; a candidate for P5-1's audit (U5).
+  - S6's break ("report the unit diagnostics in the build and in the recipes' check") cannot be seen in any output:
+    `ozni_sema_report_once` (`entry.c:125`) drops a diagnostic equal to an earlier one at the end of a run. The break
+    that can be seen, the diagnostics reported by the recipes' check only, is S7's and S70's.
+  - `G-OJ-ONE` after P1-1: `one: 0 11 5 1 6 33 20 2 9` (a from 7 to 0).
+- **Found by P1-2.**
+  - `ozni_decl_min_doneness(checker *k, decl_ref ing, decl_ref part, bool *written)` (`ledger.c`, declared in
+    `defcheck.h`) takes the definition checks' lookups (`ozni_defcheck_find_decl` through a `checker`) and declaration
+    references with their module; the ledger's `cand_min_doneness` builds a `checker` of the project and takes each
+    module from the node (`ozni_sema_mod_at_node`), where the old rank looked a name up from the file's module
+    (`ozni_sema_find_from`). `*written` says a written value decided the rank, which the ledger's converted foods read
+    (they return a written rank without the inputs' rank, as at the range start). The written value has one reader,
+    `ozni_decl_written_doneness` (`ledger.c`), which the definition check's reachability test (`unreachable_doneness`)
+    also calls for the ingredient and each part; D11's "`written_doneness` removed" is met by the move, since the
+    reachability test needs the written node.
+  - The trait walk of the rule is the ledger's (`has_trait`, which stops past `typeDepth`, `depth > 32`, as
+    `ozni_sema_decl_has_trait` does), not the definition check's `descends` (`depth >= 32`): with `descends`,
+    `limits/internal-typeDepth-exact` got `MAC005 ["typeDepth", "32"]` (the first build of P1-2). The definition check's
+    Hazard test thereby allows the same 32 levels the ledger allows; no input of the comparison changed by it.
+  - The part's Hazard is read as `ozni_sema_part_is` reads it (the part's own name, its `traits`, its `extends`), by
+    `part_has_trait` and `part_named` of `ledger.c`; the definition check calls the rule with no part.
+  - At the limit C9's walk reaches the limit as well: it reads C0's `Hazard` at depth 9 and then stops, so `MAC005` comes
+    from C9's and C10's walks, once per run.
+  - `scripts/ledger-functions.txt`: `doneness_rank`, `written_rank`, `cand_written`, `cand_written_min` and
+    `cand_min_doneness default` became `decl_node`, `doneness_axis`, `doneness_rank`, `decl_child`,
+    `ozni_decl_written_doneness`, `written_rank`, `part_named`, `has_trait`, `part_has_trait`, `min_rank`,
+    `ozni_decl_min_doneness default` and `cand_min_doneness` (the ledger's call of the rule).
+  - The golden §5.2 calls `bundle/contains-deep` is `bundle/min-doneness-deep`: `scripts/compare-outputs.py` runs the
+    global `bundle -o out.ozen` and `check -k home` in the first package of the inputs (`package = next(...)`,
+    `compare-outputs.py:217`), and `contains-deep` sorts before `bundle/contents`, so the global `bundle -o` would have
+    packed a refused project instead of `bundle/contents` and lost what it covers (the harness's comparison showed
+    `<global> | option.short-output` differ). The input holds C0 to C9 with the axis doneness and C10 without it, so the
+    range start packs it and only `MAC005` refuses it; `defs/min-doneness-deep` holds the probe `oj/contains10` itself.
+  - `G-OJ-ONE` after P1-2: `one: 0 11 5 0 0 33 20 2 9`; `G-OJ-SURFACE`: `surface: 0 0 0 0`.
+  - `G-OJ-SAME` at the end of P1-2 with the lines of `e11-s9.txt`: `compare: 2936 contexts, 87665 runs, 0 differ, 278
+    allowed, 0 stale, 0.3% allowed` (2922 contexts at the range start; the difference is the 9 new goldens).
 
 ### 3.1 To confirm at the start of a phase
 
@@ -1450,6 +1520,52 @@ while working change §3, §4 and §5 directly.
   - `self-test bindings/wasm/worker-test.sh of wasm (need ozen-wasm)`
   - `self-test renderers/tools/browser-test.sh of wasm (need google-chrome)`
   - `self-test scripts/make-release.sh of wasm (need ozen-wasm)`
+- Phase gate P0-2: `G-OJ-SAME` against itself `compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed`; `G-OJ-SURFACE` `surface: 0 0 0 0`; `G-OJ-ONE` `one: 7 11 5 1 6 33 20 2 9`; push `b44f4bec` (the start); ci.yml run 50408572796 and agents.yml run 50408572775 succeeded.
+- Changed output: tests/golden/estimates/unit-derived-dimension.ozen | * | new golden: heatUp written in a unit with no written dimension is EST004 with the dimension the unit table gives, Mass, and its section is not used, so the step is SCH012 and gets no ASM010; with the estimates off neither is printed (S1, S2, S9)
+- Changed output: tests/golden/dim/derived-unit-field.ozen | * | new golden: unitWeight in a unit with no written dimension is TYP001 with the dimension of its value, as with a written one (S3)
+- Changed output: tests/golden/dim/derived-unit-chain.ozen --kitchen home | * | new golden: a unit made of another derived unit is Mass for the definition checks, the estimates' data check and the recipes' check alike (S4)
+- Changed output: tests/golden/dim/compound-dimension-name.ozen | * | new golden: a declaration's quantity of a compound dimension names the found dimension in the order of the dimensions' table, as the recipes' check does (S79)
+- Changed output: tests/golden/dim/unit-cycle-definitions.ozen | * | new golden: debug definitions prints a unit's own errors, which the load now reports (S7)
+- Changed output: tests/golden/dim/derived-unit-definitions.ozen | * | new golden: the definitions print each unit's dimension from the unit table, a written one or its value's (S71)
+- Changed output: tests/golden/bundle/unit-error | * | new golden: bundle refuses a project whose unit has an error with the load's error, before the recipes' check runs (S70)
+- Changed output: tests/golden/decl/unit.ozen | check.emit-definitions | the definitions print the dimension of tbsp and gPerMl from the unit table, Volume and Mass/Volume (D6, S71)
+- Changed output: tests/golden/decl/unit.ozen | check.emit-all | the definitions print the dimension of tbsp and gPerMl from the unit table, Volume and Mass/Volume (D6, S71)
+- Changed output: tests/golden/decl/unit.ozen | check.mask-bindings | the definitions print the dimension of tbsp and gPerMl from the unit table, Volume and Mass/Volume (D6, S71)
+- Changed output: tests/golden/decl/unit.ozen | check.mask-bindings-types | the definitions print the dimension of tbsp and gPerMl from the unit table, Volume and Mass/Volume (D6, S71)
+- Changed output: tests/golden/decl/unit.ozen | check.mask-golden-json | the definitions print the dimension of tbsp and gPerMl from the unit table, Volume and Mass/Volume (D6, S71)
+- Changed output: tests/golden/decl/unit.ozen | debug.definitions | the load reports TYP005 baseUnitChanged of the file's own g, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/decl/unit.ozen | debug.entry | the load reports TYP005 baseUnitChanged of the file's own g, so debug entry prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/decl/unit.ozen | render | the load reports TYP005 baseUnitChanged of the file's own g, so render prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/defs/kind-unit-dimension.ozen | check.emit-definitions | the definitions print the dimension of sprig and glug from the unit table, Count and Volume (D6, S71)
+- Changed output: tests/golden/defs/kind-unit-dimension.ozen | check.emit-all | the definitions print the dimension of sprig and glug from the unit table, Count and Volume (D6, S71)
+- Changed output: tests/golden/defs/kind-unit-dimension.ozen | check.mask-bindings | the definitions print the dimension of sprig and glug from the unit table, Count and Volume (D6, S71)
+- Changed output: tests/golden/defs/kind-unit-dimension.ozen | check.mask-bindings-types | the definitions print the dimension of sprig and glug from the unit table, Count and Volume (D6, S71)
+- Changed output: tests/golden/defs/kind-unit-dimension.ozen | check.mask-golden-json | the definitions print the dimension of sprig and glug from the unit table, Count and Volume (D6, S71)
+- Changed output: tests/golden/defs/kind-follow-unit.ozen | debug.definitions | the load reports TYP001 of the value of the unit scoop, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/defs/kind-follow-unit.ozen | debug.entry | the load reports TYP001 of the value of the unit scoop, so debug entry prints it and no entry (D6, S7)
+- Changed output: tests/golden/defs/kind-follow-unit.ozen | render | the load reports TYP001 of the value of the unit scoop, so render prints it and does not run the recipes' check (D6, S7)
+- Changed output: tests/golden/dim/base-unit-redefine.ozen | debug.definitions | the load reports TYP005 baseUnitChanged, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/dim/base-unit-redefine.ozen | debug.entry | the load reports TYP005 baseUnitChanged, so debug entry prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/dim/base-unit-redefine.ozen | render | the load reports TYP005 baseUnitChanged, so render prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/dim/unit-cycle.ozen | debug.definitions | the load reports TYP004 unitCycle, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/dim/unit-cycle.ozen | debug.entry | the load reports TYP004 unitCycle, so debug entry prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/dim/unit-cycle.ozen | render | the load reports TYP004 unitCycle, so render prints it where it printed NAM010 noEntry (D6, S7)
+- Changed output: tests/golden/limits/internal-dimensions-over.ozen | debug.definitions | the unit table's MAC005 internalLimit of dimensions is reported by the load, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/limits/internal-dimensions-over.ozen | debug.entry | the unit table's MAC005 internalLimit of dimensions is reported by the load, so debug entry prints it and no entry (D6, S7)
+- Changed output: tests/golden/limits/internal-dimensions-over.ozen | render | the unit table's MAC005 internalLimit of dimensions is reported by the load, so render prints it and does not run the recipes' check (D6, S7)
+- Changed output: tests/golden/limits/internal-unitDepth-over.ozen | debug.definitions | the unit table's MAC005 internalLimit of unitDepth is reported by the load, so debug definitions prints it and no definitions (D6, S7)
+- Changed output: tests/golden/limits/internal-unitDepth-over.ozen | debug.entry | the unit table's MAC005 internalLimit of unitDepth is reported by the load, so debug entry prints it and no entry (D6, S7)
+- Changed output: tests/golden/limits/internal-unitDepth-over.ozen | render | the unit table's MAC005 internalLimit of unitDepth is reported by the load, so render prints it and does not run the recipes' check (D6, S7)
+- Changed output: tests/golden/silent/unit-dim.ozen | check.emit-definitions | the definitions print no dimension for the unit weird, whose written Onion is not a dimension, since the unit table gives it none (D6, S71)
+- Changed output: tests/golden/silent/unit-dim.ozen | check.emit-all | the definitions print no dimension for the unit weird, whose written Onion is not a dimension, since the unit table gives it none (D6, S71)
+- Changed output: tests/golden/silent/unit-dim.ozen | check.mask-bindings | the definitions print no dimension for the unit weird, whose written Onion is not a dimension, since the unit table gives it none (D6, S71)
+- Changed output: tests/golden/silent/unit-dim.ozen | check.mask-bindings-types | the definitions print no dimension for the unit weird, whose written Onion is not a dimension, since the unit table gives it none (D6, S71)
+- Changed output: tests/golden/silent/unit-dim.ozen | check.mask-golden-json | the definitions print no dimension for the unit weird, whose written Onion is not a dimension, since the unit table gives it none (D6, S71)
+- Changed output: tests/golden/silent/unit-dim.ozen | debug.definitions | the load reports TYP001 of the value of the unit k4 beside the TYP029 it reported (D6, S7)
+- Changed output: tests/golden/silent/unit-dim.ozen | debug.entry | the load reports TYP001 of the value of the unit k4 beside the TYP029 it reported (D6, S7)
+- Changed output: tests/golden/silent/unit-dim.ozen | render | the load reports TYP001 of the value of the unit k4 beside the TYP029 it reported (D6, S7)
+- Changed output: tests/golden/defs/min-doneness-deep.ozen | * | new golden: the definition check answers minDoneness through the ledger's rule, so C9 keeps TYP013 at the limit and C10, whose walk passes containsDepth, gets MAC005 internalLimit under check and debug definitions (S10, S11)
+- Changed output: tests/golden/bundle/min-doneness-deep | * | new golden: bundle refuses a project whose declarations hold a contains chain deeper than containsDepth with the load's MAC005, where it packed it (S72)
 
 ---
 
