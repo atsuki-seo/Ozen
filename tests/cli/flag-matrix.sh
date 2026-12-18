@@ -11,6 +11,10 @@ lines=0
 failed=0
 first=""
 n=0
+tree() {
+  find . | LC_ALL=C sort
+  find . -type f -exec cksum {} + | LC_ALL=C sort
+}
 while IFS= read -r line || [ -n "$line" ]; do
   n=$((n + 1))
   case "$line" in ''|'#'*) continue ;; esac
@@ -22,14 +26,19 @@ while IFS= read -r line || [ -n "$line" ]; do
   cd "$work/line-$n" || exit 1
   package
   recipe soup.ozen soup
+  file out/kept.txt <<< kept
+  before=$(tree)
   out=$("$ozen" "${argv[@]}" 2>&1 < /dev/null)
   got=$?
+  after=$(tree)
   cd "$work" || exit 1
   head=${out%%$'\n'*}
   if [ "$got" != "$status" ]; then
     problem="exit $got, want $status"
   elif ! [[ $head =~ $message ]]; then
     problem="the first line '$head' does not match $message"
+  elif [ "$status" = 2 ] && [ "$before" != "$after" ]; then
+    problem="a refused command changed the folder: $(diff <(printf '%s\n' "$before") <(printf '%s\n' "$after") | grep '^[<>]' | head -1)"
   else
     continue
   fi
