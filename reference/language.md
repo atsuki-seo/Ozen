@@ -201,8 +201,9 @@ definition marked `local` is visible only in its module: importing it is `import
 (NAM005), also inside a bundle. A module of recipes that imports a module of menus is
 `recipeImportsMenu` (PKG002), modules that import each other are `importCycle` (PKG001), and a
 recipe or a menu that names a kitchen is `kitchenReference` (NAM008): the kitchen is given
-by `-k`. The diagnostics of a dependency's files are not shown, but for its `SAF` errors and the
-allergy errors that keep their severity ([Annotations](#annotations)).
+by `-k`. The diagnostics of a dependency's files are not shown, but for its `SAF` errors and its
+fixed errors, and a dependency with errors is one error of the project
+([Fixed diagnostics](#fixed-diagnostics)).
 
 ## Recipes and ingredients
 
@@ -1283,11 +1284,9 @@ error SAF007 soilServed sticks.ozen:8:16-8:51 args=["Carrot"]: soil served
 result error errors=1 warnings=0 infos=1
 ```
 
-A diagnostic of `SAF` keeps its severity: `allow`, `warn` and the options lower neither
-`undercooked` and `soilServed` nor hide the warning `lightlyCooked`, and an `allow` or a `warn`
-that tries is `fixedSeverity` (SAF002), at the annotation or, for a flag or the options, at the
-start of the file. So does `duplicateArgument` (NAM014) wherever it is reported, since the value
-written twice may be the one a safety check reads, and so do the `axisValue`, `unknownArgument` and
+A diagnostic of `SAF` keeps its severity ([Fixed diagnostics](#fixed-diagnostics)): `allow`,
+`warn` and the options lower neither `undercooked` and `soilServed` nor hide the warning
+`lightlyCooked`. So do the `axisValue`, `unknownArgument` and
 `arity` of the argument of the std's `Allergen` (`Allergen<wheet>`), and the errors that would drop a diner's allergy: the
 `axisValue` of a value of the std's `AllergenKind` (a diner's `allergies: [wheet]`, or a field of
 a program's options type typed `[AllergenKind]`), the `type` (TYP015) of a value that is not a list
@@ -2775,7 +2774,7 @@ and must name a declaration of a kind that its place takes: a vessel in `uses` i
 A name has one definition in a module: a second one, also with other parameter types, is
 `duplicateDefinition` (NAM004). There is no overloading; actions that apply to several foods
 take a trait. A definition that takes the name of a definition of another module overrides it,
-with the info `localOverride` (NAM006).
+with the info `localOverride` (NAM006), but for the names that `reservedName` keeps (below).
 
 <!-- file: taro.ozen -->
 ```ozen
@@ -2884,7 +2883,7 @@ food carries no allergen from it; an argument beyond the parameters, or named by
 part's `traits: Allergen`) is `arity` (NAM012) at the trait, and the food carries no allergen
 from it. The enum is the one the trait's module sees, and a program cannot declare its own
 `AllergenKind` (`reservedName`), so the std's is not widened. These three diagnostics of the std's `Allergen` keep their severity
-as a diagnostic of `SAF` does ([Annotations](#annotations)); those of a program's own trait do
+as a diagnostic of `SAF` does ([Fixed diagnostics](#fixed-diagnostics)); those of a program's own trait do
 not. An argument whose parameter's type is not an enum is not checked, and a trait written in a
 requirement (a dish's `food: Allergen<egg>`) is not read. The allergen of a trait's parent
 reaches every food of the trait: with `trait Gluten : Allergen<wheat>`, a food `: Grain, Gluten`
@@ -3198,9 +3197,12 @@ result error errors=1 warnings=0 infos=0
 schedule.
 
 A definition outside `std` must not take a name that the compiler knows, such as `Mixture`,
-`Food` or `Hazard` (`reservedName`, NAM024). The rule holds for definitions only: a `let`, a
-parameter or an entry of a kitchen may take the name. The axis `proof` below also shows the
-checks of an axis:
+`Food`, `Hazard` or the dirt `allergen`, nor the name of an ingredient of `std`, such as `Carrot`,
+whatever kind of declaration it is (`reservedName`, NAM024, a fixed error), since it hides what
+`std` gives the name: with a `dish Onion`, `onion: 1 pcs` names the dish. An
+`extend ingredient` adds to the ingredient it names and takes no name. The rule holds for
+definitions only: a `let`, a parameter or an entry of a kitchen may take the name. The axis
+`proof` below also shows the checks of an axis:
 
 <!-- file: proof.ozen -->
 ```ozen
@@ -3389,7 +3391,8 @@ kitchen, a statement that reads it is not evaluated (`kitchenDependent`, SCH002,
 `cooks` is not a value in a recipe. A run with `--entry` also reports the statement as
 `notEvaluated` (ASM009), an info over the whole statement. An expression may compute with the
 amount of an ingredient, as `ceil(pork / kitchen.pan.capacity)` and `fry(pork / batches, 8 min)`
-do, but a comparison of a food, such as `if pork > 200 g`, is `foodArithmetic` (TYP043), a fixed error:
+do, but a comparison of a food, such as `if pork > 200 g`, is `foodArithmetic` (TYP043), a fixed
+error ([Fixed diagnostics](#fixed-diagnostics)):
 
 <!-- file: batches.ozen -->
 ```ozen
@@ -3486,9 +3489,8 @@ neither built in nor a `property` that names a serving annotation is `unknownAnn
 `NAME` in `allow`, `warn`, `deny` and `expect` is a diagnostic name, a category (`LIN`), or a group:
 `strict`, or a `property` made with `diagnostics(...)`. A code such as `LIN003` is
 `unknownDiagnostic` (NAM017). The innermost annotation wins over the options and the flags
-([Options and diners](#options-and-diners)), and a diagnostic of the category `SAF`, `duplicateArgument`
-(NAM014), and a diagnostic of the argument of `Allergen` or of a diner's allergies keep their severity
-(`fixedSeverity`, SAF002).
+([Options and diners](#options-and-diners)), and the fixed diagnostics keep their severity
+([Fixed diagnostics](#fixed-diagnostics)).
 
 `property NAME = diagnostics(NAME, ...)` declares a group of diagnostics that `allow`, `warn`
 and `deny` select by its name: `property loose = diagnostics(unended)` and `@allow(loose)`
@@ -3828,7 +3830,7 @@ of a type, a value of an enum or an axis, a `finer` line, the name of a `check`,
 `modes:`, `traits:`, the parents, `allow:`, `warn:`, `deny:`, `prefer:`, a diner's `allergies`
 and `picks`, `smallTools`, the names of one `@allow`). Writing one twice in its place is
 `duplicateArgument` (NAM014), an error at each occurrence after the first, which no option,
-annotation or flag lowers (`fixedSeverity`, SAF002). Two `ingredients` blocks in one recipe are
+annotation or flag lowers ([Fixed diagnostics](#fixed-diagnostics)). Two `ingredients` blocks in one recipe are
 written twice, as are two serving annotations on one place, or two of `@sameVessel` and
 `@newVessel`; the other annotations are taken once on a place, but `@allow`, `@warn`, `@deny`,
 `@expect`, `@source` and `@notRecorded`, which are written twice only with the same names or
@@ -3860,4 +3862,140 @@ error NAM014 duplicateArgument twice.ozen:3:26-3:34 args=["Pot", "count"]: dupli
 info SCH009 criticalPath twice.ozen:6:8-6:11 args=["600 s"]: critical path
 error NAM014 duplicateArgument twice.ozen:10:50-10:68 args=["hot", "useWithin"]: duplicate argument
 result error errors=2 warnings=0 infos=1
+```
+
+### Fixed diagnostics
+
+A fixed diagnostic keeps its severity. No `allow` or `warn`, as an annotation, a flag or a field
+of the options, lowers or hides it, since a run that hid it could end `result ok` with a safety
+check left unmade. An `allow` or a `warn` that names one, by its name, its category or
+a group, is `fixedSeverity` (SAF002), an info, at the annotation or, for a flag or the options,
+at the start of the first file the project loads. The fixed diagnostics are:
+
+- every diagnostic of the categories `SAF`, `SYN` and `MAC`: a syntax error or a limit stops the
+  checks or cuts them short, and `removedSyntax` (SYN018) leaves a removed form unread, so the
+  checks they did not reach would be lost;
+- `duplicateArgument` (NAM014), since the value written twice may be the one a safety check
+  reads ([Writing twice](#writing-twice));
+- `reservedName` (NAM024), a name of the compiler or of an ingredient of `std` taken by a
+  definition outside `std` ([Definitions](#definitions));
+- `safetyUnknown` (SAF008), `foodArithmetic` (TYP043) and `dependencyErrors` (PKG015), below;
+- the diagnostics of the argument of the std's `Allergen` and of a diner's allergies
+  ([Serving safely](#serving-safely)).
+
+**Unknown material.** The safety checks read of a food its type, its traits, its allergen kinds,
+its states and the dirt it leaves. A food whose type does not resolve (`pork: Prok 200 g`, an
+implicit `prok: 200 g`, a dish's `food: Prok`) or whose declaration is broken is
+`safetyUnknown` (SAF008), with the food and the code of the error behind it, at the ingredients
+line, the `buy` or the dish's `food:` that names it, once per food. A declaration of kind
+`ingredient`, `trait`, `kind`, `dirt` or `rule` is broken when a diagnostic that is an error by
+default lies inside it, or names it as `duplicateDefinition` (NAM004); a food is broken when its
+declaration is, or a trait or a kind it descends from, or a dirt its `leaves:` names. A warning or
+an info breaks nothing, and neither does an error inside `estimates { ... }`, an
+`extend ingredient` or the package `estimates`, nor an error of a step. A broken declaration that
+no recipe uses gives no `safetyUnknown`, and the other safety checks of a broken food still run
+with what is known. An options block with an error in `diners`, or in a field its type does not
+have (a misspelt `diner:`), leaves the diners unknown: `safetyUnknown` names `diners`, at the
+block's name.
+
+**Arithmetic on foods.** `+` does not combine foods; `mix([a, b])` or another action does. An
+operator (`+`, `-`, `*`, `/`, a comparison, `and`, `or`) with an operand that is a food, a list
+or a choice is `foodArithmetic` (TYP043), with the operator and the kind of the left operand when
+it is one of these, else of the right (`Food`, `List` or `Choice`). Its foods count as used, so
+no `unended` follows, and its value is unknown. A food divided by a number or a quantity is a
+share of it ([Conditions and repeats](#conditions-and-repeats)). Here the type `Prok` is
+misspelt, `Ham` has a misspelt parent, and `+` would leave the raw ham out of the bowl:
+
+<!-- file: fixed.ozen -->
+```ozen
+ingredient Ham : Meat, Hazzard {
+  axes: doneness, form, surface, temp
+}
+
+recipe lunch {
+  ingredients {
+    pork: Prok 200 g
+    ham: Ham 100 g
+    rice: 200 g
+  }
+  let fried = fry(pork |> cut(dice, 10 mm), 5 min)
+  let cooked = rice |> wash |> simmer(20 min)
+  let bowl = mix([cooked + ham, fried])
+}
+```
+
+<!-- run: ozen check fixed.ozen -->
+```text
+error NAM001 undefined fixed.ozen:1:24-1:31 args=["Hazzard"]: undefined
+info SCH009 criticalPath fixed.ozen:5:8-5:13 args=["1380 s"]: critical path
+error SAF008 safetyUnknown fixed.ozen:7:5-7:21 args=["Prok", "NAM001"]: safety unknown
+error NAM001 undefined fixed.ozen:7:11-7:15 args=["Prok"]: undefined
+error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
+error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
+result error errors=5 warnings=0 infos=1
+```
+
+`--allow NAM` hides the two `undefined` but not what they leave unchecked, and `--allow TYP`
+does not lower `foodArithmetic`:
+
+<!-- run: ozen check --allow NAM --allow TYP fixed.ozen -->
+```text
+info SAF002 fixedSeverity fixed.ozen:1:1-1:1 args=["TYP"]: fixed severity
+info SCH009 criticalPath fixed.ozen:5:8-5:13 args=["1380 s"]: critical path
+error SAF008 safetyUnknown fixed.ozen:7:5-7:21 args=["Prok", "NAM001"]: safety unknown
+error SAF008 safetyUnknown fixed.ozen:8:5-8:19 args=["Ham", "NAM001"]: safety unknown
+error TYP043 foodArithmetic fixed.ozen:13:19-13:31 args=["+", "Food"]: food arithmetic
+result error errors=3 warnings=0 infos=2
+```
+
+**Dependencies.** The diagnostics of a dependency's files are not shown to the project, but for
+its `SAF` errors and its fixed errors. A dependency with at least one error gives the project one
+line, `dependencyErrors` (PKG015), with the package and the number of its errors, at the entry of
+`requires` that names it, or at the start of the project's `package.ozen` when another package
+requires it. Each package counts its own errors as its own annotations leave them; the project's
+flags and options change neither the count nor the line. `ozen check` in the dependency's folder
+shows them. Here the dressing of `greens` is never used (`unended`):
+
+<!-- file: package.ozen -->
+```ozen
+package home {
+  version: "0.1.0"
+  requires: {
+    farm: "1.0"
+  }
+}
+```
+
+<!-- file: deps/farm/package.ozen -->
+```ozen
+package farm {
+  version: "1.0.0"
+}
+```
+
+<!-- file: deps/farm/greens.ozen -->
+```ozen
+recipe greens {
+  ingredients {
+    cabbage: 0.25 pcs
+    dressing: 2 tbsp
+  }
+  let shredded = cabbage |> wash |> cut(julienne, 2 mm)
+}
+```
+
+<!-- file: lunch.ozen -->
+```ozen
+import farm.greens.{greens}
+
+menu lunch(people: 2) {
+  let side = make greens
+}
+```
+
+<!-- run: ozen check -->
+```text
+info SCH009 criticalPath lunch.ozen:3:6-3:11 args=["360 s"]: critical path
+error PKG015 dependencyErrors package.ozen:4:5-4:16 args=["farm", "1"]: dependency errors
+result error errors=1 warnings=0 infos=1
 ```
