@@ -1,0 +1,14 @@
+// args: check
+recipe soup {
+  ingredients {
+    dashi: 400 ml
+  }
+  let simmered = simmer(dashi, 5 min)
+}
+
+recipe rice {
+  ingredients {
+    rice: 300 g
+  }
+  let washed = wash(rice)
+}

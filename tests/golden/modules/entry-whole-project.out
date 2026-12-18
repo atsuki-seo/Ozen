@@ -1,0 +1,5 @@
+info SCH009 criticalPath entry-whole-project.ozen:2:8-2:12 args=["300 s"]: critical path
+info SCH009 criticalPath entry-whole-project.ozen:9:8-9:12 args=["180 s"]: critical path
+error SAF001 undercooked entry-whole-project.ozen:13:16-13:26 args=["Rice", "raw"]: undercooked
+result error errors=1 warnings=0 infos=2
+exit 1
