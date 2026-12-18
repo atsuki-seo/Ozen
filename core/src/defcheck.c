@@ -839,7 +839,8 @@ typedef struct field_row {
 } field_row;
 
 static const field_row field_rows[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside, repeat) {owner, name, FIELD_##sort, type, inside, REPEAT_##repeat},
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id)                                                        \
+  {owner, name, FIELD_##sort, type, inside, REPEAT_##repeat},
 #include "fields.def"
 #undef OZNI_FIELD
 };

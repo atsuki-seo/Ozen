@@ -226,6 +226,26 @@ def main():
         if c[:3] in fixed_cats:
             differ("fixed codes", f"core/src/diag_fixed.def lists {c}, whose category {c[:3]} has a row")
 
+    ids = {}
+    counts["field ids"] = 0
+    for path in ("core/src/fields.def", "core/src/estimate_fields.def"):
+        for line in read(root, path).split("\n"):
+            if not line.startswith("OZNI_FIELD("):
+                continue
+            counts["field ids"] += 1
+            m = re.match(r'OZNI_FIELD\("([^"]+)", "([^"]+)", \w+, "[^"]*", "[^"]*", \w+, (\w+)\)$', line)
+            if not m:
+                differ("field ids", f"{path}: a row without an identifier: {line}")
+                continue
+            owner, name, ident = m.groups()
+            made = owner.replace(".", "_") + "_" + name
+            if ident != made:
+                differ("field ids", f"{path} gives {owner} {name} the identifier {ident}, not {made}")
+            ids[ident] = ids.get(ident, 0) + 1
+    for ident, n in sorted(ids.items()):
+        if n > 1:
+            differ("field ids", f"{ident} is the identifier of {n} rows")
+
     for table, n in counts.items():
         if n == 0:
             differ(table, "0 rows read")

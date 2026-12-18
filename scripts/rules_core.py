@@ -690,7 +690,7 @@ def duplicates(r):
     fields = []
     for path in ("core/src/fields.def", "core/src/estimate_fields.def"):
         for line in rulelib.matching(path, r"^OZNI_FIELD\("):
-            m = re.match(r'OZNI_FIELD\("([^"]+)", "([^"]+)", \w+, "[^"]*", "[^"]*", (\w+)\)$', line)
+            m = re.match(r'OZNI_FIELD\("([^"]+)", "([^"]+)", \w+, "[^"]*", "[^"]*", (\w+)(?:, \w+)?\)$', line)
             fields.append((m.group(1), m.group(2), m.group(3)) if m else (None, line, None))
     keys = [re.match(r'OZNI_KEYS\("([a-z-]+)", (\w+), (\w+), [A-Z_]+, [A-Z_]+\)$', l)
             for l in rulelib.matching("core/src/keys.def", r"^OZNI_KEYS\(")]

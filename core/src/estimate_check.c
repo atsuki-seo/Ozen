@@ -24,7 +24,7 @@ typedef struct est_row {
 } est_row;
 
 static const est_row est_rows[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside, repeat)                                                          \
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id)                                                      \
   {owner, name, EST_SORT_##sort, type, inside, EST_REPEAT_##repeat},
 #include "estimate_fields.def"
 #undef OZNI_FIELD

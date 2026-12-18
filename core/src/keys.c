@@ -75,7 +75,7 @@ typedef struct field_key {
 } field_key;
 
 static const field_key field_keys[] = {
-#define OZNI_FIELD(owner, name, sort, type, inside, repeat) {owner, name, #sort, inside, #repeat},
+#define OZNI_FIELD(owner, name, sort, type, inside, repeat, id) {owner, name, #sort, inside, #repeat},
 #include "fields.def"
 #undef OZNI_FIELD
 };
