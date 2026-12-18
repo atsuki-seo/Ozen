@@ -13,3 +13,4 @@ c1b893e7213955283eabc22872e5bca857edd295 cannot fail first because no declaratio
 1f686e32df7479db81bfb26cbdac79d87441f669 cannot fail first because no dependency gave a line before PKG015, and the golden pins that warnings alone still give none
 e76a21ec60d19c83c6c356a5f2cec839789482ba cannot fail first because a dependency's syntax error stops the checks before PKG015 is counted, and P1-2 already kept it fixed
 b73de65cf6d6a9825df9701b4e0a240b26bd4782 cannot fail first because a bundle file has no root package, so P2-1's marks already showed SAF008 for its dependency's module
+fdfcd73c0a4b36b930577d1aeae30f064ad6585f cannot fail first because a food that writes leaves: allergen already got each allergen mark once, and the golden pins that the dirt from the trait adds no second
