@@ -4,7 +4,7 @@
 package
 recipe rice.ozen plainRice
 on_of() { grep -oE '"estimates":\{"on":(true|false)' "$1" | sed 's/.*://'; }
-"$ozen" check --format json --estimates off plainRice > check.json
+"$ozen" check --format json --estimates off rice > check.json
 want "$?" 0 "check status"
 want "$(on_of check.json)" false "check"
 "$ozen" build --estimates off > /dev/null

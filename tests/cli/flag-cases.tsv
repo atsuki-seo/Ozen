@@ -25,7 +25,7 @@
 --options	unread	n/a: until Phase 3
 --entry	twice	n/a: until Phase 3
 --entry	empty	n/a: until Phase 3
---entry	unknown	n/a: until Phase 2
+--entry	unknown	build --entry nosuch	1	^error NAM010 noEntry package\.ozen:1:1-1:1 args=\["nosuch"\]: no entry$
 --entry	unread	n/a: until Phase 3
 --servings	twice	n/a: until Phase 3
 --servings	empty	n/a: until Phase 3

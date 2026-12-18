@@ -31,4 +31,9 @@ dir=menus/dinner check menus.dinner
 dir=menus/meals/lunch check menus.meals.lunch
 dir=menus/dinner check menus/dinner.ozen
 dir=menus/meals/brunch check menus/meals.ozen --entry brunch
-dir=side check side.lunch
+out=$("$ozen" build side.lunch 2>&1)
+want "$?" 1 "build side.lunch status"
+want "$(head -n 1 <<< "$out")" 'error NAM009 ambiguousEntry menus/dinner.ozen:1:1-1:1 args=["side.lunch", "side.lunch.special"]: ambiguous entry' "build side.lunch"
+[ ! -e out ] || fail "build side.lunch wrote out/"
+dir=side check side.lunch --entry lunch
+dir=side/lunch check side.lunch.special

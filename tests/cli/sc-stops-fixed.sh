@@ -15,11 +15,8 @@ recipe soup {
 OZEN
 out=$("$ozen" build --allow SYN 2>&1)
 want "$?" 1 "build status"
-want "$out" "build: 1 entries, 0 passed" "build output"
-grep -q '"entry":"soup","status":"error"' out/index.json || fail "build index: $(cat out/index.json 2>&1)"
-grep -q '"code":"SYN003","name":"unexpectedToken","category":"SYN","severity":"error"' out/soup/diagnostics.json ||
-  fail "build diagnostics: $(cat out/soup/diagnostics.json 2>&1)"
-rm -rf out
+grep -q '^error SYN003 unexpectedToken soup.ozen:' <<< "$out" || fail "build output: $out"
+[ -e out ] && fail "build wrote out/"
 out=$("$ozen" render --allow SYN soup 2>&1)
 want "$?" 1 "render status"
 grep -q 'error SYN003' <<< "$out" || fail "render output: $out"

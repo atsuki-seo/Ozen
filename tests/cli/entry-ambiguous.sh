@@ -16,6 +16,11 @@ recipe brunch {
   let washed = wash(rice)
 }
 OZEN
-msg=$("$ozen" build menus.meals 2>&1)
-want "$?" 2 "status"
-want "$msg" "cli: several entries; choose one of: brunch, lunch" "message"
+line='error NAM009 ambiguousEntry menus/meals.ozen:1:1-1:1 args=["menus.meals.brunch", "menus.meals.lunch"]: ambiguous entry'
+for cmd in build check bundle "debug entry"; do
+  read -ra words <<< "$cmd"
+  msg=$("$ozen" "${words[@]}" menus.meals 2>&1)
+  want "$?" 1 "$cmd status"
+  want "$(head -n 1 <<< "$msg")" "$line" "$cmd message"
+done
+[ ! -e out ] || fail "build menus.meals wrote out/"
