@@ -1213,6 +1213,21 @@ static long long count_of(const char *json, const char *key) {
   return at != nullptr ? strtoll(at + strlen(pat), nullptr, 10) : 0;
 }
 
+static void put_json_string(FILE *f, const char *key, const char *s) {
+  fprintf(f, "\"%s\":\"", key);
+  for (; *s != '\0'; s++) {
+    unsigned char c = (unsigned char)*s;
+    if (c == '"' || c == '\\') {
+      fprintf(f, "\\%c", c);
+    } else if (c < 0x20) {
+      fprintf(f, "\\u%04x", c);
+    } else {
+      fputc(c, f);
+    }
+  }
+  fputc('"', f);
+}
+
 static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, FILE *index, size_t *total,
                       size_t *passed) {
   char dir[4096], rel[2048];
@@ -1253,12 +1268,15 @@ static void build_one(const ozni_allocator *a, project *p, const entry_ref *e, F
     ozni_free_text(a, ir);
   }
   if (index != nullptr) {
-    fprintf(index,
-            "%s{\"module\":\"%s\",\"entry\":\"%s\",\"status\":\"%s\",\"errors\":%lld,\"warnings\":%lld,\"infos\":%lld,"
-            "\"dir\":\"%s\"}",
-            *total == 0 ? "" : ",", e->module, e->name, failed ? "error" : "ok",
+    fputs(*total == 0 ? "{" : ",{", index);
+    put_json_string(index, "module", e->module);
+    fputc(',', index);
+    put_json_string(index, "entry", e->name);
+    fprintf(index, ",\"status\":\"%s\",\"errors\":%lld,\"warnings\":%lld,\"infos\":%lld,", failed ? "error" : "ok",
             diags != nullptr ? count_of(diags, "errors") : 0, diags != nullptr ? count_of(diags, "warnings") : 0,
-            diags != nullptr ? count_of(diags, "infos") : 0, rel);
+            diags != nullptr ? count_of(diags, "infos") : 0);
+    put_json_string(index, "dir", rel);
+    fputc('}', index);
   }
   (*total)++;
   *passed += failed ? 0 : 1;
