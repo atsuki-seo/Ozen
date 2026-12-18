@@ -162,6 +162,18 @@ printf '1\n' > "$s/bundle.status"
 printf 'error ASM004 someName dinner.ozen:1:6-1:13: some message\n' > "$s/bundle.text"
 expect bundle-diagnostics "$one" 1 '^samples/dinner bundle dinner: only in bundle: ASM004 dinner\.ozen:1:6-1:13 \[\]$'
 
+# The registry gives --name a value, so the -k after it is the name and not a choosing flag of the check.
+fresh
+printf '// args: init --name -k\nrecipe d {}\n' > "$g/three.ozen"
+: | python3 -B "$work/gen.py" "$g" three
+expect name-valued 'formats: 6 inputs, 0 differ' 0 -
+cases=$((cases + 1))
+if ! grep -qxF 'check three.ozen --format json' "$g/calls.log"; then
+  echo "FAIL name-valued commands"
+  grep three "$g/calls.log" | sed 's/^/  /'
+  failed=$((failed + 1))
+fi
+
 fresh
 rm -rf "$work/tests/golden"/* "$work/samples"
 mkdir -p "$work/samples"
