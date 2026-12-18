@@ -1,3 +1,4 @@
+flag-matrix	node
 init-rebuild	cmake
 record-modes	node
 render-dep-phrases	node
