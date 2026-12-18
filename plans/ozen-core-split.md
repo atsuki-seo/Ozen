@@ -848,6 +848,28 @@ one job are gone, so plans E and F change one place where they would have change
   `G-CS-SAME` ``compare: 2922 contexts, 87271 runs, 0 differ, 0 allowed, 0 stale, 0.0% allowed``; `G-CS-SHAPE` `shape: 0 0 0 0 0 0 0 0 0 0`; `G-CS-EXTERN` `extern: 450 functions, 1 only
   in their own file` (the two new extern functions; still `ozni_sema_limit_diag_at`, P5-3's); `G-CS-SURFACE`
   `surface: 0 0 0 0 0`.
+- **Found by P5-1.** `G-CORE-SIZE` (`scripts/rules_core.py size`, gate `lint`) reads the tracked `.c` files of
+  `core/src` and `cli/src` (50 at P5-1), counts each file's lines as `wc -l` does but with a last line that has no
+  newline counted too, and fails on a file over 2,500 lines, with no list of exceptions; before its summary it prints
+  `info  the longest file: core/src/parse.c, 2442 lines` and `info  the longest function: decl of core/src/parse.c,
+  211 lines` (58 lines of room in `parse.c`, which had 2,461 at the range start). A function's span is the one of
+  `c_functions` (`writers`) over the file with its comments, strings and character literals blanked: with
+  `code_of`'s default, which keeps character literals for `writers`' digit pattern, `cli/src/sarif.c`'s `'{'` (`:97`)
+  opened a block, and `parse` there read as 284 lines instead of 74 and was named the longest function. `writers`
+  reads only `core/src`, whose one pair of brace literals (`bundle.c:712`, `:715`) is balanced, so its spans are right
+  today; a lone `'{'` in a file of `core/src` would stretch them. The row's detail pattern adds `^info ` to
+  `^FAIL |^      \| `, so a failure shows the two longest beside the file over the cap. The lint takes about
+  0.24 s (best of 3, under a load average near 27). `scripts/test-rules-core.sh` gained `size-ok` (a file of 2,500
+  lines and the two `info` lines), `size-brace-literal-ok`, `size-over` (2,501 lines), `size-over-no-newline`,
+  `size-over-cli`, `size-other-files-ok` (a header and a `.c` file of `tests/` of 3,000 lines) and
+  `size-empty-input`; at P5-1's parent the 12 checks of these cases fail (`rules_core.py` has no `size`) and the
+  other 234 pass (246 cases, 12 failed). S48's break, the lines counted from line 2, fails `size-ok`'s file line,
+  `size-over`, `size-over-no-newline` and `size-over-cli`'s shown line (12 cases, 5 failed); put back, they pass.
+  After P5-1: `G-CORE-SIZE` `size: 50 items, 0 failed`; `G-CORE-SPEED` `speed: 3 items, 0 failed`;
+  `G-CS-LINT-TIME` `lint-time: ok` (`scripts/goals.sh --lint` `lint: 55 goals, 10067 ms` on one run at a load average near 11; at a load near 27, while another gate ran, 20.8 s, so the 10 s budget is not met under load); `G-CORE-SIZE` alone 0.12 s at the lower load.
+  §5.2 and §7 at P5-1: - §5.2's row of P5-1: "`scripts/test-rules-core.sh`: `size-ok`, `size-brace-literal-ok`,
+  `size-over`, `size-over-no-newline`, `size-over-cli`, `size-other-files-ok`, `size-empty-input` (D12)". - §7's
+  files of P5-1 are as listed.
 - **Found by P4-4.** P3-1 had already made the narration the check's part `narration` (an `ozni_buf`,
   `part:narration	check`): the check's writers (`ir_record.c`, `eval.c`, `serve.c`, `dish.c`) append to it under
   `ozni_sema_narrating`, `ozni_sema_begin_entry` and `ozni_sema_end_entry` (`entry.c`) make, discard and reset it,
