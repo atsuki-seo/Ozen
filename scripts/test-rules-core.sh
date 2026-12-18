@@ -683,6 +683,63 @@ printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fiel
 expect stale-unread-fields "$r" 1 "unread-fields: 5 items, 1 failed" unread-fields
 r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/unread-fields.txt"; commit "$r"
 expect unread-empty-input "$r" 1 "unread-fields: 0 items, 3 failed" unread-fields
+# A row read only through its identifier (OZNI_F_ and the owner and name) is read.
+r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
+printf 'OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE, ingredient_axes)\n' > "$r/core/src/fields.def"
+printf 'OZNI_FIELD("ingredient.heating", "direct", QUANTITY, "Time", "", ONCE, ingredient_heating_direct)\n' \
+  > "$r/core/src/estimate_fields.def"
+printf 'static ozni_index axes(sema *s, ozni_index n) { return field_first(s, 0, n, OZNI_F_ingredient_axes); }\n' \
+  > "$r/core/src/sema.c"
+printf 'ingredient.heating\tdirect\tplan 5 reads it\n' > "$r/scripts/unread-fields.txt"; commit "$r"
+expect unread-after-ids "$r" 0 "unread-fields: 5 items, 0 failed" unread-fields
+
+# field-names: no literal field name as an argument of a field accessor or a comparison in the check, analysis,
+# schedule or driver; lex.c and parse.c compare keywords, and the output layer writes JSON keys
+field_repo() {
+  local r
+  r=$(new_repo); mkdir -p "$r/core/src" "$r/scripts"
+  printf 'OZNI_FIELD("ingredient.props", "density", QUANTITY, "Mass/Volume", "", ONCE, ingredient_props_density)\n' \
+    > "$r/core/src/fields.def"
+  printf 'OZNI_FIELD("action", "uses", LINE, "Requirements", "", ONCE, action_uses)\n' >> "$r/core/src/fields.def"
+  printf 'OZNI_FIELD("ingredient.estimates", "heating", HEATING, "Section", "ingredient.heating", ONCE, ingredient_estimates_heating)\n' \
+    > "$r/core/src/estimate_fields.def"
+  printf 'core/src/ledger.c\tcheck\ncore/src/lex.c\tcheck\ncore/src/parse.c\tcheck\ncore/src/estimate.c\tanalysis\n' \
+    > "$r/scripts/layers.txt"
+  printf 'core/src/record_out.c\toutput\ncore/src/fields.def\tcheck\n' >> "$r/scripts/layers.txt"
+  printf 'static bool dense(sema *s, ozni_index n) { return field_on(s, 0, n, FIELD(ingredient_props_density)); }\n' \
+    > "$r/core/src/ledger.c"
+  printf '// str_is(name, "density") in a comment\nstatic const char *word = "density";\n' >> "$r/core/src/ledger.c"
+  printf 'static bool kw(const char *t) { return t != nullptr; }\n' > "$r/core/src/lex.c"
+  printf 'static bool decl(parser *p) { return at_kw(p, "uses"); }\n' > "$r/core/src/parse.c"
+  printf 'static void late(sema *s) { emit(s, OZNI_D_EST_x, "heating"); }\n' > "$r/core/src/estimate.c"
+  printf 'static void key(ozni_buf *b) { ozni_buf_puts(b, "\\"uses\\":"); }\n' > "$r/core/src/record_out.c"
+  commit "$r"
+  printf '%s\n' "$r"
+}
+r=$(field_repo)
+expect field-literal-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(field_repo); printf 'static bool d(ozni_str name) { return str_is(name, "density"); }\n' >> "$r/core/src/ledger.c"; commit "$r"
+expect field-literal "$r" 1 "field-names: 5 items, 1 failed" field-names
+saw field-literal-shown '      | core/src/ledger.c:4: str_is("density")'
+r=$(field_repo); printf 'static ozni_index f(sema *s, ozni_index n) {\n  return field_first(s, 0, n,\n    "uses");\n}\n' \
+  >> "$r/core/src/estimate.c"; commit "$r"
+expect field-literal-accessor "$r" 1 "field-names: 5 items, 1 failed" field-names
+saw field-literal-accessor-shown '      | core/src/estimate.c:4: field_first("uses")'
+r=$(field_repo); printf 'static bool k(ozni_str t) { return str_is(t, "density"); }\n' >> "$r/core/src/lex.c"; commit "$r"
+expect field-literal-lex-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(field_repo); printf 'static bool u(parser *p, ozni_str t) { return str_is(t, "uses") || at_kw(p, "density"); }\n' \
+  >> "$r/core/src/parse.c"; commit "$r"
+expect field-literal-keyword-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(field_repo); printf 'static void d(sema *s) { ozni_sema_diag(s, 0, 0, 0, 0, str_arg("heating"), 1); }\n' \
+  >> "$r/core/src/estimate.c"; commit "$r"
+expect field-literal-diag-arg-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(field_repo); printf 'static bool o(ozni_str k) { return str_is(k, "uses"); }\n' >> "$r/core/src/record_out.c"; commit "$r"
+expect field-literal-output-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(field_repo); printf 'static bool w(ozni_str k) { return str_is(k, "dense") || str_eq(k, "the uses"); }\n' \
+  >> "$r/core/src/ledger.c"; commit "$r"
+expect field-literal-other-word-ok "$r" 0 "field-names: 5 items, 0 failed" field-names
+r=$(new_repo); mkdir -p "$r/scripts"; : > "$r/scripts/layers.txt"; commit "$r"
+expect field-names-empty-input "$r" 1 "field-names: 0 items, 2 failed" field-names
 
 # speed: the fake build-plain.sh copies the commit's ozen.sh as its command, so a tag and HEAD each sleep as written
 # speed_repo HEAD_BODY [TAG_BODY]: a tag v0.1.0 whose command runs TAG_BODY (sleep 0.05 s), then HEAD, whose

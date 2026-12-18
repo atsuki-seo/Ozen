@@ -82,6 +82,13 @@ EOF
   printf 'OZNI_DIAG_RETIRED(SYN002)\n' > "$r/core/src/diag_retired.def"
   printf 'OZNI_DIAG_FIXED(SYN001, "a bad escape drops the rest of the string")\n' > "$r/core/src/diag_fixed.def"
   printf 'OZNI_DIAG_LAYER(SYN, CHECK)\nOZNI_DIAG_LAYER(EST, ANALYSIS)\n' > "$r/core/src/diag_layers.def"
+  cat > "$r/core/src/fields.def" <<'EOF'
+OZNI_FIELD("ingredient", "axes", NAMES, "Names", "", ONCE, ingredient_axes)
+OZNI_FIELD("ingredient.props", "density", QUANTITY, "Mass/Volume", "", ONCE, ingredient_props_density)
+OZNI_FIELD("part.props", "density", QUANTITY, "Mass/Volume", "", ONCE, part_props_density)
+EOF
+  printf 'OZNI_FIELD("ingredient.heating", "at", QUANTITY, "Length", "", ONCE, ingredient_heating_at)\n' \
+    > "$r/core/src/estimate_fields.def"
 }
 
 # expect NAME STATUS LAST-LINE-REGEX [OUTPUT-TEXT]
@@ -96,7 +103,7 @@ expect() {
     failed=$((failed + 1))
   fi
 }
-agree='^tables: 11 tables, 29 rows, 0 differences$'
+agree='^tables: 12 tables, 33 rows, 0 differences$'
 one=' 1 differences$'
 
 fresh
@@ -194,12 +201,26 @@ printf 'OZNI_DIAG_FIXED_CATEGORY(EST, "one")\nOZNI_DIAG_FIXED_CATEGORY(EST, "two
 expect fixed-category-twice 1 "$one" "fixed codes: core/src/diag_fixed.def lists the category EST 2 times"
 
 fresh
+sed -i 's/, ingredient_props_density)$/, ingredient_props_densty)/' "$r/core/src/fields.def"
+expect field-id-mismatch 1 "$one" \
+  "field ids: core/src/fields.def gives ingredient.props density the identifier ingredient_props_densty, not ingredient_props_density"
+
+fresh
+printf 'OZNI_FIELD("ingredient", "props_density", QUANTITY, "Mass/Volume", "", ONCE, ingredient_props_density)\n' \
+  >> "$r/core/src/fields.def"
+expect field-id-collision 1 "$one" "field ids: ingredient_props_density is the identifier of 2 rows"
+
+fresh
+sed -i 's/, ingredient_heating_at)$/)/' "$r/core/src/estimate_fields.def"
+expect field-id-missing 1 "$one" "field ids: core/src/estimate_fields.def: a row without an identifier"
+
+fresh
 : > "$r/core/src/removed.def"
 expect table-empty 1 ' [0-9]+ differences$' "removed syntax: 0 rows read"
 
 rm -rf "$r"
 mkdir -p "$r"
-expect empty-input 1 '^tables: 11 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
+expect empty-input 1 '^tables: 12 tables, 0 rows, [1-9][0-9]* differences$' "emit: 0 rows read"
 
 echo "test-check-tables: $cases cases, $failed failed"
 [ "$failed" -eq 0 ]
