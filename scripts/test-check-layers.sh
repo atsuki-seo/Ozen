@@ -203,6 +203,14 @@ printf 'ozni_gone\t1\tnothing defines it\n' >> "$r/scripts/deciders.txt"
 expect decider-missing 1 ' 1 findings, ' "calls	ozni_gone	"
 
 fresh
+grep '^ozni_decl_check	' "$here/deciders.txt" >> "$r/scripts/deciders.txt"
+printf 'int ozni_decl_check(bool std) { return std; }\nint ozni_std(void) { return ozni_decl_check(true); }\nint ozni_run(void) { return ozni_decl_check(false); }\n' \
+  >> "$r/core/src/chk.c"
+expect decider-decl-ok 0 "$pass_line"
+printf 'int ozni_est3(void) { return ozni_decl_check(false); }\n' >> "$r/core/src/est.c"
+expect decider-decl-third 1 ' 1 findings, ' "calls	ozni_decl_check	"
+
+fresh
 rm -rf "$r/core" "$r/cli"
 printf 'gen:std_embedded\tcheck\ngen:estimates_embedded\tcheck\ngen:agents_template\tentry\n' > "$r/scripts/layers.txt"
 expect empty-input 1 '^layers: 0 files, '
