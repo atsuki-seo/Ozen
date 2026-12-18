@@ -1245,6 +1245,12 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
     rc = json_run(a, &p, one.items[0].name, one.items[0].module, false, emit, &json);
     rc = rc != -1 ? rc : json == nullptr ? 2 : 0;
   }
+  if (rc == 0 && result_failed(json)) {
+    char *text = nullptr;
+    int errors = 0;
+    rc = text_run(a, &p, OZNI_MODE_CHECK, one.items[0].name, one.items[0].module, &text, &errors);
+    rc = rc != -1 ? rc : emit_text(a, text, 1);
+  }
   free_entries(&one);
   char *cmd = nullptr;
   size_t len = 0, cap = 0;
@@ -1297,8 +1303,7 @@ static int render(const ozni_allocator *a, int nargs, char **args, const char *a
     } else {
       fputs(json, pipe);
       int status = pclose(pipe);
-      int code = status == -1 || !WIFEXITED(status) ? 2 : WEXITSTATUS(status);
-      rc = code != 0 ? code : result_failed(json) ? 1 : 0;
+      rc = status == -1 || !WIFEXITED(status) ? 2 : WEXITSTATUS(status);
     }
   } else if (rc == 0) {
     rc = 2;
